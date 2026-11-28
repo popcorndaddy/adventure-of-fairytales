@@ -452,7 +452,7 @@ def secondary(r, P):
             Rk = Matrix.Rotation(math.radians(yaw_k), 3, "Z"); Rki = Rk.transposed()
             A = Rki @ (r.head(b) / PX)
             L = r.len[b] / PX
-            base = 7.0 + 3.0 * (k - 1)
+            base = 8.0 + 4.5 * (k - 1)                                  # v18: flares out behind him like the model's cloak
             target = base + min(48.0, 9.0 * max(0.0, fwd) * (0.8 + 0.25 * k)) - 3.0 * vel.z * k
             target += 0.18 * abs(yaw - yaw_lag) * k                     # flares out behind a fast turn
             target += flutter * math.sin(P.get("t", 0) * (1.3 + 0.4 * k) + side) * k
@@ -476,7 +476,7 @@ def secondary(r, P):
             if last is not None and abs(th - last) > 20.0:             # pushed by a fast leg: give way over a few ticks
                 th = last + math.copysign(20.0, th - last); st[b] = (th, 0.0)
             st[b + "_out"] = th
-            sway = side * (3.0 + 3.2 * k)                                  # v14: the cloak flares out towards the hem
+            sway = side * (1.0 + 0.6 * k)                                  # v18: panels stay together as one cloak
             d = Vector((math.sin(math.radians(sway)), math.sin(math.radians(th)), -math.cos(math.radians(th))))
             wd = Rk @ d
             if lie > 0 and k == 1:

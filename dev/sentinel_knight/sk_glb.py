@@ -104,14 +104,65 @@ def shift_for(b, xs):
     return np.zeros_like(xs)
 
 
+# ---- tracing aid: the model itself, moved onto the skeleton part by part (for hand-building cubes over it)
+if globals().get("GLB_TRACE"):
+    Vt = V.copy().reshape(-1, 3)
+    out_pts = np.zeros_like(Vt)
+    for bb in sorted(set(assign) - {"-"}):
+        idx3 = np.repeat(np.nonzero(assign == bb)[0] * 3, 3) + np.tile(np.arange(3), (assign == bb).sum())
+        A_, t_ = bone_map(bb); An_ = np.array(A_); tn_ = np.array(t_)
+        P_ = Vt[idx3] @ An_.T + tn_
+        if bb != "sword":
+            P_[:, 0] += shift_for(bb, Vt[idx3][:, 0])
+        out_pts[idx3] = P_
+    keep = np.nonzero(assign != "-")[0]
+    if globals().get("GLB_PROFILE"):
+        tri_pts = out_pts.reshape(-1, 3, 3).mean(1)
+        for bb in sorted(set(assign) - {"-"}):
+            m_ = assign == bb; P_ = tri_pts[m_]
+            if len(P_) < 30: continue
+            q = lambda a, lo_, hi_: (round(float(np.percentile(a, lo_)), 1), round(float(np.percentile(a, hi_)), 1))
+            print(f"PROF {bb} all x{q(P_[:,0],1,99)} y{q(P_[:,1],1,99)} z{q(P_[:,2],1,99)}", flush=True)
+            ax_ = 1 if bb == "sword" else 2
+            lo_a, hi_a = np.percentile(P_[:, ax_], 0.5), np.percentile(P_[:, ax_], 99.5)
+            st_ = 2.0
+            k_ = lo_a
+            while k_ < hi_a:
+                sel = P_[(P_[:, ax_] >= k_) & (P_[:, ax_] < k_ + st_)]
+                if len(sel) > 15:
+                    oth = [a for a in (0, 1, 2) if a != ax_]
+                    print(f"PROF   {bb} {'yz'[0] if ax_==1 else 'z'}{k_:.0f}-{k_+st_:.0f}: {'xyz'[oth[0]]}{q(sel[:,oth[0]],3,97)} {'xyz'[oth[1]]}{q(sel[:,oth[1]],3,97)}", flush=True)
+                k_ += st_
+    me_t = bpy.data.meshes.new("GLB_Rest")
+    vv = (out_pts.reshape(-1, 3, 3)[keep] / 16.0).reshape(-1, 3)
+    me_t.from_pydata([tuple(v) for v in vv], [], [(3 * i, 3 * i + 1, 3 * i + 2) for i in range(len(keep))])
+    uvl_ = me_glb.uv_layers.active.data
+    tri_loops = np.empty(len(me_glb.loop_triangles) * 3, np.int32); me_glb.loop_triangles.foreach_get("loops", tri_loops)
+    uvs_ = np.array([tuple(uvl_[l].uv) for l in tri_loops]).reshape(-1, 3, 2)[keep].reshape(-1, 2)
+    lay = me_t.uv_layers.new(name="UV"); lay.data.foreach_set("uv", uvs_.ravel())
+    ob_t = bpy.data.objects.new("GLB_Rest", me_t); bpy.context.scene.collection.objects.link(ob_t)
+    print("GLB_TRACE mesh", len(keep), "tris", flush=True)
+    raise SystemExit
+
 # ---- remove the hand-built armour; keep bones, FX anchors and collision helpers
 for o in [o for o in bpy.data.objects if "sk_mat" in o]:
     bpy.data.objects.remove(o, do_unlink=True)
 
-rng = np.random.default_rng(3)
+# v18: the hand-built cube model (sk_trace.py) is the boss; the voxel conversion below is kept for reference only
+USE_TRACE = True
 N_BOX = 0
+if USE_TRACE:
+    exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sk_trace.py")).read())
+    for o in [o for o in bpy.data.objects if o.get("sk_mat") == "glb"]:
+        b = o["sk_bone"]; A, t = bone_map(b)
+        sh = float(shift_for(b, np.array([o.matrix_world.translation.x * 16]))[0]) if b != "sword" else 0.0
+        d = list(o.get("sk_paint_d", [0, 0, 0]))
+        o["sk_Ainv"] = np.array(A.inverted()).ravel().tolist(); o["sk_t"] = list(t)
+        o["sk_shift"] = sh; o["sk_shiftv"] = [sh - d[0], -d[1], -d[2]]; o["sk_hide"] = []          # model surface = cube + d
+        N_BOX += 1
+rng = np.random.default_rng(3)
 FACE_OF = {(0, -1): "east", (0, 1): "west", (1, -1): "north", (1, 1): "south", (2, -1): "down", (2, 1): "up"}
-for b in sorted(set(assign) - {"-"}):
+for b in ([] if USE_TRACE else sorted(set(assign) - {"-"})):
     idx = np.nonzero(assign == b)[0]
     A, t = bone_map(b)
     An = np.array(A); tn = np.array(t)
@@ -200,6 +251,7 @@ for b in sorted(set(assign) - {"-"}):
     print("GLB bone", b, "tris", len(idx), "boxes so far", N_BOX, flush=True)
 
 # the sword's length from the grip, for the animation checks; the off hand a fist below the grip
-SWORD_LEN = float(S * SWORD_SCALE * np.linalg.norm(G_RAW - TIP))
-GRIP_L_S = -5.0
+if not USE_TRACE:
+    SWORD_LEN = float(S * SWORD_SCALE * np.linalg.norm(G_RAW - TIP))
+    GRIP_L_S = -5.0
 print("GLB_OK boxes", N_BOX, "sword len", round(SWORD_LEN, 1), flush=True)

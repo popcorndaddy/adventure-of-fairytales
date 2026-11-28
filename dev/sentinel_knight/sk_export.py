@@ -1159,7 +1159,7 @@ def glb_paint(o, face, w, h):
         P0, PA, PB = br, bl, tr                                          # the rect is turned 180 deg on up/down
     else:
         P0, PA, PB = tl, tr, bl
-    Ainv = Matrix([o["sk_Ainv"][0:3], o["sk_Ainv"][3:6], o["sk_Ainv"][6:9]]); tv = Vector(o["sk_t"]); sh = Vector((o["sk_shift"], 0, 0))
+    Ainv = Matrix([o["sk_Ainv"][0:3], o["sk_Ainv"][3:6], o["sk_Ainv"][6:9]]); tv = Vector(o["sk_t"]); sh = Vector(o["sk_shiftv"]) if "sk_shiftv" in o else Vector((o["sk_shift"], 0, 0))
     NRM = {"north": (0, -1, 0), "south": (0, 1, 0), "east": (-1, 0, 0), "west": (1, 0, 0), "up": (0, 0, 1), "down": (0, 0, -1)}
     nrm = Vector(NRM[face]); dir_in = (Ainv @ (-nrm)).normalized(); S_ = 1.0 / max(1e-6, (Ainv @ Vector((1, 0, 0))).length)
     step = 1                                                             # every texel (was every 2nd)
@@ -1170,8 +1170,8 @@ def glb_paint(o, face, w, h):
             pb_ = to_b(pi)
             praw = Ainv @ (pb_ - tv - sh)
             # the model surface straight behind this face (ray inward from just outside); nearest point as a fallback
-            start = Ainv @ (pb_ + nrm * 1.2 - tv - sh)
-            hit = GLB.ray_cast(start, dir_in, 3.2 / S_)
+            start = Ainv @ (pb_ + nrm * 6.0 - tv - sh)
+            hit = GLB.ray_cast(start, dir_in, 14.0 / S_)
             if hit[0] is None:
                 hit = GLB.find_nearest(praw)
                 if hit[0] is None:
@@ -1186,7 +1186,7 @@ def glb_paint(o, face, w, h):
             t[j:j + step, i:i + step, :3] = col
             r, gg, bcol = col
             if bcol > 0.55 and bcol > gg * 2.0 and r > gg * 1.3:              # bright purple: runes, ribcage, eyes, blade
-                k_ = min(0.7, (bcol - 0.5) * 2.0)
+                k_ = min(0.42, (bcol - 0.5) * 1.4)                         # v18: ominous, not blown out
                 g[j:j + step, i:i + step, :3] = col * k_; g[j:j + step, i:i + step, 3] = 1
     # soften single-texel noise: a light 3x3 blur of the colour, keeping the face edges crisp
     if w >= 4 and h >= 4:
