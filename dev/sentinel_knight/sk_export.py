@@ -83,9 +83,9 @@ for b in rig.data.bones:
     bones_out[b.name] = e
 
 # ------------------------------------------------------------------ cubes + atlas allocation
-TPX = 8                                     # texels per model pixel (v4: doubled for a high-res look)
+TPX = 16                                    # texels per model pixel (v19: doubled again for a sharper texture)
 SC = TPX // 4                               # scale for pixel-sized details authored at 4 texels/px
-W, H = 4096, 2048
+W, H = 4096, 4096
 blocks = sorted([o for o in bpy.data.objects if "sk_mat" in o], key=lambda o: (o["sk_bone"], o.name))
 # face order of the unit-cube mesh built in sk_build: 0 front(-Y) 1 back(+Y) 2 +X 3 -X 4 top 5 bottom
 # file faces: north = -z_file = front, south = back, east = file -x side, west = file +x side
@@ -1192,7 +1192,7 @@ def glb_paint(o, face, w, h):
     if w >= 4 and h >= 4:
         c3 = t[..., :3]; pad = np.pad(c3, ((1, 1), (1, 1), (0, 0)), mode="edge")
         blur = sum(pad[dy:dy + h, dx:dx + w] for dy in range(3) for dx in range(3)) / 9.0
-        t[..., :3] = c3 * 0.45 + blur * 0.55
+        t[..., :3] = c3 * 0.75 + blur * 0.25                                # lighter at 16 texels/px: keep the detail
     return t, g
 
 
