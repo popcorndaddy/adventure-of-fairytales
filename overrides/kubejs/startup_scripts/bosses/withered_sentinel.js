@@ -7,7 +7,7 @@
 // Moves (frame numbers = ticks of the Blender animations):
 //   sweep         two-handed long sweep, a ~340-degree arc from over his right shoulder round past his left, ~6.5 blocks (hit on tick 27)
 //   push          left palm thrust: a cube shockwave in a 9-block cone (tick 20)
-//   summon        drives the sword into the stone, raises a hand and calls the dead; he can't be hurt until they fall
+//   summon        (retired: he no longer kneels to summon - he keeps attacking; the animation stays in the file)
 //   stomp         (phase 2) foot slam: everything within ~5 blocks, the ground heaves (tick 19)
 //   dash          (phase 2) explosive lunge at a distant player (ticks 11-18), sword thrust straight out ahead, with a short purple blink
 // The armour never glows: purple light comes from his heart; all other purple magic is temporary, spawned on events.
@@ -67,7 +67,7 @@ StartupEvents.registry('entity_type', event => {
     .textureResource(e => WS_TEX(WS))
     .newGlowingGeoLayer(layer => layer.textureResource(e => WS_TEX(`${WS}_glowmask`)))
     .attributes(a => {
-      a.add($Attributes.MAX_HEALTH, 700)
+      a.add($Attributes.MAX_HEALTH, 300)
       a.add($Attributes.ARMOR, 16)
       a.add($Attributes.ARMOR_TOUGHNESS, 8)
       a.add($Attributes.KNOCKBACK_RESISTANCE, 1.0)
@@ -383,7 +383,7 @@ global.wsTick = e => {
     if (e.tickCount % 40 == 0) { fxHeart(e, 0.4); fxGoldPulse(e, 0.35) }
     if (Math.random() < 0.006) fxArmorBreath(e, 0.6)
     let wake = false
-    e.server.players.forEach(p => { if (!p.isCreative() && !p.isSpectator() && p.level == e.level && wsDist(p, e) < 16) wake = true })
+    e.server.players.forEach(p => { if (!p.isCreative() && !p.isSpectator() && p.level == e.level && wsDist(p, e) < 32) wake = true })
     if (wake || target) { d.putBoolean('ws_guarded', true); wsStart(e, 'awaken') }
     return
   }
@@ -532,14 +532,21 @@ global.wsTick = e => {
     return
   }
 
-  // ---- choosing the next move
-  if (!target || !target.isAlive()) { e.getNavigation().stop(); return }
+  // ---- choosing the next move: he always hunts players and never stops to kneel and summon
+  if (!target || !target.isAlive()) {
+    let best = null, bd = 48
+    e.server.players.forEach(p => {
+      if (p.isCreative() || p.isSpectator() || !p.isAlive() || p.level != e.level) return
+      let dd = wsDist(p, e); if (dd < bd) { bd = dd; best = p }
+    })
+    if (!best) { e.getNavigation().stop(); return }
+    e.setTarget(best); target = best
+  }
   let dist = wsDist(e, target), r = Math.random()
-  if (d.getInt('cd_summon') == 0 && e.getHealth() < e.getMaxHealth() * 0.8 && dist < 24) { wsStart(e, 'summon_start'); return }
-  if (p2 && d.getInt('cd_stomp') == 0 && dist < 5.5) { wsStart(e, 'stomp'); d.putInt('cd_stomp', 160); return }
-  if (p2 && d.getInt('cd_dash') == 0 && dist > 8 && dist < 20 && r < 0.05) { wsStart(e, 'dash'); d.putInt('cd_dash', 300); return }
-  if (d.getInt('cd_push') == 0 && dist < 7 && r < 0.35) { wsStart(e, 'push'); d.putInt('cd_push', 200); return }
-  if (d.getInt('cd_sweep') == 0 && dist < 6.2) { wsStart(e, 'sweep'); d.putInt('cd_sweep', 50); return }
+  if (d.getInt('cd_stomp') == 0 && dist < 5.5 && (p2 || r < 0.5)) { wsStart(e, 'stomp'); d.putInt('cd_stomp', 100); return }
+  if (d.getInt('cd_dash') == 0 && dist > 7 && dist < 22 && r < (p2 ? 0.25 : 0.12)) { wsStart(e, 'dash'); d.putInt('cd_dash', 160); return }
+  if (d.getInt('cd_push') == 0 && dist < 7 && r < 0.4) { wsStart(e, 'push'); d.putInt('cd_push', 120); return }
+  if (d.getInt('cd_sweep') == 0 && dist < 6.2) { wsStart(e, 'sweep'); d.putInt('cd_sweep', 30); return }
   if (dist > 5.0) e.getNavigation().moveTo(target, 1.0)
   else { e.getNavigation().stop(); wsFace(e, target) }
 }
