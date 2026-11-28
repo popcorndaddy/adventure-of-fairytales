@@ -60,22 +60,24 @@ def walk():
     def fn(r, f):
         u = (f % (NW // 2)) / (NW // 2)
         ph = 2 * math.pi * (f + 5) / NW
-        hz = track([(0, 0, "c"), (0.15, -2.8, "c"), (0.45, 1.2, "c"), (0.7, 0.5, "c"), (1.0, 0, "c")], u)    # v16: heavier
-        hx = -2.6 * math.sin(ph)
+        # v19 (weight): he drops hard onto each heel, the armour sags a beat later, then he hauls himself up and over
+        hz = track([(0, 0, "c"), (0.12, -3.8, "c"), (0.24, -3.2, "c"), (0.5, 1.4, "c"), (0.72, 0.6, "c"), (1.0, 0, "c")], u)
+        hx = -3.0 * math.sin(ph)
         yaw = -9.0 * math.sin(ph)
         fR, fL = foot_walk("R", f), foot_walk("L", f)
         armR = fR[0][1] / 14.0; armL = fL[0][1] / 14.0                         # arms counter-swing the legs
         impact = bump(u, 0.12, 0.07)
-        G = (-13.0 + 0.5 * hx, -3.0 - 3.0 * armR, 37.5 + 0.7 * hz)
+        sag = bump(u, 0.22, 0.09)                                               # the plate and the sword arm land late
+        G = (-13.0 + 0.5 * hx, -3.0 - 3.0 * armR, 37.5 + 0.8 * hz - 1.2 * sag)
         hs, gs = heartbeat(f / 20.0, 50, 0.9)
         K.pose(r, merged(
-            body=(hx, 0.0, -1.4 + hz), hips=(7.0 + 2.6 * impact, 3.4 * math.sin(ph), yaw),
-            spine=(3.0, -1.4 * math.sin(ph), -0.5 * yaw), chest=(3.0 + 3.4 * impact, -1.0 * math.sin(ph), -1.1 * yaw),
-            head=(0.0, 6.0 + 2.0 * bump(u, 0.2, 0.1), 0.0), shrug_R=1.5 * impact, shrug_L=1.5 * impact,
+            body=(hx, 0.0, -1.4 + hz), hips=(7.0 + 3.6 * impact, 4.0 * math.sin(ph), yaw),
+            spine=(3.0 + 1.5 * sag, -1.4 * math.sin(ph), -0.5 * yaw), chest=(3.0 + 5.5 * impact + 2.5 * sag, -1.0 * math.sin(ph), -1.1 * yaw),
+            head=(0.0, 6.0 + 4.0 * bump(u, 0.2, 0.1), 0.0), shrug_R=3.0 * impact - 1.0 * sag, shrug_L=3.0 * impact - 1.0 * sag,
             foot_R=fR, foot_L=fL,
             sword=dict(grip=G, dir=sword_dir(-24 + 5 * armR, -34 + 4 * armR), flat=(1.0, 0.0, 0.3), two=False,
                        elbow_R=(-0.8, 0.5, -0.3)),
-            arm_L=dict(hand=(14.6 - 0.4 * hx, -2.0 - 6.5 * armL, 34.5), point=(0.1, -0.15 - 0.3 * armL, -1.0), palm=(-1.0, 0.1, 0.0),
+            arm_L=dict(hand=(14.6 - 0.4 * hx, -2.0 - 6.5 * armL, 34.5 + 0.8 * hz - 1.2 * sag), point=(0.1, -0.15 - 0.3 * armL, -1.0), palm=(-1.0, 0.1, 0.0),
                        elbow=(0.5, 0.6, -0.2)),
             curl_R=1.0, curl_L=0.45 + 0.1 * math.sin(ph * 2), spread_L=0.15, thumb_L=0.5,
             heart=(hs, gs), move=VW))
@@ -100,7 +102,7 @@ def sweep():
     CY = [(0, 6), (10, -22), (20, -30, "i"), (23, -12, "l"), (26, 4, "l"), (29, 22, "l"), (32, 34, "o"), (36, 42), (46, 38), (70, 6)]
     BX = [(0, 0), (16, -2.4), (20, -2.6), (27, 2.0, "o"), (36, 2.6), (46, 2.4), (70, 0)]
     BY = [(0, 1.0), (16, 3.0), (20, 3.2), (27, -2.2, "o"), (36, -2.0), (70, 1.0)]
-    BZ = [(0, -4.0), (16, -6.0), (20, -6.4), (24, -5.0), (28, -7.4, "o"), (36, -6.6), (46, -6.2), (70, -4.0)]
+    BZ = [(0, -4.0), (16, -7.5), (20, -8.0), (24, -5.0), (28, -7.4, "o"), (36, -6.6), (46, -6.2), (70, -4.0)]
     HEEL = [(0, 0), (24, 0), (30, 32, "o"), (44, 30), (54, 0), (70, 0)]
     PIV = [(0, -28), (24, -28), (31, 0, "o"), (46, -4), (58, -28), (70, -28)]
 
@@ -169,7 +171,7 @@ def stomp():
     WARP = [(0, 0, "l"), (12, 11, "l"), (17, 15, "l"), (22, 19, "l"), (44, 40)]
     LIFT = [(0, 0), (3, 0), (11, 15.0, "o"), (15, 16.0, "i"), (19, 0, "i"), (40, 0)]
     FY = [(0, 5.0), (11, -1.0), (15, -1.5, "i"), (19, 2.0, "i"), (32, 2.0), (40, 5.0)]
-    BZ = [(0, -4.0), (4, -5.0), (12, -1.0), (15, -0.6, "i"), (19, -9.0, "o"), (23, -8.0), (32, -5.0), (40, -4.0)]
+    BZ = [(0, -4.0), (5, -7.5), (12, -1.0), (15, -0.6, "i"), (19, -10.0, "o"), (23, -8.0), (32, -5.0), (40, -4.0)]
     LEAN = [(0, 9), (12, 2), (15, 1, "i"), (19, 22, "o"), (24, 18), (40, 9)]
 
     def fn(r, f):
@@ -466,3 +468,126 @@ EVENTS = {
     "awaken": dict(length=100, stir=20, rise=40, draw=52, flare=80, done=100, runes=[20, 78]),
     "death": dict(length=100, sword_drop=30, violent=[34, 74], flare=77, extinguish=[79, 87], remove=108),
 }
+
+
+# ====================================================================== WEIGHT (v19): hit-stop + impact layer
+# Every heavy contact gets two things on top of the authored pose:
+#  * a hit-stop: the authored motion freezes for a few ticks on the contact frame (the blade / foot / palm "bites"),
+#    so everything after it is pushed later by that many ticks (the event ticks below are shifted to match);
+#  * an impact layer on the REAL tick: the whole body is driven down into the floor (the planted feet make the knees
+#    give), the chest crunches over, the head nods, the armour rattles, then he settles with one heavy rebound.
+HEAVY = {   # action: (hit-stops [(tick, hold)], impacts [(tick, strength)])  -- ticks in the final (stretched) timeline
+    "sweep": ([(27, 2)], [(27, 1.0), (40, 0.35)]),
+    "push": ([(16, 2)], [(16, 0.8), (19, 0.3)]),
+    "stomp": ([(22, 3)], [(22, 1.6)]),
+    "dash": ([], [(11, 0.5), (19, 1.1)]),
+    "awaken": ([], [(41, 0.4), (52, 0.55), (80, 0.6)]),
+    "death": ([], [(4, 0.7), (31, 0.8), (69, 0.6)]),
+    "walk": ([], [(-47, 0.4), (-23, 0.4), (1, 0.4), (25, 0.4), (49, 0.4)]),
+}
+
+
+def _env(u):
+    """Impact envelope: 1 tick of pre-load, a hard drop, one heavy rebound, settled by ~12 ticks."""
+    if u < -1.0:
+        return 0.0
+    if u < 0.0:
+        return 0.6 * (u + 1.0)
+    return math.exp(-u / 4.5) * math.cos(0.55 * u)
+
+
+def _add(t, i, v):
+    t = list(t); t[i] += v; return tuple(t)
+
+
+def weight_layer(P, f, hits):
+    dz = pitch = rattle = shrug = 0.0
+    for t0, s in hits:
+        u = f - t0
+        g = _env(u)
+        dz += 2.8 * s * g
+        pitch += s * g
+        if u >= 0:
+            rattle += s * math.exp(-u / 3.0) * math.sin(u * 2.6)
+            shrug += s * bump(u, 1.0, 2.0)
+    if not (dz or rattle or shrug):
+        return P
+    P = dict(P)
+    P["body"] = _add(P["body"], 2, -dz)
+    P["hips"] = _add(P["hips"], 0, 4.0 * pitch)
+    P["chest"] = _add(_add(P["chest"], 0, 6.0 * pitch), 1, 1.4 * rattle)
+    if "spine" in P:
+        P["spine"] = _add(P["spine"], 0, 2.0 * pitch)
+    if "head" in P:
+        P["head"] = _add(_add(P["head"], 1, 5.0 * pitch), 2, 1.2 * rattle)
+    P["shrug_R"] = P.get("shrug_R", 0.0) + 2.5 * shrug
+    P["shrug_L"] = P.get("shrug_L", 0.0) + 2.5 * shrug
+    hand_drop = -0.75 * dz                                  # the hands go down with the body (arms don't stretch)
+    if isinstance(P.get("sword"), dict) and "grip" in P["sword"]:
+        P["sword"] = dict(P["sword"]); P["sword"]["grip"] = _add(P["sword"]["grip"], 2, hand_drop)
+    for S in ("arm_L", "arm_R"):
+        if isinstance(P.get(S), dict) and "hand" in P[S]:
+            P[S] = dict(P[S]); P[S]["hand"] = _add(P[S]["hand"], 2, hand_drop)
+    return P
+
+
+_POSE0 = K.pose
+_W = {"hits": None, "f": 0}
+
+
+def _pose_heavy(r, P):
+    if _W["hits"]:
+        P = weight_layer(P, _W["f"], _W["hits"])
+    return _POSE0(r, P)
+
+
+K.pose = _pose_heavy
+
+
+def _stretch(f, stops):
+    """Final tick -> authored tick (frozen during each hit-stop)."""
+    fo = f
+    for t0, h in sorted(stops, reverse=True):
+        if f > t0:
+            fo = fo - min(h, f - t0)
+    return fo
+
+
+def _heavy(name, stops, hits):
+    base = ACTIONS[name]
+
+    def wrapped():
+        n, fn, loop = base()
+        n2 = n + sum(h for _, h in stops)
+
+        def fn2(r, f):
+            _W["hits"] = hits; _W["f"] = f
+            try:
+                fn(r, _stretch(f, stops))
+            finally:
+                _W["hits"] = None
+        return n2, fn2, loop
+    wrapped.__name__ = name
+    ACTIONS[name] = wrapped
+
+
+for _n, (_stops, _hits) in HEAVY.items():
+    if _n in ACTIONS:
+        _heavy(_n, _stops, _hits)
+
+
+def _shift(v, stops):
+    if isinstance(v, list):
+        return [_shift(x, stops) for x in v]
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return v + sum(h for t0, h in stops if v > t0)
+    return v
+
+
+for _n, (_stops, _hits) in HEAVY.items():
+    if _stops and _n in EVENTS:
+        EVENTS[_n] = {k: (v if k == "trail_az" else _shift(v, _stops)) for k, v in EVENTS[_n].items()}
+        EVENTS[_n]["hits"] = [t for t, s in _hits if s >= 0.5]
+for _n, (_stops, _hits) in HEAVY.items():
+    if _n in EVENTS and "hits" not in EVENTS[_n]:
+        EVENTS[_n]["hits"] = [t for t, s in _hits if s >= 0.5]
