@@ -18,7 +18,6 @@ const $BossEvent = Java.loadClass('net.minecraft.server.level.ServerBossEvent')
 const $BarColor = Java.loadClass('net.minecraft.world.BossEvent$BossBarColor')
 const $BarOverlay = Java.loadClass('net.minecraft.world.BossEvent$BossBarOverlay')
 const $Vec3 = Java.loadClass('net.minecraft.world.phys.Vec3')
-const $RelMove = Java.loadClass('net.minecraft.world.entity.RelativeMovement')
 
 const WS = 'withered_sentinel'
 const WS_ANIM = n => `animation.${WS}.${n}`
@@ -76,13 +75,15 @@ StartupEvents.registry('entity_type', event => {
       a.add($Attributes.FOLLOW_RANGE, 48)
       a.add($Attributes.ATTACK_DAMAGE, 16)
     })
-    // one controller: dormant / idle / combat stance / walk / death from the predicate, every attack as a trigger
+    // one controller: dormant / idle / combat stance / walk / death from the predicate, every attack as a trigger.
+    // The predicate runs on the CLIENT, which never sees persistentData: "awake" reaches it through the vanilla
+    // left-handed mob flag (synced to every player, and meaningless for this model), set by the server each tick.
     .addAnimationController('base', 6, ev => {
       try {
         WS_ACTIONS.forEach(n => ev.addTriggerableAnimation(WS_ANIM(n), n, WS_LOOPS[n] || 'PLAY_ONCE'))
         let e = ev.entity
         if (e.isDeadOrDying()) ev.thenPlayAndHold(WS_ANIM('death'))
-        else if (!e.persistentData.getBoolean('ws_awake')) ev.thenLoop(WS_ANIM('dormant'))
+        else if (!e.isLeftHanded()) ev.thenLoop(WS_ANIM('dormant'))
         else if (ev.isMoving()) ev.thenLoop(WS_ANIM('walk'))
         else if (e.isAggressive()) ev.thenLoop(WS_ANIM('idle_combat'))
         else ev.thenLoop(WS_ANIM('idle'))
@@ -95,6 +96,7 @@ StartupEvents.registry('entity_type', event => {
     })
     .tick(e => {
       if (e.level.isClientSide()) return
+      try { let awake = e.persistentData.getBoolean('ws_awake'); if (e.isLeftHanded() != awake) e.setLeftHanded(awake) } catch (err) { wsLogOnce('sync', err) }
       try { global.wsTick(e) } catch (err) { wsLogOnce('tick', err) }
     })
     .tickDeath(e => {
@@ -285,12 +287,13 @@ function wsShake(e, power, radius, ticks) {
   })
 }
 function wsNudge(e, p, dyaw, dpitch) {
+  // Only the view turns: "tp @s ~ ~ ~ ~yaw ~pitch" keeps the position fully relative (the player stays exactly where
+  // their own client has them, mid-knockback included). Never call connection.teleport directly: its x/y/z are
+  // ABSOLUTE world coordinates even with relative flags, and (0, 0, 0) dropped players into the stone at the origin.
   try {
-    if (!p.isAlive()) return
-    p.connection.teleport(0, 0, 0, dyaw, dpitch, $RelMove.ALL)
-  } catch (err) {
-    try { if (!p.isPassenger()) e.server.runCommandSilent(`execute as ${p.getScoreboardName()} at @s run tp @s ~ ~ ~ ~${dyaw.toFixed(2)} ~${dpitch.toFixed(2)}`) } catch (err2) { wsLogOnce('nudge', err2) }
-  }
+    if (!p.isAlive() || p.isPassenger() || p.isSleeping()) return
+    e.server.runCommandSilent(`execute as ${p.getScoreboardName()} at @s run tp @s ~ ~ ~ ~${dyaw.toFixed(2)} ~${dpitch.toFixed(2)}`)
+  } catch (err) { wsLogOnce('nudge', err) }
 }
 // a heavy contact (the hit-stop ticks marked in the animation): the shake, a low rumble and dust kicked off the floor
 function wsHeavy(e, act) {
@@ -476,7 +479,7 @@ global.wsTick = e => {
         fxDust(e, q, WS_VIOLET, 2.2, 1.0, 60, 0.18); fxDust(e, q, WS_PALE, 1.2, 0.6, 30, 0.25); fxRunes(e, q, 2.5, 60)
         fxRing(e, 3.5, WS_DARK, 2.0, 36, 0.3)
         wsCmd(e, 'playsound minecraft:entity.warden.roar hostile @a ~ ~ ~ 4 0.6')
-        wsHit(e, 6, -1, 0, 1.6, 0.4)
+        wsHit(e, 6, -1, 0, 0.8, 0.3)
       }
       if (t >= E.length) { d.putBoolean('ws_awake', true); d.putBoolean('ws_guarded', false) }
     } else if (act == 'sweep') {
@@ -489,7 +492,7 @@ global.wsTick = e => {
       if (t >= E.trail[0] && t <= E.trail[1]) fxBlade(e, taz[0] + (taz[1] - taz[0]) * (t - E.trail[0]) / (E.trail[1] - E.trail[0]), 44, 20, 80)
       if (t == E.impact) {
         sndImpact(e, 0.62)
-        wsHit(e, 6.5, -0.75, 17, 1.7, 0.35)                              // the long arc reaches round to his flanks
+        wsHit(e, 6.5, -0.75, 17, 0.7, 0.3)                              // the long arc reaches round to his flanks
         let f = wsFwd(e)
         wsCmd(e, `particle minecraft:sweep_attack ~${f[0] * 3} ~3 ~${f[1] * 3} 2 0.4 2 0 10 force`)
         fxCubes(e, wsLocal(e, 0, 40, 50), 1.5, 24)
@@ -506,7 +509,7 @@ global.wsTick = e => {
           e.server.scheduleInTicks(i, () => { fxCubes(e, q, 0.3 + i * 0.25, 10 + i * 3); fxShards(e, q, 0.3 + i * 0.2, 4) })
         }
         wsCmd(e, 'playsound minecraft:entity.warden.sonic_boom hostile @a ~ ~ ~ 3 0.7'); sndImpact(e, 0.7, 2.2)
-        wsHit(e, 9, 0.5, 7, 2.6, 0.55)
+        wsHit(e, 9, 0.5, 7, 1.2, 0.35)
       }
     } else if (act == 'stomp') {
       // telegraph: the knee comes up high and HANGS (apex window) before the slam
@@ -518,7 +521,7 @@ global.wsTick = e => {
         fxShards(e, q, 1.2, 40); fxRing(e, 2.5, WS_DARK, 2.2, 28, 0.2); fxRing(e, 4.5, WS_VIOLET, 1.6, 40, 0.2)
         e.server.scheduleInTicks(3, () => fxRing(e, 5.5, WS_DARK, 1.8, 44, 0.2))
         wsQuake(e)
-        wsHit(e, 5, -1, 15, 1.0, 0.9)
+        wsHit(e, 5, -1, 15, 0.6, 0.45)
       }
     } else if (act == 'dash') {
       // telegraph: a long low crouch with the blade drawn in (0..roar); then the explosive lunge
@@ -535,7 +538,7 @@ global.wsTick = e => {
         fxDust(e, wsLocal(e, 0, 6, -10), WS_DARK, 1.8, 0.4, 4, 0.01)    // voxel trail behind him
         fxBlade(e, 0, 48, 30, 90)                                         // the extended blade leads the charge
         if (t == (E.thrust || 12)) sndSwing(e, 0.7)
-        if (!d.getBoolean('ws_dash_hit') && wsHit(e, 4.5, 0.5, 18, 1.4, 0.4) > 0) { d.putBoolean('ws_dash_hit', true); sndImpact(e, 0.75, 2.2) }
+        if (!d.getBoolean('ws_dash_hit') && wsHit(e, 4.5, 0.5, 18, 0.7, 0.3) > 0) { d.putBoolean('ws_dash_hit', true); sndImpact(e, 0.75, 2.2) }
       }
       if (t == E.brake) {                                                // brakes on planted feet, purple burst
         let f = wsFwd(e), vy = 0; try { let v = wsVec(e.getDeltaMovement()); if (v) vy = v.y } catch (err) {}
