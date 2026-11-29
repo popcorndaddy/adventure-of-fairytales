@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" H ", " C ", " F "],
+  "key": { "H": {"item": "minecraft:honeycomb"}, "C": {"item": "minecraft:copper_ingot"}, "F": {"tag": "minecraft:wooden_fences"} },
+  "result": { "item": "mysticalbees:cross_stake" }
+}

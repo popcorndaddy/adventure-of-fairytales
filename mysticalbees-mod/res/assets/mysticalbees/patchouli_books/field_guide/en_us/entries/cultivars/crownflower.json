@@ -1,0 +1,12 @@
+{
+  "name": "Crownflower",
+  "icon": "mysticalagriculture:crownflower_seeds",
+  "category": "mysticalbees:cultivars",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Infusion Altar: $(item)Wardlace Seeds$() centre; Sovereign Pollen, Bloom Pollen, Stormbloom Essence, Ward Resin, Supremium Essence.$(br2)$(item)Crown Bee$(): Storm Bee + Ward Bee. Combs give $(item)Royal Resin$()."
+    }
+  ]
+}

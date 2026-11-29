@@ -1,0 +1,22 @@
+{
+  "type": "productivebees:bee_breeding",
+  "parent1": "productivebees:steel",
+  "parent2": "productivebees:skeletal",
+  "offspring": [
+    "mysticalbees:knightmetal"
+  ],
+  "conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "mysticalbees:knightmetal"
+    },
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "productivebees:steel"
+    },
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "productivebees:skeletal"
+    }
+  ]
+}

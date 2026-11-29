@@ -1,0 +1,23 @@
+{
+  "type": "productivebees:advanced_beehive",
+  "ingredient": "mysticalbees:rabbit",
+  "results": [
+    {
+      "item": {
+        "type": "forge:nbt",
+        "item": "productivebees:configurable_honeycomb",
+        "nbt": {
+          "EntityTag": {
+            "type": "mysticalbees:rabbit"
+          }
+        }
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "mysticalbees:rabbit"
+    }
+  ]
+}

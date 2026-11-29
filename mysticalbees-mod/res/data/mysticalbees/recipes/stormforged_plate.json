@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:netherite_ingot"
+    },
+    {
+      "item": "mysticalagradditions:insanium_ingot"
+    },
+    {
+      "item": "mysticalbees:storm_resin"
+    },
+    {
+      "item": "mysticalbees:storm_resin"
+    },
+    {
+      "item": "mysticalbees:storm_resin"
+    },
+    {
+      "item": "mysticalbees:storm_resin"
+    },
+    {
+      "item": "mysticalagriculture:stormbloom_essence"
+    },
+    {
+      "item": "mysticalagriculture:stormbloom_essence"
+    }
+  ],
+  "result": {
+    "item": "mysticalbees:stormforged_plate",
+    "count": 1
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mysticalagradditions"
+    }
+  ]
+}

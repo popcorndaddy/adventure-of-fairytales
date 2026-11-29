@@ -1,0 +1,16 @@
+{
+  "name": "Cross Stake",
+  "icon": "mysticalbees:cross_stake",
+  "category": "mysticalbees:basics",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A $(item)Cross Stake$() covers a 7x7 area. Inside it only the cross bee counts, and a crop needs several visits. When the cross is complete, half the harvest's essence becomes one special pollen."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Redstone Bee on Iron, 2 visits: $(item)Charged Pollen$()$(li)Amethyst Bee on Obsidian, 3 visits: $(item)Warding Pollen$()$(li)Storm Bee on Wardlace, 4 visits: $(item)Sovereign Pollen$()"
+    }
+  ]
+}

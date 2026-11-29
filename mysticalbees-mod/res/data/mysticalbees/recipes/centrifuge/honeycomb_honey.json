@@ -1,0 +1,32 @@
+{
+  "type": "productivebees:centrifuge",
+  "ingredient": {
+    "type": "forge:nbt",
+    "item": "productivebees:configurable_honeycomb",
+    "nbt": {
+      "EntityTag": {
+        "type": "mysticalbees:honey"
+      }
+    }
+  },
+  "outputs": [
+    {
+      "item": {
+        "item": "mysticalagriculture:honey_essence"
+      },
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": {
+        "tag": "forge:wax"
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "mysticalbees:honey"
+    }
+  ]
+}

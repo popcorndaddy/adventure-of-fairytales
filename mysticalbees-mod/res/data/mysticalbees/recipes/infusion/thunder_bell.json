@@ -1,0 +1,35 @@
+{
+  "type": "mysticalagriculture:infusion",
+  "input": {
+    "item": "minecraft:bell"
+  },
+  "ingredients": [
+    {
+      "item": "mysticalbees:stormforged_plate"
+    },
+    {
+      "item": "mysticalbees:storm_charge"
+    },
+    {
+      "item": "mysticalbees:wardweave"
+    },
+    {
+      "item": "mysticalbees:storm_charge"
+    },
+    {
+      "item": "mysticalbees:storm_charge"
+    },
+    {
+      "item": "mysticalbees:storm_charge"
+    },
+    {
+      "item": "mysticalbees:storm_charge"
+    },
+    {
+      "item": "mysticalbees:storm_charge"
+    }
+  ],
+  "result": {
+    "item": "mysticalbees:thunder_bell"
+  }
+}

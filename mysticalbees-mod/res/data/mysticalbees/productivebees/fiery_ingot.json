@@ -1,0 +1,21 @@
+{
+  "primaryColor": "#2f1d14",
+  "secondaryColor": "#f07a1a",
+  "particleColor": "#2f1d14",
+  "flowerBlock": "mysticalagriculture:fiery_ingot_crop",
+  "size": 0.85,
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "productivebees"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mysticalagriculture"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ]
+}

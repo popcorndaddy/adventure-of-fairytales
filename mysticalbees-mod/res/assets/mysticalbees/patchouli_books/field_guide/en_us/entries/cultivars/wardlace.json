@@ -1,0 +1,12 @@
+{
+  "name": "Wardlace",
+  "icon": "mysticalagriculture:wardlace_seeds",
+  "category": "mysticalbees:cultivars",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Infusion Altar: $(item)Obsidian Seeds$() centre; Warding Pollen, Bloom Pollen, amethyst shard, Imperium Essence.$(br2)$(item)Ward Bee$(): Amethyst Bee + Obsidian Bee. Combs give $(item)Ward Resin$()."
+    }
+  ]
+}

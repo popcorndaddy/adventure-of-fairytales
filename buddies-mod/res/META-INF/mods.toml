@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="aof_buddies"
+version="1.0.0"
+displayName="AOF: Buddies and Bosses"
+authors="Adventures of Fairytale"
+description='''The characters and bosses of Adventures of Fairytale: the Bunny Courier and the Gate Knight.'''
+
+[[dependencies.aof_buddies]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.aof_buddies]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.aof_buddies]]
+    modId="geckolib"
+    mandatory=true
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"

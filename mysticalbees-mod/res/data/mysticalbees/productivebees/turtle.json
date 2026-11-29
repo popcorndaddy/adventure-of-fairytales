@@ -1,0 +1,17 @@
+{
+  "primaryColor": "#4fb04a",
+  "secondaryColor": "#2f6a2a",
+  "particleColor": "#4fb04a",
+  "flowerBlock": "mysticalagriculture:turtle_crop",
+  "size": 0.85,
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "productivebees"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mysticalagriculture"
+    }
+  ]
+}

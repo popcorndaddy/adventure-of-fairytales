@@ -1,0 +1,16 @@
+{
+  "name": "The Nursery",
+  "icon": "mysticalbees:bloom_pollen",
+  "category": "mysticalbees:basics",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Bees fly to $(item)Mystical Agriculture$() crops that are at least half grown and hover over them. That pollinates the crop, and the next mature harvest rolls a bonus.$(br2)Look at a crop with Jade to see who pollinated it."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Plant $(item)Inferium$() near a regular beehive. Pollinated Inferium has a 25% chance to drop $(item)Bloom Pollen$(), which every new seed in this guide needs."
+    }
+  ]
+}

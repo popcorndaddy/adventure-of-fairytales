@@ -1,0 +1,18 @@
+{
+  "type": "productivebees:bee_breeding",
+  "parent1": "productivebees:inferium",
+  "parent2": "productivebees:mason_bee",
+  "offspring": [
+    "mysticalbees:honeybloom"
+  ],
+  "conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "mysticalbees:honeybloom"
+    },
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "productivebees:inferium"
+    }
+  ]
+}

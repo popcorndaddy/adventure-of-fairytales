@@ -1,0 +1,12 @@
+{
+  "name": "Matching Bees",
+  "icon": "mysticalbees:bloom_pollen",
+  "category": "mysticalbees:basics",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A bee that matches a crop (Iron Bee on Iron, Gold Bee on Gold, and so on) adds one extra essence: 45% on tier 1-2 crops, then 40/35/30/25% for tiers 3-6.$(br2)Every usable crop has a bee. Crops without a Productive Bees bee got a new one, bred in the $(item)Breeding Chamber$(). JEI lists the parents."
+    }
+  ]
+}

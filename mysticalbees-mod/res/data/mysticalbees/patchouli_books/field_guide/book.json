@@ -1,0 +1,10 @@
+{
+  "name": "Mystical Bees Field Guide",
+  "landing_text": "Bees and Mystical Agriculture crops, working together.$(br2)Start with $(l:mysticalbees:basics/nursery)the Nursery$(), then follow the chain to Stormforged gear.",
+  "version": 1,
+  "model": "patchouli:book_brown",
+  "show_progress": false,
+  "use_resource_pack": true,
+  "creative_tab": "mysticalbees:main",
+  "book_texture": "patchouli:textures/gui/book_brown.png"
+}

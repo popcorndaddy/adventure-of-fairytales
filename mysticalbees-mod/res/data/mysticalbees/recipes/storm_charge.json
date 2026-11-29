@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "mysticalagriculture:stormbloom_essence"
+    },
+    {
+      "item": "mysticalagriculture:stormbloom_essence"
+    },
+    {
+      "item": "mysticalbees:storm_resin"
+    },
+    {
+      "tag": "forge:dusts/redstone"
+    }
+  ],
+  "result": {
+    "item": "mysticalbees:storm_charge",
+    "count": 4
+  }
+}

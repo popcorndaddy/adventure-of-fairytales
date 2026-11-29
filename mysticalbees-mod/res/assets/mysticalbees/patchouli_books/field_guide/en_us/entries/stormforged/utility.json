@@ -1,0 +1,12 @@
+{
+  "name": "Storm Charges",
+  "icon": "mysticalbees:thunder_bell",
+  "category": "mysticalbees:stormforged",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(item)Storm Charge$() x4: 2 Stormbloom Essence + Storm Resin + redstone.$(li)4 arrows + 1 charge: 4 $(item)Stormcharged Arrows$()$(li)$(item)Thunder Bell$(): Infusion Altar, bell centre; Plate, Wardweave, 6 Storm Charges. Right-click throws back hostiles within 4 blocks."
+    }
+  ]
+}

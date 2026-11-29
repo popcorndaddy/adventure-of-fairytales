@@ -1,0 +1,32 @@
+{
+  "type": "productivebees:centrifuge",
+  "ingredient": {
+    "type": "forge:nbt",
+    "item": "productivebees:configurable_honeycomb",
+    "nbt": {
+      "EntityTag": {
+        "type": "mysticalbees:crownflower"
+      }
+    }
+  },
+  "outputs": [
+    {
+      "item": {
+        "item": "mysticalbees:royal_resin"
+      },
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": {
+        "tag": "forge:wax"
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "mysticalbees:crownflower"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "mysticalbees:royal_resin"
+    },
+    {
+      "item": "mysticalbees:royal_resin"
+    },
+    {
+      "item": "mysticalbees:royal_resin"
+    },
+    {
+      "item": "mysticalbees:royal_resin"
+    },
+    {
+      "item": "mysticalagriculture:crownflower_essence"
+    },
+    {
+      "item": "mysticalagriculture:crownflower_essence"
+    },
+    {
+      "item": "mysticalagriculture:crownflower_essence"
+    },
+    {
+      "item": "mysticalagriculture:crownflower_essence"
+    }
+  ],
+  "result": {
+    "item": "mysticalbees:royal_seal",
+    "count": 1
+  }
+}

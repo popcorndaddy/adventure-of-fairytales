@@ -1,7 +1,7 @@
 # Adventures of Fairytale
 
 A Forge 1.20.1 adventure modpack (Forge 47.4.28, 336 CurseForge mods, 12 GB RAM recommended) with its own bosses:
-**The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals).
+**The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals), plus two mods of our own: **Mystical Bees** and **AOF: Buddies and Bosses**.
 
 ## Play it
 - **New install:** download `Adventures-of-Fairytale-1.2.2.zip`, then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
@@ -21,11 +21,23 @@ To play together, use World Host (included) or a LAN world.
 - **Testing:** creative mode has an *Ancient Gatekeeper Spawn Egg*.
 
 ## The Gate Knight
-- An ancient dark knight, about 8.4 blocks tall, 600 HP, a little faster than a walking player.
+- Part of **AOF: Buddies and Bosses**. An ancient dark knight, about 5.5 blocks tall, 600 HP, a little faster than a walking player.
 - **Attacks:** a low sweep (~5 blocks), a stomp that heaves the ground up around him (~6 damage within 6 blocks), a two-handed dash (~10 blocks), a palm shockwave that throws you 5-6 blocks back, and a raised-sword guard that stops arrows from the front.
 - **At half health** he kneels, invincible, while 9 wither skeletons rise around him. When every one is dead he stands, roars and burns brighter (faster, harder hitting).
 - Magic does 15% damage; harmful potion effects don't take hold. He dies kneeling on his sword and crumbles to dust.
-- **Spawn:** *Gate Knight Spawn Egg* (Spawn Eggs tab) or `/summon aof_gateknight:gate_knight`.
+- **Spawn:** *Gate Knight Spawn Egg* (AOF: Buddies and Bosses tab) or `/summon aof_buddies:gate_knight`. Gate Knights in worlds made with the old `aof_gateknight` mod carry over.
+
+## AOF: Buddies and Bosses
+The pack's own characters and bosses in one mod (`aof_buddies`).
+- **Bunny Courier:** a small companion (about 1.5 blocks tall with his ears). Tame him with carrots; right-click to make him sit or follow. *Bunny Courier Spawn Egg* in the mod's creative tab.
+- **The Gate Knight** (above).
+
+## Mystical Bees
+A Mystical Agriculture + Productive Bees add-on (`mysticalbees`). Search "mystical bees" in JEI to see everything.
+- **New bees** come only from breeding, each with its own spawn egg.
+- **Cultivars:** Honeybloom, Stormbloom, Wardlace and Crownflower seeds. Bees that work Mystical Agriculture crops make pollens, and a **Cross Stake** (3 blocks tall) between two crops lets bees cross them.
+- **Stormforged gear** is the end of the line and the strongest set in the pack: armor, sword, bow and Stormcharged Arrows. Hits chain small bolts of lightning between nearby enemies.
+- Jade shows crop and cross progress.
 
 ## The Withered Sentinel
 A KubeJS boss (`overrides/kubejs/*/bosses/`) who comes out of newly lit Nether portals. Development renders are in `dev/sentinel_knight/`.
@@ -38,7 +50,8 @@ A KubeJS boss (`overrides/kubejs/*/bosses/`) who comes out of newly lit Nether p
 | `Adventures-of-Fairytale-1.2.2.zip` | the importable pack. `1.1.0` is an older release. |
 | `gatekeeper-mod/` | the Ancient Gatekeeper mod source (Forge + GeckoLib). `gradlew build`; tests with `gradlew runGameTestServer`. |
 | `gatekeeper-art/` | the Gatekeeper's Blender model, rig, animations, videos, Unity export and pipeline |
-| `gateknight-mod/` | the Gate Knight mod source and assets (Forge + GeckoLib), with GameTests |
+| `buddies-mod/` | AOF: Buddies and Bosses source and assets (Forge + GeckoLib): the Bunny Courier and the Gate Knight. `bb2geo.py` converts Blockbench models to GeckoLib. |
+| `mysticalbees-mod/` | Mystical Bees source and assets (Forge; Mystical Agriculture, Productive Bees, Jade, Iron's Spellbooks) |
 | `dev/` | work files that aren't part of the pack |
 | `tools/export-pack.ps1` | re-exports the CurseForge instance as a pack zip |
 

@@ -1,0 +1,17 @@
+{
+  "primaryColor": "#443626",
+  "secondaryColor": "#d8d8d8",
+  "particleColor": "#443626",
+  "flowerBlock": "mysticalagriculture:cow_crop",
+  "size": 0.85,
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "productivebees"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mysticalagriculture"
+    }
+  ]
+}

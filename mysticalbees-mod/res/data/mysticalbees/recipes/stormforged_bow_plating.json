@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "mysticalbees:stormforged_plate"
+    },
+    {
+      "item": "mysticalbees:stormforged_plate"
+    },
+    {
+      "item": "mysticalbees:wardweave"
+    },
+    {
+      "item": "mysticalbees:wardweave"
+    },
+    {
+      "item": "mysticalbees:wardweave"
+    }
+  ],
+  "result": {
+    "item": "mysticalbees:stormforged_bow_plating",
+    "count": 1
+  }
+}

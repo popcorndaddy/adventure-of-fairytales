@@ -1,0 +1,16 @@
+{
+  "name": "Honeybloom",
+  "icon": "mysticalagriculture:honeybloom_seeds",
+  "category": "mysticalbees:cultivars",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Infusion Altar: $(item)Inferium Seeds$() in the centre with Bloom Pollen, honeycomb and Prudentium Essence around it.$(br2)Regular bees on Honeybloom drop Bloom Pollen 40% of the time. Craft its essence with a dandelion for the $(item)Honeybloom Flower$()."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(item)Honeybloom Bee$(): Inferium Bee + Mason Bee. Its combs centrifuge into $(item)Nursery Wax$()."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "productivebees:bee_breeding",
+  "parent1": "productivebees:silky",
+  "parent2": "productivebees:zombie",
+  "offspring": [
+    "mysticalbees:spider"
+  ],
+  "conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "mysticalbees:spider"
+    },
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "productivebees:silky"
+    },
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "productivebees:zombie"
+    }
+  ]
+}
