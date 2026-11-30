@@ -11,6 +11,7 @@ EntityJSEvents.addGoalSelectors('kubejs:withered_sentinel', e => {
 
 // EntityJS names the target-goal event 'addGoals'
 EntityJSEvents.addGoals('kubejs:withered_sentinel', e => {
-  e.hurtByTarget(1, [], false, [])
-  e.nearestAttackableTarget(2, $WsPlayer, 10, true, false, p => !p.isCreative() && !p.isSpectator())
+  // players first, found even without line of sight, checked every tick; anything that hurts him comes second
+  e.nearestAttackableTarget(1, $WsPlayer, 1, false, false, p => !p.isCreative() && !p.isSpectator())
+  e.hurtByTarget(2, [], false, [])
 })

@@ -14,6 +14,8 @@ PX = 1 / 16
 ORDER = [("awaken", 1, "AWAKEN"), ("idle", 1, "IDLE"), ("idle_combat", 1, "COMBAT STANCE"), ("walk", 2, "WALK"),
          ("sweep", 1, "SWEEP"), ("push", 1, "PUSH"), ("stomp", 1, "STOMP"), ("dash", 1, "DASH"),
          ("summon_start", 1, "SUMMON"), ("summon_loop", 1, "SUMMON - channelling"), ("summon_end", 1, "SUMMON - release"), ("death", 1, "DEATH")]
+if "--no-summon" in args:
+    ORDER = [o for o in ORDER if not o[0].startswith("summon")]
 if "--only" in args:   # e.g. --only sweep,dash : those clips, at full speed then half speed
     pick = args[args.index("--only") + 1].split(",")
     ORDER = [(n, 1, n.upper()) for n in pick] + [(n, 1, n.upper() + " (half speed)") for n in pick]
