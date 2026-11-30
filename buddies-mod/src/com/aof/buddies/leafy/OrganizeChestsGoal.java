@@ -276,6 +276,10 @@ public class OrganizeChestsGoal extends Goal {
 
     static String key(ItemStack s) {
         var id = ForgeRegistries.ITEMS.getKey(s.getItem());
+        // gear and other single items (swords, armor, tools, potions, books...) group by item type alone:
+        // durability, enchantments and affixes don't split them up. Stackables keep their NBT, since only
+        // matching stacks can merge in a chest anyway.
+        if (s.getMaxStackSize() == 1 || s.isDamageableItem()) return String.valueOf(id);
         return s.hasTag() ? id + s.getTag().toString() : String.valueOf(id);
     }
 
