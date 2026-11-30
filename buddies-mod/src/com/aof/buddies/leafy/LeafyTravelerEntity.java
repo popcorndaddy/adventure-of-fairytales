@@ -53,10 +53,16 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     private static final String A = "animation.leafy_traveler.";
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop(A + "friendly_idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop(A + "friendly_walk");
-    private static final RawAnimation HIDE = RawAnimation.begin().thenPlay(A + "startled").thenPlay(A + "hide").thenLoop(A + "hidden_idle");
-    private static final RawAnimation PEEK = RawAnimation.begin().thenPlay(A + "peek_out");
+    // startled and hide are "hold on last frame" in the model file; played that way the chain would stop on them,
+    // so both are forced to play once and hand over to the next stage
+    private static final RawAnimation HIDE = RawAnimation.begin()
+            .then(A + "startled", software.bernie.geckolib.core.animation.Animation.LoopType.PLAY_ONCE)
+            .then(A + "hide", software.bernie.geckolib.core.animation.Animation.LoopType.PLAY_ONCE)
+            .thenLoop(A + "hidden_idle");
+    private static final RawAnimation PEEK = RawAnimation.begin().then(A + "peek_out", software.bernie.geckolib.core.animation.Animation.LoopType.PLAY_ONCE);
     private static final RawAnimation SEARCH = RawAnimation.begin().thenLoop(A + "search_chest");
-    static final int PEEK_TICKS = 140;               // peek_out is 6.96 s
+    static final int PEEK_TICKS = 140;
+    static final int HIDE_TICKS = 130;             // startled + crawling in: let it finish before peeking out               // peek_out is 6.96 s
 
     private static final Ingredient BERRIES = Ingredient.of(Items.SWEET_BERRIES, Items.GLOW_BERRIES);
     private static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(LeafyTravelerEntity.class, EntityDataSerializers.INT);
@@ -67,7 +73,7 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     /** The real backpack stack. Sophisticated Backpacks writes into it directly; a copy goes to clients. */
     private ItemStack backpack = ItemStack.EMPTY;
-    private int calmTicks, peekTicks, waveCooldown = 100, syncTicks;
+    private int calmTicks, hiddenTicks, peekTicks, waveCooldown = 100, syncTicks;
     private BlockPos home;
 
     public LeafyTravelerEntity(EntityType<? extends TamableAnimal> type, Level level) { super(type, level); }
@@ -152,12 +158,13 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
             boolean danger = threatened();
             int st = getState();
             if (danger && st != HIDDEN) {
-                entityData.set(STATE, HIDDEN); calmTicks = 0; navigation.stop(); setWorking(false);
+                entityData.set(STATE, HIDDEN); calmTicks = 0; hiddenTicks = 0; navigation.stop(); setWorking(false);
                 playSound(SoundEvents.AZALEA_LEAVES_BREAK, 0.8f, 1.4f);
-            } else if (!danger && st == HIDDEN && (calmTicks += 5) >= 40) {
+            } else if (!danger && st == HIDDEN && (calmTicks += 5) >= 40 && hiddenTicks >= HIDE_TICKS) {
                 entityData.set(STATE, PEEKING); peekTicks = PEEK_TICKS;
             }
         }
+        if (getState() == HIDDEN) hiddenTicks++;
         if (getState() == PEEKING && --peekTicks <= 0) entityData.set(STATE, FRIENDLY);
         if (isHiding()) { navigation.stop(); setDeltaMovement(getDeltaMovement().multiply(0, 1, 0)); }
 

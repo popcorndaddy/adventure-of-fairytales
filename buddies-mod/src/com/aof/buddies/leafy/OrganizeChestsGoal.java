@@ -28,9 +28,9 @@ public class OrganizeChestsGoal extends Goal {
     private static final int FOLLOW_RADIUS = 8, TIMEOUT = 300;
     private final LeafyTravelerEntity leafy;
     private final Map<Long, Long> lastVisit = new HashMap<>();
-    private BlockPos target;
+    private BlockPos target, stand;
     private int ticks, phase, nextScan;
-    private boolean finished;   // phase 0 walking, 1 opening, 2 sorting
+    private boolean finished, lidOpen;   // phase 0 walking, 1 opening, 2 sorting
 
     public OrganizeChestsGoal(LeafyTravelerEntity leafy) {
         this.leafy = leafy;
@@ -61,12 +61,13 @@ public class OrganizeChestsGoal extends Goal {
     @Override
     public void start() {
         ticks = 0; phase = 0; finished = false;
-        leafy.getNavigation().moveTo(target.getX() + 0.5, target.getY(), target.getZ() + 0.5, 1.0);
+        stand = standSpot(target);
+        leafy.getNavigation().moveTo(stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, 1.0);
     }
 
     @Override
     public void stop() {
-        if (phase >= 1 && target != null) lid(target, false);
+        if (lidOpen && target != null) lid(target, false);
         leafy.setWorking(false);
         if (target != null) lastVisit.put(target.asLong(), leafy.level().getGameTime());
         target = null; phase = 0;
@@ -78,18 +79,23 @@ public class OrganizeChestsGoal extends Goal {
     @Override
     public void tick() {
         ticks++;
-        leafy.getLookControl().setLookAt(target.getX() + 0.5, target.getY() + 0.5, target.getZ() + 0.5);
-        double d = leafy.position().distanceToSqr(target.getX() + 0.5, target.getY(), target.getZ() + 0.5);
+        double cx = target.getX() + 0.5, cz = target.getZ() + 0.5;
         if (phase == 0) {
-            if (d < 2.6 * 2.6) {
+            leafy.getLookControl().setLookAt(cx, target.getY() + 0.5, cz);
+            double dx = leafy.getX() - (stand.getX() + 0.5), dz = leafy.getZ() - (stand.getZ() + 0.5);
+            boolean there = dx * dx + dz * dz < 0.45 * 0.45 && Math.abs(leafy.getY() - stand.getY()) < 1.1;
+            boolean closeEnough = leafy.getNavigation().isDone() && leafy.position().distanceToSqr(cx, target.getY(), cz) < 2.2 * 2.2;
+            if (there || closeEnough) {
                 leafy.getNavigation().stop();
-                phase = 1; ticks = Math.min(ticks, TIMEOUT - 120);
+                phase = 1; ticks = Math.min(ticks, TIMEOUT - 140);
+                face(cx, cz);
                 leafy.triggerAnim("main", "open_chest");
-                lid(target, true);
-            } else if (ticks % 20 == 0) leafy.getNavigation().moveTo(target.getX() + 0.5, target.getY(), target.getZ() + 0.5, 1.0);
+            } else if (ticks % 20 == 0) leafy.getNavigation().moveTo(stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, 1.0);
             return;
         }
+        face(cx, cz);
         if (phase == 1) {
+            if (ticks % 10 == 0 && !lidOpen) lid(target, true);   // the lid comes up as his hands reach it
             if (ticks % 24 == 0) { phase = 2; leafy.setWorking(true); }
             return;
         }
@@ -99,6 +105,47 @@ public class OrganizeChestsGoal extends Goal {
         boolean moved = chest != null && LeafyBackpacks.moveOneMatching(leafy.getBackpack(), chest);
         if (moved) leafy.playSound(SoundEvents.BUNDLE_INSERT, 0.6f, 0.9f + leafy.getRandom().nextFloat() * 0.3f);
         else { leafy.sparkle(); finished = true; }    // done with this chest
+    }
+
+    /** Turns him square to the chest. */
+    private void face(double x, double z) {
+        float yaw = (float) (net.minecraft.util.Mth.atan2(z - leafy.getZ(), x - leafy.getX()) * (180 / Math.PI)) - 90f;
+        leafy.setYRot(yaw); leafy.yBodyRot = yaw; leafy.yHeadRot = yaw;
+        leafy.getLookControl().setLookAt(x, target.getY() + 0.6, z);
+    }
+
+    /** The block in front of the chest's opening; failing that, any open side he can stand on. */
+    private BlockPos standSpot(BlockPos chest) {
+        var level = leafy.level();
+        var state = level.getBlockState(chest);
+        java.util.List<net.minecraft.core.Direction> order = new java.util.ArrayList<>();
+        for (var prop : state.getProperties())
+            if (prop instanceof net.minecraft.world.level.block.state.properties.DirectionProperty dp && prop.getName().equals("facing")) {
+                var d = state.getValue(dp);
+                if (d.getAxis().isHorizontal()) order.add(d);
+            }
+        boolean hasFront = !order.isEmpty();
+        for (var d : net.minecraft.core.Direction.Plane.HORIZONTAL) if (!order.contains(d)) order.add(d);
+        BlockPos best = null; double bestD = Double.MAX_VALUE;
+        for (int i = 0; i < order.size(); i++) {
+            BlockPos p = chest.relative(order.get(i));
+            for (int dy : new int[]{0, -1, 1}) {
+                BlockPos q = p.above(dy);
+                if (!standable(q)) continue;
+                if (i == 0 && hasFront && dy == 0) return q;          // the front is free: go there
+                double d = q.distSqr(leafy.blockPosition());
+                if (d < bestD) { bestD = d; best = q; }
+                break;
+            }
+        }
+        return best != null ? best : chest.relative(order.get(0));
+    }
+
+    private boolean standable(BlockPos p) {
+        var level = leafy.level();
+        return level.getBlockState(p).getCollisionShape(level, p).isEmpty()
+                && level.getBlockState(p.above()).getCollisionShape(level, p.above()).isEmpty()
+                && level.getBlockState(p.below()).isFaceSturdy(level, p.below(), net.minecraft.core.Direction.UP);
     }
 
     // ------------------------------------------------------------------ chests
@@ -148,18 +195,30 @@ public class OrganizeChestsGoal extends Goal {
         return be == null || !isStorage(be) ? null : be.getCapability(ForgeCapabilities.ITEM_HANDLER, null).orElse(null);
     }
 
+    /** Opens or closes the chest the way a player would: the lid (or barrel) moves for everyone, with its sound. */
     private void lid(BlockPos p, boolean open) {
+        lidOpen = open;
         var level = leafy.level();
         var state = level.getBlockState(p);
         BlockEntity be = level.getBlockEntity(p);
         if (be instanceof ChestBlockEntity) {
             level.blockEvent(p, state.getBlock(), 1, open ? 1 : 0);
-            level.playSound(null, p, open ? SoundEvents.CHEST_OPEN : SoundEvents.CHEST_CLOSE, SoundSource.BLOCKS, 0.5f, 1.0f);
-        } else if (be instanceof BarrelBlockEntity && state.hasProperty(net.minecraft.world.level.block.BarrelBlock.OPEN)) {
-            level.setBlock(p, state.setValue(net.minecraft.world.level.block.BarrelBlock.OPEN, open), 3);
-            level.playSound(null, p, open ? SoundEvents.BARREL_OPEN : SoundEvents.BARREL_CLOSE, SoundSource.BLOCKS, 0.5f, 1.0f);
-        } else {
-            level.playSound(null, p, open ? SoundEvents.CHEST_OPEN : SoundEvents.CHEST_CLOSE, SoundSource.BLOCKS, 0.4f, 1.1f);
+            if (state.hasProperty(net.minecraft.world.level.block.ChestBlock.TYPE)
+                    && state.getValue(net.minecraft.world.level.block.ChestBlock.TYPE) != net.minecraft.world.level.block.state.properties.ChestType.SINGLE) {
+                BlockPos other = p.relative(net.minecraft.world.level.block.ChestBlock.getConnectedDirection(state));
+                level.blockEvent(other, level.getBlockState(other).getBlock(), 1, open ? 1 : 0);
+            }
+            level.playSound(null, p, open ? SoundEvents.CHEST_OPEN : SoundEvents.CHEST_CLOSE, SoundSource.BLOCKS, 0.5f, 0.95f + leafy.getRandom().nextFloat() * 0.1f);
+            return;
         }
+        boolean barrel = false;
+        for (var prop : state.getProperties())
+            if (prop instanceof net.minecraft.world.level.block.state.properties.BooleanProperty bp && prop.getName().equals("open")) {
+                level.setBlock(p, state.setValue(bp, open), 3);
+                barrel = true;
+            }
+        if (be != null && ModList.get().isLoaded("sophisticatedstorage")) StorageLids.set(level, p, be, open);
+        level.playSound(null, p, barrel ? (open ? SoundEvents.BARREL_OPEN : SoundEvents.BARREL_CLOSE)
+                : (open ? SoundEvents.CHEST_OPEN : SoundEvents.CHEST_CLOSE), SoundSource.BLOCKS, 0.5f, 0.95f + leafy.getRandom().nextFloat() * 0.1f);
     }
 }
