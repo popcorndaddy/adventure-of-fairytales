@@ -7,9 +7,12 @@
  "entity.aof_buddies.leafy_traveler": "Leafy Traveler",
  "item.aof_buddies.leafy_traveler_spawn_egg": "Leafy Traveler Spawn Egg",
  "item.aof_buddies.traveler_staff": "Traveler's Staff",
- "tooltip.aof_buddies.traveler_staff": "Right-click your Leafy Traveler to switch between Follow, Stay and Organize.",
+ "tooltip.aof_buddies.traveler_staff": "Right-click your Leafy Traveler to switch between Follow, Stay and Organize. Following, he only unpacks into chests players placed.",
  "message.aof_buddies.leafy.mode.follow": "Following you",
  "message.aof_buddies.leafy.mode.stay": "Staying here",
  "message.aof_buddies.leafy.mode.organize": "Organizing the chests around here",
- "message.aof_buddies.leafy.no_backpack": "He has no backpack. Sneak + right-click him with one."
+ "message.aof_buddies.leafy.no_backpack": "He has no backpack. Sneak + right-click him with one.",
+ "item.aof_buddies.sorting_charm": "Sorting Charm",
+ "tooltip.aof_buddies.sorting_charm": "Give it to your Leafy Traveler. While organizing, he tidies every chest around him, gathering each item into the chest that holds most of it.",
+ "message.aof_buddies.leafy.charm_on": "He'll sort every chest around his spot while organizing"
 }

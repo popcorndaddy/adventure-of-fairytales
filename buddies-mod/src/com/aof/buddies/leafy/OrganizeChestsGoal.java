@@ -12,6 +12,8 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.items.ItemHandlerHelper;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.EnumSet;
@@ -30,7 +32,9 @@ public class OrganizeChestsGoal extends Goal {
     private final Map<Long, Long> lastVisit = new HashMap<>();
     private BlockPos target, stand;
     private int ticks, phase, nextScan;
-    private boolean finished, lidOpen;   // phase 0 walking, 1 opening, 2 sorting
+    private boolean finished, lidOpen;
+    private enum Job { DEPOSIT, COLLECT }
+    private Job job = Job.DEPOSIT;   // phase 0 walking, 1 opening, 2 sorting
 
     public OrganizeChestsGoal(LeafyTravelerEntity leafy) {
         this.leafy = leafy;
@@ -102,7 +106,7 @@ public class OrganizeChestsGoal extends Goal {
         // sorting: one stack every few ticks so it reads as him digging through the pack
         if (ticks % 6 != 0) return;
         IItemHandler chest = handler(target);
-        boolean moved = chest != null && LeafyBackpacks.moveOneMatching(leafy.getBackpack(), chest);
+        boolean moved = chest != null && workOnce(chest);
         if (moved) leafy.playSound(SoundEvents.BUNDLE_INSERT, 0.6f, 0.9f + leafy.getRandom().nextFloat() * 0.3f);
         else { leafy.sparkle(); finished = true; }    // done with this chest
     }
@@ -148,14 +152,27 @@ public class OrganizeChestsGoal extends Goal {
                 && level.getBlockState(p.below()).isFaceSturdy(level, p.below(), net.minecraft.core.Direction.UP);
     }
 
-    // ------------------------------------------------------------------ chests
+    // ------------------------------------------------------------------ planning
+    /**
+     * Picks the next job.
+     * DEPOSIT: carry backpack items to the chest that is their home.
+     * COLLECT (sorting charm, Organize only): pick up stacks sitting in a chest that isn't their home.
+     * An item's home is the chest that holds most of it; once chosen it only moves if that chest runs out,
+     * so he never shuffles the same stack back and forth.
+     */
     private BlockPos findChest() {
         ServerLevel level = (ServerLevel) leafy.level();
         boolean organize = leafy.getMode() == LeafyTravelerEntity.Mode.ORGANIZE;
         BlockPos centre = organize ? leafy.getHome() : leafy.blockPosition();
         int r = organize ? HOME_RADIUS : FOLLOW_RADIUS;
         long now = level.getGameTime();
-        BlockPos best = null; double bestD = Double.MAX_VALUE;
+        IItemHandler bp = LeafyBackpacks.inventory(leafy.getBackpack());
+        if (bp == null) return null;
+
+        // every storage block he may use, and what's in it
+        Map<Long, IItemHandler> chests = new HashMap<>();
+        Map<String, Map<Long, Integer>> counts = new HashMap<>();
+        PlacedStorage placed = PlacedStorage.get(level);
         for (int cx = (centre.getX() - r) >> 4; cx <= (centre.getX() + r) >> 4; cx++)
             for (int cz = (centre.getZ() - r) >> 4; cz <= (centre.getZ() + r) >> 4; cz++) {
                 LevelChunk ch = level.getChunkSource().getChunkNow(cx, cz);
@@ -163,17 +180,133 @@ public class OrganizeChestsGoal extends Goal {
                 for (Map.Entry<BlockPos, BlockEntity> e : ch.getBlockEntities().entrySet()) {
                     BlockPos p = e.getKey();
                     if (Math.abs(p.getX() - centre.getX()) > r || Math.abs(p.getZ() - centre.getZ()) > r || Math.abs(p.getY() - centre.getY()) > 6) continue;
-                    if (!isStorage(e.getValue())) continue;
-                    Long last = lastVisit.get(p.asLong());
-                    if (last != null && now - last < 200) continue;
+                    if (!isStorage(e.getValue()) || isLoot(e.getValue())) continue;
+                    // following you, he only touches storage a player put down; organizing, everything in his area
+                    if (!organize && !placed.contains(p)) continue;
                     IItemHandler h = handler(p);
-                    if (h == null || !LeafyBackpacks.hasMatching(leafy.getBackpack(), h)) continue;
-                    if (claimedByAnother(p)) continue;
-                    double d = p.distSqr(leafy.blockPosition());
-                    if (d < bestD) { bestD = d; best = p.immutable(); }
+                    if (h == null) continue;
+                    chests.put(p.asLong(), h);
+                    for (int i = 0; i < h.getSlots(); i++) {
+                        ItemStack s = h.getStackInSlot(i);
+                        if (!s.isEmpty()) counts.computeIfAbsent(key(s), k -> new HashMap<>()).merge(p.asLong(), s.getCount(), Integer::sum);
+                    }
                 }
             }
+        if (chests.isEmpty()) return null;
+
+        // settle each item's home
+        Map<String, Long> homes = leafy.homes();
+        homes.keySet().removeIf(k -> !counts.containsKey(k) && !inBackpack(bp, k));
+        for (var e : counts.entrySet()) {
+            Long cur = homes.get(e.getKey());
+            if (cur != null && chests.containsKey(cur) && e.getValue().getOrDefault(cur, 0) > 0) continue;
+            if (cur != null && chests.containsKey(cur) && inBackpack(bp, e.getKey())) continue;   // he's mid-delivery
+            homes.put(e.getKey(), e.getValue().entrySet().stream().max(Map.Entry.comparingByValue()).get().getKey());
+        }
+
+        // 1. deliver what he's carrying
+        BlockPos best = null; double bestD = Double.MAX_VALUE;
+        for (int i = 0; i < bp.getSlots(); i++) {
+            ItemStack s = bp.getStackInSlot(i);
+            if (s.isEmpty()) continue;
+            Long home = homes.get(key(s));
+            if (home == null || !chests.containsKey(home)) continue;
+            BlockPos p = BlockPos.of(home);
+            if (recent(p, now) || claimedByAnother(p)) continue;
+            if (!ItemHandlerHelper.insertItemStacked(chests.get(home), s.copyWithCount(1), true).isEmpty()) continue;
+            double d = p.distSqr(leafy.blockPosition());
+            if (d < bestD) { bestD = d; best = p; }
+        }
+        if (best != null) { job = Job.DEPOSIT; return best; }
+
+        // 2. with the charm: fetch strays from chests that aren't their home
+        if (!organize || !leafy.hasCharm() || !hasRoom(bp)) return null;
+        for (var e : chests.entrySet()) {
+            BlockPos p = BlockPos.of(e.getKey());
+            if (recent(p, now) || claimedByAnother(p)) continue;
+            IItemHandler h = e.getValue();
+            for (int i = 0; i < h.getSlots(); i++) {
+                ItemStack s = h.getStackInSlot(i);
+                Long home = s.isEmpty() ? null : homes.get(key(s));
+                if (home == null || home.longValue() == e.getKey().longValue() || !chests.containsKey(home)) continue;
+                if (!ItemHandlerHelper.insertItemStacked(chests.get(home), s.copyWithCount(1), true).isEmpty()) continue;   // its home is full
+                double d = p.distSqr(leafy.blockPosition());
+                if (d < bestD) { bestD = d; best = p; }
+                break;
+            }
+        }
+        if (best != null) job = Job.COLLECT;
         return best;
+    }
+
+    /** One step of the current job: true if something moved. */
+    private boolean workOnce(IItemHandler chest) {
+        IItemHandler bp = LeafyBackpacks.inventory(leafy.getBackpack());
+        if (bp == null) return false;
+        Map<String, Long> homes = leafy.homes();
+        long here = target.asLong();
+        if (job == Job.DEPOSIT) {
+            for (int i = 0; i < bp.getSlots(); i++) {
+                ItemStack s = bp.getStackInSlot(i);
+                if (s.isEmpty() || !Long.valueOf(here).equals(homes.get(key(s)))) continue;
+                if (move(bp, i, chest)) return true;
+            }
+            return false;
+        }
+        for (int i = 0; i < chest.getSlots(); i++) {
+            ItemStack s = chest.getStackInSlot(i);
+            Long home = s.isEmpty() ? null : homes.get(key(s));
+            if (home == null || home == here) continue;
+            if (move(chest, i, bp)) return true;
+        }
+        return false;
+    }
+
+    private static boolean move(IItemHandler from, int slot, IItemHandler to) {
+        ItemStack s = from.getStackInSlot(slot);
+        ItemStack out = from.extractItem(slot, Math.min(s.getCount(), s.getMaxStackSize()), true);
+        if (out.isEmpty()) return false;
+        int fits = out.getCount() - ItemHandlerHelper.insertItemStacked(to, out, true).getCount();
+        if (fits <= 0) return false;
+        ItemStack real = from.extractItem(slot, fits, false);
+        ItemStack left = ItemHandlerHelper.insertItemStacked(to, real, false);
+        if (!left.isEmpty()) from.insertItem(slot, left, false);
+        return true;
+    }
+
+    static String key(ItemStack s) {
+        var id = ForgeRegistries.ITEMS.getKey(s.getItem());
+        return s.hasTag() ? id + s.getTag().toString() : String.valueOf(id);
+    }
+
+    private static boolean inBackpack(IItemHandler bp, String k) {
+        for (int i = 0; i < bp.getSlots(); i++) { ItemStack s = bp.getStackInSlot(i); if (!s.isEmpty() && key(s).equals(k)) return true; }
+        return false;
+    }
+
+    private static boolean hasRoom(IItemHandler bp) {
+        for (int i = 0; i < bp.getSlots(); i++) if (bp.getStackInSlot(i).isEmpty()) return true;
+        return false;
+    }
+
+    private boolean recent(BlockPos p, long now) {
+        Long last = lastVisit.get(p.asLong());
+        return last != null && now - last < 100;
+    }
+
+    /** Dungeon and structure chests that haven't been looted yet, and Lootr chests, are never touched. */
+    private static final java.lang.reflect.Field LOOT_TABLE = lootField();
+    private static java.lang.reflect.Field lootField() {
+        try { return net.minecraftforge.fml.util.ObfuscationReflectionHelper.findField(net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity.class, "f_59605_"); }
+        catch (Exception e) { return null; }
+    }
+
+    static boolean isLoot(BlockEntity be) {
+        if (be instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity r && LOOT_TABLE != null) {
+            try { if (LOOT_TABLE.get(r) != null) return true; } catch (IllegalAccessException ignored) {}
+        }
+        var key = ForgeRegistries.BLOCK_ENTITY_TYPES.getKey(be.getType());
+        return key != null && key.getNamespace().equals("lootr");
     }
 
     /** Two travelers never work the same chest at once. */

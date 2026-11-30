@@ -58,6 +58,9 @@ public class BuddiesMod {
     public static final RegistryObject<Item> TRAVELER_STAFF = ITEMS.register("traveler_staff",
             () -> new com.aof.buddies.leafy.TravelerStaffItem(new Item.Properties()));
 
+    public static final RegistryObject<Item> SORTING_CHARM = ITEMS.register("sorting_charm",
+            () -> new com.aof.buddies.leafy.SortingCharmItem(new Item.Properties()));
+
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.aof_buddies"))
             .icon(() -> new ItemStack(BUNNY_COURIER_SPAWN_EGG.get()))

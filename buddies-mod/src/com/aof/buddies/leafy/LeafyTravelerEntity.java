@@ -68,6 +68,7 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     private static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(LeafyTravelerEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> MODE = SynchedEntityData.defineId(LeafyTravelerEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> WORKING = SynchedEntityData.defineId(LeafyTravelerEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> CHARM = SynchedEntityData.defineId(LeafyTravelerEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<ItemStack> BACKPACK = SynchedEntityData.defineId(LeafyTravelerEntity.class, EntityDataSerializers.ITEM_STACK);
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
@@ -75,6 +76,10 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     private ItemStack backpack = ItemStack.EMPTY;
     private int calmTicks, hiddenTicks, peekTicks, waveCooldown = 100, syncTicks;
     private BlockPos home;
+    /** Item -> the chest it lives in, for the sorting charm. */
+    private final java.util.Map<String, Long> homes = new java.util.HashMap<>();
+    public java.util.Map<String, Long> homes() { return homes; }
+    public boolean hasCharm() { return entityData.get(CHARM); }
 
     public LeafyTravelerEntity(EntityType<? extends TamableAnimal> type, Level level) { super(type, level); }
 
@@ -89,6 +94,7 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
         entityData.define(MODE, Mode.FOLLOW.ordinal());
         entityData.define(WORKING, false);
         entityData.define(BACKPACK, ItemStack.EMPTY);
+        entityData.define(CHARM, false);
     }
 
     @Override
@@ -151,6 +157,12 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     }
 
     @Override
+    public void tick() {
+        super.tick();
+        if (isTame() && ModList.get().isLoaded("sophisticatedbackpacks")) LeafyBackpacks.tickUpgrades(this);
+    }
+
+    @Override
     public void aiStep() {
         super.aiStep();
         if (level().isClientSide) return;
@@ -177,6 +189,8 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
                 waveCooldown = 900 + random.nextInt(600);
             }
         }
+        if (hasCharm() && tickCount % 50 == 0 && level() instanceof ServerLevel sl)
+            sl.sendParticles(ParticleTypes.WAX_ON, getX(), getY() + 0.9, getZ(), 1, 0.25, 0.2, 0.25, 0);
         // keep clients' copy of the backpack in step with what Sophisticated Backpacks wrote into it
         if (++syncTicks >= 40) {
             syncTicks = 0;
@@ -218,7 +232,27 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
             if (!client) { if (!player.getAbilities().instabuild) held.shrink(1); heal(6); }
             return InteractionResult.sidedSuccess(client);
         }
+        if (held.getItem() instanceof SortingCharmItem) {
+            if (hasCharm()) return InteractionResult.PASS;
+            if (!client) {
+                if (!player.getAbilities().instabuild) held.shrink(1);
+                entityData.set(CHARM, true);
+                playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 1f, 1.2f);
+                sparkle();
+                player.displayClientMessage(Component.translatable("message.aof_buddies.leafy.charm_on"), true);
+            }
+            return InteractionResult.sidedSuccess(client);
+        }
         boolean sb = ModList.get().isLoaded("sophisticatedbackpacks");
+        if (player.isShiftKeyDown() && held.isEmpty() && backpack.isEmpty() && hasCharm()) {
+            if (!client) {
+                entityData.set(CHARM, false);
+                ItemStack charm = new ItemStack(BuddiesMod.SORTING_CHARM.get());
+                if (!player.getInventory().add(charm)) spawnAtLocation(charm);
+                playSound(SoundEvents.AMETHYST_BLOCK_STEP, 1f, 0.9f);
+            }
+            return InteractionResult.sidedSuccess(client);
+        }
         if (player.isShiftKeyDown()) {
             if (!sb) return InteractionResult.PASS;
             if (!held.isEmpty() && !LeafyBackpacks.isBackpack(held)) return InteractionResult.PASS;
@@ -243,6 +277,7 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     protected void dropCustomDeathLoot(DamageSource src, int looting, boolean hit) {
         super.dropCustomDeathLoot(src, looting, hit);
         if (!backpack.isEmpty()) { spawnAtLocation(backpack); backpack = ItemStack.EMPTY; }
+        if (hasCharm()) { spawnAtLocation(new ItemStack(BuddiesMod.SORTING_CHARM.get())); entityData.set(CHARM, false); }
     }
 
     @Override public boolean isFood(ItemStack stack) { return false; }
@@ -257,6 +292,10 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
         tag.putInt("LeafyMode", getMode().ordinal());
         if (!backpack.isEmpty()) tag.put("Backpack", backpack.save(new CompoundTag()));
         if (home != null) tag.putLong("Home", home.asLong());
+        tag.putBoolean("SortingCharm", hasCharm());
+        CompoundTag h = new CompoundTag();
+        homes.forEach(h::putLong);
+        tag.put("ItemHomes", h);
     }
 
     @Override
@@ -264,6 +303,10 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
         super.readAdditionalSaveData(tag);
         setBackpack(tag.contains("Backpack") ? ItemStack.of(tag.getCompound("Backpack")) : ItemStack.EMPTY);
         entityData.set(MODE, tag.getInt("LeafyMode"));
+        entityData.set(CHARM, tag.getBoolean("SortingCharm"));
+        homes.clear();
+        CompoundTag h = tag.getCompound("ItemHomes");
+        for (String k : h.getAllKeys()) homes.put(k, h.getLong(k));
         if (tag.contains("Home")) { home = BlockPos.of(tag.getLong("Home")); if (getMode() == Mode.ORGANIZE) restrictTo(home, OrganizeChestsGoal.HOME_RADIUS); }
     }
 

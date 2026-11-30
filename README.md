@@ -34,6 +34,9 @@ The pack's own characters and bosses in one mod (`aof_buddies`).
   - Sneak + right-click with any Sophisticated Backpack to give it to him (empty hand takes it back); right-click to open it. His buckle and stitching change colour with the backpack's tier.
   - When a hostile mob gets within 3 blocks he crawls into his pack and can't be hurt until it's gone.
   - **Traveler's Staff** (two sticks, leaves, sweet berries): right-click him to switch between **Follow**, **Stay** and **Organize**. Organizing, he works the chests within 16 blocks of where you set him, moving every backpack item into the chest that already holds it. Vanilla chests, barrels and Sophisticated Storage all work, and several travelers can share one storage room.
+  - **Sorting Charm** (gold nuggets, leaves, a comparator): give it to him and, while organizing, he tidies every chest in his area: each item gets a home (the chest that holds most of it) and he carries strays there.
+  - Following you, he only unpacks into chests and barrels a player has placed (from this update on), never into loot chests out in the world. Unlooted structure chests and Lootr chests are always left alone.
+  - His backpack's upgrades (jukebox, tanks, magnet, smelting and the rest) keep running while he carries it.
 - **The Gate Knight** (above).
 
 ## Mystical Bees

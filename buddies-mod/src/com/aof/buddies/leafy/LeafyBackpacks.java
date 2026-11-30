@@ -57,6 +57,29 @@ public final class LeafyBackpacks {
         return null;
     }
 
+    private static boolean tickFailed;
+
+    /**
+     * Runs the backpack's upgrades (jukebox, tanks, magnet, smelting and the rest) every tick, the same way
+     * Sophisticated Backpacks does for a backpack in a player's inventory: tick on the server, clientTick on clients.
+     */
+    public static void tickUpgrades(LeafyTravelerEntity leafy) {
+        if (tickFailed) return;
+        ItemStack stack = leafy.getBackpack();
+        if (stack.isEmpty()) return;
+        boolean client = leafy.level().isClientSide;
+        try {
+            stack.getCapability(CapabilityBackpackWrapper.getCapabilityInstance()).ifPresent(w ->
+                    w.getUpgradeHandler().getWrappersThatImplement(net.p3pp3rf1y.sophisticatedcore.upgrades.ITickableUpgrade.class).forEach(u -> {
+                        if (client) u.clientTick(leafy, leafy.level(), leafy.blockPosition());
+                        else u.tick(leafy, leafy.level(), leafy.blockPosition());
+                    }));
+        } catch (RuntimeException e) {
+            tickFailed = true;   // one bad upgrade shouldn't crash the world; log it once and stop ticking
+            com.aof.buddies.BuddiesMod.LOG.error("A backpack upgrade failed while a Leafy Traveler carried it; upgrades on travelers are paused", e);
+        }
+    }
+
     public static boolean isBackpack(ItemStack s) { return s.getItem() instanceof BackpackItem; }
 
     public static void open(ServerPlayer sp, LeafyTravelerEntity leafy) {
@@ -70,7 +93,7 @@ public final class LeafyBackpacks {
                 leafy.getBackpack().getHoverName()), buf -> ctx.toBuffer(buf, sp));
     }
 
-    private static IItemHandler inventory(ItemStack backpack) {
+    static IItemHandler inventory(ItemStack backpack) {
         return backpack.getCapability(CapabilityBackpackWrapper.getCapabilityInstance()).map(w -> (IItemHandler) w.getInventoryHandler()).orElse(null);
     }
 
