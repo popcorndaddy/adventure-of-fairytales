@@ -322,6 +322,14 @@ Not every chest is a chest. Some bite.
 
 Now and then a chest holds an old book, water-stained and coming apart at the spine. Read them. Everyone out here has a story about the night the Crown broke.
 """, sort=2)
+entry('villages', 'bramble', "Bramble's Errands", 'aof_buddies:courier_horn', """
+Bramble, Apollo's courier, will run errands for you too. Blow a $(item)Courier's Horn$() and he comes running.
+
+$(li)Finished a villager's quest? He takes your report to them and comes back half a minute later with whatever they paid.
+$(li)Kill a dragon or a great beast near a village and, a minute later, he brings you a letter from its people, often with a map to something worth exploring.
+
+He won't come into other worlds, or while something is trying to eat you.
+""", [craft('aof_buddies:courier_horn')], maps=['aof_buddies:courier_horn'], sort=3)
 entry('villages', 'archaeology', 'Archaeology', 'minecraft:brush', """
 Brushing goes deeper here. Better brushes dig faster. You'll turn up fossils, some of which do more than sit there, and $(item)artifact shards$() worth identifying at an $(item)Archeology Table$().
 """, [spot('betterarcheology:archeology_table'), spot('betterarcheology:artifact_shards')], sort=3)
@@ -772,7 +780,7 @@ TERMS = {
     'Axe of a Thousand Metals': 'mowziesmobs:wrought_axe', 'Ice Crystal': 'mowziesmobs:ice_crystal',
     'Band of the Crown': 'kubejs:crown_band', 'Jewel of the Crown': 'kubejs:crown_jewel', 'Crest of the Crown': 'kubejs:crown_crest',
     'Setting of the Crown': 'kubejs:crown_setting', "Dragon's Heart": 'kubejs:dragons_heart', "The King's Crown": 'kubejs:kings_crown',
-    'Tome of Rebirth': 'aof_buddies:tome_of_rebirth',
+    'Tome of Rebirth': 'aof_buddies:tome_of_rebirth', "Courier's Horn": 'aof_buddies:courier_horn',
     'Infusion Altar': 'kubejs:mystical/infusion_altar', 'Pedestals': 'kubejs:mystical/infusion_pedestal', 'Wand': 'mysticalagriculture:wand',
     'Prosperity Seed Base': 'kubejs:mystical/prosperity_seed_base', 'Infusion Crystal': 'kubejs:mystical/infusion_crystal',
     'Prudentium': 'mysticalagriculture:prudentium_essence', 'Tertium': 'mysticalagriculture:tertium_essence', 'Imperium': 'mysticalagriculture:imperium_essence',

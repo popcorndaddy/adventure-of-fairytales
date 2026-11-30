@@ -1,0 +1,25 @@
+{
+	"name": "Bramble's Errands",
+	"icon": "aof_buddies:courier_horn",
+	"category": "patchouli:villages",
+	"sortnum": 3,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "Bramble, Apollo's courier, will run errands for you too. Blow a $(l:villages/bramble#courier_horn)Courier's Horn$(/l) and he comes running.$(br2)$(li)Finished a villager's quest? He takes your report to them and comes back half a minute later with whatever they paid."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)Kill a dragon or a great beast near a village and, a minute later, he brings you a letter from its people, often with a map to something worth exploring.$(br2)He won't come into other worlds, or while something is trying to eat you."
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "aof_buddies:courier_horn",
+			"anchor": "courier_horn"
+		}
+	],
+	"extra_recipe_mappings": {
+		"aof_buddies:courier_horn": 0
+	}
+}

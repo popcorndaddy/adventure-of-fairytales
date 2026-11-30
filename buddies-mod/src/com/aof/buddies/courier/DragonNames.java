@@ -1,0 +1,45 @@
+package com.aof.buddies.courier;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.registries.ForgeRegistries;
+
+/** Wild Ice and Fire dragons get a name and a title of their own the first time they appear, e.g. "Kharzul the Stormcrusher". */
+public final class DragonNames {
+    private static final String[] FIRST = {"Kharzul", "Vaelith", "Morgrath", "Syrax", "Draveth", "Ignir", "Ysolde", "Thraxis", "Velkar",
+            "Azhrak", "Nythra", "Corvax", "Sarnath", "Ulvarg", "Xerith", "Brannoch", "Zephrae", "Orrak", "Calyx", "Torvald"};
+    private static final String[] FIRE = {"the Emberfang", "the Ashmaw", "the Cinderlord", "the Pyreborn", "the Scorcher", "the Flamewing",
+            "the Kilnheart", "the Smoulderking", "the Burning Crown", "the Hearthbreaker"};
+    private static final String[] ICE = {"the Frostbane", "the Rimeclaw", "the Glacierheart", "the Winterwyrm", "the Hoarfang",
+            "the Pale Tide", "the Shiverscale", "the Icebound", "the Snowtyrant", "the Whitemaw"};
+    private static final String[] LIGHTNING = {"the Stormcrusher", "the Thunderwing", "the Skysplitter", "the Boltmaw", "the Tempest",
+            "the Cloudreaver", "the Sparkfang", "the Galeborn", "the Stormcaller", "the Thunderhoard"};
+
+    @SubscribeEvent
+    public void onJoin(EntityJoinLevelEvent e) {
+        if (e.getLevel().isClientSide() || e.loadedFromDisk()) return;
+        Entity en = e.getEntity();
+        if (en.hasCustomName() || (en instanceof TamableAnimal t && t.isTame())) return;
+        String id = String.valueOf(ForgeRegistries.ENTITY_TYPES.getKey(en.getType()));
+        String[] titles = switch (id) {
+            case "iceandfire:fire_dragon" -> FIRE;
+            case "iceandfire:ice_dragon" -> ICE;
+            case "iceandfire:lightning_dragon" -> LIGHTNING;
+            default -> null;
+        };
+        if (titles == null) return;
+        if (en.getPersistentData().getBoolean("aof_named")) return;
+        en.getPersistentData().putBoolean("aof_named", true);
+        // hatched from an egg near a player: leave it for its owner to name
+        if (en instanceof net.minecraft.world.entity.AgeableMob a && a.isBaby()) return;
+        RandomSource r = en.level().random;
+        int colour = titles == FIRE ? 0xFF7A3D : titles == ICE ? 0x9FD8FF : 0xC9A8FF;
+        en.setCustomName(Component.literal(FIRST[r.nextInt(FIRST.length)] + " " + titles[r.nextInt(titles.length)]).withStyle(Style.EMPTY.withColor(colour)));
+        en.setCustomNameVisible(false);
+    }
+}

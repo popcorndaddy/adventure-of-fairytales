@@ -64,6 +64,9 @@ public class BuddiesMod {
     public static final RegistryObject<Item> SORTING_CHARM = ITEMS.register("sorting_charm",
             () -> new com.aof.buddies.leafy.SortingCharmItem(new Item.Properties()));
 
+    public static final RegistryObject<Item> COURIER_HORN_ITEM = ITEMS.register("courier_horn",
+            com.aof.buddies.courier.CourierHornItem::new);
+
     public static final RegistryObject<Item> TOME_OF_REBIRTH = ITEMS.register("tome_of_rebirth",
             com.aof.buddies.classes.TomeOfRebirthItem::new);
 
@@ -84,6 +87,11 @@ public class BuddiesMod {
         if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
             bus.addListener(com.aof.buddies.client.ClientSetup::renderers);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(this::remap);
+        // Bramble's errands: quest runs, village letters; named dragons
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.courier.Errands());
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.courier.QuestRelay());
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.courier.VillageLetters());
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.courier.DragonNames());
         // classes: Choose Your Path
         com.aof.buddies.classes.ClassNetwork.register();
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.classes.ClassEvents());

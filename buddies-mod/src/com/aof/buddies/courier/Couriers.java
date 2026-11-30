@@ -24,6 +24,7 @@ public final class Couriers {
      * that is what the story script reads as player.persistentData, so the letter's id goes there.
      */
     public static void handedOver(Player p, String letter) {
+        if (letter != null && letter.startsWith(Errands.PREFIX)) { Errands.handedOver(p, letter); return; }
         net.minecraft.nbt.CompoundTag data = kubeData(p);
         net.minecraft.nbt.ListTag got = data.getList("fairytale_delivered", net.minecraft.nbt.Tag.TAG_STRING);
         got.add(net.minecraft.nbt.StringTag.valueOf(letter));
