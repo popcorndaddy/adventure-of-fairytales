@@ -64,6 +64,9 @@ public class BuddiesMod {
     public static final RegistryObject<Item> SORTING_CHARM = ITEMS.register("sorting_charm",
             () -> new com.aof.buddies.leafy.SortingCharmItem(new Item.Properties()));
 
+    public static final RegistryObject<Item> TOME_OF_REBIRTH = ITEMS.register("tome_of_rebirth",
+            com.aof.buddies.classes.TomeOfRebirthItem::new);
+
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.aof_buddies"))
             .icon(() -> new ItemStack(BUNNY_COURIER_SPAWN_EGG.get()))
@@ -81,6 +84,12 @@ public class BuddiesMod {
         if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
             bus.addListener(com.aof.buddies.client.ClientSetup::renderers);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(this::remap);
+        // classes: Choose Your Path
+        com.aof.buddies.classes.ClassNetwork.register();
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.classes.ClassEvents());
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.classes.ClassEffects());
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.classes.client.ClassClient.Ticker());
     }
 
     private void attributes(EntityAttributeCreationEvent e) {

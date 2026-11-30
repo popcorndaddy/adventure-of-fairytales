@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["GDG", "LBL", "GDG"],
+  "key": {
+    "G": {"item": "minecraft:gold_ingot"},
+    "D": {"item": "minecraft:diamond"},
+    "L": {"item": "minecraft:lapis_block"},
+    "B": {"item": "minecraft:book"}
+  },
+  "result": {"item": "aof_buddies:tome_of_rebirth"}
+}

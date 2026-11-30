@@ -140,9 +140,22 @@ Casting spells earns experience in four magic skill trees. Open them with the sk
 
 Resetting a tree costs nothing, so experiment.
 """, sort=3)
+entry('world', 'classes', 'Your Path', 'aof_buddies:tome_of_rebirth', """
+Not long after you wake, you'll be asked to choose a path. Each one makes you a little better at something and a little worse at something else. None of them gives you any gear: you start with nothing, whatever you choose.
+
+$(li)$(l)Human$(): no bonuses, no drawbacks.
+$(li)$(l)Knight$(): stronger, faster swords; slower with axes and heavy weapons, weaker with bows.
+$(li)$(l)Ranger$(): stronger bows, a quicker draw, quicker feet; weaker up close, less armor.
+$(li)$(l)Mage$(): more mana in both schools, stronger spells; fewer hearts, weaker up close.
+$(li)$(l)Farmer$(): bigger harvests, Mystical Agriculture included; quicker-growing animals; deals less damage.
+$(li)$(l)Miner$(): faster mining, extra ore, sight in the deep dark; slower attacks.
+$(li)$(l)Rogue$(): crueller critical hits and strikes from behind, quicker feet; fewer hearts.
+
+Your path shows as a small badge by your name. Type $(l)/class$() to look at the choices again. A $(item)Tome of Rebirth$() lets you choose a different one.
+""", [craft('aof_buddies:tome_of_rebirth')], maps=['aof_buddies:tome_of_rebirth'], sort=4)
 entry('world', 'death', 'When You Die', 'minecraft:skeleton_skull', """
 When you die, a $(l)corpse$() stays where you fell with everything you carried. Get back to it before something else does.
-""", sort=4)
+""", sort=5)
 
 # ================================================================ TRAVEL
 entry('travel', 'waystones', 'Waystones', 'waystones:waystone', """
@@ -759,6 +772,7 @@ TERMS = {
     'Axe of a Thousand Metals': 'mowziesmobs:wrought_axe', 'Ice Crystal': 'mowziesmobs:ice_crystal',
     'Band of the Crown': 'kubejs:crown_band', 'Jewel of the Crown': 'kubejs:crown_jewel', 'Crest of the Crown': 'kubejs:crown_crest',
     'Setting of the Crown': 'kubejs:crown_setting', "Dragon's Heart": 'kubejs:dragons_heart', "The King's Crown": 'kubejs:kings_crown',
+    'Tome of Rebirth': 'aof_buddies:tome_of_rebirth',
     'Infusion Altar': 'kubejs:mystical/infusion_altar', 'Pedestals': 'kubejs:mystical/infusion_pedestal', 'Wand': 'mysticalagriculture:wand',
     'Prosperity Seed Base': 'kubejs:mystical/prosperity_seed_base', 'Infusion Crystal': 'kubejs:mystical/infusion_crystal',
     'Prudentium': 'mysticalagriculture:prudentium_essence', 'Tertium': 'mysticalagriculture:tertium_essence', 'Imperium': 'mysticalagriculture:imperium_essence',

@@ -1,0 +1,33 @@
+{
+	"name": "Your Path",
+	"icon": "aof_buddies:tome_of_rebirth",
+	"category": "patchouli:world",
+	"sortnum": 4,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "Not long after you wake, you'll be asked to choose a path. Each one makes you a little better at something and a little worse at something else. None of them gives you any gear: you start with nothing, whatever you choose."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)$(l)Human$(): no bonuses, no drawbacks.$(li)$(l)Knight$(): stronger, faster swords; slower with axes and heavy weapons, weaker with bows.$(li)$(l)Ranger$(): stronger bows, a quicker draw, quicker feet; weaker up close, less armor."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)$(l)Mage$(): more mana in both schools, stronger spells; fewer hearts, weaker up close.$(li)$(l)Farmer$(): bigger harvests, Mystical Agriculture included; quicker-growing animals; deals less damage.$(li)$(l)Miner$(): faster mining, extra ore, sight in the deep dark; slower attacks."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)$(l)Rogue$(): crueller critical hits and strikes from behind, quicker feet; fewer hearts.$(br2)Your path shows as a small badge by your name. Type $(l)/class$() to look at the choices again. A $(l:world/classes#tome_of_rebirth)Tome of Rebirth$(/l) lets you choose a different one."
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "aof_buddies:tome_of_rebirth",
+			"anchor": "tome_of_rebirth"
+		}
+	],
+	"extra_recipe_mappings": {
+		"aof_buddies:tome_of_rebirth": 0
+	}
+}

@@ -15,5 +15,6 @@
   "item.aof_buddies.sorting_charm": "Sorting Charm",
   "tooltip.aof_buddies.sorting_charm": "Give it to your Leafy Traveler. While organizing, he tidies every chest around him, gathering each item into the chest that holds most of it.",
   "message.aof_buddies.leafy.charm_on": "He'll sort every chest around his spot while organizing",
-  "subtitles.aof_buddies.courier_horn": "Bunny Courier blows his horn"
+  "subtitles.aof_buddies.courier_horn": "Bunny Courier blows his horn",
+  "item.aof_buddies.tome_of_rebirth": "Tome of Rebirth"
 }
