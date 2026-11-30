@@ -65,7 +65,7 @@ for j,r in enumerate(bolt):
         if ch=='#':
             x,y=1+ox+i,1+oy+j; c=C2 if (i+j)%2==0 else C1
             sh.putpixel((x,y),c+(255,)); pts.append((x,y,c))
-strip(animate(sh,pts),IT+'entity/stormforged_shield.png')
+strip(animate(sh,pts),IT+'item/stormforged_shield_model.png')
 out['shield']=sh
 pv=Image.new('RGBA',(3*136+264,272),(139,139,139,255))
 for i,k in enumerate(('axe','shovel')):

@@ -1,8 +1,8 @@
 {
  "gui_light": "front",
  "textures": {
-  "t": "mysticalbees:entity/stormforged_shield",
-  "particle": "mysticalbees:entity/stormforged_shield"
+  "t": "mysticalbees:item/stormforged_shield_model",
+  "particle": "mysticalbees:item/stormforged_shield_model"
  },
  "elements": [
   {
