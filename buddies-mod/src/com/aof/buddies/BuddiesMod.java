@@ -71,6 +71,8 @@ public class BuddiesMod {
         bus.addListener(this::attributes);
         bus.addListener(this::spawns);
         bus.addListener(this::setup);
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
+            bus.addListener(com.aof.buddies.client.ClientSetup::renderers);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(this::remap);
     }
 

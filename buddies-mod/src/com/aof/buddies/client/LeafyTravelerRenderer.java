@@ -29,11 +29,4 @@ public class LeafyTravelerRenderer extends GeoEntityRenderer<LeafyTravelerEntity
         @Override public ResourceLocation getAnimationResource(LeafyTravelerEntity e) { return ANIM; }
     }
 
-    @Mod.EventBusSubscriber(modid = BuddiesMod.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-    public static class Registration {
-        @SubscribeEvent
-        public static void register(EntityRenderersEvent.RegisterRenderers e) {
-            e.registerEntityRenderer(BuddiesMod.LEAFY_TRAVELER.get(), LeafyTravelerRenderer::new);
-        }
-    }
 }

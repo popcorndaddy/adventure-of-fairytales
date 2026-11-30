@@ -27,11 +27,4 @@ public class BunnyCourierRenderer extends GeoEntityRenderer<BunnyCourierEntity> 
         @Override public ResourceLocation getAnimationResource(BunnyCourierEntity e) { return ANIM; }
     }
 
-    @Mod.EventBusSubscriber(modid = BuddiesMod.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-    public static class Registration {
-        @SubscribeEvent
-        public static void register(EntityRenderersEvent.RegisterRenderers e) {
-            e.registerEntityRenderer(BuddiesMod.BUNNY_COURIER.get(), BunnyCourierRenderer::new);
-        }
-    }
 }

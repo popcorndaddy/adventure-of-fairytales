@@ -23,11 +23,4 @@ public class GateKnightRenderer extends GeoEntityRenderer<GateKnightEntity> {
         return 0f;                                               // he kneels on his sword in his death animation instead of tipping over
     }
 
-    @Mod.EventBusSubscriber(modid = BuddiesMod.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-    public static class Registration {
-        @SubscribeEvent
-        public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-            event.registerEntityRenderer(BuddiesMod.GATE_KNIGHT.get(), GateKnightRenderer::new);
-        }
-    }
 }

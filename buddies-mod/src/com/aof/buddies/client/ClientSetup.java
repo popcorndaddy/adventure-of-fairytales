@@ -1,0 +1,17 @@
+package com.aof.buddies.client;
+
+import com.aof.buddies.BuddiesMod;
+import com.aof.buddies.gateknight.client.GateKnightRenderer;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+
+/** Every renderer in the mod, registered in one place from the mod constructor (client only). */
+public final class ClientSetup {
+    private ClientSetup() {}
+
+    public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
+        e.registerEntityRenderer(BuddiesMod.BUNNY_COURIER.get(), BunnyCourierRenderer::new);
+        e.registerEntityRenderer(BuddiesMod.LEAFY_TRAVELER.get(), LeafyTravelerRenderer::new);
+        e.registerEntityRenderer(BuddiesMod.GATE_KNIGHT.get(), GateKnightRenderer::new);
+        BuddiesMod.LOG.info("AOF: Buddies and Bosses renderers registered");
+    }
+}
