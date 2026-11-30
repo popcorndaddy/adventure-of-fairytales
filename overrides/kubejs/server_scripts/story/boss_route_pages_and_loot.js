@@ -211,7 +211,23 @@ function rewardStack(boss, info) {
   return Item.of(info.reward)
 }
 
+// A lost page doesn't appear by itself any more: the Bunny Courier brings it (aof_buddies).
+// givePage() queues it for the player; the courier runs in, blows his horn and hands it over, and only then
+// does the page return to the Adventure Book, with its title card and tune (deliverPage below).
 function givePage(server, player, page) {
+  let pd = player.persistentData
+  let got = pd.getCompound('fairytale_pages')
+  if (got.getBoolean(page)) {                       // already delivered once: just make sure the book shows it
+    server.runCommandSilent(`advancement grant ${player.username} only kubejs:fairytale/root`)
+    server.runCommandSilent(`advancement grant ${player.username} only kubejs:fairytale/${page}`)
+    return
+  }
+  if (!FT_COURIERS) { deliverPage(server, player, page); return }
+  let q = pd.getCompound('fairytale_pending')
+  if (!q.contains(page)) { q.putDouble(page, Date.now()); pd.put('fairytale_pending', q) }
+}
+
+function deliverPage(server, player, page) {
   let name = player.username
   server.runCommandSilent(`advancement grant ${name} only kubejs:fairytale/root`)
   server.runCommandSilent(`advancement grant ${name} only kubejs:fairytale/${page}`)
@@ -223,6 +239,44 @@ function givePage(server, player, page) {
   pd.put('fairytale_pages', got)
   try { global.fairytalePage(player, PAGE_TITLES[page] || 'A Torn Page') } catch (e) { console.error(`[Fairytale] page fanfare failed: ${e}`) }
 }
+
+// ---- the courier
+let FT_COURIERS = null
+try { FT_COURIERS = Java.loadClass('com.aof.buddies.courier.Couriers') } catch (e) { console.warn(`[Fairytale] Bunny Courier not available, pages arrive directly: ${e}`) }
+const COURIER_DELAY = 6000      // ms after a page is earned before he sets out
+const COURIER_RETRY = 20000     // ms before sending another if the last one never made it
+
+PlayerEvents.tick(event => {
+  let player = event.player
+  if (player.age % 20 !== 10) return
+  let pd = player.persistentData
+  let server = player.server
+  // letters he has handed over
+  let delivered = pd.getList('fairytale_delivered', 8)
+  if (delivered.size() > 0) {
+    let q = pd.getCompound('fairytale_pending')
+    for (let i = 0; i < delivered.size(); i++) {
+      let page = String(delivered.getString(i))
+      q.remove(page)
+      deliverPage(server, player, page)
+      console.info(`[Fairytale] the courier handed ${player.username} page ${page}`)
+    }
+    pd.put('fairytale_pending', q)
+    pd.remove('fairytale_delivered')
+  }
+  if (!FT_COURIERS) return
+  let q = pd.getCompound('fairytale_pending')
+  if (q.isEmpty()) return
+  if (player.isSpectator() || player.isSleeping()) return
+  // the oldest letter goes first, one courier at a time
+  let next = null, oldest = 0
+  q.getAllKeys().forEach(k => { let t = Number(q.getDouble(k)); if (next === null || t < oldest) { next = String(k); oldest = t } })
+  let now = Date.now()
+  if (now - oldest < COURIER_DELAY) return
+  if (FT_COURIERS.onTheWay(player)) return
+  if (now - Number(pd.getDouble('fairytale_courier_sent')) < COURIER_RETRY) return
+  if (FT_COURIERS.dispatch(player, next)) pd.putDouble('fairytale_courier_sent', now)
+})
 
 // ---- pages, eyes and Crown pieces
 EntityEvents.death(event => {

@@ -45,6 +45,92 @@ public class BunnyCourierEntity extends TamableAnimal implements GeoEntity {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private int hornCooldown = 600;
 
+    // ---- messenger: brings a lost letter to one player, then runs off and vanishes
+    private java.util.UUID messengerFor;
+    private String letter;
+    private int stage, stageTicks, lifeTicks;           // 0 running in, 1 handing over, 2 leaving
+    private boolean blewHorn;
+    private net.minecraft.world.phys.Vec3 fleeTo;
+
+    public boolean isMessenger() { return messengerFor != null; }
+    public boolean isFor(Player p) { return p.getUUID().equals(messengerFor); }
+
+    /** Sets him up to deliver {@code letter} to {@code player}. */
+    public void makeMessenger(Player player, String letter) {
+        this.messengerFor = player.getUUID();
+        this.letter = letter;
+        this.stage = 0; this.stageTicks = 0; this.lifeTicks = 0; this.blewHorn = false;
+        setPersistenceRequired();
+        goalSelector.disableControlFlag(net.minecraft.world.entity.ai.goal.Goal.Flag.MOVE);
+    }
+
+    private void messengerTick() {
+        lifeTicks++; stageTicks++;
+        Player p = messengerFor == null ? null : level().getPlayerByUUID(messengerFor);
+        // the player left, died or changed dimension: the letter stays waiting and a new courier comes later
+        if (p == null || !p.isAlive() || p.level() != level() || lifeTicks > 20 * 120) { discard(); return; }
+        double d = distanceTo(p);
+        if (stage == 0) {
+            if (!blewHorn && d < 7) {
+                blewHorn = true;
+                navigation.stop();
+                getLookControl().setLookAt(p, 30, 30);
+                triggerAnim("main", "horn");
+                playHorn();
+                stageTicks = -30;                 // a moment to toot before the last few steps
+                return;
+            }
+            if (stageTicks < 0) { getLookControl().setLookAt(p, 30, 30); return; }
+            if (d < 2.2) { navigation.stop(); stage = 1; stageTicks = 0; triggerAnim("main", "letter"); return; }
+            if (stageTicks % 10 == 0) navigation.moveTo(p, d > 10 ? 1.6 : 1.25);
+            // can't find a way to you (water, cliffs, a cave): hop over closer
+            if (lifeTicks > 20 * 40 && lifeTicks % 100 == 0) {
+                var spot = com.aof.buddies.courier.Couriers.spotNear((ServerLevel) level(), p, 3, 5, false);
+                if (spot != null) teleportTo(spot.x, spot.y, spot.z);
+            }
+            return;
+        }
+        if (stage == 1) {
+            navigation.stop();
+            getLookControl().setLookAt(p, 30, 30);
+            setYRot((float) (net.minecraft.util.Mth.atan2(p.getZ() - getZ(), p.getX() - getX()) * (180 / Math.PI)) - 90f);
+            yBodyRot = getYRot();
+            if (stageTicks == 26) {
+                // the letter changes hands: the pack's story script turns this into the page and its fanfare
+                net.minecraft.nbt.ListTag got = p.getPersistentData().getList("fairytale_delivered", net.minecraft.nbt.Tag.TAG_STRING);
+                got.add(net.minecraft.nbt.StringTag.valueOf(letter));
+                p.getPersistentData().put("fairytale_delivered", got);
+                playSound(SoundEvents.BOOK_PAGE_TURN, 1.0f, 1.0f);
+                if (level() instanceof ServerLevel sl) sl.sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), getY() + 1, getZ(), 6, 0.3, 0.3, 0.3, 0);
+            }
+            if (stageTicks >= 46) {                // the hand-off animation is 2.3 s
+                stage = 2; stageTicks = 0;
+                net.minecraft.world.phys.Vec3 away = position().subtract(p.position()).multiply(1, 0, 1);
+                if (away.lengthSqr() < 1e-3) away = new net.minecraft.world.phys.Vec3(1, 0, 0);
+                fleeTo = position().add(away.normalize().scale(28));
+            }
+            return;
+        }
+        // leaving: run off, and vanish once you're not looking (or he's well away)
+        if (stageTicks % 10 == 0 && fleeTo != null) navigation.moveTo(fleeTo.x, fleeTo.y, fleeTo.z, 1.6);
+        net.minecraft.world.phys.Vec3 look = p.getViewVector(1f);
+        net.minecraft.world.phys.Vec3 to = position().add(0, 0.6, 0).subtract(p.getEyePosition()).normalize();
+        boolean unseen = look.dot(to) < 0.35 || !p.hasLineOfSight(this);
+        if ((unseen && d > 6 && stageTicks > 20) || d > 28 || stageTicks > 20 * 20) discard();
+    }
+
+    @Override public boolean hurt(net.minecraft.world.damagesource.DamageSource src, float amount) {
+        boolean r = super.hurt(src, amount);
+        if (r && isMessenger() && isAlive() && stage < 2) {   // spooked: drop the errand and bolt (the letter will come again)
+            stage = 2; stageTicks = 0;
+            fleeTo = position().add(position().subtract(src.getSourcePosition() != null ? src.getSourcePosition() : position().add(1, 0, 0)).multiply(1, 0, 1).normalize().scale(28));
+        }
+        return r;
+    }
+
+    @Override public boolean removeWhenFarAway(double d) { return isMessenger() || super.removeWhenFarAway(d); }
+    @Override public boolean shouldBeSaved() { return !isMessenger() && super.shouldBeSaved(); }
+
     public BunnyCourierEntity(EntityType<? extends TamableAnimal> type, Level level) { super(type, level); }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -66,6 +152,7 @@ public class BunnyCourierEntity extends TamableAnimal implements GeoEntity {
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
+        if (isMessenger()) return InteractionResult.PASS;
         if (level().isClientSide) return isOwnedBy(player) || (!isTame() && FOOD.test(held)) ? InteractionResult.CONSUME : InteractionResult.PASS;
         if (!isTame() && FOOD.test(held)) {
             if (!player.getAbilities().instabuild) held.shrink(1);
@@ -105,6 +192,7 @@ public class BunnyCourierEntity extends TamableAnimal implements GeoEntity {
     @Override
     public void aiStep() {
         super.aiStep();
+        if (!level().isClientSide && isMessenger()) { messengerTick(); return; }
         if (!level().isClientSide && --hornCooldown <= 0) {
             hornCooldown = 900 + random.nextInt(1800);
             if (getDeltaMovement().horizontalDistanceSqr() < 1e-4) { triggerAnim("main", "horn"); playHorn(); }

@@ -30,6 +30,7 @@ To play together, use World Host (included) or a LAN world.
 ## AOF: Buddies and Bosses
 The pack's own characters and bosses in one mod (`aof_buddies`).
 - **Bunny Courier:** a small companion (about 1.5 blocks tall with his ears). Tame him with carrots; right-click to make him sit or follow. *Bunny Courier Spawn Egg* in the mod's creative tab.
+  - He's also Apollo's courier: when you earn a lost page, one runs in from a few blocks away, blows his horn, hands it over (that's when it returns to the Adventure Book) and runs off. Kill him and he drops a rabbit's foot, and another courier brings the page later.
 - **Leafy Traveler:** a shy wanderer with a big pack, found in forests, taiga, plains, meadows and cherry groves. Sneak up to him and feed him sweet or glow berries to tame him (walk up normally and he hides in his pack).
   - Sneak + right-click with any Sophisticated Backpack to give it to him (empty hand takes it back); right-click to open it. His buckle and stitching change colour with the backpack's tier.
   - When a hostile mob gets within 3 blocks he crawls into his pack and can't be hurt until it's gone.

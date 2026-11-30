@@ -15,6 +15,10 @@
 		},
 		{
 			"type": "patchouli:text",
+			"text": "You won't have to pick the pages out of whatever's left of them. My courier will bring each one to you. Listen for his horn. He's a rabbit with more nerve than sense and a satchel bigger than he is, and he'll find you wherever you are. Take the page, say thank you, and don't chase him."
+		},
+		{
+			"type": "patchouli:text",
 			"text": "The first one is the easiest. There's an iron giant asleep in a chamber under the hills. Only its back can be hurt, and only right after it swings.$(br2)$(o)The miners swear the Ferrous Wroughtnaut keeps the Lost Eye, asleep in an iron chamber deep under the Overworld.$()"
 		}
 	],
