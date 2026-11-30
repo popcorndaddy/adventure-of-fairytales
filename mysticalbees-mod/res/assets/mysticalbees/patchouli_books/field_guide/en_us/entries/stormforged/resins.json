@@ -1,0 +1,45 @@
+{
+ "name": "Resins and Wax",
+ "icon": "mysticalbees:storm_resin",
+ "category": "mysticalbees:stormforged",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Every Stormforged part starts with a material from a cultivar bee's combs. Put the combs in a $(item)Centrifuge$().$(br2)Each comb gives 1 or 2 of its material, plus wax.",
+   "title": "From the Combs"
+  },
+  {
+   "type": "mysticalbees:centrifuge",
+   "header": "Nursery Wax",
+   "input": "productivebees:configurable_honeycomb{EntityTag:{type:\"mysticalbees:honeybloom\"}}",
+   "output": "mysticalbees:nursery_wax",
+   "extra": "productivebees:wax",
+   "text": "From the Honeybloom Bee. Used in Wardweave."
+  },
+  {
+   "type": "mysticalbees:centrifuge",
+   "header": "Storm Resin",
+   "input": "productivebees:configurable_honeycomb{EntityTag:{type:\"mysticalbees:stormbloom\"}}",
+   "output": "mysticalbees:storm_resin",
+   "extra": "productivebees:wax",
+   "text": "From the Storm Bee. Used in Plates, Storm Charges and the Storm Core."
+  },
+  {
+   "type": "mysticalbees:centrifuge",
+   "header": "Ward Resin",
+   "input": "productivebees:configurable_honeycomb{EntityTag:{type:\"mysticalbees:wardlace\"}}",
+   "output": "mysticalbees:ward_resin",
+   "extra": "productivebees:wax",
+   "text": "From the Ward Bee. Used in Wardweave and Crownflower Seeds."
+  },
+  {
+   "type": "mysticalbees:centrifuge",
+   "header": "Royal Resin",
+   "input": "productivebees:configurable_honeycomb{EntityTag:{type:\"mysticalbees:crownflower\"}}",
+   "output": "mysticalbees:royal_resin",
+   "extra": "productivebees:wax",
+   "text": "From the Crown Bee. Used in the Royal Seal."
+  }
+ ]
+}

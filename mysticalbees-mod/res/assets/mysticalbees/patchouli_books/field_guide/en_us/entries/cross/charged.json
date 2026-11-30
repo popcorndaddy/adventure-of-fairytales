@@ -1,0 +1,22 @@
+{
+ "name": "Charged Pollen",
+ "icon": "mysticalbees:charged_pollen",
+ "category": "mysticalbees:cross",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:charged_pollen",
+   "text": "Put a $(item)Redstone Bee$() near $(item)Iron$() crops with a Cross Stake. Each crop needs $(bold)2 visits$().",
+   "link_recipe": true,
+   "title": "How to Get It"
+  },
+  {
+   "type": "patchouli:entity",
+   "entity": "productivebees:configurable_bee{type:\"productivebees:redstone\"}",
+   "name": "Redstone Bee",
+   "scale": 1.0,
+   "text": "Charged Pollen gives off small sparks. You need it for $(l:mysticalbees:cultivars/stormbloom)Stormbloom Seeds$(/l)."
+  }
+ ]
+}

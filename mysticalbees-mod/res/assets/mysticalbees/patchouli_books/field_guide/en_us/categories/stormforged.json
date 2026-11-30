@@ -1,6 +1,6 @@
 {
-  "name": "Stormforged",
-  "description": "Stormforged.",
-  "icon": "mysticalbees:stormforged_chestplate",
-  "sortnum": 2
+ "name": "Stormforged",
+ "description": "The end goal: building and using the Stormforged gear.",
+ "icon": "mysticalbees:stormforged_chestplate",
+ "sortnum": 5
 }

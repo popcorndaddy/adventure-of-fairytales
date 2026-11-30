@@ -1,0 +1,283 @@
+package com.aof.buddies.leafy;
+
+import com.aof.buddies.BuddiesMod;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraftforge.fml.ModList;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+import java.util.List;
+
+/**
+ * The Leafy Traveler. Shy: anyone who walks up (instead of sneaking) or any hostile mob within 3 blocks sends him
+ * crawling into his pack, where nothing can hurt him. Tame him with berries. Once tamed he carries a
+ * Sophisticated Backpack (sneak + right-click to give or take it, right-click to open it) and can sort its
+ * contents into nearby chests that already hold the same items. A Traveler's Staff switches him between
+ * Follow, Stay and Organize.
+ */
+public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
+    public enum Mode { FOLLOW, STAY, ORGANIZE }
+    public static final int FRIENDLY = 0, HIDDEN = 1, PEEKING = 2;
+
+    private static final String A = "animation.leafy_traveler.";
+    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop(A + "friendly_idle");
+    private static final RawAnimation WALK = RawAnimation.begin().thenLoop(A + "friendly_walk");
+    private static final RawAnimation HIDE = RawAnimation.begin().thenPlay(A + "startled").thenPlay(A + "hide").thenLoop(A + "hidden_idle");
+    private static final RawAnimation PEEK = RawAnimation.begin().thenPlay(A + "peek_out");
+    private static final RawAnimation SEARCH = RawAnimation.begin().thenLoop(A + "search_chest");
+    static final int PEEK_TICKS = 140;               // peek_out is 6.96 s
+
+    private static final Ingredient BERRIES = Ingredient.of(Items.SWEET_BERRIES, Items.GLOW_BERRIES);
+    private static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(LeafyTravelerEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> MODE = SynchedEntityData.defineId(LeafyTravelerEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> WORKING = SynchedEntityData.defineId(LeafyTravelerEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<ItemStack> BACKPACK = SynchedEntityData.defineId(LeafyTravelerEntity.class, EntityDataSerializers.ITEM_STACK);
+
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+    /** The real backpack stack. Sophisticated Backpacks writes into it directly; a copy goes to clients. */
+    private ItemStack backpack = ItemStack.EMPTY;
+    private int calmTicks, peekTicks, waveCooldown = 100, syncTicks;
+    private BlockPos home;
+
+    public LeafyTravelerEntity(EntityType<? extends TamableAnimal> type, Level level) { super(type, level); }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return TamableAnimal.createMobAttributes().add(Attributes.MAX_HEALTH, 20).add(Attributes.MOVEMENT_SPEED, 0.27).add(Attributes.FOLLOW_RANGE, 24);
+    }
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        entityData.define(STATE, FRIENDLY);
+        entityData.define(MODE, Mode.FOLLOW.ordinal());
+        entityData.define(WORKING, false);
+        entityData.define(BACKPACK, ItemStack.EMPTY);
+    }
+
+    @Override
+    protected void registerGoals() {
+        goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(1, new SitWhenOrderedToGoal(this));
+        goalSelector.addGoal(2, organizeGoal = new OrganizeChestsGoal(this));
+        goalSelector.addGoal(3, new FollowOwnerGoal(this, 1.15, 6, 2, false) {
+            @Override public boolean canUse() { return getMode() == Mode.FOLLOW && !isHiding() && super.canUse(); }
+            @Override public boolean canContinueToUse() { return getMode() == Mode.FOLLOW && !isHiding() && super.canContinueToUse(); }
+        });
+        goalSelector.addGoal(4, new TemptGoal(this, 0.7, BERRIES, false) {
+            @Override public boolean canUse() { return !isTame() && super.canUse(); }
+        });
+        goalSelector.addGoal(5, new MoveTowardsRestrictionGoal(this, 0.9));
+        goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.7));
+        goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 6));
+        goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+    }
+
+    // ------------------------------------------------------------------ state
+    public int getState() { return entityData.get(STATE); }
+    public boolean isHiding() { return getState() != FRIENDLY; }
+    public Mode getMode() { return Mode.values()[Math.floorMod(entityData.get(MODE), 3)]; }
+    public boolean isWorking() { return entityData.get(WORKING); }
+    void setWorking(boolean w) { entityData.set(WORKING, w); }
+    public BlockPos getHome() { return home != null ? home : blockPosition(); }
+
+    public void setMode(Mode m) {
+        entityData.set(MODE, m.ordinal());
+        setOrderedToSit(m == Mode.STAY);
+        navigation.stop();
+        if (m == Mode.ORGANIZE) { home = blockPosition(); restrictTo(home, OrganizeChestsGoal.HOME_RADIUS); }
+        else { home = null; clearRestriction(); }
+    }
+
+    /** The live backpack stack on the server, the synced copy on clients. */
+    public ItemStack getBackpack() { return level().isClientSide ? entityData.get(BACKPACK) : backpack; }
+    void setBackpack(ItemStack s) { backpack = s; entityData.set(BACKPACK, s.copy()); }
+    /** Tier of the backpack inside, for the accent colours: 0 none, then leather, copper, iron, gold, diamond, netherite. */
+    public int getBackpackTier() {
+        ItemStack s = getBackpack();
+        if (s.isEmpty()) return 0;
+        String p = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(s.getItem()).getPath();
+        return switch (p) {
+            case "copper_backpack" -> 2; case "iron_backpack" -> 3; case "gold_backpack" -> 4;
+            case "diamond_backpack" -> 5; case "netherite_backpack" -> 6; default -> 1;
+        };
+    }
+
+    // ------------------------------------------------------------------ hiding
+    private boolean threatened() {
+        AABB box = getBoundingBox().inflate(isHiding() ? 4.5 : 3.0, 2.0, isHiding() ? 4.5 : 3.0);
+        if (!level().getEntitiesOfClass(LivingEntity.class, box, e -> e instanceof Enemy && e.isAlive() && !(e instanceof TamableAnimal)).isEmpty()) return true;
+        if (isTame()) return false;
+        // wild ones only trust someone who comes up slowly (sneaking)
+        double r = isHiding() ? 5.0 : 4.0;
+        return !level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(r, 2.0, r),
+                p -> !p.isSpectator() && !p.isCreative() && !p.isCrouching()).isEmpty();
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (level().isClientSide) return;
+        if (tickCount % 5 == 0) {
+            boolean danger = threatened();
+            int st = getState();
+            if (danger && st != HIDDEN) {
+                entityData.set(STATE, HIDDEN); calmTicks = 0; navigation.stop(); setWorking(false);
+                playSound(SoundEvents.AZALEA_LEAVES_BREAK, 0.8f, 1.4f);
+            } else if (!danger && st == HIDDEN && (calmTicks += 5) >= 40) {
+                entityData.set(STATE, PEEKING); peekTicks = PEEK_TICKS;
+            }
+        }
+        if (getState() == PEEKING && --peekTicks <= 0) entityData.set(STATE, FRIENDLY);
+        if (isHiding()) { navigation.stop(); setDeltaMovement(getDeltaMovement().multiply(0, 1, 0)); }
+
+        // a friendly wave now and then when someone comes close
+        if (--waveCooldown <= 0 && !isHiding() && !isWorking() && tickCount % 10 == 0) {
+            Player p = level().getNearestPlayer(this, 5);
+            if (p != null && !p.isSpectator() && (isTame() || p.isCrouching())) {
+                getLookControl().setLookAt(p, 30, 30);
+                triggerAnim("main", "wave");
+                waveCooldown = 900 + random.nextInt(600);
+            }
+        }
+        // keep clients' copy of the backpack in step with what Sophisticated Backpacks wrote into it
+        if (++syncTicks >= 40) {
+            syncTicks = 0;
+            if (!ItemStack.matches(backpack, entityData.get(BACKPACK))) entityData.set(BACKPACK, backpack.copy());
+        }
+    }
+
+    @Override public boolean isImmobile() { return super.isImmobile() || isHiding(); }
+
+    @Override
+    public boolean isInvulnerableTo(DamageSource src) {
+        if (isHiding() && !src.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return true;
+        return super.isInvulnerableTo(src);
+    }
+
+    // ------------------------------------------------------------------ interaction
+    @Override
+    public InteractionResult mobInteract(Player player, InteractionHand hand) {
+        ItemStack held = player.getItemInHand(hand);
+        if (held.getItem() instanceof TravelerStaffItem) return InteractionResult.PASS;   // the staff handles it
+        boolean client = level().isClientSide;
+
+        if (!isTame()) {
+            if (!BERRIES.test(held) || isHiding()) return InteractionResult.PASS;
+            if (client) return InteractionResult.CONSUME;
+            if (!player.getAbilities().instabuild) held.shrink(1);
+            if (random.nextInt(3) == 0 && !net.minecraftforge.event.ForgeEventFactory.onAnimalTame(this, player)) {
+                tame(player);
+                navigation.stop();
+                setMode(Mode.FOLLOW);
+                level().broadcastEntityEvent(this, (byte) 7);
+                triggerAnim("main", "wave");
+            } else level().broadcastEntityEvent(this, (byte) 6);
+            return InteractionResult.SUCCESS;
+        }
+        if (!isOwnedBy(player) || isHiding()) return InteractionResult.PASS;
+
+        if (BERRIES.test(held) && getHealth() < getMaxHealth()) {
+            if (!client) { if (!player.getAbilities().instabuild) held.shrink(1); heal(6); }
+            return InteractionResult.sidedSuccess(client);
+        }
+        boolean sb = ModList.get().isLoaded("sophisticatedbackpacks");
+        if (player.isShiftKeyDown()) {
+            if (!sb) return InteractionResult.PASS;
+            if (!held.isEmpty() && !LeafyBackpacks.isBackpack(held)) return InteractionResult.PASS;
+            if (held.isEmpty() && backpack.isEmpty() && !client) return InteractionResult.PASS;
+            if (client) return InteractionResult.SUCCESS;
+            ItemStack old = backpack;
+            if (!held.isEmpty()) { setBackpack(held.split(1)); playSound(SoundEvents.ARMOR_EQUIP_LEATHER, 1f, 1.1f); }
+            else { setBackpack(ItemStack.EMPTY); playSound(SoundEvents.ARMOR_EQUIP_LEATHER, 1f, 0.8f); }
+            if (!old.isEmpty()) { if (held.isEmpty()) player.setItemInHand(hand, old); else if (!player.getInventory().add(old)) spawnAtLocation(old); }
+            return InteractionResult.SUCCESS;
+        }
+        if (sb && !backpack.isEmpty()) {
+            if (!client && player instanceof ServerPlayer sp) LeafyBackpacks.open(sp, this);
+            return InteractionResult.sidedSuccess(client);
+        }
+        if (!client && backpack.isEmpty())
+            player.displayClientMessage(Component.translatable("message.aof_buddies.leafy.no_backpack"), true);
+        return InteractionResult.sidedSuccess(client);
+    }
+
+    @Override
+    protected void dropCustomDeathLoot(DamageSource src, int looting, boolean hit) {
+        super.dropCustomDeathLoot(src, looting, hit);
+        if (!backpack.isEmpty()) { spawnAtLocation(backpack); backpack = ItemStack.EMPTY; }
+    }
+
+    @Override public boolean isFood(ItemStack stack) { return false; }
+    @Override public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob other) { return null; }
+    @Override public boolean canBeLeashed(Player p) { return isTame(); }
+    @Override public boolean removeWhenFarAway(double d) { return false; }
+
+    // ------------------------------------------------------------------ save
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putInt("LeafyMode", getMode().ordinal());
+        if (!backpack.isEmpty()) tag.put("Backpack", backpack.save(new CompoundTag()));
+        if (home != null) tag.putLong("Home", home.asLong());
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        setBackpack(tag.contains("Backpack") ? ItemStack.of(tag.getCompound("Backpack")) : ItemStack.EMPTY);
+        entityData.set(MODE, tag.getInt("LeafyMode"));
+        if (tag.contains("Home")) { home = BlockPos.of(tag.getLong("Home")); if (getMode() == Mode.ORGANIZE) restrictTo(home, OrganizeChestsGoal.HOME_RADIUS); }
+    }
+
+    // ------------------------------------------------------------------ animation
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(this, "main", 4, state -> {
+            int st = getState();
+            if (st == HIDDEN) return state.setAndContinue(HIDE);
+            if (st == PEEKING) return state.setAndContinue(PEEK);
+            if (isWorking()) return state.setAndContinue(SEARCH);
+            return state.setAndContinue(state.isMoving() ? WALK : IDLE);
+        }).triggerableAnim("wave", RawAnimation.begin().thenPlay(A + "friendly_wave"))
+          .triggerableAnim("open_chest", RawAnimation.begin().thenPlay(A + "open_chest")));
+    }
+
+    @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return cache; }
+
+    private OrganizeChestsGoal organizeGoal;
+    BlockPos goalTarget() { return organizeGoal == null ? null : organizeGoal.currentTarget(); }
+
+    void sparkle() { if (level() instanceof ServerLevel sl) sl.sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), getY() + 1, getZ(), 5, 0.3, 0.3, 0.3, 0); }
+    static List<LeafyTravelerEntity> near(Level l, AABB box) { return l.getEntitiesOfClass(LeafyTravelerEntity.class, box); }
+}

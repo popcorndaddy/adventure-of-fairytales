@@ -3,6 +3,7 @@ src,out,name=sys.argv[1],sys.argv[2],sys.argv[3]
 d=json.load(open(src))
 W,H=d["resolution"]["width"],d["resolution"]["height"]
 els={e["uuid"]:e for e in d["elements"]}
+GROUPS={g["uuid"]:g for g in d.get("groups",[])}   # Blockbench 5 keeps group data apart from the outliner
 bones=[]
 def neg(v): return [-v[0],v[1],v[2]]
 def r3(v): return [round(x,4) for x in v]
@@ -23,6 +24,7 @@ def cube(e):
     if e.get("mirror_uv"): c["mirror"]=True
     return c
 def walk(node,parent):
+    node={**GROUPS.get(node.get("uuid"),{}),**node}
     b={"name":node["name"],"pivot":r3(neg(node.get("origin",[0,0,0])))}
     if parent: b["parent"]=parent
     rot=node.get("rotation",[0,0,0])

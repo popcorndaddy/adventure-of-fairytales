@@ -29,15 +29,26 @@ public class ThunderBellItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (level instanceof ServerLevel sl) {
             double r = MBConfig.BELL_RADIUS.get();
+            double shock = MBConfig.BELL_SHOCK_RADIUS.get();
+            Vec3 chest = player.position().add(0, player.getBbHeight() * 0.6, 0);
+            java.util.List<Vec3[]> bolts = new java.util.ArrayList<>();
             for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(r), StormAbilities::validTarget)) {
-                Vec3 d = e.position().subtract(player.position()).multiply(1, 0, 1).normalize();
-                e.knockback(2.5, -d.x, -d.z);
-                e.setDeltaMovement(e.getDeltaMovement().add(0, 0.45, 0));
+                if (e.distanceTo(player) > r) continue;
+                // small shock for anything close, then throw it back about 6 blocks
+                if (e.distanceTo(player) <= shock) {
+                    e.invulnerableTime = 0;
+                    e.hurt(sl.damageSources().lightningBolt(), MBConfig.BELL_SHOCK_DAMAGE.get().floatValue());
+                    bolts.add(new Vec3[]{chest, e.position().add(0, e.getBbHeight() * 0.5, 0)});
+                }
+                Vec3 d = e.position().subtract(player.position()).multiply(1, 0, 1);
+                d = d.lengthSqr() < 1e-4 ? player.getLookAngle().multiply(1, 0, 1).normalize() : d.normalize();
+                e.setDeltaMovement(d.x * 0.75, 0.4, d.z * 0.75);
                 e.hurtMarked = true;
             }
+            if (!bolts.isEmpty()) com.aof.mysticalbees.net.MBNetwork.sendBolts(sl, player.position(), bolts);
             sl.playSound(null, player.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 2.0f, 0.6f);
             sl.playSound(null, player.blockPosition(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 0.6f, 1.6f);
-            sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1, player.getZ(), 60, r / 2, 0.6, r / 2, 0.2);
+            sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1, player.getZ(), 24, r / 3, 0.4, r / 3, 0.15);
             player.getCooldowns().addCooldown(this, MBConfig.BELL_COOLDOWN.get());
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);

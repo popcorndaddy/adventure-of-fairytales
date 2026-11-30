@@ -33,6 +33,11 @@ public class ForgeEvents {
     }
 
     @SubscribeEvent
+    public void onCommands(net.minecraftforge.event.RegisterCommandsEvent e) {
+        SelfTest.register(e.getDispatcher());
+    }
+
+    @SubscribeEvent
     public void onReload(AddReloadListenerEvent e) {
         e.addListener(new BeeMatches());
     }

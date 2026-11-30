@@ -1,0 +1,88 @@
+{
+ "name": "Element & Nature Bees",
+ "icon": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"mysticalbees:air\"}}",
+ "category": "mysticalbees:bees",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Air Bee",
+   "parent1": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:inferium\"}}",
+   "parent2": "productivebees:spawn_egg_blue_banded_bee",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:air\"}",
+   "text": "Inferium Bee + Blue Banded Bee. Matches the Air crop; combs give Air Essence."
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Earth Bee",
+   "parent1": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:inferium\"}}",
+   "parent2": "productivebees:spawn_egg_digger_bee",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:earth\"}",
+   "text": "Inferium Bee + Digger Bee. Matches the Earth crop; combs give Earth Essence."
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Fire Bee",
+   "parent1": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:inferium\"}}",
+   "parent2": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:magmatic\"}}",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:fire\"}",
+   "text": "Inferium Bee + Magmatic Bee. Matches the Fire crop; combs give Fire Essence."
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Nature Bee",
+   "parent1": "productivebees:spawn_egg_leafcutter_bee",
+   "parent2": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:inferium\"}}",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:nature\"}",
+   "text": "Leafcutter Bee + Inferium Bee. Matches the Nature crop; combs give Nature Essence."
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Dirt Bee",
+   "parent1": "productivebees:spawn_egg_digger_bee",
+   "parent2": "productivebees:spawn_egg_nomad_bee",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:dirt\"}",
+   "text": "Digger Bee + Nomad Bee. Matches the Dirt crop; combs give Dirt Essence."
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Deepslate Bee",
+   "parent1": "productivebees:spawn_egg_quarry_bee",
+   "parent2": "productivebees:spawn_egg_ashy_mining_bee",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:deepslate\"}",
+   "text": "Quarry Bee + Ashy Mining Bee. Matches the Deepslate crop; combs give Deepslate Essence."
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Nether Bee",
+   "parent1": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:glowing\"}}",
+   "parent2": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:magmatic\"}}",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:nether\"}",
+   "text": "Glowing Bee + Magmatic Bee. Matches the Nether crop; combs give Nether Essence."
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Nether Quartz Bee",
+   "parent1": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:crystalline\"}}",
+   "parent2": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:magmatic\"}}",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:nether_quartz\"}",
+   "text": "Crystalline Bee + Magmatic Bee. Matches the Nether Quartz crop; combs give Nether Quartz Essence."
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Honey Bee",
+   "parent1": "productivebees:spawn_egg_resin_bee",
+   "parent2": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:inferium\"}}",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:honey\"}",
+   "text": "Resin Bee + Inferium Bee. Matches the Honey crop; combs give Honey Essence."
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Mystical Flower Bee",
+   "parent1": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:inferium\"}}",
+   "parent2": "productivebees:spawn_egg_green_carpenter_bee",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:mystical_flower\"}",
+   "text": "Inferium Bee + Green Carpenter Bee. Matches the Mystical Flower crop; combs give Mystical Flower Essence."
+  }
+ ]
+}

@@ -22,6 +22,7 @@ import net.minecraftforge.registries.RegistryObject;
 @Mod(BuddiesMod.MODID)
 public class BuddiesMod {
     public static final String MODID = "aof_buddies";
+    public static final org.slf4j.Logger LOG = com.mojang.logging.LogUtils.getLogger();
 
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, MODID);
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MODID);
@@ -45,6 +46,18 @@ public class BuddiesMod {
     public static final RegistryObject<Item> GATE_KNIGHT_SPAWN_EGG = ITEMS.register("gate_knight_spawn_egg",
             () -> new ForgeSpawnEggItem(GATE_KNIGHT, 0x141018, 0xA040FF, new Item.Properties()));
 
+    /** The Leafy Traveler: a shy little wanderer with a big pack, about 1.5 blocks tall. */
+    public static final RegistryObject<EntityType<com.aof.buddies.leafy.LeafyTravelerEntity>> LEAFY_TRAVELER = ENTITIES.register("leafy_traveler",
+            () -> EntityType.Builder.of(com.aof.buddies.leafy.LeafyTravelerEntity::new, MobCategory.CREATURE)
+                    .sized(0.7f, 1.45f).clientTrackingRange(10)
+                    .build(new ResourceLocation(MODID, "leafy_traveler").toString()));
+
+    public static final RegistryObject<Item> LEAFY_TRAVELER_SPAWN_EGG = ITEMS.register("leafy_traveler_spawn_egg",
+            () -> new ForgeSpawnEggItem(LEAFY_TRAVELER, 0x5E8C3A, 0x8A5A2E, new Item.Properties()));
+
+    public static final RegistryObject<Item> TRAVELER_STAFF = ITEMS.register("traveler_staff",
+            () -> new com.aof.buddies.leafy.TravelerStaffItem(new Item.Properties()));
+
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.aof_buddies"))
             .icon(() -> new ItemStack(BUNNY_COURIER_SPAWN_EGG.get()))
@@ -56,12 +69,26 @@ public class BuddiesMod {
         ITEMS.register(bus);
         TABS.register(bus);
         bus.addListener(this::attributes);
+        bus.addListener(this::spawns);
+        bus.addListener(this::setup);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(this::remap);
     }
 
     private void attributes(EntityAttributeCreationEvent e) {
         e.put(BUNNY_COURIER.get(), BunnyCourierEntity.createAttributes().build());
+        e.put(LEAFY_TRAVELER.get(), com.aof.buddies.leafy.LeafyTravelerEntity.createAttributes().build());
         e.put(GATE_KNIGHT.get(), com.aof.buddies.gateknight.entity.GateKnightEntity.createAttributes().build());
+    }
+
+    private void spawns(net.minecraftforge.event.entity.SpawnPlacementRegisterEvent e) {
+        e.register(LEAFY_TRAVELER.get(), net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                net.minecraft.world.entity.animal.Animal::checkAnimalSpawnRules, net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation.REPLACE);
+    }
+
+    private void setup(net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent e) {
+        if (net.minecraftforge.fml.ModList.get().isLoaded("sophisticatedbackpacks"))
+            e.enqueueWork(com.aof.buddies.leafy.LeafyBackpacks::register);
     }
 
     /** Worlds made with the old standalone Gate Knight mod keep their knights and eggs. */

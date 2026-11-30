@@ -1,0 +1,6 @@
+{
+ "name": "New Bees",
+ "description": "Every bee this mod adds and how to breed it.",
+ "icon": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"mysticalbees:stormbloom\"}}",
+ "sortnum": 4
+}

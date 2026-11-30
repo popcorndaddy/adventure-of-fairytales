@@ -1,0 +1,52 @@
+{
+	"name": "Cultivars",
+	"icon": "mysticalagriculture:stormbloom_seeds",
+	"category": "patchouli:bees",
+	"sortnum": 4,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "Pollen infused into seeds on the Infusion Altar grows four new crops, each with a bee of its own:$(li)$(l:bees/cultivars#honeybloom_seeds)Honeybloom$(/l): Bloom Pollen and Inferium seeds.$(li)$(l:bees/cultivars#honeybloom_seeds)Stormbloom$(/l): Charged Pollen and Redstone seeds."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)$(l:bees/cultivars#honeybloom_seeds)Wardlace$(/l): Warding Pollen and Obsidian seeds.$(li)$(l:bees/cultivars#honeybloom_seeds)Crownflower$(/l): Sovereign Pollen and Wardlace seeds."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Their bees are only ever bred. Each one wants its own flower, made from its crop's essence and a dandelion. Spin their combs for $(l:bees/cultivars#nursery_wax)Nursery Wax$(/l), $(l:bees/cultivars#nursery_wax)Storm Resin$(/l), $(l:bees/cultivars#nursery_wax)Ward Resin$(/l) and $(l:bees/cultivars#nursery_wax)Royal Resin$(/l).$(br2)Twenty-three more new bees fill the gaps, one for every Mystical Agriculture crop that had none."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "mysticalagriculture:honeybloom_seeds,mysticalagriculture:stormbloom_seeds,mysticalagriculture:wardlace_seeds,mysticalagriculture:crownflower_seeds",
+			"text": "Made on the Infusion Altar.",
+			"link_recipe": true,
+			"anchor": "honeybloom_seeds"
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "mysticalbees:nursery_wax,mysticalbees:storm_resin,mysticalbees:ward_resin,mysticalbees:royal_resin",
+			"text": "From cultivar combs, in a Centrifuge.",
+			"link_recipe": true,
+			"anchor": "nursery_wax"
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "mysticalbees:field_guide",
+			"title": "Further Reading",
+			"text": "The $(l)Mystical Bees Field Guide$() goes deeper.",
+			"anchor": "field_guide"
+		}
+	],
+	"extra_recipe_mappings": {
+		"mysticalagriculture:honeybloom_seeds": 0,
+		"mysticalagriculture:stormbloom_seeds": 0,
+		"mysticalagriculture:wardlace_seeds": 0,
+		"mysticalagriculture:crownflower_seeds": 0,
+		"mysticalbees:nursery_wax": 0,
+		"mysticalbees:storm_resin": 0,
+		"mysticalbees:ward_resin": 0,
+		"mysticalbees:royal_resin": 0
+	}
+}

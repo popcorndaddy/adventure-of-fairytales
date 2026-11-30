@@ -1,12 +1,46 @@
 {
-  "name": "Stormbloom",
-  "icon": "mysticalagriculture:stormbloom_seeds",
-  "category": "mysticalbees:cultivars",
-  "sortnum": 4,
-  "pages": [
-    {
-      "type": "patchouli:text",
-      "text": "Infusion Altar: $(item)Redstone Seeds$() centre; Charged Pollen, Bloom Pollen, Iron Essence, Imperium Essence.$(br2)$(item)Storm Bee$(): Iron Bee + Redstone Bee. Combs give $(item)Storm Resin$()."
-    }
-  ]
+ "name": "Stormbloom",
+ "icon": "mysticalagriculture:stormbloom_seeds",
+ "category": "mysticalbees:cultivars",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Stormbloom Seeds",
+   "center": "mysticalagriculture:redstone_seeds",
+   "output": "mysticalagriculture:stormbloom_seeds",
+   "text": "Needs $(l:mysticalbees:cross/charged)Charged Pollen$(/l).",
+   "i1": "mysticalbees:charged_pollen",
+   "i2": "mysticalbees:bloom_pollen",
+   "i3": "mysticalagriculture:iron_essence",
+   "i4": "mysticalagriculture:imperium_essence",
+   "i5": "mysticalbees:charged_pollen",
+   "i6": "mysticalbees:bloom_pollen",
+   "i7": "mysticalagriculture:iron_essence",
+   "i8": "mysticalagriculture:imperium_essence"
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalagriculture:stormbloom_essence",
+   "text": "Plant the seeds like any other Mystical Agriculture crop. The essence makes the $(item)Stormbloom Flower$() and goes into later recipes.",
+   "link_recipe": true,
+   "title": "Stormbloom Essence"
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Storm Bee",
+   "parent1": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:iron\"}}",
+   "parent2": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:redstone\"}}",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:stormbloom\"}",
+   "text": "Breed these two in a $(item)Breeding Chamber$(). The Storm Bee lives on its flower."
+  },
+  {
+   "type": "mysticalbees:centrifuge",
+   "header": "Storm Bee Comb",
+   "input": "productivebees:configurable_honeycomb{EntityTag:{type:\"mysticalbees:stormbloom\"}}",
+   "output": "mysticalbees:storm_resin",
+   "extra": "productivebees:wax",
+   "text": "Centrifuge its combs for $(item)Storm Resin$() and wax."
+  }
+ ]
 }

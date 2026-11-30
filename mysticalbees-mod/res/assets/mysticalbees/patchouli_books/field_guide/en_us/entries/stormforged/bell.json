@@ -1,0 +1,18 @@
+{
+ "name": "Thunder Bell",
+ "icon": "mysticalbees:thunder_bell",
+ "category": "mysticalbees:stormforged",
+ "sortnum": 10,
+ "pages": [
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:thunder_bell",
+   "text": "A cheap way to keep mobs off you. It never hits players or pets."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Right-click to ring it.$(li)Every hostile mob within $(bold)4 blocks$() is thrown about $(bold)6 blocks$() back.$(li)Mobs within $(bold)3 blocks$() also get a small shock for $(bold)4 damage$().$(br2)A deterrent, not a weapon. Rings every $(bold)10 s$().",
+   "title": "Using It"
+  }
+ ]
+}

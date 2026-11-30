@@ -1,0 +1,48 @@
+{
+ "components": [
+  {
+   "type": "patchouli:header",
+   "text": "#header",
+   "x": -1,
+   "y": -1
+  },
+  {
+   "type": "patchouli:image",
+   "image": "mysticalbees:textures/gui/book/breeding.png",
+   "x": 0,
+   "y": 14,
+   "u": 0,
+   "v": 0,
+   "width": 116,
+   "height": 62,
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "type": "patchouli:item",
+   "item": "#parent1",
+   "x": 5,
+   "y": 23
+  },
+  {
+   "type": "patchouli:item",
+   "item": "#parent2",
+   "x": 5,
+   "y": 51
+  },
+  {
+   "type": "patchouli:entity",
+   "entity": "#entity",
+   "x": 82,
+   "y": 37,
+   "render_size": 48,
+   "rotate": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "#text",
+   "x": 0,
+   "y": 80
+  }
+ ]
+}

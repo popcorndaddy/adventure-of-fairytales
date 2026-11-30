@@ -1,0 +1,20 @@
+{
+ "name": "Bloom Pollen",
+ "icon": "mysticalbees:bloom_pollen",
+ "category": "mysticalbees:pollination",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:bloom_pollen",
+   "text": "The first thing you need. A $(item)regular bee$() (the vanilla kind from a nest or hive) that pollinates $(item)Inferium$() gives a $(bold)25%$() chance of Bloom Pollen at harvest.",
+   "link_recipe": true,
+   "title": "Your First Pollen"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "On $(item)Honeybloom$() crops the chance goes up to $(bold)40%$().$(br2)Bloom Pollen goes into every cultivar seed and the Storm Core, so keep a hive of regular bees next to an Inferium farm for the whole game.",
+   "title": "Farming It"
+  }
+ ]
+}

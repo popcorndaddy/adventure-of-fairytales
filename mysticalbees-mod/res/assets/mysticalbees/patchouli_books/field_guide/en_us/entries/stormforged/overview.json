@@ -1,0 +1,25 @@
+{
+ "name": "The Stormforged Set",
+ "icon": "mysticalbees:stormforged_chestplate",
+ "category": "mysticalbees:stormforged",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:stormforged_chestplate",
+   "text": "The strongest gear in the pack: four armor pieces, a sword and a longbow, all charged with lightning.",
+   "link_recipe": true,
+   "title": "The End Goal"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Stormforged gear is an $(bold)upgrade$() to your $(item)Awakened Supremium$() gear, done on a $(item)Smithing Table$().$(br2)Each upgrade takes three things:$(li)a $(l:mysticalbees:stormforged/core)Storm Core$(/l)$(li)the Awakened Supremium piece$(li)that piece's $(l:mysticalbees:stormforged/platings)Plating$(/l)",
+   "title": "How You Get It"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(l:mysticalbees:stormforged/resins)Resins and Wax$(/l) from cultivar combs$(li)$(l:mysticalbees:stormforged/plate)Plate and Wardweave$(/l)$(li)$(l:mysticalbees:stormforged/seal)Royal Seal and Crown Sigil$(/l)$(li)$(l:mysticalbees:stormforged/core)Storm Core$(/l)$(li)$(l:mysticalbees:stormforged/platings)Platings$(/l)$(li)$(l:mysticalbees:stormforged/upgrade)The Upgrade$(/l)",
+   "title": "Steps in Order"
+  }
+ ]
+}

@@ -30,6 +30,10 @@ To play together, use World Host (included) or a LAN world.
 ## AOF: Buddies and Bosses
 The pack's own characters and bosses in one mod (`aof_buddies`).
 - **Bunny Courier:** a small companion (about 1.5 blocks tall with his ears). Tame him with carrots; right-click to make him sit or follow. *Bunny Courier Spawn Egg* in the mod's creative tab.
+- **Leafy Traveler:** a shy wanderer with a big pack, found in forests, taiga, plains, meadows and cherry groves. Sneak up to him and feed him sweet or glow berries to tame him (walk up normally and he hides in his pack).
+  - Sneak + right-click with any Sophisticated Backpack to give it to him (empty hand takes it back); right-click to open it. His buckle and stitching change colour with the backpack's tier.
+  - When a hostile mob gets within 3 blocks he crawls into his pack and can't be hurt until it's gone.
+  - **Traveler's Staff** (two sticks, leaves, sweet berries): right-click him to switch between **Follow**, **Stay** and **Organize**. Organizing, he works the chests within 16 blocks of where you set him, moving every backpack item into the chest that already holds it. Vanilla chests, barrels and Sophisticated Storage all work, and several travelers can share one storage room.
 - **The Gate Knight** (above).
 
 ## Mystical Bees
@@ -38,6 +42,10 @@ A Mystical Agriculture + Productive Bees add-on (`mysticalbees`). Search "mystic
 - **Cultivars:** Honeybloom, Stormbloom, Wardlace and Crownflower seeds. Bees that work Mystical Agriculture crops make pollens, and a **Cross Stake** (3 blocks tall) between two crops lets bees cross them.
 - **Stormforged gear** is the end of the line and the strongest set in the pack: armor, sword, bow and Stormcharged Arrows. Hits chain small bolts of lightning between nearby enemies.
 - Jade shows crop and cross progress.
+- The **Mystical Bees Field Guide** (book + honeycomb) explains everything step by step, with every recipe; the Adventure Book has the short version.
+- Quest chapter **Storm and Pollen** (Magic and Mystery) walks through it all.
+- Operators can run `/mysticalbees selftest` in a creative world: it builds a test rig in the air, checks every item, recipe, bee, cross and Stormforged ability, prints PASS/WARN/FAIL for each, and cleans up.
+- The Field Guide's page art is a recolour of Patchouli's book texture (Patchouli by Vazkii, CC BY-NC-SA 3.0).
 
 ## The Withered Sentinel
 A KubeJS boss (`overrides/kubejs/*/bosses/`) who comes out of newly lit Nether portals. Development renders are in `dev/sentinel_knight/`.
@@ -50,7 +58,7 @@ A KubeJS boss (`overrides/kubejs/*/bosses/`) who comes out of newly lit Nether p
 | `Adventures-of-Fairytale-1.2.2.zip` | the importable pack. `1.1.0` is an older release. |
 | `gatekeeper-mod/` | the Ancient Gatekeeper mod source (Forge + GeckoLib). `gradlew build`; tests with `gradlew runGameTestServer`. |
 | `gatekeeper-art/` | the Gatekeeper's Blender model, rig, animations, videos, Unity export and pipeline |
-| `buddies-mod/` | AOF: Buddies and Bosses source and assets (Forge + GeckoLib): the Bunny Courier and the Gate Knight. `bb2geo.py` converts Blockbench models to GeckoLib. |
+| `buddies-mod/` | AOF: Buddies and Bosses source and assets (Forge + GeckoLib): the Bunny Courier, the Leafy Traveler and the Gate Knight. `bb2geo.py` converts Blockbench models to GeckoLib. |
 | `mysticalbees-mod/` | Mystical Bees source and assets (Forge; Mystical Agriculture, Productive Bees, Jade, Iron's Spellbooks) |
 | `dev/` | work files that aren't part of the pack |
 | `tools/export-pack.ps1` | re-exports the CurseForge instance as a pack zip |

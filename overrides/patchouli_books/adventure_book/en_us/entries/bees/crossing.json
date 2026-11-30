@@ -1,0 +1,49 @@
+{
+	"name": "Cross-Pollination",
+	"icon": "mysticalbees:cross_stake",
+	"category": "patchouli:bees",
+	"sortnum": 3,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "A $(l:bees/crossing#cross_stake)Cross Stake$(/l) among the crops changes the rules for everything within 3 blocks. Only one kind of bee may touch those crops, and it has to come back more than once."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Once it has its visits the crop crackles. Harvest it grown for a pollen found nowhere else:$(li)$(l:bees/crossing#charged_pollen)Charged Pollen$(/l): a Redstone Bee on Iron, two visits.$(li)$(l:bees/crossing#warding_pollen)Warding Pollen$(/l): an Amethyst Bee on Obsidian, three.$(li)$(l:bees/crossing#sovereign_pollen)Sovereign Pollen$(/l): a Storm Bee on Wardlace, four."
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "mysticalbees:cross_stake",
+			"anchor": "cross_stake"
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "mysticalbees:charged_pollen",
+			"text": "A Redstone Bee on Iron crops.",
+			"link_recipe": true,
+			"anchor": "charged_pollen"
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "mysticalbees:warding_pollen",
+			"text": "An Amethyst Bee on Obsidian crops.",
+			"link_recipe": true,
+			"anchor": "warding_pollen"
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "mysticalbees:sovereign_pollen",
+			"text": "A Storm Bee on Wardlace crops.",
+			"link_recipe": true,
+			"anchor": "sovereign_pollen"
+		}
+	],
+	"extra_recipe_mappings": {
+		"mysticalbees:cross_stake": 0,
+		"mysticalbees:charged_pollen": 0,
+		"mysticalbees:warding_pollen": 0,
+		"mysticalbees:sovereign_pollen": 0
+	}
+}

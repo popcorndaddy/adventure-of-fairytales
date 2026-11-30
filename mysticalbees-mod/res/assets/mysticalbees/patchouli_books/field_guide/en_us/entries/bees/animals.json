@@ -1,0 +1,80 @@
+{
+ "name": "Animal Bees",
+ "icon": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"mysticalbees:pig\"}}",
+ "category": "mysticalbees:bees",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Pig Bee",
+   "parent1": "productivebees:spawn_egg_farmer_bee",
+   "parent2": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:inferium\"}}",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:pig\"}",
+   "text": "Farmer Bee + Inferium Bee. Matches the Pig crop; combs give Pig Essence."
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Chicken Bee",
+   "parent1": "productivebees:spawn_egg_rancher_bee",
+   "parent2": "productivebees:spawn_egg_nomad_bee",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:chicken\"}",
+   "text": "Rancher Bee + Nomad Bee. Matches the Chicken crop; combs give Chicken Essence."
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Cow Bee",
+   "parent1": "productivebees:spawn_egg_rancher_bee",
+   "parent2": "productivebees:spawn_egg_leafcutter_bee",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:cow\"}",
+   "text": "Rancher Bee + Leafcutter Bee. Matches the Cow crop; combs give Cow Essence."
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Sheep Bee",
+   "parent1": "productivebees:spawn_egg_rancher_bee",
+   "parent2": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:silky\"}}",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:sheep\"}",
+   "text": "Rancher Bee + Silky Bee. Matches the Sheep crop; combs give Sheep Essence."
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Rabbit Bee",
+   "parent1": "productivebees:spawn_egg_rancher_bee",
+   "parent2": "productivebees:spawn_egg_digger_bee",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:rabbit\"}",
+   "text": "Rancher Bee + Digger Bee. Matches the Rabbit crop; combs give Rabbit Essence."
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Squid Bee",
+   "parent1": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:water\"}}",
+   "parent2": "productivebees:spawn_egg_rancher_bee",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:squid\"}",
+   "text": "Water Bee + Rancher Bee. Matches the Squid crop; combs give Squid Essence."
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Fish Bee",
+   "parent1": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:water\"}}",
+   "parent2": "productivebees:spawn_egg_reed_bee",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:fish\"}",
+   "text": "Water Bee + Reed Bee. Matches the Fish crop; combs give Fish Essence."
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Turtle Bee",
+   "parent1": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:water\"}}",
+   "parent2": "productivebees:spawn_egg_sweat_bee",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:turtle\"}",
+   "text": "Water Bee + Sweat Bee. Matches the Turtle crop; combs give Turtle Essence."
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Spider Bee",
+   "parent1": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:silky\"}}",
+   "parent2": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:zombie\"}}",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:spider\"}",
+   "text": "Silky Bee + Zombie Bee. Matches the Spider crop; combs give Spider Essence."
+  }
+ ]
+}

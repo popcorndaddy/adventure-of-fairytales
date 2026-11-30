@@ -1,12 +1,46 @@
 {
-  "name": "Crownflower",
-  "icon": "mysticalagriculture:crownflower_seeds",
-  "category": "mysticalbees:cultivars",
-  "sortnum": 6,
-  "pages": [
-    {
-      "type": "patchouli:text",
-      "text": "Infusion Altar: $(item)Wardlace Seeds$() centre; Sovereign Pollen, Bloom Pollen, Stormbloom Essence, Ward Resin, Supremium Essence.$(br2)$(item)Crown Bee$(): Storm Bee + Ward Bee. Combs give $(item)Royal Resin$()."
-    }
-  ]
+ "name": "Crownflower",
+ "icon": "mysticalagriculture:crownflower_seeds",
+ "category": "mysticalbees:cultivars",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Crownflower Seeds",
+   "center": "mysticalagriculture:wardlace_seeds",
+   "output": "mysticalagriculture:crownflower_seeds",
+   "text": "Needs $(l:mysticalbees:cross/sovereign)Sovereign Pollen$(/l).",
+   "i1": "mysticalbees:sovereign_pollen",
+   "i2": "mysticalbees:bloom_pollen",
+   "i3": "mysticalagriculture:stormbloom_essence",
+   "i4": "mysticalbees:ward_resin",
+   "i5": "mysticalagriculture:supremium_essence",
+   "i6": "mysticalbees:bloom_pollen",
+   "i7": "mysticalagriculture:stormbloom_essence",
+   "i8": "mysticalagriculture:supremium_essence"
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalagriculture:crownflower_essence",
+   "text": "Plant the seeds like any other Mystical Agriculture crop. The essence makes the $(item)Crownflower Flower$() and goes into later recipes.",
+   "link_recipe": true,
+   "title": "Crownflower Essence"
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Crown Bee",
+   "parent1": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"mysticalbees:stormbloom\"}}",
+   "parent2": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"mysticalbees:wardlace\"}}",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:crownflower\"}",
+   "text": "Breed these two in a $(item)Breeding Chamber$(). The Crown Bee lives on its flower."
+  },
+  {
+   "type": "mysticalbees:centrifuge",
+   "header": "Crown Bee Comb",
+   "input": "productivebees:configurable_honeycomb{EntityTag:{type:\"mysticalbees:crownflower\"}}",
+   "output": "mysticalbees:royal_resin",
+   "extra": "productivebees:wax",
+   "text": "Centrifuge its combs for $(item)Royal Resin$() and wax."
+  }
+ ]
 }

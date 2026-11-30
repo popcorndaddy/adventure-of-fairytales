@@ -1,0 +1,28 @@
+{
+ "name": "Storm Core",
+ "icon": "mysticalbees:storm_core",
+ "category": "mysticalbees:stormforged",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Storm Core",
+   "center": "mysticalbees:crown_sigil",
+   "output": "mysticalbees:storm_core",
+   "text": "Made on the Infusion Altar. You need $(bold)one per piece$() you upgrade.",
+   "i1": "mysticalagradditions:insanium_gemstone",
+   "i2": "mysticalbees:sovereign_pollen",
+   "i3": "mysticalbees:bloom_pollen",
+   "i4": "minecraft:nether_star",
+   "i5": "minecraft:echo_shard",
+   "i6": "minecraft:dragon_breath",
+   "i7": "mysticalbees:storm_resin",
+   "i8": "mysticalagradditions:insanium_essence"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "The Storm Core works as a $(item)smithing template$(). It goes in the first slot of the Smithing Table and is used up.$(br2)A full set of six pieces needs $(bold)six Storm Cores$(), so plan your Nether Stars and Dragon's Breath.",
+   "title": "Using It"
+  }
+ ]
+}

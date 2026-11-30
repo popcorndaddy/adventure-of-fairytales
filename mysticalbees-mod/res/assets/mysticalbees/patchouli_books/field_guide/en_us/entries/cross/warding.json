@@ -1,0 +1,22 @@
+{
+ "name": "Warding Pollen",
+ "icon": "mysticalbees:warding_pollen",
+ "category": "mysticalbees:cross",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:warding_pollen",
+   "text": "Put an $(item)Amethyst Bee$() near $(item)Obsidian$() crops with a Cross Stake. Each crop needs $(bold)3 visits$().",
+   "link_recipe": true,
+   "title": "How to Get It"
+  },
+  {
+   "type": "patchouli:entity",
+   "entity": "productivebees:configurable_bee{type:\"productivebees:amethyst\"}",
+   "name": "Amethyst Bee",
+   "scale": 1.0,
+   "text": "You need it for $(l:mysticalbees:cultivars/wardlace)Wardlace Seeds$(/l)."
+  }
+ ]
+}

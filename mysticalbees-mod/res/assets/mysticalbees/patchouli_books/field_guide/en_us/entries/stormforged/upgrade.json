@@ -1,0 +1,37 @@
+{
+ "name": "The Upgrade",
+ "icon": "minecraft:smithing_table",
+ "category": "mysticalbees:stormforged",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Open a $(item)Smithing Table$() and put in:$(li)the $(bold)Storm Core$() (first slot)$(li)the $(bold)Awakened Supremium$() piece (middle)$(li)its $(bold)Plating$() (last)$(br2)Enchantments, affixes and augments carry over, and you gain one more augment slot.",
+   "title": "At the Smithing Table"
+  },
+  {
+   "type": "patchouli:smithing",
+   "recipe": "mysticalbees:smithing/stormforged_helmet"
+  },
+  {
+   "type": "patchouli:smithing",
+   "recipe": "mysticalbees:smithing/stormforged_chestplate"
+  },
+  {
+   "type": "patchouli:smithing",
+   "recipe": "mysticalbees:smithing/stormforged_leggings"
+  },
+  {
+   "type": "patchouli:smithing",
+   "recipe": "mysticalbees:smithing/stormforged_boots"
+  },
+  {
+   "type": "patchouli:smithing",
+   "recipe": "mysticalbees:smithing/stormforged_sword"
+  },
+  {
+   "type": "patchouli:smithing",
+   "recipe": "mysticalbees:smithing/stormforged_bow"
+  }
+ ]
+}

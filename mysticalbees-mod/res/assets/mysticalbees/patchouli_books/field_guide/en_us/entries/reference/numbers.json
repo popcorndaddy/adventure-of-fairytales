@@ -1,0 +1,23 @@
+{
+ "name": "All the Numbers",
+ "icon": "minecraft:clock",
+ "category": "mysticalbees:reference",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "$(li)Bee search range: 6 blocks$(li)Hover time: 2 s$(li)Rest between visits: 30 s$(li)Mark lasts: 3 days$(li)Bloom Pollen: 25% / 40%$(li)Matching: 45% to 25%",
+   "title": "Pollination"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)Stake range: 3 blocks$(li)Charged: 2 visits$(li)Warding: 3 visits$(li)Sovereign: 4 visits$(li)Armor: 12 dmg, 5 blocks, 6 s$(li)Sword/bow: 12 dmg, 4 blocks, 3 s$(li)Bell: push 4, shock 3, 10 s",
+   "title": "Crosses and Gear"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Every number here can be changed in $(item)config/mysticalbees-common.toml$(). The book keeps the default values.",
+   "title": "Changing Them"
+  }
+ ]
+}

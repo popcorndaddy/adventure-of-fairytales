@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " LB",
+  " S ",
+  "S  "
+ ],
+ "key": {
+  "L": {
+   "tag": "minecraft:leaves"
+  },
+  "B": {
+   "item": "minecraft:sweet_berries"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "item": "aof_buddies:traveler_staff"
+ }
+}

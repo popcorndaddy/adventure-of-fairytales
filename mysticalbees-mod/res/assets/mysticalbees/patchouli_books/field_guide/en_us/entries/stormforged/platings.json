@@ -1,0 +1,28 @@
+{
+ "name": "Platings",
+ "icon": "mysticalbees:stormforged_chestplate_plating",
+ "category": "mysticalbees:stormforged",
+ "sortnum": 5,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Each piece has its own $(item)Plating$(), crafted from Plates and Wardweave. Plates / Wardweave:$(li)Helmet, Boots: 2 / 2$(li)Longbow: 2 / 3$(li)Sword: 4 / 2$(li)Leggings: 4 / 3$(li)Chestplate: 5 / 4",
+   "title": "One for Each Piece"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:stormforged_helmet_plating",
+   "recipe2": "mysticalbees:stormforged_chestplate_plating"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:stormforged_leggings_plating",
+   "recipe2": "mysticalbees:stormforged_boots_plating"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:stormforged_sword_plating",
+   "recipe2": "mysticalbees:stormforged_bow_plating"
+  }
+ ]
+}

@@ -4,10 +4,10 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="aof_buddies"
-version="1.0.0"
+version="1.2.0"
 displayName="AOF: Buddies and Bosses"
 authors="Adventures of Fairytale"
-description='''The characters and bosses of Adventures of Fairytale: the Bunny Courier and the Gate Knight.'''
+description='''The characters and bosses of Adventures of Fairytale: the Bunny Courier, the Leafy Traveler and the Gate Knight.'''
 
 [[dependencies.aof_buddies]]
     modId="forge"
@@ -24,6 +24,12 @@ description='''The characters and bosses of Adventures of Fairytale: the Bunny C
 [[dependencies.aof_buddies]]
     modId="geckolib"
     mandatory=true
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"
+[[dependencies.aof_buddies]]
+    modId="sophisticatedbackpacks"
+    mandatory=false
     versionRange="*"
     ordering="AFTER"
     side="BOTH"

@@ -1,0 +1,17 @@
+{
+ "name": "Helpful Tips",
+ "icon": "minecraft:spyglass",
+ "category": "mysticalbees:start",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "$(li)Look at a crop with $(item)Jade$() to see which bee pollinated it, and how many visits a cross has.$(li)Type $(item)mystical bees$() in JEI's search bar to list everything this mod adds.$(li)Keep beehives within 6 blocks of the crops you want pollinated.",
+   "title": "Good to Know"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)Bees only visit crops that are $(bold)at least half grown$().$(li)Harvest when the crop is fully grown, or the bonus is lost.$(li)Productive Bees need their own flower nearby to stay happy. Cultivar bees use the $(l:mysticalbees:cultivars/flowers)cultivar flowers$(/l)."
+  }
+ ]
+}
