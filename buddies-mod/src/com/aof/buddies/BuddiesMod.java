@@ -26,6 +26,9 @@ public class BuddiesMod {
 
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, MODID);
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MODID);
+    public static final DeferredRegister<net.minecraft.sounds.SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, MODID);
+    public static final RegistryObject<net.minecraft.sounds.SoundEvent> COURIER_HORN = SOUNDS.register("courier_horn",
+            () -> net.minecraft.sounds.SoundEvent.createVariableRangeEvent(new ResourceLocation(MODID, "courier_horn")));
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
     /** The Bunny Courier: a little companion, about a block and a half tall with his ears. */
@@ -70,6 +73,7 @@ public class BuddiesMod {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ENTITIES.register(bus);
         ITEMS.register(bus);
+        SOUNDS.register(bus);
         TABS.register(bus);
         bus.addListener(this::attributes);
         bus.addListener(this::spawns);

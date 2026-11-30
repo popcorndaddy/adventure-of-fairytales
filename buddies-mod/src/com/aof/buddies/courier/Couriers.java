@@ -19,6 +19,34 @@ import net.minecraft.world.phys.Vec3;
 public final class Couriers {
     private Couriers() {}
 
+    /**
+     * The letter changed hands. KubeJS keeps its own persistent data on every entity (saved apart from Forge's), and
+     * that is what the story script reads as player.persistentData, so the letter's id goes there.
+     */
+    public static void handedOver(Player p, String letter) {
+        net.minecraft.nbt.CompoundTag data = kubeData(p);
+        net.minecraft.nbt.ListTag got = data.getList("fairytale_delivered", net.minecraft.nbt.Tag.TAG_STRING);
+        got.add(net.minecraft.nbt.StringTag.valueOf(letter));
+        data.put("fairytale_delivered", got);
+        BuddiesMod.LOG.info("Bunny Courier handed {} letter {}", p.getGameProfile().getName(), letter);
+    }
+
+    private static java.lang.reflect.Method kjsData;
+    private static boolean kjsLooked;
+
+    private static net.minecraft.nbt.CompoundTag kubeData(Player p) {
+        if (!kjsLooked) {
+            kjsLooked = true;
+            try { kjsData = net.minecraft.world.entity.Entity.class.getMethod("kjs$getPersistentData"); }
+            catch (Throwable t) { BuddiesMod.LOG.warn("KubeJS persistent data not found, using Forge's: {}", t.toString()); }
+        }
+        if (kjsData != null) {
+            try { return (net.minecraft.nbt.CompoundTag) kjsData.invoke(p); }
+            catch (Throwable t) { BuddiesMod.LOG.warn("KubeJS persistent data failed: {}", t.toString()); }
+        }
+        return p.getPersistentData();
+    }
+
     /** True if a courier for this player is already on his way. */
     public static boolean onTheWay(ServerPlayer p) {
         return !p.serverLevel().getEntitiesOfClass(BunnyCourierEntity.class, new AABB(p.blockPosition()).inflate(96),

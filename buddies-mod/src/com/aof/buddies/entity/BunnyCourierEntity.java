@@ -97,9 +97,7 @@ public class BunnyCourierEntity extends TamableAnimal implements GeoEntity {
             yBodyRot = getYRot();
             if (stageTicks == 26) {
                 // the letter changes hands: the pack's story script turns this into the page and its fanfare
-                net.minecraft.nbt.ListTag got = p.getPersistentData().getList("fairytale_delivered", net.minecraft.nbt.Tag.TAG_STRING);
-                got.add(net.minecraft.nbt.StringTag.valueOf(letter));
-                p.getPersistentData().put("fairytale_delivered", got);
+                com.aof.buddies.courier.Couriers.handedOver(p, letter);
                 playSound(SoundEvents.BOOK_PAGE_TURN, 1.0f, 1.0f);
                 if (level() instanceof ServerLevel sl) sl.sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), getY() + 1, getZ(), 6, 0.3, 0.3, 0.3, 0);
             }
@@ -185,7 +183,7 @@ public class BunnyCourierEntity extends TamableAnimal implements GeoEntity {
     }
 
     private void playHorn() {
-        level().playSound(null, getX(), getY(), getZ(), SoundEvents.NOTE_BLOCK_DIDGERIDOO.get(), SoundSource.NEUTRAL, 0.6f, 1.6f);
+        level().playSound(null, getX(), getY(), getZ(), com.aof.buddies.BuddiesMod.COURIER_HORN.get(), SoundSource.NEUTRAL, 1.0f, 1.0f);
         if (level() instanceof ServerLevel sl) sl.sendParticles(ParticleTypes.NOTE, getX(), getY() + 1.0, getZ(), 2, 0.2, 0.1, 0.2, 0.5);
     }
 

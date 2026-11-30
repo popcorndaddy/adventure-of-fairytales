@@ -1,0 +1,6 @@
+{
+	"courier_horn": {
+		"subtitle": "subtitles.aof_buddies.courier_horn",
+		"sounds": [{ "name": "aof_buddies:courier_horn", "stream": false }]
+	}
+}
