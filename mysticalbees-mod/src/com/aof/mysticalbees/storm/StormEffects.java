@@ -46,6 +46,48 @@ public class StormEffects {
         level.playSound(null, t.getX(), t.getY(), t.getZ(), SoundEvents.TRIDENT_HIT, SoundSource.PLAYERS, 0.6f, 0.75f);
     }
 
+    // ---------------------------------------------------------------- Sword
+
+    /** A clean cut: a thin line of sparks along the edge where it lands and a bright ring of steel. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onSwordHit(LivingHurtEvent e) {
+        if (e.isCanceled() || !(e.getSource().getDirectEntity() instanceof Player p)) return;
+        if (!(p.getMainHandItem().getItem() instanceof StormWeapons.Sword)) return;
+        if (!(p.level() instanceof ServerLevel level)) return;
+        LivingEntity t = e.getEntity();
+        Vec3 at = impact(p, t);
+        Vec3 look = p.getLookAngle();
+        Vec3 side = new Vec3(-look.z, 0, look.x).normalize();
+        // a short diagonal cut of sparks across the target, the line the blade drew
+        for (int i = -3; i <= 3; i++) {
+            Vec3 q = at.add(side.scale(i * 0.09)).add(0, i * 0.07, 0);
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, q.x, q.y, q.z, 1, 0.01, 0.01, 0.01, 0.02);
+        }
+        level.sendParticles(ParticleTypes.CRIT, at.x, at.y, at.z, 4, 0.1, 0.12, 0.1, 0.2);
+        level.playSound(null, t.getX(), t.getY(), t.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.5f, 1.8f);
+    }
+
+    /** A fully charged swing: an arc of static follows the blade; a falling (critical) strike cracks like a small bolt. */
+    @SubscribeEvent
+    public void onSwordSwing(net.minecraftforge.event.entity.player.AttackEntityEvent e) {
+        Player p = e.getEntity();
+        if (!(p.level() instanceof ServerLevel level) || !(p.getMainHandItem().getItem() instanceof StormWeapons.Sword)) return;
+        if (p.getAttackStrengthScale(0.5f) < 0.9f) return;
+        float yaw = p.getYRot();
+        Vec3 c = p.position().add(0, p.getBbHeight() * 0.62, 0);
+        for (int i = 0; i <= 10; i++) {
+            double a = Math.toRadians(yaw - 60 + i * 12);
+            Vec3 q = c.add(-Math.sin(a) * 1.6, (i - 5) * -0.04, Math.cos(a) * 1.6);
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, q.x, q.y, q.z, 1, 0.02, 0.02, 0.02, 0.01);
+        }
+        boolean crit = p.fallDistance > 0 && !p.onGround() && !p.onClimbable() && !p.isInWater() && !p.isPassenger();
+        if (crit && e.getTarget() instanceof LivingEntity t) {
+            Vec3 m = t.position().add(0, t.getBbHeight() * 0.6, 0);
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, m.x, m.y, m.z, 18, 0.2, 0.35, 0.2, 0.45);
+            level.playSound(null, t.getX(), t.getY(), t.getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.35f, 1.6f);
+        }
+    }
+
     // ---------------------------------------------------------------- Battleaxe on wood, Spade on earth
 
     @SubscribeEvent
