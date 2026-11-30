@@ -78,7 +78,12 @@ public final class StormWeapons {
         @Override public boolean isDamageable(ItemStack st) { return false; }
         @Override public boolean isValidRepairItem(ItemStack a, ItemStack b) { return false; }
         @Override public String getDescriptionId(ItemStack st) { return this.getDescriptionId(); }   // no banner colour prefix
-        @Override public void inventoryTick(ItemStack st, Level l, net.minecraft.world.entity.Entity e, int slot, boolean sel) { StormEnchants.tick(st, l, e, StormEnchants.SHIELD); super.inventoryTick(st, l, e, slot, sel); }
+        @Override public void inventoryTick(ItemStack st, Level l, net.minecraft.world.entity.Entity e, int slot, boolean sel) {
+            StormEnchants.tick(st, l, e, StormEnchants.SHIELD);
+            if (l instanceof net.minecraft.server.level.ServerLevel sl && e instanceof net.minecraft.world.entity.player.Player p
+                    && p.isUsingItem() && p.getUseItem() == st) StormEffects.raised(sl, p);
+            super.inventoryTick(st, l, e, slot, sel);
+        }
         @Override public void onCraftedBy(ItemStack st, Level l, net.minecraft.world.entity.player.Player p) { StormEnchants.apply(st, StormEnchants.SHIELD); super.onCraftedBy(st, l, p); }
         @Override public ItemStack getDefaultInstance() { return StormEnchants.apply(super.getDefaultInstance(), StormEnchants.SHIELD); }
     }
