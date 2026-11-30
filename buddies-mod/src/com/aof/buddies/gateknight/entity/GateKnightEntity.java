@@ -69,20 +69,20 @@ import java.util.UUID;
  * Moves (ticks match gate_knight.animation.json at 20 ticks/s):
  *   sweep      low cut across his front, reaches ~5.5 blocks
  *   stomp      foot slam: the ground heaves up in rings, everything within 6 blocks takes ~6 damage
- *   dash       charges ~10 blocks at the target behind a two-handed thrust
- *   shockwave  open palm: a wave throws whoever is in front of him 5-6 blocks back
- *   block      raises the sword to stop arrows and other projectiles from the front
+ *   dash       charges ~10 blocks at the target behind his tower shield (arrows bounce off it on the way)
+ *   shockwave  open palm: a wave throws whoever is in front of him ~10 blocks back
+ *   block      raises his tower shield: stops arrows, spells and blows from the front, and shoves melee attackers off
  * At half health he kneels on one knee (invincible) while 9 wither skeletons rise around him; when every one is dead
  * he stands, roars and burns brighter (faster, harder hitting, shorter cooldowns). Magic barely scratches him.
  */
 public class GateKnightEntity extends Monster implements GeoEntity {
     // ---------------------------------------------------------------- tuning
-    public static final double SPEED = 0.30, SPEED_ENRAGED = 0.34;
+    public static final double SPEED = 0.26, SPEED_ENRAGED = 0.30;
     static final int SWEEP_LEN = 28, SWEEP_HIT = 13, SWEEP_CD = 40;      static final double SWEEP_REACH = 3.9, SWEEP_ARC = 70; static final float SWEEP_DMG = 16f;
     static final int STOMP_LEN = 32, STOMP_HIT = 16, STOMP_CD = 140;     static final double STOMP_RADIUS = 4.4;                static final float STOMP_DMG = 6f;
     static final int DASH_LEN = 26, DASH_GO = 7, DASH_STOP = 16, DASH_CD = 160; static final double DASH_SPEED = 1.15, DASH_MIN = 6, DASH_MAX = 16; static final float DASH_DMG = 18f;
-    static final int WAVE_LEN = 28, WAVE_HIT = 11, WAVE_CD = 200;        static final double WAVE_REACH = 6, WAVE_ARC = 55, WAVE_PUSH = 1.15; static final float WAVE_DMG = 4f;
-    static final int BLOCK_LEN = 36, BLOCK_SHORT = 24, BLOCK_CD = 120;
+    static final int WAVE_LEN = 28, WAVE_HIT = 11, WAVE_CD = 200;        static final double WAVE_REACH = 6, WAVE_ARC = 55, WAVE_PUSH = 2.0; static final float WAVE_DMG = 8f;
+    static final int BLOCK_LEN = 36, BLOCK_SHORT = 24, BLOCK_CD = 120;  static final float MELEE_GUARD_CHANCE = 0.18f;
     static final int KNEEL_SUMMON = 30, MINIONS = 9;
     static final int ROAR_LEN = 52, ROAR_GLOW = 24;
     static final int GAP = 14;
@@ -197,9 +197,24 @@ public class GateKnightEntity extends Monster implements GeoEntity {
             }
             return false;
         }
+        // the tower shield: while raised (block) or carried in front (dash), blows from the front glance off it
+        Entity attacker = source.getEntity();
+        if (!bypass && !(source.getDirectEntity() instanceof Projectile) && attacker instanceof LivingEntity le
+                && le != this && this.inFront(le.position(), 70)) {
+            boolean free = this.action == Action.NONE && this.gap <= 0;
+            boolean guarding = this.action == Action.BLOCK || (this.action == Action.DASH && this.actionTicks >= DASH_GO);
+            if (guarding || (free && this.random.nextFloat() < MELEE_GUARD_CHANCE)) {
+                this.sound(SoundEvents.SHIELD_BLOCK, 2f, 0.55f);
+                this.burst(ParticleTypes.CRIT, le.position().add(0, 1, 0), 10, 0.3);
+                this.fling(le, 0.9, 0.35);                 // shoved back off the shield
+                if (free) { this.startAction(Action.BLOCK); this.actionLength = BLOCK_SHORT; }
+                return false;
+            }
+        }
         if (!bypass && source.getDirectEntity() instanceof Projectile proj && this.inFront(proj.position(), 75)) {
             boolean free = this.action == Action.NONE && this.gap <= 0;
-            if (this.action == Action.BLOCK || (free && this.random.nextFloat() < 0.55f)) {
+            if (this.action == Action.BLOCK || (this.action == Action.DASH && this.actionTicks >= DASH_GO)
+                    || (free && this.random.nextFloat() < 0.55f)) {
                 this.sound(SoundEvents.SHIELD_BLOCK, 2f, 0.6f);
                 this.burst(ParticleTypes.CRIT, proj.position(), 12, 0.2);
                 Vec3 v = proj.getDeltaMovement();
@@ -374,7 +389,7 @@ public class GateKnightEntity extends Monster implements GeoEntity {
                     for (LivingEntity e : this.level().getEntitiesOfClass(LivingEntity.class, reach, this::canHit)) {
                         if (!this.dashHit.contains(e.getUUID())) {
                             this.dashHit.add(e.getUUID());
-                            if (this.strike(e, DASH_DMG * mul)) this.push(e, f.x, f.z, 1.0, 0.45);
+                            if (this.strike(e, DASH_DMG * mul)) this.push(e, f.x, f.z, 1.3, 0.5);   // shield-charged out of the way
                         }
                     }
                     if (this.horizontalCollision && t > DASH_GO + 1) {
@@ -397,7 +412,7 @@ public class GateKnightEntity extends Monster implements GeoEntity {
                     for (LivingEntity e : this.victims(WAVE_REACH + 1)) {
                         if (this.inFront(e.position(), WAVE_ARC)) {
                             this.strike(e, WAVE_DMG * mul);
-                            this.fling(e, WAVE_PUSH, 0.45);          // thrown 5-6 blocks back
+                            this.fling(e, WAVE_PUSH, 0.6);           // thrown ~10 blocks back
                         }
                     }
                 }
