@@ -64,6 +64,8 @@ public class PortalData extends SavedData {
 
     public void markDefeated(BlockPos portal) {
         portals.put(portal, true);
+        // older saves may hold two records for one room (see PortalGuard): open them all
+        for (BlockPos p : portals.keySet()) if (p.closerThan(portal, 24)) portals.put(p, true);
         setDirty();
     }
 

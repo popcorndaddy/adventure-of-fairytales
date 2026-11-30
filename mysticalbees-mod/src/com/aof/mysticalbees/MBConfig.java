@@ -10,7 +10,8 @@ public final class MBConfig {
     public static final ForgeConfigSpec.IntValue MARK_EXPIRY;
     public static final ForgeConfigSpec.DoubleValue BLOOM_CHANCE, BLOOM_CHANCE_HONEYBLOOM;
     public static final ForgeConfigSpec.DoubleValue ARMOR_DAMAGE, SWORD_DAMAGE;
-    public static final ForgeConfigSpec.IntValue ARMOR_COOLDOWN, WEAPON_COOLDOWN, BELL_COOLDOWN;
+    public static final ForgeConfigSpec.IntValue ARMOR_COOLDOWN, WEAPON_COOLDOWN, BELL_COOLDOWN, SHIELD_COOLDOWN;
+    public static final ForgeConfigSpec.DoubleValue BOW_BONUS, BELL_PUSH, SHIELD_DAMAGE;
     public static final ForgeConfigSpec.DoubleValue BELL_SHOCK_RADIUS, BELL_SHOCK_DAMAGE;
     public static final ForgeConfigSpec.DoubleValue ARMOR_RADIUS, CHAIN_RADIUS, BELL_RADIUS;
     public static final ForgeConfigSpec.DoubleValue TIER12, TIER3, TIER4, TIER5, TIER6;
@@ -40,7 +41,12 @@ public final class MBConfig {
         CHAIN_RADIUS = b.defineInRange("chainRadius", 4.0, 1, 16);
         WEAPON_COOLDOWN = b.comment("Ticks between sword/bow chains (shared)").defineInRange("weaponCooldownTicks", 60, 0, 12000);
         BELL_RADIUS = b.defineInRange("thunderBellRadius", 4.0, 1, 16);
-        BELL_COOLDOWN = b.comment("Ticks between rings (20 ticks = 1 second).").defineInRange("thunderBellCooldown", 200, 0, 12000);
+        // (renamed keys so worlds that already have a config file pick up the new defaults)
+        BELL_COOLDOWN = b.comment("Ticks between rings (20 ticks = 1 second).").defineInRange("thunderBellCooldownTicks", 160, 0, 12000);
+        BELL_PUSH = b.comment("How hard the bell throws mobs back: 1.6 is about 12 blocks.").defineInRange("thunderBellPushStrength", 1.6, 0, 5);
+        BOW_BONUS = b.comment("Extra base damage on every arrow the Stormforged Longbow fires (x3 at full draw).").defineInRange("longbowBonusDamage", 8.0, 0, 100);
+        SHIELD_DAMAGE = b.comment("Lightning damage when the Stormforged Bulwark blocks a hostile's hit (also chains).").defineInRange("bulwarkLightningDamage", 10.0, 0, 1000);
+        SHIELD_COOLDOWN = b.comment("Ticks between Bulwark lightning strikes").defineInRange("bulwarkCooldownTicks", 30, 0, 12000);
         BELL_SHOCK_RADIUS = b.comment("Hostile mobs this close also take a small shock.").defineInRange("thunderBellShockRadius", 3.0, 0, 16);
         BELL_SHOCK_DAMAGE = b.defineInRange("thunderBellShockDamage", 4.0, 0, 100);
         b.pop();

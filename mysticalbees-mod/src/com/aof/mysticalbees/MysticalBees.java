@@ -75,6 +75,9 @@ public class MysticalBees {
     public static final RegistryObject<Item> BOOTS_PLATING = plating("stormforged_boots_plating");
     public static final RegistryObject<Item> SWORD_PLATING = plating("stormforged_sword_plating");
     public static final RegistryObject<Item> BOW_PLATING = plating("stormforged_bow_plating");
+    public static final RegistryObject<Item> AXE_PLATING = plating("stormforged_axe_plating");
+    public static final RegistryObject<Item> SHOVEL_PLATING = plating("stormforged_shovel_plating");
+    public static final RegistryObject<Item> SHIELD_PLATING = plating("stormforged_shield_plating");
 
     public static final RegistryObject<Item> STORMFORGED_HELMET = ITEMS.register("stormforged_helmet", com.aof.mysticalbees.storm.StormArmor.Helmet::new);
     public static final RegistryObject<Item> STORMFORGED_CHESTPLATE = ITEMS.register("stormforged_chestplate", com.aof.mysticalbees.storm.StormArmor.Chestplate::new);
@@ -82,6 +85,9 @@ public class MysticalBees {
     public static final RegistryObject<Item> STORMFORGED_BOOTS = ITEMS.register("stormforged_boots", com.aof.mysticalbees.storm.StormArmor.Boots::new);
     public static final RegistryObject<Item> STORMFORGED_SWORD = ITEMS.register("stormforged_sword", com.aof.mysticalbees.storm.StormWeapons.Sword::new);
     public static final RegistryObject<Item> STORMFORGED_BOW = ITEMS.register("stormforged_bow", com.aof.mysticalbees.storm.StormWeapons.Bow::new);
+    public static final RegistryObject<Item> STORMFORGED_AXE = ITEMS.register("stormforged_axe", com.aof.mysticalbees.storm.StormWeapons.Axe::new);
+    public static final RegistryObject<Item> STORMFORGED_SHOVEL = ITEMS.register("stormforged_shovel", com.aof.mysticalbees.storm.StormWeapons.Shovel::new);
+    public static final RegistryObject<Item> STORMFORGED_SHIELD = ITEMS.register("stormforged_shield", com.aof.mysticalbees.storm.StormWeapons.Shield::new);
 
     public static final RegistryObject<Item> STORM_CHARGE = ITEMS.register("storm_charge",
             () -> new TipItem(new Item.Properties().rarity(Rarity.UNCOMMON), "tooltip.mysticalbees.storm_charge"));
@@ -110,7 +116,7 @@ public class MysticalBees {
             .title(Component.translatable("itemGroup.mysticalbees"))
             .icon(() -> new ItemStack(BLOOM_POLLEN.get()))
             .displayItems((params, out) -> {
-                ITEMS.getEntries().forEach(i -> out.accept(i.get()));
+                ITEMS.getEntries().forEach(i -> out.accept(i.get().getDefaultInstance()));
                 // the four cultivars' seeds and essences (registered by Mystical Agriculture)
                 for (String c : BeeList.CULTIVARS)
                     for (String suffix : new String[]{"_seeds", "_essence"}) {

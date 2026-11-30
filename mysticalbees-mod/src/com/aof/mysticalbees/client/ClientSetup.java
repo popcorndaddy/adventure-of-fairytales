@@ -24,6 +24,8 @@ public final class ClientSetup {
             });
             ItemProperties.register(MysticalBees.STORMFORGED_BOW.get(), new ResourceLocation("pulling"),
                     (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
+            ItemProperties.register(MysticalBees.STORMFORGED_SHIELD.get(), new ResourceLocation("blocking"),
+                    (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
         });
     }
     private ClientSetup() {}

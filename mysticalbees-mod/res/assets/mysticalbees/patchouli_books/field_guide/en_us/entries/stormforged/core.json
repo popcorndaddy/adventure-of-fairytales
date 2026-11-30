@@ -21,7 +21,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "The Storm Core works as a $(item)smithing template$(). It goes in the first slot of the Smithing Table and is used up.$(br2)A full set of six pieces needs $(bold)six Storm Cores$(), so plan your Nether Stars and Dragon's Breath.",
+   "text": "The Storm Core works as a $(item)smithing template$(). It goes in the first slot of the Smithing Table and is used up.$(br2)All nine pieces need $(bold)nine Storm Cores$(), so plan your Nether Stars and Dragon's Breath.",
    "title": "Using It"
   }
  ]

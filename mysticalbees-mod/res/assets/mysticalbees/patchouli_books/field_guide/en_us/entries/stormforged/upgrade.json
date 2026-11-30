@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Open a $(item)Smithing Table$() and put in:$(li)the $(bold)Storm Core$() (first slot)$(li)the $(bold)Awakened Supremium$() piece (middle)$(li)its $(bold)Plating$() (last)$(br2)Enchantments, affixes and augments carry over, and you gain one more augment slot.",
+   "text": "Open a $(item)Smithing Table$() and put in:$(li)the $(bold)Storm Core$() (first slot)$(li)the $(bold)Awakened Supremium$() piece, or a plain $(item)Shield$() for the Bulwark (middle)$(li)its $(bold)Plating$() (last)$(br2)Enchantments, affixes and augments carry over, and you gain one more augment slot.",
    "title": "At the Smithing Table"
   },
   {
@@ -32,6 +32,18 @@
   {
    "type": "patchouli:smithing",
    "recipe": "mysticalbees:smithing/stormforged_bow"
+  },
+  {
+   "type": "patchouli:smithing",
+   "recipe": "mysticalbees:smithing/stormforged_axe"
+  },
+  {
+   "type": "patchouli:smithing",
+   "recipe": "mysticalbees:smithing/stormforged_shovel"
+  },
+  {
+   "type": "patchouli:smithing",
+   "recipe": "mysticalbees:smithing/stormforged_shield"
   }
  ]
 }

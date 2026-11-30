@@ -348,6 +348,26 @@ public final class SelfTest {
             check(mobs.get(2).getHealth() >= 500, "Thunder Bell does not shock mobs farther than " + MBConfig.BELL_SHOCK_RADIUS.get() + " blocks", "the far one was hurt");
             check(fp.getCooldowns().getCooldownPercent(bell.getItem(), 0) > 0, "Thunder Bell goes on cooldown", "no cooldown");
             fp.getCooldowns().removeCooldown(bell.getItem());
+
+            // built-in enchantments and armour resistances
+            ItemStack helm = MysticalBees.STORMFORGED_HELMET.get().getDefaultInstance();
+            check(helm.getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.ALL_DAMAGE_PROTECTION) == 5
+                    && helm.getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.BLAST_PROTECTION) == 5,
+                    "Stormforged armor has Protection V and Blast Protection V built in", null);
+            check(MysticalBees.STORMFORGED_AXE.get().getDefaultInstance().getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS) == 5,
+                    "Stormforged Battleaxe has Sharpness V built in", null);
+            check(MysticalBees.STORMFORGED_SHOVEL.get().getDefaultInstance().getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.BLOCK_FORTUNE) == 3,
+                    "Stormforged Spade has Fortune III built in", null);
+            check(MysticalBees.STORMFORGED_BOW.get().getDefaultInstance().getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.POWER_ARROWS) == 5,
+                    "Stormforged Longbow has Power V built in", null);
+            check(com.aof.mysticalbees.storm.StormAbilities.isMagicPublic(level.damageSources().magic()),
+                    "Magic damage counts for the armor's magic resistance", null);
+            fp.setItemSlot(EquipmentSlot.HEAD, helm);
+            fp.setItemSlot(EquipmentSlot.CHEST, MysticalBees.STORMFORGED_CHESTPLATE.get().getDefaultInstance());
+            fp.setItemSlot(EquipmentSlot.LEGS, MysticalBees.STORMFORGED_LEGGINGS.get().getDefaultInstance());
+            fp.setItemSlot(EquipmentSlot.FEET, MysticalBees.STORMFORGED_BOOTS.get().getDefaultInstance());
+            double kb = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);
+            check(kb >= 0.99, "Full Stormforged set gives full knockback resistance", "got " + kb);
         } finally {
             for (EquipmentSlot sl : EquipmentSlot.values()) fp.setItemSlot(sl, saved[sl.ordinal()]);
             reset(fp);

@@ -2,7 +2,7 @@
  "name": "Thunder Bell",
  "icon": "mysticalbees:thunder_bell",
  "category": "mysticalbees:stormforged",
- "sortnum": 10,
+ "sortnum": 11,
  "pages": [
   {
    "type": "patchouli:crafting",
@@ -11,7 +11,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Right-click to ring it.$(li)Every hostile mob within $(bold)4 blocks$() is thrown about $(bold)6 blocks$() back.$(li)Mobs within $(bold)3 blocks$() also get a small shock for $(bold)4 damage$().$(br2)A deterrent, not a weapon. Rings every $(bold)10 s$().",
+   "text": "Right-click to ring it.$(li)Every hostile mob within $(bold)4 blocks$() is thrown about $(bold)12 blocks$() back.$(li)Mobs within $(bold)3 blocks$() also get a small shock for $(bold)4 damage$().$(br2)A deterrent, not a weapon. Rings every $(bold)8 s$().",
    "title": "Using It"
   }
  ]

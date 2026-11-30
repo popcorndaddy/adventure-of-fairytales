@@ -14,13 +14,13 @@
   {
    "type": "patchouli:spotlight",
    "item": "mysticalbees:stormforged_bow",
-   "text": "Fires normal arrows like any bow. Fire $(l:mysticalbees:stormforged/arrows)Stormcharged Arrows$(/l) and the lightning chains from wherever the arrow lands.",
+   "text": "Built in: Power V, Punch II, Flame. Every arrow gets $(bold)+8 base damage$() and pierces two mobs. Hits chain lightning on the cooldown; $(l:mysticalbees:stormforged/arrows)Stormcharged Arrows$(/l) chain on $(bold)every$() hit.",
    "link_recipe": true,
    "title": "Stormforged Longbow"
   },
   {
    "type": "patchouli:text",
-   "text": "The sword and the longbow share one $(bold)3 second$() cooldown. Hits during the cooldown still deal normal damage, just without lightning.$(br2)Like the armor, the lightning never hurts players, pets, villagers or golems.",
+   "text": "The sword, battleaxe and longbow share one $(bold)3 second$() cooldown. Hits during the cooldown still deal normal damage, just without lightning.$(br2)Like the armor, the lightning never hurts players, pets, villagers or golems.",
    "title": "Cooldown"
   }
  ]

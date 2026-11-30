@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Each piece has its own $(item)Plating$(), crafted from Plates and Wardweave. Plates / Wardweave:$(li)Helmet, Boots: 2 / 2$(li)Longbow: 2 / 3$(li)Sword: 4 / 2$(li)Leggings: 4 / 3$(li)Chestplate: 5 / 4",
+   "text": "Each piece has its own $(item)Plating$(), crafted from Plates and Wardweave. Plates / Wardweave:$(li)Helmet, Boots: 2 / 2$(li)Longbow: 2 / 3$(li)Spade: 2 / 1$(li)Battleaxe: 3 / 2$(li)Sword: 4 / 2$(li)Leggings: 4 / 3$(li)Bulwark: 5 / 2$(li)Chestplate: 5 / 4",
    "title": "One for Each Piece"
   },
   {
@@ -23,6 +23,15 @@
    "type": "patchouli:crafting",
    "recipe": "mysticalbees:stormforged_sword_plating",
    "recipe2": "mysticalbees:stormforged_bow_plating"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:stormforged_axe_plating",
+   "recipe2": "mysticalbees:stormforged_shovel_plating"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:stormforged_shield_plating"
   }
  ]
 }

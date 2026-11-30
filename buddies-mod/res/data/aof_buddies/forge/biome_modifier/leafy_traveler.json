@@ -1,10 +1,10 @@
 {
- "type": "forge:add_spawns",
- "biomes": "#aof_buddies:leafy_traveler_spawns",
- "spawners": {
-  "type": "aof_buddies:leafy_traveler",
-  "weight": 6,
-  "minCount": 1,
-  "maxCount": 1
- }
+  "type": "forge:add_spawns",
+  "biomes": "#aof_buddies:leafy_traveler_spawns",
+  "spawners": {
+    "type": "aof_buddies:leafy_traveler",
+    "weight": 10,
+    "minCount": 3,
+    "maxCount": 6
+  }
 }

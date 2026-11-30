@@ -19,7 +19,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 /** The three Stormforged lightning abilities. Server-side only. */
 public class StormAbilities {
-    private static final String ARMOR_CD = "mysticalbees_armor_cd", WEAPON_CD = "mysticalbees_weapon_cd", FROM_BOW = "mysticalbees_bow";
+    private static final String ARMOR_CD = "mysticalbees_armor_cd", WEAPON_CD = "mysticalbees_weapon_cd", FROM_BOW = "mysticalbees_bow", BUFFED = "mysticalbees_bow_buffed",
+            SHIELD_CD = "mysticalbees_shield_cd";
     private static boolean chaining;
 
     /** Hostile mobs only: never players, pets, villagers or golems. */
@@ -77,8 +78,14 @@ public class StormAbilities {
     @SubscribeEvent
     public void onArrowSpawn(EntityJoinLevelEvent e) {
         if (e.getLevel().isClientSide() || !(e.getEntity() instanceof AbstractArrow a)) return;
-        if (!a.getPersistentData().getBoolean(StormchargedArrowItem.TAG)) return;
-        if (a.getOwner() instanceof Player p && (p.getMainHandItem().getItem() instanceof StormWeapons.Bow || p.getOffhandItem().getItem() instanceof StormWeapons.Bow)) {
+        if (a.getPersistentData().getBoolean(BUFFED)) return;          // rejoining after a chunk reload
+        // any arrow fired from the Stormforged Longbow hits much harder and pierces
+        if (a.getOwner() instanceof Player p
+                && (p.getMainHandItem().getItem() instanceof StormWeapons.Bow || p.getOffhandItem().getItem() instanceof StormWeapons.Bow)
+                && a.tickCount == 0) {
+            a.getPersistentData().putBoolean(BUFFED, true);
+            a.setBaseDamage(a.getBaseDamage() + MBConfig.BOW_BONUS.get());
+            a.setPierceLevel((byte) Math.max(a.getPierceLevel(), 2));
             a.getPersistentData().putBoolean(FROM_BOW, true);
         }
     }
@@ -107,8 +114,11 @@ public class StormAbilities {
         // 2) Sword melee hit.
         boolean melee = direct == p && p.getMainHandItem().getItem() instanceof StormWeapons.Sword;
         // 3) Stormcharged Arrow fired from the Stormforged Longbow.
+        melee |= direct == p && p.getMainHandItem().getItem() instanceof StormWeapons.Axe;
         boolean arrow = direct instanceof Projectile pr && pr.getPersistentData().getBoolean(FROM_BOW);
-        if ((melee || arrow) && ready(p, WEAPON_CD, MBConfig.WEAPON_COOLDOWN.get())) {
+        // Stormcharged Arrows from the Longbow chain on every hit; other arrows and melee share the weapon cooldown
+        boolean charged = arrow && direct.getPersistentData().getBoolean(StormchargedArrowItem.TAG);
+        if ((melee || arrow) && (charged || ready(p, WEAPON_CD, MBConfig.WEAPON_COOLDOWN.get()))) {
             e.setAmount(e.getAmount() + dmg);
             // first bolt jumps from the weapon/arrow into the target, then chains on
             java.util.List<Vec3[]> first = new java.util.ArrayList<>();
@@ -123,5 +133,45 @@ public class StormAbilities {
             com.aof.mysticalbees.net.MBNetwork.sendBolts(level, target.position(), first);
             chain(p, level, target.position(), r, dmg, target);
         }
+    }
+
+    /** Stormforged armour: 15% less magic damage per piece worn (spells, potions, wither, dragon breath...). */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public void onMagicHurt(LivingHurtEvent e) {
+        if (!(e.getEntity() instanceof Player p)) return;
+        int n = StormArmor.pieces(p);
+        if (n == 0 || !isMagic(e.getSource())) return;
+        e.setAmount(e.getAmount() * (float) Math.max(0, 1 - StormArmor.MAGIC_RESIST * n));
+    }
+
+    public static boolean isMagicPublic(net.minecraft.world.damagesource.DamageSource s) { return isMagic(s); }
+
+    static boolean isMagic(net.minecraft.world.damagesource.DamageSource s) {
+        if (s.is(net.minecraft.tags.DamageTypeTags.WITCH_RESISTANT_TO)) return true;     // magic, indirect magic, sonic boom, thorns
+        if (s.is(net.minecraft.world.damagesource.DamageTypes.WITHER) || s.is(net.minecraft.world.damagesource.DamageTypes.DRAGON_BREATH)) return true;
+        return s.typeHolder().unwrapKey().map(k -> {
+            String ns = k.location().getNamespace(), path = k.location().getPath();
+            return ns.equals("irons_spellbooks") || ns.equals("ars_nouveau") || path.contains("magic") || path.contains("spell");
+        }).orElse(false);
+    }
+
+    /** Stormforged Bulwark: blocking a hostile's melee hit strikes it (and its neighbours) with lightning. */
+    @SubscribeEvent
+    public void onShieldBlock(net.minecraftforge.event.entity.living.ShieldBlockEvent e) {
+        if (!(e.getEntity() instanceof Player p) || !(p.level() instanceof ServerLevel level)) return;
+        if (!(p.getUseItem().getItem() instanceof StormWeapons.Shield)) return;
+        Entity src = e.getDamageSource().getEntity();
+        if (!(src instanceof LivingEntity attacker) || !validTarget(attacker)) return;
+        if (!ready(p, SHIELD_CD, MBConfig.SHIELD_COOLDOWN.get())) return;
+        java.util.List<Vec3[]> first = new java.util.ArrayList<>();
+        first.add(new Vec3[]{p.position().add(0, 1.1, 0).add(p.getLookAngle().scale(0.5)), mid(attacker)});
+        com.aof.mysticalbees.net.MBNetwork.sendBolts(level, attacker.position(), first);
+        attacker.invulnerableTime = 0;
+        chaining = true;
+        try { attacker.hurt(level.damageSources().playerAttack(p), MBConfig.SHIELD_DAMAGE.get().floatValue()); }
+        finally { chaining = false; }
+        chain(p, level, attacker.position(), MBConfig.CHAIN_RADIUS.get(), MBConfig.SHIELD_DAMAGE.get().floatValue(), attacker);
+        Vec3 d = attacker.position().subtract(p.position()).multiply(1, 0, 1);
+        if (d.lengthSqr() > 1e-4) { d = d.normalize(); attacker.setDeltaMovement(d.x * 0.9, 0.35, d.z * 0.9); attacker.hurtMarked = true; }
     }
 }

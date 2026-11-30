@@ -11,7 +11,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)Stake range: 3 blocks$(li)Charged: 2 visits$(li)Warding: 3 visits$(li)Sovereign: 4 visits$(li)Armor: 12 dmg, 5 blocks, 6 s$(li)Sword/bow: 12 dmg, 4 blocks, 3 s$(li)Bell: push 4, shock 3, 10 s",
+   "text": "$(li)Stake range: 3 blocks$(li)Charged: 2 visits$(li)Warding: 3 visits$(li)Sovereign: 4 visits$(li)Armor: 12 dmg, 5 blocks, 6 s$(li)Sword/bow: 12 dmg, 4 blocks, 3 s$(li)Bell: 4 range, 12 push, 8 s",
    "title": "Crosses and Gear"
   },
   {

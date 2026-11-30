@@ -13,6 +13,11 @@
   },
   {
    "type": "patchouli:text",
+   "text": "Every piece comes with $(bold)Protection V$() and $(bold)Blast Protection V$() built in, together.$(br2)Each piece also blocks $(bold)15%$() of magic damage and $(bold)25%$() of knockback. A full set shrugs off 60% of spells and potions and can't be knocked back.",
+   "title": "Built In"
+  },
+  {
+   "type": "patchouli:text",
    "text": "Wear all four pieces. When a hostile mob hurts you, lightning jumps from you to $(bold)every hostile within 5 blocks$(), hopping from one to the next.$(br2)Each strike deals 12 damage. It can happen once every $(bold)6 seconds$().",
    "title": "Full Set: Storm Shell"
   },

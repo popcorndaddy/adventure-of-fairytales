@@ -1,0 +1,397 @@
+import json, os, shutil
+ROOT = "/home/claude/mb_mod/res/assets/mysticalbees/patchouli_books/field_guide/en_us"
+for d in ("categories", "entries"):
+    shutil.rmtree(f"{ROOT}/{d}", ignore_errors=True)
+    os.makedirs(f"{ROOT}/{d}")
+
+def W(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    json.dump(obj, open(path, "w"), indent=1, ensure_ascii=False)
+
+def cat(cid, name, desc, icon, n):
+    W(f"{ROOT}/categories/{cid}.json", {"name": name, "description": desc, "icon": icon, "sortnum": n})
+
+def entry(c, eid, name, icon, n, pages, **kw):
+    W(f"{ROOT}/entries/{c}/{eid}.json", {"name": name, "icon": icon, "category": f"mysticalbees:{c}", "sortnum": n, "pages": pages, **kw})
+
+# ---- page helpers
+def text(t, title=None):
+    p = {"type": "patchouli:text", "text": t}
+    if title: p["title"] = title
+    return p
+def spot(item, t, title=None, link=True):
+    p = {"type": "patchouli:spotlight", "item": item, "text": t, "link_recipe": link}
+    if title: p["title"] = title
+    return p
+def craft(r, t=None, r2=None, title=None):
+    p = {"type": "patchouli:crafting", "recipe": "mysticalbees:" + r}
+    if r2: p["recipe2"] = "mysticalbees:" + r2
+    if t: p["text"] = t
+    if title: p["title"] = title
+    return p
+def smith(r, t=None):
+    p = {"type": "patchouli:smithing", "recipe": "mysticalbees:smithing/" + r}
+    if t: p["text"] = t
+    return p
+def infusion(header, center, ring, output, t=""):
+    p = {"type": "mysticalbees:infusion", "header": header, "center": center, "output": output, "text": t}
+    for i, it in enumerate(ring): p[f"i{i+1}"] = it
+    return p
+def centrifuge(header, inp, out, t=""):
+    return {"type": "mysticalbees:centrifuge", "header": header, "input": inp, "output": out, "extra": "productivebees:wax", "text": t}
+def breed(header, p1, p2, bee, t=""):
+    return {"type": "mysticalbees:breeding", "header": header, "parent1": egg(p1), "parent2": egg(p2), "entity": ent(bee), "text": t}
+def entity(bee, name, t, scale=1.0):
+    return {"type": "patchouli:entity", "entity": ent(bee), "name": name, "text": t, "scale": scale, "offset": 0.1}
+
+def egg(b):
+    ns, n = b.split(":")
+    if n.endswith("_bee"): return f"productivebees:spawn_egg_{n}"
+    return 'productivebees:spawn_egg_configurable_bee{EntityTag:{type:"' + b + '"}}'
+def ent(b): return 'productivebees:configurable_bee{type:"' + b + '"}'
+def comb(b): return 'productivebees:configurable_honeycomb{EntityTag:{type:"' + b + '"}}'
+
+MA = "mysticalagriculture:"
+MB = "mysticalbees:"
+AG = "mysticalagradditions:"
+L = lambda e, t: f"$(l:mysticalbees:{e}){t}$(/l)"
+
+# =====================================================================================
+cat("start", "Getting Started", "What this mod adds, how it fits together, and where to begin.", MB + "bloom_pollen", 0)
+cat("pollination", "Bees on Crops", "How bees pollinate Mystical Agriculture crops and what that gives you.", MA + "inferium_seeds", 1)
+cat("cross", "Cross-Pollination", "The Cross Stake and the three special pollens it makes.", MB + "cross_stake", 2)
+cat("cultivars", "Cultivars", "Four new crops, their bees, and what their combs give.", MA + "stormbloom_seeds", 3)
+cat("bees", "New Bees", "Every bee this mod adds and how to breed it.", 'productivebees:spawn_egg_configurable_bee{EntityTag:{type:"mysticalbees:stormbloom"}}', 4)
+cat("stormforged", "Stormforged", "The end goal: building and using the Stormforged gear.", MB + "stormforged_chestplate", 5)
+cat("reference", "Reference", "Numbers, settings and the self-test command.", "minecraft:writable_book", 6)
+
+# ---------------------------------------------------------------- Getting Started
+entry("start", "welcome", "Welcome", MB + "bloom_pollen", 0, [
+    text("$(bold)Mystical Bees$() joins $(item)Productive Bees$() and $(item)Mystical Agriculture$().$(br2)"
+         "Bees now fly out to your Mystical Agriculture crops and pollinate them. A pollinated crop gives a little "
+         "extra when you harvest it, and some combinations give brand new materials.", "Bees + Crops"),
+    text("Those materials unlock four new crops, called $(item)cultivars$(), each with its own bee.$(br2)"
+         "The cultivar bees make resins, and the resins build the strongest gear in the pack: the "
+         "$(item)Stormforged$() armor, sword and longbow.$(br2)The next entry shows the whole path on one page."),
+], priority=True)
+
+entry("start", "roadmap", "The Path to Stormforged", MB + "stormforged_sword", 1, [
+    text("$(li)$(bold)1.$() Let regular bees work $(item)Inferium$() crops to get $(item)Bloom Pollen$()."
+         "$(li)$(bold)2.$() Infuse Bloom Pollen into $(item)Honeybloom Seeds$()."
+         "$(li)$(bold)3.$() Craft a $(item)Cross Stake$() and cross-pollinate Iron and Obsidian crops for "
+         "$(item)Charged$() and $(item)Warding Pollen$().", "The Short Version"),
+    text("$(li)$(bold)4.$() Infuse those into $(item)Stormbloom$() and $(item)Wardlace Seeds$(), and breed the "
+         "$(item)Storm$() and $(item)Ward Bees$()."
+         "$(li)$(bold)5.$() Storm Bees on Wardlace give $(item)Sovereign Pollen$() for $(item)Crownflower$()."
+         "$(li)$(bold)6.$() Centrifuge cultivar combs for $(item)resins$()."
+         "$(li)$(bold)7.$() Build the parts and upgrade Awakened Supremium gear."),
+    spot(MA + "inferium_seeds", "Every step has its own entry in this book. Click any $(item)highlighted$() link to jump there, "
+         "and look up any item in JEI (press $(k:show_recipe) or R) to see its recipes.", "Where to Start"),
+])
+
+entry("start", "tips", "Helpful Tips", "minecraft:spyglass", 2, [
+    text("$(li)Look at a crop with $(item)Jade$() to see which bee pollinated it, and how many visits a cross has."
+         "$(li)Type $(item)mystical bees$() in JEI's search bar to list everything this mod adds."
+         "$(li)Keep beehives within 6 blocks of the crops you want pollinated.", "Good to Know"),
+    text("$(li)Bees only visit crops that are $(bold)at least half grown$()."
+         "$(li)Harvest when the crop is fully grown, or the bonus is lost."
+         "$(li)Productive Bees need their own flower nearby to stay happy. Cultivar bees use the "
+         + L("cultivars/flowers", "cultivar flowers") + "."),
+])
+
+# ---------------------------------------------------------------- Bees on Crops
+entry("pollination", "how", "How Pollination Works", "minecraft:bee_nest", 0, [
+    text("Any bee that leaves its hive looks for a $(item)Mystical Agriculture$() crop within $(bold)6 blocks$().$(br2)"
+         "It flies over, hovers for about $(bold)2 seconds$(), and leaves a puff of green sparkles. "
+         "That crop is now $(bold)pollinated$().", "A Bee's Visit"),
+    text("When you harvest a pollinated crop that is fully grown, it rolls for a bonus. What the bonus is depends on "
+         "$(bold)which bee$() visited:$(br)"
+         "$(li)a $(item)regular bee$() on Inferium or Honeybloom: " + L("pollination/bloom", "Bloom Pollen") +
+         "$(li)a $(item)matching bee$(): " + L("pollination/matching", "extra essence") +
+         "$(li)the right bee near a $(item)Cross Stake$(): " + L("cross/stake", "special pollen")),
+    text("$(li)A bee rests about $(bold)30 seconds$() between visits."
+         "$(li)A pollination mark lasts $(bold)3 Minecraft days$(), then fades."
+         "$(br2)"
+         "One visit is all a normal bonus needs. Only crosses need more.", "Details"),
+])
+
+entry("pollination", "bloom", "Bloom Pollen", MB + "bloom_pollen", 1, [
+    spot(MB + "bloom_pollen", "The first thing you need. A $(item)regular bee$() (the vanilla kind from a nest or hive) "
+         "that pollinates $(item)Inferium$() gives a $(bold)25%$() chance of Bloom Pollen at harvest.", "Your First Pollen"),
+    text("On $(item)Honeybloom$() crops the chance goes up to $(bold)40%$().$(br2)"
+         "Bloom Pollen goes into every cultivar seed and the Storm Core, so keep a hive of regular bees next to an "
+         "Inferium farm for the whole game.", "Farming It"),
+])
+
+entry("pollination", "matching", "Matching Bees", "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:iron\"}}", 2, [
+    text("A bee $(bold)matches$() a crop when they share a resource: the $(item)Iron Bee$() matches the Iron crop, "
+         "the $(item)Gold Bee$() matches Gold, and so on.$(br2)A matching bee's visit gives a chance of "
+         "$(bold)one extra essence$() when you harvest.", "Like for Like"),
+    text("$(li)Tier 1 and 2 crops: $(bold)45%$()$(li)Tier 3: $(bold)40%$()$(li)Tier 4: $(bold)35%$()"
+         "$(li)Tier 5: $(bold)30%$()$(li)Tier 6: $(bold)25%$()$(br2)"
+         "Crops that had no bee in Productive Bees now have one. See " + L("bees/list", "New Bees") + ".", "Bonus Chance"),
+])
+
+# ---------------------------------------------------------------- Cross-Pollination
+cross_mb = {
+    "mapping": {
+        "T": "mysticalbees:cross_stake[part=top,facing=south]",
+        "M": "mysticalbees:cross_stake[part=middle,facing=south]",
+        "0": "mysticalbees:cross_stake[part=bottom,facing=south]",
+        "C": "mysticalagriculture:iron_crop[age=7]",
+        "F": "minecraft:farmland[moisture=7]",
+        "D": "minecraft:coarse_dirt",
+    },
+    "pattern": [
+        ["     ", "     ", "  T  ", "     ", "     "],
+        ["     ", "     ", "  M  ", "     ", "     "],
+        ["CCCCC", "CCCCC", "CC0CC", "CCCCC", "CCCCC"],
+        ["FFFFF", "FFFFF", "FFDFF", "FFFFF", "FFFFF"],
+    ],
+    "symmetrical": False,
+}
+entry("cross", "stake", "The Cross Stake", MB + "cross_stake", 0, [
+    text("Normal pollination only adds a little extra. $(bold)Cross-pollination$() turns part of a harvest into a "
+         "brand new pollen you can't get any other way.$(br2)To cross-pollinate, you need a $(item)Cross Stake$().", "What It's For"),
+    craft("cross_stake", "Place it on the ground. It stands $(bold)3 blocks tall$() and turns to face you."),
+    text("The stake covers every crop up to $(bold)3 blocks away$() (a 7x7 square).$(br2)Inside that square:"
+         "$(li)$(bold)only one kind of bee$() can pollinate each crop, the one its cross needs"
+         "$(li)the crop needs $(bold)several visits$() from that bee, not just one", "How It Works"),
+    {"type": "patchouli:multiblock", "name": "Example Setup", "multiblock": cross_mb, "enable_visualize": True,
+     "text": "A stake in the middle of an Iron crop patch."},
+    text("Once a crop has all its visits, it sparks with electricity. Harvest it when it's $(bold)fully grown$().$(br2)"
+         "About $(bold)half$() of that harvest's essence is turned into $(bold)one$() special pollen. "
+         "Bigger fields simply give more pollen.", "Harvesting"),
+    text("$(li)Other bees are kept away from the crops near a stake, so they can't steal the visits."
+         "$(li)Jade shows the visit count, for example $(italic)3 of 4 visits$()."
+         "$(li)Crops that aren't part of a cross work normally near a stake.", "Tips"),
+])
+
+def cross_entry(eid, n, pollen, bee, beename, crop, cropname, visits, used_for, link):
+    entry("cross", eid, ITEMNAME[pollen], MB + pollen, n, [
+        spot(MB + pollen, f"Cross: $(item){beename}$() on $(item){cropname}$() crops, $(bold){visits} visits$() each, near a Cross Stake.", "How to Get It"),
+        entity(bee, beename, f"Used to infuse {used_for}. See " + L(link, "its entry") + "."),
+    ])
+ITEMNAME = {"charged_pollen": "Charged Pollen", "warding_pollen": "Warding Pollen", "sovereign_pollen": "Sovereign Pollen"}
+entry("cross", "charged", "Charged Pollen", MB + "charged_pollen", 1, [
+    spot(MB + "charged_pollen", "Put a $(item)Redstone Bee$() near $(item)Iron$() crops with a Cross Stake. Each crop needs $(bold)2 visits$().", "How to Get It"),
+    {"type": "patchouli:entity", "entity": ent("productivebees:redstone"), "name": "Redstone Bee", "scale": 1.0,
+     "text": "Charged Pollen gives off small sparks. You need it for " + L("cultivars/stormbloom", "Stormbloom Seeds") + "."},
+])
+entry("cross", "warding", "Warding Pollen", MB + "warding_pollen", 2, [
+    spot(MB + "warding_pollen", "Put an $(item)Amethyst Bee$() near $(item)Obsidian$() crops with a Cross Stake. Each crop needs $(bold)3 visits$().", "How to Get It"),
+    {"type": "patchouli:entity", "entity": ent("productivebees:amethyst"), "name": "Amethyst Bee", "scale": 1.0,
+     "text": "You need it for " + L("cultivars/wardlace", "Wardlace Seeds") + "."},
+])
+entry("cross", "sovereign", "Sovereign Pollen", MB + "sovereign_pollen", 3, [
+    spot(MB + "sovereign_pollen", "Put a $(item)Storm Bee$() near $(item)Wardlace$() crops with a Cross Stake. Each crop needs $(bold)4 visits$().", "How to Get It"),
+    {"type": "patchouli:entity", "entity": ent("mysticalbees:stormbloom"), "name": "Storm Bee", "scale": 1.0,
+     "text": "The rarest pollen. You need it for " + L("cultivars/crownflower", "Crownflower Seeds") + " and the Storm Core."},
+])
+
+# ---------------------------------------------------------------- Cultivars
+entry("cultivars", "about", "What Are Cultivars?", MA + "honeybloom_seeds", 0, [
+    text("Cultivars are four new $(item)Mystical Agriculture$() crops made by infusing pollen into existing seeds.$(br2)"
+         "Each one has its own $(bold)bee$(), and each bee's combs give a material you can't get anywhere else.", "New Crops"),
+    text("$(li)" + L("cultivars/honeybloom", "Honeybloom") + ": Nursery Wax"
+         "$(li)" + L("cultivars/stormbloom", "Stormbloom") + ": Storm Resin"
+         "$(li)" + L("cultivars/wardlace", "Wardlace") + ": Ward Resin"
+         "$(li)" + L("cultivars/crownflower", "Crownflower") + ": Royal Resin", "The Four"),
+])
+
+def cultivar(eid, n, name, seeds_center, ring, beeid, beename, p1, p2, product, product_name, extra):
+    entry("cultivars", eid, name, MA + eid + "_seeds", n, [
+        infusion(name + " Seeds", seeds_center, ring, MA + eid + "_seeds", extra),
+        spot(MA + eid + "_essence", f"Plant the seeds like any other Mystical Agriculture crop. The essence makes the "
+             f"$(item){name} Flower$() and goes into later recipes.", name + " Essence"),
+        breed(beename, p1, p2, beeid, f"Breed these two in a $(item)Breeding Chamber$(). The {beename} lives on its flower."),
+        centrifuge(beename + " Comb", comb(beeid), MB + product,
+                   f"Centrifuge its combs for $(item){product_name}$() and wax."),
+    ])
+
+cultivar("honeybloom", 1, "Honeybloom", MA + "inferium_seeds",
+         [MB + "bloom_pollen", "minecraft:honeycomb", MA + "prudentium_essence", "minecraft:honeycomb",
+          MB + "bloom_pollen", "minecraft:honeycomb", MA + "prudentium_essence", "minecraft:honeycomb"],
+         "mysticalbees:honeybloom", "Honeybloom Bee", "productivebees:inferium", "productivebees:mason_bee",
+         "nursery_wax", "Nursery Wax", "Your first cultivar. Regular bees on Honeybloom give Bloom Pollen 40% of the time.")
+cultivar("stormbloom", 2, "Stormbloom", MA + "redstone_seeds",
+         [MB + "charged_pollen", MB + "bloom_pollen", MA + "iron_essence", MA + "imperium_essence",
+          MB + "charged_pollen", MB + "bloom_pollen", MA + "iron_essence", MA + "imperium_essence"],
+         "mysticalbees:stormbloom", "Storm Bee", "productivebees:iron", "productivebees:redstone",
+         "storm_resin", "Storm Resin", "Needs " + L("cross/charged", "Charged Pollen") + ".")
+cultivar("wardlace", 3, "Wardlace", MA + "obsidian_seeds",
+         [MB + "warding_pollen", MB + "bloom_pollen", "minecraft:amethyst_shard", MA + "imperium_essence",
+          MB + "warding_pollen", MB + "bloom_pollen", "minecraft:amethyst_shard", MA + "imperium_essence"],
+         "mysticalbees:wardlace", "Ward Bee", "productivebees:amethyst", "productivebees:obsidian",
+         "ward_resin", "Ward Resin", "Needs " + L("cross/warding", "Warding Pollen") + ".")
+cultivar("crownflower", 4, "Crownflower", MA + "wardlace_seeds",
+         [MB + "sovereign_pollen", MB + "bloom_pollen", MA + "stormbloom_essence", MB + "ward_resin",
+          MA + "supremium_essence", MB + "bloom_pollen", MA + "stormbloom_essence", MA + "supremium_essence"],
+         "mysticalbees:crownflower", "Crown Bee", "mysticalbees:stormbloom", "mysticalbees:wardlace",
+         "royal_resin", "Royal Resin", "Needs " + L("cross/sovereign", "Sovereign Pollen") + ".")
+
+entry("cultivars", "flowers", "Cultivar Flowers", MB + "stormbloom_flower", 5, [
+    text("Each cultivar bee needs its $(bold)own flower$() near its hive to breed and to work.$(br2)"
+         "Craft a flower from one of the crop's essence and a $(item)dandelion$(), then plant it like any flower.", "Bee Flowers"),
+    craft("honeybloom_flower", None, "stormbloom_flower"),
+    craft("wardlace_flower", None, "crownflower_flower"),
+])
+
+# ---------------------------------------------------------------- New Bees
+BEES = [  # id, name, parent1, parent2, makes
+    ("air", "Air Bee", "productivebees:inferium", "productivebees:blue_banded_bee", "Air Essence"),
+    ("earth", "Earth Bee", "productivebees:inferium", "productivebees:digger_bee", "Earth Essence"),
+    ("fire", "Fire Bee", "productivebees:inferium", "productivebees:magmatic", "Fire Essence"),
+    ("nature", "Nature Bee", "productivebees:leafcutter_bee", "productivebees:inferium", "Nature Essence"),
+    ("dirt", "Dirt Bee", "productivebees:digger_bee", "productivebees:nomad_bee", "Dirt Essence"),
+    ("deepslate", "Deepslate Bee", "productivebees:quarry_bee", "productivebees:ashy_mining_bee", "Deepslate Essence"),
+    ("nether", "Nether Bee", "productivebees:glowing", "productivebees:magmatic", "Nether Essence"),
+    ("nether_quartz", "Nether Quartz Bee", "productivebees:crystalline", "productivebees:magmatic", "Nether Quartz Essence"),
+    ("honey", "Honey Bee", "productivebees:resin_bee", "productivebees:inferium", "Honey Essence"),
+    ("mystical_flower", "Mystical Flower Bee", "productivebees:inferium", "productivebees:green_carpenter_bee", "Mystical Flower Essence"),
+    ("pig", "Pig Bee", "productivebees:farmer_bee", "productivebees:inferium", "Pig Essence"),
+    ("chicken", "Chicken Bee", "productivebees:rancher_bee", "productivebees:nomad_bee", "Chicken Essence"),
+    ("cow", "Cow Bee", "productivebees:rancher_bee", "productivebees:leafcutter_bee", "Cow Essence"),
+    ("sheep", "Sheep Bee", "productivebees:rancher_bee", "productivebees:silky", "Sheep Essence"),
+    ("rabbit", "Rabbit Bee", "productivebees:rancher_bee", "productivebees:digger_bee", "Rabbit Essence"),
+    ("squid", "Squid Bee", "productivebees:water", "productivebees:rancher_bee", "Squid Essence"),
+    ("fish", "Fish Bee", "productivebees:water", "productivebees:reed_bee", "Fish Essence"),
+    ("turtle", "Turtle Bee", "productivebees:water", "productivebees:sweat_bee", "Turtle Essence"),
+    ("spider", "Spider Bee", "productivebees:silky", "productivebees:zombie", "Spider Essence"),
+    ("steeleaf", "Steeleaf Bee", "productivebees:leafcutter_bee", "productivebees:iron", "Steeleaf Essence"),
+    ("ironwood", "Ironwood Bee", "productivebees:lumber_bee", "productivebees:iron", "Ironwood Essence"),
+    ("knightmetal", "Knightmetal Bee", "productivebees:steel", "productivebees:skeletal", "Knightmetal Essence"),
+    ("fiery_ingot", "Fiery Bee", "productivebees:magmatic", "productivebees:steel", "Fiery Ingot Essence"),
+]
+def pretty(b):
+    n = b.split(":")[1].replace("_bee", "").replace("_", " ").title()
+    return n + " Bee"
+entry("bees", "list", "About the New Bees", 'productivebees:spawn_egg_configurable_bee{EntityTag:{type:"mysticalbees:air"}}', 0, [
+    text("Productive Bees has bees for most resources, but some Mystical Agriculture crops had none. "
+         "This mod adds $(bold)27 bees$(): one for each of those crops, plus the four cultivar bees.$(br2)"
+         "Each new bee $(bold)matches$() the crop it's named after.", "27 New Bees"),
+    text("$(li)They are only made by $(bold)breeding$(), never found in the wild."
+         "$(li)Each uses its own crop as its flower, so keep one planted near the hive."
+         ""
+         "$(li)Their combs centrifuge into that crop's $(bold)essence$().", "Good to Know"),
+])
+groups = [("elements", "Element & Nature Bees", BEES[0:10]), ("animals", "Animal Bees", BEES[10:19]), ("metals", "Twilight Metal Bees", BEES[19:])]
+for gi, (gid, gname, lst) in enumerate(groups):
+    pages = []
+    for b in lst:
+        pages.append(breed(b[1], b[2], b[3], "mysticalbees:" + b[0],
+                           f"{pretty(b[2])} + {pretty(b[3])}. Matches the {b[0].replace('_', ' ').title()} crop; combs give {b[4]}."))
+    extra = {}
+    if gid == "metals":
+        pages.insert(0, text("These four only exist when $(item)Twilight Forest$() and its Mystical Agriculture crops are installed. "
+                             "Without them, the bees are simply left out.", "Twilight Forest"))
+    entry("bees", gid, gname, 'productivebees:spawn_egg_configurable_bee{EntityTag:{type:"mysticalbees:' + lst[0][0] + '"}}', gi + 1, pages)
+
+# ---------------------------------------------------------------- Stormforged
+entry("stormforged", "overview", "The Stormforged Set", MB + "stormforged_chestplate", 0, [
+    spot(MB + "stormforged_chestplate", "The strongest gear in the pack: four armor pieces, a sword and a longbow, "
+         "all charged with lightning.", "The End Goal"),
+    text("Stormforged gear is an $(bold)upgrade$() to your $(item)Awakened Supremium$() gear, done on a "
+         "$(item)Smithing Table$().$(br2)Each upgrade takes three things:"
+         "$(li)a " + L("stormforged/core", "Storm Core") +
+         "$(li)the Awakened Supremium piece" +
+         "$(li)that piece's " + L("stormforged/platings", "Plating"), "How You Get It"),
+    text("$(li)" + L("stormforged/resins", "Resins and Wax") + " from cultivar combs"
+         "$(li)" + L("stormforged/plate", "Plate and Wardweave") +
+         "$(li)" + L("stormforged/seal", "Royal Seal and Crown Sigil") +
+         "$(li)" + L("stormforged/core", "Storm Core") +
+         "$(li)" + L("stormforged/platings", "Platings") +
+         "$(li)" + L("stormforged/upgrade", "The Upgrade"), "Steps in Order"),
+])
+entry("stormforged", "resins", "Resins and Wax", MB + "storm_resin", 1, [
+    text("Every Stormforged part starts with a material from a cultivar bee's combs. Put the combs in a "
+         "$(item)Centrifuge$().$(br2)Each comb gives 1 or 2 of its material, plus wax.", "From the Combs"),
+    centrifuge("Nursery Wax", comb("mysticalbees:honeybloom"), MB + "nursery_wax", "From the Honeybloom Bee. Used in Wardweave."),
+    centrifuge("Storm Resin", comb("mysticalbees:stormbloom"), MB + "storm_resin", "From the Storm Bee. Used in Plates, Storm Charges and the Storm Core."),
+    centrifuge("Ward Resin", comb("mysticalbees:wardlace"), MB + "ward_resin", "From the Ward Bee. Used in Wardweave and Crownflower Seeds."),
+    centrifuge("Royal Resin", comb("mysticalbees:crownflower"), MB + "royal_resin", "From the Crown Bee. Used in the Royal Seal."),
+])
+entry("stormforged", "plate", "Plate and Wardweave", MB + "stormforged_plate", 2, [
+    craft("stormforged_plate", "The metal of the set. Needs an $(item)Insanium Ingot$() from Mystical Agradditions."),
+    craft("wardweave", "The cloth lining. Every Plating uses Plates and Wardweave together."),
+])
+entry("stormforged", "seal", "Royal Seal and Crown Sigil", MB + "crown_sigil", 3, [
+    craft("royal_seal", "Pressed from Royal Resin and Crownflower Essence."),
+    craft("crown_sigil", "Two Royal Seals bound with Crownflower and Insanium Essence. It becomes the heart of the Storm Core."),
+])
+entry("stormforged", "core", "Storm Core", MB + "storm_core", 4, [
+    infusion("Storm Core", MB + "crown_sigil",
+             [AG + "insanium_gemstone", MB + "sovereign_pollen", MB + "bloom_pollen", "minecraft:nether_star",
+              "minecraft:echo_shard", "minecraft:dragon_breath", MB + "storm_resin", AG + "insanium_essence"],
+             MB + "storm_core", "Made on the Infusion Altar. You need $(bold)one per piece$() you upgrade."),
+    text("The Storm Core works as a $(item)smithing template$(). It goes in the first slot of the Smithing Table and is "
+         "used up.$(br2)All nine pieces need $(bold)nine Storm Cores$(), so plan your Nether Stars and Dragon's Breath.", "Using It"),
+])
+plat = ["helmet", "chestplate", "leggings", "boots", "sword", "bow", "axe", "shovel", "shield"]
+entry("stormforged", "platings", "Platings", MB + "stormforged_chestplate_plating", 5, [
+    text("Each piece has its own $(item)Plating$(), crafted from Plates and Wardweave. Plates / Wardweave:"
+         "$(li)Helmet, Boots: 2 / 2$(li)Longbow: 2 / 3"
+         "$(li)Spade: 2 / 1$(li)Battleaxe: 3 / 2$(li)Sword: 4 / 2$(li)Leggings: 4 / 3"
+         "$(li)Bulwark: 5 / 2$(li)Chestplate: 5 / 4", "One for Each Piece"),
+    craft("stormforged_helmet_plating", None, "stormforged_chestplate_plating"),
+    craft("stormforged_leggings_plating", None, "stormforged_boots_plating"),
+    craft("stormforged_sword_plating", None, "stormforged_bow_plating"),
+    craft("stormforged_axe_plating", None, "stormforged_shovel_plating"),
+    craft("stormforged_shield_plating"),
+])
+entry("stormforged", "upgrade", "The Upgrade", "minecraft:smithing_table", 6,
+      [text("Open a $(item)Smithing Table$() and put in:$(li)the $(bold)Storm Core$() (first slot)"
+            "$(li)the $(bold)Awakened Supremium$() piece, or a plain $(item)Shield$() for the Bulwark (middle)$(li)its $(bold)Plating$() (last)$(br2)"
+            "Enchantments, affixes and augments carry over, and you gain one more augment slot.", "At the Smithing Table")]
+      + [smith("stormforged_" + p) for p in plat])
+entry("stormforged", "armor", "Stormforged Armor", MB + "stormforged_helmet", 7, [
+    spot(MB + "stormforged_helmet", "Helmet 8, Chestplate 15, Leggings 12, Boots 9 armor. Each piece adds $(bold)2 hearts$() of health. "
+         "None of it ever breaks.", "Stats"),
+    text("Every piece comes with $(bold)Protection V$() and $(bold)Blast Protection V$() built in, together.$(br2)"
+         "Each piece also blocks $(bold)15%$() of magic damage and $(bold)25%$() of knockback. A full set shrugs off 60% of "
+         "spells and potions and can't be knocked back.", "Built In"),
+    text("Wear all four pieces. When a hostile mob hurts you, lightning jumps from you to $(bold)every hostile within 5 blocks$(), "
+         "hopping from one to the next.$(br2)Each strike deals 12 damage. It can happen once every $(bold)6 seconds$().", "Full Set: Storm Shell"),
+    text("The lightning only hits $(bold)hostile mobs$(). Players, pets, villagers and golems are always safe.$(br2)"
+         "Take off any one piece and the effect stops.", "Safe Around Friends"),
+])
+entry("stormforged", "weapons", "Sword and Longbow", MB + "stormforged_sword", 8, [
+    spot(MB + "stormforged_sword", "34 attack damage and never breaks. When you hit a hostile mob, lightning jumps "
+         "to $(bold)every hostile within 4 blocks$() of it, dealing 12 extra damage each.", "Stormforged Sword"),
+    spot(MB + "stormforged_bow", "Built in: Power V, Punch II, Flame. Every arrow gets $(bold)+8 base damage$() and pierces two mobs. "
+         "Hits chain lightning on the cooldown; " + L("stormforged/arrows", "Stormcharged Arrows") + " chain on $(bold)every$() hit.", "Stormforged Longbow"),
+    text("The sword, battleaxe and longbow share one $(bold)3 second$() cooldown. Hits during the cooldown still deal normal damage, "
+         "just without lightning.$(br2)Like the armor, the lightning never hurts players, pets, villagers or golems.", "Cooldown"),
+])
+entry("stormforged", "tools", "Battleaxe, Spade, Bulwark", MB + "stormforged_axe", 9, [
+    spot(MB + "stormforged_axe", "Chains lightning like the sword. Built in: $(bold)Sharpness V, Efficiency V, Looting III$().", "Stormforged Battleaxe"),
+    spot(MB + "stormforged_shovel", "Digs at Supremium speed and never breaks. Built in: $(bold)Efficiency V, Fortune III$().", "Stormforged Spade"),
+    spot(MB + "stormforged_shield", "A shield that never breaks. Block a hostile's hit and lightning strikes it for $(bold)10$(), "
+         "chaining to its neighbours. Built in: $(bold)Thorns III$().", "Stormforged Bulwark"),
+])
+entry("stormforged", "arrows", "Storm Charges and Arrows", MB + "stormcharged_arrow", 10, [
+    craft("storm_charge", "Makes 4. Used for arrows and the Thunder Bell."),
+    craft("stormcharged_arrow", "One arrow and one Storm Charge make one. From the $(item)Stormforged Longbow$() it chains lightning on every hit."),
+])
+entry("stormforged", "bell", "Thunder Bell", MB + "thunder_bell", 11, [
+    craft("thunder_bell", "A cheap way to keep mobs off you. It never hits players or pets."),
+    text("Right-click to ring it.$(li)Every hostile mob within $(bold)4 blocks$() is thrown about $(bold)12 blocks$() back."
+         "$(li)Mobs within $(bold)3 blocks$() also get a small shock for $(bold)4 damage$()."
+         "$(br2)A deterrent, not a weapon. Rings every $(bold)8 s$().", "Using It"),
+])
+
+# ---------------------------------------------------------------- Reference
+entry("reference", "numbers", "All the Numbers", "minecraft:clock", 0, [
+    text("$(li)Bee search range: 6 blocks$(li)Hover time: 2 s$(li)Rest between visits: 30 s"
+         "$(li)Mark lasts: 3 days$(li)Bloom Pollen: 25% / 40%$(li)Matching: 45% to 25%", "Pollination"),
+    text("$(li)Stake range: 3 blocks$(li)Charged: 2 visits"
+         "$(li)Warding: 3 visits$(li)Sovereign: 4 visits"
+         "$(li)Armor: 12 dmg, 5 blocks, 6 s$(li)Sword/bow: 12 dmg, 4 blocks, 3 s$(li)Bell: 4 range, 12 push, 8 s", "Crosses and Gear"),
+    text("Every number here can be changed in $(item)config/mysticalbees-common.toml$(). The book keeps the default values.", "Changing Them"),
+])
+entry("reference", "selftest", "Testing Everything", "minecraft:command_block", 1, [
+    text("Operators can type $(bold)/mysticalbees selftest$() in a world with cheats on.$(br2)"
+         "It builds a small test setup in the air above you and checks every item, recipe, bee, crop, cross and Stormforged ability."),
+    text("Each check prints a $(#2a8a2a)PASS$(), $(#b8860b)WARN$() or $(#b02020)FAIL$() line in chat. When it's done it removes everything it placed.$(br2)A WARN usually means an optional mod isn't installed.", "Self-Test Command"),
+])
+print("ok")

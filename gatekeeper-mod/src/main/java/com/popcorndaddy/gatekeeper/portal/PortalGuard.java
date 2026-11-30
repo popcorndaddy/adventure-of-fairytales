@@ -32,7 +32,8 @@ public class PortalGuard {
             new ResourceLocation("minecraft", "end_portal_frame"),
             new ResourceLocation("endrem", "ancient_portal_frame"));
     // a player still in the corridors (up to ~24 blocks away) is enough: he is already asleep in the room when they walk in
-    private static final int SCAN_XZ = 24, SCAN_Y = 10, PORTAL_RADIUS = 16;
+    private static final int SCAN_XZ = 24, SCAN_Y = 10, PORTAL_RADIUS = 16, MERGE = 24;
+    private static final java.util.Map<BlockPos, Long> RECENT = new java.util.HashMap<>();
 
     static boolean isFrame(BlockState state) {
         ResourceLocation id = ForgeRegistries.BLOCKS.getKey(state.getBlock());
@@ -69,15 +70,23 @@ public class PortalGuard {
         PortalData data = PortalData.get(level);
 
         BlockPos known = data.find(player.blockPosition(), PORTAL_RADIUS + 8);
-        BlockPos portal = known != null ? known : findPortal(level, player.blockPosition());
-        if (portal == null) return;
-        if (known == null) data.register(portal);
+        BlockPos found = known != null ? known : findPortal(level, player.blockPosition());
+        if (found == null) return;
+        // the same room seen from another doorway (or with part of it still unloaded) gives a slightly different
+        // centre: treat anything within MERGE blocks of a known portal as that portal, so there is one guardian per room
+        BlockPos near = known != null ? known : data.find(found, MERGE);
+        final BlockPos portal = near != null ? near : found;
+        if (near == null) data.register(portal);
         if (data.isDefeated(portal)) return;
 
-        // is his guardian already here?
-        boolean present = !level.getEntitiesOfClass(GatekeeperEntity.class, new AABB(portal).inflate(40),
-                g -> portal.equals(g.guardedPortal()) || g.guardedPortal() == null).isEmpty();
+        // is a guardian already here? any living Gatekeeper near the room counts, whichever record he was made for
+        boolean present = !level.getEntitiesOfClass(GatekeeperEntity.class, new AABB(portal).inflate(48),
+                GatekeeperEntity::isAlive).isEmpty();
         if (present || player.isCreative()) return;
+        // two players arriving in the same tick: only the first one wakes him
+        Long last = RECENT.get(portal);
+        if (last != null && level.getGameTime() - last < 200) return;
+        RECENT.put(portal, level.getGameTime());
 
         // stand him on the floor between the portal and the player, facing the player
         Vec3 toPlayer = player.position().subtract(Vec3.atCenterOf(portal));

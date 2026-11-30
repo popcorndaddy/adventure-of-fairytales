@@ -2,7 +2,7 @@
  "name": "Storm Charges and Arrows",
  "icon": "mysticalbees:stormcharged_arrow",
  "category": "mysticalbees:stormforged",
- "sortnum": 9,
+ "sortnum": 10,
  "pages": [
   {
    "type": "patchouli:crafting",
@@ -12,7 +12,7 @@
   {
    "type": "patchouli:crafting",
    "recipe": "mysticalbees:stormcharged_arrow",
-   "text": "One arrow and one Storm Charge make one Stormcharged Arrow. It only chains lightning from the $(item)Stormforged Longbow$()."
+   "text": "One arrow and one Storm Charge make one. From the $(item)Stormforged Longbow$() it chains lightning on every hit."
   }
  ]
 }

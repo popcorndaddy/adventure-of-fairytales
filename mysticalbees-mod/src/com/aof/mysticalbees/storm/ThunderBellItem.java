@@ -34,7 +34,7 @@ public class ThunderBellItem extends Item {
             java.util.List<Vec3[]> bolts = new java.util.ArrayList<>();
             for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(r), StormAbilities::validTarget)) {
                 if (e.distanceTo(player) > r) continue;
-                // small shock for anything close, then throw it back about 6 blocks
+                // small shock for anything close, then throw it back about 12 blocks
                 if (e.distanceTo(player) <= shock) {
                     e.invulnerableTime = 0;
                     e.hurt(sl.damageSources().lightningBolt(), MBConfig.BELL_SHOCK_DAMAGE.get().floatValue());
@@ -42,7 +42,8 @@ public class ThunderBellItem extends Item {
                 }
                 Vec3 d = e.position().subtract(player.position()).multiply(1, 0, 1);
                 d = d.lengthSqr() < 1e-4 ? player.getLookAngle().multiply(1, 0, 1).normalize() : d.normalize();
-                e.setDeltaMovement(d.x * 0.75, 0.4, d.z * 0.75);
+                double push = MBConfig.BELL_PUSH.get();
+                e.setDeltaMovement(d.x * push, 0.5, d.z * push);
                 e.hurtMarked = true;
             }
             if (!bolts.isEmpty()) com.aof.mysticalbees.net.MBNetwork.sendBolts(sl, player.position(), bolts);
