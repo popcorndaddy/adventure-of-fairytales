@@ -7,7 +7,23 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "Under the ground there are catacombs, old tombs from before my time. The dead down there don't stay down.$(br2)The Dead King sits on a throne at the heart of them. I went down once. I came back up a lot faster than I went in."
+			"text": "I hope he stopped laughing at the end.$(br2)I have to write the next part down while I still can."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Two winters before the Crown broke, a fever came up the river. People called it the grey fever, for the colour it turned you. It went through Highcairn in a month. The King sent his healers into the poor quarter first, before the palace, before his own household, and I loved him for it. So did everyone, then."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "The captain was away. The King had sent him to hold the Greywatch pass against raiders, and he'd held it, too. The letters from home stopped coming in the third week. He didn't know why until I rode up the pass myself to tell him.$(br2)Elena first. Then Wren, two days after."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "I have never seen a man go so still. He didn't weep. He thanked me for coming, and asked whether she'd been frightened, and I lied and said no."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Under the ground there are catacombs, older than the kingdom. The dead down there don't stay down. There's a king on a throne at the heart of them, and he was crowned before Maren was born. I went down once to map them. I came back up a lot faster than I went in."
 		},
 		{
 			"type": "patchouli:text",

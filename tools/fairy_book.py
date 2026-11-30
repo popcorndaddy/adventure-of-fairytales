@@ -1,0 +1,851 @@
+"""Adventure Book for Adventures of Fairytale. Patchouli book id: patchouli:adventure_book"""
+import json, os, re, sys, shutil
+
+ROOT = os.path.join(sys.argv[1], 'patchouli_books', 'adventure_book')
+shutil.rmtree(ROOT, ignore_errors=True)
+os.makedirs(ROOT + '/en_us/categories'); os.makedirs(ROOT + '/en_us/entries')
+
+json.dump({
+    "name": "Adventure Book",
+    "landing_text": "How this world works, and the way to the End.$(br2)$(l)Purple words$() lead somewhere. Hover an item for $(l)R$() and $(l)U$().",
+    "version": 2, "creative_tab": "minecraft:tools_and_utilities", "use_resource_pack": True,
+    "show_progress": False, "use_blocky_font": True,
+    "book_texture": "kubejs:textures/gui/adventure_book.png",
+    "crafting_texture": "kubejs:textures/gui/adventure_crafting.png",
+    "model": "patchouli:book_purple", "subtitle": "Adventures of Fairytale",
+    "text_color": "2A1A10", "header_color": "4A2418", "nameplate_color": "E8C77A",
+    "link_color": "7A2FA8", "link_hover_color": "C062F0",
+    "progress_bar_color": "C9A35A", "progress_bar_background": "4A2A40"
+}, open(ROOT + '/book.json', 'w'), indent=2)
+
+CATS = [
+    ('notes', "Apollo's Notes", 'His torn-out pages, as Bramble brings them back.', 'minecraft:writable_book'),
+    ('chronicle', 'Chronicle of Elderwyn', 'The kingdom, as its own court remembered it.', 'minecraft:book'),
+    ('world', 'How the World Works', 'Difficulty, seasons, food and skills.', 'sereneseasons:calendar'),
+    ('travel', 'Travel and Storage', 'Getting around and keeping your things.', 'waystones:waystone'),
+    ('food', 'Food and Fishing', "Farmer's Delight, its add-ons, Aquaculture and Tide.", 'farmersdelight:cooking_pot'),
+    ('crafting', 'Tinkers and Create', 'Tools that grow with you, and machines.', 'tconstruct:pickaxe'),
+    ('bees', 'Bees', 'Productive Bees, Mystical Bees and the Bumblezone.', 'minecraft:honeycomb'),
+    ('villages', 'Villages and Exploring', 'Bounties, traders, dungeons, structures and archaeology.', 'minecraft:bell'),
+    ('gear', 'Weapons and Armor', 'Where your gear comes from and how to improve it.', 'minecraft:iron_sword'),
+    ('trinkets', 'Trinkets and Relics', 'Artifacts, Relics and other worn items.', 'relics:magic_mirror'),
+    ('magic', 'Magic', "Iron's Spells, Forbidden & Arcanus, Hexerei and Mystical Agriculture.", 'irons_spellbooks:arcane_essence'),
+    ('creatures', 'Creatures', 'What lives out there.', 'alexsmobs:animal_dictionary'),
+    ('realms', 'Other Realms', 'Twilight Forest, the Otherside, Alex\'s Caves and the Aether.', 'twilightforest:magic_map'),
+    ('dragons', 'Dragons', 'Ice and Fire.', 'iceandfire:dragonscales_blue'),
+    ('bosses', 'Bosses', 'Every major boss, where it lives and how to start the fight.', 'minecraft:wither_skeleton_skull'),
+    ('end', 'The End', 'End Remastered and the final fight.', 'minecraft:ender_eye'),
+]
+for i, (cid, name, desc, icon) in enumerate(CATS):
+    json.dump({"name": name, "description": desc, "icon": icon, "sortnum": i},
+              open(f'{ROOT}/en_us/categories/{cid}.json', 'w'), indent=2)
+
+def strip(t): return re.sub(r'\$\([^)]*\)', '', t)
+import sys as _s0, os as _o0
+_s0.path.insert(0, _o0.path.dirname(_o0.path.abspath(__file__)))
+import mcfont
+def est_lines(t): return mcfont.lines(t)
+def text_pages(text, first=12, rest=15):
+    # chunks are (text, joiner): joiner is how the chunk attaches to the one before it
+    #   '$(br2)' new paragraph, '$(br)' new line in the same paragraph, ' ' the rest of a long sentence run
+    chunks = []
+    for para in [p.strip() for p in text.strip().split('\n\n') if p.strip()]:
+        for j, b in enumerate(para.split('\n')):
+            b = b.strip()
+            chunks.append((b, '$(br2)' if j == 0 else ('' if b.startswith('$(li)') else '$(br)')))
+    # a paragraph too long for any page is broken up between sentences
+    fixed = []
+    for t, join in chunks:
+        if est_lines(t) <= first - 1:
+            fixed.append((t, join)); continue
+        sents = re.split(r'(?<=[.!?])\s+(?=[A-Z$])', t)
+        part = ''
+        for k, sn in enumerate(sents):
+            nxt = sn if not part else part + ' ' + sn
+            if part and est_lines(nxt) > first - 2:
+                fixed.append((part, join)); join = ' '; part = sn
+            else: part = nxt
+        if part: fixed.append((part, join))
+    chunks = fixed
+    pages, cur, cap = [], '', first
+    for t, join in chunks:
+        add = t if not cur else cur + join + t
+        if est_lines(add) > cap and cur:
+            pages.append(cur); cur = t; cap = rest
+        else: cur = add
+    if cur: pages.append(cur)
+    return [{"type": "patchouli:text", "text": p} for p in pages]
+
+ENTRIES = []
+def entry(cat, eid, name, icon, text, extra=(), maps=(), sort=0):
+    e = {"name": name, "icon": icon, "category": f"patchouli:{cat}", "sortnum": sort, "read_by_default": True,
+         "pages": text_pages(text) + list(extra)}
+    if maps: e["extra_recipe_mappings"] = {m: 0 for m in maps}
+    ENTRIES.append((cat, eid, e))
+def spot(item, text=''):
+    return {"type": "patchouli:spotlight", "item": item, "text": text, "link_recipe": True}
+def craft(r1, r2=None):
+    p = {"type": "patchouli:crafting", "recipe": r1}
+    if r2: p["recipe2"] = r2
+    return p
+# an essence with its Create mixer recipe drawn underneath (template en_us/templates/fairytale_mixer.json, written below)
+def mixer(title, item, lower, crystal, count, heat, text):
+    return {"type": "patchouli:fairytale_mixer", "title": title, "item": item, "lower": lower, "crystal": crystal,
+            "out": f"{item}#{count}", "heat": {'heated': 'create:blaze_burner', 'superheated': 'create:blaze_cake'}.get(heat, 'minecraft:air'),
+            "text": text}
+# 116px page: title, the essence framed, then 4 essence round the crystal (a plus) -> mixer over basin (burner if heated) -> result
+MIXER_TEMPLATE = {"components": (
+    [{"type": "patchouli:header", "text": "#title", "x": -1, "y": -1},
+     {"type": "patchouli:item", "item": "#item", "x": 50, "y": 14, "framed": True, "link_recipe": True}]
+    + [{"type": "patchouli:item", "item": "#crystal" if (c, r) == (1, 1) else "#lower", "x": 8 + 18 * c, "y": 40 + 18 * r}
+       for r in range(3) for c in range(3) if (c + r) % 2 == 1 or (c, r) == (1, 1)]
+    + [{"type": "patchouli:item", "item": "create:mechanical_mixer", "x": 70, "y": 49},
+       {"type": "patchouli:item", "item": "create:basin", "x": 70, "y": 67},
+       {"type": "patchouli:item", "item": "#heat", "x": 70, "y": 85},
+       {"type": "patchouli:item", "item": "#out", "x": 96, "y": 58},
+       {"type": "patchouli:text", "text": "#text", "x": 0, "y": 104, "max_width": 116}])}
+
+# ================================================================ WORLD
+entry('world', 'about', 'Using This Book', 'minecraft:book', """
+Notes on how this world works, gathered as I went. Not everything is written down. Some things you'll have to find out the hard way.
+
+$(li)Hover anything pictured and press $(l)R$() for its recipe, $(l)U$() for its uses.
+$(li)Lost the book? A book and a compass will bind another.
+""", [craft('kubejs:adventure_book')], sort=-1)
+entry('world', 'difficulty', 'A Harder World', 'minecraft:netherite_sword', """
+The world grows harder in three stages. $(l)Expert$() begins the first time anyone crosses into another dimension. $(l)Master$() begins when the Ender Dragon falls.
+
+Some mobs now travel in packs behind a leader. Kill enough undead and an $(l)Undead Army$() comes for you, with Born in Chaos horrors in its ranks.
+
+Think twice before that first trip to the Nether.
+
+Gear forged here is a little stronger than you may be used to, with harder-hitting blades and tougher armor. You'll need it.
+""", sort=0)
+entry('world', 'seasons', 'Seasons', 'sereneseasons:calendar', """
+The year turns through four seasons, and each crop has its own. Out of season it barely grows. A seed's tooltip lists its seasons.
+
+Deep underground, below y 48, the seasons don't reach your crops.
+
+Winter brings snow to places that never see it. A $(item)Calendar$() tells you how long until the next turn.
+""", [spot('sereneseasons:calendar', 'Shows the season and how far into it you are.')], maps=['sereneseasons:calendar'], sort=1)
+entry('world', 'food_health', 'A Varied Diet', 'farmersdelight:beef_stew', """
+Eat the same meal day after day and it stops doing much for you. Each repeat fills you a little less, down to almost nothing.
+
+Keep a few dishes in rotation and you'll hardly notice. A food's tooltip shows how tired of it you are. The $(item)Food History Book$() remembers what you've eaten, and a $(item)Wicker Basket$() feeds you from whatever you've packed.
+
+Golden apples, kelp, honey and chorus fruit never grow stale.
+""", [spot('solclassic:wicker_basket', 'Holds 9 stacks of food. Right-click to eat the best one; sneak + right-click to open.'), spot('solclassic:food_history_book', 'Shows every food you have eaten.')], sort=2)
+entry('world', 'skills', 'Skill Trees', 'irons_spellbooks:arcane_essence', """
+Casting spells earns experience in four magic skill trees. Open them with the skills key and spend points to strengthen your magic.
+
+Resetting a tree costs nothing, so experiment.
+""", sort=3)
+entry('world', 'death', 'When You Die', 'minecraft:skeleton_skull', """
+When you die, a $(l)corpse$() stays where you fell with everything you carried. Get back to it before something else does.
+""", sort=4)
+
+# ================================================================ TRAVEL
+entry('travel', 'waystones', 'Waystones', 'waystones:waystone', """
+Activate a $(item)Waystone$() and you can return to it from any other. The farther you go, the more experience it costs.
+
+A $(item)Warp Stone$() does the same from your pocket. $(item)Return Scrolls$() and $(item)Warp Scrolls$() are one-way tickets. $(item)Sharestones$() only link to others of their colour.
+""", [craft('waystones:waystone', 'waystones:warp_stone'), craft('waystones:return_scroll', 'waystones:warp_scroll'),
+       spot('waystones:sharestone', 'Sharestones only link to other sharestones of the same colour.')],
+      maps=['waystones:waystone', 'waystones:warp_stone', 'waystones:return_scroll', 'waystones:warp_scroll', 'waystones:sharestone'], sort=0)
+entry('travel', 'backpacks', 'Backpacks', 'sophisticatedbackpacks:backpack', """
+Backpacks come in leather, iron, gold, diamond and netherite. Upgrading one keeps everything inside.
+
+Wear it and press B, or sneak and set it down. Upgrades pick up, pull in, feed you, craft, and stack deeper.
+""", [craft('sophisticatedbackpacks:backpack', 'sophisticatedbackpacks:iron_backpack'),
+      craft('sophisticatedbackpacks:gold_backpack', 'sophisticatedbackpacks:diamond_backpack'),
+      craft('sophisticatedbackpacks:upgrade_base', 'sophisticatedbackpacks:pickup_upgrade'),
+      craft('sophisticatedbackpacks:magnet_upgrade', 'sophisticatedbackpacks:feeding_upgrade')],
+      maps=['sophisticatedbackpacks:backpack', 'sophisticatedbackpacks:iron_backpack', 'sophisticatedbackpacks:pickup_upgrade',
+            'sophisticatedbackpacks:magnet_upgrade', 'sophisticatedbackpacks:feeding_upgrade', 'sophisticatedbackpacks:crafting_upgrade'], sort=1)
+entry('travel', 'storage', 'Storage', 'sophisticatedstorage:chest', """
+$(li)$(l)Sophisticated Storage$(): chests and barrels you upgrade where they stand. A $(item)Storage Controller$() reaches every one connected to it.
+$(li)$(l)Ender Storage$(): match the three colours and chests share one inventory, across any distance.
+$(li)$(l)Lootr$(): every dungeon chest holds its own loot for each player.
+""", [spot('sophisticatedstorage:chest'), spot('sophisticatedstorage:controller', 'Links nearby Sophisticated Storage chests and barrels into one inventory.')],
+      maps=['sophisticatedstorage:chest', 'sophisticatedstorage:barrel', 'sophisticatedstorage:controller'], sort=2)
+entry('travel', 'chunks', 'Claims and Mining', 'minecraft:filled_map', """
+$(li)$(l)FTB Chunks$(): claim land on the map. Claimed chunks are yours, and can stay loaded while you're away.
+$(li)$(l)FTB Ultimine$(): hold the key while mining to take a whole vein or tree at once. Hungry work.
+$(li)$(item)Elevators$(): stack two in a column. Jump to rise, sneak to drop.
+""", [spot('elevatorid:elevator_white,elevatorid:elevator_orange,elevatorid:elevator_magenta,elevatorid:elevator_light_blue,elevatorid:elevator_yellow,elevatorid:elevator_lime,elevatorid:elevator_pink,elevatorid:elevator_gray,elevatorid:elevator_light_gray,elevatorid:elevator_cyan,elevatorid:elevator_purple,elevatorid:elevator_blue,elevatorid:elevator_brown,elevatorid:elevator_green,elevatorid:elevator_red,elevatorid:elevator_black')], sort=3)
+
+# ================================================================ FOOD
+entry('food', 'delight', "Farmer's Delight", 'farmersdelight:cooking_pot', """
+Most of the cooking here starts with Farmer's Delight.
+
+A knife and a $(item)Cutting Board$() prepare ingredients. The $(item)Cooking Pot$() sits over heat for soups and stews, and the $(item)Skillet$() works on a stove. $(item)Rich Soil$() grows crops faster.
+
+Big meals leave you $(l)Comforted$() and $(l)Nourished$().
+""", [craft('farmersdelight:flint_knife', 'farmersdelight:cutting_board'), craft('farmersdelight:cooking_pot', 'farmersdelight:stove'),
+      craft('farmersdelight:skillet'), spot('farmersdelight:rich_soil', 'Crops on it grow faster.')],
+      maps=['farmersdelight:cooking_pot', 'farmersdelight:cutting_board', 'farmersdelight:flint_knife', 'farmersdelight:skillet', 'farmersdelight:rich_soil'], sort=0)
+entry('food', 'addons', 'Delight Add-ons', 'farmersdelight:ratatouille', """
+Nearly every creature and realm has dishes of its own: $(l)Alex's Delight$(), $(l)Nether's Delight$() and its $(item)Blackstone Stove$(), $(l)Ender's Delight$(), $(l)Ocean's Delight$(), $(l)Ice and Fire Delight$(), $(l)Twilight's Flavors & Delight$(), and more.
+
+Go hungry for something new now and then.
+""", [spot('nethersdelight:blackstone_stove', 'A stove for Nether cooking.')], sort=1)
+entry('food', 'fishing', 'Aquaculture', 'minecraft:fishing_rod', """
+Aquaculture fills the water with fish that keep to their own biomes.
+
+Rods take a hook, bait, line and bobber, and the better metals last longer. A fillet knife turns a catch into something cookable. Fish long enough and the sea may give up a Neptune's Bounty.
+
+$(item)Tide$() works alongside it. Use whichever rod you like.
+""", sort=2)
+
+# ================================================================ CRAFTING
+entry('crafting', 'smeltery', "Tinkers' Smeltery", 'tconstruct:grout', """
+Tinkers' metal tools need a smeltery.
+
+1. Smelt $(item)Grout$() into seared bricks.
+2. A $(item)Seared Melter$() will get you started.
+3. Cast a $(item)Smeltery Controller$() from molten copper over seared bricks, then wall it in with seared bricks, a drain and a lava tank.
+4. Pour through a $(item)Faucet$() into a $(item)Casting Table$() or basin.
+
+The $(item)Foundry$(), built from scorched bricks, does the same and gives back byproducts.
+""", [spot('tconstruct:smeltery_controller'), craft('tconstruct:smeltery/seared/grout', 'tconstruct:smeltery/seared/melter'),
+      craft('tconstruct:smeltery/seared/faucet', 'tconstruct:smeltery/seared/table'), spot('tconstruct:foundry_controller')],
+      maps=['tconstruct:grout', 'tconstruct:seared_melter', 'tconstruct:seared_faucet'], sort=0)
+entry('crafting', 'tools', "Tinkers' Tools", 'tconstruct:pickaxe', """
+A Tinkers tool is the sum of its parts, and every material brings its own traits. Carve parts at a $(item)Part Builder$(), cast metal ones in the smeltery, assemble them at a $(item)Tinker Station$().
+
+$(l)Modifiers$() add the rest. Tools level up as you use them and earn more slots.
+
+$(item)Cobalt$() from the Nether opens the way to $(item)Manyullyn$() and $(item)Hepatizon$().
+""", [craft('tconstruct:tables/pattern', 'tconstruct:tables/part_builder'), craft('tconstruct:tables/tinker_station'),
+      spot('tconstruct:cobalt_ingot', 'Mined in the Nether.'), spot('tconstruct:manyullyn_ingot', 'Cobalt and ancient debris, alloyed in the smeltery.'),
+      spot('tconstruct:hepatizon_ingot', 'Copper, cobalt and quartz, alloyed in the smeltery.')],
+      maps=['tconstruct:pattern', 'tconstruct:part_builder', 'tconstruct:tinker_station', 'tconstruct:cobalt_ingot', 'tconstruct:manyullyn_ingot'], sort=1)
+entry('crafting', 'create', 'Create', 'create:cogwheel', """
+Everything in Create turns. A water wheel or windmill spins shafts and cogwheels, and machines draw on that motion. Ask too much of a source and the whole line stalls. Engineer's Goggles show the strain.
+
+$(li)$(item)Mechanical Press$(): sheets, and compacting over a basin.
+$(li)$(item)Mechanical Mixer$() over a $(item)Basin$(): mixing, some of it needing heat.
+$(li)$(item)Millstone$(): crushed ore, which means more metal.
+$(li)$(item)Encased Fan$(): smelts through lava, washes through water, smokes through fire.
+
+Hold $(l)W$() over a Create item to watch it work.
+""", [craft('create:crafting/materials/andesite_alloy', 'create:crafting/kinetics/water_wheel'),
+      craft('create:crafting/kinetics/mechanical_press', 'create:crafting/kinetics/mechanical_mixer'),
+      craft('create:crafting/kinetics/basin', 'create:crafting/kinetics/millstone'),
+      craft('create:crafting/kinetics/encased_fan', 'create:crafting/kinetics/empty_blaze_burner')],
+      maps=['create:andesite_alloy', 'create:mechanical_press', 'create:mechanical_mixer', 'create:basin', 'create:millstone', 'create:encased_fan'], sort=2)
+entry('crafting', 'create2', 'Create: Brass', 'create:brass_ingot', """
+Copper and zinc mixed over heat make $(item)brass$(), and brass makes the clever parts: the $(item)Deployer$(), the $(item)Mechanical Arm$(), belts and $(item)Depots$(), and sequenced assembly lines for precision work.
+
+A Blaze Burner needs a blaze. Right-click one with an empty burner.
+""", [spot('create:brass_ingot'), craft('create:crafting/kinetics/deployer', 'create:crafting/kinetics/mechanical_arm'),
+      craft('create:crafting/kinetics/belt_connector', 'create:crafting/kinetics/depot')],
+      maps=['create:brass_ingot', 'create:deployer', 'create:depot', 'create:blaze_burner'], sort=3)
+
+# ================================================================ BEES
+entry('bees', 'productive', 'Productive Bees', 'minecraft:beehive', """
+Different bees make combs of different things, from honey to diamonds.
+
+Solitary bees live in nests out in the world. They won't live in a hive and make nothing themselves; they're for breeding. Set a nest in the right biome and feed it Honey Treats, and a new bee moves in.
+
+Productive bees live in an Advanced Beehive, and a Centrifuge spins their combs apart. Most come from breeding, and the Big Book of Bees knows every pairing. If a bee won't settle, check its flowers and the weather.
+""", sort=0)
+entry('bees', 'bumblezone', 'The Bumblezone', 'minecraft:bee_nest', """
+Somewhere inside the bee nests is a whole other world. Throw an ender pearl at a nest to find it.
+
+Don't anger the bees. $(item)Honey Compasses$() lead to its structures, and the rarest ones lead to the $(l)Bee Queen$(), who trades if you bring what she wants.
+
+Fall through the bottom to get home.
+""", [spot('the_bumblezone:honey_compass')], sort=1)
+
+entry('bees', 'mystical', 'Bees on the Crops', 'mysticalbees:bloom_pollen', """
+Bees here don't stop at flowers. A bee out of its hive finds any Mystical Agriculture crop within 6 blocks, hovers over it a moment, and leaves it pollinated.
+
+Harvest a pollinated crop fully grown and it gives a little more:
+$(li)A plain bee on Inferium or Honeybloom may leave $(item)Bloom Pollen$(), the start of everything else.
+$(li)A bee that shares the crop's resource, an Iron Bee on Iron, may add an extra essence.
+
+Bees only visit crops at least half grown, and rest about half a minute between visits. Look at a crop with Jade to see who's been at it.
+""", [spot('mysticalbees:bloom_pollen', 'Plain bees on Inferium leave it one harvest in four. Honeybloom does better.')],
+      maps=['mysticalbees:bloom_pollen'], sort=2)
+entry('bees', 'crossing', 'Cross-Pollination', 'mysticalbees:cross_stake', """
+A $(item)Cross Stake$() among the crops changes the rules for everything within 3 blocks. Only one kind of bee may touch those crops, and it has to come back more than once.
+
+Once it has its visits the crop crackles. Harvest it grown for a pollen found nowhere else:
+$(li)$(item)Charged Pollen$(): a Redstone Bee on Iron, two visits.
+$(li)$(item)Warding Pollen$(): an Amethyst Bee on Obsidian, three.
+$(li)$(item)Sovereign Pollen$(): a Storm Bee on Wardlace, four.
+""", [craft('mysticalbees:cross_stake'), spot('mysticalbees:charged_pollen', 'A Redstone Bee on Iron crops.'),
+      spot('mysticalbees:warding_pollen', 'An Amethyst Bee on Obsidian crops.'), spot('mysticalbees:sovereign_pollen', 'A Storm Bee on Wardlace crops.')],
+      maps=['mysticalbees:cross_stake', 'mysticalbees:charged_pollen', 'mysticalbees:warding_pollen', 'mysticalbees:sovereign_pollen'], sort=3)
+entry('bees', 'cultivars', 'Cultivars', 'mysticalagriculture:stormbloom_seeds', """
+Pollen infused into seeds on the Infusion Altar grows four new crops, each with a bee of its own:
+$(li)$(item)Honeybloom$(): Bloom Pollen and Inferium seeds.
+$(li)$(item)Stormbloom$(): Charged Pollen and Redstone seeds.
+$(li)$(item)Wardlace$(): Warding Pollen and Obsidian seeds.
+$(li)$(item)Crownflower$(): Sovereign Pollen and Wardlace seeds.
+
+Their bees are only ever bred. Each one wants its own flower, made from its crop's essence and a dandelion. Spin their combs for $(item)Nursery Wax$(), $(item)Storm Resin$(), $(item)Ward Resin$() and $(item)Royal Resin$().
+
+Twenty-three more new bees fill the gaps, one for every Mystical Agriculture crop that had none.
+""", [spot('mysticalagriculture:honeybloom_seeds,mysticalagriculture:stormbloom_seeds,mysticalagriculture:wardlace_seeds,mysticalagriculture:crownflower_seeds', 'Made on the Infusion Altar.'),
+      spot('mysticalbees:nursery_wax,mysticalbees:storm_resin,mysticalbees:ward_resin,mysticalbees:royal_resin', 'From cultivar combs, in a Centrifuge.')],
+      maps=['mysticalagriculture:honeybloom_seeds', 'mysticalagriculture:stormbloom_seeds', 'mysticalagriculture:wardlace_seeds', 'mysticalagriculture:crownflower_seeds',
+            'mysticalbees:nursery_wax', 'mysticalbees:storm_resin', 'mysticalbees:ward_resin', 'mysticalbees:royal_resin'], sort=4)
+
+# ================================================================ VILLAGES
+entry('villages', 'bounties', 'Bounties', 'minecraft:bell', """
+Village $(item)Bounty Boards$() post jobs: things to fetch, things to kill, all on a timer. $(item)Decrees$() pinned to the board decide what kind.
+""", [spot('bountiful:bountyboard'), spot('bountiful:decree')], sort=0)
+entry('villages', 'traders', 'Traders', 'minecraft:emerald', """
+Villages have guards now, and you can hand them better gear. Villagers have names. Chefs trade food.
+
+Deep underground you may meet a $(l)Goblin Trader$(). Don't hit him.
+""", sort=1)
+entry('villages', 'loot', 'Dungeons and Loot', 'minecraft:chest', """
+Dungeons, towers and ruins are scattered everywhere, and most of them are worth clearing. Each player gets their own loot from every chest.
+
+Not every chest is a chest. Some bite.
+
+Now and then a chest holds an old book, water-stained and coming apart at the spine. Read them. Everyone out here has a story about the night the Crown broke.
+""", sort=2)
+entry('villages', 'archaeology', 'Archaeology', 'minecraft:brush', """
+Brushing goes deeper here. Better brushes dig faster. You'll turn up fossils, some of which do more than sit there, and $(item)artifact shards$() worth identifying at an $(item)Archeology Table$().
+""", [spot('betterarcheology:archeology_table'), spot('betterarcheology:artifact_shards')], sort=3)
+
+# ================================================================ GEAR
+entry('gear', 'apotheosis', 'Apotheosis', 'apotheosis:gem', """
+Apotheosis reaches into everything.
+
+$(li)Gear drops with a rarity and $(l)affixes$().
+$(li)$(l)Gems$() go into sockets. Cut them at a $(item)Gem Cutting Table$().
+$(li)Salvage what you don't want and rework what you keep at the $(item)Augmenting Table$().
+$(li)Bookshelves shape your enchantments in ways vanilla never did.
+
+And some bosses walk the world wearing very good gear.
+""", [spot('apotheosis:gem'), spot('apotheosis:gem_cutting_table'), spot('apotheosis:augmenting_table')],
+      maps=['apotheosis:gem', 'apotheosis:gem_cutting_table', 'apotheosis:augmenting_table', 'apotheosis:library'], sort=0)
+entry('gear', 'quality', 'Item Quality', 'minecraft:anvil', """
+Gear often comes with a $(l)quality$() in its name, and it matters. A Rusted blade is a lesser thing than a Keen one, and won't last as long. Legendary weapons and Masterful armor are worth chasing.
+
+Don't like what you got? A $(l)Reforging Station$() will reroll it for the item's repair material, as many times as you can afford.
+""", sort=1)
+entry('gear', 'weapons', 'Weapon Mods', 'minecraft:iron_axe', """
+$(li)$(l)Spartan Weaponry$(): every kind of blade, polearm and throwing weapon, in every metal, dragonbone and dragonsteel included.
+$(li)$(l)Epic Knights$(): medieval armor, shields and arms.
+
+Weapon types differ a lot in reach, speed and damage. Read before you swing.
+""", sort=2)
+entry('gear', 'armor', 'Armor Mods', 'minecraft:netherite_chestplate', """
+$(li)$(l)Advanced Netherite$(): netherite can be pushed further with iron, gold, emerald and diamond, each step with its own perk.
+$(li)$(l)Immersive Armors$(): sets with personalities of their own.
+$(li)$(l)Cosmetic Armor$(): wear one look over another's stats.
+
+Most bosses leave armor behind too.
+""", sort=3)
+entry('gear', 'souls', 'Soulslike Weaponry', 'minecraft:netherite_sword', """
+Mjolnir, the Leviathan Axe, the Moonlight Greatsword. Marium's Soulslike Weaponry forges legends from the remains of its bosses: the Draugr, the Accursed Lord, the Moonknight, the Chaos Monarch and others.
+
+JEI will tell you which boss each weapon needs.
+""", [spot('soulsweapons:leviathan_axe'), spot('soulsweapons:mjolnir')], sort=4)
+
+entry('gear', 'stormforged', 'Stormforged', 'mysticalbees:stormforged_chestplate', """
+The strongest gear in this world is grown, bred and forged: Stormforged armor, sword and longbow.
+
+Each piece is an upgrade to Awakened Supremium, made at a Smithing Table with a $(item)Storm Core$() and its own $(item)Plating$(). Enchantments and augments carry over.
+
+$(li)Wear the full set and lightning answers any hostile that hurts you, jumping to each one nearby.
+$(li)The sword's hits chain lightning to nearby hostiles. So do $(item)Stormcharged Arrows$() fired from the longbow.
+$(li)The lightning never touches players, pets or villagers.
+
+A $(item)Thunder Bell$() throws back every hostile around you and stings the closest. Cheap, and worth carrying.
+""", [spot('mysticalbees:storm_core', 'Made on the Infusion Altar. One for each piece you upgrade.'),
+      spot('mysticalbees:stormforged_helmet_plating,mysticalbees:stormforged_chestplate_plating,mysticalbees:stormforged_leggings_plating,mysticalbees:stormforged_boots_plating,mysticalbees:stormforged_sword_plating,mysticalbees:stormforged_bow_plating', 'Plates and Wardweave, shaped to each piece.'),
+      craft('mysticalbees:stormcharged_arrow', 'mysticalbees:thunder_bell')],
+      maps=['mysticalbees:storm_core', 'mysticalbees:stormforged_helmet', 'mysticalbees:stormforged_chestplate', 'mysticalbees:stormforged_leggings',
+            'mysticalbees:stormforged_boots', 'mysticalbees:stormforged_sword', 'mysticalbees:stormforged_bow', 'mysticalbees:thunder_bell'], sort=5)
+
+# ================================================================ TRINKETS
+entry('trinkets', 'curios', 'Worn Items', 'minecraft:totem_of_undying', """
+Rings, necklaces and belts go in your $(l)Curios$() slots, behind the button beside your character. End Remastered's eyes can be worn too.
+""", sort=0)
+entry('trinkets', 'artifacts', 'Artifacts', 'artifacts:cloud_in_a_bottle', """
+Artifacts do one thing each, and do it well: double jumps, fire immunity, night vision, heavier fists.
+
+They can't be crafted. Look in dungeon chests, underground camps, and the mouths of $(l)mimics$().
+""", [spot('artifacts:cloud_in_a_bottle', 'Double jump.'), spot('artifacts:running_shoes', 'Faster running and step-up.'),
+      spot('artifacts:flame_pendant', 'Sets attackers on fire.')],
+      maps=['artifacts:cloud_in_a_bottle', 'artifacts:running_shoes', 'artifacts:flame_pendant', 'artifacts:power_glove'], sort=1)
+entry('trinkets', 'relics', 'Relics', 'relics:magic_mirror', """
+Relics turn up only in chests, and each has abilities of its own. They $(l)level$() as you use them. Hold Left Shift over one to open its screen and spend the points. Hold Left Alt to choose an active ability.
+""", [spot('relics:magic_mirror'), spot('relics:enders_hand'), spot('relics:magma_walker')],
+      maps=['relics:magic_mirror', 'relics:enders_hand', 'relics:magma_walker', 'relics:horse_flute'], sort=2)
+
+# ================================================================ MAGIC
+entry('magic', 'irons', "Iron's Spells", 'irons_spellbooks:arcane_essence', """
+Spells draw on your $(l)mana$(). A $(item)Scroll$() holds a single spell: cast it once, or bind it into a spellbook at an $(item)Inscription Table$() and keep it.
+
+Spells come in levels and rarities, across nine schools from fire to eldritch.
+
+$(item)Mithril$() lies deep in the deepslate and needs a netherite pickaxe. Arcane Essence comes from magic mobs, old loot, and Ars Nouveau's Imbuement Chamber.
+""", [craft('kubejs:ars_bond/inscription_table'), spot('irons_spellbooks:mithril_ore', 'Below y -38. Needs a netherite pickaxe. Blast the raw mithril into scrap; four scraps make an ingot.')],
+      maps=['irons_spellbooks:arcane_essence', 'irons_spellbooks:inscription_table', 'irons_spellbooks:mithril_ore', 'irons_spellbooks:mithril_ingot', 'irons_spellbooks:arcane_ingot'], sort=0)
+entry('magic', 'irons2', 'Spellcrafting', 'irons_spellbooks:scroll_forge', """
+$(li)$(item)Scroll Forge$(): ink, paper and a focus make new scrolls. Better ink, rarer spells. Its heart is a Source Gem Block.
+$(li)$(item)Alchemist Cauldron$(): boils scrolls back down to ink, and brews.
+$(li)$(item)Arcane Anvil$(): merges scrolls, imbues weapons, and sets an $(item)Upgrade Orb$() into armor.
+""", [craft('kubejs:ars_bond/scroll_forge', 'irons_spellbooks:alchemist_cauldron'), craft('irons_spellbooks:arcane_anvil', 'irons_spellbooks:upgrade_orb')],
+      maps=['irons_spellbooks:scroll_forge', 'irons_spellbooks:alchemist_cauldron', 'irons_spellbooks:arcane_anvil', 'irons_spellbooks:upgrade_orb', 'irons_spellbooks:common_ink'], sort=1)
+entry('magic', 'irons3', 'Magic Add-ons', 'irons_spellbooks:blank_rune', """
+Iron's magic runs deeper than its own book: $(l)T.O Magic 'n Extras$(), dragon spells from $(l)Ice and Fire: Spellbooks$(), boss magic from $(l)Cataclysm: Spellbooks$(), and skill trees that grow as you cast.
+
+Wizard towers and the Catacombs are where scrolls collect.
+""", sort=2)
+entry('magic', 'ars', 'Ars Nouveau', 'ars_nouveau:novice_spell_book', """
+Ars Nouveau lets you write your own spells from $(l)glyphs$(): a form, then effects, then augments.
+
+$(li)The $(item)Worn Notebook$() is where it starts. You'll find its recipe at the end of this entry.
+$(li)$(l)Source$() is its power. Sourcelinks gather it and a $(item)Source Jar$() holds it.
+$(li)An $(item)Imbuement Chamber$() steeps items in Source.
+$(li)Spells are written in a $(item)Novice Spell Book$(). New glyphs are crafted at a Scribe's Table.
+
+Look for the bright archwood forests.
+""", [craft('ars_nouveau:imbuement_chamber'),
+      spot('ars_nouveau:source_jar', 'Stores Source for nearby machines.'), craft('ars_nouveau:novice_spell_book')],
+      maps=['ars_nouveau:worn_notebook', 'ars_nouveau:imbuement_chamber', 'ars_nouveau:source_jar', 'ars_nouveau:novice_spell_book',
+            'ars_nouveau:source_gem', 'ars_nouveau:scribes_table', 'ars_nouveau:archwood_planks'], sort=4)
+entry('magic', 'ars2', 'Two Schools', 'irons_spellbooks:arcane_essence', """
+The two schools of magic lean on each other. A mage who ignores one will stall in the other.
+
+$(li)Iron's $(item)Inscription Table$() is bound with a Worn Notebook, and its $(item)Scroll Forge$() is built around Source.
+$(li)Amethyst steeped in Source, with lapis on a pedestal beside it, becomes $(item)Arcane Essence$().
+$(li)Ars essences can etch Iron's runes.
+$(li)Ars's greater spell books ask for Iron's essence and ingots.
+""", [spot('irons_spellbooks:arcane_essence'), craft('kubejs:ars_bond/fire_rune', 'kubejs:ars_bond/ice_rune'), craft('ars_nouveau:apprentice_spell_book_upgrade', 'ars_nouveau:archmage_spell_book_upgrade')],
+      maps=['ars_nouveau:fire_essence', 'ars_nouveau:apprentice_spell_book', 'ars_nouveau:archmage_spell_book'], sort=5)
+entry('magic', 'catacombs', 'The Catacombs', 'irons_spellbooks:wayward_compass', """
+Beneath the world lie the Catacombs, and on a throne at their heart sits the $(l)Dead King$().
+
+A $(item)Wayward Compass$() points the way. His death leaves a Bone Key for the vaults below.
+""", [craft('irons_spellbooks:wayward_compass')], maps=['irons_spellbooks:wayward_compass'], sort=3)
+entry('magic', 'forbidden', 'Forbidden Rituals', 'forbidden_arcanus:arcane_crystal', """
+Forbidden & Arcanus is ritual magic, centred on the $(item)Hephaestus Forge$(). Pedestals hold the offering, and the forge burns four essences: $(l)aureal$(), $(l)souls$(), $(l)blood$() and $(l)experience$().
+
+Strike it with a $(item)Blacksmith Gavel$() to begin. The forge grows stronger as you upgrade it.
+""", [spot('forbidden_arcanus:hephaestus_forge'), {**spot('forbidden_arcanus:wooden_blacksmith_gavel,forbidden_arcanus:stone_blacksmith_gavel,forbidden_arcanus:golden_blacksmith_gavel,forbidden_arcanus:iron_blacksmith_gavel,forbidden_arcanus:diamond_blacksmith_gavel,forbidden_arcanus:netherite_blacksmith_gavel,forbidden_arcanus:reinforced_deorum_blacksmith_gavel'), 'title': 'Blacksmith Gavel'}, spot('forbidden_arcanus:arcane_crystal'), spot('forbidden_arcanus:deorum_ingot', 'A golden metal used in a lot of the mod.')],
+      maps=['forbidden_arcanus:arcane_crystal', 'forbidden_arcanus:deorum_ingot', 'forbidden_arcanus:hephaestus_forge'], sort=4)
+entry('magic', 'forbidden2', 'Forbidden Tools', 'forbidden_arcanus:dark_rune', """
+$(li)$(item)Arcane Crystal Obelisk$(): gathers aureal for a nearby forge on its own.
+$(li)$(item)Quantum Catcher$(): carries a living mob in your pocket.
+$(li)$(item)Deorum$() and $(item)Edelwood$(): the mod's finest materials.
+
+Every ritual is listed in JEI.
+""", [spot('forbidden_arcanus:arcane_crystal_obelisk'), spot('forbidden_arcanus:quantum_catcher'), spot('forbidden_arcanus:edelwood_log')], sort=5)
+
+# ================================================================ CREATURES
+entry('creatures', 'mobs', 'Wildlife', 'alexsmobs:animal_dictionary', """
+The wilds are crowded now: dozens of animals from $(l)Alex's Mobs$(), with more from $(l)Naturalist$(), $(l)Critters and Companions$() and others, spread across a great many new biomes. Some are worth catching. Some are worth avoiding.
+""", [spot('alexsmobs:animal_dictionary', 'Read it to learn about every Alex\'s Mobs creature.')], maps=['alexsmobs:animal_dictionary'], sort=0)
+entry('creatures', 'chaos', 'Born in Chaos', 'born_in_chaos_v1:dark_metal_ingot', """
+Born in Chaos fills the nights with worse things than zombies. What they drop makes $(item)Dark Metal$(), charms and elixirs.
+
+$(l)Seeds of Chaos$() brew into the base for its elixirs.
+""", [spot('born_in_chaos_v1:dark_metal_ingot')], sort=1)
+
+# ================================================================ REALMS
+entry('realms', 'twilight', 'The Twilight Forest', 'twilightforest:magic_map', """
+Dig a small pool, ring it with flowers, and throw in a diamond.
+
+The Twilight Forest has to be taken in order. Lands you haven't earned will curse you until the boss before them is dead: the Naga and the Lich, the Minoshroom and the Hydra, the Knight Phantoms and the Ur-Ghast, the Alpha Yeti and the Snow Queen.
+
+A $(item)Magic Map$() shows the way.
+""", [spot('twilightforest:magic_map'), spot('twilightforest:fiery_ingot', 'Fiery blood from the Hydra plus iron.'),
+      spot('twilightforest:knightmetal_ingot', 'From the Knight Phantoms\' stronghold.')],
+      maps=['twilightforest:magic_map', 'twilightforest:fiery_ingot', 'twilightforest:knightmetal_ingot'], sort=0)
+entry('realms', 'otherside', 'The Otherside', 'deeperdarker:heart_of_the_deep', """
+Below the Deep Dark lies the $(l)Otherside$(). Ancient Cities hold its portal frame. The Warden carries the $(item)Heart of the Deep$() that lights it.
+
+$(l)Warden$() and $(l)Resonarium$() gear come from there, and Warden armor can be smithed into Cataclysm's Ignitium or Cursium later.
+""", [spot('deeperdarker:heart_of_the_deep', 'Dropped by the Warden. It lights the Otherside portal.'), spot('deeperdarker:soul_crystal')],
+      maps=['deeperdarker:heart_of_the_deep', 'deeperdarker:soul_crystal'], sort=1)
+entry('realms', 'alexscaves', "Alex's Caves", 'alexscaves:azure_neodymium_ingot', """
+Six strange biomes hide deep underground: magnetic caves, primordial caves full of dinosaurs, toxic caves, a flooded abyss, the Candy Cavity, and the Forlorn Hollows, which you may wish you hadn't found.
+
+Underground cabins hold $(item)Cave Tablets$() and a $(item)Spelunkery Table$() to translate them.
+""", [spot('alexscaves:cave_tablet'), spot('alexscaves:spelunkery_table'), spot('alexscaves:azure_neodymium_ingot')], sort=2)
+
+# ================================================================ DRAGONS
+entry('dragons', 'dragons', 'Dragons', 'iceandfire:dragonscales_blue', """
+Fire dragons nest where it's warm, ice dragons where it's cold, lightning dragons in jungles and badlands. Young ones keep roosts on the surface. The old ones sleep in caves, on bigger hoards.
+
+No wild dragon can be tamed. The $(item)Bestiary$() fills in the rest.
+""", [spot('iceandfire:bestiary')], maps=['iceandfire:bestiary', 'iceandfire:dragonscales_blue'], sort=0)
+entry('dragons', 'drops', 'What Dragons Drop', 'iceandfire:dragonbone', """
+A dragon leaves scales, flesh, bones, a skull and its heart. Bottle its blood before you carve it, but take too much and the scales and heart are lost.
+
+Scale armor resists that dragon's element. Bones dipped in blood make elemental weapons.
+""", [craft('iceandfire:dragonbone_sword')], maps=['iceandfire:dragonbone'], sort=1)
+entry('dragons', 'forge', 'The Dragonforge', 'iceandfire:dragonsteel_fire_ingot', """
+$(item)Dragonsteel$() can only be forged with a dragon's own breath.
+
+Build a $(item)Dragonforge$() from $(item)Dragonforge Bricks$() around a $(item)Core$() made with a dragon heart, add an $(item)Aperture$(), and feed it an iron ingot and that dragon's blood. Then a dragon of that element, stage 3 or older, has to breathe into it.
+""", [spot('iceandfire:dragonsteel_fire_ingot', 'Made in a fire Dragonforge. Ice and lightning forges make their own kinds.'),
+       craft('iceandfire:dragonforge_fire_brick', 'iceandfire:dragonforge_fire_core_disabled'), {**craft('iceandfire:dragonforge_fire_input'), 'title': 'Dragonforge Aperture'}],
+      maps=['iceandfire:dragonsteel_fire_ingot', 'iceandfire:dragonsteel_ice_ingot', 'iceandfire:dragonforge_fire_brick'], sort=2)
+entry('dragons', 'eggs', 'Raising a Dragon', 'iceandfire:dragonegg_red', """
+Grown females, stage 4 or 5, carry eggs. Bottle their blood and the eggs are lost. Fire eggs hatch in fire, ice eggs in water, lightning eggs in the rain.
+
+The hatchling is yours alone. Feed it, raise it, saddle it when it's big enough, and keep a $(item)Dragon Horn$() for when you need to carry it.
+""", [craft('iceandfire:dragon_horn'), spot('iceandfire:dragon_meal', 'Makes young dragons grow.')],
+      maps=['iceandfire:dragon_horn', 'iceandfire:dragon_meal', 'iceandfire:dragonegg_red'], sort=3)
+
+# ================================================================ BOSSES
+entry('bosses', 'cataclysm', 'Cataclysm', 'cataclysm:ignitium_ingot', """
+Cataclysm's bosses wait at the bottom of great dungeons in every dimension: the Netherite Monstrosity, the Ender Guardian, the Harbinger, the Ancient Remnant, the Leviathan, Scylla, Maledictus, and Ignis.
+
+Some sleep until you wake them. Craftable eyes point to their lairs.
+""", [spot('cataclysm:ignitium_ingot', 'From Ignis. Makes some of the best armor in the pack.'), spot('cataclysm:ancient_metal_ingot', 'From the Ancient Remnant.')],
+      maps=['cataclysm:ignitium_ingot', 'cataclysm:ancient_metal_ingot'], sort=0)
+entry('bosses', 'bomd', 'Mass Destruction', 'bosses_of_mass_destruction:soul_star', """
+$(li)$(l)Night Lich$(): in the cold. Undead drop $(item)Soul Stars$() that fly toward its tower. Four of them call it down.
+$(li)$(l)Nether Gauntlet$(): in a rare structure in the Nether.
+$(li)$(l)Void Blossom$(): at the very bottom of the world. Void lilies point the way.
+$(li)$(l)Obsidilith$(): in a rare structure out on the End islands.
+""", [spot('bosses_of_mass_destruction:soul_star', 'Throw it and follow it to the Night Lich\'s tower.')], maps=['bosses_of_mass_destruction:soul_star'], sort=1)
+entry('bosses', 'bossesrise', "Bosses'Rise", 'block_factorys_bosses:knight_sword', """
+The Underworld Knight, the Sandworm, the Yeti, the Infernal Dragon and the Kraken. Each keeps its own ground and fights like it means it.
+
+Press $(l)Z$() to roll.
+""", [spot('block_factorys_bosses:knight_sword'), spot('block_factorys_bosses:sandworm_gauntlet')], sort=2)
+entry('bosses', 'aquamirae', 'Aquamirae', 'aquamirae:frozen_key', """
+Over the deep frozen ocean lies the $(l)Ice Maze$(), a graveyard of pirate ships.
+
+Take a Shell Horn from a pirate captain and blow it near open water to call up the $(l)Ghost of Captain Cornelia$(). Her $(item)Frozen Key$() opens a chest in a shelter below.
+
+The Maze Mother hunts near the anglerfish. The Shipbreaker can't be beaten. Run.
+""", [spot('aquamirae:frozen_key', 'Opens one Frozen Chest.')], maps=['aquamirae:frozen_key'], sort=3)
+entry('bosses', 'chaosbosses', 'Chaos Bosses', 'born_in_chaos_v1:bonescaller_staff', """
+$(li)$(l)Sir Pumpkinhead$(): break the evil pumpkin at the heart of his candle shrine. Near Halloween, he may come on his own.
+$(li)$(l)Lord Pumpkinhead$(): worse. Use a Transmuting Elixir on that same pumpkin.
+""", sort=4)
+entry('bosses', 'knightquest', 'Knight Quest', 'minecraft:iron_chestplate', """
+Knight Quest brings more than thirty armor sets, each with a passive of its own, and new creatures to earn them from. Its boss is Netherman, the Architect of Chaos, a fight in three phases.
+""", sort=5)
+entry('bosses', 'others', 'Other Bosses', 'twilightforest:lich_tower_miniature_structure', """
+The Twilight Forest's bosses, the Dead King, the Soulslike lords, the Wither and the Warden all have something you'll need. Some of them can be fought again.
+""", sort=6)
+
+# ================================================================ END
+entry('end', 'eyes', 'End Remastered', 'endrem:old_eye', """
+The End portal won't take Eyes of Ender here. It needs $(l)twelve$() special eyes, and each one is held by a boss. They're in no chest, no recipe. An eye that comes any other way crumbles in your hand.
+
+Everyone who helps bring the boss down gets one.
+
+$(li)$(item)Lost Eye$(): the Ferrous Wroughtnaut
+$(li)$(item)Cold Eye$(): the Frostmaw
+$(li)$(item)Rogue Eye$(): Umvuthi
+$(li)$(item)Witch Eye$(): Sir Pumpkinhead
+$(li)$(item)Undead Eye$(): the Dead King
+$(li)$(item)Black Eye$(): Captain Cornelia
+""", [spot('endrem:lost_eye', 'From the Ferrous Wroughtnaut.'), spot('endrem:cold_eye', 'From the Frostmaw.'), spot('endrem:rogue_eye', 'From Umvuthi.'),
+       spot('endrem:witch_eye', 'From Sir Pumpkinhead.'), spot('endrem:undead_eye', 'From the Dead King.'), spot('endrem:black_eye', 'From Captain Cornelia.')],
+      maps=['endrem:lost_eye', 'endrem:cold_eye', 'endrem:rogue_eye', 'endrem:witch_eye', 'endrem:undead_eye', 'endrem:black_eye'], sort=0)
+entry('end', 'eyes2', 'The Other Six', 'endrem:nether_eye', """
+$(li)$(item)Magical Eye$(): the Twilight Lich
+$(li)$(item)Evil Eye$(): the Night Lich
+$(li)$(item)Exotic Eye$(): the Sandworm
+$(li)$(item)Old Eye$(): the Ancient Remnant
+$(li)$(item)Guardian Eye$(): the Leviathan
+$(li)$(item)Nether Eye$(): the Netherite Monstrosity
+
+$(l:notes/start)Apollo's Notes$(/l) lead from one to the next.
+""", [spot('endrem:magical_eye', 'From the Twilight Lich.'), spot('endrem:evil_eye', 'From the Night Lich.'), spot('endrem:exotic_eye', 'From the Sandworm.'),
+       spot('endrem:old_eye', 'From the Ancient Remnant.'), spot('endrem:guardian_eye', 'From the Leviathan.'), spot('endrem:nether_eye', 'From the Netherite Monstrosity.')],
+      maps=['endrem:magical_eye', 'endrem:evil_eye', 'endrem:exotic_eye', 'endrem:old_eye', 'endrem:guardian_eye', 'endrem:nether_eye'], sort=1)
+entry('end', 'promax', 'Wearing the Eyes', 'endrem:evil_eye', """
+Each eye can also be worn as a $(l)Curio$(), and each has a power of its own. The $(item)Evil Eye$() turns aside nearly all magic. The $(item)Exotic Eye$() makes you a little better at everything.
+
+Spare eyes are worth keeping.
+""", sort=2)
+entry('end', 'crown', "The King's Crown", 'kubejs:kings_crown', """
+Twelve eyes open the End. They don't finish the story.
+
+The Crown was broken into four pieces, each kept by one of the hardest foes in the world:
+
+$(li)$(item)Band of the Crown$(): the Underworld Knight
+$(li)$(item)Jewel of the Crown$(): the Void Blossom
+$(li)$(item)Crest of the Crown$(): the Wither
+$(li)$(item)Setting of the Crown$(): the Harbinger
+
+The $(item)Dragon's Heart$() binds them into $(item)The King's Crown$(). Whoever wears it will understand why it was broken.
+""", [spot('kubejs:crown_band', 'From the Underworld Knight.'), spot('kubejs:crown_jewel', 'From the Void Blossom.'), spot('kubejs:crown_crest', 'From the Wither.'),
+       spot('kubejs:crown_setting', 'From the Harbinger.'), spot('kubejs:dragons_heart', 'From the Ender Dragon.'), craft('kubejs:kings_crown')],
+      maps=['kubejs:crown_band', 'kubejs:crown_jewel', 'kubejs:crown_crest', 'kubejs:crown_setting', 'kubejs:dragons_heart', 'kubejs:kings_crown'], sort=3)
+entry('end', 'dragon', 'The Last Fight', 'minecraft:dragon_head', """
+Twelve eyes in the frame and the portal opens.
+
+This dragon is far worse than the one you remember. Bring your best, bring healing, and have a plan for the crystals.
+
+Its death tips the world into $(l)Master$() difficulty, and there are older things out on the End islands.
+""", sort=3)
+
+# ================================================================ NEW MODS (v2)
+entry('food', 'tide', 'Tide', 'tide:fishing_journal', """
+Tide brings new rods, more than a hundred new fish, and a $(item)Fishing Journal$() that remembers every catch.
+
+Fish keep to their own waters, depths and weather. When one bites, a bar appears: click on the light zone and it's yours, on the dark zone and it's gone. Hooks and lines go on at the $(item)Angling Table$(), and $(item)Bait$() goes in the rod.
+
+Tide's own rods, $(item)Crystal$() among them, last longer than plain ones. Your $(item)Aquaculture$() rods still work.
+""", [spot('tide:fishing_journal', 'Records every fish you catch.'), spot('tide:angling_table', 'Fits gear onto Tide rods.'),
+      spot('tide:bait'), spot('tide:crystal_fishing_rod')],
+      maps=['tide:fishing_journal', 'tide:angling_table', 'tide:crystal_fishing_rod', 'tide:iron_fishing_rod', 'tide:bait'], sort=3)
+
+entry('travel', 'paragliders', 'Paragliders', 'paraglider:paraglider', """
+Hold a $(item)Paraglider$() as you fall and you'll glide. Rising heat from a fire will carry you up.
+
+Gliding wears down your stamina. $(item)Spirit Orbs$() turn up in chests and broken spawners. Bring four to a $(item)Goddess Statue$(), usually near a village, for a $(item)Heart Container$() or a $(item)Stamina Vessel$().
+""", [spot('paraglider:paraglider'), spot('paraglider:spirit_orb', 'From spawners and loot.'), spot('paraglider:goddess_statue', 'Trades Spirit Orbs for vessels.'),
+      spot('paraglider:heart_container', 'One more heart.'), spot('paraglider:stamina_vessel', 'More stamina.')],
+      maps=['paraglider:paraglider', 'paraglider:spirit_orb', 'paraglider:heart_container', 'paraglider:stamina_vessel'], sort=4)
+
+entry('travel', 'ships', 'Ships and Trains', 'smallships:oak_cog', """
+$(l)Small Ships$() brings real sailing ships: the sturdy $(item)Cog$() and Brigg, the oared Galley, the Dhow, and the shield-hung Drakkar.
+
+Ships are raised at a $(item)Dockyard$() by the water. Feed it materials and it builds the hull. $(item)Cotton Sails$() and other fittings go on there too. Mount $(item)Cannons$() and keep $(item)Cannon Balls$() aboard. Mind the wind and your cargo.
+
+On land, $(l)Steam 'n' Rails$() gives Create trains new tracks, bogeys and $(item)Fuel Tanks$().
+""", [spot('smallships:dockyard', 'Builds and upgrades ships.'), spot('smallships:cotton_sails'), spot('smallships:cannon', 'Mounts on the side of a ship.'), spot('smallships:cannon_ball'),
+      spot('railways:fuel_tank', 'Fuel storage for Create trains.')],
+      maps=['smallships:dockyard', 'smallships:cannon', 'smallships:cannon_ball', 'smallships:cotton_sails'], sort=5)
+
+entry('villages', 'structures', 'Structures', 'explorerscompass:explorerscompass', """
+The world is crowded with places to explore: redesigned dungeons and temples, sprawling underground crawls, roadside taverns, and the lairs of the $(item)Mowzie's bosses$().
+
+An $(item)Explorer's Compass$() finds whatever you're looking for.
+""", [spot('explorerscompass:explorerscompass', 'Pick a structure and it points the way.')],
+      maps=['explorerscompass:explorerscompass'], sort=4)
+
+entry('magic', 'hexerei', 'Hexerei', 'hexerei:mixing_cauldron', """
+Hexerei is the quieter craft: herbs, candles, cauldrons and brooms.
+
+Grow and dry herbs like $(item)Sage$() and keep them in $(item)Herb Jars$(). Most of the work happens in the $(item)Mixing Cauldron$(). The $(item)Book of Shadows$() holds the rest.
+
+A $(item)Broom$() will fly once it has a brush. Crows can be won over.
+
+Swamp witches live in proper houses now. Some live in whole villages.
+""", [spot('hexerei:sage_seed'), spot('hexerei:herb_jar'), spot('hexerei:mixing_cauldron'), spot('hexerei:book_of_shadows'),
+      spot('hexerei:willow_broom', 'One of several brooms.')],
+      maps=['hexerei:mixing_cauldron', 'hexerei:herb_jar', 'hexerei:willow_broom', 'hexerei:book_of_shadows'], sort=6)
+
+entry('realms', 'aether', 'The Aether', 'aether:ambrosium_shard', """
+Build a frame of $(l)glowstone$() and pour water into it.
+
+The Aether is a realm of floating islands. Mind the edges. Tools climb from skyroot and holystone to $(item)Zanite$() and gravitite. $(item)Ambrosium$() fuels the $(item)Altar$(), and $(item)Enchanted Gravitite$() makes the finest gear.
+
+Three dungeons, each with a guardian and a key: $(item)Bronze Key$(), $(item)Silver Key$(), $(item)Gold Key$().
+""", [spot('aether:zanite_gemstone'), spot('aether:ambrosium_shard'), spot('aether:altar', 'Enchants Aether gear, fuelled by ambrosium.'),
+      spot('aether:enchanted_gravitite'), spot('aether:bronze_dungeon_key'), spot('aether:silver_dungeon_key'), spot('aether:gold_dungeon_key')],
+      maps=['aether:altar', 'aether:zanite_gemstone', 'aether:ambrosium_shard', 'aether:enchanted_gravitite'], sort=3)
+
+entry('realms', 'aether2', 'Aether Add-ons', 'deep_aether:skyjade', """
+$(l)Deep Aether$() adds new lands, $(item)Skyjade$(), the $(item)Combiner$(), and a Brass Dungeon whose storm guards a $(item)Brass Key$(). Beat a boss without being touched and it gives a little more.
+
+$(l)The Aether: Redux$() brings more biomes and $(item)Veridium$().
+""", [spot('deep_aether:skyjade'), spot('deep_aether:combiner'), spot('deep_aether:brass_dungeon_key'), spot('aether_redux:veridium_ingot')],
+      maps=['deep_aether:skyjade', 'deep_aether:combiner', 'aether_redux:veridium_ingot'], sort=4)
+
+entry('bosses', 'mowzie', "Mowzie's Mobs", 'mowziesmobs:wrought_axe', """
+$(li)$(l)Ferrous Wroughtnaut$(): asleep in an iron chamber underground. Only its back can be hurt. It guards the $(item)Axe of a Thousand Metals$().
+$(li)$(l)Frostmaw$(): sleeping in the snow, holding an $(item)Ice Crystal$(). Taking the crystal is a mistake you'll only make once.
+$(li)$(l)Umvuthi$(): the Sunbird, on a throne in the savanna.
+""", [spot('mowziesmobs:wrought_axe'), spot('mowziesmobs:ice_crystal')],
+      maps=['mowziesmobs:wrought_axe', 'mowziesmobs:ice_crystal'], sort=7)
+
+entry('world', 'backport', 'Newer Features', 'minecraft:spyglass', """
+A few things from newer Minecraft have found their way here: the Pale Garden and the Creaking, armadillos and wolf armor, dyed bundles, happy ghasts and sulfur caves.
+
+Mobs move with $(l)Fresh Animations$().
+""", sort=6)
+
+entry('magic', 'mystical', 'Mystical Farming', 'mysticalagriculture:infusion_altar', """
+Mystical Agriculture grows resources like crops. Here, every tier has to be earned elsewhere in the world first.
+
+Seeds are made on an $(item)Infusion Altar$() ringed by eight $(item)Pedestals$(). Every resource seed starts as a $(item)Prosperity Seed Base$(), and every base needs a mandrake root. Crops only drop a second seed on Essence Farmland, more often on their own tier's. An $(item)Infusion Crystal$() wears out.
+""", [craft('kubejs:mystical/infusion_altar', 'kubejs:mystical/infusion_pedestal'), spot('mysticalagriculture:wand', 'Starts an infusion.'),
+      craft('kubejs:mystical/prosperity_seed_base', 'kubejs:mystical/infusion_crystal')],
+      maps=['mysticalagriculture:infusion_altar', 'mysticalagriculture:infusion_pedestal', 'mysticalagriculture:prosperity_seed_base', 'mysticalagriculture:infusion_crystal'], sort=7)
+
+entry('magic', 'mystical2', 'Climbing the Tiers', 'mysticalagriculture:supremium_essence', """
+Higher essence isn't crafted here. It's brewed in a $(item)Create mixer$(): four of one tier around an $(item)Infusion Crystal$() make four of the next. Each mix spends one of the crystal's 500 uses, and the mixer hands the crystal back with the essence.
+
+Supremium and Insanium need the $(item)Master Infusion Crystal$(), which never wears out. It takes Imperium and a Nether Star. Imperium and Supremium need a heated mixer; Insanium needs a superheated one.
+
+The $(item)Machine Frame$() is Create brass. The $(item)Awakening Altar$() needs Ignitium.
+
+Insanium ends the climb. Two $(item)Insanium Ingots$() and two $(item)Insanium Gemstones$() around a piece of Awakened Supremium gear make its $(l)Mystical Adaptations$() Insanium version, the strongest armor and tools in the mod. The piece keeps its enchantments, gems, quality, augments and name. Kill the Wither or the Ender Dragon with an Insanium weapon and it drops Insanium Essence.
+
+Every tier also makes an $(item)Essence Staff$(). Here they are spell staves: they hit hard, raise spell power and mana regeneration, and hold imbued spells, one at Inferium and four at Insanium. Put a scroll on one at an Arcane Anvil to imbue it; each scroll fills the next slot.
+""", [spot('mysticalagriculture:inferium_essence', 'Grown, not mixed: Inferium crops drop it. Every tier above starts here.'),
+      mixer('Prudentium Essence', 'mysticalagriculture:prudentium_essence', 'mysticalagriculture:inferium_essence', 'mysticalagriculture:infusion_crystal', 4, None,
+            'Four Inferium round an Infusion Crystal, in any mixer. One crystal use per four essence.'),
+      mixer('Tertium Essence', 'mysticalagriculture:tertium_essence', 'mysticalagriculture:prudentium_essence', 'mysticalagriculture:infusion_crystal', 4, None,
+            'Four Prudentium round an Infusion Crystal, in any mixer. One crystal use per four essence.'),
+      mixer('Imperium Essence', 'mysticalagriculture:imperium_essence', 'mysticalagriculture:tertium_essence', 'mysticalagriculture:infusion_crystal', 4, 'heated',
+            'Four Tertium round an Infusion Crystal, heated. One crystal use per four essence.'),
+      mixer('Supremium Essence', 'mysticalagriculture:supremium_essence', 'mysticalagriculture:imperium_essence', 'mysticalagriculture:master_infusion_crystal', 4, 'heated',
+            'Four Imperium round the Master Crystal, heated. It never wears out.'),
+      mixer('Insanium Essence', 'mysticalagradditions:insanium_essence', 'mysticalagriculture:supremium_essence', 'mysticalagriculture:master_infusion_crystal', 4, 'superheated',
+            'Four Supremium round the Master Crystal, superheated with a Blaze Cake.'),
+      craft('kubejs:mystical/machine_frame', 'kubejs:mystical/master_infusion_crystal'), craft('kubejs:mystical/awakening_altar'),
+      {**craft('kubejs:insanium_gear/insanium_chestplate', 'kubejs:insanium_gear/insanium_sword'), 'title': 'Insanium Gear'},
+      {**craft('kubejs:mystical/staff/inferium_staff', 'kubejs:mystical/staff/prudentium_staff'), 'title': 'Essence Staffs'}],
+      maps=['mysticalagriculture:inferium_essence', 'mysticalagriculture:prudentium_essence', 'mysticalagriculture:tertium_essence', 'mysticalagriculture:imperium_essence', 'mysticalagriculture:supremium_essence', 'mysticalagradditions:insanium_essence', 'mysticalagriculture:machine_frame', 'mysticalagradditions:insanium_ingot', 'mysticalagradditions:insanium_gemstone'], sort=8)
+
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from fairy_lore import PAGES as _PAGES, CHRONICLE as _CHRON
+for _i, (_cid, _title, _icon, _text) in enumerate(_CHRON):
+    entry('chronicle', _cid, _title, _icon, _text, sort=_i)
+    ENTRIES[-1][2]['read_by_default'] = False
+for _i, (_pid, _title, _text) in enumerate(_PAGES):
+    _extra = [craft('kubejs:kings_crown')] if _pid == 'p17' else []
+    entry('notes', _pid, _title, 'minecraft:paper' if _pid not in ('start', 'p17') else ('minecraft:writable_book' if _pid == 'start' else 'kubejs:kings_crown'), _text, _extra, sort=_i)
+    # recovered pages show Patchouli's "new" marker until they've been read
+    ENTRIES[-1][2]['read_by_default'] = False
+    if _pid != 'start':
+        ENTRIES[-1][2]['advancement'] = f'kubejs:fairytale/{_pid}'
+
+TERMS = {
+    'Bloom Pollen': 'mysticalbees:bloom_pollen', 'Cross Stake': 'mysticalbees:cross_stake', 'Charged Pollen': 'mysticalbees:charged_pollen',
+    'Warding Pollen': 'mysticalbees:warding_pollen', 'Sovereign Pollen': 'mysticalbees:sovereign_pollen',
+    'Honeybloom': 'mysticalagriculture:honeybloom_seeds', 'Stormbloom': 'mysticalagriculture:stormbloom_seeds',
+    'Wardlace': 'mysticalagriculture:wardlace_seeds', 'Crownflower': 'mysticalagriculture:crownflower_seeds',
+    'Nursery Wax': 'mysticalbees:nursery_wax', 'Storm Resin': 'mysticalbees:storm_resin', 'Ward Resin': 'mysticalbees:ward_resin',
+    'Royal Resin': 'mysticalbees:royal_resin', 'Storm Core': 'mysticalbees:storm_core', 'Plating': 'mysticalbees:stormforged_chestplate_plating',
+    'Stormcharged Arrow': 'mysticalbees:stormcharged_arrow', 'Thunder Bell': 'mysticalbees:thunder_bell',
+    'Altar': 'aether:altar',
+    'Source Jar': 'ars_nouveau:source_jar', 'Imbuement Chamber': 'ars_nouveau:imbuement_chamber', 'Novice Spell Book': 'ars_nouveau:novice_spell_book',
+    'Food History Book': 'solclassic:food_history_book', 'Wicker Basket': 'solclassic:wicker_basket',
+    'Calendar': 'sereneseasons:calendar', 'Waystone': 'waystones:waystone', 'Warp Stone': 'waystones:warp_stone',
+    'Return Scroll': 'waystones:return_scroll', 'Warp Scroll': 'waystones:warp_scroll', 'Sharestone': 'waystones:sharestone',
+    'Storage Controller': 'sophisticatedstorage:controller', 'Knives': 'farmersdelight:flint_knife', 'Cutting Board': 'farmersdelight:cutting_board',
+    'Cooking Pot': 'farmersdelight:cooking_pot', 'Skillet': 'farmersdelight:skillet', 'Rich Soil': 'farmersdelight:rich_soil',
+    'Blackstone Stove': 'nethersdelight:blackstone_stove',
+    'Grout': 'tconstruct:smeltery/seared/grout', 'Seared Melter': 'tconstruct:smeltery/seared/melter', 'Faucet': 'tconstruct:smeltery/seared/faucet',
+    'Casting Table': 'tconstruct:smeltery/seared/table', 'Part Builder': 'tconstruct:tables/part_builder', 'Tinker Station': 'tconstruct:tables/tinker_station',
+    'Cobalt': 'tconstruct:cobalt_ingot', 'Manyullyn': 'tconstruct:manyullyn_ingot', 'Hepatizon': 'tconstruct:hepatizon_ingot',
+    'Mechanical Press': 'create:crafting/kinetics/mechanical_press', 'Mechanical Mixer': 'create:crafting/kinetics/mechanical_mixer',
+    'Basin': 'create:crafting/kinetics/basin', 'Millstone': 'create:crafting/kinetics/millstone', 'Encased Fan': 'create:crafting/kinetics/encased_fan',
+    'Deployer': 'create:crafting/kinetics/deployer', 'Mechanical Arm': 'create:crafting/kinetics/mechanical_arm', 'Depots': 'create:crafting/kinetics/depot',
+    'Gem Cutting Table': 'apotheosis:gem_cutting_table', 'Scroll': 'irons_spellbooks:scroll_forge', 'Inscription Table': 'irons_spellbooks:inscription_table',
+    'Scroll Forge': 'irons_spellbooks:scroll_forge', 'Alchemist Cauldron': 'irons_spellbooks:alchemist_cauldron',
+    'Arcane Anvil': 'irons_spellbooks:arcane_anvil', 'Upgrade Orb': 'irons_spellbooks:upgrade_orb', 'Wayward Compass': 'irons_spellbooks:wayward_compass',
+    'Animal Dictionary': 'alexsmobs:animal_dictionary', 'Magic Map': 'twilightforest:magic_map', 'Heart of the Deep': 'deeperdarker:heart_of_the_deep',
+    'Bestiary': 'iceandfire:bestiary', 'Dragonsteel': 'iceandfire:dragonsteel_fire_ingot', 'Dragonforge Bricks': 'iceandfire:dragonforge_fire_brick',
+    'Core': 'iceandfire:dragonforge_fire_core_disabled', 'Aperture': 'iceandfire:dragonforge_fire_input', 'Dragon Horn': 'iceandfire:dragon_horn',
+    'Soul Stars': 'bosses_of_mass_destruction:soul_star', 'Frozen Key': 'aquamirae:frozen_key', 'Undead Soul': 'endrem:undead_soul',
+    'Fishing Journal': 'tide:fishing_journal', 'Angling Table': 'tide:angling_table', 'Bait': 'tide:bait',
+    'Crystal': 'tide:crystal_fishing_rod', 'Aquaculture': 'entry:food/fishing', 'Tide': 'entry:food/tide',
+    'Paraglider': 'paraglider:paraglider', 'Spirit Orbs': 'paraglider:spirit_orb', 'Goddess Statue': 'paraglider:goddess_statue',
+    'Heart Container': 'paraglider:heart_container', 'Stamina Vessel': 'paraglider:stamina_vessel',
+    'Cog': 'smallships:dockyard', 'Dockyard': 'smallships:dockyard', 'Cotton Sails': 'smallships:cotton_sails', 'Cannons': 'smallships:cannon', 'Cannon Balls': 'smallships:cannon_ball', 'Fuel Tanks': 'railways:fuel_tank',
+    "Explorer's Compass": 'explorerscompass:explorerscompass', "Mowzie's bosses": 'entry:bosses/mowzie',
+    'Sage': 'hexerei:sage_seed', 'Herb Jars': 'hexerei:herb_jar', 'Mixing Cauldron': 'hexerei:mixing_cauldron',
+    'Book of Shadows': 'hexerei:book_of_shadows', 'Broom': 'hexerei:willow_broom',
+    'Zanite': 'aether:zanite_gemstone', 'Ambrosium': 'aether:ambrosium_shard', 'Enchanter': 'aether:altar',
+    'Enchanted Gravitite': 'aether:enchanted_gravitite', 'Bronze Key': 'aether:bronze_dungeon_key', 'Silver Key': 'aether:silver_dungeon_key',
+    'Gold Key': 'aether:gold_dungeon_key', 'Skyjade': 'deep_aether:skyjade', 'Combiner': 'deep_aether:combiner',
+    'Brass Key': 'deep_aether:brass_dungeon_key', 'Veridium': 'aether_redux:veridium_ingot',
+    'Axe of a Thousand Metals': 'mowziesmobs:wrought_axe', 'Ice Crystal': 'mowziesmobs:ice_crystal',
+    'Band of the Crown': 'kubejs:crown_band', 'Jewel of the Crown': 'kubejs:crown_jewel', 'Crest of the Crown': 'kubejs:crown_crest',
+    'Setting of the Crown': 'kubejs:crown_setting', "Dragon's Heart": 'kubejs:dragons_heart', "The King's Crown": 'kubejs:kings_crown',
+    'Infusion Altar': 'kubejs:mystical/infusion_altar', 'Pedestals': 'kubejs:mystical/infusion_pedestal', 'Wand': 'mysticalagriculture:wand',
+    'Prosperity Seed Base': 'kubejs:mystical/prosperity_seed_base', 'Infusion Crystal': 'kubejs:mystical/infusion_crystal',
+    'Prudentium': 'mysticalagriculture:prudentium_essence', 'Tertium': 'mysticalagriculture:tertium_essence', 'Imperium': 'mysticalagriculture:imperium_essence',
+    'Supremium': 'mysticalagriculture:supremium_essence', 'Insanium': 'mysticalagradditions:insanium_essence',
+    'Elevators': 'elevatorid:elevator_white', 'Smeltery Controller': 'tconstruct:smeltery_controller', 'Foundry': 'tconstruct:foundry_controller',
+    'Honey Compasses': 'the_bumblezone:honey_compass', 'Bounty Board': 'bountiful:bountyboard', 'Decree': 'bountiful:decree',
+    'artifact shards': 'betterarcheology:artifact_shards', 'Archeology Table': 'betterarcheology:archeology_table',
+    'Augmenting Table': 'apotheosis:augmenting_table', 'Mithril': 'irons_spellbooks:mithril_ore', 'Worn Notebook': 'ars_nouveau:worn_notebook',
+    'Arcane Essence': 'irons_spellbooks:arcane_essence', 'Hephaestus Forge': 'forbidden_arcanus:hephaestus_forge',
+    'Blacksmith Gavel': 'forbidden_arcanus:wooden_blacksmith_gavel', 'Arcane Crystal Obelisk': 'forbidden_arcanus:arcane_crystal_obelisk',
+    'Quantum Catcher': 'forbidden_arcanus:quantum_catcher', 'Deorum': 'forbidden_arcanus:deorum_ingot', 'Edelwood': 'forbidden_arcanus:edelwood_log',
+    'Dark Metal': 'born_in_chaos_v1:dark_metal_ingot', 'Cave Tablet': 'alexscaves:cave_tablet', 'Spelunkery Table': 'alexscaves:spelunkery_table',
+    'Create mixer': 'create:crafting/kinetics/mechanical_mixer', 'Dragonforge': 'iceandfire:dragonforge_fire_brick', 'brass': 'create:brass_ingot',
+    'Essence Staff': 'kubejs:mystical/staff/inferium_staff', 'Insanium Ingot': 'kubejs:insanium_gear/insanium_chestplate', 'Insanium Gemstone': 'kubejs:insanium_gear/insanium_chestplate',
+    'Machine Frame': 'kubejs:mystical/machine_frame', 'Master Infusion Crystal': 'kubejs:mystical/master_infusion_crystal', 'Awakening Altar': 'kubejs:mystical/awakening_altar',
+}
+for _e in ['old', 'nether', 'cold', 'rogue', 'black', 'lost', 'corrupted', 'cursed', 'magical', 'wither', 'guardian', 'witch', 'exotic', 'evil', 'undead', 'cryptic']:
+    TERMS[_e.capitalize() + ' Eye'] = f'endrem:{_e}_eye'
+
+# ---- further reading: mod pages whose mod has its own guide book end with that book's crafting recipe
+#      (recipe ids from each mod's source; the two kubejs: ones are in kubejs/server_scripts/recipes/guide_book_recipes.js)
+GUIDES = {
+    'irons':      ("Iron's Spells Guide", 'irons_spellbooks:patchouli_book'),
+    'ars':        ('Worn Notebook', 'ars_nouveau:worn_notebook'),
+    'bees':       ('Big Book of Bees', 'productivebees:guide_book'),
+    'apotheosis': ('Chronicle of Shadows', 'apotheosis:book'),
+    'tinkers':    ('Materials and You', 'tconstruct:common/materials_and_you'),
+    'dragons':    ('Bestiary', 'iceandfire:bestiary'),
+    'animals':    ('Animal Dictionary', 'alexsmobs:animal_dictionary'),
+    'hexerei':    ('Book of Shadows', 'kubejs:guide_books/book_of_shadows'),
+    'tide':       ('Fishing Journal', 'kubejs:guide_books/fishing_journal'),
+    'mysticalbees': ('Mystical Bees Field Guide', 'mysticalbees:field_guide'),
+}
+GUIDE_NOTE = {'tinkers': ' The smeltery has books of its own.'}
+GUIDE_FOR = {'magic/irons': 'irons', 'magic/irons2': 'irons', 'magic/irons3': 'irons', 'magic/catacombs': 'irons',
+             'magic/ars': 'ars', 'magic/ars2': 'ars', 'bees/productive': 'bees', 'gear/apotheosis': 'apotheosis',
+             'crafting/smeltery': 'tinkers', 'crafting/tools': 'tinkers', 'dragons/dragons': 'dragons', 'dragons/drops': 'dragons',
+             'dragons/forge': 'dragons', 'dragons/eggs': 'dragons', 'creatures/mobs': 'animals', 'magic/hexerei': 'hexerei',
+             'food/tide': 'tide', 'bees/mystical': 'mysticalbees', 'bees/cultivars': 'mysticalbees', 'gear/stormforged': 'mysticalbees'}
+for cat, eid, data in ENTRIES:
+    k = GUIDE_FOR.get(f'{cat}/{eid}')
+    if not k: continue
+    name, recipe = GUIDES[k]
+    data['pages'].append({"type": "patchouli:crafting", "recipe": recipe, "title": "Further Reading",
+        "text": f"The $(l){name}$() goes deeper.{GUIDE_NOTE.get(k, '')}"})
+# ---- anchors + links: every purple word becomes a link to the page about it
+def _anchor(k): return re.sub(r'[^a-z0-9_]', '_', k.split(':', 1)[1]).strip('_')
+INDEX = {}
+for cat, eid, data in ENTRIES:
+    used = set()
+    for pg in data['pages']:
+        keys = [x for k in ('item', 'recipe', 'recipe2') if k in pg for x in (pg[k].split(',') if k == 'item' else [pg[k]])]
+        if not keys: continue
+        a = _anchor(keys[0])
+        while a in used: a += '_2'
+        used.add(a); pg['anchor'] = a
+        for k in keys: INDEX.setdefault(k, (f'{cat}/{eid}', a))
+        for k in keys:   # our replacement recipes still answer for the item they make
+            if k.startswith('kubejs:ars_bond/'): INDEX.setdefault('irons_spellbooks:' + k.split('/')[1], (f'{cat}/{eid}', a))
+def _link(m, here):
+    term = m.group(1)
+    if term not in TERMS and term[:-1] in TERMS: TERMS[term] = TERMS[term[:-1]]   # plurals link like the singular
+    if term not in TERMS: raise SystemExit(f'no link target for purple term {term!r} in {here}')
+    key = TERMS[term]
+    if key.startswith('entry:'):
+        target = key[6:]
+        if not any(f'{c}/{e}' == target for c, e, _ in ENTRIES): raise SystemExit(f'bad entry target {target}')
+        return f'$(l:{target}){term}$(/l)'
+    if key not in INDEX: raise SystemExit(f'no page shows {key} (term {term!r} in {here})')
+    path, a = INDEX[key]
+    return f'$(l:{path}#{a}){term}$(/l)'
+for cat, eid, data in ENTRIES:
+    for pg in data['pages']:
+        for fld in ('text',):
+            if fld in pg:
+                pg[fld] = re.sub(r'\$\(item\)(.*?)\$\(\)', lambda m: _link(m, f'{cat}/{eid}'), pg[fld])
+                assert '$(item)' not in pg[fld]
+
+
+os.makedirs(f'{ROOT}/en_us/templates', exist_ok=True)
+json.dump(MIXER_TEMPLATE, open(f'{ROOT}/en_us/templates/fairytale_mixer.json', 'w'), indent=2)
+for cat, eid, data in ENTRIES:
+    os.makedirs(f'{ROOT}/en_us/entries/{cat}', exist_ok=True)
+    json.dump(data, open(f'{ROOT}/en_us/entries/{cat}/{eid}.json', 'w'), indent=2)
+recipes = sorted({p[k] for _, _, e in ENTRIES for p in e['pages'] for k in ('recipe', 'recipe2') if k in p})
+items = sorted({p['item'] for _, _, e in ENTRIES for p in e['pages'] if 'item' in p}
+               | {m for _, _, e in ENTRIES for m in e.get('extra_recipe_mappings', {})} | {e['icon'] for _, _, e in ENTRIES}
+               | {c[3] for c in CATS})
+json.dump({'recipes': recipes, 'items': items}, open('/tmp/fbook_refs.json', 'w'))
+print(len(ENTRIES), 'entries,', sum(len(e[2]['pages']) for e in ENTRIES), 'pages,', len(recipes), 'recipes,', len(items), 'items')

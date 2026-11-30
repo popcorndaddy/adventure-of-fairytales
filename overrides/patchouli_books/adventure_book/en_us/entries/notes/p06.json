@@ -7,15 +7,23 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "I only know this one secondhand, so bear with me."
+			"text": "She kept her word for four hundred years, and when the Crown broke she was the only one of the twelve who didn't wake up angry. Just tired. I hope you were gentle with her.$(br2)That's six. Halfway."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "There's a forest where it's always dusk. You get there through a small pool ringed with flowers, if you throw a diamond in. Deep inside there's a lich at the top of a tower. The tower won't open until you've beaten the great snake first."
+			"text": "I'd like to tell you I'm doing this for the kingdom. Some days I am. Most days I'm doing it because Bramble would never forgive me if I quit, and because there is a little girl's drawing of a pear tree folded in the back of my coat, and I made a promise to her father once that I am still trying to keep."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(o)The Twilight Lich hoards the Magical Eye at the top of his tower in the Twilight Forest. Beat the Naga first, or the door stays shut.$()"
+			"text": "The next one I only know secondhand, so bear with me. There's a forest where it is always dusk, and you get there through a small pool ringed with flowers if you throw a diamond in. The dusk there isn't natural."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Maren's seventh oath was with a sorcerer who had lived so long he'd forgotten how to die, and she asked him to forget the waking world as well. He built a tower and sealed himself inside it, and the forest grew up around his sleep."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "The tower won't open until you've beaten the great snake that coils at its foot.$(br2)$(o)The Twilight Lich hoards the Magical Eye at the top of his tower in the Twilight Forest. Beat the Naga first, or the door stays shut.$()"
 		}
 	],
 	"advancement": "kubejs:fairytale/p06"

@@ -7,7 +7,15 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "There's a pyramid in the desert that isn't like the others. The locals won't go near it.$(br2)Whatever is inside won't wake on its own. It wakes for one thing: the Necklace of the Desert. I'd rather it stayed asleep, but you need what it's holding."
+			"text": "Nine.$(br2)I'm writing this by a fire made of dried cactus, which burns badly and smells worse. Bramble is asleep on my boot. He snores. I've never told anyone that and you mustn't either."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "There's a pyramid in the desert that isn't like the others. The locals won't go near it. It wasn't built by Maren's people. It belongs to the kings who ruled the sand before her, and who tried to make their own bargain with the old powers by force instead of by asking. The thing they woke is still in there."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "It sleeps on the tenth eye like a dragon on gold, and it will only wake for one thing: the Necklace of the Desert, the old kings' own seal, laid on its altar.$(br2)I'd rather it stayed asleep. But you need what it's lying on."
 		},
 		{
 			"type": "patchouli:text",

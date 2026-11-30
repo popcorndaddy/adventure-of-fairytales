@@ -7,15 +7,27 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "Go out past the last of the land, to where the deep sea freezes into a maze."
+			"text": "You came back up. I'm glad. Most don't."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "There are pirate ships stuck in the ice. Their captain carries a horn made from a shell. Blow it near open water inside the maze and something answers. Her name was Cornelia, once. She has a key, and a page."
+			"text": "After the fever, the captain stopped coming to supper. Then he stopped answering my letters. I told myself it was grief and grief needs room, and I gave him room, and that was the worst mistake I've ever made."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(o)Sailors won't say Captain Cornelia's name, but they'll tell you she took the Black Eye down with her. Her ghost haunts the Ice Maze, over the deep frozen ocean.$()"
+			"text": "He'd stand his watch at the vault door every night, though it wasn't his watch any more. The guards thought it was devotion. I think now he was listening. I think something was already talking to him through the stones."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Go out past the last of the land, to where the deep sea freezes into a maze. There are ships stuck in the ice there, with their sails still up."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Maren's sixth oath was the only one ever given by a person and not a beast: a pirate queen named Cornelia, who swore that no ship of hers would ever raid the coast while a Crown sat in Highcairn. She kept that oath for the rest of her life, and the story goes that she's keeping it still."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Take a Shell Horn from one of her captains and blow it near open water inside the maze. Something answers.$(br2)$(o)Sailors won't say Captain Cornelia's name aloud, but they'll tell you she went down with the Black Eye still around her neck. Her ghost haunts the Ice Maze, out over the frozen deep.$()"
 		}
 	],
 	"advancement": "kubejs:fairytale/p05"

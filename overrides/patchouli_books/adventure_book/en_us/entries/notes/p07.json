@@ -7,11 +7,27 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "There's another lich, and he's nothing to do with that forest.$(br2)He lives up in the cold, in a tower of his own. The undead out here sometimes drop a little star. Throw it and it flies toward the tower. Put four on the altars inside and he'll come."
+			"text": "I heard it in that forest. The Hollow."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(o)Whispers say the Night Lich keeps the Evil Eye, in his tower out in the cold biomes.$()"
+			"text": "Not with my ears. It's more like remembering something you never heard. It said my name, and then it said: you could have them all back, you know. Everyone you ever lost. It only wants one small thing."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "I didn't answer. I walked out of the trees and I was sick in the flowers, and then I sat there until the light came back.$(br2)That's how it does it. It doesn't threaten. It offers. It finds the softest place in you and it presses, gently, and it waits."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "I have lost my parents and a sister and a great many friends, and it still almost worked on me. Think what it could do to a man who had lost everything at once."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "There's another lich, and he has nothing to do with that forest. He serves the Hollow and he isn't ashamed of it. He lives up in the cold in a tower of black stone."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "The restless dead out here sometimes drop a little star of soul-light. Throw it and it drifts toward his tower. Put four on the altars inside, and he'll come down to meet you.$(br2)$(o)Whispers say the Night Lich keeps the Evil Eye, in his tower out in the cold biomes.$()"
 		}
 	],
 	"advancement": "kubejs:fairytale/p07"

@@ -7,7 +7,15 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "That's the crest. The King's mark.$(br2)The star it dropped isn't just a trophy. There's a machine in a factory underground that hasn't moved in a hundred years, and a Nether Star is what wakes it. It has the last piece. Be quick."
+			"text": "That's the crest. The King's mark, a lantern over a closed door. Maren chose it. The door is closed, she said, so that everyone outside can sleep."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "The star it dropped isn't just a trophy. Under the ground there's a factory older than any kingdom, full of machines that stopped before anyone alive was born. One of them still dreams."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "A Nether Star is the only thing that will wake it, and the Hollow knew that when it hid the last piece in its belly. Be quick when it wakes. It has been waiting a very long time to be useful again."
 		},
 		{
 			"type": "patchouli:text",

@@ -7,11 +7,27 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "That's the band. The rest was built on it.$(br2)The jewel is somewhere much worse. At the very bottom of the world there are caves hardly anyone finds, and something grows down there. Void lilies point the way."
+			"text": "That's the band. The rest was built on it."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(o)The Jewel of the Crown is tangled in the Void Blossom, in rare caves at the very bottom of the Overworld.$()"
+			"text": "The Hollow told him it could give them back. Elena and Wren. That's what it promised, I'm sure of it now. All he had to do was open a door, and take off a crown that was never his, and set it down on the floor."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "I don't think he even meant to break it. I think he meant to bargain. You can't bargain with something that has no bottom."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "The jewel is somewhere much worse. At the very bottom of the world there are caves hardly anyone finds, lit by pale lilies that grow out of nothing. Something blooms down there."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "I think it is the closest the Hollow has ever come to having a body: a flower the size of a house, with the Crown's own jewel tangled in its roots.$(br2)Don't listen to it while you fight. Whatever it says to you, it will sound like something you want to hear."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(o)The Jewel of the Crown is tangled in the Void Blossom, in rare caves at the very bottom of the Overworld. Void lilies point the way.$()"
 		}
 	],
 	"advancement": "kubejs:fairytale/p13"

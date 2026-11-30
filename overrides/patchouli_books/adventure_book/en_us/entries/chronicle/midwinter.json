@@ -1,0 +1,25 @@
+{
+	"name": "Midwinter",
+	"icon": "minecraft:candle",
+	"category": "patchouli:chronicle",
+	"sortnum": 5,
+	"read_by_default": false,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "On Midwinter night in the thirtieth year of Aurelian, every candle in the palace went out at the same moment, a little after midnight."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "The vault guards were found standing at their posts, asleep, and could not be woken until dawn. The vault door was open. The Hearthcrown lay on the floor in four pieces, and its twelve eyes were gone. The King was found on the vault stair, breathing, and has not woken since."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Within the week, word came from every corner of the land: the giant under the hills had been heard. The Frostmaw had been seen walking. Ships had gone missing in the north ice."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "The Shield-Captain, Corvin Ashby, was not at his post and has not been found. He is presumed lost in the confusion of that night.$(br2)The royal cartographer, Apollo Thorne, left Highcairn in the spring, saying only that someone ought to go and look. He has not returned."
+		}
+	]
+}

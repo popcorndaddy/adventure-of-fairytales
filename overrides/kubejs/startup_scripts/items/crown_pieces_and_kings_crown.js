@@ -9,10 +9,10 @@ StartupEvents.registry('item', event => {
     .fireResistant()
     .tooltip(Text.of(lore).gray().italic())
 
-  piece('crown_band', 'Band of the Crown', 'The gold ring the rest of the Crown was built on.')
-  piece('crown_jewel', 'Jewel of the Crown', 'It still glows, faintly, when you hold it to the light.')
-  piece('crown_crest', 'Crest of the Crown', "The King's mark, bent but whole.")
-  piece('crown_setting', 'Setting of the Crown', 'The claws that held the Jewel in place.')
+  piece('crown_band', 'Band of the Crown', "Hammered from Queen Maren's mother's wedding ring.")
+  piece('crown_jewel', 'Jewel of the Crown', "Maren's lantern-glass. It still catches the light.")
+  piece('crown_crest', 'Crest of the Crown', 'A lantern over a closed door: the King\'s mark, bent but whole.')
+  piece('crown_setting', 'Setting of the Crown', 'The claws that held the lantern-glass in place.')
 
   event.create('dragons_heart')
     .displayName("Dragon's Heart")

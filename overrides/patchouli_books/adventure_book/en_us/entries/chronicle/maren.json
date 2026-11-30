@@ -1,0 +1,29 @@
+{
+	"name": "Maren the Mender",
+	"icon": "minecraft:lantern",
+	"category": "patchouli:chronicle",
+	"sortnum": 1,
+	"read_by_default": false,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "She was a mender of nets, of pots, of anything broken, in a walled town called Highcairn. That is all anyone knows of her life before."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "In the spring of the first year she took a lantern and walked out of the gate, and she did not take a sword. She went to the giant under the hills first. She was gone a month. When she came back she had an eye of iron in her apron pocket, and she would not say what she had promised for it."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Over eleven years she walked to all twelve. She came back each time a little greyer and a little quieter, with a new eye, and the great powers one by one lay down and slept."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "When she had twelve, she set them in a circlet hammered from her mother's ring, with her lantern-glass at the front, and put it on, and the town's walls came down the following summer because no one could see the use of them any more."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "She never called herself queen. Her grandchildren did."
+		}
+	]
+}
