@@ -61,8 +61,8 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
             .thenLoop(A + "hidden_idle");
     private static final RawAnimation PEEK = RawAnimation.begin().then(A + "peek_out", software.bernie.geckolib.core.animation.Animation.LoopType.PLAY_ONCE);
     private static final RawAnimation SEARCH = RawAnimation.begin().thenLoop(A + "search_chest");
-    static final int PEEK_TICKS = 26;              // peek_out is 1.2 s
-    static final int HIDE_TICKS = 24;              // startled + crawling in (~1 s): let it finish before peeking out
+    static final int PEEK_TICKS = 56;              // peek_out is 2.75 s
+    static final int HIDE_TICKS = 56;              // startled + crawling in (2.75 s): let it finish before peeking out
 
     private static final Ingredient BERRIES = Ingredient.of(Items.SWEET_BERRIES, Items.GLOW_BERRIES);
     private static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(LeafyTravelerEntity.class, EntityDataSerializers.INT);
