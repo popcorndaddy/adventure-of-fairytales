@@ -9,55 +9,48 @@ import java.util.List;
 public enum PlayerClass {
     HUMAN("human", "Human", "The road as it is", "No crown, no calling. Just you.",
             "For players who want the world exactly as it was made. You can still learn every weapon, spell and trade the long way.",
-            0xC9BFA8, "◆", "Any style|No trade-offs", List.of(), List.of(),
-            "minecraft:compass"),
+            0xC9BFA8, "◆", "Any style|No trade-offs", List.of(), List.of()),
     KNIGHT("knight", "Knight", "Sword and shield", "Hold the line, whatever comes through it.",
             "Trained to the blade since boyhood. Nobody is faster with a sword, and plate sits easy on a knight's shoulders.",
             0xD8B56A, "⚔", "Close combat|Taking hits",
             List.of("15% more sword damage", "10% faster sword attacks", "+2 armor"),
-            List.of("Axes and heavy weapons swing 10% slower", "Bows and crossbows deal 10% less damage"),
-            "minecraft:iron_sword"),
+            List.of("Axes and heavy weapons swing 10% slower", "Bows and crossbows deal 10% less damage")),
     RANGER("ranger", "Ranger", "Bow and long road", "Never where they're looking.",
             "At home in the wild and deadly at range. Rangers travel light, draw fast and are gone before the arrow lands.",
             0x8FC07A, "➶", "Archery|Exploring",
             List.of("15% more bow and crossbow damage", "Draws a bow 20% faster", "5% faster on foot"),
-            List.of("10% less melee damage", "-2 armor"),
-            "minecraft:bow"),
+            List.of("10% less melee damage", "-2 armor")),
     MAGE("mage", "Mage", "Spell and study", "Every book is a door.",
             "Starts with a deeper well of mana and a steadier hand for casting, in both Iron's Spells and Ars Nouveau. Bodies are an afterthought.",
             0xA983E6, "✦", "Spellcasting|Magic mods",
             List.of("+50 max mana (Iron's and Ars)", "10% stronger spells", "15% faster mana regeneration"),
-            List.of("-2 hearts of max health", "10% less melee damage"),
-            "minecraft:enchanted_book"),
+            List.of("-2 hearts of max health", "10% less melee damage")),
     FARMER("farmer", "Farmer", "Soil and season", "The land gives back what you give it.",
             "Everything grows a little better in a farmer's hands, from wheat to Mystical Agriculture's essence crops.",
             0xD7A14A, "✿", "Farming|Animals|Cooking",
             List.of("25% more crop harvests, Mystical Agriculture included", "Animals grow up 25% faster", "Food fills you 10% more"),
-            List.of("10% less damage dealt"),
-            "minecraft:wheat"),
+            List.of("10% less damage dealt")),
     MINER("miner", "Miner", "Pick and lantern", "The best things are buried.",
             "Knows stone by its sound. Miners dig faster and find more in every vein, but they're out of practice with a fight.",
             0xD07A4E, "⛏", "Mining|Caving",
             List.of("15% faster mining", "10% chance of extra ore drops", "Sees in the dark deep underground"),
-            List.of("10% slower attacks"),
-            "minecraft:iron_pickaxe"),
+            List.of("10% slower attacks")),
     ROGUE("rogue", "Rogue", "Dagger and shadow", "A fair fight is a lost one.",
             "Quick feet and a quicker blade. Rogues strike hardest from behind and land far more critical hits, but can't take a beating.",
             0x6FA3C9, "☽", "Critical hits|Ambushes",
             List.of("25% more critical hit damage", "20% more damage from behind", "10% faster on foot"),
-            List.of("-2 hearts of max health"),
-            "minecraft:iron_sword");
+            List.of("-2 hearts of max health"));
 
     public final String id, title, role, motto, blurb, badge;
     public final int color;
     public final List<String> plays;   // what the path suits, shown as tags
     public final List<String> ups, downs;
-    public final String icon;          // the path's emblem, shown in the list and spinning behind the player
+    public final String icon;          // the path's emblem item (aof_buddies:emblem_<id>): the list, the panel and the big one behind the player
 
     PlayerClass(String id, String title, String role, String motto, String blurb, int color, String badge, String plays,
-                List<String> ups, List<String> downs, String icon) {
+                List<String> ups, List<String> downs) {
         this.id = id; this.title = title; this.role = role; this.motto = motto; this.blurb = blurb; this.color = color; this.badge = badge;
-        this.plays = List.of(plays.split("\\|")); this.ups = ups; this.downs = downs; this.icon = icon;
+        this.plays = List.of(plays.split("\\|")); this.ups = ups; this.downs = downs; this.icon = "aof_buddies:emblem_" + id;
     }
 
     public static PlayerClass byId(String id) {

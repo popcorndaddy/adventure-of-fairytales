@@ -70,10 +70,17 @@ public class BuddiesMod {
     public static final RegistryObject<Item> TOME_OF_REBIRTH = ITEMS.register("tome_of_rebirth",
             com.aof.buddies.classes.TomeOfRebirthItem::new);
 
+    /** One emblem per path, drawn in the class screen; not an item players are meant to hold. */
+    public static final java.util.Map<String, RegistryObject<Item>> EMBLEMS = new java.util.LinkedHashMap<>();
+    static {
+        for (var c : com.aof.buddies.classes.PlayerClass.values())
+            EMBLEMS.put(c.id, ITEMS.register("emblem_" + c.id, () -> new Item(new Item.Properties().stacksTo(1))));
+    }
+
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.aof_buddies"))
             .icon(() -> new ItemStack(BUNNY_COURIER_SPAWN_EGG.get()))
-            .displayItems((p, out) -> ITEMS.getEntries().forEach(i -> out.accept(i.get()))).build());
+            .displayItems((p, out) -> ITEMS.getEntries().forEach(i -> { if (!i.getId().getPath().startsWith("emblem_")) out.accept(i.get()); })).build());
 
     public BuddiesMod() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();

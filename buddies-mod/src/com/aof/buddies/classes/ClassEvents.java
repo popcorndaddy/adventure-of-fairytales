@@ -71,6 +71,11 @@ public class ClassEvents {
         return ItemStack.EMPTY;
     }
 
+    /** The player's name in their path's colour (above their head, in chat and in the player list). */
+    static MutableComponent tint(Component name, PlayerClass c) {
+        return name.copy().withStyle(s -> s.withColor(TextColor.fromRgb(c.color)));
+    }
+
     public static MutableComponent badge(PlayerClass c) {
         return Component.literal(c.badge + " ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(c.color)));
     }
@@ -130,7 +135,7 @@ public class ClassEvents {
     @SubscribeEvent
     public void onName(PlayerEvent.NameFormat e) {
         PlayerClass c = ClassData.get(e.getEntity());
-        if (c != null) e.setDisplayname(badge(c).append(e.getDisplayname()));
+        if (c != null) e.setDisplayname(badge(c).append(tint(e.getDisplayname(), c)));
     }
 
     @SubscribeEvent
@@ -138,7 +143,7 @@ public class ClassEvents {
         PlayerClass c = ClassData.get(e.getEntity());
         if (c == null) return;
         Component base = e.getDisplayName() != null ? e.getDisplayName() : e.getEntity().getName();
-        e.setDisplayName(badge(c).append(base));
+        e.setDisplayName(badge(c).append(tint(base, c)));
     }
 
     // ---------------------------------------------------------------- /class

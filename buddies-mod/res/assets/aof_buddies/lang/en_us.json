@@ -17,5 +17,12 @@
   "message.aof_buddies.leafy.charm_on": "He'll sort every chest around his spot while organizing",
   "subtitles.aof_buddies.courier_horn": "Bunny Courier blows his horn",
   "item.aof_buddies.tome_of_rebirth": "Tome of Rebirth",
-  "item.aof_buddies.courier_horn": "Courier's Horn"
+  "item.aof_buddies.courier_horn": "Courier's Horn",
+  "item.aof_buddies.emblem_human": "Emblem of the Human",
+  "item.aof_buddies.emblem_knight": "Emblem of the Knight",
+  "item.aof_buddies.emblem_ranger": "Emblem of the Ranger",
+  "item.aof_buddies.emblem_mage": "Emblem of the Mage",
+  "item.aof_buddies.emblem_farmer": "Emblem of the Farmer",
+  "item.aof_buddies.emblem_miner": "Emblem of the Miner",
+  "item.aof_buddies.emblem_rogue": "Emblem of the Rogue"
 }
