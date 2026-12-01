@@ -11,9 +11,9 @@
   },
   "manifestType": "minecraftModpack",
   "manifestVersion": 1,
-  "name": "AOF TEST",
-  "version": "1.0.0",
-  "author": "",
+  "name": "Adventures of Fairytale",
+  "version": "1.3.0",
+  "author": "popcorndaddy",
   "overrides": "overrides",
   "files": [
     {
@@ -2044,6 +2044,5 @@
       "required": true,
       "isLocked": false
     }
-  ],
-  "image": "profileImage/CF-1.webp"
+  ]
 }
