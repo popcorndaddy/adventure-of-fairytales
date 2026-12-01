@@ -24,5 +24,7 @@
   "item.aof_buddies.emblem_mage": "Emblem of the Mage",
   "item.aof_buddies.emblem_farmer": "Emblem of the Farmer",
   "item.aof_buddies.emblem_miner": "Emblem of the Miner",
-  "item.aof_buddies.emblem_rogue": "Emblem of the Rogue"
+  "item.aof_buddies.emblem_rogue": "Emblem of the Rogue",
+  "key.aof_buddies.path_ability": "Path Ability",
+  "key.categories.aof_buddies": "AOF: Buddies and Bosses"
 }

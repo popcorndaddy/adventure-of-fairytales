@@ -62,6 +62,12 @@ public class ClassEvents {
         p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.6f, 1.4f);
         p.displayClientMessage(Component.literal("You walk the ").withStyle(ChatFormatting.GRAY)
                 .append(badge(c)).append(Component.literal(c.title + "'s Path").withStyle(Style.EMPTY.withColor(c.color).withBold(true))), false);
+        p.displayClientMessage(Component.literal("Your signature ability is ").withStyle(ChatFormatting.GRAY)
+                .append(Component.literal(c.ability).withStyle(Style.EMPTY.withColor(c.color)))
+                .append(Component.literal(". Press ").withStyle(ChatFormatting.GRAY))
+                .append(Component.keybind("key.aof_buddies.path_ability").withStyle(ChatFormatting.WHITE))
+                .append(Component.literal(" to use it.").withStyle(ChatFormatting.GRAY)), false);
+        p.getPersistentData().remove(ClassAbilities.READY);      // a new path starts with its ability ready
         BuddiesMod.LOG.info("{} chose the {} class", p.getGameProfile().getName(), c.id);
     }
 

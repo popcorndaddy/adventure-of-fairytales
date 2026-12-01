@@ -18,15 +18,16 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Supplier;
 
-/** Three messages: everyone's classes (server to client), open the picker (server to client), pick (client to server). */
+/** Everyone's classes and "open the picker" (server to client); pick a class and use your ability (client to server). */
 public final class ClassNetwork {
-    private static final String V = "1";
+    private static final String V = "2";
     public static final SimpleChannel CH = NetworkRegistry.newSimpleChannel(new ResourceLocation(BuddiesMod.MODID, "classes"), () -> V, V::equals, V::equals);
 
     public static void register() {
         CH.registerMessage(0, Sync.class, Sync::write, Sync::read, Sync::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CH.registerMessage(1, Open.class, Open::write, Open::read, Open::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CH.registerMessage(2, Choose.class, Choose::write, Choose::read, Choose::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CH.registerMessage(3, UseAbility.class, (m, b) -> {}, b -> new UseAbility(), UseAbility::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
 
     /** Some players' classes (empty string = none yet). full=true replaces the client's whole list. */
@@ -59,6 +60,15 @@ public final class ClassNetwork {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ServerPlayer p = ctx.get().getSender();
             ctx.get().enqueueWork(() -> { if (p != null) ClassEvents.choose(p, PlayerClass.byId(id)); });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** The Path Ability key was pressed. */
+    public record UseAbility() {
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ServerPlayer p = ctx.get().getSender();
+            ctx.get().enqueueWork(() -> { if (p != null && p.isAlive() && !p.isSpectator()) ClassAbilities.use(p); });
             ctx.get().setPacketHandled(true);
         }
     }

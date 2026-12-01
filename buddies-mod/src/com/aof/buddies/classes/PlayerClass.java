@@ -9,48 +9,58 @@ import java.util.List;
 public enum PlayerClass {
     HUMAN("human", "Human", "The road as it is", "No crown, no calling. Just you.",
             "For players who want the world exactly as it was made. You can still learn every weapon, spell and trade the long way.",
-            0xC9BFA8, "◆", "Any style|No trade-offs", List.of(), List.of()),
+            0xC9BFA8, "◆", "Any style|No trade-offs", List.of(), List.of(),
+            "Second Wind", "Catch your breath mid-fight: heal 3 hearts at once, then regenerate for 5 seconds.", 90),
     KNIGHT("knight", "Knight", "Sword and shield", "Hold the line, whatever comes through it.",
             "Trained to the blade since boyhood. Nobody is faster with a sword, and plate sits easy on a knight's shoulders.",
             0xD8B56A, "⚔", "Close combat|Taking hits",
             List.of("15% more sword damage", "10% faster sword attacks", "+2 armor"),
-            List.of("Axes and heavy weapons swing 10% slower", "Bows and crossbows deal 10% less damage")),
+            List.of("Axes and heavy weapons swing 10% slower", "Bows and crossbows deal 10% less damage"),
+            "Rally", "You and every ally within 10 blocks gain Resistance and 4 golden absorption hearts for 10 seconds.", 75),
     RANGER("ranger", "Ranger", "Bow and long road", "Never where they're looking.",
             "At home in the wild and deadly at range. Rangers travel light, draw fast and are gone before the arrow lands.",
             0x8FC07A, "➶", "Archery|Exploring",
             List.of("15% more bow and crossbow damage", "Draws a bow 20% faster", "5% faster on foot"),
-            List.of("10% less melee damage", "-2 armor")),
+            List.of("10% less melee damage", "-2 armor"),
+            "Hunter's Mark", "Mark the creature you are looking at, up to 48 blocks away. It glows through walls and takes 25% more damage for 15 seconds.", 40),
     MAGE("mage", "Mage", "Spell and study", "Every book is a door.",
             "Starts with a deeper well of mana and a steadier hand for casting, in both Iron's Spells and Ars Nouveau. Bodies are an afterthought.",
             0xA983E6, "✦", "Spellcasting|Magic mods",
             List.of("+50 max mana (Iron's and Ars)", "10% stronger spells", "15% faster mana regeneration"),
-            List.of("-2 hearts of max health", "10% less melee damage")),
+            List.of("-2 hearts of max health", "10% less melee damage"),
+            "Blink", "Vanish and reappear up to 10 blocks in the direction you are looking. Lands you safely, even mid-fall.", 15),
     FARMER("farmer", "Farmer", "Soil and season", "The land gives back what you give it.",
             "Everything grows a little better in a farmer's hands, from wheat to Mystical Agriculture's essence crops.",
             0xD7A14A, "✿", "Farming|Animals|Cooking",
             List.of("25% more crop harvests, Mystical Agriculture included", "Animals grow up 25% faster", "Food fills you 10% more"),
-            List.of("10% less damage dealt")),
+            List.of("10% less damage dealt"),
+            "Bountiful Growth", "Every crop within 6 blocks grows two stages, and young animals nearby grow up on the spot.", 90),
     MINER("miner", "Miner", "Pick and lantern", "The best things are buried.",
             "Knows stone by its sound. Miners dig faster and find more in every vein, but they're out of practice with a fight.",
             0xD07A4E, "⛏", "Mining|Caving",
             List.of("15% faster mining", "10% chance of extra ore drops", "Sees in the dark deep underground"),
-            List.of("10% slower attacks")),
+            List.of("10% slower attacks"),
+            "Prospector's Sense", "Every ore within 12 blocks glows through the stone for 8 seconds.", 60),
     ROGUE("rogue", "Rogue", "Dagger and shadow", "A fair fight is a lost one.",
             "Quick feet and a quicker blade. Rogues strike hardest from behind and land far more critical hits, but can't take a beating.",
             0x6FA3C9, "☽", "Critical hits|Ambushes",
             List.of("25% more critical hit damage", "20% more damage from behind", "10% faster on foot"),
-            List.of("-2 hearts of max health"));
+            List.of("-2 hearts of max health"),
+            "Vanish", "Disappear in a puff of smoke: invisible and fast for 6 seconds, and anything hunting you loses your trail.", 45);
 
     public final String id, title, role, motto, blurb, badge;
     public final int color;
     public final List<String> plays;   // what the path suits, shown as tags
     public final List<String> ups, downs;
+    public final String ability, abilityText;   // the signature ability, used with the Path Ability key
+    public final int cooldown;                   // seconds
     public final String icon;          // the path's emblem item (aof_buddies:emblem_<id>): the list, the panel and the big one behind the player
 
     PlayerClass(String id, String title, String role, String motto, String blurb, int color, String badge, String plays,
-                List<String> ups, List<String> downs) {
+                List<String> ups, List<String> downs, String ability, String abilityText, int cooldown) {
         this.id = id; this.title = title; this.role = role; this.motto = motto; this.blurb = blurb; this.color = color; this.badge = badge;
         this.plays = List.of(plays.split("\\|")); this.ups = ups; this.downs = downs; this.icon = "aof_buddies:emblem_" + id;
+        this.ability = ability; this.abilityText = abilityText; this.cooldown = cooldown;
     }
 
     public static PlayerClass byId(String id) {

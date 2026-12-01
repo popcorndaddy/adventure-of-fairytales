@@ -41,7 +41,7 @@ public class ClassSelectScreen extends Screen {
     private final boolean firstTime, rebirth;
     private final PlayerClass current;
     private int sel;
-    private float spin = 200f, spinVel;
+    private float spin = 200f, spinVel;   // degrees; 180 faces you, a little past that shows a three-quarter view
     private boolean dragging;
     private long opened;
 
@@ -141,12 +141,17 @@ public class ClassSelectScreen extends Screen {
         tinted(g, GLOW, centerX - hw / 2, floor - hh + size / 4, hw, hh, c.color, pulse);
         tinted(g, PEDESTAL, centerX - size, floor - size / 5, size * 2, size * 2 / 5, 0xD8B56A, 0.9f);
 
-        // the path's emblem, large and turning slowly behind the player
-        float bob = Mth.sin(t * 1.3f) * size * 0.05f;
-        emblem(g, item(c.icon), centerX, floor - size * 1.25f + bob, size * 1.5f, t * 40f, 1f);
+        // the path's emblem, large and still behind the player, like a banner
+        int es = (int) (size * 1.7f);
+        RenderSystem.enableBlend();
+        g.setColor(1f, 1f, 1f, 0.5f);
+        g.blit(emblemTexture(c), centerX - es / 2, (int) (floor - size * 1.15f) - es / 2, es, es, 0, 0, 16, 16, 16, 16);
+        g.setColor(1f, 1f, 1f, 1f);
+        RenderSystem.disableBlend();
         motes(g, c, floor, size, t);
 
-        if (!dragging) { spin += 0.35f + spinVel; spinVel *= 0.9f; }
+        // the player only turns when you drag them, and eases to a stop
+        if (!dragging) { spin += spinVel; spinVel *= 0.88f; }
         LocalPlayer p = minecraft.player;
         if (p != null) bare(p, () -> {
             float yb = p.yBodyRot, ybo = p.yBodyRotO, yr = p.getYRot(), yro = p.yRotO, xr = p.getXRot(), xro = p.xRotO, yh0 = p.yHeadRotO, yh = p.yHeadRot;
@@ -156,23 +161,12 @@ public class ClassSelectScreen extends Screen {
             InventoryScreen.renderEntityInInventory(g, centerX, floor, size, pose, new Quaternionf(), p);
             p.yBodyRot = yb; p.yBodyRotO = ybo; p.setYRot(yr); p.yRotO = yro; p.setXRot(xr); p.xRotO = xro; p.yHeadRotO = yh0; p.yHeadRot = yh;
         });
-        String hint = "Drag to turn";
-        scaled(g, hint, centerX - (int) (font.width(hint) * 0.7f / 2), bottom - 8, 0.7f, FAINT, false);
+        String hint = "Drag to turn  \u00b7  Every path starts empty-handed";
+        scaled(g, hint, centerX - (int) (font.width(hint) * 0.65f / 2), bottom - 8, 0.65f, FAINT, false);
     }
 
-    /** A large 3D item turning in place: the class emblem behind the player. */
-    private void emblem(GuiGraphics g, ItemStack stack, float x, float y, float scale, float angle, float alpha) {
-        var pose = g.pose();
-        pose.pushPose();
-        pose.translate(x, y, 10);                      // above the halo, behind the player (drawn at z 50)
-        pose.scale(scale, -scale, 1f);                 // flat in depth so it never cuts through the player as it turns
-        pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(angle));
-        com.mojang.blaze3d.platform.Lighting.setupForFlatItems();
-        minecraft.getItemRenderer().renderStatic(stack, net.minecraft.world.item.ItemDisplayContext.FIXED, 0xF000F0,
-                net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, pose, g.bufferSource(), minecraft.level, 0);
-        g.flush();
-        com.mojang.blaze3d.platform.Lighting.setupFor3DItems();
-        pose.popPose();
+    private static ResourceLocation emblemTexture(PlayerClass c) {
+        return new ResourceLocation(BuddiesMod.MODID, "textures/item/emblem_" + c.id + ".png");
     }
 
     /** Small motes of the path's colour drifting up around the pedestal. */
@@ -218,7 +212,7 @@ public class ClassSelectScreen extends Screen {
             scaled(g, tag, tx + 5, cy + 3, 0.75f, INK, false);
             tx += tw + 4;
         }
-        cy += 18;
+        cy += 16;
 
         // what it actually does
         if (c.ups.isEmpty() && c.downs.isEmpty()) {
@@ -228,18 +222,26 @@ public class ClassSelectScreen extends Screen {
         if (!c.ups.isEmpty()) {
             cy = heading(g, "STRENGTHS", px, cy, pw);
             for (String u : c.ups) cy = perk(g, true, u, px, cy, pw);
-            cy += 3;
+            cy += 2;
         }
         if (!c.downs.isEmpty()) {
             cy = heading(g, "WEAKNESSES", px, cy, pw);
             for (String d : c.downs) cy = perk(g, false, d, px, cy, pw);
-            cy += 3;
+            cy += 2;
         }
 
         // the button, pinned to the bottom of the panel
         int by = y + h - 32, bh2 = 18;
-        String start = "Every path starts empty-handed. Your gear is what you find.";
-        if (cy < by - 14) scaled(g, start, px + pw / 2 - (int) (font.width(start) * 0.6f / 2), by - 11, 0.6f, FAINT, false);
+
+        // signature ability: name, key and cooldown, what it does, and a looping preview
+        cy = heading(g, "SIGNATURE ABILITY", px, cy, pw);
+        g.drawString(font, c.ability, px, cy, col, true);
+        String meta = c.cooldown + "s cooldown  \u00b7  [" + ClassClient.ABILITY.getTranslatedKeyMessage().getString() + "]";
+        scaled(g, meta, px + pw - (int) (font.width(meta) * 0.6f), cy + 2, 0.6f, MUTED, false);
+        cy = paragraph(g, c.abilityText, px, cy + 11, pw, 0.72f, TEXT) + 5;
+        int ph = Math.min(pw * 9 / 16, by - 6 - cy);
+        if (ph >= 44) AbilityPreview.draw(g, minecraft, font, c, px, cy, pw, ph, (System.currentTimeMillis() - opened) / 1000f);
+
         boolean enabled = canChoose() && !(rebirth && current == c);
         boolean hover = enabled && inside(mx, my, px, by, pw, bh2);
         if (enabled) {
@@ -326,7 +328,7 @@ public class ClassSelectScreen extends Screen {
     // ================================================================ preview gear
 
     /** Draw the player as they are: no armour and nothing in their hands, whatever they're carrying. */
-    private static void bare(LocalPlayer p, Runnable draw) {
+    static void bare(LocalPlayer p, Runnable draw) {
         var inv = p.getInventory();
         ItemStack[] armor = new ItemStack[4];
         for (int i = 0; i < 4; i++) armor[i] = inv.armor.get(i);

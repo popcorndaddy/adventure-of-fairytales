@@ -93,6 +93,8 @@ public class BuddiesMod {
         bus.addListener(this::setup);
         if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
             bus.addListener(com.aof.buddies.client.ClientSetup::renderers);
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
+            bus.addListener(com.aof.buddies.classes.client.ClassClient::keys);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(this::remap);
         // Bramble's errands: quest runs, village letters; named dragons
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.courier.Errands());
@@ -103,6 +105,7 @@ public class BuddiesMod {
         com.aof.buddies.classes.ClassNetwork.register();
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.classes.ClassEvents());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.classes.ClassEffects());
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.classes.ClassAbilities());
         if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.classes.client.ClassClient.Ticker());
     }
