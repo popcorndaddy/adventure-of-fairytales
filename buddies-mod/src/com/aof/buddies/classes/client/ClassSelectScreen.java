@@ -19,7 +19,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
-import net.minecraft.world.item.DyeableLeatherItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -29,8 +28,8 @@ import org.lwjgl.glfw.GLFW;
 import java.util.List;
 
 /**
- * "Choose Your Path": the class picker. Class list on the left, the player turning on a pedestal in that class's
- * gear in the middle, the class's stats, bonuses and drawbacks on the right. Everything is laid out from the
+ * "Choose Your Path": the class picker. Class list on the left, the player turning on a pedestal in the middle with
+ * the path's emblem behind them, and what the path suits, its strengths and weaknesses on the right. Everything is laid out from the
  * screen size, so it works from GUI scale 2 up to a 1080p screen at auto scale.
  */
 public class ClassSelectScreen extends Screen {
@@ -38,7 +37,6 @@ public class ClassSelectScreen extends Screen {
     private static final ResourceLocation PEDESTAL = new ResourceLocation(BuddiesMod.MODID, "textures/gui/class_pedestal.png");
     private static final int GOLD = 0xFFD8B56A, GOLD_DIM = 0xFF6B5A3C, INK = 0xFFF1E3BF, TEXT = 0xFFCFC6B4, MUTED = 0xFFA39C8C, FAINT = 0xFF7F7969;
     private static final PlayerClass[] ALL = PlayerClass.values();
-    private static final String[] STAT = {"MELEE", "RANGED", "MAGIC", "GRIT", "GATHER"};
 
     private final boolean firstTime, rebirth;
     private final PlayerClass current;
@@ -135,27 +133,59 @@ public class ClassSelectScreen extends Screen {
 
     private void drawStage(GuiGraphics g, PlayerClass c, int mx, int my, float pt) {
         int floor = bottom - 26;
-        int size = Math.max(40, (int) ((floor - top) * 0.40f));     // pixels per block: a player is 1.8 blocks tall
+        int size = Math.max(40, (int) ((floor - top) * 0.36f));     // pixels per block: a player is 1.8 blocks tall
         float t = (System.currentTimeMillis() - opened) / 1000f;
         // halo behind the figure, breathing slowly
         float pulse = 0.55f + 0.2f * Mth.sin(t * 1.6f);
-        int hw = (int) (size * 2.4f), hh = (int) (size * 2.6f);
+        int hw = (int) (size * 2.6f), hh = (int) (size * 2.8f);
         tinted(g, GLOW, centerX - hw / 2, floor - hh + size / 4, hw, hh, c.color, pulse);
         tinted(g, PEDESTAL, centerX - size, floor - size / 5, size * 2, size * 2 / 5, 0xD8B56A, 0.9f);
 
+        // the path's emblem, large and turning slowly behind the player
+        float bob = Mth.sin(t * 1.3f) * size * 0.05f;
+        emblem(g, item(c.icon), centerX, floor - size * 1.25f + bob, size * 1.5f, t * 40f, 1f);
+        motes(g, c, floor, size, t);
+
         if (!dragging) { spin += 0.35f + spinVel; spinVel *= 0.9f; }
         LocalPlayer p = minecraft.player;
-        if (p != null) withGear(p, c, () -> {
-            float yb = p.yBodyRot, yr = p.getYRot(), xr = p.getXRot(), yh0 = p.yHeadRotO, yh = p.yHeadRot;
-            p.yBodyRot = 180f; p.setYRot(180f); p.setXRot(0f); p.yHeadRot = 180f; p.yHeadRotO = 180f;
+        if (p != null) bare(p, () -> {
+            float yb = p.yBodyRot, ybo = p.yBodyRotO, yr = p.getYRot(), yro = p.yRotO, xr = p.getXRot(), xro = p.xRotO, yh0 = p.yHeadRotO, yh = p.yHeadRot;
+            p.yBodyRot = p.yBodyRotO = 180f; p.setYRot(180f); p.yRotO = 180f; p.setXRot(0f); p.xRotO = 0f; p.yHeadRot = p.yHeadRotO = 180f;
+            // upright: spin about the vertical axis only, the camera level with the figure
             Quaternionf pose = new Quaternionf().rotateZ((float) Math.PI).rotateY((float) Math.toRadians(spin));
-            Quaternionf cam = new Quaternionf().rotateX((float) Math.toRadians(-8));
-            pose.mul(cam);
-            InventoryScreen.renderEntityInInventory(g, centerX, floor, size, pose, cam, p);
-            p.yBodyRot = yb; p.setYRot(yr); p.setXRot(xr); p.yHeadRotO = yh0; p.yHeadRot = yh;
+            InventoryScreen.renderEntityInInventory(g, centerX, floor, size, pose, new Quaternionf(), p);
+            p.yBodyRot = yb; p.yBodyRotO = ybo; p.setYRot(yr); p.yRotO = yro; p.setXRot(xr); p.xRotO = xro; p.yHeadRotO = yh0; p.yHeadRot = yh;
         });
         String hint = "Drag to turn";
         scaled(g, hint, centerX - (int) (font.width(hint) * 0.7f / 2), bottom - 8, 0.7f, FAINT, false);
+    }
+
+    /** A large 3D item turning in place: the class emblem behind the player. */
+    private void emblem(GuiGraphics g, ItemStack stack, float x, float y, float scale, float angle, float alpha) {
+        var pose = g.pose();
+        pose.pushPose();
+        pose.translate(x, y, 10);                      // above the halo, behind the player (drawn at z 50)
+        pose.scale(scale, -scale, 1f);                 // flat in depth so it never cuts through the player as it turns
+        pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(angle));
+        com.mojang.blaze3d.platform.Lighting.setupForFlatItems();
+        minecraft.getItemRenderer().renderStatic(stack, net.minecraft.world.item.ItemDisplayContext.FIXED, 0xF000F0,
+                net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, pose, g.bufferSource(), minecraft.level, 0);
+        g.flush();
+        com.mojang.blaze3d.platform.Lighting.setupFor3DItems();
+        pose.popPose();
+    }
+
+    /** Small motes of the path's colour drifting up around the pedestal. */
+    private void motes(GuiGraphics g, PlayerClass c, int floor, int size, float t) {
+        for (int i = 0; i < 18; i++) {
+            float seed = i * 12.9898f, life = 4f + (i % 5);
+            float k = ((t + i * 0.73f) % life) / life;                 // 0..1 through its rise
+            float sx = Mth.sin(seed) * size * 0.9f + Mth.sin(t * 0.8f + i) * size * 0.08f;
+            int x = (int) (centerX + sx), y = (int) (floor - k * size * 2.4f);
+            int a = (int) (200 * Mth.sin(k * (float) Math.PI));
+            int r = i % 3 == 0 ? 2 : 1;
+            g.fill(x - r, y - r, x + r, y + r, alpha(brighten(c.color), Math.max(0, a)));
+        }
     }
 
     private void drawPanel(GuiGraphics g, PlayerClass c, int mx, int my) {
@@ -177,28 +207,39 @@ public class ClassSelectScreen extends Screen {
 
         cy = paragraph(g, c.blurb, px, cy, pw, 0.75f, TEXT) + 6;
 
-        // stat bars
-        int bw = (pw - 4 * 5) / 5, bh = Math.min(30, Math.max(18, h / 8));
-        for (int i = 0; i < 5; i++) {
-            int bx = px + i * (bw + 5);
-            g.fill(bx, cy, bx + bw, cy + bh, 0xFF1D1F29);
-            int fill = bh * c.stats[i] / 5;
-            g.fillGradient(bx, cy + bh - fill, bx + bw, cy + bh, col, alpha(c.color, 0x88));
-            for (int k = 1; k < 5; k++) g.fill(bx, cy + bh * k / 5, bx + bw, cy + bh * k / 5 + 1, 0x400E1018);
-            String l = STAT[i];
-            scaled(g, l, bx + bw / 2 - (int) (font.width(l) * 0.55f / 2), cy + bh + 3, 0.55f, MUTED, false);
+        // what the path suits, as tags
+        cy = heading(g, "BEST FOR", px, cy, pw);
+        int tx = px;
+        for (String tag : c.plays) {
+            int tw = (int) (font.width(tag) * 0.75f) + 10;
+            if (tx + tw > px + pw) { tx = px; cy += 14; }
+            g.fill(tx, cy, tx + tw, cy + 11, alpha(c.color, 0x26));
+            frame(g, tx, cy, tw, 11, alpha(c.color, 0xA0));
+            scaled(g, tag, tx + 5, cy + 3, 0.75f, INK, false);
+            tx += tw + 4;
         }
-        cy += bh + 12;
+        cy += 18;
 
-        // bonuses and drawbacks
+        // what it actually does
         if (c.ups.isEmpty() && c.downs.isEmpty()) {
-            cy = paragraph(g, "No bonuses, no drawbacks. The game exactly as it is.", px, cy, pw, 0.75f, MUTED);
+            cy = heading(g, "EFFECTS", px, cy, pw);
+            cy = paragraph(g, "None. No bonuses, no drawbacks: the game exactly as it is.", px, cy, pw, 0.75f, MUTED) + 4;
         }
-        for (String u : c.ups) cy = perk(g, true, u, px, cy, pw);
-        for (String d : c.downs) cy = perk(g, false, d, px, cy, pw);
+        if (!c.ups.isEmpty()) {
+            cy = heading(g, "STRENGTHS", px, cy, pw);
+            for (String u : c.ups) cy = perk(g, true, u, px, cy, pw);
+            cy += 3;
+        }
+        if (!c.downs.isEmpty()) {
+            cy = heading(g, "WEAKNESSES", px, cy, pw);
+            for (String d : c.downs) cy = perk(g, false, d, px, cy, pw);
+            cy += 3;
+        }
 
         // the button, pinned to the bottom of the panel
         int by = y + h - 32, bh2 = 18;
+        String start = "Every path starts empty-handed. Your gear is what you find.";
+        if (cy < by - 14) scaled(g, start, px + pw / 2 - (int) (font.width(start) * 0.6f / 2), by - 11, 0.6f, FAINT, false);
         boolean enabled = canChoose() && !(rebirth && current == c);
         boolean hover = enabled && inside(mx, my, px, by, pw, bh2);
         if (enabled) {
@@ -213,6 +254,13 @@ public class ClassSelectScreen extends Screen {
         g.drawString(font, label, px + pw / 2 - lw / 2, by + 5, enabled ? 0xFF15110A : MUTED, false);
         String note = rebirth ? "Choosing a new path uses your Tome of Rebirth." : current == null ? "You can change paths later with a Tome of Rebirth." : "Your current path is " + current.title + ".";
         scaled(g, note, px + pw / 2 - (int) (font.width(note) * 0.6f / 2), by + bh2 + 4, 0.6f, FAINT, false);
+    }
+
+    private int heading(GuiGraphics g, String text, int x, int y, int w) {
+        scaled(g, text, x, y, 0.6f, GOLD, false);
+        int tw = (int) (font.width(text) * 0.6f) + 4;
+        g.fill(x + tw, y + 3, x + w, y + 4, 0x40D8B56A);
+        return y + 10;
     }
 
     private int perk(GuiGraphics g, boolean up, String text, int x, int y, int w) {
@@ -277,32 +325,22 @@ public class ClassSelectScreen extends Screen {
 
     // ================================================================ preview gear
 
-    /** Put the class's gear on the player for one frame of drawing, then give their own things back. */
-    private static void withGear(LocalPlayer p, PlayerClass c, Runnable draw) {
+    /** Draw the player as they are: no armour and nothing in their hands, whatever they're carrying. */
+    private static void bare(LocalPlayer p, Runnable draw) {
         var inv = p.getInventory();
         ItemStack[] armor = new ItemStack[4];
         for (int i = 0; i < 4; i++) armor[i] = inv.armor.get(i);
         ItemStack main = inv.items.get(inv.selected), off = inv.offhand.get(0);
         try {
-            inv.armor.set(0, gear(c.feet, c.dye));
-            inv.armor.set(1, gear(c.legs, c.dye));
-            inv.armor.set(2, gear(c.chest, c.dye));
-            inv.armor.set(3, gear(c.head, c.dye));
-            inv.items.set(inv.selected, c == PlayerClass.HUMAN ? ItemStack.EMPTY : item(c.icon));
-            inv.offhand.set(0, c.offhand == null ? ItemStack.EMPTY : item(c.offhand));
+            for (int i = 0; i < 4; i++) inv.armor.set(i, ItemStack.EMPTY);
+            inv.items.set(inv.selected, ItemStack.EMPTY);
+            inv.offhand.set(0, ItemStack.EMPTY);
             draw.run();
         } finally {
             for (int i = 0; i < 4; i++) inv.armor.set(i, armor[i]);
             inv.items.set(inv.selected, main);
             inv.offhand.set(0, off);
         }
-    }
-
-    private static ItemStack gear(String id, int dye) {
-        if (id == null) return ItemStack.EMPTY;
-        ItemStack s = item(id);
-        if (dye >= 0 && s.getItem() instanceof DyeableLeatherItem d) d.setColor(s, dye);
-        return s;
     }
 
     private static ItemStack item(String id) {
