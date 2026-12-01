@@ -319,6 +319,12 @@ public class ClassSelectScreen extends Screen {
     }
 
     @Override
+    public void removed() {
+        ClipPlayer.release();
+        super.removed();
+    }
+
+    @Override
     public void onClose() {
         super.onClose();
         if (firstTime && minecraft.player != null && ClassData.KNOWN.get(minecraft.player.getUUID()) == null)

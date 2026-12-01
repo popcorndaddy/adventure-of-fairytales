@@ -40,7 +40,7 @@ import java.util.List;
 
 /** Each path's signature ability, used with the Path Ability key. Cooldowns are kept on the player, so they survive relogging. */
 public class ClassAbilities {
-    static final String READY = "aof_ability_ready", TOLD = "aof_ability_told", MARK = "aof_marked_until", PROSPECT = "aof_prospect", HIDDEN = "aof_vanished_until";
+    static final String READY = "aof_ability_ready", TOLD = "aof_ability_told", MARK = "aof_marked_until", PROSPECT = "aof_prospect", HIDDEN = "aof_vanished_until", FROZEN = "aof_frozen_until";
 
     public static void use(ServerPlayer p) {
         PlayerClass c = ClassData.get(p);
@@ -118,24 +118,67 @@ public class ClassAbilities {
 
     private static boolean frostNova(ServerPlayer p) {
         ServerLevel l = p.serverLevel();
+        long now = l.getGameTime();
         int hit = 0;
         for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(5),
                 e -> e != p && e.isAlive() && e instanceof net.minecraft.world.entity.monster.Enemy && e.distanceToSqr(p) <= 25)) {
             e.hurt(p.damageSources().indirectMagic(p, p), 4f);
-            e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
-            e.setTicksFrozen(Math.max(e.getTicksFrozen(), 100));
-            l.sendParticles(ParticleTypes.SNOWFLAKE, e.getX(), e.getY() + e.getBbHeight() / 2, e.getZ(), 10, 0.3, 0.4, 0.3, 0.02);
+            // frozen solid for 2 s (can't move or attack), then slowed for 2 more
+            e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1, false, false, true));
+            e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 9, false, false, true));
+            e.setTicksFrozen(Math.max(e.getTicksFrozen(), e.getTicksRequiredToFreeze() + 40));
+            e.setDeltaMovement(0, Math.min(0, e.getDeltaMovement().y), 0);
+            e.getPersistentData().putLong(FROZEN, now + 40);
+            encase(l, e, now + 40);
+            l.sendParticles(ParticleTypes.SNOWFLAKE, e.getX(), e.getY() + e.getBbHeight() / 2, e.getZ(), 25, 0.4, 0.6, 0.4, 0.05);
+            l.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.ICE.defaultBlockState()),
+                    e.getX(), e.getY() + e.getBbHeight() / 2, e.getZ(), 30, 0.4, 0.6, 0.4, 0.1);
             hit++;
         }
-        for (int i = 0; i < 48; i++) {
-            double a = i * Math.PI * 2 / 48;
-            l.sendParticles(ParticleTypes.SNOWFLAKE, p.getX() + Math.cos(a) * 1.5, p.getY() + 0.3, p.getZ() + Math.sin(a) * 1.5, 0,
-                    Math.cos(a) * 0.4, 0.02, Math.sin(a) * 0.4, 1);
+        // the nova: three rings of frost racing out across the ground, ice shards and a cold burst
+        for (int ring = 0; ring < 3; ring++) {
+            double r = 1.0 + ring * 1.6, speed = 0.25 + ring * 0.12;
+            for (int i = 0; i < 64; i++) {
+                double a = i * Math.PI * 2 / 64 + ring * 0.2;
+                double cx = Math.cos(a), cz = Math.sin(a);
+                l.sendParticles(ParticleTypes.SNOWFLAKE, p.getX() + cx * r, p.getY() + 0.15, p.getZ() + cz * r, 0, cx * speed, 0.01, cz * speed, 1);
+                if (i % 2 == 0) l.sendParticles(ParticleTypes.ITEM_SNOWBALL, p.getX() + cx * r, p.getY() + 0.3, p.getZ() + cz * r, 1, 0.05, 0.05, 0.05, 0.02);
+            }
         }
-        l.playSound(null, p.blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 1f, 0.6f);
-        l.playSound(null, p.blockPosition(), SoundEvents.POWDER_SNOW_BREAK, SoundSource.PLAYERS, 1.2f, 0.8f);
+        l.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.PACKED_ICE.defaultBlockState()),
+                p.getX(), p.getY() + 0.2, p.getZ(), 80, 2.2, 0.1, 2.2, 0.15);
+        l.sendParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + 0.5, p.getZ(), 30, 1.5, 0.3, 1.5, 0.05);
+        l.playSound(null, p.blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 1.2f, 0.5f);
+        l.playSound(null, p.blockPosition(), SoundEvents.POWDER_SNOW_BREAK, SoundSource.PLAYERS, 1.4f, 0.7f);
+        l.playSound(null, p.blockPosition(), SoundEvents.PLAYER_HURT_FREEZE, SoundSource.PLAYERS, 1f, 0.6f);
         if (hit == 0) bar(p, Component.literal("The frost finds no enemies."), 0xA39C8C);
         return true;
+    }
+
+    /** A block of ice around a frozen creature, sized to it, that shatters when the freeze ends. */
+    private static void encase(ServerLevel l, LivingEntity e, long until) {
+        Display.BlockDisplay d = EntityType.BLOCK_DISPLAY.create(l);
+        if (d == null) return;
+        float w = e.getBbWidth() + 0.3f, h = e.getBbHeight() + 0.2f;
+        CompoundTag t = new CompoundTag();
+        t.put("block_state", NbtUtils.writeBlockState(net.minecraft.world.level.block.Blocks.ICE.defaultBlockState()));
+        CompoundTag tr = new CompoundTag();
+        tr.put("left_rotation", floats(0, 0, 0, 1));
+        tr.put("right_rotation", floats(0, 0, 0, 1));
+        tr.put("translation", floats(-w / 2, -0.05f, -w / 2));
+        tr.put("scale", floats(w, h, w));
+        t.put("transformation", tr);
+        d.load(t);
+        d.setPos(e.getX(), e.getY(), e.getZ());
+        d.addTag(PROSPECT);
+        l.addFreshEntity(d);
+        GLOWS.add(new Glow(l, d, until, true));
+    }
+
+    private static net.minecraft.nbt.ListTag floats(float... v) {
+        net.minecraft.nbt.ListTag list = new net.minecraft.nbt.ListTag();
+        for (float f : v) list.add(net.minecraft.nbt.FloatTag.valueOf(f));
+        return list;
     }
 
     private static boolean bountifulGrowth(ServerPlayer p) {
@@ -156,7 +199,7 @@ public class ClassAbilities {
         return true;
     }
 
-    private record Glow(ServerLevel level, Entity entity, long until) {}
+    private record Glow(ServerLevel level, Entity entity, long until, boolean ice) {}
     private static final List<Glow> GLOWS = new ArrayList<>();
 
     private static boolean prospectorsSense(ServerPlayer p) {
@@ -177,7 +220,7 @@ public class ClassAbilities {
             d.setGlowingTag(true);
             d.addTag(PROSPECT);
             l.addFreshEntity(d);
-            GLOWS.add(new Glow(l, d, until));
+            GLOWS.add(new Glow(l, d, until, false));
             found++;
         }
         l.playSound(null, c, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 1f, 0.7f);
@@ -221,6 +264,12 @@ public class ClassAbilities {
         if (e.getNewTarget() != null && hidden(e.getNewTarget())) e.setCanceled(true);
     }
 
+    /** A creature frozen by Frost Nova can't attack until the ice breaks. */
+    @SubscribeEvent
+    public void onFrozenAttack(net.minecraftforge.event.entity.living.LivingAttackEvent e) {
+        if (e.getSource().getEntity() instanceof LivingEntity a && a.level().getGameTime() < a.getPersistentData().getLong(FROZEN)) e.setCanceled(true);
+    }
+
     /** Attacking from Vanish breaks it. */
     @SubscribeEvent
     public void onAttack(net.minecraftforge.event.entity.player.AttackEntityEvent e) {
@@ -230,7 +279,7 @@ public class ClassAbilities {
     /** Breaking a highlighted ore removes its glow straight away. */
     @SubscribeEvent
     public void onBreak(net.minecraftforge.event.level.BlockEvent.BreakEvent e) {
-        for (Glow g : GLOWS) if (g.entity.blockPosition().equals(e.getPos())) g.entity.discard();
+        for (Glow g : GLOWS) if (!g.ice && g.entity.blockPosition().equals(e.getPos())) g.entity.discard();
     }
 
     @SubscribeEvent
@@ -247,6 +296,15 @@ public class ClassAbilities {
         if (e.phase != TickEvent.Phase.END) return;
         for (Iterator<Glow> it = GLOWS.iterator(); it.hasNext(); ) {
             Glow g = it.next();
+            if (g.ice) {
+                if (g.entity.isAlive() && g.level.getGameTime() < g.until) continue;
+                // the ice shatters
+                g.level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.ICE.defaultBlockState()),
+                        g.entity.getX(), g.entity.getY() + 1, g.entity.getZ(), 40, 0.4, 0.6, 0.4, 0.2);
+                g.level.playSound(null, g.entity.blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 0.9f, 1.3f);
+                g.entity.discard(); it.remove();
+                continue;
+            }
             if (!g.entity.isAlive() || g.level.getGameTime() >= g.until || g.level.getBlockState(g.entity.blockPosition()).isAir()) { g.entity.discard(); it.remove(); }
         }
     }

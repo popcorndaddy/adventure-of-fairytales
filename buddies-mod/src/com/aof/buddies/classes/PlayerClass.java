@@ -28,7 +28,7 @@ public enum PlayerClass {
             0xA983E6, "✦", "Spellcasting|Magic mods",
             List.of("+50 max mana (Iron's and Ars)", "10% stronger spells", "15% faster mana regeneration"),
             List.of("-2 hearts of max health", "10% less melee damage"),
-            "Frost Nova", "A burst of frost: every hostile creature within 5 blocks takes 2 hearts of magic damage and is slowed for 4 seconds.", 240),
+            "Frost Nova", "A burst of frost: every hostile creature within 5 blocks takes 2 hearts of magic damage and is frozen solid in ice for 2 seconds, then slowed for 2 more.", 240),
     FARMER("farmer", "Farmer", "Soil and season", "The land gives back what you give it.",
             "Everything grows a little better in a farmer's hands, from wheat to Mystical Agriculture's essence crops.",
             0xD7A14A, "✿", "Farming|Animals|Cooking",

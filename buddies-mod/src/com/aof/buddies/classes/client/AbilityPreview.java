@@ -34,8 +34,10 @@ final class AbilityPreview {
         int floor = y + h - 12;
         g.fill(x + 1, floor, x + w - 1, floor + 1, 0x40FFFFFF);
         g.enableScissor(x + 1, y + 1, x + w - 1, y + h - 1);
+        float clip = ClipPlayer.draw(g, mc, c, x + 1, y + 1, w - 2, h - 2, time);   // a recorded clip, if there is one
+        if (clip >= 0) t = clip;
         int s = Math.max(14, (h - 16) * 10 / 22);               // model scale: a player fits the height
-        switch (c) {
+        if (clip < 0) switch (c) {
             case HUMAN -> human(g, mc, font, x, w, floor, s, t);
             case KNIGHT -> knight(g, mc, font, x, w, floor, s, t);
             case RANGER -> ranger(g, mc, font, x, w, floor, s, t);
@@ -47,6 +49,7 @@ final class AbilityPreview {
         g.disableScissor();
         // play bar
         int bx = x + 14, bw = w - 20, bar = y + h - 6;
+        g.fill(x + 1, bar - 5, x + w - 1, y + h - 1, 0x80000000);          // keeps the bar readable over footage
         g.drawString(font, "▶", x + 4, bar - 3, 0xC0FFFFFF, false);
         g.fill(bx, bar, bx + bw, bar + 2, 0x40FFFFFF);
         g.fill(bx, bar, bx + (int) (bw * t), bar + 2, col);
