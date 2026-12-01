@@ -21,6 +21,8 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'                                              # the progress bar makes Invoke-WebRequest crawl in Windows PowerShell
 $TaskName = 'Adventures of Fairytale pack updater'
 $Keep = @('options.txt', 'optionsof.txt', 'optionsshaders.txt', 'servers.dat')        # never overwritten
+# pack defaults a player is expected to tweak: put in place once, then left alone
+$Seed = @('journeymap\config\6.0\journeymap.minimap.config', 'journeymap\config\6.0\journeymap.minimap2.config', 'journeymap\config\6.0\journeymap.fullmap.config')
 $Stamp = Join-Path $Instance '.aof-update-files.txt'                                   # files this updater installed
 $ShaFile = Join-Path $Instance '.aof-update-commit.txt'                                 # commit last installed
 $Log = Join-Path $Instance 'logs\aof-update.log'
@@ -96,6 +98,7 @@ try {
     $new[$rel] = $e.Sha
     $dst = Join-Path $Instance $rel
     if (Test-Path $dst) {
+      if ($Seed -contains $rel -and $old.ContainsKey($rel)) { continue }     # already seeded once: the player's settings win
       if ((BlobSha $dst) -eq $e.Sha) { continue }
       $what = 'updated '
     } else { $what = 'added   ' }
