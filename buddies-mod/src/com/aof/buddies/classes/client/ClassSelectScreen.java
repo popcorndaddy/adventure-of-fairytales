@@ -236,7 +236,7 @@ public class ClassSelectScreen extends Screen {
         // signature ability: name, key and cooldown, what it does, and a looping preview
         cy = heading(g, "SIGNATURE ABILITY", px, cy, pw);
         g.drawString(font, c.ability, px, cy, col, true);
-        String meta = c.cooldown + "s cooldown  \u00b7  [" + ClassClient.ABILITY.getTranslatedKeyMessage().getString() + "]";
+        String meta = PlayerClass.time(c.cooldown) + " cooldown  \u00b7  [" + ClassClient.ABILITY.getTranslatedKeyMessage().getString() + "]";
         scaled(g, meta, px + pw - (int) (font.width(meta) * 0.6f), cy + 2, 0.6f, MUTED, false);
         cy = paragraph(g, c.abilityText, px, cy + 11, pw, 0.72f, TEXT) + 5;
         int ph = Math.min(pw * 9 / 16, by - 6 - cy);

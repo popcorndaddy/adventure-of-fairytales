@@ -39,7 +39,7 @@ final class AbilityPreview {
             case HUMAN -> human(g, mc, font, x, w, floor, s, t);
             case KNIGHT -> knight(g, mc, font, x, w, floor, s, t);
             case RANGER -> ranger(g, mc, font, x, w, floor, s, t);
-            case MAGE -> mage(g, mc, x, w, floor, s, t);
+            case MAGE -> mage(g, mc, font, x, w, floor, s, t);
             case FARMER -> farmer(g, mc, x, w, floor, s, t);
             case MINER -> miner(g, x, y, w, floor, t);
             case ROGUE -> rogue(g, mc, font, x, w, floor, s, t);
@@ -66,7 +66,7 @@ final class AbilityPreview {
             int hx = cx + (int) (Mth.sin(i * 2.1f) * s * 0.8f), hy = floor - s * 2 - (int) (k * s * 1.2f);
             small(g, f, "❤", hx, hy, 0.9f, alpha(0xFF5A6A, 1 - k));
         }
-        int hearts = used ? Math.min(7, 3 + (int) ((t - 0.3f) * 14)) : 3;   // health row, 3 -> 7 hearts
+        int hearts = used ? Math.min(5, 3 + (int) ((t - 0.3f) * 10)) : 3;   // health row, 3 -> 5 hearts
         for (int i = 0; i < 10; i++)
             small(g, f, "❤", x + 6 + i * 7, floor + 2, 0.75f, i < hearts ? 0xFFFF4040 : 0xFF3A2A2A);
         if (used && t < 0.6f) label(g, f, "+3 ❤  Regeneration", cx, floor - s * 2 - 8, 0xFFFF9BA8);
@@ -114,22 +114,28 @@ final class AbilityPreview {
         }
         if (t > 0.72f) {
             float k = (t - 0.72f) / 0.28f;
-            label(g, f, "+25% damage", zx, floor - s * 2 - 18 - (int) (k * 8), alpha(0xFF6050, 1 - k * 0.7f));
+            label(g, f, "+15% damage", zx, floor - s * 2 - 18 - (int) (k * 8), alpha(0xFF6050, 1 - k * 0.7f));
         }
     }
 
-    private static void mage(GuiGraphics g, Minecraft mc, int x, int w, int floor, int s, float t) {
-        int ax = x + w / 5, bx = x + w * 4 / 5;
-        boolean before = t < 0.42f, gone = t >= 0.42f && t < 0.5f;
-        if (before) player(g, mc, ax, floor, s, -70);
-        else if (!gone) player(g, mc, bx, floor, s, -70);
-        if (t > 0.36f && t < 0.75f) {
-            float k = (t - 0.36f) / 0.39f;
-            burst(g, ax, floor - s, s, k, 0xB07CFF, 7);
-            if (t > 0.46f) burst(g, bx, floor - s, s, (t - 0.46f) / 0.29f, 0xD9B8FF, 11);
-            for (int i = 0; i < 10; i++) {                       // the trail between
-                int tx = ax + (bx - ax) * i / 10;
-                g.fill(tx, floor - s + (i % 2), tx + 2, floor - s + 2 + (i % 2), alpha(0xC9A8FF, 1 - k));
+    private static void mage(GuiGraphics g, Minecraft mc, Font f, int x, int w, int floor, int s, float t) {
+        int cx = x + w / 2, lx = x + w / 6, rx = x + w * 5 / 6;
+        entity(g, zombie(mc), lx, floor, s, -70);
+        entity(g, zombie(mc), rx, floor, s, 70);
+        player(g, mc, cx, floor, s, 0);
+        if (t > 0.3f) {
+            float k = Math.min(1, (t - 0.3f) * 3.2f);
+            int r = (int) (k * w * 0.45f);
+            for (int i = 0; i < 56; i++) {                       // the frost ring racing outwards
+                double a = i * Math.PI * 2 / 56;
+                int px = cx + (int) (Math.cos(a) * r), py = floor - 2 + (int) (Math.sin(a) * r * 0.22f);
+                g.fill(px, py, px + 2, py + 1, alpha(0xBFEFFF, 1 - k * 0.7f));
+            }
+            burst(g, cx, floor - s, s, k, 0xDDF6FF, 3);
+            if (k >= 1) for (int z : new int[]{lx, rx}) {        // the zombies frost over
+                g.fill(z - s / 2, floor - s * 2, z + s / 2, floor, alpha(0x9FD8FF, 0.22f));
+                small(g, f, "\u2744", z - 3 + (int) (Mth.sin(t * 9 + z) * 2), floor - s * 2 - 6, 0.9f, 0xFFDDF6FF);
+                label(g, f, "-2 \u2764  Slowed", z, floor - s * 2 - 16, 0xFFBFEFFF);
             }
         }
     }
@@ -137,7 +143,7 @@ final class AbilityPreview {
     private static void farmer(GuiGraphics g, Minecraft mc, int x, int w, int floor, int s, float t) {
         player(g, mc, x + w / 6, floor, s, -60);
         int tile = Math.max(10, Math.min(18, (w - w / 3) / 6));
-        int stage = t < 0.3f ? 2 : Math.min(7, 2 + (int) ((t - 0.3f) * 18));
+        int stage = t < 0.3f ? 3 : 4;                              // one stage
         for (int i = 0; i < 5; i++) {
             int tx = x + w / 3 + i * (tile + 2), ty = floor - tile;
             g.blit(new ResourceLocation("minecraft", "textures/block/farmland_moist.png"), tx, floor, tile, 3, 0, 0, 16, 3, 16, 16);
