@@ -34,19 +34,19 @@ public enum PlayerClass {
             0xD7A14A, "✿", "Farming|Animals|Cooking",
             List.of("25% more crop harvests, Mystical Agriculture included", "Animals grow up 25% faster", "Food fills you 10% more"),
             List.of("10% less damage dealt"),
-            "Bountiful Growth", "Every crop within 4 blocks grows one stage.", 600),
+            "Bountiful Growth", "Every crop within 7 blocks grows one stage.", 600),
     MINER("miner", "Miner", "Pick and lantern", "The best things are buried.",
             "Knows stone by its sound. Miners dig faster and find more in every vein, but they're out of practice with a fight.",
             0xD07A4E, "⛏", "Mining|Caving",
             List.of("15% faster mining", "10% chance of extra ore drops", "Sees in the dark deep underground"),
             List.of("10% slower attacks"),
-            "Prospector's Sense", "Every ore within 8 blocks glows through the stone for 6 seconds.", 300),
+            "Prospector's Sense", "Every ore within 11 blocks glows through the stone for 6 seconds.", 300),
     ROGUE("rogue", "Rogue", "Dagger and shadow", "A fair fight is a lost one.",
             "Quick feet and a quicker blade. Rogues strike hardest from behind and land far more critical hits, but can't take a beating.",
             0x6FA3C9, "☽", "Critical hits|Ambushes",
             List.of("25% more critical hit damage", "20% more damage from behind", "10% faster on foot"),
             List.of("-2 hearts of max health"),
-            "Vanish", "Disappear in a puff of smoke: invisible and a little faster for 4 seconds, and anything hunting you loses your trail.", 240);
+            "Vanish", "Disappear in a puff of smoke for 4 seconds: nothing can target you and you move a little faster. Attacking ends it early.", 240);
 
     public final String id, title, role, motto, blurb, badge;
     public final int color;

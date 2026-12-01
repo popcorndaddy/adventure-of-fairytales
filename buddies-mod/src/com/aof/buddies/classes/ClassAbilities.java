@@ -40,7 +40,7 @@ import java.util.List;
 
 /** Each path's signature ability, used with the Path Ability key. Cooldowns are kept on the player, so they survive relogging. */
 public class ClassAbilities {
-    static final String READY = "aof_ability_ready", TOLD = "aof_ability_told", MARK = "aof_marked_until", PROSPECT = "aof_prospect";
+    static final String READY = "aof_ability_ready", TOLD = "aof_ability_told", MARK = "aof_marked_until", PROSPECT = "aof_prospect", HIDDEN = "aof_vanished_until";
 
     public static void use(ServerPlayer p) {
         PlayerClass c = ClassData.get(p);
@@ -142,7 +142,7 @@ public class ClassAbilities {
         ServerLevel l = p.serverLevel();
         BlockPos c = p.blockPosition();
         int grown = 0;
-        for (BlockPos b : BlockPos.betweenClosed(c.offset(-4, -2, -4), c.offset(4, 2, 4))) {
+        for (BlockPos b : BlockPos.betweenClosed(c.offset(-7, -2, -7), c.offset(7, 2, 7))) {
             BlockState s = l.getBlockState(b);
             if (s.getBlock() instanceof CropBlock crop && !crop.isMaxAge(s)) {
                 l.setBlock(b, crop.getStateForAge(Math.min(crop.getMaxAge(), crop.getAge(s) + 1)), 2);
@@ -164,10 +164,10 @@ public class ClassAbilities {
         BlockPos c = p.blockPosition();
         long until = l.getGameTime() + 120;
         int found = 0;
-        for (BlockPos b : BlockPos.betweenClosed(c.offset(-8, -8, -8), c.offset(8, 8, 8))) {
+        for (BlockPos b : BlockPos.betweenClosed(c.offset(-11, -11, -11), c.offset(11, 11, 11))) {
             if (found >= 60) break;
             BlockState s = l.getBlockState(b);
-            if (!s.is(Tags.Blocks.ORES) || b.distSqr(c) > 64) continue;
+            if (!s.is(Tags.Blocks.ORES) || b.distSqr(c) > 121) continue;
             Display.BlockDisplay d = EntityType.BLOCK_DISPLAY.create(l);
             if (d == null) break;
             CompoundTag t = new CompoundTag();
@@ -181,7 +181,7 @@ public class ClassAbilities {
             found++;
         }
         l.playSound(null, c, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 1f, 0.7f);
-        if (found == 0) bar(p, Component.literal("No ore within 8 blocks."), 0xA39C8C);
+        if (found == 0) bar(p, Component.literal("No ore within 11 blocks."), 0xA39C8C);
         return true;
     }
 
@@ -189,13 +189,49 @@ public class ClassAbilities {
         ServerLevel l = p.serverLevel();
         p.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 80, 0, false, false, true));
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 80, 0, false, false, true));
-        for (Mob m : l.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(24), m -> m.getTarget() == p)) m.setTarget(null);
+        p.getPersistentData().putLong(HIDDEN, l.getGameTime() + 80);
+        loseTrail(p);
         l.sendParticles(ParticleTypes.LARGE_SMOKE, p.getX(), p.getY() + 0.8, p.getZ(), 30, 0.4, 0.6, 0.4, 0.02);
         l.playSound(null, p.blockPosition(), SoundEvents.ILLUSIONER_MIRROR_MOVE, SoundSource.PLAYERS, 1f, 1f);
         return true;
     }
 
+    static boolean hidden(LivingEntity e) {
+        return e instanceof ServerPlayer p && p.level().getGameTime() < p.getPersistentData().getLong(HIDDEN);
+    }
+
+    private static void loseTrail(ServerPlayer p) {
+        for (Mob m : p.serverLevel().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(32), m -> m.getTarget() == p)) {
+            m.setTarget(null);
+            m.getNavigation().stop();
+        }
+    }
+
+    private static void reveal(ServerPlayer p) {
+        p.getPersistentData().remove(HIDDEN);
+        p.removeEffect(MobEffects.INVISIBILITY);
+        bar(p, Component.literal("You strike from the shadows and are seen."), 0x6FA3C9);
+    }
+
     // ---------------------------------------------------------------- upkeep
+
+    /** While a rogue is vanished, nothing can pick them as a target. */
+    @SubscribeEvent
+    public void onTarget(net.minecraftforge.event.entity.living.LivingChangeTargetEvent e) {
+        if (e.getNewTarget() != null && hidden(e.getNewTarget())) e.setCanceled(true);
+    }
+
+    /** Attacking from Vanish breaks it. */
+    @SubscribeEvent
+    public void onAttack(net.minecraftforge.event.entity.player.AttackEntityEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && hidden(p)) reveal(p);
+    }
+
+    /** Breaking a highlighted ore removes its glow straight away. */
+    @SubscribeEvent
+    public void onBreak(net.minecraftforge.event.level.BlockEvent.BreakEvent e) {
+        for (Glow g : GLOWS) if (g.entity.blockPosition().equals(e.getPos())) g.entity.discard();
+    }
 
     @SubscribeEvent
     public void onHurt(LivingHurtEvent e) {
@@ -211,7 +247,7 @@ public class ClassAbilities {
         if (e.phase != TickEvent.Phase.END) return;
         for (Iterator<Glow> it = GLOWS.iterator(); it.hasNext(); ) {
             Glow g = it.next();
-            if (!g.entity.isAlive() || g.level.getGameTime() >= g.until) { g.entity.discard(); it.remove(); }
+            if (!g.entity.isAlive() || g.level.getGameTime() >= g.until || g.level.getBlockState(g.entity.blockPosition()).isAir()) { g.entity.discard(); it.remove(); }
         }
     }
 
@@ -219,6 +255,7 @@ public class ClassAbilities {
     public void onPlayerTick(TickEvent.PlayerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayer p) || p.tickCount % 10 != 0) return;
         var d = p.getPersistentData();
+        if (hidden(p)) loseTrail(p);
         if (!d.contains(READY) || d.getBoolean(TOLD) || p.level().getGameTime() < d.getLong(READY)) return;
         d.putBoolean(TOLD, true);
         PlayerClass c = ClassData.get(p);
