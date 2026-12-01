@@ -60,7 +60,7 @@ LootJS.modifiers(event => {{
 
 // /fairytalebooks: an operator gets one copy of every lore book (for checking the text)
 ServerEvents.commandRegistry(event => {{
-  const {{ Commands }} = event
+  let {{ commands: Commands }} = event
   event.register(Commands.literal('fairytalebooks').requires(s => s.hasPermission(2)).executes(ctx => {{
     let p = ctx.source.player
     FT_LORE_BOOKS.forEach(b => p.give(ftLoreBook(b)))

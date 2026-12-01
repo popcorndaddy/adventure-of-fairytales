@@ -4,12 +4,15 @@ A Forge 1.20.1 adventure modpack (Forge 47.4.28, 338 CurseForge mods, 12 GB RAM 
 **The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals), plus two mods of our own: **Mystical Bees** and **AOF: Buddies and Bosses**.
 
 ## Play it
-- **New install:** download `Adventures-of-Fairytale-1.3.0.zip`, then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
+- **New install:** download `Adventures-of-Fairytale-1.3.1.zip`, then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
 - **Keep an existing install up to date:** run **Update Pack.bat** in the instance folder, then restart Minecraft. It copies everything in `overrides/` (scripts, configs, and our own mod jars in `overrides/mods/`) and replaces older versions of our mods.
 
 To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
+
+## New in 1.3.1
+- Fixed: the four Mystical Bees crops (Honeybloom, Stormbloom, Wardlace, Crownflower) had no models; a lore-book command failed to register.
 
 ## New in 1.3.0
 - **Choose Your Path:** pick a class (Knight, Ranger, Mage, Farmer, Miner, Rogue or Human) on first join from a custom 3D selection screen. Your class badge shows next to your name. Change it later with a Tome of Rebirth.
@@ -69,7 +72,7 @@ A KubeJS boss (`overrides/kubejs/*/bosses/`) who comes out of newly lit Nether p
 |---|---|
 | `manifest.json`, `modlist.html` | the CurseForge mod list (project + file IDs) and the readable list |
 | `overrides/` | everything copied on top of the mods: `config/`, `kubejs/` (story, boss route, the Withered Sentinel), `mods/` (our own mod jars), `patchouli_books/`, resource and shader packs |
-| `Adventures-of-Fairytale-1.3.0.zip` | the importable pack. |
+| `Adventures-of-Fairytale-1.3.1.zip` | the importable pack. |
 | `gatekeeper-mod/` | the Ancient Gatekeeper mod source (Forge + GeckoLib). `gradlew build`; tests with `gradlew runGameTestServer`. |
 | `gatekeeper-art/` | the Gatekeeper's Blender model, rig, animations, videos, Unity export and pipeline |
 | `buddies-mod/` | AOF: Buddies and Bosses source and assets (Forge + GeckoLib): the Bunny Courier, the Leafy Traveler and the Gate Knight. `bb2geo.py` converts Blockbench models to GeckoLib. |
