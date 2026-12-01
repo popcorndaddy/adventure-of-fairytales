@@ -1,0 +1,106 @@
+"""Mystical Bees chapter for Adventures of Fairytale, same style as 42_the_mystic_harvest.
+Usage: python3 mb_quests.py <ftbquests/quests dir>"""
+import os, re, sys, random
+Q = sys.argv[1]; CH = os.path.join(Q, 'chapters'); FN = '44_storm_and_pollen'
+existing = set()
+for f in os.listdir(CH):
+    if f.startswith(FN): continue
+    existing |= set(re.findall(r'\bid: "([0-9A-F]{16})"', open(os.path.join(CH, f)).read()))
+existing |= set(re.findall(r'\bid: "([0-9A-F]{16})"', open(os.path.join(Q, 'chapter_groups.snbt')).read()))
+rnd = random.Random(20261129)
+def nid():
+    while True:
+        s = rnd.choice('1234567') + ''.join(rnd.choice('0123456789ABCDEF') for _ in range(15))
+        if s not in existing: existing.add(s); return s
+def esc(s): return s.replace('\\', '\\\\').replace('"', '\\"')
+MB, MA = 'mysticalbees:', 'mysticalagriculture:'
+# title, icon, [(task item, count)], description, (reward item, count), xp
+QUESTS = [
+ ("Bloom Pollen", MB+"bloom_pollen", [(MB+"bloom_pollen", 4)],
+  "Plain bees that pollinate Inferium crops sometimes leave Bloom Pollen at harvest. Keep a hive within 6 blocks of the crops.",
+  ("productivebees:honey_treat", 8), 80),
+ ("Honeybloom", MA+"honeybloom_seeds", [(MA+"honeybloom_seeds", 1)],
+  "Infuse Inferium seeds with Bloom Pollen, honeycomb and Prudentium. Plain bees on Honeybloom leave Bloom Pollen more often.",
+  (MA+"inferium_essence", 32), 100),
+ ("The Honeybloom Bee", MB+"nursery_wax", [(MB+"nursery_wax", 4)],
+  "Breed an Inferium Bee with a Mason Bee and give it a Honeybloom Flower. Its combs spin into Nursery Wax.",
+  ("minecraft:honeycomb_block", 4), 120),
+ ("The Cross Stake", MB+"cross_stake", [(MB+"cross_stake", 1)],
+  "Plant it among crops. Within 3 blocks, only the one bee a cross needs may visit, and it must come back more than once.",
+  ("minecraft:copper_block", 4), 120),
+ ("Charged Pollen", MB+"charged_pollen", [(MB+"charged_pollen", 2)],
+  "A Redstone Bee on Iron crops near a Cross Stake. Two visits each, then harvest them grown.",
+  ("minecraft:redstone_block", 4), 150),
+ ("Stormbloom", MA+"stormbloom_seeds", [(MA+"stormbloom_seeds", 1)],
+  "Infuse Redstone seeds with Charged Pollen, Bloom Pollen, Iron and Imperium essence.",
+  (MA+"fertilized_essence", 8), 180),
+ ("The Storm Bee", MB+"storm_resin", [(MB+"storm_resin", 4)],
+  "Breed an Iron Bee with a Redstone Bee and give it a Stormbloom Flower. Its combs spin into Storm Resin.",
+  ("minecraft:lightning_rod", 2), 200),
+ ("Thunder Bell", MB+"thunder_bell", [(MB+"thunder_bell", 1)],
+  "Ring it to throw back every hostile mob around you and shock the closest ones. Cheap to make, and worth carrying.",
+  (MB+"storm_charge", 4), 200),
+ ("Warding Pollen", MB+"warding_pollen", [(MB+"warding_pollen", 2)],
+  "An Amethyst Bee on Obsidian crops near a Cross Stake. Three visits each.",
+  ("minecraft:amethyst_block", 4), 250),
+ ("Wardlace", MA+"wardlace_seeds", [(MA+"wardlace_seeds", 1)],
+  "Infuse Obsidian seeds with Warding Pollen, Bloom Pollen, amethyst and Imperium essence.",
+  (MA+"prudentium_essence", 16), 300),
+ ("The Ward Bee", MB+"ward_resin", [(MB+"ward_resin", 4)],
+  "Breed an Amethyst Bee with an Obsidian Bee and give it a Wardlace Flower. Its combs spin into Ward Resin.",
+  ("minecraft:crying_obsidian", 4), 300),
+ ("Sovereign Pollen", MB+"sovereign_pollen", [(MB+"sovereign_pollen", 1)],
+  "A Storm Bee on Wardlace crops near a Cross Stake. Four visits each. The rarest pollen there is.",
+  ("minecraft:gold_block", 2), 400),
+ ("Crownflower", MA+"crownflower_seeds", [(MA+"crownflower_seeds", 1)],
+  "Infuse Wardlace seeds with Sovereign Pollen, Stormbloom and Supremium essence, Ward Resin and Bloom Pollen.",
+  (MA+"tertium_essence", 16), 500),
+ ("The Crown Bee", MB+"royal_resin", [(MB+"royal_resin", 2)],
+  "Breed a Storm Bee with a Ward Bee and give it a Crownflower Flower. Its combs spin into Royal Resin.",
+  ("minecraft:diamond", 4), 500),
+ ("Plate and Weave", MB+"stormforged_plate", [(MB+"stormforged_plate", 2), (MB+"wardweave", 2)],
+  "Plates from Storm Resin and Insanium, Wardweave from Ward Resin and Nursery Wax. Every Plating needs both.",
+  (MA+"imperium_essence", 8), 600),
+ ("Seal and Sigil", MB+"crown_sigil", [(MB+"royal_seal", 1), (MB+"crown_sigil", 1)],
+  "Press Royal Resin into a Royal Seal, then bind two seals into a Crown Sigil.",
+  ("minecraft:emerald_block", 2), 700),
+ ("The Storm Core", MB+"storm_core", [(MB+"storm_core", 1)],
+  "The Crown Sigil on the Infusion Altar, ringed by a Nether Star, an Echo Shard, Dragon's Breath and more. One for each piece you upgrade.",
+  ("minecraft:nether_star", 1), 800),
+ ("Stormcharged Arrows", MB+"stormcharged_arrow", [(MB+"stormcharged_arrow", 16)],
+  "An arrow and a Storm Charge make one. Fired from the Stormforged Longbow, they chain lightning between enemies.",
+  ("minecraft:spectral_arrow", 16), 800),
+ ("Stormforged", MB+"stormforged_chestplate", [(MB+"stormforged_chestplate", 1)],
+  "A Storm Core, a piece of Awakened Supremium gear and its Plating, at a Smithing Table. It keeps its enchantments and augments. Wear the full set and lightning answers every hostile that hurts you.",
+  (MB+"storm_core", 1), 1500),
+]
+out = ['{', '\tdefault_hide_dependency_lines: false', '\tdefault_quest_shape: ""', f'\tfilename: "{FN}"',
+       '\tgroup: "0367FDC07E543102"', f'\ticon: "{MB}stormforged_sword"', f'\tid: "{nid()}"', '\torder_index: 9',
+       '\tquest_links: [ ]', '\tquests: [']
+prev = None
+for i, (title, icon, tasks, desc, (ritem, rcount), xp) in enumerate(QUESTS):
+    qid = nid(); last = i == len(QUESTS) - 1
+    q = ['\t\t{']
+    if prev: q.append(f'\t\t\tdependencies: ["{prev}"]')
+    q += [f'\t\t\tdescription: ["{esc(desc)}"]', f'\t\t\ticon: "{icon}"', f'\t\t\tid: "{qid}"', '\t\t\trewards: [',
+          '\t\t\t\t{', f'\t\t\t\t\tcount: {rcount}', f'\t\t\t\t\tid: "{nid()}"', f'\t\t\t\t\titem: "{ritem}"', '\t\t\t\t\ttype: "item"', '\t\t\t\t}',
+          '\t\t\t\t{', f'\t\t\t\t\tid: "{nid()}"', '\t\t\t\t\ttype: "xp"', f'\t\t\t\t\txp: {xp}', '\t\t\t\t}', '\t\t\t]']
+    tl = []
+    for item, n in tasks:
+        t = ['\t\t\t\t{', '\t\t\t\t\tconsume_items: false']
+        if n > 1: t.append(f'\t\t\t\t\tcount: {n}L')
+        t += [f'\t\t\t\t\tid: "{nid()}"', f'\t\t\t\t\titem: "{item}"', '\t\t\t\t\ttype: "item"', '\t\t\t\t}']
+        tl.append(t)
+    if len(tl) == 1:
+        t = tl[0]; q.append('\t\t\ttasks: [{'); q += [l[1:] for l in t[1:-1]]; q.append('\t\t\t}]')
+    else:
+        q.append('\t\t\ttasks: [');
+        for t in tl: q += t
+        q.append('\t\t\t]')
+    q += [f'\t\t\ttitle: "{esc(title)}"', f'\t\t\tx: {2.0 * i}d', '\t\t\ty: 0.0d', f'\t\t\tshape: "{"diamond" if last else "circle"}"']
+    if last: q.append('\t\t\tsize: 1.5d')
+    q.append('\t\t}')
+    out += q; prev = qid
+out += ['\t]', '\tsubtitle: ["Mystical Bees, from the first pollen to the storm."]', '\ttitle: "Storm and Pollen"', '}']
+open(os.path.join(CH, FN + '.snbt'), 'w').write('\n'.join(out) + '\n')
+print(len(QUESTS), 'quests ->', FN)
