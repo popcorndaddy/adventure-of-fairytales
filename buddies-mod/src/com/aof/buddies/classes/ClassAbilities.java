@@ -73,8 +73,8 @@ public class ClassAbilities {
     // ---------------------------------------------------------------- the seven abilities
 
     private static boolean secondWind(ServerPlayer p) {
-        p.heal(4f);
-        p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 0));
+        p.heal(6f);
+        p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0));
         ServerLevel l = p.serverLevel();
         l.sendParticles(ParticleTypes.HEART, p.getX(), p.getY() + 1.2, p.getZ(), 8, 0.5, 0.5, 0.5, 0.1);
         l.playSound(null, p.blockPosition(), SoundEvents.PLAYER_BREATH, SoundSource.PLAYERS, 1f, 1.2f);
@@ -84,9 +84,9 @@ public class ClassAbilities {
 
     private static boolean rally(ServerPlayer p) {
         ServerLevel l = p.serverLevel();
-        for (ServerPlayer o : l.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(8), x -> !x.isSpectator())) {
-            o.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 160, 0));
-            o.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 160, 0));
+        for (ServerPlayer o : l.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(10), x -> !x.isSpectator())) {
+            o.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 200, 0));
+            o.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 200, 1));
             l.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, o.getX(), o.getY() + 1, o.getZ(), 12, 0.4, 0.6, 0.4, 0.2);
         }
         for (int i = 0; i < 40; i++) {
@@ -99,7 +99,7 @@ public class ClassAbilities {
     }
 
     private static boolean huntersMark(ServerPlayer p) {
-        Vec3 eye = p.getEyePosition(), end = eye.add(p.getLookAngle().scale(32));
+        Vec3 eye = p.getEyePosition(), end = eye.add(p.getLookAngle().scale(48));
         BlockHitResult wall = p.level().clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
         if (wall.getType() != HitResult.Type.MISS) end = wall.getLocation();
         EntityHitResult hit = ProjectileUtil.getEntityHitResult(p, eye, end, p.getBoundingBox().expandTowards(end.subtract(eye)).inflate(1),
@@ -108,8 +108,8 @@ public class ClassAbilities {
             bar(p, Component.literal("Look at a creature to mark it."), 0xA39C8C);
             return false;
         }
-        target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200, 0));
-        target.getPersistentData().putLong(MARK, p.level().getGameTime() + 200);
+        target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 300, 0));
+        target.getPersistentData().putLong(MARK, p.level().getGameTime() + 300);
         ServerLevel l = p.serverLevel();
         l.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY() + target.getBbHeight() + 0.3, target.getZ(), 16, 0.3, 0.2, 0.3, 0.2);
         l.playSound(null, target.blockPosition(), SoundEvents.CROSSBOW_LOADING_END, SoundSource.PLAYERS, 1f, 1.4f);
@@ -188,10 +188,15 @@ public class ClassAbilities {
         for (BlockPos b : BlockPos.betweenClosed(c.offset(-7, -2, -7), c.offset(7, 2, 7))) {
             BlockState s = l.getBlockState(b);
             if (s.getBlock() instanceof CropBlock crop && !crop.isMaxAge(s)) {
-                l.setBlock(b, crop.getStateForAge(Math.min(crop.getMaxAge(), crop.getAge(s) + 1)), 2);
+                l.setBlock(b, crop.getStateForAge(Math.min(crop.getMaxAge(), crop.getAge(s) + 2)), 2);
                 l.sendParticles(ParticleTypes.HAPPY_VILLAGER, b.getX() + 0.5, b.getY() + 0.5, b.getZ() + 0.5, 4, 0.3, 0.3, 0.3, 0);
                 grown++;
             }
+        }
+        for (net.minecraft.world.entity.AgeableMob a : l.getEntitiesOfClass(net.minecraft.world.entity.AgeableMob.class, p.getBoundingBox().inflate(8), net.minecraft.world.entity.AgeableMob::isBaby)) {
+            a.setAge(0);
+            l.sendParticles(ParticleTypes.HAPPY_VILLAGER, a.getX(), a.getY() + 0.5, a.getZ(), 6, 0.3, 0.3, 0.3, 0);
+            grown++;
         }
         if (grown == 0) { bar(p, Component.literal("Nothing nearby is growing."), 0xA39C8C); return false; }
         l.playSound(null, c, SoundEvents.BONE_MEAL_USE, SoundSource.PLAYERS, 1f, 0.9f);
@@ -205,7 +210,7 @@ public class ClassAbilities {
     private static boolean prospectorsSense(ServerPlayer p) {
         ServerLevel l = p.serverLevel();
         BlockPos c = p.blockPosition();
-        long until = l.getGameTime() + 120;
+        long until = l.getGameTime() + 160;
         int found = 0;
         for (BlockPos b : BlockPos.betweenClosed(c.offset(-11, -11, -11), c.offset(11, 11, 11))) {
             if (found >= 60) break;
@@ -230,9 +235,9 @@ public class ClassAbilities {
 
     private static boolean vanish(ServerPlayer p) {
         ServerLevel l = p.serverLevel();
-        p.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 80, 0, false, false, true));
-        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 80, 0, false, false, true));
-        p.getPersistentData().putLong(HIDDEN, l.getGameTime() + 80);
+        p.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 120, 0, false, false, true));
+        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 120, 1, false, false, true));
+        p.getPersistentData().putLong(HIDDEN, l.getGameTime() + 120);
         loseTrail(p);
         l.sendParticles(ParticleTypes.LARGE_SMOKE, p.getX(), p.getY() + 0.8, p.getZ(), 30, 0.4, 0.6, 0.4, 0.02);
         l.playSound(null, p.blockPosition(), SoundEvents.ILLUSIONER_MIRROR_MOVE, SoundSource.PLAYERS, 1f, 1f);
@@ -286,7 +291,7 @@ public class ClassAbilities {
     public void onHurt(LivingHurtEvent e) {
         LivingEntity t = e.getEntity();
         if (t.level().isClientSide || !t.getPersistentData().contains(MARK)) return;
-        if (t.level().getGameTime() < t.getPersistentData().getLong(MARK)) e.setAmount(e.getAmount() * 1.15f);
+        if (t.level().getGameTime() < t.getPersistentData().getLong(MARK)) e.setAmount(e.getAmount() * 1.25f);
         else t.getPersistentData().remove(MARK);
     }
 

@@ -69,7 +69,7 @@ final class AbilityPreview {
             int hx = cx + (int) (Mth.sin(i * 2.1f) * s * 0.8f), hy = floor - s * 2 - (int) (k * s * 1.2f);
             small(g, f, "❤", hx, hy, 0.9f, alpha(0xFF5A6A, 1 - k));
         }
-        int hearts = used ? Math.min(5, 3 + (int) ((t - 0.3f) * 10)) : 3;   // health row, 3 -> 5 hearts
+        int hearts = used ? Math.min(6, 3 + (int) ((t - 0.3f) * 12)) : 3;   // health row, 3 -> 6 hearts
         for (int i = 0; i < 10; i++)
             small(g, f, "❤", x + 6 + i * 7, floor + 2, 0.75f, i < hearts ? 0xFFFF4040 : 0xFF3A2A2A);
         if (used && t < 0.6f) label(g, f, "+3 ❤  Regeneration", cx, floor - s * 2 - 8, 0xFFFF9BA8);
@@ -117,7 +117,7 @@ final class AbilityPreview {
         }
         if (t > 0.72f) {
             float k = (t - 0.72f) / 0.28f;
-            label(g, f, "+15% damage", zx, floor - s * 2 - 18 - (int) (k * 8), alpha(0xFF6050, 1 - k * 0.7f));
+            label(g, f, "+25% damage", zx, floor - s * 2 - 18 - (int) (k * 8), alpha(0xFF6050, 1 - k * 0.7f));
         }
     }
 
@@ -146,7 +146,7 @@ final class AbilityPreview {
     private static void farmer(GuiGraphics g, Minecraft mc, int x, int w, int floor, int s, float t) {
         player(g, mc, x + w / 6, floor, s, -60);
         int tile = Math.max(10, Math.min(18, (w - w / 3) / 6));
-        int stage = t < 0.3f ? 3 : 4;                              // one stage
+        int stage = t < 0.3f ? 3 : 5;                              // two stages
         for (int i = 0; i < 5; i++) {
             int tx = x + w / 3 + i * (tile + 2), ty = floor - tile;
             g.blit(new ResourceLocation("minecraft", "textures/block/farmland_moist.png"), tx, floor, tile, 3, 0, 0, 16, 3, 16, 16);
