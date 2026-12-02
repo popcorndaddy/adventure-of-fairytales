@@ -11,6 +11,17 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.6.0
+
+- **Vel'Mara: the Tide Villages.** Glass-domed villages on the deep-ocean floor:
+  - **Getting in:** swim to the door in the glass. Water can't follow you through it, so you step into dry air.
+  - **The main dome:** a coral-coloured town of round houses, villagers, garden channels, sea lanterns and a lighthouse tower with the Tide Charter.
+  - **More domes:** glass tunnels lead to a garden dome and a market dome.
+  - **Outside:** a working conduit shrine lets you breathe in the water around the village, among coral reefs and kelp forests.
+  - **Finding one:** `/locate structure aof_buddies:tide_village`
+- Fixed: grass in every structure was placed as only the bottom half of tall grass. It's now short grass.
+- Buddies & Bosses 1.10.0.
+
 ## New in 1.5.4
 
 - **Fallen titans.** Rare remains of a giant that died on its back long ago, in forests, taiga and plains, with desert and snowbound versions:
@@ -30,6 +41,7 @@ To play together, use World Host (included) or a LAN world.
   | Dragon remains (any version) | `/locate structure #aof_buddies:dragon_remains` |
   | Fallen titan (any version) | `/locate structure #aof_buddies:fallen_titan` |
   | Any camp | `/locate structure #aof_buddies:knight_camps` |
+  | Tide Village | `/locate structure aof_buddies:tide_village` |
   | Any of them | `/locate structure #aof_buddies:all` |
 
   The individual versions also work, such as `aof_buddies:dragon_desert` or `aof_buddies:titan_snowy`.

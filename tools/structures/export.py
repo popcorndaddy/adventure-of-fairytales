@@ -6,7 +6,7 @@ DIRS = {'north': (0, 0, -1), 'south': (0, 0, 1), 'west': (-1, 0, 0), 'east': (1,
 OPP = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east'}
 MC = {k: v[1] for k, v in ((v[0], (v[0], v[1])) for v in BYID.values())}
 NAME = {i: v[0] for i, v in BYID.items()}
-FULL_NON = {'snow', 'dead_bush', 'soul_lantern', 'deck', 'fence', 'chain', 'lantern', 'window', 'door', 'vine', 'lichen', 'carpet', 'roof_moss', 'lily', 'flower_p',
+FULL_NON = {'door_w', 'twist', 'twist_top', 'petals', 'azalea', 'seagrass', 'kelp', 'kelp_top', 'f_tube', 'f_brain', 'f_horn', 'pickle', 'conduit', 'snow', 'dead_bush', 'soul_lantern', 'deck', 'fence', 'chain', 'lantern', 'window', 'door', 'vine', 'lichen', 'carpet', 'roof_moss', 'lily', 'flower_p',
             'flower_y', 'flower_r', 'fern', 'candle', 'pot', 'ladder', 'cobweb', 'water', 'crop', 'campfire', 'bed', 'lectern',
             'anvil', 'brewing', 'cauldron', 'chest', 'banner', 'shroom_cap', 'glass_p'}
 STAIRS = {'roof', 'roof2', 'roof_mg', 'roof_ch'}
@@ -42,7 +42,9 @@ ENTITY = {
     'horse_white': {'id': 'minecraft:horse', 'Variant': 0}, 'horse_brown': {'id': 'minecraft:horse', 'Variant': 3},
     'horse_black': {'id': 'minecraft:horse', 'Variant': 4, 'SaddleItem': _item('minecraft:saddle')},
     'horse_chestnut': {'id': 'minecraft:horse', 'Variant': 2},
-    'cow': {'id': 'minecraft:cow'}, 'sheep': {'id': 'minecraft:sheep', 'Color': Byte(0)},
+    'cow': {'id': 'minecraft:cow'},
+    **{f'villager_{k}': {'id': 'minecraft:villager', 'VillagerData': {'profession': f'minecraft:{p}', 'level': 2, 'type': 'minecraft:swamp'}}
+       for k, p in (('fisher', 'fisherman'), ('library', 'librarian'), ('map', 'cartographer'), ('temple', 'cleric'))}, 'sheep': {'id': 'minecraft:sheep', 'Color': Byte(0)},
 }
 def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=None):
     books = books or ['hollow', 'lookout', 'library']
@@ -51,7 +53,8 @@ def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=Non
     name = np.vectorize(lambda i: NAME.get(int(i), None))
     def at(x, y, z):
         if 0 <= x < X and 0 <= y < Y and 0 <= z < Z:
-            v = int(g[x, y, z]); return NAME.get(v) if v else None
+            v = int(g[x, y, z]); n_ = NAME.get(v) if v else None
+            return None if n_ == 'airx' else n_
         return '__out'
     def solid(n): return n is not None and n != '__out' and n not in FULL_NON and n not in STAIRS
     palette = []; pindex = {}
@@ -88,8 +91,8 @@ def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=Non
         elif n in ('bone', 'bone_x', 'bone_z'): p = {'axis': {'bone': 'y', 'bone_x': 'x', 'bone_z': 'z'}[n]}
         elif n == 'soul_lantern': p = {'hanging': solid(at(x, y + 1, z)) and not solid(at(x, y - 1, z)), 'waterlogged': False}
         elif n == 'lantern': p = {'hanging': at(x, y + 1, z) in ('chain',) or (solid(at(x, y + 1, z)) and not solid(at(x, y - 1, z)) and at(x, y - 1, z) not in ('deck', 'fence')), 'waterlogged': False}
-        elif n == 'door':
-            lower = at(x, y - 1, z) != 'door'
+        elif n in ('door', 'door_w'):
+            lower = at(x, y - 1, z) != n
             face = 'north'
             for d, (dx, dy, dz) in DIRS.items():
                 if at(x + dx, y, z + dz) is None and at(x - dx, y, z - dz) is None: face = d; break
@@ -128,6 +131,10 @@ def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=Non
         elif n == 'water': p = {'level': 0}
         elif n == 'wood_moss': p = {'waterlogged': False}
         elif n == 'snow': p = {'layers': 1}
+        elif n == 'lbarrel':
+            p = {'facing': 'up', 'open': False}
+            t = chests.get((x, y, z), 'house'); nbt = {'LootTable': f'aof_buddies:chests/{prefix}/{t}', 'id': 'minecraft:barrel'}
+        elif n == 'petals': p = {'facing': 'north', 'flower_amount': 3}
         elif n == 'roof_moss' or n == 'carpet' or n in ('flower_p', 'flower_y', 'flower_r', 'fern', 'lily', 'pot', 'cobweb', 'shroom_cap', 'glass_p'): p = {}
         e = {'pos': [x, y, z], 'state': state(mc, p)}
         if nbt: e['nbt'] = nbt
