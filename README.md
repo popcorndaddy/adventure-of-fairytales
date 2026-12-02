@@ -11,6 +11,30 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.5.4
+
+- **Fallen titans.** Rare remains of a giant that died on its back long ago, in forests, taiga and plains, with desert and snowbound versions:
+  - a huge skull rolled upright, with a den inside guarded by skeletons (in through the gap in its teeth)
+  - a ribcage arching up like a cathedral
+  - one hand still reaching for the sky
+  - its bronze sword, gone green, driven into the earth, with a pilgrim's shrine at its foot
+- Fixed: the Feywood Village cellar spawner no longer leaves a stray cave spider stuck inside it.
+- **Finding structures.** Every structure can be found with `/locate structure`:
+
+  | Structure | Command |
+  |---|---|
+  | Feywood Village | `/locate structure aof_buddies:feywood_village` |
+  | Knight camp | `/locate structure aof_buddies:knight_camp` |
+  | Abandoned camp | `/locate structure aof_buddies:abandoned_camp` |
+  | Deserter camp | `/locate structure aof_buddies:deserter_camp` |
+  | Dragon remains (any version) | `/locate structure #aof_buddies:dragon_remains` |
+  | Fallen titan (any version) | `/locate structure #aof_buddies:fallen_titan` |
+  | Any camp | `/locate structure #aof_buddies:knight_camps` |
+  | Any of them | `/locate structure #aof_buddies:all` |
+
+  The individual versions also work, such as `aof_buddies:dragon_desert` or `aof_buddies:titan_snowy`.
+- Buddies & Bosses 1.9.2.
+
 ## New in 1.5.3
 
 - **Dragon remains.** A rare ruin found in plains, meadows and savannas, with sun-bleached versions in deserts and badlands and snowbound versions in snowy plains and taiga. A slain dragon lies half-sunk in a hollow:

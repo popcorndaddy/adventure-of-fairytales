@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "aof_buddies:titan_meadow",
+    "aof_buddies:titan_desert",
+    "aof_buddies:titan_snowy"
+  ]
+}

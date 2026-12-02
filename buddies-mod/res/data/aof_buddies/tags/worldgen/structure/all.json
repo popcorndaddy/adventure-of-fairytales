@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "aof_buddies:feywood_village",
+    "aof_buddies:knight_camp",
+    "aof_buddies:abandoned_camp",
+    "aof_buddies:deserter_camp",
+    "aof_buddies:dragon_meadow",
+    "aof_buddies:dragon_desert",
+    "aof_buddies:dragon_snowy",
+    "aof_buddies:titan_meadow",
+    "aof_buddies:titan_desert",
+    "aof_buddies:titan_snowy"
+  ]
+}

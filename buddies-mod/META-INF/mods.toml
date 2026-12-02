@@ -4,10 +4,10 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="aof_buddies"
-version="1.9.0"
+version="1.9.2"
 displayName="AOF: Buddies and Bosses"
 authors="Adventures of Fairytale"
-description='''The characters, bosses and places of Adventures of Fairytale: the Bunny Courier, the Leafy Traveler, knights, the Gate Knight, the Feywood Village, the knight camps and the dragon remains.'''
+description='''The characters, bosses and places of Adventures of Fairytale: the Bunny Courier, the Leafy Traveler, knights, the Gate Knight, the Feywood Village, the knight camps, the dragon remains and the fallen titans.'''
 
 [[dependencies.aof_buddies]]
     modId="forge"

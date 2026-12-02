@@ -114,6 +114,11 @@ for n, mc, c, g in [
     ('snow', 'minecraft:snow', (245, 248, 252), False),
     ('snow_block', 'minecraft:snow_block', (240, 244, 250), False),
     ('packed_ice', 'minecraft:packed_ice', (150, 180, 230), False),
+    ('cu_w', 'minecraft:weathered_cut_copper', (108, 162, 140), False),
+    ('cu_o', 'minecraft:oxidized_cut_copper', (82, 170, 150), False),
+    ('cu_e', 'minecraft:exposed_cut_copper', (160, 128, 100), False),
+    ('cu_ob', 'minecraft:oxidized_copper', (78, 160, 140), False),
+    ('grip', 'minecraft:stripped_dark_oak_log', (70, 52, 36), False),
     ('soul_lantern', 'minecraft:soul_lantern', (90, 200, 210), True),
 ]:
     blk(n, mc, c, g)

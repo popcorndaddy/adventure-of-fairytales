@@ -143,7 +143,8 @@ def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=Non
     for (sx, sy, sz, eid) in meta['spawns']:
         sy -= origin_y_crop
         e = ENTITY.get(eid, {'id': eid}) if ':' not in eid else {'id': eid}
-        if eid not in ENTITY and ':' not in eid: continue          # markers for mobs that don't exist yet (knights)
+        if eid not in ENTITY and ':' not in eid: continue
+        if 0 <= sy < Y and NAME.get(int(g[int(sx), int(sy), int(sz)])) == 'spawner': continue   # a spawner's mob, not a placed entity          # markers for mobs that don't exist yet (knights)
         if e is None: continue
         e = dict(e); e['PersistenceRequired'] = Byte(1)
         e['Pos'] = [float(sx) + .5, float(sy), float(sz) + .5]

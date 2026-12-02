@@ -2,7 +2,7 @@
 import numpy as np, math, random
 from PIL import Image, ImageDraw, ImageFilter
 from blocks import BYID
-THIN = {'stand': .4, 'bars': .2, 'tall_grass': .3, 'skull': .5, 'trapdoor': 1, 'chain': .18, 'fence': .26, 'lantern': .42, 'candle': .2, 'pot': .45, 'flower_p': .18, 'flower_y': .18, 'flower_r': .18, 'fern': .3, 'dead_bush': .3, 'soul_lantern': .42}
+THIN = {'stand': .4, 'spawner': 1, 'bars': .2, 'tall_grass': .3, 'skull': .5, 'trapdoor': 1, 'chain': .18, 'fence': .26, 'lantern': .42, 'candle': .2, 'pot': .45, 'flower_p': .18, 'flower_y': .18, 'flower_r': .18, 'fern': .3, 'dead_bush': .3, 'soul_lantern': .42}
 SLAB = {'deck': .5, 'carpet': .07, 'lily': .07, 'roof_moss': .07, 'lichen': .06, 'vine': 1.0}
 NONSOLID = set(THIN) | set(SLAB) | {'water', 'vine', 'lichen', 'window', 'shroom_cap'}
 def render(g, cam, look, W=1600, H=900, fov=62, sky=((40, 30, 80), (230, 150, 150)), fog=(150, 110, 150), fogd=160, ambient=1.0):
@@ -18,6 +18,9 @@ def render(g, cam, look, W=1600, H=900, fov=62, sky=((40, 30, 80), (230, 150, 15
     for i, v in BYID.items():
         if v[0] not in NONSOLID: solid |= (g == i)
     def occ(x, y, z): return 0 <= x < X and 0 <= y < Y and 0 <= z < Z and solid[x, y, z]
+    # crude skylight: a face whose open neighbour has something solid somewhere above it sits in shade
+    cov = np.zeros(g.shape, bool); cov[:, :-1, :] = np.flip(np.logical_or.accumulate(np.flip(solid[:, 1:, :], 1), 1), 1)
+    def shaded(x, y, z): return 0 <= x < X and 0 <= y < Y and 0 <= z < Z and cov[x, y, z]
     faces = []
     rnd = random.Random(3)
     xs, ys, zs = np.nonzero(g)
@@ -39,7 +42,8 @@ def render(g, cam, look, W=1600, H=900, fov=62, sky=((40, 30, 80), (230, 150, 15
             if n[0]: xx = x1 if n[0] > 0 else x0; q = [(xx, y0, z0), (xx, y1, z0), (xx, y1, z1), (xx, y0, z1)]
             elif n[1]: yy = y1 if n[1] > 0 else y0; q = [(x0, yy, z0), (x1, yy, z0), (x1, yy, z1), (x0, yy, z1)]
             else: zz = z1 if n[2] > 0 else z0; q = [(x0, y0, zz), (x1, y0, zz), (x1, y1, zz), (x0, y1, zz)]
-            faces.append((np.linalg.norm(cam - c), q, col, shade * jit, glows, name))
+            sh_ = .5 if shaded(*nb) and n != (0, -1, 0) else 1
+            faces.append((np.linalg.norm(cam - c), q, col, shade * jit * sh_, glows, name))
     faces.sort(key=lambda t: -t[0])
     for dist, q, col, shade, glows, name in faces:
         pts = []
