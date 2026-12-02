@@ -21,7 +21,7 @@ C = 78 + P
 shots = {
   'approach': dict(cam=(C - 40, 11, C + 92), look=(C, 46, C), fov=64),
   'bridge':   dict(cam=(C - 30, 34, C + 40), look=(C + 6, 36, C - 4), fov=72),
-  'top':      dict(cam=(C + 18, 101, C + 22), look=(C - 10, 92, C - 12), fov=75),
+  'top':      dict(cam=(C + 30, 104, C + 34), look=(C + 2, 92, C + 2), fov=62),
   'hollow':   dict(cam=(C - 2.2, 12.6, C + 3.5), look=(C + 2, 11.5, C - 2), fov=85),
   'aerial':   dict(cam=(C + 120, 110, C + 110), look=(C, 40, C), fov=48),
 }

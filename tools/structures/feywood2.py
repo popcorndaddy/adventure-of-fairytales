@@ -312,33 +312,57 @@ def hollow(w, t, door_a):
         if w.get(x, cy + 5, z) == 0 and w.rnd.random() < .5: w.put(x, cy + 5, z, 'cobweb')
     w.put(ox + 1, cy + 3, oz + 2, 'lantern')
 
-def observatory(w, t, y):
-    """Above the canopy: an octagonal room under a violet glass dome, a brass telescope, the village's best chest."""
-    ox, oz = t.centre(t.top)
-    for yy in range(t.top, y):                               # the trunk carries on as a ladder pillar
+def observatory(w, t, y=None):
+    """The reward at the top: a wooden lookout nested in the crown of the great tree, centred on the canopy,
+    with a shingled cone roof, open sides, lanterns on the eaves, a telescope, a lectern and the best chest."""
+    # centre on the canopy mass above the trunk top, and find the leaf surface there
+    ys, = np.nonzero(np.isin(w.g, list(LEAVES)).any(axis=(0, 2)))
+    xs_, _, zs_ = np.nonzero(np.isin(w.g[:, t.top:, :], list(LEAVES)))
+    near = np.hypot(xs_ - t.cx, zs_ - t.cz) < 26
+    ox, oz = float(np.mean(xs_[near])), float(np.mean(zs_[near]))
+    col = np.isin(w.g[int(ox) - 2:int(ox) + 3, :, int(oz) - 2:int(oz) + 3], list(LEAVES)).any(axis=(0, 2))
+    surface = int(np.nonzero(col)[0].max())
+    y = surface - 3                                         # sunk into the leaves so it sits in a nest
+    tx, tz = t.centre(t.top)
+    for yy in range(t.top, y):                              # trunk continues up as a ladder pillar
+        k = (yy - t.top) / max(1, y - t.top); px, pz = tx + (ox - tx) * k, tz + (oz - tz) * k
         for dx in (-1, 0, 1):
-            for dz in (-1, 0, 1): w.put(ox + dx, yy, oz + dz, 'log_do')
-        w.put(ox + 2, yy, oz, 'ladder')
-    R = 6
-    for x in range(int(ox - R - 3), int(ox + R + 4)):
-        for z in range(int(oz - R - 3), int(oz + R + 4)):
-            d = max(abs(x - ox), abs(z - oz), (abs(x - ox) + abs(z - oz)) / 1.42)
-            if d <= R + 2.5: w.put(x, y, z, 'deck' if d > R else 'plank_do')
-            if R + 1.5 < d <= R + 2.5: w.put(x, y + 1, z, 'fence')
-            if R - .5 < d <= R:
-                for yy in range(y + 1, y + 4): w.put(x, yy, z, 'frame' if (x + z) % 3 == 0 else 'window')
-    for x in range(int(ox - R - 1), int(ox + R + 2)):            # dome
-        for z in range(int(oz - R - 1), int(oz + R + 2)):
-            for k in range(0, R + 1):
-                q = ((x - ox) ** 2 + (z - oz) ** 2) / (R * R) + (k / (R * .8)) ** 2
-                if .78 < q <= 1.05: w.put(x, y + 4 + k, z, 'glass_p' if (x + z + k) % 5 else 'amethyst')
-    w.clear(ox + 2, y, oz)
-    # telescope on a tripod, aimed at the sky through an opening in the dome
-    for k in range(5): w.put(ox - 2 + k * .6, y + 2 + k * .8, oz - 2 + k * .3, 'copper')
-    for dx, dz in ((-3, -3), (-1, -3), (-2, -1)): w.put(ox + dx, y + 1, oz + dz, 'fence')
-    w.put(ox + 2, y + 1, oz + 3, 'lectern'); w.chest(ox - 3, y + 1, oz + 3, 'observatory')
-    w.put(ox + 3, y + 1, oz - 3, 'bookshelf'); w.put(ox + 3, y + 2, oz - 3, 'candle')
-    w.put(ox, y + 1 + R + 3, oz, 'chain'); w.put(ox, y + R + 3, oz, 'lantern')
+            for dz in (-1, 0, 1): w.put(px + dx, yy, pz + dz, 'log_do')
+        w.put(px + 2, yy, pz, 'ladder')
+    R = 5
+    def octd(x, z): return max(abs(x - ox), abs(z - oz), (abs(x - ox) + abs(z - oz)) / 1.42)
+    for x in range(int(ox - R - 4), int(ox + R + 5)):
+        for z in range(int(oz - R - 4), int(oz + R + 5)):
+            d = octd(x, z)
+            for yy in range(y + 1, y + 7):                  # clear the leaves inside the lookout
+                if d <= R + 1: w.clear(x, yy, z)
+            if d <= R + 1.5: w.put(x, y, z, 'plank_do' if d <= R - .5 else 'deck')
+            if R + .5 < d <= R + 1.5: w.put(x, y + 1, z, 'fence')
+    # eight log posts and a beam ring
+    for k in range(8):
+        a = k * math.pi / 4 + math.pi / 8
+        px, pz = ox + math.cos(a) * R, oz + math.sin(a) * R
+        for yy in range(y + 1, y + 6): w.put(px, yy, pz, 'log_sp')
+        w.put(px + math.cos(a) * .9, y + 4, pz + math.sin(a) * .9, 'chain'); w.put(px + math.cos(a) * .9, y + 3, pz + math.sin(a) * .9, 'lantern')
+    # shingled cone roof with a deep overhang and moss
+    H = 9
+    for x in range(int(ox - R - 4), int(ox + R + 5)):
+        for z in range(int(oz - R - 4), int(oz + R + 5)):
+            d = octd(x, z)
+            for k in range(H):
+                rr = (R + 2.5) * (1 - k / H)
+                if rr - 1.3 < d <= rr:
+                    b = 'roof' if (k + int(d)) % 3 == 0 else 'roof2'
+                    if w.rnd.random() < .12: b = 'roof_ms'
+                    w.put(x, y + 6 + k, z, b)
+    w.put(ox, y + 6 + H, oz, 'log_sp'); w.put(ox, y + 7 + H, oz, 'lantern')
+    w.put(ox, y + 5 + H, oz, 'chain'); w.put(ox, y + 4 + H - 1, oz, 'chain'); w.put(ox, y + 5, oz, 'lantern')
+    # telescope on a tripod pointing out over the forest, lectern, best chest, a bench
+    for k in range(5): w.put(ox + 1 + k * .7, y + 2 + k * .45, oz - 1 - k * .4, 'copper')
+    for dx, dz in ((0, -1), (2, -1), (1, 1)): w.put(ox + dx, y + 1, oz + dz, 'fence')
+    w.put(ox - 2, y + 1, oz + 2, 'lectern'); w.chest(ox - 3, y + 1, oz - 1, 'observatory')
+    w.put(ox - 3, y + 1, oz, 'barrel'); w.put(ox + 2, y + 1, oz + 3, 'bookshelf'); w.put(ox + 2, y + 2, oz + 3, 'candle')
+    w.lookout = (ox, y, oz)
 
 # ---------------------------------------------------------------- the village
 
@@ -405,7 +429,7 @@ def generate(seed=11):
                     if math.hypot(x - ox, z - oz) < t.radius(y) + 2.6 and w.get(x, y, z) == 0: w.put(x, y, z, 'deck')
         bridge(w, pa, pb, sag=2.5 + math.hypot(pa[0] - pb[0], pa[2] - pb[2]) / 14)
     hollow(w, great, door_a=1.9)
-    observatory(w, great, 96)
+    observatory(w, great)
 
     # hanging lanterns under canopies and decks
     placed = 0
