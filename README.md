@@ -11,6 +11,24 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.8.0
+
+- **Six castles**, each on its own rocky hill:
+  - **Hollowmere:** a hilltop keep with orange spires.
+  - **Thornwatch:** an overgrown ruin, haunted by skeletons and deserters.
+  - **Highspire:** a white fairytale castle with blue spires.
+  - **Ironhold:** a green-roofed royal castle with stables, a smithy and a training yard.
+  - **Grimfang:** a dark fortress under siege, with the deserters' camp below.
+  - **Kingsreach:** a walled castle-town of about 35 houses climbing to a castle on the hill, with a market, a church, a tavern, a river dock, farms and a windmill with Create sails.
+- **Every castle except the ruin is lived in:**
+  - Villagers work at their trades.
+  - Guards hold the walls and gates, and errant knights hand out bounties.
+  - Sworn swords can be hired.
+  - Kingsreach also has children, cats and iron golems.
+- **The gatehouses:** iron portcullises raised by Create gear mechanisms, with grand stairways up the hill.
+- **Finding them:** `/locate structure #aof_buddies:castles`, or a single castle such as `aof_buddies:kingsreach`.
+- Buddies & Bosses 1.13.0.
+
 ## New in 1.7.1
 
 - **The Butterfly Goddess.** A rare garden in cherry groves, flower forests and meadows:
@@ -74,6 +92,8 @@ To play together, use World Host (included) or a LAN world.
   | Tide Village | `/locate structure aof_buddies:tide_village` |
   | Drowned Cathedral | `/locate structure aof_buddies:drowned_cathedral` |
   | Great City of Vel'Mara | `/locate structure aof_buddies:great_city` |
+  | Any castle | `/locate structure #aof_buddies:castles` |
+  | Kingsreach (castle-town) | `/locate structure aof_buddies:kingsreach` |
   | Butterfly Goddess | `/locate structure aof_buddies:butterfly_goddess` |
   | Any Vel'Mara structure | `/locate structure #aof_buddies:velmara` |
   | Any of them | `/locate structure #aof_buddies:all` |

@@ -6,7 +6,7 @@ DIRS = {'north': (0, 0, -1), 'south': (0, 0, 1), 'west': (-1, 0, 0), 'east': (1,
 OPP = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east'}
 MC = {k: v[1] for k, v in ((v[0], (v[0], v[1])) for v in BYID.values())}
 NAME = {i: v[0] for i, v in BYID.items()}
-FULL_NON = {'plaque', 'pcandle', 'amethyst_cl', 'lilac', 'lilac_top', 'flower_w', 'lotv', 'bench', 'carpet_r', 'fire', 'pew', 'bell', 'door_w', 'twist', 'twist_top', 'petals', 'azalea', 'seagrass', 'kelp', 'kelp_top', 'f_tube', 'f_brain', 'f_horn', 'pickle', 'conduit', 'snow', 'dead_bush', 'soul_lantern', 'deck', 'fence', 'chain', 'lantern', 'window', 'door', 'vine', 'lichen', 'carpet', 'roof_moss', 'lily', 'flower_p',
+FULL_NON = {'cauldron', 'cog', 'cog_l', 'shaft', 'wbearing', 'sail', 'sail_frame', 'wwheel', 'portc', 'portc_top', 'slit', 'sconce', 'flag_red', 'flag_blue', 'flag_yellow', 'flag_green', 'flag_black', 'stairs_sb', 'plaque', 'pcandle', 'amethyst_cl', 'lilac', 'lilac_top', 'flower_w', 'lotv', 'bench', 'carpet_r', 'fire', 'pew', 'bell', 'door_w', 'twist', 'twist_top', 'petals', 'azalea', 'seagrass', 'kelp', 'kelp_top', 'f_tube', 'f_brain', 'f_horn', 'pickle', 'conduit', 'snow', 'dead_bush', 'soul_lantern', 'deck', 'fence', 'chain', 'lantern', 'window', 'door', 'vine', 'lichen', 'carpet', 'roof_moss', 'lily', 'flower_p',
             'flower_y', 'flower_r', 'fern', 'candle', 'pot', 'ladder', 'cobweb', 'water', 'crop', 'campfire', 'bed', 'lectern',
             'anvil', 'brewing', 'cauldron', 'chest', 'banner', 'shroom_cap', 'glass_p'}
 STAIRS = {'roof', 'roof2', 'roof_mg', 'roof_ch'}
@@ -51,6 +51,7 @@ ENTITY = {
     **{f'villager_{k}': {'id': 'minecraft:villager', 'VillagerData': {'profession': f'minecraft:{p}', 'level': 2, 'type': 'minecraft:swamp'}}
        for k, p in (('fisher', 'fisherman'), ('library', 'librarian'), ('map', 'cartographer'), ('temple', 'cleric'))}, 'sheep': {'id': 'minecraft:sheep', 'Color': Byte(0)},
 }
+META = {}
 def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=None, fill='minecraft:air'):
     books = books or ['hollow', 'lookout', 'library']
     g = g[:, origin_y_crop:, :]
@@ -79,6 +80,15 @@ def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=Non
         mc = OVERRIDE.get(n, BYID[int(g[x, y, z])][1]); p = {}; nbt = None
         if n in LEAF: p = {'persistent': True, 'distance': 1, 'waterlogged': False}
         elif n in ('log_do', 'log_sp', 'frame', 'frame_do', 'frame_mg', 'hay', 'qz_p'): p = {'axis': 'y'}
+        elif n in ('cog', 'cog_l', 'shaft'): p = {'axis': META.get((x, y, z), 'z')}
+        elif n in ('wbearing', 'sail', 'sail_frame', 'wwheel', 'sconce', 'flag_red', 'flag_blue', 'flag_yellow', 'flag_green', 'flag_black'):
+            p = {'facing': META.get((x, y, z), 'south')}
+            if n == 'sconce': p['lit'] = True
+        elif n in ('portc', 'portc_top'): p = {'facing': META.get((x, y, z), 'south'), 'part': 'top' if n == 'portc_top' else 'middle', 'open': False}
+        elif n == 'slit':
+            k = 0
+            while at(x, y - k - 1, z) == 'slit': k += 1
+            p = {'facing': META.get((x, y, z), 'south'), 'part': ['base', 'bottom', 'middle', 'top'][min(k, 3)]}
         elif n in ('deck', 'bench'): p = {'type': 'bottom', 'waterlogged': False}
         elif n in ('lilac', 'lilac_top'): p = {'half': 'upper' if n == 'lilac_top' else 'lower'}
         elif n == 'pcandle': p = {'candles': 4, 'lit': True, 'waterlogged': False}
@@ -148,7 +158,8 @@ def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=Non
         elif n == 'lbarrel':
             p = {'facing': 'up', 'open': False}
             t = chests.get((x, y, z), 'house'); nbt = {'LootTable': f'aof_buddies:chests/{prefix}/{t}', 'id': 'minecraft:barrel'}
-        elif n in ('furnace', 'blast'): p = {'facing': 'south', 'lit': False}
+        elif n in ('furnace', 'blast', 'smoker'): p = {'facing': 'south', 'lit': False}
+        elif n == 'loom': p = {'facing': 'south'}
         elif n == 'pew': p = {'type': 'bottom', 'waterlogged': True}
         elif n == 'bell': p = {'attachment': 'ceiling', 'facing': 'north', 'powered': False}
         elif n in ('f_tube', 'f_brain', 'f_horn', 'pickle'): p = {'waterlogged': True}
@@ -168,8 +179,16 @@ def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=Non
     ents = []
     for (sx, sy, sz, eid) in meta['spawns']:
         sy -= origin_y_crop
-        e = ENTITY.get(eid, {'id': eid}) if ':' not in eid else {'id': eid}
-        if eid not in ENTITY and ':' not in eid: continue
+        if eid.startswith('vill:') or eid.startswith('kid:'):                       # a villager with a trade (children have none yet)
+            prof = eid.split(':', 1)[1]
+            e = {'id': 'minecraft:villager', 'VillagerData': {'profession': f'minecraft:{prof}', 'level': 2, 'type': 'minecraft:plains'}, 'Xp': 10}
+            if eid.startswith('kid:'): e = {'id': 'minecraft:villager', 'Age': -24000, 'VillagerData': {'profession': 'minecraft:none', 'level': 1, 'type': 'minecraft:plains'}}
+        elif eid == 'guard': e = {'id': 'aof_buddies:errant_knight', 'GuardPost': Byte(1)}
+        elif eid == 'golem': e = {'id': 'minecraft:iron_golem', 'PlayerCreated': Byte(0)}
+        elif eid == 'cat': e = {'id': 'minecraft:cat', 'variant': 'minecraft:tabby'}
+        else:
+            e = ENTITY.get(eid, {'id': eid}) if ':' not in eid else {'id': eid}
+            if eid not in ENTITY and ':' not in eid: continue
         if 0 <= sy < Y and NAME.get(int(g[int(sx), int(sy), int(sz)])) == 'spawner': continue   # a spawner's mob, not a placed entity          # markers for mobs that don't exist yet (knights)
         if e is None: continue
         e = dict(e); e['PersistenceRequired'] = Byte(1)

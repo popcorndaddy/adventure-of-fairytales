@@ -54,6 +54,7 @@ public class KnightEntity extends PathfinderMob {
     private boolean equipped;
     private int given;          // bitmask of equipment slots holding gear the owner gave; only that gear drops on death
     @Nullable private net.minecraft.core.BlockPos post;
+    private boolean guardPending;   // placed by a structure as a guard: takes up its post where it stands
     CompoundTag offer;          // the bounty this knight is offering, until someone accepts it
 
     public KnightEntity(EntityType<? extends KnightEntity> type, Level level) {
@@ -199,6 +200,10 @@ public class KnightEntity extends PathfinderMob {
     public void tick() {
         super.tick();
         if (!level().isClientSide && !equipped) dress(random);
+        if (!level().isClientSide && guardPending) {
+            guardPending = false; post = blockPosition(); entityData.set(STAYING, true);
+            if (hasCustomName()) setCustomName(Component.literal(getCustomName().getString().replace("Ser ", "Guard ")));
+        }
     }
 
     // ---------------------------------------------------------------- the sworn sword: following and defending
@@ -206,6 +211,8 @@ public class KnightEntity extends PathfinderMob {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (tickCount % 10 == 0 && owner == null && staying() && post != null && getTarget() != null
+                && getTarget().distanceToSqr(post.getX() + .5, post.getY(), post.getZ() + .5) > 256) setTarget(null);   // guards don't leave their post for long
         if (tickCount % 10 != 0 || kind() != Kind.SWORN || owner == null) return;
         pickUpGifts();
         if (staying() && post != null && getTarget() != null && getTarget().distanceToSqr(post.getX() + .5, post.getY(), post.getZ() + .5) > 256) setTarget(null);
@@ -237,6 +244,7 @@ public class KnightEntity extends PathfinderMob {
         ReturnToPost() { setFlags(EnumSet.of(Flag.MOVE)); }
         private boolean away() { return post != null && distanceToSqr(post.getX() + .5, post.getY(), post.getZ() + .5) > 4; }
         @Override public boolean canUse() { return staying() && getTarget() == null && away(); }
+        // guards with no owner also hold their posts
         @Override public boolean canContinueToUse() { return canUse(); }
         @Override public void tick() { if (tickCount % 10 == 0) getNavigation().moveTo(post.getX() + .5, post.getY(), post.getZ() + .5, 1); }
         @Override public void stop() { getNavigation().stop(); }
@@ -350,6 +358,7 @@ public class KnightEntity extends PathfinderMob {
         offer = t.contains("Offer") ? t.getCompound("Offer") : null;
         given = t.getInt("Given");
         post = t.contains("Post") ? net.minecraft.core.BlockPos.of(t.getLong("Post")) : null;
+        if (t.getBoolean("GuardPost") && post == null) guardPending = true;
     }
     @Override public boolean removeWhenFarAway(double d) { return false; }
     @Override protected boolean shouldDespawnInPeaceful() { return kind() == Kind.DESERTER; }

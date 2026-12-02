@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "aof_buddies:ironhold",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 72,
+    "separation": 30,
+    "salt": 70133757
+  }
+}

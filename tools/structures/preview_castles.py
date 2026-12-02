@@ -7,6 +7,7 @@ W, H = 960, 560; ims = []
 for n in names:
     g = np.load(f'castle_{n}.npy'); meta = json.load(open(f'castle_{n}_meta.json'))
     g[g == ID['airx']] = 0
+    if n == 'kingsreach': pass
     for (x, y, z, t) in meta['spawns']:
         if 'knight' in t or 'deserter' in t or 'villager' in t:
             for dy in (0, 1):

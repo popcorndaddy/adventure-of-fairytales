@@ -49,11 +49,12 @@ class Castle(World):
         for k in np.arange(0, L + .01, .5):
             for t in np.arange(-th / 2, th / 2 + .01, .5):
                 x, z = ax + ux * k + px * t, az + uz * k + pz * t
-                base = y0 if y0 is not None else min(s.ground(x, z), s.GY + 1) - 1
+                base = y0 if y0 is not None else s.ground(x, z) - 1
                 top = base + H
                 for y in range(base, top + 1):
                     if not s.keep_y(y, base, top): continue
                     s.put(x, y, z, s.M())
+                if walk and abs(t) < .3 and int(k * 2) % 16 == 8: s.__dict__.setdefault('walks', []).append((int(round(x)), top + 1, int(round(z))))
                 if walk:
                     if t > th / 2 - .6 and int(k) % 2 == 0 and s.keep_y(top + 1, base, top): s.put(x, top + 1, z, s.M())     # merlons
                     if slits and t > th / 2 - .6 and int(k) % 6 == 3: s.put(x, base + H - 3, z, None)
@@ -69,10 +70,12 @@ class Castle(World):
             s.round_tower(cx + math.cos(a) * R, cz + math.sin(a) * R, tR, tH or H + 6, roof=troof)
     # ---------------- towers
     def round_tower(s, cx, cz, R, H, roof=None, floors=True, base=None, door=None):
-        r = s.rnd; y0 = base if base is not None else min(s.ground(cx, cz), s.GY + 1) - 1; top = y0 + H
+        r = s.rnd; y0 = base if base is not None else s.ground(cx, cz) - 1; top = y0 + H
         for x in range(int(cx - R - 2), int(cx + R + 3)):
             for z in range(int(cz - R - 2), int(cz + R + 3)):
                 d = math.hypot(x - cx, z - cz)
+                if d < R + .5:
+                    for y in range(s.ground(x, z) - 2, y0): s.put(x, y, z, s.M())       # foundation down to the slope
                 for y in range(y0, top + 1):
                     if not s.keep_y(y, y0, top): continue
                     if R - .9 < d < R + .5:
@@ -94,10 +97,11 @@ class Castle(World):
         if door: s.put(door[0], y0 + 1, door[1], None); s.put(door[0], y0 + 2, door[1], None)
         return top
     def square_tower(s, x0, z0, x1, z1, H, roof=None, base=None):
-        y0 = base if base is not None else min(s.ground(x0, z0), s.GY + 1) - 1; top = y0 + H
+        y0 = base if base is not None else s.ground(x0, z0) - 1; top = y0 + H
         for x in range(x0, x1 + 1):
             for z in range(z0, z1 + 1):
                 edge = x in (x0, x1) or z in (z0, z1)
+                for y in range(s.ground(x, z) - 2, y0): s.put(x, y, z, s.M())
                 for y in range(y0, top + 1):
                     if not s.keep_y(y, y0, top): continue
                     if edge: s.put(x, y, z, None if (y - y0) % 7 == 4 and (x + z) % 3 == 0 and not (x in (x0, x1) and z in (z0, z1)) else (s.M('trim') if x in (x0, x1) and z in (z0, z1) else s.M()))
@@ -116,7 +120,7 @@ class Castle(World):
     # ---------------- gatehouse
     def gatehouse(s, cx, cz, axis, H, w=4, depth=6, roof=None, drawbridge=0):
         """Two towers flanking an arched passage with a portcullis; axis 'x' means the passage runs along x."""
-        y0 = min(s.ground(cx, cz), s.GY + 1) - 1
+        y0 = s.ground(cx, cz) - 1
         for side in (-1, 1):
             if axis == 'x': s.square_tower(cx - depth // 2, cz + side * (w + 1) - 2, cx + depth // 2, cz + side * (w + 1) + 2, H + 4, roof, base=y0)
             else: s.square_tower(cx + side * (w + 1) - 2, cz - depth // 2, cx + side * (w + 1) + 2, cz + depth // 2, H + 4, roof, base=y0)
@@ -136,7 +140,7 @@ class Castle(World):
         return y0
     # ---------------- keep
     def keep(s, x0, z0, x1, z1, floors=3, fh=6, roof=None, turrets=True, hall_table='keep'):
-        r = s.rnd; y0 = min(s.ground(x0, z0), s.ground(x1, z1), s.GY + 1) - 1
+        r = s.rnd; y0 = min(s.ground(x0, z0), s.ground(x1, z1)) - 1
         top = y0 + floors * fh
         for x in range(x0, x1 + 1):
             for z in range(z0, z1 + 1):
