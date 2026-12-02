@@ -11,6 +11,16 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.7.0
+
+- **Vel'Mara: the Great City.** The drowned capital, the rarest structure in the pack, about 150 blocks across in deep oceans:
+  - **The Palace Dome:** breathable inside, with the throne hall, the royal treasury and fountain gardens.
+  - **The city:** marble avenues to four great gates watched by trident-bearing guardian statues, a canal ring with bridges, obelisks, an amphitheater, a step pyramid, an aqueduct, temples, the Great Library and packed ancient districts.
+  - **Dangers:** towers held by the drowned.
+  - **Breathing:** a conduit obelisk at the palace gate.
+  - **Finding it:** `/locate structure aof_buddies:great_city`
+- Buddies & Bosses 1.11.0.
+
 ## New in 1.6.1
 
 - **Vel'Mara: the Drowned Cathedral.** A gothic cathedral that sank with the capital, rare in deep oceans:
@@ -53,6 +63,7 @@ To play together, use World Host (included) or a LAN world.
   | Any camp | `/locate structure #aof_buddies:knight_camps` |
   | Tide Village | `/locate structure aof_buddies:tide_village` |
   | Drowned Cathedral | `/locate structure aof_buddies:drowned_cathedral` |
+  | Great City of Vel'Mara | `/locate structure aof_buddies:great_city` |
   | Any Vel'Mara structure | `/locate structure #aof_buddies:velmara` |
   | Any of them | `/locate structure #aof_buddies:all` |
 

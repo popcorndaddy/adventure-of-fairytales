@@ -167,6 +167,11 @@ for n, mc, c, g in [
     ('gold_t', 'minecraft:gold_block', (240, 200, 60), False),
     ('sstone', 'minecraft:smooth_stone', (160, 160, 160), False),
     ('cobble_m', 'minecraft:mossy_cobblestone', (100, 112, 92), False),
+    ('qz_b', 'minecraft:quartz_bricks', (236, 230, 222), False),
+    ('qz_p', 'minecraft:quartz_pillar', (232, 226, 218), False),
+    ('qz', 'minecraft:quartz_block', (236, 232, 226), False),
+    ('qz_c', 'minecraft:chiseled_quartz_block', (226, 222, 212), False),
+    ('ssand_c', 'minecraft:cut_sandstone', (216, 202, 156), False),
     ('soul_lantern', 'minecraft:soul_lantern', (90, 200, 210), True),
 ]:
     blk(n, mc, c, g)

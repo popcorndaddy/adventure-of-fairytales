@@ -43,6 +43,8 @@ ENTITY = {
     'horse_black': {'id': 'minecraft:horse', 'Variant': 4, 'SaddleItem': _item('minecraft:saddle')},
     'horse_chestnut': {'id': 'minecraft:horse', 'Variant': 2},
     'cow': {'id': 'minecraft:cow'},
+    'glow_squid': {'id': 'minecraft:glow_squid'}, 'tropical_fish': {'id': 'minecraft:tropical_fish', 'Variant': 65536 * 3 + 1},
+    'dolphin': {'id': 'minecraft:dolphin'}, 'axolotl': {'id': 'minecraft:axolotl', 'Variant': 3},
     **{f'villager_{k}': {'id': 'minecraft:villager', 'VillagerData': {'profession': f'minecraft:{p}', 'level': 2, 'type': 'minecraft:swamp'}}
        for k, p in (('fisher', 'fisherman'), ('library', 'librarian'), ('map', 'cartographer'), ('temple', 'cleric'))}, 'sheep': {'id': 'minecraft:sheep', 'Color': Byte(0)},
 }
@@ -73,7 +75,7 @@ def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=Non
         x, y, z = int(xs[k]), int(ys[k]), int(zs[k]); n = NAME[int(g[x, y, z])]
         mc = OVERRIDE.get(n, BYID[int(g[x, y, z])][1]); p = {}; nbt = None
         if n in LEAF: p = {'persistent': True, 'distance': 1, 'waterlogged': False}
-        elif n in ('log_do', 'log_sp', 'frame', 'frame_do', 'frame_mg', 'hay'): p = {'axis': 'y'}
+        elif n in ('log_do', 'log_sp', 'frame', 'frame_do', 'frame_mg', 'hay', 'qz_p'): p = {'axis': 'y'}
         elif n == 'deck': p = {'type': 'bottom', 'waterlogged': False}
         elif n in STAIRS:
             face = 'north'
