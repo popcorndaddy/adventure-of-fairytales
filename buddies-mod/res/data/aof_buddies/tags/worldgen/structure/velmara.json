@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "aof_buddies:tide_village"
+    "aof_buddies:tide_village",
+    "aof_buddies:drowned_cathedral"
   ]
 }

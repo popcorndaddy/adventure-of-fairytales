@@ -11,6 +11,16 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.6.1
+
+- **Vel'Mara: the Drowned Cathedral.** A gothic cathedral that sank with the capital, rare in deep oceans:
+  - **Outside:** bell towers, flying buttresses, rose windows and a fallen spire. The tallest spire may break the surface as a landmark.
+  - **The nave:** flooded, with a fallen-in roof and kelp rising through the breaks.
+  - **Treasure:** an altar hoard in the apse, and a crypt beneath guarded by the drowned.
+  - **Finding it:** `/locate structure aof_buddies:drowned_cathedral`, or `#aof_buddies:velmara` for the nearest Vel'Mara structure of any kind.
+- Fixed: the dragon remains and fallen titans would have dug pits into the ground around their edges.
+- Buddies & Bosses 1.10.1.
+
 ## New in 1.6.0
 
 - **Vel'Mara: the Tide Villages.** Glass-domed villages on the deep-ocean floor:
@@ -42,6 +52,8 @@ To play together, use World Host (included) or a LAN world.
   | Fallen titan (any version) | `/locate structure #aof_buddies:fallen_titan` |
   | Any camp | `/locate structure #aof_buddies:knight_camps` |
   | Tide Village | `/locate structure aof_buddies:tide_village` |
+  | Drowned Cathedral | `/locate structure aof_buddies:drowned_cathedral` |
+  | Any Vel'Mara structure | `/locate structure #aof_buddies:velmara` |
   | Any of them | `/locate structure #aof_buddies:all` |
 
   The individual versions also work, such as `aof_buddies:dragon_desert` or `aof_buddies:titan_snowy`.

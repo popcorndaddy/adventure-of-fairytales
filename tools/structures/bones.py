@@ -217,7 +217,7 @@ def generate(seed=3):
     for dx in range(-2, 3):
         for dz in range(-2, 3):
             for dy in range(0, 3):
-                w.put(ex + dx, GY - dy, ez + dz, None if abs(dx) < 2 and abs(dz) < 2 else 'tuff')
+                w.put(ex + dx, GY - dy, ez + dz, 'airx' if abs(dx) < 2 and abs(dz) < 2 else 'tuff')
     w.put(ex, GY - 3, ez, 'amethyst'); w.chest(ex + 1, GY - 2, ez, 'heart')
     w.put(ex - 1, GY - 1, ez - 1, 'soul_lantern')
     for dx, dz in ((-1, 0), (0, 1)): w.put(ex + dx, GY, ez + dz, 'cdirt')

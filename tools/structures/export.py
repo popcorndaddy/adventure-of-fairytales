@@ -6,7 +6,7 @@ DIRS = {'north': (0, 0, -1), 'south': (0, 0, 1), 'west': (-1, 0, 0), 'east': (1,
 OPP = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east'}
 MC = {k: v[1] for k, v in ((v[0], (v[0], v[1])) for v in BYID.values())}
 NAME = {i: v[0] for i, v in BYID.items()}
-FULL_NON = {'door_w', 'twist', 'twist_top', 'petals', 'azalea', 'seagrass', 'kelp', 'kelp_top', 'f_tube', 'f_brain', 'f_horn', 'pickle', 'conduit', 'snow', 'dead_bush', 'soul_lantern', 'deck', 'fence', 'chain', 'lantern', 'window', 'door', 'vine', 'lichen', 'carpet', 'roof_moss', 'lily', 'flower_p',
+FULL_NON = {'pew', 'bell', 'door_w', 'twist', 'twist_top', 'petals', 'azalea', 'seagrass', 'kelp', 'kelp_top', 'f_tube', 'f_brain', 'f_horn', 'pickle', 'conduit', 'snow', 'dead_bush', 'soul_lantern', 'deck', 'fence', 'chain', 'lantern', 'window', 'door', 'vine', 'lichen', 'carpet', 'roof_moss', 'lily', 'flower_p',
             'flower_y', 'flower_r', 'fern', 'candle', 'pot', 'ladder', 'cobweb', 'water', 'crop', 'campfire', 'bed', 'lectern',
             'anvil', 'brewing', 'cauldron', 'chest', 'banner', 'shroom_cap', 'glass_p'}
 STAIRS = {'roof', 'roof2', 'roof_mg', 'roof_ch'}
@@ -46,7 +46,7 @@ ENTITY = {
     **{f'villager_{k}': {'id': 'minecraft:villager', 'VillagerData': {'profession': f'minecraft:{p}', 'level': 2, 'type': 'minecraft:swamp'}}
        for k, p in (('fisher', 'fisherman'), ('library', 'librarian'), ('map', 'cartographer'), ('temple', 'cleric'))}, 'sheep': {'id': 'minecraft:sheep', 'Color': Byte(0)},
 }
-def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=None):
+def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=None, fill='minecraft:air'):
     books = books or ['hollow', 'lookout', 'library']
     g = g[:, origin_y_crop:, :]
     X, Y, Z = g.shape
@@ -134,6 +134,9 @@ def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=Non
         elif n == 'lbarrel':
             p = {'facing': 'up', 'open': False}
             t = chests.get((x, y, z), 'house'); nbt = {'LootTable': f'aof_buddies:chests/{prefix}/{t}', 'id': 'minecraft:barrel'}
+        elif n == 'pew': p = {'type': 'bottom', 'waterlogged': True}
+        elif n == 'bell': p = {'attachment': 'ceiling', 'facing': 'north', 'powered': False}
+        elif n in ('f_tube', 'f_brain', 'f_horn', 'pickle'): p = {'waterlogged': True}
         elif n == 'petals': p = {'facing': 'north', 'flower_amount': 3}
         elif n == 'roof_moss' or n == 'carpet' or n in ('flower_p', 'flower_y', 'flower_r', 'fern', 'lily', 'pot', 'cobweb', 'shroom_cap', 'glass_p'): p = {}
         e = {'pos': [x, y, z], 'state': state(mc, p)}
@@ -143,9 +146,10 @@ def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=Non
     ground = ground - origin_y_crop
     for x in range(X):
         for z in range(Z):
+            if not g[x, :ground, z].any(): continue          # a column the structure doesn't touch below ground: leave the world alone
             for y in range(0, ground):
                 if g[x, y, z] == 0:
-                    blocks.append({'pos': [x, y, z], 'state': state('minecraft:air')})
+                    blocks.append({'pos': [x, y, z], 'state': state(fill)})
     ents = []
     for (sx, sy, sz, eid) in meta['spawns']:
         sy -= origin_y_crop
