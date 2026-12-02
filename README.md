@@ -11,6 +11,14 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.5.2
+
+- **Knights.** Knight camps now have people in them, all wearing Epic Knights armour:
+  - **Errant knights** give out bounties: slay a number of a mob, or bring them supplies. Any errant knight pays out in emeralds and XP, with a chance of knightly gear. Type `/aofknight bounty` to check your progress.
+  - **Sworn swords** can be hired for 16 emeralds. They follow you, defend you, and teleport to catch up. Sneak and right-click one to make it wait or follow.
+  - **Deserters** hold the deserter camps and attack on sight.
+- Buddies & Bosses 1.8.0.
+
 ## New in 1.5.1
 - **Knight camps** in plains, meadows, forests, taiga and savanna: striped tents round a campfire, a captain's tent with a map table and orders on the lectern, a supply cart, training dummies, a smithing corner, a wheat plot and a horse pen (sometimes with horses, a cow or sheep).
 - **Abandoned camps:** the same camp years on, rotted tents, cold fire, warriors' remains and the last journal entry.

@@ -26,5 +26,11 @@
   "item.aof_buddies.emblem_miner": "Emblem of the Miner",
   "item.aof_buddies.emblem_rogue": "Emblem of the Rogue",
   "key.aof_buddies.path_ability": "Path Ability",
-  "key.categories.aof_buddies": "AOF: Buddies and Bosses"
+  "key.categories.aof_buddies": "AOF: Buddies and Bosses",
+  "entity.aof_buddies.errant_knight": "Errant Knight",
+  "entity.aof_buddies.sworn_knight": "Sworn Sword",
+  "entity.aof_buddies.deserter": "Deserter",
+  "item.aof_buddies.errant_knight_spawn_egg": "Errant Knight Spawn Egg",
+  "item.aof_buddies.sworn_knight_spawn_egg": "Sworn Sword Spawn Egg",
+  "item.aof_buddies.deserter_spawn_egg": "Deserter Spawn Egg"
 }

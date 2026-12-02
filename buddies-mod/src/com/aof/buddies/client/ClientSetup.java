@@ -12,6 +12,9 @@ public final class ClientSetup {
         e.registerEntityRenderer(BuddiesMod.BUNNY_COURIER.get(), BunnyCourierRenderer::new);
         e.registerEntityRenderer(BuddiesMod.LEAFY_TRAVELER.get(), LeafyTravelerRenderer::new);
         e.registerEntityRenderer(BuddiesMod.GATE_KNIGHT.get(), GateKnightRenderer::new);
+        e.registerEntityRenderer(BuddiesMod.ERRANT_KNIGHT.get(), com.aof.buddies.knights.client.KnightRenderer::new);
+        e.registerEntityRenderer(BuddiesMod.SWORN_KNIGHT.get(), com.aof.buddies.knights.client.KnightRenderer::new);
+        e.registerEntityRenderer(BuddiesMod.DESERTER.get(), com.aof.buddies.knights.client.KnightRenderer::new);
         BuddiesMod.LOG.info("AOF: Buddies and Bosses renderers registered");
     }
 }

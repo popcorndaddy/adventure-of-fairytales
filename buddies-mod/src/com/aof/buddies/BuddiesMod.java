@@ -58,6 +58,21 @@ public class BuddiesMod {
     public static final RegistryObject<Item> LEAFY_TRAVELER_SPAWN_EGG = ITEMS.register("leafy_traveler_spawn_egg",
             () -> new ForgeSpawnEggItem(LEAFY_TRAVELER, 0x5E8C3A, 0x8A5A2E, new Item.Properties()));
 
+    /** Knights of the old kingdom: errant knights give bounties, sworn swords can be hired, deserters attack. */
+    public static final RegistryObject<EntityType<com.aof.buddies.knights.KnightEntity>> ERRANT_KNIGHT = knight("errant_knight", MobCategory.CREATURE);
+    public static final RegistryObject<EntityType<com.aof.buddies.knights.KnightEntity>> SWORN_KNIGHT = knight("sworn_knight", MobCategory.CREATURE);
+    public static final RegistryObject<EntityType<com.aof.buddies.knights.KnightEntity>> DESERTER = knight("deserter", MobCategory.MONSTER);
+    private static RegistryObject<EntityType<com.aof.buddies.knights.KnightEntity>> knight(String id, MobCategory cat) {
+        return ENTITIES.register(id, () -> EntityType.Builder.<com.aof.buddies.knights.KnightEntity>of(com.aof.buddies.knights.KnightEntity::new, cat)
+                .sized(0.6f, 1.95f).clientTrackingRange(10).build(new ResourceLocation(MODID, id).toString()));
+    }
+    public static final RegistryObject<Item> ERRANT_KNIGHT_SPAWN_EGG = ITEMS.register("errant_knight_spawn_egg",
+            () -> new ForgeSpawnEggItem(ERRANT_KNIGHT, 0x8A8F99, 0xB8322C, new Item.Properties()));
+    public static final RegistryObject<Item> SWORN_KNIGHT_SPAWN_EGG = ITEMS.register("sworn_knight_spawn_egg",
+            () -> new ForgeSpawnEggItem(SWORN_KNIGHT, 0x8A8F99, 0x2F4FA8, new Item.Properties()));
+    public static final RegistryObject<Item> DESERTER_SPAWN_EGG = ITEMS.register("deserter_spawn_egg",
+            () -> new ForgeSpawnEggItem(DESERTER, 0x5A4A3A, 0x1A1A1E, new Item.Properties()));
+
     public static final RegistryObject<Item> TRAVELER_STAFF = ITEMS.register("traveler_staff",
             () -> new com.aof.buddies.leafy.TravelerStaffItem(new Item.Properties()));
 
@@ -106,6 +121,7 @@ public class BuddiesMod {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.classes.ClassEvents());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.classes.ClassEffects());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.classes.ClassAbilities());
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.knights.Bounties());
         if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.classes.client.ClassClient.Ticker());
     }
@@ -114,6 +130,7 @@ public class BuddiesMod {
         e.put(BUNNY_COURIER.get(), BunnyCourierEntity.createAttributes().build());
         e.put(LEAFY_TRAVELER.get(), com.aof.buddies.leafy.LeafyTravelerEntity.createAttributes().build());
         e.put(GATE_KNIGHT.get(), com.aof.buddies.gateknight.entity.GateKnightEntity.createAttributes().build());
+        for (var k : java.util.List.of(ERRANT_KNIGHT, SWORN_KNIGHT, DESERTER)) e.put(k.get(), com.aof.buddies.knights.KnightEntity.attributes().build());
     }
 
     private void spawns(net.minecraftforge.event.entity.SpawnPlacementRegisterEvent e) {
