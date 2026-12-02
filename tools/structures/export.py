@@ -6,7 +6,7 @@ DIRS = {'north': (0, 0, -1), 'south': (0, 0, 1), 'west': (-1, 0, 0), 'east': (1,
 OPP = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east'}
 MC = {k: v[1] for k, v in ((v[0], (v[0], v[1])) for v in BYID.values())}
 NAME = {i: v[0] for i, v in BYID.items()}
-FULL_NON = {'deck', 'fence', 'chain', 'lantern', 'window', 'door', 'vine', 'lichen', 'carpet', 'roof_moss', 'lily', 'flower_p',
+FULL_NON = {'snow', 'dead_bush', 'soul_lantern', 'deck', 'fence', 'chain', 'lantern', 'window', 'door', 'vine', 'lichen', 'carpet', 'roof_moss', 'lily', 'flower_p',
             'flower_y', 'flower_r', 'fern', 'candle', 'pot', 'ladder', 'cobweb', 'water', 'crop', 'campfire', 'bed', 'lectern',
             'anvil', 'brewing', 'cauldron', 'chest', 'banner', 'shroom_cap', 'glass_p'}
 STAIRS = {'roof', 'roof2', 'roof_mg', 'roof_ch'}
@@ -85,6 +85,8 @@ def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=Non
                 nb = at(x + dx, y, z + dz); p[d] = nb == n or solid(nb) or (n == 'fence' and nb == 'fence')
             p['waterlogged'] = False
         elif n == 'chain': p = {'axis': 'y', 'waterlogged': False}
+        elif n in ('bone', 'bone_x', 'bone_z'): p = {'axis': {'bone': 'y', 'bone_x': 'x', 'bone_z': 'z'}[n]}
+        elif n == 'soul_lantern': p = {'hanging': solid(at(x, y + 1, z)) and not solid(at(x, y - 1, z)), 'waterlogged': False}
         elif n == 'lantern': p = {'hanging': at(x, y + 1, z) in ('chain',) or (solid(at(x, y + 1, z)) and not solid(at(x, y - 1, z)) and at(x, y - 1, z) not in ('deck', 'fence')), 'waterlogged': False}
         elif n == 'door':
             lower = at(x, y - 1, z) != 'door'
@@ -125,6 +127,7 @@ def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=Non
         elif n in ('shroom_brown',): p = {'up': True, 'down': False, 'north': True, 'south': True, 'east': True, 'west': True}
         elif n == 'water': p = {'level': 0}
         elif n == 'wood_moss': p = {'waterlogged': False}
+        elif n == 'snow': p = {'layers': 1}
         elif n == 'roof_moss' or n == 'carpet' or n in ('flower_p', 'flower_y', 'flower_r', 'fern', 'lily', 'pot', 'cobweb', 'shroom_cap', 'glass_p'): p = {}
         e = {'pos': [x, y, z], 'state': state(mc, p)}
         if nbt: e['nbt'] = nbt

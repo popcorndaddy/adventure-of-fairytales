@@ -2,7 +2,7 @@
 import numpy as np, math, random
 from PIL import Image, ImageDraw, ImageFilter
 from blocks import BYID
-THIN = {'stand': .4, 'bars': .2, 'tall_grass': .3, 'skull': .5, 'trapdoor': 1, 'chain': .18, 'fence': .26, 'lantern': .42, 'candle': .2, 'pot': .45, 'flower_p': .18, 'flower_y': .18, 'flower_r': .18, 'fern': .3}
+THIN = {'stand': .4, 'bars': .2, 'tall_grass': .3, 'skull': .5, 'trapdoor': 1, 'chain': .18, 'fence': .26, 'lantern': .42, 'candle': .2, 'pot': .45, 'flower_p': .18, 'flower_y': .18, 'flower_r': .18, 'fern': .3, 'dead_bush': .3, 'soul_lantern': .42}
 SLAB = {'deck': .5, 'carpet': .07, 'lily': .07, 'roof_moss': .07, 'lichen': .06, 'vine': 1.0}
 NONSOLID = set(THIN) | set(SLAB) | {'water', 'vine', 'lichen', 'window', 'shroom_cap'}
 def render(g, cam, look, W=1600, H=900, fov=62, sky=((40, 30, 80), (230, 150, 150)), fog=(150, 110, 150), fogd=160, ambient=1.0):
@@ -26,8 +26,8 @@ def render(g, cam, look, W=1600, H=900, fov=62, sky=((40, 30, 80), (230, 150, 15
         x, y, z = int(xs[k]), int(ys[k]), int(zs[k])
         name, mc, col, glows = BYID[int(g[x, y, z])]
         w = THIN.get(name, 1.0); h = SLAB.get(name, 1.0)
-        if name in ('lantern', 'pot', 'candle'): h = w
-        if name in ('flower_p', 'flower_y', 'flower_r', 'fern', 'tall_grass'): h = .55
+        if name in ('lantern', 'pot', 'candle', 'soul_lantern'): h = w
+        if name in ('flower_p', 'flower_y', 'flower_r', 'fern', 'tall_grass', 'dead_bush'): h = .55
         x0, x1, z0, z1, y0, y1 = x + .5 - w / 2, x + .5 + w / 2, z + .5 - w / 2, z + .5 + w / 2, y, y + h
         jit = 1 + rnd.uniform(-.08, .08)
         for (n, shade) in N:

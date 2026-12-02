@@ -101,6 +101,20 @@ for n, mc, c, g in [
     ('trapdoor', 'minecraft:spruce_trapdoor', (104, 76, 46), False),
     ('stone_b', 'minecraft:cobblestone', (122, 122, 122), False),
     ('crate', 'minecraft:spruce_planks', (128, 94, 58), False),
+    ('bone_x', 'minecraft:bone_block', (224, 220, 198), False),
+    ('bone_z', 'minecraft:bone_block', (222, 218, 196), False),
+    ('calcite', 'minecraft:calcite', (214, 216, 210), False),
+    ('diorite', 'minecraft:diorite', (190, 188, 186), False),
+    ('dead_bush', 'minecraft:dead_bush', (130, 96, 50), False),
+    ('gold', 'minecraft:gold_block', (240, 200, 60), False),
+    ('sand', 'minecraft:sand', (220, 206, 160), False),
+    ('tuff', 'minecraft:tuff', (108, 108, 100), False),
+    ('hide', 'minecraft:brown_terracotta', (77, 51, 36), False),
+    ('hide2', 'minecraft:gray_terracotta', (58, 42, 36), False),
+    ('snow', 'minecraft:snow', (245, 248, 252), False),
+    ('snow_block', 'minecraft:snow_block', (240, 244, 250), False),
+    ('packed_ice', 'minecraft:packed_ice', (150, 180, 230), False),
+    ('soul_lantern', 'minecraft:soul_lantern', (90, 200, 210), True),
 ]:
     blk(n, mc, c, g)
 ID = {k: v[0] for k, v in B.items()}

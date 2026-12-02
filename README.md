@@ -11,6 +11,15 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.5.3
+
+- **Dragon remains.** A rare ruin found in plains, meadows and savannas, with sun-bleached versions in deserts and badlands and snowbound versions in snowy plains and taiga. A slain dragon lies half-sunk in a hollow:
+  - one wing still raised to the sky, with torn leather between the finger bones
+  - a horned skull with its jaw open and the remains of its hoard inside
+  - a ribcage you can walk through, with the heart chamber in the earth beneath it
+  - the dragonslayer's remains, and his cold camp with a journal
+- Buddies & Bosses 1.9.0.
+
 ## New in 1.5.2
 
 - **Knights.** Knight camps now have people in them, all wearing Epic Knights armour:
