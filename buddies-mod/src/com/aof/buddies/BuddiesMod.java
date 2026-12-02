@@ -66,6 +66,11 @@ public class BuddiesMod {
         return ENTITIES.register(id, () -> EntityType.Builder.<com.aof.buddies.knights.KnightEntity>of(com.aof.buddies.knights.KnightEntity::new, cat)
                 .sized(0.6f, 1.95f).clientTrackingRange(10).build(new ResourceLocation(MODID, id).toString()));
     }
+    public static final RegistryObject<EntityType<com.aof.buddies.butterfly.ButterflyEntity>> BUTTERFLY = ENTITIES.register("butterfly",
+            () -> EntityType.Builder.<com.aof.buddies.butterfly.ButterflyEntity>of(com.aof.buddies.butterfly.ButterflyEntity::new, MobCategory.AMBIENT)
+                    .sized(.5f, .4f).clientTrackingRange(8).build(new ResourceLocation(MODID, "butterfly").toString()));
+    public static final RegistryObject<Item> BUTTERFLY_SPAWN_EGG = ITEMS.register("butterfly_spawn_egg",
+            () -> new ForgeSpawnEggItem(BUTTERFLY, 0x8E44C8, 0xE7A8F0, new Item.Properties()));
     public static final RegistryObject<Item> ERRANT_KNIGHT_SPAWN_EGG = ITEMS.register("errant_knight_spawn_egg",
             () -> new ForgeSpawnEggItem(ERRANT_KNIGHT, 0x8A8F99, 0xB8322C, new Item.Properties()));
     public static final RegistryObject<Item> SWORN_KNIGHT_SPAWN_EGG = ITEMS.register("sworn_knight_spawn_egg",
@@ -109,6 +114,8 @@ public class BuddiesMod {
         if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
             bus.addListener(com.aof.buddies.client.ClientSetup::renderers);
         if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
+            bus.addListener(com.aof.buddies.client.ClientSetup::layers);
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
             bus.addListener(com.aof.buddies.classes.client.ClassClient::keys);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(this::remap);
         // Bramble's errands: quest runs, village letters; named dragons
@@ -130,6 +137,7 @@ public class BuddiesMod {
         e.put(BUNNY_COURIER.get(), BunnyCourierEntity.createAttributes().build());
         e.put(LEAFY_TRAVELER.get(), com.aof.buddies.leafy.LeafyTravelerEntity.createAttributes().build());
         e.put(GATE_KNIGHT.get(), com.aof.buddies.gateknight.entity.GateKnightEntity.createAttributes().build());
+        e.put(BUTTERFLY.get(), com.aof.buddies.butterfly.ButterflyEntity.attributes().build());
         for (var k : java.util.List.of(ERRANT_KNIGHT, SWORN_KNIGHT, DESERTER)) e.put(k.get(), com.aof.buddies.knights.KnightEntity.attributes().build());
     }
 

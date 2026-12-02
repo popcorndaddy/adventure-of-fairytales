@@ -15,6 +15,11 @@ public final class ClientSetup {
         e.registerEntityRenderer(BuddiesMod.ERRANT_KNIGHT.get(), com.aof.buddies.knights.client.KnightRenderer::new);
         e.registerEntityRenderer(BuddiesMod.SWORN_KNIGHT.get(), com.aof.buddies.knights.client.KnightRenderer::new);
         e.registerEntityRenderer(BuddiesMod.DESERTER.get(), com.aof.buddies.knights.client.KnightRenderer::new);
+        e.registerEntityRenderer(BuddiesMod.BUTTERFLY.get(), com.aof.buddies.butterfly.client.ButterflyRenderer::new);
         BuddiesMod.LOG.info("AOF: Buddies and Bosses renderers registered");
+    }
+
+    public static void layers(EntityRenderersEvent.RegisterLayerDefinitions e) {
+        e.registerLayerDefinition(com.aof.buddies.butterfly.client.ButterflyRenderer.LAYER, com.aof.buddies.butterfly.client.ButterflyModel::createLayer);
     }
 }

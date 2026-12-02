@@ -32,5 +32,7 @@
   "entity.aof_buddies.deserter": "Deserter",
   "item.aof_buddies.errant_knight_spawn_egg": "Errant Knight Spawn Egg",
   "item.aof_buddies.sworn_knight_spawn_egg": "Sworn Sword Spawn Egg",
-  "item.aof_buddies.deserter_spawn_egg": "Deserter Spawn Egg"
+  "item.aof_buddies.deserter_spawn_egg": "Deserter Spawn Egg",
+  "entity.aof_buddies.butterfly": "Butterfly",
+  "item.aof_buddies.butterfly_spawn_egg": "Butterfly Spawn Egg"
 }

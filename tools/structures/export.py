@@ -6,11 +6,11 @@ DIRS = {'north': (0, 0, -1), 'south': (0, 0, 1), 'west': (-1, 0, 0), 'east': (1,
 OPP = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east'}
 MC = {k: v[1] for k, v in ((v[0], (v[0], v[1])) for v in BYID.values())}
 NAME = {i: v[0] for i, v in BYID.items()}
-FULL_NON = {'pew', 'bell', 'door_w', 'twist', 'twist_top', 'petals', 'azalea', 'seagrass', 'kelp', 'kelp_top', 'f_tube', 'f_brain', 'f_horn', 'pickle', 'conduit', 'snow', 'dead_bush', 'soul_lantern', 'deck', 'fence', 'chain', 'lantern', 'window', 'door', 'vine', 'lichen', 'carpet', 'roof_moss', 'lily', 'flower_p',
+FULL_NON = {'plaque', 'pcandle', 'amethyst_cl', 'lilac', 'lilac_top', 'flower_w', 'lotv', 'bench', 'carpet_r', 'fire', 'pew', 'bell', 'door_w', 'twist', 'twist_top', 'petals', 'azalea', 'seagrass', 'kelp', 'kelp_top', 'f_tube', 'f_brain', 'f_horn', 'pickle', 'conduit', 'snow', 'dead_bush', 'soul_lantern', 'deck', 'fence', 'chain', 'lantern', 'window', 'door', 'vine', 'lichen', 'carpet', 'roof_moss', 'lily', 'flower_p',
             'flower_y', 'flower_r', 'fern', 'candle', 'pot', 'ladder', 'cobweb', 'water', 'crop', 'campfire', 'bed', 'lectern',
             'anvil', 'brewing', 'cauldron', 'chest', 'banner', 'shroom_cap', 'glass_p'}
 STAIRS = {'roof', 'roof2', 'roof_mg', 'roof_ch'}
-LEAF = {'leaf_oak', 'leaf_jg', 'leaf_az', 'leaf_fl'}
+LEAF = {'leaf_oak', 'leaf_jg', 'leaf_az', 'leaf_fl', 'cherry_leaf'}
 OVERRIDE = {'copper': 'minecraft:waxed_cut_copper'}
 
 def lore_book(title, pages):
@@ -43,6 +43,9 @@ ENTITY = {
     'horse_black': {'id': 'minecraft:horse', 'Variant': 4, 'SaddleItem': _item('minecraft:saddle')},
     'horse_chestnut': {'id': 'minecraft:horse', 'Variant': 2},
     'cow': {'id': 'minecraft:cow'},
+    **{f'villager_{k}': {'id': 'minecraft:villager', 'VillagerData': {'profession': f'minecraft:{p}', 'level': 2, 'type': 'minecraft:plains'}}
+       for k, p in (('farmer', 'farmer'), ('armorer', 'armorer'), ('smith', 'weaponsmith'), ('baker', 'butcher'), ('priest', 'cleric'), ('mason', 'mason'), ('shepherd', 'shepherd'))},
+    'skel_stand': _stand('minecraft:iron_helmet', None, None, None, 'minecraft:bow'),
     'glow_squid': {'id': 'minecraft:glow_squid'}, 'tropical_fish': {'id': 'minecraft:tropical_fish', 'Variant': 65536 * 3 + 1},
     'dolphin': {'id': 'minecraft:dolphin'}, 'axolotl': {'id': 'minecraft:axolotl', 'Variant': 3},
     **{f'villager_{k}': {'id': 'minecraft:villager', 'VillagerData': {'profession': f'minecraft:{p}', 'level': 2, 'type': 'minecraft:swamp'}}
@@ -76,7 +79,16 @@ def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=Non
         mc = OVERRIDE.get(n, BYID[int(g[x, y, z])][1]); p = {}; nbt = None
         if n in LEAF: p = {'persistent': True, 'distance': 1, 'waterlogged': False}
         elif n in ('log_do', 'log_sp', 'frame', 'frame_do', 'frame_mg', 'hay', 'qz_p'): p = {'axis': 'y'}
-        elif n == 'deck': p = {'type': 'bottom', 'waterlogged': False}
+        elif n in ('deck', 'bench'): p = {'type': 'bottom', 'waterlogged': False}
+        elif n in ('lilac', 'lilac_top'): p = {'half': 'upper' if n == 'lilac_top' else 'lower'}
+        elif n == 'pcandle': p = {'candles': 4, 'lit': True, 'waterlogged': False}
+        elif n == 'amethyst_cl': p = {'facing': 'up', 'waterlogged': False}
+        elif n == 'plaque':
+            p = {'facing': 'south', 'waterlogged': False}
+            msg = lambda t: json.dumps({'text': t})
+            nbt = {'id': 'minecraft:sign', 'is_waxed': Byte(1),
+                   'front_text': {'messages': [msg(''), msg('For the love'), msg('of my life'), msg('')], 'color': 'purple', 'has_glowing_text': Byte(1)},
+                   'back_text': {'messages': [msg('')] * 4, 'color': 'black', 'has_glowing_text': Byte(0)}}
         elif n in STAIRS:
             face = 'north'
             for d, (dx, dy, dz) in DIRS.items():        # face the side that has roof above it (toward the ridge)
@@ -136,6 +148,7 @@ def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=Non
         elif n == 'lbarrel':
             p = {'facing': 'up', 'open': False}
             t = chests.get((x, y, z), 'house'); nbt = {'LootTable': f'aof_buddies:chests/{prefix}/{t}', 'id': 'minecraft:barrel'}
+        elif n in ('furnace', 'blast'): p = {'facing': 'south', 'lit': False}
         elif n == 'pew': p = {'type': 'bottom', 'waterlogged': True}
         elif n == 'bell': p = {'attachment': 'ceiling', 'facing': 'north', 'powered': False}
         elif n in ('f_tube', 'f_brain', 'f_horn', 'pickle'): p = {'waterlogged': True}

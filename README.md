@@ -11,6 +11,16 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.7.1
+
+- **The Butterfly Goddess.** A rare garden in cherry groves, flower forests and meadows:
+  - **The statue:** a sculpted marble goddess with butterfly wings and a staff topped with a glowing amethyst butterfly.
+  - **The pedestal:** a butterfly mosaic and a dedication plaque.
+  - **The garden:** a reflecting pool, purple flowers, cherry trees, and paths that glow at night.
+  - **Finding it:** `/locate structure aof_buddies:butterfly_goddess`
+- **Butterflies.** A new ambient creature: purple butterflies that flutter, glow softly at night and leave a faint shimmer. There's a spawn egg in the creative tab.
+- Buddies & Bosses 1.12.0.
+
 ## New in 1.7.0
 
 - **Vel'Mara: the Great City.** The drowned capital, the rarest structure in the pack, about 150 blocks across in deep oceans:
@@ -64,6 +74,7 @@ To play together, use World Host (included) or a LAN world.
   | Tide Village | `/locate structure aof_buddies:tide_village` |
   | Drowned Cathedral | `/locate structure aof_buddies:drowned_cathedral` |
   | Great City of Vel'Mara | `/locate structure aof_buddies:great_city` |
+  | Butterfly Goddess | `/locate structure aof_buddies:butterfly_goddess` |
   | Any Vel'Mara structure | `/locate structure #aof_buddies:velmara` |
   | Any of them | `/locate structure #aof_buddies:all` |
 

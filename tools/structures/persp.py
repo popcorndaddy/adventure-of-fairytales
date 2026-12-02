@@ -2,8 +2,8 @@
 import numpy as np, math, random
 from PIL import Image, ImageDraw, ImageFilter
 from blocks import BYID
-THIN = {'stand': .4, 'spawner': 1, 'bars': .2, 'tall_grass': .3, 'skull': .5, 'trapdoor': 1, 'chain': .18, 'fence': .26, 'lantern': .42, 'candle': .2, 'pot': .45, 'flower_p': .18, 'flower_y': .18, 'flower_r': .18, 'fern': .3, 'seagrass': .3, 'kelp': .5, 'kelp_top': .5, 'f_tube': .5, 'f_brain': .5, 'f_horn': .5, 'pickle': .3, 'conduit': .4, 'door_w': 1, 'dead_bush': .3, 'soul_lantern': .42}
-SLAB = {'deck': .5, 'carpet': .07, 'lily': .07, 'roof_moss': .07, 'lichen': .06, 'vine': 1.0}
+THIN = {'stand': .4, 'spawner': 1, 'bars': .2, 'tall_grass': .3, 'skull': .5, 'trapdoor': 1, 'chain': .18, 'fence': .26, 'lantern': .42, 'candle': .2, 'pcandle': .2, 'amethyst_cl': .4, 'lilac': .4, 'lilac_top': .4, 'flower_w': .18, 'lotv': .18, 'plaque': .9, 'bench': 1, 'pot': .45, 'flower_p': .18, 'flower_y': .18, 'flower_r': .18, 'fern': .3, 'seagrass': .3, 'kelp': .5, 'kelp_top': .5, 'f_tube': .5, 'f_brain': .5, 'f_horn': .5, 'pickle': .3, 'conduit': .4, 'door_w': 1, 'dead_bush': .3, 'soul_lantern': .42}
+SLAB = {'bench': .5, 'petals': .1, 'deck': .5, 'carpet': .07, 'lily': .07, 'roof_moss': .07, 'lichen': .06, 'vine': 1.0}
 NONSOLID = set(THIN) | set(SLAB) | {'airx', 'seagrass', 'kelp', 'kelp_top', 'f_tube', 'f_brain', 'f_horn', 'pickle', 'water', 'vine', 'lichen', 'window', 'shroom_cap'}
 def render(g, cam, look, W=1600, H=900, fov=62, sky=((40, 30, 80), (230, 150, 150)), fog=(150, 110, 150), fogd=160, ambient=1.0):
     X, Y, Z = g.shape
