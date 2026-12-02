@@ -52,14 +52,15 @@ public class KnightEntity extends PathfinderMob {
             "Leofric", "Merrick", "Osric", "Percival", "Roland", "Tristan", "Ulric", "Wystan", "Edwyn", "Hollis"};
     @Nullable private UUID owner;
     private boolean equipped;
+    private int given;          // bitmask of equipment slots holding gear the owner gave; only that gear drops on death
+    @Nullable private net.minecraft.core.BlockPos post;
     CompoundTag offer;          // the bounty this knight is offering, until someone accepts it
 
     public KnightEntity(EntityType<? extends KnightEntity> type, Level level) {
         super(type, level);
         setPersistenceRequired();
         xpReward = 10;
-        setDropChance(EquipmentSlot.HEAD, .04f); setDropChance(EquipmentSlot.CHEST, .04f); setDropChance(EquipmentSlot.LEGS, .04f);
-        setDropChance(EquipmentSlot.FEET, .04f); setDropChance(EquipmentSlot.MAINHAND, .06f); setDropChance(EquipmentSlot.OFFHAND, .06f);
+        for (EquipmentSlot sl : EquipmentSlot.values()) setDropChance(sl, 0);
     }
 
     public static AttributeSupplier.Builder attributes() {
@@ -83,6 +84,7 @@ public class KnightEntity extends PathfinderMob {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, true));
         goalSelector.addGoal(3, new FollowOwner());
+        goalSelector.addGoal(4, new ReturnToPost());
         goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, .8) {
             @Override public boolean canUse() { return !staying() && owner == null && super.canUse(); }
         });
@@ -111,22 +113,76 @@ public class KnightEntity extends PathfinderMob {
         equipped = true;
         Kind k = kind();
         entityData.set(SKIN, r.nextInt(k == Kind.DESERTER ? 2 : 4));
-        if (k == Kind.DESERTER) {
-            gear(EquipmentSlot.HEAD, r, "rustedbarbute", "rustedkettlehat", "rustednorman_helmet", "rustedgreathelm");
-            gear(EquipmentSlot.CHEST, r, "rustedchainmail_chestplate", "rustedcrusader_chestplate", "rustedhalfarmor_chestplate", "gambeson_chestplate");
-            gear(EquipmentSlot.LEGS, r, "rustedchainmail_leggings");
-            gear(EquipmentSlot.FEET, r, "rustedchainmail_boots", "gambeson_boots");
-            gear(EquipmentSlot.MAINHAND, r, "rusted_bastardsword", "rusted_heavymace", "iron_shortsword");
-            if (r.nextBoolean()) gear(EquipmentSlot.OFFHAND, r, "roundshield");
-        } else {
-            gear(EquipmentSlot.HEAD, r, "armet_with_plume", "bascinet", "sallet", "kettlehat", "greathelm", "norman_helmet", "armet");
-            gear(EquipmentSlot.CHEST, r, "knight_chestplate", "brigandine_chestplate", "crusader_chestplate", "halfarmor_chestplate", "platemail_chestplate");
-            gear(EquipmentSlot.LEGS, r, "knight_leggings", "platemail_leggings", "chainmail_leggings");
-            gear(EquipmentSlot.FEET, r, "knight_boots", "brigandine_boots", "platemail_boots");
-            gear(EquipmentSlot.MAINHAND, r, "iron_bastardsword", "iron_heavymace", "noble_sword", "iron_shortsword");
-            gear(EquipmentSlot.OFFHAND, r, "iron_heatershield", "iron_kiteshield", "heatershield", "kiteshield");
+        for (EquipmentSlot sl : EquipmentSlot.values()) defaultGear(sl, r);
+        if (k != Kind.DESERTER) {
             setCustomName(Component.literal("Ser " + NAMES[r.nextInt(NAMES.length)]));
             setCustomNameVisible(false);
+        }
+    }
+
+    /** The kit a knight of this kind starts with. Deserters' rusty gear sometimes drops; a loyal knight's own kit never does. */
+    private void defaultGear(EquipmentSlot sl, RandomSource r) {
+        boolean d = kind() == Kind.DESERTER;
+        setDropChance(sl, d ? (sl.getType() == EquipmentSlot.Type.HAND ? .06f : .04f) : 0);
+        switch (sl) {
+            case HEAD -> { if (d) gear(sl, r, "rustedbarbute", "rustedkettlehat", "rustednorman_helmet", "rustedgreathelm");
+                           else gear(sl, r, "armet_with_plume", "bascinet", "sallet", "kettlehat", "greathelm", "norman_helmet", "armet"); }
+            case CHEST -> { if (d) gear(sl, r, "rustedchainmail_chestplate", "rustedcrusader_chestplate", "rustedhalfarmor_chestplate", "gambeson_chestplate");
+                            else gear(sl, r, "knight_chestplate", "brigandine_chestplate", "crusader_chestplate", "halfarmor_chestplate", "platemail_chestplate"); }
+            case LEGS -> { if (d) gear(sl, r, "rustedchainmail_leggings"); else gear(sl, r, "knight_leggings", "platemail_leggings", "chainmail_leggings"); }
+            case FEET -> { if (d) gear(sl, r, "rustedchainmail_boots", "gambeson_boots"); else gear(sl, r, "knight_boots", "brigandine_boots", "platemail_boots"); }
+            case MAINHAND -> { if (d) gear(sl, r, "rusted_bastardsword", "rusted_heavymace", "iron_shortsword");
+                               else gear(sl, r, "iron_bastardsword", "iron_heavymace", "noble_sword", "iron_shortsword"); }
+            case OFFHAND -> { if (!d) gear(sl, r, "iron_heatershield", "iron_kiteshield", "heatershield", "kiteshield");
+                              else if (r.nextBoolean()) gear(sl, r, "roundshield"); else setItemSlot(sl, ItemStack.EMPTY); }
+        }
+    }
+
+    // ---------------------------------------------------------------- gear the owner gives
+
+    /** Which slot a gift goes in, or null if a knight has no use for it. */
+    @Nullable static EquipmentSlot slotFor(ItemStack s) {
+        if (s.isEmpty()) return null;
+        EquipmentSlot sl = LivingEntity.getEquipmentSlotForItem(s);
+        if (sl.getType() == EquipmentSlot.Type.ARMOR) return s.getItem() instanceof net.minecraft.world.item.ArmorItem ? sl : null;
+        if (sl == EquipmentSlot.OFFHAND) return sl;                                       // shields
+        return s.getAttributeModifiers(EquipmentSlot.MAINHAND).containsKey(Attributes.ATTACK_DAMAGE) ? EquipmentSlot.MAINHAND : null;
+    }
+
+    /** Puts one item in the knight's slot. Gear the owner gave him before comes back out; his own kit is put away for good. */
+    boolean accept(ItemStack gift, @Nullable Player from) {
+        EquipmentSlot sl = slotFor(gift);
+        if (sl == null) return false;
+        ItemStack one = gift.split(1);
+        if ((given & bit(sl)) != 0) returnGear(getItemBySlot(sl), from);
+        setItemSlot(sl, one);
+        setDropChance(sl, 2f);                    // over 1: always drops, at the durability it had
+        given |= bit(sl);
+        level().playSound(null, blockPosition(), SoundEvents.ARMOR_EQUIP_IRON, getSoundSource(), 1, 1);
+        return true;
+    }
+    private static int bit(EquipmentSlot sl) { return 1 << sl.ordinal(); }
+    private void returnGear(ItemStack s, @Nullable Player to) {
+        if (s.isEmpty()) return;
+        if (to == null || !to.getInventory().add(s)) spawnAtLocation(s);
+    }
+    /** Dismissal: hand back everything the owner gave and take up his own kit again. */
+    private void giveBackAll(Player to) {
+        for (EquipmentSlot sl : EquipmentSlot.values()) if ((given & bit(sl)) != 0) { returnGear(getItemBySlot(sl).copy(), to); defaultGear(sl, random); }
+        given = 0;
+    }
+
+    private void pickUpGifts() {
+        for (net.minecraft.world.entity.item.ItemEntity ie : level().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, getBoundingBox().inflate(1.5))) {
+            if (!ie.isAlive() || ie.getOwner() == null || !ie.getOwner().getUUID().equals(owner)) continue;
+            ItemStack s = ie.getItem().copy();
+            String nm = s.getHoverName().getString();
+            if (accept(s, ie.getOwner() instanceof Player p ? p : null)) {
+                if (s.isEmpty()) ie.discard(); else ie.setItem(s);
+                Player p = ownerPlayer();
+                if (p != null) p.displayClientMessage(Component.literal(name() + " takes up the " + nm + ".").withStyle(ChatFormatting.GRAY), true);
+                return;
+            }
         }
     }
 
@@ -150,9 +206,11 @@ public class KnightEntity extends PathfinderMob {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
-        if (tickCount % 10 != 0 || kind() != Kind.SWORN) return;
+        if (tickCount % 10 != 0 || kind() != Kind.SWORN || owner == null) return;
+        pickUpGifts();
+        if (staying() && post != null && getTarget() != null && getTarget().distanceToSqr(post.getX() + .5, post.getY(), post.getZ() + .5) > 256) setTarget(null);
         Player p = ownerPlayer();
-        if (p == null) return;
+        if (p == null || staying() && post != null && p.distanceToSqr(post.getX() + .5, post.getY(), post.getZ() + .5) > 256) return;
         LivingEntity a = p.getLastHurtByMob(), b = p.getLastHurtMob();
         for (LivingEntity t : new LivingEntity[]{a, b})
             if (t != null && t.isAlive() && t != this && !(t instanceof Player) && distanceToSqr(t) < 400
@@ -172,6 +230,16 @@ public class KnightEntity extends PathfinderMob {
         Player p = ownerPlayer();
         if (p != null && !level().isClientSide) p.sendSystemMessage(Component.literal(name() + " has fallen.").withStyle(ChatFormatting.GRAY));
         super.die(src);
+    }
+
+    /** A knight told to wait holds that spot, and walks back to it after a fight. */
+    private class ReturnToPost extends Goal {
+        ReturnToPost() { setFlags(EnumSet.of(Flag.MOVE)); }
+        private boolean away() { return post != null && distanceToSqr(post.getX() + .5, post.getY(), post.getZ() + .5) > 4; }
+        @Override public boolean canUse() { return staying() && getTarget() == null && away(); }
+        @Override public boolean canContinueToUse() { return canUse(); }
+        @Override public void tick() { if (tickCount % 10 == 0) getNavigation().moveTo(post.getX() + .5, post.getY(), post.getZ() + .5, 1); }
+        @Override public void stop() { getNavigation().stop(); }
     }
 
     private class FollowOwner extends Goal {
@@ -225,17 +293,31 @@ public class KnightEntity extends PathfinderMob {
             p.sendSystemMessage(say("My sword's for hire. " + HIRE_COST + " emeralds and I'll ride with you until one of us falls. ")
                     .append(button("Hire for " + HIRE_COST + " emeralds", "/aofknight hire " + getUUID(), "Takes " + HIRE_COST + " emeralds from your inventory")));
         } else if (owner.equals(p.getUUID())) {
-            if (p.isShiftKeyDown()) {
+            ItemStack held = p.getMainHandItem();
+            if (!p.isShiftKeyDown() && slotFor(held) != null) {
+                accept(held, p);
+                p.sendSystemMessage(say(new String[]{"Fine steel. I'll put it to use.", "My thanks. I'll bring it back to you, one way or another.", "That'll serve."}[random.nextInt(3)]));
+            } else if (p.isShiftKeyDown()) {
                 entityData.set(STAYING, !staying());
+                post = staying() ? blockPosition() : null;
                 getNavigation().stop();
-                p.sendSystemMessage(say(staying() ? "I'll hold here until you call." : "With you."));
+                p.sendSystemMessage(say(staying() ? "I'll hold this post until you call." : "With you."));
             } else {
-                p.sendSystemMessage(say("At your side. ").append(Component.literal((int) getHealth() + "/" + (int) getMaxHealth() + " health. Sneak and talk to me to have me wait or follow.").withStyle(ChatFormatting.GRAY)));
+                p.sendSystemMessage(say("At your side. ").append(Component.literal((int) getHealth() + "/" + (int) getMaxHealth() + " health. Sneak-talk to have me hold a post or follow; hand me gear or throw it at my feet to arm me. ").withStyle(ChatFormatting.GRAY))
+                        .append(button("Dismiss", "/aofknight dismiss " + getUUID(), "Release him from your service. He gives back any gear you gave him.")));
             }
         } else {
             Player o = ownerPlayer();
             p.sendSystemMessage(say("I'm sworn to " + (o != null ? o.getName().getString() : "another") + "."));
         }
+    }
+
+    boolean dismiss(ServerPlayer p) {
+        if (owner == null || !owner.equals(p.getUUID()) || distanceToSqr(p) > 100) return false;
+        giveBackAll(p);
+        owner = null; post = null; entityData.set(STAYING, false); getNavigation().stop(); setTarget(null);
+        p.sendSystemMessage(say("Released, then. Your gear's back with you. Fare well."));
+        return true;
     }
 
     boolean hire(ServerPlayer p) {
@@ -258,12 +340,16 @@ public class KnightEntity extends PathfinderMob {
         t.putInt("Skin", skin()); t.putBoolean("Staying", staying()); t.putBoolean("Equipped", equipped);
         if (owner != null) t.putUUID("Owner", owner);
         if (offer != null) t.put("Offer", offer);
+        t.putInt("Given", given);
+        if (post != null) t.putLong("Post", post.asLong());
     }
     @Override public void readAdditionalSaveData(CompoundTag t) {
         super.readAdditionalSaveData(t);
         entityData.set(SKIN, t.getInt("Skin")); entityData.set(STAYING, t.getBoolean("Staying")); equipped = t.getBoolean("Equipped");
         owner = t.hasUUID("Owner") ? t.getUUID("Owner") : null;
         offer = t.contains("Offer") ? t.getCompound("Offer") : null;
+        given = t.getInt("Given");
+        post = t.contains("Post") ? net.minecraft.core.BlockPos.of(t.getLong("Post")) : null;
     }
     @Override public boolean removeWhenFarAway(double d) { return false; }
     @Override protected boolean shouldDespawnInPeaceful() { return kind() == Kind.DESERTER; }

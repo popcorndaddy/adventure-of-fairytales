@@ -15,9 +15,12 @@ To play together, use World Host (included) or a LAN world.
 
 - **Knights.** Knight camps now have people in them, all wearing Epic Knights armour:
   - **Errant knights** give out bounties: slay a number of a mob, or bring them supplies. Any errant knight pays out in emeralds and XP, with a chance of knightly gear. Type `/aofknight bounty` to check your progress.
-  - **Sworn swords** can be hired for 16 emeralds. They follow you, defend you, and teleport to catch up. Sneak and right-click one to make it wait or follow.
+  - **Sworn swords** can be hired for 16 emeralds. They follow you, defend you, and teleport to catch up.
+    - Sneak and right-click one to make it hold a guard post. It returns to the post after fights and won't chase more than 16 blocks from it.
+    - Hand it armour, a weapon or a shield, or throw the item at its feet, and it equips it. Death is permanent, and only the gear you gave it drops, never its own kit.
+    - Talk to it and click **[Dismiss]** to release it. It gives back your gear and can be hired again.
   - **Deserters** hold the deserter camps and attack on sight.
-- Buddies & Bosses 1.8.0.
+- Buddies & Bosses 1.8.1.
 
 ## New in 1.5.1
 - **Knight camps** in plains, meadows, forests, taiga and savanna: striped tents round a campfire, a captain's tent with a map table and orders on the lectern, a supply cart, training dummies, a smithing corner, a wheat plot and a horse pen (sometimes with horses, a cow or sheep).

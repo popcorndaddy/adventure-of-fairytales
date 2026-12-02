@@ -126,6 +126,11 @@ public class Bounties {
                     KnightEntity k = find(p, StringArgumentType.getString(c, "id"));
                     return k != null && k.hire(p) ? 1 : 0;
                 })))
+                .then(Commands.literal("dismiss").then(Commands.argument("id", StringArgumentType.word()).executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    KnightEntity k = find(p, StringArgumentType.getString(c, "id"));
+                    return k != null && k.dismiss(p) ? 1 : 0;
+                })))
                 .then(Commands.literal("bounty").executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
                     CompoundTag b = p.getPersistentData().getCompound(KEY);
