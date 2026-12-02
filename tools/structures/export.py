@@ -1,0 +1,140 @@
+"""Turn a generated grid into a Minecraft 1.20.1 structure template with proper block states."""
+import numpy as np, json, math
+from blocks import BYID, ID
+from nbt import write, Byte, Float, IntArr
+DIRS = {'north': (0, 0, -1), 'south': (0, 0, 1), 'west': (-1, 0, 0), 'east': (1, 0, 0)}
+OPP = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east'}
+MC = {k: v[1] for k, v in ((v[0], (v[0], v[1])) for v in BYID.values())}
+NAME = {i: v[0] for i, v in BYID.items()}
+FULL_NON = {'deck', 'fence', 'chain', 'lantern', 'window', 'door', 'vine', 'lichen', 'carpet', 'roof_moss', 'lily', 'flower_p',
+            'flower_y', 'flower_r', 'fern', 'candle', 'pot', 'ladder', 'cobweb', 'water', 'crop', 'campfire', 'bed', 'lectern',
+            'anvil', 'brewing', 'cauldron', 'chest', 'banner', 'shroom_cap', 'glass_p'}
+STAIRS = {'roof', 'roof2', 'roof_mg', 'roof_ch'}
+LEAF = {'leaf_oak', 'leaf_jg', 'leaf_az', 'leaf_fl'}
+OVERRIDE = {'copper': 'minecraft:waxed_cut_copper'}
+
+def lore_book(title, pages):
+    return {'id': 'minecraft:written_book', 'Count': Byte(1),
+            'tag': {'title': title, 'author': 'Apollo Thorne', 'resolved': Byte(1), 'generation': 0,
+                    'pages': [json.dumps({'text': p}) for p in pages]}}
+
+BOOKS = {
+    'hollow': lore_book('The Feywood', [
+        "The Leafy folk say this tree was a seed when the King was a boy. They planted it on the night the Crown was first worn, and it has never stopped growing.",
+        "When the Crown broke, the forest went quiet. The Leafy folk climbed higher every year, building their homes further from the ground and the things that walk on it.",
+        "If you would see what they see, climb. The old lookout at the very top was built to watch for the King's return. Someone still lights its lanterns."]),
+    'lookout': lore_book('From the Lookout', [
+        "From here you can see three days in every direction. On clear nights the old watchers wrote down every light they saw moving in the dark.",
+        "The last entry is short. 'Fires in the east. Many. They are not torches.' The page after it is torn out."]),
+    'library': lore_book('A Leafy Herbal', [
+        "Glowcap: grows where the old magic pooled. Do not eat. Do not let the children eat. Lights the path home.",
+        "Bark of the great tree: chew for courage. Tastes of rain."]),
+}
+
+def export(g, meta, path, origin_y_crop=0):
+    g = g[:, origin_y_crop:, :]
+    X, Y, Z = g.shape
+    name = np.vectorize(lambda i: NAME.get(int(i), None))
+    def at(x, y, z):
+        if 0 <= x < X and 0 <= y < Y and 0 <= z < Z:
+            v = int(g[x, y, z]); return NAME.get(v) if v else None
+        return '__out'
+    def solid(n): return n is not None and n != '__out' and n not in FULL_NON and n not in STAIRS
+    palette = []; pindex = {}
+    def state(mc, props=None):
+        key = (mc, tuple(sorted((props or {}).items())))
+        if key not in pindex:
+            pindex[key] = len(palette)
+            palette.append({'Name': mc, **({'Properties': {k: str(v).lower() for k, v in props.items()}} if props else {})})
+        return pindex[key]
+    blocks = []
+    chests = {(c[0], c[1] - origin_y_crop, c[2]): c[3] for c in meta['chests']}
+    spawners = {(s[0], s[1] - origin_y_crop, s[2]): s[3] for s in meta['spawns'] if 'leafy' not in s[3]}
+    lect_i = 0
+    xs, ys, zs = np.nonzero(g)
+    for k in range(len(xs)):
+        x, y, z = int(xs[k]), int(ys[k]), int(zs[k]); n = NAME[int(g[x, y, z])]
+        mc = OVERRIDE.get(n, BYID[int(g[x, y, z])][1]); p = {}; nbt = None
+        if n in LEAF: p = {'persistent': True, 'distance': 1, 'waterlogged': False}
+        elif n in ('log_do', 'log_sp', 'frame', 'frame_do', 'frame_mg', 'hay'): p = {'axis': 'y'}
+        elif n == 'deck': p = {'type': 'bottom', 'waterlogged': False}
+        elif n in STAIRS:
+            face = 'north'
+            for d, (dx, dy, dz) in DIRS.items():        # face the side that has roof above it (toward the ridge)
+                if at(x + dx, y + 1, z + dz) in STAIRS or solid(at(x + dx, y + 1, z + dz)): face = d; break
+            else:
+                for d, (dx, dy, dz) in DIRS.items():
+                    if at(x + dx, y, z + dz) is None and at(x - dx, y, z - dz) is not None: face = OPP[d]; break
+            p = {'facing': face, 'half': 'bottom', 'shape': 'straight', 'waterlogged': False}
+        elif n in ('fence', 'window'):
+            for d, (dx, dy, dz) in DIRS.items():
+                nb = at(x + dx, y, z + dz); p[d] = nb == n or solid(nb) or (n == 'fence' and nb == 'fence')
+            p['waterlogged'] = False
+        elif n == 'chain': p = {'axis': 'y', 'waterlogged': False}
+        elif n == 'lantern': p = {'hanging': at(x, y + 1, z) in ('chain',) or (solid(at(x, y + 1, z)) and not solid(at(x, y - 1, z)) and at(x, y - 1, z) not in ('deck', 'fence')), 'waterlogged': False}
+        elif n == 'door':
+            lower = at(x, y - 1, z) != 'door'
+            face = 'north'
+            for d, (dx, dy, dz) in DIRS.items():
+                if at(x + dx, y, z + dz) is None and at(x - dx, y, z - dz) is None: face = d; break
+            p = {'half': 'lower' if lower else 'upper', 'facing': face, 'hinge': 'left', 'open': False, 'powered': False}
+        elif n == 'ladder':
+            face = 'north'
+            for d, (dx, dy, dz) in DIRS.items():
+                if solid(at(x - dx, y, z - dz)): face = d; break
+            p = {'facing': face, 'waterlogged': False}
+        elif n == 'vine': p = {'up': True, 'north': False, 'south': False, 'east': False, 'west': False}
+        elif n == 'lichen':
+            p = {d: solid(at(x + dx, y, z + dz)) for d, (dx, dy, dz) in DIRS.items()}
+            p.update({'up': False, 'down': False, 'waterlogged': False})
+            if not any(p.values()): continue
+        elif n == 'bed':
+            head = at(x, y, z - 1) == 'bed'
+            p = {'part': 'head' if head else 'foot', 'facing': 'south', 'occupied': False}
+        elif n == 'chest':
+            p = {'facing': 'south', 'type': 'single', 'waterlogged': False}
+            t = chests.get((x, y, z), 'house'); nbt = {'LootTable': f'aof_buddies:chests/feywood/{t}', 'id': 'minecraft:chest'}
+        elif n == 'barrel': p = {'facing': 'up', 'open': False}
+        elif n == 'lectern':
+            book = ['hollow', 'lookout', 'library'][min(lect_i, 2)] if lect_i < 3 else 'library'; lect_i += 1
+            p = {'facing': 'south', 'has_book': True, 'powered': False}
+            nbt = {'id': 'minecraft:lectern', 'Book': BOOKS[book], 'Page': 0}
+        elif n == 'campfire': p = {'lit': True, 'facing': 'north', 'signal_fire': False, 'waterlogged': False}
+        elif n == 'candle': p = {'candles': 3, 'lit': True, 'waterlogged': False}
+        elif n == 'crop': p = {'age': 7}
+        elif n == 'farmland': p = {'moisture': 7}
+        elif n == 'anvil': p = {'facing': 'north'}
+        elif n == 'brewing': p = {'has_bottle_0': False, 'has_bottle_1': False, 'has_bottle_2': False}
+        elif n == 'spawner':
+            nbt = {'id': 'minecraft:mob_spawner', 'SpawnData': {'entity': {'id': spawners.get((x, y, z), 'minecraft:cave_spider')}},
+                   'Delay': 20, 'MinSpawnDelay': 200, 'MaxSpawnDelay': 600, 'SpawnCount': 3, 'MaxNearbyEntities': 5, 'RequiredPlayerRange': 14, 'SpawnRange': 3}
+        elif n in ('shroom_brown',): p = {'up': True, 'down': False, 'north': True, 'south': True, 'east': True, 'west': True}
+        elif n == 'water': p = {'level': 0}
+        elif n == 'wood_moss': p = {'waterlogged': False}
+        elif n == 'roof_moss' or n == 'carpet' or n in ('flower_p', 'flower_y', 'flower_r', 'fern', 'lily', 'pot', 'cobweb', 'shroom_cap', 'glass_p'): p = {}
+        e = {'pos': [x, y, z], 'state': state(mc, p)}
+        if nbt: e['nbt'] = nbt
+        blocks.append(e)
+    # explicit air where the cellar and hollow are dug below ground, so terrain doesn't fill them
+    ground = 8 - origin_y_crop
+    for x in range(X):
+        for z in range(Z):
+            for y in range(0, ground):
+                if g[x, y, z] == 0:
+                    blocks.append({'pos': [x, y, z], 'state': state('minecraft:air')})
+    ents = []
+    for (sx, sy, sz, eid) in meta['spawns']:
+        if 'leafy' not in eid: continue
+        sy -= origin_y_crop
+        ents.append({'pos': [float(sx) + .5, float(sy), float(sz) + .5], 'blockPos': IntArr([int(sx), int(sy), int(sz)]),
+                     'nbt': {'id': eid, 'PersistenceRequired': Byte(1)}})
+    root = {'DataVersion': 3465, 'size': [X, Y, Z], 'palette': palette, 'blocks': blocks, 'entities': ents}
+    write(path, root)
+    return len(blocks), len(palette), len(ents)
+
+if __name__ == '__main__':
+    g = np.load('/home/claude/structures/feywood2.npy'); meta = json.load(open('/home/claude/structures/feywood2_meta.json'))
+    # trim empty layers at the top
+    top = int(np.nonzero(g.any(axis=(0, 2)))[0].max()) + 1
+    g = g[:, :top, :]
+    print(export(g, meta, '/home/claude/structures/feywood_village.nbt'), g.shape)

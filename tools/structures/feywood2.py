@@ -376,7 +376,7 @@ def generate(seed=11):
         for z in range(Z):
             d = math.hypot(x - C, z - C) + 4 * math.sin(math.atan2(z - C, x - C) * 3)
             gy[x, z] = 7 + int(1.5 * math.sin(x / 7) * math.cos(z / 8) + max(0, 2.5 - d / 18))
-            if d > 70: continue
+            if d > 70: gy[x, z] = 7               # flat at the edges; the world's terrain is blended in around it
             for y in range(gy[x, z]): w.g[x, y, z] = ID['dirt']
             w.g[x, gy[x, z], z] = ID['grass']
     w.gy = gy
@@ -493,7 +493,9 @@ def generate(seed=11):
         if w.g[x, y, z] == ID['grass'] and w.get(x, y + 1, z) == 0 and math.hypot(x - C, z - C) < 66:
             w.put(x, y + 1, z, rnd.choice(['fern', 'fern', 'fern', 'flower_p', 'flower_y', 'flower_r', 'flower_p']))
     # spawn points for Leafy Travelers (traders and tameable ones)
-    for (t, fy, a, hx, hz) in anchors: w.spawns.append((int(hx), fy + 1, int(hz), 'aof_buddies:leafy_traveler'))
+    for (t, fy, a, hx, hz) in anchors[:4]:
+        ox, oz = t.centre(fy); r = t.radius(fy) + 1.5
+        w.spawns.append((ox + math.cos(a) * r, fy + 1, oz + math.sin(a) * r, 'aof_buddies:leafy_traveler'))
     return w
 
 if __name__ == '__main__':
