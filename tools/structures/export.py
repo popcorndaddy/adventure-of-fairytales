@@ -31,7 +31,21 @@ BOOKS = {
         "Bark of the great tree: chew for courage. Tastes of rain."]),
 }
 
-def export(g, meta, path, origin_y_crop=0):
+def _item(i): return {'id': i, 'Count': Byte(1)}
+def _stand(helm, chest, legs, boots, hand=None):
+    return {'id': 'minecraft:armor_stand', 'ShowArms': Byte(1), 'NoBasePlate': Byte(0),
+            'ArmorItems': [_item(boots) if boots else {}, _item(legs) if legs else {}, _item(chest) if chest else {}, _item(helm) if helm else {}],
+            'HandItems': [_item(hand) if hand else {}, {}]}
+ENTITY = {
+    'knight_stand': _stand('minecraft:iron_helmet', 'minecraft:chainmail_chestplate', None, None, 'minecraft:iron_sword'),
+    'remains_stand': _stand('minecraft:chainmail_helmet', None, None, None, 'minecraft:stone_sword'),
+    'horse_white': {'id': 'minecraft:horse', 'Variant': 0}, 'horse_brown': {'id': 'minecraft:horse', 'Variant': 3},
+    'horse_black': {'id': 'minecraft:horse', 'Variant': 4, 'SaddleItem': _item('minecraft:saddle')},
+    'horse_chestnut': {'id': 'minecraft:horse', 'Variant': 2},
+    'cow': {'id': 'minecraft:cow'}, 'sheep': {'id': 'minecraft:sheep', 'Color': Byte(0)},
+}
+def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=None):
+    books = books or ['hollow', 'lookout', 'library']
     g = g[:, origin_y_crop:, :]
     X, Y, Z = g.shape
     name = np.vectorize(lambda i: NAME.get(int(i), None))
@@ -93,10 +107,10 @@ def export(g, meta, path, origin_y_crop=0):
             p = {'part': 'head' if head else 'foot', 'facing': 'south', 'occupied': False}
         elif n == 'chest':
             p = {'facing': 'south', 'type': 'single', 'waterlogged': False}
-            t = chests.get((x, y, z), 'house'); nbt = {'LootTable': f'aof_buddies:chests/feywood/{t}', 'id': 'minecraft:chest'}
+            t = chests.get((x, y, z), 'house'); nbt = {'LootTable': f'aof_buddies:chests/{prefix}/{t}', 'id': 'minecraft:chest'}
         elif n == 'barrel': p = {'facing': 'up', 'open': False}
         elif n == 'lectern':
-            book = ['hollow', 'lookout', 'library'][min(lect_i, 2)] if lect_i < 3 else 'library'; lect_i += 1
+            book = books[min(lect_i, len(books) - 1)]; lect_i += 1
             p = {'facing': 'south', 'has_book': True, 'powered': False}
             nbt = {'id': 'minecraft:lectern', 'Book': BOOKS[book], 'Page': 0}
         elif n == 'campfire': p = {'lit': True, 'facing': 'north', 'signal_fire': False, 'waterlogged': False}
@@ -116,7 +130,7 @@ def export(g, meta, path, origin_y_crop=0):
         if nbt: e['nbt'] = nbt
         blocks.append(e)
     # explicit air where the cellar and hollow are dug below ground, so terrain doesn't fill them
-    ground = 8 - origin_y_crop
+    ground = ground - origin_y_crop
     for x in range(X):
         for z in range(Z):
             for y in range(0, ground):
@@ -124,10 +138,13 @@ def export(g, meta, path, origin_y_crop=0):
                     blocks.append({'pos': [x, y, z], 'state': state('minecraft:air')})
     ents = []
     for (sx, sy, sz, eid) in meta['spawns']:
-        if 'leafy' not in eid: continue
         sy -= origin_y_crop
-        ents.append({'pos': [float(sx) + .5, float(sy), float(sz) + .5], 'blockPos': IntArr([int(sx), int(sy), int(sz)]),
-                     'nbt': {'id': eid, 'PersistenceRequired': Byte(1)}})
+        e = ENTITY.get(eid, {'id': eid}) if ':' not in eid else {'id': eid}
+        if eid not in ENTITY and ':' not in eid: continue          # markers for mobs that don't exist yet (knights)
+        if e is None: continue
+        e = dict(e); e['PersistenceRequired'] = Byte(1)
+        e['Pos'] = [float(sx) + .5, float(sy), float(sz) + .5]
+        ents.append({'pos': [float(sx) + .5, float(sy), float(sz) + .5], 'blockPos': IntArr([int(sx), int(sy), int(sz)]), 'nbt': e})
     root = {'DataVersion': 3465, 'size': [X, Y, Z], 'palette': palette, 'blocks': blocks, 'entities': ents}
     write(path, root)
     return len(blocks), len(palette), len(ents)

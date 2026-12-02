@@ -4,12 +4,17 @@ A Forge 1.20.1 adventure modpack (Forge 47.4.28, 338 CurseForge mods, 12 GB RAM 
 **The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals), plus two mods of our own: **Mystical Bees** and **AOF: Buddies and Bosses**.
 
 ## Play it
-- **New install:** download `Adventures-of-Fairytale-1.5.0.zip`, then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
+- **New install:** download `Adventures-of-Fairytale-1.5.1.zip`, then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
 - **Keep an existing install up to date:** run **Update Pack.bat** in the instance folder, then restart Minecraft. It copies everything in `overrides/` (scripts, configs, and our own mod jars in `overrides/mods/`) and replaces older versions of our mods.
 
 To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
+
+## New in 1.5.1
+- **Knight camps** in plains, meadows, forests, taiga and savanna: striped tents round a campfire, a captain's tent with a map table and orders on the lectern, a supply cart, training dummies, a smithing corner, a wheat plot and a horse pen (sometimes with horses, a cow or sheep).
+- **Abandoned camps:** the same camp years on, rotted tents, cold fire, warriors' remains and the last journal entry.
+- **Deserters' camps** in darker forests: black and red tents behind a log palisade, a cage, a saddled stolen warhorse and a stash of stolen goods.
 
 ## New in 1.5.0
 - **Feywood Village**, a new rare structure in plains, meadows, flower forests and cherry groves: a giant tree ringed by three smaller ones, nine tree houses in five designs joined by rope bridges, a study hidden inside the great trunk, a root cellar below it and a lookout in the crown. Fourteen chests across four loot tiers, lore books on the lecterns, Leafy Travelers living on the decks.
@@ -111,7 +116,7 @@ A KubeJS boss (`overrides/kubejs/*/bosses/`) who comes out of newly lit Nether p
 |---|---|
 | `manifest.json`, `modlist.html` | the CurseForge mod list (project + file IDs) and the readable list |
 | `overrides/` | everything copied on top of the mods: `config/`, `kubejs/` (story, boss route, the Withered Sentinel), `mods/` (our own mod jars), `patchouli_books/`, resource and shader packs |
-| `Adventures-of-Fairytale-1.5.0.zip` | the importable pack. |
+| `Adventures-of-Fairytale-1.5.1.zip` | the importable pack. |
 | `gatekeeper-mod/` | the Ancient Gatekeeper mod source (Forge + GeckoLib). `gradlew build`; tests with `gradlew runGameTestServer`. |
 | `gatekeeper-art/` | the Gatekeeper's Blender model, rig, animations, videos, Unity export and pipeline |
 | `buddies-mod/` | AOF: Buddies and Bosses source and assets (Forge + GeckoLib): the Bunny Courier, the Leafy Traveler and the Gate Knight. `bb2geo.py` converts Blockbench models to GeckoLib. |

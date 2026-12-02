@@ -124,6 +124,8 @@ def generate(kind='knight', seed=3):
             for z in range(C - 18, C - 11):
                 if x in (C + 15, C + 22) or z in (C - 18, C - 12): w.put(x, gy + 1, z, 'fence')
         w.put(C + 20, gy + 1, C - 16, 'hay'); w.put(C + 17, gy + 1, C - 16, 'cauldron')
+        w.spawns += [(C + 18, gy + 1, C - 14, 'horse_brown'), (C + 20, gy + 1, C - 13, 'horse_white')]
+        w.spawns += [(C - 20, gy + 1, C - 12, 'cow' if seed % 2 else 'sheep')]      # wandering by the crop plot
         w.put(C + 3, gy + 1, C + 8, 'anvil'); w.put(C + 4, gy + 1, C + 8, 'grindstone'); w.put(C + 5, gy + 1, C + 8, 'smithing')
         w.spawns += [(C - 5, gy + 1, C + 1, 'knight'), (C + 2, gy + 1, C - 5, 'knight'), (C + 6, gy + 1, C + 6, 'knight')]
     elif kind == 'abandoned':
@@ -147,6 +149,7 @@ def generate(kind='knight', seed=3):
                     if edge: w.put(x, y, z, 'bars')
                 w.put(x, gy + 3, z, 'crate')
         w.put(C - 2, gy + 1, C + 11, 'skull')
+        w.spawns += [(C + 10, gy + 1, C - 12, 'horse_black')]                 # a stolen warhorse, still saddled
         for (x, z) in ((C + 6, C + 12), (C + 7, C + 12), (C + 6, C + 13)): w.put(x, gy + 1, z, 'barrel'); w.put(x, gy + 2, z, 'barrel')
         w.chest(C + 8, gy + 1, C + 12, 'stash')
         w.spawns += [(C - 5, gy + 1, C + 1, 'deserter'), (C + 3, gy + 1, C - 5, 'deserter'), (C + 6, gy + 1, C + 5, 'deserter'), (C - 9, gy + 1, C - 4, 'deserter')]
