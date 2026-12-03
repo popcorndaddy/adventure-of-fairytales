@@ -1,0 +1,164 @@
+package com.aof.buddies.world;
+
+import com.aof.buddies.BuddiesMod;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.DoubleTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
+
+public class BlendedPiece extends StructurePiece {
+    final ResourceLocation tpl; final int ground, ox, oz; final Rotation rot; final int[] base; final boolean water;
+
+    public BlendedPiece(ResourceLocation tpl, int ground, int ox, int oz, Rotation rot, int[] base, boolean water) {
+        super(BuddiesMod.BLENDED_PIECE.get(), 0, box(BlendTemplate.get(tpl, ground), ox, oz, rot, base));
+        this.tpl = tpl; this.ground = ground; this.ox = ox; this.oz = oz; this.rot = rot; this.base = base; this.water = water;
+    }
+
+    public BlendedPiece(StructurePieceSerializationContext ctx, CompoundTag t) {
+        super(BuddiesMod.BLENDED_PIECE.get(), t);
+        tpl = new ResourceLocation(t.getString("Tpl")); ground = t.contains("Ground") ? t.getInt("Ground") : -1; ox = t.getInt("OX"); oz = t.getInt("OZ");
+        rot = Rotation.values()[t.getInt("Rot")]; base = t.getIntArray("Base"); water = t.getBoolean("Water");
+    }
+
+    @Override protected void addAdditionalSaveData(StructurePieceSerializationContext ctx, CompoundTag t) {
+        t.putString("Tpl", tpl.toString()); t.putInt("Ground", ground); t.putInt("OX", ox); t.putInt("OZ", oz); t.putInt("Rot", rot.ordinal()); t.putIntArray("Base", base); t.putBoolean("Water", water);
+    }
+
+    /** template column -> world offset (rotates block cells about the template origin) */
+    static int[] rot(Rotation r, int x, int z) {
+        return switch (r) { case NONE -> new int[]{x, z}; case CLOCKWISE_90 -> new int[]{-z - 1, x}; case CLOCKWISE_180 -> new int[]{-x - 1, -z - 1}; case COUNTERCLOCKWISE_90 -> new int[]{z, -x - 1}; };
+    }
+    static int[] inv(Rotation r, int x, int z) {
+        return switch (r) { case NONE -> new int[]{x, z}; case CLOCKWISE_90 -> new int[]{z, -x - 1}; case CLOCKWISE_180 -> new int[]{-x - 1, -z - 1}; case COUNTERCLOCKWISE_90 -> new int[]{-z - 1, x}; };
+    }
+    static double[] rotD(Rotation r, double x, double z) {
+        return switch (r) { case NONE -> new double[]{x, z}; case CLOCKWISE_90 -> new double[]{-z, x}; case CLOCKWISE_180 -> new double[]{-x, -z}; case COUNTERCLOCKWISE_90 -> new double[]{z, -x}; };
+    }
+
+    static BoundingBox box(BlendTemplate T, int ox, int oz, Rotation r, int[] base) {
+        int R = BlendTemplate.R, x0 = Integer.MAX_VALUE, z0 = x0, x1 = Integer.MIN_VALUE, z1 = x1;
+        for (int[] c : new int[][]{{-R, -R}, {T.X + R - 1, -R}, {-R, T.Z + R - 1}, {T.X + R - 1, T.Z + R - 1}}) {
+            int[] w = rot(r, c[0], c[1]); x0 = Math.min(x0, ox + w[0]); z0 = Math.min(z0, oz + w[1]); x1 = Math.max(x1, ox + w[0]); z1 = Math.max(z1, oz + w[1]);
+        }
+        int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE; for (int b : base) { lo = Math.min(lo, b); hi = Math.max(hi, b); }
+        if (base.length == 0) { lo = 64; hi = 64; }
+        return new BoundingBox(x0, Math.max(-64, lo - 48), z0, x1, Math.min(319, hi + T.Y + 8), z1);
+    }
+
+    private static BlockState surfaceAt(WorldGenLevel lv, int x, int y, int z) {
+        BlockState s = lv.getBlockState(new BlockPos(x, y, z));
+        if (!s.getFluidState().isEmpty() || s.isAir() || !s.isSolidRender(lv, new BlockPos(x, y, z))) {
+            int f = lv.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z) - 1;
+            BlockState g = lv.getBlockState(new BlockPos(x, f, z));
+            return g.isAir() || !g.getFluidState().isEmpty() ? Blocks.DIRT.defaultBlockState() : g;
+        }
+        return s;
+    }
+
+    @Override
+    public void postProcess(WorldGenLevel lv, StructureManager sm, ChunkGenerator gen, RandomSource random, BoundingBox box, ChunkPos cp, BlockPos pivot) {
+        BlendTemplate T = BlendTemplate.get(tpl, ground);
+        int sea = lv.getSeaLevel(), minY = lv.getMinBuildHeight(), maxY = lv.getMaxBuildHeight();
+        Heightmap.Types hm = water ? Heightmap.Types.OCEAN_FLOOR_WG : Heightmap.Types.WORLD_SURFACE_WG;
+        BlockState fluidCarve = water ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState();
+        int[] newH = new int[256];
+        BlockPos.MutableBlockPos mp = new BlockPos.MutableBlockPos();
+        // 1. the land around and under each object: build it up or cut it down, sloping out to the natural ground
+        for (int wx = box.minX(); wx <= box.maxX(); wx++) for (int wz = box.minZ(); wz <= box.maxZ(); wz++) {
+            int idx = (wx & 15) * 16 + (wz & 15);
+            int H = lv.getHeight(hm, wx, wz); newH[idx] = H;
+            int[] t = inv(rot, wx - ox, wz - oz);
+            int d = T.distAt(t[0], t[1]); if (d > BlendTemplate.R) continue;
+            int k = T.nearAt(t[0], t[1]); if (k < 0) continue;
+            int b = base[k], lo = b - d, hi = b + d;
+            BlockState top = surfaceAt(lv, wx, H - 1, wz);
+            BlockState fill = top.is(Blocks.GRASS_BLOCK) || top.is(Blocks.PODZOL) || top.is(Blocks.MYCELIUM) ? Blocks.DIRT.defaultBlockState() : top;
+            if (H < lo) {
+                for (int y = Math.max(minY, H); y < lo && y < maxY; y++) lv.setBlock(mp.set(wx, y, wz), y == lo - 1 ? top : fill, 2);
+                newH[idx] = lo;
+            } else if (H > hi) {
+                for (int y = Math.max(minY, hi); y < H && y < maxY; y++) lv.setBlock(mp.set(wx, y, wz), y < sea && water ? fluidCarve : Blocks.AIR.defaultBlockState(), 2);
+                if (hi - 1 >= minY) lv.setBlock(mp.set(wx, hi - 1, wz), top, 2);
+                newH[idx] = hi;
+            }
+        }
+        // 2. the template's blocks in this chunk
+        int tx0 = Integer.MAX_VALUE, tz0 = tx0, tx1 = Integer.MIN_VALUE, tz1 = tx1;
+        for (int[] c : new int[][]{{box.minX(), box.minZ()}, {box.maxX(), box.minZ()}, {box.minX(), box.maxZ()}, {box.maxX(), box.maxZ()}}) {
+            int[] t = inv(rot, c[0] - ox, c[1] - oz); tx0 = Math.min(tx0, t[0]); tz0 = Math.min(tz0, t[1]); tx1 = Math.max(tx1, t[0]); tz1 = Math.max(tz1, t[1]);
+        }
+        tx0 = Math.max(0, tx0); tz0 = Math.max(0, tz0); tx1 = Math.min(T.X - 1, tx1); tz1 = Math.min(T.Z - 1, tz1);
+        if (tx0 <= tx1 && tz0 <= tz1) {
+            for (int a = tx0 >> 4; a <= tx1 >> 4; a++) for (int c = tz0 >> 4; c <= tz1 >> 4; c++) {
+                for (int i : T.tiles[a * T.TZ + c]) {
+                    int x = T.bx[i], y = T.by[i], z = T.bz[i], s = T.bs[i];
+                    if (x < tx0 || x > tx1 || z < tz0 || z > tz1) continue;
+                    int[] w = rot(rot, x, z); int wx = ox + w[0], wz = oz + w[1];
+                    if (wx < box.minX() || wx > box.maxX() || wz < box.minZ() || wz > box.maxZ()) continue;
+                    int k = T.colObj[T.col(x, z)];
+                    boolean groundSoil = T.soil[s] && y <= T.kg;
+                    if (groundSoil) continue;                                          // the real ground replaces the template's soil sheet
+                    int wy;
+                    if (k >= 0) wy = base[k] - 1 + (y - T.kg);
+                    else {
+                        if (T.isAir[s]) continue;
+                        wy = newH[(wx & 15) * 16 + (wz & 15)] - 1 + (y - T.kg);
+                    }
+                    if (wy < minY || wy >= maxY) continue;
+                    BlockState st = T.palette[s].rotate(rot);
+                    mp.set(wx, wy, wz);
+                    if (k < 0 && T.plant[s]) {                                         // flowers and grass only where they can grow
+                        if (st.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) && st.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER) {
+                            if (!lv.getBlockState(mp.below()).is(st.getBlock())) continue;
+                        } else if (!lv.getBlockState(mp).isAir() || !st.canSurvive(lv, mp)) continue;
+                    }
+                    if (k < 0 && T.path[s]) { if (!lv.getBlockState(mp).is(BlockTags.DIRT)) continue; }
+                    lv.setBlock(mp, st, 2);
+                    if (T.bnbt[i] != null) {
+                        BlockEntity be = lv.getBlockEntity(mp);
+                        if (be != null) { CompoundTag tg = T.bnbt[i].copy(); tg.putInt("x", wx); tg.putInt("y", wy); tg.putInt("z", wz); be.load(tg); be.setChanged(); }
+                    }
+                }
+            }
+        }
+        // 3. mobs (stored as spawn markers) standing in this chunk
+        for (CompoundTag e : T.entities) {
+            int[] bp = e.contains("blockPos", Tag.TAG_INT_ARRAY) ? e.getIntArray("blockPos") : listInts(e.getList("blockPos", Tag.TAG_INT));
+            if (bp[0] < 0 || bp[2] < 0 || bp[0] >= T.X || bp[2] >= T.Z) continue;
+            int[] w = rot(rot, bp[0], bp[2]); int wx = ox + w[0], wz = oz + w[1];
+            if (wx < box.minX() || wx > box.maxX() || wz < box.minZ() || wz > box.maxZ()) continue;
+            ListTag p = e.getList("pos", Tag.TAG_DOUBLE);
+            int k = T.colObj[T.col(bp[0], bp[2])];
+            double yOff = p.getDouble(1) - bp[1];
+            int wy = k >= 0 ? base[k] - 1 + (bp[1] - T.kg) : newH[(wx & 15) * 16 + (wz & 15)] - 1 + (bp[1] - T.kg);
+            double[] d = rotD(rot, p.getDouble(0), p.getDouble(2));
+            double px = ox + d[0], py = wy + yOff, pz = oz + d[1];
+            CompoundTag nbt = e.getCompound("nbt").copy(); nbt.remove("UUID");
+            ListTag pos = new ListTag(); pos.add(DoubleTag.valueOf(px)); pos.add(DoubleTag.valueOf(py)); pos.add(DoubleTag.valueOf(pz)); nbt.put("Pos", pos);
+            Entity en = EntityType.loadEntityRecursive(nbt, lv.getLevel(), x -> { x.moveTo(px, py, pz, x.getYRot(), x.getXRot()); return x; });
+            if (en != null) lv.addFreshEntity(en);
+        }
+    }
+
+    private static int[] listInts(ListTag l) { return new int[]{l.getInt(0), l.getInt(1), l.getInt(2)}; }
+}

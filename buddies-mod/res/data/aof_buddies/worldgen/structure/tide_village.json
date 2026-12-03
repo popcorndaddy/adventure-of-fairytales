@@ -1,15 +1,11 @@
 {
-  "type": "minecraft:jigsaw",
+  "type": "aof_buddies:blended",
   "biomes": "#aof_buddies:has_structure/tide_village",
   "step": "surface_structures",
   "spawn_overrides": {},
-  "terrain_adaptation": "beard_thin",
-  "start_pool": "aof_buddies:velmara/tide_village",
-  "size": 1,
-  "start_height": {
-    "absolute": -3
-  },
-  "project_start_to_heightmap": "OCEAN_FLOOR_WG",
-  "max_distance_from_center": 80,
-  "use_expansion_hack": false
+  "terrain_adaptation": "none",
+  "templates": [
+    "aof_buddies:velmara/tide_village"
+  ],
+  "underwater": true
 }
