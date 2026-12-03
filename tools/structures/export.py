@@ -6,7 +6,7 @@ DIRS = {'north': (0, 0, -1), 'south': (0, 0, 1), 'west': (-1, 0, 0), 'east': (1,
 OPP = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east'}
 MC = {k: v[1] for k, v in ((v[0], (v[0], v[1])) for v in BYID.values())}
 NAME = {i: v[0] for i, v in BYID.items()}
-FULL_NON = {'skel_slain', 'skel_pierced', 'skel_explorer', 'skel_dusty', 'skel_headless', 'skel_shot', 'skel_mossy', 'skel_vines', 'skel_webbed', 'skel_swimmer', 'skel_winter', 'skel_quicksand', 'skel_dburnt', 'skel_burnt', 'skel_duelist', 'chair', 'mtable', 'drawer', 'pot_deco', 'sack', 'globe', 'hourglass', 'cannon', 'chandelier', 'cauldron', 'cog', 'cog_l', 'shaft', 'wbearing', 'sail', 'sail_frame', 'wwheel', 'portc', 'portc_top', 'slit', 'sconce', 'flag_red', 'flag_blue', 'flag_yellow', 'flag_green', 'flag_black', 'stairs_sb', 'plaque', 'pcandle', 'amethyst_cl', 'lilac', 'lilac_top', 'flower_w', 'lotv', 'bench', 'carpet_r', 'fire', 'pew', 'bell', 'door_w', 'twist', 'twist_top', 'petals', 'azalea', 'seagrass', 'kelp', 'kelp_top', 'f_tube', 'f_brain', 'f_horn', 'pickle', 'conduit', 'snow', 'dead_bush', 'soul_lantern', 'deck', 'fence', 'chain', 'lantern', 'window', 'door', 'vine', 'lichen', 'carpet', 'roof_moss', 'lily', 'flower_p',
+FULL_NON = {'skel_slain', 'skel_pierced', 'skel_explorer', 'skel_dusty', 'skel_headless', 'skel_shot', 'skel_mossy', 'skel_vines', 'skel_webbed', 'skel_swimmer', 'skel_winter', 'skel_quicksand', 'skel_dburnt', 'skel_burnt', 'skel_duelist', 'chair', 'mtable', 'drawer', 'pot_deco', 'sack', 'globe', 'hourglass', 'cannon', 'chandelier', 'cauldron', 'cog', 'cog_l', 'shaft', 'crank', 'wbearing', 'sail', 'sail_frame', 'wwheel', 'portc', 'portc_top', 'slit', 'sconce', 'flag_red', 'flag_blue', 'flag_yellow', 'flag_green', 'flag_black', 'stairs_sb', 'plaque', 'pcandle', 'amethyst_cl', 'lilac', 'lilac_top', 'flower_w', 'lotv', 'bench', 'carpet_r', 'fire', 'pew', 'bell', 'door_w', 'twist', 'twist_top', 'petals', 'azalea', 'seagrass', 'kelp', 'kelp_top', 'f_tube', 'f_brain', 'f_horn', 'pickle', 'conduit', 'snow', 'dead_bush', 'soul_lantern', 'deck', 'fence', 'chain', 'lantern', 'window', 'door', 'vine', 'lichen', 'carpet', 'roof_moss', 'lily', 'flower_p',
             'flower_y', 'flower_r', 'fern', 'candle', 'pot', 'ladder', 'cobweb', 'water', 'crop', 'campfire', 'bed', 'lectern',
             'anvil', 'brewing', 'cauldron', 'chest', 'banner', 'shroom_cap', 'glass_p'}
 STAIRS = {'roof', 'roof2', 'roof_mg', 'roof_ch'}
@@ -87,7 +87,8 @@ def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=Non
         elif n in ('log_do', 'log_sp', 'frame', 'frame_do', 'frame_mg', 'hay', 'qz_p'): p = {'axis': 'y'}
         elif n.startswith('skel_') or n in ('chair', 'drawer', 'bshelf2'): p = {'facing': META.get((x, y, z), ['north', 'south', 'east', 'west'][(x * 7 + z * 3 + y) % 4])}
         elif n == 'mtable': p = {d: at(x + dx, y, z + dz) == 'mtable' for d, dx, dz in (('east', 1, 0), ('west', -1, 0), ('south', 0, 1), ('north', 0, -1))}
-        elif n in ('cog', 'cog_l', 'shaft'): p = {'axis': META.get((x, y, z), 'z')}
+        elif n in ('cog', 'cog_l', 'shaft', 'pulley'): p = {'axis': META.get((x, y, z), 'z')}
+        elif n == 'crank': p = {'facing': META.get((x, y, z), 'up'), 'waterlogged': False}
         elif n in ('wbearing', 'sail', 'sail_frame', 'wwheel', 'sconce', 'flag_red', 'flag_blue', 'flag_yellow', 'flag_green', 'flag_black'):
             p = {'facing': META.get((x, y, z), 'south')}
             if n == 'sconce': p['lit'] = True

@@ -4,12 +4,19 @@ A Forge 1.20.1 adventure modpack (Forge 47.4.28, 338 CurseForge mods, 12 GB RAM 
 **The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals), plus two mods of our own: **Mystical Bees** and **AOF: Buddies and Bosses**.
 
 ## Play it
-- **New install:** download `Adventures-of-Fairytale-1.9.3.zip`, then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
+- **New install:** download `Adventures-of-Fairytale-1.9.4.zip`, then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
 - **Keep an existing install up to date:** run **Update Pack.bat** in the instance folder, then restart Minecraft. It copies everything in `overrides/` (scripts, configs, and our own mod jars in `overrides/mods/`) and replaces older versions of our mods.
 
 To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
+
+## New in 1.9.4
+
+- **Working castle gates:** every castle gate has a real portcullis on a Create rope pulley. Climb the ladder inside the gatehouse to the roof and turn the hand crank beside the pulley to lower the gate; sneak and turn it to raise it again.
+- **Furnished interiors:** rooms in the castles, Feywood and the camps now get rugs, chandeliers or wall lanterns where they're dark, and furniture along the walls by room type (libraries with bookshelves, lounges with chairs and side tables with candles or flowers, studies with desks, storerooms with barrels, drawers and pots), plus potted plants in corners. Doorways, ladders, stairs and beds are kept clear.
+- **Details fixed, not removed:** loose lanterns now hang on chains from the nearest ceiling or stand on posts, dangling chains reach up to their ceiling, vines cling to the wall beside them, and flowers settle onto the ground.
+- Buddies & Bosses 1.14.4.
 
 ## New in 1.9.3
 
@@ -270,7 +277,7 @@ A KubeJS boss (`overrides/kubejs/*/bosses/`) who comes out of newly lit Nether p
 |---|---|
 | `manifest.json`, `modlist.html` | the CurseForge mod list (project + file IDs) and the readable list |
 | `overrides/` | everything copied on top of the mods: `config/`, `kubejs/` (story, boss route, the Withered Sentinel), `mods/` (our own mod jars), `patchouli_books/`, resource and shader packs |
-| `Adventures-of-Fairytale-1.9.3.zip` | the importable pack. |
+| `Adventures-of-Fairytale-1.9.4.zip` | the importable pack. |
 | `gatekeeper-mod/` | the Ancient Gatekeeper mod source (Forge + GeckoLib). `gradlew build`; tests with `gradlew runGameTestServer`. |
 | `gatekeeper-art/` | the Gatekeeper's Blender model, rig, animations, videos, Unity export and pipeline |
 | `buddies-mod/` | AOF: Buddies and Bosses source and assets (Forge + GeckoLib): the Bunny Courier, the Leafy Traveler and the Gate Knight. `bb2geo.py` converts Blockbench models to GeckoLib. |

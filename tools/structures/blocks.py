@@ -223,6 +223,8 @@ for n, mc, c, g in [
     ('sh_green', 'create:oxidized_copper_shingles', (82, 162, 134), False),
     ('sh_copper', 'create:exposed_copper_shingles', (170, 120, 96), False),
     ('cog', 'create:cogwheel', (150, 120, 80), False),
+    ('pulley', 'create:rope_pulley', (140, 110, 70), False),
+    ('crank', 'create:hand_crank', (150, 120, 80), False),
     ('cog_l', 'create:large_cogwheel', (150, 120, 80), False),
     ('shaft', 'create:shaft', (140, 140, 140), False),
     ('acasing', 'create:andesite_casing', (150, 145, 130), False),

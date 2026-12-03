@@ -181,19 +181,24 @@ class Castle2(Castle):
                     elif open_ and abs(b) < w + 1: s.put(x, y, z, 'airx')
                     else: s.put(x, y, z, s.M('trim') if abs(b) == w + 1 and (y - y0) % 3 == 0 else s.M())
                 if abs(b) % 2 == 0: s.put(x, y0 + H + 2, z, s.M())
-        # portcullis across the outer arch, raised halfway, and the gear that lifts it
+        # a working portcullis: iron bars raised into a slot above the arch, hung from a Create rope pulley on the roof.
+        # Turn the hand crank beside the pulley to lower it (sneak to raise it again); the bars are glued together on load.
         oa = 2 * (out[0] if ax else out[1])
+        ph = H - 4                                          # how tall the passage is that the gate has to close
+        top = y0 + 2 * ph                                   # top row of the raised gate
         for b in range(-w, w + 1):
             x, z = (cx + oa, cz + b) if ax else (cx + b, cz + oa)
-            for y in range(y0 + 5, y0 + H - 2):
-                if s.get(x, y, z) == ID['airx']: s.put(x, y, z, 'portc_top' if y == y0 + H - 3 else 'portc'); s.mark(x, y, z, face)
-        mx, mz = (cx - oa, cz) if ax else (cx, cz - oa)
-        gy = y0 + H - 1
-        s.put(mx, gy, mz, 'cog_l'); s.mark(mx, gy, mz, 'x' if ax else 'z')
-        for k in (-2, 2):
-            px, pz = (mx, mz + k) if ax else (mx + k, mz)
-            s.put(px, gy + 1, pz, 'cog'); s.mark(px, gy + 1, pz, 'x' if ax else 'z')
-            for y in range(y0 + 5, gy): s.put(px, y, pz, 'chain')
+            for y in range(y0 + ph + 1, top + 1): s.put(x, y, z, 'bars')
+        px, pz = (cx + oa, cz) if ax else (cx, cz + oa)
+        py = top + 1                                        # the pulley sits right on the gate: it lifts whatever is directly below it
+        s.put(px, py, pz, 'pulley'); s.mark(px, py, pz, 'z' if ax else 'x')
+        kx, kz = (px, pz + 1) if ax else (px + 1, pz)
+        s.put(kx, py, kz, 'crank'); s.mark(kx, py, kz, 'south' if ax else 'east')
+        for y in range(py + 1, py + 3): s.put(kx, y, kz, 'airx'); s.put(px, y, pz, 'airx')
+        s.spawns.append((px, top, pz, 'aof_buddies:gate_rig'))
+        # a ladder up the inside of the gatehouse to reach the crank
+        lx, lz = (cx - 4 * (1 if out[0] > 0 else -1), cz + w + 1) if ax else (cx + w + 1, cz - 4 * (1 if out[1] > 0 else -1))
+        for y in range(y0 + 1, max(py, y0 + H + 2) + 1): s.put(lx, y, lz, "ladder")
         for k in (-w - 1, w + 1):
             px, pz = (cx + oa + out[0], cz + k) if ax else (cx + k, cz + oa + out[1])
             s.put(px, y0 + 4, pz, 'sconce'); s.mark(px, y0 + 4, pz, face)
