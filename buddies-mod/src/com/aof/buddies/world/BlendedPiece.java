@@ -77,6 +77,11 @@ public class BlendedPiece extends StructurePiece {
 
     @Override
     public void postProcess(WorldGenLevel lv, StructureManager sm, ChunkGenerator gen, RandomSource random, BoundingBox box, ChunkPos cp, BlockPos pivot) {
+        try { place(lv, box); }
+        catch (Throwable t) { org.slf4j.LoggerFactory.getLogger("aof_buddies").error("Couldn't finish {} in chunk {}: {}", tpl, cp, t.toString(), t); }
+    }
+
+    private void place(WorldGenLevel lv, BoundingBox box) {
         BlendTemplate T = BlendTemplate.get(tpl, ground);
         int sea = lv.getSeaLevel(), minY = lv.getMinBuildHeight(), maxY = lv.getMaxBuildHeight();
         Heightmap.Types hm = water ? Heightmap.Types.OCEAN_FLOOR_WG : Heightmap.Types.WORLD_SURFACE_WG;

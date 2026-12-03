@@ -28,6 +28,11 @@ public class BlendedStructure extends Structure {
 
     @Override
     public Optional<GenerationStub> findGenerationPoint(GenerationContext ctx) {
+        try { return find(ctx); }
+        catch (Throwable t) { org.slf4j.LoggerFactory.getLogger("aof_buddies").error("Skipped a {} at {}: {}", templates, ctx.chunkPos(), t.toString(), t); return Optional.empty(); }
+    }
+
+    private Optional<GenerationStub> find(GenerationContext ctx) {
         ResourceLocation id = templates.get(ctx.random().nextInt(templates.size()));
         BlendTemplate T = BlendTemplate.get(id, ground);
         Rotation rot = Rotation.getRandom(ctx.random());

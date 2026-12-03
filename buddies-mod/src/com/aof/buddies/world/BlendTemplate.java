@@ -33,10 +33,10 @@ public final class BlendTemplate {
     public final int[] dist, near;                        // padded grid (X+2R)x(Z+2R): distance to nearest touching column, and its object
     final int[][] tiles; final int TX, TZ;                // block indices bucketed by 16x16 template tile
 
-    private static final Map<ResourceLocation, BlendTemplate> CACHE = new ConcurrentHashMap<>();
+    private static final Map<String, BlendTemplate> CACHE = new ConcurrentHashMap<>();
 
     public static BlendTemplate get(ResourceLocation id, int ground) {
-        return CACHE.computeIfAbsent(new ResourceLocation(id.getNamespace(), id.getPath() + "#" + ground), k -> load(id, ground));
+        return CACHE.computeIfAbsent(id + "@" + ground, k -> load(id, ground));
     }
 
     private static BlendTemplate load(ResourceLocation id, int ground) {
