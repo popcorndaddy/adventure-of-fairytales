@@ -48,8 +48,35 @@ public class KnightEntity extends PathfinderMob {
     private static final EntityDataAccessor<Integer> SKIN = SynchedEntityData.defineId(KnightEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> STAYING = SynchedEntityData.defineId(KnightEntity.class, EntityDataSerializers.BOOLEAN);
     static final int HIRE_COST = 16;
-    private static final String[] NAMES = {"Aldric", "Bran", "Cedric", "Doran", "Elric", "Gareth", "Halden", "Ivo", "Joren", "Kael",
-            "Leofric", "Merrick", "Osric", "Percival", "Roland", "Tristan", "Ulric", "Wystan", "Edwyn", "Hollis"};
+    // names: a title, a first name, and sometimes a house or an epithet
+    private static final String[] TITLES = {"Ser", "Ser", "Ser", "Sir", "Sir", "Lord", "Captain", "Marshal", "Squire", "Knight-Captain", "Ser", "Banneret"};
+    private static final String[] GUARD_TITLES = {"Guard", "Sentry", "Watchman", "Sergeant", "Warden", "Gatekeeper", "Corporal", "Watch-Captain"};
+    private static final String[] FIRST = {"Aldric", "Bran", "Cedric", "Doran", "Elric", "Gareth", "Halden", "Ivo", "Joren", "Kael", "Leofric", "Merrick",
+            "Osric", "Percival", "Roland", "Tristan", "Ulric", "Wystan", "Edwyn", "Hollis", "Alaric", "Bertram", "Corwin", "Duncan", "Eamon", "Fendrel",
+            "Godfrey", "Harlan", "Ingram", "Jasper", "Kendric", "Lambert", "Matthias", "Norbert", "Oswin", "Piers", "Quentin", "Rowan", "Sigmund",
+            "Theobald", "Ulfric", "Varian", "Walther", "Yorick", "Anselm", "Baldwin", "Conrad", "Dietrich", "Everard", "Florian", "Gilbert", "Hugh",
+            "Isidore", "Jocelyn", "Lucan", "Mordaunt", "Neville", "Oberon", "Peregrine", "Reinald", "Simon", "Tybalt", "Ywain", "Garrick", "Brennan",
+            "Cassius", "Dorian", "Emeric", "Gawain", "Lancel", "Marek", "Renly"};
+    private static final String[] HOUSES = {"Ashford", "Blackmoor", "Briarwood", "Coldwater", "Dunmere", "Eastwatch", "Fairholt", "Greywall", "Harrowgate",
+            "Ironvale", "Kingsreach", "Longmarsh", "Mistfall", "Northhollow", "Oakheart", "Pennrock", "Ravenmoor", "Redfield", "Stonebridge", "Thornwatch",
+            "Underhill", "Westmarch", "Whitecliff", "Wolfsden", "Highspire", "Hollowmere", "Ironhold", "Amberlee", "Silverbrook", "Duskwood"};
+    private static final String[] EPITHETS = {"the Bold", "the Brave", "the Grey", "the Younger", "the Elder", "the Just", "the Steadfast", "the Tall",
+            "the Quiet", "the Red", "the Lionhearted", "the Wanderer", "the Unbroken", "the Faithful", "Ironhand", "Stormborn", "the Patient", "the Lucky",
+            "Oakshield", "the Silent", "Longsword", "the Gentle", "the Black", "Halfhelm", "the Swift", "Greycloak", "the Valiant", "the Sworn", "Brightblade", "the Last"};
+    private static final String[] OUTLAW = {"the Oathbreaker", "the Turncloak", "the Crow", "Scarface", "the Butcher", "the Rat", "Blackhand", "the Cutthroat",
+            "the Deserter", "the Hound", "Rotgut", "the Wolf", "One-Eye", "the Scarred", "Bloodaxe", "the Thief", "the Mad", "Cinderjaw", "the Vulture", "Foulmouth"};
+    static String knightName(RandomSource r) {
+        String n = TITLES[r.nextInt(TITLES.length)] + " " + FIRST[r.nextInt(FIRST.length)];
+        float q = r.nextFloat();
+        if (q < .3f) n += " of " + HOUSES[r.nextInt(HOUSES.length)];
+        else if (q < .55f) n += " " + EPITHETS[r.nextInt(EPITHETS.length)];
+        return n;
+    }
+    static String guardName(RandomSource r) {
+        String n = GUARD_TITLES[r.nextInt(GUARD_TITLES.length)] + " " + FIRST[r.nextInt(FIRST.length)];
+        return r.nextFloat() < .25f ? n + " of " + HOUSES[r.nextInt(HOUSES.length)] : n;
+    }
+    static String outlawName(RandomSource r) { return FIRST[r.nextInt(FIRST.length)] + " " + OUTLAW[r.nextInt(OUTLAW.length)]; }
     @Nullable private UUID owner;
     private boolean equipped;
     private int given;          // bitmask of equipment slots holding gear the owner gave; only that gear drops on death
@@ -115,8 +142,9 @@ public class KnightEntity extends PathfinderMob {
         Kind k = kind();
         entityData.set(SKIN, r.nextInt(k == Kind.DESERTER ? 2 : 4));
         for (EquipmentSlot sl : EquipmentSlot.values()) defaultGear(sl, r);
+        if (k == Kind.DESERTER) { setCustomName(Component.literal(outlawName(r))); setCustomNameVisible(false); }
         if (k != Kind.DESERTER) {
-            setCustomName(Component.literal("Ser " + NAMES[r.nextInt(NAMES.length)]));
+            setCustomName(Component.literal(knightName(r)));
             setCustomNameVisible(false);
         }
     }
@@ -202,7 +230,7 @@ public class KnightEntity extends PathfinderMob {
         if (!level().isClientSide && !equipped) dress(random);
         if (!level().isClientSide && guardPending) {
             guardPending = false; post = blockPosition(); entityData.set(STAYING, true);
-            if (hasCustomName()) setCustomName(Component.literal(getCustomName().getString().replace("Ser ", "Guard ")));
+            setCustomName(Component.literal(guardName(random)));
         }
     }
 

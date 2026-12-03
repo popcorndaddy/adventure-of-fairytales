@@ -11,6 +11,13 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.9.1
+
+- **Knight names:** every knight now gets a name built from a title, one of 72 first names and sometimes a house or an epithet, such as "Captain Leofric of Ravenmoor" or "Sir Gawain the Steadfast". That's tens of thousands of combinations.
+- **Guard names:** guards get their own titles, such as "Sentry Corwin" or "Watch-Captain Hugh of Ironvale".
+- **Deserter names:** deserters get outlaw names, such as "Bran the Oathbreaker".
+- Buddies & Bosses 1.14.1.
+
 ## New in 1.9.0
 
 A pass over every structure:
