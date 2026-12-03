@@ -95,7 +95,9 @@ public class BlendedPiece extends StructurePiece {
             int[] t = inv(rot, wx - ox, wz - oz);
             int d = T.distAt(t[0], t[1]); if (d > BlendTemplate.R) continue;
             int k = T.nearAt(t[0], t[1]); if (k < 0) continue;
-            int b = base[k], lo = b - d, hi = b + d;
+            boolean in = t[0] >= 0 && t[1] >= 0 && t[0] < T.X && t[1] < T.Z && T.inside[T.col(t[0], t[1])];
+            int band = in ? Math.max(0, d - 2) : d;                        // the structure's own ground is levelled; outside it, a slope
+            int b = base[k], lo = b - band, hi = b + band;
             BlockState top = surfaceAt(lv, wx, H - 1, wz);
             BlockState fill = top.is(Blocks.GRASS_BLOCK) || top.is(Blocks.PODZOL) || top.is(Blocks.MYCELIUM) ? Blocks.DIRT.defaultBlockState() : top;
             if (H < lo) {
@@ -103,6 +105,12 @@ public class BlendedPiece extends StructurePiece {
                 newH[idx] = lo;
             } else if (H > hi) {
                 for (int y = Math.max(minY, hi); y < H && y < maxY; y++) lv.setBlock(mp.set(wx, y, wz), y < sea && water ? fluidCarve : Blocks.AIR.defaultBlockState(), 2);
+                for (int y = H; y < Math.min(maxY, H + 40); y++) {                // grass and trees that grew on the hill we just cut away
+                    BlockState v = lv.getBlockState(mp.set(wx, y, wz));
+                    if (v.isAir()) continue;
+                    if (v.is(BlockTags.LEAVES) || v.is(BlockTags.LOGS) || v.is(BlockTags.FLOWERS) || v.is(BlockTags.SAPLINGS) || v.is(Blocks.VINE)
+                            || v.is(Blocks.MOSS_CARPET) || (v.canBeReplaced() && v.getFluidState().isEmpty())) lv.setBlock(mp, Blocks.AIR.defaultBlockState(), 2);
+                }
                 if (hi - 1 >= minY) lv.setBlock(mp.set(wx, hi - 1, wz), top, 2);
                 newH[idx] = hi;
             }
@@ -121,10 +129,12 @@ public class BlendedPiece extends StructurePiece {
                     int[] w = rot(rot, x, z); int wx = ox + w[0], wz = oz + w[1];
                     if (wx < box.minX() || wx > box.maxX() || wz < box.minZ() || wz > box.maxZ()) continue;
                     int k = T.colObj[T.col(x, z)];
+                    boolean paving = (T.pave[s] || T.path[s]) && y == T.kg;          // roads, courtyards and paths are laid on the real ground
                     boolean groundSoil = T.soil[s] && y <= T.kg;
-                    if (groundSoil) continue;                                          // the real ground replaces the template's soil sheet
+                    if (groundSoil && !paving) continue;                               // the real ground replaces the template's soil sheet
                     int wy;
-                    if (k >= 0) wy = base[k] - 1 + (y - T.kg);
+                    if (paving) wy = (k >= 0 ? base[k] : newH[(wx & 15) * 16 + (wz & 15)]) - 1;
+                    else if (k >= 0) wy = base[k] - 1 + (y - T.kg);
                     else {
                         if (T.isAir[s]) continue;
                         wy = newH[(wx & 15) * 16 + (wz & 15)] - 1 + (y - T.kg);
@@ -137,7 +147,7 @@ public class BlendedPiece extends StructurePiece {
                             if (!lv.getBlockState(mp.below()).is(st.getBlock())) continue;
                         } else if (!lv.getBlockState(mp).isAir() || !st.canSurvive(lv, mp)) continue;
                     }
-                    if (k < 0 && T.path[s]) { if (!lv.getBlockState(mp).is(BlockTags.DIRT)) continue; }
+                    if (paving && k < 0) { BlockState g = lv.getBlockState(mp); if (!(g.is(BlockTags.DIRT) || g.is(BlockTags.SAND) || g.is(Blocks.GRAVEL) || g.is(Blocks.SNOW_BLOCK))) continue; }
                     lv.setBlock(mp, st, 2);
                     if (T.bnbt[i] != null) {
                         BlockEntity be = lv.getBlockEntity(mp);

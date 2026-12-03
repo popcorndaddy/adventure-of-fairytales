@@ -45,6 +45,12 @@ def decorate(W, nm, filled, put, st, DIR4, OPP):
                 if filled((c[0], c[1] + k, c[2])): return k
             return 12
         def wall(c, d): return filled((c[0] + d[0], c[1], c[2] + d[2])) and filled((c[0] + d[0], c[1] + 1, c[2] + d[2]))
+        # a gate passage, an archway or a space open to the outside is not a room: light it, don't furnish it
+        open_sides = sum(1 for c in R for d in DIR4.values() if (c[0] + d[0], c[1], c[2] + d[2]) not in Rs and empty((c[0] + d[0], c[1], c[2] + d[2])) and empty((c[0] + d[0], c[1] + 1, c[2] + d[2])))
+        wall_sides = sum(1 for c in R for d in DIR4.values() if wall(c, d))
+        gate = any(nm((c[0], c[1] + k, c[2])) in ('iron_bars', 'rope_pulley', 'iron_portcullis') for c in R for k in range(1, 12))
+        roof_cov = sum(1 for c in R if roofed(c)) / n
+        passage = gate or open_sides > max(4, .3 * (open_sides + wall_sides)) or roof_cov < .85
         clear = set()
         for c in R:
             near = [(c[0] + dx, c[1] + dy, c[2] + dz) for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1)]
@@ -55,7 +61,7 @@ def decorate(W, nm, filled, put, st, DIR4, OPP):
                     clear.add(c)
                     for e in DIR4.values(): clear.add((c[0] + e[0], c[1], c[2] + e[2]))
         # rugs
-        if n >= 12:
+        if n >= 12 and not passage:
             col = RUGS[seed % len(RUGS)]
             for c in R:
                 if c in clear: continue
@@ -67,7 +73,7 @@ def decorate(W, nm, filled, put, st, DIR4, OPP):
         want = max(1, n // 22) - lit
         inner = sorted([c for c in R if all((c[0] + dx, c[1], c[2] + dz) in Rs for dx in (-1, 0, 1) for dz in (-1, 0, 1))], key=lambda c: (c[0] * 31 + c[2] * 17 + seed) % 97)
         placed = []
-        for c in inner:
+        for c in ([] if passage else inner):
             if want <= 0: break
             h = ceil(c)
             if h < 4 or h >= 12 or any(abs(c[0] - p_[0]) + abs(c[2] - p_[2]) < 7 for p_ in placed): continue
@@ -77,13 +83,16 @@ def decorate(W, nm, filled, put, st, DIR4, OPP):
         walls = [(c, dn) for c in R for dn, d in DIR4.items() if wall(c, d)]
         for c, dn in sorted(walls, key=lambda t: (t[0][0] * 7 + t[0][2] * 13 + seed) % 101):
             if want <= 0: break
-            spot = (c[0], c[1] + 2, c[2])
-            if ceil(c) >= 4 and empty(spot) and empty((c[0], c[1] + 1, c[2])) and not any(abs(c[0] - p_[0]) + abs(c[2] - p_[2]) < 5 for p_ in placed):
+            spot = (c[0], c[1] + 2, c[2]); d_ = DIR4[dn]; behind = nm((c[0] + d_[0], c[1] + 2, c[2] + d_[2]))
+            mount_ok = behind is not None and filled((c[0] + d_[0], c[1] + 2, c[2] + d_[2])) and not any(k in behind for k in ('glass', 'pane', 'bars', 'window', 'door', 'leaves', 'slit'))
+            if mount_ok and ceil(c) >= 4 and empty(spot) and empty((c[0], c[1] + 1, c[2])) and not any(abs(c[0] - p_[0]) + abs(c[2] - p_[2]) < 5 for p_ in placed):
                 put(spot, 'mcwlights:tavern_wall_lantern', {'facing': OPP[dn]}); placed.append(c); want -= 1; st['wall_lantern'] += 1
         # furniture along the walls
         theme = ['library', 'lounge', 'storage', 'lounge', 'library', 'study'][seed % 6] if n >= 14 else 'small'
+        if passage: cap_override = 0
+        else: cap_override = None
         wood = 'spruce'
-        cap = max(2, n // 3); used = 0
+        cap = max(2, n // 3) if cap_override is None else 0; used = 0
         for c, dn in sorted(walls, key=lambda t: (t[0][1], t[0][0], t[0][2])):
             if used >= cap: break
             d = DIR4[dn]; inw = (-d[0], 0, -d[2])
@@ -236,8 +245,27 @@ def process(nbt_path, k, land):
         if not any(pr.get(d) == 'true' and ok[d] for d in sides):
             if any(ok.values()): restate(W[p], 'glow_lichen', {**{d: ok[d] for d in sides}, 'waterlogged': False})
             else: del W[p]; st['lichen'] += 1
+    # 5a. iron bars join up with their neighbours (they were saved as loose posts)
+    for p in [p for p in W if nm(p) == 'iron_bars']:
+        con = {d: (nm((p[0] + v[0], p[1], p[2] + v[2])) == 'iron_bars' or filled((p[0] + v[0], p[1], p[2] + v[2]))) for d, v in DIR4.items()}
+        restate(W[p], 'iron_bars', {**con, 'waterlogged': False}); st['bars'] += 1
+    # 5a'. ladders: climb through the ceiling they run into, and reach down to the floor
+    lad = {p for p in W if nm(p) == 'ladder'}
+    for p in sorted(lad, key=lambda p: -p[1]):
+        if p not in W or nm(p) != 'ladder': continue
+        up = (p[0], p[1] + 1, p[2])
+        if nm(up) == 'ladder': continue
+        if filled(up) and not filled((p[0], p[1] + 2, p[2])) and not filled((p[0], p[1] + 3, p[2])) and nm(up) not in SOIL:
+            W[up] = {'pos': (9, (3, list(up))), 'state': W[p]['state']}; st['ladder_hatch'] += 1   # cut a hatch: same ladder, one up
+    for p in sorted([p for p in W if nm(p) == 'ladder'], key=lambda p: p[1]):
+        dn_ = (p[0], p[1] - 1, p[2])
+        if nm(dn_) == 'ladder' or filled(dn_): continue
+        kf = first_filled(p, -1, 8)
+        if kf:
+            for j in range(1, kf): W[(p[0], p[1] - j, p[2])] = {'pos': (9, (3, [p[0], p[1] - j, p[2]])), 'state': W[p]['state']}
+            st['ladder_extended'] += 1
     # 5b. furnish interiors: rugs, chandeliers / wall lanterns, bookshelves, chairs and side tables, storage, potted plants
-    if land: decorate(W, nm, filled, put, st, DIR4, OPP)
+    pass   # interiors are laid out by hand in the generators now (interiors.py), not scattered here
 
     # 6. write back, shifted by the crop
     blocks = []

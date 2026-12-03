@@ -201,6 +201,10 @@ class Castle(World):
                     s.put(x, y, z, blk)
         ridge_x = (w >= d) if axis is None else axis == 'x'
         span = d if ridge_x else w
+        if span % 2 == 1:                                                                         # odd span: close the ridge
+            for t in range(-1, (w if ridge_x else d) + 1):
+                x, z = (x0 + t, z0 + span // 2) if ridge_x else (x0 + span // 2, z0 + t)
+                s.put(x, y0 + H + 1 + span // 2, z, 'plank_do')
         for k in range(span // 2 + 1):
             for t in range(-1, (w if ridge_x else d) + 1):
                 for sgn in (0, 1):

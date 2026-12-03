@@ -21,10 +21,12 @@ public final class BlendTemplate {
             "oxeye_daisy", "cornflower", "lily_of_the_valley", "red_tulip", "orange_tulip", "white_tulip", "pink_tulip", "blue_orchid", "sweet_berry_bush",
             "dead_bush", "pink_petals", "moss_carpet", "snow", "sunflower", "lilac", "rose_bush", "peony", "brown_mushroom", "red_mushroom", "torchflower",
             "wither_rose", "azalea", "flowering_azalea");
-    public static final int R = 10;                       // how far embankments reach out from an object
+    public static final int R = 12;                       // how far embankments reach out from an object
 
     public final int X, Y, Z, kg;                         // size, and the template's ground level (top of the soil sheet)
-    public final BlockState[] palette; final boolean[] soil, plant, isAir, path;
+    public final BlockState[] palette; final boolean[] soil, plant, isAir, path, pave;
+    static final Set<String> PAVE = Set.of("coarse_dirt", "gravel", "rooted_dirt", "podzol", "mud", "moss_block", "mycelium", "clay", "dirt_path");
+    public final boolean[] inside;                        // per template column: part of the structure's own ground (flattened, not sloped)
     public final int[] bx, by, bz, bs; public final CompoundTag[] bnbt;
     public final List<CompoundTag> entities = new ArrayList<>();
     public final int[] colObj;                            // per template column: object id, or -1 for ground cover
@@ -54,11 +56,11 @@ public final class BlendTemplate {
         ListTag size = t.getList("size", Tag.TAG_INT);
         X = size.getInt(0); Y = size.getInt(1); Z = size.getInt(2);
         ListTag pal = t.getList("palette", Tag.TAG_COMPOUND);
-        palette = new BlockState[pal.size()]; soil = new boolean[pal.size()]; plant = new boolean[pal.size()]; isAir = new boolean[pal.size()]; path = new boolean[pal.size()];
+        palette = new BlockState[pal.size()]; pave = new boolean[pal.size()]; soil = new boolean[pal.size()]; plant = new boolean[pal.size()]; isAir = new boolean[pal.size()]; path = new boolean[pal.size()];
         for (int i = 0; i < pal.size(); i++) {
             palette[i] = NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), pal.getCompound(i));
             String n = name(palette[i]);
-            soil[i] = SOIL.contains(n); plant[i] = PLANT.contains(n); isAir[i] = palette[i].isAir(); path[i] = n.equals("dirt_path");
+            soil[i] = SOIL.contains(n); pave[i] = PAVE.contains(n); plant[i] = PLANT.contains(n); isAir[i] = palette[i].isAir(); path[i] = n.equals("dirt_path");
         }
         ListTag bl = t.getList("blocks", Tag.TAG_COMPOUND);
         int n = bl.size(); bx = new int[n]; by = new int[n]; bz = new int[n]; bs = new int[n]; bnbt = new CompoundTag[n];
@@ -83,11 +85,12 @@ public final class BlendTemplate {
         kg = ground >= 0 ? ground : best > 0 ? bestY : bestAllY;
 
         // object columns: anything that isn't ground cover (soil at or below ground level, plants, air)
-        boolean[] objCol = new boolean[X * Z]; touch = new boolean[X * Z];
+        boolean[] objCol = new boolean[X * Z]; touch = new boolean[X * Z]; inside = new boolean[X * Z];
+        for (int i = 0; i < n; i++) if (!isAir[bs[i]] && by[i] >= kg - 1 && by[i] <= kg) inside[col(bx[i], bz[i])] = true;
         for (int i = 0; i < n; i++) {
             int s = bs[i];
             if (isAir[s] || plant[s] || (soil[s] && by[i] <= kg) || (path[s] && by[i] <= kg)) continue;
-            int c = col(bx[i], bz[i]); objCol[c] = true;
+            int c = col(bx[i], bz[i]); objCol[c] = true; inside[c] = true;
             if (by[i] <= kg + 1) touch[c] = true;
         }
         // group object columns (touching within 2 blocks) into objects

@@ -60,9 +60,9 @@ class Castle2(Castle):
                     rr = (R + .7) * (1 - k / rh) ** 1.1
                     if rr - 1.25 < d <= rr: s.put(x, top + 1 + k, z, roof)
         py = top + rh
-        for y in range(top + 1, py): s.put(cx, y, cz, roof)                                   # no gap between the spire and its pole
-        for k in range(4): s.put(cx, py + k, cz, 'fence')
-        if flag: s.put(cx + 1, py + 3, cz, flag); s.mark(cx + 1, py + 3, cz, 'east')
+        for y in range(max(top + 1, py - 5), py): s.put(cx, y, cz, roof)                     # the narrow tip only, so nothing pokes into the room below
+        for k in range(3): s.put(cx, py + k, cz, 'fence')
+        if flag: s.put(cx, py + 3, cz, flag); s.mark(cx, py + 3, cz, 'east')                    # the flag (which carries its own pole) on top of the pole
         return top
     # ---------------- halls: stone below, timber above, steep roof, dormers, chimney
     def hall(s, x0, z0, x1, z1, stone=2, timber=1, roof='roof_orange', fh=5, base=None, table='keep'):
@@ -124,11 +124,10 @@ class Castle2(Castle):
         else: door = (x1, cz)
         s.put(door[0], y0 + 1, door[1], 'door'); s.put(door[0], y0 + 2, door[1], 'door')
         s.put(door[0] - 1, y0 + 3, door[1] + 1 if along_x else door[1], 'sconce'); s.mark(door[0] - 1, y0 + 3, door[1] + 1 if along_x else door[1], 'south')
-        s.furnish_floor('dining', x0, z0, x1, z1, y0, along_x, table)
-        for f in range(1, floors):
-            s.furnish_floor(['library', 'bedrooms', 'storage'][(f - 1) % 3], x0, z0, x1, z1, y0 + f * fh, along_x, 'keep_room')
-        for y in range(y0 + 1, top): s.put(x1 - 1, y, z0 + 2, 'ladder')
-        for f in range(1, floors): s.put(x1 - 1, y0 + f * fh, z0 + 2, 'ladder')
+        import interiors
+        interiors.furnish_hall(s, x0, z0, x1, z1, y0, floors, fh, along_x, table)
+        s.doors = getattr(s, 'doors', []) + [door]
+        s.halls = getattr(s, 'halls', []) + [(x0, z0, x1, z1, y0, floors, fh, along_x)]
         s.garrison += [(cx - 2, y0 + 1, cz), (cx + 2, y0 + 1, cz)]
         return y0, top
     def furnish_floor(s, kind, x0, z0, x1, z1, fy, along_x, table):
@@ -169,6 +168,7 @@ class Castle2(Castle):
         """face: 'south' / 'north' / 'east' / 'west' — the side the road comes from."""
         y0 = min(s.ground(cx, cz), s.GY + 50) - 1
         ax = face in ('east', 'west'); out = {'south': (0, 1), 'north': (0, -1), 'east': (1, 0), 'west': (-1, 0)}[face]
+        s.gates = getattr(s, 'gates', []) + [(cx, cz, face)]
         for sgn in (-1, 1):
             tx, tz = (cx, cz + sgn * (w + 3)) if ax else (cx + sgn * (w + 3), cz)
             s.spire(tx, tz, 3.4, H + 6, roof=roof, flag=flag, base=y0)

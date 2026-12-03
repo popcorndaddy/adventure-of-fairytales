@@ -35,6 +35,7 @@ def hollowmere(seed=1):
     w.well(C - 6, C + 7)
     y = w.ground(C + 7, C + 6); [w.put(C + 7 + k, y, C + 6, n) for k, n in enumerate(('anvil', 'blast', 'grindstone'))]
     w.garrison += [(C + 2, w.ground(C + 2, C + 9), C + 9), (C - 3, w.ground(C - 3, C + 11), C + 11)]
+    import interiors; interiors.dress_courtyard(w, C, C, 13, 1)
     knights(w, 1, 2); w.scatter_life(500); return w
 
 def thornwatch(seed=2):
@@ -93,6 +94,7 @@ def highspire(seed=3):
             elif r.random() < .55: w.put(x, y, z, r.choice(['flower_r', 'flower_p', 'flower_y', 'tall_grass']))
     w.garrison += [(C - 3, w.ground(C - 3, C + 8), C + 8), (C + 4, w.ground(C + 4, C + 10), C + 10)]
     for p in ('villager_priest', 'villager_shepherd'): w.spawns.append((C + r.randint(-8, 8), w.ground(C, C + 9), C + 9, p))
+    import interiors; interiors.dress_courtyard(w, C, C, 14, 3)
     knights(w, 1, 2); w.scatter_life(500); return w
 
 def ironhold(seed=4):
@@ -119,6 +121,7 @@ def ironhold(seed=4):
         w.put(x, y, z, 'fence'); w.put(x, y + 1, z, 'hay'); w.put(x, y + 2, z, 'pumpkin'); w.put(x, y, z + 3, 'target')
     w.well(C + 2, C + 10)
     w.garrison += [(C - 5, w.ground(C - 5, C + 18), C + 18), (C + 4, w.ground(C + 4, C + 20), C + 20), (C, w.ground(C, C + 31), C + 31)]
+    import interiors; interiors.dress_courtyard(w, C, C, 21, 4)
     knights(w, 2, 4); w.scatter_life(900); return w
 
 def grimfang(seed=5):
@@ -152,6 +155,7 @@ def grimfang(seed=5):
     for k in range(5): w.spawns.append((C - 22 + k * 11, w.ground(C, C + 34), C + 34, 'aof_buddies:deserter'))
     for k in range(3): w.spawns.append((int(bx) - 4 + k * 4, w.ground(bx, bz + 3), int(bz) + 3, 'aof_buddies:deserter'))
     w.garrison += [(C - 3, w.ground(C - 3, C - 4), C - 4), (C + 5, w.ground(C + 5, C - 2), C - 2), (C, w.ground(C, C + 2), C + 2)]
+    import interiors; interiors.dress_courtyard(w, C, C - 6, 21, 5)
     knights(w, 1, 4); w.scatter_life(600); return w
 
 def kingsreach(seed=6):
@@ -224,6 +228,7 @@ def kingsreach(seed=6):
         if 0 < fx and fx + fw < w.X - 1 and 0 < fz and fz + fd < w.Z - 1: w.farm(fx, fz, fw, fd)
     w.windmill(C + 82, C + 2)
     for (gx, gz) in ((C + 4, C + 70), (C - 4, C + 70), (C + 4, C - 70), (C, C + 26), (C + 3, C + 24)): w.garrison.append((gx, w.ground(gx, gz), gz))
+    import interiors; interiors.dress_courtyard(w, C, C, 16, 6)
     knights(w, 2, 4); w.scatter_life(2400)
     print('kingsreach houses', n)
     return w

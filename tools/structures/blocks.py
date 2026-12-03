@@ -220,6 +220,7 @@ for n, mc, c, g in [
     ('cobble2', 'minecraft:cobblestone', (122, 122, 122), False),
     ('w_yellow', 'minecraft:yellow_wool', (248, 198, 40), False),
     ('stairs_sb', 'minecraft:stone_brick_stairs', (122, 122, 122), False),
+    ('step', 'minecraft:spruce_stairs', (110, 80, 50), False),
     ('sh_green', 'create:oxidized_copper_shingles', (82, 162, 134), False),
     ('sh_copper', 'create:exposed_copper_shingles', (170, 120, 96), False),
     ('cog', 'create:cogwheel', (150, 120, 80), False),
