@@ -4,12 +4,21 @@ A Forge 1.20.1 adventure modpack (Forge 47.4.28, 338 CurseForge mods, 12 GB RAM 
 **The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals), plus two mods of our own: **Mystical Bees** and **AOF: Buddies and Bosses**.
 
 ## Play it
-- **New install:** download `Adventures-of-Fairytale-1.9.2.zip`, then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
+- **New install:** download `Adventures-of-Fairytale-1.9.3.zip`, then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
 - **Keep an existing install up to date:** run **Update Pack.bat** in the instance folder, then restart Minecraft. It copies everything in `overrides/` (scripts, configs, and our own mod jars in `overrides/mods/`) and replaces older versions of our mods.
 
 To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
+
+## New in 1.9.3
+
+- **Crash fix:** generating Kingsreach (and any structure with villagers or guards in it) could crash the game. Structure mobs now appear a moment after the chunk loads instead of during world generation.
+- **Structures blend into the land:** every land structure (castles, Feywood, camps, dragon and titan remains, the Butterfly Goddess) now sits at ground level. The land slopes up to meet it instead of being cut into cliffs and flat slabs, and the ground sheet's edges taper into the surrounding terrain.
+- **Tidy details:** vines, chains, lanterns and glow lichen that weren't attached to anything were removed or reattached.
+- **Castle gates:** the broken-looking portcullis and its Create gears are now a raised iron portcullis over an open archway.
+- The castle keep's loot chest works again (it referenced an Epic Knights item that doesn't exist).
+- Buddies & Bosses 1.14.3.
 
 ## New in 1.9.2
 
@@ -261,7 +270,7 @@ A KubeJS boss (`overrides/kubejs/*/bosses/`) who comes out of newly lit Nether p
 |---|---|
 | `manifest.json`, `modlist.html` | the CurseForge mod list (project + file IDs) and the readable list |
 | `overrides/` | everything copied on top of the mods: `config/`, `kubejs/` (story, boss route, the Withered Sentinel), `mods/` (our own mod jars), `patchouli_books/`, resource and shader packs |
-| `Adventures-of-Fairytale-1.9.2.zip` | the importable pack. |
+| `Adventures-of-Fairytale-1.9.3.zip` | the importable pack. |
 | `gatekeeper-mod/` | the Ancient Gatekeeper mod source (Forge + GeckoLib). `gradlew build`; tests with `gradlew runGameTestServer`. |
 | `gatekeeper-art/` | the Gatekeeper's Blender model, rig, animations, videos, Unity export and pipeline |
 | `buddies-mod/` | AOF: Buddies and Bosses source and assets (Forge + GeckoLib): the Bunny Courier, the Leafy Traveler and the Gate Knight. `bb2geo.py` converts Blockbench models to GeckoLib. |

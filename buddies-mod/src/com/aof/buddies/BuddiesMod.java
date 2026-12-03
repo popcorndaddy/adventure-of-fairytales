@@ -66,6 +66,9 @@ public class BuddiesMod {
         return ENTITIES.register(id, () -> EntityType.Builder.<com.aof.buddies.knights.KnightEntity>of(com.aof.buddies.knights.KnightEntity::new, cat)
                 .sized(0.6f, 1.95f).clientTrackingRange(10).build(new ResourceLocation(MODID, id).toString()));
     }
+    public static final RegistryObject<EntityType<com.aof.buddies.world.SpawnMarker>> SPAWN_MARKER = ENTITIES.register("spawn_marker",
+            () -> EntityType.Builder.<com.aof.buddies.world.SpawnMarker>of(com.aof.buddies.world.SpawnMarker::new, MobCategory.MISC)
+                    .sized(.1f, .1f).clientTrackingRange(1).noSummon().build(new ResourceLocation(MODID, "spawn_marker").toString()));
     public static final RegistryObject<EntityType<com.aof.buddies.butterfly.ButterflyEntity>> BUTTERFLY = ENTITIES.register("butterfly",
             () -> EntityType.Builder.<com.aof.buddies.butterfly.ButterflyEntity>of(com.aof.buddies.butterfly.ButterflyEntity::new, MobCategory.AMBIENT)
                     .sized(.5f, .4f).clientTrackingRange(8).build(new ResourceLocation(MODID, "butterfly").toString()));
