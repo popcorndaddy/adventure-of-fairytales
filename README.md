@@ -11,6 +11,11 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.8.1
+
+- Fixed a crash when creating a world: the castles' structure reach was over Minecraft's limit.
+- Buddies & Bosses 1.13.1.
+
 ## New in 1.8.0
 
 - **Six castles**, each on its own rocky hill:
