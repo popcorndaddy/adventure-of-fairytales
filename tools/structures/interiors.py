@@ -49,16 +49,35 @@ class Room:
         for u in range(u0, u1 + 1):
             for v in range(v0, v1 + 1): s.reserved.add((u, v))
 
+    def ff(s, piece):
+        import buildings as bd
+        return bd.ff(bd.PALETTES[getattr(s.w, 'pal', 'nordic')], piece)
+
+    def deco(s, name):
+        import buildings as bd
+        return bd.deco(name)
+
+    def mod(s, name):
+        from blocks import mod
+        return mod(name)
+
+    def setp(s, u, v, dy, props):
+        x, z = s.xz(u, v); s.w.mark(x, s.wy + dy, z, props)
+
     def chandelier(s, u, v, height):
         x, z = s.xz(u, v)
-        if s.w.get(x, s.wy + height, z) in EMPTY and s.w.get(x, s.wy + height + 1, z) not in EMPTY: s.w.put(x, s.wy + height, z, 'chandelier')
+        for dy in range(2, height + 6):                                         # hang it from the ceiling, wherever that is
+            if s.w.get(x, s.wy + dy, z) not in EMPTY:
+                if dy >= 3 and s.w.get(x, s.wy + dy - 1, z) in EMPTY: s.w.put(x, s.wy + dy - 1, z, s.ff('chandelier'))
+                return
 
     def sconces(s, every=4):
         for u in range(1, s.L, every):
             for v, face in ((s.D, 'back'), (0, 'front')):
                 if (u, v) in s.reserved: continue
                 x, z = s.xz(u, v)
-                if s.w.get(x, s.wy + 2, z) in EMPTY: s.w.put(x, s.wy + 2, z, 'sconce'); s.w.mark(x, s.wy + 2, z, s.dirs[face])
+                if s.w.get(x, s.wy + 2, z) in EMPTY and s.w.get(x + (0 if s.ax else (1 if v == s.D else -1)), s.wy + 2, z + ((1 if v == s.D else -1) if s.ax else 0)) not in EMPTY:
+                    s.w.put(x, s.wy + 2, z, s.ff('wall_light')); s.w.mark(x, s.wy + 2, z, s.dirs[face])
 
 
 def staircase(w, r, fh):
@@ -79,18 +98,34 @@ def staircase(w, r, fh):
 
 
 def great_hall(r, table, fh):
+    """The great hall: a long feasting table set with food and drink, the lord's seat at its head, a kitchen at the
+    door end with a stove, cooking pot and cutting board, herbs hung from the beams, rugs, paintings and lights."""
     D, L, mid, cu = r.D, r.L, r.mid, r.cu
+    pal = getattr(r.w, 'pal', 'nordic')
     r.keep_clear(cu - 1, D - 2, cu + 1, D)                                        # the way in from the door
+    food = {'royal': ['royal_platter', 'royal_food_0', 'royal_food_1', 'royal_chalices'], 'venthyr': ['venthyr_platter', 'venthyr_food_0', 'venthyr_food_1', 'venthyr_chalices'],
+            'nordic': ['nordic_sweetrolls', 'tankards_honeymead', 'nordic_mead_bottles', 'nordic_boiled_creme_treats'],
+            'dunmer': ['dunmer_pottery_0', 'tankards_sweetberry', 'bowl_mushroom_stew', 'dunmer_pottery_1']}.get(pal, ['tankards_empty', 'bowl_empty'])
     for u in range(3, L - 1):                                                     # the long table, with an aisle opposite the door
         if cu - 1 <= u <= cu + 1: continue
-        r.put(u, mid, 'mtable')
-        r.put(u, mid - 1, 'chair', 'front'); r.put(u, mid + 1, 'chair', 'back')
-    r.put(L, mid, 'chair', '-u')                                                  # the lord's seat at the head of the table
-    r.put(L - 1, mid, 'mtable')
+        if r.put(u, mid, 'mtable'):
+            r.put(u, mid, r.deco(food[u % len(food)]) if u % 3 else r.deco('royal_candelabra' if pal == 'royal' else 'venthyr_candles' if pal == 'venthyr' else 'bone_candles' if pal == 'bone' else 'tankards_empty'), 'front', dy=1)
+        r.put(u, mid - 1, r.ff('chair'), 'front'); r.put(u, mid + 1, r.ff('chair'), 'back')
+    r.put(L, mid, r.ff('chair'), '-u')                                            # the lord's seat at the head of the table
+    if r.put(L - 1, mid, 'mtable'): r.put(L - 1, mid, r.deco('royal_crown' if pal == 'royal' else 'coin_stack_gold'), 'front', dy=1)
+    r.put(L, mid - 1, r.ff('floor_light')); r.put(L, mid + 1, r.ff('floor_light'))
     for u in range(4, L - 1, 5): r.chandelier(u, mid, fh - 3)
-    r.put(0, D, 'smoker', 'back'); r.put(1, D, 'table'); r.put(2, D, 'barrel', 'back'); r.put(0, D - 1, 'barrel', 'back')   # the kitchen corner
-    r.put(0, D - 2, 'cauldron')
-    r.chest(L, D, table, 'back'); r.put(L - 1, D, 'barrel', 'back'); r.put(L, D - 1, 'pot_deco')
+    # the kitchen corner by the door end
+    r.put(0, D, r.mod('farmersdelight:stove'), 'back'); r.put(0, D, r.mod('farmersdelight:cooking_pot'), dy=1)
+    r.put(1, D, r.ff('counter'), 'back'); r.put(1, D, r.mod('farmersdelight:cutting_board'), 'back', dy=1)
+    r.put(2, D, r.mod('farmersdelight:oak_cabinet'), 'back'); r.put(0, D - 1, 'barrel', 'back')
+    r.put(0, D - 2, r.mod('farmersdelight:onion_crate')); r.put(0, D - 2, r.deco('hanging_herbs'), dy=fh - 3)
+    r.put(1, D, r.deco('hanging_herbs'), dy=fh - 3); r.put(2, D - 1, r.mod('farmersdelight:cabbage_crate'))
+    r.chest(L, D, table, 'back'); r.put(L - 1, D, r.ff('lockbox'), 'back'); r.put(L, D - 1, 'pot_deco')
+    for u in range(4, L - 2, 6): r.put(u, 0, r.ff('painting_small'), 'front', dy=2)
+    for u in range(4, L - 1):
+        for v in (mid - 2, mid + 2):
+            if r.free(u, v): r.put(u, v, r.ff('carpet'))
     r.sconces(4)
 
 
@@ -98,14 +133,18 @@ def library(r, table, fh):
     D, L, mid, cu = r.D, r.L, r.mid, r.cu
     for u in range(0, L + 1):                                                     # shelves floor to head height along both long walls
         for v in (D, 0):
-            if r.put(u, v, 'bookshelf'): r.put(u, v, 'bookshelf', dy=1)
-    for a in (cu - 3, cu + 2):                                                    # two reading tables, chairs either side, candles
-        for u in (a, a + 1):
-            if r.put(u, mid, 'mtable'): r.put(u, mid, 'candle', dy=1)
-            r.put(u, mid - 1, 'chair', 'front'); r.put(u, mid + 1, 'chair', 'back')
+            if r.put(u, v, 'bookshelf'): r.put(u, v, r.ff('bookshelf'), 'back' if v == D else 'front', dy=1)
+    for a in (cu - 3, cu + 2):                                                    # two reading tables, chairs either side, books and candles
+        for i, u in enumerate((a, a + 1)):
+            if r.put(u, mid, r.ff('table_small')): r.put(u, mid, r.deco(['book_stack', 'paper_stack'][i]), 'front', dy=1)
+            r.put(u, mid - 1, r.ff('chair'), 'front'); r.put(u, mid + 1, r.ff('chair'), 'back')
     r.put(cu, mid, 'lectern', 'front')                                            # the librarian's lectern
+    r.put(cu, mid - 1, r.deco('floating_tomes'), 'front', dy=1)
     r.put(L, 1, 'cartography'); r.put(L, 2, 'globe'); r.put(L, D - 1, 'hourglass')
+    r.put(L, mid + 1, r.ff('floor_light'))
     r.chest(L, mid, table, '-u')
+    for u in range(2, L - 1):
+        if r.free(u, mid + 2): r.put(u, mid + 2, r.ff('carpet'))
     r.chandelier(cu, mid, fh - 3)
 
 
@@ -113,27 +152,39 @@ def bedrooms(r, table, fh):
     D, L, mid = r.D, r.L, r.mid
     for u in range(1, L, 3):                                                      # beds head to the front wall, a nightstand with a lamp
         if r.bed(u, D, D - 1, 'front'):
-            if r.put(u + 1, D, 'drawer', 'back'): r.put(u + 1, D, 'lantern', dy=1)
-            r.chest(u, D - 2, 'keep_room', 'front') if u % 2 else None
+            if r.put(u + 1, D, r.ff('drawer'), 'back'): r.put(u + 1, D, 'lantern', dy=1)
+            if u % 2: r.chest(u, D - 2, 'keep_room', 'front')
+            else: r.put(u, D - 2, r.ff('cushion'), 'back')
     for u in range(8, L, 3):                                                      # and along the back wall, past the stairs
         if r.bed(u, 0, 1, 'back'):
-            if r.put(u + 1, 0, 'drawer', 'front'): r.put(u + 1, 0, 'lantern', dy=1)
-    for u in range(1, L): r.put(u, mid, 'carpet_r')
-    r.put(L, mid, 'brewing'); r.put(L, mid - 1, 'pot_deco')                       # the cleric's stand
+            if r.put(u + 1, 0, r.ff('drawer'), 'front'): r.put(u + 1, 0, 'lantern', dy=1)
+    for u in range(1, L):
+        if r.free(u, mid): r.put(u, mid, r.ff('carpet'))
+    # a wardrobe and a dresser with a mirror at the far end
+    if r.put(L, mid - 1, r.ff('wardrobe_bottom'), '-u'): r.put(L, mid - 1, r.ff('wardrobe_top'), '-u', dy=1)
+    r.put(L, mid + 1, r.ff('dresser'), '-u')
+    r.put(L, mid, 'brewing'); r.put(L - 1, mid, r.deco('potion_bottles'), 'front')   # the cleric's stand
     r.chandelier(r.cu, mid, fh - 3)
+    r.sconces(6)
 
 
 def armory(r, table, fh):
     D, L, mid = r.D, r.L, r.mid
     for k, n in enumerate(('blast', 'grindstone', 'smithing', 'anvil', 'fletching')):    # armorer, weaponsmith, toolsmith, fletcher
         r.put(8 + 2 * k, 0, n, 'front')
+        r.put(9 + 2 * k, 0, r.mod('supplementaries:item_shelf'), 'front', dy=1)
     for u in range(1, L, 2):                                                      # barracks bunks along the front
         r.bed(u, D, D - 1, 'front')
     for u in (2, 6, 10):
         r.chest(u, D - 2, 'armory', 'front')
+    for u in (4, 8):
+        r.put(u, D - 2, r.ff('lockbox'), 'front')
     r.put(L, mid - 1, 'hay'); r.put(L, mid - 1, 'target', dy=1)                   # a practice target
     r.put(L, mid + 1, 'hay'); r.put(L, mid + 1, 'target', dy=1)
+    r.put(r.cu, mid, r.ff('table_small')); r.put(r.cu, mid, r.deco('coin_stack_iron'), 'front', dy=1)
+    r.put(r.cu - 1, mid, r.ff('stool')); r.put(r.cu + 1, mid, r.ff('stool'))
     r.chandelier(r.cu, mid, fh - 3)
+    r.sconces(5)
 
 
 ROOMS = {'dining': great_hall, 'library': library, 'bedrooms': bedrooms, 'storage': armory}
@@ -161,7 +212,7 @@ def top_y(w, x, z):
     return nz[0] if nz else -1
 
 
-def dress_courtyard(w, cx, cz, R, seed=0):
+def dress_courtyard(w, cx, cz, R, seed=0, plan=(), pal='nordic', extras=('well', 'stalls', 'dummies', 'cart', 'stores', 'flowers', 'benches')):
     """Turn the open ground inside the walls into a working yard: paved ways from the gates to the doors, a well,
     market stalls, a training yard with dummies and targets, a cart, hay and stores, lamp posts and benches."""
     global WALK
@@ -180,8 +231,8 @@ def dress_courtyard(w, cx, cz, R, seed=0):
         n = int(math.hypot(tx - cx, tz - cz)) + 1
         for i in range(n + 1):
             px, pz = cx + (tx - cx) * i / n, cz + (tz - cz) * i / n
-            for a in range(-2, 3):
-                for b in range(-2, 3):
+            for a in range(-1, 2):
+                for b in range(-1, 2):
                     q = (int(round(px)) + a, int(round(pz)) + b); keep.add(q)
                     if abs(a) <= 1 and abs(b) <= 1 and q in ground:
                         y = ground[q]; w.put(q[0], y, q[1], 'cobble2' if (q[0] * 7 + q[1] * 3) % 5 else 'path')
@@ -251,16 +302,85 @@ def dress_courtyard(w, cx, cz, R, seed=0):
             for b in range(2):
                 w.put(x + a, y, z + b, 'grass'); w.put(x + a, y + 1, z + b, r.choice(['flower_r', 'flower_y', 'flower_w', 'lotv']))
 
+    # the castle's own buildings first: each faces the yard centre, sits on levelled ground, and gets a path to its door
+    import buildings as bd
+    P = bd.PALETTES[pal] if isinstance(pal, str) else pal
+
+    def fits_b(x, z, w_, d_, gap):
+        """Footprint on open yard ground within 2 blocks of level; the ring round it may lean on a wall but not on
+        anything already laid out in the yard."""
+        ys = []
+        for a in range(-gap, w_ + gap):
+            for b in range(-gap, d_ + gap):
+                q = (x + a, z + b)
+                inside = 0 <= a < w_ and 0 <= b < d_
+                if q in used and (inside or q not in keep): return None
+                if inside:
+                    if q not in ground: return None
+                    ys.append(ground[q])
+        return max(ys) if max(ys) - min(ys) <= 2 else None
+
+    def lay_path(x, z):
+        """From a door step, walk toward the yard centre laying path until a paved way (or the centre) is reached."""
+        n = int(math.hypot(cx - x, cz - z)) + 1
+        for i in range(n + 1):
+            q = (int(round(x + (cx - x) * i / n)), int(round(z + (cz - z) * i / n)))
+            if q in keep: break
+            if q in ground and (q not in used or i < 3):
+                w.put(q[0], ground[q], q[1], 'path'); used.add(q)
+
+    w.buildings_log = []
+    import os
+    if os.environ.get('YDBG'):
+        for z in range(int(cz - R), int(cz + R) + 1):
+            print(''.join(('K' if (x, z) in keep else 'U' if (x, z) in used else chr(48 + ground[(x, z)] % 10)) if (x, z) in ground else '#' for x in range(int(cx - R), int(cx + R) + 1)))
+    for item in plan:
+        name, kw = (item, {}) if isinstance(item, str) else (item[0], dict(item[1]))
+        if name in ('fountain', 'fountain_s', 'training', 'well'):
+            yard = {'fountain': (7, 7, lambda x, z, y: bd.fountain(w, x + 3, z + 3, y)), 'fountain_s': (5, 5, lambda x, z, y: bd.fountain(w, x + 2, z + 2, y, R=2)), 'training': (7, 5, lambda x, z, y: bd.training_yard(w, x, z, y)),
+                    'well': (3, 3, lambda x, z, y: bd.well(w, x + 1, z + 1, y))}[name]
+            w.buildings_log.append((name, place(yard[0], yard[1], yard[2], near=kw.get('near', (int(cx), int(cz))) if name != 'training' else None, gap=1)))
+            continue
+        fn, W_, D_ = bd.BUILDINGS[name]
+        near = kw.pop('near', None)
+        best = None; done = False
+        for (x, z) in cells:
+            ddx, ddz = cx - x, cz - z
+            pref = ('east' if ddx > 0 else 'west') if abs(ddx) > abs(ddz) else ('south' if ddz > 0 else 'north')
+            faces = [kw['face']] if 'face' in kw else [pref] + [d for d in ('south', 'east', 'west', 'north') if d != pref]
+            for fi, face in enumerate(faces):
+                fw, fd = (W_, D_) if face in ('south', 'north') else (D_, W_)
+                x0, z0 = x - fw // 2, z - fd // 2
+                y = fits_b(x0, z0, fw, fd, 1)
+                if y is None: continue
+                fr = bd.Frame(w, x0, z0, y, face, W_, D_)
+                front = [fr.xz(u, v) for u in range(W_ // 2 - 1, W_ // 2 + 2) for v in (-1, -2)]
+                if any(q not in ground or (q in used and q not in keep) for q in front): continue
+                if any(abs(ground[q] - y) > 1 for q in front): continue
+                # hug the walls: count ring cells that are wall (not yard), prefer facing the centre, then nearness to `near`
+                hug = sum(1 for a_ in range(-1, fw + 1) for b_ in range(-1, fd + 1)
+                          if not (0 <= a_ < fw and 0 <= b_ < fd) and (x0 + a_, z0 + b_) not in ground)
+                score = hug * 2 - fi * 3 - (math.hypot(x - near[0], z - near[1]) if near else 0)
+                if best is None or score > best[0]: best = (score, x0, z0, y, face)
+        if best:
+            _, x0, z0, y, face = best
+            claim(x0, z0, fw if False else ((W_, D_) if face in ('south', 'north') else (D_, W_))[0], ((W_, D_) if face in ('south', 'north') else (D_, W_))[1], 1)
+            args = {k: v for k, v in kw.items() if k != 'face'}
+            f = fn(w, x0, z0, y, face, P, **args)
+            dx_, dz_ = f.xz(W_ // 2, -2)
+            lay_path(dx_, dz_)
+            w.buildings_log.append((name, x0, z0, y, face)); done = True
+        if not done: w.buildings_log.append((name, None))
     import camps
     has_well = any(w.get(x, y - 1, z) == ID['water'] for (x, z), y in ground.items())
     centre = (int(cx), int(cz))
-    if not has_well: place(3, 3, well, near=centre, gap=2)
-    for k in range(3): place(4, 3, stall, gap=1)
-    place(5, 4, dummies, gap=1)
-    if place(13, 5, lambda x, z, y: camps.cart(w, x + 3, z + 2, y - 1), gap=1) is None: pass
-    for k in range(2): place(3, 2, stores, gap=1)
-    for k in range(3): place(3, 2, bed_of_flowers, gap=1)
-    for k in range(4): place(2, 1, bench, near=centre, gap=1)
+    if not has_well and 'well' in extras: place(3, 3, well, near=centre, gap=2)
+    for k in range(3 if 'stalls' in extras else 0): place(4, 3, stall, gap=1)
+    if 'dummies' in extras: place(5, 4, dummies, gap=1)
+    if 'cart' in extras and place(13, 5, lambda x, z, y: camps.cart(w, x + 3, z + 2, y - 1), gap=1) is None: pass
+    for k in range(2 if 'stores' in extras else 0): place(3, 2, stores, gap=1)
+    for k in range(3 if 'flowers' in extras else 0): place(3, 2, bed_of_flowers, gap=1)
+    for k in range(4 if 'benches' in extras else 0): place(2, 1, bench, near=centre, gap=1)
     # lamp posts along the paved ways
     for (x, z) in sorted(keep):
         if (x * 13 + z * 7) % 23 == 0 and (x, z) in ground and (x, z) not in used:

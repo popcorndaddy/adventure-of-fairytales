@@ -276,3 +276,18 @@ for n, mc, c, g in [
     blk(n, mc, c, g)
 ID = {k: v[0] for k, v in B.items()}
 BYID = {v[0]: (k,) + v[1:] for k, v in B.items()}
+
+# ---- every block from the installed decor mods, by its full id (see mod_inventory.txt): mod('fantasyfurniture:nordic/chair')
+import os as _os
+INV = {}
+_p = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'mod_inventory.txt')
+if _os.path.exists(_p):
+    for _l in open(_p, encoding='utf-8-sig'):
+        if '|' not in _l or _l.startswith('#'): continue
+        _id, _props = _l.rstrip('\n').split('|', 1)
+        INV[_id] = {k: v for k, v in (kv.split('=', 1) for kv in _props.split(',') if '=' in kv)}
+def mod(mc, rgb=(150, 120, 90), glow=False):
+    """Register (once) and return the palette name for a block from any installed mod or vanilla, by full id."""
+    if mc not in B:
+        blk(mc, mc, rgb, glow); v = B[mc]; ID[mc] = v[0]; BYID[v[0]] = (mc,) + v[1:]
+    return mc

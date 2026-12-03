@@ -1,6 +1,6 @@
 """Turn a generated grid into a Minecraft 1.20.1 structure template with proper block states."""
 import numpy as np, json, math
-from blocks import BYID, ID
+from blocks import INV, BYID, ID
 from nbt import write, Byte, Float, IntArr
 DIRS = {'north': (0, 0, -1), 'south': (0, 0, 1), 'west': (-1, 0, 0), 'east': (1, 0, 0)}
 OPP = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east'}
@@ -54,6 +54,7 @@ ENTITY = {
 META = {}
 def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=None, fill='minecraft:air', light=None, corpse='land', clean=True):
     import finishing, random as _r
+    NAME.update({i: v[0] for i, v in BYID.items()}); MC.update({v[0]: v[1] for v in BYID.values()})   # mod blocks registered since import
     g = g.copy(); meta = {'chests': list(meta['chests']), 'spawns': [list(s) for s in meta['spawns']]}
     finishing.corpses(g, meta, corpse, _r.Random(7))
     if clean: finishing.cleanup(g)
@@ -177,6 +178,8 @@ def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=Non
         elif n in ('f_tube', 'f_brain', 'f_horn', 'pickle'): p = {'waterlogged': True}
         elif n == 'petals': p = {'facing': 'north', 'flower_amount': 3}
         elif n == 'roof_moss' or n == 'carpet' or n in ('flower_p', 'flower_y', 'flower_r', 'fern', 'lily', 'pot', 'cobweb', 'shroom_cap', 'glass_p'): p = {}
+        if ':' in n and n == mc and n in INV and not p: p = dict(INV[n])          # a mod block registered by id: its own default state
+        if ':' in n and n == mc and isinstance(META.get((x, y, z)), dict): p = {**p, **META[(x, y, z)]}
         mv = META.get((x, y, z))
         if isinstance(mv, str) and mv in ('north', 'south', 'east', 'west') and 'facing' in p and n not in ('door', 'door_w', 'ladder'): p['facing'] = mv
         e = {'pos': [x, y, z], 'state': state(mc, p)}

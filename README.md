@@ -4,12 +4,20 @@ A Forge 1.20.1 adventure modpack (Forge 47.4.28, 338 CurseForge mods, 12 GB RAM 
 **The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals), plus two mods of our own: **Mystical Bees** and **AOF: Buddies and Bosses**.
 
 ## Play it
-- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.11.0.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
+- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.12.0.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
 - **Keep an existing install up to date:** run **Update Pack.bat** in the instance folder, then restart Minecraft. It copies everything in `overrides/` (scripts, configs, and our own mod jars in `overrides/mods/`) and replaces older versions of our mods.
 
 To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
+
+## New in 1.12.0
+
+- **Each castle has its own buildings and furniture style** (Fantasy's Furniture sets): Hollowmere is a nordic manor with a cottage, a lean-to forge and a market stall; Highspire is a royal seat with a fountain and stalls; Ironhold is a dunmer garrison with a stable (horses, hay, troughs), a barracks (bunks, chests, a fletcher), a forge and a training yard; Grimfang is a venthyr fortress with a chapel (pews, altar, lectern, chandeliers), a barracks and a smithy.
+- **Kingsreach town rebuilt:** about two dozen hand-laid buildings, each door turned to the nearest road with a path to it: cottages that each house a trade (farmer, shepherd, fletcher, librarian, cartographer, mason, butcher, toolsmith, leatherworker), a smithy, a stable, a barracks, a two-storey tavern (bar, stools, tables, hearth, notice board, guest rooms upstairs) and a stone chapel.
+- **Castle rooms use real furniture:** chairs, drawers, wardrobes, dressers, cushions, rugs, paintings, wall lights and chandeliers; the great hall table is set with food and drink and has a Farmer's Delight kitchen (stove, cooking pot, cutting board, cabinets, crates, hanging herbs); the library has reading tables with books and floating tomes; the armory has item shelves and lockboxes.
+- Paved ways are three blocks wide, leaving room for the yard buildings. Chandeliers now hang from the ceiling instead of being skipped.
+- Buddies & Bosses 1.17.0.
 
 ## New in 1.11.0
 

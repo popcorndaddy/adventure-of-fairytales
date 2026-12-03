@@ -3,7 +3,7 @@ crop the deep ground slab, bevel the ground sheet's edge, drop uncovered explici
 remove unsupported vines/chains/lanterns, swap the gate portcullis for raised iron bars,
 and wrap placed mobs in aof_buddies:spawn_marker (spawned on first tick, not during worldgen)."""
 import sys, json, glob, os, collections
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import tnbt
+sys.path.insert(0, '/tmp'); import tnbt
 SOIL = {'grass_block','dirt','coarse_dirt','rooted_dirt','podzol','mycelium','sand','red_sand','gravel','snow_block','mud','moss_block','dirt_path','clay'}
 PLANT = {'grass','short_grass','tall_grass','fern','large_fern','poppy','dandelion','allium','azure_bluet','oxeye_daisy','cornflower','lily_of_the_valley',
          'red_tulip','orange_tulip','white_tulip','pink_tulip','blue_orchid','sweet_berry_bush','dead_bush','pink_petals','moss_carpet','snow','sunflower',

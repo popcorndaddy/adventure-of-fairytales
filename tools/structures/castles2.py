@@ -25,6 +25,7 @@ def contour(w, cx, cz, R, n, H, wobble=.12, skip=(), seed_ph=0.0, th=3):
 
 def hollowmere(seed=1):
     w = Castle2(84, 80, 84, seed, mat=STONE); C = 42; r = w.rnd
+    w.pal = 'nordic'
     w.hill(C, C, 34, 16, plateau=.5)
     pts = contour(w, C, C, 15.5, 6, 7, seed_ph=.3)
     for i, (x, z) in enumerate(pts): w.spire(x, z, 3.0, 12 + (i % 2) * 3, roof='roof_orange', flag='flag_red')
@@ -32,14 +33,13 @@ def hollowmere(seed=1):
     w.stairway(C, C + 19, 'south', 22)
     y0, top = w.hall(C - 8, C - 9, C + 6, C - 1, stone=2, timber=1, roof='roof_orange')
     w.spire(C + 9, C - 6, 4.2, 26, roof='roof_orange', flag='flag_yellow')
-    w.well(C - 6, C + 7)
-    y = w.ground(C + 7, C + 6); [w.put(C + 7 + k, y, C + 6, n) for k, n in enumerate(('anvil', 'blast', 'grindstone'))]
     w.garrison += [(C + 2, w.ground(C + 2, C + 9), C + 9), (C - 3, w.ground(C - 3, C + 11), C + 11)]
-    import interiors; interiors.dress_courtyard(w, C, C, 13, 1)
+    import interiors; interiors.dress_courtyard(w, C, C, 13, 1, pal='nordic', plan=[('cottage', {'job': 'fletching', 'villager': 'vill:fletcher'}), 'forge', ('stall', {'color': 'red'}), 'well'], extras=('cart', 'stores', 'flowers', 'benches'))
     knights(w, 1, 2); w.scatter_life(500); return w
 
 def thornwatch(seed=2):
     w = Castle2(84, 60, 84, seed, mat=MOSSY); C = 42; r = w.rnd
+    w.pal = 'bone'
     w.hill(C, C, 38, 9, plateau=.62)
     w.ruin = .55
     pts = contour(w, C, C, 24, 7, 9, wobble=.1, skip=(1,))
@@ -78,6 +78,7 @@ def thornwatch(seed=2):
 
 def highspire(seed=3):
     w = Castle2(86, 100, 86, seed, mat=WHITE); C = 43; r = w.rnd
+    w.pal = 'royal'
     w.hill(C, C, 36, 15, plateau=.5)
     pts = contour(w, C, C, 17, 7, 6, th=2, seed_ph=.2)
     for i, (x, z) in enumerate(pts): w.spire(x, z, 2.6, 14 + (i % 3) * 3, roof='roof_blue', flag='flag_blue')
@@ -86,19 +87,20 @@ def highspire(seed=3):
     y0, top = w.hall(C - 8, C - 8, C + 8, C + 1, stone=3, timber=0, roof='roof_blue')
     for (tx, tz, R, H) in ((C - 10, C - 9, 3.4, 36), (C + 10, C - 9, 3.2, 32), (C, C - 11, 4, 44), (C + 10, C + 2, 2.6, 28), (C - 10, C + 2, 2.6, 25)):
         w.spire(tx, tz, R, H, roof='roof_blue', flag='flag_yellow', base=y0)
+    w.garrison += [(C - 3, w.ground(C - 3, C + 8), C + 8), (C + 4, w.ground(C + 4, C + 10), C + 10)]
+    for p in ('villager_priest', 'villager_shepherd'): w.spawns.append((C + r.randint(-8, 8), w.ground(C, C + 9), C + 9, p))
+    import interiors; interiors.dress_courtyard(w, C, C, 14, 3, pal='royal', plan=['fountain_s', ('stall', {'color': 'blue', 'job': 'cartography'}), ('stall', {'color': 'yellow', 'job': 'loom', 'goods': ('farmersdelight:cabbage_crate', 'farmersdelight:tomato_crate')})], extras=('stores', 'benches', 'flowers'))
     for x in range(C - 12, C + 13):
         for z in range(C + 4, C + 13):
             y = w.ground(x, z)
-            if w.get(x, y, z): continue
+            if w.get(x, y, z) or w.get(x, y - 1, z) not in (ID['grass'],): continue
             if (x - C) % 5 == 0: w.put(x, y, z, 'leaf_oak')
             elif r.random() < .55: w.put(x, y, z, r.choice(['flower_r', 'flower_p', 'flower_y', 'tall_grass']))
-    w.garrison += [(C - 3, w.ground(C - 3, C + 8), C + 8), (C + 4, w.ground(C + 4, C + 10), C + 10)]
-    for p in ('villager_priest', 'villager_shepherd'): w.spawns.append((C + r.randint(-8, 8), w.ground(C, C + 9), C + 9, p))
-    import interiors; interiors.dress_courtyard(w, C, C, 14, 3)
     knights(w, 1, 2); w.scatter_life(500); return w
 
 def ironhold(seed=4):
     w = Castle2(116, 104, 116, seed, mat=STONE); C = 58; r = w.rnd
+    w.pal = 'dunmer'
     w.hill(C, C, 52, 18, plateau=.52)
     pts = contour(w, C, C, 24, 9, 10, seed_ph=.25)
     for i, (x, z) in enumerate(pts):
@@ -107,25 +109,17 @@ def ironhold(seed=4):
     w.grand_gate(C, C + 25, 'south', w=3, H=10, roof='sh_green', flag='flag_red')
     w.stairway(C, C + 28, 'south', 28, w=3)
     y0, top = w.hall(C - 13, C - 12, C + 9, C - 2, stone=2, timber=1, roof='sh_green')
-    w.hall(C + 10, C - 14, C + 19, C + 4, stone=2, timber=1, roof='sh_green', base=y0)
     w.spire(C - 2, C - 15, 5.0, 36, roof='sh_green', flag='flag_red', base=y0)
-    for (tx, tz, R, H) in ((C - 15, C - 13, 2.8, 24), (C - 15, C - 1, 2.8, 22), (C + 21, C - 15, 2.8, 26), (C + 21, C + 5, 2.8, 22), (C + 10, C + 6, 2.4, 20)):
+    for (tx, tz, R, H) in ((C - 15, C - 13, 2.8, 24), (C - 15, C - 1, 2.8, 22), (C + 21, C - 15, 2.8, 26), (C + 21, C + 5, 2.8, 22)):
         w.spire(tx, tz, R, H, roof='sh_green', flag='flag_yellow', base=y0)
-    sy = w.house(C - 18, C + 6, 11, 7, style='timber', table='stable')
-    for k in range(3): w.spawns.append((C - 15 + k * 3, sy + 1, C + 9, r.choice(['horse_brown', 'horse_white', 'horse_chestnut'])))
-    y = w.ground(C + 8, C + 14)
-    for (dx, n) in ((0, 'anvil'), (1, 'blast'), (2, 'furnace'), (3, 'smithing'), (4, 'grindstone')): w.put(C + 8 + dx, y, C + 14, n)
-    w.chest(C + 13, y, C + 14, 'armory'); w.spawns.append((C + 10, y, C + 16, 'villager_armorer'))
-    for k in range(4):
-        x, z = C - 8 + k * 3, C + 16; y = w.ground(x, z)
-        w.put(x, y, z, 'fence'); w.put(x, y + 1, z, 'hay'); w.put(x, y + 2, z, 'pumpkin'); w.put(x, y, z + 3, 'target')
     w.well(C + 2, C + 10)
     w.garrison += [(C - 5, w.ground(C - 5, C + 18), C + 18), (C + 4, w.ground(C + 4, C + 20), C + 20), (C, w.ground(C, C + 31), C + 31)]
-    import interiors; interiors.dress_courtyard(w, C, C, 21, 4)
+    import interiors; interiors.dress_courtyard(w, C, C, 21, 4, pal='dunmer', plan=['stable', 'barracks', 'forge', 'training', ('cottage', {'job': 'fletching', 'villager': 'vill:fletcher', 'table': 'armory'})], extras=('dummies', 'cart', 'stores', 'benches'))
     knights(w, 2, 4); w.scatter_life(900); return w
 
 def grimfang(seed=5):
     w = Castle2(104, 96, 104, seed, mat=DARK); C = 52; r = w.rnd
+    w.pal = 'venthyr'
     w.hill(C, C - 6, 44, 12, plateau=.58)
     pts = contour(w, C, C - 6, 24, 8, 11, seed_ph=.4, skip=(2,))
     for i, (x, z) in enumerate(pts): w.spire(x, z, 3.6, 17, roof='roof_red', flag='flag_black')
@@ -155,11 +149,12 @@ def grimfang(seed=5):
     for k in range(5): w.spawns.append((C - 22 + k * 11, w.ground(C, C + 34), C + 34, 'aof_buddies:deserter'))
     for k in range(3): w.spawns.append((int(bx) - 4 + k * 4, w.ground(bx, bz + 3), int(bz) + 3, 'aof_buddies:deserter'))
     w.garrison += [(C - 3, w.ground(C - 3, C - 4), C - 4), (C + 5, w.ground(C + 5, C - 2), C - 2), (C, w.ground(C, C + 2), C + 2)]
-    import interiors; interiors.dress_courtyard(w, C, C - 6, 21, 5)
+    import interiors; interiors.dress_courtyard(w, C, C - 6, 21, 5, pal='venthyr', plan=['chapel', 'barracks', 'smithy'], extras=('dummies', 'stores', 'cart'))
     knights(w, 1, 4); w.scatter_life(600); return w
 
 def kingsreach(seed=6):
     w = Castle2(210, 118, 210, seed, mat=STONE); C = 105; r = w.rnd
+    w.pal = 'royal'
     w.hill(C, C, 76, 26, plateau=.27)
     # the river along the west side, with a dock
     for x in range(4, 16):
@@ -203,9 +198,20 @@ def kingsreach(seed=6):
     for i, (sx, sz) in enumerate(((mx - 8, mz - 6), (mx + 4, mz - 6), (mx - 8, mz + 3), (mx + 4, mz + 3))):
         w.stall2(sx, sz, (['w_red', 'w_yellow', 'w_blue', 'w_green'][i], 'w_white'))
     placed = [(mx - 10, mz - 8, 20, 16), (C - 25, C - 25, 50, 50)]
-    cy, _ = w.hall(C + 34, C + 28, C + 46, C + 35, stone=2, timber=0, roof='roof_slate', table='chapel')
-    w.spire(C + 48, C + 31, 3, 26, roof='roof_slate', flag='flag_red', base=cy); placed.append((C + 32, C + 26, 20, 12))
-    w.house(C - 48, C - 10, 12, 9, style='timber', floors=2, table='tavern'); placed.append((C - 50, C - 12, 16, 13))
+    import buildings as bd
+    TOWN = bd.PALETTES['nordic']
+
+    def town_building(kind, x0, z0, face, **kw):
+        fn, W_, D_ = bd.BUILDINGS[kind]
+        fw, fd = (W_, D_) if face in ('south', 'north') else (D_, W_)
+        y = w.ground(x0 + fw // 2, z0 + fd // 2) - 1
+        w.flatten(x0 - 1, z0 - 1, x0 + fw, z0 + fd, y + 1, top='grass')
+        f = fn(w, x0, z0, y, face, TOWN, **kw)
+        dx_, dz_ = f.xz(W_ // 2, -1); w.put(dx_, y, dz_, 'path')
+        return fw, fd
+    fw, fd = town_building('chapel', C + 34, C + 26, 'west')
+    w.spire(C + 34 + fw + 2, C + 26 + fd // 2, 2.6, 24, roof='roof_slate', flag='flag_red', base=w.ground(C + 34, C + 26) - 1); placed.append((C + 32, C + 24, fw + 8, fd + 4))
+    fw, fd = town_building('tavern', C - 48, C - 10, 'east'); placed.append((C - 50, C - 12, fw + 4, fd + 4))
     def ok(x0, z0, w_, d_):
         for (a_, b_, c_, e_) in placed:
             if x0 < a_ + c_ + 2 and a_ < x0 + w_ + 2 and z0 < b_ + e_ + 2 and b_ < z0 + d_ + 2: return False
@@ -215,20 +221,45 @@ def kingsreach(seed=6):
                 if d < 25 or d > 60 or (abs(x - C) < 5 and (z > C + 58 or z < C - 58)): return False
                 if (x, z) in road or (x + 1, z) in road or (x, z + 1) in road: return False
         return True
-    n = 0
-    for _ in range(6000):
-        w_, d_ = r.randint(6, 10), r.randint(5, 8)
-        x0, z0 = r.randint(30, 172 - w_), r.randint(30, 172 - d_)
-        if ok(x0, z0, w_, d_):
-            w.house(x0, z0, w_, d_, style='timber' if r.random() < .7 else 'stone', floors=1 + (r.random() < .4), roofm=r.choice(['roof', 'roof2', 'roof', 'roof_mg']))
-            placed.append((x0, z0, w_, d_)); n += 1
-            if n % 4 == 0: w.spawns.append((x0 + w_ // 2, w.ground(x0, z0 + d_ + 1), z0 + d_ + 1, r.choice(['villager_farmer', 'villager_mason', 'villager_baker', 'villager_shepherd', 'villager_priest'])))
+    # the town: cottages with a trade each, a smithy, a stable and a barracks, every door turned to the nearest road
+    JOBS = [('composter', 'farmer'), ('loom', 'shepherd'), ('fletching', 'fletcher'), ('lectern', 'librarian'), ('cartography', 'cartographer'),
+            ('stonecut', 'mason'), ('smoker', 'butcher'), ('smithing', 'toolsmith'), ('cauldron', 'leatherworker'), (None, None)]
+    roadl = sorted(road)
+    kinds = ['smithy', 'stable', 'barracks'] + ['cottage'] * 60
+    n = 0; ji = 0
+    for _ in range(30000):
+        if n >= len(kinds): break
+        kind = kinds[n]
+        fn, W_, D_ = bd.BUILDINGS[kind]
+        x0, z0 = r.randint(30, 160), r.randint(30, 160)
+        mxc, mzc = x0 + 4, z0 + 4
+        nx, nz = min(roadl, key=lambda q: (q[0] - mxc) ** 2 + (q[1] - mzc) ** 2)
+        ddx, ddz = nx - mxc, nz - mzc
+        face = ('east' if ddx > 0 else 'west') if abs(ddx) > abs(ddz) else ('south' if ddz > 0 else 'north')
+        fw, fd = (W_, D_) if face in ('south', 'north') else (D_, W_)
+        if not ok(x0 - 1, z0 - 1, fw + 2, fd + 2): continue
+        ys = [w.ground(x, z) for x in range(x0, x0 + fw) for z in range(z0, z0 + fd)]
+        if max(ys) - min(ys) > 4: continue
+        kw = {}
+        if kind == 'cottage':
+            job, prof = JOBS[ji % len(JOBS)]; ji += 1
+            kw = {'job': job, 'villager': f'vill:{prof}' if prof else None}
+        town_building(kind, x0, z0, face, **kw)
+        placed.append((x0 - 1, z0 - 1, fw + 2, fd + 2)); n += 1
+        # a short path from the door toward the road
+        d = math.hypot(ddx, ddz) or 1
+        for i in range(int(d)):
+            px, pz = mxc + ddx * i / d, mzc + ddz * i / d
+            q = (int(round(px)), int(round(pz)))
+            if q in road: break
+            occupied = any(a_ <= q[0] < a_ + c_ and b_ <= q[1] < b_ + e_ for (a_, b_, c_, e_) in placed[-1:])
+            if not occupied: w.put(q[0], w.ground(q[0], q[1]) - 1, q[1], 'path')
     # outside the walls: wheat fields, a windmill
     for (fx, fz, fw, fd) in ((C + 70, C - 30, 18, 14), (C + 72, C + 20, 16, 16), (C - 40, C + 74, 22, 12), (C + 30, C + 76, 20, 12)):
         if 0 < fx and fx + fw < w.X - 1 and 0 < fz and fz + fd < w.Z - 1: w.farm(fx, fz, fw, fd)
     w.windmill(C + 82, C + 2)
     for (gx, gz) in ((C + 4, C + 70), (C - 4, C + 70), (C + 4, C - 70), (C, C + 26), (C + 3, C + 24)): w.garrison.append((gx, w.ground(gx, gz), gz))
-    import interiors; interiors.dress_courtyard(w, C, C, 16, 6)
+    import interiors; interiors.dress_courtyard(w, C, C, 16, 6, pal='royal', plan=['barracks'], extras=('well', 'benches', 'flowers', 'stores'))
     knights(w, 2, 4); w.scatter_life(2400)
     print('kingsreach houses', n)
     return w
