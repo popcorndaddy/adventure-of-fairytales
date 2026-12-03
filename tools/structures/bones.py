@@ -102,7 +102,7 @@ def generate(seed=3):
                 w.tube([e, e + side * sg * 3.5 - dn * 1.5], .6, .45)
     # ---------------- skull: shaped from a field: cranium, tapering snout, brow, sockets, open jaw
     head = spine[-1]; fwd = v(.3, 0, 1); fwd /= np.linalg.norm(fwd); right = np.cross(fwd, v(0, 1, 0)); right /= np.linalg.norm(right)
-    up = v(0, 1, 0); hb = head.copy() + fwd * 2; hb[1] = GY + 7.2; SK = 1.4
+    up = v(0, 1, 0); hb = head.copy() + fwd * 2; hb[1] = GY + 5.6; SK = 1.0
     def H(f, u, s_): return hb + (fwd * f + up * u + right * s_) * SK
     def inside(f, u, s_, sh=0.0):
         if (f / (5.2 - sh)) ** 2 + ((u - .8) / (4.2 - sh)) ** 2 + (s_ / (4.8 - sh)) ** 2 < 1: return True      # cranium
@@ -150,7 +150,7 @@ def generate(seed=3):
             elbow[1] = max(elbow[1], GY + 1); wrist[1] = GY + 1
             e1 = side; e2 = -dn
         e1 = e1 / np.linalg.norm(e1); e2 = e2 / np.linalg.norm(e2)
-        w.tube([root, elbow], 1.8, 1.3); w.tube([elbow, wrist], 1.3, 1.0)
+        w.tube([root, elbow], 2.4, 1.8); w.tube([elbow, wrist], 1.8, 1.3)
         tips = []
         for k, (th, L) in enumerate([(.45, 22), (1.05, 29), (1.65, 30), (2.2, 27)] if raised else [(.15, 20), (.65, 23), (1.15, 21), (1.6, 16)]):
             dirv = e1 * math.cos(th) + e2 * math.sin(th); tip = wrist + dirv * L
@@ -185,10 +185,10 @@ def generate(seed=3):
         p = spine[fi]; dn = spine[fi + 1] - spine[fi - 1]; dn /= np.linalg.norm(dn); side = np.cross(dn, up) * sg; side /= np.linalg.norm(side)
         knee = p + side * reach * .6 - dn * 2; knee[1] = GY + 5
         foot = p + side * reach + dn * 3; foot[1] = GY + .5
-        w.tube([p, knee], 1.5, 1.1); w.tube([knee, foot], 1.0, .8)
+        w.tube([p, knee], 2.4, 1.9); w.bone(knee, 2.3); w.tube([knee, foot], 1.8, 1.3)
         for a in (-.5, 0, .5):
             c = side * math.cos(a) + dn * math.sin(a); c /= np.linalg.norm(c)
-            w.tube(catmull([foot, foot + c * 2.5 + up * 1.5, foot + c * 4.5 + up * .2], 4), .6, .3)
+            w.tube(catmull([foot, foot + c * 3.5 + up * 2.0, foot + c * 6.5 + up * .2], 4), 1.0, .4)
     # ---------------- life and story on the ground
     for _ in range(900):                                          # grass, ferns, flowers through the bones
         x, z = r.uniform(1, X - 2), r.uniform(1, Z - 2); y = w.ground(x, z)

@@ -11,6 +11,22 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.9.0
+
+A pass over every structure:
+- **Bodies:** every corpse is now a Realm RPG skeleton, chosen to fit the place: slain and pierced knights at the abandoned camp, mossy and vine-tangled in Thornwatch, dragon-burnt at the dragon, frozen in the snow, swimmers under the sea.
+- **Lighting:** dark interiors are lit everywhere so mobs stop spawning inside. Underwater ones get sea lanterns set into the floor, including over a hundred across the Great City.
+- **Terrain:** land structures now clear and fill the ground around themselves, so hills and trees stop cutting through them. Loose floating blocks are removed.
+- **Castles:**
+  - Every tower has a doorway, every wall has ladders up to the wall-walk, and house doors have a clear step outside.
+  - Keeps have real rooms: a dining hall with long tables and chairs, a library with bookshelves, a globe and an hourglass, bedrooms with drawers, and storerooms. All of it uses Macaw's furniture and Supplementaries.
+  - Flags now attach to the spire tips.
+- **Butterfly Goddess:** a new carved face, and she now stands on her pedestal.
+- **Dragon remains:** the skull is scaled down and the arms, legs and claws are thicker, so it's in proportion.
+- **Feywood Village:** the rope bridges are continuous, walkable decks that reach both landings.
+- **Knight camps:** a proper covered wagon with spoked wheels, canvas hoops and a load.
+- Buddies & Bosses 1.14.0.
+
 ## New in 1.8.1
 
 - Fixed a crash when creating a world: the castles' structure reach was over Minecraft's limit.

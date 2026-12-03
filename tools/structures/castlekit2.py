@@ -14,7 +14,7 @@ class Castle2(Castle):
     # ---------------- the hill
     def hill(s, cx, cz, R, H, plateau=.45, noise=1.5, base=None):
         r = s.rnd; base = s.GY if base is None else base
-        hs = {}; s.hillinfo = (cx, cz, R)
+        hs = {}; s.hillinfo = (cx, cz, R); s.center = (cx, cz)
         for x in range(s.X):
             for z in range(s.Z):
                 d = math.hypot(x - cx, z - cz) / R
@@ -43,6 +43,14 @@ class Castle2(Castle):
     # ---------------- towers with needle spires and flags
     def spire(s, cx, cz, R, H, roof='roof_slate', flag='flag_red', base=None, cren=True):
         top = s.round_tower(cx, cz, R, H, roof=None, base=base)
+        hx, hz = getattr(s, 'center', (cx, cz + 10))
+        d = math.hypot(hx - cx, hz - cz) or 1
+        dx, dz = (hx - cx) / d, (hz - cz) / d
+        y0 = (base if base is not None else s.ground(cx, cz) - 1)
+        for k in np.arange(R - 1.2, R + 1.6, .5):                                                   # a doorway at the foot, toward the courtyard
+            px, pz = cx + dx * k, cz + dz * k
+            for y in (y0 + 1, y0 + 2): s.put(px, y, pz, 'airx')
+        s.put(cx + dx * (R + 1.5), y0, cz + dz * (R + 1.5), 'stone_b')
         rh = int(R * 5.2) + 6
         for x in range(int(cx - R - 2), int(cx + R + 3)):
             for z in range(int(cz - R - 2), int(cz + R + 3)):
@@ -52,6 +60,7 @@ class Castle2(Castle):
                     rr = (R + .7) * (1 - k / rh) ** 1.1
                     if rr - 1.25 < d <= rr: s.put(x, top + 1 + k, z, roof)
         py = top + rh
+        for y in range(top + 1, py): s.put(cx, y, cz, roof)                                   # no gap between the spire and its pole
         for k in range(4): s.put(cx, py + k, cz, 'fence')
         if flag: s.put(cx + 1, py + 3, cz, flag); s.mark(cx + 1, py + 3, cz, 'east')
         return top
@@ -115,17 +124,46 @@ class Castle2(Castle):
         else: door = (x1, cz)
         s.put(door[0], y0 + 1, door[1], 'door'); s.put(door[0], y0 + 2, door[1], 'door')
         s.put(door[0] - 1, y0 + 3, door[1] + 1 if along_x else door[1], 'sconce'); s.mark(door[0] - 1, y0 + 3, door[1] + 1 if along_x else door[1], 'south')
-        for x in range(x0 + 2, x1 - 1): 
-            if along_x: s.put(x, y0 + 1, cz, 'carpet_r')
-        s.chest(x0 + 1, y0 + 1, z0 + 1, table); s.put(x1 - 1, y0 + 1, z0 + 1, 'lectern')
-        s.put(cx, y0 + 1, z0 + 1, 'gold_t'); s.put(cx, y0 + 2, z0 + 1, 'ban_red')
+        s.furnish_floor('dining', x0, z0, x1, z1, y0, along_x, table)
         for f in range(1, floors):
-            fy = y0 + f * fh
-            s.put(x0 + 1, fy + 1, z0 + 1, 'bed'); s.put(x0 + 1, fy + 1, z0 + 2, 'bed'); s.chest(x1 - 1, fy + 1, z1 - 1, 'keep_room')
+            s.furnish_floor(['library', 'bedrooms', 'storage'][(f - 1) % 3], x0, z0, x1, z1, y0 + f * fh, along_x, 'keep_room')
         for y in range(y0 + 1, top): s.put(x1 - 1, y, z0 + 2, 'ladder')
         for f in range(1, floors): s.put(x1 - 1, y0 + f * fh, z0 + 2, 'ladder')
         s.garrison += [(cx - 2, y0 + 1, cz), (cx + 2, y0 + 1, cz)]
         return y0, top
+    def furnish_floor(s, kind, x0, z0, x1, z1, fy, along_x, table):
+        """Rooms with a purpose: dining hall, library, bedrooms, storage. Leaves the ladder corner (x1-1, z0+2) clear."""
+        r = s.rnd; cx, cz = (x0 + x1) // 2, (z0 + z1) // 2
+        free = lambda x, z: s.get(x, fy + 1, z) in (0, ID['airx']) and (x, z) != (x1 - 1, z0 + 2) and (x, z) != (x1 - 1, z0 + 1)
+        P = lambda x, z, n, face=None: (s.put(x, fy + 1, z, n), face and s.mark(x, fy + 1, z, face)) if free(x, z) else None
+        if kind == 'dining':
+            for x in range(x0 + 2, x1 - 1): P(x, cz, 'carpet_r')
+            for zz, face in ((cz - 2, 'south'), (cz + 2, 'north')):                         # two long tables with chairs either side
+                for x in range(x0 + 3, x1 - 2):
+                    P(x, zz, 'mtable')
+                    if x % 2 == 0: P(x, zz - 1 if face == 'south' else zz + 1, 'chair', face)
+            s.put(cx, fy + 1, z0 + 1, 'gold_t'); s.put(cx, fy + 2, z0 + 1, 'ban_red')              # the lord's seat
+            P(cx - 2, z0 + 1, 'chair', 'south'); P(cx + 2, z0 + 1, 'chair', 'south')
+            s.chest(x0 + 1, fy + 1, z0 + 1, table); P(x0 + 1, z1 - 1, 'barrel'); P(x0 + 2, z1 - 1, 'smoker')
+            if s.get(cx, fy + 4, cz) in (0, ID['airx']): s.put(cx, fy + 4, cz, 'chandelier')
+        elif kind == 'library':
+            for x in range(x0 + 1, x1):
+                for z in (z0 + 1, z1 - 1): P(x, z, 'bshelf2', 'south' if z == z0 + 1 else 'north'); free(x, z) or None
+                for z in (z0 + 1, z1 - 1):
+                    if s.get(x, fy + 2, z) in (0, ID['airx']) and s.get(x, fy + 1, z) == ID['bshelf2']: s.put(x, fy + 2, z, 'bookshelf')
+            P(cx, cz, 'mtable'); P(cx + 1, cz, 'mtable'); P(cx, cz - 1, 'chair', 'south'); P(cx + 1, cz + 1, 'chair', 'north')
+            P(cx - 2, cz, 'lectern'); P(cx + 3, cz, 'globe'); P(x0 + 1, cz, 'hourglass'); s.chest(x0 + 1, fy + 1, cz + 1, table)
+        elif kind == 'bedrooms':
+            for k, x in enumerate(range(x0 + 1, x1 - 1, 3)):
+                P(x, z0 + 1, 'bed'); P(x, z0 + 2, 'bed'); P(x + 1, z0 + 1, 'drawer', 'south')
+            for x in range(x0 + 2, x1 - 1, 4): P(x, z1 - 1, 'drawer', 'north'); P(x + 1, z1 - 1, 'pot_deco')
+            s.chest(x1 - 2, fy + 1, z1 - 1, table); P(cx, cz, 'carpet_r'); P(cx + 1, cz, 'carpet_r')
+        else:                                                                                    # storage
+            for x in range(x0 + 1, x1):
+                for z in (z0 + 1, z1 - 1): P(x, z, r.choice(['barrel', 'crate', 'sack', 'sack', 'pot_deco', 'hay']))
+            s.chest(cx, fy + 1, z0 + 1, 'armory')
+        s.garrison.append((cx, fy + 1, cz))
+
     # ---------------- grand gatehouse: big arch, portcullis, gear mechanism, flanking spires
     def grand_gate(s, cx, cz, face, w=3, H=9, roof='roof_slate', flag='flag_red'):
         """face: 'south' / 'north' / 'east' / 'west' — the side the road comes from."""

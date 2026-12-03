@@ -22,6 +22,6 @@ for name in (sys.argv[1:] or castles2.ALL):
     g[g == ID['airx']] = 0 if name == 'kingsreach' and False else g[g == ID['airx']]
     t = int(np.nonzero(g.any(axis=(0, 2)))[0].max()) + 1
     ex.META = dict(w.meta)
-    print(name, ex.export(g[:, :t, :], {'chests': w.chests, 'spawns': w.spawns}, OUT + name + '.nbt', prefix='castle', ground=0, books=['chronicle']), (X, t, Z))
+    print(name, ex.export(g[:, :t, :], {'chests': w.chests, 'spawns': w.spawns}, OUT + name + '.nbt', prefix='castle', ground=0, books=['chronicle'], light='land', corpse='mossy' if name == 'thornwatch' else 'land'), (X, t, Z))
     tables |= {c[3] for c in w.chests}
 print(sorted(tables))

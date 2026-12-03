@@ -3,7 +3,7 @@
   "biomes": "#aof_buddies:has_structure/titan_meadow",
   "step": "surface_structures",
   "spawn_overrides": {},
-  "terrain_adaptation": "beard_thin",
+  "terrain_adaptation": "beard_box",
   "start_pool": "aof_buddies:bones/titan_meadow",
   "size": 1,
   "start_height": {

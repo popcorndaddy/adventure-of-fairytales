@@ -3,7 +3,7 @@
   "biomes": "#aof_buddies:has_structure/butterfly_goddess",
   "step": "surface_structures",
   "spawn_overrides": {},
-  "terrain_adaptation": "beard_thin",
+  "terrain_adaptation": "beard_box",
   "start_pool": "aof_buddies:butterfly_goddess",
   "size": 1,
   "start_height": {

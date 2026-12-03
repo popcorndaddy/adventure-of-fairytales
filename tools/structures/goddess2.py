@@ -48,10 +48,42 @@ def generate(seed=14):
     S, solid, info = sculpt.goddess(); names = sculpt.shade(solid, info['eyes'])
     OX, OZ = C - 30 - 1, C - 26                                                   # sculpt grid origin (30, 0, 26) sits at the pedestal centre
     xs, ys, zs = np.nonzero(solid)
+    ymin = int(ys.min()); base = top - ymin                                       # stand on the pedestal, not above it
     for k in range(len(xs)):
-        w.put(xs[k] + OX, ys[k] + top, zs[k] + OZ, names[xs[k], ys[k], zs[k]])
+        w.put(xs[k] + OX, ys[k] + base, zs[k] + OZ, names[xs[k], ys[k], zs[k]])
+    # her head, carved block by block: a real face (brow, eyes, nose, lips, chin) framed by hair, a crown on top
+    hx, hz, hy = 30 + OX, 27 + OZ, 55 + base                                   # chin level, centre of the head
+    widths = [3, 5, 7, 7, 7, 7, 7, 7, 7, 5]                                       # layer by layer, chin to crown
+    depths = [3, 5, 6, 6, 7, 7, 7, 7, 7, 5]
+    for ly, (wd, dp) in enumerate(zip(widths, depths)):
+        for dx in range(-(wd // 2), wd // 2 + 1):
+            for dz in range(-(dp // 2) + (1 if dp < 7 else 0), dp // 2 + 1):
+                if abs(dx) == wd // 2 and abs(dz) == dp // 2 and wd > 3: continue                 # round the corners
+                front = dz == dp // 2
+                back = dz <= -1
+                hair = (back and ly >= 2) or (abs(dx) == 3 and ly >= 4) or ly >= 8
+                w.put(hx + dx, hy + ly, hz + dz, 'calcite' if hair else 'sqz')
+    F = hz + 3                                                                      # the plane of the face
+    art = {7: "BBBBB", 6: "E.E.E", 5: "SSNSS", 4: "SSNSS", 3: ".MMM.", 2: "SSSSS"}   # rows above the chin, columns -2..2
+    for ly, row in art.items():
+        for i, ch in enumerate(row):
+            x = hx - 2 + i
+            if ch == 'B': w.put(x, hy + ly, F + 1, 'sqz')                               # the brow stands out and shades the eyes
+            elif ch == 'E': w.put(x, hy + ly, F, 'andp'); w.put(x, hy + ly, F + 1, None)  # eyes, set in under the brow
+            elif ch == 'N' and ly == 5: w.put(x, hy + ly, F + 1, 'sqz')                 # bridge of the nose
+            elif ch == 'N': w.put(x, hy + ly, F + 1, 'sqz'); w.put(x, hy + ly - 1, F + 1, None)
+            elif ch == 'M': w.put(x, hy + ly, F, 'pdio')                                 # lips
+    w.put(hx - 2, hy + 6, F, 'andp'); w.put(hx + 2, hy + 6, F, 'andp'); w.put(hx, hy + 6, F, 'sqz')   # two eyes either side of the nose bridge
+    w.put(hx - 1, hy + 6, F, 'sqz'); w.put(hx + 1, hy + 6, F, 'sqz')
+    w.put(hx - 1, hy + 6, F, 'andp'); w.put(hx + 1, hy + 6, F, 'andp')
+    for dx in (-3, 3):                                                              # hair falling either side of the face
+        for ly in range(2, 9): w.put(hx + dx, hy + ly, hz + 2, 'calcite'); w.put(hx + dx, hy + ly, hz + 3, 'calcite' if ly > 5 else None)
+    for k, (dx, dz) in enumerate(((-3, -2), (-2, -3), (0, -3), (2, -3), (3, -2), (3, 0), (3, 2), (2, 3), (0, 3), (-2, 3), (-3, 2), (-3, 0))):
+        w.put(hx + dx, hy + 10, hz + dz, 'gold_t')
+        if k % 2 == 0: w.put(hx + dx, hy + 11, hz + dz, 'gold_t')
+    w.put(hx, hy + 12, hz + 3, 'amethyst'); w.put(hx, hy + 11, hz + 3, 'gold_t')
     # her staff, dark stone, with a glowing amethyst butterfly at the head
-    hx, hz = int(round(info['hand'][0] + OX)), int(round(info['hand'][2] + OZ))
+    hx, hz = int(round(info['hand'][0] + OX)), int(round(info['hand'][2] + OZ)); top = base + 0
     for y in range(top, top + 74): w.put(hx, y, hz, 'bs_pp', over=False)
     fy = top + 74
     w.put(hx, fy, hz, 'pearl'); w.put(hx, fy + 1, hz, 'bs_pp'); w.put(hx, fy + 2, hz, 'bs_pp')

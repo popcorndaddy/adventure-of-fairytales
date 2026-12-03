@@ -48,11 +48,6 @@ def goddess():
     S.add(S.capsule((-6.6, 51.6, -.6), (6.6, 51.6, -.6), 2.3, 2.3), 2)
     S.add(S.capsule((0, 51.5, -.2), (0, 56.2, .8), 1.9, 1.7), 1.2)
     # ---------------- head and face
-    S.add(S.ell((0, 60.2, .6), (3.3, 4.1, 3.7)), 1.2)                          # cranium
-    S.add(S.ell((0, 57.4, 1.8), (2.4, 2.0, 2.5)), 1.4)                          # jaw and chin
-    S.add(S.capsule((0, 60.6, 4.0), (0, 58.7, 4.9), .65, .75), .5)              # nose
-    S.add(S.ell((0, 57.2, 3.9), (1.1, .45, .6)), .4)                            # lips
-    S.add(S.capsule((-2.3, 61.6, 3.4), (2.3, 61.6, 3.4), .55, .55), .6)         # brow
     # ---------------- arms: the right reaches to the staff, the left trails behind
     S.add(S.chain([(6.9, 51.2, -.5), (11.6, 44.6, 2.6), (14.2, 40.4, 5.6)], [2.1, 1.6, 1.15]), 1.2)
     S.add(S.ell((14.6, 39.2, 6.3), (1.5, 1.9, 1.4)), .8)                        # hand closed on the staff
@@ -68,7 +63,7 @@ def goddess():
     rx = 6.0 + 5.8 * (1 - t) ** 1.6; rz = 4.6 + 5.2 * (1 - t) ** 1.6
     fold = 1 + .085 * np.cos(9 * (np.arctan2(S.z - cz, S.x - cx) - math.pi / 2) + .9 * (1 - t))
     e = np.sqrt(((S.x - cx) / (rx * fold)) ** 2 + ((S.z - cz) / (rz * fold)) ** 2)
-    skirt = np.where((S.y > 1) & (S.y < 41.5), (e - 1) * 4, 1e3)
+    skirt = np.where((S.y > -.5) & (S.y < 41.5), (e - 1) * 4, 1e3)
     slit = (S.x < -.8) & (S.z > -1.5) & (S.y < 31) & (S.z - cz > -(S.x - cx) * .25)
     skirt = np.where(slit, 1e3, skirt)
     S.d = smin(S.d, skirt, 1.5); S.d = smin(S.d, bod, 1.2)
@@ -76,16 +71,11 @@ def goddess():
         S.add(S.capsule((4, 38, -2), (4 + dx_ * .6, 30 + k * 3, -2 + dz_ * .6), 1.6, 1.0) , 1)
         S.add(S.capsule((4 + dx_ * .6, 30 + k * 3, -2 + dz_ * .6), (4 + dx_, 23 + k * 4, -2 + dz_), 1.0, .5), 1)
     # ---------------- hair: long, streaming to the right and back
-    hair = smin(S.ell((0, 61.6, -1.6), (3.5, 4.2, 3.1)), S.ell((0, 63.4, 0), (3.2, 1.6, 3.4)), 1)
+    hair = np.full(S.shape, 1e3, np.float32)            # the head itself is carved block by block in goddess2
     for i, (ox_, oy_, oz_) in enumerate(((0, 0, 0), (1.2, -1.5, .8), (-1, -2.5, -.6), (2.2, .8, -1), (.5, -4, .5), (1.6, -3, -1.6))):
         pts = [(1 + ox_ * .3, 63 + oy_ * .3, -2.4 + oz_ * .3), (5 + ox_, 59 + oy_, -4.2 + oz_), (9.5 + ox_ * 1.3, 55.5 + oy_ * 1.2, -6 + oz_), (14 + ox_ * 1.6, 53 + oy_ * 1.6, -8 + oz_), (18 + ox_ * 2, 52.5 + oy_ * 2, -9 + oz_ * 1.2)]
         hair = smin(hair, S.chain(pts, [1.7, 1.4, 1.05, .75, .5]), 1)
     S.d = smin(S.d, hair, 1.0)
-    for k in range(9):                                                         # a crown of points
-        a = k / 9 * 2 * math.pi
-        if math.sin(a) < -.3: continue
-        p0 = (math.cos(a) * 3.1, 63.2, .4 + math.sin(a) * 3.3)
-        S.add(S.capsule(p0, (p0[0] * 1.05, 65.8 + (k % 2) * 1.2, p0[2] * 1.05), .5, .25), .3)
     solid = S.d <= 0
     # the eyes: the frontmost block of the face at eye height, on each side, in a darker stone
     eyes = []

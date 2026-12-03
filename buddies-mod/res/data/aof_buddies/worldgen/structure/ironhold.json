@@ -3,7 +3,7 @@
   "biomes": "#aof_buddies:has_structure/ironhold",
   "step": "surface_structures",
   "spawn_overrides": {},
-  "terrain_adaptation": "beard_thin",
+  "terrain_adaptation": "beard_box",
   "start_pool": "aof_buddies:castles/ironhold",
   "size": 1,
   "start_height": {

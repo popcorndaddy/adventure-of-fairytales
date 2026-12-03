@@ -54,4 +54,4 @@ for name, g in variants.items():
         for k in range(len(xs)):
             if R.random() < .6: g[xs[k], ys[k] + 1, zs[k]] = ID['snow']
     t = int(np.nonzero(g.any(axis=(0, 2)))[0].max()) + 1
-    print(name, ex.export(g[:, :t, :], meta, OUT + name + '.nbt', prefix='bones', ground=GY, books=['hunter' if KIND == 'dragon' else 'pilgrim']), (X, t, Z))
+    print(name, ex.export(g[:, :t, :], meta, OUT + name + '.nbt', prefix='bones', ground=GY, books=['hunter' if KIND == 'dragon' else 'pilgrim'], light='land', corpse={'meadow': 'dragon' if KIND == 'dragon' else 'land', 'desert': 'sand', 'snowy': 'snow'}[name.split('_')[1]]), (X, t, Z))

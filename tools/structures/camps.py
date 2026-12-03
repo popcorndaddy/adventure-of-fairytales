@@ -59,18 +59,41 @@ def dummy(w, x, z, gy):
     w.put(x - 1, gy + 2, z, 'fence'); w.put(x + 1, gy + 2, z, 'fence')
 
 def cart(w, x, z, gy, broken=False):
-    for dx in range(-2, 3):
-        for dz in (0, 1): w.put(x + dx, gy + 2, z + dz, 'crate')
-    for dx in (-2, 2):
-        for dz in (-1, 2):
-            if not (broken and dx == 2 and dz == 2): w.put(x + dx, gy + 1, z + dz, 'trapdoor')
-    w.put(x - 1, gy + 3, z, 'barrel'); w.put(x, gy + 3, z, 'hay'); w.put(x + 1, gy + 3, z + 1, 'barrel')
-    for k in range(1, 4): w.put(x + 2 + k, gy + 1, z, 'fence')        # shafts
+    """A covered wagon: plank bed on two axles, four spoked wheels, canvas hoops, a load of barrels and sacks, shafts out front."""
+    r = w.rnd; tilt = 1 if broken else 0
+    for dx in range(-3, 4):                                             # the bed, with side boards
+        for dz in (-1, 0, 1):
+            yb = gy + 2 - (tilt if broken and dx >= 2 and dz == 1 else 0)
+            w.put(x + dx, yb, z + dz, 'plank_do' if dz == 0 else 'plank')
+            if abs(dz) == 1 and abs(dx) < 3: w.put(x + dx, yb + 1, z + dz, 'trapdoor')
+        w.put(x + dx, gy + 1, z, 'log_sp') if dx in (-2, 2) else None    # the axles
+    for ax_ in (-2, 2):                                                 # wheels: a hub with four spokes and a rim
+        for sz in (-2, 2):
+            if broken and ax_ == 2 and sz == 2: continue
+            cx, cy, cz = x + ax_, gy + 1, z + sz
+            w.put(cx, cy, cz, 'log_do')
+            for (u, v) in ((-1, 0), (1, 0), (0, 1), (0, -1)): w.put(cx + u, cy + v, cz, 'frame_do')
+            for (u, v) in ((-1, 1), (1, 1), (-1, -1), (1, -1)):
+                if cy + v > gy: w.put(cx + u, cy + v, cz, 'fence')
+    if broken: w.put(x + 3, gy + 1, z + 2, 'frame_do')                    # the lost wheel, lying in the grass
+    for dx in (-3, -1, 1, 3):                                            # canvas on hoops
+        for dz in (-2, 2): w.put(x + dx, gy + 3, z + dz, 'fence'); w.put(x + dx, gy + 4, z + dz, 'fence')
+    for dx in range(-3, 4):
+        if broken and dx > 1: continue
+        for dz in (-2, -1, 0, 1, 2):
+            y = gy + 5 if abs(dz) < 2 else gy + 4
+            w.put(x + dx, y, z + dz, 'w_white' if not broken or r.random() < .7 else None)
+        for dz in (-2, 2): w.put(x + dx, gy + 4, z + dz, 'w_white') if not broken else None
+    for (dx, dz, n) in ((-2, 0, 'barrel'), (-1, -1, 'sack'), (0, 0, 'hay'), (1, 1, 'sack'), (2, 0, 'crate'), (-1, 1, 'barrel')):
+        w.put(x + dx, gy + 3, z + dz, n)
+    for k in range(1, 5): w.put(x + 3 + k, gy + 2, z - 1, 'fence'); w.put(x + 3 + k, gy + 2, z + 1, 'fence')     # shafts
+    w.put(x + 8, gy + 2, z, 'fence')
 
 def remains(w, x, z, gy):
     """What's left of a warrior: bones, a skull, a rusted helmet on a post nearby."""
-    w.put(x, gy + 1, z, 'bone'); w.put(x + 1, gy + 1, z, 'skull'); w.put(x - 1, gy + 1, z + 1, 'bone')
-    w.spawns.append((x, gy + 1, z - 1, 'remains_stand'))
+    w.put(x - 1, gy + 1, z + 1, 'bone')
+    w.spawns.append((x, gy + 1, z, 'remains_stand'))                    # exported as a Realm RPG skeleton
+    if w.rnd.random() < .6: w.spawns.append((x + 2, gy + 1, z - 1, 'remains_stand'))
 
 def generate(kind='knight', seed=3):
     X, Y, Z = 48, 22, 48

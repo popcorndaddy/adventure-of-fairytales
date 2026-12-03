@@ -16,6 +16,11 @@ def contour(w, cx, cz, R, n, H, wobble=.12, skip=(), seed_ph=0.0, th=3):
     for i in range(n):
         if i in skip: continue
         w.wall(pts[i], pts[(i + 1) % n], H, th=th)
+        (ax, az), (bx, bz) = pts[i], pts[(i + 1) % n]
+        mx, mz = (ax + bx) / 2, (az + bz) / 2; L = math.hypot(cx - mx, cz - mz) or 1
+        lx, lz = mx + (cx - mx) / L * (th / 2 + 1.0), mz + (cz - mz) / L * (th / 2 + 1.0)
+        top = w.ground(mx, mz) - 1 + H
+        for y in range(w.ground(lx, lz), top + 2): w.put(lx, y, lz, 'ladder')
     return pts
 
 def hollowmere(seed=1):

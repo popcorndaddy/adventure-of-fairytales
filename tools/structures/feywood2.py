@@ -6,7 +6,7 @@ LEAVES = {ID[k] for k in ('leaf_oak', 'leaf_jg', 'leaf_az', 'leaf_fl')}
 
 class World:
     def __init__(s, X, Y, Z, seed):
-        s.g = np.zeros((X, Y, Z), np.uint8); s.X, s.Y, s.Z = X, Y, Z
+        s.g = np.zeros((X, Y, Z), np.uint16); s.X, s.Y, s.Z = X, Y, Z
         s.rnd = random.Random(seed); s.chests = []; s.spawns = []
     def put(s, x, y, z, b, over=True):
         x, y, z = int(round(x)), int(round(y)), int(round(z))
@@ -124,17 +124,27 @@ def spiral(w, tree, y0, y1, a0=1.2):
         i += 1
 
 def bridge(w, p, q, sag=2.5):
+    """A rope bridge you can walk: an unbroken plank deck (no diagonal gaps, never more than one step up or down),
+    reaching a block past each end so it sits on both landings, rope posts and lanterns along the sides."""
     (x0, y0, z0), (x1, y1, z1) = p, q
-    n = int(math.hypot(x1 - x0, z1 - z0) * 1.5) + 1
-    nx, nz = -(z1 - z0), (x1 - x0); L = math.hypot(nx, nz); nx /= L; nz /= L
-    for i in range(n + 1):
-        s = i / n
-        x = x0 + (x1 - x0) * s; z = z0 + (z1 - z0) * s; y = y0 + (y1 - y0) * s - sag * math.sin(s * math.pi)
-        for k in (-1, 0, 1): w.put(x + nx * k, y, z + nz * k, 'deck', over=True)
-        for k in (-1, 0, 1): w.put(x + nx * k, y + 1, z + nz * k, None) if w.get(x + nx * k, y + 1, z + nz * k) == ID['fence'] else None
-        if i % 3 == 0:
-            for sg in (2, -2): w.put(x + nx * sg, y + 1, z + nz * sg, 'fence', over=False)
-        if i % 9 == 4: w.put(x + nx * 2, y + 2, z + nz * 2, 'lantern', over=False)
+    L = math.hypot(x1 - x0, z1 - z0); ux, uz = (x1 - x0) / L, (z1 - z0) / L; nx, nz = -uz, ux
+    prev = None; cells = []
+    for i in range(int(L * 3) + 7):
+        s_ = (i / 3 - 1) / L
+        x = x0 + ux * (s_ * L); z = z0 + uz * (s_ * L)
+        y = y0 + (y1 - y0) * min(1, max(0, s_)) - sag * math.sin(min(1, max(0, s_)) * math.pi)
+        c = (int(round(x)), int(round(y)), int(round(z)))
+        if prev and c[0] != prev[0] and c[2] != prev[2]: cells.append((c[0], prev[1], prev[2]))     # fill the diagonal step
+        if prev and abs(c[1] - prev[1]) > 1: c = (c[0], prev[1] + (1 if c[1] > prev[1] else -1), c[2])
+        cells.append(c); prev = c
+    for k, (x, y, z) in enumerate(cells):
+        for o in (-1, 0, 1):
+            w.put(x + nx * o, y, z + nz * o, 'plank' if o == 0 else 'deck', over=True)
+            for dy in (1, 2):
+                if w.get(x + nx * o, y + dy, z + nz * o) in (ID['leaf_oak'], ID['leaf_az'], ID['leaf_fl'], ID['fence']): w.put(x + nx * o, y + dy, z + nz * o, None)
+        if k % 4 == 0:
+            for sg in (2, -2): w.put(x + nx * sg, y, z + nz * sg, 'deck', over=False); w.put(x + nx * sg, y + 1, z + nz * sg, 'fence', over=False)
+        if k % 12 == 6: w.put(x + nx * 2, y + 2, z + nz * 2, 'lantern', over=False)
 
 # ---------------------------------------------------------------- houses
 

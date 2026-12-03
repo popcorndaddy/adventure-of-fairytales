@@ -94,6 +94,10 @@ class Castle(World):
             rh = int(R * 3.6) + 2
             s.put(cx, top + rh, cz, roof); s.put(cx, top + rh + 1, cz, 'fence'); s.put(cx, top + rh + 2, cz, 'gold_t' if roof == 'roof_blue' else 'ban_red')
         for y in range(y0 + 1, top): s.put(cx + R - 1.4, y, cz, 'ladder')                         # a ladder up the inside
+        if floors and R >= 2.5:
+            for fy in range(y0, top - 2, 7):                                                    # each storey is a storeroom or a guardroom
+                for (dx, dz) in ((-R + 1.5, 0), (0, R - 1.5), (0, -R + 1.5)):
+                    if s.get(cx + dx, fy + 1, cz + dz) in (0, ID['airx']): s.put(cx + dx, fy + 1, cz + dz, s.rnd.choice(['barrel', 'sack', 'crate', 'pot_deco', 'chair']))
         if door: s.put(door[0], y0 + 1, door[1], None); s.put(door[0], y0 + 2, door[1], None)
         return top
     def square_tower(s, x0, z0, x1, z1, H, roof=None, base=None):
@@ -211,6 +215,10 @@ class Castle(World):
                     for z in (z0, z1): s.put(x, y0 + H + 1 + k, z, 'plank_do')
         dx, dz = (x0 + w // 2, z1) if ridge_x else (x1, z0 + d // 2)
         s.put(dx, y0 + 1, dz, 'door'); s.put(dx, y0 + 2, dz, 'door')
+        ox, oz = (dx, dz + 1) if ridge_x else (dx + 1, dz)                                     # a clear step outside the door
+        for y in range(y0 + 1, y0 + 4): s.put(ox, y, oz, None)
+        s.put(ox, y0, oz, 'path'); s.put(ox, y0 - 1, oz, 'dirt')
+        s.put(x0 + 2, y0 + 1, z1 - 1, 'mtable'); s.put(x0 + 2, y0 + 1, z1 - 2, 'chair'); s.put(x1 - 1, y0 + 1, z1 - 1, 'drawer'); s.put(x0 + 1, y0 + 1, z1 - 1, 'pot_deco')
         s.put(x0 + 1, y0 + 1, z0 + 1, 'bed'); s.put(x0 + 1, y0 + 1, z0 + 2, 'bed')
         if r.random() < .6: s.chest(x1 - 1, y0 + 1, z0 + 1, table)
         s.put(x1 - 1, y0 + 3, z1 - 1, 'lantern')
