@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.Tags;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemHandlerHelper;
@@ -21,9 +22,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Walks to a nearby chest that already holds something in his backpack, opens it, and moves every matching
- * item across. In Organize mode he works the chests around the spot he was told to stay at; in Follow mode he
- * only does it for chests he passes close to while you're nearby.
+ * Sorts storage the way a person would: he reads what each chest is for (an item frame on it, or what most of it
+ * holds), carries items from his backpack to the chest where they belong, and with the sorting charm fetches stacks
+ * that sit in the wrong chest and takes them where they belong. In Organize mode he works the chests around the
+ * spot he was told to stay at; in Follow mode only chests a player placed, close by, while you're near.
  */
 public class OrganizeChestsGoal extends Goal {
     static final int HOME_RADIUS = 16;
@@ -154,24 +156,32 @@ public class OrganizeChestsGoal extends Goal {
 
     // ------------------------------------------------------------------ planning
     /**
-     * Picks the next job.
-     * DEPOSIT: carry backpack items to the chest that is their home.
-     * COLLECT (sorting charm, Organize only): pick up stacks sitting in a chest that isn't their home.
-     * An item's home is the chest that holds most of it; once chosen it only moves if that chest runs out,
-     * so he never shuffles the same stack back and forth.
+     * How he reads a room full of storage, the way a person would:
+     *  - every item belongs to a category (weapons, armor, tools, enchanted books, gems, metals, potions, food...);
+     *  - a chest is "for" a category when an item frame on it shows one, or when most of its stacks are that category;
+     *  - an item's place is a chest that already holds that exact item and is for its category, else any chest for
+     *    its category, else a chest that already holds the exact item;
+     *  - an item is out of place only when it sits in a chest that is not for its category AND a better place exists
+     *    with room. Chests already sorted for an item are never touched, so nothing bounces back and forth;
+     *  - with the charm, a category that has no chest yet but is scattered across mixed chests gets an empty chest.
+     * DEPOSIT carries backpack items to their place; COLLECT (charm, Organize mode) fetches out-of-place stacks.
      */
-    private BlockPos findChest() {
-        ServerLevel level = (ServerLevel) leafy.level();
-        boolean organize = leafy.getMode() == LeafyTravelerEntity.Mode.ORGANIZE;
-        BlockPos centre = organize ? leafy.getHome() : leafy.blockPosition();
-        int r = organize ? HOME_RADIUS : FOLLOW_RADIUS;
-        long now = level.getGameTime();
-        IItemHandler bp = LeafyBackpacks.inventory(leafy.getBackpack());
-        if (bp == null) return null;
+    static final class Box {
+        final long pos; final IItemHandler h; String label, theme;
+        final Map<String, Integer> cats = new HashMap<>(), items = new HashMap<>();
+        int stacks;
+        Box(long pos, IItemHandler h) { this.pos = pos; this.h = h; }
+        boolean isFor(String cat) { return cat.equals(label) || (label == null && cat.equals(theme)); }
+        boolean empty() { return stacks == 0; }
+    }
 
-        // every storage block he may use, and what's in it
-        Map<Long, IItemHandler> chests = new HashMap<>();
-        Map<String, Map<Long, Integer>> counts = new HashMap<>();
+    private Map<Long, Box> boxes = new HashMap<>();
+    private final Map<Long, String> started = new HashMap<>();          // empty chests he has begun for a category
+    private final Map<String, Long> settled = new HashMap<>();          // items with nowhere better to go: leave them a while
+    private final java.util.Set<String> collectKeys = new java.util.HashSet<>();
+
+    private Map<Long, Box> survey(ServerLevel level, BlockPos centre, int r, boolean organize) {
+        Map<Long, Box> out = new HashMap<>();
         PlacedStorage placed = PlacedStorage.get(level);
         for (int cx = (centre.getX() - r) >> 4; cx <= (centre.getX() + r) >> 4; cx++)
             for (int cz = (centre.getZ() - r) >> 4; cz <= (centre.getZ() + r) >> 4; cz++) {
@@ -181,59 +191,142 @@ public class OrganizeChestsGoal extends Goal {
                     BlockPos p = e.getKey();
                     if (Math.abs(p.getX() - centre.getX()) > r || Math.abs(p.getZ() - centre.getZ()) > r || Math.abs(p.getY() - centre.getY()) > 6) continue;
                     if (!isStorage(e.getValue()) || isLoot(e.getValue())) continue;
-                    // following you, he only touches storage a player put down; organizing, everything in his area
-                    if (!organize && !placed.contains(p)) continue;
+                    if (!organize && !placed.contains(p)) continue;           // following you: only storage a player put down
                     IItemHandler h = handler(p);
                     if (h == null) continue;
-                    chests.put(p.asLong(), h);
+                    Box b = new Box(p.asLong(), h);
                     for (int i = 0; i < h.getSlots(); i++) {
-                        ItemStack s = h.getStackInSlot(i);
-                        if (!s.isEmpty()) counts.computeIfAbsent(key(s), k -> new HashMap<>()).merge(p.asLong(), s.getCount(), Integer::sum);
+                        ItemStack st = h.getStackInSlot(i);
+                        if (st.isEmpty()) continue;
+                        b.stacks++;
+                        b.cats.merge(category(st), 1, Integer::sum);
+                        b.items.merge(key(st), 1, Integer::sum);
                     }
+                    b.label = frameLabel(level, p);
+                    if (b.label == null && b.stacks > 0) {
+                        var top = b.cats.entrySet().stream().max(Map.Entry.comparingByValue()).get();
+                        if (top.getValue() * 2 >= b.stacks + (b.stacks <= 2 ? 0 : 1)) b.theme = top.getKey();   // at least half its stacks
+                    }
+                    if (b.label == null && b.theme == null && b.empty()) b.theme = started.get(b.pos);
+                    out.put(b.pos, b);
                 }
             }
-        if (chests.isEmpty()) return null;
+        started.keySet().removeIf(k -> !out.containsKey(k));
+        return out;
+    }
 
-        // settle each item's home
-        Map<String, Long> homes = leafy.homes();
-        homes.keySet().removeIf(k -> !counts.containsKey(k) && !inBackpack(bp, k));
-        for (var e : counts.entrySet()) {
-            Long cur = homes.get(e.getKey());
-            if (cur != null && chests.containsKey(cur) && e.getValue().getOrDefault(cur, 0) > 0) continue;
-            if (cur != null && chests.containsKey(cur) && inBackpack(bp, e.getKey())) continue;   // he's mid-delivery
-            homes.put(e.getKey(), e.getValue().entrySet().stream().max(Map.Entry.comparingByValue()).get().getKey());
+    /** An item frame hanging on the chest names what it's for. */
+    private static String frameLabel(ServerLevel level, BlockPos p) {
+        for (var f : level.getEntitiesOfClass(net.minecraft.world.entity.decoration.ItemFrame.class, new net.minecraft.world.phys.AABB(p).inflate(1.0))) {
+            if (!f.getPos().relative(f.getDirection().getOpposite()).equals(p)) continue;
+            ItemStack shown = f.getItem();
+            if (!shown.isEmpty()) return category(shown);
         }
+        return null;
+    }
 
-        // 1. deliver what he's carrying
+    /** How well a chest suits a stack: 0 = not at all. */
+    private static int fit(Box b, String cat, String k) {
+        boolean same = b.items.containsKey(k);
+        if (b.label != null) return b.label.equals(cat) ? (same ? 100 : 90) : 0;
+        if (cat.equals(b.theme)) return same ? 80 : 70;
+        return same ? 40 : 0;
+    }
+
+    private static boolean room(Box b, ItemStack s) {
+        return ItemHandlerHelper.insertItemStacked(b.h, s.copyWithCount(1), true).isEmpty();
+    }
+
+    /** The best place for a stack, never the chest it's leaving. */
+    private Box place(ItemStack s, long from) {
+        String cat = category(s), k = key(s);
+        Box best = null; int bestFit = 0; double bestD = Double.MAX_VALUE;
+        for (Box b : boxes.values()) {
+            if (b.pos == from) continue;
+            int f = fit(b, cat, k);
+            if (f <= 0 || !room(b, s)) continue;
+            double d = BlockPos.of(b.pos).distSqr(leafy.blockPosition());
+            if (f > bestFit || (f == bestFit && d < bestD)) { best = b; bestFit = f; bestD = d; }
+        }
+        return best;
+    }
+
+    /** True when the stack in this chest should move: the chest isn't for it and somewhere clearly better has room. */
+    private Box betterPlace(Box here, ItemStack s) {
+        String cat = category(s), k = key(s);
+        if (here.isFor(cat)) return null;
+        Long until = settled.get(k);
+        if (until != null && until > leafy.level().getGameTime()) return null;
+        Box to = place(s, here.pos);
+        if (to == null) return null;
+        int fHere = here.label != null ? 0 : (here.items.getOrDefault(k, 0) > 1 ? 40 : 0);
+        return fit(to, cat, k) > fHere ? to : null;
+    }
+
+    private BlockPos findChest() {
+        ServerLevel level = (ServerLevel) leafy.level();
+        boolean organize = leafy.getMode() == LeafyTravelerEntity.Mode.ORGANIZE;
+        BlockPos centre = organize ? leafy.getHome() : leafy.blockPosition();
+        long now = level.getGameTime();
+        IItemHandler bp = LeafyBackpacks.inventory(leafy.getBackpack());
+        if (bp == null) return null;
+        boxes = survey(level, centre, organize ? HOME_RADIUS : FOLLOW_RADIUS, organize);
+        if (boxes.isEmpty()) return null;
+        settled.values().removeIf(t -> t < now);
+        Map<String, Long> homes = leafy.homes();
+        homes.keySet().removeIf(k -> !inBackpack(bp, k));
+
+        // 1. deliver what he's carrying, each stack to its place
         BlockPos best = null; double bestD = Double.MAX_VALUE;
         for (int i = 0; i < bp.getSlots(); i++) {
             ItemStack s = bp.getStackInSlot(i);
             if (s.isEmpty()) continue;
-            Long home = homes.get(key(s));
-            if (home == null || !chests.containsKey(home)) continue;
-            BlockPos p = BlockPos.of(home);
+            String k = key(s);
+            Long planned = homes.get(k);
+            Box to = planned != null ? boxes.get(planned) : null;
+            if (to == null || fit(to, category(s), k) <= 0 || !room(to, s)) to = place(s, Long.MIN_VALUE);
+            if (to == null) {                                            // nowhere it belongs: the emptiest unsorted chest
+                for (Box b : boxes.values())
+                    if (b.label == null && b.theme == null && room(b, s) && (to == null || b.stacks < to.stacks)) to = b;
+                if (to == null) for (Box b : boxes.values()) if (room(b, s) && (to == null || b.stacks < to.stacks)) to = b;
+                if (to == null) continue;
+                settled.put(k, now + 2400);                              // and don't pick it up again for two minutes
+            }
+            homes.put(k, to.pos);
+            BlockPos p = BlockPos.of(to.pos);
             if (recent(p, now) || claimedByAnother(p)) continue;
-            if (!ItemHandlerHelper.insertItemStacked(chests.get(home), s.copyWithCount(1), true).isEmpty()) continue;
             double d = p.distSqr(leafy.blockPosition());
             if (d < bestD) { bestD = d; best = p; }
         }
         if (best != null) { job = Job.DEPOSIT; return best; }
-
-        // 2. with the charm: fetch strays from chests that aren't their home
         if (!organize || !leafy.hasCharm() || !hasRoom(bp)) return null;
-        for (var e : chests.entrySet()) {
-            BlockPos p = BlockPos.of(e.getKey());
+
+        // 2. start a chest for any category scattered over mixed chests that has no chest of its own
+        Map<String, Integer> stray = new HashMap<>();
+        for (Box b : boxes.values())
+            for (var e : b.cats.entrySet()) if (!b.isFor(e.getKey())) stray.merge(e.getKey(), e.getValue(), Integer::sum);
+        for (var e : stray.entrySet()) {
+            if (e.getValue() < 3) continue;
+            boolean hasHome = boxes.values().stream().anyMatch(b -> b.isFor(e.getKey()));
+            if (hasHome) continue;
+            boxes.values().stream().filter(b -> b.empty() && b.label == null && b.theme == null).findFirst()
+                    .ifPresent(b -> { b.theme = e.getKey(); started.put(b.pos, e.getKey()); });
+        }
+
+        // 3. fetch out-of-place stacks
+        collectKeys.clear();
+        for (Box b : boxes.values()) {
+            BlockPos p = BlockPos.of(b.pos);
             if (recent(p, now) || claimedByAnother(p)) continue;
-            IItemHandler h = e.getValue();
-            for (int i = 0; i < h.getSlots(); i++) {
-                ItemStack s = h.getStackInSlot(i);
-                Long home = s.isEmpty() ? null : homes.get(key(s));
-                if (home == null || home.longValue() == e.getKey().longValue() || !chests.containsKey(home)) continue;
-                if (!ItemHandlerHelper.insertItemStacked(chests.get(home), s.copyWithCount(1), true).isEmpty()) continue;   // its home is full
-                double d = p.distSqr(leafy.blockPosition());
-                if (d < bestD) { bestD = d; best = p; }
-                break;
+            boolean any = false;
+            for (int i = 0; i < b.h.getSlots(); i++) {
+                ItemStack s = b.h.getStackInSlot(i);
+                if (s.isEmpty() || betterPlace(b, s) == null) continue;
+                any = true;
             }
+            if (!any) continue;
+            double d = p.distSqr(leafy.blockPosition());
+            if (d < bestD) { bestD = d; best = p; }
         }
         if (best != null) job = Job.COLLECT;
         return best;
@@ -253,13 +346,61 @@ public class OrganizeChestsGoal extends Goal {
             }
             return false;
         }
+        Box b = boxes.get(here);
+        if (b == null || !hasRoom(bp)) return false;
         for (int i = 0; i < chest.getSlots(); i++) {
             ItemStack s = chest.getStackInSlot(i);
-            Long home = s.isEmpty() ? null : homes.get(key(s));
-            if (home == null || home == here) continue;
-            if (move(chest, i, bp)) return true;
+            if (s.isEmpty()) continue;
+            Box to = betterPlace(b, s);
+            if (to == null) continue;
+            String k = key(s);
+            if (move(chest, i, bp)) { homes.put(k, to.pos); return true; }
         }
         return false;
+    }
+
+    // ------------------------------------------------------------------ categories
+    private static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> T_GEMS = Tags.Items.GEMS;
+
+    /** What kind of thing a stack is, the way someone sorting a storeroom would group it. */
+    static String category(ItemStack s) {
+        var item = s.getItem();
+        var id = ForgeRegistries.ITEMS.getKey(item);
+        String path = id == null ? "" : id.getPath();
+        if (item instanceof net.minecraft.world.item.EnchantedBookItem || item instanceof net.minecraft.world.item.BookItem
+                || item instanceof net.minecraft.world.item.WritableBookItem || item instanceof net.minecraft.world.item.WrittenBookItem
+                || path.equals("paper") || path.contains("scroll") || path.contains("tome")) return "books";
+        if (item instanceof net.minecraft.world.item.ArmorItem || item instanceof net.minecraft.world.item.ShieldItem
+                || item instanceof net.minecraft.world.item.ElytraItem || path.endsWith("_helmet") || path.endsWith("_chestplate")
+                || path.endsWith("_leggings") || path.endsWith("_boots")) return "armor";
+        if (item instanceof net.minecraft.world.item.DiggerItem || item instanceof net.minecraft.world.item.ShearsItem
+                || item instanceof net.minecraft.world.item.FishingRodItem || item instanceof net.minecraft.world.item.FlintAndSteelItem
+                || item instanceof net.minecraft.world.item.HoeItem) return "tools";
+        if (item instanceof net.minecraft.world.item.SwordItem || item instanceof net.minecraft.world.item.ProjectileWeaponItem
+                || item instanceof net.minecraft.world.item.TridentItem || item instanceof net.minecraft.world.item.ArrowItem
+                || (s.isDamageableItem() && s.getAttributeModifiers(net.minecraft.world.entity.EquipmentSlot.MAINHAND)
+                        .containsKey(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE))) return "weapons";
+        if (path.contains("ring") || path.contains("amulet") || path.contains("necklace") || path.contains("talisman")
+                || path.contains("charm") || path.contains("belt") || path.contains("trinket")) return "trinkets";
+        if (s.is(T_GEMS) || path.contains("gem") || path.contains("diamond") && !(item instanceof net.minecraft.world.item.BlockItem)
+                || path.equals("emerald") || path.contains("amethyst_shard") || path.contains("sapphire") || path.contains("ruby")) return "gems";
+        if (item instanceof net.minecraft.world.item.PotionItem || path.contains("potion") || path.contains("flask") || path.contains("elixir")) return "potions";
+        if (s.is(Tags.Items.INGOTS) || s.is(Tags.Items.NUGGETS) || s.is(Tags.Items.RAW_MATERIALS) || s.is(Tags.Items.ORES)
+                || s.is(Tags.Items.STORAGE_BLOCKS) || s.is(Tags.Items.DUSTS)) return "metals";
+        if (s.isEdible()) return "food";
+        if (s.is(Tags.Items.SEEDS) || s.is(Tags.Items.CROPS) || s.is(net.minecraft.tags.ItemTags.SAPLINGS) || s.is(net.minecraft.tags.ItemTags.FLOWERS)) return "farming";
+        if (s.is(Tags.Items.BONES) || s.is(Tags.Items.STRING) || s.is(Tags.Items.GUNPOWDER) || s.is(Tags.Items.ENDER_PEARLS)
+                || s.is(Tags.Items.LEATHER) || s.is(Tags.Items.FEATHERS) || s.is(Tags.Items.SLIMEBALLS) || s.is(Tags.Items.RODS)
+                || path.equals("rotten_flesh") || path.equals("spider_eye") || path.equals("phantom_membrane")) return "mob_drops";
+        if (item instanceof net.minecraft.world.item.BlockItem) {
+            if (s.is(net.minecraft.tags.ItemTags.LOGS) || s.is(net.minecraft.tags.ItemTags.PLANKS) || s.is(net.minecraft.tags.ItemTags.WOODEN_SLABS)
+                    || s.is(net.minecraft.tags.ItemTags.WOODEN_STAIRS)) return "wood";
+            if (s.is(Tags.Items.STONE) || s.is(Tags.Items.COBBLESTONE) || s.is(net.minecraft.tags.ItemTags.STONE_BRICKS)
+                    || path.contains("deepslate") || path.contains("andesite") || path.contains("diorite") || path.contains("granite")) return "stone";
+            if (s.is(net.minecraft.tags.ItemTags.DIRT) || s.is(Tags.Items.SAND) || s.is(Tags.Items.GRAVEL)) return "earth";
+            return "blocks";
+        }
+        return "misc";
     }
 
     private static boolean move(IItemHandler from, int slot, IItemHandler to) {

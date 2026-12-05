@@ -16,7 +16,7 @@ Everything below is either read from the pack's own files or from the mods' offi
 
 | # | Problem | Why it hurts weak PCs | Fixed? |
 |---|---|---|---|
-| 1 | Shaders were **on by default** (`config/oculus.properties`: `enableShaders=true`, Complementary Unbound, shadow distance 12) | Unbound is the heaviest Complementary variant; on integrated graphics it alone can make the game unplayable | **Yes** — off by default; Reimagined (lighter) preselected for when they're turned on; shadow distance 8 |
+| 1 | Default shaders were Complementary **Unbound** with shadow distance 12 | Unbound is the heaviest Complementary variant; on integrated graphics it alone can make the game unplayable | **Yes** — shaders stay on by default (the pack's look), but with Complementary **Reimagined** at medium settings and shadow distance 8; Potato and Low profiles turn them off |
 | 2 | Default render distance **32 chunks** (`options.txt`) | ~4× the chunks of 16; crushes CPU meshing, RAM and integrated GPUs | **Yes** — default now 12 for new installs |
 | 3 | Every *Update Pack* run overwrote `oculus.properties` (and `embeddium-options.json`) | Players who turned shaders off got them turned back on | **Yes** — the updater now never overwrites those two files |
 | 4 | Recommended RAM **12 GB** in the manifest | CurseForge uses it as the default; on 8–16 GB machines that starves Windows and the GPU driver and causes stutter/paging | **Yes** — 8 GB |
@@ -35,7 +35,7 @@ Double-click it in the instance folder with the game closed and pick one:
 |---|---|---|---|---|---|---|---|---|
 | Potato | very weak PCs, old Intel iGPU | 6 / 5 | Fast | Minimal | Off | 0 | Fast / Fast | Off |
 | Low | Intel UHD / Vega iGPU, GT 1030, GTX 750 Ti | 8 / 6 | Fast | Decreased | Fast | 2 | Fast / Fast | Off |
-| Medium | GTX 1050 Ti / 1650, RX 570 | 12 / 8 | Fancy | Decreased | Fast | 4 | Default | Off |
+| Medium | GTX 1050 Ti / 1650, RX 570 | 12 / 8 | Fancy | Decreased | Fast | 4 | Default | Complementary Reimagined, shadow 8 |
 | High | GTX 1660 / RTX 2060 / RX 6600 and up | 16 / 8 | Fancy | All | Fancy | 4 | Default | Complementary Reimagined, shadow 8 |
 
 - It changes only those settings; every other line of `options.txt` is kept.

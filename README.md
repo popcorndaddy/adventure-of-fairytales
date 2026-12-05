@@ -4,16 +4,22 @@ A Forge 1.20.1 adventure modpack (Forge 47.4.28, 338 CurseForge mods, 12 GB RAM 
 **The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals), plus two mods of our own: **Mystical Bees** and **AOF: Buddies and Bosses**.
 
 ## Play it
-- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.13.1.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
+- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.13.2.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
 - **Keep an existing install up to date:** run **Update Pack.bat** in the instance folder, then restart Minecraft. It copies everything in `overrides/` (scripts, configs, and our own mod jars in `overrides/mods/`) and replaces older versions of our mods.
 
 To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.13.2
+
+- **Leafy sorts like a person now.** He works out what each chest is for (an item frame on it, or what most of it holds) and groups things into categories: weapons, armor, tools, enchanted books, gems, metals, potions, food, farming, mob drops, wood, stone and more. Loose gear and books go to the chest that holds their kind, never back where he found them; a chest that's already sorted is left alone. With the sorting charm he starts a new chest for a category that has none, using an empty chest nearby.
+- Shaders are on by default again, using Complementary Reimagined at medium settings; the Medium profile keeps them on.
+- Buddies & Bosses 1.18.1.
+
 ## New in 1.13.1
 
-- **Runs better on weaker PCs out of the box:** shaders are now off by default (turn them on in Video Settings → Shader Packs; Complementary Reimagined is preselected), default render distance is 12 instead of 32, and the recommended memory is 8 GB instead of 12.
+- **Runs better on weaker PCs out of the box:** shaders stay on, now Complementary Reimagined at medium settings instead of the much heavier Unbound; default render distance is 12 instead of 32, and the recommended memory is 8 GB instead of 12.
 - **`Performance Profile.bat`** in the instance folder: pick Potato, Low, Medium or High and it sets render distance, graphics, particles, clouds, mipmaps, leaves, weather and shaders for you, backing up your old settings first (choose R to restore them).
 - *Update Pack* no longer turns your shaders back on.
 - See `PERFORMANCE.md` for the full audit, the Distant Horizons / SeedGen / Vulkan findings and memory advice.

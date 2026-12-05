@@ -22,7 +22,7 @@ if (-not $Profile) {
     Write-Host 'Adventures of Fairytale - performance profile' -ForegroundColor Cyan
     Write-Host '  1  Potato  - very weak PCs and old integrated graphics (6 chunks, fast graphics, no shaders)'
     Write-Host '  2  Low     - integrated graphics / older GPUs (8 chunks, fast graphics, no shaders)'
-    Write-Host '  3  Medium  - entry-level gaming PCs (12 chunks, fancy graphics, no shaders)'
+    Write-Host '  3  Medium  - entry-level gaming PCs (12 chunks, fancy graphics, shaders on)'
     Write-Host '  4  High    - GTX 1660 / RX 6600 class and up (16 chunks, shaders on)'
     Write-Host '  R  Restore - put back the settings from before the last change'
     $c = Read-Host 'Choose'

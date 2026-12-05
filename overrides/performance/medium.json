@@ -12,8 +12,9 @@
     "maxFps": 144,
     "entityShadows": "false"
   },
-  "shaders": false,
+  "shaders": true,
   "leaves": "DEFAULT",
   "weather": "DEFAULT",
-  "shadow": 8
+  "shadow": 8,
+  "shaderPack": "ComplementaryReimagined_r5.10 + EuphoriaPatches_1.11.2"
 }
