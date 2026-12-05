@@ -4,12 +4,23 @@ A Forge 1.20.1 adventure modpack (Forge 47.4.28, 338 CurseForge mods, 12 GB RAM 
 **The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals), plus two mods of our own: **Mystical Bees** and **AOF: Buddies and Bosses**.
 
 ## Play it
-- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.13.2.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
+- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.14.0.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
 - **Keep an existing install up to date:** run **Update Pack.bat** in the instance folder, then restart Minecraft. It copies everything in `overrides/` (scripts, configs, and our own mod jars in `overrides/mods/`) and replaces older versions of our mods.
 
 To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
+
+## New in 1.14.0
+
+The six castle cities are rebuilt from scratch, each with its own shape, landscape and character:
+- **Kingsreach**, the royal capital: a broad terraced hill crowned by a wall that follows the hill's own outline, round towers with corbelled tops and slate cones, grey rock outcrops at its foot, a winding road up to the gatehouse, about 90 houses and shops, a market square, and on the hilltop knoll a cathedral with its bell tower and the keep. Wheat and flower fields all round.
+- **Highspire**: a mountain castle. A gothic palace with a crown of copper needle spires on the summit cliff, a walled town of about 50 houses on the ledge below, switchback stairs.
+- **Ironhold**: a long, flat fortress town behind square towers and a water moat, a bridge to the gate, a massive square keep with corner turrets and a great hall at its heart, nearly 100 houses.
+- **Grimfang**: a black crag rising out of a lake, reached by a stone causeway; red spires on the summit, a town on the ledge.
+- **Hollowmere**: a nordic town on a lakeshore with docks and fishermen, a mead hall and watchtowers on its hilltop.
+- **Thornwatch**: a fallen hill town, its walls and houses broken off, overgrown with moss and cobwebs, haunted by deserters.
+- Every city has walkable walls with doors into the towers, shops with their villagers, homes, lanterns and life. Not yet tested in-game. Buddies & Bosses 1.19.0.
 
 ## New in 1.13.2
 

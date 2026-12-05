@@ -1,6 +1,6 @@
 import numpy as np, json, os, sys, math
 from scipy.ndimage import binary_dilation
-import export as ex, citadel, populate
+import export as ex, hilltown as citadel, populate
 from blocks import ID
 OUT = '/home/claude/aof_buddies/res/data/aof_buddies/structures/castles/'; os.makedirs(OUT, exist_ok=True)
 ex.BOOKS['chronicle'] = ex.lore_book('Castle Chronicle', [

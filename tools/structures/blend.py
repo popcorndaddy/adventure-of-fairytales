@@ -126,6 +126,9 @@ def decorate(W, nm, filled, put, st, DIR4, OPP):
                 put(c, POTS[k % len(POTS)]); st['plants_added'] += 1
             used += 1
 
+FORCE_KG = {'hollowmere': 1, 'ironhold': 2, 'grimfang': 0, 'kingsreach': 6, 'thornwatch': 6, 'highspire': 6}
+
+
 def process(nbt_path, k, land):
     r = tnbt.load(nbt_path)
     pal = r['palette'][1][1]; names = [short(c['Name'][1]) for c in pal]
@@ -156,6 +159,8 @@ def process(nbt_path, k, land):
             if nm(p) in SOIL and not nm((p[0], p[1] + 1, p[2])) in SOIL: tops[p[1]] += 1
         kg = max((y for y in tops if tops[y] >= max(tops.values()) * .25), default=k - 1)   # the main ground sheet (highest common soil top)
         kg = min(kg, max(tops, key=tops.get) + 2)
+        stem = os.path.basename(nbt_path)[:-4]
+        if stem in FORCE_KG: kg = FORCE_KG[stem]                     # lakes and moats: the ground is their bed
         k = kg + 1; c = max(0, kg - 2); st['ground'] = kg
         # 1. crop the slab under the ground sheet
         for p in [p for p in W if p[1] < c]:
