@@ -1,10 +1,9 @@
 {
   "replace": false,
   "values": [
-    "minecraft:plains",
-    "minecraft:meadow",
     "minecraft:forest",
     "minecraft:birch_forest",
-    "minecraft:windswept_hills"
+    "minecraft:taiga",
+    "minecraft:plains"
   ]
 }

@@ -3,8 +3,7 @@
   "values": [
     "minecraft:plains",
     "minecraft:forest",
-    "minecraft:birch_forest",
-    "minecraft:meadow",
-    "minecraft:savanna"
+    "minecraft:savanna",
+    "minecraft:snowy_plains"
   ]
 }

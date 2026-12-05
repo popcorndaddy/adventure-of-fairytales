@@ -4,12 +4,21 @@ A Forge 1.20.1 adventure modpack (Forge 47.4.28, 338 CurseForge mods, 12 GB RAM 
 **The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals), plus two mods of our own: **Mystical Bees** and **AOF: Buddies and Bosses**.
 
 ## Play it
-- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.12.0.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
+- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.13.0.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
 - **Keep an existing install up to date:** run **Update Pack.bat** in the instance folder, then restart Minecraft. It copies everything in `overrides/` (scripts, configs, and our own mod jars in `overrides/mods/`) and replaces older versions of our mods.
 
 To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
+
+## New in 1.13.0
+
+- **The six castles are now whole walled cities** (Kingsreach, Highspire, Ironhold, Grimfang, Hollowmere, Thornwatch). Each has a raised citadel behind a towered curtain wall, reached by a monumental lantern-lit stair and a giant arched gate, with the palace hall, a soaring stacked donjon and a palace garden inside.
+- Around it: a tree-lined promenade, broad avenues to four gatehouses, a ring road and lanes; open squares for the market (tiered fountain, coloured stalls), the cathedral, the inn and stable, and the drill yard (barracks, smithy, training ground).
+- Dozens of two- and three-storey townhouses along the streets with gardens between them: shops below (bakery, butcher, smith, tailor, apothecary, scribe, grocer, florist, jeweler and more, each with its villager), homes above.
+- Walkable town walls with stairs beside every gate and doorways into the towers; fields, farmhouses, windmills and pastures outside.
+- Each city has its own stone, roofs, colours and furniture; Thornwatch is an overgrown fallen city. They are much rarer now and only appear in flat, open biomes.
+- Not yet tested in-game. Buddies & Bosses 1.18.0.
 
 ## New in 1.12.0
 
