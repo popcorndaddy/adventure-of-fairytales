@@ -4,12 +4,20 @@ A Forge 1.20.1 adventure modpack (Forge 47.4.28, 338 CurseForge mods, 12 GB RAM 
 **The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals), plus two mods of our own: **Mystical Bees** and **AOF: Buddies and Bosses**.
 
 ## Play it
-- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.14.0.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
+- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.15.0.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
 - **Keep an existing install up to date:** run **Update Pack.bat** in the instance folder, then restart Minecraft. It copies everything in `overrides/` (scripts, configs, and our own mod jars in `overrides/mods/`) and replaces older versions of our mods.
 
 To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
+
+## New in 1.15.0
+
+- **Twenty-two new journals to find.** Ten join the lore books in chests all over the world: Elena Ashby's kitchen book, Wren's drawing book, the river-quarter healer's daybook, a vault guard's statement from Midwinter night, a soldier's letters from the Greywatch pass, the card tied to Bramble's satchel, the oath-roll of the knight who became the Underworld Knight, Ottoline Brask's notes after Midwinter, a letter said to be Maren's own, and a caravan master's warning about the worm.
+- **Every castle city has two journals of its own**, hidden in its houses: the Kingsreach bell-ringer and baker, the Highspire astronomer and the boy who cut the summit stair, Ironhold's commander and a young recruit, Grimfang's ferryman and its last lord's confession, a Hollowmere fisherwife and skald, and Thornwatch's last captain and a child's note left in a wall.
+- Lore books now turn up in about one chest in eleven instead of one in sixteen, and verse keeps its line breaks.
+- The existing books and Apollo's pages were checked against each other; names, ages and dates all agree.
+- Buddies & Bosses 1.19.1.
 
 ## New in 1.14.0
 

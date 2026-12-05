@@ -1,0 +1,41 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "name": "aof_buddies:chests/castle/house"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{title:\"Nets and Weather\",author:\"Maud Gull, fisherwife\",generation:3,resolved:1b,pages:[\"{\\\"text\\\": \\\"Wind from the north. Good catch. Tobiah's boots by the door, drying.\\\"}\",\"{\\\"text\\\": \\\"Wind from the north. Tobiah signed on with Captain Cornelia's ship, the Merrow's Grace, going up past the charted water. He says she pays better than the herring boats, which is true, and that she keeps her word, which is truer.\\\"}\",\"{\\\"text\\\": \\\"Wind from the north. Snow on the lake. Mended the big net.\\\\n\\\\nWind from the north. Every day the wind from the north. I put a lamp in the window each night so he can see the shore.\\\"}\",\"{\\\"text\\\": \\\"Tobiah came home today, without the ship. Thinner. Quiet. He said the Captain stayed with the Grace in the ice, singing, and ordered them into the boats.\\\"}\",\"{\\\"text\\\": \\\"He sat on the jetty until dark looking north. I sat with him. Neither of us said anything for a very long time.\\\"}\",\"{\\\"text\\\": \\\"Then he said: she kept her word, Maud. Four hundred years of Cornelias, keeping one word. And I said, then you'll keep yours to me, and stay home a while.\\\\n\\\\nHe has. I'm keeping the lamp lit anyway. For her.\\\"}\"]}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{title:\"Verses for the Mead Hall\",author:\"Hrafn the Skald\",generation:3,resolved:1b,pages:[\"{\\\"text\\\": \\\"(Scribbled in the margins of a tally book, as if written during a long night of drinking. Some lines are crossed out and written again.)\\\"}\",\"{\\\"text\\\": \\\"Raise the horn for the lantern-woman,\\\\nwho walked out with no blade,\\\\nwho sat with the giants until they were tired,\\\\nand asked for nothing, and stayed.\\\"}\",\"{\\\"text\\\": \\\"Raise the horn for the Quiet King,\\\\nwho carried the twelve while we slept,\\\\nwho judged our goats and our boundary stones\\\\nwhile the dark at the door was kept.\\\"}\",\"{\\\"text\\\": \\\"(The next verse is written three times, each one crossed out:)\\\\n\\\\nRaise the horn for the Captain who\\\\nRaise the horn for the man who broke\\\\nRaise the horn for the\\\"}\",\"{\\\"text\\\": \\\"I can't write that one. Not yet. Perhaps when it is finished, and somebody has mended what he broke, I will know what the verse should say.\\\"}\",\"{\\\"text\\\": \\\"Until then, drink to the empty bench by the fire. We leave it for whoever is out there carrying the pieces home.\\\"}\"]}"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

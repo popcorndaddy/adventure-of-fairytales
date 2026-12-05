@@ -234,4 +234,193 @@ I think it is an invitation.
 
 I have decided to decline.
 """),
+('elena_recipes', "Elena's Kitchen Book", 'Elena Ashby', """
+Bread, the way Cor likes it. Three handfuls of flour, the good salt, and leave it by the hearth until it sighs. Don't let him cut it hot. He always cuts it hot.
+
+Pear cake for Wren's naming day. Pears from our own tree if they're ready, the market's if they aren't. She will want to stir. Let her stir. It will be lumpy and it will be the best cake in Highcairn.
+
+Soup for when someone is ill. Barley, leeks, whatever's left. Sit with them while they eat it. That's the part that does the healing.
+
+---
+
+(Added later, in a hurried hand:)
+
+Cor, if you're home before I am: the soup's in the black pot. Wren has a cough. It's only a cough. Don't fuss at her, she hates being fussed at, she gets that from you.
+
+(Added later still, the letters very small:)
+
+The healers say it's the grey fever. They say the King sent them to us first. Tell him thank you, if I can't.
+
+Wren keeps asking when you'll be back. I tell her soon. Come back soon, so I'm not lying to her.
+
+I love you. Cut the bread hot if you want. I never really minded.
+"""),
+
+('wren_drawings', "Wren's Drawing Book", 'Wren, aged seven', """
+(A child's book of drawings. Under each one she has written a few words, in big careful letters.)
+
+This is our house. The pear tree is the biggest thing in Highcairn. Uncle Apollo says that is not true on maps but it is true in real life.
+
+This is Papa in his armour. He is the strongest man in the King's guard. He can carry me AND the shopping.
+
+This is Bramble. He is a rabbit. He ate my red pencil so this drawing is brown.
+
+This is Mama making soup. The soup is green because I was out of brown too.
+
+This is the King. He looks tired. Papa says that is because he is holding the whole world up so that we can sleep. I gave him a drawing of the pear tree so he would have something nice to look at.
+
+---
+
+This is the snow on the high fields. I have never seen it. Papa says next year.
+
+(The last page is a drawing of a man in a red and grey cloak, holding the hand of a very small girl. Underneath it says:)
+
+Papa come home.
+"""),
+
+('river_healer', 'Daybook of the River Quarter', 'Matron Hesper Vane, healer', """
+The King's own seal on the order: every healer to the river quarter, none kept back for the palace. Half the College grumbled. I didn't. I was born on Tanner's Row.
+
+Day 3. Forty sick. Grey skin, grey lips, a cold that sits in the chest and won't move. Nothing we give touches it. We give it anyway, because a cup of something warm in a stranger's hand is still worth something.
+
+Day 9. The bell at Saint Orrin's rings for the dead every hour now. I've asked them to stop. It frightens the ones still fighting.
+
+Day 14. Word from the palace. The fever got in up there too, with no one left to stop it. The Shield-Captain's wife and the little girl. I knew Elena Ashby. She brought us soup on the second day, before she was sick. She sat with old Abner Coyle until he slept.
+
+Day 20. The fever is breaking. Fewer new cases every morning. We have lost one in five down here, and the palace has lost one in three, and I will never again hear a word said against that King in my presence.
+
+Day 31. The Captain came down from Greywatch today. He came to the quarter, not the palace. He asked me if his wife had suffered. I told him she'd spent her last good days feeding other people's children.
+
+He thanked me. He stood in the street a long time after, not moving, while the bell rang.
+"""),
+
+('vault_guard', 'Statement of a Vault Guard', 'Pell Ambry, Royal Guard', """
+Taken down by the Clerk of the Watch the morning after Midwinter. The guard asked that it be kept with the record, in his own words.
+
+I was on the vault door from the tenth bell with Garrick. Cold night. Candles all along the stair like always, Midwinter.
+
+The Captain came down a little before midnight. Nothing strange in that. He'd been walking the vault every night since he came back from the pass. We stood straighter. He nodded at us. He looked better than he had in months, sir, I remember thinking that. Almost happy.
+
+He said, Go easy, lads. Long night. And he put his hand on my shoulder.
+
+Then the candles went out. All of them. And I don't remember anything after that until the sun was coming in the high window and Garrick was shaking me.
+
+I have been asked if the Captain did this. I don't know what he did. I know he taught me to hold a spear when I was fifteen and couldn't do anything right. I know he paid for my mother's funeral and never told anyone.
+
+I won't say a word against him until somebody tells me what happened. Write that down too.
+"""),
+
+('greywatch', 'Letter from the Greywatch Pass', 'Corporal Ennis Rook', """
+Dear Mam,
+
+We are still at the pass. Still cold. Still alive, which is the main thing, so don't worry.
+
+The raiders tried us again on Thursday and went home with sore heads. The Captain was everywhere at once. He doesn't shout. He just turns up wherever it's worst and stands there, and somehow you don't feel like running any more.
+
+I'll tell you something about him, because you always say I don't tell you anything. Every evening he reads the letters from his little girl. She sends drawings. He shows us. Last week it was a pear tree with a house underneath it, and he looked at it for so long the stew went cold.
+
+The letters stopped coming a while ago. He doesn't show us anything now. He still goes off by himself every evening at the same time, and sits on the rocks, and I think he's reading the old ones.
+
+---
+
+Dear Mam,
+
+The King's cartographer rode up today. Thorne. I saw him go into the Captain's tent and I saw him come out, and his face was wet, and the Captain didn't come out at all.
+
+We held the pass. They'll write that down in a book somewhere, I suppose. They won't write down what it cost.
+
+Give our Lissa a kiss for me. Give her two. I'm coming home in the spring.
+
+Your Ennis.
+"""),
+
+('bramble_card', 'A Card Tied to a Satchel', 'Apollo Thorne', """
+IF FOUND, this rabbit belongs to Apollo Thorne, Royal Cartographer, and he is very probably working. Please do not detain him.
+
+His name is Bramble. He answers to it when he feels like it.
+
+He will accept: carrots, dandelions, a warm sleeve.
+
+He will not accept: being picked up, being called a bunny, being told no.
+
+Do not feed him pencils. He will tell you he is allowed pencils. He is not allowed pencils.
+
+If he sits on your foot, you are the person he was sent to find, and you should read whatever is in the satchel. If he bites you, you were not.
+
+---
+
+(On the back, in smaller writing:)
+
+Bram, if this card is the only thing that comes back to me, I'll know you did your best. You always do. Come home when you can. Your carrots are in the blue tin, same as always.
+"""),
+
+('hadric_oath', 'The Oath-Roll of Sir Hadric', 'Hadric of the Ashen March', """
+I, Hadric, born nobody's son on the Ashen March, swear my sword to the strongest master who will have me, for strength is the only law I have ever seen kept.
+
+(Signed in a young man's hand. Below, in the same hand, older:)
+
+I served the Margrave. He was strong until he was old. I served his son. He was strong until he was dead. I have served four masters and buried three. I am beginning to think strength is a poor thing to swear to.
+
+(Below that, older still, the ink nearly brown:)
+
+Something spoke to me in the Nether tonight. It says it cannot die and it cannot age and it cannot be beaten, and that it would be glad of a knight. It is the strongest thing I have ever heard of.
+
+I have kept my oath every day of my life. I do not know how to stop.
+
+(The last line is not ink. It has been scratched into the page with something sharp, so hard it tore through:)
+
+IT HAS NO FACE. I SWORE TO SOMETHING WITH NO FACE.
+"""),
+
+('brask_after', 'Notes After Midwinter', 'Ottoline Brask, Scholar', """
+I said the College should prepare. The College declined. I am not writing this to say I told them so. I find I have no stomach for it.
+
+The giant under the hills woke first, the miners say. Then the Frostmaw. Then every one of the twelve, within the week, the way a house wakes when one child starts crying.
+
+They are not attacking us. I want that set down clearly, because the broadsheets are calling them monsters again. They are confused, and frightened, and in pain, and they have each lost something they promised away four hundred years ago and cannot remember promising. If someone woke you by tearing out your eye, you might roar too.
+
+The worst of it is not the twelve. It is the thing underneath them. My instruments, such as they are, show something very deep and very patient pushing up through every crack the Crown used to cover. It has no shape I can measure. It has no edge.
+
+My students have started calling it the Hollow. I asked them where they heard the word. None of them could remember.
+
+If anyone is putting the Crown back together, and I pray someone is, they should know this: the eyes are not trophies. Hold each one gently. They were given, once. They can be given again.
+"""),
+
+('maren_letter', 'A Letter Attributed to Maren', 'Maren of Highcairn (copied)', """
+(A copy of a copy, kept in many family books in Elderwyn. No one knows if she really wrote it. Everyone reads it at Midwinter anyway.)
+
+To my grandchildren, and theirs, and theirs:
+
+You will want to know how I did it. Everyone asks. I'll tell you, though you won't like it.
+
+I didn't fight anything. I went to each of them and I sat down and I listened until they were finished. That is all. It took eleven years because some of them had a great deal to say.
+
+Most of them only wanted someone to know they were tired.
+
+The Crown is heavy. Whoever wears it will feel them dreaming, all twelve, every night. Don't take it off to rest. A crown in a box is a crown nobody is carrying.
+
+And if it ever breaks, and I think one day it will, because everything does, do not send soldiers. Send someone who knows what it is to lose something. Send them gently.
+
+Mend what you can. Carry what you can't.
+
+Your loving grandmother, M.
+"""),
+
+('caravan', "A Caravan Master's Warning", 'Idris Fenn, caravan master', """
+Nailed to the post at the last well before the deep desert.
+
+TRAVELLERS. READ THIS.
+
+Since Midwinter the worm is awake. It was asleep under the sand for four hundred years and my grandfather's caravans crossed over its back a thousand times without knowing it was there. It knows now.
+
+It hears footsteps. It hears hooves. It does not hear wheels so well, so if you must cross, take a cart and walk beside it, not in front.
+
+If the ground starts to hum, stop. Do not run. Everyone runs. Everyone who ran is under the dunes now with my brother Tam.
+
+Stand still and let it come up. It will come up. When it does, it is the size of a street and it is very old and it is very angry, and if you have anything in you that can fight, that is the moment, because you will not get another.
+
+If you have nothing in you that can fight, turn back. There is no shame in it. I have turned back eleven times this year.
+
+I lost my brother Tam on the sixth of the Thaw month. He was singing when the ground hummed, and he didn't hear it. If you see a red scarf on the sand, it was his. Leave it. He'd want something of his out there in the sun.
+"""),
 ]

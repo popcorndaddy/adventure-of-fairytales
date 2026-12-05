@@ -1,0 +1,41 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "name": "aof_buddies:chests/castle/house"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{title:\"The Ferryman's Tally\",author:\"Ferryman of the Black Lake\",generation:3,resolved:1b,pages:[\"{\\\"text\\\": \\\"Crossings this month: forty-one. Living: twenty-six. Dead: fifteen. Fare for the living, a copper. Fare for the dead, a word of who they were.\\\"}\",\"{\\\"text\\\": \\\"The rule of the lake is old. You may cross it in my boat. You may not touch the water. Something in the water listens, and it is always very interested in what you have lost.\\\"}\",\"{\\\"text\\\": \\\"A widow crossed today. Halfway over, she leaned out over the side and smiled, as if somebody she loved had called her name from underneath. I pulled her back by the hair. She hit me. Then she wept for the rest of the crossing.\\\"}\",\"{\\\"text\\\": \\\"The voice in the water has got louder since Midwinter. It used to whisper only to the grieving. Now it talks to everyone. It promised me my brother back last night.\\\\n\\\\nI didn't answer. I rowed on.\\\"}\",\"{\\\"text\\\": \\\"If you are reading this in my boat, stranger, and I am not here: keep your hands inside. Whatever it offers you, it cannot give. It only knows how to take.\\\"}\"]}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{title:\"A Confession Sealed in Black Wax\",author:\"Lord Varric Grimm\",generation:3,resolved:1b,pages:[\"{\\\"text\\\": \\\"To whoever breaks this seal: my family built Grimfang. I am the last of them. This is the truth we never told.\\\"}\",\"{\\\"text\\\": \\\"Three hundred years ago my ancestor heard a voice under the lake. It promised him a city no army could take, carved from the black rock itself, if he would only open a door for it. He thought he could keep the bargain and cheat the voice.\\\"}\",\"{\\\"text\\\": \\\"Our family has always thought we were cleverer than we are.\\\"}\",\"{\\\"text\\\": \\\"He opened a little door. Not the Crown, never that. Just a crack under the lake. The city rose. And something came up through the crack and has lived in the water ever since, listening.\\\"}\",\"{\\\"text\\\": \\\"My ancestors spent three centuries keeping that crack small. We were Maren's secret shame, the one city she could not mend, so she set our family to guard it instead.\\\\n\\\\nSince Midwinter the crack is not small any more.\\\"}\",\"{\\\"text\\\": \\\"I have done the only thing a Grimm has ever done well. I have stayed.\\\"}\",\"{\\\"text\\\": \\\"If you are the one putting the Crown back together, know that the thing you are fighting has been here before, and has lied before, and was beaten before, by a woman with a lantern who would not listen to it.\\\"}\",\"{\\\"text\\\": \\\"You can beat it too. Just don't let it talk.\\\"}\"]}"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
