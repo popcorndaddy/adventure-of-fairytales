@@ -20,7 +20,7 @@ param([string]$Instance = $PSScriptRoot, [string]$Branch = "", [string]$Repo = "
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'                                              # the progress bar makes Invoke-WebRequest crawl in Windows PowerShell
 $TaskName = 'Adventures of Fairytale pack updater'
-$Keep = @('options.txt', 'optionsof.txt', 'optionsshaders.txt', 'servers.dat')        # never overwritten
+$Keep = @('options.txt', 'optionsof.txt', 'optionsshaders.txt', 'servers.dat', 'config\oculus.properties', 'config\embeddium-options.json')        # never overwritten
 # pack defaults a player is expected to tweak: put in place once, then left alone
 $Seed = @('journeymap\config\6.0\journeymap.minimap.config', 'journeymap\config\6.0\journeymap.minimap2.config', 'journeymap\config\6.0\journeymap.fullmap.config')
 $Stamp = Join-Path $Instance '.aof-update-files.txt'                                   # files this updater installed

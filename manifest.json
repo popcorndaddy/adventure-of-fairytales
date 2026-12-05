@@ -7,12 +7,12 @@
         "primary": true
       }
     ],
-    "recommendedRam": 12288
+    "recommendedRam": 8192
   },
   "manifestType": "minecraftModpack",
   "manifestVersion": 1,
   "name": "Adventures of Fairytale",
-  "version": "1.13.0",
+  "version": "1.13.1",
   "author": "popcorndaddy",
   "overrides": "overrides",
   "files": [
