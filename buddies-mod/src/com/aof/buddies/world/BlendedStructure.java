@@ -21,12 +21,15 @@ public class BlendedStructure extends Structure {
             Codec.BOOL.optionalFieldOf("underwater", false).forGetter(s -> s.underwater),
             Codec.INT.optionalFieldOf("ground", -1).forGetter(s -> s.ground),
             Codec.INT.optionalFieldOf("max_spread", -1).forGetter(s -> s.maxSpread),
-            Codec.INT.optionalFieldOf("min_depth", -1).forGetter(s -> s.minDepth)).apply(i, BlendedStructure::new));
+            Codec.INT.optionalFieldOf("min_depth", -1).forGetter(s -> s.minDepth),
+            Codec.BOOL.optionalFieldOf("rigid", false).forGetter(s -> s.rigid)).apply(i, BlendedStructure::new));
     final List<ResourceLocation> templates; final boolean underwater; final int ground;
     /** the most the ground under the structure may rise and fall (10th to 90th percentile, in blocks); -1 = any */
     final int maxSpread, minDepth;
+    /** compact builds (camps, gardens, remains): every part stands on one shared ground level, so tents, pens and fires never split apart */
+    final boolean rigid;
 
-    public BlendedStructure(StructureSettings s, List<ResourceLocation> templates, boolean underwater, int ground, int maxSpread, int minDepth) { super(s); this.templates = templates; this.underwater = underwater; this.ground = ground; this.maxSpread = maxSpread; this.minDepth = minDepth; }
+    public BlendedStructure(StructureSettings s, List<ResourceLocation> templates, boolean underwater, int ground, int maxSpread, int minDepth, boolean rigid) { super(s); this.rigid = rigid; this.templates = templates; this.underwater = underwater; this.ground = ground; this.maxSpread = maxSpread; this.minDepth = minDepth; }
 
     @Override public StructureType<?> type() { return BuddiesMod.BLENDED.get(); }
 
@@ -66,10 +69,47 @@ public class BlendedStructure extends Structure {
             if (ctx.chunkGenerator().getSeaLevel() - s.get((int) (s.size() * .8)) < minDepth) return Optional.empty();
         }
         int mid = all.isEmpty() ? ctx.chunkGenerator().getBaseHeight(cx, cz, hm, ctx.heightAccessor(), ctx.randomState()) : median(all);
+        if (crowded(ctx, T)) return Optional.empty();
         int[] base = new int[T.nObj];
-        for (int k = 0; k < T.nObj; k++) base[k] = hs.get(k).isEmpty() ? mid : median(hs.get(k));
+        for (int k = 0; k < T.nObj; k++) base[k] = rigid || hs.get(k).isEmpty() ? mid : median(hs.get(k));
         BlockPos pos = new BlockPos(cx, mid, cz);
         return Optional.of(new GenerationStub(pos, b -> b.addPiece(new BlendedPiece(id, ground, ox, oz, rot, base, underwater))));
+    }
+
+    /** Vanilla only keeps a structure apart from others of its own set. This keeps ours apart from every other big
+     *  structure too: our own (well clear), dragon roosts and dens, villages and outposts, and any other mod's rare
+     *  structures, so a castle never lands on a camp or a dragon den. Checks where each set *could* start, so it errs
+     *  on the side of leaving room. */
+    private boolean crowded(GenerationContext ctx, BlendTemplate T) {
+        int own = (Math.max(T.X, T.Z) + 31) / 32;                           // our half-size, in chunks
+        ChunkPos cp = ctx.chunkPos(); long seed = ctx.seed();
+        net.minecraft.core.Registry<net.minecraft.world.level.levelgen.structure.StructureSet> sets =
+                ctx.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE_SET);
+        for (var en : sets.entrySet()) {
+            var set = en.getValue(); ResourceLocation id = en.getKey().location();
+            if (!(set.placement() instanceof net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement rs)) continue;
+            boolean mine = false;
+            for (var sel : set.structures()) if (sel.structure().value() == this) { mine = true; break; }
+            if (mine) continue;
+            String ns = id.getNamespace(), path = id.getPath();
+            int r;
+            if (ns.equals("aof_buddies")) r = own + 8;
+            else if (ns.equals("minecraft")) {
+                if (!(path.equals("villages") || path.equals("pillager_outposts") || path.equals("woodland_mansions") || path.equals("ruined_portals")
+                        || path.equals("shipwrecks") || path.equals("ocean_ruins") || path.equals("ocean_monuments") || path.equals("desert_pyramids")
+                        || path.equals("jungle_temples") || path.equals("swamp_huts") || path.equals("igloos") || path.equals("trail_ruins"))) continue;
+                r = own + (path.equals("villages") ? 4 : 1);
+            } else if (ns.equals("iceandfire") || ns.equals("bookofdragons")) r = own + 3;
+            else if (rs.spacing() >= 24) r = own + 1;                            // other mods: their rare, big structures
+            else continue;
+            int sp = rs.spacing();
+            for (int gx = Math.floorDiv(cp.x - r, sp); gx <= Math.floorDiv(cp.x + r, sp); gx++)
+                for (int gz = Math.floorDiv(cp.z - r, sp); gz <= Math.floorDiv(cp.z + r, sp); gz++) {
+                    ChunkPos o = rs.getPotentialStructureChunk(seed, gx * sp, gz * sp);
+                    if (Math.abs(o.x - cp.x) <= r && Math.abs(o.z - cp.z) <= r) return true;
+                }
+        }
+        return false;
     }
 
     /** a little below the middle: buildings settle into a slope rather than perch on it */

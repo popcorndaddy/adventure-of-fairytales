@@ -74,7 +74,21 @@ def light(g, mode='land', radius=12, rounds=14):
                 yy = y
                 while yy + 1 < g.shape[1] and not op[x, yy + 1, z] and yy - y < 6: yy += 1
                 if yy + 1 < g.shape[1] and op[x, yy + 1, z] and yy - y >= 2: g[x, yy, z] = ID['lantern']; new[x, yy, z] = True     # hanging from the ceiling
-                else: g[x, y, z] = ID['lantern']; new[x, y, z] = True
+                else:                                   # on the floor: against a wall, never in a doorway, walk or one-wide passage
+                    X, Y, Z = g.shape; spot = None
+                    for (a, b) in sorted(((a, b) for a in range(-2, 3) for b in range(-2, 3)), key=lambda t: abs(t[0]) + abs(t[1])):
+                        px, pz = x + a, z + b
+                        if not (1 <= px < X - 1 and 1 <= pz < Z - 1) or not spawnable[px, y, pz]: continue
+                        ex, wz_ = op[px + 1, y, pz] or not empty[px + 1, y, pz], op[px - 1, y, pz] or not empty[px - 1, y, pz]
+                        nz, sz = op[px, y, pz + 1] or not empty[px, y, pz + 1], op[px, y, pz - 1] or not empty[px, y, pz - 1]
+                        if (ex and wz_) or (nz and sz): continue                           # a passage
+                        if not (op[px + 1, y, pz] or op[px - 1, y, pz] or op[px, y, pz + 1] or op[px, y, pz - 1]): continue
+                        if any(not op[px + c, y + 1, pz + d] and op[px + c, y + 2, pz + d] and empty[px + c, y, pz + d] and op[px + c, y - 1, pz + d]
+                               and ((op[px + c + 1, y, pz + d] and op[px + c - 1, y, pz + d]) or (op[px + c, y, pz + d + 1] and op[px + c, y, pz + d - 1]))
+                               for c, d in ((1, 0), (-1, 0), (0, 1), (0, -1))): continue   # right in front of a doorway
+                        spot = (px, pz); break
+                    if spot: g[spot[0], y, spot[1]] = ID['lantern']; new[spot[0], y, spot[1]] = True
+                    else: new[x, y, z] = True           # leave it dim rather than block the way
             added += 1
         lit |= spread(new)
     return added

@@ -8,5 +8,6 @@
     "aof_buddies:camps/deserter_camp"
   ],
   "ground": 2,
-  "max_spread": 10
+  "max_spread": 5,
+  "rigid": true
 }

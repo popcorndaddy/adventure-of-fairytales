@@ -2,6 +2,7 @@
 crenellated tops, gatehouses with portcullises, keeps with real rooms, and the buildings of a castle yard or town."""
 import numpy as np, math, random
 from blocks import ID
+from townhouse import V
 from feywood2 import World
 
 class Castle(World):
@@ -12,6 +13,16 @@ class Castle(World):
     def M(s, key='wall'):
         m = s.mat[key]
         return s.rnd.choice(m) if isinstance(m, list) else m
+    def rail(s):
+        """the inner rail of a wall-walk: the wall block of the castle's own stone"""
+        m = s.M('trim') if 'trim' in s.mat else s.M()
+        import blocks as _b
+        name = _b.BYID[_b.ID[m]][1] if m in _b.ID else str(m)
+        for a, b in (('deepslate_bricks', 'deepslate_brick_wall'), ('deepslate_tiles', 'deepslate_tile_wall'), ('polished_blackstone_bricks', 'polished_blackstone_brick_wall'),
+                     ('mossy_stone_bricks', 'mossy_stone_brick_wall'), ('stone_bricks', 'stone_brick_wall'), ('blackstone', 'blackstone_wall'), ('andesite', 'andesite_wall'),
+                     ('deepslate', 'cobbled_deepslate_wall'), ('tuff', 'cobbled_deepslate_wall'), ('cobblestone', 'cobblestone_wall'), ('sandstone', 'sandstone_wall'), ('quartz', 'diorite_wall')):
+            if a in name: return V('minecraft:' + b)
+        return V('minecraft:stone_brick_wall')
     def keep_y(s, y, y0, y1):
         """Ruin: the higher a block, the likelier it's gone."""
         if s.ruin <= 0: return True
@@ -56,8 +67,12 @@ class Castle(World):
                     s.put(x, y, z, s.M())
                 if walk and abs(t) < .3 and int(k * 2) % 16 == 8: s.__dict__.setdefault('walks', []).append((int(round(x)), top + 1, int(round(z))))
                 if walk:
-                    if t > th / 2 - .6 and int(k) % 2 == 0 and s.keep_y(top + 1, base, top): s.put(x, top + 1, z, s.M())     # merlons
-                    if slits and t > th / 2 - .6 and int(k) % 6 == 3: s.put(x, base + H - 3, z, None)
+                    # the wall-walk: a full parapet on the outside with merlons on it, a rail on the inside, nothing open to fall off
+                    if t > th / 2 - .6:
+                        if s.keep_y(top + 1, base, top): s.put(x, top + 1, z, s.M())
+                        if int(k) % 2 == 0 and s.keep_y(top + 2, base, top): s.put(x, top + 2, z, s.M())
+                    elif t < -th / 2 + .6 and s.keep_y(top + 1, base, top): s.put(x, top + 1, z, s.rail())
+                    if slits and t > th / 2 - .6 and int(k) % 6 == 3: s.put(x, base + H - 3, z, 'bars')
     def ring_wall(s, cx, cz, R, H, th=3, gaps=(), towers=8, troof=None, tR=4, tH=None):
         """A circular wall with towers spaced around it; `gaps` are angles (radians) left open for gates."""
         pts = [(cx + math.cos(a) * R, cz + math.sin(a) * R) for a in np.linspace(0, 2 * math.pi, towers + 1)]
@@ -80,7 +95,7 @@ class Castle(World):
                     if not s.keep_y(y, y0, top): continue
                     if R - .9 < d < R + .5:
                         win = (y - y0) % 7 == 4 and abs(math.atan2(z - cz, x - cx) * 4 / math.pi % 1 - .5) < .12
-                        s.put(x, y, z, None if win else s.M())
+                        s.put(x, y, z, 'window' if win else s.M())
                     elif d <= R - .9:
                         s.put(x, y, z, s.M() if y == top else s.M('floor') if floors and (y - y0) % 7 == 0 else 'airx' if y > y0 else s.M('floor'))
                 if roof is None and R - .9 < d < R + .5 and s.keep_y(top + 1, y0, top):
@@ -108,7 +123,7 @@ class Castle(World):
                 for y in range(s.ground(x, z) - 2, y0): s.put(x, y, z, s.M())
                 for y in range(y0, top + 1):
                     if not s.keep_y(y, y0, top): continue
-                    if edge: s.put(x, y, z, None if (y - y0) % 7 == 4 and (x + z) % 3 == 0 and not (x in (x0, x1) and z in (z0, z1)) else (s.M('trim') if x in (x0, x1) and z in (z0, z1) else s.M()))
+                    if edge: s.put(x, y, z, 'window' if (y - y0) % 7 == 4 and (x + z) % 3 == 0 and not (x in (x0, x1) and z in (z0, z1)) else (s.M('trim') if x in (x0, x1) and z in (z0, z1) else s.M()))
                     else: s.put(x, y, z, s.M() if y == top else s.M('floor') if (y - y0) % 7 == 0 else 'airx')
                 if edge and (x + z) % 2 == 0 and not roof and s.keep_y(top + 1, y0, top): s.put(x, top + 1, z, s.M())
         if roof and s.ruin < .5:

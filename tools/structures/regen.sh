@@ -10,6 +10,8 @@ rm -rf $D/structures $D/worldgen && cp -r $SRC/structures $SRC/worldgen $D/
 (cd $S && python3 castles_export.py && python3 deep_export.py)
 (cd $D && python3 $S/blend.py .)
 python3 $S/repair.py $(find $D/structures -name "*.nbt" | sort)
+python3 $S/finish.py $(find $D/structures -name "*.nbt" | sort)
 rm -rf $D/worldgen/template_pool && cp ${BLENDED:-/tmp/blended_jsons}/*.json $D/worldgen/structure/
+python3 $S/worldgen_settings.py $D
 python3 $S/../structure_loot.py $D ${WHITELIST:-/tmp/whitelist.txt}
 python3 $S/audit.py $(dirname $D)

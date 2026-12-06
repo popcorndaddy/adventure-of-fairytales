@@ -8,5 +8,6 @@
     "aof_buddies:camps/abandoned_camp"
   ],
   "ground": 2,
-  "max_spread": 8
+  "max_spread": 4,
+  "rigid": true
 }

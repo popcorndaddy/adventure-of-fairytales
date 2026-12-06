@@ -4,12 +4,24 @@ A Forge 1.20.1 adventure modpack (Forge 47.4.28, 338 CurseForge mods, 12 GB RAM 
 **The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals), plus two mods of our own: **Mystical Bees** and **AOF: Buddies and Bosses**.
 
 ## Play it
-- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.17.4.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
+- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.18.0.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
 - **Keep an existing install up to date:** run **Update Pack.bat** in the instance folder, then restart Minecraft. It copies everything in `overrides/` (scripts, configs, and our own mod jars in `overrides/mods/`) and replaces older versions of our mods.
 
 To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
+
+## New in 1.18.0
+A full pass over every structure after a walk-through:
+- **Much rarer.** Castles are now thousands of blocks apart, the butterfly goddess is a once-in-a-long-while find, and sea ruins, the Feywood, remains and camps are all spaced far wider. None of them spawn on top of or right beside each other, or beside dragon roosts, villages, outposts or other mods' big structures.
+- **Camps sit flat and whole.** Tents, pens and fires share one ground level, so nothing splits across terraces or sinks into a hill, and camps only pick fairly flat ground. The lantern post is gone from the middle of the tents. The stream camp's stream now rises from a mossy spring and runs into a reed pond instead of stopping dead at the edges.
+- **Water behaves like water.** Water in a structure flows properly, and where a build cuts into a hillside next to a river or pond, a bank is left to hold the water instead of a hanging wall of it.
+- **Castle wall-walks** have a full parapet on the outside and a rail on the inside. Tower windows are glazed instead of open holes, and arrow slits have iron bars.
+- **Every room is lived in.** Empty floors, tower rooms and attics get storerooms, studies and workrooms, with barrels, bookshelves, hay, cobwebs and lumber in the attics and rubble and webs in the ruins. Flooded halls in the sea ruins get pots, pickles and coral. A path is always left clear, and some barrels hold a little everyday loot.
+- **Doorways and walks are clear.** Lanterns and lamp posts no longer stand in doorways, on wall-walks or in narrow passages.
+- **Far less gold and quartz.** Most gold, quartz and amethyst in the builds is swapped for look-alikes (honeycomb, white concrete, calcite, bone blocks), with a few accents left, so stripping a structure for its blocks isn't worth it. The goddess keeps her white stone.
+- **Fences, walls and panes** connect to each other properly.
+- **Leafy Travelers** turn up alone or in pairs, and never more than two near each other.
 
 ## New in 1.17.4
 - Sea ruins now need deep enough water. Vel'Mara, the Drowned Cathedral and Pearlhollow could land on a shallow shelf, which left the Drowned King's throne hall high and dry above the waves. They now only generate where the sea covers them. Vel'Mara is a little more common to make up for it.

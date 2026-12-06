@@ -83,6 +83,15 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
 
     public LeafyTravelerEntity(EntityType<? extends TamableAnimal> type, Level level) { super(type, level); }
 
+    /** Natural spawns: the usual animal rules, but never more than two travellers within 64 blocks, so they turn up
+     *  alone or in pairs along the road rather than in crowds. */
+    public static boolean canSpawn(EntityType<? extends net.minecraft.world.entity.animal.Animal> t, net.minecraft.world.level.ServerLevelAccessor lv,
+                                   net.minecraft.world.entity.MobSpawnType why, BlockPos pos, net.minecraft.util.RandomSource r) {
+        if (!net.minecraft.world.entity.animal.Animal.checkAnimalSpawnRules(t, lv, why, pos, r)) return false;
+        if (why == net.minecraft.world.entity.MobSpawnType.SPAWN_EGG || why == net.minecraft.world.entity.MobSpawnType.COMMAND) return true;
+        return lv.getEntitiesOfClass(LeafyTravelerEntity.class, new AABB(pos).inflate(64, 32, 64)).size() < 2;
+    }
+
     public static AttributeSupplier.Builder createAttributes() {
         return TamableAnimal.createMobAttributes().add(Attributes.MAX_HEALTH, 20).add(Attributes.MOVEMENT_SPEED, 0.27).add(Attributes.FOLLOW_RANGE, 24);
     }

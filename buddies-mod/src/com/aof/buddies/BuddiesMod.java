@@ -158,7 +158,7 @@ public class BuddiesMod {
     private void spawns(net.minecraftforge.event.entity.SpawnPlacementRegisterEvent e) {
         e.register(LEAFY_TRAVELER.get(), net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
                 net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                net.minecraft.world.entity.animal.Animal::checkAnimalSpawnRules, net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation.REPLACE);
+                com.aof.buddies.leafy.LeafyTravelerEntity::canSpawn, net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation.REPLACE);
         e.register(BUTTERFLY.get(), net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
                 net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 com.aof.buddies.butterfly.ButterflyEntity::canSpawn, net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation.REPLACE);

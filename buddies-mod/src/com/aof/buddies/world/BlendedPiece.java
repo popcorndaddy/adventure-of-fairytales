@@ -104,7 +104,9 @@ public class BlendedPiece extends StructurePiece {
                 for (int y = Math.max(minY, H); y < lo && y < maxY; y++) lv.setBlock(mp.set(wx, y, wz), y == lo - 1 ? top : fill, 2);
                 newH[idx] = lo;
             } else if (H > hi) {
-                for (int y = Math.max(minY, hi); y < H && y < maxY; y++) lv.setBlock(mp.set(wx, y, wz), y < sea && water ? fluidCarve : Blocks.AIR.defaultBlockState(), 2);
+                int bank = water ? Integer.MIN_VALUE : waterBeside(lv, wx, wz, box, hi, H);   // a river or pond beside the cut: keep a bank to hold it
+                for (int y = Math.max(minY, hi); y < H && y < maxY; y++)
+                    lv.setBlock(mp.set(wx, y, wz), y < bank ? fill : y < sea && water ? fluidCarve : Blocks.AIR.defaultBlockState(), 2);
                 for (int y = H; y < Math.min(maxY, H + 40); y++) {                // grass and trees that grew on the hill we just cut away
                     BlockState v = lv.getBlockState(mp.set(wx, y, wz));
                     if (v.isAir()) continue;
@@ -149,6 +151,7 @@ public class BlendedPiece extends StructurePiece {
                     }
                     if (paving && k < 0) { BlockState g = lv.getBlockState(mp); if (!(g.is(BlockTags.DIRT) || g.is(BlockTags.SAND) || g.is(Blocks.GRAVEL) || g.is(Blocks.SNOW_BLOCK))) continue; }
                     lv.setBlock(mp, st, 2);
+                    if (!st.getFluidState().isEmpty()) lv.scheduleTick(mp, st.getFluidState().getType(), 0);   // water that flows like water
                     if (T.bnbt[i] != null) {
                         BlockEntity be = lv.getBlockEntity(mp);
                         if (be != null) { CompoundTag tg = T.bnbt[i].copy(); tg.putInt("x", wx); tg.putInt("y", wy); tg.putInt("z", wz); be.load(tg); be.setChanged(); }
@@ -173,6 +176,17 @@ public class BlendedPiece extends StructurePiece {
             Entity en = EntityType.loadEntityRecursive(nbt, lv.getLevel(), x -> { x.moveTo(px, py, pz, x.getYRot(), x.getXRot()); return x; });
             if (en != null) lv.addFreshEntity(en);
         }
+    }
+
+    /** the top of any water standing in the neighbouring columns above `lo` (that a cut here would leave hanging), else MIN */
+    private static int waterBeside(WorldGenLevel lv, int wx, int wz, BoundingBox box, int lo, int hiCol) {
+        int best = Integer.MIN_VALUE; BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos();
+        for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+            int nx = wx + d[0], nz = wz + d[1];
+            if (nx < box.minX() - 1 || nx > box.maxX() + 1 || nz < box.minZ() - 1 || nz > box.maxZ() + 1) continue;
+            for (int y = hiCol; y >= lo; y--) if (!lv.getFluidState(q.set(nx, y, nz)).isEmpty()) { best = Math.max(best, y + 1); break; }
+        }
+        return best;
     }
 
     private static int[] listInts(ListTag l) { return new int[]{l.getInt(0), l.getInt(1), l.getInt(2)}; }

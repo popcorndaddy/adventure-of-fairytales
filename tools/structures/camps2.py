@@ -116,7 +116,7 @@ def pavilion(w, cx, cz, gy, R, cols, face, table='pavilion', ruined=False, banne
     bed2(w, bx, gy + 1, bz, back, r.choice(['bed', V('minecraft:blue_bed'), V('minecraft:white_bed'), V('minecraft:yellow_bed')]))
     w.chest(bx + fx, gy + 1, bz + fz, table); w.mark(bx + fx, gy + 1, bz + fz, VEC[(ux, uz)])
     w.put(cx + ux * (R - 2) - fx * (R - 3), gy + 1, cz + uz * (R - 2) - fz * (R - 3), r.choice(['barrel', 'crate', 'sack']))
-    table_(w, cx + ux * 1, gy + 1, cz + uz * 1, top=r.choice(['candle', 'lantern', None]))
+    table_(w, cx + ux * 1, gy + 1, cz + uz * 1, top=r.choice(['candle', None]))
     w.put(cx + ux * 1 + fx, gy + 1, cz + uz * 1 + fz, 'stool' if 'stool' in ID else 'deck')
     for (a, b) in ((0, 1), (1, 1), (0, 0)): w.put(cx + a * ux - fx * b, gy + 1, cz + a * uz - fz * b, V('minecraft:red_carpet') if (a + b) % 2 else 'carpet')
     if stand: w.spawns.append((cx - ux * (R - 2) + fx, gy + 1, cz - uz * (R - 2) + fz, 'knight_stand'))
@@ -302,9 +302,15 @@ def stream(seed=5):
     w = Town(X, Y, Z, seed); r = w.rnd; w.GY = gy
     field(w, gy, worn=[(18, 26, 9), (44, 24, 9)])
     def sx(z): return 31 + 4 * math.sin(z / 8)
+    # the stream rises from a spring under a mossy rock at the north end and runs into a reed pond at the south end:
+    # all of its water stays inside the camp, banked on every side
+    z0, z1 = 6, Z - 10; pcx, pcz, pR = sx(z1) + 1, z1, 5.5
     for x in range(X):                                           # the stream, two deep in the middle, reeds on its banks
         for z in range(Z):
-            d = abs(x - sx(z))
+            d = abs(x - sx(z)) if z0 <= z <= z1 else 99
+            dp = math.hypot(x - pcx, z - pcz)
+            if dp < pR: d = min(d, dp * 3.2 / pR)
+            if z < z0 and abs(x - sx(z0)) < 2.4 and z >= z0 - 2: d = min(d, 1.0 + (z0 - z))
             if d < 3.2:
                 depth = 2 if d < 1.8 else 1
                 for y in range(gy - depth + 1, gy + 1): w.put(x, y, z, 'water')
@@ -312,6 +318,13 @@ def stream(seed=5):
             elif d < 4.5:
                 w.put(x, gy, z, r.choice(['sand', 'gravel', 'grass', 'grass']))
                 if r.random() < .25: w.put(x, gy + 1, z, V('minecraft:sugar_cane') if r.random() < .4 else 'tall_grass')
+    for x in range(int(sx(z0)) - 3, int(sx(z0)) + 4):            # the spring rock the water wells up from
+        for z in range(z0 - 5, z0 - 1):
+            for y in range(gy + 1, gy + 4):
+                if math.hypot((x - sx(z0)) / 3.2, (z - (z0 - 3)) / 2.2, (y - gy - .5) / 2.6) < 1 and r.random() < .95:
+                    w.put(x, y, z, r.choice([V('minecraft:mossy_cobblestone'), V('minecraft:mossy_cobblestone'), V('minecraft:moss_block'), V('minecraft:andesite')]))
+    for (x, z) in ((pcx - 4, pcz + 3), (pcx + 4, pcz - 2), (pcx - 2, pcz - 4), (pcx + 3, pcz + 4)):
+        if w.get(int(x), gy, int(z)) == ID['water']: w.put(x, gy + 1, z, 'lily')
     # the footbridge
     bz = 26
     for x in range(int(sx(bz)) - 5, int(sx(bz)) + 6):

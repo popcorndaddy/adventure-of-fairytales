@@ -7,5 +7,6 @@
   "templates": [
     "aof_buddies:feywood_village"
   ],
-  "ground": 2
+  "ground": 2,
+  "max_spread": 10
 }

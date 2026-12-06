@@ -7,5 +7,7 @@
   "templates": [
     "aof_buddies:bones/titan_meadow"
   ],
-  "ground": 2
+  "ground": 2,
+  "rigid": true,
+  "max_spread": 6
 }

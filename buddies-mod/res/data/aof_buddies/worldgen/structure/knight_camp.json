@@ -10,5 +10,6 @@
     "aof_buddies:camps/knight_camp_3"
   ],
   "ground": 2,
-  "max_spread": 7
+  "max_spread": 4,
+  "rigid": true
 }
