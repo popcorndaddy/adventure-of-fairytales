@@ -103,3 +103,21 @@ Leave the JVM arguments at CurseForge's defaults (Java 17, G1 GC). Aggressive fl
 3. Test Distant Horizons with Oculus and the castle cities, then decide whether to recommend it in-pack.
 4. Check `Performance Profile.bat` on Windows — it was written and reviewed but not run (no Windows machine was
    reachable when it was made).
+
+
+## 6. Re-check with access to a real install (6 Dec 2026)
+
+Checked on the owner's PC (Ryzen 7 9800X3D, RTX 5080, 31 GB, 12 GB allocated) from the instance files and a full `latest.log`.
+That machine is high-end, so it says nothing about low-end frame rates; nothing below is an FPS measurement.
+
+| Finding | Effect | Status |
+|---|---|---|
+| `/locate` for AOF structures froze the server thread; ModernFix's watchdog logged **three ticks over 40 s** | Locate and new-chunk generation stall; on a weak CPU the same work hits worldgen threads harder | **Fixed in Buddies 1.23.2:** cheapest checks first, survey capped at ~500 height samples, rejected spots cached |
+| Structure templates kept ~28 bytes per block in memory once used (5.5M blocks across all templates) | ~150 MB of heap held for the whole session after visiting castles/sea ruins | **Fixed:** packed to ~6 bytes per block |
+| The owner's own `options.txt`: render 15, Complementary **Unbound** shaders, shadow distance 32 | Fine for that PC; it is his choice and the updater keeps it | Not changed. New installs still default to render 12 and Reimagined at shadow 8 |
+| Every mod jar in the instance opens cleanly | The two `zip END header not found` lines in the log are a mod probing a non-jar file | Harmless |
+| T.O Magic 'n Extras prints a warning that it is not fully compatible with Canary | Possible odd behaviour in that mod's features | Not changed; watch for reports. Removing Canary is the fallback |
+| Other log noise (CIT unknown enchantments, Twilight Forest salt 0, Aether Redux sounds.json, a geckolib animation with `-` in another mod) | Cosmetic | Not ours; ignored |
+
+Still not done: a spark profile on a low-end machine. On any PC: `/spark profiler start`, play two or three minutes
+(fly through new chunks, walk into a castle), `/spark profiler stop`, and send the link.

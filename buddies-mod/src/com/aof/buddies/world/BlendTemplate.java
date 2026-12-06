@@ -27,13 +27,16 @@ public final class BlendTemplate {
     public final BlockState[] palette; final boolean[] soil, plant, isAir, path, pave;
     static final Set<String> PAVE = Set.of("coarse_dirt", "gravel", "rooted_dirt", "podzol", "mud", "moss_block", "mycelium", "clay", "dirt_path");
     public final boolean[] inside;                        // per template column: part of the structure's own ground (flattened, not sloped)
-    public final int[] bx, by, bz, bs; public final CompoundTag[] bnbt;
+    /** the blocks, sorted by 16x16 tile: position packed as x<<21|y<<10|z, palette index, and the few block entities by index.
+     *  About 6 bytes a block instead of ~28: a castle is ~900k blocks and stays cached once used. */
+    public final int[] pos; public final char[] st; public final Map<Integer, CompoundTag> nbt = new HashMap<>(); public final int[] tileStart;
+    public static int px(int p) { return p >>> 21; } public static int py(int p) { return (p >>> 10) & 0x7FF; } public static int pz(int p) { return p & 0x3FF; }
     public final List<CompoundTag> entities = new ArrayList<>();
     public final int[] colObj;                            // per template column: object id, or -1 for ground cover
     public final boolean[] touch;                         // the object stands on the ground in this column
     public final int nObj;
     public final int[] dist, near;                        // padded grid (X+2R)x(Z+2R): distance to nearest touching column, and its object
-    final int[][] tiles; final int TX, TZ;                // block indices bucketed by 16x16 template tile
+    final int TX, TZ;                                     // template size in 16x16 tiles
 
     private static final Map<String, BlendTemplate> CACHE = new ConcurrentHashMap<>();
 
@@ -63,7 +66,7 @@ public final class BlendTemplate {
             soil[i] = SOIL.contains(n); pave[i] = PAVE.contains(n); plant[i] = PLANT.contains(n); isAir[i] = palette[i].isAir(); path[i] = n.equals("dirt_path");
         }
         ListTag bl = t.getList("blocks", Tag.TAG_COMPOUND);
-        int n = bl.size(); bx = new int[n]; by = new int[n]; bz = new int[n]; bs = new int[n]; bnbt = new CompoundTag[n];
+        int n = bl.size(); int[] bx = new int[n], by = new int[n], bz = new int[n], bs = new int[n]; CompoundTag[] bnbt = new CompoundTag[n];
         for (int i = 0; i < n; i++) {
             CompoundTag b = bl.getCompound(i); ListTag p = b.getList("pos", Tag.TAG_INT);
             bx[i] = p.getInt(0); by[i] = p.getInt(1); bz[i] = p.getInt(2); bs[i] = b.getInt("state");
@@ -128,12 +131,16 @@ public final class BlendTemplate {
         }
         // bucket blocks by 16x16 tile for per-chunk placement
         TX = (X + 15) / 16; TZ = (Z + 15) / 16;
-        int[] cnt = new int[TX * TZ];
-        for (int i = 0; i < n; i++) cnt[(bx[i] >> 4) * TZ + (bz[i] >> 4)]++;
-        tiles = new int[TX * TZ][];
-        for (int k = 0; k < tiles.length; k++) tiles[k] = new int[cnt[k]];
-        Arrays.fill(cnt, 0);
-        for (int i = 0; i < n; i++) { int k = (bx[i] >> 4) * TZ + (bz[i] >> 4); tiles[k][cnt[k]++] = i; }
+        tileStart = new int[TX * TZ + 1];
+        for (int i = 0; i < n; i++) tileStart[(bx[i] >> 4) * TZ + (bz[i] >> 4) + 1]++;
+        for (int k = 0; k < TX * TZ; k++) tileStart[k + 1] += tileStart[k];
+        int[] fill = Arrays.copyOf(tileStart, TX * TZ);
+        pos = new int[n]; st = new char[n];
+        for (int i = 0; i < n; i++) {
+            int j = fill[(bx[i] >> 4) * TZ + (bz[i] >> 4)]++;
+            pos[j] = bx[i] << 21 | by[i] << 10 | bz[i]; st[j] = (char) bs[i];
+            if (bnbt[i] != null) nbt.put(j, bnbt[i]);
+        }
     }
 
     /** distance / nearest object for a template column that may lie outside the template (within R) */

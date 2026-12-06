@@ -125,8 +125,9 @@ public class BlendedPiece extends StructurePiece {
         tx0 = Math.max(0, tx0); tz0 = Math.max(0, tz0); tx1 = Math.min(T.X - 1, tx1); tz1 = Math.min(T.Z - 1, tz1);
         if (tx0 <= tx1 && tz0 <= tz1) {
             for (int a = tx0 >> 4; a <= tx1 >> 4; a++) for (int c = tz0 >> 4; c <= tz1 >> 4; c++) {
-                for (int i : T.tiles[a * T.TZ + c]) {
-                    int x = T.bx[i], y = T.by[i], z = T.bz[i], s = T.bs[i];
+                int tk = a * T.TZ + c;
+                for (int i = T.tileStart[tk]; i < T.tileStart[tk + 1]; i++) {
+                    int pk = T.pos[i], x = BlendTemplate.px(pk), y = BlendTemplate.py(pk), z = BlendTemplate.pz(pk), s = T.st[i];
                     if (x < tx0 || x > tx1 || z < tz0 || z > tz1) continue;
                     int[] w = rot(rot, x, z); int wx = ox + w[0], wz = oz + w[1];
                     if (wx < box.minX() || wx > box.maxX() || wz < box.minZ() || wz > box.maxZ()) continue;
@@ -152,9 +153,10 @@ public class BlendedPiece extends StructurePiece {
                     if (paving && k < 0) { BlockState g = lv.getBlockState(mp); if (!(g.is(BlockTags.DIRT) || g.is(BlockTags.SAND) || g.is(Blocks.GRAVEL) || g.is(Blocks.SNOW_BLOCK))) continue; }
                     lv.setBlock(mp, st, 2);
                     if (!st.getFluidState().isEmpty()) lv.scheduleTick(mp, st.getFluidState().getType(), 0);   // water that flows like water
-                    if (T.bnbt[i] != null) {
+                    CompoundTag bt = T.nbt.get(i);
+                    if (bt != null) {
                         BlockEntity be = lv.getBlockEntity(mp);
-                        if (be != null) { CompoundTag tg = T.bnbt[i].copy(); tg.putInt("x", wx); tg.putInt("y", wy); tg.putInt("z", wz); be.load(tg); be.setChanged(); }
+                        if (be != null) { CompoundTag tg = bt.copy(); tg.putInt("x", wx); tg.putInt("y", wy); tg.putInt("z", wz); be.load(tg); be.setChanged(); }
                     }
                 }
             }

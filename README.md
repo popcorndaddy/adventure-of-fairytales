@@ -4,12 +4,17 @@ A Forge 1.20.1 adventure modpack (Forge 47.4.28, 338 CurseForge mods, 12 GB RAM 
 **The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals), plus two mods of our own: **Mystical Bees** and **AOF: Buddies and Bosses**.
 
 ## Play it
-- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.18.0.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
+- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.18.1.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
 - **Keep an existing install up to date:** run **Update Pack.bat** in the instance folder, then restart Minecraft. It copies everything in `overrides/` (scripts, configs, and our own mod jars in `overrides/mods/`) and replaces older versions of our mods.
 
 To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
+
+## New in 1.18.1
+- **/locate no longer freezes the game,** and all AOF structures can be found again. The new spacing check in 1.18.0 was so strict that almost every spot was turned down, and each spot it checked cost seconds of terrain sampling on the main thread. Spots are now checked cheapest-first (biome, then room around them, then a quick 25-point look at the slope), the full survey is capped at about 500 samples, and turned-down spots are remembered.
+- Structures still keep clear of each other, dragon roosts and dens, villages, outposts, mansions and monuments, just without blocking everything else.
+- Structure templates use about a fifth of the memory they did once loaded (roughly 120 MB less on a long session), which helps 6–8 GB setups.
 
 ## New in 1.18.0
 A full pass over every structure after a walk-through:
