@@ -88,6 +88,7 @@ public class KnightEntity extends PathfinderMob {
     private boolean eating, ateIt;
     private ItemStack stashedOffhand = ItemStack.EMPTY;   // his shield, put away while he eats
     private int eatCooldown;
+    private int guardFor, guardDelay, shieldDown;     // shield: how long to keep it up, when to raise it, how long an axe knocked it aside
 
     public KnightEntity(EntityType<? extends KnightEntity> type, Level level) {
         super(type, level);
@@ -273,7 +274,7 @@ public class KnightEntity extends PathfinderMob {
         if (food.isEmpty() || eatCooldown > 0) return;
         float h = getHealth() / getMaxHealth();
         if (h > .5f || (getTarget() != null && h > .3f && random.nextInt(4) != 0)) return;
-        if (isUsingItem()) { if (h <= .35f && getUsedItemHand() == InteractionHand.MAIN_HAND) stopUsingItem(); else return; }   // badly hurt: lowers the bow to eat
+        if (isUsingItem()) { if (shieldUp() || (h <= .35f && getUsedItemHand() == InteractionHand.MAIN_HAND)) stopUsingItem(); else return; }   // badly hurt: lowers the bow to eat
         // the most filling thing he has
         ItemStack best = null; int bestN = -1;
         for (ItemStack f : food) {
@@ -300,6 +301,77 @@ public class KnightEntity extends PathfinderMob {
             heal(fp.getNutrition() * 1.5f + fp.getNutrition() * fp.getSaturationModifier() * 2f);
             level().playSound(null, blockPosition(), SoundEvents.PLAYER_BURP, getSoundSource(), .5f, .9f + random.nextFloat() * .2f);
         }
+    }
+
+    // ---------------------------------------------------------------- shields: raised like a player raises one
+
+    static boolean isShield(ItemStack s) {
+        return !s.isEmpty() && (s.getItem() instanceof net.minecraft.world.item.ShieldItem
+                || s.getUseAnimation() == net.minecraft.world.item.UseAnim.BLOCK
+                || s.canPerformAction(net.minecraftforge.common.ToolActions.SHIELD_BLOCK));
+    }
+    boolean shieldUp() { return isUsingItem() && getUsedItemHand() == InteractionHand.OFF_HAND && isShield(getUseItem()); }
+
+    /**
+     * When to hold the shield up: for a moment after each swing (like a player who strikes and covers), while closing
+     * on an archer, when an arrow is flying at him, and when a creeper is about to blow. Never while drawing a bow or eating.
+     */
+    private void guard() {
+        if (shieldDown > 0) shieldDown--;
+        boolean can = isShield(getOffhandItem()) && !eating && !ranged() && shieldDown == 0 && !isInWater();
+        boolean want = false;
+        if (guardDelay > 0 && --guardDelay == 0) guardFor = 10 + random.nextInt(6);
+        if (guardFor > 0) { guardFor--; want = true; }
+        LivingEntity t = getTarget();
+        if (t != null && t.isAlive()) {
+            double d = distanceToSqr(t);
+            boolean shooter = t.getMainHandItem().getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem
+                    || t instanceof net.minecraft.world.entity.monster.RangedAttackMob;
+            if (shooter && d > 5 * 5 && d < 40 * 40 && getSensing().hasLineOfSight(t)) want = true;       // walks in behind it
+            if (t instanceof Creeper c && c.getSwellDir() > 0 && d < 6 * 6) want = true;
+        }
+        if (!want && tickCount % 2 == 0) {                          // an arrow or fireball coming his way
+            for (net.minecraft.world.entity.projectile.Projectile pr : level().getEntitiesOfClass(net.minecraft.world.entity.projectile.Projectile.class, getBoundingBox().inflate(7))) {
+                if (pr.getOwner() == this || (pr.getOwner() != null && owner != null && owner.equals(pr.getOwner().getUUID()))) continue;
+                if (pr.getOwner() instanceof KnightEntity k && k.kind() != Kind.DESERTER && kind() != Kind.DESERTER) continue;
+                var v = pr.getDeltaMovement();
+                if (v.lengthSqr() < .04 || pr.onGround()) continue;
+                var toMe = position().add(0, 1, 0).subtract(pr.position());
+                if (v.normalize().dot(toMe.normalize()) > .85) { want = true; guardFor = 8; break; }
+            }
+        }
+        if (want && can) {
+            if (!isUsingItem()) startUsingItem(InteractionHand.OFF_HAND);
+        } else if (shieldUp()) stopUsingItem();
+    }
+
+    @Override
+    public boolean doHurtTarget(Entity e) {
+        if (shieldUp()) stopUsingItem();                            // a player can't swing behind a raised shield either
+        boolean hit = super.doHurtTarget(e);
+        guardFor = 0; guardDelay = 3;                               // ...and covers again just after the blow
+        return hit;
+    }
+
+    /** An axe knocks his shield aside for five seconds, exactly as it does a player's. */
+    @Override
+    protected void blockUsingShield(LivingEntity attacker) {
+        super.blockUsingShield(attacker);
+        if (attacker.canDisableShield()) {
+            stopUsingItem(); shieldDown = 100; guardFor = 0; guardDelay = 0;
+            level().broadcastEntityEvent(this, (byte) 30);          // the shield-break clang
+        }
+    }
+
+    /** Blocking wears the shield down, as it does a player's. */
+    @Override
+    protected void hurtCurrentlyUsedShield(float dmg) {
+        ItemStack sh = getUseItem();
+        if (dmg < 3 || !isShield(sh)) return;
+        int wear = 1 + net.minecraft.util.Mth.floor(dmg);
+        InteractionHand h = getUsedItemHand();
+        sh.hurtAndBreak(wear, this, e -> e.broadcastBreakEvent(h));
+        if (sh.isEmpty()) { setItemSlot(h == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND, ItemStack.EMPTY); stopUsingItem(); level().playSound(null, blockPosition(), SoundEvents.SHIELD_BREAK, getSoundSource(), .8f, .8f + random.nextFloat() * .4f); }
     }
 
     // ---------------------------------------------------------------- bows and crossbows
@@ -401,6 +473,7 @@ public class KnightEntity extends PathfinderMob {
     protected void customServerAiStep() {
         super.customServerAiStep();
         if (kind() != Kind.DESERTER) maybeEat();
+        guard();
         if (tickCount % 10 == 0 && owner == null && staying() && post != null && getTarget() != null
                 && getTarget().distanceToSqr(post.getX() + .5, post.getY(), post.getZ() + .5) > 256) setTarget(null);   // guards don't leave their post for long
         if (tickCount % 10 != 0 || kind() != Kind.SWORN || owner == null) return;

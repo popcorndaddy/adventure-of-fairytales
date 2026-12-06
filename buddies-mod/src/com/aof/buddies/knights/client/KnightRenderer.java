@@ -35,6 +35,8 @@ public class KnightRenderer extends HumanoidMobRenderer<KnightEntity, PlayerMode
             else if (net.minecraft.world.item.CrossbowItem.isCharged(main)) mp = HumanoidModel.ArmPose.CROSSBOW_HOLD;
         }
         HumanoidModel.ArmPose op = off.isEmpty() ? HumanoidModel.ArmPose.EMPTY : HumanoidModel.ArmPose.ITEM;
+        if (e.isUsingItem() && e.getUsedItemHand() == net.minecraft.world.InteractionHand.OFF_HAND
+                && off.getUseAnimation() == net.minecraft.world.item.UseAnim.BLOCK) op = HumanoidModel.ArmPose.BLOCK;   // shield raised
         if (mp.isTwoHanded()) op = off.isEmpty() ? HumanoidModel.ArmPose.EMPTY : HumanoidModel.ArmPose.ITEM;
         if (e.getMainArm() == net.minecraft.world.entity.HumanoidArm.RIGHT) { m.rightArmPose = mp; m.leftArmPose = op; }
         else { m.leftArmPose = mp; m.rightArmPose = op; }
