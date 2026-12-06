@@ -51,6 +51,22 @@ ENTITY = {
     **{f'villager_{k}': {'id': 'minecraft:villager', 'VillagerData': {'profession': f'minecraft:{p}', 'level': 2, 'type': 'minecraft:swamp'}}
        for k, p in (('fisher', 'fisherman'), ('library', 'librarian'), ('map', 'cartographer'), ('temple', 'cleric'))}, 'sheep': {'id': 'minecraft:sheep', 'Color': Byte(0)},
 }
+def _named(eid, name, hand=None, armor=(None, None, None, None), hp=None, color='white', extra=None):
+    e = {'id': eid, 'CustomName': json.dumps({'text': name, 'color': color}), 'CustomNameVisible': Byte(0),
+         'HandItems': [_item(hand) if hand else {}, {}], 'HandDropChances': [Float(.12), Float(0)],
+         'ArmorItems': [_item(a) if a else {} for a in armor], 'ArmorDropChances': [Float(.05)] * 4}
+    if hp: e['Attributes'] = [{'Name': 'minecraft:generic.max_health', 'Base': float(hp)}]; e['Health'] = Float(hp)
+    if extra: e.update(extra)
+    return e
+ENTITY.update({
+    # the drowned of the cathedral and the capital: named, armed, a little tougher than the ones that wander in
+    'drowned_priest': _named('minecraft:drowned', 'Father Aldous', 'minecraft:trident', (None, None, 'minecraft:leather_chestplate', 'minecraft:golden_helmet'), 40, 'dark_aqua'),
+    'drowned_guard': _named('minecraft:drowned', "Vel'Maran Guard", 'minecraft:trident', ('minecraft:chainmail_boots', None, 'minecraft:chainmail_chestplate', 'minecraft:turtle_helmet'), 30, 'dark_aqua'),
+    'drowned_king': _named('minecraft:drowned', 'The Drowned King', 'minecraft:trident', ('minecraft:golden_boots', 'minecraft:golden_leggings', 'minecraft:golden_chestplate', 'minecraft:golden_helmet'), 120, 'gold',
+                           {'Attributes': [{'Name': 'minecraft:generic.max_health', 'Base': 120.0}, {'Name': 'minecraft:generic.attack_damage', 'Base': 7.0},
+                                           {'Name': 'minecraft:generic.armor', 'Base': 8.0}, {'Name': 'minecraft:generic.knockback_resistance', 'Base': 0.6}]}),
+    'wolf': {'id': 'minecraft:wolf'}, 'turtle': {'id': 'minecraft:turtle'}, 'cod': {'id': 'minecraft:cod'},
+})
 META = {}
 def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=None, fill='minecraft:air', light=None, corpse='land', clean=True):
     import finishing, random as _r
@@ -128,9 +144,12 @@ def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=Non
         elif n == 'lantern': p = {'hanging': at(x, y + 1, z) in ('chain',) or (solid(at(x, y + 1, z)) and not solid(at(x, y - 1, z)) and at(x, y - 1, z) not in ('deck', 'fence')), 'waterlogged': False}
         elif n in ('door', 'door_w'):
             lower = at(x, y - 1, z) != n
-            face = 'north'
-            for d, (dx, dy, dz) in DIRS.items():
-                if at(x + dx, y, z + dz) is None and at(x - dx, y, z - dz) is None: face = d; break
+            ly = y if lower else y - 1                       # both halves take their facing from the lower half
+            face = META.get((x, ly, z)) if isinstance(META.get((x, ly, z)), str) else None
+            if face is None:
+                face = 'north'
+                for d, (dx, dy, dz) in DIRS.items():
+                    if at(x + dx, ly, z + dz) is None and at(x - dx, ly, z - dz) is None and at(x + dx, ly + 1, z + dz) is None: face = d; break
             p = {'half': 'lower' if lower else 'upper', 'facing': face, 'hinge': 'left', 'open': False, 'powered': False}
         elif n == 'ladder':
             face = 'north'
@@ -142,13 +161,18 @@ def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=Non
             p = {d: solid(at(x + dx, y, z + dz)) for d, (dx, dy, dz) in DIRS.items()}
             p.update({'up': False, 'down': False, 'waterlogged': False})
             if not any(p.values()): continue
-        elif n == 'bed' and isinstance(META.get((x, y, z)), tuple):
+        elif (n == 'bed' or n.endswith('_bed')) and isinstance(META.get((x, y, z)), tuple):
             part, face = META[(x, y, z)]; p = {'part': part, 'facing': face, 'occupied': False}
         elif n == 'bed':
             head = at(x, y, z - 1) == 'bed'
             p = {'part': 'head' if head else 'foot', 'facing': 'south', 'occupied': False}
         elif n == 'chest':
-            p = {'facing': 'south', 'type': 'single', 'waterlogged': False}
+            cf = META.get((x, y, z)) if isinstance(META.get((x, y, z)), str) and META.get((x, y, z)) in DIRS else None
+            if cf is None:                                     # face the lid toward open floor
+                cf = 'south'
+                for d, (dx, dy, dz) in DIRS.items():
+                    if at(x + dx, y, z + dz) is None and at(x + dx, y + 1, z + dz) is None: cf = d; break
+            p = {'facing': cf, 'type': 'single', 'waterlogged': False}
             t = chests.get((x, y, z), 'house'); nbt = {'LootTable': f'aof_buddies:chests/{prefix}/{t}', 'id': 'minecraft:chest'}
         elif n == 'barrel': p = {'facing': 'up', 'open': False}
         elif n == 'lectern':

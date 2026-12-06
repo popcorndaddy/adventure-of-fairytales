@@ -4,12 +4,25 @@ A Forge 1.20.1 adventure modpack (Forge 47.4.28, 338 CurseForge mods, 12 GB RAM 
 **The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals), plus two mods of our own: **Mystical Bees** and **AOF: Buddies and Bosses**.
 
 ## Play it
-- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.16.0.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
+- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.16.1.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
 - **Keep an existing install up to date:** run **Update Pack.bat** in the instance folder, then restart Minecraft. It copies everything in `overrides/` (scripts, configs, and our own mod jars in `overrides/mods/`) and replaces older versions of our mods.
 
 To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
+
+## New in 1.16.1
+
+A full pass over every structure so they work the way they look (Buddies & Bosses 1.21.1):
+
+- **Every bed is a proper bed.** Head and foot in line, the head against the wall, room to get in. The camps had beds lying sideways or cut in half; those are fixed everywhere, castles included.
+- **Ladders, doors and chests behave.** Every ladder has something to cling to, every door has both halves and opens onto open floor (two doors in Feywood that opened into solid wood now have a passage behind them), every chest can be opened.
+- **Nobody spawns inside a block.** Shopkeepers in the castles were standing in their own smokers and work tables; knights were inside walls. They now stand beside them.
+- **Every sea ruin and camp has its own loot**, one table per kind of room (36 tables in all): divers' gear and charts to Vel'Mara in Pearlhollow, a hoard hidden inside the whale's skull, vestments and relics in the cathedral, the Drowned King's own hoard in the glass crown, armouries, cookhouses, a lord's box at the tourney, soldiers' boxes left on the siege graves, stolen goods in the deserters' stash.
+- **People with work to do.** Pearlhollow's villagers each have their trade's work block at home, beds, and children about. The camps have cooks, fletchers, armourers, a fisherman at the jetty and a leatherworker by the drying racks. The deserters keep a cartographer in their cage.
+- **The drowned have names now.** Father Aldous still keeps his altar in the cathedral. Guards with tridents hold the King's Bridge and the palace stair in Vel'Mara, and the Drowned King himself is waiting on his throne. He is much tougher than an ordinary drowned.
+- **Fuller rooms.** Furnished floors in every Vel'Mara house, bedrooms and work rooms in the reef houses, tables, stools, rugs and armour stands in the pavilions, bunks in the fort's barracks, an armoury lean-to, a cook's stall at the tourney.
+- In flooded ruins, fences, lanterns, ladders and coral are properly underwater (waterlogged) instead of sitting in little dry pockets.
 
 ## New in 1.16.0
 

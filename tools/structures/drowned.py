@@ -7,7 +7,7 @@ the spire lies on the sand; coral and kelp have taken the roofs."""
 import math, numpy as np
 from blocks import ID
 from townhouse import V
-import cathedral, deepkit as dk
+import cathedral, deepkit as dk, fixups
 from hilltown import Town
 
 PAD = 10
@@ -104,11 +104,33 @@ def build(seed=13):
         w.chests.append((int(x), int(y), int(z), 'altar' if x > tx1 else 'crypt'))
     for (x, y, z) in zip(*np.nonzero(out == ID['spawner'])):
         w.spawns.append((int(x), int(y), int(z), 'minecraft:drowned'))
-    if len(w.chests) < 3:                                        # a reliquary in the sand by the door
-        out[nx0 + 3, GY + 2, CZ + 3] = ID['chest']; w.chests.append((nx0 + 3, GY + 2, CZ + 3, 'altar'))
+    def floor_at(x, z, ylo=2):
+        """the lowest spot inside where something can sit: open water over something solid"""
+        for y in range(ylo, Y - 2):
+            v = out[x, y - 1, z]
+            if out[x, y, z] == 0 and out[x, y + 1, z] == 0 and v not in (0, ID['airx']) and fixups.solid(out, x, y - 1, z): return y
+        return None
+    def place(x, z, table, search=3):
+        for d in range(search + 1):
+            for (a, b) in ((0, 0), (d, 0), (-d, 0), (0, d), (0, -d), (d, d), (-d, -d)):
+                y = floor_at(x + a, z + b)
+                if y: out[x + a, y, z + b] = ID['chest']; w.chests.append((x + a, y, z + b, table)); return (x + a, y, z + b)
+    place(nx0 + 4, CZ + 4, 'reliquary')                           # a reliquary half-buried in the drift by the west door
+    place(tx1 + 8, CZ - 8, 'vestry'); place(tx1 + 8, CZ + 8, 'vestry')   # the vestries either side of the choir
+    place(nx0 - 4, CZ - AW + 2, 'belfry')                         # under the broken bell tower
+    for (x, z) in ((nx0 + 14, CZ - 5), (nx0 + 30, CZ + 5)):       # fallen candle stands and urns down the nave
+        y = floor_at(x, z)
+        if y: out[x, y, z] = ID['pot_deco']
+    # the drowned of the cathedral: Father Aldous still at his altar, and his congregation
+    ay = floor_at(nx1 + 3, CZ)
+    if ay: w.spawns.append((nx1 + 3, ay, CZ, 'drowned_priest'))
+    for (x, z) in ((nx0 + 10, CZ - 3), (nx0 + 22, CZ + 3), (tx1 + 5, CZ)):
+        y = floor_at(x, z)
+        if y: w.spawns.append((x, y, z, 'minecraft:drowned'))
     # ---- the sea takes it back
     w.meta = {}
     dk.overgrow(w, density=.07, kelp_p=.025, pickle_p=.02, encrust=.018)
+    w.sea = True; w.fixes = fixups.all_fixes(w)
     for _ in range(4): w.spawns.append((r.randint(10, X - 10), GY + 10, r.randint(5, Z - 5), 'glow_squid'))
     w.spawns.append((tx1 + 10, GY + 4, CZ, 'axolotl'))
     return w

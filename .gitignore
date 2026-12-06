@@ -14,3 +14,6 @@ gatekeeper-mod/*.iml
 *.blend1
 gatekeeper-art/blender-scripts/__pycache__/
 gatekeeper-art/*_log.txt
+
+__pycache__/
+*.pyc

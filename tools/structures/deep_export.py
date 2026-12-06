@@ -32,16 +32,16 @@ def go(w, path, prefix, ground, books, fill='minecraft:air', light='land', corps
 
 which = sys.argv[1:] or ['reef', 'drowned', 'velmara', 'camps']
 if 'reef' in which:
-    import reef; w = reef.build(); go(w, OUT + 'velmara/tide_village.nbt', 'tide', w.GY, ['charter'], fill='minecraft:water', light='sea', corpse='sea')
+    import reef; w = reef.build(); go(w, OUT + 'velmara/tide_village.nbt', 'pearlhollow', w.GY, ['charter'], fill='minecraft:water', light='sea', corpse='sea')
 if 'drowned' in which:
-    import drowned; w = drowned.build(); go(w, OUT + 'velmara/drowned_cathedral.nbt', 'cathedral', w.GY, ['vigil'], fill='minecraft:water', light='sea', corpse='sea')
+    import drowned; w = drowned.build(); go(w, OUT + 'velmara/drowned_cathedral.nbt', 'drowned_cathedral', w.GY, ['vigil'], fill='minecraft:water', light='sea', corpse='sea')
 if 'velmara' in which:
     import velmara; w = velmara.build(); go(w, OUT + 'velmara/great_city.nbt', 'velmara', w.GY, ['annals'], fill='minecraft:water', light='sea', corpse='sea')
 if 'camps' in which:
     import camps2
-    jobs = [('tourney', 'knight_camp_1', 'knight_camp', ['tourney']), ('fort', 'knight_camp_2', 'knight_camp', ['orders']),
-            ('stream', 'knight_camp_3', 'knight_camp', ['orders']), ('siege', 'abandoned_camp', 'abandoned_camp', ['last_entry']),
-            ('hideout', 'deserter_camp', 'deserter_camp', ['ledger'])]
+    jobs = [('tourney', 'knight_camp_1', 'tourney_camp', ['tourney']), ('fort', 'knight_camp_2', 'road_fort', ['orders']),
+            ('stream', 'knight_camp_3', 'stream_camp', ['orders']), ('siege', 'abandoned_camp', 'siege_camp', ['last_entry']),
+            ('hideout', 'deserter_camp', 'deserter_hideout', ['ledger'])]
     for (k, name, prefix, books) in jobs:
         w = camps2.ALL[k]()
         first = True

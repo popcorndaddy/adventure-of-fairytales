@@ -4,29 +4,30 @@
     {
       "rolls": {
         "type": "minecraft:uniform",
-        "min": 3,
-        "max": 5
+        "min": 2,
+        "max": 4
       },
+      "bonus_rolls": 0,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:wheat_seeds",
-          "weight": 8,
+          "name": "minecraft:arrow",
+          "weight": 10,
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 3,
-                "max": 9
+                "min": 4,
+                "max": 12
               }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:melon_seeds",
-          "weight": 5,
+          "name": "minecraft:bread",
+          "weight": 6,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -40,38 +41,8 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:sweet_berries",
-          "weight": 8,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 9
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:bone_meal",
-          "weight": 8,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3,
-                "max": 8
-              }
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:apple",
-          "weight": 8,
+          "name": "minecraft:torch",
+          "weight": 5,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -85,8 +56,38 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:flowering_azalea",
+          "name": "minecraft:coal",
           "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:string",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:rotten_flesh",
+          "weight": 3,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -97,34 +98,59 @@
               }
             }
           ]
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 1
+      },
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:spyglass",
+          "weight": 6
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:moss_block",
-          "weight": 5,
+          "name": "minecraft:crossbow",
+          "weight": 4,
           "functions": [
             {
-              "function": "minecraft:set_count",
-              "count": {
+              "function": "minecraft:set_damage",
+              "damage": {
                 "type": "minecraft:uniform",
-                "min": 2,
-                "max": 6
+                "min": 0.4,
+                "max": 0.9
               }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:golden_carrot",
-          "weight": 2,
+          "name": "minecraft:goat_horn",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:map",
+          "weight": 3,
           "functions": [
             {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
+              "function": "minecraft:exploration_map",
+              "destination": "aof_buddies:on_camp_maps",
+              "decoration": "monument",
+              "zoom": 1,
+              "search_radius": 60,
+              "skip_existing_chunks": false
+            },
+            {
+              "function": "minecraft:set_name",
+              "entity": "this",
+              "name": "{\"text\": \"Marked Road\", \"italic\": false}"
             }
           ]
         }

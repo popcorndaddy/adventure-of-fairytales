@@ -15,10 +15,38 @@ from blocks import ID
 from townhouse import V
 from hilltown import Town
 import camps as old
+import fixups
+
+VEC = {(0, -1): 'north', (0, 1): 'south', (1, 0): 'east', (-1, 0): 'west'}
+
+
+def bed2(w, x, y, z, facing, colour='bed'):
+    """A whole bed: foot at (x, z), head one step toward `facing`."""
+    dx, dz = fixups.D4[facing]
+    w.put(x, y, z, colour); w.put(x + dx, y, z + dz, colour)
+    w.mark(x, y, z, ('foot', facing)); w.mark(x + dx, y, z + dz, ('head', facing))
+
+
+def table_(w, x, y, z, top='lantern'):
+    """A camp table: a post with a plate on it, something on top."""
+    w.put(x, y, z, 'fence'); w.put(x, y + 1, z, V('minecraft:spruce_pressure_plate')) if top is None else w.put(x, y + 1, z, top)
 
 HERALD = [('w_red', 'w_yellow'), ('w_blue', 'w_white'), ('w_green', 'w_yellow'), ('w_black', 'w_white'), ('w_red', 'w_white'),
           (V('minecraft:purple_wool'), 'w_yellow'), (V('minecraft:cyan_wool'), 'w_white'), (V('minecraft:orange_wool'), 'w_black')]
 BANNERS = ['ban_red', 'ban_blue', 'ban_green', 'ban_black']
+
+
+def settle(w):
+    """Move any placed person or animal that ended up inside a block to the nearest spot with two free blocks over solid ground."""
+    out = []
+    for s in w.spawns:
+        x, y, z, e = int(s[0]), int(s[1]), int(s[2]), s[3]
+        ok = lambda a, b, c: fixups.free(w.g, a, b, c) and fixups.free(w.g, a, b + 1, c) and fixups.solid(w.g, a, b - 1, c)
+        if not ok(x, y, z) and e not in ('knight_stand', 'remains_stand'):
+            best = min(((abs(a) + abs(c) + abs(b) * 2, (x + a, y + b, z + c)) for a in range(-6, 7) for b in range(-4, 5) for c in range(-6, 7) if ok(x + a, y + b, z + c)), default=None)
+            if best: x, y, z = best[1]
+        out.append((x, y, z, e))
+    w.spawns = out
 
 
 def field(w, gy, worn=(), wild=.0):
@@ -43,7 +71,7 @@ def flowers(w, gy, n, keep=None, kinds=('tall_grass', 'tall_grass', 'fern', 'flo
         if w.get(x, gy + 1, z) == 0 and w.get(x, gy, z) == ID['grass']: w.put(x, gy + 1, z, r.choice(kinds))
 
 
-def pavilion(w, cx, cz, gy, R, cols, face, table='camp', ruined=False, banner=None):
+def pavilion(w, cx, cz, gy, R, cols, face, table='pavilion', ruined=False, banner=None, stand=False):
     """A round pavilion: striped wall panels, a cone roof up to the centre pole, a scalloped valance, a pennant."""
     r = w.rnd; a_c, b_c = cols; wall = 3; Hc = R + 3
     fx, fz = face
@@ -82,10 +110,16 @@ def pavilion(w, cx, cz, gy, R, cols, face, table='camp', ruined=False, banner=No
     w.put(cx, gy + Hc + 3, cz, banner or 'ban_red')
     w.put(cx, gy + wall + 1, cz, 'lantern')
     ux, uz = -fz, fx
-    w.chest(cx - fx * (R - 1) + ux, gy + 1, cz - fz * (R - 1) + uz, table)
-    w.put(cx - fx * (R - 1) - ux, gy + 1, cz - fz * (R - 1) - uz, 'bed')
-    w.put(cx + ux * (R - 1), gy + 1, cz + uz * (R - 1), r.choice(['barrel', 'crate', 'sack', 'drawer']))
-    w.put(cx - ux * (R - 1), gy + 1, cz - uz * (R - 1), 'carpet')
+    back = VEC[(-fx, -fz)]
+    # the bed along one side, its head toward the back of the tent; the chest at its foot; a table and stool by the pole
+    bx, bz = cx - ux * (R - 2) - fx * (R - 3), cz - uz * (R - 2) - fz * (R - 3)
+    bed2(w, bx, gy + 1, bz, back, r.choice(['bed', V('minecraft:blue_bed'), V('minecraft:white_bed'), V('minecraft:yellow_bed')]))
+    w.chest(bx + fx, gy + 1, bz + fz, table); w.mark(bx + fx, gy + 1, bz + fz, VEC[(ux, uz)])
+    w.put(cx + ux * (R - 2) - fx * (R - 3), gy + 1, cz + uz * (R - 2) - fz * (R - 3), r.choice(['barrel', 'crate', 'sack']))
+    table_(w, cx + ux * 1, gy + 1, cz + uz * 1, top=r.choice(['candle', 'lantern', None]))
+    w.put(cx + ux * 1 + fx, gy + 1, cz + uz * 1 + fz, 'stool' if 'stool' in ID else 'deck')
+    for (a, b) in ((0, 1), (1, 1), (0, 0)): w.put(cx + a * ux - fx * b, gy + 1, cz + a * uz - fz * b, V('minecraft:red_carpet') if (a + b) % 2 else 'carpet')
+    if stand: w.spawns.append((cx - ux * (R - 2) + fx, gy + 1, cz - uz * (R - 2) + fz, 'knight_stand'))
 
 
 def hitching(w, x0, z0, gy, L, horses):
@@ -116,7 +150,7 @@ def watchtower(w, x0, z0, gy, H, banner):
         for d in range(1, 4):
             for (a, b) in (((x0 + d, z0), (x0 + d, z0 + 4)), ((x0, z0 + d), (x0 + 4, z0 + d))):
                 w.put(a[0], gy + k, a[1], 'fence'); w.put(b[0], gy + k, b[1], 'fence')
-    for k in range(1, H + 1): w.put(x0 + 2, gy + k, z0 + 3, 'ladder')
+    for k in range(1, H + 1): w.put(x0 + 2, gy + k, z0 + 3, 'ladder'); w.put(x0 + 2, gy + k, z0 + 4, 'log_sp')
     for x in range(x0 - 1, x0 + 6):
         for z in range(z0 - 1, z0 + 6):
             if (x, z) != (x0 + 2, z0 + 3): w.put(x, gy + H, z, 'plank')
@@ -152,7 +186,7 @@ def tourney(seed=3):
         for k in range(3):
             z = sz - k
             for y in range(gy + 1, gy + 1 + k): w.put(x, y, z, 'plank')
-            w.put(x, gy + 1 + k, z, 'step'); w.mark(x, gy + 1 + k, z, 'south')
+            w.put(x, gy + 1 + k, z, 'step'); w.mark(x, gy + 1 + k, z, 'north')
         for z in range(sz - 3, sz + 1):
             w.put(x, gy + 7, z, 'w_red' if (x // 2) % 2 else 'w_white')
         w.put(x, gy + 6, sz + 1, ('w_red' if (x // 2) % 2 else 'w_white') if x % 2 == 0 else None)       # valance
@@ -166,20 +200,32 @@ def tourney(seed=3):
     # pavilions in a row along the south, each its own colours, doors toward the lists
     for i, x in enumerate((10, 22, 34, 46, 57)):
         z = LZ + 15 + (2 if i % 2 else 0)
-        pavilion(w, x, z, gy, 4 if i != 2 else 5, HERALD[(seed + i) % len(HERALD)], (0, -1), banner=BANNERS[i % 4])
+        pavilion(w, x, z, gy, 4 if i != 2 else 5, HERALD[(seed + i) % len(HERALD)], (0, -1), banner=BANNERS[i % 4], stand=i % 2 == 0)
     # quintain, armourer's corner, hitching rail
     quintain(w, 6, LZ, gy)
     for (x, z, b) in ((56, LZ - 10, 'anvil'), (57, LZ - 10, 'grindstone'), (58, LZ - 10, 'smithing'), (56, LZ - 9, 'barrel'), (58, LZ - 9, 'crate')):
         w.put(x, gy + 1, z, b)
-    w.chest(57, gy + 1, LZ - 9, 'supply')
+    w.chest(57, gy + 1, LZ - 9, 'armory')
+    w.chest(32, gy + 1, sz - 4, 'lord'); w.put(31, gy + 1, sz - 4, 'barrel'); w.put(33, gy + 1, sz - 4, 'crate')
+    # the cook's stall by the hitching rail: a fire with a pot over it, a smoker, the larder
+    for (x, z, b) in ((2, LZ - 8, 'smoker'), (3, LZ - 8, 'cauldron'), (4, LZ - 8, 'barrel'), (6, LZ - 8, 'campfire')):
+        w.put(x, gy + 1, z, b)
+    for x in range(1, 8):
+        for z in (LZ - 9, LZ - 8, LZ - 7): w.put(x, gy + 4, z, 'w_white' if x % 2 else 'w_red')
+    for (x, z) in ((1, LZ - 9), (7, LZ - 9), (1, LZ - 7), (7, LZ - 7)):
+        for y in range(gy + 1, gy + 4): w.put(x, y, z, 'fence')
+    w.chest(2, gy + 1, LZ - 7, 'supply')
+    w.spawns += [(3, gy + 1, LZ - 6, 'vill:butcher'), (57, gy + 1, LZ - 8, 'vill:weaponsmith')]
     for k in range(3): w.spawns.append((54 + k * 2, gy + 1, LZ - 12, 'knight_stand'))
     hitching(w, 4, LZ - 14, gy, 12, ['horse_brown', 'horse_white', 'horse_chestnut'])
     old.cart(w, 8, LZ + 8, gy)
     # people
     w.spawns += [(20, gy + 1, LZ - 2, 'knight'), (44, gy + 1, LZ + 2, 'knight'), (32, gy + 1, LZ + 9, 'knight'), (57, gy + 1, LZ - 7, 'knight')]
-    w.spawns += [(32, gy + 4, sz - 2, 'villager_farmer'), (26, gy + 2, sz - 1, 'villager_shepherd')]
+    w.spawns += [(30, gy + 4, sz - 2, 'vill:shepherd'), (35, gy + 4, sz - 2, 'vill:farmer'), (25, gy + 3, sz - 1, 'kid:x'), (40, gy + 2, sz, 'kid:x'), (24, gy + 2, sz, 'vill:mason')]
     w.put(4, gy + 1, LZ + 4, 'lectern')
     flowers(w, gy, 220)
+    w.fixes = fixups.all_fixes(w)
+    settle(w)
     return w
 
 
@@ -209,16 +255,20 @@ def fort(seed=4):
         w.put(x, gy + 7, C + R + 1, 'plank'); w.put(x, gy + 8, C + R + 2, 'fence'); w.put(x, gy + 8, C + R, 'fence')
     w.put(C - 3, gy + 10, C + R + 1, 'ban_red'); w.put(C + 3, gy + 10, C + R + 1, 'ban_red'); w.put(C, gy + 6, C + R + 1, 'lantern')
     watchtower(w, C - R + 1, C - R + 1, gy, 11, 'ban_red')
+    w.chest(C - R + 4, gy + 12, C - R + 2, 'watch')
+    w.spawns.append((C - R + 4, gy + 12, C - R + 4, 'knight'))
     # barracks: a long ridge tent; the captain's pavilion; the cookhouse under a lean-to
-    old.tent(w, C - 5, C - 9, gy, 7, 3, 5, 'x', ('w_red', 'w_white'), 'knight', 'camp', False)
-    pavilion(w, C + 10, C - 8, gy, 4, HERALD[seed % len(HERALD)], (0, 1), banner='ban_red')
+    old.tent(w, C - 5, C - 9, gy, 7, 3, 5, 'x', ('w_red', 'w_white'), 'knight', 'barracks', False)
+    for u in range(-3, 7, 2):                                   # two rows of bunks down the barracks, a walk between them
+        bed2(w, C - 5 + u, gy + 1, C - 10, 'north', V('minecraft:red_bed')); bed2(w, C - 5 + u, gy + 1, C - 8, 'south', V('minecraft:red_bed'))
+    pavilion(w, C + 10, C - 8, gy, 4, HERALD[seed % len(HERALD)], (0, 1), table='captain', banner='ban_red', stand=True)
     for x in range(C + 6, C + 15):                              # cookhouse
         for z in range(C + 6, C + 11):
             if z == C + 10 or x in (C + 6, C + 14):
                 for y in range(gy + 1, gy + 4 + (1 if z == C + 10 else 0)): w.put(x, y, z, 'log_sp' if x in (C + 6, C + 14) and z in (C + 6, C + 10) else (None if z != C + 10 else 'plank'))
             w.put(x, gy + 4 + (z - C - 6) // 4, z, 'deck')
     for (dx, b) in ((0, 'smoker'), (1, 'cauldron'), (2, 'barrel'), (3, 'barrel'), (4, 'crate'), (5, 'furnace')): w.put(C + 7 + dx, gy + 1, C + 9, b)
-    w.chest(C + 13, gy + 1, C + 9, 'supply')
+    w.chest(C + 13, gy + 1, C + 9, 'cookhouse')
     for k in range(3): w.put(C + 8 + k * 2, gy + 1, C + 7, 'log_hz')
     w.put(C + 10, gy + 1, C + 4, 'campfire')
     # archery range along the west bank: three butts on hay
@@ -227,12 +277,23 @@ def fort(seed=4):
         w.put(C - 16, gy + 1, z, 'hay'); w.put(C - 16, gy + 2, z, 'target'); w.put(C - 16, gy + 1, z + 1, 'hay')
         w.put(C - 5, gy + 1, z, 'fence')
     w.put(C - 6, gy + 1, C + 8, 'fletching'); w.put(C - 5, gy + 1, C + 8, 'barrel')
+    # the armoury: a lean-to against the bank with a forge, racks of arms and the armoury chest
+    for x in range(C - 17, C - 11):
+        for z in (C + 12, C + 13, C + 14):
+            w.put(x, gy + 4, z, 'deck')
+        for y in range(gy + 1, gy + 4): w.put(x, y, C + 15, 'plank_do') if x in (C - 17, C - 12) else None
+    for (x, b) in ((C - 16, 'blast'), (C - 15, 'anvil'), (C - 14, 'grindstone')): w.put(x, gy + 1, C + 14, b)
+    w.chest(C - 13, gy + 1, C + 14, 'armory')
+    w.spawns += [(C - 15, gy + 1, C + 13, 'knight_stand'), (C - 13, gy + 1, C + 12, 'knight_stand')]
+    w.spawns += [(C - 6, gy + 1, C + 9, 'vill:fletcher'), (C + 9, gy + 1, C + 8, 'vill:butcher'), (C - 15, gy + 1, C + 12, 'vill:armorer')]
     hitching(w, C + 4, C + 15, gy, 12, ['horse_brown', 'horse_black'])
     w.put(C - 10, gy + 1, C + 12, 'lectern')
     old.dummy(w, C - 10, C + 6, gy)
     w.spawns += [(C - 2, gy + 1, C + 2, 'knight'), (C + 8, gy + 1, C, 'knight'), (C - 12, gy + 1, C, 'knight'), (C - R + 3, gy + 12, C - R + 3, 'knight')]
     for (x, z) in ((C - 8, C + 2), (C + 2, C - 2), (C + 4, C + 14)): w.put(x, gy + 1, z, 'fence'); w.put(x, gy + 2, z, 'lantern')
     flowers(w, gy, 160, keep=lambda x, z: max(abs(x - C), abs(z - C)) < R - 2)
+    w.fixes = fixups.all_fixes(w)
+    settle(w)
     return w
 
 
@@ -258,12 +319,12 @@ def stream(seed=5):
         for z in (bz - 2, bz + 2):
             if abs(x - sx(bz)) < 4: w.put(x, gy + 2, z, 'fence')
     # west bank: two pavilions round a fire with log seats; east bank: ridge tent, drying racks, the jetty
-    pavilion(w, 12, 16, gy, 4, HERALD[(seed + 1) % 8], (1, 1), banner='ban_green')
-    pavilion(w, 12, 37, gy, 4, HERALD[(seed + 3) % 8], (1, -1), banner='ban_green')
+    pavilion(w, 12, 16, gy, 4, HERALD[(seed + 1) % 8], (1, 0), table='tent', banner='ban_green', stand=True)
+    pavilion(w, 12, 37, gy, 4, HERALD[(seed + 3) % 8], (1, 0), table='tent', banner='ban_green')
     w.put(18, gy + 1, 26, 'campfire')
     for (dx, dz) in ((-3, 0), (3, 0), (0, -3), (0, 3)): w.put(18 + dx, gy + 1, 26 + dz, 'log_hz')
     for k in (-1, 0, 1): w.put(18 + k, gy + 3, 26, 'chain' if k == 0 else 'fence')
-    old.tent(w, 46, 15, gy, 4, 3, 4, 'x', ('w_green', 'w_white'), 'knight', 'camp', False)
+    old.tent(w, 46, 15, gy, 4, 3, 4, 'x', ('w_green', 'w_white'), 'knight', 'tent', False)
     for k in range(3):                                           # drying racks with hides and fish
         x = 42 + k * 4
         for y in (gy + 1, gy + 2, gy + 3): w.put(x, y, 34, 'fence'); w.put(x + 2, y, 34, 'fence')
@@ -274,6 +335,9 @@ def stream(seed=5):
     for x in (jx - 5, jx - 2):
         for y in range(gy - 1, gy + 1): w.put(x, y, 40, 'log_sp'); w.put(x, y, 41, 'log_sp')
     w.put(jx - 5, gy + 2, 40, 'barrel'); w.put(jx, gy + 2, 41, 'lantern')
+    w.chest(jx - 4, gy + 2, 41, 'fishing')
+    w.put(48, gy + 1, 36, 'cauldron'); w.put(49, gy + 1, 36, 'barrel')
+    w.spawns += [(jx - 3, gy + 2, 40, 'vill:fisherman'), (47, gy + 1, 37, 'vill:leatherworker'), (20, gy + 1, 30, 'kid:x')]
     w.chest(50, gy + 1, 22, 'supply')
     old.cart(w, 46, 42, gy)
     hitching(w, 40, 6, gy, 10, ['horse_white', 'cow' if seed % 2 else 'sheep'])
@@ -281,6 +345,8 @@ def stream(seed=5):
     w.spawns += [(16, gy + 1, 24, 'knight'), (20, gy + 1, 28, 'knight'), (44, gy + 1, 26, 'knight')]
     w.spawns += [(int(sx(10)), gy, 10, 'minecraft:salmon'), (int(sx(30)), gy, 30, 'minecraft:salmon')]
     flowers(w, gy, 260)
+    w.fixes = fixups.all_fixes(w)
+    settle(w)
     return w
 
 
@@ -321,7 +387,7 @@ def siege(seed=6):
     # fallen pavilions and a still-standing ridge tent with its canvas rotted
     for (x, z, i) in ((14, 24, 0), (14, 40, 1), (26, 48, 2), (48, 48, 3)):
         pavilion(w, x, z, gy, 4, [('w_lgray', 'w_brown'), ('w_white', 'w_lgray'), ('w_brown', 'w_lgray'), ('w_lgray', 'w_white')][i], (1, 0), ruined=True)
-    old.tent(w, 26, 32, gy, 3, 3, 4, 'z', ('w_lgray', 'w_brown'), 'abandoned', 'abandoned', True, commander=True)
+    old.tent(w, 26, 32, gy, 3, 3, 4, 'z', ('w_lgray', 'w_brown'), 'abandoned', 'captain', True, commander=True)
     w.put(26, gy + 1, 35, 'lectern')
     # the graves: rows of low mounds, a cross of fence posts at each head, some with a helm on the cross
     for k in range(18):
@@ -335,7 +401,9 @@ def siege(seed=6):
     for (x, z) in ((32, 32), (20, 30)):
         w.put(x, gy + 1, z, 'campfire_off')
         for (dx, dz) in ((-2, 0), (2, 0)): w.put(x + dx, gy + 1, z + dz, 'log_hz')
-    w.chest(18, gy + 1, 22, 'abandoned'); w.chest(44, gy + 1, 52, 'abandoned')
+    w.chest(tx - 10, gy + 1, tz - 9, 'quartermaster'); w.chest(16, gy + 1, 27, 'tent'); w.chest(48, gy + 1, 52, 'tent')
+    for (gx, gz) in ((49, 20), (55, 30)): w.chest(gx, gy + 1, gz, 'grave')            # a soldier's box left on his grave
+    w.spawns += [(50, gy + 1, 36, 'wolf'), (52, gy + 1, 37, 'wolf'), (8, gy + 1, 16, 'wolf')]
     for (x, z) in ((8, 12), (30, 8), (56, 20)):                     # tattered standards still up
         for y in range(gy + 1, gy + 6): w.put(x, y, z, 'fence')
         if r.random() < .6: w.put(x, gy + 6, z, 'ban_green')
@@ -344,6 +412,8 @@ def siege(seed=6):
         for z in range(Z):
             if w.get(x, gy, z) in (ID['path'], ID['cdirt'], ID['gravel']) and r.random() < .35: w.put(x, gy, z, r.choice(['grass', 'moss']))
     flowers(w, gy, 900, kinds=('tall_grass', 'tall_grass', 'tall_grass', 'fern', 'flower_w', 'flower_y', 'flower_p', 'flower_r', 'dead_bush'))
+    w.fixes = fixups.all_fixes(w)
+    settle(w)
     return w
 
 
@@ -405,10 +475,11 @@ def hideout(seed=7):
     for x in range(C - 3, C + 4):
         for z in range(2, 9): w.put(x, topy + 4, z, 'w_black' if (x + z) % 2 else 'w_red')
     brazier(w, C + 1, topy + 1, 6)
+    w.chest(C - 1, topy + 1, 4, 'lookout')
     w.spawns.append((C, topy + 1, 5, 'deserter'))
     # the hold: black and red tents, the stolen wagon, loot piles, a cage with a prisoner, the fire
-    old.tent(w, C - 9, 30, gy, 3, 3, 4, 'z', ('w_black', 'w_red'), 'deserter', 'deserter', False, commander=True)
-    old.tent(w, C + 10, 28, gy, 2, 3, 4, 'z', ('w_gray', 'w_black'), 'deserter', 'deserter', False)
+    old.tent(w, C - 9, 30, gy, 3, 3, 4, 'z', ('w_black', 'w_red'), 'deserter', 'captain', False, commander=True)
+    old.tent(w, C + 10, 28, gy, 2, 3, 4, 'z', ('w_gray', 'w_black'), 'deserter', 'loot', False)
     old.cart(w, C + 4, 40, gy)
     for (x, z, h) in ((C - 3, 18, 2), (C - 2, 18, 1), (C - 3, 19, 1), (C + 3, 18, 2), (C + 4, 18, 1)):
         for y in range(h): w.put(x, gy + 1 + y, z, 'barrel' if (x + y) % 2 else 'crate')
@@ -419,7 +490,8 @@ def hideout(seed=7):
             for y in (gy + 1, gy + 2):
                 if edge: w.put(x, y, z, 'bars')
             w.put(x, gy + 3, z, 'plank_do')
-    w.spawns.append((C + 13, gy + 1, 37, 'villager_farmer'))         # someone they took on the road
+    w.spawns.append((C + 13, gy + 1, 37, 'vill:cartographer'))       # someone they took on the road
+    w.put(C + 14, gy + 1, 38, 'bed'); w.put(C + 14, gy + 1, 37, 'bed')   # a straw pallet in the cage
     w.put(C, gy + 1, 30, 'campfire')
     for (dx, dz) in ((-3, 0), (3, 0), (0, -3)): w.put(C + dx, gy + 1, 30 + dz, 'log_hz')
     for k in (-1, 0, 1): w.put(C + k, gy + 3, 30, 'chain' if k == 0 else 'fence')
@@ -427,9 +499,11 @@ def hideout(seed=7):
         for y in range(gy + 1, gy + 4): w.put(x, y, z, 'fence')
         w.put(x, gy + 4, z, 'skull')
     w.put(C - 12, gy + 1, 26, 'lectern')
-    w.spawns += [(C - 4, gy + 1, 32, 'deserter'), (C + 4, gy + 1, 28, 'deserter'), (C - 11, gy + 7, 17, 'deserter'), (C + 11, gy + 8, 16, 'deserter'),
+    w.spawns += [(C - 4, gy + 1, 32, 'deserter'), (C + 4, gy + 1, 28, 'deserter'), (C - 10, gy + 7, 15, 'deserter'), (C + 10, gy + 8, 15, 'deserter'),
                  (C - 8, gy + 1, 38, 'deserter'), (C + 6, gy + 1, 22, 'horse_black')]
     flowers(w, gy, 200)
+    w.fixes = fixups.all_fixes(w)
+    settle(w)
     return w
 
 

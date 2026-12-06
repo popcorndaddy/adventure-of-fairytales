@@ -10,7 +10,7 @@ import math, numpy as np
 from blocks import ID
 from townhouse import V
 from hilltown import Town
-import deepkit as dk
+import deepkit as dk, fixups
 
 ROOFS = ['dome', 'dome', 'gold', 'copper', 'step']
 
@@ -40,9 +40,19 @@ def vhouse(w, x0, z0, W, D, h, roof, door_face, ruin, table, GY):
     else: dx_, dz_ = (x0 + x1) // 2, fx[1]
     for y in (GY + 1, GY + 2, GY + 3): w.put(dx_, y, dz_, None)
     w.put(dx_, GY + 4, dz_, 'gold_t' if roof == 'gold' else 'qz_c')
-    # inside: a chest, an urn, a ladder up the back
+    # inside: a chest, an urn, a ladder up the back; every floor above furnished for what the house was
     w.chest((x0 + x1) // 2, GY + 1, z0 + 1 if door_face != 'north' else z1 - 1, table)
-    w.put(x0 + 1, GY + 1, z1 - 1, r.choice(['pot', 'barrel', 'bookshelf', 'lectern' if table == 'library' else 'pot']))
+    w.put(x0 + 1, GY + 1, z1 - 1, r.choice(['pot_deco', 'barrel', 'bookshelf', 'lectern' if table == 'library' else 'pot_deco']))
+    KIT = {'library': ['bookshelf', 'bookshelf', 'bookshelf2', 'lectern', 'mtable', 'pot_deco'],
+           'temple': ['pot_deco', 'gold_t', 'qz_c', 'mtable', 'pot_deco', 'sea_lantern'],
+           'tower': ['barrel', 'barrel', 'crate', 'mtable', 'pot_deco'],
+           'house': ['barrel', 'mtable', 'chair', 'pot_deco', 'drawer', 'bookshelf', 'crate']}.get(table, ['barrel', 'pot_deco'])
+    for fl in range(GY + 5, GY + h - 1, 5):
+        spots = [(x0 + 1, z0 + 1), (x1 - 2, z1 - 1), (x0 + 1, z1 - 1), ((x0 + x1) // 2, (z0 + z1) // 2)]
+        for (sx, sz) in spots[:2 + (W > 5)]:
+            if w.get(sx, fl + 1, sz) == 0 and w.get(sx, fl, sz) != 0: w.put(sx, fl + 1, sz, r.choice(KIT))
+        if r.random() < .3 and w.get(x0 + 2, fl + 1, z1 - 1) == 0: w.chest(x0 + 2, fl + 1, z1 - 1, table)    # an upper-floor chest
+        if r.random() < .25: w.put(x1 - 2, fl + 1, z0 + 2, 'pickle'); w.mark(x1 - 2, fl + 1, z0 + 2, {'pickles': '2', 'waterlogged': 'true'})
     for y in range(GY + 1, GY + h):
         if w.get(x1 - 1, y, z0 + 1) in (0, ID['pris']): w.put(x1 - 1, y, z0 + 1, 'ladder')
     top = GY + h
@@ -225,7 +235,10 @@ def build(seed=31):
     for (dx, dz) in ((0, 0), (1, 0), (0, -1), (0, 1)):        # the throne
         w.put(cx + 3 + dx, cy + 1, cz + dz, 'gold_t')
     w.put(cx + 4, cy + 2, cz, 'gold_t'); w.put(cx + 4, cy + 3, cz, 'gold_t'); w.put(cx + 3, cy + 2, cz - 1, 'gold_t'); w.put(cx + 3, cy + 2, cz + 1, 'gold_t')
-    w.chest(cx + 1, cy + 1, cz + 3, 'treasury'); w.chest(cx + 1, cy + 1, cz - 3, 'treasury'); w.put(cx - 2, cy + 1, cz, 'lectern')
+    w.chest(cx + 1, cy + 1, cz + 3, 'throne'); w.chest(cx + 1, cy + 1, cz - 3, 'treasury'); w.put(cx - 2, cy + 1, cz, 'lectern')
+    w.spawns.append((cx + 2, cy + 1, cz, 'drowned_king'))         # he is waiting still
+    for (dz_, b) in ((-5, 'gold_t'), (5, 'gold_t')):
+        w.put(cx + 3, cy + 1, cz + dz_, 'qz_p'); w.put(cx + 3, cy + 2, cz + dz_, 'sea_lantern')
     # ---- crossings: the King's Bridge on its arches between his statues, a broken bridge, the aqueduct
     def bridge(z0, broken=False):
         xa, xb = int(xt(z0) - 13), int(xt(z0) + 14) if not broken else int(xt(z0) + 14)
@@ -247,6 +260,8 @@ def build(seed=31):
                 while w.get(x, y, z) and y < GY: y += 1
                 w.put(x, y, z, r.choice(['pris_b', 'pris_d', 'qz_b']))
     bridge(C); bridge(C - 30, broken=True)
+    for (x, z) in ((int(xt(C) - 12), C - 1), (int(xt(C) - 12), C + 1), (px0 + 2, C - 2), (px0 + 2, C + 2)):
+        w.spawns.append((x, GY + 1 if x < px0 else GY + 1, z, 'drowned_guard'))
     statue(w, int(xt(C) - 15), C - 6, GY, (1, 0)); statue(w, int(xt(C) - 15), C + 6, GY, (1, 0))
     statue(w, int(xt(C) + 16), C - 6, GY, (-1, 0)); statue(w, int(xt(C) + 16), C + 6, GY, (-1, 0))
     for x in range(int(xt(C) - 13), px0 + 1):
@@ -306,6 +321,7 @@ def build(seed=31):
             for y in (GY, GY + 1, GY + 2): w.put(x, y, z, V('minecraft:prismarine_wall'))
             w.put(x, GY + 3, z, 'sea_lantern')
     dk.overgrow(w, density=.05, kelp_p=.02, pickle_p=.015, encrust=.025, keep_clear=lambda x, z: occ[x, z] == 1)
+    w.sea = True; w.fixes = fixups.all_fixes(w)
     for _ in range(5): w.spawns.append((r.randint(10, S - 10), GY + 12, r.randint(10, S - 10), 'glow_squid'))
     for _ in range(5): w.spawns.append((r.randint(10, S - 10), GY + 5, r.randint(10, S - 10), 'tropical_fish'))
     w.stats = dict(houses=n)

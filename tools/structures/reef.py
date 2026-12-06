@@ -10,6 +10,10 @@ from blocks import ID
 from townhouse import V
 from hilltown import Town, outline_fn, smooth
 import deepkit as dk
+import fixups
+
+JOB = {'vill:fisherman': 'barrel', 'vill:librarian': 'lectern', 'vill:cartographer': 'cartography', 'vill:cleric': 'brewing', 'vill:shepherd': 'loom', 'vill:mason': 'stonecut'}
+VEC = {(0, -1): 'north', (0, 1): 'south', (1, 0): 'east', (-1, 0): 'west'}
 
 STRIPES = [('t_pink', 'calcite'), (V('minecraft:orange_terracotta'), 'calcite'), ('t_white', V('minecraft:light_blue_terracotta')),
            (V('minecraft:magenta_terracotta'), 't_white'), (V('minecraft:yellow_terracotta'), 'calcite')]
@@ -57,11 +61,27 @@ def conch(w, cx, cz, y0, H, R0, face, stripe, villager, table='house'):
                 if w.get(x, fy, z) == ID['airx'] and (x, z) != (lx, lz): w.put(x, fy, z, 'deck')
         for (px, pz) in ((cx + ux * (R0 - .6), cz + uz * (R0 - .6)), (cx - ux * (R0 - .6), cz - uz * (R0 - .6))):
             w.put(px, fy + 2, pz, 'glass')
-        w.put(cx + ux * 1.6, fy + 1, cz + uz * 1.6, r.choice(['bed', 'barrel', 'bookshelf', 'pot']))
+        # the first floor up is the bedroom, the ones above are store rooms
+        first = fy == y0 + 5
+        side = (int(ux), int(uz)) if abs(ux) + abs(uz) == 1 else (1, 0)
+        fx1, fz1 = cx + side[0], cz + side[1]
+        if first and w.get(fx1, fy + 1, fz1) == ID['airx'] and w.get(fx1 + side[0], fy + 1, fz1 + side[1]) == ID['airx']:
+            w.put(fx1, fy + 1, fz1, V('minecraft:light_blue_bed')); w.put(fx1 + side[0], fy + 1, fz1 + side[1], V('minecraft:light_blue_bed'))
+            w.mark(fx1, fy + 1, fz1, ('foot', VEC[side])); w.mark(fx1 + side[0], fy + 1, fz1 + side[1], ('head', VEC[side]))
+            w.put(cx - side[0], fy + 1, cz - side[1], 'carpet_r')
+        else:
+            for (a, b_) in ((1, 0), (-1, 0)):
+                q = (cx + side[0] * a * 1.6, cz + side[1] * a * 1.6)
+                if w.get(q[0], fy + 1, q[1]) == ID['airx']: w.put(q[0], fy + 1, q[1], r.choice(['barrel', 'bookshelf', 'sack', 'pot_deco']))
     w.chest(cx + ux * (R0 - 2.2), y0 + 1, cz + uz * (R0 - 2.2), table)
-    w.put(cx - ux * (R0 - 2.2), y0 + 1, cz - uz * (R0 - 2.2), r.choice(['barrel', 'cartography', 'lectern' if r.random() < .3 else 'pot', 'brewing']))
+    job = JOB.get(villager, r.choice(['barrel', 'pot_deco']))
+    w.put(cx - ux * (R0 - 2.2), y0 + 1, cz - uz * (R0 - 2.2), job)
+    w.put(cx + fx * 1.2, y0 + 1, cz + fz * 1.2, 'table') if w.get(cx + fx * 1.2, y0 + 1, cz + fz * 1.2) == ID['airx'] else None
+    w.put(cx, y0 + 1, cz, 'carpet_r' if R0 > 3 else 'carpet')
     w.put(cx, y0 + 4, cz, 'sea_lantern')
-    if villager: w.spawns.append((cx + ux * .5, y0 + 1, cz + uz * .5, villager))
+    if villager:
+        w.spawns.append((cx + ux * .5, y0 + 1, cz + uz * .5, villager))
+        if r.random() < .35: w.spawns.append((cx - ux * .5, y0 + 1, cz - uz * .5, 'kid:x'))
 
 
 def scallop(w, ox, oz, y0, Wd, D, face, stripe, villager, table='house'):
@@ -101,11 +121,17 @@ def scallop(w, ox, oz, y0, Wd, D, face, stripe, villager, table='house'):
     f.put(cu - 1, -1, 3, 'pearl'); f.put(cu + 1, -1, 3, 'pearl')
     # inside
     f.chest(1, D - 2, 1, table, face='front')
-    f.put(Wd - 2, D - 2, 1, 'bed') if r.random() < .6 else f.put(Wd - 2, D - 2, 1, 'barrel')
-    f.put(1, 2, 1, r.choice(['barrel', 'pot', 'bookshelf', 'loom', 'smoker']))
-    f.put(Wd - 2, 2, 1, r.choice(['cartography', 'barrel', 'brewing', 'composter']))
+    f.bed(Wd - 2, D - 2, D - 3, face='back')                      # the bed against the back wall
+    if Wd >= 9: f.bed(Wd - 3, D - 2, D - 3, face='back')          # a wider house sleeps two
+    f.put(1, D - 3, 1, r.choice(['barrel', 'bookshelf', 'sack']))
+    f.put(1, 2, 1, JOB.get(villager, r.choice(['barrel', 'smoker', 'loom'])))
+    f.put(Wd - 2, 2, 1, r.choice(['table', 'pot_deco', 'composter']))
+    f.put(Wd - 2, 1, 1, 'pot')
+    for v in range(1, D - 3): f.put(cu, v, 1, 'carpet_r' if v % 2 else 'carpet') if v != 1 else None   # a runner from the door
     f.put(cu, D // 2, wall_h + int(Rv) - 1, 'sea_lantern')
-    if villager: x, z = f.xz(cu, D // 2); w.spawns.append((x, y0 + 1, z, villager))
+    if villager:
+        x, z = f.xz(cu, D // 2); w.spawns.append((x, y0 + 1, z, villager))
+        if r.random() < .35: x, z = f.xz(cu, D // 2 + 1); w.spawns.append((x, y0 + 1, z, 'kid:x'))
 
 
 def whale_gate(w, x0, z0, y0, L, axis_dir):
@@ -130,6 +156,14 @@ def whale_gate(w, x0, z0, y0, L, axis_dir):
             for az in range(-3, 4):
                 if (ax / 3.5) ** 2 + (ay / 2.5) ** 2 + (az / 3.5) ** 2 < 1:
                     w.put(ex + dx * (ax + 2) - dz * az, y0 + 7 + ay, ez + dz * (ax + 2) + dx * az, 'bone')
+    # inside the skull: a hollow with an old diver's hoard, reached through the eye socket
+    hx, hz = ex + dx * 2, ez + dz * 2
+    for a in (-1, 0, 1):
+        for b in (0, 1):
+            for c in (-1, 0, 1): w.put(hx + a * (1 if dx else 0) - c * dz, y0 + 6 + b, hz + a * (1 if dz else 0) + c * dx, None)
+    for k in range(2, 5): w.put(hx - dz * k, y0 + 7, hz + dx * k, None)
+    w.chest(hx, y0 + 6, hz, 'whale'); w.put(hx, y0 + 5, hz, 'bone')
+    w.put(hx + dx, y0 + 6, hz + dz, 'pickle'); w.mark(hx + dx, y0 + 6, hz + dz, {'pickles': '3', 'waterlogged': 'true'})
     for k in range(4):                                         # the jaw resting on the sand
         w.put(ex + dx * (4 + k) - dz * 2, y0 + 1, ez + dz * (4 + k) + dx * 2, 'bone_x' if dx else 'bone_z')
         w.put(ex + dx * (4 + k) + dz * 2, y0 + 1, ez + dz * (4 + k) - dx * 2, 'bone_x' if dx else 'bone_z')
@@ -149,7 +183,13 @@ def spire(w, cx, cz, y0, H):
                     w.put(x, y0 + k, z, 'pris_d' if fin else ('pris_b' if (k // 3) % 2 else 'pris'))
     for k in range(0, H, 4): w.put(cx, y0 + k, cz, 'sea_lantern')
     top = y0 + H
+    w.put(cx, top, cz, 'pris_b')                              # the needle runs on into the frame
     dk.conduit(w, cx, top + 3, cz)
+    # the keeper's offering box at the foot of the spire, between two lamps
+    w.chest(cx - 6, y0 + 1, cz, 'spire')
+    for s_ in (-1, 1):
+        for y in (y0 + 1, y0 + 2): w.put(cx - 6, y, cz + s_ * 2, V('minecraft:prismarine_wall'))
+        w.put(cx - 6, y0 + 3, cz + s_ * 2, 'sea_lantern')
     for k in range(3): w.put(cx, top + 6 + k, cz, V('minecraft:prismarine_wall'))
     w.put(cx, top + 9, cz, 'pearl')
 
@@ -253,7 +293,7 @@ def build(seed=21):
         for z in range(int(ez_) - 6, int(ez_) + 7): occ[min(S - 1, max(0, x)), min(S - 1, max(0, z))] = 3
     wx, wz = av[0]; whale_gate(w, int(wx) - 14, int(wz), H[int(wx) - 14, int(wz)] if int(wx) - 14 >= 0 else GY, 22, (1, 0))
     # houses along the lanes and the avenue
-    jobs = ['villager_fisher', 'villager_library', 'villager_map', 'villager_temple', 'villager_fisher', None, None]
+    jobs = ['vill:fisherman', 'vill:fisherman', 'vill:librarian', 'vill:cartographer', 'vill:cleric', 'vill:shepherd', 'vill:mason', None]
     def free(x0, z0, x1, z1):
         if x0 < 2 or z0 < 2 or x1 >= S - 2 or z1 >= S - 2: return False
         return bool((occ[x0 + 1:x1, z0 + 1:z1] == 0).all() and (occ[x0:x1 + 1, z0:z1 + 1] <= 1).all())
@@ -274,7 +314,7 @@ def build(seed=21):
             cx, cz = px - sx * (R0 + 2) if sx else x, pz - sz * (R0 + 2) if sz else z
             if free(cx - R0 - 1, cz - R0 - 1, cx + R0 + 1, cz + R0 + 1):
                 occ[cx - R0 - 1:cx + R0 + 2, cz - R0 - 1:cz + R0 + 2] = 5
-                conch(w, cx, cz, shelf, r.randint(8, 14) + R0, R0, (sx, sz), r.choice(STRIPES), r.choice(jobs))
+                jb = r.choice(jobs); conch(w, cx, cz, shelf, r.randint(8, 14) + R0, R0, (sx, sz), r.choice(STRIPES), jb, 'diver' if jb == 'vill:fisherman' else 'home')
                 placed.append('conch')
         else:
             Wd, D = r.choice(((7, 9), (9, 10), (7, 8), (9, 8)))
@@ -285,7 +325,7 @@ def build(seed=21):
             else: z0 = pz + 2; z1 = z0 + D - 1; x0 = x - Wd // 2; x1 = x0 + Wd - 1
             if free(x0 - 1, z0 - 1, x1 + 1, z1 + 1):
                 occ[x0 - 1:x1 + 2, z0 - 1:z1 + 2] = 5
-                scallop(w, x0, z0, shelf, Wd, D, face, r.choice(STRIPES), r.choice(jobs))
+                jb = r.choice(jobs); scallop(w, x0, z0, shelf, Wd, D, face, r.choice(STRIPES), jb, 'diver' if jb == 'vill:fisherman' else 'home')
                 placed.append('scallop')
     # coral trees and reef arches in what's left of the shelf: colour and height between the houses
     for (x, z) in cand[::7]:
@@ -323,7 +363,8 @@ def build(seed=21):
     for _ in range(6): w.spawns.append((r.randint(10, S - 10), shelf + 4, r.randint(10, S - 10), 'tropical_fish'))
     for _ in range(3): w.spawns.append((r.randint(10, S - 10), shelf + 8, r.randint(10, S - 10), 'glow_squid'))
     w.spawns.append((C, shelf + 12, C + 20, 'dolphin'))
-    w.stats = dict(houses=len(placed), conch=placed.count('conch'), scallop=placed.count('scallop'))
+    w.sea = True; w.fixes = fixups.all_fixes(w)
+    w.stats = dict(houses=len(placed), conch=placed.count('conch'), scallop=placed.count('scallop'), fixes=w.fixes)
     return w
 
 
