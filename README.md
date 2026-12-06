@@ -4,12 +4,15 @@ A Forge 1.20.1 adventure modpack (Forge 47.4.28, 338 CurseForge mods, 12 GB RAM 
 **The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals), plus two mods of our own: **Mystical Bees** and **AOF: Buddies and Bosses**.
 
 ## Play it
-- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.19.0.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
+- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.19.1.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
 - **Keep an existing install up to date:** run **Update Pack.bat** in the instance folder, then restart Minecraft. It copies everything in `overrides/` (scripts, configs, and our own mod jars in `overrides/mods/`) and replaces older versions of our mods.
 
 To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
+
+## New in 1.19.1
+- **The Cave Dweller now looks like his Meshy model.** Every block takes its colour straight from the model's own texture, as seen from that side, so the dark grey limbs, bone-white spikes, red flesh, the purple eye band and the rows of teeth are where they are on the original. The blocks are also finer (half a pixel), so claws, spikes and teeth stay thin. Buddies & Bosses 1.24.1.
 
 ## New in 1.19.0
 - **A new monster: the Cave Dweller.** A skinless, many-eyed crawler with a huge maw full of teeth and glowing purple eyes, built from popcorndaddy's own Meshy model. It has 70 health and hits hard (9 damage) with a two-claw slam.

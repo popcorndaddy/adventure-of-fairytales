@@ -1,10 +1,11 @@
 """Cave Dweller: the user's Meshy model -> GeckoLib block model (geo.json + painted texture + glowmask) + Blockbench .bbmodel.
 
-The decimated mesh (data/mesh.npz, from cd_dump.py) is split per bone (cd_rig.py), each part is filled into 1-px voxels,
-merged greedily into boxes (fully buried faces dropped) and every visible face is painted by projecting the model's own
-texture (nearest surface point -> its UV -> Image_0, bilinear). Bright purple texels (the eyes) also go into the glowmask.
+No Blender: the Meshy GLB is read directly (cd_glb.py -> data/mesh.npz, every one of its 5.1M triangles). Each bone's part
+(cd_rig.py) is filled with half-pixel voxels, merged greedily into boxes (fully buried faces dropped), and every visible
+texel takes the colour you see on the Meshy model from that face's side (the first triangle straight in from the face,
+its UV, Meshy's own base colour pixel). Purple texels (the eyes) also go into the glowmask.
 
-Coordinates: Blender px (x, y, z), front = -Y  ->  geo file (x, z, y), front = north (-z). Same mapping as the Sentinel.
+Axes: model px (x, y, z), front = -Y, Z up  ->  geo file (x, z, y), front = north (-z). Same mapping as the Sentinel.
 py -3 cd_export.py <assets_dir> [bbmodel_out]"""
 import sys, os, json, math, base64, io, uuid
 import numpy as np
@@ -19,29 +20,17 @@ from cd_rig import B, assign
 ASSETS = os.path.abspath(sys.argv[1])
 BBOUT = sys.argv[2] if len(sys.argv) > 2 else None
 NAME = "cave_dweller"
-VOX = 2.0 / 3.0              # box grid, px (finer than a pixel: the maw and teeth survive)
-TPX = 6                      # texels per model px (4 per voxel edge)
+VOX = 0.5                    # box grid, px (half a pixel: claws, spikes and teeth stay thin like the Meshy model)
+TPX = 8                      # texels per model px (4 per box edge)
 R4 = lambda v: round(float(v), 4)
 
-d = np.load(os.path.join(HERE, "data", "mesh.npz"))
-V, T, UV = d["V"].astype(np.float64), d["T"], d["UV"].astype(np.float64)
-W3 = V[T]                                                    # (n,3,3)
-C = W3.mean(1)
-A = assign(C)
-rng = np.random.default_rng(5)
-
-# ------------------------------------------------------------------ dense surface samples (for voxels and for painting)
-e1 = W3[:, 1] - W3[:, 0]; e2 = W3[:, 2] - W3[:, 0]
-area = 0.5 * np.linalg.norm(np.cross(e1, e2), axis=1)
-k = np.minimum(np.ceil(area / 0.02).astype(int) + 1, 200)
-rep = np.repeat(np.arange(len(W3)), k)
-u = rng.random(len(rep)); v = rng.random(len(rep)); fl = u + v > 1; u[fl] = 1 - u[fl]; v[fl] = 1 - v[fl]
-SP = W3[rep, 0] + e1[rep] * u[:, None] + e2[rep] * v[:, None]
-SUV = UV[rep, 0] * (1 - u - v)[:, None] + UV[rep, 1] * u[:, None] + UV[rep, 2] * v[:, None]
-SB = A[rep]
-SP = np.concatenate([SP, W3.reshape(-1, 3)]); SUV = np.concatenate([SUV, UV.reshape(-1, 2)]); SB = np.concatenate([SB, np.repeat(A, 3)])
-print("samples", len(SP), "surface px^2", round(area.sum()), flush=True)
-tree = cKDTree(SP)
+d = np.load(os.path.join(HERE, "data", "mesh.npz"))      # straight from the Meshy GLB (cd_glb.py), full detail
+V, T = d["V"], d["T"]
+C = V[T].mean(1)                                             # triangle centres (Meshy's triangles are ~0.05 px)
+UVC = d["UV"].mean(1)                                        # each triangle's own UV
+A = np.concatenate([assign(C[i:i + 500000]) for i in range(0, len(C), 500000)])
+SP, SB = C, A
+print("triangles", len(C), flush=True)
 
 # ------------------------------------------------------------------ voxels -> boxes per bone
 FACES = ("north", "south", "east", "west", "up", "down")
@@ -124,7 +113,7 @@ while AH // 2 >= used and AH > AW // 2:
 print("atlas", AW, "x", AH, "faces", len(faces_all), flush=True)
 
 # ------------------------------------------------------------------ paint
-tex = np.asarray(Image.open(os.path.join(HERE, "meshy", "Image_0.png")).convert("RGB"))
+tex = np.asarray(Image.open(os.path.join(HERE, "data", str(d["tex"]))).convert("RGB"))   # Meshy's own base colour
 TH, TW = tex.shape[:2]
 alb = np.zeros((AH, AW, 4), np.uint8)
 glw = np.zeros((AH, AW, 4), np.uint8)
@@ -141,7 +130,8 @@ def face_frame(f, lo, hi):
     return np.array([x0, y0, z0]), np.array([x1 - x0, 0, 0]), np.array([0, 0, z1 - z0])
 
 
-all_pts = []; all_idx = []
+all_pts = []; all_idx = []; all_n = []
+NRM_B = {"north": (0, -1, 0), "south": (0, 1, 0), "east": (-1, 0, 0), "west": (1, 0, 0), "up": (0, 0, 1), "down": (0, 0, -1)}
 for bi, (b, mn, mx, hide) in enumerate(boxes):
     lo = np.array([mn[0], mn[2], mn[1]]); hi = np.array([mx[0], mx[2], mx[1]])
     for f in FACES:
@@ -152,21 +142,44 @@ for bi, (b, mn, mx, hide) in enumerate(boxes):
         ii, jj = np.meshgrid((np.arange(w) + 0.5) / w, (np.arange(h) + 0.5) / h)
         pf = P0 + U * ii[..., None] + Vv * jj[..., None]                   # file px
         pb = pf[..., [0, 2, 1]].reshape(-1, 3)                             # Blender px
-        all_pts.append(pb)
+        all_pts.append(pb); all_n.append(np.tile(NRM_B[f], (len(pb), 1)))
         yy, xx = np.meshgrid(np.arange(h) + y, np.arange(w) + x, indexing="ij")
         all_idx.append(np.stack([yy.ravel(), xx.ravel()], 1))
 Pq = np.concatenate(all_pts); Iq = np.concatenate(all_idx)
-# every surface sample carries the model's own colour (bilinear); each texel takes its nearest sample's colour (no UV
-# blending across seams, which would speckle)
-t = tex.astype(np.float32)
-cx = lambda q: np.clip(q, 0, TW - 1); cy = lambda q: np.clip(q, 0, TH - 1)
-fx = (SUV[:, 0] % 1.0) * TW - 0.5; fy = (1 - (SUV[:, 1] % 1.0)) * TH - 0.5
-x0 = np.floor(fx).astype(int); y0 = np.floor(fy).astype(int); ax = (fx - x0)[:, None]; ay = (fy - y0)[:, None]
-SCOL = ((t[cy(y0), cx(x0)] * (1 - ax) + t[cy(y0), cx(x0 + 1)] * ax) * (1 - ay) + (t[cy(y0 + 1), cx(x0)] * (1 - ax) + t[cy(y0 + 1), cx(x0 + 1)] * ax) * ay)
-_, nn = tree.query(Pq, k=1)
-col = SCOL[nn]
-# a little darker and grimier than the source: it lives in the dark
-col = np.clip(col * 0.92, 0, 255)
+# each texel takes the colour you SEE on the model from that face's side: a ray straight in from just outside the face
+# (pure Python: the first of Meshy's triangles along that line), then its UV, then the texture's own pixel (no blending)
+Nq = np.concatenate(all_n)
+hit = np.full(len(Pq), -1, np.int64)
+for ax in range(3):
+    oth = [q for q in range(3) if q != ax]
+    sel = np.nonzero(Nq[:, ax] != 0)[0]
+    if not len(sel):
+        continue
+    tr2 = cKDTree(C[:, oth])
+    for r in (0.06, 0.12, 0.25):                              # a thin ray first; wider only where it slips through a gap
+        todo = sel[hit[sel] < 0]
+        for c0 in range(0, len(todo), 40000):
+            ch = todo[c0:c0 + 40000]
+            lists = tr2.query_ball_point(Pq[ch][:, oth], r, workers=-1)
+            ln = np.fromiter((len(l) for l in lists), int, len(lists))
+            if ln.sum() == 0:
+                continue
+            cand = np.concatenate([np.asarray(l, np.int64) for l in lists if len(l)])
+            row = np.repeat(np.arange(len(ch)), ln)
+            sg = Nq[ch[row], ax]
+            tdist = (Pq[ch[row], ax] + sg * 0.9 - C[cand, ax]) * sg  # distance travelled in from just outside the face
+            ok = (tdist >= 0) & (tdist <= 2.6)
+            row, cand, tdist = row[ok], cand[ok], tdist[ok]
+            o = np.lexsort((tdist, row)); row, cand = row[o], cand[o]
+            first = np.unique(row, return_index=True)[1]
+            hit[ch[row[first]]] = cand[first]
+miss = hit < 0
+print("texels", len(Pq), "seen by ray", int((~miss).sum()), "nearest fallback", int(miss.sum()), flush=True)
+if miss.any():
+    hit[miss] = cKDTree(C).query(Pq[miss], k=1)[1]
+uvq = UVC[hit]
+px = np.clip((uvq[:, 0] % 1.0 * TW).astype(int), 0, TW - 1); py = np.clip((uvq[:, 1] % 1.0 * TH).astype(int), 0, TH - 1)   # glTF UVs: v runs down the image
+col = tex[py, px].astype(np.float32)
 alb[Iq[:, 0], Iq[:, 1], :3] = col.astype(np.uint8); alb[Iq[:, 0], Iq[:, 1], 3] = 255
 r_, g_, b_ = col[:, 0], col[:, 1], col[:, 2]
 eye = (b_ > 70) & (b_ > g_ * 1.4) & (r_ > g_ * 1.15)
