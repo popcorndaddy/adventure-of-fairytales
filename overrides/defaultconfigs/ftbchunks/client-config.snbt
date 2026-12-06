@@ -1,0 +1,8 @@
+{
+	minimap: {
+		enabled: false
+	}
+	waypoints: {
+		death_waypoints: false
+	}
+}

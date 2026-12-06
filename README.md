@@ -4,12 +4,18 @@ A Forge 1.20.1 adventure modpack (Forge 47.4.28, 338 CurseForge mods, 12 GB RAM 
 **The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals), plus two mods of our own: **Mystical Bees** and **AOF: Buddies and Bosses**.
 
 ## Play it
-- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.16.1.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
+- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.16.2.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
 - **Keep an existing install up to date:** run **Update Pack.bat** in the instance folder, then restart Minecraft. It copies everything in `overrides/` (scripts, configs, and our own mod jars in `overrides/mods/`) and replaces older versions of our mods.
 
 To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
+
+## New in 1.16.2
+
+- **Maps are back to Xaero's.** JourneyMap is gone; Xaero's Minimap, Xaero's World Map and the Waystones add-on (activated waystones appear as waypoints) are back, with the pack's old round-minimap settings. The world map opens with **M**.
+- **FTB's map can't get in the way any more.** It was bound to M as well, which is why pressing M could open the FTB map instead. Its key is unbound, its minimap is off, its map button is gone from the FTB sidebar, and in your worlds its map and minimap are switched off entirely. Chunk claiming still works from the sidebar.
+- **Updating an existing install:** run Update Pack.bat with Minecraft closed. It moves the JourneyMap jar aside (into mods-replaced), downloads Xaero's three mods from CurseForge, sets the new map keys and turns FTB's map off in your existing worlds. If the download is blocked, it says so: then add *Xaero's Minimap*, *Xaero's World Map* and *Xaero's Minimap & World Map - Waystones Compatibility* in the CurseForge app (or re-import the pack zip).
 
 ## New in 1.16.1
 
@@ -284,7 +290,7 @@ A pass over every structure:
 - **Feywood Village**, a new rare structure in plains, meadows, flower forests and cherry groves: a giant tree ringed by three smaller ones, nine tree houses in five designs joined by rope bridges, a study hidden inside the great trunk, a root cellar below it and a lookout in the crown. Fourteen chests across four loot tiers, lore books on the lecterns, Leafy Travelers living on the decks.
 
 ## New in 1.4.6
-- JourneyMap ships with the pack's minimap layout (small round map in the top-left corner). Update Pack.bat puts it in place once; after that your own map settings are never overwritten.
+- Xaero's Minimap ships with the pack's layout (a round minimap). Update Pack.bat puts it in place once; after that your own map settings are never overwritten.
 
 ## New in 1.4.5
 - Combat ability cooldowns shortened again: Hunter's Mark 1 min, Frost Nova 75 s, Vanish 90 s, Second Wind and Rally 2 min. Bountiful Growth (10 min) and Prospector's Sense (5 min) stay long.
@@ -317,7 +323,7 @@ A pass over every structure:
 
 ## New in 1.3.2
 - Class screen reworked: the player stands upright in their own skin (no armour or weapons, since every path starts empty-handed) with the path's emblem turning behind them. The stat bars are gone; each path now lists what it's best for, its strengths and its weaknesses.
-- JourneyMap's map opens with M (J is the Realm RPG quest book). Ctrl+M toggles the minimap.
+- Xaero's World Map opens with M (J is the Realm RPG quest book). Minimap settings: ' (apostrophe); world map settings: ; (semicolon); new waypoint: . (period); waypoint list: , (comma). FTB Chunks' own map and minimap are switched off; its chunk claiming still works from the FTB sidebar.
 
 ## New in 1.3.1
 - Fixed: the four Mystical Bees crops (Honeybloom, Stormbloom, Wardlace, Crownflower) had no models; a lore-book command failed to register.
@@ -329,7 +335,7 @@ A pass over every structure:
 - **Named dragons:** wild Ice and Fire dragons get names and titles, like "Kharzul the Stormcrusher".
 - **Stormforged gear:** reworked armor, bow and bell, plus new storm axe, shovel and shield, all with vanilla-style icons and effects.
 - **The Gate Knight v3:** new model, shield blocks, dash and a stronger shove.
-- **Map:** JourneyMap replaces Xaero's maps. Plus Dynamic FPS, Canary, Noisiumed and spark for performance.
+- **Map:** Xaero's Minimap and World Map (JourneyMap was dropped in 1.16.2). Plus Dynamic FPS, Canary, Noisiumed and spark for performance.
 - **Cleanup:** leftover configs from removed mods are gone.
 
 ## The Ancient Gatekeeper

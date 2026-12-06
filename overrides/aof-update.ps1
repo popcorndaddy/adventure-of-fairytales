@@ -3,8 +3,9 @@
 
   Pulls the latest pack files (scripts, configs, assets, books, menus) from the GitHub repo and copies them into
   this CurseForge instance, so everyone on the team runs the same pack. Your own settings are never touched
-  (options.txt, servers, worlds, screenshots, logs). Mods can't be downloaded from here: CurseForge only lets its own
-  app do that, so the updater lists any mod the pack needs that your instance is missing.
+  (options.txt, servers, worlds, screenshots, logs) except for a few one-time changes a pack update needs (listed as
+  "applied" when they run). Most mods come through the CurseForge app; the updater lists any the instance is missing,
+  and fetches a few itself from CurseForge's file server (Xaero's maps).
 
   Usage (from the instance folder, or double-click "Update Pack.bat"):
     powershell -ExecutionPolicy Bypass -File aof-update.ps1                 # update now
@@ -22,7 +23,15 @@ $ProgressPreference = 'SilentlyContinue'                                        
 $TaskName = 'Adventures of Fairytale pack updater'
 $Keep = @('options.txt', 'optionsof.txt', 'optionsshaders.txt', 'servers.dat', 'config\oculus.properties', 'config\embeddium-options.json')        # never overwritten
 # pack defaults a player is expected to tweak: put in place once, then left alone
-$Seed = @('journeymap\config\6.0\journeymap.minimap.config', 'journeymap\config\6.0\journeymap.minimap2.config', 'journeymap\config\6.0\journeymap.fullmap.config')
+$Seed = @('config\xaero\*', 'config\xaerohud.txt', 'config\xaeroworldmap.txt', 'config\xaeropatreon.txt', 'local\ftbchunks\client-config.snbt')
+# CurseForge mods the updater fetches itself from CurseForge's own file server if this instance doesn't have them yet
+$Fetch = [ordered]@{
+  '263420' = @('9067172', 'xaerominimap-forge-1.20.1-26.6.0.jar', 'xaerominimap-*.jar')          # Xaero's Minimap
+  '317780' = @('9067273', 'xaeroworldmap-forge-1.20.1-1.47.0.jar', 'xaeroworldmap-*.jar')        # Xaero's World Map
+  '887484' = @('7786445', 'xaeros_waystones_compatibility-1.1 - 1.20.1.jar', 'xaeros_waystones_compatibility-*.jar')
+}
+# mods the pack has dropped: moved aside (to mods-replaced) so they don't load next to their replacement
+$Retired = @{ 'journeymap-*.jar' = "the pack uses Xaero's maps now" }
 $Stamp = Join-Path $Instance '.aof-update-files.txt'                                   # files this updater installed
 $ShaFile = Join-Path $Instance '.aof-update-commit.txt'                                 # commit last installed
 $Log = Join-Path $Instance 'logs\aof-update.log'
@@ -98,7 +107,7 @@ try {
     $new[$rel] = $e.Sha
     $dst = Join-Path $Instance $rel
     if (Test-Path $dst) {
-      if ($Seed -contains $rel -and $old.ContainsKey($rel)) { continue }     # already seeded once: the player's settings win
+      if (($Seed | ? { $rel -like $_ }) -and $old.ContainsKey($rel)) { continue }     # already seeded once: the player's settings win
       if ((BlobSha $dst) -eq $e.Sha) { continue }
       $what = 'updated '
     } else { $what = 'added   ' }
@@ -120,6 +129,60 @@ try {
       Get-ChildItem (Join-Path $Instance 'mods') -Filter "$id-*.jar" | ? { $_.Name -ne $keep -and $_.Name -match ('^' + [regex]::Escape($id) + '-\d[^-]*\.jar$') } | % {
         $removed++; Say "  replaced mods\$($_.Name) (moved to mods-replaced)"
         if (-not $DryRun) { New-Item -ItemType Directory -Force $aside | Out-Null; Move-Item $_.FullName (Join-Path $aside $_.Name) -Force }
+      }
+    }
+  }
+  # mods the pack has dropped
+  foreach ($pat in $Retired.Keys) {
+    foreach ($jar in @(Get-ChildItem (Join-Path $Instance 'mods') -Filter $pat -ErrorAction SilentlyContinue)) {
+      $removed++; Say "  retired  mods\$($jar.Name) ($($Retired[$pat]); moved to mods-replaced)"
+      if (-not $DryRun) {
+        try { New-Item -ItemType Directory -Force $aside | Out-Null; Move-Item $jar.FullName (Join-Path $aside $jar.Name) -Force }
+        catch { $failed++; Say "  couldn't move $($jar.Name) - close Minecraft and run the updater again" }
+      }
+    }
+  }
+  # CurseForge mods this instance is missing that the updater may fetch itself (from CurseForge's file server)
+  foreach ($proj in $Fetch.Keys) {
+    $fid, $fn, $pat = $Fetch[$proj]
+    if (Get-ChildItem (Join-Path $Instance 'mods') -Filter $pat -ErrorAction SilentlyContinue) { continue }
+    if ($DryRun) { $added++; Say "  would add mods\$fn"; continue }
+    $u = "https://mediafilez.forgecdn.net/files/$($fid.Substring(0, 4))/$([int]$fid.Substring(4))/$([uri]::EscapeDataString($fn))"
+    $part = Join-Path $tmp ([guid]::NewGuid().ToString('N'))
+    try {
+      Invoke-WebRequest -UseBasicParsing $u -OutFile $part -Headers $hdrs
+      $b = [IO.File]::ReadAllBytes($part)
+      if ($b.Length -lt 4096 -or $b[0] -ne 0x50 -or $b[1] -ne 0x4B) { throw 'not a mod file' }
+      Move-Item $part (Join-Path $Instance "mods\$fn") -Force; $added++; Say "  added    mods\$fn (from CurseForge)"
+    } catch { Say "  couldn't download $fn from CurseForge ($($_.Exception.Message)); install it in the CurseForge app" }
+  }
+  # one-time changes to files the updater otherwise never touches (your options and worlds): each runs once
+  $OnceFile = Join-Path $Instance '.aof-update-once.txt'
+  $once = @{}; if (Test-Path $OnceFile) { Get-Content $OnceFile | % { $once[$_] = $true } }
+  function Once([string]$id, [scriptblock]$do) {
+    if ($once[$id]) { return }
+    if ($DryRun) { Say "  would apply once: $id"; return }
+    try { & $do; Add-Content $OnceFile $id; $once[$id] = $true; Say "  applied  $id" } catch { Say "  couldn't apply $id ($($_.Exception.Message)); will try again next time" }
+  }
+  Once 'maps: Xaero keys, FTB map key off' {
+    $op = Join-Path $Instance 'options.txt'
+    if (-not (Test-Path $op)) { return }
+    if (Get-Process javaw -ErrorAction SilentlyContinue) { throw 'Minecraft is open and would overwrite the keys when it closes - close it and run the updater again' }
+    $set = [ordered]@{ 'key_key.ftbchunks.map' = 'key.keyboard.unknown'; 'key_key.ftbchunks.toggle_minimap' = 'key.keyboard.unknown'; 'key_key.ftbchunks.add_waypoint' = 'key.keyboard.unknown'; 'key_key.ftbchunks.waypoint_manager' = 'key.keyboard.unknown'; 'key_gui.xaero_open_map' = 'key.keyboard.m'; 'key_gui.xaero_open_settings' = 'key.keyboard.semicolon'; 'key_gui.xaero_minimap_settings' = 'key.keyboard.apostrophe'; 'key_gui.xaero_new_waypoint' = 'key.keyboard.period'; 'key_gui.xaero_waypoints_key' = 'key.keyboard.comma'; 'key_gui.xaero_enlarge_map' = 'key.keyboard.unknown'; 'key_gui.xaero_instant_waypoint' = 'key.keyboard.keypad.add'; 'key_gui.xaero_quick_confirm' = 'key.keyboard.right.shift' }
+    $lines = [Collections.Generic.List[string]]@(Get-Content $op | ? { $_ -notmatch '^key_key\.journeymap\.' })
+    foreach ($k in $set.Keys) {
+      $i = -1; for ($j = 0; $j -lt $lines.Count; $j++) { if ($lines[$j].StartsWith("$($k):")) { $i = $j; break } }
+      if ($i -ge 0) { $lines[$i] = "$($k):$($set[$k])" } else { $lines.Add("$($k):$($set[$k])") }
+    }
+    [IO.File]::WriteAllLines($op, $lines)                                               # UTF-8 without a BOM, as Minecraft writes it
+  }
+  Once 'maps: FTB map off in existing worlds' {
+    Get-ChildItem (Join-Path $Instance 'saves') -Directory -ErrorAction SilentlyContinue | % {
+      $f = Join-Path $_.FullName 'serverconfig\ftbchunks-world.snbt'
+      if (Test-Path $f) {
+        $t = [IO.File]::ReadAllText($f)
+        $t = $t -replace '(force_disable_minimap\s*:\s*)false', '$1true' -replace '(require_game_stage\s*:\s*)false', '$1true'
+        [IO.File]::WriteAllText($f, $t)
       }
     }
   }
@@ -149,6 +212,7 @@ try {
     foreach ($f in $man.files) {
       $id = [string]$f.projectID
       if ($have[$id]) { continue }
+      if ($Fetch.Contains($id) -and (Get-ChildItem (Join-Path $Instance 'mods') -Filter $Fetch[$id][2] -ErrorAction SilentlyContinue)) { continue }
       if ($bundled.ContainsKey($id) -and (Get-ChildItem (Join-Path $Instance 'mods') -Filter $bundled[$id] -ErrorAction SilentlyContinue)) { continue }
       $missing += $f.projectID
     }

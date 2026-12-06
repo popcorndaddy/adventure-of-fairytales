@@ -12,7 +12,7 @@
 		"toggle.night": true
 	},
 	"ftbchunks": {
-		"chunks": true,
+		"chunks": false,
 		"claim_chunks": true
 	}
 }
