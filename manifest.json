@@ -12,7 +12,7 @@
   "manifestType": "minecraftModpack",
   "manifestVersion": 1,
   "name": "Adventures of Fairytale",
-  "version": "1.17.0",
+  "version": "1.17.1",
   "author": "popcorndaddy",
   "overrides": "overrides",
   "files": [
@@ -2053,6 +2053,18 @@
     {
       "projectID": 887484,
       "fileID": 7786445,
+      "required": true,
+      "isLocked": false
+    },
+    {
+      "projectID": 1413424,
+      "fileID": 9692305,
+      "required": true,
+      "isLocked": false
+    },
+    {
+      "projectID": 1766276,
+      "fileID": 9692279,
       "required": true,
       "isLocked": false
     }

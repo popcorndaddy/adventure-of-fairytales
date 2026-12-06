@@ -5,7 +5,7 @@
   this CurseForge instance, so everyone on the team runs the same pack. Your own settings are never touched
   (options.txt, servers, worlds, screenshots, logs) except for a few one-time changes a pack update needs (listed as
   "applied" when they run). Most mods come through the CurseForge app; the updater lists any the instance is missing,
-  and fetches a few itself from CurseForge's file server (Xaero's maps).
+  and fetches a few itself from CurseForge's file server (Xaero's maps, Book of Dragons).
 
   Usage (from the instance folder, or double-click "Update Pack.bat"):
     powershell -ExecutionPolicy Bypass -File aof-update.ps1                 # update now
@@ -29,6 +29,8 @@ $Fetch = [ordered]@{
   '263420' = @('9067172', 'xaerominimap-forge-1.20.1-26.6.0.jar', 'xaerominimap-*.jar')          # Xaero's Minimap
   '317780' = @('9067273', 'xaeroworldmap-forge-1.20.1-1.47.0.jar', 'xaeroworldmap-*.jar')        # Xaero's World Map
   '887484' = @('7786445', 'xaeros_waystones_compatibility-1.1 - 1.20.1.jar', 'xaeros_waystones_compatibility-*.jar')
+  '1413424' = @('9692305', 'bookofdragons-1.4.2-1.20.1.jar', 'bookofdragons-*.jar')                 # Book of Dragons
+  '1766276' = @('9692279', 'faunaengine-1.3+1.20.1-forge.jar', 'faunaengine-*.jar')                 # FAUNA Engine (Book of Dragons needs it)
 }
 # mods the pack has dropped: moved aside (to mods-replaced) so they don't load next to their replacement
 $Retired = @{ 'journeymap-*.jar' = "the pack uses Xaero's maps now"; 'aof_gatekeeper-*.jar' = "the Gatekeeper is part of AOF: Buddies and Bosses now" }
