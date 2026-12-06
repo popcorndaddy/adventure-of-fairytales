@@ -10,7 +10,7 @@ from buildings import Frame, ff, deco
 EMPTY = (0, ID['airx'])
 
 
-COL = [('white_terracotta', (210, 178, 161)), ('yellow_terracotta', (186, 133, 35)), ('light_blue_terracotta', (113, 109, 138)),
+COL = [('dead_', (130, 123, 119)), ('diorite', (196, 196, 194)), ('prismarine_brick', (99, 171, 158)), ('dark_prismarine', (51, 91, 75)), ('prismarine', (99, 156, 151)), ('clay', (160, 166, 179)), ('soul_sand', (81, 62, 50)), ('magma', (142, 63, 31)), ('froglight', (240, 230, 200)), ('ochre', (250, 220, 150)), ('white_terracotta', (210, 178, 161)), ('yellow_terracotta', (186, 133, 35)), ('light_blue_terracotta', (113, 109, 138)),
        ('pink_terracotta', (162, 78, 79)), ('orange_terracotta', (162, 84, 38)), ('cyan_terracotta', (87, 91, 91)), ('gray_terracotta', (58, 42, 36)),
        ('light_gray_terracotta', (135, 107, 98)), ('black_terracotta', (37, 23, 16)), ('red_terracotta', (143, 61, 47)), ('purple_terracotta', (118, 70, 86)),
        ('calcite', (223, 224, 220)), ('smooth_sandstone', (223, 214, 170)), ('sandstone', (216, 203, 155)), ('mud_brick', (137, 104, 79)),

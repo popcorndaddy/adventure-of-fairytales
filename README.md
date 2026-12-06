@@ -4,12 +4,24 @@ A Forge 1.20.1 adventure modpack (Forge 47.4.28, 338 CurseForge mods, 12 GB RAM 
 **The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals), plus two mods of our own: **Mystical Bees** and **AOF: Buddies and Bosses**.
 
 ## Play it
-- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.15.2.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
+- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.16.0.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
 - **Keep an existing install up to date:** run **Update Pack.bat** in the instance folder, then restart Minecraft. It copies everything in `overrides/` (scripts, configs, and our own mod jars in `overrides/mods/`) and replaces older versions of our mods.
 
 To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
+
+## New in 1.16.0
+
+The sea ruins and the camps are rebuilt from scratch, each with its own look (Buddies & Bosses 1.21.0):
+
+- **Pearlhollow (the Tide Village)** is now a reef town on a coral shelf. Spiral conch-shell towers striped pink and white, scallop houses with ribbed roofs, a pearl market under striped canopies, kelp terraces down the slope, a whale-bone gate, and a conduit spire with a full 42-block frame, so you can breathe across the whole town. Every house keeps its own air behind its door.
+- **The Drowned Cathedral** is now pale stone and green copper, and broken: the crossing has fallen in, the nave has slid nose-down into a crack in the seabed and leans to one side, the choir tips the other way, and sand has drifted in through the west door.
+- **Vel'Mara (the Great City)** now sits on the lip of a glowing trench. About 85 tall prismarine houses with dark, gold and copper domes (many broken), the King's Bridge between four statues of the Drowned King, a bridge broken in the middle, an aqueduct across everything, and the palace on its terraces with the glass crown on its roof. The crown still holds air, and the gold throne.
+- **Knight camps** come in three kinds: a tourney field (the lists, a stand for the watchers, a row of heraldic pavilions), a road fort (palisade, gate tower, watchtower with a brazier, archery range), and a camp either side of a stream.
+- **The abandoned camp** is an old siege camp gone to meadow: a wrecked trebuchet, fallen pavilions, the trench, rows of graves.
+- **The deserters' camp** is a hideout in a horseshoe of rock: platforms and ladders, a rope bridge across the mouth, a lookout nest, a stolen wagon, and someone locked in a cage.
+- New and rewritten journals for these places.
 
 ## New in 1.15.2
 
