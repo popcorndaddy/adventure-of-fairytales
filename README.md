@@ -4,12 +4,17 @@ A Forge 1.20.1 adventure modpack (Forge 47.4.28, 338 CurseForge mods, 12 GB RAM 
 **The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals), plus two mods of our own: **Mystical Bees** and **AOF: Buddies and Bosses**.
 
 ## Play it
-- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.18.1.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
+- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.18.2.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
 - **Keep an existing install up to date:** run **Update Pack.bat** in the instance folder, then restart Minecraft. It copies everything in `overrides/` (scripts, configs, and our own mod jars in `overrides/mods/`) and replaces older versions of our mods.
 
 To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
+
+## New in 1.18.2
+- **The Ancient Gatekeeper is down to 300 health** (was 1200), so the fight is shorter. He still enrages at half health.
+- **His gravity well now drags you in even while you sprint away.** The pull is about 3 to 4 times stronger at the edge of its 16-block range and stronger still near him. Jumping, ender pearls or a heavy hit that staggers him are the ways out. Buddies & Bosses 1.23.3.
+- A Gatekeeper that already appeared in a world before this update keeps his old health; one from a spawn egg or the End portal room gets the new 300.
 
 ## New in 1.18.1
 - **/locate no longer freezes the game,** and all AOF structures can be found again. The new spacing check in 1.18.0 was so strict that almost every spot was turned down, and each spot it checked cost seconds of terrain sampling on the main thread. Spots are now checked cheapest-first (biome, then room around them, then a quick 25-point look at the slope), the full survey is capped at about 500 samples, and turned-down spots are remembered.

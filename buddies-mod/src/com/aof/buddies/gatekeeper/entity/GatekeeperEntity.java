@@ -97,7 +97,7 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 1200.0)
+                .add(Attributes.MAX_HEALTH, 300.0)
                 .add(Attributes.ARMOR, 18.0)
                 .add(Attributes.ARMOR_TOUGHNESS, 8.0)
                 .add(Attributes.ATTACK_DAMAGE, 24.0)
@@ -433,7 +433,8 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
                 if (dist > GW_RADIUS || dist < 1e-3) continue;
                 Vec3 in = d.scale(1 / dist);
                 Vec3 swirl = new Vec3(-in.z, 0, in.x);                                   // counter-clockwise around him
-                double s = (0.045 + 0.075 * (1 - dist / GW_RADIUS)) * ramp;
+                // strong enough that a sprinting player (~0.13 blocks/tick of push) is still dragged in from the edge
+                double s = (0.20 + 0.10 * (1 - dist / GW_RADIUS)) * ramp;
                 Vec3 pull = dist < 2.4 ? swirl.scale(s * 0.5) : in.scale(s).add(swirl.scale(s * 0.45));
                 Vec3 v = e.getDeltaMovement().add(pull);
                 e.setDeltaMovement(v.x, Math.min(v.y, 0.25), v.z);
