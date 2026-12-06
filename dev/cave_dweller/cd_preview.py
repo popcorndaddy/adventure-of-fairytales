@@ -4,7 +4,9 @@ import sys, os, json, numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 geo_p, png_p, out_p = sys.argv[1:4]
-W, H, SC = 520, 330, 7.5                      # image px per model px
+CLOSE = "--close" in sys.argv          # close-up of the head, maw and front claws
+W, H, SC = (520, 420, 17.0) if CLOSE else (520, 330, 7.5)
+CEN = np.array([0.0, 0.0, 15.0]) if CLOSE else None                      # image px per model px
 LIGHT = np.array([-0.45, -0.6, 0.65]); LIGHT /= np.linalg.norm(LIGHT)
 
 def view(yaw, pitch):
@@ -14,6 +16,8 @@ def view(yaw, pitch):
 
 def splat(P, N, col, R, r):
     Q = P @ R.T                                 # x right, y depth (into screen = +y), z up
+    if CEN is not None:
+        c_ = np.array([0.0, -16.0, 15.0]) @ R.T; Q = Q - c_; Q[:, 2] += 330 / SC * 0.0 + (H * 0.86 - H / 2) / SC
     sh = 0.45 + 0.55 * np.clip(N @ LIGHT, 0, 1) + 0.15 * np.clip(-(N @ LIGHT), 0, 1) * 0
     c = np.clip(col * sh[:, None], 0, 255)
     u = (Q[:, 0] * SC + W / 2).astype(int); v = (H * 0.86 - Q[:, 2] * SC).astype(int)
@@ -52,8 +56,8 @@ for bone in g["bones"]:
             Cb.append(at[rr][:, cc].reshape(-1, 3))
 Pb, Nb, Cb = np.concatenate(Pb), np.concatenate(Nb).astype(float), np.concatenate(Cb).astype(float)
 rows = []
-for yaw, pitch in ((0.0, 0.12), (-0.75, 0.3), (np.pi / 2, 0.08)):
+for yaw, pitch in (((0.0, 0.12), (-0.75, 0.3)) if CLOSE else ((0.0, 0.12), (-0.75, 0.3), (np.pi / 2, 0.08))):
     R = view(yaw, pitch)
-    rows.append(np.concatenate([splat(Pg, Ng, Cg, R, 2), np.full((H, 6, 3), 255, np.uint8), splat(Pb, Nb, Cb, R, 2)], 1))
+    rows.append(np.concatenate([splat(Pg, Ng, Cg, R, 2), np.full((H, 6, 3), 255, np.uint8), splat(Pb, Nb, Cb, R, 4 if CLOSE else 2)], 1))
 Image.fromarray(np.concatenate(rows, 0)).save(out_p)
 print("PREVIEW", out_p, len(Pg), "glb points", len(Pb), "block texels")

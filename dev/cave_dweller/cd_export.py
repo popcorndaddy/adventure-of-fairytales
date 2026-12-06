@@ -20,8 +20,11 @@ from cd_rig import B, assign
 ASSETS = os.path.abspath(sys.argv[1])
 BBOUT = sys.argv[2] if len(sys.argv) > 2 else None
 NAME = "cave_dweller"
-VOX = 0.5                    # box grid, px (half a pixel: claws, spikes and teeth stay thin like the Meshy model)
-TPX = 8                      # texels per model px (4 per box edge)
+VOX = float(os.environ.get("CD_VOX", 0.5))        # box grid, px (finer = smoother, more boxes)
+TPX = int(os.environ.get("CD_TPX", 8))            # texels per model px (4 per box edge); must divide the atlas width
+SIGMA = float(os.environ.get("CD_SIGMA", 0.8))    # surface smoothing (voxels): irons out stair-steps and stray bumps
+THR = float(os.environ.get("CD_THR", 0.40))       # ...re-thresholded a little under half so thin claws/teeth survive
+SS = int(os.environ.get("CD_SS", 3))              # colour samples per texel edge (SS x SS, averaged: anti-aliased)
 R4 = lambda v: round(float(v), 4)
 
 d = np.load(os.path.join(HERE, "data", "mesh.npz"))      # straight from the Meshy GLB (cd_glb.py), full detail
@@ -42,6 +45,8 @@ for b in [n for n in B if B[n][2]]:
     dims = ijk.max(0) + 2
     occ = np.zeros(dims, bool); occ[ijk[:, 0], ijk[:, 1], ijk[:, 2]] = True
     solid = ndimage.binary_fill_holes(occ)
+    if SIGMA > 0:                                            # smooth surface: blur the solid, keep what is mostly inside
+        solid = ndimage.binary_fill_holes(ndimage.gaussian_filter(solid.astype(np.float32), SIGMA) > THR)
     lab, n = ndimage.label(solid)
     if n > 1:
         sz = ndimage.sum(solid, lab, range(1, n + 1))
@@ -139,11 +144,11 @@ for bi, (b, mn, mx, hide) in enumerate(boxes):
             continue
         x, y, w, h = place[(bi, f)]
         P0, U, Vv = face_frame(f, lo, hi)
-        ii, jj = np.meshgrid((np.arange(w) + 0.5) / w, (np.arange(h) + 0.5) / h)
-        pf = P0 + U * ii[..., None] + Vv * jj[..., None]                   # file px
-        pb = pf[..., [0, 2, 1]].reshape(-1, 3)                             # Blender px
+        ii, jj = np.meshgrid((np.arange(w * SS) + 0.5) / (w * SS), (np.arange(h * SS) + 0.5) / (h * SS))
+        pf = P0 + U * ii[..., None] + Vv * jj[..., None]                   # file px, SS x SS sub-samples per texel
+        pb = pf[..., [0, 2, 1]].reshape(-1, 3)                             # model px
         all_pts.append(pb); all_n.append(np.tile(NRM_B[f], (len(pb), 1)))
-        yy, xx = np.meshgrid(np.arange(h) + y, np.arange(w) + x, indexing="ij")
+        yy, xx = np.meshgrid(np.arange(h * SS) // SS + y, np.arange(w * SS) // SS + x, indexing="ij")
         all_idx.append(np.stack([yy.ravel(), xx.ravel()], 1))
 Pq = np.concatenate(all_pts); Iq = np.concatenate(all_idx)
 # each texel takes the colour you SEE on the model from that face's side: a ray straight in from just outside the face
@@ -179,8 +184,13 @@ if miss.any():
     hit[miss] = cKDTree(C).query(Pq[miss], k=1)[1]
 uvq = UVC[hit]
 px = np.clip((uvq[:, 0] % 1.0 * TW).astype(int), 0, TW - 1); py = np.clip((uvq[:, 1] % 1.0 * TH).astype(int), 0, TH - 1)   # glTF UVs: v runs down the image
-col = tex[py, px].astype(np.float32)
-alb[Iq[:, 0], Iq[:, 1], :3] = col.astype(np.uint8); alb[Iq[:, 0], Iq[:, 1], 3] = 255
+sub = tex[py, px].astype(np.float32) ** 2.2                   # average the sub-samples in linear light
+key = Iq[:, 0] * AW + Iq[:, 1]
+uk, inv = np.unique(key, return_inverse=True)
+acc_ = np.zeros((len(uk), 3)); np.add.at(acc_, inv, sub); cnt = np.bincount(inv)
+col = (acc_ / cnt[:, None]) ** (1 / 2.2)
+Iq = np.stack([uk // AW, uk % AW], 1)
+alb[Iq[:, 0], Iq[:, 1], :3] = np.clip(col, 0, 255).astype(np.uint8); alb[Iq[:, 0], Iq[:, 1], 3] = 255
 r_, g_, b_ = col[:, 0], col[:, 1], col[:, 2]
 eye = (b_ > 70) & (b_ > g_ * 1.4) & (r_ > g_ * 1.15)
 gl = np.clip(col[eye] * 1.6 + 20, 0, 255)
