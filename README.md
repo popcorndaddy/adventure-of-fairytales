@@ -4,12 +4,15 @@ A Forge 1.20.1 adventure modpack (Forge 47.4.28, 338 CurseForge mods, 12 GB RAM 
 **The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals), plus two mods of our own: **Mystical Bees** and **AOF: Buddies and Bosses**.
 
 ## Play it
-- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.17.3.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
+- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.17.4.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
 - **Keep an existing install up to date:** run **Update Pack.bat** in the instance folder, then restart Minecraft. It copies everything in `overrides/` (scripts, configs, and our own mod jars in `overrides/mods/`) and replaces older versions of our mods.
 
 To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
+
+## New in 1.17.4
+- Sea ruins now need deep enough water. Vel'Mara, the Drowned Cathedral and Pearlhollow could land on a shallow shelf, which left the Drowned King's throne hall high and dry above the waves. They now only generate where the sea covers them. Vel'Mara is a little more common to make up for it.
 
 ## New in 1.17.3
 - Camps (knight, abandoned and deserter) now only spawn on fairly flat ground, so no more camps stepped down a steep hillside. Knight and abandoned camps no longer spawn in meadows.

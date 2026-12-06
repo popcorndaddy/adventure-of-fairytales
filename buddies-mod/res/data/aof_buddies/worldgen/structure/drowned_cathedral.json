@@ -7,5 +7,6 @@
   "templates": [
     "aof_buddies:velmara/drowned_cathedral"
   ],
-  "underwater": true
+  "underwater": true,
+  "min_depth": 22
 }

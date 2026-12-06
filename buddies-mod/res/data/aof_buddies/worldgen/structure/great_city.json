@@ -7,5 +7,6 @@
   "templates": [
     "aof_buddies:velmara/great_city"
   ],
-  "underwater": true
+  "underwater": true,
+  "min_depth": 24
 }

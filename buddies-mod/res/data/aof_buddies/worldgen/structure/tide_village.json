@@ -7,5 +7,6 @@
   "templates": [
     "aof_buddies:velmara/tide_village"
   ],
-  "underwater": true
+  "underwater": true,
+  "min_depth": 14
 }

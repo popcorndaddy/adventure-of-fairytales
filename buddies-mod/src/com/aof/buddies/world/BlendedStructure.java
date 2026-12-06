@@ -20,12 +20,13 @@ public class BlendedStructure extends Structure {
             ResourceLocation.CODEC.listOf().fieldOf("templates").forGetter(s -> s.templates),
             Codec.BOOL.optionalFieldOf("underwater", false).forGetter(s -> s.underwater),
             Codec.INT.optionalFieldOf("ground", -1).forGetter(s -> s.ground),
-            Codec.INT.optionalFieldOf("max_spread", -1).forGetter(s -> s.maxSpread)).apply(i, BlendedStructure::new));
+            Codec.INT.optionalFieldOf("max_spread", -1).forGetter(s -> s.maxSpread),
+            Codec.INT.optionalFieldOf("min_depth", -1).forGetter(s -> s.minDepth)).apply(i, BlendedStructure::new));
     final List<ResourceLocation> templates; final boolean underwater; final int ground;
     /** the most the ground under the structure may rise and fall (10th to 90th percentile, in blocks); -1 = any */
-    final int maxSpread;
+    final int maxSpread, minDepth;
 
-    public BlendedStructure(StructureSettings s, List<ResourceLocation> templates, boolean underwater, int ground, int maxSpread) { super(s); this.templates = templates; this.underwater = underwater; this.ground = ground; this.maxSpread = maxSpread; }
+    public BlendedStructure(StructureSettings s, List<ResourceLocation> templates, boolean underwater, int ground, int maxSpread, int minDepth) { super(s); this.templates = templates; this.underwater = underwater; this.ground = ground; this.maxSpread = maxSpread; this.minDepth = minDepth; }
 
     @Override public StructureType<?> type() { return BuddiesMod.BLENDED.get(); }
 
@@ -59,6 +60,10 @@ public class BlendedStructure extends Structure {
         if (maxSpread >= 0 && all.size() > 4) {                              // too steep a hillside for this one: try elsewhere
             List<Integer> s = new ArrayList<>(all); Collections.sort(s);
             if (s.get((int) (s.size() * .9)) - s.get((int) (s.size() * .1)) > maxSpread) return Optional.empty();
+        }
+        if (minDepth > 0 && !all.isEmpty()) {                                // sea ruins: the water here must be deep enough to cover them
+            List<Integer> s = new ArrayList<>(all); Collections.sort(s);
+            if (ctx.chunkGenerator().getSeaLevel() - s.get((int) (s.size() * .8)) < minDepth) return Optional.empty();
         }
         int mid = all.isEmpty() ? ctx.chunkGenerator().getBaseHeight(cx, cz, hm, ctx.heightAccessor(), ctx.randomState()) : median(all);
         int[] base = new int[T.nObj];
