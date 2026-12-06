@@ -1,4 +1,4 @@
-package com.popcorndaddy.gatekeeper.portal;
+package com.aof.buddies.gatekeeper.portal;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;

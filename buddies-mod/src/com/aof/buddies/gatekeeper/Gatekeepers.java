@@ -1,6 +1,7 @@
-package com.popcorndaddy.gatekeeper;
+package com.aof.buddies.gatekeeper;
 
-import com.popcorndaddy.gatekeeper.entity.GatekeeperEntity;
+import com.aof.buddies.BuddiesMod;
+import com.aof.buddies.gatekeeper.entity.GatekeeperEntity;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
@@ -8,18 +9,23 @@ import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.common.ForgeSpawnEggItem;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.MissingMappingsEvent;
 import net.minecraftforge.registries.RegistryObject;
 
-@Mod(GatekeeperMod.MODID)
-public class GatekeeperMod {
-    public static final String MODID = "aof_gatekeeper";
+/**
+ * The Ancient Gatekeeper, by popcorndaddy: the four-armed rune guardian who seals the End portal.
+ * He used to be his own mod (aof_gatekeeper, "AOF: The Gatekeeper"); he now lives in Buddies and Bosses.
+ * Worlds that met him under the old name keep him: his old ids are remapped to the new ones.
+ */
+public final class Gatekeepers {
+    public static final String MODID = BuddiesMod.MODID;
+    public static final String OLD_MODID = "aof_gatekeeper";
 
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, MODID);
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MODID);
@@ -48,22 +54,35 @@ public class GatekeeperMod {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(MODID, name)));
     }
 
-    public GatekeeperMod() {
-        IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
-        ENTITIES.register(bus);
-        ITEMS.register(bus);
-        SOUNDS.register(bus);
-        bus.addListener(this::attributes);
-        bus.addListener(this::creativeTabs);
+    private Gatekeepers() {}
+
+    public static void register(IEventBus modBus) {
+        ENTITIES.register(modBus);
+        ITEMS.register(modBus);
+        SOUNDS.register(modBus);
+        modBus.addListener(Gatekeepers::attributes);
+        modBus.addListener(Gatekeepers::creativeTabs);
+        MinecraftForge.EVENT_BUS.addListener(Gatekeepers::remapOldIds);
     }
 
-    private void attributes(EntityAttributeCreationEvent event) {
+    private static void attributes(EntityAttributeCreationEvent event) {
         event.put(GATEKEEPER.get(), GatekeeperEntity.createAttributes().build());
     }
 
-    private void creativeTabs(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
-            event.accept(GATEKEEPER_SPAWN_EGG);
+    private static void creativeTabs(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) event.accept(GATEKEEPER_SPAWN_EGG);
+    }
+
+    /** A world saved with the old mod: aof_gatekeeper:gatekeeper (and his egg) become aof_buddies:gatekeeper. */
+    private static void remapOldIds(MissingMappingsEvent event) {
+        for (MissingMappingsEvent.Mapping<EntityType<?>> m : event.getMappings(ForgeRegistries.Keys.ENTITY_TYPES, OLD_MODID)) {
+            if (m.getKey().getPath().equals("gatekeeper")) m.remap(GATEKEEPER.get());
+        }
+        for (MissingMappingsEvent.Mapping<Item> m : event.getMappings(ForgeRegistries.Keys.ITEMS, OLD_MODID)) {
+            if (m.getKey().getPath().equals("gatekeeper_spawn_egg")) m.remap(GATEKEEPER_SPAWN_EGG.get());
+        }
+        for (MissingMappingsEvent.Mapping<SoundEvent> m : event.getMappings(ForgeRegistries.Keys.SOUND_EVENTS, OLD_MODID)) {
+            m.ignore();
         }
     }
 }

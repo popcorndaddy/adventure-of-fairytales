@@ -1,8 +1,8 @@
-package com.popcorndaddy.gatekeeper.test;
+package com.aof.buddies.gatekeeper.test;
 
-import com.popcorndaddy.gatekeeper.GatekeeperMod;
-import com.popcorndaddy.gatekeeper.entity.GatekeeperEntity;
-import com.popcorndaddy.gatekeeper.portal.PortalData;
+import com.aof.buddies.gatekeeper.Gatekeepers;
+import com.aof.buddies.gatekeeper.entity.GatekeeperEntity;
+import com.aof.buddies.gatekeeper.portal.PortalData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -25,12 +25,12 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /** Automated in-game tests (run with: gradlew runGameTestServer). */
-@GameTestHolder(GatekeeperMod.MODID)
+@GameTestHolder(Gatekeepers.MODID)
 @PrefixGameTestTemplate(false)
 public class GatekeeperTests {
 
     private static GatekeeperEntity spawn(GameTestHelper h, int x, int z) {
-        return h.spawn(GatekeeperMod.GATEKEEPER.get(), x, 2, z);
+        return h.spawn(Gatekeepers.GATEKEEPER.get(), x, 2, z);
     }
 
     /** A survival test player standing at (x, z) in the arena (he only ever fights players). */
@@ -50,7 +50,7 @@ public class GatekeeperTests {
     }
 
     /** Dormant guardians ignore damage; once awakened he goes through the awakening + entrance and starts fighting. */
-    @GameTest(template = "arena", timeoutTicks = 400)
+    @GameTest(template = "gatekeeper_arena", timeoutTicks = 400)
     public static void awakensAndFights(GameTestHelper h) {
         GatekeeperEntity g = spawn(h, 12, 12);
         h.runAfterDelay(5, () -> {
@@ -71,7 +71,7 @@ public class GatekeeperTests {
     }
 
     /** In the fight he walks to a player and his attacks deal damage. */
-    @GameTest(template = "arena", timeoutTicks = 500)
+    @GameTest(template = "gatekeeper_arena", timeoutTicks = 500)
     public static void attacksHit(GameTestHelper h) {
         GatekeeperEntity g = spawn(h, 12, 8);
         net.minecraft.world.entity.player.Player p = player(h, 12, 17, 400);
@@ -81,7 +81,7 @@ public class GatekeeperTests {
     }
 
     /** He fights players only: a zombie beside the fight is never hit, and a zombie that strikes him is not targeted. */
-    @GameTest(template = "arena", timeoutTicks = 500)
+    @GameTest(template = "gatekeeper_arena", timeoutTicks = 500)
     public static void ignoresOtherMobs(GameTestHelper h) {
         GatekeeperEntity g = spawn(h, 12, 8);
         Zombie z = h.spawn(EntityType.ZOMBIE, 13, 2, 11);
@@ -102,7 +102,7 @@ public class GatekeeperTests {
     }
 
     /** Gravity well: a target 10 blocks away is dragged in during the 3-second channel, then thrown back out by the burst. */
-    @GameTest(template = "arena", timeoutTicks = 400)
+    @GameTest(template = "gatekeeper_arena", timeoutTicks = 400)
     public static void gravityWellPullsThenBursts(GameTestHelper h) {
         GatekeeperEntity g = spawn(h, 12, 6);
         net.minecraft.world.entity.player.Player stand = player(h, 12, 16, 400);
@@ -130,18 +130,18 @@ public class GatekeeperTests {
     }
 
     /** Mods that hand out random mob names (Villager Names) must not rename him. */
-    @GameTest(template = "arena", timeoutTicks = 40)
+    @GameTest(template = "gatekeeper_arena", timeoutTicks = 40)
     public static void keepsHisName(GameTestHelper h) {
         GatekeeperEntity g = spawn(h, 12, 12);
         g.setCustomName(net.minecraft.network.chat.Component.literal("Joanna"));
         h.assertFalse(g.hasCustomName(), "custom name should be ignored");
-        h.assertTrue(g.getDisplayName().getString().equals(net.minecraft.network.chat.Component.translatable("entity.aof_gatekeeper.gatekeeper").getString()),
+        h.assertTrue(g.getDisplayName().getString().equals(net.minecraft.network.chat.Component.translatable("entity.aof_buddies.gatekeeper").getString()),
                 "display name should stay the Gatekeeper's, was " + g.getDisplayName().getString());
         h.succeed();
     }
 
     /** At half health he enrages (rage animation, then enraged state). */
-    @GameTest(template = "arena", timeoutTicks = 400)
+    @GameTest(template = "gatekeeper_arena", timeoutTicks = 400)
     public static void enragesAtHalfHealth(GameTestHelper h) {
         GatekeeperEntity g = spawn(h, 12, 12);
         h.runAfterDelay(2, g::startAwakening);
@@ -150,7 +150,7 @@ public class GatekeeperTests {
     }
 
     /** Death plays out (~87 ticks), then he is removed and drops his loot. */
-    @GameTest(template = "arena", timeoutTicks = 400)
+    @GameTest(template = "gatekeeper_arena", timeoutTicks = 400)
     public static void diesAndDropsLoot(GameTestHelper h) {
         GatekeeperEntity g = spawn(h, 12, 12);
         h.runAfterDelay(2, g::startAwakening);
@@ -165,7 +165,7 @@ public class GatekeeperTests {
     }
 
     /** A ring of End portal frames is sealed while its guardian lives, and opens once he is defeated. */
-    @GameTest(template = "arena", timeoutTicks = 100)
+    @GameTest(template = "gatekeeper_arena", timeoutTicks = 100)
     public static void portalSeal(GameTestHelper h) {
         BlockPos c = new BlockPos(12, 2, 12);
         PortalData.get(h.getLevel()).forgetNear(h.absolutePos(c), 32);     // the test world persists between runs

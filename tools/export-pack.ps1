@@ -1,10 +1,11 @@
 ﻿# Exports the Adventures of Fairytale CurseForge instance as an importable CurseForge pack zip,
-# mirroring the folders of previous exports and bundling the Gatekeeper mod jar in overrides/mods.
+# mirroring the folders of previous exports. -ModJar optionally bundles one extra jar in overrides/mods (the Gatekeeper
+# used to be its own mod; he now lives in AOF: Buddies and Bosses, which the instance already has in mods).
 #   powershell -ExecutionPolicy Bypass -File tools\export-pack.ps1 -Version 1.1.0
 param(
     [string]$Instance = "C:\Users\richa\curseforge\minecraft\Instances\Adventures of Fairytale",
     [string]$Version = "1.2.1",
-    [string]$ModJar = "$PSScriptRoot\..\gatekeeper-mod\build\libs\aof_gatekeeper-1.1.1.jar",
+    [string]$ModJar = "",
     [string]$Out = "$PSScriptRoot\..\Adventures-of-Fairytale-$Version.zip"
 )
 $ErrorActionPreference = "Stop"
@@ -45,6 +46,6 @@ foreach ($item in @("config", "fancymenu_data", "kubejs", "patchouli_books", "re
         Add-File $src "overrides/$item"; $count++
     }
 }
-Add-File ([System.IO.Path]::GetFullPath($ModJar)) "overrides/mods/$([System.IO.Path]::GetFileName($ModJar))"; $count++
+if ($ModJar) { Add-File ([System.IO.Path]::GetFullPath($ModJar)) "overrides/mods/$([System.IO.Path]::GetFileName($ModJar))"; $count++ }
 $zip.Dispose()
 "EXPORTED $Out  ($count override files, $($manifest.files.Count) CurseForge mods, $([math]::Round((Get-Item $Out).Length / 1MB, 1)) MB)"

@@ -1,7 +1,7 @@
-package com.popcorndaddy.gatekeeper.entity;
+package com.aof.buddies.gatekeeper.entity;
 
-import com.popcorndaddy.gatekeeper.GatekeeperMod;
-import com.popcorndaddy.gatekeeper.portal.PortalData;
+import com.aof.buddies.gatekeeper.Gatekeepers;
+import com.aof.buddies.gatekeeper.portal.PortalData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -76,7 +76,7 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
     }
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-    private final ServerBossEvent bossEvent = new ServerBossEvent(Component.translatable("entity.aof_gatekeeper.gatekeeper"),
+    private final ServerBossEvent bossEvent = new ServerBossEvent(Component.translatable("entity.aof_buddies.gatekeeper"),
             BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_10);
     private Action action = Action.NONE;
     private int actionTicks, attackCooldown = 40, staggerCooldown, blockCooldown, gravityCooldown = 160;
@@ -174,7 +174,7 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
             }
             if (this.action == Action.BLOCK) {
                 amount *= 0.15f;
-                this.playSound(GatekeeperMod.SND_IMPACT.get(), 0.6f, 1.6f);
+                this.playSound(Gatekeepers.SND_IMPACT.get(), 0.6f, 1.6f);
             }
         }
         boolean result = super.hurt(source, amount);
@@ -192,12 +192,12 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
         if (!this.level().isClientSide) {
             this.action = Action.NONE;
             this.triggerAnim("main", "death");
-            this.playSound(GatekeeperMod.SND_SHRIEK.get(), 4.0f, 0.6f);
+            this.playSound(Gatekeepers.SND_SHRIEK.get(), 4.0f, 0.6f);
             if (this.guardedPortal != null && this.level() instanceof ServerLevel sl) {
                 PortalData.get(sl).markDefeated(this.guardedPortal);
                 for (ServerPlayer p : sl.players()) {
                     if (p.distanceToSqr(this) < 96 * 96) {
-                        p.displayClientMessage(Component.translatable("message.aof_gatekeeper.seal_broken"), false);
+                        p.displayClientMessage(Component.translatable("message.aof_buddies.seal_broken"), false);
                     }
                 }
             }
@@ -212,7 +212,7 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
         }
         if (this.deathTime == 66) {
             this.burst(ParticleTypes.EXPLOSION, this.position(), 4, 1.5);
-            this.playSound(GatekeeperMod.SND_IMPACT.get(), 3.0f, 0.7f);
+            this.playSound(Gatekeepers.SND_IMPACT.get(), 3.0f, 0.7f);
         }
         if (this.deathTime >= 87 && !this.level().isClientSide && !this.isRemoved()) {
             this.level().broadcastEntityEvent(this, (byte) 60);
@@ -238,7 +238,7 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
         if (this.phase() != PHASE_DORMANT) return;
         this.entityData.set(PHASE, PHASE_AWAKENING);
         this.entityData.set(AWAKE_TICKS, 0);
-        this.playSound(GatekeeperMod.SND_PORTAL.get(), 3.0f, 1.0f);
+        this.playSound(Gatekeepers.SND_PORTAL.get(), 3.0f, 1.0f);
     }
 
     @Override
@@ -278,9 +278,9 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
         LivingEntity target = this.getTarget();
         if (t > 67 && target != null) this.faceTarget(target, 6f);                 // head turns toward the player
         switch (t) {
-            case 29, 41 -> this.playSound(GatekeeperMod.SND_PULSE.get(), 2.5f, 1.0f); // additional arms unfold, fire ignites
-            case 73 -> this.playSound(GatekeeperMod.SND_DRAG.get(), 2.5f, 1.0f);      // the blade scrapes the stone
-            case 75 -> this.playSound(GatekeeperMod.SND_EYES.get(), 3.0f, 1.0f);
+            case 29, 41 -> this.playSound(Gatekeepers.SND_PULSE.get(), 2.5f, 1.0f); // additional arms unfold, fire ignites
+            case 73 -> this.playSound(Gatekeepers.SND_DRAG.get(), 2.5f, 1.0f);      // the blade scrapes the stone
+            case 75 -> this.playSound(Gatekeepers.SND_EYES.get(), 3.0f, 1.0f);
             case 107 -> this.entityData.set(EYES_OPEN, true);                         // the eyes open
             default -> { }
         }
@@ -294,7 +294,7 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
             this.setDeltaMovement(fwd.x, this.getDeltaMovement().y, fwd.z);
         }
         if (e == 27 || e == 49) this.stomp(this.localPoint(e == 27 ? 0.8 : -0.8, 0, 0.5), 2.8, 0, 0.6f);
-        if (e == 43) this.playSound(GatekeeperMod.SND_SHRIEK.get(), 4.0f, 0.8f);
+        if (e == 43) this.playSound(Gatekeepers.SND_SHRIEK.get(), 4.0f, 0.8f);
         if (e >= ENTRANCE_TICKS) {
             this.entityData.set(PHASE, PHASE_FIGHT);
             this.attackCooldown = 20;
@@ -314,7 +314,7 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
         }
         if (this.attackCooldown > 0) this.attackCooldown--;
         if (target == null || !target.isAlive()) {
-            if (this.tickCount % 200 == 0) this.playSound(GatekeeperMod.SND_AMBIENT.get(), 2.0f, 1.0f);
+            if (this.tickCount % 200 == 0) this.playSound(Gatekeepers.SND_AMBIENT.get(), 2.0f, 1.0f);
             return;
         }
         double dist = Math.sqrt(this.distanceToSqr(target));
@@ -339,7 +339,7 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
             this.startAction(a);
         }
         if (this.tickCount % 12 == 0 && this.getDeltaMovement().horizontalDistanceSqr() > 0.002) {
-            this.playSound(GatekeeperMod.SND_STEP.get(), 1.4f, 0.9f + this.random.nextFloat() * 0.2f);
+            this.playSound(Gatekeepers.SND_STEP.get(), 1.4f, 0.9f + this.random.nextFloat() * 0.2f);
             this.burst(ParticleTypes.CAMPFIRE_COSY_SMOKE, this.position(), 2, 0.6);
         }
     }
@@ -357,7 +357,7 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
         switch (this.action) {
             case OVERHEAD -> {
                 if (tracking && t < 20) this.faceTarget(target, 8f);
-                if (t == 14) this.playSound(GatekeeperMod.SND_WHOOSH.get(), 2.0f, 0.7f);
+                if (t == 14) this.playSound(Gatekeepers.SND_WHOOSH.get(), 2.0f, 0.7f);
                 if (t == 23) {
                     Vec3 hit = this.localPoint(0.2, 0, 4.0);
                     this.stomp(hit, 3.2, dmg * 1.4f, 1.6f);
@@ -367,11 +367,11 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
             }
             case SWEEP -> {
                 if (tracking && t < 10) this.faceTarget(target, 10f);
-                if (t == 11) this.playSound(GatekeeperMod.SND_WHOOSH.get(), 2.2f, 0.8f);
+                if (t == 11) this.playSound(Gatekeepers.SND_WHOOSH.get(), 2.2f, 0.8f);
                 if (t == 16) {
                     this.arcHit(6.5, 115, dmg, 1.8f);
                     this.shockwave(6.5);
-                    this.playSound(GatekeeperMod.SND_IMPACT.get(), 1.6f, 1.1f);
+                    this.playSound(Gatekeepers.SND_IMPACT.get(), 1.6f, 1.1f);
                 }
             }
             case MULTI -> {
@@ -380,11 +380,11 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
                 if (t == 16) this.pointHit(this.localPoint(1.8, 2.5, 3.4), 2.4, dmg * 0.55f, 0.8f);     // left claw
                 if (t == 20) this.pointHit(this.localPoint(1.0, 1.6, 3.8), 2.2, dmg * 0.75f, 1.4f);     // rune fist
                 if (t == 41) { this.arcHit(6.0, 100, dmg * 0.85f, 1.5f); this.shockwave(5.5); }        // sword finisher
-                if (t == 6 || t == 14 || t == 19 || t == 37) this.playSound(GatekeeperMod.SND_WHOOSH.get(), 1.6f, 1.0f);
+                if (t == 6 || t == 14 || t == 19 || t == 37) this.playSound(Gatekeepers.SND_WHOOSH.get(), 1.6f, 1.0f);
             }
             case RAGE -> {
                 if (t == 19) {
-                    this.playSound(GatekeeperMod.SND_SHRIEK.get(), 5.0f, 0.7f);
+                    this.playSound(Gatekeepers.SND_SHRIEK.get(), 5.0f, 0.7f);
                     this.entityData.set(ENRAGED, true);
                     this.shockwave(8.0);
                     for (LivingEntity e : this.nearby(this.position(), 8.0)) {
@@ -416,11 +416,11 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
      */
     private void tickGravityWell(int t, @Nullable LivingEntity target, float dmg) {
         if (t < GW_OPEN && target != null && target.isAlive()) this.faceTarget(target, 8f);
-        if (t == 6) this.playSound(GatekeeperMod.SND_WHOOSH.get(), 2.0f, 0.6f);
+        if (t == 6) this.playSound(Gatekeepers.SND_WHOOSH.get(), 2.0f, 0.6f);
         if (t == GW_OPEN) {
             Vec3 tip = this.localPoint(0.2, 0, 1.4);
-            this.playSound(GatekeeperMod.SND_IMPACT.get(), 2.5f, 0.6f);
-            this.playSound(GatekeeperMod.SND_PORTAL.get(), 3.0f, 0.7f);
+            this.playSound(Gatekeepers.SND_IMPACT.get(), 2.5f, 0.6f);
+            this.playSound(Gatekeepers.SND_PORTAL.get(), 3.0f, 0.7f);
             this.burst(ParticleTypes.REVERSE_PORTAL, tip, 40, 0.6);
             this.burst(ParticleTypes.CAMPFIRE_COSY_SMOKE, tip, 8, 0.6);
         }
@@ -442,7 +442,7 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
                 if (dist < 3.5 && t % 20 == 0) e.hurt(this.damageSources().indirectMagic(this, this), 2.0f);
             }
             if (t % 2 == 0) this.gravityWellParticles(t);
-            if ((t - GW_OPEN) % 20 == 0) this.playSound(GatekeeperMod.SND_PULSE.get(), 2.5f, 0.6f + 0.15f * (t - GW_OPEN) / 20f);
+            if ((t - GW_OPEN) % 20 == 0) this.playSound(Gatekeepers.SND_PULSE.get(), 2.5f, 0.6f + 0.15f * (t - GW_OPEN) / 20f);
         }
         if (t == GW_BURST) {
             for (LivingEntity e : this.nearby(this.position(), GW_BURST_RADIUS)) {
@@ -456,8 +456,8 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
             this.burst(ParticleTypes.EXPLOSION_EMITTER, this.position().add(0, 2.5, 0), 1, 0);
             this.burst(ParticleTypes.REVERSE_PORTAL, this.position().add(0, 3, 0), 120, 2.5);
             this.burst(ParticleTypes.DRAGON_BREATH, this.position().add(0, 1, 0), 60, 3.0);
-            this.playSound(GatekeeperMod.SND_IMPACT.get(), 4.0f, 0.5f);
-            this.playSound(GatekeeperMod.SND_SHRIEK.get(), 3.5f, 0.9f);
+            this.playSound(Gatekeepers.SND_IMPACT.get(), 4.0f, 0.5f);
+            this.playSound(Gatekeepers.SND_SHRIEK.get(), 3.5f, 0.9f);
         }
     }
 
@@ -545,8 +545,8 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
         }
         this.burst(ParticleTypes.CAMPFIRE_COSY_SMOKE, c, 12, r * 0.5);
         this.burst(ParticleTypes.REVERSE_PORTAL, c, 30, r * 0.5);
-        this.playSound(GatekeeperMod.SND_STEP.get(), 2.5f, 0.8f);
-        if (dmg > 0) this.playSound(GatekeeperMod.SND_IMPACT.get(), 3.0f, 0.9f);
+        this.playSound(Gatekeepers.SND_STEP.get(), 2.5f, 0.8f);
+        if (dmg > 0) this.playSound(Gatekeepers.SND_IMPACT.get(), 3.0f, 0.9f);
     }
 
     private void shockwave(double r) {
@@ -569,9 +569,9 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
         this.level().playSound(null, this.getX(), this.getY(), this.getZ(), sound, SoundSource.HOSTILE, volume, pitch);
     }
 
-    @Override protected SoundEvent getAmbientSound() { return this.phase() == PHASE_FIGHT ? GatekeeperMod.SND_AMBIENT.get() : null; }
+    @Override protected SoundEvent getAmbientSound() { return this.phase() == PHASE_FIGHT ? Gatekeepers.SND_AMBIENT.get() : null; }
     @Override public int getAmbientSoundInterval() { return 240; }
-    @Override protected SoundEvent getHurtSound(DamageSource s) { return GatekeeperMod.SND_PULSE.get(); }
+    @Override protected SoundEvent getHurtSound(DamageSource s) { return Gatekeepers.SND_PULSE.get(); }
     @Override protected SoundEvent getDeathSound() { return null; }
     @Override protected float getSoundVolume() { return 2.0f; }
 
@@ -603,7 +603,7 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
     @Override
     public void setCustomName(@Nullable Component name) {
         super.setCustomName(null);
-        this.bossEvent.setName(Component.translatable("entity.aof_gatekeeper.gatekeeper"));
+        this.bossEvent.setName(Component.translatable("entity.aof_buddies.gatekeeper"));
     }
 
     @Override @Nullable public Component getCustomName() { return null; }
@@ -638,7 +638,7 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
 
     /** Spawn a dormant guardian at `pos`, facing `facePos`, guarding `portal`. */
     public static GatekeeperEntity spawnGuardian(ServerLevel level, BlockPos pos, Vec3 facePos, @Nullable BlockPos portal) {
-        GatekeeperEntity g = GatekeeperMod.GATEKEEPER.get().create(level);
+        GatekeeperEntity g = Gatekeepers.GATEKEEPER.get().create(level);
         if (g == null) return null;
         double dx = facePos.x - (pos.getX() + 0.5), dz = facePos.z - (pos.getZ() + 0.5);
         float yaw = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90f;

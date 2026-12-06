@@ -9,7 +9,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 ART = sys.argv[sys.argv.index("--") + 1]          # gatekeeper-art folder
-ASSETS = sys.argv[sys.argv.index("--") + 2]       # mod assets/aof_gatekeeper folder
+ASSETS = sys.argv[sys.argv.index("--") + 2]       # mod assets/aof_buddies folder (the Gatekeeper lives in Buddies and Bosses now)
 bpy.ops.wm.open_mainfile(filepath=os.path.join(ART, "gatekeeper_stage3.blend"))
 scene = bpy.context.scene
 rig = bpy.data.objects["Gatekeeper_Rig"]

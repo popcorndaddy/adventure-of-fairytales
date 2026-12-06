@@ -34,5 +34,19 @@
   "item.aof_buddies.sworn_knight_spawn_egg": "Sworn Sword Spawn Egg",
   "item.aof_buddies.deserter_spawn_egg": "Deserter Spawn Egg",
   "entity.aof_buddies.butterfly": "Butterfly",
-  "item.aof_buddies.butterfly_spawn_egg": "Butterfly Spawn Egg"
+  "item.aof_buddies.butterfly_spawn_egg": "Butterfly Spawn Egg",
+  "entity.aof_buddies.gatekeeper": "The Ancient Gatekeeper",
+  "item.aof_buddies.gatekeeper_spawn_egg": "Ancient Gatekeeper Spawn Egg",
+  "message.aof_buddies.guardian_appears": "Something ancient stirs before the portal...",
+  "message.aof_buddies.sealed": "The Gatekeeper's seal holds. Defeat him first.",
+  "message.aof_buddies.seal_broken": "The Ancient Gatekeeper has fallen. The portal's seal is broken.",
+  "subtitles.aof_buddies.gatekeeper.ambient": "Gatekeeper drones",
+  "subtitles.aof_buddies.gatekeeper.pulse": "Runes pulse",
+  "subtitles.aof_buddies.gatekeeper.shriek": "Gatekeeper roars",
+  "subtitles.aof_buddies.gatekeeper.step": "Heavy footstep",
+  "subtitles.aof_buddies.gatekeeper.impact": "Ground shatters",
+  "subtitles.aof_buddies.gatekeeper.whoosh": "Greatsword swings",
+  "subtitles.aof_buddies.gatekeeper.drag": "Blade scrapes stone",
+  "subtitles.aof_buddies.gatekeeper.eyes": "Eyes ignite",
+  "subtitles.aof_buddies.gatekeeper.portal": "Portal flickers"
 }

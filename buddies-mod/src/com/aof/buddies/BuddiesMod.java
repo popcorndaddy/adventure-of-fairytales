@@ -120,6 +120,7 @@ public class BuddiesMod {
         STRUCTURE_PIECES.register(bus);
         ITEMS.register(bus);
         SOUNDS.register(bus);
+        com.aof.buddies.gatekeeper.Gatekeepers.register(bus);   // the Ancient Gatekeeper (popcorndaddy), formerly AOF: The Gatekeeper
         TABS.register(bus);
         bus.addListener(this::attributes);
         bus.addListener(this::spawns);

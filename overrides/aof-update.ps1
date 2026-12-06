@@ -31,7 +31,7 @@ $Fetch = [ordered]@{
   '887484' = @('7786445', 'xaeros_waystones_compatibility-1.1 - 1.20.1.jar', 'xaeros_waystones_compatibility-*.jar')
 }
 # mods the pack has dropped: moved aside (to mods-replaced) so they don't load next to their replacement
-$Retired = @{ 'journeymap-*.jar' = "the pack uses Xaero's maps now" }
+$Retired = @{ 'journeymap-*.jar' = "the pack uses Xaero's maps now"; 'aof_gatekeeper-*.jar' = "the Gatekeeper is part of AOF: Buddies and Bosses now" }
 $Stamp = Join-Path $Instance '.aof-update-files.txt'                                   # files this updater installed
 $ShaFile = Join-Path $Instance '.aof-update-commit.txt'                                 # commit last installed
 $Log = Join-Path $Instance 'logs\aof-update.log'

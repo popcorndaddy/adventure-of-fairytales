@@ -4,12 +4,16 @@ A Forge 1.20.1 adventure modpack (Forge 47.4.28, 338 CurseForge mods, 12 GB RAM 
 **The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals), plus two mods of our own: **Mystical Bees** and **AOF: Buddies and Bosses**.
 
 ## Play it
-- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.16.3.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
+- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.17.0.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
 - **Keep an existing install up to date:** run **Update Pack.bat** in the instance folder, then restart Minecraft. It copies everything in `overrides/` (scripts, configs, and our own mod jars in `overrides/mods/`) and replaces older versions of our mods.
 
 To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
+
+## New in 1.17.0
+
+- **The Gatekeeper moved into Buddies and Bosses.** *AOF: The Gatekeeper* is no longer a separate mod: popcorndaddy's Ancient Gatekeeper (model, animations, textures, sounds, loot, the End portal seal) now lives in **AOF: Buddies and Bosses 1.22.0**, unchanged. Worlds where he already appeared keep him: his old ids are carried over to the new ones. Update Pack.bat moves the old `aof_gatekeeper` jar aside (into mods-replaced).
 
 ## New in 1.16.3
 
@@ -343,6 +347,7 @@ A pass over every structure:
 - **Cleanup:** leftover configs from removed mods are gone.
 
 ## The Ancient Gatekeeper
+- Made by popcorndaddy. Part of **AOF: Buddies and Bosses** since 1.17.0 (he used to be his own mod, *AOF: The Gatekeeper*).
 - **Where:** the first time you come near an End portal (vanilla stronghold frames or End Remastered's ancient portal frames), he appears dormant in front of it.
 - **The seal:** while he lives, no eye can be placed in that portal's frames ("The Gatekeeper's seal holds").
 - **The awakening:** come within 20 blocks (or strike him). His extra arms unfold, his head turns, his blade scrapes the stone throwing sparks, his eyes ignite, and he steps forward and roars. The boss bar appears.
@@ -391,9 +396,8 @@ A KubeJS boss (`overrides/kubejs/*/bosses/`) who comes out of newly lit Nether p
 | `manifest.json`, `modlist.html` | the CurseForge mod list (project + file IDs) and the readable list |
 | `overrides/` | everything copied on top of the mods: `config/`, `kubejs/` (story, boss route, the Withered Sentinel), `mods/` (our own mod jars), `patchouli_books/`, resource and shader packs |
 | `Adventures-of-Fairytale-1.11.0.zip` | the importable pack. |
-| `gatekeeper-mod/` | the Ancient Gatekeeper mod source (Forge + GeckoLib). `gradlew build`; tests with `gradlew runGameTestServer`. |
-| `gatekeeper-art/` | the Gatekeeper's Blender model, rig, animations, videos, Unity export and pipeline |
-| `buddies-mod/` | AOF: Buddies and Bosses source and assets (Forge + GeckoLib): the Bunny Courier, the Leafy Traveler and the Gate Knight. `bb2geo.py` converts Blockbench models to GeckoLib. |
+| `buddies-mod/gatekeeper-art/` | the Gatekeeper's Blender model, rig, animations, videos, Unity export and pipeline (his code is in `buddies-mod/src/com/aof/buddies/gatekeeper`) |
+| `buddies-mod/` | AOF: Buddies and Bosses source and assets (Forge + GeckoLib): the Bunny Courier, the Leafy Traveler, the Gate Knight and the Ancient Gatekeeper. `bb2geo.py` converts Blockbench models to GeckoLib. |
 | `mysticalbees-mod/` | Mystical Bees source and assets (Forge; Mystical Agriculture, Productive Bees, Jade, Iron's Spellbooks) |
 | `dev/` | work files that aren't part of the pack |
 | `tools/export-pack.ps1` | re-exports the CurseForge instance as a pack zip |

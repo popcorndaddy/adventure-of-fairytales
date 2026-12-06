@@ -1,7 +1,7 @@
-package com.popcorndaddy.gatekeeper.portal;
+package com.aof.buddies.gatekeeper.portal;
 
-import com.popcorndaddy.gatekeeper.GatekeeperMod;
-import com.popcorndaddy.gatekeeper.entity.GatekeeperEntity;
+import com.aof.buddies.gatekeeper.Gatekeepers;
+import com.aof.buddies.gatekeeper.entity.GatekeeperEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -26,7 +26,7 @@ import java.util.Set;
  * are still on their way in). He wakes when he sees them. Until he is defeated the portal is sealed: no eye can be
  * placed in its frames. He only ever fights players and never breaks blocks.
  */
-@Mod.EventBusSubscriber(modid = GatekeeperMod.MODID)
+@Mod.EventBusSubscriber(modid = Gatekeepers.MODID)
 public class PortalGuard {
     private static final Set<ResourceLocation> FRAMES = Set.of(
             new ResourceLocation("minecraft", "end_portal_frame"),
@@ -122,8 +122,8 @@ public class PortalGuard {
         }
         if (data.isDefeated(portal)) return;
         event.setCanceled(true);
-        event.getEntity().displayClientMessage(Component.translatable("message.aof_gatekeeper.sealed"), true);
-        level.playSound(null, event.getPos(), GatekeeperMod.SND_PULSE.get(), net.minecraft.sounds.SoundSource.BLOCKS, 1.0f, 0.6f);
+        event.getEntity().displayClientMessage(Component.translatable("message.aof_buddies.sealed"), true);
+        level.playSound(null, event.getPos(), Gatekeepers.SND_PULSE.get(), net.minecraft.sounds.SoundSource.BLOCKS, 1.0f, 0.6f);
     }
 
     @SuppressWarnings("unused")

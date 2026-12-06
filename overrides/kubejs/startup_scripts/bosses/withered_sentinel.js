@@ -375,15 +375,15 @@ function wsMinionsAlive(e) { let n = 0; wsNear(e, 64).forEach(x => { if (x.isAli
 // heavy-weapon sound layers (the Ancient Gatekeeper's formula: its whoosh and impact pitched low, plus a steel drag
 // on the wind-up), each with a vanilla layer underneath so it still sounds heavy if that mod is ever missing
 function sndWindup(e) {
-  wsCmd(e, 'playsound aof_gatekeeper:gatekeeper.drag hostile @a ~ ~ ~ 1.8 0.75')
+  wsCmd(e, 'playsound aof_buddies:gatekeeper.drag hostile @a ~ ~ ~ 1.8 0.75')
   wsCmd(e, 'playsound minecraft:item.armor.equip_netherite hostile @a ~ ~ ~ 1.4 0.5')
 }
 function sndSwing(e, pitch) {
-  wsCmd(e, `playsound aof_gatekeeper:gatekeeper.whoosh hostile @a ~ ~ ~ 2.4 ${pitch}`)
+  wsCmd(e, `playsound aof_buddies:gatekeeper.whoosh hostile @a ~ ~ ~ 2.4 ${pitch}`)
   wsCmd(e, `playsound minecraft:entity.player.attack.sweep hostile @a ~ ~ ~ 2.0 ${(pitch * 0.8).toFixed(2)}`)
 }
 function sndImpact(e, pitch, vol) {
-  wsCmd(e, `playsound aof_gatekeeper:gatekeeper.impact hostile @a ~ ~ ~ ${vol || 2.6} ${pitch}`)
+  wsCmd(e, `playsound aof_buddies:gatekeeper.impact hostile @a ~ ~ ~ ${vol || 2.6} ${pitch}`)
   wsCmd(e, `playsound minecraft:entity.iron_golem.attack hostile @a ~ ~ ~ 1.6 ${(pitch * 0.8).toFixed(2)}`)
 }
 

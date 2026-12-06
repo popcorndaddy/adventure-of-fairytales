@@ -1,7 +1,7 @@
-package com.popcorndaddy.gatekeeper.client;
+package com.aof.buddies.gatekeeper.client;
 
-import com.popcorndaddy.gatekeeper.GatekeeperMod;
-import com.popcorndaddy.gatekeeper.entity.GatekeeperEntity;
+import com.aof.buddies.gatekeeper.Gatekeepers;
+import com.aof.buddies.gatekeeper.entity.GatekeeperEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -23,11 +23,11 @@ public class GatekeeperRenderer extends GeoEntityRenderer<GatekeeperEntity> {
         return 0f;                                   // he collapses with his own death animation, not the vanilla tip-over
     }
 
-    @Mod.EventBusSubscriber(modid = GatekeeperMod.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+    @Mod.EventBusSubscriber(modid = Gatekeepers.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     public static class Registration {
         @SubscribeEvent
         public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-            event.registerEntityRenderer(GatekeeperMod.GATEKEEPER.get(), GatekeeperRenderer::new);
+            event.registerEntityRenderer(Gatekeepers.GATEKEEPER.get(), GatekeeperRenderer::new);
         }
     }
 }
