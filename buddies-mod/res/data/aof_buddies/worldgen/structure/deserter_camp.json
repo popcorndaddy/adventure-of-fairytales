@@ -7,5 +7,6 @@
   "templates": [
     "aof_buddies:camps/deserter_camp"
   ],
-  "ground": 2
+  "ground": 2,
+  "max_spread": 10
 }

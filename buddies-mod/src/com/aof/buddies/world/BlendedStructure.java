@@ -19,10 +19,13 @@ public class BlendedStructure extends Structure {
     public static final Codec<BlendedStructure> CODEC = RecordCodecBuilder.create(i -> i.group(settingsCodec(i),
             ResourceLocation.CODEC.listOf().fieldOf("templates").forGetter(s -> s.templates),
             Codec.BOOL.optionalFieldOf("underwater", false).forGetter(s -> s.underwater),
-            Codec.INT.optionalFieldOf("ground", -1).forGetter(s -> s.ground)).apply(i, BlendedStructure::new));
+            Codec.INT.optionalFieldOf("ground", -1).forGetter(s -> s.ground),
+            Codec.INT.optionalFieldOf("max_spread", -1).forGetter(s -> s.maxSpread)).apply(i, BlendedStructure::new));
     final List<ResourceLocation> templates; final boolean underwater; final int ground;
+    /** the most the ground under the structure may rise and fall (10th to 90th percentile, in blocks); -1 = any */
+    final int maxSpread;
 
-    public BlendedStructure(StructureSettings s, List<ResourceLocation> templates, boolean underwater, int ground) { super(s); this.templates = templates; this.underwater = underwater; this.ground = ground; }
+    public BlendedStructure(StructureSettings s, List<ResourceLocation> templates, boolean underwater, int ground, int maxSpread) { super(s); this.templates = templates; this.underwater = underwater; this.ground = ground; this.maxSpread = maxSpread; }
 
     @Override public StructureType<?> type() { return BuddiesMod.BLENDED.get(); }
 
@@ -52,6 +55,10 @@ public class BlendedStructure extends Structure {
             long key = BlockPos.asLong(wx, 0, wz);
             int h = memo.computeIfAbsent(key, kk -> ctx.chunkGenerator().getBaseHeight(wx, wz, hm, ctx.heightAccessor(), ctx.randomState()));
             L.add(h); all.add(h);
+        }
+        if (maxSpread >= 0 && all.size() > 4) {                              // too steep a hillside for this one: try elsewhere
+            List<Integer> s = new ArrayList<>(all); Collections.sort(s);
+            if (s.get((int) (s.size() * .9)) - s.get((int) (s.size() * .1)) > maxSpread) return Optional.empty();
         }
         int mid = all.isEmpty() ? ctx.chunkGenerator().getBaseHeight(cx, cz, hm, ctx.heightAccessor(), ctx.randomState()) : median(all);
         int[] base = new int[T.nObj];
