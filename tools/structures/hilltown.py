@@ -628,11 +628,11 @@ def build(name, seed=None):
         T['castle_mat'] = {k: ([V(x) if ':' in x else x for x in v] if isinstance(v, list) else (V(v) if ':' in v else v)) for k, v in EXTRA[name]['castle_mat'].items()}
     seed = seed if seed is not None else sum(map(ord, name)) + 7
     w = (build_hill if KINDS[name] == 'hill' else build_crag)(name, T, seed)
-    # four house chests in every city hold one of that city's own journals
+    # two house chests in every city hold one of that city's own journals
     homes = [i for i, c in enumerate(w.chests) if c[3] == 'house']
     w.rnd.shuffle(homes)
     if T['ruin'] > 0: homes = [i for i in homes if w.g[w.chests[i][0], w.chests[i][1], w.chests[i][2]] == ID['chest']]   # only chests that survived the fall
-    for i in homes[:4]:
+    for i in homes[:2]:
         x, y, z, _ = w.chests[i]; w.chests[i] = (x, y, z, f'{name}_journal')
     return w
 

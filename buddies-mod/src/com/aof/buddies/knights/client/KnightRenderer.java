@@ -22,6 +22,25 @@ public class KnightRenderer extends HumanoidMobRenderer<KnightEntity, PlayerMode
         addLayer(new HumanoidArmorLayer<>(this, new HumanoidModel<>(c.bakeLayer(ModelLayers.PLAYER_INNER_ARMOR)),
                 new HumanoidModel<>(c.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR)), c.getModelManager()));
     }
+    /** Arms posed like a player's: drawing a bow, winding or holding a crossbow, or just holding what he carries. */
+    @Override
+    public void render(KnightEntity e, float yaw, float pt, com.mojang.blaze3d.vertex.PoseStack ps, net.minecraft.client.renderer.MultiBufferSource buf, int light) {
+        PlayerModel<KnightEntity> m = getModel();
+        net.minecraft.world.item.ItemStack main = e.getMainHandItem(), off = e.getOffhandItem();
+        HumanoidModel.ArmPose mp = main.isEmpty() ? HumanoidModel.ArmPose.EMPTY : HumanoidModel.ArmPose.ITEM;
+        boolean usingMain = e.isUsingItem() && e.getUsedItemHand() == net.minecraft.world.InteractionHand.MAIN_HAND;
+        if (main.getItem() instanceof net.minecraft.world.item.BowItem && usingMain) mp = HumanoidModel.ArmPose.BOW_AND_ARROW;
+        else if (main.getItem() instanceof net.minecraft.world.item.CrossbowItem) {
+            if (usingMain) mp = HumanoidModel.ArmPose.CROSSBOW_CHARGE;
+            else if (net.minecraft.world.item.CrossbowItem.isCharged(main)) mp = HumanoidModel.ArmPose.CROSSBOW_HOLD;
+        }
+        HumanoidModel.ArmPose op = off.isEmpty() ? HumanoidModel.ArmPose.EMPTY : HumanoidModel.ArmPose.ITEM;
+        if (mp.isTwoHanded()) op = off.isEmpty() ? HumanoidModel.ArmPose.EMPTY : HumanoidModel.ArmPose.ITEM;
+        if (e.getMainArm() == net.minecraft.world.entity.HumanoidArm.RIGHT) { m.rightArmPose = mp; m.leftArmPose = op; }
+        else { m.leftArmPose = mp; m.rightArmPose = op; }
+        super.render(e, yaw, pt, ps, buf, light);
+    }
+
     @Override
     public ResourceLocation getTextureLocation(KnightEntity e) {
         return e.kind() == KnightEntity.Kind.DESERTER ? DESERTER[Math.floorMod(e.skin(), 2)] : KNIGHT[Math.floorMod(e.skin(), 4)];

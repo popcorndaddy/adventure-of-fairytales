@@ -83,6 +83,11 @@ public class KnightEntity extends PathfinderMob {
     @Nullable private net.minecraft.core.BlockPos post;
     private boolean guardPending;   // placed by a structure as a guard: takes up its post where it stands
     CompoundTag offer;          // the bounty this knight is offering, until someone accepts it
+    private final java.util.List<ItemStack> food = new java.util.ArrayList<>();   // food his owner gave him, eaten when he's hurt
+    static final int FOOD_CAP = 64;
+    private boolean eating, ateIt;
+    private ItemStack stashedOffhand = ItemStack.EMPTY;   // his shield, put away while he eats
+    private int eatCooldown;
 
     public KnightEntity(EntityType<? extends KnightEntity> type, Level level) {
         super(type, level);
@@ -110,7 +115,11 @@ public class KnightEntity extends PathfinderMob {
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
-        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, true));
+        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, true) {
+            @Override public boolean canUse() { return !ranged() && !eating && super.canUse(); }
+            @Override public boolean canContinueToUse() { return !ranged() && !eating && super.canContinueToUse(); }
+        });
+        goalSelector.addGoal(2, new Shoot());
         goalSelector.addGoal(3, new FollowOwner());
         goalSelector.addGoal(4, new ReturnToPost());
         goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, .8) {
@@ -175,6 +184,7 @@ public class KnightEntity extends PathfinderMob {
         EquipmentSlot sl = LivingEntity.getEquipmentSlotForItem(s);
         if (sl.getType() == EquipmentSlot.Type.ARMOR) return s.getItem() instanceof net.minecraft.world.item.ArmorItem ? sl : null;
         if (sl == EquipmentSlot.OFFHAND) return sl;                                       // shields
+        if (s.getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem) return EquipmentSlot.MAINHAND;   // bows and crossbows
         return s.getAttributeModifiers(EquipmentSlot.MAINHAND).containsKey(Attributes.ATTACK_DAMAGE) ? EquipmentSlot.MAINHAND : null;
     }
 
@@ -206,11 +216,162 @@ public class KnightEntity extends PathfinderMob {
             if (!ie.isAlive() || ie.getOwner() == null || !ie.getOwner().getUUID().equals(owner)) continue;
             ItemStack s = ie.getItem().copy();
             String nm = s.getHoverName().getString();
+            if (s.isEdible() && slotFor(s) == null) {
+                int took = stow(s);
+                if (took > 0) {
+                    if (s.isEmpty()) ie.discard(); else ie.setItem(s);
+                    level().playSound(null, blockPosition(), SoundEvents.BUNDLE_INSERT, getSoundSource(), .8f, 1);
+                    Player p = ownerPlayer();
+                    if (p != null) p.displayClientMessage(Component.literal(name() + " packs away " + took + " " + nm + ". (" + foodCount() + " food carried)").withStyle(ChatFormatting.GRAY), true);
+                    return;
+                }
+                continue;
+            }
             if (accept(s, ie.getOwner() instanceof Player p ? p : null)) {
                 if (s.isEmpty()) ie.discard(); else ie.setItem(s);
                 Player p = ownerPlayer();
                 if (p != null) p.displayClientMessage(Component.literal(name() + " takes up the " + nm + ".").withStyle(ChatFormatting.GRAY), true);
                 return;
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------- food: he carries what you give him and eats when hurt
+
+    int foodCount() { int n = 0; for (ItemStack f : food) n += f.getCount(); return n; }
+
+    /** Packs food away (up to FOOD_CAP items); returns how many he took, shrinking the stack. */
+    int stow(ItemStack s) {
+        int room = FOOD_CAP - foodCount(), took = 0;
+        if (room <= 0 || !s.isEdible()) return 0;
+        for (ItemStack f : food) {
+            if (room <= 0) break;
+            if (ItemStack.isSameItemSameTags(f, s) && f.getCount() < f.getMaxStackSize()) {
+                int k = Math.min(Math.min(room, s.getCount()), f.getMaxStackSize() - f.getCount());
+                f.grow(k); s.shrink(k); room -= k; took += k;
+            }
+        }
+        if (room > 0 && !s.isEmpty()) { int k = Math.min(room, s.getCount()); food.add(s.split(k)); took += k; }
+        return took;
+    }
+
+    /** Low on health and carrying food: puts his shield away, eats like a player would, and puts it back. */
+    private void maybeEat() {
+        if (eatCooldown > 0) eatCooldown--;
+        if (eating) {
+            if (!isUsingItem()) {                                   // finished, or interrupted
+                if (ateIt) {
+                    for (java.util.Iterator<ItemStack> it = food.iterator(); it.hasNext(); ) {
+                        ItemStack f = it.next(); if (ItemStack.isSameItemSameTags(f, lastFood)) { f.shrink(1); if (f.isEmpty()) it.remove(); break; }
+                    }
+                }
+                setItemSlot(EquipmentSlot.OFFHAND, stashedOffhand); stashedOffhand = ItemStack.EMPTY;
+                eating = false; ateIt = false; eatCooldown = 40;
+            }
+            return;
+        }
+        if (food.isEmpty() || eatCooldown > 0) return;
+        float h = getHealth() / getMaxHealth();
+        if (h > .5f || (getTarget() != null && h > .3f && random.nextInt(4) != 0)) return;
+        if (isUsingItem()) { if (h <= .35f && getUsedItemHand() == InteractionHand.MAIN_HAND) stopUsingItem(); else return; }   // badly hurt: lowers the bow to eat
+        // the most filling thing he has
+        ItemStack best = null; int bestN = -1;
+        for (ItemStack f : food) {
+            var fp = f.getFoodProperties(this);
+            int n = fp == null ? 0 : fp.getNutrition();
+            if (n > bestN) { best = f; bestN = n; }
+        }
+        if (best == null) return;
+        lastFood = best.copyWithCount(1);
+        stashedOffhand = getOffhandItem().copy();
+        setItemSlot(EquipmentSlot.OFFHAND, lastFood.copy());
+        eating = true; ateIt = false;
+        startUsingItem(InteractionHand.OFF_HAND);
+    }
+    private ItemStack lastFood = ItemStack.EMPTY;
+
+    @Override
+    protected void completeUsingItem() {
+        boolean food_ = eating && getUseItem().isEdible();
+        var fp = food_ ? getUseItem().getFoodProperties(this) : null;
+        super.completeUsingItem();
+        if (food_ && fp != null) {
+            ateIt = true;
+            heal(fp.getNutrition() * 1.5f + fp.getNutrition() * fp.getSaturationModifier() * 2f);
+            level().playSound(null, blockPosition(), SoundEvents.PLAYER_BURP, getSoundSource(), .5f, .9f + random.nextFloat() * .2f);
+        }
+    }
+
+    // ---------------------------------------------------------------- bows and crossbows
+
+    boolean ranged() { return getMainHandItem().getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem; }
+    boolean crossbow() { return getMainHandItem().getItem() instanceof net.minecraft.world.item.CrossbowItem; }
+
+    @Override
+    public ItemStack getProjectile(ItemStack weapon) {
+        return weapon.getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem ? new ItemStack(Items.ARROW) : super.getProjectile(weapon);
+    }
+
+    /** Looses an arrow at the target the way a player would: it arcs, it uses the weapon's enchantments, it wears the weapon. */
+    void loose(LivingEntity t, float power, float speed) {
+        Player o = ownerPlayer();
+        if (o != null) {                                            // don't shoot through the person he's sworn to
+            var from = getEyePosition(); var to = t.getEyePosition(); var at = o.position().add(0, 1, 0);
+            var d = to.subtract(from); double len = d.length(), k = at.subtract(from).dot(d) / (len * len);
+            if (k > 0 && k < 1 && from.add(d.scale(k)).distanceTo(at) < 1.2) return;
+        }
+        ItemStack weapon = getMainHandItem();
+        net.minecraft.world.entity.projectile.AbstractArrow a = net.minecraft.world.entity.projectile.ProjectileUtil.getMobArrow(this, new ItemStack(Items.ARROW), power);
+        if (weapon.getItem() instanceof net.minecraft.world.item.BowItem bow) a = bow.customArrow(a);
+        double dx = t.getX() - getX(), dy = t.getY(.3333) - a.getY(), dz = t.getZ() - getZ(), h = Math.sqrt(dx * dx + dz * dz);
+        a.shoot(dx, dy + h * .2, dz, speed, 3);
+        a.pickup = net.minecraft.world.entity.projectile.AbstractArrow.Pickup.DISALLOWED;
+        level().addFreshEntity(a);
+        level().playSound(null, blockPosition(), crossbow() ? SoundEvents.CROSSBOW_SHOOT : SoundEvents.ARROW_SHOOT, getSoundSource(), 1, 1 / (random.nextFloat() * .4f + .8f));
+        weapon.hurtAndBreak(1, this, e -> e.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+    }
+
+    /** With a bow: keeps his distance, draws, and looses. With a crossbow: winds it, holds it loaded, and fires. */
+    private class Shoot extends Goal {
+        private int seen, wait;
+        Shoot() { setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
+        @Override public boolean canUse() { LivingEntity t = getTarget(); return t != null && t.isAlive() && ranged() && !eating; }
+        @Override public boolean canContinueToUse() { return canUse(); }
+        @Override public boolean requiresUpdateEveryTick() { return true; }
+        @Override public void start() { setAggressive(true); seen = 0; wait = 10; }
+        @Override public void stop() { setAggressive(false); if (isUsingItem() && !eating) stopUsingItem(); getNavigation().stop(); }
+        @Override public void tick() {
+            LivingEntity t = getTarget();
+            if (t == null) return;
+            boolean see = getSensing().hasLineOfSight(t);
+            seen = see ? Math.max(0, seen) + 1 : Math.min(0, seen) - 1;
+            double d = distanceToSqr(t);
+            if (d > 14 * 14 || seen < -20) getNavigation().moveTo(t, 1.1);
+            else {
+                getNavigation().stop();
+                if (d < 5 * 5) getMoveControl().strafe(-.5f, random.nextBoolean() ? .3f : -.3f);   // backs off from anything that gets close
+            }
+            getLookControl().setLookAt(t, 30, 30);
+            lookAt(t, 30, 30);
+            ItemStack w = getMainHandItem();
+            if (!crossbow()) {
+                if (isUsingItem()) {
+                    if (seen < -40) stopUsingItem();
+                    else if (see && getTicksUsingItem() >= 20) { stopUsingItem(); loose(t, net.minecraft.world.item.BowItem.getPowerForTime(20), 1.6f * 1.9f); wait = 12 + random.nextInt(8); }
+                } else if (--wait <= 0 && seen > 0) startUsingItem(InteractionHand.MAIN_HAND);
+                return;
+            }
+            if (!net.minecraft.world.item.CrossbowItem.isCharged(w)) {
+                if (!isUsingItem()) startUsingItem(InteractionHand.MAIN_HAND);
+                else if (getTicksUsingItem() >= net.minecraft.world.item.CrossbowItem.getChargeDuration(w)) {
+                    stopUsingItem();
+                    net.minecraft.world.item.CrossbowItem.setCharged(w, true);
+                    level().playSound(null, blockPosition(), SoundEvents.CROSSBOW_LOADING_END, getSoundSource(), 1, 1);
+                    wait = 8 + random.nextInt(10);
+                }
+            } else if (see && --wait <= 0) {
+                loose(t, 1f, 3.15f);
+                net.minecraft.world.item.CrossbowItem.setCharged(w, false);
             }
         }
     }
@@ -239,6 +400,7 @@ public class KnightEntity extends PathfinderMob {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (kind() != Kind.DESERTER) maybeEat();
         if (tickCount % 10 == 0 && owner == null && staying() && post != null && getTarget() != null
                 && getTarget().distanceToSqr(post.getX() + .5, post.getY(), post.getZ() + .5) > 256) setTarget(null);   // guards don't leave their post for long
         if (tickCount % 10 != 0 || kind() != Kind.SWORN || owner == null) return;
@@ -262,6 +424,9 @@ public class KnightEntity extends PathfinderMob {
 
     @Override
     public void die(DamageSource src) {
+        if (eating) { setItemSlot(EquipmentSlot.OFFHAND, stashedOffhand); stashedOffhand = ItemStack.EMPTY; eating = false; }
+        if (!level().isClientSide) for (ItemStack f : food) spawnAtLocation(f);
+        food.clear();
         Player p = ownerPlayer();
         if (p != null && !level().isClientSide) p.sendSystemMessage(Component.literal(name() + " has fallen.").withStyle(ChatFormatting.GRAY));
         super.die(src);
@@ -274,7 +439,9 @@ public class KnightEntity extends PathfinderMob {
         @Override public boolean canUse() { return staying() && getTarget() == null && away(); }
         // guards with no owner also hold their posts
         @Override public boolean canContinueToUse() { return canUse(); }
-        @Override public void tick() { if (tickCount % 10 == 0) getNavigation().moveTo(post.getX() + .5, post.getY(), post.getZ() + .5, 1); }
+        private int repath;
+        @Override public void start() { repath = 0; }
+        @Override public void tick() { if (--repath <= 0) { repath = 10; getNavigation().moveTo(post.getX() + .5, post.getY(), post.getZ() + .5, 1); } }
         @Override public void stop() { getNavigation().stop(); }
     }
 
@@ -285,11 +452,20 @@ public class KnightEntity extends PathfinderMob {
             return p != null && !staying() && getTarget() == null && distanceToSqr(p) > 36;
         }
         @Override public boolean canContinueToUse() { Player p = ownerPlayer(); return p != null && !staying() && distanceToSqr(p) > 9 && getTarget() == null; }
+        // the goal selector only ticks this every other game tick, so it keeps its own clock: walking, not teleporting
+        private int repath, stuck;
+        @Override public void start() { repath = 0; stuck = 0; }
         @Override public void tick() {
             Player p = ownerPlayer();
             if (p == null) return;
             getLookControl().setLookAt(p, 10, getMaxHeadXRot());
-            if (distanceToSqr(p) > 576 && p.onGround()) {           // 24 blocks behind: catch up
+            double d2 = distanceToSqr(p);
+            if (--repath <= 0) {
+                repath = 5;
+                double speed = d2 > 144 ? 1.45 : d2 > 49 ? 1.25 : 1.05;      // jogs to catch up, walks alongside
+                if (!getNavigation().moveTo(p, speed)) stuck++; else stuck = 0;
+            }
+            if ((d2 > 1024 || (d2 > 256 && stuck > 6)) && p.onGround()) {   // 32 blocks behind, or no path for a while: catch up
                 for (int i = 0; i < 10; i++) {
                     double x = p.getX() + random.nextInt(5) - 2, z = p.getZ() + random.nextInt(5) - 2;
                     if (level().noCollision(KnightEntity.this, getBoundingBox().move(x - getX(), p.getY() - getY(), z - getZ()))) {
@@ -297,7 +473,6 @@ public class KnightEntity extends PathfinderMob {
                     }
                 }
             }
-            if (tickCount % 10 == 0) getNavigation().moveTo(p, 1.2);
         }
         @Override public void stop() { getNavigation().stop(); }
     }
@@ -330,7 +505,11 @@ public class KnightEntity extends PathfinderMob {
                     .append(button("Hire for " + HIRE_COST + " emeralds", "/aofknight hire " + getUUID(), "Takes " + HIRE_COST + " emeralds from your inventory")));
         } else if (owner.equals(p.getUUID())) {
             ItemStack held = p.getMainHandItem();
-            if (!p.isShiftKeyDown() && slotFor(held) != null) {
+            if (!p.isShiftKeyDown() && held.isEdible() && slotFor(held) == null) {
+                int took = stow(held);
+                p.sendSystemMessage(took > 0 ? say(new String[]{"Much obliged. I'll save it for when I need it.", "Good. A knight marches on his stomach.", "I'll eat when the fighting's done. Or before, if it goes badly."}[random.nextInt(3)])
+                        .append(Component.literal(" (" + foodCount() + " food carried)").withStyle(ChatFormatting.GRAY)) : say("My pack's full."));
+            } else if (!p.isShiftKeyDown() && slotFor(held) != null) {
                 accept(held, p);
                 p.sendSystemMessage(say(new String[]{"Fine steel. I'll put it to use.", "My thanks. I'll bring it back to you, one way or another.", "That'll serve."}[random.nextInt(3)]));
             } else if (p.isShiftKeyDown()) {
@@ -339,7 +518,7 @@ public class KnightEntity extends PathfinderMob {
                 getNavigation().stop();
                 p.sendSystemMessage(say(staying() ? "I'll hold this post until you call." : "With you."));
             } else {
-                p.sendSystemMessage(say("At your side. ").append(Component.literal((int) getHealth() + "/" + (int) getMaxHealth() + " health. Sneak-talk to have me hold a post or follow; hand me gear or throw it at my feet to arm me. ").withStyle(ChatFormatting.GRAY))
+                p.sendSystemMessage(say("At your side. ").append(Component.literal((int) getHealth() + "/" + (int) getMaxHealth() + " health. Carrying " + foodCount() + " food. Sneak-talk to have me hold a post or follow; hand me gear, a bow or crossbow, or food, or throw it at my feet. ").withStyle(ChatFormatting.GRAY))
                         .append(button("Dismiss", "/aofknight dismiss " + getUUID(), "Release him from your service. He gives back any gear you gave him.")));
             }
         } else {
@@ -378,6 +557,10 @@ public class KnightEntity extends PathfinderMob {
         if (offer != null) t.put("Offer", offer);
         t.putInt("Given", given);
         if (post != null) t.putLong("Post", post.asLong());
+        net.minecraft.nbt.ListTag fl = new net.minecraft.nbt.ListTag();
+        for (ItemStack f : food) fl.add(f.save(new CompoundTag()));
+        t.put("Food", fl);
+        if (eating) t.put("Stashed", stashedOffhand.save(new CompoundTag()));
     }
     @Override public void readAdditionalSaveData(CompoundTag t) {
         super.readAdditionalSaveData(t);
@@ -387,6 +570,9 @@ public class KnightEntity extends PathfinderMob {
         given = t.getInt("Given");
         post = t.contains("Post") ? net.minecraft.core.BlockPos.of(t.getLong("Post")) : null;
         if (t.getBoolean("GuardPost") && post == null) guardPending = true;
+        food.clear();
+        for (var e : t.getList("Food", 10)) { ItemStack f = ItemStack.of((CompoundTag) e); if (!f.isEmpty()) food.add(f); }
+        if (t.contains("Stashed")) setItemSlot(EquipmentSlot.OFFHAND, ItemStack.of(t.getCompound("Stashed")));   // saved mid-meal: shield back on
     }
     @Override public boolean removeWhenFarAway(double d) { return false; }
     @Override protected boolean shouldDespawnInPeaceful() { return kind() == Kind.DESERTER; }
