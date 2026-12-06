@@ -115,6 +115,7 @@ public class BuddiesMod {
 
     public BuddiesMod() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+        com.aof.buddies.cavedweller.CaveDwellers.init(bus);   // the Cave Dweller (deep caves only, very rare)
         ENTITIES.register(bus);
         STRUCTURE_TYPES.register(bus);
         STRUCTURE_PIECES.register(bus);

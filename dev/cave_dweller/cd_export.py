@@ -1,0 +1,264 @@
+"""Cave Dweller: the user's Meshy model -> GeckoLib block model (geo.json + painted texture + glowmask) + Blockbench .bbmodel.
+
+The decimated mesh (data/mesh.npz, from cd_dump.py) is split per bone (cd_rig.py), each part is filled into 1-px voxels,
+merged greedily into boxes (fully buried faces dropped) and every visible face is painted by projecting the model's own
+texture (nearest surface point -> its UV -> Image_0, bilinear). Bright purple texels (the eyes) also go into the glowmask.
+
+Coordinates: Blender px (x, y, z), front = -Y  ->  geo file (x, z, y), front = north (-z). Same mapping as the Sentinel.
+py -3 cd_export.py <assets_dir> [bbmodel_out]"""
+import sys, os, json, math, base64, io, uuid
+import numpy as np
+from scipy import ndimage
+from scipy.spatial import cKDTree
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from cd_rig import B, assign
+
+ASSETS = os.path.abspath(sys.argv[1])
+BBOUT = sys.argv[2] if len(sys.argv) > 2 else None
+NAME = "cave_dweller"
+VOX = 2.0 / 3.0              # box grid, px (finer than a pixel: the maw and teeth survive)
+TPX = 6                      # texels per model px (4 per voxel edge)
+R4 = lambda v: round(float(v), 4)
+
+d = np.load(os.path.join(HERE, "data", "mesh.npz"))
+V, T, UV = d["V"].astype(np.float64), d["T"], d["UV"].astype(np.float64)
+W3 = V[T]                                                    # (n,3,3)
+C = W3.mean(1)
+A = assign(C)
+rng = np.random.default_rng(5)
+
+# ------------------------------------------------------------------ dense surface samples (for voxels and for painting)
+e1 = W3[:, 1] - W3[:, 0]; e2 = W3[:, 2] - W3[:, 0]
+area = 0.5 * np.linalg.norm(np.cross(e1, e2), axis=1)
+k = np.minimum(np.ceil(area / 0.02).astype(int) + 1, 200)
+rep = np.repeat(np.arange(len(W3)), k)
+u = rng.random(len(rep)); v = rng.random(len(rep)); fl = u + v > 1; u[fl] = 1 - u[fl]; v[fl] = 1 - v[fl]
+SP = W3[rep, 0] + e1[rep] * u[:, None] + e2[rep] * v[:, None]
+SUV = UV[rep, 0] * (1 - u - v)[:, None] + UV[rep, 1] * u[:, None] + UV[rep, 2] * v[:, None]
+SB = A[rep]
+SP = np.concatenate([SP, W3.reshape(-1, 3)]); SUV = np.concatenate([SUV, UV.reshape(-1, 2)]); SB = np.concatenate([SB, np.repeat(A, 3)])
+print("samples", len(SP), "surface px^2", round(area.sum()), flush=True)
+tree = cKDTree(SP)
+
+# ------------------------------------------------------------------ voxels -> boxes per bone
+FACES = ("north", "south", "east", "west", "up", "down")
+boxes = []          # (bone, lo_b, hi_b (Blender px), hidden set)
+for b in [n for n in B if B[n][2]]:
+    P = SP[SB == b]
+    lo = np.floor(P.min(0) / VOX).astype(int) - 1
+    ijk = np.floor(P / VOX).astype(int) - lo
+    dims = ijk.max(0) + 2
+    occ = np.zeros(dims, bool); occ[ijk[:, 0], ijk[:, 1], ijk[:, 2]] = True
+    solid = ndimage.binary_fill_holes(occ)
+    lab, n = ndimage.label(solid)
+    if n > 1:
+        sz = ndimage.sum(solid, lab, range(1, n + 1))
+        solid &= np.isin(lab, 1 + np.nonzero(sz >= max(14, 0.04 * sz.max()))[0])   # loose bits would float when it moves
+    todo = solid.copy()
+    nb = 0
+    for (i0, j0, k0) in zip(*np.nonzero(solid)):
+        if not todo[i0, j0, k0]:
+            continue
+        i1 = i0 + 1
+        while i1 < dims[0] and todo[i1, j0, k0]:
+            i1 += 1
+        j1 = j0 + 1
+        while j1 < dims[1] and todo[i0:i1, j1, k0].all():
+            j1 += 1
+        k1 = k0 + 1
+        while k1 < dims[2] and todo[i0:i1, j0:j1, k1].all():
+            k1 += 1
+        todo[i0:i1, j0:j1, k0:k1] = False
+        hide = set()
+        # Blender axes: x -> file x (west=+x, east=-x), y -> file z (north=-y), z -> file y (up=+z)
+        for ax, a0, a1, neg, pos in ((0, i0, i1, "east", "west"), (1, j0, j1, "north", "south"), (2, k0, k1, "down", "up")):
+            for nm, edge in ((neg, a0 - 1), (pos, a1)):
+                if edge < 0 or edge >= dims[ax]:
+                    continue
+                sl = [slice(i0, i1), slice(j0, j1), slice(k0, k1)]; sl[ax] = edge
+                if solid[tuple(sl)].all():
+                    hide.add(nm)
+        if len(hide) == 6:
+            continue
+        mn = (np.array([i0, j0, k0]) + lo) * VOX; mx = (np.array([i1, j1, k1]) + lo) * VOX
+        boxes.append((b, mn, mx, hide)); nb += 1
+    print("bone", b, "voxels", int(solid.sum()), "boxes", nb, flush=True)
+print("TOTAL boxes", len(boxes), flush=True)
+
+# ------------------------------------------------------------------ atlas
+faces_all = []
+for bi, (b, mn, mx, hide) in enumerate(boxes):
+    sx, sy, sz = mx[0] - mn[0], mx[2] - mn[2], mx[1] - mn[1]          # file x, y(up), z(depth)
+    dims = {"north": (sx, sy), "south": (sx, sy), "east": (sz, sy), "west": (sz, sy), "up": (sx, sz), "down": (sx, sz)}
+    for f in FACES:
+        if f not in hide:
+            w, h = dims[f]
+            faces_all.append((bi, f, int(round(w * TPX)), int(round(h * TPX))))
+tot = sum((w + 1) * (h + 1) for _, _, w, h in faces_all)
+AW = 256
+while AW * AW < tot * 1.25:
+    AW *= 2
+AH = AW
+
+
+def pack(AW, AH):
+    x = y = rowh = 0; out = {}
+    for bi, f, w, h in sorted(faces_all, key=lambda q: (-q[3], -q[2])):
+        if x + w > AW:
+            x = 0; y += rowh; rowh = 0
+        if y + h > AH:
+            return None
+        out[(bi, f)] = (x, y, w, h); x += w + 1; rowh = max(rowh, h + 1)
+    return out, y + rowh
+
+
+r = pack(AW, AH)
+while r is None:
+    AH *= 2; r = pack(AW, AH)
+place, used = r
+while AH // 2 >= used and AH > AW // 2:
+    AH //= 2
+print("atlas", AW, "x", AH, "faces", len(faces_all), flush=True)
+
+# ------------------------------------------------------------------ paint
+tex = np.asarray(Image.open(os.path.join(HERE, "meshy", "Image_0.png")).convert("RGB"))
+TH, TW = tex.shape[:2]
+alb = np.zeros((AH, AW, 4), np.uint8)
+glw = np.zeros((AH, AW, 4), np.uint8)
+
+
+def face_frame(f, lo, hi):
+    """file-space box lo/hi -> (P0, U, V): texel (a, b) in [0,1]^2 lies at P0 + U*a + V*b (file px). Matches GeckoLib."""
+    x0, y0, z0 = lo; x1, y1, z1 = hi
+    if f == "north": return np.array([x0, y1, z0]), np.array([x1 - x0, 0, 0]), np.array([0, y0 - y1, 0])
+    if f == "south": return np.array([x1, y1, z1]), np.array([x0 - x1, 0, 0]), np.array([0, y0 - y1, 0])
+    if f == "east": return np.array([x0, y1, z1]), np.array([0, 0, z0 - z1]), np.array([0, y0 - y1, 0])
+    if f == "west": return np.array([x1, y1, z0]), np.array([0, 0, z1 - z0]), np.array([0, y0 - y1, 0])
+    if f == "up": return np.array([x0, y1, z1]), np.array([x1 - x0, 0, 0]), np.array([0, 0, z0 - z1])
+    return np.array([x0, y0, z0]), np.array([x1 - x0, 0, 0]), np.array([0, 0, z1 - z0])
+
+
+all_pts = []; all_idx = []
+for bi, (b, mn, mx, hide) in enumerate(boxes):
+    lo = np.array([mn[0], mn[2], mn[1]]); hi = np.array([mx[0], mx[2], mx[1]])
+    for f in FACES:
+        if (bi, f) not in place:
+            continue
+        x, y, w, h = place[(bi, f)]
+        P0, U, Vv = face_frame(f, lo, hi)
+        ii, jj = np.meshgrid((np.arange(w) + 0.5) / w, (np.arange(h) + 0.5) / h)
+        pf = P0 + U * ii[..., None] + Vv * jj[..., None]                   # file px
+        pb = pf[..., [0, 2, 1]].reshape(-1, 3)                             # Blender px
+        all_pts.append(pb)
+        yy, xx = np.meshgrid(np.arange(h) + y, np.arange(w) + x, indexing="ij")
+        all_idx.append(np.stack([yy.ravel(), xx.ravel()], 1))
+Pq = np.concatenate(all_pts); Iq = np.concatenate(all_idx)
+# every surface sample carries the model's own colour (bilinear); each texel takes its nearest sample's colour (no UV
+# blending across seams, which would speckle)
+t = tex.astype(np.float32)
+cx = lambda q: np.clip(q, 0, TW - 1); cy = lambda q: np.clip(q, 0, TH - 1)
+fx = (SUV[:, 0] % 1.0) * TW - 0.5; fy = (1 - (SUV[:, 1] % 1.0)) * TH - 0.5
+x0 = np.floor(fx).astype(int); y0 = np.floor(fy).astype(int); ax = (fx - x0)[:, None]; ay = (fy - y0)[:, None]
+SCOL = ((t[cy(y0), cx(x0)] * (1 - ax) + t[cy(y0), cx(x0 + 1)] * ax) * (1 - ay) + (t[cy(y0 + 1), cx(x0)] * (1 - ax) + t[cy(y0 + 1), cx(x0 + 1)] * ax) * ay)
+_, nn = tree.query(Pq, k=1)
+col = SCOL[nn]
+# a little darker and grimier than the source: it lives in the dark
+col = np.clip(col * 0.92, 0, 255)
+alb[Iq[:, 0], Iq[:, 1], :3] = col.astype(np.uint8); alb[Iq[:, 0], Iq[:, 1], 3] = 255
+r_, g_, b_ = col[:, 0], col[:, 1], col[:, 2]
+eye = (b_ > 70) & (b_ > g_ * 1.4) & (r_ > g_ * 1.15)
+gl = np.clip(col[eye] * 1.6 + 20, 0, 255)
+glw[Iq[eye, 0], Iq[eye, 1], :3] = gl.astype(np.uint8); glw[Iq[eye, 0], Iq[eye, 1], 3] = 255
+print("glow texels", int(eye.sum()), flush=True)
+
+# ------------------------------------------------------------------ geo.json
+bones_out = {}
+for n, (par, piv, segs) in B.items():
+    e = {"name": n, "pivot": [R4(piv[0]), R4(piv[2]), R4(piv[1])]}
+    if par:
+        e["parent"] = par
+    bones_out[n] = e
+for bi, (b, mn, mx, hide) in enumerate(boxes):
+    cube = {"origin": [R4(mn[0]), R4(mn[2]), R4(mn[1])], "size": [R4(mx[0] - mn[0]), R4(mx[2] - mn[2]), R4(mx[1] - mn[1])], "uv": {}}
+    for f in FACES:
+        if (bi, f) in place:
+            x, y, w, h = place[(bi, f)]
+            cube["uv"][f] = {"uv": [x / TPX, y / TPX], "uv_size": [w / TPX, h / TPX]}
+    bones_out[b].setdefault("cubes", []).append(cube)
+geo = {"format_version": "1.12.0", "minecraft:geometry": [{"description": {
+    "identifier": "geometry." + NAME, "texture_width": AW // TPX, "texture_height": AH // TPX,
+    "visible_bounds_width": 5, "visible_bounds_height": 3.5, "visible_bounds_offset": [0, 1.5, 0]},
+    "bones": list(bones_out.values())}]}
+for sub in ("geo", "textures/entity"):
+    os.makedirs(os.path.join(ASSETS, sub), exist_ok=True)
+json.dump(geo, open(os.path.join(ASSETS, "geo", NAME + ".geo.json"), "w"), separators=(",", ":"))
+Image.fromarray(alb, "RGBA").save(os.path.join(ASSETS, "textures/entity", NAME + ".png"), optimize=True)
+Image.fromarray(glw, "RGBA").save(os.path.join(ASSETS, "textures/entity", NAME + "_glowmask.png"), optimize=True)
+print("GEO", len(boxes), "cubes", AW, AH, flush=True)
+
+# ------------------------------------------------------------------ Blockbench project (bedrock entity, per-face UV)
+if BBOUT:
+    def uid(s):
+        return str(uuid.uuid5(uuid.NAMESPACE_URL, "aof/cave_dweller/" + s))
+    els = []; kids = {n: [] for n in B}
+    for bi, (b, mn, mx, hide) in enumerate(boxes):
+        o = [mn[0], mn[2], mn[1]]; s = [mx[0] - mn[0], mx[2] - mn[2], mx[1] - mn[1]]
+        frm = [-o[0] - s[0], o[1], o[2]]; to = [frm[0] + s[0], o[1] + s[1], o[2] + s[2]]
+        faces = {}
+        for f in FACES:
+            if (bi, f) in place:
+                x, y, w, h = place[(bi, f)]
+                uvb = [x / TPX, y / TPX, (x + w) / TPX, (y + h) / TPX]
+                if f in ("up", "down"):
+                    uvb = [uvb[2], uvb[3], uvb[0], uvb[1]]
+                faces[f] = {"uv": [R4(q) for q in uvb], "texture": 0}
+            else:
+                faces[f] = {"uv": [0, 0, 0, 0], "texture": None}
+        id_ = uid("c%d" % bi)
+        els.append({"name": b, "box_uv": False, "rescale": False, "locked": False, "render_order": "default", "allow_mirror_modeling": True,
+                    "from": [R4(q) for q in frm], "to": [R4(q) for q in to], "autouv": 0, "color": 0,
+                    "origin": [R4(-B[b][1][0]), R4(B[b][1][2]), R4(B[b][1][1])], "faces": faces, "type": "cube", "uuid": id_})
+        kids[b].append(id_)
+
+    def group(n):
+        piv = B[n][1]
+        ch = [group(c) for c in B if B[c][0] == n]
+        return {"name": n, "origin": [R4(-piv[0]), R4(piv[2]), R4(piv[1])], "rotation": [0, 0, 0], "color": 0, "uuid": uid("g" + n),
+                "export": True, "mirror_uv": False, "isOpen": n in ("root", "body", "chest"), "locked": False, "visibility": True,
+                "autouv": 0, "children": kids[n] + ch}
+
+    def b64(a):
+        bio = io.BytesIO(); Image.fromarray(a, "RGBA").save(bio, "PNG"); return "data:image/png;base64," + base64.b64encode(bio.getvalue()).decode()
+    anims = []
+    ap = os.path.join(ASSETS, "animations", NAME + ".animation.json")
+    if os.path.exists(ap):
+        for an, ad in json.load(open(ap))["animations"].items():
+            animators = {}
+            for bn, ch in ad.get("bones", {}).items():
+                kfs = []
+                for chan in ("rotation", "position"):
+                    if chan not in ch:
+                        continue
+                    for ts, val in ch[chan].items():
+                        vv = val["post"] if isinstance(val, dict) else val
+                        kfs.append({"channel": chan, "data_points": [{"x": str(vv[0]), "y": str(vv[1]), "z": str(vv[2])}],
+                                    "uuid": uid(an + bn + chan + ts), "time": float(ts), "color": -1, "interpolation": "linear"})
+                animators[uid("g" + bn)] = {"name": bn, "type": "bone", "keyframes": kfs}
+            anims.append({"uuid": uid("a" + an), "name": an, "loop": "loop" if ad.get("loop") is True else ("hold" if ad.get("loop") == "hold_on_last_frame" else "once"),
+                          "override": False, "length": ad.get("animation_length", 1), "snapping": 20, "selected": False,
+                          "anim_time_update": "", "blend_weight": "", "start_delay": "", "loop_delay": "", "animators": animators})
+    bb = {"meta": {"format_version": "4.10", "model_format": "bedrock", "box_uv": False},
+          "name": NAME, "model_identifier": NAME, "visible_box": [5, 3.5, 1.5], "variable_placeholders": "", "variable_placeholder_buttons": [],
+          "timeline_setups": [], "unhandled_root_fields": {},
+          "resolution": {"width": AW // TPX, "height": AH // TPX},
+          "elements": els, "outliner": [group("root")],
+          "textures": [{"path": "", "name": NAME + ".png", "folder": "", "namespace": "", "id": "0", "width": AW, "height": AH,
+                        "uv_width": AW // TPX, "uv_height": AH // TPX, "particle": False, "render_mode": "default", "render_sides": "auto",
+                        "frame_time": 1, "frame_order_type": "loop", "frame_order": "", "frame_interpolate": False, "visible": True,
+                        "internal": True, "saved": False, "uuid": uid("tex"), "source": b64(alb)}],
+          "animations": anims}
+    json.dump(bb, open(BBOUT, "w"))
+    print("BBMODEL", BBOUT, len(anims), "animations", flush=True)

@@ -4,12 +4,18 @@ A Forge 1.20.1 adventure modpack (Forge 47.4.28, 338 CurseForge mods, 12 GB RAM 
 **The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals), plus two mods of our own: **Mystical Bees** and **AOF: Buddies and Bosses**.
 
 ## Play it
-- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.18.2.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
+- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.19.0.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
 - **Keep an existing install up to date:** run **Update Pack.bat** in the instance folder, then restart Minecraft. It copies everything in `overrides/` (scripts, configs, and our own mod jars in `overrides/mods/`) and replaces older versions of our mods.
 
 To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
+
+## New in 1.19.0
+- **A new monster: the Cave Dweller.** A skinless, many-eyed crawler with a huge maw full of teeth and glowing purple eyes, built from popcorndaddy's own Meshy model. It has 70 health and hits hard (9 damage) with a two-claw slam.
+- **It only lives in caves, and it's very rare.** It spawns only underground in the Overworld: below y 40, out of sight of the sky, in the dark. Only a small share of spawn attempts even try, only 1 in 4 of those succeed, and never within 64 blocks of another Cave Dweller.
+- **It's meant to scare you.** It twitches and gapes while idle and crawls on all fours. When it first spots you it rears up and screams, and everyone within 20 blocks is plunged into Darkness. Then it runs you down. When it dies it thrashes and collapses.
+- A spawn egg is in the AOF: Buddies and Bosses creative tab. The Blockbench model is `dev/cave_dweller/cave_dweller.bbmodel`. Buddies & Bosses 1.24.0.
 
 ## New in 1.18.2
 - **The Ancient Gatekeeper is down to 300 health** (was 1200), so the fight is shorter. He still enrages at half health.

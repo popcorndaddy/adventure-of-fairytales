@@ -17,6 +17,7 @@ public final class ClientSetup {
         e.registerEntityRenderer(BuddiesMod.DESERTER.get(), com.aof.buddies.knights.client.KnightRenderer::new);
         e.registerEntityRenderer(BuddiesMod.SPAWN_MARKER.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         e.registerEntityRenderer(BuddiesMod.BUTTERFLY.get(), com.aof.buddies.butterfly.client.ButterflyRenderer::new);
+        e.registerEntityRenderer(com.aof.buddies.cavedweller.CaveDwellers.CAVE_DWELLER.get(), com.aof.buddies.cavedweller.client.CaveDwellerRenderer::new);
         BuddiesMod.LOG.info("AOF: Buddies and Bosses renderers registered");
     }
 

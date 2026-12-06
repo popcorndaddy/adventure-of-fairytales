@@ -48,5 +48,7 @@
   "subtitles.aof_buddies.gatekeeper.whoosh": "Greatsword swings",
   "subtitles.aof_buddies.gatekeeper.drag": "Blade scrapes stone",
   "subtitles.aof_buddies.gatekeeper.eyes": "Eyes ignite",
-  "subtitles.aof_buddies.gatekeeper.portal": "Portal flickers"
+  "subtitles.aof_buddies.gatekeeper.portal": "Portal flickers",
+  "entity.aof_buddies.cave_dweller": "Cave Dweller",
+  "item.aof_buddies.cave_dweller_spawn_egg": "Cave Dweller Spawn Egg"
 }
