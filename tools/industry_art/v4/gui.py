@@ -44,30 +44,56 @@ def txt(im, x, y, s, col=TXT, shadow=False):
     if shadow: d.text((x + 1, y + 1), s, font=FONT, fill=(62, 62, 62, 255))
     d.text((x, y), s, font=FONT, fill=col)
 
+FLAME = ["......#.......",
+         "......##......",
+         ".....##.....#.",
+         "..#..###...##.",
+         "..##.###..##..",
+         ".###.####.##..",
+         ".########.###.",
+         ".############.",
+         "##############",
+         "##############",
+         "##############",
+         ".############.",
+         ".############.",
+         "..##########.."]
+
 def flame(im, x, y, level):
-    """14 x 14 fuel gauge (our own flame shape): gray when empty, orange and yellow as it burns."""
-    rows = ["......##......", ".....####.....", ".....####.....", "....#####.....", "....######....", "...#######....",
-            "..#########...", "..#########...", ".###########..", ".###########..", ".###########..", "..#########...", "...#######....", "....#####....."]
-    for j, row in enumerate(rows):
-        for i, ch in enumerate(row):
-            if ch != "#": continue
+    """14 x 14 fuel gauge: separate tongues of fire, red at the edges, orange, then a yellow core. Gray when spent."""
+    on = lambda i, j: 0 <= j < 14 and 0 <= i < 14 and FLAME[j][i] == "#"
+    for j in range(14):
+        for i in range(14):
+            if not on(i, j): continue
+            depth = 0
+            while depth < 4 and all(on(i + dx, j + dy) for dx in range(-depth - 1, depth + 2) for dy in range(-depth - 1, depth + 2) if abs(dx) + abs(dy) <= depth + 1):
+                depth += 1
             lit = j >= 14 - level
-            col = ((255, 220, 60, 255) if j > 8 and 3 < i < 10 else (240, 120, 20, 255)) if lit else SLOT
-            im.putpixel((x + i, y + j), col)
+            if lit:
+                col = [(178, 40, 8), (236, 112, 18), (252, 186, 40), (255, 236, 120), (255, 250, 200)][min(depth, 4)]
+            else:
+                col = [(110, 110, 110), (128, 128, 128), (128, 128, 128), (128, 128, 128), (128, 128, 128)][min(depth, 4)]
+            im.putpixel((x + i, y + j), col + (255,))
+
+ARROW = ["..............#.......",
+         "..............##......",
+         "..............###.....",
+         "..............####....",
+         "###################...",
+         "####################..",
+         "###################...",
+         "..............####....",
+         "..............###.....",
+         "..............##......",
+         "..............#......."]
 
 def arrow(im, x, y, frac, down=False):
-    """22 x 13 progress arrow (our own shape): gray, fills white like vanilla's."""
-    shape = ["..........##..........", "..........###.........", "..........####........", "...............#......", "################......",
-             "#################.....", "##################....", "#################.....", "################......", "...............#......",
-             "..........####........", "..........###.........", "..........##.........."]
-    shape = ["..........##..........", "..........###.........", "..........####........", "###############.......", "################......",
-             "#################.....", "##################....", "#################.....", "################......", "###############.......",
-             "..........####........", "..........###.........", "..........##.........."]
-    for j, row in enumerate(shape):
+    """22 x 11 progress arrow: a slim shaft and a sharp head, gray, filling white left to right."""
+    for j, row in enumerate(ARROW):
         for i, ch in enumerate(row):
             if ch != "#": continue
             px, py = (x + i, y + j) if not down else (x + j, y + i)
-            im.putpixel((px, py), LT if i < frac * 18 else SLOT)
+            im.putpixel((px, py), LT if i < frac * 20 else SLOT)
 
 def player_inv(im, x0, y0, fill=None):
     txt(im, x0, y0 - 11, "Inventory")
@@ -105,7 +131,7 @@ def smelter(lanes, counts, burning=0.7, progress=0.55):
         slot(im, 55, 16, "raw_moonsilver")
         flame(im, 57, 36, int(14 * burning))
         slot(im, 55, 52, "ember_charge", count=12)
-        arrow(im, 79, 34, progress)
+        arrow(im, 80, 36, progress)
         slot(im, 111, 30, "moonsilver_ingot", big=True, count=3)
     else:
         for i in range(lanes):
@@ -127,7 +153,7 @@ def press(counts, die="crushing_die", progress=0.4):
     slot(im, 30, 20, "raw_emberstone", count=8)
     txt(im, 30, 41, "Die", TXT); slot(im, 48, 38, die)
     flame(im, 12, 22, 9); slot(im, 10, 38, "ember_charge", count=7)
-    arrow(im, 94, 30, progress)
+    arrow(im, 96, 34, progress)
     slot(im, 126, 26, "ember_dust", big=True, count=5)
     player_inv(im, 8, 84)
     upgrade_panel(im, 172, 4, counts, ("speed", "efficiency", "output"))
