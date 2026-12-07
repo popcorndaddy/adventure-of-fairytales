@@ -64,7 +64,9 @@ def moon_inlay(g, face):
                "...ww..."]
         for j, row in enumerate(sky):
             for i, ch in enumerate(row): g[4 + j][4 + i] = "E" if ch == "." else ch
-        g[4][11] = "t"; g[10][5] = "t"                    # two small stars
+        for (y, x), ch in (((3, 11), "q"), ((10, 3), "u")):  # two channel gems (the fork's two dye colours; example red + blue)
+            g[y][x] = g[y][x + 1] = g[y + 1][x] = g[y + 1][x + 1] = ch
+            g[y][x] = ch.upper()
     if face == "front":
         for y, x in ((10, 4), (13, 10), (12, 5)): g[y][x] = "t"
     if face == "side":
@@ -73,6 +75,7 @@ def moon_inlay(g, face):
 EXTRA = {
     "s": (122, 128, 138), "S": (78, 82, 92), "r": (200, 206, 214),                       # iron strap, its shadow, rivet
     "e": R["ember"][7], "y": R["ember"][5],                                               # ember glow core
+    "q": (176, 46, 38), "Q": (232, 104, 84), "u": (52, 72, 172), "U": (112, 140, 232),                        # channel gems (dye colours)
     "w": R["moon"][7], "m": R["moon"][5], "t": R["moon"][6], "d": R["moon"][2],                              # moonsilver crescent, edge, inlay
 }
 
