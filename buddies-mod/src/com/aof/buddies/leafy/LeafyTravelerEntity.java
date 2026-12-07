@@ -109,7 +109,13 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
-        goalSelector.addGoal(1, new SitWhenOrderedToGoal(this));
+        // Sit only when told to stay. Vanilla's goal also sits a tamed mob whenever its owner can't be found (offline,
+        // or in another dimension), which froze Organize mode the moment you left for the Nether or logged off.
+        goalSelector.addGoal(1, new SitWhenOrderedToGoal(this) {
+            @Override public boolean canUse() {
+                return isTame() && isOrderedToSit() && !isInWaterOrBubble() && onGround();
+            }
+        });
         goalSelector.addGoal(2, organizeGoal = new OrganizeChestsGoal(this));
         goalSelector.addGoal(3, new FollowOwnerGoal(this, 1.15, 6, 2, false) {
             @Override public boolean canUse() { return getMode() == Mode.FOLLOW && !isHiding() && super.canUse(); }

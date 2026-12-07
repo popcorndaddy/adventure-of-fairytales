@@ -191,7 +191,9 @@ public class OrganizeChestsGoal extends Goal {
                     BlockPos p = e.getKey();
                     if (Math.abs(p.getX() - centre.getX()) > r || Math.abs(p.getZ() - centre.getZ()) > r || Math.abs(p.getY() - centre.getY()) > 6) continue;
                     if (!isStorage(e.getValue()) || isLoot(e.getValue())) continue;
-                    if (!organize && !placed.contains(p)) continue;           // following you: only storage a player put down
+                    // following you: only storage a player put down, or one someone labelled with an item frame
+                    // (chests placed before this was tracked, or by machines, count once they're labelled)
+                    if (!organize && !placed.contains(p) && frameLabel(level, p) == null) continue;
                     IItemHandler h = handler(p);
                     if (h == null) continue;
                     Box b = new Box(p.asLong(), h);
@@ -367,9 +369,11 @@ public class OrganizeChestsGoal extends Goal {
         var item = s.getItem();
         var id = ForgeRegistries.ITEMS.getKey(item);
         String path = id == null ? "" : id.getPath();
+        // match whole words of the item's name: "ring" must not catch string, herring or a Create bearing
+        java.util.Set<String> w = new java.util.HashSet<>(java.util.Arrays.asList(path.split("_")));
         if (item instanceof net.minecraft.world.item.EnchantedBookItem || item instanceof net.minecraft.world.item.BookItem
                 || item instanceof net.minecraft.world.item.WritableBookItem || item instanceof net.minecraft.world.item.WrittenBookItem
-                || path.equals("paper") || path.contains("scroll") || path.contains("tome")) return "books";
+                || path.equals("paper") || w.contains("scroll") || w.contains("tome")) return "books";
         if (item instanceof net.minecraft.world.item.ArmorItem || item instanceof net.minecraft.world.item.ShieldItem
                 || item instanceof net.minecraft.world.item.ElytraItem || path.endsWith("_helmet") || path.endsWith("_chestplate")
                 || path.endsWith("_leggings") || path.endsWith("_boots")) return "armor";
@@ -380,17 +384,18 @@ public class OrganizeChestsGoal extends Goal {
                 || item instanceof net.minecraft.world.item.TridentItem || item instanceof net.minecraft.world.item.ArrowItem
                 || (s.isDamageableItem() && s.getAttributeModifiers(net.minecraft.world.entity.EquipmentSlot.MAINHAND)
                         .containsKey(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE))) return "weapons";
-        if (path.contains("ring") || path.contains("amulet") || path.contains("necklace") || path.contains("talisman")
-                || path.contains("charm") || path.contains("belt") || path.contains("trinket")) return "trinkets";
-        if (s.is(T_GEMS) || path.contains("gem") || path.contains("diamond") && !(item instanceof net.minecraft.world.item.BlockItem)
-                || path.equals("emerald") || path.contains("amethyst_shard") || path.contains("sapphire") || path.contains("ruby")) return "gems";
-        if (item instanceof net.minecraft.world.item.PotionItem || path.contains("potion") || path.contains("flask") || path.contains("elixir")) return "potions";
+        boolean block = item instanceof net.minecraft.world.item.BlockItem;
+        if (!block && (w.contains("ring") || w.contains("amulet") || w.contains("necklace") || w.contains("talisman")
+                || w.contains("charm") || w.contains("belt") || w.contains("trinket") || w.contains("pendant"))) return "trinkets";
+        if (s.is(T_GEMS) || !block && (w.contains("gem") || w.contains("diamond") || w.contains("sapphire") || w.contains("ruby"))
+                || path.equals("emerald") || path.equals("amethyst_shard")) return "gems";
+        if (item instanceof net.minecraft.world.item.PotionItem || w.contains("potion") || w.contains("flask") || w.contains("elixir")) return "potions";
         if (s.is(Tags.Items.INGOTS) || s.is(Tags.Items.NUGGETS) || s.is(Tags.Items.RAW_MATERIALS) || s.is(Tags.Items.ORES)
                 || s.is(Tags.Items.STORAGE_BLOCKS) || s.is(Tags.Items.DUSTS)) return "metals";
         if (s.isEdible()) return "food";
         if (s.is(Tags.Items.SEEDS) || s.is(Tags.Items.CROPS) || s.is(net.minecraft.tags.ItemTags.SAPLINGS) || s.is(net.minecraft.tags.ItemTags.FLOWERS)) return "farming";
         if (s.is(Tags.Items.BONES) || s.is(Tags.Items.STRING) || s.is(Tags.Items.GUNPOWDER) || s.is(Tags.Items.ENDER_PEARLS)
-                || s.is(Tags.Items.LEATHER) || s.is(Tags.Items.FEATHERS) || s.is(Tags.Items.SLIMEBALLS) || s.is(Tags.Items.RODS)
+                || s.is(Tags.Items.LEATHER) || s.is(Tags.Items.FEATHERS) || s.is(Tags.Items.SLIMEBALLS) || s.is(Tags.Items.RODS_BLAZE)
                 || path.equals("rotten_flesh") || path.equals("spider_eye") || path.equals("phantom_membrane")) return "mob_drops";
         if (item instanceof net.minecraft.world.item.BlockItem) {
             if (s.is(net.minecraft.tags.ItemTags.LOGS) || s.is(net.minecraft.tags.ItemTags.PLANKS) || s.is(net.minecraft.tags.ItemTags.WOODEN_SLABS)

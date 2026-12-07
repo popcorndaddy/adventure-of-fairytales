@@ -11,6 +11,12 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.19.4
+- **Leafy Travelers keep organizing when you're away.** He used to sit down and stop whenever his owner logged off or went to another dimension. Now he only sits when told to Stay.
+- **Better sorting.** String, fish and Create parts no longer end up in the trinkets chest, and sticks stay with your other materials.
+- **Item frames label chests.** Hang one on a chest to say what it's for; a following Leafy will also unpack into chests labelled this way, including ones placed before he started keeping track.
+- The Sorting Charm and Traveler's Staff tooltips now describe what he really does.
+
 ## New in 1.19.3
 - **The Cave Dweller now uses popcorndaddy's v2 Meshy model.** It has a brighter, cleaner texture with bolder red flesh, clearer bone spikes and a sharper eye band, converted the same smooth way. Same pose, so all his animations, his 70 health and his rare cave-only spawning are unchanged. Buddies & Bosses 1.24.3.
 
