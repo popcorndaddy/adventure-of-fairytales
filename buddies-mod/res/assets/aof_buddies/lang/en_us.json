@@ -56,5 +56,8 @@
   "message.aof_buddies.crate.poured": "Poured %s stacks into the crate",
   "message.aof_buddies.crate.nothing": "Nothing to pour, or the crate is full",
   "tooltip.aof_buddies.crate.unsure_1": "Leafy wasn't sure where this goes.",
-  "tooltip.aof_buddies.crate.unsure_2": "Put it in the right chest yourself and he'll remember."
+  "tooltip.aof_buddies.crate.unsure_2": "Put it in the right chest yourself and he'll remember.",
+  "message.aof_buddies.leafy.learned": "Leafy will remember where %s goes",
+  "message.aof_buddies.leafy.forgot": "Leafy forgot where %s goes (%s)",
+  "message.aof_buddies.leafy.forgot_all": "Leafy forgot all %s places he'd been taught"
 }

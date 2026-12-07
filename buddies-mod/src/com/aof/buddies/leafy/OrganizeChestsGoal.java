@@ -248,9 +248,27 @@ public class OrganizeChestsGoal extends Goal {
         return ItemHandlerHelper.insertItemStacked(b.h, s.copyWithCount(1), true).isEmpty();
     }
 
+    /** The chest a player taught him for this item, if it's in his area and has room. */
+    private Box learnedHome(ItemStack s, String k) {
+        ServerLevel level = (ServerLevel) leafy.level();
+        Long home = LeafyMemory.get(level).home(k);
+        if (home == null) return null;
+        for (Box b : boxes.values())
+            if (b.crate == null && LeafyMemory.sameStorage(level, home, b.pos) && room(b, s)) return b;
+        return null;
+    }
+
+    private boolean isLearnedHome(Box b, String k) {
+        ServerLevel level = (ServerLevel) leafy.level();
+        Long home = LeafyMemory.get(level).home(k);
+        return home != null && LeafyMemory.sameStorage(level, home, b.pos);
+    }
+
     /** The best place for a stack, never the chest it's leaving. */
     private Box place(ItemStack s, long from) {
         String cat = category(s), k = key(s);
+        Box taught = learnedHome(s, k);
+        if (taught != null && taught.pos != from) return taught;
         Box best = null; int bestFit = 0; double bestD = Double.MAX_VALUE;
         for (Box b : boxes.values()) {
             if (b.pos == from || b.crate != null) continue;
@@ -265,6 +283,9 @@ public class OrganizeChestsGoal extends Goal {
     /** True when the stack in this chest should move: the chest isn't for it and somewhere clearly better has room. */
     private Box betterPlace(Box here, ItemStack s) {
         String cat = category(s), k = key(s);
+        if (isLearnedHome(here, k)) return null;                  // where a player put it: it stays
+        Box taught = learnedHome(s, k);
+        if (taught != null && taught.pos != here.pos) return taught;
         if (here.isFor(cat)) return null;
         Long until = settled.get(k);
         if (until != null && until > leafy.level().getGameTime()) return null;
@@ -303,7 +324,7 @@ public class OrganizeChestsGoal extends Goal {
             String k = key(s);
             Long planned = homes.get(k);
             Box to = planned != null ? boxes.get(planned) : null;
-            if (to == null || fit(to, category(s), k) <= 0 || !room(to, s)) to = place(s, Long.MIN_VALUE);
+            if (to == null || to.crate != null || (fit(to, category(s), k) <= 0 && !isLearnedHome(to, k)) || !room(to, s)) to = place(s, Long.MIN_VALUE);
             if (to == null) {                                            // nowhere it belongs: never a random chest.
                 Box crate = crateBox();                                  // the crate's "unsure" row if there is one,
                 if (crate != null && room(crate, s)) to = crate;
@@ -378,7 +399,12 @@ public class OrganizeChestsGoal extends Goal {
             for (int i = 0; i < bp.getSlots(); i++) {
                 ItemStack s = bp.getStackInSlot(i);
                 if (s.isEmpty() || !Long.valueOf(here).equals(homes.get(key(s)))) continue;
-                if (move(bp, i, chest)) return true;
+                String k = key(s);
+                if (move(bp, i, chest)) {
+                    Box tb = boxes.get(here);
+                    if (tb == null || tb.crate == null) LeafyMemory.tracker(leafy.level()).leafyPut(k, here, leafy.level().getGameTime());
+                    return true;
+                }
             }
             return false;
         }

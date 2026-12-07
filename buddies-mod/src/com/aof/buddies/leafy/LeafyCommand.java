@@ -22,14 +22,36 @@ public final class LeafyCommand {
 
     @SubscribeEvent
     public static void register(RegisterCommandsEvent e) {
-        e.getDispatcher().register(Commands.literal("leafy").requires(src -> src.hasPermission(2))
-                .then(Commands.literal("debug").executes(ctx -> {
+        e.getDispatcher().register(Commands.literal("leafy")
+                .then(Commands.literal("forget")
+                        .then(Commands.literal("all").executes(ctx -> {
+                            int n = LeafyMemory.get(ctx.getSource().getLevel()).forget(null);
+                            ctx.getSource().sendSuccess(() -> Component.translatable("message.aof_buddies.leafy.forgot_all", n), true);
+                            return n;
+                        }))
+                        .then(Commands.argument("item", net.minecraft.commands.arguments.item.ItemArgument.item(e.getBuildContext())).executes(ctx -> {
+                            var item = net.minecraft.commands.arguments.item.ItemArgument.getItem(ctx, "item").getItem();
+                            String id = String.valueOf(ForgeRegistries.ITEMS.getKey(item));
+                            int n = LeafyMemory.get(ctx.getSource().getLevel()).forget(id);
+                            ctx.getSource().sendSuccess(() -> Component.translatable("message.aof_buddies.leafy.forgot", new ItemStack(item).getHoverName(), n), true);
+                            return n;
+                        })))
+                .then(Commands.literal("teach").requires(src -> src.hasPermission(2))      // for testing: record a lesson directly
+                        .then(Commands.argument("item", net.minecraft.commands.arguments.item.ItemArgument.item(e.getBuildContext()))
+                        .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).executes(ctx -> {
+                            var item = net.minecraft.commands.arguments.item.ItemArgument.getItem(ctx, "item").getItem();
+                            var pos = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(ctx, "pos");
+                            LeafyMemory.get(ctx.getSource().getLevel()).learn(String.valueOf(ForgeRegistries.ITEMS.getKey(item)), pos.asLong());
+                            ctx.getSource().sendSuccess(() -> Component.literal("taught " + ForgeRegistries.ITEMS.getKey(item) + " -> " + pos.toShortString()), false);
+                            return 1;
+                        }))))
+                .then(Commands.literal("debug").requires(src -> src.hasPermission(2)).executes(ctx -> {
                     var lvl = ctx.getSource().getLevel();
                     var all = lvl.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(LeafyTravelerEntity.class), x -> true);
                     for (var l : all) ctx.getSource().sendSuccess(() -> Component.literal(l.blockPosition().toShortString() + " " + l.debugState()), false);
                     return all.size();
                 }))
-                .then(Commands.literal("categories").executes(ctx -> {
+                .then(Commands.literal("categories").requires(src -> src.hasPermission(2)).executes(ctx -> {
                     List<String> lines = new ArrayList<>();
                     for (var item : ForgeRegistries.ITEMS) {
                         String cat;
