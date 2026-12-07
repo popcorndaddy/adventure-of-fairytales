@@ -23,12 +23,12 @@ SKIP = ('arena', 'gatekeeper_arena')
 
 # valuable -> (look-alike, fraction kept)
 VALUE = {
-    'minecraft:gold_block': ('minecraft:smooth_sandstone', .10), 'minecraft:raw_gold_block': ('minecraft:smooth_sandstone', .10),
+    'minecraft:gold_block': ('minecraft:honeycomb_block', .10), 'minecraft:raw_gold_block': ('minecraft:honeycomb_block', .10),
     'minecraft:diamond_block': ('minecraft:prismarine_bricks', .10), 'minecraft:emerald_block': ('minecraft:oxidized_copper', .10),
     'minecraft:iron_block': ('minecraft:smooth_stone', .12), 'minecraft:netherite_block': ('minecraft:polished_blackstone', .10),
     'minecraft:lapis_block': ('minecraft:blue_terracotta', .15),
     'minecraft:quartz_block': ('minecraft:white_concrete', .12), 'minecraft:smooth_quartz': ('minecraft:white_concrete', .12),
-    'minecraft:quartz_bricks': ('minecraft:calcite', .15), 'minecraft:chiseled_quartz_block': ('minecraft:calcite', .30),
+    'minecraft:quartz_bricks': ('minecraft:calcite', .15), 'minecraft:chiseled_quartz_block': ('minecraft:chiseled_stone_bricks', .30),
     'minecraft:quartz_pillar': ('minecraft:bone_block', .12), 'minecraft:quartz_stairs': ('minecraft:diorite_stairs', .15),
     'minecraft:smooth_quartz_stairs': ('minecraft:diorite_stairs', .15), 'minecraft:quartz_slab': ('minecraft:diorite_slab', .15),
     'minecraft:smooth_quartz_slab': ('minecraft:diorite_slab', .15),
@@ -47,32 +47,6 @@ RUIN = [('minecraft:cobweb', 4), ('minecraft:moss_carpet', 3), ('minecraft:cobbl
         ('minecraft:decorated_pot', 1), ('minecraft:gravel', 1), ('minecraft:skeleton_skull', .5), ('minecraft:bookshelf', 1), ('minecraft:stripped_oak_log', 1)]
 UNDER = [('minecraft:sea_pickle', 3), ('minecraft:decorated_pot', 2), ('minecraft:barrel', 2), ('minecraft:bookshelf', 1), ('minecraft:tube_coral_fan', 1),
          ('minecraft:brain_coral_fan', 1), ('minecraft:prismarine_slab', 2), ('minecraft:cracked_stone_bricks', 1), ('minecraft:seagrass', 2), ('minecraft:mossy_cobblestone', 1)]
-
-# themed rooms, built from the pack's own mods (ids checked against the installed jars)
-STORE = [('minecraft:barrel', 4), ('quark:crate', 3), ('supplementaries:sack', 3), ('quark:apple_crate', 1), ('quark:potato_crate', 1),
-         ('quark:carrot_crate', 1), ('quark:beetroot_crate', 1), ('minecraft:hay_block', 1), ('minecraft:decorated_pot', 1), ('quark:berry_sack', .5)]
-STUDY = [('mcwfurnitures:spruce_desk', 2), ('mcwfurnitures:spruce_chair', 1), ('mcwfurnitures:spruce_bookshelf', 2), ('irons_spellbooks:wisewood_bookshelf', 1),
-         ('traveloptics:duskwood_bookshelf', 1), ('supplementaries:globe', 1), ('irons_spellbooks:pedestal', 1), ('minecraft:chiseled_bookshelf', 1),
-         ('mcwfurnitures:spruce_bookshelf_drawer', 1), ('minecraft:bookshelf', 1)]
-ARCANE = [('irons_spellbooks:alchemist_cauldron', 1), ('irons_spellbooks:scroll_forge', 1), ('irons_spellbooks:arcane_anvil', 1), ('irons_spellbooks:pedestal', 1),
-          ('irons_spellbooks:wisewood_chiseled_bookshelf', 1), ('traveloptics:obsidian_bookshelf', 1), ('minecraft:brewing_stand', 1), ('irons_spellbooks:wisewood_bookshelf', 1),
-          ('mcwfurnitures:spruce_desk', 1), ('minecraft:barrel', 1)]
-WORKSHOP = [('create:depot', 1), ('create:andesite_casing', 2), ('create:brass_casing', 1), ('create:millstone', 1), ('create:basin', 1),
-            ('create:schematic_table', 1), ('create:cogwheel', 1.5), ('create:shaft', 1), ('minecraft:smithing_table', 1), ('minecraft:grindstone', 1),
-            ('minecraft:barrel', 1), ('quark:crate', 1), ('mcwfurnitures:spruce_counter', 1)]
-KITCHEN = [('mcwfurnitures:spruce_counter', 2), ('mcwfurnitures:spruce_kitchen_cabinet', 1), ('mcwfurnitures:spruce_drawer_counter', 1), ('minecraft:smoker', 1),
-           ('minecraft:barrel', 2), ('quark:potato_crate', 1), ('quark:carrot_crate', 1), ('supplementaries:sack', 1), ('minecraft:cauldron', 1)]
-ARMORY = [('irons_spellbooks:armor_pile', 2), ('minecraft:grindstone', 1), ('minecraft:smithing_table', 1), ('minecraft:fletching_table', 1),
-          ('minecraft:barrel', 2), ('minecraft:target', 1), ('quark:crate', 1), ('minecraft:hay_block', .5)]
-THEMES = {'castles/': [(STORE, 3), (STUDY, 2), (WORKSHOP, 2), (KITCHEN, 2), (ARMORY, 2), (ARCANE, 1)],
-          'feywood': [(STUDY, 2), (ARCANE, 2), (STORE, 2), (KITCHEN, 1)],
-          '': [(STORE, 2), (STUDY, 1), (KITCHEN, 1)]}
-TOPS = [('supplementaries:book_pile', 3), ('supplementaries:jar', 2), ('supplementaries:hourglass', 1), ('irons_spellbooks:book_stack', 2),
-        ('minecraft:candle', 2), ('minecraft:potted_fern', 1), ('irons_spellbooks:firefly_jar', 1), ('create:desk_bell', .5), ('minecraft:flower_pot', .5)]
-TOPPABLE = ('barrel', 'crate', 'desk', 'counter', 'table', 'drawer', 'cabinet', 'casing', 'sack', 'bookshelf_drawer', 'scroll_forge')
-FACING = ('mcwfurnitures:', 'minecraft:smoker', 'minecraft:loom', 'create:schematic_table', 'irons_spellbooks:scroll_forge', 'irons_spellbooks:arcane_anvil',
-          'irons_spellbooks:armor_pile', 'minecraft:grindstone', 'supplementaries:globe', 'minecraft:chiseled_bookshelf', 'minecraft:decorated_pot',
-          'irons_spellbooks:wisewood_chiseled_bookshelf')
 CLUTTER_KEYS = ('lantern', 'candle', 'flower_pot', 'potted_', 'decorated_pot', 'torch')
 BLOCKERS = ('door', 'ladder', 'trapdoor', 'stairs', 'bed', 'chest', 'barrel', 'gate', 'lectern', 'furnace', 'smoker', 'anvil', 'brewing', 'spawner',
             'crafting', 'scaffolding', 'vine', 'bell', 'enchanting', 'grindstone', 'stonecutter', 'loom', 'cartography', 'smithing', 'fletching', 'composter')
@@ -173,12 +147,6 @@ def finish(path):
             if not empty((p[0] + ax, p[1], p[2] + az)) and not empty((p[0] - ax, p[1], p[2] - az)) \
                     and empty((p[0] + bx, p[1], p[2] + bz)) and empty((p[0] - bx, p[1], p[2] - bz)) and solid((p[0], p[1] - 1, p[2])):
                 setb(p, EMPTYV); st['passage cleared'] += 1; break
-    def roofed(p, n=12):
-        for k in range(1, n):
-            q = (p[0], p[1] + k, p[2])
-            if not inside(q): return False
-            if not empty(q): return True
-        return False
     # ---- windows: a single hole straight through a single-block wall is glazed
     if not sea and not ruin and 'goddess' not in rel:
         for p in list(W):
@@ -189,15 +157,14 @@ def finish(path):
                 if solid(a1) and solid(a2) and empty(b1) and empty(b2) and nm(b1) != 'minecraft:water' and nm(b2) != 'minecraft:water' \
                         and p not in doorset and (solid((b1[0], b1[1] + 3, b1[2])) or solid((b2[0], b2[1] + 3, b2[2]))):
                     setb(p, 'minecraft:glass_pane', {}); st['window glazed'] += 1; break
-                # the outer half of a hole through a two-block wall
-                b3 = (p[0] - 2 * bx, p[1], p[2] - 2 * bz)
-                q = b2
-                if solid(a1) and solid(a2) and empty(b1) and nm(b1) != 'minecraft:water' and empty(q) and nm(q) != 'minecraft:water' and empty(b3) \
-                        and solid((q[0] + ax, q[1], q[2] + az)) and solid((q[0] - ax, q[1], q[2] - az)) and solid((q[0], q[1] + 1, q[2])) and solid((q[0], q[1] - 1, q[2])) \
-                        and p not in doorset and q not in doorset and roofed(b3):
-                    setb(p, 'minecraft:glass_pane', {}); st['window glazed'] += 1; break
 
     # ---- rooms
+    def roofed(p, n=12):
+        for k in range(1, n):
+            q = (p[0], p[1] + k, p[2])
+            if not inside(q): return False
+            if not empty(q): return True
+        return False
     def walled(p):
         c = 0
         for dx, dz in D4.values():
@@ -217,7 +184,7 @@ def finish(path):
             for dx, dz in D4.values():
                 n = (c[0] + dx, c[1], c[2] + dz)
                 if n in fset and n not in seen: seen.add(n); q.append(n)
-        if 4 <= len(comp) <= 3000: rooms.append(comp)
+        if 4 <= len(comp) <= 180: rooms.append(comp)
     def furnishing(p):
         s = short(p); return any(k in s for k in FURNITURE)
     def near_blocker(p):
@@ -257,18 +224,9 @@ def finish(path):
                     q = (x + dx, y + dy, z + dz)
                     if furnishing(q) and not (sea and any(k in short(q) for k in ('coral', 'pickle', 'kelp', 'seagrass', 'lantern'))): have.add(q)
         is_attic = attic(comp)
-        big = len(comp) > 180
         want = max(0, len(comp) // (5 if is_attic or ruin else 7) + 1 - len(have))
-        if big:                                   # a hall: dress the walls only, about one piece every four wall cells
-            edge = [p for p in comp if any(solid((p[0] + dx, y, p[2] + dz)) for dx, dz in D4.values())]
-            want = max(0, len(edge) // 4 - len(have) // 2)
+        kit = UNDER if sea else RUIN if ruin else ATTIC if is_attic else LAND
         rng = random.Random(f'{rel}{comp[0]}')
-        if sea: kit = UNDER + [('irons_spellbooks:book_stack', 1)]
-        elif ruin: kit = RUIN + [(k, w * .3) for k, w in STORE]
-        elif is_attic: kit = ATTIC + [('quark:crate', 3), ('supplementaries:sack', 3), ('quark:apple_crate', 1), ('supplementaries:jar', 1)]
-        else:
-            opts = next(v for k, v in THEMES.items() if k in rel)
-            kit = rng.choices([t for t, _ in opts], [w for _, w in opts])[0]
         free = set(comp)
         cand = [p for p in comp if any(solid((p[0] + dx, y, p[2] + dz)) for dx, dz in D4.values()) and not near_blocker(p)
                 and sum(solid((p[0] + dx, y, p[2] + dz)) for dx, dz in D4.values()) < 3 or False]
@@ -277,7 +235,7 @@ def finish(path):
         placed = 0
         for p in cand:
             if placed >= want or len(free) - 1 < len(comp) * .6: break
-            if not big and not connected(free - {p}): continue
+            if not connected(free - {p}): continue
             name = rng.choices([k for k, _ in kit], [w for _, w in kit])[0]
             prp = {}; nbt = None
             if name in ('minecraft:barrel',):
@@ -295,19 +253,8 @@ def finish(path):
             elif name == 'minecraft:cauldron' or name == 'minecraft:composter': prp = {'level': '0'} if name == 'minecraft:composter' else {}
             elif name in ('minecraft:loom',): prp = {'facing': rng.choice(list(D4))}
             elif name == 'minecraft:seagrass' and not sea: continue
-            wall = next((d for d, (dx, dz) in D4.items() if solid((p[0] + dx, y, p[2] + dz))), 'north')
-            away = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east'}[wall]
-            if name.startswith(FACING) and name not in ('minecraft:decorated_pot', 'minecraft:chiseled_bookshelf'): prp = dict(prp, facing=away)
-            if name == 'create:cogwheel': prp = {'axis': 'z' if wall in ('north', 'south') else 'x'}      # mounted flat against the wall
-            if name == 'create:shaft': prp = {'axis': 'y'}
             setb(p, name, waterlog(name, prp), nbt)
             free.discard(p); placed += 1; st['furnished'] += 1
-            # something small on top: books, jars, an hourglass, a candle
-            above = (p[0], y + 1, p[2])
-            if any(k in name for k in TOPPABLE) and not sea and empty(above) and empty((p[0], y + 2, p[2])) and above not in ents and rng.random() < .5:
-                tname = rng.choices([k for k, _ in TOPS], [w for _, w in TOPS])[0]
-                tp = {'candles': str(rng.randint(1, 3)), 'lit': 'false'} if tname == 'minecraft:candle' else {}
-                setb(above, tname, tp); st['tabletop'] += 1
         # cobwebs and lamps up in the corners of attics, ruins and big dim rooms
         if not sea and (is_attic or ruin or len(comp) > 30):
             for p in comp:
