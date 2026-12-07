@@ -1,118 +1,131 @@
-# AOF: Storage and Industry, foundation
+# AOF: Storage and Industry, foundation (v2)
 
-Date: 2026-12-07. Status: draft for approval.
+Date: 2026-12-07. Status: draft for approval. Revised after the user's review: a press combines ingredients;
+the smelter starts as a normal furnace with a Mekanism-style upgrade panel; Emberstone becomes a fuel ingredient,
+not a fuel or the base of everything; many materials, each with its own job.
 
 ## Why
 
 The user wants the pack to have its own storage and industry backbone: a standalone mod with its own ores, materials,
-machines and upgrade system. It should do what players know from popular tech mods (Mekanism's factory smelters,
-Sophisticated's upgrades), with its own twist, in a medieval setting with no power grid. It should feel fully
-fleshed out over time; this first piece starts small and safe.
+machines and upgrade system. It should do what players know from popular tech mods (Mekanism's factories,
+AE2-style upgrade slots), with its own twist, in a medieval setting with no electricity. Over time it should be full
+of things to gather, make and build. This first piece starts small and safe.
 
-## The whole mod (direction, built in later projects)
+## The whole mod (direction; later projects get their own designs)
+
+| Material | Source | Job |
+|---|---|---|
+| Emberstone | Deep, rare, mostly deepslate | Crushed into ember dust, then pressed into **Ember Charges**, the premium fuel |
+| Moonsilver | High mountains, exposed stone (y 80+) | Fine parts: springs, wire; **Speed** upgrades |
+| Verdant crystal | Grows in lush caves, like amethyst | Living storage: **capacity** upgrades, Leafy items (project 3) |
+| Duskiron | The Nether, in basalt | Heavy frames and casings for top tiers (project 2) |
+| Essences | Rare mob drops | Small amounts in the best upgrades (project 2) |
+| Structure parts | Dungeon and ruin loot only | The highest tiers (project 2) |
 
 | Project | Contents |
 |---|---|
-| 1. Foundation (this design) | Emberstone (the heat source), Emberbrass, the upgrade system, Hearth Smelter tiers 1 and 2, the Sorting Crate moved in |
-| 2. Higher tiers | Smelter tiers 3 and 4; parallel and speed upgrades; structure-only parts (clockwork heart, arcane core) added to existing dungeon and ruin loot |
-| 3. Storage | Crate starts at 27 slots and grows with storage upgrades; speed upgrades for intake and how much Leafy carries |
-| 4. More | Further machines and blocks, once the base feels right |
+| **1. Foundation (this design)** | Emberstone, Moonsilver, the Mechanical Press, Ember Charges, the Hearth Smelter, the upgrade panel and four upgrades, the Sorting Crate moved in |
+| 2. Deeper | Duskiron, essences, structure parts, higher upgrade tiers, more machines |
+| 3. Storage | Verdant crystal; the crate starts at 27 slots and grows with capacity upgrades; speed upgrades for intake and how much Leafy carries |
+
+## Rules every machine follows
+
+- **Fuel is power.**
+  - Every machine has a fire-box that burns any furnace fuel.
+  - **Ember Charges** burn 15× longer than coal.
+  - A machine shows its fuel as a heat gauge.
+- **Upgrades go in a side panel.**
+  - Every machine's screen has an Upgrades tab on its side that opens a column of upgrade slots.
+  - Upgrades go in and come out freely, like Mekanism or AE2.
+  - Each machine accepts the upgrade kinds that make sense for it, up to a set number of each.
+- **Automation:** hoppers and pipes use the same faces as a vanilla furnace: input on top, fuel on the sides, output
+  on the bottom.
+- **Standalone:** no dependency on any other mod.
+  - Leafy (Buddies & Bosses) finds the crate through the block tag `#aof_buddies:leafy_inbox` and standard item faces.
+  - JEI support, if present, comes from a plugin class that only JEI loads.
 
 ## Goals (foundation)
 
-- **A standalone mod**, `AOF: Storage and Industry` (id `aof_industry`): its own jar, and no dependency on any other
-  mod. When Leafy (Buddies & Bosses), JEI or Sophisticated are present, they connect without either side importing
-  the other's code.
-- **Emberstone ore**, the heat source:
-  - stone and deepslate variants; rare, about as scarce as gold;
-  - glows faintly and gives off ember particles when mined.
-  - It drops **Emberstone shards**, a fuel that burns 32,000 ticks: 160 items in a vanilla furnace, where coal does 8.
-  - Nine shards make a **Block of Emberstone**, which works as fuel and decoration.
-- **Emberbrass**, the material every machine and upgrade is made from:
-  1. 2 copper ingots + 1 gold ingot + 1 Emberstone shard make 2 Emberbrass blend;
-  2. smelting the blend gives Emberbrass ingots;
-  3. ingots also come as nuggets and a block.
-- **The upgrade system:**
-  - An **Upgrade Frame** (Emberbrass and iron) is the base for every upgrade.
-  - Upgrade items carry a kind and a tier.
-  - Machines have upgrade slots and declare which kinds they accept and how many.
-  - The foundation ships **Speed Upgrade I**: each one makes the machine 1.5× faster, up to 4 per machine.
-- **Hearth Smelter, tier 1:** smelts **3 items side by side** at vanilla furnace speed, on any normal furnace fuel.
-- **Ember Smelter, tier 2:** smelts **5 side by side** at twice vanilla speed. It **only runs on Emberstone**; coal
-  isn't hot enough.
-- **Tier Kits:** right-click a tier 1 smelter with an Ember Tier Kit and it becomes tier 2 in place, keeping its
-  items, fuel and upgrades (as Mekanism's tier installers do).
-- **Automation:**
-  - each smelter takes input from the top and fuel from the sides, and gives output from the bottom, like a vanilla
-    furnace;
-  - hoppers, pipes and (later) Leafy all use the same sides.
-- **The Sorting Crate moves in** from Buddies & Bosses, unchanged in behaviour.
-  - It's tagged as an inbox (`#aof_buddies:leafy_inbox`, added from this mod's data, so no code link is needed).
-  - Its top and side faces are the inbox; its bottom face is the unsure row.
-  - Leafy finds crates through that tag and those faces.
+1. **Emberstone ore**
+   - Stone and deepslate variants, about as rare as gold, at heights −48 to 16, weighted toward deepslate.
+   - It glows faintly and drops raw Emberstone.
+   - **Not a fuel by itself.**
+2. **Moonsilver ore**
+   - Uncommon, in stone at y 80 and above (mountains and hills).
+   - Drops raw Moonsilver, which smelts into Moonsilver ingots.
+3. **Mechanical Press**: one machine, three kinds of work, chosen by what you put in.
+
+   | Kind of work | What goes in | What comes out |
+   |---|---|---|
+   | Crushing (crushing die) | raw Emberstone | 2 ember dust |
+   | Crushing (crushing die) | raw Moonsilver, raw iron, raw copper, raw gold | 2 dusts (ore doubling); dusts smelt to ingots |
+   | Alloying (no die, up to 3 inputs) | ember dust + coal or charcoal | 2 Ember Charges |
+   | Alloying (no die, up to 3 inputs) | 2 copper + 1 gold + 1 ember dust | 2 Emberbrass ingots (the heat-proof alloy for fire-boxes and the Parallel upgrade) |
+   | Stamping (plate, gear or wire die) | an ingot | plates, gears, springs (Moonsilver) and wire |
+
+   - The dies are craftable, durable items that sit in their own slot.
+   - Recipes are data (`aof_industry:pressing` JSON), so more can be added later without code.
+4. **Hearth Smelter:** it starts exactly like a furnace, one input and one output, at vanilla speed.
+
+   | Upgrade | Effect | Made from |
+   |---|---|---|
+   | **Speed** | Each makes it 1.5× faster but burns fuel 1.3× faster (up to 4) | Moonsilver springs and wire, on an Upgrade Frame |
+   | **Parallel** | Each adds a lane: one more input and output pair, smelting side by side (up to 4, so 5 lanes) | Emberbrass gears, on a frame |
+   | **Efficiency** | Each makes fuel last 1.25× longer (up to 4) | Ember dust, Emberbrass plate, on a frame |
+   | **Auto-output** | Pushes results into a container next to it (1) | Iron plate, a hopper, on a frame |
+
+   The **Upgrade Frame**, the shared base, is made from iron plates and a Moonsilver plate.
+5. **The press uses the same upgrade panel:** Speed, Efficiency and Auto-output (Parallel doesn't apply).
+6. **The Sorting Crate moves in** from Buddies & Bosses, unchanged in behaviour.
+   - Any crate already placed is carried over with its contents by a remap kept in Buddies.
+   - Its top and side faces are the inbox; its bottom face is the unsure row.
 
 ## Non-goals (foundation)
 
-- Higher smelter tiers, parallel upgrades, structure-only parts and crate upgrades (later projects).
-- Leafy loading smelters with ore. The smelters expose the right sides now; teaching Leafy which items to smelt
-  is its own feature later.
-- A power or energy system. Emberstone heat is the whole idea.
+Verdant crystal, Duskiron, essences, structure parts, upgrade tiers beyond I, crate capacity upgrades, and Leafy
+loading machines. They are all listed above for later projects; the machines' faces are ready for Leafy now.
 
 ## Anti-goals
 
 - Depending on another mod, or being a reskin of one.
+- One material doing everything.
 - Art that looks generated. Everything is hand-composed pixel art in the crate's iron, brass and leaf style,
-  previewed and approved before it ships.
-- Breaking existing worlds. Pack 1.20.0's Sorting Crate becomes the new mod's crate, carried over by Forge's
-  remapping so any crate already placed keeps its contents.
-- Machines that cost the server noticeably when idle.
+  approved before it ships.
+- Breaking existing worlds.
+- Machines that cost the server noticeably when idle: they sleep when there's no fuel or no work.
 
 ## Constraints
 
-- Forge 1.20.1 (47.4.28). Built with `tools/build_mod.sh`. The project lives in `industry-mod/` (src, res,
-  META-INF).
+- Forge 1.20.1 (47.4.28). Built with `tools/build_mod.sh`. The project lives in `industry-mod/`, mod id
+  `aof_industry`, name "AOF: Storage and Industry".
 - Every behaviour is proven on the bench server before release.
-- Pushed to `main` and `unpack-pack`, with a README note and a pack version bump.
+- Pushed to `main` and `unpack-pack` with a README note and a pack version bump.
 
 ## Approaches considered
 
 | | Approach | Trade-off |
 |---|---|---|
-| **A (picked)** | A new mod project in the repo with its own id and jar; mods connect through tags and the standard item faces | Truly standalone; other mods' pipes work too |
+| **A (picked)** | A new mod project in the repo with its own id and jar; mods connect through tags and standard faces | Truly standalone; other mods' pipes work too |
 | B | A Gradle project like the Gatekeeper's | Can't build in the sandbox (needs downloads) |
 | C | A new namespace inside Buddies & Bosses | Not standalone; the user ruled it out |
 
-## How it's built (decided)
-
-1. **Worldgen:** a configured and placed feature for each ore variant.
-   - Veins of 3–6 blocks, 2 tries per chunk, from height −48 to 16, weighted toward deepslate.
-   - Added to overworld biomes through a Forge biome modifier.
-2. **Heat:** smelters store heat as burn ticks.
-   - Tier 1 accepts any item with a furnace burn time.
-   - Tier 2 accepts only items tagged `#aof_industry:ember_fuel` (shards and blocks), so packs can add their own.
-3. **Smelting:** each of a smelter's parallel lanes runs vanilla smelting recipes. Progress needed = the recipe's
-   cook time ÷ the tier's speed ÷ (1.5 per Speed Upgrade). Heat burns only while at least one lane is working.
-4. **Upgrades:** one `UpgradeItem` class with kind and tier. Machines use one shared upgrade-slot handler and declare
-   their accepted kinds in code. The screen shows the upgrade slots in a side panel.
-5. **Screens:** our own textures in the crate style: a heat gauge, one progress arrow per lane, and the side panel.
-6. **Leafy link** (in Buddies & Bosses): a crate is any block in `#aof_buddies:leafy_inbox`. Its handler on the UP face
-   is the inbox, and on the DOWN face is the unsure row. No class from the other mod is referenced.
-7. **Moving the crate:** Buddies & Bosses keeps a missing-mappings handler that remaps
-   `aof_buddies:sorting_crate` (block, item, block entity) to `aof_industry:sorting_crate`.
+Power: **fire-box fuel** (picked) over a hand crank (slow to automate) or water and wind (placement rules everything).
 
 ## Phases (each bench-tested and shown before the next)
 
-1. **Look:** pixel art for the ore, shard, blend, ingot, block, frame, upgrade, kit, both smelters and their screen.
-   The user approves it.
-2. **Materials:** ore, worldgen, shards, Emberbrass. Bench: ore counts per chunk across 64 chunks, drops, fuel time,
-   the recipes.
-3. **Machines:** both smelters, Speed Upgrade, Tier Kit, automation faces. Bench: throughput by tier and upgrades,
-   fuel rules, hopper loading and unloading, the kit keeping contents.
+1. **Look:** pixel art for both ores and their raw forms, dusts, ingots, Ember Charge, dies, plates, gears, springs,
+   wire, the frame and four upgrades, and both machines and their screens with the upgrade panel. The user approves
+   it.
+2. **Materials:** ores and worldgen, plus press recipes. Bench: ore counts across 64 chunks, drops, ore doubling,
+   alloy and stamping outputs, Ember Charge burn time.
+3. **Machines and upgrades:** the panel, the four upgrades, both machines. Bench: throughput with 0 to 4 Speed and
+   Parallel, fuel use with Efficiency, Auto-output into a chest, hopper faces.
 4. **The crate moves:** the remap, plus Leafy through the tag. Bench: rerun the crate scenarios.
-5. **Release:** with an in-game check by the user (the screens, the ore in a real world).
+5. **Release:** with an in-game check by the user (the screens and panel, ores in a real world).
 
 ## Left to the builder
 
-- Exact ore glow, particles and sounds.
-- The upgrade frame and upgrade recipes.
-- Screen layout details within the crate-style look.
+- Exact ore glow and particles.
+- Die durability.
+- Screen layout within the crate-style look.
+- Recipe shapes for the frame, upgrades and dies.
