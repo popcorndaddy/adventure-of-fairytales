@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Four Sorting Crate tiers (Wooden, Iron-bound, Emberbrass, Moonsilver) each adding a behaviour, Moonsilver channels tuned with a dyed fork, Leafy's longer reach and crate memory, and the Stamp + ink system that keeps Leafy out of containers.
+**Goal:** Four Sorting Crate tiers and four Hearth Smelter tiers (Parallel removed), (Wooden, Iron-bound, Emberbrass, Moonsilver) each adding a behaviour, Moonsilver channels tuned with a dyed fork, Leafy's longer reach and crate memory, and the Stamp + ink system that keeps Leafy out of containers.
 
 **Architecture:** Industry owns the crates (one `SortingCrateBlock`/`BlockEntity` pair parameterised by a `CrateTier` enum, four registered blocks), the fork, Reach and the channel store (`ChannelStore` SavedData). Buddies owns the Stamp, ink, the stamp store (`StampStore` SavedData synced per chunk) and its client renderer, and Leafy's changes; Buddies still has no code link to Industry (tag `#aof_buddies:leafy_inbox` + `CrateFaces`). Tests are bench scenarios over RCON (as before) plus debug commands that call the same APIs a player's click does.
 
@@ -170,7 +170,25 @@
 - [ ] **Step 2: Build both mods; start the bench; grep the log for missing model/texture warnings for our namespaces.** Expected: none.
 - [ ] **Step 3: Commit** `art: crate tiers, fork, reach, stamp and ink assets`.
 
-### Task 9: Release
+### Task 9: Hearth Smelter tiers (Parallel removed)
+
+**Files:**
+- Create: `industry-mod/src/com/aof/industry/machine/SmelterTier.java`
+- Modify: `HearthSmelterBlockEntity.java` (`lanes()` = tier lanes, `MAX_LANES = 7`, slots IN 0-6, OUT 7-13, FUEL 14, UPG 15-18; NBT of 1.21.0 smelters: lane slots 0-4/5-9/10/11-14 remapped on load when `Layout` tag is absent), `MachineBlock`/`Registry` (four smelter blocks, one BE type), `Upgrade.java` (remove `PARALLEL`), `SmelterMenu.java`/`SmelterScreen.java` (up to 7 lane columns; only the tier's upgrade slots active), `CrateUpgradeRecipe` reused for smelter tiers (carries `Upgrades`), `MachineRenderers` (tier trim on the smelter model)
+- Modify: `tools/industry_data/gen.py` (drop Parallel recipe, model, lang; three smelter tier recipes from the spec; models/loot/blockstates per tier), art: smelter tier trims in `v5/machtex.py` (preview to the user before export)
+- Test: `tools/bench/machine_scenario.py` (replace the Parallel cases)
+
+**Interfaces:**
+- Produces: `enum SmelterTier { HEARTH(1,2), IRON(3,3), EMBERBRASS(5,4), MOONSILVER(7,4); int lanes(); int upgradeSlots(); }`; registry ids `hearth_smelter`, `iron_hearth_smelter`, `emberbrass_hearth_smelter`, `moonsilver_hearth_smelter`.
+- Consumes: `CrateUpgradeRecipe` from Task 3 (serializer copies `Upgrades` only).
+
+- [ ] **Step 1: Rewrite the Parallel cases in `machine_scenario.py`**: each tier with 7 stacks of raw iron in its inputs smelts in exactly `lanes` lanes at once (Speed 0: 1/3/5/7 ingots after one smelt time); `aof_industry:parallel_upgrade` is an unknown item; a 1.21.0-format smelter NBT loads with its input, output, fuel and upgrades in the right slots.
+- [ ] **Step 2: Run.** Expected: FAIL.
+- [ ] **Step 3: Implement**; preview tier trims and the 7-lane screen offline, send to the user, wait for approval before exporting art.
+- [ ] **Step 4: Build, install, run `machine_scenario.py` and `industry_scenario.py`.** Expected: PASS; fuel and Speed numbers unchanged from the 1.21.0 report for the Hearth tier.
+- [ ] **Step 5: Commit** `feat(smelter): smelter tiers replace Parallel`.
+
+### Task 10: Release
 
 - [ ] **Step 1:** Run every bench scenario (`crate_tiers`, `crate_craft`, `crate_behaviour`, `crate_channel`, `leafy_reach`, `stamp`, old `crate`, `leafy`, `machine`); save output to `tools/bench/crate_tiers_report.txt`.
 - [ ] **Step 2:** Bump `aof_industry` to 1.1.0 and `aof_buddies` to 1.27.0; copy jars to `overrides/mods/` (remove old ones), pack version 1.22.0, README "New in 1.22.0" (natural text: tiers, channels, stamp and ink, Leafy's reach), rebuild the pack zip, commit and push `main`, mirror to `unpack-pack`.

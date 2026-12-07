@@ -55,6 +55,20 @@ used. Players also need a way to keep Leafy out of chests that hold things for a
 - Every colour means the same thing; colours are for the player's own colour-coding. Leafy never takes from or puts
   into a stamped container.
 
+## Hearth Smelter tiers (user: "the same tier system with the furnace", Mekanism-style)
+
+| Tier | Lanes | Upgrade slots | Crafted from (centre + ring) |
+|---|---|---|---|
+| Hearth Smelter (today) | 1 | 2 | as now |
+| Iron-bound | 3 | 3 | Hearth Smelter + 4 iron plates, 2 iron ingots, blast furnace, iron block |
+| Emberbrass | 5 | 4 | Iron-bound + 4 Emberbrass plates, 2 Emberbrass gears, 2 ember dust |
+| Moonsilver | 7 | 4 | Emberbrass + 4 Moonsilver plates, 2 springs, 2 ender pearls |
+
+- Tiers replace the Parallel upgrade, which is removed outright (user: not yet in anyone's hands). Upgrade slots take
+  Speed, Efficiency and Output. Crafting a tier keeps the upgrades; contents drop when broken, as now.
+- Each tier wears its trim (iron straps, emberbrass glow, moonsilver inlay) on the existing smelter; previewed first.
+- The Mechanical Press is unchanged.
+
 ## Leafy
 
 - Chest search range 32 blocks across, 10 up or down (was 16 and 6).
