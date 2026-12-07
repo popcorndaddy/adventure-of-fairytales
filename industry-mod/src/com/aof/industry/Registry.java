@@ -69,6 +69,16 @@ public final class Registry {
     public static final RegistryObject<MenuType<SmelterMenu>> SMELTER_MENU = MENUS.register("hearth_smelter", () -> IForgeMenuType.create(SmelterMenu::new));
     public static final RegistryObject<MenuType<PressMenu>> PRESS_MENU = MENUS.register("mechanical_press", () -> IForgeMenuType.create(PressMenu::new));
 
+    // ---- the Sorting Crate (moved in from Buddies & Bosses) ----
+    public static final RegistryObject<Block> SORTING_CRATE = block("sorting_crate", () -> new com.aof.industry.crate.SortingCrateBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD).ignitedByLava()));
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<BlockEntityType<com.aof.industry.crate.SortingCrateBlockEntity>> SORTING_CRATE_BE = BLOCK_ENTITIES.register("sorting_crate",
+            () -> BlockEntityType.Builder.of(com.aof.industry.crate.SortingCrateBlockEntity::new, SORTING_CRATE.get()).build(null));
+    public static final RegistryObject<MenuType<net.minecraft.world.inventory.ChestMenu>> SORTING_CRATE_MENU = MENUS.register("sorting_crate",
+            () -> IForgeMenuType.create((id, inv, buf) -> new net.minecraft.world.inventory.ChestMenu(Registry.SORTING_CRATE_MENU.get(), id, inv,
+                    new net.minecraft.world.SimpleContainer(com.aof.industry.crate.SortingCrateBlockEntity.SIZE), 6)));
+
     // ---- materials ----
     public static final RegistryObject<Item> RAW_EMBERSTONE = item("raw_emberstone");
     public static final RegistryObject<Item> RAW_MOONSILVER = item("raw_moonsilver");

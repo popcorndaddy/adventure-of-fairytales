@@ -1,10 +1,31 @@
 {
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:mod_loaded",
+        "modid": "aof_industry"
+      }
+    }
+  ],
   "type": "minecraft:crafting_shaped",
-  "pattern": ["LPL", "PCP", "LPL"],
+  "pattern": [
+    "LPL",
+    "PCP",
+    "LPL"
+  ],
   "key": {
-    "L": { "tag": "minecraft:leaves" },
-    "P": { "tag": "minecraft:planks" },
-    "C": { "item": "minecraft:chest" }
+    "L": {
+      "tag": "minecraft:leaves"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    }
   },
-  "result": { "item": "aof_buddies:sorting_crate" }
+  "result": {
+    "item": "aof_buddies:sorting_crate"
+  }
 }

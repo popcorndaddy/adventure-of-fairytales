@@ -39,3 +39,16 @@ the real game via a dev recording command.
    block-entity renderers; item on the bed; particles and sounds.
 6. Dev recording: client command `/aofi_record <seconds>` saves frames from the main render target.
 7. Bench: throughput 0-4 Speed and 0-4 Parallel, fuel use with Efficiency, Auto-output into a chest, hopper faces.
+
+## Phase 4 result (2026-12-07, bench)
+
+- The crate lives in AOF: Storage and Industry (`aof_industry:sorting_crate`): 45-slot inbox, 9-slot unsure row,
+  backpack pour and drain, approved art. Faces: top and sides = inbox, bottom = unsure row (writes allowed for sorters).
+  It is in `#aof_buddies:leafy_inbox` through a data tag, so neither mod needs the other.
+- Leafy (Buddies 1.26.0) finds crates only through that tag and those faces (`CrateFaces`); no crate class is used.
+- The old `aof_buddies:sorting_crate` stays registered. With Storage and Industry installed it swaps itself for the new
+  crate on its first tick, facing and every slot kept (bench: a crate saved in the test world from earlier sessions
+  migrated on load, 3 of 3 stacks; a fresh one with items in the unsure row kept all 4 in their slots). It leaves the
+  creative tab, its recipe turns off, and an old crate item crafts into the new one. Without Storage and Industry it
+  works as before.
+- Leafy's crate haul on the new crate: every category to its chest, the unhomed items in the unsure row, inbox empty.

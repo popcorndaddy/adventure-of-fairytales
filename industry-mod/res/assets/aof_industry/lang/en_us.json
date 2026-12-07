@@ -34,5 +34,11 @@
   "gui.aof_industry.output_on": "auto-out",
   "gui.aof_industry.output_off": "auto-out",
   "gui.aof_industry.lanes_short": "%s lanes",
-  "gui.aof_industry.die": "Die"
+  "gui.aof_industry.die": "Die",
+  "block.aof_industry.sorting_crate": "Sorting Crate",
+  "container.aof_industry.sorting_crate": "Sorting Crate",
+  "message.aof_industry.crate.poured": "Poured %s stacks into the crate",
+  "message.aof_industry.crate.nothing": "Nothing to pour, or the crate is full",
+  "tooltip.aof_industry.crate.unsure_1": "Leafy wasn't sure where this goes.",
+  "tooltip.aof_industry.crate.unsure_2": "Put it in the right chest yourself and he'll remember."
 }

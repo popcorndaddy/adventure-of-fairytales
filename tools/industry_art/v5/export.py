@@ -8,7 +8,8 @@ blocks = {"emberstone_ore_overlay": ores.overlay(ores.EMBER, "ember"), "moonsilv
           "machine_panel": machines.TEX["panel"], "machine_panel_alt": machines.TEX["panel2"], "machine_panel_plain": machines.TEX["panel_plain"],
           "machine_brass_band": machines.TEX["band"], "machine_brass": machines.TEX["brass"], "machine_soot": machines.TEX["dark"],
           "machine_gear": machines.TEX["gear"], "hearth_smelter_front": machines.TEX["front_off"], "hearth_smelter_front_on": machines.TEX["front_on"]}
-for f in glob.glob(ROOT + "/item/*.png") + glob.glob(ROOT + "/block/*.png"): os.remove(f)
+for f in glob.glob(ROOT + "/item/*.png*") + glob.glob(ROOT + "/block/*.png*"):
+    if "sorting_crate" not in f: os.remove(f)          # the crate keeps its approved art
 for n, im in its.items(): im.save(f"{ROOT}/item/{n}.png")
 for n, im in blocks.items(): im.save(f"{ROOT}/block/{n}.png")
 F = ImageFont.truetype("/home/claude/adventure-of-fairytales/tools/industry_art/fonts/Tiny5.ttf", 16)

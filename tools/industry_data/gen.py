@@ -55,6 +55,20 @@ for k in ("hearth_smelter", "mechanical_press"):
     w(f"{D}/{M}/loot_tables/blocks/{k}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0,
         "entries": [{"type": "minecraft:item", "name": f"{M}:{k}"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
 
+# ---------- the Sorting Crate ----------
+w(f"{A}/models/block/sorting_crate.json", {"parent": "minecraft:block/orientable", "textures": {
+    "top": f"{M}:block/sorting_crate_top", "front": f"{M}:block/sorting_crate_front", "side": f"{M}:block/sorting_crate_side"}})
+w(f"{A}/models/item/sorting_crate.json", {"parent": f"{M}:block/sorting_crate"})
+w(f"{A}/blockstates/sorting_crate.json", {"variants": {f"facing={f}": ({"model": f"{M}:block/sorting_crate", "y": y} if y else {"model": f"{M}:block/sorting_crate"})
+    for f, y in {"north": 0, "east": 90, "south": 180, "west": 270}.items()}})
+w(f"{D}/{M}/loot_tables/blocks/sorting_crate.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0,
+    "entries": [{"type": "minecraft:item", "name": f"{M}:sorting_crate"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+lang.update({"block.aof_industry.sorting_crate": "Sorting Crate", "container.aof_industry.sorting_crate": "Sorting Crate",
+             "message.aof_industry.crate.poured": "Poured %s stacks into the crate", "message.aof_industry.crate.nothing": "Nothing to pour, or the crate is full",
+             "tooltip.aof_industry.crate.unsure_1": "Leafy wasn't sure where this goes.",
+             "tooltip.aof_industry.crate.unsure_2": "Put it in the right chest yourself and he'll remember."})
+w(f"{A}/lang/en_us.json", lang)
+
 # ---------- loot: silk touch gives the ore, otherwise raw with Fortune like vanilla ores ----------
 for k, (name, base, ov, raw, glow) in ORES.items():
     w(f"{D}/{M}/loot_tables/blocks/{k}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0, "entries": [{
@@ -86,6 +100,8 @@ for m in ("iron", "emberbrass", "moonsilver"): tag("forge", "items", f"plates/{m
 tag("forge", "items", "gears", ["#forge:gears/emberbrass"]); tag("forge", "items", "gears/emberbrass", [f"{M}:emberbrass_gear"])
 tag("forge", "items", "dusts", ["#forge:dusts/ember"]); tag("forge", "items", "dusts/ember", [f"{M}:ember_dust"])
 tag("forge", "items", "wires", ["#forge:wires/moonsilver"]); tag("forge", "items", "wires/moonsilver", [f"{M}:moonsilver_wire"])
+tag("minecraft", "blocks", "mineable/axe", [f"{M}:sorting_crate"])
+tag("aof_buddies", "blocks", "leafy_inbox", [f"{M}:sorting_crate"])     # how Leafy (Buddies & Bosses) finds it, with no code link
 tag(M, "items", "dies", [f"{M}:crushing_die", f"{M}:plate_die", f"{M}:gear_die", f"{M}:wire_die"])
 tag(M, "items", "upgrades", [f"{M}:speed_upgrade", f"{M}:parallel_upgrade", f"{M}:efficiency_upgrade", f"{M}:output_upgrade"])
 
@@ -140,4 +156,8 @@ shaped("efficiency_upgrade", ["D D", "PFP", "D D"], {"D": "ember_dust", "P": "em
 shaped("output_upgrade", [" H ", "PFP"], {"H": "minecraft:hopper", "P": "#forge:plates/iron", "F": "upgrade_frame"}, "output_upgrade")
 shaped("mechanical_press", ["III", "PCP", "SSS"], {"I": "#forge:ingots/iron", "P": "minecraft:piston", "C": "minecraft:crafting_table", "S": "minecraft:smooth_stone"}, "mechanical_press")
 shaped("hearth_smelter", ["PEP", "PFP", "BBB"], {"P": "#forge:plates/iron", "E": "#forge:plates/emberbrass", "F": "minecraft:furnace", "B": "minecraft:bricks"}, "hearth_smelter")
+w(f"{R}/sorting_crate.json", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["LPL", "PCP", "LPL"],
+    "key": {"L": {"tag": "minecraft:leaves"}, "P": {"tag": "minecraft:planks"}, "C": {"item": "minecraft:chest"}}, "result": {"item": f"{M}:sorting_crate"}})
+w(f"{R}/sorting_crate_from_buddies.json", {"conditions": [{"type": "forge:mod_loaded", "modid": "aof_buddies"}],
+    "type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": "aof_buddies:sorting_crate"}], "result": {"item": f"{M}:sorting_crate"}})
 print("generated", sum(len(f) for _, _, f in os.walk(ROOT)), "files under res/")

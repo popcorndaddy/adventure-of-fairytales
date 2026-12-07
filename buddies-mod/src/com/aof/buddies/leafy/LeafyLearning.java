@@ -1,7 +1,6 @@
 package com.aof.buddies.leafy;
 
 import com.aof.buddies.BuddiesMod;
-import com.aof.buddies.leafy.crate.SortingCrateBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -34,7 +33,7 @@ public final class LeafyLearning {
         if (!(e.getEntity() instanceof ServerPlayer sp) || !(e.getLevel() instanceof ServerLevel level) || e.isCanceled()) return;
         BlockEntity be = level.getBlockEntity(e.getPos());
         if (be == null || !OrganizeChestsGoal.isStorage(be) || OrganizeChestsGoal.isLoot(be)) return;
-        boolean crate = be instanceof SortingCrateBlockEntity;
+        boolean crate = CrateFaces.isCrate(be);
         IItemHandler h = handlerFor(be);
         if (h == null) return;
         Map<String, ItemStack> samples = new HashMap<>();
@@ -74,7 +73,7 @@ public final class LeafyLearning {
 
     /** The storage's items as Leafy sees them; for a crate, only the unsure row. */
     private static IItemHandler handlerFor(BlockEntity be) {
-        if (be instanceof SortingCrateBlockEntity c) return c.unsure();
+        if (CrateFaces.isCrate(be)) return CrateFaces.unsure(be);
         return be.getCapability(ForgeCapabilities.ITEM_HANDLER, null).orElse(null);
     }
 

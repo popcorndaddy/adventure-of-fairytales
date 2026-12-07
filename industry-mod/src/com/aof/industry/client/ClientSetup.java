@@ -16,6 +16,7 @@ public final class ClientSetup {
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             MenuScreens.register(Registry.SMELTER_MENU.get(), SmelterScreen::new);
             MenuScreens.register(Registry.PRESS_MENU.get(), PressScreen::new);
+            MenuScreens.register(Registry.SORTING_CRATE_MENU.get(), CrateScreen::new);
         }));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
             e.registerBlockEntityRenderer(Registry.MECHANICAL_PRESS_BE.get(), MachineRenderers.Press::new);

@@ -43,7 +43,13 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
     };
     private final InvWrapper all = new InvWrapper(items);
     private final IItemHandler inbox = new RangedWrapper(all, 0, INBOX);
-    private final LazyOptional<IItemHandler> cap = LazyOptional.of(() -> inbox);
+    private final IItemHandler unsureFace = new RangedWrapper(all, INBOX, SIZE) {
+        @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            leafyWriting = true;
+            try { return super.insertItem(slot, stack, simulate); } finally { leafyWriting = false; }
+        }
+    };
+    private final LazyOptional<IItemHandler> cap = LazyOptional.of(() -> inbox), unsureCap = LazyOptional.of(() -> unsureFace);
 
     public SortingCrateBlockEntity(BlockPos pos, BlockState state) { super(Crates.CRATE_BE.get(), pos, state); }
 
@@ -51,21 +57,48 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
     /** The slots players and machines fill, and Leafy empties. */
     public IItemHandler inbox() { return inbox; }
     /** The bottom row, for what Leafy couldn't place. Only Leafy writes here. */
-    public IItemHandler unsure() {
-        return new RangedWrapper(all, INBOX, SIZE) {
-            @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-                leafyWriting = true;
-                try { return super.insertItem(slot, stack, simulate); } finally { leafyWriting = false; }
-            }
-        };
-    }
+    public IItemHandler unsure() { return unsureFace; }
     public boolean inboxEmpty() {
         for (int i = 0; i < INBOX; i++) if (!items.getItem(i).isEmpty()) return false;
         return true;
     }
 
+    private static final net.minecraft.resources.ResourceLocation NEW_CRATE = new net.minecraft.resources.ResourceLocation("aof_industry", "sorting_crate");
+
+    /**
+     * The crate now lives in AOF: Storage and Industry. When that mod is installed, an old crate swaps itself for the
+     * new one on its first tick, every stack kept in its own slot. Without it, this crate keeps working as before.
+     */
+    private static boolean migrate(Level level, BlockPos pos, BlockState state, SortingCrateBlockEntity old) {
+        net.minecraft.world.level.block.Block nb = ForgeRegistries.BLOCKS.getValue(NEW_CRATE);
+        if (nb == null || nb == net.minecraft.world.level.block.Blocks.AIR) return false;
+        ItemStack[] keep = new ItemStack[SIZE];
+        for (int i = 0; i < SIZE; i++) { keep[i] = old.items.getItem(i).copy(); old.items.setItem(i, ItemStack.EMPTY); }
+        BlockState ns = nb.defaultBlockState();
+        var facing = net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING;
+        if (ns.hasProperty(facing)) ns = ns.setValue(facing, state.getValue(SortingCrateBlock.FACING));
+        level.setBlock(pos, ns, 3);
+        BlockEntity be = level.getBlockEntity(pos);
+        IItemHandler in = be == null ? null : be.getCapability(ForgeCapabilities.ITEM_HANDLER, Direction.UP).orElse(null);
+        IItemHandler un = be == null ? null : be.getCapability(ForgeCapabilities.ITEM_HANDLER, Direction.DOWN).orElse(null);
+        int moved = 0;
+        for (int i = 0; i < SIZE; i++) {
+            ItemStack s = keep[i];
+            if (s.isEmpty()) continue;
+            IItemHandler h = i < INBOX ? in : un;
+            int slot = i < INBOX ? i : i - INBOX;
+            ItemStack left = h == null || slot >= h.getSlots() ? s : h.insertItem(slot, s, false);
+            if (!left.isEmpty()) left = h == null ? left : ItemHandlerHelper.insertItemStacked(h, left, false);
+            if (!left.isEmpty()) net.minecraft.world.Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, left);
+            else moved++;
+        }
+        com.aof.buddies.BuddiesMod.LOG.info("Sorting Crate at {} moved to AOF: Storage and Industry ({} stacks kept)", pos, moved);
+        return true;
+    }
+
     /** Once a second: empties a Sophisticated Backpack placed on top of the crate into the inbox. */
     public static void serverTick(Level level, BlockPos pos, BlockState state, SortingCrateBlockEntity crate) {
+        if (migrate(level, pos, state, crate)) return;
         if (level.getGameTime() % 20 != (pos.asLong() & 15)) return;
         BlockPos up = pos.above();
         var key = ForgeRegistries.BLOCKS.getKey(level.getBlockState(up).getBlock());
@@ -106,8 +139,9 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
 
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> c, @Nullable Direction side) {
-        return c == ForgeCapabilities.ITEM_HANDLER ? cap.cast() : super.getCapability(c, side);
+        if (c == ForgeCapabilities.ITEM_HANDLER) return (side == Direction.DOWN ? unsureCap : cap).cast();   // bottom = unsure row
+        return super.getCapability(c, side);
     }
 
-    @Override public void invalidateCaps() { super.invalidateCaps(); cap.invalidate(); }
+    @Override public void invalidateCaps() { super.invalidateCaps(); cap.invalidate(); unsureCap.invalidate(); }
 }

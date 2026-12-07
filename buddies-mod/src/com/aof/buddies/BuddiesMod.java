@@ -111,7 +111,10 @@ public class BuddiesMod {
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.aof_buddies"))
             .icon(() -> new ItemStack(BUNNY_COURIER_SPAWN_EGG.get()))
-            .displayItems((p, out) -> ITEMS.getEntries().forEach(i -> { if (!i.getId().getPath().startsWith("emblem_")) out.accept(i.get()); })).build());
+            .displayItems((p, out) -> ITEMS.getEntries().forEach(i -> {
+                if (i.getId().getPath().startsWith("emblem_")) return;
+                if (i.getId().getPath().equals("sorting_crate") && net.minecraftforge.fml.ModList.get().isLoaded("aof_industry")) return;   // it lives there now
+                out.accept(i.get()); })).build());
 
     public BuddiesMod() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
