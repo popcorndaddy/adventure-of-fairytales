@@ -29,7 +29,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 public class SortingCrateBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 
-    public SortingCrateBlock(Properties p) { super(p); registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH)); }
+    private final CrateTier tier;
+    public SortingCrateBlock(CrateTier tier, Properties p) { super(p); this.tier = tier; registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH)); }
+    public CrateTier tier() { return tier; }
 
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING); }
     @Override public BlockState getStateForPlacement(BlockPlaceContext c) { return defaultBlockState().setValue(FACING, c.getHorizontalDirection().getOpposite()); }

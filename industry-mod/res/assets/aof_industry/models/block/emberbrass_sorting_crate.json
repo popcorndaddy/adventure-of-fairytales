@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "aof_industry:block/emberbrass_sorting_crate_top",
+    "front": "aof_industry:block/emberbrass_sorting_crate_front",
+    "side": "aof_industry:block/emberbrass_sorting_crate_side"
+  }
+}

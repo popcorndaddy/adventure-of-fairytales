@@ -70,11 +70,19 @@ public final class Registry {
     public static final RegistryObject<MenuType<PressMenu>> PRESS_MENU = MENUS.register("mechanical_press", () -> IForgeMenuType.create(PressMenu::new));
 
     // ---- the Sorting Crate (moved in from Buddies & Bosses) ----
-    public static final RegistryObject<Block> SORTING_CRATE = block("sorting_crate", () -> new com.aof.industry.crate.SortingCrateBlock(
+    private static RegistryObject<Block> crate(String name, com.aof.industry.crate.CrateTier tier, MapColor color, SoundType sound, float strength) {
+        return block(name, () -> new com.aof.industry.crate.SortingCrateBlock(tier,
+                BlockBehaviour.Properties.of().mapColor(color).strength(strength, strength * 2).sound(sound)));
+    }
+    public static final RegistryObject<Block> SORTING_CRATE = block("sorting_crate", () -> new com.aof.industry.crate.SortingCrateBlock(com.aof.industry.crate.CrateTier.WOODEN,
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryObject<Block> IRON_SORTING_CRATE = crate("iron_sorting_crate", com.aof.industry.crate.CrateTier.IRON, MapColor.METAL, SoundType.WOOD, 3.0f);
+    public static final RegistryObject<Block> EMBERBRASS_SORTING_CRATE = crate("emberbrass_sorting_crate", com.aof.industry.crate.CrateTier.EMBERBRASS, MapColor.COLOR_ORANGE, SoundType.WOOD, 3.5f);
+    public static final RegistryObject<Block> MOONSILVER_SORTING_CRATE = crate("moonsilver_sorting_crate", com.aof.industry.crate.CrateTier.MOONSILVER, MapColor.COLOR_LIGHT_BLUE, SoundType.WOOD, 4.0f);
     @SuppressWarnings("ConstantConditions")
     public static final RegistryObject<BlockEntityType<com.aof.industry.crate.SortingCrateBlockEntity>> SORTING_CRATE_BE = BLOCK_ENTITIES.register("sorting_crate",
-            () -> BlockEntityType.Builder.of(com.aof.industry.crate.SortingCrateBlockEntity::new, SORTING_CRATE.get()).build(null));
+            () -> BlockEntityType.Builder.of(com.aof.industry.crate.SortingCrateBlockEntity::new, SORTING_CRATE.get(), IRON_SORTING_CRATE.get(),
+                    EMBERBRASS_SORTING_CRATE.get(), MOONSILVER_SORTING_CRATE.get()).build(null));
     public static final RegistryObject<MenuType<net.minecraft.world.inventory.ChestMenu>> SORTING_CRATE_MENU = MENUS.register("sorting_crate",
             () -> IForgeMenuType.create((id, inv, buf) -> new net.minecraft.world.inventory.ChestMenu(Registry.SORTING_CRATE_MENU.get(), id, inv,
                     new net.minecraft.world.SimpleContainer(com.aof.industry.crate.SortingCrateBlockEntity.SIZE), 6)));
@@ -105,6 +113,7 @@ public final class Registry {
     public static final RegistryObject<Item> PARALLEL_UPGRADE = upgrade("parallel_upgrade", 4);
     public static final RegistryObject<Item> EFFICIENCY_UPGRADE = upgrade("efficiency_upgrade", 4);
     public static final RegistryObject<Item> OUTPUT_UPGRADE = upgrade("output_upgrade", 1);
+    public static final RegistryObject<Item> REACH_UPGRADE = upgrade("reach_upgrade", 4);
 
     // ---- recipes ----
     public static final RegistryObject<RecipeType<PressingRecipe>> PRESSING = RECIPE_TYPES.register("pressing",

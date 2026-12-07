@@ -27,32 +27,61 @@ import net.minecraftforge.items.wrapper.RangedWrapper;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /**
- * The Sorting Crate: 54 slots. The first 45 are the inbox that players, hoppers and backpacks fill; the bottom row
+ * The Sorting Crate, in four tiers (see {@link CrateTier}): the first slots are the inbox that players, hoppers and backpacks fill; the bottom row
  * of 9 is the "unsure" row where a sorter (Leafy) leaves what it couldn't place. Players can take from that row but
  * not put into it. Faces for automation and sorters: top and sides = the inbox, bottom = the unsure row.
  */
 public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider {
+    /** Wooden sizes, kept for code that predates tiers. */
     public static final int SIZE = 54, INBOX = 45;
+    private final CrateTier tier;
     private boolean sorterWriting;
-    private final SimpleContainer items = new SimpleContainer(SIZE) {
+    private final SimpleContainer items;
+    /** One upgrade per slot (Speed or Reach); only the tier's first {@code upgradeSlots} are usable. */
+    private final SimpleContainer upgrades = new SimpleContainer(4) {
         @Override public void setChanged() { super.setChanged(); SortingCrateBlockEntity.this.setChanged(); }
-        @Override public boolean canPlaceItem(int slot, ItemStack s) { return slot < INBOX || sorterWriting; }
-        @Override public boolean stillValid(Player p) {
-            return level != null && level.getBlockEntity(worldPosition) == SortingCrateBlockEntity.this
-                    && p.distanceToSqr(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5) <= 64;
-        }
+        @Override public int getMaxStackSize() { return 1; }
+        @Override public boolean canPlaceItem(int slot, ItemStack s) { return slot < tier.upgradeSlots() && isCrateUpgrade(s); }
     };
-    private final InvWrapper all = new InvWrapper(items);
-    private final IItemHandler inbox = new RangedWrapper(all, 0, INBOX);
-    private final IItemHandler unsure = new RangedWrapper(all, INBOX, SIZE) {
-        @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            sorterWriting = true;
-            try { return super.insertItem(slot, stack, simulate); } finally { sorterWriting = false; }
-        }
-    };
-    private LazyOptional<IItemHandler> inboxCap = LazyOptional.of(() -> inbox), unsureCap = LazyOptional.of(() -> unsure);
+    private final InvWrapper all;
+    private final IItemHandler inbox, unsure;
+    private LazyOptional<IItemHandler> inboxCap, unsureCap;
 
-    public SortingCrateBlockEntity(BlockPos pos, BlockState state) { super(Registry.SORTING_CRATE_BE.get(), pos, state); }
+    public static boolean isCrateUpgrade(ItemStack s) { return s.is(Registry.SPEED_UPGRADE.get()) || s.is(Registry.REACH_UPGRADE.get()); }
+
+    public SortingCrateBlockEntity(BlockPos pos, BlockState state) {
+        super(Registry.SORTING_CRATE_BE.get(), pos, state);
+        tier = state.getBlock() instanceof SortingCrateBlock b ? b.tier() : CrateTier.WOODEN;
+        int size = tier.size(), in = tier.inbox();
+        items = new SimpleContainer(size) {
+            @Override public void setChanged() { super.setChanged(); SortingCrateBlockEntity.this.setChanged(); }
+            @Override public boolean canPlaceItem(int slot, ItemStack s) { return slot < in || sorterWriting; }
+            @Override public boolean stillValid(Player p) {
+                return level != null && level.getBlockEntity(worldPosition) == SortingCrateBlockEntity.this
+                        && p.distanceToSqr(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5) <= 64;
+            }
+        };
+        all = new InvWrapper(items);
+        inbox = new RangedWrapper(all, 0, in);
+        unsure = new RangedWrapper(all, in, size) {
+            @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+                sorterWriting = true;
+                try { return super.insertItem(slot, stack, simulate); } finally { sorterWriting = false; }
+            }
+        };
+        inboxCap = LazyOptional.of(() -> inbox); unsureCap = LazyOptional.of(() -> unsure);
+    }
+
+    public CrateTier tier() { return tier; }
+    public SimpleContainer upgradeContainer() { return upgrades; }
+    /** How many of an upgrade item are installed. */
+    public int upgrades(net.minecraft.world.item.Item it) {
+        int n = 0;
+        for (int i = 0; i < tier.upgradeSlots(); i++) if (upgrades.getItem(i).is(it)) n++;
+        return n;
+    }
+    public double speedFactor() { return Math.pow(1.5, Math.min(4, upgrades(Registry.SPEED_UPGRADE.get()))); }
+    public int gatherRadius() { return 4 + 4 * Math.min(4, upgrades(Registry.REACH_UPGRADE.get())); }
 
     public SimpleContainer container() { return items; }
     public IItemHandler inbox() { return inbox; }
@@ -83,20 +112,38 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
         return n;
     }
 
-    @Override public Component getDisplayName() { return Component.translatable("container.aof_industry.sorting_crate"); }
+    @Override public Component getDisplayName() { return getBlockState().getBlock().getName(); }
     @Override public AbstractContainerMenu createMenu(int id, Inventory inv, Player p) { return new ChestMenu(Registry.SORTING_CRATE_MENU.get(), id, inv, items, 6); }
 
     @Override protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
-        NonNullList<ItemStack> list = NonNullList.withSize(SIZE, ItemStack.EMPTY);
-        for (int i = 0; i < SIZE; i++) list.set(i, items.getItem(i));
+        NonNullList<ItemStack> list = NonNullList.withSize(tier.size(), ItemStack.EMPTY);
+        for (int i = 0; i < tier.size(); i++) list.set(i, items.getItem(i));
         ContainerHelper.saveAllItems(tag, list);
+        tag.put("Upgrades", saveList(upgrades));
     }
     @Override public void load(CompoundTag tag) {
         super.load(tag);
-        NonNullList<ItemStack> list = NonNullList.withSize(SIZE, ItemStack.EMPTY);
+        NonNullList<ItemStack> list = NonNullList.withSize(tier.size(), ItemStack.EMPTY);
         ContainerHelper.loadAllItems(tag, list);
-        for (int i = 0; i < SIZE; i++) items.setItem(i, list.get(i));
+        for (int i = 0; i < tier.size(); i++) items.setItem(i, list.get(i));
+        for (int i = 0; i < 4; i++) upgrades.setItem(i, ItemStack.EMPTY);
+        net.minecraft.nbt.ListTag ups = tag.getList("Upgrades", 10);
+        for (int i = 0; i < ups.size(); i++) {
+            CompoundTag t = ups.getCompound(i);
+            int slot = t.getByte("Slot") & 255;
+            ItemStack s = ItemStack.of(t);
+            if (slot < tier.upgradeSlots() && isCrateUpgrade(s)) { s.setCount(1); upgrades.setItem(slot, s); }
+        }
+    }
+
+    static net.minecraft.nbt.ListTag saveList(SimpleContainer c) {
+        net.minecraft.nbt.ListTag l = new net.minecraft.nbt.ListTag();
+        for (int i = 0; i < c.getContainerSize(); i++) {
+            if (c.getItem(i).isEmpty()) continue;
+            CompoundTag t = new CompoundTag(); t.putByte("Slot", (byte) i); c.getItem(i).save(t); l.add(t);
+        }
+        return l;
     }
 
     @Override public <T> LazyOptional<T> getCapability(Capability<T> c, Direction side) {

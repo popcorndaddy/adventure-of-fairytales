@@ -62,7 +62,20 @@ w(f"{A}/models/item/sorting_crate.json", {"parent": f"{M}:block/sorting_crate"})
 w(f"{A}/blockstates/sorting_crate.json", {"variants": {f"facing={f}": ({"model": f"{M}:block/sorting_crate", "y": y} if y else {"model": f"{M}:block/sorting_crate"})
     for f, y in {"north": 0, "east": 90, "south": 180, "west": 270}.items()}})
 w(f"{D}/{M}/loot_tables/blocks/sorting_crate.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0,
-    "entries": [{"type": "minecraft:item", "name": f"{M}:sorting_crate"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    "entries": [{"type": "minecraft:item", "name": f"{M}:sorting_crate", "functions": [{"function": "minecraft:copy_nbt", "source": "block_entity",
+        "ops": [{"source": "Upgrades", "target": "BlockEntityTag.Upgrades", "op": "replace"}]}]}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+for _t, _n in (("iron", "Iron-bound"), ("emberbrass", "Emberbrass"), ("moonsilver", "Moonsilver")):
+    _b = f"{_t}_sorting_crate"
+    w(f"{A}/models/block/{_b}.json", {"parent": "minecraft:block/orientable", "textures": {
+        "top": f"{M}:block/{_b}_top", "front": f"{M}:block/{_b}_front", "side": f"{M}:block/{_b}_side"}})
+    w(f"{A}/models/item/{_b}.json", {"parent": f"{M}:block/{_b}"})
+    w(f"{A}/blockstates/{_b}.json", {"variants": {f"facing={f}": ({"model": f"{M}:block/{_b}", "y": y} if y else {"model": f"{M}:block/{_b}"})
+        for f, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}})
+    w(f"{D}/{M}/loot_tables/blocks/{_b}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0,
+        "entries": [{"type": "minecraft:item", "name": f"{M}:{_b}", "functions": [{"function": "minecraft:copy_nbt", "source": "block_entity",
+            "ops": [{"source": "Upgrades", "target": "BlockEntityTag.Upgrades", "op": "replace"}, {"source": "Channel", "target": "BlockEntityTag.Channel", "op": "replace"}]}]}],
+        "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    lang[f"block.{M}.{_b}"] = f"{_n} Sorting Crate"
 lang.update({"block.aof_industry.sorting_crate": "Sorting Crate", "container.aof_industry.sorting_crate": "Sorting Crate",
              "message.aof_industry.crate.poured": "Poured %s stacks into the crate", "message.aof_industry.crate.nothing": "Nothing to pour, or the crate is full",
              "tooltip.aof_industry.crate.unsure_1": "Leafy wasn't sure where this goes.",
@@ -100,8 +113,9 @@ for m in ("iron", "emberbrass", "moonsilver"): tag("forge", "items", f"plates/{m
 tag("forge", "items", "gears", ["#forge:gears/emberbrass"]); tag("forge", "items", "gears/emberbrass", [f"{M}:emberbrass_gear"])
 tag("forge", "items", "dusts", ["#forge:dusts/ember"]); tag("forge", "items", "dusts/ember", [f"{M}:ember_dust"])
 tag("forge", "items", "wires", ["#forge:wires/moonsilver"]); tag("forge", "items", "wires/moonsilver", [f"{M}:moonsilver_wire"])
-tag("minecraft", "blocks", "mineable/axe", [f"{M}:sorting_crate"])
-tag("aof_buddies", "blocks", "leafy_inbox", [f"{M}:sorting_crate"])     # how Leafy (Buddies & Bosses) finds it, with no code link
+CRATES = [f"{M}:sorting_crate", f"{M}:iron_sorting_crate", f"{M}:emberbrass_sorting_crate", f"{M}:moonsilver_sorting_crate"]
+tag("minecraft", "blocks", "mineable/axe", CRATES)
+tag("aof_buddies", "blocks", "leafy_inbox", CRATES)     # how Leafy (Buddies & Bosses) finds it, with no code link
 tag(M, "items", "dies", [f"{M}:crushing_die", f"{M}:plate_die", f"{M}:gear_die", f"{M}:wire_die"])
 tag(M, "items", "upgrades", [f"{M}:speed_upgrade", f"{M}:parallel_upgrade", f"{M}:efficiency_upgrade", f"{M}:output_upgrade"])
 
