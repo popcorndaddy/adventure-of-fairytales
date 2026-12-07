@@ -36,7 +36,8 @@ public class OrganizeChestsGoal extends Goal {
     private int ticks, phase, nextScan;
     private boolean finished, lidOpen;
     private enum Job { DEPOSIT, COLLECT, FETCH }
-    private Job job = Job.DEPOSIT;   // phase 0 walking, 1 opening, 2 sorting
+    private Job job = Job.DEPOSIT;
+    private boolean gathering;      // just collected: keep collecting while the pack has room, then deliver in one round   // phase 0 walking, 1 opening, 2 sorting
 
     public OrganizeChestsGoal(LeafyTravelerEntity leafy) {
         this.leafy = leafy;
@@ -57,8 +58,8 @@ public class OrganizeChestsGoal extends Goal {
     @Override
     public boolean canUse() {
         if (leafy.tickCount < nextScan || !allowed()) return false;
-        nextScan = leafy.tickCount + 40 + leafy.getRandom().nextInt(20);
         target = findChest();
+        nextScan = leafy.tickCount + (target != null ? 4 : 40 + leafy.getRandom().nextInt(20));   // idle checks stay slow
         return target != null;
     }
 
@@ -76,8 +77,9 @@ public class OrganizeChestsGoal extends Goal {
         if (lidOpen && target != null) lid(target, false);
         leafy.setWorking(false);
         if (target != null) lastVisit.put(target.asLong(), leafy.level().getGameTime());
+        nextScan = leafy.tickCount + (finished ? 4 : 60);   // done with a chest: straight on to the next one
+        gathering = finished && (job == Job.COLLECT || job == Job.FETCH);
         target = null; phase = 0;
-        nextScan = leafy.tickCount + 60;
     }
 
     @Override public boolean requiresUpdateEveryTick() { return true; }
@@ -90,7 +92,10 @@ public class OrganizeChestsGoal extends Goal {
             leafy.getLookControl().setLookAt(cx, target.getY() + 0.5, cz);
             double dx = leafy.getX() - (stand.getX() + 0.5), dz = leafy.getZ() - (stand.getZ() + 0.5);
             boolean there = dx * dx + dz * dz < 0.45 * 0.45 && Math.abs(leafy.getY() - stand.getY()) < 1.1;
-            boolean closeEnough = leafy.getNavigation().isDone() && leafy.position().distanceToSqr(cx, target.getY(), cz) < 2.2 * 2.2;
+            // the pathfinder calls a walk done within about a block of the goal, so "close enough" must allow for that:
+            // within reach of the chest, or about a block from the spot in front of it
+            boolean done = leafy.getNavigation().isDone();
+            boolean closeEnough = done && (leafy.position().distanceToSqr(cx, target.getY(), cz) < 2.6 * 2.6 || dx * dx + dz * dz < 1.25 * 1.25);
             if (there || closeEnough) {
                 leafy.getNavigation().stop();
                 phase = 1; ticks = Math.min(ticks, TIMEOUT - 140);
@@ -285,8 +290,13 @@ public class OrganizeChestsGoal extends Goal {
         Map<String, Long> homes = leafy.homes();
         homes.keySet().removeIf(k -> !inBackpack(bp, k));
 
-        // 1. deliver what he's carrying, each stack to its place
         BlockPos best = null; double bestD = Double.MAX_VALUE;
+        if (gathering && organize && leafy.hasCharm() && hasRoom(bp) && freeSlots(bp) >= 3) {
+            BlockPos more = collectTarget(now);
+            if (more != null) { job = Job.COLLECT; return more; }
+        }
+        gathering = false;
+        // 1. deliver what he's carrying, each stack to its place
         for (int i = 0; i < bp.getSlots(); i++) {
             ItemStack s = bp.getStackInSlot(i);
             if (s.isEmpty()) continue;
@@ -327,22 +337,27 @@ public class OrganizeChestsGoal extends Goal {
         }
 
         // 3. fetch out-of-place stacks
-        collectKeys.clear();
+        BlockPos c = collectTarget(now);
+        if (c != null) job = Job.COLLECT;
+        return c;
+    }
+
+    /** The nearest chest holding a stack that has a clearly better place, or null. */
+    private BlockPos collectTarget(long now) {
+        BlockPos best = null; double bestD = Double.MAX_VALUE;
         for (Box b : boxes.values()) {
             if (b.crate != null) continue;
             BlockPos p = BlockPos.of(b.pos);
             if (recent(p, now) || claimedByAnother(p)) continue;
             boolean any = false;
-            for (int i = 0; i < b.h.getSlots(); i++) {
+            for (int i = 0; i < b.h.getSlots() && !any; i++) {
                 ItemStack s = b.h.getStackInSlot(i);
-                if (s.isEmpty() || betterPlace(b, s) == null) continue;
-                any = true;
+                if (!s.isEmpty() && betterPlace(b, s) != null) any = true;
             }
             if (!any) continue;
             double d = p.distSqr(leafy.blockPosition());
             if (d < bestD) { bestD = d; best = p; }
         }
-        if (best != null) job = Job.COLLECT;
         return best;
     }
 
@@ -411,6 +426,12 @@ public class OrganizeChestsGoal extends Goal {
         return false;
     }
 
+    private static int freeSlots(IItemHandler bp) {
+        int n = 0;
+        for (int i = 0; i < bp.getSlots(); i++) if (bp.getStackInSlot(i).isEmpty()) n++;
+        return n;
+    }
+
     private static boolean hasRoom(IItemHandler bp) {
         for (int i = 0; i < bp.getSlots(); i++) if (bp.getStackInSlot(i).isEmpty()) return true;
         return false;
@@ -418,7 +439,7 @@ public class OrganizeChestsGoal extends Goal {
 
     private boolean recent(BlockPos p, long now) {
         Long last = lastVisit.get(p.asLong());
-        return last != null && now - last < 100;
+        return last != null && now - last < 60;
     }
 
     /** Dungeon and structure chests that haven't been looted yet, and Lootr chests, are never touched. */
@@ -443,6 +464,13 @@ public class OrganizeChestsGoal extends Goal {
     }
 
     BlockPos currentTarget() { return target; }
+
+    String debug() {
+        return "target=" + (target == null ? "-" : target.toShortString()) + " job=" + job + " phase=" + phase + " ticks=" + ticks
+                + " finished=" + finished + " nextScan=" + (nextScan - leafy.tickCount) + " gathering=" + gathering
+                + " stand=" + (stand == null ? "-" : stand.toShortString()) + " nav=" + leafy.getNavigation().isDone()
+                + " boxes=" + boxes.size();
+    }
 
     /** The nearest Sorting Crate in the current survey, if any. */
     private Box crateBox() {

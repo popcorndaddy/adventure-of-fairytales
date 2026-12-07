@@ -23,6 +23,12 @@ public final class LeafyCommand {
     @SubscribeEvent
     public static void register(RegisterCommandsEvent e) {
         e.getDispatcher().register(Commands.literal("leafy").requires(src -> src.hasPermission(2))
+                .then(Commands.literal("debug").executes(ctx -> {
+                    var lvl = ctx.getSource().getLevel();
+                    var all = lvl.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(LeafyTravelerEntity.class), x -> true);
+                    for (var l : all) ctx.getSource().sendSuccess(() -> Component.literal(l.blockPosition().toShortString() + " " + l.debugState()), false);
+                    return all.size();
+                }))
                 .then(Commands.literal("categories").executes(ctx -> {
                     List<String> lines = new ArrayList<>();
                     for (var item : ForgeRegistries.ITEMS) {

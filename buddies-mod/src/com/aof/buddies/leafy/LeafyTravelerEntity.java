@@ -341,6 +341,11 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return cache; }
 
     private OrganizeChestsGoal organizeGoal;
+    public String debugState() {
+        return "mode=" + getMode() + " tame=" + isTame() + " hiding=" + isHiding() + " sit=" + isOrderedToSit() + " insit=" + isInSittingPose()
+                + " backpack=" + !getBackpack().isEmpty() + " goals=" + goalSelector.getRunningGoals().map(g -> g.getGoal().getClass().getSimpleName()).toList()
+                + " | " + (organizeGoal == null ? "-" : organizeGoal.debug());
+    }
     BlockPos goalTarget() { return organizeGoal == null ? null : organizeGoal.currentTarget(); }
 
     void sparkle() { if (level() instanceof ServerLevel sl) sl.sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), getY() + 1, getZ(), 5, 0.3, 0.3, 0.3, 0); }

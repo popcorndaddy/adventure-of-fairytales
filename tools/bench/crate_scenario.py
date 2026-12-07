@@ -12,7 +12,10 @@ CHESTS = {
     "misc_theme": (X + 6, ("minecraft:bone", 6), ("minecraft:string", 4)),
     "empty": (X + 9,),
 }
-HAUL = [("minecraft:iron_sword", 1), ("minecraft:bow", 1), ("minecraft:iron_helmet", 1), ("minecraft:cooked_beef", 12),
+HAUL = [("minecraft:arrow", 64), ("minecraft:iron_ingot", 20), ("minecraft:oak_log", 64), ("minecraft:cobblestone", 64),
+        ("minecraft:apple", 9), ("minecraft:leather", 6), ("minecraft:feather", 11), ("minecraft:iron_boots", 1),
+        ("minecraft:golden_carrot", 5), ("minecraft:bone", 17), ("minecraft:crossbow", 1), ("minecraft:spider_eye", 4),
+        ("minecraft:iron_sword", 1), ("minecraft:bow", 1), ("minecraft:iron_helmet", 1), ("minecraft:cooked_beef", 12),
         ("minecraft:rotten_flesh", 23), ("minecraft:string", 9), ("minecraft:torch", 40), ("minecraft:diamond", 3),
         ("minecraft:bread", 6), ("minecraft:gunpowder", 7), ("minecraft:enchanting_table", 1), ("minecraft:kelp", 15)]
 EXPECT = {"iron_sword/bow": "weapons_frame", "iron_helmet": "armor_frame", "cooked_beef/bread": "food_theme",
@@ -33,8 +36,13 @@ def main():
                 f'Home:{as_long(X, Y, Z)}L,Backpack:{{id:"sophisticatedbackpacks:backpack",Count:1b}}}}')
     for c, o in zip(cmds, run(cmds)):
         if any(w in o for w in ("Unknown", "error", "Invalid", "Expected", "Could not")): print(" !", c[:60], "->", o.strip()[:150])
-    t0 = time.time()
-    time.sleep(WAIT)
+    t0 = time.time(); last = None; changed = t0
+    while time.time() - t0 < WAIT:
+        time.sleep(5)
+        snap = run([f"data get block {cx} {Y} {Z-3} Items" for cx, *_ in CHESTS.values()] + [f"data get block {X} {Y} {Z+3} Items"])
+        if snap != last: last, changed = snap, time.time()
+        elif time.time() - changed > 40: break
+    print(f"SETTLED after {changed - t0:.0f}s (no change for 40s)")
     def show(label, cmd):
         o = run([cmd])[0]
         o = o.split(": ", 1)[-1].replace("minecraft:", "").replace("Slot: ", "").replace(", Count: ", "x").replace("id: ", "")
