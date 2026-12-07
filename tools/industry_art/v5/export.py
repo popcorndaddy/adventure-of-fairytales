@@ -23,6 +23,8 @@ print(len(its), "items,", len(blocks), "block textures")
 
 # Animated signatures (frame strips + .mcmeta) replace the still versions of these five textures
 import signature, anim
-for key, (fr, meta) in signature.ANIM.items():
+ANIM = dict(signature.ANIM)
+ANIM["block/hearth_smelter_front_on"] = anim.pulse(machines.TEX["front_on"], "ember", steps=(0, 1, 0, -1, 1, 2, 0, -1), time=2)   # fire-port flicker
+for key, (fr, meta) in ANIM.items():
     anim.save(fr, meta, f"{ROOT}/{key}.png")
-print("animated:", ", ".join(signature.ANIM))
+print("animated:", ", ".join(ANIM))

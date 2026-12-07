@@ -24,5 +24,15 @@
   "block.aof_industry.emberstone_ore": "Emberstone Ore",
   "block.aof_industry.deepslate_emberstone_ore": "Deepslate Emberstone Ore",
   "block.aof_industry.moonsilver_ore": "Moonsilver Ore",
-  "item.aof_industry.ember_charge.desc": "Burns fifteen times longer than coal."
+  "item.aof_industry.ember_charge.desc": "Burns fifteen times longer than coal.",
+  "block.aof_industry.hearth_smelter": "Hearth Smelter",
+  "block.aof_industry.mechanical_press": "Mechanical Press",
+  "gui.aof_industry.upgrades": "Upgrades",
+  "gui.aof_industry.speed": "%sx speed",
+  "gui.aof_industry.lanes": "%s lanes",
+  "gui.aof_industry.fuel": "%sx fuel",
+  "gui.aof_industry.output_on": "auto-out",
+  "gui.aof_industry.output_off": "auto-out",
+  "gui.aof_industry.lanes_short": "%s lanes",
+  "gui.aof_industry.die": "Die"
 }

@@ -1,6 +1,14 @@
 package com.aof.industry;
 
+import com.aof.industry.machine.HearthSmelterBlockEntity;
+import com.aof.industry.machine.MachineBlock;
+import com.aof.industry.machine.MechanicalPressBlockEntity;
+import com.aof.industry.machine.PressMenu;
+import com.aof.industry.machine.SmelterMenu;
 import com.aof.industry.press.PressingRecipe;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraftforge.common.extensions.IForgeMenuType;
 import com.aof.industry.press.PressingSerializer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -29,6 +37,8 @@ public final class Registry {
 
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Industry.MODID);
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Industry.MODID);
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, Industry.MODID);
+    public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, Industry.MODID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Industry.MODID);
     public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, Industry.MODID);
     public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, Industry.MODID);
@@ -42,6 +52,22 @@ public final class Registry {
     public static final RegistryObject<Block> DEEPSLATE_EMBERSTONE_ORE = block("deepslate_emberstone_ore", () -> new Block(stoneOre()
             .mapColor(MapColor.DEEPSLATE).strength(4.5f, 3.0f).sound(SoundType.DEEPSLATE).lightLevel(s -> 3)));
     public static final RegistryObject<Block> MOONSILVER_ORE = block("moonsilver_ore", () -> new Block(stoneOre()));
+
+    // ---- machines ----
+    private static BlockBehaviour.Properties machine(int litLight) {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 6.0f).sound(SoundType.METAL)
+                .requiresCorrectToolForDrops().noOcclusion().lightLevel(s -> s.getValue(MachineBlock.LIT) ? litLight : 0);
+    }
+    public static final RegistryObject<Block> HEARTH_SMELTER = block("hearth_smelter", () -> new MachineBlock(machine(13), () -> Registry.HEARTH_SMELTER_BE.get()));
+    public static final RegistryObject<Block> MECHANICAL_PRESS = block("mechanical_press", () -> new MachineBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get()));
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<BlockEntityType<HearthSmelterBlockEntity>> HEARTH_SMELTER_BE = BLOCK_ENTITIES.register("hearth_smelter",
+            () -> BlockEntityType.Builder.of(HearthSmelterBlockEntity::new, HEARTH_SMELTER.get()).build(null));
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<BlockEntityType<MechanicalPressBlockEntity>> MECHANICAL_PRESS_BE = BLOCK_ENTITIES.register("mechanical_press",
+            () -> BlockEntityType.Builder.of(MechanicalPressBlockEntity::new, MECHANICAL_PRESS.get()).build(null));
+    public static final RegistryObject<MenuType<SmelterMenu>> SMELTER_MENU = MENUS.register("hearth_smelter", () -> IForgeMenuType.create(SmelterMenu::new));
+    public static final RegistryObject<MenuType<PressMenu>> PRESS_MENU = MENUS.register("mechanical_press", () -> IForgeMenuType.create(PressMenu::new));
 
     // ---- materials ----
     public static final RegistryObject<Item> RAW_EMBERSTONE = item("raw_emberstone");
@@ -93,6 +119,8 @@ public final class Registry {
     public static void init(IEventBus bus) {
         BLOCKS.register(bus);
         ITEMS.register(bus);
+        BLOCK_ENTITIES.register(bus);
+        MENUS.register(bus);
         TABS.register(bus);
         RECIPE_TYPES.register(bus);
         SERIALIZERS.register(bus);

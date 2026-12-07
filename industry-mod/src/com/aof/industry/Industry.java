@@ -10,7 +10,10 @@ public final class Industry {
     public static final String MODID = "aof_industry";
 
     public Industry() {
-        Registry.init(FMLJavaModLoadingContext.get().getModEventBus());
+        var bus = FMLJavaModLoadingContext.get().getModEventBus();
+        Registry.init(bus);
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
+            com.aof.industry.client.ClientSetup.init(bus);
         MinecraftForge.EVENT_BUS.addListener(DebugCommand::register);
     }
 }

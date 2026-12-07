@@ -43,6 +43,18 @@ lang.update({
 })
 w(f"{A}/lang/en_us.json", lang)
 
+# ---------- machines ----------
+import machines_models
+machines_models.write(w, A)
+lang.update({"block.aof_industry.hearth_smelter": "Hearth Smelter", "block.aof_industry.mechanical_press": "Mechanical Press",
+             "gui.aof_industry.upgrades": "Upgrades", "gui.aof_industry.speed": "%sx speed", "gui.aof_industry.lanes": "%s lanes",
+             "gui.aof_industry.fuel": "%sx fuel", "gui.aof_industry.output_on": "auto-out", "gui.aof_industry.output_off": "auto-out",
+             "gui.aof_industry.lanes_short": "%s lanes", "gui.aof_industry.die": "Die"})
+w(f"{A}/lang/en_us.json", lang)
+for k in ("hearth_smelter", "mechanical_press"):
+    w(f"{D}/{M}/loot_tables/blocks/{k}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0,
+        "entries": [{"type": "minecraft:item", "name": f"{M}:{k}"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+
 # ---------- loot: silk touch gives the ore, otherwise raw with Fortune like vanilla ores ----------
 for k, (name, base, ov, raw, glow) in ORES.items():
     w(f"{D}/{M}/loot_tables/blocks/{k}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0, "entries": [{
@@ -55,7 +67,7 @@ for k, (name, base, ov, raw, glow) in ORES.items():
 # ---------- tags ----------
 def tag(ns, kind, name, values): w(f"{D}/{ns}/tags/{kind}/{name}.json", {"replace": False, "values": values})
 ore_ids = [f"{M}:{k}" for k in ORES]
-tag("minecraft", "blocks", "mineable/pickaxe", ore_ids)
+tag("minecraft", "blocks", "mineable/pickaxe", ore_ids + [f"{M}:hearth_smelter", f"{M}:mechanical_press"])
 tag("minecraft", "blocks", "needs_iron_tool", ore_ids)
 for kind in ("blocks", "items"):
     tag("forge", kind, "ores", ["#forge:ores/emberstone", "#forge:ores/moonsilver"])
@@ -126,4 +138,6 @@ shaped("speed_upgrade", [" S ", "WFW", " S "], {"S": "moonsilver_spring", "W": "
 shaped("parallel_upgrade", [" G ", "GFG", " G "], {"G": "emberbrass_gear", "F": "upgrade_frame"}, "parallel_upgrade")
 shaped("efficiency_upgrade", ["D D", "PFP", "D D"], {"D": "ember_dust", "P": "emberbrass_plate", "F": "upgrade_frame"}, "efficiency_upgrade")
 shaped("output_upgrade", [" H ", "PFP"], {"H": "minecraft:hopper", "P": "#forge:plates/iron", "F": "upgrade_frame"}, "output_upgrade")
+shaped("mechanical_press", ["III", "PCP", "SSS"], {"I": "#forge:ingots/iron", "P": "minecraft:piston", "C": "minecraft:crafting_table", "S": "minecraft:smooth_stone"}, "mechanical_press")
+shaped("hearth_smelter", ["PEP", "PFP", "BBB"], {"P": "#forge:plates/iron", "E": "#forge:plates/emberbrass", "F": "minecraft:furnace", "B": "minecraft:bricks"}, "hearth_smelter")
 print("generated", sum(len(f) for _, _, f in os.walk(ROOT)), "files under res/")

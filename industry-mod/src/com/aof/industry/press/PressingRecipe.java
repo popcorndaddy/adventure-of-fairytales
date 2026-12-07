@@ -46,23 +46,29 @@ public final class PressingRecipe implements Recipe<Container> {
      * each stack holding at least the needed count. A stack left over (an item the recipe doesn't use) is no match,
      * so nothing is ever silently eaten.
      */
-    public boolean matches(List<ItemStack> stacks, ItemStack dieStack) {
-        if (needsDie() ? !die.test(dieStack) : !dieStack.isEmpty()) return false;
-        List<ItemStack> filled = new ArrayList<>();
-        for (ItemStack s : stacks) if (!s.isEmpty()) filled.add(s);
-        if (filled.size() != inputs.size()) return false;
-        return assign(filled, new boolean[filled.size()], 0);
+    public boolean matches(List<ItemStack> stacks, ItemStack dieStack) { return assignment(stacks, dieStack) != null; }
+
+    /**
+     * For a match: which index of {@code stacks} feeds each ingredient (same order as {@link #inputs()}); else null.
+     */
+    public int[] assignment(List<ItemStack> stacks, ItemStack dieStack) {
+        if (needsDie() ? !die.test(dieStack) : !dieStack.isEmpty()) return null;
+        int filled = 0;
+        for (ItemStack s : stacks) if (!s.isEmpty()) filled++;
+        if (filled != inputs.size()) return null;
+        int[] pick = new int[inputs.size()];
+        return assign(stacks, new boolean[stacks.size()], 0, pick) ? pick : null;
     }
 
-    private boolean assign(List<ItemStack> filled, boolean[] used, int k) {
+    private boolean assign(List<ItemStack> stacks, boolean[] used, int k, int[] pick) {
         if (k == inputs.size()) return true;
         Counted c = inputs.get(k);
-        for (int i = 0; i < filled.size(); i++) {
-            if (used[i]) continue;
-            ItemStack s = filled.get(i);
+        for (int i = 0; i < stacks.size(); i++) {
+            ItemStack s = stacks.get(i);
+            if (used[i] || s.isEmpty()) continue;
             if (c.ingredient().test(s) && s.getCount() >= c.count()) {
-                used[i] = true;
-                if (assign(filled, used, k + 1)) return true;
+                used[i] = true; pick[k] = i;
+                if (assign(stacks, used, k + 1, pick)) return true;
                 used[i] = false;
             }
         }

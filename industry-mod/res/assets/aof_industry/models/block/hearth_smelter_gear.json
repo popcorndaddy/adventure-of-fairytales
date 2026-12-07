@@ -1,0 +1,48 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "panel": "aof_industry:block/machine_panel",
+    "panel2": "aof_industry:block/machine_panel_alt",
+    "plain": "aof_industry:block/machine_panel_plain",
+    "band": "aof_industry:block/machine_brass_band",
+    "brass": "aof_industry:block/machine_brass",
+    "dark": "aof_industry:block/machine_soot",
+    "gear": "aof_industry:block/machine_gear",
+    "particle": "aof_industry:block/machine_panel"
+  },
+  "elements": [
+    {
+      "from": [
+        15,
+        3,
+        4
+      ],
+      "to": [
+        16,
+        11,
+        12
+      ],
+      "faces": {
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

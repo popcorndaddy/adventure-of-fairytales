@@ -3,6 +3,8 @@
   "values": [
     "aof_industry:emberstone_ore",
     "aof_industry:deepslate_emberstone_ore",
-    "aof_industry:moonsilver_ore"
+    "aof_industry:moonsilver_ore",
+    "aof_industry:hearth_smelter",
+    "aof_industry:mechanical_press"
   ]
 }
