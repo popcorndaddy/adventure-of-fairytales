@@ -11,6 +11,9 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.22.1
+**Rivets on every machine.** Storage and Industry 1.1.1. The Hearth Smelter and Mechanical Press, in all four tiers, now have round-headed rivets on their trim in their own metal (brass, iron, emberbrass, moonsilver), so the whole family matches the crates.
+
 ## New in 1.22.0
 **Tiers for the Sorting Crate, the Hearth Smelter and the Mechanical Press, plus the Stamp.** Storage and Industry 1.1.0, Buddies & Bosses 1.27.0.
 - **Four crate tiers: Wooden, Iron-bound, Emberbrass, Moonsilver.** Each holds more (54, 81, 108, 135 slots) and has more room for upgrades (1 to 4). Craft the next tier with the old crate in the middle; it keeps its upgrades, but empty it first, because its items drop when you break it.
