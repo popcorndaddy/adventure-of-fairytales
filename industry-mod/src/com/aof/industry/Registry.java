@@ -117,6 +117,8 @@ public final class Registry {
     // ---- recipes ----
     public static final RegistryObject<RecipeType<PressingRecipe>> PRESSING = RECIPE_TYPES.register("pressing",
             () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "pressing")));
+    public static final RegistryObject<RecipeSerializer<com.aof.industry.crate.CrateUpgradeRecipe>> CRATE_UPGRADE_SERIALIZER = SERIALIZERS.register("crate_upgrade",
+            com.aof.industry.crate.CrateUpgradeRecipe.Serializer::new);
     public static final RegistryObject<RecipeSerializer<PressingRecipe>> PRESSING_SERIALIZER = SERIALIZERS.register("pressing", PressingSerializer::new);
 
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()

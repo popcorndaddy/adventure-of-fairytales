@@ -46,7 +46,33 @@ public final class DebugCommand {
             .then(Commands.literal("burn").then(Commands.argument("item", StringArgumentType.greedyString()).executes(c -> burn(c.getSource(), StringArgumentType.getString(c, "item")))))
             .then(Commands.literal("loot").then(Commands.argument("spec", StringArgumentType.greedyString()).executes(c -> loot(c.getSource(), StringArgumentType.getString(c, "spec")))))
             .then(Commands.literal("cratemenu").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
-                .executes(c -> crateMenu(c.getSource(), net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos"))))));
+                .executes(c -> crateMenu(c.getSource(), net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos")))))
+            .then(Commands.literal("craft").then(Commands.argument("recipe", net.minecraft.commands.arguments.ResourceLocationArgument.id())
+                .then(Commands.argument("centre", net.minecraft.commands.arguments.CompoundTagArgument.compoundTag())
+                .executes(c -> craft(c.getSource(), net.minecraft.commands.arguments.ResourceLocationArgument.getId(c, "recipe"),
+                        net.minecraft.commands.arguments.CompoundTagArgument.getCompoundTag(c, "centre")))))));
+    }
+
+    /** Fills a 3x3 grid with each ingredient's first item, puts {@code centre} as the middle stack's tag, prints the result. */
+    private static int craft(CommandSourceStack s, ResourceLocation id, net.minecraft.nbt.CompoundTag centre) {
+        var r = s.getServer().getRecipeManager().byKey(id).orElse(null);
+        if (!(r instanceof net.minecraft.world.item.crafting.ShapedRecipe shaped)) { say(s, "no shaped recipe " + id); return 0; }
+        var menu = new net.minecraft.world.inventory.AbstractContainerMenu(null, 0) {
+            @Override public ItemStack quickMoveStack(net.minecraft.world.entity.player.Player p, int i) { return ItemStack.EMPTY; }
+            @Override public boolean stillValid(net.minecraft.world.entity.player.Player p) { return true; }
+        };
+        var grid = new net.minecraft.world.inventory.TransientCraftingContainer(menu, 3, 3);
+        var ings = shaped.getIngredients();
+        for (int i = 0; i < ings.size(); i++) {
+            ItemStack[] opts = ings.get(i).getItems();
+            int slot = (i / shaped.getWidth()) * 3 + i % shaped.getWidth();
+            if (opts.length > 0) grid.setItem(slot, opts[0].copy());
+        }
+        grid.getItem(4).setTag(centre.copy());
+        boolean ok = shaped.matches(grid, s.getLevel());
+        ItemStack out = shaped.assemble(grid, s.getServer().registryAccess());
+        say(s, "matches=" + ok + " centre=" + ForgeRegistries.ITEMS.getKey(grid.getItem(4).getItem()) + " result=" + ForgeRegistries.ITEMS.getKey(out.getItem()) + " tag=" + out.getTag());
+        return 1;
     }
 
     /** Opens the crate's menu for a fake player and drives it like a player would: shift-clicks and scrolling. */

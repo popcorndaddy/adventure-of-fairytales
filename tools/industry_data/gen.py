@@ -160,6 +160,17 @@ for kind, t in (("smelting", 200), ("blasting", 100)):
 def shaped(name, pattern, key, result, n=1):
     w(f"{R}/{name}.json", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": pattern,
         "key": {k: ing(v) for k, v in key.items()}, "result": item(result, n)})
+def tier(name, pattern, key, result):
+    """Mekanism-style tier recipe: the previous tier sits in the middle (C) and keeps its upgrades/channel/die."""
+    assert pattern[1][1] == "C"
+    w(f"{R}/{name}.json", {"type": f"{M}:crate_upgrade", "category": "misc", "pattern": pattern,
+        "key": {k: ing(v) for k, v in key.items()}, "result": item(result)})
+tier("iron_sorting_crate", ["PIP", "BCK", "PIP"], {"P": "#forge:plates/iron", "I": "#forge:ingots/iron", "B": "minecraft:barrel",
+     "K": "minecraft:iron_block", "C": "sorting_crate"}, "iron_sorting_crate")
+tier("emberbrass_sorting_crate", ["PGP", "HCE", "PGP"], {"P": "emberbrass_plate", "G": "emberbrass_gear", "H": "minecraft:hopper",
+     "E": "emberbrass_ingot", "C": "iron_sorting_crate"}, "emberbrass_sorting_crate")
+tier("moonsilver_sorting_crate", ["PSP", "ECE", "PSP"], {"P": "moonsilver_plate", "S": "moonsilver_spring", "E": "minecraft:ender_pearl",
+     "C": "emberbrass_sorting_crate"}, "moonsilver_sorting_crate")
 shaped("crushing_die", ["FIF", "III"], {"F": "minecraft:flint", "I": "#forge:ingots/iron"}, "crushing_die")
 shaped("plate_die", ["SSS", "III"], {"S": "minecraft:smooth_stone", "I": "#forge:ingots/iron"}, "plate_die")
 shaped("gear_die", [" I ", "ICI", " I "], {"C": "#forge:ingots/copper", "I": "#forge:ingots/iron"}, "gear_die")
