@@ -16,12 +16,12 @@ import java.util.List;
 import static com.aof.industry.machine.HearthSmelterBlockEntity.*;
 
 /**
- * Two layouts on one menu: the plain furnace layout while the smelter has one lane, and five columns once Parallel
- * upgrades add lanes (or a side lane still holds items after upgrades come out, so nothing is ever stranded).
+ * Two layouts on one menu: the plain furnace layout for the one-lane Hearth Smelter, and up to seven columns on the
+ * higher tiers (or whenever a side lane still holds items, so nothing is ever stranded).
  */
 public final class SmelterMenu extends MachineMenu {
     public static final int A_IN_X = 56, A_IN_Y = 17, A_FUEL_Y = 53, A_OUT_X = 116, A_OUT_Y = 35;
-    public static final int B_X = 37, B_STEP = 22, B_IN_Y = 15, B_OUT_Y = 53, B_FUEL_X = 10, B_FUEL_Y = 35;
+    public static final int B_X = 34, B_STEP = 19, B_IN_Y = 15, B_OUT_Y = 53, B_FUEL_X = 10, B_FUEL_Y = 35;
     private final List<Slot> laneInB = new ArrayList<>(), laneOutB = new ArrayList<>();
     private Slot inA, outA, fuelA, fuelB;
 
@@ -50,7 +50,7 @@ public final class SmelterMenu extends MachineMenu {
         fuelB = addSlot(new Slot(c, FUEL, B_FUEL_X, B_FUEL_Y) {
             @Override public boolean isActive() { return columns(); }
             @Override public boolean mayPlace(ItemStack s) { return c.canPlaceItem(FUEL, s); } });
-        addUpgradeSlots(UPG, Upgrade.SPEED, Upgrade.PARALLEL, Upgrade.EFFICIENCY, Upgrade.OUTPUT);
+        addUpgradeSlots(UPG, Upgrade.SPEED, Upgrade.EFFICIENCY, Upgrade.OUTPUT);
         addPlayerInventory(inv);
         net.minecraft.world.level.Level lvl = inv.player.level();
         smeltable = st -> lvl.getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.SMELTING, new SimpleContainer(st), lvl).isPresent();

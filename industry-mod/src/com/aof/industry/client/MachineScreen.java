@@ -88,7 +88,6 @@ public abstract class MachineScreen<T extends MachineMenu> extends AbstractConta
     private static Component effect(Upgrade u, int n) {
         return switch (u) {
             case SPEED -> Component.translatable("gui.aof_industry.speed", n == 0 ? "1" : trim(Math.pow(1.5, n)));
-            case PARALLEL -> Component.translatable("gui.aof_industry.lanes", 1 + n);
             case EFFICIENCY -> Component.translatable("gui.aof_industry.fuel", n == 0 ? "1" : trim(Math.pow(1.25, n)));
             case OUTPUT -> Component.translatable(n > 0 ? "gui.aof_industry.output_on" : "gui.aof_industry.output_off");
         };

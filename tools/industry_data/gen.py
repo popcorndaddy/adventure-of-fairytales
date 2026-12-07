@@ -14,7 +14,7 @@ ITEMS = {"raw_emberstone": "Raw Emberstone", "raw_moonsilver": "Raw Moonsilver",
          "emberbrass_ingot": "Emberbrass Ingot", "moonsilver_ingot": "Moonsilver Ingot", "iron_plate": "Iron Plate", "emberbrass_plate": "Emberbrass Plate",
          "moonsilver_plate": "Moonsilver Plate", "emberbrass_gear": "Emberbrass Gear", "moonsilver_spring": "Moonsilver Spring", "moonsilver_wire": "Moonsilver Wire",
          "crushing_die": "Crushing Die", "plate_die": "Plate Die", "gear_die": "Gear Die", "wire_die": "Wire Die",
-         "upgrade_frame": "Upgrade Frame", "speed_upgrade": "Speed Upgrade", "parallel_upgrade": "Parallel Upgrade",
+         "upgrade_frame": "Upgrade Frame", "speed_upgrade": "Speed Upgrade",
          "efficiency_upgrade": "Efficiency Upgrade", "output_upgrade": "Auto-output Upgrade", "reach_upgrade": "Reach Upgrade"}
 ORES = {"emberstone_ore": ("Emberstone Ore", "stone", "emberstone_ore_overlay", "raw_emberstone", True),
         "deepslate_emberstone_ore": ("Deepslate Emberstone Ore", "deepslate", "emberstone_ore_overlay", "raw_emberstone", True),
@@ -52,7 +52,11 @@ lang.update({"block.aof_industry.hearth_smelter": "Hearth Smelter", "block.aof_i
              "gui.aof_industry.lanes_short": "%s lanes", "gui.aof_industry.die": "Die",
              "gui.aof_industry.crate_speed": "Speed", "gui.aof_industry.crate_reach": "Reach", "gui.aof_industry.empty": "empty"})
 w(f"{A}/lang/en_us.json", lang)
-for k in ("hearth_smelter", "mechanical_press"):
+MACHINES = ["hearth_smelter", "mechanical_press"] + [f"{t}_{b}" for t in ("iron", "emberbrass", "moonsilver") for b in ("hearth_smelter", "mechanical_press")]
+for _t, _n in (("iron", "Iron-bound"), ("emberbrass", "Emberbrass"), ("moonsilver", "Moonsilver")):
+    lang[f"block.{M}.{_t}_hearth_smelter"] = f"{_n} Hearth Smelter"; lang[f"block.{M}.{_t}_mechanical_press"] = f"{_n} Mechanical Press"
+w(f"{A}/lang/en_us.json", lang)
+for k in MACHINES:
     w(f"{D}/{M}/loot_tables/blocks/{k}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0,
         "entries": [{"type": "minecraft:item", "name": f"{M}:{k}"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
 
@@ -104,7 +108,7 @@ for k, (name, base, ov, raw, glow) in ORES.items():
 # ---------- tags ----------
 def tag(ns, kind, name, values): w(f"{D}/{ns}/tags/{kind}/{name}.json", {"replace": False, "values": values})
 ore_ids = [f"{M}:{k}" for k in ORES]
-tag("minecraft", "blocks", "mineable/pickaxe", ore_ids + [f"{M}:hearth_smelter", f"{M}:mechanical_press"])
+tag("minecraft", "blocks", "mineable/pickaxe", ore_ids + [f"{M}:{k}" for k in MACHINES])
 tag("minecraft", "blocks", "needs_iron_tool", ore_ids)
 for kind in ("blocks", "items"):
     tag("forge", kind, "ores", ["#forge:ores/emberstone", "#forge:ores/moonsilver"])
@@ -127,7 +131,7 @@ CRATES = [f"{M}:sorting_crate", f"{M}:iron_sorting_crate", f"{M}:emberbrass_sort
 tag("minecraft", "blocks", "mineable/axe", CRATES)
 tag("aof_buddies", "blocks", "leafy_inbox", CRATES)     # how Leafy (Buddies & Bosses) finds it, with no code link
 tag(M, "items", "dies", [f"{M}:crushing_die", f"{M}:plate_die", f"{M}:gear_die", f"{M}:wire_die"])
-tag(M, "items", "upgrades", [f"{M}:speed_upgrade", f"{M}:parallel_upgrade", f"{M}:efficiency_upgrade", f"{M}:output_upgrade", f"{M}:reach_upgrade"])
+tag(M, "items", "upgrades", [f"{M}:speed_upgrade", f"{M}:efficiency_upgrade", f"{M}:output_upgrade", f"{M}:reach_upgrade"])
 
 # ---------- worldgen ----------
 def target(tag_, block): return {"target": {"predicate_type": "minecraft:tag_match", "tag": tag_}, "state": {"Name": block}}
@@ -182,13 +186,23 @@ tier("moonsilver_sorting_crate", ["PSP", "ECE", "PSP"], {"P": "moonsilver_plate"
      "C": "emberbrass_sorting_crate"}, "moonsilver_sorting_crate")
 shaped("moonsilver_tuning_fork", [" M ", " M ", " A "], {"M": "moonsilver_ingot", "A": "minecraft:amethyst_shard"}, "moonsilver_tuning_fork")
 w(f"{R}/fork_dye.json", {"type": f"{M}:fork_dye", "category": "misc"})
+# machine tiers (Mekanism-style: the previous tier in the middle)
+tier("iron_hearth_smelter", ["PIP", "BCK", "PIP"], {"P": "#forge:plates/iron", "I": "#forge:ingots/iron", "B": "minecraft:blast_furnace",
+     "K": "minecraft:iron_block", "C": "hearth_smelter"}, "iron_hearth_smelter")
+tier("emberbrass_hearth_smelter", ["PGP", "DCD", "PGP"], {"P": "emberbrass_plate", "G": "emberbrass_gear", "D": "ember_dust", "C": "iron_hearth_smelter"}, "emberbrass_hearth_smelter")
+tier("moonsilver_hearth_smelter", ["PSP", "ECE", "PSP"], {"P": "moonsilver_plate", "S": "moonsilver_spring", "E": "minecraft:ender_pearl",
+     "C": "emberbrass_hearth_smelter"}, "moonsilver_hearth_smelter")
+tier("iron_mechanical_press", ["PIP", "BCK", "PIP"], {"P": "#forge:plates/iron", "I": "#forge:ingots/iron", "B": "minecraft:piston",
+     "K": "minecraft:iron_block", "C": "mechanical_press"}, "iron_mechanical_press")
+tier("emberbrass_mechanical_press", ["PGP", "DCD", "PGP"], {"P": "emberbrass_plate", "G": "emberbrass_gear", "D": "ember_dust", "C": "iron_mechanical_press"}, "emberbrass_mechanical_press")
+tier("moonsilver_mechanical_press", ["PSP", "ECE", "PSP"], {"P": "moonsilver_plate", "S": "moonsilver_spring", "E": "minecraft:ender_pearl",
+     "C": "emberbrass_mechanical_press"}, "moonsilver_mechanical_press")
 shaped("crushing_die", ["FIF", "III"], {"F": "minecraft:flint", "I": "#forge:ingots/iron"}, "crushing_die")
 shaped("plate_die", ["SSS", "III"], {"S": "minecraft:smooth_stone", "I": "#forge:ingots/iron"}, "plate_die")
 shaped("gear_die", [" I ", "ICI", " I "], {"C": "#forge:ingots/copper", "I": "#forge:ingots/iron"}, "gear_die")
 shaped("wire_die", ["ISI", "III"], {"S": "minecraft:string", "I": "#forge:ingots/iron"}, "wire_die")
 shaped("upgrade_frame", ["NPN", "PMP", "NPN"], {"N": "minecraft:iron_nugget", "P": "#forge:plates/iron", "M": "#forge:plates/moonsilver"}, "upgrade_frame")
 shaped("speed_upgrade", ["RSR", "WFW", "RSR"], {"R": "minecraft:sugar", "S": "moonsilver_spring", "W": "moonsilver_wire", "F": "upgrade_frame"}, "speed_upgrade")
-shaped("parallel_upgrade", ["G G", "KFK", "G G"], {"G": "emberbrass_gear", "K": "minecraft:furnace", "F": "upgrade_frame"}, "parallel_upgrade")
 shaped("efficiency_upgrade", ["DBD", "PFP", "DBD"], {"D": "ember_dust", "B": "minecraft:blaze_powder", "P": "emberbrass_plate", "F": "upgrade_frame"}, "efficiency_upgrade")
 shaped("reach_upgrade", [" Y ", "AFA", " W "], {"Y": "minecraft:spyglass", "A": "minecraft:amethyst_shard", "W": "moonsilver_wire", "F": "upgrade_frame"}, "reach_upgrade")
 shaped("output_upgrade", [" H ", "PFP", " R "], {"H": "minecraft:hopper", "P": "#forge:plates/iron", "F": "upgrade_frame", "R": "minecraft:redstone"}, "output_upgrade")

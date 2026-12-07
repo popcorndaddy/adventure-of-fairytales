@@ -33,6 +33,8 @@ def run():
     out[f"{IND}/item/moonsilver_tuning_fork.png"] = body
     out[f"{IND}/item/moonsilver_tuning_fork_prong_a.png"] = split(body, tips("a"))[1]
     out[f"{IND}/item/moonsilver_tuning_fork_prong_b.png"] = split(body, tips("b"))[1]
+    import machine_tiers                                       # smelter/press tier trims (preview sent; release waits for approval)
+    for n, im in machine_tiers.textures().items(): out[f"{IND}/block/{n}.png"] = im
     out[f"{IND}/misc/white.png"] = Image.new("RGBA", (16, 16), (255, 255, 255, 255))
     # stamp and ink (Buddies): grey pad and grey ink, tinted by the ink colour
     pal.RAMPS["ink"] = GREY

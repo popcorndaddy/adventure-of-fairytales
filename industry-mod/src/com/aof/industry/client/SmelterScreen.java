@@ -21,7 +21,7 @@ public final class SmelterScreen extends MachineScreen<SmelterMenu> {
         }
         slotFrame(g, B_FUEL_X, B_FUEL_Y);
         flame(g, B_FUEL_X + 1, 18, menu.burn());
-        for (int l = 0; l < 5; l++) {
+        for (int l = 0; l < com.aof.industry.machine.HearthSmelterBlockEntity.MAX_LANES; l++) {
             if (!menu.laneShown(l)) continue;
             int x = B_X + l * B_STEP;
             slotFrame(g, x, B_IN_Y);

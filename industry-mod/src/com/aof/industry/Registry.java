@@ -59,10 +59,14 @@ public final class Registry {
                 .requiresCorrectToolForDrops().noOcclusion().lightLevel(s -> s.getValue(MachineBlock.LIT) ? litLight : 0);
     }
     public static final RegistryObject<Block> HEARTH_SMELTER = block("hearth_smelter", () -> new MachineBlock(machine(13), () -> Registry.HEARTH_SMELTER_BE.get()));
+    public static final RegistryObject<Block> IRON_HEARTH_SMELTER = block("iron_hearth_smelter", () -> new MachineBlock(machine(13), () -> Registry.HEARTH_SMELTER_BE.get(), 1));
+    public static final RegistryObject<Block> EMBERBRASS_HEARTH_SMELTER = block("emberbrass_hearth_smelter", () -> new MachineBlock(machine(14), () -> Registry.HEARTH_SMELTER_BE.get(), 2));
+    public static final RegistryObject<Block> MOONSILVER_HEARTH_SMELTER = block("moonsilver_hearth_smelter", () -> new MachineBlock(machine(14), () -> Registry.HEARTH_SMELTER_BE.get(), 3));
     public static final RegistryObject<Block> MECHANICAL_PRESS = block("mechanical_press", () -> new MachineBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get()));
     @SuppressWarnings("ConstantConditions")
     public static final RegistryObject<BlockEntityType<HearthSmelterBlockEntity>> HEARTH_SMELTER_BE = BLOCK_ENTITIES.register("hearth_smelter",
-            () -> BlockEntityType.Builder.of(HearthSmelterBlockEntity::new, HEARTH_SMELTER.get()).build(null));
+            () -> BlockEntityType.Builder.of(HearthSmelterBlockEntity::new, HEARTH_SMELTER.get(), IRON_HEARTH_SMELTER.get(),
+                    EMBERBRASS_HEARTH_SMELTER.get(), MOONSILVER_HEARTH_SMELTER.get()).build(null));
     @SuppressWarnings("ConstantConditions")
     public static final RegistryObject<BlockEntityType<MechanicalPressBlockEntity>> MECHANICAL_PRESS_BE = BLOCK_ENTITIES.register("mechanical_press",
             () -> BlockEntityType.Builder.of(MechanicalPressBlockEntity::new, MECHANICAL_PRESS.get()).build(null));
@@ -109,7 +113,6 @@ public final class Registry {
     // ---- upgrades ----
     public static final RegistryObject<Item> UPGRADE_FRAME = item("upgrade_frame");
     public static final RegistryObject<Item> SPEED_UPGRADE = upgrade("speed_upgrade", 4);
-    public static final RegistryObject<Item> PARALLEL_UPGRADE = upgrade("parallel_upgrade", 4);
     public static final RegistryObject<Item> EFFICIENCY_UPGRADE = upgrade("efficiency_upgrade", 4);
     public static final RegistryObject<Item> OUTPUT_UPGRADE = upgrade("output_upgrade", 1);
     public static final RegistryObject<Item> REACH_UPGRADE = upgrade("reach_upgrade", 4);
