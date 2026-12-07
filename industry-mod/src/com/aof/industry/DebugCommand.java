@@ -47,10 +47,28 @@ public final class DebugCommand {
             .then(Commands.literal("loot").then(Commands.argument("spec", StringArgumentType.greedyString()).executes(c -> loot(c.getSource(), StringArgumentType.getString(c, "spec")))))
             .then(Commands.literal("cratemenu").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
                 .executes(c -> crateMenu(c.getSource(), net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos")))))
+            .then(Commands.literal("insert").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+                .then(Commands.argument("item", net.minecraft.commands.arguments.ResourceLocationArgument.id()).then(Commands.argument("count", IntegerArgumentType.integer(1, 100000))
+                .executes(c -> insert(c.getSource(), net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos"),
+                        net.minecraft.commands.arguments.ResourceLocationArgument.getId(c, "item").toString(), IntegerArgumentType.getInteger(c, "count")))))))
             .then(Commands.literal("craft").then(Commands.argument("recipe", net.minecraft.commands.arguments.ResourceLocationArgument.id())
                 .then(Commands.argument("centre", net.minecraft.commands.arguments.CompoundTagArgument.compoundTag())
                 .executes(c -> craft(c.getSource(), net.minecraft.commands.arguments.ResourceLocationArgument.getId(c, "recipe"),
                         net.minecraft.commands.arguments.CompoundTagArgument.getCompoundTag(c, "centre")))))));
+    }
+
+    /** Inserts stacks through the block's top face, the way a hopper above it would; reports what was left over. */
+    private static int insert(CommandSourceStack s, BlockPos pos, String id, int count) {
+        var be = s.getLevel().getBlockEntity(pos);
+        var h = be == null ? null : be.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER, net.minecraft.core.Direction.UP).orElse(null);
+        if (h == null) { say(s, "no inventory"); return 0; }
+        Item it = item(id); int left = 0;
+        while (count > 0) {
+            int n = Math.min(count, it.getMaxStackSize()); count -= n;
+            left += net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(h, new ItemStack(it, n), false).getCount();
+        }
+        say(s, "left " + left);
+        return 1;
     }
 
     /** Fills a 3x3 grid with each ingredient's first item, puts {@code centre} as the middle stack's tag, prints the result. */

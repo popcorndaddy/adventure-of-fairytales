@@ -44,7 +44,7 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
         @Override public boolean canPlaceItem(int slot, ItemStack s) { return slot < tier.upgradeSlots() && isCrateUpgrade(s); }
     };
     private final InvWrapper all;
-    private final IItemHandler inbox, unsure;
+    private final IItemHandler ownInbox, inbox, unsure;
     private LazyOptional<IItemHandler> inboxCap, unsureCap;
 
     public static boolean isCrateUpgrade(ItemStack s) { return s.is(Registry.SPEED_UPGRADE.get()) || s.is(Registry.REACH_UPGRADE.get()); }
@@ -62,7 +62,8 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
             }
         };
         all = new InvWrapper(items);
-        inbox = new RangedWrapper(all, 0, in);
+        ownInbox = new RangedWrapper(all, 0, in);
+        inbox = new SpillingInbox();
         unsure = new RangedWrapper(all, in, size) {
             @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
                 sorterWriting = true;
@@ -73,6 +74,50 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
     }
 
     public CrateTier tier() { return tier; }
+    /** This crate's inbox alone, without spilling on to its depot. */
+    public IItemHandler ownInbox() { return ownInbox; }
+
+    /**
+     * The inbox as hoppers, automation and backpacks see it: this crate's slots plus, on Iron-bound and up, one extra
+     * always-empty "overflow" slot at the end. Inserters fill real slots first (they go in slot order, and stacking
+     * inserters try matching and empty slots before it), so a stack only reaches the overflow slot when this crate is
+     * full; from there it goes on to the depot.
+     */
+    private final class SpillingInbox implements IItemHandler {
+        private boolean overflow() { return level != null && tier.atLeast(CrateTier.IRON); }
+        @Override public int getSlots() { return ownInbox.getSlots() + (overflow() ? 1 : 0); }
+        private boolean real(int slot) { return slot < ownInbox.getSlots(); }
+        @Override public ItemStack getStackInSlot(int slot) { return real(slot) ? ownInbox.getStackInSlot(slot) : ItemStack.EMPTY; }
+        @Override public ItemStack extractItem(int slot, int amount, boolean simulate) { return real(slot) ? ownInbox.extractItem(slot, amount, simulate) : ItemStack.EMPTY; }
+        @Override public int getSlotLimit(int slot) { return real(slot) ? ownInbox.getSlotLimit(slot) : 64; }
+        @Override public boolean isItemValid(int slot, ItemStack s) { return !real(slot) || ownInbox.isItemValid(slot, s); }
+        @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            if (real(slot)) return ownInbox.insertItem(slot, stack, simulate);
+            if (stack.isEmpty() || !overflow()) return stack;
+            if (ItemHandlerHelper.insertItemStacked(ownInbox, stack.copy(), true).getCount() < stack.getCount()) return stack;   // room here still
+            return Depot.insert(level, worldPosition, stack, simulate, true);
+        }
+    }
+
+    /** Emberbrass and up: pull loose items nearby into the depot, faster with Speed, wider with Reach. */
+    private void gather() {
+        int every = Math.max(2, (int) Math.round(20 / speedFactor()));
+        if (level.getGameTime() % every != 0) return;
+        int r = gatherRadius();
+        var box = new net.minecraft.world.phys.AABB(worldPosition).inflate(r);
+        boolean took = false;
+        for (var e : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box, it -> it.isAlive() && !it.hasPickUpDelay())) {
+            ItemStack before = e.getItem();
+            ItemStack left = Depot.insert(level, worldPosition, before.copy(), false, false);
+            if (left.getCount() == before.getCount()) continue;
+            took = true;
+            if (left.isEmpty()) e.discard(); else e.setItem(left);
+        }
+        if (took && level instanceof net.minecraft.server.level.ServerLevel sl) {
+            sl.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.ITEM_PICKUP, net.minecraft.sounds.SoundSource.BLOCKS, 0.3f, 1.4f);
+            sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SMALL_FLAME, worldPosition.getX() + 0.5, worldPosition.getY() + 1.05, worldPosition.getZ() + 0.5, 3, 0.15, 0.02, 0.15, 0.005);
+        }
+    }
     public SimpleContainer upgradeContainer() { return upgrades; }
     /** How many of an upgrade item are installed. */
     public int upgrades(net.minecraft.world.item.Item it) {
@@ -89,6 +134,7 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
 
     /** Once a second: empties a Sophisticated Backpack placed on top of the crate into the inbox. */
     public static void serverTick(Level level, BlockPos pos, BlockState state, SortingCrateBlockEntity crate) {
+        if (crate.tier.atLeast(CrateTier.EMBERBRASS)) crate.gather();
         if (level.getGameTime() % 20 != (pos.asLong() & 15)) return;
         BlockPos up = pos.above();
         var key = ForgeRegistries.BLOCKS.getKey(level.getBlockState(up).getBlock());
