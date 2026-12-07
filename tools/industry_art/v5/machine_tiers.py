@@ -16,9 +16,9 @@ def recolour(im, ramp):
             if a and (r, g, b) in src: px[x, y] = RAMPS[ramp][src[(r, g, b)]] + (a,)
     return o
 
-def rivets(im):
-    """Iron-bound: rows of round-headed rivets (lit top-left, shadowed below) so grey trim still stands off a grey body."""
-    o = im.copy(); px = o.load(); R = RAMPS["iron"]
+def rivets(im, ramp="iron"):
+    """Rows of round-headed rivets in the trim's own metal (lit head, shadow below, a glint to the right)."""
+    o = im.copy(); px = o.load(); R = RAMPS[ramp]
     for y in range(1, 16, 4):
         for x in range(1, 16, 4):
             if not px[x, y][3]: continue
@@ -33,17 +33,19 @@ def textures():
     for tier, ramp in TIER_RAMP.items():
         out[f"machine_brass_{tier}"] = recolour(base["brass"], ramp)
         out[f"machine_brass_band_{tier}"] = recolour(base["band"], ramp)
-        if tier == "iron":
-            out[f"machine_brass_{tier}"] = rivets(out[f"machine_brass_{tier}"]); out[f"machine_brass_band_{tier}"] = rivets(out[f"machine_brass_band_{tier}"])
+        out[f"machine_brass_{tier}"] = rivets(out[f"machine_brass_{tier}"], ramp)
+        out[f"machine_brass_band_{tier}"] = rivets(out[f"machine_brass_band_{tier}"], ramp)
+    out["machine_brass"] = rivets(base["brass"], "brass")              # the base machines match (owner: "add them to everything")
+    out["machine_brass_band"] = rivets(base["band"], "brass")
     return out
 
 def preview(path):
     base = {k: machines.TEX[k] for k in ("brass", "band")}
     shots = []
+    t = textures()
     for tier in [None] + list(TIER_RAMP):
-        if tier:
-            t = textures()
-            machines.TEX["brass"] = t[f"machine_brass_{tier}"]; machines.TEX["band"] = t[f"machine_brass_band_{tier}"]
+        sfx = f"_{tier}" if tier else ""
+        machines.TEX["brass"] = t[f"machine_brass{sfx}"]; machines.TEX["band"] = t[f"machine_brass_band{sfx}"]
         shots.append((machines.render(machines.smelter(True)), machines.render(machines.press(9, "raw", None) if False else machines.press(0, "flat", None))))
         machines.TEX.update(base)
     w, h = shots[0][0].width, shots[0][0].height
