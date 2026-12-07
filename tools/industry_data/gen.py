@@ -15,7 +15,7 @@ ITEMS = {"raw_emberstone": "Raw Emberstone", "raw_moonsilver": "Raw Moonsilver",
          "moonsilver_plate": "Moonsilver Plate", "emberbrass_gear": "Emberbrass Gear", "moonsilver_spring": "Moonsilver Spring", "moonsilver_wire": "Moonsilver Wire",
          "crushing_die": "Crushing Die", "plate_die": "Plate Die", "gear_die": "Gear Die", "wire_die": "Wire Die",
          "upgrade_frame": "Upgrade Frame", "speed_upgrade": "Speed Upgrade", "parallel_upgrade": "Parallel Upgrade",
-         "efficiency_upgrade": "Efficiency Upgrade", "output_upgrade": "Auto-output Upgrade"}
+         "efficiency_upgrade": "Efficiency Upgrade", "output_upgrade": "Auto-output Upgrade", "reach_upgrade": "Reach Upgrade"}
 ORES = {"emberstone_ore": ("Emberstone Ore", "stone", "emberstone_ore_overlay", "raw_emberstone", True),
         "deepslate_emberstone_ore": ("Deepslate Emberstone Ore", "deepslate", "emberstone_ore_overlay", "raw_emberstone", True),
         "moonsilver_ore": ("Moonsilver Ore", "stone", "moonsilver_ore_overlay", "raw_moonsilver", False)}
@@ -49,7 +49,8 @@ machines_models.write(w, A)
 lang.update({"block.aof_industry.hearth_smelter": "Hearth Smelter", "block.aof_industry.mechanical_press": "Mechanical Press",
              "gui.aof_industry.upgrades": "Upgrades", "gui.aof_industry.speed": "%sx speed", "gui.aof_industry.lanes": "%s lanes",
              "gui.aof_industry.fuel": "%sx fuel", "gui.aof_industry.output_on": "auto-out", "gui.aof_industry.output_off": "auto-out",
-             "gui.aof_industry.lanes_short": "%s lanes", "gui.aof_industry.die": "Die"})
+             "gui.aof_industry.lanes_short": "%s lanes", "gui.aof_industry.die": "Die",
+             "gui.aof_industry.crate_speed": "Speed", "gui.aof_industry.crate_reach": "Reach", "gui.aof_industry.empty": "empty"})
 w(f"{A}/lang/en_us.json", lang)
 for k in ("hearth_smelter", "mechanical_press"):
     w(f"{D}/{M}/loot_tables/blocks/{k}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0,
@@ -117,7 +118,7 @@ CRATES = [f"{M}:sorting_crate", f"{M}:iron_sorting_crate", f"{M}:emberbrass_sort
 tag("minecraft", "blocks", "mineable/axe", CRATES)
 tag("aof_buddies", "blocks", "leafy_inbox", CRATES)     # how Leafy (Buddies & Bosses) finds it, with no code link
 tag(M, "items", "dies", [f"{M}:crushing_die", f"{M}:plate_die", f"{M}:gear_die", f"{M}:wire_die"])
-tag(M, "items", "upgrades", [f"{M}:speed_upgrade", f"{M}:parallel_upgrade", f"{M}:efficiency_upgrade", f"{M}:output_upgrade"])
+tag(M, "items", "upgrades", [f"{M}:speed_upgrade", f"{M}:parallel_upgrade", f"{M}:efficiency_upgrade", f"{M}:output_upgrade", f"{M}:reach_upgrade"])
 
 # ---------- worldgen ----------
 def target(tag_, block): return {"target": {"predicate_type": "minecraft:tag_match", "tag": tag_}, "state": {"Name": block}}
@@ -167,6 +168,7 @@ shaped("upgrade_frame", ["NPN", "PMP", "NPN"], {"N": "minecraft:iron_nugget", "P
 shaped("speed_upgrade", ["RSR", "WFW", "RSR"], {"R": "minecraft:sugar", "S": "moonsilver_spring", "W": "moonsilver_wire", "F": "upgrade_frame"}, "speed_upgrade")
 shaped("parallel_upgrade", ["G G", "KFK", "G G"], {"G": "emberbrass_gear", "K": "minecraft:furnace", "F": "upgrade_frame"}, "parallel_upgrade")
 shaped("efficiency_upgrade", ["DBD", "PFP", "DBD"], {"D": "ember_dust", "B": "minecraft:blaze_powder", "P": "emberbrass_plate", "F": "upgrade_frame"}, "efficiency_upgrade")
+shaped("reach_upgrade", [" Y ", "AFA", " W "], {"Y": "minecraft:spyglass", "A": "minecraft:amethyst_shard", "W": "moonsilver_wire", "F": "upgrade_frame"}, "reach_upgrade")
 shaped("output_upgrade", [" H ", "PFP", " R "], {"H": "minecraft:hopper", "P": "#forge:plates/iron", "F": "upgrade_frame", "R": "minecraft:redstone"}, "output_upgrade")
 shaped("mechanical_press", ["III", "PCP", "SSS"], {"I": "#forge:ingots/iron", "P": "minecraft:piston", "C": "minecraft:crafting_table", "S": "minecraft:smooth_stone"}, "mechanical_press")
 shaped("hearth_smelter", ["PEP", "PFP", "BBB"], {"P": "#forge:plates/iron", "E": "#forge:plates/emberbrass", "F": "minecraft:furnace", "B": "minecraft:bricks"}, "hearth_smelter")

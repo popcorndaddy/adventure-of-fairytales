@@ -113,7 +113,7 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
     }
 
     @Override public Component getDisplayName() { return getBlockState().getBlock().getName(); }
-    @Override public AbstractContainerMenu createMenu(int id, Inventory inv, Player p) { return new ChestMenu(Registry.SORTING_CRATE_MENU.get(), id, inv, items, 6); }
+    @Override public AbstractContainerMenu createMenu(int id, Inventory inv, Player p) { return new CrateMenu(id, inv, tier, items, upgrades); }
 
     @Override protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);

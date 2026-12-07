@@ -83,9 +83,8 @@ public final class Registry {
     public static final RegistryObject<BlockEntityType<com.aof.industry.crate.SortingCrateBlockEntity>> SORTING_CRATE_BE = BLOCK_ENTITIES.register("sorting_crate",
             () -> BlockEntityType.Builder.of(com.aof.industry.crate.SortingCrateBlockEntity::new, SORTING_CRATE.get(), IRON_SORTING_CRATE.get(),
                     EMBERBRASS_SORTING_CRATE.get(), MOONSILVER_SORTING_CRATE.get()).build(null));
-    public static final RegistryObject<MenuType<net.minecraft.world.inventory.ChestMenu>> SORTING_CRATE_MENU = MENUS.register("sorting_crate",
-            () -> IForgeMenuType.create((id, inv, buf) -> new net.minecraft.world.inventory.ChestMenu(Registry.SORTING_CRATE_MENU.get(), id, inv,
-                    new net.minecraft.world.SimpleContainer(com.aof.industry.crate.SortingCrateBlockEntity.SIZE), 6)));
+    public static final RegistryObject<MenuType<com.aof.industry.crate.CrateMenu>> SORTING_CRATE_MENU = MENUS.register("sorting_crate",
+            () -> IForgeMenuType.create(com.aof.industry.crate.CrateMenu::client));
 
     // ---- materials ----
     public static final RegistryObject<Item> RAW_EMBERSTONE = item("raw_emberstone");

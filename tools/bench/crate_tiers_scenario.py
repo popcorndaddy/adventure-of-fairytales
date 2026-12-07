@@ -55,4 +55,16 @@ for n, (tier, size) in enumerate(TIERS.items()):
         put(x, Y, Z, "Upgrades", [(0, "minecraft:stone", 1)])
         ups, raw = slots(x, Y, Z, "Upgrades")
         check(not ups, f"{tier}: refuses a non-upgrade in the upgrade slots")
+if "menu" in sys.argv:
+    for n, (tier, size) in enumerate(TIERS.items()):
+        x = X + n * 4
+        run([f"setblock {x} {Y} {Z} air", f"setblock {x} {Y} {Z} aof_industry:{tier}"])
+        r = run([f"aofi cratemenu {x} {Y} {Z}"])[0]
+        print(r)
+        inbox = size - 9
+        rows = min(5, inbox // 9)
+        check(f"rows={rows} maxScroll={inbox // 9 - rows}" in r, f"{tier}: {rows} visible rows, scrolls {inbox // 9 - rows}")
+        check("inbox has 64, hand has 0" in r, f"{tier}: shift-click fills the inbox")
+        check("7 emerald" in r, f"{tier}: scrolled window shows the right slot")
+        check("speedFactor=1.5" in r, f"{tier}: shift-clicked Speed lands in the upgrade panel")
 sys.exit(1 if fails else 0)

@@ -44,7 +44,34 @@ public final class DebugCommand {
             .then(Commands.literal("count").then(Commands.argument("radius", IntegerArgumentType.integer(0, 8)).executes(c -> count(c.getSource(), IntegerArgumentType.getInteger(c, "radius")))))
             .then(Commands.literal("press").then(Commands.argument("spec", StringArgumentType.greedyString()).executes(c -> press(c.getSource(), StringArgumentType.getString(c, "spec")))))
             .then(Commands.literal("burn").then(Commands.argument("item", StringArgumentType.greedyString()).executes(c -> burn(c.getSource(), StringArgumentType.getString(c, "item")))))
-            .then(Commands.literal("loot").then(Commands.argument("spec", StringArgumentType.greedyString()).executes(c -> loot(c.getSource(), StringArgumentType.getString(c, "spec"))))));
+            .then(Commands.literal("loot").then(Commands.argument("spec", StringArgumentType.greedyString()).executes(c -> loot(c.getSource(), StringArgumentType.getString(c, "spec")))))
+            .then(Commands.literal("cratemenu").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+                .executes(c -> crateMenu(c.getSource(), net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos"))))));
+    }
+
+    /** Opens the crate's menu for a fake player and drives it like a player would: shift-clicks and scrolling. */
+    private static int crateMenu(CommandSourceStack s, BlockPos pos) {
+        if (!(s.getLevel().getBlockEntity(pos) instanceof com.aof.industry.crate.SortingCrateBlockEntity crate)) { say(s, "not a crate"); return 0; }
+        var fake = net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(s.getLevel());
+        var inv = fake.getInventory();
+        inv.clearContent();
+        var m = (com.aof.industry.crate.CrateMenu) crate.createMenu(0, inv, fake);
+        int invSlot0 = -1;
+        for (int i = 0; i < m.slots.size(); i++) if (m.slots.get(i).container == inv && m.slots.get(i).getContainerSlot() == 0) invSlot0 = i;
+        say(s, "menu slots=" + m.slots.size() + " rows=" + m.rows + " maxScroll=" + m.maxScroll() + " upgradeSlots=" + m.upgradeSlotCount());
+        inv.setItem(0, new ItemStack(Items.DIAMOND, 64));
+        m.quickMoveStack(fake, invSlot0);
+        int inInbox = 0;
+        for (int i = 0; i < crate.tier().inbox(); i++) if (crate.container().getItem(i).is(Items.DIAMOND)) inInbox += crate.container().getItem(i).getCount();
+        say(s, "shift-click 64 diamonds: inbox has " + inInbox + ", hand has " + inv.getItem(0).getCount());
+        m.clickMenuButton(fake, com.aof.industry.crate.CrateMenu.BUTTON_SET + m.maxScroll());
+        crate.container().setItem(m.maxScroll() * 9, new ItemStack(Items.EMERALD, 7));
+        say(s, "scrolled to " + m.scroll() + ": first visible slot shows " + m.slots.get(0).getItem());
+        inv.setItem(0, new ItemStack(Registry.SPEED_UPGRADE.get(), 1));
+        m.quickMoveStack(fake, invSlot0);
+        say(s, "shift-click a speed upgrade: upgrade slot 0 has " + crate.upgradeContainer().getItem(0) + ", speedFactor=" + crate.speedFactor());
+        inv.clearContent();
+        return 1;
     }
 
     private static void say(CommandSourceStack s, String msg) { s.sendSuccess(() -> Component.literal(msg), false); }
