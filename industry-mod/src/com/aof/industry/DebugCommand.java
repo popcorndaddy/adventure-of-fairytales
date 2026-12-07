@@ -58,6 +58,11 @@ public final class DebugCommand {
                         net.minecraft.commands.arguments.UuidArgument.getUuid(c, "owner"), StringArgumentType.getString(c, "a"), StringArgumentType.getString(c, "b"))))))))
             .then(Commands.literal("contents").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
                 .executes(c -> contents(c.getSource(), net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos")))))
+            .then(Commands.literal("useon").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+                .then(Commands.argument("face", StringArgumentType.word()).then(Commands.argument("sneak", com.mojang.brigadier.arguments.BoolArgumentType.bool())
+                .then(Commands.argument("item", StringArgumentType.greedyString())
+                .executes(c -> useOn(c.getSource(), net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos"),
+                        StringArgumentType.getString(c, "face"), com.mojang.brigadier.arguments.BoolArgumentType.getBool(c, "sneak"), StringArgumentType.getString(c, "item"))))))))
             .then(Commands.literal("craftgrid").then(Commands.argument("items", StringArgumentType.greedyString())
                 .executes(c -> craftGrid(c.getSource(), StringArgumentType.getString(c, "items")))))
             .then(Commands.literal("craft").then(Commands.argument("recipe", net.minecraft.commands.arguments.ResourceLocationArgument.id())
@@ -81,6 +86,34 @@ public final class DebugCommand {
             if (!it.isEmpty()) n.merge(String.valueOf(ForgeRegistries.ITEMS.getKey(it.getItem())), it.getCount(), Integer::sum);
         }
         say(s, "contents " + n + " channel=" + (crate.channel() == null ? "none" : crate.channel().a() + "/" + crate.channel().b()));
+        return 1;
+    }
+
+    /**
+     * A real right-click: a fake player (UUID 41c82c87-7afb-4024-ba57-13d2c99cae77) standing 2 blocks out from the face uses
+     * the item on the block through the server's own click path (block first unless sneaking), then reports what happened.
+     */
+    private static int useOn(CommandSourceStack s, BlockPos pos, String faceName, boolean sneak, String spec) {
+        var face = net.minecraft.core.Direction.byName(faceName);
+        if (face == null) { say(s, "bad face"); return 0; }
+        ItemStack st;
+        try {
+            int brace = spec.indexOf('{');
+            st = new ItemStack(item(brace < 0 ? spec.trim() : spec.substring(0, brace).trim()));
+            if (brace >= 0) st.setTag(net.minecraft.nbt.TagParser.parseTag(spec.substring(brace)));
+        } catch (Exception e) { say(s, "bad item: " + e.getMessage()); return 0; }
+        var fake = net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(s.getLevel());
+        var at = net.minecraft.world.phys.Vec3.atCenterOf(pos).relative(face, 2.0);
+        fake.moveTo(at.x, at.y - 1.62, at.z, 0, 0);
+        fake.setShiftKeyDown(sneak);
+        fake.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, st);
+        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos).relative(face, 0.5), face, pos, false);
+        var res = fake.gameMode.useItemOn(fake, s.getLevel(), st, net.minecraft.world.InteractionHand.MAIN_HAND, hit);
+        fake.setShiftKeyDown(false);
+        boolean opened = fake.containerMenu != fake.inventoryMenu;
+        if (opened) fake.closeContainer();
+        say(s, "result=" + res + " opened=" + opened + " held=" + fake.getMainHandItem().getTag());
+        fake.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         return 1;
     }
 

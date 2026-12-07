@@ -96,9 +96,12 @@ public class CrateMenu extends AbstractContainerMenu {
         return before;
     }
 
-    /** The visible window over the inbox: slot i shows inbox slot (scroll * 9 + i). */
+    /**
+     * The visible window over the inbox: on the server slot i shows inbox slot (scroll * 9 + i). On the client the server
+     * sends what each visible slot shows, so the client copy is indexed by slot and the scroll only moves the scrollbar.
+     */
     private final class View implements Container {
-        private int at(int i) { return scroll.get() * 9 + i; }
+        private int at(int i) { return clientSide ? i : scroll.get() * 9 + i; }
         @Override public int getContainerSize() { return rows * 9; }
         @Override public boolean isEmpty() { return items.isEmpty(); }
         @Override public ItemStack getItem(int i) { return items.getItem(at(i)); }

@@ -20,7 +20,14 @@ public final class StampStore extends SavedData {
     }
     /** Leafy's check: is this container stamped? (false on the client) */
     public static boolean isStamped(Level level, BlockPos p) {
-        return level instanceof ServerLevel sl && get(sl).marks.containsKey(p.asLong());
+        if (!(level instanceof ServerLevel sl)) return false;
+        var marks = get(sl).marks;
+        if (marks.containsKey(p.asLong())) return true;
+        var state = level.getBlockState(p);                    // a double chest is one container: either half's stamp counts
+        if (state.getBlock() instanceof net.minecraft.world.level.block.ChestBlock
+                && state.getValue(net.minecraft.world.level.block.ChestBlock.TYPE) != net.minecraft.world.level.block.state.properties.ChestType.SINGLE)
+            return marks.containsKey(p.relative(net.minecraft.world.level.block.ChestBlock.getConnectedDirection(state)).asLong());
+        return false;
     }
     public Mark at(BlockPos p) { return marks.get(p.asLong()); }
     public Map<Long, Mark> all() { return marks; }

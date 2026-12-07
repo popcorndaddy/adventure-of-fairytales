@@ -41,6 +41,9 @@ public class TuningForkItem extends Item {
         return "message.aof_industry.fork.tuned";
     }
 
+    /** Runs before the crate's own right-click (which would open its screen). */
+    @Override public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext c) { return useOn(c); }
+
     @Override public InteractionResult useOn(UseOnContext c) {
         Level level = c.getLevel();
         if (!(level.getBlockEntity(c.getClickedPos()) instanceof SortingCrateBlockEntity crate)) return InteractionResult.PASS;

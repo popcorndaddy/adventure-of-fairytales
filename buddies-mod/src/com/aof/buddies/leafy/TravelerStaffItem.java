@@ -32,6 +32,9 @@ public class TravelerStaffItem extends Item {
 
     /** Show a Sorting Crate to your Leafys: use the staff on it, and every tamed Leafy of yours within 32 blocks remembers it. */
     @Override
+    public InteractionResult onItemUseFirst(ItemStack stack, net.minecraft.world.item.context.UseOnContext c) { return useOn(c); }
+
+    @Override
     public InteractionResult useOn(net.minecraft.world.item.context.UseOnContext c) {
         var level = c.getLevel();
         if (!CrateFaces.isCrate(level.getBlockEntity(c.getClickedPos()))) return InteractionResult.PASS;

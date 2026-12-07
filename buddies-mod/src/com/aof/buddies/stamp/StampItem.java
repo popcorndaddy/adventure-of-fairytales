@@ -64,6 +64,9 @@ public class StampItem extends Item {
         return true;
     }
 
+    /** Runs before the container's own right-click (which would open it). */
+    @Override public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext ctx) { return useOn(ctx); }
+
     @Override public InteractionResult useOn(UseOnContext ctx) {
         Level level = ctx.getLevel();
         BlockPos p = ctx.getClickedPos();

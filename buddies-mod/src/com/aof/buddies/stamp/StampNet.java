@@ -33,7 +33,7 @@ public final class StampNet {
     static void sendChunk(ServerPlayer p, ServerLevel level, ChunkPos c) {
         Map<Long, Mark> in = new HashMap<>();
         StampStore.get(level).all().forEach((pos, m) -> { BlockPos b = BlockPos.of(pos); if (b.getX() >> 4 == c.x && b.getZ() >> 4 == c.z) in.put(pos, m); });
-        if (!in.isEmpty()) CH.send(PacketDistributor.PLAYER.with(() -> p), new Chunk(c.x, c.z, in));
+        CH.send(PacketDistributor.PLAYER.with(() -> p), new Chunk(c.x, c.z, in));     // even empty: clears stale marks there
     }
     static void sendOne(ServerLevel level, BlockPos p, Mark m) {
         CH.send(PacketDistributor.TRACKING_CHUNK.with(() -> level.getChunkAt(p)), new One(p.asLong(), m));

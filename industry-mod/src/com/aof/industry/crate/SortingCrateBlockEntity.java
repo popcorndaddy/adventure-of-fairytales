@@ -149,7 +149,8 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
     public SimpleContainer ownContainer() { return own; }
 
     private net.minecraft.world.Container active() {
-        if (channel != null && level instanceof net.minecraft.server.level.ServerLevel sl) return ChannelStore.get(sl.getServer()).container(channel);
+        if (channel != null && level instanceof net.minecraft.server.level.ServerLevel sl)       // always this crate's own dimension
+            return ChannelStore.get(sl.getServer()).container(channel.in(sl.dimension().location().toString()));
         return own;
     }
     public ChannelStore.Key channel() { return channel; }

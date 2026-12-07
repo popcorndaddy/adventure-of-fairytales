@@ -49,6 +49,7 @@ public final class StampClient {
             e.register((s, layer) -> layer == 1 ? rgb(InkItem.colour(s), 0x3A3A44) : -1, Stamps.INK.get());
         });
         MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> MARKS.clear());
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.level.LevelEvent.Unload e) -> { if (e.getLevel().isClientSide()) MARKS.clear(); });
         MinecraftForge.EVENT_BUS.addListener(StampClient::render);
     }
 
