@@ -7,7 +7,20 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "aof_industry:sorting_crate"
+          "name": "aof_industry:sorting_crate",
+          "functions": [
+            {
+              "function": "minecraft:copy_nbt",
+              "source": "block_entity",
+              "ops": [
+                {
+                  "source": "Upgrades",
+                  "target": "BlockEntityTag.Upgrades",
+                  "op": "replace"
+                }
+              ]
+            }
+          ]
         }
       ],
       "conditions": [

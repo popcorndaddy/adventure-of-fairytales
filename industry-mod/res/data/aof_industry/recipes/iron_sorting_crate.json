@@ -1,0 +1,29 @@
+{
+  "type": "aof_industry:crate_upgrade",
+  "category": "misc",
+  "pattern": [
+    "PIP",
+    "BCK",
+    "PIP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/iron"
+    },
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "B": {
+      "item": "minecraft:barrel"
+    },
+    "K": {
+      "item": "minecraft:iron_block"
+    },
+    "C": {
+      "item": "aof_industry:sorting_crate"
+    }
+  },
+  "result": {
+    "item": "aof_industry:iron_sorting_crate"
+  }
+}

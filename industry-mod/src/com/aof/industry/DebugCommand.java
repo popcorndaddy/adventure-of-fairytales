@@ -44,7 +44,166 @@ public final class DebugCommand {
             .then(Commands.literal("count").then(Commands.argument("radius", IntegerArgumentType.integer(0, 8)).executes(c -> count(c.getSource(), IntegerArgumentType.getInteger(c, "radius")))))
             .then(Commands.literal("press").then(Commands.argument("spec", StringArgumentType.greedyString()).executes(c -> press(c.getSource(), StringArgumentType.getString(c, "spec")))))
             .then(Commands.literal("burn").then(Commands.argument("item", StringArgumentType.greedyString()).executes(c -> burn(c.getSource(), StringArgumentType.getString(c, "item")))))
-            .then(Commands.literal("loot").then(Commands.argument("spec", StringArgumentType.greedyString()).executes(c -> loot(c.getSource(), StringArgumentType.getString(c, "spec"))))));
+            .then(Commands.literal("loot").then(Commands.argument("spec", StringArgumentType.greedyString()).executes(c -> loot(c.getSource(), StringArgumentType.getString(c, "spec")))))
+            .then(Commands.literal("cratemenu").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+                .executes(c -> crateMenu(c.getSource(), net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos")))))
+            .then(Commands.literal("insert").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+                .then(Commands.argument("item", net.minecraft.commands.arguments.ResourceLocationArgument.id()).then(Commands.argument("count", IntegerArgumentType.integer(1, 100000))
+                .executes(c -> insert(c.getSource(), net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos"),
+                        net.minecraft.commands.arguments.ResourceLocationArgument.getId(c, "item").toString(), IntegerArgumentType.getInteger(c, "count")))))))
+            .then(Commands.literal("tune").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+                .then(Commands.argument("owner", net.minecraft.commands.arguments.UuidArgument.uuid())
+                .then(Commands.argument("a", StringArgumentType.word()).then(Commands.argument("b", StringArgumentType.word())
+                .executes(c -> tune(c.getSource(), net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos"),
+                        net.minecraft.commands.arguments.UuidArgument.getUuid(c, "owner"), StringArgumentType.getString(c, "a"), StringArgumentType.getString(c, "b"))))))))
+            .then(Commands.literal("contents").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+                .executes(c -> contents(c.getSource(), net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos")))))
+            .then(Commands.literal("useon").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+                .then(Commands.argument("face", StringArgumentType.word()).then(Commands.argument("sneak", com.mojang.brigadier.arguments.BoolArgumentType.bool())
+                .then(Commands.argument("item", StringArgumentType.greedyString())
+                .executes(c -> useOn(c.getSource(), net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos"),
+                        StringArgumentType.getString(c, "face"), com.mojang.brigadier.arguments.BoolArgumentType.getBool(c, "sneak"), StringArgumentType.getString(c, "item"))))))))
+            .then(Commands.literal("craftgrid").then(Commands.argument("items", StringArgumentType.greedyString())
+                .executes(c -> craftGrid(c.getSource(), StringArgumentType.getString(c, "items")))))
+            .then(Commands.literal("craft").then(Commands.argument("recipe", net.minecraft.commands.arguments.ResourceLocationArgument.id())
+                .then(Commands.argument("centre", net.minecraft.commands.arguments.CompoundTagArgument.compoundTag())
+                .executes(c -> craft(c.getSource(), net.minecraft.commands.arguments.ResourceLocationArgument.getId(c, "recipe"),
+                        net.minecraft.commands.arguments.CompoundTagArgument.getCompoundTag(c, "centre")))))));
+    }
+
+    private static int tune(CommandSourceStack s, BlockPos pos, java.util.UUID owner, String a, String b) {
+        if (!(s.getLevel().getBlockEntity(pos) instanceof com.aof.industry.crate.SortingCrateBlockEntity crate)) { say(s, "not a crate"); return 0; }
+        say(s, com.aof.industry.crate.TuningForkItem.tune(crate, owner, net.minecraft.world.item.DyeColor.byName(a, null), net.minecraft.world.item.DyeColor.byName(b, null)));
+        return 1;
+    }
+
+    /** What a crate (or its channel) holds: id=count for each item. */
+    private static int contents(CommandSourceStack s, BlockPos pos) {
+        if (!(s.getLevel().getBlockEntity(pos) instanceof com.aof.industry.crate.SortingCrateBlockEntity crate)) { say(s, "not a crate"); return 0; }
+        Map<String, Integer> n = new LinkedHashMap<>();
+        for (int i = 0; i < crate.container().getContainerSize(); i++) {
+            ItemStack it = crate.container().getItem(i);
+            if (!it.isEmpty()) n.merge(String.valueOf(ForgeRegistries.ITEMS.getKey(it.getItem())), it.getCount(), Integer::sum);
+        }
+        say(s, "contents " + n + " channel=" + (crate.channel() == null ? "none" : crate.channel().a() + "/" + crate.channel().b()));
+        return 1;
+    }
+
+    /**
+     * A real right-click: a fake player (UUID 41c82c87-7afb-4024-ba57-13d2c99cae77) standing 2 blocks out from the face uses
+     * the item on the block through the server's own click path (block first unless sneaking), then reports what happened.
+     */
+    private static int useOn(CommandSourceStack s, BlockPos pos, String faceName, boolean sneak, String spec) {
+        var face = net.minecraft.core.Direction.byName(faceName);
+        if (face == null) { say(s, "bad face"); return 0; }
+        ItemStack st;
+        try {
+            int brace = spec.indexOf('{');
+            st = new ItemStack(item(brace < 0 ? spec.trim() : spec.substring(0, brace).trim()));
+            if (brace >= 0) st.setTag(net.minecraft.nbt.TagParser.parseTag(spec.substring(brace)));
+        } catch (Exception e) { say(s, "bad item: " + e.getMessage()); return 0; }
+        var fake = net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(s.getLevel());
+        var at = net.minecraft.world.phys.Vec3.atCenterOf(pos).relative(face, 2.0);
+        fake.moveTo(at.x, at.y - 1.62, at.z, 0, 0);
+        fake.setShiftKeyDown(sneak);
+        fake.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, st);
+        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(pos).relative(face, 0.5), face, pos, false);
+        var res = fake.gameMode.useItemOn(fake, s.getLevel(), st, net.minecraft.world.InteractionHand.MAIN_HAND, hit);
+        fake.setShiftKeyDown(false);
+        boolean opened = fake.containerMenu != fake.inventoryMenu;
+        if (opened) fake.closeContainer();
+        say(s, "result=" + res + " opened=" + opened + " held=" + fake.getMainHandItem().getTag());
+        fake.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        return 1;
+    }
+
+    /** Inserts stacks through the block's top face, the way a hopper above it would; reports what was left over. */
+    private static int insert(CommandSourceStack s, BlockPos pos, String id, int count) {
+        var be = s.getLevel().getBlockEntity(pos);
+        var h = be == null ? null : be.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER, net.minecraft.core.Direction.UP).orElse(null);
+        if (h == null) { say(s, "no inventory"); return 0; }
+        Item it = item(id); int left = 0;
+        while (count > 0) {
+            int n = Math.min(count, it.getMaxStackSize()); count -= n;
+            left += net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(h, new ItemStack(it, n), false).getCount();
+        }
+        say(s, "left " + left);
+        return 1;
+    }
+
+    /**
+     * Crafts from a grid given as item stacks separated by ' | ' (first slots of a 3x3 grid; '-' = empty), each an item id
+     * with optional SNBT tag, e.g. "aof_industry:moonsilver_tuning_fork | minecraft:red_dye". Prints the result and its tag.
+     */
+    private static int craftGrid(CommandSourceStack s, String spec) {
+        var menu = new net.minecraft.world.inventory.AbstractContainerMenu(null, 0) {
+            @Override public ItemStack quickMoveStack(net.minecraft.world.entity.player.Player p, int i) { return ItemStack.EMPTY; }
+            @Override public boolean stillValid(net.minecraft.world.entity.player.Player p) { return true; }
+        };
+        var grid = new net.minecraft.world.inventory.TransientCraftingContainer(menu, 3, 3);
+        String[] parts = spec.split(" \\| ");
+        try {
+            for (int i = 0; i < parts.length && i < 9; i++) {
+                String p = parts[i].trim();
+                if (p.equals("-")) continue;
+                int brace = p.indexOf('{');
+                ItemStack st = new ItemStack(item(brace < 0 ? p : p.substring(0, brace)));
+                if (brace >= 0) st.setTag(net.minecraft.nbt.TagParser.parseTag(p.substring(brace)));
+                grid.setItem(i, st);
+            }
+        } catch (Exception e) { say(s, "bad grid: " + e.getMessage()); return 0; }
+        var r = s.getServer().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, grid, s.getLevel());
+        if (r.isEmpty()) { say(s, "no recipe"); return 1; }
+        ItemStack out = r.get().assemble(grid, s.getServer().registryAccess());
+        say(s, "recipe=" + r.get().getId() + " result=" + out.getCount() + "x" + ForgeRegistries.ITEMS.getKey(out.getItem()) + " tag=" + out.getTag());
+        return 1;
+    }
+
+    /** Fills a 3x3 grid with each ingredient's first item, puts {@code centre} as the middle stack's tag, prints the result. */
+    private static int craft(CommandSourceStack s, ResourceLocation id, net.minecraft.nbt.CompoundTag centre) {
+        var r = s.getServer().getRecipeManager().byKey(id).orElse(null);
+        if (!(r instanceof net.minecraft.world.item.crafting.ShapedRecipe shaped)) { say(s, "no shaped recipe " + id); return 0; }
+        var menu = new net.minecraft.world.inventory.AbstractContainerMenu(null, 0) {
+            @Override public ItemStack quickMoveStack(net.minecraft.world.entity.player.Player p, int i) { return ItemStack.EMPTY; }
+            @Override public boolean stillValid(net.minecraft.world.entity.player.Player p) { return true; }
+        };
+        var grid = new net.minecraft.world.inventory.TransientCraftingContainer(menu, 3, 3);
+        var ings = shaped.getIngredients();
+        for (int i = 0; i < ings.size(); i++) {
+            ItemStack[] opts = ings.get(i).getItems();
+            int slot = (i / shaped.getWidth()) * 3 + i % shaped.getWidth();
+            if (opts.length > 0) grid.setItem(slot, opts[0].copy());
+        }
+        grid.getItem(4).setTag(centre.copy());
+        boolean ok = shaped.matches(grid, s.getLevel());
+        ItemStack out = shaped.assemble(grid, s.getServer().registryAccess());
+        say(s, "matches=" + ok + " centre=" + ForgeRegistries.ITEMS.getKey(grid.getItem(4).getItem()) + " result=" + ForgeRegistries.ITEMS.getKey(out.getItem()) + " tag=" + out.getTag());
+        return 1;
+    }
+
+    /** Opens the crate's menu for a fake player and drives it like a player would: shift-clicks and scrolling. */
+    private static int crateMenu(CommandSourceStack s, BlockPos pos) {
+        if (!(s.getLevel().getBlockEntity(pos) instanceof com.aof.industry.crate.SortingCrateBlockEntity crate)) { say(s, "not a crate"); return 0; }
+        var fake = net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(s.getLevel());
+        var inv = fake.getInventory();
+        inv.clearContent();
+        var m = (com.aof.industry.crate.CrateMenu) crate.createMenu(0, inv, fake);
+        int invSlot0 = -1;
+        for (int i = 0; i < m.slots.size(); i++) if (m.slots.get(i).container == inv && m.slots.get(i).getContainerSlot() == 0) invSlot0 = i;
+        say(s, "menu slots=" + m.slots.size() + " rows=" + m.rows + " maxScroll=" + m.maxScroll() + " upgradeSlots=" + m.upgradeSlotCount());
+        inv.setItem(0, new ItemStack(Items.DIAMOND, 64));
+        m.quickMoveStack(fake, invSlot0);
+        int inInbox = 0;
+        for (int i = 0; i < crate.tier().inbox(); i++) if (crate.container().getItem(i).is(Items.DIAMOND)) inInbox += crate.container().getItem(i).getCount();
+        say(s, "shift-click 64 diamonds: inbox has " + inInbox + ", hand has " + inv.getItem(0).getCount());
+        m.clickMenuButton(fake, com.aof.industry.crate.CrateMenu.BUTTON_SET + m.maxScroll());
+        crate.container().setItem(m.maxScroll() * 9, new ItemStack(Items.EMERALD, 7));
+        say(s, "scrolled to " + m.scroll() + ": first visible slot shows " + m.slots.get(0).getItem());
+        inv.setItem(0, new ItemStack(Registry.SPEED_UPGRADE.get(), 1));
+        m.quickMoveStack(fake, invSlot0);
+        say(s, "shift-click a speed upgrade: upgrade slot 0 has " + crate.upgradeContainer().getItem(0) + ", speedFactor=" + crate.speedFactor());
+        inv.clearContent();
+        return 1;
     }
 
     private static void say(CommandSourceStack s, String msg) { s.sendSuccess(() -> Component.literal(msg), false); }

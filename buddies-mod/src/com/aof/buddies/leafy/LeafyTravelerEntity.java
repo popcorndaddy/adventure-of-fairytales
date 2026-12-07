@@ -136,6 +136,11 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     public Mode getMode() { return Mode.values()[Math.floorMod(entityData.get(MODE), 3)]; }
     public boolean isWorking() { return entityData.get(WORKING); }
     void setWorking(boolean w) { entityData.set(WORKING, w); }
+    /** A Sorting Crate his owner showed him with the staff (same dimension), or null. */
+    private BlockPos homeCrate;
+    public BlockPos homeCrate() { return homeCrate; }
+    public void rememberCrate(BlockPos p) { homeCrate = p == null ? null : p.immutable(); }
+
     public BlockPos getHome() { return home != null ? home : blockPosition(); }
 
     public void setMode(Mode m) {
@@ -307,6 +312,7 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
         tag.putInt("LeafyMode", getMode().ordinal());
         if (!backpack.isEmpty()) tag.put("Backpack", backpack.save(new CompoundTag()));
         if (home != null) tag.putLong("Home", home.asLong());
+        if (homeCrate != null) tag.putLong("HomeCrate", homeCrate.asLong());
         tag.putBoolean("SortingCharm", hasCharm());
         CompoundTag h = new CompoundTag();
         homes.forEach(h::putLong);
@@ -318,6 +324,7 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
         super.readAdditionalSaveData(tag);
         setBackpack(tag.contains("Backpack") ? ItemStack.of(tag.getCompound("Backpack")) : ItemStack.EMPTY);
         entityData.set(MODE, tag.getInt("LeafyMode"));
+        homeCrate = tag.contains("HomeCrate") ? BlockPos.of(tag.getLong("HomeCrate")) : null;
         entityData.set(CHARM, tag.getBoolean("SortingCharm"));
         homes.clear();
         CompoundTag h = tag.getCompound("ItemHomes");

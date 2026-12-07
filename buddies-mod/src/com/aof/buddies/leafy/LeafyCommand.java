@@ -45,6 +45,42 @@ public final class LeafyCommand {
                             ctx.getSource().sendSuccess(() -> Component.literal("taught " + ForgeRegistries.ITEMS.getKey(item) + " -> " + pos.toShortString()), false);
                             return 1;
                         }))))
+                .then(Commands.literal("remember").requires(src -> src.hasPermission(2))   // for testing: what showing a crate with the staff does
+                        .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).executes(ctx -> {
+                            var pos = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(ctx, "pos");
+                            int n = TravelerStaffItem.showCrate(ctx.getSource().getLevel(), pos, null, pos, 128);
+                            ctx.getSource().sendSuccess(() -> Component.literal(n + " Leafy remember " + pos.toShortString()), false);
+                            return n;
+                        })))
+                .then(Commands.literal("stamp").requires(src -> src.hasPermission(2))      // for testing: what using an inked stamp does
+                        .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+                        .then(Commands.argument("face", com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .then(Commands.argument("a", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 15))
+                        .then(Commands.argument("b", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 15))
+                        .then(Commands.argument("colour", com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .then(Commands.argument("left", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 64)).executes(ctx -> {
+                            var pos = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(ctx, "pos");
+                            var face = net.minecraft.core.Direction.byName(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "face"));
+                            var col = net.minecraft.world.item.DyeColor.byName(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "colour"), net.minecraft.world.item.DyeColor.BLUE);
+                            ItemStack st = new ItemStack(com.aof.buddies.stamp.Stamps.STAMP.get());
+                            int left = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "left");
+                            if (left > 0) com.aof.buddies.stamp.StampItem.setInk(st, col, false, left);
+                            boolean ok = face != null && com.aof.buddies.stamp.StampItem.isContainer(ctx.getSource().getLevel(), pos)
+                                    && com.aof.buddies.stamp.StampItem.apply(ctx.getSource().getLevel(), pos, face,
+                                    com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "a"), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "b"), st);
+                            ctx.getSource().sendSuccess(() -> Component.literal(ok ? "stamped, left " + com.aof.buddies.stamp.StampItem.left(st) : "the stamp is dry (or not a container)"), false);
+                            return ok ? 1 : 0;
+                        }))))))))
+                .then(Commands.literal("stamps").requires(src -> src.hasPermission(2)).executes(ctx -> {
+                    StringBuilder sb = new StringBuilder("marks:");
+                    com.aof.buddies.stamp.StampStore.get(ctx.getSource().getLevel()).all().forEach((l, m) -> {
+                        var b = net.minecraft.core.BlockPos.of(l);
+                        sb.append(" [").append(b.getX()).append(',').append(b.getY()).append(',').append(b.getZ()).append(' ').append(m.face().getName())
+                          .append(' ').append(m.a()).append(',').append(m.b()).append(' ').append(m.colour().getName()).append(m.glow() ? " glow" : "").append(']');
+                    });
+                    ctx.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
+                    return 1;
+                }))
                 .then(Commands.literal("debug").requires(src -> src.hasPermission(2)).executes(ctx -> {
                     var lvl = ctx.getSource().getLevel();
                     var all = lvl.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(LeafyTravelerEntity.class), x -> true);

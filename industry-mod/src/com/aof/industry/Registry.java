@@ -59,25 +59,40 @@ public final class Registry {
                 .requiresCorrectToolForDrops().noOcclusion().lightLevel(s -> s.getValue(MachineBlock.LIT) ? litLight : 0);
     }
     public static final RegistryObject<Block> HEARTH_SMELTER = block("hearth_smelter", () -> new MachineBlock(machine(13), () -> Registry.HEARTH_SMELTER_BE.get()));
+    public static final RegistryObject<Block> IRON_HEARTH_SMELTER = block("iron_hearth_smelter", () -> new MachineBlock(machine(13), () -> Registry.HEARTH_SMELTER_BE.get(), 1));
+    public static final RegistryObject<Block> EMBERBRASS_HEARTH_SMELTER = block("emberbrass_hearth_smelter", () -> new MachineBlock(machine(14), () -> Registry.HEARTH_SMELTER_BE.get(), 2));
+    public static final RegistryObject<Block> MOONSILVER_HEARTH_SMELTER = block("moonsilver_hearth_smelter", () -> new MachineBlock(machine(14), () -> Registry.HEARTH_SMELTER_BE.get(), 3));
     public static final RegistryObject<Block> MECHANICAL_PRESS = block("mechanical_press", () -> new MachineBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get()));
+    public static final RegistryObject<Block> IRON_MECHANICAL_PRESS = block("iron_mechanical_press", () -> new MachineBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get(), 1));
+    public static final RegistryObject<Block> EMBERBRASS_MECHANICAL_PRESS = block("emberbrass_mechanical_press", () -> new MachineBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get(), 2));
+    public static final RegistryObject<Block> MOONSILVER_MECHANICAL_PRESS = block("moonsilver_mechanical_press", () -> new MachineBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get(), 3));
     @SuppressWarnings("ConstantConditions")
     public static final RegistryObject<BlockEntityType<HearthSmelterBlockEntity>> HEARTH_SMELTER_BE = BLOCK_ENTITIES.register("hearth_smelter",
-            () -> BlockEntityType.Builder.of(HearthSmelterBlockEntity::new, HEARTH_SMELTER.get()).build(null));
+            () -> BlockEntityType.Builder.of(HearthSmelterBlockEntity::new, HEARTH_SMELTER.get(), IRON_HEARTH_SMELTER.get(),
+                    EMBERBRASS_HEARTH_SMELTER.get(), MOONSILVER_HEARTH_SMELTER.get()).build(null));
     @SuppressWarnings("ConstantConditions")
     public static final RegistryObject<BlockEntityType<MechanicalPressBlockEntity>> MECHANICAL_PRESS_BE = BLOCK_ENTITIES.register("mechanical_press",
-            () -> BlockEntityType.Builder.of(MechanicalPressBlockEntity::new, MECHANICAL_PRESS.get()).build(null));
+            () -> BlockEntityType.Builder.of(MechanicalPressBlockEntity::new, MECHANICAL_PRESS.get(), IRON_MECHANICAL_PRESS.get(),
+                    EMBERBRASS_MECHANICAL_PRESS.get(), MOONSILVER_MECHANICAL_PRESS.get()).build(null));
     public static final RegistryObject<MenuType<SmelterMenu>> SMELTER_MENU = MENUS.register("hearth_smelter", () -> IForgeMenuType.create(SmelterMenu::new));
     public static final RegistryObject<MenuType<PressMenu>> PRESS_MENU = MENUS.register("mechanical_press", () -> IForgeMenuType.create(PressMenu::new));
 
     // ---- the Sorting Crate (moved in from Buddies & Bosses) ----
-    public static final RegistryObject<Block> SORTING_CRATE = block("sorting_crate", () -> new com.aof.industry.crate.SortingCrateBlock(
+    private static RegistryObject<Block> crate(String name, com.aof.industry.crate.CrateTier tier, MapColor color, SoundType sound, float strength) {
+        return block(name, () -> new com.aof.industry.crate.SortingCrateBlock(tier,
+                BlockBehaviour.Properties.of().mapColor(color).strength(strength, strength * 2).sound(sound)));
+    }
+    public static final RegistryObject<Block> SORTING_CRATE = block("sorting_crate", () -> new com.aof.industry.crate.SortingCrateBlock(com.aof.industry.crate.CrateTier.WOODEN,
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD).ignitedByLava()));
+    public static final RegistryObject<Block> IRON_SORTING_CRATE = crate("iron_sorting_crate", com.aof.industry.crate.CrateTier.IRON, MapColor.METAL, SoundType.WOOD, 3.0f);
+    public static final RegistryObject<Block> EMBERBRASS_SORTING_CRATE = crate("emberbrass_sorting_crate", com.aof.industry.crate.CrateTier.EMBERBRASS, MapColor.COLOR_ORANGE, SoundType.WOOD, 3.5f);
+    public static final RegistryObject<Block> MOONSILVER_SORTING_CRATE = crate("moonsilver_sorting_crate", com.aof.industry.crate.CrateTier.MOONSILVER, MapColor.COLOR_LIGHT_BLUE, SoundType.WOOD, 4.0f);
     @SuppressWarnings("ConstantConditions")
     public static final RegistryObject<BlockEntityType<com.aof.industry.crate.SortingCrateBlockEntity>> SORTING_CRATE_BE = BLOCK_ENTITIES.register("sorting_crate",
-            () -> BlockEntityType.Builder.of(com.aof.industry.crate.SortingCrateBlockEntity::new, SORTING_CRATE.get()).build(null));
-    public static final RegistryObject<MenuType<net.minecraft.world.inventory.ChestMenu>> SORTING_CRATE_MENU = MENUS.register("sorting_crate",
-            () -> IForgeMenuType.create((id, inv, buf) -> new net.minecraft.world.inventory.ChestMenu(Registry.SORTING_CRATE_MENU.get(), id, inv,
-                    new net.minecraft.world.SimpleContainer(com.aof.industry.crate.SortingCrateBlockEntity.SIZE), 6)));
+            () -> BlockEntityType.Builder.of(com.aof.industry.crate.SortingCrateBlockEntity::new, SORTING_CRATE.get(), IRON_SORTING_CRATE.get(),
+                    EMBERBRASS_SORTING_CRATE.get(), MOONSILVER_SORTING_CRATE.get()).build(null));
+    public static final RegistryObject<MenuType<com.aof.industry.crate.CrateMenu>> SORTING_CRATE_MENU = MENUS.register("sorting_crate",
+            () -> IForgeMenuType.create(com.aof.industry.crate.CrateMenu::client));
 
     // ---- materials ----
     public static final RegistryObject<Item> RAW_EMBERSTONE = item("raw_emberstone");
@@ -102,13 +117,18 @@ public final class Registry {
     // ---- upgrades ----
     public static final RegistryObject<Item> UPGRADE_FRAME = item("upgrade_frame");
     public static final RegistryObject<Item> SPEED_UPGRADE = upgrade("speed_upgrade", 4);
-    public static final RegistryObject<Item> PARALLEL_UPGRADE = upgrade("parallel_upgrade", 4);
     public static final RegistryObject<Item> EFFICIENCY_UPGRADE = upgrade("efficiency_upgrade", 4);
     public static final RegistryObject<Item> OUTPUT_UPGRADE = upgrade("output_upgrade", 1);
+    public static final RegistryObject<Item> REACH_UPGRADE = upgrade("reach_upgrade", 4);
+    public static final RegistryObject<Item> TUNING_FORK = ITEMS.register("moonsilver_tuning_fork", () -> new com.aof.industry.crate.TuningForkItem(new Item.Properties()));
 
     // ---- recipes ----
     public static final RegistryObject<RecipeType<PressingRecipe>> PRESSING = RECIPE_TYPES.register("pressing",
             () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "pressing")));
+    public static final RegistryObject<RecipeSerializer<com.aof.industry.crate.CrateUpgradeRecipe>> CRATE_UPGRADE_SERIALIZER = SERIALIZERS.register("crate_upgrade",
+            com.aof.industry.crate.CrateUpgradeRecipe.Serializer::new);
+    public static final RegistryObject<RecipeSerializer<com.aof.industry.crate.ForkDyeRecipe>> FORK_DYE_SERIALIZER = SERIALIZERS.register("fork_dye",
+            () -> new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(com.aof.industry.crate.ForkDyeRecipe::new));
     public static final RegistryObject<RecipeSerializer<PressingRecipe>> PRESSING_SERIALIZER = SERIALIZERS.register("pressing", PressingSerializer::new);
 
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()

@@ -29,7 +29,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 public class SortingCrateBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 
-    public SortingCrateBlock(Properties p) { super(p); registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH)); }
+    private final CrateTier tier;
+    public SortingCrateBlock(CrateTier tier, Properties p) { super(p); this.tier = tier; registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH)); }
+    public CrateTier tier() { return tier; }
 
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING); }
     @Override public BlockState getStateForPlacement(BlockPlaceContext c) { return defaultBlockState().setValue(FACING, c.getHorizontalDirection().getOpposite()); }
@@ -52,14 +54,14 @@ public class SortingCrateBlock extends BaseEntityBlock {
                 return InteractionResult.CONSUME;
             }
         }
-        NetworkHooks.openScreen((ServerPlayer) player, crate, pos);
+        NetworkHooks.openScreen((ServerPlayer) player, crate, buf -> buf.writeByte(crate.tier().ordinal()));
         return InteractionResult.CONSUME;
     }
 
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
         if (!state.is(next.getBlock()) && level.getBlockEntity(pos) instanceof SortingCrateBlockEntity crate) {
-            Containers.dropContents(level, pos, crate.container());
+            Containers.dropContents(level, pos, crate.ownContainer());   // upgrades stay on the dropped crate (loot table copies them)
             level.updateNeighbourForOutputSignal(pos, this);
         }
         super.onRemove(state, level, pos, next, moved);

@@ -54,7 +54,35 @@ def model(parts, front=None, particle="panel"):
     t["particle"] = t[particle]
     return {"parent": "minecraft:block/block", "render_type": "minecraft:cutout", "textures": t, "elements": elements(parts)}
 
+TIERS = ("iron", "emberbrass", "moonsilver")
+
+def tiered(m, tier):
+    """The same model with the brass trim swapped for the tier's metal (moving parts keep their brass)."""
+    m = dict(m); t = dict(m["textures"])
+    t["band"] = f"{M}:block/machine_brass_band_{tier}"; t["brass"] = f"{M}:block/machine_brass_{tier}"
+    m["textures"] = t
+    return m
+
+def write_tiers(w, A):
+    rot = {"north": 0, "east": 90, "south": 180, "west": 270}
+    for tier in TIERS:
+        for base, parts, item_parts, front, front_on in (
+                ("hearth_smelter", SMELTER, SMELTER + SMELTER_GEAR, f"{M}:block/hearth_smelter_front", f"{M}:block/hearth_smelter_front_on"),
+                ("mechanical_press", PRESS, PRESS + PRESS_HEAD + PRESS_GEAR, None, None)):
+            name = f"{tier}_{base}"
+            w(f"{A}/models/block/{name}.json", tiered(model(parts, front), tier))
+            if front_on: w(f"{A}/models/block/{name}_on.json", tiered(model(parts, front_on), tier))
+            w(f"{A}/models/item/{name}.json", tiered(model(item_parts, front), tier))
+            v = {}
+            for f, y in rot.items():
+                for lit in ("false", "true"):
+                    mm = {"model": f"{M}:block/{name}_on" if (lit == "true" and front_on) else f"{M}:block/{name}"}
+                    if y: mm["y"] = y
+                    v[f"facing={f},lit={lit}"] = mm
+            w(f"{A}/blockstates/{name}.json", {"variants": v})
+
 def write(w, A):
+    write_tiers(w, A)
     w(f"{A}/models/block/hearth_smelter.json", model(SMELTER, f"{M}:block/hearth_smelter_front"))
     w(f"{A}/models/block/hearth_smelter_on.json", model(SMELTER, f"{M}:block/hearth_smelter_front_on"))
     w(f"{A}/models/block/hearth_smelter_gear.json", model(SMELTER_GEAR))

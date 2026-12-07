@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "aof_buddies:item/ink",
+    "layer1": "aof_buddies:item/ink_fill"
+  }
+}

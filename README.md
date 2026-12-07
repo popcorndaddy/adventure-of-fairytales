@@ -11,6 +11,16 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.22.0
+**Tiers for the Sorting Crate, the Hearth Smelter and the Mechanical Press, plus the Stamp.** Storage and Industry 1.1.0, Buddies & Bosses 1.27.0.
+- **Four crate tiers: Wooden, Iron-bound, Emberbrass, Moonsilver.** Each holds more (54, 81, 108, 135 slots) and has more room for upgrades (1 to 4). Craft the next tier with the old crate in the middle; it keeps its upgrades, but empty it first, because its items drop when you break it.
+- **Each tier does something new.** Iron-bound crates that touch become one depot: when one fills up, the rest goes into the next. Emberbrass crates pick up dropped items within 4 blocks. Moonsilver crates share their inventory with every Moonsilver crate on the same channel, wherever it is in that dimension.
+- **Channels come from the Moonsilver Tuning Fork.** Dye each prong in a crafting grid (water washes it off), then right-click a crate with it. Red/blue and blue/red are different channels; the two colours show as gems on the crate's lid. Sneak-right-click takes a crate off its channel.
+- **Crate upgrades:** the machines' **Speed** upgrade works in crates too, and the new **Reach** upgrade widens an Emberbrass crate's pickup by 4 blocks each.
+- **Smelter and press tiers, Mekanism-style.** The Hearth Smelter goes from 1 lane to 3, 5 and 7; the press presses 1, 3, 5 or 7 items per stroke (each item still wears the die and burns its own fuel). The Parallel upgrade is gone: tiers do that job now.
+- **Leafy reaches further and remembers your crate.** He now looks 32 blocks around and 10 up or down. Right-click a crate with his staff and he'll fetch from it wherever it is, as long as it's loaded.
+- **The Stamp keeps Leafy out of a chest.** Make ink from an ink sac, a dye and a glass bottle (add a glow ink sac for ink that glows), ink a stamp in a crafting grid, then right-click any chest, barrel or modded container. A small mark appears exactly where you clicked, and Leafy won't touch that container. One inking lasts 64 stamps; sneak-right-click wipes a mark off.
+
 ## New in 1.21.0
 **AOF: Storage and Industry 1.0.0, our own tech mod: fire-powered machines, two new ores and upgrades.** Buddies & Bosses 1.26.0.
 - **Emberstone** glows deep underground, mostly in deepslate, about as rare as gold. Crush it in the Mechanical Press into ember dust, then press the dust with coal into **Ember Charges**, a fuel that burns fifteen times longer than coal.

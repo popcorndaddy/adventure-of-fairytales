@@ -28,7 +28,7 @@ import java.util.Map;
  * spot he was told to stay at; in Follow mode only chests a player placed, close by, while you're near.
  */
 public class OrganizeChestsGoal extends Goal {
-    static final int HOME_RADIUS = 16;
+    static final int HOME_RADIUS = 32, VERTICAL = 10;
     private static final int FOLLOW_RADIUS = 8, TIMEOUT = 300;
     private final LeafyTravelerEntity leafy;
     private final Map<Long, Long> lastVisit = new HashMap<>();
@@ -196,8 +196,9 @@ public class OrganizeChestsGoal extends Goal {
                 if (ch == null) continue;
                 for (Map.Entry<BlockPos, BlockEntity> e : ch.getBlockEntities().entrySet()) {
                     BlockPos p = e.getKey();
-                    if (Math.abs(p.getX() - centre.getX()) > r || Math.abs(p.getZ() - centre.getZ()) > r || Math.abs(p.getY() - centre.getY()) > 6) continue;
+                    if (Math.abs(p.getX() - centre.getX()) > r || Math.abs(p.getZ() - centre.getZ()) > r || Math.abs(p.getY() - centre.getY()) > VERTICAL) continue;
                     if (!isStorage(e.getValue()) || isLoot(e.getValue())) continue;
+                    if (com.aof.buddies.stamp.StampStore.isStamped(level, p)) continue;     // stamped: hands off
                     // following you: only storage a player put down, or one someone labelled with an item frame
                     // (chests placed before this was tracked, or by machines, count once they're labelled)
                     if (!organize && !placed.contains(p) && frameLabel(level, p) == null) continue;
@@ -225,8 +226,21 @@ public class OrganizeChestsGoal extends Goal {
                     out.put(b.pos, b);
                 }
             }
+        if (organize) rememberedCrate(level, out);
         started.keySet().removeIf(k -> !out.containsKey(k));
         return out;
+    }
+
+    /** The crate his owner showed him with the staff: used from anywhere loaded; forgotten once it's gone. */
+    private void rememberedCrate(ServerLevel level, Map<Long, Box> out) {
+        BlockPos c = leafy.homeCrate();
+        if (c == null || out.containsKey(c.asLong()) || com.aof.buddies.stamp.StampStore.isStamped(level, c)) return;
+        if (level.getChunkSource().getChunkNow(c.getX() >> 4, c.getZ() >> 4) == null) return;      // unloaded: keep the memory
+        BlockEntity be = level.getBlockEntity(c);
+        if (!CrateFaces.isCrate(be)) { leafy.rememberCrate(null); return; }
+        IItemHandler un = CrateFaces.unsure(be), in = CrateFaces.inbox(be);
+        if (un == null || in == null) return;
+        Box cb = new Box(c.asLong(), un); cb.crate = in; out.put(cb.pos, cb);
     }
 
     /** An item frame hanging on the chest names what it's for. */

@@ -22,28 +22,28 @@ def say(s): print(s); log.append("## " + s)
 
 run("forceload add -16 -16 48 48", "gamerule doDaylightCycle false", "gamerule randomTickSpeed 0")
 B = 120
-# ---------- 1. smelter throughput: Speed 0..4 (one lane), then Parallel 0..4 (Speed 0) ----------
-cases = [(s, 0) for s in range(5)] + [(0, p) for p in range(1, 5)]
+# ---------- 1. smelter throughput: Speed 0..4 (one lane; lanes per tier are in machine_tiers_scenario.py) ----------
+# layout since 1.22.0: inputs 0-6, outputs 7-13, fuel 14, upgrades 15 Speed, 16 Efficiency, 17 Auto-output
+cases = [(s, 0) for s in range(5)]
 for i, (sp, par) in enumerate(cases):
     x, z = i * 3, 0
     run(f"setblock {x} {B} {z} air", f"setblock {x} {B} {z} aof_industry:hearth_smelter")
-    if sp: put(x, B, z, 11, "aof_industry:speed_upgrade", sp)
-    if par: put(x, B, z, 12, "aof_industry:parallel_upgrade", par)
-    put(x, B, z, 10, "aof_industry:ember_charge", 4)
+    if sp: put(x, B, z, 15, "aof_industry:speed_upgrade", sp)
+    put(x, B, z, 14, "aof_industry:ember_charge", 4)
     for l in range(1 + par): put(x, B, z, l, "minecraft:raw_iron", 64)
 t0 = gametime(); time.sleep(30); t1 = gametime(); dt = t1 - t0
 say(f"smelter throughput over {dt} ticks (vanilla furnace: 200 ticks per item)")
 for i, (sp, par) in enumerate(cases):
-    got = count(i * 3, B, 0, range(5, 10))
+    got = count(i * 3, B, 0, range(7, 14))
     expect = dt * (1.5 ** sp) * (1 + par) / 200
     say(f"  speed={sp} parallel={par}: smelted {got}, expected about {expect:.1f}")
 # ---------- 2. fuel use: an Ember Charge (24000 ticks) with Speed and Efficiency ----------
 for j, (sp, ef) in enumerate([(0, 0), (0, 4), (4, 0), (4, 4)]):
     x, z = j * 3, 6
     run(f"setblock {x} {B} {z} air", f"setblock {x} {B} {z} aof_industry:hearth_smelter")
-    if sp: put(x, B, z, 11, "aof_industry:speed_upgrade", sp)
-    if ef: put(x, B, z, 13, "aof_industry:efficiency_upgrade", ef)
-    put(x, B, z, 10, "aof_industry:ember_charge", 1); put(x, B, z, 0, "minecraft:raw_iron", 64)
+    if sp: put(x, B, z, 15, "aof_industry:speed_upgrade", sp)
+    if ef: put(x, B, z, 16, "aof_industry:efficiency_upgrade", ef)
+    put(x, B, z, 14, "aof_industry:ember_charge", 1); put(x, B, z, 0, "minecraft:raw_iron", 64)
 t0 = gametime(); time.sleep(10)
 dt = gametime() - t0
 say(f"fuel burnt from one Ember Charge over about {dt} ticks")
@@ -53,19 +53,19 @@ for j, (sp, ef) in enumerate([(0, 0), (0, 4), (4, 0), (4, 4)]):
 # ---------- 3. auto-output into a chest beside it; hoppers on top, side and bottom ----------
 x, z = 0, 12
 run(f"setblock {x} {B} {z} air", f"setblock {x + 1} {B} {z} air", f"setblock {x} {B} {z} aof_industry:hearth_smelter", f"setblock {x + 1} {B} {z} minecraft:chest")
-put(x, B, z, 14, "aof_industry:output_upgrade", 1); put(x, B, z, 11, "aof_industry:speed_upgrade", 4)
-put(x, B, z, 10, "aof_industry:ember_charge", 2); put(x, B, z, 0, "minecraft:raw_iron", 32)
+put(x, B, z, 17, "aof_industry:output_upgrade", 1); put(x, B, z, 15, "aof_industry:speed_upgrade", 4)
+put(x, B, z, 14, "aof_industry:ember_charge", 2); put(x, B, z, 0, "minecraft:raw_iron", 32)
 x2, z2 = 6, 12   # hopper faces
 run(*[f"setblock {a} {b} {c} air" for a, b, c in [(x2, B, z2), (x2, B + 1, z2), (x2 - 1, B, z2), (x2, B - 1, z2), (x2, B - 2, z2)]])
 run(f"setblock {x2} {B} {z2} aof_industry:hearth_smelter", f"setblock {x2} {B + 1} {z2} minecraft:hopper[facing=down]",
     f"setblock {x2 - 1} {B} {z2} minecraft:hopper[facing=east]", f"setblock {x2} {B - 1} {z2} minecraft:hopper[facing=down]",
     f"setblock {x2} {B - 2} {z2} minecraft:chest")
 put(x2, B + 1, z2, 0, "minecraft:raw_iron", 16); put(x2 - 1, B, z2, 0, "minecraft:coal", 8)
-put(x2, B, z2, 11, "aof_industry:speed_upgrade", 4)
+put(x2, B, z2, 15, "aof_industry:speed_upgrade", 4)
 time.sleep(20)
-say(f"auto-output: chest beside the smelter holds {count(x + 1, B, z, range(27), 'minecraft:iron_ingot')} iron, smelter output slot holds {count(x, B, z, [5])}")
+say(f"auto-output: chest beside the smelter holds {count(x + 1, B, z, range(27), 'minecraft:iron_ingot')} iron, smelter output slot holds {count(x, B, z, [7])}")
 say(f"hoppers: top hopper left {count(x2, B + 1, z2, range(5))} raw iron, side hopper left {count(x2 - 1, B, z2, range(5))} coal, "
-    f"smelter fuel {count(x2, B, z2, [10])}, chest under the bottom hopper has {count(x2, B - 2, z2, range(27), 'minecraft:iron_ingot')} iron")
+    f"smelter fuel {count(x2, B, z2, [14])}, chest under the bottom hopper has {count(x2, B - 2, z2, range(27), 'minecraft:iron_ingot')} iron")
 # ---------- 4. press: crushing with die wear, then a broken machine drops everything ----------
 x, z = 0, 18
 run(f"setblock {x} {B} {z} aof_industry:mechanical_press")
@@ -83,11 +83,11 @@ time.sleep(6)
 say(f"press alloying: {count(x, B, z, [5], 'aof_industry:emberbrass_ingot')} Emberbrass (expected 2), inputs left {count(x, B, z, [0, 1, 2])}")
 x, z = 12, 18
 run(f"setblock {x} {B} {z} aof_industry:hearth_smelter")
-for s, it, n in [(0, "minecraft:raw_iron", 5), (10, "minecraft:coal", 3), (11, "aof_industry:speed_upgrade", 2), (12, "aof_industry:parallel_upgrade", 1)]: put(x, B, z, s, it, n)
+for s, it, n in [(0, "minecraft:raw_iron", 5), (14, "minecraft:coal", 3), (15, "aof_industry:speed_upgrade", 2)]: put(x, B, z, s, it, n)
 run(f"kill @e[type=item,distance=..5,x={x},y={B},z={z}]", f"setblock {x} {B} {z} air destroy")
 time.sleep(1)
 drops = run(f"execute positioned {x} {B} {z} run data get entity @e[type=item,distance=..3,limit=1,sort=nearest] Item")
 items = "".join(rcon.run([f"execute positioned {x} {B} {z} as @e[type=item,distance=..8] run data get entity @s Item"]))
-say("breaking a loaded smelter (5 raw iron, 3 coal, 2 Speed, 1 Parallel inside):")
+say("breaking a loaded smelter (5 raw iron, 3 coal, 2 Speed inside):")
 say("  dropped: " + ", ".join(sorted(set(re.findall(r'id: "([^"]+)"', items)))))
 open("machine_report.txt", "w").write("\n".join(log) + "\n")

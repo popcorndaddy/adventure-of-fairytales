@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " Y ",
+    "AFA",
+    " W "
+  ],
+  "key": {
+    "Y": {
+      "item": "minecraft:spyglass"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "W": {
+      "item": "aof_industry:moonsilver_wire"
+    },
+    "F": {
+      "item": "aof_industry:upgrade_frame"
+    }
+  },
+  "result": {
+    "item": "aof_industry:reach_upgrade"
+  }
+}

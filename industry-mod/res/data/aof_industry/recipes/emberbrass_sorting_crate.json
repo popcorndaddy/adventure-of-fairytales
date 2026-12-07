@@ -1,0 +1,29 @@
+{
+  "type": "aof_industry:crate_upgrade",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    "HCE",
+    "PGP"
+  ],
+  "key": {
+    "P": {
+      "item": "aof_industry:emberbrass_plate"
+    },
+    "G": {
+      "item": "aof_industry:emberbrass_gear"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "E": {
+      "item": "aof_industry:emberbrass_ingot"
+    },
+    "C": {
+      "item": "aof_industry:iron_sorting_crate"
+    }
+  },
+  "result": {
+    "item": "aof_industry:emberbrass_sorting_crate"
+  }
+}

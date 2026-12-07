@@ -36,6 +36,11 @@ public class MachineBlock extends BaseEntityBlock {
 
     private final Supplier<? extends BlockEntityType<? extends MachineBlockEntity>> type;
 
+    /** 0 = the base machine, then Iron-bound, Emberbrass, Moonsilver. */
+    private int tier;
+    public int tier() { return tier; }
+    public MachineBlock(Properties props, Supplier<? extends BlockEntityType<? extends MachineBlockEntity>> type, int tier) { this(props, type); this.tier = tier; }
+
     public MachineBlock(Properties props, Supplier<? extends BlockEntityType<? extends MachineBlockEntity>> type) {
         super(props);
         this.type = type;

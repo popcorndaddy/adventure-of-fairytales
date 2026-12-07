@@ -4,9 +4,9 @@ import com.aof.industry.Registry;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-/** The four upgrades, their caps and their effects (design goal 4). */
+/** The machine upgrades, their caps and their effects (design goal 4). More lanes come from tiers, not upgrades. */
 public enum Upgrade {
-    SPEED(4), PARALLEL(4), EFFICIENCY(4), OUTPUT(1);
+    SPEED(4), EFFICIENCY(4), OUTPUT(1);
 
     public final int max;
     Upgrade(int max) { this.max = max; }
@@ -14,7 +14,6 @@ public enum Upgrade {
     public Item item() {
         return switch (this) {
             case SPEED -> Registry.SPEED_UPGRADE.get();
-            case PARALLEL -> Registry.PARALLEL_UPGRADE.get();
             case EFFICIENCY -> Registry.EFFICIENCY_UPGRADE.get();
             case OUTPUT -> Registry.OUTPUT_UPGRADE.get();
         };

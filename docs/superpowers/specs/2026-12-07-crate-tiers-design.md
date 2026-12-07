@@ -67,7 +67,19 @@ used. Players also need a way to keep Leafy out of chests that hold things for a
 - Tiers replace the Parallel upgrade, which is removed outright (user: not yet in anyone's hands). Upgrade slots take
   Speed, Efficiency and Output. Crafting a tier keeps the upgrades; contents drop when broken, as now.
 - Each tier wears its trim (iron straps, emberbrass glow, moonsilver inlay) on the existing smelter; previewed first.
-- The Mechanical Press is unchanged.
+
+## Mechanical Press tiers (user: "do the mechanical press the same way")
+
+| Tier | Items per stroke | Crafted from (centre + ring) |
+|---|---|---|
+| Mechanical Press (today) | 1 | as now |
+| Iron-bound | 3 | Press + 4 iron plates, 2 iron ingots, piston, iron block |
+| Emberbrass | 5 | Iron-bound + 4 Emberbrass plates, 2 Emberbrass gears, 2 ember dust |
+| Moonsilver | 7 | Emberbrass + 4 Moonsilver plates, 2 springs, 2 ender pearls |
+
+- One stroke runs the recipe up to N times if inputs, die wear and output room allow; dies wear per item; fuel per
+  stroke scales with items pressed (no free work). Upgrade slots (Speed, Efficiency, Auto-output) unchanged.
+- Crafting keeps upgrades and the die; contents drop when broken. Tier trims as the smelter, previewed first.
 
 ## Leafy
 

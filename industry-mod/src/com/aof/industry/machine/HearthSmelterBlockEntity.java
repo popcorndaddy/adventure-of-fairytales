@@ -25,13 +25,15 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Hearth Smelter: starts exactly like a furnace (one input, one output, vanilla speed). Parallel upgrades add lanes
- * that smelt side by side, Speed makes every lane faster, Efficiency stretches the fuel.
- * Slots: 0-4 inputs, 5-9 outputs (lane i uses i and 5+i), 10 fuel, 11-14 Speed, Parallel, Efficiency, Auto-output.
+ * Hearth Smelter: the base tier works exactly like a furnace (one input, one output, vanilla speed). Each tier adds
+ * lanes that smelt side by side (1, 3, 5, 7: Hearth, Iron-bound, Emberbrass, Moonsilver); Speed makes every lane
+ * faster, Efficiency stretches the fuel.
+ * Slots: 0-6 inputs, 7-13 outputs (lane i uses i and 7+i), 14 fuel, 15-17 Speed, Efficiency, Auto-output.
  */
 public final class HearthSmelterBlockEntity extends MachineBlockEntity {
-    public static final int IN = 0, OUT = 5, FUEL = 10, UPG = 11, SIZE = 15, MAX_LANES = 5;
-    private static final int[] TOP = {0, 1, 2, 3, 4}, BOTTOM = {5, 6, 7, 8, 9, 10}, SIDES = {10};
+    public static final int IN = 0, OUT = 7, FUEL = 14, UPG = 15, SIZE = 18, MAX_LANES = 7, LAYOUT = 2;
+    public static final int[] TIER_LANES = {1, 3, 5, 7};
+    private static final int[] TOP = {0, 1, 2, 3, 4, 5, 6}, BOTTOM = {7, 8, 9, 10, 11, 12, 13, 14}, SIDES = {14};
 
     private final double[] progress = new double[MAX_LANES];
     private final int[] total = new int[MAX_LANES];
@@ -53,7 +55,7 @@ public final class HearthSmelterBlockEntity extends MachineBlockEntity {
         super(Registry.HEARTH_SMELTER_BE.get(), pos, state, SIZE);
     }
 
-    public int lanes() { return 1 + upgrades(Upgrade.PARALLEL); }
+    public int lanes() { return TIER_LANES[getBlockState().getBlock() instanceof MachineBlock b ? Math.min(3, b.tier()) : 0]; }
 
     private Optional<SmeltingRecipe> recipe(ItemStack in) {
         if (in.isEmpty() || level == null) return Optional.empty();
@@ -92,7 +94,7 @@ public final class HearthSmelterBlockEntity extends MachineBlockEntity {
     }
 
     @Override protected int fuelSlot() { return FUEL; }
-    @Override protected int[] outputSlots() { return new int[]{5, 6, 7, 8, 9}; }
+    @Override protected int[] outputSlots() { return new int[]{7, 8, 9, 10, 11, 12, 13}; }
     @Override protected int upgradeSlot(Upgrade u) { return UPG + u.ordinal(); }
 
     // ---- faces: top = inputs, sides = fuel, bottom = results (and empty buckets) ----
@@ -111,16 +113,36 @@ public final class HearthSmelterBlockEntity extends MachineBlockEntity {
         return d == Direction.DOWN && ((i >= OUT && i < FUEL) || (i == FUEL && s.is(Items.BUCKET)));
     }
 
-    @Override protected Component getDefaultName() { return Component.translatable("block.aof_industry.hearth_smelter"); }
+    @Override protected Component getDefaultName() { return getBlockState().getBlock().getName(); }
     @Override protected AbstractContainerMenu createMenu(int id, Inventory inv) { return new SmelterMenu(id, inv, this, data); }
 
     @Override protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
+        tag.putInt("Layout", LAYOUT);
         for (int l = 0; l < MAX_LANES; l++) { tag.putDouble("Progress" + l, progress[l]); tag.putInt("Total" + l, total[l]); }
     }
     @Override public void load(CompoundTag tag) {
+        if (!tag.contains("Layout") && tag.contains("Items")) remapV1(tag);
         super.load(tag);
         for (int l = 0; l < MAX_LANES; l++) { progress[l] = tag.getDouble("Progress" + l); total[l] = tag.getInt("Total" + l); }
+    }
+
+    /**
+     * 1.21.0 smelters: inputs 0-4, outputs 5-9, fuel 10, upgrades 11-14 (Speed, Parallel, Efficiency, Auto-output).
+     * Moves each stack to its new slot; the retired Parallel upgrade has no slot (and no item) any more.
+     */
+    private static void remapV1(CompoundTag tag) {
+        var list = tag.getList("Items", 10);
+        var out = new net.minecraft.nbt.ListTag();
+        for (int i = 0; i < list.size(); i++) {
+            CompoundTag it = list.getCompound(i).copy();
+            int s = it.getByte("Slot") & 255, to;
+            if (s < 5) to = s; else if (s < 10) to = s + 2; else if (s == 10) to = FUEL;
+            else if (s == 11) to = UPG; else if (s == 13) to = UPG + 1; else if (s == 14) to = UPG + 2; else continue;
+            it.putByte("Slot", (byte) to);
+            out.add(it);
+        }
+        tag.put("Items", out);
     }
 
     /** Burning: flames licking out of both fire ports, smoke from the chimney, a furnace crackle now and then. */

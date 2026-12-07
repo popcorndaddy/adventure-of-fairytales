@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "aof_industry:item/parallel_upgrade"
+    "layer0": "aof_industry:item/reach_upgrade"
   }
 }

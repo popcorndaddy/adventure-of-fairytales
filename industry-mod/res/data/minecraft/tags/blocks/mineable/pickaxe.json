@@ -5,6 +5,12 @@
     "aof_industry:deepslate_emberstone_ore",
     "aof_industry:moonsilver_ore",
     "aof_industry:hearth_smelter",
-    "aof_industry:mechanical_press"
+    "aof_industry:mechanical_press",
+    "aof_industry:iron_hearth_smelter",
+    "aof_industry:iron_mechanical_press",
+    "aof_industry:emberbrass_hearth_smelter",
+    "aof_industry:emberbrass_mechanical_press",
+    "aof_industry:moonsilver_hearth_smelter",
+    "aof_industry:moonsilver_mechanical_press"
   ]
 }

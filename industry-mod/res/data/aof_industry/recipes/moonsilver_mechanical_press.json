@@ -1,0 +1,26 @@
+{
+  "type": "aof_industry:crate_upgrade",
+  "category": "misc",
+  "pattern": [
+    "PSP",
+    "ECE",
+    "PSP"
+  ],
+  "key": {
+    "P": {
+      "item": "aof_industry:moonsilver_plate"
+    },
+    "S": {
+      "item": "aof_industry:moonsilver_spring"
+    },
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "C": {
+      "item": "aof_industry:emberbrass_mechanical_press"
+    }
+  },
+  "result": {
+    "item": "aof_industry:moonsilver_mechanical_press"
+  }
+}

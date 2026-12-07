@@ -21,12 +21,20 @@ public final class ClientSetup {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
             e.registerBlockEntityRenderer(Registry.MECHANICAL_PRESS_BE.get(), MachineRenderers.Press::new);
             e.registerBlockEntityRenderer(Registry.HEARTH_SMELTER_BE.get(), MachineRenderers.Smelter::new);
+            e.registerBlockEntityRenderer(Registry.SORTING_CRATE_BE.get(), CrateGemRenderer::new);
         });
         modBus.addListener((ModelEvent.RegisterAdditional e) -> {
             e.register(MachineRenderers.PRESS_HEAD);
             e.register(MachineRenderers.PRESS_GEAR);
             e.register(MachineRenderers.SMELTER_GEAR);
         });
+        modBus.addListener((net.minecraftforge.client.event.RegisterColorHandlersEvent.Item e) -> e.register((stack, layer) -> {
+            if (layer == 0) return -1;
+            var d = com.aof.industry.crate.TuningForkItem.prong(stack, layer == 1 ? "ProngA" : "ProngB");
+            if (d == null) return -1;
+            float[] c = d.getTextureDiffuseColors();
+            return 0xFF000000 | (int) (c[0] * 255) << 16 | (int) (c[1] * 255) << 8 | (int) (c[2] * 255);
+        }, Registry.TUNING_FORK.get()));
         MinecraftForge.EVENT_BUS.addListener(FrameRecorder::register);
         MinecraftForge.EVENT_BUS.addListener(FrameRecorder::onRenderTick);
     }

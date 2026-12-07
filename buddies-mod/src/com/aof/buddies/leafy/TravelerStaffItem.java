@@ -30,6 +30,35 @@ public class TravelerStaffItem extends Item {
         return InteractionResult.SUCCESS;
     }
 
+    /** Show a Sorting Crate to your Leafys: use the staff on it, and every tamed Leafy of yours within 32 blocks remembers it. */
+    @Override
+    public InteractionResult onItemUseFirst(ItemStack stack, net.minecraft.world.item.context.UseOnContext c) { return useOn(c); }
+
+    @Override
+    public InteractionResult useOn(net.minecraft.world.item.context.UseOnContext c) {
+        var level = c.getLevel();
+        if (!CrateFaces.isCrate(level.getBlockEntity(c.getClickedPos()))) return InteractionResult.PASS;
+        if (level.isClientSide) return InteractionResult.SUCCESS;
+        Player p = c.getPlayer();
+        int n = showCrate((net.minecraft.server.level.ServerLevel) level, c.getClickedPos(), p == null ? null : p.getUUID(),
+                p == null ? c.getClickedPos() : p.blockPosition(), 32);
+        level.playSound(null, c.getClickedPos(), SoundEvents.AZALEA_LEAVES_STEP, net.minecraft.sounds.SoundSource.PLAYERS, 1f, n > 0 ? 1.5f : 0.8f);
+        if (p != null) p.displayClientMessage(Component.translatable(n > 0 ? "message.aof_buddies.leafy.shown_crate" : "message.aof_buddies.leafy.no_leafy_near", n)
+                .withStyle(n > 0 ? ChatFormatting.GREEN : ChatFormatting.GRAY), true);
+        return InteractionResult.CONSUME;
+    }
+
+    /** Every tamed Leafy (of {@code owner}, or anyone's when null) within {@code range} of {@code around} remembers the crate. */
+    public static int showCrate(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos crate, java.util.UUID owner,
+                                net.minecraft.core.BlockPos around, int range) {
+        int n = 0;
+        for (LeafyTravelerEntity l : level.getEntitiesOfClass(LeafyTravelerEntity.class, new net.minecraft.world.phys.AABB(around).inflate(range))) {
+            if (!l.isTame() || (owner != null && !owner.equals(l.getOwnerUUID()))) continue;
+            l.rememberCrate(crate); n++;
+        }
+        return n;
+    }
+
     @Override
     public void appendHoverText(ItemStack s, Level l, List<Component> t, TooltipFlag f) {
         t.add(Component.translatable("tooltip.aof_buddies.traveler_staff").withStyle(ChatFormatting.GRAY));

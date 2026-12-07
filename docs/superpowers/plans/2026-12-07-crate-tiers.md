@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Four Sorting Crate tiers and four Hearth Smelter tiers (Parallel removed), (Wooden, Iron-bound, Emberbrass, Moonsilver) each adding a behaviour, Moonsilver channels tuned with a dyed fork, Leafy's longer reach and crate memory, and the Stamp + ink system that keeps Leafy out of containers.
+**Goal:** Four Sorting Crate tiers four Hearth Smelter tiers (Parallel removed), four Mechanical Press tiers, (Wooden, Iron-bound, Emberbrass, Moonsilver) each adding a behaviour, Moonsilver channels tuned with a dyed fork, Leafy's longer reach and crate memory, and the Stamp + ink system that keeps Leafy out of containers.
 
 **Architecture:** Industry owns the crates (one `SortingCrateBlock`/`BlockEntity` pair parameterised by a `CrateTier` enum, four registered blocks), the fork, Reach and the channel store (`ChannelStore` SavedData). Buddies owns the Stamp, ink, the stamp store (`StampStore` SavedData synced per chunk) and its client renderer, and Leafy's changes; Buddies still has no code link to Industry (tag `#aof_buddies:leafy_inbox` + `CrateFaces`). Tests are bench scenarios over RCON (as before) plus debug commands that call the same APIs a player's click does.
 
@@ -188,7 +188,24 @@
 - [ ] **Step 4: Build, install, run `machine_scenario.py` and `industry_scenario.py`.** Expected: PASS; fuel and Speed numbers unchanged from the 1.21.0 report for the Hearth tier.
 - [ ] **Step 5: Commit** `feat(smelter): smelter tiers replace Parallel`.
 
-### Task 10: Release
+### Task 10: Mechanical Press tiers
+
+**Files:**
+- Create: `industry-mod/src/com/aof/industry/machine/PressTier.java`
+- Modify: `MechanicalPressBlockEntity.java` (one stroke completes `min(tier.batch(), affordable)` recipe runs; die damage and fuel per run), `Registry.java` (four press blocks, one BE type), `MachineRenderers` (renderers for all four), `tools/industry_data/gen.py` (three recipes, models, loot, lang), art: press tier trims (previewed with the smelter's)
+- Test: `tools/bench/machine_scenario.py` (press cases)
+
+**Interfaces:**
+- Produces: `enum PressTier { BASE(1), IRON(3), EMBERBRASS(5), MOONSILVER(7); int batch(); }`; ids `mechanical_press`, `iron_mechanical_press`, `emberbrass_mechanical_press`, `moonsilver_mechanical_press`.
+- Consumes: `CrateUpgradeRecipe` (copies `Upgrades` and the die slot item `Die`).
+
+- [ ] **Step 1: Add press cases**: Moonsilver press with 64 raw iron and a crushing die crushes 7 per stroke (count after one stroke time); die wear rises by 7; with only 4 inputs it presses 4; base press still 1 and the 1.21.0 numbers hold.
+- [ ] **Step 2: Run.** Expected: FAIL.
+- [ ] **Step 3: Implement.**
+- [ ] **Step 4: Build, install, run `machine_scenario.py`.** Expected: PASS.
+- [ ] **Step 5: Commit** `feat(press): press tiers`.
+
+### Task 11: Release
 
 - [ ] **Step 1:** Run every bench scenario (`crate_tiers`, `crate_craft`, `crate_behaviour`, `crate_channel`, `leafy_reach`, `stamp`, old `crate`, `leafy`, `machine`); save output to `tools/bench/crate_tiers_report.txt`.
 - [ ] **Step 2:** Bump `aof_industry` to 1.1.0 and `aof_buddies` to 1.27.0; copy jars to `overrides/mods/` (remove old ones), pack version 1.22.0, README "New in 1.22.0" (natural text: tiers, channels, stamp and ink, Leafy's reach), rebuild the pack zip, commit and push `main`, mirror to `unpack-pack`.
