@@ -19,7 +19,7 @@ def grid_image(g, ramp):
         im.putpixel((x, y), C(*t) if isinstance(t, tuple) else C(ramp, t))
     return im
 
-def ingot(ramp):
+def ingot(ramp, mark=None):
     """A 3/4 bar like vanilla ingots: lit top with a bright ridge, mid front, darker end and foot."""
     g = {}
     L, length, width, h = (1.0, 7.0), (9, -4.5), (5, 2.5), 4      # 91% silhouette match with vanilla ingots
@@ -28,6 +28,16 @@ def ingot(ramp):
     para(g, N, length, (0, h), lambda s, r: 3 if r > 0.75 else 4)               # front: mid, darker foot
     para(g, L, length, width, lambda s, r: 7 if r > 0.7 else 6)                 # top: light, bright front ridge
     for p in [(4, 6), (5, 6), (6, 5)]: g[p] = 8            # glint near the lit end
+    if mark == "crescent":                                   # Moonsilver's stamp: a small crescent pressed into the top
+        for p in [(9, 4), (8, 5), (8, 6), (9, 7)]: g[p] = 4
+        for p in [(10, 4), (9, 5), (9, 6), (10, 7)]: g[p] = 7
+    if mark == "vein":                                       # Emberbrass: a glowing crack, white-hot core in a deep red edge
+        crack = [(3, 8), (4, 7), (5, 7), (6, 6), (7, 6), (8, 6), (9, 5), (10, 5), (11, 4)]
+        for i, p in enumerate(crack):
+            if p in g: g[p] = ("ember", 7 if i in (3, 4) else 6)
+        for (x, y) in crack:
+            q = (x, y + 1)
+            if q in g and isinstance(g[q], int) and q not in crack: g[q] = ("ember", 2)
     return add_outline(grid_image(g, ramp), ramp)
 
 def sheet(ramp):
@@ -229,7 +239,7 @@ def all_items():
         "raw_moonsilver": sprite(RAW_MOON, "moon", "char"),
         "ember_dust": sprite(DUST, "char", None, "ember"),
         "ember_charge": sprite(CHARGE, "iron", "brass", "ember"),
-        "emberbrass_ingot": ingot("ebrass"), "moonsilver_ingot": ingot("moon"),
+        "emberbrass_ingot": ingot("ebrass", "vein"), "moonsilver_ingot": ingot("moon", "crescent"),
         "iron_plate": sheet("iron"), "emberbrass_plate": sheet("ebrass"), "moonsilver_plate": sheet("moon"),
         "emberbrass_gear": gear("ebrass"), "moonsilver_spring": spring("moon"), "moonsilver_wire": sprite(SPOOL, "wood", "moon"),
         "crushing_die": die("crushing"), "plate_die": die("plate"), "gear_die": die("gear"), "wire_die": die("wire"),

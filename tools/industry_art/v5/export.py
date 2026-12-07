@@ -20,3 +20,9 @@ for i, (k, im) in enumerate(its.items()):
 out.alpha_composite(m, (0, 100)); out.alpha_composite(g, (0, 100 + m.height))
 out.save("/home/claude/adventure-of-fairytales/dev/storage_industry_v5.png")
 print(len(its), "items,", len(blocks), "block textures")
+
+# Animated signatures (frame strips + .mcmeta) replace the still versions of these five textures
+import signature, anim
+for key, (fr, meta) in signature.ANIM.items():
+    anim.save(fr, meta, f"{ROOT}/{key}.png")
+print("animated:", ", ".join(signature.ANIM))
