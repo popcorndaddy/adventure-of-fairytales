@@ -227,12 +227,10 @@ public class OrganizeChestsGoal extends Goal {
         return null;
     }
 
-    /** How well a chest suits a stack: 0 = not at all. */
+    /** How well a chest suits a stack: 0 = not at all. Exact category, then its family (see LeafyCategories.fit). */
     private static int fit(Box b, String cat, String k) {
-        boolean same = b.items.containsKey(k);
-        if (b.label != null) return b.label.equals(cat) ? (same ? 100 : 90) : 0;
-        if (cat.equals(b.theme)) return same ? 80 : 70;
-        return same ? 40 : 0;
+        String chestCat = b.label != null ? b.label : b.theme;
+        return LeafyCategories.fit(chestCat, b.label != null, cat, b.items.containsKey(k));
     }
 
     private static boolean room(Box b, ItemStack s) {
@@ -261,7 +259,10 @@ public class OrganizeChestsGoal extends Goal {
         if (until != null && until > leafy.level().getGameTime()) return null;
         Box to = place(s, here.pos);
         if (to == null) return null;
-        int fHere = here.label != null ? 0 : (here.items.getOrDefault(k, 0) > 1 ? 40 : 0);
+        // how well it already sits here (counting only other stacks of it), so a family chest never pulls
+        // from a chest that suits it as well or better
+        String hereCat = here.label != null ? here.label : here.theme;
+        int fHere = LeafyCategories.fit(hereCat, here.label != null, cat, here.items.getOrDefault(k, 0) > 1);
         return fit(to, cat, k) > fHere ? to : null;
     }
 
@@ -287,12 +288,9 @@ public class OrganizeChestsGoal extends Goal {
             Long planned = homes.get(k);
             Box to = planned != null ? boxes.get(planned) : null;
             if (to == null || fit(to, category(s), k) <= 0 || !room(to, s)) to = place(s, Long.MIN_VALUE);
-            if (to == null) {                                            // nowhere it belongs: the emptiest unsorted chest
-                for (Box b : boxes.values())
-                    if (b.label == null && b.theme == null && room(b, s) && (to == null || b.stacks < to.stacks)) to = b;
-                if (to == null) for (Box b : boxes.values()) if (room(b, s) && (to == null || b.stacks < to.stacks)) to = b;
-                if (to == null) continue;
-                settled.put(k, now + 2400);                              // and don't pick it up again for two minutes
+            if (to == null) {                                            // nowhere it belongs: never a random chest.
+                settled.put(k, now + 2400);                              // he keeps it, and won't fetch more for two minutes
+                continue;
             }
             homes.put(k, to.pos);
             BlockPos p = BlockPos.of(to.pos);

@@ -26,15 +26,17 @@ def items(*specs):
 CHESTS = {
     "A_weapons_frame": (X - 6, ("minecraft:stick", 1),),     # labelled weapons by an item frame showing a sword
     "B_food_theme":    (X - 3, ("minecraft:bread", 8), ("minecraft:apple", 4), ("minecraft:baked_potato", 6)),
-    "C_mixed":         (X,     ("minecraft:iron_sword", 1), ("minecraft:bread", 5), ("minecraft:string", 7),
+    "C_mixed":         (X,     ("minecraft:iron_pickaxe", 1), ("minecraft:torch", 16), ("minecraft:iron_helmet", 1), ("minecraft:iron_sword", 1), ("minecraft:bread", 5), ("minecraft:string", 7),
                                 ("minecraft:iron_ingot", 9), ("minecraft:oak_planks", 20), ("create:mechanical_bearing", 2),
                                 ("create:belt_connector", 3), ("minecraft:cooked_cod", 4)),
     "D_empty":         (X + 3,),
-    "E_mobdrops_theme": (X + 6, ("minecraft:bone", 6), ("minecraft:gunpowder", 5), ("minecraft:feather", 3)),
+    "E_mobdrops_theme": (X + 6, ("minecraft:bone", 6), ("minecraft:rotten_flesh", 5), ("minecraft:feather", 3)),
+    "F_armor_frame":   (X + 9, ("minecraft:leather_boots", 1)),
 }
 EXPECT = {
-    "iron_sword": "A_weapons_frame", "bread": "B_food_theme", "cooked_cod": "B_food_theme",
-    "string": "E_mobdrops_theme", "iron_ingot": "C_mixed or D (no metals chest yet)",
+    "iron_sword": "A_weapons_frame", "iron_helmet": "F_armor_frame", "iron_pickaxe": "A or F (gear family)",
+    "torch": "stays in C_mixed (no lighting chest)", "bread": "B_food_theme", "cooked_cod": "B_food_theme",
+    "string": "E_mobdrops_theme (misc)", "iron_ingot": "C_mixed or D (no metals chest yet)",
     "mechanical_bearing": "stays (no machine chest)", "belt_connector": "stays (no machine chest)",
 }
 
@@ -51,6 +53,8 @@ def setup():
         cmds.append(f"setblock {cx} {Y} {Z - 3} minecraft:chest[facing=south]{{Items:{items(*contents)}}} replace")
     ax = CHESTS["A_weapons_frame"][0]
     cmds.append(f'summon minecraft:item_frame {ax} {Y} {Z - 2} {{Facing:3b,Fixed:1b,Item:{{id:"minecraft:iron_sword",Count:1b}}}}')
+    fx = CHESTS["F_armor_frame"][0]
+    cmds.append(f'summon minecraft:item_frame {fx} {Y} {Z - 2} {{Facing:3b,Fixed:1b,Item:{{id:"minecraft:iron_helmet",Count:1b}}}}')
     home = as_long(X, Y, Z)
     cmds.append(
         f'summon aof_buddies:leafy_traveler {X} {Y} {Z} {{Owner:[I;1,2,3,4],PersistenceRequired:1b,LeafyMode:2,'
