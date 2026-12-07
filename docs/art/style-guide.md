@@ -27,6 +27,18 @@ only (`/home/claude/refstudy`, never committed); nothing of theirs is copied.
 | Dusts are a compact mound, speckled, not scattered grains | Gunpowder, redstone, glowstone: 12x11, 88 px |
 | No pillow shading, no noise that adds no information, no banding or jaggies | Blockbench style guide |
 
+### Ingots (approved design, use for every new ingot)
+
+`tools/industry_art/v5/ingot_grid.py` holds the approved ingot, placed pixel by pixel. Every new ingot starts from it:
+recolour it with the material's 8-step ramp and add the material's own mark by hand. Never generate ingots with shape maths.
+
+- Every edge steps exactly 3 pixels across for every 1 down (vanilla's angle, not 2:1 isometric).
+- Flat, lit top face; a one-pixel bright ridge along the top-front edge that turns down the front-left corner.
+- Shaded front face below the ridge; a crisp dark column closing the right end.
+- Top outline a mid-dark tone, bottom outline the darkest.
+- A signature so it can't be confused with vanilla or another mod (Emberbrass: glowing crack; Moonsilver: midnight
+  shading and a sheen animation).
+
 ## Blocks
 
 - Ores: 4 to 6 irregular, flattish clusters that follow the stone, with darker ore-coloured shadow pixels on their
