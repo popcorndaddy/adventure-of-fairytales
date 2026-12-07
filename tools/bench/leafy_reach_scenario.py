@@ -33,7 +33,11 @@ cmds.append(f"setblock {CRATE[0]} {CRATE[1]} {CRATE[2]} aof_industry:sorting_cra
 cmds.append(f'summon aof_buddies:leafy_traveler {X} {Y} {Z} {{Owner:[I;1,2,3,4],PersistenceRequired:1b,LeafyMode:2,SortingCharm:1b,'
             f'Home:{as_long(X, Y, Z)}L,Backpack:{{id:"sophisticatedbackpacks:backpack",Count:1b}}}}')
 say(cmds)
-print(" remember:", run([f"leafy remember {CRATE[0]} {CRATE[1]} {CRATE[2]}"])[0].strip())
+for _ in range(10):                      # a freshly summoned entity joins the level a moment later
+    time.sleep(2)
+    r = run([f"leafy remember {CRATE[0]} {CRATE[1]} {CRATE[2]}"])[0].strip()
+    if not r.startswith("0 "): break
+print(" remember:", r)
 
 t0 = time.time()
 while time.time() - t0 < WAIT * 2:
