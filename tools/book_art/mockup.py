@@ -171,16 +171,16 @@ def _ribbons(c, bx, by, cats, hover=None):
         row = i if right else i - 9
         y = by + 14 + row * TAB_STEP
         out = TAB_OUT + (8 if cat["id"] == hover else 0)
-        rib = _tinted_ribbon(RIBBONS[i % len(RIBBONS)], flip=not right)
-        x = bx + COVER_GUI[0] - 24 + out if right else bx + 24 - out - 24
+        rib = _tex("tab") if right else _tex("tab").transpose(Image.FLIP_LEFT_RIGHT)
+        x = bx + COVER_GUI[0] - 32 + out if right else bx + 32 - out - 32
         sh = Image.new("RGBA", rib.size, (0, 0, 0, 0))
         sh.paste((0, 0, 0, 110), mask=rib.split()[3])
         c.paste(sh.filter(ImageFilter.GaussianBlur(2)), x + 1, y + 1.5)
         c.paste(rib, x, y)
         ic = icon(cat["icon"])
-        c.paste(ic, x + (24 - 10 - 8 if right else 10), y + 4)
+        c.paste(ic, x + (32 - 8 - 8 if right else 8), y + 4)
         if cat["id"] == hover:
-            labels.append((x + (24 if right else 0), y, cat["name"], right))
+            labels.append((x + (32 if right else 0), y, cat["name"], right))
     return labels
 
 

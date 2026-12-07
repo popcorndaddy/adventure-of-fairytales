@@ -311,6 +311,36 @@ def ribbon(seed, color=(140, 32, 40)):
     return img
 
 
+def tab(seed):
+    """A parchment index tab, cut from the same paper as the pages: rounded outer corners, burnt edges, grain.
+    Drawn pointing right (the left edge tucks under the page block); flipped in code for the left side."""
+    w, h = 64, 32
+    rng = _rng(seed, 13)
+    a = _parchment(rng, h, w)
+    fox = _foxing(rng, h, w, 3, [])
+    brown = np.array([150, 96, 52], np.float32)
+    a = a * (1 - fox[..., None] * 0.5) + brown * (fox[..., None] * 0.5)
+    mask = Image.new("L", (w, h), 0)
+    md = ImageDraw.Draw(mask)
+    md.rounded_rectangle((-12, 1, w - 1, h - 2), 9, fill=255)
+    # distance to the cut edge drives the burn, like the pages
+    m = np.asarray(mask.filter(ImageFilter.GaussianBlur(3)), np.float32) / 255.0
+    ragged = _fbm(rng, h, w, [6, 3], [1, .5]) * 0.12
+    burn = np.clip(1 - (m + ragged) * 1.25, 0, 1) ** 1.1
+    edge_col = np.array(PALETTE["parchment_edge"], np.float32)
+    a = a * (1 - burn[..., None] * 0.85) + edge_col * (burn[..., None] * 0.85)
+    # the tab sinks into the page block on its left end
+    x = np.arange(w)[None, :].astype(np.float32)
+    a *= (0.80 + 0.20 * np.clip(x / 14.0, 0, 1))[..., None].repeat(h, 0)
+    img = _to_img(a, np.asarray(mask, np.float32))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle((-12, 1, w - 1, h - 2), 9, outline=(110, 74, 42, 255), width=1)
+    # a hand-inked border, like a ruled label
+    ink = PALETTE["ink"] + (150,)
+    d.rounded_rectangle((-12, 5, w - 5, h - 6), 6, outline=ink, width=1)
+    return img
+
+
 def seal(seed):
     s = 36
     img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
@@ -383,7 +413,7 @@ def build(out: Path, seed: int = 1347):
     cover(seed).save(out / "cover.png", optimize=False)
     cover_closed(seed).save(out / "cover_closed.png", optimize=False)
     spread(seed).save(out / "spread.png", optimize=False)
-    ribbon(seed).save(out / "ribbon.png", optimize=False)
+    tab(seed).save(out / "tab.png", optimize=False)
     seal(seed).save(out / "seal.png", optimize=False)
     dropcap(seed).save(out / "dropcap.png", optimize=False)
     divider(seed).save(out / "divider.png", optimize=False)
