@@ -1,6 +1,6 @@
 # AOF: Storage and Industry, foundation (v2)
 
-Date: 2026-12-07. Status: draft for approval. Revised after the user's review: a press combines ingredients;
+Date: 2026-12-07. Status: approved 2026-12-07 (no ore doubling). Revised after the user's review: a press combines ingredients;
 the smelter starts as a normal furnace with a Mekanism-style upgrade panel; Emberstone becomes a fuel ingredient,
 not a fuel or the base of everything; many materials, each with its own job.
 
@@ -57,12 +57,13 @@ of things to gather, make and build. This first piece starts small and safe.
 
    | Kind of work | What goes in | What comes out |
    |---|---|---|
-   | Crushing (crushing die) | raw Emberstone | 2 ember dust |
-   | Crushing (crushing die) | raw Moonsilver, raw iron, raw copper, raw gold | 2 dusts (ore doubling); dusts smelt to ingots |
+   | Crushing (crushing die) | raw Emberstone | 1 ember dust |
    | Alloying (no die, up to 3 inputs) | ember dust + coal or charcoal | 2 Ember Charges |
    | Alloying (no die, up to 3 inputs) | 2 copper + 1 gold + 1 ember dust | 2 Emberbrass ingots (the heat-proof alloy for fire-boxes and the Parallel upgrade) |
    | Stamping (plate, gear or wire die) | an ingot | plates, gears, springs (Moonsilver) and wire |
 
+   - **No ore doubling** (user decision): crushing only processes Emberstone, one raw to one dust. Iron, copper, gold
+     and Moonsilver are smelted as usual and can't be crushed for extra.
    - The dies are craftable, durable items that sit in their own slot.
    - Recipes are data (`aof_industry:pressing` JSON), so more can be added later without code.
 4. **Hearth Smelter:** it starts exactly like a furnace, one input and one output, at vanilla speed.
@@ -116,7 +117,7 @@ Power: **fire-box fuel** (picked) over a hand crank (slow to automate) or water 
 1. **Look:** pixel art for both ores and their raw forms, dusts, ingots, Ember Charge, dies, plates, gears, springs,
    wire, the frame and four upgrades, and both machines and their screens with the upgrade panel. The user approves
    it.
-2. **Materials:** ores and worldgen, plus press recipes. Bench: ore counts across 64 chunks, drops, ore doubling,
+2. **Materials:** ores and worldgen, plus press recipes. Bench: ore counts across 64 chunks, drops, no duplication possible,
    alloy and stamping outputs, Ember Charge burn time.
 3. **Machines and upgrades:** the panel, the four upgrades, both machines. Bench: throughput with 0 to 4 Speed and
    Parallel, fuel use with Efficiency, Auto-output into a chest, hopper faces.
