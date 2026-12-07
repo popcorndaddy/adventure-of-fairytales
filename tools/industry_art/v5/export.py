@@ -12,6 +12,7 @@ for f in glob.glob(ROOT + "/item/*.png*") + glob.glob(ROOT + "/block/*.png*"):
     if "sorting_crate" not in f: os.remove(f)          # the crate keeps its approved art
 for n, im in its.items(): im.save(f"{ROOT}/item/{n}.png")
 for n, im in blocks.items(): im.save(f"{ROOT}/block/{n}.png")
+import export_crates; export_crates.run()          # crate tiers, fork, reach (and the Buddies stamp and ink)
 F = ImageFont.truetype("/home/claude/adventure-of-fairytales/tools/industry_art/fonts/Tiny5.ttf", 16)
 m = Image.open("/tmp/v5_machines.png").convert("RGBA").crop((0, 150, 1760, 540)); g = Image.open("/tmp/v5_gui.png").convert("RGBA")
 out = Image.new("RGBA", (max(g.width, 1760), 120 + m.height + g.height), (198, 198, 198, 255)); d = ImageDraw.Draw(out)
