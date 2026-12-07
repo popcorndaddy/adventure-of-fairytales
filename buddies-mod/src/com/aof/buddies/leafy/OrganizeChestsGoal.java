@@ -362,51 +362,9 @@ public class OrganizeChestsGoal extends Goal {
     }
 
     // ------------------------------------------------------------------ categories
-    private static final net.minecraft.tags.TagKey<net.minecraft.world.item.Item> T_GEMS = Tags.Items.GEMS;
 
-    /** What kind of thing a stack is, the way someone sorting a storeroom would group it. */
-    static String category(ItemStack s) {
-        var item = s.getItem();
-        var id = ForgeRegistries.ITEMS.getKey(item);
-        String path = id == null ? "" : id.getPath();
-        // match whole words of the item's name: "ring" must not catch string, herring or a Create bearing
-        java.util.Set<String> w = new java.util.HashSet<>(java.util.Arrays.asList(path.split("_")));
-        if (item instanceof net.minecraft.world.item.EnchantedBookItem || item instanceof net.minecraft.world.item.BookItem
-                || item instanceof net.minecraft.world.item.WritableBookItem || item instanceof net.minecraft.world.item.WrittenBookItem
-                || path.equals("paper") || w.contains("scroll") || w.contains("tome")) return "books";
-        if (item instanceof net.minecraft.world.item.ArmorItem || item instanceof net.minecraft.world.item.ShieldItem
-                || item instanceof net.minecraft.world.item.ElytraItem || path.endsWith("_helmet") || path.endsWith("_chestplate")
-                || path.endsWith("_leggings") || path.endsWith("_boots")) return "armor";
-        if (item instanceof net.minecraft.world.item.DiggerItem || item instanceof net.minecraft.world.item.ShearsItem
-                || item instanceof net.minecraft.world.item.FishingRodItem || item instanceof net.minecraft.world.item.FlintAndSteelItem
-                || item instanceof net.minecraft.world.item.HoeItem) return "tools";
-        if (item instanceof net.minecraft.world.item.SwordItem || item instanceof net.minecraft.world.item.ProjectileWeaponItem
-                || item instanceof net.minecraft.world.item.TridentItem || item instanceof net.minecraft.world.item.ArrowItem
-                || (s.isDamageableItem() && s.getAttributeModifiers(net.minecraft.world.entity.EquipmentSlot.MAINHAND)
-                        .containsKey(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE))) return "weapons";
-        boolean block = item instanceof net.minecraft.world.item.BlockItem;
-        if (!block && (w.contains("ring") || w.contains("amulet") || w.contains("necklace") || w.contains("talisman")
-                || w.contains("charm") || w.contains("belt") || w.contains("trinket") || w.contains("pendant"))) return "trinkets";
-        if (s.is(T_GEMS) || !block && (w.contains("gem") || w.contains("diamond") || w.contains("sapphire") || w.contains("ruby"))
-                || path.equals("emerald") || path.equals("amethyst_shard")) return "gems";
-        if (item instanceof net.minecraft.world.item.PotionItem || w.contains("potion") || w.contains("flask") || w.contains("elixir")) return "potions";
-        if (s.is(Tags.Items.INGOTS) || s.is(Tags.Items.NUGGETS) || s.is(Tags.Items.RAW_MATERIALS) || s.is(Tags.Items.ORES)
-                || s.is(Tags.Items.STORAGE_BLOCKS) || s.is(Tags.Items.DUSTS)) return "metals";
-        if (s.isEdible()) return "food";
-        if (s.is(Tags.Items.SEEDS) || s.is(Tags.Items.CROPS) || s.is(net.minecraft.tags.ItemTags.SAPLINGS) || s.is(net.minecraft.tags.ItemTags.FLOWERS)) return "farming";
-        if (s.is(Tags.Items.BONES) || s.is(Tags.Items.STRING) || s.is(Tags.Items.GUNPOWDER) || s.is(Tags.Items.ENDER_PEARLS)
-                || s.is(Tags.Items.LEATHER) || s.is(Tags.Items.FEATHERS) || s.is(Tags.Items.SLIMEBALLS) || s.is(Tags.Items.RODS_BLAZE)
-                || path.equals("rotten_flesh") || path.equals("spider_eye") || path.equals("phantom_membrane")) return "mob_drops";
-        if (item instanceof net.minecraft.world.item.BlockItem) {
-            if (s.is(net.minecraft.tags.ItemTags.LOGS) || s.is(net.minecraft.tags.ItemTags.PLANKS) || s.is(net.minecraft.tags.ItemTags.WOODEN_SLABS)
-                    || s.is(net.minecraft.tags.ItemTags.WOODEN_STAIRS)) return "wood";
-            if (s.is(Tags.Items.STONE) || s.is(Tags.Items.COBBLESTONE) || s.is(net.minecraft.tags.ItemTags.STONE_BRICKS)
-                    || path.contains("deepslate") || path.contains("andesite") || path.contains("diorite") || path.contains("granite")) return "stone";
-            if (s.is(net.minecraft.tags.ItemTags.DIRT) || s.is(Tags.Items.SAND) || s.is(Tags.Items.GRAVEL)) return "earth";
-            return "blocks";
-        }
-        return "misc";
-    }
+    /** What kind of thing a stack is: see LeafyCategories. */
+    static String category(ItemStack s) { return LeafyCategories.category(s); }
 
     private static boolean move(IItemHandler from, int slot, IItemHandler to) {
         ItemStack s = from.getStackInSlot(slot);
