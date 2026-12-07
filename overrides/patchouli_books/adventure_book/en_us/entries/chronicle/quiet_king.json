@@ -1,0 +1,25 @@
+{
+	"name": "The Quiet King",
+	"icon": "minecraft:golden_helmet",
+	"category": "patchouli:chronicle",
+	"sortnum": 3,
+	"read_by_default": false,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "Aurelian, nineteenth to wear the Hearthcrown, was crowned at twenty-two and was called the Quiet King within a year.$(br2)He fought no wars. He built no towers."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "He held court every morning in a plain room with a long table, and heard petitions about boundary stones and lost goats and whose bees had swarmed into whose orchard, and gave judgements so fair that people began to bring their quarrels to Highcairn from three provinces away just to hear him rule."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "He wore the Crown every day, though it was heavy, because his grandmother had taught him that a crown in a vault is a crown no one is carrying. Those close to him said he slept badly. He never said why."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "The kingdom was happier under him than at any time in its history. It is the nature of such times that nobody notices them until they end."
+		}
+	]
+}

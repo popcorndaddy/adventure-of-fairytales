@@ -7,7 +7,23 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "There's a city under the sea. Whole streets of it, sunk.$(br2)The Leviathan lives there. Bring something to breathe with, and don't fight it in open water if you can help it."
+			"text": "You're getting good at this. I don't know whether to be proud or afraid.$(br2)I have to write down Midwinter. I've put it off ten pages."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "It was the longest night of the year, and the palace was full of candles. I was up late in the map room, finishing the King's new survey of the coast, and around midnight the candles all went out at once. Not blown out. Just out, like a held breath."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "I went down to the vault. The door was open and the guards were asleep on their feet, the way people sleep in the Hollow's presence. The Crown was on the floor in four pieces, and the twelve eyes were gone, already flying home to whatever had given them. The King was lying on the stair."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "And there was a cloak, red and grey, caught on the latch of the vault door.$(br2)I knew that cloak. I'd sewn the patch on its shoulder myself, years ago, after a bad fall from a horse.$(br2)I can't write the name yet."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "There's a city under the sea. Whole streets of it, sunk when the old beasts were young. Maren's eleventh oath was made at its bottom, with the Leviathan. Bring something to breathe with, and don't fight it in open water if you can help it."
 		},
 		{
 			"type": "patchouli:text",

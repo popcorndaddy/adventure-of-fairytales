@@ -1,0 +1,18 @@
+{
+ "name": "Mystical Bees Field Guide",
+ "landing_text": "$(bold)Bees, crops and lightning.$()$(br2)This guide explains every part of Mystical Bees, step by step, from your first $(item)Bloom Pollen$() to a full set of $(item)Stormforged$() gear.$(br2)New here? Start with $(l:mysticalbees:start/welcome)Welcome$(/l), then $(l:mysticalbees:start/roadmap)The Path to Stormforged$(/l).",
+ "subtitle": "Bees, crops and lightning",
+ "version": 2,
+ "model": "mysticalbees:field_guide",
+ "book_texture": "mysticalbees:textures/gui/field_guide.png",
+ "show_progress": false,
+ "use_resource_pack": true,
+ "creative_tab": "mysticalbees:main",
+ "header_color": "2B2F3D",
+ "text_color": "2E2A24",
+ "nameplate_color": "2A1A00",
+ "link_color": "1C6FA8",
+ "link_hover_color": "3FB4E8",
+ "pause_game": false,
+ "i18n": false
+}

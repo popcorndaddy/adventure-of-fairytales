@@ -1,0 +1,41 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "name": "aof_buddies:chests/castle/house"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{title:\"The Last Watch of Thornwatch\",author:\"Captain Elsbeth Marrow\",generation:3,resolved:1b,pages:[\"{\\\"text\\\": \\\"Day one after Midwinter. Lamps out across the whole town at midnight. Nobody hurt. The people are frightened. I have doubled the watch.\\\\n\\\\nDay six. The graves on the north slope are open. Not dug up. Opened, from underneath.\\\"}\",\"{\\\"text\\\": \\\"Day nine. Half the garrison deserted in the night. I don't blame them. I blame whatever is whispering in the cellars, promising every man who's lost someone that they can have them back if they will only go down and listen.\\\"}\",\"{\\\"text\\\": \\\"Day twelve. The dead came up the hill tonight. Not angry. They walked in the streets as if they were looking for their houses. Some of them were. My mother walked past the gate. She didn't know me.\\\"}\",\"{\\\"text\\\": \\\"Day fifteen. We are leaving. The ones who can walk are going south to Kingsreach. I am staying until the last cart is through the gate.\\\"}\",\"{\\\"text\\\": \\\"Last entry. The deserters have come back. They are not themselves any more. Whatever they listened to down in the cellars is wearing them like coats.\\\"}\",\"{\\\"text\\\": \\\"To anyone who finds Thornwatch after us: we did not fall because we were weak. We fell because it knew exactly what each of us wanted to hear.\\\\n\\\\nDo not go into the cellars. Do not let it talk.\\\"}\"]}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{title:\"A Note Hidden in a Wall\",author:\"Pip, aged nine\",generation:3,resolved:1b,pages:[\"{\\\"text\\\": \\\"(A scrap of paper folded very small and pushed into a crack between two stones.)\\\\n\\\\nTo whoever finds this,\\\"}\",\"{\\\"text\\\": \\\"My name is Pip. I am nine. We are going to Kingsreach tomorrow in the carts because of the dead people. Mum says it is only for a little while.\\\"}\",\"{\\\"text\\\": \\\"I am leaving my best marble here in the wall so I have to come back for it. It is the blue one with the white swirl.\\\\n\\\\nIf you find it you can borrow it but you have to put it back.\\\"}\",\"{\\\"text\\\": \\\"Also there is a cat called Biscuit who lives in the bakery. She would not get in the cart. Please give her something to eat if you see her. She likes fish but she will eat anything if you say her name nicely.\\\\n\\\\nFrom Pip.\\\"}\",\"{\\\"text\\\": \\\"(Under it, in a different, grown-up hand:)\\\\n\\\\nPip, it's Mum. I found your note when I came back for the bakery keys. I left it where it was. We'll come back for your marble together, I promise.\\\"}\"]}"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

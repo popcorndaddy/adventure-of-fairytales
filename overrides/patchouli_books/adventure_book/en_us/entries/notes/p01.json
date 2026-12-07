@@ -7,11 +7,27 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "You got it back. Good. That's one.$(br2)There's a beast up in the snowfields bigger than a house, asleep with something clutched in its hand. Taking it wakes it up. Don't reach for it unless you're ready to fight."
+			"text": "You got it back. I can tell, because you're reading this.$(br2)I should tell you what the eyes are, because you'll be collecting a great many of them."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(o)Trappers say the Frostmaw holds the Cold Eye. It sleeps out in the open snow.$()"
+			"text": "Four hundred years ago the world belonged to the great beasts, and people lived in the cracks between them. Then a woman named Maren walked out of the last walled town with a lantern and no sword and went to the twelve oldest powers in the land, one after another. Nobody knows what she said to them."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Whatever it was, each of them agreed to sleep, and each gave her an eye as its promise. She set the twelve into a crown and wore it home, and the beasts slept, and the walls came down."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "The giant under the hills was the first she ever asked. The smiths made it to keep thieves out. Maren asked it to keep everyone out, forever, and it said yes."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "The next was harder. Up where the snow never melts there's a beast as big as a house. When it gave Maren its eye, it did so with its fist closed around it, and it has never opened that fist since."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(o)Trappers say the Frostmaw sleeps out in the open snow with the Cold Eye clenched in one fist. Taking it wakes him.$()"
 		}
 	],
 	"advancement": "kubejs:fairytale/p01"

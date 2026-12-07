@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "aof_buddies:drowned_cathedral",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 220,
+    "separation": 90,
+    "salt": 66190027
+  }
+}

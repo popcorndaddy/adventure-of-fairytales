@@ -1,0 +1,46 @@
+{
+ "components": [
+  {
+   "type": "patchouli:header",
+   "text": "#header",
+   "x": -1,
+   "y": -1
+  },
+  {
+   "type": "patchouli:image",
+   "image": "mysticalbees:textures/gui/book/centrifuge.png",
+   "x": 0,
+   "y": 14,
+   "u": 0,
+   "v": 0,
+   "width": 116,
+   "height": 40,
+   "texture_width": 128,
+   "texture_height": 128
+  },
+  {
+   "type": "patchouli:item",
+   "item": "#input",
+   "x": 9,
+   "y": 26
+  },
+  {
+   "type": "patchouli:item",
+   "item": "#output",
+   "x": 59,
+   "y": 25
+  },
+  {
+   "type": "patchouli:item",
+   "item": "#extra",
+   "x": 83,
+   "y": 25
+  },
+  {
+   "type": "patchouli:text",
+   "text": "#text",
+   "x": 0,
+   "y": 58
+  }
+ ]
+}

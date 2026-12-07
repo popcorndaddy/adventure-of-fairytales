@@ -7,11 +7,35 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "That's all four.$(br2)They won't hold together on their own. They need something to bind them, a heart that's never gone cold, and there's only one of those I know of. It's in the dragon."
+			"text": "That's all four.$(br2)Cor.$(br2)It's you. You know that by now, don't you. You must have known for a while."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Put the eyes in the frame and go through. Then bring every piece together and make it whole.$(br2)$(o)The last thing you need is still beating inside the Ender Dragon, in the End.$()"
+			"text": "I found you on the north road in the spring, sitting in the ditch, looking at your own hands like they belonged to a stranger. Breaking the Crown had burned the memory clean out of you."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "You didn't know me. You didn't know Elena or Wren. You asked me, very politely, whether I knew what your name was.$(br2)I stood over you for a long time, with your own sword in my hand. I want you to know that. I thought about it."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "And then I thought about Wren, drawing that pear tree three times bigger than the house. I thought about who taught me to hold a sword without dropping it, and who carried me down off Greywatch with a broken leg, and who sat up with me every night the winter my sister died."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "I couldn't find the man who broke the Crown anywhere in that ditch. I only found my friend.$(br2)So I put the sword in your hand and the book on your chest, and I walked on ahead so I couldn't change my mind."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "The pieces won't hold together on their own. They need something to bind them: a heart that has never gone cold. There was only ever one of those."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Maren borrowed the ember of it from the dragon who keeps the far shore of the world, and when the Crown broke, the dragon took it back, and the Hollow has been whispering to her ever since. She isn't your enemy. She's just been alone with it for too long."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Put the eyes in the frame and go through. Bring every piece together and make it whole.$(br2)And then come home, Cor. I'll be waiting where you'd expect.$(br2)$(o)The last thing you need is still beating inside the Ender Dragon, in the End.$()"
 		}
 	],
 	"advancement": "kubejs:fairytale/p16"

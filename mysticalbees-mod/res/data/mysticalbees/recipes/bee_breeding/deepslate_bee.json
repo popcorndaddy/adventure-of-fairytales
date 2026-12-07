@@ -1,0 +1,14 @@
+{
+  "type": "productivebees:bee_breeding",
+  "parent1": "productivebees:quarry_bee",
+  "parent2": "productivebees:ashy_mining_bee",
+  "offspring": [
+    "mysticalbees:deepslate"
+  ],
+  "conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "mysticalbees:deepslate"
+    }
+  ]
+}

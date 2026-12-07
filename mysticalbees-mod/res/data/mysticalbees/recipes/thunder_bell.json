@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "RBR",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "mysticalbees:storm_charge"
+    },
+    "R": {
+      "item": "mysticalbees:storm_resin"
+    },
+    "B": {
+      "item": "minecraft:bell"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:thunder_bell"
+  }
+}

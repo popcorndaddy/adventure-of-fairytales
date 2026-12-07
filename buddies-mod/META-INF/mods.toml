@@ -1,0 +1,36 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="aof_buddies"
+version="1.24.2"
+displayName="AOF: Buddies and Bosses"
+authors="Adventures of Fairytale"
+credits="The Ancient Gatekeeper: model, animations, textures and sounds by popcorndaddy (formerly the AOF: The Gatekeeper mod)."
+description='''The characters, bosses and places of Adventures of Fairytale: the Bunny Courier, the Leafy Traveler, knights, the Gate Knight, the Ancient Gatekeeper who seals the End portal (by popcorndaddy), the Feywood Village, the knight camps, the dragon remains, the fallen titans, the six castles and the Tide Villages, Drowned Cathedral and Great City of Vel'Mara.'''
+
+[[dependencies.aof_buddies]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.aof_buddies]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.aof_buddies]]
+    modId="geckolib"
+    mandatory=true
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"
+[[dependencies.aof_buddies]]
+    modId="sophisticatedbackpacks"
+    mandatory=false
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"

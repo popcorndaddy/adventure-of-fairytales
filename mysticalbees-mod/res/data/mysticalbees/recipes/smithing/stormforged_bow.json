@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "mysticalbees:storm_core"
+  },
+  "base": {
+    "item": "mysticalagriculture:awakened_supremium_bow"
+  },
+  "addition": {
+    "item": "mysticalbees:stormforged_bow_plating"
+  },
+  "result": {
+    "item": "mysticalbees:stormforged_bow"
+  }
+}

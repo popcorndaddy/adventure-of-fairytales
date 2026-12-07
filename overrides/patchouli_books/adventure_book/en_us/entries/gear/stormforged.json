@@ -1,0 +1,58 @@
+{
+	"name": "Stormforged",
+	"icon": "mysticalbees:stormforged_chestplate",
+	"category": "patchouli:gear",
+	"sortnum": 5,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "The strongest gear in this world is grown, bred and forged: Stormforged armor, sword and longbow."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Each piece is an upgrade to Awakened Supremium, made at a Smithing Table with a $(l:gear/stormforged#storm_core)Storm Core$(/l) and its own $(l:gear/stormforged#stormforged_helmet_plating)Plating$(/l). Enchantments and augments carry over.$(br2)$(li)Wear the full set and lightning answers any hostile that hurts you, jumping to each one nearby."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)The sword's hits chain lightning to nearby hostiles. So do $(l:gear/stormforged#stormcharged_arrow)Stormcharged Arrows$(/l) fired from the longbow.$(li)The lightning never touches players, pets or villagers.$(br2)A $(l:gear/stormforged#stormcharged_arrow)Thunder Bell$(/l) throws back every hostile around you and stings the closest. Cheap, and worth carrying."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "mysticalbees:storm_core",
+			"text": "Made on the Infusion Altar. One for each piece you upgrade.",
+			"link_recipe": true,
+			"anchor": "storm_core"
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "mysticalbees:stormforged_helmet_plating,mysticalbees:stormforged_chestplate_plating,mysticalbees:stormforged_leggings_plating,mysticalbees:stormforged_boots_plating,mysticalbees:stormforged_sword_plating,mysticalbees:stormforged_bow_plating",
+			"text": "Plates and Wardweave, shaped to each piece.",
+			"link_recipe": true,
+			"anchor": "stormforged_helmet_plating"
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "mysticalbees:stormcharged_arrow",
+			"recipe2": "mysticalbees:thunder_bell",
+			"anchor": "stormcharged_arrow"
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "mysticalbees:field_guide",
+			"title": "Further Reading",
+			"text": "The $(l)Mystical Bees Field Guide$() goes deeper.",
+			"anchor": "field_guide"
+		}
+	],
+	"extra_recipe_mappings": {
+		"mysticalbees:storm_core": 0,
+		"mysticalbees:stormforged_helmet": 0,
+		"mysticalbees:stormforged_chestplate": 0,
+		"mysticalbees:stormforged_leggings": 0,
+		"mysticalbees:stormforged_boots": 0,
+		"mysticalbees:stormforged_sword": 0,
+		"mysticalbees:stormforged_bow": 0,
+		"mysticalbees:thunder_bell": 0
+	}
+}

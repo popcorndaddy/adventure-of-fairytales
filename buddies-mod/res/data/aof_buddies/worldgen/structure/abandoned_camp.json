@@ -1,0 +1,13 @@
+{
+  "type": "aof_buddies:blended",
+  "biomes": "#aof_buddies:has_structure/abandoned_camp",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "templates": [
+    "aof_buddies:camps/abandoned_camp"
+  ],
+  "ground": 2,
+  "max_spread": 4,
+  "rigid": true
+}

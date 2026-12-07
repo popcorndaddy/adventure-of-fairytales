@@ -1,0 +1,18 @@
+{
+  "type": "productivebees:bee_breeding",
+  "parent1": "productivebees:inferium",
+  "parent2": "productivebees:green_carpenter_bee",
+  "offspring": [
+    "mysticalbees:mystical_flower"
+  ],
+  "conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "mysticalbees:mystical_flower"
+    },
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "productivebees:inferium"
+    }
+  ]
+}

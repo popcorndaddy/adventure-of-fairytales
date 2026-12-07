@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "aof_buddies:dragon_meadow",
+    "aof_buddies:dragon_desert",
+    "aof_buddies:dragon_snowy"
+  ]
+}

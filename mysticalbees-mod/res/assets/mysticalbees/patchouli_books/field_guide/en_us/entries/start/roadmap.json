@@ -1,0 +1,24 @@
+{
+ "name": "The Path to Stormforged",
+ "icon": "mysticalbees:stormforged_sword",
+ "category": "mysticalbees:start",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(bold)1.$() Let regular bees work $(item)Inferium$() crops to get $(item)Bloom Pollen$().$(li)$(bold)2.$() Infuse Bloom Pollen into $(item)Honeybloom Seeds$().$(li)$(bold)3.$() Craft a $(item)Cross Stake$() and cross-pollinate Iron and Obsidian crops for $(item)Charged$() and $(item)Warding Pollen$().",
+   "title": "The Short Version"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(bold)4.$() Infuse those into $(item)Stormbloom$() and $(item)Wardlace Seeds$(), and breed the $(item)Storm$() and $(item)Ward Bees$().$(li)$(bold)5.$() Storm Bees on Wardlace give $(item)Sovereign Pollen$() for $(item)Crownflower$().$(li)$(bold)6.$() Centrifuge cultivar combs for $(item)resins$().$(li)$(bold)7.$() Build the parts and upgrade Awakened Supremium gear."
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalagriculture:inferium_seeds",
+   "text": "Every step has its own entry in this book. Click any $(item)highlighted$() link to jump there, and look up any item in JEI (press $(k:show_recipe) or R) to see its recipes.",
+   "link_recipe": true,
+   "title": "Where to Start"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "aof_buddies:feywood_village",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 160,
+    "separation": 70,
+    "salt": 71523841
+  }
+}

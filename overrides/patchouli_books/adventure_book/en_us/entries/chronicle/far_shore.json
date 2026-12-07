@@ -1,0 +1,25 @@
+{
+	"name": "The Far Shore",
+	"icon": "minecraft:dragon_egg",
+	"category": "patchouli:chronicle",
+	"sortnum": 2,
+	"read_by_default": false,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "The Crown would not hold. Twelve sleeping powers pulled at it from twelve directions, and for a season it cracked and was mended and cracked again, and Maren grew ill under the weight."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "The chronicles say she made one last journey, through a door at the bottom of the oldest ruin in the land, to the far shore of the world, where a dragon keeps watch over the dark beyond everything.$(br2)What passed between them is not written."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Only that the dragon gave Maren the ember of her own heart, so that the Crown should have something warm at its centre to hold it together, and that in return the door to the far shore was closed behind her, and sealed with twelve locks, one for each eye."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "The dragon has been alone on the far shore ever since. The songs say she does not mind. The songs were written by people who have never been alone."
+		}
+	]
+}

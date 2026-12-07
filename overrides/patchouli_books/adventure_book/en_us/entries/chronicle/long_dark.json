@@ -1,0 +1,29 @@
+{
+	"name": "Before the Crown",
+	"icon": "minecraft:dead_bush",
+	"category": "patchouli:chronicle",
+	"sortnum": 0,
+	"read_by_default": false,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "Before the kingdom there was no kingdom. There were twelve great powers, and the land belonged to them, and people lived in whatever corners they were not using."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "The iron giant held the hills, and no one mined. The Frostmaw held the north, and no one wintered there. Something moved under the desert, something under the sea, something in a tower at the edge of the dusk."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "They were not cruel, most of them. They were simply large, and people were simply small, and when two such things share a world the small one learns to keep very quiet."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "The old books call it the Long Dark. Not because the sun had gone, but because no one dared to light a fire where it could be seen."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Most of the towns were walled. The walls did not help. They were built, the chroniclers say, so that people would have something to do with their hands while they waited."
+		}
+	]
+}

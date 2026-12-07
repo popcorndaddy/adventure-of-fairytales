@@ -1,0 +1,22 @@
+{
+ "name": "How Pollination Works",
+ "icon": "minecraft:bee_nest",
+ "category": "mysticalbees:pollination",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Any bee that leaves its hive looks for a $(item)Mystical Agriculture$() crop within $(bold)6 blocks$().$(br2)It flies over, hovers for about $(bold)2 seconds$(), and leaves a puff of green sparkles. That crop is now $(bold)pollinated$().",
+   "title": "A Bee's Visit"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "When you harvest a pollinated crop that is fully grown, it rolls for a bonus. What the bonus is depends on $(bold)which bee$() visited:$(br)$(li)a $(item)regular bee$() on Inferium or Honeybloom: $(l:mysticalbees:pollination/bloom)Bloom Pollen$(/l)$(li)a $(item)matching bee$(): $(l:mysticalbees:pollination/matching)extra essence$(/l)$(li)the right bee near a $(item)Cross Stake$(): $(l:mysticalbees:cross/stake)special pollen$(/l)"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)A bee rests about $(bold)30 seconds$() between visits.$(li)A pollination mark lasts $(bold)3 Minecraft days$(), then fades.$(br2)One visit is all a normal bonus needs. Only crosses need more.",
+   "title": "Details"
+  }
+ ]
+}

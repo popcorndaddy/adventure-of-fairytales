@@ -1,0 +1,35 @@
+{
+  "type": "mysticalagriculture:infusion",
+  "input": {
+    "item": "mysticalagriculture:redstone_seeds"
+  },
+  "ingredients": [
+    {
+      "item": "mysticalbees:charged_pollen"
+    },
+    {
+      "item": "mysticalbees:bloom_pollen"
+    },
+    {
+      "item": "mysticalagriculture:iron_essence"
+    },
+    {
+      "item": "mysticalagriculture:imperium_essence"
+    },
+    {
+      "item": "mysticalbees:charged_pollen"
+    },
+    {
+      "item": "mysticalbees:bloom_pollen"
+    },
+    {
+      "item": "mysticalagriculture:iron_essence"
+    },
+    {
+      "item": "mysticalagriculture:imperium_essence"
+    }
+  ],
+  "result": {
+    "item": "mysticalagriculture:stormbloom_seeds"
+  }
+}

@@ -1,0 +1,46 @@
+{
+ "name": "Honeybloom",
+ "icon": "mysticalagriculture:honeybloom_seeds",
+ "category": "mysticalbees:cultivars",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Honeybloom Seeds",
+   "center": "mysticalagriculture:inferium_seeds",
+   "output": "mysticalagriculture:honeybloom_seeds",
+   "text": "Your first cultivar. Regular bees on Honeybloom give Bloom Pollen 40% of the time.",
+   "i1": "mysticalbees:bloom_pollen",
+   "i2": "minecraft:honeycomb",
+   "i3": "mysticalagriculture:prudentium_essence",
+   "i4": "minecraft:honeycomb",
+   "i5": "mysticalbees:bloom_pollen",
+   "i6": "minecraft:honeycomb",
+   "i7": "mysticalagriculture:prudentium_essence",
+   "i8": "minecraft:honeycomb"
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalagriculture:honeybloom_essence",
+   "text": "Plant the seeds like any other Mystical Agriculture crop. The essence makes the $(item)Honeybloom Flower$() and goes into later recipes.",
+   "link_recipe": true,
+   "title": "Honeybloom Essence"
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Honeybloom Bee",
+   "parent1": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:inferium\"}}",
+   "parent2": "productivebees:spawn_egg_mason_bee",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:honeybloom\"}",
+   "text": "Breed these two in a $(item)Breeding Chamber$(). The Honeybloom Bee lives on its flower."
+  },
+  {
+   "type": "mysticalbees:centrifuge",
+   "header": "Honeybloom Bee Comb",
+   "input": "productivebees:configurable_honeycomb{EntityTag:{type:\"mysticalbees:honeybloom\"}}",
+   "output": "mysticalbees:nursery_wax",
+   "extra": "productivebees:wax",
+   "text": "Centrifuge its combs for $(item)Nursery Wax$() and wax."
+  }
+ ]
+}

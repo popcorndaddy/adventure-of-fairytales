@@ -7,11 +7,23 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "The jewel. I'd forgotten how it catches the light.$(br2)The next piece is inside the Wither. Three skulls and four blocks of soul sand. I never had the nerve to build one. If you do, do it far from home."
+			"text": "The jewel. I'd forgotten how it catches the light. Maren's lantern-glass, the songs say, from the lantern she carried to every one of the twelve."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(o)Nobody whispers about this one. Nobody's fool enough to build it. The Crest of the Crown is inside the Wither, wherever you dare to raise it.$()"
+			"text": "I have a confession, and I'm going to make it to you because I can't make it to anyone else.$(br2)A month before Midwinter, the captain came to my map room for the first time since the fever. He looked better. He smiled."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "He said he'd been thinking about the King's safety and wanted to know every way in and out of the vault, every passage, every door, so he could guard them properly. And I was so glad to have my friend back that I drew him the map myself, that same night, by candlelight, and I signed it."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "I've drawn a thousand maps. That is the only one I would unmake.$(br2)The next piece is inside the Wither. Three skulls and four blocks of soul sand. The Hollow put the crest in the one thing nobody in their right mind would ever build. I never had the nerve."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "If you do, do it far from home, and far from anyone you love.$(br2)$(o)Nobody whispers about this one. Nobody's fool enough to build it. The Crest of the Crown is inside the Wither, wherever you dare to raise it.$()"
 		}
 	],
 	"advancement": "kubejs:fairytale/p14"

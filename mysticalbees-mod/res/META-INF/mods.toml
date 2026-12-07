@@ -1,0 +1,35 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="mysticalbees"
+version="1.0.0"
+displayName="Mystical Bees"
+authors="Adventures of Fairytale"
+description='''Bees pollinate Mystical Agriculture crops. Matching bees boost essence, vanilla bees gather Bloom Pollen from Inferium, and a Cross Stake lets you cross-pollinate for rare materials.'''
+
+[[dependencies.mysticalbees]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.mysticalbees]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.mysticalbees]]
+    modId="mysticalagriculture"
+    mandatory=true
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"
+[[dependencies.mysticalbees]]
+    modId="productivebees"
+    mandatory=false
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"

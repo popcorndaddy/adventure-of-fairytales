@@ -1,0 +1,41 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "name": "aof_buddies:chests/castle/house"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{title:\"The Bell-Ringer of Kingsreach\",author:\"Old Tobin Ware\",generation:3,resolved:1b,pages:[\"{\\\"text\\\": \\\"Fifty-one years I've rung the bells on the cathedral hill. Weddings, funerals, the King's birthday, the turning of the year. I know every one of them by its voice. Big Agnes, Little Agnes, the Widow, the Lark.\\\"}\",\"{\\\"text\\\": \\\"On Midwinter night I was asleep in the tower like always, and the Widow rang.\\\\n\\\\nNobody was on the rope. I was lying right underneath it. One stroke, low and long, the way we ring it for a death in the royal house, and then the whole town went dark.\\\"}\",\"{\\\"text\\\": \\\"In the morning the riders came from Highcairn. The Crown broken. The King fallen on the stair. I sat down on the bell-room floor and couldn't get up for an hour.\\\"}\",\"{\\\"text\\\": \\\"Folk ask me how the bell knew. I tell them I don't know. That's a lie. I think the bells in this town have been listening to us so long they've started to grieve the way we do.\\\"}\",\"{\\\"text\\\": \\\"I haven't rung the Widow since. I won't, until somebody tells me there's someone to ring it for. I'm hoping they never do.\\\"}\",\"{\\\"text\\\": \\\"If you're a stranger reading this, up here among my ropes: ring the Lark for me, once, before you go. It's the happy one. Nobody's rung it in a year.\\\"}\"]}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{title:\"Pear Street Bakery Accounts\",author:\"Mistress Agathe Lunn\",generation:3,resolved:1b,pages:[\"{\\\"text\\\": \\\"Flour, 6 sacks. Salt. Honey from the Brennick hives. Wood for the ovens. Paid.\\\\n\\\\nOwed by the Coyle family: 3 loaves. Owed by the Darrows: 5 loaves. Owed by the widow Pask: forgiven.\\\\n\\\\n(Further down the page:)\\\"}\",\"{\\\"text\\\": \\\"My Davey came home from the river quarter with the grey fever in him. He'd gone down to help the healers carry water. Nineteen. He said, Mam, somebody has to.\\\\n\\\\nOwed by Davey Lunn: nothing. Never anything. Not ever.\\\"}\",\"{\\\"text\\\": \\\"Since Midwinter the hill folk keep coming in through the gate with nothing but what they can carry. The iron thing under the mountains is walking, they say, and the snows are moving on their own.\\\"}\",\"{\\\"text\\\": \\\"I'm baking twice what I sell. The rest goes out the back door to anyone who knocks.\\\\n\\\\nThe guild master says I'll ruin myself. Let him. Davey went down to the river because somebody had to. Somebody has to now, too.\\\"}\",\"{\\\"text\\\": \\\"Owed by everyone who comes to the back door: nothing.\\\"}\"]}"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "name": "Sword and Longbow",
+ "icon": "mysticalbees:stormforged_sword",
+ "category": "mysticalbees:stormforged",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:stormforged_sword",
+   "text": "34 attack damage and never breaks. When you hit a hostile mob, lightning jumps to $(bold)every hostile within 4 blocks$() of it, dealing 12 extra damage each.",
+   "link_recipe": true,
+   "title": "Stormforged Sword"
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:stormforged_bow",
+   "text": "Built in: Power V, Punch II, Flame. Every arrow gets $(bold)+8 base damage$() and pierces two mobs. Hits chain lightning on the cooldown; $(l:mysticalbees:stormforged/arrows)Stormcharged Arrows$(/l) chain on $(bold)every$() hit.",
+   "link_recipe": true,
+   "title": "Stormforged Longbow"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "The sword, battleaxe and longbow share one $(bold)3 second$() cooldown. Hits during the cooldown still deal normal damage, just without lightning.$(br2)Like the armor, the lightning never hurts players, pets, villagers or golems.",
+   "title": "Cooldown"
+  }
+ ]
+}

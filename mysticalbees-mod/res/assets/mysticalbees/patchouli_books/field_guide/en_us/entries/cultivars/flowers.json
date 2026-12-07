@@ -1,0 +1,23 @@
+{
+ "name": "Cultivar Flowers",
+ "icon": "mysticalbees:stormbloom_flower",
+ "category": "mysticalbees:cultivars",
+ "sortnum": 5,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Each cultivar bee needs its $(bold)own flower$() near its hive to breed and to work.$(br2)Craft a flower from one of the crop's essence and a $(item)dandelion$(), then plant it like any flower.",
+   "title": "Bee Flowers"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:honeybloom_flower",
+   "recipe2": "mysticalbees:stormbloom_flower"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:wardlace_flower",
+   "recipe2": "mysticalbees:crownflower_flower"
+  }
+ ]
+}

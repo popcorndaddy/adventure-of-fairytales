@@ -1,0 +1,46 @@
+{
+ "name": "Wardlace",
+ "icon": "mysticalagriculture:wardlace_seeds",
+ "category": "mysticalbees:cultivars",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Wardlace Seeds",
+   "center": "mysticalagriculture:obsidian_seeds",
+   "output": "mysticalagriculture:wardlace_seeds",
+   "text": "Needs $(l:mysticalbees:cross/warding)Warding Pollen$(/l).",
+   "i1": "mysticalbees:warding_pollen",
+   "i2": "mysticalbees:bloom_pollen",
+   "i3": "minecraft:amethyst_shard",
+   "i4": "mysticalagriculture:imperium_essence",
+   "i5": "mysticalbees:warding_pollen",
+   "i6": "mysticalbees:bloom_pollen",
+   "i7": "minecraft:amethyst_shard",
+   "i8": "mysticalagriculture:imperium_essence"
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalagriculture:wardlace_essence",
+   "text": "Plant the seeds like any other Mystical Agriculture crop. The essence makes the $(item)Wardlace Flower$() and goes into later recipes.",
+   "link_recipe": true,
+   "title": "Wardlace Essence"
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Ward Bee",
+   "parent1": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:amethyst\"}}",
+   "parent2": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:obsidian\"}}",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:wardlace\"}",
+   "text": "Breed these two in a $(item)Breeding Chamber$(). The Ward Bee lives on its flower."
+  },
+  {
+   "type": "mysticalbees:centrifuge",
+   "header": "Ward Bee Comb",
+   "input": "productivebees:configurable_honeycomb{EntityTag:{type:\"mysticalbees:wardlace\"}}",
+   "output": "mysticalbees:ward_resin",
+   "extra": "productivebees:wax",
+   "text": "Centrifuge its combs for $(item)Ward Resin$() and wax."
+  }
+ ]
+}

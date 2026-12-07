@@ -1,0 +1,13 @@
+{
+  "primaryColor": "#4FB2FF",
+  "secondaryColor": "#1C3F8F",
+  "particleColor": "#4FB2FF",
+  "flowerBlock": "mysticalbees:stormbloom_flower",
+  "size": 0.9,
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "productivebees"
+    }
+  ]
+}

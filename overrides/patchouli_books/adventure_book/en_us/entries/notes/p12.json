@@ -7,19 +7,23 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "That should be twelve. Enough to open the way, if you find the stronghold."
+			"text": "Twelve. Enough to open the way, if you can find the old stronghold and the portal at its heart.$(br2)But don't go through yet. You need to know what's on the other side, and what isn't."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "But you need to know something first. The Crown wasn't just stolen. It was broken. The eyes were its power, and the Crown itself is in four pieces, kept by the four worst things I know of. Go through that portal now and there's nothing waiting for you but a dragon."
+			"text": "The eyes were the Crown's power. They were never the Crown. When it broke, it broke into four pieces, and the Hollow gave each piece to something it trusted to keep it. Go through that portal now and there's nothing waiting for you but a dragon, and you'll have no reason to fight her."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "The first piece: there's a black fortress hidden in the Nether, and a knight lives in it. The Underworld Knight, they call him."
+			"text": "The first piece is the band. Plain gold, the base the rest was built on. Maren had it hammered from her mother's wedding ring.$(br2)There's a black fortress hidden in the Nether, and a knight lives in it. He was a man once."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(o)Every scout who went after the Band of the Crown came back saying the same thing: the Underworld Knight has it, in his black fortress in the Nether.$()"
+			"text": "He swore an oath to serve the strongest thing that would have him, and the Hollow was the strongest thing that would have him, and he has served it so long there's nothing left of him but the armor and the oath."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "I've thought a great deal about that knight. About what it means to keep a promise to the wrong master.$(br2)$(o)Every scout who went after the Band of the Crown came back saying the same thing: the Underworld Knight has it, in his black fortress in the Nether.$()"
 		}
 	],
 	"advancement": "kubejs:fairytale/p12"

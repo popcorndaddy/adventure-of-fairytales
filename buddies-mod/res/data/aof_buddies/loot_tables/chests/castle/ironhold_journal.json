@@ -1,0 +1,41 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "name": "aof_buddies:chests/castle/house"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{title:\"Orders of the Day, Ironhold\",author:\"Commander Brannoch Hale\",generation:3,resolved:1b,pages:[\"{\\\"text\\\": \\\"1. The moat is to be kept clear of ice. Two men with poles at every hour.\\\\n\\\\n2. No one is to go down into the old workings beneath the keep for any reason. That includes Sergeant Pike, who knows why.\\\"}\",\"{\\\"text\\\": \\\"3. Rations are cut by a quarter. I have cut my own by half. Do not argue with the cook about it.\\\"}\",\"{\\\"text\\\": \\\"4. The tremors you feel at night are not an earthquake. They are footsteps. The iron giant that the old smiths built under these hills is awake, and it is walking. It has not come for us. It is looking for something. Do not go and help it look.\\\"}\",\"{\\\"text\\\": \\\"5. To the man who scratched DESERT OR DIE on the wall of the north stair: I understand. I have thought it too. Come and see me and we will talk, and nobody will know.\\\"}\",\"{\\\"text\\\": \\\"6. Morning drill will continue. A garrison that stops drilling stops being a garrison. When the person who can put this right comes past our walls, and I believe somebody will, I want them to find soldiers here. Not a ruin.\\\"}\",\"{\\\"text\\\": \\\"7. Prayers at dusk, for the King, who is asleep and cannot pray for himself.\\\"}\"]}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{title:\"A Recruit's Diary\",author:\"Tam Orrey, aged sixteen\",generation:3,resolved:1b,pages:[\"{\\\"text\\\": \\\"First week at Ironhold. Everything is grey. The stone, the sky, the porridge.\\\\n\\\\nSergeant Pike says I hold my shield like a tea tray.\\\"}\",\"{\\\"text\\\": \\\"There's a man in the stories they tell here, the Shield-Captain from Highcairn. They say he once held the Greywatch pass for three days with forty men. They say he could teach anyone to hold a shield, even a boy who holds it like a tea tray.\\\"}\",\"{\\\"text\\\": \\\"I asked Pike if it was true. He went very quiet and said: it was true. Then he said I wasn't to ask about him again.\\\"}\",\"{\\\"text\\\": \\\"They say the Shield-Captain is the one who broke the Crown. The whole barracks is talking about it.\\\"}\",\"{\\\"text\\\": \\\"I don't believe it. Or I do, and I don't want to. I'd made him up in my head as the best man in the kingdom, and now I don't know what to do with him.\\\"}\",\"{\\\"text\\\": \\\"Pike found me crying on the wall. He didn't say anything for a long time. Then he said: people who break things can still mend them, Tam. It's the people who never try that are lost.\\\\n\\\\nThen he fixed my grip on the shield.\\\"}\"]}"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

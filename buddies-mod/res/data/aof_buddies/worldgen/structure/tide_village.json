@@ -1,0 +1,12 @@
+{
+  "type": "aof_buddies:blended",
+  "biomes": "#aof_buddies:has_structure/tide_village",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "templates": [
+    "aof_buddies:velmara/tide_village"
+  ],
+  "underwater": true,
+  "min_depth": 14
+}

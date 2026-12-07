@@ -1,0 +1,18 @@
+{
+ "name": "Matching Bees",
+ "icon": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:iron\"}}",
+ "category": "mysticalbees:pollination",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "A bee $(bold)matches$() a crop when they share a resource: the $(item)Iron Bee$() matches the Iron crop, the $(item)Gold Bee$() matches Gold, and so on.$(br2)A matching bee's visit gives a chance of $(bold)one extra essence$() when you harvest.",
+   "title": "Like for Like"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)Tier 1 and 2 crops: $(bold)45%$()$(li)Tier 3: $(bold)40%$()$(li)Tier 4: $(bold)35%$()$(li)Tier 5: $(bold)30%$()$(li)Tier 6: $(bold)25%$()$(br2)Crops that had no bee in Productive Bees now have one. See $(l:mysticalbees:bees/list)New Bees$(/l).",
+   "title": "Bonus Chance"
+  }
+ ]
+}

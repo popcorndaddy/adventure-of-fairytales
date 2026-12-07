@@ -8,6 +8,10 @@
 		{
 			"type": "patchouli:text",
 			"text": "Dungeons, towers and ruins are scattered everywhere, and most of them are worth clearing. Each player gets their own loot from every chest.$(br2)Not every chest is a chest. Some bite."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Now and then a chest holds an old book, water-stained and coming apart at the spine. Read them. Everyone out here has a story about the night the Crown broke."
 		}
 	]
 }

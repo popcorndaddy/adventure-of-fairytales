@@ -1,0 +1,38 @@
+{
+	"name": "Bees on the Crops",
+	"icon": "mysticalbees:bloom_pollen",
+	"category": "patchouli:bees",
+	"sortnum": 2,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "Bees here don't stop at flowers. A bee out of its hive finds any Mystical Agriculture crop within 6 blocks, hovers over it a moment, and leaves it pollinated.$(br2)Harvest a pollinated crop fully grown and it gives a little more:"
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)A plain bee on Inferium or Honeybloom may leave $(l:bees/mystical#bloom_pollen)Bloom Pollen$(/l), the start of everything else.$(li)A bee that shares the crop's resource, an Iron Bee on Iron, may add an extra essence."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Bees only visit crops at least half grown, and rest about half a minute between visits. Look at a crop with Jade to see who's been at it."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "mysticalbees:bloom_pollen",
+			"text": "Plain bees on Inferium leave it one harvest in four. Honeybloom does better.",
+			"link_recipe": true,
+			"anchor": "bloom_pollen"
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "mysticalbees:field_guide",
+			"title": "Further Reading",
+			"text": "The $(l)Mystical Bees Field Guide$() goes deeper.",
+			"anchor": "field_guide"
+		}
+	],
+	"extra_recipe_mappings": {
+		"mysticalbees:bloom_pollen": 0
+	}
+}

@@ -1,0 +1,25 @@
+{
+	"name": "The Grey Winter",
+	"icon": "minecraft:gray_dye",
+	"category": "patchouli:chronicle",
+	"sortnum": 4,
+	"read_by_default": false,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "In the twenty-eighth year of Aurelian a fever came up the river from the south. It was called the grey fever, for the colour of the skin of those who had it, and there was no cure for it."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "The King sent every healer in Highcairn into the river quarter, where it was worst, and kept none back for the palace. The quarter lost one in five. The palace lost one in three."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Among the dead of that winter were Elena Ashby, wife of the Shield-Captain, and their daughter Wren, aged eight. The Captain was not in the city. He had been sent by the King's order to hold the Greywatch pass against raiders, and he held it."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "The pass was never taken. The raiders went home. The chroniclers record this as a victory, and it was."
+		}
+	]
+}

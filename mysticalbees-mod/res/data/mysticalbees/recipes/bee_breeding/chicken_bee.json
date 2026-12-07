@@ -1,0 +1,14 @@
+{
+  "type": "productivebees:bee_breeding",
+  "parent1": "productivebees:rancher_bee",
+  "parent2": "productivebees:nomad_bee",
+  "offspring": [
+    "mysticalbees:chicken"
+  ],
+  "conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "mysticalbees:chicken"
+    }
+  ]
+}

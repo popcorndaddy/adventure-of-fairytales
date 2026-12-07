@@ -1,0 +1,5 @@
+{
+	# The pack uses Xaero's maps. FTB Chunks keeps chunk claiming, but its map and minimap stay off.
+	force_disable_minimap: true
+	require_game_stage: true
+}

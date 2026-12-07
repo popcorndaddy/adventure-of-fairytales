@@ -1,0 +1,14 @@
+{
+  "type": "productivebees:bee_breeding",
+  "parent1": "productivebees:digger_bee",
+  "parent2": "productivebees:nomad_bee",
+  "offspring": [
+    "mysticalbees:dirt"
+  ],
+  "conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "mysticalbees:dirt"
+    }
+  ]
+}

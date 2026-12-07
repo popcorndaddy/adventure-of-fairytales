@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "aof_buddies:butterfly_goddess",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 400,
+    "separation": 180,
+    "salt": 52710419
+  }
+}

@@ -1,0 +1,45 @@
+{
+ "name": "Twilight Metal Bees",
+ "icon": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"mysticalbees:steeleaf\"}}",
+ "category": "mysticalbees:bees",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "These four only exist when $(item)Twilight Forest$() and its Mystical Agriculture crops are installed. Without them, the bees are simply left out.",
+   "title": "Twilight Forest"
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Steeleaf Bee",
+   "parent1": "productivebees:spawn_egg_leafcutter_bee",
+   "parent2": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:iron\"}}",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:steeleaf\"}",
+   "text": "Leafcutter Bee + Iron Bee. Matches the Steeleaf crop; combs give Steeleaf Essence."
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Ironwood Bee",
+   "parent1": "productivebees:spawn_egg_lumber_bee",
+   "parent2": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:iron\"}}",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:ironwood\"}",
+   "text": "Lumber Bee + Iron Bee. Matches the Ironwood crop; combs give Ironwood Essence."
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Knightmetal Bee",
+   "parent1": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:steel\"}}",
+   "parent2": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:skeletal\"}}",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:knightmetal\"}",
+   "text": "Steel Bee + Skeletal Bee. Matches the Knightmetal crop; combs give Knightmetal Essence."
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Fiery Bee",
+   "parent1": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:magmatic\"}}",
+   "parent2": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:steel\"}}",
+   "entity": "productivebees:configurable_bee{type:\"mysticalbees:fiery_ingot\"}",
+   "text": "Magmatic Bee + Steel Bee. Matches the Fiery Ingot crop; combs give Fiery Ingot Essence."
+  }
+ ]
+}

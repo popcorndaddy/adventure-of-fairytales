@@ -7,15 +7,27 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "You'll have noticed the pages. Most of them are gone.$(br2)I didn't do that. Whatever took the Crown came back for my notes. It knew I'd been following it, and it tore out every page that said where to go next."
+			"text": "You lived through the night. Good. I hoped you would.$(br2)You'll have noticed that most of my notes are gone. Torn out at the stitching, every page that said where to go next."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Then it handed them out, one to each of the things out there big enough to keep them.$(br2)So that's the only way forward now. Find them, beat them, and take back what's mine."
+			"text": "I didn't do that. There is something under the bottom of the world, and I have started calling it the Hollow, because that is what it sounds like when it talks. It knew I was following the trail of the Crown."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "The first one is the easiest. There's an iron giant asleep in a chamber under the hills. Only its back can be hurt, and only right after it swings.$(br2)$(o)The miners swear the Ferrous Wroughtnaut keeps the Lost Eye, asleep in an iron chamber deep under the Overworld.$()"
+			"text": "It came for my notes on a night I was too tired to keep watch, and it handed the pages out, one to each of the things out there big enough to keep them safe.$(br2)So that's the road now. Find them. Beat them. Take back what's mine."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "You won't have to dig the pages out of whatever's left of them. My courier will bring each one to you. His name is Bramble. He's a rabbit with more nerve than sense and a satchel bigger than he is, and he can find anyone, anywhere, which is more than I can say for myself. Listen for his horn."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Take the page, thank him, and please don't chase him. He bites.$(br2)The first one shouldn't kill you. There is an iron giant asleep in a chamber under the hills. The old smiths built it to guard their deepest seam, and when the world went quiet it went quiet too."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Its armor turns every blade except at the back, and only just after it swings.$(br2)$(o)Miners say the Ferrous Wroughtnaut has woken in its iron chamber deep under the Overworld, with the Lost Eye burning in its chest.$()"
 		}
 	],
 	"advancement": "kubejs:fairytale/night"

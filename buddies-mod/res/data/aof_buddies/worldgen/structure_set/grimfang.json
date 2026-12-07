@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "aof_buddies:grimfang",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 300,
+    "separation": 130,
+    "salt": 70141676
+  }
+}

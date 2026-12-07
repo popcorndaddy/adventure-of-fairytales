@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "aof_buddies:knight_camp",
+    "aof_buddies:abandoned_camp",
+    "aof_buddies:deserter_camp"
+  ]
+}

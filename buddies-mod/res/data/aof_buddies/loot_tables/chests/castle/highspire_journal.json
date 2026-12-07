@@ -1,0 +1,41 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "name": "aof_buddies:chests/castle/house"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{title:\"Log of the Summit Observatory\",author:\"Astronomer Imre Saska\",generation:3,resolved:1b,pages:[\"{\\\"text\\\": \\\"Clear night. Recorded the positions of the Lantern, the Two Herons, and the Long Road. All as expected. The air up here is so thin and still that the stars do not twinkle. They simply burn.\\\\n\\\\nMidwinter. Clear night.\\\"}\",\"{\\\"text\\\": \\\"At eleven bells, the stars low in the east began to go out. Not clouded. Out. One after another, from the horizon up, as if someone were walking toward me pinching candles.\\\"}\",\"{\\\"text\\\": \\\"Due east, past the edge of every map I own, there is a faint warm light I have recorded every night for twenty years and never explained. The old texts call it the Far Shore.\\\"}\",\"{\\\"text\\\": \\\"Tonight, at the stroke of midnight, it flickered, and dimmed, and has not come back to its full brightness since.\\\\n\\\\nI wrote to the College. They asked whether I had been drinking.\\\"}\",\"{\\\"text\\\": \\\"Thaw month. The warm light in the east is weaker every week. I have started to think of it as something alive and ill, a long way off, getting colder.\\\\n\\\\nIf anyone is going there: take her something warm.\\\"}\"]}"
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_nbt",
+       "tag": "{title:\"Letters from the Ledge\",author:\"Joss Penhallow, apprentice mason\",generation:3,resolved:1b,pages:[\"{\\\"text\\\": \\\"Dear Mum,\\\\n\\\\nThey've put me on the summit stair, cutting new steps into the cliff for the palace. It's four hundred steps and I've done nine. The master says that's very good for a first month. I think he was being nice.\\\"}\",\"{\\\"text\\\": \\\"You can see three kingdoms from the top. I've never seen one before.\\\"}\",\"{\\\"text\\\": \\\"Dear Mum,\\\"}\",\"{\\\"text\\\": \\\"Something is wrong in the east. The astronomer comes down from her tower in the mornings looking like she's been crying. The palace folk say the Crown is broken. I don't know what that means for us up here. The master says keep cutting.\\\"}\",\"{\\\"text\\\": \\\"Dear Mum,\\\"}\",\"{\\\"text\\\": \\\"I finished the stair today. All four hundred. I carved a little rabbit on the last step, because there's a rabbit comes up the cliff some nights with a satchel on his back, bold as anything, and stares at me, and goes away again.\\\"}\",\"{\\\"text\\\": \\\"I like to think he's checking our work.\\\\n\\\\nIf the world's ending I'd like it to end with a good stair in it.\\\\n\\\\nLove from your Joss.\\\"}\"]}"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

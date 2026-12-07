@@ -7,15 +7,23 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "Sorry about the writing. My hands were cold."
+			"text": "Sorry about the writing. My hands were shaking, and only partly from the cold.$(br2)The captain of the King's guard had a daughter who loved the snow. Wren."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Somewhere warmer, where the grass goes yellow and the trees are flat on top, there's a tribe in bird masks. Their king sits on a throne in the middle of a grove. He won't stay sitting for long once you walk in."
+			"text": "She was six the year I taught her to draw a map of her own garden, and she drew the pear tree three times bigger than the house, because that's how big it was to her."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(o)Anyone who has crossed the savanna has heard of Umvuthi, the Sunbird, and the Rogue Eye he keeps on his throne.$()"
+			"text": "Every winter she'd beg to be taken up to the high fields to see the drifts, and her father would say next year, next year, because the captain of the King's guard never has a winter free.$(br2)I don't know why I'm telling you this. Maybe because no one else is left to tell."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Somewhere warmer, where the grass goes yellow and the trees grow flat on top, there's a people who wear the faces of birds. Maren's third oath was made with their god. They still sing about it."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "The song says the Sunbird gave her his eye because she was the first who ever came to his grove and didn't ask him for anything at all.$(br2)$(o)Anyone who has crossed the savanna has heard of Umvuthi, the Sunbird, who sits his throne in a ring of masked dancers and keeps the Rogue Eye.$()"
 		}
 	],
 	"advancement": "kubejs:fairytale/p02"

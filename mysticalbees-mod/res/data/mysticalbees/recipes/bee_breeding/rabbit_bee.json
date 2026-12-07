@@ -1,0 +1,14 @@
+{
+  "type": "productivebees:bee_breeding",
+  "parent1": "productivebees:rancher_bee",
+  "parent2": "productivebees:digger_bee",
+  "offspring": [
+    "mysticalbees:rabbit"
+  ],
+  "conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "mysticalbees:rabbit"
+    }
+  ]
+}

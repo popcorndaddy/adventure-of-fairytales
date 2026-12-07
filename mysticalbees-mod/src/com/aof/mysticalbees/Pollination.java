@@ -1,0 +1,166 @@
+package com.aof.mysticalbees;
+
+import com.blakebr0.mysticalagriculture.api.crop.Crop;
+import com.blakebr0.mysticalagriculture.block.MysticalCropBlock;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.animal.Bee;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.registries.ForgeRegistries;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Core rules: which bees pollinate which crops, and what a pollinated harvest gives. */
+public final class Pollination {
+    public static final String VANILLA_BEE = "minecraft:bee";
+
+    /** A cross-pollination recipe worked inside a Cross Stake's 7x7 area. */
+    public record Cross(String bee, ResourceLocation crop, int visits, java.util.function.Supplier<Item> output) {}
+
+    public static final List<Cross> CROSSES = List.of(
+            new Cross("productivebees:redstone", new ResourceLocation("mysticalagriculture", "iron"), 2, MysticalBees.CHARGED_POLLEN),
+            new Cross("productivebees:amethyst", new ResourceLocation("mysticalagriculture", "obsidian"), 3, MysticalBees.WARDING_POLLEN),
+            new Cross("mysticalbees:stormbloom", new ResourceLocation("mysticalbees", "wardlace"), 4, MysticalBees.SOVEREIGN_POLLEN));
+
+    private static Boolean pbLoaded;
+
+    public static String species(Bee bee) {
+        if (pbLoaded == null) pbLoaded = ModList.get().isLoaded("productivebees");
+        if (pbLoaded) {
+            String t = PBCompat.type(bee);
+            if (t != null) return t;
+        }
+        ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(bee.getType());
+        return id == null ? VANILLA_BEE : id.toString();
+    }
+
+    public static Crop crop(BlockState state) {
+        return state.getBlock() instanceof MysticalCropBlock b ? b.getCrop() : null;
+    }
+
+    public static boolean stakeNear(ServerLevel level, BlockPos pos) {
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int dx = -3; dx <= 3; dx++)
+            for (int dz = -3; dz <= 3; dz++)
+                for (int dy = -1; dy <= 1; dy++) {
+                    m.set(pos.getX() + dx, pos.getY() + dy, pos.getZ() + dz);
+                    if (level.getBlockState(m).is(MysticalBees.CROSS_STAKE.get())) return true;
+                }
+        return false;
+    }
+
+    public static Cross crossFor(ResourceLocation crop) {
+        for (Cross c : CROSSES) if (c.crop.equals(crop)) return c;
+        return null;
+    }
+
+    /** The cross active at this spot, or null if no stake is near or the crop isn't part of a cross. */
+    public static Cross activeCross(ServerLevel level, BlockPos pos, Crop crop) {
+        Cross c = crossFor(crop.getId());
+        return c != null && stakeNear(level, pos) ? c : null;
+    }
+
+    /** Does this bee have any reason to visit the crop at pos right now? */
+    public static boolean visitable(ServerLevel level, BlockPos pos, String species) {
+        BlockState state = level.getBlockState(pos);
+        if (!(state.getBlock() instanceof MysticalCropBlock b)) return false;
+        if (b.getAge(state) * 2 < b.getMaxAge()) return false;
+        Crop crop = b.getCrop();
+        Cross cross = activeCross(level, pos, crop);
+        int cap = 1;
+        if (cross != null) {
+            if (!cross.bee.equals(species)) return false;   // inside a stake's area only the named bee counts
+            cap = cross.visits;
+        } else if (!useful(species, crop)) {
+            return false;
+        }
+        PollinationData.Mark m = PollinationData.get(level).get(pos, level.getGameTime());
+        return m == null || !m.species.equals(species) || m.visits < cap;
+    }
+
+    /** A visit only does something if it can lead to a harvest bonus. */
+    static boolean useful(String species, Crop crop) {
+        if (species.equals(VANILLA_BEE)) return isInferium(crop) || isHoneybloom(crop);
+        return BeeMatches.matches(species, crop.getId());
+    }
+
+    static boolean isInferium(Crop crop) {
+        return crop.getId().getPath().equals("inferium");
+    }
+
+    static boolean isHoneybloom(Crop crop) {
+        return crop.getId().getPath().equals("honeybloom");
+    }
+
+    public static BlockPos findCrop(ServerLevel level, Bee bee, String species) {
+        int r = MBConfig.VISIT_RADIUS.get();
+        BlockPos origin = bee.blockPosition();
+        List<BlockPos> found = new ArrayList<>();
+        for (BlockPos p : BlockPos.betweenClosed(origin.offset(-r, -3, -r), origin.offset(r, 2, r))) {
+            if (level.getBlockState(p).getBlock() instanceof MysticalCropBlock && visitable(level, p, species)) {
+                found.add(p.immutable());
+                if (found.size() >= 12) break;
+            }
+        }
+        return found.isEmpty() ? null : found.get(bee.getRandom().nextInt(found.size()));
+    }
+
+    public static void visit(ServerLevel level, BlockPos pos, String species) {
+        PollinationData.Mark m = PollinationData.get(level).visit(pos, species, level.getGameTime());
+        Crop crop = crop(level.getBlockState(pos));
+        Cross cross = crop == null ? null : activeCross(level, pos, crop);
+        double x = pos.getX() + 0.5, y = pos.getY() + 0.6, z = pos.getZ() + 0.5;
+        if (cross != null && m.visits >= cross.visits) {
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, x, y, z, 14, 0.3, 0.3, 0.3, 0.05);
+        } else {
+            level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 6, 0.3, 0.25, 0.3, 0.0);
+        }
+    }
+
+    /** Called from the crop's drop code. Returns the (possibly changed) drop list. */
+    public static List<ItemStack> harvest(ServerLevel level, BlockPos pos, BlockState state, List<ItemStack> drops) {
+        if (!(state.getBlock() instanceof MysticalCropBlock b)) return drops;
+        PollinationData data = PollinationData.get(level);
+        PollinationData.Mark m = data.remove(pos, level.getGameTime());
+        if (m == null || !b.isMaxAge(state)) return drops;
+
+        Crop crop = b.getCrop();
+        Item essence = crop.getEssenceItem();
+        RandomSource rand = level.getRandom();
+        List<ItemStack> out = new ArrayList<>(drops);
+
+        Cross cross = activeCross(level, pos, crop);
+        if (cross != null) {
+            if (!cross.bee.equals(m.species) || m.visits < cross.visits || essence == null) return out;
+            int have = 0;
+            for (ItemStack s : out) if (s.is(essence)) have += s.getCount();
+            int convert = (have + 1) / 2;
+            int left = convert;
+            for (ItemStack s : out) {
+                if (left <= 0) break;
+                if (s.is(essence)) { int take = Math.min(left, s.getCount()); s.shrink(take); left -= take; }
+            }
+            out.removeIf(ItemStack::isEmpty);
+            if (convert > 0) out.add(new ItemStack(cross.output.get(), 1));
+            return out;
+        }
+
+        if (m.species.equals(VANILLA_BEE)) {
+            double c = isInferium(crop) ? MBConfig.BLOOM_CHANCE.get() : isHoneybloom(crop) ? MBConfig.BLOOM_CHANCE_HONEYBLOOM.get() : 0;
+            if (rand.nextDouble() < c) out.add(new ItemStack(MysticalBees.BLOOM_POLLEN.get()));
+        } else if (essence != null && BeeMatches.matches(m.species, crop.getId())) {
+            if (rand.nextDouble() < MBConfig.tierChance(crop.getTier().getValue()))
+                out.add(new ItemStack(essence));
+        }
+        return out;
+    }
+
+    private Pollination() {}
+}

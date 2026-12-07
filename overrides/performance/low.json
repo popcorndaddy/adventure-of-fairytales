@@ -1,0 +1,19 @@
+{
+  "options": {
+    "renderDistance": 8,
+    "simulationDistance": 6,
+    "graphicsMode": 0,
+    "particles": 1,
+    "mipmapLevels": 2,
+    "ao": "true",
+    "renderClouds": "\"fast\"",
+    "biomeBlendRadius": 1,
+    "entityDistanceScaling": 0.75,
+    "maxFps": 120,
+    "entityShadows": "false"
+  },
+  "shaders": false,
+  "leaves": "FAST",
+  "weather": "FAST",
+  "shadow": 4
+}

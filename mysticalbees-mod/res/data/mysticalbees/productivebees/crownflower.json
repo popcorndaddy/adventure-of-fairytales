@@ -1,0 +1,13 @@
+{
+  "primaryColor": "#FFD54A",
+  "secondaryColor": "#7A2A9E",
+  "particleColor": "#FFD54A",
+  "flowerBlock": "mysticalbees:crownflower_flower",
+  "size": 0.9,
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "productivebees"
+    }
+  ]
+}

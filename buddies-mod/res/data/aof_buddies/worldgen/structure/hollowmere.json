@@ -1,0 +1,11 @@
+{
+  "type": "aof_buddies:blended",
+  "biomes": "#aof_buddies:has_structure/hollowmere",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "templates": [
+    "aof_buddies:castles/hollowmere"
+  ],
+  "ground": 1
+}

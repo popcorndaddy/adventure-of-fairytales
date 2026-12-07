@@ -1,0 +1,391 @@
+package com.aof.mysticalbees;
+
+import com.aof.mysticalbees.storm.StormArmor;
+import com.aof.mysticalbees.storm.StormchargedArrowItem;
+import com.blakebr0.mysticalagriculture.api.MysticalAgricultureAPI;
+import com.blakebr0.mysticalagriculture.api.crop.Crop;
+import com.mojang.brigadier.CommandDispatcher;
+import net.minecraft.ChatFormatting;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.Bee;
+import net.minecraft.world.entity.monster.Husk;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.common.util.FakePlayer;
+import net.minecraftforge.common.util.FakePlayerFactory;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * /mysticalbees selftest — builds a small test rig in empty air above the player, checks every feature
+ * that can be checked on the server, prints PASS/WARN/FAIL lines, then removes everything it placed.
+ */
+public final class SelfTest {
+    private final CommandSourceStack src;
+    private final ServerLevel level;
+    private int pass, warn, fail;
+    private final List<BlockPos> placed = new ArrayList<>();
+    private final List<Entity> spawned = new ArrayList<>();
+
+    private SelfTest(CommandSourceStack src) {
+        this.src = src;
+        this.level = src.getLevel();
+    }
+
+    public static void register(CommandDispatcher<CommandSourceStack> d) {
+        d.register(Commands.literal("mysticalbees").requires(s -> s.hasPermission(2))
+                .then(Commands.literal("selftest").executes(c -> new SelfTest(c.getSource()).run())));
+    }
+
+    // ---------------------------------------------------------------- output
+    private void ok(String what) { pass++; line(ChatFormatting.GREEN, "PASS", what); }
+    private void warn(String what) { warn++; line(ChatFormatting.GOLD, "WARN", what); }
+    private void bad(String what) { fail++; line(ChatFormatting.RED, "FAIL", what); }
+    private void check(boolean good, String what, String why) { if (good) ok(what); else bad(what + (why == null ? "" : ": " + why)); }
+    private void head(String s) { src.sendSystemMessage(Component.literal("— " + s).withStyle(ChatFormatting.AQUA)); }
+    private void line(ChatFormatting c, String tag, String what) {
+        src.sendSystemMessage(Component.literal("[" + tag + "] ").withStyle(c).append(Component.literal(what).withStyle(ChatFormatting.WHITE)));
+        MysticalBees.LOG.info("[selftest] [{}] {}", tag, what);
+    }
+
+    private int run() {
+        src.sendSystemMessage(Component.literal("Mystical Bees self-test").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD));
+        BlockPos origin = findAir(BlockPos.containing(src.getPosition()));
+        try {
+            step("Items and blocks", this::registry);
+            step("Recipes", this::recipes);
+            step("Bees", () -> bees(origin));
+            step("Mystical Agriculture crops", () -> cultivars(origin));
+            step("Cross Stake crosses", () -> crosses(origin));
+            step("Stormforged gear", () -> storm(origin));
+        } finally {
+            for (Entity e : spawned) e.discard();
+            for (BlockPos p : placed) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2 | 16);
+        }
+        ChatFormatting c = fail > 0 ? ChatFormatting.RED : warn > 0 ? ChatFormatting.GOLD : ChatFormatting.GREEN;
+        src.sendSystemMessage(Component.literal("Done: " + pass + " passed, " + warn + " warnings, " + fail + " failed. Test rig removed.").withStyle(c, ChatFormatting.BOLD));
+        return fail == 0 ? 1 : 0;
+    }
+
+    private void step(String name, Runnable r) {
+        head(name);
+        try { r.run(); } catch (Throwable t) {
+            bad(name + " crashed: " + t);
+            MysticalBees.LOG.error("[selftest] " + name + " crashed", t);
+        }
+    }
+
+    /** First spot at least 20 blocks up with a 14x6x8 box of air, so nothing the player built is touched. */
+    private BlockPos findAir(BlockPos start) {
+        int top = level.getMaxBuildHeight() - 8;
+        for (int y = Math.min(start.getY() + 20, top); y <= top; y += 4) {
+            BlockPos o = new BlockPos(start.getX(), y, start.getZ());
+            boolean clear = true;
+            for (BlockPos p : BlockPos.betweenClosed(o.offset(-2, -1, -2), o.offset(12, 4, 6)))
+                if (!level.getBlockState(p).isAir()) { clear = false; break; }
+            if (clear) return o;
+        }
+        return new BlockPos(start.getX(), top, start.getZ());
+    }
+
+    private void set(BlockPos p, BlockState s) {
+        level.setBlock(p, s, 2 | 16);
+        placed.add(p.immutable());
+    }
+
+    // ---------------------------------------------------------------- 1. registry
+    private void registry() {
+        int items = 0, blocks = 0;
+        List<String> missing = new ArrayList<>();
+        for (RegistryObject<Item> o : MysticalBees.ITEMS.getEntries()) { if (o.isPresent()) items++; else missing.add(o.getId().toString()); }
+        for (RegistryObject<Block> o : MysticalBees.BLOCKS.getEntries()) { if (o.isPresent()) blocks++; else missing.add(o.getId().toString()); }
+        check(missing.isEmpty(), items + " items and " + blocks + " blocks registered", "missing " + missing);
+        for (String c : BeeList.CULTIVARS) {
+            boolean seeds = ForgeRegistries.ITEMS.containsKey(new ResourceLocation("mysticalagriculture", c + "_seeds"));
+            boolean ess = ForgeRegistries.ITEMS.containsKey(new ResourceLocation("mysticalagriculture", c + "_essence"));
+            check(seeds && ess, c + " seeds and essence registered", (seeds ? "" : "no seeds ") + (ess ? "" : "no essence"));
+        }
+        check(ForgeRegistries.ITEMS.containsKey(new ResourceLocation("productivebees", "spawn_egg_configurable_bee")),
+                "Productive Bees spawn egg item present (used by all 27 bee eggs)", "Productive Bees missing?");
+    }
+
+    // ---------------------------------------------------------------- 2. recipes
+    private void recipes() {
+        var rm = level.getServer().getResourceManager();
+        var recipes = level.getServer().getRecipeManager();
+        var files = rm.listResources("recipes", rl -> rl.getNamespace().equals(MysticalBees.MODID) && rl.getPath().endsWith(".json"));
+        int loaded = 0;
+        for (var e : files.entrySet()) {
+            String path = e.getKey().getPath();
+            ResourceLocation id = new ResourceLocation(MysticalBees.MODID, path.substring("recipes/".length(), path.length() - 5));
+            if (recipes.byKey(id).isPresent()) { loaded++; continue; }
+            boolean conditional = false;
+            try (var in = e.getValue().openAsReader()) {
+                conditional = com.google.gson.JsonParser.parseReader(in).getAsJsonObject().has("conditions");
+            } catch (Exception ignored) {}
+            if (conditional) warn("recipe " + id + " skipped (needs a mod that isn't installed)");
+            else bad("recipe " + id + " did not load (check the log for a parse error)");
+        }
+        check(loaded > 0, loaded + " of " + files.size() + " recipes loaded", "none loaded");
+    }
+
+    // ---------------------------------------------------------------- 3. bees
+    private void bees(BlockPos o) {
+        if (!ModList.get().isLoaded("productivebees")) { warn("Productive Bees not installed: bee checks skipped"); return; }
+        EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation("productivebees", "configurable_bee"));
+        if (type == null) { bad("productivebees:configurable_bee entity missing"); return; }
+        int good = 0;
+        for (String b : BeeList.BEES) {
+            String id = MysticalBees.MODID + ":" + b;
+            if (!PBBees.known(id)) { warn(id + " bee not loaded (its data needs a mod that isn't installed)"); continue; }
+            Entity e = type.create(level);
+            if (!(e instanceof Bee bee)) { bad(id + " could not be created"); continue; }
+            PBBees.setType(bee, id);
+            bee.moveTo(o.getX() + 0.5, o.getY() + 2, o.getZ() + 0.5);
+            bee.setNoAi(true);
+            level.addFreshEntity(bee);
+            spawned.add(bee);
+            String name = bee.getName().getString();
+            boolean typeOk = id.equals(Pollination.species(bee));
+            boolean nameOk = !name.isEmpty();
+            if (name.startsWith("entity.") && !level.getServer().isDedicatedServer()) nameOk = false;
+            boolean goalOk = hasVisitGoal(bee);
+            if (typeOk && nameOk && goalOk) good++;
+            else bad(id + ": " + (typeOk ? "" : "wrong type ") + (nameOk ? "" : "no name (" + name + ") ") + (goalOk ? "" : "no crop-visit goal"));
+            bee.discard();
+        }
+        check(good > 0, good + " bees spawn with their type, name and crop-visit goal", "none did");
+    }
+
+    private static boolean hasVisitGoal(Mob m) {
+        try {
+            var f = net.minecraftforge.fml.util.ObfuscationReflectionHelper.findField(Mob.class, "f_21345_");
+            var g = (net.minecraft.world.entity.ai.goal.GoalSelector) f.get(m);
+            return g.getAvailableGoals().stream().anyMatch(w -> w.getGoal() instanceof CropVisitGoal);
+        } catch (Exception e) { return false; }
+    }
+
+    // ---------------------------------------------------------------- 4. cultivar crops
+    private static Crop crop(ResourceLocation id) {
+        Crop c = MysticalAgricultureAPI.getCropRegistry().getCropById(id);
+        return c != null && c.isEnabled() && c.getCropBlock() != null ? c : null;
+    }
+
+    private BlockState grown(CropBlock b) { return b.getStateForAge(b.getMaxAge()); }
+
+    private void cultivars(BlockPos o) {
+        int x = 0;
+        for (String c : BeeList.CULTIVARS) {
+            Crop crop = crop(new ResourceLocation(MysticalBees.MODID, c));
+            if (crop == null) { bad(c + " crop not registered or disabled"); continue; }
+            BlockPos p = o.offset(x, 0, 6); x += 2;
+            set(p.below(), Blocks.FARMLAND.defaultBlockState());
+            BlockState s = grown(crop.getCropBlock());
+            set(p, s);
+            List<ItemStack> drops = Block.getDrops(s, level, p, null);
+            boolean seeds = drops.stream().anyMatch(d -> d.is(crop.getSeedsItem()));
+            boolean ess = drops.stream().anyMatch(d -> d.is(crop.getEssenceItem()));
+            check(seeds && ess, c + " crop drops seeds and essence when grown", "dropped " + drops);
+        }
+    }
+
+    // ---------------------------------------------------------------- 5. crosses
+    private void crosses(BlockPos o) {
+        int x = 0;
+        for (Pollination.Cross cr : Pollination.CROSSES) {
+            String label = cr.bee() + " on " + cr.crop();
+            Crop crop = crop(cr.crop());
+            if (crop == null) { warn(label + ": crop disabled in this pack, cross skipped"); continue; }
+            BlockPos p = o.offset(x, 0, 2); x += 4;
+            set(p.below(), Blocks.FARMLAND.defaultBlockState());
+            set(p.offset(2, -1, 0), Blocks.FARMLAND.defaultBlockState());
+            set(p.offset(2, 0, 0), MysticalBees.CROSS_STAKE.get().defaultBlockState());
+            BlockState s = grown(crop.getCropBlock());
+            set(p, s);
+
+            check(Pollination.stakeNear(level, p), label + ": crop sees the Cross Stake", "stake not detected");
+            check(!Pollination.visitable(level, p, "minecraft:bee"), label + ": other bees are kept off the crossing crop", "a plain bee could visit");
+            check(Pollination.visitable(level, p, cr.bee()), label + ": the right bee can visit", "the named bee is refused");
+
+            // one visit short: no pollen yet
+            for (int i = 0; i < cr.visits() - 1; i++) Pollination.visit(level, p, cr.bee());
+            List<ItemStack> early = Block.getDrops(s, level, p, null);
+            check(early.stream().noneMatch(d -> d.is(cr.output().get())), label + ": no pollen before " + cr.visits() + " visits", "pollen came early");
+
+            for (int i = 0; i < cr.visits(); i++) Pollination.visit(level, p, cr.bee());
+            check(!Pollination.visitable(level, p, cr.bee()), label + ": crop stops accepting visits once complete", "still visitable");
+            List<ItemStack> drops = Block.getDrops(s, level, p, null);
+            check(drops.stream().anyMatch(d -> d.is(cr.output().get())),
+                    label + ": harvest gives " + ForgeRegistries.ITEMS.getKey(cr.output().get()).getPath() + " after " + cr.visits() + " visits",
+                    "harvest dropped " + drops);
+        }
+    }
+
+    // ---------------------------------------------------------------- 6. storm gear
+    private Husk dummy(Vec3 at) {
+        Husk h = EntityType.HUSK.create(level);
+        h.moveTo(at.x, at.y, at.z, 0, 0);
+        h.setNoAi(true);
+        h.setNoGravity(true);
+        h.setSilent(true);
+        h.setPersistenceRequired();
+        h.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500);
+        h.setHealth(500);
+        level.addFreshEntity(h);
+        spawned.add(h);
+        return h;
+    }
+
+    private void heal(List<Husk> hs) { for (Husk h : hs) { h.setHealth(500); h.invulnerableTime = 0; h.hurtTime = 0; h.setDeltaMovement(Vec3.ZERO); } }
+
+    private static int hurtCount(List<Husk> hs) { int n = 0; for (Husk h : hs) if (h.getHealth() < 500) n++; return n; }
+
+    private void storm(BlockPos o) {
+        Vec3 base = Vec3.atBottomCenterOf(o.offset(6, 1, 4));
+        List<Husk> mobs = List.of(dummy(base), dummy(base.add(1.5, 0, 0)), dummy(base.add(3, 0, 0)));
+        Husk first = mobs.get(0);
+        List<Husk> others = mobs.subList(1, 3);
+
+        FakePlayer fp = FakePlayerFactory.getMinecraft(level);
+        fp.moveTo(base.x - 1.5, base.y, base.z, 0, 0);
+        ItemStack[] saved = new ItemStack[EquipmentSlot.values().length];
+        for (EquipmentSlot sl : EquipmentSlot.values()) saved[sl.ordinal()] = fp.getItemBySlot(sl).copy();
+        try {
+            // sword
+            reset(fp);
+            fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(MysticalBees.STORMFORGED_SWORD.get()));
+            heal(mobs);
+            first.hurt(level.damageSources().playerAttack(fp), 1);
+            check(hurtCount(others) == 2, "Sword hit chains lightning to the 2 nearby mobs", "chained to " + hurtCount(others) + " of 2");
+
+            // shared cooldown
+            heal(mobs);
+            first.hurt(level.damageSources().playerAttack(fp), 1);
+            check(hurtCount(others) == 0, "Sword/bow cooldown blocks an instant second chain", "chained again");
+
+            // bow + stormcharged arrow
+            reset(fp);
+            fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(MysticalBees.STORMFORGED_BOW.get()));
+            ItemStack ammo = new ItemStack(MysticalBees.STORMCHARGED_ARROW.get());
+            AbstractArrow arrow = ((StormchargedArrowItem) ammo.getItem()).createArrow(level, ammo, fp);
+            arrow.moveTo(base.x - 1, base.y + 1, base.z);
+            arrow.setDeltaMovement(1, 0, 0);
+            arrow.setNoGravity(true);
+            level.addFreshEntity(arrow);
+            spawned.add(arrow);
+            check(arrow.getPersistentData().getBoolean(StormchargedArrowItem.TAG), "Stormcharged Arrow is marked as storm ammo", "tag missing");
+            check(arrow.getPersistentData().getBoolean("mysticalbees_bow"), "Arrow fired while holding the Stormforged Longbow is armed", "not armed");
+            heal(mobs);
+            first.hurt(level.damageSources().arrow(arrow, fp), 2);
+            check(hurtCount(others) == 2, "Arrow hit chains lightning to the 2 nearby mobs", "chained to " + hurtCount(others) + " of 2");
+            arrow.discard();
+
+            // plain bow shot of the same arrow without the longbow: must not chain
+            reset(fp);
+            fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(net.minecraft.world.item.Items.BOW));
+            AbstractArrow plain = ((StormchargedArrowItem) ammo.getItem()).createArrow(level, ammo, fp);
+            plain.moveTo(base.x - 1, base.y + 1, base.z);
+            plain.setNoGravity(true);
+            level.addFreshEntity(plain);
+            spawned.add(plain);
+            heal(mobs);
+            first.hurt(level.damageSources().arrow(plain, fp), 2);
+            check(hurtCount(others) == 0, "Stormcharged Arrow from a normal bow does not chain", "it chained");
+            plain.discard();
+
+            // full armour set (fake players ignore damage, so the hurt event is fired directly)
+            reset(fp);
+            fp.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+            fp.setItemSlot(EquipmentSlot.HEAD, new ItemStack(MysticalBees.STORMFORGED_HELMET.get()));
+            fp.setItemSlot(EquipmentSlot.CHEST, new ItemStack(MysticalBees.STORMFORGED_CHESTPLATE.get()));
+            fp.setItemSlot(EquipmentSlot.LEGS, new ItemStack(MysticalBees.STORMFORGED_LEGGINGS.get()));
+            fp.setItemSlot(EquipmentSlot.FEET, new ItemStack(MysticalBees.STORMFORGED_BOOTS.get()));
+            check(StormArmor.fullSet(fp), "Full Stormforged set is recognised", "not recognised");
+            heal(mobs);
+            MinecraftForge.EVENT_BUS.post(new LivingHurtEvent(fp, level.damageSources().mobAttack(first), 1));
+            check(hurtCount(mobs) == 3, "Being hit in the full set strikes the 3 nearby mobs", "struck " + hurtCount(mobs) + " of 3");
+
+            fp.setItemSlot(EquipmentSlot.FEET, ItemStack.EMPTY);
+            reset(fp);
+            heal(mobs);
+            MinecraftForge.EVENT_BUS.post(new LivingHurtEvent(fp, level.damageSources().mobAttack(first), 1));
+            check(hurtCount(mobs) == 0, "Missing one armour piece turns the armour lightning off", "it still struck");
+
+            // thunder bell
+            reset(fp);
+            ItemStack bell = new ItemStack(MysticalBees.THUNDER_BELL.get());
+            fp.setItemSlot(EquipmentSlot.MAINHAND, bell);
+            fp.getCooldowns().removeCooldown(bell.getItem());
+            heal(mobs);
+            bell.getItem().use(level, fp, InteractionHand.MAIN_HAND);
+            long pushed = mobs.stream().filter(h -> h.getDeltaMovement().y > 0.1 && h.getDeltaMovement().x > 0.5).count();
+            check(pushed == 3, "Thunder Bell throws the 3 nearby mobs back", "pushed " + pushed + " of 3");
+            float shocked = 500 - mobs.get(0).getHealth();
+            check(Math.abs(shocked - MBConfig.BELL_SHOCK_DAMAGE.get()) < 0.01, "Thunder Bell shocks close mobs for " + MBConfig.BELL_SHOCK_DAMAGE.get() + " damage", "dealt " + shocked);
+            check(mobs.get(2).getHealth() >= 500, "Thunder Bell does not shock mobs farther than " + MBConfig.BELL_SHOCK_RADIUS.get() + " blocks", "the far one was hurt");
+            check(fp.getCooldowns().getCooldownPercent(bell.getItem(), 0) > 0, "Thunder Bell goes on cooldown", "no cooldown");
+            fp.getCooldowns().removeCooldown(bell.getItem());
+
+            // built-in enchantments and armour resistances
+            ItemStack helm = MysticalBees.STORMFORGED_HELMET.get().getDefaultInstance();
+            check(helm.getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.ALL_DAMAGE_PROTECTION) == 5
+                    && helm.getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.BLAST_PROTECTION) == 5,
+                    "Stormforged armor has Protection V and Blast Protection V built in", null);
+            check(MysticalBees.STORMFORGED_AXE.get().getDefaultInstance().getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS) == 5,
+                    "Stormforged Battleaxe has Sharpness V built in", null);
+            check(MysticalBees.STORMFORGED_SHOVEL.get().getDefaultInstance().getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.BLOCK_FORTUNE) == 3,
+                    "Stormforged Spade has Fortune III built in", null);
+            check(MysticalBees.STORMFORGED_BOW.get().getDefaultInstance().getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.POWER_ARROWS) == 5,
+                    "Stormforged Longbow has Power V built in", null);
+            check(com.aof.mysticalbees.storm.StormAbilities.isMagicPublic(level.damageSources().magic()),
+                    "Magic damage counts for the armor's magic resistance", null);
+            fp.setItemSlot(EquipmentSlot.HEAD, helm);
+            fp.setItemSlot(EquipmentSlot.CHEST, MysticalBees.STORMFORGED_CHESTPLATE.get().getDefaultInstance());
+            fp.setItemSlot(EquipmentSlot.LEGS, MysticalBees.STORMFORGED_LEGGINGS.get().getDefaultInstance());
+            fp.setItemSlot(EquipmentSlot.FEET, MysticalBees.STORMFORGED_BOOTS.get().getDefaultInstance());
+            double kb = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);
+            check(kb >= 0.99, "Full Stormforged set gives full knockback resistance", "got " + kb);
+        } finally {
+            for (EquipmentSlot sl : EquipmentSlot.values()) fp.setItemSlot(sl, saved[sl.ordinal()]);
+            reset(fp);
+        }
+    }
+
+    private static void reset(FakePlayer fp) {
+        fp.getPersistentData().remove("mysticalbees_weapon_cd");
+        fp.getPersistentData().remove("mysticalbees_armor_cd");
+    }
+
+    /** Productive Bees calls, kept apart so this class loads without it. */
+    static final class PBBees {
+        static boolean known(String id) {
+            return cy.jdkdigital.productivebees.setup.BeeReloadListener.INSTANCE.getData(id) != null;
+        }
+        static void setType(Bee bee, String id) {
+            ((cy.jdkdigital.productivebees.common.entity.bee.ConfigurableBee) bee).setBeeType(id);
+        }
+    }
+}

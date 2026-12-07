@@ -1,0 +1,591 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "44_storm_and_pollen"
+	group: "0367FDC07E543102"
+	icon: "mysticalbees:stormforged_sword"
+	id: "1D951C95602F417C"
+	order_index: 9
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["Plain bees that pollinate Inferium crops sometimes leave Bloom Pollen at harvest. Keep a hive within 6 blocks of the crops."]
+			icon: "mysticalbees:bloom_pollen"
+			id: "52D017E07FC10D0F"
+			rewards: [
+				{
+					count: 8
+					id: "69061BFD7105DA2C"
+					item: "productivebees:honey_treat"
+					type: "item"
+				}
+				{
+					id: "6888018A460EAF5D"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 4L
+				id: "2E7693D8605B771E"
+				item: "mysticalbees:bloom_pollen"
+				type: "item"
+			}]
+			title: "Bloom Pollen"
+			x: 0.0d
+			y: 0.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["52D017E07FC10D0F"]
+			description: ["Infuse Inferium seeds with Bloom Pollen, honeycomb and Prudentium. Plain bees on Honeybloom leave Bloom Pollen more often."]
+			icon: "mysticalagriculture:honeybloom_seeds"
+			id: "3A590BFCA56AD954"
+			rewards: [
+				{
+					count: 32
+					id: "3C5DFC3418C9EA89"
+					item: "mysticalagriculture:inferium_essence"
+					type: "item"
+				}
+				{
+					id: "5998E9AD40144EAE"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [{
+				consume_items: false
+				id: "288D4BDDDEC50579"
+				item: "mysticalagriculture:honeybloom_seeds"
+				type: "item"
+			}]
+			title: "Honeybloom"
+			x: 2.0d
+			y: 0.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["3A590BFCA56AD954"]
+			description: ["Breed an Inferium Bee with a Mason Bee and give it a Honeybloom Flower. Its combs spin into Nursery Wax."]
+			icon: "mysticalbees:nursery_wax"
+			id: "1E70FFD4E0C1BE73"
+			rewards: [
+				{
+					count: 4
+					id: "37607C5E47CC16C8"
+					item: "minecraft:honeycomb_block"
+					type: "item"
+				}
+				{
+					id: "44E21021383C3C4A"
+					type: "xp"
+					xp: 120
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 4L
+				id: "3A10FDACB6B7F607"
+				item: "mysticalbees:nursery_wax"
+				type: "item"
+			}]
+			title: "The Honeybloom Bee"
+			x: 4.0d
+			y: 0.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["1E70FFD4E0C1BE73"]
+			description: ["Plant it among crops. Within 3 blocks, only the one bee a cross needs may visit, and it must come back more than once."]
+			icon: "mysticalbees:cross_stake"
+			id: "4F42227D70933B5E"
+			rewards: [
+				{
+					count: 4
+					id: "60F3E7C8E40712B5"
+					item: "minecraft:copper_block"
+					type: "item"
+				}
+				{
+					id: "36BA931FE97EA8C9"
+					type: "xp"
+					xp: 120
+				}
+			]
+			tasks: [{
+				consume_items: false
+				id: "1CAB1CD30CF3A857"
+				item: "mysticalbees:cross_stake"
+				type: "item"
+			}]
+			title: "The Cross Stake"
+			x: 6.0d
+			y: 0.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["4F42227D70933B5E"]
+			description: ["A Redstone Bee on Iron crops near a Cross Stake. Two visits each, then harvest them grown."]
+			icon: "mysticalbees:charged_pollen"
+			id: "3A954F8F4B5E9034"
+			rewards: [
+				{
+					count: 4
+					id: "20DE065BD580DE45"
+					item: "minecraft:redstone_block"
+					type: "item"
+				}
+				{
+					id: "6E80C6AB87F93487"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 2L
+				id: "7C5001E8196A68A4"
+				item: "mysticalbees:charged_pollen"
+				type: "item"
+			}]
+			title: "Charged Pollen"
+			x: 8.0d
+			y: 0.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["3A954F8F4B5E9034"]
+			description: ["Infuse Redstone seeds with Charged Pollen, Bloom Pollen, Iron and Imperium essence."]
+			icon: "mysticalagriculture:stormbloom_seeds"
+			id: "7EB8FC1F3B5C2844"
+			rewards: [
+				{
+					count: 8
+					id: "473985764EA1996C"
+					item: "mysticalagriculture:fertilized_essence"
+					type: "item"
+				}
+				{
+					id: "37DC700DA1B06C7A"
+					type: "xp"
+					xp: 180
+				}
+			]
+			tasks: [{
+				consume_items: false
+				id: "5B603CA4139D1032"
+				item: "mysticalagriculture:stormbloom_seeds"
+				type: "item"
+			}]
+			title: "Stormbloom"
+			x: 10.0d
+			y: 0.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["7EB8FC1F3B5C2844"]
+			description: ["Breed an Iron Bee with a Redstone Bee and give it a Stormbloom Flower. Its combs spin into Storm Resin."]
+			icon: "mysticalbees:storm_resin"
+			id: "189583EA665D5A95"
+			rewards: [
+				{
+					count: 2
+					id: "4514703DFC868DED"
+					item: "minecraft:lightning_rod"
+					type: "item"
+				}
+				{
+					id: "17398BD65AEBCE27"
+					type: "xp"
+					xp: 200
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 4L
+				id: "332B126ED67F782D"
+				item: "mysticalbees:storm_resin"
+				type: "item"
+			}]
+			title: "The Storm Bee"
+			x: 12.0d
+			y: 0.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["189583EA665D5A95"]
+			description: ["Ring it to throw back every hostile mob around you and shock the closest ones. Cheap to make, and worth carrying."]
+			icon: "mysticalbees:thunder_bell"
+			id: "24014F91386E1B2E"
+			rewards: [
+				{
+					count: 4
+					id: "28846831CE2DB809"
+					item: "mysticalbees:storm_charge"
+					type: "item"
+				}
+				{
+					id: "4FB27645B7A905CE"
+					type: "xp"
+					xp: 200
+				}
+			]
+			tasks: [{
+				consume_items: false
+				id: "6BA5CF4B8E3CAEFC"
+				item: "mysticalbees:thunder_bell"
+				type: "item"
+			}]
+			title: "Thunder Bell"
+			x: 14.0d
+			y: 0.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["24014F91386E1B2E"]
+			description: ["An Amethyst Bee on Obsidian crops near a Cross Stake. Three visits each."]
+			icon: "mysticalbees:warding_pollen"
+			id: "62B85758EA91C588"
+			rewards: [
+				{
+					count: 4
+					id: "2592EBA167A56956"
+					item: "minecraft:amethyst_block"
+					type: "item"
+				}
+				{
+					id: "74C65C9908416851"
+					type: "xp"
+					xp: 250
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 2L
+				id: "7B646130DEDCDC21"
+				item: "mysticalbees:warding_pollen"
+				type: "item"
+			}]
+			title: "Warding Pollen"
+			x: 16.0d
+			y: 0.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["62B85758EA91C588"]
+			description: ["Infuse Obsidian seeds with Warding Pollen, Bloom Pollen, amethyst and Imperium essence."]
+			icon: "mysticalagriculture:wardlace_seeds"
+			id: "55577499CFEAB44A"
+			rewards: [
+				{
+					count: 16
+					id: "42C02245D1E6E61B"
+					item: "mysticalagriculture:prudentium_essence"
+					type: "item"
+				}
+				{
+					id: "70738B62027C10F3"
+					type: "xp"
+					xp: 300
+				}
+			]
+			tasks: [{
+				consume_items: false
+				id: "3DEE768D98F85B04"
+				item: "mysticalagriculture:wardlace_seeds"
+				type: "item"
+			}]
+			title: "Wardlace"
+			x: 18.0d
+			y: 0.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["55577499CFEAB44A"]
+			description: ["Breed an Amethyst Bee with an Obsidian Bee and give it a Wardlace Flower. Its combs spin into Ward Resin."]
+			icon: "mysticalbees:ward_resin"
+			id: "58B05151658AC61D"
+			rewards: [
+				{
+					count: 4
+					id: "52A77AC7BAA1DB27"
+					item: "minecraft:crying_obsidian"
+					type: "item"
+				}
+				{
+					id: "6FC7843ED9AF2E91"
+					type: "xp"
+					xp: 300
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 4L
+				id: "49D258048DB6D83C"
+				item: "mysticalbees:ward_resin"
+				type: "item"
+			}]
+			title: "The Ward Bee"
+			x: 20.0d
+			y: 0.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["58B05151658AC61D"]
+			description: ["A Storm Bee on Wardlace crops near a Cross Stake. Four visits each. The rarest pollen there is."]
+			icon: "mysticalbees:sovereign_pollen"
+			id: "72C503CB28B229AA"
+			rewards: [
+				{
+					count: 2
+					id: "43DC049E1C08ED12"
+					item: "minecraft:gold_block"
+					type: "item"
+				}
+				{
+					id: "6A364F9BFEDD4A7E"
+					type: "xp"
+					xp: 400
+				}
+			]
+			tasks: [{
+				consume_items: false
+				id: "4C321DCAAEF9E3BB"
+				item: "mysticalbees:sovereign_pollen"
+				type: "item"
+			}]
+			title: "Sovereign Pollen"
+			x: 22.0d
+			y: 0.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["72C503CB28B229AA"]
+			description: ["Infuse Wardlace seeds with Sovereign Pollen, Stormbloom and Supremium essence, Ward Resin and Bloom Pollen."]
+			icon: "mysticalagriculture:crownflower_seeds"
+			id: "2F3D57A91383156B"
+			rewards: [
+				{
+					count: 16
+					id: "19DBD78E7902824F"
+					item: "mysticalagriculture:tertium_essence"
+					type: "item"
+				}
+				{
+					id: "5F72EBC5B96A8B2E"
+					type: "xp"
+					xp: 500
+				}
+			]
+			tasks: [{
+				consume_items: false
+				id: "5E1224FABB99D6A5"
+				item: "mysticalagriculture:crownflower_seeds"
+				type: "item"
+			}]
+			title: "Crownflower"
+			x: 24.0d
+			y: 0.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["2F3D57A91383156B"]
+			description: ["Breed a Storm Bee with a Ward Bee and give it a Crownflower Flower. Its combs spin into Royal Resin."]
+			icon: "mysticalbees:royal_resin"
+			id: "6E8D49D4BC0C156E"
+			rewards: [
+				{
+					count: 4
+					id: "3BED2A0294D8FAF5"
+					item: "minecraft:diamond"
+					type: "item"
+				}
+				{
+					id: "3B5155CD5D898020"
+					type: "xp"
+					xp: 500
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 2L
+				id: "65BEA3CE36A4413F"
+				item: "mysticalbees:royal_resin"
+				type: "item"
+			}]
+			title: "The Crown Bee"
+			x: 26.0d
+			y: 0.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["6E8D49D4BC0C156E"]
+			description: ["Plates from Storm Resin and Insanium, Wardweave from Ward Resin and Nursery Wax. Every Plating needs both."]
+			icon: "mysticalbees:stormforged_plate"
+			id: "41365A1667B4E8BB"
+			rewards: [
+				{
+					count: 8
+					id: "7628A6827ADC35D2"
+					item: "mysticalagriculture:imperium_essence"
+					type: "item"
+				}
+				{
+					id: "4E5F47E813A6D356"
+					type: "xp"
+					xp: 600
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 2L
+					id: "69EBB85DF49B4884"
+					item: "mysticalbees:stormforged_plate"
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 2L
+					id: "275EED1A9EC30201"
+					item: "mysticalbees:wardweave"
+					type: "item"
+				}
+			]
+			title: "Plate and Weave"
+			x: 28.0d
+			y: 0.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["41365A1667B4E8BB"]
+			description: ["Press Royal Resin into a Royal Seal, then bind two seals into a Crown Sigil."]
+			icon: "mysticalbees:crown_sigil"
+			id: "1936FED2C9AF2964"
+			rewards: [
+				{
+					count: 2
+					id: "493E1D386930B6E3"
+					item: "minecraft:emerald_block"
+					type: "item"
+				}
+				{
+					id: "3A0BE18E6321F91E"
+					type: "xp"
+					xp: 700
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					id: "47E102CFF621A857"
+					item: "mysticalbees:royal_seal"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5D0CD935ED957B43"
+					item: "mysticalbees:crown_sigil"
+					type: "item"
+				}
+			]
+			title: "Seal and Sigil"
+			x: 30.0d
+			y: 0.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["1936FED2C9AF2964"]
+			description: ["The Crown Sigil on the Infusion Altar, ringed by a Nether Star, an Echo Shard, Dragon's Breath and more. One for each piece you upgrade."]
+			icon: "mysticalbees:storm_core"
+			id: "5DBE5D3BBB77BAB7"
+			rewards: [
+				{
+					count: 1
+					id: "3233FA7EEDABEDE1"
+					item: "minecraft:nether_star"
+					type: "item"
+				}
+				{
+					id: "76D336A1C5F03A7C"
+					type: "xp"
+					xp: 800
+				}
+			]
+			tasks: [{
+				consume_items: false
+				id: "5C3E87D862A551D6"
+				item: "mysticalbees:storm_core"
+				type: "item"
+			}]
+			title: "The Storm Core"
+			x: 32.0d
+			y: 0.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["5DBE5D3BBB77BAB7"]
+			description: ["An arrow and a Storm Charge make one. Fired from the Stormforged Longbow, they chain lightning between enemies."]
+			icon: "mysticalbees:stormcharged_arrow"
+			id: "79633BE675F7E47F"
+			rewards: [
+				{
+					count: 16
+					id: "72A1167EEECE6A47"
+					item: "minecraft:spectral_arrow"
+					type: "item"
+				}
+				{
+					id: "147ACC3103374DF4"
+					type: "xp"
+					xp: 800
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 16L
+				id: "3C3EFEAD73F19E57"
+				item: "mysticalbees:stormcharged_arrow"
+				type: "item"
+			}]
+			title: "Stormcharged Arrows"
+			x: 34.0d
+			y: 0.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["79633BE675F7E47F"]
+			description: ["A Storm Core, a piece of Awakened Supremium gear and its Plating, at a Smithing Table. It keeps its enchantments and augments. Wear the full set and lightning answers every hostile that hurts you."]
+			icon: "mysticalbees:stormforged_chestplate"
+			id: "5626B4905956D8E4"
+			rewards: [
+				{
+					count: 1
+					id: "695D6DFFC0D627CD"
+					item: "mysticalbees:storm_core"
+					type: "item"
+				}
+				{
+					id: "7B72D6ABD3BBECAB"
+					type: "xp"
+					xp: 1500
+				}
+			]
+			tasks: [{
+				consume_items: false
+				id: "7BA1C9DCAFCA8AA8"
+				item: "mysticalbees:stormforged_chestplate"
+				type: "item"
+			}]
+			title: "Stormforged"
+			x: 36.0d
+			y: 0.0d
+			shape: "diamond"
+			size: 1.5d
+		}
+	]
+	subtitle: ["Mystical Bees, from the first pollen to the storm."]
+	title: "Storm and Pollen"
+}

@@ -1,0 +1,20 @@
+{
+  "options": {
+    "renderDistance": 16,
+    "simulationDistance": 8,
+    "graphicsMode": 1,
+    "particles": 0,
+    "mipmapLevels": 4,
+    "ao": "true",
+    "renderClouds": "\"true\"",
+    "biomeBlendRadius": 2,
+    "entityDistanceScaling": 1.0,
+    "maxFps": 260,
+    "entityShadows": "true"
+  },
+  "shaders": true,
+  "shaderPack": "ComplementaryReimagined_r5.10 + EuphoriaPatches_1.11.2",
+  "leaves": "DEFAULT",
+  "weather": "DEFAULT",
+  "shadow": 8
+}

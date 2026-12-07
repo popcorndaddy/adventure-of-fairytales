@@ -1,0 +1,22 @@
+{
+  "type": "productivebees:bee_breeding",
+  "parent1": "mysticalbees:stormbloom",
+  "parent2": "mysticalbees:wardlace",
+  "offspring": [
+    "mysticalbees:crownflower"
+  ],
+  "conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "mysticalbees:crownflower"
+    },
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "mysticalbees:stormbloom"
+    },
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "mysticalbees:wardlace"
+    }
+  ]
+}

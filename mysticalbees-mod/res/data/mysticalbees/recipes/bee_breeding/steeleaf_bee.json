@@ -1,0 +1,18 @@
+{
+  "type": "productivebees:bee_breeding",
+  "parent1": "productivebees:leafcutter_bee",
+  "parent2": "productivebees:iron",
+  "offspring": [
+    "mysticalbees:steeleaf"
+  ],
+  "conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "mysticalbees:steeleaf"
+    },
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "productivebees:iron"
+    }
+  ]
+}

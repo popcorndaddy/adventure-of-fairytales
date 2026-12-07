@@ -1,0 +1,18 @@
+{
+  "type": "productivebees:bee_breeding",
+  "parent1": "productivebees:leafcutter_bee",
+  "parent2": "productivebees:inferium",
+  "offspring": [
+    "mysticalbees:nature"
+  ],
+  "conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "mysticalbees:nature"
+    },
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "productivebees:inferium"
+    }
+  ]
+}

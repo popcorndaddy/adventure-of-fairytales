@@ -1,0 +1,9 @@
+meshy/
+data/
+out*/
+preview/chk/
+preview/attack/
+preview/scream/
+preview/run/
+preview/death/
+*.blend

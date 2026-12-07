@@ -1,0 +1,21 @@
+{
+  "primaryColor": "#c4d1a3",
+  "secondaryColor": "#6f7a5a",
+  "particleColor": "#c4d1a3",
+  "flowerBlock": "mysticalagriculture:knightmetal_crop",
+  "size": 0.85,
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "productivebees"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mysticalagriculture"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ]
+}

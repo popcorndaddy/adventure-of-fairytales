@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "mysticalbees:royal_seal"
+    },
+    {
+      "item": "mysticalbees:royal_seal"
+    },
+    {
+      "item": "mysticalagriculture:crownflower_essence"
+    },
+    {
+      "item": "mysticalagriculture:crownflower_essence"
+    },
+    {
+      "item": "mysticalagriculture:crownflower_essence"
+    },
+    {
+      "item": "mysticalagriculture:crownflower_essence"
+    },
+    {
+      "item": "mysticalagradditions:insanium_essence"
+    }
+  ],
+  "result": {
+    "item": "mysticalbees:crown_sigil",
+    "count": 1
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mysticalagradditions"
+    }
+  ]
+}

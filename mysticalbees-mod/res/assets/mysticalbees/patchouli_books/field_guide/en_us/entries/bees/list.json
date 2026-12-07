@@ -1,0 +1,18 @@
+{
+ "name": "About the New Bees",
+ "icon": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"mysticalbees:air\"}}",
+ "category": "mysticalbees:bees",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Productive Bees has bees for most resources, but some Mystical Agriculture crops had none. This mod adds $(bold)27 bees$(): one for each of those crops, plus the four cultivar bees.$(br2)Each new bee $(bold)matches$() the crop it's named after.",
+   "title": "27 New Bees"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)They are only made by $(bold)breeding$(), never found in the wild.$(li)Each uses its own crop as its flower, so keep one planted near the hive.$(li)Their combs centrifuge into that crop's $(bold)essence$().",
+   "title": "Good to Know"
+  }
+ ]
+}

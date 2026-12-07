@@ -1,0 +1,29 @@
+{
+ "name": "Battleaxe, Spade, Bulwark",
+ "icon": "mysticalbees:stormforged_axe",
+ "category": "mysticalbees:stormforged",
+ "sortnum": 9,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:stormforged_axe",
+   "text": "Chains lightning like the sword. Built in: $(bold)Sharpness V, Efficiency V, Looting III$().",
+   "link_recipe": true,
+   "title": "Stormforged Battleaxe"
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:stormforged_shovel",
+   "text": "Digs at Supremium speed and never breaks. Built in: $(bold)Efficiency V, Fortune III$().",
+   "link_recipe": true,
+   "title": "Stormforged Spade"
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:stormforged_shield",
+   "text": "A shield that never breaks. Block a hostile's hit and lightning strikes it for $(bold)10$(), chaining to its neighbours. Built in: $(bold)Thorns III$().",
+   "link_recipe": true,
+   "title": "Stormforged Bulwark"
+  }
+ ]
+}

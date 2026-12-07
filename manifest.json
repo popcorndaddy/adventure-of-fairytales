@@ -7,13 +7,13 @@
         "primary": true
       }
     ],
-    "recommendedRam": 12288
+    "recommendedRam": 8192
   },
   "manifestType": "minecraftModpack",
   "manifestVersion": 1,
-  "name": "AOF TEST",
-  "version": "1.0.0",
-  "author": "",
+  "name": "Adventures of Fairytale",
+  "version": "1.19.2",
+  "author": "popcorndaddy",
   "overrides": "overrides",
   "files": [
     {
@@ -275,12 +275,6 @@
       "isLocked": false
     },
     {
-      "projectID": 1098749,
-      "fileID": 8898630,
-      "required": true,
-      "isLocked": false
-    },
-    {
       "projectID": 345854,
       "fileID": 9510913,
       "required": true,
@@ -367,12 +361,6 @@
     {
       "projectID": 1255421,
       "fileID": 6490317,
-      "required": true,
-      "isLocked": false
-    },
-    {
-      "projectID": 263420,
-      "fileID": 9067172,
       "required": true,
       "isLocked": false
     },
@@ -493,12 +481,6 @@
     {
       "projectID": 245755,
       "fileID": 8849482,
-      "required": true,
-      "isLocked": false
-    },
-    {
-      "projectID": 317780,
-      "fileID": 9067273,
       "required": true,
       "isLocked": false
     },
@@ -1189,12 +1171,6 @@
     {
       "projectID": 521932,
       "fileID": 6863096,
-      "required": true,
-      "isLocked": false
-    },
-    {
-      "projectID": 887484,
-      "fileID": 7786445,
       "required": true,
       "isLocked": false
     },
@@ -2037,7 +2013,60 @@
       "fileID": 9021961,
       "required": true,
       "isLocked": false
+    },
+    {
+      "projectID": 335493,
+      "fileID": 7546908,
+      "required": true,
+      "isLocked": false
+    },
+    {
+      "projectID": 1430156,
+      "fileID": 8475241,
+      "required": true,
+      "isLocked": false
+    },
+    {
+      "projectID": 665658,
+      "fileID": 5089991,
+      "required": true,
+      "isLocked": false
+    },
+    {
+      "projectID": 361579,
+      "fileID": 4738952,
+      "required": true,
+      "isLocked": false
+    },
+    {
+      "projectID": 263420,
+      "fileID": 9067172,
+      "required": true,
+      "isLocked": false
+    },
+    {
+      "projectID": 317780,
+      "fileID": 9067273,
+      "required": true,
+      "isLocked": false
+    },
+    {
+      "projectID": 887484,
+      "fileID": 7786445,
+      "required": true,
+      "isLocked": false
+    },
+    {
+      "projectID": 1413424,
+      "fileID": 9692305,
+      "required": true,
+      "isLocked": false
+    },
+    {
+      "projectID": 1766276,
+      "fileID": 9692279,
+      "required": true,
+      "isLocked": false
     }
-  ],
-  "image": "profileImage/CF-1.webp"
+  ]
 }

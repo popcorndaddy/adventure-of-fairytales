@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "mysticalbees:storm_core"
+  },
+  "base": {
+    "item": "mysticalagriculture:awakened_supremium_boots"
+  },
+  "addition": {
+    "item": "mysticalbees:stormforged_boots_plating"
+  },
+  "result": {
+    "item": "mysticalbees:stormforged_boots"
+  }
+}

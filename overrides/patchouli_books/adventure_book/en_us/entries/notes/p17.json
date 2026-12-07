@@ -7,7 +7,19 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "The last page was blank when you found this book. It isn't now.$(br2)In different ink, in a hand you don't recognise:$(br2)$(o)Thank you. The roads will be safe again. — A.$()"
+			"text": "The last page was blank when you found this book. It isn't now.$(br2)In different ink, in a hand you don't recognise, and then you do:$(br2)$(o)Corvin."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "I woke this morning for the first time in a year, with the Crown on the pillow beside me, warm. Apollo tells me who carried it there. He tells me the rest, too."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "I sent you to Greywatch. I chose the pass over your family, the way a king must, and I would choose the same again, and I will be sorry for it every day I live. Some debts cannot be paid. They can only be carried together."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Elena and Wren are buried under the pear tree by the east gate. Apollo has kept the grass cut. He says you'll know the way.$(br2)The roads are safe again. Come home.$(br2)— A.$()"
 		},
 		{
 			"type": "patchouli:crafting",

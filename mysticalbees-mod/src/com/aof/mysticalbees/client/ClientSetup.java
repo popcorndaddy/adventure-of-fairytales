@@ -1,0 +1,32 @@
+package com.aof.mysticalbees.client;
+
+import com.aof.mysticalbees.MysticalBees;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+
+/** Client only: bow draw-stage predicates for the Stormforged Longbow. */
+public final class ClientSetup {
+    public static void layers(net.minecraftforge.client.event.EntityRenderersEvent.AddLayers e) {
+        for (String skin : e.getSkins()) {
+            net.minecraft.client.renderer.entity.player.PlayerRenderer r = e.getSkin(skin);
+            if (r != null) r.addLayer(new StormGlowLayer(r, e.getEntityModels()));
+        }
+    }
+
+    public static void init(FMLClientSetupEvent e) {
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new StormClientEffects());
+        e.enqueueWork(() -> {
+            ItemProperties.register(MysticalBees.STORMFORGED_BOW.get(), new ResourceLocation("pull"), (stack, level, entity, seed) -> {
+                if (entity == null || entity.getUseItem() != stack) return 0.0f;
+                float speed = stack.getItem() instanceof com.blakebr0.mysticalagriculture.item.tool.EssenceBowItem b ? b.getDrawSpeedMulti(stack) : 1.0f;
+                return (stack.getUseDuration() - entity.getUseItemRemainingTicks()) * speed / 20.0f;
+            });
+            ItemProperties.register(MysticalBees.STORMFORGED_BOW.get(), new ResourceLocation("pulling"),
+                    (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
+            ItemProperties.register(MysticalBees.STORMFORGED_SHIELD.get(), new ResourceLocation("blocking"),
+                    (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
+        });
+    }
+    private ClientSetup() {}
+}

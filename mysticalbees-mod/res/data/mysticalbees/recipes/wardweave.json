@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "mysticalagriculture:wardlace_essence"
+    },
+    {
+      "item": "mysticalagriculture:wardlace_essence"
+    },
+    {
+      "item": "mysticalagriculture:wardlace_essence"
+    },
+    {
+      "item": "mysticalagriculture:wardlace_essence"
+    },
+    {
+      "item": "mysticalbees:ward_resin"
+    },
+    {
+      "item": "mysticalbees:ward_resin"
+    },
+    {
+      "item": "mysticalbees:nursery_wax"
+    },
+    {
+      "item": "mysticalagradditions:insanium_nugget"
+    }
+  ],
+  "result": {
+    "item": "mysticalbees:wardweave",
+    "count": 1
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mysticalagradditions"
+    }
+  ]
+}

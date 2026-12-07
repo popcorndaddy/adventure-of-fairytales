@@ -1,0 +1,18 @@
+{
+ "name": "Plate and Wardweave",
+ "icon": "mysticalbees:stormforged_plate",
+ "category": "mysticalbees:stormforged",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:stormforged_plate",
+   "text": "The metal of the set. Needs an $(item)Insanium Ingot$() from Mystical Agradditions."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:wardweave",
+   "text": "The cloth lining. Every Plating uses Plates and Wardweave together."
+  }
+ ]
+}

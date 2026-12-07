@@ -7,11 +7,23 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "The desert has a worm in it.$(br2)It moves under the sand and comes up when it's found you. Wait for it to surface, then hit it."
+			"text": "That one won't be missed."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(o)Caravan drivers say the Sandworm swallowed the Exotic Eye. It hunts beneath the desert.$()"
+			"text": "He kept a journal, the lich. I found pieces of it, before. He wrote that the Hollow had tried for four hundred years to get past the Crown and never could, because it couldn't touch the Crown itself. It needed hands. Living hands, belonging to someone who could walk into the vault without being stopped."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "It needed someone the guards trusted. Someone grieving.$(br2)I'm going to stop writing about that for now."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "The desert has a worm in it. Maren's ninth oath. It moves under the sand like a ship under water and comes up only when it has found you, and it has never once failed to find anyone. Bramble refuses to go within a mile of the dunes, and frankly I've learned to listen to Bramble."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Stand still, wait for it to surface, then hit it as hard as you can.$(br2)$(o)Caravan drivers say the Sandworm swallowed the Exotic Eye. It hunts beneath the desert, and it can feel your footsteps.$()"
 		}
 	],
 	"advancement": "kubejs:fairytale/p08"

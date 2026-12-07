@@ -1,5 +1,5 @@
 {
-	"name": "Apollo's Book",
+	"name": "To Whoever Wakes",
 	"icon": "minecraft:writable_book",
 	"category": "patchouli:notes",
 	"sortnum": 0,
@@ -7,11 +7,23 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "This book belongs to Apollo Thorne, map-maker to the King.$(br2)If you found it on me, I'm likely dead, and I'm sorry you had to see that. If you found it somewhere else, then I lost it, which is almost worse."
+			"text": "You woke on the roadside with this book on your chest and a sword in your hand, and you don't know your own name. I know. I'm the one who left you there."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Either way, keep it. Most of what's in here is how to stay alive out there. The rest is what I know about the Crown."
+			"text": "My name is Apollo Thorne. I drew maps for the King of Elderwyn, back when there was a King awake to draw them for. I'm not a brave man and I'm not much of a fighter, which is why the sword is yours and not mine."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "I couldn't stay. Something is hunting this book, and it would have found us both. I left you food in your pack, and enough of a head start that you might live long enough to read this."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "The front of the book is what I know about staying alive out here. I wrote it for travellers, back when the roads were safe enough to have travellers. The back is my notes on the Crown, or what's left of them.$(br2)Read the front first. Then go carefully."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(o)Don't trust anything that speaks to you from underground.$()"
 		}
 	]
 }

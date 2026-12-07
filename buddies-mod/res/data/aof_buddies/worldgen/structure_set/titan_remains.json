@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "aof_buddies:titan_meadow",
+      "weight": 1
+    },
+    {
+      "structure": "aof_buddies:titan_desert",
+      "weight": 1
+    },
+    {
+      "structure": "aof_buddies:titan_snowy",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 170,
+    "separation": 70,
+    "salt": 90412377
+  }
+}

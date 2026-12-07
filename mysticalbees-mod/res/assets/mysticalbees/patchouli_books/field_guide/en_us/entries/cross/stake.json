@@ -1,0 +1,80 @@
+{
+ "name": "The Cross Stake",
+ "icon": "mysticalbees:cross_stake",
+ "category": "mysticalbees:cross",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Normal pollination only adds a little extra. $(bold)Cross-pollination$() turns part of a harvest into a brand new pollen you can't get any other way.$(br2)To cross-pollinate, you need a $(item)Cross Stake$().",
+   "title": "What It's For"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:cross_stake",
+   "text": "Place it on the ground. It stands $(bold)3 blocks tall$() and turns to face you."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "The stake covers every crop up to $(bold)3 blocks away$() (a 7x7 square).$(br2)Inside that square:$(li)$(bold)only one kind of bee$() can pollinate each crop, the one its cross needs$(li)the crop needs $(bold)several visits$() from that bee, not just one",
+   "title": "How It Works"
+  },
+  {
+   "type": "patchouli:multiblock",
+   "name": "Example Setup",
+   "multiblock": {
+    "mapping": {
+     "T": "mysticalbees:cross_stake[part=top,facing=south]",
+     "M": "mysticalbees:cross_stake[part=middle,facing=south]",
+     "0": "mysticalbees:cross_stake[part=bottom,facing=south]",
+     "C": "mysticalagriculture:iron_crop[age=7]",
+     "F": "minecraft:farmland[moisture=7]",
+     "D": "minecraft:coarse_dirt"
+    },
+    "pattern": [
+     [
+      "     ",
+      "     ",
+      "  T  ",
+      "     ",
+      "     "
+     ],
+     [
+      "     ",
+      "     ",
+      "  M  ",
+      "     ",
+      "     "
+     ],
+     [
+      "CCCCC",
+      "CCCCC",
+      "CC0CC",
+      "CCCCC",
+      "CCCCC"
+     ],
+     [
+      "FFFFF",
+      "FFFFF",
+      "FFDFF",
+      "FFFFF",
+      "FFFFF"
+     ]
+    ],
+    "symmetrical": false
+   },
+   "enable_visualize": true,
+   "text": "A stake in the middle of an Iron crop patch."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Once a crop has all its visits, it sparks with electricity. Harvest it when it's $(bold)fully grown$().$(br2)About $(bold)half$() of that harvest's essence is turned into $(bold)one$() special pollen. Bigger fields simply give more pollen.",
+   "title": "Harvesting"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)Other bees are kept away from the crops near a stake, so they can't steal the visits.$(li)Jade shows the visit count, for example $(italic)3 of 4 visits$().$(li)Crops that aren't part of a cross work normally near a stake.",
+   "title": "Tips"
+  }
+ ]
+}

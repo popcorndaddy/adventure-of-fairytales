@@ -1,0 +1,13 @@
+{
+  "type": "aof_buddies:blended",
+  "biomes": "#aof_buddies:has_structure/dragon_desert",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "templates": [
+    "aof_buddies:bones/dragon_desert"
+  ],
+  "ground": 2,
+  "rigid": true,
+  "max_spread": 6
+}

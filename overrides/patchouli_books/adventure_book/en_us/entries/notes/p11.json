@@ -7,11 +7,19 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "The last eye is in the Nether.$(br2)There's a forge down there that was built for souls. Something made of netherite still works it. It doesn't like visitors."
+			"text": "The last eye is in the Nether.$(br2)Maren's twelfth oath was the hardest, and the songs say she nearly didn't come back from it."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(o)The Netherite Monstrosity still works the Soul Forge, with the Nether Eye close at hand. Somewhere in the Nether.$()"
+			"text": "Deep in the Nether there's a forge built to burn souls instead of coal, and something made of netherite still works it, alone, hammering at nothing. It gave her its eye because she told it the truth: that nothing it made would ever be enough, and that it could stop."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "It woke up when the Crown broke. It went straight back to the forge.$(br2)You'll want to stop for a moment after this one. Count the eyes in your pack. Hold them. Each of those was a promise, and you've carried every one of them back on foot."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(o)The Netherite Monstrosity still works the Soul Forge, with the Nether Eye close at hand, somewhere deep in the Nether.$()"
 		}
 	],
 	"advancement": "kubejs:fairytale/p11"
