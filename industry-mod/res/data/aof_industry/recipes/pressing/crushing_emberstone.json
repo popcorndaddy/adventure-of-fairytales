@@ -1,0 +1,18 @@
+{
+  "type": "aof_industry:pressing",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "aof_industry:raw_emberstone"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "aof_industry:ember_dust"
+  },
+  "time": 100,
+  "die": {
+    "item": "aof_industry:crushing_die"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:raw_materials/emberstone",
+    "#forge:raw_materials/moonsilver"
+  ]
+}

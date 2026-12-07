@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "aof_industry:raw_moonsilver"
+  },
+  "result": "aof_industry:moonsilver_ingot",
+  "experience": 0.7,
+  "cookingtime": 200
+}

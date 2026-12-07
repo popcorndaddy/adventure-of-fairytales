@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "aof_industry:speed_upgrade",
+    "aof_industry:parallel_upgrade",
+    "aof_industry:efficiency_upgrade",
+    "aof_industry:output_upgrade"
+  ]
+}

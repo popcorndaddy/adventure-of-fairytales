@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "WFW",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "aof_industry:moonsilver_spring"
+    },
+    "W": {
+      "item": "aof_industry:moonsilver_wire"
+    },
+    "F": {
+      "item": "aof_industry:upgrade_frame"
+    }
+  },
+  "result": {
+    "item": "aof_industry:speed_upgrade"
+  }
+}

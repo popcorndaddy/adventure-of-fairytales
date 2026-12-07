@@ -1,0 +1,89 @@
+package com.aof.industry.press;
+
+import com.aof.industry.Registry;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.Container;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.Level;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * One Mechanical Press recipe. The die (or no die) picks the kind of work: crushing, stamping or alloying.
+ * Container layout used by the press and by tests: slots 0-2 are inputs, slot 3 is the die.
+ */
+public final class PressingRecipe implements Recipe<Container> {
+    public static final int DIE_SLOT = 3;
+
+    /** An ingredient that needs at least {@code count} items in one slot. */
+    public record Counted(Ingredient ingredient, int count) {}
+
+    private final ResourceLocation id;
+    private final Ingredient die;               // Ingredient.EMPTY = the die slot must be empty
+    private final List<Counted> inputs;
+    private final ItemStack result;
+    private final int time;
+
+    public PressingRecipe(ResourceLocation id, Ingredient die, List<Counted> inputs, ItemStack result, int time) {
+        this.id = id; this.die = die; this.inputs = List.copyOf(inputs); this.result = result; this.time = time;
+    }
+
+    public Ingredient die() { return die; }
+    public List<Counted> inputs() { return inputs; }
+    public ItemStack result() { return result; }
+    public int time() { return time; }
+    public boolean needsDie() { return !die.isEmpty(); }
+
+    /**
+     * True when the die fits and the non-empty input stacks can be paired one-to-one with this recipe's ingredients,
+     * each stack holding at least the needed count. A stack left over (an item the recipe doesn't use) is no match,
+     * so nothing is ever silently eaten.
+     */
+    public boolean matches(List<ItemStack> stacks, ItemStack dieStack) {
+        if (needsDie() ? !die.test(dieStack) : !dieStack.isEmpty()) return false;
+        List<ItemStack> filled = new ArrayList<>();
+        for (ItemStack s : stacks) if (!s.isEmpty()) filled.add(s);
+        if (filled.size() != inputs.size()) return false;
+        return assign(filled, new boolean[filled.size()], 0);
+    }
+
+    private boolean assign(List<ItemStack> filled, boolean[] used, int k) {
+        if (k == inputs.size()) return true;
+        Counted c = inputs.get(k);
+        for (int i = 0; i < filled.size(); i++) {
+            if (used[i]) continue;
+            ItemStack s = filled.get(i);
+            if (c.ingredient().test(s) && s.getCount() >= c.count()) {
+                used[i] = true;
+                if (assign(filled, used, k + 1)) return true;
+                used[i] = false;
+            }
+        }
+        return false;
+    }
+
+    @Override public boolean matches(Container c, Level level) {
+        List<ItemStack> in = new ArrayList<>();
+        for (int i = 0; i < DIE_SLOT && i < c.getContainerSize(); i++) in.add(c.getItem(i));
+        return matches(in, c.getContainerSize() > DIE_SLOT ? c.getItem(DIE_SLOT) : ItemStack.EMPTY);
+    }
+    @Override public ItemStack assemble(Container c, RegistryAccess access) { return result.copy(); }
+    @Override public boolean canCraftInDimensions(int w, int h) { return true; }
+    @Override public ItemStack getResultItem(RegistryAccess access) { return result; }
+    @Override public ResourceLocation getId() { return id; }
+    @Override public RecipeSerializer<?> getSerializer() { return Registry.PRESSING_SERIALIZER.get(); }
+    @Override public RecipeType<?> getType() { return Registry.PRESSING.get(); }
+    @Override public boolean isSpecial() { return true; }       // keeps it out of the vanilla recipe book
+    @Override public NonNullList<Ingredient> getIngredients() {
+        NonNullList<Ingredient> l = NonNullList.create();
+        for (Counted c : inputs) l.add(c.ingredient());
+        return l;
+    }
+}

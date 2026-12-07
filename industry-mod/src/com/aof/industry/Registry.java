@@ -1,0 +1,100 @@
+package com.aof.industry;
+
+import com.aof.industry.press.PressingRecipe;
+import com.aof.industry.press.PressingSerializer;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+import java.util.function.Supplier;
+
+/** Everything the mod adds, in one place. */
+public final class Registry {
+    private Registry() {}
+
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Industry.MODID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Industry.MODID);
+    public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Industry.MODID);
+    public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, Industry.MODID);
+    public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, Industry.MODID);
+
+    // ---- ores ----
+    private static BlockBehaviour.Properties stoneOre() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM)
+                .requiresCorrectToolForDrops().strength(3.0f, 3.0f);
+    }
+    public static final RegistryObject<Block> EMBERSTONE_ORE = block("emberstone_ore", () -> new Block(stoneOre().lightLevel(s -> 3)));
+    public static final RegistryObject<Block> DEEPSLATE_EMBERSTONE_ORE = block("deepslate_emberstone_ore", () -> new Block(stoneOre()
+            .mapColor(MapColor.DEEPSLATE).strength(4.5f, 3.0f).sound(SoundType.DEEPSLATE).lightLevel(s -> 3)));
+    public static final RegistryObject<Block> MOONSILVER_ORE = block("moonsilver_ore", () -> new Block(stoneOre()));
+
+    // ---- materials ----
+    public static final RegistryObject<Item> RAW_EMBERSTONE = item("raw_emberstone");
+    public static final RegistryObject<Item> RAW_MOONSILVER = item("raw_moonsilver");
+    public static final RegistryObject<Item> EMBER_DUST = item("ember_dust");
+    public static final RegistryObject<Item> EMBER_CHARGE = ITEMS.register("ember_charge", () -> new EmberChargeItem(new Item.Properties()));
+    public static final RegistryObject<Item> EMBERBRASS_INGOT = item("emberbrass_ingot");
+    public static final RegistryObject<Item> MOONSILVER_INGOT = item("moonsilver_ingot");
+    public static final RegistryObject<Item> IRON_PLATE = item("iron_plate");
+    public static final RegistryObject<Item> EMBERBRASS_PLATE = item("emberbrass_plate");
+    public static final RegistryObject<Item> MOONSILVER_PLATE = item("moonsilver_plate");
+    public static final RegistryObject<Item> EMBERBRASS_GEAR = item("emberbrass_gear");
+    public static final RegistryObject<Item> MOONSILVER_SPRING = item("moonsilver_spring");
+    public static final RegistryObject<Item> MOONSILVER_WIRE = item("moonsilver_wire");
+
+    // ---- dies (durable, one per stack; wear is applied by the press in phase 3) ----
+    public static final RegistryObject<Item> CRUSHING_DIE = die("crushing_die", 256);
+    public static final RegistryObject<Item> PLATE_DIE = die("plate_die", 512);
+    public static final RegistryObject<Item> GEAR_DIE = die("gear_die", 512);
+    public static final RegistryObject<Item> WIRE_DIE = die("wire_die", 512);
+
+    // ---- upgrades ----
+    public static final RegistryObject<Item> UPGRADE_FRAME = item("upgrade_frame");
+    public static final RegistryObject<Item> SPEED_UPGRADE = upgrade("speed_upgrade", 4);
+    public static final RegistryObject<Item> PARALLEL_UPGRADE = upgrade("parallel_upgrade", 4);
+    public static final RegistryObject<Item> EFFICIENCY_UPGRADE = upgrade("efficiency_upgrade", 4);
+    public static final RegistryObject<Item> OUTPUT_UPGRADE = upgrade("output_upgrade", 1);
+
+    // ---- recipes ----
+    public static final RegistryObject<RecipeType<PressingRecipe>> PRESSING = RECIPE_TYPES.register("pressing",
+            () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "pressing")));
+    public static final RegistryObject<RecipeSerializer<PressingRecipe>> PRESSING_SERIALIZER = SERIALIZERS.register("pressing", PressingSerializer::new);
+
+    public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.aof_industry"))
+            .icon(() -> new ItemStack(MOONSILVER_INGOT.get()))
+            .displayItems((params, out) -> ITEMS.getEntries().forEach(e -> out.accept(e.get())))
+            .build());
+
+    private static RegistryObject<Block> block(String name, Supplier<Block> sup) {
+        RegistryObject<Block> b = BLOCKS.register(name, sup);
+        ITEMS.register(name, () -> new BlockItem(b.get(), new Item.Properties()));
+        return b;
+    }
+    private static RegistryObject<Item> item(String name) { return ITEMS.register(name, () -> new Item(new Item.Properties())); }
+    private static RegistryObject<Item> die(String name, int uses) { return ITEMS.register(name, () -> new Item(new Item.Properties().durability(uses))); }
+    private static RegistryObject<Item> upgrade(String name, int max) { return ITEMS.register(name, () -> new Item(new Item.Properties().stacksTo(max))); }
+
+    public static void init(IEventBus bus) {
+        BLOCKS.register(bus);
+        ITEMS.register(bus);
+        TABS.register(bus);
+        RECIPE_TYPES.register(bus);
+        SERIALIZERS.register(bus);
+    }
+}

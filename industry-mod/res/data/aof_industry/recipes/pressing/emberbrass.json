@@ -1,0 +1,28 @@
+{
+  "type": "aof_industry:pressing",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/copper"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/gold"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "aof_industry:ember_dust"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "aof_industry:emberbrass_ingot",
+    "count": 2
+  },
+  "time": 200
+}

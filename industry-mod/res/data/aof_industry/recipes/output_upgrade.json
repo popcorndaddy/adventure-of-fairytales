@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " H ",
+    "PFP"
+  ],
+  "key": {
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "P": {
+      "tag": "forge:plates/iron"
+    },
+    "F": {
+      "item": "aof_industry:upgrade_frame"
+    }
+  },
+  "result": {
+    "item": "aof_industry:output_upgrade"
+  }
+}

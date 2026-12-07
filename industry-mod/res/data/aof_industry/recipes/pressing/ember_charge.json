@@ -1,0 +1,22 @@
+{
+  "type": "aof_industry:pressing",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "aof_industry:ember_dust"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "minecraft:coals"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "aof_industry:ember_charge",
+    "count": 2
+  },
+  "time": 160
+}

@@ -1,0 +1,129 @@
+> execute in minecraft:overworld positioned 400000 0 400000 run aofi count 4
+chunks=81 | emberstone_ore total=89 [<-32:0 -32..-1:8 0..31:81 32..79:0 80+:0] | deepslate_emberstone_ore total=1456 [<-32:270 -32..-1:1144 0..31:42 32..79:0 80+:0] | moonsilver_ore total=1 [<-32:0 -32..-1:0 0..31:0 32..79:1 80+:0] | gold_ore total=296 [<-32:0 -32..-1:14 0..31:278 32..79:4 80+:0] | deepslate_gold_ore total=1822 [<-32:616 -32..-1:1134 0..31:72 32..79:0 80+:0]
+
+> execute in minecraft:overworld positioned 400000 100 400000 run locate biome minecraft:jagged_peaks
+The nearest minecraft:jagged_peaks is at [398816, 100, 400544] (1302 blocks away)
+
+> execute in minecraft:overworld positioned 398816 100 400544 run aofi count 4
+chunks=81 | emberstone_ore total=117 [<-32:0 -32..-1:9 0..31:108 32..79:0 80+:0] | deepslate_emberstone_ore total=1377 [<-32:249 -32..-1:1060 0..31:68 32..79:0 80+:0] | moonsilver_ore total=1118 [<-32:0 -32..-1:0 0..31:0 32..79:26 80+:1092] | gold_ore total=307 [<-32:0 -32..-1:0 0..31:307 32..79:0 80+:0] | deepslate_gold_ore total=1645 [<-32:610 -32..-1:949 0..31:86 32..79:0 80+:0]
+
+> aofi press crushing_die raw_emberstone
+press crushing_die raw_emberstone -> aof_industry:pressing/crushing_emberstone = 1x aof_industry:ember_dust in 100t
+
+> aofi press none ember_dust minecraft:coal
+press none ember_dust minecraft:coal -> aof_industry:pressing/ember_charge = 2x aof_industry:ember_charge in 160t
+
+> aofi press none ember_dust minecraft:charcoal
+press none ember_dust minecraft:charcoal -> aof_industry:pressing/ember_charge = 2x aof_industry:ember_charge in 160t
+
+> aofi press none 2*minecraft:copper_ingot minecraft:gold_ingot ember_dust
+press none 2*minecraft:copper_ingot minecraft:gold_ingot ember_dust -> aof_industry:pressing/emberbrass = 2x aof_industry:emberbrass_ingot in 200t
+
+> aofi press none ember_dust minecraft:gold_ingot 2*minecraft:copper_ingot
+press none ember_dust minecraft:gold_ingot 2*minecraft:copper_ingot -> aof_industry:pressing/emberbrass = 2x aof_industry:emberbrass_ingot in 200t
+
+> aofi press plate_die minecraft:iron_ingot
+press plate_die minecraft:iron_ingot -> aof_industry:pressing/iron_plate = 1x create:iron_sheet in 100t
+
+> aofi press plate_die emberbrass_ingot
+press plate_die emberbrass_ingot -> aof_industry:pressing/emberbrass_plate = 1x aof_industry:emberbrass_plate in 100t
+
+> aofi press plate_die moonsilver_ingot
+press plate_die moonsilver_ingot -> aof_industry:pressing/moonsilver_plate = 1x aof_industry:moonsilver_plate in 100t
+
+> aofi press gear_die 2*emberbrass_ingot
+press gear_die 2*emberbrass_ingot -> aof_industry:pressing/emberbrass_gear = 1x aof_industry:emberbrass_gear in 100t
+
+> aofi press wire_die moonsilver_ingot
+press wire_die moonsilver_ingot -> aof_industry:pressing/moonsilver_wire = 2x aof_industry:moonsilver_wire in 100t
+
+> aofi press wire_die 2*moonsilver_wire
+press wire_die 2*moonsilver_wire -> aof_industry:pressing/moonsilver_spring = 1x aof_industry:moonsilver_spring in 100t
+
+> aofi press crushing_die minecraft:raw_iron
+press crushing_die minecraft:raw_iron -> no match
+
+> aofi press crushing_die minecraft:raw_gold
+press crushing_die minecraft:raw_gold -> no match
+
+> aofi press crushing_die minecraft:raw_copper
+press crushing_die minecraft:raw_copper -> no match
+
+> aofi press crushing_die raw_moonsilver
+press crushing_die raw_moonsilver -> no match
+
+> aofi press crushing_die minecraft:iron_ingot
+press crushing_die minecraft:iron_ingot -> no match
+
+> aofi press crushing_die raw_emberstone minecraft:dirt
+press crushing_die raw_emberstone minecraft:dirt -> no match
+
+> aofi press plate_die raw_emberstone
+press plate_die raw_emberstone -> no match
+
+> aofi press none raw_emberstone
+press none raw_emberstone -> no match
+
+> aofi press gear_die emberbrass_ingot
+press gear_die emberbrass_ingot -> no match
+
+> aofi press none ember_dust
+press none ember_dust -> no match
+
+> aofi press crushing_die ember_dust minecraft:coal
+press crushing_die ember_dust minecraft:coal -> no match
+
+> aofi press none minecraft:copper_ingot minecraft:gold_ingot ember_dust
+press none minecraft:copper_ingot minecraft:gold_ingot ember_dust -> no match
+
+> aofi burn ember_charge
+burn ember_charge = 24000
+
+> aofi burn minecraft:coal
+burn minecraft:coal = 1600
+
+> aofi burn raw_emberstone
+burn raw_emberstone = 0
+
+> aofi burn ember_dust
+burn ember_dust = 0
+
+> aofi loot emberstone_ore plain 2000
+loot aof_industry:emberstone_ore plain x2000: aof_industry:raw_emberstone avg=1.00
+
+> aofi loot emberstone_ore fortune 2000
+loot aof_industry:emberstone_ore fortune x2000: aof_industry:raw_emberstone avg=2.18
+
+> aofi loot emberstone_ore silk 2000
+loot aof_industry:emberstone_ore silk x2000: aof_industry:emberstone_ore avg=1.00
+
+> aofi loot deepslate_emberstone_ore plain 2000
+loot aof_industry:deepslate_emberstone_ore plain x2000: aof_industry:raw_emberstone avg=1.00
+
+> aofi loot deepslate_emberstone_ore fortune 2000
+loot aof_industry:deepslate_emberstone_ore fortune x2000: aof_industry:raw_emberstone avg=2.21
+
+> aofi loot deepslate_emberstone_ore silk 2000
+loot aof_industry:deepslate_emberstone_ore silk x2000: aof_industry:deepslate_emberstone_ore avg=1.00
+
+> aofi loot moonsilver_ore plain 2000
+loot aof_industry:moonsilver_ore plain x2000: aof_industry:raw_moonsilver avg=1.00
+
+> aofi loot moonsilver_ore fortune 2000
+loot aof_industry:moonsilver_ore fortune x2000: aof_industry:raw_moonsilver avg=2.18
+
+> aofi loot moonsilver_ore silk 2000
+loot aof_industry:moonsilver_ore silk x2000: aof_industry:moonsilver_ore avg=1.00
+
+> aofi loot minecraft:iron_ore plain 2000
+loot minecraft:iron_ore plain x2000: minecraft:raw_iron avg=1.00
+
+> aofi loot minecraft:iron_ore fortune 2000
+loot minecraft:iron_ore fortune x2000: minecraft:raw_iron avg=2.15
+
+> aofi loot minecraft:iron_ore silk 2000
+loot minecraft:iron_ore silk x2000: minecraft:iron_ore avg=1.00
+
+> execute in minecraft:overworld run recipe give @a aof_industry:moonsilver_ingot_from_smelting
+No player was found
+

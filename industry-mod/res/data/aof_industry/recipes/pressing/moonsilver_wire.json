@@ -1,0 +1,19 @@
+{
+  "type": "aof_industry:pressing",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "aof_industry:moonsilver_ingot"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "aof_industry:moonsilver_wire",
+    "count": 2
+  },
+  "time": 100,
+  "die": {
+    "item": "aof_industry:wire_die"
+  }
+}

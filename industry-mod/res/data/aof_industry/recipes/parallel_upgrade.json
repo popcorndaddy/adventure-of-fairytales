@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "GFG",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "aof_industry:emberbrass_gear"
+    },
+    "F": {
+      "item": "aof_industry:upgrade_frame"
+    }
+  },
+  "result": {
+    "item": "aof_industry:parallel_upgrade"
+  }
+}

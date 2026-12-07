@@ -1,0 +1,18 @@
+{
+  "type": "aof_industry:pressing",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/iron"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "aof_industry:iron_plate"
+  },
+  "time": 100,
+  "die": {
+    "item": "aof_industry:plate_die"
+  }
+}

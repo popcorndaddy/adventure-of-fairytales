@@ -1,0 +1,18 @@
+{
+  "type": "aof_industry:pressing",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "aof_industry:emberbrass_ingot"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "aof_industry:emberbrass_gear"
+  },
+  "time": 100,
+  "die": {
+    "item": "aof_industry:gear_die"
+  }
+}

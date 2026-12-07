@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "D D",
+    "PFP",
+    "D D"
+  ],
+  "key": {
+    "D": {
+      "item": "aof_industry:ember_dust"
+    },
+    "P": {
+      "item": "aof_industry:emberbrass_plate"
+    },
+    "F": {
+      "item": "aof_industry:upgrade_frame"
+    }
+  },
+  "result": {
+    "item": "aof_industry:efficiency_upgrade"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "aof_industry:crushing_die",
+    "aof_industry:plate_die",
+    "aof_industry:gear_die",
+    "aof_industry:wire_die"
+  ]
+}

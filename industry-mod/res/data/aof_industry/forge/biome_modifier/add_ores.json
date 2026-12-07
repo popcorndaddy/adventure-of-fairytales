@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "aof_industry:emberstone_ore",
+    "aof_industry:moonsilver_ore"
+  ],
+  "step": "underground_ores"
+}

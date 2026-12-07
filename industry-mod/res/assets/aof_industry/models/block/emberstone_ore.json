@@ -1,0 +1,111 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "minecraft:block/stone",
+    "base": "minecraft:block/stone",
+    "overlay": "aof_industry:block/emberstone_ore_overlay"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#base",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#base",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#base",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#base",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#base",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#base",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#overlay",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#overlay",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#overlay",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#overlay",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#overlay",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#overlay",
+          "forge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

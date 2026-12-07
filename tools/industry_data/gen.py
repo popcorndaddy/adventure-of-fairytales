@@ -1,0 +1,129 @@
+"""Generates every asset/data JSON for aof_industry (models, lang, loot, tags, worldgen, recipes). Re-run after edits."""
+import json, os, shutil
+ROOT = os.path.join(os.path.dirname(__file__), "..", "..", "industry-mod", "res")
+A = os.path.join(ROOT, "assets", "aof_industry"); D = os.path.join(ROOT, "data")
+M = "aof_industry"
+def w(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, "w").write(json.dumps(obj, indent=2) + "\n")
+w(os.path.join(ROOT, "pack.mcmeta"), {"pack": {"description": "AOF: Storage and Industry", "pack_format": 15}})   # without it the game skips all our data
+for sub in ("blockstates", "models", "lang"): shutil.rmtree(os.path.join(A, sub), ignore_errors=True)
+shutil.rmtree(D, ignore_errors=True)
+
+ITEMS = {"raw_emberstone": "Raw Emberstone", "raw_moonsilver": "Raw Moonsilver", "ember_dust": "Ember Dust", "ember_charge": "Ember Charge",
+         "emberbrass_ingot": "Emberbrass Ingot", "moonsilver_ingot": "Moonsilver Ingot", "iron_plate": "Iron Plate", "emberbrass_plate": "Emberbrass Plate",
+         "moonsilver_plate": "Moonsilver Plate", "emberbrass_gear": "Emberbrass Gear", "moonsilver_spring": "Moonsilver Spring", "moonsilver_wire": "Moonsilver Wire",
+         "crushing_die": "Crushing Die", "plate_die": "Plate Die", "gear_die": "Gear Die", "wire_die": "Wire Die",
+         "upgrade_frame": "Upgrade Frame", "speed_upgrade": "Speed Upgrade", "parallel_upgrade": "Parallel Upgrade",
+         "efficiency_upgrade": "Efficiency Upgrade", "output_upgrade": "Auto-output Upgrade"}
+ORES = {"emberstone_ore": ("Emberstone Ore", "stone", "emberstone_ore_overlay", "raw_emberstone", True),
+        "deepslate_emberstone_ore": ("Deepslate Emberstone Ore", "deepslate", "emberstone_ore_overlay", "raw_emberstone", True),
+        "moonsilver_ore": ("Moonsilver Ore", "stone", "moonsilver_ore_overlay", "raw_moonsilver", False)}
+
+# ---------- assets ----------
+lang = {"itemGroup.aof_industry": "AOF: Storage and Industry"}
+for k, v in ITEMS.items():
+    lang[f"item.{M}.{k}"] = v
+    w(f"{A}/models/item/{k}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{M}:item/{k}"}})
+DIRS = ["down", "up", "north", "south", "west", "east"]
+for k, (name, base, ov, raw, glow) in ORES.items():
+    lang[f"block.{M}.{k}"] = name
+    w(f"{A}/blockstates/{k}.json", {"variants": {"": {"model": f"{M}:block/{k}"}}})
+    over = {"texture": "#overlay"}
+    if glow: over["forge_data"] = {"block_light": 15, "sky_light": 15}      # the ember clusters glow in the dark
+    w(f"{A}/models/block/{k}.json", {
+        "parent": "minecraft:block/block", "render_type": "minecraft:cutout",
+        "textures": {"particle": f"minecraft:block/{base}", "base": f"minecraft:block/{base}", "overlay": f"{M}:block/{ov}"},
+        "elements": [
+            {"from": [0, 0, 0], "to": [16, 16, 16], "faces": {d: {"texture": "#base", "cullface": d} for d in DIRS}},
+            {"from": [0, 0, 0], "to": [16, 16, 16], "faces": {d: dict(over, cullface=d) for d in DIRS}}]})
+    w(f"{A}/models/item/{k}.json", {"parent": f"{M}:block/{k}"})
+lang.update({
+    f"item.{M}.ember_charge.desc": "Burns fifteen times longer than coal.",
+})
+w(f"{A}/lang/en_us.json", lang)
+
+# ---------- loot: silk touch gives the ore, otherwise raw with Fortune like vanilla ores ----------
+for k, (name, base, ov, raw, glow) in ORES.items():
+    w(f"{D}/{M}/loot_tables/blocks/{k}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0, "entries": [{
+        "type": "minecraft:alternatives", "children": [
+            {"type": "minecraft:item", "name": f"{M}:{k}", "conditions": [{"condition": "minecraft:match_tool", "predicate": {"enchantments": [{"enchantment": "minecraft:silk_touch", "levels": {"min": 1}}]}}]},
+            {"type": "minecraft:item", "name": f"{M}:{raw}", "functions": [
+                {"function": "minecraft:apply_bonus", "enchantment": "minecraft:fortune", "formula": "minecraft:ore_drops"},
+                {"function": "minecraft:explosion_decay"}]}]}]}]})
+
+# ---------- tags ----------
+def tag(ns, kind, name, values): w(f"{D}/{ns}/tags/{kind}/{name}.json", {"replace": False, "values": values})
+ore_ids = [f"{M}:{k}" for k in ORES]
+tag("minecraft", "blocks", "mineable/pickaxe", ore_ids)
+tag("minecraft", "blocks", "needs_iron_tool", ore_ids)
+for kind in ("blocks", "items"):
+    tag("forge", kind, "ores", ["#forge:ores/emberstone", "#forge:ores/moonsilver"])
+    tag("forge", kind, "ores/emberstone", [f"{M}:emberstone_ore", f"{M}:deepslate_emberstone_ore"])
+    tag("forge", kind, "ores/moonsilver", [f"{M}:moonsilver_ore"])
+    tag("forge", kind, "ores_in_ground/stone", [f"{M}:emberstone_ore", f"{M}:moonsilver_ore"])
+    tag("forge", kind, "ores_in_ground/deepslate", [f"{M}:deepslate_emberstone_ore"])
+tag("forge", "items", "raw_materials", ["#forge:raw_materials/emberstone", "#forge:raw_materials/moonsilver"])
+tag("forge", "items", "raw_materials/emberstone", [f"{M}:raw_emberstone"])
+tag("forge", "items", "raw_materials/moonsilver", [f"{M}:raw_moonsilver"])
+tag("forge", "items", "ingots", ["#forge:ingots/emberbrass", "#forge:ingots/moonsilver"])
+tag("forge", "items", "ingots/emberbrass", [f"{M}:emberbrass_ingot"])
+tag("forge", "items", "ingots/moonsilver", [f"{M}:moonsilver_ingot"])
+tag("forge", "items", "plates", ["#forge:plates/iron", "#forge:plates/emberbrass", "#forge:plates/moonsilver"])
+for m in ("iron", "emberbrass", "moonsilver"): tag("forge", "items", f"plates/{m}", [f"{M}:{m}_plate"])
+tag("forge", "items", "gears", ["#forge:gears/emberbrass"]); tag("forge", "items", "gears/emberbrass", [f"{M}:emberbrass_gear"])
+tag("forge", "items", "dusts", ["#forge:dusts/ember"]); tag("forge", "items", "dusts/ember", [f"{M}:ember_dust"])
+tag("forge", "items", "wires", ["#forge:wires/moonsilver"]); tag("forge", "items", "wires/moonsilver", [f"{M}:moonsilver_wire"])
+tag(M, "items", "dies", [f"{M}:crushing_die", f"{M}:plate_die", f"{M}:gear_die", f"{M}:wire_die"])
+tag(M, "items", "upgrades", [f"{M}:speed_upgrade", f"{M}:parallel_upgrade", f"{M}:efficiency_upgrade", f"{M}:output_upgrade"])
+
+# ---------- worldgen ----------
+def target(tag_, block): return {"target": {"predicate_type": "minecraft:tag_match", "tag": tag_}, "state": {"Name": block}}
+w(f"{D}/{M}/worldgen/configured_feature/emberstone_ore.json", {"type": "minecraft:ore", "config": {"size": 8, "discard_chance_on_air_exposure": 0.0, "targets": [
+    target("minecraft:stone_ore_replaceables", f"{M}:emberstone_ore"), target("minecraft:deepslate_ore_replaceables", f"{M}:deepslate_emberstone_ore")]}})
+w(f"{D}/{M}/worldgen/configured_feature/moonsilver_ore.json", {"type": "minecraft:ore", "config": {"size": 7, "discard_chance_on_air_exposure": 0.0, "targets": [
+    target("minecraft:stone_ore_replaceables", f"{M}:moonsilver_ore")]}})
+w(f"{D}/{M}/worldgen/placed_feature/emberstone_ore.json", {"feature": f"{M}:emberstone_ore", "placement": [
+    {"type": "minecraft:count", "count": 4}, {"type": "minecraft:in_square"},
+    {"type": "minecraft:height_range", "height": {"type": "minecraft:trapezoid", "min_inclusive": {"absolute": -48}, "max_inclusive": {"absolute": 16}}},
+    {"type": "minecraft:biome"}]})
+w(f"{D}/{M}/worldgen/placed_feature/moonsilver_ore.json", {"feature": f"{M}:moonsilver_ore", "placement": [
+    {"type": "minecraft:count", "count": 12}, {"type": "minecraft:in_square"},
+    {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform", "min_inclusive": {"absolute": 80}, "max_inclusive": {"absolute": 256}}},
+    {"type": "minecraft:biome"}]})
+w(f"{D}/{M}/forge/biome_modifier/add_ores.json", {"type": "forge:add_features", "biomes": "#minecraft:is_overworld",
+    "features": [f"{M}:emberstone_ore", f"{M}:moonsilver_ore"], "step": "underground_ores"})
+
+# ---------- recipes ----------
+R = f"{D}/{M}/recipes"
+def item(i, n=1): return {"item": i if ":" in i else f"{M}:{i}", **({"count": n} if n > 1 else {})}
+def ing(x): return {"tag": x[1:]} if x.startswith("#") else {"item": x if ":" in x else f"{M}:{x}"}
+def press(name, die, inputs, result, n=1, time=100):
+    r = {"type": f"{M}:pressing", "inputs": [{"ingredient": ing(i), "count": c} for i, c in inputs], "result": item(result, n), "time": time}
+    if die: r["die"] = ing(die)
+    w(f"{R}/pressing/{name}.json", r)
+press("crushing_emberstone", "crushing_die", [("raw_emberstone", 1)], "ember_dust")
+press("ember_charge", None, [("ember_dust", 1), ("#minecraft:coals", 1)], "ember_charge", 2, 160)
+press("emberbrass", None, [("#forge:ingots/copper", 2), ("#forge:ingots/gold", 1), ("ember_dust", 1)], "emberbrass_ingot", 2, 200)
+press("iron_plate", "plate_die", [("#forge:ingots/iron", 1)], "iron_plate")
+press("emberbrass_plate", "plate_die", [("emberbrass_ingot", 1)], "emberbrass_plate")
+press("moonsilver_plate", "plate_die", [("moonsilver_ingot", 1)], "moonsilver_plate")
+press("emberbrass_gear", "gear_die", [("emberbrass_ingot", 2)], "emberbrass_gear")
+press("moonsilver_wire", "wire_die", [("moonsilver_ingot", 1)], "moonsilver_wire", 2)
+press("moonsilver_spring", "wire_die", [("moonsilver_wire", 2)], "moonsilver_spring")
+for kind, t in (("smelting", 200), ("blasting", 100)):
+    w(f"{R}/moonsilver_ingot_from_{kind}.json", {"type": f"minecraft:{kind}", "ingredient": {"item": f"{M}:raw_moonsilver"},
+        "result": f"{M}:moonsilver_ingot", "experience": 0.7, "cookingtime": t})
+def shaped(name, pattern, key, result, n=1):
+    w(f"{R}/{name}.json", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": pattern,
+        "key": {k: ing(v) for k, v in key.items()}, "result": item(result, n)})
+shaped("crushing_die", ["FIF", "III"], {"F": "minecraft:flint", "I": "#forge:ingots/iron"}, "crushing_die")
+shaped("plate_die", ["SSS", "III"], {"S": "minecraft:smooth_stone", "I": "#forge:ingots/iron"}, "plate_die")
+shaped("gear_die", [" I ", "ICI", " I "], {"C": "#forge:ingots/copper", "I": "#forge:ingots/iron"}, "gear_die")
+shaped("wire_die", ["ISI", "III"], {"S": "minecraft:string", "I": "#forge:ingots/iron"}, "wire_die")
+shaped("upgrade_frame", ["P P", "PMP", "P P"], {"P": "#forge:plates/iron", "M": "#forge:plates/moonsilver"}, "upgrade_frame")
+shaped("speed_upgrade", [" S ", "WFW", " S "], {"S": "moonsilver_spring", "W": "moonsilver_wire", "F": "upgrade_frame"}, "speed_upgrade")
+shaped("parallel_upgrade", [" G ", "GFG", " G "], {"G": "emberbrass_gear", "F": "upgrade_frame"}, "parallel_upgrade")
+shaped("efficiency_upgrade", ["D D", "PFP", "D D"], {"D": "ember_dust", "P": "emberbrass_plate", "F": "upgrade_frame"}, "efficiency_upgrade")
+shaped("output_upgrade", [" H ", "PFP"], {"H": "minecraft:hopper", "P": "#forge:plates/iron", "F": "upgrade_frame"}, "output_upgrade")
+print("generated", sum(len(f) for _, _, f in os.walk(ROOT)), "files under res/")

@@ -81,6 +81,14 @@ of things to gather, make and build. This first piece starts small and safe.
    - Any crate already placed is carried over with its contents by a remap kept in Buddies.
    - Its top and side faces are the inbox; its bottom face is the unsure row.
 
+7. **Motion and light (user, 2026-12-07):** every machine moves and lights up like Create's.
+   - Press: the head travels on a smooth eased curve, interpolated every frame (not stepped per tick): a quick stamp,
+     a short hold with a puff of dust on impact, a slower rise. The gear turns smoothly; the item on the bed shows and
+     flattens.
+   - Smelter: lights its surroundings while burning, fire ports flicker, chimney smoke, the gear spins; dark and still
+     without fuel.
+   - Ores: Emberstone glows and flickers (done in Phase 2); Moonsilver twinkles.
+
 ## Non-goals (foundation)
 
 Verdant crystal, Duskiron, essences, structure parts, upgrade tiers beyond I, crate capacity upgrades, and Leafy
