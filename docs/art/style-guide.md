@@ -1,5 +1,7 @@
 # Adventures of Fairytale: pixel art style guide
 
+Read `docs/creative-directive.md` first: it is the standard every design, asset and system in this project is held to.
+
 How our textures, items and screens should be drawn so they sit next to vanilla Minecraft and the big mods
 (Create especially) without looking out of place. Written 2026-12-07 from measurements of the vanilla 1.20.1
 textures and the mods in our pack, and from the guides listed at the end. Reference textures are studied locally
