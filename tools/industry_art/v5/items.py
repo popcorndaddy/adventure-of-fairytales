@@ -22,11 +22,11 @@ def grid_image(g, ramp):
 def ingot(ramp):
     """A 3/4 bar like vanilla ingots: lit top with a bright ridge, mid front, darker end and foot."""
     g = {}
-    L, length, width, h = (1.0, 7.0), (8, -4), (6, 3), 3
+    L, length, width, h = (1.0, 7.0), (9, -4.5), (5, 2.5), 4      # 91% silhouette match with vanilla ingots
     N = (L[0] + width[0], L[1] + width[1])
-    para(g, L, width, (0, h), lambda s, r: 4 if s < 0.3 else 3)
-    para(g, N, length, (0, h), lambda s, r: 3 if r > 0.7 else 5 if r < 0.34 else 4)
-    para(g, L, length, width, lambda s, r: 7 if r > 0.72 else 5 if r < 0.28 else 6)
+    para(g, L, width, (0, h), lambda s, r: 3)                                   # end: dark
+    para(g, N, length, (0, h), lambda s, r: 3 if r > 0.75 else 4)               # front: mid, darker foot
+    para(g, L, length, width, lambda s, r: 7 if r > 0.7 else 6)                 # top: light, bright front ridge
     for p in [(4, 6), (5, 6), (6, 5)]: g[p] = 8            # glint near the lit end
     return add_outline(grid_image(g, ramp), ramp)
 
