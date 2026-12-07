@@ -11,6 +11,13 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.20.0
+**Leafy Travelers become proper quartermasters.** Buddies & Bosses 1.25.0.
+- **New: the Sorting Crate.** Dump a trip's haul into it (by hand, by right-clicking it with your backpack, or by setting your backpack on top) and a Leafy in Organize mode puts everything away. Craft it from a chest, four planks and four leaves.
+- **He sorts by real categories:** blocks, workstations, lighting and decoration, redstone and transport, ores and minerals, gems, books and spells, weapons, armor, tools, trinkets, food, farming, potions and misc. If a category has no chest, the item goes to the closest sensible one (gems with minerals, torches with blocks...), and never into a random chest.
+- **When he isn't sure, he asks.** Anything he can't place waits in the crate's green bottom row. Put it in the right chest yourself and he'll remember for good. Move something he put away and he'll learn that too. Nothing already in your chests counts as a lesson, so your existing mess won't confuse him. `/leafy forget <item>` or `/leafy forget all` clears what he's learned.
+- **About three times faster** on messy storage, without speeding up his animations: he fills his pack before delivering, plans his route, and no longer gets stuck in front of chests.
+
 ## New in 1.19.4
 - **Leafy Travelers keep organizing when you're away.** He used to sit down and stop whenever his owner logged off or went to another dimension. Now he only sits when told to Stay.
 - **Better sorting.** String, fish and Create parts no longer end up in the trinkets chest, and sticks stay with your other materials.
