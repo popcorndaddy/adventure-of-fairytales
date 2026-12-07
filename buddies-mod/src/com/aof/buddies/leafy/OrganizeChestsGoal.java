@@ -198,6 +198,7 @@ public class OrganizeChestsGoal extends Goal {
                     BlockPos p = e.getKey();
                     if (Math.abs(p.getX() - centre.getX()) > r || Math.abs(p.getZ() - centre.getZ()) > r || Math.abs(p.getY() - centre.getY()) > VERTICAL) continue;
                     if (!isStorage(e.getValue()) || isLoot(e.getValue())) continue;
+                    if (com.aof.buddies.stamp.StampStore.isStamped(level, p)) continue;     // stamped: hands off
                     // following you: only storage a player put down, or one someone labelled with an item frame
                     // (chests placed before this was tracked, or by machines, count once they're labelled)
                     if (!organize && !placed.contains(p) && frameLabel(level, p) == null) continue;
@@ -233,7 +234,7 @@ public class OrganizeChestsGoal extends Goal {
     /** The crate his owner showed him with the staff: used from anywhere loaded; forgotten once it's gone. */
     private void rememberedCrate(ServerLevel level, Map<Long, Box> out) {
         BlockPos c = leafy.homeCrate();
-        if (c == null || out.containsKey(c.asLong())) return;
+        if (c == null || out.containsKey(c.asLong()) || com.aof.buddies.stamp.StampStore.isStamped(level, c)) return;
         if (level.getChunkSource().getChunkNow(c.getX() >> 4, c.getZ() >> 4) == null) return;      // unloaded: keep the memory
         BlockEntity be = level.getBlockEntity(c);
         if (!CrateFaces.isCrate(be)) { leafy.rememberCrate(null); return; }

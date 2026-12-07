@@ -61,5 +61,16 @@
   "message.aof_buddies.leafy.forgot": "Leafy forgot where %s goes (%s)",
   "message.aof_buddies.leafy.forgot_all": "Leafy forgot all %s places he'd been taught",
   "message.aof_buddies.leafy.shown_crate": "Your Leafy will remember this crate",
-  "message.aof_buddies.leafy.no_leafy_near": "No Leafy of yours nearby to show this crate to"
+  "message.aof_buddies.leafy.no_leafy_near": "No Leafy of yours nearby to show this crate to",
+  "item.aof_buddies.stamp": "Stamp",
+  "item.aof_buddies.ink": "Ink",
+  "item.aof_buddies.ink.coloured": "%s Ink",
+  "item.aof_buddies.ink.glow": "Glowing %s Ink",
+  "tooltip.aof_buddies.stamp": "Stamp a chest or container so Leafy leaves it alone. Sneak-use to remove the mark.",
+  "tooltip.aof_buddies.stamp.dry": "Dry. Put it in a crafting grid with ink.",
+  "tooltip.aof_buddies.stamp.inked": "%s ink, %s stamps left",
+  "tooltip.aof_buddies.stamp.inked_glow": "Glowing %s ink, %s stamps left",
+  "tooltip.aof_buddies.ink": "Craft with a Stamp to ink it.",
+  "message.aof_buddies.stamp.dry": "The stamp is dry",
+  "message.aof_buddies.stamp.removed": "Mark removed"
 }

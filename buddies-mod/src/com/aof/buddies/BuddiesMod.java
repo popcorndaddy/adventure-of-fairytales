@@ -111,15 +111,21 @@ public class BuddiesMod {
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.aof_buddies"))
             .icon(() -> new ItemStack(BUNNY_COURIER_SPAWN_EGG.get()))
-            .displayItems((p, out) -> ITEMS.getEntries().forEach(i -> {
+            .displayItems((p, out) -> { ITEMS.getEntries().forEach(i -> {
                 if (i.getId().getPath().startsWith("emblem_")) return;
                 if (i.getId().getPath().equals("sorting_crate") && net.minecraftforge.fml.ModList.get().isLoaded("aof_industry")) return;   // it lives there now
-                out.accept(i.get()); })).build());
+                out.accept(i.get()); });
+                out.accept(com.aof.buddies.stamp.Stamps.STAMP.get());
+                for (var c : net.minecraft.world.item.DyeColor.values()) out.accept(com.aof.buddies.stamp.InkItem.of(c, false));
+            }).build());
 
     public BuddiesMod() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         com.aof.buddies.cavedweller.CaveDwellers.init(bus);   // the Cave Dweller (deep caves only, very rare)
         com.aof.buddies.leafy.crate.Crates.init(bus);         // the Sorting Crate (before ITEMS: it adds its item there)
+        com.aof.buddies.stamp.Stamps.init(bus);              // the Stamp and ink: keep Leafy out of a container
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
+            com.aof.buddies.stamp.client.StampClient.init(bus);
         ENTITIES.register(bus);
         STRUCTURE_TYPES.register(bus);
         STRUCTURE_PIECES.register(bus);
