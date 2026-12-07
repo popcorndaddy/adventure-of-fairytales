@@ -35,7 +35,7 @@ public class OrganizeChestsGoal extends Goal {
     private BlockPos target, stand;
     private int ticks, phase, nextScan;
     private boolean finished, lidOpen;
-    private enum Job { DEPOSIT, COLLECT }
+    private enum Job { DEPOSIT, COLLECT, FETCH }
     private Job job = Job.DEPOSIT;   // phase 0 walking, 1 opening, 2 sorting
 
     public OrganizeChestsGoal(LeafyTravelerEntity leafy) {
@@ -107,7 +107,8 @@ public class OrganizeChestsGoal extends Goal {
         }
         // sorting: one stack every few ticks so it reads as him digging through the pack
         if (ticks % 6 != 0) return;
-        IItemHandler chest = handler(target);
+        Box tb = boxes.get(target.asLong());
+        IItemHandler chest = tb != null && tb.crate != null ? tb.crate.unsure() : handler(target);
         boolean moved = chest != null && workOnce(chest);
         if (moved) leafy.playSound(SoundEvents.BUNDLE_INSERT, 0.6f, 0.9f + leafy.getRandom().nextFloat() * 0.3f);
         else { leafy.sparkle(); finished = true; }    // done with this chest
@@ -168,6 +169,7 @@ public class OrganizeChestsGoal extends Goal {
      */
     static final class Box {
         final long pos; final IItemHandler h; String label, theme;
+        com.aof.buddies.leafy.crate.SortingCrateBlockEntity crate;     // set for a Sorting Crate: never a destination
         final Map<String, Integer> cats = new HashMap<>(), items = new HashMap<>();
         int stacks;
         Box(long pos, IItemHandler h) { this.pos = pos; this.h = h; }
@@ -194,6 +196,10 @@ public class OrganizeChestsGoal extends Goal {
                     // following you: only storage a player put down, or one someone labelled with an item frame
                     // (chests placed before this was tracked, or by machines, count once they're labelled)
                     if (!organize && !placed.contains(p) && frameLabel(level, p) == null) continue;
+                    if (e.getValue() instanceof com.aof.buddies.leafy.crate.SortingCrateBlockEntity sc) {
+                        if (organize) { Box cb = new Box(p.asLong(), sc.unsure()); cb.crate = sc; out.put(cb.pos, cb); }
+                        continue;
+                    }
                     IItemHandler h = handler(p);
                     if (h == null) continue;
                     Box b = new Box(p.asLong(), h);
@@ -242,7 +248,7 @@ public class OrganizeChestsGoal extends Goal {
         String cat = category(s), k = key(s);
         Box best = null; int bestFit = 0; double bestD = Double.MAX_VALUE;
         for (Box b : boxes.values()) {
-            if (b.pos == from) continue;
+            if (b.pos == from || b.crate != null) continue;
             int f = fit(b, cat, k);
             if (f <= 0 || !room(b, s)) continue;
             double d = BlockPos.of(b.pos).distSqr(leafy.blockPosition());
@@ -289,8 +295,9 @@ public class OrganizeChestsGoal extends Goal {
             Box to = planned != null ? boxes.get(planned) : null;
             if (to == null || fit(to, category(s), k) <= 0 || !room(to, s)) to = place(s, Long.MIN_VALUE);
             if (to == null) {                                            // nowhere it belongs: never a random chest.
-                settled.put(k, now + 2400);                              // he keeps it, and won't fetch more for two minutes
-                continue;
+                Box crate = crateBox();                                  // the crate's "unsure" row if there is one,
+                if (crate != null && room(crate, s)) to = crate;
+                else { settled.put(k, now + 2400); continue; }           // else he keeps it, and won't fetch more for two minutes
             }
             homes.put(k, to.pos);
             BlockPos p = BlockPos.of(to.pos);
@@ -299,12 +306,18 @@ public class OrganizeChestsGoal extends Goal {
             if (d < bestD) { bestD = d; best = p; }
         }
         if (best != null) { job = Job.DEPOSIT; return best; }
+        // 1b. empty the Sorting Crate's inbox into his backpack
+        Box crate = crateBox();
+        if (organize && crate != null && hasRoom(bp) && !crate.crate.inboxEmpty()) {
+            BlockPos p = BlockPos.of(crate.pos);
+            if (!claimedByAnother(p)) { job = Job.FETCH; return p; }
+        }
         if (!organize || !leafy.hasCharm() || !hasRoom(bp)) return null;
 
         // 2. start a chest for any category scattered over mixed chests that has no chest of its own
         Map<String, Integer> stray = new HashMap<>();
         for (Box b : boxes.values())
-            for (var e : b.cats.entrySet()) if (!b.isFor(e.getKey())) stray.merge(e.getKey(), e.getValue(), Integer::sum);
+            for (var e : b.cats.entrySet()) if (b.crate == null && !b.isFor(e.getKey())) stray.merge(e.getKey(), e.getValue(), Integer::sum);
         for (var e : stray.entrySet()) {
             if (e.getValue() < 3) continue;
             boolean hasHome = boxes.values().stream().anyMatch(b -> b.isFor(e.getKey()));
@@ -316,6 +329,7 @@ public class OrganizeChestsGoal extends Goal {
         // 3. fetch out-of-place stacks
         collectKeys.clear();
         for (Box b : boxes.values()) {
+            if (b.crate != null) continue;
             BlockPos p = BlockPos.of(b.pos);
             if (recent(p, now) || claimedByAnother(p)) continue;
             boolean any = false;
@@ -338,6 +352,13 @@ public class OrganizeChestsGoal extends Goal {
         if (bp == null) return false;
         Map<String, Long> homes = leafy.homes();
         long here = target.asLong();
+        if (job == Job.FETCH) {
+            Box b = boxes.get(here);
+            if (b == null || b.crate == null || !hasRoom(bp)) return false;
+            IItemHandler in = b.crate.inbox();
+            for (int i = 0; i < in.getSlots(); i++) if (!in.getStackInSlot(i).isEmpty() && move(in, i, bp)) return true;
+            return false;
+        }
         if (job == Job.DEPOSIT) {
             for (int i = 0; i < bp.getSlots(); i++) {
                 ItemStack s = bp.getStackInSlot(i);
@@ -423,8 +444,19 @@ public class OrganizeChestsGoal extends Goal {
 
     BlockPos currentTarget() { return target; }
 
+    /** The nearest Sorting Crate in the current survey, if any. */
+    private Box crateBox() {
+        Box best = null; double bestD = Double.MAX_VALUE;
+        for (Box b : boxes.values()) {
+            if (b.crate == null) continue;
+            double d = BlockPos.of(b.pos).distSqr(leafy.blockPosition());
+            if (d < bestD) { bestD = d; best = b; }
+        }
+        return best;
+    }
+
     static boolean isStorage(BlockEntity be) {
-        if (be instanceof ChestBlockEntity || be instanceof BarrelBlockEntity) return true;
+        if (be instanceof ChestBlockEntity || be instanceof BarrelBlockEntity || be instanceof com.aof.buddies.leafy.crate.SortingCrateBlockEntity) return true;
         var key = ForgeRegistries.BLOCK_ENTITY_TYPES.getKey(be.getType());
         return key != null && key.getNamespace().equals("sophisticatedstorage") && !key.getPath().contains("controller");
     }

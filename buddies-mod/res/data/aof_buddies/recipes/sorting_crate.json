@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["LPL", "PCP", "LPL"],
+  "key": {
+    "L": { "tag": "minecraft:leaves" },
+    "P": { "tag": "minecraft:planks" },
+    "C": { "item": "minecraft:chest" }
+  },
+  "result": { "item": "aof_buddies:sorting_crate" }
+}

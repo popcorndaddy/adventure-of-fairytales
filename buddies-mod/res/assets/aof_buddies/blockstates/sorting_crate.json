@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "aof_buddies:block/sorting_crate" },
+    "facing=east": { "model": "aof_buddies:block/sorting_crate", "y": 90 },
+    "facing=south": { "model": "aof_buddies:block/sorting_crate", "y": 180 },
+    "facing=west": { "model": "aof_buddies:block/sorting_crate", "y": 270 }
+  }
+}

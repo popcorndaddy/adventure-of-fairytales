@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:block",
+  "pools": [{ "rolls": 1, "entries": [{ "type": "minecraft:item", "name": "aof_buddies:sorting_crate" }],
+    "conditions": [{ "condition": "minecraft:survives_explosion" }] }]
+}

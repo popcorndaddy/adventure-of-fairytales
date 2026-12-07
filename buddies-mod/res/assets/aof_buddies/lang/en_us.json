@@ -50,5 +50,11 @@
   "subtitles.aof_buddies.gatekeeper.eyes": "Eyes ignite",
   "subtitles.aof_buddies.gatekeeper.portal": "Portal flickers",
   "entity.aof_buddies.cave_dweller": "Cave Dweller",
-  "item.aof_buddies.cave_dweller_spawn_egg": "Cave Dweller Spawn Egg"
+  "item.aof_buddies.cave_dweller_spawn_egg": "Cave Dweller Spawn Egg",
+  "block.aof_buddies.sorting_crate": "Sorting Crate",
+  "container.aof_buddies.sorting_crate": "Sorting Crate",
+  "message.aof_buddies.crate.poured": "Poured %s stacks into the crate",
+  "message.aof_buddies.crate.nothing": "Nothing to pour, or the crate is full",
+  "tooltip.aof_buddies.crate.unsure_1": "Leafy wasn't sure where this goes.",
+  "tooltip.aof_buddies.crate.unsure_2": "Put it in the right chest yourself and he'll remember."
 }

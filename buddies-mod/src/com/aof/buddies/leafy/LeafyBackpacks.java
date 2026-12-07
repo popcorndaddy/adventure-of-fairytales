@@ -97,6 +97,22 @@ public final class LeafyBackpacks {
         return backpack.getCapability(CapabilityBackpackWrapper.getCapabilityInstance()).map(w -> (IItemHandler) w.getInventoryHandler()).orElse(null);
     }
 
+    /** Pours a backpack's contents (not its upgrades) into a target; returns how many stacks moved. */
+    public static int pourInto(ItemStack backpack, IItemHandler target) {
+        IItemHandler bp = inventory(backpack);
+        if (bp == null) return 0;
+        int moved = 0;
+        for (int i = 0; i < bp.getSlots(); i++) {
+            ItemStack s = bp.extractItem(i, Integer.MAX_VALUE, true);
+            if (s.isEmpty()) continue;
+            int fits = s.getCount() - ItemHandlerHelper.insertItemStacked(target, s, true).getCount();
+            if (fits <= 0) continue;
+            ItemHandlerHelper.insertItemStacked(target, bp.extractItem(i, fits, false), false);
+            moved++;
+        }
+        return moved;
+    }
+
     /** True if the chest already holds at least one kind of item that's in the backpack and has room for it. */
     static boolean hasMatching(ItemStack backpack, IItemHandler chest) {
         IItemHandler bp = inventory(backpack);

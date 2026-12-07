@@ -2,6 +2,8 @@
 # Build one of the pack's Java mods without Gradle (no network needed beyond what the toolchain already holds).
 #   tools/build_mod.sh <mod-dir> <out-jar>      e.g.  tools/build_mod.sh buddies-mod aof_buddies-1.6.6.jar
 # <mod-dir> holds src/ (Java, Mojang names), res/ (assets + data) and META-INF/mods.toml (bump version= first).
+# Compile-time stand-ins for Forge access transformers (run once per toolchain):
+#   python3 tools/patch_inner.py $TC/moj/mc-moj.jar 'net/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier'
 # Needs the toolchain at $TC (default /home/claude/gk_tc): cp.txt (classpath of Forge/MC libs), moj/*.jar
 # (Mojang-mapped MC, Forge and mod jars to compile against), stubs/classes, moj2srg.tsrg, lib/ (Maven libs incl.
 # ForgeAutoRenamingTool 0.1.25 and ASM), linkchk/ (LinkCheck). Steps: javac -> jar -> remap Mojang->SRG -> link check.
