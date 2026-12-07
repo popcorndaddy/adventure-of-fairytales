@@ -45,6 +45,13 @@ public final class LeafyCommand {
                             ctx.getSource().sendSuccess(() -> Component.literal("taught " + ForgeRegistries.ITEMS.getKey(item) + " -> " + pos.toShortString()), false);
                             return 1;
                         }))))
+                .then(Commands.literal("remember").requires(src -> src.hasPermission(2))   // for testing: what showing a crate with the staff does
+                        .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).executes(ctx -> {
+                            var pos = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(ctx, "pos");
+                            int n = TravelerStaffItem.showCrate(ctx.getSource().getLevel(), pos, null, pos, 128);
+                            ctx.getSource().sendSuccess(() -> Component.literal(n + " Leafy remember " + pos.toShortString()), false);
+                            return n;
+                        })))
                 .then(Commands.literal("debug").requires(src -> src.hasPermission(2)).executes(ctx -> {
                     var lvl = ctx.getSource().getLevel();
                     var all = lvl.getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(LeafyTravelerEntity.class), x -> true);
