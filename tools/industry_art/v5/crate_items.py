@@ -61,7 +61,34 @@ STAMP = """
 ................"""
 # Leafy's stamp: wooden hand-stamp with a blue ink pad. Stamped chests get a blue buckle; other containers a round blue stamp mark.
 INK = [(16, 22, 64), (24, 34, 92), (36, 56, 136), (54, 86, 180), (84, 122, 214), (132, 166, 236), (190, 212, 250), (230, 240, 255)]
-STAMP_MARK = ["..111..", ".12221.", "1235321", "1244421", "1235321", ".12221.", "..111.."]   # tones index INK[0..5]
+STAMP_MARK = [".111.", "12321", "13431", "12321", ".111."]   # 5x5 mark, centred on the clicked pixel; tones index the ink ramp
+
+INKPOT = """
+................
+................
+......4554......
+......5665......
+.....q.33.q.....
+....qrrrrrrq....
+...qrssssssrq...
+...rsttttttsr...
+...rsttuuttsr...
+...rsttttttsr...
+...qrssssssrq...
+....qrrrrrrq....
+.....qqqqqq.....
+................
+................
+................"""
+# Ink: a corked round jar, one per dye colour (ink sac + dye). Stamp + ink in a crafting grid = a stamp that prints that colour.
+
+DYE = {"white": (249,255,254), "orange": (249,128,29), "magenta": (199,78,189), "light_blue": (58,179,218), "yellow": (254,216,61), "lime": (128,199,31),
+       "pink": (243,139,170), "gray": (71,79,82), "light_gray": (157,157,151), "cyan": (22,156,156), "purple": (137,50,184), "blue": (60,68,170),
+       "brown": (131,84,50), "green": (94,124,22), "red": (176,46,38), "black": (29,29,33)}   # vanilla dye colours
+
+def ink_ramp(c):
+    out = [tuple(min(255, int(v * k)) for v in c) for k in (0.28, 0.42, 0.58, 0.75, 0.9, 1.0)]
+    return out + [tuple(min(255, int(v + (255 - v) * f)) for v in c) for f in (0.35, 0.65)]
 
 DYES = {"red": ((150, 36, 30), (196, 60, 48), (232, 104, 84)), "blue": ((40, 56, 140), (60, 84, 184), (112, 140, 232))}
 
@@ -82,13 +109,17 @@ def fork(left="red", right="blue"):
             im.putpixel((x0, y), (l if y == 1 else m) + (255,)); im.putpixel((x0 + 1, y), (m if y == 1 else d) + (255,))
     return im
 
-def stamp():
-    import pal; pal.RAMPS.setdefault("ink", INK)
+def stamp(colour="blue"):
+    import pal; pal.RAMPS["ink"] = ink_ramp(DYE[colour])
     return sprite(STAMP, "wood", None, "ink")
+
+def ink(colour):
+    import pal; pal.RAMPS["ink"] = ink_ramp(DYE[colour])
+    return sprite(INKPOT, "wood", None, "ink")
 
 def reach():
     items.ICONS["reach"] = ("amethyst", ["..666..", ".6...5.", "6.....5", "6..8..4", "6.....4", ".5...4.", "..544.."])
     return items.upgrade("reach") if hasattr(items, "upgrade") else None
 
 def all_items():
-    return {"moonsilver_tuning_fork": fork(), "tuning_fork_undyed": sprite(FORK, "moon", "amethyst"), "keep_out_stamp": stamp(), "reach_upgrade": reach()}
+    return {"moonsilver_tuning_fork": fork(), "tuning_fork_undyed": sprite(FORK, "moon", "amethyst"), "stamp": stamp(), "reach_upgrade": reach()}
