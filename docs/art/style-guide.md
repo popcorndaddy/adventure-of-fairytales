@@ -13,6 +13,13 @@ only (`/home/claude/refstudy`, never committed); nothing of theirs is copied.
 4. Run `tools/art/measure.py` and compare with the numbers below. Fix anything outside the ranges.
 5. Show a preview and wait for approval before it goes into the game.
 
+Draw by hand. Write the texture as a pixel grid (tone digits per pixel) and place every pixel deliberately. Shape maths
+(rotated boxes, polygons, circles) rounds to half-pixels and gives soft, jagged or banded results; use code only to
+recolour a hand-drawn grid, to build previews, or for repeating surfaces.
+
+Check at large zoom with a pixel grid overlay, side by side with the reference (`/tmp/ingot_zoom.png` style). Most
+faults only show there: uneven steps (3, 4, 1 instead of 3, 3, 3), a highlight that stops short, a soft end.
+
 ## Items (16 x 16)
 
 | Rule | Measured in references | 
@@ -39,13 +46,25 @@ recolour it with the material's 8-step ramp and add the material's own mark by h
 - A signature so it can't be confused with vanilla or another mod (Emberbrass: glowing crack; Moonsilver: midnight
   shading and a sheen animation).
 
+## Telling our materials apart
+
+Before choosing colours, measure the hue, saturation and value of every comparable texture in the pack (all ~330 mods
+plus vanilla); `tools/art/measure.py` and the hue survey in the 2026-12-07 history show how. The brass, copper and gold
+band (hue 10-50) and pale silvers (hue 180-230, low saturation) are crowded. A new material needs a signature beyond
+colour: a hand-placed mark, a distinctive shading (Moonsilver's midnight shadows), or an animation (`.mcmeta` frame
+strips: a sheen sweep, an ember pulse, a twinkle). Look at the nearest look-alikes and avoid their idea too (Twilight
+Forest's fiery ingot is dark metal with a glowing rim; Soulsweapons' moonstone ore is pastel and iridescent).
+
 ## Blocks
 
-- Ores: 4 to 6 irregular, flattish clusters that follow the stone, with darker ore-coloured shadow pixels on their
-  lower edge. No round blobs, no dark ring around each cluster. Drawn as an overlay on vanilla stone.
+- Ores: 4 to 6 irregular, flattish clusters that follow the stone, brightest inside, with a few stray single pixels.
+  Each cluster sits in a "socket" of slightly darker stone (a translucent shadow, so one overlay works on stone and
+  deepslate), not inside a coloured ring. No round blobs. Drawn as an overlay on vanilla stone and deepslate.
 - Machines and casings (Create-like): a clean bevelled frame 1-2 px wide with highlights on the top and left, a
   clear centre panel, and structured variation (grain, dithering along the material) instead of random speckles.
   Create casings use 15 to 23 colours with smooth hue-shifted gradients.
+- Our machine look (approved): dark weathered iron panels with brass trim, rivets, a riveted brass band, glowing
+  fire ports, side gears; everything fits inside one block. Brass stays bright (lift its tones), iron stays dark.
 - Every block texture must tile: check a 3 x 3 wall.
 - Model rules: as few elements as possible, one texture pixel per model pixel, never stretched, no elements under
   1 px, curves by rotation not stairs.
@@ -60,6 +79,14 @@ recolour it with the material's 8-step ramp and add the material's own mark by h
 - Progress arrow: a 3 px white shaft with a 1 px gray shadow and a large head, 24 x 17 with its shadow; the empty
   arrow is drawn into the panel in (139,139,139).
 - Side tabs (upgrades) use the same panel style.
+
+## Doing the research again
+
+- Vanilla 1.20.1 textures (study only): `git clone --depth 1 --branch 1.20.1 --filter=blob:none --sparse
+  https://github.com/InventivetalentDev/minecraft-assets.git` then `git sparse-checkout set assets/minecraft/textures/item
+  assets/minecraft/textures/block assets/minecraft/textures/gui/container`.
+- Mod textures: unzip `assets/*/textures/*` from the bench server's mod jars (`/home/claude/testbench/server/mods`).
+- Keep all of it outside the repo; previews that show reference pixels are sent to the user but never committed.
 
 ## Sources
 
