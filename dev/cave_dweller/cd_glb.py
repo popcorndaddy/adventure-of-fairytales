@@ -10,8 +10,13 @@ CT = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}
 NC = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
 def acc(i):
     a = J["accessors"][i]; bv = J["bufferViews"][a["bufferView"]]
-    off = bv.get("byteOffset", 0) + a.get("byteOffset", 0); n = a["count"] * NC[a["type"]]
-    return np.frombuffer(BIN, CT[a["componentType"]], n, off).reshape(a["count"], -1)
+    off = bv.get("byteOffset", 0) + a.get("byteOffset", 0); nc = NC[a["type"]]; dt = np.dtype(CT[a["componentType"]])
+    stride = bv.get("byteStride", 0)
+    if stride and stride != nc * dt.itemsize:           # interleaved (Meshy v2: position/normal/uv share one stream)
+        raw = np.frombuffer(BIN, np.uint8, stride * (a["count"] - 1) + nc * dt.itemsize, off)
+        rows = np.lib.stride_tricks.as_strided(raw, (a["count"], nc * dt.itemsize), (stride, 1))
+        return np.ascontiguousarray(rows).view(dt).reshape(a["count"], nc)
+    return np.frombuffer(BIN, dt, a["count"] * nc, off).reshape(a["count"], -1)
 p = J["meshes"][0]["primitives"][0]
 P = acc(p["attributes"]["POSITION"]).astype(np.float64); UV = acc(p["attributes"]["TEXCOORD_0"]).astype(np.float32)
 T = acc(p["indices"]).reshape(-1, 3).astype(np.int64)

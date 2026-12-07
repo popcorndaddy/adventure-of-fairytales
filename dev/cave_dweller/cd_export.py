@@ -28,12 +28,20 @@ SS = int(os.environ.get("CD_SS", 3))              # colour samples per texel edg
 R4 = lambda v: round(float(v), 4)
 
 d = np.load(os.path.join(HERE, "data", "mesh.npz"))      # straight from the Meshy GLB (cd_glb.py), full detail
-V, T = d["V"], d["T"]
-C = V[T].mean(1)                                             # triangle centres (Meshy's triangles are ~0.05 px)
-UVC = d["UV"].mean(1)                                        # each triangle's own UV
+V, T = d["V"].astype(np.float64), d["T"]
+W3 = V[T]; UV3 = d["UV"].astype(np.float64)
+# surface samples spread over every triangle (~0.055 px apart), each with its own UV: works for dense and low-poly models
+_rng = np.random.default_rng(7); e1 = W3[:, 1] - W3[:, 0]; e2 = W3[:, 2] - W3[:, 0]
+_ar = 0.5 * np.linalg.norm(np.cross(e1, e2), axis=1)
+_k = np.minimum(np.ceil(_ar / 0.003).astype(int), 4000); _k[_k < 1] = 1
+_rep = np.repeat(np.arange(len(W3)), _k)
+_u = _rng.random(len(_rep)); _v = _rng.random(len(_rep)); _f = _u + _v > 1; _u[_f] = 1 - _u[_f]; _v[_f] = 1 - _v[_f]
+C = W3[_rep, 0] + e1[_rep] * _u[:, None] + e2[_rep] * _v[:, None]
+UVC = UV3[_rep, 0] * (1 - _u - _v)[:, None] + UV3[_rep, 1] * _u[:, None] + UV3[_rep, 2] * _v[:, None]
+del e1, e2, _u, _v, _f
 A = np.concatenate([assign(C[i:i + 500000]) for i in range(0, len(C), 500000)])
 SP, SB = C, A
-print("triangles", len(C), flush=True)
+print("triangles", len(T), "surface samples", len(C), flush=True)
 
 # ------------------------------------------------------------------ voxels -> boxes per bone
 FACES = ("north", "south", "east", "west", "up", "down")

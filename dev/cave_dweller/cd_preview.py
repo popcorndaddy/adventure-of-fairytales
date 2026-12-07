@@ -18,7 +18,7 @@ def splat(P, N, col, R, r):
     Q = P @ R.T                                 # x right, y depth (into screen = +y), z up
     if CEN is not None:
         c_ = np.array([0.0, -16.0, 15.0]) @ R.T; Q = Q - c_; Q[:, 2] += 330 / SC * 0.0 + (H * 0.86 - H / 2) / SC
-    sh = 0.45 + 0.55 * np.clip(N @ LIGHT, 0, 1) + 0.15 * np.clip(-(N @ LIGHT), 0, 1) * 0
+    sh = 0.45 + 0.55 * np.abs(N @ LIGHT)
     c = np.clip(col * sh[:, None], 0, 255)
     u = (Q[:, 0] * SC + W / 2).astype(int); v = (H * 0.86 - Q[:, 2] * SC).astype(int)
     img = np.full((H, W, 3), 58, np.uint8); zb = np.full((H, W), np.inf)
@@ -30,10 +30,15 @@ def splat(P, N, col, R, r):
     return img
 
 # the GLB
-d = np.load(os.path.join(HERE, "data", "mesh.npz")); V, T = d["V"], d["T"]; W3 = V[T]
-Pg = W3.mean(1); Ng = np.cross(W3[:, 1] - W3[:, 0], W3[:, 2] - W3[:, 0]); Ng /= np.linalg.norm(Ng, axis=1, keepdims=True) + 1e-12
+d = np.load(os.path.join(HERE, "data", "mesh.npz")); V, T = d["V"].astype(float), d["T"]; W3 = V[T]
 tex = np.asarray(Image.open(os.path.join(HERE, "data", str(d["tex"]))).convert("RGB")); TH, TW = tex.shape[:2]
-uv = d["UV"].mean(1); Cg = tex[np.clip((uv[:, 1] % 1 * TH).astype(int), 0, TH - 1), np.clip((uv[:, 0] % 1 * TW).astype(int), 0, TW - 1)].astype(float)
+rng = np.random.default_rng(1); e1 = W3[:, 1] - W3[:, 0]; e2 = W3[:, 2] - W3[:, 0]
+nr = np.cross(e1, e2); ar = 0.5 * np.linalg.norm(nr, axis=1); nr /= (2 * ar[:, None] + 1e-12)
+k = np.minimum(np.ceil(ar / (0.002 if CLOSE else 0.006)).astype(int), 4000); k[k < 1] = 1; rep = np.repeat(np.arange(len(W3)), k)
+u = rng.random(len(rep)); v = rng.random(len(rep)); fl = u + v > 1; u[fl] = 1 - u[fl]; v[fl] = 1 - v[fl]
+Pg = W3[rep, 0] + e1[rep] * u[:, None] + e2[rep] * v[:, None]; Ng = nr[rep]
+UV3 = d["UV"]; uv = UV3[rep, 0] * (1 - u - v)[:, None] + UV3[rep, 1] * u[:, None] + UV3[rep, 2] * v[:, None]
+Cg = tex[np.clip((uv[:, 1] % 1 * TH).astype(int), 0, TH - 1), np.clip((uv[:, 0] % 1 * TW).astype(int), 0, TW - 1)].astype(float)
 # the blocks: every texel of every face, at its 3D spot
 g = json.load(open(geo_p))["minecraft:geometry"][0]; tw = g["description"]["texture_width"]
 at = np.asarray(Image.open(png_p).convert("RGB")); k = at.shape[1] / tw
