@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    " M ",
+    " A "
+  ],
+  "key": {
+    "M": {
+      "item": "aof_industry:moonsilver_ingot"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "result": {
+    "item": "aof_industry:moonsilver_tuning_fork"
+  }
+}

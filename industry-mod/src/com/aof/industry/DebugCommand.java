@@ -51,10 +51,37 @@ public final class DebugCommand {
                 .then(Commands.argument("item", net.minecraft.commands.arguments.ResourceLocationArgument.id()).then(Commands.argument("count", IntegerArgumentType.integer(1, 100000))
                 .executes(c -> insert(c.getSource(), net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos"),
                         net.minecraft.commands.arguments.ResourceLocationArgument.getId(c, "item").toString(), IntegerArgumentType.getInteger(c, "count")))))))
+            .then(Commands.literal("tune").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+                .then(Commands.argument("owner", net.minecraft.commands.arguments.UuidArgument.uuid())
+                .then(Commands.argument("a", StringArgumentType.word()).then(Commands.argument("b", StringArgumentType.word())
+                .executes(c -> tune(c.getSource(), net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos"),
+                        net.minecraft.commands.arguments.UuidArgument.getUuid(c, "owner"), StringArgumentType.getString(c, "a"), StringArgumentType.getString(c, "b"))))))))
+            .then(Commands.literal("contents").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+                .executes(c -> contents(c.getSource(), net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos")))))
+            .then(Commands.literal("craftgrid").then(Commands.argument("items", StringArgumentType.greedyString())
+                .executes(c -> craftGrid(c.getSource(), StringArgumentType.getString(c, "items")))))
             .then(Commands.literal("craft").then(Commands.argument("recipe", net.minecraft.commands.arguments.ResourceLocationArgument.id())
                 .then(Commands.argument("centre", net.minecraft.commands.arguments.CompoundTagArgument.compoundTag())
                 .executes(c -> craft(c.getSource(), net.minecraft.commands.arguments.ResourceLocationArgument.getId(c, "recipe"),
                         net.minecraft.commands.arguments.CompoundTagArgument.getCompoundTag(c, "centre")))))));
+    }
+
+    private static int tune(CommandSourceStack s, BlockPos pos, java.util.UUID owner, String a, String b) {
+        if (!(s.getLevel().getBlockEntity(pos) instanceof com.aof.industry.crate.SortingCrateBlockEntity crate)) { say(s, "not a crate"); return 0; }
+        say(s, com.aof.industry.crate.TuningForkItem.tune(crate, owner, net.minecraft.world.item.DyeColor.byName(a, null), net.minecraft.world.item.DyeColor.byName(b, null)));
+        return 1;
+    }
+
+    /** What a crate (or its channel) holds: id=count for each item. */
+    private static int contents(CommandSourceStack s, BlockPos pos) {
+        if (!(s.getLevel().getBlockEntity(pos) instanceof com.aof.industry.crate.SortingCrateBlockEntity crate)) { say(s, "not a crate"); return 0; }
+        Map<String, Integer> n = new LinkedHashMap<>();
+        for (int i = 0; i < crate.container().getContainerSize(); i++) {
+            ItemStack it = crate.container().getItem(i);
+            if (!it.isEmpty()) n.merge(String.valueOf(ForgeRegistries.ITEMS.getKey(it.getItem())), it.getCount(), Integer::sum);
+        }
+        say(s, "contents " + n + " channel=" + (crate.channel() == null ? "none" : crate.channel().a() + "/" + crate.channel().b()));
+        return 1;
     }
 
     /** Inserts stacks through the block's top face, the way a hopper above it would; reports what was left over. */
@@ -68,6 +95,34 @@ public final class DebugCommand {
             left += net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(h, new ItemStack(it, n), false).getCount();
         }
         say(s, "left " + left);
+        return 1;
+    }
+
+    /**
+     * Crafts from a grid given as item stacks separated by ' | ' (first slots of a 3x3 grid; '-' = empty), each an item id
+     * with optional SNBT tag, e.g. "aof_industry:moonsilver_tuning_fork | minecraft:red_dye". Prints the result and its tag.
+     */
+    private static int craftGrid(CommandSourceStack s, String spec) {
+        var menu = new net.minecraft.world.inventory.AbstractContainerMenu(null, 0) {
+            @Override public ItemStack quickMoveStack(net.minecraft.world.entity.player.Player p, int i) { return ItemStack.EMPTY; }
+            @Override public boolean stillValid(net.minecraft.world.entity.player.Player p) { return true; }
+        };
+        var grid = new net.minecraft.world.inventory.TransientCraftingContainer(menu, 3, 3);
+        String[] parts = spec.split(" \\| ");
+        try {
+            for (int i = 0; i < parts.length && i < 9; i++) {
+                String p = parts[i].trim();
+                if (p.equals("-")) continue;
+                int brace = p.indexOf('{');
+                ItemStack st = new ItemStack(item(brace < 0 ? p : p.substring(0, brace)));
+                if (brace >= 0) st.setTag(net.minecraft.nbt.TagParser.parseTag(p.substring(brace)));
+                grid.setItem(i, st);
+            }
+        } catch (Exception e) { say(s, "bad grid: " + e.getMessage()); return 0; }
+        var r = s.getServer().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, grid, s.getLevel());
+        if (r.isEmpty()) { say(s, "no recipe"); return 1; }
+        ItemStack out = r.get().assemble(grid, s.getServer().registryAccess());
+        say(s, "recipe=" + r.get().getId() + " result=" + out.getCount() + "x" + ForgeRegistries.ITEMS.getKey(out.getItem()) + " tag=" + out.getTag());
         return 1;
     }
 

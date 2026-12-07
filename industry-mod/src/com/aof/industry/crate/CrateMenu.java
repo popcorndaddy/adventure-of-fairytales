@@ -24,7 +24,8 @@ public class CrateMenu extends AbstractContainerMenu {
     public static final int BUTTON_UP = 0, BUTTON_DOWN = 1, BUTTON_SET = 100;   // 100 + row = jump to a row
 
     public final CrateTier tier;
-    private final SimpleContainer items, upgrades;
+    private final Container items;
+    private final SimpleContainer upgrades;
     private final DataSlot scroll = DataSlot.standalone();
     public final int rows, invY;
     public boolean panelOpen;
@@ -38,7 +39,7 @@ public class CrateMenu extends AbstractContainerMenu {
         return m;
     }
 
-    public CrateMenu(int id, Inventory inv, CrateTier tier, SimpleContainer items, SimpleContainer upgrades) {
+    public CrateMenu(int id, Inventory inv, CrateTier tier, Container items, SimpleContainer upgrades) {
         super(Registry.SORTING_CRATE_MENU.get(), id);
         this.tier = tier; this.items = items; this.upgrades = upgrades;
         rows = Math.min(VISIBLE_ROWS, tier.inbox() / 9);

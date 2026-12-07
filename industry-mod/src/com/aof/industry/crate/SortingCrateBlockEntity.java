@@ -36,7 +36,11 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
     public static final int SIZE = 54, INBOX = 45;
     private final CrateTier tier;
     private boolean sorterWriting;
-    private final SimpleContainer items;
+    /** This crate's own storage; {@link #items} is what everything uses: own storage, or the Moonsilver channel's. */
+    private final SimpleContainer own;
+    private final net.minecraft.world.Container items;
+    /** Moonsilver only: the channel this crate is tuned to, or null. */
+    private ChannelStore.Key channel;
     /** One upgrade per slot (Speed or Reach); only the tier's first {@code upgradeSlots} are usable. */
     private final SimpleContainer upgrades = new SimpleContainer(4) {
         @Override public void setChanged() { super.setChanged(); SortingCrateBlockEntity.this.setChanged(); }
@@ -53,13 +57,24 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
         super(Registry.SORTING_CRATE_BE.get(), pos, state);
         tier = state.getBlock() instanceof SortingCrateBlock b ? b.tier() : CrateTier.WOODEN;
         int size = tier.size(), in = tier.inbox();
-        items = new SimpleContainer(size) {
+        own = new SimpleContainer(size) {
             @Override public void setChanged() { super.setChanged(); SortingCrateBlockEntity.this.setChanged(); }
-            @Override public boolean canPlaceItem(int slot, ItemStack s) { return slot < in || sorterWriting; }
+        };
+        items = new net.minecraft.world.Container() {
+            private net.minecraft.world.Container at() { return active(); }
+            @Override public int getContainerSize() { return size; }
+            @Override public boolean isEmpty() { return at().isEmpty(); }
+            @Override public ItemStack getItem(int i) { return at().getItem(i); }
+            @Override public ItemStack removeItem(int i, int n) { ItemStack r = at().removeItem(i, n); setChanged(); return r; }
+            @Override public ItemStack removeItemNoUpdate(int i) { return at().removeItemNoUpdate(i); }
+            @Override public void setItem(int i, ItemStack st) { at().setItem(i, st); setChanged(); }
+            @Override public void setChanged() { at().setChanged(); SortingCrateBlockEntity.this.setChanged(); }
+            @Override public boolean canPlaceItem(int slot, ItemStack st) { return slot < in || sorterWriting; }
             @Override public boolean stillValid(Player p) {
                 return level != null && level.getBlockEntity(worldPosition) == SortingCrateBlockEntity.this
                         && p.distanceToSqr(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5) <= 64;
             }
+            @Override public void clearContent() { at().clearContent(); }
         };
         all = new InvWrapper(items);
         ownInbox = new RangedWrapper(all, 0, in);
@@ -128,7 +143,36 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
     public double speedFactor() { return Math.pow(1.5, Math.min(4, upgrades(Registry.SPEED_UPGRADE.get()))); }
     public int gatherRadius() { return 4 + 4 * Math.min(4, upgrades(Registry.REACH_UPGRADE.get())); }
 
-    public SimpleContainer container() { return items; }
+    /** What players, hoppers and Leafy see: own storage, or the channel's shared one. */
+    public net.minecraft.world.Container container() { return items; }
+    /** Only this crate's own storage (what drops when it breaks; always empty while tuned). */
+    public SimpleContainer ownContainer() { return own; }
+
+    private net.minecraft.world.Container active() {
+        if (channel != null && level instanceof net.minecraft.server.level.ServerLevel sl) return ChannelStore.get(sl.getServer()).container(channel);
+        return own;
+    }
+    public ChannelStore.Key channel() { return channel; }
+    /** Moonsilver only. Returns false (and changes nothing) if the crate's own storage isn't empty. */
+    public boolean tune(ChannelStore.Key key) {
+        if (tier != CrateTier.MOONSILVER || !own.isEmpty()) return false;
+        channel = key;
+        setChanged();
+        if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        return true;
+    }
+    /** A crate carried to another dimension keeps its colours but joins that dimension's channel. */
+    @Override public void onLoad() {
+        super.onLoad();
+        if (channel != null && level != null && !level.isClientSide) {
+            String d = level.dimension().location().toString();
+            if (!d.equals(channel.dim())) channel = channel.in(d);
+        }
+    }
+    @Override public CompoundTag getUpdateTag() { CompoundTag t = super.getUpdateTag(); if (channel != null) t.put("Channel", channel.save()); return t; }
+    @Override public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
     public IItemHandler inbox() { return inbox; }
     public IItemHandler unsure() { return unsure; }
 
@@ -164,15 +208,17 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
     @Override protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         NonNullList<ItemStack> list = NonNullList.withSize(tier.size(), ItemStack.EMPTY);
-        for (int i = 0; i < tier.size(); i++) list.set(i, items.getItem(i));
+        for (int i = 0; i < tier.size(); i++) list.set(i, own.getItem(i));
         ContainerHelper.saveAllItems(tag, list);
+        if (channel != null) tag.put("Channel", channel.save());
         tag.put("Upgrades", saveList(upgrades));
     }
     @Override public void load(CompoundTag tag) {
         super.load(tag);
         NonNullList<ItemStack> list = NonNullList.withSize(tier.size(), ItemStack.EMPTY);
         ContainerHelper.loadAllItems(tag, list);
-        for (int i = 0; i < tier.size(); i++) items.setItem(i, list.get(i));
+        for (int i = 0; i < tier.size(); i++) own.setItem(i, list.get(i));
+        channel = tier == CrateTier.MOONSILVER && tag.contains("Channel") ? ChannelStore.Key.load(tag.getCompound("Channel")) : null;
         for (int i = 0; i < 4; i++) upgrades.setItem(i, ItemStack.EMPTY);
         net.minecraft.nbt.ListTag ups = tag.getList("Upgrades", 10);
         for (int i = 0; i < ups.size(); i++) {

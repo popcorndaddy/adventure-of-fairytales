@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "aof_industry:item/moonsilver_tuning_fork",
+    "layer1": "aof_industry:item/moonsilver_tuning_fork_prong_a",
+    "layer2": "aof_industry:item/moonsilver_tuning_fork_prong_b"
+  }
+}

@@ -113,12 +113,15 @@ public final class Registry {
     public static final RegistryObject<Item> EFFICIENCY_UPGRADE = upgrade("efficiency_upgrade", 4);
     public static final RegistryObject<Item> OUTPUT_UPGRADE = upgrade("output_upgrade", 1);
     public static final RegistryObject<Item> REACH_UPGRADE = upgrade("reach_upgrade", 4);
+    public static final RegistryObject<Item> TUNING_FORK = ITEMS.register("moonsilver_tuning_fork", () -> new com.aof.industry.crate.TuningForkItem(new Item.Properties()));
 
     // ---- recipes ----
     public static final RegistryObject<RecipeType<PressingRecipe>> PRESSING = RECIPE_TYPES.register("pressing",
             () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "pressing")));
     public static final RegistryObject<RecipeSerializer<com.aof.industry.crate.CrateUpgradeRecipe>> CRATE_UPGRADE_SERIALIZER = SERIALIZERS.register("crate_upgrade",
             com.aof.industry.crate.CrateUpgradeRecipe.Serializer::new);
+    public static final RegistryObject<RecipeSerializer<com.aof.industry.crate.ForkDyeRecipe>> FORK_DYE_SERIALIZER = SERIALIZERS.register("fork_dye",
+            () -> new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(com.aof.industry.crate.ForkDyeRecipe::new));
     public static final RegistryObject<RecipeSerializer<PressingRecipe>> PRESSING_SERIALIZER = SERIALIZERS.register("pressing", PressingSerializer::new);
 
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()

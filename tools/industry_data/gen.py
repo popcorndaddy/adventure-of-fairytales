@@ -77,6 +77,15 @@ for _t, _n in (("iron", "Iron-bound"), ("emberbrass", "Emberbrass"), ("moonsilve
             "ops": [{"source": "Upgrades", "target": "BlockEntityTag.Upgrades", "op": "replace"}, {"source": "Channel", "target": "BlockEntityTag.Channel", "op": "replace"}]}]}],
         "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
     lang[f"block.{M}.{_b}"] = f"{_n} Sorting Crate"
+lang[f"item.{M}.moonsilver_tuning_fork"] = "Moonsilver Tuning Fork"
+w(f"{A}/models/item/moonsilver_tuning_fork.json", {"parent": "minecraft:item/handheld", "textures": {
+    "layer0": f"{M}:item/moonsilver_tuning_fork", "layer1": f"{M}:item/moonsilver_tuning_fork_prong_a", "layer2": f"{M}:item/moonsilver_tuning_fork_prong_b"}})
+lang.update({"tooltip.aof_industry.fork.channel": "Channel: %s / %s", "tooltip.aof_industry.fork.undyed": "undyed",
+             "tooltip.aof_industry.fork.use": "Dye each prong in a crafting grid, then use it on a Moonsilver crate. Water clears it.",
+             "message.aof_industry.fork.tuned": "Tuned to %s / %s", "message.aof_industry.fork.untuned": "Taken off its channel",
+             "message.aof_industry.fork.not_empty": "Empty the crate first", "message.aof_industry.fork.undyed": "Dye both prongs first",
+             "message.aof_industry.fork.not_moonsilver": "Only a Moonsilver crate can be tuned", "message.aof_industry.fork.not_tuned": "This crate isn't on a channel",
+             "tooltip.aof_industry.crate.channel": "Channel: %s / %s", "config.jade.plugin_aof_industry.crate_channel": "Crate channel"})
 lang.update({"block.aof_industry.sorting_crate": "Sorting Crate", "container.aof_industry.sorting_crate": "Sorting Crate",
              "message.aof_industry.crate.poured": "Poured %s stacks into the crate", "message.aof_industry.crate.nothing": "Nothing to pour, or the crate is full",
              "tooltip.aof_industry.crate.unsure_1": "Leafy wasn't sure where this goes.",
@@ -171,6 +180,8 @@ tier("emberbrass_sorting_crate", ["PGP", "HCE", "PGP"], {"P": "emberbrass_plate"
      "E": "emberbrass_ingot", "C": "iron_sorting_crate"}, "emberbrass_sorting_crate")
 tier("moonsilver_sorting_crate", ["PSP", "ECE", "PSP"], {"P": "moonsilver_plate", "S": "moonsilver_spring", "E": "minecraft:ender_pearl",
      "C": "emberbrass_sorting_crate"}, "moonsilver_sorting_crate")
+shaped("moonsilver_tuning_fork", [" M ", " M ", " A "], {"M": "moonsilver_ingot", "A": "minecraft:amethyst_shard"}, "moonsilver_tuning_fork")
+w(f"{R}/fork_dye.json", {"type": f"{M}:fork_dye", "category": "misc"})
 shaped("crushing_die", ["FIF", "III"], {"F": "minecraft:flint", "I": "#forge:ingots/iron"}, "crushing_die")
 shaped("plate_die", ["SSS", "III"], {"S": "minecraft:smooth_stone", "I": "#forge:ingots/iron"}, "plate_die")
 shaped("gear_die", [" I ", "ICI", " I "], {"C": "#forge:ingots/copper", "I": "#forge:ingots/iron"}, "gear_die")

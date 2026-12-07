@@ -61,7 +61,7 @@ public class SortingCrateBlock extends BaseEntityBlock {
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moved) {
         if (!state.is(next.getBlock()) && level.getBlockEntity(pos) instanceof SortingCrateBlockEntity crate) {
-            Containers.dropContents(level, pos, crate.container());   // upgrades stay on the dropped crate (loot table copies them)
+            Containers.dropContents(level, pos, crate.ownContainer());   // upgrades stay on the dropped crate (loot table copies them)
             level.updateNeighbourForOutputSignal(pos, this);
         }
         super.onRemove(state, level, pos, next, moved);
