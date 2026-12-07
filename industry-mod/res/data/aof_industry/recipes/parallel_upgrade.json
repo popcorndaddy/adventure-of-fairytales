@@ -2,13 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    " G ",
-    "GFG",
-    " G "
+    "G G",
+    "KFK",
+    "G G"
   ],
   "key": {
     "G": {
       "item": "aof_industry:emberbrass_gear"
+    },
+    "K": {
+      "item": "minecraft:furnace"
     },
     "F": {
       "item": "aof_industry:upgrade_frame"

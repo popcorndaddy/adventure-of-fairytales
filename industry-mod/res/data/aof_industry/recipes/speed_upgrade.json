@@ -2,11 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    " S ",
+    "RSR",
     "WFW",
-    " S "
+    "RSR"
   ],
   "key": {
+    "R": {
+      "item": "minecraft:sugar"
+    },
     "S": {
       "item": "aof_industry:moonsilver_spring"
     },

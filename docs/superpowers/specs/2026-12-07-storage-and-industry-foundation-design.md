@@ -138,3 +138,14 @@ Power: **fire-box fuel** (picked) over a hand crank (slow to automate) or water 
 - Die durability.
 - Screen layout within the crate-style look.
 - Recipe shapes for the frame, upgrades and dies.
+
+## Next: crate tiers (user, 2026-12-07; to be designed in full before building)
+
+- Released first: the foundation ships as pack 1.21.0 while crate tiers are designed.
+- Tiers upgraded in place with a kit, contents kept, each kit only fits the tier below (no skipping): Wooden 45+9,
+  Iron-bound 72+9, Emberbrass 99+9, Moonsilver 126+9 (proposal), with 1-4 upgrade slots in the same side panel.
+- Crate upgrades: Reach (how far Leafy works from it), Collector (pulls nearby dropped items in), and the machines'
+  own **Speed** upgrade (user: one item, not a separate one) for intake and backpack drain.
+- Touching crates work as one: a full inbox spills into its neighbour; Leafy takes from any of them.
+- Leafy: base chest range 32 (10 up/down); crates found from 48 plus Reach, for big rooms with the crate by the door.
+- Recipes everywhere mix in vanilla ingredients (user), not only mod parts.

@@ -1,15 +1,24 @@
 # Adventures of Fairytale
 
 A Forge 1.20.1 adventure modpack (Forge 47.4.28, 338 CurseForge mods, 12 GB RAM recommended) with its own bosses:
-**The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals), plus two mods of our own: **Mystical Bees** and **AOF: Buddies and Bosses**.
+**The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals), plus three mods of our own: **Mystical Bees**, **AOF: Buddies and Bosses** and **AOF: Storage and Industry**.
 
 ## Play it
-- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.19.3.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
+- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.21.0.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
 - **Keep an existing install up to date:** run **Update Pack.bat** in the instance folder, then restart Minecraft. It copies everything in `overrides/` (scripts, configs, and our own mod jars in `overrides/mods/`) and replaces older versions of our mods.
 
 To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
+
+## New in 1.21.0
+**AOF: Storage and Industry 1.0.0, our own tech mod: fire-powered machines, two new ores and upgrades.** Buddies & Bosses 1.26.0.
+- **Emberstone** glows deep underground, mostly in deepslate, about as rare as gold. Crush it in the Mechanical Press into ember dust, then press the dust with coal into **Ember Charges**, a fuel that burns fifteen times longer than coal.
+- **Moonsilver** shows up only high in the mountains. Smelt it into ingots for springs, wire and plates.
+- **The Mechanical Press** crushes, stamps and alloys. Put a die in (crushing, plate, gear or wire) or leave it empty to alloy: copper, gold and ember dust make **Emberbrass**. It never doubles ores.
+- **The Hearth Smelter** starts out as a plain furnace. Open the upgrade tab on its side and add **Speed** (faster, hungrier), **Parallel** (up to five lanes at once), **Efficiency** (fuel lasts longer) and **Auto-output** (pushes results into a chest next to it). The press takes Speed, Efficiency and Auto-output too.
+- Both machines burn any furnace fuel and work with hoppers like a furnace: inputs on top, fuel on the sides, results underneath.
+- **The Sorting Crate moved into Storage and Industry.** Crates already in your world switch over by themselves with everything still inside, and Leafy works with them exactly as before.
 
 ## New in 1.20.0
 **Leafy Travelers become proper quartermasters.** Buddies & Bosses 1.25.0.

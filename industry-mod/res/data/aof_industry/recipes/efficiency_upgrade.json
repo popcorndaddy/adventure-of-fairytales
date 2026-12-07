@@ -2,13 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "D D",
+    "DBD",
     "PFP",
-    "D D"
+    "DBD"
   ],
   "key": {
     "D": {
       "item": "aof_industry:ember_dust"
+    },
+    "B": {
+      "item": "minecraft:blaze_powder"
     },
     "P": {
       "item": "aof_industry:emberbrass_plate"

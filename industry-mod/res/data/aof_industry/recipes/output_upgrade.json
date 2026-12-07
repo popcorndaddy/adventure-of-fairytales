@@ -3,7 +3,8 @@
   "category": "misc",
   "pattern": [
     " H ",
-    "PFP"
+    "PFP",
+    " R "
   ],
   "key": {
     "H": {
@@ -14,6 +15,9 @@
     },
     "F": {
       "item": "aof_industry:upgrade_frame"
+    },
+    "R": {
+      "item": "minecraft:redstone"
     }
   },
   "result": {

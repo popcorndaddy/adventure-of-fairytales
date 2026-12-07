@@ -2,11 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "P P",
+    "NPN",
     "PMP",
-    "P P"
+    "NPN"
   ],
   "key": {
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
     "P": {
       "tag": "forge:plates/iron"
     },
