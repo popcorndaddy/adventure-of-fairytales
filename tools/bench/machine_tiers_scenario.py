@@ -43,4 +43,29 @@ if "press" not in sys.argv:
     want = {0: ("minecraft:raw_iron", 5), 7: ("minecraft:iron_ingot", 3), 14: ("minecraft:coal", 4), 15: ("aof_industry:speed_upgrade", 2),
             16: ("aof_industry:efficiency_upgrade", 1), 17: ("aof_industry:output_upgrade", 1)}
     check(all(s.get(k, (None, 0))[0] == v[0] for k, v in want.items()), f"an old-layout smelter keeps input, output, fuel and upgrades ({s})")
+if "smelter" not in sys.argv:
+    # ---- press: items per stroke per tier; die wear per item; inputs limit the batch ----
+    PRESSES = [("mechanical_press", 1), ("iron_mechanical_press", 3), ("emberbrass_mechanical_press", 5), ("moonsilver_mechanical_press", 7)]
+    Zp = Z0 + 6
+    for i, (blk, n) in enumerate(PRESSES):
+        x = i * 3
+        run([f"setblock {x} {B} {Zp} air", f"setblock {x} {B} {Zp} aof_industry:{blk}"])
+        put(x, B, Zp, 3, "aof_industry:crushing_die", 1); put(x, B, Zp, 4, "aof_industry:ember_charge", 1)
+        put(x, B, Zp, 0, "aof_industry:raw_emberstone", 64)
+    x4 = 12
+    run([f"setblock {x4} {B} {Zp} air", f"setblock {x4} {B} {Zp} aof_industry:moonsilver_mechanical_press"])
+    put(x4, B, Zp, 3, "aof_industry:crushing_die", 1); put(x4, B, Zp, 4, "aof_industry:ember_charge", 1); put(x4, B, Zp, 0, "aof_industry:raw_emberstone", 4)
+    t0 = gametime(); time.sleep(6.5); dt = gametime() - t0          # one stroke is 100 ticks at base speed
+    for i, (blk, n) in enumerate(PRESSES):
+        r = run([f"data get block {i*3} {B} {Zp} Items"])[0]
+        dust = total(i * 3, B, Zp, [5], "aof_industry:ember_dust")
+        dmg = re.search(r'crushing_die", tag: \{Damage: (\d+)\}', r)
+        dmg = int(dmg.group(1)) if dmg else 0
+        check(dust == n and dmg == n, f"{blk}: one stroke presses {n} (got {dust} dust, die wear {dmg}, {dt} ticks)")
+    def burnt(x):
+        m = re.search(r"BurnLeft: ([\d.]+)d", run([f"data get block {x} {B} {Zp}"])[0]); return 24000 - float(m.group(1))
+    extra = burnt(9) - burnt(0)
+    check(abs(extra - 600) <= 40, f"the 6 extra items in a Moonsilver stroke burn their own fuel (6 x 100 ticks; measured {extra:.0f})")
+    check(total(x4, B, Zp, [5], "aof_industry:ember_dust") == 4 and total(x4, B, Zp, [0], "aof_industry:raw_emberstone") == 0,
+          "a Moonsilver press with only 4 inputs presses 4")
 sys.exit(1 if fails else 0)

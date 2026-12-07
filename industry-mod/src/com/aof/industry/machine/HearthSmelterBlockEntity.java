@@ -113,7 +113,7 @@ public final class HearthSmelterBlockEntity extends MachineBlockEntity {
         return d == Direction.DOWN && ((i >= OUT && i < FUEL) || (i == FUEL && s.is(Items.BUCKET)));
     }
 
-    @Override protected Component getDefaultName() { return Component.translatable("block.aof_industry.hearth_smelter"); }
+    @Override protected Component getDefaultName() { return getBlockState().getBlock().getName(); }
     @Override protected AbstractContainerMenu createMenu(int id, Inventory inv) { return new SmelterMenu(id, inv, this, data); }
 
     @Override protected void saveAdditional(CompoundTag tag) {

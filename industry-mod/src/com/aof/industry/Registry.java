@@ -63,13 +63,17 @@ public final class Registry {
     public static final RegistryObject<Block> EMBERBRASS_HEARTH_SMELTER = block("emberbrass_hearth_smelter", () -> new MachineBlock(machine(14), () -> Registry.HEARTH_SMELTER_BE.get(), 2));
     public static final RegistryObject<Block> MOONSILVER_HEARTH_SMELTER = block("moonsilver_hearth_smelter", () -> new MachineBlock(machine(14), () -> Registry.HEARTH_SMELTER_BE.get(), 3));
     public static final RegistryObject<Block> MECHANICAL_PRESS = block("mechanical_press", () -> new MachineBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get()));
+    public static final RegistryObject<Block> IRON_MECHANICAL_PRESS = block("iron_mechanical_press", () -> new MachineBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get(), 1));
+    public static final RegistryObject<Block> EMBERBRASS_MECHANICAL_PRESS = block("emberbrass_mechanical_press", () -> new MachineBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get(), 2));
+    public static final RegistryObject<Block> MOONSILVER_MECHANICAL_PRESS = block("moonsilver_mechanical_press", () -> new MachineBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get(), 3));
     @SuppressWarnings("ConstantConditions")
     public static final RegistryObject<BlockEntityType<HearthSmelterBlockEntity>> HEARTH_SMELTER_BE = BLOCK_ENTITIES.register("hearth_smelter",
             () -> BlockEntityType.Builder.of(HearthSmelterBlockEntity::new, HEARTH_SMELTER.get(), IRON_HEARTH_SMELTER.get(),
                     EMBERBRASS_HEARTH_SMELTER.get(), MOONSILVER_HEARTH_SMELTER.get()).build(null));
     @SuppressWarnings("ConstantConditions")
     public static final RegistryObject<BlockEntityType<MechanicalPressBlockEntity>> MECHANICAL_PRESS_BE = BLOCK_ENTITIES.register("mechanical_press",
-            () -> BlockEntityType.Builder.of(MechanicalPressBlockEntity::new, MECHANICAL_PRESS.get()).build(null));
+            () -> BlockEntityType.Builder.of(MechanicalPressBlockEntity::new, MECHANICAL_PRESS.get(), IRON_MECHANICAL_PRESS.get(),
+                    EMBERBRASS_MECHANICAL_PRESS.get(), MOONSILVER_MECHANICAL_PRESS.get()).build(null));
     public static final RegistryObject<MenuType<SmelterMenu>> SMELTER_MENU = MENUS.register("hearth_smelter", () -> IForgeMenuType.create(SmelterMenu::new));
     public static final RegistryObject<MenuType<PressMenu>> PRESS_MENU = MENUS.register("mechanical_press", () -> IForgeMenuType.create(PressMenu::new));
 

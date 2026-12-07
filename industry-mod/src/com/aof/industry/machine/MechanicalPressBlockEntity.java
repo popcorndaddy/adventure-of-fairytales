@@ -90,18 +90,34 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
         double newRate = amount;
         if (starting || !working || newRate != rate) { working = true; rate = newRate; syncToClients(); }
         if (progress >= time) {
-            int[] pick = current.assignment(inputs(), items.get(DIE));
-            ItemStack result = current.result().copy();
-            for (int k = 0; k < pick.length; k++) items.get(pick[k]).shrink(current.inputs().get(k).count());
-            if (current.needsDie()) {
-                ItemStack die = items.get(DIE);
-                if (die.hurt(1, level.random, null)) { die.shrink(1); die.setDamageValue(0); }
+            // one stroke presses up to the tier's batch (1/3/5/7), as long as inputs, die, output room and fuel allow
+            int batch = BATCH[getBlockState().getBlock() instanceof MachineBlock b ? Math.min(3, b.tier()) : 0];
+            double perItem = time * Upgrade.fuelRate(upgrades(Upgrade.SPEED), upgrades(Upgrade.EFFICIENCY)) / Upgrade.workRate(upgrades(Upgrade.SPEED));
+            PressingRecipe r = current;
+            for (int n = 0; n < batch; n++) {
+                if (n > 0) {                                    // extra items: same recipe still matches, and fuel pays for them
+                    if (!r.matches(inputs(), items.get(DIE)) || !fits(r.result()) || burnLeft < perItem) break;
+                    burnLeft -= perItem;
+                }
+                pressOnce(r);
             }
-            ItemStack out = items.get(OUT);
-            if (out.isEmpty()) items.set(OUT, result); else out.grow(result.getCount());
             progress = 0;
             syncToClients();
         }
+    }
+
+    public static final int[] BATCH = {1, 3, 5, 7};
+
+    private void pressOnce(PressingRecipe r) {
+        int[] pick = r.assignment(inputs(), items.get(DIE));
+        ItemStack result = r.result().copy();
+        for (int k = 0; k < pick.length; k++) items.get(pick[k]).shrink(r.inputs().get(k).count());
+        if (r.needsDie()) {
+            ItemStack die = items.get(DIE);
+            if (die.hurt(1, level.random, null)) { die.shrink(1); die.setDamageValue(0); }
+        }
+        ItemStack out = items.get(OUT);
+        if (out.isEmpty()) items.set(OUT, result); else out.grow(result.getCount());
     }
 
     @Override public void serverTick() {
@@ -204,7 +220,7 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
     }
     @Override public boolean canTakeItemThroughFace(int i, ItemStack s, Direction d) { return d == Direction.DOWN && i == OUT; }
 
-    @Override protected Component getDefaultName() { return Component.translatable("block.aof_industry.mechanical_press"); }
+    @Override protected Component getDefaultName() { return getBlockState().getBlock().getName(); }
     @Override protected AbstractContainerMenu createMenu(int id, Inventory inv) { return new PressMenu(id, inv, this, data); }
 
     @Override protected void saveAdditional(CompoundTag tag) { super.saveAdditional(tag); tag.putDouble("Progress", progress); }
