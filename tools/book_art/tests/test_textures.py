@@ -3,7 +3,7 @@ from PIL import Image
 from tools.book_art import textures
 
 SIZES = {"cover.png": (632, 408), "cover_closed.png": (340, 420), "spread.png": (584, 360),
-         "ribbon.png": (40, 24), "seal.png": (36, 36), "dropcap.png": (44, 44),
+         "ribbon.png": (48, 32), "seal.png": (36, 36), "dropcap.png": (44, 44),
          "divider.png": (180, 12), "arrow_next.png": (36, 20), "arrow_prev.png": (36, 20)}
 
 def _build(tmp_path):

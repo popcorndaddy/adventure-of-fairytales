@@ -24,3 +24,14 @@ def load(role: str, gui_px: int) -> ImageFont.FreeTypeFont:
 def measure(text: str, role: str, gui_px: int = 10) -> int:
     """Width of `text` in GUI px."""
     return round(load(role, gui_px).getlength(text) / DENSITY)
+
+
+def load_px(role: str, real_line_px: int) -> ImageFont.FreeTypeFont:
+    """The same face sized for a line `real_line_px` screen pixels tall (used when drawing at screen resolution)."""
+    return _load_px(role, int(real_line_px))
+
+
+@lru_cache(maxsize=None)
+def _load_px(role, px):
+    name, mult = _FACES[role]
+    return ImageFont.truetype(str(_DIR / name), round(px * mult))

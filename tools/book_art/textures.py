@@ -293,14 +293,14 @@ def spread(seed):
 # ---------- ribbon, ornaments ----------
 def ribbon(seed, color=(140, 32, 40)):
     """A silk ribbon tab, pointing right, with a forked (swallowtail) end. Tinted per section in code."""
-    w, h = 40, 24
+    w, h = 48, 32
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    notch = 7
+    notch = 9
     d.polygon([(0, 2), (w - 1, 2), (w - 1 - notch, h // 2), (w - 1, h - 3), (0, h - 3)], fill=color + (255,))
     a = np.asarray(img, np.float32)
     y = np.arange(h)[:, None].astype(np.float32)
-    shade = 0.78 + 0.35 * np.exp(-((y - 8) ** 2) / 10) - 0.18 * np.clip((y - 14) / 8, 0, 1)
+    shade = 0.78 + 0.35 * np.exp(-((y - 10) ** 2) / 14) - 0.2 * np.clip((y - 18) / 10, 0, 1)
     a[..., :3] *= shade[..., None]
     rng = _rng(seed, 9)
     a[..., :3] *= (1 + (rng.random((h, w)) - 0.5) * 0.06)[..., None]
