@@ -16,12 +16,25 @@ def recolour(im, ramp):
             if a and (r, g, b) in src: px[x, y] = RAMPS[ramp][src[(r, g, b)]] + (a,)
     return o
 
+def rivets(im):
+    """Iron-bound: rows of round-headed rivets (lit top-left, shadowed below) so grey trim still stands off a grey body."""
+    o = im.copy(); px = o.load(); R = RAMPS["iron"]
+    for y in range(1, 16, 4):
+        for x in range(1, 16, 4):
+            if not px[x, y][3]: continue
+            px[x, y] = R[7] + (255,)
+            if y + 1 < 16: px[x, y + 1] = R[1] + (255,)
+            if x + 1 < 16: px[x + 1, y] = R[4] + (255,)
+    return o
+
 def textures():
     base = {"brass": machines.TEX["brass"], "band": machines.TEX["band"]}
     out = {}
     for tier, ramp in TIER_RAMP.items():
         out[f"machine_brass_{tier}"] = recolour(base["brass"], ramp)
         out[f"machine_brass_band_{tier}"] = recolour(base["band"], ramp)
+        if tier == "iron":
+            out[f"machine_brass_{tier}"] = rivets(out[f"machine_brass_{tier}"]); out[f"machine_brass_band_{tier}"] = rivets(out[f"machine_brass_band_{tier}"])
     return out
 
 def preview(path):
@@ -29,7 +42,8 @@ def preview(path):
     shots = []
     for tier in [None] + list(TIER_RAMP):
         if tier:
-            machines.TEX["brass"] = recolour(base["brass"], TIER_RAMP[tier]); machines.TEX["band"] = recolour(base["band"], TIER_RAMP[tier])
+            t = textures()
+            machines.TEX["brass"] = t[f"machine_brass_{tier}"]; machines.TEX["band"] = t[f"machine_brass_band_{tier}"]
         shots.append((machines.render(machines.smelter(True)), machines.render(machines.press(9, "raw", None) if False else machines.press(0, "flat", None))))
         machines.TEX.update(base)
     w, h = shots[0][0].width, shots[0][0].height
