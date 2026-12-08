@@ -470,6 +470,46 @@ The frame cost is measured with spark next to 50 working presses.
    - add Steel (Stage II) and Runesteel (Stage IV);
    - Moonsilver stays the precision and Resonance metal.
 
+## 11a. Owner's answers (2026-12-08)
+
+1. **Universal recipes, owner's words:** "any mod with the capability to make one of our items should have that ability in its respective categories and JEI should also show that." That goes well beyond Create and Mekanism; see §7a.
+2. **Network access:** the owner asked how to turn it on. Steps were given in chat; it is owner-controlled, and a new chat picks up the change.
+3. **Testing in game:** "just ask ahead of time in between phases or when something needs to be tested". It depends on whether the owner is at the PC and has usage left. **Rule: ask before every in-game test or recording.**
+4. **Alloy Crucible:** approved, "as long as everything has a direct purpose and use."
+5. **Metals:** approved. Emberbrass, Steel and Runesteel; Moonsilver stays. "I enjoy having custom ores and steels."
+
+## 7a. Universal recipe coverage (replaces the Mekanism-only idea)
+
+A scan of the pack's 342 jars found these **processing categories that can make or use metals, ores, dusts, plates and crystals**. Our items join each one where it makes sense:
+
+| Mod | Categories found in the pack (recipe count) | Our items |
+|---|---|---|
+| Create | crushing 217, milling 240, pressing 39, mixing 1406, splashing 53, cutting 34, sequenced_assembly 353, deploying 112, filling 35, haunting 23, item_application 40 | ores → crushed; plates; alloys by heated mixing; washing; assembly of clockwork parts |
+| Tinkers' Construct | melting 534, ore_melting 94, casting table 477 / basin 149, alloy 22, material 235 | molten Emberbrass, Steel, Moonsilver and Runesteel; casting ingots and plates. Possibly Moonsilver as a tool material (to judge on balance) |
+| Mekanism (recipes shipped by other mods) | crushing 50, enriching 48 | its ore chain, data only, with a `mod_loaded` condition |
+| Mystical Agriculture | infusion 219, reprocessor 142 | Emberstone and Moonsilver seeds and essence, if that fits the pack's balance |
+| Productive Bees | centrifuge 427, bee_conversion 114 | Emberstone and Moonsilver bees (configurable bees) |
+| Ars Nouveau | crush 26, imbuement, enchanting_apparatus 76 | crushing; Resonance crystal imbuement |
+| Farmer's Delight | cutting 223 | the cutting board for our wooden parts |
+| Alchemistry, Hexerei, Iron's Spells | combiner, mixing cauldron, alchemist cauldron | only where an item really fits |
+
+**How it's built:**
+
+- **Tags first.** Every item gets the standard tags: `forge:ores/…`, `forge:raw_materials/…`, `forge:ingots/…`, `forge:nuggets/…`, `forge:dusts/…`, `forge:plates/…`, `forge:gears/…`, `forge:storage_blocks/…`. Many mods' tag-driven recipes then pick our items up with no extra work.
+- **Exported recipes.**
+  - A generator (`tools/industry_data/interop.py`) writes each mod's recipe format for our items.
+  - Each recipe carries a `forge:mod_loaded` condition, so nothing loads when that mod is missing.
+  - They are real recipes in that mod's own category, so **JEI shows them there automatically**.
+- **Imported recipes: our machines run other mods' recipes.**
+  - A reload listener reads foreign recipe files (for example `create:crushing`, `mekanism:crushing`, `tconstruct:ore_melting`) as plain data, following their conditions. We don't need to compile against those mods.
+  - An adapter accepts a recipe only if our machine can meet every requirement it has (heat, fluid, catalyst, time, byproducts).
+  - JEI lists our machine as a catalyst only for the recipes it accepted.
+- **Checks on the bench server:**
+  - every exported recipe loads in the full pack;
+  - none fails when its mod is missing;
+  - no output doubles twice, for example crushing in one mod and then washing in another;
+  - the balance rule holds: no route beats the owner-approved late-game ×2/×3 chain.
+
 ## 12. Handoff
 
 ```
