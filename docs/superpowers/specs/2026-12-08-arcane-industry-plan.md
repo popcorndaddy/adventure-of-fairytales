@@ -1,5 +1,8 @@
 # AOF: Storage and Industry, the Arcane Industry expansion (audit and plan)
 
+> **SUPERSEDED 2026-12-08.** Owner: "Completely start this idea over and erase any idea you had before." Replaced by `docs/industrial-fantasy-directive.md` and `2026-12-08-industrial-fantasy-design-bible.md`. Kept only as history.
+
+
 Date: 2026-12-08. Status: **plan only. Owner (2026-12-08): "I just want a plan and ideas before anything moves forward." Nothing below is built.**
 Source: the owner's "Arcane Industry — Lead Game Design & Development Directive" (pasted 2026-12-08).
 Owner ruling (2026-12-08): "This is something that will clearly be a part of the AOF: Storage and Industry mod."

@@ -1,5 +1,8 @@
 # AOF: Storage and Industry: the full content roster (ideas, not approved to build)
 
+> **SUPERSEDED 2026-12-08.** Owner: "Completely start this idea over and erase any idea you had before." Replaced by `docs/industrial-fantasy-directive.md` and `2026-12-08-industrial-fantasy-design-bible.md`. Kept only as history.
+
+
 Date: 2026-12-08. Status: **ideas only.** Owner: "I just want a plan and ideas before anything moves forward."
 
 Owner's direction, verbatim:
