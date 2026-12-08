@@ -11,6 +11,9 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.22.4
+**Screen fixes.** Storage and Industry 1.1.3. The bigger Hearth Smelters' screens no longer overlap: the down arrows stop short of the output slots, the seven columns have room between them, and the lane count moved to the Inventory line. The Sorting Crate screen no longer shows a stray strip of slot edges above the green row.
+
 ## New in 1.22.3
 **JEI and the Adventure Book now cover Storage and Industry.** Storage and Industry 1.1.2, Buddies & Bosses 1.27.2.
 - **JEI:** the Mechanical Press has its own recipe tab (inputs, die, result and time), and every press and smelter tier shows up as a place to make its recipes. Each ink colour is its own item, the ink, glow ink and stamp-inking recipes appear as examples, and so does dyeing the Tuning Fork. Crates, the fork, Reach and Speed, the smelters, the presses, the Stamp and ink all have info pages (press U on them).

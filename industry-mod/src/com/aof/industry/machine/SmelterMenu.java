@@ -21,7 +21,7 @@ import static com.aof.industry.machine.HearthSmelterBlockEntity.*;
  */
 public final class SmelterMenu extends MachineMenu {
     public static final int A_IN_X = 56, A_IN_Y = 17, A_FUEL_Y = 53, A_OUT_X = 116, A_OUT_Y = 35;
-    public static final int B_X = 34, B_STEP = 19, B_IN_Y = 15, B_OUT_Y = 53, B_FUEL_X = 10, B_FUEL_Y = 35;
+    public static final int B_X = 30, B_STEP = 20, B_IN_Y = 15, B_OUT_Y = 53, B_FUEL_X = 8, B_FUEL_Y = 35;
     private final List<Slot> laneInB = new ArrayList<>(), laneOutB = new ArrayList<>();
     private Slot inA, outA, fuelA, fuelB;
 

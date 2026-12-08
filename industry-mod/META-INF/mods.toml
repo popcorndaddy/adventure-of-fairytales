@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="aof_industry"
-version="1.1.2"
+version="1.1.3"
 displayName="AOF: Storage and Industry"
 authors="Adventures of Fairytale"
 description='''Fuel-powered machines, new ores and an upgrade system for the Adventures of Fairytale pack. Standalone: it works with other mods through tags and standard item faces.'''

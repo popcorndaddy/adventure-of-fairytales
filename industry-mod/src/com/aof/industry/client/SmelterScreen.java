@@ -26,12 +26,15 @@ public final class SmelterScreen extends MachineScreen<SmelterMenu> {
             int x = B_X + l * B_STEP;
             slotFrame(g, x, B_IN_Y);
             slotFrame(g, x, B_OUT_Y);
-            arrowDown(g, x + 2, 33, l < menu.lanes() ? menu.progress(l) : 0);
+            arrowDown(g, x + 2, 32, l < menu.lanes() ? menu.progress(l) : 0);   // 32-51: between the input frame and the output frame
         }
     }
 
     @Override protected void renderLabels(GuiGraphics g, int mx, int my) {
         super.renderLabels(g, mx, my);
-        if (menu.columns()) g.drawString(font, Component.translatable("gui.aof_industry.lanes_short", menu.lanes()), 8, 56, 0x404040, false);
+        if (menu.columns()) {                                    // on the Inventory label's line, right-aligned, clear of every slot
+            Component c = Component.translatable("gui.aof_industry.lanes_short", menu.lanes());
+            g.drawString(font, c, imageWidth - 8 - font.width(c), inventoryLabelY, 0x404040, false);
+        }
     }
 }

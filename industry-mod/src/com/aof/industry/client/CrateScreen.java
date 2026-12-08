@@ -41,7 +41,7 @@ public final class CrateScreen extends AbstractContainerScreen<CrateMenu> {
         int x = leftPos, y = topPos, rows = menu.rows;
         // title strip and the inbox rows, then one more row for the unsure row (with the 4px gap drawn as plain panel)
         g.blit(CHEST, x, y, 0, 0, imageWidth, 17 + rows * 18);
-        g.blit(CHEST, x, y + 17 + rows * 18, 0, 17 + 5 * 18 - 4, imageWidth, 4);                 // a slot-free strip of panel
+        g.blit(CHEST, x, y + 17 + rows * 18, 0, 4, imageWidth, 4);                                // plain panel (from beside the title)
         g.blit(CHEST, x, y + 21 + rows * 18, 0, 17, imageWidth, 18);                             // one row of slots
         g.blit(CHEST, x, y + menu.invY - 14, 0, 126, imageWidth, 96);                            // label gap + player inventory
         int uy = y + 18 + rows * 18 + 4;
