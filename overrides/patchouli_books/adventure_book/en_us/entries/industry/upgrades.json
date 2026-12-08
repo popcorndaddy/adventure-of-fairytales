@@ -1,0 +1,34 @@
+{
+	"name": "Upgrades",
+	"icon": "aof_industry:speed_upgrade",
+	"category": "patchouli:industry",
+	"sortnum": 4,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "Every machine has a tab on the side of its screen. Click it to open the upgrade panel.$(br2)$(li)$(l)Speed$(): 1.5 times faster each, up to four, but it eats fuel faster.$(li)$(l)Efficiency$(): makes fuel last longer, up to four."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)$(l)Auto-output$(): pushes finished items into the chest or machine beside it.$(li)$(l)Reach$(): for Sorting Crates only. Each one widens a gathering crate's pull by four blocks.$(br2)Speed works in crates too."
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "aof_industry:upgrade_frame",
+			"recipe2": "aof_industry:speed_upgrade",
+			"anchor": "upgrade_frame"
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "aof_industry:efficiency_upgrade",
+			"recipe2": "aof_industry:output_upgrade",
+			"anchor": "efficiency_upgrade"
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "aof_industry:reach_upgrade",
+			"anchor": "reach_upgrade"
+		}
+	]
+}

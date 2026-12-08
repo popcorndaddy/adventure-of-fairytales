@@ -72,5 +72,7 @@
   "tooltip.aof_buddies.stamp.inked_glow": "Glowing %s ink, %s stamps left",
   "tooltip.aof_buddies.ink": "Craft with a Stamp to ink it.",
   "message.aof_buddies.stamp.dry": "The stamp is dry",
-  "message.aof_buddies.stamp.removed": "Mark removed"
+  "message.aof_buddies.stamp.removed": "Mark removed",
+  "jei.aof_buddies.info.stamp": "Ink it first: put the Stamp and a jar of ink in a crafting grid. One inking makes 64 marks.\n\nRight-click any chest, barrel or other container and a small mark appears exactly where you clicked. Leafy won't take anything from it or put anything in it. Sneak-right-click wipes the mark off.",
+  "jei.aof_buddies.info.ink": "Ink sac + any dye + a glass bottle makes a jar of ink in that colour. Add a glow ink sac for ink that glows in the dark.\n\nPut a jar in a crafting grid with a Stamp to ink it."
 }

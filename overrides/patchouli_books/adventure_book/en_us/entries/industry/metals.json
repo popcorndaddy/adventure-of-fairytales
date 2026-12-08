@@ -1,0 +1,42 @@
+{
+	"name": "New Metals",
+	"icon": "aof_industry:raw_emberstone",
+	"category": "patchouli:industry",
+	"sortnum": 0,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "Two metals here never made it into the old smiths' books."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)Emberstone$() lies deep, mostly in deepslate between y -48 and 16, flecked with a faint orange glow. Crushed in a Mechanical Press it gives $(l)ember dust$(), and nearly everything else on these pages starts with that."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)Moonsilver$() only turns up high in the mountains, above y 80: pale blue specks in the stone. Smelt it like iron.$(br2)$(l)Emberbrass$() isn't mined at all. The press alloys it from two copper ingots, a gold ingot and a pinch of ember dust, two ingots at a time."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "aof_industry:raw_emberstone",
+			"text": "Crush it in a press for ember dust.",
+			"link_recipe": true,
+			"anchor": "raw_emberstone"
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "aof_industry:raw_moonsilver",
+			"text": "Smelt it into ingots.",
+			"link_recipe": true,
+			"anchor": "raw_moonsilver"
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "aof_industry:emberbrass_ingot",
+			"text": "Pressed from copper, gold and ember dust.",
+			"link_recipe": true,
+			"anchor": "emberbrass_ingot"
+		}
+	]
+}

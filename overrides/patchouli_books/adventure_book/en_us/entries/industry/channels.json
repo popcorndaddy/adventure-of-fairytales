@@ -1,0 +1,30 @@
+{
+	"name": "Crate Channels",
+	"icon": "aof_industry:moonsilver_tuning_fork",
+	"category": "patchouli:industry",
+	"sortnum": 6,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "Moonsilver crates can share one inventory, however far apart they are, as long as they're in the same dimension."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Dye the prongs of a $(l)Moonsilver Tuning Fork$() in a crafting grid: the first dye colours the left prong, the second the right. A water bucket washes them both off."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Then right-click a Moonsilver crate with it. Every crate of yours on the same two colours shares what's inside, so put one by your mine, one by your farm and one at home."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Red and blue is a different channel from blue and red. The colours show as two gems on the crate's lid. Sneak-right-click takes a crate off its channel, and a crate must be empty before you move it to another."
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "aof_industry:moonsilver_tuning_fork",
+			"anchor": "moonsilver_tuning_fork"
+		}
+	]
+}

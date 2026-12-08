@@ -1,0 +1,42 @@
+{
+	"name": "Mechanical Press",
+	"icon": "aof_industry:mechanical_press",
+	"category": "patchouli:industry",
+	"sortnum": 1,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "The press takes up to three ingredients. What comes out depends on the $(l)die$() you give it, or on having none.$(br2)$(li)$(l)Crushing die$(): raw emberstone into ember dust."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)$(l)Plate die$(): an iron, Emberbrass or Moonsilver ingot into a plate.$(li)$(l)Gear die$(): two Emberbrass ingots into a gear.$(li)$(l)Wire die$(): a Moonsilver ingot into two wires; two wires into a spring."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)$(l)No die$(): ember dust and coal into two Ember Charges, or copper, gold and ember dust into Emberbrass."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Dies wear out, one use per item. It burns anything a furnace does; an Ember Charge lasts longest. Hoppers fill it from the top, fuel it from the sides and empty it from the bottom.$(br2)Press $(l)U$() on any of these in your inventory to see the press recipes for it."
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "aof_industry:mechanical_press",
+			"anchor": "mechanical_press"
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "aof_industry:crushing_die",
+			"recipe2": "aof_industry:plate_die",
+			"anchor": "crushing_die"
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "aof_industry:gear_die",
+			"recipe2": "aof_industry:wire_die",
+			"anchor": "gear_die"
+		}
+	]
+}

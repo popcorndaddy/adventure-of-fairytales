@@ -1,0 +1,41 @@
+{
+	"name": "Sorting Crates",
+	"icon": "aof_industry:sorting_crate",
+	"category": "patchouli:industry",
+	"sortnum": 5,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "A Sorting Crate is Leafy's inbox. Tip your haul in the top or sides and he carries each thing to the chest it belongs in. Anything he isn't sure about waits in the green bottom row."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "He searches 32 blocks around his home, 10 up or down. Keep the crate somewhere handy instead? Right-click it with his staff and he'll remember it, and fetch from it as long as it's loaded.$(br2)$(li)$(l)Wooden$(): 54 slots, one upgrade."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)$(l)Iron-bound$(): 81 slots, two upgrades. Iron-bound crates that touch become one depot: when one fills up, the rest goes into the next.$(li)$(l)Emberbrass$(): 108 slots, three upgrades. It picks up dropped items within four blocks."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)$(l)Moonsilver$(): 135 slots, four upgrades, and it can share its inventory with other Moonsilver crates.$(br2)Empty a crate before you break it. Its upgrades stay with it, but the items fall out."
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "aof_industry:sorting_crate",
+			"anchor": "sorting_crate"
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "aof_industry:iron_sorting_crate",
+			"recipe2": "aof_industry:emberbrass_sorting_crate",
+			"anchor": "iron_sorting_crate"
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "aof_industry:moonsilver_sorting_crate",
+			"anchor": "moonsilver_sorting_crate"
+		}
+	]
+}

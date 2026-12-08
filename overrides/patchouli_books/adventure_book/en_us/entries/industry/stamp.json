@@ -1,0 +1,26 @@
+{
+	"name": "Keeping Leafy Out",
+	"icon": "aof_buddies:stamp",
+	"category": "patchouli:industry",
+	"sortnum": 7,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "Some chests are for a purpose, and you don't want Leafy tidying them. Stamp them."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Make $(l)ink$() from an ink sac, any dye and a glass bottle. Add a glow ink sac and the ink glows in the dark. Put the ink and a $(l)Stamp$() in a crafting grid to ink it."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Right-click any chest, barrel or other container and a small mark appears exactly where you clicked. Leafy won't take from it or put anything in it. One inking lasts 64 stamps, and the colours are yours to sort by.$(br2)Sneak-right-click wipes a mark off."
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "aof_buddies:stamp",
+			"anchor": "stamp"
+		}
+	]
+}

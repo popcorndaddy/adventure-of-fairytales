@@ -1,0 +1,43 @@
+{
+	"name": "Bigger Machines",
+	"icon": "aof_industry:moonsilver_hearth_smelter",
+	"category": "patchouli:industry",
+	"sortnum": 3,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "Smelters, presses and Sorting Crates all come in four tiers: the plain one, then $(l)Iron-bound$(), $(l)Emberbrass$() and $(l)Moonsilver$()."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "You build each tier in a crafting table with the one before it in the middle, the old machine wrapped in the new metal. A crate keeps its upgrades when you do; a machine drops them when you break it, so put them back afterwards.$(br2)$(li)Smelters: 1, 3, 5, then 7 lanes."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)Presses: 1, 3, 5, then 7 items each stroke. Every item still wears the die and burns its own share of fuel.$(li)Crates: see the Sorting Crates page."
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "aof_industry:iron_hearth_smelter",
+			"recipe2": "aof_industry:emberbrass_hearth_smelter",
+			"anchor": "iron_hearth_smelter"
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "aof_industry:moonsilver_hearth_smelter",
+			"anchor": "moonsilver_hearth_smelter"
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "aof_industry:iron_mechanical_press",
+			"recipe2": "aof_industry:emberbrass_mechanical_press",
+			"anchor": "iron_mechanical_press"
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "aof_industry:moonsilver_mechanical_press",
+			"anchor": "moonsilver_mechanical_press"
+		}
+	]
+}

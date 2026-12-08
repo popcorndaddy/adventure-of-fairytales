@@ -11,6 +11,11 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.22.3
+**JEI and the Adventure Book now cover Storage and Industry.** Storage and Industry 1.1.2, Buddies & Bosses 1.27.2.
+- **JEI:** the Mechanical Press has its own recipe tab (inputs, die, result and time), and every press and smelter tier shows up as a place to make its recipes. Each ink colour is its own item, the ink, glow ink and stamp-inking recipes appear as examples, and so does dyeing the Tuning Fork. Crates, the fork, Reach and Speed, the smelters, the presses, the Stamp and ink all have info pages (press U on them).
+- **Adventure Book:** a new chapter, Storage and Industry: the new metals, the Mechanical Press and its dies, the Hearth Smelter, bigger machines (tiers), upgrades, Sorting Crates, crate channels, and keeping Leafy out with the Stamp, with the crafting recipes on the pages.
+
 ## New in 1.22.2
 **The Cave Dweller, rebuilt.** Buddies & Bosses 1.27.1. He's rebuilt from scratch to match his Meshy model: the mouth is open all the way down his throat again, his fingers, claws and teeth are their real thickness instead of fat lumps, the holes are gone and his texture is twice as sharp. His eyes now glow white inside their purple rims. Same size, same animations, same fight.
 

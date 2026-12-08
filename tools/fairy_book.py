@@ -25,6 +25,7 @@ CATS = [
     ('travel', 'Travel and Storage', 'Getting around and keeping your things.', 'waystones:waystone'),
     ('food', 'Food and Fishing', "Farmer's Delight, its add-ons, Aquaculture and Tide.", 'farmersdelight:cooking_pot'),
     ('crafting', 'Tinkers and Create', 'Tools that grow with you, and machines.', 'tconstruct:pickaxe'),
+    ('industry', 'Storage and Industry', 'Emberstone, Moonsilver, the press, the smelter and Sorting Crates.', 'aof_industry:mechanical_press'),
     ('bees', 'Bees', 'Productive Bees, Mystical Bees and the Bumblezone.', 'minecraft:honeycomb'),
     ('villages', 'Villages and Exploring', 'Bounties, traders, dungeons, structures and archaeology.', 'minecraft:bell'),
     ('gear', 'Weapons and Armor', 'Where your gear comes from and how to improve it.', 'minecraft:iron_sword'),
@@ -254,6 +255,89 @@ A Blaze Burner needs a blaze. Right-click one with an empty burner.
 """, [spot('create:brass_ingot'), craft('create:crafting/kinetics/deployer', 'create:crafting/kinetics/mechanical_arm'),
       craft('create:crafting/kinetics/belt_connector', 'create:crafting/kinetics/depot')],
       maps=['create:brass_ingot', 'create:deployer', 'create:depot', 'create:blaze_burner'], sort=3)
+
+# ================================================================ STORAGE AND INDUSTRY (AOF: Storage and Industry)
+entry('industry', 'metals', 'New Metals', 'aof_industry:raw_emberstone', """
+Two metals here never made it into the old smiths' books.
+
+$(l)Emberstone$() lies deep, mostly in deepslate between y -48 and 16, flecked with a faint orange glow. Crushed in a Mechanical Press it gives $(l)ember dust$(), and nearly everything else on these pages starts with that.
+
+$(l)Moonsilver$() only turns up high in the mountains, above y 80: pale blue specks in the stone. Smelt it like iron.
+
+$(l)Emberbrass$() isn't mined at all. The press alloys it from two copper ingots, a gold ingot and a pinch of ember dust, two ingots at a time.
+""", [spot('aof_industry:raw_emberstone', 'Crush it in a press for ember dust.'), spot('aof_industry:raw_moonsilver', 'Smelt it into ingots.'),
+      spot('aof_industry:emberbrass_ingot', 'Pressed from copper, gold and ember dust.')], sort=0)
+entry('industry', 'press', 'Mechanical Press', 'aof_industry:mechanical_press', """
+The press takes up to three ingredients. What comes out depends on the $(l)die$() you give it, or on having none.
+
+$(li)$(l)Crushing die$(): raw emberstone into ember dust.
+$(li)$(l)Plate die$(): an iron, Emberbrass or Moonsilver ingot into a plate.
+$(li)$(l)Gear die$(): two Emberbrass ingots into a gear.
+$(li)$(l)Wire die$(): a Moonsilver ingot into two wires; two wires into a spring.
+$(li)$(l)No die$(): ember dust and coal into two Ember Charges, or copper, gold and ember dust into Emberbrass.
+
+Dies wear out, one use per item. It burns anything a furnace does; an Ember Charge lasts longest. Hoppers fill it from the top, fuel it from the sides and empty it from the bottom.
+
+Press $(l)U$() on any of these in your inventory to see the press recipes for it.
+""", [craft('aof_industry:mechanical_press'), craft('aof_industry:crushing_die', 'aof_industry:plate_die'),
+      craft('aof_industry:gear_die', 'aof_industry:wire_die')], sort=1)
+entry('industry', 'smelter', 'The Hearth Smelter', 'aof_industry:hearth_smelter', """
+A furnace that grows with you. To start with it smelts exactly like a furnace, one item at a time.
+
+Each bigger tier smelts more side by side: three, five, then seven lanes at once. Every lane runs at the same speed, so a Moonsilver smelter does seven furnaces' work.
+
+Hoppers work the same as on the press: items in the top, fuel in the sides, results out of the bottom.
+""", [craft('aof_industry:hearth_smelter')], sort=2)
+entry('industry', 'tiers', 'Bigger Machines', 'aof_industry:moonsilver_hearth_smelter', """
+Smelters, presses and Sorting Crates all come in four tiers: the plain one, then $(l)Iron-bound$(), $(l)Emberbrass$() and $(l)Moonsilver$().
+
+You build each tier in a crafting table with the one before it in the middle, the old machine wrapped in the new metal. A crate keeps its upgrades when you do; a machine drops them when you break it, so put them back afterwards.
+
+$(li)Smelters: 1, 3, 5, then 7 lanes.
+$(li)Presses: 1, 3, 5, then 7 items each stroke. Every item still wears the die and burns its own share of fuel.
+$(li)Crates: see the Sorting Crates page.
+""", [craft('aof_industry:iron_hearth_smelter', 'aof_industry:emberbrass_hearth_smelter'), craft('aof_industry:moonsilver_hearth_smelter'),
+      craft('aof_industry:iron_mechanical_press', 'aof_industry:emberbrass_mechanical_press'), craft('aof_industry:moonsilver_mechanical_press')], sort=3)
+entry('industry', 'upgrades', 'Upgrades', 'aof_industry:speed_upgrade', """
+Every machine has a tab on the side of its screen. Click it to open the upgrade panel.
+
+$(li)$(l)Speed$(): 1.5 times faster each, up to four, but it eats fuel faster.
+$(li)$(l)Efficiency$(): makes fuel last longer, up to four.
+$(li)$(l)Auto-output$(): pushes finished items into the chest or machine beside it.
+$(li)$(l)Reach$(): for Sorting Crates only. Each one widens a gathering crate's pull by four blocks.
+
+Speed works in crates too.
+""", [craft('aof_industry:upgrade_frame', 'aof_industry:speed_upgrade'), craft('aof_industry:efficiency_upgrade', 'aof_industry:output_upgrade'),
+      craft('aof_industry:reach_upgrade')], sort=4)
+entry('industry', 'crates', 'Sorting Crates', 'aof_industry:sorting_crate', """
+A Sorting Crate is Leafy's inbox. Tip your haul in the top or sides and he carries each thing to the chest it belongs in. Anything he isn't sure about waits in the green bottom row.
+
+He searches 32 blocks around his home, 10 up or down. Keep the crate somewhere handy instead? Right-click it with his staff and he'll remember it, and fetch from it as long as it's loaded.
+
+$(li)$(l)Wooden$(): 54 slots, one upgrade.
+$(li)$(l)Iron-bound$(): 81 slots, two upgrades. Iron-bound crates that touch become one depot: when one fills up, the rest goes into the next.
+$(li)$(l)Emberbrass$(): 108 slots, three upgrades. It picks up dropped items within four blocks.
+$(li)$(l)Moonsilver$(): 135 slots, four upgrades, and it can share its inventory with other Moonsilver crates.
+
+Empty a crate before you break it. Its upgrades stay with it, but the items fall out.
+""", [craft('aof_industry:sorting_crate'), craft('aof_industry:iron_sorting_crate', 'aof_industry:emberbrass_sorting_crate'),
+      craft('aof_industry:moonsilver_sorting_crate')], sort=5)
+entry('industry', 'channels', 'Crate Channels', 'aof_industry:moonsilver_tuning_fork', """
+Moonsilver crates can share one inventory, however far apart they are, as long as they're in the same dimension.
+
+Dye the prongs of a $(l)Moonsilver Tuning Fork$() in a crafting grid: the first dye colours the left prong, the second the right. A water bucket washes them both off. Then right-click a Moonsilver crate with it. Every crate of yours on the same two colours shares what's inside, so put one by your mine, one by your farm and one at home.
+
+Red and blue is a different channel from blue and red. The colours show as two gems on the crate's lid. Sneak-right-click takes a crate off its channel, and a crate must be empty before you move it to another.
+""", [craft('aof_industry:moonsilver_tuning_fork')], sort=6)
+entry('industry', 'stamp', 'Keeping Leafy Out', 'aof_buddies:stamp', """
+Some chests are for a purpose, and you don't want Leafy tidying them. Stamp them.
+
+Make $(l)ink$() from an ink sac, any dye and a glass bottle. Add a glow ink sac and the ink glows in the dark. Put the ink and a $(l)Stamp$() in a crafting grid to ink it.
+
+Right-click any chest, barrel or other container and a small mark appears exactly where you clicked. Leafy won't take from it or put anything in it. One inking lasts 64 stamps, and the colours are yours to sort by.
+
+Sneak-right-click wipes a mark off.
+""", [craft('aof_buddies:stamp')], sort=7)
 
 # ================================================================ BEES
 entry('bees', 'productive', 'Productive Bees', 'minecraft:beehive', """

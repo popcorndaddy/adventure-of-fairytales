@@ -1,0 +1,22 @@
+{
+	"name": "The Hearth Smelter",
+	"icon": "aof_industry:hearth_smelter",
+	"category": "patchouli:industry",
+	"sortnum": 2,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "A furnace that grows with you. To start with it smelts exactly like a furnace, one item at a time."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Each bigger tier smelts more side by side: three, five, then seven lanes at once. Every lane runs at the same speed, so a Moonsilver smelter does seven furnaces' work.$(br2)Hoppers work the same as on the press: items in the top, fuel in the sides, results out of the bottom."
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "aof_industry:hearth_smelter",
+			"anchor": "hearth_smelter"
+		}
+	]
+}
