@@ -8,3 +8,8 @@ preview/run/
 preview/death/
 preview/v2_look.png
 *.blend
+out_smooth/
+cave_dweller_smooth.bbmodel
+preview/smooth/*
+!preview/smooth/compare.png
+!preview/smooth/face.png

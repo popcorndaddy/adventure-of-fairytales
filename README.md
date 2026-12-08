@@ -11,6 +11,9 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.22.2
+**The Cave Dweller, rebuilt.** Buddies & Bosses 1.27.1. He's rebuilt from scratch to match his Meshy model: the mouth is open all the way down his throat again, his fingers, claws and teeth are their real thickness instead of fat lumps, the holes are gone and his texture is twice as sharp. His eyes now glow white inside their purple rims. Same size, same animations, same fight.
+
 ## New in 1.22.1
 **Rivets on every machine.** Storage and Industry 1.1.1. The Hearth Smelter and Mechanical Press, in all four tiers, now have round-headed rivets on their trim in their own metal (brass, iron, emberbrass, moonsilver), so the whole family matches the crates.
 
