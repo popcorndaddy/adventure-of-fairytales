@@ -141,7 +141,7 @@ def build(seed=31):
                     if d < hw(z, y): w.put(x, y, z, None)
                     elif w.get(x, y, z) or y < GY: w.put(x, y, z, r.choice(['pris_d', V('minecraft:deepslate'), V('minecraft:tuff'), V('minecraft:deepslate')]))
                 if d < hw(z, deep):
-                    w.put(x, deep - 1, z, V('minecraft:magma_block') if r.random() < .3 else V('minecraft:basalt'))
+                    w.put(x, deep - 1, z, V('minecraft:ochre_froglight') if r.random() < .14 else V('minecraft:basalt') if r.random() < .6 else V('minecraft:blackstone'))   # glows like magma, no bubbles or burns
                     for y in range(0, deep - 1): w.put(x, y, z, V('minecraft:basalt'))
     # glowing seams and crystals on the trench walls
     for z in range(S):

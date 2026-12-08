@@ -1,6 +1,6 @@
 # AOF: Storage and Industry, the Arcane Industry expansion (audit and plan)
 
-Date: 2026-12-08. Status: **plan, waiting for the owner's approval. Nothing below is built yet.**
+Date: 2026-12-08. Status: **plan only. Owner (2026-12-08): "I just want a plan and ideas before anything moves forward." Nothing below is built.**
 Source: the owner's "Arcane Industry — Lead Game Design & Development Directive" (pasted 2026-12-08).
 Owner ruling (2026-12-08): "This is something that will clearly be a part of the AOF: Storage and Industry mod."
 So this expands `aof_industry`; it is not a new mod.
@@ -100,7 +100,7 @@ One job per material (the owner's rule: "many materials, each with its own job")
 | Machine Press | **Keep (exists)** | |
 | Alloy Crucible | **Merged into the press** | Owner: "a press combines ingredients" |
 | Mechanical Cutter | **Cut** | The press dies already make gears, wire and plates; Create's saw covers the rest |
-| Pulverizer | **Cut** | No ore doubling (owner ruling); the press already crushes Emberstone |
+| Pulverizer | **Keep, late game (Stage III, Duskiron, rotation only)** | Owner allowed late-game doubling, 2026-12-08 |
 | **Assembly Table → Artificer's Bench** | **Keep, new (Stage III)** | **Hands-on, step-by-step assembly**: place a core, then strike it with a hammer or set a part in a socket, step by step, and you see the item build on the bench. This is how precision and arcane parts are made |
 | Material Infuser + Runic Attuner + Essence Condenser | **Merged into one: the Runic Attuner (Stage IV)** | Gives a Moonsilver part an attunement (Binding, Reach, Warmth, Swiftness). The magic comes from a Resonance Crystal, Ars Source or Iron's mana: one machine, several ways to feed it |
 | Reclaimer | **Later (Stage III, low priority)** | Gives back 50% of a crafted part's materials. Useful, but not part of the identity |
@@ -158,7 +158,18 @@ The components are cut down to the few that each have a clear job.
 
 Every compat class sits in `compat/<mod>/` and is touched only after a `ModList.isLoaded` check. The bench runs once with the mod and once without.
 
-## 9. Decisions only the owner can make
+## 9. Owner's answers (2026-12-08)
+
+- **Power:** the press runs on **fuel or rotation** (our own wheel or crank, or Create's shafts). The smelter stays fuel-only.
+- **Ore doubling:** **allowed in the late game.** This replaces the earlier no-doubling ruling for Stage III and later.
+  - Plan: a **Pulverizer**, built on a Duskiron frame and driven by rotation only.
+  - It turns 1 raw ore into 2 dusts, which smelt into 2 ingots.
+  - Early game stays at 1:1, so mining still matters.
+  - It doesn't stack with other doubling mods' outputs: dusts only smelt, so they can't be fed back in.
+- **Name:** keep "AOF: Storage and Industry"; "Arcane Engineering" is its magic tier.
+- **Plan approval:** not yet. Ideas only for now.
+
+## 9a. The original questions
 
 1. **Power.**
    - Approved rule: "fuel is power".
@@ -193,7 +204,7 @@ Every compat class sits in `compat/<mod>/` and is touched only after a `ModList.
 | Scope (this is months of work) | One milestone at a time, each released on its own. Ideas that are cut go in the cut list below |
 
 ## Cut list (not now; kept so nothing is lost)
-- Mechanical Cutter and Pulverizer.
+- Mechanical Cutter.
 - Sprite; Spellbound Cog.
 - Custom Iron's spells: Binding Hand, Arcane Pulse and the rest. They come only if the M4 hooks feel thin.
 - AE2 crafting-endpoint code.
