@@ -5,6 +5,36 @@ Source: the owner's "Arcane Industry — Lead Game Design & Development Directiv
 Owner ruling (2026-12-08): "This is something that will clearly be a part of the AOF: Storage and Industry mod."
 So this expands `aof_industry`; it is not a new mod.
 
+
+## 0. Direction change (owner, 2026-12-08). This replaces section 7's constructs.
+
+Owner's words:
+- "the machines are 'sentient' with magic involved, like floating things moving itself around and working on its own with magic sources"
+- "a huge combination and compliment to sophisticated storage, AE2, mekanism, and mostly create. A stand alone mod that uses the best parts of all of these."
+- "The creatures should be 'workable' and 'useful' but apart of the buddies and bosses mod. Not a requirement."
+
+The proposal (ideas only; nothing is approved to build):
+- **Awakening.** Machines start out mechanical (Stages I–II). Installing an **Animus Core** awakens one: its parts float and move by themselves, it reaches nearby linked storage with spectral hands, pulls its own inputs and puts away its own outputs. The machine is its own logistics.
+- **Anima, the one magic power.**
+  - It flows as visible motes.
+  - Sources: Resonance Crystals, Ember heat at a low rate, Ars Source jars, and Iron's mana cast into a Wellspring.
+  - Without Anima, an awakened machine falls asleep and goes back to ordinary mechanical work.
+- **Conductor's Baton.** It grows out of the Tuning Fork. The player directs the machines with it: point at a crate, then at a machine, and the machine learns that job. Commanding works through magic, never through menus of wires.
+- **Personality through behaviour.** Machines idle, hum, doze when there's no work, perk up when you come near, and struggle visibly when they're starved or blocked. They never speak.
+- **The Workshop Heart.** It replaces the Loom. A keystone defines one workshop, and awakened machines inside it share needs.
+  - **Request an item and the workshop makes it.** Machines learn recipes when you show them once, then pass items to each other through the air.
+  - AE2-style autocrafting, but physical and visible.
+- **What we take from each mod:**
+  - **Create:** visible motion, and rotation as power (accepted).
+  - **Mekanism:** tiers, upgrades, and a staged ore chain with late-game multipliers (doubling is allowed).
+  - **Sophisticated Storage:** awakened crates that keep themselves sorted and restacked, and pull stray items in from their neighbours.
+  - **AE2:** search, requests and autocrafting, through the Workshop Heart.
+  - All of these are complements: their blocks work beside ours.
+  - AE2 and Mekanism aren't in the pack today. Either they get added, or they stay inspiration only.
+- **Creatures move to Buddies & Bosses** (Grasper, Courier, Wisp; Leafy as foreman).
+  - They're optional, useful helpers for the early and mid game, before awakening.
+  - They find machines through tags and item faces, so the industry mod never requires them.
+
 ---
 
 ## 1. Audit: what exists today (industry 1.1.3, pack 1.22.6)
