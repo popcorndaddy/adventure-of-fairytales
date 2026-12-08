@@ -11,6 +11,9 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.22.6
+**The Cave Dweller is switched off for now.** Buddies & Bosses 1.27.4. It no longer spawns on its own anywhere (not naturally, not in new chunks, not from spawners or structures) until its model and textures are reworked. Nothing of it was removed: it, its spawn egg and `/summon` still work for testing.
+
 ## New in 1.22.5
 **Bosses take your knights seriously, and Leafy knows a boss when he sees one.** Buddies & Bosses 1.27.3.
 - Bosses now treat hired knights the way they treat players. Twice a second a boss weighs everyone fighting it, players and hired knights alike, by how much damage they've done to it lately and how close they are, and goes after the biggest threat. It won't flip back and forth: the one it's already fighting gets an edge, and it changes targets at most every 3 seconds.

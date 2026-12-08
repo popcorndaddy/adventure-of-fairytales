@@ -30,6 +30,14 @@ public final class CaveDwellers {
     public static final RegistryObject<Item> CAVE_DWELLER_SPAWN_EGG = BuddiesMod.ITEMS.register("cave_dweller_spawn_egg",
             () -> new ForgeSpawnEggItem(CAVE_DWELLER, 0x5a0f14, 0xd8c8b8, new Item.Properties()));
 
+    /**
+     * Switched off for now (owner, 2026-12-08: "until we can fix him he doesn't need to be spawning"). While false the
+     * Cave Dweller never spawns by itself: not naturally, not with new chunks, not from spawners or structures. Nothing
+     * of him is removed: the entity, model, textures, sounds, spawn egg and /summon all still work for testing.
+     * Set back to true once his model and textures are fixed.
+     */
+    public static final boolean SPAWNING = false;
+
     /** Called from the mod constructor, before the registers are attached, so the entries above exist in time. */
     public static void init(IEventBus modBus) {
         modBus.addListener(CaveDwellers::attributes);
@@ -42,6 +50,7 @@ public final class CaveDwellers {
 
     private static void spawns(SpawnPlacementRegisterEvent e) {
         e.register(CAVE_DWELLER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                CaveDwellerEntity::canSpawn, SpawnPlacementRegisterEvent.Operation.REPLACE);
+                (type, level, reason, pos, rand) -> SPAWNING && CaveDwellerEntity.canSpawn(type, level, reason, pos, rand),
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
     }
 }

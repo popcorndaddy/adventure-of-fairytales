@@ -89,6 +89,19 @@ public final class LeafyCommand {
                             ctx.getSource().sendSuccess(() -> Component.literal(out.isEmpty() ? "nothing" : out), false);
                             return 1;
                         })))
+                .then(Commands.literal("spawncheck").requires(src -> src.hasPermission(2))   // for testing: the game's own spawn rule, 40 tries
+                        .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+                        .then(Commands.argument("reason", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
+                            var pos = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(ctx, "pos");
+                            var reason = net.minecraft.world.entity.MobSpawnType.valueOf(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "reason").toUpperCase(java.util.Locale.ROOT));
+                            var lv = ctx.getSource().getLevel();
+                            int ok = 0;
+                            for (int i = 0; i < 40; i++)
+                                if (net.minecraft.world.entity.SpawnPlacements.checkSpawnRules(com.aof.buddies.cavedweller.CaveDwellers.CAVE_DWELLER.get(), lv, reason, pos, lv.getRandom())) ok++;
+                            int n = ok;
+                            ctx.getSource().sendSuccess(() -> Component.literal("cave_dweller allowed " + n + "/40 (" + reason + ")"), false);
+                            return 1;
+                        }))))
                 .then(Commands.literal("stamps").requires(src -> src.hasPermission(2)).executes(ctx -> {
                     StringBuilder sb = new StringBuilder("marks:");
                     com.aof.buddies.stamp.StampStore.get(ctx.getSource().getLevel()).all().forEach((l, m) -> {
