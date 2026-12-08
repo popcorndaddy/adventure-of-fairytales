@@ -71,6 +71,24 @@ public final class LeafyCommand {
                             ctx.getSource().sendSuccess(() -> Component.literal(ok ? "stamped, left " + com.aof.buddies.stamp.StampItem.left(st) : "the stamp is dry (or not a container)"), false);
                             return ok ? 1 : 0;
                         }))))))))
+                .then(Commands.literal("boss").requires(src -> src.hasPermission(2))      // for testing: who each boss near here is after, and Leafy's state
+                        .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).executes(ctx -> {
+                            var pos = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(ctx, "pos");
+                            var lv = ctx.getSource().getLevel();
+                            StringBuilder sb = new StringBuilder();
+                            for (var m : lv.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, new net.minecraft.world.phys.AABB(pos).inflate(48),
+                                    b -> com.aof.buddies.courier.VillageLetters.counts(b))) {
+                                var t = m.getTarget();
+                                sb.append("[boss ").append(net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(m.getType()))
+                                  .append(" target=").append(t == null ? "none" : !t.getTags().isEmpty() ? String.join(",", t.getTags()) : t.getType().toShortString())
+                                  .append(" threat=").append(com.aof.buddies.world.BossThreat.describe(m)).append("] ");
+                            }
+                            for (var l : lv.getEntitiesOfClass(LeafyTravelerEntity.class, new net.minecraft.world.phys.AABB(pos).inflate(48)))
+                                sb.append("[leafy hiding=").append(l.isHiding()).append("] ");
+                            String out = sb.toString();
+                            ctx.getSource().sendSuccess(() -> Component.literal(out.isEmpty() ? "nothing" : out), false);
+                            return 1;
+                        })))
                 .then(Commands.literal("stamps").requires(src -> src.hasPermission(2)).executes(ctx -> {
                     StringBuilder sb = new StringBuilder("marks:");
                     com.aof.buddies.stamp.StampStore.get(ctx.getSource().getLevel()).all().forEach((l, m) -> {

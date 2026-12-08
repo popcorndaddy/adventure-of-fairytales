@@ -169,6 +169,10 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     private boolean threatened() {
         AABB box = getBoundingBox().inflate(isHiding() ? 4.5 : 3.0, 2.0, isHiding() ? 4.5 : 3.0);
         if (!level().getEntitiesOfClass(LivingEntity.class, box, e -> e instanceof Enemy && e.isAlive() && !(e instanceof TamableAnimal)).isEmpty()) return true;
+        // bosses: many aren't "monsters" to the game, and they're big, so he watches for them from further off (edge to edge)
+        AABB far = getBoundingBox().inflate(isHiding() ? 12 : 9, 4, isHiding() ? 12 : 9);
+        if (!level().getEntitiesOfClass(LivingEntity.class, far, e -> e.isAlive() && com.aof.buddies.world.BossThreat.isBoss(e)
+                && !(e instanceof TamableAnimal t && t.isTame())).isEmpty()) return true;
         if (isTame()) return false;
         // wild ones only trust someone who comes up slowly (sneaking)
         double r = isHiding() ? 5.0 : 4.0;

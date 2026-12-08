@@ -102,6 +102,9 @@ public class KnightEntity extends PathfinderMob {
                 .add(Attributes.ATTACK_DAMAGE, 5).add(Attributes.FOLLOW_RANGE, 32).add(Attributes.ARMOR, 2).add(Attributes.KNOCKBACK_RESISTANCE, .3);
     }
 
+    /** Hired by a player (a sworn sword following someone). */
+    public boolean hired() { return owner != null; }
+
     public Kind kind() {
         EntityType<?> t = getType();
         return t == BuddiesMod.DESERTER.get() ? Kind.DESERTER : t == BuddiesMod.SWORN_KNIGHT.get() ? Kind.SWORN : Kind.ERRANT;
@@ -134,7 +137,8 @@ public class KnightEntity extends PathfinderMob {
             targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, KnightEntity.class, 10, true, false, e -> ((KnightEntity) e).kind() != Kind.DESERTER));
         } else {
             targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Mob.class, 10, true, false,
-                    e -> (e instanceof Enemy && !(e instanceof Creeper) && !(e instanceof KnightEntity)) || (e instanceof KnightEntity k && k.kind() == Kind.DESERTER)));
+                    e -> (e instanceof Enemy && !(e instanceof Creeper) && !(e instanceof KnightEntity)) || (e instanceof KnightEntity k && k.kind() == Kind.DESERTER)
+                            || (hired() && com.aof.buddies.world.BossThreat.isBoss(e))));   // a hired sword stands with you against bosses too
         }
     }
 

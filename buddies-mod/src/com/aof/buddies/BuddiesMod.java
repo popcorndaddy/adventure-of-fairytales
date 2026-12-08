@@ -147,6 +147,7 @@ public class BuddiesMod {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.courier.Errands());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.courier.QuestRelay());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.courier.VillageLetters());
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.world.BossThreat());   // bosses fight hired knights like players
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.courier.DragonNames());
         // classes: Choose Your Path
         com.aof.buddies.classes.ClassNetwork.register();

@@ -59,7 +59,7 @@ public final class VillageLetters {
 
     static boolean isDragon(String id) { return id.equals("iceandfire:fire_dragon") || id.equals("iceandfire:ice_dragon") || id.equals("iceandfire:lightning_dragon"); }
 
-    static boolean counts(LivingEntity e) {
+    public static boolean counts(LivingEntity e) {
         if (e instanceof net.minecraft.world.entity.player.Player) return false;
         if (e instanceof TamableAnimal t && t.isTame()) return false;
         String id = String.valueOf(net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(e.getType()));

@@ -11,6 +11,12 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.22.5
+**Bosses take your knights seriously, and Leafy knows a boss when he sees one.** Buddies & Bosses 1.27.3.
+- Bosses now treat hired knights the way they treat players. Twice a second a boss weighs everyone fighting it, players and hired knights alike, by how much damage they've done to it lately and how close they are, and goes after the biggest threat. It won't flip back and forth: the one it's already fighting gets an edge, and it changes targets at most every 3 seconds.
+- Hired knights now attack bosses too (before, they only went for ordinary monsters).
+- Leafy hides from bosses. Many bosses aren't "monsters" as far as the game is concerned, so he didn't notice them; now he watches for them from further off, since they're big.
+
 ## New in 1.22.4
 **Screen fixes.** Storage and Industry 1.1.3. The bigger Hearth Smelters' screens no longer overlap: the down arrows stop short of the output slots, the seven columns have room between them, and the lane count moved to the Inventory line. The Sorting Crate screen no longer shows a stray strip of slot edges above the green row.
 
