@@ -11,6 +11,9 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.22.7
+**Fixed: "Connection Lost … because "player" is null" when joining a world.** Buddies & Bosses 1.27.5. Two helper libraries other mods use to send data (Resourceful Lib and Platform) could pass that data on a split second before your player existed, which crashed the connection. Bigger worlds lost that race more often. Buddies now holds any such data until your player exists, then passes it on, so joining no longer fails.
+
 ## New in 1.22.6
 **The Cave Dweller is switched off for now.** Buddies & Bosses 1.27.4. It no longer spawns on its own anywhere (not naturally, not in new chunks, not from spawners or structures) until its model and textures are reworked. Nothing of it was removed: it, its spawn egg and `/summon` still work for testing.
 

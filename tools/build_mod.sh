@@ -11,7 +11,7 @@ set -euo pipefail
 MOD=$(realpath "$1"); OUT=$(realpath -m "$2"); TC=${TC:-/home/claude/gk_tc}; W=$(mktemp -d)
 CP="$(cat $TC/cp.txt):$(ls $TC/moj/*.jar | tr '\n' ':')$TC/stubs/classes:$(find $TC/lib -name 'mixin*.jar' -o -name 'joml*.jar' -o -name 'lwjgl-glfw*.jar' -o -name 'lwjgl-3*.jar' | tr '\n' ':')"
 mkdir -p $W/classes $W/pkg
-javac -nowarn --release 17 -cp "$CP" -d $W/classes $(find $MOD/src -name '*.java')
+javac -nowarn --release 17 -cp "$CP${EXTRA_CP:+:$EXTRA_CP}" -d $W/classes $(find $MOD/src -name '*.java')
 cp -r $W/classes/. $W/pkg/; cp -r $MOD/res/. $W/pkg/; cp -r $MOD/META-INF $W/pkg/
 (cd $W/pkg && zip -qr $W/mod-moj.jar .)
 L=""; for j in $TC/moj/*.jar; do L="$L --lib $j"; done          # every moj jar as --lib, or inherited fields stay unmapped

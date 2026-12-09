@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.aof.buddies.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": ["PlatformPacketMixin", "ResourcefulPacketMixin"],
+  "injectors": { "defaultRequire": 0 }
+}
