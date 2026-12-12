@@ -1,0 +1,10 @@
+{
+  "conditions": [{"type": "forge:item_exists", "item": "aof_buddies:book_of_creatures"}],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {"item": "minecraft:book"},
+    {"item": "minecraft:green_dye"},
+    {"item": "minecraft:gold_nugget"}
+  ],
+  "result": {"item": "aof_buddies:book_of_creatures"}
+}

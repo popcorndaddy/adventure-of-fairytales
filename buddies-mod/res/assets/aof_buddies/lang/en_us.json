@@ -74,5 +74,10 @@
   "message.aof_buddies.stamp.dry": "The stamp is dry",
   "message.aof_buddies.stamp.removed": "Mark removed",
   "jei.aof_buddies.info.stamp": "Ink it first: put the Stamp and a jar of ink in a crafting grid. One inking makes 64 marks.\n\nRight-click any chest, barrel or other container and a small mark appears exactly where you clicked. Leafy won't take anything from it or put anything in it. Sneak-right-click wipes the mark off.",
-  "jei.aof_buddies.info.ink": "Ink sac + any dye + a glass bottle makes a jar of ink in that colour. Add a glow ink sac for ink that glows in the dark.\n\nPut a jar in a crafting grid with a Stamp to ink it."
+  "jei.aof_buddies.info.ink": "Ink sac + any dye + a glass bottle makes a jar of ink in that colour. Add a glow ink sac for ink that glows in the dark.\n\nPut a jar in a crafting grid with a Stamp to ink it.",
+  "item.aof_buddies.book_of_creatures": "Book of Creatures",
+  "tooltip.aof_buddies.book_of_creatures": "Field notes on everything you meet",
+  "message.aof_buddies.book.glimpsed": "New page in your Book of Creatures: %s",
+  "message.aof_buddies.book.studied": "Your notes on the %s are filling in",
+  "message.aof_buddies.book.befriended": "The %s's page is complete"
 }
