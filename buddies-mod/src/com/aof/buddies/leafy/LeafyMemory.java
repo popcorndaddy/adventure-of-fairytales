@@ -25,6 +25,8 @@ public class LeafyMemory extends SavedData {
     public static CarryTracker tracker(Level level) { return TRACKERS.computeIfAbsent(level, l -> new CarryTracker()); }
 
     public Long home(String key) { return homes.get(key); }
+    /** Everything taught so far (read-only); the creature mind copies it into each player's sorting rules. */
+    public Map<String, Long> homes() { return java.util.Collections.unmodifiableMap(homes); }
     public void learn(String key, long pos) { homes.put(key, pos); setDirty(); }
     public int forget(String idPrefix) {
         int before = homes.size();
