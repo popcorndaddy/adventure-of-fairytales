@@ -1,0 +1,49 @@
+// Cave Dweller: the deep caves' hunter. Patient, territorial and hungry.
+{
+  "entity": "aof_buddies:cave_dweller",
+  "name": "Cave Dweller",
+  "family": "underdark",
+  "traits": {
+    "aggression":     [0.7, 1.0],
+    "passivity":      [0.0, 0.15],
+    "curiosity":      [0.3, 0.6],
+    "eagerness":      [0.5, 0.8],
+    "sociability":    [0.0, 0.1],
+    "independence":   [0.85, 1.0],
+    "confidence":     [0.65, 0.95],
+    "fearfulness":    [0.05, 0.3],
+    "playfulness":    [0.0, 0.1],
+    "intelligence":   [0.4, 0.7],
+    "territoriality": [0.7, 1.0],
+    "patience":       [0.5, 0.9],
+    "protectiveness": [0.0, 0.2],
+    "loyalty":        [0.0, 0.05]
+  },
+  "interpret": { "patience": "stalk", "territoriality": "scream", "curiosity": "sniff" },
+  "instincts": ["predator", "hunting", "territorial", "environmental_adaptation"],
+  "emotions": ["alertness", "anger", "anticipation", "fear", "frustration", "confidence", "curiosity", "satisfaction"],
+  "needs": { "hunger": 0.06, "energy": 0.01, "territory": 0.08 },
+  "habitat": {
+    "biomes": ["#minecraft:is_overworld"], "time": "any", "light": [0, 3], "elevation": [-64, 40],
+    "terrain": ["stone", "deepslate"], "rest": "dead_end", "discomfort": ["sunlight", "bright_light"],
+    "enrichment": []
+  },
+  "diet": { "type": "carnivore", "primary": ["#forge:raw_meat"], "secondary": [], "treats": [], "favorites": [], "harmful": [], "taming": [] },
+  "social": { "structure": "solitary", "group": [1, 1], "hierarchy": false, "shares": [] },
+  "modules": ["predator", "territorial"],
+  "capabilities": [],
+  "weights": {
+    "territory": { "radius": 14 },
+    "stalk": { "players": 1.0 }
+  },
+  "guide": {
+    "description": "Something long and pale crawls on all fours through the deepest caves. It hears you long before you see it, rears up to scream when you trespass, and comes on fast.",
+    "danger": "high",
+    "role": "Deep cave hunter",
+    "activity": "Always, far from light",
+    "abilities": ["Darkening scream", "Double claw slam"],
+    "strengths": ["Fast in tunnels", "Hard to scare"],
+    "weaknesses": ["Avoids bright light", "Backs off when badly hurt"],
+    "facts": ["It warns before it attacks. Back away from the scream and it may let you go."]
+  }
+}

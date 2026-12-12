@@ -1,0 +1,13 @@
+package com.aof.buddies.mind;
+
+import java.util.UUID;
+
+/**
+ * What the mind wants the body to do now. The adapter carries it out with the creature's capabilities
+ * (path to the target, play the animation, open the chest...). {@code action} is a verb such as "hide", "flee",
+ * "follow", "stalk", "warn", "attack", "sort", "greet", "wander", "rest"; species verbs ("peek", "circle") are allowed.
+ */
+public record Intent(String action, UUID target, double speed, String behaviour) {
+    public static final Intent IDLE = new Intent("idle", null, 0, "none");
+    public boolean is(String a) { return action.equals(a); }
+}

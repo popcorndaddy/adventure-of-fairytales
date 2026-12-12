@@ -1,0 +1,378 @@
+import com.aof.buddies.mind.*;
+import com.aof.buddies.mind.sort.*;
+import com.aof.buddies.mind.sort.ItemFacts.Kind;
+
+import java.nio.file.*;
+import java.util.*;
+
+/** Tests for the creature mind (no Minecraft needed). Prints PASS/FAIL per check; exits 1 on any failure. */
+public class MindTest {
+    static int pass, fail;
+    static void check(String name, boolean ok, Object... detail) {
+        if (ok) { pass++; System.out.println("PASS " + name); }
+        else { fail++; System.out.println("FAIL " + name + (detail.length > 0 ? "  " + Arrays.toString(detail) : "")); }
+    }
+
+    static SpeciesRegistry reg = new SpeciesRegistry();
+    static SpeciesProfile leafy, dweller;
+    static final UUID OWNER = new UUID(1, 1), STRANGER = new UUID(2, 2), ZOMBIE = new UUID(3, 3), KIN = new UUID(4, 4);
+
+    public static void main(String[] a) throws Exception {
+        Path dir = Paths.get(a.length > 0 ? a[0] : "buddies-mod/res/data/aof_buddies/aof_species");
+        Map<String, String> src = new LinkedHashMap<>();
+        try (var s = Files.list(dir)) {
+            for (Path p : s.sorted().toList()) if (p.toString().endsWith(".json"))
+                src.put("aof_buddies:" + p.getFileName().toString().replace(".json", ""), Files.readString(p));
+        }
+        int good = reg.load(src);
+        reg.lastLog().forEach(l -> System.out.println("  species log: " + l));
+        check("species files load cleanly", good == src.size() && reg.lastLog().stream().noneMatch(l -> l.startsWith("ERROR")), good, src.size());
+        leafy = reg.get("aof_buddies:leafy_traveler").orElseThrow();
+        dweller = reg.get("aof_buddies:cave_dweller").orElseThrow();
+        check("lookup by entity", reg.forEntity("aof_buddies:cave_dweller").isPresent());
+
+        species(); personality(); emotionsAndNeeds(); memory(); provenance(); persistence();
+        scenarios(); arbiter(); social(); guide(); classifier(); resolver(); learning();
+
+        System.out.println(pass + " passed, " + fail + " failed");
+        if (fail > 0) System.exit(1);
+    }
+
+    // ------------------------------------------------------------------ species
+    static void species() {
+        // a broken species is refused and the old one kept
+        var r = new SpeciesRegistry();
+        r.load(Map.of("t:x", "{ \"traits\": {\"aggression\":[0.2,0.4]}, \"emotions\":[\"fear\"], \"modules\":[\"prey\"], \"guide\": {\"description\":\"A test.\", \"danger\":\"low\"} }"));
+        check("minimal species loads", r.get("t:x").isPresent(), r.lastLog());
+        r.load(Map.of("t:x", "{ \"traits\": {\"aggresion\":[0.2,0.4]}, \"emotions\":[\"fear\"], \"guide\": {\"description\":\"A test.\"} }"));
+        check("typo in a trait is an error", r.lastLog().stream().anyMatch(l -> l.contains("unknown trait \"aggresion\"")), r.lastLog());
+        check("previous version kept after a bad reload", r.get("t:x").isPresent() && r.get("t:x").get().has(Instinct.PREY) == false && r.get("t:x").get().traits.containsKey(Trait.AGGRESSION));
+        r.load(Map.of("t:y", "{ \"emotions\":[\"curiosity\"], \"modules\":[\"prey\", \"flying\"], \"guide\": {\"description\":\"x\"} }"));
+        check("prey without fear and unknown module are errors", r.get("t:y").isEmpty()
+                && r.lastLog().stream().anyMatch(l -> l.contains("prey module needs the fear emotion"))
+                && r.lastLog().stream().anyMatch(l -> l.contains("unknown module \"flying\"")), r.lastLog());
+        r.load(Map.of("t:z", "{ \"emotions\":[\"fear\"], \"guide\": {\"description\":\"x\"}, }"));
+        check("JSON syntax error reported with a line", r.lastLog().stream().anyMatch(l -> l.contains("t:z") && l.toLowerCase().contains("line")), r.lastLog());
+    }
+
+    // ------------------------------------------------------------------ personality
+    static void personality() {
+        boolean inside = true; Set<Long> distinct = new HashSet<>();
+        for (int i = 0; i < 200; i++) {
+            Personality p = Personality.generate(leafy, i);
+            for (var e : leafy.traits.entrySet()) {
+                double v = p.get(e.getKey());
+                if (v < e.getValue()[0] - 1e-9 || v > e.getValue()[1] + 1e-9) inside = false;
+            }
+            distinct.add(Math.round(p.get(Trait.FEARFULNESS) * 1000));
+        }
+        check("personalities stay inside the species ranges", inside);
+        check("personalities differ between individuals", distinct.size() > 50, distinct.size());
+        check("same seed, same personality", Personality.generate(leafy, 42).get(Trait.CURIOSITY) == Personality.generate(leafy, 42).get(Trait.CURIOSITY));
+        Personality p = Personality.generate(leafy, 7);
+        double birth = p.birth(Trait.FEARFULNESS);
+        for (int i = 0; i < 1000; i++) p.drift(Trait.FEARFULNESS, 0.01);
+        check("drift is bounded", p.get(Trait.FEARFULNESS) <= Math.min(1, birth + Personality.MAX_DRIFT) + 1e-9, birth, p.get(Trait.FEARFULNESS));
+    }
+
+    // ------------------------------------------------------------------ feelings
+    static void emotionsAndNeeds() {
+        Mind m = Mind.create(leafy, new UUID(9, 9));
+        m.tick(0);
+        m.event(Event.of(Event.Kind.STARTLED, null), 0);
+        double f0 = m.feel(Emotion.FEAR);
+        for (long t = 10; t <= 1200; t += 10) m.tick(t);
+        check("fear rises when startled and settles back", f0 > 0.2 && m.feel(Emotion.FEAR) < f0 * 0.3, f0, m.feel(Emotion.FEAR));
+        Mind d = Mind.create(dweller, new UUID(9, 10));
+        d.emotions.add(Emotion.LONELINESS, 0.9);
+        check("a species ignores feelings it doesn't have", d.feel(Emotion.LONELINESS) == 0);
+        double h0 = m.need(Need.HUNGER);
+        for (long t = 1210; t <= 1210 + 12000; t += 10) m.tick(t);
+        check("needs grow over time", m.need(Need.HUNGER) > h0 + 0.1, h0, m.need(Need.HUNGER));
+        m.event(Event.of(Event.Kind.FED, OWNER, "minecraft:glow_berries"), 13300);
+        check("eating satisfies hunger", m.need(Need.HUNGER) < 0.15, m.need(Need.HUNGER));
+    }
+
+    // ------------------------------------------------------------------ memory
+    static void memory() {
+        Memory mem = new Memory();
+        for (int i = 0; i < 200; i++) mem.episodes.record("thing" + i, new UUID(0, i), i, 0.1 + (i % 10) / 20.0, 0, i * 10L);
+        check("episodes are bounded", mem.episodes.size() <= Memory.Episodes.CAPACITY, mem.episodes.size());
+        mem.episodes.record("hurt", ZOMBIE, 5, 0.7, -0.8, 100000);
+        mem.episodes.record("hurt", ZOMBIE, 5, 0.7, -0.8, 100100);
+        long hurts = mem.episodes.all().stream().filter(e -> e.kind.equals("hurt")).count();
+        check("repeated episodes merge", hurts == 1 && mem.episodes.all().stream().anyMatch(e -> e.kind.equals("hurt") && e.count == 2));
+        mem.relationships.keep(OWNER);
+        mem.relationships.adjust(OWNER, "player", 0, 0.5, 0.5, 0, 0);
+        for (int i = 0; i < 100; i++) mem.relationships.meet(new UUID(7, i), "creature", 1000 + i);
+        check("relationships are bounded and never forget the owner", mem.relationships.size() <= Memory.Relationships.CAPACITY && mem.relationships.get(OWNER) != null);
+        for (int i = 0; i < 40; i++) mem.places.note(i, "spot", 0.1, i);
+        mem.places.note(999, "home", 1, 50);
+        for (int i = 0; i < 40; i++) mem.places.note(100 + i, "spot", 0.1, 60 + i);
+        check("places are bounded and home is kept", mem.places.all().size() <= Memory.Places.CAPACITY && mem.places.find("home") != null);
+    }
+
+    static void provenance() {
+        Memory mem = new Memory();
+        mem.preferences.set("food", "berries", Provenance.PLAYER_RULE, 1, 0);
+        boolean replaced = mem.preferences.set("food", "apples", Provenance.OBSERVED, 1, 10);
+        check("an observation can't override the player's rule", !replaced && "berries".equals(mem.preferences.value("food")));
+        check("the player's correction overrides an observation", mem.preferences.set("spot", "a", Provenance.OBSERVED, 0.5, 0)
+                && mem.preferences.set("spot", "b", Provenance.PLAYER_CORRECTION, 0.5, 1) && "b".equals(mem.preferences.value("spot")));
+        check("player rule beats correction beats training", Provenance.PLAYER_RULE.mayReplace(Provenance.PLAYER_CORRECTION)
+                && !Provenance.PLAYER_TRAINING.mayReplace(Provenance.PLAYER_CORRECTION));
+    }
+
+    static void persistence() {
+        Mind m = Mind.create(leafy, new UUID(5, 5));
+        m.tick(0);
+        m.event(Event.of(Event.Kind.TAMED, OWNER), 0);
+        m.event(Event.of(Event.Kind.FED, OWNER, "minecraft:glow_berries"), 10);
+        m.memory.preferences.set("x", "y", Provenance.PLAYER_RULE, 1, 20);
+        m.memory.preferences.set("tmp", "z", Provenance.TEMPORARY, 1, 20);
+        m.assign("organize");
+        Tree t = m.save();
+        Mind back = Mind.load(leafy, new UUID(5, 5), t);
+        check("save/load keeps personality", back.trait(Trait.CURIOSITY) == m.trait(Trait.CURIOSITY));
+        check("save/load keeps owner, job and bond", OWNER.equals(back.owner()) && "organize".equals(back.assignment()) && back.regard(OWNER) > 0.3, back.regard(OWNER));
+        check("save/load keeps player rules, drops temporary", "y".equals(back.memory.preferences.value("x")) && back.memory.preferences.value("tmp") == null);
+        check("saving twice gives the same data", back.save().equals(t) || back.save().toString().equals(t.toString()));
+    }
+
+    // ------------------------------------------------------------------ scenarios: the same world, different minds
+    static Perception world(Percept... ps) {
+        var b = Perception.builder().at(12345).fact("health", 1).fact("players_near", 1);
+        for (Percept p : ps) b.see(p);
+        return b.build();
+    }
+
+    static Intent run(Mind m, Perception p, long from, long to) {
+        Intent last = Intent.IDLE;
+        for (long t = from; t <= to; t += 10) { if (m.wantsPerception(t)) m.perceive(p, t); last = m.tick(t); }
+        return last;
+    }
+
+    static Mind withTrait(SpeciesProfile sp, long seed, Trait t, double v, Trait t2, double v2) {
+        Map<Trait, Double> vals = new EnumMap<>(Trait.class);
+        Personality base = Personality.generate(sp, seed);
+        for (Trait x : Trait.values()) vals.put(x, base.get(x));
+        vals.put(t, v); vals.put(t2, v2);
+        return Mind.withPersonality(sp, new UUID(seed, seed), Personality.of(vals));
+    }
+
+    static void scenarios() {
+        Percept striding = Percept.of(Percept.Kind.PLAYER, STRANGER, "player", 3.5);
+        Mind wildLeafy = Mind.create(leafy, new UUID(11, 1));
+        Intent li = run(wildLeafy, world(striding), 0, 200);
+        check("a wild Leafy hides from a stranger striding up", li.is("hide_in_pack") || li.is("flee"), li, wildLeafy.debugLine());
+
+        Mind cave = Mind.create(dweller, new UUID(11, 2));
+        Perception trespass = world(Percept.of(Percept.Kind.PLAYER, STRANGER, "player", 9));
+        Intent ci = run(cave, trespass, 0, 200);
+        check("the Cave Dweller screams a warning at the same stranger", ci.is("scream"), ci, cave.debugLine());
+        cave.report(true, "warn", 200);
+        Intent ci2 = run(cave, trespass, 210, 400);
+        check("warned once, it drives out a trespasser who stays", ci2.is("attack") && "drive_out".equals(ci2.behaviour()), ci2, cave.debugLine());
+        Mind cave2 = Mind.create(dweller, new UUID(11, 5));
+        Intent ci3 = run(cave2, world(Percept.of(Percept.Kind.PLAYER, STRANGER, "player", 3)), 0, 200);
+        check("someone right on top of it is attacked without a warning", ci3.is("attack"), ci3, cave2.debugLine());
+        Mind cave3 = Mind.create(dweller, new UUID(11, 6));
+        Intent ci4 = run(cave3, world(Percept.of(Percept.Kind.PLAYER, STRANGER, "player", 30)), 0, 200);
+        check("outside its ground it stalks instead of warning", ci4.is("stalk"), ci4, cave3.debugLine());
+
+        Percept sneaking = striding.sneaking();
+        Mind curious = Mind.create(leafy, new UUID(11, 3));
+        Intent si = run(curious, world(Percept.of(Percept.Kind.PLAYER, STRANGER, "player", 7).sneaking()), 0, 300);
+        check("a sneaking player is watched, not fled from", si.is("peek") || si.is("investigate"), si, curious.debugLine());
+
+        // bold vs timid Leafy, both tamed, owner near, a zombie at 9 blocks
+        Percept zombie = Percept.of(Percept.Kind.HOSTILE, ZOMBIE, "minecraft:zombie", 9).withThreat(0.5);
+        Percept owner = Percept.of(Percept.Kind.OWNER, OWNER, "player", 5);
+        Mind bold = withTrait(leafy, 21, Trait.CONFIDENCE, 0.55, Trait.FEARFULNESS, 0.45);
+        Mind timid = withTrait(leafy, 22, Trait.CONFIDENCE, 0.1, Trait.FEARFULNESS, 0.9);
+        for (Mind m : List.of(bold, timid)) { m.tick(0); m.event(Event.of(Event.Kind.TAMED, OWNER), 0); m.assign("follow"); }
+        Intent bi = run(bold, world(owner, zombie), 0, 200), ti = run(timid, world(owner, zombie), 0, 200);
+        check("a timid Leafy is more frightened than a bold one", timid.threat() > bold.threat() * 1.3, bold.threat(), timid.threat());
+        check("bold and timid Leafies react differently", !bi.action().equals(ti.action()), bi, ti, bold.debugLine(), timid.debugLine());
+        System.out.println("  bold:  " + bold.debugLine());
+        System.out.println("  timid: " + timid.debugLine());
+        System.out.println("  wild:  " + wildLeafy.debugLine());
+        System.out.println("  cave:  " + cave.debugLine());
+
+        // a sorting Leafy is interrupted by a zombie and goes back to sorting
+        Mind worker = Mind.create(leafy, new UUID(11, 4));
+        worker.tick(0); worker.event(Event.of(Event.Kind.TAMED, OWNER), 0); worker.assign("organize");
+        Perception work = Perception.builder().at(1).fact("players_near", 1).see(Percept.of(Percept.Kind.OWNER, OWNER, "player", 6)).flag("sort_work").build();
+        Intent w1 = run(worker, work, 0, 200);
+        check("a tamed Leafy with work to do sorts", w1.is("sort"), w1, worker.debugLine());
+        Perception scare = Perception.builder().at(1).fact("players_near", 1).see(Percept.of(Percept.Kind.OWNER, OWNER, "player", 6)).flag("sort_work")
+                .see(Percept.of(Percept.Kind.HOSTILE, ZOMBIE, "minecraft:zombie", 4).withThreat(0.6)).build();
+        Intent w2 = run(worker, scare, 210, 300);
+        check("it breaks off to get safe when a zombie comes close", !w2.is("sort"), w2, worker.debugLine());
+        check("sorting waits on the resume stack", worker.arbiter().resumeStack().contains("sort"), worker.arbiter().resumeStack());
+        boolean resumedSort = false; Intent w3 = Intent.IDLE;
+        for (long t = 310; t <= 1200; t += 10) {
+            if (worker.wantsPerception(t)) worker.perceive(work, t);
+            w3 = worker.tick(t);
+            var tr = worker.arbiter().trace();
+            if (tr != null && "sort".equals(tr.chosen()) && tr.reason().contains("resum")) resumedSort = true;
+        }
+        check("once safe, it goes back to sorting", w3.is("sort"), w3, worker.debugLine());
+        check("it went back because sorting was waiting", resumedSort, worker.arbiter().trace().describe());
+    }
+
+    static void arbiter() {
+        // commitment: a slightly better idle option doesn't flip a running behaviour every decision
+        Mind m = Mind.create(leafy, new UUID(12, 1));
+        Perception calm = world(Percept.of(Percept.Kind.INTERESTING, null, "flower", 6));
+        String first = null; int switches = 0; String prev = null;
+        for (long t = 0; t <= 2000; t += 10) {
+            if (m.wantsPerception(t)) m.perceive(calm, t);
+            Intent i = m.tick(t);
+            if (prev != null && !prev.equals(i.behaviour())) switches++;
+            prev = i.behaviour();
+            if (first == null) first = prev;
+        }
+        check("behaviour doesn't flicker when nothing changes", switches <= 6, switches);
+        check("every decision has a readable reason", m.arbiter().trace() != null && !m.arbiter().trace().describe().isBlank(), m.arbiter().trace());
+    }
+
+    static void social() {
+        SocialBoard board = new SocialBoard();
+        Mind a = Mind.create(leafy, new UUID(13, 1)), b = Mind.create(leafy, new UUID(13, 2)), c = Mind.create(dweller, new UUID(13, 3));
+        check("a claim keeps other Leafies off a chest", board.claim("chest:1", a.id, 0, 200) && !board.claim("chest:1", b.id, 10, 200));
+        check("the claim runs out", board.claim("chest:1", b.id, 300, 200));
+        board.call(a, "danger", "zombie", 777, 0, 64, 0, 16, 100);
+        var heardNear = board.hear(b, 5, 64, 0, 0, 105);
+        var heardFar = board.hear(b, 50, 64, 0, 0, 105);
+        var heardOther = board.hear(c, 5, 64, 0, 0, 105);
+        check("kin nearby hear a danger call", heardNear.size() == 1);
+        check("kin far away don't", heardFar.isEmpty());
+        check("other species don't", heardOther.isEmpty());
+        SocialBoard.learn(b, heardNear, 105);
+        var place = b.memory.places.find("danger");
+        check("heard news is weaker than seeing it", place != null && place.confidence < 0.3, place == null ? null : place.confidence);
+        board.call(c, "danger", "x", 1, 0, 0, 0, 16, 110);
+        check("a species that shares nothing calls nothing", board.hear(Mind.create(dweller, new UUID(13, 4)), 0, 0, 0, 0, 111).isEmpty());
+    }
+
+    static void guide() {
+        var page = FieldGuideWriter.species(leafy, FieldGuideWriter.Knowledge.STUDIED);
+        String all = String.join(" ", page.paragraphs());
+        check("species page has a temperament line", all.contains("Most are"), all);
+        check("unknown species shows nothing", FieldGuideWriter.species(dweller, FieldGuideWriter.Knowledge.UNKNOWN).title().equals("???"));
+        Mind timid = withTrait(leafy, 31, Trait.FEARFULNESS, 0.9, Trait.CONFIDENCE, 0.1);
+        var ip = FieldGuideWriter.individual(timid, "Fern", 0);
+        String text = String.join(" ", ip.paragraphs());
+        check("individual page compares with its kind", text.startsWith("Fern is more") && text.contains("skittish") && text.contains("than most Leafy Travelers"), text);
+        System.out.println("  sample: " + all);
+        System.out.println("  sample: " + text);
+    }
+
+    // ------------------------------------------------------------------ sorting
+    static SemanticClassifier cls = new SemanticClassifier();
+    static String cat(ItemFacts f) { return cls.classify(f).category(); }
+
+    static void classifier() {
+        check("torch is lighting", cat(ItemFacts.of("torch").kind(Kind.TORCH).block(false).light(14).build()).equals("lighting"));
+        check("placeable pie is food", cat(ItemFacts.of("farmersdelight:apple_pie").block(false).build()).equals("food"));
+        check("cake is food", cat(ItemFacts.of("cake").kind(Kind.CAKE).block(false).build()).equals("food"));
+        check("potion is a potion even though drinkable", cat(ItemFacts.of("potion").kind(Kind.POTION).food().build()).equals("potions"));
+        check("enchanted book", cat(ItemFacts.of("enchanted_book").kind(Kind.ENCHANTED_BOOK).build()).equals("enchanted_books"));
+        check("spellbook is not an enchanted book", cat(ItemFacts.of("irons_spellbooks:gold_spell_book").tag("curios:spellbook").build()).equals("spellbooks"));
+        check("spell scroll is a spellbook", cat(ItemFacts.of("irons_spellbooks:scroll").build()).equals("spellbooks"));
+        check("plain book", cat(ItemFacts.of("book").kind(Kind.BOOK).build()).equals("books"));
+        check("diamond is a vanilla gem", cat(ItemFacts.of("diamond").tag("forge:gems", "forge:gems/diamond").build()).equals("gems"));
+        check("mod sapphire is a modded gem", cat(ItemFacts.of("someores:sapphire").tag("forge:gems/sapphire").build()).equals("modded_gems"));
+        check("iron ingot is a mineral", cat(ItemFacts.of("iron_ingot").tag("forge:ingots", "forge:ingots/iron").build()).equals("minerals"));
+        check("diamond ore is a mineral, not a gem", cat(ItemFacts.of("diamond_ore").tag("forge:ores").block(true).build()).equals("minerals"));
+        check("sword is a weapon", cat(ItemFacts.of("iron_sword").kind(Kind.SWORD).damageable(true).build()).equals("weapons"));
+        check("rotten flesh is a mob drop", cat(ItemFacts.of("rotten_flesh").badFood().build()).equals("mob_drops"));
+        check("stone is a block", cat(ItemFacts.of("stone").block(true).build()).equals("blocks"));
+        check("banner is decor", cat(ItemFacts.of("white_banner").kind(Kind.BANNER).build()).equals("decor"));
+        check("unknown item is unsure", !cls.classify(ItemFacts.of("weird:thingamajig").build()).confident());
+        var custom = new SemanticClassifier(List.of(new SemanticClassifier.Rule("id:weird:thingamajig", "trinkets")));
+        check("a data rule overrides", custom.classify(ItemFacts.of("weird:thingamajig").build()).category().equals("trinkets"));
+    }
+
+    static Storage st(String id, int x, String label, String theme, boolean room, String... holds) {
+        return new Storage(id, x, 64, 0, label, theme, Set.of(holds), room);
+    }
+
+    static void resolver() {
+        var res = new DestinationResolver(cls, Map.of());
+        ItemFacts torch = ItemFacts.of("torch").kind(Kind.TORCH).block(false).light(14).build();
+        ItemFacts book = ItemFacts.of("enchanted_book").kind(Kind.ENCHANTED_BOOK).build();
+        ItemFacts weird = ItemFacts.of("weird:thingamajig").build();
+        List<Storage> room = List.of(
+                st("A", 0, "lighting", null, true), st("B", 2, null, "lighting", true, "minecraft:torch"),
+                st("C", 20, "books", null, true), st("D", 22, null, "blocks", true), st("E", 40, "food", null, true));
+        var d = res.resolve(torch, null, new SortRules(), room);
+        check("label beats theme", "A".equals(d.dest()) && d.step() == DestinationResolver.Step.LABEL, d);
+        SortRules rules = new SortRules();
+        rules.set("cat:lighting", "D", Provenance.PLAYER_RULE, 1, 0);
+        d = res.resolve(torch, null, rules, room);
+        check("the player's category rule beats the label", "D".equals(d.dest()) && d.step() == DestinationResolver.Step.CATEGORY_RULE, d);
+        rules.set("item:minecraft:torch", "E", Provenance.PLAYER_RULE, 1, 0);
+        d = res.resolve(torch, null, rules, room);
+        check("the player's item rule beats the category rule", "E".equals(d.dest()) && d.step() == DestinationResolver.Step.ITEM_RULE, d);
+        SortRules learned = new SortRules();
+        learned.set("item:minecraft:torch", "D", Provenance.OBSERVED, 0.3, 0);
+        check("a weak observation doesn't beat the label", "A".equals(res.resolve(torch, null, learned, room).dest()));
+        d = res.resolve(book, null, new SortRules(), room);
+        check("no enchanted-book chest: goes with the books", "C".equals(d.dest()) && d.step() == DestinationResolver.Step.RELATED, d);
+        d = res.resolve(torch, "A", new SortRules(), room);
+        check("an item already home stays", !d.move(), d);
+        // overflow
+        List<Storage> full = List.of(st("A", 0, "lighting", null, false), st("N", 2, null, null, true), st("F", 3, "food", null, true), st("Z", 30, null, null, true));
+        d = res.resolve(torch, null, new SortRules(), full);
+        check("full chest overflows to the empty one beside it", "N".equals(d.dest()) && d.overflow(), d);
+        List<Storage> fullNoNeighbour = List.of(st("A", 0, "lighting", null, false), st("F", 3, "food", null, true), st("Z", 30, null, null, true));
+        d = res.resolve(torch, null, new SortRules(), fullNoNeighbour);
+        check("never overflows into an unrelated chest", d.dest() == null && d.step() == DestinationResolver.Step.HOLD, d);
+        List<Storage> fullFamily = List.of(st("A", 0, "lighting", null, false), st("G", 30, "building", null, true), st("F", 3, "food", null, true));
+        d = res.resolve(torch, null, new SortRules(), fullFamily);
+        check("full chest falls back to its family", "G".equals(d.dest()), d);
+        d = res.resolve(weird, null, new SortRules(), room);
+        check("an unknown item with no misc chest is kept", d.step() == DestinationResolver.Step.HOLD, d);
+        // the player's rule chest is full: overflow, still never unrelated
+        SortRules r2 = new SortRules(); r2.set("item:minecraft:torch", "A", Provenance.PLAYER_RULE, 1, 0);
+        d = res.resolve(torch, null, r2, full);
+        check("a full rule chest overflows beside it", "N".equals(d.dest()), d);
+        // species habit
+        var cook = new DestinationResolver(cls, Map.of("farming", "food"));
+        d = cook.resolve(ItemFacts.of("wheat_seeds").tag("forge:seeds").build(), null, new SortRules(), room);
+        check("species habit applies when the player hasn't said", "E".equals(d.dest()) && d.step() == DestinationResolver.Step.SPECIES, d);
+        // no circular moves: decide again from where it was put and it stays
+        d = res.resolve(torch, null, new SortRules(), full);
+        var again = res.resolve(torch, d.dest(), new SortRules(), full);
+        check("an overflowed item isn't moved back and forth", !again.move(), again);
+    }
+
+    static void learning() {
+        SortRules r = new SortRules();
+        r.learn("minecraft:torch", "lighting", "D", SortRules.Seen.PLAYER_MOVED_LEAFYS, 0);
+        check("moving Leafy's item makes a correction", r.item("minecraft:torch").source() == Provenance.PLAYER_CORRECTION);
+        r.learn("minecraft:torch", "lighting", "X", SortRules.Seen.PLAYER_PUT, 10);
+        check("a plain observation doesn't overwrite a correction", "D".equals(r.item("minecraft:torch").dest()));
+        r.learn("minecraft:lantern", "lighting", "D", SortRules.Seen.PLAYER_MOVED_LEAFYS, 20);
+        check("two items aren't enough for a category rule", r.category("lighting") == null);
+        r.learn("minecraft:soul_torch", "lighting", "D", SortRules.Seen.PLAYER_MOVED_LEAFYS, 30);
+        check("three corrected items of one kind make a category rule", r.category("lighting") != null && "D".equals(r.category("lighting").dest())
+                && r.category("lighting").source() == Provenance.PLAYER_TRAINING);
+        r.learn("weird:thingamajig", "misc", "M", SortRules.Seen.PLAYER_PUT_UNKNOWN, 40);
+        check("putting away an unknown item teaches it", r.item("weird:thingamajig").source() == Provenance.PLAYER_TRAINING);
+        var res = new DestinationResolver(cls, Map.of());
+        var d = res.resolve(ItemFacts.of("weird:thingamajig").build(), null, r, List.of(st("M", 0, null, null, true)));
+        check("and next time it goes there", "M".equals(d.dest()) && d.step() == DestinationResolver.Step.LEARNED, d);
+        r.set("cat:lighting", "P", Provenance.PLAYER_RULE, 1, 50);
+        check("a learned category rule never overrides an explicit one", !r.set("cat:lighting", "D", Provenance.PLAYER_TRAINING, 1, 60) && "P".equals(r.category("lighting").dest()));
+        SortRules back = SortRules.load(r.save());
+        check("sorting rules survive save/load", back.size() == r.size() && "P".equals(back.category("lighting").dest()));
+        check("forgetting a chest drops its rules", back.forgetDest("D") >= 1 && back.item("minecraft:torch") == null);
+        SortRules many = new SortRules();
+        many.set("item:keep", "K", Provenance.PLAYER_RULE, 1, 0);
+        for (int i = 0; i < 2000; i++) many.set("item:x" + i, "Q", Provenance.OBSERVED, 0.2, i);
+        check("rules are bounded and the player's survive", many.size() <= SortRules.CAPACITY && many.item("keep") != null);
+    }
+}

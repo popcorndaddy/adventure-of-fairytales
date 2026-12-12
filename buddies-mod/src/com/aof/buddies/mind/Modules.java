@@ -1,0 +1,230 @@
+package com.aof.buddies.mind;
+
+import java.util.*;
+import java.util.function.*;
+
+/**
+ * Behaviour modules. A species lists the modules it has; nothing is inherited by default, so a wild rabbit never
+ * gets a guard dog's habits. Each module turns the shared mind (traits read through the species' own verbs,
+ * feelings, needs, memories, perception) into scored behaviours. Custom Java modules register here by id.
+ */
+public final class Modules {
+    private Modules() {}
+
+    private static final Map<String, Function<SpeciesProfile, List<Behavior>>> REGISTRY = new LinkedHashMap<>();
+
+    public static void register(String id, Function<SpeciesProfile, List<Behavior>> factory) { REGISTRY.put(id, factory); }
+    public static boolean known(String id) { return REGISTRY.containsKey(id); }
+    public static Set<String> ids() { return Collections.unmodifiableSet(REGISTRY.keySet()); }
+
+    public static List<Behavior> behaviorsFor(SpeciesProfile sp) {
+        List<Behavior> out = new ArrayList<>(core(sp));
+        for (String m : sp.modules) {
+            var f = REGISTRY.get(m);
+            if (f != null) out.addAll(f.apply(sp));
+        }
+        return out;
+    }
+
+    /** A behaviour from three small functions. */
+    public record Simple(String id, Tier tier, ToDoubleFunction<Mind> scorer, Function<Mind, Intent> act, int minTicks,
+                         Result result) implements Behavior {
+        public interface Result { void apply(Mind m, boolean ok, long now); }
+        public Simple(String id, Tier tier, ToDoubleFunction<Mind> scorer, Function<Mind, Intent> act) { this(id, tier, scorer, act, 40, null); }
+        public Simple ticks(int t) { return new Simple(id, tier, scorer, act, t, result); }
+        public Simple onResult(Result r) { return new Simple(id, tier, scorer, act, minTicks, r); }
+        @Override public double score(Mind m) { return scorer.applyAsDouble(m); }
+        @Override public Intent intent(Mind m) { return act.apply(m); }
+        @Override public int minTicks() { return minTicks; }
+        @Override public void onResult(Mind m, boolean ok, long now) { if (result != null) result.apply(m, ok, now); }
+    }
+
+    static Intent go(String action, UUID target, double speed, String by) { return new Intent(action, target, speed, by); }
+    static UUID idOf(Percept p) { return p == null ? null : p.id(); }
+    static double w(Mind m, String behaviour, String input, double def) { return m.species.weight(behaviour, input, def); }
+
+    // ================================================================== every creature
+    static List<Behavior> core(SpeciesProfile sp) {
+        List<Behavior> l = new ArrayList<>();
+        l.add(new Simple("wander", Tier.IDLE,
+                m -> 0.12 + 0.12 * m.trait(Trait.CURIOSITY) + 0.05 * m.trait(Trait.INDEPENDENCE) - 0.1 * m.need(Need.ENERGY),
+                m -> go(m.species.verb(Trait.CURIOSITY, "wander").equals("stalk") ? "prowl" : "wander", null, 0.7, "wander")).ticks(100));
+        l.add(new Simple("look_around", Tier.IDLE, m -> 0.08 + 0.1 * m.feel(Emotion.ALERTNESS), m -> go("look_around", null, 0, "look_around")).ticks(60));
+        if (sp.needs.containsKey(Need.ENERGY))
+            l.add(new Simple("rest", Tier.NEED, m -> m.need(Need.ENERGY) > 0.6 && m.threat() < 0.1 ? m.need(Need.ENERGY) * (0.6 + 0.4 * m.trait(Trait.PATIENCE)) : 0,
+                    m -> go(sp.habitat.rest() != null ? "rest_at:" + sp.habitat.rest() : "rest", null, 0.6, "rest")).ticks(400)
+                    .onResult((m, ok, now) -> { if (ok) m.needs.satisfy(Need.ENERGY, 0.8); }));
+        if (sp.needs.containsKey(Need.HUNGER))
+            l.add(new Simple("eat", Tier.NEED, m -> {
+                Percept f = m.seen().nearest(Percept.Kind.TREAT, 12);
+                if (f == null) f = m.seen().nearest(Percept.Kind.FOOD, 12);
+                return f == null || m.threat() > 0.3 ? 0 : m.need(Need.HUNGER) * 0.9 + (f.kind() == Percept.Kind.TREAT ? 0.15 : 0);
+            }, m -> {
+                Percept f = m.seen().nearest(Percept.Kind.TREAT, 12);
+                return go("eat", idOf(f != null ? f : m.seen().nearest(Percept.Kind.FOOD, 12)), 0.9, "eat");
+            }));
+        if (sp.has(Instinct.CURIOSITY) || sp.has(Instinct.EXPLORATION))
+            l.add(new Simple("investigate", Tier.IDLE, m -> {
+                Percept p = m.seen().nearest(Percept.Kind.INTERESTING, 14);
+                return p == null || m.threat() > 0.15 ? 0 : 0.2 + 0.5 * m.feel(Emotion.CURIOSITY) + 0.2 * m.trait(Trait.CURIOSITY) - 0.2 * m.trait(Trait.FEARFULNESS);
+            }, m -> go(m.species.verb(Trait.CURIOSITY, "investigate"), idOf(m.seen().nearest(Percept.Kind.INTERESTING, 14)), 0.75, "investigate")).ticks(80));
+        return l;
+    }
+
+    // ================================================================== built-in modules
+    static {
+        // ---------------- prey: notices danger early and gets away from it
+        register("prey", sp -> List.of(
+                new Simple("hide", Tier.REFLEX, m -> {
+                    if (!m.can("hide")) return 0;
+                    double t = m.threat();
+                    return t < 0.22 ? 0 : t * (0.7 + 0.6 * m.trait(Trait.FEARFULNESS));
+                }, m -> go(m.species.verb(Trait.FEARFULNESS, "hide"), idOf(m.threatSource()), 0, "hide")).ticks(60),
+                new Simple("flee", Tier.REFLEX, m -> {
+                    double t = m.threat();
+                    if (t < 0.22) return 0;
+                    return m.can("hide") ? t * 0.5 : t * (0.8 + 0.4 * m.trait(Trait.FEARFULNESS));
+                }, m -> go("flee", idOf(m.threatSource()), 1.25, "flee")).ticks(40),
+                // a shy creature that notices someone approaching carefully watches them instead of bolting
+                new Simple("watch", Tier.IDLE, m -> {
+                    Percept p = m.seen().nearest(Percept.Kind.PLAYER, 10);
+                    if (p == null || m.owner() != null || m.threat() > 0.2) return 0;
+                    return (p.stealthy() ? 0.35 : 0.15) + 0.35 * m.feel(Emotion.CURIOSITY) + 0.15 * m.trait(Trait.CURIOSITY);
+                }, m -> go(m.species.verb(Trait.CURIOSITY, "watch"), idOf(m.seen().nearest(Percept.Kind.PLAYER, 10)), 0.4, "watch")).ticks(60)));
+
+        // ---------------- predator: hunts what it can beat, backs off when hurt
+        register("predator", sp -> List.of(
+                new Simple("stalk", Tier.NEED, m -> {
+                    Percept p = target(m);
+                    if (p == null) return 0;
+                    double s = 0.25 + 0.45 * m.trait(Trait.AGGRESSION) + 0.4 * m.need(Need.HUNGER) + 0.3 * m.feel(Emotion.ANTICIPATION)
+                            - 0.5 * m.feel(Emotion.FEAR) + 0.15 * m.trait(Trait.PATIENCE);
+                    return p.distance() > 4 ? s : 0;
+                }, m -> go(m.species.verb(Trait.PATIENCE, "stalk"), idOf(target(m)), 0.55 + 0.3 * m.trait(Trait.EAGERNESS), "stalk")).ticks(60),
+                new Simple("attack", Tier.URGENT, m -> {
+                    Percept p = target(m);
+                    if (p == null || p.distance() > 4.5) return 0;
+                    double drive = m.feel(Emotion.ANGER) + 0.6 * m.trait(Trait.AGGRESSION) * (0.5 + m.trait(Trait.CONFIDENCE));
+                    return drive > m.feel(Emotion.FEAR) + 0.2 ? 0.5 + 0.5 * drive : 0;
+                }, m -> go("attack", idOf(target(m)), 1.2, "attack")).ticks(30),
+                new Simple("retreat", Tier.REFLEX, m -> {
+                    double hp = m.seen().fact("health", 1);
+                    return hp < 0.35 && m.feel(Emotion.FEAR) > 0.25 + 0.4 * m.trait(Trait.CONFIDENCE) ? (1 - hp) * (0.5 + m.trait(Trait.FEARFULNESS)) : 0;
+                }, m -> go("retreat", idOf(target(m)), 1.3, "retreat")).ticks(80)));
+
+        // ---------------- territorial: warns first, then drives intruders out; keeps to its ground
+        register("territorial", sp -> List.of(
+                new Simple("warn", Tier.URGENT, m -> {
+                    Percept p = intruder(m);
+                    if (p == null || warned(m, p)) return 0;
+                    return 0.4 + 0.5 * m.trait(Trait.TERRITORIALITY) * (1 - p.distance() / radius(m));
+                }, m -> go(m.species.verb(Trait.TERRITORIALITY, "warn"), idOf(intruder(m)), 0, "warn")).ticks(40)
+                        .onResult((m, ok, now) -> { Percept p = intruder(m); if (p != null) m.memory.episodes.record("warned", p.id(), m.seen().here, 0.3, -0.2, now); }),
+                new Simple("drive_out", Tier.URGENT, m -> {
+                    Percept p = intruder(m);
+                    if (p == null || !warned(m, p)) return 0;
+                    return 0.55 + 0.4 * m.trait(Trait.TERRITORIALITY) + 0.2 * m.feel(Emotion.ANGER) - 0.4 * m.feel(Emotion.FEAR);
+                }, m -> go("attack", idOf(intruder(m)), 1.15, "drive_out")).ticks(40),
+                new Simple("patrol", Tier.NEED, m -> m.need(Need.TERRITORY) > 0.3 ? 0.2 + 0.6 * m.need(Need.TERRITORY) * m.trait(Trait.TERRITORIALITY) : 0,
+                        m -> go(m.memory.places.find("home") == null ? "patrol" : "patrol_home", null, 0.6, "patrol")).ticks(200)
+                        .onResult((m, ok, now) -> { if (ok) m.needs.satisfy(Need.TERRITORY, 0.7); })));
+
+        // ---------------- social: seeks its own kind, greets friends, plays
+        register("social", sp -> List.of(
+                new Simple("seek_kin", Tier.NEED, m -> {
+                    Percept k = m.seen().nearest(Percept.Kind.KIN, 32);
+                    if (k == null || k.distance() < 5) return 0;
+                    return 0.6 * m.need(Need.SOCIAL) + 0.4 * m.feel(Emotion.LONELINESS);
+                }, m -> go("approach", idOf(m.seen().nearest(Percept.Kind.KIN, 32)), 0.75, "seek_kin")).ticks(80),
+                new Simple("greet_kin", Tier.IDLE, m -> {
+                    Percept k = friend(m);
+                    if (k == null || m.threat() > 0.15 || !m.ready("greet:" + k.id())) return 0;
+                    return 0.2 + 0.4 * m.trait(Trait.SOCIABILITY) * m.memory.relationships.get(k.id()).familiarity;
+                }, m -> go("greet", idOf(friend(m)), 0.6, "greet_kin")).ticks(50)
+                        .onResult((m, ok, now) -> { Percept k = friend(m); if (k != null) { m.cooldown("greet:" + k.id(), now, 2400); m.memory.relationships.adjust(k.id(), "kin", now, 0.02, 0.04, 0, 0); } }),
+                new Simple("play", Tier.IDLE, m -> {
+                    Percept k = m.seen().nearest(Percept.Kind.KIN, 8);
+                    if (k == null || m.threat() > 0.1) return 0;
+                    return 0.1 + 0.5 * m.trait(Trait.PLAYFULNESS) * (0.4 + m.feel(Emotion.CONTENTMENT)) + 0.3 * m.feel(Emotion.PLAYFULNESS);
+                }, m -> go("play", idOf(m.seen().nearest(Percept.Kind.KIN, 8)), 0.8, "play")).ticks(120)
+                        .onResult((m, ok, now) -> { if (ok) { m.needs.satisfy(Need.PLAY, 0.6); m.memory.episodes.record("play", null, m.seen().here, 0.15, 0.5, now); } })));
+
+        // ---------------- companion: an owner it follows, stays for, welcomes, and runs to when scared
+        register("companion", sp -> List.of(
+                new Simple("follow_owner", Tier.TASK, m -> {
+                    if (m.owner() == null || !"follow".equals(m.assignment())) return 0;
+                    Percept o = m.seen().find(m.owner());
+                    double d = o == null ? 24 : o.distance();
+                    return d < 3 ? 0 : Math.min(1.3, 0.35 + 0.05 * d + 0.25 * m.trait(Trait.LOYALTY));
+                }, m -> go("follow", m.owner(), 1.15, "follow_owner")).ticks(20),
+                new Simple("stay", Tier.TASK, m -> "stay".equals(m.assignment()) && m.owner() != null ? 0.9 : 0, m -> go("stay", null, 0, "stay")),
+                new Simple("greet_owner", Tier.IDLE, m -> {
+                    if (m.owner() == null) return 0;
+                    Percept o = m.seen().find(m.owner());
+                    if (o == null || o.distance() > 6 || !m.ready("greet_owner")) return 0;
+                    return 0.2 + 0.8 * m.feel(Emotion.EXCITEMENT) + 0.2 * m.feel(Emotion.AFFECTION);
+                }, m -> go("greet", m.owner(), 0.8, "greet_owner")).ticks(50)
+                        .onResult((m, ok, now) -> m.cooldown("greet_owner", now, 3600)),
+                // frightened, but someone it trusts is near: run to them instead of hiding alone
+                new Simple("shelter_with_owner", Tier.REFLEX, m -> {
+                    if (m.owner() == null || m.threat() < 0.22) return 0;
+                    Percept o = m.seen().find(m.owner());
+                    Percept t = m.threatSource();
+                    if (o == null || o.distance() > 10 || (t != null && t.distance() < 2)) return 0;
+                    double regard = Math.max(0, m.regard(m.owner()));
+                    return m.threat() * regard * (0.7 + 0.6 * m.trait(Trait.CONFIDENCE)) * (1.2 - 0.4 * m.trait(Trait.FEARFULNESS));
+                }, m -> go("shelter_with", m.owner(), 1.2, "shelter_with_owner")).ticks(40)));
+
+        // ---------------- inventory companion: carries and puts things away (the sorting engine decides where)
+        register("inventory_companion", sp -> List.of(
+                new Simple("sort", Tier.TASK, m -> {
+                    if (!m.can("sort") || m.owner() == null || !m.seen().flag("sort_work")) return 0;
+                    String a = m.assignment();
+                    if ("organize".equals(a)) return 0.8 + 0.2 * m.trait(Trait.EAGERNESS) + 0.1 * m.feel(Emotion.SATISFACTION);
+                    if ("follow".equals(a)) {
+                        Percept o = m.seen().find(m.owner());
+                        return o != null && o.distance() < 12 ? 0.75 + 0.2 * m.trait(Trait.EAGERNESS) : 0;
+                    }
+                    return 0;
+                }, m -> go("sort", null, 1.0, "sort")).ticks(200)));
+    }
+
+    // ------------------------------------------------------------------ helpers shared by modules
+    static Percept target(Mind m) {
+        Percept best = null; double bestS = 0;
+        for (Percept p : m.seen().all()) {
+            if (p.kind() != Percept.Kind.PREY && p.kind() != Percept.Kind.PLAYER) continue;
+            if (p.id() != null && (p.id().equals(m.owner()) || m.regard(p.id()) > 0.4)) continue;
+            double s = (p.kind() == Percept.Kind.PREY ? 1.0 : w(m, "stalk", "players", 0.8)) / (1 + p.distance());
+            if (s > bestS) { bestS = s; best = p; }
+        }
+        return best;
+    }
+
+    static double radius(Mind m) { return w(m, "territory", "radius", 12); }
+
+    static Percept intruder(Mind m) {
+        Percept best = null;
+        for (Percept p : m.seen().all()) {
+            if (p.kind() != Percept.Kind.PLAYER && p.kind() != Percept.Kind.CREATURE && p.kind() != Percept.Kind.HOSTILE) continue;
+            if (p.distance() > radius(m) || (p.id() != null && (p.id().equals(m.owner()) || m.regard(p.id()) > 0.4))) continue;
+            if (best == null || p.distance() < best.distance()) best = p;
+        }
+        return best;
+    }
+
+    static boolean warned(Mind m, Percept p) {
+        for (var e : m.memory.episodes.all()) if (e.kind.equals("warned") && p.id() != null && p.id().equals(e.subject)) return true;
+        return false;
+    }
+
+    static Percept friend(Mind m) {
+        Percept best = null;
+        for (Percept p : m.seen().of(Percept.Kind.KIN)) {
+            var b = m.memory.relationships.get(p.id());
+            if (b == null || b.familiarity < 0.2 || p.distance() > 6) continue;
+            if (best == null || p.distance() < best.distance()) best = p;
+        }
+        return best;
+    }
+}

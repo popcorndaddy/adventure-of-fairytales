@@ -1,0 +1,58 @@
+// Leafy Traveler: a shy little forest wanderer who carries a pack bigger than he is.
+// Ranges are 0..1. Each Leafy is born somewhere inside each range, so no two are quite alike.
+{
+  "entity": "aof_buddies:leafy_traveler",
+  "name": "Leafy Traveler",
+  "family": "woodland",
+  "traits": {
+    "aggression":     [0.0, 0.1],
+    "passivity":      [0.6, 0.9],
+    "curiosity":      [0.5, 0.95],
+    "eagerness":      [0.5, 0.95],
+    "sociability":    [0.6, 0.95],
+    "independence":   [0.1, 0.45],
+    "confidence":     [0.1, 0.55],
+    "fearfulness":    [0.45, 0.9],
+    "playfulness":    [0.4, 0.85],
+    "intelligence":   [0.55, 0.85],
+    "territoriality": [0.0, 0.15],
+    "patience":       [0.4, 0.8],
+    "adaptability":   [0.5, 0.8],
+    "trainability":   [0.6, 0.95],
+    "protectiveness": [0.1, 0.4],
+    "loyalty":        [0.5, 0.95]
+  },
+  // how a Leafy shows each trait: curiosity is peeking out of the pack, fear is hiding in it
+  "interpret": { "curiosity": "peek", "fearfulness": "hide_in_pack", "eagerness": "hurry" },
+  "instincts": ["prey", "escape", "curiosity", "social_bonding", "group_coordination", "resource_gathering"],
+  "emotions": ["curiosity", "excitement", "contentment", "fear", "frustration", "confidence", "affection",
+               "alertness", "stress", "playfulness", "loneliness", "satisfaction", "anticipation"],
+  "needs": { "safety": 0.0, "hunger": 0.02, "energy": 0.015, "social": 0.05, "play": 0.03 },
+  "habitat": {
+    "biomes": ["#minecraft:is_forest", "minecraft:meadow", "minecraft:flower_forest", "minecraft:cherry_grove"],
+    "time": "day", "light": [7, 15], "elevation": [50, 160],
+    "terrain": ["grass", "leaf_litter"], "rest": "under_leaves", "discomfort": ["dark", "deep_water"],
+    "enrichment": ["flowers", "chests", "berry_bushes"]
+  },
+  "diet": {
+    "type": "herbivore",
+    "primary": ["minecraft:sweet_berries"], "secondary": ["minecraft:apple"],
+    "treats": ["minecraft:glow_berries"], "favorites": ["minecraft:glow_berries"],
+    "harmful": [], "taming": ["minecraft:sweet_berries", "minecraft:glow_berries"]
+  },
+  "social": { "structure": "family", "group": [3, 6], "hierarchy": false, "shares": ["danger", "food", "storage"] },
+  "modules": ["prey", "social", "companion", "inventory_companion"],
+  "capabilities": ["hide", "sort", "carry_backpack"],
+  "guide": {
+    "description": "A little forest traveler who carries everything he owns in a pack on his back. Wild Leafies wander in small families and dive into their packs at the first fright, then peek out to see if it's safe.",
+    "danger": "harmless",
+    "role": "Companion and quartermaster",
+    "activity": "Day",
+    "tame": "Approach quietly (sneaking helps) and offer berries until one trusts you.",
+    "bonding": "A tamed Leafy learns where you keep things. Move an item to the chest you want and it will remember; move a few of one kind and it learns the whole kind.",
+    "abilities": ["Hides in its pack", "Sorts chests", "Learns your storage"],
+    "strengths": ["Tireless helper", "Never gets lost"],
+    "weaknesses": ["Easily frightened", "Can't fight"],
+    "facts": ["Glow berries are every Leafy's favourite.", "A Leafy that is often hurt grows more nervous; one that works a lot grows bolder."]
+  }
+}
