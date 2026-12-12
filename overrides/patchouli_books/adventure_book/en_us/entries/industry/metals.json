@@ -7,11 +7,11 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "Two metals here never made it into the old smiths' books."
+			"text": "This pack adds two new metals."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(l)Emberstone$() lies deep, mostly in deepslate between y -48 and 16, flecked with a faint orange glow. Crushed in a Mechanical Press it gives $(l)ember dust$(), and nearly everything else on these pages starts with that."
+			"text": "$(l)Emberstone$() lies deep, mostly in deepslate between y -48 and 16, with orange specks. Crushed in a Mechanical Press it gives $(l)ember dust$(), which most recipes in this section use."
 		},
 		{
 			"type": "patchouli:text",

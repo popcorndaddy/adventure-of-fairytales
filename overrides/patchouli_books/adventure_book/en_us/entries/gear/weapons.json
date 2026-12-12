@@ -7,11 +7,11 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l)Spartan Weaponry$(): every kind of blade, polearm and throwing weapon, in every metal, dragonbone and dragonsteel included.$(li)$(l)Epic Knights$(): medieval armor, shields and arms."
+			"text": "$(li)$(l)Spartan Weaponry$(): every kind of blade, polearm and throwing weapon, in every metal, dragonbone and dragonsteel included.$(li)$(l)Epic Knights$(): armor, shields and weapons."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Weapon types differ a lot in reach, speed and damage. Read before you swing."
+			"text": "Weapon types differ a lot in reach, speed and damage; check the tooltip."
 		}
 	]
 }

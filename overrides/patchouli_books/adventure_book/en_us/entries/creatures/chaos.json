@@ -7,7 +7,7 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "Born in Chaos fills the nights with worse things than zombies. What they drop makes $(l:creatures/chaos#dark_metal_ingot)Dark Metal$(/l), charms and elixirs.$(br2)$(l)Seeds of Chaos$() brew into the base for its elixirs."
+			"text": "Born in Chaos adds tougher night mobs. What they drop makes $(l:creatures/chaos#dark_metal_ingot)Dark Metal$(/l), charms and elixirs.$(br2)$(l)Seeds of Chaos$() brew into the base for its elixirs."
 		},
 		{
 			"type": "patchouli:spotlight",

@@ -7,7 +7,7 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "A furnace that grows with you. To start with it smelts exactly like a furnace, one item at a time."
+			"text": "A furnace you can upgrade. To start with it smelts exactly like a furnace, one item at a time."
 		},
 		{
 			"type": "patchouli:text",

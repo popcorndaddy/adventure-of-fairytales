@@ -249,11 +249,11 @@ def open_book(s, active, hover_button=False):
     bx, by = M.book_origin(s)
     tab = M.art("tab")
     for i, (key, icon) in enumerate(tab_icons.all_icons().items()):
-        y = by + 18 + i * 16
+        y = by + 18 + i * 18
         out = 16 + (5 if key == active else 0)
         x = bx + pixel.BOOK_W - 1 + out - tab.width
         s.gui.alpha_composite(tab, (x, y))
-        s.gui.alpha_composite(icon, (x + tab.width - 9 - icon.width // 2, y + 8 - icon.height // 2))
+        s.gui.alpha_composite(icon, (x + tab.width - 9 - icon.width // 2, y + 9 - icon.height // 2))
     s.gui.alpha_composite(book_art(), (bx, by))
     font_button(s, bx, by, hover_button)
     return bx, by
@@ -298,9 +298,9 @@ def screen_index(s, data):
             text(s, L[0] + 17, y + 3, "Not yet met", "p3")
         y += 20
     # right page: how the book fills in
-    y = M._header(s.gui, R, "Field notes")
-    y, _ = para(s, R, y, "Every creature you meet gets a page. Watch one a while and the page fills in; befriend one "
-                         "and it tells you what it likes.", "i0", "hand")
+    y = M._header(s.gui, R, "About this book")
+    y, _ = para(s, R, y, "Every creature you meet gets a page. Watching one fills in more of its page, "
+                         "and befriending one shows what it likes.", "i0", "hand")
     y += 6
     text(s, R[0], y, "Met 3 of 18", "i2")
     d = ImageDraw.Draw(s.gui)
@@ -427,7 +427,7 @@ def screen_item(s, data):
         d.line([(sx + 17, iy + 1), (sx + 17, iy + 17)], fill=(255, 255, 255, 255))
         d.line([(sx + 1, iy + 17), (sx + 17, iy + 17)], fill=(255, 255, 255, 255))
     s.gui.alpha_composite(ic, (x0 + 1 + 4 * 18, iy + 1))
-    tt = ["Book of Creatures", "Field notes on everything you meet"]
+    tt = ["Book of Creatures", "A page for every mob you meet"]
     M._tooltip(s, x0 + 4 * 18 + 14, iy - 26, [(tt[0], "i0"), (tt[1], "i2")])
 
 

@@ -7,19 +7,19 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "Not long after you wake, you'll be asked to choose a path. Each one makes you a little better at something and a little worse at something else. None of them gives you any gear: you start with nothing, whatever you choose."
+			"text": "Soon after you first join, you choose a class (path). Each one makes you better at some things and worse at others. None of them gives starting gear.$(br2)$(li)$(l)Human$(): no bonuses, no drawbacks."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l)Human$(): no bonuses, no drawbacks.$(li)$(l)Knight$(): stronger, faster swords; slower with axes and heavy weapons, weaker with bows.$(li)$(l)Ranger$(): stronger bows, a quicker draw, quicker feet; weaker up close, less armor."
+			"text": "$(li)$(l)Knight$(): stronger, faster swords; slower with axes and heavy weapons, weaker with bows.$(li)$(l)Ranger$(): stronger bows, a quicker draw, quicker feet; weaker up close, less armor.$(li)$(l)Mage$(): more mana in both schools, stronger spells; fewer hearts, weaker up close."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l)Mage$(): more mana in both schools, stronger spells; fewer hearts, weaker up close.$(li)$(l)Farmer$(): bigger harvests, Mystical Agriculture included; quicker-growing animals; deals less damage.$(li)$(l)Miner$(): faster mining, extra ore, sight in the deep dark; slower attacks."
+			"text": "$(li)$(l)Farmer$(): bigger harvests, Mystical Agriculture included; quicker-growing animals; deals less damage.$(li)$(l)Miner$(): faster mining, extra ore, sight in the deep dark; slower attacks.$(li)$(l)Rogue$(): stronger critical hits and strikes from behind, quicker feet; fewer hearts."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l)Rogue$(): crueller critical hits and strikes from behind, quicker feet; fewer hearts.$(br2)Your path shows as a small badge by your name. Type $(l)/class$() to look at the choices again. A $(l:world/classes#tome_of_rebirth)Tome of Rebirth$(/l) lets you choose a different one."
+			"text": "Your path shows as a small badge by your name. Type $(l)/class$() to look at the choices again. A $(l:world/classes#tome_of_rebirth)Tome of Rebirth$(/l) lets you choose a different one."
 		},
 		{
 			"type": "patchouli:crafting",

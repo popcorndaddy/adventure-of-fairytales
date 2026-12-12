@@ -7,7 +7,7 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "Brushing goes deeper here. Better brushes dig faster. You'll turn up fossils, some of which do more than sit there, and $(l:villages/archaeology#artifact_shards)artifact shards$(/l) worth identifying at an $(l:villages/archaeology#archeology_table)Archeology Table$(/l)."
+			"text": "Archaeology is expanded. Better brushes dig faster. You can find fossils and $(l:villages/archaeology#artifact_shards)artifact shards$(/l) worth identifying at an $(l:villages/archaeology#archeology_table)Archeology Table$(/l)."
 		},
 		{
 			"type": "patchouli:spotlight",

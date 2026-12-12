@@ -7,7 +7,7 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "The wilds are crowded now: dozens of animals from $(l)Alex's Mobs$(), with more from $(l)Naturalist$(), $(l)Critters and Companions$() and others, spread across a great many new biomes. Some are worth catching. Some are worth avoiding."
+			"text": "The pack adds dozens of animals from $(l)Alex's Mobs$(), with more from $(l)Naturalist$(), $(l)Critters and Companions$() and others, spread across a great many new biomes. Some can be tamed or caught; others are hostile."
 		},
 		{
 			"type": "patchouli:spotlight",

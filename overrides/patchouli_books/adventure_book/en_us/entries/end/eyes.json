@@ -7,15 +7,11 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "The End portal won't take Eyes of Ender here. It needs $(l)twelve$() special eyes, and each one is held by a boss. They're in no chest, no recipe. An eye that comes any other way crumbles in your hand."
+			"text": "The End portal won't take Eyes of Ender here. It needs $(l)twelve$() special eyes, and each one is held by a boss. They're in no chest, no recipe. Eyes obtained any other way break.$(br2)Everyone who helps bring the boss down gets one."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Everyone who helps bring the boss down gets one.$(br2)$(li)$(l:end/eyes#lost_eye)Lost Eye$(/l): the Ferrous Wroughtnaut$(li)$(l:end/eyes#cold_eye)Cold Eye$(/l): the Frostmaw$(li)$(l:end/eyes#rogue_eye)Rogue Eye$(/l): Umvuthi$(li)$(l:end/eyes#witch_eye)Witch Eye$(/l): Sir Pumpkinhead$(li)$(l:end/eyes#undead_eye)Undead Eye$(/l): the Dead King"
-		},
-		{
-			"type": "patchouli:text",
-			"text": "$(li)$(l:end/eyes#black_eye)Black Eye$(/l): Captain Cornelia"
+			"text": "$(li)$(l:end/eyes#lost_eye)Lost Eye$(/l): the Ferrous Wroughtnaut$(li)$(l:end/eyes#cold_eye)Cold Eye$(/l): the Frostmaw$(li)$(l:end/eyes#rogue_eye)Rogue Eye$(/l): Umvuthi$(li)$(l:end/eyes#witch_eye)Witch Eye$(/l): Sir Pumpkinhead$(li)$(l:end/eyes#undead_eye)Undead Eye$(/l): the Dead King$(li)$(l:end/eyes#black_eye)Black Eye$(/l): Captain Cornelia"
 		},
 		{
 			"type": "patchouli:spotlight",

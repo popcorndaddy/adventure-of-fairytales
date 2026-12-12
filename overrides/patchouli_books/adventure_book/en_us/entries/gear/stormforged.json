@@ -7,15 +7,15 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "The strongest gear in this world is grown, bred and forged: Stormforged armor, sword and longbow."
+			"text": "The strongest gear in the pack, made with Mystical Bees materials: Stormforged armor, sword and longbow."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Each piece is an upgrade to Awakened Supremium, made at a Smithing Table with a $(l:gear/stormforged#storm_core)Storm Core$(/l) and its own $(l:gear/stormforged#stormforged_helmet_plating)Plating$(/l). Enchantments and augments carry over.$(br2)$(li)Wear the full set and lightning answers any hostile that hurts you, jumping to each one nearby."
+			"text": "Each piece is an upgrade to Awakened Supremium, made at a Smithing Table with a $(l:gear/stormforged#storm_core)Storm Core$(/l) and its own $(l:gear/stormforged#stormforged_helmet_plating)Plating$(/l). Enchantments and augments carry over.$(br2)$(li)Wear the full set and any hostile mob that hurts you is struck by lightning, which jumps to others nearby."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)The sword's hits chain lightning to nearby hostiles. So do $(l:gear/stormforged#stormcharged_arrow)Stormcharged Arrows$(/l) fired from the longbow.$(li)The lightning never touches players, pets or villagers.$(br2)A $(l:gear/stormforged#stormcharged_arrow)Thunder Bell$(/l) throws back every hostile around you and stings the closest. Cheap, and worth carrying."
+			"text": "$(li)The sword's hits chain lightning to nearby hostiles. So do $(l:gear/stormforged#stormcharged_arrow)Stormcharged Arrows$(/l) fired from the longbow.$(li)The lightning never touches players, pets or villagers.$(br2)A $(l:gear/stormforged#stormcharged_arrow)Thunder Bell$(/l) throws back every hostile around you and stings the closest. It is cheap to make."
 		},
 		{
 			"type": "patchouli:spotlight",

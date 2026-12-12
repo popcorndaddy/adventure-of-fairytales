@@ -7,11 +7,11 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "The year turns through four seasons, and each crop has its own. Out of season it barely grows. A seed's tooltip lists its seasons.$(br2)Deep underground, below y 48, the seasons don't reach your crops."
+			"text": "There are four seasons, and each crop grows in certain ones. Out of season it barely grows. A seed's tooltip lists its seasons.$(br2)Deep underground, below y 48, the seasons don't reach your crops."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Winter brings snow to places that never see it. A $(l:world/seasons#calendar)Calendar$(/l) tells you how long until the next turn."
+			"text": "In winter it snows in biomes that normally don't. A $(l:world/seasons#calendar)Calendar$(/l) shows how long until the next season."
 		},
 		{
 			"type": "patchouli:spotlight",

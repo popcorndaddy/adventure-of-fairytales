@@ -11,7 +11,7 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l)Source$() is its power. Sourcelinks gather it and a $(l:magic/ars#source_jar)Source Jar$(/l) holds it.$(li)An $(l:magic/ars#imbuement_chamber)Imbuement Chamber$(/l) steeps items in Source.$(li)Spells are written in a $(l:magic/ars#novice_spell_book)Novice Spell Book$(/l). New glyphs are crafted at a Scribe's Table.$(br2)Look for the bright archwood forests."
+			"text": "$(li)$(l)Source$() is its power. Sourcelinks gather it and a $(l:magic/ars#source_jar)Source Jar$(/l) holds it.$(li)An $(l:magic/ars#imbuement_chamber)Imbuement Chamber$(/l) steeps items in Source.$(li)Spells are written in a $(l:magic/ars#novice_spell_book)Novice Spell Book$(/l). New glyphs are crafted at a Scribe's Table.$(br2)Archwood grows in archwood forests."
 		},
 		{
 			"type": "patchouli:crafting",

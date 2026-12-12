@@ -179,7 +179,7 @@ def _tabs(s, bx, by, cats, hover=None):
     for i, cat in enumerate(cats):
         right = i < 9
         row = i if right else i - 9
-        y = by + 18 + row * 16
+        y = by + 18 + row * 18
         out = 16 + (5 if cat["id"] == hover else 0)
         if right:
             x = bx + pixel.BOOK_W - 1 + out - tab.width

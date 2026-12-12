@@ -7,7 +7,7 @@ os.makedirs(ROOT + '/en_us/categories'); os.makedirs(ROOT + '/en_us/entries')
 
 json.dump({
     "name": "Adventure Book",
-    "landing_text": "How this world works, and the way to the End.$(br2)$(l)Purple words$() lead somewhere. Hover an item for $(l)R$() and $(l)U$().",
+    "landing_text": "How the mods in this pack work, and the route to the End.$(br2)$(l)Purple words$() lead somewhere. Hover an item for $(l)R$() and $(l)U$().",
     "version": 2, "creative_tab": "minecraft:tools_and_utilities", "use_resource_pack": True,
     "show_progress": False, "use_blocky_font": True,
     "book_texture": "kubejs:textures/gui/adventure_book.png",
@@ -19,19 +19,19 @@ json.dump({
 }, open(ROOT + '/book.json', 'w'), indent=2)
 
 CATS = [
-    ('notes', "Apollo's Notes", 'His torn-out pages, as Bramble brings them back.', 'minecraft:writable_book'),
-    ('chronicle', 'Chronicle of Elderwyn', 'The kingdom, as its own court remembered it.', 'minecraft:book'),
+    ('notes', "Apollo's Notes", 'Story letters from Apollo, delivered by Bramble.', 'minecraft:writable_book'),
+    ('chronicle', 'Chronicle of Elderwyn', "The kingdom's history (story).", 'minecraft:book'),
     ('world', 'How the World Works', 'Difficulty, seasons, food and skills.', 'sereneseasons:calendar'),
     ('travel', 'Travel and Storage', 'Getting around and keeping your things.', 'waystones:waystone'),
     ('food', 'Food and Fishing', "Farmer's Delight, its add-ons, Aquaculture and Tide.", 'farmersdelight:cooking_pot'),
-    ('crafting', 'Tinkers and Create', 'Tools that grow with you, and machines.', 'tconstruct:pickaxe'),
+    ('crafting', 'Tinkers and Create', "Tinkers' tools and Create machines.", 'tconstruct:pickaxe'),
     ('industry', 'Storage and Industry', 'Emberstone, Moonsilver, the press, the smelter and Sorting Crates.', 'aof_industry:mechanical_press'),
     ('bees', 'Bees', 'Productive Bees, Mystical Bees and the Bumblezone.', 'minecraft:honeycomb'),
     ('villages', 'Villages and Exploring', 'Bounties, traders, dungeons, structures and archaeology.', 'minecraft:bell'),
     ('gear', 'Weapons and Armor', 'Where your gear comes from and how to improve it.', 'minecraft:iron_sword'),
     ('trinkets', 'Trinkets and Relics', 'Artifacts, Relics and other worn items.', 'relics:magic_mirror'),
     ('magic', 'Magic', "Iron's Spells, Forbidden & Arcanus, Hexerei and Mystical Agriculture.", 'irons_spellbooks:arcane_essence'),
-    ('creatures', 'Creatures', 'What lives out there.', 'alexsmobs:animal_dictionary'),
+    ('creatures', 'Creatures', 'Mobs and animals.', 'alexsmobs:animal_dictionary'),
     ('realms', 'Other Realms', 'Twilight Forest, the Otherside, Alex\'s Caves and the Aether.', 'twilightforest:magic_map'),
     ('dragons', 'Dragons', 'Ice and Fire.', 'iceandfire:dragonscales_blue'),
     ('bosses', 'Bosses', 'Every major boss, where it lives and how to start the fight.', 'minecraft:wither_skeleton_skull'),
@@ -108,41 +108,39 @@ MIXER_TEMPLATE = {"components": (
 
 # ================================================================ WORLD
 entry('world', 'about', 'Using This Book', 'minecraft:book', """
-Notes on how this world works, gathered as I went. Not everything is written down. Some things you'll have to find out the hard way.
+How the mods in this pack work, what changed from vanilla, and the route to the End. JEI fills in the rest.
 
 $(li)Hover anything pictured and press $(l)R$() for its recipe, $(l)U$() for its uses.
 $(li)Lost the book? A book and a compass will bind another.
 """, [craft('kubejs:adventure_book')], sort=-1)
 entry('world', 'difficulty', 'A Harder World', 'minecraft:netherite_sword', """
-The world grows harder in three stages. $(l)Expert$() begins the first time anyone crosses into another dimension. $(l)Master$() begins when the Ender Dragon falls.
+The world grows harder in three stages. $(l)Expert$() begins the first time anyone enters another dimension, including the first trip to the Nether. $(l)Master$() begins when the Ender Dragon falls.
 
-Some mobs now travel in packs behind a leader. Kill enough undead and an $(l)Undead Army$() comes for you, with Born in Chaos horrors in its ranks.
+Some mobs now travel in packs behind a leader. Kill enough undead and an $(l)Undead Army$() attacks you, including Born in Chaos mobs.
 
-Think twice before that first trip to the Nether.
-
-Gear forged here is a little stronger than you may be used to, with harder-hitting blades and tougher armor. You'll need it.
+Weapons and armor are a little stronger than in vanilla to match.
 """, sort=0)
 entry('world', 'seasons', 'Seasons', 'sereneseasons:calendar', """
-The year turns through four seasons, and each crop has its own. Out of season it barely grows. A seed's tooltip lists its seasons.
+There are four seasons, and each crop grows in certain ones. Out of season it barely grows. A seed's tooltip lists its seasons.
 
 Deep underground, below y 48, the seasons don't reach your crops.
 
-Winter brings snow to places that never see it. A $(item)Calendar$() tells you how long until the next turn.
+In winter it snows in biomes that normally don't. A $(item)Calendar$() shows how long until the next season.
 """, [spot('sereneseasons:calendar', 'Shows the season and how far into it you are.')], maps=['sereneseasons:calendar'], sort=1)
 entry('world', 'food_health', 'A Varied Diet', 'farmersdelight:beef_stew', """
-Eat the same meal day after day and it stops doing much for you. Each repeat fills you a little less, down to almost nothing.
+Eating the same food over and over restores less hunger each time, down to almost nothing.
 
-Keep a few dishes in rotation and you'll hardly notice. A food's tooltip shows how tired of it you are. The $(item)Food History Book$() remembers what you've eaten, and a $(item)Wicker Basket$() feeds you from whatever you've packed.
+Rotate a few foods to avoid this. A food's tooltip shows how much it has worn off. The $(item)Food History Book$() lists what you've eaten, and a $(item)Wicker Basket$() feeds you from whatever you've packed.
 
-Golden apples, kelp, honey and chorus fruit never grow stale.
+Golden apples, kelp, honey and chorus fruit are never affected.
 """, [spot('solclassic:wicker_basket', 'Holds 9 stacks of food. Right-click to eat the best one; sneak + right-click to open.'), spot('solclassic:food_history_book', 'Shows every food you have eaten.')], sort=2)
 entry('world', 'skills', 'Skill Trees', 'irons_spellbooks:arcane_essence', """
 Casting spells earns experience in four magic skill trees. Open them with the skills key and spend points to strengthen your magic.
 
-Resetting a tree costs nothing, so experiment.
+Resetting a tree is free.
 """, sort=3)
 entry('world', 'classes', 'Your Path', 'aof_buddies:tome_of_rebirth', """
-Not long after you wake, you'll be asked to choose a path. Each one makes you a little better at something and a little worse at something else. None of them gives you any gear: you start with nothing, whatever you choose.
+Soon after you first join, you choose a class (path). Each one makes you better at some things and worse at others. None of them gives starting gear.
 
 $(li)$(l)Human$(): no bonuses, no drawbacks.
 $(li)$(l)Knight$(): stronger, faster swords; slower with axes and heavy weapons, weaker with bows.
@@ -150,19 +148,19 @@ $(li)$(l)Ranger$(): stronger bows, a quicker draw, quicker feet; weaker up close
 $(li)$(l)Mage$(): more mana in both schools, stronger spells; fewer hearts, weaker up close.
 $(li)$(l)Farmer$(): bigger harvests, Mystical Agriculture included; quicker-growing animals; deals less damage.
 $(li)$(l)Miner$(): faster mining, extra ore, sight in the deep dark; slower attacks.
-$(li)$(l)Rogue$(): crueller critical hits and strikes from behind, quicker feet; fewer hearts.
+$(li)$(l)Rogue$(): stronger critical hits and strikes from behind, quicker feet; fewer hearts.
 
 Your path shows as a small badge by your name. Type $(l)/class$() to look at the choices again. A $(item)Tome of Rebirth$() lets you choose a different one.
 """, [craft('aof_buddies:tome_of_rebirth')], maps=['aof_buddies:tome_of_rebirth'], sort=4)
 entry('world', 'death', 'When You Die', 'minecraft:skeleton_skull', """
-When you die, a $(l)corpse$() stays where you fell with everything you carried. Get back to it before something else does.
+When you die, a $(l)corpse$() stays where you fell with everything you carried. Go back to it to collect your items.
 """, sort=5)
 
 # ================================================================ TRAVEL
 entry('travel', 'waystones', 'Waystones', 'waystones:waystone', """
 Activate a $(item)Waystone$() and you can return to it from any other. The farther you go, the more experience it costs.
 
-A $(item)Warp Stone$() does the same from your pocket. $(item)Return Scrolls$() and $(item)Warp Scrolls$() are one-way tickets. $(item)Sharestones$() only link to others of their colour.
+A $(item)Warp Stone$() does the same from your pocket. $(item)Return Scrolls$() and $(item)Warp Scrolls$() teleport you once and are used up. $(item)Sharestones$() only link to others of their colour.
 """, [craft('waystones:waystone', 'waystones:warp_stone'), craft('waystones:return_scroll', 'waystones:warp_scroll'),
        spot('waystones:sharestone', 'Sharestones only link to other sharestones of the same colour.')],
       maps=['waystones:waystone', 'waystones:warp_stone', 'waystones:return_scroll', 'waystones:warp_scroll', 'waystones:sharestone'], sort=0)
@@ -184,7 +182,7 @@ $(li)$(l)Lootr$(): every dungeon chest holds its own loot for each player.
       maps=['sophisticatedstorage:chest', 'sophisticatedstorage:barrel', 'sophisticatedstorage:controller'], sort=2)
 entry('travel', 'chunks', 'Claims and Mining', 'minecraft:filled_map', """
 $(li)$(l)FTB Chunks$(): claim land on the map. Claimed chunks are yours, and can stay loaded while you're away.
-$(li)$(l)FTB Ultimine$(): hold the key while mining to take a whole vein or tree at once. Hungry work.
+$(li)$(l)FTB Ultimine$(): hold the key while mining to take a whole vein or tree at once. It costs extra hunger.
 $(li)$(item)Elevators$(): stack two in a column. Jump to rise, sneak to drop.
 """, [spot('elevatorid:elevator_white,elevatorid:elevator_orange,elevatorid:elevator_magenta,elevatorid:elevator_light_blue,elevatorid:elevator_yellow,elevatorid:elevator_lime,elevatorid:elevator_pink,elevatorid:elevator_gray,elevatorid:elevator_light_gray,elevatorid:elevator_cyan,elevatorid:elevator_purple,elevatorid:elevator_blue,elevatorid:elevator_brown,elevatorid:elevator_green,elevatorid:elevator_red,elevatorid:elevator_black')], sort=3)
 
@@ -199,14 +197,12 @@ Big meals leave you $(l)Comforted$() and $(l)Nourished$().
       craft('farmersdelight:skillet'), spot('farmersdelight:rich_soil', 'Crops on it grow faster.')],
       maps=['farmersdelight:cooking_pot', 'farmersdelight:cutting_board', 'farmersdelight:flint_knife', 'farmersdelight:skillet', 'farmersdelight:rich_soil'], sort=0)
 entry('food', 'addons', 'Delight Add-ons', 'farmersdelight:ratatouille', """
-Nearly every creature and realm has dishes of its own: $(l)Alex's Delight$(), $(l)Nether's Delight$() and its $(item)Blackstone Stove$(), $(l)Ender's Delight$(), $(l)Ocean's Delight$(), $(l)Ice and Fire Delight$(), $(l)Twilight's Flavors & Delight$(), and more.
-
-Go hungry for something new now and then.
+Many mods add their own foods: $(l)Alex's Delight$(), $(l)Nether's Delight$() and its $(item)Blackstone Stove$(), $(l)Ender's Delight$(), $(l)Ocean's Delight$(), $(l)Ice and Fire Delight$(), $(l)Twilight's Flavors & Delight$(), and more.
 """, [spot('nethersdelight:blackstone_stove', 'A stove for Nether cooking.')], sort=1)
 entry('food', 'fishing', 'Aquaculture', 'minecraft:fishing_rod', """
 Aquaculture fills the water with fish that keep to their own biomes.
 
-Rods take a hook, bait, line and bobber, and the better metals last longer. A fillet knife turns a catch into something cookable. Fish long enough and the sea may give up a Neptune's Bounty.
+Rods take a hook, bait, line and bobber, and the better metals last longer. A fillet knife turns a catch into something cookable. Neptune's Bounty is a rare treasure catch.
 
 $(item)Tide$() works alongside it. Use whichever rod you like.
 """, sort=2)
@@ -258,9 +254,9 @@ A Blaze Burner needs a blaze. Right-click one with an empty burner.
 
 # ================================================================ STORAGE AND INDUSTRY (AOF: Storage and Industry)
 entry('industry', 'metals', 'New Metals', 'aof_industry:raw_emberstone', """
-Two metals here never made it into the old smiths' books.
+This pack adds two new metals.
 
-$(l)Emberstone$() lies deep, mostly in deepslate between y -48 and 16, flecked with a faint orange glow. Crushed in a Mechanical Press it gives $(l)ember dust$(), and nearly everything else on these pages starts with that.
+$(l)Emberstone$() lies deep, mostly in deepslate between y -48 and 16, with orange specks. Crushed in a Mechanical Press it gives $(l)ember dust$(), which most recipes in this section use.
 
 $(l)Moonsilver$() only turns up high in the mountains, above y 80: pale blue specks in the stone. Smelt it like iron.
 
@@ -282,7 +278,7 @@ Press $(l)U$() on any of these in your inventory to see the press recipes for it
 """, [craft('aof_industry:mechanical_press'), craft('aof_industry:crushing_die', 'aof_industry:plate_die'),
       craft('aof_industry:gear_die', 'aof_industry:wire_die')], sort=1)
 entry('industry', 'smelter', 'The Hearth Smelter', 'aof_industry:hearth_smelter', """
-A furnace that grows with you. To start with it smelts exactly like a furnace, one item at a time.
+A furnace you can upgrade. To start with it smelts exactly like a furnace, one item at a time.
 
 Each bigger tier smelts more side by side: three, five, then seven lanes at once. Every lane runs at the same speed, so a Moonsilver smelter does seven furnaces' work.
 
@@ -310,7 +306,7 @@ Speed works in crates too.
 """, [craft('aof_industry:upgrade_frame', 'aof_industry:speed_upgrade'), craft('aof_industry:efficiency_upgrade', 'aof_industry:output_upgrade'),
       craft('aof_industry:reach_upgrade')], sort=4)
 entry('industry', 'crates', 'Sorting Crates', 'aof_industry:sorting_crate', """
-A Sorting Crate is Leafy's inbox. Tip your haul in the top or sides and he carries each thing to the chest it belongs in. Anything he isn't sure about waits in the green bottom row.
+A Sorting Crate is where you drop items for your Leafy Traveler to sort. Put items in the top or sides and it carries each one to the chest it belongs in. Anything it can't place waits in the green bottom row.
 
 He searches 32 blocks around his home, 10 up or down. Keep the crate somewhere handy instead? Right-click it with his staff and he'll remember it, and fetch from it as long as it's loaded.
 
@@ -348,11 +344,11 @@ Solitary bees live in nests out in the world. They won't live in a hive and make
 Productive bees live in an Advanced Beehive, and a Centrifuge spins their combs apart. Most come from breeding, and the Big Book of Bees knows every pairing. If a bee won't settle, check its flowers and the weather.
 """, sort=0)
 entry('bees', 'bumblezone', 'The Bumblezone', 'minecraft:bee_nest', """
-Somewhere inside the bee nests is a whole other world. Throw an ender pearl at a nest to find it.
+The Bumblezone is a dimension inside bee nests. Throw an ender pearl at a nest to enter it.
 
-Don't anger the bees. $(item)Honey Compasses$() lead to its structures, and the rarest ones lead to the $(l)Bee Queen$(), who trades if you bring what she wants.
+The bees there attack if you anger them. $(item)Honey Compasses$() lead to its structures, and the rarest ones lead to the $(l)Bee Queen$(), who trades if you bring what she wants.
 
-Fall through the bottom to get home.
+Fall through the bottom of the dimension to return to the Overworld.
 """, [spot('the_bumblezone:honey_compass')], sort=1)
 
 entry('bees', 'mystical', 'Bees on the Crops', 'mysticalbees:bloom_pollen', """
@@ -397,73 +393,73 @@ Village $(item)Bounty Boards$() post jobs: things to fetch, things to kill, all 
 entry('villages', 'traders', 'Traders', 'minecraft:emerald', """
 Villages have guards now, and you can hand them better gear. Villagers have names. Chefs trade food.
 
-Deep underground you may meet a $(l)Goblin Trader$(). Don't hit him.
+Deep underground you may meet a $(l)Goblin Trader$(), who trades rare items.
 """, sort=1)
 entry('villages', 'loot', 'Dungeons and Loot', 'minecraft:chest', """
 Dungeons, towers and ruins are scattered everywhere, and most of them are worth clearing. Each player gets their own loot from every chest.
 
-Not every chest is a chest. Some bite.
+Some chests are mimics.
 
-Now and then a chest holds an old book, water-stained and coming apart at the spine. Read them. Everyone out here has a story about the night the Crown broke.
+Chests sometimes hold lore books with more of the story.
 """, sort=2)
 entry('villages', 'bramble', "Bramble's Errands", 'aof_buddies:courier_horn', """
 Bramble, Apollo's courier, will run errands for you too. Blow a $(item)Courier's Horn$() and he comes running.
 
 $(li)Finished a villager's quest? He takes your report to them and comes back half a minute later with whatever they paid.
-$(li)Kill a dragon or a great beast near a village and, a minute later, he brings you a letter from its people, often with a map to something worth exploring.
+$(li)Kill a dragon or a boss near a village and, a minute later, he brings you a letter from its people, often with a map to something worth exploring.
 
-He won't come into other worlds, or while something is trying to eat you.
+He won't come into other worlds, or while you are in combat.
 """, [craft('aof_buddies:courier_horn')], maps=['aof_buddies:courier_horn'], sort=3)
 entry('villages', 'archaeology', 'Archaeology', 'minecraft:brush', """
-Brushing goes deeper here. Better brushes dig faster. You'll turn up fossils, some of which do more than sit there, and $(item)artifact shards$() worth identifying at an $(item)Archeology Table$().
+Archaeology is expanded. Better brushes dig faster. You can find fossils and $(item)artifact shards$() worth identifying at an $(item)Archeology Table$().
 """, [spot('betterarcheology:archeology_table'), spot('betterarcheology:artifact_shards')], sort=3)
 
 # ================================================================ GEAR
 entry('gear', 'apotheosis', 'Apotheosis', 'apotheosis:gem', """
-Apotheosis reaches into everything.
+Apotheosis changes gear, enchanting and mobs.
 
 $(li)Gear drops with a rarity and $(l)affixes$().
 $(li)$(l)Gems$() go into sockets. Cut them at a $(item)Gem Cutting Table$().
 $(li)Salvage what you don't want and rework what you keep at the $(item)Augmenting Table$().
-$(li)Bookshelves shape your enchantments in ways vanilla never did.
+$(li)Bookshelves change the enchanting table's stats (Eterna, Quanta, Arcana).
 
-And some bosses walk the world wearing very good gear.
+Apotheosis bosses spawn wearing strong gear.
 """, [spot('apotheosis:gem'), spot('apotheosis:gem_cutting_table'), spot('apotheosis:augmenting_table')],
       maps=['apotheosis:gem', 'apotheosis:gem_cutting_table', 'apotheosis:augmenting_table', 'apotheosis:library'], sort=0)
 entry('gear', 'quality', 'Item Quality', 'minecraft:anvil', """
-Gear often comes with a $(l)quality$() in its name, and it matters. A Rusted blade is a lesser thing than a Keen one, and won't last as long. Legendary weapons and Masterful armor are worth chasing.
+Gear often comes with a $(l)quality$() in its name. It changes stats: a Rusted blade is weaker and less durable than a Keen one. Legendary weapons and Masterful armor are the best qualities.
 
 Don't like what you got? A $(l)Reforging Station$() will reroll it for the item's repair material, as many times as you can afford.
 """, sort=1)
 entry('gear', 'weapons', 'Weapon Mods', 'minecraft:iron_axe', """
 $(li)$(l)Spartan Weaponry$(): every kind of blade, polearm and throwing weapon, in every metal, dragonbone and dragonsteel included.
-$(li)$(l)Epic Knights$(): medieval armor, shields and arms.
+$(li)$(l)Epic Knights$(): armor, shields and weapons.
 
-Weapon types differ a lot in reach, speed and damage. Read before you swing.
+Weapon types differ a lot in reach, speed and damage; check the tooltip.
 """, sort=2)
 entry('gear', 'armor', 'Armor Mods', 'minecraft:netherite_chestplate', """
 $(li)$(l)Advanced Netherite$(): netherite can be pushed further with iron, gold, emerald and diamond, each step with its own perk.
-$(li)$(l)Immersive Armors$(): sets with personalities of their own.
+$(li)$(l)Immersive Armors$(): sets with their own set effects.
 $(li)$(l)Cosmetic Armor$(): wear one look over another's stats.
 
-Most bosses leave armor behind too.
+Most bosses also drop armor.
 """, sort=3)
 entry('gear', 'souls', 'Soulslike Weaponry', 'minecraft:netherite_sword', """
-Mjolnir, the Leviathan Axe, the Moonlight Greatsword. Marium's Soulslike Weaponry forges legends from the remains of its bosses: the Draugr, the Accursed Lord, the Moonknight, the Chaos Monarch and others.
+Mjolnir, the Leviathan Axe, the Moonlight Greatsword. Marium's Soulslike Weaponry makes weapons from its bosses' drops: the Draugr, the Accursed Lord, the Moonknight, the Chaos Monarch and others.
 
 JEI will tell you which boss each weapon needs.
 """, [spot('soulsweapons:leviathan_axe'), spot('soulsweapons:mjolnir')], sort=4)
 
 entry('gear', 'stormforged', 'Stormforged', 'mysticalbees:stormforged_chestplate', """
-The strongest gear in this world is grown, bred and forged: Stormforged armor, sword and longbow.
+The strongest gear in the pack, made with Mystical Bees materials: Stormforged armor, sword and longbow.
 
 Each piece is an upgrade to Awakened Supremium, made at a Smithing Table with a $(item)Storm Core$() and its own $(item)Plating$(). Enchantments and augments carry over.
 
-$(li)Wear the full set and lightning answers any hostile that hurts you, jumping to each one nearby.
+$(li)Wear the full set and any hostile mob that hurts you is struck by lightning, which jumps to others nearby.
 $(li)The sword's hits chain lightning to nearby hostiles. So do $(item)Stormcharged Arrows$() fired from the longbow.
 $(li)The lightning never touches players, pets or villagers.
 
-A $(item)Thunder Bell$() throws back every hostile around you and stings the closest. Cheap, and worth carrying.
+A $(item)Thunder Bell$() throws back every hostile around you and stings the closest. It is cheap to make.
 """, [spot('mysticalbees:storm_core', 'Made on the Infusion Altar. One for each piece you upgrade.'),
       spot('mysticalbees:stormforged_helmet_plating,mysticalbees:stormforged_chestplate_plating,mysticalbees:stormforged_leggings_plating,mysticalbees:stormforged_boots_plating,mysticalbees:stormforged_sword_plating,mysticalbees:stormforged_bow_plating', 'Plates and Wardweave, shaped to each piece.'),
       craft('mysticalbees:stormcharged_arrow', 'mysticalbees:thunder_bell')],
@@ -502,9 +498,9 @@ $(li)$(item)Arcane Anvil$(): merges scrolls, imbues weapons, and sets an $(item)
 """, [craft('kubejs:ars_bond/scroll_forge', 'irons_spellbooks:alchemist_cauldron'), craft('irons_spellbooks:arcane_anvil', 'irons_spellbooks:upgrade_orb')],
       maps=['irons_spellbooks:scroll_forge', 'irons_spellbooks:alchemist_cauldron', 'irons_spellbooks:arcane_anvil', 'irons_spellbooks:upgrade_orb', 'irons_spellbooks:common_ink'], sort=1)
 entry('magic', 'irons3', 'Magic Add-ons', 'irons_spellbooks:blank_rune', """
-Iron's magic runs deeper than its own book: $(l)T.O Magic 'n Extras$(), dragon spells from $(l)Ice and Fire: Spellbooks$(), boss magic from $(l)Cataclysm: Spellbooks$(), and skill trees that grow as you cast.
+Add-ons expand Iron's Spells: $(l)T.O Magic 'n Extras$(), dragon spells from $(l)Ice and Fire: Spellbooks$(), boss magic from $(l)Cataclysm: Spellbooks$(), and skill trees that grow as you cast.
 
-Wizard towers and the Catacombs are where scrolls collect.
+Scrolls are most common in wizard towers and the Catacombs.
 """, sort=2)
 entry('magic', 'ars', 'Ars Nouveau', 'ars_nouveau:novice_spell_book', """
 Ars Nouveau lets you write your own spells from $(l)glyphs$(): a form, then effects, then augments.
@@ -514,7 +510,7 @@ $(li)$(l)Source$() is its power. Sourcelinks gather it and a $(item)Source Jar$(
 $(li)An $(item)Imbuement Chamber$() steeps items in Source.
 $(li)Spells are written in a $(item)Novice Spell Book$(). New glyphs are crafted at a Scribe's Table.
 
-Look for the bright archwood forests.
+Archwood grows in archwood forests.
 """, [craft('ars_nouveau:imbuement_chamber'),
       spot('ars_nouveau:source_jar', 'Stores Source for nearby machines.'), craft('ars_nouveau:novice_spell_book')],
       maps=['ars_nouveau:worn_notebook', 'ars_nouveau:imbuement_chamber', 'ars_nouveau:source_jar', 'ars_nouveau:novice_spell_book',
@@ -529,7 +525,7 @@ $(li)Ars's greater spell books ask for Iron's essence and ingots.
 """, [spot('irons_spellbooks:arcane_essence'), craft('kubejs:ars_bond/fire_rune', 'kubejs:ars_bond/ice_rune'), craft('ars_nouveau:apprentice_spell_book_upgrade', 'ars_nouveau:archmage_spell_book_upgrade')],
       maps=['ars_nouveau:fire_essence', 'ars_nouveau:apprentice_spell_book', 'ars_nouveau:archmage_spell_book'], sort=5)
 entry('magic', 'catacombs', 'The Catacombs', 'irons_spellbooks:wayward_compass', """
-Beneath the world lie the Catacombs, and on a throne at their heart sits the $(l)Dead King$().
+The Catacombs are a large underground structure. The $(l)Dead King$(), a boss, sits at the center.
 
 A $(item)Wayward Compass$() points the way. His death leaves a Bone Key for the vaults below.
 """, [craft('irons_spellbooks:wayward_compass')], maps=['irons_spellbooks:wayward_compass'], sort=3)
@@ -549,10 +545,10 @@ Every ritual is listed in JEI.
 
 # ================================================================ CREATURES
 entry('creatures', 'mobs', 'Wildlife', 'alexsmobs:animal_dictionary', """
-The wilds are crowded now: dozens of animals from $(l)Alex's Mobs$(), with more from $(l)Naturalist$(), $(l)Critters and Companions$() and others, spread across a great many new biomes. Some are worth catching. Some are worth avoiding.
+The pack adds dozens of animals from $(l)Alex's Mobs$(), with more from $(l)Naturalist$(), $(l)Critters and Companions$() and others, spread across a great many new biomes. Some can be tamed or caught; others are hostile.
 """, [spot('alexsmobs:animal_dictionary', 'Read it to learn about every Alex\'s Mobs creature.')], maps=['alexsmobs:animal_dictionary'], sort=0)
 entry('creatures', 'chaos', 'Born in Chaos', 'born_in_chaos_v1:dark_metal_ingot', """
-Born in Chaos fills the nights with worse things than zombies. What they drop makes $(item)Dark Metal$(), charms and elixirs.
+Born in Chaos adds tougher night mobs. What they drop makes $(item)Dark Metal$(), charms and elixirs.
 
 $(l)Seeds of Chaos$() brew into the base for its elixirs.
 """, [spot('born_in_chaos_v1:dark_metal_ingot')], sort=1)
@@ -561,7 +557,7 @@ $(l)Seeds of Chaos$() brew into the base for its elixirs.
 entry('realms', 'twilight', 'The Twilight Forest', 'twilightforest:magic_map', """
 Dig a small pool, ring it with flowers, and throw in a diamond.
 
-The Twilight Forest has to be taken in order. Lands you haven't earned will curse you until the boss before them is dead: the Naga and the Lich, the Minoshroom and the Hydra, the Knight Phantoms and the Ur-Ghast, the Alpha Yeti and the Snow Queen.
+The Twilight Forest must be done in order. Each area is locked by a debuff until you defeat the boss before it: the Naga and the Lich, the Minoshroom and the Hydra, the Knight Phantoms and the Ur-Ghast, the Alpha Yeti and the Snow Queen.
 
 A $(item)Magic Map$() shows the way.
 """, [spot('twilightforest:magic_map'), spot('twilightforest:fiery_ingot', 'Fiery blood from the Hydra plus iron.'),
@@ -574,14 +570,14 @@ $(l)Warden$() and $(l)Resonarium$() gear come from there, and Warden armor can b
 """, [spot('deeperdarker:heart_of_the_deep', 'Dropped by the Warden. It lights the Otherside portal.'), spot('deeperdarker:soul_crystal')],
       maps=['deeperdarker:heart_of_the_deep', 'deeperdarker:soul_crystal'], sort=1)
 entry('realms', 'alexscaves', "Alex's Caves", 'alexscaves:azure_neodymium_ingot', """
-Six strange biomes hide deep underground: magnetic caves, primordial caves full of dinosaurs, toxic caves, a flooded abyss, the Candy Cavity, and the Forlorn Hollows, which you may wish you hadn't found.
+Six strange biomes hide deep underground: magnetic caves, primordial caves full of dinosaurs, toxic caves, a flooded abyss, the Candy Cavity, and the Forlorn Hollows.
 
 Underground cabins hold $(item)Cave Tablets$() and a $(item)Spelunkery Table$() to translate them.
 """, [spot('alexscaves:cave_tablet'), spot('alexscaves:spelunkery_table'), spot('alexscaves:azure_neodymium_ingot')], sort=2)
 
 # ================================================================ DRAGONS
 entry('dragons', 'dragons', 'Dragons', 'iceandfire:dragonscales_blue', """
-Fire dragons nest where it's warm, ice dragons where it's cold, lightning dragons in jungles and badlands. Young ones keep roosts on the surface. The old ones sleep in caves, on bigger hoards.
+Fire dragons nest where it's warm, ice dragons where it's cold, lightning dragons in jungles and badlands. Young ones keep roosts on the surface. Older dragons sleep in caves with bigger hoards.
 
 No wild dragon can be tamed. The $(item)Bestiary$() fills in the rest.
 """, [spot('iceandfire:bestiary')], maps=['iceandfire:bestiary', 'iceandfire:dragonscales_blue'], sort=0)
@@ -608,7 +604,7 @@ The hatchling is yours alone. Feed it, raise it, saddle it when it's big enough,
 entry('bosses', 'cataclysm', 'Cataclysm', 'cataclysm:ignitium_ingot', """
 Cataclysm's bosses wait at the bottom of great dungeons in every dimension: the Netherite Monstrosity, the Ender Guardian, the Harbinger, the Ancient Remnant, the Leviathan, Scylla, Maledictus, and Ignis.
 
-Some sleep until you wake them. Craftable eyes point to their lairs.
+Some are asleep until you wake them. Craftable eyes point to their structures.
 """, [spot('cataclysm:ignitium_ingot', 'From Ignis. Makes some of the best armor in the pack.'), spot('cataclysm:ancient_metal_ingot', 'From the Ancient Remnant.')],
       maps=['cataclysm:ignitium_ingot', 'cataclysm:ancient_metal_ingot'], sort=0)
 entry('bosses', 'bomd', 'Mass Destruction', 'bosses_of_mass_destruction:soul_star', """
@@ -618,20 +614,20 @@ $(li)$(l)Void Blossom$(): at the very bottom of the world. Void lilies point the
 $(li)$(l)Obsidilith$(): in a rare structure out on the End islands.
 """, [spot('bosses_of_mass_destruction:soul_star', 'Throw it and follow it to the Night Lich\'s tower.')], maps=['bosses_of_mass_destruction:soul_star'], sort=1)
 entry('bosses', 'bossesrise', "Bosses'Rise", 'block_factorys_bosses:knight_sword', """
-The Underworld Knight, the Sandworm, the Yeti, the Infernal Dragon and the Kraken. Each keeps its own ground and fights like it means it.
+The Underworld Knight, the Sandworm, the Yeti, the Infernal Dragon and the Kraken. Each has its own biome or structure.
 
 Press $(l)Z$() to roll.
 """, [spot('block_factorys_bosses:knight_sword'), spot('block_factorys_bosses:sandworm_gauntlet')], sort=2)
 entry('bosses', 'aquamirae', 'Aquamirae', 'aquamirae:frozen_key', """
-Over the deep frozen ocean lies the $(l)Ice Maze$(), a graveyard of pirate ships.
+Over the deep frozen ocean is the $(l)Ice Maze$(), a structure of frozen pirate ships.
 
 Take a Shell Horn from a pirate captain and blow it near open water to call up the $(l)Ghost of Captain Cornelia$(). Her $(item)Frozen Key$() opens a chest in a shelter below.
 
-The Maze Mother hunts near the anglerfish. The Shipbreaker can't be beaten. Run.
+The Maze Mother hunts near the anglerfish. The Shipbreaker cannot be killed; avoid it.
 """, [spot('aquamirae:frozen_key', 'Opens one Frozen Chest.')], maps=['aquamirae:frozen_key'], sort=3)
 entry('bosses', 'chaosbosses', 'Chaos Bosses', 'born_in_chaos_v1:bonescaller_staff', """
 $(li)$(l)Sir Pumpkinhead$(): break the evil pumpkin at the heart of his candle shrine. Near Halloween, he may come on his own.
-$(li)$(l)Lord Pumpkinhead$(): worse. Use a Transmuting Elixir on that same pumpkin.
+$(li)$(l)Lord Pumpkinhead$(): a stronger version. Use a Transmuting Elixir on that same pumpkin.
 """, sort=4)
 entry('bosses', 'knightquest', 'Knight Quest', 'minecraft:iron_chestplate', """
 Knight Quest brings more than thirty armor sets, each with a passive of its own, and new creatures to earn them from. Its boss is Netherman, the Architect of Chaos, a fight in three phases.
@@ -642,7 +638,7 @@ The Twilight Forest's bosses, the Dead King, the Soulslike lords, the Wither and
 
 # ================================================================ END
 entry('end', 'eyes', 'End Remastered', 'endrem:old_eye', """
-The End portal won't take Eyes of Ender here. It needs $(l)twelve$() special eyes, and each one is held by a boss. They're in no chest, no recipe. An eye that comes any other way crumbles in your hand.
+The End portal won't take Eyes of Ender here. It needs $(l)twelve$() special eyes, and each one is held by a boss. They're in no chest, no recipe. Eyes obtained any other way break.
 
 Everyone who helps bring the boss down gets one.
 
@@ -670,10 +666,10 @@ $(l:notes/start)Apollo's Notes$(/l) lead from one to the next.
 entry('end', 'promax', 'Wearing the Eyes', 'endrem:evil_eye', """
 Each eye can also be worn as a $(l)Curio$(), and each has a power of its own. The $(item)Evil Eye$() turns aside nearly all magic. The $(item)Exotic Eye$() makes you a little better at everything.
 
-Spare eyes are worth keeping.
+Keep spare eyes to wear.
 """, sort=2)
 entry('end', 'crown', "The King's Crown", 'kubejs:kings_crown', """
-Twelve eyes open the End. They don't finish the story.
+Twelve eyes open the End. The King's Crown is the final goal after that.
 
 The Crown was broken into four pieces, each kept by one of the hardest foes in the world:
 
@@ -682,16 +678,16 @@ $(li)$(item)Jewel of the Crown$(): the Void Blossom
 $(li)$(item)Crest of the Crown$(): the Wither
 $(li)$(item)Setting of the Crown$(): the Harbinger
 
-The $(item)Dragon's Heart$() binds them into $(item)The King's Crown$(). Whoever wears it will understand why it was broken.
+The $(item)Dragon's Heart$() binds them into $(item)The King's Crown$().
 """, [spot('kubejs:crown_band', 'From the Underworld Knight.'), spot('kubejs:crown_jewel', 'From the Void Blossom.'), spot('kubejs:crown_crest', 'From the Wither.'),
        spot('kubejs:crown_setting', 'From the Harbinger.'), spot('kubejs:dragons_heart', 'From the Ender Dragon.'), craft('kubejs:kings_crown')],
       maps=['kubejs:crown_band', 'kubejs:crown_jewel', 'kubejs:crown_crest', 'kubejs:crown_setting', 'kubejs:dragons_heart', 'kubejs:kings_crown'], sort=3)
 entry('end', 'dragon', 'The Last Fight', 'minecraft:dragon_head', """
 Twelve eyes in the frame and the portal opens.
 
-This dragon is far worse than the one you remember. Bring your best, bring healing, and have a plan for the crystals.
+This Ender Dragon is much stronger than vanilla. Bring your best gear and healing, and destroy the crystals first.
 
-Its death tips the world into $(l)Master$() difficulty, and there are older things out on the End islands.
+Its death tips the world into $(l)Master$() difficulty, and more bosses live on the outer End islands.
 """, sort=3)
 
 # ================================================================ NEW MODS (v2)
@@ -731,13 +727,13 @@ An $(item)Explorer's Compass$() finds whatever you're looking for.
       maps=['explorerscompass:explorerscompass'], sort=4)
 
 entry('magic', 'hexerei', 'Hexerei', 'hexerei:mixing_cauldron', """
-Hexerei is the quieter craft: herbs, candles, cauldrons and brooms.
+Hexerei adds herb and witch magic: candles, cauldrons and brooms.
 
 Grow and dry herbs like $(item)Sage$() and keep them in $(item)Herb Jars$(). Most of the work happens in the $(item)Mixing Cauldron$(). The $(item)Book of Shadows$() holds the rest.
 
-A $(item)Broom$() will fly once it has a brush. Crows can be won over.
+A $(item)Broom$() will fly once it has a brush. Crows can be tamed.
 
-Swamp witches live in proper houses now. Some live in whole villages.
+Swamp witches now live in houses and villages.
 """, [spot('hexerei:sage_seed'), spot('hexerei:herb_jar'), spot('hexerei:mixing_cauldron'), spot('hexerei:book_of_shadows'),
       spot('hexerei:willow_broom', 'One of several brooms.')],
       maps=['hexerei:mixing_cauldron', 'hexerei:herb_jar', 'hexerei:willow_broom', 'hexerei:book_of_shadows'], sort=6)
@@ -745,7 +741,7 @@ Swamp witches live in proper houses now. Some live in whole villages.
 entry('realms', 'aether', 'The Aether', 'aether:ambrosium_shard', """
 Build a frame of $(l)glowstone$() and pour water into it.
 
-The Aether is a realm of floating islands. Mind the edges. Tools climb from skyroot and holystone to $(item)Zanite$() and gravitite. $(item)Ambrosium$() fuels the $(item)Altar$(), and $(item)Enchanted Gravitite$() makes the finest gear.
+The Aether is a dimension of floating islands. Falling off an island drops you into the Overworld. Tools climb from skyroot and holystone to $(item)Zanite$() and gravitite. $(item)Ambrosium$() fuels the $(item)Altar$(), and $(item)Enchanted Gravitite$() makes the finest gear.
 
 Three dungeons, each with a guardian and a key: $(item)Bronze Key$(), $(item)Silver Key$(), $(item)Gold Key$().
 """, [spot('aether:zanite_gemstone'), spot('aether:ambrosium_shard'), spot('aether:altar', 'Enchants Aether gear, fuelled by ambrosium.'),
@@ -761,7 +757,7 @@ $(l)The Aether: Redux$() brings more biomes and $(item)Veridium$().
 
 entry('bosses', 'mowzie', "Mowzie's Mobs", 'mowziesmobs:wrought_axe', """
 $(li)$(l)Ferrous Wroughtnaut$(): asleep in an iron chamber underground. Only its back can be hurt. It guards the $(item)Axe of a Thousand Metals$().
-$(li)$(l)Frostmaw$(): sleeping in the snow, holding an $(item)Ice Crystal$(). Taking the crystal is a mistake you'll only make once.
+$(li)$(l)Frostmaw$(): sleeping in the snow, holding an $(item)Ice Crystal$(). Taking the crystal wakes it.
 $(li)$(l)Umvuthi$(): the Sunbird, on a throne in the savanna.
 """, [spot('mowziesmobs:wrought_axe'), spot('mowziesmobs:ice_crystal')],
       maps=['mowziesmobs:wrought_axe', 'mowziesmobs:ice_crystal'], sort=7)
@@ -787,7 +783,7 @@ Supremium and Insanium need the $(item)Master Infusion Crystal$(), which never w
 
 The $(item)Machine Frame$() is Create brass. The $(item)Awakening Altar$() needs Ignitium.
 
-Insanium ends the climb. Two $(item)Insanium Ingots$() and two $(item)Insanium Gemstones$() around a piece of Awakened Supremium gear make its $(l)Mystical Adaptations$() Insanium version, the strongest armor and tools in the mod. The piece keeps its enchantments, gems, quality, augments and name. Kill the Wither or the Ender Dragon with an Insanium weapon and it drops Insanium Essence.
+Insanium is the top tier. Two $(item)Insanium Ingots$() and two $(item)Insanium Gemstones$() around a piece of Awakened Supremium gear make its $(l)Mystical Adaptations$() Insanium version, the strongest armor and tools in the mod. The piece keeps its enchantments, gems, quality, augments and name. Kill the Wither or the Ender Dragon with an Insanium weapon and it drops Insanium Essence.
 
 Every tier also makes an $(item)Essence Staff$(). Here they are spell staves: they hit hard, raise spell power and mana regeneration, and hold imbued spells, one at Inferium and four at Insanium. Put a scroll on one at an Arcane Anvil to imbue it; each scroll fills the next slot.
 """, [spot('mysticalagriculture:inferium_essence', 'Grown, not mixed: Inferium crops drop it. Every tier above starts here.'),

@@ -265,7 +265,7 @@ public class BookOfCreaturesScreen extends Screen {
         for (Tab t : Tab.values()) {
             int[] r = tabRect(t);
             sprite(g, BookArt.TAB, r[0], r[1]);
-            sprite(g, t.icon, r[0] + BookArt.TAB[2] - 9 - t.icon[2] / 2, r[1] + 8 - t.icon[3] / 2);
+            sprite(g, t.icon, r[0] + BookArt.TAB[2] - 9 - t.icon[2] / 2, r[1] + 9 - t.icon[3] / 2);
             if (in(mx, my, r)) tooltip(r[0] + BookArt.TAB[2] + 2, r[1] + 3, List.<String[]>of(new String[]{t.title, null}));
         }
         sprite(g, BookArt.BOOK, bx, by);
@@ -338,11 +338,11 @@ public class BookOfCreaturesScreen extends Screen {
     }
 
     private void drawNotes(GuiGraphics g, int x0, int top) {
-        int y = header(g, x0, top, "Field notes");
+        int y = header(g, x0, top, "About this book");
         String note = switch (tab) {
-            case CREATURES -> "Every creature you meet gets a page. Watch one a while and the page fills in; befriend one and it tells you what it likes.";
-            case COMPANIONS -> "Every friend you make gets a page of their own, and it changes as they do.";
-            case BOSSES -> "Every great beast you come across gets a page. The longer you watch one, the more you learn about it.";
+            case CREATURES -> "Every creature you meet gets a page. Watching one fills in more of its page, and befriending one shows what it likes.";
+            case COMPANIONS -> "Each companion you tame gets its own page, which updates as it changes.";
+            case BOSSES -> "Every boss you meet gets a page. Watching one longer fills in more of its page.";
         };
         List<Line> ls = new ArrayList<>();
         para(ls, note, BookArt.I0, Role.HAND);
@@ -547,7 +547,7 @@ public class BookOfCreaturesScreen extends Screen {
     // ================================================================ input
 
     private int[] tabRect(Tab t) {
-        int y = by + 18 + t.ordinal() * 16;
+        int y = by + 18 + t.ordinal() * 18;               // 18 apart: the slips no longer overlap, icons never touch
         int out = 16 + (t == tab ? 5 : 0);
         return new int[]{bx + BookArt.BOOK[2] - 1 + out - BookArt.TAB[2], y, BookArt.TAB[2], BookArt.TAB[3]};
     }

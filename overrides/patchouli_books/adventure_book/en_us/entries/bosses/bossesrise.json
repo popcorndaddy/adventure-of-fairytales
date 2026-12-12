@@ -7,7 +7,7 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "The Underworld Knight, the Sandworm, the Yeti, the Infernal Dragon and the Kraken. Each keeps its own ground and fights like it means it.$(br2)Press $(l)Z$() to roll."
+			"text": "The Underworld Knight, the Sandworm, the Yeti, the Infernal Dragon and the Kraken. Each has its own biome or structure.$(br2)Press $(l)Z$() to roll."
 		},
 		{
 			"type": "patchouli:spotlight",

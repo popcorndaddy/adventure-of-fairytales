@@ -7,11 +7,11 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "Somewhere inside the bee nests is a whole other world. Throw an ender pearl at a nest to find it."
+			"text": "The Bumblezone is a dimension inside bee nests. Throw an ender pearl at a nest to enter it."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Don't anger the bees. $(l:bees/bumblezone#honey_compass)Honey Compasses$(/l) lead to its structures, and the rarest ones lead to the $(l)Bee Queen$(), who trades if you bring what she wants.$(br2)Fall through the bottom to get home."
+			"text": "The bees there attack if you anger them. $(l:bees/bumblezone#honey_compass)Honey Compasses$(/l) lead to its structures, and the rarest ones lead to the $(l)Bee Queen$(), who trades if you bring what she wants.$(br2)Fall through the bottom of the dimension to return to the Overworld."
 		},
 		{
 			"type": "patchouli:spotlight",

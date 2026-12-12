@@ -7,11 +7,11 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "Over the deep frozen ocean lies the $(l)Ice Maze$(), a graveyard of pirate ships."
+			"text": "Over the deep frozen ocean is the $(l)Ice Maze$(), a structure of frozen pirate ships."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Take a Shell Horn from a pirate captain and blow it near open water to call up the $(l)Ghost of Captain Cornelia$(). Her $(l:bosses/aquamirae#frozen_key)Frozen Key$(/l) opens a chest in a shelter below.$(br2)The Maze Mother hunts near the anglerfish. The Shipbreaker can't be beaten. Run."
+			"text": "Take a Shell Horn from a pirate captain and blow it near open water to call up the $(l)Ghost of Captain Cornelia$(). Her $(l:bosses/aquamirae#frozen_key)Frozen Key$(/l) opens a chest in a shelter below.$(br2)The Maze Mother hunts near the anglerfish. The Shipbreaker cannot be killed; avoid it."
 		},
 		{
 			"type": "patchouli:spotlight",

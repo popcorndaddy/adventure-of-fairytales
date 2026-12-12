@@ -177,16 +177,16 @@ def open_book(s, book, active=None, hover=None, hover_button=False):
     for i, (key, icon) in enumerate(tab_icons.icons(book).items()):
         right = i < 9
         row = i if right else i - 9
-        y = by + 18 + row * 16
+        y = by + 18 + row * 18
         out = 16 + (5 if key in (active, hover) else 0)
         if right:
             x = bx + pixel.BOOK_W - 1 + out - tab.width
             s.gui.alpha_composite(tab, (x, y))
-            s.gui.alpha_composite(icon, (x + tab.width - 9 - icon.width // 2, y + 8 - icon.height // 2))
+            s.gui.alpha_composite(icon, (x + tab.width - 9 - icon.width // 2, y + 9 - icon.height // 2))
         else:
             x = bx + 1 - out
             s.gui.alpha_composite(tab.transpose(Image.FLIP_LEFT_RIGHT), (x, y))
-            s.gui.alpha_composite(icon, (x + 9 - (icon.width + 1) // 2, y + 8 - icon.height // 2))
+            s.gui.alpha_composite(icon, (x + 9 - (icon.width + 1) // 2, y + 9 - icon.height // 2))
         if key == hover:
             slips.append((x, y, right))
     s.gui.alpha_composite(pixel.book(), (bx, by))
@@ -293,10 +293,10 @@ def wither_models():
 
 
 def screen_hologram_adv(s, book):
-    """A vanilla multiblock in the Adventure Book: how to wake the Wither, with the eye, layers and a checklist."""
+    """A vanilla multiblock in the Adventure Book: how to summon the Wither, with the eye, layers and a checklist."""
     bx, by = open_book(s, book, active="bosses")
     L, R = M._boxes(bx, by)
-    y = M._header(s.gui, L, "Waking the Wither")
+    y = M._header(s.gui, L, "Summoning the Wither")
     sand, skull = wither_models()
     full = [(1, 0, 0, sand)] + [(x, 1, 0, sand) for x in range(3)] + [(x, 2, 0, skull) for x in range(3)]
     # stepping to layer 2 of 3: layers above are drawn faint, as an outline of what's still to come

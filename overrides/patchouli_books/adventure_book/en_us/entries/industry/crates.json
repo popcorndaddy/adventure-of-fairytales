@@ -7,7 +7,7 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "A Sorting Crate is Leafy's inbox. Tip your haul in the top or sides and he carries each thing to the chest it belongs in. Anything he isn't sure about waits in the green bottom row."
+			"text": "A Sorting Crate is where you drop items for your Leafy Traveler to sort. Put items in the top or sides and it carries each one to the chest it belongs in. Anything it can't place waits in the green bottom row."
 		},
 		{
 			"type": "patchouli:text",

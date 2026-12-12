@@ -15,7 +15,14 @@ Taken from the approved Book of Creatures (tools/creature_book):
 - The pixel book: leather boards, gilt corners, page block, ribbon, torn paper panels, quill-ruled headings in
   Apollo's hand.
 - Hand-drawn side tabs (torn parchment slips), nine down the right edge, the rest down the left. The open chapter's
-  slip sticks out; hovering one names it.
+  slip sticks out; hovering one names it. Slips sit **18 px apart** and icons are at most 13x14 px, so neighbouring
+  icons never touch (owner, Dec 12: some were "extremely close and touching"). Icons are redrawn from scratch when
+  they don't read at GUI scale 2: Apollo's Notes is a sealed letter, Tinkers and Create a brass cog, The End a green
+  eye, Cultivars a seed sack; the dragon, paw and bee were redrawn too.
+- **Plain, informational wording** (owner, Dec 12, standard for all work: "just because it is a medieval modpack
+  does not mean everything needs to be worded or described as such. it is an informational book, it needs to be
+  treated as such"). Say what a thing does and how to get it, in everyday words. Story chapters (Apollo's letters,
+  the Chronicle) stay as story and are labelled as such.
 - **No cover.** Right-clicking a book opens it straight to its main page (owner, Dec 12: "the click to open and
   front cover page of each book can be removed").
 - **Literata** is the reading font by default (OFL, instanced at weight 430 and optical size 9 for small screen

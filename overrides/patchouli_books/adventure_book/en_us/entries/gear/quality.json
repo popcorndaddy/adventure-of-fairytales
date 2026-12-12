@@ -7,7 +7,7 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "Gear often comes with a $(l)quality$() in its name, and it matters. A Rusted blade is a lesser thing than a Keen one, and won't last as long. Legendary weapons and Masterful armor are worth chasing."
+			"text": "Gear often comes with a $(l)quality$() in its name. It changes stats: a Rusted blade is weaker and less durable than a Keen one. Legendary weapons and Masterful armor are the best qualities."
 		},
 		{
 			"type": "patchouli:text",

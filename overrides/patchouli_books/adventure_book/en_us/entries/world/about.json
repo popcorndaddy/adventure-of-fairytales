@@ -7,7 +7,7 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "Notes on how this world works, gathered as I went. Not everything is written down. Some things you'll have to find out the hard way.$(br2)$(li)Hover anything pictured and press $(l)R$() for its recipe, $(l)U$() for its uses."
+			"text": "How the mods in this pack work, what changed from vanilla, and the route to the End. JEI fills in the rest.$(br2)$(li)Hover anything pictured and press $(l)R$() for its recipe, $(l)U$() for its uses."
 		},
 		{
 			"type": "patchouli:text",

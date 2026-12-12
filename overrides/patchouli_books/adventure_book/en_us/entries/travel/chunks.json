@@ -7,7 +7,7 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l)FTB Chunks$(): claim land on the map. Claimed chunks are yours, and can stay loaded while you're away.$(li)$(l)FTB Ultimine$(): hold the key while mining to take a whole vein or tree at once. Hungry work."
+			"text": "$(li)$(l)FTB Chunks$(): claim land on the map. Claimed chunks are yours, and can stay loaded while you're away.$(li)$(l)FTB Ultimine$(): hold the key while mining to take a whole vein or tree at once. It costs extra hunger."
 		},
 		{
 			"type": "patchouli:text",

@@ -37,13 +37,13 @@
     "stalk": { "players": 1.0 }
   },
   "guide": {
-    "description": "Something long and pale crawls on all fours through the deepest caves. It hears you long before you see it, rears up to scream when you trespass, and comes on fast.",
+    "description": "A pale mob that crawls on all fours in the deepest caves. It can hear you from far away. When you enter its territory it rears up and screams, then attacks quickly.",
     "danger": "high",
     "role": "Deep cave hunter",
     "activity": "Always, far from light",
     "abilities": ["Darkening scream", "Double claw slam"],
     "strengths": ["Fast in tunnels", "Hard to scare"],
     "weaknesses": ["Avoids bright light", "Backs off when badly hurt"],
-    "facts": ["It warns before it attacks. Back away from the scream and it may let you go."]
+    "facts": ["It screams before it attacks. If you back away after the scream, it may not chase you."]
   }
 }
