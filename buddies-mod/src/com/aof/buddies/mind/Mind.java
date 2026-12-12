@@ -195,6 +195,11 @@ public final class Mind {
                         memory.episodes.record("reunited", x.id(), p.here, 0.25, 0.6, now);
                     }
                     needs.satisfy(Need.SOCIAL, 0.02);
+                    // simple company: loneliness eases while its person is close, and a liked person is a comfort
+                    if (x.distance() < 12) {
+                        emotions.add(Emotion.LONELINESS, -0.1);
+                        if (bond != null && bond.regard() > 0.2) emotions.toward(Emotion.CONTENTMENT, 0.25 + 0.35 * bond.regard());
+                    }
                 }
                 case KIN -> {
                     var bond = memory.relationships.meet(x.id(), "kin", now);

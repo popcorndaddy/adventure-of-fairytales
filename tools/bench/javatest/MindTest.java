@@ -265,6 +265,22 @@ public class MindTest {
         var ip = FieldGuideWriter.individual(timid, "Fern", 0);
         String text = String.join(" ", ip.paragraphs());
         check("individual page compares with its kind", text.startsWith("Fern is more") && text.contains("skittish") && text.contains("than most Leafy Travelers"), text);
+        var studied = FieldGuideWriter.species(leafy, FieldGuideWriter.Knowledge.STUDIED).facts();
+        check("biome tags read as plain places", studied.stream().anyMatch(f -> f[0].equals("Found in") && f[1].startsWith("Forest")), studied.stream().map(f -> f[0] + "=" + f[1]).toList());
+        var deep = FieldGuideWriter.species(dweller, FieldGuideWriter.Knowledge.STUDIED).facts();
+        check("deep, unlit habitats read as dark caves", deep.stream().anyMatch(f -> f[0].equals("Found in") && f[1].equals("Dark caves")));
+        Set<String> firstLines = new HashSet<>();
+        for (long seed = 1; seed <= 6; seed++) firstLines.add(FieldGuideWriter.individual(Mind.create(leafy, new UUID(77, seed)), "X", 0).paragraphs().get(0));
+        check("ordinary individuals still read differently", firstLines.size() >= 4, firstLines);
+        Mind pal = Mind.create(leafy, new UUID(41, 41));
+        pal.tick(0);
+        pal.event(Event.of(Event.Kind.TAMED, OWNER), 10);
+        run(pal, world(), 20, 12000);                                   // a long while alone
+        pal.event(Event.of(Event.Kind.PETTED, OWNER), 12000);           // its person comes back and makes a fuss of it
+        Perception together = world(Percept.of(Percept.Kind.OWNER, OWNER, "player", 2.5));
+        run(pal, together, 12010, 15000);
+        check("a tamed Leafy with its person close by isn't lonely", pal.feel(Emotion.LONELINESS) < 0.1 && pal.expression() != Emotion.LONELINESS,
+                pal.feel(Emotion.LONELINESS), pal.expression(), pal.debugLine());
         System.out.println("  sample: " + all);
         System.out.println("  sample: " + text);
     }

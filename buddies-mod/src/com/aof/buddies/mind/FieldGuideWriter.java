@@ -36,6 +36,9 @@ public final class FieldGuideWriter {
     }
     private static void w(Trait t, String low, String high) { WORDS.put(t, new String[]{low, high}); }
 
+    /** The book's words for the low and high ends of a trait ("steady", "skittish"), for trait scales on a page. */
+    public static String[] words(Trait t) { return WORDS.get(t).clone(); }
+
     public static Page species(SpeciesProfile sp, Knowledge k) {
         if (k == Knowledge.UNKNOWN) return new Page("???", "Not yet seen", List.of("You haven't met this creature yet."), List.of());
         var g = sp.guide;
@@ -47,7 +50,8 @@ public final class FieldGuideWriter {
         if (k.ordinal() >= Knowledge.STUDIED.ordinal()) {
             paras.add(temperament(sp));
             if (!g.activity().isBlank()) facts.add(new String[]{"Active", g.activity()});
-            if (!sp.habitat.biomes().isEmpty()) facts.add(new String[]{"Found in", String.join(", ", pretty(sp.habitat.biomes()))});
+            String found = foundIn(sp);
+            if (found != null) facts.add(new String[]{"Found in", found});
             if (!"none".equals(sp.diet.type())) facts.add(new String[]{"Diet", cap(sp.diet.type())});
             facts.add(new String[]{"Lives", socialLine(sp)});
             if (!g.abilities().isEmpty()) facts.add(new String[]{"Abilities", String.join(", ", g.abilities())});
@@ -87,12 +91,24 @@ public final class FieldGuideWriter {
             if (!m.species.traits.containsKey(t)) continue;
             double d = m.trait(t) - m.species.mid(t);
             double[] r = m.species.range(t);
-            double half = Math.max(0.05, (r[1] - r[0]) / 2);
-            if (d > half * 0.55) more.add(WORDS.get(t)[1]);
-            else if (d < -half * 0.55) less.add(WORDS.get(t)[1]);
+            double half = Math.max(0.05, (r[1] - r[0]) / 2), mid = m.species.mid(t);
+            // say it from the species' side: a gentle kind's odd one out is "less gentle", not "more quick to fight"
+            if (d > half * 0.55) { if (mid < 0.35) less.add(WORDS.get(t)[0]); else more.add(WORDS.get(t)[1]); }
+            else if (d < -half * 0.55) { if (mid > 0.65) less.add(WORDS.get(t)[1]); else more.add(WORDS.get(t)[0]); }
         }
         String kinds = plural(m.species.name);
-        if (more.isEmpty() && less.isEmpty()) paras.add(name + " is much like any other " + m.species.name + ".");
+        if (more.isEmpty() && less.isEmpty()) {
+            // no strong difference: name the clearest small one, so no two pages read the same
+            Trait best = null; double bestZ = 0.2;
+            for (Trait t : Trait.values()) {
+                if (!m.species.traits.containsKey(t)) continue;
+                double[] r = m.species.range(t);
+                double z = (m.trait(t) - m.species.mid(t)) / Math.max(0.05, (r[1] - r[0]) / 2);
+                if (Math.abs(z) > Math.abs(bestZ)) { bestZ = z; best = t; }
+            }
+            paras.add(best == null ? name + " is much like any other " + m.species.name + "."
+                    : name + " is much like any other " + m.species.name + ", if a little more " + WORDS.get(best)[bestZ > 0 ? 1 : 0] + ".");
+        }
         else {
             StringBuilder b = new StringBuilder(name).append(" is ");
             if (!more.isEmpty()) b.append("more ").append(list(more.subList(0, Math.min(3, more.size())))).append(" than most ").append(kinds);
@@ -108,7 +124,7 @@ public final class FieldGuideWriter {
             paras.add(regard > 0.6 ? "It trusts you completely." : regard > 0.3 ? "It is fond of you." : regard > 0 ? "It is getting used to you." : "It is still wary of you.");
         }
         List<String[]> facts = new ArrayList<>();
-        facts.add(new String[]{"Feeling", cap(m.expression().id)});
+        facts.add(new String[]{"Mood", mood(m.expression())});
         String fav = null; int favN = 2, skills = 0;              // a favourite needs at least three meals
         for (var p : m.memory.preferences.all()) {
             if (p.key().startsWith("skill:")) skills++;
@@ -117,7 +133,7 @@ public final class FieldGuideWriter {
                 if (n > favN) { favN = n; fav = p.key().substring(5); }
             }
         }
-        if (fav != null) facts.add(new String[]{"Favourite food", pretty(List.of(fav)).get(0)});
+        if (fav != null) facts.add(new String[]{"Favourite food", cap(pretty(List.of(fav)).get(0))});
         if (skills > 0) facts.add(new String[]{"Has learned", skills + (skills == 1 ? " trick" : " tricks")});
         var notable = m.memory.episodes.notable(now, 1);
         if (!notable.isEmpty()) facts.add(new String[]{"Remembers", describe(notable.get(0).kind)});
@@ -131,6 +147,16 @@ public final class FieldGuideWriter {
         return best == null ? null : WORDS.get(best)[1];
     }
 
+    /** Where to look for it, from its habitat: named biomes, plus "dark caves" for things that live deep and unlit. */
+    static String foundIn(SpeciesProfile sp) {
+        var h = sp.habitat;
+        List<String> out = new ArrayList<>();
+        if (h.yMax() <= 40 && h.lightMax() <= 4) out.add("dark caves");
+        for (String b : pretty(h.biomes())) if (!b.equals("overworld") && !b.equals("nether") && !b.equals("end")) out.add(b);
+        if (out.isEmpty()) return h.biomes().isEmpty() ? null : "Anywhere";
+        return cap(String.join(", ", out));
+    }
+
     static String socialLine(SpeciesProfile sp) {
         var s = sp.social;
         String size = s.groupMax() <= 1 ? "" : s.groupMin() == s.groupMax() ? " of " + s.groupMin() : " of " + s.groupMin() + " to " + s.groupMax();
@@ -138,6 +164,15 @@ public final class FieldGuideWriter {
             case "solitary" -> "Alone";
             case "pair" -> "In pairs";
             default -> "In a " + s.structure() + size;
+        };
+    }
+
+    static String mood(Emotion e) {
+        return switch (e) {
+            case CURIOSITY -> "Curious"; case EXCITEMENT -> "Excited"; case CONTENTMENT -> "Content"; case FEAR -> "Frightened";
+            case FRUSTRATION -> "Frustrated"; case CONFIDENCE -> "Confident"; case AFFECTION -> "Affectionate";
+            case ALERTNESS -> "Watchful"; case STRESS -> "Uneasy"; case PLAYFULNESS -> "Playful"; case PROTECTIVENESS -> "Protective";
+            case LONELINESS -> "Lonely"; case SATISFACTION -> "Pleased with itself"; case ANTICIPATION -> "Expectant"; case ANGER -> "Angry";
         };
     }
 
@@ -159,7 +194,9 @@ public final class FieldGuideWriter {
         for (String s : ids) {
             String p = s.startsWith("#") ? s.substring(1) : s;
             p = p.substring(p.indexOf(':') + 1);
-            p = p.substring(p.lastIndexOf('/') + 1).replace('_', ' ');
+            p = p.substring(p.lastIndexOf('/') + 1);
+            if (s.startsWith("#") && p.startsWith("is_")) p = p.substring(3);   // biome tags: #minecraft:is_forest
+            p = p.replace('_', ' ');
             out.add(p);
         }
         return out;
