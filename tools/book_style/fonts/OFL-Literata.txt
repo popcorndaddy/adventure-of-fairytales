@@ -1,4 +1,5 @@
-Copyright (c) 2010, Igino Marini (mail@iginomarini.com)
+Literata (instanced at weight 430, optical size 9 for small screen text)
+Copyright 2017 The Literata Project Authors (https://github.com/googlefonts/literata)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

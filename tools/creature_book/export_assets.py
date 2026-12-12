@@ -7,13 +7,13 @@ the Adventure Book's art kit on the book-phase1 branch); nothing is redrawn here
 Writes into buddies-mod/res/assets/aof_buddies:
   textures/gui/book_of_creatures.png         one 512x256 sheet: the open book, tab, tab icons, arrows, quill rule,
                                              the "Aa" button (off and on) and the two creature cards
-  textures/gui/book_of_creatures_cover.png   the closed green cover with the gilt paw and title
   textures/gui/creature_book/sketch/<id>.png a creature only glimpsed, in hatched ink (92x64), one per species file
   textures/gui/creature_book/mini/<id>.png   the same sketch at index size (14x10)
   textures/item/book_of_creatures.png        the item, on the vanilla book's slanted silhouette
   textures/font/book_hand.png + font/book_hand.json   Apollo's hand (headings) as a bitmap font
-  font/book.json, font/book_italic.json      the "Aa" reading face: IM Fell English, digits from Liberation Serif
-  font/*.ttf, font/OFL-*.txt                 the two OFL fonts and their licences
+  font/book.json, font/book_italic.json      the reading face (the default; Aa switches to the Minecraft font):
+                                             Literata, shared by every AOF book (tools/book_style/fonts)
+  font/literata_*.ttf, font/OFL-Literata.txt the OFL font and its licence
 and generates buddies-mod/src-pending/com/aof/buddies/book/client/BookArt.java with the sheet's coordinates, so the
 screen code and the sheet can't drift apart.
 """
@@ -39,8 +39,6 @@ import tab_icons  # noqa: E402
 RES = REPO / "buddies-mod/res/assets/aof_buddies"
 SPECIES = REPO / "buddies-mod/res/data/aof_buddies/aof_species"
 JAVA = REPO / "buddies-mod/src-pending/com/aof/buddies/book/client/BookArt.java"
-LIBERATION_TTF = Path("/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf")
-LIBERATION_COPYRIGHT = Path("/usr/share/doc/fonts-liberation2/copyright")
 
 # Card sizes on the page (see mockup.screen_species / screen_companion): the left text box is 102 wide and the card
 # stops 2 short of its right edge.
@@ -64,20 +62,6 @@ def _button(on: bool) -> Image.Image:
 def _card(h: int) -> Image.Image:
     img = Image.new("RGBA", (CARD_W, h), (0, 0, 0, 0))
     M._panel(img, 0, 0, CARD_W - 1, h - 1)
-    return img
-
-
-def cover():
-    """The closed cover with its gilt title pressed in, exactly as the cover preview (mockup.screen_cover) draws it."""
-    img = MK.cover_art()
-    cx0, cx1 = 17, img.width - 11
-    for t, yy in (("BOOK OF", 30), ("CREATURES", 44)):
-        w = M.measure_px(t, "head")
-        tx = cx0 + (cx1 - cx0 - w) // 2
-        M._draw_text(img, tx + 1, yy + 1, t, "head", pixel.C["l0"])
-        M._draw_text(img, tx, yy, t, "head", pixel.C["b2"])
-    sub = "Field notes"
-    handfont.draw(img, cx0 + (cx1 - cx0 - handfont.measure(sub)) // 2, 136, sub, pixel.C["b1"])
     return img
 
 
@@ -113,7 +97,6 @@ def java(spots):
         "final class BookArt {",
         "    private BookArt() {}",
         "    static final int SHEET_W = 512, SHEET_H = 256;",
-        "    static final int COVER_W = %d, COVER_H = %d;" % MK.cover_art().size,
         "    // text boxes on the open book, relative to its top-left corner (x0, y0, x1, y1)",
         "    static final int[] TEXT_LEFT = {%d, %d, %d, %d};" % pixel.TEXT_LEFT,
         "    static final int[] TEXT_RIGHT = {%d, %d, %d, %d};" % pixel.TEXT_RIGHT,
@@ -180,24 +163,17 @@ def hand_font():
 def reading_fonts():
     fonts = RES / "font"
     fonts.mkdir(parents=True, exist_ok=True)
+    for old in ("imfellenglish_regular.ttf", "imfellenglish_italic.ttf", "liberationserif_regular.ttf",
+                "OFL-IMFellEnglish.txt", "OFL-LiberationSerif.txt"):
+        (fonts / old).unlink(missing_ok=True)                   # the earlier reading face, replaced Dec 12
     kit = MK.FONTS
-    shutil.copyfile(kit / "IMFellEnglish-Regular.ttf", fonts / "imfellenglish_regular.ttf")
-    shutil.copyfile(kit / "IMFellEnglish-Italic.ttf", fonts / "imfellenglish_italic.ttf")
-    # licence texts are written with plain line endings (the kit's copy has Windows ones, which patches mangle)
-    (fonts / "OFL-IMFellEnglish.txt").write_text((kit / "OFL-IMFellEnglish.txt").read_text().replace("\r\n", "\n"))
-    shutil.copyfile(LIBERATION_TTF, fonts / "liberationserif_regular.ttf")
-    (fonts / "OFL-LiberationSerif.txt").write_text(
-        "Liberation Serif (digits only, in the Book of Creatures reading face)\n"
-        "Digitized data copyright (c) 2010 Google Corporation with Reserved Font Arimo, Tinos and Cousine.\n"
-        "Copyright (c) 2012 Red Hat, Inc. with Reserved Font Name Liberation.\n\n"
-        + _ofl_body(kit / "OFL-IMFellEnglish.txt").replace("\r\n", "\n"))
-    # Sizes match the approved preview (7.8 and 8.4 GUI pixels). Oversampling keeps the face smooth at GUI scale 4.
-    for name, ttf, size in (("book", "imfellenglish_regular.ttf", 7.8), ("book_italic", "imfellenglish_italic.ttf", 8.4)):
+    for f in ("literata_regular.ttf", "literata_italic.ttf", "OFL-Literata.txt"):
+        shutil.copyfile(kit / f, fonts / f)
+    # Sizes match the preview (mockup.READ). Oversampling keeps the face smooth at every GUI scale.
+    for name, role in (("book", "body"), ("book_italic", "hand")):
+        ttf, size, _ = MK.READ[role]
         font = {"providers": [
-            {"type": "ttf", "file": f"aof_buddies:{ttf}", "size": size, "oversample": 4.0, "shift": [0.0, 0.5],
-             "skip": "0123456789"},
-            {"type": "ttf", "file": "aof_buddies:liberationserif_regular.ttf", "size": round(size * 0.9, 2),
-             "oversample": 4.0, "shift": [0.0, 0.5]},
+            {"type": "ttf", "file": f"aof_buddies:{ttf}", "size": size, "oversample": 4.0, "shift": [0.0, 0.5]},
             {"type": "reference", "id": "minecraft:default"},
         ]}
         (fonts / f"{name}.json").write_text(json.dumps(font, indent=2) + "\n")
@@ -211,18 +187,15 @@ def _ofl_body(path: Path) -> str:
 
 
 def main():
-    if not LIBERATION_TTF.exists():
-        sys.exit(f"need {LIBERATION_TTF} (apt package fonts-liberation2)")
     img, spots = sheet()
     (RES / "textures/gui").mkdir(parents=True, exist_ok=True)
     img.save(RES / "textures/gui/book_of_creatures.png")
-    cover().save(RES / "textures/gui/book_of_creatures_cover.png")
     java(spots)
     item_icon.icon().save(RES / "textures/item/book_of_creatures.png")
     hand_font()
     reading_fonts()
     done = sketches()
-    print("sheet, cover, item, fonts written; sketches for:", ", ".join(done) or "none")
+    print("sheet, item, fonts written; sketches for:", ", ".join(done) or "none")
 
 
 if __name__ == "__main__":

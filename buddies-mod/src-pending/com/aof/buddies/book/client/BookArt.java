@@ -4,7 +4,6 @@ package com.aof.buddies.book.client;
 final class BookArt {
     private BookArt() {}
     static final int SHEET_W = 512, SHEET_H = 256;
-    static final int COVER_W = 132, COVER_H = 176;
     // text boxes on the open book, relative to its top-left corner (x0, y0, x1, y1)
     static final int[] TEXT_LEFT = {18, 14, 120, 150};
     static final int[] TEXT_RIGHT = {136, 14, 238, 150};

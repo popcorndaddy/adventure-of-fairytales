@@ -35,12 +35,11 @@ import java.util.function.Consumer;
  * The Book of Creatures, drawn as the approved previews (tools/creature_book/mockup.py) show it: the green field
  * guide open on two pages, three tabs (creatures, companions, bosses), an index per tab and a spread per entry. The
  * creature on a page is the real thing, drawn live. Long entries run on to more spreads rather than being cut.
- * The "Aa" button switches the page text between the Minecraft font and a smooth book face; headings always stay in
- * Apollo's hand.
+ * Right-clicking the book opens straight to its first page; there is no cover screen. Page text is in the book face
+ * (Literata) by default and the "Aa" button switches it to the Minecraft font; headings always stay in Apollo's hand.
  */
 public class BookOfCreaturesScreen extends Screen {
     private static final ResourceLocation SHEET = rl("textures/gui/book_of_creatures.png");
-    private static final ResourceLocation COVER = rl("textures/gui/book_of_creatures_cover.png");
     private static final ResourceLocation HAND = rl("book_hand"), READ = rl("book"), READ_ITALIC = rl("book_italic");
     private static final int W = BookArt.TEXT_LEFT[2] - BookArt.TEXT_LEFT[0];      // both pages' text boxes are this wide
     private static final int LINE = 9, HAND_LINE = 10, ROWS_PER_PAGE = 6;
@@ -69,13 +68,7 @@ public class BookOfCreaturesScreen extends Screen {
         boolean isIndex() { return row == null; }
     }
 
-    // where the reader was, kept between openings in this session
-    private static Tab lastTab = Tab.CREATURES;
-    private static int lastSpread = 0;
-    private static boolean seenCover;
-
     private final BookContents contents;
-    private boolean cover;
     private Tab tab;
     private int spread;
     private List<Row> rows = List.of();
@@ -89,9 +82,8 @@ public class BookOfCreaturesScreen extends Screen {
     public BookOfCreaturesScreen(BookContents contents) {
         super(Component.literal("Book of Creatures"));
         this.contents = contents;
-        this.cover = !seenCover;
-        this.tab = lastTab;
-        this.spread = lastSpread;
+        this.tab = Tab.CREATURES;                 // always opens on the main page
+        this.spread = 0;
     }
 
     @Override
@@ -99,12 +91,6 @@ public class BookOfCreaturesScreen extends Screen {
         bx = (width - BookArt.BOOK[2]) / 2;
         by = (height - BookArt.BOOK[3]) / 2 + 4;
         rebuild();
-    }
-
-    @Override
-    public void removed() {
-        lastTab = tab;
-        lastSpread = spread;
     }
 
     // ================================================================ contents and layout
@@ -275,13 +261,6 @@ public class BookOfCreaturesScreen extends Screen {
         renderBackground(g);
         after.clear();
         RenderSystem.enableBlend();
-        if (cover) {
-            int cx = (width - BookArt.COVER_W) / 2, cy = (height - BookArt.COVER_H) / 2 - 4;
-            g.blit(COVER, cx, cy, 0f, 0f, BookArt.COVER_W, BookArt.COVER_H, BookArt.COVER_W, BookArt.COVER_H);
-            String hint = "Click to open";
-            g.drawString(font, text(hint, Role.BODY), (width - width(hint)) / 2, cy + BookArt.COVER_H + 6, 0xFFDCD2BE, false);
-            return;
-        }
         // the tabs are tucked behind the page block, so they go down first
         for (Tab t : Tab.values()) {
             int[] r = tabRect(t);
@@ -303,7 +282,8 @@ public class BookOfCreaturesScreen extends Screen {
 
         int[] btn = buttonRect();
         sprite(g, BookConfig.readable() ? BookArt.BUTTON_ON : BookArt.BUTTON_OFF, btn[0], btn[1]);
-        if (in(mx, my, btn)) tooltip(btn[0] - 52, btn[1] - 23, List.<String[]>of(new String[]{"Easier reading", null}, new String[]{"Switches the page font", "faint"}));
+        if (in(mx, my, btn)) tooltip(btn[0] - 40, btn[1] + btn[3] + 3, List.<String[]>of(   // below the button, clear of the text
+                new String[]{BookConfig.readable() ? "Minecraft font" : "Book font", null}, new String[]{"Switches the page font", "faint"}));
 
         g.pose().pushPose();
         g.pose().translate(0, 0, 400);
@@ -393,14 +373,14 @@ public class BookOfCreaturesScreen extends Screen {
             if (k == Knowledge.GLIMPSED) {
                 drawSketch(g, e.id(), lx + 4, y, false);
                 String w = "Glimpsed";
-                stamp(g, lx + W - 2 - 4 - (width(w) + 6), y + 56, w, BookArt.I2);
+                stamp(g, lx + W - 2 - 4 - stampWidth(w), y + 56, w, BookArt.I2);
             } else {
                 sprite(g, BookArt.CARD_SPECIES, lx, y - 2);
                 g.enableScissor(lx + 1, y - 1, lx + BookArt.CARD_SPECIES[2] - 1, y - 2 + BookArt.CARD_SPECIES[3] - 1);
-                whole(g, model(e.entity()), lx + 8, y - 2, 60, 60, 30);
+                whole(g, model(e.entity()), lx + 3, y - 2, 60, 60, 30);
                 g.disableScissor();
                 String w = k == Knowledge.BEFRIENDED ? "Befriended" : "Studied";
-                stamp(g, lx + W - 2 - 3 - (width(w) + 6), y + 1, w, k == Knowledge.BEFRIENDED ? BookArt.I1 : BookArt.I0);
+                stamp(g, lx + W - 2 - 4 - stampWidth(w), y + 44, w, k == Knowledge.BEFRIENDED ? BookArt.I1 : BookArt.I0);
             }
         }
         drawBoxes(g, s, lx, rx);
@@ -536,13 +516,16 @@ public class BookOfCreaturesScreen extends Screen {
     }
 
     /** A small inked stamp in a box, like a naturalist's tick-mark, with two corners left open. */
+    /** Stamps are always in the Minecraft font, like a rubber stamp, so they fit their corner whatever the page font. */
+    private int stampWidth(String word) { return font.width(word) + 6; }
+
     private void stamp(GuiGraphics g, int x, int y, String word, int c) {
-        int w = width(word) + 6;
+        int w = stampWidth(word);
         g.fill(x + 1, y, x + w + 1, y + 1, c);          // top, open at the left corner
         g.fill(x, y + 10, x + w, y + 11, c);            // bottom, open at the right corner
         g.fill(x, y + 1, x + 1, y + 11, c);
         g.fill(x + w, y, x + w + 1, y + 10, c);
-        draw(g, word, x + 3, y + 2, c, Role.BODY);
+        g.drawString(font, word, x + 3, y + 2, c, false);
     }
 
     /** A paper slip with one or two lines (the second faint), drawn over everything once the page is done. */
@@ -578,7 +561,6 @@ public class BookOfCreaturesScreen extends Screen {
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
         if (button != 0) return super.mouseClicked(mx, my, button);
-        if (cover) { openCover(); return true; }
         Tab[] tabs = Tab.values();
         for (int i = tabs.length - 1; i >= 0; i--) {
             // the slips overlap by two pixels; the lower one wins, as it's drawn on top
@@ -614,7 +596,6 @@ public class BookOfCreaturesScreen extends Screen {
 
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
-        if (cover && key != GLFW.GLFW_KEY_ESCAPE) { openCover(); return true; }
         if (key == GLFW.GLFW_KEY_LEFT || key == GLFW.GLFW_KEY_PAGE_UP) { turn(-1); return true; }
         if (key == GLFW.GLFW_KEY_RIGHT || key == GLFW.GLFW_KEY_PAGE_DOWN) { turn(1); return true; }
         return super.keyPressed(key, scan, mods);
@@ -622,14 +603,8 @@ public class BookOfCreaturesScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double delta) {
-        if (!cover && delta != 0) { turn(delta > 0 ? -1 : 1); return true; }
+        if (delta != 0) { turn(delta > 0 ? -1 : 1); return true; }
         return super.mouseScrolled(mx, my, delta);
-    }
-
-    private void openCover() {
-        cover = false;
-        seenCover = true;
-        pageSound();
     }
 
     private void turn(int d) {

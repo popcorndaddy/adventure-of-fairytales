@@ -1,6 +1,5 @@
-Liberation Serif (digits only, in the Book of Creatures reading face)
-Digitized data copyright (c) 2010 Google Corporation with Reserved Font Arimo, Tinos and Cousine.
-Copyright (c) 2012 Red Hat, Inc. with Reserved Font Name Liberation.
+Literata (instanced at weight 430, optical size 9 for small screen text)
+Copyright 2017 The Literata Project Authors (https://github.com/googlefonts/literata)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

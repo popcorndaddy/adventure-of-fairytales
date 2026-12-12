@@ -3,7 +3,7 @@ the Book of Creatures previews (1 texel per GUI pixel, GUI scale 4 on 1920x1080)
 
 The page machinery (Screen, readable "Aa" text, the font switch) is the Book of Creatures mock-up's own, imported
 rather than copied, so all three books are drawn by one set of rules. Each book only brings a theme: its leather,
-brass, ribbon and accent ink, a cover emblem, its tab icons and its item icon.
+brass, ribbon and accent ink, its tab icons and its item icon.
 
 Block renders on the multiblock pages use vanilla and Mystical Agriculture textures for the preview only; those
 files stay outside the repo (TEX, default /tmp/tex). In game the page draws the real blocks.
@@ -25,7 +25,7 @@ REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO / "tools"))
 sys.path.insert(0, str(HERE))
 sys.path.insert(1, str(REPO / "tools/creature_book"))
-from book_art import handfont, layout, mockup2 as M, pixel  # noqa: E402
+from book_art import layout, mockup2 as M, pixel  # noqa: E402
 import blocks as B  # noqa: E402
 import item_icon  # noqa: E402
 import tab_icons  # noqa: E402
@@ -62,10 +62,6 @@ THEMES = {
     },
 }
 
-TITLES = {"adventure_book": ("ADVENTURE", "BOOK", "Apollo Thorne"),
-          "field_guide": ("MYSTICAL", "BEES", "Field Guide")}
-
-
 @contextmanager
 def theme(book):
     swap = THEMES[book]
@@ -76,52 +72,6 @@ def theme(book):
         yield
     finally:
         C.update(old)
-
-
-# The Field Guide's cover emblem, drawn by hand: a honeycomb cell with a bolt struck through it, in honey gilt
-# (0 dark gilt, 1 gilt, 2 lit gilt; light from the top left like the paw and the crown).
-HEX = """
-.....00000000000.....
-....0222222222220....
-...021.........110...
-...021.........110...
-..021...........110..
-..021...........110..
-.021.............110.
-.021.............110.
-021...............110
-021...............110
-.021.............110.
-.021.............110.
-..021...........110..
-..021...........110..
-...021.........110...
-...021.........110...
-....0111111111110....
-.....00000000000.....
-"""
-BOLT = {3: (11, 12), 4: (10, 11), 5: (9, 10), 6: (8, 9), 7: (7, 12), 8: (11, 12), 9: (10, 11), 10: (9, 10),
-        11: (8, 9), 12: (7, 8), 13: (7, 7)}
-
-
-def hex_bolt():
-    img = pixel._sprite(HEX, {"0": "b0", "1": "b1", "2": "b2"})
-    for y, (a, b) in BOLT.items():
-        for x in range(a, b + 1):
-            img.putpixel((x, y + 1), C["b2" if x == a else "b1"])
-        img.putpixel((b + 1, y + 1), C["b0"])                     # a cut shadow on the right of the strike
-    return img
-
-
-def cover(book):
-    img = pixel.cover_closed()
-    if book == "field_guide":
-        d = ImageDraw.Draw(img)
-        fx0, fx1 = 17, 128 - 7
-        cx, cy = (fx0 + fx1) // 2, 104
-        d.ellipse((cx - 17, cy - 17, cx + 17, cy + 17), fill=C["l2"])
-        img.alpha_composite(hex_bolt(), (cx - 10, cy - 9))
-    return img
 
 
 # ---------------------------------------------------------------- shared page parts
@@ -290,23 +240,6 @@ def entry_pages(path):
 
 
 # ---------------------------------------------------------------- screens
-def screen_cover(s, book):
-    c = cover(book)
-    x, y = (s.gw - c.width) // 2, (s.gh - c.height) // 2 - 4
-    s.gui.alpha_composite(c, (x, y))
-    cx0, cx1 = x + 17, x + c.width - 11
-    t1, t2, sub = TITLES[book]
-    for t, yy in ((t1, y + 30), (t2, y + 44)):
-        w = M.measure_px(t, "head")
-        tx = cx0 + (cx1 - cx0 - w) // 2
-        M._draw_text(s.gui, tx + 1, yy + 1, t, "head", C["l0"])
-        M._draw_text(s.gui, tx, yy, t, "head", C["b2"])
-    tx = cx0 + (cx1 - cx0 - handfont.measure(sub)) // 2
-    handfont.draw(s.gui, tx, y + 136, sub, C["b1"])
-    hint = "Click to open"
-    CB.text(s, (s.gw - M.measure_px(hint, "body")) // 2, y + c.height + 6, hint, (220, 210, 190, 255))
-
-
 def screen_contents(s, book, hover):
     bx, by = open_book(s, book, hover=hover)
     L, R = M._boxes(bx, by)
@@ -318,8 +251,10 @@ def screen_contents(s, book, hover):
         for key, name in part:
             ic = icons[key]
             s.gui.alpha_composite(ic, (box[0] + 7 - ic.width // 2, y + 3 - ic.height // 2))
-            CB.text(s, box[0] + 16, y, name)
-            y += 13
+            lines = CB.wrap(s, name, "body", box[2] - box[0] - 16)   # a long title wraps, never runs into the gutter
+            for i, ln in enumerate(lines):
+                CB.text(s, box[0] + 16, y + i * M.LINE["body"], ln)
+            y += 13 + M.LINE["body"] * (len(lines) - 1)
     if book == "field_guide":
         y = M._header(s.gui, R, "Welcome")
         for pg in entry_pages(MB / "patchouli_books/field_guide/en_us/entries/start/welcome.json"):
@@ -366,21 +301,15 @@ def screen_hologram_adv(s, book):
     full = [(1, 0, 0, sand)] + [(x, 1, 0, sand) for x in range(3)] + [(x, 2, 0, skull) for x in range(3)]
     # stepping to layer 2 of 3: layers above are drawn faint, as an outline of what's still to come
     shown = [p if p[1] <= 1 else p[:4] + (((200, 190, 170), 0.35),) for p in full]
-    ph = 64
+    ph = 100
     M._panel(s.gui, L[0], y - 2, L[2] - 2, y + ph)
     img = B.render(shown, ((L[2] - L[0] - 4) * 4, (ph - 4) * 4), yaw=215, pitch=28)
     s.model(img, L[0] + 1, y, L[2] - L[0] - 4, ph - 4)
     eye_button(s, L[2] - 2 - 19, y + 1)
-    y += ph + 3
-    layer_stepper(s, L, y, "Layer 2 of 3")
-    y += 12
-    CB.para(s, L, y, "Soul sand in a T, three skulls on top. The last skull wakes it.", max_y=L[3] - 10)
+    layer_stepper(s, L, y + ph + 4, "Layer 2 of 3")
     y = M._header(s.gui, R, "You'll need")
     y = checklist(s, R, y + 2, [(block_icon(sand), "Soul Sand", 4, 4),
                                 (block_icon(skull, fill=True), "Wither Skull", 3, 1)])
-    y += 2
-    CB.para(s, R, y, "Press the eye and the T hangs where you're looking. Each block you place turns solid; "
-                     "a wrong one shows red.", "i0", "hand", max_y=R[3] - 12)
     M._folio(s, L, 7); M._folio(s, R, 8)
     arrows(s, bx, by)
 
@@ -413,15 +342,15 @@ def cross_setup():
     return P
 
 
-def screen_hologram_bees(s, book, hover_eye=True):
+def screen_hologram_bees(s, book):
     bx, by = open_book(s, book, active="cross")
     L, R = M._boxes(bx, by)
     y = M._header(s.gui, L, "Example Setup")
-    ph = 72
+    ph = 70
     M._panel(s.gui, L[0], y - 2, L[2] - 2, y + ph)
     img = B.render(cross_setup(), ((L[2] - L[0] - 4) * 4, (ph - 4) * 4), yaw=215, pitch=28)
     s.model(img, L[0] + 1, y, L[2] - L[0] - 4, ph - 4)
-    eye_button(s, L[2] - 2 - 19, y + 1, on=False, hover=hover_eye)
+    eye_button(s, L[2] - 2 - 19, y + 1, on=True)                # pressed: the setup is showing in the world
     y += ph + 3
     layer_stepper(s, L, y, "All layers")
     y += 12
@@ -432,8 +361,6 @@ def screen_hologram_bees(s, book, hover_eye=True):
                                 (flat_icon(TEX / "mystical_seeds.png", (214, 206, 200)), "Iron Seeds", 24, 16),
                                 (block_icon(fl), "Farmland", 24, 24),
                                 (block_icon(cd), "Coarse Dirt", 1, 0)])
-    y += 2
-    CB.para(s, R, y, "Hoe the dirt before you plant.", "i0", "hand", max_y=R[3] - 12)
     M._folio(s, L, 3); M._folio(s, R, 4)
     arrows(s, bx, by)
 
@@ -523,17 +450,16 @@ def hologram_world(size=(1920, 1080)):
     return bg.convert("RGB")
 
 
+# No cover screens: right-clicking a book opens straight to its first page (owner, Dec 12). The book face is the
+# default; "_pixel" screens show the Minecraft font the Aa button switches to.
 SCREENS = {
-    "adventure_cover": ("adventure_book", screen_cover),
     "adventure_contents": ("adventure_book", lambda s, b: screen_contents(s, b, "dragons")),
     "adventure_letter": ("adventure_book", screen_letter),
-    "adventure_letter_readable": ("adventure_book", screen_letter),
     "adventure_hologram": ("adventure_book", screen_hologram_adv),
-    "bees_cover": ("field_guide", screen_cover),
     "bees_contents": ("field_guide", lambda s, b: screen_contents(s, b, "stormforged")),
     "bees_hologram": ("field_guide", screen_hologram_bees),
     "bees_spotlight": ("field_guide", screen_spotlight_bees),
-    "bees_spotlight_readable": ("field_guide", screen_spotlight_bees),
+    "bees_spotlight_pixel": ("field_guide", screen_spotlight_bees),
     "books_in_hand": ("field_guide", screen_items),
 }
 
@@ -544,10 +470,9 @@ def render(name, size=(1920, 1080)):
     cb = _cb()
     book, fn = SCREENS[name]
     with theme(book):
-        s = cb.Screen(size, 4, readable=name.endswith("_readable"))
+        s = cb.Screen(size, 4, readable=not name.endswith("_pixel"))
         fn(s, book)
-        for f in s.after:
-            f()
+        s.overlay()
         return s.finish()
 
 
