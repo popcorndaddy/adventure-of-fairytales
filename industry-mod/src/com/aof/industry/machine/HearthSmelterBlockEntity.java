@@ -76,6 +76,12 @@ public final class HearthSmelterBlockEntity extends MachineBlockEntity {
         return false;
     }
 
+    /** Burning but idle: some lane has something to smelt and nowhere to put it (PAUSE), else nothing to smelt. */
+    @Override protected com.aof.industry.anim.AnimState stalledState() {
+        for (int l = 0; l < lanes(); l++) if (recipe(items.get(IN + l)).isPresent()) return com.aof.industry.anim.AnimState.PAUSE;
+        return com.aof.industry.anim.AnimState.STARVED;
+    }
+
     @Override protected void work(double amount) {
         int lanes = lanes();
         for (int l = 0; l < MAX_LANES; l++) {
@@ -92,6 +98,8 @@ public final class HearthSmelterBlockEntity extends MachineBlockEntity {
             }
         }
     }
+
+    @Override public void clientTick() { motion.tickWheel(getBlockState().getValue(MachineBlock.LIT)); }
 
     @Override protected int fuelSlot() { return FUEL; }
     @Override protected int[] outputSlots() { return new int[]{7, 8, 9, 10, 11, 12, 13}; }

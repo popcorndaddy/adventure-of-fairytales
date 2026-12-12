@@ -281,6 +281,8 @@ public class OrganizeChestsGoal extends Goal {
 
     /** The best place for a stack, never the chest it's leaving. */
     private Box place(ItemStack s, long from) {
+        if (LeafyPlacer.ENABLED && leafy.level() instanceof net.minecraft.server.level.ServerLevel sl)   // the sorting engine
+            return LeafyPlacer.place(boxes, s, from, sl, leafy.getOwnerUUID());
         String cat = category(s), k = key(s);
         Box taught = learnedHome(s, k);
         if (taught != null && taught.pos != from) return taught;

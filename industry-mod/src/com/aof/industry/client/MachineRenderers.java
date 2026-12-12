@@ -65,15 +65,16 @@ public final class MachineRenderers {
         @Override
         public void render(MechanicalPressBlockEntity be, float pt, PoseStack pose, MultiBufferSource buf, int light, int overlay) {
             BlockState state = be.getBlockState();
-            double s = be.stroke(pt);
-            float drop = headDrop(s);
-            long time = be.getLevel() == null ? 0 : be.getLevel().getGameTime();
+            var mo = be.motion;
+            float drop = (float) mo.ram(pt, 3);
+            float shake = (float) mo.shake(pt);
             pose.pushPose();
             face(pose, state);
+            pose.translate(shake / 16.0, 0, 0);          // the frame shudders for a moment on impact
             // the item resting on the bed, flattened once the head comes down on it
             ItemStack item = be.shownItem();
             if (!item.isEmpty()) {
-                boolean squashed = be.isWorking() && s >= MechanicalPressBlockEntity.STAMP_HIT;
+                boolean squashed = mo.pressing(pt);
                 pose.pushPose();
                 pose.translate(8 / 16.0, 5 / 16.0 + 0.002, 6 / 16.0);
                 pose.mulPose(Axis.XP.rotationDegrees(90));
@@ -87,8 +88,8 @@ public final class MachineRenderers {
             pose.translate(0, -drop / 16.0, 0);
             model(pose, buf, PRESS_HEAD, state, light, overlay);
             pose.popPose();
-            // drive gear turns while working; one tooth's worth per stamp keeps it in step with the head
-            float angle = be.isWorking() ? (float) ((time + pt) * 6.0 % 360) : 0;
+            // the drive gear is a flywheel: spins up, coasts down, stutters as the ram lands
+            float angle = (float) mo.flywheel.angle(pt);
             pose.pushPose();
             spin(pose, 9, 12, angle);
             model(pose, buf, PRESS_GEAR, state, light, overlay);
@@ -103,11 +104,9 @@ public final class MachineRenderers {
         @Override
         public void render(HearthSmelterBlockEntity be, float pt, PoseStack pose, MultiBufferSource buf, int light, int overlay) {
             BlockState state = be.getBlockState();
-            boolean lit = state.getValue(MachineBlock.LIT);
-            long time = be.getLevel() == null ? 0 : be.getLevel().getGameTime();
             pose.pushPose();
             face(pose, state);
-            spin(pose, 7, 8, lit ? (float) ((time + pt) * 3.0 % 360) : 0);
+            spin(pose, 7, 8, (float) be.motion.flywheel.angle(pt));
             model(pose, buf, SMELTER_GEAR, state, light, overlay);
             pose.popPose();
         }

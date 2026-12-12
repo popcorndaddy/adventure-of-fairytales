@@ -24,18 +24,35 @@ public final class CrateGemRenderer implements BlockEntityRenderer<SortingCrateB
     private static final ResourceLocation WHITE = new ResourceLocation("aof_industry", "textures/misc/white.png");
     public CrateGemRenderer(BlockEntityRendererProvider.Context c) {}
 
+    /** The lid model for each crate block: "<block>_lid". */
+    public static ResourceLocation lidModel(ResourceLocation block) {
+        return new ResourceLocation(block.getNamespace(), "block/" + block.getPath() + "_lid");
+    }
+
     @Override public void render(SortingCrateBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
-        ChannelStore.Key ch = be.channel();
-        if (ch == null) return;
-        Direction f = be.getBlockState().getValue(SortingCrateBlock.FACING);
+        var state = be.getBlockState();
+        Direction f = state.getValue(SortingCrateBlock.FACING);
         float angle = switch (f) { case EAST -> 90; case SOUTH -> 180; case WEST -> 270; default -> 0; };
         ps.pushPose();
         ps.translate(0.5, 0, 0.5);
         ps.mulPose(Axis.YP.rotationDegrees(-angle));
         ps.translate(-0.5, 0, -0.5);
-        VertexConsumer vc = buf.getBuffer(RenderType.entitySolid(WHITE));
-        gem(vc, ps.last().pose(), 11, 3, ch.a(), light);
-        gem(vc, ps.last().pose(), 3, 10, ch.b(), light);
+        // the lid hinges on its back top edge and lifts at the front when items arrive
+        float lid = (float) be.lidAngle(pt);
+        ps.translate(0, 13 / 16.0, 1);
+        ps.mulPose(Axis.XP.rotationDegrees(lid));
+        ps.translate(0, -13 / 16.0, -1);
+        var id = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(state.getBlock());
+        net.minecraft.client.resources.model.BakedModel m = net.minecraft.client.Minecraft.getInstance().getModelManager().getModel(lidModel(id));
+        net.minecraft.client.Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(ps.last(),
+                buf.getBuffer(RenderType.cutout()), state, m, 1f, 1f, 1f, light, overlay,
+                net.minecraftforge.client.model.data.ModelData.EMPTY, RenderType.cutout());
+        ChannelStore.Key ch = be.channel();
+        if (ch != null) {
+            VertexConsumer vc = buf.getBuffer(RenderType.entitySolid(WHITE));
+            gem(vc, ps.last().pose(), 11, 3, ch.a(), light);
+            gem(vc, ps.last().pose(), 3, 10, ch.b(), light);
+        }
         ps.popPose();
     }
 

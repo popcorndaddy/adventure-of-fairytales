@@ -250,7 +250,9 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
             } else level().broadcastEntityEvent(this, (byte) 6);
             return InteractionResult.SUCCESS;
         }
-        if (!isOwnedBy(player) || isHiding()) return InteractionResult.PASS;
+        // A tame Leafy has a main owner (who commands him with the staff), but he is everyone's travelling
+        // companion: any player can feed him, open his backpack, or give him a new or upgraded one.
+        if (!isTame() || isHiding()) return InteractionResult.PASS;
 
         if (BERRIES.test(held) && getHealth() < getMaxHealth()) {
             if (!client) { if (!player.getAbilities().instabuild) held.shrink(1); heal(6); }

@@ -137,6 +137,34 @@ public class AnimTest {
         }
         ok("neighbouring parts rarely share a phase (random spread, under 15%)", close < 30, close + " of 200");
 
+        // ---- MachineMotion (Task 3): one impact per recipe cycle, at the right moment, smooth stop ----
+        {
+            MachineMotion mm = new MachineMotion();
+            mm.onState(AnimState.OPERATE, 0);
+            double cycle = 100; int hits = 0, firstHit = -1;
+            for (int t = 0; t < 400; t++) {
+                double prog = (t % 100) / 100.0;
+                if (mm.tickPress(true, prog, cycle)) { hits++; if (firstHit < 0) firstHit = t; }
+            }
+            ok("press: one impact per 100-tick cycle", hits == 4, hits);
+            ok("press: the ram hits 3 ticks before the item is made (strike end -> hold end)", firstHit == 100 - 3 - 0 || firstHit == 97, firstHit);
+            mm.onState(AnimState.STARVED, 400);
+            boolean sawRest = false;
+            for (int t = 0; t < 30; t++) { mm.tickPress(false, 0, cycle); if (mm.ram(0, 3) == 0 && mm.stroke(0) >= PressStroke.LENGTH) sawRest = true; }
+            ok("press: stopping lets the stroke finish and come to rest", sawRest, mm.stroke(0));
+            ok("press: flywheel coasts down after stopping", mm.flywheel.speed() < MachineMotion.FLYWHEEL_SPEED, mm.flywheel.speed());
+
+            MachineMotion fast = new MachineMotion(); int fh = 0;
+            for (int t = 0; t < 120; t++) if (fast.tickPress(true, (t % 12) / 12.0, 12)) fh++;
+            ok("press: fast 12-tick cycles still strike once per cycle", fh == 10, fh);
+
+            MachineMotion a = new MachineMotion(), b = new MachineMotion();
+            for (int t = 0; t < 250; t++) { a.tickPress(true, (t % 100) / 100.0, 100); if (t >= 150) b.tickPress(true, (t % 100) / 100.0, 100); }
+            ok("press: a player arriving mid-run sees the same ram position", Math.abs(a.ram(0.5f, 3) - b.ram(0.5f, 3)) < 1e-9, a.ram(0.5f,3) + " vs " + b.ram(0.5f,3));
+            MachineMotion cm = new MachineMotion(); cm.onState(AnimState.IDLE, 5); cm.onState(AnimState.OPERATE, 50);
+            ok("first state snaps, later ones cross-fade", cm.clock.weight(51, 0) < 1 && cm.clock.previous() == AnimState.IDLE, cm.clock.weight(51, 0));
+        }
+
         System.out.println(passes + " passed, " + fails + " failed");
         if (fails > 0) System.exit(1);
     }

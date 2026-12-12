@@ -76,7 +76,7 @@ for k in MACHINES:
 w(f"{A}/models/block/sorting_crate.json", {"parent": "minecraft:block/orientable", "textures": {
     "top": f"{M}:block/sorting_crate_top", "front": f"{M}:block/sorting_crate_front", "side": f"{M}:block/sorting_crate_side"}})
 w(f"{A}/models/item/sorting_crate.json", {"parent": f"{M}:block/sorting_crate"})
-w(f"{A}/blockstates/sorting_crate.json", {"variants": {f"facing={f}": ({"model": f"{M}:block/sorting_crate", "y": y} if y else {"model": f"{M}:block/sorting_crate"})
+w(f"{A}/blockstates/sorting_crate.json", {"variants": {f"facing={f}": ({"model": f"{M}:block/sorting_crate_body", "y": y} if y else {"model": f"{M}:block/sorting_crate_body"})
     for f, y in {"north": 0, "east": 90, "south": 180, "west": 270}.items()}})
 w(f"{D}/{M}/loot_tables/blocks/sorting_crate.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0,
     "entries": [{"type": "minecraft:item", "name": f"{M}:sorting_crate", "functions": [{"function": "minecraft:copy_nbt", "source": "block_entity",
@@ -86,13 +86,32 @@ for _t, _n in (("iron", "Iron-bound"), ("emberbrass", "Emberbrass"), ("moonsilve
     w(f"{A}/models/block/{_b}.json", {"parent": "minecraft:block/orientable", "textures": {
         "top": f"{M}:block/{_b}_top", "front": f"{M}:block/{_b}_front", "side": f"{M}:block/{_b}_side"}})
     w(f"{A}/models/item/{_b}.json", {"parent": f"{M}:block/{_b}"})
-    w(f"{A}/blockstates/{_b}.json", {"variants": {f"facing={f}": ({"model": f"{M}:block/{_b}", "y": y} if y else {"model": f"{M}:block/{_b}"})
+    w(f"{A}/blockstates/{_b}.json", {"variants": {f"facing={f}": ({"model": f"{M}:block/{_b}_body", "y": y} if y else {"model": f"{M}:block/{_b}_body"})
         for f, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}})
     w(f"{D}/{M}/loot_tables/blocks/{_b}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0,
         "entries": [{"type": "minecraft:item", "name": f"{M}:{_b}", "functions": [{"function": "minecraft:copy_nbt", "source": "block_entity",
             "ops": [{"source": "Upgrades", "target": "BlockEntityTag.Upgrades", "op": "replace"}, {"source": "Channel", "target": "BlockEntityTag.Channel", "op": "replace"}]}]}],
         "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
     lang[f"block.{M}.{_b}"] = f"{_n} Sorting Crate"
+# Each crate is a body (the block model, 13 px tall) and a lid (3 px) the renderer lifts when items arrive (Phase 1
+# Task 3). The full-cube model stays for the item. Lid faces take the top 3 rows of the side and front textures,
+# the body the rest, so a closed crate looks exactly as before.
+LID_Y = 13
+def crate_parts(b):
+    tx = {"top": f"{M}:block/{b}_top", "front": f"{M}:block/{b}_front", "side": f"{M}:block/{b}_side", "particle": f"{M}:block/{b}_side"}
+    def box(y0, y1, v0, v1, up, down):
+        return {"from": [0, y0, 0], "to": [16, y1, 16], "faces": {
+            "north": {"uv": [0, v0, 16, v1], "texture": "#front", **({"cullface": "north"} if True else {})},
+            "south": {"uv": [0, v0, 16, v1], "texture": "#side", "cullface": "south"},
+            "east": {"uv": [0, v0, 16, v1], "texture": "#side", "cullface": "east"},
+            "west": {"uv": [0, v0, 16, v1], "texture": "#side", "cullface": "west"},
+            **({"up": up} if up else {}), **({"down": down} if down else {})}}
+    w(f"{A}/models/block/{b}_body.json", {"parent": "minecraft:block/block", "textures": tx,
+        "elements": [box(0, LID_Y, 16 - LID_Y, 16, {"uv": [0, 0, 16, 16], "texture": "#top"}, {"uv": [0, 0, 16, 16], "texture": "#top", "cullface": "down"})]})
+    w(f"{A}/models/block/{b}_lid.json", {"parent": "minecraft:block/block", "textures": tx,
+        "elements": [box(LID_Y, 16, 0, 16 - LID_Y, {"uv": [0, 0, 16, 16], "texture": "#top"}, {"uv": [0, 0, 16, 16], "texture": "#top"})]})
+for _b in ("sorting_crate", "iron_sorting_crate", "emberbrass_sorting_crate", "moonsilver_sorting_crate"):
+    crate_parts(_b)
 lang[f"item.{M}.moonsilver_tuning_fork"] = "Moonsilver Tuning Fork"
 w(f"{A}/models/item/moonsilver_tuning_fork.json", {"parent": "minecraft:item/handheld", "textures": {
     "layer0": f"{M}:item/moonsilver_tuning_fork", "layer1": f"{M}:item/moonsilver_tuning_fork_prong_a", "layer2": f"{M}:item/moonsilver_tuning_fork_prong_b"}})

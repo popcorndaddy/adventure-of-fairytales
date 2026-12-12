@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=north": {
-      "model": "aof_industry:block/sorting_crate"
+      "model": "aof_industry:block/sorting_crate_body"
     },
     "facing=east": {
-      "model": "aof_industry:block/sorting_crate",
+      "model": "aof_industry:block/sorting_crate_body",
       "y": 90
     },
     "facing=south": {
-      "model": "aof_industry:block/sorting_crate",
+      "model": "aof_industry:block/sorting_crate_body",
       "y": 180
     },
     "facing=west": {
-      "model": "aof_industry:block/sorting_crate",
+      "model": "aof_industry:block/sorting_crate_body",
       "y": 270
     }
   }

@@ -41,6 +41,8 @@ public final class DebugCommand {
     public static void register(RegisterCommandsEvent e) {
         CommandDispatcher<CommandSourceStack> d = e.getDispatcher();
         d.register(Commands.literal("aofi").requires(s -> s.hasPermission(2))
+            .then(Commands.literal("anim").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+                .executes(c -> anim(c.getSource(), net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos")))))
             .then(Commands.literal("count").then(Commands.argument("radius", IntegerArgumentType.integer(0, 8)).executes(c -> count(c.getSource(), IntegerArgumentType.getInteger(c, "radius")))))
             .then(Commands.literal("press").then(Commands.argument("spec", StringArgumentType.greedyString()).executes(c -> press(c.getSource(), StringArgumentType.getString(c, "spec")))))
             .then(Commands.literal("burn").then(Commands.argument("item", StringArgumentType.greedyString()).executes(c -> burn(c.getSource(), StringArgumentType.getString(c, "item")))))
@@ -203,6 +205,13 @@ public final class DebugCommand {
         m.quickMoveStack(fake, invSlot0);
         say(s, "shift-click a speed upgrade: upgrade slot 0 has " + crate.upgradeContainer().getItem(0) + ", speedFactor=" + crate.speedFactor());
         inv.clearContent();
+        return 1;
+    }
+
+    /** /aofi anim <pos>: a machine's animation state and how long it has been in it (bench checks). */
+    private static int anim(CommandSourceStack src, net.minecraft.core.BlockPos pos) {
+        if (!(src.getLevel().getBlockEntity(pos) instanceof com.aof.industry.machine.MachineBlockEntity m)) { src.sendFailure(Component.literal("Not a machine.")); return 0; }
+        say(src, "anim " + m.animState().name() + " for " + (src.getLevel().getGameTime() - m.stateStart()) + " ticks");
         return 1;
     }
 
