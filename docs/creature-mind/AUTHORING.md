@@ -51,6 +51,7 @@ score wins, with a bonus for carrying on and for going back to interrupted work.
 
 ## Checklist before shipping a species
 - `tools/creature_check.sh path/to/your_species.json` passes. It needs no Minecraft: it validates the file and prints the book page at each knowledge level plus a few wild individuals, so you can read how it comes across.
+- If the creature has a GeckoLib model in this mod, rerun `BOOK_ART=/path/to/book-phase1 python3 tools/creature_book/export_assets.py` so the Book of Creatures gets its glimpsed sketch. Give a boss `"family": "boss"` so it goes under the book's Bosses tab.
 - `/creature species check` shows no errors and no warnings you didn't expect.
 - `tools/bench/javatest/run_mind.sh` passes (add a scenario for the new species: what should it do near a stranger, a hostile, its owner, its own kind?).
 - `/creature inspect` on two individuals shows different traits, and their behaviour differs in the ways the ranges suggest.

@@ -1,0 +1,29 @@
+{
+  "providers": [
+    {
+      "type": "ttf",
+      "file": "aof_buddies:imfellenglish_regular.ttf",
+      "size": 7.8,
+      "oversample": 4.0,
+      "shift": [
+        0.0,
+        0.5
+      ],
+      "skip": "0123456789"
+    },
+    {
+      "type": "ttf",
+      "file": "aof_buddies:liberationserif_regular.ttf",
+      "size": 7.02,
+      "oversample": 4.0,
+      "shift": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:default"
+    }
+  ]
+}
