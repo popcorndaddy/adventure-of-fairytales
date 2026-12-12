@@ -11,12 +11,13 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 from contextlib import contextmanager
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -24,6 +25,8 @@ sys.path.insert(0, str(Path(os.environ.get("BOOK_ART", "/home/claude/bookwt")) /
 sys.path.insert(0, str(HERE))
 from book_art import handfont, mockup2 as M, pixel  # noqa: E402
 import geo_render  # noqa: E402
+import item_icon  # noqa: E402
+import tab_icons  # noqa: E402
 
 C = pixel.C
 ASSETS = REPO / "buddies-mod/res/assets/aof_buddies"
@@ -123,9 +126,12 @@ def ink_sketch(img, gui_w, gui_h):
 
 # ---------------------------------------------------------------- drawing helpers
 class Screen(M.Screen):
-    def __init__(self, size=(1920, 1080), scale=SCALE):
+    def __init__(self, size=(1920, 1080), scale=SCALE, readable=False):
         super().__init__(size, scale)
         self.models = []          # (image, gx, gy, gui_w, gui_h): drawn at screen resolution like the live entity
+        self.readable = readable  # the "Aa" switch: page text in a smooth book face instead of the pixel font
+        self.hi = []              # (gx, gy, text, colour, role): smooth text, drawn at screen resolution
+        self.after = []           # things drawn over the page, like a hover tooltip
 
     def model(self, img, gx, gy, gw, gh):
         self.models.append((img, gx, gy, gw, gh))
@@ -135,16 +141,70 @@ class Screen(M.Screen):
         bg.alpha_composite(self.gui.resize((self.gw * self.k, self.gh * self.k), Image.NEAREST))
         for img, gx, gy, gw, gh in self.models:
             bg.alpha_composite(img.resize((gw * self.k, gh * self.k), Image.NEAREST), (gx * self.k, gy * self.k))
+        d = ImageDraw.Draw(bg)
+        for gx, gy, t, col, role in self.hi:
+            x = gx * self.k
+            for r in runs(t):
+                f = rfont(role, self.k, r[0].isdigit())
+                d.text((x, (gy + READ[role][2]) * self.k), r, font=f, fill=col, anchor="ls")
+                x += f.getlength(r)
         return bg.convert("RGB")
 
 
+# The readable face: IM Fell English (OFL, already in the Adventure Book's font folder), a printed-book serif.
+# In game this is a TTF font provider with oversampling, so it stays smooth at any GUI scale.
+FONTS = Path(M.__file__).parent / "fonts"
+READ = {"body": ("IMFellEnglish-Regular.ttf", 7.8, 7), "hand": ("IMFellEnglish-Italic.ttf", 8.4, 7)}  # file, size, baseline
+
+
+# IM Fell only has old-style figures (a 3 that dips below the line), which read poorly at this size, so digits
+# come from Liberation Serif (also OFL). In game: two ttf providers, IM Fell first with skip "0123456789".
+DIGITS = "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf"
+
+
+def rfont(role, k, digits=False):
+    f, size, _ = READ[role]
+    if digits:
+        return ImageFont.truetype(DIGITS, round(size * k * 0.9))
+    return ImageFont.truetype(str(FONTS / f), round(size * k))
+
+
+def runs(t):
+    return re.findall(r"\d+|\D+", t)
+
+
+def rlength(t, role, k):
+    return sum(rfont(role, k, r[0].isdigit()).getlength(r) for r in runs(t))
+
+
+def measure(s, t, role="body"):
+    return rlength(t, role, s.k) / s.k if s.readable else M.measure_px(t, role)
+
+
+def wrap(s, t, role, width):
+    if not s.readable:
+        return M.wrap_px(t, role, width)
+    lines, cur = [], ""
+    for w in t.split():
+        nxt = (cur + " " + w).strip()
+        if cur and measure(s, nxt, role) > width:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = nxt
+    return lines + ([cur] if cur else [])
+
+
 def text(s, x, y, t, col="i0", role="body"):
-    return M._draw_text(s.gui, x, y, t, role, C[col] if isinstance(col, str) else col)
+    c = C[col] if isinstance(col, str) else col
+    if s.readable:
+        s.hi.append((x, y, t, c, role))
+    else:
+        M._draw_text(s.gui, x, y, t, role, c)
 
 
 def para(s, box, y, t, col="i0", role="body", max_y=None):
-    lines = M.wrap_px(t, role, box[2] - box[0])
-    for ln in lines:
+    for ln in wrap(s, t, role, box[2] - box[0]):
         if max_y is not None and y + M.LINE[role] > max_y:
             return y, False
         text(s, box[0], y, ln, col, role)
@@ -154,9 +214,9 @@ def para(s, box, y, t, col="i0", role="body", max_y=None):
 
 def fact(s, box, y, label, value, col="i0"):
     """'Label: value', the label in red ink, wrapped under itself."""
-    lw = M.measure_px(label + ": ", "body")
+    lw = round(measure(s, label + ": "))
     text(s, box[0], y, label + ":", "i1")
-    lines = M.wrap_px(value, "body", box[2] - box[0] - lw)
+    lines = wrap(s, value, "body", box[2] - box[0] - lw)
     for i, ln in enumerate(lines):
         text(s, box[0] + lw, y + i * 9, ln, col)
     return y + 9 * len(lines)
@@ -164,7 +224,7 @@ def fact(s, box, y, label, value, col="i0"):
 
 def stamp(s, x, y, word, col="i1"):
     """A small inked stamp in a box, like a naturalist's tick-mark ('Befriended', 'Glimpsed')."""
-    w = M.measure_px(word, "body") + 6
+    w = round(measure(s, word)) + 6
     d = ImageDraw.Draw(s.gui)
     d.rectangle((x, y, x + w, y + 10), outline=C[col])
     d.point((x, y), fill=(0, 0, 0, 0)); d.point((x + w, y + 10), fill=(0, 0, 0, 0))
@@ -172,16 +232,54 @@ def stamp(s, x, y, word, col="i1"):
     return w
 
 
-def open_book(s, tabs, active):
+BUTTON_A = """
+.XXX.......
+X...X..XX..
+XXXXX....X.
+X...X..XXX.
+X...X.X..X.
+X...X..XXX.
+"""
+
+
+def font_button(s, bx, by, hover=False):
+    """The 'Aa' switch at the foot of the right page: raised when the pixel font is on, pressed in when the
+    smooth book face is on. The choice is saved per player on their own computer."""
+    x, y, w, h = bx + 204, by + 145, 15, 10
+    d = ImageDraw.Draw(s.gui)
+    on = s.readable
+    d.rectangle((x + 1, y, x + w - 2, y + h - 1), fill=C["p2" if on else "p1"])
+    d.rectangle((x, y + 1, x + w - 1, y + h - 2), fill=C["p2" if on else "p1"])
+    for px_ in range(x + 1, x + w - 1):                         # rim: light above when raised, shadow above when pressed
+        d.point((px_, y), fill=C["p3"]); d.point((px_, y + h - 1), fill=C["p3"])
+    for py_ in range(y + 1, y + h - 1):
+        d.point((x, py_), fill=C["p3"]); d.point((x + w - 1, py_), fill=C["p3"])
+    if on:
+        d.line([(x + 1, y + 1), (x + w - 2, y + 1)], fill=C["p3"])
+    else:
+        d.line([(x + 1, y + 1), (x + w - 2, y + 1)], fill=C["p0"])
+        d.line([(x + 1, y + h - 2), (x + w - 2, y + h - 2)], fill=C["p2"])
+    rows = BUTTON_A.strip("\n").split("\n")
+    gx, gy = x + 2, y + 2 + (1 if on else 0)
+    for j, row in enumerate(rows):
+        for i, ch in enumerate(row):
+            if ch == "X" and gy + j < y + h - 1:
+                d.point((gx + i, gy + j), fill=C["i1" if on else "i0"])
+    if hover:
+        s.after.append(lambda: M._tooltip(s, x - 52, y - 23, [("Easier reading", "i0"), ("Switches the page font", "i2")]))
+
+
+def open_book(s, active, hover_button=False):
     bx, by = M.book_origin(s)
     tab = M.art("tab")
-    for i, (key, icon) in enumerate(tabs):
+    for i, (key, icon) in enumerate(tab_icons.all_icons().items()):
         y = by + 18 + i * 16
         out = 16 + (5 if key == active else 0)
         x = bx + pixel.BOOK_W - 1 + out - tab.width
         s.gui.alpha_composite(tab, (x, y))
-        s.model(icon, x + tab.width - 16, y + 1, 14, 14)
+        s.gui.alpha_composite(icon, (x + tab.width - 9 - icon.width // 2, y + 8 - icon.height // 2))
     s.gui.alpha_composite(book_art(), (bx, by))
+    font_button(s, bx, by, hover_button)
     return bx, by
 
 
@@ -199,11 +297,6 @@ def head_icon(name, tex=None, yaw=20):
 
 
 # ---------------------------------------------------------------- screens
-def tabs():
-    return [("creatures", head_icon("leafy_traveler")), ("companions", head_icon("leafy_traveler", "leafy_traveler_copper", yaw=-20)),
-            ("bosses", head_icon("gate_knight"))]
-
-
 def screen_cover(s, data):
     c = cover_art()
     x, y = (s.gw - c.width) // 2, (s.gh - c.height) // 2 - 4
@@ -222,7 +315,7 @@ def screen_cover(s, data):
 
 
 def screen_index(s, data):
-    bx, by = open_book(s, tabs(), "creatures")
+    bx, by = open_book(s, "creatures")
     L, R = M._boxes(bx, by)
     y = M._header(s.gui, L, "Creatures")
     rows = [("Leafy Traveler", "leafy_traveler", None, "Befriended", "i1"),
@@ -258,15 +351,15 @@ def screen_index(s, data):
     M._arrows(s, bx, by)
 
 
-def screen_species(s, data):
+def screen_species(s, data, hover_button=False):
     page = data["leafy"]
-    bx, by = open_book(s, tabs(), "creatures")
+    bx, by = open_book(s, "creatures", hover_button)
     L, R = M._boxes(bx, by)
     y = M._header(s.gui, L, page["title"])
     # the live creature on a torn card, the stamp pinned to its corner
     M._panel(s.gui, L[0], y - 2, L[2] - 2, y + 58)
     s.model(creature("leafy_traveler", yaw=30, size=(420, 420)), L[0] + 8, y - 2, 60, 60)
-    stamp(s, L[2] - 2 - 3 - (M.measure_px("Befriended", "body") + 6), y + 1, "Befriended")
+    stamp(s, L[2] - 2 - 3 - (round(measure(s, "Befriended")) + 6), y + 1, "Befriended")
     y += 62
     facts = dict((k, v) for k, v in page["facts"])
     for k in ("Danger", "Active", "Found in"):
@@ -290,7 +383,7 @@ def screen_species(s, data):
 def scale_row(s, box, y, tr, show_value=True):
     """One temperament scale: the words at each end, the species' usual range shaded, this one's mark in red."""
     text(s, box[0], y, tr["low"], "i2")
-    hw = M.measure_px(tr["high"], "body")
+    hw = round(measure(s, tr["high"]))
     text(s, box[2] - hw, y, tr["high"], "i2")
     d = ImageDraw.Draw(s.gui)
     x0, x1, by = box[0], box[2] - 1, y + 9
@@ -306,10 +399,10 @@ def scale_row(s, box, y, tr, show_value=True):
 
 def screen_companion(s, data):
     page = data["fern"]
-    bx, by = open_book(s, tabs(), "companions")
+    bx, by = open_book(s, "companions")
     L, R = M._boxes(bx, by)
     y = M._header(s.gui, L, page["title"])
-    text(s, L[0] + (L[2] - L[0] - M.measure_px("Your Leafy Traveler", "body")) // 2, y, "Your Leafy Traveler", "i2")
+    text(s, L[0] + (L[2] - L[0] - round(measure(s, "Your Leafy Traveler"))) // 2, y, "Your Leafy Traveler", "i2")
     y += 11
     M._panel(s.gui, L[0], y - 2, L[2] - 2, y + 56)
     s.model(creature("leafy_traveler", "leafy_traveler_copper", yaw=-24, size=(420, 420)), L[0] + 24, y - 2, 56, 56)
@@ -331,12 +424,12 @@ def screen_companion(s, data):
 
 def screen_glimpsed(s, data):
     page = data["dweller"]
-    bx, by = open_book(s, tabs(), "creatures")
+    bx, by = open_book(s, "creatures")
     L, R = M._boxes(bx, by)
     y = M._header(s.gui, L, page["title"])
     sketch = ink_sketch(creature("cave_dweller", yaw=35, size=(420, 420)), 92, 64)
     s.gui.alpha_composite(sketch, (L[0] + 4, y))
-    stamp(s, L[2] - 2 - 4 - (M.measure_px("Glimpsed", "body") + 6), y + 56, "Glimpsed", "i2")
+    stamp(s, L[2] - 2 - 4 - (round(measure(s, "Glimpsed")) + 6), y + 56, "Glimpsed", "i2")
     y += 70
     facts = dict((k, v) for k, v in page["facts"])
     y = fact(s, L, y, "Danger", facts.get("Danger", "?"))
@@ -350,13 +443,44 @@ def screen_glimpsed(s, data):
     M._arrows(s, bx, by)
 
 
+def screen_item(s, data):
+    """The item in a hotbar and in an inventory row, at GUI scale, beside other books of ours."""
+    ic = item_icon.icon()
+    d = ImageDraw.Draw(s.gui)
+    x0, y0 = s.gw // 2 - 91, s.gh // 2 - 30
+    # a hotbar-like strip drawn plainly (vanilla's own widget art isn't copied in)
+    d.rectangle((x0 - 1, y0 - 1, x0 + 182, y0 + 22), fill=(20, 20, 20, 230))
+    for i in range(9):
+        sx = x0 + 1 + i * 20
+        d.rectangle((sx, y0 + 1, sx + 19, y0 + 20), outline=(110, 110, 110, 255), fill=(60, 60, 60, 200))
+    s.gui.alpha_composite(ic, (x0 + 3 + 2 * 20, y0 + 3))
+    d.rectangle((x0 + 2 * 20, y0, x0 + 2 * 20 + 21, y0 + 21), outline=(240, 240, 240, 255))
+    # an inventory row: grey slots like the vanilla container
+    iy = y0 + 40
+    d.rectangle((x0 - 4, iy - 4, x0 + 166, iy + 21), fill=(198, 198, 198, 255), outline=(85, 85, 85, 255))
+    for i in range(9):
+        sx = x0 + i * 18
+        d.rectangle((sx, iy, sx + 17, iy + 17), fill=(139, 139, 139, 255))
+        d.line([(sx, iy), (sx + 16, iy)], fill=(55, 55, 55, 255)); d.line([(sx, iy), (sx, iy + 16)], fill=(55, 55, 55, 255))
+        d.line([(sx + 17, iy + 1), (sx + 17, iy + 17)], fill=(255, 255, 255, 255))
+        d.line([(sx + 1, iy + 17), (sx + 17, iy + 17)], fill=(255, 255, 255, 255))
+    s.gui.alpha_composite(ic, (x0 + 1 + 4 * 18, iy + 1))
+    tt = ["Book of Creatures", "Field notes on everything you meet"]
+    M._tooltip(s, x0 + 4 * 18 + 14, iy - 26, [(tt[0], "i0"), (tt[1], "i2")])
+
+
 SCREENS = {"cover": screen_cover, "index": screen_index, "species": screen_species, "companion": screen_companion,
-           "glimpsed": screen_glimpsed}
+           "glimpsed": screen_glimpsed, "item": screen_item,
+           "species_hover": lambda s, d: screen_species(s, d, hover_button=True),
+           "species_readable": screen_species, "companion_readable": screen_companion,
+           "index_readable": screen_index}
 
 
 def render(name, data, size=(1920, 1080), scale=SCALE):
-    s = Screen(size, scale)
+    s = Screen(size, scale, readable=name.endswith("_readable"))
     SCREENS[name](s, data)
+    for f in s.after:
+        f()
     return s.finish()
 
 
