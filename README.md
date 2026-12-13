@@ -11,6 +11,13 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.23.0
+**Leafy has a mind of his own.** Buddies & Bosses 1.31.1. Leafy now has moods, and his face and body show them: he can be happy, sad, nervous, curious or sleepy. He remembers who has been kind to him, learns what he likes, and grows braver around friends. He hides when he's truly scared, not at every noise. The Cave Dweller now warns you before it drives you out, and the Gate Knight remembers who has challenged it. The new Book of Creatures describes every creature, with search and filters.
+
+**Simple storage with Leafy.** Sneak and use the Traveler's Staff on a chest to mark it for Leafy; marked chests show a thin white outline while you hold the staff. Everyone on the server shares the same marks. Sneak and use the staff in the air to open the Storage Ledger: your chests and what each is for on the left, and what Leafy has learned on the right, with buttons to rename, unmark, set what a chest is for, or make him forget something. Leafy sorts like a player would: things go with their own kind, then with whatever they're most like (bamboo goes with the plants), and an empty chest is his last resort. Anything he can't place waits in the Sorting Crate, he tells nearby players, and the crate's last gauge lamp breathes amber until it's sorted. He also leans into chests properly when he works.
+
+**Storage & Industry 1.2.0.** The Mechanical Press now stamps with weight: the head drops, lands with a shudder and lifts again, and its gear spins up and coasts down. The Hearth Smelter's gear turns while it works, and crate lids pop open when something is delivered. Hold a Tuning Fork to see every Moonsilver crate nearby, and lines linking the crates that share a channel. JEI has new information pages: where to find Emberstone and Moonsilver ore, what each press die makes, how to make Ember Charge, and what each upgrade does. A new settings file, `config/aof_industry-client.toml`, can turn down the extra machine motion on slower computers.
+
 ## New in 1.22.7
 **Fixed: "Connection Lost … because "player" is null" when joining a world.** Buddies & Bosses 1.27.5. Two helper libraries other mods use to send data (Resourceful Lib and Platform) could pass that data on a split second before your player existed, which crashed the connection. Bigger worlds lost that race more often. Buddies now holds any such data until your player exists, then passes it on, so joining no longer fails.
 
