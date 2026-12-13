@@ -1,0 +1,35 @@
+// Gate Knight: an ancient dark knight boss. His attacks are his own (GateKnightEntity); the mind adds memory of
+// challengers, focus on the biggest threat, and recognising someone who beat him before.
+{
+  "entity": "aof_buddies:gate_knight",
+  "name": "Gate Knight",
+  "family": "boss",
+  "traits": {
+    "aggression": [0.85, 1.0], "passivity": [0.0, 0.05], "curiosity": [0.1, 0.3], "eagerness": [0.6, 0.8],
+    "sociability": [0.0, 0.05], "independence": [0.9, 1.0], "confidence": [0.85, 1.0], "fearfulness": [0.0, 0.1],
+    "playfulness": [0.0, 0.05], "intelligence": [0.6, 0.8], "territoriality": [0.9, 1.0], "patience": [0.6, 0.9],
+    "adaptability": [0.4, 0.6], "trainability": [0.0, 0.05], "protectiveness": [0.7, 0.9], "loyalty": [0.8, 1.0]
+  },
+  "interpret": { "territoriality": "challenge" },
+  "instincts": ["territorial", "protective"],
+  "emotions": ["anger", "alertness", "confidence", "frustration", "anticipation", "satisfaction"],
+  "needs": {},
+  "habitat": { "biomes": ["#minecraft:is_overworld"], "time": "any", "light": [0, 15], "elevation": [-64, 320],
+               "terrain": [], "rest": "", "discomfort": [], "enrichment": [] },
+  "diet": { "type": "none", "primary": [], "secondary": [], "treats": [], "favorites": [], "harmful": [], "taming": [] },
+  "social": { "structure": "solitary", "group": [1, 1], "hierarchy": false, "shares": [] },
+  "modules": ["boss"],
+  "capabilities": [],
+  "guide": {
+    "description": "An ancient knight, eight blocks tall, guarding a forgotten gate with a greatsword.",
+    "danger": "boss",
+    "role": "Gate guardian",
+    "activity": "Always",
+    "tame": "",
+    "bonding": "",
+    "abilities": ["Low sweep", "Ground stomp", "Shield dash"],
+    "strengths": ["600 health", "Magic barely hurts him", "At half health he kneels, calls up wither skeletons, then fights harder"],
+    "weaknesses": ["Slow to turn", "Open back"],
+    "facts": ["Turns on whoever hurts him most."]
+  }
+}

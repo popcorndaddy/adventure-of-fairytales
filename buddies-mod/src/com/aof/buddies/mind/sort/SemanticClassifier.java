@@ -45,6 +45,9 @@ public final class SemanticClassifier {
     static final Set<String> DECOR = Set.of("sign", "banner", "painting", "frame", "carpet", "curtain", "plush", "statue", "figurine", "vase", "wreath", "rug", "chair", "sofa", "couch", "desk", "drawer", "wardrobe", "shelf", "cabinet", "stool", "nightstand", "pot");
     static final Set<String> STATION = Set.of("table", "bench", "anvil", "furnace", "smelter", "altar", "station", "press", "mixer", "machine",
             "generator", "crusher", "grinder", "kiln", "oven", "stove", "workbench", "cauldron", "loom", "forge", "enchanter", "infuser", "pedestal", "basin", "depot", "deployer", "drill", "saw", "spout", "funnel", "chute");
+    /** Plants that stand up or have a body (so they aren't "a loose plant"): still farming, not building blocks. */
+    static final Set<String> PLANT = Set.of("bamboo", "cactus", "cane", "kelp", "seagrass", "vine", "vines", "lily", "mushroom", "fungus",
+            "roots", "dripleaf", "azalea", "fern", "berries", "pickle", "chorus", "wart", "pumpkin", "melon");
     static final Set<String> FARM = Set.of("seed", "seeds", "sapling", "spore", "spores", "bulb", "sprout", "seedling", "cutting", "fertilizer", "compost");
     static final Set<String> BAKED = Set.of("pie", "cake", "tart", "pudding", "quiche", "loaf", "cheesecake");
     static final Set<String> DROP = Set.of("bone", "string", "feather", "leather", "hide", "pelt", "scale", "fang", "claw", "slimeball", "eye", "tooth", "horn", "membrane", "ink", "web", "venom", "gland");
@@ -110,6 +113,7 @@ public final class SemanticClassifier {
         if (f.is(Kind.DECOR) || f.is(Kind.SIGN) || f.is(Kind.BANNER) || any(w, DECOR)) return res("decor", "decoration");
         if (any(w, STATION) && !w.contains("chiseled")) return res("workstations", "named like a workstation");
         if (!f.fullCube() && !f.collides()) return res("farming", "a loose plant");
+        if (!f.fullCube() && any(w, PLANT)) return res("farming", "a plant");
         return res("blocks", "a building block");
     }
 

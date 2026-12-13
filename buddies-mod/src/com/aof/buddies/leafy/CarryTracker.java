@@ -12,7 +12,11 @@ import java.util.*;
  * Taking from or adding to any other chest teaches nothing, so a player's existing mess is never read as intent.
  */
 public final class CarryTracker {
-    public enum Source { UNSURE, LEAFY_PLACED }
+    private static final Map<Object, CarryTracker> TRACKERS = new WeakHashMap<>();
+    /** The tracker for one level (kept in memory only: a carry lasts two minutes). */
+    public static CarryTracker of(Object level) { return TRACKERS.computeIfAbsent(level, l -> new CarryTracker()); }
+    /** Where the carried item came from: the crate's unsure row, a chest where Leafy put it, or any other chest. */
+    public enum Source { UNSURE, LEAFY_PLACED, PLAYER_CHEST }
     public static final long CARRY_TICKS = 2400;          // 2 minutes from taking it to putting it away
     public static final long LEAFY_LOG_TICKS = 36000;     // 30 minutes Leafy remembers his own put-aways
 
@@ -42,11 +46,15 @@ public final class CarryTracker {
         push(player, new Taken(key, crate, Source.UNSURE, now));
     }
 
-    /** The player took an item from a chest; it only counts if Leafy put it there. Returns true if it counted. */
+    /**
+     * The player took an item from a chest. If they then put it in another chest, that's them saying where it goes
+     * (owner, 13 Dec: before, only items Leafy had put there counted, so he carried everything else back).
+     * Returns true if Leafy had put it there (a correction of Leafy).
+     */
     public boolean tookFromChest(UUID player, String key, long chest, long now) {
-        if (!leafyPutHere(key, chest, now)) return false;
-        push(player, new Taken(key, chest, Source.LEAFY_PLACED, now));
-        return true;
+        boolean his = leafyPutHere(key, chest, now);
+        push(player, new Taken(key, chest, his ? Source.LEAFY_PLACED : Source.PLAYER_CHEST, now));
+        return his;
     }
 
     /**

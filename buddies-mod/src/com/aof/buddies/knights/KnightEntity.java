@@ -119,6 +119,7 @@ public class KnightEntity extends PathfinderMob {
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(1, new com.aof.buddies.mind.mc.MindDriver.RetreatGoal(this));    // the mind: steps back from a fight it's losing
         goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, true) {
             @Override public boolean canUse() { return !ranged() && !eating && super.canUse(); }
             @Override public boolean canContinueToUse() { return !ranged() && !eating && super.canContinueToUse(); }
@@ -476,6 +477,15 @@ public class KnightEntity extends PathfinderMob {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        // the Creature Mind: remembers people, protects its lord, backs off when losing. Its weapons stay its own.
+        var mind = com.aof.buddies.mind.mc.MindDriver.tick(this);
+        if (mind != null) {
+            if (owner != null && !owner.equals(mind.owner())) mind.setOwner(owner);
+            if (mind.intent().is("attack")) {                // something is coming at its lord
+                var foe = com.aof.buddies.mind.mc.MindDriver.target(this, mind.intent());
+                if (foe != null && getTarget() != foe) setTarget(foe);
+            }
+        }
         if (kind() != Kind.DESERTER) maybeEat();
         guard();
         if (tickCount % 10 == 0 && owner == null && staying() && post != null && getTarget() != null
@@ -629,6 +639,7 @@ public class KnightEntity extends PathfinderMob {
 
     @Override public void addAdditionalSaveData(CompoundTag t) {
         super.addAdditionalSaveData(t);
+        com.aof.buddies.mind.mc.MindDriver.save(this, t);
         t.putInt("Skin", skin()); t.putBoolean("Staying", staying()); t.putBoolean("Equipped", equipped);
         if (owner != null) t.putUUID("Owner", owner);
         if (offer != null) t.put("Offer", offer);
@@ -641,6 +652,7 @@ public class KnightEntity extends PathfinderMob {
     }
     @Override public void readAdditionalSaveData(CompoundTag t) {
         super.readAdditionalSaveData(t);
+        com.aof.buddies.mind.mc.MindDriver.load(this, t);
         entityData.set(SKIN, t.getInt("Skin")); entityData.set(STAYING, t.getBoolean("Staying")); equipped = t.getBoolean("Equipped");
         owner = t.hasUUID("Owner") ? t.getUUID("Owner") : null;
         offer = t.contains("Offer") ? t.getCompound("Offer") : null;

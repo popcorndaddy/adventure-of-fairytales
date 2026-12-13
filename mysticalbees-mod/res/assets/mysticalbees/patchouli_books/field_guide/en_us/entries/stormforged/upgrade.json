@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Open a $(item)Smithing Table$() and put in:$(li)the $(bold)Storm Core$() (first slot)$(li)the $(bold)Awakened Supremium$() piece, or a plain $(item)Shield$() for the Bulwark (middle)$(li)its $(bold)Plating$() (last)$(br2)Enchantments, affixes and augments carry over, and you gain one more augment slot.",
+   "text": "Put these in a $(item)Smithing Table$(), in order:$(li)the $(bold)Storm Core$()$(li)the $(bold)Awakened Supremium$() piece (a plain $(item)Shield$() for the Bulwark)$(li)its $(bold)Plating$()$(br2)Enchantments, affixes and augments carry over, plus one extra augment slot.",
    "title": "At the Smithing Table"
   },
   {

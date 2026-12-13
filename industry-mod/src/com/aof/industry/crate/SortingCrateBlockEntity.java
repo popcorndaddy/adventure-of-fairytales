@@ -170,16 +170,59 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
             if (!d.equals(channel.dim())) channel = channel.in(d);
         }
     }
-    @Override public CompoundTag getUpdateTag() { CompoundTag t = super.getUpdateTag(); if (channel != null) t.put("Channel", channel.save()); return t; }
+    @Override public CompoundTag getUpdateTag() {
+        CompoundTag t = super.getUpdateTag();
+        if (channel != null) t.put("Channel", channel.save());
+        t.putLong("LastDelivery", lastDelivery);
+        return t;
+    }
     @Override public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
         return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
     }
     public IItemHandler inbox() { return inbox; }
+
+    // ---- lid animation: clients pop the lid when items arrive (bible §10). Every 4 ticks the inbox's total is
+    // compared with last time; a rise records the tick and tells clients. Removals never open the lid. ----
+    private int lastInboxCount = -1;
+    private long lastDelivery = Long.MIN_VALUE / 2;
+    private void watchDeliveries(long now) {
+        int n = 0;
+        for (int i = 0; i < ownInbox.getSlots(); i++) n += ownInbox.getStackInSlot(i).getCount();
+        if (lastInboxCount >= 0 && n > lastInboxCount) {
+            lastDelivery = now;
+            if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
+        }
+        lastInboxCount = n;
+    }
+    /** Game tick of the last time items arrived (for the lid). */
+    public long lastDelivery() { return lastDelivery; }
+
+    /** Client only: the tick the lid's current open-and-close started from. */
+    private long lidOrigin = Long.MIN_VALUE / 2;
+    public double lidAngle(float partial) {
+        if (level == null) return 0;
+        return com.aof.industry.anim.LidMotion.angle(level.getGameTime() - lidOrigin + partial);
+    }
     public IItemHandler unsure() { return unsure; }
+
+    /** True while anything sits in the inbox or the unsure row: the crate shows it with its amber lamp. */
+    public boolean waiting() {
+        for (int i = 0; i < ownInbox.getSlots(); i++) if (!ownInbox.getStackInSlot(i).isEmpty()) return true;
+        for (int i = 0; i < unsure.getSlots(); i++) if (!unsure.getStackInSlot(i).isEmpty()) return true;
+        return false;
+    }
+
+    private void updateWaiting(BlockState state) {
+        boolean w = waiting();
+        if (level != null && state.hasProperty(SortingCrateBlock.WAITING) && state.getValue(SortingCrateBlock.WAITING) != w)
+            level.setBlock(worldPosition, state.setValue(SortingCrateBlock.WAITING, w), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+    }
 
     /** Once a second: empties a Sophisticated Backpack placed on top of the crate into the inbox. */
     public static void serverTick(Level level, BlockPos pos, BlockState state, SortingCrateBlockEntity crate) {
+        if (level.getGameTime() % 4 == (pos.asLong() & 3)) crate.watchDeliveries(level.getGameTime());
         if (crate.tier.atLeast(CrateTier.EMBERBRASS)) crate.gather();
+        if (level.getGameTime() % 10 == (pos.asLong() & 7)) crate.updateWaiting(state);
         if (level.getGameTime() % 20 != (pos.asLong() & 15)) return;
         BlockPos up = pos.above();
         var key = ForgeRegistries.BLOCKS.getKey(level.getBlockState(up).getBlock());
@@ -216,6 +259,16 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
     }
     @Override public void load(CompoundTag tag) {
         super.load(tag);
+        if (tag.contains("LastDelivery")) {
+            long d = tag.getLong("LastDelivery");
+            if (d != lastDelivery && level != null && level.isClientSide) {
+                // a new delivery: reopen the lid from wherever it is now, without a jump (anim/LidMotion.retrigger)
+                long now = level.getGameTime();
+                double s = com.aof.industry.anim.LidMotion.retrigger(now - lidOrigin);
+                lidOrigin = now - (long) Math.floor(s);
+            }
+            lastDelivery = d;
+        }
         NonNullList<ItemStack> list = NonNullList.withSize(tier.size(), ItemStack.EMPTY);
         ContainerHelper.loadAllItems(tag, list);
         for (int i = 0; i < tier.size(); i++) own.setItem(i, list.get(i));

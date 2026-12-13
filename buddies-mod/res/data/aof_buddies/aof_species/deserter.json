@@ -1,0 +1,35 @@
+// Deserters: knights who left the old kingdom's service and attack on sight (their own goals). The guardian
+// module gives them memory of people and backing off when badly hurt.
+{
+  "entity": "aof_buddies:deserter",
+  "name": "Deserter",
+  "family": "knights",
+  "traits": {
+    "aggression": [0.7, 0.95], "passivity": [0.0, 0.15], "curiosity": [0.1, 0.4], "eagerness": [0.5, 0.8],
+    "sociability": [0.1, 0.3], "independence": [0.7, 1.0], "confidence": [0.4, 0.7], "fearfulness": [0.2, 0.45],
+    "playfulness": [0.0, 0.1], "intelligence": [0.4, 0.7], "territoriality": [0.4, 0.7], "patience": [0.2, 0.5],
+    "adaptability": [0.4, 0.7], "trainability": [0.0, 0.1], "protectiveness": [0.0, 0.2], "loyalty": [0.0, 0.2]
+  },
+  "interpret": {},
+  "instincts": ["territorial", "scavenging"],
+  "emotions": ["anger", "fear", "alertness", "confidence", "frustration"],
+  "needs": {},
+  "habitat": { "biomes": ["#minecraft:is_overworld"], "time": "any", "light": [0, 15], "elevation": [-64, 320],
+               "terrain": [], "rest": "", "discomfort": [], "enrichment": [] },
+  "diet": { "type": "omnivore", "primary": [], "secondary": [], "treats": [], "favorites": [], "harmful": [], "taming": [] },
+  "social": { "structure": "pack", "group": [1, 3], "hierarchy": false, "shares": ["danger"] },
+  "modules": ["guardian"],
+  "capabilities": [],
+  "guide": {
+    "description": "Knights who broke their oath. They roam in small groups and attack travellers.",
+    "danger": "moderate",
+    "role": "Raider",
+    "activity": "Day and night",
+    "tame": "",
+    "bonding": "",
+    "abilities": ["Sword and shield"],
+    "strengths": ["Armoured", "Travel in small groups"],
+    "weaknesses": ["Flees when hurt"],
+    "facts": ["Warier of anyone who has beaten them."]
+  }
+}

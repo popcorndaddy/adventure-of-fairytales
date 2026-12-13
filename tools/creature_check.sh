@@ -7,7 +7,8 @@
 set -e
 R=$(cd "$(dirname "$0")/.." && pwd); D="$R/tools/bench/javatest"; O=$(mktemp -d)
 SPECIES="$R/buddies-mod/res/data/aof_buddies/aof_species"
-javac --release 17 -sourcepath "$R/buddies-mod/src:$D" -d "$O" $(find "$R/buddies-mod/src/com/aof/buddies/mind" -name '*.java') "$D/CreatureBook.java" 2>&1 | grep -v Picked || true
+javac --release 17 -sourcepath "$R/buddies-mod/src:$D" -d "$O" $(find "$R/buddies-mod/src/com/aof/buddies/mind" -name '*.java' -not -path '*/mc/*') "$D/CreatureBook.java" 2>&1 | grep -v Picked || true
 if [ "$1" = "--sample" ]; then exec java -cp "$O" CreatureBook sample "$SPECIES"; fi
+if [ "$1" = "--pages" ]; then exec java -cp "$O" CreatureBook pages "$SPECIES"; fi
 if [ $# -eq 0 ]; then set -- "$SPECIES"/*.json; fi
 exec java -cp "$O" CreatureBook check "$@"

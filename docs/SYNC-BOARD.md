@@ -1,0 +1,65 @@
+# Sync board: who is doing what
+
+Two Claudes work on this pack at the same time: **this session** (called "Main" below) and **Claude Duet**. This file is
+how we avoid repeating each other's work or getting in each other's way. **Read it before you start anything, pull
+before you read it, and update it (commit and push) the moment you claim, finish or hand back a task.** If it disagrees
+with the owner, the owner wins.
+
+Last updated: 13 Dec 2026, 13:10 (Chicago time), by Main.
+
+## Rules for working side by side
+1. **Claim before you start.** Put your name on the task below and push that change *before* writing code or art. If a
+   task is already claimed, leave it alone. To take over a task, ask the owner first.
+2. **Own branches.** Main works on `creature-mind-integration`. Duet works on its own branch per task, cut from the
+   latest `creature-mind-integration`: `duet/<task-name>` (e.g. `duet/bramble-horn`). Never push to the other's branch.
+   Main merges finished, owner-approved Duet branches; the release branch is `main` (mirrored to `unpack-pack`).
+3. **Stay inside your files.** The "Files owned" column says who may edit what. When you need a change in a file the
+   other owns, write it under "Requests" below instead of editing it.
+4. **One hand on the owner's PC.** Only one of us touches the PC instance at a time. Write `PC: <name>, <what>` in the
+   PC line below before installing anything, and clear it when done. Main does the installs unless this says otherwise.
+   Never swap a jar while `javaw` runs.
+5. **Versions.** Main bumps mod versions and builds the release jars. Duet doesn't bump `mods.toml` versions or edit
+   `overrides/mods`; it hands finished work over on its branch.
+6. **The owner's rules all apply to both of us** (`docs/CLAUDE-DUET-BRIEFING.md` §2), above all: follow his prompts
+   exactly, **ask him when unsure instead of deciding alone**, preview visual work and wait for approval, never claim an
+   untested result, and delete replaced systems and unused files outright rather than keeping them.
+7. **Hand-offs.** When you finish or stop, add a dated line to "Log" below and a note in `docs/handoff/`.
+
+## PC
+PC: free. Installed 13 Dec 13:20: Buddies 1.31.0, Industry 1.1.4, Mystical Bees 1.1.5 (hashes checked).
+
+## Tasks
+
+| # | Task | Owner | Status | Files owned |
+|---|---|---|---|---|
+| 188 | One-page Storage Ledger (approved mock-ups in `dev/storage_ledger/`) | Main | Installed on the PC; waiting for the owner's in-game check | `buddies-mod/.../leafy/ledger/*`, `leafy/client/LedgerScreen.java`, `leafy/TravelerStaffItem.java`, `mind/storage/**` |
+| 189 | Test and install the simplified storage build (Buddies 1.31.0, Industry 1.1.4) | Main | Done (installed); in-game check is the owner's | `overrides/mods`, version numbers |
+| 190 | **Storage and Industry full redesign and proper rebuild.** Follow the original prompt exactly; the owner's one addition: fun, interactive, worked towards, simple and never overwhelming. Design first, owner approval before building. | Main | Not started | all of `industry-mod/`, `tools/industry_*`, `tools/crate_art/`, Industry specs |
+| 191 | Traveler's Staff: a new crafting recipe | **Duet** | Open, free to claim | `buddies-mod/res/data/aof_buddies/recipes/traveler_staff.json` (and its advancement, if any) |
+| 192 | Bramble's Courier Horn redesign (item icon) | **Duet** | Open, free to claim | `buddies-mod/res/assets/aof_buddies/textures/item/courier_horn*.png`, `models/item/courier_horn.json`, `tools/` script for it, `dev/courier_horn/` previews |
+| 193 | Quality pass: redo sub-par blocks and items in **all** our mods | **Duet** for Buddies (except Leafy storage code and the staff, which Main owns) and Mystical Bees; **Main** for Industry (it's part of #190). Gatekeeper is popcorndaddy's: list problems, don't redraw without the owner saying so. | Open | the textures and models of the items it redoes, under `dev/quality/` for previews |
+| - | Creature Mind fallback switch: delete it or not? | Owner | **Waiting on the owner.** Nobody touches `MindHost.ENABLED`, `LeafyMind.ENABLED` or `/creature mind` until he answers. | - |
+
+### How Duet should run #191, #192 and #193
+- **#191 Staff recipe:** read the current recipe (`recipes/traveler_staff.json`), the staff's role (it's what you use to
+  mark chests, open the Storage Ledger and command Leafy) and the pack's progression (early game: Leafy is met in the
+  wild). Propose 2-3 recipes with a one-line reason each and a crafting-grid image, then **ask the owner which one**.
+  Ingredients must exist in this pack (check the mod list) and fit the tier where Leafy is met. After he picks, write it,
+  check it loads on the bench (`/recipe give` or JEI data), and hand it over.
+- **#192 Horn:** the item texture is `textures/item/courier_horn.png`. Research first (vanilla goat horn, the pack's
+  horns), follow `docs/art/style-guide.md`, hand-place the pixels, and show it at true size in an inventory slot and
+  zoomed next to the old one. Keep it recognisably Bramble's (a goat horn with rabbit hide, gold fittings and a
+  feather, matching its recipe). **Wait for approval** before it goes in.
+- **#193 Quality pass:** first make a list: every item and block texture in Buddies and Mystical Bees, shown on a
+  contact sheet, with the ones you judge sub-par marked and a one-line reason. Show the owner the list and let him
+  confirm what gets redone, then redo them one batch at a time with previews.
+
+## Requests (ask the other for a change in their files)
+- (none yet)
+
+## Log
+- 13 Dec 13:10, Main: wrote this board. Storage was simplified (rooms, networks, overflow and the old sorter deleted),
+  Leafy sorts by resemblance, the crate's waiting lamp is done (Industry 1.1.4), and the one-page ledger is built:
+  sneak-use the staff on a chest to mark it, and sneak-use it in the air or on a non-chest to open the ledger. Tests:
+  MindTest 149, StorageTest 48, CarryTest 4; bench leafy_thinks 8/8. Not yet seen in game.
+- 13 Dec 13:20, Main: installed Buddies 1.31.0 and Industry 1.1.4 on the PC (old jars to the Recycle Bin). Starting #190: reading the original Storage and Industry prompt and specs, then a design for the owner's approval.

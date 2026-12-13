@@ -108,6 +108,17 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
 
     public static final int[] BATCH = {1, 3, 5, 7};
 
+    /** Burning but idle: output full (PAUSE), a die recipe matches but there's no die (JAMMED), or nothing to press. */
+    @Override protected com.aof.industry.anim.AnimState stalledState() {
+        PressingRecipe r = find();
+        if (r != null && !fits(r.result())) return com.aof.industry.anim.AnimState.PAUSE;
+        if (r == null && items.get(DIE).isEmpty() && level != null)
+            for (PressingRecipe d : level.getRecipeManager().getAllRecipesFor(Registry.PRESSING.get()))
+                if (d.needsDie() && d.die().getItems().length > 0 && d.matches(inputs(), d.die().getItems()[0]))
+                    return com.aof.industry.anim.AnimState.JAMMED;
+        return com.aof.industry.anim.AnimState.STARVED;
+    }
+
     private void pressOnce(PressingRecipe r) {
         int[] pick = r.assignment(inputs(), items.get(DIE));
         ItemStack result = r.result().copy();
@@ -131,9 +142,10 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
         prevClientProgress = clientProgress;
         if (working && time > 0) {
             clientProgress += rate / time;
-            if (clientProgress >= 1) { clientProgress -= 1; prevClientProgress = clientProgress - rate / time; hitThisStroke = false; }
-            if (!hitThisStroke && clientProgress >= STAMP_HIT) { hitThisStroke = true; impact(); }
+            if (clientProgress >= 1) { clientProgress -= 1; prevClientProgress = clientProgress - rate / time; }
         }
+        // the stroke sits at the end of each cycle: the ram lands as the item is made (anim/PressStroke)
+        if (motion.tickPress(working && time > 0, clientProgress, rate > 0 ? time / rate : 0)) impact();
     }
 
     /** Stroke position 0..1 between ticks, for the renderer. */

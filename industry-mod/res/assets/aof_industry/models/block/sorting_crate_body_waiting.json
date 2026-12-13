@@ -1,0 +1,6 @@
+{
+  "parent": "aof_industry:block/sorting_crate_body",
+  "textures": {
+    "front": "aof_industry:block/sorting_crate_front_waiting"
+  }
+}

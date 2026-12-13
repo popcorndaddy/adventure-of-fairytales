@@ -38,6 +38,7 @@ public final class Arbiter {
         for (Behavior b : behaviors) {
             double s = b.score(m);
             if (!(s > 0)) continue;
+            if (b.tier() == Tier.IDLE) s += m.habitBonus(b.id());   // habits: its favourite pastime pulls a little harder
             if (b == current) s += COMMIT;
             if (resume.contains(b)) s += RESUME;
             score.put(b, s);

@@ -1,5 +1,5 @@
 import json, os, shutil
-ROOT = "/home/claude/mb_mod/res/assets/mysticalbees/patchouli_books/field_guide/en_us"
+ROOT = os.environ.get("MB_OUT", os.path.join(os.path.dirname(os.path.abspath(__file__)), "../mysticalbees-mod/res/assets/mysticalbees/patchouli_books/field_guide/en_us"))
 for d in ("categories", "entries"):
     shutil.rmtree(f"{ROOT}/{d}", ignore_errors=True)
     os.makedirs(f"{ROOT}/{d}")
@@ -75,7 +75,7 @@ entry("start", "welcome", "Welcome", MB + "bloom_pollen", 0, [
          "$(item)Stormforged$() armor, sword and longbow.$(br2)The next entry shows the whole path on one page."),
 ], priority=True)
 
-entry("start", "roadmap", "The Path to Stormforged", MB + "stormforged_sword", 1, [
+entry("start", "roadmap", "Your Road Ahead", MB + "stormforged_sword", 1, [
     text("$(li)$(bold)1.$() Let regular bees work $(item)Inferium$() crops to get $(item)Bloom Pollen$()."
          "$(li)$(bold)2.$() Infuse Bloom Pollen into $(item)Honeybloom Seeds$()."
          "$(li)$(bold)3.$() Craft a $(item)Cross Stake$() and cross-pollinate Iron and Obsidian crops for "
@@ -100,7 +100,7 @@ entry("start", "tips", "Helpful Tips", "minecraft:spyglass", 2, [
 ])
 
 # ---------------------------------------------------------------- Bees on Crops
-entry("pollination", "how", "How Pollination Works", "minecraft:bee_nest", 0, [
+entry("pollination", "how", "Pollination", "minecraft:bee_nest", 0, [
     text("Any bee that leaves its hive looks for a $(item)Mystical Agriculture$() crop within $(bold)6 blocks$().$(br2)"
          "It flies over, hovers for about $(bold)2 seconds$(), and leaves a puff of green sparkles. "
          "That crop is now $(bold)pollinated$().", "A Bee's Visit"),
@@ -190,7 +190,7 @@ entry("cross", "sovereign", "Sovereign Pollen", MB + "sovereign_pollen", 3, [
 ])
 
 # ---------------------------------------------------------------- Cultivars
-entry("cultivars", "about", "What Are Cultivars?", MA + "honeybloom_seeds", 0, [
+entry("cultivars", "about", "Cultivars", MA + "honeybloom_seeds", 0, [
     text("Cultivars are four new $(item)Mystical Agriculture$() crops made by infusing pollen into existing seeds.$(br2)"
          "Each one has its own $(bold)bee$(), and each bee's combs give a material you can't get anywhere else.", "New Crops"),
     text("$(li)" + L("cultivars/honeybloom", "Honeybloom") + ": Nursery Wax"
@@ -275,7 +275,7 @@ entry("bees", "list", "About the New Bees", 'productivebees:spawn_egg_configurab
          ""
          "$(li)Their combs centrifuge into that crop's $(bold)essence$().", "Good to Know"),
 ])
-groups = [("elements", "Element & Nature Bees", BEES[0:10]), ("animals", "Animal Bees", BEES[10:19]), ("metals", "Twilight Metal Bees", BEES[19:])]
+groups = [("elements", "Elemental Bees", BEES[0:10]), ("animals", "Animal Bees", BEES[10:19]), ("metals", "Twilight Metal Bees", BEES[19:])]
 for gi, (gid, gname, lst) in enumerate(groups):
     pages = []
     for b in lst:
@@ -288,7 +288,7 @@ for gi, (gid, gname, lst) in enumerate(groups):
     entry("bees", gid, gname, 'productivebees:spawn_egg_configurable_bee{EntityTag:{type:"mysticalbees:' + lst[0][0] + '"}}', gi + 1, pages)
 
 # ---------------------------------------------------------------- Stormforged
-entry("stormforged", "overview", "The Stormforged Set", MB + "stormforged_chestplate", 0, [
+entry("stormforged", "overview", "Stormforged Set", MB + "stormforged_chestplate", 0, [
     spot(MB + "stormforged_chestplate", "The strongest gear in the pack: four armor pieces, a sword and a longbow, "
          "all charged with lightning.", "The End Goal"),
     text("Stormforged gear is an $(bold)upgrade$() to your $(item)Awakened Supremium$() gear, done on a "
@@ -297,8 +297,8 @@ entry("stormforged", "overview", "The Stormforged Set", MB + "stormforged_chestp
          "$(li)the Awakened Supremium piece" +
          "$(li)that piece's " + L("stormforged/platings", "Plating"), "How You Get It"),
     text("$(li)" + L("stormforged/resins", "Resins and Wax") + " from cultivar combs"
-         "$(li)" + L("stormforged/plate", "Plate and Wardweave") +
-         "$(li)" + L("stormforged/seal", "Royal Seal and Crown Sigil") +
+         "$(li)" + L("stormforged/plate", "Plate & Wardweave") +
+         "$(li)" + L("stormforged/seal", "Royal Seal & Sigil") +
          "$(li)" + L("stormforged/core", "Storm Core") +
          "$(li)" + L("stormforged/platings", "Platings") +
          "$(li)" + L("stormforged/upgrade", "The Upgrade"), "Steps in Order"),
@@ -311,11 +311,11 @@ entry("stormforged", "resins", "Resins and Wax", MB + "storm_resin", 1, [
     centrifuge("Ward Resin", comb("mysticalbees:wardlace"), MB + "ward_resin", "From the Ward Bee. Used in Wardweave and Crownflower Seeds."),
     centrifuge("Royal Resin", comb("mysticalbees:crownflower"), MB + "royal_resin", "From the Crown Bee. Used in the Royal Seal."),
 ])
-entry("stormforged", "plate", "Plate and Wardweave", MB + "stormforged_plate", 2, [
+entry("stormforged", "plate", "Plate & Wardweave", MB + "stormforged_plate", 2, [
     craft("stormforged_plate", "The metal of the set. Needs an $(item)Insanium Ingot$() from Mystical Agradditions."),
     craft("wardweave", "The cloth lining. Every Plating uses Plates and Wardweave together."),
 ])
-entry("stormforged", "seal", "Royal Seal and Crown Sigil", MB + "crown_sigil", 3, [
+entry("stormforged", "seal", "Royal Seal & Sigil", MB + "crown_sigil", 3, [
     craft("royal_seal", "Pressed from Royal Resin and Crownflower Essence."),
     craft("crown_sigil", "Two Royal Seals bound with Crownflower and Insanium Essence. It becomes the heart of the Storm Core."),
 ])
@@ -340,9 +340,9 @@ entry("stormforged", "platings", "Platings", MB + "stormforged_chestplate_platin
     craft("stormforged_shield_plating"),
 ])
 entry("stormforged", "upgrade", "The Upgrade", "minecraft:smithing_table", 6,
-      [text("Open a $(item)Smithing Table$() and put in:$(li)the $(bold)Storm Core$() (first slot)"
-            "$(li)the $(bold)Awakened Supremium$() piece, or a plain $(item)Shield$() for the Bulwark (middle)$(li)its $(bold)Plating$() (last)$(br2)"
-            "Enchantments, affixes and augments carry over, and you gain one more augment slot.", "At the Smithing Table")]
+      [text("Put these in a $(item)Smithing Table$(), in order:$(li)the $(bold)Storm Core$()"
+            "$(li)the $(bold)Awakened Supremium$() piece (a plain $(item)Shield$() for the Bulwark)$(li)its $(bold)Plating$()$(br2)"
+            "Enchantments, affixes and augments carry over, plus one extra augment slot.", "At the Smithing Table")]
       + [smith("stormforged_" + p) for p in plat])
 entry("stormforged", "armor", "Stormforged Armor", MB + "stormforged_helmet", 7, [
     spot(MB + "stormforged_helmet", "Helmet 8, Chestplate 15, Leggings 12, Boots 9 armor. Each piece adds $(bold)2 hearts$() of health. "
@@ -363,13 +363,13 @@ entry("stormforged", "weapons", "Sword and Longbow", MB + "stormforged_sword", 8
     text("The sword, battleaxe and longbow share one $(bold)3 second$() cooldown. Hits during the cooldown still deal normal damage, "
          "just without lightning.$(br2)Like the armor, the lightning never hurts players, pets, villagers or golems.", "Cooldown"),
 ])
-entry("stormforged", "tools", "Battleaxe, Spade, Bulwark", MB + "stormforged_axe", 9, [
+entry("stormforged", "tools", "Stormforged Tools", MB + "stormforged_axe", 9, [
     spot(MB + "stormforged_axe", "Chains lightning like the sword. Built in: $(bold)Sharpness V, Efficiency V, Looting III$().", "Stormforged Battleaxe"),
     spot(MB + "stormforged_shovel", "Digs at Supremium speed and never breaks. Built in: $(bold)Efficiency V, Fortune III$().", "Stormforged Spade"),
     spot(MB + "stormforged_shield", "A shield that never breaks. Block a hostile's hit and lightning strikes it for $(bold)10$(), "
          "chaining to its neighbours. Built in: $(bold)Thorns III$().", "Stormforged Bulwark"),
 ])
-entry("stormforged", "arrows", "Storm Charges and Arrows", MB + "stormcharged_arrow", 10, [
+entry("stormforged", "arrows", "Charges & Arrows", MB + "stormcharged_arrow", 10, [
     craft("storm_charge", "Makes 4. Used for arrows and the Thunder Bell."),
     craft("stormcharged_arrow", "One arrow and one Storm Charge make one. From the $(item)Stormforged Longbow$() it chains lightning on every hit."),
 ])

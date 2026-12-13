@@ -30,6 +30,13 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
     /** Fuel left and the size of the last fuel item, in burn ticks (doubles: upgrades burn fractional amounts). */
     protected double burnLeft, burnTotal;
     private int pushCooldown;
+    /** What the machine is doing, for animation (design bible §8). The server sets it from what already happens and
+     *  sends only changes; clients play the motion. Not saved: it's worked out again on the first tick. */
+    private com.aof.industry.anim.AnimState animState = com.aof.industry.anim.AnimState.IDLE;
+    private long stateStart, litAt = Long.MIN_VALUE / 2, outAt = Long.MIN_VALUE / 2;
+    public static final int ACTIVATE_TICKS = 16, SHUTDOWN_TICKS = 30;
+    /** Client only: the motion the renderers draw (state clock, flywheel, press stroke). */
+    public final com.aof.industry.anim.MachineMotion motion = new com.aof.industry.anim.MachineMotion();
 
     protected MachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int size) {
         super(type, pos, state);
@@ -83,8 +90,35 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         if (wasBurning != isBurning()) {
             level.setBlock(worldPosition, getBlockState().setValue(MachineBlock.LIT, isBurning()), 3);
         }
+        updateAnimState(wasBurning, work);
         setChanged();
     }
+
+    /** Works out the animation state from the tick that just ran; syncs only when it changes. */
+    private void updateAnimState(boolean wasBurning, boolean work) {
+        long now = level.getGameTime();
+        if (!wasBurning && isBurning()) litAt = now;
+        if (wasBurning && !isBurning()) outAt = now;
+        com.aof.industry.anim.AnimState s;
+        if (isBurning()) s = now - litAt < ACTIVATE_TICKS ? com.aof.industry.anim.AnimState.ACTIVATE
+                : work ? com.aof.industry.anim.AnimState.OPERATE : stalledState();
+        else s = now - outAt < SHUTDOWN_TICKS ? com.aof.industry.anim.AnimState.SHUTDOWN
+                : work ? com.aof.industry.anim.AnimState.STARVED : com.aof.industry.anim.AnimState.IDLE;
+        setAnimState(s, now);
+    }
+
+    /** Burning but not working: why. Machines override to tell a full output (PAUSE) or a missing die (JAMMED)
+     *  from plain lack of input (STARVED). */
+    protected com.aof.industry.anim.AnimState stalledState() { return com.aof.industry.anim.AnimState.STARVED; }
+
+    protected void setAnimState(com.aof.industry.anim.AnimState s, long now) {
+        if (s == animState) return;
+        animState = s; stateStart = now;
+        syncToClients();
+    }
+
+    public com.aof.industry.anim.AnimState animState() { return animState; }
+    public long stateStart() { return stateStart; }
 
     /** Auto-output: move results into any neighbouring container that accepts them. */
     private void pushOutputs() {
@@ -159,7 +193,16 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
     @Override public CompoundTag getUpdateTag() { CompoundTag t = new CompoundTag(); writeClientData(t); return t; }
     @Override public void handleUpdateTag(CompoundTag tag) { readClientData(tag); }
     @Override public void onDataPacket(net.minecraft.network.Connection net, ClientboundBlockEntityDataPacket pkt) { if (pkt.getTag() != null) readClientData(pkt.getTag()); }
-    protected void writeClientData(CompoundTag t) { t.putDouble("BurnLeft", burnLeft); t.putDouble("BurnTotal", burnTotal); }
-    protected void readClientData(CompoundTag t) { burnLeft = t.getDouble("BurnLeft"); burnTotal = t.getDouble("BurnTotal"); }
+    protected void writeClientData(CompoundTag t) {
+        t.putDouble("BurnLeft", burnLeft); t.putDouble("BurnTotal", burnTotal);
+        t.putByte("Anim", (byte) animState.id()); t.putLong("AnimStart", stateStart);
+    }
+    protected void readClientData(CompoundTag t) {
+        burnLeft = t.getDouble("BurnLeft"); burnTotal = t.getDouble("BurnTotal");
+        if (t.contains("Anim")) {
+            animState = com.aof.industry.anim.AnimState.byId(t.getByte("Anim")); stateStart = t.getLong("AnimStart");
+            motion.onState(animState, stateStart);
+        }
+    }
     protected void syncToClients() { if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2); }
 }

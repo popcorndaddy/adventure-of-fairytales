@@ -244,6 +244,8 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        // the Creature Mind, once awake: whom to fight and who it remembers. Attacks and timing stay its own.
+        if (this.phase() == PHASE_FIGHT) com.aof.buddies.mind.mc.MindDriver.bossStep(this, net.minecraft.sounds.SoundEvents.WARDEN_ROAR);
         this.bossEvent.setVisible(this.phase() != PHASE_DORMANT);
         this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
         if (this.staggerCooldown > 0) this.staggerCooldown--;
@@ -580,6 +582,7 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        com.aof.buddies.mind.mc.MindDriver.save(this, tag);
         tag.putInt("GkPhase", this.phase());
         tag.putBoolean("GkRageDone", this.rageDone);
         tag.putBoolean("GkEnraged", this.enraged());
@@ -589,6 +592,7 @@ public class GatekeeperEntity extends Monster implements GeoEntity {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        com.aof.buddies.mind.mc.MindDriver.load(this, tag);
         int ph = tag.getInt("GkPhase");
         this.entityData.set(PHASE, ph == PHASE_AWAKENING ? PHASE_FIGHT : ph);    // an interrupted awakening resumes as a fight
         this.entityData.set(EYES_OPEN, ph != PHASE_DORMANT);

@@ -25,14 +25,14 @@ public final class LeafyCommand {
         e.getDispatcher().register(Commands.literal("leafy")
                 .then(Commands.literal("forget")
                         .then(Commands.literal("all").executes(ctx -> {
-                            int n = LeafyMemory.get(ctx.getSource().getLevel()).forget(null);
+                            int n = com.aof.buddies.mind.mc.SortRulesData.get(ctx.getSource().getLevel()).forget(null);
                             ctx.getSource().sendSuccess(() -> Component.translatable("message.aof_buddies.leafy.forgot_all", n), true);
                             return n;
                         }))
                         .then(Commands.argument("item", net.minecraft.commands.arguments.item.ItemArgument.item(e.getBuildContext())).executes(ctx -> {
                             var item = net.minecraft.commands.arguments.item.ItemArgument.getItem(ctx, "item").getItem();
                             String id = String.valueOf(ForgeRegistries.ITEMS.getKey(item));
-                            int n = LeafyMemory.get(ctx.getSource().getLevel()).forget(id);
+                            int n = com.aof.buddies.mind.mc.SortRulesData.get(ctx.getSource().getLevel()).forget(id);
                             ctx.getSource().sendSuccess(() -> Component.translatable("message.aof_buddies.leafy.forgot", new ItemStack(item).getHoverName(), n), true);
                             return n;
                         })))
@@ -41,7 +41,9 @@ public final class LeafyCommand {
                         .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).executes(ctx -> {
                             var item = net.minecraft.commands.arguments.item.ItemArgument.getItem(ctx, "item").getItem();
                             var pos = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(ctx, "pos");
-                            LeafyMemory.get(ctx.getSource().getLevel()).learn(String.valueOf(ForgeRegistries.ITEMS.getKey(item)), pos.asLong());
+                            var lvl = ctx.getSource().getLevel();
+                            String id = String.valueOf(ForgeRegistries.ITEMS.getKey(item));
+                            com.aof.buddies.mind.mc.SortRulesData.get(lvl).teach(lvl, id, Long.toString(pos.asLong()), lvl.getGameTime());
                             ctx.getSource().sendSuccess(() -> Component.literal("taught " + ForgeRegistries.ITEMS.getKey(item) + " -> " + pos.toShortString()), false);
                             return 1;
                         }))))
@@ -122,7 +124,7 @@ public final class LeafyCommand {
                     List<String> lines = new ArrayList<>();
                     for (var item : ForgeRegistries.ITEMS) {
                         String cat;
-                        try { cat = LeafyCategories.category(new ItemStack(item)); }
+                        try { cat = LeafyPlacer.category(new ItemStack(item)); }
                         catch (RuntimeException ex) { cat = "error"; }
                         lines.add(ForgeRegistries.ITEMS.getKey(item) + "\t" + cat);
                     }

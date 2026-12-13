@@ -32,7 +32,7 @@ public class MindTest {
         check("lookup by entity", reg.forEntity("aof_buddies:cave_dweller").isPresent());
 
         species(); personality(); emotionsAndNeeds(); memory(); provenance(); persistence();
-        scenarios(); arbiter(); social(); guide(); classifier(); resolver(); learning();
+        scenarios(); arbiter(); social(); guide(); classifier(); resolver(); learning(); bonds(); worldAndHabitat(); bossesAndKnights(); growthAndArchetypes();
 
         System.out.println(pass + " passed, " + fail + " failed");
         if (fail > 0) System.exit(1);
@@ -139,6 +139,82 @@ public class MindTest {
         check("saving twice gives the same data", back.save().equals(t) || back.save().toString().equals(t.toString()));
     }
 
+    // ------------------------------------------------------------------ experience, habits, hierarchy, archetypes
+    static SpeciesProfile variant(String id, String modules, boolean hierarchy) throws Exception {
+        String src = Files.readString(Paths.get("buddies-mod/res/data/aof_buddies/aof_species/leafy_traveler.json"))
+                .replace("\"aof_buddies:leafy_traveler\"", "\"" + id + "\"")
+                .replaceFirst("\"modules\":\\s*\\[[^\\]]*\\]", "\"modules\": [" + modules + "]")
+                .replace("\"hierarchy\": false", "\"hierarchy\": " + hierarchy);
+        var r = new SpeciesRegistry();
+        r.load(Map.of(id, src));
+        return r.forEntity(id).orElseThrow(() -> new IllegalStateException(id + ": " + r.lastLog()));
+    }
+
+    static void growthAndArchetypes() throws Exception {
+        // experience: a Leafy who has done a job many times is better at it
+        Mind novice = Mind.create(leafy, new UUID(60, 1)), veteran = Mind.create(leafy, new UUID(60, 1));
+        novice.tick(0); veteran.tick(0);
+        for (int i = 0; i < 60; i++) veteran.event(Event.of(Event.Kind.TASK_DONE, null, "sort"), 10 + i);
+        check("experience: skill grows with practice", novice.skill("sort") == 0 && veteran.skill("sort") > 0.8 && veteran.skill("sort") <= 1,
+                novice.skill("sort"), veteran.skill("sort"));
+
+        // habits: what it keeps enjoying becomes its favourite, and pulls a little harder next time
+        Mind player = Mind.create(leafy, new UUID(61, 1));
+        player.tick(0);
+        for (int i = 0; i < 10; i++) player.enjoyed("play", 100 + i);
+        check("habit: a favourite activity forms", "play".equals(player.favouriteActivity()), player.favouriteActivity());
+        check("habit: the favourite gets a pull the others don't", player.habitBonus("play") > 0.05 && player.habitBonus("wander") == 0
+                && Mind.create(leafy, new UUID(61, 2)).habitBonus("play") == 0, player.habitBonus("play"));
+
+        // hierarchy: a follower goes to its leader; a species without a hierarchy doesn't
+        SpeciesProfile ranked = variant("test:ranked", "\"social\"", true), flat = variant("test:flat", "\"social\"", false);
+        UUID LEAD = new UUID(70, 70);
+        Perception withLeader = world(Percept.of(Percept.Kind.KIN, LEAD, "test", 14).ranked(0.95, "wander"));
+        Mind follower = withTrait(ranked, 71, Trait.CONFIDENCE, 0.1, Trait.FEARFULNESS, 0.8);
+        Intent fi = run(follower, withLeader, 0, 400);
+        check("hierarchy: a low-ranked one follows its leader", "follow_leader".equals(fi.behaviour()) && LEAD.equals(fi.target()), fi, follower.debugLine());
+        Mind loner = withTrait(flat, 71, Trait.CONFIDENCE, 0.1, Trait.FEARFULNESS, 0.8);
+        Intent li = run(loner, withLeader, 0, 400);
+        check("hierarchy: none without a hierarchy", !"follow_leader".equals(li.behaviour()), li);
+
+        // pack: joins a packmate already hunting
+        SpeciesProfile wolfish = variant("test:pack", "\"pack\", \"social\"", true);
+        UUID DEER = new UUID(72, 1), MATE = new UUID(72, 2);
+        Mind wolf = Mind.create(wolfish, new UUID(72, 3));
+        Intent hunt = run(wolf, world(Percept.of(Percept.Kind.PREY, DEER, "deer", 9), Percept.of(Percept.Kind.KIN, MATE, "test", 4).ranked(0.5, "attack")), 0, 300);
+        check("pack: joins a packmate's hunt", "hunt_with_pack".equals(hunt.behaviour()) && DEER.equals(hunt.target()), hunt, wolf.debugLine());
+        Mind alone = Mind.create(wolfish, new UUID(72, 4));
+        Intent quiet = run(alone, world(Percept.of(Percept.Kind.PREY, DEER, "deer", 9)), 0, 300);
+        check("pack: a lone member with a full belly leaves it be", !"hunt_with_pack".equals(quiet.behaviour()), quiet);
+
+        // scavenger: shadows a hunter for the leftovers
+        SpeciesProfile crow = variant("test:scav", "\"scavenger\"", false);
+        Mind sc = Mind.create(crow, new UUID(73, 1));
+        sc.needs.set(Need.HUNGER, 0.7);
+        Intent sh = run(sc, world(Percept.of(Percept.Kind.CREATURE, MATE, "wolf", 14).ranked(0, "attack")), 0, 200);
+        check("scavenger: shadows a hunter when hungry", "shadow_hunter".equals(sh.behaviour()), sh, sc.debugLine());
+
+        // mount: carries a trusted rider, bucks a stranger
+        SpeciesProfile horse = variant("test:mount", "\"mount\"", false);
+        Mind steed = Mind.create(horse, new UUID(74, 1));
+        Intent carry = run(steed, Perception.builder().at(1).fact("health", 1).flag("ridden").flag("rider_trusted").build(), 0, 100);
+        check("mount: carries a trusted rider", "carry".equals(carry.behaviour()), carry);
+        Mind wild = Mind.create(horse, new UUID(74, 2));
+        Intent buck = run(wild, Perception.builder().at(1).fact("health", 1).flag("ridden").build(), 0, 100);
+        check("mount: bucks off a stranger", "buck".equals(buck.behaviour()), buck);
+
+        // magical: casts at a threat, recharges at a source of magic
+        SpeciesProfile wisp = variant("test:magic", "\"magical\"", false);
+        Mind mage = withTrait(wisp, 75, Trait.CONFIDENCE, 0.9, Trait.FEARFULNESS, 0.1);
+        Intent cast = run(mage, world(Percept.of(Percept.Kind.HOSTILE, ZOMBIE, "minecraft:zombie", 7).withThreat(0.6)), 0, 200);
+        check("magical: a bold one casts at a threat", "cast".equals(cast.behaviour()) && ZOMBIE.equals(cast.target()), cast, mage.debugLine());
+        Mind tired = Mind.create(wisp, new UUID(75, 2));
+        tired.needs.set(Need.ENERGY, 0.8);
+        Intent rc = run(tired, world(Percept.at(Percept.Kind.INTERESTING, "magic", 6, 4242L)), 0, 300);
+        check("magical: recharges at a source of magic", "recharge".equals(rc.behaviour()) && rc.place() == 4242L, rc, tired.debugLine());
+        check("archetype modules are known to the validator", Modules.known("pack") && Modules.known("scavenger") && Modules.known("mount") && Modules.known("magical"));
+    }
+
     // ------------------------------------------------------------------ scenarios: the same world, different minds
     static Perception world(Percept... ps) {
         var b = Perception.builder().at(12345).fact("health", 1).fact("players_near", 1);
@@ -158,6 +234,179 @@ public class MindTest {
         for (Trait x : Trait.values()) vals.put(x, base.get(x));
         vals.put(t, v); vals.put(t2, v2);
         return Mind.withPersonality(sp, new UUID(seed, seed), Personality.of(vals));
+    }
+
+    // bosses keep their own attacks; the mind gives them memory, focus and reactions. Knights protect and back off.
+    static void bossesAndKnights() {
+        SpeciesProfile gk = reg.get("aof_buddies:gate_knight").orElseThrow();
+        UUID p1 = new UUID(71, 1), p2 = new UUID(71, 2);
+        // two attackers: he turns on whoever is hurting him most
+        Mind boss = Mind.create(gk, new UUID(70, 1));
+        Perception two = world(Percept.of(Percept.Kind.PLAYER, p1, "player", 4), Percept.of(Percept.Kind.PLAYER, p2, "player", 3));
+        boss.perceive(two, 0);
+        for (int i = 0; i < 4; i++) boss.event(Event.of(Event.Kind.HURT, p1), 10 + i * 10);
+        boss.event(Event.of(Event.Kind.HURT, p2), 60);
+        Intent focus = run(boss, two, 70, 200);
+        check("a boss turns on whoever is hurting him most", focus.is("focus") && p1.equals(focus.target()), focus, boss.debugLine());
+
+        // someone who beat him before: recognised and challenged, once
+        Mind rematch = Mind.create(gk, new UUID(70, 2));
+        rematch.memory.relationships.adjust(p1, "player", 0, 0, 0, 0, 0.8);           // what the challenger records seed
+        rematch.memory.episodes.record("defeated_by", p1, 0, 1.0, -1.0, 0);
+        Intent hello = run(rematch, world(Percept.of(Percept.Kind.PLAYER, p1, "player", 10)), 100, 200);
+        check("a boss recognises someone who beat him before", hello.is("challenge") && p1.equals(hello.target()), hello, rematch.debugLine());
+        rematch.finish(true, 210);
+        Intent again = run(rematch, world(Percept.of(Percept.Kind.PLAYER, p1, "player", 10)), 220, 400);
+        check("and only challenges them once per encounter", !again.is("challenge"), again);
+
+        // badly hurt and surrounded: he repositions (his own dash or step back), he doesn't flee
+        Mind cornered = Mind.create(gk, new UUID(70, 3));
+        var b = Perception.builder().at(1).fact("health", 0.25).fact("players_near", 3);
+        for (int k = 0; k < 3; k++) b.see(Percept.of(Percept.Kind.PLAYER, new UUID(72, k), "player", 3));
+        Intent move = run(cornered, b.build(), 0, 100);
+        check("badly hurt and surrounded, a boss repositions", move.is("reposition"), move, cornered.debugLine());
+
+        // a sworn knight steps in when something comes at his lord
+        SpeciesProfile sworn = reg.get("aof_buddies:sworn_knight").orElseThrow();
+        Mind guard = Mind.create(sworn, new UUID(73, 1));
+        guard.event(Event.of(Event.Kind.TAMED, OWNER), 0);
+        Intent protect = run(guard, world(Percept.of(Percept.Kind.OWNER, OWNER, "player", 3),
+                Percept.of(Percept.Kind.HOSTILE, ZOMBIE, "minecraft:zombie", 5).withThreat(0.5)), 10, 120);
+        check("a sworn knight protects his lord", protect.is("attack") && ZOMBIE.equals(protect.target()), protect, guard.debugLine());
+
+        // badly hurt, a knight steps back from the fight
+        Mind hurtKnight = Mind.create(sworn, new UUID(73, 2));
+        var hb = Perception.builder().at(1).fact("health", 0.2).fact("players_near", 1);
+        hb.see(Percept.of(Percept.Kind.HOSTILE, ZOMBIE, "minecraft:zombie", 3).withThreat(0.5));
+        hurtKnight.event(Event.of(Event.Kind.HURT, ZOMBIE), 0);
+        Intent back = run(hurtKnight, hb.build(), 10, 120);
+        check("a badly hurt knight steps back", back.is("retreat"), back, hurtKnight.debugLine());
+
+        // a deserter who was beaten by someone is warier of them: he backs off sooner against them than anyone else
+        SpeciesProfile des = reg.get("aof_buddies:deserter").orElseThrow();
+        Mind wary = Mind.create(des, new UUID(74, 1));
+        for (int i = 0; i < 3; i++) wary.event(Event.of(Event.Kind.HURT, p1), i * 10);
+        var wb = Perception.builder().at(1).fact("health", 0.5).fact("players_near", 1);
+        wb.see(Percept.of(Percept.Kind.PLAYER, p1, "player", 4));
+        Intent w1 = run(wary, wb.build(), 100, 200);
+        Mind bold = Mind.create(des, new UUID(74, 1));
+        var bb = Perception.builder().at(1).fact("health", 0.5).fact("players_near", 1);
+        bb.see(Percept.of(Percept.Kind.PLAYER, p2, "player", 4));
+        Intent b1 = run(bold, bb.build(), 100, 200);
+        check("a deserter backs off from someone who beat him", w1.is("retreat"), w1, wary.debugLine());
+        check("but not from a stranger at the same health", !b1.is("retreat"), b1, bold.debugLine());
+    }
+
+    // discoveries, habitat, friends and reunions
+    static void worldAndHabitat() {
+        // a curious Leafy goes to look at something new, and once he has, it isn't new any more
+        long flowerAt = 777L;
+        Percept flower = Percept.at(Percept.Kind.INTERESTING, "minecraft:poppy", 5, flowerAt);
+        Mind nosy = withTrait(leafy, 61, Trait.CURIOSITY, 0.6, Trait.FEARFULNESS, 0.6);
+        Intent strolling = run(nosy, world(), 0, 200);                    // already out for a stroll...
+        Intent look = run(nosy, world(flower), 210, 320);                 // ...when he spots it
+        check("a curious Leafy goes to look at a flower", look.is("peek") && look.place() == flowerAt, look, nosy.debugLine());
+        nosy.finish(true, 330);
+        check("and remembers he's seen it", nosy.noticed(flowerAt));
+
+        // habitat: a day creature out in the dark at night is uneasy and wants to rest
+        Mind day = withTrait(leafy, 62, Trait.PATIENCE, 0.6, Trait.CURIOSITY, 0.5);
+        day.needs.raise(Need.ENERGY, 0.35);
+        var noon = Perception.builder().at(1).fact("health", 1).fact("light", 15).fact("day", 1).build();
+        var night = Perception.builder().at(1).fact("health", 1).fact("light", 2).fact("day", 0).build();
+        run(day, noon, 0, 60);
+        double calmDay = day.discomfort();
+        Intent atNight = run(day, night, 70, 200);
+        check("a Leafy is comfortable in daylight", calmDay < 0.1, calmDay);
+        check("and uneasy in the dark at night", day.discomfort() > 0.4, day.discomfort());
+        check("so he settles down to rest", atNight.action().startsWith("rest"), atNight, day.debugLine());
+        Mind cave = Mind.create(dweller, new UUID(62, 2));
+        run(cave, noon, 0, 60);
+        check("the Cave Dweller is the other way round: bright light bothers it", cave.discomfort() > 0.4, cave.discomfort());
+
+        // a comfortable resting spot is remembered and he goes back to it
+        day.memory.places.note(4242L, "rest", 0.7, 210);
+        Intent back = run(day, night, 220, 300);
+        check("he heads for the resting spot he remembers", back.action().startsWith("rest") && back.place() == 4242L, back);
+
+        // friends who aren't his owner get a greeting too
+        Mind pal = Mind.create(leafy, new UUID(63, 1));
+        pal.event(Event.of(Event.Kind.TAMED, OWNER), 0);
+        pal.perceive(world(Percept.of(Percept.Kind.PLAYER, STRANGER, "player", 4)), 0);
+        for (int i = 0; i < 6; i++) pal.event(Event.of(Event.Kind.FED, STRANGER, "minecraft:glow_berries"), i);
+        Intent hi = run(pal, world(Percept.of(Percept.Kind.PLAYER, STRANGER, "player", 4)), 3000, 3100);
+        check("he greets a friend who isn't his owner", hi.is("greet") && STRANGER.equals(hi.target()), hi, pal.debugLine());
+
+        // a family-sized group is enough company: a lonely Leafy with a full group around him doesn't go looking for more
+        Mind crowd = Mind.create(leafy, new UUID(65, 1));
+        crowd.needs.raise(Need.SOCIAL, 0.9);
+        var b = Perception.builder().at(1).fact("health", 1).fact("players_near", 1);
+        for (int k = 0; k < 6; k++) b.see(Percept.of(Percept.Kind.KIN, new UUID(66, k), "aof_buddies:leafy_traveler", 3 + k * 0.5));
+        b.see(Percept.of(Percept.Kind.KIN, new UUID(67, 1), "aof_buddies:leafy_traveler", 20));
+        Intent crowded = run(crowd, b.build(), 0, 200);
+        check("with a full family around him he doesn't go off looking for more", !"seek_kin".equals(crowded.behaviour()), crowded);
+
+        // coming back after a while is noticed even in the middle of a job
+        Mind work = Mind.create(leafy, new UUID(64, 1));
+        work.event(Event.of(Event.Kind.TAMED, OWNER), 0);
+        work.perceive(world(Percept.of(Percept.Kind.OWNER, OWNER, "player", 3)), 10);
+        work.perceive(world(), 20);
+        work.perceive(world(Percept.of(Percept.Kind.OWNER, OWNER, "player", 3)), 5000);
+        check("he notices his owner coming back", work.reunitedAt() == 5000, work.reunitedAt());
+    }
+
+    // how people treat a creature changes how it reacts to them
+    static void bonds() {
+        // a friend (not the owner) who feeds a tame Leafy is remembered as a player, and becomes liked
+        Mind tame = Mind.create(leafy, new UUID(21, 1));
+        tame.event(Event.of(Event.Kind.TAMED, OWNER), 0);
+        tame.perceive(world(Percept.of(Percept.Kind.PLAYER, STRANGER, "player", 3)), 0);
+        for (int i = 0; i < 5; i++) tame.event(Event.of(Event.Kind.FED, STRANGER, "minecraft:sweet_berries"), i * 20);
+        var friend = tame.memory.relationships.get(STRANGER);
+        check("a friend who feeds him is remembered as a player", friend != null && "player".equals(friend.kind), friend == null ? null : friend.kind);
+        check("and is liked for it", tame.regard(STRANGER) > 0.2, tame.regard(STRANGER));
+
+        // a tame Leafy hurt again and again by someone is afraid of that person, but not of a stranger
+        Mind hurt = Mind.create(leafy, new UUID(21, 2));
+        hurt.event(Event.of(Event.Kind.TAMED, OWNER), 0);
+        for (int i = 0; i < 4; i++) hurt.event(Event.of(Event.Kind.HURT, STRANGER), 100 + i * 40);
+        Intent near = run(hurt, world(Percept.of(Percept.Kind.PLAYER, STRANGER, "player", 3)), 2000, 2200);
+        check("he hides from someone who keeps hurting him, even though he's tame", near.is("hide_in_pack") || near.is("flee") || near.is("shelter_with"), near, hurt.debugLine());
+        Mind calm = Mind.create(leafy, new UUID(21, 2));
+        calm.event(Event.of(Event.Kind.TAMED, OWNER), 0);
+        Intent other = run(calm, world(Percept.of(Percept.Kind.PLAYER, KIN, "player", 3)), 2000, 2200);
+        check("a tame Leafy isn't afraid of an ordinary player", !(other.is("hide_in_pack") || other.is("flee")), other, calm.debugLine());
+
+        // his owner close by makes him braver: the same zombie scares him less
+        Percept zombie = Percept.of(Percept.Kind.HOSTILE, ZOMBIE, "minecraft:zombie", 5).withThreat(0.5);
+        Mind alone = withTrait(leafy, 31, Trait.FEARFULNESS, 0.6, Trait.CONFIDENCE, 0.3);
+        alone.event(Event.of(Event.Kind.TAMED, OWNER), 0);
+        run(alone, world(zombie), 3000, 3100);
+        Mind withOwner = withTrait(leafy, 31, Trait.FEARFULNESS, 0.6, Trait.CONFIDENCE, 0.3);
+        withOwner.event(Event.of(Event.Kind.TAMED, OWNER), 0);
+        for (int i = 0; i < 6; i++) withOwner.event(Event.of(Event.Kind.FED, OWNER, "minecraft:glow_berries"), 10 + i);
+        run(withOwner, world(zombie, Percept.of(Percept.Kind.OWNER, OWNER, "player", 2)), 3000, 3100);
+        check("a trusted owner beside him takes the edge off his fear", withOwner.threat() < alone.threat(), withOwner.threat(), alone.threat());
+
+        // one Leafy diving into his pack alarms the others: a nervous one hides too, a bold one just looks around
+        Mind nervous = withTrait(leafy, 41, Trait.FEARFULNESS, 0.9, Trait.CONFIDENCE, 0.1);
+        Mind bold = withTrait(leafy, 42, Trait.FEARFULNESS, 0.45, Trait.CONFIDENCE, 0.55);
+        Perception quiet = world(Percept.of(Percept.Kind.KIN, KIN, "aof_buddies:leafy_traveler", 3));
+        run(nervous, quiet, 4000, 4040); run(bold, quiet, 4000, 4040);
+        nervous.event(Event.of(Event.Kind.STARTLED, KIN, "kin_hid"), 4045);
+        bold.event(Event.of(Event.Kind.STARTLED, KIN, "kin_hid"), 4045);
+        Intent n1 = run(nervous, quiet, 4050, 4070), b1 = run(bold, quiet, 4050, 4070);
+        check("a nervous Leafy hides when his friend does", n1.is("hide_in_pack"), n1, nervous.debugLine());
+        check("a bold Leafy doesn't", !b1.is("hide_in_pack"), b1, bold.debugLine());
+        Intent n2 = run(nervous, quiet, 4080, 4800);
+        check("and the alarm passes when nothing comes", !n2.is("hide_in_pack"), n2, nervous.debugLine());
+
+        // finishing free-time play is not work: it eases the need to play, it doesn't count as a job done
+        Mind player = Mind.create(leafy, new UUID(51, 1));
+        run(player, world(Percept.of(Percept.Kind.KIN, KIN, "aof_buddies:leafy_traveler", 3)), 5000, 5100);
+        player.finish(true, 5110);
+        boolean work = player.memory.episodes.all().stream().anyMatch(e -> e.kind.startsWith("work:"));
+        check("finishing a game of play isn't recorded as work", !work, player.memory.episodes.all().stream().map(e -> e.kind).toList());
     }
 
     static void scenarios() {
@@ -258,13 +507,18 @@ public class MindTest {
 
     static void guide() {
         var page = FieldGuideWriter.species(leafy, FieldGuideWriter.Knowledge.STUDIED);
-        String all = String.join(" ", page.paragraphs());
-        check("species page has a temperament line", all.contains("Most are"), all);
+        String nature = page.facts().stream().filter(f -> f[0].equals("Nature")).map(f -> f[1]).findFirst().orElse("");
+        check("species page has a temperament line", !nature.isBlank() && nature.endsWith("."), nature);
+        // the book lays a page out on one spread: the left page's facts come first and each fact stays short
+        var bf = FieldGuideWriter.species(leafy, FieldGuideWriter.Knowledge.BEFRIENDED);
+        check("befriended page leads with Danger and gives Tame and Loves",
+                bf.facts().get(0)[0].equals("Danger") && bf.facts().stream().anyMatch(f -> f[0].equals("Tame")) && bf.facts().stream().anyMatch(f -> f[0].equals("Loves")),
+                bf.facts().stream().map(f -> f[0]).toList());
         check("unknown species shows nothing", FieldGuideWriter.species(dweller, FieldGuideWriter.Knowledge.UNKNOWN).title().equals("???"));
         Mind timid = withTrait(leafy, 31, Trait.FEARFULNESS, 0.9, Trait.CONFIDENCE, 0.1);
         var ip = FieldGuideWriter.individual(timid, "Fern", 0);
         String text = String.join(" ", ip.paragraphs());
-        check("individual page compares with its kind", text.startsWith("Fern is more") && text.contains("skittish") && text.contains("than most Leafy Travelers"), text);
+        check("individual page compares with its kind", text.startsWith("More") && text.contains("skittish") && text.contains("than most"), text);
         var studied = FieldGuideWriter.species(leafy, FieldGuideWriter.Knowledge.STUDIED).facts();
         check("biome tags read as plain places", studied.stream().anyMatch(f -> f[0].equals("Found in") && f[1].startsWith("Forest")), studied.stream().map(f -> f[0] + "=" + f[1]).toList());
         var deep = FieldGuideWriter.species(dweller, FieldGuideWriter.Knowledge.STUDIED).facts();
@@ -281,7 +535,7 @@ public class MindTest {
         run(pal, together, 12010, 15000);
         check("a tamed Leafy with its person close by isn't lonely", pal.feel(Emotion.LONELINESS) < 0.1 && pal.expression() != Emotion.LONELINESS,
                 pal.feel(Emotion.LONELINESS), pal.expression(), pal.debugLine());
-        System.out.println("  sample: " + all);
+        System.out.println("  sample: " + nature);
         System.out.println("  sample: " + text);
     }
 
@@ -323,6 +577,16 @@ public class MindTest {
         List<Storage> room = List.of(
                 st("A", 0, "lighting", null, true), st("B", 2, null, "lighting", true, "minecraft:torch"),
                 st("C", 20, "books", null, true), st("D", 22, null, "blocks", true), st("E", 40, "food", null, true));
+        // overflow: when its chest is full, the nearest other chest with the same purpose, not whichever is listed first
+        List<Storage> wing = List.of(st("FULL", 0, "lighting", null, false), st("FAR", 40, "lighting", null, true), st("NEAR", 3, "lighting", null, true));
+        var ov = res.resolve(torch, null, new SortRules(), wing);
+        check("one chest of a kind full: the nearest other chest for it", "NEAR".equals(ov.dest()), ov);
+        // storeroom scope: a lesson names one chest; at another base that chest isn't in reach, so the lesson doesn't
+        // apply there and the local layout decides (the owner's decision: lessons stay in their storeroom)
+        SortRules elsewhere = new SortRules();
+        elsewhere.set("item:minecraft:torch", "FAR_AWAY", Provenance.PLAYER_RULE, 1, 0);
+        var local = res.resolve(torch, null, elsewhere, room);
+        check("a lesson from another storeroom doesn't apply here", "A".equals(local.dest()) && local.step() == DestinationResolver.Step.LABEL, local);
         var d = res.resolve(torch, null, new SortRules(), room);
         check("label beats theme", "A".equals(d.dest()) && d.step() == DestinationResolver.Step.LABEL, d);
         SortRules rules = new SortRules();
@@ -335,6 +599,38 @@ public class MindTest {
         SortRules learned = new SortRules();
         learned.set("item:minecraft:torch", "D", Provenance.OBSERVED, 0.3, 0);
         check("a weak observation doesn't beat the label", "A".equals(res.resolve(torch, null, learned, room).dest()));
+        // /leafy forget: everything, or one item's lesson (the false lessons from before 1.28.1 have to be clearable)
+        SortRules taught = new SortRules();
+        taught.set("item:minecraft:torch", "D", Provenance.OBSERVED, 0.8, 0);
+        taught.set("item:minecraft:bread", "B", Provenance.OBSERVED, 0.8, 0);
+        check("forgetting one item drops only its lesson", taught.forgetItem("minecraft:torch") == 1 && taught.item("minecraft:torch") == null && taught.item("minecraft:bread") != null);
+        check("forgetting all clears every lesson", taught.clear() == 1 && taught.size() == 0);
+        // the ledger: a chest for things of one shape
+        ItemFacts oak = ItemFacts.of("oak_log").tag("minecraft:logs").block(true).build();
+        List<Storage> withShape = List.of(st("BLOCKS", 0, "blocks", null, true), st("LOGS", 6, "#minecraft:logs", null, true));
+        var lg = res.resolve(oak, null, new SortRules(), withShape);
+        check("a chest for things of one shape gets them, before the general chest", "LOGS".equals(lg.dest()) && lg.step() == DestinationResolver.Step.LABEL, lg);
+        check("an item already in its shape chest stays", !res.resolve(oak, "LOGS", new SortRules(), withShape).move());
+        check("a shape chest doesn't take other things", !"LOGS".equals(res.resolve(torch, null, new SortRules(), withShape).dest()));
+        // within one kind, the chest of things most like it, even when another is nearer (wood with wood, stone with stone)
+        ItemFacts oakPlanks = ItemFacts.of("oak_planks").tag("minecraft:planks").block(true).build();
+        ItemFacts birchPlanks = ItemFacts.of("birch_planks").tag("minecraft:planks").block(true).build(), cobble = ItemFacts.of("cobblestone").block(true).build();
+        java.util.function.Function<String, ItemFacts> wl = id -> switch (id) { case "minecraft:birch_planks" -> birchPlanks; case "minecraft:cobblestone" -> cobble; default -> null; };
+        List<Storage> twoBlockChests = List.of(st("STONE", 2, null, "blocks", true, "minecraft:cobblestone"), st("WOOD", 30, null, "blocks", true, "minecraft:birch_planks"));
+        var wd = res.resolve(oakPlanks, null, new SortRules(), twoBlockChests, wl);
+        check("planks go with the planks, not the nearer stone", "WOOD".equals(wd.dest()), wd);
+        // no home: the chest whose contents most resemble it (owner, 13 Dec), before any empty chest
+        ItemFacts bamboo = ItemFacts.of("bamboo").block(false).build();
+        check("bamboo is a plant, kept with farming things", "farming".equals(cls.classify(bamboo).category()), cls.classify(bamboo));
+        ItemFacts cap = ItemFacts.of("weird:glowshroom_cap").build(), stem = ItemFacts.of("weird:glowshroom_stem").build(), stone = ItemFacts.of("stone").block(true).build();
+        java.util.function.Function<String, ItemFacts> look = id -> switch (id) { case "weird:glowshroom_stem" -> stem; case "minecraft:stone" -> stone; default -> null; };
+        List<Storage> alike = List.of(st("ROCK", 2, null, "blocks", true, "minecraft:stone"), st("SHROOM", 30, null, null, true, "weird:glowshroom_stem"), st("EMPTY", 1, null, null, true));
+        var rs = res.resolve(cap, null, new SortRules(), alike, look);
+        check("something with no home goes with what it most resembles", "SHROOM".equals(rs.dest()) && rs.step() == DestinationResolver.Step.RESEMBLES, rs);
+        List<Storage> labelledOther = List.of(st("FOOD", 2, "food", null, true, "weird:glowshroom_stem"));
+        check("never into a chest labelled for something else", res.resolve(cap, null, new SortRules(), labelledOther, look).step() == DestinationResolver.Step.HOLD);
+        ItemFacts odd = ItemFacts.of("other:thingamabob").build();
+        check("nothing alike: no guess (an empty chest or the crate comes next)", res.resolve(odd, null, new SortRules(), alike, look).step() == DestinationResolver.Step.HOLD);
         d = res.resolve(book, null, new SortRules(), room);
         check("no enchanted-book chest: goes with the books", "C".equals(d.dest()) && d.step() == DestinationResolver.Step.RELATED, d);
         d = res.resolve(torch, "A", new SortRules(), room);

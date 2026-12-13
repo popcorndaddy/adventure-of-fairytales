@@ -1,15 +1,30 @@
 package com.aof.buddies.book;
 
-import com.aof.buddies.books.BookPrefs;
+import net.minecraftforge.common.ForgeConfigSpec;
 
-/**
- * The reader's page font choice. It's kept in config/aof_books.properties, shared with the Adventure Book and the
- * Field Guide, so the Aa button switches the font in every AOF book at once.
- */
+/** The player's own choice of page font, kept on their computer (config/aof_buddies-book.toml). */
 public final class BookConfig {
     private BookConfig() {}
 
-    public static boolean readable() { return BookPrefs.readable(); }
+    public static final ForgeConfigSpec SPEC;
+    public static final ForgeConfigSpec.BooleanValue READABLE;
 
-    public static void setReadable(boolean on) { BookPrefs.setReadable(on); }
+    static {
+        ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
+        b.push("book_of_creatures");
+        READABLE = b.comment("Page text in a smooth book face instead of the Minecraft font. The Aa button in the book switches it.")
+                .define("readableFont", false);
+        b.pop();
+        SPEC = b.build();
+    }
+
+    public static boolean readable() {
+        return SPEC.isLoaded() && READABLE.get();
+    }
+
+    public static void setReadable(boolean on) {
+        if (!SPEC.isLoaded()) return;
+        READABLE.set(on);
+        READABLE.save();
+    }
 }

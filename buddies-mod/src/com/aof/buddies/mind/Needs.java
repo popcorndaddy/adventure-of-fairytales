@@ -19,6 +19,8 @@ public final class Needs {
         for (var e : sp.needs.entrySet()) v.put(e.getKey(), SpeciesProfile.clamp(v.get(e.getKey()) + e.getValue() * ticks / 1200.0));
     }
 
+    /** Sets a need directly (commands and tests). Needs the species doesn't have stay at 0. */
+    public void set(Need n, double value) { if (has(n)) v.put(n, SpeciesProfile.clamp(value)); }
     public void satisfy(Need n, double amount) { v.put(n, SpeciesProfile.clamp(v.get(n) - amount)); }
     public void raise(Need n, double amount) { if (has(n)) v.put(n, SpeciesProfile.clamp(v.get(n) + amount)); }
 

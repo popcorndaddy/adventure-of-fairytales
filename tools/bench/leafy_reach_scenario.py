@@ -22,8 +22,11 @@ NEAR = (X + 3, Y, Z - 3)         # a mixed chest by his home
 
 cmds = [f"forceload add {X-70} {Z-12} {X+40} {Z+12}", "gamerule doMobSpawning false", "time set noon",
         f"fill {X-68} {Y-1} {Z-6} {X+36} {Y-1} {Z+6} minecraft:smooth_stone",
-        f"fill {X-68} {Y} {Z-6} {X+36} {Y+14} {Z+6} minecraft:air",
-        "kill @e[type=aof_buddies:leafy_traveler]", "kill @e[type=minecraft:item]"]
+        f"fill {X-68} {Y} {Z-6} {X+36} {Y+14} {Z+6} minecraft:air",   # also empties last run's chests (setblock won't
+                                                                          # replace an identical chest, so its items would stay)
+        "kill @e[type=aof_buddies:leafy_traveler]", "kill @e[type=minecraft:item]",
+        # any monster left near the pad (a Cave Dweller from another run) makes Leafy hide in his pack all test long
+        f"kill @e[type=!minecraft:player,type=!aof_buddies:leafy_traveler,x={X-70},y={Y-10},z={Z-20},dx=120,dy=40,dz=40]"]
 for i in range(10):                                    # a staircase up to the far chest's ledge
     cmds.append(f"fill {X+17+i} {Y-1} {Z-1} {X+17+i} {Y-1+i} {Z+1} minecraft:smooth_stone")
 cmds.append(f"fill {X+26} {Y+8} {Z-2} {X+32} {Y+8} {Z+2} minecraft:smooth_stone")

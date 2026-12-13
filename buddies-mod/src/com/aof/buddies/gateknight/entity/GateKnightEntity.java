@@ -107,7 +107,7 @@ public class GateKnightEntity extends Monster implements GeoEntity {
             BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_10);
 
     private Action action = Action.NONE;
-    private int actionTicks, actionLength, gap = 20;
+    private int actionTicks, actionLength, gap = 20, repositionedAt = -1000;
     private int cdSweep, cdStomp, cdDash, cdWave, cdBlock;
     private float dashYaw;
     private final List<UUID> dashHit = new ArrayList<>();
@@ -238,6 +238,12 @@ public class GateKnightEntity extends Monster implements GeoEntity {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        // the Creature Mind: whom to fight, who it remembers, when to clear space. His moves and timing stay his own.
+        var mind = com.aof.buddies.mind.mc.MindDriver.bossStep(this, SoundEvents.RAVAGER_ROAR);
+        if (mind.is("reposition") && this.action == Action.NONE && this.gap <= 0 && this.tickCount - this.repositionedAt > 100) {
+            this.repositionedAt = this.tickCount;
+            this.startAction(Action.WAVE);                  // badly hurt and surrounded: the palm shockwave clears them off
+        }
         this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
         this.runPending();
         if (this.cdSweep > 0) this.cdSweep--;
@@ -674,6 +680,7 @@ public class GateKnightEntity extends Monster implements GeoEntity {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        com.aof.buddies.mind.mc.MindDriver.save(this, tag);
         tag.putInt("GkPhase", this.phase());
         ListTag list = new ListTag();
         for (UUID id : this.minions) list.add(NbtUtils.createUUID(id));
@@ -683,6 +690,7 @@ public class GateKnightEntity extends Monster implements GeoEntity {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        com.aof.buddies.mind.mc.MindDriver.load(this, tag);
         int ph = tag.getInt("GkPhase");
         this.entityData.set(PHASE, ph);
         this.minions.clear();

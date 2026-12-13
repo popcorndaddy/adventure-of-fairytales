@@ -113,6 +113,54 @@ def java(spots):
     JAVA.write_text("\n".join(lines) + "\n")
 
 
+HERE = Path(__file__).resolve().parent
+
+
+def knight_standin():
+    """The knights wear the player's shape in armour (no GeckoLib model): a knight with sword and shield, for the sketch."""
+    import geo_render
+    return geo_render.render(HERE / "sketch_models/knight.geo.json", HERE / "sketch_models/plain.png", size=(420, 420), yaw=200, pitch=-8)
+
+
+# one wing seen from above, placed by hand (X = wing): the forewing's rounded tip, the hindwing's lobe and tail
+BUTTERFLY_WING = [
+    ".XXXXX....",
+    "XXXXXXXX..",
+    "XXXXXXXXXX",
+    ".XXXXXXXXX",
+    "..XXXXXXX.",
+    "...XXXX...",
+    "..XXXXXX..",
+    ".XXXXXXX..",
+    ".XXXXXX...",
+    "..XXXX....",
+    "...XX.....",
+]
+
+
+def butterfly_standin():
+    """Butterflies are two flat wings on a thin body (ButterflyModel), seen here from above."""
+    w, h = len(BUTTERFLY_WING[0]), len(BUTTERFLY_WING)
+    fly = Image.new("RGBA", (w * 2 + 1, h), (0, 0, 0, 0))
+    px = fly.load()
+    for y, row in enumerate(BUTTERFLY_WING):
+        for x, c in enumerate(row):
+            if c == "X":
+                px[w + 1 + x, y] = (60, 40, 60, 255)          # right wing
+                px[w - 1 - x, y] = (60, 40, 60, 255)          # left wing, mirrored
+    for y in range(1, h - 1):
+        px[w, y] = (40, 25, 40, 255)                          # body
+    out = Image.new("RGBA", (420, 420), (0, 0, 0, 0))
+    scale = 300 // fly.width
+    big = fly.resize((fly.width * scale, fly.height * scale), Image.NEAREST)
+    out.alpha_composite(big, ((420 - big.width) // 2, (420 - big.height) // 2))
+    return out
+
+
+STAND_INS = {"errant_knight": knight_standin, "sworn_knight": knight_standin, "deserter": knight_standin,
+             "butterfly": butterfly_standin}
+
+
 def sketches():
     """One hatched ink sketch per species file whose creature has a GeckoLib model in this mod."""
     done = []
@@ -120,10 +168,14 @@ def sketches():
         raw = re.sub(r"^\s*//.*$", "", f.read_text(), flags=re.M)
         entity = json.loads(raw).get("entity", "")
         ns, _, path = entity.partition(":")
-        if ns != "aof_buddies" or not (RES / f"geo/{path}.geo.json").exists():
+        model = None
+        if ns == "aof_buddies" and (RES / f"geo/{path}.geo.json").exists():
+            model = MK.creature(path, yaw=35, size=(420, 420))
+        elif path in STAND_INS:                       # no model of their own in this mod: a sketch-only stand-in
+            model = STAND_INS[path]()
+        if model is None:
             print(f"  no model for {f.stem} ({entity}): the book will draw an empty frame for its sketch")
             continue
-        model = MK.creature(path, yaw=35, size=(420, 420))
         for folder, size, src in (("sketch", (92, 64), model), ("mini", (14, 10), model.crop(model.getbbox()))):
             out = RES / f"textures/gui/creature_book/{folder}/{f.stem}.png"
             out.parent.mkdir(parents=True, exist_ok=True)

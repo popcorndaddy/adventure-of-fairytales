@@ -7,10 +7,15 @@
   "entity.aof_buddies.leafy_traveler": "Leafy Traveler",
   "item.aof_buddies.leafy_traveler_spawn_egg": "Leafy Traveler Spawn Egg",
   "item.aof_buddies.traveler_staff": "Traveler's Staff",
-  "tooltip.aof_buddies.traveler_staff": "Right-click your Leafy Traveler to switch between Follow, Stay and Organize. Use it on a Sorting Crate to show it to him: he'll fetch from it wherever it is. Following, he only unpacks into chests players placed or labelled with an item frame.",
+  "tooltip.aof_buddies.traveler_staff": "Right-click your Leafy Traveler to switch between Follow, Stay, Organize and Free. Organizing, he stays by his chests when there is nothing to do; Free, he wanders around the spot and leaves the chests alone. Use it on a Sorting Crate to show it to him: he'll fetch from it wherever it is. Following, he only unpacks into chests players placed or labelled with an item frame.",
   "message.aof_buddies.leafy.mode.follow": "Following you",
   "message.aof_buddies.leafy.mode.stay": "Staying here",
   "message.aof_buddies.leafy.mode.organize": "Organizing the chests around here",
+  "message.aof_buddies.leafy.mode.free": "Free to wander around here",
+  "subtitles.aof_buddies.leafy.chirp": "Leafy chirps",
+  "subtitles.aof_buddies.leafy.happy": "Leafy hums happily",
+  "subtitles.aof_buddies.leafy.nervous": "Leafy whimpers",
+  "subtitles.aof_buddies.leafy.sad": "Leafy sighs",
   "message.aof_buddies.leafy.no_backpack": "He has no backpack. Sneak + right-click him with one.",
   "item.aof_buddies.sorting_charm": "Sorting Charm",
   "tooltip.aof_buddies.sorting_charm": "Give it to your Leafy Traveler. While organizing, he tidies every chest around him: each item goes to the chest for its kind (weapons, food, metals...). Hang an item frame on a chest to say what it's for.",
@@ -79,5 +84,8 @@
   "tooltip.aof_buddies.book_of_creatures": "A page for every mob you meet",
   "message.aof_buddies.book.glimpsed": "New page in your Book of Creatures: %s",
   "message.aof_buddies.book.studied": "Your notes on the %s are filling in",
-  "message.aof_buddies.book.befriended": "The %s's page is complete"
+  "message.aof_buddies.book.befriended": "The %s's page is complete",
+  "message.aof_buddies.storage.marked": "Chest marked as storage",
+  "message.aof_buddies.storage.unmarked": "Chest unmarked",
+  "message.aof_buddies.leafy.no_place": "Leafy couldn't find a place for %s items. They're waiting in the crate"
 }

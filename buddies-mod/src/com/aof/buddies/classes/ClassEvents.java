@@ -156,6 +156,7 @@ public class ClassEvents {
 
     @SubscribeEvent
     public void onCommands(RegisterCommandsEvent e) {
+        com.aof.buddies.mind.mc.CreatureCommand.register(e.getDispatcher());   // /creature inspect | species | species check
         var classIds = Arrays.stream(PlayerClass.values()).map(c -> c.id).toList();
         e.getDispatcher().register(Commands.literal("class")
                 .executes(ctx -> { ClassNetwork.to(ctx.getSource().getPlayerOrException(), new ClassNetwork.Open(false, false)); return 1; })

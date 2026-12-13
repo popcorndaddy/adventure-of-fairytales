@@ -44,15 +44,15 @@
   "modules": ["prey", "social", "companion", "inventory_companion"],
   "capabilities": ["hide", "sort", "carry_backpack"],
   "guide": {
-    "description": "A small forest mob that carries a backpack. Wild Leafies spawn in groups of 3 to 6 and hide in their packs when startled, then come back out once it's safe.",
+    "description": "A little forest traveler who carries all he owns in a pack, and hides in it when scared.",
     "danger": "harmless",
-    "role": "Companion and item sorter",
+    "role": "Companion and quartermaster",
     "activity": "Day",
-    "tame": "Sneak up to one and feed it berries until it is tamed.",
-    "bonding": "A tamed Leafy learns where you keep things. Move an item to the chest you want and it will remember; move a few of one kind and it learns the whole kind.",
-    "abilities": ["Hides in its pack", "Sorts chests", "Learns your storage"],
+    "tame": "Sneak up and offer berries.",
+    "bonding": "Put an item in a chest and he learns its place.",
+    "abilities": ["Sorts chests", "Learns your storage"],
     "strengths": ["Tireless helper", "Never gets lost"],
-    "weaknesses": ["Easily frightened", "Can't fight"],
-    "facts": ["Glow berries are their favorite food.", "A Leafy that is hurt often becomes more nervous; one that works a lot becomes bolder."]
+    "weaknesses": ["Easily scared", "Can't fight"],
+    "facts": ["Hurt often, he grows nervous; working, bolder."]
   }
 }

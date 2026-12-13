@@ -1,0 +1,35 @@
+// Errant knights: wandering knights of the old kingdom who hand out bounties. Combat is their own goals; the mind
+// adds remembering people (who helped or hurt them) and backing off when badly hurt.
+{
+  "entity": "aof_buddies:errant_knight",
+  "name": "Errant Knight",
+  "family": "knights",
+  "traits": {
+    "aggression": [0.3, 0.6], "passivity": [0.2, 0.5], "curiosity": [0.3, 0.6], "eagerness": [0.4, 0.7],
+    "sociability": [0.4, 0.7], "independence": [0.6, 0.9], "confidence": [0.5, 0.8], "fearfulness": [0.1, 0.3],
+    "playfulness": [0.1, 0.3], "intelligence": [0.6, 0.85], "territoriality": [0.1, 0.3], "patience": [0.5, 0.8],
+    "adaptability": [0.5, 0.8], "trainability": [0.3, 0.6], "protectiveness": [0.5, 0.8], "loyalty": [0.4, 0.7]
+  },
+  "interpret": {},
+  "instincts": ["protective", "exploration"],
+  "emotions": ["anger", "fear", "alertness", "confidence", "contentment", "affection", "frustration"],
+  "needs": {},
+  "habitat": { "biomes": ["#minecraft:is_overworld"], "time": "any", "light": [0, 15], "elevation": [-64, 320],
+               "terrain": [], "rest": "", "discomfort": [], "enrichment": [] },
+  "diet": { "type": "omnivore", "primary": [], "secondary": [], "treats": [], "favorites": [], "harmful": [], "taming": [] },
+  "social": { "structure": "solitary", "group": [1, 2], "hierarchy": false, "shares": ["danger"] },
+  "modules": ["guardian"],
+  "capabilities": [],
+  "guide": {
+    "description": "A lone knight of the old kingdom. Talk to one for a bounty: a monster to hunt.",
+    "danger": "low",
+    "role": "Bounty giver",
+    "activity": "Day and night",
+    "tame": "",
+    "bonding": "Remembers who helps or hurts them.",
+    "abilities": ["Gives bounties", "Sword and shield"],
+    "strengths": ["Well armoured"],
+    "weaknesses": ["Travels alone"],
+    "facts": ["Steps back from a fight when badly hurt."]
+  }
+}

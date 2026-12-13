@@ -16,6 +16,7 @@ public class CreatureBook {
     public static void main(String[] a) throws Exception {
         if (a.length == 0) { System.err.println("usage: check <file.json>... | sample <species dir>"); System.exit(2); }
         if (a[0].equals("sample")) { sample(Paths.get(a[1])); return; }
+        if (a[0].equals("pages")) { pages(Paths.get(a[1])); return; }
         int bad = 0;
         for (int i = 1; i < a.length; i++) bad += check(Paths.get(a[i])) ? 0 : 1;
         System.out.println(bad == 0 ? "\nAll species files are fine." : "\n" + bad + " file(s) have errors: the game would refuse them.");
@@ -55,6 +56,31 @@ public class CreatureBook {
     }
 
     // ------------------------------------------------------------------ mock-up data
+    /** Every species' page at every level, plus a tamed companion's page: JSON for tools/creature_book/layout_check.py. */
+    static void pages(Path dir) throws Exception {
+        var reg = new SpeciesRegistry();
+        Map<String, String> src = new LinkedHashMap<>();
+        try (var s = Files.list(dir)) {
+            for (Path p : s.sorted().toList()) if (p.toString().endsWith(".json")) src.put(idFor(p), Files.readString(p));
+        }
+        reg.load(src);
+        StringBuilder b = new StringBuilder("[");
+        boolean first = true;
+        for (String id : src.keySet()) {
+            SpeciesProfile sp = reg.get(id).orElse(null);
+            if (sp == null) continue;
+            for (var k : new FieldGuideWriter.Knowledge[]{FieldGuideWriter.Knowledge.GLIMPSED, FieldGuideWriter.Knowledge.STUDIED, FieldGuideWriter.Knowledge.BEFRIENDED}) {
+                b.append(first ? "\n" : ",\n").append("{\"id\": ").append(q(id)).append(", \"level\": ").append(q(k.name()))
+                 .append(", \"page\": ").append(page(FieldGuideWriter.species(sp, k))).append("}");
+                first = false;
+            }
+            Mind m = Mind.create(sp, new UUID(5, id.hashCode()));
+            m.tick(0); m.event(Event.of(Event.Kind.TAMED, new UUID(1, 1)), 10);
+            b.append(",\n{\"id\": ").append(q(id)).append(", \"level\": \"COMPANION\", \"page\": ").append(page(FieldGuideWriter.individual(m, "Bartholomew Thistlewood", 100))).append("}");
+        }
+        System.out.println(b.append("\n]"));
+    }
+
     static void sample(Path dir) throws Exception {
         var reg = new SpeciesRegistry();
         Map<String, String> src = new LinkedHashMap<>();

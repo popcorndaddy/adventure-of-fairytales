@@ -29,6 +29,12 @@ public class BuddiesMod {
     public static final DeferredRegister<net.minecraft.sounds.SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, MODID);
     public static final RegistryObject<net.minecraft.sounds.SoundEvent> COURIER_HORN = SOUNDS.register("courier_horn",
             () -> net.minecraft.sounds.SoundEvent.createVariableRangeEvent(new ResourceLocation(MODID, "courier_horn")));
+    // Leafy's voice: vanilla sounds re-pitched for a small creature (referenced, not copied), played from his real state
+    public static final RegistryObject<net.minecraft.sounds.SoundEvent> LEAFY_CHIRP = sound("leafy.chirp"), LEAFY_HAPPY = sound("leafy.happy"),
+            LEAFY_NERVOUS = sound("leafy.nervous"), LEAFY_SAD = sound("leafy.sad");
+    private static RegistryObject<net.minecraft.sounds.SoundEvent> sound(String n) {
+        return SOUNDS.register(n, () -> net.minecraft.sounds.SoundEvent.createVariableRangeEvent(new ResourceLocation(MODID, n)));
+    }
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
     /** The Bunny Courier: a little companion, about a block and a half tall with his ears. */
@@ -123,11 +129,16 @@ public class BuddiesMod {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         com.aof.buddies.cavedweller.CaveDwellers.init(bus);   // the Cave Dweller (deep caves only, very rare)
         com.aof.buddies.leafy.crate.Crates.init(bus);         // the Sorting Crate (before ITEMS: it adds its item there)
-        com.aof.buddies.stamp.Stamps.init(bus);              // the Stamp and ink: keep Leafy out of a container
+        com.aof.buddies.stamp.Stamps.init(bus);
+        com.aof.buddies.leafy.StoreroomNet.register();
+        com.aof.buddies.leafy.ledger.LedgerNet.register();
         com.aof.buddies.book.Books.init(bus);                // the Book of Creatures (before ITEMS: it adds its item there)
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.aof.buddies.mind.mc.MindSpecies::onAddReloadListeners);   // species files the book reads
         if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
+        {
             com.aof.buddies.stamp.client.StampClient.init(bus);
+            com.aof.buddies.leafy.client.StoreroomClient.init();   // outlines while holding the staff
+        }
         ENTITIES.register(bus);
         STRUCTURE_TYPES.register(bus);
         STRUCTURE_PIECES.register(bus);

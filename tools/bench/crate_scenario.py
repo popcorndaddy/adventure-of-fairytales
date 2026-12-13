@@ -37,8 +37,8 @@ def main():
     for c, o in zip(cmds, run(cmds)):
         if any(w in o for w in ("Unknown", "error", "Invalid", "Expected", "Could not")): print(" !", c[:60], "->", o.strip()[:150])
     import os
-    if os.environ.get("TEACH"):                      # a lesson: torches live in the empty chest
-        print(" teach:", run([f"leafy teach minecraft:torch {X+9} {Y} {Z-3}"])[0].strip())
+    if os.environ.get("TEACH"):                      # a lesson: torches live in the misc chest (they'd never go there alone)
+        print(" teach:", run([f"leafy teach minecraft:torch {X+6} {Y} {Z-3}"])[0].strip())
     t0 = time.time(); last = None; changed = t0
     while time.time() - t0 < WAIT:
         time.sleep(5)
