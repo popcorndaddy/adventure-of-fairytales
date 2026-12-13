@@ -73,9 +73,6 @@ public final class CreatureCommand {
                 .then(Commands.literal("mind")                       // switch Leafy between his Creature Mind and the old fixed rules
                         .then(Commands.literal("on").executes(c -> mindSwitch(c.getSource(), true)))
                         .then(Commands.literal("off").executes(c -> mindSwitch(c.getSource(), false))))
-                .then(Commands.literal("sorter")                     // switch Leafy between the sorting engine and the old rules
-                        .then(Commands.literal("engine").executes(c -> sorter(c.getSource(), true)))
-                        .then(Commands.literal("classic").executes(c -> sorter(c.getSource(), false))))
                 .then(Commands.literal("species").executes(c -> list(c.getSource()))
                         .then(Commands.literal("check").executes(c -> check(c.getSource())))));
     }
@@ -134,11 +131,6 @@ public final class CreatureCommand {
         return 1;
     }
 
-    private static int sorter(CommandSourceStack src, boolean on) {
-        com.aof.buddies.leafy.LeafyPlacer.ENABLED = on;
-        src.sendSuccess(() -> Component.literal("Leafy sorts with the " + (on ? "new sorting engine" : "classic rules") + "."), true);
-        return 1;
-    }
 
     private static int inspect(CommandSourceStack src) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         Player p = src.getPlayerOrException();

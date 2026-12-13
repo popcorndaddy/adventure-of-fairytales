@@ -12,6 +12,9 @@ import java.util.*;
  * Taking from or adding to any other chest teaches nothing, so a player's existing mess is never read as intent.
  */
 public final class CarryTracker {
+    private static final Map<Object, CarryTracker> TRACKERS = new WeakHashMap<>();
+    /** The tracker for one level (kept in memory only: a carry lasts two minutes). */
+    public static CarryTracker of(Object level) { return TRACKERS.computeIfAbsent(level, l -> new CarryTracker()); }
     /** Where the carried item came from: the crate's unsure row, a chest where Leafy put it, or any other chest. */
     public enum Source { UNSURE, LEAFY_PLACED, PLAYER_CHEST }
     public static final long CARRY_TICKS = 2400;          // 2 minutes from taking it to putting it away

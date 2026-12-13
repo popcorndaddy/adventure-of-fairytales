@@ -10,17 +10,13 @@ import net.minecraftforge.items.ItemHandlerHelper;
 import java.util.*;
 
 /**
- * Bridges Leafy's chest survey to the new sorting engine. OrganizeChestsGoal.place() asks this first when
- * {@link #ENABLED} is on; it returns the chest to carry the stack to, or null for "nowhere better, keep it".
- *
- * Wiring (two small edits once this compiles on the PC toolchain):
- *   OrganizeChestsGoal.place(s, from):  if (LeafyPlacer.ENABLED) return LeafyPlacer.place(boxes, s, from, (ServerLevel) leafy.level(), leafy.getOwnerUUID());
- *   LeafyLearning where it calls LeafyMemory.learn(k, pos): also call LeafyPlacer.learn(level, ownerOf(player), stack, pos, how)
+ * Leafy's sorting: turns his survey of the chests into the engine's view and asks it where a stack goes (or null:
+ * nowhere better, keep it). The engine thinks like a player: your lessons and labels first, then the chest for its
+ * kind holding the things most like it, then what it most resembles, then related kinds; never a random chest.
  */
 public final class LeafyPlacer {
     private LeafyPlacer() {}
 
-    public static volatile boolean ENABLED = true;
     /** Habits that come with being a Leafy (none yet: the player's own layout decides). */
     private static final DestinationResolver RESOLVER = new DestinationResolver(new SemanticClassifier(), Map.of());
 
@@ -35,15 +31,10 @@ public final class LeafyPlacer {
             boolean room = OrganizeChestsGoal.roomFor(level, b, s, me);
             storage.add(new Storage(Long.toString(b.pos), p.getX(), p.getY(), p.getZ(), b.label, b.theme, holds, room));
         }
-        SortRules rules = SortRulesData.get(level).rulesAt(level, from, work);
+        SortRules rules = SortRulesData.get(level).rules();
         var d = RESOLVER.resolve(Items.facts(s), from == Long.MIN_VALUE ? null : Long.toString(from), rules, storage);
         if (!d.move()) return null;
-        // "no chest for this kind, so with something related": only when there's no empty chest to start for it
-        if (!d.overflow() && (d.step() == com.aof.buddies.mind.sort.DestinationResolver.Step.RELATED
-                || d.step() == com.aof.buddies.mind.sort.DestinationResolver.Step.FAMILY)) {
-            for (OrganizeChestsGoal.Box b : boxes.values())
-                if (b.crate == null && b.empty() && b.label == null && b.theme == null && b.pos != from) return null;
-        }
+        // a related or family chest beats starting an empty one: an empty chest is the last resort (owner, 13 Dec)
         OrganizeChestsGoal.Box to = boxes.get(Long.parseLong(d.dest()));
         return to == null || to.pos == from ? null : to;
     }
@@ -60,7 +51,7 @@ public final class LeafyPlacer {
     /** As above, for an item that is now at {@code from}. */
     public static Long taughtHome(ServerLevel level, long from, long work, ItemStack s) {
         if (s.isEmpty()) return null;
-        var rule = SortRulesData.get(level).rulesAt(level, from, work).item(Items.facts(s).id());
+        var rule = SortRulesData.get(level).rules().item(Items.facts(s).id());
         if (rule == null || rule.confidence() < 0.5) return null;
         try { return Long.parseLong(rule.dest()); } catch (NumberFormatException e) { return null; }
     }
@@ -71,7 +62,7 @@ public final class LeafyPlacer {
         var facts = Items.facts(s);
         String cat = RESOLVER.classifier().classify(facts).category();
         var data = SortRulesData.get(level);
-        if (data.storeFor(level, pos).learn(facts.id(), cat, Long.toString(pos), how, level.getGameTime()) != null) data.changed();
+        if (data.rules().learn(facts.id(), cat, Long.toString(pos), how, level.getGameTime()) != null) data.changed();
     }
 
     /** "Why did it go there?" for the debug command and the staff's tooltip. */
@@ -83,7 +74,7 @@ public final class LeafyPlacer {
             storage.add(new Storage(Long.toString(b.pos), p.getX(), p.getY(), p.getZ(), b.label, b.theme, b.items.keySet(),
                     ItemHandlerHelper.insertItemStacked(b.h, s.copyWithCount(1), true).isEmpty()));
         }
-        SortRules rules = SortRulesData.get(level).rulesAt(level, work);
+        SortRules rules = SortRulesData.get(level).rules();
         var f = Items.facts(s);
         var c = RESOLVER.classifier().classify(f);
         var d = RESOLVER.resolve(f, null, rules, storage);

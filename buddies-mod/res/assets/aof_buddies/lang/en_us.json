@@ -87,7 +87,5 @@
   "message.aof_buddies.book.befriended": "The %s's page is complete",
   "message.aof_buddies.storage.marked": "Chest marked as storage",
   "message.aof_buddies.storage.unmarked": "Chest unmarked",
-  "message.aof_buddies.storage.corner_one": "First corner set. Use the staff on the opposite corner",
-  "message.aof_buddies.storage.box_added": "Added to %s",
-  "message.aof_buddies.storage.box_refused": "Can't add that box: it overlaps another storeroom, touches two, or is over 64 blocks long"
+  "message.aof_buddies.leafy.no_place": "Leafy couldn't find a place for %s items. They're waiting in the crate"
 }

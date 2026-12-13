@@ -21,12 +21,11 @@ import java.util.*;
  */
 public final class DestinationResolver {
 
-    public enum Step { ITEM_RULE, CORRECTION, CATEGORY_RULE, LEARNED, SPECIES, LABEL, THEME, RELATED, FAMILY, OVERFLOW, ALREADY_HOME, HOLD }
+    public enum Step { ITEM_RULE, CORRECTION, CATEGORY_RULE, LEARNED, SPECIES, LABEL, THEME, RELATED, FAMILY, RESEMBLES, ALREADY_HOME, HOLD }
 
     /** A chest label for things of one shape (the ledger): "#" + an item tag, e.g. "#minecraft:logs". */
     public static final String SHAPE = "#";
-    /** The label of a room's overflow chest (the ledger): where things with no home go, before he keeps them. */
-    public static final String OVERFLOW_LABEL = "overflow";
+
 
     public record Decision(String dest, Step step, String why, boolean overflow) {
         public boolean move() { return dest != null && step != Step.ALREADY_HOME; }
@@ -51,6 +50,12 @@ public final class DestinationResolver {
      * @param storage every storage Leafy knows nearby
      */
     public Decision resolve(ItemFacts item, String from, SortRules rules, List<Storage> storage) {
+        return resolve(item, from, rules, storage, id -> null);
+    }
+
+    /** {@code facts}: what the items held in chests are (by id; null if unknown), for "what does it most resemble". */
+    public Decision resolve(ItemFacts item, String from, SortRules rules, List<Storage> storage, java.util.function.Function<String, ItemFacts> facts) {
+        this.facts = facts; this.item = item;
         Map<String, Storage> byId = new HashMap<>();
         for (Storage s : storage) byId.put(s.id(), s);
         String cat = classifier.classify(item).category();
@@ -88,7 +93,10 @@ public final class DestinationResolver {
         // 6: the item's own category
         Decision d = byCategory(cat, item, from, storage, null, null);
         if (d != null) return d;
-        // 7: related category, then family
+        // 7: no chest for its kind: what it most resembles, the way a player would (owner, 13 Dec)
+        d = resembles(item, cat, from, storage, facts);
+        if (d != null) return d;
+        // 8: the coarser fallbacks: a related category, then the family
         String near = Categories.near(cat);
         if (near != null) {
             d = byCategory(near, item, from, storage, Step.RELATED, "no " + cat + " chest, so with the " + near);
@@ -96,14 +104,6 @@ public final class DestinationResolver {
         }
         d = family(cat, item, from, storage, null);
         if (d != null) return d;
-        // 8: the overflow chest, for anything with no home (an item already in it stays there)
-        Storage fromS = find(storage, from);
-        if (fromS != null && OVERFLOW_LABEL.equals(fromS.label())) return new Decision(from, Step.ALREADY_HOME, "in the overflow chest: no chest here is for " + cat, false);
-        if (from == null) {
-            Storage over = null;
-            for (Storage s : storage) if (OVERFLOW_LABEL.equals(s.label()) && s.room() && (over == null || s.id().compareTo(over.id()) < 0)) over = s;
-            if (over != null) return new Decision(over.id(), Step.OVERFLOW, "no chest here is for " + cat + ", so the overflow chest", false);
-        }
         return hold(from, "no chest here is for " + cat);
     }
 
@@ -150,10 +150,13 @@ public final class DestinationResolver {
         return null;
     }
 
-    private static boolean better(Storage s, Step st, Storage best, Step bestStep, ItemFacts item, Storage anchor) {
+    private boolean better(Storage s, Step st, Storage best, Step bestStep, ItemFacts item, Storage anchor) {
         if (st != bestStep) return st == Step.LABEL;
         boolean a = s.holds().contains(item.id()), b = best.holds().contains(item.id());
         if (a != b) return a;
+        // wood with wood, stone with stone: the chest whose contents are most like it
+        int la = like(s), lb = like(best);
+        if (la != lb) return la > lb;
         if (anchor != null) { double da = s.dist2(anchor), db = best.dist2(anchor); if (da != db) return da < db; }
         return s.id().compareTo(best.id()) < 0;              // stable, so two Leafies agree
     }
@@ -165,7 +168,7 @@ public final class DestinationResolver {
         for (Storage s : storage)
             if (s != fullOne && s.room() && !s.id().equals(from) && ((fullOne.label() != null && fullOne.label().equals(s.label()))
                     || (fullOne.label() == null && cat.equals(s.theme()) && !s.labelled()))
-                    && (same == null || s.dist2(fullOne) < same.dist2(fullOne))) same = s;
+                    && (same == null || like(s) > like(same) || (like(s) == like(same) && s.dist2(fullOne) < same.dist2(fullOne)))) same = s;
         if (same != null) return new Decision(same.id(), Step.LABEL, "its chest is full, so the nearest other " + cat + " chest", true);
         // a chest beside the full one with no other purpose (empty, or already holding this kind)
         Storage best = null; double bd = Double.MAX_VALUE;
@@ -174,7 +177,7 @@ public final class DestinationResolver {
             double d2 = s.dist2(fullOne);
             if (d2 > NEIGHBOUR * NEIGHBOUR) continue;
             boolean compatible = !s.labelled() && (s.theme() == null || s.theme().equals(cat) || Categories.sameFamily(s.theme(), cat));
-            if (compatible && d2 < bd) { bd = d2; best = s; }
+            if (compatible && (best == null || like(s) > like(best) || (like(s) == like(best) && d2 < bd))) { bd = d2; best = s; }
         }
         if (best != null) return new Decision(best.id(), Step.RELATED, "its chest is full, so the free one beside it", true);
         Decision f = family(cat, item, from, storage, fullOne);
@@ -196,6 +199,43 @@ public final class DestinationResolver {
             if (rank > bestRank || (rank == bestRank && s.id().compareTo(best.id()) < 0)) { best = s; bestRank = rank; }
         }
         return best == null ? null : new Decision(best.id(), Step.FAMILY, "the " + fam + " chest", false);
+    }
+
+    /** A chest scores the best likeness among what it holds; only chests that aren't labelled for something else. */
+    private Decision resembles(ItemFacts item, String cat, String from, List<Storage> storage, java.util.function.Function<String, ItemFacts> facts) {
+        Storage best = null; int bestScore = 0; String bestLike = null;
+        Storage fromS = find(storage, from);
+        int fromScore = fromS == null ? 0 : chestLikeness(item, cat, fromS, facts)[0];
+        for (Storage s : storage) {
+            if (s.labelled() && !Categories.sameFamily(s.label(), cat)) continue;
+            if (s.id().equals(from) || !s.room() || s.holds().isEmpty()) continue;
+            int[] sc = chestLikeness(item, cat, s, facts);
+            if (sc[0] > bestScore || (sc[0] == bestScore && best != null && s.id().compareTo(best.id()) < 0)) { best = s; bestScore = sc[0]; bestLike = lastLike; }
+        }
+        if (best == null || bestScore < Likeness.ENOUGH) return null;
+        if (fromS != null && fromScore >= bestScore) return new Decision(from, Step.ALREADY_HOME, "already with things like it", false);
+        return new Decision(best.id(), Step.RESEMBLES, "no chest is for " + cat + ", so with the " + bestLike.substring(bestLike.indexOf(':') + 1).replace('_', ' ') + ", the most like it", false);
+    }
+
+    private String lastLike;
+    private java.util.function.Function<String, ItemFacts> facts = id -> null;
+    private ItemFacts item;
+    private final Map<String, String> catOf = new HashMap<>();
+
+    /** How alike this chest's contents are to the item being placed (0 for an empty chest). */
+    private int like(Storage s) { return s.holds().isEmpty() ? 0 : chestLikeness(item, classifier.classify(item).category(), s, facts)[0]; }
+
+    private int[] chestLikeness(ItemFacts item, String cat, Storage s, java.util.function.Function<String, ItemFacts> facts) {
+        int best = 0;
+        for (String id : s.holds()) {
+            if (id.equals(item.id())) continue;
+            ItemFacts o = facts.apply(id);
+            if (o == null) o = ItemFacts.of(id).build();
+            final ItemFacts of = o;
+            int sc = Likeness.score(item, cat, o, catOf.computeIfAbsent(id, k -> classifier.classify(of).category()));
+            if (sc > best) { best = sc; lastLike = id; }
+        }
+        return new int[]{best};
     }
 
     private static Decision hold(String from, String why) {

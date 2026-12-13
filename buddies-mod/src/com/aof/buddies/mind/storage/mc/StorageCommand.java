@@ -2,6 +2,7 @@ package com.aof.buddies.mind.storage.mc;
 
 import com.aof.buddies.mind.storage.StorageRecord;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.BlockPos;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.event.RegisterCommandsEvent;
@@ -13,13 +14,13 @@ import net.minecraftforge.registries.ForgeRegistries;
 @Mod.EventBusSubscriber(modid = com.aof.buddies.BuddiesMod.MODID)
 public final class StorageCommand {
     /** "category building", "shape minecraft:logs", "item minecraft:iron_bars", or "none". */
-    static com.aof.buddies.mind.storage.Storerooms.Purpose parsePurpose(String s) {
+    static com.aof.buddies.mind.storage.StorageMarks.Purpose parsePurpose(String s) {
         String[] w = s.strip().split("\\s+", 2);
         if (w.length < 2) return null;
         return switch (w[0]) {
-            case "category" -> com.aof.buddies.mind.storage.Storerooms.Purpose.category(w[1]);
-            case "shape" -> com.aof.buddies.mind.storage.Storerooms.Purpose.shape(w[1]);
-            case "item" -> com.aof.buddies.mind.storage.Storerooms.Purpose.item(w[1]);
+            case "category" -> com.aof.buddies.mind.storage.StorageMarks.Purpose.category(w[1]);
+            case "shape" -> com.aof.buddies.mind.storage.StorageMarks.Purpose.shape(w[1]);
+            case "item" -> com.aof.buddies.mind.storage.StorageMarks.Purpose.item(w[1]);
             default -> null;
         };
     }
@@ -67,45 +68,17 @@ public final class StorageCommand {
                 .then(Commands.literal("mark").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(ctx -> {
                     var level = ctx.getSource().getLevel();
                     var p = StorageIndexData.canonical(level, BlockPosArgument.getLoadedBlockPos(ctx, "pos"));
-                    var d = StoreroomData.get(level);
-                    boolean now = d.rooms().toggleMark(p.asLong()); d.changed(level);
+                    var d = StorageMarksData.get(level);
+                    boolean now = d.marks().toggleMark(p.asLong()); d.changed();
                     ctx.getSource().sendSuccess(() -> Component.literal(now ? "marked " + p.toShortString() : "unmarked " + p.toShortString()), false);
                     return now ? 1 : 0;
                 })))
-                .then(Commands.literal("room").then(Commands.argument("from", BlockPosArgument.blockPos()).then(Commands.argument("to", BlockPosArgument.blockPos()).executes(ctx -> {
-                    var level = ctx.getSource().getLevel();
-                    var a = BlockPosArgument.getBlockPos(ctx, "from"); var b = BlockPosArgument.getBlockPos(ctx, "to");
-                    var d = StoreroomData.get(level);
-                    int r = d.rooms().addBox(a.getX(), a.getY(), a.getZ(), b.getX(), b.getY(), b.getZ(), null);
-                    if (r > 0) d.changed(level);
-                    ctx.getSource().sendSuccess(() -> Component.literal(r > 0 ? "added to " + d.rooms().room(r).name() : "refused"), false);
-                    return Math.max(r, 0);
-                }))))
-                .then(Commands.literal("rooms").then(Commands.literal("clear").executes(ctx -> {
-                    var level = ctx.getSource().getLevel();
-                    var d = StoreroomData.get(level);
-                    int n = d.rooms().rooms().size();
-                    for (var r : new java.util.ArrayList<>(d.rooms().rooms())) d.rooms().removeRoom(r.id());
-                    for (long m : new java.util.ArrayList<>(d.rooms().marked())) d.rooms().unmark(m);
-                    d.changed(level);
-                    ctx.getSource().sendSuccess(() -> Component.literal("removed " + n + " storerooms and every mark"), true);
+                .then(Commands.literal("marks").then(Commands.literal("clear").executes(ctx -> {
+                    var d = StorageMarksData.get(ctx.getSource().getLevel());
+                    int n = d.marks().marked().size();
+                    d.marks().clearMarks(); d.changed();
+                    ctx.getSource().sendSuccess(() -> Component.literal("removed " + n + " marks"), true);
                     return n;
-                })).executes(ctx -> {
-                    var d = StoreroomData.get(ctx.getSource().getLevel());
-                    StringBuilder sb = new StringBuilder(d.rooms().rooms().size() + " storerooms, " + d.rooms().marked().size() + " marked chests");
-                    for (var r : d.rooms().rooms()) sb.append("; ").append(r.name()).append(" (").append(r.boxes().size()).append(" boxes)");
-                    ctx.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
-                    return d.rooms().rooms().size();
-                }))
-                .then(Commands.literal("lessons").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(ctx -> {
-                    var level = ctx.getSource().getLevel();
-                    long p = BlockPosArgument.getBlockPos(ctx, "pos").asLong();
-                    String scope = StoreroomData.get(level).scopeAt(p);
-                    var rules = com.aof.buddies.mind.mc.SortRulesData.get(level).rulesAt(level, p);
-                    StringBuilder sb = new StringBuilder("here: " + scope + "; " + rules.size() + " lessons apply");
-                    for (var r : rules.all()) sb.append("; ").append(r.key()).append(" -> ").append(net.minecraft.core.BlockPos.of(Long.parseLong(r.dest())).toShortString());
-                    ctx.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
-                    return rules.size();
                 })))
                 .then(Commands.literal("purpose").then(Commands.argument("pos", BlockPosArgument.blockPos())
                         .then(Commands.argument("what", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(ctx -> {
@@ -115,33 +88,6 @@ public final class StorageCommand {
                     ctx.getSource().sendSuccess(() -> Component.literal(msg == null ? "refused" : msg), false);
                     return msg == null ? 0 : 1;
                 }))))
-                .then(Commands.literal("roompurpose").then(Commands.argument("pos", BlockPosArgument.blockPos())
-                        .then(Commands.argument("what", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(ctx -> {
-                    var level = ctx.getSource().getLevel();
-                    var pos = BlockPosArgument.getBlockPos(ctx, "pos");
-                    Integer room = StoreroomData.get(level).rooms().roomAt(pos.getX(), pos.getY(), pos.getZ());
-                    String msg = room == null ? null : LedgerActions.roomPurpose(level, room, parsePurpose(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "what")));
-                    ctx.getSource().sendSuccess(() -> Component.literal(msg == null ? "refused" : msg), false);
-                    return msg == null ? 0 : 1;
-                }))))
-                .then(Commands.literal("overflow").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(ctx -> {
-                    var level = ctx.getSource().getLevel();
-                    var pos = BlockPosArgument.getLoadedBlockPos(ctx, "pos");
-                    Integer room = StoreroomData.get(level).rooms().roomAt(pos.getX(), pos.getY(), pos.getZ());
-                    String msg = room == null ? null : LedgerActions.overflow(level, room, pos);
-                    ctx.getSource().sendSuccess(() -> Component.literal(msg == null ? "refused (not in a room)" : msg), false);
-                    return msg == null ? 0 : 1;
-                })))
-                .then(Commands.literal("ledger").executes(ctx -> {
-                    var v = com.aof.buddies.leafy.ledger.LedgerServer.view(ctx.getSource().getLevel(), net.minecraft.world.item.ItemStack.EMPTY, net.minecraft.world.item.ItemStack.EMPTY);
-                    StringBuilder sb = new StringBuilder(v.rooms.size() + " rooms");
-                    for (var r : v.rooms) sb.append(" | ").append(r.name()).append(": for ").append(r.purpose()).append(", overflow ").append(r.overflow())
-                            .append(", network ").append(r.network()).append(", ").append(r.chests()).append(" chests, ").append(r.boxes().size()).append(" boxes");
-                    for (var c : v.chests) sb.append(" | chest ").append(c.name()).append(" [").append(c.room()).append("] ").append(c.what()).append(" tone ").append(c.tone());
-                    for (var l : v.lessons) sb.append(" | lesson ").append(l.scope()).append(" ").append(l.what()).append(" ").append(l.to()).append(" (").append(l.why()).append(")");
-                    ctx.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
-                    return v.rooms.size();
-                }))
                 .then(Commands.literal("reservations").executes(ctx -> {
                     var level = ctx.getSource().getLevel();
                     var d = StorageIndexData.get(level);

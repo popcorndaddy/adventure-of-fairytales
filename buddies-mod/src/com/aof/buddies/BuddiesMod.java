@@ -131,7 +131,6 @@ public class BuddiesMod {
         com.aof.buddies.leafy.crate.Crates.init(bus);         // the Sorting Crate (before ITEMS: it adds its item there)
         com.aof.buddies.stamp.Stamps.init(bus);
         com.aof.buddies.leafy.StoreroomNet.register();
-        com.aof.buddies.leafy.ledger.LedgerNet.register();
         com.aof.buddies.book.Books.init(bus);                // the Book of Creatures (before ITEMS: it adds its item there)
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.aof.buddies.mind.mc.MindSpecies::onAddReloadListeners);   // species files              // the Stamp and ink: keep Leafy out of a container
         if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)

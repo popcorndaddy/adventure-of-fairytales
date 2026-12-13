@@ -133,81 +133,23 @@ public class StorageTest {
         check("storage in an unloaded chunk doesn't hold up the others", next.size() == 1 && next.get(0).id().equals(s2.id()), next);
         check("it keeps to one dimension", bg.stalest("minecraft:the_nether", 3000, 10).isEmpty());
 
-        // storerooms: drawn by hand as joined boxes, shared by everyone; chests are marked one by one
-        Storerooms sr = new Storerooms();
-        int r1 = sr.addBox(0, 60, 0, 9, 63, 7, null);
-        check("a first box makes Storeroom 1", r1 > 0 && sr.room(r1).name().equals("Storeroom 1"), sr.rooms());
-        check("a spot inside the box is in that room", Integer.valueOf(r1).equals(sr.roomAt(5, 61, 3)));
-        check("a spot just outside isn't", sr.roomAt(10, 61, 3) == null && sr.roomAt(5, 64, 3) == null);
-        int stairs = sr.addBox(10, 60, 2, 13, 66, 3, null);
-        check("a box drawn against a room joins it (the room plus its stairwell)", stairs == r1 && sr.room(r1).boxes().size() == 2
-                && Integer.valueOf(r1).equals(sr.roomAt(12, 65, 2)), sr.rooms());
-        int r2 = sr.addBox(15, 60, 0, 20, 63, 5, null);
-        check("a box one block away (a wall between) is a new room", r2 != r1 && sr.room(r2).name().equals("Storeroom 2"), sr.rooms());
-        check("a box can't overlap another room, so rooms never spill into each other", sr.addBox(19, 60, 0, 25, 63, 5, r1) == -1
-                && sr.room(r1).boxes().size() == 2, sr.rooms());
-        check("a box can be added to a chosen room", sr.addBox(30, 60, 0, 32, 62, 2, r2) == r2 && Integer.valueOf(r2).equals(sr.roomAt(31, 61, 1)));
-        check("an oversized box is refused", sr.addBox(0, 0, 0, Storerooms.MAX_SIDE, 5, 5, null) == -1);
-        sr.rename(r2, "Kitchen");
-        check("a room can be renamed", sr.room(r2).name().equals("Kitchen"));
-        check("a misclicked box can be removed", sr.removeBox(r2, 1) && sr.roomAt(31, 61, 1) == null);
-        sr.merge(r2, r1);
-        check("two rooms can be merged", sr.room(r2) == null && Integer.valueOf(r1).equals(sr.roomAt(17, 61, 2)), sr.rooms());
-        check("removing a room's last box removes the room", sr.removeBox(r1, 0) && sr.removeBox(r1, 0) && sr.removeBox(r1, 0) && sr.room(r1) == null, sr.rooms());
-        int r3 = sr.addBox(0, 60, 0, 3, 62, 3, null);
-        check("numbers aren't reused confusingly: the next room is Storeroom 3", sr.room(r3).name().equals("Storeroom 3"), sr.rooms());
+        // the players' marks (owner, 13 Dec): marked chests, names, purposes; saved
+        StorageMarks mk = new StorageMarks();
         long cp = (1L << 40) | 5;
-        check("marking a chest", sr.toggleMark(cp) && sr.isMarked(cp));
-        check("marking it again unmarks it", !sr.toggleMark(cp) && !sr.isMarked(cp));
-        sr.toggleMark(cp);
-        Storerooms back3 = Storerooms.load(sr.save());
-        check("rooms and marks are saved with the world", back3.isMarked(cp) && back3.room(r3) != null && back3.room(r3).name().equals("Storeroom 3")
-                && Integer.valueOf(r3).equals(back3.roomAt(1, 61, 1)) && back3.addBox(50, 60, 50, 52, 62, 52, null) != r3
-                && back3.room(back3.roomAt(51, 61, 51)).name().equals("Storeroom 4"), back3.rooms());
-        sr.unmark(cp);
-        check("a broken chest is unmarked", !sr.isMarked(cp));
-
-        // a room's outline: one shape, only its outer edges, no seams where boxes join
-        var one = Storerooms.outline(List.of(new Storerooms.Box(0, 0, 0, 3, 2, 4)));
-        check("one box: its 12 edges", one.size() == 12, one.size(), one);
-        var tall = Storerooms.outline(List.of(new Storerooms.Box(0, 0, 0, 3, 2, 4), new Storerooms.Box(0, 3, 0, 3, 5, 4)));
-        check("two boxes stacked into one block shape: still 12 edges, no seam", tall.size() == 12, tall.size(), tall);
-        var ell = Storerooms.outline(List.of(new Storerooms.Box(0, 0, 0, 9, 3, 4), new Storerooms.Box(0, 0, 5, 3, 3, 9)));
-        check("an L-shaped room: its 18 outer edges, no seam between the boxes", ell.size() == 18, ell.size(), ell);
-        boolean seam = false;
-        for (int[] e : ell) if (e[2] == 5 && e[5] == 5 && e[0] != e[3] && e[0] == 4 - 4 && e[3] == 4) seam = true;   // the joint along z=5 inside the L
-        check("the joint where the boxes meet isn't drawn", !seam, ell);
-
-        // the ledger's data (owner approved 13 Dec): purposes, overflow, chest names, networks
-        Storerooms lg = new Storerooms();
-        int mine = lg.addBox(0, 60, 0, 9, 63, 7, null), kitchen = lg.addBox(20, 60, 0, 25, 63, 5, null), far = lg.addBox(200, 60, 0, 205, 63, 5, null);
-        lg.setPurpose(mine, Storerooms.Purpose.category("building"));
-        check("a room can be given a purpose", lg.room(mine).purpose().equals(Storerooms.Purpose.category("building")) && lg.room(kitchen).purpose() == null);
-        long c1 = (5L << 38) | (61L & 0xFFF) | (3L << 12);
-        lg.setOverflow(mine, c1);
-        check("a room can have an overflow chest", Long.valueOf(c1).equals(lg.room(mine).overflow()));
-        check("a chest gets a numbered name the first time it's listed, and keeps it", lg.chestName(c1).equals("Chest 1") && lg.chestName(c1 + 1).equals("Chest 2") && lg.chestName(c1).equals("Chest 1"));
-        lg.nameChest(c1, "Copper chest");
-        check("a chest can be renamed", lg.chestName(c1).equals("Copper chest"));
-        lg.setChestPurpose(c1, Storerooms.Purpose.shape("minecraft:logs"));
-        check("a chest can be for things of one shape", Storerooms.Purpose.shape("minecraft:logs").equals(lg.chestPurpose(c1)));
-        check("a purpose reads plainly", Storerooms.Purpose.shape("minecraft:logs").describe().equals("Logs") && Storerooms.Purpose.category("building").describe().equals("Building")
-                && Storerooms.Purpose.item("minecraft:iron_bars").describe().equals("Iron bars"), Storerooms.Purpose.shape("minecraft:logs").describe());
-        check("rooms near each other join one network on their own", lg.room(mine).network() != null && lg.room(mine).network().equals(lg.room(kitchen).network()) && lg.room(far).network() == null,
-                lg.room(mine).network(), lg.room(kitchen).network(), lg.room(far).network());
-        lg.renameNetwork(lg.room(mine).network(), "Adventure gear");
-        check("a network can be renamed", "Adventure gear".equals(lg.room(kitchen).network()));
-        lg.setNetwork(far, "Adventure gear");
-        check("a room can be put in a network by hand", "Adventure gear".equals(lg.room(far).network()) && lg.networkRooms("Adventure gear").size() == 3);
-        lg.setNetwork(kitchen, null);
-        check("and taken out of it", lg.room(kitchen).network() == null && lg.networkRooms("Adventure gear").size() == 2);
-        lg.toggleMark(c1);
-        Storerooms lg2 = Storerooms.load(lg.save());
-        check("all of it is saved", Storerooms.Purpose.category("building").equals(lg2.room(mine).purpose()) && Long.valueOf(c1).equals(lg2.room(mine).overflow())
-                && lg2.chestName(c1).equals("Copper chest") && Storerooms.Purpose.shape("minecraft:logs").equals(lg2.chestPurpose(c1))
-                && "Adventure gear".equals(lg2.room(far).network()) && lg2.chestName(c1 + 2).equals("Chest 3"));
-        lg.merge(kitchen, mine);
-        check("merging keeps the room it merged into, with its purpose", lg.room(kitchen) == null && lg.room(mine).purpose() != null);
+        check("marking a chest", mk.toggleMark(cp) && mk.isMarked(cp));
+        check("marking it again unmarks it", !mk.toggleMark(cp) && !mk.isMarked(cp));
+        mk.toggleMark(cp);
+        check("a chest gets a numbered name the first time it's listed, and keeps it", mk.chestName(cp).equals("Chest 1") && mk.chestName(cp + 1).equals("Chest 2") && mk.chestName(cp).equals("Chest 1"));
+        mk.nameChest(cp, "Copper chest");
+        mk.setPurpose(cp, StorageMarks.Purpose.shape("minecraft:logs"));
+        check("a chest can be renamed and given a purpose", mk.chestName(cp).equals("Copper chest") && StorageMarks.Purpose.shape("minecraft:logs").equals(mk.purpose(cp)));
+        check("a purpose reads plainly", StorageMarks.Purpose.shape("minecraft:logs").describe().equals("Logs") && StorageMarks.Purpose.category("building").describe().equals("Building")
+                && StorageMarks.Purpose.item("minecraft:iron_bars").describe().equals("Iron bars"));
+        StorageMarks mk2 = StorageMarks.load(mk.save());
+        check("marks, names and purposes are saved", mk2.isMarked(cp) && mk2.chestName(cp).equals("Copper chest")
+                && StorageMarks.Purpose.shape("minecraft:logs").equals(mk2.purpose(cp)) && mk2.chestName(cp + 2).equals("Chest 3"));
+        mk.forgetChest(cp);
+        check("a broken chest is forgotten", !mk.isMarked(cp) && mk.purpose(cp) == null);
 
         System.out.println(pass + " passed, " + fail + " failed");
         if (fail > 0) System.exit(1);

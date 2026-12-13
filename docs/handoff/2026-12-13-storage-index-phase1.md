@@ -32,3 +32,8 @@ networks, item-frame room purposes, Phase 4.
 Built and installed for the owner's in-game test: screen, data, purposes in sorting, overflow, networks (grouping
 only). See design doc §11. Open question to the owner: what networks should do beyond grouping. Next after his test:
 fixes from it, then the 500-container performance test and stress tests, then retiring the old sorter.
+
+## Simplified (after 1.30.0)
+The owner found rooms/networks/overflow too confusing: all removed, along with the old sorter (see design doc §9).
+Sorting now thinks like a player (resemblance). Next: mock-ups of the crate tell-tale and the one-page ledger for
+approval, then build, test, install.

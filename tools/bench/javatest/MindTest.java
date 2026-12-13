@@ -605,30 +605,32 @@ public class MindTest {
         taught.set("item:minecraft:bread", "B", Provenance.OBSERVED, 0.8, 0);
         check("forgetting one item drops only its lesson", taught.forgetItem("minecraft:torch") == 1 && taught.item("minecraft:torch") == null && taught.item("minecraft:bread") != null);
         check("forgetting all clears every lesson", taught.clear() == 1 && taught.size() == 0);
-        // scopes (owner, 13 Dec): a room's own lesson beats a widened one, even a firmer widened one
-        SortRules inRoom = new SortRules(), world = new SortRules();
-        inRoom.set("item:minecraft:torch", "B", Provenance.PLAYER_TRAINING, 0.8, 0);
-        world.set("item:minecraft:torch", "E", Provenance.PLAYER_RULE, 1, 0);
-        world.set("item:minecraft:bread", "E", Provenance.PLAYER_RULE, 1, 0);
-        SortRules layered = SortRules.layered(List.of(inRoom, world));
-        check("the room's own lesson wins over a widened one", "B".equals(layered.item("minecraft:torch").dest()), layered.all());
-        check("a widened lesson still reaches the room", layered.item("minecraft:bread") != null);
-        check("layering leaves the stores untouched", "E".equals(world.item("minecraft:torch").dest()) && inRoom.item("minecraft:bread") == null);
-        // the ledger (owner approved 13 Dec): a chest for things of one shape, and an overflow chest
+        // the ledger: a chest for things of one shape
         ItemFacts oak = ItemFacts.of("oak_log").tag("minecraft:logs").block(true).build();
-        List<Storage> withShape = List.of(st("BLOCKS", 0, "blocks", null, true), st("LOGS", 6, "#minecraft:logs", null, true), st("OVER", 9, "overflow", null, true));
+        List<Storage> withShape = List.of(st("BLOCKS", 0, "blocks", null, true), st("LOGS", 6, "#minecraft:logs", null, true));
         var lg = res.resolve(oak, null, new SortRules(), withShape);
         check("a chest for things of one shape gets them, before the general chest", "LOGS".equals(lg.dest()) && lg.step() == DestinationResolver.Step.LABEL, lg);
         check("an item already in its shape chest stays", !res.resolve(oak, "LOGS", new SortRules(), withShape).move());
         check("a shape chest doesn't take other things", !"LOGS".equals(res.resolve(torch, null, new SortRules(), withShape).dest()));
-        var ovf = res.resolve(weird, null, new SortRules(), withShape);
-        check("something with no home goes to the overflow chest", "OVER".equals(ovf.dest()) && ovf.step() == DestinationResolver.Step.OVERFLOW, ovf);
-        check("in the overflow chest it stays until a home turns up", !res.resolve(weird, "OVER", new SortRules(), withShape).move());
-        List<Storage> overAndLamp = List.of(st("OVER", 9, "overflow", "lighting", true, "minecraft:torch"), st("LAMP", 20, "lighting", null, true));
-        check("the overflow chest isn't a category chest, even holding torches", "LAMP".equals(res.resolve(torch, null, new SortRules(), overAndLamp).dest()));
-        check("once a home turns up, things leave the overflow chest", "LAMP".equals(res.resolve(torch, "OVER", new SortRules(), overAndLamp).dest()));
-        var full2 = res.resolve(weird, null, new SortRules(), List.of(st("OVER", 9, "overflow", null, false)));
-        check("a full overflow chest: he keeps it", full2.step() == DestinationResolver.Step.HOLD, full2);
+        // within one kind, the chest of things most like it, even when another is nearer (wood with wood, stone with stone)
+        ItemFacts oakPlanks = ItemFacts.of("oak_planks").tag("minecraft:planks").block(true).build();
+        ItemFacts birchPlanks = ItemFacts.of("birch_planks").tag("minecraft:planks").block(true).build(), cobble = ItemFacts.of("cobblestone").block(true).build();
+        java.util.function.Function<String, ItemFacts> wl = id -> switch (id) { case "minecraft:birch_planks" -> birchPlanks; case "minecraft:cobblestone" -> cobble; default -> null; };
+        List<Storage> twoBlockChests = List.of(st("STONE", 2, null, "blocks", true, "minecraft:cobblestone"), st("WOOD", 30, null, "blocks", true, "minecraft:birch_planks"));
+        var wd = res.resolve(oakPlanks, null, new SortRules(), twoBlockChests, wl);
+        check("planks go with the planks, not the nearer stone", "WOOD".equals(wd.dest()), wd);
+        // no home: the chest whose contents most resemble it (owner, 13 Dec), before any empty chest
+        ItemFacts bamboo = ItemFacts.of("bamboo").block(false).build();
+        check("bamboo is a plant, kept with farming things", "farming".equals(cls.classify(bamboo).category()), cls.classify(bamboo));
+        ItemFacts cap = ItemFacts.of("weird:glowshroom_cap").build(), stem = ItemFacts.of("weird:glowshroom_stem").build(), stone = ItemFacts.of("stone").block(true).build();
+        java.util.function.Function<String, ItemFacts> look = id -> switch (id) { case "weird:glowshroom_stem" -> stem; case "minecraft:stone" -> stone; default -> null; };
+        List<Storage> alike = List.of(st("ROCK", 2, null, "blocks", true, "minecraft:stone"), st("SHROOM", 30, null, null, true, "weird:glowshroom_stem"), st("EMPTY", 1, null, null, true));
+        var rs = res.resolve(cap, null, new SortRules(), alike, look);
+        check("something with no home goes with what it most resembles", "SHROOM".equals(rs.dest()) && rs.step() == DestinationResolver.Step.RESEMBLES, rs);
+        List<Storage> labelledOther = List.of(st("FOOD", 2, "food", null, true, "weird:glowshroom_stem"));
+        check("never into a chest labelled for something else", res.resolve(cap, null, new SortRules(), labelledOther, look).step() == DestinationResolver.Step.HOLD);
+        ItemFacts odd = ItemFacts.of("other:thingamabob").build();
+        check("nothing alike: no guess (an empty chest or the crate comes next)", res.resolve(odd, null, new SortRules(), alike, look).step() == DestinationResolver.Step.HOLD);
         d = res.resolve(book, null, new SortRules(), room);
         check("no enchanted-book chest: goes with the books", "C".equals(d.dest()) && d.step() == DestinationResolver.Step.RELATED, d);
         d = res.resolve(torch, "A", new SortRules(), room);

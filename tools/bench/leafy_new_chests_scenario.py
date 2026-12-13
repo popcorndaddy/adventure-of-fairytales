@@ -54,7 +54,9 @@ for _ in range(10):
     r = run([f"leafy remember {CRATE[0]} {CRATE[1]} {CRATE[2]}"])[0].strip()
     if not r.startswith("0 "): break
 
-# 1. the crate's load goes into the new storage, one kind per storage
+# 1. the crate's load goes into the new storage. An empty chest is a last resort (owner, 13 Dec): a kind with no chest
+#    of its own goes in with a related kind first (the torch with the cobblestone: both building things); unrelated
+#    kinds each start one of the empty storages
 t0 = time.time()
 while time.time() - t0 < 300:
     time.sleep(5)
@@ -68,8 +70,11 @@ for name, (_, p) in STORES.items():
     print(f"  {name}: {got}")
 placed = sorted(i for g in used.values() for i in g)
 check(placed == sorted(i for i, _ in LOAD), "every item from the crate went into the new, empty storage")
-check(all(len(g) <= 1 for g in used.values()), "each new storage holds one kind of thing")
-check(sum(1 for g in used.values() if g) == len(LOAD), f"he adopted {len(LOAD)} of the {len(STORES)} empty storages, of every kind")
+FAMILY = {"minecraft:cobblestone": "building", "minecraft:torch": "building", "minecraft:book": "books", "minecraft:arrow": "gear",
+          "minecraft:iron_ingot": "minerals", "minecraft:cooked_beef": "provisions"}
+check(all(len({FAMILY.get(i, i) for i in g}) <= 1 for g in used.values()), "each storage holds one family of things, never unrelated ones together")
+fams = {FAMILY.get(i, i) for i, _ in LOAD}
+check(sum(1 for g in used.values() if g) == len(fams), f"he started one storage per family ({len(fams)}), keeping the others free, of every kind")
 check(ids(*STAMPED) == [], "the stamped chest stays empty, though it was the nearest")
 
 # 2. idle in Organize mode: he stays by his chests

@@ -267,7 +267,6 @@ public class OrganizeChestsGoal extends Goal {
             }
             b.label = ledgerLabel(level, p);
             if (b.label == null) b.label = frameLabel(level, p);
-            if (b.label == null) b.label = roomLabel(level, p);
             if (b.label == null && b.stacks > 0) {
                 var top = b.cats.entrySet().stream().max(Map.Entry.comparingByValue()).get();
                 if (top.getValue() * 2 >= b.stacks + (b.stacks <= 2 ? 0 : 1)) b.theme = top.getKey();   // at least half its stacks
@@ -333,11 +332,6 @@ public class OrganizeChestsGoal extends Goal {
         return null;
     }
 
-    /** How well a chest suits a stack: 0 = not at all. Exact category, then its family (see LeafyCategories.fit). */
-    private static int fit(Box b, String cat, String k) {
-        String chestCat = b.label != null ? b.label : b.theme;
-        return LeafyCategories.fit(chestCat, b.label != null, cat, b.items.containsKey(k));
-    }
 
     /**
      * Room for this stack, counting what's promised to other Leafies' deliveries (spec 15): it fits if it tops up a
@@ -366,7 +360,7 @@ public class OrganizeChestsGoal extends Goal {
         Long home = LeafyPlacer.taughtHome(level, leafy.getHome().asLong(), s);
         if (home == null) return null;
         for (Box b : boxes.values())
-            if (b.crate == null && LeafyMemory.sameStorage(level, home, b.pos) && room(b, s)) return b;
+            if (b.crate == null && sameStorage(level, home, b.pos) && room(b, s)) return b;
         return null;
     }
 
@@ -380,47 +374,25 @@ public class OrganizeChestsGoal extends Goal {
         ServerLevel level = (ServerLevel) leafy.level();
         ItemStack s = sample(b, k);
         Long home = s == null ? null : LeafyPlacer.taughtHome(level, b.pos, leafy.getHome().asLong(), s);
-        return home != null && LeafyMemory.sameStorage(level, home, b.pos);
+        return home != null && sameStorage(level, home, b.pos);
     }
 
-    /** The best place for a stack, never the chest it's leaving. */
+    /** The best place for a stack, never the chest it's leaving (the sorting engine decides, like a player would). */
     private Box place(ItemStack s, long from) {
-        if (LeafyPlacer.ENABLED && leafy.level() instanceof net.minecraft.server.level.ServerLevel sl)   // the sorting engine
-            return LeafyPlacer.place(boxes, s, from, sl, leafy.getHome().asLong(), leafy.getUUID());
-        String cat = category(s), k = key(s);
-        Box taught = learnedHome(s, k);
-        if (taught != null && taught.pos != from) return taught;
-        Box best = null; int bestFit = 0; double bestD = Double.MAX_VALUE;
-        for (Box b : boxes.values()) {
-            if (b.pos == from || b.crate != null) continue;
-            int f = fit(b, cat, k);
-            if (f <= 0 || !room(b, s)) continue;
-            double d = BlockPos.of(b.pos).distSqr(leafy.blockPosition());
-            if (f > bestFit || (f == bestFit && d < bestD)) { best = b; bestFit = f; bestD = d; }
-        }
-        return best;
+        if (!(leafy.level() instanceof ServerLevel sl)) return null;
+        return LeafyPlacer.place(boxes, s, from, sl, leafy.getHome().asLong(), leafy.getUUID());
     }
 
-    /** True when the stack in this chest should move: the chest isn't for it and somewhere clearly better has room. */
     /**
-     * What the ledger says this chest is for (owner approved 13 Dec): its room's overflow chest, or its own purpose
-     * (a kind of thing, or "#tag" for things of one shape). A one-item purpose is a rule instead, so it isn't a label.
+     * What the ledger says this chest is for: a kind of thing, or "#tag" for things of one shape. A one-item purpose
+     * is a rule instead, so it isn't a label.
      */
     static String ledgerLabel(ServerLevel level, BlockPos p) {
-        var d = com.aof.buddies.mind.storage.mc.StoreroomData.get(level).rooms();
         long at = com.aof.buddies.mind.storage.mc.StorageIndexData.canonical(level, p).asLong();
-        for (var r : d.rooms()) if (Long.valueOf(at).equals(r.overflow())) return com.aof.buddies.mind.sort.DestinationResolver.OVERFLOW_LABEL;
-        return label(d.chestPurpose(at));
+        return label(com.aof.buddies.mind.storage.mc.StorageMarksData.get(level).marks().purpose(at));
     }
 
-    /** A chest with no purpose of its own takes its room's purpose ("this room is for building materials"). */
-    static String roomLabel(ServerLevel level, BlockPos p) {
-        var d = com.aof.buddies.mind.storage.mc.StoreroomData.get(level).rooms();
-        Integer r = d.roomAt(p.getX(), p.getY(), p.getZ());
-        return r == null ? null : label(d.room(r).purpose());
-    }
-
-    private static String label(com.aof.buddies.mind.storage.Storerooms.Purpose pu) {
+    private static String label(com.aof.buddies.mind.storage.StorageMarks.Purpose pu) {
         if (pu == null || pu.isItem()) return null;
         return pu.isShape() ? com.aof.buddies.mind.sort.DestinationResolver.SHAPE + pu.value() : pu.value();
     }
@@ -429,25 +401,15 @@ public class OrganizeChestsGoal extends Goal {
         return s.getTags().anyMatch(t -> t.location().toString().equals(tag));
     }
 
+    /** Where a stack in this chest should go instead, or null if it's fine where it is. */
     private Box betterPlace(Box here, ItemStack s) {
-        String cat = category(s), k = key(s);
+        String k = key(s);
         if (isLearnedHome(here, k)) return null;                  // where a player put it: it stays
         Box taught = learnedHome(s, k);
         if (taught != null && taught.pos != here.pos) return taught;
-        if (here.isFor(cat)) return null;
         Long until = settled.get(k);
         if (until != null && until > leafy.level().getGameTime()) return null;
-        Box to = place(s, here.pos);
-        if (to == null) return null;
-        // the overflow chest is for what he carries with no home, never a reason to empty other chests into it
-        if (com.aof.buddies.mind.sort.DestinationResolver.OVERFLOW_LABEL.equals(to.label)) return null;
-        // a chest for things of this shape is the best fit there is
-        if (to.label != null && to.label.startsWith(com.aof.buddies.mind.sort.DestinationResolver.SHAPE) && hasTag(s, to.label.substring(1))) return to;
-        // how well it already sits here (counting only other stacks of it), so a family chest never pulls
-        // from a chest that suits it as well or better
-        String hereCat = here.label != null ? here.label : here.theme;
-        int fHere = LeafyCategories.fit(hereCat, here.label != null, cat, here.items.getOrDefault(k, 0) > 1);
-        return fit(to, cat, k) > fHere ? to : null;
+        return place(s, here.pos);                                 // the engine says "already home" when it is
     }
 
     private BlockPos findChest() {
@@ -478,7 +440,7 @@ public class OrganizeChestsGoal extends Goal {
             String k = key(s);
             Long planned = homes.get(k);
             Box to = planned != null ? boxes.get(planned) : null;
-            if (to == null || to.crate != null || (fit(to, category(s), k) <= 0 && !isLearnedHome(to, k)) || !room(to, s)) to = place(s, Long.MIN_VALUE);
+            if (to == null || to.crate != null || !room(to, s)) to = place(s, Long.MIN_VALUE);
             if (to == null) to = startEmpty(s);                          // a new, empty chest becomes its place
             if (to == null) {                                            // nowhere it belongs: never a random chest.
                 Box crate = crateBox();                                  // the crate's "unsure" row if there is one,
@@ -494,23 +456,13 @@ public class OrganizeChestsGoal extends Goal {
         if (best != null) { job = Job.DEPOSIT; return best; }
         // 1b. empty the Sorting Crate's inbox into his backpack
         Box crate = crateBox();
-        if (organize && crate != null && hasRoom(bp) && !CrateFaces.empty(crate.crate)) {
+        if (organize && crate != null && hasRoom(bp) && fetchable(crate)) {
             BlockPos p = BlockPos.of(crate.pos);
             if (!claimedByAnother(p) && !recent(p, now)) { job = Job.FETCH; return p; }
         }
         if (!organize || !leafy.hasCharm() || !hasRoom(bp)) return null;
 
-        // 2. start a chest for any category scattered over mixed chests that has no chest of its own
-        Map<String, Integer> stray = new HashMap<>();
-        for (Box b : boxes.values())
-            for (var e : b.cats.entrySet()) if (b.crate == null && !b.isFor(e.getKey())) stray.merge(e.getKey(), e.getValue(), Integer::sum);
-        for (var e : stray.entrySet()) {
-            if (e.getValue() < 3) continue;
-            boolean hasHome = boxes.values().stream().anyMatch(b -> b.isFor(e.getKey()));
-            if (hasHome) continue;
-            boxes.values().stream().filter(b -> b.empty() && b.label == null && b.theme == null).findFirst()
-                    .ifPresent(b -> { b.theme = e.getKey(); started.put(b.pos, e.getKey()); });
-        }
+        // (no chests are started ahead of time: an empty chest is only ever a last resort for something he carries)
 
         // 3. fetch out-of-place stacks
         BlockPos c = collectTarget(now);
@@ -567,12 +519,19 @@ public class OrganizeChestsGoal extends Goal {
             IItemHandler in = b.crate;
             var res = com.aof.buddies.mind.storage.mc.StorageIndexData.get((ServerLevel) leafy.level()).reservations();
             long t = leafy.level().getGameTime();
-            for (int i = 0; i < in.getSlots(); i++) {
-                ItemStack st = in.getStackInSlot(i);
-                if (st.isEmpty() || res.available(here, key(st), count(in, key(st)), leafy.getUUID(), t) <= 0) continue;
-                if (move(in, i, bp, here, -1)) return true;
-            }
-            if (why.isEmpty()) why = CrateFaces.empty(in) ? "the crate's inbox was empty" : "everything in the inbox was set aside for another Leafy, or " + moveFail;
+            // what has a place goes first; something with no place only if there's still somewhere for it (owner, 13 Dec)
+            for (int pass = 0; pass < 2; pass++)
+                for (int i = 0; i < in.getSlots(); i++) {
+                    ItemStack st = in.getStackInSlot(i);
+                    if (st.isEmpty() || res.available(here, key(st), count(in, key(st)), leafy.getUUID(), t) <= 0) continue;
+                    boolean known = hasPlace(st);
+                    if (pass == 0 ? !known : (known || !somewhereFor(st, b))) continue;
+                    if (move(in, i, bp, here, -1)) return true;
+                }
+            int left = homeless(in, b);
+            if (left > 0) tellLeft(here, left);
+            if (why.isEmpty()) why = CrateFaces.empty(in) ? "the crate's inbox was empty"
+                    : left > 0 ? left + " things in the inbox have no place here" : "everything in the inbox was set aside for another Leafy, or " + moveFail;
             return false;
         }
         if (job == Job.DEPOSIT) {
@@ -580,9 +539,11 @@ public class OrganizeChestsGoal extends Goal {
                 ItemStack s = bp.getStackInSlot(i);
                 if (s.isEmpty() || !Long.valueOf(here).equals(homes.get(key(s)))) continue;
                 String k = key(s);
+                int had = s.getCount();
                 if (move(bp, i, chest, here, +1)) {
                     Box tb = boxes.get(here);
-                    if (tb == null || tb.crate == null) LeafyMemory.tracker(leafy.level()).leafyPut(k, here, leafy.level().getGameTime());
+                    if (tb != null && tb.crate != null) tellLeft(here, had);          // back in the crate: say so
+                    if (tb == null || tb.crate == null) CarryTracker.of(leafy.level()).leafyPut(k, here, leafy.level().getGameTime());
                     return true;
                 }
             }
@@ -608,8 +569,14 @@ public class OrganizeChestsGoal extends Goal {
 
     // ------------------------------------------------------------------ categories
 
-    /** What kind of thing a stack is: see LeafyCategories. */
-    static String category(ItemStack s) { return LeafyPlacer.ENABLED ? LeafyPlacer.category(s) : LeafyCategories.category(s); }
+    /** What kind of thing a stack is (the sorting engine's categories). */
+    static String category(ItemStack s) { return LeafyPlacer.category(s); }
+
+    /** True when two positions are the same storage (the two halves of a double chest count as one). */
+    static boolean sameStorage(ServerLevel level, long a, long b) {
+        return a == b || com.aof.buddies.mind.storage.mc.StorageIndexData.canonical(level, BlockPos.of(a)).equals(
+                com.aof.buddies.mind.storage.mc.StorageIndexData.canonical(level, BlockPos.of(b)));
+    }
 
     /** Moves a stack between his backpack and the storage at {@code pos}; {@code sign} is +1 into that storage, -1 out
      *  of it. Tells LeafyLearning, so a player who has that storage open isn't credited with his moves. */
@@ -688,6 +655,55 @@ public class OrganizeChestsGoal extends Goal {
         int n = 0;
         for (int i = 0; i < bp.getSlots(); i++) if (bp.getStackInSlot(i).isEmpty()) n++;
         return n;
+    }
+
+    /** Somewhere he knows to put this: a lesson, a chest for its kind, or a related one (not counting an empty chest). */
+    private boolean hasPlace(ItemStack s) {
+        return place(s, Long.MIN_VALUE) != null;
+    }
+
+    /** The last resorts for something with no place: an empty chest nobody gave a purpose, or the crate's unsure row. */
+    private boolean somewhereFor(ItemStack s, Box crate) {
+        for (Box b : boxes.values())
+            if (b.crate == null && b.empty() && b.label == null && b.theme == null && room(b, s)) return true;
+        return crate != null && ItemHandlerHelper.insertItemStacked(crate.h, s.copyWithCount(1), true).isEmpty();
+    }
+
+    /** Whether the crate's inbox holds anything he can do something with. */
+    private boolean fetchable(Box crate) {
+        if (CrateFaces.empty(crate.crate)) return false;
+        for (int i = 0; i < crate.crate.getSlots(); i++) {
+            ItemStack st = crate.crate.getStackInSlot(i);
+            if (!st.isEmpty() && (hasPlace(st) || somewhereFor(st, crate))) return true;
+        }
+        int left = homeless(crate.crate, crate);
+        if (left > 0) tellLeft(crate.pos, left);
+        return false;
+    }
+
+    private int homeless(IItemHandler in, Box crate) {
+        int n = 0;
+        for (int i = 0; i < in.getSlots(); i++) {
+            ItemStack st = in.getStackInSlot(i);
+            if (!st.isEmpty() && !hasPlace(st) && !somewhereFor(st, crate)) n += st.getCount();
+        }
+        return n;
+    }
+
+    private static final Map<Long, Long> TOLD = new HashMap<>();
+
+    /** One short message to the players nearby: what he couldn't find a place for is waiting in the crate (at most
+     *  once every two minutes for a crate). */
+    private void tellLeft(long crate, int n) {
+        if (!(leafy.level() instanceof ServerLevel sl)) return;
+        long now = sl.getGameTime();
+        Long last = TOLD.get(crate);
+        if (last != null && now - last < 2400 && now >= last) return;
+        TOLD.put(crate, now);
+        BlockPos c = BlockPos.of(crate);
+        net.minecraft.network.chat.Component msg = net.minecraft.network.chat.Component.translatable("message.aof_buddies.leafy.no_place", n)
+                .withStyle(net.minecraft.ChatFormatting.GOLD);
+        for (var p : sl.players()) if (p.blockPosition().distSqr(c) < 32 * 32) p.displayClientMessage(msg, true);
     }
 
     private static boolean hasRoom(IItemHandler bp) {
@@ -785,7 +801,7 @@ public class OrganizeChestsGoal extends Goal {
      */
     public static boolean authorised(ServerLevel level, BlockPos p, PlacedStorage placed) {
         if (placed.contains(p) || frameLabel(level, p) != null) return true;
-        if (com.aof.buddies.mind.storage.mc.StoreroomData.get(level).isMarked(com.aof.buddies.mind.storage.mc.StorageIndexData.canonical(level, p))) return true;
+        if (com.aof.buddies.mind.storage.mc.StorageMarksData.get(level).isMarked(com.aof.buddies.mind.storage.mc.StorageIndexData.canonical(level, p))) return true;
         BlockPos other = com.aof.buddies.mind.storage.mc.StorageAdapters.partner(level.getBlockState(p), p);
         if (other != null && placed.contains(other)) return true;
         return false;

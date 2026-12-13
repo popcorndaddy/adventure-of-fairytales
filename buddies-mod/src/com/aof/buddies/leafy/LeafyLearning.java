@@ -67,7 +67,7 @@ public final class LeafyLearning {
         if (h == null) return;
         Map<String, ItemStack> samples = new HashMap<>(v.samples);
         Map<String, Integer> after = count(h, samples);
-        CarryTracker t = LeafyMemory.tracker(v.level);
+        CarryTracker t = CarryTracker.of(v.level);
         long now = v.level.getGameTime(), pos = v.pos.asLong();
         Set<String> keys = new HashSet<>(v.before.keySet());
         keys.addAll(after.keySet());
