@@ -23,6 +23,8 @@ public final class BookTheme {
     /** Tabs split evenly between the two edges and spread down the cover with a gap (Adventure Book); otherwise
      *  nine down the right edge 18 px apart, the rest down the left. */
     public final boolean tabSpread;
+    /** Height of a one-line chapter row on the contents page (13 unless the theme sets contents_row). */
+    public final int contentsRow;
     public final int[] textLeft, textRight;
     public final int p0, p1, p2, p3, i0, i1, i2;
     private final Map<String, int[]> sprites = new HashMap<>();
@@ -34,6 +36,7 @@ public final class BookTheme {
         sheetW = size.get(0).getAsInt();
         sheetH = size.get(1).getAsInt();
         tabSpread = o.has("tab_spread") && o.get("tab_spread").getAsBoolean();
+        contentsRow = o.has("contents_row") ? o.get("contents_row").getAsInt() : 13;
         textLeft = ints(o.getAsJsonArray("text_left"));
         textRight = ints(o.getAsJsonArray("text_right"));
         JsonObject pal = o.getAsJsonObject("palette");

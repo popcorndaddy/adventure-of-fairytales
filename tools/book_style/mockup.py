@@ -169,8 +169,8 @@ def flat_icon(tex, tint=None):
 
 
 def tab_rows(n):
-    """Tops of n tabs down one edge, evenly between y 10 and 174 of the book and up to 24 apart (BookScreen.tabY)."""
-    step = min(24, (164 - 18) // (n - 1)) if n > 1 else 0
+    """Tops of n tabs down one edge, 20 apart and centred between y 10 and 174 of the book (BookScreen.tabY)."""
+    step = min(20, (164 - 18) // (n - 1)) if n > 1 else 0
     first = 10 + (164 - (18 + (n - 1) * step)) // 2
     return [first + i * step for i in range(n)]
 
@@ -238,6 +238,8 @@ def flow(s, boxes, y, paras, role="body"):
 
 # ---------------------------------------------------------------- book data
 ADV_BOOK = layout.load_book(ADV)
+import json as _json  # noqa: E402
+ADV_BOOK_JSON = _json.load(open(ADV / "book.json"))
 CATS = {"adventure_book": {c["id"]: c["name"] for c in ADV_BOOK.categories}, "field_guide": {}}
 for f in sorted((MB / "patchouli_books/field_guide/en_us/categories").glob("*.json")):
     import json
@@ -258,8 +260,30 @@ def screen_contents(s, book, hover):
     y0 = M._header(s.gui, L, "Contents")
     cats = list(CATS[book].items())
     icons = tab_icons.icons(book)
+    if book == "adventure_book":
+        # like BookScreen: 15 px rows (theme contents_row), flowed down the left page and on to the right, then
+        # the book's landing text
+        row, bottom = 15, lambda box: box[1] + (pixel.TEXT_LEFT[3] - 6 - pixel.TEXT_LEFT[1])
+        boxes, b, y = [L, R], 0, y0
+        for key, name in cats:
+            lines = CB.wrap(s, name, "body", L[2] - L[0] - 16)
+            h = row + M.LINE["body"] * (len(lines) - 1)
+            if y + h > bottom(boxes[b]):
+                if b == 1:
+                    break                                       # the rest would go on the next spread
+                b, y = 1, R[1]
+            box = boxes[b]
+            ic = icons[key]
+            s.gui.alpha_composite(ic, (box[0] + 7 - ic.width // 2, y + 3 - ic.height // 2))
+            for i, ln in enumerate(lines):
+                CB.text(s, box[0] + 16, y + i * M.LINE["body"], ln)
+            y += h
+        y += 4
+        for p in plain(ADV_BOOK_JSON["landing_text"]) if y < bottom(boxes[b]) else ():
+            y, _ = CB.para(s, boxes[b], y, p, "i0", "body", bottom(boxes[b]))
+            y += 4
     split = 8 if len(cats) > 13 else 7 if len(cats) > 9 else len(cats)
-    for box, part, y in ((L, cats[:split], y0), (R, cats[split:], R[1] + 2)):
+    for box, part, y in (() if book == "adventure_book" else ((L, cats[:split], y0), (R, cats[split:], R[1] + 2))):
         for key, name in part:
             ic = icons[key]
             s.gui.alpha_composite(ic, (box[0] + 7 - ic.width // 2, y + 3 - ic.height // 2))

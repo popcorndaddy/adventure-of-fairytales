@@ -110,7 +110,7 @@ def theme_json(book, spots, icons):
         "fonts": {"hand": f"{ns}:book_hand", "read": f"{ns}:book", "read_italic": f"{ns}:book_italic"},
         "sprites": spots,
         "tab_icons": icons,
-        **({"tab_spread": True} if book == "adventure_book" else {}),
+        **({"tab_spread": True, "contents_row": 15} if book == "adventure_book" else {}),
     }
 
 

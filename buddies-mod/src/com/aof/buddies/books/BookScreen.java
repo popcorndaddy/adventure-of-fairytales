@@ -419,7 +419,7 @@ public class BookScreen extends Screen {
         final BookModel.Category cat;
         final List<FormattedCharSequence> name;
         CategoryRow(BookModel.Category cat) { this.cat = cat; this.name = font.split(read(cat.name()), W - 16); }
-        public int h() { return 13 + LINE * (name.size() - 1); }
+        public int h() { return th.contentsRow + LINE * (name.size() - 1); }
         public void draw(GuiGraphics g, int x, int y, int mx, int my) {
             boolean hover = in(mx, my, new int[]{x - 1, y - 2, W + 2, h()});
             int[] ic = th.icon(cat.id());
@@ -765,13 +765,13 @@ public class BookScreen extends Screen {
         return th.tabSpread ? i < (tabCount() + 1) / 2 : i < 9;
     }
 
-    /** Tab i's top, from the top of the book. Spread tabs sit evenly between y 10 and 174, up to 24 apart. */
+    /** Tab i's top, from the top of the book. Spread tabs are 20 apart (2 px between them), centred between y 10 and 174. */
     private int tabY(int i) {
         if (!th.tabSpread) return 18 + (i < 9 ? i : i - 9) * 18;
         int half = (tabCount() + 1) / 2;
         boolean right = i < half;
         int count = right ? half : tabCount() - half, row = right ? i : i - half;
-        int step = count > 1 ? Math.min(24, (164 - 18) / (count - 1)) : 0;
+        int step = count > 1 ? Math.min(20, (164 - 18) / (count - 1)) : 0;
         int first = 10 + (164 - (18 + (count - 1) * step)) / 2;
         return first + row * step;
     }
