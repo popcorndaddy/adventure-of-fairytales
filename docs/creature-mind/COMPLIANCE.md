@@ -89,3 +89,25 @@ Closed and bench-tested (`leafy_mind` 12, `creature_contrast` 13, `leafy_new_che
    the owner first.**
 9. Book search and filters.
 10. Performance with 30+ Leafies; unload/reload test; in-game list for the owner (multiplayer).
+
+## Status, 12 December (late): every item above is done
+All ten steps are finished. Since the list above was written:
+- **Bosses and knights:** the boss module (focus, challenge, reposition, records of who beat them) and the guardian
+  module (protect, retreat) run the Gate Knight, the Gatekeeper and the knights; all nine species load (`minds_existing` 9).
+- **Persistence:** minds save and reload with their creature (`mind_persistence` 8).
+- **Expression:** nine body animations, mood faces (sad, nervous, curious, sleepy) that change through a blink, gaze,
+  mood-specific blinking and a wince when hurt; mood sounds. Owner approved. Curious is only for examining something,
+  not for watching a player (fixed after the owner's first in-game test).
+- **Learning:** a Leafy's own moves are no longer credited to a player who has the chest open (that made false
+  lessons and swapping loops); `/leafy forget` clears both memories. `leafy_stability` shows a messy room is sorted and
+  then left alone.
+- **Book of Creatures:** one spread per entry, plain short text, key facts under the picture; search and family
+  filters. `tools/creature_book/layout_check.py` checks every page with Minecraft's real glyph widths.
+- **Sorting Charm** is worn, with a swinging pendant and a put-on animation. Owner approved.
+
+Checks: MindTest 126, `leafy_mind` 11, `leafy_expression` 6, `leafy_stability`, `creature_contrast` 13,
+`leafy_new_chests`, `minds_existing` 9, `mind_persistence` 8.
+
+**Still only testable in game** (owner's list): multiplayer (two players sharing a Leafy, his backpack, greetings),
+the pendant swing, the staff in hand (first and third person) and the gem's glow, boss focus/challenge/reposition
+against real players, and the Book of Creatures pages and search.
