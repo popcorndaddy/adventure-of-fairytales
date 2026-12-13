@@ -28,7 +28,7 @@ MESSY = {
     (X + 3, Y, Z + 3): [("minecraft:stone", 32), ("minecraft:copper_ingot", 10), ("minecraft:string", 6)],
 }
 EMPTY = [(X - 2, Y, Z - 3), (X + 2, Y, Z - 3)]
-cmds = [f"forceload add {X-30} {Z-30} {X+30} {Z+30}", "gamerule doMobSpawning false", "time set noon", "creature mind on",
+cmds = [f"forceload add {X-30} {Z-30} {X+30} {Z+30}", "gamerule doMobSpawning false", "time set noon", 
         f"fill {X-20} {Y-1} {Z-20} {X+20} {Y-1} {Z+20} minecraft:grass_block", f"fill {X-16} {Y} {Z-16} {X+16} {Y+5} {Z+16} minecraft:air",
         "kill @e[type=aof_buddies:leafy_traveler]", f"kill @e[type=!minecraft:player,x={X-20},y={Y-5},z={Z-20},dx=40,dy=20,dz=40]"]
 for (x, y, z), load in MESSY.items():

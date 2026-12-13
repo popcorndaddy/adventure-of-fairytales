@@ -24,7 +24,7 @@ for _ in range(20):
     if "passed" in run([f'summon minecraft:armor_stand {X} {Y+3} {Z} {{Tags:["probe"],NoGravity:1b,Invisible:1b}}', "execute if entity @e[tag=probe]"])[1]: break
 say(["kill @e[tag=probe]"])
 say([f"fill {X-8} {Y-1} {Z-8} {X+8} {Y-1} {Z+8} minecraft:grass_block",
-     f"fill {X-8} {Y} {Z-8} {X+8} {Y+4} {Z+8} minecraft:air", "creature mind on", "kill @e[tag=pm]",
+     f"fill {X-8} {Y} {Z-8} {X+8} {Y+4} {Z+8} minecraft:air", "kill @e[tag=pm]",
      f'summon aof_buddies:leafy_traveler {X} {Y} {Z} {{Tags:["pm"],PersistenceRequired:1b,NoAI:1b}}'])
 time.sleep(3)
 print("  leafy present:", run([f"execute if entity {S}"])[0].strip())

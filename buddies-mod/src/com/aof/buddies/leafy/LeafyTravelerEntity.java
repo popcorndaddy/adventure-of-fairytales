@@ -11,18 +11,15 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -152,10 +149,6 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
         });
         goalSelector.addGoal(5, new MoveTowardsRestrictionGoal(this, 0.9));
         goalSelector.addGoal(6, new LeafyMind.FreeTimeGoal(this));       // the mind: what he does with his free time
-        // the old fixed free time, used only while the mind is switched off
-        goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 0.7) { @Override public boolean canUse() { return !LeafyMind.ENABLED && super.canUse(); } });
-        goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 6) { @Override public boolean canUse() { return !LeafyMind.ENABLED && super.canUse(); } });
-        goalSelector.addGoal(9, new RandomLookAroundGoal(this) { @Override public boolean canUse() { return !LeafyMind.ENABLED && super.canUse(); } });
     }
 
     // ------------------------------------------------------------------ state
@@ -201,20 +194,6 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     }
 
     // ------------------------------------------------------------------ hiding
-    private boolean threatened() {
-        AABB box = getBoundingBox().inflate(isHiding() ? 4.5 : 3.0, 2.0, isHiding() ? 4.5 : 3.0);
-        if (!level().getEntitiesOfClass(LivingEntity.class, box, e -> e instanceof Enemy && e.isAlive() && !(e instanceof TamableAnimal)).isEmpty()) return true;
-        // bosses: many aren't "monsters" to the game, and they're big, so he watches for them from further off (edge to edge)
-        AABB far = getBoundingBox().inflate(isHiding() ? 12 : 9, 4, isHiding() ? 12 : 9);
-        if (!level().getEntitiesOfClass(LivingEntity.class, far, e -> e.isAlive() && com.aof.buddies.world.BossThreat.isBoss(e)
-                && !(e instanceof TamableAnimal t && t.isTame())).isEmpty()) return true;
-        if (isTame()) return false;
-        // wild ones only trust someone who comes up slowly (sneaking)
-        double r = isHiding() ? 5.0 : 4.0;
-        return !level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(r, 2.0, r),
-                p -> !p.isSpectator() && !p.isCreative() && !p.isCrouching()).isEmpty();
-    }
-
     @Override
     public void tick() {
         super.tick();
@@ -229,8 +208,8 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
         LeafyMind.tick(this);
         if (tickCount % 5 == 0) {
             int st = getState();
-            // with the mind on, how scared he is depends on who he is, who's with him and what he's been through
-            boolean danger = LeafyMind.ENABLED ? LeafyMind.wantsToHide(this) || (st == HIDDEN && LeafyMind.stillAfraid(this)) : threatened();
+            // how scared he is depends on who he is, who's with him and what he's been through
+            boolean danger = LeafyMind.wantsToHide(this) || (st == HIDDEN && LeafyMind.stillAfraid(this));
             if (danger && st != HIDDEN) {
                 entityData.set(STATE, HIDDEN); calmTicks = 0; hiddenTicks = 0; navigation.stop(); setWorking(false);
                 playSound(SoundEvents.AZALEA_LEAVES_BREAK, 0.8f, 1.4f);
@@ -340,7 +319,7 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
         // companion: any player can feed him, open his backpack, or give him a new or upgraded one.
         if (!isTame() || isHiding()) return InteractionResult.PASS;
 
-        if (BERRIES.test(held) && (getHealth() < getMaxHealth() || LeafyMind.ENABLED)) {
+        if (BERRIES.test(held)) {
             // anyone can feed him, hurt or not: it's how he gets to know (and like) people
             if (!client) {
                 if (!player.getAbilities().instabuild) held.shrink(1);

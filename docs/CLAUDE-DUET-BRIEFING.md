@@ -18,8 +18,8 @@ note wins.
 - **Owner's PC instance:** `C:\Users\Colten\curseforge\minecraft\Instances\Adventures of Fairytale (1)`.
   `AOF TEST` is a separate test instance. Players update with `Update Pack.bat` (runs `overrides/aof-update.ps1`).
 - **Maps:** Xaero's Minimap and World Map (FTB Chunks' map must never show instead).
-- **Installed on the PC (13 Dec):** Buddies 1.30.0, Industry 1.1.3, Mystical Bees 1.1.5. Main installs next:
-  Buddies 1.31.0 and Industry 1.1.4.
+- **Installed on the PC (13 Dec):** Buddies 1.30.0, Industry 1.1.3, Mystical Bees 1.1.5. Then Buddies 1.31.1 and Industry 1.1.4
+  were installed (13 Dec 13:25).
 
 ## 2. Standing rules (owner)
 1. **Writing: explain it like a Minecraft mod.** Medieval setting or not, every mod in this pack is a Minecraft mod and
@@ -58,11 +58,14 @@ note wins.
     outright, not kept "just in case". Things in the Recycle Bin that belong to the pack are erased too.
 18. **Simple, never overwhelming** (owner, 13 Dec): systems should be fun, interactive and worked towards, and may be a
     little involved, but they must never be confusing or overwhelming.
+19. **Recycle Bin backups** (owner, 13 Dec): keep exactly one previous version of each of our jars in the Recycle Bin;
+    older ones may be permanently deleted without asking.
+20. **The Creature Mind is the only mind** (owner, 13 Dec): the fallback switch and the old fixed rules were deleted.
 
 ## 3. Our mods
 | Mod | Folder | Notes |
 |---|---|---|
-| AOF: Buddies and Bosses (`aof_buddies`) | `buddies-mod/` | Bunny Courier Bramble, Leafy Traveler, Gate Knight, Ancient Gatekeeper, Withered Sentinel, classes ("Choose Your Path"), stamps, Creature Mind, Book of Creatures. 1.30.0 installed; 1.31.0 (simplified storage plus the ledger) on `creature-mind-integration`. |
+| AOF: Buddies and Bosses (`aof_buddies`) | `buddies-mod/` | Bunny Courier Bramble, Leafy Traveler, Gate Knight, Ancient Gatekeeper, Withered Sentinel, classes ("Choose Your Path"), stamps, Creature Mind, Book of Creatures. 1.30.0 installed; 1.31.1 installed (simplified storage, the ledger, no mind fallback). |
 | AOF: Storage and Industry (`aof_industry`) | `industry-mod/` | Sorting Crate (4 tiers, channels, tuning fork), Mechanical Press, Hearth Smelter, upgrades, Emberbrass / Steel / Runesteel / Moonsilver. 1.1.4 = 1.1.3 plus the crate's waiting lamp. The source folder holds unreleased, unapproved 1.2.0 Phase 1 work (motion, hinged lid): it goes into the #190 redesign, not into a release on its own. |
 | Mystical Bees (`mysticalbees`) | `mysticalbees-mod/` | Mystical Agriculture + Productive Bees add-on ending in Stormforged gear (the strongest gear in the pack). Full redesign planned after Storage and Industry. |
 
@@ -123,7 +126,7 @@ skills, and a **quality pass**: redo any block or item, in any of our mods, belo
 Earlier list (12 Dec), still standing after those:
 1. Finish Storage and Industry (redesign under full authority, then the remaining Phase 1 tasks and later phases).
 2. Finish the Adventure Book in the Book of Creatures style.
-3. Leafy redesign and the Creature Mind (step 6: move hiding and following into the mind behind a switch).
+3. Leafy redesign and the Creature Mind (the switch is gone: the mind is the only path).
 4. Mystical Bees: full redesign and in-depth progression analysis, treated as a fully built mod.
 5. **Text audit:** read every book, tooltip, JEI page and quest against `docs/writing-standard.md` and rewrite anything
    that reads like a costume.

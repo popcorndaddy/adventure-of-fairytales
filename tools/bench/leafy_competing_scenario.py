@@ -27,7 +27,7 @@ HAUL = [("minecraft:cooked_beef", 32), ("minecraft:iron_ingot", 48), ("minecraft
 CRATE = (X, Y, Z + 3)
 CHESTS = [(X - 12 + 2 * i, Y, Z - 3) for i in range(13)]      # one for each kind, and one spare
 say(["forceload remove all"]); time.sleep(2)
-say([f"forceload add {X-24} {Z-24} {X+24} {Z+24}", "gamerule doMobSpawning false", "time set noon", "creature mind on",
+say([f"forceload add {X-24} {Z-24} {X+24} {Z+24}", "gamerule doMobSpawning false", "time set noon", 
      f"fill {X-20} {Y-1} {Z-20} {X+20} {Y-1} {Z+20} minecraft:grass_block", f"fill {X-16} {Y} {Z-16} {X+16} {Y+5} {Z+16} minecraft:air",
      "kill @e[type=aof_buddies:leafy_traveler]"])
 time.sleep(6)

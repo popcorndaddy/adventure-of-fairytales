@@ -18,15 +18,18 @@ Last updated: 13 Dec 2026, 13:10 (Chicago time), by Main.
 4. **One hand on the owner's PC.** Only one of us touches the PC instance at a time. Write `PC: <name>, <what>` in the
    PC line below before installing anything, and clear it when done. Main does the installs unless this says otherwise.
    Never swap a jar while `javaw` runs.
-5. **Versions.** Main bumps mod versions and builds the release jars. Duet doesn't bump `mods.toml` versions or edit
+5. **Old versions in the Recycle Bin** (owner, 13 Dec): keep exactly one previous version of each of our jars in the
+   Recycle Bin as a backup; anything older may be permanently deleted without asking (current 1.32 → keep 1.31, erase
+   1.30). Now in the bin: Buddies 1.31.0, Industry 1.1.3.
+6. **Versions.** Main bumps mod versions and builds the release jars. Duet doesn't bump `mods.toml` versions or edit
    `overrides/mods`; it hands finished work over on its branch.
-6. **The owner's rules all apply to both of us** (`docs/CLAUDE-DUET-BRIEFING.md` §2), above all: follow his prompts
+7. **The owner's rules all apply to both of us** (`docs/CLAUDE-DUET-BRIEFING.md` §2), above all: follow his prompts
    exactly, **ask him when unsure instead of deciding alone**, preview visual work and wait for approval, never claim an
    untested result, and delete replaced systems and unused files outright rather than keeping them.
-7. **Hand-offs.** When you finish or stop, add a dated line to "Log" below and a note in `docs/handoff/`.
+8. **Hand-offs.** When you finish or stop, add a dated line to "Log" below and a note in `docs/handoff/`.
 
 ## PC
-PC: free. Installed 13 Dec 13:20: Buddies 1.31.0, Industry 1.1.4, Mystical Bees 1.1.5 (hashes checked).
+PC: free. Installed 13 Dec 13:25: Buddies 1.31.1, Industry 1.1.4, Mystical Bees 1.1.5 (hashes checked).
 
 ## Tasks
 
@@ -38,7 +41,7 @@ PC: free. Installed 13 Dec 13:20: Buddies 1.31.0, Industry 1.1.4, Mystical Bees 
 | 191 | Traveler's Staff: a new crafting recipe | **Duet** | Open, free to claim | `buddies-mod/res/data/aof_buddies/recipes/traveler_staff.json` (and its advancement, if any) |
 | 192 | Bramble's Courier Horn redesign (item icon) | **Duet** | Open, free to claim | `buddies-mod/res/assets/aof_buddies/textures/item/courier_horn*.png`, `models/item/courier_horn.json`, `tools/` script for it, `dev/courier_horn/` previews |
 | 193 | Quality pass: redo sub-par blocks and items in **all** our mods | **Duet** for Buddies (except Leafy storage code and the staff, which Main owns) and Mystical Bees; **Main** for Industry (it's part of #190). Gatekeeper is popcorndaddy's: list problems, don't redraw without the owner saying so. | Open | the textures and models of the items it redoes, under `dev/quality/` for previews |
-| - | Creature Mind fallback switch: delete it or not? | Owner | **Waiting on the owner.** Nobody touches `MindHost.ENABLED`, `LeafyMind.ENABLED` or `/creature mind` until he answers. | - |
+| - | Creature Mind fallback switch | Main | **Deleted** (owner, 13 Dec: "It has no use if his new one is working well"). The mind is the only way creatures think; the old fixed rules, `/creature mind on|off`, `MindHost.ENABLED` and `LeafyMind.ENABLED` are gone. | - |
 
 ### How Duet should run #191, #192 and #193
 - **#191 Staff recipe:** read the current recipe (`recipes/traveler_staff.json`), the staff's role (it's what you use to
@@ -63,3 +66,7 @@ PC: free. Installed 13 Dec 13:20: Buddies 1.31.0, Industry 1.1.4, Mystical Bees 
   sneak-use the staff on a chest to mark it, and sneak-use it in the air or on a non-chest to open the ledger. Tests:
   MindTest 149, StorageTest 48, CarryTest 4; bench leafy_thinks 8/8. Not yet seen in game.
 - 13 Dec 13:20, Main: installed Buddies 1.31.0 and Industry 1.1.4 on the PC (old jars to the Recycle Bin). Starting #190: reading the original Storage and Industry prompt and specs, then a design for the owner's approval.
+- 13 Dec 13:25, Main: deleted the Creature Mind fallback switch and the old fixed rules (Leafy's old free-time goals and
+  threat check, the Cave Dweller's attack-on-sight rules), dropped `creature mind on` from the bench scripts. MindTest
+  149; bench leafy_mind 10/10, creature_contrast 13/13, stability 4/4. Installed Buddies 1.31.1; 1.31.0 kept in the
+  bin, 1.30.0 erased.

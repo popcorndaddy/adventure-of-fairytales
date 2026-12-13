@@ -24,7 +24,7 @@ def pos(t):
     return [float(v) for v in re.findall(r'(-?[\d.]+)d', r)]
 def state(t): return run([f"data get entity {tagged(t)}"])[0]
 
-say([f"forceload add {X-30} {Z-30} {X+30} {Z+30}", "gamerule doMobSpawning false", "time set noon", "creature mind on",
+say([f"forceload add {X-30} {Z-30} {X+30} {Z+30}", "gamerule doMobSpawning false", "time set noon", 
      f"fill {X-30} {Y-1} {Z-30} {X+30} {Y-1} {Z+30} minecraft:grass_block",
      f"fill {X-24} {Y} {Z-24} {X+24} {Y+5} {Z+24} minecraft:air",
      "kill @e[type=aof_buddies:leafy_traveler]",
@@ -94,10 +94,4 @@ plays = [int(n) for n in re.findall(r'k: "play", i: [\d.]+d, n: (\d+)L', st)]
 check(not plays or max(plays) < 20, f"a game of play is remembered once per game, not every tick ({plays})")
 check('"work:play"' not in st and "work:play" not in st, "play isn't recorded as work")
 
-# 7. the switch: with the mind off he goes back to the old fixed rules
-say(["creature mind off"])
-time.sleep(3)
-off = mind("c")
-check("mind=" not in off, "/creature mind off returns him to the old rules")
-say(["creature mind on"])
 sys.exit(1 if fails else 0)

@@ -24,8 +24,6 @@ public final class MindHost {
     private MindHost() {}
 
     public static final String KEY = "aof_mind";
-    /** Every creature's mind on or off at once (/creature mind on|off); off = each creature's old fixed rules. */
-    public static volatile boolean ENABLED = true;
 
     // ---- profiling: time spent thinking (perception, appraisal, decisions), for /creature perf
     private static long perfNanos, perfRuns, perfSince = System.nanoTime(), perfMax;
@@ -92,8 +90,8 @@ public final class MindHost {
 
         public MindGoal(PathfinderMob mob) { this.mob = mob; setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
 
-        @Override public boolean canUse() { return ENABLED && of(mob) != null; }
-        @Override public boolean canContinueToUse() { return ENABLED; }
+        @Override public boolean canUse() { return of(mob) != null; }
+        @Override public boolean canContinueToUse() { return true; }
         @Override public boolean requiresUpdateEveryTick() { return true; }
 
         @Override

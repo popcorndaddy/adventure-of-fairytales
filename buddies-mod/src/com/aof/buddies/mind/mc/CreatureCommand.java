@@ -70,9 +70,6 @@ public final class CreatureCommand {
                     c.getSource().sendSuccess(() -> Component.literal(r), false);
                     return 1;
                 }))
-                .then(Commands.literal("mind")                       // switch Leafy between his Creature Mind and the old fixed rules
-                        .then(Commands.literal("on").executes(c -> mindSwitch(c.getSource(), true)))
-                        .then(Commands.literal("off").executes(c -> mindSwitch(c.getSource(), false))))
                 .then(Commands.literal("species").executes(c -> list(c.getSource()))
                         .then(Commands.literal("check").executes(c -> check(c.getSource())))));
     }
@@ -122,13 +119,6 @@ public final class CreatureCommand {
         if (who != null) return who.getName().getString();
         var sp = near.getServer() == null ? null : near.getServer().getPlayerList().getPlayer(id);
         return sp != null ? sp.getName().getString() : id.toString().substring(0, 8);
-    }
-
-    private static int mindSwitch(CommandSourceStack src, boolean on) {
-        com.aof.buddies.leafy.LeafyMind.ENABLED = on;
-        MindHost.ENABLED = on;
-        src.sendSuccess(() -> Component.literal(on ? "Creatures think with their Creature Mind." : "Creatures use their old fixed rules."), true);
-        return 1;
     }
 
 

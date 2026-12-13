@@ -29,7 +29,7 @@ public final class MindEvents {
 
     @SubscribeEvent
     public static void onDeath(LivingDeathEvent e) {
-        if (!MindHost.ENABLED || e.getEntity().level().isClientSide) return;
+        if (e.getEntity().level().isClientSide) return;
         if (e.getEntity() instanceof Mob mob && isBoss(mob)) MindDriver.bossDefeated(mob);
         if (e.getEntity() instanceof ServerPlayer p && e.getSource().getEntity() instanceof Mob killer && isBoss(killer)) MindDriver.bossWon(killer, p);
     }

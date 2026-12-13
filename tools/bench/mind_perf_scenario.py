@@ -38,7 +38,7 @@ for i in range(D):
     cmds.append(f'summon aof_buddies:cave_dweller {X - 20 + i * 8} {Y} {Z - 35} {{PersistenceRequired:1b}}')   # out of the Leafies' sight
 say(cmds)
 time.sleep(10)
-say(["creature mind on", "creature perf"])
+say(["creature perf"])
 on = tick_ms()
 perf = run(["creature perf"])[0].strip()
 print(f"  {N} Leafies + {D} Cave Dwellers: {perf}")

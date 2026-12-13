@@ -16,7 +16,7 @@ S = "@e[tag=ex,limit=1]"
 def dbg(): return run([f"execute as {S} at @s run leafy debug"])[0]
 def field(k): m = re.search(k + r"=(\S+)", dbg()); return m.group(1) if m else "?"
 
-say([f"forceload add {X-20} {Z-20} {X+20} {Z+20}", "gamerule doMobSpawning false", "time set noon", "creature mind on",
+say([f"forceload add {X-20} {Z-20} {X+20} {Z+20}", "gamerule doMobSpawning false", "time set noon", 
      f"fill {X-20} {Y-1} {Z-20} {X+20} {Y-1} {Z+20} minecraft:grass_block", f"fill {X-16} {Y} {Z-16} {X+16} {Y+4} {Z+16} minecraft:air",
      "kill @e[type=aof_buddies:leafy_traveler]", f"kill @e[type=!minecraft:player,x={X-20},y={Y-5},z={Z-20},dx=40,dy=20,dz=40]"])
 time.sleep(1)

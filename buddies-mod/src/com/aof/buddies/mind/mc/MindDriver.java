@@ -32,7 +32,7 @@ public final class MindDriver {
 
     /** Perceives and thinks on the mind's own schedule. Returns the mind, or null if minds are off or it has none. */
     public static Mind tick(Mob mob) {
-        if (!MindHost.ENABLED || mob.level().isClientSide) return null;
+        if (mob.level().isClientSide) return null;
         Mind m = MindHost.of(mob);
         if (m == null) return null;
         long now = mob.level().getGameTime(), t0 = System.nanoTime();
@@ -43,7 +43,7 @@ public final class MindDriver {
     }
 
     public static void hurt(Mob mob, DamageSource src) {
-        if (!MindHost.ENABLED || mob.level().isClientSide) return;
+        if (mob.level().isClientSide) return;
         Mind m = MindHost.of(mob);
         if (m != null) m.event(Event.of(Event.Kind.HURT, src.getEntity() instanceof LivingEntity le ? le.getUUID() : null), mob.level().getGameTime());
     }
@@ -73,7 +73,6 @@ public final class MindDriver {
         private int repath;
         public RetreatGoal(PathfinderMob mob) { this.mob = mob; setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
         private boolean wants() {
-            if (!MindHost.ENABLED) return false;
             Mind m = MindHost.of(mob);
             return m != null && m.intent().is("retreat");
         }

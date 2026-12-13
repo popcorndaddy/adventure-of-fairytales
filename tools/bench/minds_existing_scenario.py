@@ -17,7 +17,7 @@ def intent(t):
     m = re.search(r": \S+ (\S+) \[", run([f"creature inspect {sel(t)}"])[0])
     return m.group(1) if m else "?"
 
-say([f"forceload add {X-30} {Z-30} {X+30} {Z+30}", "gamerule doMobSpawning false", "time set noon", "creature mind on",
+say([f"forceload add {X-30} {Z-30} {X+30} {Z+30}", "gamerule doMobSpawning false", "time set noon", 
      f"fill {X-30} {Y-1} {Z-30} {X+30} {Y-1} {Z+30} minecraft:grass_block",
      f"fill {X-24} {Y} {Z-24} {X+24} {Y+12} {Z+24} minecraft:air",
      f"kill @e[type=!minecraft:player,x={X-30},y={Y-10},z={Z-30},dx=60,dy=40,dz=60]"])

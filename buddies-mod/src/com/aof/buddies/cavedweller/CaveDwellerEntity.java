@@ -19,12 +19,8 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -95,15 +91,9 @@ public class CaveDwellerEntity extends Monster implements GeoEntity, com.aof.bud
         // the Creature Mind: warns trespassers with a scream, drives out those who stay, stalks, backs off when badly
         // hurt, keeps out of bright light. The claw attack above still lands the hits.
         this.goalSelector.addGoal(3, new com.aof.buddies.mind.mc.MindHost.MindGoal(this));
-        // its old fixed rules (attack every player on sight), used only while minds are switched off
-        this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.8) { @Override public boolean canUse() { return !mindOn() && super.canUse(); } });
-        this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 16.0f) { @Override public boolean canUse() { return !mindOn() && super.canUse(); } });
-        this.goalSelector.addGoal(8, new RandomLookAroundGoal(this) { @Override public boolean canUse() { return !mindOn() && super.canUse(); } });
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true) { @Override public boolean canUse() { return !mindOn() && super.canUse(); } });
     }
 
-    static boolean mindOn() { return com.aof.buddies.mind.mc.MindHost.ENABLED; }
     private boolean warning;          // screaming because the mind chose to warn someone
 
     /** The mind's verbs this body does its own way. */
@@ -136,15 +126,6 @@ public class CaveDwellerEntity extends Monster implements GeoEntity, com.aof.bud
 
     boolean isBusy() { return this.attackTicks > 0 || this.screamTicks > 0; }
 
-    /** First sight of a player: rear up and scream. */
-    @Override
-    public void setTarget(@Nullable LivingEntity target) {
-        LivingEntity old = this.getTarget();
-        super.setTarget(target);
-        // old rules only: with a mind, it screams when it decides to warn someone (see perform)
-        if (!mindOn() && !this.level().isClientSide && target instanceof Player && old == null && this.screamCooldown <= 0 && this.isAlive()) startScream();
-    }
-
     private void startScream() {
         this.screamTicks = SCREAM_TICKS; this.screamCooldown = SCREAM_COOLDOWN;
         this.triggerAnim("main", "scream");
@@ -153,7 +134,7 @@ public class CaveDwellerEntity extends Monster implements GeoEntity, com.aof.bud
     @Override
     public boolean hurt(DamageSource src, float amount) {
         boolean hit = super.hurt(src, amount);
-        if (hit && !this.level().isClientSide && mindOn()) {
+        if (hit && !this.level().isClientSide) {
             var m = com.aof.buddies.mind.mc.MindHost.of(this);
             if (m != null) m.event(com.aof.buddies.mind.Event.of(com.aof.buddies.mind.Event.Kind.HURT,
                     src.getEntity() instanceof LivingEntity le ? le.getUUID() : null), this.level().getGameTime());

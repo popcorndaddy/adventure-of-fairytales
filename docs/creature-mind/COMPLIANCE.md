@@ -60,7 +60,7 @@ Closed and bench-tested (`leafy_mind` 12, `creature_contrast` 13, `leafy_new_che
   feels braver with a trusted owner close, fears a player who keeps hurting him (tame or not), and runs to his owner
   when scared. Frights interrupt jobs. His free time comes from the mind: wandering, playing with friends, eating berries
   off the ground, resting at a remembered spot, looking at new things, greeting his owner and other liked players,
-  waving when his owner comes back mid-job. `/creature mind on|off` switches every creature back to its old rules.
+  waving when his owner comes back mid-job. (The old fixed rules and the `/creature mind on|off` switch were deleted on 13 Dec at the owner's request: the mind is the only way creatures think.)
 - **The Cave Dweller is the contrasting creature:** it screams a warning at a trespasser first and drives out one who
   stays; next to the same stranger a Leafy stays calm, and next to the Cave Dweller he hides.
 - **Social board in game:** chests are claimed (no more scanning every Leafy), danger and new-storage calls are heard

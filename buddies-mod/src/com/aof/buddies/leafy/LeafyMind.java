@@ -26,13 +26,10 @@ import java.util.UUID;
  *
  * Everything that happens to him is reported to the mind as it happens: fed (by anyone), tamed, hurt (and by whom),
  * given a backpack or charm, corrected on where something goes, finished a chest, helped by another Leafy. That is
- * how he learns who to trust, what he likes, and how bold to be. {@link #ENABLED} switches back to the old fixed
- * rules at once (/creature mind on|off).
+ * how he learns who to trust, what he likes, and how bold to be.
  */
 public final class LeafyMind {
     private LeafyMind() {}
-
-    public static volatile boolean ENABLED = true;
 
     /** The intents the reflex goal carries out (they interrupt his jobs). */
     static final Set<String> REFLEX = Set.of("flee", "shelter_with");
@@ -40,7 +37,7 @@ public final class LeafyMind {
     static final Set<String> FREE_TIME = Set.of("wander", "look_around", "rest", "rest_at:under_leaves", "eat", "watch", "peek",
             "approach", "greet", "play", "investigate", "seek_comfort");
 
-    static Mind mind(LeafyTravelerEntity l) { return ENABLED && !l.level().isClientSide ? MindHost.of(l) : null; }
+    static Mind mind(LeafyTravelerEntity l) { return !l.level().isClientSide ? MindHost.of(l) : null; }
 
     /** Called every server tick from aiStep. */
     static void tick(LeafyTravelerEntity l) {
@@ -116,7 +113,6 @@ public final class LeafyMind {
 
     /** He just dived into his pack: every other Leafy close by gets the warning. */
     static void alarmKin(LeafyTravelerEntity l) {
-        if (!ENABLED) return;
         Mind m = mind(l);
         String what = m == null || m.threatSource() == null ? "fright" : m.threatSource().type();
         LeafySocial.call(l, "danger", what, l.blockPosition());

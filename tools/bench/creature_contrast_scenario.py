@@ -25,7 +25,7 @@ def health(tag):
     m = re.search(r"([\d.]+)f", run([f"data get entity {sel(tag)} Health"])[0])
     return float(m.group(1)) if m else -1
 
-say([f"forceload add {X-40} {Z-40} {X+40} {Z+40}", "gamerule doMobSpawning false", "time set noon", "creature mind on",
+say([f"forceload add {X-40} {Z-40} {X+40} {Z+40}", "gamerule doMobSpawning false", "time set noon", 
      f"fill {X-30} {Y-1} {Z-30} {X+30} {Y-1} {Z+30} minecraft:grass_block",
      f"fill {X-24} {Y} {Z-24} {X+24} {Y+5} {Z+24} minecraft:air",
      "kill @e[type=aof_buddies:leafy_traveler]", "kill @e[type=aof_buddies:cave_dweller]",
