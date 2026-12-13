@@ -207,7 +207,18 @@ public class OrganizeChestsGoal extends Goal {
         String dim = level.dimension().location().toString();
         long now = level.getGameTime();
         index.tidy(now);
-        if (index.discoveryDue(level, centre.asLong() * 31 + r)) discover(level, index, centre, r);
+        boolean claim = organize && leafy.claimExisting();
+        if (claim || index.discoveryDue(level, centre.asLong() * 31 + r)) discover(level, index, centre, r);
+        if (claim) {
+            // once, for a Leafy from before this rule: the storage already around his spot counts as his owner's
+            // (owner's decision, 13 Dec); loot that was never opened still doesn't
+            for (var rec : index.registry().near(level.dimension().location().toString(), centre.asLong(), r)) {
+                BlockPos p = BlockPos.of(rec.id().pos());
+                BlockEntity be = level.getChunkSource().getChunkNow(p.getX() >> 4, p.getZ() >> 4) == null ? null : level.getBlockEntity(p);
+                if (be != null && isStorage(be) && !isLoot(be)) placed.add(p);
+            }
+            leafy.claimedExisting();
+        }
         for (var rec : index.registry().near(dim, centre.asLong(), Math.max(r, VERTICAL))) {
             BlockPos p = BlockPos.of(rec.id().pos());
             if (Math.abs(p.getY() - centre.getY()) > VERTICAL) continue;
@@ -216,9 +227,8 @@ public class OrganizeChestsGoal extends Goal {
             if (be == null || !isStorage(be) || isLoot(be)) { index.registry().removed(dim, rec.id().pos(), now); continue; }
             if (!rec.id().block().equals(com.aof.buddies.mind.storage.mc.StorageIndexData.blockId(level, p))) { rec = index.observe(level, p); }
             if (com.aof.buddies.stamp.StampStore.isStamped(level, p)) continue;     // stamped: hands off
-            // following you: only storage a player put down, or one someone labelled with an item frame
-            // (chests placed before this was tracked, or by machines, count once they're labelled)
-            if (!organize && !placed.contains(p) && frameLabel(level, p) == null) continue;
+            // only a player's storage: placed by a player or labelled with an item frame (spec 7, owner 13 Dec)
+            if (!authorised(level, p, placed)) continue;
             if (CrateFaces.isCrate(be)) {     // any block in #aof_buddies:leafy_inbox
                 IItemHandler un = CrateFaces.unsure(be), in = CrateFaces.inbox(be);
                 if (organize && un != null && in != null) { Box cb = new Box(p.asLong(), un); cb.crate = in; out.put(cb.pos, cb); }
@@ -674,22 +684,28 @@ public class OrganizeChestsGoal extends Goal {
     /** Every chest-like block of any kind and tier: vanilla and Quark chests and barrels, our crates, all Sophisticated
      *  Storage chests, barrels and shulkers, Farmer's Delight cabinets, Storage Delight drawers, and anything in the
      *  leafy_storage tag. Never Ender Storage: its contents are shared with other players. */
-    public static boolean isStorage(BlockEntity be) {
-        if (be instanceof ChestBlockEntity || be instanceof BarrelBlockEntity || CrateFaces.isCrate(be)) return true;
-        if (be.getBlockState().is(STORAGE_TAG)) return true;
-        var key = ForgeRegistries.BLOCK_ENTITY_TYPES.getKey(be.getType());
-        if (key == null) return false;
-        return switch (key.getNamespace()) {
-            case "sophisticatedstorage" -> !key.getPath().contains("controller");
-            case "storagedelight" -> true;
-            case "farmersdelight" -> key.getPath().equals("cabinet");
-            default -> false;
-        };
-    }
+    /** Storage the Storage Index has an adapter for (vanilla chests, barrels and shulker boxes, crates, and the
+     *  supported storage mods: see StorageAdapters). */
+    public static boolean isStorage(BlockEntity be) { return com.aof.buddies.mind.storage.mc.StorageAdapters.of(be) != null; }
 
     private IItemHandler handler(BlockPos p) {
         BlockEntity be = leafy.level().getBlockEntity(p);
-        return be == null || !isStorage(be) ? null : be.getCapability(ForgeCapabilities.ITEM_HANDLER, null).orElse(null);
+        var a = com.aof.buddies.mind.storage.mc.StorageAdapters.of(be);
+        return a == null ? null : a.inventory((ServerLevel) leafy.level(), p, be);
+    }
+
+    /**
+     * Whether this storage is a player's (Storage Index spec 7, owner's rule of 13 Dec): one a player placed (either
+     * half of a double chest), or one labelled with an item frame. Found isn't the same as yours: a village or ruin
+     * chest nearby is left alone.
+     */
+    static boolean authorised(ServerLevel level, BlockPos p, PlacedStorage placed) {
+        if (placed.contains(p) || frameLabel(level, p) != null) return true;
+        var st = level.getBlockState(p);
+        if (st.getBlock() instanceof net.minecraft.world.level.block.ChestBlock && st.hasProperty(net.minecraft.world.level.block.ChestBlock.TYPE)
+                && st.getValue(net.minecraft.world.level.block.ChestBlock.TYPE) != net.minecraft.world.level.block.state.properties.ChestType.SINGLE)
+            return placed.contains(p.relative(net.minecraft.world.level.block.ChestBlock.getConnectedDirection(st)));
+        return false;
     }
 
     /** Opens or closes the chest the way a player would: the lid (or barrel) moves for everyone, with its sound. */

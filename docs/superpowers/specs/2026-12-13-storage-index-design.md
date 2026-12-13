@@ -114,6 +114,13 @@ the existing checks), migration of `PlacedStorage` into the records, bounded bac
 **Done since:** §14–15 reservations (`Reservations`: tasks with expiry and hand-over, items set aside at a source, slots
 promised at a destination, all saved; `TransferLog` open/close with interrupted transfers logged; `/storage
 reservations`); bench `leafy_competing` (two Leafies, one crate: emptied, totals exact, no shared chest, all closed).
-**Still owed:** §11 rule scopes at
-every level with precedence and "widen"; §3/§17 storage adapter interface; §8 bounded background reconciliation;
-§4/§7 import of placed storage and discovered-versus-authorised.
+§3/§17 storage adapters (`StorageAdapter`, `StorageAdapters`: vanilla chest and trapped chest with the double chest
+filed once, barrel, shulker box, Sorting Crate, Sophisticated Storage without its controller, Storage Delight, Farmer's
+Delight cabinet, the `aof_buddies:leafy_storage` tag; optional mods matched by name, no dependencies; `isStorage`,
+inventories and `canonical` all go through them). §4/§7 discovered versus authorised, by the owner's rules: a Leafy
+uses storage placed by a player (either half of a double chest) or labelled with an item frame, in Organize and Follow
+mode alike; a Leafy saved before the rule (no `AofStorageRule` tag) claims the non-loot storage around his spot once.
+Bench `leafy_whose_storage` 6/6 (world-placed chest left alone, labelled chest and shulker used, the one-time claim
+and its marker); regressions stability 4/4, storage_index 7/7 (run alone), competing 5/5, new_chests 7/7.
+**Still owed:** §11 rule scopes at every level with precedence and "widen"; §8 bounded background reconciliation;
+phase 3 storerooms marked with the staff (they become the third way storage is authorised).

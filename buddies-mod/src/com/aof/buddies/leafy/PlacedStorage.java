@@ -26,6 +26,8 @@ public class PlacedStorage extends SavedData {
     }
 
     public boolean contains(BlockPos p) { return placed.contains(p.asLong()); }
+    /** Counts this storage as a player's (the one-time claim for Leafies from before the "placed or marked" rule). */
+    public void add(BlockPos p) { if (placed.add(p.asLong())) setDirty(); }
 
     @SubscribeEvent
     public static void onPlace(BlockEvent.EntityPlaceEvent e) {

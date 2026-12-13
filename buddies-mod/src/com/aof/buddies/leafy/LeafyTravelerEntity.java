@@ -414,6 +414,7 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     // ------------------------------------------------------------------ save
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
+        if (!claimExisting) tag.putInt("AofStorageRule", 1);      // left out until the one-time claim is done
         super.addAdditionalSaveData(tag);
         tag.putInt("LeafyMode", getMode().ordinal());
         if (!backpack.isEmpty()) tag.put("Backpack", backpack.save(new CompoundTag()));
@@ -432,6 +433,7 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        claimExisting = !tag.contains("AofStorageRule");          // saved before the "placed or marked" rule: claim once
         setBackpack(tag.contains("Backpack") ? ItemStack.of(tag.getCompound("Backpack")) : ItemStack.EMPTY);
         entityData.set(MODE, tag.getInt("LeafyMode"));
         homeCrate = tag.contains("HomeCrate") ? BlockPos.of(tag.getLong("HomeCrate")) : null;
@@ -473,6 +475,10 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     private OrganizeChestsGoal organizeGoal;
     /** Stacks he has moved in or out of storage since he loaded (debug: a sorted room should stop adding to it). */
     public int itemMoves;
+    /** A Leafy from a save made before the "placed or marked" storage rule claims the storage around his spot once. */
+    private boolean claimExisting;
+    boolean claimExisting() { return claimExisting; }
+    void claimedExisting() { claimExisting = false; }
     private int charmChimeAt;
     /** Where he'd put this and why (/storage why). */
     public String explainPlacement(ItemStack s) { return organizeGoal == null ? "he isn't sorting" : organizeGoal.explain(s); }

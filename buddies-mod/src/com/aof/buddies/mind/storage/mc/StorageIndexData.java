@@ -48,12 +48,9 @@ public final class StorageIndexData extends SavedData {
 
     /** The position the index files a container under: a double chest is one container, keyed on its lower half. */
     public static BlockPos canonical(ServerLevel level, BlockPos p) {
-        BlockState st = level.getBlockState(p);
-        if (st.getBlock() instanceof ChestBlock && st.hasProperty(ChestBlock.TYPE) && st.getValue(ChestBlock.TYPE) != ChestType.SINGLE) {
-            BlockPos other = p.relative(ChestBlock.getConnectedDirection(st));
-            return other.asLong() < p.asLong() ? other : p;
-        }
-        return p;
+        if (level.getChunkSource().getChunkNow(p.getX() >> 4, p.getZ() >> 4) == null) return p;   // never load a chunk to ask
+        var a = StorageAdapters.of(level.getBlockEntity(p));
+        return a == null ? p : a.canonical(level, p);
     }
 
     public static String blockId(ServerLevel level, BlockPos p) { return String.valueOf(ForgeRegistries.BLOCKS.getKey(level.getBlockState(p).getBlock())); }
