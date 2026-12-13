@@ -47,7 +47,7 @@ import java.util.List;
  * Follow, Stay and Organize.
  */
 public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
-    public enum Mode { FOLLOW, STAY, ORGANIZE }
+    public enum Mode { FOLLOW, STAY, ORGANIZE, FREE }   // append only: the ordinal is saved
     public static final int FRIENDLY = 0, HIDDEN = 1, PEEKING = 2;
 
     private static final String A = "animation.leafy_traveler.";
@@ -133,7 +133,7 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     // ------------------------------------------------------------------ state
     public int getState() { return entityData.get(STATE); }
     public boolean isHiding() { return getState() != FRIENDLY; }
-    public Mode getMode() { return Mode.values()[Math.floorMod(entityData.get(MODE), 3)]; }
+    public Mode getMode() { return Mode.values()[Math.floorMod(entityData.get(MODE), Mode.values().length)]; }
     public boolean isWorking() { return entityData.get(WORKING); }
     void setWorking(boolean w) { entityData.set(WORKING, w); }
     /** A Sorting Crate his owner showed him with the staff (same dimension), or null. */
@@ -141,13 +141,20 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     public BlockPos homeCrate() { return homeCrate; }
     public void rememberCrate(BlockPos p) { homeCrate = p == null ? null : p.immutable(); }
 
+    /** Organizing: he works across HOME_RADIUS but idles within IDLE_RADIUS of his spot, by his chests.
+     *  Free: he wanders anywhere within HOME_RADIUS of where he was set. */
+    public static final int IDLE_RADIUS = 6;
+    private void restrictHome() {
+        restrictTo(home, getMode() == Mode.FREE ? OrganizeChestsGoal.HOME_RADIUS : IDLE_RADIUS);
+    }
+
     public BlockPos getHome() { return home != null ? home : blockPosition(); }
 
     public void setMode(Mode m) {
         entityData.set(MODE, m.ordinal());
         setOrderedToSit(m == Mode.STAY);
         navigation.stop();
-        if (m == Mode.ORGANIZE) { home = blockPosition(); restrictTo(home, OrganizeChestsGoal.HOME_RADIUS); }
+        if (m == Mode.ORGANIZE || m == Mode.FREE) { home = blockPosition(); restrictHome(); }
         else { home = null; clearRestriction(); }
     }
 
@@ -335,7 +342,7 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
         homes.clear();
         CompoundTag h = tag.getCompound("ItemHomes");
         for (String k : h.getAllKeys()) homes.put(k, h.getLong(k));
-        if (tag.contains("Home")) { home = BlockPos.of(tag.getLong("Home")); if (getMode() == Mode.ORGANIZE) restrictTo(home, OrganizeChestsGoal.HOME_RADIUS); }
+        if (tag.contains("Home")) { home = BlockPos.of(tag.getLong("Home")); if (getMode() == Mode.ORGANIZE || getMode() == Mode.FREE) restrictHome(); }
     }
 
     // ------------------------------------------------------------------ animation

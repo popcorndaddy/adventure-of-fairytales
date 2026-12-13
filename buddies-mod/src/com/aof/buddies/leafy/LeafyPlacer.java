@@ -37,9 +37,18 @@ public final class LeafyPlacer {
         SortRules rules = owner == null ? new SortRules() : SortRulesData.get(level).rules(level, owner);
         var d = RESOLVER.resolve(Items.facts(s), from == Long.MIN_VALUE ? null : Long.toString(from), rules, storage);
         if (!d.move()) return null;
+        // "no chest for this kind, so with something related": only when there's no empty chest to start for it
+        if (!d.overflow() && (d.step() == com.aof.buddies.mind.sort.DestinationResolver.Step.RELATED
+                || d.step() == com.aof.buddies.mind.sort.DestinationResolver.Step.FAMILY)) {
+            for (OrganizeChestsGoal.Box b : boxes.values())
+                if (b.crate == null && b.empty() && b.label == null && b.theme == null && b.pos != from) return null;
+        }
         OrganizeChestsGoal.Box to = boxes.get(Long.parseLong(d.dest()));
         return to == null || to.pos == from ? null : to;
     }
+
+    /** The engine's category for a stack (same names the chest themes use while the engine is on). */
+    public static String category(ItemStack s) { return RESOLVER.classifier().classify(Items.facts(s)).category(); }
 
     /** What the player did with an item, as Leafy saw it. */
     public static void learn(ServerLevel level, UUID owner, ItemStack s, long pos, SortRules.Seen how) {

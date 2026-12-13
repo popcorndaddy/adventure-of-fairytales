@@ -32,3 +32,15 @@ Task 4 VFX sprites (owner previews first), Task 5 outline renderer, Task 6 sound
 Task 7 client config (detail levels, 32-block cut-off) and `/aofi testscene`. Creature Mind step 6: move Leafy's
 hide and follow into the mind behind a switch. Then the Adventure Book in the Book of Creatures style, the Storage and
 Industry redesign, and Mystical Bees.
+
+## Later the same evening: Leafy and new chests, stamps, Organize vs Free (bench-verified)
+- Leafy adopts new, empty storage of every kind: vanilla and Quark chests and barrels, all Sophisticated Storage
+  tiers, Storage Delight drawers, Farmer's Delight cabinets, plus the `aof_buddies:leafy_storage` block tag. Never
+  Ender Storage (shared between players). A new kind of item gets its own empty chest rather than being put "with
+  something related". Chest themes now use the sorting engine's category names while the engine is on.
+- Stamped storage: never used, and he no longer watches or learns from players using it.
+- New **Free** mode on the staff (Follow, Stay, Organize, Free): wanders within 32 blocks of where it was set and leaves
+  chests alone. **Organize** works across 32 blocks but idles within 6 of his spot.
+- New scenario `leafy_new_chests_scenario.py`: 7/7. Re-run: leafy_reach 4, stamp 12, review_fixes 6.
+- `docs/writing-standard.md` and `docs/CLAUDE-DUET-BRIEFING.md` (plus a root `CLAUDE.md` pointing at them) brief any
+  other Claude, including Claude Duet, on the project, the rules, and the plain-English writing standard.

@@ -47,7 +47,7 @@ public class OrganizeChestsGoal extends Goal {
     private boolean allowed() {
         if (!leafy.isTame() || leafy.isHiding() || leafy.getBackpack().isEmpty() || !ModList.get().isLoaded("sophisticatedbackpacks")) return false;
         LeafyTravelerEntity.Mode m = leafy.getMode();
-        if (m == LeafyTravelerEntity.Mode.STAY) return false;
+        if (m == LeafyTravelerEntity.Mode.STAY || m == LeafyTravelerEntity.Mode.FREE) return false;
         if (m == LeafyTravelerEntity.Mode.FOLLOW) {
             var owner = leafy.getOwner();
             return owner != null && owner.distanceToSqr(leafy) < 12 * 12;
@@ -342,6 +342,7 @@ public class OrganizeChestsGoal extends Goal {
             Long planned = homes.get(k);
             Box to = planned != null ? boxes.get(planned) : null;
             if (to == null || to.crate != null || (fit(to, category(s), k) <= 0 && !isLearnedHome(to, k)) || !room(to, s)) to = place(s, Long.MIN_VALUE);
+            if (to == null) to = startEmpty(s);                          // a new, empty chest becomes its place
             if (to == null) {                                            // nowhere it belongs: never a random chest.
                 Box crate = crateBox();                                  // the crate's "unsure" row if there is one,
                 if (crate != null && room(crate, s)) to = crate;
@@ -378,6 +379,21 @@ public class OrganizeChestsGoal extends Goal {
         BlockPos c = collectTarget(now);
         if (c != null) job = Job.COLLECT;
         return c;
+    }
+
+    /** An empty chest nobody has given a purpose: it becomes the home for this stack's category (nearest first). */
+    private Box startEmpty(ItemStack s) {
+        if (leafy.getMode() != LeafyTravelerEntity.Mode.ORGANIZE || !leafy.hasCharm()) return null;
+        String cat = category(s);
+        if (boxes.values().stream().anyMatch(b -> b.crate == null && b.isFor(cat))) return null;   // it has one (full)
+        Box best = null; double bd = Double.MAX_VALUE;
+        for (Box b : boxes.values()) {
+            if (b.crate != null || !b.empty() || b.label != null || b.theme != null || !room(b, s)) continue;
+            double d = BlockPos.of(b.pos).distSqr(leafy.blockPosition());
+            if (d < bd) { bd = d; best = b; }
+        }
+        if (best != null) { best.theme = cat; started.put(best.pos, cat); }
+        return best;
     }
 
     /** The nearest chest holding a stack that has a clearly better place, or null. */
@@ -441,7 +457,7 @@ public class OrganizeChestsGoal extends Goal {
     // ------------------------------------------------------------------ categories
 
     /** What kind of thing a stack is: see LeafyCategories. */
-    static String category(ItemStack s) { return LeafyCategories.category(s); }
+    static String category(ItemStack s) { return LeafyPlacer.ENABLED ? LeafyPlacer.category(s) : LeafyCategories.category(s); }
 
     private static boolean move(IItemHandler from, int slot, IItemHandler to) {
         ItemStack s = from.getStackInSlot(slot);
@@ -526,10 +542,24 @@ public class OrganizeChestsGoal extends Goal {
         return best;
     }
 
+    /** Extra storage blocks Leafy treats as chests: data/aof_buddies/tags/blocks/leafy_storage.json. */
+    static final net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> STORAGE_TAG =
+            net.minecraft.tags.BlockTags.create(new net.minecraft.resources.ResourceLocation("aof_buddies", "leafy_storage"));
+
+    /** Every chest-like block of any kind and tier: vanilla and Quark chests and barrels, our crates, all Sophisticated
+     *  Storage chests, barrels and shulkers, Farmer's Delight cabinets, Storage Delight drawers, and anything in the
+     *  leafy_storage tag. Never Ender Storage: its contents are shared with other players. */
     static boolean isStorage(BlockEntity be) {
         if (be instanceof ChestBlockEntity || be instanceof BarrelBlockEntity || CrateFaces.isCrate(be)) return true;
+        if (be.getBlockState().is(STORAGE_TAG)) return true;
         var key = ForgeRegistries.BLOCK_ENTITY_TYPES.getKey(be.getType());
-        return key != null && key.getNamespace().equals("sophisticatedstorage") && !key.getPath().contains("controller");
+        if (key == null) return false;
+        return switch (key.getNamespace()) {
+            case "sophisticatedstorage" -> !key.getPath().contains("controller");
+            case "storagedelight" -> true;
+            case "farmersdelight" -> key.getPath().equals("cabinet");
+            default -> false;
+        };
     }
 
     private IItemHandler handler(BlockPos p) {

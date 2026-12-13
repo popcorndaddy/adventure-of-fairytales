@@ -33,6 +33,7 @@ public final class LeafyLearning {
         if (!(e.getEntity() instanceof ServerPlayer sp) || !(e.getLevel() instanceof ServerLevel level) || e.isCanceled()) return;
         BlockEntity be = level.getBlockEntity(e.getPos());
         if (be == null || !OrganizeChestsGoal.isStorage(be) || OrganizeChestsGoal.isLoot(be)) return;
+        if (com.aof.buddies.stamp.StampStore.isStamped(level, e.getPos())) return;   // stamped: he doesn't watch or learn
         boolean crate = CrateFaces.isCrate(be);
         IItemHandler h = handlerFor(be);
         if (h == null) return;

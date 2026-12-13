@@ -22,7 +22,7 @@ public class TravelerStaffItem extends Item {
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
         if (!(target instanceof LeafyTravelerEntity leafy) || !leafy.isTame() || !leafy.isOwnedBy(player)) return InteractionResult.PASS;
         if (player.level().isClientSide) return InteractionResult.SUCCESS;
-        LeafyTravelerEntity.Mode next = LeafyTravelerEntity.Mode.values()[(leafy.getMode().ordinal() + 1) % 3];
+        LeafyTravelerEntity.Mode next = LeafyTravelerEntity.Mode.values()[(leafy.getMode().ordinal() + 1) % LeafyTravelerEntity.Mode.values().length];
         leafy.setMode(next);
         leafy.playSound(SoundEvents.AZALEA_LEAVES_STEP, 1f, 1.3f);
         player.displayClientMessage(Component.translatable("message.aof_buddies.leafy.mode." + next.name().toLowerCase())
