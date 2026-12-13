@@ -30,6 +30,15 @@ public class TravelerStaffItem extends Item {
         return InteractionResult.SUCCESS;
     }
 
+    /** Sneak-use in the air: open the Storage Ledger. */
+    @Override
+    public net.minecraft.world.InteractionResultHolder<ItemStack> use(net.minecraft.world.level.Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!player.isShiftKeyDown()) return net.minecraft.world.InteractionResultHolder.pass(stack);
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) com.aof.buddies.leafy.ledger.LedgerServer.open(sp);
+        return net.minecraft.world.InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+    }
+
     /** Show a Sorting Crate to your Leafys: use the staff on it, and every tamed Leafy of yours within 32 blocks remembers it. */
     @Override
     public InteractionResult onItemUseFirst(ItemStack stack, net.minecraft.world.item.context.UseOnContext c) { return useOn(c); }
@@ -41,10 +50,13 @@ public class TravelerStaffItem extends Item {
         if (!CrateFaces.isCrate(level.getBlockEntity(c.getClickedPos())) || (who != null && who.isShiftKeyDown())) {
             // storage (owner, 13 Dec): sneak-use on a chest marks or unmarks it; use on a block draws a room's box corner.
             // Sneak-use anywhere else is the ledger's.
-            if (level.isClientSide) return who != null && who.isShiftKeyDown()
-                    && com.aof.buddies.mind.storage.mc.StorageAdapters.of(level.getBlockEntity(c.getClickedPos())) == null ? InteractionResult.PASS : InteractionResult.SUCCESS;
+            if (level.isClientSide) return InteractionResult.SUCCESS;
             var sl = (net.minecraft.server.level.ServerLevel) level;
-            if (who != null && who.isShiftKeyDown()) return StoreroomTool.toggleMark(sl, c.getClickedPos(), who) ? InteractionResult.CONSUME : InteractionResult.PASS;
+            if (who != null && who.isShiftKeyDown()) {
+                if (StoreroomTool.toggleMark(sl, c.getClickedPos(), who)) return InteractionResult.CONSUME;
+                if (who instanceof net.minecraft.server.level.ServerPlayer sp) com.aof.buddies.leafy.ledger.LedgerServer.open(sp);   // not a chest: the ledger
+                return InteractionResult.CONSUME;
+            }
             StoreroomTool.corner(sl, c.getClickedPos(), who, c.getItemInHand());
             return InteractionResult.CONSUME;
         }

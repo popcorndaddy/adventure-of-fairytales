@@ -173,3 +173,24 @@ chunk is marked accessible again when a Leafy sees it or it is asked about, not 
 - **Still to build:** the ledger (rooms list, rename, merge, split, remove a box, choose the room new boxes go into,
   purposes, overflow, widen a lesson, networks), item-frame purposes for rooms, family rules (same tag), networks
   (automatic + editable), Phase 4 (book lines, 500-container performance, adversarial tests).
+
+## 11. The Storage Ledger, built 13 Dec (mock-ups approved: dev/storage_ledger)
+- Opens with sneak-use of the staff on anything that isn't storage, or in the air. Brown book in the Book of Creatures'
+  style (`textures/gui/storage_ledger.png`, made by `tools/storage_ledger/export_texture.py`). Left page: storerooms
+  (4 a page), "Not in a room", networks (click to rename). Right page: the room (For, Overflow, Network; Rename, Purpose,
+  Overflow, Merge, Draw boxes here) and tabs Chests (click a chest to choose it, again to rename it; Purpose, Unmark),
+  Lessons (Everywhere, Forget; widened lessons listed with ", everywhere"), Shape (map from above, Remove per box).
+  Purpose page: a kind of thing (families first, "more..." pages through the categories), things of one shape (tags,
+  "more..."), one item (chests only: the item in the player's other hand; the mock's "drop it here" box can't take
+  an item on a screen that isn't a container, so it shows the held item and "Use held item").
+- Data: `Storerooms` purposes (category / shape tag / item), room overflow chest, chest names ("Chest N", kept),
+  networks (a new room joins the network of a room within 32 blocks; rename, move, remove in the ledger).
+- Sorting: a chest purpose acts as a label; a room purpose labels the room's chests that have none of their own;
+  "#tag" chests take things of that shape first; things with no home go to the room's overflow chest before the
+  crate's unsure row; the collect step never empties other chests into overflow. One-item purpose = a firm rule.
+- Networks don't share lessons (my first build did; that let lessons leak into nearby rooms, against the owner's rule;
+  removed). What networks should do beyond grouping is the owner's call (asked).
+- Server side: `LedgerActions` (all changes, checked), `LedgerServer` (snapshot + actions; the player must hold the
+  staff), `LedgerNet`; `/storage ledger|purpose|roompurpose|overflow` drive the same code on the bench.
+- Tests: MindTest 152, StorageTest 74, CarryTest 4; bench ledger_purposes 7/7 and the regressions. The screen itself
+  can't be opened on the bench (no client): first seen in game by the owner.

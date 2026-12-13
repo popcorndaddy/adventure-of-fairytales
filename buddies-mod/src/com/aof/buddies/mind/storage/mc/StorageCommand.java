@@ -132,6 +132,16 @@ public final class StorageCommand {
                     ctx.getSource().sendSuccess(() -> Component.literal(msg == null ? "refused (not in a room)" : msg), false);
                     return msg == null ? 0 : 1;
                 })))
+                .then(Commands.literal("ledger").executes(ctx -> {
+                    var v = com.aof.buddies.leafy.ledger.LedgerServer.view(ctx.getSource().getLevel(), net.minecraft.world.item.ItemStack.EMPTY, net.minecraft.world.item.ItemStack.EMPTY);
+                    StringBuilder sb = new StringBuilder(v.rooms.size() + " rooms");
+                    for (var r : v.rooms) sb.append(" | ").append(r.name()).append(": for ").append(r.purpose()).append(", overflow ").append(r.overflow())
+                            .append(", network ").append(r.network()).append(", ").append(r.chests()).append(" chests, ").append(r.boxes().size()).append(" boxes");
+                    for (var c : v.chests) sb.append(" | chest ").append(c.name()).append(" [").append(c.room()).append("] ").append(c.what()).append(" tone ").append(c.tone());
+                    for (var l : v.lessons) sb.append(" | lesson ").append(l.scope()).append(" ").append(l.what()).append(" ").append(l.to()).append(" (").append(l.why()).append(")");
+                    ctx.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
+                    return v.rooms.size();
+                }))
                 .then(Commands.literal("reservations").executes(ctx -> {
                     var level = ctx.getSource().getLevel();
                     var d = StorageIndexData.get(level);

@@ -54,9 +54,7 @@ public final class SortRulesData extends SavedData {
         if (from != Long.MIN_VALUE) layers.add(scope(rooms.scopeAt(from)));
         String here = rooms.scopeAt(work);
         if (from == Long.MIN_VALUE || !rooms.scopeAt(from).equals(here)) layers.add(scope(here));
-        // rooms in one network share their lessons (owner approved 13 Dec)
-        for (String sc : new ArrayList<>(List.of(from == Long.MIN_VALUE ? here : rooms.scopeAt(from), here)))
-            for (String other : rooms.networkScopes(sc)) if (!other.equals(sc)) layers.add(scope(other));
+        // (networks don't share lessons: a lesson stays in the room it was taught in, as the owner decided)
         layers.add(scope(WORLD));
         return SortRules.layered(layers);
     }

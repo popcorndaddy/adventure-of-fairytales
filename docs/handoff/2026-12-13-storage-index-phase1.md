@@ -27,3 +27,8 @@ storerooms (staff marks chests and draws rooms from joined boxes; lessons shared
 Design doc §9–10 has the owner's decisions and what's built. Not installed on the owner's PC: the outlines need his
 look in game first. Next: the ledger screen (preview mock-ups for approval before any game code), then family rules,
 networks, item-frame room purposes, Phase 4.
+
+## Storage Ledger (1.30.0)
+Built and installed for the owner's in-game test: screen, data, purposes in sorting, overflow, networks (grouping
+only). See design doc §11. Open question to the owner: what networks should do beyond grouping. Next after his test:
+fixes from it, then the 500-container performance test and stress tests, then retiring the old sorter.

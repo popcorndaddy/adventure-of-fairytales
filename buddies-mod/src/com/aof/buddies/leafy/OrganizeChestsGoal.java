@@ -324,7 +324,7 @@ public class OrganizeChestsGoal extends Goal {
     }
 
     /** An item frame hanging on the chest names what it's for. */
-    private static String frameLabel(ServerLevel level, BlockPos p) {
+    public static String frameLabel(ServerLevel level, BlockPos p) {
         for (var f : level.getEntitiesOfClass(net.minecraft.world.entity.decoration.ItemFrame.class, new net.minecraft.world.phys.AABB(p).inflate(1.0))) {
             if (!f.getPos().relative(f.getDirection().getOpposite()).equals(p)) continue;
             ItemStack shown = f.getItem();
@@ -783,7 +783,7 @@ public class OrganizeChestsGoal extends Goal {
      * half of a double chest), one labelled with an item frame, or one marked with the staff. Found isn't the same as yours: a village or ruin
      * chest nearby is left alone.
      */
-    static boolean authorised(ServerLevel level, BlockPos p, PlacedStorage placed) {
+    public static boolean authorised(ServerLevel level, BlockPos p, PlacedStorage placed) {
         if (placed.contains(p) || frameLabel(level, p) != null) return true;
         if (com.aof.buddies.mind.storage.mc.StoreroomData.get(level).isMarked(com.aof.buddies.mind.storage.mc.StorageIndexData.canonical(level, p))) return true;
         BlockPos other = com.aof.buddies.mind.storage.mc.StorageAdapters.partner(level.getBlockState(p), p);

@@ -44,5 +44,12 @@ check(l == {"oak_log"}, f"the chest for one shape gets the logs, and only them (
 check("cobblestone" in g and "oak_log" not in g, f"the room's purpose (building) takes the cobblestone ({g})")
 check({"bread", "diamond"} <= o, f"what has no home goes to the overflow chest ({o})")
 check(c == set(), f"the crate is emptied ({c})")
+# what the ledger screen is sent
+say([f"leafy teach minecraft:torch {GEN[0]} {Y} {GEN[2]}"])
+led = run(["storage ledger"])[0]
+print("  ledger:", led.strip()[:400])
+check("1 rooms" in led and "for Building" in led and "overflow Chest" in led, "the ledger shows the room with its purpose and overflow chest")
+check(led.count("| chest ") >= 4 and "Logs tone 0" in led and "Overflow tone 2" in led, "it lists the room's chests with what each is for")
+check("lesson room:" in led and "Torch" in led and "(you set it)" in led, "and the room's lessons in plain words")
 say(["kill @e[type=aof_buddies:leafy_traveler]", "storage rooms clear", "forceload remove all"])
 sys.exit(1 if fails else 0)
