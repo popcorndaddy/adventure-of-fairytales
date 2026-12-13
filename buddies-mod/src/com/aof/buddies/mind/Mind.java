@@ -30,7 +30,10 @@ public final class Mind {
     private final int offset;
     private boolean urgent;
     private double threat;                         // how threatened it feels, after personality and company
-    private double alarm;                          // a warning from a frightened companion, fading
+    private double alarm;
+    private double discomfort;                     // how far the surroundings are from what the species likes (0..1)
+    private long reunitedAt = Long.MIN_VALUE;      // when its owner last came back after being away
+    private final java.util.LinkedHashSet<Long> noticed = new java.util.LinkedHashSet<>();   // places already looked at                          // a warning from a frightened companion, fading
     private Percept threatSource;
     private Intent intent = Intent.IDLE;
     private final Map<String, Long> cooldowns = new HashMap<>();
@@ -204,6 +207,7 @@ public final class Mind {
                     long away = bond == null ? 0 : now - bond.lastSeen;
                     memory.relationships.meet(x.id(), "player", now);
                     if (away > 2400) {                              // back after a while: a real welcome
+                        reunitedAt = now;
                         emotions.add(Emotion.EXCITEMENT, 0.3 * social);
                         emotions.add(Emotion.AFFECTION, 0.1);
                         emotions.add(Emotion.LONELINESS, -0.4);
@@ -261,6 +265,9 @@ public final class Mind {
                 default -> {}
             }
         }
+        // habitat: light and time of day outside what the species likes make it uneasy
+        discomfort = habitatDiscomfort(p);
+        if (discomfort > 0.2) emotions.toward(Emotion.STRESS, 0.4 * discomfort);
         threat = Math.max(worst, alarm);
         threatSource = worst >= alarm ? worstP : null;
         if (worst > 0) emotions.toward(Emotion.FEAR, Math.min(1, worst * 1.5));
@@ -286,7 +293,30 @@ public final class Mind {
         emotions.rebase(personality);
     }
 
+    private double habitatDiscomfort(Perception p) {
+        var h = species.habitat;
+        double out = 0;
+        double light = p.fact("light", -1);
+        if (light >= 0) {
+            if (light < h.lightMin()) out = Math.max(out, (h.lightMin() - light) / 8.0);
+            if (light > h.lightMax()) out = Math.max(out, (light - h.lightMax()) / 8.0);
+        }
+        double day = p.fact("day", -1);
+        if (day >= 0 && ("day".equals(h.time()) && day < 0.5 || "night".equals(h.time()) && day >= 0.5)) out = Math.max(out, 0.6);
+        return Math.min(1, out);
+    }
+
     // ------------------------------------------------------------------ what behaviours read
+    /** 0 = just where it likes to be; 1 = very much not (too bright for a cave creature, dark night for a day one). */
+    public double discomfort() { return discomfort; }
+    public long reunitedAt() { return reunitedAt; }
+    public boolean noticed(long place) { return noticed.contains(place); }
+    /** It has had a look at this place; it isn't new any more (the 48 most recent are kept). */
+    public void notice(long place) {
+        if (place == Perception.NOWHERE) return;
+        noticed.remove(place); noticed.add(place);
+        if (noticed.size() > 48) noticed.remove(noticed.iterator().next());
+    }
     public Perception seen() { return seen; }
     /** How threatened it feels right now (0..1), after personality and company. */
     public double threat() { return threat; }

@@ -53,6 +53,28 @@ happened to him reached it. Wiring it in started tonight (§10 below).
 | 17 Ph7 | **Existing creatures migrated** (Cave Dweller, knights, butterfly, bosses where appropriate) | **Missing** | none |
 | 18 | Acceptance: builds, existing behaviour intact, persistence, multiplayer, performance measured | Partial | builds and regressions pass; multiplayer and performance not yet proven |
 
+## Progress (same evening)
+Closed and bench-tested (`leafy_mind` 12, `creature_contrast` 13, `leafy_new_chests` 7, `mind_perf`, MindTest 115):
+- **The mind runs Leafy and the Cave Dweller.** Everything that happens to them reaches it: fed (by anyone), tamed,
+  hurt and by whom, gifted, corrected, finished a chest, helped by kin. Each Leafy hides according to his own nerve,
+  feels braver with a trusted owner close, fears a player who keeps hurting him (tame or not), and runs to his owner
+  when scared. Frights interrupt jobs. His free time comes from the mind: wandering, playing with friends, eating berries
+  off the ground, resting at a remembered spot, looking at new things, greeting his owner and other liked players,
+  waving when his owner comes back mid-job. `/creature mind on|off` switches every creature back to its old rules.
+- **The Cave Dweller is the contrasting creature:** it screams a warning at a trespasser first and drives out one who
+  stays; next to the same stranger a Leafy stays calm, and next to the Cave Dweller he hides.
+- **Social board in game:** chests are claimed (no more scanning every Leafy), danger and new-storage calls are heard
+  within 16 blocks as second-hand knowledge; a Leafy avoids spots he knows or heard are dangerous. A full family is
+  enough company (group size used).
+- **Habitat drives behaviour:** light and time of day make a creature uneasy (stress, rest, move to better light);
+  the Cave Dweller is the reverse of Leafy. Resting spots are remembered and returned to.
+- **Discoveries:** the species' habitat enrichment (flowers, chests, berry bushes...) is noticed and investigated once.
+- **Debug views:** `/creature memory|bonds|prefs|seen <target>` and `/creature perf`.
+- **Performance measured** (`mind_perf_scenario.py`, `/creature perf`): 30 Leafies organizing + 5 Cave Dwellers:
+  minds 0.10 ms per server tick (3 us per update), Leafy chest surveys 0.06 ms per tick. With a 200-barrel storage
+  room: minds 0.09 ms, surveys 0.19 ms per tick. A tick has 50 ms. **Decision:** the storage index cache isn't needed
+  at these numbers; revisit if surveys pass 1 ms per tick.
+
 ## Order of work (task #174)
 1. Finish Leafy's wiring and bench it (#173).
 2. Social coordination in game: SocialBoard claims for chests (replacing the entity scan), danger/storage calls.

@@ -68,6 +68,7 @@ public class OrganizeChestsGoal extends Goal {
     @Override
     public void start() {
         ticks = 0; phase = 0; finished = false;
+        LeafySocial.claim(leafy, target);
         stand = standSpot(target);
         leafy.getNavigation().moveTo(stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, LeafyMind.pace(leafy));
     }
@@ -77,6 +78,7 @@ public class OrganizeChestsGoal extends Goal {
         if (lidOpen && target != null) lid(target, false);
         leafy.setWorking(false);
         if (target != null) lastVisit.put(target.asLong(), leafy.level().getGameTime());
+        LeafySocial.release(leafy, target);
         nextScan = leafy.tickCount + (finished ? 4 : 60);   // done with a chest: straight on to the next one
         gathering = finished && (job == Job.COLLECT || job == Job.FETCH);
         target = null; phase = 0;
@@ -322,7 +324,9 @@ public class OrganizeChestsGoal extends Goal {
         long now = level.getGameTime();
         IItemHandler bp = LeafyBackpacks.inventory(leafy.getBackpack());
         if (bp == null) return null;
+        long t0 = System.nanoTime();
         boxes = survey(level, centre, organize ? HOME_RADIUS : FOLLOW_RADIUS, organize);
+        com.aof.buddies.mind.mc.MindHost.timedSurvey(System.nanoTime() - t0);
         if (boxes.isEmpty()) return null;
         settled.values().removeIf(t -> t < now);
         Map<String, Long> homes = leafy.homes();
@@ -392,7 +396,10 @@ public class OrganizeChestsGoal extends Goal {
             double d = BlockPos.of(b.pos).distSqr(leafy.blockPosition());
             if (d < bd) { bd = d; best = b; }
         }
-        if (best != null) { best.theme = cat; started.put(best.pos, cat); }
+        if (best != null) {
+            best.theme = cat; started.put(best.pos, cat);
+            LeafySocial.call(leafy, "storage", cat, BlockPos.of(best.pos));      // tells nearby Leafies about the new chest
+        }
         return best;
     }
 
@@ -517,10 +524,8 @@ public class OrganizeChestsGoal extends Goal {
     }
 
     /** Two travelers never work the same chest at once. */
-    private boolean claimedByAnother(BlockPos p) {
-        return LeafyTravelerEntity.near(leafy.level(), leafy.getBoundingBox().inflate(HOME_RADIUS * 2)).stream()
-                .anyMatch(o -> o != leafy && o.goalTarget() != null && o.goalTarget().equals(p));
-    }
+    /** Another Leafy has claimed this chest on the world's social board (no scanning of other Leafies). */
+    private boolean claimedByAnother(BlockPos p) { return LeafySocial.claimedByOther(leafy, p); }
 
     BlockPos currentTarget() { return target; }
 

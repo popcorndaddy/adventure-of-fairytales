@@ -38,7 +38,7 @@ public final class LeafyMind {
     static final Set<String> REFLEX = Set.of("flee", "shelter_with");
     /** The intents the free-time goal carries out. */
     static final Set<String> FREE_TIME = Set.of("wander", "look_around", "rest", "rest_at:under_leaves", "eat", "watch", "peek",
-            "approach", "greet", "play", "investigate");
+            "approach", "greet", "play", "investigate", "seek_comfort");
 
     static Mind mind(LeafyTravelerEntity l) { return ENABLED && !l.level().isClientSide ? MindHost.of(l) : null; }
 
@@ -46,7 +46,7 @@ public final class LeafyMind {
     static void tick(LeafyTravelerEntity l) {
         Mind m = mind(l);
         if (m == null) return;
-        long now = l.level().getGameTime();
+        long now = l.level().getGameTime(), t0 = System.nanoTime();
         String job = !l.isTame() ? null : switch (l.getMode()) {
             case FOLLOW -> "follow"; case STAY -> "stay"; case ORGANIZE -> "organize"; case FREE -> "free";
         };
@@ -55,10 +55,17 @@ public final class LeafyMind {
         m.grant("hide", true);
         m.grant("sort", l.hasCharm());
         if (m.wantsPerception(now)) m.perceive(Perceiver.look(l, m), now);
+        if ((now + l.getId()) % 40 == 0) LeafySocial.listen(l, m);         // hears what kin called out
         Intent before = m.intent();
         Intent i = m.tick(now);
         if (i.is("greet") && !before.is("greet")) l.greetedAt = now;
+        MindHost.timed(System.nanoTime() - t0);
         l.setExpression(m.expression());
+        // his owner just came back: even in the middle of a job he stops for a moment to wave
+        if (m.reunitedAt() == now && l.getOwner() != null) {
+            l.getLookControl().setLookAt(l.getOwner(), 30, 30);
+            l.triggerAnim("main", "wave");
+        }
     }
 
     /** The mind wants him in his pack (replaces the fixed distance rules). */
@@ -81,6 +88,9 @@ public final class LeafyMind {
     /** He just dived into his pack: every other Leafy close by gets the warning. */
     static void alarmKin(LeafyTravelerEntity l) {
         if (!ENABLED) return;
+        Mind m = mind(l);
+        String what = m == null || m.threatSource() == null ? "fright" : m.threatSource().type();
+        LeafySocial.call(l, "danger", what, l.blockPosition());
         for (LeafyTravelerEntity o : LeafyTravelerEntity.near(l.level(), l.getBoundingBox().inflate(10, 4, 10)))
             if (o != l && !o.isHiding()) event(o, Event.Kind.STARTLED, l.getUUID(), "kin_hid");
     }
@@ -183,7 +193,12 @@ public final class LeafyMind {
                 case "wander" -> {
                     if (!l.getNavigation().isDone()) return;
                     if (l.getRandom().nextInt(4) != 0) return;             // little pauses between strolls
-                    Vec3 p = LandRandomPos.getPos(l, l.getMode() == LeafyTravelerEntity.Mode.ORGANIZE ? 5 : 10, 4);
+                    // a stroll never heads into a place he knows (or was told) is dangerous
+                    Vec3 p = null;
+                    for (int tries = 0; tries < 4 && p == null; tries++) {
+                        Vec3 c = LandRandomPos.getPos(l, l.getMode() == LeafyTravelerEntity.Mode.ORGANIZE ? 5 : 10, 4);
+                        if (c != null && !LeafySocial.dangerous(m, c.x, c.y, c.z)) p = c;
+                    }
                     if (p != null) l.getNavigation().moveTo(p.x, p.y, p.z, speed * 0.8);
                 }
                 case "approach" -> { if (target != null) walkTo(target, 4, speed); }
@@ -220,13 +235,43 @@ public final class LeafyMind {
                     }
                 }
                 case "watch", "peek", "investigate" -> {
+                    if (i.hasPlace()) {                                    // something new: go and have a look
+                        var at = net.minecraft.core.BlockPos.of(i.place());
+                        Vec3 c = Vec3.atCenterOf(at);
+                        if (!withinReach(l, c)) { done(m, false, now); return; }
+                        l.getLookControl().setLookAt(c.x, c.y, c.z);
+                        if (l.position().distanceTo(c) > 2.2) { if (--repath <= 0) { l.getNavigation().moveTo(c.x, at.getY(), c.z, speed * 0.8); repath = 10; } }
+                        else { l.getNavigation().stop(); if (ticks > 60) done(m, true, now); }
+                        return;
+                    }
                     l.getNavigation().stop();
                     if (target != null) l.getLookControl().setLookAt(target, 20, 20);
+                }
+                case "seek_comfort" -> {                                   // off to where the light suits him
+                    if (!l.getNavigation().isDone()) return;
+                    Vec3 best = null; double bestScore = Double.MAX_VALUE;
+                    for (int t = 0; t < 8; t++) {
+                        Vec3 c = LandRandomPos.getPos(l, 10, 4);
+                        if (c == null) continue;
+                        int light = l.level().getMaxLocalRawBrightness(net.minecraft.core.BlockPos.containing(c));
+                        var h = m.species.habitat;
+                        double off = light < h.lightMin() ? h.lightMin() - light : light > h.lightMax() ? light - h.lightMax() : 0;
+                        if (off < bestScore) { bestScore = off; best = c; }
+                    }
+                    if (best != null) l.getNavigation().moveTo(best.x, best.y, best.z, speed);
+                    if (ticks > 100) done(m, true, now);
                 }
                 case "look_around" -> {
                     if (ticks % 40 == 1) l.getLookControl().setLookAt(l.getX() + l.getRandom().nextGaussian() * 4, l.getEyeY(), l.getZ() + l.getRandom().nextGaussian() * 4);
                 }
-                default -> {                                               // rest
+                default -> {                                               // rest, at his favourite spot if he has one
+                    if (i.hasPlace()) {
+                        Vec3 c = Vec3.atBottomCenterOf(net.minecraft.core.BlockPos.of(i.place()));
+                        if (withinReach(l, c) && l.position().distanceTo(c) > 1.5 && ticks < 200) {
+                            if (--repath <= 0) { l.getNavigation().moveTo(c.x, c.y, c.z, speed * 0.8); repath = 20; }
+                            return;
+                        }
+                    }
                     l.getNavigation().stop();
                     if (ticks > 400) done(m, true, now);
                 }

@@ -47,13 +47,30 @@ public final class Modules {
     static List<Behavior> core(SpeciesProfile sp) {
         List<Behavior> l = new ArrayList<>();
         l.add(new Simple("wander", Tier.IDLE,
-                m -> 0.12 + 0.12 * m.trait(Trait.CURIOSITY) + 0.05 * m.trait(Trait.INDEPENDENCE) - 0.1 * m.need(Need.ENERGY),
+                // an aimless stroll: it gives way when something new is in sight (looking at it *is* the exploring)
+                m -> 0.12 + 0.12 * m.trait(Trait.CURIOSITY) + 0.05 * m.trait(Trait.INDEPENDENCE) - 0.1 * m.need(Need.ENERGY)
+                        - (fresh(m, 14) != null ? 0.15 : 0),
                 m -> go(m.species.verb(Trait.CURIOSITY, "wander").equals("stalk") ? "prowl" : "wander", null, 0.7, "wander")).ticks(100));
         l.add(new Simple("look_around", Tier.IDLE, m -> 0.08 + 0.1 * m.feel(Emotion.ALERTNESS), m -> go("look_around", null, 0, "look_around")).ticks(60));
         if (sp.needs.containsKey(Need.ENERGY))
-            l.add(new Simple("rest", Tier.NEED, m -> m.need(Need.ENERGY) > 0.6 && m.threat() < 0.1 ? m.need(Need.ENERGY) * (0.6 + 0.4 * m.trait(Trait.PATIENCE)) : 0,
-                    m -> go(sp.habitat.rest() != null ? "rest_at:" + sp.habitat.rest() : "rest", null, 0.6, "rest")).ticks(400)
-                    .onResult((m, ok, now) -> { if (ok) m.needs.satisfy(Need.ENERGY, 0.8); }));
+            // tiredness, plus being out at the wrong time or light (a day creature at night wants to settle down)
+            l.add(new Simple("rest", Tier.NEED, m -> {
+                double want = m.need(Need.ENERGY) + 0.6 * m.discomfort();
+                return want > 0.6 && m.threat() < 0.1 ? want * (0.6 + 0.4 * m.trait(Trait.PATIENCE)) : 0;
+            }, m -> {
+                var spot = m.memory.places.find("rest");                  // the resting place it remembers, if any
+                return new Intent(sp.habitat.rest() != null ? "rest_at:" + sp.habitat.rest() : "rest", null, 0.6, "rest",
+                        spot == null ? Perception.NOWHERE : spot.pos);
+            }).ticks(400)
+                    .onResult((m, ok, now) -> {
+                        if (!ok) return;
+                        m.needs.satisfy(Need.ENERGY, 0.8);
+                        // rested well somewhere comfortable: remember it as a good place to rest
+                        if (m.discomfort() < 0.2 && m.seen().here != Perception.NOWHERE) m.memory.places.note(m.seen().here, "rest", 0.6, now);
+                    }));
+        // somewhere it doesn't like (too bright, too dark): move off to somewhere better
+        l.add(new Simple("seek_comfort", Tier.NEED, m -> m.discomfort() > 0.5 && m.threat() < 0.2 ? 0.25 + 0.4 * m.discomfort() * (1 - m.trait(Trait.ADAPTABILITY)) : 0,
+                m -> go("seek_comfort", null, 0.8, "seek_comfort")).ticks(100));
         if (sp.needs.containsKey(Need.HUNGER))
             l.add(new Simple("eat", Tier.NEED, m -> {
                 Percept f = m.seen().nearest(Percept.Kind.TREAT, 12);
@@ -65,9 +82,15 @@ public final class Modules {
             }));
         if (sp.has(Instinct.CURIOSITY) || sp.has(Instinct.EXPLORATION))
             l.add(new Simple("investigate", Tier.IDLE, m -> {
-                Percept p = m.seen().nearest(Percept.Kind.INTERESTING, 14);
-                return p == null || m.threat() > 0.15 ? 0 : 0.2 + 0.5 * m.feel(Emotion.CURIOSITY) + 0.2 * m.trait(Trait.CURIOSITY) - 0.2 * m.trait(Trait.FEARFULNESS);
-            }, m -> go(m.species.verb(Trait.CURIOSITY, "investigate"), idOf(m.seen().nearest(Percept.Kind.INTERESTING, 14)), 0.75, "investigate")).ticks(80));
+                Percept p = fresh(m, 14);
+                return p == null || m.threat() > 0.15 ? 0 : 0.25 + 0.5 * m.feel(Emotion.CURIOSITY) + 0.2 * m.trait(Trait.CURIOSITY) - 0.2 * m.trait(Trait.FEARFULNESS);
+            }, m -> {
+                Percept p = fresh(m, 14);
+                return new Intent(m.species.verb(Trait.CURIOSITY, "investigate"), idOf(p), 0.75, "investigate", p == null ? Perception.NOWHERE : p.place());
+            }).ticks(80).onResult((m, ok, now) -> {
+                m.notice(m.intent().place());                                // seen it now: no longer new
+                if (ok) m.emotions.add(Emotion.SATISFACTION, 0.05);
+            }));
         return l;
     }
 
@@ -134,6 +157,9 @@ public final class Modules {
                 new Simple("seek_kin", Tier.NEED, m -> {
                     Percept k = m.seen().nearest(Percept.Kind.KIN, 32);
                     if (k == null || k.distance() < 5) return 0;
+                    // its kind's group size: with enough company close by, it doesn't go looking for more
+                    long close = m.seen().of(Percept.Kind.KIN).stream().filter(p -> p.distance() < 8).count();
+                    if (close + 1 >= m.species.social.groupMax()) return 0;
                     return 0.6 * m.need(Need.SOCIAL) + 0.4 * m.feel(Emotion.LONELINESS);
                 }, m -> go("approach", idOf(m.seen().nearest(Percept.Kind.KIN, 32)), 0.75, "seek_kin")).ticks(80),
                 new Simple("greet_kin", Tier.IDLE, m -> {
@@ -157,6 +183,13 @@ public final class Modules {
                     double d = o == null ? 24 : o.distance();
                     return d < 3 ? 0 : Math.min(1.3, 0.35 + 0.05 * d + 0.25 * m.trait(Trait.LOYALTY));
                 }, m -> go("follow", m.owner(), 1.15, "follow_owner")).ticks(20),
+                // a player it has come to like (not only its owner) gets a greeting now and then
+                new Simple("greet_friend", Tier.IDLE, m -> {
+                    Percept f = likedPlayer(m);
+                    if (f == null || m.threat() > 0.15 || !m.ready("greet:" + f.id())) return 0;
+                    return 0.2 + 0.4 * m.trait(Trait.SOCIABILITY) * m.regard(f.id()) + 0.15 * m.feel(Emotion.AFFECTION);
+                }, m -> go("greet", idOf(likedPlayer(m)), 0.7, "greet_friend")).ticks(50)
+                        .onResult((m, ok, now) -> { Percept f = likedPlayer(m); if (f != null) m.cooldown("greet:" + f.id(), now, 4800); }),
                 new Simple("stay", Tier.TASK, m -> "stay".equals(m.assignment()) && m.owner() != null ? 0.9 : 0, m -> go("stay", null, 0, "stay")),
                 new Simple("greet_owner", Tier.IDLE, m -> {
                     if (m.owner() == null) return 0;
@@ -190,6 +223,16 @@ public final class Modules {
     }
 
     // ------------------------------------------------------------------ helpers shared by modules
+    /** The nearest interesting thing it hasn't looked at yet. */
+    static Percept fresh(Mind m, double within) {
+        Percept best = null;
+        for (Percept p : m.seen().of(Percept.Kind.INTERESTING)) {
+            if (p.distance() > within || m.noticed(p.place())) continue;
+            if (best == null || p.distance() < best.distance()) best = p;
+        }
+        return best;
+    }
+
     static Percept target(Mind m) {
         Percept best = null; double bestS = 0;
         for (Percept p : m.seen().all()) {
@@ -198,6 +241,13 @@ public final class Modules {
             double s = (p.kind() == Percept.Kind.PREY ? 1.0 : w(m, "stalk", "players", 0.8)) / (1 + p.distance());
             if (s > bestS) { bestS = s; best = p; }
         }
+        return best;
+    }
+
+    static Percept likedPlayer(Mind m) {
+        Percept best = null;
+        for (Percept p : m.seen().of(Percept.Kind.PLAYER))
+            if (p.distance() <= 6 && m.regard(p.id()) > 0.3 && (best == null || p.distance() < best.distance())) best = p;
         return best;
     }
 

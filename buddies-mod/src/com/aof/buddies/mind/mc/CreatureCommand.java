@@ -29,6 +29,15 @@ public final class CreatureCommand {
                         .then(Commands.argument("target", net.minecraft.commands.arguments.EntityArgument.entity())
                                 .executes(c -> net.minecraft.commands.arguments.EntityArgument.getEntity(c, "target") instanceof Mob mob
                                         ? report(c.getSource(), mob) : fail(c.getSource()))))
+                // why it acts as it does: /creature memory|bonds|prefs|seen <target>
+                .then(Commands.literal("memory").then(Commands.argument("target", net.minecraft.commands.arguments.EntityArgument.entity())
+                        .executes(c -> view(c, "memory"))))
+                .then(Commands.literal("bonds").then(Commands.argument("target", net.minecraft.commands.arguments.EntityArgument.entity())
+                        .executes(c -> view(c, "bonds"))))
+                .then(Commands.literal("prefs").then(Commands.argument("target", net.minecraft.commands.arguments.EntityArgument.entity())
+                        .executes(c -> view(c, "prefs"))))
+                .then(Commands.literal("seen").then(Commands.argument("target", net.minecraft.commands.arguments.EntityArgument.entity())
+                        .executes(c -> view(c, "seen"))))
                 .then(Commands.literal("need")                       // for testing: /creature need <target> <need> <0..1>
                         .then(Commands.argument("target", net.minecraft.commands.arguments.EntityArgument.entity())
                         .then(Commands.argument("need", com.mojang.brigadier.arguments.StringArgumentType.word())
@@ -42,6 +51,11 @@ public final class CreatureCommand {
                             c.getSource().sendSuccess(() -> Component.literal(need + " = " + m.need(need)), false);
                             return 1;
                         })))))
+                .then(Commands.literal("perf").executes(c -> {     // how much time minds spend thinking since the last call
+                    String r = MindHost.perfReport();
+                    c.getSource().sendSuccess(() -> Component.literal(r), false);
+                    return 1;
+                }))
                 .then(Commands.literal("mind")                       // switch Leafy between his Creature Mind and the old fixed rules
                         .then(Commands.literal("on").executes(c -> mindSwitch(c.getSource(), true)))
                         .then(Commands.literal("off").executes(c -> mindSwitch(c.getSource(), false))))
@@ -52,9 +66,57 @@ public final class CreatureCommand {
                         .then(Commands.literal("check").executes(c -> check(c.getSource())))));
     }
 
+    /** One focused view of a creature's mind, newest first, so a misbehaving creature can be traced to its cause. */
+    private static int view(com.mojang.brigadier.context.CommandContext<CommandSourceStack> c, String what) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        var e = net.minecraft.commands.arguments.EntityArgument.getEntity(c, "target");
+        var m = e instanceof Mob mob ? MindHost.of(mob) : null;
+        if (m == null) return fail(c.getSource());
+        long now = e.level().getGameTime();
+        var lines = new java.util.ArrayList<String>();
+        lines.add(e.getName().getString() + " (" + what + "):");
+        switch (what) {
+            case "memory" -> {
+                var eps = new java.util.ArrayList<>(m.memory.episodes.all());
+                java.util.Collections.reverse(eps);
+                for (var ep : eps.subList(0, Math.min(12, eps.size())))
+                    lines.add(String.format(Locale.ROOT, "  %s x%d, %ds ago, feeling %+.1f%s", ep.kind, ep.count, (now - ep.time) / 20, ep.valence,
+                            ep.subject == null ? "" : " (" + name(e, ep.subject) + ")"));
+                for (var p : m.memory.places.all())
+                    lines.add(String.format(Locale.ROOT, "  place %s at %s, %+.1f, sure %.0f%%", p.label, net.minecraft.core.BlockPos.of(p.pos).toShortString(), p.valence, p.confidence * 100));
+            }
+            case "bonds" -> {
+                for (var b : m.memory.relationships.all())
+                    lines.add(String.format(Locale.ROOT, "  %s (%s): regard %+.2f, trust %.2f, affection %.2f, fear %.2f, familiar %.2f, met %d times%s",
+                            name(e, b.id), b.kind, b.regard(), b.trust, b.affection, b.fear, b.familiarity, b.meetings, b.id.equals(m.owner()) ? ", owner" : ""));
+            }
+            case "prefs" -> {
+                for (var p : m.memory.preferences.all())
+                    lines.add(String.format(Locale.ROOT, "  %s = %s (%s, sure %.0f%%)", p.key(), p.value(), p.source(), p.confidence() * 100));
+            }
+            default -> {                                                        // seen
+                lines.add(String.format(Locale.ROOT, "  threat %.2f, discomfort %.2f, light %.0f, day %.0f", m.threat(), m.discomfort(),
+                        m.seen().fact("light", -1), m.seen().fact("day", -1)));
+                for (var p : m.seen().all())
+                    lines.add(String.format(Locale.ROOT, "  %s %s at %.1f%s%s", p.kind(), p.type(), p.distance(), p.threat() > 0 ? String.format(Locale.ROOT, " threat %.2f", p.threat()) : "",
+                            p.stealthy() ? " (sneaking)" : ""));
+            }
+        }
+        if (lines.size() == 1) lines.add("  (nothing yet)");
+        for (String l : lines) c.getSource().sendSuccess(() -> Component.literal(l), false);
+        return 1;
+    }
+
+    private static String name(net.minecraft.world.entity.Entity near, java.util.UUID id) {
+        var who = ((net.minecraft.server.level.ServerLevel) near.level()).getEntity(id);
+        if (who != null) return who.getName().getString();
+        var sp = near.getServer() == null ? null : near.getServer().getPlayerList().getPlayer(id);
+        return sp != null ? sp.getName().getString() : id.toString().substring(0, 8);
+    }
+
     private static int mindSwitch(CommandSourceStack src, boolean on) {
         com.aof.buddies.leafy.LeafyMind.ENABLED = on;
-        src.sendSuccess(() -> Component.literal(on ? "Leafies think with their Creature Mind." : "Leafies use the old fixed rules."), true);
+        MindHost.ENABLED = on;
+        src.sendSuccess(() -> Component.literal(on ? "Creatures think with their Creature Mind." : "Creatures use their old fixed rules."), true);
         return 1;
     }
 

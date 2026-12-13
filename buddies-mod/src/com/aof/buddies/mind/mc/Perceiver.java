@@ -58,6 +58,7 @@ public final class Perceiver {
             }
         }
         b.fact("players_near", players);
+        interesting(self, mind, b);
         // food on the ground
         var diet = mind.species.diet;
         if (!"none".equals(diet.type())) {
@@ -69,6 +70,57 @@ public final class Perceiver {
             }
         }
         return b.build();
+    }
+
+    /**
+     * Things in the surroundings this species finds interesting (its habitat "enrichment": flowers, chests, berry
+     * bushes...), sampled at a few random spots each look rather than scanned, and only ones it hasn't looked at yet.
+     */
+    /** What each creature has spotted lately (place -> kind, and when), kept ~10 s so its interest can hold. */
+    private static final java.util.Map<Mob, java.util.Map<Long, long[]>> SPOTTED = new java.util.WeakHashMap<>();
+    private static final java.util.Map<Mob, java.util.Map<Long, String>> SPOTTED_KIND = new java.util.WeakHashMap<>();
+    static final long REMEMBER_SPOTTED = 200;
+
+    static void interesting(Mob self, Mind mind, Perception.Builder b) {
+        var wants = mind.species.habitat.enrichment();
+        if (wants == null || wants.isEmpty()) return;
+        var level = self.level();
+        var r = self.getRandom();
+        long now = level.getGameTime();
+        var when = SPOTTED.computeIfAbsent(self, k -> new java.util.HashMap<>());
+        var kinds = SPOTTED_KIND.computeIfAbsent(self, k -> new java.util.HashMap<>());
+        for (int i = 0; i < 20; i++) {                       // a few random glances around it each look
+            var p = self.blockPosition().offset(r.nextInt(17) - 8, r.nextInt(5) - 2, r.nextInt(17) - 8);
+            long at = p.asLong();
+            if (when.containsKey(at) || mind.noticed(at) || !level.isLoaded(p)) continue;
+            String kind = enrichmentAt(level, p, wants);
+            if (kind != null) { when.put(at, new long[]{now}); kinds.put(at, kind); }
+        }
+        when.entrySet().removeIf(e -> now - e.getValue()[0] > REMEMBER_SPOTTED || mind.noticed(e.getKey()));
+        kinds.keySet().retainAll(when.keySet());
+        int shown = 0;
+        for (var e : when.entrySet()) {
+            if (shown++ >= 4) break;
+            var p = net.minecraft.core.BlockPos.of(e.getKey());
+            b.see(Percept.at(Percept.Kind.INTERESTING, kinds.get(e.getKey()), Math.sqrt(self.blockPosition().distSqr(p)), e.getKey()));
+        }
+    }
+
+    private static String enrichmentAt(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos p, java.util.List<String> wants) {
+        var st = level.getBlockState(p);
+        if (st.isAir()) return null;
+        for (String w : wants) {
+            boolean hit = switch (w) {
+                case "flowers" -> st.is(net.minecraft.tags.BlockTags.FLOWERS);
+                case "chests" -> level.getBlockEntity(p) instanceof BaseContainerBlockEntity;
+                case "berry_bushes" -> st.getBlock() instanceof net.minecraft.world.level.block.SweetBerryBushBlock;
+                case "crops" -> st.is(net.minecraft.tags.BlockTags.CROPS);
+                case "logs" -> st.is(net.minecraft.tags.BlockTags.LOGS);
+                default -> w.contains(":") && String.valueOf(ForgeRegistries.BLOCKS.getKey(st.getBlock())).equals(w);
+            };
+            if (hit) return w;
+        }
+        return null;
     }
 
     /** A rough danger level from how hard it hits (a zombie ~0.5, a vindicator ~0.75). */

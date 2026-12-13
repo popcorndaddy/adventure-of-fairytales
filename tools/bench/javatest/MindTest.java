@@ -32,7 +32,7 @@ public class MindTest {
         check("lookup by entity", reg.forEntity("aof_buddies:cave_dweller").isPresent());
 
         species(); personality(); emotionsAndNeeds(); memory(); provenance(); persistence();
-        scenarios(); arbiter(); social(); guide(); classifier(); resolver(); learning(); bonds();
+        scenarios(); arbiter(); social(); guide(); classifier(); resolver(); learning(); bonds(); worldAndHabitat();
 
         System.out.println(pass + " passed, " + fail + " failed");
         if (fail > 0) System.exit(1);
@@ -158,6 +158,64 @@ public class MindTest {
         for (Trait x : Trait.values()) vals.put(x, base.get(x));
         vals.put(t, v); vals.put(t2, v2);
         return Mind.withPersonality(sp, new UUID(seed, seed), Personality.of(vals));
+    }
+
+    // discoveries, habitat, friends and reunions
+    static void worldAndHabitat() {
+        // a curious Leafy goes to look at something new, and once he has, it isn't new any more
+        long flowerAt = 777L;
+        Percept flower = Percept.at(Percept.Kind.INTERESTING, "minecraft:poppy", 5, flowerAt);
+        Mind nosy = withTrait(leafy, 61, Trait.CURIOSITY, 0.6, Trait.FEARFULNESS, 0.6);
+        Intent strolling = run(nosy, world(), 0, 200);                    // already out for a stroll...
+        Intent look = run(nosy, world(flower), 210, 320);                 // ...when he spots it
+        check("a curious Leafy goes to look at a flower", look.is("peek") && look.place() == flowerAt, look, nosy.debugLine());
+        nosy.finish(true, 330);
+        check("and remembers he's seen it", nosy.noticed(flowerAt));
+
+        // habitat: a day creature out in the dark at night is uneasy and wants to rest
+        Mind day = withTrait(leafy, 62, Trait.PATIENCE, 0.6, Trait.CURIOSITY, 0.5);
+        day.needs.raise(Need.ENERGY, 0.35);
+        var noon = Perception.builder().at(1).fact("health", 1).fact("light", 15).fact("day", 1).build();
+        var night = Perception.builder().at(1).fact("health", 1).fact("light", 2).fact("day", 0).build();
+        run(day, noon, 0, 60);
+        double calmDay = day.discomfort();
+        Intent atNight = run(day, night, 70, 200);
+        check("a Leafy is comfortable in daylight", calmDay < 0.1, calmDay);
+        check("and uneasy in the dark at night", day.discomfort() > 0.4, day.discomfort());
+        check("so he settles down to rest", atNight.action().startsWith("rest"), atNight, day.debugLine());
+        Mind cave = Mind.create(dweller, new UUID(62, 2));
+        run(cave, noon, 0, 60);
+        check("the Cave Dweller is the other way round: bright light bothers it", cave.discomfort() > 0.4, cave.discomfort());
+
+        // a comfortable resting spot is remembered and he goes back to it
+        day.memory.places.note(4242L, "rest", 0.7, 210);
+        Intent back = run(day, night, 220, 300);
+        check("he heads for the resting spot he remembers", back.action().startsWith("rest") && back.place() == 4242L, back);
+
+        // friends who aren't his owner get a greeting too
+        Mind pal = Mind.create(leafy, new UUID(63, 1));
+        pal.event(Event.of(Event.Kind.TAMED, OWNER), 0);
+        pal.perceive(world(Percept.of(Percept.Kind.PLAYER, STRANGER, "player", 4)), 0);
+        for (int i = 0; i < 6; i++) pal.event(Event.of(Event.Kind.FED, STRANGER, "minecraft:glow_berries"), i);
+        Intent hi = run(pal, world(Percept.of(Percept.Kind.PLAYER, STRANGER, "player", 4)), 3000, 3100);
+        check("he greets a friend who isn't his owner", hi.is("greet") && STRANGER.equals(hi.target()), hi, pal.debugLine());
+
+        // a family-sized group is enough company: a lonely Leafy with a full group around him doesn't go looking for more
+        Mind crowd = Mind.create(leafy, new UUID(65, 1));
+        crowd.needs.raise(Need.SOCIAL, 0.9);
+        var b = Perception.builder().at(1).fact("health", 1).fact("players_near", 1);
+        for (int k = 0; k < 6; k++) b.see(Percept.of(Percept.Kind.KIN, new UUID(66, k), "aof_buddies:leafy_traveler", 3 + k * 0.5));
+        b.see(Percept.of(Percept.Kind.KIN, new UUID(67, 1), "aof_buddies:leafy_traveler", 20));
+        Intent crowded = run(crowd, b.build(), 0, 200);
+        check("with a full family around him he doesn't go off looking for more", !"seek_kin".equals(crowded.behaviour()), crowded);
+
+        // coming back after a while is noticed even in the middle of a job
+        Mind work = Mind.create(leafy, new UUID(64, 1));
+        work.event(Event.of(Event.Kind.TAMED, OWNER), 0);
+        work.perceive(world(Percept.of(Percept.Kind.OWNER, OWNER, "player", 3)), 10);
+        work.perceive(world(), 20);
+        work.perceive(world(Percept.of(Percept.Kind.OWNER, OWNER, "player", 3)), 5000);
+        check("he notices his owner coming back", work.reunitedAt() == 5000, work.reunitedAt());
     }
 
     // how people treat a creature changes how it reacts to them

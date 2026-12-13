@@ -73,6 +73,7 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     /** His strongest feeling right now (Creature Mind), for clients: the Emotion's ordinal. */
     private static final EntityDataAccessor<Integer> EXPRESSION = SynchedEntityData.defineId(LeafyTravelerEntity.class, EntityDataSerializers.INT);
     long greetedAt;
+    long heardUpTo;                                // the last social-board call he has heard
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     /** The real backpack stack. Sophisticated Backpacks writes into it directly; a copy goes to clients. */
@@ -237,6 +238,12 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
             syncTicks = 0;
             if (!ItemStack.matches(backpack, entityData.get(BACKPACK))) entityData.set(BACKPACK, backpack.copy());
         }
+    }
+
+    @Override
+    public void remove(RemovalReason why) {
+        if (!level().isClientSide) LeafySocial.releaseAll(this);        // no chest stays claimed by a Leafy who's gone
+        super.remove(why);
     }
 
     @Override

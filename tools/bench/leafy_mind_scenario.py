@@ -75,7 +75,7 @@ check(calm, "and come back out once it's gone")
 # 5. friends: two tame Leafies with nothing to do spend time together (greet, play or seek each other)
 say(["kill @e[type=aof_buddies:leafy_traveler]"])
 leafy("c", X, Z, f",Owner:[I;1,2,3,4],LeafyMode:3,Home:{as_long(X, Y, Z)}L")
-leafy("d", X + 6, Z, f",Owner:[I;1,2,3,4],LeafyMode:3,Home:{as_long(X + 6, Y, Z)}L")
+leafy("d", X + 12, Z, f",Owner:[I;1,2,3,4],LeafyMode:3,Home:{as_long(X + 12, Y, Z)}L")   # far enough apart that they have to go and find each other
 time.sleep(4)
 say([f"creature need {tagged('c')} social 0.9", f"creature need {tagged('d')} social 0.9"])
 social = set()

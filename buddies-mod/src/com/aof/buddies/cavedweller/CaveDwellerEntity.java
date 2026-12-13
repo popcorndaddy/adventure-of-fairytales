@@ -44,7 +44,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * The Cave Dweller. It crawls the deep caves on all fours, twitching. When it first sees a player it rears up and
  * screams (nearby players are plunged into Darkness), then chases them down and slams them with both claws.
  */
-public class CaveDwellerEntity extends Monster implements GeoEntity {
+public class CaveDwellerEntity extends Monster implements GeoEntity, com.aof.buddies.mind.mc.MindBody {
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.cave_dweller.idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.cave_dweller.walk");
     private static final RawAnimation RUN = RawAnimation.begin().thenLoop("animation.cave_dweller.run");
@@ -92,11 +92,46 @@ public class CaveDwellerEntity extends Monster implements GeoEntity {
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(2, new ClawAttackGoal(this));
-        this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.8));
-        this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 16.0f));
-        this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+        // the Creature Mind: warns trespassers with a scream, drives out those who stay, stalks, backs off when badly
+        // hurt, keeps out of bright light. The claw attack above still lands the hits.
+        this.goalSelector.addGoal(3, new com.aof.buddies.mind.mc.MindHost.MindGoal(this));
+        // its old fixed rules (attack every player on sight), used only while minds are switched off
+        this.goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.8) { @Override public boolean canUse() { return !mindOn() && super.canUse(); } });
+        this.goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 16.0f) { @Override public boolean canUse() { return !mindOn() && super.canUse(); } });
+        this.goalSelector.addGoal(8, new RandomLookAroundGoal(this) { @Override public boolean canUse() { return !mindOn() && super.canUse(); } });
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true) { @Override public boolean canUse() { return !mindOn() && super.canUse(); } });
+    }
+
+    static boolean mindOn() { return com.aof.buddies.mind.mc.MindHost.ENABLED; }
+    private boolean warning;          // screaming because the mind chose to warn someone
+
+    /** The mind's verbs this body does its own way. */
+    @Override
+    public boolean perform(com.aof.buddies.mind.Intent i) {
+        var m = com.aof.buddies.mind.mc.MindHost.of(this);
+        if (m == null) return false;
+        long now = this.level().getGameTime();
+        var who = i.target() == null ? null : ((ServerLevel) this.level()).getEntity(i.target());
+        switch (i.action()) {
+            case "scream" -> {                                  // the warning: rear up and scream, once
+                if (who != null) this.getLookControl().setLookAt(who, 30f, 30f);
+                if (!this.warning && this.screamTicks <= 0) { startScream(); this.warning = true; }
+                else if (this.warning && this.screamTicks <= 0) { this.warning = false; m.report(true, "warn", now); }
+                return true;
+            }
+            case "attack" -> {                                  // drive them out: the claw attack goal chases and hits
+                if (who instanceof LivingEntity le && le.isAlive() && this.getTarget() != le) this.setTarget(le);
+                return true;
+            }
+            case "retreat", "flee" -> { if (this.getTarget() != null) this.setTarget(null); return false; }
+            case "sniff" -> {                                   // curious: creeps up and sniffs at it
+                if (who != null) { this.getNavigation().moveTo(who, 0.5); this.getLookControl().setLookAt(who, 20f, 20f); }
+                else if (i.hasPlace()) { var c = net.minecraft.world.phys.Vec3.atCenterOf(BlockPos.of(i.place())); this.getNavigation().moveTo(c.x, c.y, c.z, 0.5); }
+                return true;
+            }
+            default -> { return false; }
+        }
     }
 
     boolean isBusy() { return this.attackTicks > 0 || this.screamTicks > 0; }
@@ -106,11 +141,27 @@ public class CaveDwellerEntity extends Monster implements GeoEntity {
     public void setTarget(@Nullable LivingEntity target) {
         LivingEntity old = this.getTarget();
         super.setTarget(target);
-        if (!this.level().isClientSide && target instanceof Player && old == null && this.screamCooldown <= 0 && this.isAlive()) {
-            this.screamTicks = SCREAM_TICKS; this.screamCooldown = SCREAM_COOLDOWN;
-            this.triggerAnim("main", "scream");
-        }
+        // old rules only: with a mind, it screams when it decides to warn someone (see perform)
+        if (!mindOn() && !this.level().isClientSide && target instanceof Player && old == null && this.screamCooldown <= 0 && this.isAlive()) startScream();
     }
+
+    private void startScream() {
+        this.screamTicks = SCREAM_TICKS; this.screamCooldown = SCREAM_COOLDOWN;
+        this.triggerAnim("main", "scream");
+    }
+
+    @Override
+    public boolean hurt(DamageSource src, float amount) {
+        boolean hit = super.hurt(src, amount);
+        if (hit && !this.level().isClientSide && mindOn()) {
+            var m = com.aof.buddies.mind.mc.MindHost.of(this);
+            if (m != null) m.event(com.aof.buddies.mind.Event.of(com.aof.buddies.mind.Event.Kind.HURT,
+                    src.getEntity() instanceof LivingEntity le ? le.getUUID() : null), this.level().getGameTime());
+        }
+        return hit;
+    }
+
+
 
     void startAttack() {
         if (this.isBusy()) return;
@@ -205,12 +256,17 @@ public class CaveDwellerEntity extends Monster implements GeoEntity {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("ScreamCooldown", this.screamCooldown);
+        if (!this.level().isClientSide && com.aof.buddies.mind.mc.MindHost.of(this) != null) {     // its mind travels with it
+            com.aof.buddies.mind.mc.MindHost.save(this);
+            tag.put("AofMind", this.getPersistentData().getCompound(com.aof.buddies.mind.mc.MindHost.KEY).copy());
+        }
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         this.screamCooldown = tag.getInt("ScreamCooldown");
+        if (tag.contains("AofMind")) this.getPersistentData().put(com.aof.buddies.mind.mc.MindHost.KEY, tag.getCompound("AofMind").copy());
     }
 
     // ---------------------------------------------------------------- GeckoLib
