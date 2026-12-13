@@ -202,7 +202,7 @@ Each phase ends with a check: the bench for behaviour, and **your PC for looks, 
 5. **Mekanism** isn't in the pack, so its support can only be data (recipes that appear when Mekanism is installed),
    not code. Is that enough, or do you want Mekanism added to the pack?
 
-## 9. Making it a mod players want (owner, 13 Dec, 17:18): workshopped for balance, for his approval
+## 9. Making it a mod players want (owner, 13 Dec, 17:18): workshopped for balance, **approved by the owner 13 Dec, 17:49**
 
 **His words** (the bar he set for Mystical Bees, "slightly more in depth" here because this is a full mod): "it needs
 to be something players seriously consider adding to their modpack for its features and content, make something a
