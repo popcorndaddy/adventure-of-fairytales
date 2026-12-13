@@ -21,7 +21,8 @@ EYES = (-2.15, 2.15)          # eye centres (x), as his friendly eyes
 # no happy face: his usual face already reads as happy (owner, 12 Dec 2026); a happy Leafy keeps it
 FACES = ("sad_face", "nervous_face", "curious_face", "sleepy_face")
 EYE_KINDS = {194, 197, 200, 203, 215}     # eye, rim, pupil, shine, lid: these go in "<face>_eyes" so blinking squashes only them
-ALL_BONES = FACES + tuple(f.replace("_face", "_eyes") for f in FACES)
+PUPIL_KINDS = {200, 203}                  # pupil and shine: these go in "<face>_pupils" so his gaze can move them
+ALL_BONES = FACES + tuple(f.replace("_face", "_eyes") for f in FACES) + tuple(f.replace("_face", "_pupils") for f in FACES) + ("friendly_pupils",)
 
 
 def c(x, y, w, h, kind):
@@ -78,6 +79,9 @@ def sleepy():
 BUILD = {"sad_face": sad, "nervous_face": nervous, "curious_face": curious, "sleepy_face": sleepy}
 
 
+OLD_FRIENDLY_PUPILS = []
+
+
 def build():
     data = json.load(open(GEO))
     g = data["minecraft:geometry"][0]
@@ -91,7 +95,19 @@ def build():
         # blink pivot: the middle of the eyes, so a blink closes toward the centre line
         ys = [q["origin"][1] for q in eyes] + [q["origin"][1] + q["size"][1] for q in eyes]
         mid = round((min(ys) + max(ys)) / 2, 3) if ys else 16.0
-        g["bones"].append({"name": name.replace("_face", "_eyes"), "parent": name, "pivot": [0, mid, -4.5], "cubes": eyes})
+        lids = [q for q in eyes if q["uv"]["north"]["uv"][0] not in PUPIL_KINDS]
+        pupils = [q for q in eyes if q not in lids]
+        g["bones"].append({"name": name.replace("_face", "_eyes"), "parent": name, "pivot": [0, mid, -4.5], "cubes": lids})
+        if pupils:
+            g["bones"].append({"name": name.replace("_face", "_pupils"), "parent": name.replace("_face", "_eyes"), "pivot": [0, mid, -4.5], "cubes": pupils})
+    # his usual eyes: the same split, done in place so they look exactly as before
+    fe = next(b for b in g["bones"] if b["name"] == "friendly_eyes")
+    moved = [q for q in fe["cubes"] if q["uv"]["north"]["uv"][0] in PUPIL_KINDS]
+    if moved:
+        fe["cubes"] = [q for q in fe["cubes"] if q not in moved]
+        g["bones"].append({"name": "friendly_pupils", "parent": "friendly_eyes", "pivot": list(fe["pivot"]), "cubes": moved})
+    else:  # re-run: the pupils were split off before; keep that bone as it was
+        g["bones"].append(OLD_FRIENDLY_PUPILS[0])
     return data
 
 
@@ -101,9 +117,10 @@ def preview(data, out="/tmp/leafy_faces.png"):
     tmp = Path("/tmp/leafy_faces.geo.json"); json.dump(data, open(tmp, "w"))
     tex = anim.RES / "textures/entity/leafy_traveler.png"
     always_hidden = ["scared_face", "pack_peek"]
-    shots = [("friendly (today)", list(ALL_BONES))]
+    shots = [("friendly (today)", [b for b in ALL_BONES if b != "friendly_pupils"])]
     for f in FACES:
-        shots.append((f.replace("_face", ""), [x for x in ALL_BONES if x not in (f, f.replace("_face", "_eyes"))] + ["friendly_face", "friendly_eyes"]))
+        mine = (f, f.replace("_face", "_eyes"), f.replace("_face", "_pupils"))
+        shots.append((f.replace("_face", ""), [x for x in ALL_BONES if x not in mine] + ["friendly_face", "friendly_eyes"]))
     W = 260
     sheet = Image.new("RGBA", (W * len(shots), W + 22), (236, 232, 222, 255))
     d = ImageDraw.Draw(sheet)

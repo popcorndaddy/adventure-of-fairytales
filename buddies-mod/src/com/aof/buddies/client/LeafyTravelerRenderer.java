@@ -31,29 +31,166 @@ public class LeafyTravelerRenderer extends GeoEntityRenderer<LeafyTravelerEntity
         private static final String[] MOODS = {"sad", "nervous", "curious", "sleepy"};
 
         /**
-         * His face shows his mood: after the animations have posed him, the matching face set is shown and the others
-         * hidden. Happy keeps his usual face (it already reads as happy). Open-eyed mood faces blink on his own rhythm
-         * (every 3.5 to 5.5 s, a 4-tick blink); the sleepy face's eyes are already closed.
+         * His face shows his mood, and changes the way a face does: the old eyes close, the expression changes while
+         * they're shut, then the new eyes open and settle. The speed carries the feeling: nervous eyes snap open a
+         * little too wide, sad lids sink slowly, sleepy eyes drift shut. Times are in ticks, sampled every frame.
+         * Open-eyed mood faces also blink on his own rhythm (every 3.5 to 5.5 s).
          */
         @Override
         public void setCustomAnimations(LeafyTravelerEntity e, long id, software.bernie.geckolib.core.animation.AnimationState<LeafyTravelerEntity> st) {
             super.setCustomAnimations(e, id, st);
-            String face = e.moodFace();
-            boolean usual = face == null || face.isEmpty();
-            for (String m : MOODS) {
-                boolean on = m.equals(face);
-                getBone(m + "_face").ifPresent(b -> b.setHidden(!on));
-                getBone(m + "_eyes").ifPresent(b -> b.setHidden(!on));
+            float now = e.tickCount + st.getPartialTick();
+            String target = e.moodFace();
+            if (target == null) {                                        // hiding: the hide animations own his face
+                for (String m : MOODS) { hide(m + "_face", true); hide(m + "_eyes", true); }
+                e.faceShown = e.faceTarget = ""; e.faceChangeAt = -1;
+                return;
             }
-            if (face == null) return;                                   // hiding: the hide animations own his face
-            getBone("friendly_face").ifPresent(b -> b.setHidden(!usual));
-            getBone("friendly_eyes").ifPresent(b -> b.setHidden(!usual));
-            if (!usual && !face.equals("sleepy")) {
-                int period = 70 + Math.floorMod(e.getId() * 37, 41);   // his own blink rhythm
-                double t = (e.tickCount + st.getPartialTick()) % period;
-                float s = t < 1 ? (float) (1 - 0.9 * t) : t < 3 ? 0.1f : t < 4 ? (float) (0.1 + 0.9 * (t - 3)) : 1f;
-                getBone(face + "_eyes").ifPresent(b -> b.setScaleY(s));
+            if (!target.equals(e.faceTarget)) {
+                // a new mood: start closing, unless the eyes are already shut mid-change (then just open to the new face)
+                boolean shut = e.faceChangeAt >= 0 && now - e.faceChangeAt >= close(e.faceShown, e.faceTarget);
+                e.faceTarget = target;
+                e.faceChangeAt = shut ? now - close(e.faceShown, target) : now;
             }
+            float eyes = 1f;
+            if (e.faceChangeAt >= 0) {
+                float t = now - e.faceChangeAt, c = close(e.faceShown, e.faceTarget), o = open(e.faceTarget);
+                if (t < c) eyes = 1f - 0.92f * easeInQuad(t / c);        // closing: slow start, quick finish, like a lid
+                else {
+                    e.faceShown = e.faceTarget;
+                    float u = (t - c) / o;
+                    if (u >= 1) { e.faceChangeAt = -1; }
+                    else eyes = 0.08f + 0.92f * openCurve(u, overshoot(e.faceTarget));
+                }
+            }
+            String face = e.faceShown;
+            boolean usual = face.isEmpty();
+            float wince = wince(e, st.getPartialTick());                 // hurt: he screws his eyes shut, then opens them
+            eyes *= wince;
+            look(e, now, face, wince < 0.9f);
+            for (String m : MOODS) { boolean on = m.equals(face); hide(m + "_face", !on); hide(m + "_eyes", !on); }
+            hide("friendly_face", !usual);
+            hide("friendly_eyes", !usual);
+            if (usual) {
+                // his usual eyes are blinked by the animations: scale on top of what they set this frame
+                float k = eyes;
+                gaze("friendly_pupils", e, FRIENDLY_ROOM);
+                getBone("friendly_eyes").ifPresent(b -> {
+                    float y = b.getScaleY();
+                    float base = y == e.eyeWritten ? e.eyeBase : y;       // unchanged since our write: no animation touched it
+                    e.eyeBase = base; e.eyeWritten = base * k; b.setScaleY(e.eyeWritten);
+                });
+                return;
+            }
+            if (!face.equals("sleepy") && e.faceChangeAt < 0) eyes *= blink(e, now, face);
+            gaze(face + "_pupils", e, switch (face) { case "nervous" -> NERVOUS_ROOM; case "sad" -> SAD_ROOM; default -> CURIOUS_ROOM; });
+            float k = eyes;
+            getBone(face + "_eyes").ifPresent(b -> b.setScaleY(k));
+        }
+
+        /**
+         * Where he looks. His eyes glance on their own, in a way that fits how he feels: calm, they wander a little and
+         * come back to you; nervous, they dart about quickly; sad, they sink and drift slowly; curious, they settle on
+         * one side and stay. When a player is close and he isn't frightened, he mostly looks them in the eye (his head
+         * already turns toward them, so that's his pupils at centre). Each glance is a quick eased move, like a real eye.
+         */
+        private static void look(LeafyTravelerEntity e, float now, String face, boolean wincing) {
+            java.util.concurrent.ThreadLocalRandom r = java.util.concurrent.ThreadLocalRandom.current();
+            if (wincing) { e.gazeToX = e.gazeToY = 0; }
+            else if (now >= e.nextGlance) {
+                var me = net.minecraft.client.Minecraft.getInstance().player;
+                boolean near = me != null && me.distanceToSqr(e) < 25;
+                float x, y, wait, len;
+                switch (face) {
+                    case "nervous" -> { x = r.nextFloat(-1, 1); y = r.nextFloat(-0.6f, 0.6f); wait = r.nextFloat(6, 18); len = 1f; }
+                    case "sad" -> { x = r.nextFloat(-0.5f, 0.5f); y = r.nextFloat(-1f, -0.6f); wait = r.nextFloat(40, 90); len = 3.5f; }
+                    case "curious" -> { x = r.nextBoolean() ? 0.9f : -0.9f; y = 0.3f; wait = r.nextFloat(50, 100); len = 2f; }
+                    case "sleepy" -> { x = 0; y = 0; wait = 40; len = 3; }
+                    default -> {
+                        boolean contact = near ? r.nextFloat() < 0.7f : r.nextFloat() < 0.35f;
+                        x = contact ? 0 : r.nextFloat(-1, 1); y = contact ? 0 : r.nextFloat(-0.5f, 0.5f);
+                        wait = contact && near ? r.nextFloat(40, 90) : r.nextFloat(25, 70); len = 1.8f;
+                    }
+                }
+                e.gazeFromX = e.gazeX; e.gazeFromY = e.gazeY; e.gazeToX = x; e.gazeToY = y;
+                e.gazeAt = now; e.gazeLen = len; e.nextGlance = now + wait;
+            }
+            float u = Math.min(1f, (now - e.gazeAt) / e.gazeLen), q = 1f - (1f - u) * (1f - u);
+            e.gazeX = e.gazeFromX + (e.gazeToX - e.gazeFromX) * q;
+            e.gazeY = e.gazeFromY + (e.gazeToY - e.gazeFromY) * q;
+        }
+
+        /** How far each face's pupils can move inside its eyes (pixels: left, right, down, up), measured from the
+         *  model by tools/anim/leafy_face_sim.py and kept to 85% so they never touch the edge. His usual pupils sit
+         *  against one side by design, so they can only glance one way and down. */
+        private static final float[] FRIENDLY_ROOM = {-0.5f, 0f, -0.39f, 0f}, SAD_ROOM = {-0.39f, 0.39f, -0.06f, 0.2f},
+                NERVOUS_ROOM = {-0.6f, 0.6f, -0.51f, 0.72f}, CURIOUS_ROOM = {-0.49f, 0.15f, -0.31f, 0.15f};
+
+        private void gaze(String bone, LeafyTravelerEntity e, float[] room) {
+            float x = e.gazeX < 0 ? -e.gazeX * room[0] : e.gazeX * room[1];
+            float y = e.gazeY < 0 ? -e.gazeY * room[2] : e.gazeY * room[3];
+            getBone(bone).ifPresent(b -> { b.setPosX(x); b.setPosY(y); });
+        }
+
+        /**
+         * His blinks, which change with how he feels: calm, an ordinary blink every 3 to 5.5 s; nervous, quick blinks
+         * every 1.2 to 2.2 s, often doubled; sad, long heavy blinks; curious, rarely, because he's watching something.
+         */
+        private static float blink(LeafyTravelerEntity e, float now, String face) {
+            java.util.concurrent.ThreadLocalRandom r = java.util.concurrent.ThreadLocalRandom.current();
+            if (now >= e.nextBlink) {
+                e.blinkAt = now;
+                switch (face) {
+                    case "nervous" -> { e.blinkLen = 2.5f; e.doubleBlink = r.nextFloat() < 0.4f; e.nextBlink = now + r.nextFloat(24, 44); }
+                    case "sad" -> { e.blinkLen = 8f; e.doubleBlink = false; e.nextBlink = now + r.nextFloat(70, 130); }
+                    case "curious" -> { e.blinkLen = 4f; e.doubleBlink = false; e.nextBlink = now + r.nextFloat(100, 170); }
+                    default -> { e.blinkLen = 4f; e.doubleBlink = r.nextFloat() < 0.15f; e.nextBlink = now + r.nextFloat(60, 110); }
+                }
+            }
+            float t = now - e.blinkAt;
+            float v = lid(t, e.blinkLen);
+            if (e.doubleBlink) v = Math.min(v, lid(t - e.blinkLen - 1.5f, e.blinkLen));
+            return v;
+        }
+
+        /** One blink: the lid falls (40%), stays shut (20%), lifts (40%). */
+        private static float lid(float t, float len) {
+            if (t < 0 || t >= len) return 1f;
+            float a = len * 0.4f, b = len * 0.6f;
+            if (t < a) { float x = t / a; return 1f - 0.92f * x * x; }
+            if (t < b) return 0.08f;
+            float x = (t - b) / (len - b); return 0.08f + 0.92f * (1f - (1f - x) * (1f - x));
+        }
+
+        /** Hurt: he squeezes his eyes shut for a moment, then opens them again (hurtTime counts down from 10). */
+        private static float wince(LeafyTravelerEntity e, float partial) {
+            float h = e.hurtTime - partial;
+            if (h <= 0) return 1f;
+            if (h > 8) return 1f - 0.88f * (10 - h) / 2f;
+            if (h > 4) return 0.12f;
+            float x = (4 - h) / 4f; return 0.12f + 0.88f * x * x;
+        }
+
+        private void hide(String bone, boolean h) { getBone(bone).ifPresent(b -> b.setHidden(h)); }
+
+        /** Ticks for the old eyes to close. Already-closed sleepy eyes need none; falling asleep is slow. */
+        private static float close(String from, String to) {
+            if (from.equals("sleepy")) return 0.01f;
+            return switch (to) { case "nervous" -> 1.5f; case "curious" -> 2f; case "sad" -> 4f; case "sleepy" -> 7f; default -> 2.5f; };
+        }
+        /** Ticks for the new eyes to open. Sleepy eyes are a closed line already, so they just appear. */
+        private static float open(String to) {
+            return switch (to) { case "nervous" -> 2f; case "curious" -> 3f; case "sad" -> 5f; case "sleepy" -> 0.01f; default -> 3.5f; };
+        }
+        private static float overshoot(String to) {
+            return switch (to) { case "nervous" -> 0.14f; case "curious" -> 0.1f; case "" -> 0.05f; default -> 0f; };
+        }
+        private static float easeInQuad(float x) { return x * x; }
+        /** Opens fast and eases out, rising to 1 + over at 65% before settling back to 1. */
+        static float openCurve(float u, float over) {
+            if (over <= 0) return 1f - (1f - u) * (1f - u) * (1f - u);
+            if (u < 0.65f) { float v = u / 0.65f; return (1f + over) * (1f - (1f - v) * (1f - v)); }
+            float v = (u - 0.65f) / 0.35f; return 1f + over * (1f - v * v * (3f - 2f * v));
         }
     }
 

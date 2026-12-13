@@ -276,6 +276,15 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     public int getExpression() { return entityData.get(EXPRESSION); }
     int getMood() { return entityData.get(MOOD); }
 
+    /** Client-only face state for LeafyTravelerRenderer: the face on show, the one he's changing to, when the
+     *  change began, and the eye scale last written (to tell an animation's value from our own). */
+    public String faceShown = "", faceTarget = "";
+    public float faceChangeAt = -1, eyeWritten = Float.NaN, eyeBase = 1;
+    /** Client-only: where his eyes are looking (pupil offset in pixels), the glance in progress, and his next blink. */
+    public float gazeX, gazeY, gazeFromX, gazeFromY, gazeToX, gazeToY, gazeAt = -100, gazeLen = 2, nextGlance;
+    public float blinkAt = -100, blinkLen = 4, nextBlink = 40;
+    public boolean doubleBlink;
+
     /** Which face he wears (client): his mood and what he's doing. "" = his usual friendly face; null = hiding (the
      *  hiding animations choose the scared face themselves). */
     public String moodFace() {
