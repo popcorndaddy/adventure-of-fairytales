@@ -1,0 +1,33 @@
+// Bramble the Bunny Courier: delivers story letters and runs errands (scripted in courier/). Registered here for the
+// Book of Creatures; his errands stay scripted so story delivery can't be disturbed.
+{
+  "entity": "aof_buddies:bunny_courier",
+  "name": "Bunny Courier",
+  "family": "woodland",
+  "traits": {
+    "aggression": [0.0, 0.05], "passivity": [0.6, 0.8], "curiosity": [0.5, 0.8], "eagerness": [0.8, 1.0],
+    "sociability": [0.6, 0.9], "loyalty": [0.7, 0.9], "fearfulness": [0.3, 0.5], "playfulness": [0.5, 0.8]
+  },
+  "interpret": {},
+  "instincts": ["escape", "social_bonding"],
+  "emotions": ["excitement", "contentment", "fear", "affection"],
+  "needs": {},
+  "habitat": { "biomes": ["#minecraft:is_overworld"], "time": "any", "light": [0, 15], "elevation": [-64, 320],
+               "terrain": [], "rest": "", "discomfort": [], "enrichment": [] },
+  "diet": { "type": "herbivore", "primary": ["minecraft:carrot"], "secondary": [], "treats": ["minecraft:golden_carrot"], "favorites": [], "harmful": [], "taming": ["minecraft:carrot"] },
+  "social": { "structure": "solitary", "group": [1, 1], "hierarchy": false, "shares": [] },
+  "modules": [],
+  "capabilities": ["tamed_by_own_code"],
+  "guide": {
+    "description": "Bramble, a rabbit about one and a half blocks tall with a horn and a satchel. He runs up, blows his horn and hands over letters, then hurries off on his next errand.",
+    "danger": "harmless",
+    "role": "Messenger",
+    "activity": "Day and night",
+    "tame": "Feed him carrots.",
+    "bonding": "Once tamed he follows you, sits when told, and can be called with a Courier's Horn.",
+    "abilities": ["Delivers letters", "Turns in finished quests for you"],
+    "strengths": ["Fast"],
+    "weaknesses": [],
+    "facts": ["Blow a Courier's Horn and he comes running."]
+  }
+}

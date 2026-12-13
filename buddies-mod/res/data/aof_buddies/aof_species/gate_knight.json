@@ -1,0 +1,35 @@
+// Gate Knight: an ancient dark knight boss. His attacks are his own (GateKnightEntity); the mind adds memory of
+// challengers, focus on the biggest threat, and recognising someone who beat him before.
+{
+  "entity": "aof_buddies:gate_knight",
+  "name": "Gate Knight",
+  "family": "boss",
+  "traits": {
+    "aggression": [0.85, 1.0], "passivity": [0.0, 0.05], "curiosity": [0.1, 0.3], "eagerness": [0.6, 0.8],
+    "sociability": [0.0, 0.05], "independence": [0.9, 1.0], "confidence": [0.85, 1.0], "fearfulness": [0.0, 0.1],
+    "playfulness": [0.0, 0.05], "intelligence": [0.6, 0.8], "territoriality": [0.9, 1.0], "patience": [0.6, 0.9],
+    "adaptability": [0.4, 0.6], "trainability": [0.0, 0.05], "protectiveness": [0.7, 0.9], "loyalty": [0.8, 1.0]
+  },
+  "interpret": { "territoriality": "challenge" },
+  "instincts": ["territorial", "protective"],
+  "emotions": ["anger", "alertness", "confidence", "frustration", "anticipation", "satisfaction"],
+  "needs": {},
+  "habitat": { "biomes": ["#minecraft:is_overworld"], "time": "any", "light": [0, 15], "elevation": [-64, 320],
+               "terrain": [], "rest": "", "discomfort": [], "enrichment": [] },
+  "diet": { "type": "none", "primary": [], "secondary": [], "treats": [], "favorites": [], "harmful": [], "taming": [] },
+  "social": { "structure": "solitary", "group": [1, 1], "hierarchy": false, "shares": [] },
+  "modules": ["boss"],
+  "capabilities": [],
+  "guide": {
+    "description": "An ancient knight about eight blocks tall, still guarding a gate nobody remembers. He fights with a broken greatsword and a tower shield as tall as he is.",
+    "danger": "boss",
+    "role": "Gate guardian",
+    "activity": "Always",
+    "tame": "",
+    "bonding": "",
+    "abilities": ["Low sweep (about 5 blocks)", "Stomp: the ground heaves within 6 blocks", "Shield dash (about 10 blocks)", "Palm shockwave", "Tower shield blocks arrows and spells from the front"],
+    "strengths": ["600 health", "Magic barely hurts him", "At half health he kneels, calls up wither skeletons, then fights harder"],
+    "weaknesses": ["Slow to turn: his back and sides are open", "Shield only covers the front"],
+    "facts": ["He remembers the people who have fought him, and anyone who has beaten him before.", "With several attackers he turns on whoever is hurting him most."]
+  }
+}

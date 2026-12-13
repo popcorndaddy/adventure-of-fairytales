@@ -47,7 +47,7 @@ public final class SpeciesValidator {
         if (!DIET.contains(sp.diet.type())) err.add(id + ": diet.type must be one of " + new TreeSet<>(DIET));
         if (sp.habitat.lightMin() > sp.habitat.lightMax() || sp.habitat.lightMin() < 0 || sp.habitat.lightMax() > 15) err.add(id + ": habitat.light must be [min, max] inside 0..15");
         if (sp.habitat.yMin() > sp.habitat.yMax()) err.add(id + ": habitat.elevation must be [min, max]");
-        if (sp.guide.tame() != null && !sp.modules.contains("companion")) warn.add(id + ": guide says how to tame it but it has no companion module");
+        if (sp.guide.tame() != null && !sp.modules.contains("companion") && !sp.can("tamed_by_own_code")) warn.add(id + ": guide says how to tame it but it has no companion module");
         Set<String> behaviours = new HashSet<>();
         for (Behavior b : Modules.behaviorsFor(sp)) behaviours.add(b.id());
         behaviours.add("territory");

@@ -153,7 +153,7 @@ public final class SpeciesProfile {
         return j.get(k) instanceof Map<?, ?> m ? (Map<String, Object>) m : Map.of();
     }
 
-    private static String str(Map<String, Object> j, String k, String def) { return j.get(k) instanceof String s ? s : def; }
+    private static String str(Map<String, Object> j, String k, String def) { return j.get(k) instanceof String s && !s.isBlank() ? s : def; }   // blank = not given
 
     private static List<String> strs(Map<String, Object> j, String k) {
         if (!(j.get(k) instanceof List<?> l)) return List.of();

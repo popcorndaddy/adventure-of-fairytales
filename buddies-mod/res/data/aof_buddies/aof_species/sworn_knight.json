@@ -1,0 +1,35 @@
+// Sworn knights: hired swords. They follow the player who hired them and fight for them (their own goals); the
+// guardian module adds protecting the lord, backing off when badly hurt and remembering people.
+{
+  "entity": "aof_buddies:sworn_knight",
+  "name": "Sworn Knight",
+  "family": "knights",
+  "traits": {
+    "aggression": [0.4, 0.7], "passivity": [0.1, 0.3], "curiosity": [0.2, 0.5], "eagerness": [0.5, 0.8],
+    "sociability": [0.4, 0.7], "independence": [0.2, 0.5], "confidence": [0.6, 0.85], "fearfulness": [0.05, 0.25],
+    "playfulness": [0.1, 0.3], "intelligence": [0.5, 0.8], "territoriality": [0.1, 0.3], "patience": [0.5, 0.8],
+    "adaptability": [0.5, 0.8], "trainability": [0.6, 0.9], "protectiveness": [0.75, 1.0], "loyalty": [0.7, 1.0]
+  },
+  "interpret": {},
+  "instincts": ["protective"],
+  "emotions": ["anger", "fear", "alertness", "confidence", "contentment", "affection", "frustration", "protectiveness"],
+  "needs": {},
+  "habitat": { "biomes": ["#minecraft:is_overworld"], "time": "any", "light": [0, 15], "elevation": [-64, 320],
+               "terrain": [], "rest": "", "discomfort": [], "enrichment": [] },
+  "diet": { "type": "omnivore", "primary": [], "secondary": [], "treats": [], "favorites": [], "harmful": [], "taming": [] },
+  "social": { "structure": "solitary", "group": [1, 4], "hierarchy": true, "shares": ["danger"] },
+  "modules": ["guardian"],
+  "capabilities": ["tamed_by_own_code"],
+  "guide": {
+    "description": "A knight who will swear to you for pay. Once hired, they follow you and fight whatever attacks you.",
+    "danger": "low",
+    "role": "Hired sword",
+    "activity": "Day and night",
+    "tame": "Hire one with the payment they ask for.",
+    "bonding": "The longer they serve you, the more they trust you. They step in front of things that attack you.",
+    "abilities": ["Follows the player who hired them", "Fights for them"],
+    "strengths": ["Loyal", "Protective"],
+    "weaknesses": ["Has to be paid"],
+    "facts": ["A badly hurt knight steps back from the fight rather than dying for nothing."]
+  }
+}

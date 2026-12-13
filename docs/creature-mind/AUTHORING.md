@@ -26,7 +26,7 @@ action. Start from `TEMPLATE.json` in this folder, save it as `data/<namespace>/
 | 17 | `social.structure`, `group` | solitary, pair, family, herd, pack, colony, swarm or flock, and group size |
 | 18 | `social.shares` | The news it calls out to its own kind: danger, food, storage, home |
 | 19 | `modules` | The behaviour sets it has (below). Nothing is inherited by default |
-| 20 | `capabilities` | What its body can do (hide, sort, carry_backpack, fly, ...) |
+| 20 | `capabilities` | What its body can do (hide, sort, carry_backpack, fly, ...). `tamed_by_own_code` marks a creature tamed by its own code (hiring, carrots) rather than the companion module |
 | 21 | `weights` | Optional tuning of a behaviour's inputs (`territory.radius`, `stalk.players`) |
 | 22 | `guide.description` | One short paragraph for the book, written like a naturalist |
 | 23 | `guide.danger`, `role`, `activity` | harmless / low / moderate / high / deadly / boss, its role, when it's about |

@@ -222,6 +222,83 @@ public final class Modules {
                 }, m -> go("sort", null, 1.0, "sort")).ticks(200)));
     }
 
+    // ================================================================== bosses and guardians
+    static {
+        // ---------------- boss: the boss's own Java keeps every attack and its timing. The mind only chooses whom to
+        // fight, recognises challengers it has met before, and says when to reposition. The body decides how.
+        register("boss", sp -> List.of(
+                new Simple("focus", Tier.URGENT, m -> {
+                    Percept p = mostDangerous(m);
+                    return p == null ? 0 : 0.5 + 0.3 * Math.min(2, menace(m, p.id()));
+                }, m -> go("focus", idOf(mostDangerous(m)), 1, "focus")).ticks(40),
+                new Simple("challenge", Tier.URGENT, m -> {
+                    Percept p = returningChallenger(m);
+                    return p == null ? 0 : 0.95;
+                }, m -> go(m.species.verb(Trait.TERRITORIALITY, "challenge"), idOf(returningChallenger(m)), 0, "challenge")).ticks(40)
+                        .onResult((m, ok, now) -> { Percept p = returningChallenger(m); if (p != null) m.cooldown("challenge:" + p.id(), now, 24000); }),
+                new Simple("reposition", Tier.REFLEX, m -> {
+                    double hp = m.seen().fact("health", 1);
+                    long close = m.seen().of(Percept.Kind.PLAYER).stream().filter(p -> p.distance() < 6).count();
+                    return hp < 0.35 && close >= 3 ? 0.6 + (0.35 - hp) : 0;
+                }, m -> go("reposition", idOf(m.seen().nearest(Percept.Kind.PLAYER, 6)), 1.2, "reposition")).ticks(40)));
+
+        // ---------------- guardian: protects its lord; steps back from a fight it's losing, sooner against someone
+        // who has beaten it before. Its weapons and attack timing are its own.
+        register("guardian", sp -> List.of(
+                new Simple("protect", Tier.URGENT, m -> {
+                    if (m.owner() == null) return 0;
+                    Percept lord = m.seen().find(m.owner());
+                    Percept foe = m.seen().nearest(Percept.Kind.HOSTILE, 10);
+                    if (lord == null || lord.distance() > 12 || foe == null) return 0;
+                    return 0.6 + 0.4 * m.trait(Trait.PROTECTIVENESS) - 0.3 * m.feel(Emotion.FEAR);
+                }, m -> go("attack", idOf(m.seen().nearest(Percept.Kind.HOSTILE, 10)), 1.1, "protect")).ticks(30),
+                new Simple("retreat", Tier.REFLEX, m -> {
+                    Percept foe = nearestFoe(m, 8);
+                    if (foe == null) return 0;
+                    double hp = m.seen().fact("health", 1);
+                    var bond = foe.id() == null ? null : m.memory.relationships.get(foe.id());
+                    double wary = bond == null ? 0 : bond.fear;                 // someone who has beaten it before
+                    double line = 0.3 + 0.35 * wary;
+                    return hp < line ? 0.5 + (line - hp) + 0.3 * m.trait(Trait.FEARFULNESS) : 0;
+                }, m -> go("retreat", idOf(nearestFoe(m, 8)), 1.25, "retreat")).ticks(60)));
+    }
+
+    /** How dangerous someone has proven: what they did to it (fear) and how much of a rival they are. */
+    static double menace(Mind m, UUID who) {
+        var b = who == null ? null : m.memory.relationships.get(who);
+        return b == null ? 0 : b.fear + b.rivalry;
+    }
+
+    static Percept mostDangerous(Mind m) {
+        Percept best = null; double bestV = 0.3;
+        for (Percept p : m.seen().all()) {
+            if (p.kind() != Percept.Kind.PLAYER || p.distance() > 24) continue;
+            double v = menace(m, p.id());
+            if (v > bestV) { bestV = v; best = p; }
+        }
+        return best;
+    }
+
+    /** A player it remembers beating it, seen again and not yet challenged this encounter. */
+    static Percept returningChallenger(Mind m) {
+        for (Percept p : m.seen().of(Percept.Kind.PLAYER)) {
+            if (p.distance() > 24 || !m.ready("challenge:" + p.id())) continue;
+            for (var e : m.memory.episodes.all()) if (e.kind.equals("defeated_by") && p.id().equals(e.subject)) return p;
+        }
+        return null;
+    }
+
+    /** The nearest hostile, or a player it has learned to fear or resent. */
+    static Percept nearestFoe(Mind m, double within) {
+        Percept best = null;
+        for (Percept p : m.seen().all()) {
+            boolean foe = p.kind() == Percept.Kind.HOSTILE || p.kind() == Percept.Kind.BOSS
+                    || (p.kind() == Percept.Kind.PLAYER && p.id() != null && !p.id().equals(m.owner()) && m.regard(p.id()) < -0.1);
+            if (foe && p.distance() <= within && (best == null || p.distance() < best.distance())) best = p;
+        }
+        return best;
+    }
+
     // ------------------------------------------------------------------ helpers shared by modules
     /** The nearest interesting thing it hasn't looked at yet. */
     static Percept fresh(Mind m, double within) {

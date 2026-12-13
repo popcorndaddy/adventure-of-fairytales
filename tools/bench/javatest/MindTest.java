@@ -32,7 +32,7 @@ public class MindTest {
         check("lookup by entity", reg.forEntity("aof_buddies:cave_dweller").isPresent());
 
         species(); personality(); emotionsAndNeeds(); memory(); provenance(); persistence();
-        scenarios(); arbiter(); social(); guide(); classifier(); resolver(); learning(); bonds(); worldAndHabitat();
+        scenarios(); arbiter(); social(); guide(); classifier(); resolver(); learning(); bonds(); worldAndHabitat(); bossesAndKnights();
 
         System.out.println(pass + " passed, " + fail + " failed");
         if (fail > 0) System.exit(1);
@@ -158,6 +158,67 @@ public class MindTest {
         for (Trait x : Trait.values()) vals.put(x, base.get(x));
         vals.put(t, v); vals.put(t2, v2);
         return Mind.withPersonality(sp, new UUID(seed, seed), Personality.of(vals));
+    }
+
+    // bosses keep their own attacks; the mind gives them memory, focus and reactions. Knights protect and back off.
+    static void bossesAndKnights() {
+        SpeciesProfile gk = reg.get("aof_buddies:gate_knight").orElseThrow();
+        UUID p1 = new UUID(71, 1), p2 = new UUID(71, 2);
+        // two attackers: he turns on whoever is hurting him most
+        Mind boss = Mind.create(gk, new UUID(70, 1));
+        Perception two = world(Percept.of(Percept.Kind.PLAYER, p1, "player", 4), Percept.of(Percept.Kind.PLAYER, p2, "player", 3));
+        boss.perceive(two, 0);
+        for (int i = 0; i < 4; i++) boss.event(Event.of(Event.Kind.HURT, p1), 10 + i * 10);
+        boss.event(Event.of(Event.Kind.HURT, p2), 60);
+        Intent focus = run(boss, two, 70, 200);
+        check("a boss turns on whoever is hurting him most", focus.is("focus") && p1.equals(focus.target()), focus, boss.debugLine());
+
+        // someone who beat him before: recognised and challenged, once
+        Mind rematch = Mind.create(gk, new UUID(70, 2));
+        rematch.memory.relationships.adjust(p1, "player", 0, 0, 0, 0, 0.8);           // what the challenger records seed
+        rematch.memory.episodes.record("defeated_by", p1, 0, 1.0, -1.0, 0);
+        Intent hello = run(rematch, world(Percept.of(Percept.Kind.PLAYER, p1, "player", 10)), 100, 200);
+        check("a boss recognises someone who beat him before", hello.is("challenge") && p1.equals(hello.target()), hello, rematch.debugLine());
+        rematch.finish(true, 210);
+        Intent again = run(rematch, world(Percept.of(Percept.Kind.PLAYER, p1, "player", 10)), 220, 400);
+        check("and only challenges them once per encounter", !again.is("challenge"), again);
+
+        // badly hurt and surrounded: he repositions (his own dash or step back), he doesn't flee
+        Mind cornered = Mind.create(gk, new UUID(70, 3));
+        var b = Perception.builder().at(1).fact("health", 0.25).fact("players_near", 3);
+        for (int k = 0; k < 3; k++) b.see(Percept.of(Percept.Kind.PLAYER, new UUID(72, k), "player", 3));
+        Intent move = run(cornered, b.build(), 0, 100);
+        check("badly hurt and surrounded, a boss repositions", move.is("reposition"), move, cornered.debugLine());
+
+        // a sworn knight steps in when something comes at his lord
+        SpeciesProfile sworn = reg.get("aof_buddies:sworn_knight").orElseThrow();
+        Mind guard = Mind.create(sworn, new UUID(73, 1));
+        guard.event(Event.of(Event.Kind.TAMED, OWNER), 0);
+        Intent protect = run(guard, world(Percept.of(Percept.Kind.OWNER, OWNER, "player", 3),
+                Percept.of(Percept.Kind.HOSTILE, ZOMBIE, "minecraft:zombie", 5).withThreat(0.5)), 10, 120);
+        check("a sworn knight protects his lord", protect.is("attack") && ZOMBIE.equals(protect.target()), protect, guard.debugLine());
+
+        // badly hurt, a knight steps back from the fight
+        Mind hurtKnight = Mind.create(sworn, new UUID(73, 2));
+        var hb = Perception.builder().at(1).fact("health", 0.2).fact("players_near", 1);
+        hb.see(Percept.of(Percept.Kind.HOSTILE, ZOMBIE, "minecraft:zombie", 3).withThreat(0.5));
+        hurtKnight.event(Event.of(Event.Kind.HURT, ZOMBIE), 0);
+        Intent back = run(hurtKnight, hb.build(), 10, 120);
+        check("a badly hurt knight steps back", back.is("retreat"), back, hurtKnight.debugLine());
+
+        // a deserter who was beaten by someone is warier of them: he backs off sooner against them than anyone else
+        SpeciesProfile des = reg.get("aof_buddies:deserter").orElseThrow();
+        Mind wary = Mind.create(des, new UUID(74, 1));
+        for (int i = 0; i < 3; i++) wary.event(Event.of(Event.Kind.HURT, p1), i * 10);
+        var wb = Perception.builder().at(1).fact("health", 0.5).fact("players_near", 1);
+        wb.see(Percept.of(Percept.Kind.PLAYER, p1, "player", 4));
+        Intent w1 = run(wary, wb.build(), 100, 200);
+        Mind bold = Mind.create(des, new UUID(74, 1));
+        var bb = Perception.builder().at(1).fact("health", 0.5).fact("players_near", 1);
+        bb.see(Percept.of(Percept.Kind.PLAYER, p2, "player", 4));
+        Intent b1 = run(bold, bb.build(), 100, 200);
+        check("a deserter backs off from someone who beat him", w1.is("retreat"), w1, wary.debugLine());
+        check("but not from a stranger at the same health", !b1.is("retreat"), b1, bold.debugLine());
     }
 
     // discoveries, habitat, friends and reunions

@@ -1,0 +1,33 @@
+// Butterflies: ambient, flying. Their flight is their own (ButterflyEntity); this file registers them for the Book of
+// Creatures. The ground-based mind adapter isn't attached to flying ambient creatures.
+{
+  "entity": "aof_buddies:butterfly",
+  "name": "Butterfly",
+  "family": "woodland",
+  "traits": {
+    "aggression": [0.0, 0.0], "passivity": [0.9, 1.0], "curiosity": [0.3, 0.6], "fearfulness": [0.5, 0.8],
+    "sociability": [0.2, 0.5], "playfulness": [0.3, 0.6]
+  },
+  "interpret": {},
+  "instincts": ["prey", "escape"],
+  "emotions": ["fear", "contentment", "curiosity"],
+  "needs": {},
+  "habitat": { "biomes": ["#minecraft:is_forest", "minecraft:meadow", "minecraft:flower_forest"], "time": "day", "light": [8, 15],
+               "elevation": [50, 160], "terrain": ["grass"], "rest": "", "discomfort": ["dark"], "enrichment": ["flowers"] },
+  "diet": { "type": "herbivore", "primary": [], "secondary": [], "treats": [], "favorites": [], "harmful": [], "taming": [] },
+  "social": { "structure": "solitary", "group": [1, 3], "hierarchy": false, "shares": [] },
+  "modules": [],
+  "capabilities": ["fly"],
+  "guide": {
+    "description": "Small glowing butterflies that drift around the spot where they appeared and leave a faint shimmer behind them. Wild ones come in nine colours.",
+    "danger": "harmless",
+    "role": "Ambient",
+    "activity": "Day",
+    "tame": "",
+    "bonding": "",
+    "abilities": ["Glows softly"],
+    "strengths": [],
+    "weaknesses": ["Two health"],
+    "facts": ["The purple butterflies in the goddess garden never leave it."]
+  }
+}
