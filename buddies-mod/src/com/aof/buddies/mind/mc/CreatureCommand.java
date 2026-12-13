@@ -38,6 +38,20 @@ public final class CreatureCommand {
                         .executes(c -> view(c, "prefs"))))
                 .then(Commands.literal("seen").then(Commands.argument("target", net.minecraft.commands.arguments.EntityArgument.entity())
                         .executes(c -> view(c, "seen"))))
+                // for testing: /creature event <target> <fed|hurt|petted|gifted|startled|tamed> <detail> [source entity]
+                .then(Commands.literal("event").then(Commands.argument("target", net.minecraft.commands.arguments.EntityArgument.entity())
+                        .then(Commands.argument("kind", com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .then(Commands.argument("detail", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c -> {
+                            var e = net.minecraft.commands.arguments.EntityArgument.getEntity(c, "target");
+                            var m = e instanceof Mob mob ? MindHost.of(mob) : null;
+                            if (m == null) return fail(c.getSource());
+                            var kind = com.aof.buddies.mind.Event.Kind.valueOf(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "kind").toUpperCase(Locale.ROOT));
+                            String[] parts = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "detail").split(" ");
+                            java.util.UUID src = parts.length > 1 ? java.util.UUID.fromString(parts[1]) : null;
+                            m.event(com.aof.buddies.mind.Event.of(kind, src, "-".equals(parts[0]) ? null : parts[0]), e.level().getGameTime());
+                            c.getSource().sendSuccess(() -> Component.literal(kind + " given"), false);
+                            return 1;
+                        })))))
                 .then(Commands.literal("need")                       // for testing: /creature need <target> <need> <0..1>
                         .then(Commands.argument("target", net.minecraft.commands.arguments.EntityArgument.entity())
                         .then(Commands.argument("need", com.mojang.brigadier.arguments.StringArgumentType.word())

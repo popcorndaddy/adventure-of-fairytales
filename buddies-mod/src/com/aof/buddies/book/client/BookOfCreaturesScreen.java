@@ -29,6 +29,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeSet;
 import java.util.function.Consumer;
 
 /**
@@ -85,6 +86,9 @@ public class BookOfCreaturesScreen extends Screen {
     private final Map<ResourceLocation, Boolean> textures = new HashMap<>();
     private final List<Consumer<GuiGraphics>> after = new ArrayList<>();
     private int bx, by;
+    // search and filter: typed on the index's field-notes page; only what you've met can be found
+    private static String query = "", family = null;
+    private boolean typing;
 
     public BookOfCreaturesScreen(BookContents contents) {
         super(Component.literal("Book of Creatures"));
@@ -123,10 +127,38 @@ public class BookOfCreaturesScreen extends Screen {
             (s.level() > 0 ? known : unknown).add(s);
         }
         known.sort(Comparator.comparing(s -> s.page().title()));
-        for (SpeciesEntry s : known) out.add(new Row(s, null));
-        for (int i = 0; i < unknown.size(); i++) out.add(new Row(null, null));
+        for (SpeciesEntry s : known) if (matches(s)) out.add(new Row(s, null));
+        if (!filtering()) for (int i = 0; i < unknown.size(); i++) out.add(new Row(null, null));   // unmet: never found by search
         return out;
     }
+
+    private static boolean filtering() { return !query.isBlank() || family != null; }
+
+    /** Name, kind, role, danger: anything on the page's header and facts. Glimpsed creatures match only by kind. */
+    private static boolean matches(SpeciesEntry s) {
+        if (family != null && !family.equalsIgnoreCase(familyOf(s))) return false;
+        if (query.isBlank()) return true;
+        String q = query.toLowerCase(java.util.Locale.ROOT);
+        StringBuilder hay = new StringBuilder(s.page().title()).append(' ').append(s.page().subtitle());
+        for (String[] f : s.page().facts()) hay.append(' ').append(String.join(" ", f));
+        return hay.toString().toLowerCase(java.util.Locale.ROOT).contains(q);
+    }
+
+    /** The species' family as the book shows it ("Woodland"), or "" for a creature only glimpsed. */
+    private static String familyOf(SpeciesEntry s) { return s.level() > 1 || !"Glimpsed".equals(s.page().subtitle()) ? s.page().subtitle() : ""; }
+
+    /** The families of creatures met on this tab, for the filter line. */
+    private List<String> familiesHere() {
+        TreeSet<String> f = new TreeSet<>();
+        for (SpeciesEntry s : contents.species())
+            if (s.boss() == (tab == Tab.BOSSES) && s.level() > 0 && !familyOf(s).isBlank()) f.add(familyOf(s));
+        return new ArrayList<>(f);
+    }
+
+    private int[] searchRect() { return new int[]{bx + BookArt.TEXT_RIGHT[0] - 1, by + pageTop() + searchY - 3, W + 2, 12}; }
+    private int searchY = 90;
+    private final List<int[]> familyRects = new ArrayList<>();
+    private final List<String> familyNames = new ArrayList<>();
 
     /** Lays out the current tab. Called on opening, on a tab change and when the font changes (text widths change). */
     private void rebuild() {
@@ -374,12 +406,30 @@ public class BookOfCreaturesScreen extends Screen {
             draw(g, here == 1 ? "1 friend" : here + " friends", x0, y, BookArt.I2, Role.BODY);
             return;
         }
-        int met = 0;
-        for (Row r : rows) if (r.species() != null) met++;
-        draw(g, (tab == Tab.BOSSES ? "Seen " : "Met ") + met + " of " + rows.size(), x0, y, BookArt.I2, Role.BODY);
+        int met = 0, all = 0;
+        for (SpeciesEntry s : contents.species()) if (s.boss() == (tab == Tab.BOSSES)) { all++; if (s.level() > 0) met++; }
+        draw(g, (tab == Tab.BOSSES ? "Seen " : "Met ") + met + " of " + all, x0, y, BookArt.I2, Role.BODY);
         int x1 = x0 + W - 4;
         outline(g, x0, y + 10, x1, y + 13, BookArt.P3);
-        if (!rows.isEmpty() && met > 0) g.fill(x0 + 1, y + 11, x0 + 2 + (x1 - x0 - 2) * met / rows.size(), y + 13, BookArt.I1);
+        if (all > 0 && met > 0) g.fill(x0 + 1, y + 11, x0 + 2 + (x1 - x0 - 2) * met / all, y + 13, BookArt.I1);
+        // search: a written line you can type on
+        y += 22;
+        searchY = y - (by + pageTop());
+        String shown = query.isEmpty() && !typing ? "Search..." : query + (typing && (System.currentTimeMillis() / 500) % 2 == 0 ? "_" : "");
+        draw(g, shown, x0 + 1, y, query.isEmpty() && !typing ? BookArt.P3 : BookArt.I0, Role.BODY);
+        g.fill(x0, y + 9, x1, y + 10, typing ? BookArt.I1 : BookArt.P3);
+        // filter by family: the kinds you've met, as words to click
+        familyRects.clear(); familyNames.clear();
+        int fx = x0, fy = y + 15;
+        for (String f : familiesHere()) {
+            int w = width(f);
+            if (fx + w > x0 + W) { fx = x0; fy += 11; }
+            boolean on = f.equalsIgnoreCase(family == null ? "" : family);
+            draw(g, f, fx, fy, on ? BookArt.I1 : BookArt.I2, Role.BODY);
+            if (on) g.fill(fx, fy + 8, fx + w, fy + 9, BookArt.I1);
+            familyRects.add(new int[]{fx - 1, fy - 2, w + 2, 11}); familyNames.add(f);
+            fx += w + 6;
+        }
     }
 
     // ---------------------------------------------------------------- entries
@@ -594,6 +644,15 @@ public class BookOfCreaturesScreen extends Screen {
         if (spread > 0 && in(mx, my, new int[]{bx + 14, by + 143, BookArt.ARROW_PREV[2] + 4, BookArt.ARROW_PREV[3] + 4})) { turn(-1); return true; }
         if (spread < spreads.size() - 1 && in(mx, my, new int[]{bx + 227, by + 143, BookArt.ARROW_NEXT[2] + 4, BookArt.ARROW_NEXT[3] + 4})) { turn(1); return true; }
         Spread s = spreads.get(spread);
+        if (s.isIndex() && s.index() == 0 && tab != Tab.COMPANIONS) {
+            if (in(mx, my, searchRect())) { typing = true; return true; }
+            for (int i = 0; i < familyRects.size(); i++)
+                if (in(mx, my, familyRects.get(i))) {
+                    family = familyNames.get(i).equalsIgnoreCase(family == null ? "" : family) ? null : familyNames.get(i);
+                    spread = 0; rebuild(); pageSound(); return true;
+                }
+            typing = false;
+        }
         if (s.isIndex()) {
             int first = s.index() == 0 ? 0 : ROWS_PER_PAGE + (s.index() - 1) * 2 * ROWS_PER_PAGE;
             int perSpread = s.index() == 0 ? ROWS_PER_PAGE : 2 * ROWS_PER_PAGE;
@@ -613,8 +672,24 @@ public class BookOfCreaturesScreen extends Screen {
     }
 
     @Override
+    public boolean charTyped(char c, int mods) {
+        if (cover || tab == Tab.COMPANIONS || spreads.isEmpty() || !spreads.get(spread).isIndex()) return super.charTyped(c, mods);
+        if (c < ' ' || query.length() >= 20) return super.charTyped(c, mods);
+        typing = true;
+        query += c;
+        spread = 0; rebuild();
+        return true;
+    }
+
+    @Override
     public boolean keyPressed(int key, int scan, int mods) {
         if (cover && key != GLFW.GLFW_KEY_ESCAPE) { openCover(); return true; }
+        if (typing) {
+            if (key == GLFW.GLFW_KEY_BACKSPACE) { if (!query.isEmpty()) { query = query.substring(0, query.length() - 1); spread = 0; rebuild(); } return true; }
+            if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) { typing = false; return true; }
+            if (key == GLFW.GLFW_KEY_ESCAPE && !query.isEmpty()) { query = ""; typing = false; spread = 0; rebuild(); return true; }
+            if (key != GLFW.GLFW_KEY_LEFT && key != GLFW.GLFW_KEY_RIGHT && key != GLFW.GLFW_KEY_ESCAPE) return true;   // letters go to charTyped
+        }
         if (key == GLFW.GLFW_KEY_LEFT || key == GLFW.GLFW_KEY_PAGE_UP) { turn(-1); return true; }
         if (key == GLFW.GLFW_KEY_RIGHT || key == GLFW.GLFW_KEY_PAGE_DOWN) { turn(1); return true; }
         return super.keyPressed(key, scan, mods);
