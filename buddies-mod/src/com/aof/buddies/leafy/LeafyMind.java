@@ -61,11 +61,38 @@ public final class LeafyMind {
         if (i.is("greet") && !before.is("greet")) l.greetedAt = now;
         MindHost.timed(System.nanoTime() - t0);
         l.setExpression(m.expression());
+        express(l, m, i);
         // his owner just came back: even in the middle of a job he stops for a moment to wave
         if (m.reunitedAt() == now && l.getOwner() != null) {
             l.getLookControl().setLookAt(l.getOwner(), 30, 30);
             l.triggerAnim("main", "wave");
         }
+    }
+
+    /** What clients need to choose his animation: his mood (held 2 s so it never flickers), what he's doing, his pace. */
+    static void express(LeafyTravelerEntity l, Mind m, Intent i) {
+        int mood;
+        if (m.feel(Emotion.FEAR) > 0.3 || (m.feel(Emotion.ALERTNESS) > 0.6 && m.feel(Emotion.FEAR) > 0.15)) mood = LeafyTravelerEntity.NERVOUS;
+        else if (m.feel(Emotion.LONELINESS) > 0.45 || m.feel(Emotion.STRESS) > 0.5) mood = LeafyTravelerEntity.SAD;
+        else if (m.feel(Emotion.CONTENTMENT) > 0.5 || m.feel(Emotion.AFFECTION) > 0.5 || m.feel(Emotion.EXCITEMENT) > 0.45
+                || m.feel(Emotion.PLAYFULNESS) > 0.5) mood = LeafyTravelerEntity.HAPPY;
+        else mood = LeafyTravelerEntity.CALM;
+        if (mood != l.moodCandidate) { l.moodCandidate = mood; l.moodSince = l.tickCount; }
+        else if (l.tickCount - l.moodSince == 40 && l.getMood() != mood) {
+            l.setMood(mood);
+            var voice = switch (mood) {                         // he says how he feels once, when it changes
+                case LeafyTravelerEntity.HAPPY -> com.aof.buddies.BuddiesMod.LEAFY_HAPPY;
+                case LeafyTravelerEntity.NERVOUS -> com.aof.buddies.BuddiesMod.LEAFY_NERVOUS;
+                case LeafyTravelerEntity.SAD -> com.aof.buddies.BuddiesMod.LEAFY_SAD;
+                default -> null;
+            };
+            if (voice != null && !l.isHiding()) l.playSound(voice.get(), 0.6f, (float) (0.95 + 0.1 * l.getRandom().nextDouble()));
+        }
+        String a = i.action();
+        l.setActivity(a.startsWith("rest") ? LeafyTravelerEntity.RESTING
+                : (a.equals("peek") || a.equals("investigate") || a.equals("watch")) && (i.hasPlace() || i.target() != null) ? LeafyTravelerEntity.LOOKING
+                : a.equals("play") ? LeafyTravelerEntity.PLAYING : LeafyTravelerEntity.NONE);
+        l.setPace((float) (0.9 + 0.2 * m.trait(Trait.EAGERNESS)));
     }
 
     /** The mind wants him in his pack (replaces the fixed distance rules). */
@@ -231,6 +258,8 @@ public final class LeafyMind {
                         l.playSound(net.minecraft.sounds.SoundEvents.GENERIC_EAT, 0.6f, 1.3f);
                         l.heal(2);
                         m.event(Event.of(Event.Kind.FED, null, id), now);
+                        l.triggerAnim("main", "happy_hop");
+                        l.playSound(com.aof.buddies.BuddiesMod.LEAFY_CHIRP.get(), 0.6f, 1f);
                         done(m, true, now);
                     }
                 }

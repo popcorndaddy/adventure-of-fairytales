@@ -61,6 +61,16 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
             .thenLoop(A + "hidden_idle");
     private static final RawAnimation PEEK = RawAnimation.begin().then(A + "peek_out", software.bernie.geckolib.core.animation.Animation.LoopType.PLAY_ONCE);
     private static final RawAnimation SEARCH = RawAnimation.begin().thenLoop(A + "search_chest");
+    // expression (docs/animation-directive.md; authored in tools/anim/leafy_expression.py)
+    private static final RawAnimation HAPPY_IDLE = RawAnimation.begin().thenLoop(A + "happy_idle");
+    private static final RawAnimation SAD_IDLE = RawAnimation.begin().thenLoop(A + "sad_idle");
+    private static final RawAnimation NERVOUS_IDLE = RawAnimation.begin().thenLoop(A + "nervous_idle");
+    private static final RawAnimation CURIOUS = RawAnimation.begin().thenLoop(A + "curious");
+    private static final RawAnimation SKIP = RawAnimation.begin().thenLoop(A + "skip");
+    private static final RawAnimation SIT_AND_REST = RawAnimation.begin().thenPlay(A + "sit_down").thenLoop(A + "rest");
+    private static final RawAnimation STAND_UP = RawAnimation.begin().thenPlay(A + "stand_up");
+    private boolean clientResting;                // client: he's sitting (so leaving needs the stand-up first)
+    private int standUntil;
     static final int PEEK_TICKS = 56;              // peek_out is 2.75 s
     static final int HIDE_TICKS = 56;              // startled + crawling in (2.75 s): let it finish before peeking out
 
@@ -72,6 +82,13 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     private static final EntityDataAccessor<ItemStack> BACKPACK = SynchedEntityData.defineId(LeafyTravelerEntity.class, EntityDataSerializers.ITEM_STACK);
     /** His strongest feeling right now (Creature Mind), for clients: the Emotion's ordinal. */
     private static final EntityDataAccessor<Integer> EXPRESSION = SynchedEntityData.defineId(LeafyTravelerEntity.class, EntityDataSerializers.INT);
+    /** What clients need to pick his animation from his real state (see LeafyMind.express). */
+    private static final EntityDataAccessor<Integer> MOOD = SynchedEntityData.defineId(LeafyTravelerEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> ACTIVITY = SynchedEntityData.defineId(LeafyTravelerEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Float> PACE = SynchedEntityData.defineId(LeafyTravelerEntity.class, EntityDataSerializers.FLOAT);
+    public static final int CALM = 0, HAPPY = 1, SAD = 2, NERVOUS = 3;
+    public static final int NONE = 0, RESTING = 1, LOOKING = 2, PLAYING = 3;
+    int moodCandidate, moodSince;                 // server: a mood must hold 2 s before it shows (no flicker)
     long greetedAt;
     long heardUpTo;                                // the last social-board call he has heard
 
@@ -109,6 +126,9 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
         entityData.define(BACKPACK, ItemStack.EMPTY);
         entityData.define(CHARM, false);
         entityData.define(EXPRESSION, 0);
+        entityData.define(MOOD, CALM);
+        entityData.define(ACTIVITY, NONE);
+        entityData.define(PACE, 1f);
     }
 
     @Override
@@ -254,6 +274,20 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     }
 
     public int getExpression() { return entityData.get(EXPRESSION); }
+    int getMood() { return entityData.get(MOOD); }
+
+    /** Which face he wears (client): his mood and what he's doing. "" = his usual friendly face; null = hiding (the
+     *  hiding animations choose the scared face themselves). */
+    public String moodFace() {
+        if (getState() != FRIENDLY) return null;
+        int a = entityData.get(ACTIVITY);
+        if (a == RESTING) return "sleepy";
+        if (a == LOOKING) return "curious";
+        return switch (entityData.get(MOOD)) { case SAD -> "sad"; case NERVOUS -> "nervous"; default -> ""; };   // happy: his usual face
+    }
+    void setMood(int m) { if (entityData.get(MOOD) != m) entityData.set(MOOD, m); }
+    void setActivity(int a) { if (entityData.get(ACTIVITY) != a) entityData.set(ACTIVITY, a); }
+    void setPace(float p) { if (Math.abs(entityData.get(PACE) - p) > 0.005f) entityData.set(PACE, p); }
     void setExpression(com.aof.buddies.mind.Emotion e) { if (e != null && entityData.get(EXPRESSION) != e.ordinal()) entityData.set(EXPRESSION, e.ordinal()); }
 
     @Override public boolean isImmobile() { return super.isImmobile() || isHiding(); }
@@ -302,6 +336,8 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
                         String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(held.getItem())));
                 playSound(SoundEvents.GENERIC_EAT, 0.6f, 1.3f);
                 if (level() instanceof ServerLevel sl) sl.sendParticles(ParticleTypes.HEART, getX(), getY() + 1.1, getZ(), 2, 0.25, 0.15, 0.25, 0);
+                triggerAnim("main", "happy_hop");                                   // a little hop of thanks
+                playSound(com.aof.buddies.BuddiesMod.LEAFY_CHIRP.get(), 0.6f, 1f);
             }
             return InteractionResult.sidedSuccess(client);
         }
@@ -399,11 +435,22 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "main", 4, state -> {
             int st = getState();
+            int activity = entityData.get(ACTIVITY);
+            // sitting: sit down once, rest; when anything else is wanted, stand up first (never a snap out of the seat)
+            if (activity == RESTING && st == FRIENDLY && !state.isMoving() && !isWorking()) { clientResting = true; return state.setAndContinue(SIT_AND_REST); }
+            if (clientResting) { clientResting = false; standUntil = tickCount + 16; }
+            if (tickCount < standUntil) return state.setAndContinue(STAND_UP);
             if (st == HIDDEN) return state.setAndContinue(HIDE);
             if (st == PEEKING) return state.setAndContinue(PEEK);
             if (isWorking()) return state.setAndContinue(SEARCH);
-            return state.setAndContinue(state.isMoving() ? WALK : IDLE);
-        }).triggerableAnim("wave", RawAnimation.begin().thenPlay(A + "friendly_wave"))
+            if (state.isMoving()) return state.setAndContinue(activity == PLAYING ? SKIP : WALK);
+            if (activity == LOOKING) return state.setAndContinue(CURIOUS);
+            return state.setAndContinue(switch (entityData.get(MOOD)) {
+                case HAPPY -> HAPPY_IDLE; case SAD -> SAD_IDLE; case NERVOUS -> NERVOUS_IDLE; default -> IDLE;
+            });
+        }).setAnimationSpeedHandler(l -> (double) l.entityData.get(PACE))    // each Leafy at his own pace (eagerness)
+          .triggerableAnim("wave", RawAnimation.begin().thenPlay(A + "friendly_wave"))
+          .triggerableAnim("happy_hop", RawAnimation.begin().thenPlay(A + "happy_hop"))
           .triggerableAnim("open_chest", RawAnimation.begin().thenPlay(A + "open_chest")));
     }
 
@@ -412,7 +459,9 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     private OrganizeChestsGoal organizeGoal;
     public String debugState() {
         var mind = LeafyMind.mind(this);
-        return (mind == null ? "" : "mind=" + mind.intent().action() + " ") + "mode=" + getMode() + " tame=" + isTame() + " hiding=" + isHiding() + " sit=" + isOrderedToSit() + " insit=" + isInSittingPose()
+        return (mind == null ? "" : "mind=" + mind.intent().action() + " ") + "mood=" + new String[]{"calm", "happy", "sad", "nervous"}[getMood()]
+                + " activity=" + new String[]{"none", "resting", "looking", "playing"}[entityData.get(ACTIVITY)] + String.format(java.util.Locale.ROOT, " pace=%.2f ", entityData.get(PACE))
+                + "mode=" + getMode() + " tame=" + isTame() + " hiding=" + isHiding() + " sit=" + isOrderedToSit() + " insit=" + isInSittingPose()
                 + " backpack=" + !getBackpack().isEmpty() + " goals=" + goalSelector.getRunningGoals().map(g -> g.getGoal().getClass().getSimpleName()).toList()
                 + " | " + (organizeGoal == null ? "-" : organizeGoal.debug());
     }

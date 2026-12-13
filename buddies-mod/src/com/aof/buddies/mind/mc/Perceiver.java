@@ -89,7 +89,7 @@ public final class Perceiver {
         long now = level.getGameTime();
         var when = SPOTTED.computeIfAbsent(self, k -> new java.util.HashMap<>());
         var kinds = SPOTTED_KIND.computeIfAbsent(self, k -> new java.util.HashMap<>());
-        for (int i = 0; i < 20; i++) {                       // a few random glances around it each look
+        for (int i = 0; i < 64; i++) {                       // quick glances around it each look (a block read each: cheap)
             var p = self.blockPosition().offset(r.nextInt(17) - 8, r.nextInt(5) - 2, r.nextInt(17) - 8);
             long at = p.asLong();
             if (when.containsKey(at) || mind.noticed(at) || !level.isLoaded(p)) continue;

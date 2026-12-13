@@ -29,6 +29,12 @@ public class BuddiesMod {
     public static final DeferredRegister<net.minecraft.sounds.SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, MODID);
     public static final RegistryObject<net.minecraft.sounds.SoundEvent> COURIER_HORN = SOUNDS.register("courier_horn",
             () -> net.minecraft.sounds.SoundEvent.createVariableRangeEvent(new ResourceLocation(MODID, "courier_horn")));
+    // Leafy's voice: vanilla sounds re-pitched for a small creature (referenced, not copied), played from his real state
+    public static final RegistryObject<net.minecraft.sounds.SoundEvent> LEAFY_CHIRP = sound("leafy.chirp"), LEAFY_HAPPY = sound("leafy.happy"),
+            LEAFY_NERVOUS = sound("leafy.nervous"), LEAFY_SAD = sound("leafy.sad");
+    private static RegistryObject<net.minecraft.sounds.SoundEvent> sound(String n) {
+        return SOUNDS.register(n, () -> net.minecraft.sounds.SoundEvent.createVariableRangeEvent(new ResourceLocation(MODID, n)));
+    }
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
     /** The Bunny Courier: a little companion, about a block and a half tall with his ears. */
