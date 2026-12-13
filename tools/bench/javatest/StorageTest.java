@@ -133,6 +133,40 @@ public class StorageTest {
         check("storage in an unloaded chunk doesn't hold up the others", next.size() == 1 && next.get(0).id().equals(s2.id()), next);
         check("it keeps to one dimension", bg.stalest("minecraft:the_nether", 3000, 10).isEmpty());
 
+        // storerooms: drawn by hand as joined boxes, shared by everyone; chests are marked one by one
+        Storerooms sr = new Storerooms();
+        int r1 = sr.addBox(0, 60, 0, 9, 63, 7, null);
+        check("a first box makes Storeroom 1", r1 > 0 && sr.room(r1).name().equals("Storeroom 1"), sr.rooms());
+        check("a spot inside the box is in that room", Integer.valueOf(r1).equals(sr.roomAt(5, 61, 3)));
+        check("a spot just outside isn't", sr.roomAt(10, 61, 3) == null && sr.roomAt(5, 64, 3) == null);
+        int stairs = sr.addBox(10, 60, 2, 13, 66, 3, null);
+        check("a box drawn against a room joins it (the room plus its stairwell)", stairs == r1 && sr.room(r1).boxes().size() == 2
+                && Integer.valueOf(r1).equals(sr.roomAt(12, 65, 2)), sr.rooms());
+        int r2 = sr.addBox(15, 60, 0, 20, 63, 5, null);
+        check("a box one block away (a wall between) is a new room", r2 != r1 && sr.room(r2).name().equals("Storeroom 2"), sr.rooms());
+        check("a box can't overlap another room, so rooms never spill into each other", sr.addBox(19, 60, 0, 25, 63, 5, r1) == -1
+                && sr.room(r1).boxes().size() == 2, sr.rooms());
+        check("a box can be added to a chosen room", sr.addBox(30, 60, 0, 32, 62, 2, r2) == r2 && Integer.valueOf(r2).equals(sr.roomAt(31, 61, 1)));
+        check("an oversized box is refused", sr.addBox(0, 0, 0, Storerooms.MAX_SIDE, 5, 5, null) == -1);
+        sr.rename(r2, "Kitchen");
+        check("a room can be renamed", sr.room(r2).name().equals("Kitchen"));
+        check("a misclicked box can be removed", sr.removeBox(r2, 1) && sr.roomAt(31, 61, 1) == null);
+        sr.merge(r2, r1);
+        check("two rooms can be merged", sr.room(r2) == null && Integer.valueOf(r1).equals(sr.roomAt(17, 61, 2)), sr.rooms());
+        check("removing a room's last box removes the room", sr.removeBox(r1, 0) && sr.removeBox(r1, 0) && sr.removeBox(r1, 0) && sr.room(r1) == null, sr.rooms());
+        int r3 = sr.addBox(0, 60, 0, 3, 62, 3, null);
+        check("numbers aren't reused confusingly: the next room is Storeroom 3", sr.room(r3).name().equals("Storeroom 3"), sr.rooms());
+        long cp = (1L << 40) | 5;
+        check("marking a chest", sr.toggleMark(cp) && sr.isMarked(cp));
+        check("marking it again unmarks it", !sr.toggleMark(cp) && !sr.isMarked(cp));
+        sr.toggleMark(cp);
+        Storerooms back3 = Storerooms.load(sr.save());
+        check("rooms and marks are saved with the world", back3.isMarked(cp) && back3.room(r3) != null && back3.room(r3).name().equals("Storeroom 3")
+                && Integer.valueOf(r3).equals(back3.roomAt(1, 61, 1)) && back3.addBox(50, 60, 50, 52, 62, 52, null) != r3
+                && back3.room(back3.roomAt(51, 61, 51)).name().equals("Storeroom 4"), back3.rooms());
+        sr.unmark(cp);
+        check("a broken chest is unmarked", !sr.isMarked(cp));
+
         System.out.println(pass + " passed, " + fail + " failed");
         if (fail > 0) System.exit(1);
     }
