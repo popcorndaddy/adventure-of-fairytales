@@ -55,5 +55,11 @@ say([f"setblock {EMPTY[0]} {Y} {EMPTY[2]} minecraft:air", f"setblock {CR[0]} {Y}
 time.sleep(45)
 cr = held(*CR)
 check("goat_horn" in cr, f"no empty chest left: what nothing resembles waits in the crate ({cr})")
+# what the ledger is sent: each marked chest and what it's for, in the picker's words; lessons
+say([f"storage purpose {PLANTS[0]} {Y} {PLANTS[2]} category farming", f"leafy teach minecraft:bread {STONE[0]} {Y} {STONE[2]}"])
+led = run([f"execute positioned {X} {Y} {Z} run storage ledger"])[0]
+print("  ledger:", led.strip()[:300])
+check("Logs tone 0" in led and "Plants and farming tone 0" in led and "Mostly" in led, "the ledger lists the chests with what each is for")
+check("lesson Bread in" in led, "and what Leafy learned, by name")
 say(["kill @e[type=aof_buddies:leafy_traveler]", "storage marks clear", "forceload remove all"])
 sys.exit(1 if fails else 0)

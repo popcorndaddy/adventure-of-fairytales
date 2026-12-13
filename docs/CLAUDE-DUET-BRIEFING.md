@@ -1,6 +1,9 @@
 # Briefing for Claude Duet (and any Claude working on this pack)
 
-Compiled 12 Dec 2026 from the owner's standing rules, the repo and the working notes. Read this first, then the docs it
+**Before anything else, read `docs/SYNC-BOARD.md`**: it says who owns which task and which files, and how we
+share branches and the owner's PC. Then read this.
+
+Compiled 12 Dec 2026 (updated 13 Dec) from the owner's standing rules, the repo and the working notes. Read this first, then the docs it
 points to. Where this file and the owner disagree, the owner wins; where it and a newer handoff note disagree, the newer
 note wins.
 
@@ -15,6 +18,8 @@ note wins.
 - **Owner's PC instance:** `C:\Users\Colten\curseforge\minecraft\Instances\Adventures of Fairytale (1)`.
   `AOF TEST` is a separate test instance. Players update with `Update Pack.bat` (runs `overrides/aof-update.ps1`).
 - **Maps:** Xaero's Minimap and World Map (FTB Chunks' map must never show instead).
+- **Installed on the PC (13 Dec):** Buddies 1.30.0, Industry 1.1.3, Mystical Bees 1.1.5. Main installs next:
+  Buddies 1.31.0 and Industry 1.1.4.
 
 ## 2. Standing rules (owner)
 1. **Writing: explain it like a Minecraft mod.** Medieval setting or not, every mod in this pack is a Minecraft mod and
@@ -46,12 +51,19 @@ note wins.
     eyes that glance, meet yours and wince; see `LeafyTravelerRenderer.Model`), his voice, body language, behaviour
     and how text talks about him. Anyone can open his backpack or upgrade it, not only his main owner. His usual
     face already reads as happy, so happiness shows in his body, not a separate face.
+16. **Do as told** (owner, 13 Dec, his words): "you need to do as you're told and follow the prompts directly as they
+    make sense, don't assume and guess and make executive decisions on your own. If you are unsure, ask me before you
+    make a choice on your own."
+17. **Delete, don't keep** (owner, 13 Dec): old or replaced systems and leftover unused code and files are deleted
+    outright, not kept "just in case". Things in the Recycle Bin that belong to the pack are erased too.
+18. **Simple, never overwhelming** (owner, 13 Dec): systems should be fun, interactive and worked towards, and may be a
+    little involved, but they must never be confusing or overwhelming.
 
 ## 3. Our mods
 | Mod | Folder | Notes |
 |---|---|---|
-| AOF: Buddies and Bosses (`aof_buddies`) | `buddies-mod/` | Bunny Courier Bramble, Leafy Traveler, Gate Knight, Ancient Gatekeeper, Withered Sentinel, classes ("Choose Your Path"), stamps, Creature Mind, Book of Creatures. 1.27.5 released; 1.28.0 on the branch. |
-| AOF: Storage and Industry (`aof_industry`) | `industry-mod/` | Sorting Crate (4 tiers, channels, tuning fork), Mechanical Press, Hearth Smelter, upgrades, Emberbrass / Steel / Runesteel / Moonsilver. 1.2.0 on the branch. |
+| AOF: Buddies and Bosses (`aof_buddies`) | `buddies-mod/` | Bunny Courier Bramble, Leafy Traveler, Gate Knight, Ancient Gatekeeper, Withered Sentinel, classes ("Choose Your Path"), stamps, Creature Mind, Book of Creatures. 1.30.0 installed; 1.31.0 (simplified storage plus the ledger) on `creature-mind-integration`. |
+| AOF: Storage and Industry (`aof_industry`) | `industry-mod/` | Sorting Crate (4 tiers, channels, tuning fork), Mechanical Press, Hearth Smelter, upgrades, Emberbrass / Steel / Runesteel / Moonsilver. 1.1.4 = 1.1.3 plus the crate's waiting lamp. The source folder holds unreleased, unapproved 1.2.0 Phase 1 work (motion, hinged lid): it goes into the #190 redesign, not into a release on its own. |
 | Mystical Bees (`mysticalbees`) | `mysticalbees-mod/` | Mystical Agriculture + Productive Bees add-on ending in Stormforged gear (the strongest gear in the pack). Full redesign planned after Storage and Industry. |
 
 Build without Gradle: `tools/build_mod.sh <mod-dir> <out.jar>` (toolchain in `gk_tc`; Buddies needs `EXTRA_CP` with
@@ -74,6 +86,18 @@ from `tools/industry_data/gen.py`.
 ### Leafy Traveler and the Creature Mind
 - Leafy is a home quartermaster: dump a haul into a Sorting Crate and he sorts it into the right chests. He learns only
   from deliberate player moves, never from messy existing chests.
+- **Storage, as simplified on 13 Dec (final, owner's decisions):** no rooms, networks, overflow chests or lesson scopes
+  (all deleted). Sneak-use the staff on a chest to mark or unmark it; while the staff is held, marked chests show a thin
+  white outline. Everything is shared by all players. A chest's purpose is optional: an item frame, or the ledger.
+  Leafy thinks like a player, not a sorting machine. He places things by lessons and labels, then a shape chest, then
+  the chest for the item's kind (the one with that exact item, then the one most like it, then the nearest), then what
+  it most resembles (bamboo goes with the plants), then a related kind or family, and only as the last resort an empty
+  chest; otherwise it waits in the crate. A full chest spills into the nearby chest most like it. From the crate he
+  takes items with a known place first. Nearby players get a message when items are left behind, and the crate's last
+  gauge lamp breathes amber while items wait. Design: `docs/superpowers/specs/2026-12-13-storage-index-design.md` §9.
+- **Storage Ledger** (one page, approved mock-ups `dev/storage_ledger/`): sneak-use the staff in the air or on a
+  non-chest. Left page: your chests and what each is for. Right page: what Leafy learned (Forget), or the chosen chest
+  (What it's for, Rename, Unmark), or the "What is it for?" list.
 - He has a main owner (staff commands), but **anyone can feed him, open his backpack, or give him a new or upgraded one**.
 - Modes on the staff: Follow, Stay, Organize, Free. Organizing, he works across 32 blocks but idles by his chests;
   Free, he wanders and leaves chests alone.
@@ -90,7 +114,13 @@ from `tools/industry_data/gen.py`.
 - **Book text follows `docs/writing-standard.md`.** Guide pages explain plainly; letters and journals can have voice
   but read naturally.
 
-## 5. Open work, in the owner's order (12 Dec 2026)
+## 5. Open work (13 Dec 2026): see `docs/SYNC-BOARD.md` for owners
+The owner's latest order (13 Dec, 12:49): finish the ledger and the crate lamp, then the **full redesign and proper
+rebuild of Storage and Industry** (follow its original prompt exactly; fun, interactive, worked towards, simple, never
+overwhelming), a **new crafting recipe for the Traveler's Staff**, a **redesign of Bramble's horn** with the new icon
+skills, and a **quality pass**: redo any block or item, in any of our mods, below the current standard.
+
+Earlier list (12 Dec), still standing after those:
 1. Finish Storage and Industry (redesign under full authority, then the remaining Phase 1 tasks and later phases).
 2. Finish the Adventure Book in the Book of Creatures style.
 3. Leafy redesign and the Creature Mind (step 6: move hiding and following into the mind behind a switch).

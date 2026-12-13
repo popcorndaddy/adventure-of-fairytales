@@ -30,6 +30,15 @@ public class TravelerStaffItem extends Item {
         return InteractionResult.SUCCESS;
     }
 
+    /** Sneak-use in the air: the Storage Ledger. */
+    @Override
+    public net.minecraft.world.InteractionResultHolder<ItemStack> use(net.minecraft.world.level.Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!player.isShiftKeyDown()) return net.minecraft.world.InteractionResultHolder.pass(stack);
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) com.aof.buddies.leafy.ledger.LedgerServer.open(sp);
+        return net.minecraft.world.InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+    }
+
     /** Show a Sorting Crate to your Leafys: use the staff on it, and every tamed Leafy of yours within 32 blocks remembers it. */
     @Override
     public InteractionResult onItemUseFirst(ItemStack stack, net.minecraft.world.item.context.UseOnContext c) { return useOn(c); }
@@ -39,10 +48,10 @@ public class TravelerStaffItem extends Item {
         var level = c.getLevel();
         Player who = c.getPlayer();
         if (who != null && who.isShiftKeyDown()) {
-            // storage (owner, 13 Dec): sneak-use on a chest marks or unmarks it
-            if (com.aof.buddies.mind.storage.mc.StorageAdapters.of(level.getBlockEntity(c.getClickedPos())) == null) return InteractionResult.PASS;
+            // storage (owner, 13 Dec): sneak-use on a chest marks or unmarks it; anywhere else opens the ledger
             if (level.isClientSide) return InteractionResult.SUCCESS;
-            StoreroomTool.toggleMark((net.minecraft.server.level.ServerLevel) level, c.getClickedPos(), who);
+            if (!StoreroomTool.toggleMark((net.minecraft.server.level.ServerLevel) level, c.getClickedPos(), who)
+                    && who instanceof net.minecraft.server.level.ServerPlayer sp) com.aof.buddies.leafy.ledger.LedgerServer.open(sp);
             return InteractionResult.CONSUME;
         }
         if (!CrateFaces.isCrate(level.getBlockEntity(c.getClickedPos()))) return InteractionResult.PASS;

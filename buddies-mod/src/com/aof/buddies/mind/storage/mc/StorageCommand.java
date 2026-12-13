@@ -88,6 +88,14 @@ public final class StorageCommand {
                     ctx.getSource().sendSuccess(() -> Component.literal(msg == null ? "refused" : msg), false);
                     return msg == null ? 0 : 1;
                 }))))
+                .then(Commands.literal("ledger").executes(ctx -> {
+                    var v = com.aof.buddies.leafy.ledger.LedgerServer.view(ctx.getSource().getLevel(), BlockPos.containing(ctx.getSource().getPosition()), net.minecraft.world.item.ItemStack.EMPTY);
+                    StringBuilder sb = new StringBuilder(v.chests.size() + " chests");
+                    for (var c : v.chests) sb.append(" | ").append(c.name()).append(": ").append(c.what()).append(" tone ").append(c.tone());
+                    for (var l : v.lessons) sb.append(" | lesson ").append(l.what()).append(" in ").append(l.to());
+                    ctx.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
+                    return v.chests.size();
+                }))
                 .then(Commands.literal("reservations").executes(ctx -> {
                     var level = ctx.getSource().getLevel();
                     var d = StorageIndexData.get(level);
