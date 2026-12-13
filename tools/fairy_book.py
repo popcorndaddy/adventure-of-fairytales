@@ -78,9 +78,10 @@ def text_pages(text, first=12, rest=15):
     return [{"type": "patchouli:text", "text": p} for p in pages]
 
 ENTRIES = []
-def entry(cat, eid, name, icon, text, extra=(), maps=(), sort=0):
+def entry(cat, eid, name, icon, text, extra=(), maps=(), sort=0, lead=()):
+    # lead: pages shown before the text (a creature at the top of its entry, like the Book of Creatures)
     e = {"name": name, "icon": icon, "category": f"patchouli:{cat}", "sortnum": sort, "read_by_default": True,
-         "pages": text_pages(text) + list(extra)}
+         "pages": list(lead) + text_pages(text) + list(extra)}
     if maps: e["extra_recipe_mappings"] = {m: 0 for m in maps}
     ENTRIES.append((cat, eid, e))
 def spot(item, text=''):
@@ -636,6 +637,63 @@ entry('bosses', 'others', 'Other Bosses', 'twilightforest:lich_tower_miniature_s
 The Twilight Forest's bosses, the Dead King, the Soulslike lords, the Wither and the Warden all have something you'll need. Some of them can be fought again.
 """, sort=6)
 
+# ---------------------------------------------------------------- our own bosses (AOF: Buddies and Bosses)
+def creature(entity, name, text='', scale=None):
+    p = {"type": "patchouli:entity", "entity": entity, "name": name, "text": text}
+    if scale: p["scale"] = scale
+    return p
+entry('bosses', 'gatekeeper', 'Ancient Gatekeeper', 'aof_buddies:gatekeeper_spawn_egg', """
+Every End portal has a guardian. The $(l)Ancient Gatekeeper$() sleeps in front of the frame and wakes when he sees you. Until he is beaten, no eye can be placed in that portal.
+
+$(li)300 health. He smashes, sweeps and swings all four arms at once.
+$(li)He blocks arrows and spells, but a heavy hit staggers him.
+$(li)From a distance he plants his sword and pulls you in, then bursts.
+$(li)At half health he enrages and moves faster.
+
+He only fights players and never breaks blocks.
+""", sort=7, lead=[creature('aof_buddies:gatekeeper', 'The Ancient Gatekeeper', 'Drops netherite, diamonds, echo shards and sometimes a Totem of Undying.', 0.35)])
+entry('bosses', 'sentinel', 'Withered Sentinel', 'minecraft:obsidian', """
+Light a new Nether portal and, two seconds later, the $(l)Withered Sentinel$() steps out of it. He kneels until a player comes within 16 blocks, then wakes.
+
+$(li)300 health. A long two-handed sweep, and a palm push that throws a shockwave in a cone.
+$(li)In his second phase he also stomps and dashes at whoever is furthest away.
+
+He comes once per portal. Relighting a portal in the same place won't bring him back.
+""", sort=8, lead=[creature('kubejs:withered_sentinel', 'The Withered Sentinel', '', 0.4)])
+entry('bosses', 'gateknight', 'The Gate Knight', 'aof_buddies:gate_knight_spawn_egg', """
+An ancient dark knight about eight blocks tall, with 600 health and a tower shield.
+
+$(li)He cuts low across his front, stomps the ground, charges behind his shield and throws you back with an open palm.
+$(li)While his shield is up, arrows, spells and blows from the front don't land.
+$(li)At half health he kneels, can't be hurt, and nine wither skeletons rise. When they are all dead he stands and fights faster and harder.
+
+Magic barely scratches him.
+""", sort=9, lead=[creature('aof_buddies:gate_knight', 'The Gate Knight', '', 0.3)])
+
+# ---------------------------------------------------------------- knights (villages chapter)
+entry('villages', 'knights', 'Knights', 'minecraft:iron_sword', """
+Knights of the old kingdom camp out in the wild. There are three kinds:
+
+$(li)$(l)Errant knights$() give bounties: kill so many of something, or bring so much of something. Any errant knight pays out.
+$(li)$(l)Sworn swords$() can be hired for 16 emeralds. Talk to one to hire him.
+$(li)$(l)Deserters$() attack on sight.
+
+A hired knight follows you and fights for you, bosses included. Sneak and talk to him to have him hold a spot or follow again. Hand him armor, a weapon, a bow or crossbow, or food, or throw it at his feet. He eats when he's hurt. Dismiss him and he gives back everything you gave him.
+""", sort=4, lead=[creature('aof_buddies:sworn_knight', 'Sworn Sword', '', 0.7)])
+
+# ---------------------------------------------------------------- our own creatures
+entry('creatures', 'leafy', 'Leafy Traveler', 'aof_buddies:leafy_traveler_spawn_egg', """
+A small forest creature that carries a backpack and hides in it when something scares him. You'll find one alone or in a pair.
+
+Sneak up and feed him sweet or glow berries until he's tamed. Sneak and right-click him with a Sophisticated backpack to give him one.
+
+The $(item)Traveler's Staff$() switches him between Follow, Stay, Organize and Free. Organizing, he puts items away into the chests around him.
+""", [craft('aof_buddies:traveler_staff')],
+      maps=['aof_buddies:traveler_staff'], sort=2, lead=[creature('aof_buddies:leafy_traveler', 'Leafy Traveler', '', 0.9)])
+entry('creatures', 'cavedweller', 'The Cave Dweller', 'aof_buddies:cave_dweller_spawn_egg', """
+A skinless, many-eyed crawler that lives deep in the caves, below y 40 where there's no sky. It is very rare, has 70 health, and is about two blocks tall on all fours.
+""", sort=3, lead=[creature('aof_buddies:cave_dweller', 'Cave Dweller', '', 0.6)])
+
 # ================================================================ END
 entry('end', 'eyes', 'End Remastered', 'endrem:old_eye', """
 The End portal won't take Eyes of Ender here. It needs $(l)twelve$() special eyes, and each one is held by a boss. They're in no chest, no recipe. Eyes obtained any other way break.
@@ -817,6 +875,7 @@ for _i, (_pid, _title, _text) in enumerate(_PAGES):
         ENTRIES[-1][2]['advancement'] = f'kubejs:fairytale/{_pid}'
 
 TERMS = {
+    "Traveler's Staff": 'aof_buddies:traveler_staff',
     'Bloom Pollen': 'mysticalbees:bloom_pollen', 'Cross Stake': 'mysticalbees:cross_stake', 'Charged Pollen': 'mysticalbees:charged_pollen',
     'Warding Pollen': 'mysticalbees:warding_pollen', 'Sovereign Pollen': 'mysticalbees:sovereign_pollen',
     'Honeybloom': 'mysticalagriculture:honeybloom_seeds', 'Stormbloom': 'mysticalagriculture:stormbloom_seeds',
