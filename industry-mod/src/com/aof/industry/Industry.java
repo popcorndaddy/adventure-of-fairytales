@@ -14,6 +14,9 @@ public final class Industry {
         Registry.init(bus);
         if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
             com.aof.industry.client.ClientSetup.init(bus);
+        // the player's own settings; Forge only loads client settings on a client
+        net.minecraftforge.fml.ModLoadingContext.get().registerConfig(net.minecraftforge.fml.config.ModConfig.Type.CLIENT,
+                com.aof.industry.client.ClientConfig.SPEC);
         MinecraftForge.EVENT_BUS.addListener(DebugCommand::register);
     }
 }

@@ -37,6 +37,8 @@ if sys.argv[1:] == ["prep"]:
     print("prepared old crate:", len(slots(X, Y, Z + 2)[0]), "stacks")
     sys.exit(0)
 
+# keep the area loaded on every run (without clearing it, so the old crate from "prep" stays)
+run([f"forceload add {X-8} {Z-8} {X+40} {Z+8}"])
 # the crate saved by the old jar survives with all 54 stacks
 old, raw = slots(X, Y, Z + 2)
 check(len(old) == 54, f"old Wooden crate kept its 54 stacks (has {len(old)})")

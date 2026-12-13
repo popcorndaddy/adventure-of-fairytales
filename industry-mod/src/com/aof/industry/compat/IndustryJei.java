@@ -68,6 +68,19 @@ public final class IndustryJei implements IModPlugin {
         info(r, Registry.TUNING_FORK.get(), "jei.aof_industry.info.fork");
         info(r, Registry.REACH_UPGRADE.get(), "jei.aof_industry.info.reach");
         info(r, Registry.SPEED_UPGRADE.get(), "jei.aof_industry.info.speed");
+        // where things are found and what isn't obvious from a recipe (owner, 13 Dec)
+        info(r, Registry.EMBERSTONE_ORE.get(), "jei.aof_industry.info.emberstone_ore");
+        info(r, Registry.DEEPSLATE_EMBERSTONE_ORE.get(), "jei.aof_industry.info.emberstone_ore");
+        info(r, Registry.MOONSILVER_ORE.get(), "jei.aof_industry.info.moonsilver_ore");
+        info(r, Registry.RAW_EMBERSTONE.get(), "jei.aof_industry.info.raw_emberstone");
+        info(r, Registry.RAW_MOONSILVER.get(), "jei.aof_industry.info.raw_moonsilver");
+        info(r, Registry.EMBER_DUST.get(), "jei.aof_industry.info.ember_dust");
+        info(r, Registry.EMBER_CHARGE.get(), "jei.aof_industry.info.ember_charge");
+        for (ItemLike die : new ItemLike[] {Registry.PLATE_DIE.get(), Registry.GEAR_DIE.get(), Registry.WIRE_DIE.get(), Registry.CRUSHING_DIE.get()})
+            info(r, die, "jei.aof_industry.info.dies");
+        info(r, Registry.UPGRADE_FRAME.get(), "jei.aof_industry.info.upgrade_frame");
+        info(r, Registry.EFFICIENCY_UPGRADE.get(), "jei.aof_industry.info.efficiency");
+        info(r, Registry.OUTPUT_UPGRADE.get(), "jei.aof_industry.info.output");
         for (ItemLike s : smelters()) info(r, s, "jei.aof_industry.info.smelter");
         for (ItemLike p : presses()) info(r, p, "jei.aof_industry.info.press");
     }

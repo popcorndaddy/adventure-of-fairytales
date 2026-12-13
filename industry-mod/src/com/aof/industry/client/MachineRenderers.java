@@ -47,18 +47,6 @@ public final class MachineRenderers {
         pose.translate(-1, -cy / 16, -cz / 16);
     }
 
-    static float easeIn(double t) { return (float) (t * t); }
-    static float easeInOut(double t) { return (float) (0.5 - 0.5 * Math.cos(Math.PI * t)); }
-
-    /** Head travel in model pixels for a stroke position 0..1: wait, a quick stamp, a hold on impact, a slow rise. */
-    public static float headDrop(double s) {
-        final float travel = 3f;
-        if (s < MechanicalPressBlockEntity.STAMP_START) return 0;
-        if (s < MechanicalPressBlockEntity.STAMP_HIT) return travel * easeIn((s - MechanicalPressBlockEntity.STAMP_START) / (MechanicalPressBlockEntity.STAMP_HIT - MechanicalPressBlockEntity.STAMP_START));
-        if (s < MechanicalPressBlockEntity.HOLD_END) return travel;
-        return travel * (1 - easeInOut((s - MechanicalPressBlockEntity.HOLD_END) / (1 - MechanicalPressBlockEntity.HOLD_END)));
-    }
-
     public static final class Press implements BlockEntityRenderer<MechanicalPressBlockEntity> {
         public Press(BlockEntityRendererProvider.Context ctx) {}
 
@@ -67,7 +55,8 @@ public final class MachineRenderers {
             BlockState state = be.getBlockState();
             var mo = be.motion;
             float drop = (float) mo.ram(pt, 3);
-            float shake = (float) mo.shake(pt);
+            // the frame's shudder on impact is detail: only at Full detail and within the effect distance
+            float shake = ClientConfig.fullDetail(be.getBlockPos()) ? (float) mo.shake(pt) : 0f;
             pose.pushPose();
             face(pose, state);
             pose.translate(shake / 16.0, 0, 0);          // the frame shudders for a moment on impact

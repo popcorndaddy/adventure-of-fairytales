@@ -34,7 +34,6 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
     public static final TagKey<Item> DIES = ItemTags.create(new ResourceLocation("aof_industry", "dies"));
     private static final int[] TOP = {0, 1, 2}, BOTTOM = {5}, SIDES = {4};
     /** Stroke phases (fractions of one recipe's time): wind up, stamp, hold, rise. */
-    public static final double STAMP_START = 0.62, STAMP_HIT = 0.74, HOLD_END = 0.84;
 
     private PressingRecipe current;
     private double progress;
@@ -44,7 +43,6 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
     private double rate;
     private double clientProgress, prevClientProgress;
     private ItemStack shown = ItemStack.EMPTY;
-    private boolean hitThisStroke;
 
     public final ContainerData data = new ContainerData() {
         @Override public int get(int i) { return i == 0 ? burnPermille() : time <= 0 ? 0 : (int) (1000 * progress / time); }
@@ -148,14 +146,6 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
         if (motion.tickPress(working && time > 0, clientProgress, rate > 0 ? time / rate : 0)) impact();
     }
 
-    /** Stroke position 0..1 between ticks, for the renderer. */
-    public double stroke(float partial) {
-        if (!working) return 0;
-        double a = prevClientProgress, b = clientProgress;
-        if (b < a) a -= 1;
-        double p = a + (b - a) * partial;
-        return p < 0 ? p + 1 : p;
-    }
     public boolean isWorking() { return working; }
     public ItemStack shownItem() { return shown; }
 
@@ -189,7 +179,7 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
         rate = t.getDouble("Rate"); time = t.getInt("Time");
         double p = t.getDouble("Progress");
         if (!w) { clientProgress = prevClientProgress = 0; }
-        else if (!working || Math.abs(p - clientProgress) > 0.25) { clientProgress = prevClientProgress = p; hitThisStroke = p >= STAMP_HIT; }
+        else if (!working || Math.abs(p - clientProgress) > 0.25) { clientProgress = prevClientProgress = p; }
         working = w;
         shown = ItemStack.of(t.getCompound("Shown"));
     }

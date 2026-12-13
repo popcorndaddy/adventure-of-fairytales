@@ -76,5 +76,15 @@
   "message.aof_industry.crate.poured": "Poured %s stacks into the crate",
   "message.aof_industry.crate.nothing": "Nothing to pour, or the crate is full",
   "tooltip.aof_industry.crate.unsure_1": "Leafy wasn't sure where this goes.",
-  "tooltip.aof_industry.crate.unsure_2": "Put it in the right chest yourself and he'll remember."
+  "tooltip.aof_industry.crate.unsure_2": "Put it in the right chest yourself and he'll remember.",
+  "jei.aof_industry.info.emberstone_ore": "Where to find it: deep underground in the Overworld, between Y -48 and Y 16. It's most common around Y -16, in both stone and deepslate, in veins of up to 8.\n\nMine it with an iron pickaxe or better. It drops Raw Emberstone (Fortune gives more, Silk Touch gives the ore block).",
+  "jei.aof_industry.info.moonsilver_ore": "Where to find it: high up in the Overworld, from Y 80 to the build limit, so look in mountains, hills and cliffs. Up there it's fairly common, in veins of up to 7, and only in stone.\n\nMine it with an iron pickaxe or better. It drops Raw Moonsilver (Fortune gives more, Silk Touch gives the ore block).",
+  "jei.aof_industry.info.raw_emberstone": "Crush it in a Mechanical Press with a Crushing Die to get Ember Dust. Emberstone can't be smelted: its value is the dust.",
+  "jei.aof_industry.info.raw_moonsilver": "Smelt or blast it into a Moonsilver Ingot, in a furnace or a Hearth Smelter.",
+  "jei.aof_industry.info.ember_dust": "Made by crushing Raw Emberstone in the Mechanical Press (Crushing Die).\n\nUse it two ways in the press, with no die: with coal or charcoal it makes Ember Charge, a long-lasting fuel; with copper and gold it makes Emberbrass.",
+  "jei.aof_industry.info.ember_charge": "A fuel that burns fifteen times longer than coal, in our machines and in any furnace.\n\nPress one Ember Dust with one coal or charcoal (no die) to get two.",
+  "jei.aof_industry.info.dies": "Dies go in the Mechanical Press's die slot and decide what it makes:\n- Plate Die: ingots into plates.\n- Gear Die: ingots into gears.\n- Wire Die: ingots into wire, and wire into springs.\n- Crushing Die: ore into dust.\n\nWith no die, the press combines ingredients (alloys and Ember Charge). Dies wear down as they're used.",
+  "jei.aof_industry.info.upgrade_frame": "The blank every machine upgrade is built on. Upgrades go in the panel on the side of a machine's or crate's screen.",
+  "jei.aof_industry.info.efficiency": "Goes in a machine's upgrade panel. Each one (up to 4) makes fuel last 25% longer, and it works with Speed upgrades to cancel out their extra fuel use.",
+  "jei.aof_industry.info.output": "Goes in a machine's upgrade panel. The machine pushes its finished items into any chest or container touching it, so you don't have to empty it by hand."
 }
