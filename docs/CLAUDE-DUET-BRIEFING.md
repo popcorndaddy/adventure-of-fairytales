@@ -41,6 +41,11 @@ note wins.
     weight, timing and character, preview to the owner, never "done because it compiles".
 14. **Structures are paused** (no changes until the owner says so). **The Hollow is on hold** (its design bible is
     kept; don't build it yet).
+15. **Leafy is a living character, not a pet or a tool** (owner, 12 Dec 2026). He has emotions and feelings like a
+    person, and everything about him should treat him that way: his face (expressions that change through a blink,
+    eyes that glance, meet yours and wince; see `LeafyTravelerRenderer.Model`), his voice, body language, behaviour
+    and how text talks about him. Anyone can open his backpack or upgrade it, not only his main owner. His usual
+    face already reads as happy, so happiness shows in his body, not a separate face.
 
 ## 3. Our mods
 | Mod | Folder | Notes |
