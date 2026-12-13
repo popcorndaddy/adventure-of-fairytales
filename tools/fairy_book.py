@@ -824,6 +824,108 @@ entry('bosses', 'others', 'Other Bosses', 'twilightforest:lich_tower_miniature_s
 The Twilight Forest's bosses, the Dead King, the Soulslike lords, the Wither and the Warden all have something you'll need. Some of them can be fought again.
 """, sort=6)
 
+
+# ---------------------------------------------------------------- the story bosses, one page each, in route order
+# Facts: the pack's own pages above, plus each mod's guide on minecraft-guides.com (Dec 2026). The reward lines
+# follow fairy_lore.ROUTE and tools/fairy_bosses_js.py: every fighter gets their own eye or piece, everyone within
+# 64 blocks gets the boss's page of Apollo's Notes.
+from fairy_lore import ROUTE as _ROUTE
+_REWARD_NAME = {'endrem:lost_eye': 'Lost Eye', 'endrem:cold_eye': 'Cold Eye', 'endrem:rogue_eye': 'Rogue Eye',
+                'endrem:witch_eye': 'Witch Eye', 'endrem:undead_eye': 'Undead Eye', 'endrem:black_eye': 'Black Eye',
+                'endrem:magical_eye': 'Magical Eye', 'endrem:evil_eye': 'Evil Eye', 'endrem:exotic_eye': 'Exotic Eye',
+                'endrem:old_eye': 'Old Eye', 'endrem:guardian_eye': 'Guardian Eye', 'endrem:nether_eye': 'Nether Eye',
+                'kubejs:crown_band': 'Band of the Crown', 'kubejs:crown_jewel': 'Jewel of the Crown',
+                'kubejs:crown_crest': 'Crest of the Crown', 'kubejs:crown_setting': 'Setting of the Crown',
+                'kubejs:dragons_heart': "Dragon's Heart"}
+STORY_BOSSES = {   # page id: (index name, full name, text)
+    'p01': ('Wroughtnaut', 'Ferrous Wroughtnaut', """
+$(l)Where$(): asleep in an iron chamber underground.
+
+$(l)The fight$(): only its back can be hurt. It guards the Axe of a Thousand Metals.
+"""),
+    'p02': ('Frostmaw', 'Frostmaw', """
+$(l)Where$(): sleeping in the snow, holding an Ice Crystal.
+
+$(l)The fight$(): taking the crystal wakes it.
+"""),
+    'p03': ('Umvuthi', 'Umvuthi', """
+$(l)Where$(): the Sunbird sits on a throne in the savanna.
+"""),
+    'p04': ('Sir Pumpkinhead', 'Sir Pumpkinhead', """
+$(l)Where$(): at his candle shrine. Near Halloween he may come on his own.
+
+$(l)The fight$(): break the evil pumpkin at the middle of the shrine. He fights on horseback, then on foot, then as a body and a head that fight separately. The reward comes when the last of them dies.
+"""),
+    'p05': ('The Dead King', 'The Dead King', """
+$(l)Where$(): on a throne in the middle of the Catacombs, a buried structure with no entrance on the surface. A Wayward Compass points to the nearest one.
+
+$(l)The fight$(): clear the throne room first, then right-click or hit the corpse on the throne. He rises over about 15 seconds. At half health he collapses for a few seconds, then fights from the air.
+"""),
+    'p06': ('Captain Cornelia', 'Captain Cornelia', """
+$(l)Where$(): the Ice Maze, a structure of frozen pirate ships over the deep frozen ocean.
+
+$(l)The fight$(): take a Shell Horn from a pirate captain and blow it near open water to call her up.
+"""),
+    'p07': ('The Twilight Lich', 'The Twilight Lich', """
+$(l)Where$(): at the top of the Lich Tower in the Twilight Forest.
+
+$(l)The fight$(): the tower stays locked until you have beaten the Naga.
+"""),
+    'p08': ('The Night Lich', 'The Night Lich', """
+$(l)Where$(): in a tower in the cold.
+
+$(l)The fight$(): undead drop Soul Stars. Throw one and it flies toward the tower. Four of them call the Night Lich down.
+"""),
+    'p09': ('The Sandworm', 'The Sandworm', """
+$(l)Where$(): its nest in the desert.
+
+$(l)The fight$(): no item is needed. It circles under the sand, then bursts out and roars for about 10 seconds before it attacks.
+"""),
+    'p10': ('Ancient Remnant', 'The Ancient Remnant', """
+$(l)Where$(): deep inside the Cursed Pyramid, which is rare and only in deserts. An Eye of Desert points to the nearest one and isn't used up.
+
+$(l)The fight$(): brush Suspicious Sand in the pyramid to find the Necklace of the Desert, which wakes it. Clear the chamber first.
+"""),
+    'p11': ('The Leviathan', 'The Leviathan', """
+$(l)Where$(): at the bottom of the Sunken City, under deep ocean. Throw an Eye of Abyss over deep water to find it.
+
+$(l)The fight$(): place an Abyssal Sacrifice on the Altar of Abyss. The Leviathan rises about 6 seconds later.
+"""),
+    'p12': ('Monstrosity', 'The Netherite Monstrosity', """
+$(l)Where$(): in the Soul Forge, in the Nether. An Eye of Monstrous points to the nearest one and isn't used up.
+
+$(l)The fight$(): it wakes when you come close.
+"""),
+    'p13': ('Underworld Knight', 'The Underworld Knight', """
+$(l)Where$(): in the Underworld Arena, in the Nether Wastes or a Soul Sand Valley.
+
+$(l)The fight$(): no item is needed. He fights as soon as you walk into the arena.
+"""),
+    'p14': ('The Void Blossom', 'The Void Blossom', """
+$(l)Where$(): at the very bottom of the world. Void lilies point the way.
+"""),
+    'p15': ('The Wither', 'The Wither', """
+$(l)Where$(): you build it. Put four soul sand or soul soil in a T shape and three wither skeleton skulls on top.
+
+$(l)The fight$(): it explodes when it is made and breaks blocks, so build it far from your base.
+"""),
+    'p16': ('The Harbinger', 'The Harbinger', """
+$(l)Where$(): in the Ancient Factory, deep underground. An Eye of Mech points to the nearest one.
+"""),
+    'p17': ('The Ender Dragon', 'The Ender Dragon', """
+$(l)Where$(): in the End. An Ancient Gatekeeper guards each End portal, and the portal needs twelve eyes from the bosses before it.
+"""),
+}
+for _n, (_pid, _name, _ents, _reward) in enumerate(_ROUTE, 1):
+    _idx, _full, _text = STORY_BOSSES[_pid]
+    _r = _REWARD_NAME[_reward]
+    _gives = (f"$(l)Reward$(): everyone who fought it gets their own {_r}." if 'eye' in _reward else
+              f"$(l)Reward$(): everyone who fought it gets their own {_r}, one of the four pieces of the King's Crown." if 'crown' in _reward else
+              f"$(l)Reward$(): everyone who fought it gets their own {_r}, which joins the four pieces into the King's Crown.")
+    entry('bosses', f'story_{_pid}', _idx, _reward,
+          f"Story boss {_n} of {len(_ROUTE)}.\n" + _text + f"\n{_gives} Everyone nearby gets its page of Apollo's Notes.\n",
+          [spot(_reward)], sort=-50 + _n, lead=[creature(_ents[0], _full)])
+
 # ---------------------------------------------------------------- our own bosses (AOF: Buddies and Bosses)
 entry('bosses', 'gatekeeper', 'Ancient Gatekeeper', 'aof_buddies:gatekeeper_spawn_egg', """
 Every End portal has a guardian. The $(l)Ancient Gatekeeper$() sleeps in front of the frame and wakes when he sees you. Until he is beaten, no eye can be placed in that portal.
