@@ -1253,7 +1253,8 @@ for cat, eid, data in ENTRIES:
 # ---- anchors + links: every purple word becomes a link to the page about it
 def _anchor(k): return re.sub(r'[^a-z0-9_]', '_', k.split(':', 1)[1]).strip('_')
 INDEX = {}
-for cat, eid, data in ENTRIES:
+# the story boss pages come last here, so a purple eye or Crown piece still links to the page that explains it
+for cat, eid, data in sorted(ENTRIES, key=lambda e: e[1].startswith('story_')):
     used = set()
     for pg in data['pages']:
         keys = [x for k in ('item', 'recipe', 'recipe2') if k in pg for x in (pg[k].split(',') if k == 'item' else [pg[k]])]

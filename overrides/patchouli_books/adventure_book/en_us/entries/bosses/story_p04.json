@@ -1,0 +1,34 @@
+{
+	"name": "Sir Pumpkinhead",
+	"icon": "endrem:witch_eye",
+	"category": "patchouli:bosses",
+	"sortnum": -46,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "born_in_chaos_v1:sir_pumpkinhead",
+			"name": "Sir Pumpkinhead",
+			"text": ""
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Story boss 4 of 17.$(br2)$(l)Where$(): at his candle shrine. Near Halloween he may come on his own."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)The fight$(): break the evil pumpkin at the middle of the shrine. He fights on horseback, then on foot, then as a body and a head that fight separately. The reward comes when the last of them dies."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)Reward$(): everyone who fought it gets their own Witch Eye. Everyone nearby gets its page of Apollo's Notes."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "endrem:witch_eye",
+			"text": "",
+			"link_recipe": true,
+			"anchor": "witch_eye"
+		}
+	]
+}

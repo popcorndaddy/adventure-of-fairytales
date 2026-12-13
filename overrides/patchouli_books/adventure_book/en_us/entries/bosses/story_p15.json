@@ -1,0 +1,30 @@
+{
+	"name": "The Wither",
+	"icon": "kubejs:crown_crest",
+	"category": "patchouli:bosses",
+	"sortnum": -35,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "minecraft:wither",
+			"name": "The Wither",
+			"text": ""
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Story boss 15 of 17.$(br2)$(l)Where$(): you build it. Put four soul sand or soul soil in a T shape and three wither skeleton skulls on top.$(br2)$(l)The fight$(): it explodes when it is made and breaks blocks, so build it far from your base."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)Reward$(): everyone who fought it gets their own Crest of the Crown, one of the four pieces of the King's Crown. Everyone nearby gets its page of Apollo's Notes."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "kubejs:crown_crest",
+			"text": "",
+			"link_recipe": true,
+			"anchor": "crown_crest"
+		}
+	]
+}

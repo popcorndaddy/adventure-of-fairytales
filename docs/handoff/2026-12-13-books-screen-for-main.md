@@ -53,3 +53,12 @@ Please check on the PC before release:
 - Our book screen draws no caption under a `patchouli:entity`, so the Gatekeeper's drops line isn't shown. The dragon pages put their class line in the body text instead.
 
 Nothing here is compiled or tested in game.
+
+## Update, Dec 13 (evening): Book of Creatures page and story boss pages
+
+Approved by Colten and now in the overrides (installer regenerated, `node --check` passes, book_check2 0 problems):
+
+- `creatures/bookofcreatures`: opens the Creatures and Dragons chapter.
+- `bosses/story_p01` to `story_p17`: one page per route boss, in `fairy_lore.ROUTE` order, at the start of the Bosses chapter. Boss in 3D, where to find it, how the fight starts, the eye or Crown piece. Purple eye and Crown terms elsewhere still link to the End pages.
+
+Please check on the PC: that each boss draws in its card (entity ids come from `ROUTE`), and how the Harbinger fight starts (its page only says where it is). Storage and Industry pages wait for #190, as Colten chose. Not compiled or tested in game.

@@ -1,0 +1,30 @@
+{
+	"name": "Monstrosity",
+	"icon": "endrem:nether_eye",
+	"category": "patchouli:bosses",
+	"sortnum": -38,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "cataclysm:netherite_monstrosity",
+			"name": "The Netherite Monstrosity",
+			"text": ""
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Story boss 12 of 17.$(br2)$(l)Where$(): in the Soul Forge, in the Nether. An Eye of Monstrous points to the nearest one and isn't used up.$(br2)$(l)The fight$(): it wakes when you come close."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)Reward$(): everyone who fought it gets their own Nether Eye. Everyone nearby gets its page of Apollo's Notes."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "endrem:nether_eye",
+			"text": "",
+			"link_recipe": true,
+			"anchor": "nether_eye"
+		}
+	]
+}

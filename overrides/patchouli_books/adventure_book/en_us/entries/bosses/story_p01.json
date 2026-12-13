@@ -1,0 +1,30 @@
+{
+	"name": "Wroughtnaut",
+	"icon": "endrem:lost_eye",
+	"category": "patchouli:bosses",
+	"sortnum": -49,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "mowziesmobs:ferrous_wroughtnaut",
+			"name": "Ferrous Wroughtnaut",
+			"text": ""
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Story boss 1 of 17.$(br2)$(l)Where$(): asleep in an iron chamber underground.$(br2)$(l)The fight$(): only its back can be hurt. It guards the Axe of a Thousand Metals."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)Reward$(): everyone who fought it gets their own Lost Eye. Everyone nearby gets its page of Apollo's Notes."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "endrem:lost_eye",
+			"text": "",
+			"link_recipe": true,
+			"anchor": "lost_eye"
+		}
+	]
+}

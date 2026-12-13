@@ -1,0 +1,30 @@
+{
+	"name": "The Night Lich",
+	"icon": "endrem:evil_eye",
+	"category": "patchouli:bosses",
+	"sortnum": -42,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "bosses_of_mass_destruction:lich",
+			"name": "The Night Lich",
+			"text": ""
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Story boss 8 of 17.$(br2)$(l)Where$(): in a tower in the cold.$(br2)$(l)The fight$(): undead drop Soul Stars. Throw one and it flies toward the tower. Four of them call the Night Lich down."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)Reward$(): everyone who fought it gets their own Evil Eye. Everyone nearby gets its page of Apollo's Notes."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "endrem:evil_eye",
+			"text": "",
+			"link_recipe": true,
+			"anchor": "evil_eye"
+		}
+	]
+}

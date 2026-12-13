@@ -1,0 +1,30 @@
+{
+	"name": "The Leviathan",
+	"icon": "endrem:guardian_eye",
+	"category": "patchouli:bosses",
+	"sortnum": -39,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "cataclysm:the_leviathan",
+			"name": "The Leviathan",
+			"text": ""
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Story boss 11 of 17.$(br2)$(l)Where$(): at the bottom of the Sunken City, under deep ocean. Throw an Eye of Abyss over deep water to find it."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)The fight$(): place an Abyssal Sacrifice on the Altar of Abyss. The Leviathan rises about 6 seconds later.$(br2)$(l)Reward$(): everyone who fought it gets their own Guardian Eye. Everyone nearby gets its page of Apollo's Notes."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "endrem:guardian_eye",
+			"text": "",
+			"link_recipe": true,
+			"anchor": "guardian_eye"
+		}
+	]
+}

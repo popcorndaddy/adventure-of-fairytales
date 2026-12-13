@@ -1,0 +1,30 @@
+{
+	"name": "Frostmaw",
+	"icon": "endrem:cold_eye",
+	"category": "patchouli:bosses",
+	"sortnum": -48,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "mowziesmobs:frostmaw",
+			"name": "Frostmaw",
+			"text": ""
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Story boss 2 of 17.$(br2)$(l)Where$(): sleeping in the snow, holding an Ice Crystal.$(br2)$(l)The fight$(): taking the crystal wakes it."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)Reward$(): everyone who fought it gets their own Cold Eye. Everyone nearby gets its page of Apollo's Notes."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "endrem:cold_eye",
+			"text": "",
+			"link_recipe": true,
+			"anchor": "cold_eye"
+		}
+	]
+}
