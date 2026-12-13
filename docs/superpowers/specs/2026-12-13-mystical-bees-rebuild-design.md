@@ -23,6 +23,14 @@ On the proposal that followed:
 > the BEST gear in the game, but also the hardest to get, you shouldnt feel unkillable, but extremely difficult to be.
 > especially with really hard modded bosses like T.O bosses"
 
+His answers to the first design (13 Dec):
+
+> "right now its only in this back, bur it needs to work with other packs too like storage and industry and even some
+> high tech mods like AE2 and Mekanism (which are not and will not be in this pack)" / T.O is Traveloptics: "yes it
+> is" / crop health: "only ever help" / "the cross stake is semi useful, maybe a new name and purpose to make it make
+> sense" / path size: "honestly take the bell out, and everything else is a yes" / the four elements: "sounds good to
+> me, as long as they all have unique effects and purpose to choose how you want to go"
+
 Earlier answers that still hold: players spend their time on "a mix of both" (tending a garden early, a few simple
 machines late), and machines run "faster with Industry" (they work alone, and faster on rotation).
 
@@ -68,7 +76,7 @@ the garden.
 - A bee genetics screen. PB already has genes.
 
 **Anti-goals (a failure even if it works)**
-- Making existing MA farms worse for players who never touch bees, unless the owner chooses that (question Q3).
+- Making any farm worse. Bees and the garden only ever help (owner, 13 Dec).
 - Grinding: waiting a long time for a percentage with nothing to do or see.
 - Items whose only use is crafting the next item.
 - Gear that makes the wearer unkillable.
@@ -79,26 +87,24 @@ Each rule fits in one sentence of the field guide.
 
 ### 2.1 Crop health
 
-Every MA essence crop has one of three health states. The state shows on the crop itself.
+Every MA essence crop is either Healthy or Thriving. The state shows on the crop itself. Nothing ever makes a crop
+worse than MA's normal (owner, 13 Dec: "only ever help").
 
 | State | How it looks | What it does |
 |---|---|---|
-| Wilting | crop leans and greys slightly, a few falling-leaf particles | grows slower, never gives bonus essence |
 | Healthy | MA's normal crop | MA's normal behaviour, unchanged |
 | Thriving | faint golden shimmer, a bee or two drifting over it now and then | grows faster, better chance of bonus essence |
 
 How a crop's state changes:
 - **Pollination raises it.** A bee visiting a grown-enough crop moves it one step toward Thriving.
 - **Variety raises it.** A crop with at least three different crops nearby stays Thriving longer.
-- **Neglect lowers it.** A crop no bee has visited for a long time slowly falls back to Healthy.
-- **Crowding** (one crop planted in a large block of the same crop) is the only way to reach Wilting. Whether this
-  exists at all is the owner's choice (Q3), because it would slow down existing farms.
+- **Time ends it.** A crop no bee has visited for a while goes back to Healthy, which is MA's normal.
 
 First numbers, to be tuned on the bench: Thriving grows about 50% faster and adds a 10% bonus-essence chance on top
-of everything else; Wilting grows about 30% slower. A crop stays Thriving for about 10 minutes after its last visit.
+of everything else. A crop stays Thriving for about 10 minutes after its last visit.
 
 How the state is stored: in a per-chunk record, like the current pollination data (`PollinationData.java`), so MA's
-crop blocks are not changed. The shimmer and lean are particles and a client-side tint where MA's crops already use a
+crop blocks are not changed. The shimmer is particles and a client-side tint where MA's crops already use a
 tint, so no texture of MA's is replaced.
 
 ### 2.2 Bees tend crops
@@ -135,8 +141,8 @@ so the early game never depends on a chance drop. Every later hybrid is found by
 Parents are placeholders: each pair is checked against MA's real crop list (with Agradditions and Adaptations) when
 the plan is written, so every pair is plantable in this pack.
 
-Where crossing happens is a question for the owner (Q4): in the open field between neighbouring crops, or on the
-Cross Stake as today.
+Crossing happens in the open field, anywhere two Thriving crops grow side by side. The Cross Stake gets a new name
+and a new job that fits this (section 2.5).
 
 ### 2.4 New bees that combine well
 
@@ -158,6 +164,17 @@ Cross Stake as today.
 | Earth + Deepslate | Bedrock Comb | Stone Resin (Bastion path) |
 
 The full list of 23 existing bees is reviewed in the plan: each one either gets a job here or is removed.
+
+### 2.5 The Cross Stake's new name and job (Q1)
+
+The owner finds the stake "semi useful" and wants a new name and purpose that make sense. Two options:
+
+- **Option A, Pollen Trellis (my pick).** A tall frame you place among your crops and hang one pollen on. Crops
+  within 7x7 of it cross toward the hybrid that pollen belongs to far more often. Crossing still happens anywhere;
+  the Trellis lets you aim it. It keeps the stake's old role, but now it steers luck instead of being the only place
+  crossing works.
+- **Option B, Bee Perch.** A post that bees rest on between visits. Crops within 7x7 stay Thriving twice as long, and
+  your Apiarist bees wait on it when you leave the farm. It becomes the centre of a garden rather than a crossing tool.
 
 ## 3. Progression
 
@@ -190,15 +207,19 @@ It is not combat armour: its defence stays around iron. It is the tool that make
 
 ### 4.2 Elemental sets (endgame, the paths)
 
-Each element is a "path": a full armour set, a signature weapon and one utility item, each with a clear use. A player
-can finish one path, or work toward all of them.
+Each element is a "path" with the same full kit as Storm, minus the Thunder Bell (owner, 13 Dec): four armour
+pieces, a sword, a bow with its own arrows, an axe, a shovel and a shield. Every piece of every path has effects of
+its own, so choosing a path changes how you play. A player can finish one path, or work toward all of them.
 
 | Path | Element | Role | Signature (first ideas) |
 |---|---|---|---|
-| **Storm** | Air | crowds and bursts | exists: lightning on hit and when struck, chain lightning, Thunder Bell knockback, shield Bulwark, longbow and Stormcharged Arrows |
-| **Ember** | Fire | steady damage | hits build heat; at full heat the next hit erupts; immune to fire and lava; a flame dash |
-| **Tide** | Water | healing and movement | heals a little after each hit taken, more in rain or water; fast swimming; a returning trident-like weapon |
-| **Bastion** | Earth | holding the line | a stone shell that absorbs one big hit then recharges; a ground slam that stuns; cannot be knocked back |
+| **Storm** | Air | crowds and bursts | exists: lightning on hit and when struck, chain lightning, shield Bulwark, longbow and Stormcharged Arrows |
+| **Ember** | Fire | steady damage | hits build heat; at full heat the next hit erupts; immune to fire and lava; arrows that leave burning ground; an axe that fells and smelts |
+| **Tide** | Water | healing and movement | heals a little after each hit taken, more in rain or water; fast swimming; arrows that pull targets in; a shield that reflects projectiles |
+| **Bastion** | Earth | holding the line | a stone shell that absorbs one big hit then recharges; a ground slam that stuns; cannot be knocked back; a shovel that digs 3x3 |
+
+The effects listed are first ideas. Each path gets its own design round with art previews before it is built.
+Whether the Thunder Bell also leaves the Storm path is question Q2.
 
 **The Storm gear stays as it looks and works** (owner, 13 Dec). Its recipe chain moves to the new progression (Crowned
 Essence instead of the current parts where they no longer exist), and its numbers are measured against the bosses
@@ -208,13 +229,14 @@ Essence instead of the current parts where they no longer exist), and its number
 - A set's bonus needs all four armour pieces. Pieces from two paths never combine their bonuses.
 - Every strong effect has a cooldown, shown on the item's bar, so it can be timed and missed.
 - Each path's last step needs its element's hybrid essence, Crowned Essence from the Grand Apiary, and a trophy from a
-  hard boss of a matching theme (Q2 names the bosses). This is what makes the sets the hardest gear to get, and it
+  hard boss of a matching theme. Trophies are an item tag per path, so a pack can choose its own bosses with a
+  datapack. In this pack they come from Traveloptics, Cataclysm and similar bosses (proposed per path in its design
+  round). Where no boss mod is installed, the tag falls back to vanilla bosses (Q3). This is what makes the sets the hardest gear to get, and it
   sends players into the rest of the pack.
 - Sets are unbreakable, like Storm today, so the long road isn't undone by repairs.
 - Sets keep three MA augment slots, like Storm (my call, so all paths work the same way). The bench tests in 4.3
   include the strongest augment loadouts.
-- How much each new path contains (Storm's full kit of armour, five tools and weapons, arrows and the Thunder Bell, or
-  armour plus one weapon and one utility item) is question Q5.
+
 
 ### 4.3 Balance: best in the pack, never unkillable
 
@@ -245,7 +267,8 @@ he likes).
 Three machines, each placed in the garden and used in the world: right-click to load, hoppers and pipes can feed and
 empty them, and no menu screen (my call: carried over from the earlier builder check, and it keeps them small).
 Each runs on its own, and runs faster when given rotation from Create or, once Industry's rotation is built, from
-Storage and Industry.
+Storage and Industry, or Forge Energy (the power used by Mekanism and most tech mods), so they fit tech packs without
+Create.
 
 | Machine | What it does | Why it exists |
 |---|---|---|
@@ -285,25 +308,31 @@ These are first ideas. Each mod gets its own short design round with the owner a
 | Today | Plan |
 |---|---|
 | Matching-bee bonus, bees visiting crops | kept as the base of 2.2 |
-| Stormforged gear and Thunder Bell | kept as the Storm path; recipe chain moves to the new progression |
+| Stormforged gear | kept as the Storm path; recipe chain moves to the new progression; Thunder Bell depends on Q2 |
 | Four cultivars, their flowers and bees | kept as the first hybrids |
 | Bloom Pollen, Charged/Warding/Sovereign Pollen | kept where 2.3 and 2.4 use them, removed where they don't |
 | Resins, Nursery Wax, Wardweave, Royal Seal, Crown Sigil | each kept only if the new progression uses it; the rest deleted |
-| Cross Stake | depends on Q4 |
+| Cross Stake | renamed and given a new job (2.5, Q1); placed stakes become the new block |
 | 23 bees | each given a job or removed (2.4) |
 | Field guide and quest chapter `44_storm_and_pollen` | rewritten for the new progression, plainly worded |
 
 **Existing worlds** (my call): items that keep a role keep their id. Items that are removed are remapped when a
-world loads to a small refund of what made them (essence or honey), so nobody's chest fills with missing items. If
-the Cross Stake is removed, placed stakes drop their materials.
+world loads to a small refund of what made them (essence or honey), so nobody's chest fills with missing items.
+Placed Cross Stakes turn into the renamed block.
 
 The materials art preview from earlier today stays on hold until this design settles which materials survive.
 
-## 9. Dependencies
+## 9. Dependencies and other packs
+
+The mod is in this pack only for now, but it must work in other packs too, including ones with Storage and Industry
+or with tech mods like AE2 and Mekanism, which are not and will not be in this pack (owner, 13 Dec).
 
 - Mystical Agriculture: required.
-- Productive Bees: depends on Q1. Today `mods.toml` marks it optional, but bee pairs, cultivar bees and the Grand
-  Apiary all run on PB.
+- Productive Bees: required (my call). The mod is about joining these two, so any pack that adds it has both, and it
+  saves building a second, weaker bee system for packs without PB.
+- Every machine exposes its items and fluids through Forge's standard handlers, so AE2, Mekanism pipes, Create funnels
+  and hoppers can all automate it. No code depends on AE2 or Mekanism directly, because they can't be tested here.
+- Boss trophies are item tags with vanilla fallbacks (4.2), so no boss mod is required.
 - GeckoLib: required, for bee and machine animations (my call; the pack already has it).
 - Mystical Agradditions: optional, with the Supremium fallback (my call).
 - Every mod in section 7: optional.
@@ -323,11 +352,10 @@ Each step ends with art previews and a test on Colten's PC (asked first), and Ma
 
 ## 11. Questions for the owner
 
-- **Q1.** Is Mystical Bees only for this pack, or should it also work in other packs (like Storage and Industry)? If
-  other packs, it needs fallbacks wherever it relies on Productive Bees or a boss from another mod.
-- **Q2.** "T.O bosses": is that Traveloptics? I'll propose which boss each path's trophy comes from when we get there.
-- **Q3.** Should crowding exist (Wilting), or should bees only ever add, so existing farms never slow down?
-- **Q4.** Should crossing happen in the open field, or keep using the Cross Stake?
-- **Q5.** Should each new path be as big as Storm (armour, five tools and weapons, arrows, a bell), or armour plus one
-  weapon and one utility item?
-- **Q6.** Are Air, Fire, Water and Earth the right four paths, or are there other elements you want?
+Answered 13 Dec: works in other packs; T.O is Traveloptics; bees only ever help; crossing in the open field; new
+paths get Storm's full kit without a bell; Air, Fire, Water and Earth, each with its own purpose.
+
+- **Q1.** The Cross Stake's new name and job: Option A (Pollen Trellis) or Option B (Bee Perch), section 2.5.
+- **Q2.** Does the Thunder Bell also leave the Storm path, or stay as Storm's own item?
+- **Q3.** In packs with no boss mods, should each path's trophy come from a vanilla boss (Ender Dragon, Wither, Elder
+  Guardian, Warden)?
