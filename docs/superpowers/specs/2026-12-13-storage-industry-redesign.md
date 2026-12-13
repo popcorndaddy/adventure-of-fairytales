@@ -202,7 +202,7 @@ Each phase ends with a check: the bench for behaviour, and **your PC for looks, 
 5. **Mekanism** isn't in the pack, so its support can only be data (recipes that appear when Mekanism is installed),
    not code. Is that enough, or do you want Mekanism added to the pack?
 
-## 9. Making it a mod players want (owner, 13 Dec, 17:18): for his approval
+## 9. Making it a mod players want (owner, 13 Dec, 17:18): workshopped for balance, for his approval
 
 **His words** (the bar he set for Mystical Bees, "slightly more in depth" here because this is a full mod): "it needs
 to be something players seriously consider adding to their modpack for its features and content, make something a
@@ -222,27 +222,86 @@ hands, wear in with use, and end up waking to work for you."
 - Every chapter has one moment players remember (already in §3) **and one thing they're proud to show a friend**.
 - A brand-new player is never lost (§2 stands), and someone 50 hours in still has something to work towards.
 
-### 9.3 Five signature mechanics (each fits one sentence)
+### 9.3 Five signature mechanics (workshopped 13 Dec: what makes a player reach for it, and what keeps it fair)
 
-1. **Crates feed the factory.** *Any machine touching a Sorting Crate takes its ingredients from the crate and puts its
-   results back.* No pipes needed to start: a crate with a press and a smelter beside it is already a small factory,
-   and Leafy keeps the crate sorted as before. Belts, lifts and channels later just make the "touching" reach further.
-   This is the seam between the two halves. Arrives in Ch 3 (the press beside your wooden crate).
-2. **Machines learn from your hands.** *Do a recipe by hand once at the Workbench, and the Assembler can repeat it.*
-   You don't type in recipes or fill pattern screens: you show it. (The Wrench rule again: the bench you already use
-   is the programming.) Ch 1 starts the habit; Ch 8 pays it off.
-3. **Machines wear in.** *A machine gets a little better the more it works, and shows it.* Every machine keeps a
-   count of what it has made; at set milestones it earns a "seasoning" step (up to three): a few percent faster, and a
-   visible change (worn handles, polished brass, a maker's mark with the owner's name). It never needs repairing and
-   never breaks, so it's a reward, never a chore. Your first press, still working at the end of the game, is the most
-   seasoned machine you own.
-4. **Work orders.** *Write an order in the Artificer's Logbook ("64 steel gears") and your workshop fills it from the
-   crates, ringing the Workshop Bell when it's done.* Machines that can help light up with the order's colour, and
-   the Logbook shows what's missing in one line. This is the late-game loop that turns a pile of machines into a
-   workshop that works for you. Ch 7 brings the bell; Ch 15 brings full orders.
-5. **Resonance is found, not made.** *Resonance comes from humming crystal pockets in the world that slowly regrow,
-   so where you build matters.* You dowse for them, claim one, and can carry Resonance home in phials or tap it in
-   place. No generator turns coal into magic. Ch 9-10.
+The owner liked the ideas and asked for them to feel like something a player would use, and that a pack developer
+wouldn't think too broken or overpowered. So each one has four parts: the rule (one sentence), why a player uses it,
+the limits that keep it fair, and how the player sees it working. **Every number below is a server setting**
+(`aof_industry-server.toml`), and each mechanic can be switched off, so pack makers can tune them to their pack.
+
+**1. Crates feed the factory**
+- *Rule:* a machine touching a Sorting Crate takes its ingredients and fuel from the crate and puts its results back.
+- *Why a player uses it:* it's the easiest automation there is. Put a press next to the crate you already have, and
+  it works through the pile on its own. No pipes to learn on day one, and Leafy keeps sorting the crate as before.
+- *Limits:*
+  - A crate can only feed so many machines, set by its tier: Wooden 1, Iron-bound 2, Emberbrass 4, Moonsilver 6,
+    Awakened 8. It's a reason to upgrade the crate, and it stops one crate from running a whole factory.
+  - "Touching" means a face directly against the crate. Reach further only with belts, lifts and arms, which cost
+    their own materials and space.
+  - A machine takes one craft's worth at a time and only when it can start, so it never empties a crate into itself.
+  - Results go into the crate's inbox, and Leafy sorts them, so it can't fill your chests faster than he works.
+- *How you see it:* hold the Wrench and a thin link line joins each crate to the machines it feeds (the outline
+  renderer). A crate that's feeding its limit shows it in the line's colour, and in one plain sentence on hover.
+
+**2. Machines learn from your hands**
+- *Rule:* the Assembler can repeat any recipe you've made yourself at an Artificer's Workbench.
+- *Why a player uses it:* no recipe screens or pattern slots. You make a gear assembly once, and from then on the
+  Assembler can make it for you. It feels like teaching an apprentice.
+- *Limits:*
+  - Only Workbench recipes (our parts and components), not every crafting recipe in the pack. It's a parts maker,
+    not a replacement for other mods' autocrafters.
+  - An Assembler remembers 3 recipes at a time (5 once Runesteel-upgraded); you choose which from your list.
+  - It's slower than doing it by hand, but it never gets tired.
+  - Recipes belong to the player who made them by hand, and are shared with their team on a server.
+- *How you see it:* the Workbench gives a small chime and a line in the Logbook ("The Assembler can make this now")
+  the first time you craft something there.
+
+**3. Machines wear in**
+- *Rule:* a machine gets a little faster the more it works, and shows it.
+- *Why a player uses it:* it rewards keeping your first machines instead of replacing them, and it's something to
+  show off. Your first press, still stamping at the end of the game, is the best press you own.
+- *Limits:*
+  - Three steps, at 500, 5,000 and 25,000 items made, each +5% speed: +15% at most, smaller than one Speed upgrade
+    (+30%).
+  - It never breaks, never needs repairs, never wears down. It only ever adds.
+  - The count stays with the machine when you break and move it (it's in the item), so nothing is lost.
+- *How you see it:* each step changes the machine's look: worn handles, then polished brass, then a maker's mark
+  with its builder's name. Jade, or looking at it with the Inspector's Monocle, shows "Seasoned 2: 6,412 made".
+
+**4. Work orders**
+- *Rule:* write an order in the Artificer's Logbook ("64 steel gears") and your workshop fills it from your crates,
+  ringing the Workshop Bell when it's done.
+- *Why a player uses it:* it's the payoff of the whole mod. Instead of feeding each machine, you ask for what you
+  want and watch the workshop work it out.
+- *Limits:*
+  - It never makes anything from nothing: it only uses machines you've built, recipes they know (and Assembler
+    recipes you've taught), and materials already in your crates.
+  - 3 orders at once (5 with an Awakened Core). An order that's missing something waits, and says exactly what in one
+    line ("Needs 12 more iron ingots").
+  - Arrives in the last chapter (Ch 15), so it crowns the journey instead of skipping it.
+- *How you see it:* machines working on an order glow faintly with its colour, and the Logbook shows each order's
+  progress as a filling bar with the item's picture.
+
+**5. Resonance is found, not made**
+- *Rule:* Resonance comes from humming crystal pockets in the world that slowly regrow.
+- *Why a player uses it:* it gives a reason to explore and a reason to choose where to build. Finding a big pocket
+  near your base feels like striking gold.
+- *Limits:*
+  - Each pocket holds a set amount (small 500, large 2,000) and regrows about 1 every 10 seconds while its chunk is
+    loaded. Tapping faster than it regrows drains it, and a drained pocket goes dark until it refills.
+  - Pockets are rare (a few per region of chunks), and the Dowsing Rod is how you find them.
+  - No machine makes Resonance from coal or power. You can carry it in Phials (100 each) or tap a pocket in place.
+- *How you see it:* a pocket's crystals glow brighter the fuller it is, and hum quieter as it drains.
+
+### 9.3a Balance at a glance
+
+| Mechanic | Gain | Cap | Cost to the player |
+|---|---|---|---|
+| Crates feed machines | No pipes needed early | 1/2/4/6/8 machines per crate by tier | Crate upgrades; belts to reach further |
+| Assembler learns | No recipe screens | Workbench recipes only; 3 (5) at once; slower than by hand | Making it once by hand |
+| Wear-in | Up to +15% speed | 3 steps; less than one Speed upgrade | Time (500 / 5,000 / 25,000 items) |
+| Work orders | Workshop fills requests | Only known recipes and stocked materials; 3 (5) orders | The whole journey (Ch 15) |
+| Resonance | Late-game magic | Pocket size, slow regrowth, rarity | Exploration and building where pockets are |
 
 ### 9.4 New content this adds
 - **Artificer's Plaques** (decoration, collectable): finishing each chapter gives a small plaque for that chapter to
