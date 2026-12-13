@@ -128,6 +128,10 @@ The four existing cultivars become the first hybrids, and new ones are added for
 | Stonebloom | Earth + Deepslate | the Bastion path |
 | Crownflower | two Thriving hybrids under the Grand Apiary | the Crowned Essence every finished set needs |
 
+**Honeybloom keeps its infusion recipe** (my call): it is the first hybrid and Apiarist gear needs it at Prudentium,
+so the early game never depends on a chance drop. Every later hybrid is found by crossing first; the Grafting Press
+(section 5) then makes it reliable. The other cultivars' infusion recipes are removed.
+
 Parents are placeholders: each pair is checked against MA's real crop list (with Agradditions and Adaptations) when
 the plan is written, so every pair is plantable in this pack.
 
@@ -163,7 +167,7 @@ Each MA tier adds one new idea, so nothing arrives all at once.
 |---|---|---|
 | Inferium | bees pollinate crops; Thriving | first golden shimmer on your farm |
 | Prudentium | Apiarist gear; matching bees | bees stop stinging you and follow you through the farm |
-| Tertium | crossing; first hybrid (Honeybloom) | a seed you've never seen drops between two crops |
+| Tertium | crossing; hybrids beyond Honeybloom | a seed you've never seen drops between two crops |
 | Imperium | bee pairs and synergy combs; small machines | the centrifuge gives something new |
 | Supremium | elemental hybrids; first elemental set parts | you pick your first path |
 | Insanium (Agradditions) | the Grand Apiary; Crowned Essence; finished sets | the whole garden glows, and a set is finished |
@@ -207,6 +211,10 @@ Essence instead of the current parts where they no longer exist), and its number
   hard boss of a matching theme (Q2 names the bosses). This is what makes the sets the hardest gear to get, and it
   sends players into the rest of the pack.
 - Sets are unbreakable, like Storm today, so the long road isn't undone by repairs.
+- Sets keep three MA augment slots, like Storm (my call, so all paths work the same way). The bench tests in 4.3
+  include the strongest augment loadouts.
+- How much each new path contains (Storm's full kit of armour, five tools and weapons, arrows and the Thunder Bell, or
+  armour plus one weapon and one utility item) is question Q5.
 
 ### 4.3 Balance: best in the pack, never unkillable
 
@@ -226,8 +234,11 @@ Rules for every set:
   (Traveloptics, L_Ender's Cataclysm, Bosses of Mass Destruction and others the owner names): how many hits a full set
   survives, and how long a fight takes. The numbers go in `tools/bench/` and to the owner.
 
-By these rules, Stormforged's 44 defence and stacked resistances are above the ceiling. Bringing them in line would be
-a "slight adjustment" (the owner allowed those on 13 Dec), but it changes a set he likes, so it is question Q1.
+The pack runs AttributeFix and Apothic Attributes, which lift the armour cap and change how armour and Protection
+reduce damage, so raw totals (44 against 32) don't show how much damage a set really stops. Storm is therefore
+measured first, by how many hits a full set survives against each boss. If it lands above the ceiling, the owner sees
+the numbers and decides before anything changes (the owner allowed "slight adjustments" on 13 Dec, but this is a set
+he likes).
 
 ## 5. Small machines
 
@@ -282,12 +293,17 @@ These are first ideas. Each mod gets its own short design round with the owner a
 | 23 bees | each given a job or removed (2.4) |
 | Field guide and quest chapter `44_storm_and_pollen` | rewritten for the new progression, plainly worded |
 
+**Existing worlds** (my call): items that keep a role keep their id. Items that are removed are remapped when a
+world loads to a small refund of what made them (essence or honey), so nobody's chest fills with missing items. If
+the Cross Stake is removed, placed stakes drop their materials.
+
 The materials art preview from earlier today stays on hold until this design settles which materials survive.
 
 ## 9. Dependencies
 
 - Mystical Agriculture: required.
-- Productive Bees: see Q5.
+- Productive Bees: depends on Q1. Today `mods.toml` marks it optional, but bee pairs, cultivar bees and the Grand
+  Apiary all run on PB.
 - GeckoLib: required, for bee and machine animations (my call; the pack already has it).
 - Mystical Agradditions: optional, with the Supremium fallback (my call).
 - Every mod in section 7: optional.
@@ -307,9 +323,11 @@ Each step ends with art previews and a test on Colten's PC (asked first), and Ma
 
 ## 11. Questions for the owner
 
-- **Q1.** Storm's numbers are above the ceiling in 4.3. Bring them in line, or leave Storm exactly as it is?
-- **Q2.** "T.O bosses": is that Traveloptics? And which bosses should each path's trophy come from?
+- **Q1.** Is Mystical Bees only for this pack, or should it also work in other packs (like Storage and Industry)? If
+  other packs, it needs fallbacks wherever it relies on Productive Bees or a boss from another mod.
+- **Q2.** "T.O bosses": is that Traveloptics? I'll propose which boss each path's trophy comes from when we get there.
 - **Q3.** Should crowding exist (Wilting), or should bees only ever add, so existing farms never slow down?
 - **Q4.** Should crossing happen in the open field, or keep using the Cross Stake?
-- **Q5.** Should Productive Bees be required, or optional with vanilla bees only?
+- **Q5.** Should each new path be as big as Storm (armour, five tools and weapons, arrows, a bell), or armour plus one
+  weapon and one utility item?
 - **Q6.** Are Air, Fire, Water and Earth the right four paths, or are there other elements you want?
