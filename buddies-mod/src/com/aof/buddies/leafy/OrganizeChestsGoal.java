@@ -69,7 +69,7 @@ public class OrganizeChestsGoal extends Goal {
     public void start() {
         ticks = 0; phase = 0; finished = false;
         stand = standSpot(target);
-        leafy.getNavigation().moveTo(stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, 1.0);
+        leafy.getNavigation().moveTo(stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, LeafyMind.pace(leafy));
     }
 
     @Override
@@ -101,7 +101,7 @@ public class OrganizeChestsGoal extends Goal {
                 phase = 1; ticks = Math.min(ticks, TIMEOUT - 140);
                 face(cx, cz);
                 leafy.triggerAnim("main", "open_chest");
-            } else if (ticks % 20 == 0) leafy.getNavigation().moveTo(stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, 1.0);
+            } else if (ticks % 20 == 0) leafy.getNavigation().moveTo(stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, LeafyMind.pace(leafy));
             return;
         }
         face(cx, cz);
@@ -111,12 +111,12 @@ public class OrganizeChestsGoal extends Goal {
             return;
         }
         // sorting: one stack every few ticks so it reads as him digging through the pack
-        if (ticks % 6 != 0) return;
+        if (ticks % LeafyMind.sortInterval(leafy) != 0) return;
         Box tb = boxes.get(target.asLong());
         IItemHandler chest = tb != null && tb.crate != null ? tb.h : handler(target);
         boolean moved = chest != null && workOnce(chest);
         if (moved) leafy.playSound(SoundEvents.BUNDLE_INSERT, 0.6f, 0.9f + leafy.getRandom().nextFloat() * 0.3f);
-        else { leafy.sparkle(); finished = true; }    // done with this chest
+        else { leafy.sparkle(); finished = true; LeafyMind.workDone(leafy, job.name().toLowerCase(java.util.Locale.ROOT)); }    // done with this chest
     }
 
     /** Turns him square to the chest. */

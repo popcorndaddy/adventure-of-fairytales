@@ -72,6 +72,9 @@ public final class LeafyLearning {
             if (s != null && LeafyPlacer.ENABLED)                 // the new sorting engine learns from the same move
                 LeafyPlacer.learn(v.level, sp.getUUID(), s, pos, src == CarryTracker.Source.LEAFY_PLACED
                         ? com.aof.buddies.mind.sort.SortRules.Seen.PLAYER_MOVED_LEAFYS : com.aof.buddies.mind.sort.SortRules.Seen.PLAYER_PUT_UNKNOWN);
+            if (src == CarryTracker.Source.LEAFY_PLACED)                 // he notices being corrected
+                for (LeafyTravelerEntity l : LeafyTravelerEntity.near(v.level, new net.minecraft.world.phys.AABB(v.pos).inflate(32, 10, 32)))
+                    LeafyMind.event(l, com.aof.buddies.mind.Event.Kind.CORRECTED, sp.getUUID(), k);
             sp.displayClientMessage(Component.translatable("message.aof_buddies.leafy.learned", s == null ? k : s.getHoverName()), true);
         }
     }

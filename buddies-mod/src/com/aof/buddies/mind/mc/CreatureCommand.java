@@ -29,11 +29,33 @@ public final class CreatureCommand {
                         .then(Commands.argument("target", net.minecraft.commands.arguments.EntityArgument.entity())
                                 .executes(c -> net.minecraft.commands.arguments.EntityArgument.getEntity(c, "target") instanceof Mob mob
                                         ? report(c.getSource(), mob) : fail(c.getSource()))))
+                .then(Commands.literal("need")                       // for testing: /creature need <target> <need> <0..1>
+                        .then(Commands.argument("target", net.minecraft.commands.arguments.EntityArgument.entity())
+                        .then(Commands.argument("need", com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .then(Commands.argument("value", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg(0, 1)).executes(c -> {
+                            var e = net.minecraft.commands.arguments.EntityArgument.getEntity(c, "target");
+                            var m = e instanceof Mob mob ? MindHost.of(mob) : null;
+                            if (m == null) return fail(c.getSource());
+                            var need = com.aof.buddies.mind.Need.valueOf(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "need").toUpperCase(Locale.ROOT));
+                            double v = com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "value");
+                            m.needs.satisfy(need, 1); m.needs.raise(need, v);
+                            c.getSource().sendSuccess(() -> Component.literal(need + " = " + m.need(need)), false);
+                            return 1;
+                        })))))
+                .then(Commands.literal("mind")                       // switch Leafy between his Creature Mind and the old fixed rules
+                        .then(Commands.literal("on").executes(c -> mindSwitch(c.getSource(), true)))
+                        .then(Commands.literal("off").executes(c -> mindSwitch(c.getSource(), false))))
                 .then(Commands.literal("sorter")                     // switch Leafy between the sorting engine and the old rules
                         .then(Commands.literal("engine").executes(c -> sorter(c.getSource(), true)))
                         .then(Commands.literal("classic").executes(c -> sorter(c.getSource(), false))))
                 .then(Commands.literal("species").executes(c -> list(c.getSource()))
                         .then(Commands.literal("check").executes(c -> check(c.getSource())))));
+    }
+
+    private static int mindSwitch(CommandSourceStack src, boolean on) {
+        com.aof.buddies.leafy.LeafyMind.ENABLED = on;
+        src.sendSuccess(() -> Component.literal(on ? "Leafies think with their Creature Mind." : "Leafies use the old fixed rules."), true);
+        return 1;
     }
 
     private static int sorter(CommandSourceStack src, boolean on) {

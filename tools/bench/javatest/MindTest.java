@@ -32,7 +32,7 @@ public class MindTest {
         check("lookup by entity", reg.forEntity("aof_buddies:cave_dweller").isPresent());
 
         species(); personality(); emotionsAndNeeds(); memory(); provenance(); persistence();
-        scenarios(); arbiter(); social(); guide(); classifier(); resolver(); learning();
+        scenarios(); arbiter(); social(); guide(); classifier(); resolver(); learning(); bonds();
 
         System.out.println(pass + " passed, " + fail + " failed");
         if (fail > 0) System.exit(1);
@@ -158,6 +158,60 @@ public class MindTest {
         for (Trait x : Trait.values()) vals.put(x, base.get(x));
         vals.put(t, v); vals.put(t2, v2);
         return Mind.withPersonality(sp, new UUID(seed, seed), Personality.of(vals));
+    }
+
+    // how people treat a creature changes how it reacts to them
+    static void bonds() {
+        // a friend (not the owner) who feeds a tame Leafy is remembered as a player, and becomes liked
+        Mind tame = Mind.create(leafy, new UUID(21, 1));
+        tame.event(Event.of(Event.Kind.TAMED, OWNER), 0);
+        tame.perceive(world(Percept.of(Percept.Kind.PLAYER, STRANGER, "player", 3)), 0);
+        for (int i = 0; i < 5; i++) tame.event(Event.of(Event.Kind.FED, STRANGER, "minecraft:sweet_berries"), i * 20);
+        var friend = tame.memory.relationships.get(STRANGER);
+        check("a friend who feeds him is remembered as a player", friend != null && "player".equals(friend.kind), friend == null ? null : friend.kind);
+        check("and is liked for it", tame.regard(STRANGER) > 0.2, tame.regard(STRANGER));
+
+        // a tame Leafy hurt again and again by someone is afraid of that person, but not of a stranger
+        Mind hurt = Mind.create(leafy, new UUID(21, 2));
+        hurt.event(Event.of(Event.Kind.TAMED, OWNER), 0);
+        for (int i = 0; i < 4; i++) hurt.event(Event.of(Event.Kind.HURT, STRANGER), 100 + i * 40);
+        Intent near = run(hurt, world(Percept.of(Percept.Kind.PLAYER, STRANGER, "player", 3)), 2000, 2200);
+        check("he hides from someone who keeps hurting him, even though he's tame", near.is("hide_in_pack") || near.is("flee") || near.is("shelter_with"), near, hurt.debugLine());
+        Mind calm = Mind.create(leafy, new UUID(21, 2));
+        calm.event(Event.of(Event.Kind.TAMED, OWNER), 0);
+        Intent other = run(calm, world(Percept.of(Percept.Kind.PLAYER, KIN, "player", 3)), 2000, 2200);
+        check("a tame Leafy isn't afraid of an ordinary player", !(other.is("hide_in_pack") || other.is("flee")), other, calm.debugLine());
+
+        // his owner close by makes him braver: the same zombie scares him less
+        Percept zombie = Percept.of(Percept.Kind.HOSTILE, ZOMBIE, "minecraft:zombie", 5).withThreat(0.5);
+        Mind alone = withTrait(leafy, 31, Trait.FEARFULNESS, 0.6, Trait.CONFIDENCE, 0.3);
+        alone.event(Event.of(Event.Kind.TAMED, OWNER), 0);
+        run(alone, world(zombie), 3000, 3100);
+        Mind withOwner = withTrait(leafy, 31, Trait.FEARFULNESS, 0.6, Trait.CONFIDENCE, 0.3);
+        withOwner.event(Event.of(Event.Kind.TAMED, OWNER), 0);
+        for (int i = 0; i < 6; i++) withOwner.event(Event.of(Event.Kind.FED, OWNER, "minecraft:glow_berries"), 10 + i);
+        run(withOwner, world(zombie, Percept.of(Percept.Kind.OWNER, OWNER, "player", 2)), 3000, 3100);
+        check("a trusted owner beside him takes the edge off his fear", withOwner.threat() < alone.threat(), withOwner.threat(), alone.threat());
+
+        // one Leafy diving into his pack alarms the others: a nervous one hides too, a bold one just looks around
+        Mind nervous = withTrait(leafy, 41, Trait.FEARFULNESS, 0.9, Trait.CONFIDENCE, 0.1);
+        Mind bold = withTrait(leafy, 42, Trait.FEARFULNESS, 0.45, Trait.CONFIDENCE, 0.55);
+        Perception quiet = world(Percept.of(Percept.Kind.KIN, KIN, "aof_buddies:leafy_traveler", 3));
+        run(nervous, quiet, 4000, 4040); run(bold, quiet, 4000, 4040);
+        nervous.event(Event.of(Event.Kind.STARTLED, KIN, "kin_hid"), 4045);
+        bold.event(Event.of(Event.Kind.STARTLED, KIN, "kin_hid"), 4045);
+        Intent n1 = run(nervous, quiet, 4050, 4070), b1 = run(bold, quiet, 4050, 4070);
+        check("a nervous Leafy hides when his friend does", n1.is("hide_in_pack"), n1, nervous.debugLine());
+        check("a bold Leafy doesn't", !b1.is("hide_in_pack"), b1, bold.debugLine());
+        Intent n2 = run(nervous, quiet, 4080, 4800);
+        check("and the alarm passes when nothing comes", !n2.is("hide_in_pack"), n2, nervous.debugLine());
+
+        // finishing free-time play is not work: it eases the need to play, it doesn't count as a job done
+        Mind player = Mind.create(leafy, new UUID(51, 1));
+        run(player, world(Percept.of(Percept.Kind.KIN, KIN, "aof_buddies:leafy_traveler", 3)), 5000, 5100);
+        player.finish(true, 5110);
+        boolean work = player.memory.episodes.all().stream().anyMatch(e -> e.kind.startsWith("work:"));
+        check("finishing a game of play isn't recorded as work", !work, player.memory.episodes.all().stream().map(e -> e.kind).toList());
     }
 
     static void scenarios() {

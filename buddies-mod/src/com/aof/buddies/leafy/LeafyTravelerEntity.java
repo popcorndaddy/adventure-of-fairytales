@@ -70,6 +70,9 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     private static final EntityDataAccessor<Boolean> WORKING = SynchedEntityData.defineId(LeafyTravelerEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> CHARM = SynchedEntityData.defineId(LeafyTravelerEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<ItemStack> BACKPACK = SynchedEntityData.defineId(LeafyTravelerEntity.class, EntityDataSerializers.ITEM_STACK);
+    /** His strongest feeling right now (Creature Mind), for clients: the Emotion's ordinal. */
+    private static final EntityDataAccessor<Integer> EXPRESSION = SynchedEntityData.defineId(LeafyTravelerEntity.class, EntityDataSerializers.INT);
+    long greetedAt;
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     /** The real backpack stack. Sophisticated Backpacks writes into it directly; a copy goes to clients. */
@@ -104,6 +107,7 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
         entityData.define(WORKING, false);
         entityData.define(BACKPACK, ItemStack.EMPTY);
         entityData.define(CHARM, false);
+        entityData.define(EXPRESSION, 0);
     }
 
     @Override
@@ -116,6 +120,7 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
                 return isTame() && isOrderedToSit() && !isInWaterOrBubble() && onGround();
             }
         });
+        goalSelector.addGoal(1, new LeafyMind.ReflexGoal(this));         // the mind: frights interrupt his jobs
         goalSelector.addGoal(2, organizeGoal = new OrganizeChestsGoal(this));
         goalSelector.addGoal(3, new FollowOwnerGoal(this, 1.15, 6, 2, false) {
             @Override public boolean canUse() { return getMode() == Mode.FOLLOW && !isHiding() && super.canUse(); }
@@ -125,9 +130,11 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
             @Override public boolean canUse() { return !isTame() && super.canUse(); }
         });
         goalSelector.addGoal(5, new MoveTowardsRestrictionGoal(this, 0.9));
-        goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.7));
-        goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 6));
-        goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+        goalSelector.addGoal(6, new LeafyMind.FreeTimeGoal(this));       // the mind: what he does with his free time
+        // the old fixed free time, used only while the mind is switched off
+        goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 0.7) { @Override public boolean canUse() { return !LeafyMind.ENABLED && super.canUse(); } });
+        goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 6) { @Override public boolean canUse() { return !LeafyMind.ENABLED && super.canUse(); } });
+        goalSelector.addGoal(9, new RandomLookAroundGoal(this) { @Override public boolean canUse() { return !LeafyMind.ENABLED && super.canUse(); } });
     }
 
     // ------------------------------------------------------------------ state
@@ -197,12 +204,15 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     public void aiStep() {
         super.aiStep();
         if (level().isClientSide) return;
+        LeafyMind.tick(this);
         if (tickCount % 5 == 0) {
-            boolean danger = threatened();
             int st = getState();
+            // with the mind on, how scared he is depends on who he is, who's with him and what he's been through
+            boolean danger = LeafyMind.ENABLED ? LeafyMind.wantsToHide(this) || (st == HIDDEN && LeafyMind.stillAfraid(this)) : threatened();
             if (danger && st != HIDDEN) {
                 entityData.set(STATE, HIDDEN); calmTicks = 0; hiddenTicks = 0; navigation.stop(); setWorking(false);
                 playSound(SoundEvents.AZALEA_LEAVES_BREAK, 0.8f, 1.4f);
+                LeafyMind.alarmKin(this);
             } else if (!danger && st == HIDDEN && (calmTicks += 5) >= 40 && hiddenTicks >= HIDE_TICKS) {
                 entityData.set(STATE, PEEKING); peekTicks = PEEK_TICKS;
             }
@@ -229,6 +239,16 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
         }
     }
 
+    @Override
+    public boolean hurt(DamageSource src, float amount) {
+        boolean hit = super.hurt(src, amount);
+        if (hit && !level().isClientSide) LeafyMind.event(this, com.aof.buddies.mind.Event.Kind.HURT, LeafyMind.attacker(src), null);
+        return hit;
+    }
+
+    public int getExpression() { return entityData.get(EXPRESSION); }
+    void setExpression(com.aof.buddies.mind.Emotion e) { if (e != null && entityData.get(EXPRESSION) != e.ordinal()) entityData.set(EXPRESSION, e.ordinal()); }
+
     @Override public boolean isImmobile() { return super.isImmobile() || isHiding(); }
 
     @Override
@@ -248,8 +268,13 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
             if (!BERRIES.test(held) || isHiding()) return InteractionResult.PASS;
             if (client) return InteractionResult.CONSUME;
             if (!player.getAbilities().instabuild) held.shrink(1);
-            if (random.nextInt(3) == 0 && !net.minecraftforge.event.ForgeEventFactory.onAnimalTame(this, player)) {
+            String food = String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(held.getItem()));
+            LeafyMind.event(this, com.aof.buddies.mind.Event.Kind.FED, player.getUUID(), food);
+            var mind = LeafyMind.mind(this);
+            double chance = mind == null ? 1 / 3.0 : 0.25 + 0.5 * Math.max(0, mind.regard(player.getUUID()));   // patience pays
+            if (random.nextDouble() < chance && !net.minecraftforge.event.ForgeEventFactory.onAnimalTame(this, player)) {
                 tame(player);
+                LeafyMind.event(this, com.aof.buddies.mind.Event.Kind.TAMED, player.getUUID(), null);
                 navigation.stop();
                 setMode(Mode.FOLLOW);
                 level().broadcastEntityEvent(this, (byte) 7);
@@ -261,8 +286,16 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
         // companion: any player can feed him, open his backpack, or give him a new or upgraded one.
         if (!isTame() || isHiding()) return InteractionResult.PASS;
 
-        if (BERRIES.test(held) && getHealth() < getMaxHealth()) {
-            if (!client) { if (!player.getAbilities().instabuild) held.shrink(1); heal(6); }
+        if (BERRIES.test(held) && (getHealth() < getMaxHealth() || LeafyMind.ENABLED)) {
+            // anyone can feed him, hurt or not: it's how he gets to know (and like) people
+            if (!client) {
+                if (!player.getAbilities().instabuild) held.shrink(1);
+                if (getHealth() < getMaxHealth()) heal(6);
+                LeafyMind.event(this, com.aof.buddies.mind.Event.Kind.FED, player.getUUID(),
+                        String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(held.getItem())));
+                playSound(SoundEvents.GENERIC_EAT, 0.6f, 1.3f);
+                if (level() instanceof ServerLevel sl) sl.sendParticles(ParticleTypes.HEART, getX(), getY() + 1.1, getZ(), 2, 0.25, 0.15, 0.25, 0);
+            }
             return InteractionResult.sidedSuccess(client);
         }
         if (held.getItem() instanceof SortingCharmItem) {
@@ -270,6 +303,7 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
             if (!client) {
                 if (!player.getAbilities().instabuild) held.shrink(1);
                 entityData.set(CHARM, true);
+                LeafyMind.event(this, com.aof.buddies.mind.Event.Kind.GIFTED, player.getUUID(), "sorting_charm");
                 playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 1f, 1.2f);
                 sparkle();
                 player.displayClientMessage(Component.translatable("message.aof_buddies.leafy.charm_on"), true);
@@ -292,7 +326,10 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
             if (held.isEmpty() && backpack.isEmpty() && !client) return InteractionResult.PASS;
             if (client) return InteractionResult.SUCCESS;
             ItemStack old = backpack;
-            if (!held.isEmpty()) { setBackpack(held.split(1)); playSound(SoundEvents.ARMOR_EQUIP_LEATHER, 1f, 1.1f); }
+            if (!held.isEmpty()) {
+                setBackpack(held.split(1)); playSound(SoundEvents.ARMOR_EQUIP_LEATHER, 1f, 1.1f);
+                LeafyMind.event(this, com.aof.buddies.mind.Event.Kind.GIFTED, player.getUUID(), "backpack");
+            }
             else { setBackpack(ItemStack.EMPTY); playSound(SoundEvents.ARMOR_EQUIP_LEATHER, 1f, 0.8f); }
             if (!old.isEmpty()) { if (held.isEmpty()) player.setItemInHand(hand, old); else if (!player.getInventory().add(old)) spawnAtLocation(old); }
             return InteractionResult.SUCCESS;
@@ -330,6 +367,10 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
         CompoundTag h = new CompoundTag();
         homes.forEach(h::putLong);
         tag.put("ItemHomes", h);
+        if (!level().isClientSide && LeafyMind.mind(this) != null) {            // his mind travels with him
+            com.aof.buddies.mind.mc.MindHost.save(this);
+            tag.put("AofMind", getPersistentData().getCompound(com.aof.buddies.mind.mc.MindHost.KEY).copy());
+        }
     }
 
     @Override
@@ -342,6 +383,7 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
         homes.clear();
         CompoundTag h = tag.getCompound("ItemHomes");
         for (String k : h.getAllKeys()) homes.put(k, h.getLong(k));
+        if (tag.contains("AofMind")) getPersistentData().put(com.aof.buddies.mind.mc.MindHost.KEY, tag.getCompound("AofMind").copy());
         if (tag.contains("Home")) { home = BlockPos.of(tag.getLong("Home")); if (getMode() == Mode.ORGANIZE || getMode() == Mode.FREE) restrictHome(); }
     }
 
@@ -362,7 +404,8 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
 
     private OrganizeChestsGoal organizeGoal;
     public String debugState() {
-        return "mode=" + getMode() + " tame=" + isTame() + " hiding=" + isHiding() + " sit=" + isOrderedToSit() + " insit=" + isInSittingPose()
+        var mind = LeafyMind.mind(this);
+        return (mind == null ? "" : "mind=" + mind.intent().action() + " ") + "mode=" + getMode() + " tame=" + isTame() + " hiding=" + isHiding() + " sit=" + isOrderedToSit() + " insit=" + isInSittingPose()
                 + " backpack=" + !getBackpack().isEmpty() + " goals=" + goalSelector.getRunningGoals().map(g -> g.getGoal().getClass().getSimpleName()).toList()
                 + " | " + (organizeGoal == null ? "-" : organizeGoal.debug());
     }

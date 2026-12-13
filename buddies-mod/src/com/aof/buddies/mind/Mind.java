@@ -30,6 +30,7 @@ public final class Mind {
     private final int offset;
     private boolean urgent;
     private double threat;                         // how threatened it feels, after personality and company
+    private double alarm;                          // a warning from a frightened companion, fading
     private Percept threatSource;
     private Intent intent = Intent.IDLE;
     private final Map<String, Long> cooldowns = new HashMap<>();
@@ -75,7 +76,7 @@ public final class Mind {
     public void event(Event e, long now) {
         double fear = personality.get(Trait.FEARFULNESS), agg = personality.get(Trait.AGGRESSION);
         UUID src = e.source();
-        String kind = src != null && src.equals(owner) ? "player" : "creature";
+        String kind = src == null ? "creature" : src.equals(owner) ? "player" : guessKind(src);
         switch (e.kind()) {
             case HURT -> {
                 emotions.add(Emotion.FEAR, 0.2 + 0.5 * fear);
@@ -113,7 +114,13 @@ public final class Mind {
                 memory.episodes.record("tamed", src, seen.here, 1.0, 1.0, now);
                 urgent = true;
             }
-            case STARTLED -> { emotions.add(Emotion.FEAR, 0.1 + 0.35 * fear); emotions.add(Emotion.ALERTNESS, 0.3); urgent = true; }
+            case STARTLED -> {
+                emotions.add(Emotion.FEAR, 0.1 + 0.35 * fear); emotions.add(Emotion.ALERTNESS, 0.3);
+                // a frightened companion is a warning: how much it counts depends on this creature's own nerve
+                alarm = Math.max(alarm, 0.45 * fear - 0.1 * personality.get(Trait.CONFIDENCE));
+                threat = Math.max(threat, alarm);
+                urgent = true;
+            }
             case TASK_DONE -> {
                 emotions.add(Emotion.SATISFACTION, 0.2);
                 emotions.add(Emotion.CONFIDENCE, 0.05);
@@ -147,6 +154,7 @@ public final class Mind {
             needs.grow(dt);
             if (needs.has(Need.SOCIAL)) emotions.add(Emotion.LONELINESS, needs.get(Need.SOCIAL) * 0.01 * dt / STATE_EVERY * personality.get(Trait.SOCIABILITY));
             if (needs.has(Need.SAFETY)) needs.raise(Need.SAFETY, threat * 0.05);
+            alarm = Math.max(0, alarm - 0.015 * dt / STATE_EVERY);         // a warning fades in about 15 s
             lastState = now;
         }
         if (now >= nextConsolidate) { consolidate(now); nextConsolidate = now + CONSOLIDATE_EVERY; }
@@ -159,7 +167,14 @@ public final class Mind {
         return intent;
     }
 
-    /** The body reports how the current behaviour went. */
+    /** The body says a free-time behaviour (greeting, playing, eating, resting) is over. Not counted as work. */
+    public void finish(boolean success, long now) {
+        Behavior b = arbiter.current();
+        if (b != null) b.onResult(this, success, now);
+        urgent = true;
+    }
+
+    /** The body reports how the current task went (a job: counted as work done or failed). */
     public void report(boolean success, String what, long now) {
         Behavior b = arbiter.current();
         if (b != null) b.onResult(this, success, now);
@@ -227,6 +242,11 @@ public final class Mind {
                             if (t > worst) { worst = t; worstP = x; }
                         }
                     } else if (prey && x.stealthy()) emotions.toward(Emotion.CURIOSITY, 0.25 + 0.45 * curious * (0.5 + prox));
+                    // someone who has hurt it before is frightening, tame or not, and sneaking doesn't help them
+                    if (bond.fear > 0.3 && x.distance() < 8) {
+                        double t = Math.min(1, bond.fear) * (0.4 + 0.6 * fearful) * (1 - x.distance() / 9) * (1 - comfort);
+                        if (t > worst) { worst = t; worstP = x; }
+                    }
                     if (species.has(Instinct.TERRITORIAL) || species.has(Instinct.PREDATOR)) {
                         emotions.toward(Emotion.ALERTNESS, 0.3 + 0.5 * prox);
                         emotions.toward(Emotion.ANGER, 0.9 * prox * personality.get(Trait.AGGRESSION) * (1 - Math.max(0, regard)));
@@ -241,8 +261,8 @@ public final class Mind {
                 default -> {}
             }
         }
-        threat = worst;
-        threatSource = worstP;
+        threat = Math.max(worst, alarm);
+        threatSource = worst >= alarm ? worstP : null;
         if (worst > 0) emotions.toward(Emotion.FEAR, Math.min(1, worst * 1.5));
         if (worst > 0.5 && p.here != Perception.NOWHERE && cooldown("danger_place", now, 400))
             memory.places.note(p.here, "danger", -0.5, now);
