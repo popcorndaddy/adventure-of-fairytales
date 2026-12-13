@@ -579,7 +579,7 @@ Underground cabins hold $(item)Cave Tablets$() and a $(item)Spelunkery Table$() 
 entry('dragons', 'dragons', 'Dragons', 'iceandfire:dragonscales_blue', """
 Fire dragons nest where it's warm, ice dragons where it's cold, lightning dragons in jungles and badlands. Young ones keep roosts on the surface. Older dragons sleep in caves with bigger hoards.
 
-No wild dragon can be tamed. The $(item)Bestiary$() fills in the rest.
+These dragons can't be tamed from the wild. The $(item)Bestiary$() fills in the rest.
 """, [spot('iceandfire:bestiary')], maps=['iceandfire:bestiary', 'iceandfire:dragonscales_blue'], sort=0)
 entry('dragons', 'drops', 'What Dragons Drop', 'iceandfire:dragonbone', """
 A dragon leaves scales, flesh, bones, a skull and its heart. Bottle its blood before you carve it, but take too much and the scales and heart are lost.
@@ -599,6 +599,92 @@ Grown females, stage 4 or 5, carry eggs. Bottle their blood and the eggs are los
 The hatchling is yours alone. Feed it, raise it, saddle it when it's big enough, and keep a $(item)Dragon Horn$() for when you need to carry it.
 """, [craft('iceandfire:dragon_horn'), spot('iceandfire:dragon_meal', 'Makes young dragons grow.')],
       maps=['iceandfire:dragon_horn', 'iceandfire:dragon_meal', 'iceandfire:dragonegg_red'], sort=3)
+# ---- Book of Dragons (MrMagister, 1.4.2). Facts from the mod's guide wiki (minecraft-guides.com), Dec 13 2026.
+#      Only item ids that source states are used: book_of_dragons, viking_anvil, cliff_roost_map, rattlestaff.
+entry('dragons', 'bod', 'Tamable Dragons', 'bookofdragons:book_of_dragons', """
+The pack has two kinds of dragon. Ice and Fire's are wild monsters. The Book of Dragons ones are animals you can befriend and ride: the Night Fury, Deadly Nadder, Gronckle, Monstrous Nightmare, Hideous Zippleback, Whispering Death, Skrill, Speed Stinger, Terrible Terror and Hobgobbler.
+
+They aren't hostile, but they don't like being rushed.
+
+Smelt your first iron ingot and a $(l)Hooligan Drifter$() turns up nearby. He sells the $(l)Book of Dragons$() for one iron ingot. It records every dragon you meet, what it eats and how much it trusts you.
+
+After that a Drifter visits every few days and stays for two days. He also sells roost maps, a saddle, leads and raw meat.
+
+For a trader who stays put, place a $(l)Viking Anvil$() next to a villager with no job. He becomes a Hooligan and sells the same things as he levels up.
+""", [spot('bookofdragons:book_of_dragons', 'Bought from a Hooligan for one iron ingot.'),
+       spot('bookofdragons:viking_anvil', 'A block of iron, an iron ingot and three logs.')],
+      maps=['bookofdragons:book_of_dragons', 'bookofdragons:viking_anvil'], sort=4)
+entry('dragons', 'bodroosts', 'Finding Dragons', 'bookofdragons:cliff_roost_map', """
+Most dragons gather near roosts, and each kind of roost sits in its own biomes.
+
+$(li)$(l)Cave$(): windswept hills and stony peaks. Gronckle, Whispering Death.
+$(li)$(l)Glade$(): old growth forests and jungles. Deadly Nadder.
+$(li)$(l)Wetland$(): swamps and mushroom fields. Hideous Zippleback.
+$(li)$(l)Barrens$(): deserts, badlands and savannas. Monstrous Nightmare.
+$(li)$(l)Cliff$(): snowy and jagged peaks. Skrill, Night Fury.
+
+The Terrible Terror, Speed Stinger and Hobgobbler don't use roosts. They roam.
+
+A $(l)roost map$() marks the nearest roost of its kind with a red X. Hooligans sell them for emeralds plus stone, iron, ender pearls, blaze powder or diamonds, depending on the roost.
+
+A wild dragon that holds a roost never despawns.
+""", [spot('bookofdragons:cliff_roost_map', 'Leads to the nearest Cliff roost.')],
+      maps=['bookofdragons:cliff_roost_map'], sort=5)
+entry('dragons', 'bodtaming', 'Taming a Dragon', 'minecraft:salmon', """
+Put away swords, axes and tridents, and crouch as you get close. Running at a dragon scares it off.
+
+Look at it for a couple of seconds and it shows what it wants: a meal, petting, a game of tag, live prey, treasure for its nest, a sparring match, or for you to defend it. Doing what it asks counts the most. Asking twice for the same thing counts for less.
+
+Trust grows in three stages: wild, accepted, then familiar. Once it's familiar it turns its back to you.
+
+Climb on with an empty hand, no saddle needed, and hold on while it bucks. Keep the marker near the middle with your movement keys. It usually takes one to three rounds.
+
+The Terrible Terror, Speed Stinger and Hobgobbler can't be ridden. They're tamed as soon as they're familiar.
+
+Any raw or cooked meat or fish counts as a meal. Food thrown on the ground counts for half.
+""", sort=6)
+entry('dragons', 'bodfood', 'Food and Treasure', 'minecraft:tropical_fish', """
+Each dragon's favorite food, then the treat it values twice as much:
+
+$(li)$(l)Night Fury$(): raw salmon, tropical fish.
+$(li)$(l)Deadly Nadder$(): raw chicken, tropical fish.
+$(li)$(l)Gronckle$(): raw mutton, gold ore.
+$(li)$(l)Monstrous Nightmare$(): raw beef, tropical fish.
+$(li)$(l)Hideous Zippleback$(): raw salmon, pufferfish.
+$(li)$(l)Whispering Death$(): raw mutton, raw rabbit.
+$(li)$(l)Skrill$(): raw mutton, tropical fish.
+$(li)$(l)Speed Stinger$(): raw salmon, raw cod.
+$(li)$(l)Terrible Terror$(): raw cod, raw salmon.
+$(li)$(l)Hobgobbler$(): cooked chicken, raw cod.
+
+Some dragons collect treasure. Throw it on the ground and they carry it to their nest:
+
+$(li)$(l)Night Fury$(): amethyst and echo shards.
+$(li)$(l)Gronckle$(): raw iron, iron ore, cobblestone.
+$(li)$(l)Monstrous Nightmare$(): coal, charcoal, blaze rods.
+$(li)$(l)Whispering Death$(): bones and flint.
+$(li)$(l)Skrill$(): iron and copper ingots, lightning rods.
+
+Pet a Whispering Death with a brush. The Monstrous Nightmare and the Skrill hate being petted.
+""", sort=7)
+entry('dragons', 'bodriding', 'Riding and Orders', 'bookofdragons:rattlestaff', """
+Only the owner can fly a dragon.
+
+$(li)$(l)Space$(): take off, then beat the wings for speed.
+$(li)$(l)W and S$(): speed up and slow down. Double-tap W to cruise.
+$(li)$(l)Ctrl$(): run on the ground, brake in the air.
+$(li)$(l)A and D$(): slide sideways. Double-tap to dodge.
+$(li)$(l)Shift$(): dive.
+$(li)$(l)Left click$(): breath attack or bite.
+$(li)$(l)C$(): special move, once your bond is level 4.
+$(li)$(l)R$(): get off. In the air, press it twice.
+$(li)$(l)G$(): the dragon's saddle and chest slots.
+
+Sneak-right-click a dragon to switch between Stay, Follow and Roam. A $(l)Rattle-Staff$() gives orders to several dragons at once, and a $(l)Dragon Whistle$() calls one back to you.
+
+Feeding, petting, riding and spending time together raise its bond. A higher bond makes it listen better. Hunger, tiredness, fear and anger make it listen less.
+""", [spot('bookofdragons:rattlestaff', 'Gives orders to every dragon bound to it.')],
+      maps=['bookofdragons:rattlestaff'], sort=8)
 
 # ================================================================ BOSSES
 entry('bosses', 'cataclysm', 'Cataclysm', 'cataclysm:ignitium_ingot', """
