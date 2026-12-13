@@ -178,6 +178,37 @@ public class StorageTest {
         for (int[] e : ell) if (e[2] == 5 && e[5] == 5 && e[0] != e[3] && e[0] == 4 - 4 && e[3] == 4) seam = true;   // the joint along z=5 inside the L
         check("the joint where the boxes meet isn't drawn", !seam, ell);
 
+        // the ledger's data (owner approved 13 Dec): purposes, overflow, chest names, networks
+        Storerooms lg = new Storerooms();
+        int mine = lg.addBox(0, 60, 0, 9, 63, 7, null), kitchen = lg.addBox(20, 60, 0, 25, 63, 5, null), far = lg.addBox(200, 60, 0, 205, 63, 5, null);
+        lg.setPurpose(mine, Storerooms.Purpose.category("building"));
+        check("a room can be given a purpose", lg.room(mine).purpose().equals(Storerooms.Purpose.category("building")) && lg.room(kitchen).purpose() == null);
+        long c1 = (5L << 38) | (61L & 0xFFF) | (3L << 12);
+        lg.setOverflow(mine, c1);
+        check("a room can have an overflow chest", Long.valueOf(c1).equals(lg.room(mine).overflow()));
+        check("a chest gets a numbered name the first time it's listed, and keeps it", lg.chestName(c1).equals("Chest 1") && lg.chestName(c1 + 1).equals("Chest 2") && lg.chestName(c1).equals("Chest 1"));
+        lg.nameChest(c1, "Copper chest");
+        check("a chest can be renamed", lg.chestName(c1).equals("Copper chest"));
+        lg.setChestPurpose(c1, Storerooms.Purpose.shape("minecraft:logs"));
+        check("a chest can be for things of one shape", Storerooms.Purpose.shape("minecraft:logs").equals(lg.chestPurpose(c1)));
+        check("a purpose reads plainly", Storerooms.Purpose.shape("minecraft:logs").describe().equals("Logs") && Storerooms.Purpose.category("building").describe().equals("Building")
+                && Storerooms.Purpose.item("minecraft:iron_bars").describe().equals("Iron bars"), Storerooms.Purpose.shape("minecraft:logs").describe());
+        check("rooms near each other join one network on their own", lg.room(mine).network() != null && lg.room(mine).network().equals(lg.room(kitchen).network()) && lg.room(far).network() == null,
+                lg.room(mine).network(), lg.room(kitchen).network(), lg.room(far).network());
+        lg.renameNetwork(lg.room(mine).network(), "Adventure gear");
+        check("a network can be renamed", "Adventure gear".equals(lg.room(kitchen).network()));
+        lg.setNetwork(far, "Adventure gear");
+        check("a room can be put in a network by hand", "Adventure gear".equals(lg.room(far).network()) && lg.networkRooms("Adventure gear").size() == 3);
+        lg.setNetwork(kitchen, null);
+        check("and taken out of it", lg.room(kitchen).network() == null && lg.networkRooms("Adventure gear").size() == 2);
+        lg.toggleMark(c1);
+        Storerooms lg2 = Storerooms.load(lg.save());
+        check("all of it is saved", Storerooms.Purpose.category("building").equals(lg2.room(mine).purpose()) && Long.valueOf(c1).equals(lg2.room(mine).overflow())
+                && lg2.chestName(c1).equals("Copper chest") && Storerooms.Purpose.shape("minecraft:logs").equals(lg2.chestPurpose(c1))
+                && "Adventure gear".equals(lg2.room(far).network()) && lg2.chestName(c1 + 2).equals("Chest 3"));
+        lg.merge(kitchen, mine);
+        check("merging keeps the room it merged into, with its purpose", lg.room(kitchen) == null && lg.room(mine).purpose() != null);
+
         System.out.println(pass + " passed, " + fail + " failed");
         if (fail > 0) System.exit(1);
     }

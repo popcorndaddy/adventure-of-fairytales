@@ -35,13 +35,43 @@ public final class Storerooms {
         static Box load(Tree t) { return new Box(t.i("x1", 0), t.i("y1", 0), t.i("z1", 0), t.i("x2", 0), t.i("y2", 0), t.i("z2", 0)); }
     }
 
+    /**
+     * What a room or chest is for (the ledger's Purpose page): a kind of thing (a sorting category), things of one
+     * shape (an item tag: all logs, all ingots), or one item.
+     */
+    public record Purpose(String kind, String value) {
+        public static Purpose category(String c) { return new Purpose("category", c); }
+        public static Purpose shape(String tag) { return new Purpose("shape", tag); }
+        public static Purpose item(String id) { return new Purpose("item", id); }
+        public boolean isCategory() { return kind.equals("category"); }
+        public boolean isShape() { return kind.equals("shape"); }
+        public boolean isItem() { return kind.equals("item"); }
+        /** In plain words for the ledger: "Building", "Logs", "Iron bars". */
+        public String describe() {
+            String v = value.substring(value.indexOf(':') + 1);
+            v = v.substring(v.lastIndexOf('/') + 1).replace('_', ' ');
+            return v.isEmpty() ? v : Character.toUpperCase(v.charAt(0)) + v.substring(1);
+        }
+        Tree save() { return new Tree().put("kind", kind).put("value", value); }
+        static Purpose load(Tree t) { return t.has("kind") ? new Purpose(t.s("kind", "category"), t.s("value", "misc")) : null; }
+    }
+
+    /** Rooms closer than this (gap between their boxes, in blocks) join one network on their own. */
+    public static final int NETWORK_GAP = 32;
+
     public static final class Room {
         final int id;
         String name;
         final List<Box> boxes = new ArrayList<>();
+        Purpose purpose;
+        Long overflow;
+        String network;
         Room(int id, String name) { this.id = id; this.name = name; }
         public int id() { return id; }
         public String name() { return name; }
+        public Purpose purpose() { return purpose; }
+        public Long overflow() { return overflow; }
+        public String network() { return network; }
         public List<Box> boxes() { return Collections.unmodifiableList(boxes); }
         public boolean contains(int x, int y, int z) { for (Box b : boxes) if (b.contains(x, y, z)) return true; return false; }
         @Override public String toString() { return id + ":" + name + boxes; }
@@ -79,8 +109,10 @@ public final class Storerooms {
                 }
             }
         Room target = into != null ? rooms.get(into) : touched != null ? rooms.get(touched) : null;
-        if (target == null) { target = new Room(next, "Storeroom " + next); next++; rooms.put(target.id, target); }
+        boolean fresh = target == null;
+        if (fresh) { target = new Room(next, "Storeroom " + next); next++; rooms.put(target.id, target); }
         target.boxes.add(b);
+        if (fresh) autoNetwork(target);
         return target.id;
     }
 
@@ -107,6 +139,9 @@ public final class Storerooms {
         Room a = rooms.get(from), b = rooms.get(into);
         if (a == null || b == null || a == b) return false;
         b.boxes.addAll(a.boxes);
+        if (b.purpose == null) b.purpose = a.purpose;
+        if (b.overflow == null) b.overflow = a.overflow;
+        if (b.network == null) b.network = a.network;
         rooms.remove(from);
         return true;
     }
@@ -170,6 +205,73 @@ public final class Storerooms {
         };
     }
 
+    // ------------------------------------------------------------------ purposes, overflow, chest names
+    public boolean setPurpose(int room, Purpose p) { Room r = rooms.get(room); if (r == null) return false; r.purpose = p; return true; }
+    public boolean setOverflow(int room, Long chest) { Room r = rooms.get(room); if (r == null) return false; r.overflow = chest; return true; }
+
+    private final Map<Long, String> chestNames = new HashMap<>();
+    private final Map<Long, Purpose> chestPurposes = new HashMap<>();
+    private int nextChest = 1;
+
+    /** A chest's name in the ledger; one it hasn't listed before gets the next number ("Chest 4"), and keeps it. */
+    public String chestName(long pos) { return chestNames.computeIfAbsent(pos, k -> "Chest " + nextChest++); }
+    public void nameChest(long pos, String name) { if (name != null && !name.isBlank()) chestNames.put(pos, name.strip()); }
+    public Purpose chestPurpose(long pos) { return chestPurposes.get(pos); }
+    public void setChestPurpose(long pos, Purpose p) { if (p == null) chestPurposes.remove(pos); else chestPurposes.put(pos, p); }
+    /** A chest that's gone: forget its name and purpose (and it stops being any room's overflow). */
+    public void forgetChest(long pos) {
+        chestNames.remove(pos); chestPurposes.remove(pos); marked.remove(pos);
+        for (Room r : rooms.values()) if (Long.valueOf(pos).equals(r.overflow)) r.overflow = null;
+    }
+
+    // ------------------------------------------------------------------ networks
+    public List<Room> networkRooms(String network) {
+        List<Room> out = new ArrayList<>();
+        if (network != null) for (Room r : rooms.values()) if (network.equals(r.network)) out.add(r);
+        return out;
+    }
+    public SortedSet<String> networks() {
+        TreeSet<String> out = new TreeSet<>();
+        for (Room r : rooms.values()) if (r.network != null) out.add(r.network);
+        return out;
+    }
+    public boolean setNetwork(int room, String network) {
+        Room r = rooms.get(room); if (r == null) return false;
+        r.network = network == null || network.isBlank() ? null : network.strip();
+        return true;
+    }
+    public void renameNetwork(String from, String to) {
+        if (from == null || to == null || to.isBlank()) return;
+        for (Room r : rooms.values()) if (from.equals(r.network)) r.network = to.strip();
+    }
+
+    /** A new room joins the network of the nearest room within NETWORK_GAP; two lone rooms that close start one. */
+    private void autoNetwork(Room fresh) {
+        Room near = null; int best = Integer.MAX_VALUE;
+        for (Room r : rooms.values()) {
+            if (r == fresh) continue;
+            int g = gap(r, fresh);
+            if (g <= NETWORK_GAP && g < best) { best = g; near = r; }
+        }
+        if (near == null) return;
+        if (near.network == null) {
+            int n = 1;
+            while (networks().contains("Network " + n)) n++;
+            near.network = "Network " + n;
+        }
+        fresh.network = near.network;
+    }
+
+    private static int gap(Room a, Room b) {
+        int best = Integer.MAX_VALUE;
+        for (Box x : a.boxes) for (Box y : b.boxes) {
+            int dx = Math.max(0, Math.max(x.x1 - y.x2, y.x1 - x.x2) - 1), dy = Math.max(0, Math.max(x.y1 - y.y2, y.y1 - x.y2) - 1),
+                dz = Math.max(0, Math.max(x.z1 - y.z2, y.z1 - x.z2) - 1);
+            best = Math.min(best, Math.max(dx, Math.max(dy, dz)));
+        }
+        return best;
+    }
+
     // ------------------------------------------------------------------ marks
     /** Marks a chest, or unmarks it if it was marked. Returns whether it is marked now. */
     public boolean toggleMark(long pos) {
@@ -187,11 +289,21 @@ public final class Storerooms {
         for (Room r : rooms.values()) {
             List<Tree> bs = new ArrayList<>();
             for (Box b : r.boxes) bs.add(b.save());
-            rs.add(new Tree().put("id", r.id).put("name", r.name).putList("boxes", bs));
+            Tree rt = new Tree().put("id", r.id).put("name", r.name).putList("boxes", bs).put("network", r.network);
+            if (r.purpose != null) rt.put("purpose", r.purpose.save());
+            if (r.overflow != null) rt.put("overflow", (long) r.overflow);
+            rs.add(rt);
         }
         List<Tree> ms = new ArrayList<>();
         for (long m : marked) ms.add(new Tree().put("p", m));
-        return new Tree().put("next", next).putList("rooms", rs).putList("marked", ms);
+        List<Tree> cs = new ArrayList<>();
+        Set<Long> chests = new HashSet<>(chestNames.keySet()); chests.addAll(chestPurposes.keySet());
+        for (long c : chests) {
+            Tree ct = new Tree().put("p", c).put("name", chestNames.get(c));
+            if (chestPurposes.get(c) != null) ct.put("purpose", chestPurposes.get(c).save());
+            cs.add(ct);
+        }
+        return new Tree().put("next", next).put("nextChest", nextChest).putList("rooms", rs).putList("marked", ms).putList("chests", cs);
     }
 
     public static Storerooms load(Tree t) {
@@ -200,9 +312,19 @@ public final class Storerooms {
         for (Tree rt : t.list("rooms")) {
             Room r = new Room(rt.i("id", s.next), rt.s("name", "Storeroom"));
             for (Tree bt : rt.list("boxes")) r.boxes.add(Box.load(bt));
+            r.purpose = Purpose.load(rt.t("purpose"));
+            r.overflow = rt.has("overflow") ? rt.l("overflow", 0) : null;
+            r.network = rt.s("network", null);
             if (!r.boxes.isEmpty()) { s.rooms.put(r.id, r); s.next = Math.max(s.next, r.id + 1); }
         }
         for (Tree mt : t.list("marked")) s.marked.add(mt.l("p", 0));
+        s.nextChest = Math.max(1, t.i("nextChest", 1));
+        for (Tree ct : t.list("chests")) {
+            long c = ct.l("p", 0);
+            if (ct.has("name")) s.chestNames.put(c, ct.s("name", "Chest"));
+            Purpose p = Purpose.load(ct.t("purpose"));
+            if (p != null) s.chestPurposes.put(c, p);
+        }
         return s;
     }
 }
