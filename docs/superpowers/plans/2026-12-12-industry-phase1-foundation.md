@@ -138,3 +138,13 @@ bump to 1.2.0 on a branch, and **ask the owner before the in-game test scene che
   in `machine/` rather than moving to `core/`, since moving files changes nothing for the player.
 - Task 3: partly done (12 Dec): press and smelter motion and the hinged lid. Left: detail levels, distance cut-off,
   overlay and slow motion.
+- Task 9: done (13 Dec): JEI info pages for the ores (from the worldgen data), raw materials, Ember Dust and Charge,
+  dies, Upgrade Frame, Efficiency and Auto-output; `tools/bench/jei_info_check.py` (fails on a missing key: seen).
+- Task 7 (part): client settings `aof_industry-client.toml`: animation detail (Full/Reduced) and effect distance,
+  driving the press shudder. Ruling: only settings that do something exist; density and lines come with their effects.
+- Task 5 (part): `client/OutlineRenderer`: boxes with corner marks (solid or dotted) and links with travelling dots,
+  fading over 0.5 s; first user, the Tuning Fork showing Moonsilver crates and their channels. Ruling: depth-tested
+  pass only for now; the faint through-walls pass needs its own render type and comes with the quarry.
+- Removed: the old press stroke code (`headDrop`, `STAMP_*`, `stroke()`, `hitThisStroke`).
+- Bench after these: crate_tiers 29, crate_craft 15, crate_behaviour 6, crate_channel 11, machine_tiers 12,
+  crate_lamp 4, stamp 12, review_fixes 6. Not seen in game yet.

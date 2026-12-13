@@ -37,6 +37,8 @@ public final class ClientSetup {
             float[] c = d.getTextureDiffuseColors();
             return 0xFF000000 | (int) (c[0] * 255) << 16 | (int) (c[1] * 255) << 8 | (int) (c[2] * 255);
         }, Registry.TUNING_FORK.get()));
+        MinecraftForge.EVENT_BUS.addListener(OutlineRenderer::tick);
+        MinecraftForge.EVENT_BUS.addListener(OutlineRenderer::render);
         MinecraftForge.EVENT_BUS.addListener(FrameRecorder::register);
         MinecraftForge.EVENT_BUS.addListener(FrameRecorder::onRenderTick);
     }
