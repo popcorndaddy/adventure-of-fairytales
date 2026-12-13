@@ -19,3 +19,11 @@ Rules into one `RuleStore` with storeroom scope (migrate `LeafyMemory` + `SortRu
 distance and explanations, planner with hysteresis, transactions and reservations, then storerooms marked with the
 staff, then the ledger screen. Book of Creatures: filters by habitat and temperament (gap 6) still open.
 Then back to Storage and Industry Phase 1 tasks 4-8.
+
+## Later on 13 Dec
+Done and pushed on `creature-mind-integration`: storage adapters (shulkers like chests), whose storage a Leafy may use
+(placed by a player, item-frame label, or marked; one-time claim for old Leafies), background reconciliation, and
+storerooms (staff marks chests and draws rooms from joined boxes; lessons shared by all players and kept in their room).
+Design doc §9–10 has the owner's decisions and what's built. Not installed on the owner's PC: the outlines need his
+look in game first. Next: the ledger screen (preview mock-ups for approval before any game code), then family rules,
+networks, item-frame room purposes, Phase 4.
