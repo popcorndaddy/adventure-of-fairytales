@@ -29,7 +29,7 @@ Last updated: 13 Dec 2026, 13:10 (Chicago time), by Main.
 8. **Hand-offs.** When you finish or stop, add a dated line to "Log" below and a note in `docs/handoff/`.
 
 ## PC
-PC: free. Installed: Buddies 1.31.1, Industry 1.1.4 (Industry 1.2.0 waits: the PC was offline at 16:50), Mystical Bees 1.1.5 (hashes checked).
+PC: free. Installed 13 Dec 17:00: Buddies 1.31.1, Industry 1.2.0, Mystical Bees 1.1.5 (hashes checked). Recycle Bin backups: Buddies 1.31.0, Industry 1.1.4., Mystical Bees 1.1.5 (hashes checked).
 
 ## Tasks
 
@@ -73,3 +73,4 @@ PC: free. Installed: Buddies 1.31.1, Industry 1.1.4 (Industry 1.2.0 waits: the P
 - 13 Dec, Main: wrote the Storage and Industry redesign for approval (paced into 15 chapters, at most five new things each, with the Artificer's Journal; the crate grows through five tiers; two merges proposed; release-ready standalone). Five questions for the owner in its §8.
 - 13 Dec 13:55, Main: owner approved the redesign and answered its questions (Logbook name; JEI shows all with info pages; CC0 sound libraries once he opens network access; merges approved, Apron cut, the Wrench logic is a standing rule; Mekanism inspiration only). Briefing rules 21-22 added.
 - 13 Dec 16:55, Main: released pack 1.23.0 to `main` and `unpack-pack` (Buddies 1.31.1, Industry 1.2.0), owner's request. **Duet: cut new branches from `main` or `creature-mind-integration`; they're the same commit now.**
+- 13 Dec 17:00, Main: installed Industry 1.2.0 on the PC (1.1.4 to the bin, 1.1.3 erased).
