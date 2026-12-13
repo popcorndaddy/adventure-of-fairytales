@@ -1,0 +1,23 @@
+{
+	"name": "Gronckle",
+	"icon": "bookofdragons:gronckle_egg",
+	"category": "patchouli:creatures",
+	"sortnum": 114,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "bookofdragons:gronckle",
+			"name": "Gronckle",
+			"text": ""
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Boulder class. 176 to 196 health.$(br2)$(l)Where$(): in groups of 2 or 3, in shallow caves 10 to 30 blocks down near coal, iron or copper ore. By day also on stony shores and windswept hills."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)Attack$(): a charged ball of magma, about 6 damage, that explodes and sets fires.$(br2)$(l)Gronckle Iron$(): feed it 6 dripstone blocks, 4 sandstone, 2 blocks of raw iron and 2 magma blocks. Five minutes later it drops 2 to 4 Gronckle Iron. No recipe uses it yet."
+		}
+	]
+}

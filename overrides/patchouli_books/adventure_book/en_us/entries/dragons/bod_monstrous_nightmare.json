@@ -1,0 +1,27 @@
+{
+	"name": "Nightmare",
+	"icon": "bookofdragons:monstrous_nightmare_egg",
+	"category": "patchouli:creatures",
+	"sortnum": 112,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "bookofdragons:monstrous_nightmare",
+			"name": "Monstrous Nightmare",
+			"text": ""
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Stoker class. 172 to 190 health. The hardest to tame.$(br2)$(l)Where$(): by day from day 8, in deserts, badlands and savannas, or near lava. Two are never within 192 blocks of each other."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)Attack$(): a short flame, about 5 damage, that sets things on fire, reaching 18 blocks.$(br2)$(l)Special move$(): sets its own body alight, burning everything within 3 blocks, the rider included. Press again to put it out. Rain puts it out too."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "It attacks players, and it is the only dragon that dives underwater."
+		}
+	]
+}

@@ -1,0 +1,23 @@
+{
+	"name": "Terrible Terror",
+	"icon": "bookofdragons:terrible_terror_scales",
+	"category": "patchouli:creatures",
+	"sortnum": 116,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "bookofdragons:terrible_terror",
+			"name": "Terrible Terror",
+			"text": ""
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Stoker class. 20 to 22 health. Too small to ride.$(br2)$(l)Where$(): by day on beaches, stony shores, oceans and jungles near water, up to 4 at a time. Often near fisherman villagers. A full moon makes them more likely."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)Attack$(): a tiny flame for 1 damage.$(br2)$(l)On your shoulder$(): right-click it with an empty hand and it perches on your shoulder. It hops off when you take damage, swim, fly or sleep."
+		}
+	]
+}

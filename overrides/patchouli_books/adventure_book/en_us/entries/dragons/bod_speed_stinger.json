@@ -1,0 +1,23 @@
+{
+	"name": "Speed Stinger",
+	"icon": "bookofdragons:speed_stinger_scales",
+	"category": "patchouli:creatures",
+	"sortnum": 117,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "bookofdragons:speed_stinger",
+			"name": "Speed Stinger",
+			"text": ""
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Sharp class. 40 to 46 health. Wingless, and too small to ride.$(br2)$(l)Where$(): only at night in total darkness, in taiga, snowy biomes, groves and dark forests, from day 3. Packs of 2 to 4. A full moon makes them more likely."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)Attack$(): a bite and a sting for 2 damage that paralyzes for 3 seconds, about every 10 seconds.$(br2)It attacks players and villagers, stays away from Night Furies, Skrills and Monstrous Nightmares, and doesn't like being petted."
+		}
+	]
+}

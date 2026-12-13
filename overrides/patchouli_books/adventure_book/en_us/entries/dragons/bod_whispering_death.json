@@ -1,0 +1,27 @@
+{
+	"name": "Whispering Death",
+	"icon": "bookofdragons:whispering_death_egg",
+	"category": "patchouli:creatures",
+	"sortnum": 115,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "bookofdragons:whispering_death",
+			"name": "Whispering Death",
+			"text": ""
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Boulder class. 136 to 160 health."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)Where$(): from day 12, in big dark caves at least 40 blocks down and at y0 or lower under mountains and badlands, or in dripstone caves and the deep dark at least 30 blocks down. Two are never within 192 blocks of each other.$(br2)$(l)Attack$(): a stream of fire, about 7 damage, reaching 25 blocks."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "It can't dig through rock. Groom it with a brush."
+		}
+	]
+}

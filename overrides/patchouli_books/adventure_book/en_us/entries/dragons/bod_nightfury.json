@@ -1,0 +1,31 @@
+{
+	"name": "Night Fury",
+	"icon": "bookofdragons:nightfury_egg",
+	"category": "patchouli:creatures",
+	"sortnum": 109,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "bookofdragons:nightfury",
+			"name": "Night Fury",
+			"text": ""
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Strike class. 98 to 112 health. The rarest dragon."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)Where$(): only at night, flying over cold biomes. It perches above y140 or on cold cliffs, and only after day 20. A new moon, a storm or an empty Cliff roost makes one more likely.$(br2)$(l)Attack$(): a charged bolt that explodes on impact, about 15 damage, reaching about 64 blocks."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)Special move$(): a flash of lightning for 8 damage that makes the dragon and its rider invisible for 5 seconds. Needs bond level 4, then waits 5 minutes."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Shear one for 1 or 2 scales every few minutes. A white Night Fury can appear on a full moon above y140 in Frozen or Jagged Peaks, after day 40."
+		}
+	]
+}

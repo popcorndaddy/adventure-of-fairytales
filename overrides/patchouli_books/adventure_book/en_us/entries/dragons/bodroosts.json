@@ -1,0 +1,31 @@
+{
+	"name": "Finding Dragons",
+	"icon": "bookofdragons:cliff_roost_map",
+	"category": "patchouli:creatures",
+	"sortnum": 105,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "Most dragons gather near roosts, and each kind of roost sits in its own biomes.$(br2)$(li)$(l)Cave$(): windswept hills and stony peaks. Gronckle, Whispering Death.$(li)$(l)Glade$(): old growth forests and jungles. Deadly Nadder."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)$(l)Wetland$(): swamps and mushroom fields. Hideous Zippleback.$(li)$(l)Barrens$(): deserts, badlands and savannas. Monstrous Nightmare.$(li)$(l)Cliff$(): snowy and jagged peaks. Skrill, Night Fury.$(br2)The Terrible Terror, Speed Stinger and Hobgobbler don't use roosts. They roam."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "A $(l)roost map$() marks the nearest roost of its kind with a red X. Hooligans sell them for emeralds plus stone, iron, ender pearls, blaze powder or diamonds, depending on the roost.$(br2)A wild dragon that holds a roost never despawns."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "bookofdragons:cliff_roost_map",
+			"text": "Leads to the nearest Cliff roost.",
+			"link_recipe": true,
+			"anchor": "cliff_roost_map"
+		}
+	],
+	"extra_recipe_mappings": {
+		"bookofdragons:cliff_roost_map": 0
+	}
+}

@@ -1,0 +1,23 @@
+{
+	"name": "Hideous Zippleback",
+	"icon": "bookofdragons:hiddeous_zippleback_egg",
+	"category": "patchouli:creatures",
+	"sortnum": 113,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "bookofdragons:hiddeous_zippleback",
+			"name": "Hideous Zippleback",
+			"text": ""
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Mystery class. 150 to 168 health.$(br2)$(l)Where$(): at night in swamps, mangroves and mushroom fields at y50 or higher, and along rivers in rain. Rain or a new moon makes one more likely."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)Attack$(): a cloud of gas, 2 damage, that hangs in the air for 20 seconds.$(br2)$(l)Special move$(): sets off any of its gas within 16 blocks. Needs no bond level and waits only 2 seconds.$(br2)Its explosions never break blocks."
+		}
+	]
+}

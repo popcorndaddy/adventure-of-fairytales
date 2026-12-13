@@ -1,0 +1,25 @@
+{
+	"name": "Taming a Dragon",
+	"icon": "minecraft:salmon",
+	"category": "patchouli:creatures",
+	"sortnum": 106,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "Put away swords, axes and tridents, and crouch as you get close. Running at a dragon scares it off."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Look at it for a couple of seconds and it shows what it wants: a meal, petting, a game of tag, live prey, treasure for its nest, a sparring match, or for you to defend it. Doing what it asks counts the most. Asking twice for the same thing counts for less."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Trust grows in three stages: wild, accepted, then familiar. Once it's familiar it turns its back to you.$(br2)Climb on with an empty hand, no saddle needed, and hold on while it bucks. Keep the marker near the middle with your movement keys. It usually takes one to three rounds."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "The Terrible Terror, Speed Stinger and Hobgobbler can't be ridden. They're tamed as soon as they're familiar.$(br2)Any raw or cooked meat or fish counts as a meal. Food thrown on the ground counts for half."
+		}
+	]
+}

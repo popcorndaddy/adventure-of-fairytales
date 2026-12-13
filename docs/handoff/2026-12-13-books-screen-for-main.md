@@ -38,3 +38,18 @@ Colten approved these, and they are now in the generated book (`overrides/patcho
   edges, spread between y 10 and 174. The Book of Creatures and the Mystical Bees book keep the old layout.
 
 Still not compiled or tried in game. Book of Dragons, Creatures, Storage and Industry, and the live boss pages are next.
+
+## Update, Dec 13 (evening): Book of Dragons pages
+
+Approved by Colten and now in `overrides/patchouli_books/adventure_book` (installer regenerated, `node --check` passes, book_check2 0 problems):
+
+- Five overview pages in the Creatures and Dragons chapter: Tamable Dragons, Finding Dragons, Taming a Dragon, Food and Treasure, Riding and Orders.
+- A page per dragon (`dragons/bod_<id>.json`), picture first.
+
+Please check on the PC before release:
+
+- The entity ids. Only `bookofdragons:nightfury` is confirmed. The others were taken from the egg item names: `skrill`, `deadly_nadder`, `monstrous_nightmare`, `hiddeous_zippleback` (the mod's own spelling), `gronckle`, `whispering_death`, `terrible_terror`, `speed_stinger`, `hobgobbler`. A wrong id leaves the picture box empty and logs a warning; it doesn't crash.
+- The icon items `bookofdragons:*_egg` and `*_scales` exist in 1.4.2.
+- Our book screen draws no caption under a `patchouli:entity`, so the Gatekeeper's drops line isn't shown. The dragon pages put their class line in the body text instead.
+
+Nothing here is compiled or tested in game.

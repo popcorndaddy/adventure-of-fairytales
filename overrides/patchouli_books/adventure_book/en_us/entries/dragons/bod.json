@@ -1,0 +1,43 @@
+{
+	"name": "Tamable Dragons",
+	"icon": "bookofdragons:book_of_dragons",
+	"category": "patchouli:creatures",
+	"sortnum": 104,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "The pack has two kinds of dragon. Ice and Fire's are wild monsters."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "The Book of Dragons ones are animals you can befriend and ride: the Night Fury, Deadly Nadder, Gronckle, Monstrous Nightmare, Hideous Zippleback, Whispering Death, Skrill, Speed Stinger, Terrible Terror and Hobgobbler.$(br2)They aren't hostile, but they don't like being rushed."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Smelt your first iron ingot and a $(l)Hooligan Drifter$() turns up nearby. He sells the $(l)Book of Dragons$() for one iron ingot. It records every dragon you meet, what it eats and how much it trusts you."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "After that a Drifter visits every few days and stays for two days. He also sells roost maps, a saddle, leads and raw meat.$(br2)For a trader who stays put, place a $(l)Viking Anvil$() next to a villager with no job. He becomes a Hooligan and sells the same things as he levels up."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "bookofdragons:book_of_dragons",
+			"text": "Bought from a Hooligan for one iron ingot.",
+			"link_recipe": true,
+			"anchor": "book_of_dragons"
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "bookofdragons:viking_anvil",
+			"text": "A block of iron, an iron ingot and three logs.",
+			"link_recipe": true,
+			"anchor": "viking_anvil"
+		}
+	],
+	"extra_recipe_mappings": {
+		"bookofdragons:book_of_dragons": 0,
+		"bookofdragons:viking_anvil": 0
+	}
+}
