@@ -201,3 +201,67 @@ Each phase ends with a check: the bench for behaviour, and **your PC for looks, 
 4. **The two merges and the one "maybe later"** in §5: yes or no?
 5. **Mekanism** isn't in the pack, so its support can only be data (recipes that appear when Mekanism is installed),
    not code. Is that enough, or do you want Mekanism added to the pack?
+
+## 9. Making it a mod players want (owner, 13 Dec, 17:18): for his approval
+
+**His words** (the bar he set for Mystical Bees, "slightly more in depth" here because this is a full mod): "it needs
+to be something players seriously consider adding to their modpack for its features and content, make something a
+player would enjoy with strong progression and cool mechanics that combine the two mods seamlessly, with a bunch of
+new content as well."
+
+For this mod, "the two" are its own halves: **storage and industry should feel like one system**, not a storage mod
+and a machine mod sharing a jar.
+
+### 9.1 The one-sentence pitch
+"A hands-on workshop that grows with you: your crates are the heart of the factory, and your machines learn from your
+hands, wear in with use, and end up waking to work for you."
+
+### 9.2 Success looks like
+- A player who already runs Create, Mekanism or Sophisticated Storage would still add it, for things those don't do
+  (9.3), not as a copy of them.
+- Every chapter has one moment players remember (already in §3) **and one thing they're proud to show a friend**.
+- A brand-new player is never lost (§2 stands), and someone 50 hours in still has something to work towards.
+
+### 9.3 Five signature mechanics (each fits one sentence)
+
+1. **Crates feed the factory.** *Any machine touching a Sorting Crate takes its ingredients from the crate and puts its
+   results back.* No pipes needed to start: a crate with a press and a smelter beside it is already a small factory,
+   and Leafy keeps the crate sorted as before. Belts, lifts and channels later just make the "touching" reach further.
+   This is the seam between the two halves. Arrives in Ch 3 (the press beside your wooden crate).
+2. **Machines learn from your hands.** *Do a recipe by hand once at the Workbench, and the Assembler can repeat it.*
+   You don't type in recipes or fill pattern screens: you show it. (The Wrench rule again: the bench you already use
+   is the programming.) Ch 1 starts the habit; Ch 8 pays it off.
+3. **Machines wear in.** *A machine gets a little better the more it works, and shows it.* Every machine keeps a
+   count of what it has made; at set milestones it earns a "seasoning" step (up to three): a few percent faster, and a
+   visible change (worn handles, polished brass, a maker's mark with the owner's name). It never needs repairing and
+   never breaks, so it's a reward, never a chore. Your first press, still working at the end of the game, is the most
+   seasoned machine you own.
+4. **Work orders.** *Write an order in the Artificer's Logbook ("64 steel gears") and your workshop fills it from the
+   crates, ringing the Workshop Bell when it's done.* Machines that can help light up with the order's colour, and
+   the Logbook shows what's missing in one line. This is the late-game loop that turns a pile of machines into a
+   workshop that works for you. Ch 7 brings the bell; Ch 15 brings full orders.
+5. **Resonance is found, not made.** *Resonance comes from humming crystal pockets in the world that slowly regrow,
+   so where you build matters.* You dowse for them, claim one, and can carry Resonance home in phials or tap it in
+   place. No generator turns coal into magic. Ch 9-10.
+
+### 9.4 New content this adds
+- **Artificer's Plaques** (decoration, collectable): finishing each chapter gives a small plaque for that chapter to
+  hang in your workshop, 15 in all, with a framed set for finishing a stage. Something to show for the journey.
+- **Maker's Marks:** seasoned machines show the name of the player who built them (shared servers: you can see who
+  built what).
+- **Workshop Bell** moves from decoration into Ch 7, as the order-done signal.
+- **Crate-fed machines** need no new block; the **Assembler's "learned" recipes** need no new item (the Wrench rule).
+- Total: 15 plaques plus 3 stage frames, all decoration. The catalogue counts in §3 stay in range.
+
+### 9.5 Anti-goals (a failure even if it works)
+- A grind: a progress bar with nothing to see or do.
+- Anything that punishes: no breakdowns, repairs or fuel decay. Seasoning only ever adds.
+- Recipe screens full of slots and numbers: you show the Assembler, you write an order in a sentence.
+- A copy of Create, Mekanism or AE2's mechanics with our textures on top.
+
+### 9.6 What changes in the build order
+- **Phase B (Stage I slice)** gains crate-fed machines (the press and smelter use a touching crate), the bench
+  remembering what you made by hand (shown in a later chapter), and seasoning on the press and smelter. These are what
+  make the slice feel like this mod rather than any machine mod.
+- **Phase C** gains the Assembler learning from the bench, and the Workshop Bell.
+- **Phase G** gains full work orders and the plaques.
