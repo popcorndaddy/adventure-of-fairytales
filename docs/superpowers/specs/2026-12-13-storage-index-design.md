@@ -1,0 +1,91 @@
+# Storage Index and Logistics: design
+
+Status: **draft for the owner's approval.** Source: the owner's "Intelligent Storage Index & Logistics System"
+specification (13 Dec 2026), which extends the Creature Intelligence master specification. Nothing below is built yet
+except where the audit says so.
+
+## 1. Why
+Leafy should understand a player's storage as a network he knows and keeps up to date, not as chests he rediscovers
+every few seconds. He should know where things are, where they belong and why, never repeat a corrected mistake,
+never move items unsafely, share knowledge (not a mind) with other Leafies, and keep all of it across restarts.
+
+## 2. Audit of what exists (13 Dec)
+| Area | What there is | Verdict |
+|---|---|---|
+| Identity | block position (`long`); double chests merged in `LeafyMemory.sameStorage`; crates through `CrateFaces` (tag-based adapter) | Partial: no replacement detection, no dimension in the id, no type check |
+| Registry, persistence | `LeafyMemory` (taught homes), `SortRulesData` (engine rules per owner), `PlacedStorage` (player-placed), `StampStore` (no-touch) | Scattered across four SavedData; no storage records, contents or freshness |
+| Contents | `OrganizeChestsGoal.survey` reads every chest; interim `LeafySurveyCache` (5 s summaries, 1 min positions) | Not persistent, no reverse "where is X" index |
+| Classification | `LeafyCategories` (old) and `SemanticClassifier` (new) | Two systems: one must go |
+| Rules and learning | `SortRules` (scoped item/category rules, corrections), `LeafyMemory`, `CarryTracker`, `LeafyLearning` (own moves now excluded) | Two lesson stores; scopes don't cover containers, regions, networks |
+| Destination | `DestinationResolver`: ordered steps (item rule, correction, category rule, learned, label, theme, related, family), returns why | Good base; lacks capacity, accessibility, distance, network, overflow ranking |
+| Planning | `betterPlace` + `settled` timers in the goal | Works (no loops on the bench) but lives inside one Leafy's goal |
+| Transfers | simulate-then-execute with leftover returned (`move`) | Safe per move; no transaction record, reservation or post-check |
+| Coordination | `SocialBoard` claims (chest, 60 s) | No transfer reservations, no task hand-over |
+| Unloaded chunks | `getChunkNow` only; never force-loads | Good |
+| Debugging | `/creature`, `/leafy debug`, `/creature perf` | No index inspection, no "why" for a destination |
+
+## 3. Approaches
+- **A. Grow the interim cache.** Persist `LeafySurveyCache`, add fields as needed. Cheapest, but keeps the logic inside
+  Leafy's goal, keeps two classifiers and two lesson stores, and isn't usable by other creatures (fails spec §18).
+- **B. A shared storage service, adopted in steps (recommended).** A pure-Java core (`mind/storage`, unit-tested like
+  the mind) plus a thin Minecraft adapter layer. Leafy's goal becomes a client of it. The old path stays behind the
+  existing `/creature sorter` switch until the bench shows parity, then goes.
+- **C. Rewrite Leafy's sorting on a new planner in one go.** Cleanest on paper, but throws away behaviour that's
+  bench-proven and approved, all at once.
+
+## 4. Design (approach B)
+**Core, pure Java (`mind/storage`):**
+- `StorageId`: dimension, canonical position (a double chest uses its first half), block type, and a *generation*
+  (a serial issued when storage is first seen or placed). A different block, or one broken and replaced, gets a new
+  generation, so old lessons never attach to a new container.
+- `StorageRecord`: identity, type, access state (`OK`, `UNLOADED`, `MISSING`, `DENIED`), last seen, last read,
+  freshness (fresh, aging, stale, unknown), contents summary (item counts), free capacity, designation (frame label,
+  player rule, stamp = never), network, learned associations.
+- `StorageRegistry`: the records, bounded (per network and overall, least-useful stale records evicted first), plus a
+  reverse index item -> storages for queries.
+- `StorageNetwork`: nodes are records; edges for proximity, same room (enclosed space), same player-defined area,
+  same category. Networks: an automatic one per base (a Leafy's home, a crate), and player-defined ones.
+- `RuleStore`: one place for every lesson and wish, replacing `LeafyMemory` and `SortRules` (migrated). Scopes:
+  item, item family, category, container, region, network, owner. Precedence: explicit > correction > strong learned >
+  label/theme > classification. A local rule stays local unless the player widens it. Repeated corrections of the same
+  item mark the old rule wrong instead of flip-flopping.
+- `DestinationResolver` (the current one, extended): adds capacity, access, distance and network, ranks overflow
+  (beside the full chest, same network, same family) and returns an `Explanation` ("magic components chest: you
+  assigned it, it's loaded, 9 free slots").
+- `LogisticsPlanner`: what to move and in what order; moves only for a meaningful improvement (hysteresis), never
+  something that is already somewhere acceptable; batches by destination.
+- `TransferTx` + `Reservations`: validate source and destination live, reserve, move (simulate then execute),
+  re-read both, reconcile the index, release, log failures. Reservations expire; a crashed or interrupted transfer
+  leaves nothing reserved for long. The real inventory is always the truth.
+
+**Minecraft layer (`mind/storage/mc`):**
+- `StorageAdapter`: identity, item handler, capacity, access, metadata, and change hints. Adapters: vanilla (chest incl.
+  double, trapped, barrel, shulker box), Sophisticated Storage, our Sorting Crate, Storage Delight/Farmer's Delight,
+  a generic item-handler fallback that claims nothing it can't see. Optional mods load their adapter only if present.
+- Change detection: block place/break, container close, Leafy transfers, explicit commands; bounded reconciliation
+  (a few records per tick, oldest first, loaded chunks only); validate before every transfer.
+- `StorageNetworkData` (SavedData per dimension): records, networks, rules per owner; one-time migration from the four
+  existing stores.
+
+**Tools:** `/storage list|show <pos>|find <item>|why <item>|network|tx|reservations|reconcile`; Leafy's Book of Creatures
+page gains friendly lines ("Knows 3 storerooms; sorts 24 kinds of thing"), never debug data.
+
+## 5. Phases (each ends bench-tested; old path stays until parity)
+1. **Core and persistence:** identity, records, registry, reverse index, freshness, persistence and migration, adapters,
+   change detection. Leafy's survey reads the index. No behaviour change.
+2. **Resolver, planner, transactions, reservations:** Leafy switched over behind the switch; parity bench; overflow.
+3. **Networks and player rules:** automatic networks, player-defined areas and rules at every scope, retrieval
+   ("fetch me iron").
+4. **Inspection, book lines, a management screen if approved, scale:** 500-chest performance, adversarial bench
+   (stale data, full chests, interrupted transfers, replaced chests, unloaded chunks, two Leafies on one crate,
+   restarts).
+
+## 6. Decisions only the owner can make
+1. How a player marks a storeroom or network (see the question asked in chat).
+2. Whether to build a management screen ("ledger") or keep administration to commands plus the staff.
+3. Rule scope default: per network (recommended) or per player across the whole dimension (today's behaviour).
+
+## 7. Calls made here (the owner may overrule)
+- The old classifier (`LeafyCategories`) is retired once the new one passes the same bench; categories stay as players
+  know them.
+- Records are capped (4,096 per dimension per owner to start) with stale-first eviction; the cap is a config value.
