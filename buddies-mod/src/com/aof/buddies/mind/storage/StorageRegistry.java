@@ -99,6 +99,19 @@ public final class StorageRegistry {
     }
 
     /** Containers now present within a box around a position (block coordinates packed as Minecraft's BlockPos.asLong). */
+    /**
+     * For background reconciliation (spec 8): up to {@code limit} records in this dimension that are no longer fresh,
+     * the longest unread first. Records known to be gone, or whose chunk isn't loaded, are left out: they can't be
+     * read now, and they are checked again when seen or asked about.
+     */
+    public List<StorageRecord> stalest(String dim, long now, int limit) {
+        List<StorageRecord> out = new ArrayList<>();
+        for (StorageRecord r : byKey.values())
+            if (r.id().dimension().equals(dim) && r.access != Access.MISSING && r.access != Access.UNLOADED && r.freshness(now) != Freshness.FRESH) out.add(r);
+        out.sort(Comparator.comparingLong(StorageRecord::lastRead));
+        return out.size() > limit ? new ArrayList<>(out.subList(0, limit)) : out;
+    }
+
     public List<StorageRecord> near(String dim, long centre, int radius) {
         int cx = x(centre), cy = y(centre), cz = z(centre);
         List<StorageRecord> out = new ArrayList<>();

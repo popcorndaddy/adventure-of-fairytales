@@ -99,6 +99,36 @@ public final class StorageIndexData extends SavedData {
         return found;
     }
 
+    /** Background reconciliation (spec 8): every RECONCILE_EVERY ticks, re-check at most RECONCILE_BATCH of the stalest
+     *  records in this dimension. Only storage whose chunk is already in memory is read; a chunk is never loaded for it. */
+    public static final int RECONCILE_EVERY = 20, RECONCILE_BATCH = 4;
+    public static long reconciled;
+
+    @SubscribeEvent
+    public static void onLevelTick(net.minecraftforge.event.TickEvent.LevelTickEvent e) {
+        if (e.phase != net.minecraftforge.event.TickEvent.Phase.END || !(e.level instanceof ServerLevel level)) return;
+        long now = level.getGameTime();
+        if (now % RECONCILE_EVERY != 0) return;
+        StorageIndexData index = get(level);
+        if (index.registry.size() == 0) return;
+        for (StorageRecord r : index.registry.stalest(dim(level), now, RECONCILE_BATCH)) {
+            BlockPos p = BlockPos.of(r.id().pos());
+            if (level.getChunkSource().getChunkNow(p.getX() >> 4, p.getZ() >> 4) == null) { index.unloaded(level, r.id().pos()); continue; }
+            var be = level.getBlockEntity(p);
+            StorageAdapter a = StorageAdapters.of(be);
+            if (a == null || !blockId(level, p).equals(r.id().block())) {
+                // gone, or a different container now stands there: record that; a replacement is picked up when seen
+                index.registry.removed(dim(level), r.id().pos(), now); index.setDirty();
+                if (a != null) index.observe(level, p);
+                continue;
+            }
+            var h = a.inventory(level, p, be);
+            if (h == null) continue;
+            com.aof.buddies.leafy.OrganizeChestsGoal.read(index, r, h, now);
+            reconciled++;
+        }
+    }
+
     public void unloaded(ServerLevel level, long pos) { registry.unloaded(dim(level), pos, level.getGameTime()); setDirty(); }
 
     /** Something changed what a container holds (a player closed it, a Leafy moved items). */

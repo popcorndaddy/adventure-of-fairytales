@@ -122,5 +122,9 @@ uses storage placed by a player (either half of a double chest) or labelled with
 mode alike; a Leafy saved before the rule (no `AofStorageRule` tag) claims the non-loot storage around his spot once.
 Bench `leafy_whose_storage` 6/6 (world-placed chest left alone, labelled chest and shulker used, the one-time claim
 and its marker); regressions stability 4/4, storage_index 7/7 (run alone), competing 5/5, new_chests 7/7.
-**Still owed:** §11 rule scopes at every level with precedence and "widen"; §8 bounded background reconciliation;
-phase 3 storerooms marked with the staff (they become the third way storage is authorised).
+§8 bounded background reconciliation: once a second per dimension, at most 4 of the stalest records (never fresh, never
+gone, never in an unloaded chunk, so those can't starve the rest) are re-checked; a chunk is never loaded for it; a
+removed or swapped container is recorded as gone. `/storage stats` counts the re-checks. Bench `storage_reconcile` 4/4
+(a command-made change picked up with no Leafy near; a command-removed chest recorded as gone). Storage in an unloaded
+chunk is marked accessible again when a Leafy sees it or it is asked about, not by the background pass.
+**Still owed:** §11 rule scopes at every level with precedence and "widen"; phase 3 storerooms marked with the staff (they become the third way storage is authorised).

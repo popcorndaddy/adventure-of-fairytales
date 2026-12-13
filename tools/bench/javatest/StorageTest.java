@@ -114,6 +114,25 @@ public class StorageTest {
         var lostOnes = tl.expireOpen(800 + TransferLog.OPEN_FOR + 1);
         check("one that never arrives is logged as interrupted", lostOnes.size() == 1 && tl.failures().get(0).why().contains("interrupted"), tl.failures());
 
+        // background reconciliation picks a few of the stalest records, never fresh ones, never ones known to be gone
+        StorageRegistry bg = new StorageRegistry(100);
+        long n1 = 1L << 40, n2 = 2L << 40, n3 = 3L << 40, n4 = 4L << 40;
+        var s1 = bg.observe("minecraft:overworld", n1, "minecraft:chest", 0);
+        var s2 = bg.observe("minecraft:overworld", n2, "minecraft:chest", 0);
+        var s3 = bg.observe("minecraft:overworld", n3, "minecraft:chest", 0);
+        bg.observe("minecraft:overworld", n4, "minecraft:chest", 0);
+        bg.read(s1.id(), Map.of(), 27, 27, 100);
+        bg.read(s2.id(), Map.of(), 27, 27, 2000);
+        bg.read(s3.id(), Map.of(), 27, 27, 2950);
+        bg.removed("minecraft:overworld", n4, 2960);
+        var due = bg.stalest("minecraft:overworld", 3000, 2);
+        check("reconciliation takes the stalest first, a bounded few", due.size() == 2 && due.get(0).id().equals(s1.id()) && due.get(1).id().equals(s2.id()), due);
+        check("it skips fresh records and ones known to be gone", bg.stalest("minecraft:overworld", 3000, 10).size() == 2, bg.stalest("minecraft:overworld", 3000, 10));
+        bg.unloaded("minecraft:overworld", n1, 2990);
+        var next = bg.stalest("minecraft:overworld", 3000, 1);
+        check("storage in an unloaded chunk doesn't hold up the others", next.size() == 1 && next.get(0).id().equals(s2.id()), next);
+        check("it keeps to one dimension", bg.stalest("minecraft:the_nether", 3000, 10).isEmpty());
+
         System.out.println(pass + " passed, " + fail + " failed");
         if (fail > 0) System.exit(1);
     }

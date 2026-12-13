@@ -271,8 +271,9 @@ public class OrganizeChestsGoal extends Goal {
             }
     }
 
-    /** Reads a container's real inventory into the index. */
-    private static void read(com.aof.buddies.mind.storage.mc.StorageIndexData index, com.aof.buddies.mind.storage.StorageRecord rec, IItemHandler h, long now) {
+    /** Reads a container's real inventory into the index (also used by the index's background reconciliation, so
+     *  the per-kind stack counts Leafy places by stay in step with it). */
+    public static void read(com.aof.buddies.mind.storage.mc.StorageIndexData index, com.aof.buddies.mind.storage.StorageRecord rec, IItemHandler h, long now) {
         Map<String, Integer> items = new HashMap<>(), stacks = new HashMap<>();
         int free = 0;
         for (int i = 0; i < h.getSlots(); i++) {

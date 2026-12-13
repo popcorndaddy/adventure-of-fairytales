@@ -20,7 +20,8 @@ public final class StorageCommand {
                 .then(Commands.literal("stats").executes(ctx -> {
                     var d = StorageIndexData.get(ctx.getSource().getLevel());
                     long ok = d.registry().all().stream().filter(r -> r.access() == com.aof.buddies.mind.storage.Access.OK).count();
-                    ctx.getSource().sendSuccess(() -> Component.literal(d.registry().size() + " containers known, " + ok + " accessible"), false);
+                    ctx.getSource().sendSuccess(() -> Component.literal(d.registry().size() + " containers known, " + ok + " accessible; "
+                            + StorageIndexData.reconciled + " re-checked in the background"), false);
                     return d.registry().size();
                 }))
                 .then(Commands.literal("at").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(ctx -> {
