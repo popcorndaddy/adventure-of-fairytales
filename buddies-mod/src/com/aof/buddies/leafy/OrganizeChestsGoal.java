@@ -189,14 +189,31 @@ public class OrganizeChestsGoal extends Goal {
     private final Map<String, Long> settled = new HashMap<>();          // items with nowhere better to go: leave them a while
     private final java.util.Set<String> collectKeys = new java.util.HashSet<>();
 
+    /** Item key -> its category, remembered from live reads so cached contents can be grouped without the stacks. */
+    private static final Map<String, String> CATEGORY_OF = new HashMap<>();
+    /** Stacks of each kind per container, from its last live read: his placement rules count stacks, the index counts
+     *  items. Transient: a container without it is simply read again. */
+    private static final Map<Long, Map<String, Integer>> STACKS_AT = new HashMap<>();
+
+    /**
+     * The storage around him, from the Storage Index: where storage is comes from the index (kept current by block
+     * events, with a discovery scan at most once a minute per area); what each holds is reused while fresh and read
+     * from the real inventory when it's stale or changed. Storage in unloaded chunks is marked, never loaded.
+     */
     private Map<Long, Box> survey(ServerLevel level, BlockPos centre, int r, boolean organize) {
         Map<Long, Box> out = new HashMap<>();
         PlacedStorage placed = PlacedStorage.get(level);
-        // where storage is: cached per area (LeafySurveyCache), rescanned once a minute or when blocks change
-        for (long lp : LeafySurveyCache.positions(level, centre, r, () -> scanStorage(level, centre, r))) {
-            BlockPos p = BlockPos.of(lp);
+        var index = com.aof.buddies.mind.storage.mc.StorageIndexData.get(level);
+        String dim = level.dimension().location().toString();
+        long now = level.getGameTime();
+        if (index.discoveryDue(level, centre.asLong() * 31 + r)) discover(level, index, centre, r);
+        for (var rec : index.registry().near(dim, centre.asLong(), Math.max(r, VERTICAL))) {
+            BlockPos p = BlockPos.of(rec.id().pos());
+            if (Math.abs(p.getY() - centre.getY()) > VERTICAL) continue;
+            if (level.getChunkSource().getChunkNow(p.getX() >> 4, p.getZ() >> 4) == null) { index.unloaded(level, rec.id().pos()); continue; }
             BlockEntity be = level.getBlockEntity(p);
-            if (be == null || !isStorage(be) || isLoot(be)) continue;
+            if (be == null || !isStorage(be) || isLoot(be)) { index.registry().removed(dim, rec.id().pos(), now); continue; }
+            if (!rec.id().block().equals(com.aof.buddies.mind.storage.mc.StorageIndexData.blockId(level, p))) { rec = index.observe(level, p); }
             if (com.aof.buddies.stamp.StampStore.isStamped(level, p)) continue;     // stamped: hands off
             // following you: only storage a player put down, or one someone labelled with an item frame
             // (chests placed before this was tracked, or by machines, count once they're labelled)
@@ -209,9 +226,13 @@ public class OrganizeChestsGoal extends Goal {
             IItemHandler h = handler(p);
             if (h == null) continue;
             Box b = new Box(p.asLong(), h);
-            // what it holds: a summary cached for a few seconds, re-read when something changes it
-            var sum = LeafySurveyCache.contents(level, lp, () -> summarise(h, level.getGameTime()));
-            b.stacks = sum.stacks(); b.cats.putAll(sum.cats()); b.items.putAll(sum.items());
+            Map<String, Integer> stacks = STACKS_AT.get(rec.id().pos());
+            if (index.needsRead(rec, now) || stacks == null) { read(index, rec, h, now); stacks = STACKS_AT.get(rec.id().pos()); }
+            for (var e : stacks.entrySet()) {
+                b.items.merge(e.getKey(), e.getValue(), Integer::sum);
+                b.cats.merge(CATEGORY_OF.getOrDefault(e.getKey(), "misc"), e.getValue(), Integer::sum);
+                b.stacks += e.getValue();
+            }
             b.label = frameLabel(level, p);
             if (b.label == null && b.stacks > 0) {
                 var top = b.cats.entrySet().stream().max(Map.Entry.comparingByValue()).get();
@@ -225,9 +246,8 @@ public class OrganizeChestsGoal extends Goal {
         return out;
     }
 
-    /** Every storage block entity in the area (the slow part the cache saves). */
-    private static java.util.Set<Long> scanStorage(ServerLevel level, BlockPos centre, int r) {
-        java.util.Set<Long> found = new java.util.HashSet<>();
+    /** Looks for storage the index doesn't know yet (the slow part: at most once a minute per area). */
+    private static void discover(ServerLevel level, com.aof.buddies.mind.storage.mc.StorageIndexData index, BlockPos centre, int r) {
         for (int cx = (centre.getX() - r) >> 4; cx <= (centre.getX() + r) >> 4; cx++)
             for (int cz = (centre.getZ() - r) >> 4; cz <= (centre.getZ() + r) >> 4; cz++) {
                 LevelChunk ch = level.getChunkSource().getChunkNow(cx, cz);
@@ -235,23 +255,25 @@ public class OrganizeChestsGoal extends Goal {
                 for (Map.Entry<BlockPos, BlockEntity> e : ch.getBlockEntities().entrySet()) {
                     BlockPos p = e.getKey();
                     if (Math.abs(p.getX() - centre.getX()) > r || Math.abs(p.getZ() - centre.getZ()) > r || Math.abs(p.getY() - centre.getY()) > VERTICAL) continue;
-                    if (isStorage(e.getValue()) && !isLoot(e.getValue())) found.add(p.asLong());
+                    if (isStorage(e.getValue()) && !isLoot(e.getValue())) index.observe(level, p);
                 }
             }
-        return found;
     }
 
-    private static LeafySurveyCache.Summary summarise(IItemHandler h, long now) {
-        Map<String, Integer> cats = new HashMap<>(), items = new HashMap<>();
-        int stacks = 0;
+    /** Reads a container's real inventory into the index. */
+    private static void read(com.aof.buddies.mind.storage.mc.StorageIndexData index, com.aof.buddies.mind.storage.StorageRecord rec, IItemHandler h, long now) {
+        Map<String, Integer> items = new HashMap<>(), stacks = new HashMap<>();
+        int free = 0;
         for (int i = 0; i < h.getSlots(); i++) {
             ItemStack st = h.getStackInSlot(i);
-            if (st.isEmpty()) continue;
-            stacks++;
-            cats.merge(category(st), 1, Integer::sum);
-            items.merge(key(st), 1, Integer::sum);
+            if (st.isEmpty()) { free++; continue; }
+            String k = key(st);
+            items.merge(k, st.getCount(), Integer::sum);
+            stacks.merge(k, 1, Integer::sum);
+            CATEGORY_OF.putIfAbsent(k, category(st));
         }
-        return new LeafySurveyCache.Summary(cats, items, stacks, now);
+        index.read(rec, items, free, h.getSlots(), now);
+        STACKS_AT.put(rec.id().pos(), stacks);
     }
 
     /** The crate his owner showed him with the staff: used from anywhere loaded; forgotten once it's gone. */
@@ -501,7 +523,7 @@ public class OrganizeChestsGoal extends Goal {
         if (!left.isEmpty()) from.insertItem(slot, left, false);
         if (leafy.level() instanceof net.minecraft.server.level.ServerLevel sl) {
             LeafyLearning.leafyMoved(sl, pos, k, sign * (fits - left.getCount()));
-            LeafySurveyCache.changed(sl, pos);
+            com.aof.buddies.mind.storage.mc.StorageIndexData.changed(sl, BlockPos.of(pos));
         }
         leafy.itemMoves++;
         return true;
@@ -583,7 +605,7 @@ public class OrganizeChestsGoal extends Goal {
     /** Every chest-like block of any kind and tier: vanilla and Quark chests and barrels, our crates, all Sophisticated
      *  Storage chests, barrels and shulkers, Farmer's Delight cabinets, Storage Delight drawers, and anything in the
      *  leafy_storage tag. Never Ender Storage: its contents are shared with other players. */
-    static boolean isStorage(BlockEntity be) {
+    public static boolean isStorage(BlockEntity be) {
         if (be instanceof ChestBlockEntity || be instanceof BarrelBlockEntity || CrateFaces.isCrate(be)) return true;
         if (be.getBlockState().is(STORAGE_TAG)) return true;
         var key = ForgeRegistries.BLOCK_ENTITY_TYPES.getKey(be.getType());

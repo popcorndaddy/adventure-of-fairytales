@@ -71,6 +71,11 @@ never move items unsafely, share knowledge (not a mind) with other Leafies, and 
 page gains friendly lines ("Knows 3 storerooms; sorts 24 kinds of thing"), never debug data.
 
 ## 5. Phases (each ends bench-tested; old path stays until parity)
+**Phase 1 status (13 Dec): done.** `mind/storage` core (StorageTest 20) and `mind/storage/mc` (`StorageIndexData`,
+`StorageCommand`); Leafy's survey reads the index; `storage_index_scenario` 7/7; survives a restart; Leafy regressions
+unchanged. Not yet: the adapter interface for modded storage (vanilla, crates and item-handler storage work through
+the existing checks), migration of `PlacedStorage` into the records, bounded background reconciliation.
+
 1. **Core and persistence:** identity, records, registry, reverse index, freshness, persistence and migration, adapters,
    change detection. Leafy's survey reads the index. No behaviour change.
 2. **Resolver, planner, transactions, reservations:** Leafy switched over behind the switch; parity bench; overflow.

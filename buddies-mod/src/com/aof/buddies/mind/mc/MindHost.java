@@ -40,11 +40,11 @@ public final class MindHost {
                 perfRuns, secs, perfRuns == 0 ? 0 : perfNanos / 1000.0 / perfRuns, perfMax / 1000.0, perfNanos / 1e6 / (secs * 20));
         r += String.format(java.util.Locale.ROOT, "; Leafy chest surveys: %d, %.1f us average, %.3f ms per server tick",
                 surveyRuns, surveyRuns == 0 ? 0 : surveyNanos / 1000.0 / surveyRuns, surveyNanos / 1e6 / (secs * 20));
-        r += String.format(java.util.Locale.ROOT, "; storage index: %d area scans (%d reused), %d chest reads (%d reused)",
-                com.aof.buddies.leafy.LeafySurveyCache.scans, com.aof.buddies.leafy.LeafySurveyCache.rescansSkipped,
-                com.aof.buddies.leafy.LeafySurveyCache.reads, com.aof.buddies.leafy.LeafySurveyCache.readsSkipped);
-        com.aof.buddies.leafy.LeafySurveyCache.scans = com.aof.buddies.leafy.LeafySurveyCache.rescansSkipped = 0;
-        com.aof.buddies.leafy.LeafySurveyCache.reads = com.aof.buddies.leafy.LeafySurveyCache.readsSkipped = 0;
+        r += String.format(java.util.Locale.ROOT, "; storage index: %d discovery scans (%d skipped), %d chest reads (%d reused)",
+                com.aof.buddies.mind.storage.mc.StorageIndexData.discoveryScans, com.aof.buddies.mind.storage.mc.StorageIndexData.discoverySkipped,
+                com.aof.buddies.mind.storage.mc.StorageIndexData.reads, com.aof.buddies.mind.storage.mc.StorageIndexData.readsSkipped);
+        com.aof.buddies.mind.storage.mc.StorageIndexData.discoveryScans = com.aof.buddies.mind.storage.mc.StorageIndexData.discoverySkipped = 0;
+        com.aof.buddies.mind.storage.mc.StorageIndexData.reads = com.aof.buddies.mind.storage.mc.StorageIndexData.readsSkipped = 0;
         perfNanos = 0; perfRuns = 0; perfMax = 0; perfSince = System.nanoTime(); surveyNanos = 0; surveyRuns = 0;
         return r;
     }

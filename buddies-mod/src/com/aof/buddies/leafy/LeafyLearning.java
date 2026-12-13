@@ -61,7 +61,7 @@ public final class LeafyLearning {
         if (!(e.getEntity() instanceof ServerPlayer sp)) return;
         Visit v = OPEN.remove(sp.getUUID());
         if (v == null) return;
-        LeafySurveyCache.changed(v.level, v.pos.asLong());                 // whatever they did, re-read it next survey
+        com.aof.buddies.mind.storage.mc.StorageIndexData.changed(v.level, v.pos);     // whatever they did, re-read it next survey
         BlockEntity be = v.level.getBlockEntity(v.pos);
         IItemHandler h = be == null ? null : handlerFor(be);
         if (h == null) return;
