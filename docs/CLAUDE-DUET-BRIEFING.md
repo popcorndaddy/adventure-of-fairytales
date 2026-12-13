@@ -36,7 +36,10 @@ note wins.
 11. **Master Academy skill** for all work: pick departments, follow its rules, write handoff notes, list changed files.
 12. **Creative standard:** `docs/creative-directive.md`. Work as a designer and creative director, challenge weak ideas
     with better ones, give every feature a reason a player would care.
-13. **Structures are paused** (no changes until the owner says so). **The Hollow is on hold** (its design bible is
+13. **Animation:** every animation follows `docs/animation-directive.md` (owner's professional animation
+    engineering directive, 12 Dec 2026; benchmark Book of Dragons). Plan beats, sample between keys, review for
+    weight, timing and character, preview to the owner, never "done because it compiles".
+14. **Structures are paused** (no changes until the owner says so). **The Hollow is on hold** (its design bible is
     kept; don't build it yet).
 
 ## 3. Our mods
