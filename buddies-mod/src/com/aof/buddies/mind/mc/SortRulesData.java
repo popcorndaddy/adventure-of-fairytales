@@ -54,6 +54,9 @@ public final class SortRulesData extends SavedData {
         if (from != Long.MIN_VALUE) layers.add(scope(rooms.scopeAt(from)));
         String here = rooms.scopeAt(work);
         if (from == Long.MIN_VALUE || !rooms.scopeAt(from).equals(here)) layers.add(scope(here));
+        // rooms in one network share their lessons (owner approved 13 Dec)
+        for (String sc : new ArrayList<>(List.of(from == Long.MIN_VALUE ? here : rooms.scopeAt(from), here)))
+            for (String other : rooms.networkScopes(sc)) if (!other.equals(sc)) layers.add(scope(other));
         layers.add(scope(WORLD));
         return SortRules.layered(layers);
     }
@@ -68,6 +71,29 @@ public final class SortRulesData extends SavedData {
         if (r == null) return false;
         from.forget(r.key()); scope(WORLD).put(r); setDirty();
         return true;
+    }
+
+    /** The ledger's Lessons tab: what was learned in one scope ("room:<id>", "loose" or "world"). */
+    public List<SortRules.Rule> lessons(String scope) {
+        List<SortRules.Rule> out = new ArrayList<>(scope(scope).all());
+        out.sort(Comparator.comparingLong(SortRules.Rule::time).reversed());
+        return out;
+    }
+
+    public boolean forgetLesson(String scope, String key) { boolean b = scope(scope).forget(key); setDirty(); return b; }
+
+    /** "Everywhere": one lesson leaves its room and applies in every room of this world. */
+    public boolean widenLesson(String scope, String key) {
+        SortRules from = scope(scope);
+        SortRules.Rule r = from.get(key);
+        if (r == null || scope.equals(WORLD)) return false;
+        from.forget(key); scope(WORLD).put(r); setDirty();
+        return true;
+    }
+
+    /** A chest set (in the ledger) for one item: a firm rule, filed with the chest's room. */
+    public void teachChest(ServerLevel level, String itemId, long chest) {
+        storeFor(level, chest).set("item:" + itemId, Long.toString(chest), Provenance.PLAYER_RULE, 1, level.getGameTime());
     }
 
     /** After rooms change: every room or loose lesson moves to the scope its chest is in now. Widened lessons stay. */

@@ -21,7 +21,12 @@ import java.util.*;
  */
 public final class DestinationResolver {
 
-    public enum Step { ITEM_RULE, CORRECTION, CATEGORY_RULE, LEARNED, SPECIES, LABEL, THEME, RELATED, FAMILY, ALREADY_HOME, HOLD }
+    public enum Step { ITEM_RULE, CORRECTION, CATEGORY_RULE, LEARNED, SPECIES, LABEL, THEME, RELATED, FAMILY, OVERFLOW, ALREADY_HOME, HOLD }
+
+    /** A chest label for things of one shape (the ledger): "#" + an item tag, e.g. "#minecraft:logs". */
+    public static final String SHAPE = "#";
+    /** The label of a room's overflow chest (the ledger): where things with no home go, before he keeps them. */
+    public static final String OVERFLOW_LABEL = "overflow";
 
     public record Decision(String dest, Step step, String why, boolean overflow) {
         public boolean move() { return dest != null && step != Step.ALREADY_HOME; }
@@ -77,6 +82,9 @@ public final class DestinationResolver {
             Decision d = byCategory(habit, item, from, storage, Step.SPECIES, "it likes " + cat + " kept with the " + habit);
             if (d != null) return d;
         }
+        // 5b: a chest set for things of this shape (all logs, all ingots): more particular than the category
+        Decision shaped = byShape(item, from, storage);
+        if (shaped != null) return shaped;
         // 6: the item's own category
         Decision d = byCategory(cat, item, from, storage, null, null);
         if (d != null) return d;
@@ -88,7 +96,29 @@ public final class DestinationResolver {
         }
         d = family(cat, item, from, storage, null);
         if (d != null) return d;
+        // 8: the overflow chest, for anything with no home (an item already in it stays there)
+        Storage fromS = find(storage, from);
+        if (fromS != null && OVERFLOW_LABEL.equals(fromS.label())) return new Decision(from, Step.ALREADY_HOME, "in the overflow chest: no chest here is for " + cat, false);
+        if (from == null) {
+            Storage over = null;
+            for (Storage s : storage) if (OVERFLOW_LABEL.equals(s.label()) && s.room() && (over == null || s.id().compareTo(over.id()) < 0)) over = s;
+            if (over != null) return new Decision(over.id(), Step.OVERFLOW, "no chest here is for " + cat + ", so the overflow chest", false);
+        }
         return hold(from, "no chest here is for " + cat);
+    }
+
+    /** A chest whose label is one of the item's tags: the one already holding it, else the stable first. */
+    private Decision byShape(ItemFacts item, String from, List<Storage> storage) {
+        Storage fromS = find(storage, from);
+        if (fromS != null && fromS.label() != null && fromS.label().startsWith(SHAPE) && item.tagged(fromS.label().substring(1)))
+            return new Decision(from, Step.ALREADY_HOME, "already in the chest for " + fromS.label().substring(1), false);
+        Storage best = null;
+        for (Storage s : storage) {
+            if (s.label() == null || !s.label().startsWith(SHAPE) || !item.tagged(s.label().substring(1)) || !s.room()) continue;
+            if (best == null || (s.holds().contains(item.id()) && !best.holds().contains(item.id()))
+                    || (s.holds().contains(item.id()) == best.holds().contains(item.id()) && s.id().compareTo(best.id()) < 0)) best = s;
+        }
+        return best == null ? null : new Decision(best.id(), Step.LABEL, "the chest for " + best.label().substring(1), false);
     }
 
     private record Candidate(String dest, Step step, String why) {}

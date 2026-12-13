@@ -31,6 +31,16 @@ public final class StoreroomData extends SavedData {
 
     public boolean isMarked(BlockPos p) { return rooms.isMarked(p.asLong()); }
 
+    /** The lesson scopes of the other rooms in the same network as this scope's room (none for loose or world). */
+    public java.util.List<String> networkScopes(String scope) {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        if (!scope.startsWith("room:")) return out;
+        var r = rooms.room(Integer.parseInt(scope.substring(5)));
+        if (r == null || r.network() == null) return out;
+        for (var o : rooms.networkRooms(r.network())) out.add("room:" + o.id());
+        return out;
+    }
+
     /** Call after any change to rooms or marks. */
     public void changed(ServerLevel level) {
         setDirty();

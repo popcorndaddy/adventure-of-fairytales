@@ -265,7 +265,9 @@ public class OrganizeChestsGoal extends Goal {
                 b.cats.merge(CATEGORY_OF.getOrDefault(e.getKey(), "misc"), e.getValue(), Integer::sum);
                 b.stacks += e.getValue();
             }
-            b.label = frameLabel(level, p);
+            b.label = ledgerLabel(level, p);
+            if (b.label == null) b.label = frameLabel(level, p);
+            if (b.label == null) b.label = roomLabel(level, p);
             if (b.label == null && b.stacks > 0) {
                 var top = b.cats.entrySet().stream().max(Map.Entry.comparingByValue()).get();
                 if (top.getValue() * 2 >= b.stacks + (b.stacks <= 2 ? 0 : 1)) b.theme = top.getKey();   // at least half its stacks
@@ -400,6 +402,33 @@ public class OrganizeChestsGoal extends Goal {
     }
 
     /** True when the stack in this chest should move: the chest isn't for it and somewhere clearly better has room. */
+    /**
+     * What the ledger says this chest is for (owner approved 13 Dec): its room's overflow chest, or its own purpose
+     * (a kind of thing, or "#tag" for things of one shape). A one-item purpose is a rule instead, so it isn't a label.
+     */
+    static String ledgerLabel(ServerLevel level, BlockPos p) {
+        var d = com.aof.buddies.mind.storage.mc.StoreroomData.get(level).rooms();
+        long at = com.aof.buddies.mind.storage.mc.StorageIndexData.canonical(level, p).asLong();
+        for (var r : d.rooms()) if (Long.valueOf(at).equals(r.overflow())) return com.aof.buddies.mind.sort.DestinationResolver.OVERFLOW_LABEL;
+        return label(d.chestPurpose(at));
+    }
+
+    /** A chest with no purpose of its own takes its room's purpose ("this room is for building materials"). */
+    static String roomLabel(ServerLevel level, BlockPos p) {
+        var d = com.aof.buddies.mind.storage.mc.StoreroomData.get(level).rooms();
+        Integer r = d.roomAt(p.getX(), p.getY(), p.getZ());
+        return r == null ? null : label(d.room(r).purpose());
+    }
+
+    private static String label(com.aof.buddies.mind.storage.Storerooms.Purpose pu) {
+        if (pu == null || pu.isItem()) return null;
+        return pu.isShape() ? com.aof.buddies.mind.sort.DestinationResolver.SHAPE + pu.value() : pu.value();
+    }
+
+    static boolean hasTag(ItemStack s, String tag) {
+        return s.getTags().anyMatch(t -> t.location().toString().equals(tag));
+    }
+
     private Box betterPlace(Box here, ItemStack s) {
         String cat = category(s), k = key(s);
         if (isLearnedHome(here, k)) return null;                  // where a player put it: it stays
@@ -410,6 +439,10 @@ public class OrganizeChestsGoal extends Goal {
         if (until != null && until > leafy.level().getGameTime()) return null;
         Box to = place(s, here.pos);
         if (to == null) return null;
+        // the overflow chest is for what he carries with no home, never a reason to empty other chests into it
+        if (com.aof.buddies.mind.sort.DestinationResolver.OVERFLOW_LABEL.equals(to.label)) return null;
+        // a chest for things of this shape is the best fit there is
+        if (to.label != null && to.label.startsWith(com.aof.buddies.mind.sort.DestinationResolver.SHAPE) && hasTag(s, to.label.substring(1))) return to;
         // how well it already sits here (counting only other stacks of it), so a family chest never pulls
         // from a chest that suits it as well or better
         String hereCat = here.label != null ? here.label : here.theme;

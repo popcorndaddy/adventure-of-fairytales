@@ -614,6 +614,21 @@ public class MindTest {
         check("the room's own lesson wins over a widened one", "B".equals(layered.item("minecraft:torch").dest()), layered.all());
         check("a widened lesson still reaches the room", layered.item("minecraft:bread") != null);
         check("layering leaves the stores untouched", "E".equals(world.item("minecraft:torch").dest()) && inRoom.item("minecraft:bread") == null);
+        // the ledger (owner approved 13 Dec): a chest for things of one shape, and an overflow chest
+        ItemFacts oak = ItemFacts.of("oak_log").tag("minecraft:logs").block(true).build();
+        List<Storage> withShape = List.of(st("BLOCKS", 0, "blocks", null, true), st("LOGS", 6, "#minecraft:logs", null, true), st("OVER", 9, "overflow", null, true));
+        var lg = res.resolve(oak, null, new SortRules(), withShape);
+        check("a chest for things of one shape gets them, before the general chest", "LOGS".equals(lg.dest()) && lg.step() == DestinationResolver.Step.LABEL, lg);
+        check("an item already in its shape chest stays", !res.resolve(oak, "LOGS", new SortRules(), withShape).move());
+        check("a shape chest doesn't take other things", !"LOGS".equals(res.resolve(torch, null, new SortRules(), withShape).dest()));
+        var ovf = res.resolve(weird, null, new SortRules(), withShape);
+        check("something with no home goes to the overflow chest", "OVER".equals(ovf.dest()) && ovf.step() == DestinationResolver.Step.OVERFLOW, ovf);
+        check("in the overflow chest it stays until a home turns up", !res.resolve(weird, "OVER", new SortRules(), withShape).move());
+        List<Storage> overAndLamp = List.of(st("OVER", 9, "overflow", "lighting", true, "minecraft:torch"), st("LAMP", 20, "lighting", null, true));
+        check("the overflow chest isn't a category chest, even holding torches", "LAMP".equals(res.resolve(torch, null, new SortRules(), overAndLamp).dest()));
+        check("once a home turns up, things leave the overflow chest", "LAMP".equals(res.resolve(torch, "OVER", new SortRules(), overAndLamp).dest()));
+        var full2 = res.resolve(weird, null, new SortRules(), List.of(st("OVER", 9, "overflow", null, false)));
+        check("a full overflow chest: he keeps it", full2.step() == DestinationResolver.Step.HOLD, full2);
         d = res.resolve(book, null, new SortRules(), room);
         check("no enchanted-book chest: goes with the books", "C".equals(d.dest()) && d.step() == DestinationResolver.Step.RELATED, d);
         d = res.resolve(torch, "A", new SortRules(), room);

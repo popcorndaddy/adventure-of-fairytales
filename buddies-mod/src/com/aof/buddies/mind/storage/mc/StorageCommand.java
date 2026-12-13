@@ -12,6 +12,17 @@ import net.minecraftforge.registries.ForgeRegistries;
 /** Inspecting the Storage Index (for testing; players get the ledger screen). Needs cheats. */
 @Mod.EventBusSubscriber(modid = com.aof.buddies.BuddiesMod.MODID)
 public final class StorageCommand {
+    /** "category building", "shape minecraft:logs", "item minecraft:iron_bars", or "none". */
+    static com.aof.buddies.mind.storage.Storerooms.Purpose parsePurpose(String s) {
+        String[] w = s.strip().split("\\s+", 2);
+        if (w.length < 2) return null;
+        return switch (w[0]) {
+            case "category" -> com.aof.buddies.mind.storage.Storerooms.Purpose.category(w[1]);
+            case "shape" -> com.aof.buddies.mind.storage.Storerooms.Purpose.shape(w[1]);
+            case "item" -> com.aof.buddies.mind.storage.Storerooms.Purpose.item(w[1]);
+            default -> null;
+        };
+    }
     private StorageCommand() {}
 
     @SubscribeEvent
@@ -95,6 +106,31 @@ public final class StorageCommand {
                     for (var r : rules.all()) sb.append("; ").append(r.key()).append(" -> ").append(net.minecraft.core.BlockPos.of(Long.parseLong(r.dest())).toShortString());
                     ctx.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
                     return rules.size();
+                })))
+                .then(Commands.literal("purpose").then(Commands.argument("pos", BlockPosArgument.blockPos())
+                        .then(Commands.argument("what", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(ctx -> {
+                    var level = ctx.getSource().getLevel();
+                    var pos = BlockPosArgument.getLoadedBlockPos(ctx, "pos");
+                    String msg = LedgerActions.chestPurpose(level, pos, parsePurpose(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "what")));
+                    ctx.getSource().sendSuccess(() -> Component.literal(msg == null ? "refused" : msg), false);
+                    return msg == null ? 0 : 1;
+                }))))
+                .then(Commands.literal("roompurpose").then(Commands.argument("pos", BlockPosArgument.blockPos())
+                        .then(Commands.argument("what", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(ctx -> {
+                    var level = ctx.getSource().getLevel();
+                    var pos = BlockPosArgument.getBlockPos(ctx, "pos");
+                    Integer room = StoreroomData.get(level).rooms().roomAt(pos.getX(), pos.getY(), pos.getZ());
+                    String msg = room == null ? null : LedgerActions.roomPurpose(level, room, parsePurpose(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "what")));
+                    ctx.getSource().sendSuccess(() -> Component.literal(msg == null ? "refused" : msg), false);
+                    return msg == null ? 0 : 1;
+                }))))
+                .then(Commands.literal("overflow").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(ctx -> {
+                    var level = ctx.getSource().getLevel();
+                    var pos = BlockPosArgument.getLoadedBlockPos(ctx, "pos");
+                    Integer room = StoreroomData.get(level).rooms().roomAt(pos.getX(), pos.getY(), pos.getZ());
+                    String msg = room == null ? null : LedgerActions.overflow(level, room, pos);
+                    ctx.getSource().sendSuccess(() -> Component.literal(msg == null ? "refused (not in a room)" : msg), false);
+                    return msg == null ? 0 : 1;
                 })))
                 .then(Commands.literal("reservations").executes(ctx -> {
                     var level = ctx.getSource().getLevel();
