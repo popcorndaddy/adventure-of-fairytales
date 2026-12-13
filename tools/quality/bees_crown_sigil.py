@@ -6,7 +6,8 @@ OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../dev/quality/b
 S={'0':'#3a2104','1':'#8a5a12','2':'#c58f2a','3':'#ecc96e','4':'#fff0a8','p':'#24103c','q':'#4c2478','v':'#8a5cc8','w':'#e2ccff'}
 rng={1:(5,10),2:(3,12),3:(2,13),4:(2,13),5:(1,14),6:(1,14),7:(1,14),8:(1,14),9:(1,14),10:(1,14),11:(2,13),12:(2,13),13:(3,12),14:(5,10)}
 inside=lambda x,y: y in rng and rng[y][0]<=x<=rng[y][1]
-# --- round 3: 2 px ring, dark purple field, small separated rune with a glow
+# Ring and field (the first center rune read as a cactus and is replaced below)
+# --- 2 px ring, dark purple field, small separated rune with a glow
 g=[['.']*16 for _ in range(16)]
 for y in range(16):
     for x in range(16):
@@ -26,4 +27,24 @@ for x,y in rune:
         if g[y+dy][x+dx]=='p': g[y+dy][x+dx]='q'
 rows=["".join(r) for r in g]
 b=[r.replace('q','v') for r in rows]
-strip([draw(rows,S),draw(b,S)]).save(OUT+'crown_sigil.png')
+# --- round 4: same ring, center is a clear crown (8 wide, three points, deep valleys)
+g=[list(r) for r in rows]
+for x,y in rune:
+    g[y][x]='p'
+    for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):
+        if g[y+dy][x+dx]=='q': g[y+dy][x+dx]='p'
+crown={(4,4):'4',(7,4):'4',(8,4):'4',(11,4):'3',
+       (4,5):'4',(5,5):'3',(7,5):'4',(8,5):'3',(10,5):'3',(11,5):'2',
+       }
+for x in range(4,12): crown[(x,6)]='3'; crown[(x,7)]='3'
+crown[(4,6)]='4'; crown[(4,7)]='4'; crown[(11,6)]='2'; crown[(11,7)]='2'
+for x in range(4,12): crown[(x,8)]='4' if x<7 else '2'
+for x in range(4,12): crown[(x,9)]='1'
+crown={(x,y+1):c for (x,y),c in crown.items()}
+for (x,y),c in crown.items(): g[y][x]=c
+for (x,y) in crown:
+    for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):
+        if g[y+dy][x+dx]=='p': g[y+dy][x+dx]='q'
+rows4=["".join(r) for r in g]
+b=[r.replace('q','v') for r in rows4]
+strip([draw(rows4,S),draw(b,S)]).save(OUT+'crown_sigil.png')
