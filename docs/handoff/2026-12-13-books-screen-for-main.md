@@ -62,3 +62,22 @@ Approved by Colten and now in the overrides (installer regenerated, `node --chec
 - `bosses/story_p01` to `story_p17`: one page per route boss, in `fairy_lore.ROUTE` order, at the start of the Bosses chapter. Boss in 3D, where to find it, how the fight starts, the eye or Crown piece. Purple eye and Crown terms elsewhere still link to the End pages.
 
 Please check on the PC: that each boss draws in its card (entity ids come from `ROUTE`), and how the Harbinger fight starts (its page only says where it is). Storage and Industry pages wait for #190, as Colten chose. Not compiled or tested in game.
+
+## Map of Elderwyn (approved by Colten Dec 13, 5:34 PM)
+
+New entry `bosses/elderwyn_map`, first in the Bosses chapter: a map across both pages that joins the 17 story bosses
+along one road, then a spread of plain text explaining it.
+
+- **Art:** `tools/book_style/elderwyn_map.py` (hand-drawn places and land grid). `python3 tools/book_style/elderwyn_map.py export .`
+  writes `buddies-mod/res/assets/aof_buddies/textures/gui/books/elderwyn_map.png` (256 x 256: the unbeaten map at the top
+  left, then each place painted in and each red stretch of road). `fairy_book.py` writes the page from the same code.
+- **Screen code (new, in books-lib and both synced copies):** `BookScreen.MapPage`. Any page with `places`, `roads` and
+  `texture` is drawn as a map across the whole spread (it always starts on a left page). The entry's own header is
+  skipped when its first page is a map; the text page after it carries the title. Each place and its stretch of road
+  are drawn once `kubejs:fairytale/pXX` is done. Pointing at a place shows its boss and whether it's beaten; clicking
+  opens `bosses/story_pXX`. Also new: trailing empty pages are trimmed in `rebuild()`.
+- **Patchouli's own screen** sees the page as `patchouli:aof_map` (template `templates/aof_map.json`, the left half of
+  the map) so it never meets an unknown page type.
+- **Needs from Main:** compile Buddies (and Mystical Bees, which carries the same engine copy), then check in game:
+  the map sits above the page arrows and the Aa button, places fill in after a story boss kill, the tooltip, the
+  click through to the boss page and back (right-click). Not compiled or tested here.

@@ -1,0 +1,16 @@
+{
+	"components": [
+		{
+			"type": "patchouli:image",
+			"image": "#texture",
+			"x": 0,
+			"y": 0,
+			"width": 108,
+			"height": 128,
+			"u": 0,
+			"v": 0,
+			"texture_width": 256,
+			"texture_height": 256
+		}
+	]
+}

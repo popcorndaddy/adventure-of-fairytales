@@ -13,7 +13,7 @@ sys.path.insert(0, str(HERE))
 import mockup as AM  # noqa: E402
 import elderwyn_map as EM  # noqa: E402
 
-NAMES = {"p01": "The Ferrous Wroughtnaut", "p05": "The Dead King", "p09": "The Sandworm"}
+NAMES = EM.NAMES
 TEXT = [
     "The road joins the 17 story bosses in the order the story takes them, from the camp at the bottom left "
     "to the dragon at the top right.",

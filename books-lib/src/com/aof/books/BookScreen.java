@@ -1,5 +1,6 @@
 package com.aof.books;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.blaze3d.platform.Lighting;
@@ -412,6 +413,82 @@ public class BookScreen extends Screen {
         }
     }
 
+    // ---------------------------------------------------------------- a map across both pages (the Map of Elderwyn)
+
+    /**
+     * A picture across the whole spread that fills in as the reader beats bosses. The page names one texture: the
+     * map as it starts at the top left, and below it each place painted in and each red stretch of road, drawn over
+     * the map once their advancement is done. Pointing at a place names its boss; clicking it opens that boss's page.
+     */
+    private final class MapPage implements Elem {
+        record Piece(int x, int y, int u, int v, int w, int h, String adv) {}
+        record Spot(Piece art, int[] hit, String name, int number, String entry) {}
+        final ResourceLocation tex;
+        final int texW, texH, atX, atY, w, h;
+        final List<Piece> roads = new ArrayList<>();
+        final List<Spot> places = new ArrayList<>();
+
+        MapPage(JsonObject p) {
+            tex = ResourceLocation.tryParse(BookModel.str(p, "texture", ""));
+            JsonArray ts = p.getAsJsonArray("texture_size"), at = p.getAsJsonArray("at"), size = p.getAsJsonArray("size");
+            texW = ts.get(0).getAsInt(); texH = ts.get(1).getAsInt();
+            atX = at.get(0).getAsInt(); atY = at.get(1).getAsInt();
+            w = size.get(0).getAsInt(); h = size.get(1).getAsInt();
+            for (JsonElement el : p.getAsJsonArray("roads")) roads.add(piece(el.getAsJsonObject()));
+            for (JsonElement el : p.getAsJsonArray("places")) {
+                JsonObject o = el.getAsJsonObject();
+                JsonArray hit = o.getAsJsonArray("hit");
+                places.add(new Spot(piece(o), new int[]{hit.get(0).getAsInt(), hit.get(1).getAsInt(), hit.get(2).getAsInt(), hit.get(3).getAsInt()},
+                        BookModel.str(o, "name", ""), intOf(o, "number", 0), BookModel.str(o, "entry", "")));
+            }
+        }
+
+        private Piece piece(JsonObject o) {
+            return new Piece(intOf(o, "x", 0), intOf(o, "y", 0), intOf(o, "u", 0), intOf(o, "v", 0), intOf(o, "w", 0), intOf(o, "h", 0),
+                    BookModel.str(o, "advancement", ""));
+        }
+
+        public int h() { return BOX_H; }
+
+        private int[] hitRect(Spot s) {
+            return new int[]{bx + atX + s.hit()[0] - 1, by + atY + s.hit()[1] - 1, s.hit()[2] + 2, s.hit()[3] + 2};
+        }
+
+        public void draw(GuiGraphics g, int x, int y, int mx, int my) {
+            if (tex == null) return;
+            int ox = bx + atX, oy = by + atY;
+            RenderSystem.enableBlend();
+            g.blit(tex, ox, oy, 0f, 0f, w, h, texW, texH);
+            for (Piece r : roads) if (Hooks.done(r.adv())) blitPiece(g, r, ox, oy);
+            for (Spot s : places) if (Hooks.done(s.art().adv())) blitPiece(g, s.art(), ox, oy);
+            for (Spot s : places) {
+                int[] r = hitRect(s);
+                if (!in(mx, my, r)) continue;
+                boolean beaten = Hooks.done(s.art().adv());
+                List<String> lines = new ArrayList<>(List.of(s.name(),
+                        "Story boss " + s.number() + " of " + places.size() + ", " + (beaten ? "beaten" : "not beaten yet")));
+                BookModel.Entry e = book.entries.get(book.full(s.entry()));
+                if (e != null && visible(e)) lines.add("Click to open its page");
+                int tw = 0;
+                for (String l : lines) tw = Math.max(tw, font.width(read(l)));
+                int tx = r[0] + r[2] + 3;
+                if (tx + tw + 8 > bx + th.sprite("book")[2]) tx = r[0] - tw - 11;     // keep it over the book
+                tooltip(tx, r[1] - 2, lines);
+                break;
+            }
+        }
+
+        private void blitPiece(GuiGraphics g, Piece p, int ox, int oy) {
+            g.blit(tex, ox + p.x(), oy + p.y(), (float) p.u(), (float) p.v(), p.w(), p.h(), texW, texH);
+        }
+
+        public boolean click(double mx, double my, int x, int y, int button) {
+            if (button != 0) return false;
+            for (Spot s : places) if (in(mx, my, hitRect(s))) return follow(s.entry());
+            return false;
+        }
+    }
+
     // ---------------------------------------------------------------- the contents and category lists
 
     private final class CategoryRow implements Elem {
@@ -495,7 +572,8 @@ public class BookScreen extends Screen {
             case ENTRY -> {
                 BookModel.Entry e = book.entries.get(arg);
                 if (e == null) { para(out, "This page is missing.", th.i2); break; }
-                out.add(new Header(e.name()));
+                boolean mapFirst = !e.pages().isEmpty() && e.pages().get(0).has("places");
+                if (!mapFirst) out.add(new Header(e.name()));
                 for (int i = 0; i < e.pages().size(); i++) page(out, e, i);
             }
         }
@@ -510,6 +588,7 @@ public class BookScreen extends Screen {
         String type = BookModel.str(p, "type", "patchouli:text");
         if (!type.contains(":")) type = "patchouli:" + type;
         if (p.has("advancement") && !Hooks.done(p.get("advancement").getAsString())) return;
+        if (p.has("places") && p.has("roads") && p.has("texture")) { out.add(new MapPage(p)); return; }
         if (p.has("anchor")) out.add(new AnchorMark(p.get("anchor").getAsString()));
         String title = BookModel.str(p, "title", null);
         String text = BookModel.str(p, "text", null);
@@ -675,6 +754,16 @@ public class BookScreen extends Screen {
                 anchorBox.put(a.name(), boxes.size() - 1 + (y > BOX_H - 30 ? 1 : 0));
                 continue;
             }
+            if (el instanceof MapPage) {
+                if (!cur.isEmpty()) { cur = new ArrayList<>(); boxes.add(cur); }
+                if ((boxes.size() - 1) % 2 == 1) { cur = new ArrayList<>(); boxes.add(cur); }   // start on a left page
+                cur.add(el);
+                boxes.add(new ArrayList<>());                                                  // the right page is the map's too
+                cur = new ArrayList<>();
+                boxes.add(cur);
+                y = 0;
+                continue;
+            }
             if (el instanceof Gap && cur.isEmpty()) continue;
             if (y + el.h() > BOX_H && !cur.isEmpty()) {
                 cur = new ArrayList<>();
@@ -685,6 +774,7 @@ public class BookScreen extends Screen {
             cur.add(el);
             y += el.h();
         }
+        while (boxes.size() > 1 && boxes.get(boxes.size() - 1).isEmpty()) boxes.remove(boxes.size() - 1);
         spread = Math.max(0, Math.min(spread, spreads() - 1));
     }
 

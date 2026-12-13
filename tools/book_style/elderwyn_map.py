@@ -8,6 +8,7 @@ Everything here is drawn at 1 texel per GUI pixel, the same scale as the tab ico
 Code only rounds the cell corners, inks the coasts and scatters the scenery marks inside their land.
 
     python3 tools/book_style/elderwyn_map.py <outdir>       writes map previews (base, a few beaten, all beaten)
+    python3 tools/book_style/elderwyn_map.py export <repo>  writes the game texture (fairy_book.py writes the page)
 """
 from __future__ import annotations
 
@@ -621,7 +622,102 @@ def build(beaten=()):
     return img
 
 
-if __name__ == "__main__":
+# ---------------------------------------------------------------- the game's copy
+TEXTURE = "aof_buddies:textures/gui/books/elderwyn_map.png"
+NAMES = {
+    "p01": "The Ferrous Wroughtnaut", "p02": "The Frostmaw", "p03": "Umvuthi", "p04": "Sir Pumpkinhead",
+    "p05": "The Dead King", "p06": "Captain Cornelia", "p07": "The Twilight Lich", "p08": "The Night Lich",
+    "p09": "The Sandworm", "p10": "The Ancient Remnant", "p11": "The Leviathan", "p12": "The Netherite Monstrosity",
+    "p13": "The Underworld Knight", "p14": "The Void Blossom", "p15": "The Wither", "p16": "The Harbinger",
+    "p17": "The Ender Dragon",
+}
+
+
+def _halo(s, alpha):
+    halo = Image.new("RGBA", (s.width + 2, s.height + 2))
+    for y in range(s.height):
+        for x in range(s.width):
+            if s.getpixel((x, y))[3]:
+                for dx in range(3):
+                    for dy in range(3):
+                        halo.putpixel((x + dx, y + dy), (246, 228, 192, alpha))
+    return halo
+
+
+def atlas():
+    """The texture the game draws (the unbeaten map, then each place painted in and each red stretch of road,
+    cut to their own boxes) and the page that tells the book where each piece goes."""
+    base = build(())
+    land = land_pixels()
+    covered = set()                                     # what's drawn over the road: every place and its paper ring
+    for key in ORDER:
+        x0, y0, s = place_box(key)
+        for y in range(s.height):
+            for x in range(s.width):
+                if s.getpixel((x, y))[3]:
+                    for dx in (-1, 0, 1):
+                        for dy in (-1, 0, 1):
+                            covered.add((x0 + x + dx, y0 + y + dy))
+    cx, cy = COMPASS_AT
+    covered.update((cx + x, cy + y) for x in range(COMPASS.width) for y in range(COMPASS.height))
+
+    pieces = []                                         # (kind, key, image, map x, map y)
+    for key in ORDER[1:]:
+        x0, y0, s = place_box(key)
+        layer = Image.new("RGBA", (W, H))
+        layer.alpha_composite(_halo(s, 133), (x0 - 1, y0 - 1))   # over the sketch's own ring, it adds up to the same paper
+        layer.alpha_composite(s, (x0, y0))
+        layer.alpha_composite(FLAG, (x0 + s.width - 1, y0 - 4))
+        pieces.append(("place", key, layer))
+    for key, pts in road_points().items():
+        layer = Image.new("RGBA", (W, H))
+        for x, y in pts:
+            if 0 <= x < W and 0 <= y < H and land[y][x] != "|" and (x, y) not in covered:
+                layer.putpixel((x, y), RED + (255,))
+        pieces.append(("road", key, layer))
+
+    # shelf-pack the pieces under the map
+    sheet_w, x, y, shelf = 256, 0, H + 1, 0
+    placed = []
+    for kind, key, layer in pieces:
+        box = layer.getbbox()
+        if box is None:
+            continue
+        crop = layer.crop(box)
+        if x + crop.width > sheet_w:
+            x, y, shelf = 0, y + shelf + 1, 0
+        placed.append((kind, key, crop, box[0], box[1], x, y))
+        x += crop.width + 1
+        shelf = max(shelf, crop.height)
+    sheet_h = 1
+    while sheet_h < y + shelf:
+        sheet_h *= 2
+    sheet = Image.new("RGBA", (sheet_w, sheet_h))
+    sheet.alpha_composite(base, (0, 0))
+    page = {"type": "aof_books:map", "texture": TEXTURE, "texture_size": [sheet_w, sheet_h],
+            "at": list(ORIGIN), "size": [W, H], "roads": [], "places": []}
+    for kind, key, crop, mx, my, u, v in placed:
+        sheet.alpha_composite(crop, (u, v))
+        piece = {"x": mx, "y": my, "u": u, "v": v, "w": crop.width, "h": crop.height,
+                 "advancement": f"kubejs:fairytale/{key}"}
+        if kind == "road":
+            page["roads"].append(piece)
+        else:
+            x0, y0, s = place_box(key)
+            n = int(key[1:])
+            piece.update({"hit": [x0, y0, s.width, s.height], "name": NAMES[key], "number": n,
+                          "entry": f"bosses/story_{key}"})
+            page["places"].append(piece)
+    return sheet, page
+
+
+if __name__ == "__main__" and len(sys.argv) > 2 and sys.argv[1] == "export":
+    # python3 tools/book_style/elderwyn_map.py export <repo>: writes the texture into the Buddies mod's resources
+    sheet, _ = atlas()
+    dest = Path(sys.argv[2]) / "buddies-mod/res/assets/aof_buddies/textures/gui/books/elderwyn_map.png"
+    sheet.save(dest)
+    print(dest, sheet.size)
+elif __name__ == "__main__":
     out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
     for name, beaten in (("none", ()), ("six", ORDER[1:7]), ("all", ORDER[1:])):
         im = build(beaten)

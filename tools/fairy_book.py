@@ -926,6 +926,25 @@ for _n, (_pid, _name, _ents, _reward) in enumerate(_ROUTE, 1):
           f"Story boss {_n} of {len(_ROUTE)}.\n" + _text + f"\n{_gives} Everyone nearby gets its page of Apollo's Notes.\n",
           [spot(_reward)], sort=-50 + _n, lead=[creature(_ents[0], _full)])
 
+# the Map of Elderwyn: the story bosses along one road, painted in as they're beaten (art: tools/book_style/elderwyn_map.py)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'book_style'))
+from elderwyn_map import atlas as _map_atlas
+_map_page = _map_atlas()[1]
+_map_page['type'] = 'patchouli:aof_map'          # our book screen draws it from its "places"; Patchouli's own screen uses the template
+# Patchouli's own screen can't draw a map across two pages, so it shows the left half of the unbeaten map
+MAP_TEMPLATE = {"components": [{"type": "patchouli:image", "image": "#texture", "x": 0, "y": 0, "width": 108, "height": 128,
+                                "u": 0, "v": 0, "texture_width": 256, "texture_height": 256}]}
+entry('bosses', 'elderwyn_map', 'Map of Elderwyn', 'minecraft:filled_map', """
+The road joins the 17 story bosses in the order the story takes them, from the camp at the bottom left to the dragon at the top right.
+
+When you beat a boss, its place is painted in, a red flag goes up and the road to it turns red.
+
+Point at a place to see its boss. Click it to open that boss's page.
+
+The map shows the order, not where these places are in your world. Every world is different.
+""", sort=-60, lead=[_map_page])
+ENTRIES[-1][2]['pages'][1]['title'] = 'Map of Elderwyn'
+
 # ---------------------------------------------------------------- our own bosses (AOF: Buddies and Bosses)
 entry('bosses', 'gatekeeper', 'Ancient Gatekeeper', 'aof_buddies:gatekeeper_spawn_egg', """
 Every End portal has a guardian. The $(l)Ancient Gatekeeper$() sleeps in front of the frame and wakes when he sees you. Until he is beaten, no eye can be placed in that portal.
@@ -1287,6 +1306,7 @@ for cat, eid, data in ENTRIES:
 
 os.makedirs(f'{ROOT}/en_us/templates', exist_ok=True)
 json.dump(MIXER_TEMPLATE, open(f'{ROOT}/en_us/templates/fairytale_mixer.json', 'w'), indent=2)
+json.dump(MAP_TEMPLATE, open(f'{ROOT}/en_us/templates/aof_map.json', 'w'), indent=2)
 for cat, eid, data in ENTRIES:
     os.makedirs(f'{ROOT}/en_us/entries/{cat}', exist_ok=True)
     json.dump(data, open(f'{ROOT}/en_us/entries/{cat}/{eid}.json', 'w'), indent=2)
