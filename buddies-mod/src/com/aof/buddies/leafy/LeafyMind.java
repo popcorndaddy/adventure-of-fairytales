@@ -143,7 +143,10 @@ public final class LeafyMind {
     /** Ticks between stacks while sorting a chest: eager ones dig faster. */
     static int sortInterval(LeafyTravelerEntity l) {
         Mind m = mind(l);
-        return m == null ? 6 : (int) Math.round(7.5 - 3 * m.trait(Trait.EAGERNESS));
+        // eagerness sets his pace; experience makes him quicker still (a seasoned sorter wastes no time)
+        if (m == null) return 6;
+        double practice = Math.max(m.skill("deposit"), Math.max(m.skill("collect"), m.skill("fetch")));   // his chest jobs
+        return Math.max(2, (int) Math.round(7.5 - 3 * m.trait(Trait.EAGERNESS) - 2 * practice));
     }
 
     /** In Organize mode free time stays by his chests: targets farther than this from home are ignored. */

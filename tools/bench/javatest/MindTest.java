@@ -32,7 +32,7 @@ public class MindTest {
         check("lookup by entity", reg.forEntity("aof_buddies:cave_dweller").isPresent());
 
         species(); personality(); emotionsAndNeeds(); memory(); provenance(); persistence();
-        scenarios(); arbiter(); social(); guide(); classifier(); resolver(); learning(); bonds(); worldAndHabitat(); bossesAndKnights();
+        scenarios(); arbiter(); social(); guide(); classifier(); resolver(); learning(); bonds(); worldAndHabitat(); bossesAndKnights(); growthAndArchetypes();
 
         System.out.println(pass + " passed, " + fail + " failed");
         if (fail > 0) System.exit(1);
@@ -137,6 +137,82 @@ public class MindTest {
         check("save/load keeps owner, job and bond", OWNER.equals(back.owner()) && "organize".equals(back.assignment()) && back.regard(OWNER) > 0.3, back.regard(OWNER));
         check("save/load keeps player rules, drops temporary", "y".equals(back.memory.preferences.value("x")) && back.memory.preferences.value("tmp") == null);
         check("saving twice gives the same data", back.save().equals(t) || back.save().toString().equals(t.toString()));
+    }
+
+    // ------------------------------------------------------------------ experience, habits, hierarchy, archetypes
+    static SpeciesProfile variant(String id, String modules, boolean hierarchy) throws Exception {
+        String src = Files.readString(Paths.get("buddies-mod/res/data/aof_buddies/aof_species/leafy_traveler.json"))
+                .replace("\"aof_buddies:leafy_traveler\"", "\"" + id + "\"")
+                .replaceFirst("\"modules\":\\s*\\[[^\\]]*\\]", "\"modules\": [" + modules + "]")
+                .replace("\"hierarchy\": false", "\"hierarchy\": " + hierarchy);
+        var r = new SpeciesRegistry();
+        r.load(Map.of(id, src));
+        return r.forEntity(id).orElseThrow(() -> new IllegalStateException(id + ": " + r.lastLog()));
+    }
+
+    static void growthAndArchetypes() throws Exception {
+        // experience: a Leafy who has done a job many times is better at it
+        Mind novice = Mind.create(leafy, new UUID(60, 1)), veteran = Mind.create(leafy, new UUID(60, 1));
+        novice.tick(0); veteran.tick(0);
+        for (int i = 0; i < 60; i++) veteran.event(Event.of(Event.Kind.TASK_DONE, null, "sort"), 10 + i);
+        check("experience: skill grows with practice", novice.skill("sort") == 0 && veteran.skill("sort") > 0.8 && veteran.skill("sort") <= 1,
+                novice.skill("sort"), veteran.skill("sort"));
+
+        // habits: what it keeps enjoying becomes its favourite, and pulls a little harder next time
+        Mind player = Mind.create(leafy, new UUID(61, 1));
+        player.tick(0);
+        for (int i = 0; i < 10; i++) player.enjoyed("play", 100 + i);
+        check("habit: a favourite activity forms", "play".equals(player.favouriteActivity()), player.favouriteActivity());
+        check("habit: the favourite gets a pull the others don't", player.habitBonus("play") > 0.05 && player.habitBonus("wander") == 0
+                && Mind.create(leafy, new UUID(61, 2)).habitBonus("play") == 0, player.habitBonus("play"));
+
+        // hierarchy: a follower goes to its leader; a species without a hierarchy doesn't
+        SpeciesProfile ranked = variant("test:ranked", "\"social\"", true), flat = variant("test:flat", "\"social\"", false);
+        UUID LEAD = new UUID(70, 70);
+        Perception withLeader = world(Percept.of(Percept.Kind.KIN, LEAD, "test", 14).ranked(0.95, "wander"));
+        Mind follower = withTrait(ranked, 71, Trait.CONFIDENCE, 0.1, Trait.FEARFULNESS, 0.8);
+        Intent fi = run(follower, withLeader, 0, 400);
+        check("hierarchy: a low-ranked one follows its leader", "follow_leader".equals(fi.behaviour()) && LEAD.equals(fi.target()), fi, follower.debugLine());
+        Mind loner = withTrait(flat, 71, Trait.CONFIDENCE, 0.1, Trait.FEARFULNESS, 0.8);
+        Intent li = run(loner, withLeader, 0, 400);
+        check("hierarchy: none without a hierarchy", !"follow_leader".equals(li.behaviour()), li);
+
+        // pack: joins a packmate already hunting
+        SpeciesProfile wolfish = variant("test:pack", "\"pack\", \"social\"", true);
+        UUID DEER = new UUID(72, 1), MATE = new UUID(72, 2);
+        Mind wolf = Mind.create(wolfish, new UUID(72, 3));
+        Intent hunt = run(wolf, world(Percept.of(Percept.Kind.PREY, DEER, "deer", 9), Percept.of(Percept.Kind.KIN, MATE, "test", 4).ranked(0.5, "attack")), 0, 300);
+        check("pack: joins a packmate's hunt", "hunt_with_pack".equals(hunt.behaviour()) && DEER.equals(hunt.target()), hunt, wolf.debugLine());
+        Mind alone = Mind.create(wolfish, new UUID(72, 4));
+        Intent quiet = run(alone, world(Percept.of(Percept.Kind.PREY, DEER, "deer", 9)), 0, 300);
+        check("pack: a lone member with a full belly leaves it be", !"hunt_with_pack".equals(quiet.behaviour()), quiet);
+
+        // scavenger: shadows a hunter for the leftovers
+        SpeciesProfile crow = variant("test:scav", "\"scavenger\"", false);
+        Mind sc = Mind.create(crow, new UUID(73, 1));
+        sc.needs.set(Need.HUNGER, 0.7);
+        Intent sh = run(sc, world(Percept.of(Percept.Kind.CREATURE, MATE, "wolf", 14).ranked(0, "attack")), 0, 200);
+        check("scavenger: shadows a hunter when hungry", "shadow_hunter".equals(sh.behaviour()), sh, sc.debugLine());
+
+        // mount: carries a trusted rider, bucks a stranger
+        SpeciesProfile horse = variant("test:mount", "\"mount\"", false);
+        Mind steed = Mind.create(horse, new UUID(74, 1));
+        Intent carry = run(steed, Perception.builder().at(1).fact("health", 1).flag("ridden").flag("rider_trusted").build(), 0, 100);
+        check("mount: carries a trusted rider", "carry".equals(carry.behaviour()), carry);
+        Mind wild = Mind.create(horse, new UUID(74, 2));
+        Intent buck = run(wild, Perception.builder().at(1).fact("health", 1).flag("ridden").build(), 0, 100);
+        check("mount: bucks off a stranger", "buck".equals(buck.behaviour()), buck);
+
+        // magical: casts at a threat, recharges at a source of magic
+        SpeciesProfile wisp = variant("test:magic", "\"magical\"", false);
+        Mind mage = withTrait(wisp, 75, Trait.CONFIDENCE, 0.9, Trait.FEARFULNESS, 0.1);
+        Intent cast = run(mage, world(Percept.of(Percept.Kind.HOSTILE, ZOMBIE, "minecraft:zombie", 7).withThreat(0.6)), 0, 200);
+        check("magical: a bold one casts at a threat", "cast".equals(cast.behaviour()) && ZOMBIE.equals(cast.target()), cast, mage.debugLine());
+        Mind tired = Mind.create(wisp, new UUID(75, 2));
+        tired.needs.set(Need.ENERGY, 0.8);
+        Intent rc = run(tired, world(Percept.at(Percept.Kind.INTERESTING, "magic", 6, 4242L)), 0, 300);
+        check("magical: recharges at a source of magic", "recharge".equals(rc.behaviour()) && rc.place() == 4242L, rc, tired.debugLine());
+        check("archetype modules are known to the validator", Modules.known("pack") && Modules.known("scavenger") && Modules.known("mount") && Modules.known("magical"));
     }
 
     // ------------------------------------------------------------------ scenarios: the same world, different minds

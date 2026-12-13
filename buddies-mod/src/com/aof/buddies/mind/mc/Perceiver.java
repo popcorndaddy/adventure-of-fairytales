@@ -46,7 +46,7 @@ public final class Perceiver {
                 Percept pc = Percept.of(k, p.getUUID(), "player", d);
                 b.see(p.isCrouching() ? pc.sneaking() : pc);
             } else if (typeOf(e).equals(selfType)) {
-                b.see(Percept.of(Percept.Kind.KIN, e.getUUID(), selfType, d));
+                b.see(withMind(Percept.of(Percept.Kind.KIN, e.getUUID(), selfType, d), e));
             } else if (boss) {
                 b.see(Percept.of(Percept.Kind.BOSS, e.getUUID(), typeOf(e), d).withThreat(1));
             } else if (e instanceof Enemy && !(e instanceof TamableAnimal t && t.isTame())) {
@@ -54,7 +54,7 @@ public final class Perceiver {
             } else if (hunter && e instanceof Animal && e.getBbHeight() < self.getBbHeight()) {
                 b.see(Percept.of(Percept.Kind.PREY, e.getUUID(), typeOf(e), d));
             } else {
-                b.see(Percept.of(Percept.Kind.CREATURE, e.getUUID(), typeOf(e), d));
+                b.see(withMind(Percept.of(Percept.Kind.CREATURE, e.getUUID(), typeOf(e), d), e));
             }
         }
         b.fact("players_near", players);
@@ -121,6 +121,15 @@ public final class Perceiver {
             if (hit) return w;
         }
         return null;
+    }
+
+    /** Another creature with a mind: its rank among its kind and what it's doing, so others can follow a leader,
+     *  join a hunt or shadow a hunter. A mob that targets something counts as attacking even without a mind. */
+    static Percept withMind(Percept p, LivingEntity e) {
+        if (!(e instanceof Mob mob)) return p;
+        Mind other = MindHost.of(mob);
+        if (other != null) return p.ranked(other.rank(), other.intent().action());
+        return mob.getTarget() != null ? p.ranked(0, "attack") : p;
     }
 
     /** A rough danger level from how hard it hits (a zombie ~0.5, a vindicator ~0.75). */

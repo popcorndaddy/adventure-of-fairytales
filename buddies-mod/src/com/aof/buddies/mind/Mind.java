@@ -174,6 +174,7 @@ public final class Mind {
     public void finish(boolean success, long now) {
         Behavior b = arbiter.current();
         if (b != null) b.onResult(this, success, now);
+        if (b != null && success && b.tier() == Tier.IDLE) enjoyed(b.id(), now);
         urgent = true;
     }
 
@@ -320,6 +321,40 @@ public final class Mind {
     public Perception seen() { return seen; }
     /** How threatened it feels right now (0..1), after personality and company. */
     public double threat() { return threat; }
+
+    // ------------------------------------------------------------------ experience and habits
+    private int count(String key) { var p = memory.preferences.get(key); return p == null ? 0 : parseInt(p.value()); }
+
+    /** How practised it is at a job (0 new .. towards 1): every finished job counts, with diminishing returns. */
+    public double skill(String task) { return 1 - Math.exp(-count("skill:" + task) / 25.0); }
+
+    /** A free-time activity went well: it counts towards a favourite. */
+    public void enjoyed(String activity, long now) {
+        int n = count("habit:" + activity) + 1;
+        memory.preferences.set("habit:" + activity, String.valueOf(n), Provenance.OBSERVED, Math.min(1, n / 30.0), now);
+    }
+
+    /** The activity it has enjoyed most, once it has done it often enough to call it a favourite (null before). */
+    public String favouriteActivity() {
+        String best = null; int bestN = 5;
+        for (var p : memory.preferences.all()) {
+            if (!p.key().startsWith("habit:")) continue;
+            int n = parseInt(p.value());
+            if (n > bestN) { bestN = n; best = p.key().substring(6); }
+        }
+        return best;
+    }
+
+    /** The pull of habit on a free-time choice: its favourite gets a small, growing bonus; anything else none. */
+    public double habitBonus(String activity) {
+        if (!activity.equals(favouriteActivity())) return 0;
+        return 0.06 + 0.08 * Math.min(1, count("habit:" + activity) / 30.0);
+    }
+
+    /** Its standing among its kind: bold, steady and assertive ones lead (0..1). */
+    public double rank() {
+        return 0.5 * personality.get(Trait.CONFIDENCE) + 0.3 * (1 - personality.get(Trait.FEARFULNESS)) + 0.2 * personality.get(Trait.AGGRESSION);
+    }
     public Percept threatSource() { return threatSource; }
     public double trait(Trait t) { return personality.get(t); }
     public double feel(Emotion e) { return emotions.get(e); }

@@ -192,6 +192,42 @@ public class OrganizeChestsGoal extends Goal {
     private Map<Long, Box> survey(ServerLevel level, BlockPos centre, int r, boolean organize) {
         Map<Long, Box> out = new HashMap<>();
         PlacedStorage placed = PlacedStorage.get(level);
+        // where storage is: cached per area (LeafySurveyCache), rescanned once a minute or when blocks change
+        for (long lp : LeafySurveyCache.positions(level, centre, r, () -> scanStorage(level, centre, r))) {
+            BlockPos p = BlockPos.of(lp);
+            BlockEntity be = level.getBlockEntity(p);
+            if (be == null || !isStorage(be) || isLoot(be)) continue;
+            if (com.aof.buddies.stamp.StampStore.isStamped(level, p)) continue;     // stamped: hands off
+            // following you: only storage a player put down, or one someone labelled with an item frame
+            // (chests placed before this was tracked, or by machines, count once they're labelled)
+            if (!organize && !placed.contains(p) && frameLabel(level, p) == null) continue;
+            if (CrateFaces.isCrate(be)) {     // any block in #aof_buddies:leafy_inbox
+                IItemHandler un = CrateFaces.unsure(be), in = CrateFaces.inbox(be);
+                if (organize && un != null && in != null) { Box cb = new Box(p.asLong(), un); cb.crate = in; out.put(cb.pos, cb); }
+                continue;
+            }
+            IItemHandler h = handler(p);
+            if (h == null) continue;
+            Box b = new Box(p.asLong(), h);
+            // what it holds: a summary cached for a few seconds, re-read when something changes it
+            var sum = LeafySurveyCache.contents(level, lp, () -> summarise(h, level.getGameTime()));
+            b.stacks = sum.stacks(); b.cats.putAll(sum.cats()); b.items.putAll(sum.items());
+            b.label = frameLabel(level, p);
+            if (b.label == null && b.stacks > 0) {
+                var top = b.cats.entrySet().stream().max(Map.Entry.comparingByValue()).get();
+                if (top.getValue() * 2 >= b.stacks + (b.stacks <= 2 ? 0 : 1)) b.theme = top.getKey();   // at least half its stacks
+            }
+            if (b.label == null && b.theme == null && b.empty()) b.theme = started.get(b.pos);
+            out.put(b.pos, b);
+        }
+        if (organize) rememberedCrate(level, out);
+        started.keySet().removeIf(k -> !out.containsKey(k));
+        return out;
+    }
+
+    /** Every storage block entity in the area (the slow part the cache saves). */
+    private static java.util.Set<Long> scanStorage(ServerLevel level, BlockPos centre, int r) {
+        java.util.Set<Long> found = new java.util.HashSet<>();
         for (int cx = (centre.getX() - r) >> 4; cx <= (centre.getX() + r) >> 4; cx++)
             for (int cz = (centre.getZ() - r) >> 4; cz <= (centre.getZ() + r) >> 4; cz++) {
                 LevelChunk ch = level.getChunkSource().getChunkNow(cx, cz);
@@ -199,38 +235,23 @@ public class OrganizeChestsGoal extends Goal {
                 for (Map.Entry<BlockPos, BlockEntity> e : ch.getBlockEntities().entrySet()) {
                     BlockPos p = e.getKey();
                     if (Math.abs(p.getX() - centre.getX()) > r || Math.abs(p.getZ() - centre.getZ()) > r || Math.abs(p.getY() - centre.getY()) > VERTICAL) continue;
-                    if (!isStorage(e.getValue()) || isLoot(e.getValue())) continue;
-                    if (com.aof.buddies.stamp.StampStore.isStamped(level, p)) continue;     // stamped: hands off
-                    // following you: only storage a player put down, or one someone labelled with an item frame
-                    // (chests placed before this was tracked, or by machines, count once they're labelled)
-                    if (!organize && !placed.contains(p) && frameLabel(level, p) == null) continue;
-                    if (CrateFaces.isCrate(e.getValue())) {     // any block in #aof_buddies:leafy_inbox
-                        IItemHandler un = CrateFaces.unsure(e.getValue()), in = CrateFaces.inbox(e.getValue());
-                        if (organize && un != null && in != null) { Box cb = new Box(p.asLong(), un); cb.crate = in; out.put(cb.pos, cb); }
-                        continue;
-                    }
-                    IItemHandler h = handler(p);
-                    if (h == null) continue;
-                    Box b = new Box(p.asLong(), h);
-                    for (int i = 0; i < h.getSlots(); i++) {
-                        ItemStack st = h.getStackInSlot(i);
-                        if (st.isEmpty()) continue;
-                        b.stacks++;
-                        b.cats.merge(category(st), 1, Integer::sum);
-                        b.items.merge(key(st), 1, Integer::sum);
-                    }
-                    b.label = frameLabel(level, p);
-                    if (b.label == null && b.stacks > 0) {
-                        var top = b.cats.entrySet().stream().max(Map.Entry.comparingByValue()).get();
-                        if (top.getValue() * 2 >= b.stacks + (b.stacks <= 2 ? 0 : 1)) b.theme = top.getKey();   // at least half its stacks
-                    }
-                    if (b.label == null && b.theme == null && b.empty()) b.theme = started.get(b.pos);
-                    out.put(b.pos, b);
+                    if (isStorage(e.getValue()) && !isLoot(e.getValue())) found.add(p.asLong());
                 }
             }
-        if (organize) rememberedCrate(level, out);
-        started.keySet().removeIf(k -> !out.containsKey(k));
-        return out;
+        return found;
+    }
+
+    private static LeafySurveyCache.Summary summarise(IItemHandler h, long now) {
+        Map<String, Integer> cats = new HashMap<>(), items = new HashMap<>();
+        int stacks = 0;
+        for (int i = 0; i < h.getSlots(); i++) {
+            ItemStack st = h.getStackInSlot(i);
+            if (st.isEmpty()) continue;
+            stacks++;
+            cats.merge(category(st), 1, Integer::sum);
+            items.merge(key(st), 1, Integer::sum);
+        }
+        return new LeafySurveyCache.Summary(cats, items, stacks, now);
     }
 
     /** The crate his owner showed him with the staff: used from anywhere loaded; forgotten once it's gone. */
@@ -478,8 +499,10 @@ public class OrganizeChestsGoal extends Goal {
         ItemStack real = from.extractItem(slot, fits, false);
         ItemStack left = ItemHandlerHelper.insertItemStacked(to, real, false);
         if (!left.isEmpty()) from.insertItem(slot, left, false);
-        if (leafy.level() instanceof net.minecraft.server.level.ServerLevel sl)
+        if (leafy.level() instanceof net.minecraft.server.level.ServerLevel sl) {
             LeafyLearning.leafyMoved(sl, pos, k, sign * (fits - left.getCount()));
+            LeafySurveyCache.changed(sl, pos);
+        }
         leafy.itemMoves++;
         return true;
     }
