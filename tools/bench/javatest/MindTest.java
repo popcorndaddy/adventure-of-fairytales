@@ -577,6 +577,12 @@ public class MindTest {
         List<Storage> room = List.of(
                 st("A", 0, "lighting", null, true), st("B", 2, null, "lighting", true, "minecraft:torch"),
                 st("C", 20, "books", null, true), st("D", 22, null, "blocks", true), st("E", 40, "food", null, true));
+        // storeroom scope: a lesson names one chest; at another base that chest isn't in reach, so the lesson doesn't
+        // apply there and the local layout decides (the owner's decision: lessons stay in their storeroom)
+        SortRules elsewhere = new SortRules();
+        elsewhere.set("item:minecraft:torch", "FAR_AWAY", Provenance.PLAYER_RULE, 1, 0);
+        var local = res.resolve(torch, null, elsewhere, room);
+        check("a lesson from another storeroom doesn't apply here", "A".equals(local.dest()) && local.step() == DestinationResolver.Step.LABEL, local);
         var d = res.resolve(torch, null, new SortRules(), room);
         check("label beats theme", "A".equals(d.dest()) && d.step() == DestinationResolver.Step.LABEL, d);
         SortRules rules = new SortRules();

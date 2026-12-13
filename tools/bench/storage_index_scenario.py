@@ -38,7 +38,7 @@ check(n >= 4, f"he discovered the storage around him ({s.strip()})")
 l, r = at(X - 3, Y, Z + 3), at(X - 2, Y, Z + 3)
 check("gen" in l and l == r, f"a double chest is one container ({l[:60]})")
 f = run(["storage find minecraft:iron_ingot"])[0].strip()
-check(f.startswith("1 containers") and "x50" in f, f"where is iron: the double chest, all 50 ({f})")
+check(f"{X-3}, {Y}, {Z+3} x50" in f, f"where is iron: the double chest, all 50, as one container ({f[:120]})")
 
 before = at(X + 2, Y, Z + 3)
 say([f"setblock {X+2} {Y} {Z+3} minecraft:barrel[facing=up]"])

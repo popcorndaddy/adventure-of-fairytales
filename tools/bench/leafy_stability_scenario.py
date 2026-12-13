@@ -39,6 +39,11 @@ say(cmds)
 time.sleep(6)                                     # chunk entities load a few seconds after forceload
 say([f'summon aof_buddies:leafy_traveler {X} {Y} {Z} {{Owner:[I;1,2,3,4],PersistenceRequired:1b,LeafyMode:2,SortingCharm:1b,'
      f'Home:{as_long(X, Y, Z)}L,Backpack:{{id:"sophisticatedbackpacks:backpack",Count:1b}}}}'])
+for _ in range(10):                               # just after a restart a summon can land before the chunk's entities load
+    time.sleep(1)
+    if moves() >= 0: break
+    say([f'summon aof_buddies:leafy_traveler {X} {Y} {Z} {{Owner:[I;1,2,3,4],PersistenceRequired:1b,LeafyMode:2,SortingCharm:1b,'
+         f'Home:{as_long(X, Y, Z)}L,Backpack:{{id:"sophisticatedbackpacks:backpack",Count:1b}}}}'])
 windows = []
 last = 0
 for w in range(12):                               # up to 4 minutes
@@ -49,6 +54,11 @@ for w in range(12):                               # up to 4 minutes
 check(last > 0, f"he sorted the messy chests ({last} stack moves)")
 settle = next((i for i in range(len(windows)) if sum(windows[i:]) == 0), None)
 check(settle is not None and len(windows) - settle >= 3, f"then stopped: the last {len(windows) - settle if settle is not None else 0} windows had no moves ({windows})")
+tx = run(["storage tx"])[0]
+m = re.search(r"(\d+) recent transfers, (\d+) failed", tx)
+check(m and int(m.group(1)) > 0 and int(m.group(2)) == 0, f"every transfer added up: what left one inventory arrived in the other ({tx.splitlines()[0] if tx else tx})")
+why = run([f"execute positioned {X} {Y} {Z} run storage why minecraft:iron_ingot"])[0].strip()
+check("goes to" in why, f"he can say why an item goes where it does ({why[:110]})")
 for p in list(MESSY) + EMPTY:
     print("  ", p, ids(*p))
 say([f"kill {LEAFY}"])

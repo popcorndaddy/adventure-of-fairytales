@@ -71,6 +71,12 @@ never move items unsafely, share knowledge (not a mind) with other Leafies, and 
 page gains friendly lines ("Knows 3 storerooms; sorts 24 kinds of thing"), never debug data.
 
 ## 5. Phases (each ends bench-tested; old path stays until parity)
+**Phase 2 status (13 Dec): first part done.** Every transfer is checked (what left one inventory must equal what arrived)
+and logged (`TransferLog`, `/storage tx`); `/storage why <item>` explains a Leafy's choice; storeroom scope is pinned by a
+test (a lesson names a chest, so it can't reach another base). Still to do in phase 2: one rule store (retire
+`LeafyMemory` and the classic path), distance and capacity ranking for overflow, reservations for transfers between
+Leafies (today a Leafy claims a whole chest for 60 s, which already stops two working the same one).
+
 **Phase 1 status (13 Dec): done.** `mind/storage` core (StorageTest 20) and `mind/storage/mc` (`StorageIndexData`,
 `StorageCommand`); Leafy's survey reads the index; `storage_index_scenario` 7/7; survives a restart; Leafy regressions
 unchanged. Not yet: the adapter interface for modded storage (vanilla, crates and item-handler storage work through

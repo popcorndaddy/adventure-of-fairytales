@@ -474,6 +474,9 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     /** Stacks he has moved in or out of storage since he loaded (debug: a sorted room should stop adding to it). */
     public int itemMoves;
     private int charmChimeAt;
+    /** Where he'd put this and why (/storage why). */
+    public String explainPlacement(ItemStack s) { return organizeGoal == null ? "he isn't sorting" : organizeGoal.explain(s); }
+
     public String debugState() {
         var mind = LeafyMind.mind(this);
         return (mind == null ? "" : "mind=" + mind.intent().action() + " ") + "mood=" + new String[]{"calm", "happy", "sad", "nervous"}[getMood()]
@@ -485,5 +488,5 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     BlockPos goalTarget() { return organizeGoal == null ? null : organizeGoal.currentTarget(); }
 
     void sparkle() { if (level() instanceof ServerLevel sl) sl.sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), getY() + 1, getZ(), 5, 0.3, 0.3, 0.3, 0); }
-    static List<LeafyTravelerEntity> near(Level l, AABB box) { return l.getEntitiesOfClass(LeafyTravelerEntity.class, box); }
+    public static List<LeafyTravelerEntity> near(Level l, AABB box) { return l.getEntitiesOfClass(LeafyTravelerEntity.class, box); }
 }

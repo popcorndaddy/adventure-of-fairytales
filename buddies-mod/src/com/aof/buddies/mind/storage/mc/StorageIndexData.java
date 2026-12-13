@@ -37,6 +37,8 @@ public final class StorageIndexData extends SavedData {
         return level.getDataStorage().computeIfAbsent(StorageIndexData::load, StorageIndexData::new, NAME);
     }
     public StorageRegistry registry() { return registry; }
+    /** Recent transfers and failures in this dimension (not saved: it's for watching what happens now). */
+    public final TransferLog transfers = new TransferLog(64);
     static String dim(ServerLevel l) { return l.dimension().location().toString(); }
 
     /** The position the index files a container under: a double chest is one container, keyed on its lower half. */

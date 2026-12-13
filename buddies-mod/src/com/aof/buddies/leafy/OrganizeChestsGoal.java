@@ -518,15 +518,32 @@ public class OrganizeChestsGoal extends Goal {
         int fits = out.getCount() - ItemHandlerHelper.insertItemStacked(to, out, true).getCount();
         if (fits <= 0) return false;
         String k = key(out);
+        int fromBefore = count(from, k), toBefore = count(to, k);
         ItemStack real = from.extractItem(slot, fits, false);
         ItemStack left = ItemHandlerHelper.insertItemStacked(to, real, false);
         if (!left.isEmpty()) from.insertItem(slot, left, false);
+        // the transfer, checked: what left one inventory must be what arrived in the other (the inventories are the truth)
+        if (leafy.level() instanceof net.minecraft.server.level.ServerLevel lvl)
+            com.aof.buddies.mind.storage.mc.StorageIndexData.get(lvl).transfers.record(lvl.getGameTime(), leafy.getUUID().toString().substring(0, 8),
+                    sign < 0 ? pos : 0, sign > 0 ? pos : 0, k, fits, fromBefore - count(from, k), count(to, k) - toBefore);
         if (leafy.level() instanceof net.minecraft.server.level.ServerLevel sl) {
             LeafyLearning.leafyMoved(sl, pos, k, sign * (fits - left.getCount()));
             com.aof.buddies.mind.storage.mc.StorageIndexData.changed(sl, BlockPos.of(pos));
         }
         leafy.itemMoves++;
         return true;
+    }
+
+    private static int count(IItemHandler h, String k) {
+        int n = 0;
+        for (int i = 0; i < h.getSlots(); i++) { ItemStack st = h.getStackInSlot(i); if (!st.isEmpty() && key(st).equals(k)) n += st.getCount(); }
+        return n;
+    }
+
+    /** "Why would this go there?" for /storage why. */
+    String explain(ItemStack s) {
+        if (boxes.isEmpty() || !(leafy.level() instanceof net.minecraft.server.level.ServerLevel l)) return "he hasn't looked at his storage yet";
+        return LeafyPlacer.explain(boxes, s, l, leafy.getOwnerUUID());
     }
 
     static String key(ItemStack s) {

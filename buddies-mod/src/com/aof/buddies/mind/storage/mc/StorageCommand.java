@@ -32,6 +32,25 @@ public final class StorageCommand {
                             : r.id().block() + " gen " + r.id().generation() + " " + r.access() + " " + r.freshness(now) + " free " + r.freeSlots() + "/" + r.totalSlots() + " " + r.contents()), false);
                     return r == null ? 0 : 1;
                 })))
+                .then(Commands.literal("tx").executes(ctx -> {
+                    var log = StorageIndexData.get(ctx.getSource().getLevel()).transfers;
+                    StringBuilder b = new StringBuilder(log.recent().size() + " recent transfers, " + log.failures().size() + " failed");
+                    for (var t : log.failures().subList(0, Math.min(5, log.failures().size())))
+                        b.append("\nFAILED ").append(t.item()).append(": ").append(t.why());
+                    for (var t : log.recent().subList(0, Math.min(5, log.recent().size())))
+                        b.append("\n").append(t.who()).append(" moved ").append(t.left()).append(" ").append(t.item()).append(t.ok() ? "" : " (" + t.why() + ")");
+                    ctx.getSource().sendSuccess(() -> Component.literal(b.toString()), false);
+                    return log.failures().size();
+                }))
+                .then(Commands.literal("why").then(Commands.argument("item", net.minecraft.commands.arguments.item.ItemArgument.item(e.getBuildContext())).executes(ctx -> {
+                    var src = ctx.getSource();
+                    var stack = net.minecraft.commands.arguments.item.ItemArgument.getItem(ctx, "item").createItemStack(1, false);
+                    var leafies = com.aof.buddies.leafy.LeafyTravelerEntity.near(src.getLevel(), new net.minecraft.world.phys.AABB(net.minecraft.core.BlockPos.containing(src.getPosition())).inflate(48));
+                    var l = leafies.stream().min(java.util.Comparator.comparingDouble(x -> x.distanceToSqr(src.getPosition()))).orElse(null);
+                    String why = l == null ? "no Leafy nearby" : l.explainPlacement(stack);
+                    src.sendSuccess(() -> Component.literal(why), false);
+                    return l == null ? 0 : 1;
+                })))
                 .then(Commands.literal("find").then(Commands.argument("item", net.minecraft.commands.arguments.item.ItemArgument.item(e.getBuildContext())).executes(ctx -> {
                     var level = ctx.getSource().getLevel();
                     String id = String.valueOf(ForgeRegistries.ITEMS.getKey(net.minecraft.commands.arguments.item.ItemArgument.getItem(ctx, "item").getItem()));

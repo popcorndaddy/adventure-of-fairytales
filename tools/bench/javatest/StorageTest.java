@@ -73,6 +73,18 @@ public class StorageTest {
         StorageRecord fresh = back.observe(OW, 777, "minecraft:chest", 9100);
         check("and keeps issuing new identities", fresh.id().generation() > a3.id().generation());
 
+        // transfers: checked after the fact; anything that doesn't add up is a failure on record
+        TransferLog log = new TransferLog(4);
+        var ok = log.record(100, "leafy-1", 1L, 2L, "minecraft:torch", 32, 32, 32);
+        check("a transfer that adds up is OK", ok.ok(), ok);
+        var lost = log.record(110, "leafy-1", 1L, 2L, "minecraft:torch", 32, 32, 30);
+        check("one where items went missing is a failure", !lost.ok() && lost.why().contains("2"), lost);
+        var dup = log.record(120, "leafy-2", 2L, 3L, "minecraft:stone", 10, 10, 12);
+        check("one where items appeared is a failure", !dup.ok(), dup);
+        for (int i = 0; i < 5; i++) log.record(200 + i, "leafy-1", 1L, 2L, "minecraft:dirt", 1, 1, 1);
+        check("the log is bounded, newest kept", log.recent().size() == 4 && log.recent().get(0).time() == 204, log.recent());
+        check("failures are kept apart so they aren't pushed out", log.failures().size() == 2, log.failures());
+
         System.out.println(pass + " passed, " + fail + " failed");
         if (fail > 0) System.exit(1);
     }
