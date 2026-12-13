@@ -548,6 +548,14 @@ Every ritual is listed in JEI.
 """, [spot('forbidden_arcanus:arcane_crystal_obelisk'), spot('forbidden_arcanus:quantum_catcher'), spot('forbidden_arcanus:edelwood_log')], sort=5)
 
 # ================================================================ CREATURES
+entry('creatures', 'bookofcreatures', 'Book of Creatures', 'aof_buddies:book_of_creatures', """
+The $(l)Book of Creatures$() keeps a page for every mob you meet. Craft it from a book, green dye and a gold nugget.
+
+Each page fills in as you get to know the creature:
+$(li)$(l)Glimpsed$(): you've seen one.
+$(li)$(l)Studied$(): you've watched one for 20 seconds in all, within 16 blocks. It doesn't have to be at once.
+$(li)$(l)Befriended$(): you've tamed one.
+""", [spot('aof_buddies:book_of_creatures')], maps=['aof_buddies:book_of_creatures'], sort=-1)
 entry('creatures', 'mobs', 'Wildlife', 'alexsmobs:animal_dictionary', """
 The pack adds dozens of animals from $(l)Alex's Mobs$(), with more from $(l)Naturalist$(), $(l)Critters and Companions$() and others, spread across a great many new biomes. Some can be tamed or caught; others are hostile.
 """, [spot('alexsmobs:animal_dictionary', 'Read it to learn about every Alex\'s Mobs creature.')], maps=['alexsmobs:animal_dictionary'], sort=0)

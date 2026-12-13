@@ -46,12 +46,22 @@ def model(entity):
                                    anim_name=an_name, hide=hide)
 
 
+def item_texture(item):
+    """Our own items' textures are in the repo; other mods' are not, so those get their name instead."""
+    ns, path = item.split(":")
+    for mod in ("buddies-mod", "mysticalbees-mod"):
+        t = REPO / mod / "res/assets" / ns / "textures/item" / (path + ".png")
+        if t.exists():
+            return t
+    return None
+
+
 def screen(s, book_dir, cat, eid):
     data = json.load(open(book_dir / f"en_us/entries/{cat}/{eid}.json"))
     bx, by = AM.open_book(s, "adventure_book", active=cat)
     L, R = AM.M._boxes(bx, by)
     y = AM.M._header(s.gui, L, data["name"])
-    paras = []
+    paras, spots = [], []
     for pg in data["pages"]:
         if pg["type"] == "patchouli:entity":
             AM.M._panel(s.gui, L[0], y - 2, L[2] - 2, y + 58)
@@ -61,9 +71,25 @@ def screen(s, book_dir, cat, eid):
             y += 64
         elif pg["type"] == "patchouli:text":
             paras += AM.plain(pg["text"])
+        elif pg["type"] == "patchouli:spotlight":
+            spots.append(pg)
         else:
             paras.append(f"[{pg['type'].split(':')[1]} page: {pg.get('recipe') or pg.get('item', '')}]")
-    AM.flow(s, [L, R], y, paras, "body")
+    box, y = AM.flow(s, [L, R], y, paras, "body")
+    for pg in spots:                                          # framed item, as Spotlight draws it, then its line
+        if y + 44 > box[3] - 10:
+            if box is R:
+                break
+            box, y = R, R[1]
+        AM.M._panel(s.gui, box[0] + 26, y - 2, box[2] - 28, y + 40)
+        tex = item_texture(pg["item"])
+        if tex is not None:
+            s.model(AM.flat_icon(tex).resize((128, 128), AM.Image.NEAREST), box[0] + (box[2] - box[0]) // 2 - 17, y + 2, 32, 32)
+        else:
+            AM.CB.text(s, box[0] + 30, y + 14, pg["item"].split(":")[1], "i1")
+        y += 44
+        if pg.get("text"):
+            box, y = AM.flow(s, [box] if box is R else [box, R], y, AM.plain(pg["text"]), "body")
     AM.M._folio(s, L, 1); AM.M._folio(s, R, 2)
     AM.arrows(s, bx, by)
 
