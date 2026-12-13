@@ -1,0 +1,27 @@
+{
+	"name": "Book of Creatures",
+	"icon": "aof_buddies:book_of_creatures",
+	"category": "patchouli:creatures",
+	"sortnum": -1,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "The $(l)Book of Creatures$() keeps a page for every mob you meet. Craft it from a book, green dye and a gold nugget.$(br2)Each page fills in as you get to know the creature:$(li)$(l)Glimpsed$(): you've seen one."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)$(l)Studied$(): you've watched one for 20 seconds in all, within 16 blocks. It doesn't have to be at once.$(li)$(l)Befriended$(): you've tamed one."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "aof_buddies:book_of_creatures",
+			"text": "",
+			"link_recipe": true,
+			"anchor": "book_of_creatures"
+		}
+	],
+	"extra_recipe_mappings": {
+		"aof_buddies:book_of_creatures": 0
+	}
+}
