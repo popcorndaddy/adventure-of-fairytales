@@ -167,6 +167,17 @@ public class StorageTest {
         sr.unmark(cp);
         check("a broken chest is unmarked", !sr.isMarked(cp));
 
+        // a room's outline: one shape, only its outer edges, no seams where boxes join
+        var one = Storerooms.outline(List.of(new Storerooms.Box(0, 0, 0, 3, 2, 4)));
+        check("one box: its 12 edges", one.size() == 12, one.size(), one);
+        var tall = Storerooms.outline(List.of(new Storerooms.Box(0, 0, 0, 3, 2, 4), new Storerooms.Box(0, 3, 0, 3, 5, 4)));
+        check("two boxes stacked into one block shape: still 12 edges, no seam", tall.size() == 12, tall.size(), tall);
+        var ell = Storerooms.outline(List.of(new Storerooms.Box(0, 0, 0, 9, 3, 4), new Storerooms.Box(0, 0, 5, 3, 3, 9)));
+        check("an L-shaped room: its 18 outer edges, no seam between the boxes", ell.size() == 18, ell.size(), ell);
+        boolean seam = false;
+        for (int[] e : ell) if (e[2] == 5 && e[5] == 5 && e[0] != e[3] && e[0] == 4 - 4 && e[3] == 4) seam = true;   // the joint along z=5 inside the L
+        check("the joint where the boxes meet isn't drawn", !seam, ell);
+
         System.out.println(pass + " passed, " + fail + " failed");
         if (fail > 0) System.exit(1);
     }

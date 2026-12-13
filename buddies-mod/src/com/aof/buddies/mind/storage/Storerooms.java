@@ -111,6 +111,65 @@ public final class Storerooms {
         return true;
     }
 
+    /**
+     * The outer edges of a room's joined boxes, as one shape: {x1,y1,z1,x2,y2,z2} segments on block corners (a box
+     * x1..x2 covers corners x1..x2+1). Seams where boxes meet aren't edges, and straight runs come as one segment.
+     */
+    public static List<int[]> outline(List<Box> boxes) {
+        List<int[]> out = new ArrayList<>();
+        if (boxes.isEmpty()) return out;
+        int[] xs = cuts(boxes, 0), ys = cuts(boxes, 1), zs = cuts(boxes, 2);
+        int nx = xs.length - 1, ny = ys.length - 1, nz = zs.length - 1;
+        boolean[][][] in = new boolean[nx][ny][nz];
+        for (int i = 0; i < nx; i++) for (int j = 0; j < ny; j++) for (int k = 0; k < nz; k++)
+            for (Box b : boxes) if (b.contains(xs[i], ys[j], zs[k])) { in[i][j][k] = true; break; }
+        // edges along x, then y, then z: the four cells around a grid line decide whether it is a corner
+        for (int axis = 0; axis < 3; axis++) {
+            int n0 = axis == 0 ? nx : axis == 1 ? ny : nz;
+            int na = axis == 0 ? ny : nx, nb = axis == 2 ? ny : nz;
+            for (int a = 0; a <= na; a++) for (int b = 0; b <= nb; b++) {
+                int start = -1;
+                for (int t = 0; t <= n0; t++) {
+                    boolean edge = t < n0 && corner(in, axis, t, a, b, nx, ny, nz);
+                    if (edge && start < 0) start = t;
+                    if (!edge && start >= 0) { out.add(segment(axis, start, t, a, b, xs, ys, zs)); start = -1; }
+                }
+            }
+        }
+        return out;
+    }
+
+    private static int[] cuts(List<Box> boxes, int axis) {
+        TreeSet<Integer> c = new TreeSet<>();
+        for (Box b : boxes) {
+            c.add(axis == 0 ? b.x1 : axis == 1 ? b.y1 : b.z1);
+            c.add((axis == 0 ? b.x2 : axis == 1 ? b.y2 : b.z2) + 1);
+        }
+        return c.stream().mapToInt(Integer::intValue).toArray();
+    }
+
+    /** Is the grid line at (a, b) across cell t of this axis a visible edge? */
+    private static boolean corner(boolean[][][] in, int axis, int t, int a, int b, int nx, int ny, int nz) {
+        boolean[] c = new boolean[4];
+        int[][] off = {{-1, -1}, {0, -1}, {-1, 0}, {0, 0}};
+        for (int q = 0; q < 4; q++) {
+            int u = a + off[q][0], v = b + off[q][1];
+            int x, y, z;
+            if (axis == 0) { x = t; y = u; z = v; } else if (axis == 1) { x = u; y = t; z = v; } else { x = u; y = v; z = t; }
+            c[q] = x >= 0 && y >= 0 && z >= 0 && x < nx && y < ny && z < nz && in[x][y][z];
+        }
+        int n = (c[0] ? 1 : 0) + (c[1] ? 1 : 0) + (c[2] ? 1 : 0) + (c[3] ? 1 : 0);
+        return n == 1 || n == 3 || (n == 2 && c[0] == c[3]);           // two filled cells diagonally is a corner too
+    }
+
+    private static int[] segment(int axis, int t0, int t1, int a, int b, int[] xs, int[] ys, int[] zs) {
+        return switch (axis) {
+            case 0 -> new int[]{xs[t0], ys[a], zs[b], xs[t1], ys[a], zs[b]};
+            case 1 -> new int[]{xs[a], ys[t0], zs[b], xs[a], ys[t1], zs[b]};
+            default -> new int[]{xs[a], ys[b], zs[t0], xs[a], ys[b], zs[t1]};
+        };
+    }
+
     // ------------------------------------------------------------------ marks
     /** Marks a chest, or unmarks it if it was marked. Returns whether it is marked now. */
     public boolean toggleMark(long pos) {

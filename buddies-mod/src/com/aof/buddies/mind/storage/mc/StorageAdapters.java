@@ -47,21 +47,7 @@ public final class StorageAdapters {
 
     static {
         // vanilla chests and trapped chests: a double chest is one container, filed under its lower half
-        register(new StorageAdapter() {
-            public String name() { return "vanilla chest"; }
-            public boolean handles(BlockEntity be) { return be instanceof ChestBlockEntity; }
-            public BlockPos canonical(ServerLevel level, BlockPos p) {
-                BlockState st = level.getBlockState(p);
-                if (st.getBlock() instanceof ChestBlock && st.hasProperty(ChestBlock.TYPE) && st.getValue(ChestBlock.TYPE) != ChestType.SINGLE) {
-                    BlockPos other = p.relative(ChestBlock.getConnectedDirection(st));
-                    return other.asLong() < p.asLong() ? other : p;
-                }
-                return p;
-            }
-            public IItemHandler inventory(ServerLevel level, BlockPos p, BlockEntity be) {
-                return be.getCapability(ForgeCapabilities.ITEM_HANDLER, null).orElse(null);   // Forge gives the whole double chest
-            }
-        });
+        register(new ByCapability("vanilla chest", be -> be instanceof ChestBlockEntity));   // Forge gives the whole double chest
         register(new ByCapability("vanilla barrel", be -> be instanceof BarrelBlockEntity));
         register(new ByCapability("shulker box", be -> be instanceof ShulkerBoxBlockEntity));              // owner, 13 Dec: like chests
         register(new StorageAdapter() {
@@ -76,6 +62,21 @@ public final class StorageAdapters {
     }
 
     public static void register(StorageAdapter a) { ADAPTERS.add(a); }
+
+    /**
+     * The other half of a double chest, or null. Works for any block that joins like a chest (the vanilla chest-type
+     * and facing properties): vanilla chests and trapped chests, Sophisticated Storage chests, and others built the same way.
+     */
+    public static BlockPos partner(BlockState st, BlockPos p) {
+        if (!st.hasProperty(ChestBlock.TYPE) || !st.hasProperty(ChestBlock.FACING) || st.getValue(ChestBlock.TYPE) == ChestType.SINGLE) return null;
+        return p.relative(ChestBlock.getConnectedDirection(st));
+    }
+
+    /** One position for a whole double chest (the lower of its two), so it is one container everywhere. */
+    public static BlockPos canonical(BlockState st, BlockPos p) {
+        BlockPos o = partner(st, p);
+        return o != null && o.asLong() < p.asLong() ? o : p;
+    }
 
     /** The adapter for this block entity, or null if no adapter understands it (then it isn't storage to us). */
     public static StorageAdapter of(BlockEntity be) {

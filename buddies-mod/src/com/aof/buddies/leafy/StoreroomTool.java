@@ -86,7 +86,17 @@ public final class StoreroomTool {
         StoreroomData d = StoreroomData.get(level);
         BlockPos me = p.blockPosition();
         List<Long> marks = new ArrayList<>();
-        for (long m : d.rooms().marked()) if (BlockPos.of(m).distSqr(me) < 48 * 48) marks.add(m);
+        boolean tidied = false;
+        for (long m : new ArrayList<>(d.rooms().marked())) {
+            BlockPos mp = BlockPos.of(m);
+            if (mp.distSqr(me) >= 48 * 48) continue;
+            if (level.getChunkSource().getChunkNow(mp.getX() >> 4, mp.getZ() >> 4) != null) {
+                long c = StorageIndexData.canonical(level, mp).asLong();       // both halves of one chest: one mark
+                if (c != m) { d.rooms().unmark(m); if (!d.rooms().isMarked(c)) d.rooms().toggleMark(c); tidied = true; m = c; }
+            }
+            if (!marks.contains(m)) marks.add(m);
+        }
+        if (tidied) d.changed(level);
         List<StoreroomNet.RoomBox> boxes = new ArrayList<>();
         for (var r : d.rooms().rooms())
             for (var b : r.boxes())

@@ -18,7 +18,7 @@ public interface StorageAdapter {
     boolean handles(BlockEntity be);
 
     /** Where the index files it. Most containers are one block; a double chest is filed under one half. */
-    default BlockPos canonical(ServerLevel level, BlockPos p) { return p; }
+    default BlockPos canonical(ServerLevel level, BlockPos p) { return StorageAdapters.canonical(level.getBlockState(p), p); }
 
     /** Its inventory as items can be moved in and out of it (the whole double chest for a double chest). */
     IItemHandler inventory(ServerLevel level, BlockPos p, BlockEntity be);

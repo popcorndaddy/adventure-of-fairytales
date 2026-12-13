@@ -703,10 +703,8 @@ public class OrganizeChestsGoal extends Goal {
     static boolean authorised(ServerLevel level, BlockPos p, PlacedStorage placed) {
         if (placed.contains(p) || frameLabel(level, p) != null) return true;
         if (com.aof.buddies.mind.storage.mc.StoreroomData.get(level).isMarked(com.aof.buddies.mind.storage.mc.StorageIndexData.canonical(level, p))) return true;
-        var st = level.getBlockState(p);
-        if (st.getBlock() instanceof net.minecraft.world.level.block.ChestBlock && st.hasProperty(net.minecraft.world.level.block.ChestBlock.TYPE)
-                && st.getValue(net.minecraft.world.level.block.ChestBlock.TYPE) != net.minecraft.world.level.block.state.properties.ChestType.SINGLE)
-            return placed.contains(p.relative(net.minecraft.world.level.block.ChestBlock.getConnectedDirection(st)));
+        BlockPos other = com.aof.buddies.mind.storage.mc.StorageAdapters.partner(level.getBlockState(p), p);
+        if (other != null && placed.contains(other)) return true;
         return false;
     }
 
