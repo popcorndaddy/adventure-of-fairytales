@@ -43,7 +43,10 @@ public final class LeafyCommand {
                         .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).executes(ctx -> {
                             var item = net.minecraft.commands.arguments.item.ItemArgument.getItem(ctx, "item").getItem();
                             var pos = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(ctx, "pos");
-                            LeafyMemory.get(ctx.getSource().getLevel()).learn(String.valueOf(ForgeRegistries.ITEMS.getKey(item)), pos.asLong());
+                            var lvl = ctx.getSource().getLevel();
+                            String id = String.valueOf(ForgeRegistries.ITEMS.getKey(item));
+                            LeafyMemory.get(lvl).learn(id, pos.asLong());          // what new owners' rules start from
+                            com.aof.buddies.mind.mc.SortRulesData.get(lvl).teachAll(id, Long.toString(pos.asLong()), lvl.getGameTime());
                             ctx.getSource().sendSuccess(() -> Component.literal("taught " + ForgeRegistries.ITEMS.getKey(item) + " -> " + pos.toShortString()), false);
                             return 1;
                         }))))

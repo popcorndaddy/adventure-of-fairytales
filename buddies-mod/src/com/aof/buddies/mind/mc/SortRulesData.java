@@ -45,6 +45,12 @@ public final class SortRulesData extends SavedData {
         return n;
     }
 
+    /** /leafy teach (testing): a firm rule for every player's Leafies. */
+    public void teachAll(String itemId, String dest, long now) {
+        for (SortRules r : byOwner.values()) r.set("item:" + itemId, dest, com.aof.buddies.mind.Provenance.PLAYER_RULE, 1, now);
+        setDirty();
+    }
+
     /** Call after changing a player's rules. */
     public void changed() { setDirty(); }
 

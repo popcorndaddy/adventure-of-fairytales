@@ -50,6 +50,17 @@ public final class LeafyPlacer {
     /** The engine's category for a stack (same names the chest themes use while the engine is on). */
     public static String category(ItemStack s) { return RESOLVER.classifier().classify(Items.facts(s)).category(); }
 
+    /**
+     * Where a player has taught this owner's Leafies an item lives: an item rule they set or a lesson with real weight
+     * (a passing observation doesn't count). One store for every lesson: the sorting engine's rules.
+     */
+    public static Long taughtHome(ServerLevel level, UUID owner, ItemStack s) {
+        if (owner == null || s.isEmpty()) return null;
+        var rule = SortRulesData.get(level).rules(level, owner).item(Items.facts(s).id());
+        if (rule == null || rule.confidence() < 0.5) return null;
+        try { return Long.parseLong(rule.dest()); } catch (NumberFormatException e) { return null; }
+    }
+
     /** What the player did with an item, as Leafy saw it. */
     public static void learn(ServerLevel level, UUID owner, ItemStack s, long pos, SortRules.Seen how) {
         if (owner == null || s.isEmpty()) return;

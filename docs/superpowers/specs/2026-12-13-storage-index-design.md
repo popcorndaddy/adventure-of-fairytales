@@ -71,11 +71,17 @@ never move items unsafely, share knowledge (not a mind) with other Leafies, and 
 page gains friendly lines ("Knows 3 storerooms; sorts 24 kinds of thing"), never debug data.
 
 ## 5. Phases (each ends bench-tested; old path stays until parity)
-**Phase 2 status (13 Dec): first part done.** Every transfer is checked (what left one inventory must equal what arrived)
-and logged (`TransferLog`, `/storage tx`); `/storage why <item>` explains a Leafy's choice; storeroom scope is pinned by a
-test (a lesson names a chest, so it can't reach another base). Still to do in phase 2: one rule store (retire
-`LeafyMemory` and the classic path), distance and capacity ranking for overflow, reservations for transfers between
-Leafies (today a Leafy claims a whole chest for 60 s, which already stops two working the same one).
+**Phase 2 status (13 Dec): done.**
+- Transfers checked and logged (`TransferLog`, `/storage tx`); `/storage why <item>` explains a choice.
+- One lesson store: every lesson goes to the sorting engine's rules; Leafy's "taught home" checks read them
+  (`LeafyPlacer.taughtHome`); `LeafyMemory` is only the seed new owners import, and `/leafy teach` writes both.
+- Resolver ranks by distance: among chests of equal standing, the one nearest a full chest of that kind (or where the
+  item is now); overflow takes the nearest chest with the same purpose. MindTest 141.
+- Storeroom scope pinned by a test (a lesson names a chest, so it can't reach another base).
+- Reservations: a Leafy claims the chest he's working (`SocialBoard`, 60 s, released when he leaves), so two Leafies
+  never work the same chest; per-item reservations weren't needed with that in place. Revisit if the bench shows
+  Leafies queueing on one crate.
+- Bench: `storage_index` 7, `leafy_stability` 4, crate with a taught lesson (torches go where taught).
 
 **Phase 1 status (13 Dec): done.** `mind/storage` core (StorageTest 20) and `mind/storage/mc` (`StorageIndexData`,
 `StorageCommand`); Leafy's survey reads the index; `storage_index_scenario` 7/7; survives a restart; Leafy regressions

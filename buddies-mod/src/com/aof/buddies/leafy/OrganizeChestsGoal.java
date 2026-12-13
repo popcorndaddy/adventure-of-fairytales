@@ -311,16 +311,23 @@ public class OrganizeChestsGoal extends Goal {
     /** The chest a player taught him for this item, if it's in his area and has room. */
     private Box learnedHome(ItemStack s, String k) {
         ServerLevel level = (ServerLevel) leafy.level();
-        Long home = LeafyMemory.get(level).home(k);
+        Long home = LeafyPlacer.taughtHome(level, leafy.getOwnerUUID(), s);
         if (home == null) return null;
         for (Box b : boxes.values())
             if (b.crate == null && LeafyMemory.sameStorage(level, home, b.pos) && room(b, s)) return b;
         return null;
     }
 
+    /** A stack of this kind from the chest, to look up its lessons (null if it's gone). */
+    private static ItemStack sample(Box b, String k) {
+        for (int i = 0; i < b.h.getSlots(); i++) { ItemStack st = b.h.getStackInSlot(i); if (!st.isEmpty() && key(st).equals(k)) return st; }
+        return null;
+    }
+
     private boolean isLearnedHome(Box b, String k) {
         ServerLevel level = (ServerLevel) leafy.level();
-        Long home = LeafyMemory.get(level).home(k);
+        ItemStack s = sample(b, k);
+        Long home = s == null ? null : LeafyPlacer.taughtHome(level, leafy.getOwnerUUID(), s);
         return home != null && LeafyMemory.sameStorage(level, home, b.pos);
     }
 

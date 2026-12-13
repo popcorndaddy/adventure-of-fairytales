@@ -83,9 +83,8 @@ public final class LeafyLearning {
             if (d <= 0) continue;
             CarryTracker.Source src = t.putIntoChest(sp.getUUID(), k, pos, now);
             if (src == null) continue;
-            LeafyMemory.get(v.level).learn(k, pos);
             ItemStack s = samples.get(k);
-            if (s != null && LeafyPlacer.ENABLED)                 // the new sorting engine learns from the same move
+            if (s != null)                                        // every lesson goes to one store: the sorting engine's rules
                 LeafyPlacer.learn(v.level, sp.getUUID(), s, pos, src == CarryTracker.Source.LEAFY_PLACED
                         ? com.aof.buddies.mind.sort.SortRules.Seen.PLAYER_MOVED_LEAFYS : com.aof.buddies.mind.sort.SortRules.Seen.PLAYER_PUT_UNKNOWN);
             if (src == CarryTracker.Source.LEAFY_PLACED)                 // he notices being corrected

@@ -101,9 +101,15 @@ public final class DestinationResolver {
         Storage best = null; Step step = null; boolean sawFull = false; Storage full = null;
         for (Storage s : storage) {
             Step st = cat.equals(s.label()) ? Step.LABEL : (!s.labelled() && cat.equals(s.theme())) ? Step.THEME : null;
-            if (st == null) continue;
-            if (!s.room()) { sawFull = true; if (full == null || st == Step.LABEL) full = s; continue; }
-            if (best == null || better(s, st, best, step, item)) { best = s; step = st; }
+            if (st != null && !s.room()) { sawFull = true; if (full == null || st == Step.LABEL) full = s; }
+        }
+        // among chests of equal standing, the one nearest the full chest of this kind (keeps a kind's chests together),
+        // else nearest where the item is now
+        Storage anchor = full != null ? full : fromS;
+        for (Storage s : storage) {
+            Step st = cat.equals(s.label()) ? Step.LABEL : (!s.labelled() && cat.equals(s.theme())) ? Step.THEME : null;
+            if (st == null || !s.room()) continue;
+            if (best == null || better(s, st, best, step, item, anchor)) { best = s; step = st; }
         }
         if (best != null) {
             Step out = as != null ? as : step;
@@ -114,20 +120,23 @@ public final class DestinationResolver {
         return null;
     }
 
-    private static boolean better(Storage s, Step st, Storage best, Step bestStep, ItemFacts item) {
+    private static boolean better(Storage s, Step st, Storage best, Step bestStep, ItemFacts item, Storage anchor) {
         if (st != bestStep) return st == Step.LABEL;
         boolean a = s.holds().contains(item.id()), b = best.holds().contains(item.id());
         if (a != b) return a;
+        if (anchor != null) { double da = s.dist2(anchor), db = best.dist2(anchor); if (da != db) return da < db; }
         return s.id().compareTo(best.id()) < 0;              // stable, so two Leafies agree
     }
 
     /** The chosen chest is full: try a neighbour that fits, then the family. */
     private Decision overflow(Storage fullOne, String cat, ItemFacts item, String from, List<Storage> storage) {
-        // another chest with the same purpose anywhere
+        // another chest with the same purpose: the nearest to the full one
+        Storage same = null;
         for (Storage s : storage)
             if (s != fullOne && s.room() && !s.id().equals(from) && ((fullOne.label() != null && fullOne.label().equals(s.label()))
-                    || (fullOne.label() == null && cat.equals(s.theme()) && !s.labelled())))
-                return new Decision(s.id(), Step.LABEL, "its chest is full, so the next " + cat + " chest", true);
+                    || (fullOne.label() == null && cat.equals(s.theme()) && !s.labelled()))
+                    && (same == null || s.dist2(fullOne) < same.dist2(fullOne))) same = s;
+        if (same != null) return new Decision(same.id(), Step.LABEL, "its chest is full, so the nearest other " + cat + " chest", true);
         // a chest beside the full one with no other purpose (empty, or already holding this kind)
         Storage best = null; double bd = Double.MAX_VALUE;
         for (Storage s : storage) {

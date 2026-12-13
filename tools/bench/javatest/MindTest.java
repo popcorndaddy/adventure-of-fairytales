@@ -577,6 +577,10 @@ public class MindTest {
         List<Storage> room = List.of(
                 st("A", 0, "lighting", null, true), st("B", 2, null, "lighting", true, "minecraft:torch"),
                 st("C", 20, "books", null, true), st("D", 22, null, "blocks", true), st("E", 40, "food", null, true));
+        // overflow: when its chest is full, the nearest other chest with the same purpose, not whichever is listed first
+        List<Storage> wing = List.of(st("FULL", 0, "lighting", null, false), st("FAR", 40, "lighting", null, true), st("NEAR", 3, "lighting", null, true));
+        var ov = res.resolve(torch, null, new SortRules(), wing);
+        check("one chest of a kind full: the nearest other chest for it", "NEAR".equals(ov.dest()), ov);
         // storeroom scope: a lesson names one chest; at another base that chest isn't in reach, so the lesson doesn't
         // apply there and the local layout decides (the owner's decision: lessons stay in their storeroom)
         SortRules elsewhere = new SortRules();
