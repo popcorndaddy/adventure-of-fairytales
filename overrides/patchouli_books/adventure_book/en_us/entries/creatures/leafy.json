@@ -1,0 +1,32 @@
+{
+	"name": "Leafy Traveler",
+	"icon": "aof_buddies:leafy_traveler_spawn_egg",
+	"category": "patchouli:creatures",
+	"sortnum": 2,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "aof_buddies:leafy_traveler",
+			"name": "Leafy Traveler",
+			"text": "",
+			"scale": 0.9
+		},
+		{
+			"type": "patchouli:text",
+			"text": "A small forest creature that carries a backpack and hides in it when something scares him. You'll find one alone or in a pair."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Sneak up and feed him sweet or glow berries until he's tamed. Sneak and right-click him with a Sophisticated backpack to give him one.$(br2)The $(l:creatures/leafy#traveler_staff)Traveler's Staff$(/l) switches him between Follow, Stay, Organize and Free. Organizing, he puts items away into the chests around him."
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "aof_buddies:traveler_staff",
+			"anchor": "traveler_staff"
+		}
+	],
+	"extra_recipe_mappings": {
+		"aof_buddies:traveler_staff": 0
+	}
+}

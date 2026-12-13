@@ -1,8 +1,8 @@
 {
 	"name": "Relics",
 	"icon": "relics:magic_mirror",
-	"category": "patchouli:trinkets",
-	"sortnum": 2,
+	"category": "patchouli:gear",
+	"sortnum": 102,
 	"read_by_default": true,
 	"pages": [
 		{

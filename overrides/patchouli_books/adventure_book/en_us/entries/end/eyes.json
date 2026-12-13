@@ -1,8 +1,8 @@
 {
 	"name": "End Remastered",
 	"icon": "endrem:old_eye",
-	"category": "patchouli:end",
-	"sortnum": 0,
+	"category": "patchouli:realms",
+	"sortnum": 100,
 	"read_by_default": true,
 	"pages": [
 		{

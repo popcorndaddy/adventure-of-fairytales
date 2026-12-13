@@ -18,25 +18,23 @@ json.dump({
     "progress_bar_color": "C9A35A", "progress_bar_background": "4A2A40"
 }, open(ROOT + '/book.json', 'w'), indent=2)
 
-CATS = [
+CATS = [   # 13 chapters (owner, Dec 13): four pairs merged so the side tabs fit inside the cover with a gap
     ('notes', "Apollo's Notes", 'Story letters from Apollo, delivered by Bramble.', 'minecraft:writable_book'),
     ('chronicle', 'Chronicle of Elderwyn', "The kingdom's history (story).", 'minecraft:book'),
     ('world', 'How the World Works', 'Difficulty, seasons, food and skills.', 'sereneseasons:calendar'),
     ('travel', 'Travel and Storage', 'Getting around and keeping your things.', 'waystones:waystone'),
     ('food', 'Food and Fishing', "Farmer's Delight, its add-ons, Aquaculture and Tide.", 'farmersdelight:cooking_pot'),
-    ('crafting', 'Tinkers and Create', "Tinkers' tools and Create machines.", 'tconstruct:pickaxe'),
-    ('industry', 'Storage and Industry', 'Emberstone, Moonsilver, the press, the smelter and Sorting Crates.', 'aof_industry:mechanical_press'),
+    ('crafting', 'Crafting and Machines', "Tinkers' tools, Create machines, and Storage and Industry.", 'tconstruct:pickaxe'),
     ('bees', 'Bees', 'Productive Bees, Mystical Bees and the Bumblezone.', 'minecraft:honeycomb'),
     ('villages', 'Villages and Exploring', 'Bounties, traders, dungeons, structures and archaeology.', 'minecraft:bell'),
-    ('gear', 'Weapons and Armor', 'Where your gear comes from and how to improve it.', 'minecraft:iron_sword'),
-    ('trinkets', 'Trinkets and Relics', 'Artifacts, Relics and other worn items.', 'relics:magic_mirror'),
+    ('gear', 'Gear and Trinkets', 'Weapons, armor, artifacts, relics and other worn items.', 'minecraft:iron_sword'),
     ('magic', 'Magic', "Iron's Spells, Forbidden & Arcanus, Hexerei and Mystical Agriculture.", 'irons_spellbooks:arcane_essence'),
-    ('creatures', 'Creatures', 'Mobs and animals.', 'alexsmobs:animal_dictionary'),
-    ('realms', 'Other Realms', 'Twilight Forest, the Otherside, Alex\'s Caves and the Aether.', 'twilightforest:magic_map'),
-    ('dragons', 'Dragons', 'Ice and Fire.', 'iceandfire:dragonscales_blue'),
+    ('creatures', 'Creatures and Dragons', 'Mobs, animals and Ice and Fire dragons.', 'iceandfire:dragonscales_blue'),
+    ('realms', 'Other Realms and the End', "Twilight Forest, the Otherside, Alex's Caves, the Aether and the End.", 'twilightforest:magic_map'),
     ('bosses', 'Bosses', 'Every major boss, where it lives and how to start the fight.', 'minecraft:wither_skeleton_skull'),
-    ('end', 'The End', 'End Remastered and the final fight.', 'minecraft:ender_eye'),
 ]
+# Entries keep their folders (so links and saved progress stay put) but show in the merged chapter, after its own.
+MERGED_INTO = {'industry': ('crafting', 100), 'trinkets': ('gear', 100), 'dragons': ('creatures', 100), 'end': ('realms', 100)}
 for i, (cid, name, desc, icon) in enumerate(CATS):
     json.dump({"name": name, "description": desc, "icon": icon, "sortnum": i},
               open(f'{ROOT}/en_us/categories/{cid}.json', 'w'), indent=2)
@@ -80,7 +78,8 @@ def text_pages(text, first=12, rest=15):
 ENTRIES = []
 def entry(cat, eid, name, icon, text, extra=(), maps=(), sort=0, lead=()):
     # lead: pages shown before the text (a creature at the top of its entry, like the Book of Creatures)
-    e = {"name": name, "icon": icon, "category": f"patchouli:{cat}", "sortnum": sort, "read_by_default": True,
+    home, extra_sort = MERGED_INTO.get(cat, (cat, 0))
+    e = {"name": name, "icon": icon, "category": f"patchouli:{home}", "sortnum": sort + extra_sort, "read_by_default": True,
          "pages": list(lead) + text_pages(text) + list(extra)}
     if maps: e["extra_recipe_mappings"] = {m: 0 for m in maps}
     ENTRIES.append((cat, eid, e))

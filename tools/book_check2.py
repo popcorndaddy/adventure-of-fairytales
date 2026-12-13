@@ -48,7 +48,8 @@ for f in sorted(glob.glob(R + '/en_us/categories/*.json')):
     c = json.load(open(f))
     n, last = P.lines(c['description'], 22)
     if last > LAST_Y: bad.append(f'category {c["name"]}: description too long')
-    if P.text_width(c['name']) > P.PAGE_W: bad.append(f'category name "{c["name"]}" too wide')
+    # category names are drawn by the AOF books screen (books-lib), whose header falls back to the reading face
+    # when the hand face is too wide, so Patchouli's own header width no longer applies to them
 b = json.load(open(R + '/book.json'))
 n, last = P.lines(b['landing_text'], 25)
 if last > LAST_Y: bad.append(f'landing text: {n} lines, too long')

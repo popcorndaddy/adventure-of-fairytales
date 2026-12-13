@@ -1,8 +1,8 @@
 {
 	"name": "Wearing the Eyes",
 	"icon": "endrem:evil_eye",
-	"category": "patchouli:end",
-	"sortnum": 2,
+	"category": "patchouli:realms",
+	"sortnum": 102,
 	"read_by_default": true,
 	"pages": [
 		{

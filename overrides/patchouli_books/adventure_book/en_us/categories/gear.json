@@ -1,6 +1,6 @@
 {
-	"name": "Weapons and Armor",
-	"description": "Where your gear comes from and how to improve it.",
+	"name": "Gear and Trinkets",
+	"description": "Weapons, armor, artifacts, relics and other worn items.",
 	"icon": "minecraft:iron_sword",
-	"sortnum": 9
+	"sortnum": 8
 }

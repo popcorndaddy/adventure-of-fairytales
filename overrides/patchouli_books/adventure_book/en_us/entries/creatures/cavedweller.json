@@ -1,0 +1,20 @@
+{
+	"name": "The Cave Dweller",
+	"icon": "aof_buddies:cave_dweller_spawn_egg",
+	"category": "patchouli:creatures",
+	"sortnum": 3,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "aof_buddies:cave_dweller",
+			"name": "Cave Dweller",
+			"text": "",
+			"scale": 0.6
+		},
+		{
+			"type": "patchouli:text",
+			"text": "A skinless, many-eyed crawler that lives deep in the caves, below y 40 where there's no sky. It is very rare, has 70 health, and is about two blocks tall on all fours."
+		}
+	]
+}

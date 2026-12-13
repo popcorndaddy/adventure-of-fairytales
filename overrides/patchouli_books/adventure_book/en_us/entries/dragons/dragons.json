@@ -1,8 +1,8 @@
 {
 	"name": "Dragons",
 	"icon": "iceandfire:dragonscales_blue",
-	"category": "patchouli:dragons",
-	"sortnum": 0,
+	"category": "patchouli:creatures",
+	"sortnum": 100,
 	"read_by_default": true,
 	"pages": [
 		{

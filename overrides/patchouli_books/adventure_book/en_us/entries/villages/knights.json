@@ -1,0 +1,28 @@
+{
+	"name": "Knights",
+	"icon": "minecraft:iron_sword",
+	"category": "patchouli:villages",
+	"sortnum": 4,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "aof_buddies:sworn_knight",
+			"name": "Sworn Sword",
+			"text": "",
+			"scale": 0.7
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Knights of the old kingdom camp out in the wild. There are three kinds:$(br2)$(li)$(l)Errant knights$() give bounties: kill so many of something, or bring so much of something. Any errant knight pays out."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)$(l)Sworn swords$() can be hired for 16 emeralds. Talk to one to hire him.$(li)$(l)Deserters$() attack on sight."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "A hired knight follows you and fights for you, bosses included. Sneak and talk to him to have him hold a spot or follow again. Hand him armor, a weapon, a bow or crossbow, or food, or throw it at his feet. He eats when he's hurt. Dismiss him and he gives back everything you gave him."
+		}
+	]
+}

@@ -21,3 +21,20 @@ at b82cfe4 (merged, Main's side taken on every conflict), so merging it back bri
 - Not tested in game. The owner will test it himself after Main builds and installs.
 - Known gaps: Patchouli image pages show only their caption; `multiblock_id` pages are logged, not drawn.
 - The Adventure Book's content is still being finished on this branch (the owner asked Duet to do it).
+
+## Update, Dec 13 (later): Adventure Book content
+
+Colten approved these, and they are now in the generated book (`overrides/patchouli_books/adventure_book` and
+`install_adventure_book.js`):
+
+- Six new pages: Ancient Gatekeeper, Withered Sentinel, The Gate Knight (Bosses), Knights (Villages), Leafy
+  Traveler and The Cave Dweller (Creatures), each with the creature drawn at the top. The Gate Knight and Sentinel
+  pages say nothing about where they're met or what they drop (Colten: not decided yet). The Cave Dweller keeps a page
+  even though his spawning is off.
+- 13 chapters instead of 17 (Colten's pick, so the side tabs fit inside the cover with a gap): Storage and Industry
+  shows under "Crafting and Machines", Trinkets under "Gear and Trinkets", Dragons under "Creatures and Dragons", The End
+  under "Other Realms and the End". Entry folders and ids are unchanged, so links and saved read-state still work.
+- Engine: `BookTheme.tabSpread` (theme key `tab_spread`, Adventure Book only) splits the tabs evenly between the two
+  edges, spread between y 10 and 174. The Book of Creatures and the Mystical Bees book keep the old layout.
+
+Still not compiled or tried in game. Book of Dragons, Creatures, Storage and Industry, and the live boss pages are next.

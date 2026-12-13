@@ -1,6 +1,6 @@
 {
-	"name": "Tinkers and Create",
-	"description": "Tinkers' tools and Create machines.",
+	"name": "Crafting and Machines",
+	"description": "Tinkers' tools, Create machines, and Storage and Industry.",
 	"icon": "tconstruct:pickaxe",
 	"sortnum": 5
 }

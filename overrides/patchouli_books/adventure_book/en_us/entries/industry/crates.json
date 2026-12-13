@@ -1,8 +1,8 @@
 {
 	"name": "Sorting Crates",
 	"icon": "aof_industry:sorting_crate",
-	"category": "patchouli:industry",
-	"sortnum": 5,
+	"category": "patchouli:crafting",
+	"sortnum": 105,
 	"read_by_default": true,
 	"pages": [
 		{

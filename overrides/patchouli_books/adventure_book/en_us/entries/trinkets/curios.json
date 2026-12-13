@@ -1,8 +1,8 @@
 {
 	"name": "Worn Items",
 	"icon": "minecraft:totem_of_undying",
-	"category": "patchouli:trinkets",
-	"sortnum": 0,
+	"category": "patchouli:gear",
+	"sortnum": 100,
 	"read_by_default": true,
 	"pages": [
 		{

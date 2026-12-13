@@ -1,8 +1,8 @@
 {
 	"name": "The Hearth Smelter",
 	"icon": "aof_industry:hearth_smelter",
-	"category": "patchouli:industry",
-	"sortnum": 2,
+	"category": "patchouli:crafting",
+	"sortnum": 102,
 	"read_by_default": true,
 	"pages": [
 		{

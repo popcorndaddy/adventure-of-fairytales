@@ -20,6 +20,9 @@ import java.util.Map;
 public final class BookTheme {
     public final ResourceLocation sheet, hand, read, readItalic;
     public final int sheetW, sheetH;
+    /** Tabs split evenly between the two edges and spread down the cover with a gap (Adventure Book); otherwise
+     *  nine down the right edge 18 px apart, the rest down the left. */
+    public final boolean tabSpread;
     public final int[] textLeft, textRight;
     public final int p0, p1, p2, p3, i0, i1, i2;
     private final Map<String, int[]> sprites = new HashMap<>();
@@ -30,6 +33,7 @@ public final class BookTheme {
         JsonArray size = o.getAsJsonArray("sheet_size");
         sheetW = size.get(0).getAsInt();
         sheetH = size.get(1).getAsInt();
+        tabSpread = o.has("tab_spread") && o.get("tab_spread").getAsBoolean();
         textLeft = ints(o.getAsJsonArray("text_left"));
         textRight = ints(o.getAsJsonArray("text_right"));
         JsonObject pal = o.getAsJsonObject("palette");

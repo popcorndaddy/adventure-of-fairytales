@@ -283,10 +283,10 @@ OTGGLKLGGTO
 """, {"O": (10, 40, 34), "T": (24, 92, 74), "G": (58, 140, 74), "L": (140, 200, 70), "H": (214, 246, 160),
       "K": (12, 30, 12)})
 
-ADVENTURE = {
+ADVENTURE = {   # 13 chapters (owner, Dec 13: merged so the tabs fit inside the cover with a gap)
     "notes": LETTER, "chronicle": CROWN, "world": SUN, "travel": PACK, "food": FISH, "crafting": COG,
-    "industry": CRATE, "bees": BEE, "villages": BELL, "gear": SWORD, "trinkets": AMULET, "magic": POTION,
-    "creatures": PAW, "realms": PORTAL, "dragons": DRAGON, "bosses": SKULL, "end": EYE,
+    "bees": BEE, "villages": BELL, "gear": SWORD, "magic": POTION,
+    "creatures": DRAGON, "realms": PORTAL, "bosses": SKULL,
 }
 
 # ------------------------------------------------------------------ Mystical Bees (slate leather, honey gilt, storm blue)

@@ -1,8 +1,8 @@
 {
 	"name": "The Other Six",
 	"icon": "endrem:nether_eye",
-	"category": "patchouli:end",
-	"sortnum": 1,
+	"category": "patchouli:realms",
+	"sortnum": 101,
 	"read_by_default": true,
 	"pages": [
 		{

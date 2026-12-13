@@ -30,7 +30,6 @@ import blocks as B  # noqa: E402
 import item_icon  # noqa: E402
 import tab_icons  # noqa: E402
 
-SPLIT = None  # how many chapters the contents list puts on the left page (None: the default)
 CB = None  # the Book of Creatures mock-up module, loaded in _cb()
 C = pixel.C
 TEX = Path(os.environ.get("TEX", "/tmp/tex"))
@@ -169,16 +168,28 @@ def flat_icon(tex, tint=None):
     return im.resize((64, 64), Image.NEAREST)
 
 
+def tab_rows(n):
+    """Tops of n tabs down one edge, evenly between y 10 and 174 of the book and up to 24 apart (BookScreen.tabY)."""
+    step = min(24, (164 - 18) // (n - 1)) if n > 1 else 0
+    first = 10 + (164 - (18 + (n - 1) * step)) // 2
+    return [first + i * step for i in range(n)]
+
+
 def open_book(s, book, active=None, hover=None, hover_button=False):
-    """The open spread with this book's hand-drawn tabs: nine down the right edge, the rest down the left."""
+    """The open spread with this book's hand-drawn tabs: the Adventure Book splits them evenly between the edges
+    with a gap; the others put nine down the right edge and the rest down the left."""
     cb = _cb()
     bx, by = M.book_origin(s)
     tab = M.art("tab")
     slips = []
-    for i, (key, icon) in enumerate(tab_icons.icons(book).items()):
-        right = i < 9
-        row = i if right else i - 9
-        y = by + 18 + row * 18
+    items = list(tab_icons.icons(book).items())
+    if book == "adventure_book":
+        half = (len(items) + 1) // 2
+        place = [(True, y) for y in tab_rows(half)] + [(False, y) for y in tab_rows(len(items) - half)]
+    else:
+        place = [(i < 9, 18 + (i if i < 9 else i - 9) * 18) for i in range(len(items))]
+    for (key, icon), (right, y) in zip(items, place):
+        y += by
         out = 16 + (5 if key in (active, hover) else 0)
         if right:
             x = bx + pixel.BOOK_W - 1 + out - tab.width
@@ -247,7 +258,7 @@ def screen_contents(s, book, hover):
     y0 = M._header(s.gui, L, "Contents")
     cats = list(CATS[book].items())
     icons = tab_icons.icons(book)
-    split = SPLIT or (8 if len(cats) > 9 else len(cats))
+    split = 8 if len(cats) > 13 else 7 if len(cats) > 9 else len(cats)
     for box, part, y in ((L, cats[:split], y0), (R, cats[split:], R[1] + 2)):
         for key, name in part:
             ic = icons[key]

@@ -1,8 +1,8 @@
 {
 	"name": "Mechanical Press",
 	"icon": "aof_industry:mechanical_press",
-	"category": "patchouli:industry",
-	"sortnum": 1,
+	"category": "patchouli:crafting",
+	"sortnum": 101,
 	"read_by_default": true,
 	"pages": [
 		{
