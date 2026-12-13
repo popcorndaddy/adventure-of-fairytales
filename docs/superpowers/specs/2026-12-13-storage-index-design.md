@@ -1,6 +1,6 @@
 # Storage Index and Logistics: design
 
-Status: **draft for the owner's approval.** Source: the owner's "Intelligent Storage Index & Logistics System"
+Status: **approach B and the owner's three decisions recorded 13 Dec; Phase 1 in progress.** Source: the owner's "Intelligent Storage Index & Logistics System"
 specification (13 Dec 2026), which extends the Creature Intelligence master specification. Nothing below is built yet
 except where the audit says so.
 
@@ -80,10 +80,12 @@ page gains friendly lines ("Knows 3 storerooms; sorts 24 kinds of thing"), never
    (stale data, full chests, interrupted transfers, replaced chests, unloaded chunks, two Leafies on one crate,
    restarts).
 
-## 6. Decisions only the owner can make
-1. How a player marks a storeroom or network (see the question asked in chat).
-2. Whether to build a management screen ("ledger") or keep administration to commands plus the staff.
-3. Rule scope default: per network (recommended) or per player across the whole dimension (today's behaviour).
+## 6. The owner's decisions (13 Dec)
+1. **Storerooms:** the Traveler's Staff marks an area (two corners); Leafy also groups chests on his own (around his
+   home and crates, by enclosed room).
+2. **Ledger screen:** yes. Sneak-use the staff to open it: storerooms, what's where, your rules, and why he put
+   something where he did. Commands remain for testing.
+3. **Rule scope:** a lesson applies to the storeroom it was taught in; the player can widen it to everywhere.
 
 ## 7. Calls made here (the owner may overrule)
 - The old classifier (`LeafyCategories`) is retired once the new one passes the same bench; categories stay as players
