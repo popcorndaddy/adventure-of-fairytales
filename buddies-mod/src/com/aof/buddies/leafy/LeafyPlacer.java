@@ -35,7 +35,7 @@ public final class LeafyPlacer {
             boolean room = OrganizeChestsGoal.roomFor(level, b, s, me);
             storage.add(new Storage(Long.toString(b.pos), p.getX(), p.getY(), p.getZ(), b.label, b.theme, holds, room));
         }
-        SortRules rules = SortRulesData.get(level).rulesAt(level, work);
+        SortRules rules = SortRulesData.get(level).rulesAt(level, from, work);
         var d = RESOLVER.resolve(Items.facts(s), from == Long.MIN_VALUE ? null : Long.toString(from), rules, storage);
         if (!d.move()) return null;
         // "no chest for this kind, so with something related": only when there's no empty chest to start for it
@@ -55,9 +55,12 @@ public final class LeafyPlacer {
      * Where a player has taught this owner's Leafies an item lives: an item rule they set or a lesson with real weight
      * (a passing observation doesn't count). One store for every lesson: the sorting engine's rules.
      */
-    public static Long taughtHome(ServerLevel level, long work, ItemStack s) {
+    public static Long taughtHome(ServerLevel level, long work, ItemStack s) { return taughtHome(level, Long.MIN_VALUE, work, s); }
+
+    /** As above, for an item that is now at {@code from}. */
+    public static Long taughtHome(ServerLevel level, long from, long work, ItemStack s) {
         if (s.isEmpty()) return null;
-        var rule = SortRulesData.get(level).rulesAt(level, work).item(Items.facts(s).id());
+        var rule = SortRulesData.get(level).rulesAt(level, from, work).item(Items.facts(s).id());
         if (rule == null || rule.confidence() < 0.5) return null;
         try { return Long.parseLong(rule.dest()); } catch (NumberFormatException e) { return null; }
     }

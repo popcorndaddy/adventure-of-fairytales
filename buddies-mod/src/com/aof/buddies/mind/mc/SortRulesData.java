@@ -41,9 +41,21 @@ public final class SortRulesData extends SavedData {
     private SortRules scope(String s) { return byScope.computeIfAbsent(s, k -> new SortRules()); }
 
     /** The rules that apply to a Leafy working at {@code work}: that room's (or the loose) lessons, then widened ones. */
-    public SortRules rulesAt(ServerLevel level, long work) {
-        String here = StoreroomData.get(level).scopeAt(work);
-        return SortRules.layered(List.of(scope(here), scope(WORLD)));
+    public SortRules rulesAt(ServerLevel level, long work) { return rulesAt(level, Long.MIN_VALUE, work); }
+
+    /**
+     * The rules for an item at {@code from} (Long.MIN_VALUE if it's in his pack) sorted by a Leafy working at
+     * {@code work}: the lessons of the room the item is in, then of the room he works in, then widened ones. So a lesson
+     * taught at a chest always holds for things in that chest's room, wherever his own spot is.
+     */
+    public SortRules rulesAt(ServerLevel level, long from, long work) {
+        StoreroomData rooms = StoreroomData.get(level);
+        List<SortRules> layers = new ArrayList<>();
+        if (from != Long.MIN_VALUE) layers.add(scope(rooms.scopeAt(from)));
+        String here = rooms.scopeAt(work);
+        if (from == Long.MIN_VALUE || !rooms.scopeAt(from).equals(here)) layers.add(scope(here));
+        layers.add(scope(WORLD));
+        return SortRules.layered(layers);
     }
 
     /** The store a lesson about the chest at {@code chest} goes into. */

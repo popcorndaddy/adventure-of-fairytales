@@ -103,6 +103,7 @@ public class OrganizeChestsGoal extends Goal {
                 phase = 1; ticks = Math.min(ticks, TIMEOUT - 140);
                 face(cx, cz);
                 leafy.triggerAnim("main", "open_chest");
+                visits++;
             } else if (ticks % 20 == 0) leafy.getNavigation().moveTo(stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, LeafyMind.pace(leafy));
             return;
         }
@@ -185,6 +186,8 @@ public class OrganizeChestsGoal extends Goal {
     }
 
     private Map<Long, Box> boxes = new HashMap<>();
+    /** Every time any Leafy opens a container (for /storage stats: an idle Leafy should stop opening things). */
+    public static long visits;
     private final Map<Long, String> started = new HashMap<>();          // empty chests he has begun for a category
     private final Map<String, Long> settled = new HashMap<>();          // items with nowhere better to go: leave them a while
     private final java.util.Set<String> collectKeys = new java.util.HashSet<>();
@@ -225,6 +228,11 @@ public class OrganizeChestsGoal extends Goal {
             if (level.getChunkSource().getChunkNow(p.getX() >> 4, p.getZ() >> 4) == null) { index.unloaded(level, rec.id().pos()); continue; }
             BlockEntity be = level.getBlockEntity(p);
             if (be == null || !isStorage(be) || isLoot(be)) { index.registry().removed(dim, rec.id().pos(), now); continue; }
+            // the other half of a double chest filed on its own (before 1.29.1, Sophisticated Storage doubles were):
+            // one chest is one container, or he shuffles items between its two halves forever
+            if (!com.aof.buddies.mind.storage.mc.StorageIndexData.canonical(level, p).equals(p)) {
+                index.registry().removed(dim, rec.id().pos(), now); index.observe(level, p); continue;
+            }
             if (!rec.id().block().equals(com.aof.buddies.mind.storage.mc.StorageIndexData.blockId(level, p))) { rec = index.observe(level, p); }
             if (com.aof.buddies.stamp.StampStore.isStamped(level, p)) continue;     // stamped: hands off
             // only a player's storage: placed by a player or labelled with an item frame (spec 7, owner 13 Dec)
@@ -356,7 +364,7 @@ public class OrganizeChestsGoal extends Goal {
     private boolean isLearnedHome(Box b, String k) {
         ServerLevel level = (ServerLevel) leafy.level();
         ItemStack s = sample(b, k);
-        Long home = s == null ? null : LeafyPlacer.taughtHome(level, leafy.getHome().asLong(), s);
+        Long home = s == null ? null : LeafyPlacer.taughtHome(level, b.pos, leafy.getHome().asLong(), s);
         return home != null && LeafyMemory.sameStorage(level, home, b.pos);
     }
 
