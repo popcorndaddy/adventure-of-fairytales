@@ -128,3 +128,16 @@ removed or swapped container is recorded as gone. `/storage stats` counts the re
 (a command-made change picked up with no Leafy near; a command-removed chest recorded as gone). Storage in an unloaded
 chunk is marked accessible again when a Leafy sees it or it is asked about, not by the background pass.
 **Still owed:** §11 rule scopes at every level with precedence and "widen"; phase 3 storerooms marked with the staff (they become the third way storage is authorised).
+
+## 9. Owner's decisions, 13 Dec (storerooms, purposes, families, networks)
+- **Setting a purpose:** both ways. In the ledger (pick a storeroom or chest, choose an item, family, category, or
+  Overflow), and with an item frame as a quick shortcut.
+- **Item family = same shape:** items sharing a vanilla or Forge tag (all ingots, all logs, all seeds), from any mod.
+- **Networks:** both. Leafy groups storerooms automatically, and the player can rename, merge or split them in the ledger.
+- **Marking replaces corners.** Sneak-use the staff on a chest to mark or unmark it. While the staff is held, every
+  marked chest shows a thin white outline, so it is always clear which chests count. Sneak-use on anything else opens
+  the ledger. A marked chest is the player's storage (the third way, beside placed-by-a-player and item-frame labels).
+- **Storerooms are made from marked chests only,** and must follow the player's real layout: rooms aren't square, and a
+  storeroom must never spill into a neighbouring room's chest, even one block away.
+- **The ledger must be clean and well organised:** every room clearly named and specified, never overwhelming. Leafy is
+  meant to be advanced but convenient, not complicated or confusing.
