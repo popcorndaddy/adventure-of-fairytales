@@ -1,1 +1,15 @@
-{"parent": "minecraft:item/handheld", "textures": {"layer0": "aof_buddies:item/traveler_staff"}}
+{
+ "loader": "forge:separate_transforms",
+ "gui_light": "front",
+ "base": {
+  "parent": "aof_buddies:item/traveler_staff_3d"
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "aof_buddies:item/traveler_staff"
+   }
+  }
+ }
+}
