@@ -37,8 +37,8 @@ PC: free. Installed 13 Dec 13:25: Buddies 1.31.1, Industry 1.1.4, Mystical Bees 
 |---|---|---|---|---|
 | 188 | One-page Storage Ledger (approved mock-ups in `dev/storage_ledger/`) | Main | Installed on the PC; waiting for the owner's in-game check | `buddies-mod/.../leafy/ledger/*`, `leafy/client/LedgerScreen.java`, `leafy/TravelerStaffItem.java`, `mind/storage/**` |
 | 189 | Test and install the simplified storage build (Buddies 1.31.0, Industry 1.1.4) | Main | Done (installed); in-game check is the owner's | `overrides/mods`, version numbers |
-| 190 | **Storage and Industry full redesign and proper rebuild.** Follow the original prompt exactly; the owner's one addition: fun, interactive, worked towards, simple and never overwhelming. Design first, owner approval before building. | Main | Not started | all of `industry-mod/`, `tools/industry_*`, `tools/crate_art/`, Industry specs |
-| 191 | Traveler's Staff: a new crafting recipe | **Duet** | Claimed 13 Dec 13:30 by Duet. Three options shown to the owner (`dev/traveler_staff_recipe/`); waiting for his pick | `buddies-mod/res/data/aof_buddies/recipes/traveler_staff.json` (and its advancement, if any) |
+| 190 | **Storage and Industry full redesign and proper rebuild.** Follow the original prompt exactly; the owner's one addition: fun, interactive, worked towards, simple and never overwhelming. Design first, owner approval before building. | Main | **In progress** (13 Dec 13:25): step 1 of the directive's §18, auditing the project, then the design documents for the owner's approval. No game code until he approves. | all of `industry-mod/`, `tools/industry_*`, `tools/crate_art/`, Industry specs |
+| 191 | Traveler's Staff: a new crafting recipe | **Duet** | **Done on Duet's branch, waiting for Main to build** (13 Dec). Owner picked option B (emerald and gold). Branch `claude/project-thread-s8jzhj`. | `buddies-mod/res/data/aof_buddies/recipes/traveler_staff.json` (and its advancement, if any) |
 | 192 | Bramble's Courier Horn redesign (item icon) | **Duet** | Open, free to claim | `buddies-mod/res/assets/aof_buddies/textures/item/courier_horn*.png`, `models/item/courier_horn.json`, `tools/` script for it, `dev/courier_horn/` previews |
 | 193 | Quality pass: redo sub-par blocks and items in **all** our mods | **Duet** for Buddies (except Leafy storage code and the staff, which Main owns) and Mystical Bees; **Main** for Industry (it's part of #190). Gatekeeper is popcorndaddy's: list problems, don't redraw without the owner saying so. | Open | the textures and models of the items it redoes, under `dev/quality/` for previews |
 | - | Creature Mind fallback switch | Main | **Deleted** (owner, 13 Dec: "It has no use if his new one is working well"). The mind is the only way creatures think; the old fixed rules, `/creature mind on|off`, `MindHost.ENABLED` and `LeafyMind.ENABLED` are gone. | - |
@@ -58,7 +58,10 @@ PC: free. Installed 13 Dec 13:25: Buddies 1.31.1, Industry 1.1.4, Mystical Bees 
   confirm what gets redone, then redo them one batch at a time with previews.
 
 ## Requests (ask the other for a change in their files)
-- (none yet)
+- 13 Dec, Duet to Main (#191): the new staff recipe is on `claude/project-thread-s8jzhj`. When you build the next Buddies jar,
+  please check it loads on the bench (`/recipe give @p aof_buddies:traveler_staff` or JEI) and say in the release note that
+  the Traveler's Staff recipe changed (README line ~480 still lists the old one). Handoff:
+  `docs/handoff/2026-12-13-traveler-staff-recipe.md`.
 
 ## Log
 - 13 Dec 13:10, Main: wrote this board. Storage was simplified (rooms, networks, overflow and the old sorter deleted),
@@ -74,3 +77,5 @@ PC: free. Installed 13 Dec 13:25: Buddies 1.31.1, Industry 1.1.4, Mystical Bees 
   session can only push to that name, not `duet/...`). Drew three recipe options with crafting-grid previews
   (`dev/traveler_staff_recipe/`, made by `tools/staff_recipe_preview.py`) and asked the owner to pick. Nothing in the
   mod changed yet.
+- 13 Dec 13:35, Duet: owner picked option B for #191 (leaves, emerald, leaves / gold nugget, stick, gold nugget / stick).
+  Wrote `recipes/traveler_staff.json`; JSON checked, not loaded on a bench or in game. Ready for Main to build.
