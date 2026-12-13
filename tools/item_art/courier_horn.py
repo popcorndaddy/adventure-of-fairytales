@@ -1,6 +1,9 @@
 """Bramble's Courier Horn, drawn by hand as pixel grids (one character per pixel, palette below).
 Concept sheet for the owner: each design at true size in a slot, zoomed with a pixel grid, and as a held 3D item.
     python3 tools/item_art/courier_horn.py            -> /tmp/horn/designs.png
+    python3 tools/item_art/courier_horn.py --write    -> writes the approved icon to the mod's courier_horn.png
+Approved by the owner 13 Dec 2026: the goat horn with gold rim, rabbit-hide band and feather, and the two copper bells
+from Bramble's model horn hanging from the rim on a gold chain.
 """
 import math
 import sys
@@ -14,43 +17,22 @@ OLD = ROOT / "buddies-mod/res/assets/aof_buddies/textures/item/courier_horn.png"
 
 P = {
     # brass, hue-shifted: warm red-brown shadow to pale yellow highlight (Bramble's model horn and the staff's brass)
-    "o": (92, 48, 18), "d": (122, 68, 22), "m": (178, 112, 34), "l": (222, 162, 56), "h": (248, 208, 106), "w": (255, 246, 200),
+    "o": (92, 48, 18), "d": (122, 68, 22), "m": (178, 112, 34), "l": (222, 162, 56), "h": (248, 208, 106),
     # inside the bell
-    "k": (40, 20, 10), "q": (86, 46, 18),
+    "k": (40, 20, 10),
     # copper bells (the two on his model's horn)
     "r": (90, 34, 20), "s": (160, 72, 40), "t": (222, 132, 80),
-    # cord and leather
-    "c": (70, 40, 24), "e": (106, 66, 38), "f": (156, 108, 66),
     # rabbit hide
-    "1": (88, 62, 38), "2": (138, 100, 64), "3": (178, 138, 90), "4": (206, 168, 112),
+    "2": (138, 100, 64), "3": (178, 138, 90),
     # goat horn, warm ivory (not vanilla's grey)
-    "A": (78, 58, 42), "B": (126, 98, 70), "C": (172, 142, 104), "D": (208, 184, 140), "E": (236, 222, 184),
+    "A": (78, 58, 42), "B": (126, 98, 70), "C": (172, 142, 104), "D": (208, 184, 140),
     # feather
-    "x": (140, 140, 146), "y": (198, 198, 204), "z": (250, 250, 252),
+    "y": (198, 198, 204), "z": (250, 250, 252),
 }
 
 DESIGNS = {}
 
-DESIGNS['Leather cord'] = [
-    "..ooooo.........",
-    ".ohhhlmo........",
-    ".olkkkqmo....z..",
-    ".olkkqqdo...zy..",
-    ".odmmmddo..zyy..",
-    ".coDDDCBo.zyy...",
-    ".coDCCBAo.yy.oho",
-    ".t.oDDCBAo..olmo",
-    "tsro3332Bo..oDBo",
-    "rkro2121CBooDBAo",
-    ".c..oDDCCBCDCBo.",
-    ".t...oCBBABBAAo.",
-    "tsr...oooooooo..",
-    "tsr.............",
-    "rkr.............",
-    "................",
-]
-
-DESIGNS['Gold chain'] = [
+DESIGNS['Courier horn'] = [
     "..ooooo.........",
     ".ohhhlmo........",
     ".olkkkkmo....z..",
@@ -150,8 +132,12 @@ def sheet(designs, out):
 
 
 if __name__ == "__main__":
-    Path("/tmp/horn").mkdir(exist_ok=True)
-    print(sheet(DESIGNS, "/tmp/horn/designs.png"))
+    if "--write" in sys.argv:
+        grid(DESIGNS["Courier horn"]).save(OLD)
+        print(OLD)
+    else:
+        Path("/tmp/horn").mkdir(exist_ok=True)
+        print(sheet(DESIGNS, "/tmp/horn/designs.png"))
 
 
 VANILLA = Path("/home/user/ref/mca/assets/minecraft/textures/item")   # study copies, never committed
