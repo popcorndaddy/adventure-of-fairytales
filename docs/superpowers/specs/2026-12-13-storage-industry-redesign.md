@@ -1,0 +1,187 @@
+# AOF: Storage and Industry, redesign (revises the 8 Dec design)
+
+Date: 13 Dec 2026. Status: **for the owner's approval. Nothing new is built until he approves it.**
+
+This revises `2026-12-08-industrial-fantasy-design-bible.md` (called "the 8 Dec design" below). Where this document
+says nothing, the 8 Dec design still stands. The governing prompt is `docs/industrial-fantasy-directive.md`, followed
+as written, with the one addition the owner made on 13 Dec.
+
+## 0. What the owner asked for
+
+- **His instruction (13 Dec):** "move on to the full re-design and full re-build/ proper mod build with the storage
+  and industry mod, the same rule applies to take that prompt exactly as it came with the one exception im telling you
+  know that this needs to be fun and interactive and worked towards, but also a simplified and non confusing system.
+  this stuff can get a little confusing but it shouldnt by any standard be overwhelming."
+- **His answers (13 Dec):**
+  - Start point: revise the 8 Dec design.
+  - Size: the full size the prompt asks for, but paced, so the player only meets a few new things at a time.
+  - "Proper mod build": release-ready on its own.
+  - Storage: "keep leafy as he is, the crate is full game though, the staff stays untouched." Read here as: Leafy's
+    sorting and the Traveler's Staff are not changed by this redesign, and the Sorting Crate is part of the whole
+    game's progression, so it is redesigned with the rest. *If that reading is wrong, say so and §4 changes.*
+- **His earlier answers that still stand (8 Dec):** machines run on fuel or rotation (the smelter on fuel only); the
+  metals are Emberbrass, Steel, Runesteel and Moonsilver; the Alloy Crucible is in, as long as everything has a direct
+  use; any mod able to make one of our items gets that recipe in its own category, shown in JEI; ore doubling only in
+  the late game.
+
+## 1. The ten documents the prompt asks for (§18), and where each is
+
+| # | Document | Where |
+|---|---|---|
+| 1 | Project audit | 8 Dec §1, still accurate. Since then: Industry 1.1.4 (crate waiting lamp) is installed; the source holds an unreleased animation core and press, smelter and lid motion (1.2.0), unit-tested but never shown in game |
+| 2 | Current feature inventory | 8 Dec §2, unchanged |
+| 3 | Design bible | 8 Dec §3, plus a fourth pillar (§2 below) |
+| 4 | Item and block catalog | §3 below: the same catalog, now arranged as a journey of 15 chapters |
+| 5 | Machine specifications | 8 Dec §5 format; each machine's spec is written at the start of its chapter's build |
+| 6 | Progression and recipe plan | §3 below (the chapters) and 8 Dec §6 (ore chain, recipe rules) |
+| 7 | Compatibility architecture | 8 Dec §7 and §7a, plus "release-ready on its own" (§6 below) |
+| 8 | Animation and VFX plan | 8 Dec §8, unchanged |
+| 9 | Phase schedule | §7 below (replaces 8 Dec §9) |
+| 10 | First visual prototype | §7 below: the whole of Stage I as one polished, playable slice, with the press as its centrepiece |
+
+## 2. The new pillar: "Never overwhelming"
+
+The 8 Dec pillars stay (you can see it work; upgrade, never replace; calm until it matters). The fourth:
+
+**4. One step at a time.** The mod is big, but the player only ever faces a few new things, with one clear goal.
+
+How that works, concretely:
+
+1. **Chapters.** The five stages are split into 15 short chapters. Each chapter has **one goal** and brings
+   **at most five new things**. Decoration never counts towards that (see 5).
+2. **The Artificer's Journal** (a book in the Book of Creatures style, with the 3D hologram for every multiblock)
+   shows the current chapter: its goal in one sentence, the new things, and how to build them. Finishing the goal
+   opens the next chapter with a small chime. Earlier chapters stay readable.
+3. **Worked towards, not locked.** Nothing is hidden behind invisible locks. Each chapter's key material simply
+   needs the machine from the chapter before (a plate needs the press, steel needs the crucible, Resonance needs a
+   crystal you found). So progress is earned by building, and a player who skips ahead just finds they're missing a
+   part, with the journal telling them which.
+4. **One new idea per stage.** Stage I: heat (fire). Stage II: rotation. Stage III: Resonance. Stage IV: runes on
+   machines you already have. Stage V: awakened machines that work by themselves. A player never learns two new power
+   types at once.
+5. **Decoration is free.** The 30 utility and decoration families (8 Dec §4.5) unlock with their material and live
+   on the journal's "Workshop" pages, never inside a chapter, so they add choice without adding load.
+6. **Every screen does one job.** Plain words, vanilla-style slots, and every problem explained in one sentence
+   ("Needs fuel", "Output is full", "Missing a Steel Gear").
+7. **One upgrade does the same thing everywhere.** A Speed upgrade speeds up any machine (existing ruling).
+
+## 3. The journey (the full catalog, paced)
+
+Each chapter lists its goal, the new things it brings, and its **hands-on moment**: the part that makes it fun to do
+rather than just craft. Item details are in 8 Dec §4; nothing from there is lost (cuts and merges are in §5).
+
+### Stage I: Craftsman's Workshop (heat)
+
+| Ch | Goal | New things | Hands-on moment |
+|---|---|---|---|
+| 1. A proper bench | Make your first iron plate | Artificer's Workbench, Artificer's Hammer, Artificer's Wrench, Parts Pouch, the journal | Hammer a hot plate on the bench: every strike shows on the metal, and a strike on the beat counts double. Nothing fails, it's just better with rhythm |
+| 2. Fire and fuel | Smelt a batch with Ember Charge | Emberstone ore, Ember Charge, Hearth Smelter, Kiln, Wooden Sorting Crate | Feed the first charge: the fire-box catches with a whoomp and the gauge climbs |
+| 3. The first machine | Stamp your first gear | Mechanical Press and dies, Hand Crank, Oil Can, Chute, Component Cabinet (drawers for dies and small parts) | Crank the press by hand and feel each stroke land. A squeaky machine runs faster once oiled |
+
+### Stage II: Mechanical Industry (rotation)
+
+| Ch | Goal | New things | Hands-on moment |
+|---|---|---|---|
+| 4. Water and wind | Run the press with no hands | Water Wheel, Windmill Sails, shaft, gearbox and clutch, Belt Pulley | Raise the windmill: higher sails turn faster, and storms spin them hardest |
+| 5. Brass and steel | Pour your first steel ingot | Alloy Crucible, Steel (with tools), Ember Engine, Iron-bound crate tier, Bulk Bin | Pour the crucible and watch the metal run into the mould |
+| 6. Ore into more | Run one ore through the line | Crusher (1:1), Washing Trough, Copper Pipe and valve, Copper Tank | Watch one ore become a pile of nuggets on its way down the line |
+| 7. Things move themselves | A line that feeds itself | Conveyor Belt, Item Lift, Transfer Arm, Item Filter, Emberbrass crate tier | Ring the Workshop Bell from the line when an order is done |
+| 8. A busy workshop | Automate a part recipe | Assembler, Cutting Mill, Mixing Vat, Reclaimer, Stock Keeper (keeps a set amount in stock) | Set the Assembler to copy what you did on the bench by hand |
+
+### Stage III: Discovery of Resonance
+
+| Ch | Goal | New things | Hands-on moment |
+|---|---|---|---|
+| 9. Something hums | Find a Resonance pocket | Dowsing Rod, Resonance crystals (in caves), Inspector's Monocle, Prospector's Compass, Portable Crate (carry a haul home with its contents) | The rod swings harder the closer you get; the cave hums when you find it |
+| 10. Holding the hum | Store Resonance | Arcane Collector, Resonance Reservoir, Resonance Phial, Moonsilver crate tier, Magnet Gauntlet | The reservoir's crystal brightens as it fills |
+
+### Stage IV: Enchanted Engineering (runes on old machines)
+
+| Ch | Goal | New things | Hands-on moment |
+|---|---|---|---|
+| 11. Runes on old friends | Give a Stage I machine a new ability | Runesteel, Runic Engraver, rune plates (Haste, Reach, Bind, Ward), Runesteel tool upgrade | Engrave a rune and fit it to your old press: its runes light in sequence and it learns something new |
+| 12. Hands without hands | Move items with no belts | Arcane Anchor, Floating Grasper, Binding Tool (the Tuning Fork, grown up), Runic Distributor, Wisp Lantern | Watch a floating hand carry items between anchors |
+
+### Stage V: Awakened Workshop
+
+| Ch | Goal | New things | Hands-on moment |
+|---|---|---|---|
+| 13. Awakening | Awaken a machine | Binding Pedestal, Awakening Core, Resonant Purifier (late ×3), late Crusher (×2), Awakened crate tier | The awakening ceremony: parts lift, runes circle, the machine wakes |
+| 14. The Arcane Quarry | Mine a region you chose | Quarry Core and anchors, Surveyor's Rod, Grain Silo (bulk storage for what the quarry brings), Overflow Grate (throws away the extra cobblestone) | Floating pickaxes fly out, strike, and bring the ore home |
+| 15. Blueprints and the Atelier | Build from a blueprint; craft an order by itself | Blueprint Scribe, Blueprints, Construction Engine, Arcane Atelier, Artificer's Control Ledger | Watch a saved building rise block by block, and the Atelier craft an order with no one at the bench |
+
+**Count against the prompt's targets:** 16 machines (12–18), 16 storage and logistics devices (15–20), 14 magic
+devices (12–16), 15 tools (15–20), 30 utility and decoration families (25–40), 44 materials and parts (30–50). All in
+range, and no filler: each has a job.
+
+## 4. The Sorting Crate, across the whole game
+
+The crate becomes the one block that grows with the player from the first hour to the last:
+
+| Tier | Arrives | What it adds |
+|---|---|---|
+| Wooden | Ch 2 | Inbox and sorting (today's crate) |
+| Iron-bound | Ch 5 | More room; the depot |
+| Emberbrass | Ch 7 | Feeds and is fed by belts, lifts and arms |
+| Moonsilver | Ch 10 | Channels, linking crates at a distance |
+| **Awakened** (new) | Ch 13 | Pulls from linked anchors by itself; its lid opens for floating hands |
+
+- Leafy works with every tier exactly as he does today; nothing in his sorting changes. The staff is untouched.
+- Existing crates in old worlds keep their tier, contents and channels.
+- The waiting lamp you approved stays on every tier.
+
+## 5. What got simpler (proposals for your yes or no)
+
+Only two merges, so the size stays where you chose:
+- **Buffer Chest → the Wrench.** Instead of a special chest with input and output faces, the Wrench sets any face of
+  any of our blocks to "in", "out" or "both". One tool you already have, no extra block to learn.
+- **Sorting Chute → Chute plus a filter.** One chute; put an Item Filter in it and it sorts. One block instead of two.
+
+Moved to the "maybe later" list (not cut, not planned): the Work Apron, because extra reach at workbenches is too
+small to be worth an item yet.
+
+## 6. Release-ready on its own
+
+The mod must be ready for its own CurseForge page and work outside our pack:
+- **No required mods.** It runs with Forge alone. JEI, Jade, Create, Ars Nouveau, Iron's Spells and Sophisticated
+  Storage support are all optional, each loaded only when that mod is installed. Leafy's support stays in Buddies, so
+  Industry never needs Buddies.
+- **Old worlds keep working.** Every existing block and item id stays (crates, smelter, press, upgrades, metals).
+- **Settings files:** client (effects density, animation detail, reduced-effects mode, connection lines) and server
+  (balance numbers). Sensible defaults for low-end PCs.
+- **Complete text:** every name, tooltip, journal page and message in plain English (`docs/writing-standard.md`),
+  nothing missing from the language file.
+- **Page-ready:** logo, description, credits, licence and changelog; screenshots and a short video from your PC
+  (asked for first) once each stage is done.
+- **Dev tools stay hidden:** debug commands only for operators and off by default.
+- **Proven on a dedicated server:** every chapter has bench scenarios (behaviour) on top of the in-game check (looks).
+
+## 7. Build order (replaces 8 Dec §9)
+
+Each phase ends with a check: the bench for behaviour, and **your PC for looks, asked for first**.
+
+| Phase | Builds | Proof |
+|---|---|---|
+| A. Foundation | The shared machine core (smelter, press and crate moved onto it with no change in behaviour), the animation core already written (eased motion, flywheel, springs, hinged lid), effects, outlines, sounds, settings, the journal's chapter system | Every existing bench scenario unchanged; the animation core's unit tests |
+| **B. Stage I, the polished slice** (the prompt's "one exceptionally polished playable machine prototype") | Chapters 1–3 in full: workbench and hammer rhythm, smelter, kiln, wooden crate, the press with hand crank and oil can, chute, the journal's first chapters. The press is the centrepiece, finished to the 8 Dec §10 standard | Played on your PC from a new world to a stamped gear. You approve before Stage II |
+| C. Stage II | Chapters 4–8 | Bench throughput; your PC |
+| D. Recipes everywhere | Our recipes in every mod able to make them, and theirs in ours, all shown correctly in JEI (8 Dec §7a) | JEI checked with and without each mod |
+| E. Stage III | Chapters 9–10 | Bench; your PC |
+| F. Stage IV | Chapters 11–12 | Bench; your PC (multiplayer for anchors) |
+| G. Stage V | Chapters 13–15 | Quarry never leaves its region; blueprints never duplicate items; your PC |
+| H. Workshop pages | The 30 decoration and utility families | Each one has a use |
+| I. Release | Page, settings, text audit, performance pass, release build | The prompt's §17 list for every feature |
+
+## 8. Questions for you
+
+1. **Two "ledgers".** The prompt names an "Artificer's Control Ledger" (Stage V, for orders, blueprints and the
+   quarry), and Leafy already has the "Storage Ledger". Keep both names, or rename the Industry one (for example
+   "Artificer's Logbook") so players don't mix them up?
+2. **JEI before you get there.** Should JEI show every item from the start (the journal does the pacing), or hide each
+   chapter's items until you reach it?
+3. **Sounds.** We have no sounds of our own yet (8 Dec question 2 was never settled). Options: I make them from
+   scratch by synthesis, or you turn on network access so I can use free (CC0) sound libraries, or you supply
+   recordings.
+4. **The two merges and the one "maybe later"** in §5: yes or no?
+5. **Mekanism** isn't in the pack, so its support can only be data (recipes that appear when Mekanism is installed),
+   not code. Is that enough, or do you want Mekanism added to the pack?
