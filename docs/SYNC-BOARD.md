@@ -26,7 +26,7 @@ Last updated: 13 Dec 2026, 13:10 (Chicago time), by Main.
 7. **Hand-offs.** When you finish or stop, add a dated line to "Log" below and a note in `docs/handoff/`.
 
 ## PC
-PC: free. (Main will install Buddies 1.31.0 + Industry 1.1.4 next; it will mark this line first.)
+PC: **Main**, installing Buddies 1.31.0 + Industry 1.1.4 (13 Dec 13:15).
 
 ## Tasks
 
