@@ -21,15 +21,15 @@
   "modules": ["guardian"],
   "capabilities": ["tamed_by_own_code"],
   "guide": {
-    "description": "A knight who will swear to you for pay. Once hired, they follow you and fight whatever attacks you.",
+    "description": "A knight who serves you for pay. Once hired, they follow you and fight for you.",
     "danger": "low",
     "role": "Hired sword",
     "activity": "Day and night",
-    "tame": "Hire one with the payment they ask for.",
-    "bonding": "The longer they serve you, the more they trust you. They step in front of things that attack you.",
-    "abilities": ["Follows the player who hired them", "Fights for them"],
+    "tame": "Pay what they ask.",
+    "bonding": "Trusts you more over time.",
+    "abilities": ["Follows you", "Guards you"],
     "strengths": ["Loyal", "Protective"],
     "weaknesses": ["Has to be paid"],
-    "facts": ["A badly hurt knight steps back from the fight rather than dying for nothing."]
+    "facts": []
   }
 }

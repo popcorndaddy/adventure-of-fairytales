@@ -20,15 +20,15 @@
   "modules": ["boss"],
   "capabilities": [],
   "guide": {
-    "description": "A many-armed stone guardian that sleeps in front of the End portal. It wakes when someone comes close and fights to keep them from passing.",
+    "description": "A many-armed stone guardian asleep before the End portal. It wakes when you come close.",
     "danger": "boss",
     "role": "Portal guardian",
-    "activity": "Wakes when approached",
+    "activity": "When woken",
     "tame": "",
     "bonding": "",
-    "abilities": ["Overhead smash", "Wide sweep", "Multi-arm combo", "Blocks arrows and other projectiles"],
+    "abilities": ["Overhead smash", "Wide sweep", "Blocks arrows"],
     "strengths": ["Can't be hurt while asleep", "Hits very hard", "Enraged at half health"],
-    "weaknesses": ["Staggers after heavy hits"],
-    "facts": ["It remembers who has challenged it before."]
+    "weaknesses": ["Staggers after big hits"],
+    "facts": ["Remembers who has challenged it."]
   }
 }

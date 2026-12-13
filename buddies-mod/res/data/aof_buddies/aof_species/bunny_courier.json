@@ -19,15 +19,15 @@
   "modules": [],
   "capabilities": ["tamed_by_own_code"],
   "guide": {
-    "description": "Bramble, a rabbit about one and a half blocks tall with a horn and a satchel. He runs up, blows his horn and hands over letters, then hurries off on his next errand.",
+    "description": "Bramble, a rabbit messenger with a horn and a satchel. He brings you letters.",
     "danger": "harmless",
     "role": "Messenger",
     "activity": "Day and night",
     "tame": "Feed him carrots.",
-    "bonding": "Once tamed he follows you, sits when told, and can be called with a Courier's Horn.",
-    "abilities": ["Delivers letters", "Turns in finished quests for you"],
+    "bonding": "Blow a Courier's Horn and he comes running.",
+    "abilities": ["Delivers letters", "Turns in quests"],
     "strengths": ["Fast"],
     "weaknesses": [],
-    "facts": ["Blow a Courier's Horn and he comes running."]
+    "facts": []
   }
 }

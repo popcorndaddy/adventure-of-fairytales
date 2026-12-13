@@ -105,7 +105,8 @@ def creature(name, tex=None, yaw=28, pitch=-12, size=(360, 360), anim="idle"):
         names = list(json.load(open(an))["animations"])
         an_name = next((n for n in names if n.endswith(anim)), next((n for n in names if "idle" in n), None))
     # Leafy's mood faces are switched by his model code in game; the book shows his usual face
-    hide = [m + s for m in ("sad", "nervous", "curious", "sleepy") for s in ("_face", "_eyes", "_pupils")] if name == "leafy_traveler" else []
+    hide = ([m + s for m in ("sad", "nervous", "curious", "sleepy") for s in ("_face", "_eyes", "_pupils")]
+            + ["charm_cord_l", "charm_cord_r", "charm", "charm_swing"]) if name == "leafy_traveler" else []
     return geo_render.render(geo, ASSETS / f"textures/entity/{tex or name}.png", size=size, yaw=yaw, pitch=pitch,
                              anim=an if an_name else None, anim_name=an_name, hide=hide)
 

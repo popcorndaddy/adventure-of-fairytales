@@ -121,6 +121,60 @@ def happy_hop():
     return anim.bake(L, b, loop=False)
 
 
+# --------------------------------------------------------------------------------------------- receive_charm
+def receive_charm():
+    """Given the Sorting Charm: he reaches for it, holds it up to admire it, presses it to his chest (the cord loops
+    round his neck), pats it twice and gives a happy little bounce. His arms are too short to lift a cord over his
+    big head, so he doesn't try: the charm settles onto his chest from his hands.
+    Charm positions follow his hands (arm length ~4.9 from the shoulder at y12): reaching (arms -60) the bail is
+    ~1.7 lower and ~1.35 forward of where he wears it; admiring (arms -95) ~1.4 higher and ~1.9 forward."""
+    L = 2.2
+    b = keep()
+    FWD = lambda d: -d                      # forward is -z
+    b["traveler"] = {
+        "position": T((0, [0, 0, 0]), (1.12, [0, 0, 0]), (1.2, [0, -0.3, 0], "easeOutQuad"), (1.34, [0, 0, 0], "easeOutSine"),
+                      (1.72, [0, 0, 0]), (1.86, [0, 0.8, 0], "easeOutQuad"), (2.0, [0, 0, 0], "easeInQuad"), (2.08, [0, -0.2, 0], "easeOutQuad"), (2.2, [0, 0, 0], "easeInOutSine")),
+        "rotation": T((0, [1.2, 0, 0]), (0.28, [5, 0, 0], "easeOutQuad"), (0.7, [-1.5, 0, 0], "easeInOutSine"), (0.86, [-1, 0, 0], "easeInOutSine"),
+                      (1.12, [4, 0, 0], "easeInOutSine"), (1.7, [3, 0, 0], "easeInOutSine"), (1.86, [-2, 0, 0], "easeOutQuad"), (2.2, [1.2, 0, 0], "easeInOutSine")),
+    }
+    b["body"] = {"rotation": T((0, [0, 0, 0]), (0.28, [6, 0, 0], "easeOutQuad"), (0.7, [-2, 0, 0], "easeInOutSine"), (0.86, [-2, 0, 1], "easeInOutSine"),
+                               (1.12, [4, 0, 0], "easeInOutSine"), (1.7, [3, 0, 0], "easeInOutSine"), (2.0, [-1, 0, 0], "easeOutSine"), (2.2, [0, 0, 0], "easeInOutSine"))}
+    # head: looks down at it, tilts while admiring, looks down as he presses it on, then up to you, happy
+    b["head"] = {"rotation": T((0, HEAD0), (0.28, add(HEAD0, [9, 0, 0]), "easeOutQuad"), (0.7, add(HEAD0, [7, 0, 9]), "easeInOutSine"),
+                               (0.86, add(HEAD0, [7, 0, 11]), "easeInOutSine"), (1.12, add(HEAD0, [11, 0, 2]), "easeInOutSine"),
+                               (1.5, add(HEAD0, [8, 0, -2]), "easeInOutSine"), (1.86, add(HEAD0, [-5, 0, 0]), "easeOutQuad"), (2.2, HEAD0, "easeInOutSine"))}
+    # arms: reach (forward and well in, so his hands meet in front of him), raise to admire, bring it to his chest;
+    # the right then pats twice while the left relaxes. Hand height = 12 - 4.9 cos(x) (shoulder y12, arm 4.9 long).
+    b["arm_right"] = {"rotation": T((0, ARM_R0), (0.3, add(ARM_R0, [-55, 0, -40]), "easeInOutSine"), (0.7, add(ARM_R0, [-95, 0, -36]), "easeInOutSine"),
+                                    (0.86, add(ARM_R0, [-92, 0, -37]), "easeInOutSine"), (1.12, add(ARM_R0, [-48, 0, -44]), "easeInOutSine"),
+                                    (1.3, add(ARM_R0, [-58, 0, -50]), "easeOutQuad"), (1.38, add(ARM_R0, [-46, 0, -48]), "easeInQuad"),
+                                    (1.5, add(ARM_R0, [-58, 0, -50]), "easeOutQuad"), (1.58, add(ARM_R0, [-46, 0, -48]), "easeInQuad"),
+                                    (1.8, add(ARM_R0, [-14, 0, -10]), "easeInOutSine"), (1.9, add(ARM_R0, [-22, 0, 8]), "easeOutQuad"), (2.2, ARM_R0, "easeInOutSine"))}
+    b["arm_left"] = {"rotation": T((0, ARM_L0), (0.3, add(ARM_L0, [-55, 0, 40]), "easeInOutSine"), (0.7, add(ARM_L0, [-95, 0, 36]), "easeInOutSine"),
+                                   (0.86, add(ARM_L0, [-92, 0, 37]), "easeInOutSine"), (1.12, add(ARM_L0, [-48, 0, 44]), "easeInOutSine"),
+                                   (1.45, add(ARM_L0, [-8, 0, 6]), "easeInOutSine"), (1.6, add(ARM_L0, [2, 0, -2]), "easeOutSine"),
+                                   (1.9, add(ARM_L0, [-22, 0, -8]), "easeOutQuad"), (2.2, ARM_L0, "easeInOutSine"))}
+    # the charm: appears in his hands, rides up with them to his chin, settles onto his chest. Worn, its centre is at
+    # y9.85, 0.25 in front of his chest; in his hands it sits at hand height, just in front of them.
+    b["charm"] = {
+        "scale": T((0, [0, 0, 0]), (0.06, [0, 0, 0]), (0.28, [1.12, 1.12, 1.12], "easeInOutSine"), (0.4, [1, 1, 1], "easeInOutSine"), (2.2, [1, 1, 1])),
+        "position": T((0, [0, -0.65, FWD(1.4)]), (0.3, [0, -0.65, FWD(1.4)]), (0.7, [0, 2.55, FWD(2.1)], "easeInOutSine"),
+                      (0.86, [0, 2.4, FWD(2.05)], "easeInOutSine"), (1.12, [0, 0, 0], "easeInOutSine"), (2.2, [0, 0, 0])),
+        "rotation": T((0, [0, 0, 0]), (0.7, [-12, 0, 6], "easeInOutSine"), (0.86, [-10, 0, 8], "easeInOutSine"), (1.12, [0, 0, 0], "easeInOutSine"), (2.2, [0, 0, 0])),
+    }
+    # the cord loops round his neck as it lands: grows down from the neck
+    for side in ("charm_cord_l", "charm_cord_r"):
+        b[side] = {"scale": T((0, [0, 0, 0]), (0.94, [0, 0, 0]), (1.2, [1, 1, 1], "easeInOutSine"), (2.2, [1, 1, 1]))}
+    for bone, amp in (("sprouts", 9), ("head_leaf", 6)):
+        b[bone] = {"rotation": T((0, [0, 0, 0]), (0.3, [amp * 0.5, 0, 0], "easeOutQuad"), (0.75, [-amp * 0.4, 0, 0], "easeInOutSine"), (1.16, [amp * 0.6, 0, 0], "easeOutQuad"),
+                                 (1.4, [-amp * 0.3, 0, 0], "easeInOutSine"), (1.9, [amp, 0, 0], "easeOutQuad"), (2.05, [-amp * 0.5, 0, 0], "easeInOutSine"),
+                                 (2.2, [0, 0, 0], "easeInOutSine"))}
+    # eyes squeeze happily through the pats
+    b["friendly_eyes"] = {"scale": T((0, [1, 1, 1]), (0.7, [1, 1.08, 1], "easeOutSine"), (1.1, [1, 1, 1], "easeInOutSine"), (1.3, [1, 0.45, 1], "easeOutQuad"),
+                                     (1.75, [1, 0.5, 1], "easeInOutSine"), (1.95, [1, 1.05, 1], "easeOutQuad"), (2.2, [1, 1, 1], "easeInOutSine"))}
+    return anim.bake(L, b, loop=False)
+
+
 # ------------------------------------------------------------------------------------------------- curious
 def curious():
     L = 2.4
@@ -303,7 +357,7 @@ def skip():
     return anim.bake(L, b, loop=True)
 
 
-ALL = {"happy_idle": happy_idle, "happy_hop": happy_hop, "curious": curious, "sad_idle": sad_idle, "nervous_idle": nervous_idle,
+ALL = {"receive_charm": receive_charm, "happy_idle": happy_idle, "happy_hop": happy_hop, "curious": curious, "sad_idle": sad_idle, "nervous_idle": nervous_idle,
        "sit_down": sit_down, "rest": rest, "stand_up": stand_up, "skip": skip}
 
 if __name__ == "__main__":

@@ -21,15 +21,15 @@
   "modules": ["guardian"],
   "capabilities": [],
   "guide": {
-    "description": "A knight of the old kingdom who travels the roads alone. Talk to one and they may offer you a bounty: a monster to hunt for a reward.",
+    "description": "A lone knight of the old kingdom. Talk to one for a bounty: a monster to hunt.",
     "danger": "low",
     "role": "Bounty giver",
     "activity": "Day and night",
     "tame": "",
-    "bonding": "Remembers people who help or hurt them.",
-    "abilities": ["Hands out bounties", "Fights with sword and shield"],
+    "bonding": "Remembers who helps or hurts them.",
+    "abilities": ["Gives bounties", "Sword and shield"],
     "strengths": ["Well armoured"],
-    "weaknesses": ["Alone on the road"],
-    "facts": ["A badly hurt knight steps back from the fight rather than dying for nothing."]
+    "weaknesses": ["Travels alone"],
+    "facts": ["Steps back from a fight when badly hurt."]
   }
 }

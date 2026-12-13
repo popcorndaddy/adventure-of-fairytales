@@ -39,6 +39,7 @@ public class LeafyTravelerRenderer extends GeoEntityRenderer<LeafyTravelerEntity
         @Override
         public void setCustomAnimations(LeafyTravelerEntity e, long id, software.bernie.geckolib.core.animation.AnimationState<LeafyTravelerEntity> st) {
             super.setCustomAnimations(e, id, st);
+            charm(e, st);
             float now = e.tickCount + st.getPartialTick();
             String target = e.moodFace();
             if (target == null) {                                        // hiding: the hide animations own his face
@@ -169,6 +170,57 @@ public class LeafyTravelerRenderer extends GeoEntityRenderer<LeafyTravelerEntity
             if (h > 8) return 1f - 0.88f * (10 - h) / 2f;
             if (h > 4) return 0.12f;
             float x = (4 - h) / 4f; return 0.12f + 0.88f * x * x;
+        }
+
+        private static final String[] CHARM = {"charm_cord_l", "charm_cord_r", "charm", "charm_swing"};
+
+        /**
+         * His Sorting Charm, worn when he has it. The pendant hangs from its bail like a real weight: it stays hanging
+         * down when he bows or leans (it counters the pitch of the bones it hangs from), and a damped spring swings it
+         * when he starts, stops or turns, and bounces it on hops and landings. It swings out from his chest, never into
+         * it: at his chest it stops with a small knock. Positive x here is outward (GeckoLib flips the animation files'
+         * sign); checked in the preview renderer, which mirrors GeckoLib.
+         */
+        private void charm(LeafyTravelerEntity e, software.bernie.geckolib.core.animation.AnimationState<LeafyTravelerEntity> st) {
+            boolean on = e.hasCharm();
+            for (String b : CHARM) hide(b, !on);
+            if (!on) { e.charmT = Float.NaN; return; }
+            float pt = st.getPartialTick(), now = e.tickCount + pt;
+            double x = net.minecraft.util.Mth.lerp(pt, e.xo, e.getX()), y = net.minecraft.util.Mth.lerp(pt, e.yo, e.getY()), z = net.minecraft.util.Mth.lerp(pt, e.zo, e.getZ());
+            float yaw = net.minecraft.util.Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot);
+            if (Float.isNaN(e.charmT) || now - e.charmT > 10 || now < e.charmT) {     // first frame, or a gap: start at rest
+                e.charmT = now; e.charmPx = x; e.charmPy = y; e.charmPz = z; e.charmVx = e.charmVy = e.charmVz = 0; e.charmYaw = yaw;
+                e.swingX = e.swingVx = e.swingZ = e.swingVz = 0;
+            }
+            float dt = now - e.charmT;
+            if (dt > 1e-3f) {
+                double vx = (x - e.charmPx) / dt, vy = (y - e.charmPy) / dt, vz = (z - e.charmPz) / dt;
+                double ax = (vx - e.charmVx) / dt, ay = (vy - e.charmVy) / dt, az = (vz - e.charmVz) / dt;
+                double r = Math.toRadians(yaw), fx = -Math.sin(r), fz = Math.cos(r);
+                double forward = ax * fx + az * fz, side = ax * fz - az * fx;
+                double turn = Math.toRadians(net.minecraft.util.Mth.wrapDegrees(yaw - e.charmYaw)) / dt;
+                // how the bones it hangs from are pitched right now: hanging straight down means the opposite
+                float parents = 0;
+                for (String b : new String[]{"root", "traveler", "body", "charm"}) {
+                    var bone = getBone(b); if (bone.isPresent()) parents += bone.get().getRotX();
+                }
+                float hang = -parents;
+                double driveX = -forward * 2.0 + Math.abs(ay) * 1.2;   // speeding up lays it back, braking and bumps throw it out
+                double driveZ = side * 2.0 + turn * 0.3;
+                for (float left = Math.min(dt, 3); left > 1e-4f; ) {      // spring, in small steps (k 0.35, damping 0.35 per tick)
+                    float h = Math.min(0.5f, left); left -= h;
+                    e.swingVx += (float) ((-(0.35 * (e.swingX - hang)) - 0.35 * e.swingVx + driveX) * h);
+                    e.swingX += e.swingVx * h;
+                    e.swingVz += (float) ((-(0.35 * e.swingZ) - 0.35 * e.swingVz + driveZ) * h);
+                    e.swingZ += e.swingVz * h;
+                    if (e.swingX < 0) { e.swingX = 0; if (e.swingVx < 0) e.swingVx *= -0.2f; }   // stops at his chest
+                    if (e.swingX > 1.0f) { e.swingX = 1.0f; e.swingVx = Math.min(0, e.swingVx); }
+                    e.swingZ = net.minecraft.util.Mth.clamp(e.swingZ, -0.6f, 0.6f);
+                }
+                e.charmPx = x; e.charmPy = y; e.charmPz = z; e.charmVx = vx; e.charmVy = vy; e.charmVz = vz; e.charmYaw = yaw; e.charmT = now;
+            }
+            float sx = e.swingX, sz = e.swingZ;
+            getBone("charm_swing").ifPresent(b -> { b.setRotX(sx); b.setRotZ(sz); });
         }
 
         private void hide(String bone, boolean h) { getBone(bone).ifPresent(b -> b.setHidden(h)); }

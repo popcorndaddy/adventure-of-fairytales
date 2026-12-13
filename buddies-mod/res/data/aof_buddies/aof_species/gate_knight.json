@@ -21,15 +21,15 @@
   "modules": ["boss"],
   "capabilities": [],
   "guide": {
-    "description": "An ancient knight about eight blocks tall, still guarding a gate nobody remembers. He fights with a broken greatsword and a tower shield as tall as he is.",
+    "description": "An ancient knight, eight blocks tall, guarding a forgotten gate with a greatsword.",
     "danger": "boss",
     "role": "Gate guardian",
     "activity": "Always",
     "tame": "",
     "bonding": "",
-    "abilities": ["Low sweep (about 5 blocks)", "Stomp: the ground heaves within 6 blocks", "Shield dash (about 10 blocks)", "Palm shockwave", "Tower shield blocks arrows and spells from the front"],
+    "abilities": ["Low sweep", "Ground stomp", "Shield dash"],
     "strengths": ["600 health", "Magic barely hurts him", "At half health he kneels, calls up wither skeletons, then fights harder"],
-    "weaknesses": ["Slow to turn: his back and sides are open", "Shield only covers the front"],
-    "facts": ["He remembers the people who have fought him, and anyone who has beaten him before.", "With several attackers he turns on whoever is hurting him most."]
+    "weaknesses": ["Slow to turn", "Open back"],
+    "facts": ["Turns on whoever hurts him most."]
   }
 }

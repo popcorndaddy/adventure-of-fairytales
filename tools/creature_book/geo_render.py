@@ -119,13 +119,14 @@ NORMAL = {"north": (0, 0, -1), "south": (0, 0, 1), "east": (1, 0, 0), "west": (-
 
 
 def render(geo_path, tex_path, size=(400, 400), yaw=28, pitch=-12, scale=None, anim=None, anim_name=None, center=None,
-           hide=()):
+           hide=(), pose=None):
+    """pose: a ready {bone: {"rotation": [...], "position": [...], "scale": [...]}} (tools/anim samples one at any time)."""
     geo = json.load(open(geo_path))["minecraft:geometry"][0]
     tex = np.asarray(Image.open(tex_path).convert("RGBA"))
     TH, TW = tex.shape[:2]
     tw, th = geo["description"].get("texture_width", TW), geo["description"].get("texture_height", TH)
     ku, kv = TW / tw, TH / th
-    mats = bone_matrices(geo, load_pose(anim, anim_name))
+    mats = bone_matrices(geo, pose if pose is not None else load_pose(anim, anim_name))
     cam = _rx(math.radians(pitch)) @ _ry(math.radians(yaw))
     light = np.array([-0.35, 0.85, -0.45]); light /= np.linalg.norm(light)
 

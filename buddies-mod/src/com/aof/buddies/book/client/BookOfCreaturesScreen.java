@@ -172,8 +172,7 @@ public class BookOfCreaturesScreen extends Screen {
             if (!r.opens()) continue;
             List<List<Line>> boxes = layout(r);
             firstSpread.put(r, spreads.size());
-            int parts = Math.max(1, (boxes.size() + 1) / 2);
-            for (int p = 0; p < parts; p++) spreads.add(new Spread(-1, r, boxes, p));
+            spreads.add(new Spread(-1, r, boxes, 0));          // every entry is one spread: see layout()
         }
         if (keep != null && firstSpread.containsKey(keep)) spread = firstSpread.get(keep);
         spread = Math.max(0, Math.min(spread, spreads.size() - 1));
@@ -186,53 +185,50 @@ public class BookOfCreaturesScreen extends Screen {
     private int boxStart(Row r, int box) {
         int top = pageTop();
         if (box >= 2) return top;
-        if (r.companion() != null) return box == 0 ? top + 18 + 11 + 59 : top + 18 + 16 * Math.min(4, r.companion().scales().size()) + 2;
+        if (r.companion() != null) return box == 0 ? top + 18 + 11 + 59 : top + 18 + 16 * Math.min(SCALES, r.companion().scales().size()) + 2;
         if (r.species().level() == Knowledge.GLIMPSED.ordinal()) return box == 0 ? top + 18 + 70 : top;
         return box == 0 ? top + 18 + 62 : top;
     }
 
+    /** The facts that go under the picture on the left page; everything else goes on the right. */
+    /** Temperament scales on a companion's right page: its three clearest differences, leaving room for its notes. */
+    private static final int SCALES = 3;
+    private static final List<String> LEFT_FACTS = List.of("Danger", "Active", "Found in", "Loves", "Lives");
+
+    /**
+     * An entry is one spread. The left page shows the key facts under the picture; the right page shows the
+     * description, then the other facts in the order the field guide gives them (most useful first). Each page takes
+     * whole items while they fit and leaves out the rest, so nothing ever runs over the page or onto another spread.
+     */
     private List<List<Line>> layout(Row r) {
-        List<Line> flow = new ArrayList<>();
+        List<List<Line>> left = new ArrayList<>(), right = new ArrayList<>();
         if (r.companion() != null) {
-            for (String[] f : r.companion().page().facts()) fact(flow, f[0], f[1], BookArt.I0);
-            flow.add(BREAK);
-            for (String p : r.companion().page().paragraphs()) para(flow, p, BookArt.I0, Role.BODY);
-        } else if (r.species().level() == Knowledge.GLIMPSED.ordinal()) {
-            Map<String, String> facts = facts(r.species());
-            fact(flow, "Danger", facts.getOrDefault("Danger", "?"), BookArt.I0);
-            for (String k : new String[]{"Active", "Found in", "Diet"}) fact(flow, k, "?", BookArt.P3);
-            flow.add(BREAK);
-            for (String p : r.species().page().paragraphs())
-                para(flow, p, p.startsWith("Watch") ? BookArt.I2 : BookArt.I0, Role.BODY);
+            for (String[] f : r.companion().page().facts()) left.add(fact(f[0], f[1], BookArt.I0));
+            for (String p : r.companion().page().paragraphs()) right.add(para(p, BookArt.I0));
         } else {
+            var pg = r.species().page();
             Map<String, String> facts = facts(r.species());
-            for (String k : new String[]{"Danger", "Active", "Found in", "Role"})
-                if (facts.containsKey(k)) fact(flow, k, facts.remove(k), BookArt.I0);
-            flow.add(BREAK);
-            for (String k : new String[]{"Diet", "Lives"})
-                if (facts.containsKey(k)) fact(flow, k, facts.remove(k), BookArt.I0);
-            facts.forEach((k, v) -> fact(flow, k, v, BookArt.I0));
-            flow.add(GAP);
-            for (String p : r.species().page().paragraphs()) para(flow, p, BookArt.I0, Role.BODY);
+            for (String k : LEFT_FACTS)
+                if (facts.containsKey(k)) { String v = facts.remove(k); left.add(fact(k, v, "?".equals(v) ? BookArt.P3 : BookArt.I0)); }
+            for (String p : pg.paragraphs()) right.add(para(p, p.startsWith("Watch") ? BookArt.I2 : BookArt.I0));
+            facts.forEach((k, v) -> right.add(fact(k, v, BookArt.I0)));
         }
-        // pour the lines into boxes: left page, right page, then both pages of each following spread
-        List<List<Line>> boxes = new ArrayList<>();
-        boxes.add(new ArrayList<>());
-        int b = 0, y = boxStart(r, 0);
-        for (Line ln : flow) {
-            if (ln == BREAK) {
-                if (b == 0) { b = 1; boxes.add(new ArrayList<>()); y = boxStart(r, 1); }
-                continue;
-            }
-            if (ln == GAP && boxes.get(b).isEmpty()) continue;
-            if (y + ln.h() > pageBottom()) {
-                b++; boxes.add(new ArrayList<>()); y = boxStart(r, b);
-                if (ln == GAP) continue;
-            }
-            boxes.get(b).add(ln);
-            y += ln.h();
+        return List.of(fill(left, boxStart(r, 0), 0), fill(right, boxStart(r, 1), GAP.h()));
+    }
+
+    /** Whole items, in order, while they fit between y0 and the bottom of the page; gap between items. */
+    private List<Line> fill(List<List<Line>> items, int y0, int gap) {
+        List<Line> out = new ArrayList<>();
+        int y = y0;
+        for (List<Line> it : items) {
+            int h = (out.isEmpty() ? 0 : gap);
+            for (Line l : it) h += l.h();
+            if (y + h > pageBottom()) continue;                  // doesn't fit: leave it out rather than overflow
+            if (!out.isEmpty() && gap > 0) out.add(GAP);
+            out.addAll(it);
+            y += h;
         }
-        return boxes;
+        return out;
     }
 
     private static Map<String, String> facts(SpeciesEntry s) {
@@ -241,17 +237,25 @@ public class BookOfCreaturesScreen extends Screen {
         return m;
     }
 
-    private void fact(List<Line> out, String label, String value, int color) {
-        FormattedCharSequence lab = text(label + ":", Role.BODY).getVisualOrderText();
-        int lw = font.width(text(label + ": ", Role.BODY));
-        List<FormattedCharSequence> vs = font.split(text(value, Role.BODY), Math.max(20, W - lw));
-        if (vs.isEmpty()) { out.add(new Line(lab, null, lw, color, LINE)); return; }
-        for (int i = 0; i < vs.size(); i++) out.add(new Line(i == 0 ? lab : null, vs.get(i), lw, color, LINE));
+    /** "Label: value" wrapped as one run of text (the label in the darker ink), so long values use the full width. */
+    private List<Line> fact(String label, String value, int color) {
+        MutableComponent c = text(label + ": ", Role.BODY).withStyle(st -> st.withColor(BookArt.I1)).append(text(value, Role.BODY).withStyle(st -> st.withColor(color)));
+        List<Line> out = new ArrayList<>();
+        for (FormattedCharSequence l : font.split(c, W)) out.add(new Line(null, l, 0, color, LINE));
+        return out;
     }
 
-    private void para(List<Line> out, String s, int color, Role role) {
-        for (FormattedCharSequence l : font.split(text(s, role), W)) out.add(new Line(null, l, 0, color, role == Role.HAND ? HAND_LINE : LINE));
-        out.add(GAP);
+    private List<Line> para(String s, int color) {
+        List<Line> out = new ArrayList<>();
+        for (FormattedCharSequence l : font.split(text(s, Role.BODY), W)) out.add(new Line(null, l, 0, color, LINE));
+        return out;
+    }
+
+    /** One line of text cut to fit {@code w}, with "..." when it had to be cut. */
+    private String fit(String s, int w) {
+        if (width(s) <= w) return s;
+        while (s.length() > 1 && width(s + "...") > w) s = s.substring(0, s.length() - 1);
+        return s.stripTrailing() + "...";
     }
 
     // ================================================================ text
@@ -275,6 +279,7 @@ public class BookOfCreaturesScreen extends Screen {
     /** A heading in Apollo's hand, centred over the quill rule. Returns where the page's text starts below it. */
     private int header(GuiGraphics g, int x0, int y0, String s) {
         MutableComponent c = Component.literal(s).withStyle(st -> st.withFont(HAND));
+        if (font.width(c) > W) c = text(fit(s, W), Role.BODY);   // too long for the hand lettering: plain type, cut if need be
         g.drawString(font, c, x0 + (W - font.width(c)) / 2, y0, BookArt.I0, false);
         sprite(g, BookArt.UNDERLINE, x0 + (W - BookArt.UNDERLINE[2]) / 2, y0 + 11);
         return y0 + 18;
@@ -371,7 +376,7 @@ public class BookOfCreaturesScreen extends Screen {
             CompanionEntry c = r.companion();
             if (c.lost()) drawSketch(g, speciesIdFor(c.entity()), x0, y - 1, true);
             else head(g, companionModel(c), x0, y - 3);
-            draw(g, c.page().title(), x0 + 17, y - 1, hover ? BookArt.I1 : BookArt.I0, Role.BODY);
+            draw(g, fit(c.page().title(), W - 17), x0 + 17, y - 1, hover ? BookArt.I1 : BookArt.I0, Role.BODY);
             draw(g, c.lost() ? "Lost" : c.here() ? "Nearby" : "Away", x0 + 17, y + 7, c.lost() ? BookArt.P3 : c.here() ? BookArt.I0 : BookArt.I2, Role.BODY);
             return;
         }
@@ -384,7 +389,7 @@ public class BookOfCreaturesScreen extends Screen {
         Knowledge k = Knowledge.values()[s.level()];
         if (k == Knowledge.GLIMPSED) drawSketch(g, s.id(), x0, y - 1, true);
         else head(g, model(s.entity()), x0, y - 3);
-        draw(g, s.page().title(), x0 + 17, y - 1, hover ? BookArt.I1 : BookArt.I0, Role.BODY);
+        draw(g, fit(s.page().title(), W - 17), x0 + 17, y - 1, hover ? BookArt.I1 : BookArt.I0, Role.BODY);
         String state = k == Knowledge.BEFRIENDED ? "Befriended" : k == Knowledge.STUDIED ? "Studied" : "Glimpsed";
         draw(g, state, x0 + 17, y + 7, k == Knowledge.BEFRIENDED ? BookArt.I1 : k == Knowledge.STUDIED ? BookArt.I0 : BookArt.I2, Role.BODY);
     }
@@ -397,7 +402,7 @@ public class BookOfCreaturesScreen extends Screen {
             case BOSSES -> "Every great beast you come across gets a page. The longer you watch one, the more you learn about it.";
         };
         List<Line> ls = new ArrayList<>();
-        para(ls, note, BookArt.I0, Role.HAND);
+        for (FormattedCharSequence l : font.split(text(note, Role.HAND), W)) ls.add(new Line(null, l, 0, BookArt.I0, HAND_LINE));
         lines(g, ls, x0, y);
         for (Line l : ls) y += l.h();
         y += 2;
@@ -424,6 +429,7 @@ public class BookOfCreaturesScreen extends Screen {
         for (String f : familiesHere()) {
             int w = width(f);
             if (fx + w > x0 + W) { fx = x0; fy += 11; }
+            if (fy + 9 > by + pageBottom()) break;                // no room for more: they're still searchable
             boolean on = f.equalsIgnoreCase(family == null ? "" : family);
             draw(g, f, fx, fy, on ? BookArt.I1 : BookArt.I2, Role.BODY);
             if (on) g.fill(fx, fy + 8, fx + w, fy + 9, BookArt.I1);
@@ -461,7 +467,7 @@ public class BookOfCreaturesScreen extends Screen {
         int lx = bx + BookArt.TEXT_LEFT[0], rx = bx + BookArt.TEXT_RIGHT[0], top = by + pageTop();
         if (s.part() == 0) {
             int y = header(g, lx, top, c.page().title());
-            String sub = "Your " + c.kind() + (c.lost() ? ", lost" : c.here() ? "" : " (away)");
+            String sub = fit("Your " + c.kind() + (c.lost() ? ", lost" : c.here() ? "" : " (away)"), W);
             draw(g, sub, lx + (W - width(sub)) / 2, y, BookArt.I2, Role.BODY);
             y += 11;
             sprite(g, BookArt.CARD_COMPANION, lx, y - 2);
@@ -476,7 +482,7 @@ public class BookOfCreaturesScreen extends Screen {
             int ry = header(g, rx, top, "Temperament");
             List<BookContents.Scale> sc = new ArrayList<>(c.scales());
             sc.sort(Comparator.comparingDouble(t -> -Math.abs(t.value() - (t.min() + t.max()) / 2) / Math.max(0.05, (t.max() - t.min()) / 2)));
-            for (int i = 0; i < Math.min(4, sc.size()); i++) ry = scale(g, rx, ry, sc.get(i));
+            for (int i = 0; i < Math.min(SCALES, sc.size()); i++) ry = scale(g, rx, ry, sc.get(i));
         }
         drawBoxes(g, s, lx, rx);
     }

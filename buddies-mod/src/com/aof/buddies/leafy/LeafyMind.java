@@ -90,7 +90,9 @@ public final class LeafyMind {
         }
         String a = i.action();
         l.setActivity(a.startsWith("rest") ? LeafyTravelerEntity.RESTING
-                : (a.equals("peek") || a.equals("investigate") || a.equals("watch")) && (i.hasPlace() || i.target() != null) ? LeafyTravelerEntity.LOOKING
+                // curious only when he's examining something (a flower patch, a new chest): "watch" is him keeping
+                // an eye on a player, which is attention, not curiosity (his species verb makes both "peek")
+                : "investigate".equals(i.behaviour()) && (i.hasPlace() || i.target() != null) ? LeafyTravelerEntity.LOOKING
                 : a.equals("play") ? LeafyTravelerEntity.PLAYING : LeafyTravelerEntity.NONE);
         l.setPace((float) (0.9 + 0.2 * m.trait(Trait.EAGERNESS)));
     }

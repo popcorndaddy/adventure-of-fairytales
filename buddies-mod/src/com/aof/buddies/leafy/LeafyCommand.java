@@ -25,14 +25,16 @@ public final class LeafyCommand {
         e.getDispatcher().register(Commands.literal("leafy")
                 .then(Commands.literal("forget")
                         .then(Commands.literal("all").executes(ctx -> {
-                            int n = LeafyMemory.get(ctx.getSource().getLevel()).forget(null);
+                            int n = LeafyMemory.get(ctx.getSource().getLevel()).forget(null)
+                                    + com.aof.buddies.mind.mc.SortRulesData.get(ctx.getSource().getLevel()).forget(null);
                             ctx.getSource().sendSuccess(() -> Component.translatable("message.aof_buddies.leafy.forgot_all", n), true);
                             return n;
                         }))
                         .then(Commands.argument("item", net.minecraft.commands.arguments.item.ItemArgument.item(e.getBuildContext())).executes(ctx -> {
                             var item = net.minecraft.commands.arguments.item.ItemArgument.getItem(ctx, "item").getItem();
                             String id = String.valueOf(ForgeRegistries.ITEMS.getKey(item));
-                            int n = LeafyMemory.get(ctx.getSource().getLevel()).forget(id);
+                            int n = LeafyMemory.get(ctx.getSource().getLevel()).forget(id)
+                                    + com.aof.buddies.mind.mc.SortRulesData.get(ctx.getSource().getLevel()).forget(id);
                             ctx.getSource().sendSuccess(() -> Component.translatable("message.aof_buddies.leafy.forgot", new ItemStack(item).getHoverName(), n), true);
                             return n;
                         })))

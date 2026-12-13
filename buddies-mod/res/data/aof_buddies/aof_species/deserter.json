@@ -21,15 +21,15 @@
   "modules": ["guardian"],
   "capabilities": [],
   "guide": {
-    "description": "A knight who abandoned their oath. Deserters roam in small groups and attack travellers on sight.",
+    "description": "Knights who broke their oath. They roam in small groups and attack travellers.",
     "danger": "moderate",
     "role": "Raider",
     "activity": "Day and night",
     "tame": "",
     "bonding": "",
-    "abilities": ["Fights with sword and shield"],
+    "abilities": ["Sword and shield"],
     "strengths": ["Armoured", "Travel in small groups"],
-    "weaknesses": ["Run when badly hurt"],
-    "facts": ["Deserters remember who beat them, and are warier of them afterwards."]
+    "weaknesses": ["Flees when hurt"],
+    "facts": ["Warier of anyone who has beaten them."]
   }
 }

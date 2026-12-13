@@ -38,6 +38,16 @@ public final class SortRules {
 
     public boolean forget(String key) { return rules.remove(key) != null; }
 
+    /** Forget everything: every rule and every correction being counted. Returns how many rules went. */
+    public int clear() { int n = rules.size(); rules.clear(); corrections.clear(); return n; }
+
+    /** Forget what was learned about one item (its own rule, and it in any correction count). */
+    public int forgetItem(String itemId) {
+        int n = forget("item:" + itemId) ? 1 : 0;
+        for (var c : corrections.values()) c.remove(itemId);
+        return n;
+    }
+
     /** Forget every rule that points at a storage that is gone. */
     public int forgetDest(String dest) {
         int n = rules.size();

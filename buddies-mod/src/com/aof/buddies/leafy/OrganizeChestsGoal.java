@@ -432,7 +432,7 @@ public class OrganizeChestsGoal extends Goal {
             Box b = boxes.get(here);
             if (b == null || b.crate == null || !hasRoom(bp)) return false;
             IItemHandler in = b.crate;
-            for (int i = 0; i < in.getSlots(); i++) if (!in.getStackInSlot(i).isEmpty() && move(in, i, bp)) return true;
+            for (int i = 0; i < in.getSlots(); i++) if (!in.getStackInSlot(i).isEmpty() && move(in, i, bp, here, -1)) return true;
             return false;
         }
         if (job == Job.DEPOSIT) {
@@ -440,7 +440,7 @@ public class OrganizeChestsGoal extends Goal {
                 ItemStack s = bp.getStackInSlot(i);
                 if (s.isEmpty() || !Long.valueOf(here).equals(homes.get(key(s)))) continue;
                 String k = key(s);
-                if (move(bp, i, chest)) {
+                if (move(bp, i, chest, here, +1)) {
                     Box tb = boxes.get(here);
                     if (tb == null || tb.crate == null) LeafyMemory.tracker(leafy.level()).leafyPut(k, here, leafy.level().getGameTime());
                     return true;
@@ -456,7 +456,7 @@ public class OrganizeChestsGoal extends Goal {
             Box to = betterPlace(b, s);
             if (to == null) continue;
             String k = key(s);
-            if (move(chest, i, bp)) { homes.put(k, to.pos); return true; }
+            if (move(chest, i, bp, here, -1)) { homes.put(k, to.pos); return true; }
         }
         return false;
     }
@@ -466,15 +466,21 @@ public class OrganizeChestsGoal extends Goal {
     /** What kind of thing a stack is: see LeafyCategories. */
     static String category(ItemStack s) { return LeafyPlacer.ENABLED ? LeafyPlacer.category(s) : LeafyCategories.category(s); }
 
-    private static boolean move(IItemHandler from, int slot, IItemHandler to) {
+    /** Moves a stack between his backpack and the storage at {@code pos}; {@code sign} is +1 into that storage, -1 out
+     *  of it. Tells LeafyLearning, so a player who has that storage open isn't credited with his moves. */
+    private boolean move(IItemHandler from, int slot, IItemHandler to, long pos, int sign) {
         ItemStack s = from.getStackInSlot(slot);
         ItemStack out = from.extractItem(slot, Math.min(s.getCount(), s.getMaxStackSize()), true);
         if (out.isEmpty()) return false;
         int fits = out.getCount() - ItemHandlerHelper.insertItemStacked(to, out, true).getCount();
         if (fits <= 0) return false;
+        String k = key(out);
         ItemStack real = from.extractItem(slot, fits, false);
         ItemStack left = ItemHandlerHelper.insertItemStacked(to, real, false);
         if (!left.isEmpty()) from.insertItem(slot, left, false);
+        if (leafy.level() instanceof net.minecraft.server.level.ServerLevel sl)
+            LeafyLearning.leafyMoved(sl, pos, k, sign * (fits - left.getCount()));
+        leafy.itemMoves++;
         return true;
     }
 

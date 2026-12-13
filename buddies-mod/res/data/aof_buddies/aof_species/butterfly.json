@@ -19,7 +19,7 @@
   "modules": [],
   "capabilities": ["fly"],
   "guide": {
-    "description": "Small glowing butterflies that drift around the spot where they appeared and leave a faint shimmer behind them. Wild ones come in nine colours.",
+    "description": "Small glowing butterflies that drift where they appear. Wild ones come in nine colours.",
     "danger": "harmless",
     "role": "Ambient",
     "activity": "Day",
@@ -27,7 +27,7 @@
     "bonding": "",
     "abilities": ["Glows softly"],
     "strengths": [],
-    "weaknesses": ["Two health"],
-    "facts": ["The purple butterflies in the goddess garden never leave it."]
+    "weaknesses": ["Very fragile"],
+    "facts": ["Purple ones never leave the goddess garden."]
   }
 }

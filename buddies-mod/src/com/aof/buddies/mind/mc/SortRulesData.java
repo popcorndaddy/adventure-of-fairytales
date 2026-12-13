@@ -37,6 +37,14 @@ public final class SortRulesData extends SavedData {
         });
     }
 
+    /** /leafy forget: clears what every player's Leafies were taught (all of it, or one item's). */
+    public int forget(String itemId) {
+        int n = 0;
+        for (SortRules r : byOwner.values()) n += itemId == null ? r.clear() : r.forgetItem(itemId);
+        setDirty();
+        return n;
+    }
+
     /** Call after changing a player's rules. */
     public void changed() { setDirty(); }
 

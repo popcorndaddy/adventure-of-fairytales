@@ -431,13 +431,18 @@ public class MindTest {
 
     static void guide() {
         var page = FieldGuideWriter.species(leafy, FieldGuideWriter.Knowledge.STUDIED);
-        String all = String.join(" ", page.paragraphs());
-        check("species page has a temperament line", all.contains("Most are"), all);
+        String nature = page.facts().stream().filter(f -> f[0].equals("Nature")).map(f -> f[1]).findFirst().orElse("");
+        check("species page has a temperament line", !nature.isBlank() && nature.endsWith("."), nature);
+        // the book lays a page out on one spread: the left page's facts come first and each fact stays short
+        var bf = FieldGuideWriter.species(leafy, FieldGuideWriter.Knowledge.BEFRIENDED);
+        check("befriended page leads with Danger and gives Tame and Loves",
+                bf.facts().get(0)[0].equals("Danger") && bf.facts().stream().anyMatch(f -> f[0].equals("Tame")) && bf.facts().stream().anyMatch(f -> f[0].equals("Loves")),
+                bf.facts().stream().map(f -> f[0]).toList());
         check("unknown species shows nothing", FieldGuideWriter.species(dweller, FieldGuideWriter.Knowledge.UNKNOWN).title().equals("???"));
         Mind timid = withTrait(leafy, 31, Trait.FEARFULNESS, 0.9, Trait.CONFIDENCE, 0.1);
         var ip = FieldGuideWriter.individual(timid, "Fern", 0);
         String text = String.join(" ", ip.paragraphs());
-        check("individual page compares with its kind", text.startsWith("Fern is more") && text.contains("skittish") && text.contains("than most Leafy Travelers"), text);
+        check("individual page compares with its kind", text.startsWith("More") && text.contains("skittish") && text.contains("than most"), text);
         var studied = FieldGuideWriter.species(leafy, FieldGuideWriter.Knowledge.STUDIED).facts();
         check("biome tags read as plain places", studied.stream().anyMatch(f -> f[0].equals("Found in") && f[1].startsWith("Forest")), studied.stream().map(f -> f[0] + "=" + f[1]).toList());
         var deep = FieldGuideWriter.species(dweller, FieldGuideWriter.Knowledge.STUDIED).facts();
@@ -454,7 +459,7 @@ public class MindTest {
         run(pal, together, 12010, 15000);
         check("a tamed Leafy with its person close by isn't lonely", pal.feel(Emotion.LONELINESS) < 0.1 && pal.expression() != Emotion.LONELINESS,
                 pal.feel(Emotion.LONELINESS), pal.expression(), pal.debugLine());
-        System.out.println("  sample: " + all);
+        System.out.println("  sample: " + nature);
         System.out.println("  sample: " + text);
     }
 
@@ -508,6 +513,12 @@ public class MindTest {
         SortRules learned = new SortRules();
         learned.set("item:minecraft:torch", "D", Provenance.OBSERVED, 0.3, 0);
         check("a weak observation doesn't beat the label", "A".equals(res.resolve(torch, null, learned, room).dest()));
+        // /leafy forget: everything, or one item's lesson (the false lessons from before 1.28.1 have to be clearable)
+        SortRules taught = new SortRules();
+        taught.set("item:minecraft:torch", "D", Provenance.OBSERVED, 0.8, 0);
+        taught.set("item:minecraft:bread", "B", Provenance.OBSERVED, 0.8, 0);
+        check("forgetting one item drops only its lesson", taught.forgetItem("minecraft:torch") == 1 && taught.item("minecraft:torch") == null && taught.item("minecraft:bread") != null);
+        check("forgetting all clears every lesson", taught.clear() == 1 && taught.size() == 0);
         d = res.resolve(book, null, new SortRules(), room);
         check("no enchanted-book chest: goes with the books", "C".equals(d.dest()) && d.step() == DestinationResolver.Step.RELATED, d);
         d = res.resolve(torch, "A", new SortRules(), room);

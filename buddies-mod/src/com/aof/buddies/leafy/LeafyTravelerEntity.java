@@ -225,6 +225,7 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     public void aiStep() {
         super.aiStep();
         if (level().isClientSide) return;
+        if (charmChimeAt > 0 && tickCount >= charmChimeAt) { charmChimeAt = 0; playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 1f, 1.2f); sparkle(); }
         LeafyMind.tick(this);
         if (tickCount % 5 == 0) {
             int st = getState();
@@ -284,6 +285,9 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
     public float gazeX, gazeY, gazeFromX, gazeFromY, gazeToX, gazeToY, gazeAt = -100, gazeLen = 2, nextGlance;
     public float blinkAt = -100, blinkLen = 4, nextBlink = 40;
     public boolean doubleBlink;
+    /** Client-only: the worn charm's swing (radians; x outward from his chest, z to the side) and what drives it. */
+    public float swingX, swingVx, swingZ, swingVz, charmT = Float.NaN, charmYaw;
+    public double charmPx, charmPy, charmPz, charmVx, charmVy, charmVz;
 
     /** Which face he wears (client): his mood and what he's doing. "" = his usual friendly face; null = hiding (the
      *  hiding animations choose the scared face themselves). */
@@ -356,8 +360,8 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
                 if (!player.getAbilities().instabuild) held.shrink(1);
                 entityData.set(CHARM, true);
                 LeafyMind.event(this, com.aof.buddies.mind.Event.Kind.GIFTED, player.getUUID(), "sorting_charm");
-                playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 1f, 1.2f);
-                sparkle();
+                triggerAnim("main", "receive_charm");                // takes it, admires it, puts it on, pats it
+                charmChimeAt = tickCount + 22;                      // the chime and sparkle when it settles on his chest
                 player.displayClientMessage(Component.translatable("message.aof_buddies.leafy.charm_on"), true);
             }
             return InteractionResult.sidedSuccess(client);
@@ -460,19 +464,23 @@ public class LeafyTravelerEntity extends TamableAnimal implements GeoEntity {
         }).setAnimationSpeedHandler(l -> (double) l.entityData.get(PACE))    // each Leafy at his own pace (eagerness)
           .triggerableAnim("wave", RawAnimation.begin().thenPlay(A + "friendly_wave"))
           .triggerableAnim("happy_hop", RawAnimation.begin().thenPlay(A + "happy_hop"))
-          .triggerableAnim("open_chest", RawAnimation.begin().thenPlay(A + "open_chest")));
+          .triggerableAnim("open_chest", RawAnimation.begin().thenPlay(A + "open_chest"))
+          .triggerableAnim("receive_charm", RawAnimation.begin().thenPlay(A + "receive_charm")));
     }
 
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return cache; }
 
     private OrganizeChestsGoal organizeGoal;
+    /** Stacks he has moved in or out of storage since he loaded (debug: a sorted room should stop adding to it). */
+    public int itemMoves;
+    private int charmChimeAt;
     public String debugState() {
         var mind = LeafyMind.mind(this);
         return (mind == null ? "" : "mind=" + mind.intent().action() + " ") + "mood=" + new String[]{"calm", "happy", "sad", "nervous"}[getMood()]
                 + " activity=" + new String[]{"none", "resting", "looking", "playing"}[entityData.get(ACTIVITY)] + String.format(java.util.Locale.ROOT, " pace=%.2f ", entityData.get(PACE))
                 + "mode=" + getMode() + " tame=" + isTame() + " hiding=" + isHiding() + " sit=" + isOrderedToSit() + " insit=" + isInSittingPose()
                 + " backpack=" + !getBackpack().isEmpty() + " goals=" + goalSelector.getRunningGoals().map(g -> g.getGoal().getClass().getSimpleName()).toList()
-                + " | " + (organizeGoal == null ? "-" : organizeGoal.debug());
+                + " moves=" + itemMoves + " | " + (organizeGoal == null ? "-" : organizeGoal.debug());
     }
     BlockPos goalTarget() { return organizeGoal == null ? null : organizeGoal.currentTarget(); }
 

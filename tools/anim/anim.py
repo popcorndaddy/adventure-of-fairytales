@@ -125,20 +125,29 @@ def pose(anim, t):
 MOOD_FACES = {"leafy_traveler": ["sad", "nervous", "curious", "sleepy"]}
 
 
-def face_hide(creature, face=""):
-    """Bones to hide so the model shows exactly one face ("" = his usual face), as his model code does in game."""
-    out = []
+CHARM_BONES = {"leafy_traveler": ["charm_cord_l", "charm_cord_r", "charm", "charm_swing"]}
+
+
+def face_hide(creature, face="", charm=False):
+    """Bones to hide so the model shows exactly one face ("" = his usual face), as his model code does in game, and
+    his Sorting Charm only when he wears it."""
+    out = [] if charm else list(CHARM_BONES.get(creature, []))
     for m in MOOD_FACES.get(creature, []):
         if m != face: out += [m + "_face", m + "_eyes", m + "_pupils"]
     if face: out += ["friendly_face", "friendly_eyes", "friendly_pupils"]
     return out
 
 
-def frame(creature, anim, t, size=(240, 240), yaw=28, pitch=-12, scale=None, center=None, texture=None, face=""):
+def frame(creature, anim, t, size=(240, 240), yaw=28, pitch=-12, scale=None, center=None, texture=None, face="", charm=None):
     geo = RES / f"geo/{creature}.geo.json"
     tex = RES / f"textures/entity/{texture or creature}.png"
     return geo_render.render(geo, tex, size=size, yaw=yaw, pitch=pitch, scale=scale, center=center, pose=pose(anim, t),
-                             hide=face_hide(creature, face))
+                             hide=face_hide(creature, face, charm if charm is not None else _wears_charm(anim)))
+
+
+def _wears_charm(anim):
+    """An animation that moves the charm is one where he has it."""
+    return any(b in anim.get("bones", {}) for b in ("charm", "charm_swing"))
 
 
 def sheet(creature, name, out, every_ticks=2, cols=8, yaw=28, pitch=-12, texture=None, label="", anims=None):
