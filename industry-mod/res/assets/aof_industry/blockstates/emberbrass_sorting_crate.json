@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,waiting=false": {
       "model": "aof_industry:block/emberbrass_sorting_crate_body"
     },
-    "facing=east": {
+    "facing=north,waiting=true": {
+      "model": "aof_industry:block/emberbrass_sorting_crate_body_waiting"
+    },
+    "facing=east,waiting=false": {
       "model": "aof_industry:block/emberbrass_sorting_crate_body",
       "y": 90
     },
-    "facing=south": {
+    "facing=east,waiting=true": {
+      "model": "aof_industry:block/emberbrass_sorting_crate_body_waiting",
+      "y": 90
+    },
+    "facing=south,waiting=false": {
       "model": "aof_industry:block/emberbrass_sorting_crate_body",
       "y": 180
     },
-    "facing=west": {
+    "facing=south,waiting=true": {
+      "model": "aof_industry:block/emberbrass_sorting_crate_body_waiting",
+      "y": 180
+    },
+    "facing=west,waiting=false": {
       "model": "aof_industry:block/emberbrass_sorting_crate_body",
+      "y": 270
+    },
+    "facing=west,waiting=true": {
+      "model": "aof_industry:block/emberbrass_sorting_crate_body_waiting",
       "y": 270
     }
   }

@@ -28,12 +28,15 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 public class SortingCrateBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    /** Items are waiting in the inbox or the unsure row: the gauge's last lamp breathes amber (owner, 13 Dec). */
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty WAITING =
+            net.minecraft.world.level.block.state.properties.BooleanProperty.create("waiting");
 
     private final CrateTier tier;
-    public SortingCrateBlock(CrateTier tier, Properties p) { super(p); this.tier = tier; registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH)); }
+    public SortingCrateBlock(CrateTier tier, Properties p) { super(p); this.tier = tier; registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(WAITING, false)); }
     public CrateTier tier() { return tier; }
 
-    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING); }
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING, WAITING); }
     @Override public BlockState getStateForPlacement(BlockPlaceContext c) { return defaultBlockState().setValue(FACING, c.getHorizontalDirection().getOpposite()); }
     @Override public RenderShape getRenderShape(BlockState s) { return RenderShape.MODEL; }
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new SortingCrateBlockEntity(pos, state); }

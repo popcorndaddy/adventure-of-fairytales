@@ -205,10 +205,24 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
     }
     public IItemHandler unsure() { return unsure; }
 
+    /** True while anything sits in the inbox or the unsure row: the crate shows it with its amber lamp. */
+    public boolean waiting() {
+        for (int i = 0; i < ownInbox.getSlots(); i++) if (!ownInbox.getStackInSlot(i).isEmpty()) return true;
+        for (int i = 0; i < unsure.getSlots(); i++) if (!unsure.getStackInSlot(i).isEmpty()) return true;
+        return false;
+    }
+
+    private void updateWaiting(BlockState state) {
+        boolean w = waiting();
+        if (level != null && state.hasProperty(SortingCrateBlock.WAITING) && state.getValue(SortingCrateBlock.WAITING) != w)
+            level.setBlock(worldPosition, state.setValue(SortingCrateBlock.WAITING, w), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+    }
+
     /** Once a second: empties a Sophisticated Backpack placed on top of the crate into the inbox. */
     public static void serverTick(Level level, BlockPos pos, BlockState state, SortingCrateBlockEntity crate) {
         if (level.getGameTime() % 4 == (pos.asLong() & 3)) crate.watchDeliveries(level.getGameTime());
         if (crate.tier.atLeast(CrateTier.EMBERBRASS)) crate.gather();
+        if (level.getGameTime() % 10 == (pos.asLong() & 7)) crate.updateWaiting(state);
         if (level.getGameTime() % 20 != (pos.asLong() & 15)) return;
         BlockPos up = pos.above();
         var key = ForgeRegistries.BLOCKS.getKey(level.getBlockState(up).getBlock());
