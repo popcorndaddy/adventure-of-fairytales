@@ -12,15 +12,12 @@ building the mod exactly as before.
 2. Build with `tools/build_mod.sh buddies-mod <out.jar>` and fix any compile errors (expect a few: method names
    checked by hand against 1.20.1 Mojang mappings, not by a compiler).
 3. Register in `BuddiesMod`:
-   - `MinecraftForge.EVENT_BUS.addListener(com.aof.buddies.mind.mc.MindSpecies::onAddReloadListeners);`
    - in the existing RegisterCommandsEvent handler: `com.aof.buddies.mind.mc.CreatureCommand.register(e.getDispatcher());`
 4. Wire Leafy's sorting (two edits, see the top of `leafy/LeafyPlacer.java`). `LeafyPlacer.ENABLED = false` turns
    it back to the old placement at once.
-5. The Book of Creatures: one line in `BuddiesMod`'s constructor, beside `Crates.init(bus)` and before
-   `ITEMS.register(bus)` (the book's item goes into `ITEMS`, so it lands in the creative tab with the rest):
-   `com.aof.buddies.book.Books.init(bus);`
-   Its art, fonts, item model, lang lines and recipe are already in `res/` (the recipe has a `forge:item_exists`
-   condition, so it stays switched off until the item exists).
+5. (Done 2026-12-13) The Book of Creatures and the parts of `mind/mc` it needs (MindSpecies, MindNbt, MindHost,
+   MindBody, Perceiver) moved into `src/`, with `Books.init(bus)` and the MindSpecies listener in `BuddiesMod`.
+   Nothing adds `MindGoal` to a mob yet, so creature behaviour is unchanged. Still not compiled.
 6. Test in game (see the test plan in `docs/creature-mind/HANDOFF-2026-12-12.md`).
 
 ## What's here

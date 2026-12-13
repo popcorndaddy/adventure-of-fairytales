@@ -12,7 +12,7 @@ json.dump({
     "show_progress": False, "use_blocky_font": True,
     "book_texture": "kubejs:textures/gui/adventure_book.png",
     "crafting_texture": "kubejs:textures/gui/adventure_crafting.png",
-    "model": "patchouli:book_purple", "subtitle": "Adventures of Fairytale",
+    "model": "aof_buddies:adventure_book", "subtitle": "Adventures of Fairytale",
     "text_color": "2A1A10", "header_color": "4A2418", "nameplate_color": "E8C77A",
     "link_color": "7A2FA8", "link_hover_color": "C062F0",
     "progress_bar_color": "C9A35A", "progress_bar_background": "4A2A40"

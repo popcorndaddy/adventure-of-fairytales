@@ -124,6 +124,8 @@ public class BuddiesMod {
         com.aof.buddies.cavedweller.CaveDwellers.init(bus);   // the Cave Dweller (deep caves only, very rare)
         com.aof.buddies.leafy.crate.Crates.init(bus);         // the Sorting Crate (before ITEMS: it adds its item there)
         com.aof.buddies.stamp.Stamps.init(bus);              // the Stamp and ink: keep Leafy out of a container
+        com.aof.buddies.book.Books.init(bus);                // the Book of Creatures (before ITEMS: it adds its item there)
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.aof.buddies.mind.mc.MindSpecies::onAddReloadListeners);   // species files the book reads
         if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
             com.aof.buddies.stamp.client.StampClient.init(bus);
         ENTITIES.register(bus);
@@ -142,6 +144,10 @@ public class BuddiesMod {
             bus.addListener(com.aof.buddies.client.ClientSetup::layers);
         if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
             bus.addListener(com.aof.buddies.classes.client.ClassClient::keys);
+        // the Adventure Book opens in the shared AOF book screen (Patchouli's own stays as the classic option)
+        com.aof.buddies.books.BookOpener.intercept(new net.minecraft.resources.ResourceLocation("patchouli", "adventure_book"));
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
+            bus.addListener(com.aof.buddies.client.AdventureBookClient::setup);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(this::remap);
         // Bramble's errands: quest runs, village letters; named dragons
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.courier.Errands());
