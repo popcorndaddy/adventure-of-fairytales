@@ -26,14 +26,14 @@ Last updated: 13 Dec 2026, 13:10 (Chicago time), by Main.
 7. **Hand-offs.** When you finish or stop, add a dated line to "Log" below and a note in `docs/handoff/`.
 
 ## PC
-PC: **Main**, installing Buddies 1.31.0 + Industry 1.1.4 (13 Dec 13:15).
+PC: free. Installed 13 Dec 13:20: Buddies 1.31.0, Industry 1.1.4, Mystical Bees 1.1.5 (hashes checked).
 
 ## Tasks
 
 | # | Task | Owner | Status | Files owned |
 |---|---|---|---|---|
-| 188 | One-page Storage Ledger (approved mock-ups in `dev/storage_ledger/`) | Main | Built and bench-checked; installing next | `buddies-mod/.../leafy/ledger/*`, `leafy/client/LedgerScreen.java`, `leafy/TravelerStaffItem.java`, `mind/storage/**` |
-| 189 | Test and install the simplified storage build (Buddies 1.31.0, Industry 1.1.4) | Main | Next | `overrides/mods`, version numbers |
+| 188 | One-page Storage Ledger (approved mock-ups in `dev/storage_ledger/`) | Main | Installed on the PC; waiting for the owner's in-game check | `buddies-mod/.../leafy/ledger/*`, `leafy/client/LedgerScreen.java`, `leafy/TravelerStaffItem.java`, `mind/storage/**` |
+| 189 | Test and install the simplified storage build (Buddies 1.31.0, Industry 1.1.4) | Main | Done (installed); in-game check is the owner's | `overrides/mods`, version numbers |
 | 190 | **Storage and Industry full redesign and proper rebuild.** Follow the original prompt exactly; the owner's one addition: fun, interactive, worked towards, simple and never overwhelming. Design first, owner approval before building. | Main | Not started | all of `industry-mod/`, `tools/industry_*`, `tools/crate_art/`, Industry specs |
 | 191 | Traveler's Staff: a new crafting recipe | **Duet** | Open, free to claim | `buddies-mod/res/data/aof_buddies/recipes/traveler_staff.json` (and its advancement, if any) |
 | 192 | Bramble's Courier Horn redesign (item icon) | **Duet** | Open, free to claim | `buddies-mod/res/assets/aof_buddies/textures/item/courier_horn*.png`, `models/item/courier_horn.json`, `tools/` script for it, `dev/courier_horn/` previews |
@@ -62,3 +62,4 @@ PC: **Main**, installing Buddies 1.31.0 + Industry 1.1.4 (13 Dec 13:15).
   Leafy sorts by resemblance, the crate's waiting lamp is done (Industry 1.1.4), and the one-page ledger is built:
   sneak-use the staff on a chest to mark it, and sneak-use it in the air or on a non-chest to open the ledger. Tests:
   MindTest 149, StorageTest 48, CarryTest 4; bench leafy_thinks 8/8. Not yet seen in game.
+- 13 Dec 13:20, Main: installed Buddies 1.31.0 and Industry 1.1.4 on the PC (old jars to the Recycle Bin). Starting #190: reading the original Storage and Industry prompt and specs, then a design for the owner's approval.
