@@ -141,3 +141,12 @@ chunk is marked accessible again when a Leafy sees it or it is asked about, not 
   storeroom must never spill into a neighbouring room's chest, even one block away.
 - **The ledger must be clean and well organised:** every room clearly named and specified, never overwhelming. Leafy is
   meant to be advanced but convenient, not complicated or confusing.
+- **Storerooms are drawn by hand, not guessed** (replaces automatic grouping): click two corners to make a box, and
+  join several boxes into one room for any shape (an L-shaped room, a room plus its stairwell). A thin outline shows
+  the shape; a misclicked box can be removed. Rooms are numbered ("Storeroom 1") until renamed.
+- **A marked chest outside every drawn room** is still used; the ledger lists it under "Not in a room", and room
+  lessons don't reach it.
+- **Shared, not owned:** marks, rooms, purposes, networks and the ledger belong to everyone in the world. Any player
+  can view and change them; nothing is "my chests" or "my storage room". (Open: how this fits the spec's "a local
+  preference must not become a universal preference for all players", and today's per-owner lessons.)
+- **Open:** whether rooms are drawn with the staff (plain use = corner, sneak-use = mark or ledger) or a new item.
