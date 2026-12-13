@@ -83,6 +83,10 @@ def entry(cat, eid, name, icon, text, extra=(), maps=(), sort=0, lead=()):
          "pages": list(lead) + text_pages(text) + list(extra)}
     if maps: e["extra_recipe_mappings"] = {m: 0 for m in maps}
     ENTRIES.append((cat, eid, e))
+def creature(entity, name, text='', scale=None):
+    p = {"type": "patchouli:entity", "entity": entity, "name": name, "text": text}
+    if scale: p["scale"] = scale
+    return p
 def spot(item, text=''):
     return {"type": "patchouli:spotlight", "item": item, "text": text, "link_recipe": True}
 def craft(r1, r2=None):
@@ -686,6 +690,96 @@ Feeding, petting, riding and spending time together raise its bond. A higher bon
 """, [spot('bookofdragons:rattlestaff', 'Gives orders to every dragon bound to it.')],
       maps=['bookofdragons:rattlestaff'], sort=8)
 
+# one page per Book of Dragons dragon, picture first. Facts from the mod's 1.4.2 wiki.
+# Only bookofdragons:nightfury is a confirmed entity id; the others follow the <id>_egg item names
+# and must be checked on the PC before release (a wrong id only leaves the picture empty).
+BOD_DRAGONS = [
+    ('nightfury', 'Night Fury', 'bookofdragons:nightfury_egg', 'Strike class. 98 to 112 health. The rarest dragon.', """
+$(l)Where$(): only at night, flying over cold biomes. It perches above y140 or on cold cliffs, and only after day 20. A new moon, a storm or an empty Cliff roost makes one more likely.
+
+$(l)Attack$(): a charged bolt that explodes on impact, about 15 damage, reaching about 64 blocks.
+
+$(l)Special move$(): a flash of lightning for 8 damage that makes the dragon and its rider invisible for 5 seconds. Needs bond level 4, then waits 5 minutes.
+
+Shear one for 1 or 2 scales every few minutes. A white Night Fury can appear on a full moon above y140 in Frozen or Jagged Peaks, after day 40.
+"""),
+    ('skrill', 'Skrill', 'bookofdragons:skrill_egg', 'Strike class. 106 to 120 health. Attacks players on sight.', """
+$(l)Where$(): after day 15. In thunderstorms it flies 60 to 110 blocks up. By day it flies over frozen and jagged peaks, ice spikes and snowy slopes, and over oceans in rain. Two are never within about 1000 blocks of each other.
+
+$(l)Attack$(): a lightning beam, about 10 damage, reaching about 60 blocks.
+
+$(l)Special move$(): a lightning shield for 10 seconds that cuts damage taken by 85% and hits everything within 8 blocks for 8 damage. Needs bond level 4, then waits 2 minutes. Rain ends it.
+
+It fears only the Warden.
+"""),
+    ('deadly_nadder', 'Deadly Nadder', 'bookofdragons:deadly_nadder_egg', 'Tracker class. 112 to 128 health.', """
+$(l)Where$(): by day from day 1, in warm forests, jungles and cherry groves, usually near flowers. Never in taiga.
+
+$(l)Attack$(): a fire beam, about 5 damage plus burning, reaching 40 blocks.
+
+$(l)Special move$(): a volley of 3 to 7 tail spikes, up to about 18 damage. Waits 10 seconds between volleys.
+"""),
+    ('monstrous_nightmare', 'Nightmare', 'bookofdragons:monstrous_nightmare_egg', 'Stoker class. 172 to 190 health. The hardest to tame.', """
+$(l)Where$(): by day from day 8, in deserts, badlands and savannas, or near lava. Two are never within 192 blocks of each other.
+
+$(l)Attack$(): a short flame, about 5 damage, that sets things on fire, reaching 18 blocks.
+
+$(l)Special move$(): sets its own body alight, burning everything within 3 blocks, the rider included. Press again to put it out. Rain puts it out too.
+
+It attacks players, and it is the only dragon that dives underwater.
+"""),
+    ('hiddeous_zippleback', 'Hideous Zippleback', 'bookofdragons:hiddeous_zippleback_egg', 'Mystery class. 150 to 168 health.', """
+$(l)Where$(): at night in swamps, mangroves and mushroom fields at y50 or higher, and along rivers in rain. Rain or a new moon makes one more likely.
+
+$(l)Attack$(): a cloud of gas, 2 damage, that hangs in the air for 20 seconds.
+
+$(l)Special move$(): sets off any of its gas within 16 blocks. Needs no bond level and waits only 2 seconds.
+
+Its explosions never break blocks.
+"""),
+    ('gronckle', 'Gronckle', 'bookofdragons:gronckle_egg', 'Boulder class. 176 to 196 health.', """
+$(l)Where$(): in groups of 2 or 3, in shallow caves 10 to 30 blocks down near coal, iron or copper ore. By day also on stony shores and windswept hills.
+
+$(l)Attack$(): a charged ball of magma, about 6 damage, that explodes and sets fires.
+
+$(l)Gronckle Iron$(): feed it 6 dripstone blocks, 4 sandstone, 2 blocks of raw iron and 2 magma blocks. Five minutes later it drops 2 to 4 Gronckle Iron. No recipe uses it yet.
+"""),
+    ('whispering_death', 'Whispering Death', 'bookofdragons:whispering_death_egg', 'Boulder class. 136 to 160 health.', """
+$(l)Where$(): from day 12, in big dark caves at least 40 blocks down and at y0 or lower under mountains and badlands, or in dripstone caves and the deep dark at least 30 blocks down. Two are never within 192 blocks of each other.
+
+$(l)Attack$(): a stream of fire, about 7 damage, reaching 25 blocks.
+
+It can't dig through rock. Groom it with a brush.
+"""),
+    ('terrible_terror', 'Terrible Terror', 'bookofdragons:terrible_terror_scales', 'Stoker class. 20 to 22 health. Too small to ride.', """
+$(l)Where$(): by day on beaches, stony shores, oceans and jungles near water, up to 4 at a time. Often near fisherman villagers. A full moon makes them more likely.
+
+$(l)Attack$(): a tiny flame for 1 damage.
+
+$(l)On your shoulder$(): right-click it with an empty hand and it perches on your shoulder. It hops off when you take damage, swim, fly or sleep.
+"""),
+    ('speed_stinger', 'Speed Stinger', 'bookofdragons:speed_stinger_scales', 'Sharp class. 40 to 46 health. Wingless, and too small to ride.', """
+$(l)Where$(): only at night in total darkness, in taiga, snowy biomes, groves and dark forests, from day 3. Packs of 2 to 4. A full moon makes them more likely.
+
+$(l)Attack$(): a bite and a sting for 2 damage that paralyzes for 3 seconds, about every 10 seconds.
+
+It attacks players and villagers, stays away from Night Furies, Skrills and Monstrous Nightmares, and doesn't like being petted.
+"""),
+    ('hobgobbler', 'Hobgobbler', 'bookofdragons:hobgobbler_scales', 'Mystery class. 24 to 26 health.', """
+$(l)Where$(): by day from day 1, in plains, meadows, forests and savannas, in flocks of up to 6. Crops nearby make them more likely. Never within 192 blocks of your bed.
+
+$(l)Attack$(): flaming drool, about 2 damage plus 4 seconds of fire, and a bite for about 4.
+
+It can't be hurt by fire, runs from most monsters, and hunts chickens and rabbits.
+"""),
+]
+# the index fits 98px, so a long name is shortened there and kept whole on the picture
+BOD_FULL = {'monstrous_nightmare': 'Monstrous Nightmare'}
+for i, (did, name, icon, caption, text) in enumerate(BOD_DRAGONS):
+    # the AOF book screen draws no caption under a creature, so the class line opens the text
+    entry('dragons', f'bod_{did}', name, icon, caption + '\n' + text, sort=9 + i,
+          lead=[creature(f'bookofdragons:{did}', BOD_FULL.get(did, name))])
+
 # ================================================================ BOSSES
 entry('bosses', 'cataclysm', 'Cataclysm', 'cataclysm:ignitium_ingot', """
 Cataclysm's bosses wait at the bottom of great dungeons in every dimension: the Netherite Monstrosity, the Ender Guardian, the Harbinger, the Ancient Remnant, the Leviathan, Scylla, Maledictus, and Ignis.
@@ -723,10 +817,6 @@ The Twilight Forest's bosses, the Dead King, the Soulslike lords, the Wither and
 """, sort=6)
 
 # ---------------------------------------------------------------- our own bosses (AOF: Buddies and Bosses)
-def creature(entity, name, text='', scale=None):
-    p = {"type": "patchouli:entity", "entity": entity, "name": name, "text": text}
-    if scale: p["scale"] = scale
-    return p
 entry('bosses', 'gatekeeper', 'Ancient Gatekeeper', 'aof_buddies:gatekeeper_spawn_egg', """
 Every End portal has a guardian. The $(l)Ancient Gatekeeper$() sleeps in front of the frame and wakes when he sees you. Until he is beaten, no eye can be placed in that portal.
 
