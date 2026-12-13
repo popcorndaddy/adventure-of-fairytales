@@ -6,21 +6,25 @@ LIB = os.path.join(os.path.dirname(__file__), '..', '..', 'assets-src', 'sound-l
 I = 'kenney_impact-sounds/Audio/'; R = 'kenney_rpg-audio/Audio/'
 
 RECIPES = {
-    # the press head landing: a heavy plate hit, lowered, with a dull body thump under it
-    'press_stamp_a': dict(layers=[(I+'impactPlate_heavy_000.ogg', .84, 0, 0), (I+'impactPunch_heavy_000.ogg', .75, -8, 0)], lowpass=6000, length=.7),
-    'press_stamp_b': dict(layers=[(I+'impactMining_000.ogg', .9, 0, 0), (I+'impactMetal_heavy_000.ogg', .85, -4, 0)], lowpass=7000, length=.6),
-    # the head lifting off again: small and quiet, under the stamp
-    'press_lift_a': dict(layers=[(R+'metalLatch.ogg', .8, 0, 0)], gain=-10, length=.35),
-    'press_lift_b': dict(layers=[(R+'metalClick.ogg', .9, 0, 0)], gain=-8, length=.45),
-    # the crate lid popping open when something is delivered
-    'crate_lid_open_a': dict(layers=[(R+'creak3.ogg', 1.0, 0, 0), (I+'impactWood_light_000.ogg', 1.0, -6, .05)], gain=-4, length=.4),
-    'crate_lid_open_b': dict(layers=[(R+'doorOpen_1.ogg', 1.1, 0, 0)], gain=-6, length=.45),
-    # the lid settling shut
-    'crate_lid_close_a': dict(layers=[(I+'impactWood_medium_000.ogg', .9, 0, 0)], gain=-5, length=.4),
-    'crate_lid_close_b': dict(layers=[(R+'doorClose_2.ogg', 1.0, 0, 0)], gain=-6, length=.4),
-    # the Moonsilver Tuning Fork ringing as it tunes a crate
-    'fork_tune_a': dict(layers=[(I+'impactBell_heavy_002.ogg', 1.5, 0, 0)], highpass=400, length=.9),
-    'fork_tune_b': dict(layers=[(I+'impactBell_heavy_000.ogg', 2.0, 0, 0)], highpass=500, echo='0.8:0.75:90|180|300:0.45|0.3|0.18', pad=1.0, length=1.6),
+    # --- approved by the owner, 13 Dec ---
+    # the press head landing: a pick striking ore, lowered, with a sharper metal edge (was option B)
+    'press_stamp': dict(layers=[(I+'impactMining_000.ogg', .9, 0, 0), (I+'impactMetal_heavy_000.ogg', .85, -4, 0)], lowpass=7000, length=.6),
+    # the Moonsilver Tuning Fork tuning a crate: a high ring that hangs in the air (was option B)
+    'fork_tune': dict(layers=[(I+'impactBell_heavy_000.ogg', 2.0, 0, 0)], highpass=500, echo='0.8:0.75:90|180|300:0.45|0.3|0.18', pad=1.0, length=1.6),
+
+    # --- second round: mechanical, not wooden (owner: "the crate can sound more like a machine than a chest") ---
+    # the press head lifting again (quiet, under the stamp)
+    'press_lift_c': dict(layers=[(R+'drawKnife3.ogg', .6, 0, 0)], lowpass=5000, gain=-10, length=.55),
+    'press_lift_d': dict(layers=[(I+'impactMetal_light_000.ogg', .8, 0, 0), (R+'metalLatch.ogg', .7, -3, .12)], gain=-10, length=.45),
+    'press_lift_e': dict(layers=[(R+'metalPot3.ogg', .75, 0, 0)], lowpass=6000, gain=-11, length=.5),
+    # the crate lid opening when something is delivered
+    'crate_lid_open_c': dict(layers=[(R+'metalLatch.ogg', .85, 0, 0), (R+'drawKnife3.ogg', .55, -6, .06), (I+'impactMetal_light_002.ogg', .9, -8, .32)], gain=-4, length=.6),
+    'crate_lid_open_d': dict(layers=[(R+'metalClick.ogg', .8, 0, 0), (I+'impactPlate_light_000.ogg', .9, -6, .1)], gain=-4, length=.55),
+    'crate_lid_open_e': dict(layers=[(R+'drawKnife2.ogg', .5, 0, 0), (I+'impactTin_medium_000.ogg', 1.0, -4, .55)], lowpass=6000, gain=-5, length=.8),
+    # the lid shutting
+    'crate_lid_close_c': dict(layers=[(I+'impactPlate_medium_002.ogg', .85, 0, 0), (R+'metalLatch.ogg', .9, -4, .08)], gain=-4, length=.5),
+    'crate_lid_close_d': dict(layers=[(I+'impactMetal_medium_000.ogg', .8, 0, 0), (I+'impactGeneric_light_000.ogg', .7, -6, 0)], gain=-4, length=.4),
+    'crate_lid_close_e': dict(layers=[(R+'drawKnife3.ogg', .6, -4, 0), (I+'impactMetal_medium_003.ogg', .85, 0, .18)], lowpass=6000, gain=-4, length=.55),
 }
 
 def build(name, out):
