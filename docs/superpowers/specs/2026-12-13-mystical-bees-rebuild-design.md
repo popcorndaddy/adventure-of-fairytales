@@ -165,16 +165,25 @@ and a new job that fits this (section 2.5).
 
 The full list of 23 existing bees is reviewed in the plan: each one either gets a job here or is removed.
 
-### 2.5 The Cross Stake's new name and job (Q1)
+### 2.5 The Garden Post (the Cross Stake's new job)
 
-The owner finds the stake "semi useful" and wants a new name and purpose that make sense. Two options:
+The owner (13 Dec): "i enjoy the idea of hanging an item of sorts to help with pollination and essence percentages
+and stuff". So the Cross Stake becomes the **Garden Post** (working name, Q1): a tall post you place among your crops
+with a hook at the top. You hang one **charm** on the hook, and every crop within 7x7 of the post gets that charm's
+effect. One post holds one charm; to get two effects, place two posts.
 
-- **Option A, Pollen Trellis (my pick).** A tall frame you place among your crops and hang one pollen on. Crops
-  within 7x7 of it cross toward the hybrid that pollen belongs to far more often. Crossing still happens anywhere;
-  the Trellis lets you aim it. It keeps the stake's old role, but now it steers luck instead of being the only place
-  crossing works.
-- **Option B, Bee Perch.** A post that bees rest on between visits. Crops within 7x7 stay Thriving twice as long, and
-  your Apiarist bees wait on it when you leave the farm. It becomes the centre of a garden rather than a crossing tool.
+First charms (each made from honey, wax and essence):
+
+| Charm | Effect on crops around the post |
+|---|---|
+| Honeycomb Wreath | grow faster |
+| Essence Charm (one per MA tier) | higher chance of bonus essence; higher tiers give more |
+| Bloom Bundle | stay Thriving longer after a bee visit |
+| Hybrid Pollen (any hybrid's pollen) | cross toward that hybrid far more often |
+| Elemental charms (one per path, late) | the path's bee visits these crops first and works faster |
+
+Example: hang an Inferium Essence Charm on a post in your iron field, and every iron crop within 7x7 gets a better
+chance of dropping extra essence. Whether charms slowly wear out or last forever is Q2.
 
 ## 3. Progression
 
@@ -207,8 +216,8 @@ It is not combat armour: its defence stays around iron. It is the tool that make
 
 ### 4.2 Elemental sets (endgame, the paths)
 
-Each element is a "path" with the same full kit as Storm, minus the Thunder Bell (owner, 13 Dec): four armour
-pieces, a sword, a bow with its own arrows, an axe, a shovel and a shield. Every piece of every path has effects of
+Each element is a "path" with the same full kit as Storm, minus the Thunder Bell, which is removed from the mod
+entirely (owner, 13 Dec): four armour pieces, a sword, a bow with its own arrows, an axe, a shovel and a shield. Every piece of every path has effects of
 its own, so choosing a path changes how you play. A player can finish one path, or work toward all of them.
 
 | Path | Element | Role | Signature (first ideas) |
@@ -219,7 +228,6 @@ its own, so choosing a path changes how you play. A player can finish one path, 
 | **Bastion** | Earth | holding the line | a stone shell that absorbs one big hit then recharges; a ground slam that stuns; cannot be knocked back; a shovel that digs 3x3 |
 
 The effects listed are first ideas. Each path gets its own design round with art previews before it is built.
-Whether the Thunder Bell also leaves the Storm path is question Q2.
 
 **The Storm gear stays as it looks and works** (owner, 13 Dec). Its recipe chain moves to the new progression (Crowned
 Essence instead of the current parts where they no longer exist), and its numbers are measured against the bosses
@@ -229,9 +237,27 @@ Essence instead of the current parts where they no longer exist), and its number
 - A set's bonus needs all four armour pieces. Pieces from two paths never combine their bonuses.
 - Every strong effect has a cooldown, shown on the item's bar, so it can be timed and missed.
 - Each path's last step needs its element's hybrid essence, Crowned Essence from the Grand Apiary, and a trophy from a
-  hard boss of a matching theme. Trophies are an item tag per path, so a pack can choose its own bosses with a
-  datapack. In this pack they come from Traveloptics, Cataclysm and similar bosses (proposed per path in its design
-  round). Where no boss mod is installed, the tag falls back to vanilla bosses (Q3). This is what makes the sets the hardest gear to get, and it
+  hard boss of a matching theme. Each path lists bosses in order of preference: the best-fitting modded boss that is
+  installed counts, and if none is, a vanilla boss (Ender Dragon, Wither, Elder Guardian or Warden) does (owner,
+  13 Dec). The list is an item tag, so other packs can change it with a datapack. Each path's boss is proposed in its
+  design round.
+
+### 4.4 Exploring other dimensions
+
+The owner (13 Dec): "dont forget their are other dimension too so make players explore them for things and parts. and
+maybe even bees." Each path sends the player to a dimension for its bee and some of its parts. With the dimension mod
+missing, each falls back to a vanilla place.
+
+| Path | Dimension in this pack | What is found there | Vanilla fallback |
+|---|---|---|---|
+| Storm | The Aether (sky islands) | wild Storm bee nests; a sky-only part for the armour | the End |
+| Ember | The Nether | wild Ember bee nests in nether forests; a heat-forged part | the Nether (vanilla already) |
+| Tide | the oceans and Aquamirae's Ice Maze | wild Tide bee nests on reefs; a deep-sea part | ocean monuments |
+| Bastion | Deeper and Darker's Otherside | wild Bastion bee nests in the caves; a part from the deep | the Deep Dark |
+| Grand Apiary | The Bumblezone | Crownflower seeds and royal parts; the Bee Queen trades for them | jungle bee nests |
+| Garden extras | The Twilight Forest | rare hybrid seeds in its gardens and hedge mazes | flower forests |
+
+Path bees are found only in the wild, in their dimension, so getting a path's bee is the first step down that path. This is what makes the sets the hardest gear to get, and it
   sends players into the rest of the pack.
 - Sets are unbreakable, like Storm today, so the long road isn't undone by repairs.
 - Sets keep three MA augment slots, like Storm (my call, so all paths work the same way). The bench tests in 4.3
@@ -308,17 +334,18 @@ These are first ideas. Each mod gets its own short design round with the owner a
 | Today | Plan |
 |---|---|
 | Matching-bee bonus, bees visiting crops | kept as the base of 2.2 |
-| Stormforged gear | kept as the Storm path; recipe chain moves to the new progression; Thunder Bell depends on Q2 |
+| Stormforged gear | kept as the Storm path; recipe chain moves to the new progression |
+| Thunder Bell | removed entirely (owner, 13 Dec): item, recipe, texture, config, guide and quest entries deleted |
 | Four cultivars, their flowers and bees | kept as the first hybrids |
 | Bloom Pollen, Charged/Warding/Sovereign Pollen | kept where 2.3 and 2.4 use them, removed where they don't |
 | Resins, Nursery Wax, Wardweave, Royal Seal, Crown Sigil | each kept only if the new progression uses it; the rest deleted |
-| Cross Stake | renamed and given a new job (2.5, Q1); placed stakes become the new block |
+| Cross Stake | becomes the Garden Post (2.5); placed stakes turn into posts |
 | 23 bees | each given a job or removed (2.4) |
 | Field guide and quest chapter `44_storm_and_pollen` | rewritten for the new progression, plainly worded |
 
 **Existing worlds** (my call): items that keep a role keep their id. Items that are removed are remapped when a
 world loads to a small refund of what made them (essence or honey), so nobody's chest fills with missing items.
-Placed Cross Stakes turn into the renamed block.
+Placed Cross Stakes turn into Garden Posts.
 
 The materials art preview from earlier today stays on hold until this design settles which materials survive.
 
@@ -353,9 +380,9 @@ Each step ends with art previews and a test on Colten's PC (asked first), and Ma
 ## 11. Questions for the owner
 
 Answered 13 Dec: works in other packs; T.O is Traveloptics; bees only ever help; crossing in the open field; new
-paths get Storm's full kit without a bell; Air, Fire, Water and Earth, each with its own purpose.
+paths get Storm's full kit; Air, Fire, Water and Earth, each with its own purpose; the Thunder Bell is removed; trophies
+from the best-fitting modded boss, else a vanilla boss; dimensions for bees and parts; hang items on the old stake.
 
-- **Q1.** The Cross Stake's new name and job: Option A (Pollen Trellis) or Option B (Bee Perch), section 2.5.
-- **Q2.** Does the Thunder Bell also leave the Storm path, or stay as Storm's own item?
-- **Q3.** In packs with no boss mods, should each path's trophy come from a vanilla boss (Ender Dragon, Wither, Elder
-  Guardian, Warden)?
+- **Q1.** Is "Garden Post" a good name, or do you want another?
+- **Q2.** Should charms slowly wear out (so honey and essence keep a use), or last forever once hung?
+- **Q3.** Do the dimensions in 4.4 fit each path?
