@@ -56,7 +56,7 @@ public class TuningForkItem extends Item {
             msg = tune(crate, p == null ? null : p.getUUID(), prong(c.getItemInHand(), "ProngA"), prong(c.getItemInHand(), "ProngB"));
         }
         boolean ok = msg.endsWith("tuned");
-        level.playSound(null, c.getClickedPos(), ok ? SoundEvents.AMETHYST_BLOCK_RESONATE : SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.BLOCKS, 1f, ok ? 1.4f : 0.8f);
+        level.playSound(null, c.getClickedPos(), ok ? com.aof.industry.Registry.FORK_TUNE.get() : SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.BLOCKS, 1f, ok ? 1f : 0.8f);
         if (p != null) p.displayClientMessage(Component.translatable(msg, colour(prong(c.getItemInHand(), "ProngA")), colour(prong(c.getItemInHand(), "ProngB"))), true);
         return InteractionResult.CONSUME;
     }

@@ -40,6 +40,14 @@ public final class Registry {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, Industry.MODID);
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, Industry.MODID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Industry.MODID);
+    public static final DeferredRegister<net.minecraft.sounds.SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, Industry.MODID);
+    /** Our own sounds (made from CC0 packs by tools/sound/design.py; credits in CREDITS-SOUNDS.md). */
+    public static final RegistryObject<net.minecraft.sounds.SoundEvent> PRESS_STAMP = sound("machine.press.stamp"),
+            PRESS_LIFT = sound("machine.press.lift"), CRATE_LID_OPEN = sound("crate.lid.open"),
+            CRATE_LID_CLOSE = sound("crate.lid.close"), FORK_TUNE = sound("tool.tuning_fork.tune");
+    private static RegistryObject<net.minecraft.sounds.SoundEvent> sound(String name) {
+        return SOUNDS.register(name, () -> net.minecraft.sounds.SoundEvent.createVariableRangeEvent(new net.minecraft.resources.ResourceLocation(Industry.MODID, name)));
+    }
     public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, Industry.MODID);
     public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, Industry.MODID);
 
@@ -154,5 +162,6 @@ public final class Registry {
         TABS.register(bus);
         RECIPE_TYPES.register(bus);
         SERIALIZERS.register(bus);
+        SOUNDS.register(bus);
     }
 }

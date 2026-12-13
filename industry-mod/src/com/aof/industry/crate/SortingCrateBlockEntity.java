@@ -219,6 +219,20 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
     }
 
     /** Once a second: empties a Sophisticated Backpack placed on top of the crate into the inbox. */
+    /** Client: the tick the lid lands shut, for its sound. */
+    private long closeSoundAt = Long.MIN_VALUE;
+    public static void clientTick(Level level, BlockPos pos, BlockState state, SortingCrateBlockEntity crate) {
+        if (crate.closeSoundAt != Long.MIN_VALUE && level.getGameTime() >= crate.closeSoundAt) {
+            crate.closeSoundAt = Long.MIN_VALUE;
+            crate.sound(com.aof.industry.Registry.CRATE_LID_CLOSE.get());
+        }
+    }
+    private void sound(net.minecraft.sounds.SoundEvent e) {
+        if (level == null) return;
+        level.playLocalSound(worldPosition.getX() + 0.5, worldPosition.getY() + 0.8, worldPosition.getZ() + 0.5, e,
+                net.minecraft.sounds.SoundSource.BLOCKS, 0.6f, 0.95f + level.random.nextFloat() * 0.1f, false);
+    }
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, SortingCrateBlockEntity crate) {
         if (level.getGameTime() % 4 == (pos.asLong() & 3)) crate.watchDeliveries(level.getGameTime());
         if (crate.tier.atLeast(CrateTier.EMBERBRASS)) crate.gather();
@@ -264,8 +278,12 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
             if (d != lastDelivery && level != null && level.isClientSide) {
                 // a new delivery: reopen the lid from wherever it is now, without a jump (anim/LidMotion.retrigger)
                 long now = level.getGameTime();
-                double s = com.aof.industry.anim.LidMotion.retrigger(now - lidOrigin);
+                double was = now - lidOrigin;
+                double s = com.aof.industry.anim.LidMotion.retrigger(was);
                 lidOrigin = now - (long) Math.floor(s);
+                // the opening sound only when the lid was shut or shutting; a lid already up just stays up
+                if (was >= com.aof.industry.anim.LidMotion.HOLD_END) sound(com.aof.industry.Registry.CRATE_LID_OPEN.get());
+                closeSoundAt = lidOrigin + (long) com.aof.industry.anim.LidMotion.CLOSE_END;
             }
             lastDelivery = d;
         }

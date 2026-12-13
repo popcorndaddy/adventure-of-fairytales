@@ -86,5 +86,10 @@
   "jei.aof_industry.info.dies": "Dies go in the Mechanical Press's die slot and decide what it makes:\n- Plate Die: ingots into plates.\n- Gear Die: ingots into gears.\n- Wire Die: ingots into wire, and wire into springs.\n- Crushing Die: ore into dust.\n\nWith no die, the press combines ingredients (alloys and Ember Charge). Dies wear down as they're used.",
   "jei.aof_industry.info.upgrade_frame": "The blank every machine upgrade is built on. Upgrades go in the panel on the side of a machine's or crate's screen.",
   "jei.aof_industry.info.efficiency": "Goes in a machine's upgrade panel. Each one (up to 4) makes fuel last 25% longer, and it works with Speed upgrades to cancel out their extra fuel use.",
-  "jei.aof_industry.info.output": "Goes in a machine's upgrade panel. The machine pushes its finished items into any chest or container touching it, so you don't have to empty it by hand."
+  "jei.aof_industry.info.output": "Goes in a machine's upgrade panel. The machine pushes its finished items into any chest or container touching it, so you don't have to empty it by hand.",
+  "subtitles.aof_industry.machine.press.stamp": "Press stamps",
+  "subtitles.aof_industry.machine.press.lift": "Press lifts",
+  "subtitles.aof_industry.crate.lid.open": "Crate lid opens",
+  "subtitles.aof_industry.crate.lid.close": "Crate lid shuts",
+  "subtitles.aof_industry.tool.tuning_fork.tune": "Tuning Fork rings"
 }

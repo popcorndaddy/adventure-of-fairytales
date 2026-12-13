@@ -8,7 +8,6 @@ import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -144,7 +143,14 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
         }
         // the stroke sits at the end of each cycle: the ram lands as the item is made (anim/PressStroke)
         if (motion.tickPress(working && time > 0, clientProgress, rate > 0 ? time / rate : 0)) impact();
+        // the head starts rising when the impact hold ends (anim/PressStroke: strike ends at 10, hold at 13)
+        if (liftIn > 0 && --liftIn == 0 && level != null)
+            level.playLocalSound(worldPosition.getX() + 0.5, worldPosition.getY() + 0.6, worldPosition.getZ() + 0.5,
+                    com.aof.industry.Registry.PRESS_LIFT.get(), SoundSource.BLOCKS, 0.7f, 0.95f + level.random.nextFloat() * 0.1f, false);
     }
+
+    /** Client: ticks until the lift sound, counted from the impact. */
+    private int liftIn;
 
     public boolean isWorking() { return working; }
     public ItemStack shownItem() { return shown; }
@@ -155,7 +161,8 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
         Direction f = getBlockState().getValue(MachineBlock.FACING);
         double[] c = HearthSmelterBlockEntity.rotate(0, -1.5 / 16.0, f);   // the bed sits a little toward the front
         x += c[0]; z += c[1];
-        level.playLocalSound(x, y, z, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.18f, 1.6f + level.random.nextFloat() * 0.2f, false);
+        level.playLocalSound(x, y, z, com.aof.industry.Registry.PRESS_STAMP.get(), SoundSource.BLOCKS, 0.7f, 0.95f + level.random.nextFloat() * 0.1f, false);
+        liftIn = (int) (com.aof.industry.anim.PressStroke.HOLD_END - com.aof.industry.anim.PressStroke.STRIKE_END);
         for (int i = 0; i < 6; i++)
             level.addParticle(ParticleTypes.POOF, x + (level.random.nextDouble() - 0.5) * 0.3, y, z + (level.random.nextDouble() - 0.5) * 0.3,
                     (level.random.nextDouble() - 0.5) * 0.06, 0.01, (level.random.nextDouble() - 0.5) * 0.06);

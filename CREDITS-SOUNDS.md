@@ -5,7 +5,11 @@ Every sound in our mods, where it comes from and its licence. Our sounds are bui
 
 | Mod | Sound | Built from | Source | Licence |
 |---|---|---|---|---|
-| (first set awaiting the owner's choice; filled in when sounds go into a mod) | | | | |
+| Storage & Industry | Press stamps | impactMining_000, impactMetal_heavy_000 | Kenney, Impact Sounds | CC0 |
+| Storage & Industry | Press lifts | drawKnife3 | Kenney, RPG Audio | CC0 |
+| Storage & Industry | Crate lid opens | metalClick (RPG Audio), impactPlate_light_000 (Impact Sounds) | Kenney | CC0 |
+| Storage & Industry | Crate lid shuts | impactPlate_medium_002 (Impact Sounds), metalLatch (RPG Audio) | Kenney | CC0 |
+| Storage & Industry | Tuning Fork rings | impactBell_heavy_000 | Kenney, Impact Sounds | CC0 |
 
 ## Sources
 - **Kenney**, Impact Sounds and RPG Audio, https://kenney.nl, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).

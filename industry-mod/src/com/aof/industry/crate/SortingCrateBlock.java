@@ -72,6 +72,6 @@ public class SortingCrateBlock extends BaseEntityBlock {
 
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, Registry.SORTING_CRATE_BE.get(), SortingCrateBlockEntity::serverTick);
+        return createTickerHelper(type, Registry.SORTING_CRATE_BE.get(), level.isClientSide ? SortingCrateBlockEntity::clientTick : SortingCrateBlockEntity::serverTick);
     }
 }
