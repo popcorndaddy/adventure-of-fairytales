@@ -1,4 +1,8 @@
-# Storage and Industry, Phase 1 (Foundation) Implementation Plan
+# Storage and Industry, Phase A (Foundation) Implementation Plan
+
+**Updated 13 Dec for the approved redesign** (`docs/superpowers/specs/2026-12-13-storage-industry-redesign.md`):
+this is its Phase A. Changes: sounds wait for CC0 library access (no placeholders), the Artificer's Journal chapter
+system and JEI information pages are added (Tasks 9-10), Mekanism is out. Progress ledger at the end.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans. Master Academy departments:
 > Studio, Animation, VFX, Audio, Optimization, QA, Minecraft modpacks.
@@ -96,18 +100,41 @@ These classes are not used by the mod yet (Task 3 wires them in), so 1.1.3's beh
   Pattern differs as well as colour. Faint pass through walls, full pass depth-tested. Never places blocks.
 - First user: the Tuning Fork shows crate channel links while held, fading over 0.5 s.
 
-### Task 6. Sound library (`sound/`) — needs a decision on sources (bible Q2), then the toolchain
+### Task 6. Sound library (`sound/`) — **waits for CC0 library access** (owner, 13 Dec); no placeholders
 
 - `sounds.json` with ~30 events and variants; a `MachineSounds` helper with ±6–10% pitch, a cooldown so fast cycles
   don't stack, positional falloff, and a looping gear sound that follows the flywheel's speed.
-- Until sources are chosen, events point at vanilla sounds so the wiring can be tested.
+- Sources: Kenney (CC0), OpenGameArt (CC0 only), Freesound (CC0). Every file listed in `CREDITS-SOUNDS.md` with its
+  source and licence.
 
 ### Task 7. Client config and debug commands — needs the toolchain
 
 - `aof_industry-client.toml`: animation detail, particle density, reduced effects, effect distance, connection lines.
 - `/aofi anim`, `/aofi testscene` (builds a floor with one of each machine and each outline primitive), overlay toggle.
 
+### Task 9. JEI information pages (owner, 13 Dec)
+
+- A shared `compat/jei` helper that adds an information page to any item from the lang file
+  (`jei.aof_industry.info.<item>`), so every chapter only writes text.
+- First pages: Emberstone and Moonsilver ores (height band, how common, which pickaxe; numbers taken from the
+  worldgen data and checked with `/aofi count`), Ember Charge, the Sorting Crate tiers, the Tuning Fork, the dies.
+- Proof: bench JEI isn't visible, so a unit check that every info key exists in `en_us.json`, plus the in-game look.
+
+### Task 10. Artificer's Journal: chapter system and look
+
+- The look follows the Book of Creatures style (owner rule for every book). **Mock-ups to the owner first.**
+- Chapters come from data (`assets/aof_industry/journal/chapters/*.json`: goal, new things, pages); a chapter's goal is
+  an advancement; finishing it unlocks the next and plays a chime. Industry must stay standalone, so the screen lives
+  in Industry, not Buddies.
+
 ### Task 8. Gate
 
 Run every bench scenario, compare with the 1.1.3 results in `tools/bench/*report*.txt`, write the Phase 1 handoff,
 bump to 1.2.0 on a branch, and **ask the owner before the in-game test scene check**.
+
+## Ledger
+- Task 1: done (12 Dec), AnimTest 55/55.
+- Task 2: done in place in `machine/` and `crate/` (12 Dec; states set by the server, synced on change). Ruling: kept
+  in `machine/` rather than moving to `core/`, since moving files changes nothing for the player.
+- Task 3: partly done (12 Dec): press and smelter motion and the hinged lid. Left: detail levels, distance cut-off,
+  overlay and slow motion.
