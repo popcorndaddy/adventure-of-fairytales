@@ -104,7 +104,16 @@ the existing checks), migration of `PlacedStorage` into the records, bounded bac
    something where he did. Commands remain for testing.
 3. **Rule scope:** a lesson applies to the storeroom it was taught in; the player can widen it to everywhere.
 
-## 7. Calls made here (the owner may overrule)
-- The old classifier (`LeafyCategories`) is retired once the new one passes the same bench; categories stay as players
-  know them.
-- Records are capped (4,096 per dimension per owner to start) with stale-first eviction; the cap is a config value.
+## 7. More of the owner's decisions (13 Dec)
+- Retire the old classifier (`LeafyCategories`) and the classic sorting mode once the new one matches it on every test.
+- The index remembers up to **3,500 containers per dimension**; past that, gone ones are forgotten first, then the
+  longest unseen.
+- Working rule from the owner: build what the specification says; ask before any choice it doesn't settle.
+
+## 8. Specification items still owed (found in review, 13 Dec)
+**Done since:** §14–15 reservations (`Reservations`: tasks with expiry and hand-over, items set aside at a source, slots
+promised at a destination, all saved; `TransferLog` open/close with interrupted transfers logged; `/storage
+reservations`); bench `leafy_competing` (two Leafies, one crate: emptied, totals exact, no shared chest, all closed).
+**Still owed:** §11 rule scopes at
+every level with precedence and "widen"; §3/§17 storage adapter interface; §8 bounded background reconciliation;
+§4/§7 import of placed storage and discovered-versus-authorised.

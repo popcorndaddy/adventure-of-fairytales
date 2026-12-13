@@ -206,6 +206,7 @@ public class OrganizeChestsGoal extends Goal {
         var index = com.aof.buddies.mind.storage.mc.StorageIndexData.get(level);
         String dim = level.dimension().location().toString();
         long now = level.getGameTime();
+        index.tidy(now);
         if (index.discoveryDue(level, centre.asLong() * 31 + r)) discover(level, index, centre, r);
         for (var rec : index.registry().near(dim, centre.asLong(), Math.max(r, VERTICAL))) {
             BlockPos p = BlockPos.of(rec.id().pos());
@@ -304,7 +305,24 @@ public class OrganizeChestsGoal extends Goal {
         return LeafyCategories.fit(chestCat, b.label != null, cat, b.items.containsKey(k));
     }
 
-    private static boolean room(Box b, ItemStack s) {
+    /**
+     * Room for this stack, counting what's promised to other Leafies' deliveries (spec 15): it fits if it tops up a
+     * stack already there, or there's a free slot nobody else has been promised.
+     */
+    static boolean roomFor(net.minecraft.server.level.ServerLevel level, Box b, ItemStack s, java.util.UUID me) {
+        if (!ItemHandlerHelper.insertItemStacked(b.h, s.copyWithCount(1), true).isEmpty()) return false;
+        int free = 0;
+        for (int i = 0; i < b.h.getSlots(); i++) {
+            ItemStack st = b.h.getStackInSlot(i);
+            if (st.isEmpty()) free++;
+            else if (ItemStack.isSameItemSameTags(st, s) && st.getCount() < st.getMaxStackSize()) return true;   // tops up a stack
+        }
+        var res = com.aof.buddies.mind.storage.mc.StorageIndexData.get(level).reservations();
+        return res.free(b.pos, free, me, level.getGameTime()) > 0;
+    }
+
+    private boolean room(Box b, ItemStack s) {
+        if (leafy.level() instanceof net.minecraft.server.level.ServerLevel l) return roomFor(l, b, s, leafy.getUUID());
         return ItemHandlerHelper.insertItemStacked(b.h, s.copyWithCount(1), true).isEmpty();
     }
 
@@ -334,7 +352,7 @@ public class OrganizeChestsGoal extends Goal {
     /** The best place for a stack, never the chest it's leaving. */
     private Box place(ItemStack s, long from) {
         if (LeafyPlacer.ENABLED && leafy.level() instanceof net.minecraft.server.level.ServerLevel sl)   // the sorting engine
-            return LeafyPlacer.place(boxes, s, from, sl, leafy.getOwnerUUID());
+            return LeafyPlacer.place(boxes, s, from, sl, leafy.getOwnerUUID(), leafy.getUUID());
         String cat = category(s), k = key(s);
         Box taught = learnedHome(s, k);
         if (taught != null && taught.pos != from) return taught;
@@ -482,7 +500,13 @@ public class OrganizeChestsGoal extends Goal {
             Box b = boxes.get(here);
             if (b == null || b.crate == null || !hasRoom(bp)) return false;
             IItemHandler in = b.crate;
-            for (int i = 0; i < in.getSlots(); i++) if (!in.getStackInSlot(i).isEmpty() && move(in, i, bp, here, -1)) return true;
+            var res = com.aof.buddies.mind.storage.mc.StorageIndexData.get((ServerLevel) leafy.level()).reservations();
+            long t = leafy.level().getGameTime();
+            for (int i = 0; i < in.getSlots(); i++) {
+                ItemStack st = in.getStackInSlot(i);
+                if (st.isEmpty() || res.available(here, key(st), count(in, key(st)), leafy.getUUID(), t) <= 0) continue;
+                if (move(in, i, bp, here, -1)) return true;
+            }
             return false;
         }
         if (job == Job.DEPOSIT) {
@@ -506,7 +530,7 @@ public class OrganizeChestsGoal extends Goal {
             Box to = betterPlace(b, s);
             if (to == null) continue;
             String k = key(s);
-            if (move(chest, i, bp, here, -1)) { homes.put(k, to.pos); return true; }
+            if (move(chest, i, bp, here, -1)) { homes.put(k, to.pos); promise(to.pos); return true; }
         }
         return false;
     }
@@ -518,6 +542,13 @@ public class OrganizeChestsGoal extends Goal {
 
     /** Moves a stack between his backpack and the storage at {@code pos}; {@code sign} is +1 into that storage, -1 out
      *  of it. Tells LeafyLearning, so a player who has that storage open isn't credited with his moves. */
+    /** A slot at this destination is promised to his delivery (spec 15), for as long as a delivery reasonably takes. */
+    private void promise(long dest) {
+        if (!(leafy.level() instanceof net.minecraft.server.level.ServerLevel l)) return;
+        long n = leafy.homes().values().stream().filter(v -> v == dest).count();
+        com.aof.buddies.mind.storage.mc.StorageIndexData.get(l).reservations().slots(dest, leafy.getUUID(), (int) Math.max(1, n), l.getGameTime(), 2400);
+    }
+
     private boolean move(IItemHandler from, int slot, IItemHandler to, long pos, int sign) {
         ItemStack s = from.getStackInSlot(slot);
         ItemStack out = from.extractItem(slot, Math.min(s.getCount(), s.getMaxStackSize()), true);
@@ -536,6 +567,20 @@ public class OrganizeChestsGoal extends Goal {
         if (leafy.level() instanceof net.minecraft.server.level.ServerLevel sl) {
             LeafyLearning.leafyMoved(sl, pos, k, sign * (fits - left.getCount()));
             com.aof.buddies.mind.storage.mc.StorageIndexData.changed(sl, BlockPos.of(pos));
+            var idx = com.aof.buddies.mind.storage.mc.StorageIndexData.get(sl);
+            String me = leafy.getUUID().toString().substring(0, 8);
+            int moved = fits - left.getCount();
+            if (sign < 0) idx.transfers.open(sl.getGameTime(), me, pos, k, moved);           // taken: a delivery under way
+            else {                                                                          // delivered: close what it finishes
+                int rest = moved;
+                for (var o : idx.transfers.openFor(me, k)) {
+                    if (rest <= 0) break;
+                    int part = Math.min(rest, o.amount());
+                    idx.transfers.close(o.id(), pos, part, sl.getGameTime());
+                    rest -= part;
+                }
+                if (leafy.homes().values().stream().noneMatch(v -> v == pos)) idx.reservations().releaseSlots(pos, leafy.getUUID());
+            }
         }
         leafy.itemMoves++;
         return true;

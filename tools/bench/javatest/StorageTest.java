@@ -2,6 +2,7 @@ import com.aof.buddies.mind.Tree;
 import com.aof.buddies.mind.storage.*;
 
 import java.util.*;
+import java.util.UUID;
 
 /** Storage Index core (mind/storage): identity, contents, freshness, access, bounds, persistence. */
 public class StorageTest {
@@ -84,6 +85,34 @@ public class StorageTest {
         for (int i = 0; i < 5; i++) log.record(200 + i, "leafy-1", 1L, 2L, "minecraft:dirt", 1, 1, 1);
         check("the log is bounded, newest kept", log.recent().size() == 4 && log.recent().get(0).time() == 204, log.recent());
         check("failures are kept apart so they aren't pushed out", log.failures().size() == 2, log.failures());
+
+        // reservations (spec 14-15): tasks, sources, destinations; expiry, hand-over, recovery
+        UUID L1 = new UUID(1, 1), L2 = new UUID(2, 2);
+        Reservations res = new Reservations();
+        check("a task goes to the first who asks", res.task("sort:" + B, L1, 0, 200));
+        check("a second Leafy is refused it", !res.task("sort:" + B, L2, 10, 200));
+        check("its holder can renew it", res.task("sort:" + B, L1, 100, 200) && res.holder("sort:" + B, 150).equals(L1));
+        check("it expires if not renewed, and then is free", res.holder("sort:" + B, 400) == null && res.task("sort:" + B, L2, 400, 200));
+        check("a task can be handed over", res.handOver("sort:" + B, L2, L1, 410) && res.holder("sort:" + B, 420).equals(L1));
+        Reservations back2 = Reservations.load(res.save());
+        check("reservations survive a save, with their holder and expiry", L1.equals(back2.holder("sort:" + B, 420)) && back2.holder("sort:" + B, 700) == null);
+        res.source(C, "minecraft:iron_ingot", L1, 30, 500, 200);
+        check("items reserved by another aren't available to fetch", res.available(C, "minecraft:iron_ingot", 50, L2, 510) == 20
+                && res.available(C, "minecraft:iron_ingot", 50, L1, 510) == 50);
+        res.slots(B, L1, 3, 500, 200);
+        check("slots promised to another aren't free", res.free(B, 5, L2, 510) == 2 && res.free(B, 5, L1, 510) == 5);
+        res.releaseAll(L1);
+        check("releasing everything a Leafy held frees it", res.available(C, "minecraft:iron_ingot", 50, L2, 520) == 50 && res.free(B, 5, L2, 520) == 5);
+
+        // transfers in progress: closed when they arrive, logged as interrupted when they never do
+        TransferLog tl = new TransferLog(8);
+        long id = tl.open(600, "leafy-1", C, "minecraft:iron_ingot", 30);
+        check("an open transfer is listed", tl.open().size() == 1);
+        tl.close(id, B, 30, 700);
+        check("closing it records the delivery", tl.open().isEmpty() && tl.recent().get(0).ok() && tl.recent().get(0).arrived() == 30);
+        tl.open(800, "leafy-2", C, "minecraft:stone", 10);
+        var lostOnes = tl.expireOpen(800 + TransferLog.OPEN_FOR + 1);
+        check("one that never arrives is logged as interrupted", lostOnes.size() == 1 && tl.failures().get(0).why().contains("interrupted"), tl.failures());
 
         System.out.println(pass + " passed, " + fail + " failed");
         if (fail > 0) System.exit(1);

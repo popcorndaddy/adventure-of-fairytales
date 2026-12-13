@@ -51,6 +51,14 @@ public final class StorageCommand {
                     src.sendSuccess(() -> Component.literal(why), false);
                     return l == null ? 0 : 1;
                 })))
+                .then(Commands.literal("reservations").executes(ctx -> {
+                    var level = ctx.getSource().getLevel();
+                    var d = StorageIndexData.get(level);
+                    var lines = d.reservations().describe(level.getGameTime());
+                    String open = d.transfers.open().size() + " deliveries under way";
+                    ctx.getSource().sendSuccess(() -> Component.literal(lines.size() + " reservations, " + open + (lines.isEmpty() ? "" : "\n" + String.join("\n", lines.subList(0, Math.min(10, lines.size()))))), false);
+                    return lines.size();
+                }))
                 .then(Commands.literal("find").then(Commands.argument("item", net.minecraft.commands.arguments.item.ItemArgument.item(e.getBuildContext())).executes(ctx -> {
                     var level = ctx.getSource().getLevel();
                     String id = String.valueOf(ForgeRegistries.ITEMS.getKey(net.minecraft.commands.arguments.item.ItemArgument.getItem(ctx, "item").getItem()));

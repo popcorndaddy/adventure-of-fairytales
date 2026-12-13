@@ -50,15 +50,18 @@ g0 = int(re.search(r"gen (\d+)", before).group(1)); g1 = int(re.search(r"gen (\d
 check("barrel" in after and g1 > g0 and "bread" not in after, f"a replaced container is new storage that inherits nothing ({after[:70]})")
 
 g = run(["storage find minecraft:gold_ingot"])[0].strip()
-check("x7" in g and "unverified" not in g, f"the far chest was found while its chunk was loaded ({g})")
+far = f"[{FAR[0]}, {FAR[1]}, {FAR[2]} x7"
+def entry(text):                                  # this chest's own entry in a /storage find answer
+    m = re.search(re.escape(far) + r"( unverified)?\]", text); return m.group(0) if m else ""
+check(entry(g) == far + "]", f"the far chest was found while its chunk was loaded ({entry(g) or g[:90]})")
 # a Leafy only surveys near himself, where chunks are loaded; "where is it" from elsewhere must check access itself.
 # Unload everything (no players on the bench), then ask.
 say(["kill @e[type=aof_buddies:leafy_traveler]", "forceload remove all"])
 for _ in range(20):
     time.sleep(2)
     fg = run(["storage find minecraft:gold_ingot"])[0].strip()
-    if "unverified" in fg: break
-check("unverified" in fg, f"a chest in an unloaded chunk is kept but unverified ({fg})")
+    if "unverified" in entry(fg): break
+check(entry(fg) == far + " unverified]", f"a chest in an unloaded chunk is kept but unverified ({entry(fg) or fg[:90]})")
 
 say(["save-all flush"])
 time.sleep(2)

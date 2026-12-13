@@ -25,13 +25,18 @@ public final class LeafyPlacer {
     private static final DestinationResolver RESOLVER = new DestinationResolver(new SemanticClassifier(), Map.of());
 
     public static OrganizeChestsGoal.Box place(Map<Long, OrganizeChestsGoal.Box> boxes, ItemStack s, long from, ServerLevel level, UUID owner) {
+        return place(boxes, s, from, level, owner, null);
+    }
+
+    /** {@code me}: the Leafy asking, so slots promised to other Leafies' deliveries don't count as room. */
+    public static OrganizeChestsGoal.Box place(Map<Long, OrganizeChestsGoal.Box> boxes, ItemStack s, long from, ServerLevel level, UUID owner, UUID me) {
         List<Storage> storage = new ArrayList<>(boxes.size());
         for (OrganizeChestsGoal.Box b : boxes.values()) {
             if (b.crate != null) continue;                          // a Sorting Crate is an inbox, never a destination
             var p = net.minecraft.core.BlockPos.of(b.pos);
             Set<String> holds = new HashSet<>();
             for (String k : b.items.keySet()) holds.add(k.contains("{") ? k.substring(0, k.indexOf('{')) : k);
-            boolean room = ItemHandlerHelper.insertItemStacked(b.h, s.copyWithCount(1), true).isEmpty();
+            boolean room = OrganizeChestsGoal.roomFor(level, b, s, me);
             storage.add(new Storage(Long.toString(b.pos), p.getX(), p.getY(), p.getZ(), b.label, b.theme, holds, room));
         }
         SortRules rules = owner == null ? new SortRules() : SortRulesData.get(level).rules(level, owner);

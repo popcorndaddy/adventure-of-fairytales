@@ -25,7 +25,7 @@ import java.util.*;
 @Mod.EventBusSubscriber(modid = com.aof.buddies.BuddiesMod.MODID)
 public final class StorageIndexData extends SavedData {
     private static final String NAME = "aof_storage_index";
-    public static final int CAP = 4096;
+    public static final int CAP = 3500;            // the owner's figure, per dimension
     private StorageRegistry registry = new StorageRegistry(CAP);
     /** Containers known to have changed since they were last read (transient: a reload re-reads anyway). */
     private final Set<Long> dirty = new HashSet<>();
@@ -39,6 +39,11 @@ public final class StorageIndexData extends SavedData {
     public StorageRegistry registry() { return registry; }
     /** Recent transfers and failures in this dimension (not saved: it's for watching what happens now). */
     public final TransferLog transfers = new TransferLog(64);
+    private Reservations reservations = new Reservations();
+    public Reservations reservations() { return reservations; }
+
+    /** Housekeeping, from any survey: expired reservations go, transfers open too long are logged as interrupted. */
+    public void tidy(long now) { reservations.expire(now); transfers.expireOpen(now); }
     static String dim(ServerLevel l) { return l.dimension().location().toString(); }
 
     /** The position the index files a container under: a double chest is one container, keyed on its lower half. */
@@ -125,12 +130,14 @@ public final class StorageIndexData extends SavedData {
     private static StorageIndexData load(CompoundTag tag) {
         StorageIndexData d = new StorageIndexData();
         d.registry = StorageRegistry.load(MindNbt.read(tag.getCompound("Index")), CAP);
+        d.reservations = Reservations.load(MindNbt.read(tag.getCompound("Reservations")));
         return d;
     }
 
     @Override
     public CompoundTag save(CompoundTag tag) {
         tag.put("Index", MindNbt.write(registry.save()));
+        tag.put("Reservations", MindNbt.write(reservations.save()));
         return tag;
     }
 }

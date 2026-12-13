@@ -28,14 +28,21 @@ public final class LeafySocial {
     static SocialBoard board(Level l) { return BOARDS.computeIfAbsent(l, k -> new SocialBoard()); }
     private static String key(BlockPos p) { return "chest:" + p.asLong(); }
 
+    // Chest work is a task reservation in the Storage Index (spec 15): one holder, renewed while he works, expiring
+    // if he stops, saved with the world, free for another Leafy once he's gone.
+    private static com.aof.buddies.mind.storage.Reservations res(LeafyTravelerEntity l) {
+        return com.aof.buddies.mind.storage.mc.StorageIndexData.get((net.minecraft.server.level.ServerLevel) l.level()).reservations();
+    }
+    private static String task(BlockPos chest) { return "sort:" + chest.asLong(); }
     static boolean claim(LeafyTravelerEntity l, BlockPos chest) {
-        return board(l.level()).claim(key(chest), l.getUUID(), l.level().getGameTime(), CLAIM_TICKS);
+        return res(l).task(task(chest), l.getUUID(), l.level().getGameTime(), CLAIM_TICKS);
     }
-    static void release(LeafyTravelerEntity l, BlockPos chest) { if (chest != null) board(l.level()).release(key(chest), l.getUUID()); }
+    static void release(LeafyTravelerEntity l, BlockPos chest) { if (chest != null) res(l).release(task(chest), l.getUUID()); }
     static boolean claimedByOther(LeafyTravelerEntity l, BlockPos chest) {
-        return board(l.level()).claimedByOther(key(chest), l.getUUID(), l.level().getGameTime());
+        java.util.UUID h = res(l).holder(task(chest), l.level().getGameTime());
+        return h != null && !h.equals(l.getUUID());
     }
-    static void releaseAll(LeafyTravelerEntity l) { board(l.level()).releaseAll(l.getUUID()); }
+    static void releaseAll(LeafyTravelerEntity l) { res(l).releaseAll(l.getUUID()); board(l.level()).releaseAll(l.getUUID()); }
 
     /** Calls out news at a place (only if Leafies share that kind of news: see the species file). */
     static void call(LeafyTravelerEntity l, String kind, String about, BlockPos where) {
