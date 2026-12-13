@@ -30,6 +30,7 @@ import blocks as B  # noqa: E402
 import item_icon  # noqa: E402
 import tab_icons  # noqa: E402
 
+SPLIT = None  # how many chapters the contents list puts on the left page (None: the default)
 CB = None  # the Book of Creatures mock-up module, loaded in _cb()
 C = pixel.C
 TEX = Path(os.environ.get("TEX", "/tmp/tex"))
@@ -246,7 +247,7 @@ def screen_contents(s, book, hover):
     y0 = M._header(s.gui, L, "Contents")
     cats = list(CATS[book].items())
     icons = tab_icons.icons(book)
-    split = 8 if len(cats) > 9 else len(cats)
+    split = SPLIT or (8 if len(cats) > 9 else len(cats))
     for box, part, y in ((L, cats[:split], y0), (R, cats[split:], R[1] + 2)):
         for key, name in part:
             ic = icons[key]
