@@ -149,4 +149,27 @@ chunk is marked accessible again when a Leafy sees it or it is asked about, not 
 - **Shared, not owned:** marks, rooms, purposes, networks and the ledger belong to everyone in the world. Any player
   can view and change them; nothing is "my chests" or "my storage room". (Open: how this fits the spec's "a local
   preference must not become a universal preference for all players", and today's per-owner lessons.)
-- **Open:** whether rooms are drawn with the staff (plain use = corner, sneak-use = mark or ledger) or a new item.
+- **Rooms are drawn with the staff:** plain use on a block = a box corner; sneak-use on a chest = mark or unmark;
+  sneak-use anywhere else = the ledger. Lessons are shared by all players and stay in the room they were taught in.
+
+## 10. Built, 13 Dec (marking, rooms, room-scoped shared lessons)
+- `mind/storage/Storerooms` (pure, 17 tests): rooms of joined boxes; a box joins the room it touches or overlaps,
+  otherwise starts "Storeroom N" (numbers are never reused); a box overlapping another room, or touching two, is refused;
+  a side over 64 is refused; rename, merge, remove a box, remove a room; marks; saved.
+- `StoreroomData` (per dimension, "aof_storerooms"); `SortRulesData` now keyed by scope ("room:<id>", "loose",
+  "world") instead of by player; old per-player lessons all become shared loose lessons; whenever rooms change, lessons
+  move to the room their chest is in. `SortRules.layered`: the room's own lessons beat widened ones (3 tests).
+- A Leafy's lessons are those of the room his home spot is in, then widened ones.
+- Staff: sneak-use on storage marks or unmarks it; use on two blocks adds a box. While held, the server sends the marked
+  chests (48 blocks) and rooms (64 blocks) once a second; the client draws a thin white outline around marked chests
+  (a double chest as one), a faint blue outline of room boxes, and a gold box on a waiting first corner. **Not yet seen
+  in game: needs the owner's look and approval before it is installed.**
+- A marked chest is storage every Leafy may use. Items already put in a crate's "unsure" row before marking stay there
+  for a player, as before.
+- Commands: `/storage mark <pos>`, `/storage room <from> <to>`, `/storage rooms`, `/storage rooms clear`,
+  `/storage lessons <pos>`.
+- Bench `storerooms` 9/9; regressions whose_storage 6/6, stability 4/4, competing 5/5, reconcile 4/4, crate with a
+  taught lesson (torches to the taught chest).
+- **Still to build:** the ledger (rooms list, rename, merge, split, remove a box, choose the room new boxes go into,
+  purposes, overflow, widen a lesson, networks), item-frame purposes for rooms, family rules (same tag), networks
+  (automatic + editable), Phase 4 (book lines, 500-container performance, adversarial tests).

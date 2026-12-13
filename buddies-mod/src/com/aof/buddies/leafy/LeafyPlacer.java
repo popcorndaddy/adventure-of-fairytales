@@ -24,12 +24,8 @@ public final class LeafyPlacer {
     /** Habits that come with being a Leafy (none yet: the player's own layout decides). */
     private static final DestinationResolver RESOLVER = new DestinationResolver(new SemanticClassifier(), Map.of());
 
-    public static OrganizeChestsGoal.Box place(Map<Long, OrganizeChestsGoal.Box> boxes, ItemStack s, long from, ServerLevel level, UUID owner) {
-        return place(boxes, s, from, level, owner, null);
-    }
-
     /** {@code me}: the Leafy asking, so slots promised to other Leafies' deliveries don't count as room. */
-    public static OrganizeChestsGoal.Box place(Map<Long, OrganizeChestsGoal.Box> boxes, ItemStack s, long from, ServerLevel level, UUID owner, UUID me) {
+    public static OrganizeChestsGoal.Box place(Map<Long, OrganizeChestsGoal.Box> boxes, ItemStack s, long from, ServerLevel level, long work, UUID me) {
         List<Storage> storage = new ArrayList<>(boxes.size());
         for (OrganizeChestsGoal.Box b : boxes.values()) {
             if (b.crate != null) continue;                          // a Sorting Crate is an inbox, never a destination
@@ -39,7 +35,7 @@ public final class LeafyPlacer {
             boolean room = OrganizeChestsGoal.roomFor(level, b, s, me);
             storage.add(new Storage(Long.toString(b.pos), p.getX(), p.getY(), p.getZ(), b.label, b.theme, holds, room));
         }
-        SortRules rules = owner == null ? new SortRules() : SortRulesData.get(level).rules(level, owner);
+        SortRules rules = SortRulesData.get(level).rulesAt(level, work);
         var d = RESOLVER.resolve(Items.facts(s), from == Long.MIN_VALUE ? null : Long.toString(from), rules, storage);
         if (!d.move()) return null;
         // "no chest for this kind, so with something related": only when there's no empty chest to start for it
@@ -59,24 +55,24 @@ public final class LeafyPlacer {
      * Where a player has taught this owner's Leafies an item lives: an item rule they set or a lesson with real weight
      * (a passing observation doesn't count). One store for every lesson: the sorting engine's rules.
      */
-    public static Long taughtHome(ServerLevel level, UUID owner, ItemStack s) {
-        if (owner == null || s.isEmpty()) return null;
-        var rule = SortRulesData.get(level).rules(level, owner).item(Items.facts(s).id());
+    public static Long taughtHome(ServerLevel level, long work, ItemStack s) {
+        if (s.isEmpty()) return null;
+        var rule = SortRulesData.get(level).rulesAt(level, work).item(Items.facts(s).id());
         if (rule == null || rule.confidence() < 0.5) return null;
         try { return Long.parseLong(rule.dest()); } catch (NumberFormatException e) { return null; }
     }
 
     /** What the player did with an item, as Leafy saw it. */
-    public static void learn(ServerLevel level, UUID owner, ItemStack s, long pos, SortRules.Seen how) {
-        if (owner == null || s.isEmpty()) return;
+    public static void learn(ServerLevel level, ItemStack s, long pos, SortRules.Seen how) {
+        if (s.isEmpty()) return;
         var facts = Items.facts(s);
         String cat = RESOLVER.classifier().classify(facts).category();
         var data = SortRulesData.get(level);
-        if (data.rules(level, owner).learn(facts.id(), cat, Long.toString(pos), how, level.getGameTime()) != null) data.changed();
+        if (data.storeFor(level, pos).learn(facts.id(), cat, Long.toString(pos), how, level.getGameTime()) != null) data.changed();
     }
 
     /** "Why did it go there?" for the debug command and the staff's tooltip. */
-    public static String explain(Map<Long, OrganizeChestsGoal.Box> boxes, ItemStack s, ServerLevel level, UUID owner) {
+    public static String explain(Map<Long, OrganizeChestsGoal.Box> boxes, ItemStack s, ServerLevel level, long work) {
         List<Storage> storage = new ArrayList<>();
         for (OrganizeChestsGoal.Box b : boxes.values()) {
             if (b.crate != null) continue;
@@ -84,7 +80,7 @@ public final class LeafyPlacer {
             storage.add(new Storage(Long.toString(b.pos), p.getX(), p.getY(), p.getZ(), b.label, b.theme, b.items.keySet(),
                     ItemHandlerHelper.insertItemStacked(b.h, s.copyWithCount(1), true).isEmpty()));
         }
-        SortRules rules = owner == null ? new SortRules() : SortRulesData.get(level).rules(level, owner);
+        SortRules rules = SortRulesData.get(level).rulesAt(level, work);
         var f = Items.facts(s);
         var c = RESOLVER.classifier().classify(f);
         var d = RESOLVER.resolve(f, null, rules, storage);

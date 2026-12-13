@@ -36,6 +36,20 @@ public final class SortRules {
         return true;
     }
 
+    /**
+     * The rules that apply in one place, narrowest scope first (the room, then wider ones): for each key the narrowest
+     * scope that has a rule wins, however firm a wider one is. A new store; the inputs are left as they are.
+     */
+    public static SortRules layered(List<SortRules> narrowestFirst) {
+        SortRules out = new SortRules();
+        for (SortRules r : narrowestFirst)
+            for (Rule rule : r.rules.values()) out.rules.putIfAbsent(rule.key, rule);
+        return out;
+    }
+
+    /** Copies one rule in as it is (moving a lesson between scopes); replaces any rule with the same key. */
+    public void put(Rule rule) { rules.put(rule.key, rule); if (rules.size() > CAPACITY) evict(); }
+
     public boolean forget(String key) { return rules.remove(key) != null; }
 
     /** Forget everything: every rule and every correction being counted. Returns how many rules went. */

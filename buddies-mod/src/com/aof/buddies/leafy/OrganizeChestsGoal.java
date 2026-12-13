@@ -340,7 +340,7 @@ public class OrganizeChestsGoal extends Goal {
     /** The chest a player taught him for this item, if it's in his area and has room. */
     private Box learnedHome(ItemStack s, String k) {
         ServerLevel level = (ServerLevel) leafy.level();
-        Long home = LeafyPlacer.taughtHome(level, leafy.getOwnerUUID(), s);
+        Long home = LeafyPlacer.taughtHome(level, leafy.getHome().asLong(), s);
         if (home == null) return null;
         for (Box b : boxes.values())
             if (b.crate == null && LeafyMemory.sameStorage(level, home, b.pos) && room(b, s)) return b;
@@ -356,14 +356,14 @@ public class OrganizeChestsGoal extends Goal {
     private boolean isLearnedHome(Box b, String k) {
         ServerLevel level = (ServerLevel) leafy.level();
         ItemStack s = sample(b, k);
-        Long home = s == null ? null : LeafyPlacer.taughtHome(level, leafy.getOwnerUUID(), s);
+        Long home = s == null ? null : LeafyPlacer.taughtHome(level, leafy.getHome().asLong(), s);
         return home != null && LeafyMemory.sameStorage(level, home, b.pos);
     }
 
     /** The best place for a stack, never the chest it's leaving. */
     private Box place(ItemStack s, long from) {
         if (LeafyPlacer.ENABLED && leafy.level() instanceof net.minecraft.server.level.ServerLevel sl)   // the sorting engine
-            return LeafyPlacer.place(boxes, s, from, sl, leafy.getOwnerUUID(), leafy.getUUID());
+            return LeafyPlacer.place(boxes, s, from, sl, leafy.getHome().asLong(), leafy.getUUID());
         String cat = category(s), k = key(s);
         Box taught = learnedHome(s, k);
         if (taught != null && taught.pos != from) return taught;
@@ -606,7 +606,7 @@ public class OrganizeChestsGoal extends Goal {
     /** "Why would this go there?" for /storage why. */
     String explain(ItemStack s) {
         if (boxes.isEmpty() || !(leafy.level() instanceof net.minecraft.server.level.ServerLevel l)) return "he hasn't looked at his storage yet";
-        return LeafyPlacer.explain(boxes, s, l, leafy.getOwnerUUID());
+        return LeafyPlacer.explain(boxes, s, l, leafy.getHome().asLong());
     }
 
     static String key(ItemStack s) {
@@ -696,12 +696,13 @@ public class OrganizeChestsGoal extends Goal {
     }
 
     /**
-     * Whether this storage is a player's (Storage Index spec 7, owner's rule of 13 Dec): one a player placed (either
-     * half of a double chest), or one labelled with an item frame. Found isn't the same as yours: a village or ruin
+     * Whether this storage is a player's (Storage Index spec 7, owner's rules of 13 Dec): one a player placed (either
+     * half of a double chest), one labelled with an item frame, or one marked with the staff. Found isn't the same as yours: a village or ruin
      * chest nearby is left alone.
      */
     static boolean authorised(ServerLevel level, BlockPos p, PlacedStorage placed) {
         if (placed.contains(p) || frameLabel(level, p) != null) return true;
+        if (com.aof.buddies.mind.storage.mc.StoreroomData.get(level).isMarked(com.aof.buddies.mind.storage.mc.StorageIndexData.canonical(level, p))) return true;
         var st = level.getBlockState(p);
         if (st.getBlock() instanceof net.minecraft.world.level.block.ChestBlock && st.hasProperty(net.minecraft.world.level.block.ChestBlock.TYPE)
                 && st.getValue(net.minecraft.world.level.block.ChestBlock.TYPE) != net.minecraft.world.level.block.state.properties.ChestType.SINGLE)

@@ -84,5 +84,10 @@
   "tooltip.aof_buddies.book_of_creatures": "Field notes on everything you meet",
   "message.aof_buddies.book.glimpsed": "New page in your Book of Creatures: %s",
   "message.aof_buddies.book.studied": "Your notes on the %s are filling in",
-  "message.aof_buddies.book.befriended": "The %s's page is complete"
+  "message.aof_buddies.book.befriended": "The %s's page is complete",
+  "message.aof_buddies.storage.marked": "Chest marked as storage",
+  "message.aof_buddies.storage.unmarked": "Chest unmarked",
+  "message.aof_buddies.storage.corner_one": "First corner set. Use the staff on the opposite corner",
+  "message.aof_buddies.storage.box_added": "Added to %s",
+  "message.aof_buddies.storage.box_refused": "Can't add that box: it overlaps another storeroom, touches two, or is over 64 blocks long"
 }

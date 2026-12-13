@@ -37,7 +37,17 @@ public class TravelerStaffItem extends Item {
     @Override
     public InteractionResult useOn(net.minecraft.world.item.context.UseOnContext c) {
         var level = c.getLevel();
-        if (!CrateFaces.isCrate(level.getBlockEntity(c.getClickedPos()))) return InteractionResult.PASS;
+        Player who = c.getPlayer();
+        if (!CrateFaces.isCrate(level.getBlockEntity(c.getClickedPos())) || (who != null && who.isShiftKeyDown())) {
+            // storage (owner, 13 Dec): sneak-use on a chest marks or unmarks it; use on a block draws a room's box corner.
+            // Sneak-use anywhere else is the ledger's.
+            if (level.isClientSide) return who != null && who.isShiftKeyDown()
+                    && com.aof.buddies.mind.storage.mc.StorageAdapters.of(level.getBlockEntity(c.getClickedPos())) == null ? InteractionResult.PASS : InteractionResult.SUCCESS;
+            var sl = (net.minecraft.server.level.ServerLevel) level;
+            if (who != null && who.isShiftKeyDown()) return StoreroomTool.toggleMark(sl, c.getClickedPos(), who) ? InteractionResult.CONSUME : InteractionResult.PASS;
+            StoreroomTool.corner(sl, c.getClickedPos(), who, c.getItemInHand());
+            return InteractionResult.CONSUME;
+        }
         if (level.isClientSide) return InteractionResult.SUCCESS;
         Player p = c.getPlayer();
         int n = showCrate((net.minecraft.server.level.ServerLevel) level, c.getClickedPos(), p == null ? null : p.getUUID(),

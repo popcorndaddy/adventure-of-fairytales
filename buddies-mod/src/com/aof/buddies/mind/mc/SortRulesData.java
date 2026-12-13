@@ -3,73 +3,113 @@ package com.aof.buddies.mind.mc;
 import com.aof.buddies.leafy.LeafyMemory;
 import com.aof.buddies.mind.Provenance;
 import com.aof.buddies.mind.sort.SortRules;
+import com.aof.buddies.mind.storage.mc.StoreroomData;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 /**
- * Each player's sorting rules, per dimension, shared by all their Leafies. Storage ids are block positions as
- * text. The first time a player's rules are asked for, the old shared Leafy memory is copied in as things Leafy
- * noticed (strong enough to keep sorting the way it did, weak enough for any correction to win).
+ * The sorting lessons of one dimension, shared by every player and every Leafy (owner, 13 Dec). Each lesson belongs to
+ * a scope: the storeroom its chest is in ("room:<id>"), "loose" for chests outside every room, or "world" once a player
+ * widens it. Where a Leafy works, the rules are that place's own lessons first, then widened ones; so a lesson taught in
+ * the kitchen never sends bread across the base from the mine.
  */
 public final class SortRulesData extends SavedData {
     private static final String NAME = "aof_buddies_sort_rules";
-    private final Map<UUID, SortRules> byOwner = new HashMap<>();
+    public static final String LOOSE = "loose", WORLD = "world";
+    private final Map<String, SortRules> byScope = new HashMap<>();
+    private boolean imported;
 
     public static SortRulesData get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(SortRulesData::load, SortRulesData::new, NAME);
-    }
-
-    public SortRules rules(ServerLevel level, UUID owner) {
-        return byOwner.computeIfAbsent(owner, o -> {
-            SortRules r = new SortRules();
+        SortRulesData d = level.getDataStorage().computeIfAbsent(SortRulesData::load, SortRulesData::new, NAME);
+        if (!d.imported) {
+            // once: the old Leafy memory comes in as things Leafy noticed (weak enough for any correction to win)
+            SortRules r = d.scope(LOOSE);
             long now = level.getGameTime();
             LeafyMemory.get(level).homes().forEach((key, pos) -> {
                 String id = key.contains("{") ? key.substring(0, key.indexOf('{')) : key;
                 r.set("item:" + id, Long.toString(pos), Provenance.OBSERVED, 0.7, now);
             });
-            setDirty();
-            return r;
-        });
+            d.imported = true;
+            d.refile(level);
+        }
+        return d;
     }
 
-    /** /leafy forget: clears what every player's Leafies were taught (all of it, or one item's). */
+    private SortRules scope(String s) { return byScope.computeIfAbsent(s, k -> new SortRules()); }
+
+    /** The rules that apply to a Leafy working at {@code work}: that room's (or the loose) lessons, then widened ones. */
+    public SortRules rulesAt(ServerLevel level, long work) {
+        String here = StoreroomData.get(level).scopeAt(work);
+        return SortRules.layered(List.of(scope(here), scope(WORLD)));
+    }
+
+    /** The store a lesson about the chest at {@code chest} goes into. */
+    public SortRules storeFor(ServerLevel level, long chest) { setDirty(); return scope(StoreroomData.get(level).scopeAt(chest)); }
+
+    /** Make one item's lesson in the scope of {@code chest} apply everywhere in this world. Returns whether one moved. */
+    public boolean widen(ServerLevel level, String itemId, long chest) {
+        SortRules from = scope(StoreroomData.get(level).scopeAt(chest));
+        SortRules.Rule r = from.item(itemId);
+        if (r == null) return false;
+        from.forget(r.key()); scope(WORLD).put(r); setDirty();
+        return true;
+    }
+
+    /** After rooms change: every room or loose lesson moves to the scope its chest is in now. Widened lessons stay. */
+    public void refile(ServerLevel level) {
+        StoreroomData rooms = StoreroomData.get(level);
+        List<SortRules.Rule> moving = new ArrayList<>();
+        for (var e : byScope.entrySet()) {
+            if (e.getKey().equals(WORLD)) continue;
+            for (SortRules.Rule r : new ArrayList<>(e.getValue().all())) {
+                long pos;
+                try { pos = Long.parseLong(r.dest()); } catch (NumberFormatException ex) { continue; }
+                if (!rooms.scopeAt(pos).equals(e.getKey())) { e.getValue().forget(r.key()); moving.add(r); }
+            }
+        }
+        for (SortRules.Rule r : moving) scope(rooms.scopeAt(Long.parseLong(r.dest()))).put(r);
+        setDirty();
+    }
+
+    /** /leafy forget: clears every lesson (all of it, or one item's), in every scope. */
     public int forget(String itemId) {
         int n = 0;
-        for (SortRules r : byOwner.values()) n += itemId == null ? r.clear() : r.forgetItem(itemId);
+        for (SortRules r : byScope.values()) n += itemId == null ? r.clear() : r.forgetItem(itemId);
         setDirty();
         return n;
     }
 
-    /** /leafy teach (testing): a firm rule for every player's Leafies. */
-    public void teachAll(String itemId, String dest, long now) {
-        for (SortRules r : byOwner.values()) r.set("item:" + itemId, dest, com.aof.buddies.mind.Provenance.PLAYER_RULE, 1, now);
-        setDirty();
+    /** /leafy teach (testing): a firm rule, filed with the room its chest is in. */
+    public void teach(ServerLevel level, String itemId, String dest, long now) {
+        storeFor(level, Long.parseLong(dest)).set("item:" + itemId, dest, Provenance.PLAYER_RULE, 1, now);
     }
 
-    /** Call after changing a player's rules. */
     public void changed() { setDirty(); }
 
     private static SortRulesData load(CompoundTag tag) {
         SortRulesData d = new SortRulesData();
+        d.imported = tag.getBoolean("Imported");
+        CompoundTag scopes = tag.getCompound("Scopes");
+        for (String k : scopes.getAllKeys()) d.byScope.put(k, SortRules.load(MindNbt.read(scopes.getCompound(k))));
+        // before 13 Dec lessons were kept per player: they all become shared, filed as loose until rooms re-file them
         CompoundTag owners = tag.getCompound("Owners");
         for (String k : owners.getAllKeys()) {
-            try { d.byOwner.put(UUID.fromString(k), SortRules.load(MindNbt.read(owners.getCompound(k)))); }
-            catch (IllegalArgumentException ignored) { }
+            SortRules old = SortRules.load(MindNbt.read(owners.getCompound(k)));
+            for (SortRules.Rule r : old.all()) d.scope(LOOSE).set(r.key(), r.dest(), r.source(), r.confidence(), r.time());
+            d.imported = true;
         }
         return d;
     }
 
     @Override
     public CompoundTag save(CompoundTag tag) {
-        CompoundTag owners = new CompoundTag();
-        byOwner.forEach((k, v) -> owners.put(k.toString(), MindNbt.write(v.save())));
-        tag.put("Owners", owners);
+        CompoundTag scopes = new CompoundTag();
+        byScope.forEach((k, v) -> { if (v.size() > 0) scopes.put(k, MindNbt.write(v.save())); });
+        tag.put("Scopes", scopes);
+        tag.putBoolean("Imported", imported);
         return tag;
     }
-
 }

@@ -52,6 +52,49 @@ public final class StorageCommand {
                     src.sendSuccess(() -> Component.literal(why), false);
                     return l == null ? 0 : 1;
                 })))
+                .then(Commands.literal("mark").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(ctx -> {
+                    var level = ctx.getSource().getLevel();
+                    var p = StorageIndexData.canonical(level, BlockPosArgument.getLoadedBlockPos(ctx, "pos"));
+                    var d = StoreroomData.get(level);
+                    boolean now = d.rooms().toggleMark(p.asLong()); d.changed(level);
+                    ctx.getSource().sendSuccess(() -> Component.literal(now ? "marked " + p.toShortString() : "unmarked " + p.toShortString()), false);
+                    return now ? 1 : 0;
+                })))
+                .then(Commands.literal("room").then(Commands.argument("from", BlockPosArgument.blockPos()).then(Commands.argument("to", BlockPosArgument.blockPos()).executes(ctx -> {
+                    var level = ctx.getSource().getLevel();
+                    var a = BlockPosArgument.getBlockPos(ctx, "from"); var b = BlockPosArgument.getBlockPos(ctx, "to");
+                    var d = StoreroomData.get(level);
+                    int r = d.rooms().addBox(a.getX(), a.getY(), a.getZ(), b.getX(), b.getY(), b.getZ(), null);
+                    if (r > 0) d.changed(level);
+                    ctx.getSource().sendSuccess(() -> Component.literal(r > 0 ? "added to " + d.rooms().room(r).name() : "refused"), false);
+                    return Math.max(r, 0);
+                }))))
+                .then(Commands.literal("rooms").then(Commands.literal("clear").executes(ctx -> {
+                    var level = ctx.getSource().getLevel();
+                    var d = StoreroomData.get(level);
+                    int n = d.rooms().rooms().size();
+                    for (var r : new java.util.ArrayList<>(d.rooms().rooms())) d.rooms().removeRoom(r.id());
+                    for (long m : new java.util.ArrayList<>(d.rooms().marked())) d.rooms().unmark(m);
+                    d.changed(level);
+                    ctx.getSource().sendSuccess(() -> Component.literal("removed " + n + " storerooms and every mark"), true);
+                    return n;
+                })).executes(ctx -> {
+                    var d = StoreroomData.get(ctx.getSource().getLevel());
+                    StringBuilder sb = new StringBuilder(d.rooms().rooms().size() + " storerooms, " + d.rooms().marked().size() + " marked chests");
+                    for (var r : d.rooms().rooms()) sb.append("; ").append(r.name()).append(" (").append(r.boxes().size()).append(" boxes)");
+                    ctx.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
+                    return d.rooms().rooms().size();
+                }))
+                .then(Commands.literal("lessons").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(ctx -> {
+                    var level = ctx.getSource().getLevel();
+                    long p = BlockPosArgument.getBlockPos(ctx, "pos").asLong();
+                    String scope = StoreroomData.get(level).scopeAt(p);
+                    var rules = com.aof.buddies.mind.mc.SortRulesData.get(level).rulesAt(level, p);
+                    StringBuilder sb = new StringBuilder("here: " + scope + "; " + rules.size() + " lessons apply");
+                    for (var r : rules.all()) sb.append("; ").append(r.key()).append(" -> ").append(net.minecraft.core.BlockPos.of(Long.parseLong(r.dest())).toShortString());
+                    ctx.getSource().sendSuccess(() -> Component.literal(sb.toString()), false);
+                    return rules.size();
+                })))
                 .then(Commands.literal("reservations").executes(ctx -> {
                     var level = ctx.getSource().getLevel();
                     var d = StorageIndexData.get(level);

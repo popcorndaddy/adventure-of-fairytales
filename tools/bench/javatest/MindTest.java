@@ -605,6 +605,15 @@ public class MindTest {
         taught.set("item:minecraft:bread", "B", Provenance.OBSERVED, 0.8, 0);
         check("forgetting one item drops only its lesson", taught.forgetItem("minecraft:torch") == 1 && taught.item("minecraft:torch") == null && taught.item("minecraft:bread") != null);
         check("forgetting all clears every lesson", taught.clear() == 1 && taught.size() == 0);
+        // scopes (owner, 13 Dec): a room's own lesson beats a widened one, even a firmer widened one
+        SortRules inRoom = new SortRules(), world = new SortRules();
+        inRoom.set("item:minecraft:torch", "B", Provenance.PLAYER_TRAINING, 0.8, 0);
+        world.set("item:minecraft:torch", "E", Provenance.PLAYER_RULE, 1, 0);
+        world.set("item:minecraft:bread", "E", Provenance.PLAYER_RULE, 1, 0);
+        SortRules layered = SortRules.layered(List.of(inRoom, world));
+        check("the room's own lesson wins over a widened one", "B".equals(layered.item("minecraft:torch").dest()), layered.all());
+        check("a widened lesson still reaches the room", layered.item("minecraft:bread") != null);
+        check("layering leaves the stores untouched", "E".equals(world.item("minecraft:torch").dest()) && inRoom.item("minecraft:bread") == null);
         d = res.resolve(book, null, new SortRules(), room);
         check("no enchanted-book chest: goes with the books", "C".equals(d.dest()) && d.step() == DestinationResolver.Step.RELATED, d);
         d = res.resolve(torch, "A", new SortRules(), room);

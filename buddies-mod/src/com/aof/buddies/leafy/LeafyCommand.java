@@ -46,7 +46,7 @@ public final class LeafyCommand {
                             var lvl = ctx.getSource().getLevel();
                             String id = String.valueOf(ForgeRegistries.ITEMS.getKey(item));
                             LeafyMemory.get(lvl).learn(id, pos.asLong());          // what new owners' rules start from
-                            com.aof.buddies.mind.mc.SortRulesData.get(lvl).teachAll(id, Long.toString(pos.asLong()), lvl.getGameTime());
+                            com.aof.buddies.mind.mc.SortRulesData.get(lvl).teach(lvl, id, Long.toString(pos.asLong()), lvl.getGameTime());
                             ctx.getSource().sendSuccess(() -> Component.literal("taught " + ForgeRegistries.ITEMS.getKey(item) + " -> " + pos.toShortString()), false);
                             return 1;
                         }))))
