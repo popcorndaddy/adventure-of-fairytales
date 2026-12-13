@@ -34,5 +34,24 @@ time.sleep(90)                                            # let him do everythin
 v0 = visits(); time.sleep(150); v1 = visits()
 print(f"  containers opened in 2.5 minutes after settling: {v1 - v0}")
 check(v1 - v0 <= 2, f"with nothing left to do, he stops opening containers ({v1 - v0} in 2.5 minutes)")
+say(["kill @e[type=aof_buddies:leafy_traveler]"])
+
+# 2. something his backpack can't hold (a shulker box) that belongs in another chest: he must not keep coming back for it
+say([f"fill {X-12} {Y} {Z-12} {X+12} {Y+5} {Z+12} minecraft:air", f"kill @e[type=!minecraft:player,x={X-12},y={Y-2},z={Z-12},dx=24,dy=10,dz=24]"])
+time.sleep(3)
+say([f'setblock {X - 3} {Y} {Z - 4} minecraft:chest[facing=south]{{Items:[{{Slot:0b,id:"minecraft:bread",Count:20b}},{{Slot:1b,id:"minecraft:apple",Count:10b}},'
+     f'{{Slot:2b,id:"minecraft:cooked_beef",Count:10b}},{{Slot:3b,id:"minecraft:shulker_box",Count:1b}}]}}',
+     f"setblock {X + 3} {Y} {Z - 4} minecraft:chest[facing=south]",
+     f'summon minecraft:item_frame {X + 3} {Y} {Z - 3} {{Facing:3b,Fixed:1b,Item:{{id:"minecraft:shulker_box",Count:1b}}}}',
+     f'summon minecraft:item_frame {X - 3} {Y} {Z - 3} {{Facing:3b,Fixed:1b,Item:{{id:"minecraft:bread",Count:1b}}}}'])
+for _ in range(5):
+    say([f'summon aof_buddies:leafy_traveler {X} {Y} {Z} {{Owner:[I;1,2,3,4],PersistenceRequired:1b,LeafyMode:2,SortingCharm:1b,'
+         f'Home:{as_long(X, Y, Z)}L,Backpack:{{id:"sophisticatedbackpacks:backpack",Count:1b}}}}'])
+    time.sleep(3)
+    if "passed" in run([f"execute if entity @e[type=aof_buddies:leafy_traveler,x={X},y={Y},z={Z},distance=..8]"])[0]: break
+time.sleep(40)
+v0 = visits(); time.sleep(120); v1 = visits()
+print(f"  containers opened in 2 minutes with an item he can't carry: {v1 - v0}")
+check(v1 - v0 <= 2, f"an item his backpack can't hold doesn't keep him coming back ({v1 - v0} in 2 minutes)")
 say(["kill @e[type=aof_buddies:leafy_traveler]", "forceload remove all"])
 sys.exit(1 if fails else 0)

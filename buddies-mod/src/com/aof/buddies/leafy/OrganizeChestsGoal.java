@@ -32,6 +32,15 @@ public class OrganizeChestsGoal extends Goal {
     private static final int FOLLOW_RADIUS = 8, TIMEOUT = 300;
     private final LeafyTravelerEntity leafy;
     private final Map<Long, Long> lastVisit = new HashMap<>();
+    /** Containers where a whole visit moved nothing: left alone until what they hold changes, or two minutes pass
+     *  (owner's report, 13 Dec: Leafies kept opening one full chest, sparkling, and coming back). */
+    private final Map<Long, Long> emptyUntil = new HashMap<>();
+    private final Map<Long, Integer> emptySig = new HashMap<>();
+    private boolean movedThisVisit;
+    /** Why the last step moved nothing (logged once per container, so a player's log shows the cause). */
+    private String why = "";
+    private static final org.slf4j.Logger LOG = com.mojang.logging.LogUtils.getLogger();
+    private static final Map<Long, Long> LOGGED = new HashMap<>();
     private BlockPos target, stand;
     private int ticks, phase, nextScan;
     private boolean finished, lidOpen;
@@ -103,6 +112,7 @@ public class OrganizeChestsGoal extends Goal {
                 phase = 1; ticks = Math.min(ticks, TIMEOUT - 140);
                 face(cx, cz);
                 leafy.triggerAnim("main", "open_chest");
+                movedThisVisit = false;
                 visits++;
             } else if (ticks % 20 == 0) leafy.getNavigation().moveTo(stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, LeafyMind.pace(leafy));
             return;
@@ -117,7 +127,10 @@ public class OrganizeChestsGoal extends Goal {
         if (ticks % LeafyMind.sortInterval(leafy) != 0) return;
         Box tb = boxes.get(target.asLong());
         IItemHandler chest = tb != null && tb.crate != null ? tb.h : handler(target);
+        why = chest == null ? "it has no inventory" : "";
         boolean moved = chest != null && workOnce(chest);
+        if (moved) movedThisVisit = true;
+        if (!moved && !movedThisVisit) nothingHere(target);
         if (moved) leafy.playSound(SoundEvents.BUNDLE_INSERT, 0.6f, 0.9f + leafy.getRandom().nextFloat() * 0.3f);
         else { leafy.sparkle(); finished = true; LeafyMind.workDone(leafy, job.name().toLowerCase(java.util.Locale.ROOT)); }    // done with this chest
     }
@@ -450,7 +463,7 @@ public class OrganizeChestsGoal extends Goal {
         Box crate = crateBox();
         if (organize && crate != null && hasRoom(bp) && !CrateFaces.empty(crate.crate)) {
             BlockPos p = BlockPos.of(crate.pos);
-            if (!claimedByAnother(p)) { job = Job.FETCH; return p; }
+            if (!claimedByAnother(p) && !recent(p, now)) { job = Job.FETCH; return p; }
         }
         if (!organize || !leafy.hasCharm() || !hasRoom(bp)) return null;
 
@@ -517,7 +530,7 @@ public class OrganizeChestsGoal extends Goal {
         long here = target.asLong();
         if (job == Job.FETCH) {
             Box b = boxes.get(here);
-            if (b == null || b.crate == null || !hasRoom(bp)) return false;
+            if (b == null || b.crate == null || !hasRoom(bp)) { why = b == null ? "it isn't in his survey" : !hasRoom(bp) ? "his backpack is full" : "it isn't a crate"; return false; }
             IItemHandler in = b.crate;
             var res = com.aof.buddies.mind.storage.mc.StorageIndexData.get((ServerLevel) leafy.level()).reservations();
             long t = leafy.level().getGameTime();
@@ -526,6 +539,7 @@ public class OrganizeChestsGoal extends Goal {
                 if (st.isEmpty() || res.available(here, key(st), count(in, key(st)), leafy.getUUID(), t) <= 0) continue;
                 if (move(in, i, bp, here, -1)) return true;
             }
+            if (why.isEmpty()) why = CrateFaces.empty(in) ? "the crate's inbox was empty" : "everything in the inbox was set aside for another Leafy, or " + moveFail;
             return false;
         }
         if (job == Job.DEPOSIT) {
@@ -539,18 +553,23 @@ public class OrganizeChestsGoal extends Goal {
                     return true;
                 }
             }
+            if (why.isEmpty()) why = "nothing in his backpack was for it" + (moveFail.isEmpty() ? "" : " (" + moveFail + ")");
             return false;
         }
         Box b = boxes.get(here);
-        if (b == null || !hasRoom(bp)) return false;
+        if (b == null || !hasRoom(bp)) { why = b == null ? "it isn't in his survey" : "his backpack is full"; return false; }
+        int candidates = 0;
         for (int i = 0; i < chest.getSlots(); i++) {
             ItemStack s = chest.getStackInSlot(i);
             if (s.isEmpty()) continue;
             Box to = betterPlace(b, s);
             if (to == null) continue;
+            candidates++;
             String k = key(s);
             if (move(chest, i, bp, here, -1)) { homes.put(k, to.pos); promise(to.pos); return true; }
+            if (why.isEmpty()) why = "planned to take " + s.getCount() + " " + k + " (to " + BlockPos.of(to.pos).toShortString() + ") but " + moveFail;
         }
+        if (candidates == 0 && why.isEmpty()) why = "on a closer look nothing here belongs elsewhere (" + chest.getSlots() + " slots)";
         return false;
     }
 
@@ -568,12 +587,13 @@ public class OrganizeChestsGoal extends Goal {
         com.aof.buddies.mind.storage.mc.StorageIndexData.get(l).reservations().slots(dest, leafy.getUUID(), (int) Math.max(1, n), l.getGameTime(), 2400);
     }
 
+    private String moveFail = "";
     private boolean move(IItemHandler from, int slot, IItemHandler to, long pos, int sign) {
         ItemStack s = from.getStackInSlot(slot);
         ItemStack out = from.extractItem(slot, Math.min(s.getCount(), s.getMaxStackSize()), true);
-        if (out.isEmpty()) return false;
+        if (out.isEmpty()) { moveFail = "the container wouldn't give it up (" + from.getClass().getSimpleName() + ")"; return false; }
         int fits = out.getCount() - ItemHandlerHelper.insertItemStacked(to, out, true).getCount();
-        if (fits <= 0) return false;
+        if (fits <= 0) { moveFail = "it didn't fit (" + to.getClass().getSimpleName() + ")"; return false; }
         String k = key(out);
         int fromBefore = count(from, k), toBefore = count(to, k);
         ItemStack real = from.extractItem(slot, fits, false);
@@ -644,7 +664,29 @@ public class OrganizeChestsGoal extends Goal {
 
     private boolean recent(BlockPos p, long now) {
         Long last = lastVisit.get(p.asLong());
-        return last != null && now - last < 60;
+        if (last != null && now - last < 60) return true;
+        Long until = emptyUntil.get(p.asLong());
+        if (until == null) return false;
+        Box b = boxes.get(p.asLong());
+        if (until > now && b != null && Integer.valueOf(signature(b)).equals(emptySig.get(p.asLong()))) return true;
+        emptyUntil.remove(p.asLong()); emptySig.remove(p.asLong());
+        return false;
+    }
+
+    private static int signature(Box b) { return b.items.hashCode() * 31 + (b.crate != null ? CrateFaces.empty(b.crate) ? 1 : 2 : 0); }
+
+    /** A whole visit moved nothing: park this container for this Leafy, and say why in the log (once per 5 minutes). */
+    private void nothingHere(BlockPos p) {
+        long now = leafy.level().getGameTime();
+        Box b = boxes.get(p.asLong());
+        emptyUntil.put(p.asLong(), now + 2400);
+        emptySig.put(p.asLong(), b == null ? 0 : signature(b));
+        Long last = LOGGED.get(p.asLong());
+        if (last == null || now - last > 6000 || now < last) {
+            LOGGED.put(p.asLong(), now);
+            LOG.info("[aof_buddies] Leafy {} opened {} to {} and moved nothing{}", leafy.getUUID().toString().substring(0, 8),
+                    p.toShortString(), job.name().toLowerCase(java.util.Locale.ROOT), why.isEmpty() ? "" : ": " + why);
+        }
     }
 
     /** Dungeon and structure chests that haven't been looted yet, and Lootr chests, are never touched. */
