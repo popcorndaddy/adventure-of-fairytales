@@ -38,7 +38,7 @@ PC: free. Installed 13 Dec 13:25: Buddies 1.31.1, Industry 1.1.4, Mystical Bees 
 | 188 | One-page Storage Ledger (approved mock-ups in `dev/storage_ledger/`) | Main | Installed on the PC; waiting for the owner's in-game check | `buddies-mod/.../leafy/ledger/*`, `leafy/client/LedgerScreen.java`, `leafy/TravelerStaffItem.java`, `mind/storage/**` |
 | 189 | Test and install the simplified storage build (Buddies 1.31.0, Industry 1.1.4) | Main | Done (installed); in-game check is the owner's | `overrides/mods`, version numbers |
 | 190 | **Storage and Industry full redesign and proper rebuild.** Follow the original prompt exactly; the owner's one addition: fun, interactive, worked towards, simple and never overwhelming. Design first, owner approval before building. | Main | Not started | all of `industry-mod/`, `tools/industry_*`, `tools/crate_art/`, Industry specs |
-| 191 | Traveler's Staff: a new crafting recipe | **Duet** | Open, free to claim | `buddies-mod/res/data/aof_buddies/recipes/traveler_staff.json` (and its advancement, if any) |
+| 191 | Traveler's Staff: a new crafting recipe | **Duet** | Claimed 13 Dec 13:30 by Duet. Three options shown to the owner (`dev/traveler_staff_recipe/`); waiting for his pick | `buddies-mod/res/data/aof_buddies/recipes/traveler_staff.json` (and its advancement, if any) |
 | 192 | Bramble's Courier Horn redesign (item icon) | **Duet** | Open, free to claim | `buddies-mod/res/assets/aof_buddies/textures/item/courier_horn*.png`, `models/item/courier_horn.json`, `tools/` script for it, `dev/courier_horn/` previews |
 | 193 | Quality pass: redo sub-par blocks and items in **all** our mods | **Duet** for Buddies (except Leafy storage code and the staff, which Main owns) and Mystical Bees; **Main** for Industry (it's part of #190). Gatekeeper is popcorndaddy's: list problems, don't redraw without the owner saying so. | Open | the textures and models of the items it redoes, under `dev/quality/` for previews |
 | - | Creature Mind fallback switch | Main | **Deleted** (owner, 13 Dec: "It has no use if his new one is working well"). The mind is the only way creatures think; the old fixed rules, `/creature mind on|off`, `MindHost.ENABLED` and `LeafyMind.ENABLED` are gone. | - |
@@ -70,3 +70,7 @@ PC: free. Installed 13 Dec 13:25: Buddies 1.31.1, Industry 1.1.4, Mystical Bees 
   threat check, the Cave Dweller's attack-on-sight rules), dropped `creature mind on` from the bench scripts. MindTest
   149; bench leafy_mind 10/10, creature_contrast 13/13, stability 4/4. Installed Buddies 1.31.1; 1.31.0 kept in the
   bin, 1.30.0 erased.
+- 13 Dec 13:30, Duet: claimed #191. Working branch is `claude/project-thread-s8jzhj` (cut from `creature-mind-integration`; the
+  session can only push to that name, not `duet/...`). Drew three recipe options with crafting-grid previews
+  (`dev/traveler_staff_recipe/`, made by `tools/staff_recipe_preview.py`) and asked the owner to pick. Nothing in the
+  mod changed yet.
