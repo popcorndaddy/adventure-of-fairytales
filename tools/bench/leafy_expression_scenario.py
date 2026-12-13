@@ -35,7 +35,8 @@ for _ in range(8):
 check("happy" in seen, f"treats and attention make him happy ({seen})")
 
 # scared: a zombie just out of hiding range keeps him uneasy but out in the open -> nervous
-say([f'summon minecraft:zombie {X+11} {Y} {Z} {{Tags:["ez"],NoAI:1b,PersistenceRequired:1b}}'])
+# placed relative to where he is now: he wanders in his free time, so fixed spots can end up out of his sight
+say([f'execute at {S} run summon minecraft:zombie ~9 ~ ~ {{Tags:["ez"],NoAI:1b,PersistenceRequired:1b}}'])
 moods = []
 for _ in range(10):
     time.sleep(1); moods.append(field("mood") + ("/hidden" if "hiding=true" in dbg() else ""))
@@ -52,11 +53,11 @@ check("resting" in acts, f"a tired Leafy rests ({acts})")
 say([f"creature need {S} energy 0.0"])
 
 # flowers: he goes to look
-say([f"fill {X+5} {Y} {Z+5} {X+8} {Y} {Z+8} minecraft:poppy", f"creature need {S} energy 0.0"])
+say([f"execute at {S} run fill ~4 ~ ~4 ~6 ~ ~6 minecraft:poppy", f"creature need {S} energy 0.0"])
 acts = []
 for _ in range(30):
     time.sleep(2); acts.append(field("activity"))
     if "looking" in acts: break
 check("looking" in acts, f"something new: he goes and looks ({acts[-5:]})")
-say([f"kill {S}"])
+say([f"kill {S}", f"fill {X-16} {Y} {Z-16} {X+16} {Y} {Z+16} minecraft:air"])
 sys.exit(1 if fails else 0)
