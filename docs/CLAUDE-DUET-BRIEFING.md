@@ -60,6 +60,9 @@ note wins.
     little involved, but they must never be confusing or overwhelming.
 19. **Recycle Bin backups** (owner, 13 Dec): keep exactly one previous version of each of our jars in the Recycle Bin;
     older ones may be permanently deleted without asking.
+21. **Fold a job into what the player already has** (owner, 13 Dec): before adding a block or item, check whether an
+    existing tool or block can do it (like the Wrench setting any face to in/out instead of a Buffer Chest).
+22. **JEI shows everything**, with information pages for where ores are found and anything not self-explanatory.
 20. **The Creature Mind is the only mind** (owner, 13 Dec): the fallback switch and the old fixed rules were deleted.
 
 ## 3. Our mods
@@ -75,6 +78,9 @@ from `tools/industry_data/gen.py`.
 
 ## 4. Current direction and decisions
 ### Storage and Industry
+- **Approved redesign (13 Dec): `docs/superpowers/specs/2026-12-13-storage-industry-redesign.md`**, read it first;
+  the 8 Dec design stands wherever it says nothing. 15 paced chapters, the Artificer's Journal and Artificer's Logbook,
+  no Mekanism support at all, sounds only from CC0 libraries once the owner opens network access.
 - Governing docs: `docs/industrial-fantasy-directive.md` and the design bible
   `docs/superpowers/specs/2026-12-08-industrial-fantasy-design-bible.md`. The owner has given full authority to redesign
   it so it is fun, has realistic progression and works as a standalone mod.

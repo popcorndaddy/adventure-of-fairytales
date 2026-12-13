@@ -1,6 +1,6 @@
 # AOF: Storage and Industry, redesign (revises the 8 Dec design)
 
-Date: 13 Dec 2026. Status: **for the owner's approval. Nothing new is built until he approves it.**
+Date: 13 Dec 2026. Status: **approved by the owner, 13 Dec 2026 (his answers are in §8).**
 
 This revises `2026-12-08-industrial-fantasy-design-bible.md` (called "the 8 Dec design" below). Where this document
 says nothing, the 8 Dec design still stands. The governing prompt is `docs/industrial-fantasy-directive.md`, followed
@@ -61,9 +61,15 @@ How that works, concretely:
    types at once.
 5. **Decoration is free.** The 30 utility and decoration families (8 Dec §4.5) unlock with their material and live
    on the journal's "Workshop" pages, never inside a chapter, so they add choice without adding load.
-6. **Every screen does one job.** Plain words, vanilla-style slots, and every problem explained in one sentence
+6. **JEI shows everything** (owner, 13 Dec), from the start, with nothing hidden. Anything that isn't
+   self-explanatory gets a JEI information page: where each ore and crystal is found (height, biome, how common), what
+   a block does that its recipe can't show, and how a multiblock is built.
+7. **Every screen does one job.** Plain words, vanilla-style slots, and every problem explained in one sentence
    ("Needs fuel", "Output is full", "Missing a Steel Gear").
-7. **One upgrade does the same thing everywhere.** A Speed upgrade speeds up any machine (existing ruling).
+8. **One upgrade does the same thing everywhere.**
+9. **Fold a job into something the player already has** (owner, 13 Dec, on the Wrench merge: "that kind of logic
+   needs to be used moving forward"). Before adding a block or item, check whether an existing tool or block can do
+   the job instead. A Speed upgrade speeds up any machine (existing ruling).
 
 ## 3. The journey (the full catalog, paced)
 
@@ -108,7 +114,7 @@ rather than just craft. Item details are in 8 Dec §4; nothing from there is los
 |---|---|---|---|
 | 13. Awakening | Awaken a machine | Binding Pedestal, Awakening Core, Resonant Purifier (late ×3), late Crusher (×2), Awakened crate tier | The awakening ceremony: parts lift, runes circle, the machine wakes |
 | 14. The Arcane Quarry | Mine a region you chose | Quarry Core and anchors, Surveyor's Rod, Grain Silo (bulk storage for what the quarry brings), Overflow Grate (throws away the extra cobblestone) | Floating pickaxes fly out, strike, and bring the ore home |
-| 15. Blueprints and the Atelier | Build from a blueprint; craft an order by itself | Blueprint Scribe, Blueprints, Construction Engine, Arcane Atelier, Artificer's Control Ledger | Watch a saved building rise block by block, and the Atelier craft an order with no one at the bench |
+| 15. Blueprints and the Atelier | Build from a blueprint; craft an order by itself | Blueprint Scribe, Blueprints, Construction Engine, Arcane Atelier, Artificer's Logbook | Watch a saved building rise block by block, and the Atelier craft an order with no one at the bench |
 
 **Count against the prompt's targets:** 16 machines (12–18), 16 storage and logistics devices (15–20), 14 magic
 devices (12–16), 15 tools (15–20), 30 utility and decoration families (25–40), 44 materials and parts (30–50). All in
@@ -130,15 +136,14 @@ The crate becomes the one block that grows with the player from the first hour t
 - Existing crates in old worlds keep their tier, contents and channels.
 - The waiting lamp you approved stays on every tier.
 
-## 5. What got simpler (proposals for your yes or no)
+## 5. What got simpler (approved 13 Dec)
 
 Only two merges, so the size stays where you chose:
 - **Buffer Chest → the Wrench.** Instead of a special chest with input and output faces, the Wrench sets any face of
   any of our blocks to "in", "out" or "both". One tool you already have, no extra block to learn.
 - **Sorting Chute → Chute plus a filter.** One chute; put an Item Filter in it and it sorts. One block instead of two.
 
-Moved to the "maybe later" list (not cut, not planned): the Work Apron, because extra reach at workbenches is too
-small to be worth an item yet.
+Cut: the Work Apron (extra reach at workbenches is redundant). The owner agreed.
 
 ## 6. Release-ready on its own
 
@@ -172,9 +177,20 @@ Each phase ends with a check: the bench for behaviour, and **your PC for looks, 
 | H. Workshop pages | The 30 decoration and utility families | Each one has a use |
 | I. Release | Page, settings, text audit, performance pass, release build | The prompt's §17 list for every feature |
 
-## 8. Questions for you
+## 8. Owner's answers (13 Dec)
 
-1. **Two "ledgers".** The prompt names an "Artificer's Control Ledger" (Stage V, for orders, blueprints and the
+1. **Ledgers:** the Industry one is the **Artificer's Logbook**. Leafy keeps the Storage Ledger.
+2. **JEI:** shows everything, with information pages for ores and anything not self-explanatory (now §2.6).
+3. **Sounds:** the owner will allow free sound libraries (CC0) in his network settings, for all our mods. Every sound
+   used goes in a credits file with its source and licence. Until access is on, sounds wait; nothing is synthesised
+   as a stopgap.
+4. **Merges:** approved. The Wrench idea is now a standing rule (§2.9). The Apron is cut.
+5. **Mekanism:** strictly inspiration. No Mekanism support of any kind, data or code (this replaces the Mekanism
+   parts of 8 Dec §7 and §11 Q1).
+
+## 8a. The questions as asked
+
+1. **Two "ledgers".** The prompt names an "Artificer's Logbook" (Stage V, for orders, blueprints and the
    quarry), and Leafy already has the "Storage Ledger". Keep both names, or rename the Industry one (for example
    "Artificer's Logbook") so players don't mix them up?
 2. **JEI before you get there.** Should JEI show every item from the start (the journal does the pacing), or hide each
