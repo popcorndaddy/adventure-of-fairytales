@@ -1,6 +1,6 @@
 # Mystical Bees, rebuilt (design, 13 Dec 2026)
 
-Status: **draft for the owner's approval.** Nothing here is built. Board task #193 grows into this: Duet owns the
+Status: **approved by the owner, 13 Dec 2026.** Nothing here is built yet. Board task #193 grows into this: Duet owns the
 design, art and code; Main builds, releases and bumps versions. This replaces the earlier five-stage draft
 (`2026-12-13-mystical-bees-full-addon-design.md`, deleted), which the owner set aside to start from scratch.
 
@@ -168,9 +168,9 @@ The full list of 23 existing bees is reviewed in the plan: each one either gets 
 ### 2.5 The Garden Post (the Cross Stake's new job)
 
 The owner (13 Dec): "i enjoy the idea of hanging an item of sorts to help with pollination and essence percentages
-and stuff". So the Cross Stake becomes the **Garden Post** (working name, Q1): a tall post you place among your crops
+and stuff". So the Cross Stake becomes the **Garden Post** (name approved 13 Dec): a tall post you place among your crops
 with a hook at the top. You hang one **charm** on the hook, and every crop within 7x7 of the post gets that charm's
-effect. One post holds one charm; to get two effects, place two posts.
+effect. One post holds one charm; to get two effects, place two posts. Charms never wear out (owner, 13 Dec).
 
 First charms (each made from honey, wax and essence):
 
@@ -183,7 +183,10 @@ First charms (each made from honey, wax and essence):
 | Elemental charms (one per path, late) | the path's bee visits these crops first and works faster |
 
 Example: hang an Inferium Essence Charm on a post in your iron field, and every iron crop within 7x7 gets a better
-chance of dropping extra essence. Whether charms slowly wear out or last forever is Q2.
+chance of dropping extra essence.
+
+JEI and the field guide both explain the post (owner, 13 Dec): a JEI page lists every charm that can hang on it and
+what each one does, and the field guide has a Garden Post page with the same list and the 7x7 range shown.
 
 ## 3. Progression
 
@@ -379,10 +382,7 @@ Each step ends with art previews and a test on Colten's PC (asked first), and Ma
 
 ## 11. Questions for the owner
 
-Answered 13 Dec: works in other packs; T.O is Traveloptics; bees only ever help; crossing in the open field; new
+All answered 13 Dec: works in other packs; T.O is Traveloptics; bees only ever help; crossing in the open field; new
 paths get Storm's full kit; Air, Fire, Water and Earth, each with its own purpose; the Thunder Bell is removed; trophies
-from the best-fitting modded boss, else a vanilla boss; dimensions for bees and parts; hang items on the old stake.
-
-- **Q1.** Is "Garden Post" a good name, or do you want another?
-- **Q2.** Should charms slowly wear out (so honey and essence keep a use), or last forever once hung?
-- **Q3.** Do the dimensions in 4.4 fit each path?
+from the best-fitting modded boss, else a vanilla boss; dimensions as in 4.4; the Garden Post with charms that never
+wear out, explained in JEI and the field guide.
