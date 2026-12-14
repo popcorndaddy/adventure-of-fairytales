@@ -29,7 +29,7 @@ Last updated: 13 Dec 2026, 13:10 (Chicago time), by Main.
 8. **Hand-offs.** When you finish or stop, add a dated line to "Log" below and a note in `docs/handoff/`.
 
 ## PC
-PC: free. Installed 13 Dec 19:10: Buddies 1.31.2, Industry 1.3.3, Mystical Bees 1.1.5 (hashes checked). Recycle Bin backups: Buddies 1.31.1, Industry 1.3.2.
+PC: free. Installed 13 Dec 19:10: Buddies 1.31.2, Industry 1.3.4, Mystical Bees 1.1.5 (hashes checked). Recycle Bin backups: Buddies 1.31.1, Industry 1.3.2.
 
 ## Tasks
 
@@ -79,3 +79,5 @@ PC: free. Installed 13 Dec 19:10: Buddies 1.31.2, Industry 1.3.3, Mystical Bees 
 - 13 Dec 18:20, Main: Industry 1.3.0 (crates feed the factory) installed and on all branches. Redesign §10 (exploration across dimensions) sent for approval. Owner's PC bin: Industry 1.2.1, Buddies 1.31.0.
 - 13 Dec 18:45, Main: Industry 1.3.1 (machines wear in) and 1.3.2 (redesigned icons; owner kept the old gear, wire and spring) installed. Screens approved (Sophisticated-style crate, sorting, transfer buttons, Upgrades tab), not built yet. Next: block textures (ores, crates, machines), then the screens.
 - 13 Dec 19:10, Main: merged the other session's pack 1.23.1 (Cave Dweller clean model, Buddies 1.31.2) and installed Buddies 1.31.2. Industry 1.3.3 (softened outlines, new ores) installed earlier. Crate redesign (lid you can see open, all four tiers) sent for approval.
+
+- 13 Dec 19:20 (main): Industry 1.3.4 installed and pushed: crate redesign in game files (dark inside, lid underside, latch as its own part); lid rattles 2° and the latch flips when a block sits on top (owner approved). Not yet seen in game. Next (main): machine texture redesign (#198 screens after).
