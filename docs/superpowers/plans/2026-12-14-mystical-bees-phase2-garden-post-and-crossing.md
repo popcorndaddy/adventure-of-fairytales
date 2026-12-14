@@ -10,9 +10,9 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-13-mystical-bees-rebuild-design.md` — build-order step 2, sections 2.3 (crossing) and 2.5 (Garden Post), with the section 8 rules for existing worlds. Section 2.4 (bee jobs and pairs) gets its own plan after this one, because it touches all 23 bees and the centrifuge data and can be reviewed on its own.
 
-## Owner questions (answer before Task 1)
+## Owner questions
 
-Colten's rule is to ask rather than decide. Each has a suggested answer; the tasks below are written for the suggested answers and change where he picks otherwise.
+Answered 14 Dec (Colten: "i like it"): all six suggested answers approved. He added: "make sure the flowers get a re design to look FAR better than they do. they should resemble the mystical agg flowers mostly." (Task 1, Step 2b.)
 
 1. **Hybrid pollens.** Suggested: the existing pollens become the hybrids' pollens, keeping their ids: Bloom = Honeybloom, Warding = Wardlace, Charged = Stormbloom, Sovereign = Crownflower. A Thriving hybrid crop sometimes drops its pollen at harvest, and that pollen hangs on a post as the Hybrid Pollen charm. This keeps every Storm gear recipe working unchanged.
 2. **Crownflower before the Grand Apiary.** Suggested: keep its infusion recipe until phase 4 builds the Grand Apiary, so Storm gear stays reachable meanwhile.
@@ -53,6 +53,7 @@ Colten's rule is to ask rather than decide. Each has a suggested answer; the tas
 
 - [ ] **Step 1:** Research: Supplementaries' hanging signs and flower boxes, Farmer's Delight's rope and canvas, vanilla lantern chains and the current Cross Stake model. Note what makes each read at 16 px.
 - [ ] **Step 2:** Draw the Garden Post (three pieces, wooden post, a hook at the top that a charm hangs from) and the charms: Honeycomb Wreath, Bloom Bundle, and one Essence Charm per tier (Inferium, Prudentium, Tertium, Imperium, Supremium, Insanium) in each tier's essence colours. The four pollens keep their current textures.
+- [ ] **Step 2b:** Redraw the four hybrid flower blocks (`honeybloom_flower`, `stormbloom_flower`, `wardlace_flower`, `crownflower_flower`) from scratch so they mostly resemble Mystical Agriculture's crop flowers (study MA's crop flower textures first), each in its hybrid's colour. Show old and new side by side in the preview, in a slot and placed in the world.
 - [ ] **Step 3:** Render a preview sheet: each item in an inventory slot on Minecraft gray at 1× and 4× with a pixel grid, beside vanilla and Supplementaries references, plus the post in a farm scene mock with a charm hanging.
 - [ ] **Step 4:** Send the sheet to Colten and wait. Redraw rejected pieces from scratch. Only approved art goes on to Task 3.
 
