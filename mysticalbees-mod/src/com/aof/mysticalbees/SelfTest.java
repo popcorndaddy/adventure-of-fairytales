@@ -270,6 +270,13 @@ public final class SelfTest {
         planted(c, ib, ib.getMaxAge());
         Pollination.visit(level, c, match);
         check(g.thriving(c, now), "The matching bee makes it Thriving in one visit", "not Thriving");
+        BlockPos y = o.offset(8, 3, 2);
+        planted(y, ib, 0);
+        check(Pollination.visitable(level, y, plain), "Bees tend a freshly planted crop", "a plain bee was refused");
+        Pollination.visit(level, y, match);
+        check(g.thriving(y, now), "The matching bee makes a young crop Thriving", "not Thriving");
+        check(PollinationData.get(level).get(y, now) == null, "A young crop gets no harvest-bonus mark", "a mark was left");
+        check(!Pollination.visitable(level, y, plain), "Bees leave a young Thriving crop alone", "still visitable");
         com.aof.mysticalbees.net.MBNetwork.Info ci = com.aof.mysticalbees.net.MBNetwork.infoFor(level, c);
         com.aof.mysticalbees.net.MBNetwork.Info ai = com.aof.mysticalbees.net.MBNetwork.infoFor(level, a);
         long thriveTicks = MBConfig.THRIVE_TICKS.get();

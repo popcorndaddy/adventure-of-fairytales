@@ -128,18 +128,23 @@ public final class Pollination {
             int[] st = stage(state);
             return st != null && st[0] < st[1] && gardenWants;
         }
-        if (b.getAge(state) * 2 < b.getMaxAge()) return false;
+        boolean young = !halfGrown(state);
         Crop crop = b.getCrop();
         Cross cross = activeCross(level, pos, crop);
         if (cross != null) {
-            if (!cross.bee.equals(species)) return false;   // inside a stake's area only the named bee counts
+            if (young || !cross.bee.equals(species)) return false;   // inside a stake's area only the named bee counts
             PollinationData.Mark m = PollinationData.get(level).get(pos, now);
             return m == null || !m.species.equals(species) || m.visits < cross.visits;
         }
         if (gardenWants) return true;
-        if (!useful(species, crop)) return false;
+        if (young || !useful(species, crop)) return false;   // harvest-bonus marks only go on half-grown crops
         PollinationData.Mark m = PollinationData.get(level).get(pos, now);
         return m == null || !m.species.equals(species) || m.visits < 1;
+    }
+
+    /** A Mystical Agriculture crop at least half grown: the stage a bee can leave a harvest-bonus mark on. */
+    static boolean halfGrown(BlockState state) {
+        return state.getBlock() instanceof MysticalCropBlock b && b.getAge(state) * 2 >= b.getMaxAge();
     }
 
     /** A visit only does something if it can lead to a harvest bonus. */
@@ -183,7 +188,8 @@ public final class Pollination {
             return;
         }
         // the harvest-bonus mark is only written by a bee that earns one, so a plain bee can't wipe a matching bee's mark
-        if (crop != null && useful(species, crop)) PollinationData.get(level).visit(pos, species, now);
+        // and only on a half-grown crop; younger crops can still become Thriving
+        if (crop != null && halfGrown(state) && useful(species, crop)) PollinationData.get(level).visit(pos, species, now);
         if (!tendable(state)) return;
         GardenData garden = GardenData.get(level);
         boolean was = garden.thriving(pos, now);

@@ -94,7 +94,7 @@ entry("start", "tips", "Helpful Tips", "minecraft:spyglass", 2, [
     text("$(li)Look at a crop with $(item)Jade$() to see whether it is " + L("garden/thriving", "Thriving") + ", which bee pollinated it, and how many visits a cross has."
          "$(li)Type $(item)mystical bees$() in JEI's search bar to list everything this mod adds."
          "$(li)Keep beehives within 6 blocks of the crops you want pollinated.", "Good to Know"),
-    text("$(li)Bees only visit crops that are $(bold)at least half grown$()."
+    text("$(li)Bees leave a harvest bonus only on crops that are $(bold)at least half grown$(), but they help younger crops grow too."
          "$(li)Harvest when the crop is fully grown, or the bonus is lost."
          "$(li)Productive Bees need their own flower nearby to stay happy. Cultivar bees use the "
          + L("cultivars/flowers", "cultivar flowers") + "."),
@@ -133,7 +133,7 @@ entry("garden", "bees", "How Bees Do It", "minecraft:bee_nest", 1, [
     text("$(li)$(bold)Any bee$() counts, vanilla or Productive Bees."
          "$(li)$(bold)Two visits$() make a crop Thriving."
          "$(li)The " + L("pollination/matching", "matching bee") + " for that crop does it in $(bold)one visit$()."
-         "$(li)Bees only visit crops that are $(bold)at least half grown$()."
+         "$(li)Bees tend crops at $(bold)any age$(), so a crop can be Thriving from the day it is planted."
          "$(li)A visit to a Thriving crop with less than half its time left starts its 10 minutes again.", "Visits"),
     text("A crop next to a $(item)Cross Stake$() works the way the " + L("cross/stake", "Cross Stake") + " entry says, and does not become Thriving.", "Cross Stakes"),
 ])

@@ -11,7 +11,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)Bees only visit crops that are $(bold)at least half grown$().$(li)Harvest when the crop is fully grown, or the bonus is lost.$(li)Productive Bees need their own flower nearby to stay happy. Cultivar bees use the $(l:mysticalbees:cultivars/flowers)cultivar flowers$(/l)."
+   "text": "$(li)Bees leave a harvest bonus only on crops that are $(bold)at least half grown$(), but they help younger crops grow too.$(li)Harvest when the crop is fully grown, or the bonus is lost.$(li)Productive Bees need their own flower nearby to stay happy. Cultivar bees use the $(l:mysticalbees:cultivars/flowers)cultivar flowers$(/l)."
   }
  ]
 }

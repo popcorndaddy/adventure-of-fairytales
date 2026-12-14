@@ -57,10 +57,12 @@ A fresh review found and fixed: a variable declared twice in `SelfTest.java` (wo
 check placed out of range (always FAIL), and `SimpleParticleType` made through an anonymous subclass so it builds
 without Forge's access transformer.
 
-Waiting on the owner (Duet asked him; don't change these yet):
-- Bees still skip Mystical Agriculture crops under half grown, so a freshly planted crop only Thrives for the second
-  half of its growth: about 1.2x faster overall, not the 1.5x the book says. `garden_growth_scenario.py` tends from
-  age 0 with `/mysticalbees tend`, so it measures the best case.
+Owner decision (14 Dec, "Any age"): bees now tend Mystical Agriculture crops at any age, so a crop can be Thriving
+from planting; harvest-bonus marks still go only on half-grown crops, and Cross Stake areas are unchanged. New
+selftest checks under "Garden health": "Bees tend a freshly planted crop", "The matching bee makes a young crop
+Thriving", "A young crop gets no harvest-bonus mark", "Bees leave a young Thriving crop alone".
+
+Still waiting on the owner (don't change yet):
 - On Honeybloom and Inferium a plain bee after the matching bee still swaps the essence mark for a Bloom Pollen mark
   (old behaviour).
 
