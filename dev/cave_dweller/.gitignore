@@ -13,3 +13,5 @@ cave_dweller_smooth.bbmodel
 preview/smooth/*
 !preview/smooth/compare.png
 !preview/smooth/face.png
+cave_dweller_clean.bbmodel
+out_clean/
