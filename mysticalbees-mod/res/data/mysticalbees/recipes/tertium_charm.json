@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "EBE",
+    " E "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:honeycomb"
+    },
+    "B": {
+      "item": "minecraft:honey_bottle"
+    },
+    "E": {
+      "item": "mysticalagriculture:tertium_essence"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:tertium_charm"
+  }
+}
