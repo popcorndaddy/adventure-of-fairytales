@@ -11,6 +11,9 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.24.1
+**The Hearth Smelter has a real furnace mouth.** Storage & Industry 1.3.5. The front of every smelter now has an arched firebox with a grate, and a fire flickers behind the grate while it works. The rest of the machine looks the same as before. Run Update Pack.bat to get it.
+
 ## New in 1.24.0
 **A new look for the Adventure Book.** Buddies & Bosses 1.32.0. The Adventure Book and the Mystical Bees Field Guide now open in our own book screen, with side tabs and a clearer reading font. The Adventure Book has 13 chapters, a page for every story boss in route order (where to find it, how the fight starts and what it drops toward the Crown), pages for our own mobs and bosses, and a Book of Dragons section with a page for each tamable dragon. To get the old Patchouli book back, set `classicBook=true` in `config/aof_books.properties`.
 

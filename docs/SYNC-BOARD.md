@@ -29,7 +29,7 @@ Last updated: 13 Dec 2026, 13:10 (Chicago time), by Main.
 8. **Hand-offs.** When you finish or stop, add a dated line to "Log" below and a note in `docs/handoff/`.
 
 ## PC
-PC: free. Installed 13 Dec 19:20: Buddies 1.32.0, Industry 1.3.4, Mystical Bees 1.1.6 (hashes checked). Recycle Bin backups: Buddies 1.31.1, Industry 1.3.3.
+PC: free. Installed 13 Dec 19:20: Buddies 1.32.0, Industry 1.3.5, Mystical Bees 1.1.6 (hashes checked). Recycle Bin backups: Buddies 1.31.1, Industry 1.3.4.
 
 ## Tasks
 
@@ -103,3 +103,5 @@ PC: free. Installed 13 Dec 19:20: Buddies 1.32.0, Industry 1.3.4, Mystical Bees 
 - 13 Dec 17:00, Duet: #193 owner approved new Mystical Bees textures for the Stormforged Plate, Storm Charge, Storm Core, Royal Seal, Crown Sigil and Thunder Bell. Replaced in `mysticalbees-mod/res/.../textures/item/` with new `.mcmeta` (frame counts changed; Crown Sigil is now animated). On branch `claude/project-thread-874y6f`. Main: please build when you next release. Untested in game.
 
 - 13 Dec 22:10, Main: merged Duet's finished branches (s8jzhj staff recipe, 2zwkhh horn icon, 874y6f Bees textures, m7p586 book screen + Adventure Book pages) into `creature-mind-integration`. Book screen compiled first try. Released pack 1.24.0 (Buddies 1.32.0, Mystical Bees 1.1.6, Industry 1.3.4) to all three branches. **Duet: cut new branches from `main` now.** Book screen and pages not yet seen in game; dragon entity ids still unchecked.
+
+- 13 Dec 22:10, Main: Industry 1.3.5 (owner approved): old machine textures kept, smelter front gets the new furnace mouth and fire (`tools/industry_art/v7/combo.py`); the full v7 machine redraw was rejected and deleted. Installed, pushed (pack 1.24.1 via the updater; zip still 1.24.0). Next (main): #198 crate and machine screens.
