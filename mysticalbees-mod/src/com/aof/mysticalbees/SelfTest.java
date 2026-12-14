@@ -270,6 +270,12 @@ public final class SelfTest {
         planted(c, ib, ib.getMaxAge());
         Pollination.visit(level, c, match);
         check(g.thriving(c, now), "The matching bee makes it Thriving in one visit", "not Thriving");
+        com.aof.mysticalbees.net.MBNetwork.Info ci = com.aof.mysticalbees.net.MBNetwork.infoFor(level, c);
+        com.aof.mysticalbees.net.MBNetwork.Info ai = com.aof.mysticalbees.net.MBNetwork.infoFor(level, a);
+        long t = MBConfig.THRIVE_TICKS.get();
+        check(ci != null && ci.thriveLeft() >= t - 10 && ci.thriveLeft() <= t && !ci.vanilla() && ai != null && ai.thriveLeft() == 0,
+                "Crop info reports Thriving time", "Thriving crop " + (ci == null ? "no info" : ci.thriveLeft() + " ticks")
+                        + ", Healthy crop " + (ai == null ? "no info" : ai.thriveLeft() + " ticks"));
 
         BlockPos v = o.offset(16, 3, 0);
         planted(v, ib, ib.getMaxAge());
@@ -337,6 +343,8 @@ public final class SelfTest {
         Pollination.visit(level, w, plain);
         Pollination.visit(level, w, plain);
         check(g.thriving(w, now), "Two visits make wheat grow faster for a while", "not pollinated");
+        com.aof.mysticalbees.net.MBNetwork.Info wi = com.aof.mysticalbees.net.MBNetwork.infoFor(level, w);
+        check(wi != null && wi.vanilla() && wi.thriveLeft() > 0, "Crop info marks wheat as a vanilla crop", wi == null ? "no info" : "vanilla " + wi.vanilla());
         BlockPos w2 = o.offset(6, 3, 4);
         planted(w2, wheat, wheat.getMaxAge());
         check(!Pollination.visitable(level, w2, plain), "Fully grown wheat is left alone", "still visitable");

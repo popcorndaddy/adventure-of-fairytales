@@ -18,9 +18,9 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import java.util.Optional;
 import java.util.function.Supplier;
 
-/** Tiny request/answer channel so Jade can show a crop's pollination on the client. */
+/** Tiny request/answer channel so Jade can show a crop's pollination and garden health on the client. */
 public final class MBNetwork {
-    private static final String VERSION = "1";
+    private static final String VERSION = "2";
     public static SimpleChannel CHANNEL;
 
     public static void init() {
@@ -40,26 +40,37 @@ public final class MBNetwork {
                 if (p == null || p.distanceToSqr(q.pos.getCenter()) > 24 * 24) return;
                 ServerLevel level = p.serverLevel();
                 if (!level.isLoaded(q.pos)) return;
-                Crop crop = Pollination.crop(level.getBlockState(q.pos));
-                if (crop == null) return;
-                PollinationData.Mark m = PollinationData.get(level).get(q.pos, level.getGameTime());
-                Pollination.Cross cross = Pollination.activeCross(level, q.pos, crop);
-                String sp = m == null ? "" : m.species;
-                int visits = m == null ? 0 : m.visits;
-                String crossBee = cross == null ? "" : cross.bee();
-                int need = cross == null ? 0 : cross.visits();
-                CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new Info(q.pos, sp, visits, crossBee, need));
+                Info info = infoFor(level, q.pos);
+                if (info != null) CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), info);
             });
             ctx.get().setPacketHandled(true);
         }
     }
 
-    public record Info(BlockPos pos, String species, int visits, String crossBee, int crossVisits) {
+    /**
+     * What Jade shows for the crop at {@code pos}, or null when it isn't one the bees tend.
+     * {@code thriveLeft}: ticks of Thriving left (0 = Healthy). {@code vanilla}: a tagged vanilla crop, not a Mystical Agriculture one.
+     */
+    public static Info infoFor(ServerLevel level, BlockPos pos) {
+        net.minecraft.world.level.block.state.BlockState state = level.getBlockState(pos);
+        if (!Pollination.tendable(state)) return null;
+        long now = level.getGameTime();
+        long left = com.aof.mysticalbees.garden.GardenData.get(level).ticksLeft(pos, now);
+        Crop crop = Pollination.crop(state);
+        if (crop == null) return new Info(pos.immutable(), "", 0, "", 0, left, true);
+        PollinationData.Mark m = PollinationData.get(level).get(pos, now);
+        Pollination.Cross cross = Pollination.activeCross(level, pos, crop);
+        return new Info(pos.immutable(), m == null ? "" : m.species, m == null ? 0 : m.visits,
+                cross == null ? "" : cross.bee(), cross == null ? 0 : cross.visits(), left, false);
+    }
+
+    public record Info(BlockPos pos, String species, int visits, String crossBee, int crossVisits, long thriveLeft, boolean vanilla) {
         static void write(Info i, FriendlyByteBuf b) {
             b.writeBlockPos(i.pos); b.writeUtf(i.species); b.writeVarInt(i.visits); b.writeUtf(i.crossBee); b.writeVarInt(i.crossVisits);
+            b.writeVarLong(i.thriveLeft); b.writeBoolean(i.vanilla);
         }
         static Info read(FriendlyByteBuf b) {
-            return new Info(b.readBlockPos(), b.readUtf(), b.readVarInt(), b.readUtf(), b.readVarInt());
+            return new Info(b.readBlockPos(), b.readUtf(), b.readVarInt(), b.readUtf(), b.readVarInt(), b.readVarLong(), b.readBoolean());
         }
         static void handle(Info i, Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> ClientCache.put(i));
