@@ -62,9 +62,10 @@ from planting; harvest-bonus marks still go only on half-grown crops, and Cross 
 selftest checks under "Garden health": "Bees tend a freshly planted crop", "The matching bee makes a young crop
 Thriving", "A young crop gets no harvest-bonus mark", "Bees leave a young Thriving crop alone".
 
-Still waiting on the owner (don't change yet):
-- On Honeybloom and Inferium a plain bee after the matching bee still swaps the essence mark for a Bloom Pollen mark
-  (old behaviour).
+Owner decision (14 Dec, "Matching bee's bonus"): once a crop's matching bee has left its harvest mark, a bee that
+doesn't match the crop can't replace it (`Pollination.keepsMark`), and plain bees skip that crop unless it wants a
+Thriving visit. Selftest checks: "A plain bee after the matching bee keeps the essence bonus on Inferium", "Plain bees
+skip an Inferium crop the matching bee has marked". The field guide says so on the Pollination page.
 
 Worth watching on the bench: Inferium may roll the Thriving essence bonus twice if both crop mixins call `harvest`;
 every bee now visits crops about every 30 s, so check Productive Bees comb output near crop farms.

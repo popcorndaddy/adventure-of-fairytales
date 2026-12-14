@@ -139,12 +139,19 @@ public final class Pollination {
         if (gardenWants) return true;
         if (young || !useful(species, crop)) return false;   // harvest-bonus marks only go on half-grown crops
         PollinationData.Mark m = PollinationData.get(level).get(pos, now);
+        if (keepsMark(m, species, crop)) return false;
         return m == null || !m.species.equals(species) || m.visits < 1;
     }
 
     /** A Mystical Agriculture crop at least half grown: the stage a bee can leave a harvest-bonus mark on. */
     static boolean halfGrown(BlockState state) {
         return state.getBlock() instanceof MysticalCropBlock b && b.getAge(state) * 2 >= b.getMaxAge();
+    }
+
+    /** The matching bee's mark stays: a later bee that doesn't match the crop can't replace it (owner, 14 Dec). */
+    static boolean keepsMark(PollinationData.Mark m, String species, Crop crop) {
+        return m != null && !m.species.equals(species)
+                && BeeMatches.matches(m.species, crop.getId()) && !BeeMatches.matches(species, crop.getId());
     }
 
     /** A visit only does something if it can lead to a harvest bonus. */
@@ -189,7 +196,9 @@ public final class Pollination {
         }
         // the harvest-bonus mark is only written by a bee that earns one, so a plain bee can't wipe a matching bee's mark
         // and only on a half-grown crop; younger crops can still become Thriving
-        if (crop != null && halfGrown(state) && useful(species, crop)) PollinationData.get(level).visit(pos, species, now);
+        if (crop != null && halfGrown(state) && useful(species, crop)
+                && !keepsMark(PollinationData.get(level).get(pos, now), species, crop))
+            PollinationData.get(level).visit(pos, species, now);
         if (!tendable(state)) return;
         GardenData garden = GardenData.get(level);
         boolean was = garden.thriving(pos, now);

@@ -270,6 +270,16 @@ public final class SelfTest {
         planted(c, ib, ib.getMaxAge());
         Pollination.visit(level, c, match);
         check(g.thriving(c, now), "The matching bee makes it Thriving in one visit", "not Thriving");
+        BlockPos markPos = o.offset(4, 3, 2);
+        planted(markPos, inferium.getCropBlock(), inferium.getCropBlock().getMaxAge());
+        String inferiumBee = "productivebees:inferium";
+        Pollination.visit(level, markPos, inferiumBee);
+        Pollination.visit(level, markPos, plain);
+        PollinationData.Mark markHere = PollinationData.get(level).get(markPos, now);
+        check(markHere != null && markHere.species.equals(inferiumBee), "A plain bee after the matching bee keeps the essence bonus on Inferium",
+                "mark is " + (markHere == null ? "gone" : markHere.species));
+        check(!Pollination.visitable(level, markPos, plain), "Plain bees skip an Inferium crop the matching bee has marked", "still visitable");
+
         BlockPos y = o.offset(8, 3, 2);
         planted(y, ib, 0);
         check(Pollination.visitable(level, y, plain), "Bees tend a freshly planted crop", "a plain bee was refused");

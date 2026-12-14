@@ -112,6 +112,7 @@ entry("pollination", "how", "Pollination", "minecraft:bee_nest", 0, [
          "$(li)the right bee near a $(item)Cross Stake$(): " + L("cross/stake", "special pollen")),
     text("$(li)A bee rests about $(bold)30 seconds$() between visits."
          "$(li)A pollination mark lasts $(bold)3 Minecraft days$(), then fades."
+         "$(li)Once a crop's " + L("pollination/matching", "matching bee") + " has visited, other bees can't replace its bonus."
          "$(br2)"
          "One visit is all a normal bonus needs. Only crosses need more.", "Details"),
 ])
