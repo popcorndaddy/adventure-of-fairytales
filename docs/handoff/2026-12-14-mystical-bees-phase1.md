@@ -69,3 +69,45 @@ skip an Inferium crop the matching bee has marked". The field guide says so on t
 
 Worth watching on the bench: Inferium may roll the Thriving essence bonus twice if both crop mixins call `harvest`;
 every bee now visits crops about every 30 s, so check Productive Bees comb output near crop farms.
+
+## Rulings made during the build (from the work ledger)
+- Ruling: no Forge toolchain (/home/claude/gk_tc) or bench server in this container and Forge/Mojang downloads are unreachable, so build + /mysticalbees selftest steps cannot run here — code and selftest checks are written here, javatest (plain Java) runs here, and every build/selftest Expected line is handed to Main's bench in Task 8 — cost if wrong: compile errors or failing checks found later on Main's side.
+- Ruling: Task 5's art step runs first (owner was told the shimmer preview comes first; it is the plan's only owner stop) and the rest proceeds while he looks — cost if wrong: none, tasks are independent of the art.
+- Task 1: Ruling: fairy_book.py output differs from the committed book only in formatting except stormforged.json — wrote just that entry (tab-indented, as committed) and rebuilt install_adventure_book.js, instead of rewriting all 129 book files — cost if wrong: none, semantic diff checked file by file
+- Task 1: Ruling: mb_quests.py draws quest ids in sequence, so deleting the bell quest would shift every later id and reset players' progress; the removed quest's 4 ids are still drawn (REMOVED marker) — verified only the bell's 4 ids left the file — cost if wrong: none
+- Task 1: Ruling: history lines that name the Thunder Bell in docs/SYNC-BOARD.md, docs/handoff and dev/quality/audit.md stay, as records of what happened; the Global Constraint targets live references — cost if wrong: a few words of history
+- Task 1: Ruling: no toolchain here, so the test command is the reference grep plus parse checks; Steps 4-5 build and selftest go to Main in Task 8 — cost if wrong: a compile error found by Main
+- Task 2: Ruling: GardenData.plot treats a record as stale once it is not Thriving and its last visit is older than the longest Thriving time (base x variety multiplier); the plan left 'stale' open — cost if wrong: points from a long-gone visit kept a little longer
+- Task 3: Ruling: inside an active Cross Stake area a visit doesn't feed Thriving at all (Review Focus 2: unchanged) — cost if wrong: crossing crops miss the growth bonus until phase 2's Garden Post
+- Task 3: Ruling: visitable() checks wantsVisit with the base Thriving time, not the variety-boosted one, so a bee's crop search doesn't scan 243 blocks per candidate — cost if wrong: bees revisit long-lasting variety plots slightly earlier than needed
+- Task 3: Ruling: the selftest rig box grows from 14 to 27 blocks wide (findAir) to fit the garden row at y+3; test records are removed from GardenData and PollinationData on cleanup — cost if wrong: none
+- Task 3: Ruling: steps 2 and 4 (build + selftest RED/GREEN) run on Main's bench in Task 8; the task-done command here is the plain-Java suite as a regression guard — cost if wrong: a failing selftest found by Main
+- Task 4: Ruling: step 0 checked MA's 1.20 branch source (MysticalCropBlock.randomTick calls super.randomTick; Forge's CropBlock patch fires onCropsGrowPost) instead of javap on the jar, which isn't here — no mixin — cost if wrong: Thriving speeds up vanilla crops only; Main's bench run of garden_growth_scenario.py will show it
+- Task 4: Ruling: the essence selftest feeds the same one-essence list through Pollination.harvest for a Thriving and a Healthy crop (with a test override for the chance) instead of comparing Block.getDrops, which is random — cost if wrong: none
+- Task 4: Ruling: build, selftest and the growth bench run (steps 2, 4) go to Main in Task 8 with tools/bench/garden_growth_scenario.py ready to run — cost if wrong: findings come later
+- Task 5: Ruling: wrote GardenFx and the particle before the selftest checks, and the selftest can't run here, so RED was never observed — checks are the plan's three; Main runs them in Task 8 — cost if wrong: a check that passes for the wrong reason.
+- Task 5: Ruling: GardenFx.pass has an overload taking watched/stillACrop predicates so the selftest counts only its own plots (a real world may already hold Thriving crops near the player) — cost if wrong: none to players; test seam only.
+- Task 5: Ruling: unloaded plots are kept during prune (not loaded to check), so the pass never loads chunks — cost if wrong: a few stale records until they age out.
+- Task 5: Ruling: the Thriving burst in Pollination.visit is 8 glints with no speed instead of WAX_ON — matches the approved look — cost if wrong: burst too faint, tune in game.
+- Task 5: Ruling: build, selftest and the in-game look deferred to Main (no toolchain here); listed in the handoff — cost if wrong: compile error found later.
+- Task 6: Ruling: Jade registers for CropBlock and StemBlock instead of also keeping MysticalCropBlock — MA crops are CropBlocks, and registering a subclass and its parent could show the lines twice — cost if wrong: Jade lines missing on MA crops (check in game).
+- Task 6: Ruling: thriving-time check uses the configured THRIVE_TICKS (minus 10) like the other garden checks, not a literal 11990..12000 — same values at defaults, survives a config change — cost if wrong: none.
+- Task 6: Ruling: Jade config label renamed to "Mystical Bees crop health and pollination" (uid unchanged, so players' settings carry over) — cost if wrong: a label.
+- Task 6: Ruling: selftest and the client look deferred to Main (no toolchain); Colten's PC not used without asking — cost if wrong: compile error found later.
+- Task 7: Ruling: the book says "purple shimmer", not the plan's "golden shimmer" — Colten replaced the gold art with purple and approved it — cost if wrong: none.
+- Task 7: Ruling: the quest is a side quest hanging off Bloom Pollen (shown just below it) with ids drawn after all other quests, not inserted into the line — inserting it would move every later quest's id and reset players' progress — cost if wrong: it sits beside the line instead of in it.
+- Task 7: Ruling: Jade usage lives on the "What Thriving Is" entry's third page rather than its own entry, and the tips page links it — cost if wrong: a reader looks in the wrong spot.
+- Task 7: Ruling: the book read in game and the Recipes selftest step are deferred to Main — cost if wrong: a formatting slip found later.
+- Task 8: Ruling: step 1's full bench run can't happen here (no toolchain, no bench server); the handoff lists it as Main's first job and pastes only the plain-Java summary — cost if wrong: a compile or selftest failure found by Main.
+- Task 8: Ruling: the board on this branch was reset to origin/main's newer board before adding the #193 row and log line, so Main's own updates aren't overwritten on merge — cost if wrong: a merge conflict if Main edits the board again first.
+- Final: Ruling: re-graded "SimpleParticleType constructor protected" from Minor to Important — a failed build ships nothing — fixed with an anonymous subclass — cost if wrong: none.
+- Final: Ruling: "half-grown rule cuts Thriving growth to ~1.2x on fresh MA crops" not fixed — it changes the design, and Colten's rule is to ask — asked him — cost if wrong: the book overstates the speed-up until he answers.
+- Final: Ruling: "plain bee replaces the matching bee's mark on Honeybloom/Inferium" not fixed — which bonus should win is his call — asked him — cost if wrong: matching-bee essence chance swapped for pollen on those two crops (old behaviour).
+
+## Deferred small issues from the review
+- on huge farms the same ~660 plots always get the shimmer (fixed map order); start at a random offset.
+- Jade says "Healthy (a bee visit can make it Thriving)" on Cross Stake crops and young MA crops; book's "half grown" line isn't true for vanilla crops; config comments for visitRadius and thrivingTicks are out of date.
+- Thriving essence may roll twice on Inferium if both mixins call harvest; check on the bench.
+- the re-entry check passes by construction (setBlock never posts CropGrowEvent); behaviour correct.
+- /mysticalbees tend (op only) ships in the jar.
+- every bee now diverts to crops about every 30 s; watch Productive Bees comb output on the bench.
