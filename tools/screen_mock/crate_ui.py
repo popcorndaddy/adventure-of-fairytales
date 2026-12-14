@@ -54,27 +54,89 @@ def item(img, x, y, name, n=1):
         s = str(n); text(img, x + 18 - text_w(s), y + 10, s, (255, 255, 255), shadow=True)
 
 def button(img, d, x, y, w, h, icon, pressed=False):
+    """A vanilla-style raised button with a hand-placed 12x12 symbol: white with a 1 px drop shadow."""
     d.rectangle([x, y, x + w - 1, y + h - 1], fill=EDGE)
-    face = (110, 110, 110) if not pressed else (150, 150, 150)
-    d.rectangle([x + 1, y + 1, x + w - 2, y + h - 2], fill=face)
+    d.rectangle([x + 1, y + 1, x + w - 2, y + h - 2], fill=(150, 150, 150) if pressed else (111, 111, 111))
     d.line([x + 1, y + 1, x + w - 2, y + 1], fill=(170, 170, 170)); d.line([x + 1, y + 1, x + 1, y + h - 2], fill=(170, 170, 170))
-    d.line([x + 1, y + h - 2, x + w - 2, y + h - 2], fill=(70, 70, 70)); d.line([x + w - 2, y + 2, x + w - 2, y + h - 2], fill=(70, 70, 70))
-    ix, iy = x + (w - 8) // 2, y + (h - 8) // 2
-    for r, row in enumerate(ICONS[icon]):
-        for c, ch in enumerate(row):
-            if ch != '.': d.point((ix + c, iy + r), fill={'#': (240, 240, 240), 'g': (232, 200, 114), 'd': (60, 60, 60)}[ch])
+    d.line([x + 1, y + h - 2, x + w - 2, y + h - 2], fill=(76, 76, 76)); d.line([x + w - 2, y + 2, x + w - 2, y + h - 2], fill=(76, 76, 76))
+    g = ICONS[icon]
+    ix, iy = x + (w - 12) // 2, y + (h - 12) // 2 + (12 - len(g)) // 2
+    for pass_, col, off in ((0, (56, 56, 56), 1), (1, (232, 232, 232), 0)):
+        for r, row in enumerate(g):
+            for c, ch in enumerate(row):
+                if ch == '#': d.point((ix + c + off, iy + r + off), fill=col)
 
-# hand-placed 8x8 icons
+# hand-placed 12-wide symbols ('#' = lit pixel); each row is exactly 12 characters
 ICONS = {
-    'sort': ["##......", "#.#..#..", "##...#..", "#.#..#..", "........", "###..#..", "..#.###.", "###..#..."[:8]],
-    'by_name': ["..##....", ".#..#...", ".####...", ".#..#...", "........", "....###.", ".....#..", "....###."],
-    'by_mod': ["..####..", ".#....#.", "#..##..#", "#.#..#.#", "#..###.#", "#.......", ".#....#.", "..####.."],
-    'by_count': [".#..#...", "######..", ".#..#...", "######..", ".#..#...", "........", "........", "........"],
-    'to_crate': ["...#....", "..###...", ".#####..", "...#....", "...#....", "#.....#.", "#.....#.", "#######."],
-    'to_inv': ["...#....", "...#....", ".#####..", "..###...", "...#....", "#.....#.", "#.....#.", "#######."],
-    'match': ["gg.gg...", "g.g.g...", "gg.gg...", "........", "...#....", ".#####..", "..###...", "...#...."],
-    'upgrade': ["...g....", "..ggg...", ".g.g.g..", "...g....", "...g....", "...g....", "..ggg...", "........"],
+    'sort': ["............",
+             "###......#..",
+             "###......#..",
+             ".........#..",
+             ".........#..",
+             "#####....#..",
+             "#####....#..",
+             ".........#..",
+             ".......#####",
+             "#######.###.",
+             "#######..#..",
+             "............"],
+    'by_name': [".###.....#..",
+                "#...#....#..",
+                "#####....#..",
+                "#...#....#..",
+                "#...#....#..",
+                ".........#..",
+                ".........#..",
+                "#####..#####",
+                "...#....###.",
+                "..#......#..",
+                ".#..........",
+                "#####......."],
+    'by_mod': ["...#####....",
+               "..#.....#...",
+               ".#..###..#..",
+               ".#.#..#..#..",
+               ".#.#..#..#..",
+               ".#.#..#..#..",
+               ".#..##.##...",
+               ".#..........",
+               "..#.....#...",
+               "...#####...."],
+    'by_count': ["..........##",
+                 "..........##",
+                 "......##..##",
+                 "......##..##",
+                 "..##..##..##",
+                 "..##..##..##",
+                 "..##..##..##",
+                 "..##..##..##",
+                 "############"],
+    'by_tags': ["...#########",
+                "..#........#",
+                ".#..##.....#",
+                "#...##.....#",
+                ".#.........#",
+                "..#........#",
+                "...#########"],
+    'to_inv': ["......#.....",
+               ".....###....",
+               "....#####...",
+               "......#.....",
+               "......#.....",
+               "..#...#...#.",
+               "..#.......#.",
+               "..#########."],
+    'to_crate': ["......#.....",
+                 "......#.....",
+                 "......#.....",
+                 "....#####...",
+                 ".....###....",
+                 "..#...#...#.",
+                 "..#.......#.",
+                 "..#########."],
 }
+for k, g in ICONS.items():
+    assert all(len(r) == 12 for r in g), k
 
 def search(d, img, x, y, w, hint='Search'):
     d.rectangle([x, y, x + w - 1, y + 11], fill=(160, 160, 160)); d.rectangle([x + 1, y + 1, x + w - 2, y + 10], fill=EDGE)
@@ -91,16 +153,16 @@ def crate(title, inbox, cols, fill, note):
     """inbox slots in rows of `cols`, then the 9-slot unsure row, then the player's inventory; no scroll bar."""
     rows = -(-inbox // cols)
     W = 7 + cols * 18 + 7
-    H = 17 + 14 + rows * 18 + 4 + 18 + 14 + 76 + 7
+    H = 17 + 16 + rows * 18 + 4 + 18 + 18 + 76 + 7
     img = Image.new('RGBA', (W + TAB_W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
     ox = TAB_W - 4                                  # room for the upgrade tab on the left
     panel(d, ox, 0, W, H)
     text(img, ox + 8, 6, title)
     # the controls row: search on the left, sort + mode + transfers on the right
     search(d, img, ox + 8, 17, 72)
-    bx = ox + W - 8 - 3 * 13
-    for i, ic in enumerate(['sort', 'by_name', 'to_inv']): button(img, d, bx + i * 13, 17, 12, 12, ic)
-    gy = 17 + 14
+    bx = ox + W - 8 - 3 * 17 + 1
+    for i, ic in enumerate(['sort', 'by_name', 'to_inv']): button(img, d, bx + i * 17, 15, 16, 16, ic)
+    gy = 17 + 16
     for i in range(inbox): slot(d, ox + 7 + (i % cols) * 18, gy + (i // cols) * 18)
     for i, (n, k) in enumerate(fill):
         if n: item(img, ox + 7 + (i % cols) * 18, gy + (i // cols) * 18, n, k)
@@ -108,10 +170,10 @@ def crate(title, inbox, cols, fill, note):
     ux = ox + (W - 9 * 18) // 2
     for c in range(9): slot(d, ux + c * 18, uy, tint=(132, 150, 132))
     item(img, ux, uy, 'raw_moonsilver', 3)
-    ly = uy + 18 + 3
-    text(img, ox + 8, ly + 1, 'Inventory')
-    button(img, d, ox + W - 8 - 13, ly - 1, 12, 12, 'to_crate')
-    inventory(img, d, ox + (W - 9 * 18) // 2, ly + 11)
+    ly = uy + 18 + 5
+    text(img, ox + 8, ly + 2, 'Inventory')
+    button(img, d, ox + W - 8 - 16, ly - 2, 16, 16, 'to_crate')
+    inventory(img, d, ox + (W - 9 * 18) // 2, ly + 15)
     # the upgrade tab, Sophisticated-style, on the left
     upgrade_tab(img, d, {54: 1, 81: 2, 108: 3, 135: 4}.get(inbox + 9, 1), ['speed_upgrade'])
     return img, note
@@ -166,12 +228,15 @@ if __name__ == '__main__':
     label(img, 'Moonsilver crate: 135 slots, 12 wide', 'wider instead of scrolling').save(os.path.join(out, '2_moonsilver_crate.png'))
     label(press(), 'Mechanical Press, same style', 'upgrade tab on the left').save(os.path.join(out, '3_press.png'))
     rows = [('sort', 'Sort the crate (the unsure row is never moved)'),
-            ('by_name', 'Sort by: Name, Mod, Count or Tags (click to change)'),
+            ('by_name', 'Sort by Name (click to change)'),
+            ('by_mod', 'Sort by Mod'),
+            ('by_count', 'Sort by Count'),
+            ('by_tags', 'Sort by Tags'),
             ('to_inv', 'Take out: items matching your inventory (Shift: all)'),
             ('to_crate', 'Put in: items matching the crate (Shift: all but hotbar)')]
-    leg = Image.new('RGBA', (325, 18 * len(rows) + 6), (0, 0, 0, 0)); ld = ImageDraw.Draw(leg)
+    leg = Image.new('RGBA', (330, 20 * len(rows) + 6), (0, 0, 0, 0)); ld = ImageDraw.Draw(leg)
     for i, (ic, t) in enumerate(rows):
-        button(leg, ld, 2, 3 + i * 18, 12, 12, ic); text(leg, 20, 5 + i * 18, t, (235, 225, 205))
+        button(leg, ld, 2, 3 + i * 20, 16, 16, ic); text(leg, 24, 7 + i * 20, t, (235, 225, 205))
     big = leg.resize((leg.width * S, leg.height * S), Image.NEAREST)
     o = Image.new('RGBA', (big.width + 48, big.height + 40), (32, 28, 24, 255)); o.alpha_composite(big, (24, 20))
     o.save(os.path.join(out, '4_buttons.png'))
