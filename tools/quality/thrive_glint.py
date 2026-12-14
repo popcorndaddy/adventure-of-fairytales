@@ -1,14 +1,16 @@
 """Thrive Glint: the particle a Thriving crop gives off now and then (Mystical Bees phase 1).
-4 frames of 8x8, played over the particle's life: a pollen speck blooms into a warm honey-gold
-four-point sparkle, holds, then thins out. Studied against vanilla glow / glint / spark at true size:
-same 7 px reach and bright-centre, darker-tips logic, but honey hues and offset pollen specks of its own.
+4 frames of 8x8, played over the particle's life: a violet bud opens into an eight-point twinkle
+(tall arms, short arms, small diagonal glints), then breaks into a small diamond ring and fades.
+Purple so it can't be read as vanilla's green plant particles (bone meal, happy villager); the plus-and-
+diagonal shape and the ring keep it apart from the witch's X-shaped spell sparks and portal specks.
+Studied against vanilla glint, glow, spell, generic and enchanted_hit at true size.
 Run: python3 tools/quality/thrive_glint.py <out_dir>   (writes thrive_glint_0..3.png)"""
 import sys, os
 sys.path.insert(0, '/home/user/work/scripts')
 from pix import draw
 
-# hue-shifted honey ramp: warm saturated shadow -> pale yellow-white core
-PAL = {'d': '#a8560e', 'o': '#d98318', 'g': '#f2b02c', 'y': '#ffd664', 'p': '#fff8de'}
+# hue-shifted violet ramp: blue-leaning deep shadow -> pink-leaning pale core
+PAL = {'d': '#3e2774', 'o': '#6a3db8', 'g': '#9a66e8', 'y': '#caa4ff', 'p': '#f6ecff'}
 
 F0 = ["........",
       "........",
@@ -18,29 +20,29 @@ F0 = ["........",
       "........",
       "........",
       "........"]
-F1 = ["......o.",
+F1 = ["........",
       "...o....",
-      "..ogo...",
+      "..dgd...",
       ".ogpgo..",
-      "..ogo...",
+      "..dgd...",
       "...o....",
       "........",
       "........"]
-F2 = ["...d....",
-      "...o..o.",
-      "..ogo...",
-      "dgypygd.",
-      "..ogo...",
-      "...o....",
-      ".o.d....",
+F2 = ["...g....",
+      ".d.y.d..",
+      "..oyo...",
+      ".gypyg..",
+      "..oyo...",
+      ".d.y.d..",
+      "...g....",
       "........"]
 F3 = ["........",
-      "...d....",
-      "...o..d.",
-      ".dogod..",
       "...o....",
-      "...d....",
-      ".d......",
+      "..d.d...",
+      ".o.g.o..",
+      "..d.d...",
+      "...o....",
+      "........",
       "........"]
 FRAMES = [F0, F1, F2, F3]
 
