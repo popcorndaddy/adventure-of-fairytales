@@ -41,4 +41,13 @@ public class ForgeEvents {
     public void onReload(AddReloadListenerEvent e) {
         e.addListener(new BeeMatches());
     }
+
+    /** The Thunder Bell was removed in 1.2.0: any left in old worlds turn into a vanilla bell. */
+    @SubscribeEvent
+    public void onMissingItems(net.minecraftforge.registries.MissingMappingsEvent e) {
+        for (net.minecraftforge.registries.MissingMappingsEvent.Mapping<net.minecraft.world.item.Item> m
+                : e.getMappings(net.minecraft.core.registries.Registries.ITEM, MysticalBees.MODID)) {
+            if (m.getKey().getPath().equals("thunder_bell")) m.remap(net.minecraft.world.item.Items.BELL);
+        }
+    }
 }

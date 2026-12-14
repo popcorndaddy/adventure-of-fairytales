@@ -93,8 +93,6 @@ public class MysticalBees {
             () -> new TipItem(new Item.Properties().rarity(Rarity.UNCOMMON), "tooltip.mysticalbees.storm_charge"));
     public static final RegistryObject<Item> STORMCHARGED_ARROW = ITEMS.register("stormcharged_arrow",
             () -> new com.aof.mysticalbees.storm.StormchargedArrowItem(new Item.Properties()));
-    public static final RegistryObject<Item> THUNDER_BELL = ITEMS.register("thunder_bell",
-            () -> new com.aof.mysticalbees.storm.ThunderBellItem(new Item.Properties()));
 
     private static RegistryObject<Item> simple(String name, Rarity r) {
         return ITEMS.register(name, () -> new TipItem(new Item.Properties().rarity(r), "tooltip.mysticalbees." + name));

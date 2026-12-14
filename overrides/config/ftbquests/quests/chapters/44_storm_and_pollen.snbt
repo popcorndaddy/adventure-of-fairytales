@@ -216,35 +216,6 @@
 		}
 		{
 			dependencies: ["189583EA665D5A95"]
-			description: ["Ring it to throw back every hostile mob around you and shock the closest ones. Cheap to make, and worth carrying."]
-			icon: "mysticalbees:thunder_bell"
-			id: "24014F91386E1B2E"
-			rewards: [
-				{
-					count: 4
-					id: "28846831CE2DB809"
-					item: "mysticalbees:storm_charge"
-					type: "item"
-				}
-				{
-					id: "4FB27645B7A905CE"
-					type: "xp"
-					xp: 200
-				}
-			]
-			tasks: [{
-				consume_items: false
-				id: "6BA5CF4B8E3CAEFC"
-				item: "mysticalbees:thunder_bell"
-				type: "item"
-			}]
-			title: "Thunder Bell"
-			x: 14.0d
-			y: 0.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["24014F91386E1B2E"]
 			description: ["An Amethyst Bee on Obsidian crops near a Cross Stake. Three visits each."]
 			icon: "mysticalbees:warding_pollen"
 			id: "62B85758EA91C588"
@@ -269,7 +240,7 @@
 				type: "item"
 			}]
 			title: "Warding Pollen"
-			x: 16.0d
+			x: 14.0d
 			y: 0.0d
 			shape: "circle"
 		}
@@ -298,7 +269,7 @@
 				type: "item"
 			}]
 			title: "Wardlace"
-			x: 18.0d
+			x: 16.0d
 			y: 0.0d
 			shape: "circle"
 		}
@@ -328,7 +299,7 @@
 				type: "item"
 			}]
 			title: "The Ward Bee"
-			x: 20.0d
+			x: 18.0d
 			y: 0.0d
 			shape: "circle"
 		}
@@ -357,7 +328,7 @@
 				type: "item"
 			}]
 			title: "Sovereign Pollen"
-			x: 22.0d
+			x: 20.0d
 			y: 0.0d
 			shape: "circle"
 		}
@@ -386,7 +357,7 @@
 				type: "item"
 			}]
 			title: "Crownflower"
-			x: 24.0d
+			x: 22.0d
 			y: 0.0d
 			shape: "circle"
 		}
@@ -416,7 +387,7 @@
 				type: "item"
 			}]
 			title: "The Crown Bee"
-			x: 26.0d
+			x: 24.0d
 			y: 0.0d
 			shape: "circle"
 		}
@@ -455,7 +426,7 @@
 				}
 			]
 			title: "Plate and Weave"
-			x: 28.0d
+			x: 26.0d
 			y: 0.0d
 			shape: "circle"
 		}
@@ -492,7 +463,7 @@
 				}
 			]
 			title: "Seal and Sigil"
-			x: 30.0d
+			x: 28.0d
 			y: 0.0d
 			shape: "circle"
 		}
@@ -521,7 +492,7 @@
 				type: "item"
 			}]
 			title: "The Storm Core"
-			x: 32.0d
+			x: 30.0d
 			y: 0.0d
 			shape: "circle"
 		}
@@ -551,7 +522,7 @@
 				type: "item"
 			}]
 			title: "Stormcharged Arrows"
-			x: 34.0d
+			x: 32.0d
 			y: 0.0d
 			shape: "circle"
 		}
@@ -580,7 +551,7 @@
 				type: "item"
 			}]
 			title: "Stormforged"
-			x: 36.0d
+			x: 34.0d
 			y: 0.0d
 			shape: "diamond"
 			size: 1.5d

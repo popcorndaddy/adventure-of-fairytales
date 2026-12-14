@@ -370,23 +370,16 @@ entry("stormforged", "tools", "Stormforged Tools", MB + "stormforged_axe", 9, [
          "chaining to its neighbours. Built in: $(bold)Thorns III$().", "Stormforged Bulwark"),
 ])
 entry("stormforged", "arrows", "Charges & Arrows", MB + "stormcharged_arrow", 10, [
-    craft("storm_charge", "Makes 4. Used for arrows and the Thunder Bell."),
+    craft("storm_charge", "Makes 4. Used to make Stormcharged Arrows."),
     craft("stormcharged_arrow", "One arrow and one Storm Charge make one. From the $(item)Stormforged Longbow$() it chains lightning on every hit."),
 ])
-entry("stormforged", "bell", "Thunder Bell", MB + "thunder_bell", 11, [
-    craft("thunder_bell", "A cheap way to keep mobs off you. It never hits players or pets."),
-    text("Right-click to ring it.$(li)Every hostile mob within $(bold)4 blocks$() is thrown about $(bold)12 blocks$() back."
-         "$(li)Mobs within $(bold)3 blocks$() also get a small shock for $(bold)4 damage$()."
-         "$(br2)A deterrent, not a weapon. Rings every $(bold)8 s$().", "Using It"),
-])
-
 # ---------------------------------------------------------------- Reference
 entry("reference", "numbers", "All the Numbers", "minecraft:clock", 0, [
     text("$(li)Bee search range: 6 blocks$(li)Hover time: 2 s$(li)Rest between visits: 30 s"
          "$(li)Mark lasts: 3 days$(li)Bloom Pollen: 25% / 40%$(li)Matching: 45% to 25%", "Pollination"),
     text("$(li)Stake range: 3 blocks$(li)Charged: 2 visits"
          "$(li)Warding: 3 visits$(li)Sovereign: 4 visits"
-         "$(li)Armor: 12 dmg, 5 blocks, 6 s$(li)Sword/bow: 12 dmg, 4 blocks, 3 s$(li)Bell: 4 range, 12 push, 8 s", "Crosses and Gear"),
+         "$(li)Armor: 12 dmg, 5 blocks, 6 s$(li)Sword/bow: 12 dmg, 4 blocks, 3 s", "Crosses and Gear"),
     text("Every number here can be changed in $(item)config/mysticalbees-common.toml$(). The book keeps the default values.", "Changing Them"),
 ])
 entry("reference", "selftest", "Testing Everything", "minecraft:command_block", 1, [

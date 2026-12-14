@@ -15,6 +15,7 @@ def nid():
 def esc(s): return s.replace('\\', '\\\\').replace('"', '\\"')
 MB, MA = 'mysticalbees:', 'mysticalagriculture:'
 # title, icon, [(task item, count)], description, (reward item, count), xp
+REMOVED = None  # a removed quest with one task: its 4 ids are still drawn so every later id stays the same
 QUESTS = [
  ("Bloom Pollen", MB+"bloom_pollen", [(MB+"bloom_pollen", 4)],
   "Plain bees that pollinate Inferium crops sometimes leave Bloom Pollen at harvest. Keep a hive within 6 blocks of the crops.",
@@ -37,9 +38,7 @@ QUESTS = [
  ("The Storm Bee", MB+"storm_resin", [(MB+"storm_resin", 4)],
   "Breed an Iron Bee with a Redstone Bee and give it a Stormbloom Flower. Its combs spin into Storm Resin.",
   ("minecraft:lightning_rod", 2), 200),
- ("Thunder Bell", MB+"thunder_bell", [(MB+"thunder_bell", 1)],
-  "Ring it to throw back every hostile mob around you and shock the closest ones. Cheap to make, and worth carrying.",
-  (MB+"storm_charge", 4), 200),
+ REMOVED,  # was the Thunder Bell quest (item removed in 1.2.0); its ids stay reserved so later quests keep players' progress
  ("Warding Pollen", MB+"warding_pollen", [(MB+"warding_pollen", 2)],
   "An Amethyst Bee on Obsidian crops near a Cross Stake. Three visits each.",
   ("minecraft:amethyst_block", 4), 250),
@@ -78,8 +77,15 @@ out = ['{', '\tdefault_hide_dependency_lines: false', '\tdefault_quest_shape: ""
        '\tgroup: "0367FDC07E543102"', f'\ticon: "{MB}stormforged_sword"', f'\tid: "{nid()}"', '\torder_index: 9',
        '\tquest_links: [ ]', '\tquests: [']
 prev = None
-for i, (title, icon, tasks, desc, (ritem, rcount), xp) in enumerate(QUESTS):
-    qid = nid(); last = i == len(QUESTS) - 1
+LIVE = [q for q in QUESTS if q is not REMOVED]
+i = -1
+for entry in QUESTS:
+    if entry is REMOVED:
+        for _ in range(4): nid()
+        continue
+    i += 1
+    title, icon, tasks, desc, (ritem, rcount), xp = entry
+    qid = nid(); last = i == len(LIVE) - 1
     q = ['\t\t{']
     if prev: q.append(f'\t\t\tdependencies: ["{prev}"]')
     q += [f'\t\t\tdescription: ["{esc(desc)}"]', f'\t\t\ticon: "{icon}"', f'\t\t\tid: "{qid}"', '\t\t\trewards: [',
@@ -103,4 +109,4 @@ for i, (title, icon, tasks, desc, (ritem, rcount), xp) in enumerate(QUESTS):
     out += q; prev = qid
 out += ['\t]', '\tsubtitle: ["Mystical Bees, from the first pollen to the storm."]', '\ttitle: "Storm and Pollen"', '}']
 open(os.path.join(CH, FN + '.snbt'), 'w').write('\n'.join(out) + '\n')
-print(len(QUESTS), 'quests ->', FN)
+print(len(LIVE), 'quests ->', FN)

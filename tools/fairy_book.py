@@ -462,13 +462,11 @@ Each piece is an upgrade to Awakened Supremium, made at a Smithing Table with a 
 $(li)Wear the full set and lightning answers any hostile that hurts you, jumping to each one nearby.
 $(li)The sword's hits chain lightning to nearby hostiles. So do $(item)Stormcharged Arrows$() fired from the longbow.
 $(li)The lightning never touches players, pets or villagers.
-
-A $(item)Thunder Bell$() throws back every hostile around you and stings the closest. Cheap, and worth carrying.
 """, [spot('mysticalbees:storm_core', 'Made on the Infusion Altar. One for each piece you upgrade.'),
       spot('mysticalbees:stormforged_helmet_plating,mysticalbees:stormforged_chestplate_plating,mysticalbees:stormforged_leggings_plating,mysticalbees:stormforged_boots_plating,mysticalbees:stormforged_sword_plating,mysticalbees:stormforged_bow_plating', 'Plates and Wardweave, shaped to each piece.'),
-      craft('mysticalbees:stormcharged_arrow', 'mysticalbees:thunder_bell')],
+      craft('mysticalbees:stormcharged_arrow')],
       maps=['mysticalbees:storm_core', 'mysticalbees:stormforged_helmet', 'mysticalbees:stormforged_chestplate', 'mysticalbees:stormforged_leggings',
-            'mysticalbees:stormforged_boots', 'mysticalbees:stormforged_sword', 'mysticalbees:stormforged_bow', 'mysticalbees:thunder_bell'], sort=5)
+            'mysticalbees:stormforged_boots', 'mysticalbees:stormforged_sword', 'mysticalbees:stormforged_bow'], sort=5)
 
 # ================================================================ TRINKETS
 entry('trinkets', 'curios', 'Worn Items', 'minecraft:totem_of_undying', """
@@ -827,7 +825,7 @@ TERMS = {
     'Wardlace': 'mysticalagriculture:wardlace_seeds', 'Crownflower': 'mysticalagriculture:crownflower_seeds',
     'Nursery Wax': 'mysticalbees:nursery_wax', 'Storm Resin': 'mysticalbees:storm_resin', 'Ward Resin': 'mysticalbees:ward_resin',
     'Royal Resin': 'mysticalbees:royal_resin', 'Storm Core': 'mysticalbees:storm_core', 'Plating': 'mysticalbees:stormforged_chestplate_plating',
-    'Stormcharged Arrow': 'mysticalbees:stormcharged_arrow', 'Thunder Bell': 'mysticalbees:thunder_bell',
+    'Stormcharged Arrow': 'mysticalbees:stormcharged_arrow',
     'Altar': 'aether:altar',
     'Source Jar': 'ars_nouveau:source_jar', 'Imbuement Chamber': 'ars_nouveau:imbuement_chamber', 'Novice Spell Book': 'ars_nouveau:novice_spell_book',
     'Food History Book': 'solclassic:food_history_book', 'Wicker Basket': 'solclassic:wicker_basket',

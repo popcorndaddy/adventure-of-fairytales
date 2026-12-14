@@ -130,6 +130,8 @@ public final class SelfTest {
         }
         check(ForgeRegistries.ITEMS.containsKey(new ResourceLocation("productivebees", "spawn_egg_configurable_bee")),
                 "Productive Bees spawn egg item present (used by all 27 bee eggs)", "Productive Bees missing?");
+        check(!ForgeRegistries.ITEMS.containsKey(new ResourceLocation(MysticalBees.MODID, "thunder_bell")),
+                "Thunder Bell is gone", "mysticalbees:thunder_bell is still registered");
     }
 
     // ---------------------------------------------------------------- 2. recipes
@@ -333,21 +335,6 @@ public final class SelfTest {
             heal(mobs);
             MinecraftForge.EVENT_BUS.post(new LivingHurtEvent(fp, level.damageSources().mobAttack(first), 1));
             check(hurtCount(mobs) == 0, "Missing one armour piece turns the armour lightning off", "it still struck");
-
-            // thunder bell
-            reset(fp);
-            ItemStack bell = new ItemStack(MysticalBees.THUNDER_BELL.get());
-            fp.setItemSlot(EquipmentSlot.MAINHAND, bell);
-            fp.getCooldowns().removeCooldown(bell.getItem());
-            heal(mobs);
-            bell.getItem().use(level, fp, InteractionHand.MAIN_HAND);
-            long pushed = mobs.stream().filter(h -> h.getDeltaMovement().y > 0.1 && h.getDeltaMovement().x > 0.5).count();
-            check(pushed == 3, "Thunder Bell throws the 3 nearby mobs back", "pushed " + pushed + " of 3");
-            float shocked = 500 - mobs.get(0).getHealth();
-            check(Math.abs(shocked - MBConfig.BELL_SHOCK_DAMAGE.get()) < 0.01, "Thunder Bell shocks close mobs for " + MBConfig.BELL_SHOCK_DAMAGE.get() + " damage", "dealt " + shocked);
-            check(mobs.get(2).getHealth() >= 500, "Thunder Bell does not shock mobs farther than " + MBConfig.BELL_SHOCK_RADIUS.get() + " blocks", "the far one was hurt");
-            check(fp.getCooldowns().getCooldownPercent(bell.getItem(), 0) > 0, "Thunder Bell goes on cooldown", "no cooldown");
-            fp.getCooldowns().removeCooldown(bell.getItem());
 
             // built-in enchantments and armour resistances
             ItemStack helm = MysticalBees.STORMFORGED_HELMET.get().getDefaultInstance();
