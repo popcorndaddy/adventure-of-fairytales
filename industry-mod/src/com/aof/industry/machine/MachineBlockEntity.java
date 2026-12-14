@@ -87,6 +87,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
             if (work) work(Upgrade.workRate(upgrades(Upgrade.SPEED)));
         }
         if (upgrades(Upgrade.OUTPUT) > 0 && --pushCooldown <= 0) { pushCooldown = 8; pushOutputs(); }
+        if (--feedCooldown <= 0) { feedCooldown = 10; feedFromCrates(); }
         if (wasBurning != isBurning()) {
             level.setBlock(worldPosition, getBlockState().setValue(MachineBlock.LIT, isBurning()), 3);
         }
@@ -121,6 +122,60 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
     public long stateStart() { return stateStart; }
 
     /** Auto-output: move results into any neighbouring container that accepts them. */
+    // ---- crates feed the factory (redesign §9.3, mechanic 1) ----
+    private int feedCooldown;
+
+    /** Every half second: from each touching crate that feeds this machine, take one craft's worth and return results. */
+    private void feedFromCrates() {
+        if (level == null || !com.aof.industry.ServerConfig.CRATE_FEEDING.get()) return;
+        for (Direction d : Direction.values()) {
+            if (!(level.getBlockEntity(worldPosition.relative(d)) instanceof com.aof.industry.crate.SortingCrateBlockEntity crate)
+                    || !crate.feeds(worldPosition)) continue;
+            net.minecraftforge.items.IItemHandler src = crate.feedSource();
+            boolean moved = takeIngredients(src);
+            moved |= takeFuel(src);
+            moved |= returnResults(crate.feedResults());
+            if (moved) setChanged();
+        }
+    }
+
+    /** Move one craft's worth of ingredients from {@code src} into this machine's inputs, if it can start one. */
+    protected abstract boolean takeIngredients(net.minecraftforge.items.IItemHandler src);
+
+    /** Fuel a fed machine will take: coal-strength fuel that leaves nothing behind (never saplings, sticks or tools). */
+    public static boolean feedFuel(ItemStack s) {
+        return burnTime(s) >= 1600 && !s.hasCraftingRemainingItem() && !s.isDamageableItem();
+    }
+
+    /** When it's out of fuel and has something to work on, take one piece of fuel. */
+    private boolean takeFuel(net.minecraftforge.items.IItemHandler src) {
+        int f = fuelSlot();
+        if (f < 0 || burnLeft > 0 || !items.get(f).isEmpty() || !hasInputs()) return false;
+        for (int i = 0; i < src.getSlots(); i++) {
+            ItemStack s = src.getStackInSlot(i);
+            if (!s.isEmpty() && feedFuel(s)) {
+                ItemStack got = src.extractItem(i, 1, false);
+                if (!got.isEmpty()) { items.set(f, got); return true; }
+            }
+        }
+        return false;
+    }
+
+    /** Whether any input slot holds something (so fuel is only taken when there's work to burn it on). */
+    protected abstract boolean hasInputs();
+
+    /** Put finished items into the crate's inbox; what doesn't fit stays in the machine. */
+    private boolean returnResults(net.minecraftforge.items.IItemHandler to) {
+        boolean moved = false;
+        for (int slot : outputSlots()) {
+            ItemStack st = items.get(slot);
+            if (st.isEmpty()) continue;
+            ItemStack left = net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(to, st.copy(), false);
+            if (left.getCount() != st.getCount()) { items.set(slot, left); moved = true; }
+        }
+        return moved;
+    }
+
     private void pushOutputs() {
         for (int slot : outputSlots()) {
             ItemStack st = items.get(slot);

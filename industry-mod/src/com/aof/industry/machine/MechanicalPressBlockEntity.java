@@ -63,6 +63,36 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
         return null;
     }
 
+    // ---- fed by a touching crate (redesign §9.3) ----
+    @Override protected boolean hasInputs() { return !inputs().stream().allMatch(ItemStack::isEmpty); }
+
+    /** With empty inputs: find a recipe that fits the fitted die (or none) whose ingredients the crate has, and take
+     *  exactly one craft's worth, each ingredient into its own input slot. */
+    @Override protected boolean takeIngredients(net.minecraftforge.items.IItemHandler src) {
+        if (level == null || hasInputs()) return false;
+        ItemStack die = items.get(DIE);
+        for (PressingRecipe r : level.getRecipeManager().getAllRecipesFor(Registry.PRESSING.get())) {
+            if (r.needsDie() ? !r.die().test(die) : !die.isEmpty()) continue;
+            if (r.inputs().size() > 3) continue;
+            int[] from = new int[r.inputs().size()];
+            boolean[] used = new boolean[src.getSlots()];
+            boolean ok = true;
+            for (int k = 0; k < from.length && ok; k++) {
+                PressingRecipe.Counted c = r.inputs().get(k);
+                from[k] = -1;
+                for (int i = 0; i < src.getSlots(); i++) {
+                    ItemStack s = src.getStackInSlot(i);
+                    if (!used[i] && !s.isEmpty() && c.ingredient().test(s) && s.getCount() >= c.count()) { from[k] = i; used[i] = true; break; }
+                }
+                ok = from[k] >= 0;
+            }
+            if (!ok || !fits(r.result())) continue;
+            for (int k = 0; k < from.length; k++) items.set(k, src.extractItem(from[k], r.inputs().get(k).count(), false));
+            return true;
+        }
+        return false;
+    }
+
     private boolean fits(ItemStack result) {
         ItemStack out = items.get(OUT);
         return out.isEmpty() || (ItemStack.isSameItemSameTags(out, result) && out.getCount() + result.getCount() <= out.getMaxStackSize());

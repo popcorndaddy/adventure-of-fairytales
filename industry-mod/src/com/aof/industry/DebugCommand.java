@@ -43,6 +43,10 @@ public final class DebugCommand {
         d.register(Commands.literal("aofi").requires(s -> s.hasPermission(2))
             .then(Commands.literal("anim").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
                 .executes(c -> anim(c.getSource(), net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos")))))
+            .then(Commands.literal("setting").then(Commands.literal("crateFeeding").then(Commands.argument("on", com.mojang.brigadier.arguments.BoolArgumentType.bool())
+                .executes(c -> { boolean on = com.mojang.brigadier.arguments.BoolArgumentType.getBool(c, "on");
+                    ServerConfig.CRATE_FEEDING.set(on);
+                    c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal("crateFeeding = " + on), true); return 1; }))))
             .then(Commands.literal("count").then(Commands.argument("radius", IntegerArgumentType.integer(0, 8)).executes(c -> count(c.getSource(), IntegerArgumentType.getInteger(c, "radius")))))
             .then(Commands.literal("press").then(Commands.argument("spec", StringArgumentType.greedyString()).executes(c -> press(c.getSource(), StringArgumentType.getString(c, "spec")))))
             .then(Commands.literal("burn").then(Commands.argument("item", StringArgumentType.greedyString()).executes(c -> burn(c.getSource(), StringArgumentType.getString(c, "item")))))

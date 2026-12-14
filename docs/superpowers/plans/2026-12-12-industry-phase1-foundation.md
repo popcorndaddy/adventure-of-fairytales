@@ -148,3 +148,10 @@ bump to 1.2.0 on a branch, and **ask the owner before the in-game test scene che
 - Removed: the old press stroke code (`headDrop`, `STAMP_*`, `stroke()`, `hitThisStroke`).
 - Bench after these: crate_tiers 29, crate_craft 15, crate_behaviour 6, crate_channel 11, machine_tiers 12,
   crate_lamp 4, stamp 12, review_fixes 6. Not seen in game yet.
+- 13 Dec: sounds (Task 6) done from the Kenney CC0 library: press stamp and lift, crate lid open and shut, Tuning Fork
+  (owner's picks), Industry 1.2.1.
+- 13 Dec: **crates feed the factory** (redesign §9.3, approved; Phase B pulled forward because it's pure logic the bench
+  can prove): `ServerConfig` (`aof_industry-server.toml`: on/off, machines per tier 1/2/4/6), crate `feeds()` in face
+  order, machines take one craft's worth and coal-strength fuel, results into the inbox; `/aofi setting crateFeeding`.
+  Bench `crate_feed_scenario.py` 9/9 (seen failing first). Industry 1.3.0. Ruling: the Wrench's link lines wait for
+  the Wrench (Ch 1 art). `crate_lamp_scenario` now polls instead of sleeping (it was flaky).

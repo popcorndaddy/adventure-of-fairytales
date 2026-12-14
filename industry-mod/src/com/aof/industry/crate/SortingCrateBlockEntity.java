@@ -89,6 +89,27 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
     }
 
     public CrateTier tier() { return tier; }
+
+    // ---- crates feed the factory (redesign §9.3, mechanic 1) ----
+    /** Whether this crate feeds the machine at {@code machine}: the first {@link com.aof.industry.ServerConfig#feedLimit}
+     *  machines touching it, in a fixed face order (down, up, north, south, west, east). The Wrench shows which. */
+    public boolean feeds(BlockPos machine) {
+        if (level == null || !com.aof.industry.ServerConfig.CRATE_FEEDING.get()) return false;
+        int limit = com.aof.industry.ServerConfig.feedLimit(tier), n = 0;
+        for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values()) {
+            if (n >= limit) return false;
+            BlockPos p = worldPosition.relative(d);
+            if (level.getBlockEntity(p) instanceof com.aof.industry.machine.MachineBlockEntity) {
+                if (p.equals(machine)) return true;
+                n++;
+            }
+        }
+        return false;
+    }
+    /** What a fed machine may take from: everything in the crate (the inbox and the unsure row). */
+    public IItemHandler feedSource() { return all; }
+    /** Where a fed machine's results go: the inbox, so they're sorted like anything else delivered. */
+    public IItemHandler feedResults() { return inbox; }
     /** This crate's inbox alone, without spilling on to its depot. */
     public IItemHandler ownInbox() { return ownInbox; }
 
