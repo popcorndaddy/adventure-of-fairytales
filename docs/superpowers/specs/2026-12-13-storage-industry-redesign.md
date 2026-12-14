@@ -324,3 +324,61 @@ the limits that keep it fair, and how the player sees it working. **Every number
   make the slice feel like this mod rather than any machine mod.
 - **Phase C** gains the Assembler learning from the bench, and the Workshop Bell.
 - **Phase G** gains full work orders and the plaques.
+
+## 10. Exploration across dimensions (owner, 13 Dec, 17:53): for his approval
+
+**His words:** "dont forget there are other dimensions, so make players explore and travel for certain things and
+items for the mod. make exploration worth it for progression."
+
+### 10.1 Rules
+- **Every stage sends you somewhere new**, for one thing you can't get at home. The Artificer's Journal says where
+  to look in one line ("Brimstone forms around the basalt vents of the Nether").
+- **Required finds come from vanilla places only** (the Overworld, its Deep Dark and Ancient Cities, the Nether, the
+  End), so the mod still works on its own (§6). The pack's other dimensions give **bonuses** when they're installed
+  (10.3), never requirements.
+- **Small amounts, not a grind:** a trip brings back enough for the next chapter. Where something is needed in bulk
+  later, there's a way to grow or make more of it at home once you've found it (for example, Brimstone can be
+  crushed for more, and the Resonance pockets regrow).
+- **Worth the danger:** the most dangerous places hold the best optional rewards (10.4).
+
+### 10.2 Where each stage takes you (required)
+
+| Stage | Go to | Bring back | Used for |
+|---|---|---|---|
+| I. Workshop | Overworld: deep caves and mountain tops | Emberstone (deep), Moonsilver (high), as now | Ember Charge, Emberbrass, Moonsilver parts |
+| II. Mechanical | **The Nether**: basalt deltas and soul sand valleys | **Brimstone** (a new ore) and blaze rods | Brimstone flux makes Steel in the crucible, and Blazing Charge (a stronger fuel); a blaze rod is the Ember Engine's heart |
+| III. Resonance | **The Deep Dark** | The largest Resonance pockets grow among the sculk (it's about vibration, so it fits) | Ch 9-10: the richest place to tap |
+| IV. Runes | **Ancient Cities** (in the Deep Dark), then **the End** | Echo shards; shulker shells | Echo shards are ground into rune ink for the Runic Engraver; shulker shells let the Arcane Anchor and Floating Grasper float |
+| V. Awakening | **The End**, after the dragon | Dragon's breath | The Awakening Core: the "breath" that wakes a machine |
+
+### 10.3 The pack's other dimensions (bonuses when installed)
+
+| Dimension (mod) | What it adds |
+|---|---|
+| The Otherside (Deeper and Darker) | The biggest, fastest-regrowing Resonance pockets in the game |
+| The Twilight Forest | Our Lost Workshop structures can appear there (10.4), with its own plaques |
+| The Aether (and Deep Aether) | "Skyforged" rune plates in its dungeons: a rarer version of each rune with a stronger effect |
+| Alex's Caves | Resonance pockets in its magnetic caves; Brimstone in its toxic caves too |
+
+Each is data that loads only when that mod is present, so the mod stays standalone.
+
+### 10.4 Things worth the trip (optional, never required)
+- **Lost Workshops:** three new small structures, hand-built: an **Abandoned Workshop** (Overworld, Stage I-II), a
+  **Forgotten Foundry** (Nether, near basalt deltas) and a **Sky Foundry** (End islands). Each holds a Logbook page
+  of lore, loot, and one **Master Die** chance.
+- **Master Dies:** dies that never wear out. Found only in Lost Workshops, Bastion remnants and End cities. They're
+  a convenience, not a power jump, so they're worth hunting without breaking balance.
+- **Explorer's Plaques:** a plaque for each Lost Workshop and dimension visited, hung with the chapter plaques (§9.4).
+- **The Prospector's Compass** (Ch 9) points to the nearest Lost Workshop or Brimstone vent you haven't found, so
+  exploring has a direction.
+
+### 10.5 New content this adds
+Brimstone ore (Nether, plus a basalt variant), raw Brimstone, Brimstone dust, Brimstone flux, Blazing Charge, rune
+ink, 3 structures, 4 Master Dies, 4 Skyforged rune plates (Aether only), explorer's plaques. The catalogue stays inside
+the prompt's ranges (materials 44 → 49, still under 50).
+
+### 10.6 Balance
+- Nothing a stage needs is behind a modded dimension or a boss the pack makes optional; the dragon (Stage V) is the
+  one boss, and it's at the very end, where vanilla also puts it.
+- Every required find has a JEI information page saying exactly where to look (§2.6).
+- Bonus items are better, never required, and a server setting can turn the modded-dimension bonuses off.
