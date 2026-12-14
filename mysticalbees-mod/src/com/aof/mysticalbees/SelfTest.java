@@ -272,8 +272,8 @@ public final class SelfTest {
         check(g.thriving(c, now), "The matching bee makes it Thriving in one visit", "not Thriving");
         com.aof.mysticalbees.net.MBNetwork.Info ci = com.aof.mysticalbees.net.MBNetwork.infoFor(level, c);
         com.aof.mysticalbees.net.MBNetwork.Info ai = com.aof.mysticalbees.net.MBNetwork.infoFor(level, a);
-        long t = MBConfig.THRIVE_TICKS.get();
-        check(ci != null && ci.thriveLeft() >= t - 10 && ci.thriveLeft() <= t && !ci.vanilla() && ai != null && ai.thriveLeft() == 0,
+        long thriveTicks = MBConfig.THRIVE_TICKS.get();
+        check(ci != null && ci.thriveLeft() >= thriveTicks - 10 && ci.thriveLeft() <= thriveTicks && !ci.vanilla() && ai != null && ai.thriveLeft() == 0,
                 "Crop info reports Thriving time", "Thriving crop " + (ci == null ? "no info" : ci.thriveLeft() + " ticks")
                         + ", Healthy crop " + (ai == null ? "no info" : ai.thriveLeft() + " ticks"));
 
@@ -360,16 +360,24 @@ public final class SelfTest {
         net.minecraft.world.phys.Vec3 me = src.getPosition();
         double r2 = com.aof.mysticalbees.garden.GardenFx.RANGE * com.aof.mysticalbees.garden.GardenFx.RANGE;
         CropBlock wheat = (CropBlock) Blocks.WHEAT;
-        BlockPos a = o.offset(24, 3, 0);
+        BlockPos a = o.offset(2, 3, 2);   // the rig's corner nearest the player, so it is within 32 blocks
         planted(a, wheat, 2);
         g.visit(a, 2, now, 12000);
         Set<BlockPos> fakes = new HashSet<>();
         try {
             com.aof.mysticalbees.garden.GardenFx.chanceOverride = 1.0;
-            com.aof.mysticalbees.garden.GardenFx.pass(level, now,
-                    p -> p.equals(a) && p.distToCenterSqr(me) <= r2, p -> true);
-            check(com.aof.mysticalbees.garden.GardenFx.lastEligible == 1, "Thriving crops shimmer",
-                    "found " + com.aof.mysticalbees.garden.GardenFx.lastEligible + " plots near you, expected 1");
+            if (src.getPlayer() == null) warn("Run from a player to check the shimmer's 32-block range");
+            else if (a.distToCenterSqr(me) > r2) warn("The test rig is more than 32 blocks above you, shimmer range checks skipped");
+            else {
+                // the same player check the real pass uses
+                com.aof.mysticalbees.garden.GardenFx.pass(level, now,
+                        p -> p.equals(a) && com.aof.mysticalbees.garden.GardenFx.nearPlayer(level, p), p -> true);
+                check(com.aof.mysticalbees.garden.GardenFx.lastEligible == 1, "Thriving crops shimmer",
+                        "found " + com.aof.mysticalbees.garden.GardenFx.lastEligible + " plots near you, expected 1");
+                BlockPos far = a.above(64);
+                check(!com.aof.mysticalbees.garden.GardenFx.nearPlayer(level, far) || far.distToCenterSqr(me) <= r2,
+                        "Crops with no player nearby don't shimmer", "a crop 64 blocks away counted as near a player");
+            }
 
             for (int i = 0; i < 500; i++) {
                 BlockPos f = o.offset(i % 25, 40 + i / 250, (i / 25) % 10);   // records only, no blocks

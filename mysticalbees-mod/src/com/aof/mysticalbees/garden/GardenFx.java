@@ -30,9 +30,13 @@ public final class GardenFx {
     }
 
     public static int pass(ServerLevel level, long now) {
-        return pass(level, now,
-                p -> level.hasNearbyAlivePlayer(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, RANGE),
+        return pass(level, now, p -> nearPlayer(level, p),
                 p -> !level.isLoaded(p) || Pollination.tendable(level.getBlockState(p)));   // unloaded plots are kept, not loaded
+    }
+
+    /** A living player is within {@link #RANGE} blocks of the crop's centre. */
+    public static boolean nearPlayer(ServerLevel level, BlockPos p) {
+        return level.hasNearbyAlivePlayer(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, RANGE);
     }
 
     /** Returns the particles sent. {@code watched}: a player is close enough to see it. {@code stillACrop}: keep the plot. */

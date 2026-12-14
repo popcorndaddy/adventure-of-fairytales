@@ -38,7 +38,7 @@ public class MysticalBees {
     public static final DeferredRegister<net.minecraft.core.particles.ParticleType<?>> PARTICLES = DeferredRegister.create(Registries.PARTICLE_TYPE, MODID);
     /** The sparkle a Thriving crop gives off (garden/GardenFx, client/ThriveGlintParticle). */
     public static final RegistryObject<net.minecraft.core.particles.SimpleParticleType> THRIVE_GLINT =
-            PARTICLES.register("thrive_glint", () -> new net.minecraft.core.particles.SimpleParticleType(false));
+            PARTICLES.register("thrive_glint", () -> new net.minecraft.core.particles.SimpleParticleType(false) {});   // {}: the constructor is protected without Forge's access transformer
 
     public static final RegistryObject<Block> CROSS_STAKE = BLOCKS.register("cross_stake", CrossStakeBlock::new);
     public static final RegistryObject<Item> CROSS_STAKE_ITEM = ITEMS.register("cross_stake",
