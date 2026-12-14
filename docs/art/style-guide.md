@@ -26,7 +26,7 @@ faults only show there: uneven steps (3, 4, 1 instead of 3, 3, 3), a highlight t
 
 | Rule | Measured in references | 
 |---|---|
-| Outline is the darkest shade of the material, never black | Outline brightness 60-88 (about 40-50% of the fill); black only for black materials (coal) |
+| Outline is the darkest shade of the material, never black or near-black (owner, 13 Dec: "i do not like the really harsh black outlines"); keep it at a brightness of about 60-90 | Outline brightness 60-88 (about 40-50% of the fill); black only for black materials (coal) |
 | 7 to 9 colours, at most about 12 for complex items | Ingots 8, dusts 7, Create parts 8-16 |
 | Leave a margin: most items are 12-14 px wide | Ingot 16x12, dust 12x11, sheet 14x9-10, nugget 8x6 |
 | Value range is wide: dark outline to a near-white highlight on metals | Iron 53 to 255; gold (117,40,2) to (255,253,224) |

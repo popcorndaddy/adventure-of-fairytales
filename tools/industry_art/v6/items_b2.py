@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from items_b1 import MOON, EMBERBRASS, paint
 from PIL import Image
 
-IRON = {'1': (44, 44, 48), '2': (70, 70, 76), '3': (98, 98, 104), '4': (128, 128, 134), '5': (160, 160, 164),
+IRON = {'1': (84, 84, 90), '2': (70, 70, 76), '3': (98, 98, 104), '4': (128, 128, 134), '5': (160, 160, 164),
         '6': (192, 192, 194), '7': (222, 222, 222), '8': (250, 250, 248)}
 
 # a pressed plate lying flat at vanilla's 3:1 angle: a raised stamped rim (light top-left, dark bottom-right), hammer
