@@ -48,6 +48,15 @@ recolour it with the material's 8-step ramp and add the material's own mark by h
 - A signature so it can't be confused with vanilla or another mod (Emberbrass: glowing crack; Moonsilver: midnight
   shading and a sheen animation).
 
+### Owner decisions on the 13 Dec icon redesign
+
+- Approved and in the mod: raw Emberstone and raw Moonsilver (vanilla two-lump chunks), Ember Dust, Ember Charge,
+  both ingots, the three plates (square tiles, stamped rim), the four dies (front-facing steel, recessed cavities),
+  the upgrade frame and upgrades (octagonal brass medallion, bold coloured symbols), the diagonal Tuning Fork.
+  Scripts: `tools/industry_art/v6/items_b1.py`, `items_b2.py`, `items_b3.py`.
+- **Kept as they were** (owner: "the gear looks horrible and so does the wire and spring. the older designers were
+  better"): the Emberbrass gear, Moonsilver wire and Moonsilver spring. Don't redraw them without asking.
+
 ## Telling our materials apart
 
 Before choosing colours, measure the hue, saturation and value of every comparable texture in the pack (all ~330 mods
