@@ -92,8 +92,8 @@ def crate(title, inbox, cols, fill, note):
     rows = -(-inbox // cols)
     W = 7 + cols * 18 + 7
     H = 17 + 14 + rows * 18 + 4 + 18 + 14 + 76 + 7
-    img = Image.new('RGBA', (W + 34, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
-    ox = 30                                  # room for the upgrade tab on the left
+    img = Image.new('RGBA', (W + TAB_W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    ox = TAB_W - 4                                  # room for the upgrade tab on the left
     panel(d, ox, 0, W, H)
     text(img, ox + 8, 6, title)
     # the controls row: search on the left, sort + mode + transfers on the right
@@ -113,17 +113,23 @@ def crate(title, inbox, cols, fill, note):
     button(img, d, ox + W - 8 - 13, ly - 1, 12, 12, 'to_crate')
     inventory(img, d, ox + (W - 9 * 18) // 2, ly + 11)
     # the upgrade tab, Sophisticated-style, on the left
-    tabs = {54: 1, 81: 2, 108: 3, 135: 4}.get(inbox + 9, 1)
-    th = 8 + tabs * 18 + 6
-    panel(d, 0, 22, 34, th)
-    d.rectangle([30, 24, 33, 22 + th - 4], fill=PANEL)
-    for t in range(tabs): slot(d, 7, 30 + t * 18)
-    item(img, 7, 30, 'speed_upgrade')
+    upgrade_tab(img, d, {54: 1, 81: 2, 108: 3, 135: 4}.get(inbox + 9, 1), ['speed_upgrade'])
     return img, note
+
+TAB_W = 7 + 44 + 7          # the upgrade tab: wide enough for its "Upgrades" header
+
+def upgrade_tab(img, d, slots, items):
+    th = 16 + slots * 18 + 7
+    panel(d, 0, 22, TAB_W, th)
+    d.rectangle([TAB_W - 4, 24, TAB_W - 1, 22 + th - 4], fill=PANEL)      # joins the tab to the main panel
+    text(img, 7, 28, 'Upgrades')
+    sx = (TAB_W - 4 - 18) // 2 + 1
+    for t in range(slots): slot(d, sx, 39 + t * 18)
+    for t, n in enumerate(items): item(img, sx, 39 + t * 18, n)
 
 def press():
     W, H = 176, 166
-    img = Image.new('RGBA', (W + 34, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img); ox = 30
+    img = Image.new('RGBA', (W + TAB_W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(img); ox = TAB_W - 4
     panel(d, ox, 0, W, H)
     text(img, ox + 8, 6, 'Mechanical Press')
     for i in range(3): slot(d, ox + 25 + i * 18, 16)
@@ -137,10 +143,7 @@ def press():
     slot(d, ox + 124, 34); item(img, ox + 124, 34, 'emberbrass_gear', 3)
     text(img, ox + 8, 73, 'Inventory')
     inventory(img, d, ox + 7, 83)
-    th = 8 + 3 * 18 + 6
-    panel(d, 0, 22, 34, th); d.rectangle([30, 24, 33, 22 + th - 4], fill=PANEL)
-    for t in range(3): slot(d, 7, 30 + t * 18)
-    item(img, 7, 30, 'speed_upgrade'); item(img, 7, 48, 'efficiency_upgrade')
+    upgrade_tab(img, d, 3, ['speed_upgrade', 'efficiency_upgrade'])
     return img
 
 def label(img, title, lines):
