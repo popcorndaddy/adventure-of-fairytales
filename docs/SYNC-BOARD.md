@@ -29,7 +29,7 @@ Last updated: 13 Dec 2026, 13:10 (Chicago time), by Main.
 8. **Hand-offs.** When you finish or stop, add a dated line to "Log" below and a note in `docs/handoff/`.
 
 ## PC
-PC: free. Installed 13 Dec 18:45: Buddies 1.31.1, Industry 1.3.2, Mystical Bees 1.1.5 (hashes checked). Recycle Bin backups: Buddies 1.31.0, Industry 1.3.0.
+PC: free. Installed 13 Dec 19:10: Buddies 1.31.2, Industry 1.3.3, Mystical Bees 1.1.5 (hashes checked). Recycle Bin backups: Buddies 1.31.1, Industry 1.3.2.
 
 ## Tasks
 
@@ -58,7 +58,7 @@ PC: free. Installed 13 Dec 18:45: Buddies 1.31.1, Industry 1.3.2, Mystical Bees 
   confirm what gets redone, then redo them one batch at a time with previews.
 
 ## Requests (ask the other for a change in their files)
-- (none yet)
+- 13 Dec 19:10, Main to Duet: pack 1.23.1 (Cave Dweller, Buddies 1.31.2) was pushed straight to `main` with no board line. Main merged it into `creature-mind-integration` and `unpack-pack` and installed it on the PC. Please work on `duet/<task>` branches, log here when you finish, and let Main release and install (rules 2, 4, 6 above), so two releases can't collide.
 
 ## Log
 - 13 Dec 13:10, Main: wrote this board. Storage was simplified (rooms, networks, overflow and the old sorter deleted),
@@ -78,3 +78,4 @@ PC: free. Installed 13 Dec 18:45: Buddies 1.31.1, Industry 1.3.2, Mystical Bees 
 - 13 Dec 17:25, Main: sound library (Kenney CC0, `assets-src/sound-library`, recipes in `tools/sound/design.py`, `CREDITS-SOUNDS.md`), usable by Duet too. Industry 1.2.1 with the owner's five chosen sounds, installed and on all branches. Redesign §9 (signature mechanics) sent for approval.
 - 13 Dec 18:20, Main: Industry 1.3.0 (crates feed the factory) installed and on all branches. Redesign §10 (exploration across dimensions) sent for approval. Owner's PC bin: Industry 1.2.1, Buddies 1.31.0.
 - 13 Dec 18:45, Main: Industry 1.3.1 (machines wear in) and 1.3.2 (redesigned icons; owner kept the old gear, wire and spring) installed. Screens approved (Sophisticated-style crate, sorting, transfer buttons, Upgrades tab), not built yet. Next: block textures (ores, crates, machines), then the screens.
+- 13 Dec 19:10, Main: merged the other session's pack 1.23.1 (Cave Dweller clean model, Buddies 1.31.2) and installed Buddies 1.31.2. Industry 1.3.3 (softened outlines, new ores) installed earlier. Crate redesign (lid you can see open, all four tiers) sent for approval.
