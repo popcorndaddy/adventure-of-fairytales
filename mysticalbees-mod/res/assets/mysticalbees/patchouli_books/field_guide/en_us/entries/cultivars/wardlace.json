@@ -5,19 +5,9 @@
  "sortnum": 3,
  "pages": [
   {
-   "type": "mysticalbees:infusion",
-   "header": "Wardlace Seeds",
-   "center": "mysticalagriculture:obsidian_seeds",
-   "output": "mysticalagriculture:wardlace_seeds",
-   "text": "Needs $(l:mysticalbees:cross/warding)Warding Pollen$(/l).",
-   "i1": "mysticalbees:warding_pollen",
-   "i2": "mysticalbees:bloom_pollen",
-   "i3": "minecraft:amethyst_shard",
-   "i4": "mysticalagriculture:imperium_essence",
-   "i5": "mysticalbees:warding_pollen",
-   "i6": "mysticalbees:bloom_pollen",
-   "i7": "minecraft:amethyst_shard",
-   "i8": "mysticalagriculture:imperium_essence"
+   "type": "patchouli:text",
+   "text": "$(l:mysticalbees:cross/crossing)Cross$(/l) Thriving $(item)Iron$() with Thriving $(item)Obsidian$() crops planted side by side. A Wardlace seed drops between them.",
+   "title": "Getting the Seeds"
   },
   {
    "type": "patchouli:spotlight",

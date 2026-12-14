@@ -365,27 +365,33 @@ $(li)A bee that shares the crop's resource, an Iron Bee on Iron, may add an extr
 Bees only visit crops at least half grown, and rest about half a minute between visits. Look at a crop with Jade to see who's been at it.
 """, [spot('mysticalbees:bloom_pollen', 'Plain bees on Inferium leave it one harvest in four. Honeybloom does better.')],
       maps=['mysticalbees:bloom_pollen'], sort=2)
-entry('bees', 'crossing', 'Cross-Pollination', 'mysticalbees:cross_stake', """
-A $(item)Cross Stake$() among the crops changes the rules for everything within 3 blocks. Only one kind of bee may touch those crops, and it has to come back more than once.
+entry('bees', 'crossing', 'Garden Posts and Crossing', 'mysticalbees:garden_post', """
+A $(item)Garden Post$() holds one charm. The charm helps every crop within 3 blocks of the post, and never wears out.
+$(li)A $(item)Honeycomb Wreath$() can push crops a growth stage further.
+$(li)A $(item)Bloom Bundle$() makes Thriving last longer.
+$(li)An essence charm can add an essence to each harvest.
 
-Once it has its visits the crop crackles. Harvest it grown for a pollen found nowhere else:
-$(li)$(item)Charged Pollen$(): a Redstone Bee on Iron, two visits.
-$(li)$(item)Warding Pollen$(): an Amethyst Bee on Obsidian, three.
-$(li)$(item)Sovereign Pollen$(): a Storm Bee on Wardlace, four.
-""", [craft('mysticalbees:cross_stake'), spot('mysticalbees:charged_pollen', 'A Redstone Bee on Iron crops.'),
-      spot('mysticalbees:warding_pollen', 'An Amethyst Bee on Obsidian crops.'), spot('mysticalbees:sovereign_pollen', 'A Storm Bee on Wardlace crops.')],
-      maps=['mysticalbees:cross_stake', 'mysticalbees:charged_pollen', 'mysticalbees:warding_pollen', 'mysticalbees:sovereign_pollen'], sort=3)
+Plant two different crops side by side and keep both Thriving. A bee that visits one and then the other can drop a new seed between them:
+$(li)$(item)Honeybloom$(): Inferium and a flower crop.
+$(li)$(item)Stormbloom$(): Air and Redstone.
+$(li)$(item)Wardlace$(): Iron and Obsidian.
+$(li)$(item)Crownflower$(): Stormbloom and Wardlace.
+
+Thriving hybrids can drop their own pollen: $(item)Charged Pollen$() from Stormbloom, $(item)Warding Pollen$() from Wardlace and $(item)Sovereign Pollen$() from Crownflower. Hang that pollen on a post near the parent crops and crossing comes five times as often.
+""", [craft('mysticalbees:garden_post'), craft('mysticalbees:honeycomb_wreath', 'mysticalbees:bloom_bundle'),
+      spot('mysticalbees:charged_pollen,mysticalbees:warding_pollen,mysticalbees:sovereign_pollen', 'From Thriving Stormbloom, Wardlace and Crownflower.')],
+      maps=['mysticalbees:garden_post', 'mysticalbees:honeycomb_wreath', 'mysticalbees:bloom_bundle', 'mysticalbees:charged_pollen', 'mysticalbees:warding_pollen', 'mysticalbees:sovereign_pollen'], sort=3)
 entry('bees', 'cultivars', 'Cultivars', 'mysticalagriculture:stormbloom_seeds', """
-Pollen infused into seeds on the Infusion Altar grows four new crops, each with a bee of its own:
-$(li)$(item)Honeybloom$(): Bloom Pollen and Inferium seeds.
-$(li)$(item)Stormbloom$(): Charged Pollen and Redstone seeds.
-$(li)$(item)Wardlace$(): Warding Pollen and Obsidian seeds.
-$(li)$(item)Crownflower$(): Sovereign Pollen and Wardlace seeds.
+Four new crops come from crossing in the field, each with a bee of its own:
+$(li)$(item)Honeybloom$(): Inferium and a flower crop. Also made on the Infusion Altar.
+$(li)$(item)Stormbloom$(): Air and Redstone.
+$(li)$(item)Wardlace$(): Iron and Obsidian.
+$(li)$(item)Crownflower$(): Stormbloom and Wardlace. Also made on the Infusion Altar.
 
 Their bees are only ever bred. Each one wants its own flower, made from its crop's essence and a dandelion. Spin their combs for $(item)Nursery Wax$(), $(item)Storm Resin$(), $(item)Ward Resin$() and $(item)Royal Resin$().
 
 Twenty-three more new bees fill the gaps, one for every Mystical Agriculture crop that had none.
-""", [spot('mysticalagriculture:honeybloom_seeds,mysticalagriculture:stormbloom_seeds,mysticalagriculture:wardlace_seeds,mysticalagriculture:crownflower_seeds', 'Made on the Infusion Altar.'),
+""", [spot('mysticalagriculture:honeybloom_seeds,mysticalagriculture:stormbloom_seeds,mysticalagriculture:wardlace_seeds,mysticalagriculture:crownflower_seeds', 'Crossed in the field. See Garden Posts and Crossing.'),
       spot('mysticalbees:nursery_wax,mysticalbees:storm_resin,mysticalbees:ward_resin,mysticalbees:royal_resin', 'From cultivar combs, in a Centrifuge.')],
       maps=['mysticalagriculture:honeybloom_seeds', 'mysticalagriculture:stormbloom_seeds', 'mysticalagriculture:wardlace_seeds', 'mysticalagriculture:crownflower_seeds',
             'mysticalbees:nursery_wax', 'mysticalbees:storm_resin', 'mysticalbees:ward_resin', 'mysticalbees:royal_resin'], sort=4)
@@ -819,7 +825,7 @@ for _i, (_pid, _title, _text) in enumerate(_PAGES):
         ENTRIES[-1][2]['advancement'] = f'kubejs:fairytale/{_pid}'
 
 TERMS = {
-    'Bloom Pollen': 'mysticalbees:bloom_pollen', 'Cross Stake': 'mysticalbees:cross_stake', 'Charged Pollen': 'mysticalbees:charged_pollen',
+    'Bloom Pollen': 'mysticalbees:bloom_pollen', 'Garden Post': 'mysticalbees:garden_post', 'Honeycomb Wreath': 'mysticalbees:honeycomb_wreath', 'Bloom Bundle': 'mysticalbees:bloom_bundle', 'Charged Pollen': 'mysticalbees:charged_pollen',
     'Warding Pollen': 'mysticalbees:warding_pollen', 'Sovereign Pollen': 'mysticalbees:sovereign_pollen',
     'Honeybloom': 'mysticalagriculture:honeybloom_seeds', 'Stormbloom': 'mysticalagriculture:stormbloom_seeds',
     'Wardlace': 'mysticalagriculture:wardlace_seeds', 'Crownflower': 'mysticalagriculture:crownflower_seeds',
@@ -947,6 +953,12 @@ json.dump(MIXER_TEMPLATE, open(f'{ROOT}/en_us/templates/fairytale_mixer.json', '
 for cat, eid, data in ENTRIES:
     os.makedirs(f'{ROOT}/en_us/entries/{cat}', exist_ok=True)
     json.dump(data, open(f'{ROOT}/en_us/entries/{cat}/{eid}.json', 'w'), indent=2)
+# the committed book is tab-indented with a final newline; write every file that way so regenerating doesn't reformat them all
+for _r, _, _ns in os.walk(ROOT):
+    for _n in _ns:
+        if _n.endswith('.json'):
+            _p = os.path.join(_r, _n); _d = json.load(open(_p, encoding='utf-8'))
+            open(_p, 'w', encoding='utf-8').write(json.dumps(_d, indent='\t', ensure_ascii=False) + '\n')
 recipes = sorted({p[k] for _, _, e in ENTRIES for p in e['pages'] for k in ('recipe', 'recipe2') if k in p})
 items = sorted({p['item'] for _, _, e in ENTRIES for p in e['pages'] if 'item' in p}
                | {m for _, _, e in ENTRIES for m in e.get('extra_recipe_mappings', {})} | {e['icon'] for _, _, e in ENTRIES}

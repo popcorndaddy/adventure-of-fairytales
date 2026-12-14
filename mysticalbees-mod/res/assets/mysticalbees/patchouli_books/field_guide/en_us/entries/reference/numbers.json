@@ -16,8 +16,13 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)Stake range: 3 blocks$(li)Charged: 2 visits$(li)Warding: 3 visits$(li)Sovereign: 4 visits$(li)Armor: 12 dmg, 5 blocks, 6 s$(li)Sword/bow: 12 dmg, 4 blocks, 3 s",
-   "title": "Crosses and Gear"
+   "text": "$(li)Garden Post reach: 3 blocks (7x7), 1 up or down$(li)Wreath: 25%$(li)Bloom Bundle: 1.5x$(li)Essence Charm: 5% per tier$(li)Crossing: 5% a visit, 1 block gap, 1 min$(li)Hybrid Pollen: 15% drop, 5x crossing",
+   "title": "Garden Posts and Crossing"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)Armor: 12 dmg, 5 blocks, 6 s$(li)Sword/bow: 12 dmg, 4 blocks, 3 s",
+   "title": "Stormforged"
   },
   {
    "type": "patchouli:text",

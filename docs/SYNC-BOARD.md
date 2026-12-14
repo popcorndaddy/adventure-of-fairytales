@@ -81,3 +81,8 @@ PC: free. Installed 13 Dec 18:15: Buddies 1.31.1, Industry 1.3.0, Mystical Bees 
   Thunder Bell removed, bees make crops Thriving (faster growth, extra essence), purple shimmer (owner-approved art), Jade
   lines, field guide category and a side quest. **Main: please build, run `/mysticalbees selftest` and bump Mystical Bees
   to 1.2.0.** Untested in game; details in `docs/handoff/2026-12-14-mystical-bees-phase1.md`.
+- 14 Dec, Duet: #193 Mystical Bees phase 2 (Garden Post and crossing) done on branch `claude/project-thread-874y6f`, on
+  top of phase 1, not built: Cross Stake replaced by the Garden Post and its charms, hybrids crossed in the field, JEI
+  pages, field guide, Adventure Book and quests updated. **Owner wants phase 1 seen in game first. Then, Main: please
+  build, run `/mysticalbees selftest` and bump Mystical Bees to 1.3.0** (network protocol 3). Details in
+  `docs/handoff/2026-12-14-mystical-bees-phase2.md`.

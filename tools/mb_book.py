@@ -60,7 +60,7 @@ L = lambda e, t: f"$(l:mysticalbees:{e}){t}$(/l)"
 cat("start", "Getting Started", "What this mod adds, how it fits together, and where to begin.", MB + "bloom_pollen", 0)
 cat("pollination", "Bees on Crops", "How bees pollinate Mystical Agriculture crops and what that gives you.", MA + "inferium_seeds", 1)
 cat("garden", "Thriving Crops", "How bee visits make crops grow faster and give more essence.", "minecraft:wheat", 2)
-cat("cross", "Cross-Pollination", "The Cross Stake and the three special pollens it makes.", MB + "cross_stake", 3)
+cat("cross", "Garden Posts and Crossing", "Charms that help the crops around them, and crossing two crops into a new one.", MB + "garden_post", 3)
 cat("cultivars", "Cultivars", "Four new crops, their bees, and what their combs give.", MA + "stormbloom_seeds", 4)
 cat("bees", "New Bees", "Every bee this mod adds and how to breed it.", 'productivebees:spawn_egg_configurable_bee{EntityTag:{type:"mysticalbees:stormbloom"}}', 5)
 cat("stormforged", "Stormforged", "The end goal: building and using the Stormforged gear.", MB + "stormforged_chestplate", 6)
@@ -79,11 +79,10 @@ entry("start", "welcome", "Welcome", MB + "bloom_pollen", 0, [
 entry("start", "roadmap", "Your Road Ahead", MB + "stormforged_sword", 1, [
     text("$(li)$(bold)1.$() Let regular bees work $(item)Inferium$() crops to get $(item)Bloom Pollen$()."
          "$(li)$(bold)2.$() Infuse Bloom Pollen into $(item)Honeybloom Seeds$()."
-         "$(li)$(bold)3.$() Craft a $(item)Cross Stake$() and cross-pollinate Iron and Obsidian crops for "
-         "$(item)Charged$() and $(item)Warding Pollen$().", "The Short Version"),
-    text("$(li)$(bold)4.$() Infuse those into $(item)Stormbloom$() and $(item)Wardlace Seeds$(), and breed the "
-         "$(item)Storm$() and $(item)Ward Bees$()."
-         "$(li)$(bold)5.$() Storm Bees on Wardlace give $(item)Sovereign Pollen$() for $(item)Crownflower$()."
+         "$(li)$(bold)3.$() Plant Thriving Iron next to Obsidian, and Air next to Redstone, to " + L("cross/crossing", "cross") + " them into "
+         "$(item)Wardlace$() and $(item)Stormbloom$().", "The Short Version"),
+    text("$(li)$(bold)4.$() Breed the $(item)Storm$() and $(item)Ward Bees$()."
+         "$(li)$(bold)5.$() Cross Thriving Stormbloom with Wardlace for $(item)Crownflower$()."
          "$(li)$(bold)6.$() Centrifuge cultivar combs for $(item)resins$()."
          "$(li)$(bold)7.$() Build the parts and upgrade Awakened Supremium gear."),
     spot(MA + "inferium_seeds", "Every step has its own entry in this book. Click any $(item)highlighted$() link to jump there, "
@@ -91,7 +90,7 @@ entry("start", "roadmap", "Your Road Ahead", MB + "stormforged_sword", 1, [
 ])
 
 entry("start", "tips", "Helpful Tips", "minecraft:spyglass", 2, [
-    text("$(li)Look at a crop with $(item)Jade$() to see whether it is " + L("garden/thriving", "Thriving") + ", which bee pollinated it, and how many visits a cross has."
+    text("$(li)Look at a crop with $(item)Jade$() to see whether it is " + L("garden/thriving", "Thriving") + ", and which bee pollinated it."
          "$(li)Type $(item)mystical bees$() in JEI's search bar to list everything this mod adds."
          "$(li)Keep beehives within 6 blocks of the crops you want pollinated.", "Good to Know"),
     text("$(li)Bees leave a harvest bonus only on crops that are $(bold)at least half grown$(), but they help younger crops grow too."
@@ -108,13 +107,12 @@ entry("pollination", "how", "Pollination", "minecraft:bee_nest", 0, [
     text("When you harvest a pollinated crop that is fully grown, it rolls for a bonus. What the bonus is depends on "
          "$(bold)which bee$() visited:$(br)"
          "$(li)a $(item)regular bee$() on Inferium or Honeybloom: " + L("pollination/bloom", "Bloom Pollen") +
-         "$(li)a $(item)matching bee$(): " + L("pollination/matching", "extra essence") +
-         "$(li)the right bee near a $(item)Cross Stake$(): " + L("cross/stake", "special pollen")),
+         "$(li)a $(item)matching bee$(): " + L("pollination/matching", "extra essence")),
     text("$(li)A bee rests about $(bold)30 seconds$() between visits."
          "$(li)A pollination mark lasts $(bold)3 Minecraft days$(), then fades."
          "$(li)Once a crop's " + L("pollination/matching", "matching bee") + " has visited, other bees can't replace its bonus."
          "$(br2)"
-         "One visit is all a normal bonus needs. Only crosses need more.", "Details"),
+         "One visit is all a bonus needs.", "Details"),
 ])
 
 # ---------------------------------------------------------------- Thriving Crops
@@ -136,7 +134,6 @@ entry("garden", "bees", "How Bees Do It", "minecraft:bee_nest", 1, [
          "$(li)The " + L("pollination/matching", "matching bee") + " for that crop does it in $(bold)one visit$()."
          "$(li)Bees tend crops at $(bold)any age$(), so a crop can be Thriving from the day it is planted."
          "$(li)A visit to a Thriving crop with less than half its time left starts its 10 minutes again.", "Visits"),
-    text("A crop next to a $(item)Cross Stake$() works the way the " + L("cross/stake", "Cross Stake") + " entry says, and does not become Thriving.", "Cross Stakes"),
 ])
 entry("garden", "variety", "Mixing Crops", MA + "inferium_seeds", 2, [
     text("Bees like a varied garden. When a crop has $(bold)3 or more different kinds$() of crop within $(bold)4 blocks$() "
@@ -169,61 +166,80 @@ entry("pollination", "matching", "Matching Bees", "productivebees:spawn_egg_conf
          "Crops that had no bee in Productive Bees now have one. See " + L("bees/list", "New Bees") + ".", "Bonus Chance"),
 ])
 
-# ---------------------------------------------------------------- Cross-Pollination
-cross_mb = {
+# ---------------------------------------------------------------- Garden Posts and Crossing
+post_mb = {
     "mapping": {
-        "T": "mysticalbees:cross_stake[part=top,facing=south]",
-        "M": "mysticalbees:cross_stake[part=middle,facing=south]",
-        "0": "mysticalbees:cross_stake[part=bottom,facing=south]",
-        "C": "mysticalagriculture:iron_crop[age=7]",
+        "T": "mysticalbees:garden_post[part=top,facing=south]",
+        "M": "mysticalbees:garden_post[part=middle,facing=south]",
+        "0": "mysticalbees:garden_post[part=bottom,facing=south]",
+        "C": "mysticalagriculture:inferium_crop[age=7]",
         "F": "minecraft:farmland[moisture=7]",
         "D": "minecraft:coarse_dirt",
     },
     "pattern": [
-        ["     ", "     ", "  T  ", "     ", "     "],
-        ["     ", "     ", "  M  ", "     ", "     "],
-        ["CCCCC", "CCCCC", "CC0CC", "CCCCC", "CCCCC"],
-        ["FFFFF", "FFFFF", "FFDFF", "FFFFF", "FFFFF"],
+        ["       ", "       ", "       ", "   T   ", "       ", "       ", "       "],
+        ["       ", "       ", "       ", "   M   ", "       ", "       ", "       "],
+        ["CCCCCCC", "CCCCCCC", "CCCCCCC", "CCC0CCC", "CCCCCCC", "CCCCCCC", "CCCCCCC"],
+        ["FFFFFFF", "FFFFFFF", "FFFFFFF", "FFFDFFF", "FFFFFFF", "FFFFFFF", "FFFFFFF"],
     ],
     "symmetrical": False,
 }
-entry("cross", "stake", "The Cross Stake", MB + "cross_stake", 0, [
-    text("Normal pollination only adds a little extra. $(bold)Cross-pollination$() turns part of a harvest into a "
-         "brand new pollen you can't get any other way.$(br2)To cross-pollinate, you need a $(item)Cross Stake$().", "What It's For"),
-    craft("cross_stake", "Place it on the ground. It stands $(bold)3 blocks tall$() and turns to face you."),
-    text("The stake covers every crop up to $(bold)3 blocks away$() (a 7x7 square).$(br2)Inside that square:"
-         "$(li)$(bold)only one kind of bee$() can pollinate each crop, the one its cross needs"
-         "$(li)the crop needs $(bold)several visits$() from that bee, not just one", "How It Works"),
-    {"type": "patchouli:multiblock", "name": "Example Setup", "multiblock": cross_mb, "enable_visualize": True,
-     "text": "A stake in the middle of an Iron crop patch."},
-    text("Once a crop has all its visits, it sparks with electricity. Harvest it when it's $(bold)fully grown$().$(br2)"
-         "About $(bold)half$() of that harvest's essence is turned into $(bold)one$() special pollen. "
-         "Bigger fields simply give more pollen.", "Harvesting"),
-    text("$(li)Other bees are kept away from the crops near a stake, so they can't steal the visits."
-         "$(li)Jade shows the visit count, for example $(italic)3 of 4 visits$()."
-         "$(li)Crops that aren't part of a cross work normally near a stake.", "Tips"),
+entry("cross", "post", "The Garden Post", MB + "garden_post", 0, [
+    text("A Garden Post holds $(bold)one charm$(). The charm helps every crop around the post for as long as it hangs there. "
+         "Charms never wear out.", "What It's For"),
+    craft("garden_post", "Place it on the ground. It stands $(bold)3 blocks tall$() and turns to face you."),
+    text("$(li)$(bold)Right-click$() with a charm to hang it."
+         "$(li)$(bold)Sneak and right-click$() with an empty hand to take it back."
+         "$(li)A post that already has a charm won't take a second one."
+         "$(li)Breaking the post drops the charm too.", "Using It"),
+    {"type": "patchouli:multiblock", "name": "Its Reach", "multiblock": post_mb, "enable_visualize": True,
+     "text": "The charm works on crops up to $(bold)3 blocks$() to each side (a 7x7 square), one block up or down."},
+    text("$(li)" + L("cross/charms", "Honeycomb Wreath") + ": crops grow faster"
+         "$(li)" + L("cross/charms", "Bloom Bundle") + ": Thriving lasts longer"
+         "$(li)" + L("cross/charms", "Essence Charms") + ": more essence"
+         "$(li)" + L("cross/crossing", "Hybrid pollens") + ": crossing is more likely"
+         "$(br2)JEI's $(bold)Garden Post Charms$() page lists them all with their numbers.", "The Charms"),
 ])
-
-def cross_entry(eid, n, pollen, bee, beename, crop, cropname, visits, used_for, link):
-    entry("cross", eid, ITEMNAME[pollen], MB + pollen, n, [
-        spot(MB + pollen, f"Cross: $(item){beename}$() on $(item){cropname}$() crops, $(bold){visits} visits$() each, near a Cross Stake.", "How to Get It"),
-        entity(bee, beename, f"Used to infuse {used_for}. See " + L(link, "its entry") + "."),
-    ])
-ITEMNAME = {"charged_pollen": "Charged Pollen", "warding_pollen": "Warding Pollen", "sovereign_pollen": "Sovereign Pollen"}
-entry("cross", "charged", "Charged Pollen", MB + "charged_pollen", 1, [
-    spot(MB + "charged_pollen", "Put a $(item)Redstone Bee$() near $(item)Iron$() crops with a Cross Stake. Each crop needs $(bold)2 visits$().", "How to Get It"),
-    {"type": "patchouli:entity", "entity": ent("productivebees:redstone"), "name": "Redstone Bee", "scale": 1.0,
-     "text": "Charged Pollen gives off small sparks. You need it for " + L("cultivars/stormbloom", "Stormbloom Seeds") + "."},
+entry("cross", "charms", "Charms", MB + "honeycomb_wreath", 1, [
+    craft("honeycomb_wreath", "Each time a crop in range grows, it has a $(bold)25%$() chance to grow one more stage. "
+          "It works on Healthy crops too, and on top of Thriving's own extra stage."),
+    craft("bloom_bundle", "Crops in range stay Thriving $(bold)1.5 times$() as long."),
+    text("Fully grown Mystical Agriculture crops in range have a chance to drop $(bold)one more essence$() at harvest:"
+         "$(li)Inferium Charm: 5%$(li)Prudentium Charm: 10%$(li)Tertium Charm: 15%"
+         "$(li)Imperium Charm: 20%$(li)Supremium Charm: 25%$(li)Insanium Charm: 30% (with Mystical Agradditions)"
+         "$(br2)Only the highest charm in range counts, so two Inferium Charms still give 5%.", "Essence Charms"),
+    craft("inferium_charm", None, "prudentium_charm"),
+    craft("tertium_charm", None, "imperium_charm"),
+    craft("supremium_charm"),
 ])
-entry("cross", "warding", "Warding Pollen", MB + "warding_pollen", 2, [
-    spot(MB + "warding_pollen", "Put an $(item)Amethyst Bee$() near $(item)Obsidian$() crops with a Cross Stake. Each crop needs $(bold)3 visits$().", "How to Get It"),
-    {"type": "patchouli:entity", "entity": ent("productivebees:amethyst"), "name": "Amethyst Bee", "scale": 1.0,
-     "text": "You need it for " + L("cultivars/wardlace", "Wardlace Seeds") + "."},
+entry("cross", "crossing", "Crossing Crops", MB + "bloom_pollen", 2, [
+    text("Two different crops can cross into a new one. When:"
+         "$(li)both crops are $(bold)Thriving$()"
+         "$(li)they grow $(bold)side by side$() (up to 1 block apart, one block up or down)"
+         "$(li)one bee visits one, then the other, within $(bold)1 minute$()"
+         "$(br)a hybrid seed can drop on the ground between them.", "How It Works"),
+    text("$(li)$(bold)Honeybloom$(): Inferium + a flower crop (Nature, Dye or Mystical Flower)"
+         "$(li)$(bold)Wardlace$(): Iron + Obsidian"
+         "$(li)$(bold)Stormbloom$(): Air + Redstone"
+         "$(li)$(bold)Crownflower$(): Stormbloom + Wardlace", "The Hybrids"),
+    text("$(li)Each visit that qualifies has a $(bold)5%$() chance."
+         "$(li)A crop gives one hybrid seed at most, until you harvest or replant it."
+         "$(li)Planting rows of the two crops side by side gives the bees many chances at once."
+         "$(li)JEI's $(bold)Crossing$() page shows every hybrid.", "Chances"),
+    text("Thriving hybrid crops can drop their own pollen at harvest ($(bold)15%$()). Hang that pollen on a "
+         + L("cross/post", "Garden Post") + " and crossing into that hybrid is $(bold)5 times$() as likely (25%).", "Hybrid Pollen"),
 ])
-entry("cross", "sovereign", "Sovereign Pollen", MB + "sovereign_pollen", 3, [
-    spot(MB + "sovereign_pollen", "Put a $(item)Storm Bee$() near $(item)Wardlace$() crops with a Cross Stake. Each crop needs $(bold)4 visits$().", "How to Get It"),
-    {"type": "patchouli:entity", "entity": ent("mysticalbees:stormbloom"), "name": "Storm Bee", "scale": 1.0,
-     "text": "The rarest pollen. You need it for " + L("cultivars/crownflower", "Crownflower Seeds") + " and the Storm Core."},
+entry("cross", "charged", "Charged Pollen", MB + "charged_pollen", 3, [
+    spot(MB + "charged_pollen", "Thriving $(item)Stormbloom$() crops can drop it at harvest. On a Garden Post, it makes "
+         "crossing into Stormbloom 5 times as likely.", "How to Get It"),
+])
+entry("cross", "warding", "Warding Pollen", MB + "warding_pollen", 4, [
+    spot(MB + "warding_pollen", "Thriving $(item)Wardlace$() crops can drop it at harvest. On a Garden Post, it makes "
+         "crossing into Wardlace 5 times as likely.", "How to Get It"),
+])
+entry("cross", "sovereign", "Sovereign Pollen", MB + "sovereign_pollen", 5, [
+    spot(MB + "sovereign_pollen", "Thriving $(item)Crownflower$() crops can drop it at harvest. It goes into the "
+         "Storm Core and Crownflower Seeds, and on a Garden Post it makes crossing into Crownflower 5 times as likely.", "How to Get It"),
 ])
 
 # ---------------------------------------------------------------- Cultivars
@@ -236,9 +252,10 @@ entry("cultivars", "about", "Cultivars", MA + "honeybloom_seeds", 0, [
          "$(li)" + L("cultivars/crownflower", "Crownflower") + ": Royal Resin", "The Four"),
 ])
 
-def cultivar(eid, n, name, seeds_center, ring, beeid, beename, p1, p2, product, product_name, extra):
-    entry("cultivars", eid, name, MA + eid + "_seeds", n, [
-        infusion(name + " Seeds", seeds_center, ring, MA + eid + "_seeds", extra),
+def cultivar(eid, n, name, seeds_center, ring, beeid, beename, p1, p2, product, product_name, extra, cross=None):
+    how = [text(cross, "Getting the Seeds")] if cross else []
+    if ring: how.append(infusion(name + " Seeds", seeds_center, ring, MA + eid + "_seeds", extra))
+    entry("cultivars", eid, name, MA + eid + "_seeds", n, how + [
         spot(MA + eid + "_essence", f"Plant the seeds like any other Mystical Agriculture crop. The essence makes the "
              f"$(item){name} Flower$() and goes into later recipes.", name + " Essence"),
         breed(beename, p1, p2, beeid, f"Breed these two in a $(item)Breeding Chamber$(). The {beename} lives on its flower."),
@@ -250,22 +267,25 @@ cultivar("honeybloom", 1, "Honeybloom", MA + "inferium_seeds",
          [MB + "bloom_pollen", "minecraft:honeycomb", MA + "prudentium_essence", "minecraft:honeycomb",
           MB + "bloom_pollen", "minecraft:honeycomb", MA + "prudentium_essence", "minecraft:honeycomb"],
          "mysticalbees:honeybloom", "Honeybloom Bee", "productivebees:inferium", "productivebees:mason_bee",
-         "nursery_wax", "Nursery Wax", "Your first cultivar. Regular bees on Honeybloom give Bloom Pollen 40% of the time.")
-cultivar("stormbloom", 2, "Stormbloom", MA + "redstone_seeds",
-         [MB + "charged_pollen", MB + "bloom_pollen", MA + "iron_essence", MA + "imperium_essence",
-          MB + "charged_pollen", MB + "bloom_pollen", MA + "iron_essence", MA + "imperium_essence"],
+         "nursery_wax", "Nursery Wax", "Your first cultivar. Regular bees on Honeybloom give Bloom Pollen 40% of the time.",
+         "Infuse the seeds (next page), or " + L("cross/crossing", "cross") + " Thriving $(item)Inferium$() with a Thriving flower crop such as Nature or Dye.")
+cultivar("stormbloom", 2, "Stormbloom", None, None,
          "mysticalbees:stormbloom", "Storm Bee", "productivebees:iron", "productivebees:redstone",
-         "storm_resin", "Storm Resin", "Needs " + L("cross/charged", "Charged Pollen") + ".")
-cultivar("wardlace", 3, "Wardlace", MA + "obsidian_seeds",
-         [MB + "warding_pollen", MB + "bloom_pollen", "minecraft:amethyst_shard", MA + "imperium_essence",
-          MB + "warding_pollen", MB + "bloom_pollen", "minecraft:amethyst_shard", MA + "imperium_essence"],
+         "storm_resin", "Storm Resin", "",
+         L("cross/crossing", "Cross") + " Thriving $(item)Air$() with Thriving $(item)Redstone$() crops planted side by side. "
+         "A Stormbloom seed drops between them.")
+cultivar("wardlace", 3, "Wardlace", None, None,
          "mysticalbees:wardlace", "Ward Bee", "productivebees:amethyst", "productivebees:obsidian",
-         "ward_resin", "Ward Resin", "Needs " + L("cross/warding", "Warding Pollen") + ".")
+         "ward_resin", "Ward Resin", "",
+         L("cross/crossing", "Cross") + " Thriving $(item)Iron$() with Thriving $(item)Obsidian$() crops planted side by side. "
+         "A Wardlace seed drops between them.")
 cultivar("crownflower", 4, "Crownflower", MA + "wardlace_seeds",
          [MB + "sovereign_pollen", MB + "bloom_pollen", MA + "stormbloom_essence", MB + "ward_resin",
           MA + "supremium_essence", MB + "bloom_pollen", MA + "stormbloom_essence", MA + "supremium_essence"],
          "mysticalbees:crownflower", "Crown Bee", "mysticalbees:stormbloom", "mysticalbees:wardlace",
-         "royal_resin", "Royal Resin", "Needs " + L("cross/sovereign", "Sovereign Pollen") + ".")
+         "royal_resin", "Royal Resin", "Needs " + L("cross/sovereign", "Sovereign Pollen") + ", which only Crownflower drops, so start by crossing.",
+         L("cross/crossing", "Cross") + " Thriving $(item)Stormbloom$() with Thriving $(item)Wardlace$() crops planted side by side. "
+         "Once you grow Crownflower, its Sovereign Pollen also lets you infuse more seeds (next page).")
 
 entry("cultivars", "flowers", "Cultivar Flowers", MB + "stormbloom_flower", 5, [
     text("Each cultivar bee needs its $(bold)own flower$() near its hive to breed and to work.$(br2)"
@@ -416,14 +436,14 @@ entry("reference", "numbers", "All the Numbers", "minecraft:clock", 0, [
          "$(li)Mark lasts: 3 days$(li)Bloom Pollen: 25% / 40%$(li)Matching: 45% to 25%", "Pollination"),
     text("$(li)Thriving lasts: 10 min (12000 ticks)$(li)Visit points needed: 2$(li)Matching bee: 2 points, any other bee: 1"
          "$(li)Variety: 3 kinds within 4 blocks, lasts 2x as long$(li)Extra growth stage: 50%$(li)Extra essence: 10%", "Thriving Crops"),
-    text("$(li)Stake range: 3 blocks$(li)Charged: 2 visits"
-         "$(li)Warding: 3 visits$(li)Sovereign: 4 visits"
-         "$(li)Armor: 12 dmg, 5 blocks, 6 s$(li)Sword/bow: 12 dmg, 4 blocks, 3 s", "Crosses and Gear"),
+    text("$(li)Garden Post reach: 3 blocks (7x7), 1 up or down$(li)Wreath: 25%$(li)Bloom Bundle: 1.5x$(li)Essence Charm: 5% per tier"
+         "$(li)Crossing: 5% a visit, 1 block gap, 1 min$(li)Hybrid Pollen: 15% drop, 5x crossing", "Garden Posts and Crossing"),
+    text("$(li)Armor: 12 dmg, 5 blocks, 6 s$(li)Sword/bow: 12 dmg, 4 blocks, 3 s", "Stormforged"),
     text("Every number here can be changed in $(item)config/mysticalbees-common.toml$(). The book keeps the default values.", "Changing Them"),
 ])
 entry("reference", "selftest", "Testing Everything", "minecraft:command_block", 1, [
     text("Operators can type $(bold)/mysticalbees selftest$() in a world with cheats on.$(br2)"
-         "It builds a small test setup in the air above you and checks every item, recipe, bee, crop, cross and Stormforged ability."),
+         "It builds a small test setup in the air above you and checks every item, recipe, bee, crop, charm, cross and Stormforged ability."),
     text("Each check prints a $(#2a8a2a)PASS$(), $(#b8860b)WARN$() or $(#b02020)FAIL$() line in chat. When it's done it removes everything it placed.$(br2)A WARN usually means an optional mod isn't installed.", "Self-Test Command"),
 ])
 print("ok")

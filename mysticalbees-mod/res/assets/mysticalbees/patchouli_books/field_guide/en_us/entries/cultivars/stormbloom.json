@@ -5,19 +5,9 @@
  "sortnum": 2,
  "pages": [
   {
-   "type": "mysticalbees:infusion",
-   "header": "Stormbloom Seeds",
-   "center": "mysticalagriculture:redstone_seeds",
-   "output": "mysticalagriculture:stormbloom_seeds",
-   "text": "Needs $(l:mysticalbees:cross/charged)Charged Pollen$(/l).",
-   "i1": "mysticalbees:charged_pollen",
-   "i2": "mysticalbees:bloom_pollen",
-   "i3": "mysticalagriculture:iron_essence",
-   "i4": "mysticalagriculture:imperium_essence",
-   "i5": "mysticalbees:charged_pollen",
-   "i6": "mysticalbees:bloom_pollen",
-   "i7": "mysticalagriculture:iron_essence",
-   "i8": "mysticalagriculture:imperium_essence"
+   "type": "patchouli:text",
+   "text": "$(l:mysticalbees:cross/crossing)Cross$(/l) Thriving $(item)Air$() with Thriving $(item)Redstone$() crops planted side by side. A Stormbloom seed drops between them.",
+   "title": "Getting the Seeds"
   },
   {
    "type": "patchouli:spotlight",

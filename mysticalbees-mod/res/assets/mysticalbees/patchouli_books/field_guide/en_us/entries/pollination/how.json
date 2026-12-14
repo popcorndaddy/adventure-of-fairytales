@@ -11,11 +11,11 @@
   },
   {
    "type": "patchouli:text",
-   "text": "When you harvest a pollinated crop that is fully grown, it rolls for a bonus. What the bonus is depends on $(bold)which bee$() visited:$(br)$(li)a $(item)regular bee$() on Inferium or Honeybloom: $(l:mysticalbees:pollination/bloom)Bloom Pollen$(/l)$(li)a $(item)matching bee$(): $(l:mysticalbees:pollination/matching)extra essence$(/l)$(li)the right bee near a $(item)Cross Stake$(): $(l:mysticalbees:cross/stake)special pollen$(/l)"
+   "text": "When you harvest a pollinated crop that is fully grown, it rolls for a bonus. What the bonus is depends on $(bold)which bee$() visited:$(br)$(li)a $(item)regular bee$() on Inferium or Honeybloom: $(l:mysticalbees:pollination/bloom)Bloom Pollen$(/l)$(li)a $(item)matching bee$(): $(l:mysticalbees:pollination/matching)extra essence$(/l)"
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)A bee rests about $(bold)30 seconds$() between visits.$(li)A pollination mark lasts $(bold)3 Minecraft days$(), then fades.$(li)Once a crop's $(l:mysticalbees:pollination/matching)matching bee$(/l) has visited, other bees can't replace its bonus.$(br2)One visit is all a normal bonus needs. Only crosses need more.",
+   "text": "$(li)A bee rests about $(bold)30 seconds$() between visits.$(li)A pollination mark lasts $(bold)3 Minecraft days$(), then fades.$(li)Once a crop's $(l:mysticalbees:pollination/matching)matching bee$(/l) has visited, other bees can't replace its bonus.$(br2)One visit is all a bonus needs.",
    "title": "Details"
   }
  ]

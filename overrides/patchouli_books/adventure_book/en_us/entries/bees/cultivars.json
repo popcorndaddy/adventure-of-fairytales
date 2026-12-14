@@ -7,20 +7,20 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "Pollen infused into seeds on the Infusion Altar grows four new crops, each with a bee of its own:$(li)$(l:bees/cultivars#honeybloom_seeds)Honeybloom$(/l): Bloom Pollen and Inferium seeds.$(li)$(l:bees/cultivars#honeybloom_seeds)Stormbloom$(/l): Charged Pollen and Redstone seeds."
+			"text": "Four new crops come from crossing in the field, each with a bee of its own:$(li)$(l:bees/cultivars#honeybloom_seeds)Honeybloom$(/l): Inferium and a flower crop. Also made on the Infusion Altar.$(li)$(l:bees/cultivars#honeybloom_seeds)Stormbloom$(/l): Air and Redstone.$(li)$(l:bees/cultivars#honeybloom_seeds)Wardlace$(/l): Iron and Obsidian."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l:bees/cultivars#honeybloom_seeds)Wardlace$(/l): Warding Pollen and Obsidian seeds.$(li)$(l:bees/cultivars#honeybloom_seeds)Crownflower$(/l): Sovereign Pollen and Wardlace seeds."
+			"text": "$(li)$(l:bees/cultivars#honeybloom_seeds)Crownflower$(/l): Stormbloom and Wardlace. Also made on the Infusion Altar.$(br2)Their bees are only ever bred. Each one wants its own flower, made from its crop's essence and a dandelion. Spin their combs for $(l:bees/cultivars#nursery_wax)Nursery Wax$(/l), $(l:bees/cultivars#nursery_wax)Storm Resin$(/l), $(l:bees/cultivars#nursery_wax)Ward Resin$(/l) and $(l:bees/cultivars#nursery_wax)Royal Resin$(/l)."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Their bees are only ever bred. Each one wants its own flower, made from its crop's essence and a dandelion. Spin their combs for $(l:bees/cultivars#nursery_wax)Nursery Wax$(/l), $(l:bees/cultivars#nursery_wax)Storm Resin$(/l), $(l:bees/cultivars#nursery_wax)Ward Resin$(/l) and $(l:bees/cultivars#nursery_wax)Royal Resin$(/l).$(br2)Twenty-three more new bees fill the gaps, one for every Mystical Agriculture crop that had none."
+			"text": "Twenty-three more new bees fill the gaps, one for every Mystical Agriculture crop that had none."
 		},
 		{
 			"type": "patchouli:spotlight",
 			"item": "mysticalagriculture:honeybloom_seeds,mysticalagriculture:stormbloom_seeds,mysticalagriculture:wardlace_seeds,mysticalagriculture:crownflower_seeds",
-			"text": "Made on the Infusion Altar.",
+			"text": "Crossed in the field. See Garden Posts and Crossing.",
 			"link_recipe": true,
 			"anchor": "honeybloom_seeds"
 		},

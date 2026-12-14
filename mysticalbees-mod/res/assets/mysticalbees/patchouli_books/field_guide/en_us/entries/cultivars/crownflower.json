@@ -5,11 +5,16 @@
  "sortnum": 4,
  "pages": [
   {
+   "type": "patchouli:text",
+   "text": "$(l:mysticalbees:cross/crossing)Cross$(/l) Thriving $(item)Stormbloom$() with Thriving $(item)Wardlace$() crops planted side by side. Once you grow Crownflower, its Sovereign Pollen also lets you infuse more seeds (next page).",
+   "title": "Getting the Seeds"
+  },
+  {
    "type": "mysticalbees:infusion",
    "header": "Crownflower Seeds",
    "center": "mysticalagriculture:wardlace_seeds",
    "output": "mysticalagriculture:crownflower_seeds",
-   "text": "Needs $(l:mysticalbees:cross/sovereign)Sovereign Pollen$(/l).",
+   "text": "Needs $(l:mysticalbees:cross/sovereign)Sovereign Pollen$(/l), which only Crownflower drops, so start by crossing.",
    "i1": "mysticalbees:sovereign_pollen",
    "i2": "mysticalbees:bloom_pollen",
    "i3": "mysticalagriculture:stormbloom_essence",

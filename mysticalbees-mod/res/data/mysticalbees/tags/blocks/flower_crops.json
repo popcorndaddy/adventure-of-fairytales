@@ -1,10 +1,17 @@
 {
   "replace": false,
   "values": [
-    "minecraft:torchflower_crop",
-    "minecraft:pitcher_crop",
-    {"id": "mysticalagriculture:nature_crop", "required": false},
-    {"id": "mysticalagriculture:dye_crop", "required": false},
-    {"id": "mysticalagriculture:mystical_flower_crop", "required": false}
+    {
+      "id": "mysticalagriculture:nature_crop",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:dye_crop",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:mystical_flower_crop",
+      "required": false
+    }
   ]
 }

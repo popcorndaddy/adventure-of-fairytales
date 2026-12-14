@@ -1,6 +1,6 @@
 {
- "name": "Cross-Pollination",
- "description": "The Cross Stake and the three special pollens it makes.",
- "icon": "mysticalbees:cross_stake",
+ "name": "Garden Posts and Crossing",
+ "description": "Charms that help the crops around them, and crossing two crops into a new one.",
+ "icon": "mysticalbees:garden_post",
  "sortnum": 3
 }

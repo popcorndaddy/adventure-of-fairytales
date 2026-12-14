@@ -39,7 +39,7 @@
 		}
 		{
 			dependencies: ["52D017E07FC10D0F"]
-			description: ["Infuse Inferium seeds with Bloom Pollen, honeycomb and Prudentium. Plain bees on Honeybloom leave Bloom Pollen more often."]
+			description: ["Plant Inferium next to a flower crop and keep both Thriving: a bee that visits one, then the other, can drop a Honeybloom seed. You can also infuse Inferium seeds with Bloom Pollen, honeycomb and Prudentium."]
 			icon: "mysticalagriculture:honeybloom_seeds"
 			id: "3A590BFCA56AD954"
 			rewards: [
@@ -98,8 +98,8 @@
 		}
 		{
 			dependencies: ["1E70FFD4E0C1BE73"]
-			description: ["Plant it among crops. Within 3 blocks, only the one bee a cross needs may visit, and it must come back more than once."]
-			icon: "mysticalbees:cross_stake"
+			description: ["Craft a Garden Post and hang a charm on it, such as a Honeycomb Wreath. The charm helps every crop within 3 blocks of the post and never wears out."]
+			icon: "mysticalbees:garden_post"
 			id: "4F42227D70933B5E"
 			rewards: [
 				{
@@ -117,18 +117,18 @@
 			tasks: [{
 				consume_items: false
 				id: "1CAB1CD30CF3A857"
-				item: "mysticalbees:cross_stake"
+				item: "mysticalbees:garden_post"
 				type: "item"
 			}]
-			title: "The Cross Stake"
+			title: "Hang a Charm"
 			x: 6.0d
 			y: 0.0d
 			shape: "circle"
 		}
 		{
 			dependencies: ["4F42227D70933B5E"]
-			description: ["A Redstone Bee on Iron crops near a Cross Stake. Two visits each, then harvest them grown."]
-			icon: "mysticalbees:charged_pollen"
+			description: ["Plant Air and Redstone crops side by side and let bees make both Thriving. A bee that visits one, then the other, can drop a Stormbloom seed between them."]
+			icon: "mysticalagriculture:stormbloom_seeds"
 			id: "3A954F8F4B5E9034"
 			rewards: [
 				{
@@ -145,20 +145,19 @@
 			]
 			tasks: [{
 				consume_items: false
-				count: 2L
 				id: "7C5001E8196A68A4"
-				item: "mysticalbees:charged_pollen"
+				item: "mysticalagriculture:stormbloom_seeds"
 				type: "item"
 			}]
-			title: "Charged Pollen"
+			title: "Stormbloom"
 			x: 8.0d
 			y: 0.0d
 			shape: "circle"
 		}
 		{
 			dependencies: ["3A954F8F4B5E9034"]
-			description: ["Infuse Redstone seeds with Charged Pollen, Bloom Pollen, Iron and Imperium essence."]
-			icon: "mysticalagriculture:stormbloom_seeds"
+			description: ["Thriving Stormbloom crops can drop Charged Pollen at harvest. Hang it on a Garden Post near Air and Redstone to cross more Stormbloom."]
+			icon: "mysticalbees:charged_pollen"
 			id: "7EB8FC1F3B5C2844"
 			rewards: [
 				{
@@ -175,11 +174,12 @@
 			]
 			tasks: [{
 				consume_items: false
+				count: 2L
 				id: "5B603CA4139D1032"
-				item: "mysticalagriculture:stormbloom_seeds"
+				item: "mysticalbees:charged_pollen"
 				type: "item"
 			}]
-			title: "Stormbloom"
+			title: "Charged Pollen"
 			x: 10.0d
 			y: 0.0d
 			shape: "circle"
@@ -216,8 +216,8 @@
 		}
 		{
 			dependencies: ["189583EA665D5A95"]
-			description: ["An Amethyst Bee on Obsidian crops near a Cross Stake. Three visits each."]
-			icon: "mysticalbees:warding_pollen"
+			description: ["Plant Iron and Obsidian crops side by side and keep both Thriving. A bee that visits one, then the other, can drop a Wardlace seed between them."]
+			icon: "mysticalagriculture:wardlace_seeds"
 			id: "62B85758EA91C588"
 			rewards: [
 				{
@@ -234,20 +234,19 @@
 			]
 			tasks: [{
 				consume_items: false
-				count: 2L
 				id: "7B646130DEDCDC21"
-				item: "mysticalbees:warding_pollen"
+				item: "mysticalagriculture:wardlace_seeds"
 				type: "item"
 			}]
-			title: "Warding Pollen"
+			title: "Wardlace"
 			x: 14.0d
 			y: 0.0d
 			shape: "circle"
 		}
 		{
 			dependencies: ["62B85758EA91C588"]
-			description: ["Infuse Obsidian seeds with Warding Pollen, Bloom Pollen, amethyst and Imperium essence."]
-			icon: "mysticalagriculture:wardlace_seeds"
+			description: ["Thriving Wardlace crops can drop Warding Pollen at harvest. Hang it on a Garden Post near Iron and Obsidian to cross more Wardlace."]
+			icon: "mysticalbees:warding_pollen"
 			id: "55577499CFEAB44A"
 			rewards: [
 				{
@@ -264,11 +263,12 @@
 			]
 			tasks: [{
 				consume_items: false
+				count: 2L
 				id: "3DEE768D98F85B04"
-				item: "mysticalagriculture:wardlace_seeds"
+				item: "mysticalbees:warding_pollen"
 				type: "item"
 			}]
-			title: "Wardlace"
+			title: "Warding Pollen"
 			x: 16.0d
 			y: 0.0d
 			shape: "circle"
@@ -305,8 +305,8 @@
 		}
 		{
 			dependencies: ["58B05151658AC61D"]
-			description: ["A Storm Bee on Wardlace crops near a Cross Stake. Four visits each. The rarest pollen there is."]
-			icon: "mysticalbees:sovereign_pollen"
+			description: ["Plant Stormbloom and Wardlace side by side and keep both Thriving. A bee that visits one, then the other, can drop a Crownflower seed between them."]
+			icon: "mysticalagriculture:crownflower_seeds"
 			id: "72C503CB28B229AA"
 			rewards: [
 				{
@@ -324,18 +324,18 @@
 			tasks: [{
 				consume_items: false
 				id: "4C321DCAAEF9E3BB"
-				item: "mysticalbees:sovereign_pollen"
+				item: "mysticalagriculture:crownflower_seeds"
 				type: "item"
 			}]
-			title: "Sovereign Pollen"
+			title: "Crownflower"
 			x: 20.0d
 			y: 0.0d
 			shape: "circle"
 		}
 		{
 			dependencies: ["72C503CB28B229AA"]
-			description: ["Infuse Wardlace seeds with Sovereign Pollen, Stormbloom and Supremium essence, Ward Resin and Bloom Pollen."]
-			icon: "mysticalagriculture:crownflower_seeds"
+			description: ["Thriving Crownflower crops can drop Sovereign Pollen at harvest. You need it for the Storm Core."]
+			icon: "mysticalbees:sovereign_pollen"
 			id: "2F3D57A91383156B"
 			rewards: [
 				{
@@ -353,10 +353,10 @@
 			tasks: [{
 				consume_items: false
 				id: "5E1224FABB99D6A5"
-				item: "mysticalagriculture:crownflower_seeds"
+				item: "mysticalbees:sovereign_pollen"
 				type: "item"
 			}]
-			title: "Crownflower"
+			title: "Sovereign Pollen"
 			x: 22.0d
 			y: 0.0d
 			shape: "circle"
@@ -580,6 +580,33 @@
 			}]
 			title: "A Thriving Crop"
 			x: 1.0d
+			y: 1.5d
+			shape: "circle"
+		}
+		{
+			dependencies: ["6B2E5DEEA9A94C78"]
+			description: ["Plant two different crops side by side and keep both Thriving. A bee that visits one and then the other can drop a new seed between them. The Adventure Book and JEI list every pair that works. Tick this once a hybrid seed has dropped."]
+			icon: "mysticalbees:garden_post"
+			id: "7C9E59C5CD0B169A"
+			rewards: [
+				{
+					count: 8
+					id: "571419360B31161B"
+					item: "productivebees:honey_treat"
+					type: "item"
+				}
+				{
+					id: "56481FE53E11D53B"
+					type: "xp"
+					xp: 120
+				}
+			]
+			tasks: [{
+				id: "3EE7FBA43366F087"
+				type: "checkmark"
+			}]
+			title: "Your First Hybrid"
+			x: 3.0d
 			y: 1.5d
 			shape: "circle"
 		}
