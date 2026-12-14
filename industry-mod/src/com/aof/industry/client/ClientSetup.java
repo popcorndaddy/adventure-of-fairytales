@@ -28,7 +28,10 @@ public final class ClientSetup {
             e.register(MachineRenderers.PRESS_GEAR);
             e.register(MachineRenderers.SMELTER_GEAR);
             for (String c : new String[]{"sorting_crate", "iron_sorting_crate", "emberbrass_sorting_crate", "moonsilver_sorting_crate"})
+            {
                 e.register(CrateGemRenderer.lidModel(new net.minecraft.resources.ResourceLocation("aof_industry", c)));
+                e.register(CrateGemRenderer.latchModel(new net.minecraft.resources.ResourceLocation("aof_industry", c)));
+            }
         });
         modBus.addListener((net.minecraftforge.client.event.RegisterColorHandlersEvent.Item e) -> e.register((stack, layer) -> {
             if (layer == 0) return -1;

@@ -51,7 +51,8 @@ def draw_face(canvas, tex, uv, cs, s, ox, oy, shade):
     canvas.alpha_composite(t.transform(canvas.size, Image.AFFINE, data, Image.NEAREST, fillcolor=(0, 0, 0, 0)))
 
 def render(parts, s=12, size=None):
-    """parts: (lo, hi, {face: (texture, uv)}, rotate) with rotate = (angle, (pivot_y, pivot_z)) or None."""
+    """parts: (lo, hi, {face: (texture, uv)}, rotate) with rotate = (angle, (pivot_y, pivot_z)), a list of those
+    applied in order (a latch on a lid: the latch hinge, then the lid hinge), or None."""
     W = H = size or int(36 * s)
     canvas = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     ox, oy = W * 0.5, H * 0.62
@@ -59,7 +60,9 @@ def render(parts, s=12, size=None):
     for lo, hi, faces, rot in parts:
         for name, cs in box_faces(lo, hi).items():
             if name not in faces: continue
-            cs = [rot_x(c, *rot) for c in cs] if rot else list(cs)
+            cs = list(cs)
+            for r in ([rot] if rot and not isinstance(rot, list) else rot or []):   # a list nests hinges, innermost first
+                cs = [rot_x(c, *r) for c in cs]
             if not visible(cs, s): continue
             cx = sum(c[0] for c in cs) / 3; cy = sum(c[1] for c in cs) / 3; cz = sum(c[2] for c in cs) / 3
             items.append((cx + cy + cz, faces[name], cs, name))

@@ -10,8 +10,8 @@ from PIL import Image
 # G gauge panel, 1/2/3 lamps, L latch plate, C catch, P pivot, r strut rod, c/K strut cylinder dark/light, p strut foot
 FRONT = [
     "fhhhhhhhhhhhhhhf",
-    "fhWWWWWLLWWWWWFf",
-    "fFFFFFFLLFFFFFFf",
+    "fhWWWWWWWWWWWWFf",
+    "fFFFFFFFFFFFFFFf",
     "fSSSSSSCCSSSSSSf",
     "fhwwwwwCCwwwwwFf",
     "fhwwBBBBBBBBwwFf",
@@ -45,8 +45,8 @@ SIDE = [
     "ffffffffffffffff",
 ]
 TOP = [  # the lid seen from above; row 0 is the front edge, with the latch tab
-    "fhhhhhhLLhhhhhhf",
-    "fhFFFFFLLFFFFFFf",
+    "fhhhhhhhhhhhhhhf",
+    "fhFFFFFFFFFFFFFf",
     "fhwwwwwwwwwwwwFf",
     "fhWWWWWWWWWWWWFf",
     "fhwwGGGGGGGGwwFf",
@@ -99,8 +99,8 @@ UNDER = [  # the lid's underside
     "ffffffffffffffff",
 ]
 EMBER_TOP = [  # Emberbrass lid: a vent with a glowing core
-    "fhhhhhhLLhhhhhhf",
-    "fhFFFFFLLFFFFFFf",
+    "fhhhhhhhhhhhhhhf",
+    "fhFFFFFFFFFFFFFf",
     "fhwwwwwwwwwwwwFf",
     "fhWWWWWWWWWWWWFf",
     "fhwwEEEEEEEEwwFf",
@@ -117,8 +117,8 @@ EMBER_TOP = [  # Emberbrass lid: a vent with a glowing core
     "ffffffffffffffff",
 ]
 MOON_TOP = [  # Moonsilver lid: a crescent moon; gem sockets at (11-12, 3-4) and (3-4, 10-11), where the code draws the gems
-    "fhhhhhhLLhhhhhhf",
-    "fhFFFFFLLFFFFFFf",
+    "fhhhhhhhhhhhhhhf",
+    "fhFFFFFFFFFFFFFf",
     "fhnnnnnnnnnnnnFf",
     "fhnnnnnnnnnggnFf",
     "fhnnnmmmnnnggnFf",
@@ -172,6 +172,33 @@ def iron_bound(grid):
         g[y][2] = 'h'; g[y][13] = 'R'
     return [''.join(r) for r in g]
 
+LATCH = [  # the latch's own texture: cols 0-1 its face (a strap with a hook at the bottom), col 2 its edge
+    "LLb.............",
+    "LLb.............",
+    "LLb.............",
+    "BLb.............",
+    "CCb.............",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+]
+
+def latch(tier):
+    pal = dict(TIERS[tier]); pal['b'] = TIERS[tier]['C']; pal['B'] = TIERS[tier]['h']
+    im = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    for y, row in enumerate(LATCH):
+        for x, ch in enumerate(row):
+            if ch != '.': im.putpixel((x, y), pal[ch] + (255,))
+    return im
+
 def faces(tier='wooden'):
     front, side = (iron_bound(FRONT), iron_bound(SIDE)) if tier == 'iron' else (FRONT, SIDE)
     out = {'front': paint(front, tier), 'side': paint(side, tier), 'top': paint(globals()[LID_TOP[tier]], tier),
@@ -180,6 +207,7 @@ def faces(tier='wooden'):
     a.putpixel(WAIT_LAMP, WAIT_DIM + (255,)); b.putpixel(WAIT_LAMP, WAIT_BRIGHT + (255,))
     strip = Image.new('RGBA', (16, 32)); strip.paste(a, (0, 0)); strip.paste(b, (0, 16))
     out['front_waiting'] = strip
+    out['latch'] = latch(tier)
     return out
 
 if __name__ == '__main__':

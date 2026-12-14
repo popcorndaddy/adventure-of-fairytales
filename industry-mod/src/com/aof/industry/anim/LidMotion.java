@@ -8,6 +8,16 @@ public final class LidMotion {
     private LidMotion() {}
 
     public static final double OPEN_ANGLE = 20, OPEN_END = 4, HOLD_END = 14, CLOSE_END = 20, BOUNCE_END = 24;
+    /** With a block on top (a backpack): the lid only rattles, so it never cuts into what sits on it. */
+    public static final double RATTLE_ANGLE = 2.0, RATTLE_END = 8;
+
+    /** The rattle under a block: up to 2 degrees in one tick, then a fading shudder of three taps, shut by tick 8. */
+    public static double rattle(double s) {
+        if (s <= 0 || s >= RATTLE_END) return 0;
+        if (s < 1) return RATTLE_ANGLE * Ease.outQuad(s);
+        double k = (s - 1) / (RATTLE_END - 1);
+        return RATTLE_ANGLE * Math.abs(Math.cos(k * Math.PI * 3)) * (1 - k) * (1 - k);
+    }
 
     /** Lid angle in degrees, s = ticks since items last entered. */
     public static double angle(double s) {

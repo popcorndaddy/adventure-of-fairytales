@@ -4,7 +4,8 @@
     "top": "aof_industry:block/moonsilver_sorting_crate_top",
     "front": "aof_industry:block/moonsilver_sorting_crate_front",
     "side": "aof_industry:block/moonsilver_sorting_crate_side",
-    "particle": "aof_industry:block/moonsilver_sorting_crate_side"
+    "particle": "aof_industry:block/moonsilver_sorting_crate_side",
+    "under": "aof_industry:block/moonsilver_sorting_crate_under"
   },
   "elements": [
     {
@@ -75,7 +76,7 @@
             16,
             16
           ],
-          "texture": "#top"
+          "texture": "#under"
         }
       }
     }

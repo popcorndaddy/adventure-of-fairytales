@@ -126,6 +126,37 @@ public class AnimTest {
         ok("then it keeps opening", LidMotion.angle(sNew + 0.5) > aClose, "");
         ok("more items while open keep it open", LidMotion.retrigger(10) == 4, LidMotion.retrigger(10));
 
+        // ---- the lid under a block (a backpack on top): a small rattle instead of the 20-degree pop ----
+        double rPeak = 0, rJump = 0, rMin = 1;
+        for (double t = 0; t < 12; t += 0.05) {
+            double v = LidMotion.rattle(t); rPeak = Math.max(rPeak, v); rMin = Math.min(rMin, v);
+            rJump = Math.max(rJump, Math.abs(LidMotion.rattle(t + 0.05) - v));
+        }
+        ok("rattle: starts shut, rises to about 2.5 degrees", LidMotion.rattle(0) == 0 && rPeak >= 2.0 && rPeak <= 2.6, rPeak);
+        ok("rattle: never dips below shut", rMin >= 0, rMin);
+        ok("rattle: settles by its end and stays shut", LidMotion.rattle(LidMotion.RATTLE_END) == 0 && LidMotion.rattle(30) == 0, LidMotion.rattle(LidMotion.RATTLE_END));
+        ok("rattle: smooth between samples", rJump < 0.5, rJump);
+
+        // ---- the latch: flips out when items arrive, snaps home as the lid shuts ----
+        double lPeak = 0, lJump = 0;
+        for (boolean blocked : new boolean[] {false, true})
+            for (double t = 0; t < 30; t += 0.05) {
+                double v = LatchMotion.angle(t, blocked); lPeak = Math.max(lPeak, v);
+                lJump = Math.max(lJump, Math.abs(LatchMotion.angle(t + 0.05, blocked) - v));
+            }
+        ok("latch: shut at the start", LatchMotion.angle(0, false) == 0 && LatchMotion.angle(0, true) == 0, "");
+        ok("latch: flipped out by tick 2 (60-75 degrees)", LatchMotion.angle(2, false) >= 60 && LatchMotion.angle(2, false) <= 75
+                && LatchMotion.angle(2, true) >= 60, LatchMotion.angle(2, false));
+        ok("latch: never swings past 76 degrees", lPeak <= 76, lPeak);
+        ok("latch: holds open while the lid is up", near(LatchMotion.angle(10, false), LatchMotion.OPEN, 0.01), LatchMotion.angle(10, false));
+        ok("latch: home as the lid shuts, then still", LatchMotion.angle(LidMotion.CLOSE_END + 1.5, false) == 0
+                && LatchMotion.angle(40, false) == 0, LatchMotion.angle(LidMotion.CLOSE_END + 1.5, false));
+        ok("latch under a block: holds, then home by its shut tick", near(LatchMotion.angle(4, true), LatchMotion.OPEN, 0.01)
+                && LatchMotion.angle(LatchMotion.shutTick(true) + 1.5, true) == 0, LatchMotion.angle(LatchMotion.shutTick(true) + 1.5, true));
+        ok("latch: smooth between samples (no snaps)", lJump < 8, lJump);
+        ok("the closing click is when the latch lands", LatchMotion.shutTick(false) == LidMotion.CLOSE_END
+                && LatchMotion.shutTick(true) == LidMotion.RATTLE_END, LatchMotion.shutTick(true));
+
         // ---- FloatBob ----
         double maxBob = 0; for (double t = 0; t < 2000; t += 0.37) maxBob = Math.max(maxBob, Math.abs(FloatBob.bob(t, 12345)));
         ok("floating bob stays within 1.5 px", maxBob <= 1.5 + 1e-9 && maxBob > 1.2, maxBob);

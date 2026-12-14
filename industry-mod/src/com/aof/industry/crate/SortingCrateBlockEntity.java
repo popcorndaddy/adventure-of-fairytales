@@ -220,9 +220,21 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
 
     /** Client only: the tick the lid's current open-and-close started from. */
     private long lidOrigin = Long.MIN_VALUE / 2;
+    /** Client: whether something sat on top when the lid last moved; it only rattles then, so it never cuts into it. */
+    private boolean lidBlocked;
     public double lidAngle(float partial) {
         if (level == null) return 0;
-        return com.aof.industry.anim.LidMotion.angle(level.getGameTime() - lidOrigin + partial);
+        double t = level.getGameTime() - lidOrigin + partial;
+        return lidBlocked ? com.aof.industry.anim.LidMotion.rattle(t) : com.aof.industry.anim.LidMotion.angle(t);
+    }
+    public double latchAngle(float partial) {
+        if (level == null) return 0;
+        return com.aof.industry.anim.LatchMotion.angle(level.getGameTime() - lidOrigin + partial, lidBlocked);
+    }
+    /** Anything with a shape in the block above (a backpack, a chest, a slab). */
+    private boolean coveredAbove() {
+        BlockPos up = worldPosition.above();
+        return !level.getBlockState(up).getShape(level, up).isEmpty();
     }
     public IItemHandler unsure() { return unsure; }
 
@@ -300,11 +312,32 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
                 // a new delivery: reopen the lid from wherever it is now, without a jump (anim/LidMotion.retrigger)
                 long now = level.getGameTime();
                 double was = now - lidOrigin;
-                double s = com.aof.industry.anim.LidMotion.retrigger(was);
-                lidOrigin = now - (long) Math.floor(s);
-                // the opening sound only when the lid was shut or shutting; a lid already up just stays up
-                if (was >= com.aof.industry.anim.LidMotion.HOLD_END) sound(com.aof.industry.Registry.CRATE_LID_OPEN.get());
-                closeSoundAt = lidOrigin + (long) com.aof.industry.anim.LidMotion.CLOSE_END;
+                boolean covered = coveredAbove();
+                if (covered) {
+                    // under a backpack: the latch flips and the lid rattles; a rattle already going just carries on
+                    if (!lidBlocked || was >= com.aof.industry.anim.LidMotion.RATTLE_END) {
+                        if (!lidBlocked && was < com.aof.industry.anim.LidMotion.BOUNCE_END) {
+                            // the lid is up from before the block was placed: let it finish its own way down
+                        } else {
+                            lidBlocked = true;
+                            lidOrigin = now;
+                            sound(com.aof.industry.Registry.CRATE_LID_OPEN.get());
+                            closeSoundAt = now + (long) com.aof.industry.anim.LatchMotion.shutTick(true);
+                        }
+                    }
+                } else {
+                    // right after a rattle the lid waits for it to settle (-1), then pops open from shut (0)
+                    double s = lidBlocked ? (was < com.aof.industry.anim.LidMotion.RATTLE_END ? -1 : 0)
+                            : com.aof.industry.anim.LidMotion.retrigger(was);
+                    if (s >= 0) {
+                        boolean fresh = lidBlocked || was >= com.aof.industry.anim.LidMotion.HOLD_END;
+                        lidBlocked = false;
+                        lidOrigin = now - (long) Math.floor(s);
+                        // the opening sound only when the lid was shut or shutting; a lid already up just stays up
+                        if (fresh) sound(com.aof.industry.Registry.CRATE_LID_OPEN.get());
+                        closeSoundAt = lidOrigin + (long) com.aof.industry.anim.LidMotion.CLOSE_END;
+                    }
+                }
             }
             lastDelivery = d;
         }

@@ -17,7 +17,7 @@ import net.minecraft.world.item.DyeColor;
 import org.joml.Matrix4f;
 
 /**
- * The two channel gems on a tuned Moonsilver crate's lid, in the fork's colours. They sit in the gem sockets drawn in the
+ * The crate's lid and front latch (anim/LidMotion, anim/LatchMotion), and the two channel gems on a tuned Moonsilver crate's lid, in the fork's colours. They sit in the gem sockets drawn in the
  * lid texture: pixels (11-12, 3-4) for the first colour and (3-4, 10-11) for the second, turned with the crate's facing.
  */
 public final class CrateGemRenderer implements BlockEntityRenderer<SortingCrateBlockEntity> {
@@ -27,6 +27,10 @@ public final class CrateGemRenderer implements BlockEntityRenderer<SortingCrateB
     /** The lid model for each crate block: "<block>_lid". */
     public static ResourceLocation lidModel(ResourceLocation block) {
         return new ResourceLocation(block.getNamespace(), "block/" + block.getPath() + "_lid");
+    }
+    /** The front latch for each crate block: "<block>_latch", hung from the lid's front edge. */
+    public static ResourceLocation latchModel(ResourceLocation block) {
+        return new ResourceLocation(block.getNamespace(), "block/" + block.getPath() + "_latch");
     }
 
     @Override public void render(SortingCrateBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
@@ -47,6 +51,16 @@ public final class CrateGemRenderer implements BlockEntityRenderer<SortingCrateB
         net.minecraft.client.Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(ps.last(),
                 buf.getBuffer(RenderType.cutout()), state, m, 1f, 1f, 1f, light, overlay,
                 net.minecraftforge.client.model.data.ModelData.EMPTY, RenderType.cutout());
+        // the latch rides on the lid and swings out from its top edge (its top, the lid's front edge)
+        ps.pushPose();
+        ps.translate(0, 16 / 16.0, 0);
+        ps.mulPose(Axis.XP.rotationDegrees((float) be.latchAngle(pt)));
+        ps.translate(0, -16 / 16.0, 0);
+        net.minecraft.client.resources.model.BakedModel latch = net.minecraft.client.Minecraft.getInstance().getModelManager().getModel(latchModel(id));
+        net.minecraft.client.Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(ps.last(),
+                buf.getBuffer(RenderType.cutout()), state, latch, 1f, 1f, 1f, light, overlay,
+                net.minecraftforge.client.model.data.ModelData.EMPTY, RenderType.cutout());
+        ps.popPose();
         ChannelStore.Key ch = be.channel();
         if (ch != null) {
             VertexConsumer vc = buf.getBuffer(RenderType.entitySolid(WHITE));
