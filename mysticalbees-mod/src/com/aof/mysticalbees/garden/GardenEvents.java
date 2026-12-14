@@ -14,11 +14,12 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 /**
  * Thriving crops grow faster: each time one grows a stage on its own, it has a chance to grow one more.
+ * A Honeycomb Wreath on a Garden Post in range gives its own separate chance of one more stage, on any tended crop.
  * Mystical Agriculture's crops call CropBlock.randomTick, which fires Forge's CropGrowEvent.Post, so no mixin is needed.
  */
 public final class GardenEvents {
     /** Test hooks for /mysticalbees selftest: null in play. */
-    public static Double chanceOverride, essenceChanceOverride;
+    public static Double chanceOverride, essenceChanceOverride, wreathChanceOverride;
     /** Set while this class changes a crop, so the stage it adds can never trigger another. */
     private static boolean applying;
 
@@ -33,9 +34,18 @@ public final class GardenEvents {
         if (applying || !(e.getLevel() instanceof ServerLevel level)) return;
         BlockPos pos = e.getPos();
         BlockState state = level.getBlockState(pos);
-        if (!Pollination.tendable(state) || !GardenData.get(level).thriving(pos, level.getGameTime())) return;
-        double chance = chanceOverride != null ? chanceOverride : MBConfig.EXTRA_GROWTH_CHANCE.get();
-        if (level.getRandom().nextDouble() < chance) extraStage(level, pos, state);
+        if (!Pollination.tendable(state)) return;
+        if (GardenData.get(level).thriving(pos, level.getGameTime())) {
+            double chance = chanceOverride != null ? chanceOverride : MBConfig.EXTRA_GROWTH_CHANCE.get();
+            if (level.getRandom().nextDouble() < chance) {
+                extraStage(level, pos, state);
+                state = level.getBlockState(pos);
+            }
+        }
+        if (Charms.has(PostIndex.charmsReaching(level, pos), Charms.Kind.WREATH)) {
+            double wreath = wreathChanceOverride != null ? wreathChanceOverride : MBConfig.WREATH_CHANCE.get();
+            if (level.getRandom().nextDouble() < wreath) extraStage(level, pos, state);
+        }
     }
 
     /** Grows the crop one stage, never past its last. */

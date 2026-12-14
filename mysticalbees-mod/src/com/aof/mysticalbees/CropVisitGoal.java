@@ -76,7 +76,7 @@ public class CropVisitGoal extends Goal {
             bee.getMoveControl().setWantedPosition(c.x + wob, c.y, c.z - wob, 0.4);
             bee.getLookControl().setLookAt(target.getX() + 0.5, target.getY(), target.getZ() + 0.5);
             if (hover >= MBConfig.HOVER_TICKS.get()) {
-                Pollination.visit(level(), target, species);
+                Pollination.visit(level(), target, species, bee);
                 target = null;
                 cooldown(MBConfig.VISIT_COOLDOWN.get());
             }

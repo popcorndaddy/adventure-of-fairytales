@@ -26,11 +26,13 @@ import java.util.stream.Collectors;
  * harvested or broken. A Hybrid Pollen charm on a post in range makes crossing toward its hybrid more likely.
  */
 public final class Hybrids {
-    /** The phase 2 hybrids. A parent starting with # is a block tag (other packs can add their flowers to it). */
+    /** The phase 2 hybrids (Crownflower needs two Thriving hybrids, so it comes last). A parent starting with # is a block tag (other packs can add their flowers to it). */
     public static final List<Hybrid> TABLE = List.of(
             new Hybrid("mysticalbees:honeybloom", "mysticalagriculture:inferium", "#mysticalbees:flower_crops"),
             new Hybrid("mysticalbees:wardlace", "mysticalagriculture:iron", "mysticalagriculture:obsidian"),
-            new Hybrid("mysticalbees:stormbloom", "mysticalagriculture:air", "mysticalagriculture:redstone"));
+            new Hybrid("mysticalbees:stormbloom", "mysticalagriculture:air", "mysticalagriculture:redstone"),
+            // Colten, 14 Dec: Crownflower comes from crossing the two hybrids (it replaces the Cross Stake's Sovereign Pollen)
+            new Hybrid("mysticalbees:crownflower", "mysticalbees:stormbloom", "mysticalbees:wardlace"));
 
     static final String LAST_CROP = "mysticalbees:last_crop", LAST_POS = "mysticalbees:last_pos", LAST_TIME = "mysticalbees:last_time";
 

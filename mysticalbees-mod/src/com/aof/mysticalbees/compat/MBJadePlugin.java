@@ -43,12 +43,7 @@ public class MBJadePlugin implements IWailaPlugin {
             tip.add(i.thriveLeft() > 0
                     ? Component.translatable("jade.mysticalbees.thriving", mins).withStyle(ChatFormatting.LIGHT_PURPLE)
                     : Component.translatable("jade.mysticalbees.healthy").withStyle(ChatFormatting.GRAY));
-            if (!i.crossBee().isEmpty()) {
-                Component bee = beeName(i.crossBee());
-                int have = i.species().equals(i.crossBee()) ? Math.min(i.visits(), i.crossVisits()) : 0;
-                tip.add(Component.translatable("jade.mysticalbees.cross", bee, have, i.crossVisits())
-                        .withStyle(have >= i.crossVisits() ? ChatFormatting.AQUA : ChatFormatting.GOLD));
-            } else if (!i.species().isEmpty()) {
+            if (!i.species().isEmpty()) {
                 tip.add(Component.translatable("jade.mysticalbees.pollinated", beeName(i.species())).withStyle(ChatFormatting.YELLOW));
             }
         }

@@ -1,8 +1,13 @@
 package com.aof.mysticalbees;
 
 import com.blakebr0.mysticalagriculture.api.crop.Crop;
+import com.aof.mysticalbees.garden.Charms;
+import com.aof.mysticalbees.garden.CrossRules;
 import com.aof.mysticalbees.garden.GardenData;
+import com.aof.mysticalbees.garden.GardenEvents;
 import com.aof.mysticalbees.garden.GardenRules;
+import com.aof.mysticalbees.garden.Hybrids;
+import com.aof.mysticalbees.garden.PostIndex;
 import com.blakebr0.mysticalagriculture.block.MysticalCropBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -32,14 +37,6 @@ import java.util.Set;
 public final class Pollination {
     public static final String VANILLA_BEE = "minecraft:bee";
 
-    /** A cross-pollination recipe worked inside a Cross Stake's 7x7 area. */
-    public record Cross(String bee, ResourceLocation crop, int visits, java.util.function.Supplier<Item> output) {}
-
-    public static final List<Cross> CROSSES = List.of(
-            new Cross("productivebees:redstone", new ResourceLocation("mysticalagriculture", "iron"), 2, MysticalBees.CHARGED_POLLEN),
-            new Cross("productivebees:amethyst", new ResourceLocation("mysticalagriculture", "obsidian"), 3, MysticalBees.WARDING_POLLEN),
-            new Cross("mysticalbees:stormbloom", new ResourceLocation("mysticalbees", "wardlace"), 4, MysticalBees.SOVEREIGN_POLLEN));
-
     /** Non-MA crops bees tend (wheat, carrots and so on). Other packs can add their own crops to this tag. */
     public static final TagKey<Block> BEE_TENDED = TagKey.create(Registries.BLOCK, new ResourceLocation(MysticalBees.MODID, "bee_tended_crops"));
 
@@ -57,28 +54,6 @@ public final class Pollination {
 
     public static Crop crop(BlockState state) {
         return state.getBlock() instanceof MysticalCropBlock b ? b.getCrop() : null;
-    }
-
-    public static boolean stakeNear(ServerLevel level, BlockPos pos) {
-        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-        for (int dx = -3; dx <= 3; dx++)
-            for (int dz = -3; dz <= 3; dz++)
-                for (int dy = -1; dy <= 1; dy++) {
-                    m.set(pos.getX() + dx, pos.getY() + dy, pos.getZ() + dz);
-                    if (level.getBlockState(m).is(MysticalBees.CROSS_STAKE.get())) return true;
-                }
-        return false;
-    }
-
-    public static Cross crossFor(ResourceLocation crop) {
-        for (Cross c : CROSSES) if (c.crop.equals(crop)) return c;
-        return null;
-    }
-
-    /** The cross active at this spot, or null if no stake is near or the crop isn't part of a cross. */
-    public static Cross activeCross(ServerLevel level, BlockPos pos, Crop crop) {
-        Cross c = crossFor(crop.getId());
-        return c != null && stakeNear(level, pos) ? c : null;
     }
 
     /** A crop bees tend: any Mystical Agriculture crop, or (config vanillaCrops) one in the bee_tended_crops tag. */
@@ -130,12 +105,6 @@ public final class Pollination {
         }
         boolean young = !halfGrown(state);
         Crop crop = b.getCrop();
-        Cross cross = activeCross(level, pos, crop);
-        if (cross != null) {
-            if (young || !cross.bee.equals(species)) return false;   // inside a stake's area only the named bee counts
-            PollinationData.Mark m = PollinationData.get(level).get(pos, now);
-            return m == null || !m.species.equals(species) || m.visits < cross.visits;
-        }
         if (gardenWants) return true;
         if (young || !useful(species, crop)) return false;   // harvest-bonus marks only go on half-grown crops
         PollinationData.Mark m = PollinationData.get(level).get(pos, now);
@@ -181,19 +150,20 @@ public final class Pollination {
         return found.isEmpty() ? null : found.get(bee.getRandom().nextInt(found.size()));
     }
 
+    /** A visit with no bee to remember it (the /mysticalbees tend command): tending only, no crossing. */
     public static void visit(ServerLevel level, BlockPos pos, String species) {
+        visit(level, pos, species, null);
+    }
+
+    /**
+     * A bee's visit: may leave a harvest-bonus mark, tends the crop toward Thriving, then (when a bee is given)
+     * rolls a cross with the bee's previous Thriving crop and remembers this one.
+     */
+    public static void visit(ServerLevel level, BlockPos pos, String species, Bee bee) {
         long now = level.getGameTime();
         BlockState state = level.getBlockState(pos);
         Crop crop = crop(state);
-        Cross cross = crop == null ? null : activeCross(level, pos, crop);
         double x = pos.getX() + 0.5, y = pos.getY() + 0.6, z = pos.getZ() + 0.5;
-        if (cross != null) {
-            // a Cross Stake area works exactly as before: no Thriving, the named bee's visits count toward the cross
-            PollinationData.Mark m = PollinationData.get(level).visit(pos, species, now);
-            if (m.visits >= cross.visits) level.sendParticles(ParticleTypes.ELECTRIC_SPARK, x, y, z, 14, 0.3, 0.3, 0.3, 0.05);
-            else level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 6, 0.3, 0.25, 0.3, 0.0);
-            return;
-        }
         // the harvest-bonus mark is only written by a bee that earns one, so a plain bee can't wipe a matching bee's mark
         // and only on a half-grown crop; younger crops can still become Thriving
         if (crop != null && halfGrown(state) && useful(species, crop)
@@ -205,10 +175,16 @@ public final class Pollination {
         int add = crop == null ? 1 : GardenRules.points(BeeMatches.matches(species, crop.getId()));
         long duration = GardenRules.duration(MBConfig.THRIVE_TICKS.get(), distinctKinds(level, pos),
                 MBConfig.VARIETY_KINDS.get(), MBConfig.VARIETY_MULTIPLIER.get());
+        if (Charms.has(PostIndex.charmsReaching(level, pos), Charms.Kind.BLOOM))
+            duration = Math.round(duration * MBConfig.BLOOM_MULTIPLIER.get());
         GardenRules.Plot p = garden.visit(pos, add, now, duration);
         if (!was && p.thriving(now)) level.sendParticles(MysticalBees.THRIVE_GLINT.get(), x, y, z, 8, 0.3, 0.25, 0.3, 0.0);
         else level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 6, 0.3, 0.25, 0.3, 0.0);
+        if (bee != null) Hybrids.afterVisit(level, pos, level.getBlockState(pos), bee, now);
     }
+
+    /** Test hooks for /mysticalbees selftest: the Essence Charm chance (used only when a charm is in range) and the hybrid pollen chance; null in play. */
+    public static Double essenceCharmOverride, pollenDropOverride;
 
     /** Called from the crop's drop code. Returns the (possibly changed) drop list. */
     public static List<ItemStack> harvest(ServerLevel level, BlockPos pos, BlockState state, List<ItemStack> drops) {
@@ -218,33 +194,39 @@ public final class Pollination {
         Item essence = crop.getEssenceItem();
         RandomSource rand = level.getRandom();
 
-        // Thriving bonus: on its own, whether or not a bee left a harvest mark
-        if (b.isMaxAge(state) && essence != null && GardenData.get(level).thriving(pos, now)
-                && rand.nextDouble() < com.aof.mysticalbees.garden.GardenEvents.essenceChance()) {
-            drops = new ArrayList<>(drops);
-            drops.add(new ItemStack(essence));
+        GardenData garden = GardenData.get(level);
+        boolean thriving = garden.thriving(pos, now);
+        garden.clearCrossed(pos);   // a harvested or broken crop can give a hybrid seed again once replanted
+
+        if (b.isMaxAge(state)) {
+            // Thriving bonus: on its own, whether or not a bee left a harvest mark
+            if (essence != null && thriving && rand.nextDouble() < GardenEvents.essenceChance()) {
+                drops = new ArrayList<>(drops);
+                drops.add(new ItemStack(essence));
+            }
+            // Essence Charm: its own roll, from the highest tier charm in range (two of a tier don't stack)
+            if (essence != null) {
+                Set<Integer> tiers = Charms.essenceTiers(PostIndex.charmsReaching(level, pos));
+                double c = tiers.isEmpty() ? 0 : essenceCharmOverride != null ? essenceCharmOverride
+                        : CrossRules.essenceBonus(tiers, MBConfig.ESSENCE_PER_TIER.get());
+                if (c > 0 && rand.nextDouble() < c) {
+                    drops = new ArrayList<>(drops);
+                    drops.add(new ItemStack(essence));
+                }
+            }
+            // a Thriving hybrid crop can drop its Hybrid Pollen
+            ItemStack pollen = thriving ? Hybrids.pollenFor(crop) : ItemStack.EMPTY;
+            double pc = pollenDropOverride != null ? pollenDropOverride : MBConfig.POLLEN_DROP.get();
+            if (!pollen.isEmpty() && rand.nextDouble() < pc) {
+                drops = new ArrayList<>(drops);
+                drops.add(pollen);
+            }
         }
 
         PollinationData data = PollinationData.get(level);
         PollinationData.Mark m = data.remove(pos, now);
         if (m == null || !b.isMaxAge(state)) return drops;
         List<ItemStack> out = new ArrayList<>(drops);
-
-        Cross cross = activeCross(level, pos, crop);
-        if (cross != null) {
-            if (!cross.bee.equals(m.species) || m.visits < cross.visits || essence == null) return out;
-            int have = 0;
-            for (ItemStack s : out) if (s.is(essence)) have += s.getCount();
-            int convert = (have + 1) / 2;
-            int left = convert;
-            for (ItemStack s : out) {
-                if (left <= 0) break;
-                if (s.is(essence)) { int take = Math.min(left, s.getCount()); s.shrink(take); left -= take; }
-            }
-            out.removeIf(ItemStack::isEmpty);
-            if (convert > 0) out.add(new ItemStack(cross.output.get(), 1));
-            return out;
-        }
 
         if (m.species.equals(VANILLA_BEE)) {
             double c = isInferium(crop) ? MBConfig.BLOOM_CHANCE.get() : isHoneybloom(crop) ? MBConfig.BLOOM_CHANCE_HONEYBLOOM.get() : 0;

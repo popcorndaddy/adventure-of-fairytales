@@ -51,6 +51,7 @@ public final class SelfTest {
     private int pass, warn, fail;
     private final List<BlockPos> placed = new ArrayList<>();
     private final List<Entity> spawned = new ArrayList<>();
+    private final List<com.aof.mysticalbees.garden.GardenPostBlockEntity> posts = new ArrayList<>();
 
     private SelfTest(CommandSourceStack src) {
         this.src = src;
@@ -92,9 +93,17 @@ public final class SelfTest {
             step("Mystical Agriculture crops", () -> cultivars(origin));
             step("Garden health", () -> garden(origin));
             step("Garden shimmer", () -> shimmer(origin));
-            step("Cross Stake crosses", () -> crosses(origin));
+            step("Garden Post", () -> gardenPost(origin));
+            step("Charm effects", () -> charmEffects(origin));
+            step("Crossing in the field", () -> crossing(origin));
             step("Stormforged gear", () -> storm(origin));
         } finally {
+            // take charms off first, or removing a post would drop its charm into the world
+            for (com.aof.mysticalbees.garden.GardenPostBlockEntity pb : posts) pb.takeCharm();
+            com.aof.mysticalbees.garden.GardenEvents.wreathChanceOverride = null;
+            Pollination.essenceCharmOverride = null;
+            Pollination.pollenDropOverride = null;
+            com.aof.mysticalbees.garden.Hybrids.chanceOverride = null;
             for (Entity e : spawned) e.discard();
             for (BlockPos p : placed) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2 | 16);
             com.aof.mysticalbees.garden.GardenData garden = com.aof.mysticalbees.garden.GardenData.get(level);
@@ -113,13 +122,13 @@ public final class SelfTest {
         }
     }
 
-    /** First spot at least 20 blocks up with a 27x6x9 box of air, so nothing the player built is touched. */
+    /** First spot at least 20 blocks up with a 27x12x9 box of air, so nothing the player built is touched. */
     private BlockPos findAir(BlockPos start) {
         int top = level.getMaxBuildHeight() - 8;
         for (int y = Math.min(start.getY() + 20, top); y <= top; y += 4) {
             BlockPos o = new BlockPos(start.getX(), y, start.getZ());
             boolean clear = true;
-            for (BlockPos p : BlockPos.betweenClosed(o.offset(-2, -1, -2), o.offset(24, 4, 6)))
+            for (BlockPos p : BlockPos.betweenClosed(o.offset(-2, -1, -2), o.offset(24, 10, 6)))
                 if (!level.getBlockState(p).isAir()) { clear = false; break; }
             if (clear) return o;
         }
@@ -419,36 +428,291 @@ public final class SelfTest {
         }
     }
 
-    // ---------------------------------------------------------------- 5. crosses
-    private void crosses(BlockPos o) {
-        int x = 0;
-        for (Pollination.Cross cr : Pollination.CROSSES) {
-            String label = cr.bee() + " on " + cr.crop();
-            Crop crop = crop(cr.crop());
-            if (crop == null) { warn(label + ": crop disabled in this pack, cross skipped"); continue; }
-            BlockPos p = o.offset(x, 0, 2); x += 4;
-            set(p.below(), Blocks.FARMLAND.defaultBlockState());
-            set(p.offset(2, -1, 0), Blocks.FARMLAND.defaultBlockState());
-            set(p.offset(2, 0, 0), MysticalBees.CROSS_STAKE.get().defaultBlockState());
-            BlockState s = grown(crop.getCropBlock());
-            set(p, s);
+    // ---------------------------------------------------------------- 5. Garden Post, charms and crossing (layer y+7)
+    private static final net.minecraft.core.Direction NORTH = net.minecraft.core.Direction.NORTH;
 
-            check(Pollination.stakeNear(level, p), label + ": crop sees the Cross Stake", "stake not detected");
-            check(!Pollination.visitable(level, p, "minecraft:bee"), label + ": other bees are kept off the crossing crop", "a plain bee could visit");
-            check(Pollination.visitable(level, p, cr.bee()), label + ": the right bee can visit", "the named bee is refused");
+    /** Builds a three-block Garden Post with its bottom at {@code p} and returns the bottom's block entity. */
+    private com.aof.mysticalbees.garden.GardenPostBlockEntity post(BlockPos p) {
+        BlockState base = MysticalBees.GARDEN_POST.get().defaultBlockState().setValue(com.aof.mysticalbees.garden.GardenPostBlock.FACING, NORTH);
+        var part = com.aof.mysticalbees.garden.GardenPostBlock.PART;
+        set(p, base.setValue(part, com.aof.mysticalbees.garden.GardenPostBlock.Part.BOTTOM));
+        set(p.above(), base.setValue(part, com.aof.mysticalbees.garden.GardenPostBlock.Part.MIDDLE));
+        set(p.above(2), base.setValue(part, com.aof.mysticalbees.garden.GardenPostBlock.Part.TOP));
+        var be = (com.aof.mysticalbees.garden.GardenPostBlockEntity) level.getBlockEntity(p);
+        posts.add(be);
+        return be;
+    }
 
-            // one visit short: no pollen yet
-            for (int i = 0; i < cr.visits() - 1; i++) Pollination.visit(level, p, cr.bee());
-            List<ItemStack> early = Block.getDrops(s, level, p, null);
-            check(early.stream().noneMatch(d -> d.is(cr.output().get())), label + ": no pollen before " + cr.visits() + " visits", "pollen came early");
+    private static ItemStack stack(RegistryObject<Item> item) { return new ItemStack(item.get()); }
 
-            for (int i = 0; i < cr.visits(); i++) Pollination.visit(level, p, cr.bee());
-            check(!Pollination.visitable(level, p, cr.bee()), label + ": crop stops accepting visits once complete", "still visitable");
-            List<ItemStack> drops = Block.getDrops(s, level, p, null);
-            check(drops.stream().anyMatch(d -> d.is(cr.output().get())),
-                    label + ": harvest gives " + ForgeRegistries.ITEMS.getKey(cr.output().get()).getPath() + " after " + cr.visits() + " visits",
-                    "harvest dropped " + drops);
+    private boolean reaches(BlockPos crop, Item charm) {
+        return com.aof.mysticalbees.garden.PostIndex.charmsReaching(level, crop).stream().anyMatch(c -> c.is(charm));
+    }
+
+    private net.minecraft.world.phys.BlockHitResult hit(BlockPos p) {
+        return new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(p), net.minecraft.core.Direction.UP, p, false);
+    }
+
+    private List<net.minecraft.world.entity.item.ItemEntity> itemsNear(Vec3 at, double r) {
+        List<net.minecraft.world.entity.item.ItemEntity> found = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                new net.minecraft.world.phys.AABB(at, at).inflate(r));
+        spawned.addAll(found);
+        return found;
+    }
+
+    private void gardenPost(BlockPos o) {
+        check(!ForgeRegistries.BLOCKS.containsKey(new ResourceLocation(MysticalBees.MODID, "cross_stake"))
+                        && !ForgeRegistries.ITEMS.containsKey(new ResourceLocation(MysticalBees.MODID, "cross_stake")),
+                "Nothing named cross_stake is registered", "the old Cross Stake is still there");
+        check("garden_post".equals(ForgeEvents.remapTarget("cross_stake")) && "bell".equals(ForgeEvents.remapTarget("thunder_bell")),
+                "Old worlds: Cross Stakes become Garden Posts and Thunder Bells become bells", "remap targets are wrong");
+
+        BlockPos p = o.offset(1, 7, 0);
+        var post = post(p);
+        Item wreath = MysticalBees.HONEYCOMB_WREATH.get();
+        post.setCharm(stack(MysticalBees.HONEYCOMB_WREATH));
+        check(post.hasCharm() && post.charm().is(wreath), "A charm hangs on the post", "the post holds " + post.charm());
+        check(reaches(p.offset(3, 0, 3), wreath) && reaches(p.offset(-3, 1, 0), wreath) && reaches(p.offset(0, -1, -3), wreath),
+                "The charm reaches crops 3 blocks away", "a crop 3 blocks away doesn't see it");
+        check(!reaches(p.offset(4, 0, 0), wreath) && !reaches(p.offset(0, 2, 0), wreath),
+                "The charm doesn't reach 4 blocks away or 2 blocks up", "a crop out of range sees it");
+
+        FakePlayer fp = FakePlayerFactory.getMinecraft(level);
+        fp.setShiftKeyDown(false);
+        fp.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(MysticalBees.BLOOM_BUNDLE.get(), 2));
+        var r1 = level.getBlockState(p.above()).use(level, fp, InteractionHand.MAIN_HAND, hit(p.above()));
+        check(post.charm().is(wreath) && fp.getMainHandItem().getCount() == 2,
+                "A second charm doesn't replace the first", "result " + r1 + ", post holds " + post.charm());
+        fp.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        fp.getInventory().clearContent();
+        fp.setShiftKeyDown(true);
+        level.getBlockState(p.above(2)).use(level, fp, InteractionHand.MAIN_HAND, hit(p.above(2)));
+        fp.setShiftKeyDown(false);
+        boolean back = fp.getInventory().countItem(wreath) == 1;
+        check(!post.hasCharm() && back, "Sneak with an empty hand takes the charm back", "post holds " + post.charm() + ", player got it: " + back);
+        fp.getInventory().clearContent();
+
+        post.setCharm(stack(MysticalBees.HONEYCOMB_WREATH));
+        com.aof.mysticalbees.garden.PostIndex.remove(level, p);
+        boolean forgot = !reaches(p.offset(1, 0, 0), wreath);
+        post.onLoad();
+        check(forgot && reaches(p.offset(1, 0, 0), wreath), "The post is found again after the world reloads", "index not rebuilt on load");
+
+        level.destroyBlock(p, true);   // what a player breaking any piece does (playerWillDestroy breaks the bottom)
+        Vec3 at = Vec3.atCenterOf(p.above());
+        List<net.minecraft.world.entity.item.ItemEntity> drops = itemsNear(at, 2.5);
+        boolean postDropped = drops.stream().anyMatch(e -> e.getItem().is(MysticalBees.GARDEN_POST_ITEM.get()));
+        boolean charmDropped = drops.stream().anyMatch(e -> e.getItem().is(wreath));
+        check(postDropped && charmDropped, "Breaking the post drops the post and its charm",
+                "post dropped: " + postDropped + ", charm dropped: " + charmDropped);
+        check(!reaches(p.offset(1, 0, 0), wreath) && level.getBlockState(p.above(2)).isAir(),
+                "A broken post stops working and leaves nothing behind", "a crop still sees it or a piece is left");
+        posts.remove(post);
+    }
+
+    private void charmEffects(BlockPos o) {
+        Crop iron = crop(new ResourceLocation("mysticalagriculture", "iron"));
+        Crop inferium = crop(new ResourceLocation("mysticalagriculture", "inferium"));
+        if (iron == null || inferium == null) { warn("Iron or Inferium crop disabled in this pack, charm checks skipped"); return; }
+        var g = com.aof.mysticalbees.garden.GardenData.get(level);
+        BlockPos pa = o.offset(9, 7, 0);
+        var postA = post(pa);
+        CropBlock ib = iron.getCropBlock();
+        try {
+            com.aof.mysticalbees.garden.GardenEvents.chanceOverride = 0.0;
+            com.aof.mysticalbees.garden.GardenEvents.wreathChanceOverride = 1.0;
+            BlockPos w = o.offset(10, 7, 1);
+            postA.setCharm(stack(MysticalBees.HONEYCOMB_WREATH));
+            BlockState grownOne = planted(w, ib, 0);
+            level.setBlock(w, ib.getStateForAge(1), 2);
+            com.aof.mysticalbees.garden.GardenEvents.onCropGrown(new net.minecraftforge.event.level.BlockEvent.CropGrowEvent.Post(level, w, grownOne, ib.getStateForAge(1)));
+            int age = ib.getAge(level.getBlockState(w));
+            check(age == 2, "The Wreath gives extra growth stages", "one growth took the crop to stage " + age + ", expected 2");
+
+            postA.takeCharm();
+            level.setBlock(w, ib.getStateForAge(1), 2);
+            com.aof.mysticalbees.garden.GardenEvents.onCropGrown(new net.minecraftforge.event.level.BlockEvent.CropGrowEvent.Post(level, w, grownOne, ib.getStateForAge(1)));
+            age = ib.getAge(level.getBlockState(w));
+            check(age == 1, "No Wreath, no extra stage", "a plain Healthy crop reached stage " + age);
+        } finally {
+            com.aof.mysticalbees.garden.GardenEvents.chanceOverride = null;
+            com.aof.mysticalbees.garden.GardenEvents.wreathChanceOverride = null;
         }
+
+        BlockPos e = o.offset(10, 7, 2);
+        CropBlock infb = inferium.getCropBlock();
+        BlockState ripe = planted(e, infb, infb.getMaxAge());
+        Item essence = inferium.getEssenceItem();
+        try {
+            com.aof.mysticalbees.garden.GardenEvents.essenceChanceOverride = 0.0;
+            Pollination.essenceCharmOverride = 1.0;
+            int without = count(Pollination.harvest(level, e, ripe, new ArrayList<>()), essence);
+            postA.setCharm(stack(MysticalBees.ESSENCE_CHARMS.get(0)));
+            int with = count(Pollination.harvest(level, e, ripe, new ArrayList<>()), essence);
+            check(without == 0 && with == 1, "An Essence Charm adds essence at harvest", "without " + without + ", with " + with);
+
+            var postB = post(o.offset(11, 7, -1));
+            postB.setCharm(stack(MysticalBees.ESSENCE_CHARMS.get(0)));
+            int two = count(Pollination.harvest(level, e, ripe, new ArrayList<>()), essence);
+            double chance = com.aof.mysticalbees.garden.CrossRules.essenceBonus(com.aof.mysticalbees.garden.Charms.essenceTiers(
+                    com.aof.mysticalbees.garden.PostIndex.charmsReaching(level, e)), MBConfig.ESSENCE_PER_TIER.get());
+            check(two == 1 && Math.abs(chance - MBConfig.ESSENCE_PER_TIER.get()) < 1e-9,
+                    "Two Inferium charms add one essence, not two", "harvest added " + two + ", chance " + chance);
+
+            for (int i = 0; i < 100; i++) Pollination.harvest(level, e, ripe, new ArrayList<>());
+            check(postA.hasCharm() && postA.charm().is(MysticalBees.ESSENCE_CHARMS.get(0).get()),
+                    "A charm never leaves the post after a hundred harvests", "the post holds " + postA.charm());
+            postB.takeCharm();
+        } finally {
+            com.aof.mysticalbees.garden.GardenEvents.essenceChanceOverride = null;
+            Pollination.essenceCharmOverride = null;
+        }
+
+        BlockPos b = o.offset(8, 7, 2);
+        planted(b, ib, 1);
+        postA.setCharm(stack(MysticalBees.BLOOM_BUNDLE));
+        g.remove(b);
+        long now = level.getGameTime();
+        long base = com.aof.mysticalbees.garden.GardenRules.duration(MBConfig.THRIVE_TICKS.get(), Pollination.distinctKinds(level, b),
+                MBConfig.VARIETY_KINDS.get(), MBConfig.VARIETY_MULTIPLIER.get());
+        Pollination.visit(level, b, "productivebees:iron");
+        long left = g.ticksLeft(b, now);
+        long want = Math.round(base * MBConfig.BLOOM_MULTIPLIER.get());
+        check(left == want, "The Bloom Bundle makes Thriving last 1.5 times as long", left + " ticks, expected " + want);
+        postA.takeCharm();
+    }
+
+    /** A crop made Thriving straight in the record, half grown so it can still grow. */
+    private BlockState thriving(BlockPos p, Crop c) {
+        CropBlock cb = c.getCropBlock();
+        BlockState s = planted(p, cb, cb.getMaxAge() / 2);
+        com.aof.mysticalbees.garden.GardenData.get(level).visit(p, MBConfig.THRIVE_POINTS.get(), level.getGameTime(), 12000);
+        return s;
+    }
+
+    private Bee freshBee() {
+        Bee bee = EntityType.BEE.create(level);   // never added to the world: only its saved data is used
+        return bee;
+    }
+
+    /** Seeds of {@code result} lying within a block and a half of the point between {@code a} and {@code b}; picked up as they're counted. */
+    private int seedsBetween(BlockPos a, BlockPos b, Crop result) {
+        Vec3 mid = Vec3.atCenterOf(a).add(Vec3.atCenterOf(b)).scale(0.5);
+        int n = 0;
+        for (var ie : itemsNear(mid, 1.5)) if (ie.getItem().is(result.getSeedsItem())) { n += ie.getItem().getCount(); ie.discard(); }
+        return n;
+    }
+
+    /** Visits {@code first} then {@code second} with one bee, as a bee flying from one to the other would. */
+    private void flyBetween(BlockPos first, BlockPos second) {
+        Bee bee = freshBee();
+        Pollination.visit(level, first, Pollination.VANILLA_BEE, bee);
+        Pollination.visit(level, second, Pollination.VANILLA_BEE, bee);
+    }
+
+    private void crossing(BlockPos o) {
+        for (var h : com.aof.mysticalbees.garden.Hybrids.TABLE) {
+            boolean ok = crop(new ResourceLocation(h.result())) != null;
+            for (String parent : List.of(h.parentA(), h.parentB())) {
+                if (parent.startsWith("#")) {
+                    var tag = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, new ResourceLocation(parent.substring(1)));
+                    ok &= !ForgeRegistries.BLOCKS.tags().getTag(tag).isEmpty();
+                } else ok &= crop(new ResourceLocation(parent)) != null;
+            }
+            check(ok, "Every hybrid parent is a crop in this pack: " + h.result(), "a parent or the result is missing or disabled");
+        }
+
+        Crop iron = crop(new ResourceLocation("mysticalagriculture", "iron"));
+        Crop obsidian = crop(new ResourceLocation("mysticalagriculture", "obsidian"));
+        Crop wardlace = crop(new ResourceLocation(MysticalBees.MODID, "wardlace"));
+        Crop stormbloom = crop(new ResourceLocation(MysticalBees.MODID, "stormbloom"));
+        Crop crownflower = crop(new ResourceLocation(MysticalBees.MODID, "crownflower"));
+        if (iron == null || obsidian == null || wardlace == null) { warn("Iron, Obsidian or Wardlace disabled in this pack, crossing checks skipped"); return; }
+        var g = com.aof.mysticalbees.garden.GardenData.get(level);
+        try {
+            com.aof.mysticalbees.garden.Hybrids.chanceOverride = 1.0;
+            BlockPos a1 = o.offset(0, 7, 5), b1 = o.offset(1, 7, 5);
+            thriving(a1, iron); thriving(b1, obsidian);
+            flyBetween(a1, b1);
+            check(seedsBetween(a1, b1, wardlace) == 1, "Iron then Obsidian drops a Wardlace seed between them", "no seed at the midpoint");
+            check(g.crossed(a1) && g.crossed(b1), "Both crops remember they gave a seed", "a crop wasn't marked");
+            flyBetween(a1, b1);
+            check(seedsBetween(a1, b1, wardlace) == 0, "A crop that already gave a seed gives no second one before harvest", "a second seed dropped");
+
+            BlockPos a2 = o.offset(3, 7, 5), b2 = o.offset(4, 7, 5);
+            thriving(a2, obsidian); thriving(b2, iron);
+            flyBetween(a2, b2);
+            check(seedsBetween(a2, b2, wardlace) == 1, "Obsidian then Iron works too", "no seed at the midpoint");
+
+            BlockPos a3 = o.offset(6, 7, 5), b3 = o.offset(7, 7, 5);
+            thriving(a3, iron); thriving(b3, iron);
+            flyBetween(a3, b3);
+            check(seedsBetween(a3, b3, wardlace) == 0, "Iron then Iron drops nothing", "a seed dropped");
+
+            BlockPos a4 = o.offset(9, 7, 5), b4 = o.offset(12, 7, 5);
+            thriving(a4, iron); thriving(b4, obsidian);
+            flyBetween(a4, b4);
+            check(seedsBetween(a4, b4, wardlace) == 0, "Crops three blocks apart drop nothing", "a seed dropped");
+
+            BlockPos a5 = o.offset(14, 7, 5), b5 = o.offset(15, 7, 5);
+            thriving(a5, iron); thriving(b5, obsidian);
+            Bee late = freshBee();
+            Pollination.visit(level, a5, Pollination.VANILLA_BEE, late);
+            late.getPersistentData().putLong("mysticalbees:last_time", level.getGameTime() - MBConfig.CROSS_WINDOW.get() - 1);
+            Pollination.visit(level, b5, Pollination.VANILLA_BEE, late);
+            check(seedsBetween(a5, b5, wardlace) == 0, "A second visit after the window drops nothing", "a seed dropped");
+
+            BlockPos a6 = o.offset(17, 7, 5), b6 = o.offset(18, 7, 5);
+            thriving(a6, iron);
+            BlockState healthy = planted(b6, obsidian.getCropBlock(), obsidian.getCropBlock().getMaxAge() / 2);
+            Bee tired = freshBee();
+            Pollination.visit(level, a6, Pollination.VANILLA_BEE, tired);
+            com.aof.mysticalbees.garden.Hybrids.afterVisit(level, b6, healthy, tired, level.getGameTime());   // a visit that doesn't tend
+            check(seedsBetween(a6, b6, wardlace) == 0, "A Healthy parent drops nothing", "a seed dropped");
+
+            if (stormbloom != null && crownflower != null) {
+                BlockPos a7 = o.offset(0, 7, 2), b7 = o.offset(1, 7, 2);
+                thriving(a7, stormbloom); thriving(b7, wardlace);
+                flyBetween(a7, b7);
+                check(seedsBetween(a7, b7, crownflower) == 1, "Stormbloom then Wardlace drops a Crownflower seed", "no seed at the midpoint");
+            } else warn("Stormbloom or Crownflower disabled in this pack, Crownflower crossing skipped");
+
+            com.aof.mysticalbees.garden.Hybrids.chanceOverride = null;
+            BlockPos a8 = o.offset(20, 7, 5), b8 = o.offset(21, 7, 5);
+            thriving(a8, iron); thriving(b8, obsidian);
+            var pollenPost = post(o.offset(20, 7, 3));
+            pollenPost.setCharm(stack(MysticalBees.WARDING_POLLEN));
+            com.aof.mysticalbees.garden.Hybrids.lastChance = -1;
+            flyBetween(a8, b8);
+            seedsBetween(a8, b8, wardlace);
+            double want = Math.min(1, MBConfig.CROSS_CHANCE.get() * MBConfig.POLLEN_MULTIPLIER.get());
+            check(Math.abs(com.aof.mysticalbees.garden.Hybrids.lastChance - want) < 1e-9,
+                    "Warding Pollen on a post raises the Wardlace chance five times", "the roll used " + com.aof.mysticalbees.garden.Hybrids.lastChance + ", expected " + want);
+            pollenPost.takeCharm();
+        } finally {
+            com.aof.mysticalbees.garden.Hybrids.chanceOverride = null;
+        }
+
+        if (stormbloom != null) {
+            BlockPos s = o.offset(23, 7, 5);
+            CropBlock sb = stormbloom.getCropBlock();
+            BlockState ripe = planted(s, sb, sb.getMaxAge());
+            g.visit(s, MBConfig.THRIVE_POINTS.get(), level.getGameTime(), 12000);
+            try {
+                Pollination.pollenDropOverride = 1.0;
+                List<ItemStack> out = Pollination.harvest(level, s, ripe, new ArrayList<>());
+                check(count(out, MysticalBees.CHARGED_POLLEN.get()) == 1, "A Thriving Stormbloom harvest can drop Charged Pollen", "harvest gave " + out);
+            } finally {
+                Pollination.pollenDropOverride = null;
+            }
+        } else warn("Stormbloom disabled in this pack, pollen drop check skipped");
+
+        var recipes = level.getRecipeManager();
+        boolean gone = recipes.byKey(new ResourceLocation(MysticalBees.MODID, "infusion/wardlace_seeds")).isEmpty()
+                && recipes.byKey(new ResourceLocation(MysticalBees.MODID, "infusion/stormbloom_seeds")).isEmpty();
+        boolean kept = recipes.byKey(new ResourceLocation(MysticalBees.MODID, "infusion/honeybloom_seeds")).isPresent();
+        check(gone && kept, "Wardlace and Stormbloom have no infusion recipe; Honeybloom still has one",
+                "wardlace/stormbloom removed: " + gone + ", honeybloom kept: " + kept);
     }
 
     // ---------------------------------------------------------------- 6. storm gear

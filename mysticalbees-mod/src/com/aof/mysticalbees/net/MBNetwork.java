@@ -20,7 +20,7 @@ import java.util.function.Supplier;
 
 /** Tiny request/answer channel so Jade can show a crop's pollination and garden health on the client. */
 public final class MBNetwork {
-    private static final String VERSION = "2";
+    private static final String VERSION = "3";
     public static SimpleChannel CHANNEL;
 
     public static void init() {
@@ -57,20 +57,18 @@ public final class MBNetwork {
         long now = level.getGameTime();
         long left = com.aof.mysticalbees.garden.GardenData.get(level).ticksLeft(pos, now);
         Crop crop = Pollination.crop(state);
-        if (crop == null) return new Info(pos.immutable(), "", 0, "", 0, left, true);
+        if (crop == null) return new Info(pos.immutable(), "", 0, left, true);
         PollinationData.Mark m = PollinationData.get(level).get(pos, now);
-        Pollination.Cross cross = Pollination.activeCross(level, pos, crop);
-        return new Info(pos.immutable(), m == null ? "" : m.species, m == null ? 0 : m.visits,
-                cross == null ? "" : cross.bee(), cross == null ? 0 : cross.visits(), left, false);
+        return new Info(pos.immutable(), m == null ? "" : m.species, m == null ? 0 : m.visits, left, false);
     }
 
-    public record Info(BlockPos pos, String species, int visits, String crossBee, int crossVisits, long thriveLeft, boolean vanilla) {
+    public record Info(BlockPos pos, String species, int visits, long thriveLeft, boolean vanilla) {
         static void write(Info i, FriendlyByteBuf b) {
-            b.writeBlockPos(i.pos); b.writeUtf(i.species); b.writeVarInt(i.visits); b.writeUtf(i.crossBee); b.writeVarInt(i.crossVisits);
+            b.writeBlockPos(i.pos); b.writeUtf(i.species); b.writeVarInt(i.visits);
             b.writeVarLong(i.thriveLeft); b.writeBoolean(i.vanilla);
         }
         static Info read(FriendlyByteBuf b) {
-            return new Info(b.readBlockPos(), b.readUtf(), b.readVarInt(), b.readUtf(), b.readVarInt(), b.readVarLong(), b.readBoolean());
+            return new Info(b.readBlockPos(), b.readUtf(), b.readVarInt(), b.readVarLong(), b.readBoolean());
         }
         static void handle(Info i, Supplier<NetworkEvent.Context> ctx) {
             ctx.get().enqueueWork(() -> ClientCache.put(i));
