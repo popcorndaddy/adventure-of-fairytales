@@ -8,7 +8,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;
 
-/** Sends a bee to hover over a nearby Mystical Agriculture crop and pollinate it. */
+/** Sends a bee to hover over a nearby crop it can tend (see Pollination.tendable) and pollinate it. */
 public class CropVisitGoal extends Goal {
     static final String COOLDOWN = "mysticalbees_cd";
     private final Bee bee;

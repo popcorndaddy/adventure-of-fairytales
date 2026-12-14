@@ -1,8 +1,17 @@
 package com.aof.mysticalbees;
 
 import com.blakebr0.mysticalagriculture.api.crop.Crop;
+import com.aof.mysticalbees.garden.GardenData;
+import com.aof.mysticalbees.garden.GardenRules;
 import com.blakebr0.mysticalagriculture.block.MysticalCropBlock;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.StemBlock;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -15,7 +24,9 @@ import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /** Core rules: which bees pollinate which crops, and what a pollinated harvest gives. */
 public final class Pollination {
@@ -28,6 +39,9 @@ public final class Pollination {
             new Cross("productivebees:redstone", new ResourceLocation("mysticalagriculture", "iron"), 2, MysticalBees.CHARGED_POLLEN),
             new Cross("productivebees:amethyst", new ResourceLocation("mysticalagriculture", "obsidian"), 3, MysticalBees.WARDING_POLLEN),
             new Cross("mysticalbees:stormbloom", new ResourceLocation("mysticalbees", "wardlace"), 4, MysticalBees.SOVEREIGN_POLLEN));
+
+    /** Non-MA crops bees tend (wheat, carrots and so on). Other packs can add their own crops to this tag. */
+    public static final TagKey<Block> BEE_TENDED = TagKey.create(Registries.BLOCK, new ResourceLocation(MysticalBees.MODID, "bee_tended_crops"));
 
     private static Boolean pbLoaded;
 
@@ -67,22 +81,65 @@ public final class Pollination {
         return c != null && stakeNear(level, pos) ? c : null;
     }
 
+    /** A crop bees tend: any Mystical Agriculture crop, or (config vanillaCrops) one in the bee_tended_crops tag. */
+    public static boolean tendable(BlockState state) {
+        if (state.getBlock() instanceof MysticalCropBlock) return true;
+        return MBConfig.VANILLA_CROPS.get() && state.is(BEE_TENDED) && stage(state) != null;
+    }
+
+    /** {age, max age} of a growing crop, or null when the block has no age to read. */
+    static int[] stage(BlockState state) {
+        Block b = state.getBlock();
+        if (b instanceof CropBlock c) return new int[]{c.getAge(state), c.getMaxAge()};
+        if (b instanceof StemBlock) return new int[]{state.getValue(StemBlock.AGE), StemBlock.MAX_AGE};
+        for (Property<?> p : state.getProperties())
+            if (p instanceof IntegerProperty ip && p.getName().equals("age")) {
+                int max = ip.getPossibleValues().stream().max(Integer::compare).orElse(0);
+                return new int[]{state.getValue(ip), max};
+            }
+        return null;
+    }
+
+    /** What makes two crops "different kinds": the MA crop id, otherwise the block id. */
+    private static Object kind(BlockState state) {
+        Crop c = crop(state);
+        return c != null ? c.getId() : state.getBlock();
+    }
+
+    /** Different tendable crop kinds within the variety radius (±1 block up and down), this crop included. */
+    public static int distinctKinds(ServerLevel level, BlockPos pos) {
+        int r = MBConfig.VARIETY_RADIUS.get();
+        Set<Object> kinds = new HashSet<>();
+        for (BlockPos p : BlockPos.betweenClosed(pos.offset(-r, -1, -r), pos.offset(r, 1, r))) {
+            BlockState s = level.getBlockState(p);
+            if (tendable(s)) kinds.add(kind(s));
+        }
+        return kinds.size();
+    }
+
     /** Does this bee have any reason to visit the crop at pos right now? */
     public static boolean visitable(ServerLevel level, BlockPos pos, String species) {
         BlockState state = level.getBlockState(pos);
-        if (!(state.getBlock() instanceof MysticalCropBlock b)) return false;
+        if (!tendable(state)) return false;
+        long now = level.getGameTime();
+        // the base Thriving time is used here (not the variety bonus) so the search stays cheap
+        boolean gardenWants = GardenRules.wantsVisit(GardenData.get(level).plot(pos, now), now, MBConfig.THRIVE_TICKS.get());
+        if (!(state.getBlock() instanceof MysticalCropBlock b)) {
+            int[] st = stage(state);
+            return st != null && st[0] < st[1] && gardenWants;
+        }
         if (b.getAge(state) * 2 < b.getMaxAge()) return false;
         Crop crop = b.getCrop();
         Cross cross = activeCross(level, pos, crop);
-        int cap = 1;
         if (cross != null) {
             if (!cross.bee.equals(species)) return false;   // inside a stake's area only the named bee counts
-            cap = cross.visits;
-        } else if (!useful(species, crop)) {
-            return false;
+            PollinationData.Mark m = PollinationData.get(level).get(pos, now);
+            return m == null || !m.species.equals(species) || m.visits < cross.visits;
         }
-        PollinationData.Mark m = PollinationData.get(level).get(pos, level.getGameTime());
-        return m == null || !m.species.equals(species) || m.visits < cap;
+        if (gardenWants) return true;
+        if (!useful(species, crop)) return false;
+        PollinationData.Mark m = PollinationData.get(level).get(pos, now);
+        return m == null || !m.species.equals(species) || m.visits < 1;
     }
 
     /** A visit only does something if it can lead to a harvest bonus. */
@@ -104,7 +161,7 @@ public final class Pollination {
         BlockPos origin = bee.blockPosition();
         List<BlockPos> found = new ArrayList<>();
         for (BlockPos p : BlockPos.betweenClosed(origin.offset(-r, -3, -r), origin.offset(r, 2, r))) {
-            if (level.getBlockState(p).getBlock() instanceof MysticalCropBlock && visitable(level, p, species)) {
+            if (tendable(level.getBlockState(p)) && visitable(level, p, species)) {
                 found.add(p.immutable());
                 if (found.size() >= 12) break;
             }
@@ -113,15 +170,29 @@ public final class Pollination {
     }
 
     public static void visit(ServerLevel level, BlockPos pos, String species) {
-        PollinationData.Mark m = PollinationData.get(level).visit(pos, species, level.getGameTime());
-        Crop crop = crop(level.getBlockState(pos));
+        long now = level.getGameTime();
+        BlockState state = level.getBlockState(pos);
+        Crop crop = crop(state);
         Cross cross = crop == null ? null : activeCross(level, pos, crop);
         double x = pos.getX() + 0.5, y = pos.getY() + 0.6, z = pos.getZ() + 0.5;
-        if (cross != null && m.visits >= cross.visits) {
-            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, x, y, z, 14, 0.3, 0.3, 0.3, 0.05);
-        } else {
-            level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 6, 0.3, 0.25, 0.3, 0.0);
+        if (cross != null) {
+            // a Cross Stake area works exactly as before: no Thriving, the named bee's visits count toward the cross
+            PollinationData.Mark m = PollinationData.get(level).visit(pos, species, now);
+            if (m.visits >= cross.visits) level.sendParticles(ParticleTypes.ELECTRIC_SPARK, x, y, z, 14, 0.3, 0.3, 0.3, 0.05);
+            else level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 6, 0.3, 0.25, 0.3, 0.0);
+            return;
         }
+        // the harvest-bonus mark is only written by a bee that earns one, so a plain bee can't wipe a matching bee's mark
+        if (crop != null && useful(species, crop)) PollinationData.get(level).visit(pos, species, now);
+        if (!tendable(state)) return;
+        GardenData garden = GardenData.get(level);
+        boolean was = garden.thriving(pos, now);
+        int add = crop == null ? 1 : GardenRules.points(BeeMatches.matches(species, crop.getId()));
+        long duration = GardenRules.duration(MBConfig.THRIVE_TICKS.get(), distinctKinds(level, pos),
+                MBConfig.VARIETY_KINDS.get(), MBConfig.VARIETY_MULTIPLIER.get());
+        GardenRules.Plot p = garden.visit(pos, add, now, duration);
+        if (!was && p.thriving(now)) level.sendParticles(ParticleTypes.WAX_ON, x, y, z, 10, 0.3, 0.3, 0.3, 0.02);
+        else level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 6, 0.3, 0.25, 0.3, 0.0);
     }
 
     /** Called from the crop's drop code. Returns the (possibly changed) drop list. */

@@ -79,11 +79,14 @@ public final class SelfTest {
             step("Recipes", this::recipes);
             step("Bees", () -> bees(origin));
             step("Mystical Agriculture crops", () -> cultivars(origin));
+            step("Garden health", () -> garden(origin));
             step("Cross Stake crosses", () -> crosses(origin));
             step("Stormforged gear", () -> storm(origin));
         } finally {
             for (Entity e : spawned) e.discard();
             for (BlockPos p : placed) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2 | 16);
+            com.aof.mysticalbees.garden.GardenData garden = com.aof.mysticalbees.garden.GardenData.get(level);
+            for (BlockPos p : placed) { garden.remove(p); PollinationData.get(level).remove(p, level.getGameTime()); }
         }
         ChatFormatting c = fail > 0 ? ChatFormatting.RED : warn > 0 ? ChatFormatting.GOLD : ChatFormatting.GREEN;
         src.sendSystemMessage(Component.literal("Done: " + pass + " passed, " + warn + " warnings, " + fail + " failed. Test rig removed.").withStyle(c, ChatFormatting.BOLD));
@@ -98,13 +101,13 @@ public final class SelfTest {
         }
     }
 
-    /** First spot at least 20 blocks up with a 14x6x8 box of air, so nothing the player built is touched. */
+    /** First spot at least 20 blocks up with a 27x6x9 box of air, so nothing the player built is touched. */
     private BlockPos findAir(BlockPos start) {
         int top = level.getMaxBuildHeight() - 8;
         for (int y = Math.min(start.getY() + 20, top); y <= top; y += 4) {
             BlockPos o = new BlockPos(start.getX(), y, start.getZ());
             boolean clear = true;
-            for (BlockPos p : BlockPos.betweenClosed(o.offset(-2, -1, -2), o.offset(12, 4, 6)))
+            for (BlockPos p : BlockPos.betweenClosed(o.offset(-2, -1, -2), o.offset(24, 4, 6)))
                 if (!level.getBlockState(p).isAir()) { clear = false; break; }
             if (clear) return o;
         }
@@ -212,6 +215,79 @@ public final class SelfTest {
             boolean ess = drops.stream().anyMatch(d -> d.is(crop.getEssenceItem()));
             check(seeds && ess, c + " crop drops seeds and essence when grown", "dropped " + drops);
         }
+    }
+
+    // ---------------------------------------------------------------- 4b. garden health (Thriving crops)
+    /** Crops one layer up (y+3) so the variety count never sees the cultivar row below. */
+    private BlockState planted(BlockPos p, CropBlock b, int age) {
+        set(p.below(), Blocks.FARMLAND.defaultBlockState());
+        BlockState s = b.getStateForAge(age);
+        set(p, s);
+        return s;
+    }
+
+    private void garden(BlockPos o) {
+        com.aof.mysticalbees.garden.GardenData g = com.aof.mysticalbees.garden.GardenData.get(level);
+        long now = level.getGameTime();
+        Crop inferium = crop(new ResourceLocation("mysticalagriculture", "inferium"));
+        Crop iron = crop(new ResourceLocation("mysticalagriculture", "iron"));
+        if (inferium == null || iron == null) { warn("Inferium or Iron crop disabled in this pack, garden checks skipped"); return; }
+        CropBlock ib = iron.getCropBlock();
+        String plain = Pollination.VANILLA_BEE, match = "productivebees:iron";
+
+        BlockPos a = o.offset(0, 3, 0);
+        planted(a, inferium.getCropBlock(), inferium.getCropBlock().getMaxAge() / 2 + 1);
+        check(Pollination.visitable(level, a, match), "Any bee can visit a half-grown Inferium crop", "an Iron Bee was refused");
+
+        BlockPos b = o.offset(6, 3, 0);
+        planted(b, ib, ib.getMaxAge());
+        Pollination.visit(level, b, plain);
+        check(!g.thriving(b, now), "One plain-bee visit is not enough", "Thriving after one plain visit");
+        Pollination.visit(level, b, plain);
+        long left = g.ticksLeft(b, now);
+        check(g.thriving(b, now) && left >= MBConfig.THRIVE_TICKS.get() - 10 && left <= MBConfig.THRIVE_TICKS.get(),
+                "Two visits make it Thriving for " + MBConfig.THRIVE_TICKS.get() + " ticks", "thriving " + g.thriving(b, now) + ", " + left + " ticks left");
+
+        BlockPos c = o.offset(10, 3, 0);
+        planted(c, ib, ib.getMaxAge());
+        Pollination.visit(level, c, match);
+        check(g.thriving(c, now), "The matching bee makes it Thriving in one visit", "not Thriving");
+
+        BlockPos v = o.offset(16, 3, 0);
+        planted(v, ib, ib.getMaxAge());
+        List<Crop> others = new ArrayList<>();
+        for (Crop k : MysticalAgricultureAPI.getCropRegistry().getCrops())
+            if (others.size() < 2 && k.isEnabled() && k.getCropBlock() != null && !k.getId().equals(iron.getId()) && !k.getId().equals(inferium.getId())) others.add(k);
+        if (others.size() < 2) warn("Fewer than 3 crop kinds enabled, variety check skipped");
+        else {
+            planted(v.offset(-2, 0, 0), others.get(0).getCropBlock(), 0);
+            planted(v.offset(2, 0, 0), others.get(1).getCropBlock(), 0);
+            check(Pollination.distinctKinds(level, v) == 3, "Variety counts 3 crop kinds", "counted " + Pollination.distinctKinds(level, v));
+            Pollination.visit(level, v, match);
+            long vl = g.ticksLeft(v, now);
+            long want = Math.round(MBConfig.THRIVE_TICKS.get() * MBConfig.VARIETY_MULTIPLIER.get());
+            check(vl >= want - 10 && vl <= want, "Three kinds nearby make Thriving last " + want + " ticks", vl + " ticks left");
+        }
+
+        BlockPos m = o.offset(22, 3, 0);
+        planted(m, ib, ib.getMaxAge());
+        Pollination.visit(level, m, match);
+        Pollination.visit(level, m, plain);
+        PollinationData.Mark mark = PollinationData.get(level).get(m, now);
+        check(mark != null && mark.species.equals(match), "A plain bee after the matching bee keeps the essence bonus",
+                "mark is " + (mark == null ? "gone" : mark.species));
+
+        if (!MBConfig.VANILLA_CROPS.get()) { warn("vanillaCrops is off in the config, wheat checks skipped"); return; }
+        CropBlock wheat = (CropBlock) Blocks.WHEAT;
+        BlockPos w = o.offset(0, 3, 4);
+        planted(w, wheat, 3);
+        check(Pollination.visitable(level, w, plain), "Vanilla wheat can be tended", "a plain bee was refused");
+        Pollination.visit(level, w, plain);
+        Pollination.visit(level, w, plain);
+        check(g.thriving(w, now), "Two visits make wheat grow faster for a while", "not pollinated");
+        BlockPos w2 = o.offset(6, 3, 4);
+        planted(w2, wheat, wheat.getMaxAge());
+        check(!Pollination.visitable(level, w2, plain), "Fully grown wheat is left alone", "still visitable");
     }
 
     // ---------------------------------------------------------------- 5. crosses
