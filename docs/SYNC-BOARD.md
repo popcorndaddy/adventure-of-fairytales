@@ -29,7 +29,7 @@ Last updated: 13 Dec 2026, 13:10 (Chicago time), by Main.
 8. **Hand-offs.** When you finish or stop, add a dated line to "Log" below and a note in `docs/handoff/`.
 
 ## PC
-PC: free. Installed 13 Dec 18:15: Buddies 1.31.1, Industry 1.3.0, Mystical Bees 1.1.5 (hashes checked). Recycle Bin backups: Buddies 1.31.0, Industry 1.2.1.
+PC: free. Installed 13 Dec 18:45: Buddies 1.31.1, Industry 1.3.2, Mystical Bees 1.1.5 (hashes checked). Recycle Bin backups: Buddies 1.31.0, Industry 1.3.0.
 
 ## Tasks
 
@@ -77,3 +77,4 @@ PC: free. Installed 13 Dec 18:15: Buddies 1.31.1, Industry 1.3.0, Mystical Bees 
 - 13 Dec 17:05, Main (new chat): kenney.nl is still refused by this chat's network settings (proxy 403), so sounds still wait on the owner's network setting.
 - 13 Dec 17:25, Main: sound library (Kenney CC0, `assets-src/sound-library`, recipes in `tools/sound/design.py`, `CREDITS-SOUNDS.md`), usable by Duet too. Industry 1.2.1 with the owner's five chosen sounds, installed and on all branches. Redesign §9 (signature mechanics) sent for approval.
 - 13 Dec 18:20, Main: Industry 1.3.0 (crates feed the factory) installed and on all branches. Redesign §10 (exploration across dimensions) sent for approval. Owner's PC bin: Industry 1.2.1, Buddies 1.31.0.
+- 13 Dec 18:45, Main: Industry 1.3.1 (machines wear in) and 1.3.2 (redesigned icons; owner kept the old gear, wire and spring) installed. Screens approved (Sophisticated-style crate, sorting, transfer buttons, Upgrades tab), not built yet. Next: block textures (ores, crates, machines), then the screens.
