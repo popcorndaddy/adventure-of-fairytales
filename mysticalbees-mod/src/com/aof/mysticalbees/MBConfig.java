@@ -14,6 +14,9 @@ public final class MBConfig {
     public static final ForgeConfigSpec.DoubleValue BOW_BONUS, SHIELD_DAMAGE;
     public static final ForgeConfigSpec.DoubleValue ARMOR_RADIUS, CHAIN_RADIUS;
     public static final ForgeConfigSpec.DoubleValue TIER12, TIER3, TIER4, TIER5, TIER6;
+    public static final ForgeConfigSpec.IntValue THRIVE_TICKS, VARIETY_RADIUS, VARIETY_KINDS, THRIVE_POINTS;
+    public static final ForgeConfigSpec.DoubleValue VARIETY_MULTIPLIER, EXTRA_GROWTH_CHANCE, THRIVING_ESSENCE_CHANCE;
+    public static final ForgeConfigSpec.BooleanValue VANILLA_CROPS;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -42,6 +45,16 @@ public final class MBConfig {
         BOW_BONUS = b.comment("Extra base damage on every arrow the Stormforged Longbow fires (x3 at full draw).").defineInRange("longbowBonusDamage", 8.0, 0, 100);
         SHIELD_DAMAGE = b.comment("Lightning damage when the Stormforged Bulwark blocks a hostile's hit (also chains).").defineInRange("bulwarkLightningDamage", 10.0, 0, 1000);
         SHIELD_COOLDOWN = b.comment("Ticks between Bulwark lightning strikes").defineInRange("bulwarkCooldownTicks", 30, 0, 12000);
+        b.pop();
+        b.push("garden");
+        THRIVE_TICKS = b.comment("Ticks a crop stays Thriving after the visit that made it Thriving (12000 = 10 minutes)").defineInRange("thrivingTicks", 12000, 200, 1000000);
+        THRIVE_POINTS = b.comment("Visit points a crop needs to become Thriving. A bee matching the crop gives 2, any other bee 1").defineInRange("thrivingPoints", 2, 1, 10);
+        VARIETY_RADIUS = b.comment("How far (blocks) to look for other crop kinds around a visited crop").defineInRange("varietyRadius", 4, 1, 8);
+        VARIETY_KINDS = b.comment("Different crop kinds within that radius (the visited one included) that make Thriving last longer").defineInRange("varietyKinds", 3, 2, 16);
+        VARIETY_MULTIPLIER = b.comment("How much longer Thriving lasts with enough crop kinds nearby").defineInRange("varietyMultiplier", 2.0, 1.0, 10.0);
+        EXTRA_GROWTH_CHANCE = b.comment("Chance a Thriving crop grows one extra stage each time it grows").defineInRange("extraGrowthChance", 0.5, 0, 1);
+        THRIVING_ESSENCE_CHANCE = b.comment("Chance a Thriving Mystical Agriculture crop drops 1 extra essence at harvest").defineInRange("thrivingEssenceChance", 0.10, 0, 1);
+        VANILLA_CROPS = b.comment("Bees also pollinate the crops in the tag mysticalbees:bee_tended_crops (wheat, carrots and so on), making them grow faster for a while").define("vanillaCrops", true);
         b.pop();
         SPEC = b.build();
     }
