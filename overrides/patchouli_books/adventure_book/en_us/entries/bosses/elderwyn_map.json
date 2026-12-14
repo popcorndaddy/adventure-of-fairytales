@@ -1,0 +1,497 @@
+{
+	"name": "Map of Elderwyn",
+	"icon": "minecraft:filled_map",
+	"category": "patchouli:bosses",
+	"sortnum": -60,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:aof_map",
+			"texture": "aof_buddies:textures/gui/books/elderwyn_map.png",
+			"texture_size": [
+				256,
+				256
+			],
+			"at": [
+				14,
+				10
+			],
+			"size": [
+				229,
+				128
+			],
+			"roads": [
+				{
+					"x": 14,
+					"y": 108,
+					"u": 17,
+					"v": 145,
+					"w": 14,
+					"h": 5,
+					"advancement": "kubejs:fairytale/p01"
+				},
+				{
+					"x": 41,
+					"y": 102,
+					"u": 32,
+					"v": 145,
+					"w": 15,
+					"h": 4,
+					"advancement": "kubejs:fairytale/p02"
+				},
+				{
+					"x": 67,
+					"y": 98,
+					"u": 48,
+					"v": 145,
+					"w": 21,
+					"h": 9,
+					"advancement": "kubejs:fairytale/p03"
+				},
+				{
+					"x": 96,
+					"y": 110,
+					"u": 70,
+					"v": 145,
+					"w": 39,
+					"h": 4,
+					"advancement": "kubejs:fairytale/p04"
+				},
+				{
+					"x": 149,
+					"y": 105,
+					"u": 110,
+					"v": 145,
+					"w": 19,
+					"h": 5,
+					"advancement": "kubejs:fairytale/p05"
+				},
+				{
+					"x": 177,
+					"y": 102,
+					"u": 130,
+					"v": 145,
+					"w": 30,
+					"h": 8,
+					"advancement": "kubejs:fairytale/p06"
+				},
+				{
+					"x": 210,
+					"y": 70,
+					"u": 161,
+					"v": 145,
+					"w": 5,
+					"h": 36,
+					"advancement": "kubejs:fairytale/p07"
+				},
+				{
+					"x": 179,
+					"y": 59,
+					"u": 167,
+					"v": 145,
+					"w": 28,
+					"h": 5,
+					"advancement": "kubejs:fairytale/p08"
+				},
+				{
+					"x": 149,
+					"y": 64,
+					"u": 196,
+					"v": 145,
+					"w": 24,
+					"h": 9,
+					"advancement": "kubejs:fairytale/p09"
+				},
+				{
+					"x": 93,
+					"y": 64,
+					"u": 0,
+					"v": 182,
+					"w": 48,
+					"h": 7,
+					"advancement": "kubejs:fairytale/p10"
+				},
+				{
+					"x": 57,
+					"y": 68,
+					"u": 49,
+					"v": 182,
+					"w": 25,
+					"h": 3,
+					"advancement": "kubejs:fairytale/p11"
+				},
+				{
+					"x": 18,
+					"y": 31,
+					"u": 75,
+					"v": 182,
+					"w": 28,
+					"h": 35,
+					"advancement": "kubejs:fairytale/p12"
+				},
+				{
+					"x": 22,
+					"y": 18,
+					"u": 104,
+					"v": 182,
+					"w": 21,
+					"h": 6,
+					"advancement": "kubejs:fairytale/p13"
+				},
+				{
+					"x": 52,
+					"y": 22,
+					"u": 126,
+					"v": 182,
+					"w": 30,
+					"h": 8,
+					"advancement": "kubejs:fairytale/p14"
+				},
+				{
+					"x": 88,
+					"y": 21,
+					"u": 157,
+					"v": 182,
+					"w": 52,
+					"h": 7,
+					"advancement": "kubejs:fairytale/p15"
+				},
+				{
+					"x": 150,
+					"y": 25,
+					"u": 210,
+					"v": 182,
+					"w": 23,
+					"h": 6,
+					"advancement": "kubejs:fairytale/p16"
+				},
+				{
+					"x": 181,
+					"y": 17,
+					"u": 0,
+					"v": 218,
+					"w": 27,
+					"h": 10,
+					"advancement": "kubejs:fairytale/p17"
+				}
+			],
+			"places": [
+				{
+					"x": 28,
+					"y": 96,
+					"u": 0,
+					"v": 129,
+					"w": 16,
+					"h": 13,
+					"advancement": "kubejs:fairytale/p01",
+					"hit": [
+						28,
+						100,
+						13,
+						9
+					],
+					"name": "The Ferrous Wroughtnaut",
+					"number": 1,
+					"entry": "bosses/story_p01"
+				},
+				{
+					"x": 56,
+					"y": 89,
+					"u": 17,
+					"v": 129,
+					"w": 16,
+					"h": 14,
+					"advancement": "kubejs:fairytale/p02",
+					"hit": [
+						56,
+						93,
+						13,
+						10
+					],
+					"name": "The Frostmaw",
+					"number": 2,
+					"entry": "bosses/story_p02"
+				},
+				{
+					"x": 86,
+					"y": 101,
+					"u": 34,
+					"v": 129,
+					"w": 15,
+					"h": 12,
+					"advancement": "kubejs:fairytale/p03",
+					"hit": [
+						87,
+						105,
+						11,
+						8
+					],
+					"name": "Umvuthi",
+					"number": 3,
+					"entry": "bosses/story_p03"
+				},
+				{
+					"x": 135,
+					"y": 100,
+					"u": 50,
+					"v": 129,
+					"w": 16,
+					"h": 13,
+					"advancement": "kubejs:fairytale/p04",
+					"hit": [
+						135,
+						104,
+						13,
+						9
+					],
+					"name": "Sir Pumpkinhead",
+					"number": 4,
+					"entry": "bosses/story_p04"
+				},
+				{
+					"x": 168,
+					"y": 94,
+					"u": 67,
+					"v": 129,
+					"w": 12,
+					"h": 14,
+					"advancement": "kubejs:fairytale/p05",
+					"hit": [
+						168,
+						98,
+						9,
+						10
+					],
+					"name": "The Dead King",
+					"number": 5,
+					"entry": "bosses/story_p05"
+				},
+				{
+					"x": 204,
+					"y": 102,
+					"u": 80,
+					"v": 129,
+					"w": 15,
+					"h": 15,
+					"advancement": "kubejs:fairytale/p06",
+					"hit": [
+						205,
+						106,
+						11,
+						10
+					],
+					"name": "Captain Cornelia",
+					"number": 6,
+					"entry": "bosses/story_p06"
+				},
+				{
+					"x": 205,
+					"y": 55,
+					"u": 96,
+					"v": 129,
+					"w": 12,
+					"h": 15,
+					"advancement": "kubejs:fairytale/p07",
+					"hit": [
+						203,
+						59,
+						11,
+						11
+					],
+					"name": "The Twilight Lich",
+					"number": 7,
+					"entry": "bosses/story_p07"
+				},
+				{
+					"x": 173,
+					"y": 51,
+					"u": 109,
+					"v": 129,
+					"w": 13,
+					"h": 15,
+					"advancement": "kubejs:fairytale/p08",
+					"hit": [
+						172,
+						55,
+						11,
+						11
+					],
+					"name": "The Night Lich",
+					"number": 8,
+					"entry": "bosses/story_p08"
+				},
+				{
+					"x": 139,
+					"y": 63,
+					"u": 123,
+					"v": 129,
+					"w": 15,
+					"h": 15,
+					"advancement": "kubejs:fairytale/p09",
+					"hit": [
+						140,
+						67,
+						11,
+						10
+					],
+					"name": "The Sandworm",
+					"number": 9,
+					"entry": "bosses/story_p09"
+				},
+				{
+					"x": 82,
+					"y": 58,
+					"u": 139,
+					"v": 129,
+					"w": 16,
+					"h": 12,
+					"advancement": "kubejs:fairytale/p10",
+					"hit": [
+						82,
+						62,
+						13,
+						8
+					],
+					"name": "The Ancient Remnant",
+					"number": 10,
+					"entry": "bosses/story_p10"
+				},
+				{
+					"x": 43,
+					"y": 61,
+					"u": 156,
+					"v": 129,
+					"w": 16,
+					"h": 12,
+					"advancement": "kubejs:fairytale/p11",
+					"hit": [
+						44,
+						65,
+						12,
+						7
+					],
+					"name": "The Leviathan",
+					"number": 11,
+					"entry": "bosses/story_p11"
+				},
+				{
+					"x": 11,
+					"y": 18,
+					"u": 173,
+					"v": 129,
+					"w": 14,
+					"h": 13,
+					"advancement": "kubejs:fairytale/p12",
+					"hit": [
+						11,
+						22,
+						11,
+						9
+					],
+					"name": "The Netherite Monstrosity",
+					"number": 12,
+					"entry": "bosses/story_p12"
+				},
+				{
+					"x": 40,
+					"y": 10,
+					"u": 188,
+					"v": 129,
+					"w": 15,
+					"h": 14,
+					"advancement": "kubejs:fairytale/p13",
+					"hit": [
+						41,
+						14,
+						11,
+						9
+					],
+					"name": "The Underworld Knight",
+					"number": 13,
+					"entry": "bosses/story_p13"
+				},
+				{
+					"x": 79,
+					"y": 19,
+					"u": 204,
+					"v": 129,
+					"w": 14,
+					"h": 15,
+					"advancement": "kubejs:fairytale/p14",
+					"hit": [
+						79,
+						23,
+						11,
+						10
+					],
+					"name": "The Void Blossom",
+					"number": 14,
+					"entry": "bosses/story_p14"
+				},
+				{
+					"x": 139,
+					"y": 14,
+					"u": 219,
+					"v": 129,
+					"w": 13,
+					"h": 14,
+					"advancement": "kubejs:fairytale/p15",
+					"hit": [
+						140,
+						18,
+						9,
+						9
+					],
+					"name": "The Wither",
+					"number": 15,
+					"entry": "bosses/story_p15"
+				},
+				{
+					"x": 173,
+					"y": 19,
+					"u": 233,
+					"v": 129,
+					"w": 12,
+					"h": 13,
+					"advancement": "kubejs:fairytale/p16",
+					"hit": [
+						172,
+						23,
+						10,
+						10
+					],
+					"name": "The Harbinger",
+					"number": 16,
+					"entry": "bosses/story_p16"
+				},
+				{
+					"x": 206,
+					"y": 8,
+					"u": 0,
+					"v": 145,
+					"w": 16,
+					"h": 12,
+					"advancement": "kubejs:fairytale/p17",
+					"hit": [
+						206,
+						12,
+						13,
+						8
+					],
+					"name": "The Ender Dragon",
+					"number": 17,
+					"entry": "bosses/story_p17"
+				}
+			]
+		},
+		{
+			"type": "patchouli:text",
+			"text": "The road joins the 17 story bosses in the order the story takes them, from the camp at the bottom left to the dragon at the top right.",
+			"title": "Map of Elderwyn"
+		},
+		{
+			"type": "patchouli:text",
+			"text": "When you beat a boss, its place is painted in, a red flag goes up and the road to it turns red.$(br2)Point at a place to see its boss. Click it to open that boss's page.$(br2)The map shows the order, not where these places are in your world. Every world is different."
+		}
+	]
+}
