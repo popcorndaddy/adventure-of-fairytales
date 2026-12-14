@@ -1,0 +1,18 @@
+{
+ "name": "How Bees Do It",
+ "icon": "minecraft:bee_nest",
+ "category": "mysticalbees:garden",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(bold)Any bee$() counts, vanilla or Productive Bees.$(li)$(bold)Two visits$() make a crop Thriving.$(li)The $(l:mysticalbees:pollination/matching)matching bee$(/l) for that crop does it in $(bold)one visit$().$(li)Bees only visit crops that are $(bold)at least half grown$().$(li)A visit to a Thriving crop with less than half its time left starts its 10 minutes again.",
+   "title": "Visits"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "A crop next to a $(item)Cross Stake$() works the way the $(l:mysticalbees:cross/stake)Cross Stake$(/l) entry says, and does not become Thriving.",
+   "title": "Cross Stakes"
+  }
+ ]
+}

@@ -11,6 +11,11 @@
   },
   {
    "type": "patchouli:text",
+   "text": "$(li)Thriving lasts: 10 min (12000 ticks)$(li)Visit points needed: 2$(li)Matching bee: 2 points, any other bee: 1$(li)Variety: 3 kinds within 4 blocks, lasts 2x as long$(li)Extra growth stage: 50%$(li)Extra essence: 10%",
+   "title": "Thriving Crops"
+  },
+  {
+   "type": "patchouli:text",
    "text": "$(li)Stake range: 3 blocks$(li)Charged: 2 visits$(li)Warding: 3 visits$(li)Sovereign: 4 visits$(li)Armor: 12 dmg, 5 blocks, 6 s$(li)Sword/bow: 12 dmg, 4 blocks, 3 s",
    "title": "Crosses and Gear"
   },

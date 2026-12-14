@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "$(li)Look at a crop with $(item)Jade$() to see which bee pollinated it, and how many visits a cross has.$(li)Type $(item)mystical bees$() in JEI's search bar to list everything this mod adds.$(li)Keep beehives within 6 blocks of the crops you want pollinated.",
+   "text": "$(li)Look at a crop with $(item)Jade$() to see whether it is $(l:mysticalbees:garden/thriving)Thriving$(/l), which bee pollinated it, and how many visits a cross has.$(li)Type $(item)mystical bees$() in JEI's search bar to list everything this mod adds.$(li)Keep beehives within 6 blocks of the crops you want pollinated.",
    "title": "Good to Know"
   },
   {

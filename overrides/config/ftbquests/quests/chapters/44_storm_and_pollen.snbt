@@ -556,6 +556,33 @@
 			shape: "diamond"
 			size: 1.5d
 		}
+		{
+			dependencies: ["52D017E07FC10D0F"]
+			description: ["Bees that visit a crop twice make it Thriving for 10 minutes: it grows faster, and a Mystical Agriculture crop can drop extra essence. The bee that matches the crop does it in one visit. Look for the small purple shimmer, or check a crop with Jade. Tick this once you've seen one."]
+			icon: "minecraft:wheat"
+			id: "6B2E5DEEA9A94C78"
+			rewards: [
+				{
+					count: 4
+					id: "2AFEAF2478C813CC"
+					item: "productivebees:honey_treat"
+					type: "item"
+				}
+				{
+					id: "5C8D69304AEE0F03"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [{
+				id: "2D747A963C1E455A"
+				type: "checkmark"
+			}]
+			title: "A Thriving Crop"
+			x: 1.0d
+			y: 1.5d
+			shape: "circle"
+		}
 	]
 	subtitle: ["Mystical Bees, from the first pollen to the storm."]
 	title: "Storm and Pollen"

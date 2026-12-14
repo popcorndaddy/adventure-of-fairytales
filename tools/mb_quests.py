@@ -77,6 +77,7 @@ out = ['{', '\tdefault_hide_dependency_lines: false', '\tdefault_quest_shape: ""
        '\tgroup: "0367FDC07E543102"', f'\ticon: "{MB}stormforged_sword"', f'\tid: "{nid()}"', '\torder_index: 9',
        '\tquest_links: [ ]', '\tquests: [']
 prev = None
+first = None
 LIVE = [q for q in QUESTS if q is not REMOVED]
 i = -1
 for entry in QUESTS:
@@ -107,6 +108,20 @@ for entry in QUESTS:
     if last: q.append('\t\t\tsize: 1.5d')
     q.append('\t\t}')
     out += q; prev = qid
+    if first is None: first = qid
+# Side quest added in 1.2.0. Its ids are drawn after every other quest's, so no existing quest's id moves.
+# It hangs off the first quest, shown just below the start of the line.
+SIDE = ("A Thriving Crop", "minecraft:wheat",
+        "Bees that visit a crop twice make it Thriving for 10 minutes: it grows faster, and a Mystical Agriculture crop can drop extra essence. "
+        "The bee that matches the crop does it in one visit. Look for the small purple shimmer, or check a crop with Jade. Tick this once you've seen one.",
+        ("productivebees:honey_treat", 4), 60)
+title, icon, desc, (ritem, rcount), xp = SIDE
+out += ['\t\t{', f'\t\t\tdependencies: ["{first}"]', f'\t\t\tdescription: ["{esc(desc)}"]', f'\t\t\ticon: "{icon}"', f'\t\t\tid: "{nid()}"',
+        '\t\t\trewards: [',
+        '\t\t\t\t{', f'\t\t\t\t\tcount: {rcount}', f'\t\t\t\t\tid: "{nid()}"', f'\t\t\t\t\titem: "{ritem}"', '\t\t\t\t\ttype: "item"', '\t\t\t\t}',
+        '\t\t\t\t{', f'\t\t\t\t\tid: "{nid()}"', '\t\t\t\t\ttype: "xp"', f'\t\t\t\t\txp: {xp}', '\t\t\t\t}', '\t\t\t]',
+        '\t\t\ttasks: [{', f'\t\t\t\tid: "{nid()}"', '\t\t\t\ttype: "checkmark"', '\t\t\t}]',
+        f'\t\t\ttitle: "{esc(title)}"', '\t\t\tx: 1.0d', '\t\t\ty: 1.5d', '\t\t\tshape: "circle"', '\t\t}']
 out += ['\t]', '\tsubtitle: ["Mystical Bees, from the first pollen to the storm."]', '\ttitle: "Storm and Pollen"', '}']
 open(os.path.join(CH, FN + '.snbt'), 'w').write('\n'.join(out) + '\n')
-print(len(LIVE), 'quests ->', FN)
+print(len(LIVE) + 1, 'quests ->', FN)

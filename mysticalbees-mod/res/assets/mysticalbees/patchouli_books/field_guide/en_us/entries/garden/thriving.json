@@ -1,0 +1,23 @@
+{
+ "name": "What Thriving Is",
+ "icon": "minecraft:wheat",
+ "category": "mysticalbees:garden",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "A crop that bees have visited enough becomes $(bold)Thriving$(). A small $(#7a4fd0)purple shimmer$() rises from it now and then.$(br2)While it is Thriving, a crop:$(li)grows about $(bold)half again as fast$() (each time it grows, a 50% chance of one extra stage)$(li)has a $(bold)10%$() chance of one extra essence when you harvest it fully grown",
+   "title": "Thriving"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Thriving lasts $(bold)10 minutes$() after the last bee visit. Bees come back before it runs out, and their visit starts the 10 minutes again. When it runs out the crop is simply $(bold)Healthy$() again: it grows and drops exactly as it would without this mod.$(br2)Nothing in this mod ever makes a crop grow slower or drop less.",
+   "title": "How Long It Lasts"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Look at a crop with $(item)Jade$() to see its state:$(li)$(bold)Thriving: 7 min left$() means it is Thriving for that long$(li)$(bold)Healthy$() means one more bee visit (or two) can make it Thriving",
+   "title": "Checking a Crop"
+  }
+ ]
+}

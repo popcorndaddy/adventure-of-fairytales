@@ -59,11 +59,12 @@ L = lambda e, t: f"$(l:mysticalbees:{e}){t}$(/l)"
 # =====================================================================================
 cat("start", "Getting Started", "What this mod adds, how it fits together, and where to begin.", MB + "bloom_pollen", 0)
 cat("pollination", "Bees on Crops", "How bees pollinate Mystical Agriculture crops and what that gives you.", MA + "inferium_seeds", 1)
-cat("cross", "Cross-Pollination", "The Cross Stake and the three special pollens it makes.", MB + "cross_stake", 2)
-cat("cultivars", "Cultivars", "Four new crops, their bees, and what their combs give.", MA + "stormbloom_seeds", 3)
-cat("bees", "New Bees", "Every bee this mod adds and how to breed it.", 'productivebees:spawn_egg_configurable_bee{EntityTag:{type:"mysticalbees:stormbloom"}}', 4)
-cat("stormforged", "Stormforged", "The end goal: building and using the Stormforged gear.", MB + "stormforged_chestplate", 5)
-cat("reference", "Reference", "Numbers, settings and the self-test command.", "minecraft:writable_book", 6)
+cat("garden", "Thriving Crops", "How bee visits make crops grow faster and give more essence.", "minecraft:wheat", 2)
+cat("cross", "Cross-Pollination", "The Cross Stake and the three special pollens it makes.", MB + "cross_stake", 3)
+cat("cultivars", "Cultivars", "Four new crops, their bees, and what their combs give.", MA + "stormbloom_seeds", 4)
+cat("bees", "New Bees", "Every bee this mod adds and how to breed it.", 'productivebees:spawn_egg_configurable_bee{EntityTag:{type:"mysticalbees:stormbloom"}}', 5)
+cat("stormforged", "Stormforged", "The end goal: building and using the Stormforged gear.", MB + "stormforged_chestplate", 6)
+cat("reference", "Reference", "Numbers, settings and the self-test command.", "minecraft:writable_book", 7)
 
 # ---------------------------------------------------------------- Getting Started
 entry("start", "welcome", "Welcome", MB + "bloom_pollen", 0, [
@@ -90,7 +91,7 @@ entry("start", "roadmap", "Your Road Ahead", MB + "stormforged_sword", 1, [
 ])
 
 entry("start", "tips", "Helpful Tips", "minecraft:spyglass", 2, [
-    text("$(li)Look at a crop with $(item)Jade$() to see which bee pollinated it, and how many visits a cross has."
+    text("$(li)Look at a crop with $(item)Jade$() to see whether it is " + L("garden/thriving", "Thriving") + ", which bee pollinated it, and how many visits a cross has."
          "$(li)Type $(item)mystical bees$() in JEI's search bar to list everything this mod adds."
          "$(li)Keep beehives within 6 blocks of the crops you want pollinated.", "Good to Know"),
     text("$(li)Bees only visit crops that are $(bold)at least half grown$()."
@@ -113,6 +114,41 @@ entry("pollination", "how", "Pollination", "minecraft:bee_nest", 0, [
          "$(li)A pollination mark lasts $(bold)3 Minecraft days$(), then fades."
          "$(br2)"
          "One visit is all a normal bonus needs. Only crosses need more.", "Details"),
+])
+
+# ---------------------------------------------------------------- Thriving Crops
+entry("garden", "thriving", "What Thriving Is", "minecraft:wheat", 0, [
+    text("A crop that bees have visited enough becomes $(bold)Thriving$(). A small $(#7a4fd0)purple shimmer$() rises from it now and then.$(br2)"
+         "While it is Thriving, a crop:"
+         "$(li)grows about $(bold)half again as fast$() (each time it grows, a 50% chance of one extra stage)"
+         "$(li)has a $(bold)10%$() chance of one extra essence when you harvest it fully grown", "Thriving"),
+    text("Thriving lasts $(bold)10 minutes$() after the last bee visit. Bees come back before it runs out, and their visit starts the 10 minutes again. "
+         "When it runs out the crop is simply $(bold)Healthy$() again: it grows and drops exactly as it would without this mod.$(br2)"
+         "Nothing in this mod ever makes a crop grow slower or drop less.", "How Long It Lasts"),
+    text("Look at a crop with $(item)Jade$() to see its state:"
+         "$(li)$(bold)Thriving: 7 min left$() means it is Thriving for that long"
+         "$(li)$(bold)Healthy$() means one more bee visit (or two) can make it Thriving", "Checking a Crop"),
+])
+entry("garden", "bees", "How Bees Do It", "minecraft:bee_nest", 1, [
+    text("$(li)$(bold)Any bee$() counts, vanilla or Productive Bees."
+         "$(li)$(bold)Two visits$() make a crop Thriving."
+         "$(li)The " + L("pollination/matching", "matching bee") + " for that crop does it in $(bold)one visit$()."
+         "$(li)Bees only visit crops that are $(bold)at least half grown$()."
+         "$(li)A visit to a Thriving crop with less than half its time left starts its 10 minutes again.", "Visits"),
+    text("A crop next to a $(item)Cross Stake$() works the way the " + L("cross/stake", "Cross Stake") + " entry says, and does not become Thriving.", "Cross Stakes"),
+])
+entry("garden", "variety", "Mixing Crops", MA + "inferium_seeds", 2, [
+    text("Bees like a varied garden. When a crop has $(bold)3 or more different kinds$() of crop within $(bold)4 blocks$() "
+         "of it (counting itself, one block up or down included), its Thriving lasts $(bold)twice as long$(): 20 minutes instead of 10.$(br2)"
+         "Different Mystical Agriculture crops count as different kinds, and so do wheat, carrots and the other vanilla crops.", "Variety"),
+])
+entry("garden", "vanilla", "Vanilla Crops", "minecraft:carrot", 3, [
+    text("Bees also tend $(item)wheat, carrots, potatoes, beetroot$(), and $(item)melon and pumpkin stems$().$(br2)"
+         "Two visits make one grow faster for 10 minutes, like a Thriving Mystical Agriculture crop. "
+         "They don't give extra essence, since they have none, and Jade shows them as $(bold)Pollinated$().", "Everyday Crops"),
+    text("Bees leave fully grown vanilla crops alone.$(br2)"
+         "Other mods' crops can join in: add them to the block tag $(bold)mysticalbees:bee_tended_crops$() with a datapack or KubeJS. "
+         "This can be switched off with $(bold)vanillaCrops$() in the config.", "More Crops"),
 ])
 
 entry("pollination", "bloom", "Bloom Pollen", MB + "bloom_pollen", 1, [
@@ -377,6 +413,8 @@ entry("stormforged", "arrows", "Charges & Arrows", MB + "stormcharged_arrow", 10
 entry("reference", "numbers", "All the Numbers", "minecraft:clock", 0, [
     text("$(li)Bee search range: 6 blocks$(li)Hover time: 2 s$(li)Rest between visits: 30 s"
          "$(li)Mark lasts: 3 days$(li)Bloom Pollen: 25% / 40%$(li)Matching: 45% to 25%", "Pollination"),
+    text("$(li)Thriving lasts: 10 min (12000 ticks)$(li)Visit points needed: 2$(li)Matching bee: 2 points, any other bee: 1"
+         "$(li)Variety: 3 kinds within 4 blocks, lasts 2x as long$(li)Extra growth stage: 50%$(li)Extra essence: 10%", "Thriving Crops"),
     text("$(li)Stake range: 3 blocks$(li)Charged: 2 visits"
          "$(li)Warding: 3 visits$(li)Sovereign: 4 visits"
          "$(li)Armor: 12 dmg, 5 blocks, 6 s$(li)Sword/bow: 12 dmg, 4 blocks, 3 s", "Crosses and Gear"),
