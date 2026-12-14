@@ -41,4 +41,31 @@ public class ForgeEvents {
     public void onReload(AddReloadListenerEvent e) {
         e.addListener(new BeeMatches());
     }
+
+    /**
+     * Old worlds: the Thunder Bell (removed in 1.2.0) turns into a vanilla bell, and the Cross Stake (phase 2)
+     * turns into the Garden Post. The post keeps the stake's part and facing properties, so placed stakes keep their shape.
+     */
+    @SubscribeEvent
+    public void onMissingItems(net.minecraftforge.registries.MissingMappingsEvent e) {
+        for (net.minecraftforge.registries.MissingMappingsEvent.Mapping<net.minecraft.world.item.Item> m
+                : e.getMappings(net.minecraft.core.registries.Registries.ITEM, MysticalBees.MODID)) {
+            String id = remapTarget(m.getKey().getPath());
+            if (id == null) continue;
+            m.remap(id.equals("bell") ? net.minecraft.world.item.Items.BELL : MysticalBees.GARDEN_POST_ITEM.get());
+        }
+        for (net.minecraftforge.registries.MissingMappingsEvent.Mapping<net.minecraft.world.level.block.Block> m
+                : e.getMappings(net.minecraft.core.registries.Registries.BLOCK, MysticalBees.MODID)) {
+            if ("garden_post".equals(remapTarget(m.getKey().getPath()))) m.remap(MysticalBees.GARDEN_POST.get());
+        }
+    }
+
+    /** What a removed id becomes ("bell", "garden_post"), or null when it isn't one this mod remaps. */
+    public static String remapTarget(String oldPath) {
+        return switch (oldPath) {
+            case "thunder_bell" -> "bell";
+            case "cross_stake" -> "garden_post";
+            default -> null;
+        };
+    }
 }

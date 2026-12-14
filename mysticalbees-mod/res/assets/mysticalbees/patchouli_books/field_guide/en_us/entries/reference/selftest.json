@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Operators can type $(bold)/mysticalbees selftest$() in a world with cheats on.$(br2)It builds a small test setup in the air above you and checks every item, recipe, bee, crop, cross and Stormforged ability."
+   "text": "Operators can type $(bold)/mysticalbees selftest$() in a world with cheats on.$(br2)It builds a small test setup in the air above you and checks every item, recipe, bee, crop, charm, cross and Stormforged ability."
   },
   {
    "type": "patchouli:text",

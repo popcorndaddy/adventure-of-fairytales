@@ -15,7 +15,7 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)The sword's hits chain lightning to nearby hostiles. So do $(l:gear/stormforged#stormcharged_arrow)Stormcharged Arrows$(/l) fired from the longbow.$(li)The lightning never touches players, pets or villagers.$(br2)A $(l:gear/stormforged#stormcharged_arrow)Thunder Bell$(/l) throws back every hostile around you and stings the closest. It is cheap to make."
+			"text": "$(li)The sword's hits chain lightning to nearby hostiles. So do $(l:gear/stormforged#stormcharged_arrow)Stormcharged Arrows$(/l) fired from the longbow.$(li)The lightning never touches players, pets or villagers."
 		},
 		{
 			"type": "patchouli:spotlight",
@@ -34,7 +34,6 @@
 		{
 			"type": "patchouli:crafting",
 			"recipe": "mysticalbees:stormcharged_arrow",
-			"recipe2": "mysticalbees:thunder_bell",
 			"anchor": "stormcharged_arrow"
 		},
 		{
@@ -52,7 +51,6 @@
 		"mysticalbees:stormforged_leggings": 0,
 		"mysticalbees:stormforged_boots": 0,
 		"mysticalbees:stormforged_sword": 0,
-		"mysticalbees:stormforged_bow": 0,
-		"mysticalbees:thunder_bell": 0
+		"mysticalbees:stormforged_bow": 0
 	}
 }

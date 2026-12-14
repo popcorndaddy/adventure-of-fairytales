@@ -15,45 +15,44 @@ def nid():
 def esc(s): return s.replace('\\', '\\\\').replace('"', '\\"')
 MB, MA = 'mysticalbees:', 'mysticalagriculture:'
 # title, icon, [(task item, count)], description, (reward item, count), xp
+REMOVED = None  # a removed quest with one task: its 4 ids are still drawn so every later id stays the same
 QUESTS = [
  ("Bloom Pollen", MB+"bloom_pollen", [(MB+"bloom_pollen", 4)],
   "Plain bees that pollinate Inferium crops sometimes leave Bloom Pollen at harvest. Keep a hive within 6 blocks of the crops.",
   ("productivebees:honey_treat", 8), 80),
  ("Honeybloom", MA+"honeybloom_seeds", [(MA+"honeybloom_seeds", 1)],
-  "Infuse Inferium seeds with Bloom Pollen, honeycomb and Prudentium. Plain bees on Honeybloom leave Bloom Pollen more often.",
+  "Plant Inferium next to a flower crop and keep both Thriving: a bee that visits one, then the other, can drop a Honeybloom seed. You can also infuse Inferium seeds with Bloom Pollen, honeycomb and Prudentium.",
   (MA+"inferium_essence", 32), 100),
  ("The Honeybloom Bee", MB+"nursery_wax", [(MB+"nursery_wax", 4)],
   "Breed an Inferium Bee with a Mason Bee and give it a Honeybloom Flower. Its combs spin into Nursery Wax.",
   ("minecraft:honeycomb_block", 4), 120),
- ("The Cross Stake", MB+"cross_stake", [(MB+"cross_stake", 1)],
-  "Plant it among crops. Within 3 blocks, only the one bee a cross needs may visit, and it must come back more than once.",
+ ("Hang a Charm", MB+"garden_post", [(MB+"garden_post", 1)],
+  "Craft a Garden Post and hang a charm on it, such as a Honeycomb Wreath. The charm helps every crop within 3 blocks of the post and never wears out.",
   ("minecraft:copper_block", 4), 120),
- ("Charged Pollen", MB+"charged_pollen", [(MB+"charged_pollen", 2)],
-  "A Redstone Bee on Iron crops near a Cross Stake. Two visits each, then harvest them grown.",
-  ("minecraft:redstone_block", 4), 150),
  ("Stormbloom", MA+"stormbloom_seeds", [(MA+"stormbloom_seeds", 1)],
-  "Infuse Redstone seeds with Charged Pollen, Bloom Pollen, Iron and Imperium essence.",
+  "Plant Air and Redstone crops side by side and let bees make both Thriving. A bee that visits one, then the other, can drop a Stormbloom seed between them.",
+  ("minecraft:redstone_block", 4), 150),
+ ("Charged Pollen", MB+"charged_pollen", [(MB+"charged_pollen", 2)],
+  "Thriving Stormbloom crops can drop Charged Pollen at harvest. Hang it on a Garden Post near Air and Redstone to cross more Stormbloom.",
   (MA+"fertilized_essence", 8), 180),
  ("The Storm Bee", MB+"storm_resin", [(MB+"storm_resin", 4)],
   "Breed an Iron Bee with a Redstone Bee and give it a Stormbloom Flower. Its combs spin into Storm Resin.",
   ("minecraft:lightning_rod", 2), 200),
- ("Thunder Bell", MB+"thunder_bell", [(MB+"thunder_bell", 1)],
-  "Ring it to throw back every hostile mob around you and shock the closest ones. Cheap to make, and worth carrying.",
-  (MB+"storm_charge", 4), 200),
- ("Warding Pollen", MB+"warding_pollen", [(MB+"warding_pollen", 2)],
-  "An Amethyst Bee on Obsidian crops near a Cross Stake. Three visits each.",
-  ("minecraft:amethyst_block", 4), 250),
+ REMOVED,  # was the Thunder Bell quest (item removed in 1.2.0); its ids stay reserved so later quests keep players' progress
  ("Wardlace", MA+"wardlace_seeds", [(MA+"wardlace_seeds", 1)],
-  "Infuse Obsidian seeds with Warding Pollen, Bloom Pollen, amethyst and Imperium essence.",
+  "Plant Iron and Obsidian crops side by side and keep both Thriving. A bee that visits one, then the other, can drop a Wardlace seed between them.",
+  ("minecraft:amethyst_block", 4), 250),
+ ("Warding Pollen", MB+"warding_pollen", [(MB+"warding_pollen", 2)],
+  "Thriving Wardlace crops can drop Warding Pollen at harvest. Hang it on a Garden Post near Iron and Obsidian to cross more Wardlace.",
   (MA+"prudentium_essence", 16), 300),
  ("The Ward Bee", MB+"ward_resin", [(MB+"ward_resin", 4)],
   "Breed an Amethyst Bee with an Obsidian Bee and give it a Wardlace Flower. Its combs spin into Ward Resin.",
   ("minecraft:crying_obsidian", 4), 300),
- ("Sovereign Pollen", MB+"sovereign_pollen", [(MB+"sovereign_pollen", 1)],
-  "A Storm Bee on Wardlace crops near a Cross Stake. Four visits each. The rarest pollen there is.",
-  ("minecraft:gold_block", 2), 400),
  ("Crownflower", MA+"crownflower_seeds", [(MA+"crownflower_seeds", 1)],
-  "Infuse Wardlace seeds with Sovereign Pollen, Stormbloom and Supremium essence, Ward Resin and Bloom Pollen.",
+  "Plant Stormbloom and Wardlace side by side and keep both Thriving. A bee that visits one, then the other, can drop a Crownflower seed between them.",
+  ("minecraft:gold_block", 2), 400),
+ ("Sovereign Pollen", MB+"sovereign_pollen", [(MB+"sovereign_pollen", 1)],
+  "Thriving Crownflower crops can drop Sovereign Pollen at harvest. You need it for the Storm Core.",
   (MA+"tertium_essence", 16), 500),
  ("The Crown Bee", MB+"royal_resin", [(MB+"royal_resin", 2)],
   "Breed a Storm Bee with a Ward Bee and give it a Crownflower Flower. Its combs spin into Royal Resin.",
@@ -78,8 +77,16 @@ out = ['{', '\tdefault_hide_dependency_lines: false', '\tdefault_quest_shape: ""
        '\tgroup: "0367FDC07E543102"', f'\ticon: "{MB}stormforged_sword"', f'\tid: "{nid()}"', '\torder_index: 9',
        '\tquest_links: [ ]', '\tquests: [']
 prev = None
-for i, (title, icon, tasks, desc, (ritem, rcount), xp) in enumerate(QUESTS):
-    qid = nid(); last = i == len(QUESTS) - 1
+first = None
+LIVE = [q for q in QUESTS if q is not REMOVED]
+i = -1
+for entry in QUESTS:
+    if entry is REMOVED:
+        for _ in range(4): nid()
+        continue
+    i += 1
+    title, icon, tasks, desc, (ritem, rcount), xp = entry
+    qid = nid(); last = i == len(LIVE) - 1
     q = ['\t\t{']
     if prev: q.append(f'\t\t\tdependencies: ["{prev}"]')
     q += [f'\t\t\tdescription: ["{esc(desc)}"]', f'\t\t\ticon: "{icon}"', f'\t\t\tid: "{qid}"', '\t\t\trewards: [',
@@ -101,6 +108,34 @@ for i, (title, icon, tasks, desc, (ritem, rcount), xp) in enumerate(QUESTS):
     if last: q.append('\t\t\tsize: 1.5d')
     q.append('\t\t}')
     out += q; prev = qid
+    if first is None: first = qid
+# Side quest added in 1.2.0. Its ids are drawn after every other quest's, so no existing quest's id moves.
+# It hangs off the first quest, shown just below the start of the line.
+SIDE = ("A Thriving Crop", "minecraft:wheat",
+        "Bees that visit a crop twice make it Thriving for 10 minutes: it grows faster, and a Mystical Agriculture crop can drop extra essence. "
+        "The bee that matches the crop does it in one visit. Look for the small purple shimmer, or check a crop with Jade. Tick this once you've seen one.",
+        ("productivebees:honey_treat", 4), 60)
+title, icon, desc, (ritem, rcount), xp = SIDE
+side_start = len(out)
+out += ['\t\t{', f'\t\t\tdependencies: ["{first}"]', f'\t\t\tdescription: ["{esc(desc)}"]', f'\t\t\ticon: "{icon}"', f'\t\t\tid: "{nid()}"',
+        '\t\t\trewards: [',
+        '\t\t\t\t{', f'\t\t\t\t\tcount: {rcount}', f'\t\t\t\t\tid: "{nid()}"', f'\t\t\t\t\titem: "{ritem}"', '\t\t\t\t\ttype: "item"', '\t\t\t\t}',
+        '\t\t\t\t{', f'\t\t\t\t\tid: "{nid()}"', '\t\t\t\t\ttype: "xp"', f'\t\t\t\t\txp: {xp}', '\t\t\t\t}', '\t\t\t]',
+        '\t\t\ttasks: [{', f'\t\t\t\tid: "{nid()}"', '\t\t\t\ttype: "checkmark"', '\t\t\t}]',
+        f'\t\t\ttitle: "{esc(title)}"', '\t\t\tx: 1.0d', '\t\t\ty: 1.5d', '\t\t\tshape: "circle"', '\t\t}']
+side_qid = out[side_start + 4].split('"')[1]
+# Side quest added in phase 2 (Dec 2026). Its ids are drawn after "A Thriving Crop", so no earlier id moves.
+SIDE2 = ("Your First Hybrid", MB+"garden_post",
+         "Plant two different crops side by side and keep both Thriving. A bee that visits one and then the other can drop a new seed between them. "
+         "The Adventure Book and JEI list every pair that works. Tick this once a hybrid seed has dropped.",
+         ("productivebees:honey_treat", 8), 120)
+title, icon, desc, (ritem, rcount), xp = SIDE2
+out += ['\t\t{', f'\t\t\tdependencies: ["{side_qid}"]', f'\t\t\tdescription: ["{esc(desc)}"]', f'\t\t\ticon: "{icon}"', f'\t\t\tid: "{nid()}"',
+        '\t\t\trewards: [',
+        '\t\t\t\t{', f'\t\t\t\t\tcount: {rcount}', f'\t\t\t\t\tid: "{nid()}"', f'\t\t\t\t\titem: "{ritem}"', '\t\t\t\t\ttype: "item"', '\t\t\t\t}',
+        '\t\t\t\t{', f'\t\t\t\t\tid: "{nid()}"', '\t\t\t\t\ttype: "xp"', f'\t\t\t\t\txp: {xp}', '\t\t\t\t}', '\t\t\t]',
+        '\t\t\ttasks: [{', f'\t\t\t\tid: "{nid()}"', '\t\t\t\ttype: "checkmark"', '\t\t\t}]',
+        f'\t\t\ttitle: "{esc(title)}"', '\t\t\tx: 3.0d', '\t\t\ty: 1.5d', '\t\t\tshape: "circle"', '\t\t}']
 out += ['\t]', '\tsubtitle: ["Mystical Bees, from the first pollen to the storm."]', '\ttitle: "Storm and Pollen"', '}']
 open(os.path.join(CH, FN + '.snbt'), 'w').write('\n'.join(out) + '\n')
-print(len(QUESTS), 'quests ->', FN)
+print(len(LIVE) + 2, 'quests ->', FN)

@@ -1,0 +1,13 @@
+{
+ "name": "How Bees Do It",
+ "icon": "minecraft:bee_nest",
+ "category": "mysticalbees:garden",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(bold)Any bee$() counts, vanilla or Productive Bees.$(li)$(bold)Two visits$() make a crop Thriving.$(li)The $(l:mysticalbees:pollination/matching)matching bee$(/l) for that crop does it in $(bold)one visit$().$(li)Bees tend crops at $(bold)any age$(), so a crop can be Thriving from the day it is planted.$(li)A visit to a Thriving crop with less than half its time left starts its 10 minutes again.",
+   "title": "Visits"
+  }
+ ]
+}

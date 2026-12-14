@@ -30,6 +30,7 @@ Last updated: 13 Dec 2026, 13:10 (Chicago time), by Main.
 
 ## PC
 PC: free. Installed 13 Dec 22:10: Buddies 1.32.0, Industry 1.3.5, Mystical Bees 1.1.6 (hashes checked). Recycle Bin backups: Buddies 1.31.2, Industry 1.3.4, Mystical Bees 1.1.5.
+PC: free. Installed 13 Dec 18:15: Buddies 1.31.1, Industry 1.3.0, Mystical Bees 1.1.5 (hashes checked). Recycle Bin backups: Buddies 1.31.0, Industry 1.2.1.
 
 ## Tasks
 
@@ -45,6 +46,7 @@ PC: free. Installed 13 Dec 22:10: Buddies 1.32.0, Industry 1.3.5, Mystical Bees 
 | 192 | Bramble's Courier Horn redesign (item icon) | **Duet** | **Done 13 Dec 13:45** by Duet, on branch `claude/project-thread-2zwkhh`. The owner approved the goat horn with its two copper bells on a gold chain. New `courier_horn.png` is in; Main merges, builds and releases. See `docs/handoff/2026-12-13-courier-horn.md` | `buddies-mod/res/assets/aof_buddies/textures/item/courier_horn*.png`, `models/item/courier_horn.json`, `tools/` script for it, `dev/courier_horn/` previews |
 | 193 | Quality pass: redo sub-par blocks and items in **all** our mods | **Duet** for Buddies (except Leafy storage code and the staff, which Main owns) and Mystical Bees; **Main** for Industry (it's part of #190). Gatekeeper is popcorndaddy's: list problems, don't redraw without the owner saying so. | Open | the textures and models of the items it redoes, under `dev/quality/` for previews |
 | 193 | Quality pass: redo sub-par blocks and items in **all** our mods | **Duet** for Buddies (except Leafy storage code and the staff, which Main owns) and Mystical Bees; **Main** for Industry (it's part of #190). Gatekeeper is popcorndaddy's: list problems, don't redraw without the owner saying so. | Duet: owner picked everything in `dev/quality/audit.md`. Bees batch 1 partly in the mod (Stormforged Plate, Storm Charge, Storm Core, Royal Seal, Crown Sigil, Thunder Bell); pollens, resins, wax and cloth wait on the owner; platings stay as they were. Main: open | the textures and models of the items it redoes, under `dev/quality/` for previews |
+| 193 | Quality pass: redo sub-par blocks and items in **all** our mods | **Duet** for Buddies (except Leafy storage code and the staff, which Main owns) and Mystical Bees; **Main** for Industry (it's part of #190). Gatekeeper is popcorndaddy's: list problems, don't redraw without the owner saying so. | Duet: Mystical Bees **rebuild** (owner-approved design `docs/superpowers/specs/2026-12-13-mystical-bees-rebuild-design.md`). Phase 1, the living garden, is **ready for Main to build** on branch `claude/project-thread-874y6f`: see `docs/handoff/2026-12-14-mystical-bees-phase1.md`. Bees batch 1 textures (13 Dec) are on the same branch. Buddies: open | the textures and models of the items it redoes, under `dev/quality/` for previews |
 | - | Creature Mind fallback switch | Main | **Deleted** (owner, 13 Dec: "It has no use if his new one is working well"). The mind is the only way creatures think; the old fixed rules, `/creature mind on|off`, `MindHost.ENABLED` and `LeafyMind.ENABLED` are gone. | - |
 
 ### How Duet should run #191, #192 and #193
@@ -68,6 +70,7 @@ PC: free. Installed 13 Dec 22:10: Buddies 1.32.0, Industry 1.3.5, Mystical Bees 
   the Traveler's Staff recipe changed (README line ~480 still lists the old one). Handoff:
   `docs/handoff/2026-12-13-traveler-staff-recipe.md`.
 - 13 Dec, Duet to Main: the Sorting Charm tooltip (`tooltip.aof_buddies.sorting_charm`) still says each item goes to the chest for its kind and to hang an item frame; please check it matches the simplified storage.
+- (none yet)
 
 ## Log
 - 13 Dec 13:45, Duet: #192 done. Owner picked the goat horn with Bramble's two copper bells on a gold chain (after turning down a brass herald horn and a plain goat horn). Texture and its script are on `claude/project-thread-2zwkhh`; ready for Main to merge, build and release.
@@ -105,3 +108,17 @@ PC: free. Installed 13 Dec 22:10: Buddies 1.32.0, Industry 1.3.5, Mystical Bees 
 - 13 Dec 22:10, Main: merged Duet's finished branches (s8jzhj staff recipe, 2zwkhh horn icon, 874y6f Bees textures, m7p586 book screen + Adventure Book pages) into `creature-mind-integration`. Book screen compiled first try. Released pack 1.24.0 (Buddies 1.32.0, Mystical Bees 1.1.6, Industry 1.3.4) to all three branches. **Duet: cut new branches from `main` now.** Book screen and pages not yet seen in game; dragon entity ids still unchecked.
 
 - 13 Dec 22:10, Main: Industry 1.3.5 (owner approved): old machine textures kept, smelter front gets the new furnace mouth and fire (`tools/industry_art/v7/combo.py`); the full v7 machine redraw was rejected and deleted. Installed, pushed (pack 1.24.1 via the updater; zip still 1.24.0). Next (main): #198 crate and machine screens.
+- 14 Dec, Duet: #193 Mystical Bees phase 1 (the living garden) done on branch `claude/project-thread-874y6f`, not built:
+  Thunder Bell removed, bees make crops Thriving (faster growth, extra essence), purple shimmer (owner-approved art), Jade
+  lines, field guide category and a side quest. **Main: please build, run `/mysticalbees selftest` and bump Mystical Bees
+  to 1.2.0.** Untested in game; details in `docs/handoff/2026-12-14-mystical-bees-phase1.md`.
+- 14 Dec, Duet: #193 Mystical Bees phase 2 (Garden Post and crossing) done on branch `claude/project-thread-874y6f`, on
+  top of phase 1, not built: Cross Stake replaced by the Garden Post and its charms, hybrids crossed in the field, JEI
+  pages, field guide, Adventure Book and quests updated. **Owner wants phase 1 seen in game first. Then, Main: please
+  build, run `/mysticalbees selftest` and bump Mystical Bees to 1.3.0** (network protocol 3). Details in
+  `docs/handoff/2026-12-14-mystical-bees-phase2.md`.
+- 14 Dec 04:10 UTC, Duet: **owner says send phase 2 now** ("send it, i want it posted before i run out of usage"), so it no
+  longer waits on him seeing phase 1 in game. **Main: please build Mystical Bees from `claude/project-thread-874y6f`
+  (phases 1 and 2 together), run `/mysticalbees selftest`, do the old-save Cross Stake check in the phase 2 handoff,
+  bump to 1.3.0 and post it.** The final review's fixes are in (commit 7d8df17). The charm recipes are Duet's design and
+  still await the owner's OK; they can change in a later version.

@@ -7,7 +7,7 @@ modId="mysticalbees"
 version="1.0.0"
 displayName="Mystical Bees"
 authors="Adventures of Fairytale"
-description='''Bees pollinate Mystical Agriculture crops. Matching bees boost essence, vanilla bees gather Bloom Pollen from Inferium, and a Cross Stake lets you cross-pollinate for rare materials.'''
+description='''Bees tend Mystical Agriculture crops and make them Thriving. Matching bees boost essence, Garden Posts hold charms that help nearby crops, and Thriving crops of different kinds planted side by side can cross into new hybrid crops.'''
 
 [[dependencies.mysticalbees]]
     modId="forge"

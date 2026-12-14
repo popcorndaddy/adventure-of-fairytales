@@ -1,0 +1,83 @@
+{
+ "name": "The Garden Post",
+ "icon": "mysticalbees:garden_post",
+ "category": "mysticalbees:cross",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "A Garden Post holds $(bold)one charm$(). The charm helps every crop around the post for as long as it hangs there. Charms never wear out.",
+   "title": "What It's For"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:garden_post",
+   "text": "Place it on the ground. It stands $(bold)3 blocks tall$() and turns to face you."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(bold)Right-click$() with a charm to hang it.$(li)$(bold)Right-click$() with an empty hand to take it back.$(li)A post that already has a charm won't take a second one.$(li)Breaking the post drops the charm too.",
+   "title": "Using It"
+  },
+  {
+   "type": "patchouli:multiblock",
+   "name": "Its Reach",
+   "multiblock": {
+    "mapping": {
+     "T": "mysticalbees:garden_post[part=top,facing=south]",
+     "M": "mysticalbees:garden_post[part=middle,facing=south]",
+     "0": "mysticalbees:garden_post[part=bottom,facing=south]",
+     "C": "mysticalagriculture:inferium_crop[age=7]",
+     "F": "minecraft:farmland[moisture=7]",
+     "D": "minecraft:coarse_dirt"
+    },
+    "pattern": [
+     [
+      "       ",
+      "       ",
+      "       ",
+      "   T   ",
+      "       ",
+      "       ",
+      "       "
+     ],
+     [
+      "       ",
+      "       ",
+      "       ",
+      "   M   ",
+      "       ",
+      "       ",
+      "       "
+     ],
+     [
+      "CCCCCCC",
+      "CCCCCCC",
+      "CCCCCCC",
+      "CCC0CCC",
+      "CCCCCCC",
+      "CCCCCCC",
+      "CCCCCCC"
+     ],
+     [
+      "FFFFFFF",
+      "FFFFFFF",
+      "FFFFFFF",
+      "FFFDFFF",
+      "FFFFFFF",
+      "FFFFFFF",
+      "FFFFFFF"
+     ]
+    ],
+    "symmetrical": false
+   },
+   "enable_visualize": true,
+   "text": "The charm works on crops up to $(bold)3 blocks$() to each side (a 7x7 square), one block up or down."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(l:mysticalbees:cross/charms)Honeycomb Wreath$(/l): crops grow faster$(li)$(l:mysticalbees:cross/charms)Bloom Bundle$(/l): Thriving lasts longer$(li)$(l:mysticalbees:cross/charms)Essence Charms$(/l): more essence$(li)$(l:mysticalbees:cross/crossing)Hybrid pollens$(/l): crossing is more likely$(br2)JEI's $(bold)Garden Post Charms$() page lists them all with their numbers.",
+   "title": "The Charms"
+  }
+ ]
+}

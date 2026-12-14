@@ -35,10 +35,27 @@ public class MysticalBees {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, MODID);
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MODID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+    public static final DeferredRegister<net.minecraft.core.particles.ParticleType<?>> PARTICLES = DeferredRegister.create(Registries.PARTICLE_TYPE, MODID);
+    /** The sparkle a Thriving crop gives off (garden/GardenFx, client/ThriveGlintParticle). */
+    public static final RegistryObject<net.minecraft.core.particles.SimpleParticleType> THRIVE_GLINT =
+            PARTICLES.register("thrive_glint", () -> new net.minecraft.core.particles.SimpleParticleType(false) {});   // {}: the constructor is protected without Forge's access transformer
 
-    public static final RegistryObject<Block> CROSS_STAKE = BLOCKS.register("cross_stake", CrossStakeBlock::new);
-    public static final RegistryObject<Item> CROSS_STAKE_ITEM = ITEMS.register("cross_stake",
-            () -> new TipBlockItem(CROSS_STAKE.get(), new Item.Properties(), "tooltip.mysticalbees.cross_stake"));
+    public static final DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, MODID);
+
+    // The Garden Post and the charms that hang on it (garden/Charms).
+    public static final RegistryObject<Block> GARDEN_POST = BLOCKS.register("garden_post", com.aof.mysticalbees.garden.GardenPostBlock::new);
+    public static final RegistryObject<Item> GARDEN_POST_ITEM = ITEMS.register("garden_post",
+            () -> new TipBlockItem(GARDEN_POST.get(), new Item.Properties(), "tooltip.mysticalbees.garden_post"));
+    public static final RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<com.aof.mysticalbees.garden.GardenPostBlockEntity>> GARDEN_POST_BE =
+            BLOCK_ENTITIES.register("garden_post", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder
+                    .of(com.aof.mysticalbees.garden.GardenPostBlockEntity::new, GARDEN_POST.get()).build(null));
+    public static final RegistryObject<Item> HONEYCOMB_WREATH = ITEMS.register("honeycomb_wreath",
+            () -> new TipItem(new Item.Properties().stacksTo(16), "tooltip.mysticalbees.honeycomb_wreath"));
+    public static final RegistryObject<Item> BLOOM_BUNDLE = ITEMS.register("bloom_bundle",
+            () -> new TipItem(new Item.Properties().stacksTo(16), "tooltip.mysticalbees.bloom_bundle"));
+    /** Essence Charms, Inferium (tier 1) to Insanium (tier 6); Insanium only with Mystical Agradditions. */
+    public static final List<RegistryObject<Item>> ESSENCE_CHARMS = essenceCharms();
     public static final RegistryObject<Item> BLOOM_POLLEN = ITEMS.register("bloom_pollen",
             () -> new TipItem(new Item.Properties(), "tooltip.mysticalbees.bloom_pollen"));
     public static final RegistryObject<Item> CHARGED_POLLEN = ITEMS.register("charged_pollen",
@@ -93,11 +110,21 @@ public class MysticalBees {
             () -> new TipItem(new Item.Properties().rarity(Rarity.UNCOMMON), "tooltip.mysticalbees.storm_charge"));
     public static final RegistryObject<Item> STORMCHARGED_ARROW = ITEMS.register("stormcharged_arrow",
             () -> new com.aof.mysticalbees.storm.StormchargedArrowItem(new Item.Properties()));
-    public static final RegistryObject<Item> THUNDER_BELL = ITEMS.register("thunder_bell",
-            () -> new com.aof.mysticalbees.storm.ThunderBellItem(new Item.Properties()));
 
     private static RegistryObject<Item> simple(String name, Rarity r) {
         return ITEMS.register(name, () -> new TipItem(new Item.Properties().rarity(r), "tooltip.mysticalbees." + name));
+    }
+
+    private static List<RegistryObject<Item>> essenceCharms() {
+        List<RegistryObject<Item>> out = new java.util.ArrayList<>();
+        String[] tiers = {"inferium", "prudentium", "tertium", "imperium", "supremium", "insanium"};
+        Rarity[] rarity = {Rarity.COMMON, Rarity.COMMON, Rarity.UNCOMMON, Rarity.UNCOMMON, Rarity.RARE, Rarity.EPIC};
+        for (int t = 0; t < tiers.length; t++) {
+            if (t == 5 && !net.minecraftforge.fml.ModList.get().isLoaded("mysticalagradditions")) break;
+            Rarity r = rarity[t];
+            out.add(ITEMS.register(tiers[t] + "_charm", () -> new TipItem(new Item.Properties().stacksTo(16).rarity(r), "tooltip.mysticalbees.essence_charm")));
+        }
+        return List.copyOf(out);
     }
 
     private static RegistryObject<Item> plating(String name) {
@@ -140,13 +167,18 @@ public class MysticalBees {
         BLOCKS.register(bus);
         ITEMS.register(bus);
         TABS.register(bus);
+        BLOCK_ENTITIES.register(bus);
+        PARTICLES.register(bus);
         bus.addListener(this::setup);
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, MBConfig.SPEC);
         MinecraftForge.EVENT_BUS.register(new ForgeEvents());
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.GardenEvents.class);
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.GardenFx.class);
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormAbilities());
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormEffects());
         net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
                 () -> () -> { bus.addListener(com.aof.mysticalbees.client.ClientSetup::init); bus.addListener(com.aof.mysticalbees.client.ClientSetup::layers);
+                    bus.addListener(com.aof.mysticalbees.client.ClientSetup::particles); bus.addListener(com.aof.mysticalbees.client.ClientSetup::renderers);
                     bus.addListener(com.aof.mysticalbees.client.FieldGuideClient::setup); });
         // the Field Guide opens in the shared AOF book screen (Patchouli's own stays as the classic option)
         com.aof.mysticalbees.books.BookOpener.intercept(new net.minecraft.resources.ResourceLocation("mysticalbees", "field_guide"));

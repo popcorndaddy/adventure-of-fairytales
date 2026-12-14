@@ -1,0 +1,18 @@
+{
+ "name": "Vanilla Crops",
+ "icon": "minecraft:carrot",
+ "category": "mysticalbees:garden",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Bees also tend $(item)wheat, carrots, potatoes, beetroot$(), and $(item)melon and pumpkin stems$().$(br2)Two visits make one grow faster for 10 minutes, like a Thriving Mystical Agriculture crop. They don't give extra essence, since they have none, and Jade shows them as $(bold)Pollinated$().",
+   "title": "Everyday Crops"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Bees leave fully grown vanilla crops alone.$(br2)Other mods' crops can join in: add them to the block tag $(bold)mysticalbees:bee_tended_crops$() with a datapack or KubeJS. This can be switched off with $(bold)vanillaCrops$() in the config.",
+   "title": "More Crops"
+  }
+ ]
+}

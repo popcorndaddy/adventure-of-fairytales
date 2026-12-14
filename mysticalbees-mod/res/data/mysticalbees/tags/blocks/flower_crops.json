@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mysticalagriculture:nature_crop",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:dye_crop",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:mystical_flower_crop",
+      "required": false
+    }
+  ]
+}

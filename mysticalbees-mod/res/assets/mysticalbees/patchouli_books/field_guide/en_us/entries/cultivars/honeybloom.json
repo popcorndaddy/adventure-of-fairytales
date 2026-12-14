@@ -5,6 +5,11 @@
  "sortnum": 1,
  "pages": [
   {
+   "type": "patchouli:text",
+   "text": "Infuse the seeds (next page), or $(l:mysticalbees:cross/crossing)cross$(/l) Thriving $(item)Inferium$() with a Thriving flower crop such as Nature or Dye.",
+   "title": "Getting the Seeds"
+  },
+  {
    "type": "mysticalbees:infusion",
    "header": "Honeybloom Seeds",
    "center": "mysticalagriculture:inferium_seeds",

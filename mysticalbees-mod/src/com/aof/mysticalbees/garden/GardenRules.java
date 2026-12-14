@@ -1,0 +1,41 @@
+package com.aof.mysticalbees.garden;
+
+/**
+ * The rules for Thriving crops, kept free of Minecraft classes so they are unit-tested in
+ * tools/bench/javatest/GardenRulesTest.java. A crop is Healthy (Mystical Agriculture's normal behaviour)
+ * until bee visits give it enough points; then it is Thriving for a while. Bees only ever help.
+ */
+public final class GardenRules {
+    private GardenRules() {}
+
+    /** One crop's record: points gathered, the tick Thriving ends, and the tick of the last visit. */
+    public record Plot(int points, long until, long lastVisit) {
+        public boolean thriving(long now) { return until > now; }
+    }
+
+    /** Points one visit gives: a bee matching the crop gives 2, any other bee 1. */
+    public static int points(boolean matchingBee) { return matchingBee ? 2 : 1; }
+
+    /**
+     * Applies one visit. Points from a visit older than {@code duration} are forgotten first, points never
+     * go above {@code needed}, and reaching {@code needed} makes the crop Thriving until {@code now + duration}
+     * (a visit to a crop that is already Thriving extends it).
+     */
+    public static Plot visit(Plot old, int add, long now, long duration, int needed) {
+        int pts = (old == null || now - old.lastVisit() > duration) ? 0 : old.points();
+        long until = old == null ? 0 : old.until();
+        pts = Math.min(needed, pts + Math.max(0, add));
+        if (pts >= needed) until = Math.max(until, now + duration);
+        return new Plot(pts, until, now);
+    }
+
+    /** How long Thriving lasts: {@code base * multiplier} when enough different crop kinds grow nearby. */
+    public static long duration(long base, int distinctKinds, int kindsNeeded, double multiplier) {
+        return distinctKinds >= kindsNeeded ? Math.round(base * multiplier) : base;
+    }
+
+    /** Whether a bee should bother visiting: no record, not Thriving, or under half its time left. */
+    public static boolean wantsVisit(Plot p, long now, long duration) {
+        return p == null || !p.thriving(now) || p.until() - now < duration / 2;
+    }
+}

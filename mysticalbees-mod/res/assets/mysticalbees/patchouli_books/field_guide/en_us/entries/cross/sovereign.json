@@ -2,21 +2,14 @@
  "name": "Sovereign Pollen",
  "icon": "mysticalbees:sovereign_pollen",
  "category": "mysticalbees:cross",
- "sortnum": 3,
+ "sortnum": 5,
  "pages": [
   {
    "type": "patchouli:spotlight",
    "item": "mysticalbees:sovereign_pollen",
-   "text": "Put a $(item)Storm Bee$() near $(item)Wardlace$() crops with a Cross Stake. Each crop needs $(bold)4 visits$().",
+   "text": "Thriving $(item)Crownflower$() crops can drop it at harvest. It goes into the Storm Core and Crownflower Seeds, and on a Garden Post it makes crossing into Crownflower 5 times as likely.",
    "link_recipe": true,
    "title": "How to Get It"
-  },
-  {
-   "type": "patchouli:entity",
-   "entity": "productivebees:configurable_bee{type:\"mysticalbees:stormbloom\"}",
-   "name": "Storm Bee",
-   "scale": 1.0,
-   "text": "The rarest pollen. You need it for $(l:mysticalbees:cultivars/crownflower)Crownflower Seeds$(/l) and the Storm Core."
   }
  ]
 }

@@ -1,47 +1,49 @@
 {
-	"name": "Cross-Pollination",
-	"icon": "mysticalbees:cross_stake",
+	"name": "Garden Posts and Crossing",
+	"icon": "mysticalbees:garden_post",
 	"category": "patchouli:bees",
 	"sortnum": 3,
 	"read_by_default": true,
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "A $(l:bees/crossing#cross_stake)Cross Stake$(/l) among the crops changes the rules for everything within 3 blocks. Only one kind of bee may touch those crops, and it has to come back more than once."
+			"text": "A $(l:bees/crossing#garden_post)Garden Post$(/l) holds one charm. The charm helps every crop within 3 blocks of the post, and never wears out.$(li)A $(l:bees/crossing#honeycomb_wreath)Honeycomb Wreath$(/l) can push crops a growth stage further."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Once it has its visits the crop crackles. Harvest it grown for a pollen found nowhere else:$(li)$(l:bees/crossing#charged_pollen)Charged Pollen$(/l): a Redstone Bee on Iron, two visits.$(li)$(l:bees/crossing#warding_pollen)Warding Pollen$(/l): an Amethyst Bee on Obsidian, three.$(li)$(l:bees/crossing#sovereign_pollen)Sovereign Pollen$(/l): a Storm Bee on Wardlace, four."
+			"text": "$(li)A $(l:bees/crossing#honeycomb_wreath)Bloom Bundle$(/l) makes Thriving last longer.$(li)An essence charm can add an essence to each harvest.$(br2)Plant two different crops side by side and keep both Thriving. A bee that visits one and then the other can drop a new seed between them:"
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)$(l:bees/cultivars#honeybloom_seeds)Honeybloom$(/l): Inferium and a flower crop.$(li)$(l:bees/cultivars#honeybloom_seeds)Stormbloom$(/l): Air and Redstone.$(li)$(l:bees/cultivars#honeybloom_seeds)Wardlace$(/l): Iron and Obsidian.$(li)$(l:bees/cultivars#honeybloom_seeds)Crownflower$(/l): Stormbloom and Wardlace."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Thriving hybrids can drop their own pollen: $(l:bees/crossing#charged_pollen)Charged Pollen$(/l) from Stormbloom, $(l:bees/crossing#charged_pollen)Warding Pollen$(/l) from Wardlace and $(l:bees/crossing#charged_pollen)Sovereign Pollen$(/l) from Crownflower. Hang that pollen on a post near the parent crops and crossing comes five times as often."
 		},
 		{
 			"type": "patchouli:crafting",
-			"recipe": "mysticalbees:cross_stake",
-			"anchor": "cross_stake"
+			"recipe": "mysticalbees:garden_post",
+			"anchor": "garden_post"
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "mysticalbees:honeycomb_wreath",
+			"recipe2": "mysticalbees:bloom_bundle",
+			"anchor": "honeycomb_wreath"
 		},
 		{
 			"type": "patchouli:spotlight",
-			"item": "mysticalbees:charged_pollen",
-			"text": "A Redstone Bee on Iron crops.",
+			"item": "mysticalbees:charged_pollen,mysticalbees:warding_pollen,mysticalbees:sovereign_pollen",
+			"text": "From Thriving Stormbloom, Wardlace and Crownflower.",
 			"link_recipe": true,
 			"anchor": "charged_pollen"
-		},
-		{
-			"type": "patchouli:spotlight",
-			"item": "mysticalbees:warding_pollen",
-			"text": "An Amethyst Bee on Obsidian crops.",
-			"link_recipe": true,
-			"anchor": "warding_pollen"
-		},
-		{
-			"type": "patchouli:spotlight",
-			"item": "mysticalbees:sovereign_pollen",
-			"text": "A Storm Bee on Wardlace crops.",
-			"link_recipe": true,
-			"anchor": "sovereign_pollen"
 		}
 	],
 	"extra_recipe_mappings": {
-		"mysticalbees:cross_stake": 0,
+		"mysticalbees:garden_post": 0,
+		"mysticalbees:honeycomb_wreath": 0,
+		"mysticalbees:bloom_bundle": 0,
 		"mysticalbees:charged_pollen": 0,
 		"mysticalbees:warding_pollen": 0,
 		"mysticalbees:sovereign_pollen": 0

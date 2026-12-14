@@ -1,0 +1,37 @@
+{
+ "name": "Charms",
+ "icon": "mysticalbees:honeycomb_wreath",
+ "category": "mysticalbees:cross",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:honeycomb_wreath",
+   "text": "Each time a crop in range grows, it has a $(bold)25%$() chance to grow one more stage. It works on Healthy crops too, and on top of Thriving's own extra stage."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:bloom_bundle",
+   "text": "Crops in range stay Thriving $(bold)1.5 times$() as long."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Fully grown Mystical Agriculture crops in range have a chance to drop $(bold)one more essence$() at harvest:$(li)Inferium Charm: 5%$(li)Prudentium Charm: 10%$(li)Tertium Charm: 15%$(li)Imperium Charm: 20%$(li)Supremium Charm: 25%$(li)Insanium Charm: 30% (with Mystical Agradditions)$(br2)Only the highest charm in range counts, so two Inferium Charms still give 5%.",
+   "title": "Essence Charms"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:inferium_charm",
+   "recipe2": "mysticalbees:prudentium_charm"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:tertium_charm",
+   "recipe2": "mysticalbees:imperium_charm"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:supremium_charm"
+  }
+ ]
+}

@@ -10,11 +10,16 @@ public final class MBConfig {
     public static final ForgeConfigSpec.IntValue MARK_EXPIRY;
     public static final ForgeConfigSpec.DoubleValue BLOOM_CHANCE, BLOOM_CHANCE_HONEYBLOOM;
     public static final ForgeConfigSpec.DoubleValue ARMOR_DAMAGE, SWORD_DAMAGE;
-    public static final ForgeConfigSpec.IntValue ARMOR_COOLDOWN, WEAPON_COOLDOWN, BELL_COOLDOWN, SHIELD_COOLDOWN;
-    public static final ForgeConfigSpec.DoubleValue BOW_BONUS, BELL_PUSH, SHIELD_DAMAGE;
-    public static final ForgeConfigSpec.DoubleValue BELL_SHOCK_RADIUS, BELL_SHOCK_DAMAGE;
-    public static final ForgeConfigSpec.DoubleValue ARMOR_RADIUS, CHAIN_RADIUS, BELL_RADIUS;
+    public static final ForgeConfigSpec.IntValue ARMOR_COOLDOWN, WEAPON_COOLDOWN, SHIELD_COOLDOWN;
+    public static final ForgeConfigSpec.DoubleValue BOW_BONUS, SHIELD_DAMAGE;
+    public static final ForgeConfigSpec.DoubleValue ARMOR_RADIUS, CHAIN_RADIUS;
     public static final ForgeConfigSpec.DoubleValue TIER12, TIER3, TIER4, TIER5, TIER6;
+    public static final ForgeConfigSpec.IntValue THRIVE_TICKS, VARIETY_RADIUS, VARIETY_KINDS, THRIVE_POINTS;
+    public static final ForgeConfigSpec.DoubleValue VARIETY_MULTIPLIER, EXTRA_GROWTH_CHANCE, THRIVING_ESSENCE_CHANCE;
+    public static final ForgeConfigSpec.BooleanValue VANILLA_CROPS;
+    public static final ForgeConfigSpec.DoubleValue WREATH_CHANCE, ESSENCE_PER_TIER, BLOOM_MULTIPLIER;
+    public static final ForgeConfigSpec.IntValue CROSS_GAP, CROSS_WINDOW;
+    public static final ForgeConfigSpec.DoubleValue CROSS_CHANCE, POLLEN_MULTIPLIER, POLLEN_DROP;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -40,15 +45,31 @@ public final class MBConfig {
         SWORD_DAMAGE = b.comment("Bonus lightning damage from the sword and Stormcharged Arrows, to the target and each chained hostile").defineInRange("chainDamage", 12.0, 0, 1000);
         CHAIN_RADIUS = b.defineInRange("chainRadius", 4.0, 1, 16);
         WEAPON_COOLDOWN = b.comment("Ticks between sword/bow chains (shared)").defineInRange("weaponCooldownTicks", 60, 0, 12000);
-        BELL_RADIUS = b.defineInRange("thunderBellRadius", 4.0, 1, 16);
-        // (renamed keys so worlds that already have a config file pick up the new defaults)
-        BELL_COOLDOWN = b.comment("Ticks between rings (20 ticks = 1 second).").defineInRange("thunderBellCooldownTicks", 160, 0, 12000);
-        BELL_PUSH = b.comment("How hard the bell throws mobs back: 1.6 is about 12 blocks.").defineInRange("thunderBellPushStrength", 1.6, 0, 5);
         BOW_BONUS = b.comment("Extra base damage on every arrow the Stormforged Longbow fires (x3 at full draw).").defineInRange("longbowBonusDamage", 8.0, 0, 100);
         SHIELD_DAMAGE = b.comment("Lightning damage when the Stormforged Bulwark blocks a hostile's hit (also chains).").defineInRange("bulwarkLightningDamage", 10.0, 0, 1000);
         SHIELD_COOLDOWN = b.comment("Ticks between Bulwark lightning strikes").defineInRange("bulwarkCooldownTicks", 30, 0, 12000);
-        BELL_SHOCK_RADIUS = b.comment("Hostile mobs this close also take a small shock.").defineInRange("thunderBellShockRadius", 3.0, 0, 16);
-        BELL_SHOCK_DAMAGE = b.defineInRange("thunderBellShockDamage", 4.0, 0, 100);
+        b.pop();
+        b.push("garden");
+        THRIVE_TICKS = b.comment("Ticks a crop stays Thriving after the visit that made it Thriving (12000 = 10 minutes)").defineInRange("thrivingTicks", 12000, 200, 1000000);
+        THRIVE_POINTS = b.comment("Visit points a crop needs to become Thriving. A bee matching the crop gives 2, any other bee 1").defineInRange("thrivingPoints", 2, 1, 10);
+        VARIETY_RADIUS = b.comment("How far (blocks) to look for other crop kinds around a visited crop").defineInRange("varietyRadius", 4, 1, 8);
+        VARIETY_KINDS = b.comment("Different crop kinds within that radius (the visited one included) that make Thriving last longer").defineInRange("varietyKinds", 3, 2, 16);
+        VARIETY_MULTIPLIER = b.comment("How much longer Thriving lasts with enough crop kinds nearby").defineInRange("varietyMultiplier", 2.0, 1.0, 10.0);
+        EXTRA_GROWTH_CHANCE = b.comment("Chance a Thriving crop grows one extra stage each time it grows").defineInRange("extraGrowthChance", 0.5, 0, 1);
+        THRIVING_ESSENCE_CHANCE = b.comment("Chance a Thriving Mystical Agriculture crop drops 1 extra essence at harvest").defineInRange("thrivingEssenceChance", 0.10, 0, 1);
+        VANILLA_CROPS = b.comment("Bees also pollinate the crops in the tag mysticalbees:bee_tended_crops (wheat, carrots and so on), making them grow faster for a while").define("vanillaCrops", true);
+        b.pop();
+        b.push("garden_post");
+        WREATH_CHANCE = b.comment("Honeycomb Wreath: chance a crop within 7x7 of the post grows one extra stage each time it grows").defineInRange("wreathChance", 0.25, 0, 1);
+        ESSENCE_PER_TIER = b.comment("Essence Charm: chance of 1 extra essence at harvest, per Mystical Agriculture tier of the charm (Inferium 1 to Insanium 6)").defineInRange("essencePerTier", 0.05, 0, 1);
+        BLOOM_MULTIPLIER = b.comment("Bloom Bundle: how much longer Thriving lasts for crops within 7x7 of the post").defineInRange("bloomMultiplier", 1.5, 1.0, 10.0);
+        b.pop();
+        b.push("crossing");
+        CROSS_GAP = b.comment("Most blocks that may lie between two Thriving crops for them to cross (1 = next to each other or one block apart)").defineInRange("crossGap", 1, 0, 4);
+        CROSS_WINDOW = b.comment("Ticks a bee remembers the last Thriving crop it pollinated (1200 = 60 seconds)").defineInRange("crossWindowTicks", 1200, 20, 24000);
+        CROSS_CHANCE = b.comment("Chance a qualifying visit drops a hybrid seed").defineInRange("crossChance", 0.05, 0, 1);
+        POLLEN_MULTIPLIER = b.comment("How much more likely crossing is with the matching Hybrid Pollen hanging on a Garden Post in range").defineInRange("pollenMultiplier", 5.0, 1.0, 100.0);
+        POLLEN_DROP = b.comment("Chance a Thriving hybrid crop drops its Hybrid Pollen at harvest").defineInRange("pollenDrop", 0.15, 0, 1);
         b.pop();
         SPEC = b.build();
     }

@@ -1,0 +1,28 @@
+{
+ "name": "Crossing Crops",
+ "icon": "mysticalbees:bloom_pollen",
+ "category": "mysticalbees:cross",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Two different crops can cross into a new one. When:$(li)both crops are $(bold)Thriving$()$(li)they grow $(bold)side by side$() (up to 1 block apart, one block up or down)$(li)one bee visits one, then the other, within $(bold)1 minute$()$(br)a hybrid seed can drop on the ground between them.",
+   "title": "How It Works"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(bold)Honeybloom$(): Inferium + a flower crop (Nature, Dye or Mystical Flower)$(li)$(bold)Wardlace$(): Iron + Obsidian$(li)$(bold)Stormbloom$(): Air + Redstone$(li)$(bold)Crownflower$(): Stormbloom + Wardlace",
+   "title": "The Hybrids"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)Each visit that qualifies has a $(bold)5%$() chance.$(li)A crop gives one hybrid seed at most, until you harvest or replant it.$(li)Planting rows of the two crops side by side gives the bees many chances at once.$(li)JEI's $(bold)Crossing$() page shows every hybrid.",
+   "title": "Chances"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Thriving hybrid crops can drop their own pollen at harvest ($(bold)15%$()). Hang that pollen on a $(l:mysticalbees:cross/post)Garden Post$(/l) and crossing into that hybrid is $(bold)5 times$() as likely (25%).",
+   "title": "Hybrid Pollen"
+  }
+ ]
+}
