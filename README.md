@@ -4,12 +4,19 @@ A Forge 1.20.1 adventure modpack (Forge 47.4.28, 338 CurseForge mods, 12 GB RAM 
 **The Ancient Gatekeeper** (guards the End portal), **The Gate Knight**, and **The Withered Sentinel** (guards newly lit Nether portals), plus three mods of our own: **Mystical Bees**, **AOF: Buddies and Bosses** and **AOF: Storage and Industry**.
 
 ## Play it
-- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.21.0.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
+- **New install:** download the newest pack from **[Releases → Pack: main](https://github.com/popcorndaddy/adventure-of-fairytales/releases/tag/pack-main)** (it's rebuilt automatically every time `main` changes), or grab `Adventures-of-Fairytale-1.24.0.zip` from the file list above. Then in the CurseForge app use **Minecraft > Create Custom Profile > Import** and pick the zip (don't unzip it). Give it 10-12 GB of RAM.
 - **Keep an existing install up to date:** run **Update Pack.bat** in the instance folder, then restart Minecraft. It copies everything in `overrides/` (scripts, configs, and our own mod jars in `overrides/mods/`) and replaces older versions of our mods.
 
 To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
+
+## New in 1.24.0
+**A new look for the Adventure Book.** Buddies & Bosses 1.32.0. The Adventure Book and the Mystical Bees Field Guide now open in our own book screen, with side tabs and a clearer reading font. The Adventure Book has 13 chapters, a page for every story boss in route order (where to find it, how the fight starts and what it drops toward the Crown), pages for our own mobs and bosses, and a Book of Dragons section with a page for each tamable dragon. To get the old Patchouli book back, set `classicBook=true` in `config/aof_books.properties`.
+
+**Redesigns.** The Traveler's Staff has a new recipe: leaves, an emerald, two gold nuggets and two sticks. Bramble's Courier Horn has a new icon: a goat horn with his two copper bells on a gold chain. Mystical Bees 1.1.6 has new textures for the Stormforged Plate, Storm Charge, Storm Core, Royal Seal, Crown Sigil and Thunder Bell.
+
+**Storage & Industry 1.3.4.** Sorting Crates have a new design built around their lid: it pops open with a click when items arrive, and its latch flips. With something on top, like a backpack, the lid only rattles, so nothing clips through. Crates touching a machine now feed it ingredients and fuel and collect what it makes (1, 2, 4 or 6 machines by crate tier). Machines wear in: after 500, 5,000 and 25,000 items made they work 5% faster each time, and they keep that when broken and placed again. New sounds for the press, the crate lid and the Tuning Fork, and new item and ore textures.
 
 ## New in 1.23.1
 **The Cave Dweller, cleaned up.** Buddies & Bosses 1.31.2. He's rebuilt as a proper Blockbench model: whole-pixel blocks on the Minecraft grid, no tilted pieces, 852 clean blocks instead of thousands of little chunks, and a sharp pixel-art texture in his own colours. His mouth, teeth, claws and back spikes are all still there, and his eyes still glow. Same size, same animations, same fight. His GeckoLib Blockbench project is `dev/cave_dweller/cave_dweller_geckolib.bbmodel`.

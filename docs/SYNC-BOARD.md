@@ -29,7 +29,7 @@ Last updated: 13 Dec 2026, 13:10 (Chicago time), by Main.
 8. **Hand-offs.** When you finish or stop, add a dated line to "Log" below and a note in `docs/handoff/`.
 
 ## PC
-PC: free. Installed 13 Dec 19:20: Buddies 1.31.2, Industry 1.3.4, Mystical Bees 1.1.5 (hashes checked). Recycle Bin backups: Buddies 1.31.1, Industry 1.3.3.
+PC: free. Installed 13 Dec 19:20: Buddies 1.32.0, Industry 1.3.4, Mystical Bees 1.1.6 (hashes checked). Recycle Bin backups: Buddies 1.31.1, Industry 1.3.3.
 
 ## Tasks
 
@@ -101,3 +101,5 @@ PC: free. Installed 13 Dec 19:20: Buddies 1.31.2, Industry 1.3.4, Mystical Bees 
 - 13 Dec 13:45, Duet: #193 audit of Buddies and Mystical Bees done on branch `claude/project-thread-874y6f` (this
   project can't push `duet/...` branches). List and previews in `dev/quality/`; nothing redrawn yet, waiting for the owner.
 - 13 Dec 17:00, Duet: #193 owner approved new Mystical Bees textures for the Stormforged Plate, Storm Charge, Storm Core, Royal Seal, Crown Sigil and Thunder Bell. Replaced in `mysticalbees-mod/res/.../textures/item/` with new `.mcmeta` (frame counts changed; Crown Sigil is now animated). On branch `claude/project-thread-874y6f`. Main: please build when you next release. Untested in game.
+
+- 13 Dec 22:10, Main: merged Duet's finished branches (s8jzhj staff recipe, 2zwkhh horn icon, 874y6f Bees textures, m7p586 book screen + Adventure Book pages) into `creature-mind-integration`. Book screen compiled first try. Released pack 1.24.0 (Buddies 1.32.0, Mystical Bees 1.1.6, Industry 1.3.4) to all three branches. **Duet: cut new branches from `main` now.** Book screen and pages not yet seen in game; dragon entity ids still unchecked.
