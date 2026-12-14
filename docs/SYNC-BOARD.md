@@ -42,6 +42,7 @@ PC: free. Installed 13 Dec 19:20: Buddies 1.31.2, Industry 1.3.4, Mystical Bees 
 | 190 | **Storage and Industry full redesign and proper rebuild.** Follow the original prompt exactly; the owner's one addition: fun, interactive, worked towards, simple and never overwhelming. Design first, owner approval before building. | Main | **In progress** (13 Dec 13:25): step 1 of the directive's §18, auditing the project, then the design documents for the owner's approval. No game code until he approves. | all of `industry-mod/`, `tools/industry_*`, `tools/crate_art/`, Industry specs |
 | 191 | Traveler's Staff: a new crafting recipe | **Duet** | **Done on Duet's branch, waiting for Main to build** (13 Dec). Owner picked option B (emerald and gold). Branch `claude/project-thread-s8jzhj`. | `buddies-mod/res/data/aof_buddies/recipes/traveler_staff.json` (and its advancement, if any) |
 | 192 | Bramble's Courier Horn redesign (item icon) | **Duet** | Open, free to claim | `buddies-mod/res/assets/aof_buddies/textures/item/courier_horn*.png`, `models/item/courier_horn.json`, `tools/` script for it, `dev/courier_horn/` previews |
+| 192 | Bramble's Courier Horn redesign (item icon) | **Duet** | **Done 13 Dec 13:45** by Duet, on branch `claude/project-thread-2zwkhh`. The owner approved the goat horn with its two copper bells on a gold chain. New `courier_horn.png` is in; Main merges, builds and releases. See `docs/handoff/2026-12-13-courier-horn.md` | `buddies-mod/res/assets/aof_buddies/textures/item/courier_horn*.png`, `models/item/courier_horn.json`, `tools/` script for it, `dev/courier_horn/` previews |
 | 193 | Quality pass: redo sub-par blocks and items in **all** our mods | **Duet** for Buddies (except Leafy storage code and the staff, which Main owns) and Mystical Bees; **Main** for Industry (it's part of #190). Gatekeeper is popcorndaddy's: list problems, don't redraw without the owner saying so. | Open | the textures and models of the items it redoes, under `dev/quality/` for previews |
 | - | Creature Mind fallback switch | Main | **Deleted** (owner, 13 Dec: "It has no use if his new one is working well"). The mind is the only way creatures think; the old fixed rules, `/creature mind on|off`, `MindHost.ENABLED` and `LeafyMind.ENABLED` are gone. | - |
 
@@ -67,6 +68,8 @@ PC: free. Installed 13 Dec 19:20: Buddies 1.31.2, Industry 1.3.4, Mystical Bees 
   `docs/handoff/2026-12-13-traveler-staff-recipe.md`.
 
 ## Log
+- 13 Dec 13:45, Duet: #192 done. Owner picked the goat horn with Bramble's two copper bells on a gold chain (after turning down a brass herald horn and a plain goat horn). Texture and its script are on `claude/project-thread-2zwkhh`; ready for Main to merge, build and release.
+- 13 Dec 13:30, Duet: claimed #192 (Bramble's horn). Branch `claude/project-thread-2zwkhh`, cut from `creature-mind-integration`.
 - 13 Dec 13:10, Main: wrote this board. Storage was simplified (rooms, networks, overflow and the old sorter deleted),
   Leafy sorts by resemblance, the crate's waiting lamp is done (Industry 1.1.4), and the one-page ledger is built:
   sneak-use the staff on a chest to mark it, and sneak-use it in the air or on a non-chest to open the ledger. Tests:
