@@ -29,7 +29,7 @@ Last updated: 13 Dec 2026, 13:10 (Chicago time), by Main.
 8. **Hand-offs.** When you finish or stop, add a dated line to "Log" below and a note in `docs/handoff/`.
 
 ## PC
-PC: free. Installed 13 Dec 13:25: Buddies 1.31.1, Industry 1.1.4, Mystical Bees 1.1.5 (hashes checked).
+PC: free. Installed 13 Dec 18:15: Buddies 1.31.1, Industry 1.3.0, Mystical Bees 1.1.5 (hashes checked). Recycle Bin backups: Buddies 1.31.0, Industry 1.2.1.
 
 ## Tasks
 
@@ -37,10 +37,10 @@ PC: free. Installed 13 Dec 13:25: Buddies 1.31.1, Industry 1.1.4, Mystical Bees 
 |---|---|---|---|---|
 | 188 | One-page Storage Ledger (approved mock-ups in `dev/storage_ledger/`) | Main | Installed on the PC; waiting for the owner's in-game check | `buddies-mod/.../leafy/ledger/*`, `leafy/client/LedgerScreen.java`, `leafy/TravelerStaffItem.java`, `mind/storage/**` |
 | 189 | Test and install the simplified storage build (Buddies 1.31.0, Industry 1.1.4) | Main | Done (installed); in-game check is the owner's | `overrides/mods`, version numbers |
-| 190 | **Storage and Industry full redesign and proper rebuild.** Follow the original prompt exactly; the owner's one addition: fun, interactive, worked towards, simple and never overwhelming. Design first, owner approval before building. | Main | Not started | all of `industry-mod/`, `tools/industry_*`, `tools/crate_art/`, Industry specs |
+| 190 | **Storage and Industry full redesign and proper rebuild.** Follow the original prompt exactly; the owner's one addition: fun, interactive, worked towards, simple and never overwhelming. Design first, owner approval before building. | Main | **Phase A in progress** (JEI info pages, client settings, outline renderer done; in-game check next): `docs/superpowers/specs/2026-12-13-storage-industry-redesign.md` (revises the 8 Dec design; 15 paced chapters). Owner's answers: revise 8 Dec, full size but paced, release-ready on its own, Leafy and the staff untouched, the crate is part of the whole game. No game code until he approves. | all of `industry-mod/`, `tools/industry_*`, `tools/crate_art/`, Industry specs |
 | 191 | Traveler's Staff: a new crafting recipe | **Duet** | Open, free to claim | `buddies-mod/res/data/aof_buddies/recipes/traveler_staff.json` (and its advancement, if any) |
 | 192 | Bramble's Courier Horn redesign (item icon) | **Duet** | Open, free to claim | `buddies-mod/res/assets/aof_buddies/textures/item/courier_horn*.png`, `models/item/courier_horn.json`, `tools/` script for it, `dev/courier_horn/` previews |
-| 193 | Quality pass: redo sub-par blocks and items in **all** our mods | **Duet** for Buddies (except Leafy storage code and the staff, which Main owns) and Mystical Bees; **Main** for Industry (it's part of #190). Gatekeeper is popcorndaddy's: list problems, don't redraw without the owner saying so. | Duet: owner picked everything in `dev/quality/audit.md`. Bees batch 1 partly in the mod (Stormforged Plate, Storm Charge, Storm Core, Royal Seal, Crown Sigil, Thunder Bell); pollens, resins, wax and cloth wait on the owner; platings stay as they were. Main: open | the textures and models of the items it redoes, under `dev/quality/` for previews |
+| 193 | Quality pass: redo sub-par blocks and items in **all** our mods | **Duet** for Buddies (except Leafy storage code and the staff, which Main owns) and Mystical Bees; **Main** for Industry (it's part of #190). Gatekeeper is popcorndaddy's: list problems, don't redraw without the owner saying so. | Duet: Mystical Bees **rebuild** (owner-approved design `docs/superpowers/specs/2026-12-13-mystical-bees-rebuild-design.md`). Phase 1, the living garden, is **ready for Main to build** on branch `claude/project-thread-874y6f`: see `docs/handoff/2026-12-14-mystical-bees-phase1.md`. Bees batch 1 textures (13 Dec) are on the same branch. Buddies: open | the textures and models of the items it redoes, under `dev/quality/` for previews |
 | - | Creature Mind fallback switch | Main | **Deleted** (owner, 13 Dec: "It has no use if his new one is working well"). The mind is the only way creatures think; the old fixed rules, `/creature mind on|off`, `MindHost.ENABLED` and `LeafyMind.ENABLED` are gone. | - |
 
 ### How Duet should run #191, #192 and #193
@@ -58,7 +58,7 @@ PC: free. Installed 13 Dec 13:25: Buddies 1.31.1, Industry 1.1.4, Mystical Bees 
   confirm what gets redone, then redo them one batch at a time with previews.
 
 ## Requests (ask the other for a change in their files)
-- 13 Dec, Duet to Main: the Sorting Charm tooltip (`tooltip.aof_buddies.sorting_charm`) still says each item goes to the chest for its kind and to hang an item frame; please check it matches the simplified storage.
+- (none yet)
 
 ## Log
 - 13 Dec 13:10, Main: wrote this board. Storage was simplified (rooms, networks, overflow and the old sorter deleted),
@@ -70,6 +70,14 @@ PC: free. Installed 13 Dec 13:25: Buddies 1.31.1, Industry 1.1.4, Mystical Bees 
   threat check, the Cave Dweller's attack-on-sight rules), dropped `creature mind on` from the bench scripts. MindTest
   149; bench leafy_mind 10/10, creature_contrast 13/13, stability 4/4. Installed Buddies 1.31.1; 1.31.0 kept in the
   bin, 1.30.0 erased.
-- 13 Dec 13:45, Duet: #193 audit of Buddies and Mystical Bees done on branch `claude/project-thread-874y6f` (this
-  project can't push `duet/...` branches). List and previews in `dev/quality/`; nothing redrawn yet, waiting for the owner.
-- 13 Dec 17:00, Duet: #193 owner approved new Mystical Bees textures for the Stormforged Plate, Storm Charge, Storm Core, Royal Seal, Crown Sigil and Thunder Bell. Replaced in `mysticalbees-mod/res/.../textures/item/` with new `.mcmeta` (frame counts changed; Crown Sigil is now animated). On branch `claude/project-thread-874y6f`. Main: please build when you next release. Untested in game.
+- 13 Dec, Main: wrote the Storage and Industry redesign for approval (paced into 15 chapters, at most five new things each, with the Artificer's Journal; the crate grows through five tiers; two merges proposed; release-ready standalone). Five questions for the owner in its §8.
+- 13 Dec 13:55, Main: owner approved the redesign and answered its questions (Logbook name; JEI shows all with info pages; CC0 sound libraries once he opens network access; merges approved, Apron cut, the Wrench logic is a standing rule; Mekanism inspiration only). Briefing rules 21-22 added.
+- 13 Dec 16:55, Main: released pack 1.23.0 to `main` and `unpack-pack` (Buddies 1.31.1, Industry 1.2.0), owner's request. **Duet: cut new branches from `main` or `creature-mind-integration`; they're the same commit now.**
+- 13 Dec 17:00, Main: installed Industry 1.2.0 on the PC (1.1.4 to the bin, 1.1.3 erased).
+- 13 Dec 17:05, Main (new chat): kenney.nl is still refused by this chat's network settings (proxy 403), so sounds still wait on the owner's network setting.
+- 13 Dec 17:25, Main: sound library (Kenney CC0, `assets-src/sound-library`, recipes in `tools/sound/design.py`, `CREDITS-SOUNDS.md`), usable by Duet too. Industry 1.2.1 with the owner's five chosen sounds, installed and on all branches. Redesign §9 (signature mechanics) sent for approval.
+- 13 Dec 18:20, Main: Industry 1.3.0 (crates feed the factory) installed and on all branches. Redesign §10 (exploration across dimensions) sent for approval. Owner's PC bin: Industry 1.2.1, Buddies 1.31.0.
+- 14 Dec, Duet: #193 Mystical Bees phase 1 (the living garden) done on branch `claude/project-thread-874y6f`, not built:
+  Thunder Bell removed, bees make crops Thriving (faster growth, extra essence), purple shimmer (owner-approved art), Jade
+  lines, field guide category and a side quest. **Main: please build, run `/mysticalbees selftest` and bump Mystical Bees
+  to 1.2.0.** Untested in game; details in `docs/handoff/2026-12-14-mystical-bees-phase1.md`.
