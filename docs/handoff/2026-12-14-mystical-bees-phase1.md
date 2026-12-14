@@ -51,3 +51,18 @@ server, so the build, the selftest and the client checks are Main's.
 ## Untested
 Everything that needs Minecraft: compiling, the selftest, the growth scenario, the particle's look in game, the Jade
 lines, the book's layout, and the remap of old Thunder Bells.
+
+## After the whole-branch review (14 Dec)
+A fresh review found and fixed: a variable declared twice in `SelfTest.java` (would not compile), a shimmer selftest
+check placed out of range (always FAIL), and `SimpleParticleType` made through an anonymous subclass so it builds
+without Forge's access transformer.
+
+Waiting on the owner (Duet asked him; don't change these yet):
+- Bees still skip Mystical Agriculture crops under half grown, so a freshly planted crop only Thrives for the second
+  half of its growth: about 1.2x faster overall, not the 1.5x the book says. `garden_growth_scenario.py` tends from
+  age 0 with `/mysticalbees tend`, so it measures the best case.
+- On Honeybloom and Inferium a plain bee after the matching bee still swaps the essence mark for a Bloom Pollen mark
+  (old behaviour).
+
+Worth watching on the bench: Inferium may roll the Thriving essence bonus twice if both crop mixins call `harvest`;
+every bee now visits crops about every 30 s, so check Productive Bees comb output near crop farms.
