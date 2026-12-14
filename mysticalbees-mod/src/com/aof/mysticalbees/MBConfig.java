@@ -17,6 +17,9 @@ public final class MBConfig {
     public static final ForgeConfigSpec.IntValue THRIVE_TICKS, VARIETY_RADIUS, VARIETY_KINDS, THRIVE_POINTS;
     public static final ForgeConfigSpec.DoubleValue VARIETY_MULTIPLIER, EXTRA_GROWTH_CHANCE, THRIVING_ESSENCE_CHANCE;
     public static final ForgeConfigSpec.BooleanValue VANILLA_CROPS;
+    public static final ForgeConfigSpec.DoubleValue WREATH_CHANCE, ESSENCE_PER_TIER, BLOOM_MULTIPLIER;
+    public static final ForgeConfigSpec.IntValue CROSS_GAP, CROSS_WINDOW;
+    public static final ForgeConfigSpec.DoubleValue CROSS_CHANCE, POLLEN_MULTIPLIER, POLLEN_DROP;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -55,6 +58,18 @@ public final class MBConfig {
         EXTRA_GROWTH_CHANCE = b.comment("Chance a Thriving crop grows one extra stage each time it grows").defineInRange("extraGrowthChance", 0.5, 0, 1);
         THRIVING_ESSENCE_CHANCE = b.comment("Chance a Thriving Mystical Agriculture crop drops 1 extra essence at harvest").defineInRange("thrivingEssenceChance", 0.10, 0, 1);
         VANILLA_CROPS = b.comment("Bees also pollinate the crops in the tag mysticalbees:bee_tended_crops (wheat, carrots and so on), making them grow faster for a while").define("vanillaCrops", true);
+        b.pop();
+        b.push("garden_post");
+        WREATH_CHANCE = b.comment("Honeycomb Wreath: chance a crop within 7x7 of the post grows one extra stage each time it grows").defineInRange("wreathChance", 0.25, 0, 1);
+        ESSENCE_PER_TIER = b.comment("Essence Charm: chance of 1 extra essence at harvest, per Mystical Agriculture tier of the charm (Inferium 1 to Insanium 6)").defineInRange("essencePerTier", 0.05, 0, 1);
+        BLOOM_MULTIPLIER = b.comment("Bloom Bundle: how much longer Thriving lasts for crops within 7x7 of the post").defineInRange("bloomMultiplier", 1.5, 1.0, 10.0);
+        b.pop();
+        b.push("crossing");
+        CROSS_GAP = b.comment("Most blocks that may lie between two Thriving crops for them to cross (1 = next to each other or one block apart)").defineInRange("crossGap", 1, 0, 4);
+        CROSS_WINDOW = b.comment("Ticks a bee remembers the last Thriving crop it pollinated (1200 = 60 seconds)").defineInRange("crossWindowTicks", 1200, 20, 24000);
+        CROSS_CHANCE = b.comment("Chance a qualifying visit drops a hybrid seed").defineInRange("crossChance", 0.05, 0, 1);
+        POLLEN_MULTIPLIER = b.comment("How much more likely crossing is with the matching Hybrid Pollen hanging on a Garden Post in range").defineInRange("pollenMultiplier", 5.0, 1.0, 100.0);
+        POLLEN_DROP = b.comment("Chance a Thriving hybrid crop drops its Hybrid Pollen at harvest").defineInRange("pollenDrop", 0.15, 0, 1);
         b.pop();
         SPEC = b.build();
     }

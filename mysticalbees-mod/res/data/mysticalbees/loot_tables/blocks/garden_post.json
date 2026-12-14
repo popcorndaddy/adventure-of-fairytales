@@ -6,7 +6,7 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "mysticalbees:cross_stake"
+     "name": "mysticalbees:garden_post"
     }
    ],
    "conditions": [
@@ -15,7 +15,7 @@
     },
     {
      "condition": "minecraft:block_state_property",
-     "block": "mysticalbees:cross_stake",
+     "block": "mysticalbees:garden_post",
      "properties": {
       "part": "bottom"
      }

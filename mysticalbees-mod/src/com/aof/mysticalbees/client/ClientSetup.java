@@ -5,13 +5,17 @@ import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
-/** Client only: bow draw-stage predicates, the Storm glow layer and the Thrive Glint particle. */
+/** Client only: bow draw-stage predicates, the Storm glow layer, the Thrive Glint particle and the Garden Post charm. */
 public final class ClientSetup {
     public static void layers(net.minecraftforge.client.event.EntityRenderersEvent.AddLayers e) {
         for (String skin : e.getSkins()) {
             net.minecraft.client.renderer.entity.player.PlayerRenderer r = e.getSkin(skin);
             if (r != null) r.addLayer(new StormGlowLayer(r, e.getEntityModels()));
         }
+    }
+
+    public static void renderers(net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers e) {
+        e.registerBlockEntityRenderer(MysticalBees.GARDEN_POST_BE.get(), GardenPostRenderer::new);
     }
 
     public static void particles(net.minecraftforge.client.event.RegisterParticleProvidersEvent e) {

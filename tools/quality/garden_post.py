@@ -286,6 +286,35 @@ def preview(out):
     d.text((1350, 772), "block texture", fill=(200, 200, 200), font=font)
     big.save(out)
 
+def write_assets(assets):
+    """Textures, block models, blockstate and item models for the post and every charm."""
+    def save(rel, data):
+        path = os.path.join(assets, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        if isinstance(data, Image.Image):
+            data.save(path)
+        else:
+            with open(path, "w") as f:
+                json.dump(data, f, indent=1)
+                f.write("\n")
+    save("textures/block/garden_post.png", post_texture())
+    save("textures/item/garden_post.png", post_item())
+    for name, img in charm_sprites().items():
+        save(f"textures/item/{name}.png", img)
+        save(f"models/item/{name}.json", {"parent": "item/generated", "textures": {"layer0": f"mysticalbees:item/{name}"}})
+    save("models/item/garden_post.json", {"parent": "item/generated", "textures": {"layer0": "mysticalbees:item/garden_post"}})
+    variants = {}
+    for part in MODELS:
+        save(f"models/block/garden_post_{part}.json", model_json(part))
+        for facing, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+            v = {"model": f"mysticalbees:block/garden_post_{part}"}
+            if y:
+                v["y"] = y
+            variants[f"facing={facing},part={part}"] = v
+    save("blockstates/garden_post.json", {"variants": variants})
+
 if __name__ == "__main__":
     if sys.argv[1] == "--preview":
         preview(sys.argv[2])
+    else:
+        write_assets(sys.argv[1])

@@ -18,6 +18,8 @@ import java.util.function.Predicate;
 /** Per-dimension record of which crops are Thriving (see GardenRules). MA's crop blocks are not changed. */
 public class GardenData extends SavedData {
     private final Map<Long, Plot> plots = new HashMap<>();
+    /** Crops that already gave a hybrid seed: no second one until the crop is harvested or broken (see Hybrids). */
+    private final java.util.Set<Long> crossed = new java.util.HashSet<>();
 
     public static GardenData get(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(GardenData::load, GardenData::new, "mysticalbees_garden");
@@ -58,8 +60,14 @@ public class GardenData extends SavedData {
     }
 
     public void remove(BlockPos pos) {
-        if (plots.remove(pos.asLong()) != null) setDirty();
+        if (plots.remove(pos.asLong()) != null | crossed.remove(pos.asLong())) setDirty();
     }
+
+    public boolean crossed(BlockPos pos) { return crossed.contains(pos.asLong()); }
+
+    public void markCrossed(BlockPos pos) { if (crossed.add(pos.asLong())) setDirty(); }
+
+    public void clearCrossed(BlockPos pos) { if (crossed.remove(pos.asLong())) setDirty(); }
 
     public void forEachThriving(long now, BiConsumer<BlockPos, Plot> action) {
         for (Map.Entry<Long, Plot> e : plots.entrySet())
@@ -73,6 +81,7 @@ public class GardenData extends SavedData {
             Map.Entry<Long, Plot> e = it.next();
             if (stale(e.getValue(), now) || !stillACrop.test(BlockPos.of(e.getKey()))) { it.remove(); n++; }
         }
+        if (crossed.removeIf(p -> !stillACrop.test(BlockPos.of(p)))) n++;
         if (n > 0) setDirty();
         return n;
     }
@@ -86,6 +95,7 @@ public class GardenData extends SavedData {
             CompoundTag c = list.getCompound(i);
             d.plots.put(c.getLong("p"), new Plot(c.getInt("n"), c.getLong("u"), c.getLong("l")));
         }
+        for (long p : tag.getLongArray("crossed")) d.crossed.add(p);
         return d;
     }
 
@@ -101,6 +111,7 @@ public class GardenData extends SavedData {
             list.add(c);
         }
         tag.put("plots", list);
+        tag.putLongArray("crossed", crossed.stream().mapToLong(Long::longValue).toArray());
         return tag;
     }
 }
