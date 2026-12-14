@@ -155,6 +155,10 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
         }
     }
     public SimpleContainer upgradeContainer() { return upgrades; }
+    /** The Sort button's mode (CrateSort.Mode ordinal), shared by everyone who opens this crate. */
+    private int sortMode;
+    public int sortMode() { return sortMode; }
+    public void setSortMode(int m) { sortMode = Math.floorMod(m, CrateSort.Mode.values().length); setChanged(); }
     /** How many of an upgrade item are installed. */
     public int upgrades(net.minecraft.world.item.Item it) {
         int n = 0;
@@ -294,7 +298,7 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
     }
 
     @Override public Component getDisplayName() { return getBlockState().getBlock().getName(); }
-    @Override public AbstractContainerMenu createMenu(int id, Inventory inv, Player p) { return new CrateMenu(id, inv, tier, items, upgrades); }
+    @Override public AbstractContainerMenu createMenu(int id, Inventory inv, Player p) { return new CrateMenu(id, inv, tier, items, upgrades, this); }
 
     @Override protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
@@ -303,9 +307,11 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
         ContainerHelper.saveAllItems(tag, list);
         if (channel != null) tag.put("Channel", channel.save());
         tag.put("Upgrades", saveList(upgrades));
+        if (sortMode != 0) tag.putInt("SortMode", sortMode);
     }
     @Override public void load(CompoundTag tag) {
         super.load(tag);
+        sortMode = Math.floorMod(tag.getInt("SortMode"), CrateSort.Mode.values().length);
         if (tag.contains("LastDelivery")) {
             long d = tag.getLong("LastDelivery");
             if (d != lastDelivery && level != null && level.isClientSide) {

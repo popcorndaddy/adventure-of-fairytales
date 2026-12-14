@@ -200,6 +200,12 @@ public final class DebugCommand {
         return 1;
     }
 
+    private static int count(com.aof.industry.crate.SortingCrateBlockEntity crate, net.minecraft.world.item.Item item) {
+        int n = 0;
+        for (int i = 0; i < crate.tier().inbox(); i++) if (crate.container().getItem(i).is(item)) n += crate.container().getItem(i).getCount();
+        return n;
+    }
+
     /** Opens the crate's menu for a fake player and drives it like a player would: shift-clicks and scrolling. */
     private static int crateMenu(CommandSourceStack s, BlockPos pos) {
         if (!(s.getLevel().getBlockEntity(pos) instanceof com.aof.industry.crate.SortingCrateBlockEntity crate)) { say(s, "not a crate"); return 0; }
@@ -209,15 +215,40 @@ public final class DebugCommand {
         var m = (com.aof.industry.crate.CrateMenu) crate.createMenu(0, inv, fake);
         int invSlot0 = -1;
         for (int i = 0; i < m.slots.size(); i++) if (m.slots.get(i).container == inv && m.slots.get(i).getContainerSlot() == 0) invSlot0 = i;
-        say(s, "menu slots=" + m.slots.size() + " rows=" + m.rows + " maxScroll=" + m.maxScroll() + " upgradeSlots=" + m.upgradeSlotCount());
+        say(s, "menu slots=" + m.slots.size() + " cols=" + m.cols + " rows=" + m.totalRows + " upgradeSlots=" + m.upgradeSlotCount());
         inv.setItem(0, new ItemStack(Items.DIAMOND, 64));
         m.quickMoveStack(fake, invSlot0);
-        int inInbox = 0;
-        for (int i = 0; i < crate.tier().inbox(); i++) if (crate.container().getItem(i).is(Items.DIAMOND)) inInbox += crate.container().getItem(i).getCount();
-        say(s, "shift-click 64 diamonds: inbox has " + inInbox + ", hand has " + inv.getItem(0).getCount());
-        m.clickMenuButton(fake, com.aof.industry.crate.CrateMenu.BUTTON_SET + m.maxScroll());
-        crate.container().setItem(m.maxScroll() * 9, new ItemStack(Items.EMERALD, 7));
-        say(s, "scrolled to " + m.scroll() + ": first visible slot shows " + m.slots.get(0).getItem());
+        say(s, "shift-click 64 diamonds: inbox has " + count(crate, Items.DIAMOND) + ", hand has " + inv.getItem(0).getCount());
+        // Sort: scattered part stacks merge and pack to the front, the unsure row is left alone
+        var box = crate.container();
+        for (int i = 0; i < crate.tier().inbox(); i++) box.setItem(i, ItemStack.EMPTY);
+        box.setItem(crate.tier().inbox() - 1, new ItemStack(Items.STONE, 40));
+        box.setItem(5, new ItemStack(Items.APPLE, 3));
+        box.setItem(9, new ItemStack(Items.STONE, 40));
+        box.setItem(crate.tier().inbox(), new ItemStack(Items.FEATHER, 2));
+        while (m.mode() != com.aof.industry.crate.CrateSort.Mode.NAME) m.clickMenuButton(fake, com.aof.industry.crate.CrateMenu.MODE);
+        m.clickMenuButton(fake, com.aof.industry.crate.CrateMenu.SORT);
+        say(s, "sort by name: " + box.getItem(0) + ", " + box.getItem(1) + ", " + box.getItem(2) + ", " + box.getItem(3) + "; unsure " + box.getItem(crate.tier().inbox()));
+        m.clickMenuButton(fake, com.aof.industry.crate.CrateMenu.MODE);
+        say(s, "mode now " + m.mode() + " (saved on the crate as " + crate.sortMode() + ")");
+        // Take out: only what the player carries, then everything; Put in: never the hotbar
+        inv.clearContent();
+        inv.setItem(20, new ItemStack(Items.APPLE, 1));
+        m.clickMenuButton(fake, com.aof.industry.crate.CrateMenu.TAKE);
+        say(s, "take out (carrying an apple): player apples " + inv.countItem(Items.APPLE) + ", stone " + inv.countItem(Items.STONE) + "; crate stone " + count(crate, Items.STONE));
+        m.clickMenuButton(fake, com.aof.industry.crate.CrateMenu.TAKE_ALL);
+        say(s, "take out all: player stone " + inv.countItem(Items.STONE) + "; crate stone " + count(crate, Items.STONE));
+        inv.clearContent();
+        inv.setItem(0, new ItemStack(Items.STONE, 10));
+        inv.setItem(15, new ItemStack(Items.STONE, 20));
+        inv.setItem(16, new ItemStack(Items.BREAD, 5));
+        box.setItem(0, new ItemStack(Items.STONE, 1));
+        m.clickMenuButton(fake, com.aof.industry.crate.CrateMenu.PUT);
+        say(s, "put in: crate stone " + count(crate, Items.STONE) + ", bread " + count(crate, Items.BREAD) + "; hotbar stone " + inv.getItem(0).getCount());
+        m.clickMenuButton(fake, com.aof.industry.crate.CrateMenu.PUT_ALL);
+        say(s, "put in all: crate bread " + count(crate, Items.BREAD) + "; hotbar stone " + inv.getItem(0).getCount());
+        for (int i = 0; i < crate.tier().size(); i++) box.setItem(i, ItemStack.EMPTY);
+        inv.clearContent();
         inv.setItem(0, new ItemStack(Registry.SPEED_UPGRADE.get(), 1));
         m.quickMoveStack(fake, invSlot0);
         say(s, "shift-click a speed upgrade: upgrade slot 0 has " + crate.upgradeContainer().getItem(0) + ", speedFactor=" + crate.speedFactor());

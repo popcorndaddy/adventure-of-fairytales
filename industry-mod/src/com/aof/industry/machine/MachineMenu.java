@@ -14,11 +14,10 @@ import java.util.List;
 
 /** Shared menu parts: the player's inventory, the upgrade side panel, and shift-click routing. */
 public abstract class MachineMenu extends AbstractContainerMenu {
-    public static final int PANEL_X = 172, PANEL_SLOT_X = 180, PANEL_SLOT_Y = 24, PANEL_STEP = 24;
+    /** Upgrade slots sit in the Upgrades tab on the screen's left edge, as on the crate screen. */
+    public static final int PANEL_SLOT_X = com.aof.industry.crate.CrateMenu.TAB_SLOT_X + 1, PANEL_SLOT_Y = com.aof.industry.crate.CrateMenu.TAB_SLOT_Y + 1, PANEL_STEP = 18;
     protected final Container machine;
     protected final ContainerData data;
-    /** Client-side: whether the upgrade panel is open (its slots only respond while it is). */
-    public boolean panelOpen;
     protected int playerStart;
     protected final List<UpgradeSlot> upgradeSlots = new ArrayList<>();
 
@@ -76,13 +75,11 @@ public abstract class MachineMenu extends AbstractContainerMenu {
 
     /** An upgrade slot in the side panel: one kind, up to its cap. */
     public static final class UpgradeSlot extends Slot {
-        private final MachineMenu menu;
         public final Upgrade kind;
-        UpgradeSlot(MachineMenu menu, Container c, int i, int x, int y, Upgrade kind) { super(c, i, x, y); this.menu = menu; this.kind = kind; }
+        UpgradeSlot(MachineMenu menu, Container c, int i, int x, int y, Upgrade kind) { super(c, i, x, y); this.kind = kind; }
         @Override public boolean mayPlace(ItemStack s) { return kind.is(s); }
         @Override public int getMaxStackSize() { return kind.max; }
         @Override public int getMaxStackSize(ItemStack s) { return kind.max; }
-        @Override public boolean isActive() { return menu.panelOpen || !menu.isClientSide(); }
     }
 
     /** Set on the client copy only. */
