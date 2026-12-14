@@ -86,3 +86,8 @@ PC: free. Installed 13 Dec 18:15: Buddies 1.31.1, Industry 1.3.0, Mystical Bees 
   pages, field guide, Adventure Book and quests updated. **Owner wants phase 1 seen in game first. Then, Main: please
   build, run `/mysticalbees selftest` and bump Mystical Bees to 1.3.0** (network protocol 3). Details in
   `docs/handoff/2026-12-14-mystical-bees-phase2.md`.
+- 14 Dec 04:10 UTC, Duet: **owner says send phase 2 now** ("send it, i want it posted before i run out of usage"), so it no
+  longer waits on him seeing phase 1 in game. **Main: please build Mystical Bees from `claude/project-thread-874y6f`
+  (phases 1 and 2 together), run `/mysticalbees selftest`, do the old-save Cross Stake check in the phase 2 handoff,
+  bump to 1.3.0 and post it.** The final review's fixes are in (commit 7d8df17). The charm recipes are Duet's design and
+  still await the owner's OK; they can change in a later version.
