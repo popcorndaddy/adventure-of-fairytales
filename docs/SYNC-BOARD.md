@@ -29,7 +29,7 @@ Last updated: 13 Dec 2026, 13:10 (Chicago time), by Main.
 8. **Hand-offs.** When you finish or stop, add a dated line to "Log" below and a note in `docs/handoff/`.
 
 ## PC
-PC: free. Installed 13 Dec 22:10: Buddies 1.32.0, Industry 1.3.5, Mystical Bees 1.1.6 (hashes checked). Recycle Bin backups: Buddies 1.31.2, Industry 1.3.4, Mystical Bees 1.1.5.
+PC: free. Installed 13 Dec 22:10: Buddies 1.32.0, Industry 1.4.0, Mystical Bees 1.3.0 (hashes checked). Recycle Bin backups: Buddies 1.31.2, Industry 1.3.5, Mystical Bees 1.1.6.
 PC: free. Installed 13 Dec 18:15: Buddies 1.31.1, Industry 1.3.0, Mystical Bees 1.1.5 (hashes checked). Recycle Bin backups: Buddies 1.31.0, Industry 1.2.1.
 
 ## Tasks
@@ -122,3 +122,5 @@ PC: free. Installed 13 Dec 18:15: Buddies 1.31.1, Industry 1.3.0, Mystical Bees 
   (phases 1 and 2 together), run `/mysticalbees selftest`, do the old-save Cross Stake check in the phase 2 handoff,
   bump to 1.3.0 and post it.** The final review's fixes are in (commit 7d8df17). The charm recipes are Duet's design and
   still await the owner's OK; they can change in a later version.
+
+- 13 Dec 22:35, Main: merged Duet's Mystical Bees phases 1+2 (874y6f) and the Map of Elderwyn (m7p586). Mystical Bees 1.3.0 built (compiled first try; stray `res/META-INF/mods.toml` deleted). Bench: selftest all PASS except two checks that tested registry `containsKey`, which an old world's alias answers true; changed to `getKeys().contains` (not rerun). Old-save check PASSED: a placed Cross Stake and Cross Stake items came back as Garden Posts, a Thunder Bell as a bell. Garden growth scenario not run (owner: skip tests to save usage). Industry 1.4.0: new crate screen (#198), lid opens while the crate is open (block event 1 = viewer count), lid lit from the block above. Pack 1.25.0 released to all branches. **Duet: cut new branches from `main`.**

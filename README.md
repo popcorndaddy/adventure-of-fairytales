@@ -11,6 +11,15 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.25.0
+**Mystical Bees 1.3.0: the living garden.** Bees now tend your crops. Two bee visits (or one from the crop's own bee) make a Mystical Agriculture crop Thriving for 10 minutes, twice as long with three or more kinds of crop nearby. Thriving crops can grow an extra stage and sometimes drop an extra essence, and a purple shimmer shows which ones are Thriving. Wheat, carrots, potatoes, beetroot, melons and pumpkins grow faster after bee visits too. Jade shows each crop's state.
+
+**The Garden Post replaces the Cross Stake.** It's a 3-block-tall post that holds one charm, and the charm works on crops in a 7x7 area around it. The Honeycomb Wreath gives extra growth, the Bloom Bundle makes Thriving last longer, the essence charms add essence at harvest, and hybrid pollen makes its own cross more likely. Hybrid flowers now come from crossing: a bee that visits two different Thriving crops side by side can leave a hybrid seed between them. Old Cross Stakes turn into Garden Posts, and the Thunder Bell is gone (old ones turn into bells). Mystical Bees 1.3.0 can't join a server running an older version.
+
+**New crate screen.** Storage & Industry 1.4.0. The crate screen grows to fit the crate instead of scrolling. It has a search box (type @ and a mod name to search by mod), a Sort button with four modes (Name, Mod, Count, Tags), and Take out and Put in buttons (hold Shift to move everything). The upgrade slots sit in an Upgrades tab on the left, on the machines too. The crate lid now opens while you have the crate open, like a chest, and its top is no longer dark under a light.
+
+**Adventure Book:** a Map of Elderwyn page that fills in as story bosses fall.
+
 ## New in 1.24.1
 **The Hearth Smelter has a real furnace mouth.** Storage & Industry 1.3.5. The front of every smelter now has an arched firebox with a grate, and a fire flickers behind the grate while it works. The rest of the machine looks the same as before. Run Update Pack.bat to get it.
 

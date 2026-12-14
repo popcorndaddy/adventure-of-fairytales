@@ -252,6 +252,7 @@ public final class DebugCommand {
         inv.setItem(0, new ItemStack(Registry.SPEED_UPGRADE.get(), 1));
         m.quickMoveStack(fake, invSlot0);
         say(s, "shift-click a speed upgrade: upgrade slot 0 has " + crate.upgradeContainer().getItem(0) + ", speedFactor=" + crate.speedFactor());
+        m.removed(fake);
         inv.clearContent();
         return 1;
     }

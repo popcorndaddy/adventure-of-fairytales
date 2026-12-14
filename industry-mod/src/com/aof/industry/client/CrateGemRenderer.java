@@ -34,6 +34,8 @@ public final class CrateGemRenderer implements BlockEntityRenderer<SortingCrateB
     }
 
     @Override public void render(SortingCrateBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
+        // the lid, latch and gems sit on top: light them from the block above, not from inside the (dark) crate block
+        if (be.getLevel() != null) light = net.minecraft.client.renderer.LevelRenderer.getLightColor(be.getLevel(), be.getBlockPos().above());
         var state = be.getBlockState();
         Direction f = state.getValue(SortingCrateBlock.FACING);
         float angle = switch (f) { case EAST -> 90; case SOUTH -> 180; case WEST -> 270; default -> 0; };

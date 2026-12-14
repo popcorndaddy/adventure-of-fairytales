@@ -68,6 +68,12 @@ public class CrateMenu extends AbstractContainerMenu {
         for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, 9 + r * 9 + c, 0, 0));
         for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 0, 0));
         layout(totalRows, 0);
+        if (crate != null && !inv.player.isSpectator()) crate.startOpen();
+    }
+
+    @Override public void removed(Player p) {
+        super.removed(p);
+        if (crate != null && !p.isSpectator()) crate.stopOpen();
     }
 
     public CrateSort.Mode mode() { return CrateSort.Mode.values()[Math.floorMod(crate != null ? crate.sortMode() : mode.get(), 4)]; }

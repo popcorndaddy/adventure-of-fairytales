@@ -155,8 +155,8 @@ public final class SelfTest {
         }
         check(ForgeRegistries.ITEMS.containsKey(new ResourceLocation("productivebees", "spawn_egg_configurable_bee")),
                 "Productive Bees spawn egg item present (used by all 27 bee eggs)", "Productive Bees missing?");
-        check(!ForgeRegistries.ITEMS.containsKey(new ResourceLocation(MysticalBees.MODID, "thunder_bell")),
-                "Thunder Bell is gone", "mysticalbees:thunder_bell is still registered");
+        check(!ForgeRegistries.ITEMS.getKeys().contains(new ResourceLocation(MysticalBees.MODID, "thunder_bell")),
+                "Thunder Bell is gone (old worlds only keep it as an alias for the bell)", "mysticalbees:thunder_bell is still registered");
     }
 
     // ---------------------------------------------------------------- 2. recipes
@@ -462,8 +462,8 @@ public final class SelfTest {
     }
 
     private void gardenPost(BlockPos o) {
-        check(!ForgeRegistries.BLOCKS.containsKey(new ResourceLocation(MysticalBees.MODID, "cross_stake"))
-                        && !ForgeRegistries.ITEMS.containsKey(new ResourceLocation(MysticalBees.MODID, "cross_stake")),
+        check(!ForgeRegistries.BLOCKS.getKeys().contains(new ResourceLocation(MysticalBees.MODID, "cross_stake"))
+                        && !ForgeRegistries.ITEMS.getKeys().contains(new ResourceLocation(MysticalBees.MODID, "cross_stake")),
                 "Nothing named cross_stake is registered", "the old Cross Stake is still there");
         check("garden_post".equals(ForgeEvents.remapTarget("cross_stake")) && "bell".equals(ForgeEvents.remapTarget("thunder_bell")),
                 "Old worlds: Cross Stakes become Garden Posts and Thunder Bells become bells", "remap targets are wrong");

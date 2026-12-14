@@ -226,14 +226,71 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
     private long lidOrigin = Long.MIN_VALUE / 2;
     /** Client: whether something sat on top when the lid last moved; it only rattles then, so it never cuts into it. */
     private boolean lidBlocked;
+    /** Client: the lid opens from wherever it is (a delivery, or someone opening the crate). */
+    private void popLid() {
+        long now = level.getGameTime();
+        double was = now - lidOrigin;
+        boolean covered = coveredAbove();
+        if (covered) {
+            // under a backpack: the latch flips and the lid rattles; a rattle already going just carries on
+            if (!lidBlocked || was >= com.aof.industry.anim.LidMotion.RATTLE_END) {
+                if (!lidBlocked && was < com.aof.industry.anim.LidMotion.BOUNCE_END) {
+                    // the lid is up from before the block was placed: let it finish its own way down
+                } else {
+                    lidBlocked = true;
+                    lidOrigin = now;
+                    sound(com.aof.industry.Registry.CRATE_LID_OPEN.get());
+                    closeSoundAt = now + (long) com.aof.industry.anim.LatchMotion.shutTick(true);
+                }
+            }
+        } else {
+            // right after a rattle the lid waits for it to settle (-1), then pops open from shut (0)
+            double s = lidBlocked ? (was < com.aof.industry.anim.LidMotion.RATTLE_END ? -1 : 0)
+                    : com.aof.industry.anim.LidMotion.retrigger(was);
+            if (s >= 0) {
+                boolean fresh = lidBlocked || was >= com.aof.industry.anim.LidMotion.HOLD_END;
+                lidBlocked = false;
+                lidOrigin = now - (long) Math.floor(s);
+                // the opening sound only when the lid was shut or shutting; a lid already up just stays up
+                if (fresh) sound(com.aof.industry.Registry.CRATE_LID_OPEN.get());
+                closeSoundAt = lidOrigin + (long) com.aof.industry.anim.LidMotion.CLOSE_END;
+            }
+        }
+    }
+
+    /** Client: how many players have the crate open (sent by the server); the lid stays up while anyone does, like a chest. */
+    private int viewers;
+    private double lidTime(float partial) {
+        double t = level.getGameTime() - lidOrigin + partial;
+        return viewers > 0 && !lidBlocked ? Math.min(t, com.aof.industry.anim.LidMotion.HOLD_END - 0.001) : t;
+    }
+    @Override public boolean triggerEvent(int id, int param) {
+        if (id != 1) return super.triggerEvent(id, param);
+        if (level != null && level.isClientSide) {
+            int was = viewers; viewers = param;
+            long now = level.getGameTime();
+            if (was == 0 && viewers > 0) popLid();
+            else if (was > 0 && viewers == 0 && !lidBlocked) {
+                if (now - lidOrigin >= com.aof.industry.anim.LidMotion.OPEN_END) lidOrigin = now - (long) com.aof.industry.anim.LidMotion.HOLD_END;
+                closeSoundAt = lidOrigin + (long) com.aof.industry.anim.LidMotion.CLOSE_END;
+            }
+        }
+        return true;
+    }
+    /** Server: count the players looking inside and tell the clients. */
+    private int openers;
+    public void startOpen() { openers++; sendOpeners(); }
+    public void stopOpen() { openers = Math.max(0, openers - 1); sendOpeners(); }
+    private void sendOpeners() { if (level != null && !level.isClientSide) level.blockEvent(worldPosition, getBlockState().getBlock(), 1, openers); }
+
     public double lidAngle(float partial) {
         if (level == null) return 0;
-        double t = level.getGameTime() - lidOrigin + partial;
+        double t = lidTime(partial);
         return lidBlocked ? com.aof.industry.anim.LidMotion.rattle(t) : com.aof.industry.anim.LidMotion.angle(t);
     }
     public double latchAngle(float partial) {
         if (level == null) return 0;
-        return com.aof.industry.anim.LatchMotion.angle(level.getGameTime() - lidOrigin + partial, lidBlocked);
+        return com.aof.industry.anim.LatchMotion.angle(lidTime(partial), lidBlocked);
     }
     /** Anything with a shape in the block above (a backpack, a chest, a slab). */
     private boolean coveredAbove() {
@@ -259,6 +316,7 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
     /** Client: the tick the lid lands shut, for its sound. */
     private long closeSoundAt = Long.MIN_VALUE;
     public static void clientTick(Level level, BlockPos pos, BlockState state, SortingCrateBlockEntity crate) {
+        if (crate.viewers > 0 && !crate.lidBlocked) return;                 // held open: no closing click yet
         if (crate.closeSoundAt != Long.MIN_VALUE && level.getGameTime() >= crate.closeSoundAt) {
             crate.closeSoundAt = Long.MIN_VALUE;
             crate.sound(com.aof.industry.Registry.CRATE_LID_CLOSE.get());
@@ -316,34 +374,7 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
             long d = tag.getLong("LastDelivery");
             if (d != lastDelivery && level != null && level.isClientSide) {
                 // a new delivery: reopen the lid from wherever it is now, without a jump (anim/LidMotion.retrigger)
-                long now = level.getGameTime();
-                double was = now - lidOrigin;
-                boolean covered = coveredAbove();
-                if (covered) {
-                    // under a backpack: the latch flips and the lid rattles; a rattle already going just carries on
-                    if (!lidBlocked || was >= com.aof.industry.anim.LidMotion.RATTLE_END) {
-                        if (!lidBlocked && was < com.aof.industry.anim.LidMotion.BOUNCE_END) {
-                            // the lid is up from before the block was placed: let it finish its own way down
-                        } else {
-                            lidBlocked = true;
-                            lidOrigin = now;
-                            sound(com.aof.industry.Registry.CRATE_LID_OPEN.get());
-                            closeSoundAt = now + (long) com.aof.industry.anim.LatchMotion.shutTick(true);
-                        }
-                    }
-                } else {
-                    // right after a rattle the lid waits for it to settle (-1), then pops open from shut (0)
-                    double s = lidBlocked ? (was < com.aof.industry.anim.LidMotion.RATTLE_END ? -1 : 0)
-                            : com.aof.industry.anim.LidMotion.retrigger(was);
-                    if (s >= 0) {
-                        boolean fresh = lidBlocked || was >= com.aof.industry.anim.LidMotion.HOLD_END;
-                        lidBlocked = false;
-                        lidOrigin = now - (long) Math.floor(s);
-                        // the opening sound only when the lid was shut or shutting; a lid already up just stays up
-                        if (fresh) sound(com.aof.industry.Registry.CRATE_LID_OPEN.get());
-                        closeSoundAt = lidOrigin + (long) com.aof.industry.anim.LidMotion.CLOSE_END;
-                    }
-                }
+                popLid();
             }
             lastDelivery = d;
         }
