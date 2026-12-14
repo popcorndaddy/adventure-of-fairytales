@@ -1,0 +1,30 @@
+{
+	"name": "The Sandworm",
+	"icon": "endrem:exotic_eye",
+	"category": "patchouli:bosses",
+	"sortnum": -41,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "block_factorys_bosses:sandworm",
+			"name": "The Sandworm",
+			"text": ""
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Story boss 9 of 17.$(br2)$(l)Where$(): its nest in the desert.$(br2)$(l)The fight$(): no item is needed. It circles under the sand, then bursts out and roars for about 10 seconds before it attacks."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)Reward$(): everyone who fought it gets their own Exotic Eye. Everyone nearby gets its page of Apollo's Notes."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "endrem:exotic_eye",
+			"text": "",
+			"link_recipe": true,
+			"anchor": "exotic_eye"
+		}
+	]
+}

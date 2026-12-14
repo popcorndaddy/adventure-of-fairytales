@@ -7,7 +7,7 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "When you die, a $(l)corpse$() stays where you fell with everything you carried. Get back to it before something else does."
+			"text": "When you die, a $(l)corpse$() stays where you fell with everything you carried. Go back to it to collect your items."
 		}
 	]
 }

@@ -1,8 +1,8 @@
 {
 	"name": "Raising a Dragon",
 	"icon": "iceandfire:dragonegg_red",
-	"category": "patchouli:dragons",
-	"sortnum": 3,
+	"category": "patchouli:creatures",
+	"sortnum": 103,
 	"read_by_default": true,
 	"pages": [
 		{

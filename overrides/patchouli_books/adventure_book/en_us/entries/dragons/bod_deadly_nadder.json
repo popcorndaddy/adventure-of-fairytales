@@ -1,0 +1,23 @@
+{
+	"name": "Deadly Nadder",
+	"icon": "bookofdragons:deadly_nadder_egg",
+	"category": "patchouli:creatures",
+	"sortnum": 111,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "bookofdragons:deadly_nadder",
+			"name": "Deadly Nadder",
+			"text": ""
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Tracker class. 112 to 128 health.$(br2)$(l)Where$(): by day from day 1, in warm forests, jungles and cherry groves, usually near flowers. Never in taiga."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)Attack$(): a fire beam, about 5 damage plus burning, reaching 40 blocks.$(br2)$(l)Special move$(): a volley of 3 to 7 tail spikes, up to about 18 damage. Waits 10 seconds between volleys."
+		}
+	]
+}

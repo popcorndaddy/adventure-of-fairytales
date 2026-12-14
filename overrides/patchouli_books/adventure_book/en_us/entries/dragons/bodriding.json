@@ -1,0 +1,35 @@
+{
+	"name": "Riding and Orders",
+	"icon": "bookofdragons:rattlestaff",
+	"category": "patchouli:creatures",
+	"sortnum": 108,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "Only the owner can fly a dragon.$(br2)$(li)$(l)Space$(): take off, then beat the wings for speed.$(li)$(l)W and S$(): speed up and slow down. Double-tap W to cruise."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)$(l)Ctrl$(): run on the ground, brake in the air.$(li)$(l)A and D$(): slide sideways. Double-tap to dodge.$(li)$(l)Shift$(): dive.$(li)$(l)Left click$(): breath attack or bite.$(li)$(l)C$(): special move, once your bond is level 4.$(li)$(l)R$(): get off. In the air, press it twice."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)$(l)G$(): the dragon's saddle and chest slots.$(br2)Sneak-right-click a dragon to switch between Stay, Follow and Roam. A $(l)Rattle-Staff$() gives orders to several dragons at once, and a $(l)Dragon Whistle$() calls one back to you."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Feeding, petting, riding and spending time together raise its bond. A higher bond makes it listen better. Hunger, tiredness, fear and anger make it listen less."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "bookofdragons:rattlestaff",
+			"text": "Gives orders to every dragon bound to it.",
+			"link_recipe": true,
+			"anchor": "rattlestaff"
+		}
+	],
+	"extra_recipe_mappings": {
+		"bookofdragons:rattlestaff": 0
+	}
+}

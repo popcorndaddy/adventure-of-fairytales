@@ -1,6 +1,6 @@
 {
-	"name": "Creatures",
-	"description": "What lives out there.",
-	"icon": "alexsmobs:animal_dictionary",
-	"sortnum": 12
+	"name": "Creatures and Dragons",
+	"description": "Mobs, animals and Ice and Fire dragons.",
+	"icon": "iceandfire:dragonscales_blue",
+	"sortnum": 10
 }

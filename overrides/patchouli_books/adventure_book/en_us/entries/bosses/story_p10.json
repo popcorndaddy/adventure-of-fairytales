@@ -1,0 +1,30 @@
+{
+	"name": "Ancient Remnant",
+	"icon": "endrem:old_eye",
+	"category": "patchouli:bosses",
+	"sortnum": -40,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "cataclysm:ancient_remnant",
+			"name": "The Ancient Remnant",
+			"text": ""
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Story boss 10 of 17.$(br2)$(l)Where$(): deep inside the Cursed Pyramid, which is rare and only in deserts. An Eye of Desert points to the nearest one and isn't used up."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)The fight$(): brush Suspicious Sand in the pyramid to find the Necklace of the Desert, which wakes it. Clear the chamber first.$(br2)$(l)Reward$(): everyone who fought it gets their own Old Eye. Everyone nearby gets its page of Apollo's Notes."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "endrem:old_eye",
+			"text": "",
+			"link_recipe": true,
+			"anchor": "old_eye"
+		}
+	]
+}

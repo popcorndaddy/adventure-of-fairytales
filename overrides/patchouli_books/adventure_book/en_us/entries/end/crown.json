@@ -1,21 +1,17 @@
 {
 	"name": "The King's Crown",
 	"icon": "kubejs:kings_crown",
-	"category": "patchouli:end",
-	"sortnum": 3,
+	"category": "patchouli:realms",
+	"sortnum": 103,
 	"read_by_default": true,
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "Twelve eyes open the End. They don't finish the story.$(br2)The Crown was broken into four pieces, each kept by one of the hardest foes in the world:"
+			"text": "Twelve eyes open the End. The King's Crown is the final goal after that.$(br2)The Crown was broken into four pieces, each kept by one of the hardest foes in the world:"
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l:end/crown#crown_band)Band of the Crown$(/l): the Underworld Knight$(li)$(l:end/crown#crown_jewel)Jewel of the Crown$(/l): the Void Blossom$(li)$(l:end/crown#crown_crest)Crest of the Crown$(/l): the Wither$(li)$(l:end/crown#crown_setting)Setting of the Crown$(/l): the Harbinger"
-		},
-		{
-			"type": "patchouli:text",
-			"text": "The $(l:end/crown#dragons_heart)Dragon's Heart$(/l) binds them into $(l:end/crown#kings_crown)The King's Crown$(/l). Whoever wears it will understand why it was broken."
+			"text": "$(li)$(l:end/crown#crown_band)Band of the Crown$(/l): the Underworld Knight$(li)$(l:end/crown#crown_jewel)Jewel of the Crown$(/l): the Void Blossom$(li)$(l:end/crown#crown_crest)Crest of the Crown$(/l): the Wither$(li)$(l:end/crown#crown_setting)Setting of the Crown$(/l): the Harbinger$(br2)The $(l:end/crown#dragons_heart)Dragon's Heart$(/l) binds them into $(l:end/crown#kings_crown)The King's Crown$(/l)."
 		},
 		{
 			"type": "patchouli:spotlight",

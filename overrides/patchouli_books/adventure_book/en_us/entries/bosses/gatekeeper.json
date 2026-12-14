@@ -1,0 +1,28 @@
+{
+	"name": "Ancient Gatekeeper",
+	"icon": "aof_buddies:gatekeeper_spawn_egg",
+	"category": "patchouli:bosses",
+	"sortnum": 7,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "aof_buddies:gatekeeper",
+			"name": "The Ancient Gatekeeper",
+			"text": "Drops netherite, diamonds, echo shards and sometimes a Totem of Undying.",
+			"scale": 0.35
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Every End portal has a guardian. The $(l)Ancient Gatekeeper$() sleeps in front of the frame and wakes when he sees you. Until he is beaten, no eye can be placed in that portal."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)300 health. He smashes, sweeps and swings all four arms at once.$(li)He blocks arrows and spells, but a heavy hit staggers him.$(li)From a distance he plants his sword and pulls you in, then bursts.$(li)At half health he enrages and moves faster."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "He only fights players and never breaks blocks."
+		}
+	]
+}

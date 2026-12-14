@@ -1,0 +1,25 @@
+{
+	"name": "Food and Treasure",
+	"icon": "minecraft:tropical_fish",
+	"category": "patchouli:creatures",
+	"sortnum": 107,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "Each dragon's favorite food, then the treat it values twice as much:$(br2)$(li)$(l)Night Fury$(): raw salmon, tropical fish.$(li)$(l)Deadly Nadder$(): raw chicken, tropical fish.$(li)$(l)Gronckle$(): raw mutton, gold ore."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)$(l)Monstrous Nightmare$(): raw beef, tropical fish.$(li)$(l)Hideous Zippleback$(): raw salmon, pufferfish.$(li)$(l)Whispering Death$(): raw mutton, raw rabbit.$(li)$(l)Skrill$(): raw mutton, tropical fish.$(li)$(l)Speed Stinger$(): raw salmon, raw cod.$(li)$(l)Terrible Terror$(): raw cod, raw salmon."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)$(l)Hobgobbler$(): cooked chicken, raw cod.$(br2)Some dragons collect treasure. Throw it on the ground and they carry it to their nest:$(br2)$(li)$(l)Night Fury$(): amethyst and echo shards.$(li)$(l)Gronckle$(): raw iron, iron ore, cobblestone."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)$(l)Monstrous Nightmare$(): coal, charcoal, blaze rods.$(li)$(l)Whispering Death$(): bones and flint.$(li)$(l)Skrill$(): iron and copper ingots, lightning rods.$(br2)Pet a Whispering Death with a brush. The Monstrous Nightmare and the Skrill hate being petted."
+		}
+	]
+}

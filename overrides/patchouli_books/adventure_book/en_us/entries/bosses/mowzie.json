@@ -11,7 +11,7 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l)Frostmaw$(): sleeping in the snow, holding an $(l:bosses/mowzie#ice_crystal)Ice Crystal$(/l). Taking the crystal is a mistake you'll only make once.$(li)$(l)Umvuthi$(): the Sunbird, on a throne in the savanna."
+			"text": "$(li)$(l)Frostmaw$(): sleeping in the snow, holding an $(l:bosses/mowzie#ice_crystal)Ice Crystal$(/l). Taking the crystal wakes it.$(li)$(l)Umvuthi$(): the Sunbird, on a throne in the savanna."
 		},
 		{
 			"type": "patchouli:spotlight",

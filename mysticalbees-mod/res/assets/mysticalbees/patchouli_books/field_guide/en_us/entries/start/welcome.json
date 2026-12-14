@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "$(bold)Mystical Bees$() joins $(item)Productive Bees$() and $(item)Mystical Agriculture$().$(br2)Bees now fly out to your Mystical Agriculture crops and pollinate them. A pollinated crop gives a little extra when you harvest it, and some combinations give brand new materials.",
+   "text": "$(bold)Mystical Bees$() connects $(item)Productive Bees$() and $(item)Mystical Agriculture$().$(br2)Bees now fly out to your Mystical Agriculture crops and pollinate them. A pollinated crop gives a little extra when you harvest it, and some combinations give brand new materials.",
    "title": "Bees + Crops"
   },
   {

@@ -7,11 +7,11 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "Iron's magic runs deeper than its own book: $(l)T.O Magic 'n Extras$(), dragon spells from $(l)Ice and Fire: Spellbooks$(), boss magic from $(l)Cataclysm: Spellbooks$(), and skill trees that grow as you cast."
+			"text": "Add-ons expand Iron's Spells: $(l)T.O Magic 'n Extras$(), dragon spells from $(l)Ice and Fire: Spellbooks$(), boss magic from $(l)Cataclysm: Spellbooks$(), and skill trees that grow as you cast."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Wizard towers and the Catacombs are where scrolls collect."
+			"text": "Scrolls are most common in wizard towers and the Catacombs."
 		},
 		{
 			"type": "patchouli:crafting",

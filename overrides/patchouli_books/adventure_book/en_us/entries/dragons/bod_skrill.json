@@ -1,0 +1,31 @@
+{
+	"name": "Skrill",
+	"icon": "bookofdragons:skrill_egg",
+	"category": "patchouli:creatures",
+	"sortnum": 110,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "bookofdragons:skrill",
+			"name": "Skrill",
+			"text": ""
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Strike class. 106 to 120 health. Attacks players on sight."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)Where$(): after day 15. In thunderstorms it flies 60 to 110 blocks up. By day it flies over frozen and jagged peaks, ice spikes and snowy slopes, and over oceans in rain. Two are never within about 1000 blocks of each other."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)Attack$(): a lightning beam, about 10 damage, reaching about 60 blocks.$(br2)$(l)Special move$(): a lightning shield for 10 seconds that cuts damage taken by 85% and hits everything within 8 blocks for 8 damage. Needs bond level 4, then waits 2 minutes. Rain ends it."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "It fears only the Warden."
+		}
+	]
+}

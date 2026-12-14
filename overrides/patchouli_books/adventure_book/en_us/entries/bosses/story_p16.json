@@ -1,0 +1,30 @@
+{
+	"name": "The Harbinger",
+	"icon": "kubejs:crown_setting",
+	"category": "patchouli:bosses",
+	"sortnum": -34,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "cataclysm:the_harbinger",
+			"name": "The Harbinger",
+			"text": ""
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Story boss 16 of 17.$(br2)$(l)Where$(): in the Ancient Factory, deep underground. An Eye of Mech points to the nearest one."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)Reward$(): everyone who fought it gets their own Setting of the Crown, one of the four pieces of the King's Crown. Everyone nearby gets its page of Apollo's Notes."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "kubejs:crown_setting",
+			"text": "",
+			"link_recipe": true,
+			"anchor": "crown_setting"
+		}
+	]
+}

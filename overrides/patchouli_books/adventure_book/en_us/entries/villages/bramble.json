@@ -11,7 +11,7 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)Kill a dragon or a great beast near a village and, a minute later, he brings you a letter from its people, often with a map to something worth exploring.$(br2)He won't come into other worlds, or while something is trying to eat you."
+			"text": "$(li)Kill a dragon or a boss near a village and, a minute later, he brings you a letter from its people, often with a map to something worth exploring.$(br2)He won't come into other worlds, or while you are in combat."
 		},
 		{
 			"type": "patchouli:crafting",

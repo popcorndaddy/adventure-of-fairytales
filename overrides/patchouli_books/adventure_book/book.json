@@ -1,6 +1,6 @@
 {
 	"name": "Adventure Book",
-	"landing_text": "How this world works, and the way to the End.$(br2)$(l)Purple words$() lead somewhere. Hover an item for $(l)R$() and $(l)U$().",
+	"landing_text": "How the mods in this pack work, and the route to the End.$(br2)$(l)Purple words$() lead somewhere. Hover an item for $(l)R$() and $(l)U$().",
 	"version": 2,
 	"creative_tab": "minecraft:tools_and_utilities",
 	"use_resource_pack": true,
@@ -8,7 +8,7 @@
 	"use_blocky_font": true,
 	"book_texture": "kubejs:textures/gui/adventure_book.png",
 	"crafting_texture": "kubejs:textures/gui/adventure_crafting.png",
-	"model": "patchouli:book_purple",
+	"model": "aof_buddies:adventure_book",
 	"subtitle": "Adventures of Fairytale",
 	"text_color": "2A1A10",
 	"header_color": "4A2418",

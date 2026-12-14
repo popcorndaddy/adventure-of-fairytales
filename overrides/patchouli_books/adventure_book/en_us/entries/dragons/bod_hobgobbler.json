@@ -1,0 +1,23 @@
+{
+	"name": "Hobgobbler",
+	"icon": "bookofdragons:hobgobbler_scales",
+	"category": "patchouli:creatures",
+	"sortnum": 118,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "bookofdragons:hobgobbler",
+			"name": "Hobgobbler",
+			"text": ""
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Mystery class. 24 to 26 health.$(br2)$(l)Where$(): by day from day 1, in plains, meadows, forests and savannas, in flocks of up to 6. Crops nearby make them more likely. Never within 192 blocks of your bed."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)Attack$(): flaming drool, about 2 damage plus 4 seconds of fire, and a bite for about 4.$(br2)It can't be hurt by fire, runs from most monsters, and hunts chickens and rabbits."
+		}
+	]
+}

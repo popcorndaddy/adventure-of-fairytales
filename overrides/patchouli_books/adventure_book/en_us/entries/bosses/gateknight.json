@@ -1,0 +1,24 @@
+{
+	"name": "The Gate Knight",
+	"icon": "aof_buddies:gate_knight_spawn_egg",
+	"category": "patchouli:bosses",
+	"sortnum": 9,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "aof_buddies:gate_knight",
+			"name": "The Gate Knight",
+			"text": "",
+			"scale": 0.3
+		},
+		{
+			"type": "patchouli:text",
+			"text": "An ancient dark knight about eight blocks tall, with 600 health and a tower shield.$(br2)$(li)He cuts low across his front, stomps the ground, charges behind his shield and throws you back with an open palm."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)While his shield is up, arrows, spells and blows from the front don't land.$(li)At half health he kneels, can't be hurt, and nine wither skeletons rise. When they are all dead he stands and fights faster and harder.$(br2)Magic barely scratches him."
+		}
+	]
+}

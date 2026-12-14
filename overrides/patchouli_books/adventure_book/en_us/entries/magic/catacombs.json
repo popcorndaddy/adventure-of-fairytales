@@ -7,7 +7,7 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "Beneath the world lie the Catacombs, and on a throne at their heart sits the $(l)Dead King$().$(br2)A $(l:magic/catacombs#wayward_compass)Wayward Compass$(/l) points the way. His death leaves a Bone Key for the vaults below."
+			"text": "The Catacombs are a large underground structure. The $(l)Dead King$(), a boss, sits at the center.$(br2)A $(l:magic/catacombs#wayward_compass)Wayward Compass$(/l) points the way. His death leaves a Bone Key for the vaults below."
 		},
 		{
 			"type": "patchouli:crafting",

@@ -7,11 +7,11 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "Dig a small pool, ring it with flowers, and throw in a diamond.$(br2)The Twilight Forest has to be taken in order."
+			"text": "Dig a small pool, ring it with flowers, and throw in a diamond.$(br2)The Twilight Forest must be done in order."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Lands you haven't earned will curse you until the boss before them is dead: the Naga and the Lich, the Minoshroom and the Hydra, the Knight Phantoms and the Ur-Ghast, the Alpha Yeti and the Snow Queen.$(br2)A $(l:realms/twilight#magic_map)Magic Map$(/l) shows the way."
+			"text": "Each area is locked by a debuff until you defeat the boss before it: the Naga and the Lich, the Minoshroom and the Hydra, the Knight Phantoms and the Ur-Ghast, the Alpha Yeti and the Snow Queen.$(br2)A $(l:realms/twilight#magic_map)Magic Map$(/l) shows the way."
 		},
 		{
 			"type": "patchouli:spotlight",

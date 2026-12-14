@@ -1,8 +1,8 @@
 {
 	"name": "Upgrades",
 	"icon": "aof_industry:speed_upgrade",
-	"category": "patchouli:industry",
-	"sortnum": 4,
+	"category": "patchouli:crafting",
+	"sortnum": 104,
 	"read_by_default": true,
 	"pages": [
 		{

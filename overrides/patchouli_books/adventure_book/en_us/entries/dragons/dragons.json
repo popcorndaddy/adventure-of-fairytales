@@ -1,17 +1,17 @@
 {
 	"name": "Dragons",
 	"icon": "iceandfire:dragonscales_blue",
-	"category": "patchouli:dragons",
-	"sortnum": 0,
+	"category": "patchouli:creatures",
+	"sortnum": 100,
 	"read_by_default": true,
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "Fire dragons nest where it's warm, ice dragons where it's cold, lightning dragons in jungles and badlands. Young ones keep roosts on the surface. The old ones sleep in caves, on bigger hoards."
+			"text": "Fire dragons nest where it's warm, ice dragons where it's cold, lightning dragons in jungles and badlands. Young ones keep roosts on the surface. Older dragons sleep in caves with bigger hoards."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "No wild dragon can be tamed. The $(l:dragons/dragons#bestiary)Bestiary$(/l) fills in the rest."
+			"text": "These dragons can't be tamed from the wild. The $(l:dragons/dragons#bestiary)Bestiary$(/l) fills in the rest."
 		},
 		{
 			"type": "patchouli:spotlight",

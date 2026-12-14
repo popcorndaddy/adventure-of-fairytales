@@ -1,8 +1,8 @@
 {
 	"name": "What Dragons Drop",
 	"icon": "iceandfire:dragonbone",
-	"category": "patchouli:dragons",
-	"sortnum": 1,
+	"category": "patchouli:creatures",
+	"sortnum": 101,
 	"read_by_default": true,
 	"pages": [
 		{

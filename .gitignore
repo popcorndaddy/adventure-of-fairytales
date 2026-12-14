@@ -17,3 +17,4 @@ gatekeeper-art/*_log.txt
 
 __pycache__/
 *.pyc
+.superpowers/

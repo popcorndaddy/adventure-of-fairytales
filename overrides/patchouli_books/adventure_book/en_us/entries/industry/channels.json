@@ -1,8 +1,8 @@
 {
 	"name": "Crate Channels",
 	"icon": "aof_industry:moonsilver_tuning_fork",
-	"category": "patchouli:industry",
-	"sortnum": 6,
+	"category": "patchouli:crafting",
+	"sortnum": 106,
 	"read_by_default": true,
 	"pages": [
 		{

@@ -11,7 +11,7 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "A $(l:travel/waystones#waystone)Warp Stone$(/l) does the same from your pocket. $(l:travel/waystones#return_scroll)Return Scrolls$(/l) and $(l:travel/waystones#return_scroll)Warp Scrolls$(/l) are one-way tickets. $(l:travel/waystones#sharestone)Sharestones$(/l) only link to others of their colour."
+			"text": "A $(l:travel/waystones#waystone)Warp Stone$(/l) does the same from your pocket. $(l:travel/waystones#return_scroll)Return Scrolls$(/l) and $(l:travel/waystones#return_scroll)Warp Scrolls$(/l) teleport you once and are used up. $(l:travel/waystones#sharestone)Sharestones$(/l) only link to others of their colour."
 		},
 		{
 			"type": "patchouli:crafting",

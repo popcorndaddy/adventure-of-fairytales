@@ -1,0 +1,24 @@
+{
+	"name": "Withered Sentinel",
+	"icon": "minecraft:obsidian",
+	"category": "patchouli:bosses",
+	"sortnum": 8,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "kubejs:withered_sentinel",
+			"name": "The Withered Sentinel",
+			"text": "",
+			"scale": 0.4
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Light a new Nether portal and, two seconds later, the $(l)Withered Sentinel$() steps out of it. He kneels until a player comes within 16 blocks, then wakes."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)300 health. A long two-handed sweep, and a palm push that throws a shockwave in a cone.$(li)In his second phase he also stomps and dashes at whoever is furthest away.$(br2)He comes once per portal. Relighting a portal in the same place won't bring him back."
+		}
+	]
+}

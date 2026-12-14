@@ -1,0 +1,30 @@
+{
+	"name": "The Void Blossom",
+	"icon": "kubejs:crown_jewel",
+	"category": "patchouli:bosses",
+	"sortnum": -36,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:entity",
+			"entity": "bosses_of_mass_destruction:void_blossom",
+			"name": "The Void Blossom",
+			"text": ""
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Story boss 14 of 17.$(br2)$(l)Where$(): at the very bottom of the world. Void lilies point the way."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(l)Reward$(): everyone who fought it gets their own Jewel of the Crown, one of the four pieces of the King's Crown. Everyone nearby gets its page of Apollo's Notes."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "kubejs:crown_jewel",
+			"text": "",
+			"link_recipe": true,
+			"anchor": "crown_jewel"
+		}
+	]
+}

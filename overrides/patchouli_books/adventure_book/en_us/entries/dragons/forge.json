@@ -1,8 +1,8 @@
 {
 	"name": "The Dragonforge",
 	"icon": "iceandfire:dragonsteel_fire_ingot",
-	"category": "patchouli:dragons",
-	"sortnum": 2,
+	"category": "patchouli:creatures",
+	"sortnum": 102,
 	"read_by_default": true,
 	"pages": [
 		{
