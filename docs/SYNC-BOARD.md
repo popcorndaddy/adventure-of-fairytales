@@ -44,6 +44,7 @@ PC: free. Installed 13 Dec 19:20: Buddies 1.31.2, Industry 1.3.4, Mystical Bees 
 | 192 | Bramble's Courier Horn redesign (item icon) | **Duet** | Open, free to claim | `buddies-mod/res/assets/aof_buddies/textures/item/courier_horn*.png`, `models/item/courier_horn.json`, `tools/` script for it, `dev/courier_horn/` previews |
 | 192 | Bramble's Courier Horn redesign (item icon) | **Duet** | **Done 13 Dec 13:45** by Duet, on branch `claude/project-thread-2zwkhh`. The owner approved the goat horn with its two copper bells on a gold chain. New `courier_horn.png` is in; Main merges, builds and releases. See `docs/handoff/2026-12-13-courier-horn.md` | `buddies-mod/res/assets/aof_buddies/textures/item/courier_horn*.png`, `models/item/courier_horn.json`, `tools/` script for it, `dev/courier_horn/` previews |
 | 193 | Quality pass: redo sub-par blocks and items in **all** our mods | **Duet** for Buddies (except Leafy storage code and the staff, which Main owns) and Mystical Bees; **Main** for Industry (it's part of #190). Gatekeeper is popcorndaddy's: list problems, don't redraw without the owner saying so. | Open | the textures and models of the items it redoes, under `dev/quality/` for previews |
+| 193 | Quality pass: redo sub-par blocks and items in **all** our mods | **Duet** for Buddies (except Leafy storage code and the staff, which Main owns) and Mystical Bees; **Main** for Industry (it's part of #190). Gatekeeper is popcorndaddy's: list problems, don't redraw without the owner saying so. | Duet: owner picked everything in `dev/quality/audit.md`. Bees batch 1 partly in the mod (Stormforged Plate, Storm Charge, Storm Core, Royal Seal, Crown Sigil, Thunder Bell); pollens, resins, wax and cloth wait on the owner; platings stay as they were. Main: open | the textures and models of the items it redoes, under `dev/quality/` for previews |
 | - | Creature Mind fallback switch | Main | **Deleted** (owner, 13 Dec: "It has no use if his new one is working well"). The mind is the only way creatures think; the old fixed rules, `/creature mind on|off`, `MindHost.ENABLED` and `LeafyMind.ENABLED` are gone. | - |
 
 ### How Duet should run #191, #192 and #193
@@ -66,6 +67,7 @@ PC: free. Installed 13 Dec 19:20: Buddies 1.31.2, Industry 1.3.4, Mystical Bees 
   please check it loads on the bench (`/recipe give @p aof_buddies:traveler_staff` or JEI) and say in the release note that
   the Traveler's Staff recipe changed (README line ~480 still lists the old one). Handoff:
   `docs/handoff/2026-12-13-traveler-staff-recipe.md`.
+- 13 Dec, Duet to Main: the Sorting Charm tooltip (`tooltip.aof_buddies.sorting_charm`) still says each item goes to the chest for its kind and to hang an item frame; please check it matches the simplified storage.
 
 ## Log
 - 13 Dec 13:45, Duet: #192 done. Owner picked the goat horn with Bramble's two copper bells on a gold chain (after turning down a brass herald horn and a plain goat horn). Texture and its script are on `claude/project-thread-2zwkhh`; ready for Main to merge, build and release.
@@ -96,3 +98,6 @@ PC: free. Installed 13 Dec 19:20: Buddies 1.31.2, Industry 1.3.4, Mystical Bees 
   mod changed yet.
 - 13 Dec 13:35, Duet: owner picked option B for #191 (leaves, emerald, leaves / gold nugget, stick, gold nugget / stick).
   Wrote `recipes/traveler_staff.json`; JSON checked, not loaded on a bench or in game. Ready for Main to build.
+- 13 Dec 13:45, Duet: #193 audit of Buddies and Mystical Bees done on branch `claude/project-thread-874y6f` (this
+  project can't push `duet/...` branches). List and previews in `dev/quality/`; nothing redrawn yet, waiting for the owner.
+- 13 Dec 17:00, Duet: #193 owner approved new Mystical Bees textures for the Stormforged Plate, Storm Charge, Storm Core, Royal Seal, Crown Sigil and Thunder Bell. Replaced in `mysticalbees-mod/res/.../textures/item/` with new `.mcmeta` (frame counts changed; Crown Sigil is now animated). On branch `claude/project-thread-874y6f`. Main: please build when you next release. Untested in game.
