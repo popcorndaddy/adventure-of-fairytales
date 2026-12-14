@@ -325,7 +325,7 @@ the limits that keep it fair, and how the player sees it working. **Every number
 - **Phase C** gains the Assembler learning from the bench, and the Workshop Bell.
 - **Phase G** gains full work orders and the plaques.
 
-## 10. Exploration across dimensions (owner, 13 Dec, 17:53): for his approval
+## 10. Exploration across dimensions (owner, 13 Dec, 17:53): **approved by the owner 13 Dec, 18:06**
 
 **His words:** "dont forget there are other dimensions, so make players explore and travel for certain things and
 items for the mod. make exploration worth it for progression."
