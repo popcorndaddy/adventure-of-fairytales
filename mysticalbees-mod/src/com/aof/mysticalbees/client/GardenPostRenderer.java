@@ -20,10 +20,11 @@ import net.minecraft.world.level.Level;
  * blocks up), swinging as {@link CharmSway} describes. At rest it sits exactly where the approved preview showed it.
  */
 public class GardenPostRenderer implements BlockEntityRenderer<GardenPostBlockEntity> {
-    /** The charm is drawn 10/16 of a block across; its cord loop is this far above its centre. */
-    private static final float SIZE = 0.625f, LOOP = 0.23f;
-    /** The charm's centre at rest, for a post facing north (the arm points north): x, y, z in blocks. */
-    private static final float CX = 0.5f, CY = 2 + 4.5f / 16, CZ = 2.5f / 16;
+    /** The charm is drawn 10/16 of a block across; its cord loop (its top pixel row) is this far above its centre. */
+    private static final float SIZE = 0.625f, LOOP = SIZE / 2 - SIZE / 16;
+    /** The charm's centre at rest, for a post facing north (the arm points north): x, y, z in blocks. Its top edge
+     *  is at y 2 + 4.5/16, just over the hook, where the approved preview (tools/quality/garden_post.py) draws it. */
+    private static final float CX = 0.5f, CY = 2 + 4.5f / 16 - SIZE / 2, CZ = 2.5f / 16;
 
     private final ItemRenderer items;
 
