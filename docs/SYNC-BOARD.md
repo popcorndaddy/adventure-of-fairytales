@@ -29,7 +29,7 @@ Last updated: 13 Dec 2026, 13:10 (Chicago time), by Main.
 8. **Hand-offs.** When you finish or stop, add a dated line to "Log" below and a note in `docs/handoff/`.
 
 ## PC
-PC: free. Installed 13 Dec 19:20: Buddies 1.32.0, Industry 1.3.5, Mystical Bees 1.1.6 (hashes checked). Recycle Bin backups: Buddies 1.31.1, Industry 1.3.4.
+PC: free. Installed 13 Dec 22:10: Buddies 1.32.0, Industry 1.3.5, Mystical Bees 1.1.6 (hashes checked). Recycle Bin backups: Buddies 1.31.2, Industry 1.3.4, Mystical Bees 1.1.5.
 
 ## Tasks
 
