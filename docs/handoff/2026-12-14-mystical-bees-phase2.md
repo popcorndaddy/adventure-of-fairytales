@@ -18,14 +18,21 @@ first (`docs/handoff/2026-12-14-mystical-bees-phase1.md`).
 4. Regenerated data is already committed: the field guide (`tools/mb_book.py`), the quest chapter
    (`tools/mb_quests.py` → `44_storm_and_pollen.snbt`), the Adventure Book (`tools/fairy_book.py` +
    `tools/book_installer_js.py`) and the book/quest item checks.
-5. On a client (ask the owner before using his PC): place a Garden Post, hang a charm, watch it sway; open JEI on the
+5. **Old worlds, before release:** load a save from before phase 2 that has a placed Cross Stake and a Cross Stake item
+   in a chest. Both should come back as a Garden Post facing the same way. The remap in `ForgeEvents.onMissingItems`
+   was never run against a real save (neither was phase 1's Thunder Bell remap). If either vanishes, Forge isn't
+   aliasing the old name and the remap needs another route.
+6. On a client (ask the owner before using his PC): place a Garden Post, hang a charm, watch it sway; open JEI on the
    post (two pages: Garden Post charms, Crossing); open the field guide's "Garden Posts and Crossing" category; check
-   the Storm and Pollen quest line reads in order.
+   the Storm and Pollen quest line reads in order. Take a charm off (right-click with an empty hand, with a shield in the
+   off-hand too) and check it disappears from the post at once; log out and back in and check charms don't all do the
+   big "just hung" swing.
 
 ## What changed
 - **Cross Stake removed, Garden Post added.** A 3-block-tall post (copper, honeycomb, a fence) that holds one charm.
   Old worlds: `cross_stake` items and blocks remap to `garden_post` (`ForgeEvents`). Use with a charm hangs it; a
-  second charm doesn't replace the first; sneak-use takes it back; breaking the post drops the charm. Charms never wear
+  second charm doesn't replace the first; use with an empty main hand takes it back (not sneak-only, because vanilla
+  skips a block's use for a sneaking player holding anything in the off-hand); breaking the post drops the charm. Charms never wear
   out. Reach: the 7x7 area around the post, from one block below its base to one above (`CrossRules.reaches`).
 - **Charms** (`garden_post` config section):
   - Honeycomb Wreath: 25% chance of one extra growth stage each time a crop grows (any tended crop).

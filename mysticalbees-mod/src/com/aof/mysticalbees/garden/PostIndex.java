@@ -32,6 +32,11 @@ public final class PostIndex {
         get(level).computeIfAbsent(ChunkPos.asLong(pos), k -> new HashSet<>()).add(pos.immutable());
     }
 
+    /** Drops one post from the index, as a chunk unloading does; the selftest uses it to check {@code onLoad}. */
+    public static void forget(ServerLevel level, BlockPos pos) {
+        remove(level, pos);
+    }
+
     static void remove(ServerLevel level, BlockPos pos) {
         Map<Long, Set<BlockPos>> m = POSTS.get(level);
         if (m == null) return;

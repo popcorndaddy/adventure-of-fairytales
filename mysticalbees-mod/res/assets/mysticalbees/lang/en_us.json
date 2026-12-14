@@ -98,7 +98,7 @@
  "tooltip.mysticalbees.stormforged_shield": "Blocking a hostile's hit strikes it with chain lightning. Built in: Thorns III.",
  "tooltip.mysticalbees.stormforged_armor_resist": "Per piece: 15% magic resistance, 25% knockback resistance. Built in: Protection V, Blast Protection V.",
  "block.mysticalbees.garden_post": "Garden Post",
- "tooltip.mysticalbees.garden_post": "Right-click with a charm to hang it. The charm works on crops within 3 blocks to each side (a 7x7 area) and 1 block up or down. Sneak and right-click with an empty hand to take it back. Charms never wear out.",
+ "tooltip.mysticalbees.garden_post": "Right-click with a charm to hang it. The charm works on crops within 3 blocks to each side (a 7x7 area) and 1 block up or down. Right-click with an empty hand to take it back. Charms never wear out.",
  "item.mysticalbees.honeycomb_wreath": "Honeycomb Wreath",
  "tooltip.mysticalbees.honeycomb_wreath": "Hang on a Garden Post. Each time a crop in range grows, it has a 25% chance to grow one more stage.",
  "item.mysticalbees.bloom_bundle": "Bloom Bundle",

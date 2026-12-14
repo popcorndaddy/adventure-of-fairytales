@@ -107,11 +107,12 @@ public class GardenPostBlock extends Block implements EntityBlock {
         return pos.below(state.getValue(PART).ordinal());
     }
 
-    /** Use with a charm hangs it on the hook (one at a time); sneak-use with an empty hand takes it back. */
+    /** Use with a charm hangs it on the hook (one at a time); use with an empty hand takes it back. Not sneak-only:
+     *  vanilla skips a block's use when a sneaking player holds anything in either hand, a shield included. */
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         ItemStack held = player.getItemInHand(hand);
-        boolean takeBack = held.isEmpty() && player.isShiftKeyDown();
+        boolean takeBack = hand == InteractionHand.MAIN_HAND && held.isEmpty();
         if (!takeBack && !Charms.isCharm(held)) return InteractionResult.PASS;
         if (!(level.getBlockEntity(bottom(pos, state)) instanceof GardenPostBlockEntity post)) return InteractionResult.PASS;
         if (level.isClientSide) return InteractionResult.SUCCESS;

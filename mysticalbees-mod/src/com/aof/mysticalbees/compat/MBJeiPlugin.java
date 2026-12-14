@@ -46,7 +46,7 @@ public final class MBJeiPlugin implements IModPlugin {
     }
 
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration r) {
-        r.addRecipeCatalyst(new ItemStack(MysticalBees.GARDEN_POST_ITEM.get()), CHARMS, CROSSING);
+        r.addRecipeCatalyst(new ItemStack(MysticalBees.GARDEN_POST_ITEM.get()), CHARMS);   // crossing needs no post
     }
 
     /** Draws wrapped gray text and returns the y below it. */

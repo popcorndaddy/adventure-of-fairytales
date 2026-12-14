@@ -12,6 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -485,15 +486,19 @@ public final class SelfTest {
                 "A second charm doesn't replace the first", "result " + r1 + ", post holds " + post.charm());
         fp.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         fp.getInventory().clearContent();
-        fp.setShiftKeyDown(true);
+        fp.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(net.minecraft.world.item.Items.SHIELD));   // a shield must not get in the way
         level.getBlockState(p.above(2)).use(level, fp, InteractionHand.MAIN_HAND, hit(p.above(2)));
-        fp.setShiftKeyDown(false);
         boolean back = fp.getInventory().countItem(wreath) == 1;
-        check(!post.hasCharm() && back, "Sneak with an empty hand takes the charm back", "post holds " + post.charm() + ", player got it: " + back);
+        check(!post.hasCharm() && back, "Right-click with an empty hand takes the charm back, even holding a shield",
+                "post holds " + post.charm() + ", player got it: " + back);
         fp.getInventory().clearContent();
+        fp.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+        CompoundTag sync = post.getUpdateTag();
+        check(!sync.isEmpty() && !sync.getBoolean("hasCharm"), "An empty post tells clients its charm is gone",
+                "update tag " + sync);
 
         post.setCharm(stack(MysticalBees.HONEYCOMB_WREATH));
-        com.aof.mysticalbees.garden.PostIndex.remove(level, p);
+        com.aof.mysticalbees.garden.PostIndex.forget(level, p);
         boolean forgot = !reaches(p.offset(1, 0, 0), wreath);
         post.onLoad();
         check(forgot && reaches(p.offset(1, 0, 0), wreath), "The post is found again after the world reloads", "index not rebuilt on load");

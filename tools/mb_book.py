@@ -189,7 +189,7 @@ entry("cross", "post", "The Garden Post", MB + "garden_post", 0, [
          "Charms never wear out.", "What It's For"),
     craft("garden_post", "Place it on the ground. It stands $(bold)3 blocks tall$() and turns to face you."),
     text("$(li)$(bold)Right-click$() with a charm to hang it."
-         "$(li)$(bold)Sneak and right-click$() with an empty hand to take it back."
+         "$(li)$(bold)Right-click$() with an empty hand to take it back."
          "$(li)A post that already has a charm won't take a second one."
          "$(li)Breaking the post drops the charm too.", "Using It"),
     {"type": "patchouli:multiblock", "name": "Its Reach", "multiblock": post_mb, "enable_visualize": True,

@@ -1,0 +1,9 @@
+-d
+/tmp/jc
+-proc:none
+com/aof/mysticalbees/SelfTest.java
+com/aof/mysticalbees/compat/MBJeiPlugin.java
+com/aof/mysticalbees/garden/GardenPostBlock.java
+com/aof/mysticalbees/garden/GardenPostBlockEntity.java
+com/aof/mysticalbees/garden/Hybrids.java
+com/aof/mysticalbees/garden/PostIndex.java

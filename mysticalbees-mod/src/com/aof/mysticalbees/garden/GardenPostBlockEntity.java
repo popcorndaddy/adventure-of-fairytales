@@ -17,6 +17,8 @@ public class GardenPostBlockEntity extends BlockEntity {
     private ItemStack charm = ItemStack.EMPTY;
     /** Client only: game time the charm last changed, so the renderer can swing it as it settles. */
     public long hungAt = Long.MIN_VALUE;
+    /** False until the client's first copy of this post has loaded (client side only). */
+    private boolean synced;
 
     public GardenPostBlockEntity(BlockPos pos, BlockState state) {
         super(MysticalBees.GARDEN_POST_BE.get(), pos, state);
@@ -64,12 +66,17 @@ public class GardenPostBlockEntity extends BlockEntity {
         super.load(tag);
         ItemStack before = charm;
         charm = tag.contains("charm") ? ItemStack.of(tag.getCompound("charm")) : ItemStack.EMPTY;
-        if (level != null && level.isClientSide && !ItemStack.isSameItem(before, charm)) hungAt = level.getGameTime();
+        // the swing plays when a charm is hung while the post is in view, not when the chunk first arrives
+        if (level != null && level.isClientSide && synced && !charm.isEmpty() && !ItemStack.isSameItem(before, charm))
+            hungAt = level.getGameTime();
+        synced = true;
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
+        // always write a key: an empty update tag reaches the client as null and would leave a removed charm showing
+        tag.putBoolean("hasCharm", !charm.isEmpty());
         if (!charm.isEmpty()) tag.put("charm", charm.save(new CompoundTag()));
     }
 

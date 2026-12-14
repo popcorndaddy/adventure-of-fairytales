@@ -16,7 +16,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)$(bold)Right-click$() with a charm to hang it.$(li)$(bold)Sneak and right-click$() with an empty hand to take it back.$(li)A post that already has a charm won't take a second one.$(li)Breaking the post drops the charm too.",
+   "text": "$(li)$(bold)Right-click$() with a charm to hang it.$(li)$(bold)Right-click$() with an empty hand to take it back.$(li)A post that already has a charm won't take a second one.$(li)Breaking the post drops the charm too.",
    "title": "Using It"
   },
   {

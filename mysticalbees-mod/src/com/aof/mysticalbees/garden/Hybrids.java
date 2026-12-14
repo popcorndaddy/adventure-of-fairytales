@@ -31,7 +31,7 @@ public final class Hybrids {
             new Hybrid("mysticalbees:honeybloom", "mysticalagriculture:inferium", "#mysticalbees:flower_crops"),
             new Hybrid("mysticalbees:wardlace", "mysticalagriculture:iron", "mysticalagriculture:obsidian"),
             new Hybrid("mysticalbees:stormbloom", "mysticalagriculture:air", "mysticalagriculture:redstone"),
-            // Colten, 14 Dec: Crownflower comes from crossing the two hybrids (it replaces the Cross Stake's Sovereign Pollen)
+            // Colten, 14 Dec: Crownflower comes from crossing the two hybrids (the old pollen-from-a-stake route is gone)
             new Hybrid("mysticalbees:crownflower", "mysticalbees:stormbloom", "mysticalbees:wardlace"));
 
     static final String LAST_CROP = "mysticalbees:last_crop", LAST_POS = "mysticalbees:last_pos", LAST_TIME = "mysticalbees:last_time";
