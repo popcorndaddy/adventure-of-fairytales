@@ -141,6 +141,7 @@ public class MysticalBees {
         bus.addListener(this::setup);
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, MBConfig.SPEC);
         MinecraftForge.EVENT_BUS.register(new ForgeEvents());
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.GardenEvents.class);
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormAbilities());
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormEffects());
         net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,

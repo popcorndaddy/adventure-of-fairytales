@@ -88,7 +88,7 @@ public final class Pollination {
     }
 
     /** {age, max age} of a growing crop, or null when the block has no age to read. */
-    static int[] stage(BlockState state) {
+    public static int[] stage(BlockState state) {
         Block b = state.getBlock();
         if (b instanceof CropBlock c) return new int[]{c.getAge(state), c.getMaxAge()};
         if (b instanceof StemBlock) return new int[]{state.getValue(StemBlock.AGE), StemBlock.MAX_AGE};
@@ -198,13 +198,21 @@ public final class Pollination {
     /** Called from the crop's drop code. Returns the (possibly changed) drop list. */
     public static List<ItemStack> harvest(ServerLevel level, BlockPos pos, BlockState state, List<ItemStack> drops) {
         if (!(state.getBlock() instanceof MysticalCropBlock b)) return drops;
-        PollinationData data = PollinationData.get(level);
-        PollinationData.Mark m = data.remove(pos, level.getGameTime());
-        if (m == null || !b.isMaxAge(state)) return drops;
-
+        long now = level.getGameTime();
         Crop crop = b.getCrop();
         Item essence = crop.getEssenceItem();
         RandomSource rand = level.getRandom();
+
+        // Thriving bonus: on its own, whether or not a bee left a harvest mark
+        if (b.isMaxAge(state) && essence != null && GardenData.get(level).thriving(pos, now)
+                && rand.nextDouble() < com.aof.mysticalbees.garden.GardenEvents.essenceChance()) {
+            drops = new ArrayList<>(drops);
+            drops.add(new ItemStack(essence));
+        }
+
+        PollinationData data = PollinationData.get(level);
+        PollinationData.Mark m = data.remove(pos, now);
+        if (m == null || !b.isMaxAge(state)) return drops;
         List<ItemStack> out = new ArrayList<>(drops);
 
         Cross cross = activeCross(level, pos, crop);

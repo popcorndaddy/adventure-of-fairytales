@@ -57,7 +57,16 @@ public final class SelfTest {
 
     public static void register(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("mysticalbees").requires(s -> s.hasPermission(2))
-                .then(Commands.literal("selftest").executes(c -> new SelfTest(c.getSource()).run())));
+                .then(Commands.literal("selftest").executes(c -> new SelfTest(c.getSource()).run()))
+                // bench helper: one bee visit by the given species, as if a bee had hovered there
+                .then(Commands.literal("tend")
+                        .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+                                .then(Commands.argument("species", com.mojang.brigadier.arguments.StringArgumentType.greedyString())
+                                        .executes(c -> {
+                                            BlockPos p = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos");
+                                            Pollination.visit(c.getSource().getLevel(), p, com.mojang.brigadier.arguments.StringArgumentType.getString(c, "species"));
+                                            return 1;
+                                        })))));
     }
 
     // ---------------------------------------------------------------- output
@@ -226,6 +235,12 @@ public final class SelfTest {
         return s;
     }
 
+    private static int count(List<ItemStack> drops, net.minecraft.world.item.Item item) {
+        int n = 0;
+        for (ItemStack d : drops) if (d.is(item)) n += d.getCount();
+        return n;
+    }
+
     private void garden(BlockPos o) {
         com.aof.mysticalbees.garden.GardenData g = com.aof.mysticalbees.garden.GardenData.get(level);
         long now = level.getGameTime();
@@ -277,6 +292,40 @@ public final class SelfTest {
         check(mark != null && mark.species.equals(match), "A plain bee after the matching bee keeps the essence bonus",
                 "mark is " + (mark == null ? "gone" : mark.species));
 
+        // growth: the extra stage, forced to always happen so the check is not left to chance
+        com.aof.mysticalbees.garden.GardenEvents.chanceOverride = 1.0;
+        com.aof.mysticalbees.garden.GardenEvents.essenceChanceOverride = 1.0;
+        try {
+            BlockPos t = o.offset(0, 3, 2);
+            planted(t, ib, 2);
+            Pollination.visit(level, t, match);
+            com.aof.mysticalbees.garden.GardenEvents.onCropGrown(new net.minecraftforge.event.level.BlockEvent.CropGrowEvent.Post(level, t, level.getBlockState(t), level.getBlockState(t)));
+            check(ib.getAge(level.getBlockState(t)) == 3, "A Thriving crop can grow an extra stage (and only one)", "age is " + ib.getAge(level.getBlockState(t)));
+
+            BlockPos h = o.offset(12, 3, 2);
+            planted(h, ib, 2);
+            com.aof.mysticalbees.garden.GardenEvents.onCropGrown(new net.minecraftforge.event.level.BlockEvent.CropGrowEvent.Post(level, h, level.getBlockState(h), level.getBlockState(h)));
+            check(ib.getAge(level.getBlockState(h)) == 2, "A Healthy crop never gets an extra stage", "age is " + ib.getAge(level.getBlockState(h)));
+
+            com.aof.mysticalbees.garden.GardenEvents.onCropGrown(new net.minecraftforge.event.level.BlockEvent.CropGrowEvent.Post(level, c, level.getBlockState(c), level.getBlockState(c)));
+            check(ib.isMaxAge(level.getBlockState(c)), "A Thriving crop at max age is not changed", "state changed");
+
+            // essence: the same one-essence drop list through the harvest code, Thriving against Healthy
+            net.minecraft.world.item.Item ess = iron.getEssenceItem();
+            BlockState grown = grown(ib);
+            BlockPos tt = o.offset(18, 3, 4);   // made Thriving straight in the record, so no bee mark adds its own chance
+            planted(tt, ib, ib.getMaxAge());
+            com.aof.mysticalbees.garden.GardenData.get(level).visit(tt, 2, now, 12000);
+            int thriving = count(Pollination.harvest(level, tt, grown, new ArrayList<>(List.of(new ItemStack(ess)))), ess);
+            BlockPos hh = o.offset(12, 3, 4);
+            planted(hh, ib, ib.getMaxAge());
+            int healthy = count(Pollination.harvest(level, hh, grown, new ArrayList<>(List.of(new ItemStack(ess)))), ess);
+            check(thriving == healthy + 1, "A Thriving MA crop can drop bonus essence", "Thriving " + thriving + ", Healthy " + healthy);
+        } finally {
+            com.aof.mysticalbees.garden.GardenEvents.chanceOverride = null;
+            com.aof.mysticalbees.garden.GardenEvents.essenceChanceOverride = null;
+        }
+
         if (!MBConfig.VANILLA_CROPS.get()) { warn("vanillaCrops is off in the config, wheat checks skipped"); return; }
         CropBlock wheat = (CropBlock) Blocks.WHEAT;
         BlockPos w = o.offset(0, 3, 4);
@@ -288,6 +337,9 @@ public final class SelfTest {
         BlockPos w2 = o.offset(6, 3, 4);
         planted(w2, wheat, wheat.getMaxAge());
         check(!Pollination.visitable(level, w2, plain), "Fully grown wheat is left alone", "still visitable");
+        com.aof.mysticalbees.garden.GardenData.get(level).visit(w2, 2, now, 12000);
+        List<ItemStack> wheatDrops = new ArrayList<>(List.of(new ItemStack(net.minecraft.world.item.Items.WHEAT)));
+        check(Pollination.harvest(level, w2, level.getBlockState(w2), wheatDrops).size() == 1, "Vanilla crops get no essence bonus", "drops changed");
     }
 
     // ---------------------------------------------------------------- 5. crosses
