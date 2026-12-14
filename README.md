@@ -11,6 +11,9 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.23.1
+**The Cave Dweller, cleaned up.** Buddies & Bosses 1.31.2. He's rebuilt as a proper Blockbench model: whole-pixel blocks on the Minecraft grid, no tilted pieces, 852 clean blocks instead of thousands of little chunks, and a sharp pixel-art texture in his own colours. His mouth, teeth, claws and back spikes are all still there, and his eyes still glow. Same size, same animations, same fight. His GeckoLib Blockbench project is `dev/cave_dweller/cave_dweller_geckolib.bbmodel`.
+
 ## New in 1.23.0
 **Leafy has a mind of his own.** Buddies & Bosses 1.31.1. Leafy now has moods, and his face and body show them: he can be happy, sad, nervous, curious or sleepy. He remembers who has been kind to him, learns what he likes, and grows braver around friends. He hides when he's truly scared, not at every noise. The Cave Dweller now warns you before it drives you out, and the Gate Knight remembers who has challenged it. The new Book of Creatures describes every creature, with search and filters.
 
