@@ -14,6 +14,9 @@ public final class ServerConfig {
     public static final ForgeConfigSpec SPEC;
     public static final ForgeConfigSpec.BooleanValue CRATE_FEEDING;
     public static final ForgeConfigSpec.ConfigValue<List<? extends Integer>> CRATE_FEED_LIMITS;
+    public static final ForgeConfigSpec.BooleanValue SEASONING;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends Integer>> SEASONING_STEPS;
+    public static final ForgeConfigSpec.DoubleValue SEASONING_BONUS;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -23,7 +26,22 @@ public final class ServerConfig {
         CRATE_FEED_LIMITS = b.comment("How many touching machines each crate tier feeds: Wooden, Iron-bound, Emberbrass, Moonsilver.")
                 .defineList("machinesPerTier", List.of(1, 2, 4, 6), o -> o instanceof Integer i && i >= 0 && i <= 6);
         b.pop();
+        b.push("seasoning");
+        SEASONING = b.comment("Machines wear in: they count what they make and get a little faster at set milestones.")
+                .define("enabled", true);
+        SEASONING_STEPS = b.comment("Items made to reach each seasoning step.")
+                .defineList("steps", List.of(500, 5000, 25000), o -> o instanceof Integer i && i > 0);
+        SEASONING_BONUS = b.comment("Extra speed per step (0.05 = 5%).")
+                .defineInRange("bonusPerStep", 0.05, 0.0, 0.5);
+        b.pop();
         SPEC = b.build();
+    }
+
+    /** The seasoning step for a machine that has made {@code made} items (0 to the number of steps). */
+    public static int seasoning(long made) {
+        int s = 0;
+        for (int need : SEASONING_STEPS.get()) if (made >= need) s++;
+        return s;
     }
 
     /** How many machines a crate of this tier feeds. */

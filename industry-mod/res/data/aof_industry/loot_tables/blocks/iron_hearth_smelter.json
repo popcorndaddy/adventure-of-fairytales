@@ -7,7 +7,20 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "aof_industry:iron_hearth_smelter"
+          "name": "aof_industry:iron_hearth_smelter",
+          "functions": [
+            {
+              "function": "minecraft:copy_nbt",
+              "source": "block_entity",
+              "ops": [
+                {
+                  "source": "Made",
+                  "target": "BlockEntityTag.Made",
+                  "op": "replace"
+                }
+              ]
+            }
+          ]
         }
       ],
       "conditions": [

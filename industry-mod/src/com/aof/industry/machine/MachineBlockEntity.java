@@ -84,7 +84,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         }
         if (isBurning()) {
             burnLeft = Math.max(0, burnLeft - Upgrade.fuelRate(upgrades(Upgrade.SPEED), upgrades(Upgrade.EFFICIENCY)));
-            if (work) work(Upgrade.workRate(upgrades(Upgrade.SPEED)));
+            if (work) work(workRate());
         }
         if (upgrades(Upgrade.OUTPUT) > 0 && --pushCooldown <= 0) { pushCooldown = 8; pushOutputs(); }
         if (--feedCooldown <= 0) { feedCooldown = 10; feedFromCrates(); }
@@ -161,6 +161,20 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         return false;
     }
 
+    // ---- machines wear in (redesign §9.3, mechanic 3) ----
+    /** Everything this machine has made, over its whole life (kept on the item when it's broken). */
+    protected long made;
+    public long made() { return made; }
+    public int seasoning() { return com.aof.industry.ServerConfig.seasoning(made); }
+    /** Work speed: Speed upgrades times the seasoning bonus (+5% a step, +15% at most). */
+    public double workRate() {
+        double r = Upgrade.workRate(upgrades(Upgrade.SPEED));
+        if (com.aof.industry.ServerConfig.SEASONING.get()) r *= 1 + seasoning() * com.aof.industry.ServerConfig.SEASONING_BONUS.get();
+        return r;
+    }
+    /** Called when the machine finishes items. */
+    protected void madeItems(int n) { made += n; }
+
     /** Whether any input slot holds something (so fuel is only taken when there's work to burn it on). */
     protected abstract boolean hasInputs();
 
@@ -216,6 +230,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         ContainerHelper.saveAllItems(tag, items);
         tag.putDouble("BurnLeft", burnLeft);
         tag.putDouble("BurnTotal", burnTotal);
+        if (made > 0) tag.putLong("Made", made);       // only when used, so unused machines still stack as items
     }
 
     @Override
@@ -225,6 +240,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         ContainerHelper.loadAllItems(tag, items);
         burnLeft = tag.getDouble("BurnLeft");
         burnTotal = tag.getDouble("BurnTotal");
+        made = tag.getLong("Made");
     }
 
     // ---- other mods' pipes see the same faces as hoppers: top = inputs, sides = fuel, bottom = outputs ----

@@ -38,6 +38,20 @@ public class MachineBlock extends BaseEntityBlock {
 
     /** 0 = the base machine, then Iron-bound, Emberbrass, Moonsilver. */
     private int tier;
+    /** A seasoned machine's item shows how much it has made (redesign §9.3: machines wear in). */
+    @Override
+    public void appendHoverText(net.minecraft.world.item.ItemStack stack, @org.jetbrains.annotations.Nullable net.minecraft.world.level.BlockGetter level,
+                                java.util.List<net.minecraft.network.chat.Component> tip, net.minecraft.world.item.TooltipFlag flag) {
+        var be = stack.getTagElement("BlockEntityTag");
+        long made = be == null ? 0 : be.getLong("Made");
+        if (made <= 0) return;
+        String n = java.text.NumberFormat.getIntegerInstance(java.util.Locale.ROOT).format(made);
+        int step = com.aof.industry.ServerConfig.SPEC.isLoaded() ? com.aof.industry.ServerConfig.seasoning(made) : 0;
+        tip.add(step > 0
+                ? net.minecraft.network.chat.Component.translatable("tooltip.aof_industry.seasoned", step, n).withStyle(net.minecraft.ChatFormatting.GOLD)
+                : net.minecraft.network.chat.Component.translatable("tooltip.aof_industry.made", n).withStyle(net.minecraft.ChatFormatting.GRAY));
+    }
+
     public int tier() { return tier; }
     public MachineBlock(Properties props, Supplier<? extends BlockEntityType<? extends MachineBlockEntity>> type, int tier) { this(props, type); this.tier = tier; }
 

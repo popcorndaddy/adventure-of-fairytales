@@ -119,7 +119,7 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
         if (progress >= time) {
             // one stroke presses up to the tier's batch (1/3/5/7), as long as inputs, die, output room and fuel allow
             int batch = BATCH[getBlockState().getBlock() instanceof MachineBlock b ? Math.min(3, b.tier()) : 0];
-            double perItem = time * Upgrade.fuelRate(upgrades(Upgrade.SPEED), upgrades(Upgrade.EFFICIENCY)) / Upgrade.workRate(upgrades(Upgrade.SPEED));
+            double perItem = time * Upgrade.fuelRate(upgrades(Upgrade.SPEED), upgrades(Upgrade.EFFICIENCY)) / workRate();
             PressingRecipe r = current;
             for (int n = 0; n < batch; n++) {
                 if (n > 0) {                                    // extra items: same recipe still matches, and fuel pays for them
@@ -150,6 +150,7 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
         int[] pick = r.assignment(inputs(), items.get(DIE));
         ItemStack result = r.result().copy();
         for (int k = 0; k < pick.length; k++) items.get(pick[k]).shrink(r.inputs().get(k).count());
+        madeItems(result.getCount());
         if (r.needsDie()) {
             ItemStack die = items.get(DIE);
             if (die.hurt(1, level.random, null)) { die.shrink(1); die.setDamageValue(0); }

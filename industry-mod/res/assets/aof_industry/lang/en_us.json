@@ -91,5 +91,7 @@
   "subtitles.aof_industry.machine.press.lift": "Press lifts",
   "subtitles.aof_industry.crate.lid.open": "Crate lid opens",
   "subtitles.aof_industry.crate.lid.close": "Crate lid shuts",
-  "subtitles.aof_industry.tool.tuning_fork.tune": "Tuning Fork rings"
+  "subtitles.aof_industry.tool.tuning_fork.tune": "Tuning Fork rings",
+  "tooltip.aof_industry.seasoned": "Seasoned %s: %s made",
+  "tooltip.aof_industry.made": "%s made"
 }

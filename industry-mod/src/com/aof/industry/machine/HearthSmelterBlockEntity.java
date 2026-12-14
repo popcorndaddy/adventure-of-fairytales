@@ -121,6 +121,7 @@ public final class HearthSmelterBlockEntity extends MachineBlockEntity {
                 ItemStack out = items.get(OUT + l);
                 if (out.isEmpty()) items.set(OUT + l, result); else out.grow(result.getCount());
                 items.get(IN + l).shrink(1);
+                madeItems(result.getCount());
             }
         }
     }

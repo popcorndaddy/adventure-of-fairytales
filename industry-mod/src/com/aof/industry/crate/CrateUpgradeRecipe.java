@@ -16,7 +16,7 @@ import net.minecraft.world.item.crafting.ShapedRecipe;
  */
 public class CrateUpgradeRecipe extends ShapedRecipe {
     /** Block-entity data that carries over to the next tier. Contents ({@code Items}) never do. */
-    static final String[] CARRIED = {"Upgrades", "Channel", "Die"};
+    static final String[] CARRIED = {"Upgrades", "Channel", "Die", "Made"};
 
     public CrateUpgradeRecipe(ShapedRecipe base) {
         super(base.getId(), base.getGroup(), base.category(), base.getWidth(), base.getHeight(), base.getIngredients(),

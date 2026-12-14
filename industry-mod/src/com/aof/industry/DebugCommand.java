@@ -1,5 +1,7 @@
 package com.aof.industry;
 
+import com.aof.industry.machine.Upgrade;
+
 import com.aof.industry.press.PressingRecipe;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -43,6 +45,17 @@ public final class DebugCommand {
         d.register(Commands.literal("aofi").requires(s -> s.hasPermission(2))
             .then(Commands.literal("anim").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
                 .executes(c -> anim(c.getSource(), net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos")))))
+            .then(Commands.literal("machine").then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+                .executes(c -> {
+                    var at = net.minecraft.commands.arguments.coordinates.BlockPosArgument.getLoadedBlockPos(c, "pos");
+                    if (!(c.getSource().getLevel().getBlockEntity(at) instanceof com.aof.industry.machine.MachineBlockEntity m)) {
+                        c.getSource().sendFailure(net.minecraft.network.chat.Component.literal("not a machine")); return 0; }
+                    String line = String.format(java.util.Locale.ROOT, "made %d, seasoning %d, speed %.2f", m.made(), m.seasoning(), m.workRate() / Upgrade.workRate(m.upgrades(Upgrade.SPEED)));
+                    c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal(line), false); return 1; })))
+            .then(Commands.literal("setting").then(Commands.literal("seasoning").then(Commands.argument("on", com.mojang.brigadier.arguments.BoolArgumentType.bool())
+                .executes(c -> { boolean on = com.mojang.brigadier.arguments.BoolArgumentType.getBool(c, "on");
+                    ServerConfig.SEASONING.set(on);
+                    c.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal("seasoning = " + on), true); return 1; }))))
             .then(Commands.literal("setting").then(Commands.literal("crateFeeding").then(Commands.argument("on", com.mojang.brigadier.arguments.BoolArgumentType.bool())
                 .executes(c -> { boolean on = com.mojang.brigadier.arguments.BoolArgumentType.getBool(c, "on");
                     ServerConfig.CRATE_FEEDING.set(on);

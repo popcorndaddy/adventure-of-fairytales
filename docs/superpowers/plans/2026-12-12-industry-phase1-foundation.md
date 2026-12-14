@@ -155,3 +155,8 @@ bump to 1.2.0 on a branch, and **ask the owner before the in-game test scene che
   order, machines take one craft's worth and coal-strength fuel, results into the inbox; `/aofi setting crateFeeding`.
   Bench `crate_feed_scenario.py` 9/9 (seen failing first). Industry 1.3.0. Ruling: the Wrench's link lines wait for
   the Wrench (Ch 1 art). `crate_lamp_scenario` now polls instead of sleeping (it was flaky).
+- 13 Dec: **machines wear in** (§9.3 mechanic 3): `Made` count saved on machines, kept on the item (loot copy_nbt),
+  carried by tier-upgrade crafting; steps at 500/5,000/25,000 (+5% each, settings `seasoning.*`); tooltip
+  "Seasoned N: X made"; `/aofi machine <pos>`. Bench `seasoning_scenario.py` 11/11 (seen failing first); machine_tiers
+  12, crate_feed 9, stamp 12, review_fixes 6. Industry 1.3.1. The look of each step (handles, brass, maker's mark) waits
+  for art previews.
