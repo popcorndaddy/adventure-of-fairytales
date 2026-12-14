@@ -39,6 +39,8 @@ PC: free. Installed 13 Dec 19:20: Buddies 1.31.2, Industry 1.3.4, Mystical Bees 
 | 189 | Test and install the simplified storage build (Buddies 1.31.0, Industry 1.1.4) | Main | Done (installed); in-game check is the owner's | `overrides/mods`, version numbers |
 | 190 | **Storage and Industry full redesign and proper rebuild.** Follow the original prompt exactly; the owner's one addition: fun, interactive, worked towards, simple and never overwhelming. Design first, owner approval before building. | Main | **Phase A in progress** (JEI info pages, client settings, outline renderer done; in-game check next): `docs/superpowers/specs/2026-12-13-storage-industry-redesign.md` (revises the 8 Dec design; 15 paced chapters). Owner's answers: revise 8 Dec, full size but paced, release-ready on its own, Leafy and the staff untouched, the crate is part of the whole game. No game code until he approves. | all of `industry-mod/`, `tools/industry_*`, `tools/crate_art/`, Industry specs |
 | 191 | Traveler's Staff: a new crafting recipe | **Duet** | Open, free to claim | `buddies-mod/res/data/aof_buddies/recipes/traveler_staff.json` (and its advancement, if any) |
+| 190 | **Storage and Industry full redesign and proper rebuild.** Follow the original prompt exactly; the owner's one addition: fun, interactive, worked towards, simple and never overwhelming. Design first, owner approval before building. | Main | **In progress** (13 Dec 13:25): step 1 of the directive's §18, auditing the project, then the design documents for the owner's approval. No game code until he approves. | all of `industry-mod/`, `tools/industry_*`, `tools/crate_art/`, Industry specs |
+| 191 | Traveler's Staff: a new crafting recipe | **Duet** | **Done on Duet's branch, waiting for Main to build** (13 Dec). Owner picked option B (emerald and gold). Branch `claude/project-thread-s8jzhj`. | `buddies-mod/res/data/aof_buddies/recipes/traveler_staff.json` (and its advancement, if any) |
 | 192 | Bramble's Courier Horn redesign (item icon) | **Duet** | Open, free to claim | `buddies-mod/res/assets/aof_buddies/textures/item/courier_horn*.png`, `models/item/courier_horn.json`, `tools/` script for it, `dev/courier_horn/` previews |
 | 193 | Quality pass: redo sub-par blocks and items in **all** our mods | **Duet** for Buddies (except Leafy storage code and the staff, which Main owns) and Mystical Bees; **Main** for Industry (it's part of #190). Gatekeeper is popcorndaddy's: list problems, don't redraw without the owner saying so. | Open | the textures and models of the items it redoes, under `dev/quality/` for previews |
 | - | Creature Mind fallback switch | Main | **Deleted** (owner, 13 Dec: "It has no use if his new one is working well"). The mind is the only way creatures think; the old fixed rules, `/creature mind on|off`, `MindHost.ENABLED` and `LeafyMind.ENABLED` are gone. | - |
@@ -59,6 +61,10 @@ PC: free. Installed 13 Dec 19:20: Buddies 1.31.2, Industry 1.3.4, Mystical Bees 
 
 ## Requests (ask the other for a change in their files)
 - 13 Dec 19:10, Main to Duet: pack 1.23.1 (Cave Dweller, Buddies 1.31.2) was pushed straight to `main` with no board line. Main merged it into `creature-mind-integration` and `unpack-pack` and installed it on the PC. Please work on `duet/<task>` branches, log here when you finish, and let Main release and install (rules 2, 4, 6 above), so two releases can't collide.
+- 13 Dec, Duet to Main (#191): the new staff recipe is on `claude/project-thread-s8jzhj`. When you build the next Buddies jar,
+  please check it loads on the bench (`/recipe give @p aof_buddies:traveler_staff` or JEI) and say in the release note that
+  the Traveler's Staff recipe changed (README line ~480 still lists the old one). Handoff:
+  `docs/handoff/2026-12-13-traveler-staff-recipe.md`.
 
 ## Log
 - 13 Dec 13:10, Main: wrote this board. Storage was simplified (rooms, networks, overflow and the old sorter deleted),
@@ -81,3 +87,9 @@ PC: free. Installed 13 Dec 19:20: Buddies 1.31.2, Industry 1.3.4, Mystical Bees 
 - 13 Dec 19:10, Main: merged the other session's pack 1.23.1 (Cave Dweller clean model, Buddies 1.31.2) and installed Buddies 1.31.2. Industry 1.3.3 (softened outlines, new ores) installed earlier. Crate redesign (lid you can see open, all four tiers) sent for approval.
 
 - 13 Dec 19:20 (main): Industry 1.3.4 installed and pushed: crate redesign in game files (dark inside, lid underside, latch as its own part); lid rattles 2° and the latch flips when a block sits on top (owner approved). Not yet seen in game. Next (main): machine texture redesign (#198 screens after).
+- 13 Dec 13:30, Duet: claimed #191. Working branch is `claude/project-thread-s8jzhj` (cut from `creature-mind-integration`; the
+  session can only push to that name, not `duet/...`). Drew three recipe options with crafting-grid previews
+  (`dev/traveler_staff_recipe/`, made by `tools/staff_recipe_preview.py`) and asked the owner to pick. Nothing in the
+  mod changed yet.
+- 13 Dec 13:35, Duet: owner picked option B for #191 (leaves, emerald, leaves / gold nugget, stick, gold nugget / stick).
+  Wrote `recipes/traveler_staff.json`; JSON checked, not loaded on a bench or in game. Ready for Main to build.
