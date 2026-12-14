@@ -35,6 +35,10 @@ public class MysticalBees {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, MODID);
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MODID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+    public static final DeferredRegister<net.minecraft.core.particles.ParticleType<?>> PARTICLES = DeferredRegister.create(Registries.PARTICLE_TYPE, MODID);
+    /** The sparkle a Thriving crop gives off (garden/GardenFx, client/ThriveGlintParticle). */
+    public static final RegistryObject<net.minecraft.core.particles.SimpleParticleType> THRIVE_GLINT =
+            PARTICLES.register("thrive_glint", () -> new net.minecraft.core.particles.SimpleParticleType(false));
 
     public static final RegistryObject<Block> CROSS_STAKE = BLOCKS.register("cross_stake", CrossStakeBlock::new);
     public static final RegistryObject<Item> CROSS_STAKE_ITEM = ITEMS.register("cross_stake",
@@ -138,14 +142,16 @@ public class MysticalBees {
         BLOCKS.register(bus);
         ITEMS.register(bus);
         TABS.register(bus);
+        PARTICLES.register(bus);
         bus.addListener(this::setup);
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, MBConfig.SPEC);
         MinecraftForge.EVENT_BUS.register(new ForgeEvents());
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.GardenEvents.class);
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.GardenFx.class);
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormAbilities());
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormEffects());
         net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
-                () -> () -> { bus.addListener(com.aof.mysticalbees.client.ClientSetup::init); bus.addListener(com.aof.mysticalbees.client.ClientSetup::layers); });
+                () -> () -> { bus.addListener(com.aof.mysticalbees.client.ClientSetup::init); bus.addListener(com.aof.mysticalbees.client.ClientSetup::layers); bus.addListener(com.aof.mysticalbees.client.ClientSetup::particles); });
     }
 
     private void setup(FMLCommonSetupEvent e) {

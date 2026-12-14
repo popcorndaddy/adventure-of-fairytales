@@ -37,7 +37,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * /mysticalbees selftest — builds a small test rig in empty air above the player, checks every feature
@@ -89,6 +91,7 @@ public final class SelfTest {
             step("Bees", () -> bees(origin));
             step("Mystical Agriculture crops", () -> cultivars(origin));
             step("Garden health", () -> garden(origin));
+            step("Garden shimmer", () -> shimmer(origin));
             step("Cross Stake crosses", () -> crosses(origin));
             step("Stormforged gear", () -> storm(origin));
         } finally {
@@ -340,6 +343,47 @@ public final class SelfTest {
         com.aof.mysticalbees.garden.GardenData.get(level).visit(w2, 2, now, 12000);
         List<ItemStack> wheatDrops = new ArrayList<>(List.of(new ItemStack(net.minecraft.world.item.Items.WHEAT)));
         check(Pollination.harvest(level, w2, level.getBlockState(w2), wheatDrops).size() == 1, "Vanilla crops get no essence bonus", "drops changed");
+    }
+
+    /** The Thrive Glint pass: one Thriving crop near the player shimmers, a huge farm is capped, a broken crop is forgotten. */
+    private void shimmer(BlockPos o) {
+        com.aof.mysticalbees.garden.GardenData g = com.aof.mysticalbees.garden.GardenData.get(level);
+        long now = level.getGameTime();
+        net.minecraft.world.phys.Vec3 me = src.getPosition();
+        double r2 = com.aof.mysticalbees.garden.GardenFx.RANGE * com.aof.mysticalbees.garden.GardenFx.RANGE;
+        CropBlock wheat = (CropBlock) Blocks.WHEAT;
+        BlockPos a = o.offset(24, 3, 0);
+        planted(a, wheat, 2);
+        g.visit(a, 2, now, 12000);
+        Set<BlockPos> fakes = new HashSet<>();
+        try {
+            com.aof.mysticalbees.garden.GardenFx.chanceOverride = 1.0;
+            com.aof.mysticalbees.garden.GardenFx.pass(level, now,
+                    p -> p.equals(a) && p.distToCenterSqr(me) <= r2, p -> true);
+            check(com.aof.mysticalbees.garden.GardenFx.lastEligible == 1, "Thriving crops shimmer",
+                    "found " + com.aof.mysticalbees.garden.GardenFx.lastEligible + " plots near you, expected 1");
+
+            for (int i = 0; i < 500; i++) {
+                BlockPos f = o.offset(i % 25, 40 + i / 250, (i / 25) % 10);   // records only, no blocks
+                fakes.add(f);
+                g.visit(f, 2, now, 12000);
+            }
+            int sent = com.aof.mysticalbees.garden.GardenFx.pass(level, now, fakes::contains, p -> true);
+            check(sent <= com.aof.mysticalbees.garden.GardenFx.MAX_PER_PASS, "The shimmer is capped",
+                    sent + " particles in one pass, the cap is " + com.aof.mysticalbees.garden.GardenFx.MAX_PER_PASS);
+            for (BlockPos f : fakes) g.remove(f);
+
+            BlockPos b = o.offset(24, 3, 2);
+            planted(b, wheat, 2);
+            g.visit(b, 2, now, 12000);
+            set(b, Blocks.AIR.defaultBlockState());
+            com.aof.mysticalbees.garden.GardenFx.chanceOverride = 0.0;
+            com.aof.mysticalbees.garden.GardenFx.pass(level, now);
+            check(g.plot(b, now) == null, "A broken crop's plot is cleaned up", "the record is still there");
+        } finally {
+            com.aof.mysticalbees.garden.GardenFx.chanceOverride = null;
+            for (BlockPos f : fakes) g.remove(f);
+        }
     }
 
     // ---------------------------------------------------------------- 5. crosses

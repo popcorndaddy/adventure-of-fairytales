@@ -5,13 +5,17 @@ import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
-/** Client only: bow draw-stage predicates for the Stormforged Longbow. */
+/** Client only: bow draw-stage predicates, the Storm glow layer and the Thrive Glint particle. */
 public final class ClientSetup {
     public static void layers(net.minecraftforge.client.event.EntityRenderersEvent.AddLayers e) {
         for (String skin : e.getSkins()) {
             net.minecraft.client.renderer.entity.player.PlayerRenderer r = e.getSkin(skin);
             if (r != null) r.addLayer(new StormGlowLayer(r, e.getEntityModels()));
         }
+    }
+
+    public static void particles(net.minecraftforge.client.event.RegisterParticleProvidersEvent e) {
+        e.registerSpriteSet(MysticalBees.THRIVE_GLINT.get(), ThriveGlintParticle.Provider::new);
     }
 
     public static void init(FMLClientSetupEvent e) {
