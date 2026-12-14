@@ -109,5 +109,15 @@
  "item.mysticalbees.imperium_charm": "Imperium Charm",
  "item.mysticalbees.supremium_charm": "Supremium Charm",
  "item.mysticalbees.insanium_charm": "Insanium Charm",
- "tooltip.mysticalbees.essence_charm": "Hang on a Garden Post. Fully grown Mystical Agriculture crops in range have a chance to drop one more essence: 5% per tier, from 5% for Inferium to 30% for Insanium. Only the highest charm in range counts."
+ "tooltip.mysticalbees.essence_charm": "Hang on a Garden Post. Fully grown Mystical Agriculture crops in range have a chance to drop one more essence: 5% per tier, from 5% for Inferium to 30% for Insanium. Only the highest charm in range counts.",
+ "jei.mysticalbees.charms": "Garden Post Charms",
+ "jei.mysticalbees.crossing": "Crossing",
+ "jei.mysticalbees.reach": "Works on crops within 3 blocks to each side of the post (7x7), 1 block up or down.",
+ "jei.mysticalbees.effect.wreath": "Each time a crop grows, %s%% chance it grows one more stage.",
+ "jei.mysticalbees.effect.bloom": "Thriving lasts %s times as long.",
+ "jei.mysticalbees.effect.essence": "Fully grown crops: %s%% chance of one more essence at harvest. Only the highest charm in range counts.",
+ "jei.mysticalbees.effect.pollen": "Crossing into %s is %s times as likely.",
+ "jei.mysticalbees.cross_rule": "Plant the two crops side by side (up to 1 block apart). When both are Thriving and one bee visits one, then the other, a hybrid seed can drop between them.",
+ "jei.mysticalbees.cross_chance": "%s%% chance each time.",
+ "jei.mysticalbees.cross_chance_pollen": "%s%% chance each time, %s%% with %s on a Garden Post in range."
 }

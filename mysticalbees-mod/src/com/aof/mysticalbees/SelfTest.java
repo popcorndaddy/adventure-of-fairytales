@@ -707,6 +707,19 @@ public final class SelfTest {
             }
         } else warn("Stormbloom disabled in this pack, pollen drop check skipped");
 
+        int charmPages = com.aof.mysticalbees.compat.MBJeiData.charms().size();
+        int crossPages = com.aof.mysticalbees.compat.MBJeiData.crossings().size();
+        int wantCharms = 2 + MysticalBees.ESSENCE_CHARMS.size() + 4;
+        check(charmPages == wantCharms, "JEI shows a page for every charm", charmPages + " pages, expected " + wantCharms);
+        check(crossPages == com.aof.mysticalbees.garden.Hybrids.TABLE.size(), "JEI shows a page for every hybrid",
+                crossPages + " pages, expected " + com.aof.mysticalbees.garden.Hybrids.TABLE.size());
+        if (ModList.get().isLoaded("jei")) {
+            boolean loads;
+            try { Class.forName("com.aof.mysticalbees.compat.MBJeiPlugin", false, getClass().getClassLoader()); loads = true; }
+            catch (Throwable t) { loads = false; }
+            check(loads, "JEI plugin loads", "the plugin class didn't resolve");
+        } else warn("JEI isn't installed, plugin load check skipped");
+
         var recipes = level.getRecipeManager();
         boolean gone = recipes.byKey(new ResourceLocation(MysticalBees.MODID, "infusion/wardlace_seeds")).isEmpty()
                 && recipes.byKey(new ResourceLocation(MysticalBees.MODID, "infusion/stormbloom_seeds")).isEmpty();
