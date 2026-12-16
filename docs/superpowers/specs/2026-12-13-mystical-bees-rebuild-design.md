@@ -1,5 +1,7 @@
 # Mystical Bees, rebuilt (design, 13 Dec 2026)
 
+> **Status (16 Dec 2026):** APPROVED 13 Dec. Phases 1 and 2 IMPLEMENTED and RELEASED in Mystical Bees 1.3.0 (the line below saying nothing is built is out of date). Later phases not built. Not VERIFIED IN-GAME.
+
 Status: **approved by the owner, 13 Dec 2026.** Nothing here is built yet. Board task #193 grows into this: Duet owns the
 design, art and code; Main builds, releases and bumps versions. This replaces the earlier five-stage draft
 (`2026-12-13-mystical-bees-full-addon-design.md`, deleted), which the owner set aside to start from scratch.

@@ -1,5 +1,7 @@
 # Adventure Book: a hand-made book screen
 
+> **Status (16 Dec 2026):** SUPERSEDED by `2026-12-12-aof-book-style.md`: the Adventure Book was built in that one book style and released in pack 1.24.0. On the list of replaced designs to delete, waiting for Colten's yes (board #202).
+
 Date: 2026-12-06. Status: draft for approval. Builder check done (calls marked *my call*).
 First of three screens (the Adventure Book, then the intro screen, then the class-choice screen), done one at a time.
 

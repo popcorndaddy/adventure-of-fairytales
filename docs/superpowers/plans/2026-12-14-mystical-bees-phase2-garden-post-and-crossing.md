@@ -1,5 +1,7 @@
 # Mystical Bees Phase 2: The Garden Post and Crossing — Implementation Plan
 
+> **Status (16 Dec 2026):** IMPLEMENTED and RELEASED in Mystical Bees 1.3.0; the old-save Cross Stake check passed on the bench. Not VERIFIED IN-GAME.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** The Cross Stake becomes the Garden Post (one charm on its hook, 7x7 effect, charms never wear out), and new hybrid seeds are found by crossing two different Thriving crops in the open field, explained in JEI and the field guide.

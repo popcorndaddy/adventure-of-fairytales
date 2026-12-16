@@ -1,5 +1,7 @@
 # AOF Creature Mind: framework design (Phase 2)
 
+> **Status (16 Dec 2026):** IMPLEMENTED and RELEASED: the mind is the only way creatures think (the fallback switch was deleted 13 Dec). TESTED: MindTest 149 passed 16 Dec. Not VERIFIED IN-GAME. The approval date is not recorded here.
+
 Date: 2026-12-12. Builds on `2026-12-12-creature-mind-audit.md`. Owner's prompt is the requirement.
 Departments: game design, combat and bosses, animation, UI/UX, optimization, multiplayer, QA (Master Academy).
 

@@ -1,5 +1,7 @@
 # AOF: Storage and Industry: the full content roster (ideas, not approved to build)
 
+> **Status (16 Dec 2026):** SUPERSEDED 8 Dec (banner below). On the list of replaced designs to delete, waiting for Colten's yes (board #202).
+
 > **SUPERSEDED 2026-12-08.** Owner: "Completely start this idea over and erase any idea you had before." Replaced by `docs/industrial-fantasy-directive.md` and `2026-12-08-industrial-fantasy-design-bible.md`. Kept only as history.
 
 

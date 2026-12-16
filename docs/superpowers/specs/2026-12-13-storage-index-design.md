@@ -1,5 +1,7 @@
 # Storage Index and Logistics: design
 
+> **Status (16 Dec 2026):** Phase 1 IMPLEMENTED and RELEASED (Storage Ledger, board #188; StorageTest 48 passed 16 Dec). Parts were replaced by the 13 Dec storage simplification; Main to say which parts still hold.
+
 Status: **approach B and the owner's three decisions recorded 13 Dec; Phase 1 in progress.** Source: the owner's "Intelligent Storage Index & Logistics System"
 specification (13 Dec 2026), which extends the Creature Intelligence master specification. Nothing below is built yet
 except where the audit says so.

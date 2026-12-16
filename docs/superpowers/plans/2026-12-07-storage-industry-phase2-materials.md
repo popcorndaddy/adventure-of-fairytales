@@ -1,5 +1,7 @@
 # Storage and Industry, Phase 2 (Materials) Implementation Plan
 
+> **Status (16 Dec 2026):** IMPLEMENTED and RELEASED (Industry materials). Not VERIFIED IN-GAME.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans. Steps use checkbox (`- [x]`) syntax.
 
 **Goal:** The `aof_industry` mod exists and loads: its 21 items, three ore blocks that generate in the world, loot,

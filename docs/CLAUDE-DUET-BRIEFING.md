@@ -1,25 +1,31 @@
-# Briefing for Claude Duet (and any Claude working on this pack)
+# Briefing for every person and AI session working on this pack
 
 **Before anything else, read `docs/SYNC-BOARD.md`**: it says who owns which task and which files, and how we
-share branches and the owner's PC. Then read this.
+share branches and the PCs. Then read this. `docs/INDEX.md` lists every document and its status; `docs/SYSTEMS.md`
+sums up each system.
 
-Compiled 12 Dec 2026 (updated 13 Dec) from the owner's standing rules, the repo and the working notes. Read this first, then the docs it
-points to. Where this file and the owner disagree, the owner wins; where it and a newer handoff note disagree, the newer
-note wins.
+Compiled 12 Dec 2026, refreshed 16 Dec 2026, from the owners' standing rules, the repo and the working notes. Where
+this file and the owners disagree, the owners win; where it and a newer handoff note disagree, the newer note wins.
 
 ## 1. The project
 - **Adventures of Fairytale**: a Forge **1.20.1 (47.4.28)** adventure modpack, about 330 CurseForge mods, for CurseForge
-  publishing. Built by **Colten** (Windows) with his friend **popcorndaddy**. Mystical and medieval, steampunk at most
+  publishing. Built by **Colten** (Windows) and **popcorndaddy**, as full equal collaborators on the whole pack
+  (Colten, 16 Dec: "most definitely we work together on this fully"). They work from two separate accounts and
+  computers. Mystical and medieval, steampunk at most
   (Create fits; nothing futuristic). Difficult but rewarding, co-op first. Goal: players should feel an insane amount of
   effort went into it.
-- **Repo:** `popcorndaddy/adventure-of-fairytales`. Release branch `main` (mirrored to `unpack-pack`). Work branches:
-  `creature-mind-integration` (newest: Creature Mind, Book of Creatures, Leafy changes, Industry Phase 1 motion),
-  `book-phase1`, `storage-industry`, `crate-tiers`, `leafy-quartermaster`.
-- **Owner's PC instance:** `C:\Users\Colten\curseforge\minecraft\Instances\Adventures of Fairytale (1)`.
-  `AOF TEST` is a separate test instance. Players update with `Update Pack.bat` (runs `overrides/aof-update.ps1`).
+- **Repo:** `popcorndaddy/adventure-of-fairytales` (public). Release branch `main` (mirrored to `unpack-pack`, which
+  the updater falls back to). Work happens on one branch per task (board rule 2). Main still uses
+  `creature-mind-integration`. All older work branches are already in `main`, except popcorndaddy's
+  `feature/sentinel-animations` (open PR #3) and `feature/rootstock` (open PR #4), which stay as they are.
+- **Owner's PC instance:** the CurseForge instance "Adventures of Fairytale (1)" on Colten's PC (Main knows the
+  folder). `AOF TEST` is a separate test instance. Players update with `Update Pack.bat` (runs
+  `overrides/aof-update.ps1`, which reads `main` from the public GitHub repo).
 - **Maps:** Xaero's Minimap and World Map (FTB Chunks' map must never show instead).
-- **Installed on the PC (13 Dec):** Buddies 1.30.0, Industry 1.1.3, Mystical Bees 1.1.5. Then Buddies 1.31.1 and Industry 1.1.4
-  were installed (13 Dec 13:25).
+- **What is installed on each PC:** see the PC line on the board. Released pack version on 16 Dec: **1.25.0**.
+- **Public release:** the finished pack will be published for download (Colten, 16 Dec: "When the modpack is finished
+  it will be published to the public for download. Plan for that"). Checklist: board #203 and the audit report,
+  Phase 7.
 
 ## 2. Standing rules (owner)
 1. **Writing: explain it like a Minecraft mod.** Medieval setting or not, every mod in this pack is a Minecraft mod and
@@ -32,7 +38,9 @@ note wins.
    whether he's home and how much usage credit he has. He is usage-conscious: don't redo work or iterate blindly.
 4. **Visual work: preview first** (image/GIF), wait for approval before installing.
 5. **Never claim something was tested in game unless a log or screenshot shows it.** Say plainly what is untested.
-6. **Ask before destructive actions.** Delete to the Recycle Bin, never hard-delete.
+6. **Ask before destructive actions.** On the owner's PC, delete to the Recycle Bin (old jar versions follow rule 19).
+   In the repo, replaced designs and unused files are deleted outright (rule 17), once the owner has said yes to the
+   list; Git history keeps them. Branches are never deleted without the owner's say.
 7. **Never swap a mod jar while the game runs** (check `Get-Process javaw`; use the hidden waiter `logs\aof_swap.ps1`).
 8. **Don't copy all-rights-reserved assets.** Keep popcorndaddy's Ancient Gatekeeper.
 9. **Build our own code when the vision needs it**; don't settle for a limited workaround. Full effort, every ability.
@@ -60,17 +68,31 @@ note wins.
     little involved, but they must never be confusing or overwhelming.
 19. **Recycle Bin backups** (owner, 13 Dec): keep exactly one previous version of each of our jars in the Recycle Bin;
     older ones may be permanently deleted without asking.
+20. **The Creature Mind is the only mind** (owner, 13 Dec): the fallback switch and the old fixed rules were deleted.
 21. **Fold a job into what the player already has** (owner, 13 Dec): before adding a block or item, check whether an
     existing tool or block can do it (like the Wrench setting any face to in/out instead of a Buffer Chest).
 22. **JEI shows everything**, with information pages for where ores are found and anything not self-explanatory.
-20. **The Creature Mind is the only mind** (owner, 13 Dec): the fallback switch and the old fixed rules were deleted.
+23. **Who does what** (Colten, 16 Dec, his words): "the main claude is the main "hub" for everything. So your goal is
+    to prepare the stuff, chat will give ideas and help guide issues, and main claude will double check everything
+    before it is published to GitHub and my PC." Only a Claude releases, and only with approval: "Claude should be the
+    only one to release anything with given approval. Chat will help with ideas and correct mistakes." Asked whether
+    both his main Claude and popcorndaddy's Claude may release: "can it be both with approval?" So Main and
+    popcorndaddy's Claude may release with approval, after Main's double-check; Claude Duet prepares and never
+    releases; ChatGPT never commits. The full table is on the board.
+24. **Checks before anything goes out** (Colten, 16 Dec): "If there's any way to run a check before something if pushed
+    publicly or to either of our computers to test, it should be. I shouldn't receive a project that has issues or
+    problems." The automatic checks (`.github/workflows/checks.yml`) must pass before a release; the pack zip is only
+    built after they pass. Checks can't play the game, so in-game checks still go on the board.
+25. **popcorndaddy's work stays** (Colten, 16 Dec): "anything he has made will stay there, we work together from two
+    separate accounts and computers. We're trying to combine everything so we are all on the same page."
 
 ## 3. Our mods
 | Mod | Folder | Notes |
 |---|---|---|
-| AOF: Buddies and Bosses (`aof_buddies`) | `buddies-mod/` | Bunny Courier Bramble, Leafy Traveler, Gate Knight, Ancient Gatekeeper, Withered Sentinel, classes ("Choose Your Path"), stamps, Creature Mind, Book of Creatures. 1.30.0 installed; 1.31.1 installed (simplified storage, the ledger, no mind fallback). |
-| AOF: Storage and Industry (`aof_industry`) | `industry-mod/` | Sorting Crate (4 tiers, channels, tuning fork), Mechanical Press, Hearth Smelter, upgrades, Emberbrass / Steel / Runesteel / Moonsilver. 1.1.4 = 1.1.3 plus the crate's waiting lamp. The source folder holds unreleased, unapproved 1.2.0 Phase 1 work (motion, hinged lid): it goes into the #190 redesign, not into a release on its own. |
-| Mystical Bees (`mysticalbees`) | `mysticalbees-mod/` | Mystical Agriculture + Productive Bees add-on ending in Stormforged gear (the strongest gear in the pack). Full redesign planned after Storage and Industry. |
+| AOF: Buddies and Bosses (`aof_buddies`) | `buddies-mod/` | **1.32.0.** Bunny Courier Bramble, Leafy Traveler, Gate Knight, Ancient Gatekeeper, Withered Sentinel, Cave Dweller, classes ("Choose Your Path"), stamps, Creature Mind, Book of Creatures, the shared book screen, the Adventure Book. |
+| AOF: Storage and Industry (`aof_industry`) | `industry-mod/` | **1.4.0.** Sorting Crate (tiers, channels, tuning fork, crate screen), Mechanical Press, Hearth Smelter, upgrades, machines that wear in, crates that feed machines, Emberbrass / Steel / Runesteel / Moonsilver. Being rebuilt under the 13 Dec redesign (board #190). |
+| Mystical Bees (`mysticalbees`) | `mysticalbees-mod/` | **1.3.0.** Mystical Agriculture + Productive Bees add-on ending in Stormforged gear (the strongest gear in the pack). Rebuilt under the 13 Dec design: the living garden and the Garden Post with crossing are released. |
+| Book library | `books-lib/` | The shared book screen code used by our books. |
 
 Build without Gradle: `tools/build_mod.sh <mod-dir> <out.jar>` (toolchain in `gk_tc`; Buddies needs `EXTRA_CP` with
 Resourceful Lib and Platform). Bench server: `tools/bench/` (`deploy.sh`, RCON scenarios). Data JSON for Industry comes
@@ -89,9 +111,8 @@ from `tools/industry_data/gen.py`.
   recipes in its own category, shown in JEI. Mekanism and AE2 are inspiration only. Alloy Crucible OK if it has a purpose.
   Screens keep the vanilla gray look with upgrade tabs on the side. Machines look robust and Create-like with smooth
   animation. Recipes mix in vanilla ingredients. One Speed upgrade works everywhere.
-- Phase 1 plan: `docs/superpowers/plans/2026-12-12-industry-phase1-foundation.md`. Done: machine animation states,
-  press and smelter motion, hinged crate lid. Next: VFX sprites (owner previews first), outline renderer, sounds
-  (vanilla placeholders), client config, `/aofi testscene`.
+- Phase A plan: `docs/superpowers/plans/2026-12-12-industry-phase1-foundation.md`; its progress ledger at the end says
+  what is done. What is left is on the board (#190).
 ### Leafy Traveler and the Creature Mind
 - Leafy is a home quartermaster: dump a haul into a Sorting Crate and he sorts it into the right chests. He learns only
   from deliberate player moves, never from messy existing chests.
@@ -114,7 +135,7 @@ from `tools/industry_data/gen.py`.
   Storage Delight drawers, or the `aof_buddies:leafy_storage` tag). **Stamped storage is never touched or learned from.**
 - Creature Mind design: `docs/superpowers/specs/2026-12-12-creature-mind-design.md`, handoff in `docs/creature-mind/`.
 ### Books
-- **Every book is styled like the Book of Creatures**: the Adventure Book (still to finish), the Mystical Bees book,
+- **Every book is styled like the Book of Creatures**: the Adventure Book (released in 1.24.0, not yet seen in game), the Mystical Bees book,
   and the future Storage and Industry book. The `book-phase1` "look v2" is not the target.
 - The owner loves the Mystical Bees book's eye icon that shows a 3D hologram of a multiblock; use it more, especially
   for Storage and Industry's multiblocks.
@@ -123,21 +144,15 @@ from `tools/industry_data/gen.py`.
 - **Book text follows `docs/writing-standard.md`.** Guide pages explain plainly; letters and journals can have voice
   but read naturally.
 
-## 5. Open work (13 Dec 2026): see `docs/SYNC-BOARD.md` for owners
-The owner's latest order (13 Dec, 12:49): finish the ledger and the crate lamp, then the **full redesign and proper
-rebuild of Storage and Industry** (follow its original prompt exactly; fun, interactive, worked towards, simple, never
-overwhelming), a **new crafting recipe for the Traveler's Staff**, a **redesign of Bramble's horn** with the new icon
-skills, and a **quality pass**: redo any block or item, in any of our mods, below the current standard.
-
-Earlier list (12 Dec), still standing after those:
-1. Finish Storage and Industry (redesign under full authority, then the remaining Phase 1 tasks and later phases).
-2. Finish the Adventure Book in the Book of Creatures style.
-3. Leafy redesign and the Creature Mind (the switch is gone: the mind is the only path).
-4. Mystical Bees: full redesign and in-depth progression analysis, treated as a fully built mod.
-5. **Text audit:** read every book, tooltip, JEI page and quest against `docs/writing-standard.md` and rewrite anything
-   that reads like a costume.
+## 5. Open work
+Open work lives only on `docs/SYNC-BOARD.md`, one row per task, so it isn't kept in two places. The owner's standing
+orders from 12 and 13 Dec map to these rows: Storage and Industry rebuild (#190), Industry quality pass (#193c),
+Buddies quality pass (#193b), Mystical Bees later phases (#193a), the plain-English text audit (#204) and the public
+release (#203).
 
 ## 6. Where to look
+- Every document and its status: `docs/INDEX.md`. Systems: `docs/SYSTEMS.md`.
 - Handoffs: `docs/handoff/` (newest first). Specs: `docs/superpowers/specs/`. Plans: `docs/superpowers/plans/`.
+- For ChatGPT: `docs/chatgpt-sync/MASTER_CONTEXT.md` (generated).
 - Art rules: `docs/art/style-guide.md`. Performance: `PERFORMANCE.md`.
 - Story sources: `tools/fairy_lore.py`, `tools/fairy_book.py`, `tools/lore_books.py`, `tools/city_journals.py`.

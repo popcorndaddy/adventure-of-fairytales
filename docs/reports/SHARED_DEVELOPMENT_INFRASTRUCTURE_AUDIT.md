@@ -10,6 +10,11 @@
 | Updated | 16 Dec 2026, with Colten's answers to the six main questions and the four follow-up questions |
 | Scope | Read-only audit and plan. **Nothing in the game, the mods, the docs, the branches or the GitHub settings was changed.** This report is the only file added. |
 
+> **Applied 16 Dec 2026** (Colten: "Apply it"), on this branch only, for Main to double-check: the board, the docs
+> index and systems map, status lines, the briefing and `CLAUDE.md`, the automatic checks with the pack-zip gate, and
+> the ChatGPT snapshot. What changed and what is left: `docs/handoff/2026-12-16-shared-dev-setup.md`. Nothing deleted
+> yet; the list of replaced designs waits for Colten (board #202). The "Scope" line below describes the audit itself.
+
 **How to read the evidence marks.** **[Verified]** means I checked it myself in this session (a command, a file or the
 GitHub API), and the check is named. **[Reported]** means a document or the chat says so and I did not re-check it.
 **[Assumption]** means my own inference. Nothing here was compiled against Minecraft, run in a game client or tested on

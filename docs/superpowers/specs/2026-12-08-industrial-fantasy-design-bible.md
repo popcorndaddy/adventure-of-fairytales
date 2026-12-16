@@ -1,5 +1,7 @@
 # AOF: Storage and Industry, Industrial Fantasy design bible (audit + 10 planning documents)
 
+> **Status (16 Dec 2026):** In force only where `2026-12-13-storage-industry-redesign.md` (APPROVED 13 Dec) says nothing. Read that first.
+
 **Revised by `2026-12-13-storage-industry-redesign.md` (13 Dec): read that first; this document stands wherever it says nothing.**
 
 Date: 2026-12-08. Status: **for owner review. Nothing in sections 3–10 is built.**

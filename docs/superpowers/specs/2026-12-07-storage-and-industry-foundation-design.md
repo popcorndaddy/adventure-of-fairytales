@@ -1,5 +1,7 @@
 # AOF: Storage and Industry, foundation (v2)
 
+> **Status (16 Dec 2026):** APPROVED 7 Dec. IMPLEMENTED and RELEASED (Industry materials and machines). Revised by `2026-12-13-storage-industry-redesign.md`, which wins where the two differ.
+
 Date: 2026-12-07. Status: approved 2026-12-07 (no ore doubling). Revised after the user's review: a press combines ingredients;
 the smelter starts as a normal furnace with a Mekanism-style upgrade panel; Emberstone becomes a fuel ingredient,
 not a fuel or the base of everything; many materials, each with its own job.

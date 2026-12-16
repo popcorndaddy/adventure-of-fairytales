@@ -1,5 +1,7 @@
 # Adventure Book, Phase 1 (the look): Implementation Plan
 
+> **Status (16 Dec 2026):** SUPERSEDED with `2026-12-06-adventure-book-design.md`: the book was built in the shared book style instead. On the list of replaced designs to delete, waiting for Colten's yes (board #202).
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Produce original book art (cover, parchment spread, ribbon tabs, ornaments), shippable fonts, and five full-size mock-up screens built from the book's real text, for the user to approve before any game code is written.
