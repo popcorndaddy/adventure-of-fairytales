@@ -30,8 +30,9 @@ was deleted. No branch was merged, deleted or rewritten. Nothing went onto `main
   Cross 21, Garden 14, CrateSort 9, Sway 7, Carry 4. JSON: 922 files read. Assets: nothing missing in all three mods.
   Lang: no missing keys. Versions: mods.toml and `overrides/mods` jars match. Secrets: none found.
 - I broke a model's texture path and duplicated a board number on purpose: both were caught, then restored.
-- The workflows were checked as valid YAML only. **They have not run on GitHub yet**; the first push of this branch
-  is their first run, and it will be red because of the CarryTracker test.
+- The Checks workflow ran on GitHub for this branch (run 49933517071, commit `c33d20c`): same result as here, every
+  check passed except the CarryTracker test, so the run is red. The pack-zip gate only runs on `main` and
+  `unpack-pack`, so it has not run yet.
 
 ## Before this goes onto `main` (Main)
 1. **Settle board #201 (CarryTracker test) first.** The test is probably out of date after commit `d6660ed`. Once
