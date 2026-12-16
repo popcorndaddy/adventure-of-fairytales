@@ -7,6 +7,7 @@
 | Repository state audited | `main` at `2553f63` ("Pack zip 1.25.0", 13 Dec 2026 22:20 Chicago), full history fetched |
 | Pack version | 1.25.0 (Forge 1.20.1, 47.4.28). Our mods: Buddies & Bosses 1.32.0, Storage and Industry 1.4.0, Mystical Bees 1.3.0 |
 | Sources read | `CLAUDE.md`, `docs/CLAUDE-DUET-BRIEFING.md`, `docs/SYNC-BOARD.md`, `docs/writing-standard.md`, `docs/animation-directive.md`, the headings of `docs/creative-directive.md`, `docs/industrial-fantasy-directive.md` and `docs/art/style-guide.md`, every file in `docs/handoff/`, the specs and plans in `docs/superpowers/`, `docs/creature-mind/`, `README.md` headings, `.github/workflows/pack-zip.yml`, `tools/` (build, bench, checks), `overrides/aof-update.ps1`, every remote branch and both open pull requests, the GitHub release and Actions history, and the newest turns of the owner's "Minecraft Forge modpack build" chat (last activity 14 Dec 04:23 UTC) |
+| Updated | 16 Dec 2026, with Colten's answers to the six main questions |
 | Scope | Read-only audit and plan. **Nothing in the game, the mods, the docs, the branches or the GitHub settings was changed.** This report is the only file added. |
 
 **How to read the evidence marks.** **[Verified]** means I checked it myself in this session (a command, a file or the
@@ -35,6 +36,23 @@ The fixes are mostly about **records, not code**:
 
 Two pieces of unmerged work belong to popcorndaddy (open PRs #3 and #4) and need his decision. The repository is
 **public**, which matters for what the docs contain and for any ChatGPT plan. One unit test fails today.
+
+## Owner answers, 16 Dec 2026, and how the plan changes
+
+Colten answered the six main questions on 16 Dec (his words, copied exactly). The plan below already follows them.
+
+| Question | Colten's answer | What it means for the plan |
+|---|---|---|
+| Q1: popcorndaddy's say | "most definitely we work together on this fully" | popcorndaddy is an equal contributor over the whole pack, not only his own bosses. The board, the briefing and `CLAUDE.md` name both of you as owners. |
+| Q2: who releases | "Claude should be the only one to release anything with given approval. Chat will help with ideas and correct mistakes" | Every release to `main`, and every install on a PC, is done by a Claude session and only after the owner approves it. People don't push releases by hand. ChatGPT ("Chat") suggests ideas and points out mistakes; it never releases. |
+| Q6 and Q7: popcorndaddy's open PRs | "anything he has made will stay there, we work together from two separate accounts and computers. We're trying to combine everything so we are all on the same page" | PRs #3 and #4 and all of popcorndaddy's branches stay exactly as they are: nothing is merged, closed or deleted. The board lists them as his. Two accounts on two computers is the main case the branch and worktree rules are for. |
+| Q9: public repo | "it's fine the way it is for now." | The repo stays public. New docs and the ChatGPT snapshot carry no personal paths, account names or private details. |
+| Q11: automatic checks | "can what? If there's any way to run a check before something if pushed publicly or to either of our computers to test, it should be. I shouldn't receive a project that has issues or problems" | The checks become a **release gate**, not report-only (Phase 6). Nothing reaches `main`, the pack zip or either computer unless its checks pass. |
+| Q10: ChatGPT | "I believe chat cpt will read them on its own from GitHub" | The ChatGPT snapshot lives on `main`, where ChatGPT reads the repo; there is no upload step. **[Assumption]** ChatGPT can read this public repo; nobody has checked it yet. |
+
+**One limit, stated plainly:** automatic checks catch failing tests, broken data files, missing textures and models,
+missing text and leaked secrets. They can't play the game, so a problem that only shows in game (a wrong animation, a
+screen that looks off) still needs the in-game check the board tracks. The plan keeps that step.
 
 ---
 
@@ -288,8 +306,14 @@ APPROVED where the owner's approval is needed. No branch is deleted as part of t
 
 ### 3.3 The release manager
 
-Today only Main releases and installs. The plan keeps that unless the owner chooses otherwise (Q2), and adds one line:
-popcorndaddy's releases also get a board line and a version bump that doesn't collide with Main's.
+Owner's answer (Q2): only a Claude session releases or installs, and only after the owner approves. Today that is Main.
+Before any release or install, the releasing Claude:
+1. confirms the owner's approval for that release on the board (with his words and the date),
+2. confirms the commit's GitHub checks passed (Phase 6),
+3. bumps versions, builds, releases, refreshes the ChatGPT snapshot, and writes the board line and handoff.
+
+popcorndaddy's work reaches `main` the same way: through a Claude release after approval. Whether popcorndaddy's own
+Claude may also release is still open (question R1 below).
 
 ---
 
@@ -355,8 +379,9 @@ and a list of anything UNVERIFIED.
 person or a Claude session runs it after a release or a board change, reviews the diff, and commits it. A CI check
 (Phase 6) can warn when the snapshot's commit is older than the latest release.
 
-**How ChatGPT reads it:** someone uploads the folder to ChatGPT (or points ChatGPT at it, if their plan can read GitHub).
-This is a manual refresh, not a live sync. ChatGPT reviews and plans; its suggestions reach the repo only through a
+**How ChatGPT reads it (owner's answer, Q10):** ChatGPT reads the repo on GitHub itself, so the snapshot is committed
+to `main` and refreshed by the releasing Claude at every release. ChatGPT should be pointed at
+`docs/chatgpt-sync/MASTER_CONTEXT.md` first. This is a refresh at each release, not a live sync. ChatGPT reviews and plans; its suggestions reach the repo only through a
 person or a Claude session, who notes it in the commit.
 
 **Public repo note:** the snapshot will be public like the rest of the repo, so it carries no personal paths, account
@@ -382,7 +407,18 @@ Reuse what exists; add only checks that are fast and catch real problems.
 | Documentation consistency | Check that the board has no duplicate IDs, every board link exists, every spec has a status line, and the ChatGPT snapshot isn't older than the latest release. | Small |
 | Release artifacts | Keep `pack-zip.yml`. Consider adding a versioned release per pack version (e.g. `v1.25.0`) so old zips aren't lost, and stopping committing the zip to the repo root (Q8). | Owner's choice |
 
-No check blocks a push at first; they report. The owner can make them required later.
+**Release gate (owner's answer, Q11).** The checks run on every push to every branch and on every pull request, so
+problems show up on the task branch before anything is released. Then:
+- A commit only goes to `main` (and so to the updater, the pack zip and both computers) after its checks passed.
+- `pack-zip.yml` is changed to build and publish the zip only after the checks pass for that commit.
+- A Claude installs on a PC only a commit whose checks passed.
+- The report-only checks (unused assets, duplicate resources, writing-standard words) warn but don't block, because
+  they can be wrong; the owner decides on each warning.
+- **Optional, popcorndaddy's setting:** as the repository owner he can turn on GitHub branch protection for `main` with
+  "require status checks to pass". That makes GitHub itself refuse an unchecked commit on `main`. This session can't
+  change repository settings (R4 below).
+- **Before the gate is switched on,** the one failing unit test (CarryTracker) has to be settled, or it would block
+  every release (R2 below).
 
 ---
 
@@ -441,53 +477,45 @@ Everything else is an edit to an existing file (the board, the briefing, `CLAUDE
 
 ### 6. Recommended order
 
-1. **Owner answers** the questions below. (Nothing changes before this.)
+1. **Owner answers** the remaining questions below and approves the plan. (Nothing changes before this.)
 2. **Board:** archive the current text, rebuild the live table, fix rule 2, add people and the evidence column.
 3. **Status lines and index:** add the vocabulary, a status line on each spec, `docs/INDEX.md`.
 4. **Briefing refresh:** stale facts, rule numbering, the Recycle Bin wording (per Q12), point open work at the board.
 5. **`CLAUDE.md`:** add the 3.1 rules and the branch table in a few lines.
 6. **`docs/SYSTEMS.md`.**
-7. **CI checks** (`checks.yml`, extended asset and JSON checks), report-only.
-8. **ChatGPT snapshot** script and first snapshot.
-9. **Branch decisions** for PRs #3 and #4 and the merged branches, only as the owners decide.
+7. **CI checks** (`checks.yml`, extended asset and JSON checks) on every branch. Main settles the failing CarryTracker
+   test (R2).
+8. **Release gate:** `pack-zip.yml` waits for the checks; the release routine in 3.3 is written into the board rules.
+9. **ChatGPT snapshot** script and first snapshot, reaching `main` with the next approved release.
 
-Steps 2 to 6 touch documentation only; step 7 adds a workflow and tools; none of them change gameplay, assets, recipes
-or released versions.
+popcorndaddy's branches and PRs #3 and #4 stay as they are (owner's answer). Steps 2 to 6 touch documentation only;
+steps 7 to 9 add a workflow, change the zip workflow and add tools. None of them change gameplay, assets, recipes or
+released versions. All of it is done on this task branch and reaches `main` only through an approved Claude release.
 
 ### 7. Owner decisions and permissions needed
 
-- **Q1.** Should popcorndaddy have the same authority as Colten over every part of the pack, or only over his own
-  systems (the Gatekeeper, the Withered Sentinel, the Cave Dweller)? If you two disagree, whose word wins?
-- **Q2.** Should Main stay the only one who releases to `main` and installs on Colten's PC, or should popcorndaddy also
-  release, using a board line first?
-- **Q3.** Is it OK to rebuild the sync board as one row per task, with the current text moved word for word to
-  `docs/board-archive/2026-12.md`?
-- **Q4.** Do you approve the branch names in 3.2 (`colten/<task>`, `feature/<task>` for popcorndaddy, `main-session/<task>`
-  for Main, Duet's `claude/project-thread-*`), or would you rather keep Main on `creature-mind-integration`?
-- **Q5.** Should `unpack-pack` keep being mirrored, or can it retire later once every player's updater reads `main`?
-- **Q6.** popcorndaddy: what should happen to PR #3 (Withered Sentinel animations and howl)? Merge it, close it as
-  replaced by the 29 Nov rework, or keep it open for now?
-- **Q7.** popcorndaddy: what should happen to PR #4 (Rootstock)? It would replace `CLAUDE.md` and add its own process
-  docs and hooks. Adopt parts of it, keep it only on your machine, or close it? Is it the hook that needs Git Bash on
-  Colten's PC?
-- **Q8.** The repo is 1.8 GB because every pack zip and jar is committed. Should new pack zips go only to GitHub
-  releases from now on (one release per version), with the jars still committed for the updater? This rewrites no
-  history.
-- **Q9.** The repo is public. Are you both happy for the docs (names, PC folder names, plans) to be public, or should
-  the repo become private? Note that the player updater reads GitHub without signing in, so a private repo would stop
-  it working for players until it's changed.
-- **Q10.** How will ChatGPT get the snapshot: will you upload the `docs/chatgpt-sync/` files to a ChatGPT project, or
-  does your ChatGPT plan read GitHub directly?
-- **Q11.** May I add a `checks.yml` GitHub Action that runs the existing tests and data checks on every push and pull
-  request, report-only at first?
-- **Q12.** For documents (not jars), which rule applies: delete old docs outright (rules 17 and 19), or keep them marked
-  SUPERSEDED? The Recycle Bin rule (rule 6) says not to hard-delete, which contradicts rules 17 and 19.
-- **Q13.** One unit test fails (CarryTracker: "moving mess teaches nothing"). Should Main check whether the test or the
-  code is right? Fixing it is a code change, so it's outside this task.
-- **Q14.** Should Duet's spec digest and working notes (kept outside the repo) be copied into the repo, so popcorndaddy
-  and ChatGPT can see the same decisions?
-- **Q15.** I didn't claim a row on the sync board for this audit, because this task allowed only this one file. Should
-  the follow-up work get a board row (I'd suggest #199) before it starts?
+**Answered by Colten on 16 Dec** (see "Owner answers" at the top): Q1 equal partners, Q2 only Claude releases with
+approval, Q6 and Q7 popcorndaddy's work stays as it is, Q9 stays public, Q10 ChatGPT reads GitHub, Q11 checks gate
+every release.
+
+**Still open, in plain words:**
+- **R1.** When you say only Claude releases: only the Claude in Colten's modpack chat (Main), or may popcorndaddy's own
+  Claude on his computer release too, with approval?
+- **R2.** One unit test fails today (Leafy's CarryTracker: "moving mess teaches nothing"). Is it OK for Main to work out
+  whether the test or the code is right and fix it, so the new checks don't block every release?
+- **R3.** Old design documents: keep them marked SUPERSEDED, or delete them outright like replaced code? (Briefing rule 6
+  says never hard-delete; rules 17 and 19 say delete replaced things.)
+- **R4.** popcorndaddy: will you turn on GitHub's "require status checks to pass" for `main`, so GitHub itself blocks
+  an unchecked release? Only the repository owner can change that setting.
+
+**Left as they are unless you say otherwise** (my defaults, no change needed from you):
+- Q3: the board is rebuilt as one row per task, with today's text kept word for word in `docs/board-archive/2026-12.md`.
+- Q4: branch names stay as they are today; new per-task names are optional, not required.
+- Q5: `unpack-pack` keeps being mirrored.
+- Q8: pack zips keep going into the repo as now.
+- Q14: decisions kept outside the repo (Duet's spec digest) are written into the briefing and spec status lines, so
+  popcorndaddy and ChatGPT see them.
+- Q15: the follow-up work gets board row #199 before it starts.
 
 ---
 
@@ -501,6 +529,7 @@ or released versions.
   non-strict files), a secret pattern scan of `main` (nothing found).
 - **NOT VERIFIED:** any build, bench run or in-game behaviour; branch protection on `main`; what popcorndaddy's PC setup
   and ChatGPT plans offer; which hook needs Git Bash.
-- **OPEN QUESTIONS:** Q1 to Q15 above.
-- **NEXT STEP:** wait for the owners' answers, then follow the order in section 6. No infrastructure change happens
-  before that.
+- **DECISIONS:** Colten's answers of 16 Dec, recorded word for word in "Owner answers" at the top.
+- **OPEN QUESTIONS:** R1 to R4 in section 7.
+- **NEXT STEP:** wait for the remaining answers and Colten's approval of the plan, then follow the order in section 6.
+  No infrastructure change happens before that.
