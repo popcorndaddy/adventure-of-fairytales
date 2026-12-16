@@ -1,6 +1,6 @@
 # Adventures of Fairytale: master context for ChatGPT
 
-Generated: 2026-12-16 by `tools/chatgpt_snapshot.py`, from commit `c33d20c` on `claude/project-thread-zl1zd7`. Do not edit by hand.
+Generated: 2026-12-16 by `tools/chatgpt_snapshot.py`, from commit `eee430a` on `claude/project-thread-zl1zd7`. Do not edit by hand.
 Pack version: 1.25.0 (Minecraft 1.20.1, forge-47.4.28). Our mods: AOF: Buddies and Bosses 1.32.0, AOF: Storage and Industry 1.4.0, Mystical Bees 1.3.0.
 Sources: `docs/CLAUDE-DUET-BRIEFING.md §1-2`, `docs/SYNC-BOARD.md`, `docs/writing-standard.md`, `docs/animation-directive.md`.
 Not yet seen working in game (UNVERIFIED in game): see the list in `ROADMAP_AND_ACTIVE_TASKS.md`.

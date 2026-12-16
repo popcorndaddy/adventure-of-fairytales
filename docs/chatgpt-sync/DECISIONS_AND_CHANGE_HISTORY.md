@@ -1,6 +1,6 @@
 # Decisions and recent changes
 
-Generated: 2026-12-16 by `tools/chatgpt_snapshot.py`, from commit `c33d20c` on `claude/project-thread-zl1zd7`. Do not edit by hand.
+Generated: 2026-12-16 by `tools/chatgpt_snapshot.py`, from commit `eee430a` on `claude/project-thread-zl1zd7`. Do not edit by hand.
 Pack version: 1.25.0 (Minecraft 1.20.1, forge-47.4.28). Our mods: AOF: Buddies and Bosses 1.32.0, AOF: Storage and Industry 1.4.0, Mystical Bees 1.3.0.
 Sources: `docs/CLAUDE-DUET-BRIEFING.md §4`, `spec status lines`, `README.md`.
 Not yet seen working in game (UNVERIFIED in game): see the list in `ROADMAP_AND_ACTIVE_TASKS.md`.
@@ -56,12 +56,10 @@ Not yet seen working in game (UNVERIFIED in game): see the list in `ROADMAP_AND_
 
 
 ## Design documents and their status
-- `docs/superpowers/specs/2026-12-06-adventure-book-design.md`: SUPERSEDED by `2026-12-12-aof-book-style.md`: the Adventure Book was built in that one book style and released in pack 1.24.0. On the list of replaced designs to delete, waiting for Colten's yes (board #202).
+- `docs/superpowers/specs/2026-12-06-adventure-book-design.md`: Still in force: `2026-12-12-aof-book-style.md` says the Adventure Book follows this design. Phases 2, 3 and 5 (book screen, item pages, boss pages and the Elderwyn map) are IMPLEMENTED and RELEASED in pack 1.24.0 and 1.25.0. Phase 4 (page and cover animations, page sound, wax seals on unread letters) has not been built. Not VERIFIED IN-GAME. Its phase 1 plan was deleted on 16 Dec (Colten's yes).
 - `docs/superpowers/specs/2026-12-06-leafy-quartermaster-design.md`: Partly SUPERSEDED: storage was simplified on 13 Dec (Leafy sorts by resemblance, one-page ledger, board #188; see `2026-12-13-storage-index-design.md`). Main to say which parts still hold before anything is cut.
 - `docs/superpowers/specs/2026-12-07-crate-tiers-design.md`: APPROVED 7 Dec (owner's words above). IMPLEMENTED and RELEASED in Industry (bench crate_tiers 29, crate_channel 11, stamp 12). Revised where `2026-12-13-storage-industry-redesign.md` speaks (the crate grows through five tiers there). Not VERIFIED IN-GAME.
 - `docs/superpowers/specs/2026-12-07-storage-and-industry-foundation-design.md`: APPROVED 7 Dec. IMPLEMENTED and RELEASED (Industry materials and machines). Revised by `2026-12-13-storage-industry-redesign.md`, which wins where the two differ.
-- `docs/superpowers/specs/2026-12-08-arcane-industry-plan.md`: SUPERSEDED 8 Dec (banner below). On the list of replaced designs to delete, waiting for Colten's yes (board #202).
-- `docs/superpowers/specs/2026-12-08-arcane-industry-roster.md`: SUPERSEDED 8 Dec (banner below). On the list of replaced designs to delete, waiting for Colten's yes (board #202).
 - `docs/superpowers/specs/2026-12-08-industrial-fantasy-design-bible.md`: In force only where `2026-12-13-storage-industry-redesign.md` (APPROVED 13 Dec) says nothing. Read that first.
 - `docs/superpowers/specs/2026-12-12-aof-book-style.md`: IMPLEMENTED and RELEASED: the shared book screen shipped in pack 1.24.0. The line below saying nothing is built is out of date. Not VERIFIED IN-GAME.
 - `docs/superpowers/specs/2026-12-12-creature-mind-audit.md`: Reference only: the Phase 1 audit of 12 Dec. Its tables describe Buddies 1.27.5 and are out of date; `2026-12-12-creature-mind-design.md` is the current design.

@@ -1,6 +1,6 @@
 # Adventure Book: a hand-made book screen
 
-> **Status (16 Dec 2026):** SUPERSEDED by `2026-12-12-aof-book-style.md`: the Adventure Book was built in that one book style and released in pack 1.24.0. On the list of replaced designs to delete, waiting for Colten's yes (board #202).
+> **Status (16 Dec 2026):** Still in force: `2026-12-12-aof-book-style.md` says the Adventure Book follows this design. Phases 2, 3 and 5 (book screen, item pages, boss pages and the Elderwyn map) are IMPLEMENTED and RELEASED in pack 1.24.0 and 1.25.0. Phase 4 (page and cover animations, page sound, wax seals on unread letters) has not been built. Not VERIFIED IN-GAME. Its phase 1 plan was deleted on 16 Dec (Colten's yes).
 
 Date: 2026-12-06. Status: draft for approval. Builder check done (calls marked *my call*).
 First of three screens (the Adventure Book, then the intro screen, then the class-choice screen), done one at a time.

@@ -49,8 +49,6 @@ The status line at the top of each file is the one to trust.
 | `superpowers/plans/2026-12-07-crate-tiers.md` | IMPLEMENTED |
 | `superpowers/plans/2026-12-07-storage-industry-phase2-materials.md` | IMPLEMENTED |
 | `superpowers/plans/2026-12-07-storage-industry-phase3-machines.md` | IMPLEMENTED |
-| `superpowers/specs/2026-12-08-arcane-industry-plan.md` | SUPERSEDED, to delete on Colten's yes (#202) |
-| `superpowers/specs/2026-12-08-arcane-industry-roster.md` | SUPERSEDED, to delete on Colten's yes (#202) |
 
 **Leafy, storage and the Creature Mind**
 | Document | Status |
@@ -76,8 +74,7 @@ The status line at the top of each file is the one to trust.
 | Document | Status |
 |---|---|
 | `superpowers/specs/2026-12-12-aof-book-style.md` | IMPLEMENTED, RELEASED (1.24.0) |
-| `superpowers/specs/2026-12-06-adventure-book-design.md` | SUPERSEDED, to delete on Colten's yes (#202) |
-| `superpowers/plans/2026-12-06-adventure-book-phase1-look.md` | SUPERSEDED, to delete on Colten's yes (#202) |
+| `superpowers/specs/2026-12-06-adventure-book-design.md` | Still in force for the Adventure Book screen; phase 4 (page animations, sounds, wax seals) not built |
 
 ## Other files at the repository root
 

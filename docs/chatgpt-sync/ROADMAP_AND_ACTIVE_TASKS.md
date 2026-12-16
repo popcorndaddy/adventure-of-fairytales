@@ -1,6 +1,6 @@
 # Roadmap and active tasks
 
-Generated: 2026-12-16 by `tools/chatgpt_snapshot.py`, from commit `c33d20c` on `claude/project-thread-zl1zd7`. Do not edit by hand.
+Generated: 2026-12-16 by `tools/chatgpt_snapshot.py`, from commit `eee430a` on `claude/project-thread-zl1zd7`. Do not edit by hand.
 Pack version: 1.25.0 (Minecraft 1.20.1, forge-47.4.28). Our mods: AOF: Buddies and Bosses 1.32.0, AOF: Storage and Industry 1.4.0, Mystical Bees 1.3.0.
 Sources: `docs/SYNC-BOARD.md`.
 Not yet seen working in game (UNVERIFIED in game): see the list in `ROADMAP_AND_ACTIVE_TASKS.md`.
@@ -25,7 +25,7 @@ New tasks continue from #205.
 | 199 | Adventure Book screen, pages and Map of Elderwyn | Duet | RELEASED (pack 1.24.0 and 1.25.0) | In-game look at the book and map; the dragon entity ids are unchecked | merged | `books-lib/`, Adventure Book files | 13 Dec |
 | 200 | Shared development setup: audit, board, docs index, automatic checks, ChatGPT snapshot | Duet | IMPLEMENTED on its branch; waiting for Main to double-check and put onto `main`. Report: `docs/reports/SHARED_DEVELOPMENT_INFRASTRUCTURE_AUDIT.md` | Main's double-check. Checks ran on GitHub: all pass except #201 | `claude/project-thread-zl1zd7` | `docs/SYNC-BOARD.md`, `docs/INDEX.md`, `docs/SYSTEMS.md`, `docs/chatgpt-sync/`, `docs/reports/`, `tools/ci/`, `tools/chatgpt_snapshot.py`, `.github/workflows/checks.yml`, the gate in `pack-zip.yml`, status lines at the top of specs and plans | 16 Dec |
 | 201 | Fix or update the failing CarryTracker unit test ("so moving mess teaches nothing", got PLAYER_CHEST, want null), likely out of date after commit `d6660ed` | Main | open | The checks stay red until it's settled | - | `tools/bench/javatest/` CarryTracker test, Leafy carry code | 16 Dec |
-| 202 | Delete the replaced design documents (list in the #200 handoff) | Duet | PROPOSED: waiting for Colten's yes on the list | Colten's yes | - | the listed files only | 16 Dec |
+| 202 | Delete the replaced design documents | Duet | Done 16 Dec on Colten's yes ("Delete them"): the two Arcane Industry files and the Adventure Book phase 1 plan, on `claude/project-thread-zl1zd7`. The first Adventure Book design was kept: it still governs the book screen and its phase 4 isn't built. Main to say whether the Leafy and storage designs marked partly replaced can go too | Main's answer on the Leafy and storage designs | `claude/project-thread-zl1zd7` | the deleted files only | 16 Dec |
 | 203 | Public release on CurseForge: checklist in the audit report, Phase 7 (licence, mod projects, permissions for bundled shaderpacks and Programmer Art, clean zip, versioned releases, updater, personal-details pass) | open | PROPOSED | Owner decisions in the checklist | - | - | 16 Dec |
 | 204 | Plain-English text audit of lang files, books and quests (briefing §5) | open | PROPOSED | Someone to claim it | - | lang files, books, quests | 16 Dec |
 | - | popcorndaddy's open pull requests #3 (Withered Sentinel animations, into `unpack-pack`) and #4 (Rootstock kit) | popcorndaddy | Stay as they are (Colten, 16 Dec) | His decision | `feature/sentinel-animations`, `feature/rootstock` | his files | 16 Dec |
@@ -55,7 +55,7 @@ New tasks continue from #205.
 - #199 Adventure Book screen, pages and Map of Elderwyn: In-game look at the book and map; the dragon entity ids are unchecked
 - #200 Shared development setup: audit, board, docs index, automatic checks, ChatGPT snapshot: Main's double-check. Checks ran on GitHub: all pass except #201
 - #201 Fix or update the failing CarryTracker unit test ("so moving mess teaches nothing", got PL: The checks stay red until it's settled
-- #202 Delete the replaced design documents (list in the #200 handoff): Colten's yes
+- #202 Delete the replaced design documents: Main's answer on the Leafy and storage designs
 - #203 Public release on CurseForge: checklist in the audit report, Phase 7 (licence, mod project: Owner decisions in the checklist
 - #204 Plain-English text audit of lang files, books and quests (briefing §5): Someone to claim it
 - No number: popcorndaddy's open pull requests #3 (Withered Sentinel animations, into `unpack-pack`) an: His decision

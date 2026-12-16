@@ -4,8 +4,8 @@ From Claude Duet, branch `claude/project-thread-zl1zd7`. For **Main** to double-
 `main`. Departments (Master Academy): studio pipeline, memory and large tasks, QA and debugging, Minecraft modpacks.
 
 Colten approved the plan in `docs/reports/SHARED_DEVELOPMENT_INFRASTRUCTURE_AUDIT.md` on 16 Dec ("Apply it"). Scope:
-documents and automatic checks only. **No game code, assets, recipes, mod versions or released files changed. Nothing
-was deleted. No branch was merged, deleted or rewritten. Nothing went onto `main`.**
+documents and automatic checks only. **No game code, assets, recipes, mod versions or released files changed. Only the three
+files below were deleted, on Colten's yes. No branch was merged, deleted or rewritten. Nothing went onto `main`.**
 
 ## What changed
 
@@ -46,20 +46,22 @@ was deleted. No branch was merged, deleted or rewritten. Nothing went onto `main
    - `aof_buddies:adventure_book` and `mysticalbees:field_guide` have no item name in their mod's lang file (may be named elsewhere).
 4. After merging, run `python3 tools/chatgpt_snapshot.py` on `main` and commit, so the snapshot names the right commit.
 
-## Waiting for Colten (board #202): replaced designs to delete
-Colten said "old designs need to be deleted". Nothing is deleted yet; this list waits for his yes:
+## Deleted on Colten's yes (board #202)
+Colten said "old designs need to be deleted" and, shown the list, "Delete them" (16 Dec). Deleted on this branch:
 1. `docs/superpowers/specs/2026-12-08-arcane-industry-plan.md` (owner replaced it on 8 Dec)
 2. `docs/superpowers/specs/2026-12-08-arcane-industry-roster.md` (same)
-3. `docs/superpowers/specs/2026-12-06-adventure-book-design.md` (the book was built in the later shared book style)
-4. `docs/superpowers/plans/2026-12-06-adventure-book-phase1-look.md` (its plan)
+3. `docs/superpowers/plans/2026-12-06-adventure-book-phase1-look.md` (the "look" was replaced by the shared book style)
 
-Main should say first whether these are partly or fully replaced, so they can be added or cut down:
+**Kept, though it was on the list:** `docs/superpowers/specs/2026-12-06-adventure-book-design.md`. Before deleting I
+found that `2026-12-12-aof-book-style.md` says the Adventure Book follows it, and its phase 4 (page and cover
+animations, page sound, wax seals on unread letters) isn't in `BookScreen.java`. Its status line now says so. Colten
+was told.
+
+Main should say whether these are partly or fully replaced, so they can be deleted or cut down:
 `2026-12-06-leafy-quartermaster-design.md`, `plans/2026-12-06-leafy-phase1-categories.md` and parts of
-`2026-12-13-storage-index-design.md`.
-
-When deleting: also remove their lines from `docs/INDEX.md` and the mentions in `2026-12-12-aof-book-style.md` and
-the audit report, then rerun the checks.
+`2026-12-13-storage-index-design.md`. The design bible's file list (line ~522) still names the two deleted Arcane files
+as history.
 
 ## Not done, on purpose
-- Nothing deleted, no branch touched, no GitHub settings changed, nothing pushed to `main` or `unpack-pack`.
+- Only the three files above deleted (Colten's yes); no branch touched, no GitHub settings changed, nothing pushed to `main` or `unpack-pack`.
 - The public release checklist (#203) is only listed; each item needs the owners' decisions.
