@@ -1,6 +1,6 @@
 # Roadmap and active tasks
 
-Generated: 2026-12-16 by `tools/chatgpt_snapshot.py`, from commit `23a4f7a` on `claude/project-thread-zl1zd7`. Do not edit by hand.
+Generated: 2026-12-16 by `tools/chatgpt_snapshot.py`, from commit `7bf5019` on `claude/project-thread-zl1zd7`. Do not edit by hand.
 Pack version: 1.25.0 (Minecraft 1.20.1, forge-47.4.28). Our mods: AOF: Buddies and Bosses 1.32.0, AOF: Storage and Industry 1.4.0, Mystical Bees 1.3.0.
 Sources: `docs/SYNC-BOARD.md`.
 Not yet seen working in game (UNVERIFIED in game): see the list in `ROADMAP_AND_ACTIVE_TASKS.md`.
@@ -50,7 +50,7 @@ New tasks continue from #205.
 - #192 Bramble's Courier Horn icon (owner approved the goat horn with copper bells, 13 Dec): Owner's in-game look
 - #193a Quality pass, Mystical Bees: rebuild (`2026-12-13-mystical-bees-rebuild-design.md`, APPROV: Garden growth bench scenario; owner's in-game check; owner's OK on the charm recipes
 - #193b Quality pass, Buddies (except Leafy storage code and the staff, which Main owns). Gatekeep: Someone to claim it
-- #193c Quality pass, Industry (part of #190): -
+- #193c Quality pass, Industry (part of #190): see board
 - #198 Crate and machine screens (crate screen done, lid opens while the crate is open): Owner's in-game check
 - #199 Adventure Book screen, pages and Map of Elderwyn: In-game look at the book and map; the dragon entity ids are unchecked
 - #200 Shared development setup: audit, board, docs index, automatic checks, ChatGPT snapshot: Main's double-check; checks run on GitHub
@@ -58,4 +58,4 @@ New tasks continue from #205.
 - #202 Delete the replaced design documents (list in the #200 handoff): Colten's yes
 - #203 Public release on CurseForge: checklist in the audit report, Phase 7 (licence, mod project: Owner decisions in the checklist
 - #204 Plain-English text audit of lang files, books and quests (briefing §5): Someone to claim it
-- #- popcorndaddy's open pull requests #3 (Withered Sentinel animations, into `unpack-pack`) an: His decision
+- No number: popcorndaddy's open pull requests #3 (Withered Sentinel animations, into `unpack-pack`) an: His decision
