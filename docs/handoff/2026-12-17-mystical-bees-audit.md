@@ -2,7 +2,7 @@
 
 **Who:** Duet Claude (thread for the owner's "Mystical Bees complete creative reboot" directive, 17 Dec).
 **Scope:** Part XIII only: Audit A (the mod), Audit B (the pack), Audit C (outside research), then the Design Bible.
-**State:** written and sent to the owner for review. **Nothing in the mod, the pack or any config was changed.**
+**State:** reviewed by the owner on 17 Dec; all 12 decisions answered and the bible updated to match. **Nothing in the mod, the pack or any config was changed.**
 
 ## What's here
 
@@ -27,12 +27,24 @@
 - Several items in the bible change the 13 Dec approved design (sets, machines, genetics). These are flagged as
   decisions, not silently changed.
 
+## The owner's decisions (17 Dec)
+
+- Productive Bees is the bee mod; our bees are our own species **built on Productive Bees** ("a faithful addition to productive bees ... the perfect add on"): real PB bees in our code, using its hives, cages, centrifuge, genes, breeding and upgrades. PB and GeckoLib are required; MA and the rest optional.
+- One shared bee model in each species' colours; high-tier species get unique effects.
+- Sets at launch: Storm, Ember, Frost, Verdant. Same baseline stats with built-in enchantments (proposed list in section 13 awaits approval). All unbreakable.
+- Breeding: both PB breeding/genes and our habitat rules.
+- The 27 current bees: convert where they fit the new design, retire otherwise; no shortcuts.
+- Machines: Nectar Still kept, Grafting Press out; Honey Press is an open question (PB centrifuge already opens combs).
+- Bumblezone: our wild nests (any dimension) open the portal like vanilla hives; player-built blocks don't.
+- Structures designed here first, built when the pause lifts. Animation: GeckoLib, full frame-by-frame pipeline.
+
 ## What the next session needs
 
-1. The owner's answers to the 12 decisions (in the Doc, section "Decisions only you can make").
-2. Exact versions of Productive Bees, MA and add-ons, Bumblezone, Iron's, Serene Seasons, Apothic Attributes: a file
+1. The owner's answers to the still-open items: the built-in enchantment list and whether to drop the Honey Press.
+2. Read the installed Productive Bees jar on the owner's PC to confirm our bees can be their own entity types on PB's bee class with our own renderer (fallback: PB data bees plus our code).
+3. Exact versions of Productive Bees, MA and add-ons, Bumblezone, Iron's, Serene Seasons, Apothic Attributes: a file
    listing of the PC's mods folder. CurseForge lookups are blocked from the cloud.
-3. After approval: start phase 2 (vertical slice: Apiary, colony simulation, Meadow Bee complete). Ask the owner before
+4. After approval: start phase 2 (vertical slice: Meadow Bee complete as a PB bee with model, animations, sounds, wild nest and Thriving). Ask the owner before
    any test that needs his PC. Structures stay paused until he lifts it; The Hollow stays on hold.
 
 ## Not done / not verified
