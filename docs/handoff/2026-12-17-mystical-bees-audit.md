@@ -41,10 +41,10 @@
 
 ## What the next session needs
 
-2. Read the installed Productive Bees jar on the owner's PC to confirm our bees can be their own entity types on PB's bee class with our own renderer (fallback: PB data bees plus our code).
-3. Exact versions of Productive Bees, MA and add-ons, Bumblezone, Iron's, Serene Seasons, Apothic Attributes: a file
+1. Read the installed Productive Bees jar on the owner's PC to confirm our bees can be their own entity types on PB's bee class with our own renderer (fallback: PB data bees plus our code).
+2. Exact versions of Productive Bees, MA and add-ons, Bumblezone, Iron's, Serene Seasons, Apothic Attributes: a file
    listing of the PC's mods folder. CurseForge lookups are blocked from the cloud.
-4. After approval: start phase 2 (vertical slice: Meadow Bee complete as a PB bee with model, animations, sounds, wild nest and Thriving). Ask the owner before
+3. After approval: start phase 2 (vertical slice: Meadow Bee complete as a PB bee with model, animations, sounds, wild nest and Thriving). Ask the owner before
    any test that needs his PC. Structures stay paused until he lifts it; The Hollow stays on hold.
 
 ## Not done / not verified
