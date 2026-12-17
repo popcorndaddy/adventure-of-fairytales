@@ -1,6 +1,6 @@
 # Mystical Bees design bible (draft for review)
 
-17 Dec 2026 · Duet Claude, for Colten's review. Live copy: https://claude.ai/artifact/Xn5mSHKxyRQJNNKfmoabNt (edit there; this file is a snapshot). Status: the owner's 12 decisions are in (17 Dec); built on Productive Bees; a few items still open (see the decisions section).
+17 Dec 2026 · Duet Claude, for Colten's review. Live copy: https://claude.ai/artifact/Xn5mSHKxyRQJNNKfmoabNt (edit there; this file is a snapshot). Status: the owner's 12 decisions are in (17 Dec), plus enchantments, mana and set spell power approved and the Honey Press dropped; built on Productive Bees; three magic ideas still open (see the decisions section).
 
 ## Summary
 
@@ -23,19 +23,18 @@ You settled all twelve on 17 Dec, and the same day chose to build our bees on Pr
 2. **Our own bees, built on Productive Bees:** our own species replace the 27 recolours. They are real Productive Bees bees made in our own code, a faithful add-on that should feel like part of Productive Bees. Every species shares one bee model in its own colours, and high-tier species also get unique visual effects (section 3).
 3. **Required mods:** Productive Bees (because our bees are built on it) and GeckoLib. Mystical Agriculture and every other mod are optional extras.
 4. **Sets at launch:** Storm, Ember, Frost and Verdant.
-5. **Set strength:** every set has the same baseline stats, with enchantments built in. The proposed list is in section 13 and waits for your approval.
+5. **Set strength:** every set has the same baseline stats with the approved enchantments built in, +125 maximum mana per piece, and +25% spell power for its own school when worn as a full set (section 13).
 6. **Durability:** every set is unbreakable.
 7. **Breeding:** both. Productive Bees’ breeding and genes, plus our habitat rules for special crosses (section 8).
 8. **The 27 current bees:** each converts to a new species where it fits the new design, and is retired only where none fits. No shortcuts because something is easier.
-9. **Machines:** the Nectar Still at launch, plus the Garden Post and the optional Grand Apiary. The Grafting Press is out. The Honey Press is an open question now that Productive Bees’ centrifuge opens combs (section 14).
+9. **Machines:** the Nectar Still at launch, plus the Garden Post and the optional Grand Apiary. The Grafting Press and the Honey Press are out; Productive Bees’ centrifuge opens combs (section 14).
 10. **Bumblezone portal:** the wild nests of our species, found in nature in any dimension, open it the same way vanilla hives do today. Blocks players build for our bees do not.
 11. **Structures:** designed here first, built when you lift the pause.
 12. **Animation:** GeckoLib with the full professional pipeline: planned frame by frame, checked between keys, previewed for your approval and held to the Book of Dragons standard.
 
 **Still open:**
 
-- **Built-in enchantments:** the proposed list in section 13 waits for your yes.
-- **Honey Press:** Productive Bees’ centrifuge already opens combs. I suggest dropping the Honey Press so players use the machine they know (section 14).
+- **Magic extras:** three ideas in section 13 to make the sets fit Iron’s Spells and Ars Nouveau better wait for your yes.
 - **How our bees plug into Productive Bees:** I’ll read the installed Productive Bees jar on your PC before any code, to confirm our bees can have their own animated model and behaviour inside it (section 4).
 
 Two smaller confirmations: sounds come only from CC0 libraries or our own recordings (no Sonniss packs, whose licence is unclear for mod jars), and the Grand Apiary and Crowned Essence capstone from 13 Dec is kept as an optional late goal.
@@ -232,9 +231,9 @@ Every elemental set gets the same defence numbers; only abilities differ.
 | Netherite (vanilla) | 3, 8, 6, 3 | 20 | 12 | 40% | None |
 | Traveloptics, the pack’s best other set (from the 13 Dec design) | 6, 11, 9, 6 | 32 | 16 | Not recorded | Not recorded |
 | Stormforged today | 8, 15, 12, 9 | 44 | 24 | 100% | Protection V, Blast Protection V, +16 health, 60% magic resistance |
-| Proposed baseline for every elemental set | 7, 12, 10, 7 | 36 | 20 | 40% | Built in (list below) |
+| Proposed baseline for every elemental set | 7, 12, 10, 7 | 36 | 20 | 40% | Enchantments and magic (lists below) |
 
-**Built-in enchantments (proposal, the same on every set):**
+**Built-in enchantments (approved 17 Dec, the same on every set):**
 
 - **Every piece:** Protection V.
 - **Helmet:** Respiration III and Aqua Affinity.
@@ -243,12 +242,24 @@ Every elemental set gets the same defence numbers; only abilities differ.
 - **Not needed:** Unbreaking and Mending, since every set is unbreakable. Players can still add other enchantments that don’t clash.
 - **What this means:** Protection V on all four pieces with 36 armour blocks about 96% of most hits under vanilla’s damage rules, the same as Stormforged today. Apothic Attributes changes those rules, so the real figure is measured in game. Stormforged’s extra health, magic resistance and Blast Protection V are not part of the shared baseline unless you want them on every set.
 
-* **How strong:** every set moves to one shared baseline, still above anything else in the pack, and each piece keeps Protection V built in (decision 5). Under vanilla’s damage rules that blocks about 96% of most hits, the same as Stormforged today.
-* **Durability:** unbreakable for every set (decision 6).
-* **Weapons:** every elemental weapon shares one damage tier. Today’s Stormforged Sword deals 34 damage, which I expect is far above the pack’s other late weapons; the shared number will be set after comparing it with the pack’s best weapons (Cataclysm, Ice and Fire dragonsteel, Mystical Agriculture’s Awakened Supremium) in game.
-* **Ability budget:** each full-set ability is tuned so that, across a fixed set of test fights, every set wins the fight that suits it and none is best everywhere. The test fights: a crowd of normal mobs, a single strong mob, two of the pack’s bosses, and a two-player fight.
-* **Mystical Agriculture augment slots:** today’s armour has 3 augment slots because it is built on Mystical Agriculture’s armour. If Mystical Agriculture becomes optional (decision 3), augment slots appear only when it’s installed.
-* **Still to check in game:** Apothic Attributes changes vanilla’s armour formula, so the numbers above must be confirmed by real damage tests before they are final.
+**Magic (approved 17 Dec), for Iron’s Spells ’n Spellbooks:**
+
+- **Every piece:** +125 maximum mana, so a full set gives +500.
+- **Full set:** +25% spell power for the set’s own school. Storm: lightning, Ember: fire, Frost: ice, Verdant: nature.
+- **How it compares:** Iron’s own school robes give +125 mana, +5% spell power and +10% school spell power per piece, so a full robe set gives +500 mana and +40% school spell power, with only 20 armour. Ours match the mana and give +25% school spell power with 36 armour.
+
+**Ideas to fit the pack’s magic mods (proposal, each waits for your yes):**
+
+1. **School power per piece too:** +5% school spell power on each piece, so a partial set still helps and a full set reaches +45%, just above Iron’s robes, as late gear should.
+2. **School resistance:** the full set also gives +15% resistance to its own school’s spells, so Storm shrugs off lightning and Ember shrugs off fire.
+3. **Ars Nouveau mana:** +50 Ars Nouveau maximum mana per piece as well, since the pack runs both magic mods and Ars players would otherwise get nothing from the sets.
+
+- **How strong:** every set moves to one shared baseline, still above anything else in the pack, and each piece keeps Protection V built in (decision 5). Under vanilla’s damage rules that blocks about 96% of most hits, the same as Stormforged today.
+- **Durability:** unbreakable for every set (decision 6).
+- **Weapons:** every elemental weapon shares one damage tier. Today’s Stormforged Sword deals 34 damage, which I expect is far above the pack’s other late weapons; the shared number will be set after comparing it with the pack’s best weapons (Cataclysm, Ice and Fire dragonsteel, Mystical Agriculture’s Awakened Supremium) in game.
+- **Ability budget:** each full-set ability is tuned so that, across a fixed set of test fights, every set wins the fight that suits it and none is best everywhere. The test fights: a crowd of normal mobs, a single strong mob, two of the pack’s bosses, and a two-player fight.
+- **Mystical Agriculture augment slots:** today’s armour has 3 augment slots because it is built on Mystical Agriculture’s armour. If Mystical Agriculture becomes optional (decision 3), augment slots appear only when it’s installed.
+- **Still to check in game:** Apothic Attributes changes vanilla’s armour formula, so the numbers above must be confirmed by real damage tests before they are final.
 
 ## 14. Machines and automation
 
@@ -259,7 +270,7 @@ Productive Bees already has the hives, cages and centrifuge, so we add only what
 | Nectar Still | New (from 13 Dec, kept 17 Dec) | Brews honey and an essence into tonics. Crop tonics splash onto crops and make them Thriving at once; player tonics give a short buff in the essence’s style (for example, Frost: fire resistance, Verdant: regeneration). Hoppers and pipes can feed and empty it. | Gives honey and essence a use beyond crafting, and it bubbles and glows in the tonic’s colour while it works. |
 | Garden Post | Exists, keep | Holds one charm and applies it to crops in a 7x7 area; charms never wear out. | Already the “area effect” tool for gardens, which is what the 13 Dec Pollen Mister was meant to do. |
 | Grand Apiary | Optional late build | A multiblock hive that holds more bees than a Productive Bees hive and takes its hive upgrades, shown with the book’s 3D hologram, giving Crowned Essence for the capstone recipes. | Gives late players a building goal; uses the hologram you liked. |
-| Honey Press | Open question | Was planned to open combs into honey, wax and pollen by hand or with Create. | Productive Bees’ centrifuge already opens combs, so I suggest dropping it and letting players use the machine they know. Your call. |
+| Honey Press | Dropped (17 Dec) | Was planned to open combs into honey, wax and pollen by hand or with Create. | Productive Bees’ centrifuge already opens combs, so players use the machine they know. |
 
 - **Removed:** the Grafting Press (your choice, 17 Dec). Hybrids already come from cross-pollination and Productive Bees breeding. A Dew Sprinkler only makes sense if testing shows watering is a real chore; in vanilla, one water block keeps a 9x9 farm wet, so I’d hold it back.
 - **Basic bee keeping never needs a new machine.** Combs can be used in recipes as they are, or opened in Productive Bees’ centrifuge when the player wants the parts.
@@ -358,8 +369,8 @@ Productive Bees and GeckoLib are required. Every other link below is optional an
 | Mystical Agriculture, Agradditions, Adaptations | Thriving on essence crops, the four hybrid crops, essence charms, armour augment slots | Thriving works on other crops; hybrids exist as flowers |
 | The Bumblezone | Our flowers join its flower tags; its honey counts as honey; our wild nests open its portal like vanilla hives | Nothing missing |
 | Create | Mechanical Press and Mixer process combs; Create harvesters work on Thriving crops | Productive Bees’ centrifuge does it all |
-| Ars Nouveau | Our flowers count toward Whirlisprig variety; Arcane Essence used in Arcane recipes alongside Source | Arcane recipes use Moon Pollen |
-| Iron’s Spells ’n Spellbooks | Each set adds its matching school’s spell power (Storm: lightning, Ember: fire, Frost: ice, Verdant: nature) | Sets keep their own abilities |
+| Ars Nouveau | Our flowers count toward Whirlisprig variety; Arcane Essence used in Arcane recipes alongside Source; proposed +50 Ars Nouveau mana per armour piece (section 13) | Arcane recipes use Moon Pollen |
+| Iron’s Spells ’n Spellbooks | Each piece adds +125 maximum mana; a full set adds +25% spell power for its school (Storm: lightning, Ember: fire, Frost: ice, Verdant: nature) | Sets keep their own abilities |
 | Tinkers’ Construct | Essences as tool modifiers (for example, Storm Essence adds a chance of chain lightning) | Not used |
 | Serene Seasons | Seasons feed the climate check; winter slows our bees but never stops them; seasonal blooms | Climate from the biome only |
 | Farmer’s Delight | Honey dishes, Ember Honey foods | Plain honey foods |
