@@ -1,6 +1,6 @@
 # Mystical Bees design bible (draft for review)
 
-17 Dec 2026 · Duet Claude, for Colten's review. Live copy: https://claude.ai/artifact/Xn5mSHKxyRQJNNKfmoabNt (edit there; this file is a snapshot). Status: the owner's 12 decisions are in (17 Dec), plus enchantments, mana and set spell power approved and the Honey Press dropped; built on Productive Bees; three magic ideas still open (see the decisions section).
+17 Dec 2026 · Duet Claude, for Colten's review. Live copy: https://claude.ai/artifact/Xn5mSHKxyRQJNNKfmoabNt (edit there; this file is a snapshot). Status: all design decisions are in (17 Dec), including the set enchantments and magic stats; built on Productive Bees. Next: read the Productive Bees jar on the owner's PC before any code.
 
 ## Summary
 
@@ -23,7 +23,7 @@ You settled all twelve on 17 Dec, and the same day chose to build our bees on Pr
 2. **Our own bees, built on Productive Bees:** our own species replace the 27 recolours. They are real Productive Bees bees made in our own code, a faithful add-on that should feel like part of Productive Bees. Every species shares one bee model in its own colours, and high-tier species also get unique visual effects (section 3).
 3. **Required mods:** Productive Bees (because our bees are built on it) and GeckoLib. Mystical Agriculture and every other mod are optional extras.
 4. **Sets at launch:** Storm, Ember, Frost and Verdant.
-5. **Set strength:** every set has the same baseline stats with the approved enchantments built in, +125 maximum mana per piece, and +25% spell power for its own school when worn as a full set (section 13).
+5. **Set strength:** every set has the same baseline stats with the approved enchantments built in. Each piece adds +125 maximum mana, +5% spell power for its school and +50 Ars Nouveau mana; a full set adds +25% school spell power and +15% resistance to that school (section 13).
 6. **Durability:** every set is unbreakable.
 7. **Breeding:** both. Productive Bees’ breeding and genes, plus our habitat rules for special crosses (section 8).
 8. **The 27 current bees:** each converts to a new species where it fits the new design, and is retired only where none fits. No shortcuts because something is easier.
@@ -34,7 +34,6 @@ You settled all twelve on 17 Dec, and the same day chose to build our bees on Pr
 
 **Still open:**
 
-- **Magic extras:** three ideas in section 13 to make the sets fit Iron’s Spells and Ars Nouveau better wait for your yes.
 - **How our bees plug into Productive Bees:** I’ll read the installed Productive Bees jar on your PC before any code, to confirm our bees can have their own animated model and behaviour inside it (section 4).
 
 Two smaller confirmations: sounds come only from CC0 libraries or our own recordings (no Sonniss packs, whose licence is unclear for mod jars), and the Grand Apiary and Crowned Essence capstone from 13 Dec is kept as an optional late goal.
@@ -246,9 +245,9 @@ Every elemental set gets the same defence numbers; only abilities differ.
 
 - **Every piece:** +125 maximum mana, so a full set gives +500.
 - **Full set:** +25% spell power for the set’s own school. Storm: lightning, Ember: fire, Frost: ice, Verdant: nature.
-- **How it compares:** Iron’s own school robes give +125 mana, +5% spell power and +10% school spell power per piece, so a full robe set gives +500 mana and +40% school spell power, with only 20 armour. Ours match the mana and give +25% school spell power with 36 armour.
+- **How it compares:** Iron’s own school robes give +125 mana, +5% spell power and +10% school spell power per piece, so a full robe set gives +500 mana and +40% school spell power, with only 20 armour. With the extras below, a full set of ours gives the same mana and +45% school spell power, with 36 armour.
 
-**Ideas to fit the pack’s magic mods (proposal, each waits for your yes):**
+**Extras to fit the pack’s magic mods (all three approved 17 Dec):**
 
 1. **School power per piece too:** +5% school spell power on each piece, so a partial set still helps and a full set reaches +45%, just above Iron’s robes, as late gear should.
 2. **School resistance:** the full set also gives +15% resistance to its own school’s spells, so Storm shrugs off lightning and Ember shrugs off fire.
@@ -369,8 +368,8 @@ Productive Bees and GeckoLib are required. Every other link below is optional an
 | Mystical Agriculture, Agradditions, Adaptations | Thriving on essence crops, the four hybrid crops, essence charms, armour augment slots | Thriving works on other crops; hybrids exist as flowers |
 | The Bumblezone | Our flowers join its flower tags; its honey counts as honey; our wild nests open its portal like vanilla hives | Nothing missing |
 | Create | Mechanical Press and Mixer process combs; Create harvesters work on Thriving crops | Productive Bees’ centrifuge does it all |
-| Ars Nouveau | Our flowers count toward Whirlisprig variety; Arcane Essence used in Arcane recipes alongside Source; proposed +50 Ars Nouveau mana per armour piece (section 13) | Arcane recipes use Moon Pollen |
-| Iron’s Spells ’n Spellbooks | Each piece adds +125 maximum mana; a full set adds +25% spell power for its school (Storm: lightning, Ember: fire, Frost: ice, Verdant: nature) | Sets keep their own abilities |
+| Ars Nouveau | Our flowers count toward Whirlisprig variety; Arcane Essence used in Arcane recipes alongside Source; +50 Ars Nouveau mana per armour piece (section 13) | Arcane recipes use Moon Pollen |
+| Iron’s Spells ’n Spellbooks | Each piece adds +125 maximum mana and +5% school spell power; a full set adds +25% school spell power and +15% resistance to that school (Storm: lightning, Ember: fire, Frost: ice, Verdant: nature) | Sets keep their own abilities |
 | Tinkers’ Construct | Essences as tool modifiers (for example, Storm Essence adds a chance of chain lightning) | Not used |
 | Serene Seasons | Seasons feed the climate check; winter slows our bees but never stops them; seasonal blooms | Climate from the biome only |
 | Farmer’s Delight | Honey dishes, Ember Honey foods | Plain honey foods |

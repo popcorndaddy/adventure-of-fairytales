@@ -32,7 +32,7 @@
 - Productive Bees is the bee mod; our bees are our own species **built on Productive Bees** ("a faithful addition to productive bees ... the perfect add on"): real PB bees in our code, using its hives, cages, centrifuge, genes, breeding and upgrades. PB and GeckoLib are required; MA and the rest optional.
 - One shared bee model in each species' colours; high-tier species get unique effects.
 - Sets at launch: Storm, Ember, Frost, Verdant. Same baseline stats with built-in enchantments (approved 17 Dec: Protection V on every piece; helmet Respiration III and Aqua Affinity; leggings Swift Sneak III; boots Feather Falling IV and Depth Strider III). All unbreakable.
-- Magic (approved 17 Dec, owner: "increase your mana by like 100-125 per piece", "+25% lightning spell damage or something similar when you have a full set", "Our stuff should blend with other mods well. Use ideas."): +125 `irons_spellbooks:max_mana` per piece; full set +25% school spell power (Storm `lightning_spell_power`, Ember `fire_spell_power`, Frost `ice_spell_power`, Verdant `nature_spell_power`). Three proposed extras wait for his yes: +5% school power per piece, +15% school resistance with the full set (`*_magic_resist`), +50 `ars_nouveau:ars_nouveau.perk.max_mana` per piece. All these attributes already appear in the pack's `config/attributefix.json`.
+- Magic (approved 17 Dec, owner: "increase your mana by like 100-125 per piece", "+25% lightning spell damage or something similar when you have a full set", "Our stuff should blend with other mods well. Use ideas."): +125 `irons_spellbooks:max_mana` per piece; full set +25% school spell power (Storm `lightning_spell_power`, Ember `fire_spell_power`, Frost `ice_spell_power`, Verdant `nature_spell_power`). Extras approved 17 Dec ("All three"): +5% school power per piece, +15% school resistance with the full set (`*_magic_resist`), +50 `ars_nouveau:ars_nouveau.perk.max_mana` per piece. All these attributes already appear in the pack's `config/attributefix.json`.
 - Breeding: both PB breeding/genes and our habitat rules.
 - The 27 current bees: convert where they fit the new design, retire otherwise; no shortcuts.
 - Machines: Nectar Still kept, Grafting Press out; Honey Press dropped (17 Dec; PB centrifuge opens combs).
@@ -41,7 +41,6 @@
 
 ## What the next session needs
 
-1. The owner's answer on the three proposed magic extras (section 13).
 2. Read the installed Productive Bees jar on the owner's PC to confirm our bees can be their own entity types on PB's bee class with our own renderer (fallback: PB data bees plus our code).
 3. Exact versions of Productive Bees, MA and add-ons, Bumblezone, Iron's, Serene Seasons, Apothic Attributes: a file
    listing of the PC's mods folder. CurseForge lookups are blocked from the cloud.
