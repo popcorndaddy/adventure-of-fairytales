@@ -6,13 +6,30 @@ from PIL import Image, ImageDraw
 import bench
 
 TINT = {'iron': (222, 222, 226), 'copper': (232, 132, 92)}
-def metal_parts(step, metal):
-    w = Image.open('/tmp/bp/textures/block/worked_metal.png').convert('RGBA'); t = TINT[metal]
-    px = w.load()
+GLOWRAMP = [(0.0, (110, 22, 12)), (0.45, (214, 74, 26)), (0.75, (255, 158, 58)), (1.0, (255, 226, 150))]
+def glowcol(k):
+    for (k0, c0), (k1, c1) in zip(GLOWRAMP, GLOWRAMP[1:]):
+        if k <= k1:
+            f = (k - k0) / (k1 - k0); return tuple(int(c0[i] + (c1[i] - c0[i]) * f) for i in range(3))
+    return GLOWRAMP[-1][1]
+def heat(step):
+    """The metal comes off the forge glowing and cools a little with each strike (game: same numbers)."""
+    return 1.0 - 0.15 * step
+def metal_parts(step, metal, hot=None):
+    """The worked-metal grid coloured as hot metal: each grey tone picks a colour from the glow ramp, scaled by heat,
+    blended toward the metal's own colour as it cools."""
+    w = Image.open('/tmp/bp/textures/block/worked_metal.png').convert('RGBA')
+    k = heat(step) if hot is None else hot
+    base = TINT[metal]; px = w.load()
     for y in range(16):
         for x in range(16):
             r, g, b, a = px[x, y]
-            if a: px[x, y] = (r * t[0] // 255, g * t[1] // 255, b * t[2] // 255, a)
+            if not a: continue
+            tone = r / 255
+            hc = glowcol(min(1, k * (0.65 + 0.35 * tone)))
+            mc = tuple(int(base[i] * tone) for i in range(3))
+            m = min(1, k * 1.3)
+            px[x, y] = tuple(int(mc[i] + (hc[i] - mc[i]) * m) for i in range(3)) + (a,)
     sx, sz, h = bench.STEPS[step]; cx, cy, cz = bench.PLATE_CENTRE
     x0, x1 = 16 - (cx + sx / 2), 16 - (cx - sx / 2); z0, z1 = 16 - (cz + sz / 2), 16 - (cz - sz / 2)
     u, v, hh = int(round(sx)), int(round(sz)), max(1, int(round(h)))
@@ -23,12 +40,15 @@ def frame(step=None, metal='iron', glow=False, s=9):
     if glow:   # the beat: the coals brighten
         bright = bench.grid(["hij", "jij", "hih"])
         p = [(lo, hi, ({**fm, 'up': (bright, (0, 0, 3, 3))} if 'up' in fm and fm['up'][1] == (4, 0, 7, 3) else fm), rot) for lo, hi, fm, rot in p]
-    # the preview renderer sorts faces roughly, so the small parts standing on the bench top are drawn as a second
-    # layer over it (they always sit in front of the top); the game's renderer has a real depth buffer
-    base = [q for q in p if q[0][1] < 13]; top = [q for q in p if q[0][1] >= 13]
-    if step is not None: top += metal_parts(step, metal)
-    im = bv.render(base, s=s, size=int(30 * s))
-    im.alpha_composite(bv.render(top, s=s, size=int(30 * s)))
+    # the preview renderer sorts faces roughly, so each box is drawn on its own and the boxes are stacked back to front
+    # (the game's renderer has a real depth buffer)
+    if step is not None: p += metal_parts(step, metal)
+    key = lambda q: (q[0][0] + q[1][0]) / 2 + (q[0][2] + q[1][2]) / 2 + (q[0][1] + q[1][1]) / 2
+    im = None
+    for q in sorted(p, key=key):
+        layer = bv.render([q], s=s, size=int(30 * s))
+        if im is None: im = layer
+        else: im.alpha_composite(layer)
     return im
 
 if __name__ == '__main__':

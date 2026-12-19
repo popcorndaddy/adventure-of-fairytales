@@ -9,26 +9,27 @@ from icons import PAL
 GLOW = {'g': (118, 38, 22), 'h': (196, 78, 30), 'i': (246, 146, 52), 'j': (255, 218, 120), 'k': (34, 28, 28)}
 P = {**PAL, **GLOW}
 
-EDGE = [  # the bench top's sides (16x3): an oak board with iron brackets on both corners
+EDGE = [  # the bench top's sides (16x2): an oak board with iron brackets on both corners
     "34dddddddddddd43",
-    "3occccccccccccoo",
-    "22bbbbbbbbbbbb22",
+    "2obbbbbbbbbbbbo2",
 ]
-ANVIL = [  # the anvil plate: top 8x8, then its 8x1 side
-    "55555554",
-    "54444442",
-    "54344342",
-    "54434442",
-    "54443442",
-    "54344342",
-    "54444442",
-    "42222222",
-    "33333332",
+APRON = [  # the drawer under the front of the top (14x3), with a brass knob
+    "dddddddddddddd",
+    "bccccccsrccccb",
+    "aabbbbbqpbbbaa",
 ]
-POT = [  # the ember pot: sides 3x2 at (0,0), coals on top 3x3 at (4,0); the beat glow is drawn over them in game
-    "343.kgk",
-    "2o2.ghg",
-    "....kgk",
+RACK = [  # the tool board along the back (9x5): three brass pegs holding tongs, a file and a chisel
+    "ddddddddd",
+    "c5qcc5qcq",
+    "c4c4c4cc3",
+    "4cc4c3cc3",
+    "bbbbbbbbO",
+]
+FORGE = [  # the little brick forge: its mouth (4x3) at (0,0), the coal grate on top (4x4) at (5,0)
+    "kOOk.2O2O",
+    "khik.Okgk",
+    "kijk.2gh2",
+    ".....OkgO",
 ]
 WORKED = [  # the metal being hammered, in greys (tinted in game): dents from the strikes
     "5555555555555554",
@@ -48,9 +49,9 @@ WORKED = [  # the metal being hammered, in greys (tinted in game): dents from th
     "5444444444444443",
     "4333333333333333",
 ]
-# the five steps from ingot to plate (x, z sizes and height in pixels), centred on the anvil plate
+# the five steps from ingot to plate (x, z sizes and height in pixels), centred on the anvil's face
 STEPS = [(6.0, 3.0, 2.0), (6.5, 3.8, 1.75), (7.0, 4.8, 1.5), (7.0, 5.8, 1.25), (7.0, 6.8, 1.0)]
-PLATE_CENTRE = (7.0, 14.0, 8.0)
+PLATE_CENTRE = (7.5, 16.0, 8.0)
 
 def grid(rows, pal=P, size=16, im=None, ox=0, oy=0):
     im = im or Image.new('RGBA', (size, size), (0, 0, 0, 0))
@@ -60,30 +61,49 @@ def grid(rows, pal=P, size=16, im=None, ox=0, oy=0):
     return im
 
 def textures():
-    return {'artificers_workbench_edge': grid(EDGE), 'artificers_workbench_anvil': grid(ANVIL),
-            'artificers_workbench_pot': grid(POT), 'worked_metal': grid(WORKED)}
+    return {'artificers_workbench_edge': grid(EDGE), 'artificers_workbench_apron': grid(APRON),
+            'artificers_workbench_rack': grid(RACK), 'artificers_workbench_forge': grid(FORGE), 'worked_metal': grid(WORKED)}
 
 def F(t, uv): return {'texture': '#' + t, 'uv': uv}
 def box(fr, to, faces): return {'from': fr, 'to': to, 'faces': faces}
 SIDES = ('north', 'south', 'east', 'west')
+def all_(t, side, top): return {**{d: F(t, side) for d in SIDES}, 'up': F(t, top), 'down': F(t, top)}
 
 def model():
-    leg = lambda x, z: box([x, 0, z], [x + 3, 10, z + 3], {**{d: F('log', [0, 0, 3, 10]) for d in SIDES},
-                                                          'up': F('log_top', [0, 0, 3, 3]), 'down': F('log_top', [0, 0, 3, 3])})
+    leg = lambda x, z: box([x, 0, z], [x + 2, 10, z + 2], {**{d: F('log', [0, 0, 2, 10]) for d in SIDES},
+                                                          'up': F('log_top', [0, 0, 2, 2]), 'down': F('log_top', [0, 0, 2, 2])})
     return {'parent': 'minecraft:block/block', 'textures': {
         'planks': 'minecraft:block/oak_planks', 'log': 'minecraft:block/stripped_oak_log', 'log_top': 'minecraft:block/stripped_oak_log_top',
-        'edge': 'aof_industry:block/artificers_workbench_edge', 'anvil': 'aof_industry:block/artificers_workbench_anvil',
-        'pot': 'aof_industry:block/artificers_workbench_pot', 'particle': 'minecraft:block/oak_planks'},
+        'anvil': 'minecraft:block/anvil', 'anvil_top': 'minecraft:block/anvil_top', 'bricks': 'minecraft:block/bricks',
+        'edge': 'aof_industry:block/artificers_workbench_edge', 'apron': 'aof_industry:block/artificers_workbench_apron',
+        'rack': 'aof_industry:block/artificers_workbench_rack', 'forge': 'aof_industry:block/artificers_workbench_forge',
+        'particle': 'minecraft:block/oak_planks'},
         'elements': [
-            box([0, 10, 0], [16, 13, 16], {**{d: F('edge', [0, 0, 16, 3]) for d in SIDES},
+            # the top, two thick, over a drawer apron, on four legs joined by low rails
+            box([0, 10, 0], [16, 12, 16], {**{d: F('edge', [0, 0, 16, 2]) for d in SIDES},
                                            'up': F('planks', [0, 0, 16, 16]), 'down': F('planks', [0, 0, 16, 16])}),
-            leg(1, 1), leg(12, 1), leg(1, 12), leg(12, 12),
-            box([2, 3, 2], [14, 4, 14], {**{d: F('planks', [0, 0, 12, 1]) for d in SIDES},
-                                         'up': F('planks', [2, 2, 14, 14]), 'down': F('planks', [2, 2, 14, 14])}),
-            box([3, 13, 4], [11, 14, 12], {**{d: F('anvil', [0, 8, 8, 9]) for d in SIDES},
-                                           'up': F('anvil', [0, 0, 8, 8]), 'down': F('anvil', [0, 0, 8, 8])}),
-            box([12, 13, 12], [15, 15, 15], {**{d: F('pot', [0, 0, 3, 2]) for d in SIDES},
-                                             'up': F('pot', [4, 0, 7, 3]), 'down': F('pot', [4, 0, 7, 3])}),
+            box([1, 7, 1], [15, 10, 2], {'north': F('apron', [0, 0, 14, 3]), 'south': F('planks', [1, 6, 15, 9]),
+                                         'east': F('planks', [0, 6, 1, 9]), 'west': F('planks', [0, 6, 1, 9]), 'down': F('planks', [1, 0, 15, 1])}),
+            leg(1, 1), leg(13, 1), leg(1, 13), leg(13, 13),
+            box([3, 2, 1], [13, 3, 2], all_('log', [0, 0, 10, 1], [0, 0, 10, 1])),
+            box([3, 2, 14], [13, 3, 15], all_('log', [0, 0, 10, 1], [0, 0, 10, 1])),
+            box([1, 2, 3], [2, 3, 13], all_('log', [0, 0, 10, 1], [0, 0, 1, 10])),
+            box([14, 2, 3], [15, 3, 13], all_('log', [0, 0, 10, 1], [0, 0, 1, 10])),
+            # a small anvil: feet, waist, face and horn (Minecraft's own anvil textures)
+            box([5, 12, 6], [11, 13, 10], all_('anvil', [0, 0, 6, 1], [0, 0, 6, 4])),
+            box([6, 13, 7], [10, 14, 9], all_('anvil', [0, 0, 4, 1], [0, 0, 4, 2])),
+            box([3, 14, 5], [12, 16, 11], {**{d: F('anvil', [0, 0, 9, 2]) for d in SIDES},
+                                           'up': F('anvil_top', [3, 5, 12, 11]), 'down': F('anvil', [0, 0, 9, 6])}),
+            box([1, 14, 7], [3, 15, 9], all_('anvil', [0, 0, 2, 1], [0, 0, 2, 2])),
+            # the forge in the back corner, with its chimney
+            box([1, 12, 11], [5, 15, 15], {'north': F('forge', [0, 0, 4, 3]), 'south': F('bricks', [0, 0, 4, 3]),
+                                             'east': F('bricks', [4, 0, 8, 3]), 'west': F('bricks', [4, 0, 8, 3]),
+                                             'up': F('forge', [5, 0, 9, 4]), 'down': F('bricks', [0, 0, 4, 4])}),
+            box([2, 15, 13], [4, 18, 15], all_('bricks', [0, 0, 2, 3], [0, 0, 2, 2])),
+            # the tool board along the back
+            box([6, 12, 15], [15, 17, 16], {'north': F('rack', [0, 0, 9, 5]), 'south': F('planks', [0, 0, 9, 5]),
+                                            'east': F('planks', [0, 0, 1, 5]), 'west': F('planks', [0, 0, 1, 5]),
+                                            'up': F('planks', [0, 0, 9, 1])}),
         ]}
 
 if __name__ == '__main__':
