@@ -1,0 +1,130 @@
+package com.aof.mysticalbees.species;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * One species of our bees, read from data/<ns>/mb_species/<name>.json. No Minecraft classes here, so the format is
+ * tested in plain Java (tools/bench/javatest/run_species.sh).
+ *
+ * <pre>
+ * { "climate": "mild",                 // cold, mild or hot
+ *   "flower": "minecraft:flowers",     // a block tag: the bee's home flowers
+ *   "primary_color": "#e6b33c", "secondary_color": "#5a3a1a",
+ *   "genes": { "productivity": 0 },    // optional starting values for Productive Bees' genes
+ *   "tends_crops": true, "tend_radius": 6 }
+ * </pre>
+ */
+public record SpeciesData(String id, Climate climate, String flowerTag, int primaryColor, int secondaryColor,
+                          Map<String, Integer> startingGenes, boolean tendsCrops, int tendRadius) {
+
+    public enum Climate { COLD, MILD, HOT }
+
+    /** Productive Bees' five genes (its BeeAttributes). */
+    public static final Set<String> GENES = Set.of("productivity", "endurance", "temper", "behavior", "weather_tolerance");
+
+    /** Reads one species file. Throws IllegalArgumentException naming the field that is wrong. */
+    public static SpeciesData parse(String id, String json) {
+        Object root = new Reader(json).value();
+        if (!(root instanceof Map<?, ?> m)) throw new IllegalArgumentException(id + ": the file must be one JSON object");
+        String climate = str(m, "climate", id, null);
+        Climate c;
+        try { c = Climate.valueOf(climate.toUpperCase(java.util.Locale.ROOT)); }
+        catch (IllegalArgumentException e) { throw new IllegalArgumentException(id + ": climate must be cold, mild or hot, not " + climate); }
+        String flower = str(m, "flower", id, null);
+        Map<String, Integer> genes = new LinkedHashMap<>();
+        Object g = m.get("genes");
+        if (g != null) {
+            if (!(g instanceof Map<?, ?> gm)) throw new IllegalArgumentException(id + ": genes must be an object");
+            for (Map.Entry<?, ?> e : gm.entrySet()) {
+                String name = String.valueOf(e.getKey());
+                if (!GENES.contains(name)) throw new IllegalArgumentException(id + ": unknown gene " + name + " (use " + GENES + ")");
+                if (!(e.getValue() instanceof Number n)) throw new IllegalArgumentException(id + ": gene " + name + " must be a number");
+                genes.put(name, n.intValue());
+            }
+        }
+        boolean tends = Boolean.TRUE.equals(m.get("tends_crops"));
+        int radius = m.get("tend_radius") instanceof Number n ? n.intValue() : (tends ? 6 : 0);
+        return new SpeciesData(id, c, flower, color(m, "primary_color", id), color(m, "secondary_color", id),
+                Map.copyOf(genes), tends, radius);
+    }
+
+    private static String str(Map<?, ?> m, String key, String id, String fallback) {
+        Object v = m.get(key);
+        if (v instanceof String s && !s.isEmpty()) return s;
+        if (fallback != null) return fallback;
+        throw new IllegalArgumentException(id + ": " + key + " is missing");
+    }
+
+    private static int color(Map<?, ?> m, String key, String id) {
+        Object v = m.get(key);
+        if (v == null) return 0xFFFFFF;
+        if (v instanceof String s && s.matches("#[0-9a-fA-F]{6}")) return Integer.parseInt(s.substring(1), 16);
+        throw new IllegalArgumentException(id + ": " + key + " must look like #rrggbb");
+    }
+
+    /** A small JSON reader: objects, arrays, strings, numbers, true, false, null. */
+    private static final class Reader {
+        private final String s; private int i;
+        Reader(String s) { this.s = s; }
+        Object value() {
+            skip();
+            if (i >= s.length()) throw bad("unexpected end");
+            char c = s.charAt(i);
+            if (c == '{') return object();
+            if (c == '[') return array();
+            if (c == '"') return string();
+            if (s.startsWith("true", i)) { i += 4; return Boolean.TRUE; }
+            if (s.startsWith("false", i)) { i += 5; return Boolean.FALSE; }
+            if (s.startsWith("null", i)) { i += 4; return null; }
+            return number();
+        }
+        private Map<String, Object> object() {
+            Map<String, Object> m = new LinkedHashMap<>(); i++; skip();
+            if (peek() == '}') { i++; return m; }
+            while (true) {
+                skip(); String k = string(); skip(); expect(':'); m.put(k, value()); skip();
+                if (peek() == ',') { i++; continue; }
+                expect('}'); return m;
+            }
+        }
+        private List<Object> array() {
+            List<Object> l = new ArrayList<>(); i++; skip();
+            if (peek() == ']') { i++; return l; }
+            while (true) {
+                l.add(value()); skip();
+                if (peek() == ',') { i++; continue; }
+                expect(']'); return l;
+            }
+        }
+        private String string() {
+            expect('"'); StringBuilder b = new StringBuilder();
+            while (i < s.length() && s.charAt(i) != '"') {
+                char c = s.charAt(i++);
+                if (c == '\\' && i < s.length()) {
+                    char e = s.charAt(i++);
+                    switch (e) {
+                        case 'n' -> b.append('\n'); case 't' -> b.append('\t');
+                        case 'u' -> { b.append((char) Integer.parseInt(s.substring(i, i + 4), 16)); i += 4; }
+                        default -> b.append(e);
+                    }
+                } else b.append(c);
+            }
+            expect('"'); return b.toString();
+        }
+        private Number number() {
+            int st = i;
+            while (i < s.length() && "+-0123456789.eE".indexOf(s.charAt(i)) >= 0) i++;
+            if (st == i) throw bad("unexpected character");
+            String t = s.substring(st, i);
+            return t.contains(".") || t.contains("e") || t.contains("E") ? (Number) Double.parseDouble(t) : (Number) Long.parseLong(t);
+        }
+        private void skip() { while (i < s.length() && Character.isWhitespace(s.charAt(i))) i++; }
+        private char peek() { return i < s.length() ? s.charAt(i) : '\0'; }
+        private void expect(char c) { if (peek() != c) throw bad("expected " + c); i++; }
+        private IllegalArgumentException bad(String why) { return new IllegalArgumentException("bad JSON at " + i + ": " + why); }
+    }
+}

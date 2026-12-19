@@ -40,6 +40,7 @@ public class ForgeEvents {
     @SubscribeEvent
     public void onReload(AddReloadListenerEvent e) {
         e.addListener(new BeeMatches());
+        e.addListener(new com.aof.mysticalbees.species.SpeciesLoader());
     }
 
     /**

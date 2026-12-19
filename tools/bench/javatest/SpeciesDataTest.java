@@ -1,0 +1,40 @@
+import com.aof.mysticalbees.species.SpeciesData;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+/** Plain-Java tests for the species data format (mysticalbees-mod/src/com/aof/mysticalbees/species). Run: run_species.sh */
+public class SpeciesDataTest {
+    static int fails, passes;
+    static void ok(String name, boolean cond, Object detail) {
+        if (cond) passes++; else fails++;
+        System.out.println((cond ? "PASS " : "FAIL ") + name + (cond ? "" : "  " + detail));
+    }
+    static String err(String id, String json) {
+        try { SpeciesData.parse(id, json); return null; } catch (IllegalArgumentException e) { return e.getMessage(); }
+    }
+
+    public static void main(String[] args) throws Exception {
+        String meadow = Files.readString(Path.of(args[0]));
+        SpeciesData d = SpeciesData.parse("mysticalbees:meadow_bee", meadow);
+        ok("parses the Meadow Bee: mild climate, any flower, tends crops within 6 blocks",
+                d.climate() == SpeciesData.Climate.MILD && d.flowerTag().equals("minecraft:flowers")
+                        && d.tendsCrops() && d.tendRadius() == 6 && d.id().equals("mysticalbees:meadow_bee"), d);
+
+        String bad = err("x:y", "{\"climate\":\"warm\",\"flower\":\"minecraft:flowers\"}");
+        ok("an unknown climate is refused and the message names the climate field", bad != null && bad.contains("climate"), bad);
+
+        String noFlower = err("x:y", "{\"climate\":\"cold\"}");
+        ok("a species with no flower is refused and the message names the flower field", noFlower != null && noFlower.contains("flower"), noFlower);
+
+        SpeciesData plain = SpeciesData.parse("x:y", "{\"climate\":\"hot\",\"flower\":\"minecraft:wither_rose\",\"primary_color\":\"#ff8800\"}");
+        ok("genes default to an empty map and crop tending to off", plain.startingGenes().isEmpty() && !plain.tendsCrops() && plain.tendRadius() == 0, plain);
+        ok("a #rrggbb colour is read as a number", plain.primaryColor() == 0xff8800, plain.primaryColor());
+
+        String badGene = err("x:y", "{\"climate\":\"mild\",\"flower\":\"minecraft:flowers\",\"genes\":{\"speed\":1}}");
+        ok("an unknown gene name is refused (Productive Bees has five)", badGene != null && badGene.contains("speed"), badGene);
+
+        System.out.println(passes + "/" + (passes + fails) + " passed");
+        if (fails > 0) System.exit(1);
+    }
+}

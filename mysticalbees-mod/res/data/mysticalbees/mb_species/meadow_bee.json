@@ -1,0 +1,13 @@
+{
+  "climate": "mild",
+  "flower": "minecraft:flowers",
+  "primary_color": "#e6b33c",
+  "secondary_color": "#5a3a1a",
+  "genes": {
+    "productivity": 0,
+    "temper": 0,
+    "weather_tolerance": 0
+  },
+  "tends_crops": true,
+  "tend_radius": 6
+}
