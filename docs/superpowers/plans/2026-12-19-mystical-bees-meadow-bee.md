@@ -3,7 +3,7 @@
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Ship one complete species, the Meadow Bee, as a real Productive Bees bee in our own code, with its own model,
-animations, sounds, wild nest, comb and crop tending, to prove the quality bar before the other 12 species.
+animations, wild nest, comb and crop tending (default bee sounds), to prove the quality bar before the other 12 species.
 
 **Architecture:** The Meadow Bee is its own entity type (`mysticalbees:meadow_bee`) extending Productive Bees'
 `ProductiveBee`, tagged `minecraft:beehive_inhabitors`. That is exactly how Productive Bees registers its own special
@@ -19,8 +19,8 @@ https://claude.ai/artifact/Xn5mSHKxyRQJNNKfmoabNt; the Doc wins where they diffe
 
 ## Status
 
-Draft for Colten's review, 19 Dec 2026. Nothing is built. The decisions in "Questions for Colten" change the tasks
-marked **[Q#]**; the tasks are written against my suggested answer and get updated with his.
+Reviewed by Colten, 19 Dec 2026; questions 2 to 6 answered, question 1 open. Nothing is built. Tasks marked
+**[Q#]** follow his answers below.
 
 ## What the Productive Bees check found (19 Dec)
 
@@ -40,25 +40,25 @@ official repository (branch `dev-1.20.0`, `mod_version=1.20.1-12.6.0`) instead, 
 
 Conclusion: our own animated bee inside Productive Bees works without the fallback (data bees plus our code).
 
-## Questions for Colten
+## Colten's answers (19 Dec)
 
-1. **Crop tending during the change [Q1]:** today every bee tends crops through a goal added to all bees. Suggested:
-   keep that for now, and give the Meadow Bee the new, cheaper way (a crop list kept per hive). Every bee moves over in
-   phase 3, when the other species exist, so nobody's farm stops working in between.
-2. **What the Meadow Bee makes [Q2]:** suggested: a Meadow Comb in the hive, which Productive Bees' centrifuge opens
-   into honey (as Productive Bees already gives it), Productive Bees' own Wax as the Beeswax, and Wild Pollen at a
-   25% chance. No separate Wild Honey item, since honey already exists. Wild Pollen is new and goes into the Bloom
-   Bundle charm beside Bloom Pollen.
-3. **The wild nest [Q3]:** suggested: a Meadow Nest hanging under oak and birch leaves in plains, meadows, sunflower
-   plains and flower forests, about as rare as vanilla bee nests there, holding 2 or 3 Meadow Bees. It counts as a
-   hive for the Bumblezone portal. Its art is previewed before it goes in.
-4. **The journal [Q4]:** the bible puts the journal in this phase. Suggested: build it in phase 3 instead, when there
-   are several species to discover; a journal with one entry shows very little. The Meadow Bee gets a Field Guide page
-   now.
-5. **Sounds [Q5]:** the bible's small open point. Suggested: only CC0 sounds (Kenney, CC0-filtered Freesound) or
-   sounds we make ourselves, each previewed to you as a short clip before it goes in.
-6. **Building it [Q6]:** suggested: the same as phases 1 and 2, where I build it myself with one full review at the
-   end. Art, animation and sounds each stop for your approval first.
+1. **Crop tending during the change [Q1]:** asked what would be different about the Meadow Bee and why it. Explained;
+   waiting on his answer. Suggested: keep today's tending for every bee for now; the Meadow Bee uses a crop list kept
+   per hive; every bee moves over in phase 3.
+2. **What the Meadow Bee makes [Q2]:** "im fine with that". A Meadow Comb; Productive Bees' centrifuge opens it into
+   honey as Productive Bees gives it, Productive Bees' own Wax, and Wild Pollen at 25%. No Wild Honey item. Wild
+   Pollen also goes into the Bloom Bundle beside Bloom Pollen.
+3. **The wild nest [Q3]:** "ok". Meadow Nest under oak and birch leaves in plains, meadows, sunflower plains and
+   flower forests, about as rare as vanilla bee nests, 2 or 3 Meadow Bees, counts for the Bumblezone portal. Art
+   previewed first.
+4. **The journal [Q4]:** "we will circle back to this. for now hold off to putting him into the mystical bees journal
+   only." No new journal in this phase; the Meadow Bee and Meadow Nest go into the existing Mystical Bees Field Guide.
+5. **Sounds [Q5]:** "use this unless you can use default bee sounds, some should feel unique like the extremely high
+   tier ones, but i see no reason to make them all that way, just more code." The Meadow Bee uses the default bee
+   sounds Productive Bees bees already have; no new sound files. Only very high tier species get their own sounds
+   later, from CC0 sources or our own recordings.
+6. **Building it [Q6]:** "yes". I build it myself with one full review at the end; art and animation stop for his
+   approval first.
 
 ## Global Constraints
 
@@ -71,8 +71,8 @@ Conclusion: our own animated bee inside Productive Bees works without the fallba
   previewed and approved; Meadow Bee personality is "busy and fussy groomer" (bible section 19).
 - One shared bee model for every species, told apart by colour (bible decision 2). The Meadow Bee's model is that
   shared model.
-- Sounds: CC0 or our own only [Q5]; every sound has a subtitle; positional sounds are mono; about 8% pitch and volume
-  variation.
+- Sounds: species use the default bee sounds; only very high tier species get their own, CC0 or our own recordings,
+  with a subtitle, mono, about 8% pitch and volume variation (Colten, 19 Dec).
 - The server decides everything; clients only animate from synced state.
 - Replaced code and files are deleted, not kept. Ask Colten before any test on his PC.
 - Off limits: The Hollow, structures (paused), storage/ledger, Storage and Industry.
@@ -81,14 +81,14 @@ Conclusion: our own animated bee inside Productive Bees works without the fallba
 
 1. **A Meadow Bee caged, released, put in a hive and taken out again across a server restart** keeps its type, genes
    and name. Selftest check in Task 2.
-2. **A world without Mystical Agriculture** loads, spawns Meadow Nests and runs the hive with no errors. Check in Task 9
+2. **A world without Mystical Agriculture** loads, spawns Meadow Nests and runs the hive with no errors. Check in Task 8
    (minimum-mods list for the PC test).
 3. **A Meadow Bee with no crops nearby** must cost nothing per tick beyond Productive Bees' own work. Plain-Java test on
    the crop list in Task 5.
 4. **Breaking a crop or placing a new one inside a hive's range** updates that hive's list without a rescan. Test in
    Task 5.
 5. **An old 1.3.0 world** (the 27 recolour bees in hives) loads unchanged; nothing is converted in this phase. Old-save
-   check in Task 9.
+   check in Task 8.
 
 ---
 
@@ -129,7 +129,7 @@ Conclusion: our own animated bee inside Productive Bees works without the fallba
 - [ ] **Step 1: Write the selftest checks** "Meadow Bee is a beehive inhabitor", "Productive Bees lists the Meadow Bee as a bee ingredient" (`BeeIngredientFactory.getOrCreateList().containsKey("mysticalbees:meadow_bee")`), "A caged Meadow Bee comes back with its genes" (spawn, set productivity gene 2, `BeeCage.captureEntity`, release, compare), "A hive with a Meadow Bee makes Meadow Combs" (advance the hive's timer, read its output).
 - [ ] **Step 2: Syntax check** with javac and the missing-symbol filter. Expected: the four checks fail to compile (no `MBEntities`).
 - [ ] **Step 3: Implement** `MysticalBee` (applies `species().startingGenes()` on first spawn, flower check uses `flowerTag`) and `MeadowBee`.
-- [ ] **Step 4: Syntax check** clean. The selftest runs on the bench or PC in Task 9.
+- [ ] **Step 4: Syntax check** clean. The selftest runs on the bench or PC in Task 8.
 - [ ] **Step 5: Commit** "Mystical Bees: the Meadow Bee as a Productive Bees bee".
 
 ### Task 3: Art: model, texture, comb, pollen, spawn egg (preview gate)
@@ -192,21 +192,10 @@ Conclusion: our own animated bee inside Productive Bees works without the fallba
 - [ ] **Step 1: Selftest checks** "A Meadow Nest holds Meadow Bees after it is placed", "A Meadow Nest is in the beehives tag", "Caging a bee from a nest leaves it able to refill".
 - [ ] **Step 2: Draw** the nest; preview beside vanilla's bee nest; **stop for Colten's approval**.
 - [ ] **Step 3: Implement** the block and feature (finds oak or birch leaves above the surface and hangs the nest under them; rarity from `MBConfig.meadowNestRarity`).
-- [ ] **Step 4: Syntax check** clean. Bumblezone's portal tag is checked in game in Task 9.
+- [ ] **Step 4: Syntax check** clean. Bumblezone's portal tag is checked in game in Task 8.
 - [ ] **Step 5: Commit.**
 
-### Task 7: Sounds (preview gate) [Q5]
-
-**Files:**
-- Create: `res/assets/mysticalbees/sounds.json`, `res/assets/mysticalbees/sounds/meadow_bee/*.ogg`, subtitles in `lang/en_us.json`
-- Modify: `CREDITS-SOUNDS.md`
-
-- [ ] **Step 1: Pick** 2 to 4 Meadow chirp variants and a groom buzz from CC0 sources; note each source and licence.
-- [ ] **Step 2: Edit** to mono, trim and normalise; put clips in `/mnt/project-files/aof-previews/mystical-bees/sounds/`.
-- [ ] **Step 3: Stop for Colten's approval.**
-- [ ] **Step 4: Wire** them over Productive Bees' normal bee sounds; commit.
-
-### Task 8: Jade, JEI, Field Guide and quest text [Q4]
+### Task 7: Jade, JEI, Field Guide and quest text [Q4]
 
 **Files:**
 - Modify: `compat/MBJadePlugin.java` (Meadow Bee: species, climate band, home flower), `tools/mb_book.py` (a Meadow Bee page and a Meadow Nest page; regenerate), `tools/mb_quests.py` (append "Find a Meadow Nest" and "House Meadow Bees" at the end, so no earlier quest id moves; regenerate), `res/assets/mysticalbees/lang/en_us.json`
@@ -216,7 +205,7 @@ Conclusion: our own animated bee inside Productive Bees works without the fallba
 - [ ] **Step 2: Check** the quest id diff shows only added ids.
 - [ ] **Step 3: Commit.**
 
-### Task 9: Review, handoff and the PC test list
+### Task 8: Review, handoff and the PC test list
 
 **Files:**
 - Create: `docs/handoff/2026-12-XX-mystical-bees-meadow-bee.md`
