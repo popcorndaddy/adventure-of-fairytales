@@ -1,4 +1,4 @@
-> **Status (19 Dec 2026):** PROPOSED (board #190). Chapter 1 of the approved redesign
+> **Status (19 Dec 2026):** APPROVED 19 Dec by Colten ("ok") (board #190). Chapter 1 of the approved redesign
 > (`2026-12-13-storage-industry-redesign.md` §3, Stage I). Waiting for the owner.
 
 # Storage & Industry, Chapter 1: "A proper bench"
