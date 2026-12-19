@@ -119,5 +119,11 @@
  "jei.mysticalbees.effect.pollen": "Crossing into %s is %s times as likely.",
  "jei.mysticalbees.cross_rule": "Plant the two crops side by side (up to 1 block apart). When both are Thriving and one bee visits one, then the other, a hybrid seed can drop between them.",
  "jei.mysticalbees.cross_chance": "%s%% chance each time.",
- "jei.mysticalbees.cross_chance_pollen": "%s%% chance each time, %s%% with %s on a Garden Post in range."
+ "jei.mysticalbees.cross_chance_pollen": "%s%% chance each time, %s%% with %s on a Garden Post in range.",
+ "entity.mysticalbees.meadow_bee": "Meadow Bee",
+ "item.mysticalbees.meadow_bee_spawn_egg": "Meadow Bee Spawn Egg",
+ "item.mysticalbees.meadow_comb": "Meadow Comb",
+ "tooltip.mysticalbees.meadow_comb": "Made by Meadow Bees in a hive. A centrifuge turns it into honey, wax and sometimes Wild Pollen.",
+ "item.mysticalbees.wild_pollen": "Wild Pollen",
+ "tooltip.mysticalbees.wild_pollen": "Comes from Meadow Combs. Used to make a Bloom Bundle without Mystical Agriculture's essence."
 }

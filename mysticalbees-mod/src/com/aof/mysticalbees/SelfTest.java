@@ -91,6 +91,7 @@ public final class SelfTest {
             step("Items and blocks", this::registry);
             step("Recipes", this::recipes);
             step("Bees", () -> bees(origin));
+            step("Meadow Bee", () -> meadowBee(origin));
             step("Mystical Agriculture crops", () -> cultivars(origin));
             step("Garden health", () -> garden(origin));
             step("Garden shimmer", () -> shimmer(origin));
@@ -142,6 +143,41 @@ public final class SelfTest {
     }
 
     // ---------------------------------------------------------------- 1. registry
+    // ---------------------------------------------------------------- the Meadow Bee (phase 2 of the 17 Dec reboot)
+    private void meadowBee(BlockPos origin) {
+        var type = com.aof.mysticalbees.species.MBEntities.MEADOW_BEE.get();
+        check(type.is(net.minecraft.tags.EntityTypeTags.BEEHIVE_INHABITORS), "The Meadow Bee is a beehive inhabitor",
+                "missing from minecraft:beehive_inhabitors, so Productive Bees hives won't take it");
+        var data = com.aof.mysticalbees.species.SpeciesLoader.get("mysticalbees:meadow_bee");
+        check(data != null && data.tendsCrops() && data.climate() == com.aof.mysticalbees.species.SpeciesData.Climate.MILD,
+                "The Meadow Bee's species file loaded", "mb_species/meadow_bee.json missing or wrong: " + data);
+        check(cy.jdkdigital.productivebees.compat.jei.ingredients.BeeIngredientFactory.getOrCreateList().containsKey("mysticalbees:meadow_bee"),
+                "Productive Bees lists the Meadow Bee as one of its bees", "not in BeeIngredientFactory's list");
+
+        com.aof.mysticalbees.species.MeadowBee bee = type.create(level);
+        if (bee == null) { bad("A Meadow Bee can be made"); return; }
+        bee.moveTo(origin.getX() + 0.5, origin.getY() + 1, origin.getZ() + 0.5, 0, 0);
+        level.addFreshEntity(bee);   // Productive Bees gives new bees their genes as they join the world
+        spawned.add(bee);
+        Integer temper = bee.getAttributeValue(cy.jdkdigital.productivebees.util.BeeAttributes.TEMPER);
+        check(bee.hasBeeAttributes() && temper == 0, "A new Meadow Bee takes its species' starting genes",
+                "temper is " + temper + ", the species file says 0 (Productive Bees' own default is 1)");
+
+        bee.setAttributeValue(cy.jdkdigital.productivebees.util.BeeAttributes.PRODUCTIVITY, 2);
+        net.minecraft.world.item.ItemStack cage = new net.minecraft.world.item.ItemStack(cy.jdkdigital.productivebees.init.ModItems.BEE_CAGE.get());
+        cy.jdkdigital.productivebees.common.item.BeeCage.captureEntity(bee, cage);
+        net.minecraft.world.entity.animal.Bee back = cy.jdkdigital.productivebees.common.item.BeeCage.getEntityFromStack(cage, level, true);
+        check(back instanceof com.aof.mysticalbees.species.MeadowBee mb
+                        && mb.getAttributeValue(cy.jdkdigital.productivebees.util.BeeAttributes.PRODUCTIVITY) == 2,
+                "A caged Meadow Bee comes back as a Meadow Bee with its genes", "came back as " + back);
+
+        java.util.List<net.minecraft.world.item.ItemStack> produce = cy.jdkdigital.productivebees.util.BeeHelper.getBeeProduce(level, bee, false, 1.0);
+        check(produce.stream().anyMatch(st -> st.is(MysticalBees.MEADOW_COMB.get())),
+                "A Meadow Bee in a hive makes Meadow Combs", "Productive Bees' produce for it: " + produce);
+        check(level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "centrifuge/meadow_comb")).isPresent(),
+                "A centrifuge can open Meadow Combs", "recipe mysticalbees:centrifuge/meadow_comb missing");
+    }
+
     private void registry() {
         int items = 0, blocks = 0;
         List<String> missing = new ArrayList<>();

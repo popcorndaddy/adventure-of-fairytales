@@ -65,6 +65,14 @@ public class MysticalBees {
     public static final RegistryObject<Item> SOVEREIGN_POLLEN = ITEMS.register("sovereign_pollen",
             () -> new TipItem(new Item.Properties().rarity(Rarity.RARE), "tooltip.mysticalbees.sovereign_pollen"));
 
+    // The Meadow Bee (phase 2 of the 17 Dec reboot): its comb, its pollen and its spawn egg
+    public static final RegistryObject<Item> MEADOW_COMB = ITEMS.register("meadow_comb",
+            () -> new TipItem(new Item.Properties(), "tooltip.mysticalbees.meadow_comb"));
+    public static final RegistryObject<Item> WILD_POLLEN = ITEMS.register("wild_pollen",
+            () -> new TipItem(new Item.Properties(), "tooltip.mysticalbees.wild_pollen"));
+    public static final RegistryObject<Item> MEADOW_BEE_SPAWN_EGG = ITEMS.register("meadow_bee_spawn_egg",
+            () -> new net.minecraftforge.common.ForgeSpawnEggItem(com.aof.mysticalbees.species.MBEntities.MEADOW_BEE, 0xe6b33c, 0x5a3a1a, new Item.Properties()));
+
     // Cultivar flowers: what the new bees breed on and visit. Crafted from 1 crop essence + 1 dandelion.
     public static final RegistryObject<Block> HONEYBLOOM_FLOWER = flower("honeybloom_flower");
     public static final RegistryObject<Block> STORMBLOOM_FLOWER = flower("stormbloom_flower");
@@ -166,6 +174,7 @@ public class MysticalBees {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         BLOCKS.register(bus);
         ITEMS.register(bus);
+        com.aof.mysticalbees.species.MBEntities.register(bus);
         TABS.register(bus);
         BLOCK_ENTITIES.register(bus);
         PARTICLES.register(bus);
