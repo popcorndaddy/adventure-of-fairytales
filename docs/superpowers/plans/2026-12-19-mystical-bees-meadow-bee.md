@@ -1,5 +1,7 @@
 # Mystical Bees phase 2: the Meadow Bee (vertical slice) Implementation Plan
 
+> **Status (19 Dec 2026):** APPROVED 19 Dec (owner answered all 6 questions). IN PROGRESS (board #205). Not built, not VERIFIED IN-GAME.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Ship one complete species, the Meadow Bee, as a real Productive Bees bee in our own code, with its own model,

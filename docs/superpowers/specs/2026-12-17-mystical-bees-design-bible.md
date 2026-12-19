@@ -1,5 +1,7 @@
 # Mystical Bees design bible (draft for review)
 
+> **Status (19 Dec 2026):** APPROVED 17 Dec (all decisions answered); replaces the 13 Dec rebuild design for everything after phase 2 of that design. Phase 2 here (the Meadow Bee) IN PROGRESS. The live copy is the Claude Doc; this file is a snapshot.
+
 17 Dec 2026 · Duet Claude, for Colten's review. Live copy: https://claude.ai/artifact/Xn5mSHKxyRQJNNKfmoabNt (edit there; this file is a snapshot). Status: all design decisions are in (17 Dec), including the set enchantments and magic stats; built on Productive Bees. Next: read the Productive Bees jar on the owner's PC before any code.
 
 ## Summary

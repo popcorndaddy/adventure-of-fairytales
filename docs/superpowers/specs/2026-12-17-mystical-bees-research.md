@@ -1,5 +1,7 @@
 # Mystical Bees: outside research
 
+> **Status (19 Dec 2026):** Reference only (research behind the 17 Dec design bible).
+
 Compiled 2026-12-17 for the Mystical Bees redesign (Forge 1.20.1, Adventures of Fairytale). Everything here is summarised in my own words. Each source line names the page I actually read. Where I found nothing to read and am using general knowledge, the bullet says **(general knowledge, not confirmed)**. Version-specific claims that need checking in game are collected at the end.
 
 The two design rules this research serves:
