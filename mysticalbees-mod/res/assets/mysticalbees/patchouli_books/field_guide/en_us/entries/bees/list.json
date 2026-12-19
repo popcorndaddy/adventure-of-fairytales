@@ -11,7 +11,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)Apart from the Meadow Bee, they are only made by $(bold)breeding$(), never found in the wild.$(li)Each uses its own crop as its flower, so keep one planted near the hive.$(li)Their combs centrifuge into that crop's $(bold)essence$().",
+   "text": "$(li)Apart from the Meadow Bee, they are only made by $(bold)breeding$(), never found in the wild.$(li)Each crop bee uses its own crop as its flower, so keep one planted near the hive.$(li)Their combs centrifuge into that crop's $(bold)essence$().",
    "title": "Good to Know"
   }
  ]

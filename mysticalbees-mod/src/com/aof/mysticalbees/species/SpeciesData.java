@@ -25,6 +25,10 @@ public record SpeciesData(String id, Climate climate, String flowerTag, int prim
 
     /** Productive Bees' five genes (its BeeAttributes). */
     public static final Set<String> GENES = Set.of("productivity", "endurance", "temper", "behavior", "weather_tolerance");
+    /** The highest value Productive Bees gives each gene (its BeeAttributes key maps); the lowest is 0. */
+    public static final Map<String, Integer> GENE_MAX = Map.of("productivity", 3, "endurance", 3, "temper", 3, "behavior", 2, "weather_tolerance", 2);
+    /** The furthest a hive's crop list reaches, so a rescan never cuts a species' radius short. */
+    public static final int MAX_TEND_RADIUS = 32;
 
     /** Reads one species file. Throws IllegalArgumentException naming the field that is wrong. */
     public static SpeciesData parse(String id, String json) {
@@ -35,6 +39,8 @@ public record SpeciesData(String id, Climate climate, String flowerTag, int prim
         try { c = Climate.valueOf(climate.toUpperCase(java.util.Locale.ROOT)); }
         catch (IllegalArgumentException e) { throw new IllegalArgumentException(id + ": climate must be cold, mild or hot, not " + climate); }
         String flower = str(m, "flower", id, null);
+        if (!flower.matches("[a-z0-9_.-]+:[a-z0-9_./-]+"))
+            throw new IllegalArgumentException(id + ": flower must be a block tag id like minecraft:flowers (no #), not " + flower);
         Map<String, Integer> genes = new LinkedHashMap<>();
         Object g = m.get("genes");
         if (g != null) {
@@ -43,11 +49,15 @@ public record SpeciesData(String id, Climate climate, String flowerTag, int prim
                 String name = String.valueOf(e.getKey());
                 if (!GENES.contains(name)) throw new IllegalArgumentException(id + ": unknown gene " + name + " (use " + GENES + ")");
                 if (!(e.getValue() instanceof Number n)) throw new IllegalArgumentException(id + ": gene " + name + " must be a number");
+                if (n.intValue() < 0 || n.intValue() > GENE_MAX.get(name))
+                    throw new IllegalArgumentException(id + ": gene " + name + " must be 0 to " + GENE_MAX.get(name) + ", not " + n.intValue());
                 genes.put(name, n.intValue());
             }
         }
         boolean tends = Boolean.TRUE.equals(m.get("tends_crops"));
         int radius = m.get("tend_radius") instanceof Number n ? n.intValue() : (tends ? 6 : 0);
+        if (radius < 0 || radius > MAX_TEND_RADIUS)
+            throw new IllegalArgumentException(id + ": tend_radius must be 0 to " + MAX_TEND_RADIUS + ", not " + radius);
         return new SpeciesData(id, c, flower, color(m, "primary_color", id), color(m, "secondary_color", id),
                 Map.copyOf(genes), tends, radius);
     }

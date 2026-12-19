@@ -34,9 +34,11 @@ public class MeadowNestBlock extends SolitaryNest {
         return level.isClientSide ? null : createTickerHelper(type, MeadowNest.BLOCK_ENTITY.get(), MeadowNestBlockEntity::tick);
     }
 
-    /** A placed nest hangs with its opening facing down, like the wild ones. */
+    /** Hung from the underside of a block, the opening faces down like the wild ones; anywhere else it faces the
+     *  player as Productive Bees' nests do, so its bees always have air to fly out into. */
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        return defaultBlockState().setValue(BlockStateProperties.FACING, Direction.DOWN);
+        if (ctx.getClickedFace() == Direction.DOWN) return defaultBlockState().setValue(BlockStateProperties.FACING, Direction.DOWN);
+        return super.getStateForPlacement(ctx);
     }
 }

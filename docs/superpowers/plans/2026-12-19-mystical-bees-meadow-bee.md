@@ -1,6 +1,6 @@
 # Mystical Bees phase 2: the Meadow Bee (vertical slice) Implementation Plan
 
-> **Status (19 Dec 2026):** APPROVED 19 Dec (owner answered all 6 questions). IN PROGRESS (board #205). Not built, not VERIFIED IN-GAME.
+> **Status (19 Dec 2026):** APPROVED 19 Dec (owner answered all 6 questions). Code done and reviewed (board #205); bee and nest art waiting on Colten's approval. Not built, not VERIFIED IN-GAME.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -21,7 +21,7 @@ https://claude.ai/artifact/Xn5mSHKxyRQJNNKfmoabNt; the Doc wins where they diffe
 
 ## Status
 
-Reviewed by Colten, 19 Dec 2026; questions 2 to 6 answered, question 1 open. Nothing is built. Tasks marked
+Reviewed by Colten, 19 Dec 2026; all six questions answered (question 1: "1", other bees keep today's tending until phase 3). Code written and reviewed; not built. Tasks marked
 **[Q#]** follow his answers below.
 
 ## What the Productive Bees check found (19 Dec)

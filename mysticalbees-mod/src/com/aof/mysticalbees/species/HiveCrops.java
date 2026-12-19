@@ -69,8 +69,9 @@ public final class HiveCrops {
         for (HiveCropList l : lists(level)) l.add(p.getX(), p.getY(), p.getZ());
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST, receiveCanceled = false)
     public static void onBreak(BlockEvent.BreakEvent e) {
+        // last in line, so a land-claim mod that cancels the break leaves the crop on the list
         if (!(e.getLevel() instanceof ServerLevel level)) return;
         BlockPos p = e.getPos();
         for (HiveCropList l : lists(level)) l.remove(p.getX(), p.getY(), p.getZ());
@@ -85,7 +86,7 @@ public final class HiveCrops {
         List<Long> hives = new ArrayList<>(m.keySet());
         long h = hives.get(Math.floorMod(rescanTurn++, hives.size()));
         BlockPos hive = BlockPos.of(h);
-        if (!level.isLoaded(hive)) return;
+        if (!level.isLoaded(hive)) { m.remove(h); return; }   // rebuilt with one scan when a bee next asks
         if (!(level.getBlockEntity(hive) instanceof BeehiveBlockEntity)) { m.remove(h); return; }   // hive broken or moved
         HiveCropList l = m.get(h);
         scan(level, hive, l, radiusOf(l, hive));
@@ -103,7 +104,7 @@ public final class HiveCrops {
     }
 
     private static int radiusOf(HiveCropList l, BlockPos hive) {
-        for (int r = 32; r > 0; r--) if (l.inReach(hive.getX() + r, hive.getY(), hive.getZ())) return r;
+        for (int r = SpeciesData.MAX_TEND_RADIUS; r > 0; r--) if (l.inReach(hive.getX() + r, hive.getY(), hive.getZ())) return r;
         return 0;
     }
 

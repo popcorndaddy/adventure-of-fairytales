@@ -329,7 +329,7 @@ entry("bees", "list", "About the New Bees", 'productivebees:spawn_egg_configurab
          + L("bees/meadow", "Meadow Bee") + ".$(br2)"
          "Each crop bee $(bold)matches$() the crop it's named after.", "28 New Bees"),
     text("$(li)Apart from the Meadow Bee, they are only made by $(bold)breeding$(), never found in the wild."
-         "$(li)Each uses its own crop as its flower, so keep one planted near the hive."
+         "$(li)Each crop bee uses its own crop as its flower, so keep one planted near the hive."
          ""
          "$(li)Their combs centrifuge into that crop's $(bold)essence$().", "Good to Know"),
 ])
@@ -347,11 +347,11 @@ for gi, (gid, gname, lst) in enumerate(groups):
 
 entry("bees", "meadow", "Meadow Bee", MB + "meadow_bee_spawn_egg", 4, [
     {"type": "patchouli:entity", "entity": MB + "meadow_bee", "name": "Meadow Bee", "scale": 1.0, "offset": 0.1,
-     "text": "A calm wild bee from plains, sunflower plains, meadows and flower forests. It never stings, "
-             "works during the day and stays home when it rains."},
+     "text": "A calm wild bee from plains, sunflower plains, meadows and flower forests. It won't attack when you take its nest "
+             "or open its hive, only if you hit it. It works during the day and stays home when it rains."},
     spot(MB + "meadow_nest", "Hangs under oak and birch leaves in those biomes, with 2 or 3 bees inside. "
          "Catch them with a $(item)Bee Cage$() and let them out near your hive.$(br2)"
-         "An empty nest fills up again after about 20 minutes, as long as it's still in one of those biomes.", "Meadow Nest", link=False),
+         "Once all its bees are gone, a new Meadow Bee moves in after about 20 minutes, as long as the nest is still in one of those biomes.", "Meadow Nest", link=False),
     text("A hive of Meadow Bees looks after the crops around it: every crop up to 6 blocks away on each side, "
          "from 4 blocks below the hive to 2 above.$(br2)"
          "The bees visit those crops in turn, so none get missed. Each visit counts toward "
@@ -456,7 +456,7 @@ entry("reference", "numbers", "All the Numbers", "minecraft:clock", 0, [
     text("$(li)Garden Post reach: 3 blocks (7x7), 1 up or down$(li)Wreath: 25%$(li)Bloom Bundle: 1.5x$(li)Essence Charm: 5% per tier"
          "$(li)Crossing: 5% a visit, 1 block gap, 1 min$(li)Hybrid Pollen: 15% drop, 5x crossing", "Garden Posts and Crossing"),
     text("$(li)Armor: 12 dmg, 5 blocks, 6 s$(li)Sword/bow: 12 dmg, 4 blocks, 3 s", "Stormforged"),
-    text("$(li)Tending reach: 6 blocks each side, 4 down, 2 up$(li)Nest: 2 or 3 bees, room for 3$(li)Nest refill: 20 min (24000 ticks)"
+    text("$(li)Tending reach: 6 blocks each side, 4 down, 2 up$(li)Nest: 2 or 3 bees, room for 3$(li)New bee in an emptied nest: 20 min (24000 ticks)"
          "$(li)Wild Pollen from a Meadow Comb: 25%", "Meadow Bee"),
     text("Every number here can be changed in $(item)config/mysticalbees-common.toml$(). The book keeps the default values.", "Changing Them"),
 ])

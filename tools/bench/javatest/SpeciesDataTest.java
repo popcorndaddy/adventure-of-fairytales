@@ -34,6 +34,15 @@ public class SpeciesDataTest {
         String badGene = err("x:y", "{\"climate\":\"mild\",\"flower\":\"minecraft:flowers\",\"genes\":{\"speed\":1}}");
         ok("an unknown gene name is refused (Productive Bees has five)", badGene != null && badGene.contains("speed"), badGene);
 
+        String highGene = err("x:y", "{\"climate\":\"mild\",\"flower\":\"minecraft:flowers\",\"genes\":{\"endurance\":4}}");
+        ok("a gene value Productive Bees doesn't have (endurance 4) is refused", highGene != null && highGene.contains("endurance"), highGene);
+
+        String hashFlower = err("x:y", "{\"climate\":\"mild\",\"flower\":\"#minecraft:flowers\"}");
+        ok("a flower written with # (or not as namespace:path) is refused", hashFlower != null && hashFlower.contains("flower"), hashFlower);
+
+        String farRadius = err("x:y", "{\"climate\":\"mild\",\"flower\":\"minecraft:flowers\",\"tends_crops\":true,\"tend_radius\":40}");
+        ok("a tending radius above 32 is refused", farRadius != null && farRadius.contains("tend_radius"), farRadius);
+
         System.out.println(passes + "/" + (passes + fails) + " passed");
         if (fails > 0) System.exit(1);
     }

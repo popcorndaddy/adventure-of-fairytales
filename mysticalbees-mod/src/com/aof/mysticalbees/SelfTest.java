@@ -200,6 +200,15 @@ public final class SelfTest {
         BlockPos nestPos = origin.offset(18, 6, 6);
         set(nestPos, com.aof.mysticalbees.nests.MeadowNest.BLOCK.get().defaultBlockState());
         if (level.getBlockEntity(nestPos) instanceof com.aof.mysticalbees.nests.MeadowNestBlockEntity nest) {
+            // Productive Bees only refills an empty nest, so ask while it is still empty
+            check(nest.canRepopulate() == level.getBiome(nestPos).is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME,
+                            new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "has_meadow_nest"))),
+                    "An empty Meadow Nest refills only in a meadow biome", "refill answer doesn't match the biome tag here");
+            com.aof.mysticalbees.species.MysticalBee homeBee = com.aof.mysticalbees.species.MBEntities.MEADOW_BEE.get().create(level);
+            BlockState nestState = level.getBlockState(nestPos);
+            boolean findsIt = homeBee != null && nestState.is(homeBee.getNestingTag())
+                    && net.minecraft.world.entity.ai.village.poi.PoiTypes.forState(nestState).map(homeBee.getBeehiveInterests()::test).orElse(false);
+            check(findsIt, "A Meadow Bee can find a Meadow Nest and fly home to it", "the nest is missing from the bees' home tag or their home search");
             for (int i = 0; i < 2; i++) {
                 net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
                 tag.putString("id", "mysticalbees:meadow_bee");
@@ -207,9 +216,6 @@ public final class SelfTest {
             }
             check(nest.getOccupantCount() == 2 && !nest.isFull() && nest.MAX_BEES == 3,
                     "A Meadow Nest holds Meadow Bees, up to three", nest.getOccupantCount() + " bees, room for " + nest.MAX_BEES);
-            check(nest.canRepopulate() == level.getBiome(nestPos).is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME,
-                            new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "has_meadow_nest"))),
-                    "A Meadow Nest refills only in a meadow biome", "refill answer doesn't match the biome tag here");
         } else bad("A Meadow Nest has its own block entity");
         check(level.getBlockState(nestPos).is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
                         new net.minecraft.resources.ResourceLocation("the_bumblezone", "dimension_teleportation/forced_allowed_teleportable_blocks"))),

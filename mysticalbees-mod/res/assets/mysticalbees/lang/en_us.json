@@ -129,5 +129,5 @@
  "item.mysticalbees.wild_pollen": "Wild Pollen",
  "tooltip.mysticalbees.wild_pollen": "Comes from Meadow Combs. Used to make a Bloom Bundle without Mystical Agriculture's essence.",
  "block.mysticalbees.meadow_nest": "Meadow Nest",
- "tooltip.mysticalbees.meadow_nest": "A wild nest of Meadow Bees, found hanging under oak and birch leaves in plains, meadows and flower forests. Catch its bees with a bee cage; an empty nest slowly fills again."
+ "tooltip.mysticalbees.meadow_nest": "A wild nest of Meadow Bees, found hanging under oak and birch leaves in plains, meadows and flower forests. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while."
 }
