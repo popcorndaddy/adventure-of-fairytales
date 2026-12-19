@@ -16,12 +16,10 @@
       "y": 90
     },
     "facing=up": {
-      "model": "mysticalbees:block/meadow_nest",
-      "x": 270
+      "model": "mysticalbees:block/meadow_nest_upright"
     },
     "facing=down": {
-      "model": "mysticalbees:block/meadow_nest",
-      "x": 90
+      "model": "mysticalbees:block/meadow_nest_hanging"
     }
   }
 }
