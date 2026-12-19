@@ -9,6 +9,8 @@
  "jade.mysticalbees.healthy": "Healthy (a bee visit can make it Thriving)",
  "jade.mysticalbees.vanilla_thriving": "Pollinated: grows faster for %s min",
  "config.jade.plugin_mysticalbees.pollination": "Mystical Bees crop health and pollination",
+ "jade.mysticalbees.bee.meadow_bee": "Tends the crops around its hive. Flower: any flower",
+ "config.jade.plugin_mysticalbees.species": "Mystical Bees: what each bee species does",
  "entity.productivebees.air_bee": "Air Bee",
  "entity.productivebees.earth_bee": "Earth Bee",
  "entity.productivebees.fire_bee": "Fire Bee",

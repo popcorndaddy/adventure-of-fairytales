@@ -26,6 +26,11 @@
   },
   {
    "type": "patchouli:text",
+   "text": "$(li)Tending reach: 6 blocks each side, 4 down, 2 up$(li)Nest: 2 or 3 bees, room for 3$(li)Nest refill: 20 min (24000 ticks)$(li)Wild Pollen from a Meadow Comb: 25%",
+   "title": "Meadow Bee"
+  },
+  {
+   "type": "patchouli:text",
    "text": "Every number here can be changed in $(item)config/mysticalbees-common.toml$(). The book keeps the default values.",
    "title": "Changing Them"
   }

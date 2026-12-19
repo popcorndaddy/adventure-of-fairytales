@@ -610,6 +610,66 @@
 			y: 1.5d
 			shape: "circle"
 		}
+		{
+			description: ["Meadow Nests hang under oak and birch leaves in plains, sunflower plains, meadows and flower forests. Look at one up close to finish this quest."]
+			icon: "mysticalbees:meadow_nest"
+			id: "2745072ECEF2D90A"
+			rewards: [
+				{
+					count: 2
+					id: "212DDE443AB42D8C"
+					item: "productivebees:bee_cage"
+					type: "item"
+				}
+				{
+					id: "52E3019B0DD900CE"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [{
+				id: "65EFD4C0C4BD42C2"
+				observe_type: 0
+				timer: 0L
+				title: "Find a Meadow Nest"
+				to_observe: "mysticalbees:meadow_nest"
+				type: "observation"
+			}]
+			title: "Find a Meadow Nest"
+			x: 0.0d
+			y: -1.5d
+			shape: "circle"
+		}
+		{
+			dependencies: ["2745072ECEF2D90A"]
+			description: ["Catch the bees from a Meadow Nest with a Bee Cage and let them out near a hive with flowers close by. They fill the hive with Meadow Combs and look after the crops around it."]
+			icon: "mysticalbees:meadow_comb"
+			id: "3ACBAF98E1B39455"
+			rewards: [
+				{
+					count: 8
+					id: "232DC1D8FE58C5B6"
+					item: "productivebees:honey_treat"
+					type: "item"
+				}
+				{
+					id: "11D7F451083E312D"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 4L
+				id: "7B74CF49858B3FEC"
+				item: "mysticalbees:meadow_comb"
+				type: "item"
+			}]
+			title: "House Meadow Bees"
+			x: 2.0d
+			y: -1.5d
+			shape: "circle"
+		}
 	]
 	subtitle: ["Mystical Bees, from the first pollen to the storm."]
 	title: "Storm and Pollen"

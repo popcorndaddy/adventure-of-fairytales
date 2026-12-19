@@ -68,7 +68,7 @@ cat("reference", "Reference", "Numbers, settings and the self-test command.", "m
 
 # ---------------------------------------------------------------- Getting Started
 entry("start", "welcome", "Welcome", MB + "bloom_pollen", 0, [
-    text("$(bold)Mystical Bees$() joins $(item)Productive Bees$() and $(item)Mystical Agriculture$().$(br2)"
+    text("$(bold)Mystical Bees$() connects $(item)Productive Bees$() and $(item)Mystical Agriculture$().$(br2)"
          "Bees now fly out to your Mystical Agriculture crops and pollinate them. A pollinated crop gives a little "
          "extra when you harvest it, and some combinations give brand new materials.", "Bees + Crops"),
     text("Those materials unlock four new crops, called $(item)cultivars$(), each with its own bee.$(br2)"
@@ -325,9 +325,10 @@ def pretty(b):
     return n + " Bee"
 entry("bees", "list", "About the New Bees", 'productivebees:spawn_egg_configurable_bee{EntityTag:{type:"mysticalbees:air"}}', 0, [
     text("Productive Bees has bees for most resources, but some Mystical Agriculture crops had none. "
-         "This mod adds $(bold)27 bees$(): one for each of those crops, plus the four cultivar bees.$(br2)"
-         "Each new bee $(bold)matches$() the crop it's named after.", "27 New Bees"),
-    text("$(li)They are only made by $(bold)breeding$(), never found in the wild."
+         "This mod adds $(bold)28 bees$(): one for each of those crops, the four cultivar bees, and the wild "
+         + L("bees/meadow", "Meadow Bee") + ".$(br2)"
+         "Each crop bee $(bold)matches$() the crop it's named after.", "28 New Bees"),
+    text("$(li)Apart from the Meadow Bee, they are only made by $(bold)breeding$(), never found in the wild."
          "$(li)Each uses its own crop as its flower, so keep one planted near the hive."
          ""
          "$(li)Their combs centrifuge into that crop's $(bold)essence$().", "Good to Know"),
@@ -343,6 +344,22 @@ for gi, (gid, gname, lst) in enumerate(groups):
         pages.insert(0, text("These four only exist when $(item)Twilight Forest$() and its Mystical Agriculture crops are installed. "
                              "Without them, the bees are simply left out.", "Twilight Forest"))
     entry("bees", gid, gname, 'productivebees:spawn_egg_configurable_bee{EntityTag:{type:"mysticalbees:' + lst[0][0] + '"}}', gi + 1, pages)
+
+entry("bees", "meadow", "Meadow Bee", MB + "meadow_bee_spawn_egg", 4, [
+    {"type": "patchouli:entity", "entity": MB + "meadow_bee", "name": "Meadow Bee", "scale": 1.0, "offset": 0.1,
+     "text": "A calm wild bee from plains, sunflower plains, meadows and flower forests. It never stings, "
+             "works during the day and stays home when it rains."},
+    spot(MB + "meadow_nest", "Hangs under oak and birch leaves in those biomes, with 2 or 3 bees inside. "
+         "Catch them with a $(item)Bee Cage$() and let them out near your hive.$(br2)"
+         "An empty nest fills up again after about 20 minutes, as long as it's still in one of those biomes.", "Meadow Nest", link=False),
+    text("A hive of Meadow Bees looks after the crops around it: every crop up to 6 blocks away on each side, "
+         "from 4 blocks below the hive to 2 above.$(br2)"
+         "The bees visit those crops in turn, so none get missed. Each visit counts toward "
+         + L("garden/thriving", "Thriving") + " like any other bee's.$(br2)Other bees still pick a crop near them at random.", "Tending Crops"),
+    centrifuge("Meadow Comb", MB + "meadow_comb", MB + "wild_pollen", "Honey and wax, plus Wild Pollen about 1 time in 4."),
+    craft("bloom_bundle_from_wild_pollen", "Wild Pollen can take the place of Inferium Essence in a "
+          + L("cross/charms", "Bloom Bundle") + "."),
+])
 
 # ---------------------------------------------------------------- Stormforged
 entry("stormforged", "overview", "Stormforged Set", MB + "stormforged_chestplate", 0, [
@@ -374,7 +391,7 @@ entry("stormforged", "plate", "Plate & Wardweave", MB + "stormforged_plate", 2, 
 ])
 entry("stormforged", "seal", "Royal Seal & Sigil", MB + "crown_sigil", 3, [
     craft("royal_seal", "Pressed from Royal Resin and Crownflower Essence."),
-    craft("crown_sigil", "Two Royal Seals bound with Crownflower and Insanium Essence. It becomes the heart of the Storm Core."),
+    craft("crown_sigil", "Two Royal Seals bound with Crownflower and Insanium Essence. It is the main ingredient of the Storm Core."),
 ])
 entry("stormforged", "core", "Storm Core", MB + "storm_core", 4, [
     infusion("Storm Core", MB + "crown_sigil",
@@ -405,7 +422,7 @@ entry("stormforged", "armor", "Stormforged Armor", MB + "stormforged_helmet", 7,
     spot(MB + "stormforged_helmet", "Helmet 8, Chestplate 15, Leggings 12, Boots 9 armor. Each piece adds $(bold)2 hearts$() of health. "
          "None of it ever breaks.", "Stats"),
     text("Every piece comes with $(bold)Protection V$() and $(bold)Blast Protection V$() built in, together.$(br2)"
-         "Each piece also blocks $(bold)15%$() of magic damage and $(bold)25%$() of knockback. A full set shrugs off 60% of "
+         "Each piece also blocks $(bold)15%$() of magic damage and $(bold)25%$() of knockback. A full set blocks 60% of "
          "spells and potions and can't be knocked back.", "Built In"),
     text("Wear all four pieces. When a hostile mob hurts you, lightning jumps from you to $(bold)every hostile within 5 blocks$(), "
          "hopping from one to the next.$(br2)Each strike deals 12 damage. It can happen once every $(bold)6 seconds$().", "Full Set: Storm Shell"),
@@ -439,6 +456,8 @@ entry("reference", "numbers", "All the Numbers", "minecraft:clock", 0, [
     text("$(li)Garden Post reach: 3 blocks (7x7), 1 up or down$(li)Wreath: 25%$(li)Bloom Bundle: 1.5x$(li)Essence Charm: 5% per tier"
          "$(li)Crossing: 5% a visit, 1 block gap, 1 min$(li)Hybrid Pollen: 15% drop, 5x crossing", "Garden Posts and Crossing"),
     text("$(li)Armor: 12 dmg, 5 blocks, 6 s$(li)Sword/bow: 12 dmg, 4 blocks, 3 s", "Stormforged"),
+    text("$(li)Tending reach: 6 blocks each side, 4 down, 2 up$(li)Nest: 2 or 3 bees, room for 3$(li)Nest refill: 20 min (24000 ticks)"
+         "$(li)Wild Pollen from a Meadow Comb: 25%", "Meadow Bee"),
     text("Every number here can be changed in $(item)config/mysticalbees-common.toml$(). The book keeps the default values.", "Changing Them"),
 ])
 entry("reference", "selftest", "Testing Everything", "minecraft:command_block", 1, [

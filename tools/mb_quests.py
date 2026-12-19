@@ -136,6 +136,25 @@ out += ['\t\t{', f'\t\t\tdependencies: ["{side_qid}"]', f'\t\t\tdescription: ["{
         '\t\t\t\t{', f'\t\t\t\t\tid: "{nid()}"', '\t\t\t\t\ttype: "xp"', f'\t\t\t\t\txp: {xp}', '\t\t\t\t}', '\t\t\t]',
         '\t\t\ttasks: [{', f'\t\t\t\tid: "{nid()}"', '\t\t\t\ttype: "checkmark"', '\t\t\t}]',
         f'\t\t\ttitle: "{esc(title)}"', '\t\t\tx: 3.0d', '\t\t\ty: 1.5d', '\t\t\tshape: "circle"', '\t\t}']
+# Meadow Bee side quests (phase 2, Dec 2026). Their ids are drawn after "Your First Hybrid", so no earlier id moves.
+# They need nothing before them: the nest is found in the wild from the start. They sit above the start of the line.
+nest_qid = nid()
+out += ['\t\t{', '\t\t\tdescription: ["Meadow Nests hang under oak and birch leaves in plains, sunflower plains, meadows and flower forests. '
+        'Look at one up close to finish this quest."]', f'\t\t\ticon: "{MB}meadow_nest"', f'\t\t\tid: "{nest_qid}"',
+        '\t\t\trewards: [',
+        '\t\t\t\t{', '\t\t\t\t\tcount: 2', f'\t\t\t\t\tid: "{nid()}"', '\t\t\t\t\titem: "productivebees:bee_cage"', '\t\t\t\t\ttype: "item"', '\t\t\t\t}',
+        '\t\t\t\t{', f'\t\t\t\t\tid: "{nid()}"', '\t\t\t\t\ttype: "xp"', '\t\t\t\t\txp: 60', '\t\t\t\t}', '\t\t\t]',
+        '\t\t\ttasks: [{', f'\t\t\t\tid: "{nid()}"', '\t\t\t\tobserve_type: 0', '\t\t\t\ttimer: 0L', '\t\t\t\ttitle: "Find a Meadow Nest"',
+        f'\t\t\t\tto_observe: "{MB}meadow_nest"', '\t\t\t\ttype: "observation"', '\t\t\t}]',
+        '\t\t\ttitle: "Find a Meadow Nest"', '\t\t\tx: 0.0d', '\t\t\ty: -1.5d', '\t\t\tshape: "circle"', '\t\t}']
+desc = ("Catch the bees from a Meadow Nest with a Bee Cage and let them out near a hive with flowers close by. "
+        "They fill the hive with Meadow Combs and look after the crops around it.")
+out += ['\t\t{', f'\t\t\tdependencies: ["{nest_qid}"]', f'\t\t\tdescription: ["{esc(desc)}"]', f'\t\t\ticon: "{MB}meadow_comb"', f'\t\t\tid: "{nid()}"',
+        '\t\t\trewards: [',
+        '\t\t\t\t{', '\t\t\t\t\tcount: 8', f'\t\t\t\t\tid: "{nid()}"', '\t\t\t\t\titem: "productivebees:honey_treat"', '\t\t\t\t\ttype: "item"', '\t\t\t\t}',
+        '\t\t\t\t{', f'\t\t\t\t\tid: "{nid()}"', '\t\t\t\t\ttype: "xp"', '\t\t\t\t\txp: 80', '\t\t\t\t}', '\t\t\t]',
+        '\t\t\ttasks: [{', '\t\t\t\tconsume_items: false', '\t\t\t\tcount: 4L', f'\t\t\t\tid: "{nid()}"', f'\t\t\t\titem: "{MB}meadow_comb"', '\t\t\t\ttype: "item"', '\t\t\t}]',
+        '\t\t\ttitle: "House Meadow Bees"', '\t\t\tx: 2.0d', '\t\t\ty: -1.5d', '\t\t\tshape: "circle"', '\t\t}']
 out += ['\t]', '\tsubtitle: ["Mystical Bees, from the first pollen to the storm."]', '\ttitle: "Storm and Pollen"', '}']
 open(os.path.join(CH, FN + '.snbt'), 'w').write('\n'.join(out) + '\n')
-print(len(LIVE) + 2, 'quests ->', FN)
+print(len(LIVE) + 4, 'quests ->', FN)

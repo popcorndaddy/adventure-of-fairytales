@@ -7,7 +7,9 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import snownee.jade.api.BlockAccessor;
+import snownee.jade.api.EntityAccessor;
 import snownee.jade.api.IBlockComponentProvider;
+import snownee.jade.api.IEntityComponentProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.IWailaClientRegistration;
 import snownee.jade.api.IWailaPlugin;
@@ -21,6 +23,31 @@ public class MBJadePlugin implements IWailaPlugin {
         // CropBlock covers Mystical Agriculture's crops too; the server answers only for crops the bees tend.
         reg.registerBlockComponent(Provider.INSTANCE, net.minecraft.world.level.block.CropBlock.class);
         reg.registerBlockComponent(Provider.INSTANCE, net.minecraft.world.level.block.StemBlock.class);
+        // Productive Bees' own Jade lines already show genes and nest contents; ours add what the species does.
+        reg.registerEntityComponent(BeeProvider.INSTANCE, com.aof.mysticalbees.species.MysticalBee.class);
+    }
+
+    /** One plain line per species from the language file ("jade.mysticalbees.bee.<species path>"); client-side only. */
+    public enum BeeProvider implements IEntityComponentProvider {
+        INSTANCE;
+        private static final ResourceLocation UID = new ResourceLocation(MysticalBees.MODID, "species");
+
+        @Override
+        public ResourceLocation getUid() { return UID; }
+
+        @Override
+        public void appendTooltip(ITooltip tip, EntityAccessor acc, IPluginConfig cfg) {
+            if (!(acc.getEntity() instanceof com.aof.mysticalbees.species.MysticalBee bee)) return;
+            String key = speciesKey(bee.speciesId());
+            if (net.minecraft.locale.Language.getInstance().has(key)) {
+                tip.add(Component.translatable(key).withStyle(ChatFormatting.GOLD));
+            }
+        }
+    }
+
+    /** "mysticalbees:meadow_bee" becomes "jade.mysticalbees.bee.meadow_bee". */
+    public static String speciesKey(String speciesId) {
+        return "jade.mysticalbees.bee." + speciesId.substring(speciesId.indexOf(':') + 1);
     }
 
     public enum Provider implements IBlockComponentProvider {

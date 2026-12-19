@@ -6,12 +6,12 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Productive Bees has bees for most resources, but some Mystical Agriculture crops had none. This mod adds $(bold)27 bees$(): one for each of those crops, plus the four cultivar bees.$(br2)Each new bee $(bold)matches$() the crop it's named after.",
-   "title": "27 New Bees"
+   "text": "Productive Bees has bees for most resources, but some Mystical Agriculture crops had none. This mod adds $(bold)28 bees$(): one for each of those crops, the four cultivar bees, and the wild $(l:mysticalbees:bees/meadow)Meadow Bee$(/l).$(br2)Each crop bee $(bold)matches$() the crop it's named after.",
+   "title": "28 New Bees"
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)They are only made by $(bold)breeding$(), never found in the wild.$(li)Each uses its own crop as its flower, so keep one planted near the hive.$(li)Their combs centrifuge into that crop's $(bold)essence$().",
+   "text": "$(li)Apart from the Meadow Bee, they are only made by $(bold)breeding$(), never found in the wild.$(li)Each uses its own crop as its flower, so keep one planted near the hive.$(li)Their combs centrifuge into that crop's $(bold)essence$().",
    "title": "Good to Know"
   }
  ]
