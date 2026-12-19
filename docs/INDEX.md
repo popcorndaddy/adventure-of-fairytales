@@ -42,6 +42,7 @@ The status line at the top of each file is the one to trust.
 | Document | Status |
 |---|---|
 | `superpowers/specs/2026-12-13-storage-industry-redesign.md` | APPROVED 13 Dec, IN PROGRESS (board #190). Read first |
+| `superpowers/specs/2026-12-19-industry-chapter1-design.md` | PROPOSED 19 Dec (board #190): Chapter 1, the Workbench, Hammer, Wrench, Parts Pouch and Journal |
 | `superpowers/specs/2026-12-08-industrial-fantasy-design-bible.md` | In force where the 13 Dec redesign says nothing |
 | `superpowers/specs/2026-12-07-storage-and-industry-foundation-design.md` | APPROVED, IMPLEMENTED, revised by the 13 Dec redesign |
 | `superpowers/specs/2026-12-07-crate-tiers-design.md` | APPROVED, IMPLEMENTED |
