@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#mysticalbees:has_meadow_nest",
+  "features": "mysticalbees:meadow_nest",
+  "step": "vegetal_decoration"
+}

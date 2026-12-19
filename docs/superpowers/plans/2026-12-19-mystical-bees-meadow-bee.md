@@ -7,13 +7,13 @@
 **Goal:** Ship one complete species, the Meadow Bee, as a real Productive Bees bee in our own code, with its own model,
 animations, wild nest, comb and crop tending (default bee sounds), to prove the quality bar before the other 12 species.
 
-**Architecture:** The Meadow Bee is its own entity type (`mysticalbees:meadow_bee`) extending Productive Bees'
+**Architecture (revised 19 Dec, owner: "i want all of our bees and animations to match that of productive bees"):** The Meadow Bee is its own entity type (`mysticalbees:meadow_bee`) extending Productive Bees'
 `ProductiveBee`, tagged `minecraft:beehive_inhabitors`. That is exactly how Productive Bees registers its own special
 bees (Lumber, Quarry, Rancher, Farmer...), so its hives, cages, JEI pages, genes, breeding and upgrades pick our bee up
-with no patching. Species values come from one JSON file per species. A GeckoLib renderer draws our own model.
+with no patching. Species values come from one JSON file per species. Productive Bees' own renderer, model and movement draw it (its "default" model, vanilla's bee shape); we bring only the texture. GeckoLib and custom animations are dropped.
 
 **Tech Stack:** Forge 47.4.28 on Minecraft 1.20.1, Mojang names, `tools/build_mod.sh` (no Gradle), Productive Bees
-1.20.1 (installed file 5566102, expected 12.6.0; Main confirms the jar name when building), GeckoLib 4.8.5, plain-Java
+1.20.1 (installed file 5566102, expected 12.6.0; Main confirms the jar name when building), plain-Java
 tests in `tools/bench/javatest/`, `/mysticalbees selftest` on the bench.
 
 **Spec:** `docs/superpowers/specs/2026-12-17-mystical-bees-design-bible.md` (live copy:
@@ -36,7 +36,7 @@ official repository (branch `dev-1.20.0`, `mod_version=1.20.1-12.6.0`) instead, 
 - Hive produce is data: `productivebees:advanced_beehive` recipes with `"ingredient": "<entity id>"`
   (see its `bee_produce/rancher_bee.json`). Breeding is `productivebees:bee_breeding` with entity ids.
 - Bee cages save the entity id and its full NBT, so our own fields survive caging.
-- Its JEI bee icons and bee jars draw bees through Minecraft's normal entity render dispatcher, so a GeckoLib renderer
+- Its JEI bee icons and bee jars draw bees through Minecraft's normal entity render dispatcher, so our renderer
   shows up there too.
 - Gene sampling uses `getEncodeId()` for non-configurable bees, so the type gene reads `mysticalbees:meadow_bee`.
 
@@ -64,15 +64,14 @@ Conclusion: our own animated bee inside Productive Bees works without the fallba
 
 ## Global Constraints
 
-- Minecraft 1.20.1, Forge 47.4.28; required mods: Productive Bees and GeckoLib (bible decision 3). Mystical
+- Minecraft 1.20.1, Forge 47.4.28; required mods: Productive Bees (bible decision 3; GeckoLib no longer needed, owner 19 Dec). Mystical
   Agriculture stays optional for everything added here.
 - Informational text (tooltips, Jade, JEI, Field Guide, quests) is written plainly, not in a medieval voice.
 - Art: researched first, hand-drawn as pixel grids per `docs/art/style-guide.md`, outlines are the material's darkest
   shade (no harsh black), checked at true GUI size on Minecraft gray, previewed and approved before it goes in.
-- Animation: GeckoLib 4.8.5 under `docs/animation-directive.md`: planned frame by frame, sampled between keys,
-  previewed and approved; Meadow Bee personality is "busy and fussy groomer" (bible section 19).
-- One shared bee model for every species, told apart by colour (bible decision 2). The Meadow Bee's model is that
-  shared model.
+- Look and movement: every bee uses Productive Bees' own model, renderer and animations, with its own hand-drawn
+  texture in that model's 64x64 layout (owner, 19 Dec; replaces bible decision 12).
+- Every species uses Productive Bees' "default" bee model, told apart by its texture.
 - Sounds: species use the default bee sounds; only very high tier species get their own, CC0 or our own recordings,
   with a subtitle, mono, about 8% pitch and volume variation (Colten, 19 Dec).
 - The server decides everything; clients only animate from synced state.
@@ -117,7 +116,7 @@ Conclusion: our own animated bee inside Productive Bees works without the fallba
 - Create: `species/MysticalBee.java` (abstract, extends `cy.jdkdigital.productivebees.common.entity.bee.ProductiveBee`)
 - Create: `species/MeadowBee.java`
 - Create: `species/MBEntities.java` (`DeferredRegister<EntityType<?>>`, spawn egg)
-- Modify: `MysticalBees.java` (register `MBEntities`), `META-INF/mods.toml` (Productive Bees and GeckoLib mandatory, Mystical Agriculture optional, version 1.4.0, network protocol 4)
+- Modify: `MysticalBees.java` (register `MBEntities`), `META-INF/mods.toml` (Productive Bees mandatory, version 1.4.0, network protocol 4; Mystical Agriculture stays mandatory this phase, see the ledger ruling)
 - Create: `res/data/minecraft/tags/entity_types/beehive_inhabitors.json` (`"replace": false`, `mysticalbees:meadow_bee`)
 - Create: `res/data/mysticalbees/recipes/bee_produce/meadow_bee.json` (`productivebees:advanced_beehive`, result `mysticalbees:meadow_comb`) **[Q2]**
 - Create: `res/data/mysticalbees/recipes/centrifuge/meadow_comb.json` (honey as Productive Bees gives it, `productivebees:wax`, `mysticalbees:wild_pollen` at 25%) **[Q2]**
@@ -134,36 +133,23 @@ Conclusion: our own animated bee inside Productive Bees works without the fallba
 - [ ] **Step 4: Syntax check** clean. The selftest runs on the bench or PC in Task 8.
 - [ ] **Step 5: Commit** "Mystical Bees: the Meadow Bee as a Productive Bees bee".
 
-### Task 3: Art: model, texture, comb, pollen, spawn egg (preview gate)
+### Task 3: Art: the Meadow Bee's texture, comb and pollen (preview gate)
 
 **Files:**
-- Create: `dev/meadow_bee/meadow_bee.bbmodel`, `res/assets/mysticalbees/geo/mystical_bee.geo.json` (the shared model)
-- Create: `res/assets/mysticalbees/textures/entity/meadow_bee.png`, `textures/item/meadow_comb.png`, `textures/item/wild_pollen.png`
-- Create: `tools/quality/meadow_bee_preview.py` (true-size and 8x sheets beside vanilla and Productive Bees bees)
+- Create: `tools/quality/meadow_bee_art.py` (hand-drawn grids for Productive Bees' default model layout; angry and nectar variants; previews)
+- Create: `res/assets/mysticalbees/textures/entity/bee/meadow/bee.png`, `bee_angry.png`, `bee_nectar.png`, `bee_angry_nectar.png`
+- Create: `tools/quality/meadow_items.py`, `textures/item/meadow_comb.png`, `textures/item/wild_pollen.png`
+- Create: `client/MysticalBeeRenderer.java` (extends Productive Bees' `ProductiveBeeRenderer`; only the texture path changes)
+- Modify: `client/ClientSetup.java` (register the renderer), `META-INF/mods.toml` (drop GeckoLib)
 
-- [ ] **Step 1: Research** vanilla's bee, Productive Bees' bees and The Bumblezone's bees at GUI and world scale; write the reference notes into `dev/meadow_bee/notes.md`.
-- [ ] **Step 2: Draw** the shared bee model (round and friendly, whole-pixel cubes, room for a wing layer and an effects layer for high tiers) and the Meadow Bee's colours by hand.
-- [ ] **Step 3: Render previews** to `/mnt/project-files/aof-previews/mystical-bees/meadow_bee_v1.png`; check edges (no harsh black), 7-9 colours per sprite.
-- [ ] **Step 4: Stop for Colten's approval.** Redraw from scratch on a no.
-- [ ] **Step 5: Commit** the approved art.
+- [ ] **Step 1: Research** Productive Bees' default-model bees and vanilla's bee at true size.
+- [ ] **Step 2: Draw** the texture by hand in the default model's layout; preview beside vanilla's bee.
+- [ ] **Step 3: Stop for Colten's approval.** Redraw from scratch on a no.
+- [ ] **Step 4: Commit** the approved art with the renderer.
 
-### Task 4: Animation (preview gate)
+### Task 4: Animation (dropped 19 Dec)
 
-**Files:**
-- Create: `res/assets/mysticalbees/animations/mystical_bee.animation.json`
-- Create: `client/MysticalBeeRenderer.java`, `client/MysticalBeeModel.java` (GeckoLib `GeoEntityRenderer` / `GeoModel`)
-- Modify: `species/MysticalBee.java` (implements `GeoEntity`, animation controller), `client/ClientSetup.java`
-- Create: `tools/anim/meadow_bee.py` (frame plan and preview GIFs through `tools/anim/anim.py`)
-
-**Interfaces:**
-- Consumes: Task 3's model bones.
-- Produces: animations `idle_hover`, `fly`, `take_off`, `land`, `pollinate`, `groom` (the Meadow Bee's own personality beat), `alarm`, `sting`, `death`; procedural layer: banking into turns, body bob out of step with the wings, per-bee offset (bible section 19).
-
-- [ ] **Step 1: Write the frame plan** per animation (anticipation, action, follow-through, recovery) into `dev/meadow_bee/animation_plan.md`.
-- [ ] **Step 2: Build** the animations and run `tools/anim/anim.py pops` on them. Expected: no snaps, loops seamless.
-- [ ] **Step 3: Render GIFs** at intermediate timestamps to `/mnt/project-files/aof-previews/mystical-bees/`.
-- [ ] **Step 4: Stop for Colten's approval.**
-- [ ] **Step 5: Wire the renderer**; beyond 24 blocks, half-rate animation and no procedural layer. Commit.
+Productive Bees' own movement is used (owner: "i want all of our bees and animations to match that of productive bees"). Nothing to build.
 
 ### Task 5: Crop tending from the hive [Q1]
 
@@ -214,6 +200,6 @@ Conclusion: our own animated bee inside Productive Bees works without the fallba
 - Modify: `docs/SYNC-BOARD.md`
 
 - [ ] **Step 1: Final whole-branch review** on the most capable model; fix Critical and Important findings with a failing check first.
-- [ ] **Step 2: Write the handoff** for Main: build with Productive Bees and GeckoLib on the class path, bump to 1.4.0, run `/mysticalbees selftest`, and the in-game list: caging across a restart, a hive making combs, nests in a new plains world, the Bumblezone portal from a Meadow Nest, Thriving from Meadow Bees, a world with only Forge, Productive Bees, GeckoLib and Mystical Bees, and an old 1.3.0 world loading unchanged.
+- [ ] **Step 2: Write the handoff** for Main: build with Productive Bees on the class path, bump to 1.4.0, run `/mysticalbees selftest`, and the in-game list: caging across a restart, a hive making combs, nests in a new plains world, the Bumblezone portal from a Meadow Nest, Thriving from Meadow Bees, a world with only Forge, Productive Bees, Mystical Agriculture and Mystical Bees, and an old 1.3.0 world loading unchanged.
 - [ ] **Step 3: Ask Colten** before any of it runs on his PC.
 - [ ] **Step 4: Push** and update the sync board.

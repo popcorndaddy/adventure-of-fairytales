@@ -33,9 +33,3 @@ description='''Bees tend Mystical Agriculture crops and make them Thriving. Matc
     versionRange="*"
     ordering="AFTER"
     side="BOTH"
-[[dependencies.mysticalbees]]
-    modId="geckolib"
-    mandatory=true
-    versionRange="*"
-    ordering="NONE"
-    side="BOTH"

@@ -195,6 +195,25 @@ public final class SelfTest {
         check(list.size() == before + 1 && list.contains(wheat2.getX(), wheat2.getY(), wheat2.getZ()),
                 "Planting a crop next to the hive adds it to the list without a rescan", "list went from " + before + " to " + list.size());
         com.aof.mysticalbees.species.HiveCrops.forget(level, hive);
+
+        // the Meadow Nest: a Productive Bees nest for three, that the Bumblezone treats as a hive
+        BlockPos nestPos = origin.offset(18, 6, 6);
+        set(nestPos, com.aof.mysticalbees.nests.MeadowNest.BLOCK.get().defaultBlockState());
+        if (level.getBlockEntity(nestPos) instanceof com.aof.mysticalbees.nests.MeadowNestBlockEntity nest) {
+            for (int i = 0; i < 2; i++) {
+                net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+                tag.putString("id", "mysticalbees:meadow_bee");
+                nest.addBee(tag, 0, 600, null, "Meadow Bee");
+            }
+            check(nest.getOccupantCount() == 2 && !nest.isFull() && nest.MAX_BEES == 3,
+                    "A Meadow Nest holds Meadow Bees, up to three", nest.getOccupantCount() + " bees, room for " + nest.MAX_BEES);
+            check(nest.canRepopulate() == level.getBiome(nestPos).is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME,
+                            new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "has_meadow_nest"))),
+                    "A Meadow Nest refills only in a meadow biome", "refill answer doesn't match the biome tag here");
+        } else bad("A Meadow Nest has its own block entity");
+        check(level.getBlockState(nestPos).is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
+                        new net.minecraft.resources.ResourceLocation("the_bumblezone", "dimension_teleportation/forced_allowed_teleportable_blocks"))),
+                "The Bumblezone treats a Meadow Nest as a hive", "missing from the Bumblezone's teleportable blocks tag");
     }
 
     private void registry() {
