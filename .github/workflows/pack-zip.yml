@@ -1,5 +1,7 @@
 # Builds the importable CurseForge pack zip on every push and publishes it on the "Pack: <branch>" release, so the
 # newest pack is always one download away (CurseForge app -> Create Custom Profile -> Import).
+# The zip is only built after the automatic checks (checks.yml) pass for the same commit (owner, 16 Dec: "I shouldn't
+# receive a project that has issues or problems").
 name: Pack zip
 on:
   push:
@@ -8,7 +10,10 @@ on:
 permissions:
   contents: write
 jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
   zip:
+    needs: checks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

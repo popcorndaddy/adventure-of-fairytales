@@ -1,5 +1,7 @@
 # Leafy Traveler as quartermaster: inbox, real categories, learning, speed
 
+> **Status (16 Dec 2026):** Partly SUPERSEDED: storage was simplified on 13 Dec (Leafy sorts by resemblance, one-page ledger, board #188; see `2026-12-13-storage-index-design.md`). Main to say which parts still hold before anything is cut.
+
 Date: 2026-12-06. Status: draft for approval.
 
 ## Why

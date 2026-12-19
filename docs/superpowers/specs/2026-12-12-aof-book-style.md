@@ -1,5 +1,7 @@
 # One book style for every AOF book
 
+> **Status (16 Dec 2026):** IMPLEMENTED and RELEASED: the shared book screen shipped in pack 1.24.0. The line below saying nothing is built is out of date. Not VERIFIED IN-GAME.
+
 Date: 2026-12-12. Status: **previews for approval, nothing built in Java yet.**
 
 Owner's ask (Dec 12): "i actually want all of my books styled like this one. my adventure book (which needs to be

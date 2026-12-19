@@ -1,5 +1,7 @@
 # Sorting Crate tiers, channels and the Stamp — Implementation Plan
 
+> **Status (16 Dec 2026):** IMPLEMENTED and RELEASED in Industry (bench crate_tiers 29). The checkboxes below were never ticked. Not VERIFIED IN-GAME.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Four Sorting Crate tiers four Hearth Smelter tiers (Parallel removed), four Mechanical Press tiers, (Wooden, Iron-bound, Emberbrass, Moonsilver) each adding a behaviour, Moonsilver channels tuned with a dyed fork, Leafy's longer reach and crate memory, and the Stamp + ink system that keeps Leafy out of containers.

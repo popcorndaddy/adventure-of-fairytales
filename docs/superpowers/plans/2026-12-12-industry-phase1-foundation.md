@@ -1,5 +1,7 @@
 # Storage and Industry, Phase A (Foundation) Implementation Plan
 
+> **Status (16 Dec 2026):** IN PROGRESS: Phase A of the 13 Dec redesign; see the progress ledger at the end. Board #190.
+
 **Updated 13 Dec for the approved redesign** (`docs/superpowers/specs/2026-12-13-storage-industry-redesign.md`):
 this is its Phase A. Changes: sounds wait for CC0 library access (no placeholders), the Artificer's Journal chapter
 system and JEI information pages are added (Tasks 9-10), Mekanism is out. Progress ledger at the end.

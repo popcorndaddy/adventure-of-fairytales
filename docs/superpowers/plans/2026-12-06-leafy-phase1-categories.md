@@ -1,5 +1,7 @@
 # Leafy Quartermaster, Phase 1 (categories): Implementation Plan
 
+> **Status (16 Dec 2026):** UNVERIFIED: storage was simplified on 13 Dec (Leafy sorts by resemblance), so this plan may be replaced. Main to confirm before anyone works from it.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
 **Goal:** Leafy files every item in the pack into the user's categories, with fallback families, and never drops an

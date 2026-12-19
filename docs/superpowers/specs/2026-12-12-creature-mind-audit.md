@@ -1,5 +1,7 @@
 # AOF: Buddies and Bosses — creature intelligence audit (Phase 1)
 
+> **Status (16 Dec 2026):** Reference only: the Phase 1 audit of 12 Dec. Its tables describe Buddies 1.27.5 and are out of date; `2026-12-12-creature-mind-design.md` is the current design.
+
 Date: 2026-12-12. Mod: `aof_buddies` 1.27.5, Forge 1.20.1 / 47.4.28, GeckoLib. Source: `buddies-mod/src`.
 Brief: the owner's "Master Creature Intelligence ... Framework" prompt (same date).
 

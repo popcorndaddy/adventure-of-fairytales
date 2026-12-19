@@ -1,5 +1,7 @@
 # Mystical Bees Phase 1: The Living Garden — Implementation Plan
 
+> **Status (16 Dec 2026):** IMPLEMENTED and RELEASED in Mystical Bees 1.3.0. The checkboxes below were never ticked. The garden growth bench scenario was not run. Not VERIFIED IN-GAME.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Bees make Mystical Agriculture and vanilla crops Thriving (faster growth, more essence), shown in the world, in Jade and in the field guide; and the Thunder Bell is removed from the mod and the pack.

@@ -1,5 +1,7 @@
 # AOF: Storage and Industry, redesign (revises the 8 Dec design)
 
+> **Status (16 Dec 2026):** APPROVED 13 Dec. IN PROGRESS (board #190): built up to Industry 1.4.0; the Wrench, Workbench, Artificer's Journal, learning from your hands and Brimstone are still to come.
+
 Date: 13 Dec 2026. Status: **approved by the owner, 13 Dec 2026 (his answers are in §8).**
 
 This revises `2026-12-08-industrial-fantasy-design-bible.md` (called "the 8 Dec design" below). Where this document

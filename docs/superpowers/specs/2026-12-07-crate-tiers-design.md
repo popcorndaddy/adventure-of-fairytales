@@ -1,5 +1,7 @@
 # Sorting Crate tiers, Moonsilver channels and the Stamp (design)
 
+> **Status (16 Dec 2026):** APPROVED 7 Dec (owner's words above). IMPLEMENTED and RELEASED in Industry (bench crate_tiers 29, crate_channel 11, stamp 12). Revised where `2026-12-13-storage-industry-redesign.md` speaks (the crate grows through five tiers there). Not VERIFIED IN-GAME.
+
 Date: 2026-12-07. Status: approved by the user in conversation (tiers "the direction is good"; fork "looks great";
 stamp and ink "great system"). Part of AOF: Storage and Industry. Standard: `docs/creative-directive.md`.
 Art: `tools/industry_art/v5/crate_tiers.py`, `crate_items.py` (previews approved).

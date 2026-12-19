@@ -1,5 +1,7 @@
 # Storage and Industry, Phase 3 (Machines and upgrades) Implementation Plan
 
+> **Status (16 Dec 2026):** IMPLEMENTED and RELEASED (Hearth Smelter and Mechanical Press). Not VERIFIED IN-GAME.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans.
 
 **Goal:** The Hearth Smelter and Mechanical Press as working blocks: fire-box fuel, the upgrade side panel with its
