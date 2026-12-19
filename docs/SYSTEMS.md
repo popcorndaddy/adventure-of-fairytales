@@ -7,8 +7,7 @@ in-game check for it on the board.
 ## Leafy Traveler and the Creature Mind
 - **Purpose:** Leafy is a living companion who sorts your haul into the right chests; the Creature Mind is how our
   creatures think (emotions, memory, learning), set per creature by a species file.
-- **Status:** RELEASED (Buddies 1.32.0). TESTED: MindTest 149, CarryTest 4. Not seen in game. One test fails
-  (CarryTrackerTest, board #201).
+- **Status:** RELEASED (Buddies 1.32.0). TESTED: MindTest 149, CarryTest 4. Not seen in game.
 - **Code:** `buddies-mod/src/com/aof/buddies/leafy/`, `.../mind/`. Species files: `buddies-mod/res/data/aof_buddies/aof_species/`.
 - **Specs:** `superpowers/specs/2026-12-12-creature-mind-design.md`; how to add a creature: `creature-mind/AUTHORING.md`.
 - **Latest decisions:** the mind is the only mind (13 Dec); Leafy is a living character (briefing rule 15).

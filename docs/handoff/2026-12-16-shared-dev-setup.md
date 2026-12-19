@@ -25,7 +25,7 @@ files below were deleted, on Colten's yes. No branch was merged, deleted or rewr
 | `docs/reports/SHARED_DEVELOPMENT_INFRASTRUCTURE_AUDIT.md` | A short "Applied" note at the top. |
 
 ## What I checked (this session, 16 Dec)
-- `python3 tools/ci/run_checks.py`: every check passes except **one known unit test failure**, CarryTrackerTest "so
+- `python3 tools/ci/run_checks.py`: every check passed except **one known unit test failure** (fixed 19 Dec, #201), CarryTrackerTest "so
   moving mess teaches nothing" (got PLAYER_CHEST, want null). Unit tests otherwise: Mind 149, Storage 48, Anim 74,
   Cross 21, Garden 14, CrateSort 9, Sway 7, Carry 4. JSON: 922 files read. Assets: nothing missing in all three mods.
   Lang: no missing keys. Versions: mods.toml and `overrides/mods` jars match. Secrets: none found.

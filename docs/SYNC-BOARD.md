@@ -4,7 +4,7 @@ Several people and AI sessions work on this pack at once. This file is how we av
 getting in each other's way. **Pull before you read it, read it before you start anything, and update it (commit and
 push) the moment you claim, finish or hand back a task.** If it disagrees with the owners, the owners win.
 
-Last updated: 16 Dec 2026, 17:40 (Chicago time), by Duet. All times on this board are Chicago time.
+Last updated: 19 Dec 2026, 17:15 (Chicago time), by Main. All times on this board are Chicago time.
 
 ## People and sessions
 
@@ -85,8 +85,8 @@ New tasks continue from #205.
 | 193c | Quality pass, Industry (part of #190) | Main | open | - | - | Industry textures and models | 13 Dec |
 | 198 | Crate and machine screens (crate screen done, lid opens while the crate is open) | Main | RELEASED (Industry 1.4.0) | Owner's in-game check | `creature-mind-integration` | Industry screen code | 13 Dec |
 | 199 | Adventure Book screen, pages and Map of Elderwyn | Duet | RELEASED (pack 1.24.0 and 1.25.0) | In-game look at the book and map; the dragon entity ids are unchecked | merged | `books-lib/`, Adventure Book files | 13 Dec |
-| 200 | Shared development setup: audit, board, docs index, automatic checks, ChatGPT snapshot | Duet | IMPLEMENTED on its branch; waiting for Main to double-check and put onto `main`. Report: `docs/reports/SHARED_DEVELOPMENT_INFRASTRUCTURE_AUDIT.md` | Main's double-check. Checks ran on GitHub: all pass except #201 | `claude/project-thread-zl1zd7` | `docs/SYNC-BOARD.md`, `docs/INDEX.md`, `docs/SYSTEMS.md`, `docs/chatgpt-sync/`, `docs/reports/`, `tools/ci/`, `tools/chatgpt_snapshot.py`, `.github/workflows/checks.yml`, the gate in `pack-zip.yml`, status lines at the top of specs and plans | 16 Dec |
-| 201 | Fix or update the failing CarryTracker unit test ("so moving mess teaches nothing", got PLAYER_CHEST, want null), likely out of date after commit `d6660ed` | Main | open | The checks stay red until it's settled | - | `tools/bench/javatest/` CarryTracker test, Leafy carry code | 16 Dec |
+| 200 | Shared development setup: audit, board, docs index, automatic checks, ChatGPT snapshot | Duet | RELEASED onto `main` 19 Dec after Main's double-check (workflows, CLAUDE.md, board, checks all read; `run_checks.py`: 0 problems) | - | `claude/project-thread-zl1zd7` | `docs/SYNC-BOARD.md`, `docs/INDEX.md`, `docs/SYSTEMS.md`, `docs/chatgpt-sync/`, `docs/reports/`, `tools/ci/`, `tools/chatgpt_snapshot.py`, `.github/workflows/checks.yml`, the gate in `pack-zip.yml`, status lines at the top of specs and plans | 16 Dec |
+| 201 | Fix or update the failing CarryTracker unit test ("so moving mess teaches nothing", got PLAYER_CHEST, want null), likely out of date after commit `d6660ed` | Main | IMPLEMENTED + TESTED 19 Dec: `CarryTrackerTest` was the pre-1.29.1 copy of the rule ("moving any item from one chest to another teaches Leafy", owner-approved); the current rule is tested by `CarryTest` (4/4). Old test and its `run.sh` deleted | - | - | `tools/bench/javatest/` CarryTracker test, Leafy carry code | 16 Dec |
 | 202 | Delete the replaced design documents | Duet | Done 16 Dec on Colten's yes ("Delete them"): the two Arcane Industry files and the Adventure Book phase 1 plan, on `claude/project-thread-zl1zd7`. The first Adventure Book design was kept: it still governs the book screen and its phase 4 isn't built. Main to say whether the Leafy and storage designs marked partly replaced can go too | Main's answer on the Leafy and storage designs | `claude/project-thread-zl1zd7` | the deleted files only | 16 Dec |
 | 203 | Public release on CurseForge: checklist in the audit report, Phase 7 (licence, mod projects, permissions for bundled shaderpacks and Programmer Art, clean zip, versioned releases, updater, personal-details pass) | open | PROPOSED | Owner decisions in the checklist | - | - | 16 Dec |
 | 204 | Plain-English text audit of lang files, books and quests (briefing §5) | open | PROPOSED | Someone to claim it | - | lang files, books, quests | 16 Dec |
@@ -95,12 +95,12 @@ New tasks continue from #205.
 ## Requests (ask someone for a change in their files)
 - 13 Dec, Duet to Main (#191): please check the new staff recipe loads on the bench (`/recipe give @p
   aof_buddies:traveler_staff` or JEI) and say in a release note that the recipe changed (the README still lists the old
-  one). Open.
+  one). Done (Main): the recipe loaded on the bench before 1.24.0 shipped and the 1.24.0 note says it changed.
 - 13 Dec, Duet to Main: the Sorting Charm tooltip (`tooltip.aof_buddies.sorting_charm`) still says each item goes to the
-  chest for its kind and to hang an item frame; please check it matches the simplified storage. Open.
+  chest for its kind and to hang an item frame; please check it matches the simplified storage. Done 19 Dec (Main): it does; the charm still turns on tidying into each kind's chest (`OrganizeChestsGoal.startEmpty`, `collectTarget`) and item frames still name a chest (`frameLabel`). No change.
 - 16 Dec, Duet to Main (#200): please double-check the branch `claude/project-thread-zl1zd7` and, if it passes, put it
   onto `main` (handoff `docs/handoff/2026-12-16-shared-dev-setup.md`). Settle #201 first or the new checks will be red.
-  Open.
+  Done 19 Dec (Main): #201 settled, branch on `main`.
 
 ## Log (newest first; keep about the last ten lines)
 - 16 Dec 17:40, Duet: #200 applied on `claude/project-thread-zl1zd7` (Colten: "Apply it"): this board rebuilt (one row
