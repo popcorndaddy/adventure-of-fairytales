@@ -30,9 +30,14 @@ public class CropVisitGoal extends Goal {
         if (level.getGameTime() < bee.getPersistentData().getLong(COOLDOWN)) return false;
         if (bee.getRandom().nextInt(20) != 0) return false;
         species = Pollination.species(bee);
-        target = Pollination.findCrop(level, bee, species);
+        target = pickCrop(level, species);
         if (target == null) cooldown(100);
         return target != null;
+    }
+
+    /** Where to go next; today's bees search around themselves, our own species read their hive's list. */
+    protected BlockPos pickCrop(ServerLevel level, String species) {
+        return Pollination.findCrop(level, bee, species);
     }
 
     @Override

@@ -176,6 +176,25 @@ public final class SelfTest {
                 "A Meadow Bee in a hive makes Meadow Combs", "Productive Bees' produce for it: " + produce);
         check(level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "centrifuge/meadow_comb")).isPresent(),
                 "A centrifuge can open Meadow Combs", "recipe mysticalbees:centrifuge/meadow_comb missing");
+
+        // its hive's crop list: one scan when first asked, then kept current by placing and breaking
+        BlockPos hive = origin.offset(21, 3, 6), soil = origin.offset(23, 0, 6), wheat = soil.above();
+        set(hive, Blocks.BEEHIVE.defaultBlockState());
+        set(soil, Blocks.FARMLAND.defaultBlockState());
+        set(wheat, Blocks.WHEAT.defaultBlockState());
+        com.aof.mysticalbees.species.HiveCrops.forget(level, hive);
+        var list = com.aof.mysticalbees.species.HiveCrops.forHive(level, hive, data == null ? 6 : data.tendRadius());
+        int before = list.size();
+        check(list.contains(wheat.getX(), wheat.getY(), wheat.getZ()), "A Meadow Bee's hive lists the crop beside it",
+                "the wheat is missing from a list of " + before + " crops");
+        BlockPos wheat2 = wheat.east();
+        set(soil.east(), Blocks.FARMLAND.defaultBlockState());
+        set(wheat2, Blocks.WHEAT.defaultBlockState());
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.level.BlockEvent.EntityPlaceEvent(
+                net.minecraftforge.common.util.BlockSnapshot.create(level.dimension(), level, wheat2), level.getBlockState(soil.east()), null));
+        check(list.size() == before + 1 && list.contains(wheat2.getX(), wheat2.getY(), wheat2.getZ()),
+                "Planting a crop next to the hive adds it to the list without a rescan", "list went from " + before + " to " + list.size());
+        com.aof.mysticalbees.species.HiveCrops.forget(level, hive);
     }
 
     private void registry() {

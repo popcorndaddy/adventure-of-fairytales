@@ -21,6 +21,12 @@ public abstract class MysticalBee extends ProductiveBee {
         super(type, level);
     }
 
+    @Override
+    protected void registerGoals() {
+        super.registerGoals();
+        this.goalSelector.addGoal(4, new HiveTendGoal(this));   // tends crops from the hive's list when the species does
+    }
+
     /** The species file's id, for example mysticalbees:meadow_bee. */
     public abstract String speciesId();
 

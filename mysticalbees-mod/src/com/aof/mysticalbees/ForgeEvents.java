@@ -26,6 +26,7 @@ public class ForgeEvents {
     @SubscribeEvent
     public void onJoin(EntityJoinLevelEvent e) {
         if (e.getLevel().isClientSide() || !(e.getEntity() instanceof Bee bee)) return;
+        if (bee instanceof com.aof.mysticalbees.species.MysticalBee) return;   // our species tend from their hive's list
         GoalSelector g = goals(bee);
         if (g == null) return;
         if (g.getAvailableGoals().stream().anyMatch(w -> w.getGoal() instanceof CropVisitGoal)) return;
