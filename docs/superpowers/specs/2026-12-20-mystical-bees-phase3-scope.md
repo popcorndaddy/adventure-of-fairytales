@@ -60,3 +60,22 @@ Field Guide entries, Jade lines, selftest steps.
    **Answer (20 Dec): "Keep it required".** Mystical Agriculture stays a required mod (this changes bible decision 3).
 5. **Products:** each species' comb and pollen follow the Meadow Bee's pattern; the essences in the table feed the sets
    in phase 5. Confirm the product list per species before art starts.
+
+## Products and uses, batch (a) (proposal, 20 Dec)
+
+Owner, 20 Dec: "do they not really have any uses? ... they need one like any other productive bees item would. make
+it mix well with other mods and things that feel useful. this is a PROPER add on, it needs to be connected in a
+genuinely smooth way and feel playable."
+
+Pattern taken from Productive Bees' own combs (its Frosty comb gives snowballs and ice, Magmatic magma cream, Ender
+ender pearls, Arcane Ars Nouveau source gems): each comb gives useful vanilla or pack items straight from the
+centrifuge, plus our own pollen or essence at a chance, and that item has recipes in other mods of the pack. Every item
+id and recipe type is checked against the installed mods before building.
+
+| Bee | Comb gives (with honey and wax) | Our item and its uses | World job (bible) |
+| --- | --- | --- | --- |
+| Bloom | bone meal, small flowers | Verdant Pollen: a strong fertiliser used like bone meal; Farmer's Delight Organic Compost; Ars Nouveau Earth Essence at the Imbuement Chamber | spreads flowers and grass, saplings grow faster |
+| Glow | glowstone dust, glow berries, glow ink sac | Glow Wax: counts as wax for Productive Bees' recipes; glowing candles and lanterns | cave vines fruit faster |
+| Frost | snowballs, packed ice | Frost Pollen: Iron's Spells ice materials; Ars Nouveau Water Essence; frost foods from the Delight mods | fills a cauldron with powder snow |
+| Gale | feathers, phantom membrane (rare) | Storm Pollen: Ars Nouveau Air Essence; arrows and Paraglider-friendly items | works twice as fast in thunderstorms |
+| Thunder | redstone, raw copper | Storm Essence: Iron's Spells lightning materials; the Storm set in phase 5 | redstone pulse when lightning is near |
