@@ -97,6 +97,12 @@ public final class Registry {
     public static final RegistryObject<Block> HEAT_PIPE = block("brass_heat_pipe", () -> new com.aof.industry.heat.HeatPipeBlock(
             BlockBehaviour.Properties.of().strength(2f, 6f).sound(net.minecraft.world.level.block.SoundType.COPPER).noOcclusion()
                     .lightLevel(s -> s.getValue(com.aof.industry.heat.HeatPipeBlock.HOT) ? 4 : 0)));
+    // ---- Stage II, Ch 5: steel ----
+    public static final RegistryObject<Block> ALLOY_CRUCIBLE = block("alloy_crucible", () -> new com.aof.industry.crucible.AlloyCrucibleBlock(machine(13), () -> Registry.ALLOY_CRUCIBLE_BE.get()));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.crucible.AlloyCrucibleBlockEntity>> ALLOY_CRUCIBLE_BE = BLOCK_ENTITIES.register("alloy_crucible",
+            () -> BlockEntityType.Builder.of(com.aof.industry.crucible.AlloyCrucibleBlockEntity::new, ALLOY_CRUCIBLE.get()).build(null));
+    public static final RegistryObject<MenuType<com.aof.industry.crucible.CrucibleMenu>> CRUCIBLE_MENU = MENUS.register("alloy_crucible",
+            () -> IForgeMenuType.create(com.aof.industry.crucible.CrucibleMenu::new));
     public static final RegistryObject<Block> HAND_CRANK = block("hand_crank", () -> new com.aof.industry.crank.HandCrankBlock(
             BlockBehaviour.Properties.of().strength(1.5f).sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion()));
     public static final RegistryObject<BlockEntityType<com.aof.industry.crank.HandCrankBlockEntity>> HAND_CRANK_BE = BLOCK_ENTITIES.register("hand_crank",
@@ -150,6 +156,9 @@ public final class Registry {
     public static final RegistryObject<Item> EMBER_DUST = item("ember_dust");
     public static final RegistryObject<Item> EMBER_CHARGE = ITEMS.register("ember_charge", () -> new EmberChargeItem(new Item.Properties()));
     public static final RegistryObject<Item> EMBERBRASS_INGOT = item("emberbrass_ingot");
+    public static final RegistryObject<Item> STEEL_INGOT = item("steel_ingot");
+    public static final RegistryObject<Item> STEEL_PLATE = item("steel_plate");
+    public static final RegistryObject<Item> STEEL_GEAR = item("steel_gear");
     public static final RegistryObject<Item> MOONSILVER_INGOT = item("moonsilver_ingot");
     public static final RegistryObject<Item> IRON_PLATE = item("iron_plate");
     public static final RegistryObject<Item> EMBERBRASS_PLATE = item("emberbrass_plate");
@@ -187,7 +196,10 @@ public final class Registry {
             () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "hammering")));
     public static final RegistryObject<RecipeSerializer<com.aof.industry.anvil.HammeringRecipe>> HAMMERING_SERIALIZER =
             SERIALIZERS.register("hammering", com.aof.industry.anvil.HammeringRecipe.Serializer::new);
-    public static final RegistryObject<RecipeSerializer<PressingRecipe>> PRESSING_SERIALIZER = SERIALIZERS.register("pressing", PressingSerializer::new);
+    public static final RegistryObject<RecipeSerializer<PressingRecipe>> PRESSING_SERIALIZER = SERIALIZERS.register("pressing", () -> new PressingSerializer(false));
+    public static final RegistryObject<RecipeType<PressingRecipe>> ALLOYING = RECIPE_TYPES.register("alloying",
+            () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "alloying")));
+    public static final RegistryObject<RecipeSerializer<PressingRecipe>> ALLOYING_SERIALIZER = SERIALIZERS.register("alloying", () -> new PressingSerializer(true));
 
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.aof_industry"))

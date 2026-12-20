@@ -28,6 +28,12 @@ javac -nowarn --release 17 -cp "$CP:$B/reg" -d "$B/mod" $(find "$R/industry-mod/
 javac -nowarn --release 17 -cp "$B/mod:$CP:$B/reg" -d "$B/t" $(find "$H/src" -name '*.java') 2>&1 | grep -v '^Note' || true
 cp -r "$H/META-INF" "$B/t/"; mkdir -p "$B/t/data/aof_industry_tests/structures"
 echo '{"pack":{"pack_format":15,"description":"tests"}}' > "$B/t/pack.mcmeta"
+# The test launcher always makes a normal world with a random seed and ignores level-type, so gravel, cave water and animals
+# got into the scenes and made tests fail now and then. Replace that world with a bare stone floor just below them.
+mkdir -p "$B/t/data/minecraft/worldgen/world_preset"; cat > "$B/t/data/minecraft/worldgen/world_preset/normal.json" <<'J'
+{"dimensions":{"minecraft:overworld":{"type":"minecraft:overworld","generator":{"type":"minecraft:flat","settings":{"biome":"minecraft:the_void","features":false,"lakes":false,"structure_overrides":[],
+"layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:stone","height":3}]}}}}}
+J
 python3 - "$B/t/data/aof_industry_tests/structures/empty.nbt" <<'P'
 import gzip, struct, sys                                  # an empty 7x7x7 structure: every test builds its own scene
 s = lambda t: struct.pack('>H', len(t)) + t.encode()
@@ -47,7 +53,7 @@ LC=$(find . -name '*.jar' | grep -vE 'net/minecraft/|/forge/1|ForgeAutoRenaming|
 # Minecraft's EULA (aka.ms/MinecraftEULA): whoever runs this must have agreed to it. Colten did for this test server, 20 Dec 2026.
 [ "${EULA:-}" = true ] || { echo "Set EULA=true if you agree to Minecraft's EULA (https://aka.ms/MinecraftEULA)"; exit 1; }
 echo eula=true > "$W/eula.txt"
-cd "$W"; printf 'online-mode=false\nlevel-type=flat\n' > server.properties
+cd "$W"; printf 'online-mode=false\n' > server.properties
 timeout ${LIMIT:-900} "$JRE/bin/java" -Xmx3G -Djava.net.preferIPv6Addresses=system -DignoreList=$(echo "$MP" | tr ':' '\n' | xargs -n1 basename | paste -sd,) -DlibraryDirectory=libraries -DlegacyClassPath="$LC" \
   -Dforge.enableGameTest=true -Dforge.gameTestServer=true -Dforge.enabledGameTestNamespaces=aof_industry_tests \
   -p "$MP" --add-modules ALL-MODULE-PATH --add-opens java.base/java.util.jar=cpw.mods.securejarhandler --add-opens java.base/java.lang.invoke=cpw.mods.securejarhandler \

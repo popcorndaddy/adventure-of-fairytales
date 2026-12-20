@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "#forge:ingots/emberbrass",
-    "#forge:ingots/moonsilver"
+    "#forge:ingots/moonsilver",
+    "#forge:ingots/steel"
   ]
 }

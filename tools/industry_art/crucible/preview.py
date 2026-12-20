@@ -19,22 +19,28 @@ HOT, WARM, STEEL = (1.0, .66, .2), (.86, .26, .08), (.47, .53, .6)
 def tinted(s, name, rgb, move):
     ref = 'aof_industry:block/alloy_crucible'; keep = s.tex(ref); t = keep.copy(); t[..., :3] *= np.array(rgb); s.cache[ref] = t
     s.model(M + name + '.json', A + '/models', move); s.cache[ref] = keep
-def draw(s, t, at=(0, 0, 0), lit=True):
+def draw(s, t, at=(0, 0, 0), lit=True, pot=1., hop=None):
+    """t: ticks into a pour, or None at rest. pot: how full it is before this ingot (4 ingots a batch). hop: ticks since the ingot popped out."""
     o = shift(*at); a = angle(t) if t is not None else 0
     s.model(M + ('alloy_crucible_on' if lit else 'alloy_crucible') + '.json', A + '/models', o); s.model(M + 'alloy_crucible_pot.json', A + '/models', chain(tip(a), o))
     if t is None:
-        if lit: tinted(s, 'alloy_crucible_melt', HOT, o)
+        if lit: tinted(s, 'alloy_crucible_melt', HOT, chain(lambda p: (p[0], 11.1 + 2.9 * pot, p[2]), o))
         return
-    left = 1 - max(0, min(1, (t - 19) / 27))
-    if left > .05: tinted(s, 'alloy_crucible_melt', HOT, chain(shift(0, -3 * (1 - left), 0), tip(a), o))
-    if 19 <= t < 47:                                                     # from the lip down into the mould
-        x, y, z = tip(a)((8, 15, 2)); y = y - .4; low = max(7.2, y - (t - 18) * 1.6) if t < 24 else 7.2
-        thin = 1 if t < 43 else .5
-        tinted(s, 'alloy_crucible_stream', HOT, chain(lambda p: (8 + (p[0] - 8) * thin, low + p[1] / 4 * (y - low), z - .5 + p[2]), o))
-    full = max(0, min(1, (t - 21) / 25))
+    left = pot - .25 * max(0, min(1, (t - 19) / 27))                            # how much is still in the pot
+    if left > 0:                                                         # its surface stays level while the pot turns round it
+        th = math.radians(max(0, a)); up = max(0, min(1, a / 42)); rest = 11.1 + 2.9 * left; front = rest + (15.25 - rest) * up; k = 1 + (.25 + .75 * left - 1) * up
+        tinted(s, 'alloy_crucible_melt', HOT, chain(lambda p: (p[0], front - math.tan(th) * (p[2] - 6) * k, 6 + (p[2] - 6) * k), tip(a), o))
+    if 18 <= t < 48:
+        run = min(1, (t - 18) / 3); thin = 1 if t < 43 else max(.35, 1 - (t - 43) / 7)
+        tinted(s, 'alloy_crucible_flow', HOT, chain(lambda p: (8 + (p[0] - 8) * thin, p[1], 6 - (6 - p[2]) * run), tip(a), o))     # out along the spout
+        if t >= 21:                                                      # and off its front edge, into the mould
+            x, y, z = tip(a)((8, 15.5, 2)); y += .4; low = max(7.1, y - .45 * (t - 20) ** 2); top = y if t < 46 else y - (t - 45) * 1.3
+            tinted(s, 'alloy_crucible_stream', HOT, chain(lambda p: (8 + (p[0] - 8) * thin, low + p[1] / 4 * (top - low), z - .7 + p[2] * .9), o))
+    full = max(0, min(1, (t - 24) / 24))
     if full > 0:
-        cool = max(0, min(1, (t - 52) / 50)); col = mix(HOT, WARM, min(1, cool * 2)) if cool < .5 else mix(WARM, STEEL, cool * 2 - 1)
-        tinted(s, 'alloy_crucible_cast', col, chain(shift(0, -1.4 * (1 - full), 0), o))
+        cool = max(0, min(1, (t - 52) / 38)); col = mix(HOT, WARM, min(1, cool * 2)) if cool < .5 else mix(WARM, STEEL, cool * 2 - 1)
+        up, out = (0, 0) if hop is None else (max(0, 1.5 * hop - .075 * hop * hop), -.45 * hop)
+        tinted(s, 'alloy_crucible_cast', col, chain(shift(0, -1.4 * (1 - full) + up, out), o))
 if __name__ == '__main__':
     W = Image.new('RGB', (1500, 1020), (139, 139, 139))
     for i, (t, lit, yaw) in enumerate(((None, False, 35), (None, True, 35), (34, True, 35))):
@@ -48,6 +54,8 @@ if __name__ == '__main__':
     W.save(OUT + '/crucible_look.png')
     if len(sys.argv) > 4:
         fr = []
-        for i in range(0, 130, 2):
-            s = Scene(R, 24, (560, 560), (8, 8, 8), 38, 26); draw(s, i if i < 124 else None); fr.append(s.image().quantize(160))
+        for pot in (1., .75):                                            # one ingot, popped out, then the next
+            for i in range(0, 118, 2):
+                s = Scene(R, 24, (560, 560), (8, 8, 8), 38, 26); draw(s, min(i, 98), pot=pot, hop=i - 98 if 98 < i < 112 else None) if i < 112 else draw(s, None, pot=pot - .25)
+                fr.append(s.image().quantize(160))
         fr[0].save(OUT + '/crucible_pour.gif', save_all=True, append_images=fr[1:], duration=100, loop=0)

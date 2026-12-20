@@ -33,6 +33,13 @@ public final class MachineRenderers {
                 state, m, 1f, 1f, 1f, light, overlay, ModelData.EMPTY, RenderType.cutout());
     }
 
+    /** A model drawn in pale tones, coloured {@code rgb} (its faces carry a tint index). */
+    static void metal(PoseStack pose, MultiBufferSource buf, ResourceLocation id, BlockState state, float[] rgb, int light, int overlay) {
+        BakedModel m = Minecraft.getInstance().getModelManager().getModel(id);
+        Minecraft.getInstance().getBlockRenderer().getModelRenderer().renderModel(pose.last(), buf.getBuffer(RenderType.cutout()),
+                state, m, rgb[0], rgb[1], rgb[2], light, overlay, ModelData.EMPTY, RenderType.cutout());
+    }
+
     /** Turn to the block's facing about the block centre (models are drawn facing north). */
     static void face(PoseStack pose, BlockState state) {
         pose.translate(0.5, 0, 0.5);

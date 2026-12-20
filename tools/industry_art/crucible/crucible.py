@@ -2,7 +2,7 @@
 
 A sooty brick firebox with an iron shelf in front, two iron posts, and an iron-bound clay pot hung between them that tips
 forward to pour into the mould on the shelf. Drawn facing north. crucible = the still parts (lit: crucible_on),
-crucible_pot = what tips (about y 14, z 8), crucible_melt / crucible_stream / crucible_cast = the metal, drawn in pale tones
+crucible_pot = what tips (about y 14, z 8), crucible_melt / crucible_flow (along the spout) / crucible_stream / crucible_cast = the metal, drawn in pale tones
 and coloured by the game as it cools."""
 import os, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H + '/..'); sys.path.insert(0, H + '/../v6')
@@ -50,7 +50,7 @@ G = {
  # mould: a heavy iron tray
  'mould_f': ["56555544", "32222221"], 'mould_t': ["66555554"], 'mould_s': ["655", "322"], 'mould_st': ["5", "5", "4"], 'mould_in': ["211112", "100001", "211112"], 'mould_w': ["322223", "211112"], 'mould_ws': ["323", "212"],
  # metal
- 'melt':    ["NOPOON", "OPQPPO", "NOPQPO", "MNOPON"], 'stream': ["PQ", "OP", "PQ", "OP"], 'cast': ["OPPOPO", "PQQPQP", "OPPQPO"], 'cast_f': ["NOOPON"],
+ 'melt':    ["NOPOON", "OPQPPO", "NOPQPO", "MNOPON"], 'stream': ["PQ", "OP", "PQ", "OP"], 'flow': ["OP", "PQ", "QP", "PQ"], 'flow_s': ["OPPO"], 'cast': ["OPPOPO", "PQQPQP", "OPPQPO"], 'cast_f': ["NOOPON"],
 }
 def base(lit):
     c, cf = ('coals_on', 'coal_fon') if lit else ('coals', 'coal_f')
@@ -74,7 +74,8 @@ def pot():
          part([4, 10, 6], [5, 15, 10], west='pot_s4', east='pot_s4'), part([11, 10, 6], [12, 15, 10], east='pot_s4', west='pot_s4'),
          part([5, 10, 6], [11, 11, 10], up='pot_f', down='pot_f'), part([5, 9, 6], [11, 10, 10], north='pot_b', south='pot_b', east='pot_bs', west='pot_bs', down='pot_f'),
          # iron rim, spout, stubs of the axle, and the lever that tips it
-         part([4, 15, 4], [12, 16, 6], north='rim', south='rim', up='rim_t', down='rim_t', east='rim_e', west='rim_e'), part([4, 15, 10], [12, 16, 12], north='rim', south='rim', up='rim_t', down='rim_t', east='rim_e', west='rim_e'),
+         *[part([x, 15, 4], [x + 3, 16, 6], north='rim3', south='rim3', up='rim_t3', down='rim_t3', east='rim_e', west='rim_e') for x in (4, 9)],      # the gap between them is the spout
+         part([4, 15, 10], [12, 16, 12], north='rim', south='rim', up='rim_t', down='rim_t', east='rim_e', west='rim_e'),
          part([4, 15, 6], [5, 16, 10], west='rim_s', east='rim_s', up='rim_st'), part([11, 15, 6], [12, 16, 10], east='rim_s', west='rim_s', up='rim_st'),
          part([6, 14, 2], [10, 15, 5], north='lip', up='lip_t3', down='lip_t3', east='lip_s3', west='lip_s3'),
          part([6, 15, 2], [7, 16, 4], north='cheek', west='cheek_s', east='cheek_s', up='cheek_t'), part([9, 15, 2], [10, 16, 4], north='cheek', west='cheek_s', east='cheek_s', up='cheek_t'),
@@ -82,7 +83,7 @@ def pot():
          part([15, 13, 7], [16, 15, 9], east='stub', north='stub1', south='stub1', up='stub1u', down='stub1u'),
          part([15, 14, 9], [16, 15, 14], east='lever_h', west='lever_h', up='lever_u', down='lever_u'), part([15, 13.5, 14], [16, 15.5, 17], east='grip_h', west='grip_h', north='grip_n', south='grip_n', up='grip_u', down='grip_u')]
     return e
-G.update({'m5': ["F", "5", "D", "C", "B"], 'pot_s4': ["FEDC", "5443", "EDCB", "DCCB", "CBBA"], 'lip_t3': ["4334", "4224", "4224"], 'lip_s3': ["543"],
+G.update({'m5': ["F", "5", "D", "C", "B"], 'pot_s4': ["FEDC", "5443", "EDCB", "DCCB", "CBBA"], 'lip_t3': ["4334", "4224", "4224"], 'lip_s3': ["543"], 'rim3': ["655"], 'rim_t3': ["656", "544"],
           'stub1': ["5", "3"], 'stub1u': ["5", "4"], 'lever_h': ["65545"], 'lever_u': ["6", "5", "5", "4", "5"], 'grip_h': ["XWV", "VVU"], 'grip_n': ["W", "U"], 'grip_u': ["X", "W", "V"]})
 for k in ('pot_s', 'pot_in', 'pot_ins', 'lip_t', 'lip_s', 'lever', 'grip', 'grip_e', 'mould_w', 'plinth_t', 'cast_f'): G.pop(k)
 
@@ -91,11 +92,13 @@ def write(A):
     im, at = pack(G, pal=INK); im.save(f'{A}/textures/block/alloy_crucible.png')
     M = lambda els, **k: model([(e, 0) for e in els], at, 'aof_industry:block/alloy_crucible', 'minecraft:block/bricks', **k)
     save(f'{A}/models/block/alloy_crucible.json', M(base(False))); save(f'{A}/models/block/alloy_crucible_on.json', M(base(True))); save(f'{A}/models/block/alloy_crucible_pot.json', M(pot()))
-    save(f'{A}/models/block/alloy_crucible_melt.json', M([part([5, 14, 6], [11, 14, 10], up='melt')]))
-    save(f'{A}/models/block/alloy_crucible_stream.json', M([part([7, 0, 0], [9, 4, 1], north='stream', south='stream', east='stream1', west='stream1')]))
-    save(f'{A}/models/block/alloy_crucible_cast.json', M([part([5, 7, 1], [11, 8.5, 4], up='cast')]))
+    save(f'{A}/models/block/alloy_crucible_melt.json', M([part([5, 14, 6], [11, 14, 10], up='melt')], tint=True))
+    save(f'{A}/models/block/alloy_crucible_stream.json', M([part([7, 0, 0], [9, 4, 1], north='stream', south='stream', east='stream1', west='stream1')], tint=True))
+    save(f'{A}/models/block/alloy_crucible_flow.json', M([part([7, 15, 2], [9, 15.5, 6], up='flow', north='stream1h', east='flow_s', west='flow_s')], tint=True))      # along the spout
+    save(f'{A}/models/block/alloy_crucible_cast.json', M([part([5, 7, 1], [11, 8.5, 4], up='cast')], tint=True))
     save(f'{A}/models/item/alloy_crucible.json', M(base(False) + pot(), display={'gui': {'rotation': [25, 210, 0], 'translation': [0, -.5, 0], 'scale': [.58] * 3}}))
-    items(A)
+    items(A); state(A)
+G['stream1h'] = ["PQ"]
 G['stream1'] = ["P", "O", "P", "O"]
 
 # ---- steel: the approved ingot and plate, cold blue-grey, marked by folding: two wavering lines across the top
@@ -119,4 +122,8 @@ def items(A):
             if g.getpixel((x, y))[3]: out.putpixel((x, y), to[g.getpixel((x, y))])
     out.save(f'{A}/textures/item/steel_gear.png')
     for n in ('ingot', 'plate', 'gear'): save(f'{A}/models/item/steel_{n}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'aof_industry:item/steel_{n}'}})
+# blockstate: lit and facing
+def state(A):
+    save(f'{A}/blockstates/alloy_crucible.json', {'variants': {f'facing={d},lit={str(l).lower()}': {'model': 'aof_industry:block/alloy_crucible' + ('_on' if l else ''), **({'y': y} if y else {})}
+         for l in (False, True) for d, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
 if __name__ == '__main__': write(sys.argv[1])

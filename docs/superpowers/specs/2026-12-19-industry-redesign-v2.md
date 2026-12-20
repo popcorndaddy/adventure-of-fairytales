@@ -294,6 +294,8 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
   5 blocks at most, then a **Belt Post**). Belts and posts join Ch 4.
 - **Item Pipes** join the mod: the Artificer's Wrench sets each end to Import or Output, shown by its mouth and a coloured
   band. The Wrench is mainly for pipes and belts, less for machine faces.
+- **Steel** is two metals melted in the crucible, from the Overworld (3 iron + 1 Emberbrass makes 4), with no coal in the
+  recipe. Brimstone isn't part of it.
 
 ## 10. Already built, and what changes for it
 

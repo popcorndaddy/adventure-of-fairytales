@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/block","textures":{"s":"aof_industry:block/alloy_crucible","particle":"minecraft:block/bricks"},"elements":[{"from":[5,14,6],"to":[11,14,10],"faces":{"up":{"texture":"#s","uv":[11.25,3.75,12.75,4.75],"tintindex":0}}}]}

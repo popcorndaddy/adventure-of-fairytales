@@ -1,0 +1,18 @@
+{
+  "type": "aof_industry:pressing",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/steel"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "aof_industry:steel_gear"
+  },
+  "time": 100,
+  "die": {
+    "item": "aof_industry:gear_die"
+  }
+}

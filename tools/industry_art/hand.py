@@ -61,7 +61,7 @@ def quarter(el, k):
 
 def part(fr, to, **faces): return fr, to, {f: (t, 0) for f, t in faces.items()}
 
-def model(els, at, texture, particle, display=None, turned=(), render=None):
+def model(els, at, texture, particle, display=None, turned=(), render=None, tint=False):
     """els: (part, angle about z through the block's middle). Grids named in ``turned`` are drawn lengthways, so they get a
     quarter turn on the top and bottom."""
     out = []
@@ -71,7 +71,7 @@ def model(els, at, texture, particle, display=None, turned=(), render=None):
         e['faces'] = {}
         for f, (t, r) in faces.items():
             if t in turned and f in ('up', 'down'): r = (r + 90) % 360
-            e['faces'][f] = {'texture': '#s', 'uv': at[t], **({'rotation': r} if r else {})}
+            e['faces'][f] = {'texture': '#s', 'uv': at[t], **({'rotation': r} if r else {}), **({'tintindex': 0} if tint else {})}
         out.append(e)
     m = {'parent': 'minecraft:block/block', 'textures': {'s': texture, 'particle': particle}, 'elements': out}
     if render: m['render_type'] = 'minecraft:' + render

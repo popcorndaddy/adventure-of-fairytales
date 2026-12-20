@@ -17,6 +17,7 @@ import java.util.List;
 
 /**
  * One Mechanical Press recipe. The die (or no die) picks the kind of work: crushing, stamping or alloying.
+ * The Alloy Crucible's recipes are the same thing without a die ({@link #crucible()}), under their own type.
  * Container layout used by the press and by tests: slots 0-2 are inputs, slot 3 is the die.
  */
 public final class PressingRecipe implements Recipe<Container> {
@@ -30,15 +31,19 @@ public final class PressingRecipe implements Recipe<Container> {
     private final List<Counted> inputs;
     private final ItemStack result;
     private final int time;
+    private final boolean crucible;
 
-    public PressingRecipe(ResourceLocation id, Ingredient die, List<Counted> inputs, ItemStack result, int time) {
-        this.id = id; this.die = die; this.inputs = List.copyOf(inputs); this.result = result; this.time = time;
+    public PressingRecipe(ResourceLocation id, Ingredient die, List<Counted> inputs, ItemStack result, int time) { this(id, die, inputs, result, time, false); }
+    public PressingRecipe(ResourceLocation id, Ingredient die, List<Counted> inputs, ItemStack result, int time, boolean crucible) {
+        this.crucible = crucible; this.id = id; this.die = die; this.inputs = List.copyOf(inputs); this.result = result; this.time = time;
     }
 
     public Ingredient die() { return die; }
     public List<Counted> inputs() { return inputs; }
     public ItemStack result() { return result; }
     public int time() { return time; }
+    /** An Alloy Crucible recipe, not a press one. */
+    public boolean crucible() { return crucible; }
     public boolean needsDie() { return !die.isEmpty(); }
 
     /**
@@ -84,8 +89,8 @@ public final class PressingRecipe implements Recipe<Container> {
     @Override public boolean canCraftInDimensions(int w, int h) { return true; }
     @Override public ItemStack getResultItem(RegistryAccess access) { return result; }
     @Override public ResourceLocation getId() { return id; }
-    @Override public RecipeSerializer<?> getSerializer() { return Registry.PRESSING_SERIALIZER.get(); }
-    @Override public RecipeType<?> getType() { return Registry.PRESSING.get(); }
+    @Override public RecipeSerializer<?> getSerializer() { return (crucible ? Registry.ALLOYING_SERIALIZER : Registry.PRESSING_SERIALIZER).get(); }
+    @Override public RecipeType<?> getType() { return (crucible ? Registry.ALLOYING : Registry.PRESSING).get(); }
     @Override public boolean isSpecial() { return true; }       // keeps it out of the vanilla recipe book
     @Override public NonNullList<Ingredient> getIngredients() {
         NonNullList<Ingredient> l = NonNullList.create();

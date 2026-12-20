@@ -43,6 +43,7 @@ import java.util.List;
 @mezz.jei.api.JeiPlugin
 public final class IndustryJei implements IModPlugin {
     public static final RecipeType<PressingRecipe> PRESSING = RecipeType.create("aof_industry", "pressing", PressingRecipe.class);
+    public static final RecipeType<PressingRecipe> ALLOYING = RecipeType.create("aof_industry", "alloying", PressingRecipe.class);
     public static final RecipeType<com.aof.industry.anvil.HammeringRecipe> HAMMERING = RecipeType.create("aof_industry", "hammering", com.aof.industry.anvil.HammeringRecipe.class);
 
     @Override public ResourceLocation getPluginUid() { return new ResourceLocation("aof_industry", "jei"); }
@@ -55,13 +56,15 @@ public final class IndustryJei implements IModPlugin {
     }
 
     @Override public void registerCategories(IRecipeCategoryRegistration r) {
-        r.addRecipeCategories(new PressCategory(r.getJeiHelpers().getGuiHelper()));
+        r.addRecipeCategories(new PressCategory(r.getJeiHelpers().getGuiHelper(), PRESSING, Registry.MECHANICAL_PRESS.get(), "jei.aof_industry.pressing"),
+                new PressCategory(r.getJeiHelpers().getGuiHelper(), ALLOYING, Registry.ALLOY_CRUCIBLE.get(), "jei.aof_industry.alloying"));
         r.addRecipeCategories(new HammerCategory(r.getJeiHelpers().getGuiHelper()));
     }
 
     @Override public void registerRecipes(IRecipeRegistration r) {
         var level = Minecraft.getInstance().level;
         if (level != null) r.addRecipes(PRESSING, level.getRecipeManager().getAllRecipesFor(Registry.PRESSING.get()));
+        if (level != null) r.addRecipes(ALLOYING, level.getRecipeManager().getAllRecipesFor(Registry.ALLOYING.get()));
         r.addRecipes(RecipeTypes.CRAFTING, forkExamples());
         r.addRecipes(HAMMERING, hammering(level));
         info(r, Registry.ARTIFICERS_ANVIL.get(), "jei.aof_industry.info.anvil");
@@ -69,6 +72,7 @@ public final class IndustryJei implements IModPlugin {
         info(r, Registry.PARTS_POUCH.get(), "jei.aof_industry.info.pouch");
         info(r, Registry.HAND_CRANK.get(), "jei.aof_industry.info.hand_crank");
         info(r, Registry.WATER_WHEEL.get(), "jei.aof_industry.info.water_wheel");
+        info(r, Registry.ALLOY_CRUCIBLE.get(), "jei.aof_industry.info.crucible");
         info(r, Registry.DRIVE_BELT.get(), "jei.aof_industry.info.drive_belt");
         info(r, Registry.BELT_POST.get(), "jei.aof_industry.info.belt_post");
         info(r, Registry.ITEM_PIPE.get(), "jei.aof_industry.info.item_pipe");
@@ -134,6 +138,7 @@ public final class IndustryJei implements IModPlugin {
 
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration r) {
         for (ItemLike p : presses()) r.addRecipeCatalyst(new ItemStack(p), PRESSING);
+        r.addRecipeCatalyst(new ItemStack(Registry.ALLOY_CRUCIBLE.get()), ALLOYING);
         r.addRecipeCatalyst(new ItemStack(Registry.ARTIFICERS_ANVIL.get()), HAMMERING);
         r.addRecipeCatalyst(new ItemStack(Registry.ARTIFICERS_HAMMER.get()), HAMMERING);
         for (ItemLike s : smelters()) r.addRecipeCatalyst(new ItemStack(s), RecipeTypes.SMELTING);
@@ -144,13 +149,14 @@ public final class IndustryJei implements IModPlugin {
         private final IDrawable icon;
         private final IDrawableAnimated arrow;
         private final IGuiHelper gui;
-        PressCategory(IGuiHelper g) {
-            gui = g;
-            icon = g.createDrawableItemStack(new ItemStack(Registry.MECHANICAL_PRESS.get()));
+        private final RecipeType<PressingRecipe> type; private final String title;
+        PressCategory(IGuiHelper g, RecipeType<PressingRecipe> type, net.minecraft.world.level.ItemLike machine, String title) {
+            gui = g; this.type = type; this.title = title;
+            icon = g.createDrawableItemStack(new ItemStack(machine));
             arrow = g.createAnimatedRecipeArrow(100);
         }
-        @Override public RecipeType<PressingRecipe> getRecipeType() { return PRESSING; }
-        @Override public Component getTitle() { return Component.translatable("jei.aof_industry.pressing"); }
+        @Override public RecipeType<PressingRecipe> getRecipeType() { return type; }
+        @Override public Component getTitle() { return Component.translatable(title); }
         @Override public IDrawable getIcon() { return icon; }
         @Override public int getWidth() { return 140; }
         @Override public int getHeight() { return 46; }
@@ -171,7 +177,7 @@ public final class IndustryJei implements IModPlugin {
             var font = Minecraft.getInstance().font;
             String t = Component.translatable("jei.aof_industry.seconds", String.format("%.1f", r.time() / 20f)).getString();
             g.drawString(font, t, 59, 37, 0xFF808080, false);
-            if (!r.needsDie()) g.drawString(font, Component.translatable("jei.aof_industry.no_die"), 58, 4, 0xFF808080, false);
+            if (!r.needsDie() && !r.crucible()) g.drawString(font, Component.translatable("jei.aof_industry.no_die"), 58, 4, 0xFF808080, false);
         }
     }
 

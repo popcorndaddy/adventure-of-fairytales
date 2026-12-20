@@ -1,0 +1,28 @@
+{
+  "type": "aof_industry:alloying",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/copper"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/gold"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "aof_industry:ember_dust"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "item": "aof_industry:emberbrass_ingot",
+    "count": 4
+  },
+  "time": 400
+}

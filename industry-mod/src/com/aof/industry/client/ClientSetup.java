@@ -19,6 +19,7 @@ public final class ClientSetup {
             MenuScreens.register(Registry.SORTING_CRATE_MENU.get(), CrateScreen::new);
             MenuScreens.register(Registry.POUCH_MENU.get(), PouchScreen::new);
             MenuScreens.register(Registry.BOILER_MENU.get(), BoilerScreen::new);
+            MenuScreens.register(Registry.CRUCIBLE_MENU.get(), CrucibleScreen::new);
         }));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
             e.registerBlockEntityRenderer(Registry.MECHANICAL_PRESS_BE.get(), MachineRenderers.Press::new);
@@ -29,12 +30,14 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(Registry.WATER_WHEEL_BE.get(), WaterWheelRenderer::new);
             e.registerBlockEntityRenderer(Registry.ITEM_PIPE_BE.get(), ItemPipeRenderer::new);
             e.registerBlockEntityRenderer(Registry.BELT_POST_BE.get(), BeltRenderer.Post::new);
+            e.registerBlockEntityRenderer(Registry.ALLOY_CRUCIBLE_BE.get(), CrucibleRenderer::new);
         });
         modBus.addListener((ModelEvent.RegisterAdditional e) -> {
             e.register(MachineRenderers.PRESS_HEAD);
             e.register(HandCrankRenderer.ARM);
             e.register(WaterWheelRenderer.WHEEL);
             e.register(BeltRenderer.PULLEY);
+            for (var m : new net.minecraft.resources.ResourceLocation[]{CrucibleRenderer.POT, CrucibleRenderer.MELT, CrucibleRenderer.FLOW, CrucibleRenderer.STREAM, CrucibleRenderer.CAST}) e.register(m);
             for (var m : new net.minecraft.resources.ResourceLocation[]{BeltRenderer.BRACKET, BeltRenderer.BRACKET_TOP, BeltRenderer.FORK_BAR, BeltRenderer.FORK_ARM, BeltRenderer.FORK_ARM_TALL}) e.register(m);
             e.register(MachineRenderers.PRESS_WHEEL);
             e.register(MachineRenderers.SMELTER_GEAR);

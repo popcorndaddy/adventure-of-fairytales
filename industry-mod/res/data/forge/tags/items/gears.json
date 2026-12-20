@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "#forge:gears/emberbrass"
+    "#forge:gears/emberbrass",
+    "#forge:gears/steel"
   ]
 }

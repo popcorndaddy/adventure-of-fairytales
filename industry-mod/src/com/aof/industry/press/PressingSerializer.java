@@ -15,12 +15,15 @@ import java.util.List;
 
 /**
  * JSON: {"type":"aof_industry:pressing", "die":{ingredient} (optional), "inputs":[{"ingredient":{...},"count":2}, ...],
- *        "result":{"item":"...","count":2}, "time":100}
+ *        "result":{"item":"...","count":2}, "time":100}. The Alloy Crucible's "aof_industry:alloying" is the same without a die.
  */
 public final class PressingSerializer implements RecipeSerializer<PressingRecipe> {
+    private final boolean crucible;
+    public PressingSerializer(boolean crucible) { this.crucible = crucible; }
+
     @Override
     public PressingRecipe fromJson(ResourceLocation id, JsonObject json) {
-        Ingredient die = json.has("die") ? Ingredient.fromJson(json.get("die")) : Ingredient.EMPTY;
+        Ingredient die = !crucible && json.has("die") ? Ingredient.fromJson(json.get("die")) : Ingredient.EMPTY;
         List<PressingRecipe.Counted> inputs = new ArrayList<>();
         for (JsonElement e : GsonHelper.getAsJsonArray(json, "inputs")) {
             JsonObject o = e.getAsJsonObject();
@@ -28,7 +31,7 @@ public final class PressingSerializer implements RecipeSerializer<PressingRecipe
         }
         if (inputs.isEmpty() || inputs.size() > 3) throw new IllegalArgumentException("pressing recipe " + id + ": 1 to 3 inputs");
         ItemStack result = ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(json, "result"));
-        return new PressingRecipe(id, die, inputs, result, GsonHelper.getAsInt(json, "time", 100));
+        return new PressingRecipe(id, die, inputs, result, GsonHelper.getAsInt(json, "time", 100), crucible);
     }
 
     @Override
@@ -37,7 +40,7 @@ public final class PressingSerializer implements RecipeSerializer<PressingRecipe
         int n = buf.readVarInt();
         List<PressingRecipe.Counted> inputs = new ArrayList<>();
         for (int i = 0; i < n; i++) inputs.add(new PressingRecipe.Counted(Ingredient.fromNetwork(buf), buf.readVarInt()));
-        return new PressingRecipe(id, die, inputs, buf.readItem(), buf.readVarInt());
+        return new PressingRecipe(id, die, inputs, buf.readItem(), buf.readVarInt(), crucible);
     }
 
     @Override

@@ -1,0 +1,22 @@
+{
+  "type": "aof_industry:alloying",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/iron"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/emberbrass"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "aof_industry:steel_ingot",
+    "count": 4
+  },
+  "time": 400
+}
