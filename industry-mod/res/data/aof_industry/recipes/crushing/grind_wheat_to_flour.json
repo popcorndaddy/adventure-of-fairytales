@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "aof_industry:crushing",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:wheat"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "create:wheat_flour",
+    "count": 2
+  },
+  "time": 40
+}

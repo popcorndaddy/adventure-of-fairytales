@@ -1,0 +1,16 @@
+{
+  "type": "aof_industry:crushing",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:sandstone"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "minecraft:sand",
+    "count": 4
+  },
+  "time": 60
+}

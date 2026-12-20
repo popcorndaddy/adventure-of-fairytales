@@ -1,0 +1,16 @@
+{
+  "type": "aof_industry:crushing",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:pitcher_plant"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "minecraft:cyan_dye",
+    "count": 4
+  },
+  "time": 40
+}

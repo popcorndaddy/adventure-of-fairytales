@@ -1,0 +1,16 @@
+{
+  "type": "aof_industry:crushing",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:clay"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "minecraft:clay_ball",
+    "count": 4
+  },
+  "time": 40
+}

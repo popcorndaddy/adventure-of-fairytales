@@ -1,0 +1,16 @@
+{
+  "type": "aof_industry:crushing",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:glowstone"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "minecraft:glowstone_dust",
+    "count": 4
+  },
+  "time": 60
+}

@@ -1,0 +1,16 @@
+{
+  "type": "aof_industry:crushing",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:bone"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "minecraft:bone_meal",
+    "count": 5
+  },
+  "time": 40
+}

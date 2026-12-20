@@ -1,0 +1,16 @@
+{
+  "type": "aof_industry:crushing",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:wither_rose"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "minecraft:black_dye",
+    "count": 2
+  },
+  "time": 40
+}

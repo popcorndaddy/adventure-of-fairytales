@@ -1,0 +1,16 @@
+{
+  "type": "aof_industry:crushing",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:oxeye_daisy"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "minecraft:light_gray_dye",
+    "count": 2
+  },
+  "time": 40
+}

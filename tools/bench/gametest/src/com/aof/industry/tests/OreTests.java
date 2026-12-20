@@ -58,6 +58,16 @@ public class OreTests {
         h.runAfterDelay(130, () -> { is(got(h, c, Registry.EMBER_DUST.get()) == 2, "got " + c.getItem(OreMachineBlockEntity.OUT)); h.succeed(); });
     }
 
+    /** Owner, 20 Dec: no dead ends. The Crusher grinds everyday things too, for more than the vanilla way gives. */
+    @InGame(ticks = 300)
+    public static void crusherGrindsMoreThanOre(GameTestHelper h) {
+        var c = crusher(h, new ItemStack(Items.BONE, 2), true);
+        for (var i : new Item[]{Items.COBBLESTONE, Items.GRAVEL, Items.BLAZE_ROD, Items.POPPY, Items.WHEAT})
+            is(c.goesWithInputs(new ItemStack(i)), i + " should go into the Crusher");
+        is(!c.goesWithInputs(new ItemStack(Items.DIRT)), "dirt has no grinding");
+        h.runAfterDelay(160, () -> { is(got(h, c, Items.BONE_MEAL) == 10, "2 bones should make 10 bone meal, got " + got(h, c, Items.BONE_MEAL)); h.succeed(); });
+    }
+
     @InGame(ticks = 400)
     public static void crankTurnsTheCrusherWithNoFuel(GameTestHelper h) {
         var c = crusher(h, new ItemStack(Items.RAW_GOLD), false);

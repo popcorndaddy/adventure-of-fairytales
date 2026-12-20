@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "aof_industry:crushing",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:netherrack"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "create:cinder_flour"
+  },
+  "time": 60
+}
