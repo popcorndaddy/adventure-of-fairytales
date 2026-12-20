@@ -53,8 +53,10 @@ The fire's crackle (Minecraft's campfire sounds) under the pack's menu music, a 
 distant wing beat when the dragon passes closest. All follow the game's volume sliders.
 
 ## Layout (redesigned)
-- **Logo:** top centre, the "Adventures of Fairytale" title with a crown, in the pack's book style, glowing softly
-  (drawn for us; Colten's picture is the reference).
+- **Logo (owner, 22:34: not the concept picture's logo):** top centre, close to the installed loading-screen logo
+  (chunky Minecraft-style stone letters, "ADVENTURES OF" over "FAIRYTALE", vines and flowers), re-lit for night:
+  cool moonlit stone with a soft silver rim on the top edges, deep blue shadows, the vines hung with a few tiny
+  glowing lanterns and fireflies, and the flowers purple to match the scene. Hand-drawn pixel art, not a filter.
 - **Buttons:** Singleplayer, Multiplayer, Mods, Options, Quit, plus a small row for Language and Accessibility; on the
   right, over the lake's darker area, styled like the pack's books (parchment and brass). World Host's button
   stays. Other mods' title-screen buttons are kept, not lost.
@@ -73,5 +75,6 @@ distant wing beat when the dragon passes closest. All follow the game's volume s
 3. Each idle action as a frame sheet and GIF; the dragon's flight.
 4. The full screen running on Colten's PC (asked first).
 
-## Open
-- The logo artwork: redraw it in the pack's style from his picture, or use his picture's logo as given.
+## Settled
+- Logo: based on the installed loading-screen logo, re-lit for night (owner, 22:34). Buttons: redesigned (owner liked
+  them).
