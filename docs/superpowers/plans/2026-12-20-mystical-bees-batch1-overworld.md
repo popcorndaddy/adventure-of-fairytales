@@ -180,6 +180,19 @@ and its config line is read (Review Focus 5).
 
 ### Task 7: Recipes in other mods (preview first)
 
+Proposed list (20 Dec, for the owner's OK). Iron's Spells makes its runes from "focus" item tags
+(`irons_spellbooks:<school>_focus`, checked in its 1.20.1 source: ice is Frozen Bone, lightning is Bottle o'
+Lightning, nature is Poisonous Potato), so joining a tag is the smoothest link.
+
+- **Verdant Pollen:** used on a crop it grows two stages; Farmer's Delight Organic Compost (four in place of the tree
+  bark); Ars Nouveau Earth Essence (Imbuement Chamber: source gem with Verdant Pollen on the pedestals); Iron's Spells
+  nature focus.
+- **Glow Wax:** in `forge:wax` (works wherever Productive Bees takes wax); Glow Wax and string make two candles.
+- **Frost Pollen:** Ars Nouveau Water Essence (as above); Iron's Spells ice focus (Ice Runes, ice upgrades).
+- **Storm Pollen:** Ars Nouveau Air Essence (as above); a second Storm Charge recipe (two Storm Pollen, redstone and
+  gunpowder make four), which makes our Stormcharged Arrows.
+- **Storm Essence:** Iron's Spells lightning focus (Lightning Runes, lightning upgrades); the Storm set in phase 5.
+
 One page listing every recipe (Verdant Pollen fertiliser and compost, Ars Nouveau imbuement recipes for Earth, Water
 and Air Essence, Iron's Spells Permafrost Shard and Lightning Rune, Glow Wax candles) with ids checked against the
 installed mods; each recipe carries a `forge:mod_loaded` condition. Built after the owner approves the page.
