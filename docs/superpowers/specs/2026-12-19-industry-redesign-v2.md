@@ -308,6 +308,15 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
 - **Fuel gauge**, upright with tick marks, built into every screen that uses fuel. Hovering over it says in plain words how much
   is left, how fast it burns, what each item takes and how many more it can make.
 - No drive shafts of our own: Create has them.
+- **Ch 7 keeps the conveyor, arm and filter** (owner, 20 Dec), so the mod works without Create and beside it. The conveyor **runs for
+  free**: "it makes things too complicated and less fun any other way". It must look right flat, sloped, straight up, round corners
+  and split in a Y. Proposed, waiting for his OK on the moving preview (`tools/industry_art/conveyor/preview.py`):
+  - One block. Each piece shapes itself to its neighbours; there are no separate corner, slope, lift or splitter blocks. The climbing
+    belt takes the Item Lift's place.
+  - Every piece is one curve from edge to edge, and neighbours meet at the same height and angle. Corners are always flat: a belt
+    climbs or turns in one block, never both.
+  - A Y shares items out in turn. An Item Filter on one way sends only those items there. If one way is full, the other takes them.
+  - Belts can also join: a side belt feeds in where there's a gap, so items never overlap.
 - **The Alloy Crucible and Emberbrass move to Ch 3,** because the first gear needs Emberbrass. Steel stays in Ch 5.
 
 ## 10. Already built, and what changes for it
