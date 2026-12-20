@@ -1,0 +1,246 @@
+> **Status (19 Dec 2026):** DRAFT, waiting for the owner. Written by Main after the owner's brainstorm (19 Dec, 19:41)
+> and his answer (19:54): "i trust your full opinion on this one ... make it work how it makes sense for a player to
+> enjoy and progress through ... do what you feel is right from a game developer, mod developer, and player
+> standpoint." Revises the journey in `2026-12-13-storage-industry-redesign.md` §3–§5 and §7; everything else there
+> (the pillars, §6 release-ready, §9 signature mechanics, §10 dimensions) still stands unless this file says otherwise.
+
+# Storage & Industry, redesign v2: heat, sigils and the Rune Core
+
+## 0. The owner's ideas, and what this design does with each
+
+| Owner's idea (19 Dec) | What this design does |
+|---|---|
+| Fuel and heat are the main power; rotation optional, a bit slower, never required | **Kept, and made the mod's only power idea.** Stage II's water wheels, windmills, shafts and gearboxes are gone. Rotation is an optional input on compatible machines (Create's shafts, or our Hand Crank and Water Wheel), at 75% speed, using no fuel. |
+| Crates become a searchable storage system; Sophisticated compat matters a lot | **Kept, without another network.** Search grows in two steps (a depot's own crates in Ch 5, everything bound to the Core in Ch 13). The Core reads any inventory, so a whole Sophisticated Storage controller counts as one. |
+| A central Rune Core (floating crystals, spell circles, engraved stone, brass, Runesteel) linking storage, machines and orders | **Kept, with three clear jobs** (§5): storage brain, rune power, work orders. It absorbs four planned blocks. |
+| Physical runes from a Rune Table, bound with sneak-right-click, shown on the block, removable | **Kept, called Sigils** so they never clash with Iron's Spells' runes in JEI. Sigils add new behaviour; upgrades stay the numbers. |
+| A Rune Table ritual with floating ingredients and a 3D crafting animation, inspired by Pastel | **Kept, merged with the planned Runic Engraver** (one block). Easy to use: place, strike with your hammer, watch. |
+| Start with ordinary tables, anvils and fuel; then brass and steam; then magical automation; old machines stay useful | **Kept as the five stages** (§2). Old machines stay useful through tiers, upgrades, seasoning and sigil slots. |
+
+## 1. Why these calls (game, mod and player view)
+
+- **One power idea per stage, and only one kind of power.** Heat runs everything. A player never learns a second
+  power system; they learn better ways to make and share heat, then (Stage IV) a way to replace fuel with Resonance.
+- **Don't rebuild what the pack already does well.** Create owns rotation and schematics; Sophisticated Storage owns
+  storage blocks and controllers; Ars Nouveau already has a storage lectern; Ender Storage links chests. We work with
+  all of them and add what none has: sorting (Leafy), machines fed by crates, sigils, and orders.
+- **Pastel-level moments, kept short.** Three ceremonies carry the late game: the Rune Table (Ch 11), awakening the
+  Core (Ch 13) and an order completing (Ch 15). Each is a few seconds, skippable by walking away, and never repeats so
+  often that it becomes a wait.
+- **Fewer, better blocks.** Cuts and merges in §8 remove about 14 planned blocks that copied other mods or vanilla.
+- **Standalone first.** Forge alone runs the whole mod. Create, Tinkers, Ars, Iron's, Sophisticated, JEI and Jade are
+  optional, each loaded only when installed (unchanged from the approved §6).
+
+## 2. The journey: 5 stages, 15 chapters
+
+Each chapter: one goal, at most five new things, one hands-on moment. ✔ = already in the mod.
+
+### Stage I: The Workshop (heat by hand)
+
+| Ch | Goal | New things | Hands-on moment |
+|---|---|---|---|
+| 1. A Proper Bench | Make your first iron plate | ✔ Artificer's Anvil, ✔ hammers, ✔ Wrench, ✔ Parts Pouch, ✔ Journal | Strike on the coals' beat |
+| 2. Fire and Fuel | Smelt a batch with Ember Charge | ✔ Emberstone ore, Ember Dust **hammered on the anvil**, Ember Charge **crafted by hand**, ✔ Hearth Smelter (**iron plates only**), ✔ Sorting Crate | Hammer raw Emberstone into glowing dust |
+| 3. The First Machine | Stamp your first gear | ✔ Mechanical Press and dies, **Hand Crank**, ✔ Emberbrass, ✔ machine upgrades | Crank the press yourself and feel each stroke land |
+
+Recipe changes so the chapters and the game agree: Hearth Smelter = iron plates, a furnace and bricks (no Emberbrass
+plate). Ember Charge = 1 Ember Dust + 1 coal or charcoal, shapeless, makes 2 (the press recipe stays, same ratio).
+Raw Emberstone on the anvil: laid and struck like an ingot (six points, so the beat still halves it), it gives 1
+Ember Dust. The press's Crushing Die gives 2, so the press is the upgrade, not a replacement.
+
+### Stage II: Brass and Steam (shared heat)
+
+| Ch | Goal | New things | Hands-on moment |
+|---|---|---|---|
+| 4. Shared Heat | Run three machines from one fire | Ember Boiler, Brass Heat Pipe, Iron-bound tiers (✔ crate, ✔ smelter, ✔ press), Water Wheel, Create rotation input | Light the boiler: the pipes tick and glow as heat travels |
+| 5. Steel | Pour your first steel ingot | Alloy Crucible, Steel (ingot, plate, gear), depot search across touching crates | Tip the crucible and watch the metal run into the mould |
+| 6. Ore into More | Run one ore through the line | Crusher, Washing Trough, Copper Pipe | One ore becomes a pile of nuggets on its way down |
+| 7. Things Move Themselves | A line that feeds itself | Conveyor Belt, Item Lift, Transfer Arm, Item Filter, Emberbrass tiers and the Workshop Bell | Ring the bell from the line when a batch is done |
+| 8. A Busy Workshop | Automate a part recipe | Assembler (learns from your anvil and crafting), Mixing Vat, Stock Keeper, Reclaimer | Show the Assembler a part once and watch it copy you |
+
+### Stage III: Resonance (go exploring)
+
+| Ch | Goal | New things | Hands-on moment |
+|---|---|---|---|
+| 9. Something Hums | Find a Resonance pocket | Dowsing Rod, Resonance pockets and crystals, Inspector's Monocle, Portable Crate | The rod swings harder as you get close; the cave hums |
+| 10. Holding the Hum | Store Resonance | Resonance Collector, Resonance Phial, ✔ Moonsilver tiers and channels, Magnet Gauntlet | The collector's crystal brightens as it fills |
+
+### Stage IV: Sigils (old machines learn new tricks)
+
+| Ch | Goal | New things | Hands-on moment |
+|---|---|---|---|
+| 11. The Rune Table | Bind your first sigil | Runesteel, Rune Table, Blank Sigil, sigils: Kindling, Reach, Ward, Quiet | The ritual: stones lift, ingredients spiral in, the glyph is drawn in light |
+| 12. Hands Without Hands | Move items with no belts | Arcane Anchor, Floating Grasper, Flow sigil, Runesteel Wrench (the wrench learns to bind), Wisp Lantern | A floating hand carries items between anchors |
+
+### Stage V: The Rune Core (the workshop wakes)
+
+| Ch | Goal | New things | Hands-on moment |
+|---|---|---|---|
+| 13. The Core Awakens | Awaken a Rune Core | Rune Core (multiblock), Core Key, Binding sigil, Awakened crate tier, Core search | The awakening: rings unfold, crystals rise, the Core lights every bound block |
+| 14. The Arcane Quarry | Mine a region you chose | Quarry Core and anchors, Surveyor's Rod, Overflow Grate | Floating pickaxes fly out, strike, and bring the ore home |
+| 15. Work Orders | Have the workshop fill an order by itself | Artificer's Logbook orders, Echo sigil, Artificer's Plaques | Ring of light around every machine on the order; the bell when it's done |
+
+## 3. Power: heat, with rotation as an option
+
+- **Stage I:** every machine has its own firebox and burns its own fuel (as today). Ember Charge burns 15x coal.
+- **Stage II, Ember Boiler:** burns fuel and heats our machines touching it, plus any machine joined to it by Brass
+  Heat Pipes (up to 6 machines, 16 blocks of pipe). Shared heat uses **20% less fuel** than each machine burning its
+  own: the reason to build it. Machines without heat simply wait; nothing breaks.
+- **Rotation (optional):** the press, Crusher, Mixing Vat and Assembler accept rotation on any face set to "in".
+  - **Speed:** 75% of fuelled speed, no fuel. Heat and rotation don't stack; the machine uses whichever is faster.
+  - **Hand Crank (Ch 3):** right-click and hold to turn; one press stroke per few turns. Fun at the start, never
+    needed later.
+  - **Water Wheel (Ch 4):** one block on running water, turns only the machine it touches. Slow and free.
+  - **Create (optional compat):** a Create shaft into the machine counts as rotation; it asks Create for a small,
+    fixed stress cost (configurable), and needs a minimum speed. No Create, no change.
+- **Stage IV, Kindling sigil:** a machine with it runs on Resonance from a Collector or the Core instead of fuel.
+- **Config:** every number above is a server setting, and rotation input can be turned off.
+
+## 4. Sigils and the Rune Table
+
+### Sigils (replace the planned "rune plates")
+- **Rule:** upgrades change numbers (speed, fuel, output, reach of pickup). **Sigils add a new behaviour.** No sigil
+  repeats an upgrade.
+- **Slots:** a machine or crate has sigil slots by tier: base 1, Iron-bound 2, Emberbrass 3, Moonsilver 4,
+  Awakened 5. This is how your first machines stay worth keeping.
+- **Binding:** hold a sigil and sneak-right-click a face of our block: the glyph is drawn onto that face in light
+  (about one second), then stays as a softly glowing mark in the sigil's colour. The sigil item is used up.
+- **Removing:** sneak-right-click with an empty hand takes off the last sigil you added and gives it back whole.
+  Nothing is ever lost (approved anti-goal: nothing punishes).
+- **What you see:** the glowing marks on the block; Jade and the Monocle list them; the Wrench shows the free slots.
+
+| Sigil | Ch | What it does | Limits |
+|---|---|---|---|
+| Kindling (ember orange) | 11 | Runs the machine on Resonance instead of fuel | Draws Resonance; stops when the supply is empty |
+| Reach (sky blue) | 11 | The machine feeds from crates up to 8 blocks away, not only touching ones | Still counts against each crate's feed limit |
+| Ward (pale gold) | 11 | Explosions, mobs and other players (on servers) can't break it or take from it | Owner and team only |
+| Quiet (soft grey) | 11 | No sounds or particles from this block | Cosmetic |
+| Flow (teal) | 12 | Sends finished items to a bound crate or anchor anywhere within 32 blocks | One target |
+| Binding (violet) | 13 | Joins the block to the Core: its storage is searchable, and orders can use it | Within the Core's range |
+| Echo (silver) | 15 | 10% chance of one extra result on part recipes (plates, gears, wire, springs) | Never on ore, dust or ingots; one Echo per machine |
+
+### The Rune Table (merges the planned Runic Engraver)
+- **Use, in three steps:** right-click ingredients onto it (up to 6; they float in a slow ring); right-click a Blank
+  Sigil or Runesteel onto the centre; strike it with your hammer.
+- **The ceremony (about 4 seconds), planned beat by beat under `docs/animation-directive.md`:**
+  1. Anticipation: the table's engraved stone ring lifts a hand's width and begins to turn; the ring's glyphs light one
+     by one.
+  2. Action: the ingredients leave their orbit and spiral inward, each dissolving into a ribbon of its own colour.
+  3. Peak: the ribbons meet above the centre; the sigil's glyph is drawn line by line in light; a soft chime rises.
+  4. Follow-through: a flash, the ring settles back with a stone-on-stone thud, sparks drift down.
+  5. Recovery: the finished item hovers, turning slowly, until you take it.
+- **Cost:** most sigils need a Resonance Phial (or a Collector or Core nearby) as well as their ingredients. Better
+  sigils need things found by exploring (Resonance crystals, Moonsilver, and items from other dimensions, per the
+  approved §10).
+- **Automation:** hoppers can fill it and take from it; a redstone pulse strikes instead of the hammer.
+- **Iron's Spells (optional):** a Blank Runestone can stand in for a Blank Sigil, and Iron's Arcane Essence is an
+  alternative ingredient in the higher sigils.
+
+## 5. The Rune Core
+
+### What it does (three jobs, nothing vague)
+1. **Storage brain.** Search, take and put away across everything bound to it, in one screen: our crates and any
+   container bound with the Runesteel Wrench (vanilla chests, barrels, other mods' storage, and a whole Sophisticated
+   Storage controller as one inventory). Items moved by the Core travel as little streams of light between blocks.
+2. **Rune power.** Sigils on blocks within the Core's range draw from it. Outside its range they dim and stop
+   working, so where you build your Core matters. Kindling machines in range need no fuel at all.
+3. **Work orders.** The approved Ch 15 finale ("64 steel gears"): the Core picks machines and materials it can
+   reach, and the bell rings when the order is done. It never makes anything from nothing (approved §9.3).
+
+### Range, tiers and limits
+- **Range:** 24 blocks at first; each Resonance Crystal pylon added to the multiblock adds 8 (4 pylons, 56 at most).
+- **Bound blocks:** up to 64, plus 16 per pylon. Every number is a server setting.
+- **Orders:** 3 at once, 5 with all four pylons.
+- **One Core per player or team** (setting), so it stays the heart of a base, not a spam block.
+
+### The multiblock (the Doctor Strange and Doctor Doom feeling, in our own shapes)
+- A 5x5 engraved base of Runesteel-banded stone; four brass pylons at the corners, each holding a floating crystal; in
+  the centre, the Core crystal floating above three nested rings of glyphs, turning at different speeds and angles.
+- **Its own symbols only**: our glyph set, our colours (violet light, brass, deep green-black stone). No shapes
+  from the films or comics, no masks, no copied mandalas.
+- **Awakening (once, Ch 13):** rings unfold from the floor, crystals rise into place, a pulse runs out along every
+  bound block, then the Core settles into a slow idle turn. The journal's Ch 13 plaque arrives with it.
+
+### Portable access
+- **Core Key:** opens the Core's screen within the Core's range; a Moonsilver Core Key works anywhere in the same
+  dimension.
+- **Sophisticated Backpacks:** a Core Key can live in a backpack and still works from there. A dedicated backpack
+  upgrade is a later, optional idea (it depends on their mod's code staying stable).
+- **Multiplayer:** a Core belongs to its owner's team; others can't open it, its Key, or its bound storage
+  (Ward-style protection), and on servers a Key only works for its team.
+
+## 6. Storage across the whole game
+
+| When | What you get |
+|---|---|
+| Ch 2 | Sorting Crate: Leafy's inbox; machines touching it are fed (approved §9.3) |
+| Ch 5 | Iron-bound depot: touching crates share space, and the crate screen gets a **search box across the depot** |
+| Ch 7 | Emberbrass crates: belts, lifts and arms feed them; they pick up dropped items |
+| Ch 10 | Moonsilver channels: linked crates at a distance (✔ already in the mod) |
+| Ch 13 | The Core: search everything bound, Core Key, streams of light |
+
+- **Sophisticated Storage and Backpacks:** works from day one: hoppers, the Wrench's faces and Leafy already use
+  the standard item interface their blocks offer; the Core binds a Sophisticated controller as one inventory; a
+  backpack can feed a crate. Nothing in our mod needs their code, so updates on their side can't break ours.
+- **Ender Storage, Ars's Storage Lectern:** left as they are. Ours is for a workshop that sorts and fills orders.
+
+## 7. Other mods (all optional)
+
+| Mod | What we do |
+|---|---|
+| Create | Rotation input (§3); our crushing and pressing shown in JEI next to Create's; Create's iron sheet counts as our iron plate (✔ today) |
+| Tinkers' Construct | Our metals melt and cast in the smeltery (Emberbrass, Moonsilver, Steel, Runesteel); Runesteel as a tool material later, data only |
+| Iron's Spells | Blank Runestone and Arcane Essence as alternative sigil ingredients (§4) |
+| Ars Nouveau | No overlap by design; Source and Resonance stay separate |
+| Sophisticated Storage/Backpacks | §6 |
+| JEI, Jade | Every recipe, ritual and sigil in JEI; Jade shows sigils, heat and seasoning |
+
+## 8. Cuts and merges (from the approved 13 Dec catalogue)
+
+| Change | Why |
+|---|---|
+| Cut: Windmill Sails, shafts, gearbox and clutch, Belt Pulley, Ember Engine (as rotation) | Rotation is optional now; Create does networks far better. The Ember Engine's job goes to the Ember Boiler (heat). |
+| Cut: Kiln | Vanilla's smoker and blast furnace already do it |
+| Cut: Oil Can | A maintenance chore; seasoning already rewards using old machines |
+| Cut: Component Cabinet, Bulk Bin, Grain Silo | The Parts Pouch, Sophisticated Storage and crates cover them |
+| Cut: Chute (and its filter) | Hoppers with Wrench faces do it; the Item Filter moves to belts and arms |
+| Cut: Cutting Mill, Resonant Purifier, late Crusher | Each repeated another machine's job with bigger numbers |
+| Cut: Blueprint Scribe, Blueprints, Construction Engine | Create's schematics and Schematicannon already do it, better |
+| Cut: Steel tools | Tinkers and the pack's other tools cover them; steel stays a material |
+| Merge: Runic Engraver into the Rune Table | One ritual block |
+| Merge: Awakening Core, Arcane Atelier, Runic Distributor, Resonance Reservoir into the Rune Core | One heart for the late game |
+| Merge: Binding Tool into the Runesteel Wrench | The Wrench grows up instead of a new tool |
+| Rename: rune plates to Sigils | Iron's Spells already has items called runes |
+
+Counts after this (approximate): 14 machines, 12 storage and logistics, 10 magic, 12 tools, the 30 decoration
+families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogue, and every piece has a clear job.
+
+## 9. Fun without overwhelming the average player
+
+- Five new things a chapter at most; the journal shows the current chapter's goal in one line.
+- Nothing is locked; each chapter's key material needs the machine before it, and the journal says what's missing.
+- No new power types after Stage I; Stage IV's sigils are "give an old friend a trick", not a new system to learn.
+- Late game is shown, not read: ceremonies, streams of light, glowing glyphs, the bell.
+- Every effect has a client setting (reduced effects), and the Quiet sigil silences any one block.
+
+## 10. Already built, and what changes for it
+
+- **Chapter 1** (branch `main-session/industry-ch1`): built, unchanged.
+- **Recipes to change for Ch 2:** Hearth Smelter (no Emberbrass plate); Ember Charge by hand; Ember Dust on the anvil.
+- **Journal:** chapters follow §2 exactly; pages are written as each chapter is built (owner, 19 Dec: the book can
+  wait until the items are done).
+- **Old worlds:** every existing block, item and id stays; existing machines gain sigil slots with none filled.
+
+## 11. Build order and testing (owner, 19 Dec: no one gets this until it is all done and tested properly)
+
+| Phase | Builds | Proof before moving on |
+|---|---|---|
+| B1 | Stage I complete: Ch 2 recipe changes and anvil crushing, Hand Crank | Bench scenarios; unit tests for the rules; owner plays a new world from nothing to a stamped gear |
+| C | Stage II: Boiler and heat pipes, rotation input (and Create compat), Crucible and steel, Crusher and trough, belts, lifts, arms, filter, Assembler, Vat, Stock Keeper, Reclaimer, depot search | Bench throughput and fuel numbers; owner's PC |
+| E | Stage III: pockets, rod, monocle, collector, phials, magnet, portable crate | Bench; owner's PC |
+| F | Stage IV: Runesteel, Rune Table and ceremony, sigils, anchors and grasper, Runesteel Wrench | Ceremony previewed as frames and approved first; bench; multiplayer check |
+| G | Stage V: the Core, Key, quarry, orders, plaques | Core never duplicates items; quarry stays in its region; owner's PC, single and multiplayer |
+| H | Journal pages for every chapter, decoration families, compat pass (Create, Tinkers, Iron's, Sophisticated) | JEI with and without each mod |
+| I | Release | Full playthrough on the owner's PC; the approved §6 checklist |
+
+Nothing is released, installed for players or merged to `main` until phase I is approved.
