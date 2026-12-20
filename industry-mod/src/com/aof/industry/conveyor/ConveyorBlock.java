@@ -129,6 +129,19 @@ public class ConveyorBlock extends BaseEntityBlock {
     @Override public InteractionResult use(BlockState s, Level l, BlockPos p, Player player, InteractionHand hand, BlockHitResult hit) {
         ItemStack held = player.getItemInHand(hand);
         if (hand != InteractionHand.MAIN_HAND || held.is(asItem()) || !(l.getBlockEntity(p) instanceof ConveyorBlockEntity be)) return InteractionResult.PASS;
+        if (held.is(Registry.ITEM_FILTER.get()) && be.filter() == null) {                 // clip a filter on at the belt's start
+            if (!flat(s.getValue(SHAPE))) { if (!l.isClientSide) player.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.aof_industry.filter.flat"), true); return InteractionResult.sidedSuccess(l.isClientSide); }
+            if (!l.isClientSide) { be.setFilter(new com.aof.industry.filter.ItemFilter()); com.aof.industry.filter.FilterUse.clipOn(l, p, player, held); }
+            return InteractionResult.sidedSuccess(l.isClientSide);
+        }
+        if (be.filter() != null && onGate(be, hit.getLocation()) && (!held.isEmpty() || player.isShiftKeyDown())) {
+            if (!l.isClientSide) {
+                var done = com.aof.industry.filter.FilterUse.click(be.filter(), player, held);
+                if (done == com.aof.industry.filter.FilterUse.Done.TAKEN_OFF) { be.setFilter(null); com.aof.industry.filter.FilterUse.giveBack(player); } else be.filterChanged();
+                com.aof.industry.filter.FilterUse.sound(l, p, done);
+            }
+            return InteractionResult.sidedSuccess(l.isClientSide);
+        }
         if (held.isEmpty()) {
             if (be.rides().isEmpty()) return InteractionResult.PASS;
             if (!l.isClientSide) { player.getInventory().placeItemBackInInventory(be.take(be.nearest(hit.getLocation()))); l.playSound(null, p, net.minecraft.sounds.SoundEvents.ITEM_PICKUP, net.minecraft.sounds.SoundSource.BLOCKS, 0.2f, 1.4f); }
@@ -180,7 +193,20 @@ public class ConveyorBlock extends BaseEntityBlock {
     }
     @Override public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
         int i = s.getValue(SHAPE) * 4 + s.getValue(FACING).get2DDataValue();
+        VoxelShape b = BOX[i] == null ? BOX[i] = shape(s.getValue(SHAPE), s.getValue(FACING)) : BOX[i];
+        return l.getBlockEntity(p) instanceof ConveyorBlockEntity be && be.filter() != null ? Shapes.or(b, GATE[be.gateSide().get2DDataValue()]) : b;
+    }
+    @Override public VoxelShape getCollisionShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+        int i = s.getValue(SHAPE) * 4 + s.getValue(FACING).get2DDataValue();
         return BOX[i] == null ? BOX[i] = shape(s.getValue(SHAPE), s.getValue(FACING)) : BOX[i];
+    }
+    /** The filter's gate, standing over the edge items come in by (south, west, north, east). */
+    private static final VoxelShape[] GATE = {Block.box(0, 6, 13, 16, 16, 16), Block.box(0, 6, 0, 3, 16, 16), Block.box(0, 6, 0, 16, 16, 3), Block.box(13, 6, 0, 16, 16, 16)};
+    /** Whether a click at {@code hit} is on the gate: near the edge it stands over, or up among its posts. */
+    static boolean onGate(ConveyorBlockEntity be, Vec3 hit) {
+        Direction d = be.gateSide(); Vec3 c = Vec3.atCenterOf(be.getBlockPos());
+        double toEdge = 0.5 - ((hit.x - c.x) * d.getStepX() + (hit.z - c.z) * d.getStepZ());
+        return toEdge < 0.25 || hit.y - be.getBlockPos().getY() > 0.55;
     }
     /** A slope reaches into the block above, like a fence: without this nobody on its upper half would count as standing on it. */
     @Override public boolean collisionExtendsVertically(BlockState s, BlockGetter l, BlockPos p, Entity e) { return slopeUp(s.getValue(SHAPE)) || slopeDown(s.getValue(SHAPE)); }

@@ -45,6 +45,14 @@ public final class ConveyorBlockEntity extends BlockEntity {
     private int turn, lastIn = -1;
     private List<ConveyorRules.Exit> exits; private BlockState exitsFor; private long exitsAt;
     private LazyOptional<IItemHandler> handler = LazyOptional.of(Slots::new);
+    /** An Item Filter clipped on at the belt's start, or null. Only what it allows comes onto this belt from the one before. */
+    private com.aof.industry.filter.ItemFilter filter;
+    public com.aof.industry.filter.ItemFilter filter() { return filter; }
+    public void setFilter(com.aof.industry.filter.ItemFilter f) { filter = f; sync(); }
+    /** Where the filter's gate stands: the edge items come in over. */
+    public Direction gateSide() { return ConveyorRules.side(facing(), firstIn(shape())); }
+    /** The filter changed: tell the clients. */
+    public void filterChanged() { sync(); }
 
     public ConveyorBlockEntity(BlockPos p, BlockState s) { super(Registry.CONVEYOR_BE.get(), p, s); }
     public List<Ride> rides() { return rides; }
@@ -84,11 +92,15 @@ public final class ConveyorBlockEntity extends BlockEntity {
     /** A split takes turns; a way that's full, or has one waiting on it already, is passed over. */
     private boolean choose(Ride r) {
         var out = exits();
-        for (int k = 0; k < out.size(); k++) {
-            var e = out.get((turn + k) % out.size()); var next = at(e.pos());
-            if (next == null || next.full() || rides.stream().anyMatch(o -> o != r && o.to == e.side())) continue;
-            r.to = e.side(); turn = (turn + k + 1) % out.size();
-            return true;
+        for (int pass = 0; pass < 2; pass++) {                                 // first a way whose filter names it, then any way that lets it on
+            if (pass == 1) for (var e : out) { var next = at(e.pos()); if (next != null && next.filter != null && next.filter.names(r.stack) && next.rides.size() < MOST) return false; }   // its way is only busy, not full: wait for it
+            for (int k = 0; k < out.size(); k++) {
+                var e = out.get((turn + k) % out.size()); var next = at(e.pos());
+                if (next == null || next.full() || rides.stream().anyMatch(o -> o != r && o.to == e.side())) continue;
+                if (pass == 0 ? next.filter == null || !next.filter.names(r.stack) : next.filter != null && !next.filter.allows(r.stack)) continue;
+                r.to = e.side(); turn = (turn + k + 1) % out.size();
+                return true;
+            }
         }
         return false;
     }
@@ -125,7 +137,7 @@ public final class ConveyorBlockEntity extends BlockEntity {
     private boolean full() { return rides.size() >= MOST || !rides.isEmpty() && rides.get(rides.size() - 1).pos < GAP; }
     private boolean enter(Ride r, Direction move, long now) {
         int s = shape(), from = move.getAxis().isVertical() || !flat(s) ? BACK : ConveyorRules.side(facing(), move.getOpposite());
-        if (full() || Integer.bitCount(in(s)) > 1 && !turnOf(from)) return false;
+        if (full() || filter != null && !filter.allows(r.stack) || Integer.bitCount(in(s)) > 1 && !turnOf(from)) return false;
         r.pos = 0; r.from = from; r.to = splits(s) ? -1 : firstOut(s); r.last = r.since = now; r.moved = true; lastIn = from;
         rides.add(r); setChanged();
         return true;
@@ -160,7 +172,10 @@ public final class ConveyorBlockEntity extends BlockEntity {
         for (int i = 0; i < rides.size(); i++) { Ride r = rides.get(i); double u = path(r).nearest(q[0], (at.y - worldPosition.getY()) * 16, q[1]), d = Math.abs(u - r.pos); if (d < best) { best = d; n = i; } }
         return n;
     }
-    void spill() { if (level != null && !level.isClientSide) for (Ride r : rides) Block.popResource(level, worldPosition, r.stack); rides.clear(); }
+    void spill() {
+        if (level != null && !level.isClientSide) { for (Ride r : rides) Block.popResource(level, worldPosition, r.stack); if (filter != null) Block.popResource(level, worldPosition, new ItemStack(com.aof.industry.Registry.ITEM_FILTER.get())); }
+        rides.clear(); filter = null;
+    }
     public BeltPath path(Ride r) {
         int s = shape();
         return of(s, hasIn(s, r.from) ? r.from : firstIn(s), hasOut(s, r.to) ? r.to : firstOut(s));
@@ -192,12 +207,14 @@ public final class ConveyorBlockEntity extends BlockEntity {
         ListTag l = new ListTag();
         for (Ride r : rides) { CompoundTag c = r.stack.save(new CompoundTag()); c.putInt("Ride", r.id); c.putByte("Pos", (byte) r.pos); c.putByte("From", (byte) r.from); c.putByte("To", (byte) r.to); l.add(c); }
         t.put("Rides", l); t.putByte("Turn", (byte) turn); t.putByte("LastIn", (byte) lastIn);
+        if (filter != null) t.put("Filter", filter.save());
     }
     @Override public void load(CompoundTag t) {
         super.load(t);
         List<Ride> told = new ArrayList<>();
         for (Tag x : t.getList("Rides", Tag.TAG_COMPOUND)) { CompoundTag c = (CompoundTag) x; ItemStack s = ItemStack.of(c); if (!s.isEmpty()) told.add(new Ride(c.getInt("Ride"), s, c.getByte("Pos"), c.getByte("From"), c.getByte("To"))); }
         turn = t.getByte("Turn"); lastIn = t.contains("LastIn") ? t.getByte("LastIn") : -1;
+        filter = t.contains("Filter") ? com.aof.industry.filter.ItemFilter.load(t.getList("Filter", Tag.TAG_STRING)) : null;
         if (level != null && level.isClientSide) told = agree(told);
         rides.clear(); rides.addAll(told);
     }

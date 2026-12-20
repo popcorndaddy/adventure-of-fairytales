@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" E ", "PBP"],
+  "key": {
+    "E": {"tag": "forge:plates/emberbrass"},
+    "P": {"tag": "forge:plates/iron"},
+    "B": {"item": "minecraft:iron_bars"}
+  },
+  "result": {"item": "aof_industry:item_filter", "count": 2}
+}

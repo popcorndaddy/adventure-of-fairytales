@@ -17,3 +17,15 @@ for y, r in enumerate(ROWS):
     for x, c in enumerate(r):
         if c != '.': im.putpixel((x, y), tuple(int(P[c][i:i + 2], 16) for i in (0, 2, 4)) + (255,))
 im.save(sys.argv[1])
+
+# the item icon: the gate seen from the front, two items on its plate
+ICON = ["................", "..ji........ji..", "..hg........hg..", "..545554555455..", "..433333333334..", "..3kkkkkkkkkk3..",
+        "..4km66mmjimk4..", "..3km56mmihmk3..", "..4kmmmmmmmmk4..", "..3kkkkkkkkkk3..", "..233343334332..", "..45........45..",
+        "..34........34..", "..45........45..", "..34........34..", ".2332......2332."]
+assert all(len(r) == 16 for r in ICON) and len(ICON) == 16
+if len(sys.argv) > 2:
+    im = Image.new("RGBA", (16, 16))
+    for y, r in enumerate(ICON):
+        for x, c in enumerate(r):
+            if c != '.': im.putpixel((x, y), tuple(int(P[c][i:i + 2], 16) for i in (0, 2, 4)) + (255,))
+    im.save(sys.argv[2])

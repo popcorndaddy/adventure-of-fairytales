@@ -39,6 +39,7 @@ public final class ConveyorRenderer implements BlockEntityRenderer<ConveyorBlock
                 }
             }
         }
+        if (be.filter() != null) FilterRenderer.gate(ps, buf, be.getBlockState(), be.gateSide(), be.filter(), level.getGameTime(), light, overlay);
         if (be.rides().isEmpty()) return;
         var items = Minecraft.getInstance().getItemRenderer();
         ps.pushPose();

@@ -237,5 +237,12 @@
   "jei.aof_industry.brushing_finds": "Brushing Finds",
   "jei.aof_industry.chance": "%s%% chance",
   "jei.aof_industry.chance_any": "%s%% chance (one of these)",
-  "jei.aof_industry.brushing_note": "Per crushed ore brushed"
+  "jei.aof_industry.brushing_note": "Per crushed ore brushed",
+  "item.aof_industry.item_filter": "Item Filter",
+  "message.aof_industry.filter.full": "This filter already holds 9 items",
+  "message.aof_industry.filter.already": "This filter already has that item",
+  "message.aof_industry.filter.flat": "Filters clip onto flat belts only",
+  "tooltip.aof_industry.filter.empty": "Filter: empty (lets everything through)",
+  "tooltip.aof_industry.filter.allows": "Filter allows:",
+  "jei.aof_industry.info.item_filter": "Clips onto a conveyor belt or an Item Pipe end. Right-click it with an item to add that item (up to 9). Sneak-right-click with an empty hand to remove the last item, or the filter itself when it's empty.\n\nBelt: only listed items enter that belt. At a split, listed items take the filtered way and everything else the other.\nPipe end: Import ends only accept listed items; Output ends only pull listed items.\n\nAn empty filter lets everything through."
 }

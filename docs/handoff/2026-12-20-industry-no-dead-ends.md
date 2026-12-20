@@ -44,3 +44,16 @@ tie into other mods or our own progression, and he likes items having several us
   **Brushing Finds** (what brushing crushed ore on the Sifting Table can turn up). Shared `compat/ChanceCategory.java`.
 - Molten Moonsilver and Emberbrass (fluid and bucket) get a JEI info page; Tinkers' own JEI shows melting and casting.
 - Compiled and in-game tests 78/78; the JEI pages themselves have not been seen in a client.
+
+## 1.8.0: Item Filter (Chapter 7, look approved 20 Dec)
+- `filter/ItemFilter.java` (up to 9 items, matched by item only), `filter/FilterUse.java` (click rules), item `item_filter`
+  (recipe: Emberbrass plate over iron plate, iron bars, iron plate; makes 2).
+- Belts: `ConveyorBlockEntity.filter`, gate at the edge items come in over (`gateSide()`); `choose()` sends named items their
+  way first and only lets them take another way when theirs is full; `enter()` turns away anything the filter doesn't allow.
+  `ConveyorBlock.use` clips on and sets it (clicks near that edge or up among the posts); the gate adds to the outline shape only.
+- Pipe ends: `ItemPipeBlockEntity.filters[6]`; Output ends pull only what's allowed, Import ends (checked in `room`) take only
+  what's allowed. `ItemPipeBlock.use` works on the end nearest the click.
+- Drawn by `client/FilterRenderer.java` (models `item_filter_belt`, `item_filter_pipe`; texture and icon from
+  `tools/industry_art/filter/filter.py`); Jade lists all the items. JEI info page added.
+- In-game tests 82/82 (new `FilterTests`). Not yet seen in a client.
+- Next: the Transfer Arm (fixed behind to front, jointed Emberbrass arm with pincer); preview its look and animation first.

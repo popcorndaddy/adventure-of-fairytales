@@ -23,7 +23,9 @@ public class ItemPipeRenderer implements BlockEntityRenderer<ItemPipeBlockEntity
     @Override
     public void render(ItemPipeBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
         var level = be.getLevel(); var mc = Minecraft.getInstance();
-        if (level == null || be.trips().isEmpty()) return;
+        if (level == null) return;
+        for (Direction d : Direction.values()) if (be.filter(d) != null) FilterRenderer.grate(ps, buf, be.getBlockState(), d, be.filter(d), level.getGameTime(), light, overlay);
+        if (be.trips().isEmpty()) return;
         BlockPos o = be.getBlockPos(); var cam = mc.gameRenderer.getMainCamera().getPosition(); int n = 0;
         for (ItemPipeBlockEntity.Trip t : be.trips()) {
             n++;

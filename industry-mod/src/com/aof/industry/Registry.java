@@ -129,6 +129,8 @@ public final class Registry {
             BlockBehaviour.Properties.of().strength(1.0f, 4.0f).sound(SoundType.COPPER).noOcclusion().isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false)));
     public static final RegistryObject<BlockEntityType<com.aof.industry.pipe.ItemPipeBlockEntity>> ITEM_PIPE_BE = BLOCK_ENTITIES.register("item_pipe",
             () -> BlockEntityType.Builder.of(com.aof.industry.pipe.ItemPipeBlockEntity::new, ITEM_PIPE.get()).build(null));
+    /** Owner, 20 Dec: a clip-on plate for belts, pipe ends and the Transfer Arm; set by right-clicking, no screen. */
+    public static final RegistryObject<Item> ITEM_FILTER = ITEMS.register("item_filter", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Block> CONVEYOR = block("conveyor", () -> new com.aof.industry.conveyor.ConveyorBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(1.0f, 4.0f).sound(SoundType.LANTERN).noOcclusion().isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false)));
     public static final RegistryObject<BlockEntityType<com.aof.industry.conveyor.ConveyorBlockEntity>> CONVEYOR_BE = BLOCK_ENTITIES.register("conveyor",

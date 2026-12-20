@@ -49,6 +49,7 @@ public final class ClientSetup {
             for (var m : new net.minecraft.resources.ResourceLocation[]{BeltRenderer.BRACKET, BeltRenderer.FORK_BAR, BeltRenderer.FORK_ARM, BeltRenderer.FORK_ARM_TALL}) e.register(m);
             for (var m : OreRenderers.MODELS) e.register(m);
             e.register(MachineRenderers.SMELTER_GEAR);
+            e.register(FilterRenderer.GATE); e.register(FilterRenderer.GRATE);
             for (String c : new String[]{"sorting_crate", "iron_sorting_crate", "emberbrass_sorting_crate", "moonsilver_sorting_crate"})
             {
                 e.register(CrateGemRenderer.lidModel(new net.minecraft.resources.ResourceLocation("aof_industry", c)));

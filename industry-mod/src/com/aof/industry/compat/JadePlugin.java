@@ -22,6 +22,8 @@ public final class JadePlugin implements IWailaPlugin {
     }
     @Override public void registerClient(IWailaClientRegistration r) {
         r.registerBlockComponent(Channel.INSTANCE, SortingCrateBlock.class);
+        r.registerBlockComponent(Filters.INSTANCE, com.aof.industry.conveyor.ConveyorBlock.class);
+        r.registerBlockComponent(Filters.INSTANCE, com.aof.industry.pipe.ItemPipeBlock.class);
         r.registerBlockComponent(Power.INSTANCE, com.aof.industry.machine.MachineBlock.class);
         r.registerBlockComponent(Power.INSTANCE, com.aof.industry.engine.EmberEngineBlock.class);
     }
@@ -59,5 +61,23 @@ public final class JadePlugin implements IWailaPlugin {
                         Component.translatable("color.minecraft." + crate.channel().b().getName())).withStyle(ChatFormatting.AQUA));
         }
         @Override public ResourceLocation getUid() { return new ResourceLocation("aof_industry", "crate_channel"); }
+    }
+
+    /** The items set on a clipped-on Item Filter, all of them (the plate shows three at a time). */
+    enum Filters implements IBlockComponentProvider {
+        INSTANCE;
+        @Override public void appendTooltip(ITooltip t, BlockAccessor a, IPluginConfig c) {
+            com.aof.industry.filter.ItemFilter f = null;
+            if (a.getBlockEntity() instanceof com.aof.industry.conveyor.ConveyorBlockEntity b) f = b.filter();
+            else if (a.getBlockEntity() instanceof com.aof.industry.pipe.ItemPipeBlockEntity p) {
+                var d = com.aof.industry.pipe.ItemPipeBlock.nearestEnd(a.getBlockState(), a.getPosition(), a.getHitResult().getLocation());
+                if (d != null) f = p.filter(d);
+            }
+            if (f == null) return;
+            if (f.isEmpty()) { t.add(Component.translatable("tooltip.aof_industry.filter.empty").withStyle(ChatFormatting.GRAY)); return; }
+            t.add(Component.translatable("tooltip.aof_industry.filter.allows").withStyle(ChatFormatting.GOLD));
+            for (var i : f.items()) t.add(Component.literal(" ").append(new net.minecraft.world.item.ItemStack(i).getHoverName()).withStyle(ChatFormatting.GRAY));
+        }
+        @Override public ResourceLocation getUid() { return new ResourceLocation("aof_industry", "item_filter"); }
     }
 }

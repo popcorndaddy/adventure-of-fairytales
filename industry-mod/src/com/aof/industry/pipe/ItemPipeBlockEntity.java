@@ -43,6 +43,12 @@ public class ItemPipeBlockEntity extends BlockEntity {
 
     private static final Trip HOME = new Trip(ItemStack.EMPTY, BlockPos.ZERO, 0, new byte[]{0}, 0);   // "they're back where they came from"
     private final SideMode[] modes = new SideMode[6];
+    /** Item Filters clipped onto ends, by side (null for none). An end lets in, or takes out, only what its filter allows. */
+    private final com.aof.industry.filter.ItemFilter[] filters = new com.aof.industry.filter.ItemFilter[6];
+    public com.aof.industry.filter.ItemFilter filter(Direction d) { return filters[d.get3DDataValue()]; }
+    public void setFilter(Direction d, com.aof.industry.filter.ItemFilter f) { filters[d.get3DDataValue()] = f; filterChanged(); }
+    public void filterChanged() { setChanged(); if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2); }
+    private boolean lets(Direction d, ItemStack s) { var f = filters[d.get3DDataValue()]; return f == null || f.allows(s); }
     private final List<Trip> trips = new ArrayList<>();
     private int pace = 5;                       // ticks to cross one pipe (sent to clients, who don't have the server's settings file)
     private int wait;
@@ -109,7 +115,7 @@ public class ItemPipeBlockEntity extends BlockEntity {
     /** {@code anyEnd}: a machine hands over what it made through any end that's turned on, not just an Output end. */
     public ItemStack accept(ItemStack s, Direction side, boolean anyEnd) {
         long now = level.getGameTime(); Link l = ItemPipeBlock.link(getBlockState(), side);
-        if (now < nextLot || trips.size() >= MAX_TRIPS || (anyEnd ? !l.end() : l != Link.OUTPUT)) return s;
+        if (now < nextLot || trips.size() >= MAX_TRIPS || (anyEnd ? !l.end() : l != Link.OUTPUT) || !lets(side, s)) return s;
         ItemStack lot = s.copyWithCount(Math.min(s.getCount(), ServerConfig.PIPE_ITEMS.get()));
         for (Routes.Route r : Routes.find(worldPosition.asLong(), world(level), ServerConfig.PIPE_LENGTH.get())) {
             int n = room(level, r, lot, worldPosition.relative(side));
@@ -130,7 +136,7 @@ public class ItemPipeBlockEntity extends BlockEntity {
         List<ItemStack> tried = new ArrayList<>();
         for (int i = 0; i < from.getSlots() && tried.size() < KINDS; i++) {
             ItemStack can = from.extractItem(i, ServerConfig.PIPE_ITEMS.get(), true);
-            if (can.isEmpty() || tried.stream().anyMatch(t -> ItemStack.isSameItemSameTags(t, can))) continue;
+            if (can.isEmpty() || !lets(d, can) || tried.stream().anyMatch(t -> ItemStack.isSameItemSameTags(t, can))) continue;
             tried.add(can);
             if (routes == null) routes = Routes.find(worldPosition.asLong(), world(level), ServerConfig.PIPE_LENGTH.get());
             for (Routes.Route r : routes) {
@@ -151,6 +157,7 @@ public class ItemPipeBlockEntity extends BlockEntity {
         if (pipe.relative(side).equals(source)) return 0;                        // never back into the same container
         IItemHandler to = container(level, pipe, side);
         if (to == null) return 0;
+        if (level.getBlockEntity(pipe) instanceof ItemPipeBlockEntity end && !end.lets(side, s)) return 0;   // that end's filter turns it away
         int coming = 0;
         for (Trip t : trips) if (ItemStack.isSameItemSameTags(t.stack, s) && t.last().relative(t.out()).equals(pipe.relative(side))) coming += t.stack.getCount();
         ItemStack all = s.copyWithCount(s.getCount() + coming);
@@ -210,7 +217,13 @@ public class ItemPipeBlockEntity extends BlockEntity {
 
     private static void drop(Level level, BlockPos p, ItemStack s) { Containers.dropItemStack(level, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, s); }
     /** The pipe is gone: everything it was looking after falls out here. */
-    void spill() { if (level != null && !level.isClientSide) for (Trip t : trips) drop(level, worldPosition, t.stack); trips.clear(); }
+    void spill() {
+        if (level != null && !level.isClientSide) {
+            for (Trip t : trips) drop(level, worldPosition, t.stack);
+            for (var f : filters) if (f != null) drop(level, worldPosition, new ItemStack(com.aof.industry.Registry.ITEM_FILTER.get()));
+        }
+        trips.clear(); java.util.Arrays.fill(filters, null);
+    }
 
     // ---- saving and sending ----
     private void write(CompoundTag tag) {
@@ -224,12 +237,17 @@ public class ItemPipeBlockEntity extends BlockEntity {
             l.add(c);
         }
         tag.put("Trips", l);
+        CompoundTag f = new CompoundTag();
+        for (int i = 0; i < 6; i++) if (filters[i] != null) f.put(Direction.from3DDataValue(i).getName(), filters[i].save());
+        if (!f.isEmpty()) tag.put("Filters", f);
     }
     @Override protected void saveAdditional(CompoundTag tag) { super.saveAdditional(tag); write(tag); }
     @Override public void load(CompoundTag tag) {
         super.load(tag);
         int m = tag.getInt("Sides"); for (int i = 0; i < 6; i++) modes[i] = SideMode.values()[Math.min(2, (m >> (2 * i)) & 3)];
         if (tag.contains("Pace")) pace = Math.max(1, tag.getInt("Pace"));
+        CompoundTag f = tag.getCompound("Filters");
+        for (int i = 0; i < 6; i++) { String k = Direction.from3DDataValue(i).getName(); filters[i] = f.contains(k) ? com.aof.industry.filter.ItemFilter.load(f.getList(k, Tag.TAG_STRING)) : null; }
         trips.clear();
         for (Tag x : tag.getList("Trips", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) x; byte[] turns = c.getByteArray("Turns"); ItemStack s = ItemStack.of(c.getCompound("Item"));
@@ -239,5 +257,5 @@ public class ItemPipeBlockEntity extends BlockEntity {
     @Override public CompoundTag getUpdateTag() { CompoundTag t = new CompoundTag(); write(t); return t; }
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
     /** Items are drawn all along the run, not just here. */
-    @Override public AABB getRenderBoundingBox() { return trips.isEmpty() ? new AABB(worldPosition) : INFINITE_EXTENT_AABB; }
+    @Override public AABB getRenderBoundingBox() { return trips.isEmpty() ? new AABB(worldPosition).inflate(0.25) : INFINITE_EXTENT_AABB; }
 }

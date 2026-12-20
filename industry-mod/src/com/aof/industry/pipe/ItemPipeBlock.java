@@ -107,6 +107,37 @@ public class ItemPipeBlock extends BaseEntityBlock {
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level l, BlockState s, BlockEntityType<T> t) {
         return l.isClientSide ? null : createTickerHelper(t, Registry.ITEM_PIPE_BE.get(), ItemPipeBlockEntity::serverTick);
     }
+    /** The pipe end nearest a click, or null when the pipe has no ends. */
+    public static Direction nearestEnd(BlockState s, BlockPos p, Vec3 hit) {
+        Direction best = null; double near = Double.MAX_VALUE;
+        for (Direction d : Direction.values()) {
+            if (!link(s, d).end()) continue;
+            double k = hit.distanceToSqr(Vec3.atCenterOf(p).add(d.getStepX() * 0.5, d.getStepY() * 0.5, d.getStepZ() * 0.5));
+            if (k < near) { near = k; best = d; }
+        }
+        return best;
+    }
+    /** Item Filters (owner, 20 Dec): clip one onto the nearest end, then right-click it with items to set it. No screen. */
+    @Override public net.minecraft.world.InteractionResult use(BlockState s, Level l, BlockPos p, net.minecraft.world.entity.player.Player player,
+                                                                net.minecraft.world.InteractionHand hand, net.minecraft.world.phys.BlockHitResult hit) {
+        var held = player.getItemInHand(hand);
+        if (hand != net.minecraft.world.InteractionHand.MAIN_HAND || held.is(Registry.ARTIFICERS_WRENCH.get()) || !(l.getBlockEntity(p) instanceof ItemPipeBlockEntity be)) return net.minecraft.world.InteractionResult.PASS;
+        Direction d = nearestEnd(s, p, hit.getLocation());
+        if (d == null) return net.minecraft.world.InteractionResult.PASS;
+        var f = be.filter(d);
+        if (f == null) {
+            if (!held.is(Registry.ITEM_FILTER.get())) return net.minecraft.world.InteractionResult.PASS;
+            if (!l.isClientSide) { be.setFilter(d, new com.aof.industry.filter.ItemFilter()); com.aof.industry.filter.FilterUse.clipOn(l, p, player, held); }
+            return net.minecraft.world.InteractionResult.sidedSuccess(l.isClientSide);
+        }
+        if (held.isEmpty() && !player.isShiftKeyDown()) return net.minecraft.world.InteractionResult.PASS;
+        if (!l.isClientSide) {
+            var done = com.aof.industry.filter.FilterUse.click(f, player, held);
+            if (done == com.aof.industry.filter.FilterUse.Done.TAKEN_OFF) { be.setFilter(d, null); com.aof.industry.filter.FilterUse.giveBack(player); } else be.filterChanged();
+            com.aof.industry.filter.FilterUse.sound(l, p, done);
+        }
+        return net.minecraft.world.InteractionResult.sidedSuccess(l.isClientSide);
+    }
     @Override public void onRemove(BlockState s, Level l, BlockPos p, BlockState now, boolean moving) {
         if (!s.is(now.getBlock()) && l.getBlockEntity(p) instanceof ItemPipeBlockEntity be) be.spill();
         super.onRemove(s, l, p, now, moving);
