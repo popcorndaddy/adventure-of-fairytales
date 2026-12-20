@@ -53,6 +53,23 @@ phase 3 answers in `docs/superpowers/specs/2026-12-20-mystical-bees-phase3-scope
 
 Thunder has no wild nest in this batch (the bible's Aether storm nests are phase 6).
 
+## Thor, the rare Thunder Bee (owner, 20 Dec)
+
+Owner: "for the storm bee, there should be an EXREMELY rare version of him that looks like thor, with the little helmet
+and red cape and a tiny little hammer ... his name can even show up as Thor, and he could be like slightly stronger than
+a normal one or something, he couldnt be purposefully breed or anything, just a random spawn rate. i like the little
+easter eggs like that".
+
+- A Thunder Bee that appears (from lightning or breeding) has a tiny chance to be Thor; proposed 1 in 1,000, with its
+  own `wild_bees` config line (owner's rarity rule). Young of a Thor are ordinary Thunder Bees, so it can't be bred on
+  purpose.
+- Shown as "Thor": a small winged helmet, a red cape and a tiny hammer, drawn as an extra layer on Productive Bees'
+  model (the bee underneath stays Productive Bees' own); previewed first. A generic Norse look, nothing from films or
+  comics.
+- Slightly stronger (proposed): one level higher productivity and endurance than it would roll, and a little more
+  health. Saved on the bee, so caging and hives keep it.
+- One Field Guide line hints that it exists, without saying how to find it.
+
 ## Decisions to confirm with the owner before building (one at a time)
 
 1. **Thunder Bee job:** the bible's "redstone pulse from the hive" can't come from Productive Bees' hive block, so the
