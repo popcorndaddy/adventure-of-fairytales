@@ -9,8 +9,8 @@ Beat sheet for one strike (t = ticks since the hammer landed):
   t=2-6    SETTLE   the overshoot settles to rest; the anvil rises back (ease-out).
   t=0-16   SPARKS   each spark jumps a hand's width up and out (well inside the block), slows, falls, cools
                     white -> yellow -> orange -> red; one that lands on the bench skips once and lies there cooling.
-On the beat the same, bigger: twice the sparks, flying higher, a warmer flash, and the forge flares and puffs embers
-from the chimney. Between strikes the forge glows brighter for 4 ticks every 16 (the beat you strike on).
+On the beat the same, bigger: twice the sparks, flying higher, a warmer flash, and the anvil's ember lantern flares.
+Between strikes the lantern glows brighter for 4 ticks every 16 (the beat you strike on).
 The metal glows hot orange when it's laid down and cools a little with every strike (heat 1.0 at the ingot,
 0.2 less per flattening step, so the plate's own texture shows through by the last strike), so progress shows in its colour as well as its shape.
 The last strike also throws the finished plate up off the anvil in an arc (it lands as a dropped item).

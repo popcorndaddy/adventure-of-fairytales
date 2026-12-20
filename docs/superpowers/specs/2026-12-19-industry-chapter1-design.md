@@ -1,31 +1,29 @@
 > **Status (19 Dec 2026):** APPROVED 19 Dec by Colten ("ok") (board #190). Chapter 1 of the approved redesign
 > (`2026-12-13-storage-industry-redesign.md` §3, Stage I). Waiting for the owner.
 
-# Storage & Industry, Chapter 1: "A proper bench"
+# Storage & Industry, Chapter 1: "A proper bench" (now the Artificer's Anvil)
 
 Goal of the chapter: **make your first iron plate by hand**. Everything after it (smelter, press, crates) starts
 from plates, so this is the player's first hour with the mod.
 
 ## What's new (five things, as approved)
 
-### Artificer's Workbench (block)
-- A sturdy oak bench with an iron anvil plate on top.
-- **Use:** right-click it with an ingot to lay the ingot on the anvil plate, where you can see it. Right-click with
-  an empty hand to take it back.
-- **Hammering:** right-click the bench while holding the Artificer's Hammer to strike. Each strike flattens the metal
-  you can see, in steps from ingot to plate, with sparks and a clang. When it's flat, the plate pops up.
-- **The metal is a real 3D shape** (owner, 19 Dec: "fully 3D ... and need to flatten each time"): a proper ingot (a wide
-  base with a narrower top) that spreads wider and thinner with every strike until it is a plate. It wears the real
-  item's colours (owner, 19 Dec: the textures must match the metal on it through every phase), taken from the ingot's
-  own texture and then the plate's. It glows hot from the forge and
-  cools with each strike, so its own texture shows through by the end.
-- **Look:** our own anvil (a polished striking face with a hardy hole, dark iron sides, waist, feet and a horn;
-  owner, 19 Dec: "a plate you would hit things on similar to an anvil"), a small brick forge in the back corner, a tool board, a drawer and rails.
-- **The beat:** the bench's ember glows brighter for a moment every 0.8 seconds, with a soft tick. A strike on the
-  glow counts double. Six strikes make a plate, or three on the beat. Nothing ever fails; rhythm just makes it faster.
+### Artificer's Anvil (block; replaces the Workbench, owner 19 Dec: "remove the table entirely")
+- Minecraft's anvil shape, retextured so it can't be mistaken for the vanilla one: forged dark iron, a polished
+  striking face with the hardy hole, two brass bands round the top, a brass maker's plate on the waist, and an ember
+  lantern hanging on a hook that glows on the beat. It doesn't do the vanilla anvil's job (renaming, repairs).
+- **Use:** right-click it with an ingot to lay the ingot on the face. Right-click with an empty hand to take it back.
+- **Hammering:** right-click it while holding a hammer to strike. Each strike flattens the metal, with sparks and a
+  clang. When it's flat, the plate pops up.
+- **The metal is a real ingot shape** (owner, 19 Dec: "fully 3D ... and need to flatten each time", "should look like
+  an actual ingot"): a wide base, sloped sides and a narrow top, which spreads wider and flatter with every strike
+  until it is a plate. It wears the real item's colours, read from the ingot's own texture and then the plate's
+  (owner: the textures must match the metal through every phase). It glows hot and cools with each strike.
+- **The beat:** the lantern glows brighter for a moment every 0.8 seconds, with a soft tick. A strike on the glow
+  counts double. Six points make a plate. Nothing ever fails; rhythm just makes it faster.
 - **Metals:** iron, copper and gold, plus ours once they exist (Emberbrass, Moonsilver). Any ingot whose plate exists
   in the pack works, so Create's sheets count too (the pack already treats them as the same plate).
-- **Later:** the Assembler (Chapter 8) learns recipes from what you do on this bench. Nothing for that yet.
+- **Later:** the Assembler (Chapter 8) learns recipes from what you do on this anvil. Nothing for that yet.
 
 ### Artificer's Hammer (tool), in three tiers (owner, 19 Dec: "different tiers that hit faster or twice at once and
 have more durability")
@@ -62,21 +60,21 @@ everything that comes later.
 - All pages are readable from the start (JEI already shows everything).
 
 ## Recipe changes
-- **Mechanical Press:** iron plates instead of iron ingots on the top row, so the bench comes first.
+- **Mechanical Press:** iron plates instead of iron ingots on the top row, so the anvil comes first.
 - **New recipes:**
 
   | Item | Recipe |
   |---|---|
-  | Workbench | three smooth stone slabs over a crafting table between two planks, with two planks below |
+  | Anvil | Minecraft's anvil recipe (three iron blocks over an iron ingot over three iron ingots), with two gold nuggets beside the middle ingot |
   | Hammer | two iron ingots and a stick |
   | Wrench | three iron ingots in a wrench shape, plus an iron nugget |
   | Pouch | leather and string |
   | Journal | a book and an iron nugget, shapeless |
 
-  The Hearth Smelter already needs iron plates, so it naturally comes after the bench.
+  The Hearth Smelter already needs iron plates, so it naturally comes after the anvil.
 
 ## Art and motion (each previewed for approval before it goes in)
-- **Workbench:** a block model with a texture per face; the four flattening steps of the metal; the ember glow.
+- **Anvil:** `tools/industry_art/ch1/anvil.py` (model and textures) and `ingot3d.py` (the ingot shapes).
 - **Hammer, Wrench, Pouch and Journal:** item icons. Plate and outline rules follow the style guide; edges are the
   material's darker shade, not harsh black.
 - **The hammer strike:** planned beat by beat in `tools/industry_art/ch1/strike.py` (impact, rebound, work, settle,
