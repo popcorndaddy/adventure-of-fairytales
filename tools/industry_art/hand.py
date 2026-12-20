@@ -15,15 +15,14 @@ PAL = {  # one letter per tone, darkest first
     '0': (30, 33, 43), '1': (46, 51, 64), '2': (66, 73, 88), '3': (90, 99, 115), '4': (120, 131, 146), '5': (158, 169, 182), '6': (208, 217, 225),
 }
 PAL.update({
-    # leather, then glass (the pipe's window: mostly clear)
+    # leather
     'A': (58, 34, 26), 'B': (84, 50, 34), 'C': (112, 70, 44), 'D': (140, 92, 58), 'E': (170, 118, 76), 'F': (222, 190, 138),
-    'u': (176, 208, 214), 'v': (206, 230, 232), 'w': (238, 248, 248),
-    # the bands that show a pipe end's mode: orange for Output, blue for Import (the wrench's own colours)
-    'G': (128, 60, 18), 'H': (194, 98, 26), 'I': (240, 146, 46), 'J': (255, 196, 110),
-    'K': (28, 66, 124), 'L': (48, 106, 184), 'M': (76, 155, 232), 'N': (156, 208, 252),
+    # the bands that show a pipe end's mode, as worn paint: ochre for Output, blue for Import
+    'G': (96, 54, 24), 'H': (146, 84, 30), 'I': (188, 118, 42), 'J': (222, 164, 86),
+    'K': (32, 54, 88), 'L': (52, 86, 132), 'M': (78, 122, 174), 'N': (134, 172, 208),
 })
 
-def pack(G, size=64):
+def pack(G, size=64, pal=PAL):
     """One sheet holding every grid, and each grid's place on it in Minecraft's 0-16 units. '.' is see-through."""
     for k, g in G.items(): assert len({len(r) for r in g}) == 1, k
     im = Image.new('RGBA', (size, size), (0, 0, 0, 0)); at = {}; x = y = h = 0
@@ -32,7 +31,7 @@ def pack(G, size=64):
         if x + w > size: x = 0; y += h + 1; h = 0
         for j, r in enumerate(g):
             for i, c in enumerate(r):
-                if c != '.': im.putpixel((x + i, y + j), PAL[c] + (255,))
+                if c != '.': im.putpixel((x + i, y + j), (tuple(pal[c]) + (255,))[:4])
         at[k] = [v * 16 / size for v in (x, y, x + w, y + len(g))]; x += w + 1; h = max(h, len(g))
     assert y + h <= size, (y + h, size)
     return im, at
@@ -62,7 +61,7 @@ def quarter(el, k):
 
 def part(fr, to, **faces): return fr, to, {f: (t, 0) for f, t in faces.items()}
 
-def model(els, at, texture, particle, display=None, turned=(), cutout=False):
+def model(els, at, texture, particle, display=None, turned=(), render=None):
     """els: (part, angle about z through the block's middle). Grids named in ``turned`` are drawn lengthways, so they get a
     quarter turn on the top and bottom."""
     out = []
@@ -75,7 +74,7 @@ def model(els, at, texture, particle, display=None, turned=(), cutout=False):
             e['faces'][f] = {'texture': '#s', 'uv': at[t], **({'rotation': r} if r else {})}
         out.append(e)
     m = {'parent': 'minecraft:block/block', 'textures': {'s': texture, 'particle': particle}, 'elements': out}
-    if cutout: m['render_type'] = 'minecraft:cutout'
+    if render: m['render_type'] = 'minecraft:' + render
     if display: m['display'] = display
     return m
 

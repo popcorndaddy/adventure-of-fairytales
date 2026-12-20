@@ -24,7 +24,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  *  taller one; only the top one has the fork for the pulleys. */
 public class BeltPostBlock extends BaseEntityBlock {
     public static final BooleanProperty HEAD = BooleanProperty.create("head");
-    private static final VoxelShape POLE = Block.box(6, 0, 6, 10, 16, 10), TOP = Shapes.or(Block.box(6, 0, 6, 10, 8, 10), Block.box(4, 8, 4, 12, 16, 12));
+    private static final VoxelShape POLE = Block.box(6, 0, 6, 10, 16, 10), TOP = Shapes.or(Block.box(6, 0, 6, 10, 6, 10), Block.box(4, 6, 4, 12, 16, 12));
 
     public BeltPostBlock(Properties p) { super(p); registerDefaultState(stateDefinition.any().setValue(HEAD, true)); }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(HEAD); }

@@ -18,13 +18,12 @@ G = {
  'stem':     ["43", "32", "43", "32"],
  # post: one oak pole, iron ferrule, and a fork at the top
  'pole':     ["fedc", "efdc", "eedb", "fedc", "fdec", "eedc", "efdb", "fedc", "eddc", "fedb", "eedc", "efdc", "fddb", "eedc", "fedc", "eddb"],
- 'pole_h':   ["5443", "3221", "fedc", "fdec", "eedc", "efdb", "fedc", "eddc"],
- 'pole_e':   ["edcd", "dbbc", "cbac", "dccb"],
- 'saddle':   ["45455443", "3o2332n1"],
- 'saddle_u': ["56555544", "54444443", "54333342", "54322332", "44322332", "54333332", "43333322", "43222221"],
- 'prong':    ["55", "4q", "43", "4o", "32", "21"],
- 'prong_s':  ["55444433", "43333322", "4q3333n2", "43333322", "3o3333m1", "32222211"],
- 'prong_u':  ["55", "54", "44", "54", "44", "43", "43", "33"],
+ 'pole_h':   ["5443", "3221", "fdec", "eedc", "efdb", "fedc"],
+ 'pole_e':   ["edcd", "dbbc", "cbac", "dccb"], 'pole_t': ["5544", "5433", "4332", "4322"],
+ # the fork that holds the pulleys by the ends of their axle: a base bar, and an arm each side with a copper bearing
+ 'bar_s':    ["54443"], 'bar_u': ["55", "54", "54", "54", "43"],
+ 'arm_f':    ["55", "qp", "on", "43", "54", "43", "32", "43", "32", "32"], 'arm_s': ["5", "q", "n", "4", "4", "3", "3", "2", "2", "2"], 'arm_u': ["54"],
+ 'armt_f':   ["54", "43", "54", "43", "54", "43", "43", "qp", "on", "43", "54", "43", "32", "43", "32", "32"], 'armt_s': ["5", "4", "4", "4", "4", "3", "3", "q", "n", "4", "4", "3", "3", "2", "2", "2"],
 }
 def pulley():
     """Drawn facing north: the axle runs along z. 3 pixels of drum between 1-pixel cheeks, inside a 7 by 7 pixel circle."""
@@ -44,14 +43,23 @@ def bracket():
             (part([7, 7, 8], [9, 9, 11], east='stem3', west='stem3', up='stem3u', down='stem3u', north='stem2'), 0)]
 G.pop('stem'); G.update({'stem3': ["433", "322"], 'stem3u': ["43", "43", "32"], 'stem2': ["43", "32"]})
 
+STEM8 = ["43", "32", "43", "32", "43", "43", "32", "43", "43", "32", "32"]
+G.update({'stem8': STEM8, 'stem8u': [r[0] + r[1] for r in STEM8]})
+def bracket_top():
+    """On top of a machine: the same arm, 12 pixels tall."""
+    return [(part([5, 5, 19], [11, 11, 20], north='plate', south='plate', east='plate_s', west='plate_s', up='plate_u', down='plate_u'), 0),
+            (part([7, 7, 8], [9, 9, 19], east='stem8h', west='stem8h', up='stem8', down='stem8', north='stem2'), 0)]
+G['stem8h'] = ["43434343332", "32323232221"]; del G['stem8u']
+
+def fork_bar():
+    """One pulley's share of the fork: 5 pixels of base bar, 7 pixels under the axle."""
+    return [(part([7, 0, 5.5], [9, 1, 10.5], east='bar_s', west='bar_s', up='bar_u', down='bar_u'), 0)]
+def fork_arm(tall):
+    top, f, s = (16, 'armt_f', 'armt_s') if tall else (10, 'arm_f', 'arm_s')
+    return [(part([7, 0, 7.5], [9, top, 8.5], north=f, south=f, east=s, west=s, up='arm_u', down='arm_u'), 0)]
 def post(head):
     if not head: return [(part([6, 0, 6], [10, 16, 10], north='pole', south='pole', east='pole', west='pole', up='pole_e', down='pole_e'), 0)]
-    return [(part([6, 0, 6], [10, 8, 10], north='pole_h', south='pole_h', east='pole_h', west='pole_h', down='pole_e'), 0),
-            (part([4, 7, 4], [12, 9, 12], north='saddle', south='saddle', east='saddle', west='saddle', up='saddle_u', down='saddle_u'), 0),
-            (part([7.5, 9, 7.5], [8.5, 12, 8.5], north='pin', south='pin', east='pin', west='pin'), 0)]
-for k in ('prong', 'prong_s', 'prong_u'): G.pop(k)
-G['pin'] = ["5", "3", "2"]
-
+    return [(part([6, 0, 6], [10, 6, 10], north='pole_h', south='pole_h', east='pole_h', west='pole_h', down='pole_e', up='pole_t'), 0)]
 # the leather, 16 pixels long and repeating: stitched edges outside, the cut edge in the last row
 BELT = ["DEDDEDDDEDEDDDED", "CDCCDCCCCDCCDCCC", "BCBBCBCBBCBBBCBB", "ABAABAAABAABABAA"]
 STITCH = {1: 'F', 5: 'F', 9: 'F', 13: 'F'}
@@ -86,8 +94,10 @@ def write(A):
     im, at = pack(G, 32); im.save(f'{A}/textures/block/drive_belt_parts.png')
     M = lambda els, **k: model(els, at, 'aof_industry:block/drive_belt_parts', 'minecraft:block/oak_planks', **k)
     save(f'{A}/models/block/belt_pulley.json', M(pulley())); save(f'{A}/models/block/belt_bracket.json', M(bracket()))
+    save(f'{A}/models/block/belt_bracket_top.json', M(bracket_top())); save(f'{A}/models/block/belt_fork_bar.json', M(fork_bar()))
+    save(f'{A}/models/block/belt_fork_arm.json', M(fork_arm(False))); save(f'{A}/models/block/belt_fork_arm_tall.json', M(fork_arm(True)))
     save(f'{A}/models/block/belt_post.json', M(post(True))); save(f'{A}/models/block/belt_post_pole.json', M(post(False)))
-    save(f'{A}/models/item/belt_post.json', M(post(True) + [((fr_up(p)), a) for p, a in pulley()]))
+    save(f'{A}/models/item/belt_post.json', M(post(True) + [(up(p), a) for p, a in pulley() + fork_bar()] + [(up(p, dz), a) for dz in (-3, 3) for p, a in fork_arm(False)]))
     save(f'{A}/blockstates/belt_post.json', {'variants': {'head=true': {'model': 'aof_industry:block/belt_post'}, 'head=false': {'model': 'aof_industry:block/belt_post_pole'}}})
     b = Image.new('RGBA', (16, 4))
     for y, r in enumerate(BELT):
@@ -95,5 +105,5 @@ def write(A):
     b.save(f'{A}/textures/entity/drive_belt.png')
     icon(ICON).save(f'{A}/textures/item/drive_belt.png')
     save(f'{A}/models/item/drive_belt.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'aof_industry:item/drive_belt'}})
-def fr_up(p): (a, b, f) = p; return [a[0], a[1] + 4.5, a[2]], [b[0], b[1] + 4.5, b[2]], f
+def up(p, dz=0): (a, b, f) = p; return [a[0], a[1] + 6, a[2] + dz], [b[0], b[1] + 6, b[2] + dz], f
 if __name__ == '__main__': write(sys.argv[1])

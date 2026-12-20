@@ -15,15 +15,21 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
 
 /** The rules for Drive Belts: what they can join, how far they reach, where they run and what a wheel is turning. */
 public final class Belts {
     private Belts() {}
-    /** From the middle of a block to a pulley standing off it: half a block and 4 pixels. Pulleys side by side: 3.5 pixels. */
-    private static final double REACH = 0.75, STEP = 3.5 / 16;
+    /** From the middle of a block to a pulley standing off it: half a block and 4 pixels, or 12 on top of a machine so a belt
+     *  running down to a wheel clears the machine's edge. Pulleys side by side are 5 pixels apart (they're 4 wide). */
+    private static final double REACH = 0.75, REACH_TOP = 0.5 + 12 / 16.0;
+    public static final double STEP = 5 / 16.0, RADIUS = 3 / 16.0;
+    /** A post's first pulley is this high; belts going a different way get their own fork above it. */
+    public static final double FORK = 14 / 16.0, TIER = 1;
     public static final int POST_LINKS = 4, MAX_NODES = 32;
 
     /** One end of a belt: the block, and the face of it that was clicked. */
@@ -38,15 +44,14 @@ public final class Belts {
 
     private static Vec3 middle(BlockGetter l, End e) {
         if (l.getBlockEntity(e.pos) instanceof WaterWheelBlockEntity) return Vec3.atCenterOf(e.pos);
-        if (node(l, e.pos)) return new Vec3(e.pos.getX() + 0.5, e.pos.getY() + 12.5 / 16, e.pos.getZ() + 0.5);
-        return Vec3.atCenterOf(e.pos).relative(e.face, REACH);
+        if (node(l, e.pos)) return new Vec3(e.pos.getX() + 0.5, e.pos.getY() + FORK, e.pos.getZ() + 0.5);
+        return Vec3.atCenterOf(e.pos).relative(e.face, e.face == Direction.UP ? REACH_TOP : REACH);
     }
 
     public static Path path(BlockGetter l, End a, End b) { return path(l, a, middle(l, b), b); }
     /** @param b null while the belt is still being pulled out, when it just runs to {@code to} */
     public static Path path(BlockGetter l, End a, Vec3 to, End b) {
-        Vec3 from = middle(l, a), run = to.subtract(from), axle = new Vec3(-run.z, 0, run.x);
-        axle = axle.lengthSqr() < 1e-4 ? new Vec3(1, 0, 0) : axle.normalize();
+        Vec3 from = middle(l, a), run = to.subtract(from), axle = axle(run);
         Direction ao = arm(l, a, run), bo = b == null ? null : arm(l, b, run.scale(-1));
         return new Path(from.add(shift(l, a, ao, axle, b)), b == null ? to : to.add(shift(l, b, bo, axle, a)), ao, bo, axle);
     }
@@ -62,14 +67,49 @@ public final class Belts {
         if (!(l.getBlockEntity(e.pos) instanceof BeltNode n)) return Vec3.ZERO;
         int i = other == null ? -1 : n.indexOf(other.pos); if (i < 0) i = n.links().size();
         if (arm != null) return Vec3.atLowerCornerOf(arm.getNormal()).scale(REACH + i * STEP);
-        int[] slot = {0, 1, -1, 2};
-        return axle.scale(slot[Math.min(i, 3)] * STEP);
+        // a post: belts running the same way share a fork, side by side; any others go on the next fork up
+        List<Fork> forks = forks(l, e.pos, n, i >= n.links().size() ? (other == null ? axle : axle(l, e, other)) : null);
+        for (int t = 0; t < forks.size(); t++) {
+            int k = forks.get(t).belts.indexOf(i);
+            if (k >= 0) return forks.get(t).axle.scale((k - (forks.get(t).belts.size() - 1) / 2.0) * STEP).add(0, t * TIER, 0);
+        }
+        return Vec3.ZERO;
     }
+
+    /** One fork on a post: which way its axle points, and the belts on it (by their place in the post's list). */
+    public record Fork(Vec3 axle, List<Integer> belts) {}
+    public static List<Fork> forks(BlockGetter l, BlockPos post, BeltNode n, Vec3 extra) {
+        List<Fork> out = new ArrayList<>(); End here = new End(post, Direction.UP); int count = n.links().size();
+        for (int i = 0; i < count + (extra == null ? 0 : 1); i++) {
+            Vec3 ax = i == count ? extra : axle(l, here, new End(n.links().get(i).pos(), n.links().get(i).face() == null ? Direction.UP : n.links().get(i).face()));
+            Fork f = null;
+            for (Fork g : out) if (Math.abs(g.axle.dot(ax)) > 0.978) { f = g; break; }      // within 12 degrees
+            if (f == null) out.add(f = new Fork(ax, new ArrayList<>()));
+            f.belts.add(i);
+        }
+        return out;
+    }
+    private static Vec3 axle(BlockGetter l, End a, End b) { return axle(middle(l, b).subtract(middle(l, a))); }
+    private static Vec3 axle(Vec3 run) { Vec3 x = new Vec3(-run.z, 0, run.x); return x.lengthSqr() < 1e-4 ? new Vec3(1, 0, 0) : x.normalize(); }
+
+    /** How far the strand coming back hangs at its middle, in blocks: about 3 pixels over 5 blocks. */
+    public static double hang(double length) { return Math.min(0.45, 0.03 * length + 0.006 * length * length); }
+    /** Points along one strand, hanging as it does in game (slightly more, for the swing). */
+    public static List<Vec3> strand(Path p, boolean lower, int steps) {
+        Vec3 run = p.to.subtract(p.from), u = run.normalize(), n = p.axle.cross(u);
+        if (n.y >= 0 == lower) n = n.scale(-1);
+        List<Vec3> out = new ArrayList<>(); double h = hang(run.length()) * (lower ? 1.2 : 0.45);
+        for (int i = 0; i <= steps; i++) { double t = i / (double) steps; out.add(p.from.add(run.scale(t)).add(n.scale(RADIUS + 0.5 / 16)).add(0, -4 * t * (1 - t) * h, 0)); }
+        return out;
+    }
+    /** Steeper than this and a belt would rub on its post. */
+    private static final double STEEPEST = Math.sin(Math.toRadians(35));
 
     /** Belts needed for a run of this length: one a block. */
     public static int cost(double length) { return Math.max(1, (int) Math.ceil(length - 0.5)); }
     public static double reach() { return ServerConfig.BELT_LENGTH.get() + 0.5; }
 
+    private static boolean post(BlockGetter l, End e) { return l.getBlockEntity(e.pos) instanceof BeltPostBlockEntity; }
     /** Why these two can't be joined (the end of a message's key), or null when they can. */
     public static String problem(Level level, End a, End b) {
         if (a.pos.equals(b.pos)) return "same";
@@ -85,8 +125,18 @@ public final class Belts {
         if (wheels == 1 && machines > ServerConfig.BELTS_PER_WHEEL.get()) return "wheel_full";
         Path path = path(level, a, b);
         if (path.length() > reach()) return "too_far";
-        BlockHitResult hit = level.clip(new ClipContext(path.from, path.to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, null));
-        if (hit.getType() == HitResult.Type.BLOCK && !hit.getBlockPos().equals(a.pos) && !hit.getBlockPos().equals(b.pos)) return "blocked";
+        if ((post(level, a) || post(level, b)) && Math.abs(path.to.y - path.from.y) > path.length() * STEEPEST) return "too_steep";
+        // both strands need a clear way, past the machine it's tied to as well
+        for (boolean lower : new boolean[]{true, false}) {
+            List<Vec3> line = strand(path, lower, 10);
+            for (int i = 1; i < line.size(); i++) {
+                BlockHitResult hit = level.clip(new ClipContext(line.get(i - 1), line.get(i), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, null));
+                if (hit.getType() != HitResult.Type.BLOCK) continue;
+                BlockPos at = hit.getBlockPos();
+                if (machine(level, at) && (at.equals(a.pos) || at.equals(b.pos))) return "wrong_side";
+                if (!at.equals(a.pos) && !at.equals(b.pos)) return "blocked";
+            }
+        }
         return null;
     }
 

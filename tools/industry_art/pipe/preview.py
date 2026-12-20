@@ -14,9 +14,13 @@ def cube(s, tex, lo, hi, top=None):
     for f in ('up', 'north', 'east'):
         a = [v % 16 for v in lo]; s.face(corners(f, lo, hi), s.tex(top if f == 'up' and top else tex) if isinstance(tex, str) else tex, default_uv(f, a, [a[i] + hi[i] - lo[i] for i in range(3)]), 0, SHADE[f])
 def solid(s, pos, tex, top=None): x, y, z = pos; cube(s, tex, (16 * x, 16 * y, 16 * z), (16 * x + 16, 16 * y + 16, 16 * z + 16), top)
-def pipe(s, pos, **links):
-    block(s, 'item_pipe_core', pos)
-    for d, f in SIDE.items(): block(s, 'item_pipe_' + {None: 'shut', 'pipe': 'arm'}.get(links.get(d), links.get(d)), pos, f)
+def pipe(s, pos, glass=False, **links):
+    """The rails and ends; call again with glass=True once the items inside are drawn."""
+    if not glass: block(s, 'item_pipe_core', pos)
+    for d, f in SIDE.items():
+        k = links.get(d)
+        if glass and k in (None, 'pipe'): block(s, 'item_pipe_shut' if k is None else 'item_pipe_glass', pos, f)
+        if not glass and k: block(s, 'item_pipe_' + {'pipe': 'arm'}.get(k, k), pos, f)
 def item(s, tex, p, spin, k=6.7):
     t = s.tex(tex); a = math.radians(spin); c, n = math.cos(a) * k / 2, math.sin(a) * k / 2; x, y, z = p; h = k / 2
     for q in (((x - c, y + h, z - n), (x + c, y + h, z + n), (x - c, y - h, z - n)), ((x + c, y + h, z + n), (x - c, y + h, z - n), (x + c, y - h, z + n))): s.face(q, t, (0, 0, 16, 16), 0, .9)
@@ -48,20 +52,28 @@ def belt(s, a, c, ang, tick, speed):
         yaw = math.degrees(math.atan2(ax[0], -ax[2]))
         s.model(M + '/block/belt_pulley.json', M, chain(rot_z(ang * 3), shift(-8, -8, -8), lambda p: p, rot_y(yaw, 0, 0), shift(*c0)))
 def arm(s, c, out): s.model(M + '/block/belt_bracket.json', M, chain(SIDE[out], shift(-8, -8, -8), shift(*c)))
+def forks(s, c, run, n=2):
+    """client/BeltRenderer.forks for one fork of n pulleys."""
+    ax = V3([-run[2], 0, run[0]]); ax = ax / np.linalg.norm(ax); yaw = math.degrees(math.atan2(ax[0], -ax[2]))
+    def put(m, along, turned=False): s.model(f'{M}/block/{m}.json', M, chain(rot_y(180) if turned else (lambda p: p), shift(-8, -8, -8 + along), rot_y(yaw, 0, 0), shift(*c)))
+    for k in range(n): put('belt_fork_bar', (k - (n - 1) / 2) * 5)
+    for sd in (-1, 1): put('belt_fork_arm', sd * (n * 2.5 + .5), sd > 0)
 def nxt(v, a, t):
     n = math.sin(math.radians(a * 8)); p = -.16 * n; return v + (t * 4.5 - v) * .07 + p
 if __name__ == '__main__':
     # ---- pipes
+    RUN = [((3, 0, 0), dict(east='output', west='pipe')), ((2, 0, 0), dict(east='pipe', west='pipe')), ((1, 0, 0), dict(east='pipe', west='import'))]
     s = Scene(R, 13, (1180, 640), (34, 8, 8), 28, 24)
     for x in range(0, 5):
         for z in (0, 1): solid(s, (x, -1, z), 'minecraft:block/stone')
     block(s, 'sorting_crate', (4, 0, 0)); solid(s, (0, 0, 0), 'minecraft:block/barrel_side', 'minecraft:block/barrel_top')
-    pipe(s, (3, 0, 0), east='output', west='pipe'); pipe(s, (2, 0, 0), east='pipe', west='pipe'); pipe(s, (1, 0, 0), east='pipe', west='import')
-    for x, t, r in ((54, 'minecraft:item/iron_ingot', 20), (40, 'minecraft:item/iron_ingot', 60), (26, 'minecraft:item/iron_ingot', 100)): item(s, t, (x, 8, 8), r)
+    for p, l in RUN: pipe(s, p, **l)
+    for x, t, r in ((54, 'iron_ingot', 20), (40, 'gold_ingot', 60), (26, 'redstone', 100)): item(s, 'minecraft:item/' + t, (x, 8, 8), r)
+    for p, l in RUN: pipe(s, p, True, **l)
     s.image().save(OUT + '/pipe_scene.png')
     W = Image.new('RGB', (1180, 520), (139, 139, 139))
     for i, k in enumerate(('output', 'import')):
-        s = Scene(R, 24, (590, 520), (11, 8, 8), 48, 24); pipe(s, (0, 0, 0), east=k, west='pipe'); W.paste(s.image(), (590 * i, 0))
+        s = Scene(R, 24, (590, 520), (11, 8, 8), 48, 24); pipe(s, (0, 0, 0), east=k, west='pipe'); pipe(s, (0, 0, 0), True, east=k, west='pipe'); W.paste(s.image(), (590 * i, 0))
     W.save(OUT + '/pipe_ends.png')
     # ---- the belt, running
     frames = []; a = 0.0; v = 4.5
@@ -74,7 +86,8 @@ if __name__ == '__main__':
     for x in range(-6, 0): solid(bg, (x, -1, 0), 'minecraft:block/stone')
     for x in (-6,): block(bg, 'mechanical_press', (x, 0, 0)); block(bg, 'mechanical_press_head', (x, 0, 0))
     block(bg, 'belt_post', (-3, 0, 0)); block(bg, 'water_wheel_deep', (1, 0, 0))
-    hub, pA, pB, mach = (24, 8, -4), (-40, 12.5, 8), (-40, 12.5, 8), (-88, 8, -4)
+    hub, pA, pB, mach = (24, 8, -4), (-40, 14, 8), (-40, 14, 8), (-88, 8, -4)
+    forks(bg, (-40, 14, 8), pA and V3(mach) - V3(hub))
     arm(bg, hub, 'north'); arm(bg, mach, 'north')
     def wt(i):
         t = np.asarray(water.crop((0, 16 * (i // 2 % n), 16, 16 * (i // 2 % n) + 16)), np.float32).copy(); t[..., :3] *= V3([63, 118, 228]) / 255 * 1.15; t[..., 3] = 255
@@ -84,7 +97,7 @@ if __name__ == '__main__':
         s = Scene(R, 8.2, (1000, 520), (-30, 4, 8), 22, 22); s.img = bg.img.copy(); s.z = bg.z.copy(); s.cache = bg.cache
         for x in (0, 1, 2): cube(s, wt(i), (16 * x, -16, 0), (16 * x + 16, -2, 16))
         s.model(M + '/block/water_wheel_wheel.json', M, chain(rot_z(a), at(1, 0, 0)))
-        belt(s, hub, V3(pA) + [0, 0, 0], a, i, v); belt(s, V3(pB) + [0, 0, -3.5], mach, a, i, v)
+        belt(s, hub, V3(pA) + [0, 0, -2.5], a, i, v); belt(s, V3(pB) + [0, 0, 2.5], mach, a, i, v)
         frames.append(s.image())
         for _ in range(2): v = nxt(v, a, 1); a += v
     frames[0].save(OUT + '/belt_still.png')

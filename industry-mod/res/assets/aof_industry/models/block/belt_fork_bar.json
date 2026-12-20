@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/block","textures":{"s":"aof_industry:block/drive_belt_parts","particle":"minecraft:block/oak_planks"},"elements":[{"from":[7,0,5.5],"to":[9,1,10.5],"faces":{"east":{"texture":"#s","uv":[9.5,11.5,12.0,12.0]},"west":{"texture":"#s","uv":[9.5,11.5,12.0,12.0]},"up":{"texture":"#s","uv":[0.0,8.5,1.0,11.0]},"down":{"texture":"#s","uv":[0.0,8.5,1.0,11.0]}}}]}

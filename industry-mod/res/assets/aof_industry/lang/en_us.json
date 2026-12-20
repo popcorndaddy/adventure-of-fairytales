@@ -152,6 +152,8 @@
   "message.aof_industry.belt.no_more": "Not enough Drive Belts: you have %s and this needs %s",
   "message.aof_industry.belt.too_far": "A belt stretches %s blocks. Put a Belt Post in between",
   "message.aof_industry.belt.blocked": "Something is in the way",
+  "message.aof_industry.belt.wrong_side": "The machine is in the way. Use a side that faces the other end, or the top",
+  "message.aof_industry.belt.too_steep": "Too steep. Move the post further away or stack posts",
   "message.aof_industry.belt.same": "Both ends are on the same block",
   "message.aof_industry.belt.gone": "The other end isn't there any more",
   "message.aof_industry.belt.two_machines": "A belt has to lead to a Water Wheel or a Belt Post",

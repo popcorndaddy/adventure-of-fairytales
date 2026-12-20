@@ -35,7 +35,7 @@ public final class ClientSetup {
             e.register(HandCrankRenderer.ARM);
             e.register(WaterWheelRenderer.WHEEL);
             e.register(BeltRenderer.PULLEY);
-            e.register(BeltRenderer.BRACKET);
+            for (var m : new net.minecraft.resources.ResourceLocation[]{BeltRenderer.BRACKET, BeltRenderer.BRACKET_TOP, BeltRenderer.FORK_BAR, BeltRenderer.FORK_ARM, BeltRenderer.FORK_ARM_TALL}) e.register(m);
             e.register(MachineRenderers.PRESS_WHEEL);
             e.register(MachineRenderers.SMELTER_GEAR);
             for (String c : new String[]{"sorting_crate", "iron_sorting_crate", "emberbrass_sorting_crate", "moonsilver_sorting_crate"})

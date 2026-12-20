@@ -29,9 +29,11 @@ import org.joml.Vector3f;
  */
 final class BeltRenderer {
     private BeltRenderer() {}
-    static final ResourceLocation PULLEY = new ResourceLocation("aof_industry", "block/belt_pulley"), BRACKET = new ResourceLocation("aof_industry", "block/belt_bracket");
+    static final ResourceLocation PULLEY = new ResourceLocation("aof_industry", "block/belt_pulley"), BRACKET = new ResourceLocation("aof_industry", "block/belt_bracket"),
+            BRACKET_TOP = new ResourceLocation("aof_industry", "block/belt_bracket_top"), FORK_BAR = new ResourceLocation("aof_industry", "block/belt_fork_bar"),
+            FORK_ARM = new ResourceLocation("aof_industry", "block/belt_fork_arm"), FORK_ARM_TALL = new ResourceLocation("aof_industry", "block/belt_fork_arm_tall");
     private static final RenderType LEATHER = RenderType.entityCutoutNoCull(new ResourceLocation("aof_industry", "textures/entity/drive_belt.png"));
-    private static final double R = 3 / 16.0, HALF = 1 / 16.0, THICK = 0.25 / 16, GEAR = 3;
+    private static final double R = Belts.RADIUS, HALF = 1 / 16.0, THICK = 0.25 / 16, GEAR = 3;
 
     /** Draws the belts {@code node} looks after. {@code wheel} turns them; null when nothing does. */
     static void render(BeltNode node, WaterWheelBlockEntity wheel, float pt, PoseStack ps, MultiBufferSource buf, int overlay) {
@@ -60,10 +62,35 @@ final class BeltRenderer {
         @Override public void render(BeltPostBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
             if (be.getLevel() == null) return;
             WaterWheelBlockEntity w = be.wheel() != null && be.getLevel().getBlockEntity(be.wheel()) instanceof WaterWheelBlockEntity x ? x : null;
+            if (be.getBlockState().getValue(com.aof.industry.belt.BeltPostBlock.HEAD)) forks(be, ps, buf, light, overlay);
             BeltRenderer.render(be, w, pt, ps, buf, overlay);
         }
         @Override public boolean shouldRenderOffScreen(BeltPostBlockEntity be) { return !be.links().isEmpty(); }
         @Override public int getViewDistance() { return 96; }
+    }
+
+    /** A post's forks, turned to face their belts. They hold the pulleys by the ends of the axle, so nothing is in a belt's way. */
+    private static void forks(BeltPostBlockEntity be, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
+        var forks = Belts.forks(be.getLevel(), be.getBlockPos(), be, null);
+        if (forks.isEmpty()) forks = java.util.List.of(new Belts.Fork(new Vec3(1, 0, 0), java.util.List.of(0)));
+        for (int t = 0; t < forks.size(); t++) {
+            var f = forks.get(t); int n = f.belts().size(); boolean last = t == forks.size() - 1;
+            ps.pushPose();
+            ps.translate(0.5, Belts.FORK + t * Belts.TIER, 0.5);
+            ps.mulPose(new Quaternionf().rotationTo(new Vector3f(0, 0, -1), new Vector3f((float) f.axle().x, 0, (float) f.axle().z)));
+            for (int k = 0; k < n; k++) piece(be, ps, buf, light, overlay, FORK_BAR, 0, (k - (n - 1) / 2.0) * Belts.STEP, false);
+            for (int side = -1; side <= 1; side += 2) piece(be, ps, buf, light, overlay, last ? FORK_ARM : FORK_ARM_TALL, 0, side * (n * Belts.STEP / 2 + 0.5 / 16), side > 0);
+            if (!last) for (int k = 0; k < n; k++) piece(be, ps, buf, light, overlay, FORK_BAR, 15 / 16.0, (k - (n - 1) / 2.0) * Belts.STEP, false);
+            ps.popPose();
+        }
+    }
+    private static void piece(BeltPostBlockEntity be, PoseStack ps, MultiBufferSource buf, int light, int overlay, ResourceLocation model, double up, double along, boolean turned) {
+        ps.pushPose();
+        ps.translate(0, up, along);
+        if (turned) ps.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));
+        ps.translate(-0.5, -0.5, -0.5);
+        MachineRenderers.model(ps, buf, model, be.getBlockState(), light, overlay);
+        ps.popPose();
     }
 
     private static void pulley(BlockState state, Level level, PoseStack ps, MultiBufferSource buf, int overlay, Vec3 at, Vec3 axle, Direction out, double turn, Vec3 world) {
@@ -73,7 +100,7 @@ final class BeltRenderer {
         ps.translate(at.x, at.y, at.z);
         ps.mulPose(new Quaternionf().rotationTo(new Vector3f(0, 0, -1), out.step()));
         ps.translate(-0.5, -0.5, -0.5);
-        MachineRenderers.model(ps, buf, BRACKET, state, light, overlay);
+        MachineRenderers.model(ps, buf, out == Direction.UP ? BRACKET_TOP : BRACKET, state, light, overlay);
         ps.popPose();
         }
         ps.pushPose();                                            // drawn facing north, so its axle starts along z
@@ -90,7 +117,7 @@ final class BeltRenderer {
         Vec3 run = c.subtract(a); double len = run.length(); Vec3 u = run.scale(1 / len), n = axle.cross(u);      // n: outwards from the first strand
         boolean firstUp = n.y >= 0; double go = Math.min(1, Math.abs(speed) / 4);
         // slack: the strand coming back hangs (about 3 pixels over 5 blocks) and swings as it runs; the pulled one only dips
-        double hang = Math.min(0.45, 0.03 * len + 0.006 * len * len);
+        double hang = Belts.hang(len);
         VertexConsumer vc = buf.getBuffer(LEATHER); Matrix4f m = ps.last().pose(); Matrix3f nm = ps.last().normal();
         int k = Math.max(2, (int) Math.ceil(len * 2));
         double at = -(slid % 1);                                      // the pattern moves along the loop with the pulleys

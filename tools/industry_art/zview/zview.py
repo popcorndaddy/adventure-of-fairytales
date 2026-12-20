@@ -51,6 +51,7 @@ class Scene:
         d = np.array([-math.sin(a) * math.cos(b), -math.sin(b), math.cos(a) * math.cos(b)])
         up = np.array([0, 1.0, 0]); r = np.cross(d, up); r /= np.linalg.norm(r); u = np.cross(r, d)
         self.d, self.r, self.u = d, r, u
+        self.bg = np.array([139, 139, 139], np.float32)
         self.img = np.zeros((self.H, self.W, 4), np.float32)
         self.z = np.full((self.H, self.W), -1e9, np.float32)
 
@@ -93,8 +94,12 @@ class Scene:
         col = T[tv, tu]
         ok = inside & (col[..., 3] > 8) & (depth > self.z[y0:y1 + 1, x0:x1 + 1])
         zz = self.z[y0:y1 + 1, x0:x1 + 1]; im = self.img[y0:y1 + 1, x0:x1 + 1]
-        zz[ok] = depth[ok]
-        c = col.copy(); c[..., :3] *= shade; c[..., 3] = 255
+        c = col.copy(); c[..., :3] *= shade
+        if (col[ok][:, 3] < 250).any():                 # tinted glass: draw it after everything behind it
+            k = (c[..., 3:4] / 255)[ok]; back = np.where(im[ok][:, 3:4] > 0, im[ok][:, :3], self.bg)
+            im[ok] = np.concatenate([back * (1 - k) + c[ok][:, :3] * k, np.full((int(ok.sum()), 1), 255)], axis=1)
+            return
+        zz[ok] = depth[ok]; c[..., 3] = 255
         im[ok] = c[ok]
 
     def model(self, path, models_root, move=None, textures=None):

@@ -44,10 +44,18 @@ finished you can move on."
 - **Not seen in game:** everything drawn by the client (belt, pull-out preview, items in pipes, pipe ends). It compiles and
   the previews use the real models, but only the owner's PC can show it.
 
+### Colten's review, 20 Dec 08:43
+- Pipes "look cool" and the see-through glass stays. Not the bright orange metal (wants it "slightly more rustic") nor the
+  white dots on the glass. Redrawn: worn rails, iron collars, even glass tint, duller bands. Three materials drawn
+  (`pipe.py <assets> bronze|iron|oak`); bronze is in the branch until he picks. Delete the other two sets after that.
+- Belts cut through the post (his screenshot). The post's plate is now an open fork (`BeltRenderer.forks`): belts running the
+  same way sit side by side, others go on the next fork up. Belts may run off a post at 35 degrees at most. `Belts.problem`
+  checks both strands, hanging, against every block and the machine itself (`wrong_side`).
+
 ## Tests
 - `tools/bench/javatest/run_wheel.sh`: 26/0, `run_pipe.sh`: 9/0. All other sets pass.
 - **New: real in-game tests** `tools/bench/gametest/run.sh`: Forge's automatic test mode with our mod and Create, no PC files
-  needed. 27/27 on 20 Dec (running, still and falling water, shafts, stress, closed faces, overstress, tier batches, fuel
+  needed. 30/30 on 20 Dec (running, still and falling water, shafts, stress, closed faces, overstress, tier batches, fuel
   first, crank, boiler and heat pipe, belts, posts, the belt item and wrench, item pipes: delivery, full chests, breaks, saving, feeding a press). `NO_CREATE=1` checks the mod starts alone: it does. Needs `EULA=true`; Colten agreed to
   Minecraft's EULA for this test server on 20 Dec. Setup is in the script's header. Add a test class for each new machine.
 - Not covered: anything drawn on screen, and JEI.

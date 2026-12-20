@@ -123,6 +123,54 @@ public class RotationTests {
         h.succeed();
     }
 
+    /** Colten's screenshot, 20 Dec: the lower strand cut through the post. From one post to another, every way and slope
+     *  that's allowed: no strand may touch either post's pole or the bar of its fork. */
+    @InGame(ticks = 100)
+    public static void beltsNeverCutThroughAPost(GameTestHelper h) {
+        BlockPos a = new BlockPos(3, 3, 3); h.setBlock(a, Registry.BELT_POST.get()); int tried = 0;
+        for (BlockPos b : BlockPos.betweenClosed(0, 0, 0, 6, 6, 6)) {
+            if (b.getX() == 3 && b.getZ() == 3) continue;
+            BlockPos at = b.immutable(); h.setBlock(at, Registry.BELT_POST.get());
+            if (Belts.problem(h.getLevel(), end(h, a, Direction.UP), end(h, at, Direction.UP)) == null) {
+                tried++;
+                var path = Belts.path(h.getLevel(), end(h, a, Direction.UP), end(h, at, Direction.UP));
+                for (boolean lower : new boolean[]{true, false}) for (var v : Belts.strand(path, lower, 200)) { clear(path.from(), path, v, at); clear(path.to(), path, v, at); }
+            }
+            h.setBlock(at, Blocks.AIR);
+        }
+        is(tried > 100, "only " + tried + " runs were allowed"); h.succeed();
+    }
+    private static void clear(net.minecraft.world.phys.Vec3 pulley, Belts.Path path, net.minecraft.world.phys.Vec3 v, BlockPos to) {
+        var d = v.subtract(pulley); double up = d.y * 16, along = Math.abs(d.dot(path.axle())) * 16, across = Math.abs(d.x * path.axle().z - d.z * path.axle().x) * 16;
+        is(!(up < -6.9 && up > -8.1 && across < 1.1 && along < 2.6), "cuts the fork's bar towards " + to);
+        is(!(up < -7.9 && Math.max(Math.abs(d.x), Math.abs(d.z)) * 16 < 2.1), "cuts the pole towards " + to);
+    }
+
+    /** Belts on one post never share space: straight runs sit side by side, a corner gets the next fork up. */
+    @InGame(ticks = 100)
+    public static void beltsOnAPostKeepApart(GameTestHelper h) {
+        BlockPos mid = new BlockPos(3, 1, 3); BlockPos[] ends = {new BlockPos(0, 1, 3), new BlockPos(6, 1, 3), new BlockPos(3, 1, 0), new BlockPos(3, 1, 6)};
+        h.setBlock(mid, Registry.BELT_POST.get());
+        for (BlockPos e : ends) { h.setBlock(e, Registry.BELT_POST.get()); belt(h, mid, Direction.UP, e, Direction.UP); }
+        var n = (BeltNode) h.getBlockEntity(mid); var forks = Belts.forks(h.getLevel(), h.absolutePos(mid), n, null);
+        is(forks.size() == 2 && forks.get(0).belts().size() == 2 && forks.get(1).belts().size() == 2, "forks: " + forks);
+        for (int i = 0; i < 4; i++) for (int j = 0; j < i; j++) {
+            var x = Belts.path(h.getLevel(), end(h, mid, Direction.UP), end(h, ends[i], Direction.UP)).from(); var y = Belts.path(h.getLevel(), end(h, mid, Direction.UP), end(h, ends[j], Direction.UP)).from();
+            is(x.distanceTo(y) * 16 > 4.5, "pulleys " + i + " and " + j + " overlap: " + x.distanceTo(y) * 16);
+        }
+        h.succeed();
+    }
+
+    /** A belt can't run through the machine it's tied to, and from the top it clears the machine's edge. */
+    @InGame(ticks = 100)
+    public static void beltsClearTheirMachine(GameTestHelper h) {
+        wheel(h); press(h, Registry.MECHANICAL_PRESS.get(), FAR, 1);
+        no(h, "wrong_side", WHEEL, Direction.UP, FAR, Direction.SOUTH);
+        is(Belts.problem(h.getLevel(), end(h, WHEEL, Direction.UP), end(h, FAR, Direction.NORTH)) == null, "the facing side should work");
+        is(Belts.problem(h.getLevel(), end(h, WHEEL, Direction.UP), end(h, FAR, Direction.UP)) == null, "the top should work: " + Belts.problem(h.getLevel(), end(h, WHEEL, Direction.UP), end(h, FAR, Direction.UP)));
+        h.succeed();
+    }
+
     @InGame(ticks = 100)
     public static void theItemTiesAndTheWrenchUnties(GameTestHelper h) {
         wheel(h); press(h, Registry.MECHANICAL_PRESS.get(), FAR, 1);
