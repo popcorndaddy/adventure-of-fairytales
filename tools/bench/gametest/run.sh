@@ -26,6 +26,7 @@ mkdir -p "$B/mod" "$B/t"
 javac -nowarn --release 17 -cp "$CP:$B/reg" -d "$B/mod" $(find "$R/industry-mod/src" -name '*.java') 2>/dev/null
 (cd "$B" && mkdir -p reg && cd reg && unzip -qo "$JARS"/create-*.jar 'META-INF/jarjar/Registrate*' && unzip -qo META-INF/jarjar/Registrate*.jar)
 javac -nowarn --release 17 -cp "$B/mod:$CP:$B/reg" -d "$B/t" $(find "$H/src" -name '*.java') 2>&1 | grep -v '^Note' || true
+[ -f "$B/t/com/aof/industry/tests/TestMod.class" ] || { echo "The tests did not compile"; exit 1; }
 cp -r "$H/META-INF" "$B/t/"; mkdir -p "$B/t/data/aof_industry_tests/structures"
 echo '{"pack":{"pack_format":15,"description":"tests"}}' > "$B/t/pack.mcmeta"
 # The test launcher always makes a normal world with a random seed and ignores level-type, so gravel, cave water and animals

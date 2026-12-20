@@ -67,7 +67,7 @@ public class PipeTests {
     public static void breakingAPipeDropsWhatItCarried(GameTestHelper h) {
         Container a = box(h, A), b = box(h, B); run(h); a.setItem(0, new ItemStack(Items.IRON_INGOT, 4));
         h.runAfterDelay(15, () -> { is(moving(h) == 4, "4 should be on their way"); h.setBlock(new BlockPos(3, 2, 3), Blocks.AIR); });
-        h.runAfterDelay(60, () -> { h.assertItemEntityCountIs(Items.IRON_INGOT, new BlockPos(2, 2, 3), 5, 4);        // dropped items can drift over 3 blocks is(count(a, Items.IRON_INGOT) + count(b, Items.IRON_INGOT) == 0, "copied"); h.succeed(); });
+        h.runAfterDelay(60, () -> { h.assertItemEntityCountIs(Items.IRON_INGOT, new BlockPos(2, 2, 3), 5, 4); is(count(a, Items.IRON_INGOT) + count(b, Items.IRON_INGOT) == 0, "copied"); h.succeed(); });        // dropped items can drift over 3 blocks, so look 5 round
     }
 
     /** Barrel to press (through its side) to barrel: ingots and coal find their slots, plates come out. */
