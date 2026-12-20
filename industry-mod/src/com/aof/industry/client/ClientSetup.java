@@ -27,11 +27,15 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(Registry.ARTIFICERS_ANVIL_BE.get(), AnvilRenderer::new);
             e.registerBlockEntityRenderer(Registry.HAND_CRANK_BE.get(), HandCrankRenderer::new);
             e.registerBlockEntityRenderer(Registry.WATER_WHEEL_BE.get(), WaterWheelRenderer::new);
+            e.registerBlockEntityRenderer(Registry.ITEM_PIPE_BE.get(), ItemPipeRenderer::new);
+            e.registerBlockEntityRenderer(Registry.BELT_POST_BE.get(), BeltRenderer.Post::new);
         });
         modBus.addListener((ModelEvent.RegisterAdditional e) -> {
             e.register(MachineRenderers.PRESS_HEAD);
             e.register(HandCrankRenderer.ARM);
             e.register(WaterWheelRenderer.WHEEL);
+            e.register(BeltRenderer.PULLEY);
+            e.register(BeltRenderer.BRACKET);
             e.register(MachineRenderers.PRESS_WHEEL);
             e.register(MachineRenderers.SMELTER_GEAR);
             for (String c : new String[]{"sorting_crate", "iron_sorting_crate", "emberbrass_sorting_crate", "moonsilver_sorting_crate"})
@@ -51,6 +55,7 @@ public final class ClientSetup {
                 e.registerSpriteSet(Registry.ANVIL_SPARK.get(), AnvilSparkParticle.Provider::new));
         MinecraftForge.EVENT_BUS.addListener(OutlineRenderer::tick);
         MinecraftForge.EVENT_BUS.addListener(OutlineRenderer::render);
+        MinecraftForge.EVENT_BUS.addListener(BeltPreview::render);
         MinecraftForge.EVENT_BUS.addListener(WrenchOverlay::tick);
         MinecraftForge.EVENT_BUS.addListener(WrenchOverlay::render);
         MinecraftForge.EVENT_BUS.addListener(FrameRecorder::register);

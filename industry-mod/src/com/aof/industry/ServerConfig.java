@@ -25,6 +25,13 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.DoubleValue CREATE_STRESS;
     public static final ForgeConfigSpec.DoubleValue CREATE_MIN_SPEED;
 
+    public static final ForgeConfigSpec.IntValue BELT_LENGTH;
+    public static final ForgeConfigSpec.IntValue BELTS_PER_WHEEL;
+    public static final ForgeConfigSpec.IntValue PIPE_ITEMS;
+    public static final ForgeConfigSpec.IntValue PIPE_DELAY;
+    public static final ForgeConfigSpec.IntValue PIPE_PACE;
+    public static final ForgeConfigSpec.IntValue PIPE_LENGTH;
+
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
         b.push("crateFeeding");
@@ -56,6 +63,20 @@ public final class ServerConfig {
                 .defineInRange("createStress", 4.0, 0.0, 1024.0);
         CREATE_MIN_SPEED = b.comment("Create only: the slowest shaft that can turn a machine, in RPM. 4 lets every Create power source work, large water wheels included.")
                 .defineInRange("createMinimumSpeed", 4.0, 1.0, 256.0);
+        BELT_LENGTH = b.comment("The longest a Drive Belt can stretch, in blocks. A longer run needs a Belt Post.")
+                .defineInRange("beltLength", 5, 1, 32);
+        BELTS_PER_WHEEL = b.comment("How many machines one Water Wheel can turn.")
+                .defineInRange("machinesPerWheel", 4, 1, 16);
+        b.pop();
+        b.push("itemPipes");
+        PIPE_ITEMS = b.comment("How many items an Output end takes at a time.")
+                .defineInRange("itemsAtATime", 4, 1, 64);
+        PIPE_DELAY = b.comment("Ticks between one lot and the next (20 = one second).")
+                .defineInRange("ticksBetween", 10, 1, 200);
+        PIPE_PACE = b.comment("Ticks items take to cross one pipe.")
+                .defineInRange("ticksPerPipe", 5, 1, 40);
+        PIPE_LENGTH = b.comment("The most pipes an Output end looks through for somewhere to put its items.")
+                .defineInRange("maxPipes", 256, 8, 4096);
         b.pop();
         SPEC = b.build();
     }

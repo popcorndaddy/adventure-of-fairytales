@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/block","textures":{"s":"aof_industry:block/item_pipe","particle":"minecraft:block/copper_block"},"elements":[{"from":[6,6,5.25],"to":[10,10,5.75],"faces":{"north":{"texture":"#s","uv":[15.0,0.0,16.0,1.0]},"south":{"texture":"#s","uv":[15.0,0.0,16.0,1.0]}}}],"render_type":"minecraft:cutout"}

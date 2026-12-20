@@ -238,6 +238,19 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
         return false;
     }
 
+    /** Only what some recipe for this die uses together with everything already in the inputs. Fuel counts as an ingredient
+     *  only once its partner is here (coal joins Ember Dust; on its own it's for the firebox). */
+    @Override public boolean goesWithInputs(ItemStack s) {
+        if (level == null || feedFuel(s) && !hasInputs()) return false;
+        ItemStack die = items.get(DIE);
+        for (PressingRecipe r : level.getRecipeManager().getAllRecipesFor(Registry.PRESSING.get())) {
+            if (r.needsDie() ? !r.die().test(die) : !die.isEmpty()) continue;
+            if (r.inputs().stream().noneMatch(c -> c.ingredient().test(s))) continue;
+            if (inputs().stream().allMatch(in -> in.isEmpty() || r.inputs().stream().anyMatch(c -> c.ingredient().test(in)))) return true;
+        }
+        return false;
+    }
+
     @Override public int[] getSlotsForFace(Direction d) { return d == Direction.UP ? TOP : d == Direction.DOWN ? BOTTOM : SIDES; }
     @Override public boolean canPlaceItem(int i, ItemStack s) {
         if (i < DIE) return true;

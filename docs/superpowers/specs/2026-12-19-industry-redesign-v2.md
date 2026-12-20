@@ -289,6 +289,12 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
   within 12 blocks as a visible drifting stream of light, with no pipes.
 - This replaces approved §9.3 mechanic 5's draining pockets (owner: extracted, not drained).
 
+## 9b. Owner's changes, 20 Dec (they replace anything above that disagrees)
+- The Water Wheel stands on its own and turns machines through **Drive Belts** (an item: pull it from one end to the other;
+  5 blocks at most, then a **Belt Post**). Belts and posts join Ch 4.
+- **Item Pipes** join the mod: the Artificer's Wrench sets each end to Import or Output, shown by its mouth and a coloured
+  band. The Wrench is mainly for pipes and belts, less for machine faces.
+
 ## 10. Already built, and what changes for it
 
 - **Chapter 1** (branch `main-session/industry-ch1`): built, unchanged.

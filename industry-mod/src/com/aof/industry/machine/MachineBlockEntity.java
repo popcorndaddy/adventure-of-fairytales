@@ -56,6 +56,10 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
     protected abstract int fuelSlot();
     protected abstract int upgradeSlot(Upgrade u);          // -1 when the machine doesn't take that upgrade
     protected abstract int[] outputSlots();
+    /** Whether a pipe should put {@code s} in with the ingredients that are already here (so it never jams the machine). */
+    public boolean goesWithInputs(ItemStack s) { return true; }
+    public boolean isFuelSlot(int i) { return i == fuelSlot(); }
+    public boolean isOutputSlot(int i) { for (int o : outputSlots()) if (o == i) return true; return false; }
     /** True when there is something to work on right now (inputs with a valid recipe and room for the result). */
     protected abstract boolean hasWork();
     /** Advance the work by {@code amount} units (1 = one vanilla tick at base speed). */

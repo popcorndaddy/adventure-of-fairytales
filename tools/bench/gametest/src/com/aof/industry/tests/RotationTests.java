@@ -2,6 +2,9 @@ package com.aof.industry.tests;
 
 import com.aof.industry.Registry;
 import com.aof.industry.ServerConfig;
+import com.aof.industry.belt.BeltNode;
+import com.aof.industry.belt.Belts;
+import com.aof.industry.belt.DriveBeltItem;
 import com.aof.industry.crank.HandCrankBlock;
 import com.aof.industry.heat.EmberBoilerBlockEntity;
 import com.aof.industry.machine.MachineBlock;
@@ -16,6 +19,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -49,13 +53,25 @@ public class RotationTests {
         if (running) h.setBlock(new BlockPos(5, 1, 2), Blocks.WATER);
         else for (int x = 1; x < 6; x++) h.setBlock(new BlockPos(x, 1, 2), Blocks.WATER);
     }
-    private static void wheel(GameTestHelper h) { h.setBlock(NORTH, Registry.WATER_WHEEL.get().defaultBlockState().setValue(WaterWheelBlock.FACING, Direction.NORTH)); }
+    private static final BlockPos WHEEL = NORTH;
+    private static void wheel(GameTestHelper h) { h.setBlock(WHEEL, Registry.WATER_WHEEL.get().defaultBlockState().setValue(WaterWheelBlock.FACING, Direction.NORTH)); }
+    private static Belts.End end(GameTestHelper h, BlockPos p, Direction face) { return new Belts.End(h.absolutePos(p), face); }
+    /** Ties a belt the way the item does, or fails with the reason it can't. */
+    private static void belt(GameTestHelper h, BlockPos a, Direction af, BlockPos b, Direction bf) {
+        String why = Belts.problem(h.getLevel(), end(h, a, af), end(h, b, bf));
+        is(why == null, "the belt didn't fit: " + why);
+        Belts.tie(h.getLevel(), end(h, a, af), end(h, b, bf), 3);
+    }
+    private static void no(GameTestHelper h, String want, BlockPos a, Direction af, BlockPos b, Direction bf) {
+        String why = Belts.problem(h.getLevel(), end(h, a, af), end(h, b, bf)); is(want.equals(why), "expected " + want + ", got " + why);
+    }
+    private static final BlockPos FAR = new BlockPos(3, 2, 5);
 
     @InGame(ticks = 400)
     public static void runningWaterTurnsThePress(GameTestHelper h) {
         channel(h, true); wheel(h);
         h.runAfterDelay(60, () -> {
-            var p = press(h, 4);
+            var p = press(h, Registry.MECHANICAL_PRESS.get(), FAR, 4); belt(h, WHEEL, Direction.UP, FAR, Direction.UP);
             h.runAfterDelay(120, () -> is(plates(p) == 0, "a turned press must be slower than a fuelled one (plate within 120 ticks)"));
             h.runAfterDelay(150, () -> { is(plates(p) == 1, "expected 1 plate after 150 ticks, got " + plates(p)); is(!p.isBurning(), "no fuel may burn"); h.succeed(); });
         });
@@ -63,7 +79,7 @@ public class RotationTests {
 
     @InGame(ticks = 300)
     public static void stillWaterDoesNothing(GameTestHelper h) {
-        channel(h, false); wheel(h); var p = press(h, 4);
+        channel(h, false); wheel(h); var p = press(h, Registry.MECHANICAL_PRESS.get(), FAR, 4); belt(h, WHEEL, Direction.UP, FAR, Direction.UP);
         h.runAfterDelay(200, () -> { is(plates(p) == 0 && !p.isTurning(), "still water turned the press"); h.succeed(); });
     }
 
@@ -74,11 +90,56 @@ public class RotationTests {
         h.runAfterDelay(100, () -> { h.assertBlockPresent(Registry.WATER_WHEEL.get(), NORTH); h.succeed(); });
     }
 
+    @InGame(ticks = 200)
+    public static void beltFallsWhenItsMachineGoes(GameTestHelper h) {
+        press(h, Registry.MECHANICAL_PRESS.get(), FAR, 1); wheel(h); belt(h, WHEEL, Direction.UP, FAR, Direction.UP);
+        var w = (BeltNode) h.getBlockEntity(WHEEL);
+        h.runAfterDelay(5, () -> h.setBlock(FAR, Blocks.AIR));
+        h.runAfterDelay(30, () -> { is(w.links().isEmpty(), "the belt is still tied"); h.assertItemEntityCountIs(Registry.DRIVE_BELT.get(), FAR, 3, 3); h.succeed(); });
+    }
+
+    @InGame(ticks = 500)
+    public static void aPostCarriesTheBeltOn(GameTestHelper h) {
+        channel(h, true); wheel(h);
+        BlockPos post = new BlockPos(1, 2, 4), second = new BlockPos(5, 2, 5);
+        h.setBlock(post, Registry.BELT_POST.get());
+        var p = press(h, Registry.MECHANICAL_PRESS.get(), FAR, 4); var q = press(h, Registry.MECHANICAL_PRESS.get(), second, 4);
+        belt(h, FAR, Direction.UP, post, Direction.UP); belt(h, post, Direction.UP, WHEEL, Direction.UP); belt(h, second, Direction.UP, WHEEL, Direction.UP);
+        no(h, "loop", post, Direction.UP, WHEEL, Direction.UP); no(h, "has_belt", FAR, Direction.UP, WHEEL, Direction.UP);
+        h.runAfterDelay(80, () -> is(p.isTurning() && q.isTurning(), "both presses should turn: " + p.isTurning() + " " + q.isTurning()));
+        h.runAfterDelay(81, () -> h.setBlock(post, Blocks.AIR));
+        h.runAfterDelay(130, () -> { is(!p.isTurning() && q.isTurning(), "only the press behind the broken post should stop"); h.assertItemEntityCountIs(Registry.DRIVE_BELT.get(), post, 3, 6); h.succeed(); });
+    }
+
     @InGame(ticks = 100)
-    public static void wheelFallsOffWithItsMachine(GameTestHelper h) {
-        press(h, 1); wheel(h);
-        h.runAfterDelay(5, () -> h.setBlock(PRESS, Blocks.AIR));
-        h.runAfterDelay(10, () -> { h.assertBlockNotPresent(Registry.WATER_WHEEL.get(), NORTH); h.assertItemEntityPresent(Registry.WATER_WHEEL.get().asItem(), NORTH, 3); h.succeed(); });
+    public static void beltRules(GameTestHelper h) {
+        wheel(h); press(h, Registry.MECHANICAL_PRESS.get(), FAR, 1); press(h, Registry.MECHANICAL_PRESS.get(), new BlockPos(5, 2, 5), 1);
+        no(h, "two_machines", FAR, Direction.UP, new BlockPos(5, 2, 5), Direction.UP); no(h, "same", WHEEL, Direction.UP, WHEEL, Direction.UP);
+        h.setBlock(new BlockPos(3, 2, 4), Blocks.STONE); h.setBlock(new BlockPos(3, 3, 4), Blocks.STONE);
+        no(h, "blocked", WHEEL, Direction.UP, FAR, Direction.UP);
+        BlockPos a = new BlockPos(0, 0, 6), b = new BlockPos(0, 6, 6); h.setBlock(a, Registry.BELT_POST.get()); h.setBlock(b, Registry.BELT_POST.get());
+        no(h, "too_far", a, Direction.UP, b, Direction.UP);
+        is(Belts.cost(0.6) == 1 && Belts.cost(1.4) == 1 && Belts.cost(1.6) == 2 && Belts.cost(5.5) == 5, "a belt should cover about a block");
+        h.succeed();
+    }
+
+    @InGame(ticks = 100)
+    public static void theItemTiesAndTheWrenchUnties(GameTestHelper h) {
+        wheel(h); press(h, Registry.MECHANICAL_PRESS.get(), FAR, 1);
+        var p = h.makeMockSurvivalPlayer(); var s = new ItemStack(Registry.DRIVE_BELT.get(), 8); p.setItemInHand(InteractionHand.MAIN_HAND, s);
+        click(h, p, WHEEL, Direction.UP); is(DriveBeltItem.first(s, h.getLevel()) != null, "the belt should be in hand, tied to the wheel");
+        click(h, p, FAR, Direction.UP);
+        var w = (BeltNode) h.getBlockEntity(WHEEL); is(w.links().size() == 1, "no belt was tied");
+        int used = 8 - s.getCount(); is(used >= 1 && used <= 4 && used == w.links().get(0).cost(), "belts used: " + used);
+        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Registry.ARTIFICERS_WRENCH.get()));
+        click(h, p, FAR, Direction.UP);
+        is(w.links().isEmpty(), "the wrench didn't take the belt off"); is(p.getInventory().countItem(Registry.DRIVE_BELT.get()) == used, "belts given back: " + p.getInventory().countItem(Registry.DRIVE_BELT.get()));
+        h.succeed();
+    }
+    static void click(GameTestHelper h, net.minecraft.world.entity.player.Player p, BlockPos at, Direction face) { click(h, p, at, face, net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(at)).relative(face, 0.5)); }
+    static void click(GameTestHelper h, net.minecraft.world.entity.player.Player p, BlockPos at, Direction face, net.minecraft.world.phys.Vec3 where) {
+        var s = p.getMainHandItem(); var hit = new net.minecraft.world.phys.BlockHitResult(where, face, h.absolutePos(at), false);
+        s.onItemUseFirst(new net.minecraft.world.item.context.UseOnContext(p, InteractionHand.MAIN_HAND, hit));
     }
 
     /** Creative motor at z = 1 turning a shaft at z = 2 that runs into the press's north face. */
@@ -196,7 +257,7 @@ public class RotationTests {
     @InGame(ticks = 100)
     public static void everyRecipeLoaded(GameTestHelper h) {
         var m = h.getLevel().getRecipeManager();
-        for (String id : new String[]{"water_wheel", "hand_crank", "ember_boiler", "brass_heat_pipe"})
+        for (String id : new String[]{"water_wheel", "drive_belt", "belt_post", "item_pipe", "hand_crank", "ember_boiler", "brass_heat_pipe"})
             is(m.byKey(new net.minecraft.resources.ResourceLocation("aof_industry", id)).isPresent(), "recipe missing: " + id);
         is(!Block.getDrops(Registry.WATER_WHEEL.get().defaultBlockState(), h.getLevel(), h.absolutePos(PRESS), null).isEmpty(), "the Water Wheel drops nothing");
         h.succeed();

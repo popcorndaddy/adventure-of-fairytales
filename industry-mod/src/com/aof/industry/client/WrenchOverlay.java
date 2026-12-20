@@ -55,6 +55,13 @@ public final class WrenchOverlay {
         if (holding(p) && mc.hitResult instanceof BlockHitResult bh && bh.getType() == HitResult.Type.BLOCK
                 && mc.level.getBlockEntity(bh.getBlockPos()) instanceof Wrenchable w)
             mc.gui.setOverlayMessage(FaceLabel.label(bh.getDirection(), w.face(bh.getDirection())), false);
+        // the same for the pipe end you're looking at
+        if (holding(p) && mc.hitResult instanceof BlockHitResult bh && bh.getType() == HitResult.Type.BLOCK
+                && mc.level.getBlockEntity(bh.getBlockPos()) instanceof com.aof.industry.pipe.ItemPipeBlockEntity pipe) {
+            Direction side = com.aof.industry.pipe.ItemPipeBlock.side(bh.getLocation(), bh.getBlockPos(), bh.getDirection());
+            var text = com.aof.industry.wrench.PipesAndBelts.label(mc.level, bh.getBlockPos(), side, pipe.mode(side));
+            if (text != null) mc.gui.setOverlayMessage(text, false);
+        }
         if (--rescan > 0) return;
         rescan = 10;
         crates.clear();

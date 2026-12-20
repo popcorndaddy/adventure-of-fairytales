@@ -11,7 +11,8 @@ import net.minecraft.resources.ResourceLocation;
 
 /**
  * Turns the wheel (model block/water_wheel_wheel, drawn facing north) about its axle, interpolated every frame between
- * the client ticks that advance it (anim/WheelMotion). The bracket and axle housing are the block's own still model.
+ * the client ticks that advance it (anim/WheelMotion). The trestle is the block's own still model. Its Drive Belts are drawn by
+ * BeltRenderer.
  */
 public class WaterWheelRenderer implements BlockEntityRenderer<WaterWheelBlockEntity> {
     public static final ResourceLocation WHEEL = new ResourceLocation("aof_industry", "block/water_wheel_wheel");
@@ -34,5 +35,8 @@ public class WaterWheelRenderer implements BlockEntityRenderer<WaterWheelBlockEn
         ps.translate(-0.5, -0.5, -0.5);
         MachineRenderers.model(ps, buf, WHEEL, be.getBlockState(), light, overlay);
         ps.popPose();
+        BeltRenderer.render(be, be, pt, ps, buf, overlay);
     }
+    @Override public boolean shouldRenderOffScreen(WaterWheelBlockEntity be) { return !be.links().isEmpty(); }
+    @Override public int getViewDistance() { return 96; }
 }

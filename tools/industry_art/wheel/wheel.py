@@ -4,22 +4,13 @@
 
 Two octagon rims of lapped timbers that fill one block, a boarded drum between them, 8 paddles standing on the drum and
 reaching 2 px past the rims into the water, an iron hub with a copper cap (the Hand Crank's family). Signature:
-river-worn. The paddles go dark and wet towards their tips, and the copper straps have started to turn green. Drawn facing north. water_wheel_wheel turns; water_wheel is the still bracket.
+river-worn. The paddles go dark and wet towards their tips, and the copper straps have started to turn green. Drawn facing north. water_wheel_wheel turns; water_wheel is the trestle it stands on
+(water_wheel_deep when there's water below).
 """
-import json, os, sys
-from PIL import Image
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from hand import model, pack, part, quarter, save
 
-PAL = {  # one letter per tone, darkest first
-    # dry timber (the Sorting Crate's warm oak, with deeper shadows)
-    'a': (64, 41, 29), 'b': (90, 58, 36), 'c': (116, 78, 46), 'd': (142, 100, 60), 'e': (168, 122, 72), 'f': (192, 148, 92), 'g': (214, 174, 116),
-    # wet timber
-    'h': (44, 36, 36), 'i': (60, 48, 44), 'j': (80, 63, 54), 'k': (102, 81, 65), 'l': (126, 103, 82),
-    # copper, then its green patina
-    'm': (92, 46, 34), 'n': (134, 70, 44), 'o': (172, 98, 58), 'p': (204, 132, 80), 'q': (240, 190, 140),
-    'r': (54, 98, 88), 's': (82, 138, 118), 't': (132, 182, 154),
-    # iron
-    '0': (30, 33, 43), '1': (46, 51, 64), '2': (66, 73, 88), '3': (90, 99, 115), '4': (120, 131, 146), '5': (158, 169, 182), '6': (208, 217, 225),
-}
 G = {
  # rim timber seen from in front, outer edge on top; a bolted copper strap at each end holds the lapped joint
  'rim': ["qfgfgfp", "oeddeds"],
@@ -50,53 +41,17 @@ G = {
  'cap':      ["qpo", "ptn", "onm"],
  'cap_s':    ["pon"],
  'cap_v':    ["q", "p", "n"],
- # bracket: the plate on the machine and the axle housing
- 'plate':    ["45555443", "4q3333n2", "43222232", "43211232", "43211232", "43222232", "3o3333m1", "32222110"],
- 'plate_e':  ["54433221"],
- 'plate_v':  ["5", "4", "4", "3", "3", "2", "2", "1"],
- 'house':    ["qppn", "pmmn", "omnn", "nnmm"],
- 'house_h':  ["pppo", "onnm"],
- 'house_v':  ["qp", "po", "on", "nm"],
+ # trestle: oak legs on a foot beam, an iron bearing with a copper ring; wet posts down to the stream bed
+ 'leg':      ["fd", "ec", "ed", "fd", "ec", "dc"],
+ 'leg_s':    ["dc", "cb", "cc", "db", "cb", "cb"],
+ 'beam':     ["egfefgfefefe", "cdcdccdcddcb"],
+ 'beam_t':   ["fgffgffefgfe", "deeededeedde"],
+ 'beam_e':   ["ec", "cb"],
+ 'bearing':  ["45543", "4qpo2", "4p0n2", "3onm1", "32211"],
+ 'bearing_u':["55443", "43332"],
+ 'bearing_s':["54", "43", "43", "32", "21"],
+ 'deep':     ["dc", "cb", "kj", "lj", "kj", "ki", "lj", "kj", "ji", "kj", "ki", "jh", "kj", "ji", "ji", "ih"],
 }
-for k, g in G.items(): assert len({len(r) for r in g}) == 1, k
-
-SHEET = 64
-def pack():
-    im = Image.new('RGBA', (SHEET, SHEET), (0, 0, 0, 0)); at = {}; x = y = h = 0
-    for k in sorted(G, key=lambda k: (-len(G[k]), k)):
-        g = G[k]; w = len(g[0])
-        if x + w > SHEET: x = 0; y += h + 1; h = 0
-        for j, r in enumerate(g):
-            for i, c in enumerate(r): im.putpixel((x + i, y + j), PAL[c] + (255,))
-        at[k] = [v * 16 / SHEET for v in (x, y, x + w, y + len(g))]; x += w + 1; h = max(h, len(g))
-    assert y + h <= SHEET
-    return im, at
-
-# ---- geometry. Parts are written for the 12 o'clock position, then turned in quarter turns (boxes) and 45s (rotation).
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'zview'))
-from zview import corners, rot_z
-
-NORMAL = {'north': (0, 0, -1), 'south': (0, 0, 1), 'east': (1, 0, 0), 'west': (-1, 0, 0), 'up': (0, 1, 0), 'down': (0, -1, 0)}
-def near(a, b): return all(abs(x - y) < 1e-6 for x, y in zip(a, b))
-
-def quarter(el, k):
-    """The same element k quarter turns clockwise (seen from in front, the north), its pixels turning with it."""
-    if k % 4 == 0: return el
-    fr, to, faces = el; turn = rot_z(90 * k)
-    p, q = turn(fr), turn(to)
-    lo = [round(min(a, b), 4) for a, b in zip(p, q)]; hi = [round(max(a, b), 4) for a, b in zip(p, q)]
-    out = {}
-    for f, (tex, rot) in faces.items():
-        n = rot_z(90 * k, 0, 0)(NORMAL[f])
-        nf = next(g for g, v in NORMAL.items() if near(v, n))
-        tl, tr, bl = (turn(c) for c in corners(f, fr, to))
-        TL, TR, BL = corners(nf, lo, hi); BR = tuple(TR[i] + BL[i] - TL[i] for i in range(3))
-        add = next(a for a, (c0, c1) in {0: (TL, TR), 90: (TR, BR), 180: (BR, BL), 270: (BL, TL)}.items() if near(c0, tl) and near(c1, tr))
-        out[nf] = (tex, (rot + add) % 360)
-    return lo, hi, out
-
-def part(fr, to, **faces): return fr, to, {f: (t, 0) for f, t in faces.items()}
-
 def wheel():
     els = []                                                         # (element, turned a further 45)
     rim = lambda z0, z1: part([4.5, 14, z0], [11.5, 16, z1], north='rim', south='rim', up='rim_out', down='rim_in', east='rim_end', west='rim_end')
@@ -115,31 +70,25 @@ def wheel():
     els.append((part([6.5, 6.5, 2.5], [9.5, 9.5, 3.5], north='cap', up='cap_s', down='cap_s', east='cap_v', west='cap_v'), False))
     return els
 
-TURNED = {'hub_side', 'hub_sideb'}                                   # drawn lengthways: turned a quarter on the top and bottom
-def bracket():
-    return [(part([4, 4, 15], [12, 12, 16], north='plate', south='plate', up='plate_e', down='plate_e', east='plate_v', west='plate_v'), False),
-            (part([6, 6, 12.5], [10, 10, 15], north='house', up='house_h', down='house_h', east='house_v', west='house_v'), False)]
-
-def model(els, at, display=None, parent='minecraft:block/block'):
-    out = []
-    for (fr, to, faces), diag in els:
-        e = {'from': fr, 'to': to}
-        if diag: e['rotation'] = {'origin': [8, 8, 8], 'axis': 'z', 'angle': 45}
-        e['faces'] = {}
-        for f, (t, r) in faces.items():
-            if t in TURNED and f in ('up', 'down'): r = (r + 90) % 360
-            e['faces'][f] = {'texture': '#s', 'uv': at[t], **({'rotation': r} if r else {})}
-        out.append(e)
-    m = {'parent': parent, 'textures': {'s': 'aof_industry:block/water_wheel', 'particle': 'minecraft:block/spruce_planks'}, 'elements': out}
-    if display: m['display'] = display
-    return m
+TURNED = {'hub_side', 'hub_sideb'}
+def trestle(deep):
+    """An A-frame at each end of the axle; with water below, posts carry on down to the stream bed."""
+    els = []
+    for z in (0, 14):
+        for a in (22.5, -22.5):
+            els.append((part([7, -0.5, z + .25], [9, 5.5, z + 1.75], north='leg', south='leg', east='leg_s', west='leg_s'), a))
+        els.append((part([2, 0, z], [14, 2, z + 2], north='beam', south='beam', up='beam_t', down='beam_t', east='beam_e', west='beam_e'), 0))
+        els.append((part([5.5, 5.5, z], [10.5, 10.5, z + 2], north='bearing', south='bearing', up='bearing_u', down='bearing_u', east='bearing_s', west='bearing_s'), 0))
+        if deep:
+            for x in (3, 11): els.append((part([x, -16, abs(z - .5)], [x + 2, 0, abs(z - .5) + 2], north='deep', south='deep', east='deep', west='deep'), 0))
+    return els
 
 def write(A):
-    im, at = pack(); im.save(f'{A}/textures/block/water_wheel.png')
-    def w(p, d): json.dump(d, open(f'{A}/{p}', 'w'), separators=(',', ':'))
-    w('models/block/water_wheel_wheel.json', model(wheel(), at)); w('models/block/water_wheel.json', model(bracket(), at))
-    s = 0.52
-    w('models/item/water_wheel.json', model(wheel() + bracket(), at, {'gui': {'rotation': [20, 150, 0], 'translation': [0, 0, 0], 'scale': [s + .06] * 3}}))
-    w('blockstates/water_wheel.json', {'variants': {f'facing={d}': {'model': 'aof_industry:block/water_wheel', **({'y': y} if y else {})}
-                                                    for d, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
+    im, at = pack(G); im.save(f'{A}/textures/block/water_wheel.png')
+    M = lambda els, **k: model([(e, 45 if d is True else d or 0) for e, d in els], at, 'aof_industry:block/water_wheel', 'minecraft:block/spruce_planks', turned=TURNED, **k)
+    save(f'{A}/models/block/water_wheel_wheel.json', M(wheel()))
+    save(f'{A}/models/block/water_wheel.json', M(trestle(False))); save(f'{A}/models/block/water_wheel_deep.json', M(trestle(True)))
+    save(f'{A}/models/item/water_wheel.json', M(wheel() + trestle(False), display={'gui': {'rotation': [20, 150, 0], 'translation': [0, 0, 0], 'scale': [.58] * 3}}))
+    save(f'{A}/blockstates/water_wheel.json', {'variants': {f'deep={str(deep).lower()},facing={d}': {'model': 'aof_industry:block/water_wheel' + ('_deep' if deep else ''), **({'y': y} if y else {})}
+         for deep in (False, True) for d, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
 if __name__ == '__main__': write(sys.argv[1])

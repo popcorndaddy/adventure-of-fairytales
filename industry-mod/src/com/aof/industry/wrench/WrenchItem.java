@@ -19,7 +19,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 import java.util.List;
 
 /**
- * The Artificer's Wrench (Chapter 1). Right-click a face of one of our blocks to cycle it Both, In, Out, Closed;
+ * The Artificer's Wrench (Chapter 1). Mostly for pipes and belts (owner, 20 Dec): right-click the end of an Item Pipe to
+ * change it between Import, Output and off; right-click a belt's pulley, on the wheel or the machine, to take the belt
+ * off; sneak-right-click a pipe to pick it up. On machines and crates: right-click a face of one of our blocks to cycle it Both, In, Out, Closed;
  * sneak-right-click to turn the block to face you. It acts before the block's own right-click, so it never opens a
  * screen. While it's held, the client draws each face's frame and each crate's feed lines (client/WrenchOverlay).
  */
@@ -34,6 +36,7 @@ public class WrenchItem extends Item {
         var id = ForgeRegistries.BLOCKS.getKey(state.getBlock());
         if (id == null || !"aof_industry".equals(id.getNamespace())) return InteractionResult.PASS;
         Player p = ctx.getPlayer();
+        if (PipesAndBelts.use(ctx, state)) return InteractionResult.sidedSuccess(level.isClientSide);
         if (p != null && p.isShiftKeyDown()) {
             if (!state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) return InteractionResult.PASS;
             Direction to = p.getDirection().getOpposite();
@@ -56,6 +59,7 @@ public class WrenchItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack s, Level l, List<Component> tip, TooltipFlag f) {
+        tip.add(Component.translatable("tooltip.aof_industry.wrench.pipe").withStyle(net.minecraft.ChatFormatting.GRAY));
         tip.add(Component.translatable("tooltip.aof_industry.wrench").withStyle(net.minecraft.ChatFormatting.GRAY));
         tip.add(Component.translatable("tooltip.aof_industry.wrench.turn").withStyle(net.minecraft.ChatFormatting.GRAY));
     }

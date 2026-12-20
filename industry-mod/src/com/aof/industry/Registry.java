@@ -105,6 +105,15 @@ public final class Registry {
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f, 3.0f).sound(SoundType.WOOD).noOcclusion().forceSolidOn()));
     public static final RegistryObject<BlockEntityType<com.aof.industry.wheel.WaterWheelBlockEntity>> WATER_WHEEL_BE = BLOCK_ENTITIES.register("water_wheel",
             () -> BlockEntityType.Builder.of(com.aof.industry.wheel.WaterWheelBlockEntity::new, WATER_WHEEL.get()).build(null));
+    public static final RegistryObject<Item> DRIVE_BELT = ITEMS.register("drive_belt", () -> new com.aof.industry.belt.DriveBeltItem(new Item.Properties()));
+    public static final RegistryObject<Block> BELT_POST = block("belt_post", () -> new com.aof.industry.belt.BeltPostBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5f, 3.0f).sound(SoundType.WOOD).noOcclusion()));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.belt.BeltPostBlockEntity>> BELT_POST_BE = BLOCK_ENTITIES.register("belt_post",
+            () -> BlockEntityType.Builder.of(com.aof.industry.belt.BeltPostBlockEntity::new, BELT_POST.get()).build(null));
+    public static final RegistryObject<Block> ITEM_PIPE = block("item_pipe", () -> new com.aof.industry.pipe.ItemPipeBlock(
+            BlockBehaviour.Properties.of().strength(1.0f, 4.0f).sound(SoundType.COPPER).noOcclusion().isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false)));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.pipe.ItemPipeBlockEntity>> ITEM_PIPE_BE = BLOCK_ENTITIES.register("item_pipe",
+            () -> BlockEntityType.Builder.of(com.aof.industry.pipe.ItemPipeBlockEntity::new, ITEM_PIPE.get()).build(null));
     public static final RegistryObject<Block> ARTIFICERS_ANVIL = block("artificers_anvil", () -> new com.aof.industry.anvil.ArtificersAnvilBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0f, 1200f).sound(SoundType.ANVIL)
                     .requiresCorrectToolForDrops().noOcclusion().lightLevel(s -> 4)));
