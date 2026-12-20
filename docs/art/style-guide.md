@@ -56,6 +56,7 @@ recolour it with the material's 8-step ramp and add the material's own mark by h
   Scripts: `tools/industry_art/v6/items_b1.py`, `items_b2.py`, `items_b3.py`.
 - **Kept as they were** (owner: "the gear looks horrible and so does the wire and spring. the older designers were
   better"): the Emberbrass gear, Moonsilver wire and Moonsilver spring. Don't redraw them without asking.
+  (20 Dec: he asked for the wire and spring to be redrawn after all; see `tools/industry_art/parts/`. The gear stays.)
 
 ## Telling our materials apart
 

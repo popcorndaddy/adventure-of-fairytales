@@ -29,8 +29,8 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * The Hand Crank (redesign v2, Ch 3). Placed on a face of a machine that can be turned (the press), it sticks out
- * from that face. Hold right-click: every repeat is a quarter turn that keeps the machine working for a moment, at 75%
+ * The Hand Crank (redesign v2, Ch 3). Placed on top of the press, where it turns the screw (owner, 20 Dec), or on
+ * the side of a Crusher. Hold right-click: every repeat is a quarter turn that keeps the machine working for a moment, at 75%
  * speed and with no fuel. Turning makes you a little hungry, like sprinting. FACING = the way it sticks out.
  */
 public class HandCrankBlock extends BaseEntityBlock {
@@ -57,13 +57,16 @@ public class HandCrankBlock extends BaseEntityBlock {
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING); }
     @Override public BlockState getStateForPlacement(BlockPlaceContext c) {
         BlockState s = defaultBlockState().setValue(FACING, c.getClickedFace());
-        return canSurvive(s, c.getLevel(), c.getClickedPos()) ? s : null;
+        if (canSurvive(s, c.getLevel(), c.getClickedPos())) return s;
+        if (c.getPlayer() != null && !c.getLevel().isClientSide && c.getLevel().getBlockEntity(c.getClickedPos().relative(c.getClickedFace().getOpposite())) instanceof MachineBlockEntity m && m.acceptsRotation())
+            c.getPlayer().displayClientMessage(net.minecraft.network.chat.Component.translatable(m.takesCrank(Direction.UP) ? "message.aof_industry.crank.top" : "message.aof_industry.crank.side"), true);
+        return null;
     }
     @Override public boolean canSurvive(BlockState s, LevelReader l, BlockPos p) {
         Direction back = s.getValue(FACING).getOpposite();
         BlockPos at = p.relative(back);
-        // our machines aren't full blocks (the press is a frame), so they always hold a crank; anything else needs a solid face
-        return l.getBlockEntity(at) instanceof MachineBlockEntity || l.getBlockState(at).isFaceSturdy(l, at, s.getValue(FACING));
+        // our machines say which of their faces have something to clamp on; anything else needs a solid face
+        return l.getBlockEntity(at) instanceof MachineBlockEntity m && m.acceptsRotation() ? m.takesCrank(s.getValue(FACING)) : l.getBlockState(at).isFaceSturdy(l, at, s.getValue(FACING));
     }
     @Override public BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
         return d == s.getValue(FACING).getOpposite() && !canSurvive(s, l, p) ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState() : s;

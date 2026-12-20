@@ -63,6 +63,7 @@ public class DriveBeltItem extends Item {
         if (level.isClientSide) return InteractionResult.SUCCESS;
         End a = first(stack, level), b = new End(pos, ctx.getClickedFace());
         if (a == null || !Belts.canTie(level, a.pos())) {
+            if (!Belts.grips(level, b)) { p.displayClientMessage(message("no_grip"), true); return InteractionResult.CONSUME; }
             CompoundTag t = stack.getOrCreateTag();
             t.putLong(END, pos.asLong()); t.putByte(FACE, (byte) b.face().get3DDataValue()); t.putString(DIM, level.dimension().location().toString());
             level.playSound(null, pos, SoundEvents.ARMOR_EQUIP_LEATHER, SoundSource.BLOCKS, 0.6f, 1.2f);

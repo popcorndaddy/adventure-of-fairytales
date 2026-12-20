@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "W",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:rods/wooden"
+    },
+    "W": {
+      "item": "aof_industry:moonsilver_wire"
+    }
+  },
+  "result": {
+    "item": "aof_industry:moonsilver_spool"
+  }
+}

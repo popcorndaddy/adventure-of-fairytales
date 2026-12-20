@@ -27,8 +27,8 @@ G = {
  'rim':    ["%$##"], 'rim_o': ["%%$%", "#$#@"], 'rim_i': ["@!@@", "!!@!"], 'rim_s': ["$", "#"], 'spoke': ["5", "4", "4"], 'spoke_s': ["43", "32", "32"],
  'hub':    ["665", "6ih", "5hg"], 'hub_s': ["655", "432", "543"], 'crank': ["65", "5i", "43"], 'crank_s': ["5", "4", "3"],
  # shape plates: worn iron with the shape cut in
- 'sh_e':   ["65566555"], 'sh_gear': ["66566566", "62662624", "56222245", "62200225", "62200225", "56222244", "52552524", "54544544"], 'sh_wire': ["66566566", "62222224", "56555524", "62222225", "62554545", "52222224", "54554544", "54544544"],
- 'in_gear': ["........", ".N.OO.N.", "..PONO..", ".OO..NO.", ".NO..ON.", "..NONM..", ".M.NM.M.", "........"], 'in_wire': ["........", ".POONON.", "......N.", ".NOONOM.", ".O......", ".NONNMM.", "........", "........"],
+ 'sh_e':   ["@#@@#@@@"], 'sh_gear': ["#@##@##@", "#0#00#0#", "@#0000#@", "#00##00#", "@00##00@", "#@0000##", "@0#00@0#", "@##@###$"], 'sh_wire': ["#@##@##@", "##0000@#", "@0###@0#", "#0#00#0#", "@0#00@0@", "#0#@##0#", "@#0000@#", "@##@##0$"],
+ 'in_gear': ["........", ".O.NN.O.", "..POOO..", ".OO..ON.", ".OO..ON.", "..OOON..", ".N.MN.M.", "........"], 'in_wire': ["........", "..POOO..", ".P....O.", ".O.PO.N.", ".O.ON.N.", ".O....M.", "..NNNM..", "......M."],
  'ingot_t': ["PQPPO", "PPOPO", "OOONN"], 'ingot_f': ["OPOON", "NNMNM"], 'ingot_s': ["PON", "NMM"], 'plate_t': ["QQQQQQ", "QNNNNQ", "OOOOOO", "OOOOOO", "OOOOOO", "QOOOOQ", "PPPPPP"], 'plate_w': ["QNNNNNP", "QOOOOOP", "QOOOOOP", "QOOOOOP", "QOOOOOP", "QOOOOOP"], 'plate_e': ["OONONM"], 'plate_e7': ["OONONNM"],
 }
 def body(lit, coal):
@@ -62,49 +62,32 @@ G.update({
  'p_foot': ["5565565555655565", "3343433343334333"], 'p_foot_t': ["5655565556555655", *["4544454445444544", "4454445444544454"] * 7, "4434443444344434"],
  'p_oak': ["65878878878856", "437YY7YY7YY734"], 'p_oak_s': ["65878878878856", "437Y7YY7YY7734"], 'p_oak_t': ["6588788887885" + "6", *["548778777877" + "45", "547Y7YY7YY7745"] * 6, "43YSYYSYSYYS34"],
  'p_bed_e': ["$#$$#$##$#$#"], 'p_bed_s': ["$#$##$#$##$"], 'p_bed': ["$%%$%%%$%%%$", "%$$#$$$$#$$#", "%$##@####@$#", "$$#@#@@#@##@", "%$@#@@@@#@$#", "$#@@#@@@@#$#", "%$#@@@#@@#$@", "$$@#@@@@#@##", "%$##@#@@##$#", "$#$#$$#$$#$@", "@#@@#@@#@@#@"],
- 'p_col': ["65555554", "54444443", "5x4444x3", "54433443", "54333343", "54333343", "54433443", "5x4444x3"], 'p_col_s': ["5554", "4443", "4x43", "4443", "4433", "4443", "4x43", "4332"], 'p_col_b': ["55555554", "44444443", "4x4444x3", "44444443", "44434443", "44444433", "4x4444x3", "33333332"],
+ 'p_col': ["65555554", "54444443", "5x4444x3", "54433443", "54333343", "54333343", "54433443", "5x4444x3"], 'p_col_s': ["554", "443", "4x3", "443", "433", "443", "4x3", "432"], 'p_col_b': ["55555554", "44444443", "4x4444x3", "44444443", "44434443", "44444433", "4x4444x3", "33333332"],
  'p_cheek': ["87", "7Y", "8Y", "7S", "7Y", "YS", "SR"], 'p_gus': ["5544", "4433", "3332"], 'p_gus_s': ["54", "43", "32"],
- 'p_arm': ["655556", "544444", "544443", "433332"], 'p_arm_s': ["6565556555565", "54x444ii44x44", "5444443h44443", "4333332g33332"], 'p_arm_t': ["665656", "565455", "555455", "545555", "566665", "561165", "561165", "566665", "555455", "545554", "565544", "555545", "454444"], 'p_arm_d': ["443434", "343333", "333433", "343333", "333333", "331133", "331133", "333333", "343333", "333433", "343333", "333333", "323232"],
+ 'p_arm': ["655556", "544444", "544443", "433332"], 'p_arm_s': ["656555655556", "5x444ii444x4", "544443h44443", "433332g33332"], 'p_arm_t': ["665656", "565455", "555455", "545555", "566665", "561165", "561165", "566665", "545554", "565544", "555545", "454444"], 'p_arm_d': ["443434", "343333", "333433", "343333", "333333", "331133", "331133", "333333", "343333", "333433", "343333", "333333", "323232"],
  'p_ram': ["%$%%$%%$", "#@##@##@"], 'p_ram_t': ["65566556", "54454445", "54555545", "64566545", "54566544", "54555545", "54445444", "45544554"], 'p_ram_d': ["$#$$#$$#", "#@#@##@#", "$#@##@#$", "#@#@@#@#", "#@#@@#@#", "$#@##@#$", "#@#@##@#", "$#$#$$#$"],
- 'p_bear': ["655", "4ih", "4hg", "543", "443", "332"], 'p_bear_s': ["65", "43", "43", "54", "43", "32"], 'p_bear_t': ["66", "65", "54"],
  'p_neck': ["%@", "$!", "%@", "$!", "%@"], 'p_whl': ["6556", "ihhg"], 'p_whl_t': ["6556", "5hg5", "5hg5", "6554"],
 })
 # each tier's trim: what the oak and the brass fittings are made of
 TIERS = {'': {}, 'iron_': {'R': (44, 45, 50), 'S': (78, 80, 86), 'Y': (112, 114, 120), '7': (146, 148, 152), '8': (186, 188, 190)},
          'emberbrass_': {'R': (74, 36, 20), 'S': (120, 62, 30), 'Y': (162, 88, 40), '7': (196, 116, 56), '8': (224, 156, 88), 'g': (120, 62, 30), 'h': (176, 98, 44), 'i': (232, 172, 104)},
          'moonsilver_': {'R': (48, 54, 92), 'S': (82, 92, 142), 'Y': (122, 136, 188), '7': (162, 176, 218), '8': (206, 216, 242), 'g': (82, 92, 142), 'h': (146, 160, 208), 'i': (220, 228, 250)}}
-GEAR = ["....##....", ".##.##.##.", ".########.", "..##..##..", "####..####", "####..####", "..##..##..", ".########.", ".##.##.##.", "....##...."]
-WIRE = ["#########.", "........#.", "........#.", ".########.", ".#........", ".#........", ".########.", "........#.", "........#.", "#########."]
-def items(A, at):
-    """The shape plates as items: a worn iron plate with the shape cut right through."""
-    from PIL import Image
-    for name, cut in (('gear', GEAR), ('wire', WIRE)):
-        im = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-        for y in range(1, 15):
-            for x in range(1, 15):
-                if (x, y) in ((1, 1), (14, 1), (1, 14), (14, 14)): continue
-                hole = 3 <= x <= 12 and 3 <= y <= 12 and cut[y - 3][x - 3] == '#'
-                above = 3 <= x <= 12 and 4 <= y <= 12 and cut[y - 4][x - 3] == '#'
-                c = ('1' if above else '2') if hole else '3' if x == 14 or y == 14 else '6' if x == 1 or y == 1 else '6' if above else '54545455'[(x * 5 + y * 3) % 8]
-                im.putpixel((x, y), INK[c][:3] + (255,))
-        im.save(f'{A}/textures/item/{name}_shape.png'); save(f'{A}/models/item/{name}_shape.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'aof_industry:item/{name}_shape'}})
 def press(B, M):
     """The press stands open at the front so the metal on its bed shows. The ram slides in y; its wheel turns on the screw."""
     body = [P([0, 0, 0], [16, 2, 16], n='p_foot', s='p_foot', e='p_foot', w='p_foot', u='p_foot_t', d='p_foot_t'), P([1, 2, 1], [15, 4, 15], n='p_oak', s='p_oak', e='p_oak_s', w='p_oak_s', u='p_oak_t'),
-        P([2, 4, 1], [14, 5, 12], n='p_bed_e', s='p_bed_e', e='p_bed_s', w='p_bed_s', u='p_bed'), P([4, 4, 12], [12, 12, 16], n='p_col', s='p_col_b', e='p_col_s', w='p_col_s'),
-        P([3, 4, 13], [4, 11, 15], w='p_cheek', n='p_cheek', s='p_cheek', u='p_cheek'), P([12, 4, 13], [13, 11, 15], e='p_cheek', n='p_cheek', s='p_cheek', u='p_cheek'),
-        P([6, 9, 10.5], [10, 12, 12], n='p_gus', e='p_gus_s', w='p_gus_s', d='p_gus'), P([5, 12, 3], [11, 15.5, 16], n='p_arm', s='p_arm', e='p_arm_s', w='p_arm_s', u='p_arm_t', d='p_arm_d')]
-    body += [P([x, 4, 6.5], [x + 1.5, 10, 9.5], e='p_bear', w='p_bear', n='p_bear_s', s='p_bear_s', u='p_bear_t') for x in (0, 14.5)]
+        P([2, 4, 2], [14, 5, 13], n='p_bed_e', s='p_bed_e', e='p_bed_s', w='p_bed_s', u='p_bed'), P([4, 4, 13], [12, 12, 16], n='p_col', s='p_col_b', e='p_col_s', w='p_col_s'),
+        P([3, 4, 13.5], [4, 11, 15.5], w='p_cheek', n='p_cheek', s='p_cheek', u='p_cheek'), P([12, 4, 13.5], [13, 11, 15.5], e='p_cheek', n='p_cheek', s='p_cheek', u='p_cheek'),
+        P([6, 9, 11.5], [10, 12, 13], n='p_gus', e='p_gus_s', w='p_gus_s', d='p_gus'), P([5, 12, 4], [11, 16, 16], n='p_arm', s='p_arm', e='p_arm_s', w='p_arm_s', u='p_arm_t', d='p_arm_d')]
     for tier in TIERS: save(B + tier + 'mechanical_press.json', {**M(body), 'textures': {'s': f'aof_industry:block/{tier}mechanical_press', 'particle': f'aof_industry:block/{tier}mechanical_press'}})
-    save(B + 'mechanical_press_head.json', M([P([4, 10, 3], [12, 11.5, 11], n='p_ram', s='p_ram', e='p_ram', w='p_ram', u='p_ram_t', d='p_ram_d'), P([7, 11.5, 6], [9, 16.5, 8], n='p_neck', s='p_neck', e='p_neck', w='p_neck')]))
-    save(B + 'mechanical_press_wheel.json', M([P([6, 16, 5], [10, 17.2, 9], n='p_whl', s='p_whl', e='p_whl', w='p_whl', u='p_whl_t', d='p_whl_t'), P([4.5, 16.3, 6.5], [11.5, 16.9, 7.5], n='spoke_h', s='spoke_h', u='spoke_h', d='spoke_h', e='rod_e', w='rod_e')]))
+    save(B + 'mechanical_press_head.json', M([P([4, 10, 4], [12, 11.5, 12], n='p_ram', s='p_ram', e='p_ram', w='p_ram', u='p_ram_t', d='p_ram_d'), P([7, 11.5, 7], [9, 16.5, 9], n='p_neck', s='p_neck', e='p_neck', w='p_neck')]))
+    save(B + 'mechanical_press_wheel.json', M([P([6, 16, 6], [10, 17.2, 10], n='p_whl', s='p_whl', e='p_whl', w='p_whl', u='p_whl_t', d='p_whl_t'), P([4.5, 16.3, 7.5], [11.5, 16.9, 8.5], n='spoke_h', s='spoke_h', u='spoke_h', d='spoke_h', e='rod_e', w='rod_e')]))
     for s in ('gear', 'wire'):
-        save(B + f'press_shape_{s}.json', M([P([4, 5, 3], [12, 6, 11], n='sh_e', s='sh_e', e='sh_e', w='sh_e', u='sh_' + s)])); save(B + f'press_metal_{s}.json', M([P([4, 6.03, 3], [12, 6.04, 11], u='in_' + s)], render='cutout', tint=True))
-    save(B + 'press_ingot.json', M([P([5.5, 5, 5.5], [10.5, 6.6, 8.5], u='ingot_t', n='ingot_f', s='ingot_f', e='ingot_s', w='ingot_s')], tint=True)); save(B + 'press_plate.json', M([P([5, 5, 3.5], [11, 5.7, 10.5], u='plate_t', n='plate_e', s='plate_e', e='plate_e7', w='plate_e7'), P([4.5, 5, 4], [11.5, 5.68, 10], u='plate_w', n='plate_e7', s='plate_e7', e='plate_e', w='plate_e')], tint=True))
+        save(B + f'press_shape_{s}.json', M([P([4, 5, 4], [12, 6, 12], n='sh_e', s='sh_e', e='sh_e', w='sh_e', u='sh_' + s)])); save(B + f'press_metal_{s}.json', M([P([4, 6.03, 4], [12, 6.04, 12], u='in_' + s)], render='cutout', tint=True))
+    save(B + 'press_ingot.json', M([P([5.5, 5, 6.5], [10.5, 6.6, 9.5], u='ingot_t', n='ingot_f', s='ingot_f', e='ingot_s', w='ingot_s')], tint=True)); save(B + 'press_plate.json', M([P([5, 5, 4.5], [11, 5.7, 11.5], u='plate_t', n='plate_e', s='plate_e', e='plate_e7', w='plate_e7'), P([4.5, 5, 5], [11.5, 5.68, 11], u='plate_w', n='plate_e7', s='plate_e7', e='plate_e', w='plate_e')], tint=True))
 def write(A):
     im, at = pack(G, size=128, pal=INK); im.save(f'{A}/textures/block/ember_engine.png')
     for tier, trim in TIERS.items(): pack(G, size=128, pal={**INK, **trim})[0].save(f'{A}/textures/block/{tier}mechanical_press.png')
-    items(A, at); B = f'{A}/models/block/'
+    B = f'{A}/models/block/'
     M = lambda els, **k: model([e if isinstance(e[0], tuple) else (e, 0) for e in els], at, 'aof_industry:block/ember_engine', k.pop('particle', 'minecraft:block/bricks'), **k)
     save(B + 'ember_engine.json', M(body(False, 0))); save(B + 'ember_engine_coal.json', M(body(False, 1)[-1:])); save(B + 'ember_engine_embers.json', M(body(True, 1)[-1:]))
     save(B + 'ember_engine_wheel.json', M(flywheel())); save(B + 'ember_engine_beam.json', M(beam())); save(B + 'ember_engine_rod.json', M(rod()))

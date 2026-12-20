@@ -105,6 +105,7 @@ public final class IndustryJei implements IModPlugin {
         info(r, Registry.EMBER_DUST.get(), "jei.aof_industry.info.ember_dust");
         info(r, Registry.EMBER_CHARGE.get(), "jei.aof_industry.info.ember_charge");
         for (ItemLike s : new ItemLike[]{Registry.GEAR_SHAPE.get(), Registry.WIRE_SHAPE.get()}) info(r, s, "jei.aof_industry.info.shapes");
+        info(r, Registry.MOONSILVER_WIRE.get(), "jei.aof_industry.info.wire");
         info(r, Registry.EMBER_ENGINE.get(), "jei.aof_industry.info.ember_engine");
         info(r, Registry.UPGRADE_FRAME.get(), "jei.aof_industry.info.upgrade_frame");
         info(r, Registry.EFFICIENCY_UPGRADE.get(), "jei.aof_industry.info.efficiency");

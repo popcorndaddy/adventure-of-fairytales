@@ -46,29 +46,32 @@ public final class PressRenderer implements BlockEntityRenderer<MechanicalPressB
             if (!part) bed(ps, buf, st, mid, shaped ? PX : 0, light, overlay);
             else if (shaped) MachineRenderers.metal(ps, buf, gear ? GEAR : WIRE, st, MetalLook.tint(mid), light, overlay);
             else if (mid.is(PLATES)) MachineRenderers.metal(ps, buf, PLATE, st, MetalLook.tint(mid), light, overlay);
-            else flat(be, ps, buf, mid, 8, 5.4, 7, 0.4f, light, overlay);
+            else flat(be, ps, buf, mid, 8, 5.4, 8, 0.4f, light, overlay);
         }
         for (int i = 0, n = Math.min(3, (metal.getCount() + 6) / 8 + (metal.getCount() > 1 ? 1 : 0)); i < n && metal.getCount() > 1; i++) {        // waiting
             ps.pushPose();
-            ps.translate(12.9 * PX, (5 + i * 0.95) * PX, 4.6 * PX); ps.mulPose(Axis.YP.rotationDegrees(90)); ps.scale(0.6f, 0.6f, 0.6f); ps.translate(-8 * PX, -5 * PX, -7 * PX);
+            ps.translate(12.9 * PX, (5 + i * 0.95) * PX, 5.2 * PX); ps.mulPose(Axis.YP.rotationDegrees(90)); ps.scale(0.6f, 0.6f, 0.6f); ps.translate(-8 * PX, -5 * PX, -8 * PX);
             if (metal.is(Tags.Items.INGOTS)) MachineRenderers.metal(ps, buf, INGOT, st, MetalLook.tint(metal), light, overlay);
             ps.popPose();
         }
-        if (!metal.isEmpty() && !done.isEmpty()) for (int i = 0; i < Math.min(3, (done.getCount() + 7) / 8); i++) flat(be, ps, buf, done, 3.1, 5.25 + i * 0.4, 3.2 + i * 0.3, 0.22f, light, overlay);       // finished
+        if (!metal.isEmpty() && !done.isEmpty()) for (int i = 0; i < Math.min(3, (done.getCount() + 7) / 8); i++) flat(be, ps, buf, done, 3.1, 5.25 + i * 0.4, 3.8 + i * 0.3, 0.22f, light, overlay);       // finished
         ps.pushPose();
         ps.translate(0, -drop * PX, 0);
         MachineRenderers.model(ps, buf, HEAD, st, light, overlay);
         ps.popPose();
-        ps.pushPose();                                                  // the screw: it turns as the ram goes up and down
-        ps.translate(0.5, 0, 7 * PX); ps.mulPose(Axis.YP.rotationDegrees((float) (drop * 55))); ps.translate(-0.5, 0, -7 * PX);
-        MachineRenderers.model(ps, buf, WHEEL, st, light, overlay);
-        ps.popPose();
+        if (be.getLevel() == null || !be.getLevel().getBlockState(be.getBlockPos().above()).is(Registry.HAND_CRANK.get())
+                && com.aof.industry.belt.Belts.tiedTo(be.getLevel(), be.getBlockPos(), net.minecraft.core.Direction.UP) == null) {      // a crank or a pulley takes the handwheel's place
+            ps.pushPose();                                              // the screw: it turns as the ram goes up and down
+            ps.translate(0.5, 0, 0.5); ps.mulPose(Axis.YP.rotationDegrees((float) (drop * 55))); ps.translate(-0.5, 0, -0.5);
+            MachineRenderers.model(ps, buf, WHEEL, st, light, overlay);
+            ps.popPose();
+        }
         ps.popPose();
     }
     private static void bed(PoseStack ps, MultiBufferSource buf, BlockState st, ItemStack s, float up, int light, int overlay) {
         ps.pushPose(); ps.translate(0, up, 0);
         if (s.is(Tags.Items.INGOTS)) MachineRenderers.metal(ps, buf, INGOT, st, MetalLook.tint(s), light, overlay);
-        else { ps.translate(0.5, 5.4 * PX, 7 * PX); ps.mulPose(Axis.XP.rotationDegrees(90)); ps.scale(0.4f, 0.4f, 0.4f); Minecraft.getInstance().getItemRenderer().renderStatic(s, ItemDisplayContext.FIXED, light, overlay, ps, buf, null, 0); }
+        else { ps.translate(0.5, 5.4 * PX, 0.5); ps.mulPose(Axis.XP.rotationDegrees(90)); ps.scale(0.4f, 0.4f, 0.4f); Minecraft.getInstance().getItemRenderer().renderStatic(s, ItemDisplayContext.FIXED, light, overlay, ps, buf, null, 0); }
         ps.popPose();
     }
     private static void flat(MechanicalPressBlockEntity be, PoseStack ps, MultiBufferSource buf, ItemStack s, double x, double y, double z, float size, int light, int overlay) {

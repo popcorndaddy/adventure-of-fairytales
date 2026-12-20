@@ -56,6 +56,9 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
     public MechanicalPressBlockEntity(BlockPos pos, BlockState state) { super(Registry.MECHANICAL_PRESS_BE.get(), pos, state, SIZE); }
     @Override public boolean acceptsRotation() { return true; }
     @Override public boolean acceptsHeat() { return false; }
+    /** The crank turns the screw, so it goes on top (owner, 20 Dec). A belt's pulley goes there too, or on the back. */
+    @Override public boolean takesCrank(Direction face) { return face == Direction.UP; }
+    @Override public boolean takesBelt(Direction face) { return face == Direction.UP || face == getBlockState().getValue(MachineBlock.FACING).getOpposite(); }
 
     // ---- by hand ----
     /** Right-click: lay metal, a shape plate or an upgrade on it; an empty hand takes the finished parts, or else the metal
@@ -223,9 +226,6 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
     private void impact() {
         if (level == null) return;
         double x = worldPosition.getX() + 0.5, y = worldPosition.getY() + 5.5 / 16.0, z = worldPosition.getZ() + 0.5;
-        Direction f = getBlockState().getValue(MachineBlock.FACING);
-        double[] c = HearthSmelterBlockEntity.rotate(0, -1 / 16.0, f);   // the bed sits a little toward the front
-        x += c[0]; z += c[1];
         level.playLocalSound(x, y, z, com.aof.industry.Registry.PRESS_STAMP.get(), SoundSource.BLOCKS, 0.7f, 0.95f + level.random.nextFloat() * 0.1f, false);
         liftIn = (int) (com.aof.industry.anim.PressStroke.HOLD_END - com.aof.industry.anim.PressStroke.STRIKE_END);
         for (int i = 0; i < 6; i++)

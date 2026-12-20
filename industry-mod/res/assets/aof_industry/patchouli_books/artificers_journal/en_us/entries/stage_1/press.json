@@ -17,7 +17,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "The press needs something to turn it. Start with a $(item)Hand Crank$() on its side: hold right-click and it stamps.$(br2)Later, run a $(item)Drive Belt$() to it from a $(item)Water Wheel$(), which needs no fuel, or an $(item)Ember Engine$(), which burns fuel and is twice as fast.",
+   "text": "The press needs something to turn it. Start with a $(item)Hand Crank$() on top: hold right-click and it stamps.$(br2)Later, run a $(item)Drive Belt$() to it from a $(item)Water Wheel$(), which needs no fuel, or an $(item)Ember Engine$(), which burns fuel and is twice as fast.",
    "title": "Turning It"
   },
   {

@@ -3,6 +3,7 @@ package com.aof.industry.ore;
 import com.aof.industry.Registry;
 import com.aof.industry.press.PressingRecipe;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
@@ -17,6 +18,9 @@ import java.util.List;
 public final class CrusherBlockEntity extends OreMachineBlockEntity {
     public CrusherBlockEntity(BlockPos pos, BlockState state) { super(Registry.CRUSHER_BE.get(), pos, state, 1); }
     @Override public boolean acceptsRotation() { return true; }
+    /** Its iron side and back plates; the front is open and the top is the hopper. */
+    @Override public boolean takesCrank(Direction face) { return face.getAxis().isHorizontal() && face != getBlockState().getValue(com.aof.industry.machine.MachineBlock.FACING); }
+    @Override public boolean takesBelt(Direction face) { return takesCrank(face); }
     @Override protected Job find(ItemStack ore) {
         if (level != null) for (PressingRecipe r : level.getRecipeManager().getAllRecipesFor(Registry.CRUSHING.get()))
             if (r.matches(List.of(ore), ItemStack.EMPTY)) return new Job(r.result(), ItemStack.EMPTY, r.time());

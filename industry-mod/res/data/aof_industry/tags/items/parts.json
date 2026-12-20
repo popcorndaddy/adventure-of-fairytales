@@ -28,6 +28,7 @@
     "aof_industry:emberbrass_gear",
     "aof_industry:moonsilver_spring",
     "aof_industry:moonsilver_wire",
-    "#aof_industry:shapes"
+    "#aof_industry:shapes",
+    "aof_industry:moonsilver_spool"
   ]
 }

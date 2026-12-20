@@ -1,1 +1,1 @@
-{"parent":"minecraft:block/block","textures":{"s":"aof_industry:block/ember_engine","particle":"minecraft:block/bricks"},"elements":[{"from":[4,6.03,3],"to":[12,6.04,11],"faces":{"up":{"texture":"#s","uv":[12.5,0.0,13.5,1.0],"tintindex":0}}}],"render_type":"minecraft:cutout"}
+{"parent":"minecraft:block/block","textures":{"s":"aof_industry:block/ember_engine","particle":"minecraft:block/bricks"},"elements":[{"from":[4,6.03,4],"to":[12,6.04,12],"faces":{"up":{"texture":"#s","uv":[12.5,0.0,13.5,1.0],"tintindex":0}}}],"render_type":"minecraft:cutout"}

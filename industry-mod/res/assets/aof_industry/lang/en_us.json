@@ -45,7 +45,7 @@
   "jei.aof_industry.info.reach": "Goes in a Sorting Crate's upgrade panel. Each one widens an Emberbrass or Moonsilver crate's pickup by 4 blocks (up to 4).",
   "jei.aof_industry.info.speed": "Machines: each one makes the work 1.5x faster (up to 4) but burns fuel faster too.\n\nSorting Crates: makes an Emberbrass or Moonsilver crate pick up items faster.",
   "jei.aof_industry.info.smelter": "A furnace that grows. The Hearth Smelter smelts one item at a time at furnace speed; the Iron-bound, Emberbrass and Moonsilver tiers smelt 3, 5 and 7 side by side.\n\nCraft each tier around the one before. Hoppers: top for items, sides for fuel, bottom for the results.",
-  "jei.aof_industry.info.press": "Stamps metal into plates, and into other shapes when a shape plate lies on it. It has no screen:\n- Right-click with metal to lay it on the press.\n- Right-click with an empty hand to take the finished parts, or the metal back.\n- Right-click with a shape plate to lay it on. Sneak and right-click with an empty hand to take it off.\n\nIt needs something to turn it: a Hand Crank on its side, a Drive Belt from a Water Wheel or Ember Engine, or a Create shaft.\n\nSpeed and Auto-output Upgrades go on by right-clicking, and come off like shape plates. Hoppers and pipes put metal in from the top or sides and take parts from below.\n\nThe Iron-bound, Emberbrass and Moonsilver tiers press 3, 5 and 7 parts per stroke.",
+  "jei.aof_industry.info.press": "Stamps metal into plates, and into other shapes when a shape plate lies on it. It has no screen:\n- Right-click with metal to lay it on the press.\n- Right-click with an empty hand to take the finished parts, or the metal back.\n- Right-click with a shape plate to lay it on. Sneak and right-click with an empty hand to take it off.\n\nIt needs something to turn it: a Hand Crank on top, a Drive Belt from a Water Wheel or Ember Engine (to its top or back), or a Create shaft.\n\nSpeed and Auto-output Upgrades go on by right-clicking, and come off like shape plates. Hoppers and pipes put metal in from the top or sides and take parts from below.\n\nThe Iron-bound, Emberbrass and Moonsilver tiers press 3, 5 and 7 parts per stroke.",
   "block.aof_industry.iron_sorting_crate": "Iron-bound Sorting Crate",
   "block.aof_industry.emberbrass_sorting_crate": "Emberbrass Sorting Crate",
   "block.aof_industry.moonsilver_sorting_crate": "Moonsilver Sorting Crate",
@@ -134,7 +134,7 @@
   "jei.aof_industry.hammering": "Artificer's Anvil",
   "jei.aof_industry.strikes": "6 strikes, 3 on the beat",
   "block.aof_industry.hand_crank": "Hand Crank",
-  "jei.aof_industry.info.hand_crank": "Place it on the side or top of a Mechanical Press or Crusher and hold right-click to turn it. The machine works for as long as you turn it, and burns no fuel. Turning it makes you a little hungry. A Crusher that has fuel burns that instead, because that's faster. The side the crank is on must let things in (see the Artificer's Wrench).",
+  "jei.aof_industry.info.hand_crank": "Place it on top of a Mechanical Press, or on the side or back of a Crusher, and hold right-click to turn it. The machine works for as long as you turn it, and burns no fuel. Turning it makes you a little hungry. A Crusher that has fuel burns that instead, because that's faster. The side the crank is on must let things in (see the Artificer's Wrench).",
   "block.aof_industry.water_wheel": "Water Wheel",
   "jei.aof_industry.info.water_wheel": "Stands on its own in or over moving water: above, below or beside it. Still water doesn't turn it. Run a Drive Belt from the wheel to a Mechanical Press or Crusher to turn it, with no fuel at all. One wheel turns up to 4 machines. An Ember Engine is twice as fast, but burns fuel. If Create is installed, a turning shaft that runs into one of these machines does the same job.",
   "item.aof_industry.drive_belt": "Drive Belt",
@@ -207,5 +207,10 @@
   "message.aof_industry.press.needs_shape": "%s needs a shape plate on the press",
   "message.aof_industry.press.wrong_shape": "%s can't be pressed with the %s",
   "jei.aof_industry.info.shapes": "Right-click a Mechanical Press with a shape plate to lay it on the press. The Gear Shape makes gears and the Wire Shape makes wire. With no shape plate, the press makes plates (and turns wire into springs). Sneak and right-click the press with an empty hand to take it off. Shape plates never wear out.",
-  "jei.aof_industry.info.ember_engine": "Burns fuel to turn machines, twice as fast as a Water Wheel or Hand Crank does. Right-click with any furnace fuel to stoke it, and with an empty hand to take the fuel back. Hoppers and pipes can fill it too.\n\nRun a Drive Belt from the engine to each machine: up to 4 machines for one engine. The fire only burns while one of them has work."
+  "jei.aof_industry.info.ember_engine": "Burns fuel to turn machines, twice as fast as a Water Wheel or Hand Crank does. Right-click with any furnace fuel to stoke it, and with an empty hand to take the fuel back. Hoppers and pipes can fill it too.\n\nRun a Drive Belt from the engine to each machine: up to 4 machines for one engine. The fire only burns while one of them has work.",
+  "item.aof_industry.moonsilver_spool": "Moonsilver Wire Spool",
+  "message.aof_industry.crank.top": "The crank goes on top, where it can turn the screw",
+  "message.aof_industry.crank.side": "There's nothing to hold the crank here. Use a side or the back",
+  "message.aof_industry.belt.no_grip": "There's nothing to hold a belt here. A press takes one on top or on its back, a Crusher on its sides or back",
+  "jei.aof_industry.info.wire": "Bare wire from a press with a Wire Shape on it. Craft it with a stick above and a stick below to wind it onto a spool, which Speed and Reach Upgrades need. Press two wires with no shape to coil them into a spring."
 }

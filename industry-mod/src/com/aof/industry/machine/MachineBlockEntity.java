@@ -104,6 +104,10 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         turnTicks = Math.max(turnTicks, ticks);
         return true;
     }
+    /** Faces with something solid for a Hand Crank to clamp on. */
+    public boolean takesCrank(Direction face) { return acceptsRotation(); }
+    /** Faces with something solid for a belt's pulley to bolt on. */
+    public boolean takesBelt(Direction face) { return acceptsRotation(); }
     /** Whether turning it now would get something done (an Ember Engine saves its fuel otherwise). */
     public boolean wantsTurning() { return acceptsRotation() && hasWork(); }
 

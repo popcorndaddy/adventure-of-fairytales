@@ -92,11 +92,25 @@ public class PressTests {
         h.runAfterDelay(10, () -> { h.assertItemEntityCountIs(Items.IRON_INGOT, AT, 5, 9); h.assertItemEntityCountIs(Items.COAL, AT, 5, 5); h.assertItemEntityCountIs(Registry.EFFICIENCY_UPGRADE.get(), AT, 5, 1); h.succeed(); });
     }
 
+    /** The crank needs something to hold: the top of a press, the side plates of a Crusher. Belts the same. */
+    @InGame(ticks = 100)
+    public static void cranksAndBeltsNeedSomethingToHold(GameTestHelper h) {
+        Player who = h.makeMockPlayer(); var l = h.getLevel();
+        h.setBlock(AT, Registry.MECHANICAL_PRESS.get().defaultBlockState().setValue(MachineBlock.FACING, Direction.NORTH));
+        for (Direction d : Direction.values()) is(crank(d).canSurvive(l, h.absolutePos(AT.relative(d))) == (d == Direction.UP), "a press's crank on " + d);
+        for (Direction d : Direction.values()) is(Belts.grips(l, new Belts.End(h.absolutePos(AT), d)) == (d == Direction.UP || d == Direction.SOUTH), "a press's belt on " + d);
+        h.setBlock(AT, Registry.CRUSHER.get().defaultBlockState().setValue(MachineBlock.FACING, Direction.NORTH));
+        for (Direction d : Direction.values()) is(crank(d).canSurvive(l, h.absolutePos(AT.relative(d))) == (d == Direction.EAST || d == Direction.WEST || d == Direction.SOUTH), "a crusher's crank on " + d);
+        h.setBlock(AT, Registry.MECHANICAL_PRESS.get()); var p = (MechanicalPressBlockEntity) h.getBlockEntity(AT); p.setItem(IN, new ItemStack(Items.IRON_INGOT));
+        h.setBlock(AT.above(), crank(Direction.UP)); h.useBlock(AT.above(), who); is(p.isTurning(), "the crank on top should turn it"); who.discard(); h.succeed();
+    }
+    private static net.minecraft.world.level.block.state.BlockState crank(Direction d) { return Registry.HAND_CRANK.get().defaultBlockState().setValue(com.aof.industry.crank.HandCrankBlock.FACING, d); }
+
     // ---- the engine ----
     private static EmberEngineBlockEntity engine(GameTestHelper h) {
         h.setBlock(AT, Registry.MECHANICAL_PRESS.get().defaultBlockState().setValue(MachineBlock.FACING, Direction.NORTH));
         h.setBlock(ENGINE, Registry.EMBER_ENGINE.get().defaultBlockState().setValue(EmberEngineBlock.FACING, Direction.EAST));
-        var a = new Belts.End(h.absolutePos(ENGINE), Direction.UP); var b = new Belts.End(h.absolutePos(AT), Direction.EAST);
+        var a = new Belts.End(h.absolutePos(ENGINE), Direction.UP); var b = new Belts.End(h.absolutePos(AT), Direction.UP);
         String why = Belts.problem(h.getLevel(), a, b); is(why == null, "the belt didn't fit: " + why); Belts.tie(h.getLevel(), a, b, 3);
         return (EmberEngineBlockEntity) h.getBlockEntity(ENGINE);
     }

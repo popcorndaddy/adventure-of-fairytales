@@ -22,9 +22,9 @@ import java.util.Set;
 /** The rules for Drive Belts: what they can join, how far they reach, where they run and what a wheel is turning. */
 public final class Belts {
     private Belts() {}
-    /** From the middle of a block to a pulley standing off it: half a block and 4 pixels, or 12 on top of a machine so a belt
+    /** From the middle of a block to a pulley standing off it: half a block and 4 pixels, or 10 on top of a machine so a belt
      *  running down to a wheel clears the machine's edge. Pulleys side by side are 5 pixels apart (they're 4 wide). */
-    private static final double REACH = 0.75, REACH_TOP = 0.5 + 12 / 16.0;
+    private static final double REACH = 0.75, REACH_TOP = 0.5 + 10 / 16.0;
     public static final double STEP = 5 / 16.0, RADIUS = 3 / 16.0;
     /** A post's first pulley is this high; belts going a different way get their own fork above it. */
     public static final double FORK = 14 / 16.0, TIER = 1;
@@ -37,6 +37,8 @@ public final class Belts {
     public record Path(Vec3 from, Vec3 to, Direction fromOut, Direction toOut, Vec3 axle) { public double length() { return from.distanceTo(to); } }
 
     public static boolean machine(BlockGetter l, BlockPos p) { return l.getBlockEntity(p) instanceof MachineBlockEntity m && m.acceptsRotation(); }
+    /** Whether there's something on this face for a pulley to bolt on (wheels, engines and posts have their own). */
+    public static boolean grips(BlockGetter l, End e) { return !(l.getBlockEntity(e.pos) instanceof MachineBlockEntity m) || m.takesBelt(e.face); }
     public static boolean node(BlockGetter l, BlockPos p) { return l.getBlockEntity(p) instanceof BeltNode && (!(l.getBlockState(p).getBlock() instanceof BeltPostBlock) || l.getBlockState(p).getValue(BeltPostBlock.HEAD)); }
     public static boolean canTie(BlockGetter l, BlockPos p) { return node(l, p) || machine(l, p); }
 
@@ -114,6 +116,7 @@ public final class Belts {
         if (!canTie(level, a.pos) || !canTie(level, b.pos)) return "gone";
         boolean na = node(level, a.pos), nb = node(level, b.pos);
         if (!na && !nb) return "two_machines";
+        for (End e : new End[]{a, b}) if (!grips(level, e)) return "no_grip";
         for (End e : new End[]{a, b}) if (!node(level, e.pos) && tiedTo(level, e.pos, null) != null) return "has_belt";
         for (End e : new End[]{a, b}) if (level.getBlockEntity(e.pos) instanceof BeltPostBlockEntity p && p.links().size() >= POST_LINKS) return "post_full";
         Net x = na ? net(level, a.pos) : null, y = nb ? net(level, b.pos) : null;

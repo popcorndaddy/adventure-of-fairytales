@@ -170,9 +170,11 @@ public class RotationTests {
     @InGame(ticks = 100)
     public static void beltsClearTheirMachine(GameTestHelper h) {
         wheel(h); press(h, Registry.MECHANICAL_PRESS.get(), FAR, 1);
-        no(h, "wrong_side", WHEEL, Direction.UP, FAR, Direction.SOUTH);
+        no(h, "no_grip", WHEEL, Direction.UP, FAR, Direction.SOUTH); no(h, "no_grip", WHEEL, Direction.UP, FAR, Direction.EAST);       // its open front and sides
         is(Belts.problem(h.getLevel(), end(h, WHEEL, Direction.UP), end(h, FAR, Direction.NORTH)) == null, "the facing side should work");
         is(Belts.problem(h.getLevel(), end(h, WHEEL, Direction.UP), end(h, FAR, Direction.UP)) == null, "the top should work: " + Belts.problem(h.getLevel(), end(h, WHEEL, Direction.UP), end(h, FAR, Direction.UP)));
+        h.setBlock(FAR, Registry.MECHANICAL_PRESS.get().defaultBlockState().setValue(MachineBlock.FACING, Direction.NORTH));
+        no(h, "wrong_side", WHEEL, Direction.UP, FAR, Direction.SOUTH);                                     // its back, with the press itself in the way
         h.succeed();
     }
 
@@ -305,7 +307,7 @@ public class RotationTests {
     @InGame(ticks = 100)
     public static void everyRecipeLoaded(GameTestHelper h) {
         var m = h.getLevel().getRecipeManager();
-        for (String id : new String[]{"water_wheel", "drive_belt", "belt_post", "item_pipe", "alloy_crucible", "crusher", "sifting_table", "sifter", "hand_crank", "ember_boiler", "brass_heat_pipe", "ember_engine", "gear_shape", "wire_shape", "mechanical_press"})
+        for (String id : new String[]{"water_wheel", "drive_belt", "belt_post", "item_pipe", "alloy_crucible", "crusher", "sifting_table", "sifter", "hand_crank", "ember_boiler", "brass_heat_pipe", "ember_engine", "gear_shape", "wire_shape", "mechanical_press", "moonsilver_spool", "speed_upgrade", "reach_upgrade"})
             is(m.byKey(new net.minecraft.resources.ResourceLocation("aof_industry", id)).isPresent(), "recipe missing: " + id);
         is(!Block.getDrops(Registry.WATER_WHEEL.get().defaultBlockState(), h.getLevel(), h.absolutePos(PRESS), null).isEmpty(), "the Water Wheel drops nothing");
         h.succeed();

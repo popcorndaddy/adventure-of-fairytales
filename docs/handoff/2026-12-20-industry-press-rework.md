@@ -11,6 +11,15 @@ on 20 Dec ("the rest looks pretty good"), asking for a plate that looks like a p
   crucible makes Emberbrass at 2 copper + 1 gold + 1 Ember Dust = 2.
 - **Ember Engine** (`engine/`, `client/EngineRenderer`): fuel by hand, hopper or pipe; turns up to 4 machines through Drive Belts
   at `rotation.engineSpeed` (1.5, against 0.75 for crank, wheel and shaft). Burns only while a machine has work.
+- **Where things hold on** (Colten, 20 Dec: the crank "needs to sit on top", the side "has nothing to grab"; "the pully should be able
+  to sit on top too, the side plate thing looks wrong"): machines say which faces take a crank (`takesCrank`) and a belt
+  (`takesBelt`). Press: crank on top; belt on top or on the back. Crusher: both on its sides and back. A top pulley stands 10
+  pixels up: at 8, a belt down to a wheel rubs on the press.
+- **Wire** (Colten, 20 Dec): the press makes bare Moonsilver Wire. A stick above and below it makes a **Moonsilver Wire Spool**,
+  which the Speed and Reach Upgrades now need. Springs are still pressed from bare wire.
+- **Icons redrawn as one set** (Colten: they "look awful", "the plate doesn't even match the wire spool"): wire, spool, spring and both
+  shape plates, in `tools/industry_art/parts/parts.py`. This replaces his 13 Dec wish to keep the old wire and spring. Each
+  shape plate's cut-out is the outline of what it makes.
 - `belt/Turner` is what the wheel and the engine share.
 - Art: `tools/industry_art/engine/` (`engine.py` writes the models, all four press tiers and the icons; `preview.py` draws them).
 
@@ -26,7 +35,7 @@ The press is done here, in the crucible's brick, iron and oak family, so please 
 Boiler and Brass Heat Pipe are still yours; the crank now sits next to a much darker press.
 
 ## Tests
-In game 54 (`PressTests`, plus the older ones moved to the Crusher where they needed fuel or heat). Nobody has seen any of it on
+In game 55 (`PressTests`, plus the older ones moved to the Crusher where they needed fuel or heat). Nobody has seen any of it on
 screen in the game.
 
 ## Open

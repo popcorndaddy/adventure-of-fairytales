@@ -46,9 +46,9 @@ G.pop('stem'); G.update({'stem3': ["433", "322"], 'stem3u': ["43", "43", "32"], 
 STEM8 = ["43", "32", "43", "32", "43", "43", "32", "43", "43", "32", "32"]
 G.update({'stem8': STEM8, 'stem8u': [r[0] + r[1] for r in STEM8]})
 def bracket_top():
-    """On top of a machine: the same arm, 12 pixels tall."""
-    return [(part([5, 5, 19], [11, 11, 20], north='plate', south='plate', east='plate_s', west='plate_s', up='plate_u', down='plate_u'), 0),
-            (part([7, 7, 8], [9, 9, 19], east='stem8h', west='stem8h', up='stem8', down='stem8', north='stem2'), 0)]
+    """On top of a machine: the same arm, 10 pixels tall."""
+    return [(part([5, 5, 17], [11, 11, 18], north='plate', south='plate', east='plate_s', west='plate_s', up='plate_u', down='plate_u'), 0),
+            (part([7, 7, 8], [9, 9, 17], east='stem8h', west='stem8h', up='stem8', down='stem8', north='stem2'), 0)]
 G['stem8h'] = ["43434343332", "32323232221"]; del G['stem8u']
 
 def fork_bar():

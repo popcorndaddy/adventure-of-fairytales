@@ -97,7 +97,7 @@ ENTRIES = [
         text(f"Right-click the press with metal and it lies there, ready to stamp. Right-click with an empty hand to take "
              f"the finished parts, or the metal back.$(br2)On its own it makes {I('plates')}.", "How It Works"),
         craft("mechanical_press", "hand_crank", t="Iron plates come from the anvil."),
-        text(f"The press needs something to turn it. Start with a {I('Hand Crank')} on its side: hold right-click and it "
+        text(f"The press needs something to turn it. Start with a {I('Hand Crank')} on top: hold right-click and it "
              f"stamps.$(br2)Later, run a {I('Drive Belt')} to it from a {I('Water Wheel')}, which needs no fuel, or an "
              f"{I('Ember Engine')}, which burns fuel and is twice as fast.", "Turning It"),
         text(f"Hoppers: metal in the top or sides, parts out of the bottom. The wrench can change any side.$(br2)Each "
@@ -109,6 +109,7 @@ ENTRIES = [
              f"$(li){I('Wire Shape')}: wire$(br2)Sneak and right-click with an empty hand to take it off. Shape plates "
              f"never wear out.", "Other Shapes"),
         craft("gear_shape", "wire_shape"),
+        craft("moonsilver_spool", t="Wind bare wire onto a spool with two sticks. Speed and Reach Upgrades need one."),
     ]),
     ("emberstone", "Emberstone", "aof_industry:raw_emberstone", [
         text(f"{B('Where:')} deep in the Overworld, between Y -48 and Y 16, most common around Y -16. Mine it with an "

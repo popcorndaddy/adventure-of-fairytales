@@ -187,6 +187,7 @@ public final class Registry {
     public static final RegistryObject<Item> EMBERBRASS_GEAR = item("emberbrass_gear");
     public static final RegistryObject<Item> MOONSILVER_SPRING = item("moonsilver_spring");
     public static final RegistryObject<Item> MOONSILVER_WIRE = item("moonsilver_wire");
+    public static final RegistryObject<Item> MOONSILVER_SPOOL = item("moonsilver_spool");
 
     // ---- shape plates: lie on the press bed and never wear out ----
     public static final RegistryObject<Item> GEAR_SHAPE = ITEMS.register("gear_shape", () -> new com.aof.industry.press.ShapeItem(new Item.Properties().stacksTo(1)));
