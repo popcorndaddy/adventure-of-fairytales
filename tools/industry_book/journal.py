@@ -73,6 +73,7 @@ ENTRIES = [
         text("Hoppers, pipes, Create funnels and Leafy all follow the faces you set."),
         text(f"While you hold it, each face of the block you look at shows a coloured frame:$(li)green: in and out"
              f"$(li)blue: in only$(li)orange: out only$(li)grey: closed", "What You See"),
+        text("The face you're looking at and its mode are also written above your hotbar, in the same colour."),
         text("Lines also join each crate to the machines it feeds. A gold line means items flow; a dotted grey line "
              "means a face is stopping them."),
         craft("artificers_wrench"),

@@ -49,9 +49,7 @@ public class WrenchItem extends Item {
             FaceMode m = w.faces().cycle(face.get3DDataValue());
             w.facesChanged();
             level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.5f, 1.4f + m.ordinal() * 0.12f);
-            if (p != null) p.displayClientMessage(Component.translatable("message.aof_industry.wrench.face",
-                    Component.translatable("face.aof_industry." + face.getName()),
-                    Component.translatable("face_mode.aof_industry." + m.key())).withStyle(s -> s.withColor(m.rgb)), true);
+            if (p != null) p.displayClientMessage(FaceLabel.label(face, m), true);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

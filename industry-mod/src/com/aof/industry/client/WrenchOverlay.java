@@ -4,6 +4,7 @@ import com.aof.industry.Registry;
 import com.aof.industry.crate.SortingCrateBlockEntity;
 import com.aof.industry.machine.MachineBlockEntity;
 import com.aof.industry.wrench.FaceMode;
+import com.aof.industry.wrench.FaceLabel;
 import com.aof.industry.wrench.Wrenchable;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -50,6 +51,10 @@ public final class WrenchOverlay {
         shownPrev = shown;
         shown = Math.max(0, Math.min(1, shown + (holding(p) ? 1f : -1f) / FADE_TICKS));
         if (shown <= 0 || mc.level == null || p == null) { crates.clear(); return; }
+        // the face you're looking at and its mode, above the hotbar, kept up for as long as you look at it
+        if (holding(p) && mc.hitResult instanceof BlockHitResult bh && bh.getType() == HitResult.Type.BLOCK
+                && mc.level.getBlockEntity(bh.getBlockPos()) instanceof Wrenchable w)
+            mc.gui.setOverlayMessage(FaceLabel.label(bh.getDirection(), w.face(bh.getDirection())), false);
         if (--rescan > 0) return;
         rescan = 10;
         crates.clear();
