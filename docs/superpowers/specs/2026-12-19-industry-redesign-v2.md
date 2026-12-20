@@ -78,7 +78,7 @@ Ember Dust. The press's Crushing Die gives 2, so the press is the upgrade, not a
 |---|---|---|---|
 | 13. The Core Awakens | Awaken a Rune Core | Rune Core (multiblock), Core Key, Binding sigil, Awakened crate tier, Core search | The awakening: rings unfold, crystals rise, the Core lights every bound block |
 | 14. The Arcane Quarry | Mine a region you chose | Quarry Core and anchors, Surveyor's Rod, Overflow Grate | Floating pickaxes fly out, strike, and bring the ore home |
-| 15. The Whole Workshop | Run several orders across your base at once | Core-wide orders (every Assembler and bound machine works together, several orders at once), ordering from anywhere with the Core Key, Workshop Bell, Echo sigil, Artificer's Plaques | Order from the field; machines across the base glow in turn; the bell rings back home |
+| 15. The Whole Workshop | Run several orders across your base at once | Core-wide orders (every Assembler and bound machine works together, several orders at once), ordering from anywhere with the Core Key, order-done pop-ups, Echo sigil, Artificer's Plaques | Order from the field; machines across the base glow in turn; a pop-up slides in when it's done |
 
 ## 3. Power: heat, with rotation as an option
 
@@ -147,7 +147,7 @@ Ember Dust. The press's Crushing Die gives 2, so the press is the upgrade, not a
 2. **Rune power.** Sigils on blocks within the Core's range draw from it. Outside its range they dim and stop
    working, so where you build your Core matters. Kindling machines in range need no fuel at all.
 3. **Work orders.** The approved Ch 15 finale ("64 steel gears"): the Core picks machines and materials it can
-   reach, and the bell rings when the order is done. It never makes anything from nothing (approved §9.3).
+   reach, and a pop-up slides in when the order is done (§9a). It never makes anything from nothing (approved §9.3).
 
 ### Range, tiers and limits
 - **Range:** 24 blocks at first; each Resonance Crystal pylon added to the multiblock adds 8 (4 pylons, 56 at most).
@@ -207,6 +207,7 @@ Ember Dust. The press's Crushing Die gives 2, so the press is the upgrade, not a
 | Cut: Component Cabinet, Bulk Bin, Grain Silo | The Parts Pouch, Sophisticated Storage and crates cover them |
 | Cut: Chute (and its filter) | Hoppers with Wrench faces do it; the Item Filter moves to belts and arms |
 | Cut: Cutting Mill, Resonant Purifier, late Crusher | Each repeated another machine's job with bigger numbers |
+| Cut: Workshop Bell | Order-done pop-ups replace it (owner, 19 Dec) |
 | Cut: Stock Keeper | The Assembler already sees your storage and plans what's missing (owner, 19 Dec) |
 | Replace: Washing Trough with the Sifting Table and Sifter; Dowsing Rod with the Resonance Compass; Resonance Collector with the Extractor, Attuner and Cells | §9a |
 | Cut: Blueprint Scribe, Blueprints, Construction Engine | Create's schematics and Schematicannon already do it, better |
@@ -224,7 +225,7 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
 - Five new things a chapter at most; the journal shows the current chapter's goal in one line.
 - Nothing is locked; each chapter's key material needs the machine before it, and the journal says what's missing.
 - No new power types after Stage I; Stage IV's sigils are "give an old friend a trick", not a new system to learn.
-- Late game is shown, not read: ceremonies, streams of light, glowing glyphs, the bell.
+- Late game is shown, not read: ceremonies, streams of light, glowing glyphs, the order-done pop-ups.
 - Every effect has a client setting (reduced effects), and the Quiet sigil silences any one block.
 
 ## 9a. Owner's changes, 19 Dec 21:19 (they replace anything above that disagrees)
@@ -261,6 +262,14 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
     in the world (Create's press on a depot, for example) may need their own setup; documented per mod.
 - **Moving items:** jobs travel to and from machines as floating items (§2 Ch 12 style), so you see the work happen.
 - **Ch 15 grows it to the whole base** (below).
+
+### Order-done pop-ups (owner, 19 Dec 21:31; replace the Workshop Bell, which is cut)
+- When an Assembler job or an order finishes, a small tab slides in on the right side of the screen, like Minecraft's
+  advancement and recipe toasts: the item's icon, "Steel Gear x16 crafted", and the machine's name in small text. It
+  stays a few seconds, then slides off. A missing-ingredient stop shows the same way ("Steel Gear x16 waiting: needs
+  12 iron ingots").
+- It reaches the player who placed the order (and their team on a server), wherever they are.
+- Client settings: turn the pop-ups off, or show only finished orders.
 
 ### Finding and using Resonance
 - **Resonance Compass (replaces the Dowsing Rod):** points to the nearest pocket within 6 chunks, like a lodestone
