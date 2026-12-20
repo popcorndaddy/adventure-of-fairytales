@@ -6,7 +6,7 @@ Usage: python3 icons.py <out dir>"""
 import os, sys
 from PIL import Image
 
-STEEL = {'O': (34, 35, 41), 'o': (50, 52, 62), '2': (128, 130, 138), '3': (160, 162, 168), '4': (200, 202, 206), '5': (236, 237, 240)}
+STEEL = {'O': (40, 42, 50), 'K': (92, 95, 106), 'o': (50, 52, 62), '2': (128, 130, 138), '3': (160, 162, 168), '4': (200, 202, 206), '5': (236, 237, 240)}
 OAK = {'a': (56, 38, 18), 'b': (92, 66, 34), 'c': (134, 98, 54), 'd': (170, 130, 76)}
 BRASS = {'p': (104, 62, 30), 'q': (152, 98, 40), 'r': (196, 138, 58), 's': (228, 182, 96), 't': (250, 224, 156)}
 LEATHER = {'A': (62, 34, 20), 'B': (96, 54, 30), 'C': (132, 78, 42), 'D': (166, 104, 60), 'E': (192, 134, 82)}
@@ -19,23 +19,23 @@ BOOK = {'0': (36, 22, 12), '1': (66, 40, 22), '2': (138, 92, 50), '3': (84, 52, 
 PAL = {**STEEL, **OAK, **BRASS, **LEATHER, **PAPER, **RED}   # the tools and the pouch
 
 
-HAMMER = [  # a smith's hammer: a steel head with a striking face on the left, brass collar, oak handle
-    "................",
-    "....OOOOOOOOOO..",
-    "...O5544444433O.",
-    "...O5444443332O.",
-    "...O4333332222O.",
-    "...OOOOO2OOOOOO.",
-    "......OdcbO.....",
-    ".....OdcbO......",
-    "....OdcbO.......",
-    "...OdcbO........",
-    "..OdcbO.........",
-    ".OdcbO..........",
-    "OdcbO...........",
-    "ObbO............",
-    ".OO.............",
-    "................",
+HAMMER = [  # after Tinkers' Construct's sledge hammer (MIT licence, owner's pick 19 Dec): silver head, oak handle
+    ".........KKK....",
+    "........K53K....",
+    ".......K5354K...",
+    "......K534554K..",
+    "......O3344554OO",
+    "......OO3344434O",
+    "........O234333O",
+    ".......bdO2332O.",
+    "......bdcaO22O..",
+    ".....bdca.OOO...",
+    "....bdca........",
+    "...bdca.........",
+    "..bdca..........",
+    ".bdca...........",
+    "bdca............",
+    "aaa.............",
 ]
 WRENCH = [  # a steel spanner with an open jaw top-right and a brass grip
     "..........OO....",
@@ -103,8 +103,8 @@ def paint(grid, pal=None):
 
 # hammer tiers: the same hammer with the head in each metal (the handle stays oak)
 TIER_HEADS = {
-    'emberbrass': {'2': (164, 74, 34), '3': (206, 110, 52), '4': (238, 156, 86), '5': (255, 206, 142), 'O': (52, 24, 14)},
-    'moonsilver': {'2': (98, 110, 160), '3': (140, 152, 196), '4': (188, 198, 230), '5': (232, 238, 252), 'O': (30, 32, 54)},
+    'emberbrass': {'K': (118, 48, 24), '2': (164, 74, 34), '3': (206, 110, 52), '4': (238, 156, 86), '5': (255, 206, 142), 'O': (52, 24, 14)},
+    'moonsilver': {'K': (66, 74, 120), '2': (98, 110, 160), '3': (140, 152, 196), '4': (188, 198, 230), '5': (232, 238, 252), 'O': (30, 32, 54)},
 }
 ICONS = {'artificers_hammer': HAMMER, 'artificers_wrench': WRENCH, 'parts_pouch': POUCH, 'artificers_journal': JOURNAL}
 if __name__ == '__main__':
