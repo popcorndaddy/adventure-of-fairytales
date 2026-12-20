@@ -20,3 +20,17 @@ else that has been done up to this point including claude duet stuff". **A test 
 
 ## For Duet (#205, #206)
 The branch builds with no changes. Please fix or explain the knockback self-test. Main still has to commit the 1.4.0 version bump at release.
+
+## Round 2 (20 Dec, 15:15): Industry 1.6.1, after Colten's first test
+His notes and what changed:
+- Press: one item a click; the ram creeps down as it's turned, then strikes; parts leave by themselves (belt, pipe or container touching it,
+  else they pop out of the front); the metal on the bed is drawn as the item itself.
+- Pipes: the wrench changes the container end nearest the click, wherever you hit the pipe.
+- Conveyor: placing follows the line it touches, not the way you face (straight on from an end, a line's end bends to a belt beside it, a
+  belt beside the middle of a line branches off as a Y, behind a line's start it feeds it). The wrench turns a whole line round. Where ways
+  meet, short straights run to an iron turntable so no belts cross. Items drawn smaller so they don't look like they touch.
+- Drive Belt: on a machine that can't take one (Ember Engine, smelter) it says so instead of opening its screen; a pulley pulled off a post
+  sits on its fork. Each end of a wheel takes one belt (split further with a post).
+- Water Wheel: still water turns it at 0.6 (setting `rotation.stillWater`); looked at, water places it just above the surface; machines share
+  its power (n machines: 1/n each).
+In-game tests 73/73 twice. Nothing seen on a client.

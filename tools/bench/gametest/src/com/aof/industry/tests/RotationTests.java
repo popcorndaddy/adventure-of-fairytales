@@ -39,7 +39,7 @@ public class RotationTests {
         return p;
     }
     private static MechanicalPressBlockEntity press(GameTestHelper h, int iron) { return press(h, Registry.MECHANICAL_PRESS.get(), PRESS, iron); }
-    private static int plates(MechanicalPressBlockEntity p) { return p.getItem(OUT).is(Registry.IRON_PLATE.get()) ? p.getItem(OUT).getCount() : 0; }
+    private static int plates(MechanicalPressBlockEntity p) { return (int) p.made(); }
 
     /** A walled channel under the wheel (z = 2), with a source at its east end so the water runs west. */
     private static void channel(GameTestHelper h, boolean running) {
@@ -82,10 +82,22 @@ public class RotationTests {
         });
     }
 
-    @InGame(ticks = 300)
-    public static void stillWaterDoesNothing(GameTestHelper h) {
+    /** Owner, 20 Dec: a pond should turn it too, just more slowly (0.6 of running water: a plate in about 222 ticks, not 134). */
+    @InGame(ticks = 340)
+    public static void stillWaterTurnsItSlowly(GameTestHelper h) {
         channel(h, false); wheel(h); var p = press(h, Registry.MECHANICAL_PRESS.get(), FAR, 4); belt(h, WHEEL, Direction.UP, FAR, Direction.NORTH);
-        h.runAfterDelay(200, () -> { is(plates(p) == 0 && !p.isTurning(), "still water turned the press" + scene(h)); h.succeed(); });
+        h.runAfterDelay(60, () -> is(p.isTurning(), "still water should turn it" + scene(h)));
+        h.runAfterDelay(190, () -> is(plates(p) == 0, "slower than running water"));
+        h.runAfterDelay(320, () -> { is(plates(p) == 1, "a plate by now: " + plates(p)); h.succeed(); });
+    }
+
+    /** Owner, 20 Dec: look at water and the wheel sits just above it, however deep. */
+    @InGame(ticks = 60)
+    public static void aWheelSitsOnTheWater(GameTestHelper h) {
+        for (int y = 1; y <= 3; y++) h.setBlock(new BlockPos(3, y, 3), Blocks.WATER);
+        var p = h.makeMockSurvivalPlayer(); BlockPos o = h.absolutePos(new BlockPos(3, 6, 3)); p.moveTo(o.getX() + 0.5, o.getY(), o.getZ() + 0.5, 0, 90);
+        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Registry.WATER_WHEEL.get())); p.getMainHandItem().use(h.getLevel(), p, InteractionHand.MAIN_HAND);
+        h.assertBlockPresent(Registry.WATER_WHEEL.get(), new BlockPos(3, 4, 3)); is(h.getBlockState(new BlockPos(3, 4, 3)).getValue(WaterWheelBlock.DEEP), "its legs reach down into the water"); p.discard(); h.succeed();
     }
 
     @InGame(ticks = 300)
@@ -106,14 +118,16 @@ public class RotationTests {
     @InGame(ticks = 500)
     public static void aPostCarriesTheBeltOn(GameTestHelper h) {
         channel(h, true); wheel(h);
-        BlockPos post = new BlockPos(1, 2, 4), second = new BlockPos(5, 2, 5);
+        BlockPos post = new BlockPos(1, 2, 4), second = new BlockPos(5, 2, 0), third = new BlockPos(6, 2, 5);
         h.setBlock(post, Registry.BELT_POST.get());
         var p = press(h, Registry.MECHANICAL_PRESS.get(), FAR, 4); var q = press(h, Registry.MECHANICAL_PRESS.get(), second, 4);
-        belt(h, FAR, Direction.NORTH, post, Direction.UP); belt(h, post, Direction.UP, WHEEL, Direction.UP); belt(h, second, Direction.NORTH, WHEEL, Direction.UP);
+        h.setBlock(second, Registry.MECHANICAL_PRESS.get().defaultBlockState().setValue(MachineBlock.FACING, Direction.NORTH)); q = (MechanicalPressBlockEntity) h.getBlockEntity(second); q.setItem(0, new ItemStack(Items.IRON_INGOT, 4)); var q2 = q;
+        belt(h, FAR, Direction.NORTH, post, Direction.UP); belt(h, post, Direction.UP, WHEEL, Direction.UP); belt(h, second, Direction.SOUTH, WHEEL, Direction.UP);     // one belt on each end of the wheel
         no(h, "loop", post, Direction.UP, WHEEL, Direction.UP); no(h, "has_belt", FAR, Direction.NORTH, WHEEL, Direction.UP);
-        h.runAfterDelay(80, () -> is(p.isTurning() && q.isTurning(), "both presses should turn: " + p.isTurning() + " " + q.isTurning() + scene(h)));
+        press(h, Registry.MECHANICAL_PRESS.get(), third, 1); no(h, "wheel_end", third, Direction.NORTH, WHEEL, Direction.UP);                       // that end is taken
+        h.runAfterDelay(80, () -> is(p.isTurning() && q2.isTurning(), "both presses should turn: " + p.isTurning() + " " + q2.isTurning() + scene(h)));
         h.runAfterDelay(81, () -> h.setBlock(post, Blocks.AIR));
-        h.runAfterDelay(130, () -> { is(!p.isTurning() && q.isTurning(), "only the press behind the broken post should stop"); h.assertItemEntityCountIs(Registry.DRIVE_BELT.get(), post, 3, 6); h.succeed(); });
+        h.runAfterDelay(130, () -> { is(!p.isTurning() && q2.isTurning(), "only the press behind the broken post should stop"); h.assertItemEntityCountIs(Registry.DRIVE_BELT.get(), post, 3, 6); h.succeed(); });
     }
 
     @InGame(ticks = 100)

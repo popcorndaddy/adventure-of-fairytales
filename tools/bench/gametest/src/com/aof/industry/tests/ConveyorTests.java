@@ -62,20 +62,55 @@ public class ConveyorTests {
         h.runAfterDelay(170, () -> { is(BeltPath.flat(shape(h, at(2, 2, 1))), "with stone on top there's no room to slope: " + shape(h, at(2, 2, 1))); h.succeed(); });
     }
 
-    /** Straight up and over; then the wrench turns the run round and it comes down. */
+    /** Straight up and over; then the wrench turns the whole line round and it comes back down. */
     @InGame(ticks = 400)
     public static void straightUpAndStraightDown(GameTestHelper h) {
-        belt(h, S, at(2, 1, 0), at(2, 1, 1)); up(h, S, at(2, 2, 1), at(2, 3, 1)); belt(h, S, at(2, 3, 2)); chest(h, at(2, 3, 3));
-        shape(h, at(2, 1, 1), FOOT); shape(h, at(2, 2, 1), RISE); shape(h, at(2, 3, 1), HEAD); shape(h, at(2, 3, 2), flatShape(1, 0));
-        put(h, at(2, 1, 0), Items.APPLE);
+        belt(h, S, at(2, 1, 1), at(2, 1, 2)); up(h, S, at(2, 2, 2), at(2, 3, 2)); belt(h, S, at(2, 3, 3)); chest(h, at(2, 3, 4));
+        shape(h, at(2, 1, 2), FOOT); shape(h, at(2, 2, 2), RISE); shape(h, at(2, 3, 2), HEAD); shape(h, at(2, 3, 3), flatShape(1, 0));
+        put(h, at(2, 1, 1), Items.APPLE);
         h.runAfterDelay(100, () -> {
-            is(in(h, at(2, 3, 3), Items.APPLE) == 1, "it should have climbed, riding: " + riding(h));
-            h.setBlock(at(2, 3, 2), Blocks.AIR); h.setBlock(at(2, 3, 3), Blocks.AIR); h.setBlock(at(2, 1, 0), Blocks.AIR); belt(h, S, at(2, 3, 0), at(2, 1, 2)); chest(h, at(2, 1, 3));
-            var p = h.makeMockSurvivalPlayer(); p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Registry.ARTIFICERS_WRENCH.get())); RotationTests.click(h, p, at(2, 2, 1), N); p.discard();
-            shape(h, at(2, 3, 1), DROP); shape(h, at(2, 2, 1), FALL); shape(h, at(2, 1, 1), LAND); shape(h, at(2, 3, 0), flatShape(0, 1));
-            put(h, at(2, 3, 0), Items.BREAD);
+            is(in(h, at(2, 3, 4), Items.APPLE) == 1, "it should have climbed, riding: " + riding(h));
+            h.setBlock(at(2, 3, 4), Blocks.AIR); chest(h, at(2, 1, 0));
+            var p = h.makeMockSurvivalPlayer(); p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Registry.ARTIFICERS_WRENCH.get())); RotationTests.click(h, p, at(2, 2, 2), N); p.discard();
+            shape(h, at(2, 3, 2), DROP); shape(h, at(2, 2, 2), FALL); shape(h, at(2, 1, 2), LAND); shape(h, at(2, 3, 3), flatShape(0, 1)); shape(h, at(2, 1, 1), flatShape(1, 0));
+            is(h.getBlockState(at(2, 3, 3)).getValue(ConveyorBlock.FACING) == N && h.getBlockState(at(2, 1, 1)).getValue(ConveyorBlock.FACING) == N, "the whole line should run north now");
+            put(h, at(2, 3, 3), Items.BREAD);
         });
-        h.runAfterDelay(200, () -> { is(in(h, at(2, 1, 3), Items.BREAD) == 1, "it should have come down, riding: " + riding(h, Items.BREAD)); h.succeed(); });
+        h.runAfterDelay(200, () -> { is(in(h, at(2, 1, 0), Items.BREAD) == 1, "it should have come down, riding: " + riding(h, Items.BREAD)); h.succeed(); });
+    }
+
+    /** Colten, 20 Dec: corners and S bends took trial and error, and depended on which way you faced. Placed one after another, facing
+     *  anywhere, belts follow the line: an S bend, and a branch off the side that makes a Y. */
+    @InGame(ticks = 400)
+    public static void placingFollowsTheLine(GameTestHelper h) {
+        for (int x = 0; x < 7; x++) for (int z = 0; z < 7; z++) h.setBlock(at(x, 0, z), Blocks.STONE);
+        var p = h.makeMockSurvivalPlayer(); p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Registry.CONVEYOR.get(), 32));
+        p.setYRot(0); place(h, p, at(1, 0, 1)); p.setYRot(90);                                                // the first one runs the way you face; then it doesn't matter
+        for (BlockPos b : new BlockPos[]{at(1, 0, 2), at(2, 0, 2), at(2, 0, 3), at(3, 0, 3)}) place(h, p, b);
+        chest(h, at(4, 1, 3));
+        for (BlockPos b : new BlockPos[]{at(1, 1, 2), at(2, 1, 2), at(2, 1, 3)}) is(!BeltPath.splits(shape(h, b)) && Integer.bitCount(BeltPath.in(shape(h, b))) == 1, "a plain bend at " + b.toShortString());
+        put(h, at(1, 1, 1), Items.APPLE);
+        p.setYRot(180); place(h, p, at(1, 0, 4)); place(h, p, at(1, 0, 5));                              // a second line under the S, then a branch off it
+        h.runAfterDelay(120, () -> {
+            is(in(h, at(4, 1, 3), Items.APPLE) == 1, "round the S into the chest, riding " + riding(h));
+            place(h, p, at(0, 0, 4));                                                                    // beside the second line's end: that end turns to it
+            int k = shape(h, at(1, 1, 4)); is(h.getBlockState(at(0, 1, 4)).getValue(ConveyorBlock.FACING) == W && !BeltPath.splits(k) && BeltPath.out(k) != 1, "the end should bend west: " + k);
+            place(h, p, at(1, 0, 6));                                                                    // behind its start: feeds it
+            is(h.getBlockState(at(1, 1, 6)).getValue(ConveyorBlock.FACING) == N, "it should feed the line's start");
+            p.discard(); h.succeed();
+        });
+    }
+    /** A branch placed beside the middle of a line makes a Y that shares items out. */
+    @InGame(ticks = 400)
+    public static void placingABranchMakesAY(GameTestHelper h) {
+        for (int x = 0; x < 7; x++) for (int z = 0; z < 7; z++) h.setBlock(at(x, 0, z), Blocks.STONE);
+        var p = h.makeMockSurvivalPlayer(); p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Registry.CONVEYOR.get(), 32)); p.setYRot(0);
+        for (BlockPos b : new BlockPos[]{at(1, 0, 0), at(1, 0, 1), at(1, 0, 2)}) place(h, p, b);
+        p.setYRot(180); place(h, p, at(2, 0, 1)); place(h, p, at(3, 0, 1)); p.discard();
+        chest(h, at(1, 1, 3)); chest(h, at(4, 1, 1));
+        is(BeltPath.splits(shape(h, at(1, 1, 1))), "a Y: " + shape(h, at(1, 1, 1))); is(h.getBlockState(at(2, 1, 1)).getValue(ConveyorBlock.FACING) == E, "the branch runs away from the line");
+        h.setBlock(at(1, 2, 0), Blocks.HOPPER.defaultBlockState()); ((Container) h.getBlockEntity(at(1, 2, 0))).setItem(0, new ItemStack(Items.APPLE, 6));
+        h.runAfterDelay(300, () -> { is(in(h, at(1, 1, 3), Items.APPLE) == 3 && in(h, at(4, 1, 1), Items.APPLE) == 3, "half each: " + in(h, at(1, 1, 3), Items.APPLE) + " " + in(h, at(4, 1, 1), Items.APPLE)); h.succeed(); });
     }
 
     /** A Y shares out in turn; with one way full, the other takes the rest; nothing is lost. */

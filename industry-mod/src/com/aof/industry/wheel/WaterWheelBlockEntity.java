@@ -1,5 +1,7 @@
 package com.aof.industry.wheel;
 
+import com.aof.industry.ServerConfig;
+
 import com.aof.industry.Registry;
 import com.aof.industry.anim.WheelMotion;
 import com.aof.industry.belt.Belts;
@@ -23,6 +25,8 @@ import java.util.List;
  *  belts are saved and sent. The wheel turns every machine its belts lead to, through any Belt Posts. */
 public class WaterWheelBlockEntity extends com.aof.industry.belt.BeltNode {
     private int check, turn;
+    /** 1 in running water, less in still water (owner, 20 Dec: a pond should turn it too). */
+    private double water = 1;
     /** Client only: the wheel's angle and speed, in degrees. The angle keeps counting, so belts geared to it never jump. */
     public double angle, prevAngle, speed;
 
@@ -48,10 +52,15 @@ public class WaterWheelBlockEntity extends com.aof.industry.belt.BeltNode {
         return WheelMotion.turn(round);
     }
 
+    private static boolean wet(Level level, BlockPos pos) {
+        for (Direction d : Direction.values()) if (level.isLoaded(pos.relative(d)) && level.getFluidState(pos.relative(d)).is(FluidTags.WATER)) return true;
+        return false;
+    }
     private void look(Level level, BlockPos pos, BlockState state) {
         if (--check > 0) return;
         check = WheelMotion.CHECK_TICKS;
-        turn = readWater(level, pos, state.getValue(WaterWheelBlock.FACING));
+        turn = readWater(level, pos, state.getValue(WaterWheelBlock.FACING)); water = 1;
+        if (turn == 0 && wet(level, pos)) { turn = 1; water = ServerConfig.STILL_WATER.get(); }
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, WaterWheelBlockEntity be) {
@@ -62,13 +71,13 @@ public class WaterWheelBlockEntity extends com.aof.industry.belt.BeltNode {
         Belts.Net net = Belts.net(level, pos);
         for (BlockPos p : net.nodes) if (level.getBlockEntity(p) instanceof com.aof.industry.belt.BeltPostBlockEntity post) post.turnedBy(pos);
         if (be.turn != 0) for (Belts.End m : net.machines)
-            if (level.isLoaded(m.pos()) && level.getBlockEntity(m.pos()) instanceof MachineBlockEntity machine) machine.turn(m.face(), WheelMotion.POWER_TICKS);
+            if (level.isLoaded(m.pos()) && level.getBlockEntity(m.pos()) instanceof MachineBlockEntity machine) machine.turn(m.face(), WheelMotion.POWER_TICKS, ServerConfig.ROTATION_SPEED.get() * be.water / Math.max(1, net.machines.size()));        // shared out between the machines it turns
     }
 
     public static void clientTick(Level level, BlockPos pos, BlockState state, WaterWheelBlockEntity be) {
         be.look(level, pos, state);
         be.prevAngle = be.angle;
-        be.speed = WheelMotion.next(be.speed, be.angle, be.turn);
+        be.speed = WheelMotion.next(be.speed, be.angle, be.turn, be.water / Math.sqrt(Math.max(1, be.links.size())));
         be.angle += be.speed;
         // a paddle enters the water: a few drops off the rim, and now and then the sound of it
         double step = 360.0 / WheelMotion.PADDLES;

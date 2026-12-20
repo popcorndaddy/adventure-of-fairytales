@@ -65,6 +65,7 @@ public final class Belts {
     /** Several belts on one wheel or post sit side by side instead of inside each other. */
     private static Vec3 shift(BlockGetter l, End e, Direction arm, Vec3 axle, End other) {
         if (!(l.getBlockEntity(e.pos) instanceof BeltNode n)) return Vec3.ZERO;
+        if (other == null && arm == null) return Vec3.ZERO;                                  // still being pulled out: on the post's own fork
         int i = other == null ? -1 : n.indexOf(other.pos); if (i < 0) i = n.links().size();
         if (arm != null) return Vec3.atLowerCornerOf(arm.getNormal()).scale(REACH + i * STEP);
         // a post: belts running the same way share a fork, side by side; any others go on the next fork up
@@ -121,6 +122,7 @@ public final class Belts {
         for (End e : new End[]{a, b}) if (level.getBlockEntity(e.pos) instanceof BeltPostBlockEntity p && p.links().size() >= POST_LINKS) return "post_full";
         Net x = na ? net(level, a.pos) : null, y = nb ? net(level, b.pos) : null;
         if (x != null && y != null && x.nodes.contains(b.pos)) return "loop";
+        for (End[] e : new End[][]{{a, b}, {b, a}}) if (endTaken(level, e[0], e[1])) return "wheel_end";
         int wheels = (x == null ? 0 : x.wheels) + (y == null ? 0 : y.wheels), machines = (x == null ? 1 : x.machines.size()) + (y == null ? 1 : y.machines.size());
         if (wheels > 1) return "two_wheels";
         if (wheels == 1 && machines > ServerConfig.BELTS_PER_WHEEL.get()) return "wheel_full";
@@ -139,6 +141,17 @@ public final class Belts {
             }
         }
         return null;
+    }
+
+    /** Owner, 20 Dec: belts piled up on one wheel. Each end of a wheel's axle takes one belt. */
+    private static boolean endTaken(Level l, End wheel, End other) {
+        if (!(l.getBlockEntity(wheel.pos) instanceof WaterWheelBlockEntity w)) return false;
+        Direction mine = arm(l, wheel, middle(l, other).subtract(middle(l, wheel)));
+        for (BeltNode.Link k : w.links()) {
+            End o = new End(k.pos(), k.face() == null ? Direction.UP : k.face());
+            if (arm(l, wheel, middle(l, o).subtract(middle(l, wheel))) == mine) return true;
+        }
+        return false;
     }
 
     /** Join two ends that {@link #problem} has nothing against. */

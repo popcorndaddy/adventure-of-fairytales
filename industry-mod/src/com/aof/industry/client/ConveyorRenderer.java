@@ -51,7 +51,7 @@ public final class ConveyorRenderer implements BlockEntityRenderer<ConveyorBlock
                 ps.translate(a.p()[0] / 16 + a.n()[0] * up + a.w()[0] * over, a.p()[1] / 16 + a.n()[1] * up, a.p()[2] / 16 + a.n()[2] * up + a.w()[2] * over);
                 // lying on its back: its top towards where it's going, its face out of the belt
                 ps.mulPose(new Quaternionf().setFromNormalized(new Matrix3f((float) -a.w()[0], (float) -a.w()[1], (float) -a.w()[2], (float) a.t()[0], (float) a.t()[1], (float) a.t()[2], (float) -a.n()[0], (float) -a.n()[1], (float) -a.n()[2])));
-                float k = block ? 0.55f : 0.5f; ps.scale(k, k, k);
+                float k = block ? 0.45f : 0.4f; ps.scale(k, k, k);
                 items.renderStatic(r.stack, ItemDisplayContext.FIXED, light, overlay, ps, buf, level, r.id + i);
                 ps.popPose();
             }

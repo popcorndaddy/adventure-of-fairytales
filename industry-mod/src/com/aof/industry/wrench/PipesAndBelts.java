@@ -43,7 +43,7 @@ public final class PipesAndBelts {
             return true;
         }
         if (pipe && level.getBlockEntity(pos) instanceof ItemPipeBlockEntity be) {
-            if (!level.isClientSide) turn(level, pos, be, ItemPipeBlock.side(ctx.getClickLocation(), pos, ctx.getClickedFace()), p);
+            if (!level.isClientSide) turn(level, pos, be, end(level, pos, ItemPipeBlock.side(ctx.getClickLocation(), pos, ctx.getClickedFace()), ctx.getClickLocation()), p);
             return true;
         }
         if (sneak) return false;
@@ -60,6 +60,23 @@ public final class PipesAndBelts {
             if (n > 0) give(level, pos, p, new ItemStack(Registry.DRIVE_BELT.get(), n));
         }
         return true;
+    }
+
+    /** The side to change (owner, 20 Dec: ends are hard to hit when they're out of reach): the one clicked if it's an end or a join
+     *  between pipes, otherwise the end on a container nearest the click. */
+    private static Direction end(Level level, BlockPos pos, Direction side, net.minecraft.world.phys.Vec3 hit) {
+        if (container(level, pos, side) || level.getBlockState(pos.relative(side)).getBlock() instanceof ItemPipeBlock) return side;
+        Direction best = side; double near = Double.MAX_VALUE;
+        for (Direction d : Direction.values()) {
+            if (!container(level, pos, d)) continue;
+            double k = hit.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pos).add(d.getStepX() * 0.5, d.getStepY() * 0.5, d.getStepZ() * 0.5));
+            if (k < near) { near = k; best = d; }
+        }
+        return best;
+    }
+    private static boolean container(Level level, BlockPos pos, Direction d) {
+        BlockPos at = pos.relative(d); var be = level.getBlockEntity(at);
+        return !(level.getBlockState(at).getBlock() instanceof ItemPipeBlock) && be != null && com.aof.industry.pipe.PipeAccess.of(be, d.getOpposite()) != null;
     }
 
     private static void give(Level level, BlockPos pos, Player p, ItemStack s) {

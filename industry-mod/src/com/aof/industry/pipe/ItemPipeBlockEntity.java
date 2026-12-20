@@ -103,9 +103,13 @@ public class ItemPipeBlockEntity extends BlockEntity {
 
     private long nextLot;
     /** A conveyor runs into side {@code side}: send off one lot of what it brings, at the pipe's own pace. Returns what's left of it. */
-    public ItemStack accept(ItemStack s, Direction side) {
-        long now = level.getGameTime();
-        if (now < nextLot || trips.size() >= MAX_TRIPS || ItemPipeBlock.link(getBlockState(), side) != Link.OUTPUT) return s;
+    public ItemStack accept(ItemStack s, Direction side) { return accept(s, side, false); }
+    /** Whether this pipe has an end on side {@code side} (turned on). */
+    public boolean joined(Direction side) { return ItemPipeBlock.link(getBlockState(), side).end(); }
+    /** {@code anyEnd}: a machine hands over what it made through any end that's turned on, not just an Output end. */
+    public ItemStack accept(ItemStack s, Direction side, boolean anyEnd) {
+        long now = level.getGameTime(); Link l = ItemPipeBlock.link(getBlockState(), side);
+        if (now < nextLot || trips.size() >= MAX_TRIPS || (anyEnd ? !l.end() : l != Link.OUTPUT)) return s;
         ItemStack lot = s.copyWithCount(Math.min(s.getCount(), ServerConfig.PIPE_ITEMS.get()));
         for (Routes.Route r : Routes.find(worldPosition.asLong(), world(level), ServerConfig.PIPE_LENGTH.get())) {
             int n = room(level, r, lot, worldPosition.relative(side));

@@ -16,9 +16,11 @@ public final class WheelMotion {
     private static final double WEIGHT = 0.16;     // the pull of each paddle towards hanging straight down
 
     /** Speed for the next tick. {@code turn}: 1 clockwise, -1 the other way, 0 no moving water. */
-    public static double next(double speed, double angle, int turn) {
+    public static double next(double speed, double angle, int turn) { return next(speed, angle, turn, 1); }
+    /** The same, with the water giving {@code share} of its full turn (still water, or many machines on it). */
+    public static double next(double speed, double angle, int turn, double share) {
         double pull = -WEIGHT * Math.sin(Math.toRadians(angle * PADDLES));
-        double v = turn != 0 ? speed + (turn * FULL - speed) * GRIP + pull : speed * (1 - DRAG) + pull;
+        double v = turn != 0 ? speed + (turn * FULL * share - speed) * GRIP + pull : speed * (1 - DRAG) + pull;
         if (turn == 0 && Math.abs(v) < 0.02 && Math.abs(Math.sin(Math.toRadians(angle * PADDLES))) < 0.12) return 0;
         return v;
     }

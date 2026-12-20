@@ -130,6 +130,13 @@ public final class ConveyorRules {
         BlockPos a = p.relative(f); IItemHandler h = open(l, a, f.getOpposite());
         return h != null || l.getBlockState(a).isCollisionShapeFullBlock(l, a) ? h : open(l, a.below(), Direction.UP);
     }
+    /** A level belt whose line ends here (nothing to ride on to). */
+    public static boolean levelEnd(BlockGetter l, BlockPos p) { return exits(l, p).isEmpty(); }
+    /** A belt nothing feeds. */
+    public static boolean startsHere(BlockGetter l, BlockPos p) { for (int s = BACK; s <= RIGHT; s++) if (feeder(l, p, s) != null) return false; return true; }
+    /** A belt that slopes up into the block above-ahead (placing on it must not stand a belt up). */
+    public static boolean slopesUpTo(BlockGetter l, BlockPos p) { return slopesUp(l, p); }
+
     /** The belt at {@code p} runs (or drops) straight into {@code to}. */
     public static boolean runsInto(BlockGetter l, BlockPos p, BlockPos to) {
         if (!belt(l, p)) return false;

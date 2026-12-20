@@ -32,7 +32,7 @@ def item(s, spot, name):
     p, t, w, n = spot; k = 8 / 2
     for lift, dim in ((1, .6), (1.3, .75), (1.6, 1)): q = p + n * lift; s.face((q - w * k + t * k, q + w * k + t * k, q - w * k - t * k), ICON[name], (0, 0, 16, 16), 0, dim) if s.d @ n < 0 else None
 if __name__ == '__main__':
-    F = flat(1, 1); END = flat(1, 0); cells = [((0, 0, -1), 's', flat(0, 1)), ((0, 0, 0), 's', F), ((0, 0, 1), 's', flat(1, 6)),
+    F = flat(1, 1); END = flat(1, 0); cells = [((0, 0, -1), 's', flat(0, 1)), ((0, 0, 0), 's', F), ((0, 0, 1), 's', flat(1, 6)), ((3, 0, 1), 's', flat(1, 3)), ((3, 0, 0), 's', flat(0, 1)), ((3, 0, 2), 's', flat(1, 0)), ((4, 0, 1), 'e', flat(1, 0)),
         ((-1, 0, 1), 's', flat(2, 1)), ((-1, 0, 2), 's', UPS + 1), ((-1, 1, 3), 's', UPS + 2), ((-1, 2, 4), 's', F), ((-1, 2, 5), 's', DOWNS * 0 + END),
         ((1, 0, 1), 's', flat(4, 1)), ((1, 0, 2), 's', F), ((1, 0, 3), 's', FOOT), ((1, 1, 3), 's', RISE), ((1, 2, 3), 's', HEAD), ((1, 2, 4), 's', F), ((1, 2, 5), 's', END)]
     M = mesh(sorted({(c[2], float(p)) for c in cells for p in range(8)})); n = 8 if len(sys.argv) > 3 else 1; fr = []

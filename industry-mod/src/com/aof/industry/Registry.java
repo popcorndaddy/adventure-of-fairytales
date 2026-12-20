@@ -122,8 +122,9 @@ public final class Registry {
             BlockBehaviour.Properties.of().strength(1.5f).sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion()));
     public static final RegistryObject<BlockEntityType<com.aof.industry.crank.HandCrankBlockEntity>> HAND_CRANK_BE = BLOCK_ENTITIES.register("hand_crank",
             () -> BlockEntityType.Builder.of(com.aof.industry.crank.HandCrankBlockEntity::new, HAND_CRANK.get()).build(null));
-    public static final RegistryObject<Block> WATER_WHEEL = block("water_wheel", () -> new com.aof.industry.wheel.WaterWheelBlock(
+    public static final RegistryObject<Block> WATER_WHEEL = BLOCKS.register("water_wheel", () -> new com.aof.industry.wheel.WaterWheelBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f, 3.0f).sound(SoundType.WOOD).noOcclusion().forceSolidOn()));
+    public static final RegistryObject<Item> WATER_WHEEL_ITEM = ITEMS.register("water_wheel", () -> new com.aof.industry.wheel.WaterWheelItem(WATER_WHEEL.get(), new Item.Properties()));
     public static final RegistryObject<BlockEntityType<com.aof.industry.wheel.WaterWheelBlockEntity>> WATER_WHEEL_BE = BLOCK_ENTITIES.register("water_wheel",
             () -> BlockEntityType.Builder.of(com.aof.industry.wheel.WaterWheelBlockEntity::new, WATER_WHEEL.get()).build(null));
     public static final RegistryObject<Block> EMBER_ENGINE = block("ember_engine", () -> new com.aof.industry.engine.EmberEngineBlock(

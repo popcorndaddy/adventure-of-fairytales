@@ -33,28 +33,22 @@ public final class PressRenderer implements BlockEntityRenderer<MechanicalPressB
         ItemStack shape = be.shape(), metal = be.metal(), done = be.finished();
         boolean gear = shape.is(Registry.GEAR_SHAPE.get()), shaped = !shape.isEmpty(), hit = mo.pressing(pt) && !be.making().isEmpty();
         double drop = mo.ram(pt, shaped ? 3.95 : 4.3);
-        if (drop < 0) drop *= 0.3;                                      // the arm is close above: a small lift before it strikes
+        if (drop < 0) drop *= 0.3;
+        if (be.isWorking()) drop = Math.max(drop, (shaped ? 3.95 : 4.3) * 0.55 * Math.min(1, be.progress(pt) / 0.85));      // the screw creeps the ram down as it's turned, then it strikes
         float shake = ClientConfig.fullDetail(be.getBlockPos()) ? (float) mo.shake(pt) : 0f;
         ps.pushPose();
         MachineRenderers.face(ps, st);
         ps.translate(shake * PX, 0, 0);
         if (shaped) MachineRenderers.model(ps, buf, gear ? GEAR_SHAPE : WIRE_SHAPE, st, light, overlay);
-        // the middle of the bed: the metal under the ram, or the last part while nothing is waiting
+        // the middle of the bed: the metal under the ram (the part, while the ram is on it), or the last part while nothing is waiting
         boolean part = hit || metal.isEmpty();
         ItemStack mid = hit ? be.making() : metal.isEmpty() ? done : metal;
         if (!mid.isEmpty()) {
-            if (!part) bed(ps, buf, st, mid, shaped ? PX : 0, light, overlay);
-            else if (shaped) MachineRenderers.metal(ps, buf, gear ? GEAR : WIRE, st, MetalLook.tint(mid), light, overlay);
-            else if (mid.is(PLATES)) MachineRenderers.metal(ps, buf, PLATE, st, MetalLook.tint(mid), light, overlay);
-            else flat(be, ps, buf, mid, 8, 5.4, 8, 0.4f, light, overlay);
+            if (part && shaped) MachineRenderers.metal(ps, buf, gear ? GEAR : WIRE, st, MetalLook.tint(mid), light, overlay);
+            else flat(be, ps, buf, mid, 8, 5.15 + (shaped ? 1 : 0), 8.4, 0.55f, light, overlay);                 // the item itself, lying flat: its own shape and colour
         }
-        for (int i = 0, n = Math.min(3, (metal.getCount() + 6) / 8 + (metal.getCount() > 1 ? 1 : 0)); i < n && metal.getCount() > 1; i++) {        // waiting
-            ps.pushPose();
-            ps.translate(12.9 * PX, (5 + i * 0.95) * PX, 5.2 * PX); ps.mulPose(Axis.YP.rotationDegrees(90)); ps.scale(0.6f, 0.6f, 0.6f); ps.translate(-8 * PX, -5 * PX, -8 * PX);
-            if (metal.is(Tags.Items.INGOTS)) MachineRenderers.metal(ps, buf, INGOT, st, MetalLook.tint(metal), light, overlay);
-            ps.popPose();
-        }
-        if (!metal.isEmpty() && !done.isEmpty()) for (int i = 0; i < Math.min(3, (done.getCount() + 7) / 8); i++) flat(be, ps, buf, done, 3.1, 5.25 + i * 0.4, 3.8 + i * 0.3, 0.22f, light, overlay);       // finished
+        for (int i = 0, n = Math.min(3, (metal.getCount() + 6) / 8 + 1); i < n && metal.getCount() > 1; i++) flat(be, ps, buf, metal, 12.6, 5.1 + i * 0.45, 4.6 + i * 0.2, 0.28f, light, overlay);     // more waiting
+        if (!metal.isEmpty() && !done.isEmpty()) for (int i = 0; i < Math.min(3, (done.getCount() + 7) / 8); i++) flat(be, ps, buf, done, 3.4, 5.1 + i * 0.45, 4.6 + i * 0.2, 0.28f, light, overlay);       // parts waiting for a full chest or pipe
         ps.pushPose();
         ps.translate(0, -drop * PX, 0);
         MachineRenderers.model(ps, buf, HEAD, st, light, overlay);

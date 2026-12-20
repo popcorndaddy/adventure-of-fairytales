@@ -38,12 +38,13 @@ public class PressTests {
     @InGame(ticks = 300)
     public static void layMetalTurnItTakeThePlates(GameTestHelper h) {
         var p = press(h); Player who = h.makeMockPlayer();
-        is(click(h, who, AT, new ItemStack(Items.IRON_INGOT, 2), false).isEmpty() && p.metal().getCount() == 2, "2 ingots should lie on the press: " + p.metal());
-        h.runAfterDelay(30, () -> { is(p.finished().isEmpty() && !p.isWorking(), "it pressed with nothing turning it");});
+        is(click(h, who, AT, new ItemStack(Items.IRON_INGOT, 2), false).getCount() == 1 && p.metal().getCount() == 1, "one ingot a click: " + p.metal());
+        click(h, who, AT, new ItemStack(Items.IRON_INGOT, 1), false); is(p.metal().getCount() == 2, "the second click adds one more");
+        h.runAfterDelay(30, () -> { is(count(h, p, Registry.IRON_PLATE.get()) == 0 && !p.isWorking(), "it pressed with nothing turning it");});
         for (int t = 31; t < 280; t++) h.runAfterDelay(t, () -> p.turn(Direction.UP, 10));
         h.runAfterDelay(175, () -> {
-            is(p.finished().is(Registry.IRON_PLATE.get()) && p.metal().getCount() == 1, "one plate done, one ingot left: " + p.finished() + p.metal());
-            click(h, who, AT, ItemStack.EMPTY, false); is(has(who, Registry.IRON_PLATE.get()) == 1 && p.finished().isEmpty() && p.metal().getCount() == 1, "an empty hand should take the plate first");
+            is(count(h, p, Registry.IRON_PLATE.get()) == 1 && p.finished().isEmpty() && p.metal().getCount() == 1, "one plate popped out, one ingot left: " + p.finished() + p.metal());
+            h.assertItemEntityCountIs(Registry.IRON_PLATE.get(), AT.relative(h.getBlockState(AT).getValue(MachineBlock.FACING)), 1.2, 1);
             who.getInventory().clearContent(); click(h, who, AT, ItemStack.EMPTY, false); is(has(who, Items.IRON_INGOT) == 1 && p.metal().isEmpty(), "then the metal"); who.discard(); h.succeed();
         });
     }
@@ -53,9 +54,9 @@ public class PressTests {
         var p = press(h); Player who = h.makeMockPlayer();
         is(click(h, who, AT, new ItemStack(Registry.GEAR_SHAPE.get()), false).isEmpty() && p.shape().is(Registry.GEAR_SHAPE.get()), "the shape plate should lie on it");
         is(click(h, who, AT, new ItemStack(Items.IRON_INGOT, 4), false).getCount() == 4 && p.metal().isEmpty(), "iron has no gear, so it should stay in your hand");
-        click(h, who, AT, new ItemStack(Registry.EMBERBRASS_INGOT.get(), 4), false); turn(h, p, 290);
+        for (int i = 0; i < 4; i++) click(h, who, AT, new ItemStack(Registry.EMBERBRASS_INGOT.get()), false); turn(h, p, 290);
         h.runAfterDelay(285, () -> {
-            is(p.finished().is(Registry.EMBERBRASS_GEAR.get()) && p.finished().getCount() == 2 && p.metal().isEmpty(), "2 gears from 4 ingots: " + p.finished() + p.metal());
+            is(count(h, p, Registry.EMBERBRASS_GEAR.get()) == 2 && p.metal().isEmpty(), "2 gears from 4 ingots: " + count(h, p, Registry.EMBERBRASS_GEAR.get()) + p.metal());
             is(!p.shape().isEmpty() && !p.shape().isDamaged(), "the shape plate wore out"); who.discard(); h.succeed();
         });
     }
@@ -63,14 +64,14 @@ public class PressTests {
     @InGame(ticks = 300)
     public static void wireThenSprings(GameTestHelper h) {
         var p = press(h); p.setItem(SHAPE, new ItemStack(Registry.WIRE_SHAPE.get())); p.setItem(IN, new ItemStack(Registry.MOONSILVER_INGOT.get())); turn(h, p, 290);
-        h.runAfterDelay(140, () -> { is(p.finished().is(Registry.MOONSILVER_WIRE.get()) && p.finished().getCount() == 2, "wire: " + p.finished()); p.setItem(SHAPE, ItemStack.EMPTY); p.setItem(OUT, ItemStack.EMPTY); p.setItem(IN, new ItemStack(Registry.MOONSILVER_WIRE.get(), 2)); });
-        h.runAfterDelay(285, () -> { is(p.finished().is(Registry.MOONSILVER_SPRING.get()), "two wires make a spring with no shape: " + p.finished()); h.succeed(); });
+        h.runAfterDelay(140, () -> { is(count(h, p, Registry.MOONSILVER_WIRE.get()) == 2, "wire: " + count(h, p, Registry.MOONSILVER_WIRE.get())); p.setItem(SHAPE, ItemStack.EMPTY); p.setItem(OUT, ItemStack.EMPTY); p.setItem(IN, new ItemStack(Registry.MOONSILVER_WIRE.get(), 2)); });
+        h.runAfterDelay(285, () -> { is(count(h, p, Registry.MOONSILVER_SPRING.get()) == 1, "two wires make a spring with no shape"); h.succeed(); });
     }
 
     @InGame(ticks = 100)
     public static void changingShapesAndUpgradesByHand(GameTestHelper h) {
         var p = press(h); Player who = h.makeMockPlayer();
-        click(h, who, AT, new ItemStack(Items.IRON_INGOT, 3), false); click(h, who, AT, new ItemStack(Registry.GEAR_SHAPE.get()), false);
+        for (int i = 0; i < 3; i++) click(h, who, AT, new ItemStack(Items.IRON_INGOT), false); click(h, who, AT, new ItemStack(Registry.GEAR_SHAPE.get()), false);
         is(p.metal().isEmpty() && has(who, Items.IRON_INGOT) == 3, "iron can't be a gear, so it should come back");
         click(h, who, AT, new ItemStack(Registry.WIRE_SHAPE.get()), false); is(p.shape().is(Registry.WIRE_SHAPE.get()) && has(who, Registry.GEAR_SHAPE.get()) == 1, "swapping should give the old shape back");
         is(click(h, who, AT, new ItemStack(Registry.SPEED_UPGRADE.get(), 2), false).getCount() == 1 && p.getItem(SPEED).getCount() == 1, "one upgrade a click");
@@ -88,7 +89,7 @@ public class PressTests {
         Object[][] was = {{0, new ItemStack(Items.IRON_INGOT, 9)}, {4, new ItemStack(Items.COAL, 5)}, {5, new ItemStack(Registry.IRON_PLATE.get(), 7)}, {6, new ItemStack(Registry.SPEED_UPGRADE.get(), 2)}, {7, new ItemStack(Registry.EFFICIENCY_UPGRADE.get())}};
         for (Object[] o : was) { var c = ((ItemStack) o[1]).save(new CompoundTag()); c.putByte("Slot", ((Integer) o[0]).byteValue()); list.add(c); }
         old.put("Items", list); p.load(old);
-        is(p.finished().getCount() == 7 && p.getItem(SPEED).getCount() == 2 && p.metal().isEmpty() && p.shape().isEmpty(), "kept " + p.finished() + p.getItem(SPEED));
+        is(count(h, p, Registry.IRON_PLATE.get()) == 7 && p.getItem(SPEED).getCount() == 2 && p.metal().isEmpty() && p.shape().isEmpty(), "kept " + p.finished() + p.getItem(SPEED));
         h.runAfterDelay(10, () -> { h.assertItemEntityCountIs(Items.IRON_INGOT, AT, 5, 9); h.assertItemEntityCountIs(Items.COAL, AT, 5, 5); h.assertItemEntityCountIs(Registry.EFFICIENCY_UPGRADE.get(), AT, 5, 1); h.succeed(); });
     }
 
@@ -119,16 +120,16 @@ public class PressTests {
         var e = engine(h); var p = (MechanicalPressBlockEntity) h.getBlockEntity(AT); Player who = h.makeMockPlayer();
         e.container().setItem(0, new ItemStack(Items.COAL, 2));
         h.runAfterDelay(40, () -> { is(!e.lit() && e.fuel().getCount() == 2, "nothing to press, so it shouldn't burn"); p.setItem(IN, new ItemStack(Items.IRON_INGOT, 2)); });
-        h.runAfterDelay(95, () -> is(e.lit() && p.finished().isEmpty(), "lit, and not done yet: " + e.lit() + p.finished()));
-        h.runAfterDelay(125, () -> is(p.finished().getCount() == 1, "a plate takes about 67 ticks: " + p.finished()));
-        h.runAfterDelay(200, () -> { is(p.finished().getCount() == 2, "two plates: " + p.finished()); is(!e.lit(), "still burning with nothing to do"); int left = burn(e); is(left > 1600 - 170 && left < 1600 - 120, "two plates should burn about 140 of 1600, left " + left);
+        h.runAfterDelay(95, () -> is(e.lit() && count(h, p, Registry.IRON_PLATE.get()) == 0, "lit, and not done yet: " + e.lit() + p.finished()));
+        h.runAfterDelay(125, () -> is(count(h, p, Registry.IRON_PLATE.get()) == 1, "a plate takes about 67 ticks: " + p.finished()));
+        h.runAfterDelay(200, () -> { is(count(h, p, Registry.IRON_PLATE.get()) == 2, "two plates: " + p.finished()); is(!e.lit(), "still burning with nothing to do"); int left = burn(e); is(left > 1600 - 170 && left < 1600 - 120, "two plates should burn about 140 of 1600, left " + left);
             h.runAfterDelay(60, () -> { is(burn(e) == left && e.fuel().getCount() == 1, "fuel went on burning"); who.discard(); h.succeed(); }); });
     }
 
     @InGame(ticks = 200)
     public static void anEmptyEngineTurnsNothing(GameTestHelper h) {
         var e = engine(h); var p = (MechanicalPressBlockEntity) h.getBlockEntity(AT); p.setItem(IN, new ItemStack(Items.IRON_INGOT));
-        h.runAfterDelay(150, () -> { is(!p.isTurning() && p.finished().isEmpty() && !e.lit(), "it ran with no fuel"); h.setBlock(ENGINE, Blocks.AIR); h.succeed(); });
+        h.runAfterDelay(150, () -> { is(!p.isTurning() && p.made() == 0 && !e.lit(), "it ran with no fuel"); h.setBlock(ENGINE, Blocks.AIR); h.succeed(); });
     }
 
     @InGame(ticks = 200)
@@ -149,8 +150,8 @@ public class PressTests {
         p.setItem(IN, new ItemStack(Items.IRON_INGOT, 4)); ((MechanicalPressBlockEntity) h.getBlockEntity(far)).setItem(IN, new ItemStack(Items.IRON_INGOT));
         for (BlockPos b : new BlockPos[]{ENGINE.west(), above, ENGINE.below()}) ((MechanicalPressBlockEntity) h.getBlockEntity(b)).setItem(IN, new ItemStack(Items.IRON_INGOT));
         h.runAfterDelay(110, () -> {
-            is(e.lit() && p.finished().getCount() >= 1, "the press in front: " + p.finished());
-            for (BlockPos b : new BlockPos[]{ENGINE.west(), above, ENGINE.below()}) is(((MechanicalPressBlockEntity) h.getBlockEntity(b)).finished().getCount() == 1, "no plate at " + b);
+            is(e.lit() && p.made() >= 1, "the press in front: " + p.made());
+            for (BlockPos b : new BlockPos[]{ENGINE.west(), above, ENGINE.below()}) is(((MechanicalPressBlockEntity) h.getBlockEntity(b)).made() == 1, "no plate at " + b);
             is(((com.aof.industry.machine.MachineBlockEntity) h.getBlockEntity(ENGINE.east())).isTurning(), "the crusher should turn");
             is(!((MechanicalPressBlockEntity) h.getBlockEntity(far)).isTurning(), "a press it doesn't touch turned"); h.succeed();
         });
@@ -183,11 +184,25 @@ public class PressTests {
         });
         h.runAfterDelay(450, () -> {
             double engineUsed = 6400 - e.power().left(), smelterUsed = 3200 - s.power().left();
-            is(p.finished().getCount() == 3 && Math.abs(engineUsed - 3 * first[1]) < 25, "3 plates took " + engineUsed + ", the panel said " + first[1] + " each");
+            is(p.made() == 3 && Math.abs(engineUsed - 3 * first[1]) < 25, "3 plates took " + engineUsed + ", the panel said " + first[1] + " each");
             is(s.getItem(com.aof.industry.machine.HearthSmelterBlockEntity.OUT).getCount() == 2 && s.isBurning(), "smelted " + s.getItem(7)); is(e.power().state() == com.aof.industry.power.PowerReading.State.IDLE && e.power().makes() == -1, "idle: " + e.power()); h.succeed();
         });
     }
     private static net.minecraft.world.inventory.ContainerData sent(com.aof.industry.power.PowerReading.Source s) {       // as the client gets it: shorts
         var d = com.aof.industry.power.PowerReading.send(s); var c = new net.minecraft.world.inventory.SimpleContainerData(d.getCount()); for (int i = 0; i < d.getCount(); i++) c.set(i, (short) d.get(i)); return c;
+    }
+    /** What a press made of {@code item}: waiting on it, and popped out around it. */
+    static int count(GameTestHelper h, MechanicalPressBlockEntity p, net.minecraft.world.item.Item item) {
+        int n = p.finished().is(item) ? p.finished().getCount() : 0;
+        for (var e : h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(p.getBlockPos()).inflate(2.5))) if (e.getItem().is(item)) n += e.getItem().getCount();
+        return n;
+    }
+    /** Colten, 20 Dec: parts don't wait on the press. A belt or a pipe touching it takes them; with nothing there they pop out the front. */
+    @InGame(ticks = 300)
+    public static void partsLeaveThePress(GameTestHelper h) {
+        var p = press(h); p.setItem(IN, new ItemStack(Items.IRON_INGOT, 2));
+        h.setBlock(AT.east(), Registry.CONVEYOR.get().defaultBlockState().setValue(com.aof.industry.conveyor.ConveyorBlock.FACING, Direction.EAST)); h.setBlock(AT.east(2), Blocks.CHEST);
+        turn(h, p, 290);
+        h.runAfterDelay(285, () -> { is(((net.minecraft.world.Container) h.getBlockEntity(AT.east(2))).countItem(Registry.IRON_PLATE.get()) == 2 && p.finished().isEmpty(), "the belt should carry both plates to the chest"); h.succeed(); });
     }
 }

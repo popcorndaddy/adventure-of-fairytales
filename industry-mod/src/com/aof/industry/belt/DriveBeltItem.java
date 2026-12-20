@@ -59,7 +59,13 @@ public class DriveBeltItem extends Item {
     /** Before the block's own right-click, so a machine's screen doesn't open. */
     @Override public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext ctx) {
         Level level = ctx.getLevel(); BlockPos pos = ctx.getClickedPos(); Player p = ctx.getPlayer();
-        if (p == null || p.isShiftKeyDown() || !Belts.canTie(level, pos)) return InteractionResult.PASS;
+        if (p == null || p.isShiftKeyDown()) return InteractionResult.PASS;
+        if (!Belts.canTie(level, pos)) {                          // owner, 20 Dec: a machine's screen opened instead
+            var be = level.getBlockEntity(pos);
+            if (!(be instanceof MachineBlockEntity) && !(be instanceof com.aof.industry.engine.EmberEngineBlockEntity)) return InteractionResult.PASS;
+            if (!level.isClientSide) p.displayClientMessage(message(be instanceof com.aof.industry.engine.EmberEngineBlockEntity ? "engine" : "not_turned"), true);
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (level.isClientSide) return InteractionResult.SUCCESS;
         End a = first(stack, level), b = new End(pos, ctx.getClickedFace());
         if (a == null || !Belts.canTie(level, a.pos())) {

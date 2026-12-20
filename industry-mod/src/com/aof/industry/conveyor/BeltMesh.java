@@ -35,21 +35,24 @@ public final class BeltMesh {
         if (y0 > 0) quad(o, false, new double[]{0, -1, 0}, new double[]{x0, y0, z0}, new double[]{x0, y0, z1}, new double[]{x1, y0, z1}, new double[]{x1, y0, z0}, 0, METAL + 3, w, METAL + 4);
     }
     /** One way through: the leather, {@code up} a hair above any other way through the same piece. */
-    private static void leather(List<Quad> o, BeltPath path, boolean straight, double up) {
+    private static void leather(List<Quad> o, BeltPath path, boolean straight, double up) { leather(o, path, straight, up, 0, path.steps); }
+    private static void leather(List<Quad> o, BeltPath path, boolean straight, double up, int u0, int u1) {
         int step = straight ? 8 : 2;
-        for (int u = 0; u < path.steps; u += step) {
-            Spot a = path.at(u), b = path.at(u + step); double[] n = sum(a.n(), b.n(), 0.5); double v = u % 8;
-            quad(o, true, n, off(a, -HALF, up), off(a, HALF, up), off(b, HALF, up), off(b, -HALF, up), v, 2, v + step, 14);
+        for (int u = u0; u < u1; u += step) {
+            int e = Math.min(u + step, u1); Spot a = path.at(u), b = path.at(e); double[] n = sum(a.n(), b.n(), 0.5); double v = u % 8;
+            quad(o, true, n, off(a, -HALF, up), off(a, HALF, up), off(b, HALF, up), off(b, -HALF, up), v, 2, v + e - u, 14);
         }
     }
-    private static void under(List<Quad> o, BeltPath path, boolean straight) {
-        int step = straight ? path.steps : 2;
-        for (int u = 0; u < path.steps; u += step) { Spot a = path.at(u), b = path.at(u + step); double[] n = times(sum(a.n(), b.n(), 0.5), -1); double v = u % 16; quad(o, false, n, off(a, -EDGE, -3), off(a, EDGE, -3), off(b, EDGE, -3), off(b, -EDGE, -3), v, METAL + 3, v + Math.min(step, 16 - v), METAL + 4); }
+    private static void under(List<Quad> o, BeltPath path, boolean straight) { under(o, path, straight, 0, path.steps); }
+    private static void under(List<Quad> o, BeltPath path, boolean straight, int u0, int u1) {
+        int step = straight ? u1 - u0 : 2;
+        for (int u = u0; u < u1; u += step) { Spot a = path.at(u), b = path.at(Math.min(u + step, u1)); double[] n = times(sum(a.n(), b.n(), 0.5), -1); double v = u % 16; quad(o, false, n, off(a, -EDGE, -3), off(a, EDGE, -3), off(b, EDGE, -3), off(b, -EDGE, -3), v, METAL + 3, v + Math.min(Math.min(step, u1 - u), 16 - v), METAL + 4); }
     }
-    private static void rail(List<Quad> o, BeltPath path, int side, boolean straight) {
+    private static void rail(List<Quad> o, BeltPath path, int side, boolean straight) { rail(o, path, side, straight, 0, path.steps); }
+    private static void rail(List<Quad> o, BeltPath path, int side, boolean straight, int u0, int u1) {
         int step = straight ? 16 : 2;
-        for (int u = 0; u < path.steps; u += step) {
-            Spot a = path.at(u), b = path.at(u + step); double v = u % 16, v1 = v + step; double in = HALF * side, ex = EDGE * side;
+        for (int u = u0; u < u1; u += step) {
+            int e = Math.min(u + step, u1); Spot a = path.at(u), b = path.at(e); double v = u % 16, v1 = v + (e - u); double in = HALF * side, ex = EDGE * side;
             quad(o, false, sum(a.n(), b.n(), 0.5), off(a, ex, 1), off(a, in, 1), off(b, in, 1), off(b, ex, 1), v, RAIL, v1, RAIL + 2);
             quad(o, false, times(sum(a.w(), b.w(), 0.5), side), off(a, ex, 1), off(a, ex, -3), off(b, ex, -3), off(b, ex, 1), v, SIDE, v1, SIDE + 4);
             quad(o, false, times(sum(a.w(), b.w(), 0.5), -side), off(a, in, 1), off(a, in, 0), off(b, in, 0), off(b, in, 1), v, LIP, v1, LIP + 1);
@@ -73,38 +76,45 @@ public final class BeltMesh {
             leather(o, p, straight, 0); under(o, p, straight); rail(o, p, -1, straight); rail(o, p, 1, straight);
             if (flat(s) && in(s) == 0) roller(o, p.at(0), -1);
             if (flat(s) && out(s) == 0 || !flat(s) && !(s == FOOT || s == RISE || s == DROP || s == FALL || slopeUp(s) || slopeDown(s))) roller(o, p.at(p.steps), 1);
-        } else {
-            int k = 0;
-            for (int f = 0; f < 3; f++) for (int t = 1; t <= 3; t++) if ((in >> f & 1) != 0 && (t == AHEAD ? (out & 1) != 0 : (out >> t & 1) != 0)) {
-                boolean st = f == BACK && t == AHEAD || f == LEFT && t == RIGHT || f == RIGHT && t == LEFT; leather(o, of(0, f, t), st, st ? 0.03 : 0.01 * ++k);
-            }
-            box(o, 2, 3, 2, 14, TOP - 0.05, 14);                                                // what shows between two ways
-            for (int[] c : new int[][]{{0, 0}, {14, 0}, {0, 14}, {14, 14}}) box(o, c[0], 3, c[1], c[0] + 2, 7, c[1] + 2);
-            boolean l = (in & 2 | out & 2) != 0, r = (in & 4 | out & 4) != 0, b = (in & 1) != 0, a = (out & 1) != 0;
-            if (!l) wall(o, LEFT); if (!r) wall(o, RIGHT); if (!b) wall(o, BACK); if (!a) wall(o, AHEAD);
-            if (b && in(s) == 0) roller(o, of(0, BACK, AHEAD).at(0), -1);
-            if (l && r && a != b) {                                                              // a Y: the wedge that parts the ways (or joins them)
-                if (b) { box(o, 4.5, 6, 12.6, 11.5, 8, 14); box(o, 6, 6, 11.2, 10, 8.6, 12.6); box(o, 7, 6, 9.9, 9, 9, 11.2); }
-                else { box(o, 4.5, 6, 2, 11.5, 8, 3.4); box(o, 6, 6, 3.4, 10, 8.6, 4.8); box(o, 7, 6, 4.8, 9, 9, 6.1); }
-            }
-        }
+        } else hub(o, in, out);
         return o;
     }
     /** For a level piece with something under it. */
     public static List<Quad> feet() { List<Quad> o = new ArrayList<>(); for (int x : new int[]{1, 13}) box(o, x, 0, 6, x + 2, 3, 10); return o; }
+    /** Where ways meet (a split or a join): a short straight of belt from each open side to an iron turntable in the middle, so no two
+     *  belts cross. Items ride the curves over the plate. */
+    static final int STUB = 5;
+    private static BeltPath stub(int side, boolean in) {
+        return side == BACK || side == AHEAD ? of(0, BACK, AHEAD) : of(0, (side == LEFT) == in ? LEFT : RIGHT, (side == LEFT) == in ? RIGHT : LEFT);
+    }
+    private static boolean open(int in, int out, int side) { return side == AHEAD ? (out & 1) != 0 : side == BACK ? (in & 1) != 0 : ((in | out) >> side & 1) != 0; }
+    private static boolean ways(int in, int side) { return side != AHEAD && (in >> side & 1) != 0; }
+    private static void hub(List<Quad> o, int in, int out) {
+        for (int s = 0; s < 4; s++) {
+            if (!open(in, out, s)) { wall(o, s); continue; }
+            boolean comes = s == BACK || s != AHEAD && ways(in, s); BeltPath p = stub(s, comes); int u0 = comes ? 0 : 16 - STUB, u1 = comes ? STUB : 16;
+            leather(o, p, true, 0, u0, u1); under(o, p, true, u0, u1); rail(o, p, -1, true, u0, u1); rail(o, p, 1, true, u0, u1);
+        }
+        box(o, 2, 3, 2, 14, TOP - 0.05, 14);
+        box(o, 4.5, 3, 4.5, 11.5, TOP + 0.4, 11.5); box(o, 6.5, TOP + 0.4, 6.5, 9.5, TOP + 0.7, 9.5);                      // the turntable and its boss
+        for (int[] c : new int[][]{{0, 0}, {14, 0}, {0, 14}, {14, 14}}) box(o, c[0], 3, c[1], c[0] + 2, 7, c[1] + 2);
+    }
+
     /** The slats, {@code phase} steps (0 to 8) further on. */
     public static List<Quad> slats(int s, double phase) {
         List<Quad> o = new ArrayList<>(); int in = in(s) == 0 ? 1 : in(s), out = out(s) == 0 ? 1 : out(s);
-        for (int f = 0; f < 3; f++) for (int t = 1; t <= 3; t++) {
-            if ((in >> f & 1) == 0 || (t == AHEAD ? (out & 1) == 0 : (out >> t & 1) == 0)) continue;
-            BeltPath p = of(s, f, t);
-            for (double u = phase; u < p.steps; u += 8) {
-                Spot a = p.at(u), b = p.at(u + 1);
-                quad(o, false, a.n(), off(a, -HALF, 0.9), off(b, -HALF, 0.9), off(b, HALF, 0.9), off(a, HALF, 0.9), 2, SLAT, 14, SLAT + 1);
-                quad(o, false, times(a.t(), -1), off(a, -HALF, 0.9), off(a, -HALF, 0), off(a, HALF, 0), off(a, HALF, 0.9), 2, SLAT_F, 14, SLAT_F + 1);
-                quad(o, false, b.t(), off(b, -HALF, 0.9), off(b, -HALF, 0), off(b, HALF, 0), off(b, HALF, 0.9), 2, SLAT_F, 14, SLAT_F + 1);
-            }
-        }
+        if (Integer.bitCount(in) == 1 && Integer.bitCount(out) == 1) { slats(o, of(s, firstIn(s), firstOut(s)), phase, 0, length(s)); return o; }
+        if (!flat(s)) return o;
+        for (int k = 0; k < 4; k++) if (open(in, out, k)) { boolean comes = k == BACK || k != AHEAD && ways(in, k); slats(o, stub(k, comes), phase, comes ? 0 : 16 - STUB, comes ? STUB : 16); }
         return o;
+    }
+    private static void slats(List<Quad> o, BeltPath p, double phase, double u0, double u1) {
+        for (double u = phase; u < u1; u += 8) {
+            if (u < u0 || u + 1 > u1) continue;
+            Spot a = p.at(u), b = p.at(u + 1);
+            quad(o, false, a.n(), off(a, -HALF, 0.9), off(b, -HALF, 0.9), off(b, HALF, 0.9), off(a, HALF, 0.9), 2, SLAT, 14, SLAT + 1);
+            quad(o, false, times(a.t(), -1), off(a, -HALF, 0.9), off(a, -HALF, 0), off(a, HALF, 0), off(a, HALF, 0.9), 2, SLAT_F, 14, SLAT_F + 1);
+            quad(o, false, b.t(), off(b, -HALF, 0.9), off(b, -HALF, 0), off(b, HALF, 0), off(b, HALF, 0.9), 2, SLAT_F, 14, SLAT_F + 1);
+        }
     }
 }

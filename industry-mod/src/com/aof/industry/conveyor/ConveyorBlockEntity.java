@@ -152,6 +152,8 @@ public final class ConveyorBlockEntity extends BlockEntity {
         rides.add(i, new Ride(level.random.nextInt(), s.copy(), pos, firstIn(k), splits(k) ? -1 : firstOut(k))); sync();
         return true;
     }
+    /** The line was turned round: what rides on it keeps its place on the belt. */
+    void turnedRound() { for (Ride r : rides) { r.pos = Math.max(0, length(shape()) - r.pos); r.from = firstIn(shape()); r.to = splits(shape()) ? -1 : firstOut(shape()); } rides.sort((x, y) -> y.pos - x.pos); sync(); }
     public ItemStack take(int i) { if (i < 0 || i >= rides.size()) return ItemStack.EMPTY; ItemStack s = rides.remove(i).stack; sync(); return s; }
     public int nearest(Vec3 at) {
         double best = 99; int n = 0; double[] q = ConveyorBlock.local(facing(), (at.x - worldPosition.getX()) * 16, (at.z - worldPosition.getZ()) * 16);

@@ -96,7 +96,7 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
         if (goes(held, items.get(SHAPE))) {
             ItemStack in = items.get(IN);
             if (in.isEmpty() || ItemStack.isSameItemSameTags(in, held) && in.getCount() < in.getMaxStackSize()) {
-                if (!client) { put(p, held, IN, held.getCount()); sound(SoundEvents.METAL_PLACE, 0.8f); }
+                if (!client) { put(p, held, IN, 1); sound(SoundEvents.METAL_PLACE, 0.8f + items.get(IN).getCount() * 0.01f); }       // one a click (owner, 20 Dec)
                 return InteractionResult.sidedSuccess(client);
             }
             return InteractionResult.CONSUME;
@@ -185,6 +185,31 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
         leftovers.clear();
         super.serverTick();
         if (working && !driven()) { working = false; syncToClients(); }
+        if (!items.get(OUT).isEmpty() && level.getGameTime() % 4 == 0) eject();
+    }
+
+    /** Finished parts don't wait on the bed (owner, 20 Dec): a belt, pipe or container touching the press takes them; with none, they
+     *  pop out of the front. If one is there but full, they wait for it. */
+    private void eject() {
+        ItemStack s = items.get(OUT); boolean waiting = false;
+        for (Direction d : Direction.values()) {
+            if (d == Direction.UP || s.isEmpty()) continue;
+            var be = level.getBlockEntity(worldPosition.relative(d));
+            if (be instanceof com.aof.industry.conveyor.ConveyorBlockEntity belt) { waiting = true; if (belt.put(s, false)) s = ItemStack.EMPTY; }
+            else if (be instanceof com.aof.industry.pipe.ItemPipeBlockEntity pipe) { waiting |= pipe.joined(d.getOpposite()); s = pipe.accept(s, d.getOpposite(), true); }
+            else if (d == Direction.DOWN && be != null && !(be instanceof MachineBlockEntity)) {
+                var h = be.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER, Direction.UP).orElse(null);
+                if (h != null) { waiting = true; s = net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(h, s, false); }
+            }
+        }
+        if (!s.isEmpty() && !waiting) {
+            Direction f = getBlockState().getValue(MachineBlock.FACING);
+            var e = new net.minecraft.world.entity.item.ItemEntity(level, worldPosition.getX() + 0.5 + f.getStepX() * 0.45, worldPosition.getY() + 0.4, worldPosition.getZ() + 0.5 + f.getStepZ() * 0.45, s,
+                    f.getStepX() * 0.08, 0.15, f.getStepZ() * 0.08);
+            e.setDefaultPickUpDelay(); level.addFreshEntity(e); s = ItemStack.EMPTY;
+            level.playSound(null, worldPosition, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.4f, 0.8f);
+        }
+        if (s.getCount() != items.get(OUT).getCount() || s.isEmpty()) { items.set(OUT, s); setChanged(); syncToClients(); }
     }
 
     // ---- crates, hoppers and pipes: metal goes in anywhere but the bottom, parts come out of the bottom ----
@@ -235,6 +260,8 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
     private int liftIn;
 
     public boolean isWorking() { return working; }
+    /** Client: how far the stroke that's running has got, 0 to 1. */
+    public double progress(float pt) { return prevClientProgress + (clientProgress - prevClientProgress) * pt; }
 
     private void impact() {
         if (level == null) return;

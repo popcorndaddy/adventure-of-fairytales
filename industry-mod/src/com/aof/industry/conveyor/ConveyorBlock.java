@@ -52,10 +52,43 @@ public class ConveyorBlock extends BaseEntityBlock {
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING, SHAPE, FEET); }
 
     // ---- placing ----
+    /**
+     * Owner, 20 Dec: lines must be easy to build in any shape, without facing the right way. A new belt follows the line it touches:
+     * in front of a belt's end it carries straight on; beside the end of a line it turns that end towards itself (so corners and S
+     * bends come from placing belts one after another); beside the middle of a line it branches off (a Y); behind the start of a line
+     * it feeds it. With nothing to follow it runs the way you face. On top of a line's end it stands up; sneak to lay it flat there.
+     */
     @Override public BlockState getStateForPlacement(BlockPlaceContext c) {
-        BlockState under = c.getLevel().getBlockState(c.getClickedPos().below()), s = defaultBlockState().setValue(FACING, c.getHorizontalDirection());
-        if (c.getClickedFace() == Direction.UP && under.is(this) && !c.isSecondaryUseActive()) return s.setValue(FACING, under.getValue(FACING)).setValue(SHAPE, climb(under.getValue(SHAPE)) < 0 ? DROP : HEAD);
-        return s;
+        Level l = c.getLevel(); BlockPos p = c.getClickedPos(); BlockState s = defaultBlockState().setValue(FACING, c.getHorizontalDirection());
+        BlockPos down = p.below(); BlockState under = l.getBlockState(down);
+        if (under.is(this) && !c.isSecondaryUseActive() && (climb(under.getValue(SHAPE)) != 0 || ConveyorRules.exits(l, down).isEmpty() && !ConveyorRules.slopesUpTo(l, down)))
+            return s.setValue(FACING, under.getValue(FACING)).setValue(SHAPE, climb(under.getValue(SHAPE)) < 0 ? DROP : HEAD);
+        Direction f = plan(l, p);
+        return f == null ? s : s.setValue(FACING, f);
+    }
+    /** Which way a belt placed here should run to follow the belts beside it, or null if there's nothing to follow. */
+    static Direction plan(Level l, BlockPos p) {
+        Direction[] h = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
+        for (Direction d : h) { BlockPos n = p.relative(d); if (ConveyorRules.belt(l, n) && l.getBlockState(n).getValue(FACING) == d.getOpposite() && climb(l.getBlockState(n).getValue(SHAPE)) >= 0 && ConveyorRules.levelEnd(l, n)) return d.getOpposite(); }      // fed: carry on
+        for (Direction d : h) { BlockPos n = p.relative(d); if (ConveyorRules.belt(l, n) && l.getBlockState(n).getValue(FACING) == d && climb(l.getBlockState(n).getValue(SHAPE)) == 0 && ConveyorRules.startsHere(l, n)) return d; }   // behind a line's start: feed it
+        for (Direction d : h) if (turnable(l, p.relative(d), d)) return d.getOpposite();                                       // the end of a line beside: it will turn to us
+        for (Direction d : h) { BlockPos n = p.relative(d); if (ConveyorRules.belt(l, n) && climb(l.getBlockState(n).getValue(SHAPE)) == 0 && l.getBlockState(n).getValue(FACING).getAxis() != d.getAxis()) return d.getOpposite(); }   // the side of a line: branch off
+        return null;
+    }
+    /** A level belt at {@code n} (on side {@code d} of the new one) whose line ends there with nothing ahead of it. */
+    private static boolean turnable(Level l, BlockPos n, Direction d) {
+        if (!ConveyorRules.belt(l, n)) return false;
+        BlockState s = l.getBlockState(n); Direction f = s.getValue(FACING);
+        if (climb(s.getValue(SHAPE)) != 0 || f.getAxis() == d.getAxis() || !ConveyorRules.exits(l, n).isEmpty() || !flat(s.getValue(SHAPE))) return false;
+        BlockPos ahead = n.relative(f);
+        return l.getBlockState(ahead).canBeReplaced() || ConveyorRules.belt(l, ahead);
+    }
+    @Override public void setPlacedBy(Level l, BlockPos p, BlockState s, net.minecraft.world.entity.LivingEntity who, ItemStack stack) {
+        super.setPlacedBy(l, p, s, who, stack);
+        if (l.isClientSide || climb(s.getValue(SHAPE)) != 0) return;
+        for (Direction d : new Direction[]{Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST}) if (ConveyorRules.belt(l, p.relative(d)) && l.getBlockState(p.relative(d)).getValue(FACING) == d.getOpposite()) return;
+        Direction away = s.getValue(FACING), from = away.getOpposite(); BlockPos n = p.relative(from);
+        if (turnable(l, n, from)) { l.setBlock(n, l.getBlockState(n).setValue(FACING, away), 2 | 16); ConveyorRules.refresh(l, n); ConveyorRules.refresh(l, p); }
     }
     @Override public void onPlace(BlockState s, Level l, BlockPos p, BlockState was, boolean moving) { if (!l.isClientSide && !was.is(this)) ConveyorRules.refresh(l, p); }
     @Override public void onRemove(BlockState s, Level l, BlockPos p, BlockState now, boolean moving) {
@@ -69,18 +102,25 @@ public class ConveyorBlock extends BaseEntityBlock {
         return s;
     }
     @Override public void tick(BlockState s, net.minecraft.server.level.ServerLevel l, BlockPos p, net.minecraft.util.RandomSource r) { ConveyorRules.refresh(l, p); }
-    /** The wrench: a standing run turns round, up to down; any other belt turns a quarter. */
-    public static void wrench(Level l, BlockPos p) {
-        BlockState s = l.getBlockState(p); int c = climb(s.getValue(SHAPE));
-        if (c == 0) l.setBlock(p, s.setValue(FACING, s.getValue(FACING).getClockWise()).setValue(SHAPE, 0), 3);
-        else {
-            BlockPos q = p;
-            while (l.getBlockState(q.below()).is(s.getBlock()) && climb(l.getBlockState(q.below()).getValue(SHAPE)) == c) q = q.below();
-            for (; l.getBlockState(q).is(s.getBlock()) && climb(l.getBlockState(q).getValue(SHAPE)) == c; q = q.above()) { l.setBlock(q, l.getBlockState(q).setValue(SHAPE, c > 0 ? DROP : HEAD), 2 | 16); }
-            for (BlockPos k = p; l.getBlockState(k).is(s.getBlock()); k = k.above()) ConveyorRules.refresh(l, k);
-            for (BlockPos k = p; l.getBlockState(k).is(s.getBlock()); k = k.below()) ConveyorRules.refresh(l, k);
+    /** The wrench (owner, 20 Dec: "a way to swap which direction they run"): the whole line runs the other way, ups become downs. */
+    public static void wrench(Level l, BlockPos start) {
+        java.util.Set<BlockPos> line = new java.util.LinkedHashSet<>(); java.util.ArrayDeque<BlockPos> q = new java.util.ArrayDeque<>();
+        q.add(start); line.add(start);
+        while (!q.isEmpty() && line.size() < 512) {
+            BlockPos p = q.poll(); java.util.List<BlockPos> next = new java.util.ArrayList<>();
+            for (var e : ConveyorRules.exits(l, p)) next.add(e.pos());
+            for (int k = BACK; k <= RIGHT; k++) { BlockPos f = ConveyorRules.feeder(l, p, k); if (f != null) next.add(f); }
+            for (BlockPos v : new BlockPos[]{p.above(), p.below()}) if (ConveyorRules.belt(l, v) && (climb(l.getBlockState(v).getValue(SHAPE)) != 0 || climb(l.getBlockState(p).getValue(SHAPE)) != 0)) next.add(v);
+            for (BlockPos n : next) if (ConveyorRules.belt(l, n) && line.add(n.immutable())) q.add(n.immutable());
         }
-        ConveyorRules.refresh(l, p);
+        java.util.Map<BlockPos, BlockState> now = new java.util.HashMap<>();
+        for (BlockPos p : line) {
+            BlockState s = l.getBlockState(p); int c = climb(s.getValue(SHAPE)); Direction f = s.getValue(FACING), to = f.getOpposite();
+            if (c == 0) for (int k = BACK; k <= RIGHT; k++) { BlockPos from = ConveyorRules.feeder(l, p, k); if (from != null && from.getY() <= p.getY() + 1) { Direction d = Direction.getNearest(from.getX() - p.getX(), 0, from.getZ() - p.getZ()); if (d.getAxis().isHorizontal() && !from.equals(p.below())) { to = d; break; } } }
+            now.put(p, s.setValue(FACING, to).setValue(SHAPE, c > 0 ? DROP : c < 0 ? HEAD : 0));
+        }
+        for (var e : now.entrySet()) { l.setBlock(e.getKey(), e.getValue(), 2 | 16); if (l.getBlockEntity(e.getKey()) instanceof ConveyorBlockEntity be) be.turnedRound(); }
+        for (BlockPos p : line) ConveyorRules.refresh(l, p);
     }
     @Override public BlockState rotate(BlockState s, Rotation r) { return s.setValue(FACING, r.rotate(s.getValue(FACING))); }
     @Override public BlockState mirror(BlockState s, Mirror m) { return s.rotate(m.getRotation(s.getValue(FACING))); }
