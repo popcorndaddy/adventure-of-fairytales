@@ -40,17 +40,18 @@ the Meadow Nest. The Meadow Comb uses Productive Bees' own comb textures, tinted
 
 - A Meadow Bee looks right in the world, in a bee cage, in JEI and in a bee jar (normal, angry, carrying nectar).
 - Wild Meadow Nests: hang under leaves with the holes facing down; how many per area compared with vanilla bee nests
-  (rarity is one try in 12 chunks, an estimate).
+  (one try in about 12 chunks, an estimate; set by `wild_bees.meadowBeeNestChunks` in mysticalbees-common.toml).
 - Wild bees leave the nest in the day and fly back into it; empty the nest with a cage and a new bee turns up later.
 - A nest placed by hand: under a block it hangs facing down; on the ground it faces you and bees can get out.
 - Meadow Bees in a hive fill it with Meadow Combs and visit the crops around it (Jade shows Thriving).
 - A Meadow Bee caged, released, hived and taken out again across a restart keeps its type and genes.
 - The Field Guide entry, the two quests and the Jade line show and read correctly.
 
-## Open points for Colten
+## Owner rulings and open points
 
-- Nest rarity sits in the placed-feature JSON (the bible asked for a config setting). Ask whether he still wants it in
-  the config.
+- Owner, 20 Dec: "all bees should have a \"rarity\" config". Each wild species gets its own line in the config's
+  `wild_bees` section (Meadow Bee: `meadowBeeNestChunks`, default 12). Bred-only bees don't spawn, so they have none.
+
 - The new tending code calls Mystical Agriculture's crop class, so MA stays required for now.
 - Climate is in the species file but does nothing yet, so it isn't shown on Jade.
 

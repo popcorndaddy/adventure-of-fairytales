@@ -456,7 +456,7 @@ entry("reference", "numbers", "All the Numbers", "minecraft:clock", 0, [
     text("$(li)Garden Post reach: 3 blocks (7x7), 1 up or down$(li)Wreath: 25%$(li)Bloom Bundle: 1.5x$(li)Essence Charm: 5% per tier"
          "$(li)Crossing: 5% a visit, 1 block gap, 1 min$(li)Hybrid Pollen: 15% drop, 5x crossing", "Garden Posts and Crossing"),
     text("$(li)Armor: 12 dmg, 5 blocks, 6 s$(li)Sword/bow: 12 dmg, 4 blocks, 3 s", "Stormforged"),
-    text("$(li)Tending reach: 6 blocks each side, 4 down, 2 up$(li)Nest: 2 or 3 bees, room for 3$(li)New bee in an emptied nest: 20 min (24000 ticks)"
+    text("$(li)Tending reach: 6 blocks each side, 4 down, 2 up$(li)Nest: 2 or 3 bees, room for 3$(li)Nests: 1 try per 12 chunks$(li)New bee in an emptied nest: 20 min (24000 ticks)"
          "$(li)Wild Pollen from a Meadow Comb: 25%", "Meadow Bee"),
     text("Every number here can be changed in $(item)config/mysticalbees-common.toml$(). The book keeps the default values.", "Changing Them"),
 ])

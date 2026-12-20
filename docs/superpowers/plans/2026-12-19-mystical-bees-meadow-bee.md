@@ -42,6 +42,12 @@ official repository (branch `dev-1.20.0`, `mod_version=1.20.1-12.6.0`) instead, 
 
 Conclusion: our own animated bee inside Productive Bees works without the fallback (data bees plus our code).
 
+## Later rulings (20 Dec)
+
+- Owner: "all bees should have a \"rarity\" config, i like the ability for people to configure the mod as needed".
+  Every wild species gets its own line in `mysticalbees-common.toml` under `wild_bees` (Meadow Bee:
+  `meadowBeeNestChunks`, default 12, checked by `MeadowNestFeature`). Bred-only species have no wild spawn, so none.
+
 ## Colten's answers (19 Dec)
 
 1. **Crop tending during the change [Q1]:** asked what would be different about the Meadow Bee and why it. Explained;

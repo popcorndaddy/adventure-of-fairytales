@@ -2,10 +2,6 @@
   "feature": "mysticalbees:meadow_nest",
   "placement": [
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 12
-    },
-    {
       "type": "minecraft:count",
       "count": 1
     },

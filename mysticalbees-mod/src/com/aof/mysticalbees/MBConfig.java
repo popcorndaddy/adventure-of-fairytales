@@ -20,6 +20,7 @@ public final class MBConfig {
     public static final ForgeConfigSpec.DoubleValue WREATH_CHANCE, ESSENCE_PER_TIER, BLOOM_MULTIPLIER;
     public static final ForgeConfigSpec.IntValue CROSS_GAP, CROSS_WINDOW;
     public static final ForgeConfigSpec.DoubleValue CROSS_CHANCE, POLLEN_MULTIPLIER, POLLEN_DROP;
+    public static final ForgeConfigSpec.IntValue MEADOW_NEST_CHUNKS;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -70,6 +71,13 @@ public final class MBConfig {
         CROSS_CHANCE = b.comment("Chance a qualifying visit drops a hybrid seed").defineInRange("crossChance", 0.05, 0, 1);
         POLLEN_MULTIPLIER = b.comment("How much more likely crossing is with the matching Hybrid Pollen hanging on a Garden Post in range").defineInRange("pollenMultiplier", 5.0, 1.0, 100.0);
         POLLEN_DROP = b.comment("Chance a Thriving hybrid crop drops its Hybrid Pollen at harvest").defineInRange("pollenDrop", 0.15, 0, 1);
+        b.pop();
+        // Every species found in the wild gets its own line here (owner, 20 Dec: "all bees should have a rarity config").
+        // Bees that are only bred never spawn in the world, so they have none.
+        b.comment("How rare each wild bee's nest is. Each number is: one try in about every this many chunks of that bee's biomes.",
+                "Lower numbers mean more nests. Changes apply to newly made chunks.").push("wild_bees");
+        MEADOW_NEST_CHUNKS = b.comment("Meadow Bee nests (plains, sunflower plains, meadows, flower forests; a try needs oak or birch leaves)")
+                .defineInRange("meadowBeeNestChunks", 12, 1, 1000);
         b.pop();
         SPEC = b.build();
     }

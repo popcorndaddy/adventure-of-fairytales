@@ -16,7 +16,8 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 /**
  * Hangs a Meadow Nest under the canopy of an oak or birch tree: from the top of the column it walks down through the
  * leaves and, at the first air below them, hangs the nest with 2 or 3 Meadow Bees inside, as vanilla's bee nests come.
- * The placed feature's rarity filter and biome tag decide where it is tried.
+ * How often it is tried is the config setting wild_bees.meadowBeeNestChunks (owner, 20 Dec); the placed feature's biome filter
+ * decides where.
  */
 public class MeadowNestFeature extends Feature<NoneFeatureConfiguration> {
     /** How far down through a canopy the feature looks for the first air. */
@@ -34,6 +35,7 @@ public class MeadowNestFeature extends Feature<NoneFeatureConfiguration> {
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
         WorldGenLevel level = ctx.level();
         RandomSource random = ctx.random();
+        if (random.nextInt(com.aof.mysticalbees.MBConfig.MEADOW_NEST_CHUNKS.get()) != 0) return false;
         BlockPos top = ctx.origin();   // the heightmap placement puts this just above the highest block
         BlockPos.MutableBlockPos p = top.below().mutable();
         if (!nestLeaves(level.getBlockState(p))) return false;
