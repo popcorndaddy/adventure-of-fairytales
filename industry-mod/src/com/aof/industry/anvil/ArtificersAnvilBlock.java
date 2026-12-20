@@ -58,7 +58,7 @@ public class ArtificersAnvilBlock extends BaseEntityBlock {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
         if (anvil.metal().isEmpty() && !held.isEmpty()) {
-            if (MetalPlates.plateFor(held).isEmpty()) return InteractionResult.PASS;
+            if (AnvilResults.resultFor(level, held).isEmpty()) return InteractionResult.PASS;
             if (!level.isClientSide) anvil.lay(player.getAbilities().instabuild ? held.copyWithCount(1) : held.split(1));
             return InteractionResult.sidedSuccess(level.isClientSide);
         }

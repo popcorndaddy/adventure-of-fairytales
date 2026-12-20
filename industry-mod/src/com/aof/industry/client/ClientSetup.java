@@ -24,9 +24,11 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(Registry.HEARTH_SMELTER_BE.get(), MachineRenderers.Smelter::new);
             e.registerBlockEntityRenderer(Registry.SORTING_CRATE_BE.get(), CrateGemRenderer::new);
             e.registerBlockEntityRenderer(Registry.ARTIFICERS_ANVIL_BE.get(), AnvilRenderer::new);
+            e.registerBlockEntityRenderer(Registry.HAND_CRANK_BE.get(), HandCrankRenderer::new);
         });
         modBus.addListener((ModelEvent.RegisterAdditional e) -> {
             e.register(MachineRenderers.PRESS_HEAD);
+            e.register(HandCrankRenderer.ARM);
             e.register(MachineRenderers.PRESS_GEAR);
             e.register(MachineRenderers.SMELTER_GEAR);
             for (String c : new String[]{"sorting_crate", "iron_sorting_crate", "emberbrass_sorting_crate", "moonsilver_sorting_crate"})

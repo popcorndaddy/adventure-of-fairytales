@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "aof_industry:block/hand_crank"
+    },
+    "facing=south": {
+      "model": "aof_industry:block/hand_crank",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "aof_industry:block/hand_crank",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "aof_industry:block/hand_crank",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "aof_industry:block/hand_crank",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "aof_industry:block/hand_crank",
+      "x": 90
+    }
+  }
+}

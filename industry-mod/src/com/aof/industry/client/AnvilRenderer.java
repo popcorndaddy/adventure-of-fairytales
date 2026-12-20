@@ -51,7 +51,20 @@ public class AnvilRenderer implements BlockEntityRenderer<ArtificersAnvilBlockEn
         // the metal
         ItemStack metal = be.metal();
         boolean striking = dt >= 0 && dt < 8 && !be.strikeDone;
-        if (!metal.isEmpty()) {
+        if (!metal.isEmpty() && com.aof.industry.anvil.AnvilResults.isLump(be.getLevel(), metal)) {
+            // not an ingot (Raw Emberstone): the item itself lies on the face and breaks down smaller with each strike
+            double at = striking ? be.strikeFrom + (be.strikeTo - be.strikeFrom) * AnvilMotion.work(dt) : be.step();
+            double squash = striking ? AnvilMotion.squash(dt) : 1, drop = striking ? AnvilMotion.drop(dt) : 0;
+            float size = (float) (0.62 * (1 - 0.16 * at));
+            ps.pushPose();
+            ps.translate(0.5, (16.02 - drop) / 16.0, 0.5);
+            ps.mulPose(Axis.XP.rotationDegrees(90));
+            ps.scale(size * (float) (1 + (1 - squash) * 0.3), size * (float) (1 + (1 - squash) * 0.3), size * (float) squash);
+            int lit = LightTexture.pack(Math.max(LightTexture.block(light), (int) Math.round(6 + 2 * at)), LightTexture.sky(light));
+            net.minecraft.client.Minecraft.getInstance().getItemRenderer().renderStatic(metal, net.minecraft.world.item.ItemDisplayContext.FIXED,
+                    lit, overlay, ps, buf, be.getLevel(), 0);
+            ps.popPose();
+        } else if (!metal.isEmpty()) {
             double[] shape; double squash = 1, drop = 0, at;
             if (striking) {
                 double k = AnvilMotion.work(dt);

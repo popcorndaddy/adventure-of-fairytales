@@ -78,11 +78,26 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
     /** Client: particles and sounds, called by the block's animateTick. */
     public void animate(BlockState state, net.minecraft.util.RandomSource rand) {}
 
+    // ---- rotation (redesign v2 §3): a Hand Crank now, Create's shafts and our Water Wheel in Stage II ----
+    private int turnTicks;
+    /** Machines that can be turned instead of fuelled override this (the press now; Crusher, Vat, Assembler later). */
+    public boolean acceptsRotation() { return false; }
+    /** True while it's being turned. */
+    public boolean isTurning() { return turnTicks > 0; }
+    /** Something turns this machine through face {@code face} (whose wrench setting must let things in). */
+    public boolean turn(Direction face, int ticks) {
+        if (!acceptsRotation() || !face(face).in()) return false;
+        turnTicks = Math.max(turnTicks, ticks);
+        return true;
+    }
+
     /** Server tick. Does nothing at all when there is no fuel burning and no work to do. */
     public void serverTick() {
         boolean wasBurning = isBurning();
         boolean work = hasWork();
-        if (!isBurning() && work) {
+        boolean turning = turnTicks > 0;
+        if (turning) turnTicks--;
+        if (!isBurning() && work && !turning) {
             ItemStack fuel = items.get(fuelSlot());
             int t = burnTime(fuel);
             if (t > 0) {
@@ -94,23 +109,26 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         if (isBurning()) {
             burnLeft = Math.max(0, burnLeft - Upgrade.fuelRate(upgrades(Upgrade.SPEED), upgrades(Upgrade.EFFICIENCY)));
             if (work) work(workRate());
+        } else if (turning && work) {
+            work(workRate() * com.aof.industry.anim.CrankMotion.SPEED);   // turned: slower, and no fuel at all
         }
         if (upgrades(Upgrade.OUTPUT) > 0 && --pushCooldown <= 0) { pushCooldown = 8; pushOutputs(); }
         if (--feedCooldown <= 0) { feedCooldown = 10; feedFromCrates(); }
         if (wasBurning != isBurning()) {
             level.setBlock(worldPosition, getBlockState().setValue(MachineBlock.LIT, isBurning()), 3);
         }
-        updateAnimState(wasBurning, work);
+        updateAnimState(wasBurning, work, turning);
         setChanged();
     }
 
     /** Works out the animation state from the tick that just ran; syncs only when it changes. */
-    private void updateAnimState(boolean wasBurning, boolean work) {
+    private void updateAnimState(boolean wasBurning, boolean work, boolean turning) {
         long now = level.getGameTime();
         if (!wasBurning && isBurning()) litAt = now;
         if (wasBurning && !isBurning()) outAt = now;
         com.aof.industry.anim.AnimState s;
-        if (isBurning()) s = now - litAt < ACTIVATE_TICKS ? com.aof.industry.anim.AnimState.ACTIVATE
+        if (turning && !isBurning()) s = work ? com.aof.industry.anim.AnimState.OPERATE : com.aof.industry.anim.AnimState.IDLE;
+        else if (isBurning()) s = now - litAt < ACTIVATE_TICKS ? com.aof.industry.anim.AnimState.ACTIVATE
                 : work ? com.aof.industry.anim.AnimState.OPERATE : stalledState();
         else s = now - outAt < SHUTDOWN_TICKS ? com.aof.industry.anim.AnimState.SHUTDOWN
                 : work ? com.aof.industry.anim.AnimState.STARVED : com.aof.industry.anim.AnimState.IDLE;

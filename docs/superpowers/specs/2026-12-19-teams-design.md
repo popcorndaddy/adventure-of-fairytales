@@ -1,4 +1,4 @@
-> **Status (19 Dec 2026):** DRAFT, waiting for the owner. Owner, 19 Dec 21:32: "everything should always be
+> **Status (19 Dec 2026):** APPROVED 19 Dec 21:37 by Colten ("yes"). Owner, 19 Dec 21:32: "everything should always be
 > accessible to all players on your team regardless, nothing should be player based unless they are not on your team."
 > A rule for all our mods (Buddies, Storage & Industry, Mystical Bees), now and later.
 

@@ -75,10 +75,10 @@
   "tooltip.aof_industry.crate.unsure_2": "Put it in the right chest yourself and he'll remember.",
   "jei.aof_industry.info.emberstone_ore": "Where to find it: deep underground in the Overworld, between Y -48 and Y 16. It's most common around Y -16, in both stone and deepslate, in veins of up to 8.\n\nMine it with an iron pickaxe or better. It drops Raw Emberstone (Fortune gives more, Silk Touch gives the ore block).",
   "jei.aof_industry.info.moonsilver_ore": "Where to find it: high up in the Overworld, from Y 80 to the build limit, so look in mountains, hills and cliffs. Up there it's fairly common, in veins of up to 7, and only in stone.\n\nMine it with an iron pickaxe or better. It drops Raw Moonsilver (Fortune gives more, Silk Touch gives the ore block).",
-  "jei.aof_industry.info.raw_emberstone": "Crush it in a Mechanical Press with a Crushing Die to get Ember Dust. Emberstone can't be smelted: its value is the dust.",
+  "jei.aof_industry.info.raw_emberstone": "Hammer it on an Artificer's Anvil for 1 Ember Dust, or crush it in a Mechanical Press with a Crushing Die for 2. Emberstone can't be smelted: its value is the dust.",
   "jei.aof_industry.info.raw_moonsilver": "Smelt or blast it into a Moonsilver Ingot, in a furnace or a Hearth Smelter.",
   "jei.aof_industry.info.ember_dust": "Made by crushing Raw Emberstone in the Mechanical Press (Crushing Die).\n\nUse it two ways in the press, with no die: with coal or charcoal it makes Ember Charge, a long-lasting fuel; with copper and gold it makes Emberbrass.",
-  "jei.aof_industry.info.ember_charge": "A fuel that burns fifteen times longer than coal, in our machines and in any furnace.\n\nPress one Ember Dust with one coal or charcoal (no die) to get two.",
+  "jei.aof_industry.info.ember_charge": "A fuel that burns fifteen times longer than coal, in our machines and in any furnace.\n\nCraft one Ember Dust with one coal or charcoal to get two (the press makes them too).",
   "jei.aof_industry.info.dies": "Dies go in the Mechanical Press's die slot and decide what it makes:\n- Plate Die: ingots into plates.\n- Gear Die: ingots into gears.\n- Wire Die: ingots into wire, and wire into springs.\n- Crushing Die: ore into dust.\n\nWith no die, the press combines ingredients (alloys and Ember Charge). Dies wear down as they're used.",
   "jei.aof_industry.info.upgrade_frame": "The blank every machine upgrade is built on. Upgrades go in the panel on the side of a machine's or crate's screen.",
   "jei.aof_industry.info.efficiency": "Goes in a machine's upgrade panel. Each one (up to 4) makes fuel last 25% longer, and it works with Speed upgrades to cancel out their extra fuel use.",
@@ -114,7 +114,7 @@
   "subtitles.aof_industry.anvil.strike_beat": "Hammer rings on the beat",
   "subtitles.aof_industry.anvil.beat": "Coals crackle",
   "subtitles.aof_industry.anvil.done": "Plate pops off",
-  "jei.aof_industry.info.anvil": "Lay an ingot on the anvil (right-click it with the ingot), then strike it with a hammer until it becomes a plate. Six strikes make a plate. The coals in front glow every 0.8 seconds: a strike while they glow counts double. Works with any ingot that has a plate, from any mod. Right-click with an empty hand to take the ingot back. It doesn't rename or repair like a vanilla anvil.",
+  "jei.aof_industry.info.anvil": "Lay an ingot on the anvil (right-click it with the ingot), then strike it with a hammer until it becomes a plate. Six strikes make a plate. The coals in front glow every 0.8 seconds: a strike while they glow counts double. Works with any ingot that has a plate, from any mod, and crushes Raw Emberstone into Ember Dust. Right-click with an empty hand to take the ingot back. It doesn't rename or repair like a vanilla anvil.",
   "jei.aof_industry.info.hammer": "Strikes the Artificer's Anvil. The Emberbrass Hammer strikes faster, and the Moonsilver Hammer's strikes count twice. Each is made from the one before it and two ingots of its metal.",
   "item.aof_industry.artificers_wrench": "Artificer's Wrench",
   "item.aof_industry.parts_pouch": "Parts Pouch",
@@ -134,5 +134,9 @@
   "tooltip.aof_industry.pouch": "Holds 9 stacks of parts: plates, gears, wire, springs, dies and upgrades.",
   "tooltip.aof_industry.pouch.holds": "Holds %s items",
   "jei.aof_industry.info.wrench": "Right-click a face of a crate, smelter or press to choose what it lets through: in and out (green), in only (blue), out only (orange) or closed (grey). Hoppers, pipes, Create funnels and Leafy all follow it. Sneak and right-click to turn the block to face you. While you hold it, crates show lines to the machines they feed: gold when items flow, dotted grey when a face stops them.",
-  "jei.aof_industry.info.pouch": "A pouch with nine slots that only take parts: plates, gears, wire, springs, dies and upgrades, from this mod or any other. Right-click to open it."
+  "jei.aof_industry.info.pouch": "A pouch with nine slots that only take parts: plates, gears, wire, springs, dies and upgrades, from this mod or any other. Right-click to open it.",
+  "jei.aof_industry.hammering": "Artificer's Anvil",
+  "jei.aof_industry.strikes": "6 strikes, 3 on the beat",
+  "block.aof_industry.hand_crank": "Hand Crank",
+  "jei.aof_industry.info.hand_crank": "Place it on a Mechanical Press and hold right-click to turn it. While you turn it, the press works at three-quarters of its normal speed and burns no fuel. Turning it makes you a little hungry. The face it's on must let things in (see the Artificer's Wrench)."
 }

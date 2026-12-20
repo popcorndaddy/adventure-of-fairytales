@@ -1,0 +1,9 @@
+{
+  "type": "aof_industry:hammering",
+  "ingredient": {
+    "item": "aof_industry:raw_emberstone"
+  },
+  "result": {
+    "item": "aof_industry:ember_dust"
+  }
+}

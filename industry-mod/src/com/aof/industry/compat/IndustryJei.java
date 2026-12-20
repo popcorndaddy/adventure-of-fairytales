@@ -43,6 +43,7 @@ import java.util.List;
 @mezz.jei.api.JeiPlugin
 public final class IndustryJei implements IModPlugin {
     public static final RecipeType<PressingRecipe> PRESSING = RecipeType.create("aof_industry", "pressing", PressingRecipe.class);
+    public static final RecipeType<com.aof.industry.anvil.HammeringRecipe> HAMMERING = RecipeType.create("aof_industry", "hammering", com.aof.industry.anvil.HammeringRecipe.class);
 
     @Override public ResourceLocation getPluginUid() { return new ResourceLocation("aof_industry", "jei"); }
 
@@ -55,15 +56,18 @@ public final class IndustryJei implements IModPlugin {
 
     @Override public void registerCategories(IRecipeCategoryRegistration r) {
         r.addRecipeCategories(new PressCategory(r.getJeiHelpers().getGuiHelper()));
+        r.addRecipeCategories(new HammerCategory(r.getJeiHelpers().getGuiHelper()));
     }
 
     @Override public void registerRecipes(IRecipeRegistration r) {
         var level = Minecraft.getInstance().level;
         if (level != null) r.addRecipes(PRESSING, level.getRecipeManager().getAllRecipesFor(Registry.PRESSING.get()));
         r.addRecipes(RecipeTypes.CRAFTING, forkExamples());
+        r.addRecipes(HAMMERING, hammering(level));
         info(r, Registry.ARTIFICERS_ANVIL.get(), "jei.aof_industry.info.anvil");
         info(r, Registry.ARTIFICERS_WRENCH.get(), "jei.aof_industry.info.wrench");
         info(r, Registry.PARTS_POUCH.get(), "jei.aof_industry.info.pouch");
+        info(r, Registry.HAND_CRANK.get(), "jei.aof_industry.info.hand_crank");
         for (var h : new net.minecraft.world.level.ItemLike[]{Registry.ARTIFICERS_HAMMER.get(), Registry.EMBERBRASS_HAMMER.get(), Registry.MOONSILVER_HAMMER.get()})
             info(r, h, "jei.aof_industry.info.hammer");
         info(r, Registry.SORTING_CRATE.get(), "jei.aof_industry.info.crate");
@@ -124,6 +128,8 @@ public final class IndustryJei implements IModPlugin {
 
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration r) {
         for (ItemLike p : presses()) r.addRecipeCatalyst(new ItemStack(p), PRESSING);
+        r.addRecipeCatalyst(new ItemStack(Registry.ARTIFICERS_ANVIL.get()), HAMMERING);
+        r.addRecipeCatalyst(new ItemStack(Registry.ARTIFICERS_HAMMER.get()), HAMMERING);
         for (ItemLike s : smelters()) r.addRecipeCatalyst(new ItemStack(s), RecipeTypes.SMELTING);
     }
 
@@ -160,6 +166,45 @@ public final class IndustryJei implements IModPlugin {
             String t = Component.translatable("jei.aof_industry.seconds", String.format("%.1f", r.time() / 20f)).getString();
             g.drawString(font, t, 59, 37, 0xFF808080, false);
             if (!r.needsDie()) g.drawString(font, Component.translatable("jei.aof_industry.no_die"), 58, 4, 0xFF808080, false);
+        }
+    }
+
+    /** The anvil's recipes for JEI: every metal with an ingot and a plate (from the tags, so other mods' metals show
+     *  too), then the hammering recipes (Raw Emberstone into Ember Dust). */
+    static List<com.aof.industry.anvil.HammeringRecipe> hammering(net.minecraft.world.level.Level level) {
+        List<com.aof.industry.anvil.HammeringRecipe> out = new ArrayList<>();
+        var tags = net.minecraftforge.registries.ForgeRegistries.ITEMS.tags();
+        if (tags != null) tags.getTagNames().filter(t -> t.location().getNamespace().equals("forge") && t.location().getPath().startsWith("ingots/"))
+                .sorted(java.util.Comparator.comparing(t -> t.location().getPath())).forEach(t -> {
+                    if (tags.getTag(t).isEmpty()) return;
+                    ItemStack plate = com.aof.industry.anvil.MetalPlates.plateFor(new ItemStack(tags.getTag(t).iterator().next()));
+                    if (!plate.isEmpty()) out.add(new com.aof.industry.anvil.HammeringRecipe(
+                            new ResourceLocation("aof_industry", "jei/plate/" + t.location().getPath().substring(7).replace('/', '_')), Ingredient.of(t), plate));
+                });
+        if (level != null) out.addAll(level.getRecipeManager().getAllRecipesFor(Registry.HAMMERING.get()));
+        return out;
+    }
+
+    /** The ingot (or ore) on the left, the anvil between, the result on the right; strikes underneath. */
+    static final class HammerCategory implements IRecipeCategory<com.aof.industry.anvil.HammeringRecipe> {
+        private final IDrawable icon, arrow;
+        HammerCategory(IGuiHelper g) {
+            icon = g.createDrawableItemStack(new ItemStack(Registry.ARTIFICERS_ANVIL.get()));
+            arrow = g.getRecipeArrow();
+        }
+        @Override public RecipeType<com.aof.industry.anvil.HammeringRecipe> getRecipeType() { return HAMMERING; }
+        @Override public Component getTitle() { return Component.translatable("jei.aof_industry.hammering"); }
+        @Override public IDrawable getIcon() { return icon; }
+        @Override public int getWidth() { return 120; }
+        @Override public int getHeight() { return 40; }
+        @Override public void setRecipe(IRecipeLayoutBuilder b, com.aof.industry.anvil.HammeringRecipe r, IFocusGroup f) {
+            b.addSlot(RecipeIngredientRole.INPUT, 1, 9).setStandardSlotBackground().addIngredients(r.ingredient());
+            b.addSlot(RecipeIngredientRole.CATALYST, 51, 1).addItemStack(new ItemStack(Registry.ARTIFICERS_ANVIL.get()));
+            b.addSlot(RecipeIngredientRole.OUTPUT, 98, 9).setOutputSlotBackground().addItemStack(r.result());
+        }
+        @Override public void draw(com.aof.industry.anvil.HammeringRecipe r, IRecipeSlotsView v, GuiGraphics g, double mx, double my) {
+            arrow.draw(g, 46, 19);
+            g.drawString(Minecraft.getInstance().font, Component.translatable("jei.aof_industry.strikes"), 30, 31, 0xFF808080, false);
         }
     }
 }

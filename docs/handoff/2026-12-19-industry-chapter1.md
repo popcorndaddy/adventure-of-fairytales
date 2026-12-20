@@ -32,3 +32,17 @@ test it"). Design: `docs/superpowers/specs/2026-12-19-industry-chapter1-design.m
 ## Checks
 `run_checks.py` 0 problems. AnvilTest 22/0, WrenchTest 13/0, AnimTest 74/0, CrateSort 9/0, Carry 4/0.
 Install on the PC needs Colten's go-ahead (game closed, keep 1.4.0 in the Recycle Bin).
+
+## Update, 19 Dec evening: redesign v2 and the rest of Stage I
+- Approved (21:37): `2026-12-19-industry-redesign-v2.md` (heat as the only power, sigils, Rune Table, Rune Core,
+  revised 15 chapters), `2026-12-19-popups-design.md`, `2026-12-19-teams-design.md`.
+- Built (Industry 1.6.0 on the branch):
+  - Ch 2: Hearth Smelter needs iron plates only; Ember Charge crafted by hand (dust + coal = 2); new recipe type
+    `aof_industry:hammering` (Raw Emberstone into 1 Ember Dust on the anvil, drawn as the item breaking down);
+    `anvil/AnvilResults` picks hammering recipes before plates; JEI "Artificer's Anvil" category lists every metal's
+    plate (from tags) and the hammering recipes.
+  - Ch 3: Hand Crank (`crank/`, `client/HandCrankRenderer`, `anim/CrankMotion` + CrankTest 9/0). Machines gain
+    `acceptsRotation()` / `turn(face, ticks)`; the press accepts it: 75% speed, no fuel, no fuel lit while turning.
+    Art from `tools/industry_art/stage1/crank.py`; preview `dev/stage1/crank_turn_sheet.png`, `crank_held.gif`.
+- Not done yet: the crank's look is waiting for Colten's approval; the teams change to Moonsilver channels; journal
+  pages (owner: the book waits until the items are done). Nothing tested in game.

@@ -2,16 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "PEP",
+    "PPP",
     "PFP",
     "BBB"
   ],
   "key": {
     "P": {
       "tag": "forge:plates/iron"
-    },
-    "E": {
-      "tag": "forge:plates/emberbrass"
     },
     "F": {
       "item": "minecraft:furnace"

@@ -88,6 +88,10 @@ public final class Registry {
     public static final RegistryObject<MenuType<PressMenu>> PRESS_MENU = MENUS.register("mechanical_press", () -> IForgeMenuType.create(PressMenu::new));
 
     // ---- Chapter 1: the Artificer's Anvil and its hammers ----
+    public static final RegistryObject<Block> HAND_CRANK = block("hand_crank", () -> new com.aof.industry.crank.HandCrankBlock(
+            BlockBehaviour.Properties.of().strength(1.5f).sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion()));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.crank.HandCrankBlockEntity>> HAND_CRANK_BE = BLOCK_ENTITIES.register("hand_crank",
+            () -> BlockEntityType.Builder.of(com.aof.industry.crank.HandCrankBlockEntity::new, HAND_CRANK.get()).build(null));
     public static final RegistryObject<Block> ARTIFICERS_ANVIL = block("artificers_anvil", () -> new com.aof.industry.anvil.ArtificersAnvilBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0f, 1200f).sound(SoundType.ANVIL)
                     .requiresCorrectToolForDrops().noOcclusion().lightLevel(s -> 4)));
@@ -157,6 +161,10 @@ public final class Registry {
             com.aof.industry.crate.CrateUpgradeRecipe.Serializer::new);
     public static final RegistryObject<RecipeSerializer<com.aof.industry.crate.ForkDyeRecipe>> FORK_DYE_SERIALIZER = SERIALIZERS.register("fork_dye",
             () -> new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(com.aof.industry.crate.ForkDyeRecipe::new));
+    public static final RegistryObject<RecipeType<com.aof.industry.anvil.HammeringRecipe>> HAMMERING = RECIPE_TYPES.register("hammering",
+            () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "hammering")));
+    public static final RegistryObject<RecipeSerializer<com.aof.industry.anvil.HammeringRecipe>> HAMMERING_SERIALIZER =
+            SERIALIZERS.register("hammering", com.aof.industry.anvil.HammeringRecipe.Serializer::new);
     public static final RegistryObject<RecipeSerializer<PressingRecipe>> PRESSING_SERIALIZER = SERIALIZERS.register("pressing", PressingSerializer::new);
 
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()

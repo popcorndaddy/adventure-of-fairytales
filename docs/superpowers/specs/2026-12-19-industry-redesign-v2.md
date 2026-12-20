@@ -1,4 +1,4 @@
-> **Status (19 Dec 2026):** DRAFT, waiting for the owner. Written by Main after the owner's brainstorm (19 Dec, 19:41)
+> **Status (19 Dec 2026):** APPROVED 19 Dec 21:37 by Colten ("yes"). Written by Main after the owner's brainstorm (19 Dec, 19:41)
 > and his answer (19:54): "i trust your full opinion on this one ... make it work how it makes sense for a player to
 > enjoy and progress through ... do what you feel is right from a game developer, mod developer, and player
 > standpoint." Revises the journey in `2026-12-13-storage-industry-redesign.md` §3–§5 and §7; everything else there

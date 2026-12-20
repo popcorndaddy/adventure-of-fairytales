@@ -29,6 +29,8 @@ import java.util.List;
  * and the renderer interpolates between ticks, so the head glides instead of stepping.
  */
 public final class MechanicalPressBlockEntity extends MachineBlockEntity {
+    @Override public boolean acceptsRotation() { return true; }
+
     public static final int IN = 0, DIE = 3, FUEL = 4, OUT = 5, SIZE = 9;
     public static final TagKey<Item> DIES = ItemTags.create(new ResourceLocation("aof_industry", "dies"));
     private static final int[] TOP = {0, 1, 2}, BOTTOM = {5}, SIDES = {4};

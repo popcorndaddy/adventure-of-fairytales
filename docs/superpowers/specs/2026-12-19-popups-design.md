@@ -1,4 +1,4 @@
-> **Status (19 Dec 2026):** DRAFT, waiting for the owner. Owner, 19 Dec 21:31: "when an item or something is done, make
+> **Status (19 Dec 2026):** APPROVED 19 Dec 21:37 by Colten ("yes"). Owner, 19 Dec 21:31: "when an item or something is done, make
 > a little pop up tab on the right side of the screen ... like the achievements and quests do, and then slide off the
 > screen", and "this should be used in more areas as well ... like for the letters as well instead of the bottom text".
 

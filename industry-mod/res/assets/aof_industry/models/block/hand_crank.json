@@ -1,0 +1,145 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "crank": "aof_industry:block/hand_crank",
+    "particle": "aof_industry:block/hand_crank"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        5,
+        15
+      ],
+      "to": [
+        11,
+        11,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crank",
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#crank",
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#crank",
+          "uv": [
+            0,
+            0,
+            6,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#crank",
+          "uv": [
+            0,
+            0,
+            6,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#crank",
+          "uv": [
+            0,
+            0,
+            6,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#crank",
+          "uv": [
+            0,
+            0,
+            6,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        6.5,
+        12.5
+      ],
+      "to": [
+        9.5,
+        9.5,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#crank",
+          "uv": [
+            8,
+            0,
+            11,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#crank",
+          "uv": [
+            8,
+            0,
+            11,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#crank",
+          "uv": [
+            8,
+            2,
+            11,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#crank",
+          "uv": [
+            8,
+            2,
+            11,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#crank",
+          "uv": [
+            8,
+            2,
+            11,
+            4
+          ]
+        },
+        "down": {
+          "texture": "#crank",
+          "uv": [
+            8,
+            2,
+            11,
+            4
+          ]
+        }
+      }
+    }
+  ]
+}

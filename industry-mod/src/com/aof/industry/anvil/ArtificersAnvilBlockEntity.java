@@ -55,7 +55,7 @@ public class ArtificersAnvilBlockEntity extends BlockEntity {
                 0.95f + level.random.nextFloat() * 0.1f);
         level.blockEvent(worldPosition, getBlockState().getBlock(), 1, (beat ? 1 : 0) | before << 1 | after << 4 | (done ? 1 << 7 : 0));
         if (done) {
-            ItemStack plate = MetalPlates.plateFor(metal);
+            ItemStack plate = AnvilResults.resultFor(level, metal);
             metal = ItemStack.EMPTY; points = 0;
             ItemEntity e = new ItemEntity(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1.05, worldPosition.getZ() + 0.5, plate);
             e.setDeltaMovement((level.random.nextDouble() - 0.5) * 0.08, 0.32, (level.random.nextDouble() - 0.5) * 0.08);
