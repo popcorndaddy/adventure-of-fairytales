@@ -55,7 +55,7 @@ Ember Dust. The press's Crushing Die gives 2, so the press is the upgrade, not a
 | 4. Shared Heat | Run three machines from one fire | Ember Boiler, Brass Heat Pipe, Iron-bound tiers (✔ crate, ✔ smelter, ✔ press), Water Wheel, Create rotation input | Light the boiler: the pipes tick and glow as heat travels |
 | 5. Steel | Pour your first steel ingot | Alloy Crucible, Steel (ingot, plate, gear), depot search across touching crates | Tip the crucible and watch the metal run into the mould |
 | 6. Ore into More | Run one ore through the line | Crusher, Washing Trough, Copper Pipe | One ore becomes a pile of nuggets on its way down |
-| 7. Things Move Themselves | A line that feeds itself | Conveyor Belt, Item Lift, Transfer Arm, Item Filter, Emberbrass tiers and the Workshop Bell | Ring the bell from the line when a batch is done |
+| 7. Things Move Themselves | A line that feeds itself | Conveyor Belt, Item Lift, Transfer Arm, Item Filter, Emberbrass tiers | Watch one ore ride the belt, climb the lift and drop into the press with no help |
 | 8. A Busy Workshop | Automate a part recipe | Assembler (learns from your anvil and crafting), Mixing Vat, Stock Keeper, Reclaimer | Show the Assembler a part once and watch it copy you |
 
 ### Stage III: Resonance (go exploring)
@@ -70,7 +70,7 @@ Ember Dust. The press's Crushing Die gives 2, so the press is the upgrade, not a
 | Ch | Goal | New things | Hands-on moment |
 |---|---|---|---|
 | 11. The Rune Table | Bind your first sigil | Runesteel, Rune Table, Blank Sigil, sigils: Kindling, Reach, Ward, Quiet | The ritual: stones lift, ingredients spiral in, the glyph is drawn in light |
-| 12. Hands Without Hands | Move items with no belts | Arcane Anchor, Floating Grasper, Flow sigil, Runesteel Wrench (the wrench learns to bind), Wisp Lantern | A floating hand carries items between anchors |
+| 12. Floating Items | Move items with no belts | Arcane Anchor, Flow sigil, Runesteel Wrench (the wrench learns to bind), Wisp Lantern | Items lift off on their own and drift through the air, turning slowly, from anchor to anchor (owner, 19 Dec: no hands) |
 
 ### Stage V: The Rune Core (the workshop wakes)
 
@@ -78,7 +78,7 @@ Ember Dust. The press's Crushing Die gives 2, so the press is the upgrade, not a
 |---|---|---|---|
 | 13. The Core Awakens | Awaken a Rune Core | Rune Core (multiblock), Core Key, Binding sigil, Awakened crate tier, Core search | The awakening: rings unfold, crystals rise, the Core lights every bound block |
 | 14. The Arcane Quarry | Mine a region you chose | Quarry Core and anchors, Surveyor's Rod, Overflow Grate | Floating pickaxes fly out, strike, and bring the ore home |
-| 15. Work Orders | Have the workshop fill an order by itself | Artificer's Logbook orders, Echo sigil, Artificer's Plaques | Ring of light around every machine on the order; the bell when it's done |
+| 15. Work Orders | Have the workshop fill an order by itself | Artificer's Logbook orders, Workshop Bell, Echo sigil, Artificer's Plaques | Machines on the order glow; the bell rings when it's done |
 
 ## 3. Power: heat, with rotation as an option
 
@@ -91,8 +91,10 @@ Ember Dust. The press's Crushing Die gives 2, so the press is the upgrade, not a
   - **Hand Crank (Ch 3):** right-click and hold to turn; one press stroke per few turns. Fun at the start, never
     needed later.
   - **Water Wheel (Ch 4):** one block on running water, turns only the machine it touches. Slow and free.
-  - **Create (optional compat):** a Create shaft into the machine counts as rotation; it asks Create for a small,
-    fixed stress cost (configurable), and needs a minimum speed. No Create, no change.
+  - **Create (optional compat):** a Create shaft into the machine counts as rotation, from any Create power source:
+    windmills, water wheels, steam engines, hand cranks, or anything from Create add-ons (owner, 19 Dec: anything that
+    produces power should work). It asks Create for a small, fixed stress cost (configurable) and needs a minimum
+    speed. No Create, no change.
 - **Stage IV, Kindling sigil:** a machine with it runs on Resonance from a Collector or the Core instead of fuel.
 - **Config:** every number above is a server setting, and rotation input can be turned off.
 
@@ -209,7 +211,7 @@ Ember Dust. The press's Crushing Die gives 2, so the press is the upgrade, not a
 | Cut: Steel tools | Tinkers and the pack's other tools cover them; steel stays a material |
 | Merge: Runic Engraver into the Rune Table | One ritual block |
 | Merge: Awakening Core, Arcane Atelier, Runic Distributor, Resonance Reservoir into the Rune Core | One heart for the late game |
-| Merge: Binding Tool into the Runesteel Wrench | The Wrench grows up instead of a new tool |
+| Merge: Binding Tool into the Runesteel Wrench; cut the Floating Grasper (items float on their own, owner 19 Dec) | The Wrench grows up instead of a new tool |
 | Rename: rune plates to Sigils | Iron's Spells already has items called runes |
 
 Counts after this (approximate): 14 machines, 12 storage and logistics, 10 magic, 12 tools, the 30 decoration
