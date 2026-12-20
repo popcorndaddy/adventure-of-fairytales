@@ -44,6 +44,7 @@ The status line at the top of each file is the one to trust.
 | `superpowers/specs/2026-12-13-storage-industry-redesign.md` | APPROVED 13 Dec, IN PROGRESS (board #190). Read first |
 | `superpowers/specs/2026-12-19-industry-chapter1-design.md` | APPROVED 19 Dec (board #190): Chapter 1, the Workbench, Hammer, Wrench, Parts Pouch and Journal |
 | `superpowers/specs/2026-12-19-industry-redesign-v2.md` | Storage & Industry v2: heat as the only power, sigils, Rune Table, Rune Core, revised 15 chapters | DRAFT, waiting for the owner |
+| `superpowers/specs/2026-12-19-popups-design.md` | Pop-ups (toasts) for all our mods: letters, Bramble, Leafy, orders, seasoning, chapters, bees | DRAFT, waiting for the owner |
 | `superpowers/specs/2026-12-08-industrial-fantasy-design-bible.md` | In force where the 13 Dec redesign says nothing |
 | `superpowers/specs/2026-12-07-storage-and-industry-foundation-design.md` | APPROVED, IMPLEMENTED, revised by the 13 Dec redesign |
 | `superpowers/specs/2026-12-07-crate-tiers-design.md` | APPROVED, IMPLEMENTED |
