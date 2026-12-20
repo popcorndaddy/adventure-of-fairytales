@@ -54,16 +54,16 @@ Ember Dust. The press's Crushing Die gives 2, so the press is the upgrade, not a
 |---|---|---|---|
 | 4. Shared Heat | Run three machines from one fire | Ember Boiler, Brass Heat Pipe, Iron-bound tiers (✔ crate, ✔ smelter, ✔ press), Water Wheel, Create rotation input | Light the boiler: the pipes tick and glow as heat travels |
 | 5. Steel | Pour your first steel ingot | Alloy Crucible, Steel (ingot, plate, gear), depot search across touching crates | Tip the crucible and watch the metal run into the mould |
-| 6. Ore into More | Run one ore through the line | Crusher, Washing Trough, Copper Pipe | One ore becomes a pile of nuggets on its way down |
+| 6. Ore into More | Get more than one ingot from an ore | Crusher, Sifting Table (brush crushed ore for bonus nuggets and finds), Sifter (the automatic version) | Brush the gravel away: nuggets glint, and now and then something old turns up |
 | 7. Things Move Themselves | A line that feeds itself | Conveyor Belt, Item Lift, Transfer Arm, Item Filter, Emberbrass tiers | Watch one ore ride the belt, climb the lift and drop into the press with no help |
-| 8. A Busy Workshop | Automate a part recipe | Assembler (learns from your anvil and crafting), Mixing Vat, Stock Keeper, Reclaimer | Show the Assembler a part once and watch it copy you |
+| 8. A Busy Workshop | Ask for something and have it made | Assembler (remembers 20 recipes, sees your whole storage, shows what's missing), Mixing Vat, Reclaimer | Ask for 16 of something; the Assembler pulls the parts from your crates and builds it |
 
 ### Stage III: Resonance (go exploring)
 
 | Ch | Goal | New things | Hands-on moment |
 |---|---|---|---|
-| 9. Something Hums | Find a Resonance pocket | Dowsing Rod, Resonance pockets and crystals, Inspector's Monocle, Portable Crate | The rod swings harder as you get close; the cave hums |
-| 10. Holding the Hum | Store Resonance | Resonance Collector, Resonance Phial, ✔ Moonsilver tiers and channels, Magnet Gauntlet | The collector's crystal brightens as it fills |
+| 9. Something Hums | Find a Resonance pocket | Resonance Compass, Resonance pockets and shards, Inspector's Monocle, Portable Crate | Follow the compass; near the pocket you start to hear it |
+| 10. Holding the Hum | Turn raw Resonance into magic | Resonance Extractor, Raw Resonance, Resonance Attuner, Resonance Cell and Phial, ✔ Moonsilver tiers | Raw Resonance pours glowing into the Attuner and comes out as light flowing to your cells |
 
 ### Stage IV: Sigils (old machines learn new tricks)
 
@@ -78,7 +78,7 @@ Ember Dust. The press's Crushing Die gives 2, so the press is the upgrade, not a
 |---|---|---|---|
 | 13. The Core Awakens | Awaken a Rune Core | Rune Core (multiblock), Core Key, Binding sigil, Awakened crate tier, Core search | The awakening: rings unfold, crystals rise, the Core lights every bound block |
 | 14. The Arcane Quarry | Mine a region you chose | Quarry Core and anchors, Surveyor's Rod, Overflow Grate | Floating pickaxes fly out, strike, and bring the ore home |
-| 15. Work Orders | Have the workshop fill an order by itself | Artificer's Logbook orders, Workshop Bell, Echo sigil, Artificer's Plaques | Machines on the order glow; the bell rings when it's done |
+| 15. Work Orders | Order something that needs machines, not just crafting | Orders (the Assembler hands smelting, pressing and crushing steps to your machines through the Core), Workshop Bell, Echo sigil, Artificer's Plaques | Machines on the order glow in turn; the bell rings when it's done |
 
 ## 3. Power: heat, with rotation as an option
 
@@ -95,7 +95,7 @@ Ember Dust. The press's Crushing Die gives 2, so the press is the upgrade, not a
     windmills, water wheels, steam engines, hand cranks, or anything from Create add-ons (owner, 19 Dec: anything that
     produces power should work). It asks Create for a small, fixed stress cost (configurable) and needs a minimum
     speed. No Create, no change.
-- **Stage IV, Kindling sigil:** a machine with it runs on Resonance from a Collector or the Core instead of fuel.
+- **Stage IV, Kindling sigil:** a machine with it runs on Resonance from a Resonance Cell or the Core instead of fuel.
 - **Config:** every number above is a server setting, and rotation input can be turned off.
 
 ## 4. Sigils and the Rune Table
@@ -131,7 +131,7 @@ Ember Dust. The press's Crushing Die gives 2, so the press is the upgrade, not a
   3. Peak: the ribbons meet above the centre; the sigil's glyph is drawn line by line in light; a soft chime rises.
   4. Follow-through: a flash, the ring settles back with a stone-on-stone thud, sparks drift down.
   5. Recovery: the finished item hovers, turning slowly, until you take it.
-- **Cost:** most sigils need a Resonance Phial (or a Collector or Core nearby) as well as their ingredients. Better
+- **Cost:** most sigils need a Resonance Phial (or a Resonance Cell or Core nearby) as well as their ingredients. Better
   sigils need things found by exploring (Resonance crystals, Moonsilver, and items from other dimensions, per the
   approved §10).
 - **Automation:** hoppers can fill it and take from it; a redstone pulse strikes instead of the hammer.
@@ -207,6 +207,8 @@ Ember Dust. The press's Crushing Die gives 2, so the press is the upgrade, not a
 | Cut: Component Cabinet, Bulk Bin, Grain Silo | The Parts Pouch, Sophisticated Storage and crates cover them |
 | Cut: Chute (and its filter) | Hoppers with Wrench faces do it; the Item Filter moves to belts and arms |
 | Cut: Cutting Mill, Resonant Purifier, late Crusher | Each repeated another machine's job with bigger numbers |
+| Cut: Stock Keeper | The Assembler already sees your storage and plans what's missing (owner, 19 Dec) |
+| Replace: Washing Trough with the Sifting Table and Sifter; Dowsing Rod with the Resonance Compass; Resonance Collector with the Extractor, Attuner and Cells | §9a |
 | Cut: Blueprint Scribe, Blueprints, Construction Engine | Create's schematics and Schematicannon already do it, better |
 | Cut: Steel tools | Tinkers and the pack's other tools cover them; steel stays a material |
 | Merge: Runic Engraver into the Rune Table | One ritual block |
@@ -225,6 +227,47 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
 - Late game is shown, not read: ceremonies, streams of light, glowing glyphs, the bell.
 - Every effect has a client setting (reduced effects), and the Quiet sigil silences any one block.
 
+## 9a. Owner's changes, 19 Dec 21:19 (they replace anything above that disagrees)
+
+### Ore processing: the Sifting Table, using archaeology (replaces the Washing Trough)
+- The Crusher turns 1 raw ore into 1 Crushed Ore. Smelting crushed ore gives 1 ingot (the same as raw ore), so the
+  bonus is all in sifting.
+- **Sifting Table:** lay crushed ore on it and brush it like suspicious sand: ~6 nuggets come out on top of the
+  crushed ore you keep (about 1.6 ingots per ore in total, a server setting). Any brush works; better brushes are
+  faster (vanilla's, and Better Archeology's iron, diamond and netherite brushes).
+- **Finds:** now and then the gravel holds something old: vanilla pottery sherds, and, when Better Archeology is
+  installed, its artifact shards and fossil pieces (from its own loot tables, so its Archeology Table identifies them
+  as usual). Small chances, never loot that skips their structures.
+- **Sifter (Ch 6, the automatic version):** heat-powered, slower than brushing by hand, no finds (finds are the
+  reward for doing it yourself). Numbers checked against Create's crushing and washing so neither makes the other
+  pointless.
+
+### The Assembler (the Stock Keeper is cut)
+- **Learns from your hands (approved §9.3):** craft a part yourself once (anvil or crafting table) and the
+  Assembler knows it. It remembers **20 recipes** (server setting); you pick which to keep from the ones you've made.
+- **Sees your storage:** everything in your crates and depots (and, from Ch 13, everything bound to the Core).
+- **Ask, and it plans:** choose an item and an amount. Before starting it shows the full plan: what it has, what it
+  will craft first (it makes sub-parts it knows by itself), and what's **missing, in red, with how many**. It only
+  starts when nothing is missing, and it sets the ingredients aside so nothing else takes them mid-job (the same
+  rules players know from Refined Storage).
+- **Ch 15 adds machine steps:** through the Core, an order can include smelting, pressing and crushing, handed to
+  your machines. Before Ch 15 the Assembler only does crafting.
+
+### Finding and using Resonance
+- **Resonance Compass (replaces the Dowsing Rod):** points to the nearest pocket within 6 chunks, like a lodestone
+  compass. The hum is only heard **while the compass is in your hand or hotbar**, quietly and in short pulses that
+  come faster as you get close. Without the compass, pockets make no sound at all.
+- **Pockets never drain.** A pocket is a cave cluster of Resonance crystals that grows shards slowly, like amethyst.
+- **Two ways to get Raw Resonance (a glowing liquid):**
+  1. **Resonance Extractor** (heat-powered) sits on a pocket and pulls Raw Resonance out steadily, forever. Bigger
+     pockets give more; one Extractor per pocket.
+  2. **Harvest shards** and melt them: in our Resonance Attuner, or, if Tinkers' Construct is installed, in its
+     smeltery (optional, never required).
+- **Resonance Attuner:** turns Raw Resonance into Resonance, the magic energy that sigils, the Rune Table and the
+  Core use. Store it in **Resonance Cells**; carry it in **Phials**. Resonance moves between our Resonance blocks
+  within 12 blocks as a visible drifting stream of light, with no pipes.
+- This replaces approved §9.3 mechanic 5's draining pockets (owner: extracted, not drained).
+
 ## 10. Already built, and what changes for it
 
 - **Chapter 1** (branch `main-session/industry-ch1`): built, unchanged.
@@ -238,7 +281,7 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
 | Phase | Builds | Proof before moving on |
 |---|---|---|
 | B1 | Stage I complete: Ch 2 recipe changes and anvil crushing, Hand Crank | Bench scenarios; unit tests for the rules; owner plays a new world from nothing to a stamped gear |
-| C | Stage II: Boiler and heat pipes, rotation input (and Create compat), Crucible and steel, Crusher and trough, belts, lifts, arms, filter, Assembler, Vat, Stock Keeper, Reclaimer, depot search | Bench throughput and fuel numbers; owner's PC |
+| C | Stage II: Boiler and heat pipes, rotation input (and Create compat), Crucible and steel, Crusher, Sifting Table and Sifter, belts, lifts, arms, filter, Assembler, Vat, Reclaimer, depot search | Bench throughput and fuel numbers; owner's PC |
 | E | Stage III: pockets, rod, monocle, collector, phials, magnet, portable crate | Bench; owner's PC |
 | F | Stage IV: Runesteel, Rune Table and ceremony, sigils, anchors and grasper, Runesteel Wrench | Ceremony previewed as frames and approved first; bench; multiplayer check |
 | G | Stage V: the Core, Key, quarry, orders, plaques | Core never duplicates items; quarry stays in its region; owner's PC, single and multiplayer |
