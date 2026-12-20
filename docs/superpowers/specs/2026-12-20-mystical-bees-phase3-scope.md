@@ -54,6 +54,7 @@ Field Guide entries, Jade lines, selftest steps.
    biomes, Emberbell in the Nether, Moonpetal high up and glowing, Echo Bloom in the deep dark (bible section 10).
 3. **Hints for special crosses:** the bible shows them as journal silhouettes. With the journal on hold, put the hint
    lines in the Field Guide instead?
+   **Answer (20 Dec): "Field Guide".** One plain hint line per special cross.
 4. **Mystical Agriculture:** decision 3 makes it optional, but crop tending still uses its crop class. Make it optional
    in phase 3 (tending works on vanilla and other mods' crops without it)?
 5. **Products:** each species' comb and pollen follow the Meadow Bee's pattern; the essences in the table feed the sets
