@@ -127,7 +127,7 @@
  "item.mysticalbees.meadow_comb": "Meadow Comb",
  "tooltip.mysticalbees.meadow_comb": "Made by Meadow Bees in a hive. A centrifuge turns it into honey, wax and sometimes Wild Pollen.",
  "item.mysticalbees.wild_pollen": "Wild Pollen",
- "tooltip.mysticalbees.wild_pollen": "Comes from Meadow Combs. Used to make a Bloom Bundle without Mystical Agriculture's essence.",
+ "tooltip.mysticalbees.wild_pollen": "Comes from Meadow Combs. Use it on a small flower to get another, or on grass and tall flowers like bone meal. Also makes a Bloom Bundle and Farmer's Delight Organic Compost.",
  "block.mysticalbees.meadow_nest": "Meadow Nest",
  "tooltip.mysticalbees.meadow_nest": "A wild nest of Meadow Bees, found hanging under oak and birch leaves in plains, meadows and flower forests. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while."
 }

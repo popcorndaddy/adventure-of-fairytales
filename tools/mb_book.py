@@ -357,8 +357,12 @@ entry("bees", "meadow", "Meadow Bee", MB + "meadow_bee_spawn_egg", 4, [
          "The bees visit those crops in turn, so none get missed. Each visit counts toward "
          + L("garden/thriving", "Thriving") + " like any other bee's.$(br2)Other bees still pick a crop near them at random.", "Tending Crops"),
     centrifuge("Meadow Comb", MB + "meadow_comb", MB + "wild_pollen", "Honey and wax, plus Wild Pollen about 1 time in 4."),
+    spot(MB + "wild_pollen", "Use it on a small flower and the flower drops a copy of itself. On grass, ferns and tall flowers "
+         "it works like bone meal. It does nothing to crops.", "Wild Pollen", link=False),
     craft("bloom_bundle_from_wild_pollen", "Wild Pollen can take the place of Inferium Essence in a "
           + L("cross/charms", "Bloom Bundle") + "."),
+    craft("organic_compost_from_wild_pollen", "Four Wild Pollen take the place of the rotten flesh or tree bark in "
+          "Farmer's Delight's Organic Compost."),
 ])
 
 # ---------------------------------------------------------------- Stormforged

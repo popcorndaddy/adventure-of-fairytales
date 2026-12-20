@@ -17,7 +17,9 @@ the Meadow Nest. The Meadow Comb uses Productive Bees' own comb textures, tinted
 - **Crop tending from a per-hive crop list** (Meadow Bee only; other bees keep today's tending until phase 3, owner's
   answer "1"). The list is kept in memory, updated by place and break events and a slow rescan.
 - **Meadow Comb** (hive produce) → centrifuge: wax, PB honey 100, Wild Pollen 25%.
-- **Wild Pollen**: a second Bloom Bundle recipe in place of Inferium Essence.
+- **Wild Pollen** (owner 20 Dec, "Add the uses"): on a small flower it drops a copy of that flower; on grass, ferns and
+  tall flowers it works like bone meal (not on crops); a second Bloom Bundle recipe in place of Inferium Essence; and
+  Farmer's Delight Organic Compost (four Wild Pollen in place of rotten flesh or tree bark).
 - **Meadow Nest**: a PB `SolitaryNest` for 3 bees, hanging under oak and birch leaves in plains, sunflower plains,
   meadows and flower forests (worldgen through a Forge biome modifier). Counts for the Bumblezone portal. When all its
   bees are gone, PB's own nest timer brings one new bee after `nestSpawnCooldown` (24000 ticks).
@@ -45,6 +47,7 @@ the Meadow Nest. The Meadow Comb uses Productive Bees' own comb textures, tinted
 - A nest placed by hand: under a block it hangs facing down; on the ground it faces you and bees can get out.
 - Meadow Bees in a hive fill it with Meadow Combs and visit the crops around it (Jade shows Thriving).
 - A Meadow Bee caged, released, hived and taken out again across a restart keeps its type and genes.
+- Wild Pollen on a poppy drops a poppy; on grass it grows grass and flowers; on wheat it does nothing.
 - The Field Guide entry, the two quests and the Jade line show and read correctly.
 
 ## Owner rulings and open points

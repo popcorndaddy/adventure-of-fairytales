@@ -33,9 +33,21 @@
    "text": "Honey and wax, plus Wild Pollen about 1 time in 4."
   },
   {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:wild_pollen",
+   "text": "Use it on a small flower and the flower drops a copy of itself. On grass, ferns and tall flowers it works like bone meal. It does nothing to crops.",
+   "link_recipe": false,
+   "title": "Wild Pollen"
+  },
+  {
    "type": "patchouli:crafting",
    "recipe": "mysticalbees:bloom_bundle_from_wild_pollen",
    "text": "Wild Pollen can take the place of Inferium Essence in a $(l:mysticalbees:cross/charms)Bloom Bundle$(/l)."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:organic_compost_from_wild_pollen",
+   "text": "Four Wild Pollen take the place of the rotten flesh or tree bark in Farmer's Delight's Organic Compost."
   }
  ]
 }

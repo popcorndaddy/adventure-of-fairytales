@@ -176,6 +176,11 @@ public final class SelfTest {
                 "A Meadow Bee in a hive makes Meadow Combs", "Productive Bees' produce for it: " + produce);
         check(level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "centrifuge/meadow_comb")).isPresent(),
                 "A centrifuge can open Meadow Combs", "recipe mysticalbees:centrifuge/meadow_comb missing");
+        if (net.minecraftforge.fml.ModList.get().isLoaded("farmersdelight"))
+            check(level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "organic_compost_from_wild_pollen")).isPresent(),
+                    "Wild Pollen makes Farmer's Delight Organic Compost", "recipe mysticalbees:organic_compost_from_wild_pollen missing");
+        check(MysticalBees.WILD_POLLEN.get() instanceof com.aof.mysticalbees.species.WildPollenItem,
+                "Wild Pollen works on flowers and grass", "Wild Pollen is a plain item");
 
         // its hive's crop list: one scan when first asked, then kept current by placing and breaking
         BlockPos hive = origin.offset(21, 3, 6), soil = origin.offset(23, 0, 6), wheat = soil.above();

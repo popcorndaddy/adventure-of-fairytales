@@ -69,7 +69,7 @@ public class MysticalBees {
     public static final RegistryObject<Item> MEADOW_COMB = ITEMS.register("meadow_comb",
             () -> new TipItem(new Item.Properties(), "tooltip.mysticalbees.meadow_comb"));
     public static final RegistryObject<Item> WILD_POLLEN = ITEMS.register("wild_pollen",
-            () -> new TipItem(new Item.Properties(), "tooltip.mysticalbees.wild_pollen"));
+            () -> new com.aof.mysticalbees.species.WildPollenItem(new Item.Properties()));
     public static final RegistryObject<Item> MEADOW_BEE_SPAWN_EGG = ITEMS.register("meadow_bee_spawn_egg",
             () -> new net.minecraftforge.common.ForgeSpawnEggItem(com.aof.mysticalbees.species.MBEntities.MEADOW_BEE, 0xf2d677, 0x7c5d9e, new Item.Properties()));
 
