@@ -1,0 +1,46 @@
+{
+ "name": "Thunder Bee",
+ "icon": "mysticalbees:thunder_bee_spawn_egg",
+ "category": "mysticalbees:bees",
+ "sortnum": 10,
+ "pages": [
+  {
+   "type": "patchouli:entity",
+   "entity": "mysticalbees:thunder_bee",
+   "name": "Thunder Bee",
+   "scale": 1.0,
+   "offset": 0.1,
+   "text": "An angry bee born from lightning. Its only flower is the Stormbloom. It isn't the Storm Bee, which is bred from Stormbloom crops."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "When lightning strikes within $(bold)8 blocks$() of a hive or nest with $(l:mysticalbees:bees/gale)Gale Bees$(/l) inside, one of them may become a Thunder Bee. It happens about 1 time in 4, and by the fifth strike near the same hive it always does. The bee keeps its genes and its name.$(br2)A $(item)Lightning Rod$() near the hive helps.",
+   "title": "How to Get One"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "In a thunderstorm, a hive of Thunder Bees guards itself: lightning hits the nearest hostile mob within 8 blocks of the hive, about once every 5 seconds.$(br2)The bolt starts no fires, and players, pets and villagers are never hit.",
+   "title": "Storm Guard"
+  },
+  {
+   "type": "mysticalbees:centrifuge",
+   "header": "Thunder Comb",
+   "input": "mysticalbees:thunder_comb",
+   "output": "mysticalbees:storm_essence",
+   "extra": "productivebees:wax",
+   "text": "1 to 3 redstone and Storm Essence about 1 time in 5, plus honey and wax. With Iron's Spells, a Bottle o' Lightning now and then."
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:storm_essence",
+   "text": "With Iron's Spells it counts toward lightning runes.",
+   "link_recipe": false,
+   "title": "Storm Essence"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Very rarely, a Thunder Bee turns up in a winged helmet and a red cape, carrying a tiny hammer.",
+   "title": "A Rumour"
+  }
+ ]
+}

@@ -155,6 +155,31 @@ out += ['\t\t{', f'\t\t\tdependencies: ["{nest_qid}"]', f'\t\t\tdescription: ["{
         '\t\t\t\t{', f'\t\t\t\t\tid: "{nid()}"', '\t\t\t\t\ttype: "xp"', '\t\t\t\t\txp: 80', '\t\t\t\t}', '\t\t\t]',
         '\t\t\ttasks: [{', '\t\t\t\tconsume_items: false', '\t\t\t\tcount: 4L', f'\t\t\t\tid: "{nid()}"', f'\t\t\t\titem: "{MB}meadow_comb"', '\t\t\t\ttype: "item"', '\t\t\t}]',
         '\t\t\ttitle: "House Meadow Bees"', '\t\t\tx: 2.0d', '\t\t\ty: -1.5d', '\t\t\tshape: "circle"', '\t\t}']
+# Batch 1 wild bees (phase 3, Dec 2026). Their ids are drawn after the Meadow Bee's, so no earlier id moves. A row of
+# nest quests above the Meadow Bee's, and the Thunder Bee after the Gale Nest.
+NESTS = [("bloom", "Bloom Nest", "Bloom Nests sit on the grass in flower forests."),
+         ("glow", "Glow Nest", "Glow Nests hang from the ceilings of lush caves and give off a soft light."),
+         ("frost", "Frost Nest", "Frost Nests sit on snow and ice in snowy slopes, ice spikes and frozen peaks."),
+         ("gale", "Gale Nest", "Gale Nests sit on bare stone in windswept hills and stony peaks.")]
+nest_ids = {}
+for i, (key, name, where) in enumerate(NESTS):
+    qid = nid(); nest_ids[key] = qid
+    desc = where + " Look at one up close to finish this quest."
+    out += ['\t\t{', f'\t\t\tdescription: ["{esc(desc)}"]', f'\t\t\ticon: "{MB}{key}_nest"', f'\t\t\tid: "{qid}"',
+            '\t\t\trewards: [',
+            '\t\t\t\t{', '\t\t\t\t\tcount: 2', f'\t\t\t\t\tid: "{nid()}"', '\t\t\t\t\titem: "productivebees:bee_cage"', '\t\t\t\t\ttype: "item"', '\t\t\t\t}',
+            '\t\t\t\t{', f'\t\t\t\t\tid: "{nid()}"', '\t\t\t\t\ttype: "xp"', '\t\t\t\t\txp: 60', '\t\t\t\t}', '\t\t\t]',
+            '\t\t\ttasks: [{', f'\t\t\t\tid: "{nid()}"', '\t\t\t\tobserve_type: 0', '\t\t\t\ttimer: 0L', f'\t\t\t\ttitle: "Find a {name}"',
+            f'\t\t\t\tto_observe: "{MB}{key}_nest"', '\t\t\t\ttype: "observation"', '\t\t\t}]',
+            f'\t\t\ttitle: "Find a {name}"', f'\t\t\tx: {i * 1.5:.1f}d', '\t\t\ty: -3.0d', '\t\t\tshape: "circle"', '\t\t}']
+desc = ("Let lightning strike near a hive or nest of Gale Bees and one of them may become a Thunder Bee. "
+        "In a thunderstorm its hive strikes hostile mobs that come close. Collect a Thunder Comb.")
+out += ['\t\t{', f'\t\t\tdependencies: ["{nest_ids["gale"]}"]', f'\t\t\tdescription: ["{esc(desc)}"]', f'\t\t\ticon: "{MB}thunder_comb"', f'\t\t\tid: "{nid()}"',
+        '\t\t\trewards: [',
+        '\t\t\t\t{', '\t\t\t\t\tcount: 8', f'\t\t\t\t\tid: "{nid()}"', '\t\t\t\t\titem: "productivebees:honey_treat"', '\t\t\t\t\ttype: "item"', '\t\t\t\t}',
+        '\t\t\t\t{', f'\t\t\t\t\tid: "{nid()}"', '\t\t\t\t\ttype: "xp"', '\t\t\t\t\txp: 120', '\t\t\t\t}', '\t\t\t]',
+        '\t\t\ttasks: [{', '\t\t\t\tconsume_items: false', '\t\t\t\tcount: 1L', f'\t\t\t\tid: "{nid()}"', f'\t\t\t\titem: "{MB}thunder_comb"', '\t\t\t\ttype: "item"', '\t\t\t}]',
+        '\t\t\ttitle: "Caught by Lightning"', '\t\t\tx: 4.5d', '\t\t\ty: -4.5d', '\t\t\tshape: "circle"', '\t\t}']
 out += ['\t]', '\tsubtitle: ["Mystical Bees, from the first pollen to the storm."]', '\ttitle: "Storm and Pollen"', '}']
 open(os.path.join(CH, FN + '.snbt'), 'w').write('\n'.join(out) + '\n')
-print(len(LIVE) + 4, 'quests ->', FN)
+print(len(LIVE) + 9, 'quests ->', FN)

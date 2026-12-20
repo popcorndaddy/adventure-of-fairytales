@@ -325,13 +325,14 @@ def pretty(b):
     return n + " Bee"
 entry("bees", "list", "About the New Bees", 'productivebees:spawn_egg_configurable_bee{EntityTag:{type:"mysticalbees:air"}}', 0, [
     text("Productive Bees has bees for most resources, but some Mystical Agriculture crops had none. "
-         "This mod adds $(bold)28 bees$(): one for each of those crops, the four cultivar bees, and the wild "
-         + L("bees/meadow", "Meadow Bee") + ".$(br2)"
-         "Each crop bee $(bold)matches$() the crop it's named after.", "28 New Bees"),
-    text("$(li)Apart from the Meadow Bee, they are only made by $(bold)breeding$(), never found in the wild."
+         "This mod adds $(bold)33 bees$(): one for each of those crops, the four cultivar bees, five wild bees ("
+         + L("bees/meadow", "Meadow") + ", " + L("bees/bloom", "Bloom") + ", " + L("bees/glow", "Glow") + ", "
+         + L("bees/frost", "Frost") + " and " + L("bees/gale", "Gale") + ") and the " + L("bees/thunder", "Thunder Bee") + ".$(br2)"
+         "Each crop bee $(bold)matches$() the crop it's named after.", "33 New Bees"),
+    text("$(li)The five wild bees live in nests in the world. The Thunder Bee comes from lightning. The rest are made by $(bold)breeding$()."
          "$(li)Each crop bee uses its own crop as its flower, so keep one planted near the hive."
-         ""
-         "$(li)Their combs centrifuge into that crop's $(bold)essence$().", "Good to Know"),
+         "$(li)Their combs centrifuge into that crop's $(bold)essence$()."
+         "$(li)Wild bees like a climate; see " + L("bees/climate", "Climate") + ".", "Good to Know"),
 ])
 groups = [("elements", "Elemental Bees", BEES[0:10]), ("animals", "Animal Bees", BEES[10:19]), ("metals", "Twilight Metal Bees", BEES[19:])]
 for gi, (gid, gname, lst) in enumerate(groups):
@@ -363,6 +364,81 @@ entry("bees", "meadow", "Meadow Bee", MB + "meadow_bee_spawn_egg", 4, [
           + L("cross/charms", "Bloom Bundle") + "."),
     craft("organic_compost_from_wild_pollen", "Four Wild Pollen take the place of the rotten flesh or tree bark in "
           "Farmer's Delight's Organic Compost."),
+])
+
+def bee_page(path, name, text_):
+    return {"type": "patchouli:entity", "entity": MB + path, "name": name, "scale": 1.0, "offset": 0.1, "text": text_}
+
+
+NEST_NOTE = ("Catch them with a $(item)Bee Cage$() and let them out near your hive.$(br2)Once all its bees are gone, a new "
+             "bee moves in after about 20 minutes, as long as the nest is still in one of those biomes.")
+
+entry("bees", "climate", "Climate", "minecraft:snowball", 5, [
+    text("Each wild bee likes a climate: $(bold)cold$(), $(bold)mild$() or $(bold)hot$(). It comes from the biome's temperature, "
+         "and high up (from y 128) every place counts as cold.$(br2)A bee outside its climate is $(bold)uneasy$(): it stays twice as "
+         "long in its hive, so it works at half speed, and now and then it puffs like an angry villager. Nothing dies.", "Comfort"),
+    text("Look at a bee with Jade to see whether it's comfortable and, if not, why."
+         "$(li)Cold: Frost, Gale and Thunder Bees$(li)Mild: Meadow, Bloom and Glow Bees", "Which Bee Likes What"),
+])
+entry("bees", "bloom", "Bloom Bee", MB + "bloom_bee_spawn_egg", 6, [
+    bee_page("bloom_bee", "Bloom Bee", "A calm wild bee from flower forests. Any flower is its flower. It works during the day."),
+    spot(MB + "bloom_nest", "Sits on the grass in flower forests, with 2 or 3 bees inside. " + NEST_NOTE, "Bloom Nest", link=False),
+    text("Near its hive (up to 5 blocks away) a Bloom Bee turns bare dirt into grass, grows small flowers on grass, and now and "
+         "then helps a sapling grow a step.$(br2)It only plants ordinary flowers.", "Its Job"),
+    centrifuge("Bloom Comb", MB + "bloom_comb", MB + "verdant_pollen", "1 to 3 bone meal, a small flower about 1 time in 3, "
+               "and Verdant Pollen about 1 time in 4, plus honey and wax."),
+    spot(MB + "verdant_pollen", "Use it on a plant and it works like bone meal on that plant and every plant around it in a 3x3 patch."
+         "$(br2)With Ars Nouveau it makes Earth Essence; with Iron's Spells it counts toward nature runes.", "Verdant Pollen", link=False),
+    craft("organic_compost_from_verdant_pollen", "Four Verdant Pollen take the place of the tree bark in Farmer's Delight's Organic Compost."),
+    text("People say a Bloom Bee is sometimes born wearing a crown of flowers.", "A Rumour"),
+])
+entry("bees", "glow", "Glow Bee", MB + "glow_bee_spawn_egg", 7, [
+    bee_page("glow_bee", "Glow Bee", "A calm bee from lush caves. Its flowers are cave vines and azaleas. It works day and night, "
+             "in any weather, and glows softly in the dark."),
+    spot(MB + "glow_nest", "Hangs from the ceilings of lush caves, with 2 or 3 bees inside, and gives off a soft light. " + NEST_NOTE,
+         "Glow Nest", link=False),
+    text("Near its hive (up to 6 blocks away) a Glow Bee ripens cave vines, so they grow glow berries.", "Its Job"),
+    centrifuge("Glow Comb", MB + "glow_comb", MB + "glow_wax", "1 or 2 glowstone dust, glow berries about 2 times in 5, a glow ink "
+               "sac now and then, and Glow Wax, plus honey."),
+    craft("candles_from_glow_wax", "Glow Wax counts as wax in any recipe that takes wax. With string it makes two candles."),
+])
+entry("bees", "frost", "Frost Bee", MB + "frost_bee_spawn_egg", 8, [
+    bee_page("frost_bee", "Frost Bee", "A wild bee from snowy slopes, ice spikes and frozen peaks. Its flowers are the Frost Bloom, "
+             "ice, packed ice and snow blocks. It doesn't mind rain or snow."),
+    spot(MB + "frost_nest", "Sits on snow or ice in those biomes, with 2 or 3 bees inside. " + NEST_NOTE, "Frost Nest", link=False),
+    spot(MB + "frost_bloom", "Grows wild only in snowy and frozen biomes. It takes root on snow and ice as well as grass and dirt, "
+         "and fits in a flower pot.", "Frost Bloom", link=False),
+    text("Put a cauldron right beside or under a Frost Bee's hive and the bees fill it with powder snow, one level at a time. "
+         "They leave a cauldron of water or lava alone.", "Its Job"),
+    centrifuge("Frost Comb", MB + "frost_comb", MB + "frost_pollen", "2 to 4 snowballs, packed ice about 1 time in 3, and Frost "
+               "Pollen about 1 time in 4, plus honey and wax."),
+    spot(MB + "frost_pollen", "With Ars Nouveau it makes Water Essence; with Iron's Spells it counts toward ice runes.",
+         "Frost Pollen", link=False),
+    text("Some say one Frost Bee in hundreds wears a red scarf and leaves frost wherever it flies.", "A Rumour"),
+])
+entry("bees", "gale", "Gale Bee", MB + "gale_bee_spawn_egg", 9, [
+    bee_page("gale_bee", "Gale Bee", "A wild bee from windswept hills and stony peaks. Its only flower is the Stormbloom. It works "
+             "in any weather, thunderstorms included."),
+    spot(MB + "gale_nest", "Sits on bare stone in those biomes, with 2 or 3 bees inside. " + NEST_NOTE, "Gale Nest", link=False),
+    text("A Gale Bee's hive works $(bold)twice as fast$() in a thunderstorm.$(br2)Lightning near a hive of Gale Bees can turn one "
+         "into a " + L("bees/thunder", "Thunder Bee") + ".", "Its Job"),
+    centrifuge("Gale Comb", MB + "gale_comb", MB + "storm_pollen", "1 or 2 feathers most of the time, a phantom membrane now and "
+               "then, and Storm Pollen about 1 time in 4, plus honey and wax."),
+    craft("storm_charge_from_storm_pollen", "Storm Pollen makes Storm Charges for " + L("stormforged/arrows", "Stormcharged Arrows")
+          + ". With Ars Nouveau it also makes Air Essence."),
+])
+entry("bees", "thunder", "Thunder Bee", MB + "thunder_bee_spawn_egg", 10, [
+    bee_page("thunder_bee", "Thunder Bee", "An angry bee born from lightning. Its only flower is the Stormbloom. It isn't the "
+             "Storm Bee, which is bred from Stormbloom crops."),
+    text("When lightning strikes within $(bold)8 blocks$() of a hive or nest with " + L("bees/gale", "Gale Bees") + " inside, "
+         "one of them may become a Thunder Bee. It happens about 1 time in 4, and by the fifth strike near the same hive it "
+         "always does. The bee keeps its genes and its name.$(br2)A $(item)Lightning Rod$() near the hive helps.", "How to Get One"),
+    text("In a thunderstorm, a hive of Thunder Bees guards itself: lightning hits the nearest hostile mob within 8 blocks of the hive, "
+         "about once every 5 seconds.$(br2)The bolt starts no fires, and players, pets and villagers are never hit.", "Storm Guard"),
+    centrifuge("Thunder Comb", MB + "thunder_comb", MB + "storm_essence", "1 to 3 redstone and Storm Essence about 1 time in 5, plus "
+               "honey and wax. With Iron's Spells, a Bottle o' Lightning now and then."),
+    spot(MB + "storm_essence", "With Iron's Spells it counts toward lightning runes.", "Storm Essence", link=False),
+    text("Very rarely, a Thunder Bee turns up in a winged helmet and a red cape, carrying a tiny hammer.", "A Rumour"),
 ])
 
 # ---------------------------------------------------------------- Stormforged
@@ -462,6 +538,8 @@ entry("reference", "numbers", "All the Numbers", "minecraft:clock", 0, [
     text("$(li)Armor: 12 dmg, 5 blocks, 6 s$(li)Sword/bow: 12 dmg, 4 blocks, 3 s", "Stormforged"),
     text("$(li)Tending reach: 6 blocks each side, 4 down, 2 up$(li)Nest: 2 or 3 bees, room for 3$(li)Nests: 1 try per 12 chunks$(li)New bee in an emptied nest: 20 min (24000 ticks)"
          "$(li)Wild Pollen from a Meadow Comb: 25%", "Meadow Bee"),
+    text("$(li)Bloom, Gale and Frost nests: 1 try per 16, 12 and 12 chunks$(li)Glow nests: 1 try per 8 chunks$(li)Thunder Bee from "
+         "lightning: 25%, sure by the 5th strike, 8 blocks$(li)Storm guard: 8 blocks, 6 damage, 5 s$(li)Uneasy bees: half speed", "Wild Bees"),
     text("Every number here can be changed in $(item)config/mysticalbees-common.toml$(). The book keeps the default values.", "Changing Them"),
 ])
 entry("reference", "selftest", "Testing Everything", "minecraft:command_block", 1, [

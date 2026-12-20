@@ -178,5 +178,10 @@
  "block.mysticalbees.potted_frost_bloom": "Potted Frost Bloom",
  "entity.mysticalbees.egg.thor": "Thor",
  "entity.mysticalbees.egg.jack_frost": "Jack Frost",
- "entity.mysticalbees.egg.may_queen": "May Queen"
+ "entity.mysticalbees.egg.may_queen": "May Queen",
+ "jade.mysticalbees.bee.bloom_bee": "Spreads grass and flowers near its hive. Flower: any flower",
+ "jade.mysticalbees.bee.glow_bee": "Ripens cave vines near its hive. Flower: cave vines or azalea",
+ "jade.mysticalbees.bee.frost_bee": "Fills a cauldron by its hive with powder snow. Flower: Frost Bloom, ice or snow",
+ "jade.mysticalbees.bee.gale_bee": "Its hive works twice as fast in thunderstorms. Flower: Stormbloom",
+ "jade.mysticalbees.bee.thunder_bee": "Guards its hive with lightning in thunderstorms. Flower: Stormbloom"
 }

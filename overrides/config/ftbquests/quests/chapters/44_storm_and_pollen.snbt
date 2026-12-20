@@ -670,6 +670,156 @@
 			y: -1.5d
 			shape: "circle"
 		}
+		{
+			description: ["Bloom Nests sit on the grass in flower forests. Look at one up close to finish this quest."]
+			icon: "mysticalbees:bloom_nest"
+			id: "36B8317783C067FF"
+			rewards: [
+				{
+					count: 2
+					id: "343D68F5D0EB5AD3"
+					item: "productivebees:bee_cage"
+					type: "item"
+				}
+				{
+					id: "609AEBAA2C8ABA47"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [{
+				id: "1A6E1CDDE764ED75"
+				observe_type: 0
+				timer: 0L
+				title: "Find a Bloom Nest"
+				to_observe: "mysticalbees:bloom_nest"
+				type: "observation"
+			}]
+			title: "Find a Bloom Nest"
+			x: 0.0d
+			y: -3.0d
+			shape: "circle"
+		}
+		{
+			description: ["Glow Nests hang from the ceilings of lush caves and give off a soft light. Look at one up close to finish this quest."]
+			icon: "mysticalbees:glow_nest"
+			id: "545B573F6A69988B"
+			rewards: [
+				{
+					count: 2
+					id: "222FEA0B127DCB6A"
+					item: "productivebees:bee_cage"
+					type: "item"
+				}
+				{
+					id: "3520E9A66436ADE1"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [{
+				id: "6B3CDC11809FAFB9"
+				observe_type: 0
+				timer: 0L
+				title: "Find a Glow Nest"
+				to_observe: "mysticalbees:glow_nest"
+				type: "observation"
+			}]
+			title: "Find a Glow Nest"
+			x: 1.5d
+			y: -3.0d
+			shape: "circle"
+		}
+		{
+			description: ["Frost Nests sit on snow and ice in snowy slopes, ice spikes and frozen peaks. Look at one up close to finish this quest."]
+			icon: "mysticalbees:frost_nest"
+			id: "2D99E514B0B03912"
+			rewards: [
+				{
+					count: 2
+					id: "578BCDEE6B32F5B1"
+					item: "productivebees:bee_cage"
+					type: "item"
+				}
+				{
+					id: "1BB959B47F3C56D5"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [{
+				id: "6CFF5F39D2C06FC5"
+				observe_type: 0
+				timer: 0L
+				title: "Find a Frost Nest"
+				to_observe: "mysticalbees:frost_nest"
+				type: "observation"
+			}]
+			title: "Find a Frost Nest"
+			x: 3.0d
+			y: -3.0d
+			shape: "circle"
+		}
+		{
+			description: ["Gale Nests sit on bare stone in windswept hills and stony peaks. Look at one up close to finish this quest."]
+			icon: "mysticalbees:gale_nest"
+			id: "5A30F0AD895CA43A"
+			rewards: [
+				{
+					count: 2
+					id: "543D509E219778A8"
+					item: "productivebees:bee_cage"
+					type: "item"
+				}
+				{
+					id: "7930970C49713174"
+					type: "xp"
+					xp: 60
+				}
+			]
+			tasks: [{
+				id: "5A8244A26DF9E645"
+				observe_type: 0
+				timer: 0L
+				title: "Find a Gale Nest"
+				to_observe: "mysticalbees:gale_nest"
+				type: "observation"
+			}]
+			title: "Find a Gale Nest"
+			x: 4.5d
+			y: -3.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["5A30F0AD895CA43A"]
+			description: ["Let lightning strike near a hive or nest of Gale Bees and one of them may become a Thunder Bee. In a thunderstorm its hive strikes hostile mobs that come close. Collect a Thunder Comb."]
+			icon: "mysticalbees:thunder_comb"
+			id: "69937F8B954CDFC3"
+			rewards: [
+				{
+					count: 8
+					id: "54D19BBBD3732242"
+					item: "productivebees:honey_treat"
+					type: "item"
+				}
+				{
+					id: "2369408B4CE944BA"
+					type: "xp"
+					xp: 120
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "5369A1A834E4EDC2"
+				item: "mysticalbees:thunder_comb"
+				type: "item"
+			}]
+			title: "Caught by Lightning"
+			x: 4.5d
+			y: -4.5d
+			shape: "circle"
+		}
 	]
 	subtitle: ["Mystical Bees, from the first pollen to the storm."]
 	title: "Storm and Pollen"
