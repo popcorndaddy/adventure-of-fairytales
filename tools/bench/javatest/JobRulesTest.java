@@ -1,0 +1,52 @@
+import com.aof.mysticalbees.species.jobs.JobRules;
+import com.aof.mysticalbees.species.jobs.JobRules.Band;
+import com.aof.mysticalbees.species.jobs.JobRules.Cauldron;
+
+/** The pure rules behind the batch 1 bees' jobs, climate comfort and Thunder Bees from lightning (no Minecraft). */
+public class JobRulesTest {
+    static int pass, fail;
+
+    static void check(String name, boolean ok) {
+        if (ok) { pass++; System.out.println("PASS " + name); } else { fail++; System.out.println("FAIL " + name); }
+    }
+
+    public static void main(String[] a) {
+        // spread_bloom
+        check("bloom only plants on dirt or grass with air above",
+                JobRules.bloomTarget(true, false, true) && JobRules.bloomTarget(false, true, true)
+                        && !JobRules.bloomTarget(true, false, false) && !JobRules.bloomTarget(false, false, true));
+        check("bare dirt turns to grass first, grass grows a flower",
+                JobRules.bloomResult(true) == JobRules.Bloom.GRASS && JobRules.bloomResult(false) == JobRules.Bloom.FLOWER);
+        // powder_snow
+        check("powder snow fills an empty cauldron to level 1", JobRules.powderSnowNext(Cauldron.EMPTY, 0) == 1);
+        check("powder snow tops up a part-filled snow cauldron", JobRules.powderSnowNext(Cauldron.POWDER_SNOW, 2) == 3);
+        check("powder snow skips a full or water cauldron",
+                JobRules.powderSnowNext(Cauldron.POWDER_SNOW, 3) == -1 && JobRules.powderSnowNext(Cauldron.WATER, 1) == -1
+                        && JobRules.powderSnowNext(Cauldron.LAVA, 3) == -1 && JobRules.powderSnowNext(Cauldron.OTHER, 0) == -1);
+        // storm_hive and comfort, through time in the hive
+        check("storm hive halves time in the hive only in a thunderstorm",
+                JobRules.timeInHive(2400, "storm_hive", true, true) == 1200
+                        && JobRules.timeInHive(2400, "storm_hive", false, true) == 2400
+                        && JobRules.timeInHive(2400, "spread_bloom", true, true) == 2400);
+        check("an uneasy bee spends twice as long in the hive", JobRules.timeInHive(2400, "none", false, false) == 4800);
+        // storm_guard
+        check("storm guard only strikes hostile mobs, only in a thunderstorm, at most once a cooldown per hive",
+                JobRules.mayStrike(true, true, false, JobRules.GUARD_COOLDOWN)
+                        && !JobRules.mayStrike(false, true, false, 10_000)
+                        && !JobRules.mayStrike(true, false, false, 10_000)
+                        && !JobRules.mayStrike(true, true, true, 10_000)
+                        && !JobRules.mayStrike(true, true, false, JobRules.GUARD_COOLDOWN - 1));
+        // climate
+        check("snowy biomes are cold, plains mild, deserts hot",
+                JobRules.band(0.0f, 70) == Band.COLD && JobRules.band(0.8f, 70) == Band.MILD && JobRules.band(2.0f, 70) == Band.HOT);
+        check("high mountains count as cold whatever the biome", JobRules.band(1.0f, JobRules.MOUNTAIN_Y) == Band.COLD
+                && JobRules.band(1.0f, JobRules.MOUNTAIN_Y - 1) == Band.MILD);
+        // lightning
+        check("a strike with no Gale hive in 8 blocks changes nothing", !JobRules.lightningChanges(0, false, 0.0));
+        check("one in four tries changes a bee", JobRules.lightningChanges(0, true, 0.24) && !JobRules.lightningChanges(0, true, 0.25));
+        check("the fifth strike near the same hive always changes a bee", JobRules.lightningChanges(4, true, 0.99)
+                && !JobRules.lightningChanges(3, true, 0.99));
+        System.out.println(pass + "/" + (pass + fail) + " passed");
+        if (fail > 0) System.exit(1);
+    }
+}

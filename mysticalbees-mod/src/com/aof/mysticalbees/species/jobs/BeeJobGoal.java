@@ -1,0 +1,191 @@
+package com.aof.mysticalbees.species.jobs;
+
+import com.aof.mysticalbees.species.MysticalBee;
+import com.aof.mysticalbees.species.SpeciesData;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CaveVines;
+import net.minecraft.world.level.block.LayeredCauldronBlock;
+import net.minecraft.world.level.block.SaplingBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * The batch 1 bees' jobs in the world, done near the bee's own hive while the bee is out and close to it. It holds no
+ * movement or look controls, so the bee keeps flying and pollinating as Productive Bees' bees do; every few seconds
+ * it does one small piece of work. Every block it reads or changes is checked as loaded first, so a job never loads a
+ * chunk. What each job may change comes from JobRules.
+ */
+public class BeeJobGoal extends Goal {
+    /** Ticks between two pieces of work by one bee (plus up to half again, so bees don't work in step). */
+    static final int INTERVAL = 160;
+    /** A bee further than this from its hive does no work. */
+    static final int NEAR_HIVE = 24;
+    /** The Bloom Bee's chance to push a sapling one growth step when it picks one. */
+    static final float SAPLING_CHANCE = 0.25F;
+    /** The Glow Bee's chance to ripen the vine it picks. */
+    static final float VINE_CHANCE = 0.5F;
+    /** Damage from one storm guard strike (a zombie has 20 health). */
+    static final float GUARD_DAMAGE = 6.0F;
+
+    private static final TagKey<Block> SMALL_FLOWERS = TagKey.create(Registries.BLOCK, new ResourceLocation("minecraft", "small_flowers"));
+    /** Last strike per hive (dimension and position), so several Thunder Bees of one hive share one cooldown. */
+    private static final Map<String, Long> LAST_STRIKE = new HashMap<>();
+
+    private final MysticalBee bee;
+    private int wait;
+
+    public BeeJobGoal(MysticalBee bee) {
+        this.bee = bee;
+        this.wait = INTERVAL + bee.getRandom().nextInt(INTERVAL);
+    }
+
+    @Override
+    public boolean canUse() {
+        if (bee.level().isClientSide || --wait > 0) return false;
+        wait = INTERVAL + bee.getRandom().nextInt(INTERVAL / 2);
+        SpeciesData d = bee.species();
+        BlockPos hive = bee.getHivePos();
+        return d != null && hive != null && WORKS.contains(d.job()) && bee.level().isLoaded(hive)
+                && hive.closerToCenterThan(bee.position(), NEAR_HIVE);
+    }
+
+    static final List<String> WORKS = List.of("spread_bloom", "ripen_vines", "powder_snow", "storm_guard");
+
+    @Override
+    public void start() {
+        ServerLevel level = (ServerLevel) bee.level();
+        SpeciesData d = bee.species();
+        BlockPos hive = bee.getHivePos();
+        int reach = Math.max(1, d.tendRadius());
+        switch (d.job()) {
+            case "spread_bloom" -> spreadBloom(level, hive, reach);
+            case "ripen_vines" -> ripenVines(level, hive, reach);
+            case "powder_snow" -> powderSnow(level, hive);
+            case "storm_guard" -> stormGuard(level, hive, reach);
+            default -> { }
+        }
+    }
+
+    @Override
+    public boolean canContinueToUse() {
+        return false;   // one piece of work, then back to waiting
+    }
+
+    // ---------------------------------------------------------------- jobs
+    private BlockPos around(BlockPos hive, int reach, int up, int down) {
+        RandomSource r = bee.getRandom();
+        return hive.offset(r.nextInt(reach * 2 + 1) - reach, r.nextInt(up + down + 1) - down, r.nextInt(reach * 2 + 1) - reach);
+    }
+
+    /** Bare dirt near the hive turns to grass, grass grows a small flower, saplings grow a step now and then. */
+    private void spreadBloom(ServerLevel level, BlockPos hive, int reach) {
+        BlockPos p = around(hive, reach, 2, 3);
+        if (!level.isLoaded(p) || !level.isLoaded(p.above())) return;
+        BlockState s = level.getBlockState(p);
+        if (s.getBlock() instanceof SaplingBlock sapling) {
+            if (bee.getRandom().nextFloat() < SAPLING_CHANCE) {
+                sapling.advanceTree(level, p, s, bee.getRandom());
+                level.levelEvent(1505, p, 0);   // the bone meal sparkle
+            }
+            return;
+        }
+        boolean dirt = s.is(Blocks.DIRT), grass = s.is(Blocks.GRASS_BLOCK);
+        if (!JobRules.bloomTarget(dirt, grass, level.getBlockState(p.above()).isAir())) return;
+        if (JobRules.bloomResult(dirt) == JobRules.Bloom.GRASS) {
+            level.setBlockAndUpdate(p, Blocks.GRASS_BLOCK.defaultBlockState());
+        } else {
+            BlockState flower = randomFlower(level);
+            if (flower == null || !flower.canSurvive(level, p.above())) return;
+            level.setBlockAndUpdate(p.above(), flower);
+        }
+        level.levelEvent(1505, p, 0);
+    }
+
+    private BlockState randomFlower(ServerLevel level) {
+        var tag = level.registryAccess().registryOrThrow(Registries.BLOCK).getTag(SMALL_FLOWERS);
+        if (tag.isEmpty()) return null;
+        var list = tag.get().stream().filter(h -> !h.value().equals(Blocks.WITHER_ROSE)).toList();
+        if (list.isEmpty()) return null;
+        return list.get(bee.getRandom().nextInt(list.size())).value().defaultBlockState();
+    }
+
+    /** A cave vine near the hive with no berries grows them. */
+    private void ripenVines(ServerLevel level, BlockPos hive, int reach) {
+        BlockPos p = around(hive, reach, 3, 6);
+        if (!level.isLoaded(p)) return;
+        BlockState s = level.getBlockState(p);
+        if (s.getBlock() instanceof CaveVines && s.hasProperty(CaveVines.BERRIES) && !s.getValue(CaveVines.BERRIES)
+                && bee.getRandom().nextFloat() < VINE_CHANCE) {
+            level.setBlockAndUpdate(p, s.setValue(CaveVines.BERRIES, true));
+            level.levelEvent(1505, p, 0);
+        }
+    }
+
+    /** A cauldron right beside or under the hive fills with powder snow, one level at a time. */
+    private void powderSnow(ServerLevel level, BlockPos hive) {
+        for (Direction dir : new Direction[]{Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.DOWN}) {
+            BlockPos p = hive.relative(dir);
+            if (!level.isLoaded(p)) continue;
+            BlockState s = level.getBlockState(p);
+            JobRules.Cauldron kind = s.is(Blocks.CAULDRON) ? JobRules.Cauldron.EMPTY
+                    : s.is(Blocks.POWDER_SNOW_CAULDRON) ? JobRules.Cauldron.POWDER_SNOW
+                    : s.is(Blocks.WATER_CAULDRON) ? JobRules.Cauldron.WATER
+                    : s.is(Blocks.LAVA_CAULDRON) ? JobRules.Cauldron.LAVA : JobRules.Cauldron.OTHER;
+            if (kind == JobRules.Cauldron.OTHER) continue;
+            int lvl = kind == JobRules.Cauldron.POWDER_SNOW ? s.getValue(LayeredCauldronBlock.LEVEL) : 0;
+            int next = JobRules.powderSnowNext(kind, lvl);
+            if (next < 0) continue;
+            level.setBlockAndUpdate(p, Blocks.POWDER_SNOW_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, next));
+            return;
+        }
+    }
+
+    /**
+     * In a thunderstorm, the nearest hostile mob within reach of the hive is struck: a bolt that is only for show
+     * (it starts no fire and hurts nothing) plus set damage to that one mob. Players, pets and villagers are never
+     * targets; hostile mobs only. Owner, 20 Dec: chosen over a lightning rod so nothing catches fire.
+     */
+    private void stormGuard(ServerLevel level, BlockPos hive, int reach) {
+        String key = level.dimension().location() + "@" + hive.asLong();
+        long now = level.getGameTime();
+        long since = now - LAST_STRIKE.getOrDefault(key, Long.MIN_VALUE / 2);
+        if (!level.isThundering() || since < JobRules.GUARD_COOLDOWN) return;
+        Mob target = null;
+        double best = Double.MAX_VALUE;
+        for (Mob m : level.getEntitiesOfClass(Mob.class, new AABB(hive).inflate(reach))) {
+            boolean protectedMob = m instanceof TamableAnimal t && t.isTame();
+            if (!JobRules.mayStrike(true, m instanceof Enemy, protectedMob, since) || !m.isAlive()) continue;
+            double dist = m.distanceToSqr(hive.getX() + 0.5, hive.getY() + 0.5, hive.getZ() + 0.5);
+            if (dist < best) { best = dist; target = m; }
+        }
+        if (target == null) return;
+        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
+        if (bolt != null) {
+            bolt.moveTo(target.position());
+            bolt.setVisualOnly(true);
+            bolt.getPersistentData().putBoolean(com.aof.mysticalbees.breeding.LightningMutation.SHOW_ONLY, true);
+            level.addFreshEntity(bolt);
+        }
+        target.hurt(level.damageSources().lightningBolt(), GUARD_DAMAGE);
+        if (LAST_STRIKE.size() > 4096) LAST_STRIKE.clear();   // only recent strikes matter
+        LAST_STRIKE.put(key, now);
+    }
+}

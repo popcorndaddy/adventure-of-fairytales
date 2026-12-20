@@ -4,6 +4,8 @@ import cy.jdkdigital.productivebees.common.entity.bee.ProductiveBee;
 import cy.jdkdigital.productivebees.util.BeeAttribute;
 import cy.jdkdigital.productivebees.util.BeeAttributes;
 import com.aof.mysticalbees.nests.WildNest;
+import com.aof.mysticalbees.species.jobs.JobRules;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -39,6 +41,39 @@ public class MysticalBee extends ProductiveBee {
     protected void registerGoals() {
         super.registerGoals();
         this.goalSelector.addGoal(4, new HiveTendGoal(this));   // tends crops from the hive's list when the species does
+        this.goalSelector.addGoal(5, new com.aof.mysticalbees.species.jobs.BeeJobGoal(this));   // the species' job near its hive
+    }
+
+    /** The climate band where the bee is now: biome temperature, and every biome counts as cold high up. */
+    public JobRules.Band climateHere() {
+        BlockPos pos = blockPosition();
+        return JobRules.band(level().getBiome(pos).value().getBaseTemperature(), pos.getY());
+    }
+
+    /** True when the bee is in its species' climate band (or before its data has loaded). */
+    public boolean isComfortable() {
+        SpeciesData d = species();
+        return d == null || d.climate().name().equals(climateHere().name());
+    }
+
+    /**
+     * Productive Bees asks this when a bee goes into a hive. A bee outside its climate stays twice as long (half speed,
+     * nothing dies; owner, 20 Dec), and a Gale Bee's hive works twice as fast in a thunderstorm.
+     */
+    @Override
+    public int getTimeInHive(boolean hasNectar) {
+        int base = super.getTimeInHive(hasNectar);
+        SpeciesData d = species();
+        if (d == null) return base;
+        return JobRules.timeInHive(base, d.job(), level().isThundering(), isComfortable());
+    }
+
+    /** An uneasy bee shows it now and then with the angry puff vanilla villagers use. */
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (level().isClientSide && tickCount % 40 == 0 && getRandom().nextInt(3) == 0 && !isComfortable())
+            level().addParticle(net.minecraft.core.particles.ParticleTypes.ANGRY_VILLAGER, getX(), getY() + 0.6, getZ(), 0, 0, 0);
     }
 
     /** The species file's id, which is this bee's entity type id, for example mysticalbees:meadow_bee. */

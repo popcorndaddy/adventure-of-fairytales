@@ -42,6 +42,19 @@ public class MBJadePlugin implements IWailaPlugin {
             if (net.minecraft.locale.Language.getInstance().has(key)) {
                 tip.add(Component.translatable(key).withStyle(ChatFormatting.GOLD));
             }
+            // climate comfort and its reason (bible: "the reason is shown on sight")
+            var d = bee.species();
+            if (d != null) {
+                if (bee.isComfortable()) {
+                    tip.add(Component.translatable("jade.mysticalbees.comfort.content").withStyle(ChatFormatting.GREEN));
+                } else {
+                    String here = bee.climateHere().name().toLowerCase(java.util.Locale.ROOT);
+                    String likes = d.climate().name().toLowerCase(java.util.Locale.ROOT);
+                    tip.add(Component.translatable("jade.mysticalbees.comfort.uneasy",
+                            Component.translatable("jade.mysticalbees.climate." + here),
+                            Component.translatable("jade.mysticalbees.climate." + likes)).withStyle(ChatFormatting.RED));
+                }
+            }
         }
     }
 
