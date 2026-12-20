@@ -85,8 +85,8 @@ not passed to young, previewed first, one hint line in the Field Guide):
 
 1. **Thunder Bee job:** settled 20 Dec. The lightning rod idea was turned down; the owner chose the storm guard.
 2. **Gale and Thunder flower:** settled 20 Dec: "Stormbloom only".
-3. **Comfort (Content, Uneasy, Unhappy):** start the basic version in this batch (a bee outside its climate works at
-   half speed, reason in Jade), or keep all of comfort for batch 3.
+3. **Comfort:** settled 20 Dec: climate starts in this batch (a bee outside its climate band works at half speed,
+   reason in Jade, nothing dies); relationships between species stay in batch 3. Added to Task 4 as `ClimateComfort`.
 4. **Recipes in other mods:** the exact list (item counts, which Ars Nouveau and Iron's Spells recipes) as a one-page
    preview before Task 7.
 
