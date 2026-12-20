@@ -91,13 +91,27 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         return true;
     }
 
+    // ---- shared heat (redesign v2 §3, Ch 4): an Ember Boiler heats machines touching it or its heat pipes ----
+    private int heatTicks;
+    /** Whether a boiler may heat this machine (boilers themselves say no). */
+    public boolean acceptsHeat() { return true; }
+    /** Fuel this machine would burn this tick on its own, if it has work and nothing else is driving it; else 0. */
+    public double heatDemand() {
+        if (!acceptsHeat() || isBurning() || turnTicks > 0 || !hasWork()) return 0;
+        return Upgrade.fuelRate(upgrades(Upgrade.SPEED), upgrades(Upgrade.EFFICIENCY));
+    }
+    /** A boiler heats this machine for {@code ticks} ticks. */
+    public void heat(int ticks) { heatTicks = Math.max(heatTicks, ticks); }
+    public boolean isHeated() { return heatTicks > 0; }
+
     /** Server tick. Does nothing at all when there is no fuel burning and no work to do. */
     public void serverTick() {
-        boolean wasBurning = isBurning();
+        boolean wasHot = getBlockState().hasProperty(MachineBlock.LIT) && getBlockState().getValue(MachineBlock.LIT);   // the block remembers
         boolean work = hasWork();
-        boolean turning = turnTicks > 0;
+        boolean turning = turnTicks > 0, heated = heatTicks > 0;
         if (turning) turnTicks--;
-        if (!isBurning() && work && !turning) {
+        if (heated) heatTicks--;
+        if (!isBurning() && work && !turning && !heated) {
             ItemStack fuel = items.get(fuelSlot());
             int t = burnTime(fuel);
             if (t > 0) {
@@ -109,26 +123,27 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         if (isBurning()) {
             burnLeft = Math.max(0, burnLeft - Upgrade.fuelRate(upgrades(Upgrade.SPEED), upgrades(Upgrade.EFFICIENCY)));
             if (work) work(workRate());
+        } else if (heated && work) {
+            work(workRate());                                          // the boiler pays for the fuel
         } else if (turning && work) {
             work(workRate() * com.aof.industry.anim.CrankMotion.SPEED);   // turned: slower, and no fuel at all
         }
         if (upgrades(Upgrade.OUTPUT) > 0 && --pushCooldown <= 0) { pushCooldown = 8; pushOutputs(); }
         if (--feedCooldown <= 0) { feedCooldown = 10; feedFromCrates(); }
-        if (wasBurning != isBurning()) {
-            level.setBlock(worldPosition, getBlockState().setValue(MachineBlock.LIT, isBurning()), 3);
-        }
-        updateAnimState(wasBurning, work, turning);
+        boolean hot = isBurning() || heated;
+        if (wasHot != hot) level.setBlock(worldPosition, getBlockState().setValue(MachineBlock.LIT, hot), 3);
+        updateAnimState(wasHot, hot, work, turning);
         setChanged();
     }
 
     /** Works out the animation state from the tick that just ran; syncs only when it changes. */
-    private void updateAnimState(boolean wasBurning, boolean work, boolean turning) {
+    private void updateAnimState(boolean wasHot, boolean hot, boolean work, boolean turning) {
         long now = level.getGameTime();
-        if (!wasBurning && isBurning()) litAt = now;
-        if (wasBurning && !isBurning()) outAt = now;
+        if (!wasHot && hot) litAt = now;
+        if (wasHot && !hot) outAt = now;
         com.aof.industry.anim.AnimState s;
-        if (turning && !isBurning()) s = work ? com.aof.industry.anim.AnimState.OPERATE : com.aof.industry.anim.AnimState.IDLE;
-        else if (isBurning()) s = now - litAt < ACTIVATE_TICKS ? com.aof.industry.anim.AnimState.ACTIVATE
+        if (turning && !hot) s = work ? com.aof.industry.anim.AnimState.OPERATE : com.aof.industry.anim.AnimState.IDLE;
+        else if (hot) s = now - litAt < ACTIVATE_TICKS ? com.aof.industry.anim.AnimState.ACTIVATE
                 : work ? com.aof.industry.anim.AnimState.OPERATE : stalledState();
         else s = now - outAt < SHUTDOWN_TICKS ? com.aof.industry.anim.AnimState.SHUTDOWN
                 : work ? com.aof.industry.anim.AnimState.STARVED : com.aof.industry.anim.AnimState.IDLE;

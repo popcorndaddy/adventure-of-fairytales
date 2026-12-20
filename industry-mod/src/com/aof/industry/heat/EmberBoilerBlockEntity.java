@@ -1,0 +1,122 @@
+package com.aof.industry.heat;
+
+import com.aof.industry.Registry;
+import com.aof.industry.machine.MachineBlock;
+import com.aof.industry.machine.MachineBlockEntity;
+import com.aof.industry.machine.Upgrade;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * The Ember Boiler (redesign v2 §3, Ch 4). Burns fuel and heats our machines touching it, and machines touching the
+ * Brass Heat Pipes joined to it (up to 16 pipes away, 6 machines). It burns only while a heated machine has work, and
+ * 20% less than those machines would burn on their own (heat/HeatNet). Heated machines don't light their own fuel.
+ * Slot 0 = fuel, slot 1 = Efficiency upgrades.
+ */
+public final class EmberBoilerBlockEntity extends MachineBlockEntity {
+    public static final int FUEL = 0, UPG = 1, SIZE = 2, MAX_PIPES = 16, MAX_MACHINES = 6;
+
+    private final List<BlockPos> machines = new ArrayList<>();
+    private Set<BlockPos> pipes = new HashSet<>(), hotPipes = new HashSet<>();
+    private int rescan, heating;
+
+    public final ContainerData data = new ContainerData() {
+        @Override public int get(int i) { return switch (i) { case 0 -> burnPermille(); case 1 -> heating; case 2 -> machines.size(); default -> 0; }; }
+        @Override public void set(int i, int v) {}
+        @Override public int getCount() { return 3; }
+    };
+
+    public EmberBoilerBlockEntity(BlockPos pos, BlockState state) { super(Registry.EMBER_BOILER_BE.get(), pos, state, SIZE); }
+
+    @Override public boolean acceptsHeat() { return false; }
+    @Override protected int fuelSlot() { return FUEL; }
+    @Override protected int upgradeSlot(Upgrade u) { return u == Upgrade.EFFICIENCY ? UPG : -1; }
+    @Override protected int[] outputSlots() { return new int[0]; }
+    @Override protected boolean hasWork() { return heating > 0; }
+    @Override protected void work(double amount) {}
+    @Override protected boolean hasInputs() { return !machines.isEmpty(); }
+    @Override protected boolean takeIngredients(net.minecraftforge.items.IItemHandler src) { return false; }
+
+    /** Which machines it heats (refreshed every second). */
+    private void scan() {
+        HeatNet.World w = new HeatNet.World() {
+            public boolean pipe(long p) { BlockPos b = BlockPos.of(p); return level.isLoaded(b) && level.getBlockState(b).getBlock() instanceof HeatPipeBlock; }
+            public boolean machine(long p) {
+                BlockPos b = BlockPos.of(p);
+                return level.isLoaded(b) && level.getBlockEntity(b) instanceof MachineBlockEntity m && m.acceptsHeat();
+            }
+            public long[] around(long p) {
+                BlockPos b = BlockPos.of(p); long[] out = new long[6];
+                for (Direction d : Direction.values()) out[d.ordinal()] = b.relative(d).asLong();
+                return out;
+            }
+        };
+        HeatNet.Found f = HeatNet.find(worldPosition.asLong(), w, MAX_PIPES, MAX_MACHINES);
+        machines.clear();
+        for (long m : f.machines()) machines.add(BlockPos.of(m));
+        pipes = new HashSet<>();
+        for (long p : f.pipes()) pipes.add(BlockPos.of(p));
+    }
+
+    @Override
+    public void serverTick() {
+        if (--rescan <= 0) { rescan = 20; scan(); }
+        List<MachineBlockEntity> want = new ArrayList<>();
+        List<Double> demand = new ArrayList<>();
+        for (BlockPos p : machines) {
+            if (level.getBlockEntity(p) instanceof MachineBlockEntity m) {
+                double d = m.heatDemand();
+                if (d > 0 || m.isHeated()) { want.add(m); demand.add(Math.max(d, 0)); }
+            }
+        }
+        boolean wasLit = getBlockState().getValue(MachineBlock.LIT);
+        heating = 0;
+        if (!want.isEmpty()) {
+            if (burnLeft <= 0) {
+                ItemStack fuel = items.get(FUEL);
+                int t = burnTime(fuel);
+                if (t > 0) {
+                    burnLeft = burnTotal = t;
+                    if (fuel.hasCraftingRemainingItem() && fuel.getCount() == 1) items.set(FUEL, fuel.getCraftingRemainingItem());
+                    else fuel.shrink(1);
+                }
+            }
+            if (burnLeft > 0) {
+                burnLeft = Math.max(0, burnLeft - HeatNet.cost(demand) * Upgrade.fuelRate(0, upgrades(Upgrade.EFFICIENCY)));
+                for (MachineBlockEntity m : want) m.heat(3);
+                heating = want.size();
+            }
+        }
+        boolean lit = heating > 0;
+        if (lit != wasLit) level.setBlock(worldPosition, getBlockState().setValue(MachineBlock.LIT, lit), 3);
+        glowPipes(lit ? pipes : Set.of());
+        setChanged();
+    }
+
+    /** Pipes carrying heat glow; the rest go dark. Only changed pipes are touched. */
+    private void glowPipes(Set<BlockPos> now) {
+        for (BlockPos p : hotPipes) if (!now.contains(p)) HeatPipeBlock.setHot(level, p, false);
+        for (BlockPos p : now) if (!hotPipes.contains(p)) HeatPipeBlock.setHot(level, p, true);
+        hotPipes = new HashSet<>(now);
+    }
+
+    @Override public void setRemoved() { if (level != null && !level.isClientSide) glowPipes(Set.of()); super.setRemoved(); }
+
+    @Override public int[] getSlotsForFace(Direction d) { return new int[]{FUEL}; }
+    @Override public boolean canPlaceItem(int i, ItemStack s) { return i == FUEL ? burnTime(s) > 0 : i == UPG && Upgrade.EFFICIENCY.is(s); }
+    @Override public boolean canPlaceItemThroughFace(int i, ItemStack s, Direction d) { return i == FUEL && burnTime(s) > 0; }
+    @Override public boolean canTakeItemThroughFace(int i, ItemStack s, Direction d) { return i == FUEL && burnTime(s) <= 0; }
+    @Override protected Component getDefaultName() { return getBlockState().getBlock().getName(); }
+    @Override protected AbstractContainerMenu createMenu(int id, Inventory inv) { return new BoilerMenu(id, inv, this, data); }
+}

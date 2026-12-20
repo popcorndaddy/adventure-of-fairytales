@@ -138,5 +138,11 @@
   "jei.aof_industry.hammering": "Artificer's Anvil",
   "jei.aof_industry.strikes": "6 strikes, 3 on the beat",
   "block.aof_industry.hand_crank": "Hand Crank",
-  "jei.aof_industry.info.hand_crank": "Place it on top of a Mechanical Press and hold right-click to turn it. While you turn it, the press works at three-quarters of its normal speed and burns no fuel. Turning it makes you a little hungry. The top of the press must let things in (see the Artificer's Wrench)."
+  "jei.aof_industry.info.hand_crank": "Place it on top of a Mechanical Press and hold right-click to turn it. While you turn it, the press works at three-quarters of its normal speed and burns no fuel. Turning it makes you a little hungry. The top of the press must let things in (see the Artificer's Wrench).",
+  "block.aof_industry.ember_boiler": "Ember Boiler",
+  "block.aof_industry.brass_heat_pipe": "Brass Heat Pipe",
+  "gui.aof_industry.boiler.none": "No machines to heat",
+  "gui.aof_industry.boiler.heating": "Heating %s of %s machines",
+  "jei.aof_industry.info.boiler": "Burns fuel and heats the machines touching it, and machines touching Brass Heat Pipes joined to it: up to 6 machines, up to 16 pipes away. A heated machine works at full speed without burning its own fuel, and the boiler burns 20% less than those machines would on their own. It only burns while a machine has work. Efficiency upgrades make its fuel last longer.",
+  "jei.aof_industry.info.heat_pipe": "Carries heat from an Ember Boiler to machines further away. It joins other pipes, boilers and machines on any side, and glows while heat runs through it."
 }

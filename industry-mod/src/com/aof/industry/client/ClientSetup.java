@@ -18,6 +18,7 @@ public final class ClientSetup {
             MenuScreens.register(Registry.PRESS_MENU.get(), PressScreen::new);
             MenuScreens.register(Registry.SORTING_CRATE_MENU.get(), CrateScreen::new);
             MenuScreens.register(Registry.POUCH_MENU.get(), PouchScreen::new);
+            MenuScreens.register(Registry.BOILER_MENU.get(), BoilerScreen::new);
         }));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
             e.registerBlockEntityRenderer(Registry.MECHANICAL_PRESS_BE.get(), MachineRenderers.Press::new);

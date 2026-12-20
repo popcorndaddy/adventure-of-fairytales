@@ -12,6 +12,8 @@
     "aof_industry:emberbrass_mechanical_press",
     "aof_industry:moonsilver_hearth_smelter",
     "aof_industry:moonsilver_mechanical_press",
-    "aof_industry:artificers_anvil"
+    "aof_industry:artificers_anvil",
+    "aof_industry:ember_boiler",
+    "aof_industry:brass_heat_pipe"
   ]
 }

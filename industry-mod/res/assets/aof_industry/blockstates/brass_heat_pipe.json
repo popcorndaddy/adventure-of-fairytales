@@ -1,0 +1,150 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "hot": "false"
+      },
+      "apply": {
+        "model": "aof_industry:block/brass_heat_pipe_core"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "hot": "false"
+      },
+      "apply": {
+        "model": "aof_industry:block/brass_heat_pipe_arm",
+        "uvlock": false
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "hot": "false"
+      },
+      "apply": {
+        "model": "aof_industry:block/brass_heat_pipe_arm",
+        "uvlock": false,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "hot": "false"
+      },
+      "apply": {
+        "model": "aof_industry:block/brass_heat_pipe_arm",
+        "uvlock": false,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "hot": "false"
+      },
+      "apply": {
+        "model": "aof_industry:block/brass_heat_pipe_arm",
+        "uvlock": false,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "hot": "false"
+      },
+      "apply": {
+        "model": "aof_industry:block/brass_heat_pipe_arm",
+        "uvlock": false,
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "hot": "false"
+      },
+      "apply": {
+        "model": "aof_industry:block/brass_heat_pipe_arm",
+        "uvlock": false,
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "hot": "true"
+      },
+      "apply": {
+        "model": "aof_industry:block/brass_heat_pipe_core_hot"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "hot": "true"
+      },
+      "apply": {
+        "model": "aof_industry:block/brass_heat_pipe_arm_hot",
+        "uvlock": false
+      }
+    },
+    {
+      "when": {
+        "south": "true",
+        "hot": "true"
+      },
+      "apply": {
+        "model": "aof_industry:block/brass_heat_pipe_arm_hot",
+        "uvlock": false,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "east": "true",
+        "hot": "true"
+      },
+      "apply": {
+        "model": "aof_industry:block/brass_heat_pipe_arm_hot",
+        "uvlock": false,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "west": "true",
+        "hot": "true"
+      },
+      "apply": {
+        "model": "aof_industry:block/brass_heat_pipe_arm_hot",
+        "uvlock": false,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "up": "true",
+        "hot": "true"
+      },
+      "apply": {
+        "model": "aof_industry:block/brass_heat_pipe_arm_hot",
+        "uvlock": false,
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "down": "true",
+        "hot": "true"
+      },
+      "apply": {
+        "model": "aof_industry:block/brass_heat_pipe_arm_hot",
+        "uvlock": false,
+        "x": 90
+      }
+    }
+  ]
+}

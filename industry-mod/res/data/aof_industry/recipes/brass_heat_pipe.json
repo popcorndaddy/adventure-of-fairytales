@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PEP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/iron"
+    },
+    "E": {
+      "tag": "forge:plates/emberbrass"
+    }
+  },
+  "result": {
+    "item": "aof_industry:brass_heat_pipe",
+    "count": 4
+  }
+}

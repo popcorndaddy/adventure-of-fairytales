@@ -88,6 +88,15 @@ public final class Registry {
     public static final RegistryObject<MenuType<PressMenu>> PRESS_MENU = MENUS.register("mechanical_press", () -> IForgeMenuType.create(PressMenu::new));
 
     // ---- Chapter 1: the Artificer's Anvil and its hammers ----
+    // ---- Stage II, Ch 4: shared heat ----
+    public static final RegistryObject<Block> EMBER_BOILER = block("ember_boiler", () -> new MachineBlock(machine(13), () -> Registry.EMBER_BOILER_BE.get()));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.heat.EmberBoilerBlockEntity>> EMBER_BOILER_BE = BLOCK_ENTITIES.register("ember_boiler",
+            () -> BlockEntityType.Builder.of(com.aof.industry.heat.EmberBoilerBlockEntity::new, EMBER_BOILER.get()).build(null));
+    public static final RegistryObject<MenuType<com.aof.industry.heat.BoilerMenu>> BOILER_MENU = MENUS.register("ember_boiler",
+            () -> IForgeMenuType.create(com.aof.industry.heat.BoilerMenu::new));
+    public static final RegistryObject<Block> HEAT_PIPE = block("brass_heat_pipe", () -> new com.aof.industry.heat.HeatPipeBlock(
+            BlockBehaviour.Properties.of().strength(2f, 6f).sound(net.minecraft.world.level.block.SoundType.COPPER).noOcclusion()
+                    .lightLevel(s -> s.getValue(com.aof.industry.heat.HeatPipeBlock.HOT) ? 4 : 0)));
     public static final RegistryObject<Block> HAND_CRANK = block("hand_crank", () -> new com.aof.industry.crank.HandCrankBlock(
             BlockBehaviour.Properties.of().strength(1.5f).sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion()));
     public static final RegistryObject<BlockEntityType<com.aof.industry.crank.HandCrankBlockEntity>> HAND_CRANK_BE = BLOCK_ENTITIES.register("hand_crank",

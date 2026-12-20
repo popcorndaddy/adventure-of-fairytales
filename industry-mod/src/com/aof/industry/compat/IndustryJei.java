@@ -68,6 +68,8 @@ public final class IndustryJei implements IModPlugin {
         info(r, Registry.ARTIFICERS_WRENCH.get(), "jei.aof_industry.info.wrench");
         info(r, Registry.PARTS_POUCH.get(), "jei.aof_industry.info.pouch");
         info(r, Registry.HAND_CRANK.get(), "jei.aof_industry.info.hand_crank");
+        info(r, Registry.EMBER_BOILER.get(), "jei.aof_industry.info.boiler");
+        info(r, Registry.HEAT_PIPE.get(), "jei.aof_industry.info.heat_pipe");
         for (var h : new net.minecraft.world.level.ItemLike[]{Registry.ARTIFICERS_HAMMER.get(), Registry.EMBERBRASS_HAMMER.get(), Registry.MOONSILVER_HAMMER.get()})
             info(r, h, "jei.aof_industry.info.hammer");
         info(r, Registry.SORTING_CRATE.get(), "jei.aof_industry.info.crate");
