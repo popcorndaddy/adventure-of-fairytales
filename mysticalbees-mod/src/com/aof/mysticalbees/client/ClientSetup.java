@@ -16,7 +16,7 @@ public final class ClientSetup {
 
     public static void renderers(net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers e) {
         e.registerBlockEntityRenderer(MysticalBees.GARDEN_POST_BE.get(), GardenPostRenderer::new);
-        e.registerEntityRenderer(com.aof.mysticalbees.species.MBEntities.MEADOW_BEE.get(), MysticalBeeRenderer::new);
+        for (var type : com.aof.mysticalbees.species.MBEntities.ALL) e.registerEntityRenderer(type.get(), MysticalBeeRenderer::new);
     }
 
     public static void particles(net.minecraftforge.client.event.RegisterParticleProvidersEvent e) {

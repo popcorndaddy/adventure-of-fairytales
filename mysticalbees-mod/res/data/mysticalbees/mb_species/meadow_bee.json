@@ -8,6 +8,7 @@
     "temper": 0,
     "weather_tolerance": 0
   },
-  "tends_crops": true,
-  "tend_radius": 6
+  "tend_radius": 6,
+  "job": "tend_crops",
+  "comb": "mysticalbees:meadow_comb"
 }

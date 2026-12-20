@@ -3,7 +3,7 @@ package com.aof.mysticalbees.species;
 import cy.jdkdigital.productivebees.common.entity.bee.ProductiveBee;
 import cy.jdkdigital.productivebees.util.BeeAttribute;
 import cy.jdkdigital.productivebees.util.BeeAttributes;
-import com.aof.mysticalbees.nests.MeadowNest;
+import com.aof.mysticalbees.nests.WildNest;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -22,17 +22,17 @@ import java.util.function.Predicate;
  * Base class for every Mystical Bees species: a real Productive Bees bee (its hives, cages, centrifuge, genes and
  * breeding work on it unchanged), with its values read from data/mysticalbees/mb_species/<name>.json.
  */
-public abstract class MysticalBee extends ProductiveBee {
+public class MysticalBee extends ProductiveBee {
     /** Where our bees can live: every beehive plus our own wild nests (data/mysticalbees/tags/blocks/bee_homes.json). */
     public static final TagKey<Block> HOMES = TagKey.create(Registries.BLOCK, new ResourceLocation("mysticalbees", "bee_homes"));
 
     private String flowerId;
     private TagKey<Block> flowerKey;
 
-    protected MysticalBee(EntityType<? extends Bee> type, Level level) {
+    public MysticalBee(EntityType<? extends Bee> type, Level level) {
         super(type, level);
         // Productive Bees' home search reads this field directly, so set it here as its own SolitaryBee does
-        this.beehiveInterests = poi -> poi.is(PoiTypeTags.BEE_HOME) || poi.is(MeadowNest.POI.getKey());
+        this.beehiveInterests = poi -> poi.is(PoiTypeTags.BEE_HOME) || WildNest.isWildNest(poi);
     }
 
     @Override
@@ -41,8 +41,10 @@ public abstract class MysticalBee extends ProductiveBee {
         this.goalSelector.addGoal(4, new HiveTendGoal(this));   // tends crops from the hive's list when the species does
     }
 
-    /** The species file's id, for example mysticalbees:meadow_bee. */
-    public abstract String speciesId();
+    /** The species file's id, which is this bee's entity type id, for example mysticalbees:meadow_bee. */
+    public String speciesId() {
+        return net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).toString();
+    }
 
     /** This species' data, or null before the data has loaded (only on a client). */
     public SpeciesData species() {
@@ -87,6 +89,9 @@ public abstract class MysticalBee extends ProductiveBee {
             flowerKey = TagKey.create(Registries.BLOCK, new ResourceLocation(d.flowerTag()));
             flowerId = d.flowerTag();
         }
-        return state.is(flowerKey);
+        if (state.is(flowerKey)) return true;
+        for (String b : d.flowerBlocks())   // existing blocks that also count (owner, 20 Dec)
+            if (net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString().equals(b)) return true;
+        return false;
     }
 }

@@ -15,11 +15,19 @@ import java.util.Set;
  *   "flower": "minecraft:flowers",     // a block tag: the bee's home flowers
  *   "primary_color": "#f2d677", "secondary_color": "#7c5d9e",
  *   "genes": { "productivity": 0 },    // optional starting values for Productive Bees' genes
- *   "tends_crops": true, "tend_radius": 6 }
+ *   "tends_crops": true, "tend_radius": 6,
+ *   "job": "tend_crops",               // optional: the bee's job in the world (see JOBS)
+ *   "flower_blocks": ["minecraft:ice"], // optional: existing blocks that also count as its flower
+ *   "comb": "mysticalbees:meadow_comb" } // optional: the comb its hive makes
  * </pre>
  */
 public record SpeciesData(String id, Climate climate, String flowerTag, int primaryColor, int secondaryColor,
-                          Map<String, Integer> startingGenes, boolean tendsCrops, int tendRadius) {
+                          Map<String, Integer> startingGenes, boolean tendsCrops, int tendRadius,
+                          String job, List<String> flowerBlocks, String comb) {
+
+    /** The jobs a species can have; each is a small goal or handler in species/jobs. "none" means no job. */
+    public static final Set<String> JOBS = Set.of("none", "tend_crops", "spread_bloom", "ripen_vines", "powder_snow",
+            "storm_hive", "storm_guard");
 
     public enum Climate { COLD, MILD, HOT }
 
@@ -54,12 +62,24 @@ public record SpeciesData(String id, Climate climate, String flowerTag, int prim
                 genes.put(name, n.intValue());
             }
         }
-        boolean tends = Boolean.TRUE.equals(m.get("tends_crops"));
+        String job = m.get("job") instanceof String j ? j : (Boolean.TRUE.equals(m.get("tends_crops")) ? "tend_crops" : "none");
+        if (!JOBS.contains(job)) throw new IllegalArgumentException(id + ": unknown job " + job + " (use " + JOBS + ")");
+        List<String> blocks = new ArrayList<>();
+        if (m.get("flower_blocks") != null) {
+            if (!(m.get("flower_blocks") instanceof List<?> l)) throw new IllegalArgumentException(id + ": flower_blocks must be a list");
+            for (Object o : l) {
+                if (!(o instanceof String b) || !b.matches("[a-z0-9_.-]+:[a-z0-9_./-]+"))
+                    throw new IllegalArgumentException(id + ": flower_blocks entries must be block ids like minecraft:ice, not " + o);
+                blocks.add(b);
+            }
+        }
+        String comb = m.get("comb") instanceof String cb ? cb : "";
+        boolean tends = job.equals("tend_crops");
         int radius = m.get("tend_radius") instanceof Number n ? n.intValue() : (tends ? 6 : 0);
         if (radius < 0 || radius > MAX_TEND_RADIUS)
             throw new IllegalArgumentException(id + ": tend_radius must be 0 to " + MAX_TEND_RADIUS + ", not " + radius);
         return new SpeciesData(id, c, flower, color(m, "primary_color", id), color(m, "secondary_color", id),
-                Map.copyOf(genes), tends, radius);
+                Map.copyOf(genes), tends, radius, job, List.copyOf(blocks), comb);
     }
 
     private static String str(Map<?, ?> m, String key, String id, String fallback) {

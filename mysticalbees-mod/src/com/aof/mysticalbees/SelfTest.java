@@ -154,7 +154,7 @@ public final class SelfTest {
         check(cy.jdkdigital.productivebees.compat.jei.ingredients.BeeIngredientFactory.getOrCreateList().containsKey("mysticalbees:meadow_bee"),
                 "Productive Bees lists the Meadow Bee as one of its bees", "not in BeeIngredientFactory's list");
 
-        com.aof.mysticalbees.species.MeadowBee bee = type.create(level);
+        com.aof.mysticalbees.species.MysticalBee bee = type.create(level);
         if (bee == null) { bad("A Meadow Bee can be made"); return; }
         bee.moveTo(origin.getX() + 0.5, origin.getY() + 1, origin.getZ() + 0.5, 0, 0);
         level.addFreshEntity(bee);   // Productive Bees gives new bees their genes as they join the world
@@ -167,7 +167,7 @@ public final class SelfTest {
         net.minecraft.world.item.ItemStack cage = new net.minecraft.world.item.ItemStack(cy.jdkdigital.productivebees.init.ModItems.BEE_CAGE.get());
         cy.jdkdigital.productivebees.common.item.BeeCage.captureEntity(bee, cage);
         net.minecraft.world.entity.animal.Bee back = cy.jdkdigital.productivebees.common.item.BeeCage.getEntityFromStack(cage, level, true);
-        check(back instanceof com.aof.mysticalbees.species.MeadowBee mb
+        check(back instanceof com.aof.mysticalbees.species.MysticalBee mb
                         && mb.getAttributeValue(cy.jdkdigital.productivebees.util.BeeAttributes.PRODUCTIVITY) == 2,
                 "A caged Meadow Bee comes back as a Meadow Bee with its genes", "came back as " + back);
 
@@ -203,8 +203,8 @@ public final class SelfTest {
 
         // the Meadow Nest: a Productive Bees nest for three, that the Bumblezone treats as a hive
         BlockPos nestPos = origin.offset(18, 6, 6);
-        set(nestPos, com.aof.mysticalbees.nests.MeadowNest.BLOCK.get().defaultBlockState());
-        if (level.getBlockEntity(nestPos) instanceof com.aof.mysticalbees.nests.MeadowNestBlockEntity nest) {
+        set(nestPos, com.aof.mysticalbees.nests.WildNest.MEADOW.block().get().defaultBlockState());
+        if (level.getBlockEntity(nestPos) instanceof com.aof.mysticalbees.nests.WildNestBlockEntity nest) {
             // Productive Bees only refills an empty nest, so ask while it is still empty
             check(nest.canRepopulate() == level.getBiome(nestPos).is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME,
                             new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "has_meadow_nest"))),

@@ -10,14 +10,28 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-/** Our bee entity types. Each is tagged minecraft:beehive_inhabitors, which is how Productive Bees finds its own special bees. */
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Our bee entity types, one per species file. Each is tagged minecraft:beehive_inhabitors, which is how Productive Bees
+ * finds its own special bees. The species comes from the type's id, so every species shares the MysticalBee class.
+ */
 public final class MBEntities {
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, MysticalBees.MODID);
+    /** Every species registered here, in order. */
+    public static final List<RegistryObject<EntityType<MysticalBee>>> ALL = new ArrayList<>();
+
+    public static final RegistryObject<EntityType<MysticalBee>> MEADOW_BEE = bee("meadow_bee");
 
     /** Same size and tracking range as Productive Bees' hive bees. */
-    public static final RegistryObject<EntityType<MeadowBee>> MEADOW_BEE = ENTITIES.register("meadow_bee",
-            () -> EntityType.Builder.<MeadowBee>of(MeadowBee::new, MobCategory.CREATURE).sized(0.7F, 0.6F).setTrackingRange(8)
-                    .build(MysticalBees.MODID + ":meadow_bee"));
+    public static RegistryObject<EntityType<MysticalBee>> bee(String path) {
+        RegistryObject<EntityType<MysticalBee>> o = ENTITIES.register(path,
+                () -> EntityType.Builder.<MysticalBee>of(MysticalBee::new, MobCategory.CREATURE).sized(0.7F, 0.6F).setTrackingRange(8)
+                        .build(MysticalBees.MODID + ":" + path));
+        ALL.add(o);
+        return o;
+    }
 
     public static void register(IEventBus bus) {
         ENTITIES.register(bus);
@@ -25,7 +39,7 @@ public final class MBEntities {
     }
 
     private static void attributes(EntityAttributeCreationEvent e) {
-        e.put(MEADOW_BEE.get(), Bee.createAttributes().build());
+        for (RegistryObject<EntityType<MysticalBee>> o : ALL) e.put(o.get(), Bee.createAttributes().build());
     }
 
     private MBEntities() {}

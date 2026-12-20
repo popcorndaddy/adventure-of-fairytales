@@ -43,6 +43,20 @@ public class SpeciesDataTest {
         String farRadius = err("x:y", "{\"climate\":\"mild\",\"flower\":\"minecraft:flowers\",\"tends_crops\":true,\"tend_radius\":40}");
         ok("a tending radius above 32 is refused", farRadius != null && farRadius.contains("tend_radius"), farRadius);
 
+        ok("the Meadow file names its job: tend_crops", "tend_crops".equals(d.job()), d.job());
+
+        SpeciesData frost = SpeciesData.parse("x:frost", "{\"climate\":\"cold\",\"flower\":\"mysticalbees:frost_bloom_flowers\","
+                + "\"flower_blocks\":[\"minecraft:ice\",\"minecraft:snow_block\"],\"job\":\"powder_snow\",\"comb\":\"mysticalbees:frost_comb\"}");
+        ok("parses a job name, extra flower blocks and the comb", "powder_snow".equals(frost.job())
+                && frost.flowerBlocks().equals(java.util.List.of("minecraft:ice", "minecraft:snow_block"))
+                && "mysticalbees:frost_comb".equals(frost.comb()), frost);
+
+        String badJob = err("x:y", "{\"climate\":\"mild\",\"flower\":\"minecraft:flowers\",\"job\":\"dance\"}");
+        ok("an unknown job is refused and the message names the job field", badJob != null && badJob.contains("job"), badJob);
+
+        String badBlock = err("x:y", "{\"climate\":\"mild\",\"flower\":\"minecraft:flowers\",\"flower_blocks\":[\"Ice\"]}");
+        ok("a flower block that isn't a block id is refused", badBlock != null && badBlock.contains("flower_blocks"), badBlock);
+
         System.out.println(passes + "/" + (passes + fails) + " passed");
         if (fails > 0) System.exit(1);
     }
