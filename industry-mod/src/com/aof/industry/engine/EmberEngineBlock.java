@@ -29,8 +29,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** The Ember Engine (owner, 20 Dec: "like the water wheel but for fuel"). No screen: right-click with fuel to stoke it, with
- *  an empty hand to take the fuel back. LIT while it burns. */
+/** The Ember Engine (owner, 20 Dec: "like the water wheel but for fuel"). Right-click for its one fuel slot. LIT while
+ *  it burns. */
 public class EmberEngineBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
@@ -48,14 +48,11 @@ public class EmberEngineBlock extends BaseEntityBlock {
         return createTickerHelper(t, Registry.EMBER_ENGINE_BE.get(), l.isClientSide ? EmberEngineBlockEntity::clientTick : EmberEngineBlockEntity::serverTick);
     }
     @Override public InteractionResult use(BlockState s, Level l, BlockPos p, Player player, InteractionHand hand, BlockHitResult hit) {
-        ItemStack held = player.getItemInHand(hand);
-        if (!(l.getBlockEntity(p) instanceof EmberEngineBlockEntity be)) return InteractionResult.PASS;
-        if (held.isEmpty() ? hand != InteractionHand.MAIN_HAND || be.fuel().isEmpty() : MachineBlockEntity.burnTime(held) <= 0 || held.hasCraftingRemainingItem()) return InteractionResult.PASS;
-        if (!l.isClientSide) { if (held.isEmpty()) be.takeFuel(player); else be.stoke(player, held); }
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp && l.getBlockEntity(p) instanceof EmberEngineBlockEntity be) net.minecraftforge.network.NetworkHooks.openScreen(sp, be, p);
         return InteractionResult.sidedSuccess(l.isClientSide);
     }
     @Override public void onRemove(BlockState s, Level l, BlockPos p, BlockState now, boolean moving) {
-        if (!s.is(now.getBlock()) && l.getBlockEntity(p) instanceof EmberEngineBlockEntity be) { be.untieAll(); popResource(l, p, be.fuel()); }
+        if (!s.is(now.getBlock()) && l.getBlockEntity(p) instanceof EmberEngineBlockEntity be) popResource(l, p, be.fuel());
         super.onRemove(s, l, p, now, moving);
     }
 }

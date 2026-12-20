@@ -92,6 +92,8 @@ public final class Registry {
             () -> BlockEntityType.Builder.of(com.aof.industry.heat.EmberBoilerBlockEntity::new, EMBER_BOILER.get()).build(null));
     public static final RegistryObject<MenuType<com.aof.industry.heat.BoilerMenu>> BOILER_MENU = MENUS.register("ember_boiler",
             () -> IForgeMenuType.create(com.aof.industry.heat.BoilerMenu::new));
+    public static final RegistryObject<MenuType<com.aof.industry.engine.EngineMenu>> ENGINE_MENU = MENUS.register("ember_engine",
+            () -> IForgeMenuType.create(com.aof.industry.engine.EngineMenu::new));
     public static final RegistryObject<Block> HEAT_PIPE = block("brass_heat_pipe", () -> new com.aof.industry.heat.HeatPipeBlock(
             BlockBehaviour.Properties.of().strength(2f, 6f).sound(net.minecraft.world.level.block.SoundType.COPPER).noOcclusion()
                     .lightLevel(s -> s.getValue(com.aof.industry.heat.HeatPipeBlock.HOT) ? 4 : 0)));

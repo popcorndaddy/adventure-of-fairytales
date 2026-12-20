@@ -30,6 +30,7 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
     private final List<BlockPos> machines = new ArrayList<>();
     private Set<BlockPos> pipes = new HashSet<>(), hotPipes = new HashSet<>();
     private int rescan, heating;
+    private double using;
     /** When each machine last had work, and how long it's kept warm afterwards. */
     private final java.util.Map<BlockPos, Long> lastWork = new java.util.HashMap<>();
     private static final int COOL_TICKS = 40;
@@ -50,6 +51,17 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
     @Override protected void work(double amount) {}
     @Override protected boolean hasInputs() { return !machines.isEmpty(); }
     @Override protected boolean takeIngredients(net.minecraftforge.items.IItemHandler src) { return false; }
+
+    /** What it burns for all its machines together, and their items between them. */
+    @Override public com.aof.industry.power.PowerReading power() {
+        double perTick = 0, cost = HeatNet.SHARED * Upgrade.fuelRate(0, upgrades(Upgrade.EFFICIENCY)), spent = 0; boolean waiting = false;
+        for (BlockPos p : machines) if (level.getBlockEntity(p) instanceof MachineBlockEntity m) {
+            double t = m.ticksEach(1);
+            if (t > 0) { waiting = true; perTick += 1 / t; spent += Upgrade.fuelRate(m.upgrades(Upgrade.SPEED), m.upgrades(Upgrade.EFFICIENCY)) * cost; }
+        }
+        var s = heating > 0 ? com.aof.industry.power.PowerReading.State.BURNING : waiting && fuelLeft() <= 0 ? com.aof.industry.power.PowerReading.State.EMPTY : com.aof.industry.power.PowerReading.State.IDLE;
+        return new com.aof.industry.power.PowerReading(fuelLeft(), fuelFull(), using * 20, perTick <= 0 ? 0 : spent / perTick, s);
+    }
 
     /** Which machines it heats (refreshed every second). */
     private void scan() {
@@ -89,7 +101,7 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
             }
         }
         boolean wasLit = getBlockState().getValue(MachineBlock.LIT);
-        heating = 0;
+        heating = 0; using = 0;
         if (!want.isEmpty()) {
             if (burnLeft <= 0 && total > 0) {
                 ItemStack fuel = items.get(FUEL);
@@ -101,7 +113,8 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
                 }
             }
             if (burnLeft > 0) {
-                burnLeft = Math.max(0, burnLeft - HeatNet.cost(demand) * Upgrade.fuelRate(0, upgrades(Upgrade.EFFICIENCY)));
+                using = HeatNet.cost(demand) * Upgrade.fuelRate(0, upgrades(Upgrade.EFFICIENCY));
+                burnLeft = Math.max(0, burnLeft - using);
                 for (MachineBlockEntity m : want) m.heat(3);
                 heating = want.size();
             }

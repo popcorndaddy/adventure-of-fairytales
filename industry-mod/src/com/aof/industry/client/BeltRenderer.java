@@ -28,13 +28,13 @@ import org.joml.Vector3f;
 final class BeltRenderer {
     private BeltRenderer() {}
     static final ResourceLocation PULLEY = new ResourceLocation("aof_industry", "block/belt_pulley"), BRACKET = new ResourceLocation("aof_industry", "block/belt_bracket"),
-            BRACKET_TOP = new ResourceLocation("aof_industry", "block/belt_bracket_top"), FORK_BAR = new ResourceLocation("aof_industry", "block/belt_fork_bar"),
+            FORK_BAR = new ResourceLocation("aof_industry", "block/belt_fork_bar"),
             FORK_ARM = new ResourceLocation("aof_industry", "block/belt_fork_arm"), FORK_ARM_TALL = new ResourceLocation("aof_industry", "block/belt_fork_arm_tall");
     private static final RenderType LEATHER = RenderType.entityCutoutNoCull(new ResourceLocation("aof_industry", "textures/entity/drive_belt.png"));
     private static final double R = Belts.RADIUS, HALF = 1 / 16.0, THICK = 0.25 / 16, GEAR = 3;
 
     /** Draws the belts {@code node} looks after. {@code wheel} turns them; null when nothing does. */
-    static void render(BeltNode node, com.aof.industry.belt.Turner wheel, float pt, PoseStack ps, MultiBufferSource buf, int overlay) {
+    static void render(BeltNode node, com.aof.industry.wheel.WaterWheelBlockEntity wheel, float pt, PoseStack ps, MultiBufferSource buf, int overlay) {
         Level level = node.getLevel(); BlockPos o = node.getBlockPos(); double time = level.getGameTime() + pt;
         double angle = wheel == null ? 0 : wheel.prevAngle + (wheel.angle - wheel.prevAngle) * pt, speed = wheel == null ? 0 : wheel.speed;
         Vec3 facing = wheel == null ? new Vec3(0, 0, 1) : Vec3.atLowerCornerOf(wheel.front().getNormal());
@@ -59,7 +59,7 @@ final class BeltRenderer {
         Post(net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context c) {}
         @Override public void render(BeltPostBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
             if (be.getLevel() == null) return;
-            com.aof.industry.belt.Turner w = be.wheel() != null && be.getLevel().getBlockEntity(be.wheel()) instanceof com.aof.industry.belt.Turner x ? x : null;
+            com.aof.industry.wheel.WaterWheelBlockEntity w = be.wheel() != null && be.getLevel().getBlockEntity(be.wheel()) instanceof com.aof.industry.wheel.WaterWheelBlockEntity x ? x : null;
             if (be.getBlockState().getValue(com.aof.industry.belt.BeltPostBlock.HEAD)) forks(be, ps, buf, light, overlay);
             BeltRenderer.render(be, w, pt, ps, buf, overlay);
         }
@@ -98,7 +98,7 @@ final class BeltRenderer {
         ps.translate(at.x, at.y, at.z);
         ps.mulPose(new Quaternionf().rotationTo(new Vector3f(0, 0, -1), out.step()));
         ps.translate(-0.5, -0.5, -0.5);
-        MachineRenderers.model(ps, buf, out == Direction.UP ? BRACKET_TOP : BRACKET, state, light, overlay);
+        MachineRenderers.model(ps, buf, BRACKET, state, light, overlay);
         ps.popPose();
         }
         ps.pushPose();                                            // drawn facing north, so its axle starts along z

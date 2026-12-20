@@ -12,6 +12,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
+import com.aof.industry.wheel.WaterWheelBlockEntity;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -22,9 +23,8 @@ import java.util.Set;
 /** The rules for Drive Belts: what they can join, how far they reach, where they run and what a wheel is turning. */
 public final class Belts {
     private Belts() {}
-    /** From the middle of a block to a pulley standing off it: half a block and 4 pixels, or 10 on top of a machine so a belt
-     *  running down to a wheel clears the machine's edge. Pulleys side by side are 5 pixels apart (they're 4 wide). */
-    private static final double REACH = 0.75, REACH_TOP = 0.5 + 10 / 16.0;
+    /** From the middle of a block to a pulley standing off it: half a block and 4 pixels. Pulleys side by side are 5 pixels apart (they're 4 wide). */
+    private static final double REACH = 0.75;
     public static final double STEP = 5 / 16.0, RADIUS = 3 / 16.0;
     /** A post's first pulley is this high; belts going a different way get their own fork above it. */
     public static final double FORK = 14 / 16.0, TIER = 1;
@@ -37,15 +37,15 @@ public final class Belts {
     public record Path(Vec3 from, Vec3 to, Direction fromOut, Direction toOut, Vec3 axle) { public double length() { return from.distanceTo(to); } }
 
     public static boolean machine(BlockGetter l, BlockPos p) { return l.getBlockEntity(p) instanceof MachineBlockEntity m && m.acceptsRotation(); }
-    /** Whether there's something on this face for a pulley to bolt on (wheels, engines and posts have their own). */
+    /** Whether there's something on this face for a pulley to bolt on (wheels and posts have their own). */
     public static boolean grips(BlockGetter l, End e) { return !(l.getBlockEntity(e.pos) instanceof MachineBlockEntity m) || m.takesBelt(e.face); }
     public static boolean node(BlockGetter l, BlockPos p) { return l.getBlockEntity(p) instanceof BeltNode && (!(l.getBlockState(p).getBlock() instanceof BeltPostBlock) || l.getBlockState(p).getValue(BeltPostBlock.HEAD)); }
     public static boolean canTie(BlockGetter l, BlockPos p) { return node(l, p) || machine(l, p); }
 
     private static Vec3 middle(BlockGetter l, End e) {
-        if (l.getBlockEntity(e.pos) instanceof Turner t) return t.axle();
+        if (l.getBlockEntity(e.pos) instanceof WaterWheelBlockEntity) return Vec3.atCenterOf(e.pos);
         if (node(l, e.pos)) return new Vec3(e.pos.getX() + 0.5, e.pos.getY() + FORK, e.pos.getZ() + 0.5);
-        return Vec3.atCenterOf(e.pos).relative(e.face, e.face == Direction.UP ? REACH_TOP : REACH);
+        return Vec3.atCenterOf(e.pos).relative(e.face, REACH);
     }
 
     public static Path path(BlockGetter l, End a, End b) { return path(l, a, middle(l, b), b); }
@@ -56,7 +56,7 @@ public final class Belts {
         return new Path(from.add(shift(l, a, ao, axle, b)), b == null ? to : to.add(shift(l, b, bo, axle, a)), ao, bo, axle);
     }
     private static Direction arm(BlockGetter l, End e, Vec3 towards) {
-        if (l.getBlockEntity(e.pos) instanceof Turner t) {
+        if (l.getBlockEntity(e.pos) instanceof WaterWheelBlockEntity t) {
             Direction f = t.front();
             return towards.dot(Vec3.atLowerCornerOf(f.getNormal())) >= 0 ? f : f.getOpposite();
         }
@@ -168,7 +168,7 @@ public final class Belts {
         while (!q.isEmpty() && n.nodes.size() < MAX_NODES) {
             BlockPos p = q.poll();
             if (!level.isLoaded(p) || !(level.getBlockEntity(p) instanceof BeltNode b)) continue;
-            n.nodes.add(p); if (b instanceof Turner) n.wheels++;
+            n.nodes.add(p); if (b instanceof WaterWheelBlockEntity) n.wheels++;
             for (BeltNode.Link l : b.links()) if (l.face() != null) n.machines.add(new End(l.pos(), l.face())); else if (seen.add(l.pos())) q.add(l.pos());
         }
         return n;

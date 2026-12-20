@@ -38,8 +38,7 @@ if __name__ == '__main__':
     for i, t in enumerate(('', 'iron_', 'emberbrass_', 'moonsilver_')): s = Scene(R, 17, (430, 470), (8, 8.5, 8), 30, 28); press(s, tier=t, metal='plate', rgb=(BRASS, (.8, .8, .82), BRASS, SILVER)[i]); T.paste(s.image(), (430 * i, 0))
     s = Scene(R, 12, (430, 430), (8, 12, 8), 32, 22); press(s, shape='gear', metal='gear', wheel=False)          # the crank turns the screw
     up = lambda p: (p[0], 16 + 16 - p[2], p[1]); put(s, 'hand_crank', up); put(s, 'hand_crank_arm', up); T.paste(s.image(), (0, 470))
-    s = Scene(R, 11, (430, 430), (8, 15, 8), 32, 18); press(s, metal='plate', wheel=False)                           # a belt's pulley on top
-    put(s, 'belt_bracket_top', lambda p: (p[0], 26 + 8 - p[2], p[1])); put(s, 'belt_pulley', shift(0, 18, 0)); T.paste(s.image(), (430, 470))
+    s = Scene(R, 9, (430, 430), (16, 8, 8), 24, 24); press(s, metal='plate'); engine(s, shift(16, 0, 0), a=110); T.paste(s.image(), (430, 470))     # standing next to it is all it takes
     for i, n in enumerate(('wire_shape', 'moonsilver_wire', 'moonsilver_spool', 'moonsilver_spring', 'gear_shape')): im = Image.open(f'{A}/textures/item/{n}.png').convert('RGBA'); b = im.resize((160, 160), 0); T.paste(b, (880 + 168 * i, 520), b); b = im.resize((48, 48), 0); T.paste(b, (936 + 168 * i, 720), b)
     T.save(OUT + '/press_tiers.png')
     if len(sys.argv) > 4:
@@ -51,8 +50,6 @@ if __name__ == '__main__':
             return 1 - ease(min(1, (i - 13) / 10))
         for k, (shape, done, floor) in enumerate(((None, 'plate', 5.5), ('gear', 'gear', 6.05))):
             for i in range(40):
-                F = Image.new('RGB', (1000, 480), (139, 139, 139))
-                s = Scene(R, 17, (500, 480), (8, 8.5, 8), 32, 22); engine(s, a=(i + 40 * k) * 9); F.paste(s.image(), (0, 0))
                 c = i - 8; m = None if i < 3 or i > 36 else done if c >= 9 else 'ingot'
-                s = Scene(R, 17, (500, 480), (8, 8.5, 8), 28, 32); press(s, shape=shape, metal=m, drop=(stroke(c) if c >= 0 else 0) * (10 - floor)); F.paste(s.image(), (500, 0)); fr.append(F.quantize(160))
+                s = Scene(R, 15, (760, 480), (16, 8, 8), 24, 24); engine(s, shift(16, 0, 0), a=(i + 40 * k) * 9); press(s, shape=shape, metal=m, drop=(stroke(c) if c >= 0 else 0) * (10 - floor)); fr.append(s.image().quantize(160))
         fr[0].save(OUT + '/press_engine_moving.gif', save_all=True, append_images=fr[1:], duration=80, loop=0)

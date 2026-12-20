@@ -98,8 +98,8 @@ ENTRIES = [
              f"the finished parts, or the metal back.$(br2)On its own it makes {I('plates')}.", "How It Works"),
         craft("mechanical_press", "hand_crank", t="Iron plates come from the anvil."),
         text(f"The press needs something to turn it. Start with a {I('Hand Crank')} on top: hold right-click and it "
-             f"stamps.$(br2)Later, run a {I('Drive Belt')} to it from a {I('Water Wheel')}, which needs no fuel, or an "
-             f"{I('Ember Engine')}, which burns fuel and is twice as fast.", "Turning It"),
+             f"stamps.$(br2)Later, run a {I('Drive Belt')} to its back from a {I('Water Wheel')}, which needs no fuel, or stand "
+             f"an {I('Ember Engine')} next to it, which burns fuel and is twice as fast.", "Turning It"),
         text(f"Hoppers: metal in the top or sides, parts out of the bottom. The wrench can change any side.$(br2)Each "
              f"better tier is crafted around the one before it. The Iron-bound, Emberbrass and Moonsilver presses make 3, 5 "
              f"and 7 parts per stroke.", "Hoppers and Tiers"),

@@ -18,6 +18,7 @@ public final class ClientSetup {
             MenuScreens.register(Registry.SORTING_CRATE_MENU.get(), CrateScreen::new);
             MenuScreens.register(Registry.POUCH_MENU.get(), PouchScreen::new);
             MenuScreens.register(Registry.BOILER_MENU.get(), BoilerScreen::new);
+            MenuScreens.register(Registry.ENGINE_MENU.get(), EngineScreen::new);
             MenuScreens.register(Registry.CRUCIBLE_MENU.get(), CrucibleScreen::new);
             MenuScreens.register(Registry.CRUSHER_MENU.get(), OreScreen::new);
             MenuScreens.register(Registry.SIFTER_MENU.get(), OreScreen::new);
@@ -44,7 +45,7 @@ public final class ClientSetup {
             e.register(WaterWheelRenderer.WHEEL);
             e.register(BeltRenderer.PULLEY);
             for (var m : new net.minecraft.resources.ResourceLocation[]{CrucibleRenderer.POT, CrucibleRenderer.MELT, CrucibleRenderer.FLOW, CrucibleRenderer.STREAM, CrucibleRenderer.CAST}) e.register(m);
-            for (var m : new net.minecraft.resources.ResourceLocation[]{BeltRenderer.BRACKET, BeltRenderer.BRACKET_TOP, BeltRenderer.FORK_BAR, BeltRenderer.FORK_ARM, BeltRenderer.FORK_ARM_TALL}) e.register(m);
+            for (var m : new net.minecraft.resources.ResourceLocation[]{BeltRenderer.BRACKET, BeltRenderer.FORK_BAR, BeltRenderer.FORK_ARM, BeltRenderer.FORK_ARM_TALL}) e.register(m);
             for (var m : OreRenderers.MODELS) e.register(m);
             e.register(MachineRenderers.SMELTER_GEAR);
             for (String c : new String[]{"sorting_crate", "iron_sorting_crate", "emberbrass_sorting_crate", "moonsilver_sorting_crate"})

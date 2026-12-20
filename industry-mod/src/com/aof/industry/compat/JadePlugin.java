@@ -13,10 +13,42 @@ import snownee.jade.api.IWailaPlugin;
 import snownee.jade.api.WailaPlugin;
 import snownee.jade.api.config.IPluginConfig;
 
-/** Jade (only loaded when Jade is): "Channel: Red / Blue" on a tuned Moonsilver crate. */
+/** Jade (only loaded when Jade is): "Channel: Red / Blue" on a tuned Moonsilver crate, and the fuel reading on machines. */
 @WailaPlugin
 public final class JadePlugin implements IWailaPlugin {
-    @Override public void registerClient(IWailaClientRegistration r) { r.registerBlockComponent(Channel.INSTANCE, SortingCrateBlock.class); }
+    @Override public void register(snownee.jade.api.IWailaCommonRegistration r) {
+        r.registerBlockDataProvider(Power.INSTANCE, com.aof.industry.machine.MachineBlockEntity.class);
+        r.registerBlockDataProvider(Power.INSTANCE, com.aof.industry.engine.EmberEngineBlockEntity.class);
+    }
+    @Override public void registerClient(IWailaClientRegistration r) {
+        r.registerBlockComponent(Channel.INSTANCE, SortingCrateBlock.class);
+        r.registerBlockComponent(Power.INSTANCE, com.aof.industry.machine.MachineBlock.class);
+        r.registerBlockComponent(Power.INSTANCE, com.aof.industry.engine.EmberEngineBlock.class);
+    }
+
+    /** Fuel left, what it's burning and what each item takes. A press has no fuel of its own, so it says what an engine would use. */
+    enum Power implements IBlockComponentProvider, snownee.jade.api.IServerDataProvider<BlockAccessor> {
+        INSTANCE;
+        @Override public void appendServerData(net.minecraft.nbt.CompoundTag t, BlockAccessor a) {
+            if (a.getBlockEntity() instanceof com.aof.industry.power.PowerReading.Source s) t.putIntArray("AofPower", s.power().pack());
+            if (a.getBlockEntity() instanceof com.aof.industry.machine.MechanicalPressBlockEntity m) t.putDouble("AofEngine", m.ticksEach(com.aof.industry.ServerConfig.ENGINE_SPEED.get()));
+        }
+        @Override public void appendTooltip(ITooltip t, BlockAccessor a, IPluginConfig c) {
+            var d = a.getServerData();
+            if (!d.contains("AofPower")) return;
+            int[] v = d.getIntArray("AofPower"); if (v.length != com.aof.industry.power.PowerReading.SIZE) return;
+            var data = new net.minecraft.world.inventory.SimpleContainerData(v.length); for (int i = 0; i < v.length; i++) data.set(i, v[i]);
+            var p = com.aof.industry.power.PowerReading.read(data);
+            t.add(Component.translatable(p.state().key()).withStyle(p.state() == com.aof.industry.power.PowerReading.State.EMPTY && !d.contains("AofEngine") ? ChatFormatting.RED : ChatFormatting.GOLD));
+            if (d.contains("AofEngine")) {
+                if (d.getDouble("AofEngine") > 0) t.add(Component.translatable("tooltip.aof_industry.power.engine", com.aof.industry.power.PowerReading.number(d.getDouble("AofEngine"))));
+                return;
+            }
+            t.add(Component.translatable("tooltip.aof_industry.power.left", com.aof.industry.power.PowerReading.number(p.left()), com.aof.industry.power.PowerReading.number(p.perSecond())));
+            if (p.each() > 0) t.add(Component.translatable("tooltip.aof_industry.power.each", com.aof.industry.power.PowerReading.number(p.each()), p.makes()));
+        }
+        @Override public ResourceLocation getUid() { return new ResourceLocation("aof_industry", "power"); }
+    }
 
     enum Channel implements IBlockComponentProvider {
         INSTANCE;

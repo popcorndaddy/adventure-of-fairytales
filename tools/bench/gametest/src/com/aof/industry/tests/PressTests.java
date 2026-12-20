@@ -25,7 +25,7 @@ import static com.aof.industry.machine.MechanicalPressBlockEntity.*;
 
 /** The press with no screen, its shape plates, and the Ember Engine (owner, 20 Dec). */
 public class PressTests {
-    private static final BlockPos AT = new BlockPos(3, 2, 3), ENGINE = new BlockPos(3, 2, 6);
+    private static final BlockPos AT = new BlockPos(3, 2, 3), ENGINE = new BlockPos(3, 2, 4);
     private static void is(boolean ok, String what) { if (!ok) throw new GameTestAssertException(what); }
     private static MechanicalPressBlockEntity press(GameTestHelper h) { h.setBlock(AT, Registry.MECHANICAL_PRESS.get()); return (MechanicalPressBlockEntity) h.getBlockEntity(AT); }
     /** Right-click {@code at} with this in hand; returns what's left in the hand. */
@@ -98,7 +98,7 @@ public class PressTests {
         Player who = h.makeMockPlayer(); var l = h.getLevel();
         h.setBlock(AT, Registry.MECHANICAL_PRESS.get().defaultBlockState().setValue(MachineBlock.FACING, Direction.NORTH));
         for (Direction d : Direction.values()) is(crank(d).canSurvive(l, h.absolutePos(AT.relative(d))) == (d == Direction.UP), "a press's crank on " + d);
-        for (Direction d : Direction.values()) is(Belts.grips(l, new Belts.End(h.absolutePos(AT), d)) == (d == Direction.UP || d == Direction.SOUTH), "a press's belt on " + d);
+        for (Direction d : Direction.values()) is(Belts.grips(l, new Belts.End(h.absolutePos(AT), d)) == (d == Direction.SOUTH), "a press's belt on " + d);
         h.setBlock(AT, Registry.CRUSHER.get().defaultBlockState().setValue(MachineBlock.FACING, Direction.NORTH));
         for (Direction d : Direction.values()) is(crank(d).canSurvive(l, h.absolutePos(AT.relative(d))) == (d == Direction.EAST || d == Direction.WEST || d == Direction.SOUTH), "a crusher's crank on " + d);
         h.setBlock(AT, Registry.MECHANICAL_PRESS.get()); var p = (MechanicalPressBlockEntity) h.getBlockEntity(AT); p.setItem(IN, new ItemStack(Items.IRON_INGOT));
@@ -110,8 +110,6 @@ public class PressTests {
     private static EmberEngineBlockEntity engine(GameTestHelper h) {
         h.setBlock(AT, Registry.MECHANICAL_PRESS.get().defaultBlockState().setValue(MachineBlock.FACING, Direction.NORTH));
         h.setBlock(ENGINE, Registry.EMBER_ENGINE.get().defaultBlockState().setValue(EmberEngineBlock.FACING, Direction.EAST));
-        var a = new Belts.End(h.absolutePos(ENGINE), Direction.UP); var b = new Belts.End(h.absolutePos(AT), Direction.UP);
-        String why = Belts.problem(h.getLevel(), a, b); is(why == null, "the belt didn't fit: " + why); Belts.tie(h.getLevel(), a, b, 3);
         return (EmberEngineBlockEntity) h.getBlockEntity(ENGINE);
     }
     private static int burn(EmberEngineBlockEntity e) { return e.saveWithoutMetadata().getInt("BurnLeft"); }
@@ -119,18 +117,18 @@ public class PressTests {
     @InGame(ticks = 400)
     public static void theEngineTurnsAPressTwiceAsFast(GameTestHelper h) {
         var e = engine(h); var p = (MechanicalPressBlockEntity) h.getBlockEntity(AT); Player who = h.makeMockPlayer();
-        is(click(h, who, ENGINE, new ItemStack(Items.COAL, 2), false).isEmpty() && e.fuel().getCount() == 2, "coal should go in: " + e.fuel());
+        e.container().setItem(0, new ItemStack(Items.COAL, 2));
         h.runAfterDelay(40, () -> { is(!e.lit() && e.fuel().getCount() == 2, "nothing to press, so it shouldn't burn"); p.setItem(IN, new ItemStack(Items.IRON_INGOT, 2)); });
         h.runAfterDelay(95, () -> is(e.lit() && p.finished().isEmpty(), "lit, and not done yet: " + e.lit() + p.finished()));
         h.runAfterDelay(125, () -> is(p.finished().getCount() == 1, "a plate takes about 67 ticks: " + p.finished()));
         h.runAfterDelay(200, () -> { is(p.finished().getCount() == 2, "two plates: " + p.finished()); is(!e.lit(), "still burning with nothing to do"); int left = burn(e); is(left > 1600 - 170 && left < 1600 - 120, "two plates should burn about 140 of 1600, left " + left);
-            h.runAfterDelay(60, () -> { is(burn(e) == left && e.fuel().getCount() == 1, "fuel went on burning"); is(!click(h, who, ENGINE, ItemStack.EMPTY, false).isEmpty() || has(who, Items.COAL) == 1, "an empty hand should take the coal back"); is(e.fuel().isEmpty(), "coal left in it"); who.discard(); h.succeed(); }); });
+            h.runAfterDelay(60, () -> { is(burn(e) == left && e.fuel().getCount() == 1, "fuel went on burning"); who.discard(); h.succeed(); }); });
     }
 
     @InGame(ticks = 200)
     public static void anEmptyEngineTurnsNothing(GameTestHelper h) {
         var e = engine(h); var p = (MechanicalPressBlockEntity) h.getBlockEntity(AT); p.setItem(IN, new ItemStack(Items.IRON_INGOT));
-        h.runAfterDelay(150, () -> { is(!p.isTurning() && p.finished().isEmpty() && !e.lit(), "it ran with no fuel"); h.setBlock(ENGINE, Blocks.AIR); h.assertItemEntityCountIs(Registry.DRIVE_BELT.get(), ENGINE, 5, 3); h.succeed(); });
+        h.runAfterDelay(150, () -> { is(!p.isTurning() && p.finished().isEmpty() && !e.lit(), "it ran with no fuel"); h.setBlock(ENGINE, Blocks.AIR); h.succeed(); });
     }
 
     @InGame(ticks = 200)
@@ -139,5 +137,57 @@ public class PressTests {
         h.setBlock(AT.west(), Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.EAST)); ((Container) h.getBlockEntity(AT.west())).setItem(0, new ItemStack(Items.IRON_INGOT)); ((Container) h.getBlockEntity(AT.west())).setItem(1, new ItemStack(Items.DIRT));
         h.setBlock(AT.below(), Blocks.HOPPER);
         h.runAfterDelay(150, () -> { is(((Container) h.getBlockEntity(AT.below())).countItem(Registry.IRON_PLATE.get()) == 1, "a plate should come out below"); is(((Container) h.getBlockEntity(AT.west())).countItem(Items.DIRT) == 1, "dirt went in"); h.succeed(); });
+    }
+
+    /** It turns everything it touches, a Crusher as well, and nothing a block away. */
+    @InGame(ticks = 300)
+    public static void theEngineTurnsWhatItTouches(GameTestHelper h) {
+        var e = engine(h); var p = (MechanicalPressBlockEntity) h.getBlockEntity(AT); e.container().setItem(0, new ItemStack(Items.COAL));
+        BlockPos above = ENGINE.above(), far = new BlockPos(3, 2, 6); BlockPos[] near = {ENGINE.east(), ENGINE.west(), above, ENGINE.below()};
+        for (BlockPos b : near) h.setBlock(b, Registry.MECHANICAL_PRESS.get()); h.setBlock(far, Registry.MECHANICAL_PRESS.get());
+        h.setBlock(ENGINE.east(), Registry.CRUSHER.get()); ((com.aof.industry.machine.MachineBlockEntity) h.getBlockEntity(ENGINE.east())).setItem(0, new ItemStack(Items.RAW_IRON));
+        p.setItem(IN, new ItemStack(Items.IRON_INGOT, 4)); ((MechanicalPressBlockEntity) h.getBlockEntity(far)).setItem(IN, new ItemStack(Items.IRON_INGOT));
+        for (BlockPos b : new BlockPos[]{ENGINE.west(), above, ENGINE.below()}) ((MechanicalPressBlockEntity) h.getBlockEntity(b)).setItem(IN, new ItemStack(Items.IRON_INGOT));
+        h.runAfterDelay(110, () -> {
+            is(e.lit() && p.finished().getCount() >= 1, "the press in front: " + p.finished());
+            for (BlockPos b : new BlockPos[]{ENGINE.west(), above, ENGINE.below()}) is(((MechanicalPressBlockEntity) h.getBlockEntity(b)).finished().getCount() == 1, "no plate at " + b);
+            is(((com.aof.industry.machine.MachineBlockEntity) h.getBlockEntity(ENGINE.east())).isTurning(), "the crusher should turn");
+            is(!((MechanicalPressBlockEntity) h.getBlockEntity(far)).isTurning(), "a press it doesn't touch turned"); h.succeed();
+        });
+    }
+
+    /** Any furnace fuel: Ember Charge burns as long as it does in a furnace, and a lava bucket leaves its bucket, which a hopper may take. */
+    @InGame(ticks = 200)
+    public static void theEngineBurnsAnyFuel(GameTestHelper h) {
+        var e = engine(h); var p = (MechanicalPressBlockEntity) h.getBlockEntity(AT); Player who = h.makeMockPlayer();
+        var menu = e.createMenu(1, who.getInventory(), who); is(menu.slots.size() == 37, "one slot and the player's own: " + menu.slots.size());
+        var slot = menu.slots.get(0); is(slot.mayPlace(new ItemStack(Registry.EMBER_CHARGE.get())) && slot.mayPlace(new ItemStack(Items.OAK_PLANKS)) && slot.mayPlace(new ItemStack(Items.LAVA_BUCKET)) && !slot.mayPlace(new ItemStack(Items.DIRT)) && !slot.mayPlace(new ItemStack(Registry.EMBER_DUST.get())), "what the slot takes");
+        who.getInventory().setItem(9, new ItemStack(Registry.EMBER_CHARGE.get(), 3)); menu.quickMoveStack(who, 1); is(e.fuel().is(Registry.EMBER_CHARGE.get()) && e.fuel().getCount() == 3, "shift-click should fill it: " + e.fuel()); who.discard();
+        var hopper = e.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER, Direction.DOWN).resolve().orElseThrow(); is(hopper.extractItem(0, 64, true).isEmpty(), "a hopper must not take the fuel back out");
+        p.setItem(IN, new ItemStack(Items.IRON_INGOT, 3));
+        h.runAfterDelay(30, () -> { is(e.lit() && burn(e) > 23900 && e.fuel().getCount() == 2, "Ember Charge should last 24000 ticks: " + burn(e)); var t = e.saveWithoutMetadata(); t.putInt("BurnLeft", 0); e.load(t); e.container().setItem(0, new ItemStack(Items.LAVA_BUCKET)); });
+        h.runAfterDelay(60, () -> { is(e.lit() && burn(e) > 19900 && e.fuel().is(Items.BUCKET) && hopper.extractItem(0, 1, true).is(Items.BUCKET), "lava should leave a bucket: " + e.fuel() + burn(e)); h.succeed(); });
+    }
+
+    /** The fuel panel's numbers against what really happens: an engine turning a press, and a smelter on its own fire. */
+    @InGame(ticks = 500)
+    public static void theFuelPanelTellsTheTruth(GameTestHelper h) {
+        var e = engine(h); var p = (MechanicalPressBlockEntity) h.getBlockEntity(AT); e.container().setItem(0, new ItemStack(Items.COAL, 4)); p.setItem(IN, new ItemStack(Items.IRON_INGOT, 3));
+        BlockPos at = new BlockPos(0, 2, 0); h.setBlock(at, Registry.HEARTH_SMELTER.get()); var s = (com.aof.industry.machine.HearthSmelterBlockEntity) h.getBlockEntity(at);
+        s.setItem(0, new ItemStack(Items.RAW_IRON, 2)); s.setItem(com.aof.industry.machine.HearthSmelterBlockEntity.FUEL, new ItemStack(Items.COAL, 2)); s.setItem(com.aof.industry.machine.HearthSmelterBlockEntity.UPG + 1, new ItemStack(Registry.EFFICIENCY_UPGRADE.get()));
+        double[] first = new double[4];
+        h.runAfterDelay(20, () -> {
+            var r = com.aof.industry.power.PowerReading.read(sent(e)); is(r.left() > 6300 && r.left() <= 6400 && r.perSecond() == 20 && r.state() == com.aof.industry.power.PowerReading.State.BURNING, "engine: " + r);
+            var q = com.aof.industry.power.PowerReading.read(sent(s)); is(Math.abs(q.each() - 160) < 0.2 && Math.abs(q.perSecond() - 16) < 0.2 && q.makes() == 19, "smelter: " + q);
+            first[0] = r.left(); first[1] = r.each(); first[2] = q.left(); first[3] = q.each(); is(p.power().state() == com.aof.industry.power.PowerReading.State.TURNED, "press: " + p.power());
+        });
+        h.runAfterDelay(450, () -> {
+            double engineUsed = 6400 - e.power().left(), smelterUsed = 3200 - s.power().left();
+            is(p.finished().getCount() == 3 && Math.abs(engineUsed - 3 * first[1]) < 25, "3 plates took " + engineUsed + ", the panel said " + first[1] + " each");
+            is(s.getItem(com.aof.industry.machine.HearthSmelterBlockEntity.OUT).getCount() == 2 && s.isBurning(), "smelted " + s.getItem(7)); is(e.power().state() == com.aof.industry.power.PowerReading.State.IDLE && e.power().makes() == -1, "idle: " + e.power()); h.succeed();
+        });
+    }
+    private static net.minecraft.world.inventory.ContainerData sent(com.aof.industry.power.PowerReading.Source s) {       // as the client gets it: shorts
+        var d = com.aof.industry.power.PowerReading.send(s); var c = new net.minecraft.world.inventory.SimpleContainerData(d.getCount()); for (int i = 0; i < d.getCount(); i++) c.set(i, (short) d.get(i)); return c;
     }
 }

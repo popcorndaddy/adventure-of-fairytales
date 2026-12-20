@@ -139,10 +139,10 @@ public class OreTests {
     @InGame(ticks = 100)
     public static void brushingTurnsUpFinds(GameTestHelper h) {
         h.setBlock(AT, Registry.SIFTING_TABLE.get()); var t = (SiftingTableBlockEntity) h.getBlockEntity(AT); Player p = player(h, ItemStack.EMPTY);
-        double was = ServerConfig.SIFT_FINDS.get(); ServerConfig.SIFT_FINDS.set(1.0);
-        try { t.lay(new ItemStack(Registry.CRUSHED_IRON.get(), 8), false); ItemStack b = new ItemStack(Items.BRUSH); for (int i = 0; i < 8; i++) t.stroke(p, b); } finally { ServerConfig.SIFT_FINDS.set(was); }
+        var seen = new StringBuilder(); double was = ServerConfig.SIFT_FINDS.get(); ServerConfig.SIFT_FINDS.set(1.0);
+        try { t.lay(new ItemStack(Registry.CRUSHED_IRON.get(), 8), false); ItemStack b = new ItemStack(Items.BRUSH); for (int i = 0; i < 8; i++) { t.stroke(p, b); seen.append(ServerConfig.SIFT_FINDS.get()).append(" "); } } finally { ServerConfig.SIFT_FINDS.set(was); }
         int finds = 0; for (ItemEntity e : h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(AT)).inflate(3))) if (e.getItem().is(SiftingTableBlockEntity.FINDS)) finds += e.getItem().getCount();
-        is(finds == 8, "a find for every ore at 100%: " + finds); p.discard(); h.succeed();
+        is(finds == 8, "a find for every ore at 100%: " + finds + "; chance seen " + seen + "; around " + h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(AT)).inflate(3)).stream().map(x -> x.getItem().toString()).toList()); p.discard(); h.succeed();
     }
 
     /** Raw ore in a barrel, crusher, pipe, sifter: nuggets at the end with nobody touching it. */

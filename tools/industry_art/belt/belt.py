@@ -43,14 +43,6 @@ def bracket():
             (part([7, 7, 8], [9, 9, 11], east='stem3', west='stem3', up='stem3u', down='stem3u', north='stem2'), 0)]
 G.pop('stem'); G.update({'stem3': ["433", "322"], 'stem3u': ["43", "43", "32"], 'stem2': ["43", "32"]})
 
-STEM8 = ["43", "32", "43", "32", "43", "43", "32", "43", "43", "32", "32"]
-G.update({'stem8': STEM8, 'stem8u': [r[0] + r[1] for r in STEM8]})
-def bracket_top():
-    """On top of a machine: the same arm, 10 pixels tall."""
-    return [(part([5, 5, 17], [11, 11, 18], north='plate', south='plate', east='plate_s', west='plate_s', up='plate_u', down='plate_u'), 0),
-            (part([7, 7, 8], [9, 9, 17], east='stem8h', west='stem8h', up='stem8', down='stem8', north='stem2'), 0)]
-G['stem8h'] = ["43434343332", "32323232221"]; del G['stem8u']
-
 def fork_bar():
     """One pulley's share of the fork: 5 pixels of base bar, 7 pixels under the axle."""
     return [(part([7, 0, 5.5], [9, 1, 10.5], east='bar_s', west='bar_s', up='bar_u', down='bar_u'), 0)]
@@ -94,7 +86,7 @@ def write(A):
     im, at = pack(G, 32); im.save(f'{A}/textures/block/drive_belt_parts.png')
     M = lambda els, **k: model(els, at, 'aof_industry:block/drive_belt_parts', 'minecraft:block/oak_planks', **k)
     save(f'{A}/models/block/belt_pulley.json', M(pulley())); save(f'{A}/models/block/belt_bracket.json', M(bracket()))
-    save(f'{A}/models/block/belt_bracket_top.json', M(bracket_top())); save(f'{A}/models/block/belt_fork_bar.json', M(fork_bar()))
+    save(f'{A}/models/block/belt_fork_bar.json', M(fork_bar()))
     save(f'{A}/models/block/belt_fork_arm.json', M(fork_arm(False))); save(f'{A}/models/block/belt_fork_arm_tall.json', M(fork_arm(True)))
     save(f'{A}/models/block/belt_post.json', M(post(True))); save(f'{A}/models/block/belt_post_pole.json', M(post(False)))
     save(f'{A}/models/item/belt_post.json', M(post(True) + [(up(p), a) for p, a in pulley() + fork_bar()] + [(up(p, dz), a) for dz in (-3, 3) for p, a in fork_arm(False)]))

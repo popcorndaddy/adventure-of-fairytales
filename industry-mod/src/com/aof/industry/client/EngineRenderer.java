@@ -12,7 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** The Ember Engine's moving parts: the flywheel sets everything, the beam and both rods follow it. Same linkage as
- *  tools/industry_art/engine/preview.py. Its belts are drawn by BeltRenderer. */
+ *  tools/industry_art/engine/preview.py. */
 public final class EngineRenderer implements BlockEntityRenderer<EmberEngineBlockEntity> {
     private static ResourceLocation id(String s) { return new ResourceLocation("aof_industry", "block/ember_engine_" + s); }
     static final ResourceLocation WHEEL = id("wheel"), BEAM = id("beam"), ROD = id("rod"), COAL = id("coal"), EMBERS = id("embers");
@@ -45,7 +45,6 @@ public final class EngineRenderer implements BlockEntityRenderer<EmberEngineBloc
             ps.popPose();
         }
         ps.popPose();
-        BeltRenderer.render(be, be, pt, ps, buf, overlay);
     }
     /** The rod, one pixel long as drawn, stretched from one joint to the other. */
     private static void rod(PoseStack ps, MultiBufferSource buf, BlockState st, double ax, double ay, double bx, double by, double z, int light, int overlay) {
@@ -54,6 +53,5 @@ public final class EngineRenderer implements BlockEntityRenderer<EmberEngineBloc
         MachineRenderers.model(ps, buf, ROD, st, light, overlay);
         ps.popPose();
     }
-    @Override public boolean shouldRenderOffScreen(EmberEngineBlockEntity be) { return !be.links().isEmpty(); }
     @Override public int getViewDistance() { return 96; }
 }

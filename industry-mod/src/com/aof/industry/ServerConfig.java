@@ -70,7 +70,7 @@ public final class ServerConfig {
                 .defineInRange("createMinimumSpeed", 4.0, 1.0, 256.0);
         BELT_LENGTH = b.comment("The longest a Drive Belt can stretch, in blocks. A longer run needs a Belt Post.")
                 .defineInRange("beltLength", 5, 1, 32);
-        BELTS_PER_WHEEL = b.comment("How many machines one Water Wheel or Ember Engine can turn.")
+        BELTS_PER_WHEEL = b.comment("How many machines one Water Wheel can turn.")
                 .defineInRange("machinesPerWheel", 4, 1, 16);
         b.pop();
         b.push("itemPipes");

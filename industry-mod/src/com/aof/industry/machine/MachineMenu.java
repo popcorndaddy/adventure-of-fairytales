@@ -17,7 +17,7 @@ public abstract class MachineMenu extends AbstractContainerMenu {
     /** Upgrade slots sit in the Upgrades tab on the screen's left edge, as on the crate screen. */
     public static final int PANEL_SLOT_X = com.aof.industry.crate.CrateMenu.TAB_SLOT_X + 1, PANEL_SLOT_Y = com.aof.industry.crate.CrateMenu.TAB_SLOT_Y + 1, PANEL_STEP = 18;
     protected final Container machine;
-    protected final ContainerData data;
+    protected final ContainerData data, power;
     protected int playerStart;
     protected final List<UpgradeSlot> upgradeSlots = new ArrayList<>();
 
@@ -26,7 +26,12 @@ public abstract class MachineMenu extends AbstractContainerMenu {
         this.machine = machine;
         this.data = data;
         addDataSlots(data);
+        power = machine instanceof com.aof.industry.power.PowerReading.Source s ? com.aof.industry.power.PowerReading.send(s) : new net.minecraft.world.inventory.SimpleContainerData(com.aof.industry.power.PowerReading.SIZE);
+        addDataSlots(power);
     }
+
+    /** What the fuel panel shows. */
+    public com.aof.industry.power.PowerReading power() { return com.aof.industry.power.PowerReading.read(power); }
 
     protected void addUpgradeSlots(int firstSlot, Upgrade... kinds) {
         for (int i = 0; i < kinds.length; i++) {

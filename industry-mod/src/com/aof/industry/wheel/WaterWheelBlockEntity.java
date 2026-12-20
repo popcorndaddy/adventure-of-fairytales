@@ -21,10 +21,15 @@ import java.util.List;
 
 /** The wheel and its Drive Belts. Both sides read the water themselves, so only the
  *  belts are saved and sent. The wheel turns every machine its belts lead to, through any Belt Posts. */
-public class WaterWheelBlockEntity extends com.aof.industry.belt.Turner {
+public class WaterWheelBlockEntity extends com.aof.industry.belt.BeltNode {
     private int check, turn;
+    /** Client only: the wheel's angle and speed, in degrees. The angle keeps counting, so belts geared to it never jump. */
+    public double angle, prevAngle, speed;
 
     public WaterWheelBlockEntity(BlockPos pos, BlockState state) { super(Registry.WATER_WHEEL_BE.get(), pos, state); }
+
+    /** The end nearest whoever placed it; its axle runs front to back. */
+    public Direction front() { return getBlockState().getValue(WaterWheelBlock.FACING); }
 
     /** 1 clockwise, -1 the other way (seen from in front), 0 when no moving water reaches it. */
     private static int readWater(Level level, BlockPos pos, Direction out) {

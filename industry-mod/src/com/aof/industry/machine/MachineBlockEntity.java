@@ -25,7 +25,7 @@ import net.minecraftforge.items.ItemHandlerHelper;
  * Shared machine core: a vanilla-style container (so hoppers, pipes and commands work), a fire-box that burns any
  * furnace fuel, and the upgrade panel's counts. Subclasses define their slots and their work.
  */
-public abstract class MachineBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, com.aof.industry.wrench.Wrenchable {
+public abstract class MachineBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, com.aof.industry.wrench.Wrenchable, com.aof.industry.power.PowerReading.Source {
     // ---- faces set with the Artificer's Wrench (Both, In, Out, Closed), in world directions ----
     private com.aof.industry.wrench.Faces faces = new com.aof.industry.wrench.Faces();
     @Override public com.aof.industry.wrench.Faces faces() { return faces; }
@@ -64,6 +64,24 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
     protected abstract boolean hasWork();
     /** Advance the work by {@code amount} units (1 = one vanilla tick at base speed). */
     protected abstract void work(double amount);
+
+    // ---- the fuel panel ----
+    /** Units of work one finished item takes right now, or 0 with nothing to make. */
+    protected double unitsEach() { return 0; }
+    /** Ticks one finished item takes when driven at {@code speed}, or 0 with nothing to make. */
+    public double ticksEach(double speed) { double u = unitsEach(); return u <= 0 ? 0 : u / (workRate() * speed); }
+    /** Everything in the fuel slot and the fire, in ticks of burning. */
+    protected double fuelLeft() { return burnLeft + (fuelSlot() < 0 ? 0 : (double) burnTime(items.get(fuelSlot())) * items.get(fuelSlot()).getCount()); }
+    protected double fuelFull() {
+        ItemStack f = fuelSlot() < 0 ? ItemStack.EMPTY : items.get(fuelSlot()); int t = burnTime(f);
+        return t > 0 ? Math.max(burnLeft, 0) + (double) t * f.getMaxStackSize() : Math.max(burnTotal, burnLeft);
+    }
+    @Override public com.aof.industry.power.PowerReading power() {
+        double rate = Upgrade.fuelRate(upgrades(Upgrade.SPEED), upgrades(Upgrade.EFFICIENCY)), each = ticksEach(1) * rate;
+        var s = drive == Drive.FIRE ? com.aof.industry.power.PowerReading.State.BURNING : drive == Drive.HEAT ? com.aof.industry.power.PowerReading.State.HEATED : drive == Drive.TURN ? com.aof.industry.power.PowerReading.State.TURNED
+                : each > 0 && fuelLeft() <= 0 ? com.aof.industry.power.PowerReading.State.EMPTY : com.aof.industry.power.PowerReading.State.IDLE;
+        return new com.aof.industry.power.PowerReading(fuelLeft(), fuelFull(), drive == Drive.FIRE ? rate * 20 : 0, each, s);
+    }
 
     public int upgrades(Upgrade u) {
         int s = upgradeSlot(u);

@@ -56,9 +56,9 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
     public MechanicalPressBlockEntity(BlockPos pos, BlockState state) { super(Registry.MECHANICAL_PRESS_BE.get(), pos, state, SIZE); }
     @Override public boolean acceptsRotation() { return true; }
     @Override public boolean acceptsHeat() { return false; }
-    /** The crank turns the screw, so it goes on top (owner, 20 Dec). A belt's pulley goes there too, or on the back. */
+    /** The crank turns the screw, so it goes on top (owner, 20 Dec). A belt's pulley bolts to the solid back. */
     @Override public boolean takesCrank(Direction face) { return face == Direction.UP; }
-    @Override public boolean takesBelt(Direction face) { return face == Direction.UP || face == getBlockState().getValue(MachineBlock.FACING).getOpposite(); }
+    @Override public boolean takesBelt(Direction face) { return face == getBlockState().getValue(MachineBlock.FACING).getOpposite(); }
 
     // ---- by hand ----
     /** Right-click: lay metal, a shape plate or an upgrade on it; an empty hand takes the finished parts, or else the metal
@@ -156,7 +156,7 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
         if (starting || !working || amount != rate) { working = true; rate = amount; syncToClients(); }
         if (progress < time) return;
         PressingRecipe r = current;
-        int batch = BATCH[getBlockState().getBlock() instanceof MachineBlock b ? Math.min(3, b.tier()) : 0];
+        int batch = batch();
         for (int n = 0; n < batch && r.matches(List.of(items.get(IN)), items.get(SHAPE)) && fits(r.result()); n++) {
             items.get(IN).shrink(r.inputs().get(0).count());
             ItemStack out = items.get(OUT);
@@ -165,6 +165,19 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
         }
         progress = 0;
         syncToClients();
+    }
+
+    private int batch() { return BATCH[getBlockState().getBlock() instanceof MachineBlock b ? Math.min(3, b.tier()) : 0]; }
+    /** A stroke presses several at once on the better tiers, as long as there's metal for them. */
+    @Override protected double unitsEach() {
+        if (current == null) return 0;
+        int n = Math.max(1, Math.min(batch(), items.get(IN).getCount() / Math.max(1, current.inputs().get(0).count())));
+        return current.time() / (double) (n * Math.max(1, current.result().getCount()));
+    }
+
+    @Override public com.aof.industry.power.PowerReading power() {
+        com.aof.industry.power.PowerReading r = super.power();
+        return r.state() == com.aof.industry.power.PowerReading.State.EMPTY ? new com.aof.industry.power.PowerReading(0, 0, 0, r.each(), com.aof.industry.power.PowerReading.State.IDLE) : r;
     }
 
     @Override public void serverTick() {

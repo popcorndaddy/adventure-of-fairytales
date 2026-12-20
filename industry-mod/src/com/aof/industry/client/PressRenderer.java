@@ -59,8 +59,7 @@ public final class PressRenderer implements BlockEntityRenderer<MechanicalPressB
         ps.translate(0, -drop * PX, 0);
         MachineRenderers.model(ps, buf, HEAD, st, light, overlay);
         ps.popPose();
-        if (be.getLevel() == null || !be.getLevel().getBlockState(be.getBlockPos().above()).is(Registry.HAND_CRANK.get())
-                && com.aof.industry.belt.Belts.tiedTo(be.getLevel(), be.getBlockPos(), net.minecraft.core.Direction.UP) == null) {      // a crank or a pulley takes the handwheel's place
+        if (be.getLevel() == null || !be.getLevel().getBlockState(be.getBlockPos().above()).is(Registry.HAND_CRANK.get())) {      // a crank takes the handwheel's place
             ps.pushPose();                                              // the screw: it turns as the ram goes up and down
             ps.translate(0.5, 0, 0.5); ps.mulPose(Axis.YP.rotationDegrees((float) (drop * 55))); ps.translate(-0.5, 0, -0.5);
             MachineRenderers.model(ps, buf, WHEEL, st, light, overlay);

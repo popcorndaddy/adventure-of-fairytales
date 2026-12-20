@@ -9,18 +9,22 @@ on 20 Dec ("the rest looks pretty good"), asking for a plate that looks like a p
   empty hand takes off the shape plate, then upgrades. Slots: 0 metal, 1 shape, 2 parts, 3 Speed, 4 Auto-output.
 - **Recipes:** `"die"` is now `"shape"` in `aof_industry:pressing`. Crushing, Ember Charge and Emberbrass left the press. The
   crucible makes Emberbrass at 2 copper + 1 gold + 1 Ember Dust = 2.
-- **Ember Engine** (`engine/`, `client/EngineRenderer`): fuel by hand, hopper or pipe; turns up to 4 machines through Drive Belts
-  at `rotation.engineSpeed` (1.5, against 0.75 for crank, wheel and shaft). Burns only while a machine has work.
-- **Where things hold on** (Colten, 20 Dec: the crank "needs to sit on top", the side "has nothing to grab"; "the pully should be able
-  to sit on top too, the side plate thing looks wrong"): machines say which faces take a crank (`takesCrank`) and a belt
-  (`takesBelt`). Press: crank on top; belt on top or on the back. Crusher: both on its sides and back. A top pulley stands 10
-  pixels up: at 8, a belt down to a wheel rubs on the press.
+- **Ember Engine** (`engine/`, `client/EngineRenderer`): one fuel slot (`EngineMenu`, `EngineScreen`), hopper or pipe; turns every machine it
+  touches, no belts (Colten: the pulley idea "just for the engine" goes; the Water Wheel keeps belts), at `rotation.engineSpeed` (1.5, against 0.75 for crank, wheel and shaft). Burns only while a machine has work. Any furnace fuel;
+  Ember Charge needs nothing special (24,000 ticks) and gets no speed bonus, because tiers and Speed Upgrades do that. A puff of
+  black smoke from the chimney every 3 to 5 seconds.
+- **Where things hold on** (Colten, 20 Dec: the crank "needs to sit on top", the side "has nothing to grab"; a top pulley was
+  built and then dropped: it "looks insanely goofy"): machines say which faces take a crank (`takesCrank`) and a belt
+  (`takesBelt`). Press: crank on top; belt on the back. Crusher: both on its sides and back.
 - **Wire** (Colten, 20 Dec): the press makes bare Moonsilver Wire. A stick above and below it makes a **Moonsilver Wire Spool**,
   which the Speed and Reach Upgrades now need. Springs are still pressed from bare wire.
 - **Icons redrawn as one set** (Colten: they "look awful", "the plate doesn't even match the wire spool"): wire, spool, spring and both
   shape plates, in `tools/industry_art/parts/parts.py`. This replaces his 13 Dec wish to keep the old wire and spring. Each
   shape plate's cut-out is the outline of what it makes.
-- `belt/Turner` is what the wheel and the engine share.
+- **Spring icon** follows Colten's sketch (20 Dec): an open coil on the slant.
+- **Fuel panel** (`power/PowerReading`, `client/MachineScreen`): fuel left, use a second, cost of one finished item, how many more it
+  makes, and the state. Counted in furnace ticks (coal 1,600). Machines say what one item costs with `unitsEach()`. The same reading
+  shows in Jade; a press shows what an item would take from an engine. `tools/industry_art/engine/screen.py` draws the screens.
 - Art: `tools/industry_art/engine/` (`engine.py` writes the models, all four press tiers and the icons; `preview.py` draws them).
 
 ## Before release
@@ -35,8 +39,9 @@ The press is done here, in the crucible's brick, iron and oak family, so please 
 Boiler and Brass Heat Pipe are still yours; the crank now sits next to a much darker press.
 
 ## Tests
-In game 55 (`PressTests`, plus the older ones moved to the Crusher where they needed fuel or heat). Nobody has seen any of it on
-screen in the game.
+In game 58 (`PressTests`, plus the older ones moved to the Crusher where they needed fuel or heat). Nobody has seen any of it on
+screen in the game, and the Jade lines have only been compiled: the test server has no Jade. `brushingTurnsUpFinds` failed once
+(0 finds) in about ten runs on 20 Dec; not explained yet, so it now reports the chance it saw and the items around it.
 
 ## Open
 Whether the Crusher, Sifter and others lose their screens too. Main suggested: try the press in game first, and keep the Hearth

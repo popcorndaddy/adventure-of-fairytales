@@ -83,6 +83,7 @@ public final class AlloyCrucibleBlockEntity extends MachineBlockEntity {
         level.playSound(null, worldPosition, SoundEvents.LAVA_POP, SoundSource.BLOCKS, 0.9f, 0.7f);
         syncToClients();
     }
+    @Override protected double unitsEach() { return current == null ? 0 : current.time() / (double) Math.max(1, current.result().getCount()); }
     @Override protected boolean hasInputs() { return !inputs().stream().allMatch(ItemStack::isEmpty); }
 
     // ---- pouring ----

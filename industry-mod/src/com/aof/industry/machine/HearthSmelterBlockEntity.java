@@ -126,6 +126,13 @@ public final class HearthSmelterBlockEntity extends MachineBlockEntity {
         }
     }
 
+    /** Lanes smelt side by side on one fire, so each item takes its share. */
+    @Override protected double unitsEach() {
+        double perUnit = 0;
+        for (int l = 0; l < lanes(); l++) if (canSmelt(l)) { var r = recipe(items.get(IN + l)).get(); perUnit += r.getResultItem(level.registryAccess()).getCount() / (double) r.getCookingTime(); }
+        return perUnit <= 0 ? 0 : 1 / perUnit;
+    }
+
     @Override public void clientTick() { motion.tickWheel(getBlockState().getValue(MachineBlock.LIT)); }
 
     @Override protected int fuelSlot() { return FUEL; }

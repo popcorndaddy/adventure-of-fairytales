@@ -81,6 +81,7 @@ public abstract class OreMachineBlockEntity extends MachineBlockEntity {
         }
         madeItems(n);
     }
+    @Override protected double unitsEach() { return job == null ? 0 : job.time() / (double) Math.max(1, job.first().getCount()); }
     @Override protected boolean hasInputs() { return !items.get(IN).isEmpty(); }
     @Override protected AnimState stalledState() { return job != null ? AnimState.PAUSE : AnimState.STARVED; }
 
