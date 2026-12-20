@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "tag": "tconstruct:casts/multi_use/gear"
+  },
+  "cooling_time": 120,
+  "fluid": {
+    "amount": 360,
+    "tag": "forge:molten_emberbrass"
+  },
+  "result": "aof_industry:emberbrass_gear"
+}

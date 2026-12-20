@@ -1,0 +1,59 @@
+{
+  "type": "aof_industry:sifting_finds",
+  "ingredient": {
+    "item": "minecraft:gravel"
+  },
+  "nothing": 30,
+  "finds": [
+    {
+      "item": {
+        "item": "minecraft:flint"
+      },
+      "weight": 35
+    },
+    {
+      "item": {
+        "item": "minecraft:iron_nugget"
+      },
+      "weight": 12
+    },
+    {
+      "item": {
+        "tag": "forge:nuggets/copper"
+      },
+      "weight": 8
+    },
+    {
+      "item": {
+        "item": "minecraft:gold_nugget"
+      },
+      "weight": 5
+    },
+    {
+      "item": {
+        "item": "minecraft:wheat_seeds"
+      },
+      "weight": 6
+    },
+    {
+      "item": {
+        "item": "aof_industry:moonsilver_nugget"
+      },
+      "weight": 2
+    },
+    {
+      "item": {
+        "item": "mysticalagriculture:inferium_essence"
+      },
+      "weight": 2,
+      "mod": "mysticalagriculture"
+    },
+    {
+      "item": {
+        "item": "mysticalagriculture:prosperity_shard"
+      },
+      "weight": 1,
+      "mod": "mysticalagriculture"
+    }
+  ]
+}

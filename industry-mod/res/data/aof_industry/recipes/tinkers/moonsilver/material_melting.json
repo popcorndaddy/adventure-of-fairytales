@@ -1,0 +1,15 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "tconstruct:material_melting",
+  "input": "aof_industry:moonsilver",
+  "result": {
+    "amount": 90,
+    "tag": "forge:molten_moonsilver"
+  },
+  "temperature": 800
+}

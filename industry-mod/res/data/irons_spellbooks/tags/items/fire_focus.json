@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "aof_industry:ember_charge",
+      "required": false
+    }
+  ]
+}

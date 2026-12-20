@@ -1,0 +1,13 @@
+{
+  "conditions": [{"type": "forge:mod_loaded", "modid": "ars_nouveau"}],
+  "type": "ars_nouveau:imbuement",
+  "count": 1,
+  "input": {"tag": "forge:gems/source"},
+  "output": "ars_nouveau:fire_essence",
+  "pedestalItems": [
+    {"item": {"item": "aof_industry:ember_dust"}},
+    {"item": {"item": "aof_industry:ember_dust"}},
+    {"item": {"item": "aof_industry:ember_dust"}}
+  ],
+  "source": 2000
+}

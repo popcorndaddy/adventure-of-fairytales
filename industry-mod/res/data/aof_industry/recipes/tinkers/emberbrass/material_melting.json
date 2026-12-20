@@ -1,0 +1,15 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "type": "tconstruct:material_melting",
+  "input": "aof_industry:emberbrass",
+  "result": {
+    "amount": 90,
+    "tag": "forge:molten_emberbrass"
+  },
+  "temperature": 900
+}

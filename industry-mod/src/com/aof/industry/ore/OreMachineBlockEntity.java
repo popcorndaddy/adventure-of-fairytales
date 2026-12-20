@@ -59,7 +59,7 @@ public abstract class OreMachineBlockEntity extends MachineBlockEntity {
         ItemStack o = items.get(slot);
         return s.isEmpty() || o.isEmpty() || ItemStack.isSameItemSameTags(o, s) && o.getCount() + s.getCount() <= o.getMaxStackSize();
     }
-    private boolean room(Job j) { return fits(OUT, j.first()) && (outs < 2 || fits(OUT + 1, j.second())); }
+    protected boolean room(Job j) { return fits(OUT, j.first()) && (outs < 2 || fits(OUT + 1, j.second())); }
 
     @Override protected boolean hasWork() {
         ItemStack in = items.get(IN);

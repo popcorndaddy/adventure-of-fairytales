@@ -221,6 +221,9 @@ public final class Registry {
     public static final RegistryObject<RecipeType<com.aof.industry.ore.SiftingRecipe>> SIFTING = RECIPE_TYPES.register("sifting",
             () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "sifting")));
     public static final RegistryObject<RecipeSerializer<com.aof.industry.ore.SiftingRecipe>> SIFTING_SERIALIZER = SERIALIZERS.register("sifting", com.aof.industry.ore.SiftingRecipe.Serializer::new);
+    public static final RegistryObject<RecipeType<com.aof.industry.ore.SiftingFinds>> SIFTING_FINDS = RECIPE_TYPES.register("sifting_finds",
+            () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "sifting_finds")));
+    public static final RegistryObject<RecipeSerializer<com.aof.industry.ore.SiftingFinds>> SIFTING_FINDS_SERIALIZER = SERIALIZERS.register("sifting_finds", com.aof.industry.ore.SiftingFinds.Serializer::new);
 
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.aof_industry"))
@@ -240,6 +243,7 @@ public final class Registry {
     private static RegistryObject<Item> upgrade(String name, int max) { return ITEMS.register(name, () -> new Item(new Item.Properties().stacksTo(max))); }
 
     public static void init(IEventBus bus) {
+        com.aof.industry.compat.Molten.register(bus);     // before BLOCKS and ITEMS, which carry its blocks and buckets
         BLOCKS.register(bus);
         ITEMS.register(bus);
         BLOCK_ENTITIES.register(bus);

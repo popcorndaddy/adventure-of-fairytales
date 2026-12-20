@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "aof_industry:molten_emberbrass",
+      "required": false
+    },
+    {
+      "id": "aof_industry:flowing_molten_emberbrass",
+      "required": false
+    }
+  ]
+}
