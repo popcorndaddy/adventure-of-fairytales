@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " PG",
+    " P ",
+    "IRI"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/emberbrass"
+    },
+    "G": {
+      "tag": "forge:gears/emberbrass"
+    },
+    "I": {
+      "tag": "forge:plates/iron"
+    },
+    "R": {
+      "item": "minecraft:piston"
+    }
+  },
+  "result": {
+    "item": "aof_industry:transfer_arm"
+  }
+}

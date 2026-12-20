@@ -244,5 +244,7 @@
   "message.aof_industry.filter.flat": "Filters clip onto flat belts only",
   "tooltip.aof_industry.filter.empty": "Filter: empty (lets everything through)",
   "tooltip.aof_industry.filter.allows": "Filter allows:",
-  "jei.aof_industry.info.item_filter": "Clips onto a conveyor belt or an Item Pipe end. Right-click it with an item to add that item (up to 9). Sneak-right-click with an empty hand to remove the last item, or the filter itself when it's empty.\n\nBelt: only listed items enter that belt. At a split, listed items take the filtered way and everything else the other.\nPipe end: Import ends only accept listed items; Output ends only pull listed items.\n\nAn empty filter lets everything through."
+  "jei.aof_industry.info.item_filter": "Clips onto a conveyor belt or an Item Pipe end. Right-click it with an item to add that item (up to 9). Sneak-right-click with an empty hand to remove the last item, or the filter itself when it's empty.\n\nBelt: only listed items enter that belt. At a split, listed items take the filtered way and everything else the other.\nPipe end: Import ends only accept listed items; Output ends only pull listed items.\n\nAn empty filter lets everything through.",
+  "block.aof_industry.transfer_arm": "Transfer Arm",
+  "jei.aof_industry.info.transfer_arm": "Moves items one at a time from the block behind it to the block in front, with no power needed. It faces the way you look when you place it.\n\nWorks with chests, machines, crates, conveyors and pipes. With open air in front, it sets items down on the ground. It waits when the front is full.\n\nClip on an Item Filter to choose what it moves. A redstone signal stops it."
 }

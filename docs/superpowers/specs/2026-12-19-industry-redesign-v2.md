@@ -326,7 +326,9 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
     Look approved 20 Dec ("I like the way that looks a lot"); built in Industry 1.8.0. At a split, named items wait for their way
     while it's only busy, and take the other way only when it's full. An empty filter lets everything through.
   - **Transfer Arm** (owner, 20 Dec): fixed in front and behind (takes from the block behind, gives to the block in front, like an
-    inserter); looks like a jointed Emberbrass arm with a pincer. Animation follows the animation directive.
+    inserter), runs free, one item a swing. Look v4 approved ("It looks good") after "more steampunk and darker" and "use references
+    from other blocks and other mods": designed 32px atlas (blackened iron, aged bronze, gauge, lens claw with hinged jaws, steam piston,
+    copper line). Built in Industry 1.9.0; takes an Item Filter; a redstone signal stops it; open air in front: sets items down.
 - **The Alloy Crucible and Emberbrass move to Ch 3,** because the first gear needs Emberbrass. Steel stays in Ch 5.
 
 ## 10. Already built, and what changes for it

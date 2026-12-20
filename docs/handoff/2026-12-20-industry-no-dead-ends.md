@@ -57,3 +57,14 @@ tie into other mods or our own progression, and he likes items having several us
   `tools/industry_art/filter/filter.py`); Jade lists all the items. JEI info page added.
 - In-game tests 82/82 (new `FilterTests`). Not yet seen in a client.
 - Next: the Transfer Arm (fixed behind to front, jointed Emberbrass arm with pincer); preview its look and animation first.
+
+## 1.9.0: Transfer Arm (Chapter 7)
+- Look went through four previews; v4 approved. Design studied Create's Mechanical Arm and vanilla copper, anvil, blackstone and
+  blast furnace first. Atlas `textures/block/transfer_arm.png` (`tools/industry_art/arm/textures.py`), part models from
+  `tools/industry_art/arm/models.py`, preview `preview.py`, and `ingame_check.py` draws the real models with the renderer's steps.
+- Motion `anim/ArmMotion.java` (beat sheet in its comment, ported from `arm.py`), unit tests `run_arm.sh` (12: no pops, jaws never
+  cross, nothing frozen, the cycle closes). Renderer `client/TransferArmRenderer.java`.
+- Logic `arm/TransferArmBlockEntity.java`: starts only if the block behind has an allowed item the front can take; grips at tick 21,
+  lets go at 38; waits holding it if the front filled up; open air in front: sets it down; redstone stops it. Both sides run the clock.
+- Recipe: Emberbrass plates and gear, iron plates, a piston. In-game tests 88/88 (new `ArmTests`). Not seen in a client yet.
+- Next in Chapter 7: nothing left but the Emberbrass tiers already built; then Chapter 8 (Assembler, Mixing Vat, Reclaimer).

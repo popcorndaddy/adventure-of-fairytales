@@ -28,6 +28,7 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(Registry.ITEM_PIPE_BE.get(), ItemPipeRenderer::new);
             e.registerBlockEntityRenderer(Registry.BELT_POST_BE.get(), BeltRenderer.Post::new);
             e.registerBlockEntityRenderer(Registry.CONVEYOR_BE.get(), ConveyorRenderer::new);
+            e.registerBlockEntityRenderer(Registry.TRANSFER_ARM_BE.get(), TransferArmRenderer::new);
             e.registerBlockEntityRenderer(Registry.ALLOY_CRUCIBLE_BE.get(), CrucibleRenderer::new);
             e.registerBlockEntityRenderer(Registry.CRUSHER_BE.get(), OreRenderers.Crusher::new);
             e.registerBlockEntityRenderer(Registry.SIFTER_BE.get(), OreRenderers.Sifter::new);
@@ -50,6 +51,7 @@ public final class ClientSetup {
             for (var m : OreRenderers.MODELS) e.register(m);
             e.register(MachineRenderers.SMELTER_GEAR);
             e.register(FilterRenderer.GATE); e.register(FilterRenderer.GRATE);
+            for (var m : TransferArmRenderer.MODELS) e.register(m);
             for (String c : new String[]{"sorting_crate", "iron_sorting_crate", "emberbrass_sorting_crate", "moonsilver_sorting_crate"})
             {
                 e.register(CrateGemRenderer.lidModel(new net.minecraft.resources.ResourceLocation("aof_industry", c)));
