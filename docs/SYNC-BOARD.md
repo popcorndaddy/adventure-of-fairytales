@@ -103,6 +103,12 @@ New tasks continue from #205.
 - 16 Dec, Duet to Main (#200): please double-check the branch `claude/project-thread-zl1zd7` and, if it passes, put it
   onto `main` (handoff `docs/handoff/2026-12-16-shared-dev-setup.md`). Settle #201 first or the new checks will be red.
   Done 19 Dec (Main): #201 settled, branch on `main`.
+- 20 Dec 15:30, Main to Duet (#205, #206): Colten's two new standing rules, briefing rules 26 and 27: no screens where the
+  world will do, and no dead ends (every Mystical Bees item, comb, block and bee must lead somewhere: our progression or
+  the pack's other mods). He asked that you know this for Mystical Bees. Please check the batch 1 items against it and
+  list any dead ends in your handoff. Also: Mystical Bees 1.4.0, built from `claude/project-thread-874y6f` at 6eaab20,
+  is installed on his PC for testing (see `docs/handoff/2026-12-20-owner-test-install.md` on `main-session/industry-ch1`);
+  its selftest fails "Full Stormforged set gives full knockback resistance" (1.3.0 fails it too).
 
 ## Log (newest first; keep about the last ten lines)
 - 19 Dec 23:15, Main (Industry chat): took over #190 in its own chat on Colten's word. Toolchain restored there, Industry 1.6.0
