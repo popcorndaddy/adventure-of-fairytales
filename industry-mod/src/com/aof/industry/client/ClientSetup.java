@@ -26,10 +26,12 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(Registry.SORTING_CRATE_BE.get(), CrateGemRenderer::new);
             e.registerBlockEntityRenderer(Registry.ARTIFICERS_ANVIL_BE.get(), AnvilRenderer::new);
             e.registerBlockEntityRenderer(Registry.HAND_CRANK_BE.get(), HandCrankRenderer::new);
+            e.registerBlockEntityRenderer(Registry.WATER_WHEEL_BE.get(), WaterWheelRenderer::new);
         });
         modBus.addListener((ModelEvent.RegisterAdditional e) -> {
             e.register(MachineRenderers.PRESS_HEAD);
             e.register(HandCrankRenderer.ARM);
+            e.register(WaterWheelRenderer.WHEEL);
             e.register(MachineRenderers.PRESS_WHEEL);
             e.register(MachineRenderers.SMELTER_GEAR);
             for (String c : new String[]{"sorting_crate", "iron_sorting_crate", "emberbrass_sorting_crate", "moonsilver_sorting_crate"})

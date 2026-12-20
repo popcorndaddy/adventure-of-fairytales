@@ -32,7 +32,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
     @Override public void facesChanged() {
         setChanged();
         invalidateCaps(); reviveCaps();
-        if (level != null) { level.updateNeighborsAt(worldPosition, getBlockState().getBlock()); syncToClients(); }
+        if (level != null) { level.updateNeighborsAt(worldPosition, getBlockState().getBlock()); syncToClients(); releaseShafts(); }
     }
 
     protected final NonNullList<ItemStack> items;
@@ -78,15 +78,20 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
     /** Client: particles and sounds, called by the block's animateTick. */
     public void animate(BlockState state, net.minecraft.util.RandomSource rand) {}
 
-    // ---- rotation (redesign v2 §3): a Hand Crank now, Create's shafts and our Water Wheel in Stage II ----
+    // ---- rotation (redesign v2 §3): a Hand Crank, our Water Wheel, or a Create shaft running into a face ----
     private int turnTicks;
     /** Machines that can be turned instead of fuelled override this (the press now; Crusher, Vat, Assembler later). */
     public boolean acceptsRotation() { return false; }
     /** True while it's being turned. */
     public boolean isTurning() { return turnTicks > 0; }
+    /** Whether rotation can come in through {@code face}: the machine takes it, its wrench setting lets things in, and
+     *  rotation is switched on. */
+    public boolean canTurnFrom(Direction face) {
+        return acceptsRotation() && face(face).in() && com.aof.industry.ServerConfig.ROTATION.get();
+    }
     /** Something turns this machine through face {@code face} (whose wrench setting must let things in). */
     public boolean turn(Direction face, int ticks) {
-        if (!acceptsRotation() || !face(face).in()) return false;
+        if (!canTurnFrom(face)) return false;
         turnTicks = Math.max(turnTicks, ticks);
         return true;
     }
@@ -95,23 +100,60 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
     private int heatTicks;
     /** Whether a boiler may heat this machine (boilers themselves say no). */
     public boolean acceptsHeat() { return true; }
-    /** Fuel this machine would burn this tick on its own, if it has work and nothing else is driving it; else 0. */
-    public double heatDemand() {
-        if (!acceptsHeat() || isBurning() || turnTicks > 0 || !hasWork()) return 0;
-        return Upgrade.fuelRate(upgrades(Upgrade.SPEED), upgrades(Upgrade.EFFICIENCY));
+    /** Fuel owed for work done on shared heat beyond the per-tick rate (a higher tier's extra items in one stroke). */
+    private double heatDebt;
+    /** Fuel this machine needs from the boiler this tick, if it has work and isn't using something faster; else 0.
+     *  Only the boiler calls this, once a tick: it also hands over what the machine owes. */
+    public double takeHeatDemand() {
+        if (!acceptsHeat() || isBurning() || turnTicks > 0 && turningIsFastest() || !hasWork()) return 0;
+        double d = Upgrade.fuelRate(upgrades(Upgrade.SPEED), upgrades(Upgrade.EFFICIENCY)) + heatDebt;
+        heatDebt = 0;
+        return d;
     }
     /** A boiler heats this machine for {@code ticks} ticks. */
     public void heat(int ticks) { heatTicks = Math.max(heatTicks, ticks); }
     public boolean isHeated() { return heatTicks > 0; }
 
+    /** What did the work this tick. Heat and rotation never add up: the machine uses whichever is faster. */
+    private enum Drive { NONE, FIRE, HEAT, TURN }
+    private Drive drive = Drive.NONE;
+    private static boolean turningIsFastest() { return com.aof.industry.ServerConfig.ROTATION_SPEED.get() >= 1; }
+    /** Whether anything drove the machine this tick (its own fire, a boiler, or rotation). */
+    protected boolean driven() { return drive != Drive.NONE; }
+    /** Pay for extra work in the same stroke: from the firebox, on the boiler's account, or free when turned. */
+    protected boolean payExtra(double fuel) {
+        switch (drive) {
+            case FIRE -> { if (burnLeft < fuel) return false; burnLeft -= fuel; return true; }
+            case HEAT -> { heatDebt += fuel; return true; }
+            case TURN -> { return true; }
+            default -> { return false; }
+        }
+    }
+
+    private int shaftCheck;
+    private static final boolean CREATE = net.minecraftforge.fml.ModList.get().isLoaded("create");
+    /** Create (optional): a turning shaft that runs into one of our faces drives the machine. */
+    private void turnFromShafts() {
+        if (!CREATE || !acceptsRotation() || --shaftCheck > 0) return;
+        shaftCheck = 5;
+        for (Direction d : Direction.values())
+            if (com.aof.industry.compat.CreateShafts.drives(this, d)) turn(d, 8);
+    }
+    /** The machine is gone or its faces changed: shafts next to it stop paying for it. */
+    public void releaseShafts() {
+        if (CREATE && acceptsRotation() && level != null && !level.isClientSide)
+            for (Direction d : Direction.values()) com.aof.industry.compat.CreateShafts.recharge(level, worldPosition.relative(d));
+    }
+
     /** Server tick. Does nothing at all when there is no fuel burning and no work to do. */
     public void serverTick() {
         boolean wasHot = getBlockState().hasProperty(MachineBlock.LIT) && getBlockState().getValue(MachineBlock.LIT);   // the block remembers
         boolean work = hasWork();
-        boolean turning = turnTicks > 0, heated = heatTicks > 0;
+        turnFromShafts();
+        boolean turning = turnTicks > 0, heated = heatTicks > 0, turnFirst = turning && turningIsFastest();
         if (turning) turnTicks--;
         if (heated) heatTicks--;
-        if (!isBurning() && work && !turning && !heated) {
+        if (!isBurning() && work && !turnFirst && !heated) {
             ItemStack fuel = items.get(fuelSlot());
             int t = burnTime(fuel);
             if (t > 0) {
@@ -120,13 +162,17 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
                 else fuel.shrink(1);
             }
         }
+        drive = Drive.NONE;
         if (isBurning()) {
+            drive = work && turnFirst ? Drive.TURN : Drive.FIRE;
             burnLeft = Math.max(0, burnLeft - Upgrade.fuelRate(upgrades(Upgrade.SPEED), upgrades(Upgrade.EFFICIENCY)));
-            if (work) work(workRate());
-        } else if (heated && work) {
+            if (work) work(workRate() * (turnFirst ? com.aof.industry.ServerConfig.ROTATION_SPEED.get() : 1));
+        } else if (heated && work && !turnFirst) {
+            drive = Drive.HEAT;
             work(workRate());                                          // the boiler pays for the fuel
         } else if (turning && work) {
-            work(workRate() * com.aof.industry.anim.CrankMotion.SPEED);   // turned: slower, and no fuel at all
+            drive = Drive.TURN;
+            work(workRate() * com.aof.industry.ServerConfig.ROTATION_SPEED.get());   // turned: slower, and no fuel at all
         }
         if (upgrades(Upgrade.OUTPUT) > 0 && --pushCooldown <= 0) { pushCooldown = 8; pushOutputs(); }
         if (--feedCooldown <= 0) { feedCooldown = 10; feedFromCrates(); }
@@ -176,7 +222,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
             net.minecraftforge.items.IItemHandler src = crate.feedSource();
             var crateFace = crate.face(d.getOpposite());
             boolean moved = false;
-            if (com.aof.industry.wrench.FaceMode.flows(crateFace, face(d))) { moved = takeIngredients(src); moved |= takeFuel(src); }
+            if (com.aof.industry.wrench.FaceMode.flows(crateFace, face(d))) { moved = takeIngredients(src); if (turnTicks <= 0) moved |= takeFuel(src); }
             if (com.aof.industry.wrench.FaceMode.flows(face(d), crateFace)) moved |= returnResults(crate.feedResults());
             if (moved) setChanged();
         }

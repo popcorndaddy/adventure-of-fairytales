@@ -13,6 +13,12 @@ for p in jei:jei- create:create- ftblibrary:ftb-library ftbteams:ftb-teams tcons
   f=$(find "$U" -maxdepth 1 -name "${p##*:}*.jar" | head -1); [ -n "$f" ] || { echo "missing: ${p##*:}*.jar"; continue; }
   java -jar "$ART" --input "$f" --output "$TC/moj/${p%%:*}-moj.jar" --map "$TC/srg2moj.tsrg" "${L[@]}" >/dev/null; echo "ok ${p%%:*}"
 done
+# Create's own libraries ship inside its jar; its classes mention Ponder's
+C=$(find "$U" -maxdepth 1 -name 'create-*.jar' | head -1)
+if [ -n "$C" ]; then
+  mkdir -p "$S/jij"; unzip -qo "$C" 'META-INF/jarjar/[Pp]onder*.jar' -d "$S/jij"
+  java -jar "$ART" --input "$(find "$S/jij" -name '*.jar' | head -1)" --output "$TC/moj/ponder-moj.jar" --map "$TC/srg2moj.tsrg" "${L[@]}" >/dev/null; echo "ok ponder"
+fi
 mkdir -p "$S/org/jetbrains/annotations"
 for a in Nullable NotNull; do
   echo "package org.jetbrains.annotations; public @interface $a { String value() default \"\"; }" > "$S/org/jetbrains/annotations/$a.java"

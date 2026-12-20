@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+[[mods]]
+modId="aof_industry_tests"
+version="1.0.0"
+displayName="Storage and Industry: in-game tests (never shipped)"
+[[dependencies.aof_industry_tests]]
+    modId="aof_industry"
+    mandatory=true
+    versionRange="[1,)"
+    ordering="AFTER"
+    side="BOTH"

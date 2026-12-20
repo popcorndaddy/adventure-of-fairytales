@@ -12,7 +12,6 @@ public final class CrankMotion {
 
     public static final double FULL = 18;          // degrees a tick: one turn a second
     public static final int POWER_TICKS = 10;      // how long one use keeps the machine going
-    public static final double SPEED = 0.75;       // turned work speed against fuelled speed
     public static final int HELD_WINDOW = 5;       // a use within this many ticks means the button is still held
 
     /** Whether the crank is still being held, {@code sinceUse} ticks after the latest use. */

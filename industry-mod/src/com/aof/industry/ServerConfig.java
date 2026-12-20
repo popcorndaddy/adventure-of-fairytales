@@ -20,6 +20,11 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.IntValue ANVIL_POINTS;
     public static final ForgeConfigSpec.BooleanValue ANVIL_BEAT;
 
+    public static final ForgeConfigSpec.BooleanValue ROTATION;
+    public static final ForgeConfigSpec.DoubleValue ROTATION_SPEED;
+    public static final ForgeConfigSpec.DoubleValue CREATE_STRESS;
+    public static final ForgeConfigSpec.DoubleValue CREATE_MIN_SPEED;
+
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
         b.push("crateFeeding");
@@ -41,6 +46,16 @@ public final class ServerConfig {
                 .defineInRange("pointsPerPlate", 6, 1, 64);
         ANVIL_BEAT = b.comment("A strike while the coals glow (every 0.8 seconds) counts double.")
                 .define("beatBonus", true);
+        b.pop();
+        b.push("rotation");
+        ROTATION = b.comment("Machines such as the Mechanical Press can be turned instead of burning fuel: by a Hand Crank, a Water Wheel or a Create shaft.")
+                .define("enabled", true);
+        ROTATION_SPEED = b.comment("How fast a turned machine works, compared with burning fuel (0.75 = 75%). A machine with both uses whichever is faster.")
+                .defineInRange("speed", 0.75, 0.05, 4.0);
+        CREATE_STRESS = b.comment("Create only: the stress each machine puts on the shaft that turns it, in SU per RPM.")
+                .defineInRange("createStress", 4.0, 0.0, 1024.0);
+        CREATE_MIN_SPEED = b.comment("Create only: the slowest shaft that can turn a machine, in RPM. 4 lets every Create power source work, large water wheels included.")
+                .defineInRange("createMinimumSpeed", 4.0, 1.0, 256.0);
         b.pop();
         SPEC = b.build();
     }

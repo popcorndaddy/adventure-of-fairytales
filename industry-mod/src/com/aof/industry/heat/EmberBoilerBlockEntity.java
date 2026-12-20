@@ -30,6 +30,9 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
     private final List<BlockPos> machines = new ArrayList<>();
     private Set<BlockPos> pipes = new HashSet<>(), hotPipes = new HashSet<>();
     private int rescan, heating;
+    /** When each machine last had work, and how long it's kept warm afterwards. */
+    private final java.util.Map<BlockPos, Long> lastWork = new java.util.HashMap<>();
+    private static final int COOL_TICKS = 40;
 
     public final ContainerData data = new ContainerData() {
         @Override public int get(int i) { return switch (i) { case 0 -> burnPermille(); case 1 -> heating; case 2 -> machines.size(); default -> 0; }; }
@@ -65,6 +68,7 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
         HeatNet.Found f = HeatNet.find(worldPosition.asLong(), w, MAX_PIPES, MAX_MACHINES);
         machines.clear();
         for (long m : f.machines()) machines.add(BlockPos.of(m));
+        lastWork.keySet().retainAll(machines);
         pipes = new HashSet<>();
         for (long p : f.pipes()) pipes.add(BlockPos.of(p));
     }
@@ -74,16 +78,20 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
         if (--rescan <= 0) { rescan = 20; scan(); }
         List<MachineBlockEntity> want = new ArrayList<>();
         List<Double> demand = new ArrayList<>();
+        long now = level.getGameTime();
+        double total = 0;
         for (BlockPos p : machines) {
             if (level.getBlockEntity(p) instanceof MachineBlockEntity m) {
-                double d = m.heatDemand();
-                if (d > 0 || m.isHeated()) { want.add(m); demand.add(Math.max(d, 0)); }
+                double d = m.takeHeatDemand();
+                if (d > 0) { lastWork.put(p, now); total += d; }
+                // a machine stays warm for a moment after its last job, so pipes don't flicker between two crafts
+                if (now - lastWork.getOrDefault(p, now - COOL_TICKS) < COOL_TICKS) { want.add(m); demand.add(d); }
             }
         }
         boolean wasLit = getBlockState().getValue(MachineBlock.LIT);
         heating = 0;
         if (!want.isEmpty()) {
-            if (burnLeft <= 0) {
+            if (burnLeft <= 0 && total > 0) {
                 ItemStack fuel = items.get(FUEL);
                 int t = burnTime(fuel);
                 if (t > 0) {

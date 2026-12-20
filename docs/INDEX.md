@@ -88,3 +88,4 @@ The status line at the top of each file is the one to trust.
 | `../PERFORMANCE.md` | Performance notes |
 | `../CREDITS-SOUNDS.md` | Credits for the CC0 sounds |
 | `../tools/bench/README.md` | How to run the bench scenarios |
+| `../tools/bench/gametest/run.sh` | Storage and Industry's automatic in-game tests (setup in its header) |

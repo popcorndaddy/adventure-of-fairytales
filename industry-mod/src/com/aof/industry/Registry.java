@@ -101,6 +101,10 @@ public final class Registry {
             BlockBehaviour.Properties.of().strength(1.5f).sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion()));
     public static final RegistryObject<BlockEntityType<com.aof.industry.crank.HandCrankBlockEntity>> HAND_CRANK_BE = BLOCK_ENTITIES.register("hand_crank",
             () -> BlockEntityType.Builder.of(com.aof.industry.crank.HandCrankBlockEntity::new, HAND_CRANK.get()).build(null));
+    public static final RegistryObject<Block> WATER_WHEEL = block("water_wheel", () -> new com.aof.industry.wheel.WaterWheelBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f, 3.0f).sound(SoundType.WOOD).noOcclusion().forceSolidOn()));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.wheel.WaterWheelBlockEntity>> WATER_WHEEL_BE = BLOCK_ENTITIES.register("water_wheel",
+            () -> BlockEntityType.Builder.of(com.aof.industry.wheel.WaterWheelBlockEntity::new, WATER_WHEEL.get()).build(null));
     public static final RegistryObject<Block> ARTIFICERS_ANVIL = block("artificers_anvil", () -> new com.aof.industry.anvil.ArtificersAnvilBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0f, 1200f).sound(SoundType.ANVIL)
                     .requiresCorrectToolForDrops().noOcclusion().lightLevel(s -> 4)));

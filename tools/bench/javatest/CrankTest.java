@@ -24,7 +24,6 @@ public class CrankTest {
         ok("and stops completely", CrankMotion.next(0.01, false) == 0, CrankMotion.next(0.01, false));
         ok("held means a use in the last 5 ticks (Minecraft repeats a held right-click every 4)", CrankMotion.held(5) && !CrankMotion.held(6), "");
         ok("each use powers the machine for 10 ticks", CrankMotion.POWER_TICKS == 10, CrankMotion.POWER_TICKS);
-        ok("turned machines run at 75% of fuelled speed", Math.abs(CrankMotion.SPEED - 0.75) < 1e-9, CrankMotion.SPEED);
         System.out.println(passes + " passed, " + fails + " failed");
         if (fails > 0) System.exit(1);
     }

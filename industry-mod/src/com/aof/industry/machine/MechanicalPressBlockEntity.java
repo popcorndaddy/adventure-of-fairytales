@@ -125,8 +125,7 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
             PressingRecipe r = current;
             for (int n = 0; n < batch; n++) {
                 if (n > 0) {                                    // extra items: same recipe still matches, and fuel pays for them
-                    if (!r.matches(inputs(), items.get(DIE)) || !fits(r.result()) || burnLeft < perItem) break;
-                    burnLeft -= perItem;
+                    if (!r.matches(inputs(), items.get(DIE)) || !fits(r.result()) || !payExtra(perItem)) break;
                 }
                 pressOnce(r);
             }
@@ -162,9 +161,8 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
     }
 
     @Override public void serverTick() {
-        boolean was = working;
         super.serverTick();
-        if (was && !isBurning() && working) { working = false; syncToClients(); }
+        if (working && !driven()) { working = false; syncToClients(); }
     }
 
     // ---- client animation ----

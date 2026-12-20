@@ -87,11 +87,16 @@ public class MachineBlock extends BaseEntityBlock {
 
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
+        MachineBlockEntity gone = null;
         if (!state.is(newState.getBlock())) {
-            if (level.getBlockEntity(pos) instanceof MachineBlockEntity be) Containers.dropContents(level, pos, be);
+            if (level.getBlockEntity(pos) instanceof MachineBlockEntity be) {
+                Containers.dropContents(level, pos, be);
+                gone = be;
+            }
             level.updateNeighbourForOutputSignal(pos, this);
         }
         super.onRemove(state, level, pos, newState, moving);
+        if (gone != null) gone.releaseShafts();          // after it's gone, so shafts no longer count it
     }
 
     @Override public boolean hasAnalogOutputSignal(BlockState s) { return true; }

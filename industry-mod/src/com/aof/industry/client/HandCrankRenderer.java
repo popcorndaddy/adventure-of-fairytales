@@ -32,7 +32,7 @@ public class HandCrankRenderer implements BlockEntityRenderer<HandCrankBlockEnti
             case DOWN -> ps.mulPose(Axis.XP.rotationDegrees(-90));
             default -> {}
         }
-        ps.mulPose(Axis.ZP.rotationDegrees((float) -angle));    // clockwise, as seen from in front
+        ps.mulPose(Axis.ZP.rotationDegrees((float) angle));    // clockwise, as seen from in front
         ps.translate(-0.5, -0.5, -0.5);
         MachineRenderers.model(ps, buf, ARM, be.getBlockState(), light, overlay);
         ps.popPose();

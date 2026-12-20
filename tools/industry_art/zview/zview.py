@@ -102,10 +102,16 @@ class Scene:
         els, resolve = load_model(path, models_root)
         for e in els:
             lo, hi = e['from'], e['to']
+            er = e.get('rotation')
+            turn = None
+            if er:                                        # an element turned about its own origin (z axis only so far)
+                assert er['axis'] == 'z', er
+                turn = rot_z(er['angle'], er['origin'][0], er['origin'][1])
             for name, f in e['faces'].items():
                 ref = resolve(f['texture'])
                 if textures and ref in textures: ref = textures[ref]
                 cs = corners(name, lo, hi)
+                if turn: cs = [turn(c) for c in cs]
                 if move: cs = [move(c) for c in cs]
                 self.face(cs, self.tex(ref), f.get('uv', default_uv(name, lo, hi)), f.get('rotation', 0), SHADE[name])
 
