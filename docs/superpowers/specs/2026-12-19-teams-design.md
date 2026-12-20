@@ -29,10 +29,11 @@ their new team. Nothing is ever deleted when teams change.
 | Buddies | Story letters and the Adventure Book's boss pages unlock per player | Unlocked for the whole team (FTB Quests already shares its quest progress by team) |
 
 ## Everything new is built this way from the start
-Rune Core and its storage, Core Keys, Assembler recipes and jobs, orders and their pop-ups, Ward sigils, seasoning
+Rune Core and its storage, Core Keys, Assembler recipes and crafts, Ward sigils, seasoning
 ("made by" shows the team), plaques, Resonance blocks, Mystical Bees' breeding records.
 
-## The one thing that stays personal
+## What stays personal
+- **Pop-ups:** only the player who caused them sees them (owner, 19 Dec 21:33).
 - **Your class (path), its ability and cooldown.** It's who your character is, so each teammate picks their own.
   (Owner to confirm.)
 

@@ -22,7 +22,7 @@ never covers them up. The server sends one small packet; the client draws it.
   - **Storage & Industry:** dark iron with brass corners.
   - **Mystical Bees:** honeycomb edge on slate.
 - Text is plain English (`docs/writing-standard.md`). A soft sound plays with it (a page turn for letters, a brass click
-  for orders); both have client settings.
+  for crafting); both have client settings.
 
 ## Where pop-ups replace the text at the bottom or in chat
 A rule keeps it from getting noisy: **pop-ups are for news** (something happened, often somewhere else, and you'd want
@@ -39,7 +39,7 @@ Tome of Rebirth"). **Conversations with buttons stay in chat** (a knight's offer
 | Buddies | You choose a path | Chat line | Pop-up in the path's colour, with its badge |
 | Buddies | Bounty complete; bounty paid | Chat line | Pop-up |
 | Buddies | Your knight falls | Chat line | Pop-up |
-| Industry | An Assembler job or order finishes, or stops for missing items | (new) | Pop-up (redesign v2 §9a) |
+| Industry | An Assembler's craft finishes, or stops for missing items | (new) | Pop-up (redesign v2 §9a) |
 | Industry | A machine reaches a seasoning step | (new) | Pop-up: "Your press is now Seasoned 2" |
 | Industry | A chapter is finished | (new) | Pop-up with the chapter's plaque |
 | Mystical Bees | A new bee species bred for the first time; a first cross succeeds | Nothing | Pop-up |
@@ -48,8 +48,9 @@ Stays as it is: the Wrench's face text, ability cooldowns and "ready" chimes, th
 message, the horn's "can't reach you" line, and every knight conversation with buttons.
 
 ## Who sees them
-The whole team: an order a teammate placed, a letter for the team, a team Leafy learning something (owner, 19 Dec:
-everything is the team's; `2026-12-19-teams-design.md`). A letter written to one player still says who it's for.
+Only the player it's about (owner, 19 Dec 21:33): whoever started the craft, whoever the letter is for, whoever
+corrected Leafy, whoever bred the bee. Teammates still share the things themselves (`2026-12-19-teams-design.md`);
+the pop-up is personal.
 
 ## Settings (client)
 - Pop-ups on or off, per mod, with a fallback to the old text when off.

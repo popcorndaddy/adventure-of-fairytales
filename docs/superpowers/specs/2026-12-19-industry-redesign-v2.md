@@ -15,7 +15,7 @@
 |---|---|
 | Fuel and heat are the main power; rotation optional, a bit slower, never required | **Kept, and made the mod's only power idea.** Stage II's water wheels, windmills, shafts and gearboxes are gone. Rotation is an optional input on compatible machines (Create's shafts, or our Hand Crank and Water Wheel), at 75% speed, using no fuel. |
 | Crates become a searchable storage system; Sophisticated compat matters a lot | **Kept, without another network.** Search grows in two steps (a depot's own crates in Ch 5, everything bound to the Core in Ch 13). The Core reads any inventory, so a whole Sophisticated Storage controller counts as one. |
-| A central Rune Core (floating crystals, spell circles, engraved stone, brass, Runesteel) linking storage, machines and orders | **Kept, with three clear jobs** (§5): storage brain, rune power, work orders. It absorbs four planned blocks. |
+| A central Rune Core (floating crystals, spell circles, engraved stone, brass, Runesteel) linking storage, machines and crafting | **Kept, with three clear jobs** (§5): storage brain, rune power, work orders. It absorbs four planned blocks. |
 | Physical runes from a Rune Table, bound with sneak-right-click, shown on the block, removable | **Kept, called Sigils** so they never clash with Iron's Spells' runes in JEI. Sigils add new behaviour; upgrades stay the numbers. |
 | A Rune Table ritual with floating ingredients and a 3D crafting animation, inspired by Pastel | **Kept, merged with the planned Runic Engraver** (one block). Easy to use: place, strike with your hammer, watch. |
 | Start with ordinary tables, anvils and fuel; then brass and steam; then magical automation; old machines stay useful | **Kept as the five stages** (§2). Old machines stay useful through tiers, upgrades, seasoning and sigil slots. |
@@ -26,9 +26,9 @@
   power system; they learn better ways to make and share heat, then (Stage IV) a way to replace fuel with Resonance.
 - **Don't rebuild what the pack already does well.** Create owns rotation and schematics; Sophisticated Storage owns
   storage blocks and controllers; Ars Nouveau already has a storage lectern; Ender Storage links chests. We work with
-  all of them and add what none has: sorting (Leafy), machines fed by crates, sigils, and orders.
+  all of them and add what none has: sorting (Leafy), machines fed by crates, sigils, and crafting that runs itself.
 - **Pastel-level moments, kept short.** Three ceremonies carry the late game: the Rune Table (Ch 11), awakening the
-  Core (Ch 13) and an order completing (Ch 15). Each is a few seconds, skippable by walking away, and never repeats so
+  Core (Ch 13) and a big craft finishing (Ch 15). Each is a few seconds, skippable by walking away, and never repeats so
   often that it becomes a wait.
 - **Fewer, better blocks.** Cuts and merges in §8 remove about 14 planned blocks that copied other mods or vanilla.
 - **Standalone first.** Forge alone runs the whole mod. Create, Tinkers, Ars, Iron's, Sophisticated, JEI and Jade are
@@ -81,7 +81,7 @@ Ember Dust. The press's Crushing Die gives 2, so the press is the upgrade, not a
 |---|---|---|---|
 | 13. The Core Awakens | Awaken a Rune Core | Rune Core (multiblock), Core Key, Binding sigil, Awakened crate tier, Core search | The awakening: rings unfold, crystals rise, the Core lights every bound block |
 | 14. The Arcane Quarry | Mine a region you chose | Quarry Core and anchors, Surveyor's Rod, Overflow Grate | Floating pickaxes fly out, strike, and bring the ore home |
-| 15. The Whole Workshop | Run several orders across your base at once | Core-wide orders (every Assembler and bound machine works together, several orders at once), ordering from anywhere with the Core Key, order-done pop-ups, Echo sigil, Artificer's Plaques | Order from the field; machines across the base glow in turn; a pop-up slides in when it's done |
+| 15. The Whole Workshop | Run several crafts across your base at once | Core-wide crafting (every Assembler and bound machine works together, several crafts at once), starting a craft from anywhere with the Core Key, crafted pop-ups, Echo sigil, Artificer's Plaques | Start a craft from the field; machines across the base glow in turn; a pop-up slides in when it's done |
 
 ## 3. Power: heat, with rotation as an option
 
@@ -121,7 +121,7 @@ Ember Dust. The press's Crushing Die gives 2, so the press is the upgrade, not a
 | Ward (pale gold) | 11 | Explosions, mobs and other players (on servers) can't break it or take from it | Owner and team only |
 | Quiet (soft grey) | 11 | No sounds or particles from this block | Cosmetic |
 | Flow (teal) | 12 | Sends finished items to a bound crate or anchor anywhere within 32 blocks | One target |
-| Binding (violet) | 13 | Joins the block to the Core: its storage is searchable, and orders can use it | Within the Core's range |
+| Binding (violet) | 13 | Joins the block to the Core: its storage is searchable, and the Assembler can use it | Within the Core's range |
 | Echo (silver) | 15 | 10% chance of one extra result on part recipes (plates, gears, wire, springs) | Never on ore, dust or ingots; one Echo per machine |
 
 ### The Rune Table (merges the planned Runic Engraver)
@@ -149,13 +149,13 @@ Ember Dust. The press's Crushing Die gives 2, so the press is the upgrade, not a
    Storage controller as one inventory). Items moved by the Core travel as little streams of light between blocks.
 2. **Rune power.** Sigils on blocks within the Core's range draw from it. Outside its range they dim and stop
    working, so where you build your Core matters. Kindling machines in range need no fuel at all.
-3. **Work orders.** The approved Ch 15 finale ("64 steel gears"): the Core picks machines and materials it can
-   reach, and a pop-up slides in when the order is done (§9a). It never makes anything from nothing (approved §9.3).
+3. **Crafting across the base.** The Ch 15 finale: ask for "64 steel gears" and the Core picks the Assemblers,
+   machines and materials it can reach; a pop-up slides in when it's done (§9a). It never makes anything from nothing (approved §9.3).
 
 ### Range, tiers and limits
 - **Range:** 24 blocks at first; each Resonance Crystal pylon added to the multiblock adds 8 (4 pylons, 56 at most).
 - **Bound blocks:** up to 64, plus 16 per pylon. Every number is a server setting.
-- **Orders:** 3 at once, 5 with all four pylons.
+- **Crafts at once:** 3, or 5 with all four pylons.
 - **One Core per team** (setting), so it stays the heart of a base, not a spam block.
 
 ### The multiblock (the Doctor Strange and Doctor Doom feeling, in our own shapes)
@@ -187,7 +187,7 @@ Ember Dust. The press's Crushing Die gives 2, so the press is the upgrade, not a
 - **Sophisticated Storage and Backpacks:** works from day one: hoppers, the Wrench's faces and Leafy already use
   the standard item interface their blocks offer; the Core binds a Sophisticated controller as one inventory; a
   backpack can feed a crate. Nothing in our mod needs their code, so updates on their side can't break ours.
-- **Ender Storage, Ars's Storage Lectern:** left as they are. Ours is for a workshop that sorts and fills orders.
+- **Ender Storage, Ars's Storage Lectern:** left as they are. Ours is for a workshop that sorts and crafts for you.
 
 ## 7. Other mods (all optional)
 
@@ -210,7 +210,7 @@ Ember Dust. The press's Crushing Die gives 2, so the press is the upgrade, not a
 | Cut: Component Cabinet, Bulk Bin, Grain Silo | The Parts Pouch, Sophisticated Storage and crates cover them |
 | Cut: Chute (and its filter) | Hoppers with Wrench faces do it; the Item Filter moves to belts and arms |
 | Cut: Cutting Mill, Resonant Purifier, late Crusher | Each repeated another machine's job with bigger numbers |
-| Cut: Workshop Bell | Order-done pop-ups replace it (owner, 19 Dec) |
+| Cut: Workshop Bell | Crafted pop-ups replace it (owner, 19 Dec) |
 | Cut: Stock Keeper | The Assembler already sees your storage and plans what's missing (owner, 19 Dec) |
 | Replace: Washing Trough with the Sifting Table and Sifter; Dowsing Rod with the Resonance Compass; Resonance Collector with the Extractor, Attuner and Cells | §9a |
 | Cut: Blueprint Scribe, Blueprints, Construction Engine | Create's schematics and Schematicannon already do it, better |
@@ -228,7 +228,7 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
 - Five new things a chapter at most; the journal shows the current chapter's goal in one line.
 - Nothing is locked; each chapter's key material needs the machine before it, and the journal says what's missing.
 - No new power types after Stage I; Stage IV's sigils are "give an old friend a trick", not a new system to learn.
-- Late game is shown, not read: ceremonies, streams of light, glowing glyphs, the order-done pop-ups.
+- Late game is shown, not read: ceremonies, streams of light, glowing glyphs, the crafted pop-ups.
 - Every effect has a client setting (reduced effects), and the Quiet sigil silences any one block.
 
 ## 9a. Owner's changes, 19 Dec 21:19 (they replace anything above that disagrees)
@@ -266,13 +266,13 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
 - **Moving items:** jobs travel to and from machines as floating items (§2 Ch 12 style), so you see the work happen.
 - **Ch 15 grows it to the whole base** (below).
 
-### Order-done pop-ups (owner, 19 Dec 21:31; replace the Workshop Bell, which is cut)
-- When an Assembler job or an order finishes, a small tab slides in on the right side of the screen, like Minecraft's
+### Crafted pop-ups (owner, 19 Dec 21:31; replace the Workshop Bell, which is cut)
+- When an Assembler's craft finishes, a small tab slides in on the right side of the screen, like Minecraft's
   advancement and recipe toasts: the item's icon, "Steel Gear x16 crafted", and the machine's name in small text. It
   stays a few seconds, then slides off. A missing-ingredient stop shows the same way ("Steel Gear x16 waiting: needs
   12 iron ingots").
-- It reaches the player who placed the order (and their team on a server), wherever they are.
-- Client settings: turn the pop-ups off, or show only finished orders.
+- It goes only to the player who started that craft (owner, 19 Dec 21:33), wherever they are.
+- Client settings: turn the pop-ups off, or show only finished crafts.
 
 ### Finding and using Resonance
 - **Resonance Compass (replaces the Dowsing Rod):** points to the nearest pocket within 6 chunks, like a lodestone
@@ -305,7 +305,7 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
 | C | Stage II: Boiler and heat pipes, rotation input (and Create compat), Crucible and steel, Crusher, Sifting Table and Sifter, belts, lifts, arms, filter, Assembler, Vat, Reclaimer, depot search | Bench throughput and fuel numbers; owner's PC |
 | E | Stage III: pockets, rod, monocle, collector, phials, magnet, portable crate | Bench; owner's PC |
 | F | Stage IV: Runesteel, Rune Table and ceremony, sigils, anchors and grasper, Runesteel Wrench | Ceremony previewed as frames and approved first; bench; multiplayer check |
-| G | Stage V: the Core, Key, quarry, orders, plaques | Core never duplicates items; quarry stays in its region; owner's PC, single and multiplayer |
+| G | Stage V: the Core, Key, quarry, base-wide crafting, plaques | Core never duplicates items; quarry stays in its region; owner's PC, single and multiplayer |
 | H | Journal pages for every chapter, decoration families, compat pass (Create, Tinkers, Iron's, Sophisticated) | JEI with and without each mod |
 | I | Release | Full playthrough on the owner's PC; the approved §6 checklist |
 
