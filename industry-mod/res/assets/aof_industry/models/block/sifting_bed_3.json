@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/block","textures":{"s":"aof_industry:block/sifting","particle":"minecraft:block/gravel"},"elements":[{"from":[2,11.1,2],"to":[14,11.55,14],"faces":{"up":{"texture":"#s","uv":[6.75,0.0,8.25,1.5],"tintindex":0}}}],"render_type":"minecraft:cutout"}

@@ -103,6 +103,21 @@ public final class Registry {
             () -> BlockEntityType.Builder.of(com.aof.industry.crucible.AlloyCrucibleBlockEntity::new, ALLOY_CRUCIBLE.get()).build(null));
     public static final RegistryObject<MenuType<com.aof.industry.crucible.CrucibleMenu>> CRUCIBLE_MENU = MENUS.register("alloy_crucible",
             () -> IForgeMenuType.create(com.aof.industry.crucible.CrucibleMenu::new));
+    // ---- Stage II, Ch 6: more from every ore ----
+    public static final RegistryObject<Block> CRUSHER = block("crusher", () -> new com.aof.industry.ore.OreMachineBlock(machine(8), () -> Registry.CRUSHER_BE.get(), com.aof.industry.ore.OreMachineBlock.CRUSHER_SHAPE));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.ore.CrusherBlockEntity>> CRUSHER_BE = BLOCK_ENTITIES.register("crusher",
+            () -> BlockEntityType.Builder.of(com.aof.industry.ore.CrusherBlockEntity::new, CRUSHER.get()).build(null));
+    public static final RegistryObject<MenuType<com.aof.industry.ore.OreMenu>> CRUSHER_MENU = MENUS.register("crusher",
+            () -> IForgeMenuType.create((id, inv, buf) -> com.aof.industry.ore.OreMenu.client(Registry.CRUSHER_MENU.get(), id, inv, 1)));
+    public static final RegistryObject<Block> SIFTING_TABLE = block("sifting_table", () -> new com.aof.industry.ore.SiftingTableBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD).noOcclusion()));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.ore.SiftingTableBlockEntity>> SIFTING_TABLE_BE = BLOCK_ENTITIES.register("sifting_table",
+            () -> BlockEntityType.Builder.of(com.aof.industry.ore.SiftingTableBlockEntity::new, SIFTING_TABLE.get()).build(null));
+    public static final RegistryObject<Block> SIFTER = block("sifter", () -> new com.aof.industry.ore.OreMachineBlock(machine(8), () -> Registry.SIFTER_BE.get(), com.aof.industry.ore.OreMachineBlock.SIFTER_SHAPE));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.ore.SifterBlockEntity>> SIFTER_BE = BLOCK_ENTITIES.register("sifter",
+            () -> BlockEntityType.Builder.of(com.aof.industry.ore.SifterBlockEntity::new, SIFTER.get()).build(null));
+    public static final RegistryObject<MenuType<com.aof.industry.ore.OreMenu>> SIFTER_MENU = MENUS.register("sifter",
+            () -> IForgeMenuType.create((id, inv, buf) -> com.aof.industry.ore.OreMenu.client(Registry.SIFTER_MENU.get(), id, inv, 2)));
     public static final RegistryObject<Block> HAND_CRANK = block("hand_crank", () -> new com.aof.industry.crank.HandCrankBlock(
             BlockBehaviour.Properties.of().strength(1.5f).sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion()));
     public static final RegistryObject<BlockEntityType<com.aof.industry.crank.HandCrankBlockEntity>> HAND_CRANK_BE = BLOCK_ENTITIES.register("hand_crank",
@@ -160,6 +175,9 @@ public final class Registry {
     public static final RegistryObject<Item> STEEL_PLATE = item("steel_plate");
     public static final RegistryObject<Item> STEEL_GEAR = item("steel_gear");
     public static final RegistryObject<Item> MOONSILVER_INGOT = item("moonsilver_ingot");
+    public static final RegistryObject<Item> MOONSILVER_NUGGET = item("moonsilver_nugget");
+    public static final RegistryObject<Item> CRUSHED_IRON = item("crushed_iron"), CRUSHED_GOLD = item("crushed_gold"), CRUSHED_COPPER = item("crushed_copper"), CRUSHED_MOONSILVER = item("crushed_moonsilver");
+    public static final RegistryObject<Item> SIFTED_IRON = item("sifted_iron"), SIFTED_GOLD = item("sifted_gold"), SIFTED_COPPER = item("sifted_copper"), SIFTED_MOONSILVER = item("sifted_moonsilver");
     public static final RegistryObject<Item> IRON_PLATE = item("iron_plate");
     public static final RegistryObject<Item> EMBERBRASS_PLATE = item("emberbrass_plate");
     public static final RegistryObject<Item> MOONSILVER_PLATE = item("moonsilver_plate");
@@ -196,10 +214,16 @@ public final class Registry {
             () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "hammering")));
     public static final RegistryObject<RecipeSerializer<com.aof.industry.anvil.HammeringRecipe>> HAMMERING_SERIALIZER =
             SERIALIZERS.register("hammering", com.aof.industry.anvil.HammeringRecipe.Serializer::new);
-    public static final RegistryObject<RecipeSerializer<PressingRecipe>> PRESSING_SERIALIZER = SERIALIZERS.register("pressing", () -> new PressingSerializer(false));
+    public static final RegistryObject<RecipeSerializer<PressingRecipe>> PRESSING_SERIALIZER = SERIALIZERS.register("pressing", () -> new PressingSerializer(PressingRecipe.Kind.PRESSING));
     public static final RegistryObject<RecipeType<PressingRecipe>> ALLOYING = RECIPE_TYPES.register("alloying",
             () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "alloying")));
-    public static final RegistryObject<RecipeSerializer<PressingRecipe>> ALLOYING_SERIALIZER = SERIALIZERS.register("alloying", () -> new PressingSerializer(true));
+    public static final RegistryObject<RecipeSerializer<PressingRecipe>> ALLOYING_SERIALIZER = SERIALIZERS.register("alloying", () -> new PressingSerializer(PressingRecipe.Kind.ALLOYING));
+    public static final RegistryObject<RecipeType<PressingRecipe>> CRUSHING = RECIPE_TYPES.register("crushing",
+            () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "crushing")));
+    public static final RegistryObject<RecipeSerializer<PressingRecipe>> CRUSHING_SERIALIZER = SERIALIZERS.register("crushing", () -> new PressingSerializer(PressingRecipe.Kind.CRUSHING));
+    public static final RegistryObject<RecipeType<com.aof.industry.ore.SiftingRecipe>> SIFTING = RECIPE_TYPES.register("sifting",
+            () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "sifting")));
+    public static final RegistryObject<RecipeSerializer<com.aof.industry.ore.SiftingRecipe>> SIFTING_SERIALIZER = SERIALIZERS.register("sifting", com.aof.industry.ore.SiftingRecipe.Serializer::new);
 
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.aof_industry"))

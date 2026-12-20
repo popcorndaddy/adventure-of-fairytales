@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PHP",
+    "GEG",
+    "BFB"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "G": {
+      "tag": "forge:gears/steel"
+    },
+    "E": {
+      "tag": "forge:gears/emberbrass"
+    },
+    "B": {
+      "item": "minecraft:bricks"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    }
+  },
+  "result": {
+    "item": "aof_industry:crusher"
+  }
+}

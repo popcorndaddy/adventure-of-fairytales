@@ -1,0 +1,12 @@
+{
+  "type": "aof_industry:sifting",
+  "ingredient": {
+    "tag": "aof_industry:crushed_ores/copper"
+  },
+  "result": {
+    "item": "aof_industry:sifted_copper"
+  },
+  "nuggets": {
+    "tag": "forge:nuggets/copper"
+  }
+}

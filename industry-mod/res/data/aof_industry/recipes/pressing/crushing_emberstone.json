@@ -9,7 +9,8 @@
     }
   ],
   "result": {
-    "item": "aof_industry:ember_dust"
+    "item": "aof_industry:ember_dust",
+    "count": 2
   },
   "time": 100,
   "die": {

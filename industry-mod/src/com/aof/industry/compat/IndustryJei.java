@@ -44,6 +44,8 @@ import java.util.List;
 public final class IndustryJei implements IModPlugin {
     public static final RecipeType<PressingRecipe> PRESSING = RecipeType.create("aof_industry", "pressing", PressingRecipe.class);
     public static final RecipeType<PressingRecipe> ALLOYING = RecipeType.create("aof_industry", "alloying", PressingRecipe.class);
+    public static final RecipeType<PressingRecipe> CRUSHING = RecipeType.create("aof_industry", "crushing", PressingRecipe.class);
+    public static final RecipeType<com.aof.industry.ore.SiftingRecipe> SIFTING = RecipeType.create("aof_industry", "sifting", com.aof.industry.ore.SiftingRecipe.class);
     public static final RecipeType<com.aof.industry.anvil.HammeringRecipe> HAMMERING = RecipeType.create("aof_industry", "hammering", com.aof.industry.anvil.HammeringRecipe.class);
 
     @Override public ResourceLocation getPluginUid() { return new ResourceLocation("aof_industry", "jei"); }
@@ -57,7 +59,9 @@ public final class IndustryJei implements IModPlugin {
 
     @Override public void registerCategories(IRecipeCategoryRegistration r) {
         r.addRecipeCategories(new PressCategory(r.getJeiHelpers().getGuiHelper(), PRESSING, Registry.MECHANICAL_PRESS.get(), "jei.aof_industry.pressing"),
-                new PressCategory(r.getJeiHelpers().getGuiHelper(), ALLOYING, Registry.ALLOY_CRUCIBLE.get(), "jei.aof_industry.alloying"));
+                new PressCategory(r.getJeiHelpers().getGuiHelper(), ALLOYING, Registry.ALLOY_CRUCIBLE.get(), "jei.aof_industry.alloying"),
+                new PressCategory(r.getJeiHelpers().getGuiHelper(), CRUSHING, Registry.CRUSHER.get(), "jei.aof_industry.crushing"),
+                new SiftCategory(r.getJeiHelpers().getGuiHelper()));
         r.addRecipeCategories(new HammerCategory(r.getJeiHelpers().getGuiHelper()));
     }
 
@@ -65,6 +69,8 @@ public final class IndustryJei implements IModPlugin {
         var level = Minecraft.getInstance().level;
         if (level != null) r.addRecipes(PRESSING, level.getRecipeManager().getAllRecipesFor(Registry.PRESSING.get()));
         if (level != null) r.addRecipes(ALLOYING, level.getRecipeManager().getAllRecipesFor(Registry.ALLOYING.get()));
+        if (level != null) r.addRecipes(CRUSHING, level.getRecipeManager().getAllRecipesFor(Registry.CRUSHING.get()));
+        if (level != null) r.addRecipes(SIFTING, level.getRecipeManager().getAllRecipesFor(Registry.SIFTING.get()));
         r.addRecipes(RecipeTypes.CRAFTING, forkExamples());
         r.addRecipes(HAMMERING, hammering(level));
         info(r, Registry.ARTIFICERS_ANVIL.get(), "jei.aof_industry.info.anvil");
@@ -73,6 +79,9 @@ public final class IndustryJei implements IModPlugin {
         info(r, Registry.HAND_CRANK.get(), "jei.aof_industry.info.hand_crank");
         info(r, Registry.WATER_WHEEL.get(), "jei.aof_industry.info.water_wheel");
         info(r, Registry.ALLOY_CRUCIBLE.get(), "jei.aof_industry.info.crucible");
+        info(r, Registry.CRUSHER.get(), "jei.aof_industry.info.crusher");
+        info(r, Registry.SIFTING_TABLE.get(), "jei.aof_industry.info.sifting_table");
+        info(r, Registry.SIFTER.get(), "jei.aof_industry.info.sifter");
         info(r, Registry.DRIVE_BELT.get(), "jei.aof_industry.info.drive_belt");
         info(r, Registry.BELT_POST.get(), "jei.aof_industry.info.belt_post");
         info(r, Registry.ITEM_PIPE.get(), "jei.aof_industry.info.item_pipe");
@@ -139,6 +148,9 @@ public final class IndustryJei implements IModPlugin {
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration r) {
         for (ItemLike p : presses()) r.addRecipeCatalyst(new ItemStack(p), PRESSING);
         r.addRecipeCatalyst(new ItemStack(Registry.ALLOY_CRUCIBLE.get()), ALLOYING);
+        r.addRecipeCatalyst(new ItemStack(Registry.CRUSHER.get()), CRUSHING);
+        r.addRecipeCatalyst(new ItemStack(Registry.SIFTING_TABLE.get()), SIFTING);
+        r.addRecipeCatalyst(new ItemStack(Registry.SIFTER.get()), SIFTING);
         r.addRecipeCatalyst(new ItemStack(Registry.ARTIFICERS_ANVIL.get()), HAMMERING);
         r.addRecipeCatalyst(new ItemStack(Registry.ARTIFICERS_HAMMER.get()), HAMMERING);
         for (ItemLike s : smelters()) r.addRecipeCatalyst(new ItemStack(s), RecipeTypes.SMELTING);
@@ -177,7 +189,29 @@ public final class IndustryJei implements IModPlugin {
             var font = Minecraft.getInstance().font;
             String t = Component.translatable("jei.aof_industry.seconds", String.format("%.1f", r.time() / 20f)).getString();
             g.drawString(font, t, 59, 37, 0xFF808080, false);
-            if (!r.needsDie() && !r.crucible()) g.drawString(font, Component.translatable("jei.aof_industry.no_die"), 58, 4, 0xFF808080, false);
+            if (!r.needsDie() && r.kind() == PressingRecipe.Kind.PRESSING) g.drawString(font, Component.translatable("jei.aof_industry.no_die"), 58, 4, 0xFF808080, false);
+        }
+    }
+
+    /** Crushed ore on the left; the cleaned ore and its nuggets on the right; the chance of a find underneath. */
+    static final class SiftCategory implements IRecipeCategory<com.aof.industry.ore.SiftingRecipe> {
+        private final IDrawable icon, arrow;
+        SiftCategory(IGuiHelper g) { icon = g.createDrawableItemStack(new ItemStack(Registry.SIFTING_TABLE.get())); arrow = g.getRecipeArrow(); }
+        @Override public RecipeType<com.aof.industry.ore.SiftingRecipe> getRecipeType() { return SIFTING; }
+        @Override public Component getTitle() { return Component.translatable("jei.aof_industry.sifting"); }
+        @Override public IDrawable getIcon() { return icon; }
+        @Override public int getWidth() { return 130; }
+        @Override public int getHeight() { return 44; }
+        @Override public void setRecipe(IRecipeLayoutBuilder b, com.aof.industry.ore.SiftingRecipe r, IFocusGroup f) {
+            b.addSlot(RecipeIngredientRole.INPUT, 5, 9).setStandardSlotBackground().addIngredients(r.ingredient());
+            b.addSlot(RecipeIngredientRole.OUTPUT, 70, 9).setOutputSlotBackground().addItemStack(r.result());
+            ItemStack n = r.nugget();
+            int each = com.aof.industry.ServerConfig.SPEC.isLoaded() ? com.aof.industry.ServerConfig.SIFT_NUGGETS.get() : 6;
+            if (!n.isEmpty() && each > 0) b.addSlot(RecipeIngredientRole.OUTPUT, 102, 9).setOutputSlotBackground().addItemStack(n.copyWithCount(each));
+        }
+        @Override public void draw(com.aof.industry.ore.SiftingRecipe r, IRecipeSlotsView v, GuiGraphics g, double mx, double my) {
+            arrow.draw(g, 34, 10);
+            g.drawString(Minecraft.getInstance().font, Component.translatable(r.nugget().isEmpty() ? "jei.aof_industry.sifting.extra" : "jei.aof_industry.sifting.finds"), 2, 34, 0xFF808080, false);
         }
     }
 

@@ -1,0 +1,12 @@
+{
+  "type": "aof_industry:sifting",
+  "ingredient": {
+    "tag": "aof_industry:crushed_ores/moonsilver"
+  },
+  "result": {
+    "item": "aof_industry:sifted_moonsilver"
+  },
+  "nuggets": {
+    "tag": "forge:nuggets/moonsilver"
+  }
+}

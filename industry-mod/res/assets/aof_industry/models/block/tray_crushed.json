@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/block","textures":{"s":"aof_industry:block/sifting","particle":"minecraft:block/bricks"},"elements":[{"from":[3,5,1],"to":[13,6.2,4],"faces":{"up":{"texture":"#s","uv":[8.0,3.0,9.25,3.375],"tintindex":0},"north":{"texture":"#s","uv":[0.0,4.5,1.25,4.625],"tintindex":0}}}]}

@@ -1,0 +1,57 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "betterarcheology:artifact_shards",
+      "required": false
+    },
+    {
+      "id": "betterarcheology:chicken_fossil_head",
+      "required": false
+    },
+    {
+      "id": "betterarcheology:chicken_fossil_body",
+      "required": false
+    },
+    {
+      "id": "betterarcheology:sheep_fossil_head",
+      "required": false
+    },
+    {
+      "id": "betterarcheology:sheep_fossil_body",
+      "required": false
+    },
+    {
+      "id": "betterarcheology:wolf_fossil_head",
+      "required": false
+    },
+    {
+      "id": "betterarcheology:wolf_fossil_body",
+      "required": false
+    },
+    {
+      "id": "betterarcheology:ocelot_fossil_head",
+      "required": false
+    },
+    {
+      "id": "betterarcheology:ocelot_fossil_body",
+      "required": false
+    },
+    {
+      "id": "betterarcheology:creeper_fossil_head",
+      "required": false
+    },
+    {
+      "id": "betterarcheology:creeper_fossil_body",
+      "required": false
+    },
+    {
+      "id": "betterarcheology:villager_fossil_head",
+      "required": false
+    },
+    {
+      "id": "betterarcheology:villager_fossil_body",
+      "required": false
+    }
+  ]
+}

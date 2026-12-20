@@ -25,6 +25,9 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.DoubleValue CREATE_STRESS;
     public static final ForgeConfigSpec.DoubleValue CREATE_MIN_SPEED;
 
+    public static final ForgeConfigSpec.IntValue SIFT_NUGGETS, SIFT_BED, SIFT_STROKES;
+    public static final ForgeConfigSpec.DoubleValue SIFT_FINDS;
+
     public static final ForgeConfigSpec.IntValue BELT_LENGTH;
     public static final ForgeConfigSpec.IntValue BELTS_PER_WHEEL;
     public static final ForgeConfigSpec.IntValue PIPE_ITEMS;
@@ -77,6 +80,16 @@ public final class ServerConfig {
                 .defineInRange("ticksPerPipe", 5, 1, 40);
         PIPE_LENGTH = b.comment("The most pipes an Output end looks through for somewhere to put its items.")
                 .defineInRange("maxPipes", 256, 8, 4096);
+        b.pop();
+        b.push("sifting");
+        SIFT_NUGGETS = b.comment("Nuggets from each crushed ore, by hand or in a Sifter. The ore itself still smelts into 1 ingot (6 nuggets = about 1.7 ingots per ore).")
+                .defineInRange("nuggetsPerOre", 6, 0, 64);
+        SIFT_BED = b.comment("The most crushed ore a Sifting Table holds at once.")
+                .defineInRange("tableHolds", 8, 1, 64);
+        SIFT_STROKES = b.comment("Brush strokes to clear the table. A vanilla brush makes 2 a second; better brushes are faster.")
+                .defineInRange("strokes", 8, 1, 100);
+        SIFT_FINDS = b.comment("Chance for each ore brushed by hand to turn up something old (0.01 = 1%).")
+                .defineInRange("findChance", 0.01, 0.0, 1.0);
         b.pop();
         SPEC = b.build();
     }

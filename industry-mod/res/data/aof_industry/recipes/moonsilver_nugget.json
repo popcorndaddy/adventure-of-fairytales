@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/moonsilver"
+    }
+  ],
+  "result": {
+    "item": "aof_industry:moonsilver_nugget",
+    "count": 9
+  }
+}

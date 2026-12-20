@@ -16,6 +16,8 @@
     "aof_industry:ember_boiler",
     "aof_industry:alloy_crucible",
     "aof_industry:brass_heat_pipe",
-    "aof_industry:item_pipe"
+    "aof_industry:item_pipe",
+    "aof_industry:crusher",
+    "aof_industry:sifter"
   ]
 }

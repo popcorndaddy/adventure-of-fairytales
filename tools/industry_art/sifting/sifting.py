@@ -122,22 +122,31 @@ def sieve():
 
 # ---- crushed ore, the item: a low heap of broken lumps. One drawing, coloured from each raw ore's own tones, darkest first
 CRUSHED = ["................", "................", "................", "................", "................", "................", ".......2332.....", "......256432....", "..222.2454321...", ".25643234332133.", ".245432133212642", "2343321254313431", "2332132564322321", "1321254543213213", ".11.1233321.111.", ".....11111......"]
+# sifted ore: the same lumps with the dirt gone, three clean pieces sitting apart
+SIFTED = ["................", "................", "................", "................", "................", "......2333......", ".....245654.....", ".....3566543....", ".....3455432....", "..2333244321.2..", ".24565432212332.", ".35665431.256543", ".24554321.245432", "..233221..134321", "...111.....1111.", "................"]
+NUGGET = ["................", "................", "................", "................", "................", "......222.......", ".....25643......", "....2566542.....", "....24554332....", "....134432432...", ".....12211321...", "......11..11....", "................", "................", "................", "................"]
 RAW = {'iron': ['3b3429', '574d39', '887455', 'af8e77', 'd8af93', 'fedec8'], 'gold': ['6d4718', 'b26411', 'e29104', 'f7c431', 'faea2e', 'fffbc0'],
        'copper': ['4a2418', '6d3421', 'a54926', 'c95e35', 'e97a52', 'fcb09c']}
 PATINA = [(2, 9), (3, 9), (8, 7), (9, 8), (13, 10), (9, 12), (6, 13), (1, 11)]                # copper keeps its green spots
 def tones(A, item):
     g = Image.open(f'{A}/textures/item/{item}.png').convert('RGBA').crop((0, 0, 16, 16)); c = sorted({g.getpixel((x, y))[:3] for x in range(16) for y in range(16) if g.getpixel((x, y))[3]}, key=lambda c: c[0] * 3 + c[1] * 6 + c[2])
     return [c[round(i * (len(c) - 1) / 5)] for i in range(6)]
+def grid(A, name, rows, pal):
+    im = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    for y, r in enumerate(rows):
+        for x, c in enumerate(r):
+            if c != '.': im.putpixel((x, y), pal[int(c) - 1] + (255,))
+    im.save(f'{A}/textures/item/{name}.png'); save(f'{A}/models/item/{name}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'aof_industry:item/{name}'}})
+    return im
 def items(A):
     for n in ('iron', 'gold', 'copper', 'moonsilver'):
         pal = [tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) for h in RAW[n]] if n in RAW else tones(A, 'raw_' + n)
-        im = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-        for y, r in enumerate(CRUSHED):
-            for x, c in enumerate(r):
-                if c != '.': im.putpixel((x, y), pal[int(c) - 1] + (255,))
+        grid(A, 'sifted_' + n, SIFTED, pal)
+        im = grid(A, 'crushed_' + n, CRUSHED, pal)
         if n == 'copper':
             for x, y in PATINA: k = int(CRUSHED[y][x]); im.putpixel((x, y), [(36, 59, 52), (42, 84, 71), (58, 116, 99), (77, 141, 121), (79, 186, 152), (132, 226, 197)][k - 1] + (255,))
-        im.save(f'{A}/textures/item/crushed_{n}.png'); save(f'{A}/models/item/crushed_{n}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'aof_industry:item/crushed_{n}'}})
+            im.save(f'{A}/textures/item/crushed_{n}.png')
+    grid(A, 'moonsilver_nugget', NUGGET, tones(A, 'moonsilver_ingot'))
 
 def write(A):
     im, at = pack(G, size=128, pal=INK); im.save(f'{A}/textures/block/sifting.png')
@@ -146,7 +155,21 @@ def write(A):
     save(B + 'crusher.json', M(crusher(False))); save(B + 'crusher_on.json', M(crusher(True))); save(B + 'crusher_drum.json', M(drum()))
     save(B + 'crusher_ore.json', M([P([2, 13, 4], [14, 14, 14], u='ore')], tint=True)); save(B + 'tray_crushed.json', M([P([3, 5, 1], [13, 6.2, 4], u='crush', n='crush_f')], tint=True))
     save(B + 'sifting_table.json', M(table(), render='cutout', particle='minecraft:block/oak_planks'))
-    for i in range(4): save(B + f'sifting_bed_{i}.json', M(bed(i), render='cutout', particle='minecraft:block/gravel'))
+    for i in range(4): save(B + f'sifting_bed_{i}.json', M(bed(i), render='cutout', particle='minecraft:block/gravel', tint=True))
     save(B + 'sifter.json', M(sifter(False))); save(B + 'sifter_on.json', M(sifter(True))); save(B + 'sifter_sieve.json', M(sieve(), render='cutout'))
     items(A)
+    # as items: the moving parts in place
+    def join(name, base, *more):
+        m = dict(base)
+        for part_, dx, dy in more:
+            for e in part_['elements']:
+                e = {**e, 'from': [e['from'][0] + dx, e['from'][1] + dy, e['from'][2]], 'to': [e['to'][0] + dx, e['to'][1] + dy, e['to'][2]]}
+                if 'rotation' in e: e['rotation'] = {**e['rotation'], 'origin': [8 + dx, 8 + dy, 8]}
+                m['elements'] = m['elements'] + [e]
+        save(f'{A}/models/item/{name}.json', m)
+    join('crusher', M(crusher(False)), (M(drum()), -3.25, 1), (M(drum()), 3.25, 1)); join('sifter', M(sifter(False), render='cutout'), (M(sieve()), 0, 0))
+    save(f'{A}/models/item/sifting_table.json', {'parent': 'aof_industry:block/sifting_table'}); save(f'{A}/blockstates/sifting_table.json', {'variants': {'': {'model': 'aof_industry:block/sifting_table'}}})
+    for b in ('crusher', 'sifter'):
+        save(f'{A}/blockstates/{b}.json', {'variants': {f'facing={d},lit={str(l).lower()}': {'model': f'aof_industry:block/{b}' + ('_on' if l else ''), **({'y': y} if y else {})}
+             for l in (False, True) for d, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
 if __name__ == '__main__': write(sys.argv[1])

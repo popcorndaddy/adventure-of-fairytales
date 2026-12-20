@@ -1,0 +1,12 @@
+{
+  "type": "aof_industry:sifting",
+  "ingredient": {
+    "tag": "aof_industry:crushed_ores/iron"
+  },
+  "result": {
+    "item": "aof_industry:sifted_iron"
+  },
+  "nuggets": {
+    "item": "minecraft:iron_nugget"
+  }
+}

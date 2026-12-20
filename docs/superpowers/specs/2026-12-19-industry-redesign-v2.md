@@ -236,6 +236,7 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
 ### Ore processing: the Sifting Table, using archaeology (replaces the Washing Trough)
 - The Crusher turns 1 raw ore into 1 Crushed Ore. Smelting crushed ore gives 1 ingot (the same as raw ore), so the
   bonus is all in sifting.
+  (Built 20 Dec: sifting turns it into Sifted Ore, which still smelts into 1 ingot, so nothing can be sifted twice.)
 - **Sifting Table:** lay crushed ore on it and brush it like suspicious sand: ~6 nuggets come out on top of the
   crushed ore you keep (about 1.6 ingots per ore in total, a server setting). Any brush works; better brushes are
   faster (vanilla's, and Better Archeology's iron, diamond and netherite brushes).

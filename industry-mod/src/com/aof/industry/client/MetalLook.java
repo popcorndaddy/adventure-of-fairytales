@@ -50,6 +50,12 @@ public final class MetalLook {
         return loc;
     }
 
+    /** The item's own middle-bright colour, for tinting pale models (crushed ore in a tray, say). */
+    public static float[] tint(ItemStack stack) {
+        int c = palette(spriteOf(stack))[3];
+        return new float[]{(c >> 16 & 0xFF) / 255f, (c >> 8 & 0xFF) / 255f, (c & 0xFF) / 255f};
+    }
+
     private static ResourceLocation spriteOf(ItemStack stack) {
         var model = Minecraft.getInstance().getItemRenderer().getModel(stack, null, null, 0);
         return model.getParticleIcon().contents().name();

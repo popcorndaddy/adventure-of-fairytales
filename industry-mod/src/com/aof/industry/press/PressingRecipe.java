@@ -17,7 +17,7 @@ import java.util.List;
 
 /**
  * One Mechanical Press recipe. The die (or no die) picks the kind of work: crushing, stamping or alloying.
- * The Alloy Crucible's recipes are the same thing without a die ({@link #crucible()}), under their own type.
+ * The Alloy Crucible's and the Crusher's recipes are the same thing without a die, under their own types ({@link #kind()}).
  * Container layout used by the press and by tests: slots 0-2 are inputs, slot 3 is the die.
  */
 public final class PressingRecipe implements Recipe<Container> {
@@ -31,19 +31,21 @@ public final class PressingRecipe implements Recipe<Container> {
     private final List<Counted> inputs;
     private final ItemStack result;
     private final int time;
-    private final boolean crucible;
+    private final Kind kind;
 
-    public PressingRecipe(ResourceLocation id, Ingredient die, List<Counted> inputs, ItemStack result, int time) { this(id, die, inputs, result, time, false); }
-    public PressingRecipe(ResourceLocation id, Ingredient die, List<Counted> inputs, ItemStack result, int time, boolean crucible) {
-        this.crucible = crucible; this.id = id; this.die = die; this.inputs = List.copyOf(inputs); this.result = result; this.time = time;
+    /** Which machine a recipe belongs to. */
+    public enum Kind { PRESSING, ALLOYING, CRUSHING }
+
+    public PressingRecipe(ResourceLocation id, Ingredient die, List<Counted> inputs, ItemStack result, int time) { this(id, die, inputs, result, time, Kind.PRESSING); }
+    public PressingRecipe(ResourceLocation id, Ingredient die, List<Counted> inputs, ItemStack result, int time, Kind kind) {
+        this.kind = kind; this.id = id; this.die = die; this.inputs = List.copyOf(inputs); this.result = result; this.time = time;
     }
 
     public Ingredient die() { return die; }
     public List<Counted> inputs() { return inputs; }
     public ItemStack result() { return result; }
     public int time() { return time; }
-    /** An Alloy Crucible recipe, not a press one. */
-    public boolean crucible() { return crucible; }
+    public Kind kind() { return kind; }
     public boolean needsDie() { return !die.isEmpty(); }
 
     /**
@@ -89,8 +91,8 @@ public final class PressingRecipe implements Recipe<Container> {
     @Override public boolean canCraftInDimensions(int w, int h) { return true; }
     @Override public ItemStack getResultItem(RegistryAccess access) { return result; }
     @Override public ResourceLocation getId() { return id; }
-    @Override public RecipeSerializer<?> getSerializer() { return (crucible ? Registry.ALLOYING_SERIALIZER : Registry.PRESSING_SERIALIZER).get(); }
-    @Override public RecipeType<?> getType() { return (crucible ? Registry.ALLOYING : Registry.PRESSING).get(); }
+    @Override public RecipeSerializer<?> getSerializer() { return (switch (kind) { case ALLOYING -> Registry.ALLOYING_SERIALIZER; case CRUSHING -> Registry.CRUSHING_SERIALIZER; default -> Registry.PRESSING_SERIALIZER; }).get(); }
+    @Override public RecipeType<?> getType() { return (switch (kind) { case ALLOYING -> Registry.ALLOYING; case CRUSHING -> Registry.CRUSHING; default -> Registry.PRESSING; }).get(); }
     @Override public boolean isSpecial() { return true; }       // keeps it out of the vanilla recipe book
     @Override public NonNullList<Ingredient> getIngredients() {
         NonNullList<Ingredient> l = NonNullList.create();

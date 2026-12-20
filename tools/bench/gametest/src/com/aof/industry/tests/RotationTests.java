@@ -54,12 +54,18 @@ public class RotationTests {
         else for (int x = 1; x < 6; x++) h.setBlock(new BlockPos(x, 1, 2), Blocks.WATER);
     }
     private static final BlockPos WHEEL = NORTH;
+    /** The scene for a failed test: every block that isn't air, with its place. */
+    private static String scene(GameTestHelper h) {
+        var b = new StringBuilder(" | game time " + h.getTick());
+        for (BlockPos p : BlockPos.betweenClosed(new BlockPos(0, 1, 0), new BlockPos(6, 5, 6))) { var st = h.getBlockState(p); if (!st.isAir() && !st.is(Blocks.STONE)) b.append("; ").append(p.toShortString()).append(' ').append(st.toString().replace("Block{", "").replace("minecraft:", "")); }
+        return b.toString();
+    }
     private static void wheel(GameTestHelper h) { h.setBlock(WHEEL, Registry.WATER_WHEEL.get().defaultBlockState().setValue(WaterWheelBlock.FACING, Direction.NORTH)); }
     private static Belts.End end(GameTestHelper h, BlockPos p, Direction face) { return new Belts.End(h.absolutePos(p), face); }
     /** Ties a belt the way the item does, or fails with the reason it can't. */
     private static void belt(GameTestHelper h, BlockPos a, Direction af, BlockPos b, Direction bf) {
         String why = Belts.problem(h.getLevel(), end(h, a, af), end(h, b, bf));
-        is(why == null, "the belt didn't fit: " + why);
+        is(why == null, "the belt didn't fit: " + why + scene(h));
         Belts.tie(h.getLevel(), end(h, a, af), end(h, b, bf), 3);
     }
     private static void no(GameTestHelper h, String want, BlockPos a, Direction af, BlockPos b, Direction bf) {
@@ -80,7 +86,7 @@ public class RotationTests {
     @InGame(ticks = 300)
     public static void stillWaterDoesNothing(GameTestHelper h) {
         channel(h, false); wheel(h); var p = press(h, Registry.MECHANICAL_PRESS.get(), FAR, 4); belt(h, WHEEL, Direction.UP, FAR, Direction.UP);
-        h.runAfterDelay(200, () -> { is(plates(p) == 0 && !p.isTurning(), "still water turned the press"); h.succeed(); });
+        h.runAfterDelay(200, () -> { is(plates(p) == 0 && !p.isTurning(), "still water turned the press" + scene(h)); h.succeed(); });
     }
 
     @InGame(ticks = 300)
@@ -106,7 +112,7 @@ public class RotationTests {
         var p = press(h, Registry.MECHANICAL_PRESS.get(), FAR, 4); var q = press(h, Registry.MECHANICAL_PRESS.get(), second, 4);
         belt(h, FAR, Direction.UP, post, Direction.UP); belt(h, post, Direction.UP, WHEEL, Direction.UP); belt(h, second, Direction.UP, WHEEL, Direction.UP);
         no(h, "loop", post, Direction.UP, WHEEL, Direction.UP); no(h, "has_belt", FAR, Direction.UP, WHEEL, Direction.UP);
-        h.runAfterDelay(80, () -> is(p.isTurning() && q.isTurning(), "both presses should turn: " + p.isTurning() + " " + q.isTurning()));
+        h.runAfterDelay(80, () -> is(p.isTurning() && q.isTurning(), "both presses should turn: " + p.isTurning() + " " + q.isTurning() + scene(h)));
         h.runAfterDelay(81, () -> h.setBlock(post, Blocks.AIR));
         h.runAfterDelay(130, () -> { is(!p.isTurning() && q.isTurning(), "only the press behind the broken post should stop"); h.assertItemEntityCountIs(Registry.DRIVE_BELT.get(), post, 3, 6); h.succeed(); });
     }
@@ -305,7 +311,7 @@ public class RotationTests {
     @InGame(ticks = 100)
     public static void everyRecipeLoaded(GameTestHelper h) {
         var m = h.getLevel().getRecipeManager();
-        for (String id : new String[]{"water_wheel", "drive_belt", "belt_post", "item_pipe", "alloy_crucible", "hand_crank", "ember_boiler", "brass_heat_pipe"})
+        for (String id : new String[]{"water_wheel", "drive_belt", "belt_post", "item_pipe", "alloy_crucible", "crusher", "sifting_table", "sifter", "hand_crank", "ember_boiler", "brass_heat_pipe"})
             is(m.byKey(new net.minecraft.resources.ResourceLocation("aof_industry", id)).isPresent(), "recipe missing: " + id);
         is(!Block.getDrops(Registry.WATER_WHEEL.get().defaultBlockState(), h.getLevel(), h.absolutePos(PRESS), null).isEmpty(), "the Water Wheel drops nothing");
         h.succeed();

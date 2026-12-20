@@ -84,7 +84,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
 
     // ---- rotation (redesign v2 §3): a Hand Crank, our Water Wheel, or a Create shaft running into a face ----
     private int turnTicks;
-    /** Machines that can be turned instead of fuelled override this (the press now; Crusher, Vat, Assembler later). */
+    /** Machines that can be turned instead of fuelled override this (the press and Crusher now; Vat and Assembler later). */
     public boolean acceptsRotation() { return false; }
     /** True while it's being turned. */
     public boolean isTurning() { return turnTicks > 0; }

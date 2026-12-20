@@ -1,0 +1,15 @@
+{
+  "type": "aof_industry:crushing",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:raw_materials/moonsilver"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "aof_industry:crushed_moonsilver"
+  },
+  "time": 100
+}

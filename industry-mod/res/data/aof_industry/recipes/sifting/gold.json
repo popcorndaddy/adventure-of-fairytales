@@ -1,0 +1,12 @@
+{
+  "type": "aof_industry:sifting",
+  "ingredient": {
+    "tag": "aof_industry:crushed_ores/gold"
+  },
+  "result": {
+    "item": "aof_industry:sifted_gold"
+  },
+  "nuggets": {
+    "item": "minecraft:gold_nugget"
+  }
+}

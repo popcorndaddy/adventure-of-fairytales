@@ -15,7 +15,7 @@ def put(s, name, move, rgb=None):
     keep = s.tex(REF); t = keep.copy(); t[..., :3] *= np.array(rgb); s.cache[REF] = t; s.model(M + name + '.json', A + '/models', move); s.cache[REF] = keep
 def crusher(s, o, t=0, lit=True, ore=True):
     put(s, 'crusher' + ('_on' if lit else ''), o); a = t * 4
-    put(s, 'crusher_drum', chain(turnz(a, 4.75, 9), o)); put(s, 'crusher_drum', chain(turnz(-a + 22.5, 11.25, 9), o))
+    put(s, 'crusher_drum', chain(turnz(-a, 4.75, 9), o)); put(s, 'crusher_drum', chain(turnz(a + 22.5, 11.25, 9), o))
     if ore: put(s, 'crusher_ore', o, IRON); put(s, 'tray_crushed', o, IRON)
 def table(s, o, i=0):
     put(s, 'sifting_table', o)

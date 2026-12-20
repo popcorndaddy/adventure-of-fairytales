@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "aof_industry:crushed_copper",
+    {
+      "id": "create:crushed_raw_copper",
+      "required": false
+    }
+  ]
+}
