@@ -13,16 +13,27 @@ from plates, so this is the player's first hour with the mod.
 - **Use:** right-click it with an ingot to lay the ingot on the anvil plate, where you can see it. Right-click with
   an empty hand to take it back.
 - **Hammering:** right-click the bench while holding the Artificer's Hammer to strike. Each strike flattens the metal
-  you can see, in four steps from ingot to plate, with sparks and a clang. When it's flat, the plate pops up.
+  you can see, in steps from ingot to plate, with sparks and a clang. When it's flat, the plate pops up.
+- **The metal shown is the real item** (owner, 19 Dec: the textures must match the metal on it through every phase): the
+  ingot you laid down, lying flat, then the plate it becomes, each in its own texture. It glows hot from the forge and
+  cools with each strike, so its own texture shows through by the end.
+- **Look (approved 19 Dec):** a raised anvil, a small brick forge in the back corner, a tool board, a drawer and rails.
 - **The beat:** the bench's ember glows brighter for a moment every 0.8 seconds, with a soft tick. A strike on the
   glow counts double. Six strikes make a plate, or three on the beat. Nothing ever fails; rhythm just makes it faster.
 - **Metals:** iron, copper and gold, plus ours once they exist (Emberbrass, Moonsilver). Any ingot whose plate exists
   in the pack works, so Create's sheets count too (the pack already treats them as the same plate).
 - **Later:** the Assembler (Chapter 8) learns recipes from what you do on this bench. Nothing for that yet.
 
-### Artificer's Hammer (tool)
-- Strikes the bench. 256 uses.
-- Also a weak weapon (like a stone axe), so it isn't useless in a pinch.
+### Artificer's Hammer (tool), in three tiers (owner, 19 Dec: "different tiers that hit faster or twice at once and
+have more durability")
+| Hammer | Arrives | Strikes | Each strike counts | Uses |
+|---|---|---|---|---|
+| Artificer's Hammer (iron) | Ch 1 | one every 0.4 s | 1 (2 on the beat) | 256 |
+| Emberbrass Hammer | Ch 2 | one every 0.25 s | 1 (2 on the beat) | 640 |
+| Moonsilver Hammer | Ch 10 | one every 0.25 s | 2 (4 on the beat) | 1500 |
+- Each tier is crafted from the one before it plus two of its metal's ingots.
+- All three are also weak weapons (like a stone axe), so they aren't useless in a pinch.
+- Icons: a silver head with an oak handle (owner, 19 Dec), in each metal for the higher tiers.
 
 ### Artificer's Wrench (tool)
 The Buffer Chest was merged into it (owner, 13 Dec). It works on every block of ours: crates, smelters, presses and
@@ -65,8 +76,8 @@ everything that comes later.
 - **Workbench:** a block model with a texture per face; the four flattening steps of the metal; the ember glow.
 - **Hammer, Wrench, Pouch and Journal:** item icons. Plate and outline rules follow the style guide; edges are the
   material's darker shade, not harsh black.
-- **The hammer strike:** a short bench and metal reaction (anticipation, impact, settle), planned beat by beat per
-  `docs/animation-directive.md`, with sparks and a clang from the sound library.
+- **The hammer strike:** planned beat by beat in `tools/industry_art/ch1/strike.py` (impact, rebound, work, settle,
+  sparks; bigger on the beat), per `docs/animation-directive.md`, with sparks and a clang from the sound library.
 
 ## Old worlds
 - No existing ids change.

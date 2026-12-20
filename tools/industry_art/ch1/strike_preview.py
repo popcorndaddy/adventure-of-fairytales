@@ -25,12 +25,11 @@ def shift(parts, dy):
 
 def metal(step_a, step_b, k, sq, dy):
     a, b = bench.STEPS[step_a], bench.STEPS[step_b]
-    sx, sz, h = (a[i] + (b[i] - a[i]) * k for i in range(3))
+    kind = b[0] if k > 0.5 else a[0]                       # the ingot turns into the plate halfway through the strike
+    sx, sz, h = (a[i] + (b[i] - a[i]) * k for i in (1, 2, 3))
     sx *= 1 + (1 - sq) * 0.2; sz *= 1 + (1 - sq) * 0.2; h *= sq
-    saved = bench.STEPS[4]; bench.STEPS[4] = (sx, sz, h)
     from preview import heat
-    p = metal_parts(4, 'iron', hot=heat(step_a + (step_b - step_a) * k)); bench.STEPS[4] = saved
-    return shift(p, dy)
+    return shift(metal_parts(step_b, 'iron', hot=heat(step_a + (step_b - step_a) * k), size=(kind, sx, sz, h)), dy)
 
 def glow_sprite(r, col, a):
     im = Image.new('RGBA', (2 * r, 2 * r)); d = ImageDraw.Draw(im)
@@ -82,7 +81,7 @@ def main(out):
             dt = t - strikes[2][0]
             px, py, pz = cx - dt * 0.35, cy + 1 + dt * 1.6 - 0.12 * dt * dt * 1.6, cz - dt * 0.25
             if py > 10:
-                plate = metal_parts(4, 'iron', hot=0.2)
+                plate = metal_parts(4, 'iron', hot=0.35)
                 lo, hi, fm, r = plate[0]
                 ox, oz = (16 - px) - (lo[0] + hi[0]) / 2, (16 - pz) - (lo[2] + hi[2]) / 2
                 plate = [((lo[0] + ox, py, lo[2] + oz), (hi[0] + ox, py + 1, hi[2] + oz), fm, None)]

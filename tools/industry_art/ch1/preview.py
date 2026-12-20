@@ -14,26 +14,31 @@ def glowcol(k):
     return GLOWRAMP[-1][1]
 def heat(step):
     """The metal comes off the forge glowing and cools a little with each strike (game: same numbers)."""
-    return 1.0 - 0.15 * step
-def metal_parts(step, metal, hot=None):
-    """The worked-metal grid coloured as hot metal: each grey tone picks a colour from the glow ramp, scaled by heat,
-    blended toward the metal's own colour as it cools."""
-    w = Image.open('/tmp/bp/textures/block/worked_metal.png').convert('RGBA')
-    k = heat(step) if hot is None else hot
-    base = TINT[metal]; px = w.load()
+    return 1.0 - 0.2 * step
+ITEMS = {'iron': ('/tmp/ref/vanilla/assets/minecraft/textures/item/iron_ingot.png',
+                 '/home/claude/adventure-of-fairytales/industry-mod/res/assets/aof_industry/textures/item/iron_plate.png'),
+         'copper': ('/tmp/ref/vanilla/assets/minecraft/textures/item/copper_ingot.png',
+                    '/tmp/ref/create/assets/create/textures/item/copper_sheet.png')}
+def hot_icon(path, k):
+    """The item's own texture, glowing: each pixel keeps its shading but takes the glow colour for its brightness."""
+    im = Image.open(path).convert('RGBA').crop((0, 0, 16, 16)); px = im.load()
     for y in range(16):
         for x in range(16):
             r, g, b, a = px[x, y]
             if not a: continue
-            tone = r / 255
-            hc = glowcol(min(1, k * (0.65 + 0.35 * tone)))
-            mc = tuple(int(base[i] * tone) for i in range(3))
-            m = min(1, k * 1.3)
-            px[x, y] = tuple(int(mc[i] + (hc[i] - mc[i]) * m) for i in range(3)) + (a,)
-    sx, sz, h = bench.STEPS[step]; cx, cy, cz = bench.PLATE_CENTRE
+            tone = (r + g + b) / 765
+            hc = glowcol(min(1, k * (0.55 + 0.45 * tone)))
+            m = min(1, k * 1.25)
+            px[x, y] = tuple(int((r, g, b)[i] + (hc[i] - (r, g, b)[i]) * m) for i in range(3)) + (a,)
+    return im
+
+def metal_parts(step, metal, hot=None, size=None):
+    kind, sx, sz, h = bench.STEPS[step] if size is None else size
+    k = heat(step) if hot is None else hot
+    icon = hot_icon(ITEMS[metal][0 if kind == 'ingot' else 1], k)
+    cx, cy, cz = bench.PLATE_CENTRE
     x0, x1 = 16 - (cx + sx / 2), 16 - (cx - sx / 2); z0, z1 = 16 - (cz + sz / 2), 16 - (cz - sz / 2)
-    u, v, hh = int(round(sx)), int(round(sz)), max(1, int(round(h)))
-    return [((x0, cy, z0), (x1, cy + h, z1), {'front': (w, (0, 0, u, hh)), 'side': (w, (0, 0, v, hh)), 'up': (w, (0, 0, u, v))}, None)]
+    return [((x0, cy, z0), (x1, cy + h, z1), {'up': (icon, (0, 0, 16, 16))}, None)]
 
 def frame(step=None, metal='iron', glow=False, s=9):
     p = parts_of('/tmp/bp/models/block/artificers_workbench.json', '/tmp/bp')

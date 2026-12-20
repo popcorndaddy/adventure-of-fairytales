@@ -49,8 +49,11 @@ WORKED = [  # the metal being hammered, in greys (tinted in game): dents from th
     "5444444444444443",
     "4333333333333333",
 ]
-# the five steps from ingot to plate (x, z sizes and height in pixels), centred on the anvil's face
-STEPS = [(6.0, 3.0, 2.0), (6.5, 3.8, 1.75), (7.0, 4.8, 1.5), (7.0, 5.8, 1.25), (7.0, 6.8, 1.0)]
+# The five steps from ingot to plate. The metal is the real item lying flat on the anvil (the ingot you put down, then
+# the plate it becomes), so it always shows that metal's own texture. Each step: (which item, width, depth, height in
+# pixels). The ingot spreads wider and flatter for three strikes; from the fourth it is the plate.
+STEPS = [('ingot', 8.0, 8.0, 1.2), ('ingot', 8.8, 8.4, 1.0), ('ingot', 9.6, 8.8, 0.8), ('plate', 9.2, 8.6, 0.7),
+         ('plate', 9.8, 9.0, 0.6)]
 PLATE_CENTRE = (7.5, 16.0, 8.0)
 
 def grid(rows, pal=P, size=16, im=None, ox=0, oy=0):
