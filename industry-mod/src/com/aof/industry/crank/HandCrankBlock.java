@@ -72,6 +72,10 @@ public class HandCrankBlock extends BaseEntityBlock {
     @Override public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return SHAPES[s.getValue(FACING).get3DDataValue()]; }
     @Override public VoxelShape getCollisionShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return Shapes.empty(); }
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new HandCrankBlockEntity(pos, state); }
+    @Override public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level l, BlockState s,
+            net.minecraft.world.level.block.entity.BlockEntityType<T> t) {
+        return l.isClientSide ? createTickerHelper(t, Registry.HAND_CRANK_BE.get(), HandCrankBlockEntity::clientTick) : null;
+    }
 
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {

@@ -1,0 +1,85 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "panel": "aof_industry:block/machine_panel",
+    "panel2": "aof_industry:block/machine_panel_alt",
+    "plain": "aof_industry:block/machine_panel_plain",
+    "band": "aof_industry:block/machine_brass_band",
+    "brass": "aof_industry:block/machine_brass",
+    "dark": "aof_industry:block/machine_soot",
+    "gear": "aof_industry:block/machine_gear",
+    "trim": "aof_industry:block/press_trim",
+    "post": "aof_industry:block/press_post",
+    "beam": "aof_industry:block/press_beam",
+    "base": "aof_industry:block/press_base",
+    "wheel": "aof_industry:block/press_wheel",
+    "particle": "aof_industry:block/machine_panel"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        16,
+        7
+      ],
+      "to": [
+        9,
+        18.5,
+        9
+      ],
+      "faces": {
+        "up": {
+          "texture": "#post"
+        },
+        "down": {
+          "texture": "#post"
+        },
+        "north": {
+          "texture": "#post"
+        },
+        "east": {
+          "texture": "#post"
+        },
+        "west": {
+          "texture": "#post"
+        },
+        "south": {
+          "texture": "#post"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        18.5,
+        5.5
+      ],
+      "to": [
+        10.5,
+        20,
+        10.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#wheel"
+        },
+        "down": {
+          "texture": "#wheel"
+        },
+        "north": {
+          "texture": "#wheel"
+        },
+        "east": {
+          "texture": "#wheel"
+        },
+        "west": {
+          "texture": "#wheel"
+        },
+        "south": {
+          "texture": "#wheel"
+        }
+      }
+    }
+  ]
+}

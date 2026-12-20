@@ -9,70 +9,107 @@
     "brass": "aof_industry:block/machine_brass",
     "dark": "aof_industry:block/machine_soot",
     "gear": "aof_industry:block/machine_gear",
+    "trim": "aof_industry:block/press_trim",
+    "post": "aof_industry:block/press_post",
+    "beam": "aof_industry:block/press_beam",
+    "base": "aof_industry:block/press_base",
+    "wheel": "aof_industry:block/press_wheel",
     "particle": "aof_industry:block/machine_panel"
   },
   "elements": [
     {
       "from": [
         7,
-        11,
-        5
+        10,
+        7
       ],
       "to": [
         9,
-        15,
-        7
+        13.5,
+        9
       ],
       "faces": {
         "up": {
-          "texture": "#plain"
+          "texture": "#post"
         },
         "down": {
-          "texture": "#plain"
+          "texture": "#post"
         },
         "north": {
-          "texture": "#plain"
+          "texture": "#post"
         },
         "east": {
-          "texture": "#plain"
+          "texture": "#post"
         },
         "west": {
-          "texture": "#plain"
+          "texture": "#post"
         },
         "south": {
-          "texture": "#plain"
+          "texture": "#post"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        9,
+        4
+      ],
+      "to": [
+        12,
+        10,
+        12
+      ],
+      "faces": {
+        "up": {
+          "texture": "#post"
+        },
+        "down": {
+          "texture": "#post"
+        },
+        "north": {
+          "texture": "#post"
+        },
+        "east": {
+          "texture": "#post"
+        },
+        "west": {
+          "texture": "#post"
+        },
+        "south": {
+          "texture": "#post"
         }
       }
     },
     {
       "from": [
         5,
-        9,
-        3
+        8,
+        5
       ],
       "to": [
         11,
-        11,
-        9
+        9,
+        11
       ],
       "faces": {
         "up": {
-          "texture": "#brass"
+          "texture": "#beam"
         },
         "down": {
-          "texture": "#brass"
+          "texture": "#beam"
         },
         "north": {
-          "texture": "#brass"
+          "texture": "#beam"
         },
         "east": {
-          "texture": "#brass"
+          "texture": "#beam"
         },
         "west": {
-          "texture": "#brass"
+          "texture": "#beam"
         },
         "south": {
-          "texture": "#brass"
+          "texture": "#beam"
         }
       }
     }

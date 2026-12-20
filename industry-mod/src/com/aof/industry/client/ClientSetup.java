@@ -29,7 +29,7 @@ public final class ClientSetup {
         modBus.addListener((ModelEvent.RegisterAdditional e) -> {
             e.register(MachineRenderers.PRESS_HEAD);
             e.register(HandCrankRenderer.ARM);
-            e.register(MachineRenderers.PRESS_GEAR);
+            e.register(MachineRenderers.PRESS_WHEEL);
             e.register(MachineRenderers.SMELTER_GEAR);
             for (String c : new String[]{"sorting_crate", "iron_sorting_crate", "emberbrass_sorting_crate", "moonsilver_sorting_crate"})
             {

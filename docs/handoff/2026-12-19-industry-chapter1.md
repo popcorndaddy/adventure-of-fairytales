@@ -46,3 +46,17 @@ Install on the PC needs Colten's go-ahead (game closed, keep 1.4.0 in the Recycl
     Art from `tools/industry_art/stage1/crank.py`; preview `dev/stage1/crank_turn_sheet.png`, `crank_held.gif`.
 - Not done yet: the crank's look is waiting for Colten's approval; the teams change to Moonsilver channels; journal
   pages (owner: the book waits until the items are done). Nothing tested in game.
+
+## Update, 19 Dec 22:10: crank and press redesign (owner's concept)
+- The crank now turns continuously while held (owner: "one full smooth rotation"): `anim/CrankMotion.next` spins up
+  over ~5 ticks to one turn a second and coasts down over ~9 ticks; client-ticked angle, interpolated per frame.
+  CrankTest 10/10.
+- The Mechanical Press is redesigned from Colten's rough concept (inspiration, not a copy): open four-post frame,
+  brass trim, steel posts, dark iron beams with brass caps, a brown base, stepped steel bed and platen, a wooden
+  hand-wheel on the screw (replaces the side gear and turns as the flywheel did), tie rods a crank sits on.
+  Textures `tools/industry_art/stage1/press_art.py` (tiers recolour the trim), parts in
+  `tools/industry_data/machines_models.py`. Preview `dev/stage1/press_redesign.png`, `crank_spin.gif`.
+- **Careful:** `tools/industry_data/gen.py` is out of date: running it deletes the anvil, the crank and the newer
+  crate files and rewrites the language file. Only the press files were written from it (filtered writer). Fix or
+  retire it before using it again.
+- Owner (22:06): other outdated blocks get remade later, once the mod is finished; only the press for now.

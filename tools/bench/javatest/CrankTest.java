@@ -1,6 +1,6 @@
 import com.aof.industry.anim.*;
 
-/** The Hand Crank: each turn's motion (a quarter turn with a small overshoot) and what a turn gives the machine. */
+/** The Hand Crank: one smooth, continuous rotation while held (owner, 19 Dec 22:02), and what turning gives the machine. */
 public class CrankTest {
     static int fails, passes;
     static void ok(String name, boolean cond, Object detail) {
@@ -8,23 +8,25 @@ public class CrankTest {
         System.out.println((cond ? "PASS " : "FAIL ") + name + (cond ? "" : "  " + detail));
     }
     public static void main(String[] a) {
-        ok("a turn is a quarter turn", CrankMotion.STEP == 90, CrankMotion.STEP);
-        ok("a turn lasts 4 ticks, the same as Minecraft repeats a held right-click", CrankMotion.TICKS == 4, CrankMotion.TICKS);
-        ok("starts at 0 and ends at the full step", CrankMotion.turn(0) == 0 && Math.abs(CrankMotion.turn(CrankMotion.TICKS) - 1) < 1e-9, CrankMotion.turn(4));
-        double peak = 0, prev = -1; boolean rising = true; int peakAt = 0;
-        for (int i = 0; i <= 40; i++) {
-            double t = CrankMotion.TICKS * i / 40.0, v = CrankMotion.turn(t);
-            if (v > peak) { peak = v; peakAt = i; }
-            if (i <= peakAt && v < prev - 1e-9) rising = false;
-            prev = v;
-        }
-        ok("a small overshoot (weight): peak between 2% and 8% past the step", peak > 1.02 && peak < 1.08, peak);
-        ok("rises smoothly up to the peak", rising, "");
-        ok("the first tick moves less than half the step (anticipation of effort)", CrankMotion.turn(1) < 0.5, CrankMotion.turn(1));
-        ok("after the turn it rests exactly on the step", CrankMotion.turn(9) == 1.0, CrankMotion.turn(9));
-        ok("each turn powers the machine for 10 ticks (held, it never stops)", CrankMotion.POWER_TICKS == 10 && CrankMotion.POWER_TICKS > CrankMotion.TICKS, "");
-        ok("cranked machines run at 75% of fuelled speed", Math.abs(CrankMotion.SPEED - 0.75) < 1e-9, CrankMotion.SPEED);
+        ok("full speed is one whole turn a second", Math.abs(CrankMotion.FULL * 20 - 360) < 1e-9, CrankMotion.FULL);
+        double s = 0; int ticks = 0;
+        while (s < CrankMotion.FULL * 0.95 && ticks < 100) { s = CrankMotion.next(s, true); ticks++; }
+        ok("held, it spins up smoothly to full speed in about a third of a second", ticks >= 4 && ticks <= 8, ticks);
+        double first = CrankMotion.next(0, true);
+        ok("the first tick is gentle (the hand takes the weight)", first > 0 && first < CrankMotion.FULL * 0.3, first);
+        double max = 0, v = 0; boolean smooth = true; double prevStep = 0;
+        for (int i = 0; i < 60; i++) { double n = CrankMotion.next(v, true); if (i > 0 && n - v > prevStep + 1e-9 && i > 3) smooth = false; prevStep = n - v; v = n; max = Math.max(max, v); }
+        ok("never faster than full speed", max <= CrankMotion.FULL + 1e-9, max);
+        ok("held for 3 seconds it turns about 3 full turns", Math.abs(total(60) - 1080) < 120, total(60));
+        double r = CrankMotion.FULL; int stop = 0;
+        while (r > 0.05 && stop < 100) { r = CrankMotion.next(r, false); stop++; }
+        ok("let go, it coasts to a stop in about half a second", stop >= 6 && stop <= 14, stop);
+        ok("and stops completely", CrankMotion.next(0.01, false) == 0, CrankMotion.next(0.01, false));
+        ok("held means a use in the last 5 ticks (Minecraft repeats a held right-click every 4)", CrankMotion.held(5) && !CrankMotion.held(6), "");
+        ok("each use powers the machine for 10 ticks", CrankMotion.POWER_TICKS == 10, CrankMotion.POWER_TICKS);
+        ok("turned machines run at 75% of fuelled speed", Math.abs(CrankMotion.SPEED - 0.75) < 1e-9, CrankMotion.SPEED);
         System.out.println(passes + " passed, " + fails + " failed");
         if (fails > 0) System.exit(1);
     }
+    static double total(int n) { double v = 0, ang = 0; for (int i = 0; i < n; i++) { v = CrankMotion.next(v, true); ang += v; } return ang; }
 }

@@ -22,7 +22,7 @@ import net.minecraftforge.client.model.data.ModelData;
 public final class MachineRenderers {
     private MachineRenderers() {}
     public static final ResourceLocation PRESS_HEAD = new ResourceLocation("aof_industry", "block/mechanical_press_head");
-    public static final ResourceLocation PRESS_GEAR = new ResourceLocation("aof_industry", "block/mechanical_press_gear");
+    public static final ResourceLocation PRESS_WHEEL = new ResourceLocation("aof_industry", "block/mechanical_press_wheel");
     public static final ResourceLocation SMELTER_GEAR = new ResourceLocation("aof_industry", "block/hearth_smelter_gear");
 
     static float yRot(Direction f) { return switch (f) { case EAST -> 90; case SOUTH -> 180; case WEST -> 270; default -> 0; }; }
@@ -65,7 +65,7 @@ public final class MachineRenderers {
             if (!item.isEmpty()) {
                 boolean squashed = mo.pressing(pt);
                 pose.pushPose();
-                pose.translate(8 / 16.0, 5 / 16.0 + 0.002, 6 / 16.0);
+                pose.translate(8 / 16.0, 5 / 16.0 + 0.002, 8 / 16.0);
                 pose.mulPose(Axis.XP.rotationDegrees(90));
                 float sc = 0.42f;
                 if (squashed) pose.scale(sc * 1.18f, sc * 1.18f, sc * 0.35f); else pose.scale(sc, sc, sc);
@@ -77,11 +77,13 @@ public final class MachineRenderers {
             pose.translate(0, -drop / 16.0, 0);
             model(pose, buf, PRESS_HEAD, state, light, overlay);
             pose.popPose();
-            // the drive gear is a flywheel: spins up, coasts down, stutters as the ram lands
+            // the hand-wheel on the screw is a flywheel: spins up, coasts down, stutters as the platen lands
             float angle = (float) mo.flywheel.angle(pt);
             pose.pushPose();
-            spin(pose, 9, 12, angle);
-            model(pose, buf, PRESS_GEAR, state, light, overlay);
+            pose.translate(0.5, 0, 0.5);
+            pose.mulPose(Axis.YP.rotationDegrees(angle));
+            pose.translate(-0.5, 0, -0.5);
+            model(pose, buf, PRESS_WHEEL, state, light, overlay);
             pose.popPose();
             pose.popPose();
         }
