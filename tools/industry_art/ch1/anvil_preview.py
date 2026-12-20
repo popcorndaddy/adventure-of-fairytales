@@ -19,7 +19,7 @@ ITEMS = {'iron': ('/tmp/ref/vanilla/assets/minecraft/textures/item/iron_ingot.pn
 
 ROOT = '/tmp/ap'
 CENTRE = (8.0, 16.0, 8.0)
-LANTERN = (4.0, 6.5, 8.0)
+LANTERN = (7.5, 4.5, 2.5)          # the glow's centre: the coals
 def heat(step): return 1.0 - 0.2 * step
 
 def boxes_layer(parts, s, size, dy=0.0):
@@ -50,8 +50,8 @@ def to_screen(p, s, size):
 def scene(s, size, step=None, metal='iron', k=None, lantern=0.0, dy=0.0, squash=1.0, spread=1.0, shape=None):
     parts = parts_of(ROOT + '/models/block/artificers_anvil.json', ROOT)
     im = boxes_layer(parts, s, size, dy)
-    if lantern > 0:
-        lx, ly = to_screen(LANTERN, s, size); spr = glow_sprite(int(2.6 * s), (255, 150, 60), 0.9 * lantern)
+    if True:   # the coals always glow softly; the beat brightens them
+        lx, ly = to_screen(LANTERN, s, size); spr = glow_sprite(int(4.5 * s), (255, 140, 50), 0.35 + 0.55 * lantern)
         im.alpha_composite(spr, (int(lx - spr.width / 2), int(ly - spr.height / 2)))
     if step is not None:
         kind = 'ingot' if step < 3 else 'plate'
@@ -62,7 +62,7 @@ def scene(s, size, step=None, metal='iron', k=None, lantern=0.0, dy=0.0, squash=
 
 def stills(out):
     S, SIZE = 9, 270
-    shots = [('Empty (the lantern glows on the beat)', dict(lantern=1.0)), ('Iron ingot laid down', dict(step=0)),
+    shots = [('Empty, on the beat (the coals flare)', dict(lantern=1.0)), ('Iron ingot laid down', dict(step=0)),
              ('After 1 strike', dict(step=1)), ('After 2 strikes', dict(step=2)), ('After 3: a plate', dict(step=3)),
              ('Last strike, then it pops off', dict(step=4))]
     c = Image.new('RGBA', (SIZE * 3, SIZE * 2 + 30), (139, 139, 139, 255)); d = ImageDraw.Draw(c)

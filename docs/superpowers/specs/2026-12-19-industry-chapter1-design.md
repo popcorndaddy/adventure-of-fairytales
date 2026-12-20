@@ -10,8 +10,8 @@ from plates, so this is the player's first hour with the mod.
 
 ### Artificer's Anvil (block; replaces the Workbench, owner 19 Dec: "remove the table entirely")
 - Minecraft's anvil shape, retextured so it can't be mistaken for the vanilla one: forged dark iron, a polished
-  striking face with the hardy hole, two brass bands round the top, a brass maker's plate on the waist, and an ember
-  lantern hanging on a hook that glows on the beat. It doesn't do the vanilla anvil's job (renaming, repairs).
+  grey striking face, two brass bands round the top, a brass maker's plate on the waist, and a few hot coals in front of
+  it, on its foot and one on the floor, giving a soft glow (owner, 19 Dec, in place of a lantern and the hardy hole). It doesn't do the vanilla anvil's job (renaming, repairs).
 - **Use:** right-click it with an ingot to lay the ingot on the face. Right-click with an empty hand to take it back.
 - **Hammering:** right-click it while holding a hammer to strike. Each strike flattens the metal, with sparks and a
   clang. When it's flat, the plate pops up.
@@ -19,7 +19,7 @@ from plates, so this is the player's first hour with the mod.
   an actual ingot"): a wide base, sloped sides and a narrow top, which spreads wider and flatter with every strike
   until it is a plate. It wears the real item's colours, read from the ingot's own texture and then the plate's
   (owner: the textures must match the metal through every phase). It glows hot and cools with each strike.
-- **The beat:** the lantern glows brighter for a moment every 0.8 seconds, with a soft tick. A strike on the glow
+- **The beat:** the coals glow brighter for a moment every 0.8 seconds, with a soft tick. A strike on the glow
   counts double. Six points make a plate. Nothing ever fails; rhythm just makes it faster.
 - **Metals:** iron, copper and gold, plus ours once they exist (Emberbrass, Moonsilver). Any ingot whose plate exists
   in the pack works, so Create's sheets count too (the pack already treats them as the same plate).
