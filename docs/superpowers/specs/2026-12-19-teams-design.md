@@ -34,8 +34,8 @@ Rune Core and its storage, Core Keys, Assembler recipes and crafts, Ward sigils,
 
 ## What stays personal
 - **Pop-ups:** only the player who caused them sees them (owner, 19 Dec 21:33).
-- **Your class (path), its ability and cooldown.** It's who your character is, so each teammate picks their own.
-  (Owner to confirm.)
+- **Your class (path), its ability and cooldown.** It's who your character is, so each teammate picks their own
+  (owner, 19 Dec 21:36).
 
 ## Testing
 Unit tests for the helper (FTB Teams present, vanilla teams, none); bench scenarios with two players on a team and
