@@ -70,3 +70,17 @@ Install on the PC needs Colten's go-ahead (game closed, keep 1.4.0 in the Recycl
   hub, wooden handle). Any face still works for other machines later.
 - New preview renderer `tools/industry_art/zview/zview.py`: reads the real model JSON, depth per pixel, Minecraft's
   face shading. The old box-sorting previews drew posts over beams wrongly; use zview for model previews from now on.
+
+## Update, 19 Dec 22:40: owner rejected the boiler, pipe and press art as flat; rework in progress
+- Owner (22:20): the boiler, pipes and press textures are "beyond basic": no depth, texture or colour; the crate is
+  the standard. Owner (22:22): maximum-quality art and design is a requirement (skill update proposed to him).
+- Done so far (WIP, not for review): `tools/industry_art/kit/` paints each face at its exact size into one sheet per
+  model (`kit.py`), and `models.py` rebuilds the press (all tiers), platen, nut, crank, boiler and pipe with real depth
+  (brick fire-box, octagon drum with hoops, flanges, valve, gauge, recessed door). z-fighting fixed (no overlapping
+  coplanar faces). zview's sampling fixed.
+- Still wrong: the faces are painted by code rules, which the style guide forbids. Next: hand-draw every face of
+  about 4 px and larger as pixel grids (about 25 per model; thin strips can stay simple), compare beside the crate and
+  Create at close range and at play distance, critique, then show the owner. The old flat textures (press_*.png,
+  boiler_*.png, heat_pipe*.png) and scripts (stage1/press_art.py, stage1/crank.py, stage2/heat_art.py) are to be
+  deleted once the kit's models are approved. The Ember Boiler and Heat Pipe code works and is tested (HeatTest
+  10/10); only the art is pending. Water Wheel and Create support are still to do.
