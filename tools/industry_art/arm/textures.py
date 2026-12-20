@@ -1,72 +1,58 @@
-"""The Transfer Arm's textures, hand-drawn pixel grids (owner, 20 Dec: "more steampunk and darker toned, it looks a little new").
-Tarnished bronze plating with verdigris round the rivets, blackened iron with worn edges and a little rust, and a dark bronze gear.
-Outlines and seams are the material's own darkest shade, never black.   python3 textures.py <textures/block folder>"""
+"""The Transfer Arm's 32x32 texture atlas, hand-drawn region by region (owner, 20 Dec: steampunk, darker, not plain).
+Studied first: Create's Mechanical Arm (a UV-mapped atlas where every face is designed: bevelled edges lit top-left and
+shaded bottom-right, inset dark strips, pins and bolts), vanilla 1.20 copper (corner rivets, verdigris creeping in),
+anvil and blackstone (cool near-black iron), the blast furnace front (iron frame round a grille).
+So: cool blackened iron for the frame and joints, aged bronze plates with bright bevels, verdigris and a weathered copper
+pipe, a pressure gauge on the turret, a glass lens on the claw, steel piston rod. Edges are each material's darkest shade.
+python3 textures.py <textures/block folder>"""
 import sys
 from PIL import Image
 
-BRONZE = {'1': '2A1E0E', '2': '3E2C14', '3': '5E4420', '4': '7C5E2E', '5': 'A07C3E', '6': 'CBA45C', 'p': '4E7A68', 'q': '3E5C4C'}
-IRON = {'1': '1E1C1B', '2': '2E2B29', '3': '403C38', '4': '57514B', '5': '75695F', 'r': '7A4528', 's': '5A3220'}
-PLATE = [
-    "2222222122222222",
-    "2636363253636362",
-    "2p5p5p5235p5p5p2",
-    "2453454234543452",
-    "2544534235434542",
-    "2435443245534432",
-    "2454354234453542",
-    "2343443223443432",
-    "2545534234554452",
-    "2453445235443542",
-    "2534453244534352",
-    "2445354235453442",
-    "2354443234434532",
-    "2p5p5p5235p5p5p2",
-    "2636363253636362",
-    "2222222122222222",
-]
-BLACKENED = [
-    "1222322232223221",
-    "2454445444544452",
-    "2535433343343532",
-    "2443344r34434442",
-    "234433s343343432",
-    "2443453344354342",
-    "3343343223343433",
-    "2222322212223222",
-    "2454435444534452",
-    "2433433r43343342",
-    "2443343s34435442",
-    "2345433433343432",
-    "2443443344344342",
-    "2535433343343532",
-    "2344344334434432",
-    "1222322232223221",
-]
-GEAR = [
-    "................",
-    "......3333......",
-    "...33.3553.33...",
-    "...3543443453...",
-    "....34444443....",
-    ".33344111144333.",
-    ".35444122144453.",
-    ".34441211214443.",
-    ".34441211214443.",
-    ".35444122144453.",
-    ".33344111144333.",
-    "....34444443....",
-    "...3543443453...",
-    "...33.3553.33...",
-    "......3333......",
-    "................",
-]
-def draw(rows, pal, path):
-    assert len(rows) == 16 and all(len(r) == 16 for r in rows), [len(r) for r in rows]
-    im = Image.new("RGBA", (16, 16))
-    for y, r in enumerate(rows):
-        for x, c in enumerate(r):
-            if c != '.': im.putpixel((x, y), tuple(int(pal[c][i:i + 2], 16) for i in (0, 2, 4)) + (255,))
-    im.save(path)
+PAL = {  # iron (cool, dark)
+    'a': '1C1B1E', 'b': '2A292D', 'c': '3A383D', 'd': '4C4A50', 'e': '646168', 'f': '85818A',
+    # aged bronze
+    'g': '33230F', 'h': '4F3618', 'i': '6C4E22', 'j': '8C6A30', 'k': 'AC8640', 'l': 'C9A458',
+    # verdigris, weathered copper
+    'm': '3F7A66', 'n': '5E9C80', 'p': '6A3A24', 'q': '9A5634', 'r': 'C4774A',
+    # steel rod, gauge, lens
+    's': '9A9CA4', 't': 'C8CAD0', 'u': 'E8EAEE', 'v': 'E8DCC0', 'w': 'B02A20', 'y': '3FB8A0', 'z': '9AF0DC'}
+
+R = {  # name: (x, y, rows)
+    'beam_side': (0, 0, ["jllllkllllkllllj", "jkbaabkbaabkbaai", "jkbaabkbaabkbaai", "jjkkkjjkkkjjkkki", "hiiiiiiiiiiiiiig"]),
+    'beam_top': (0, 5, ["jkkkkkkkkkkkkkki", "jkhkkkkhkkkkhkki", "ijjjjjjjjjjjjjjh"]),
+    'fore_side': (0, 8, ["lkeffffffffffekl", "kjdcdddcdddcddjk", "kjcbcccbcccbccjk", "ihbbbbbbbbbbbbhi"]),
+    'fore_top': (0, 12, ["kjeeeeeeeeeeeejk", "jjddddddddddddjj", "ihccccccccccccih"]),
+    'pipe': (0, 15, ["rqrrnqrrrqmnrqrr", "qpqqmpqqqpqmqpqq"]),
+    'rod': (0, 17, ["ututtsututtsutut"]),
+    'cylinder': (0, 18, ["lkjkkjkl", "jihiihij"]),
+    'gear': (16, 0, [".i.ii.i.", "ijjkkjji", ".jkhhkj.", "ikhgghki", "ikhgghki", ".jkhhkj.", "ijjkkjji", ".i.ii.i."]),
+    'gauge': (24, 0, ["hjkkjh", "jvvvvj", "kvvwvk", "kvwbvk", "jvvvvj", "hjkkjh"]),
+    'knuckle': (16, 8, ["cdeedc", "dekjed", "eklkje", "ekjije", "dejied", "cddddc"]),
+    'band': (24, 6, ["effeed", "cdddcb"]),
+    'turret_side': (16, 14, ["edffffde", "jkljjlkj", "dcdccdcd", "bcbbbbcb"]),
+    'turret_top': (24, 8, ["dddeeddd", "dcjkkjcd", "djhiihjd", "ekiaaike", "ekiaaike", "djhiihjd", "dcjkkjcd", "cddddddc"]),
+    'base_top': (0, 20, ["kdeeeeeeeedk", "dcccijjiccce", "ecjkkiikkjcd", "eikhbbbbhkid", "ejkbccccbkjd", "eikbccccbkid",
+                         "eikbccccbkid", "ejkbccccbkjd", "eikhbbbbhkid", "dcjkkiikkjcd", "dcccijjiccce", "kddddddddddk"]),
+    'base_side': (12, 20, ["effeffeffeff", "cbbcbkbcbbcb"]),
+    'jaw': (12, 22, ["lkkkkj", "ibibih"]),
+    'lens': (12, 24, ["deeeed", "dcyycd", "dyzzyd", "dcyycd", "cbbbbc"]),
+    'cheek': (24, 16, ["llllkj", "lkfkji", "lkjjji", "lkjjfi", "kjjjih", "jiiihg"]),
+}
+
+def build():
+    im = Image.new("RGBA", (32, 32))
+    for name, (x0, y0, rows) in R.items():
+        w = len(rows[0]); assert all(len(r) == w for r in rows), name
+        for y, r in enumerate(rows):
+            for x, c in enumerate(r):
+                if c != '.':
+                    assert im.getpixel((x0 + x, y0 + y))[3] == 0, f"{name} overlaps at {x0 + x},{y0 + y}"
+                    im.putpixel((x0 + x, y0 + y), tuple(int(PAL[c][i:i + 2], 16) for i in (0, 2, 4)) + (255,))
+    return im
+
+def uv(name):
+    """The region as Minecraft model uv (0-16 across the 32px atlas)."""
+    x0, y0, rows = R[name]; return (x0 / 2, y0 / 2, (x0 + len(rows[0])) / 2, (y0 + len(rows)) / 2)
+
 if __name__ == "__main__":
-    d = sys.argv[1]
-    draw(PLATE, BRONZE, f"{d}/transfer_arm_bronze.png"); draw(BLACKENED, IRON, f"{d}/transfer_arm_iron.png"); draw(GEAR, BRONZE, f"{d}/transfer_arm_gear.png")
+    build().save(f"{sys.argv[1]}/transfer_arm.png")

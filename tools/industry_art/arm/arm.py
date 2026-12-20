@@ -14,15 +14,15 @@ Idle (nothing to move): the rest pose, with a slow 1-degree drift of the wrist e
 import math
 import numpy as np
 
-SH = np.array([0.0, 7.0])          # shoulder pivot (reach out, height) in pixels
-UPPER, FORE, HAND = 9.0, 9.0, 4.5
+SH = np.array([0.0, 8.0])          # shoulder pivot (reach out, height) in pixels
+UPPER, FORE, HAND = 10.0, 9.0, 3.5
 
 def ease(t): return t * t * (3 - 2 * t)                                    # smoothstep in-out
 def ease_out_back(t, k=1.6): t -= 1; return 1 + t * t * ((k + 1) * t + k)   # overshoots then settles
 def seg(t, a, b): return min(1.0, max(0.0, (t - a) / (b - a)))
 def lerp(a, b, k): return a + (b - a) * k
 
-REST, BACK, BACK_DOWN, LIFT, FRONT_DOWN = (7.5, 14.5), (10.0, 18.0), (11.0, 19.0), (10.0, 21.0), (12.0, 14.0)
+REST, BACK, BACK_DOWN, LIFT, FRONT_DOWN = (7.0, 16.5), (10.0, 20.5), (11.0, 21.5), (10.0, 23.0), (11.5, 16.5)
 OPEN, WIDE, SHUT = 18.0, 40.0, 0.0
 
 def target(t):

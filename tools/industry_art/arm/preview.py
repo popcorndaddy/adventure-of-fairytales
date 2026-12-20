@@ -24,45 +24,54 @@ def box(s, M, o, lo, hi, tex, full=False):
         a = [v % 16 for v in lo]; uv = (0, 0, 16, 16) if full and f in ('east', 'west') else default_uv(f, a, [a[i] + hi[i] - lo[i] for i in range(3)])
         s.face(cs, tex, uv, 0, sh)
 
+import textures as TX
 def along(a, b):
     """A frame whose -z runs from a to b (for rods)."""
     z = -(b - a) / np.linalg.norm(b - a); up = np.array([0, 1.0, 0]) if abs(z[1]) < .95 else np.array([1.0, 0, 0])
     x = np.cross(up, z); x /= np.linalg.norm(x); y = np.cross(z, x)
     return np.stack([x, y, z], axis=1)
 
+def part(s, M, o, lo, hi, tex, faces):
+    """A box with a designed atlas region on each face: faces = {face: (region, rotation)}; unnamed faces use '*'."""
+    for f in ('up', 'down', 'north', 'south', 'east', 'west'):
+        reg, rot = faces.get(f, faces.get('*'))
+        cs = [M @ np.array(c, float) + o for c in corners(f, lo, hi)]
+        n = np.cross(cs[1] - cs[0], cs[2] - cs[0]); n = -n / (np.linalg.norm(n) + 1e-9)
+        ax = int(np.argmax(np.abs(n))); sh = (.6, 1 if n[1] > 0 else .5, .8)[ax]
+        s.face(cs, tex, TX.uv(reg), rot, sh)
+
 def draw_arm(s, at, p, T, item=None):
-    """The arm at block `at` (pixels of its corner), facing north at yaw 0. Steampunk: blackened iron, tarnished bronze, gears."""
-    o = np.array(at, float); C = o + np.array([8, 0, 8])
-    box(s, np.eye(3), o, (1.5, 0, 1.5), (14.5, 1.5, 14.5), T['iron'])                 # heavy foot
-    box(s, np.eye(3), o, (3, 1.5, 3), (13, 2.5, 13), T['bronze'])                     # bronze ring it turns on
+    """The arm at block `at` (pixel corner), facing north at yaw 0."""
+    t = T['arm']; o = np.array(at, float); C = o + np.array([8, 0, 8])
+    part(s, np.eye(3), o, (2, 0, 2), (14, 2, 14), t, {'up': ('base_top', 0), '*': ('base_side', 0)})
     Y = Ry(-p['yaw'])
-    box(s, Y, C, (-4, 2.5, -4), (4, 5.5, 4), T['iron'])                               # turret
-    box(s, Y, C, (-3, 3, 4), (3, 7, 7), T['iron']); box(s, Y, C, (-3.2, 5.5, 4.2), (3.2, 6.3, 7.2), T['bronze'])   # counterweight behind, banded
-    box(s, Y, C, (-4.5, 5, -1.75), (-3, 9.5, 1.75), T['iron']); box(s, Y, C, (3, 5, -1.75), (4.5, 9.5, 1.75), T['iron'])   # shoulder cheeks
-    S = C + Y @ np.array([0, arm.SH[1] + 0.5, 0])
-    for side in (-1, 1):                                                              # a gear on each cheek, turning with the shoulder
-        G = Y @ Rx(p['shoulder'] * 2)
-        box(s, G, S + Y @ np.array([side * 4.9, 0, 0]), (-0.4, -3.2, -3.2), (0.4, 3.2, 3.2), T['gear'], True)
+    part(s, Y, C, (-4, 2, -4), (4, 6, 4), t, {'up': ('turret_top', 0), '*': ('turret_side', 0)})
+    part(s, Y, C, (-2, 2.5, 4), (2, 5.5, 4.6), t, {'south': ('gauge', 0), '*': ('band', 0)})                  # pressure gauge on the back
+    S = C + Y @ np.array([0, arm.SH[1] + 1, 0])
+    for side in (-1, 1):
+        part(s, Y, S + Y @ np.array([side * 3.75, 0, 0]), (-0.75, -3, -3), (0.75, 3, 3), t, {'east': ('cheek', 0), 'west': ('cheek', 0), '*': ('band', 0)})
+        part(s, Y @ Rx(p['shoulder'] * 2), S + Y @ np.array([side * 4.75, 0, 0]), (-0.25, -2.5, -2.5), (0.25, 2.5, 2.5), t, {'*': ('gear', 0)})
     U = Y @ Rx(p['shoulder'])
-    box(s, U, S, (-1.75, -1.75, -arm.UPPER), (1.75, 1.75, 1), T['bronze'])
-    a0 = C + Y @ np.array([0, 5.5, 2.5]); a1 = S + U @ np.array([0, -1.75, -4.5])    # piston from the turret to the upper arm
-    mid = a0 + (a1 - a0) * 0.55; Pm = along(a0, a1)
-    box(s, Pm, a0, (-0.9, -0.9, -np.linalg.norm(mid - a0)), (0.9, 0.9, 0), T['bronze'])
-    box(s, Pm, a0, (-0.45, -0.45, -np.linalg.norm(a1 - a0)), (0.45, 0.45, 0), T['iron'])
+    part(s, U, S, (-2.5, -1.5, -arm.UPPER), (2.5, 1.5, 1.5), t, {'east': ('beam_side', 0), 'west': ('beam_side', 0), 'up': ('beam_top', 90), 'down': ('beam_top', 90), '*': ('band', 0)})
+    a0 = C + Y @ np.array([0, 6, 3]); a1 = S + U @ np.array([0, -1.5, -5])                      # steam piston, turret to arm
+    Pm = along(a0, a1); L = np.linalg.norm(a1 - a0)
+    part(s, Pm, a0, (-1, -1, -L * 0.55), (1, 1, 0), t, {'*': ('cylinder', 90)})
+    part(s, Pm, a0, (-0.5, -0.5, -L), (0.5, 0.5, 0), t, {'*': ('rod', 90)})
     E = S + U @ np.array([0, 0, -arm.UPPER])
-    box(s, U, E, (-2.25, -1.5, -1.5), (2.25, 1.5, 1.5), T['iron'])
-    for side in (-1, 1): box(s, Y @ Rx(p['elbow'] * 2), E + Y @ np.array([side * 2.5, 0, 0]), (-0.3, -1.8, -1.8), (0.3, 1.8, 1.8), T['gear'], True)
+    part(s, U, E, (-3, -2, -2), (3, 2, 2), t, {'east': ('knuckle', 0), 'west': ('knuckle', 0), '*': ('band', 0)})
     F = Y @ Rx(p['elbow'])
-    box(s, F, E, (-1.25, -1.25, -arm.FORE), (1.25, 1.25, 0.5), T['bronze'])
+    part(s, F, E, (-1.5, -1.5, -arm.FORE), (1.5, 1.5, 1), t, {'east': ('fore_side', 0), 'west': ('fore_side', 0), 'up': ('fore_top', 90), 'down': ('fore_top', 90), '*': ('band', 0)})
+    part(s, F, E, (-0.5, 1.5, -arm.FORE + 1), (0.5, 2.5, -1), t, {'*': ('pipe', 90)})              # copper steam line along the top
     W = E + F @ np.array([0, 0, -arm.FORE])
-    box(s, Y, W, (-1.75, -1.75, -1.75), (1.75, 0.75, 1.75), T['iron'])
-    for side in (-1, 1):                                                              # the claw: two jaws that swing apart sideways
-        G = Y @ Rz(-side * p['fingers'])
-        pin = W + Y @ np.array([side * 1.1, -1.75, 0])
-        box(s, G, pin, (-0.6 if side > 0 else -0.6, -arm.HAND, -1.1), (0.6, 0, 1.1), T['iron'])
-        box(s, G, pin, (-0.6 - side * 1.3, -arm.HAND - 1.2, -1.1), (0.6 - side * 0.2, -arm.HAND, 1.1), T['bronze'])   # bronze tip, turned in
+    part(s, Y, W, (-2, -3.5, -2), (2, 1, 2), t, {'north': ('lens', 0), 'south': ('lens', 0), 'up': ('turret_top', 0), '*': ('knuckle', 0)})
+    for side in (-1, 1):                                                                       # two jaws hinged fore and aft, never crossing
+        G = Y @ Rx(-side * max(-3.0, p['fingers']))
+        hinge = W + Y @ np.array([0, -3.5, side * 1.6])
+        part(s, G, hinge, (-2, -arm.HAND, -0.75), (2, 0, 0.75), t, {'east': ('jaw', 90), 'west': ('jaw', 90), '*': ('jaw', 0)})
+        z0, z1 = (-1.6, 0.75) if side > 0 else (-0.75, 1.6)
+        part(s, G, hinge, (-2, -arm.HAND - 1.2, z0), (2, -arm.HAND, z1), t, {'*': ('jaw', 0)})       # hooked tip, turned in
     if item is not None and p['holding']:
-        c = W + Y @ np.array([0, -1.75 - arm.HAND - 0.2, 0]); k = 2.4; d = Y @ np.array([0, 0, k]); u = np.array([0, k, 0])
+        c = W + Y @ np.array([0, -3.5 - arm.HAND * 0.6, 0]); k = 2.6; d = Y @ np.array([k, 0, 0]); u = np.array([0, k, 0])
         s.face((c - d + u, c + d + u, c - d - u), item, (0, 0, 16, 16), 0, 1.0); s.face((c + d + u, c - d + u, c + d - u), item, (0, 0, 16, 16), 0, 1.0)
 
 def cube(s, lo, hi, tex, top=None):
@@ -71,8 +80,7 @@ def cube(s, lo, hi, tex, top=None):
 
 def frame(t, size=(560, 460), scale=11, centre=(8, 10, 8), yaw=38, barrel=True):
     s = Scene(R, scale, size, centre, yaw, 24)
-    T = {k: s.tex(v) for k, v in dict(iron='aof_industry:block/transfer_arm_iron', bronze='aof_industry:block/transfer_arm_bronze',
-                                         gear='aof_industry:block/transfer_arm_gear', belt_frame='aof_industry:block/conveyor_frame').items()}
+    T = {k: s.tex(v) for k, v in dict(arm='aof_industry:block/transfer_arm', belt_frame='aof_industry:block/conveyor_frame').items()}
     if barrel: cube(s, (1, 0, 17), (15, 14, 31), s.tex('minecraft:block/barrel_side'), s.tex('minecraft:block/barrel_top'))    # what it takes from, behind
     cube(s, (0, 0, -16), (16, 6, 0), T['belt_frame'], s.tex('aof_industry:block/conveyor_belt'))                          # stand-in for a belt in front
     cube(s, (-16, -16, -16), (32, 0, 32), s.tex('minecraft:block/stone'))
