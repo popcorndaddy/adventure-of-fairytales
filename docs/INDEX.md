@@ -75,6 +75,7 @@ The status line at the top of each file is the one to trust.
 |---|---|
 | `superpowers/specs/2026-12-12-aof-book-style.md` | IMPLEMENTED, RELEASED (1.24.0) |
 | `superpowers/specs/2026-12-06-adventure-book-design.md` | Still in force for the Adventure Book screen; phase 4 (page animations, sounds, wax seals) not built |
+| `superpowers/specs/2026-12-19-campfire-title-design.md` | Campfire title screen: player by a campfire, castle backdrop, Ice and Fire dragon, new layout | DRAFT, waiting for the owner |
 
 ## Other files at the repository root
 
