@@ -61,6 +61,9 @@ public final class IndustryJei implements IModPlugin {
         var level = Minecraft.getInstance().level;
         if (level != null) r.addRecipes(PRESSING, level.getRecipeManager().getAllRecipesFor(Registry.PRESSING.get()));
         r.addRecipes(RecipeTypes.CRAFTING, forkExamples());
+        info(r, Registry.ARTIFICERS_ANVIL.get(), "jei.aof_industry.info.anvil");
+        for (var h : new net.minecraft.world.level.ItemLike[]{Registry.ARTIFICERS_HAMMER.get(), Registry.EMBERBRASS_HAMMER.get(), Registry.MOONSILVER_HAMMER.get()})
+            info(r, h, "jei.aof_industry.info.hammer");
         info(r, Registry.SORTING_CRATE.get(), "jei.aof_industry.info.crate");
         info(r, Registry.IRON_SORTING_CRATE.get(), "jei.aof_industry.info.iron_crate");
         info(r, Registry.EMBERBRASS_SORTING_CRATE.get(), "jei.aof_industry.info.emberbrass_crate");

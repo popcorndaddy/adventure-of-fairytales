@@ -16,6 +16,7 @@ public final class ClientConfig {
     public static final ForgeConfigSpec SPEC;
     public static final ForgeConfigSpec.EnumValue<Detail> DETAIL;
     public static final ForgeConfigSpec.IntValue EFFECT_DISTANCE;
+    public static final ForgeConfigSpec.BooleanValue ANVIL_SPARKS, ANVIL_BEAT_TICK;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -25,6 +26,8 @@ public final class ClientConfig {
                 .defineEnum("animationDetail", Detail.FULL);
         EFFECT_DISTANCE = b.comment("Machines further away than this many blocks only show their main motion.")
                 .defineInRange("effectDistance", 32, 8, 128);
+        ANVIL_SPARKS = b.comment("Sparks fly when you strike the Artificer's Anvil.").define("anvilSparks", true);
+        ANVIL_BEAT_TICK = b.comment("A soft tick on each beat while metal lies on the Artificer's Anvil.").define("anvilBeatTick", true);
         SPEC = b.build();
     }
 

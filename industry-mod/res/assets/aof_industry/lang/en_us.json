@@ -101,5 +101,19 @@
   "gui.aof_industry.take_out": "Take out",
   "gui.aof_industry.take_out.hint": "Moves items you already carry into your inventory. Shift: everything.",
   "gui.aof_industry.put_in": "Put in",
-  "gui.aof_industry.put_in.hint": "Moves items the crate already holds out of your inventory (not your hotbar). Shift: everything."
+  "gui.aof_industry.put_in.hint": "Moves items the crate already holds out of your inventory (not your hotbar). Shift: everything.",
+  "block.aof_industry.artificers_anvil": "Artificer's Anvil",
+  "item.aof_industry.artificers_hammer": "Artificer's Hammer",
+  "item.aof_industry.emberbrass_hammer": "Emberbrass Hammer",
+  "item.aof_industry.moonsilver_hammer": "Moonsilver Hammer",
+  "tooltip.aof_industry.hammer": "Right-click an Artificer's Anvil with an ingot on it to hammer the ingot into a plate.",
+  "tooltip.aof_industry.hammer.iron": "One strike every 0.4 seconds.",
+  "tooltip.aof_industry.hammer.emberbrass": "Strikes faster: one every 0.25 seconds.",
+  "tooltip.aof_industry.hammer.moonsilver": "Strikes fast, and every strike counts twice.",
+  "subtitles.aof_industry.anvil.strike": "Hammer strikes metal",
+  "subtitles.aof_industry.anvil.strike_beat": "Hammer rings on the beat",
+  "subtitles.aof_industry.anvil.beat": "Coals crackle",
+  "subtitles.aof_industry.anvil.done": "Plate pops off",
+  "jei.aof_industry.info.anvil": "Lay an ingot on the anvil (right-click it with the ingot), then strike it with a hammer until it becomes a plate. Six strikes make a plate. The coals in front glow every 0.8 seconds: a strike while they glow counts double. Works with any ingot that has a plate, from any mod. Right-click with an empty hand to take the ingot back. It doesn't rename or repair like a vanilla anvil.",
+  "jei.aof_industry.info.hammer": "Strikes the Artificer's Anvil. The Emberbrass Hammer strikes faster, and the Moonsilver Hammer's strikes count twice. Each is made from the one before it and two ingots of its metal."
 }

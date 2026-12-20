@@ -17,6 +17,8 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.BooleanValue SEASONING;
     public static final ForgeConfigSpec.ConfigValue<List<? extends Integer>> SEASONING_STEPS;
     public static final ForgeConfigSpec.DoubleValue SEASONING_BONUS;
+    public static final ForgeConfigSpec.IntValue ANVIL_POINTS;
+    public static final ForgeConfigSpec.BooleanValue ANVIL_BEAT;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -33,6 +35,12 @@ public final class ServerConfig {
                 .defineList("steps", List.of(500, 5000, 25000), o -> o instanceof Integer i && i > 0);
         SEASONING_BONUS = b.comment("Extra speed per step (0.05 = 5%).")
                 .defineInRange("bonusPerStep", 0.05, 0.0, 0.5);
+        b.pop();
+        b.push("artificersAnvil");
+        ANVIL_POINTS = b.comment("Points that turn an ingot into a plate. A strike is worth 1 point (Moonsilver Hammer: 2).")
+                .defineInRange("pointsPerPlate", 6, 1, 64);
+        ANVIL_BEAT = b.comment("A strike while the coals glow (every 0.8 seconds) counts double.")
+                .define("beatBonus", true);
         b.pop();
         SPEC = b.build();
     }

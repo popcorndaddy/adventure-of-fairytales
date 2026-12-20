@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "aof_industry:emberbrass_hammer"
+    },
+    {
+      "item": "aof_industry:moonsilver_ingot"
+    },
+    {
+      "item": "aof_industry:moonsilver_ingot"
+    }
+  ],
+  "result": {
+    "item": "aof_industry:moonsilver_hammer"
+  }
+}

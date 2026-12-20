@@ -44,7 +44,9 @@ public final class Registry {
     /** Our own sounds (made from CC0 packs by tools/sound/design.py; credits in CREDITS-SOUNDS.md). */
     public static final RegistryObject<net.minecraft.sounds.SoundEvent> PRESS_STAMP = sound("machine.press.stamp"),
             PRESS_LIFT = sound("machine.press.lift"), CRATE_LID_OPEN = sound("crate.lid.open"),
-            CRATE_LID_CLOSE = sound("crate.lid.close"), FORK_TUNE = sound("tool.tuning_fork.tune");
+            CRATE_LID_CLOSE = sound("crate.lid.close"), FORK_TUNE = sound("tool.tuning_fork.tune"),
+            ANVIL_STRIKE = sound("anvil.strike"), ANVIL_STRIKE_BEAT = sound("anvil.strike_beat"), ANVIL_BEAT = sound("anvil.beat"),
+            ANVIL_DONE = sound("anvil.done");
     private static RegistryObject<net.minecraft.sounds.SoundEvent> sound(String name) {
         return SOUNDS.register(name, () -> net.minecraft.sounds.SoundEvent.createVariableRangeEvent(new net.minecraft.resources.ResourceLocation(Industry.MODID, name)));
     }
@@ -84,6 +86,20 @@ public final class Registry {
                     EMBERBRASS_MECHANICAL_PRESS.get(), MOONSILVER_MECHANICAL_PRESS.get()).build(null));
     public static final RegistryObject<MenuType<SmelterMenu>> SMELTER_MENU = MENUS.register("hearth_smelter", () -> IForgeMenuType.create(SmelterMenu::new));
     public static final RegistryObject<MenuType<PressMenu>> PRESS_MENU = MENUS.register("mechanical_press", () -> IForgeMenuType.create(PressMenu::new));
+
+    // ---- Chapter 1: the Artificer's Anvil and its hammers ----
+    public static final RegistryObject<Block> ARTIFICERS_ANVIL = block("artificers_anvil", () -> new com.aof.industry.anvil.ArtificersAnvilBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0f, 1200f).sound(SoundType.ANVIL)
+                    .requiresCorrectToolForDrops().noOcclusion().lightLevel(s -> 4)));
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<BlockEntityType<com.aof.industry.anvil.ArtificersAnvilBlockEntity>> ARTIFICERS_ANVIL_BE = BLOCK_ENTITIES.register("artificers_anvil",
+            () -> BlockEntityType.Builder.of(com.aof.industry.anvil.ArtificersAnvilBlockEntity::new, ARTIFICERS_ANVIL.get()).build(null));
+    public static final RegistryObject<Item> ARTIFICERS_HAMMER = hammer("artificers_hammer", com.aof.industry.anim.AnvilWork.Hammer.IRON);
+    public static final RegistryObject<Item> EMBERBRASS_HAMMER = hammer("emberbrass_hammer", com.aof.industry.anim.AnvilWork.Hammer.EMBERBRASS);
+    public static final RegistryObject<Item> MOONSILVER_HAMMER = hammer("moonsilver_hammer", com.aof.industry.anim.AnvilWork.Hammer.MOONSILVER);
+    public static final DeferredRegister<net.minecraft.core.particles.ParticleType<?>> PARTICLES = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, Industry.MODID);
+    public static final RegistryObject<net.minecraft.core.particles.SimpleParticleType> ANVIL_SPARK = PARTICLES.register("anvil_spark",
+            () -> new net.minecraft.core.particles.SimpleParticleType(false) {});
 
     // ---- the Sorting Crate (moved in from Buddies & Bosses) ----
     private static RegistryObject<Block> crate(String name, com.aof.industry.crate.CrateTier tier, MapColor color, SoundType sound, float strength) {
@@ -152,6 +168,9 @@ public final class Registry {
     }
     private static RegistryObject<Item> item(String name) { return ITEMS.register(name, () -> new Item(new Item.Properties())); }
     private static RegistryObject<Item> die(String name, int uses) { return ITEMS.register(name, () -> new Item(new Item.Properties().durability(uses))); }
+    private static RegistryObject<Item> hammer(String name, com.aof.industry.anim.AnvilWork.Hammer tier) {
+        return ITEMS.register(name, () -> new com.aof.industry.anvil.HammerItem(tier, new Item.Properties()));
+    }
     private static RegistryObject<Item> upgrade(String name, int max) { return ITEMS.register(name, () -> new Item(new Item.Properties().stacksTo(max))); }
 
     public static void init(IEventBus bus) {
@@ -163,5 +182,6 @@ public final class Registry {
         RECIPE_TYPES.register(bus);
         SERIALIZERS.register(bus);
         SOUNDS.register(bus);
+        PARTICLES.register(bus);
     }
 }

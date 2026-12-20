@@ -22,6 +22,7 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(Registry.MECHANICAL_PRESS_BE.get(), MachineRenderers.Press::new);
             e.registerBlockEntityRenderer(Registry.HEARTH_SMELTER_BE.get(), MachineRenderers.Smelter::new);
             e.registerBlockEntityRenderer(Registry.SORTING_CRATE_BE.get(), CrateGemRenderer::new);
+            e.registerBlockEntityRenderer(Registry.ARTIFICERS_ANVIL_BE.get(), AnvilRenderer::new);
         });
         modBus.addListener((ModelEvent.RegisterAdditional e) -> {
             e.register(MachineRenderers.PRESS_HEAD);
@@ -40,6 +41,8 @@ public final class ClientSetup {
             float[] c = d.getTextureDiffuseColors();
             return 0xFF000000 | (int) (c[0] * 255) << 16 | (int) (c[1] * 255) << 8 | (int) (c[2] * 255);
         }, Registry.TUNING_FORK.get()));
+        modBus.addListener((net.minecraftforge.client.event.RegisterParticleProvidersEvent e) ->
+                e.registerSpriteSet(Registry.ANVIL_SPARK.get(), AnvilSparkParticle.Provider::new));
         MinecraftForge.EVENT_BUS.addListener(OutlineRenderer::tick);
         MinecraftForge.EVENT_BUS.addListener(OutlineRenderer::render);
         MinecraftForge.EVENT_BUS.addListener(FrameRecorder::register);

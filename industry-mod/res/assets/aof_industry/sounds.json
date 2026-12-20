@@ -28,5 +28,29 @@
     "sounds": [
       "aof_industry:fork_tune"
     ]
+  },
+  "anvil.strike": {
+    "subtitle": "subtitles.aof_industry.anvil.strike",
+    "sounds": [
+      "aof_industry:anvil_strike"
+    ]
+  },
+  "anvil.strike_beat": {
+    "subtitle": "subtitles.aof_industry.anvil.strike_beat",
+    "sounds": [
+      "aof_industry:anvil_strike_beat"
+    ]
+  },
+  "anvil.beat": {
+    "subtitle": "subtitles.aof_industry.anvil.beat",
+    "sounds": [
+      "aof_industry:anvil_beat"
+    ]
+  },
+  "anvil.done": {
+    "subtitle": "subtitles.aof_industry.anvil.done",
+    "sounds": [
+      "aof_industry:anvil_done"
+    ]
   }
 }

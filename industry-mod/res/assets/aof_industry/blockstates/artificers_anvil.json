@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "aof_industry:block/artificers_anvil"
+    },
+    "facing=east": {
+      "model": "aof_industry:block/artificers_anvil",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "aof_industry:block/artificers_anvil",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "aof_industry:block/artificers_anvil",
+      "y": 270
+    }
+  }
+}

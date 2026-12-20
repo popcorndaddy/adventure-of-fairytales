@@ -65,9 +65,9 @@ everything that comes later.
 
   | Item | Recipe |
   |---|---|
-  | Anvil | Minecraft's anvil recipe (three iron blocks over an iron ingot over three iron ingots), with two gold nuggets beside the middle ingot |
-  | Hammer | two iron ingots and a stick |
-  | Wrench | three iron ingots in a wrench shape, plus an iron nugget |
+  | Anvil | Minecraft's anvil recipe (three iron blocks over an iron ingot over three iron ingots), with two gold nuggets beside the middle ingot; 31 iron, kept on purpose (owner, 19 Dec: "things take time, its what keeps players coming back") |
+  | Hammer | diagonal, so it can't clash with the hoe (owner, 19 Dec): ingots at the top middle, top right and middle right, a stick in the centre and one at the bottom left |
+  | Wrench | iron ingots at the top left, top right and centre, an iron nugget at the bottom middle |
   | Pouch | leather and string |
   | Journal | a book and an iron nugget, shapeless |
 
