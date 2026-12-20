@@ -67,10 +67,11 @@ THOR = [
     (-3, -4, 5.05, 6, 5, 0, 26, 34, {
         "south": g("RRRRRR", "RrRRRR", "RRRrRR", "rRRRRr", "q.rq.q"),
         "north": g("RRRRRR", "RRRRrR", "RRrRRR", "rRRRRr", "q.qr.q")}),
-    # hammer: handle held by the front legs, square steel head below
-    (2.5, 4, -3.5, 1, 3, 1, 42, 26, {"north": g("b", "B", "l"), "south": g("b", "B", "l"), "east": g("b", "B", "l"),
+    # hammer: handle gripped between the front legs, square steel head hanging below (centred under the bee; owner,
+    # 20 Dec: "the way hes holding the hammer is a little off")
+    (-0.5, 3.5, -2.5, 1, 3, 1, 42, 26, {"north": g("b", "B", "l"), "south": g("b", "B", "l"), "east": g("b", "B", "l"),
                                      "west": g("b", "B", "l"), "up": g("b"), "down": g("l")}),
-    (1.5, 7, -4, 3, 2, 2, 48, 26, {"north": g("SSs", "stM"), "south": g("sst", "tMM"), "east": g("Ss", "tM"),
+    (-1.5, 6.5, -3, 3, 2, 2, 48, 26, {"north": g("SSs", "stM"), "south": g("sst", "tMM"), "east": g("Ss", "tM"),
                                    "west": g("Ss", "tM"), "up": g("SSS", "sss"), "down": g("ttt", "MMM")}),
 ]
 JACK = [
@@ -96,6 +97,22 @@ QUEEN = [
     (-0.5, -6.3, -5.5, 1, 1, 1, 30, 26, {f: g("P") for f in ("north", "south", "east", "west", "up", "down")}),
     (2, -6, -5, 1, 1, 1, 34, 26, {f: g("Y") for f in ("north", "south", "east", "west", "up", "down")}),
 ]
+# Thor's hammer crackles now and then (owner, 20 Dec: "the little hammer is cute , can it have a little effect on it like
+# lightning"): these frames are drawn over the hammer, full-bright, for a few ticks at a time, with a vanilla electric
+# spark particle beside it. Only the hammer's boxes, same places as in THOR.
+SPARK = {"a": "#cfeeff", "A": "#8fcfff", "z": "#ffffff"}
+PAL.update(SPARK)
+_HANDLE = (-0.5, 3.5, -2.5, 1, 3, 1, 42, 26)
+_HEAD = (-1.5, 6.5, -3, 3, 2, 2, 48, 26)
+THOR_SPARKS = [
+    [(*_HANDLE, {"north": g(".", "a", "."), "east": g("a", ".", "A"), "west": g(".", "A", "."), "south": g("A", ".", ".")}),
+     (*_HEAD, {"north": g("zA.", ".az"), "south": g(".za", "A.."), "east": g("a.", ".A"), "west": g(".a", "A."),
+               "up": g("a.A", ".z."), "down": g(".a.", "A.a")})],
+    [(*_HANDLE, {"north": g("a", ".", "A"), "east": g(".", "a", "."), "west": g("A", ".", "a"), "south": g(".", "a", ".")}),
+     (*_HEAD, {"north": g(".az", "zA."), "south": g("A.z", ".a."), "east": g(".a", "A."), "west": g("a.", ".A"),
+               "up": g(".z.", "A.a"), "down": g("a.A", ".a.")})],
+]
+
 EGGS = {"thor": ("thunder", "Thor", THOR), "jack_frost": ("frost", "Jack Frost", JACK),
         "may_queen": ("bloom", "May Queen", QUEEN)}
 
@@ -171,8 +188,32 @@ def preview(tag="v1"):
     return out
 
 
+def spark_gif(tag="v1"):
+    """Thor from the front: still, then the hammer crackles (frame 1, frame 2, frame 1), like in game."""
+    bee, _, parts = EGGS["thor"]
+    gp = geo(parts)
+    base = texture(parts)
+    states = [None, 0, 1, 0, None]
+    times = [30, 2, 3, 2, 20]
+    frames = []
+    for st, t in zip(states, times):
+        acc = base.copy()
+        if st is not None:
+            acc.alpha_composite(texture(THOR_SPARKS[st]))
+        tex = combined(TEX / bee / "bee.png", acc, Path(f"/tmp/thor_spark_{st}.png"))
+        im = m.geo_render.render(gp, tex, size=(320, 320), yaw=28, pitch=-14, scale=14, center=(0, 1))
+        bg = Image.new("RGBA", im.size, (139, 139, 139, 255)); bg.alpha_composite(im)
+        frames += [bg.convert("RGB").convert("P", palette=Image.ADAPTIVE, colors=128)] * t
+    out = m.PREVIEW / f"thor_hammer_{tag}.gif"
+    frames[0].save(out, save_all=True, append_images=frames[1:], duration=50, loop=0)
+    return out
+
+
 if __name__ == "__main__":
     print(preview())
+    print(spark_gif())
     if "--write" in sys.argv:
         for egg, (bee, _, parts) in EGGS.items():
             texture(parts).save(TEX / bee / f"{egg}.png")
+        for i, frame in enumerate(THOR_SPARKS):
+            texture(frame).save(TEX / "thunder" / f"thor_spark_{i}.png")
