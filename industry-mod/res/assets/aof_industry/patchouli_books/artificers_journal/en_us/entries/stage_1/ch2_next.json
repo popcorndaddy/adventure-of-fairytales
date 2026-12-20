@@ -2,11 +2,11 @@
  "name": "Next Step",
  "icon": "aof_industry:emberbrass_plate",
  "category": "aof_industry:stage_1",
- "sortnum": 11,
+ "sortnum": 12,
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "An Emberbrass plate is what the $(item)Hearth Smelter$() needs. Read on in Chapter 3.",
+   "text": "Next, build the $(item)Hearth Smelter$() and put your Ember Charge to work. Read on in Chapter 3.",
    "title": "What's Next"
   }
  ]

@@ -2,7 +2,6 @@ package com.aof.industry.tests;
 
 import com.aof.industry.Registry;
 import com.aof.industry.crucible.AlloyCrucibleBlockEntity;
-import com.aof.industry.machine.MechanicalPressBlockEntity;
 import com.aof.industry.pipe.ItemPipeBlockEntity;
 import com.aof.industry.pipe.SideMode;
 import net.minecraft.core.BlockPos;
@@ -74,12 +73,5 @@ public class CrucibleTests {
         h.setBlock(AT.west(2), Blocks.BARREL); var b = (Container) h.getBlockEntity(AT.west(2)); h.setBlock(AT.west(), Registry.ITEM_PIPE.get()); ((ItemPipeBlockEntity) h.getBlockEntity(AT.west())).setMode(Direction.WEST, SideMode.OUTPUT);
         b.setItem(0, new ItemStack(Items.DIRT, 5)); b.setItem(1, new ItemStack(Items.COAL, 2)); b.setItem(2, new ItemStack(Registry.EMBERBRASS_INGOT.get())); b.setItem(3, new ItemStack(Items.IRON_INGOT, 3));
         h.runAfterDelay(550, () -> { is(c.ready(), "it should have melted: " + c.getItem(0) + c.getItem(1) + c.getItem(2) + c.getItem(3)); is(b.countItem(Items.DIRT) == 5, "dirt went in"); h.succeed(); });
-    }
-
-    @InGame(ticks = 300)
-    public static void steelPressesIntoAPlate(GameTestHelper h) {
-        h.setBlock(AT, Registry.MECHANICAL_PRESS.get()); var p = (MechanicalPressBlockEntity) h.getBlockEntity(AT);
-        p.setItem(0, new ItemStack(Registry.STEEL_INGOT.get())); p.setItem(MechanicalPressBlockEntity.DIE, new ItemStack(Registry.PLATE_DIE.get())); p.setItem(MechanicalPressBlockEntity.FUEL, new ItemStack(Items.COAL));
-        h.runAfterDelay(200, () -> { is(p.getItem(MechanicalPressBlockEntity.OUT).is(Registry.STEEL_PLATE.get()), "got " + p.getItem(MechanicalPressBlockEntity.OUT)); h.succeed(); });
     }
 }

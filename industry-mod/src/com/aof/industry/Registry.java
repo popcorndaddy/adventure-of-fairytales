@@ -3,7 +3,6 @@ package com.aof.industry;
 import com.aof.industry.machine.HearthSmelterBlockEntity;
 import com.aof.industry.machine.MachineBlock;
 import com.aof.industry.machine.MechanicalPressBlockEntity;
-import com.aof.industry.machine.PressMenu;
 import com.aof.industry.machine.SmelterMenu;
 import com.aof.industry.press.PressingRecipe;
 import net.minecraft.world.inventory.MenuType;
@@ -72,10 +71,10 @@ public final class Registry {
     public static final RegistryObject<Block> IRON_HEARTH_SMELTER = block("iron_hearth_smelter", () -> new MachineBlock(machine(13), () -> Registry.HEARTH_SMELTER_BE.get(), 1));
     public static final RegistryObject<Block> EMBERBRASS_HEARTH_SMELTER = block("emberbrass_hearth_smelter", () -> new MachineBlock(machine(14), () -> Registry.HEARTH_SMELTER_BE.get(), 2));
     public static final RegistryObject<Block> MOONSILVER_HEARTH_SMELTER = block("moonsilver_hearth_smelter", () -> new MachineBlock(machine(14), () -> Registry.HEARTH_SMELTER_BE.get(), 3));
-    public static final RegistryObject<Block> MECHANICAL_PRESS = block("mechanical_press", () -> new MachineBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get()));
-    public static final RegistryObject<Block> IRON_MECHANICAL_PRESS = block("iron_mechanical_press", () -> new MachineBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get(), 1));
-    public static final RegistryObject<Block> EMBERBRASS_MECHANICAL_PRESS = block("emberbrass_mechanical_press", () -> new MachineBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get(), 2));
-    public static final RegistryObject<Block> MOONSILVER_MECHANICAL_PRESS = block("moonsilver_mechanical_press", () -> new MachineBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get(), 3));
+    public static final RegistryObject<Block> MECHANICAL_PRESS = block("mechanical_press", () -> new com.aof.industry.press.PressBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get()));
+    public static final RegistryObject<Block> IRON_MECHANICAL_PRESS = block("iron_mechanical_press", () -> new com.aof.industry.press.PressBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get(), 1));
+    public static final RegistryObject<Block> EMBERBRASS_MECHANICAL_PRESS = block("emberbrass_mechanical_press", () -> new com.aof.industry.press.PressBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get(), 2));
+    public static final RegistryObject<Block> MOONSILVER_MECHANICAL_PRESS = block("moonsilver_mechanical_press", () -> new com.aof.industry.press.PressBlock(machine(0), () -> Registry.MECHANICAL_PRESS_BE.get(), 3));
     @SuppressWarnings("ConstantConditions")
     public static final RegistryObject<BlockEntityType<HearthSmelterBlockEntity>> HEARTH_SMELTER_BE = BLOCK_ENTITIES.register("hearth_smelter",
             () -> BlockEntityType.Builder.of(HearthSmelterBlockEntity::new, HEARTH_SMELTER.get(), IRON_HEARTH_SMELTER.get(),
@@ -85,7 +84,6 @@ public final class Registry {
             () -> BlockEntityType.Builder.of(MechanicalPressBlockEntity::new, MECHANICAL_PRESS.get(), IRON_MECHANICAL_PRESS.get(),
                     EMBERBRASS_MECHANICAL_PRESS.get(), MOONSILVER_MECHANICAL_PRESS.get()).build(null));
     public static final RegistryObject<MenuType<SmelterMenu>> SMELTER_MENU = MENUS.register("hearth_smelter", () -> IForgeMenuType.create(SmelterMenu::new));
-    public static final RegistryObject<MenuType<PressMenu>> PRESS_MENU = MENUS.register("mechanical_press", () -> IForgeMenuType.create(PressMenu::new));
 
     // ---- Chapter 1: the Artificer's Anvil and its hammers ----
     // ---- Stage II, Ch 4: shared heat ----
@@ -126,6 +124,11 @@ public final class Registry {
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f, 3.0f).sound(SoundType.WOOD).noOcclusion().forceSolidOn()));
     public static final RegistryObject<BlockEntityType<com.aof.industry.wheel.WaterWheelBlockEntity>> WATER_WHEEL_BE = BLOCK_ENTITIES.register("water_wheel",
             () -> BlockEntityType.Builder.of(com.aof.industry.wheel.WaterWheelBlockEntity::new, WATER_WHEEL.get()).build(null));
+    public static final RegistryObject<Block> EMBER_ENGINE = block("ember_engine", () -> new com.aof.industry.engine.EmberEngineBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 6.0f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()
+                    .lightLevel(s -> s.getValue(com.aof.industry.engine.EmberEngineBlock.LIT) ? 10 : 0)));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.engine.EmberEngineBlockEntity>> EMBER_ENGINE_BE = BLOCK_ENTITIES.register("ember_engine",
+            () -> BlockEntityType.Builder.of(com.aof.industry.engine.EmberEngineBlockEntity::new, EMBER_ENGINE.get()).build(null));
     public static final RegistryObject<Item> DRIVE_BELT = ITEMS.register("drive_belt", () -> new com.aof.industry.belt.DriveBeltItem(new Item.Properties()));
     public static final RegistryObject<Block> BELT_POST = block("belt_post", () -> new com.aof.industry.belt.BeltPostBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5f, 3.0f).sound(SoundType.WOOD).noOcclusion()));
@@ -185,11 +188,9 @@ public final class Registry {
     public static final RegistryObject<Item> MOONSILVER_SPRING = item("moonsilver_spring");
     public static final RegistryObject<Item> MOONSILVER_WIRE = item("moonsilver_wire");
 
-    // ---- dies (durable, one per stack; wear is applied by the press in phase 3) ----
-    public static final RegistryObject<Item> CRUSHING_DIE = die("crushing_die", 256);
-    public static final RegistryObject<Item> PLATE_DIE = die("plate_die", 512);
-    public static final RegistryObject<Item> GEAR_DIE = die("gear_die", 512);
-    public static final RegistryObject<Item> WIRE_DIE = die("wire_die", 512);
+    // ---- shape plates: lie on the press bed and never wear out ----
+    public static final RegistryObject<Item> GEAR_SHAPE = ITEMS.register("gear_shape", () -> new com.aof.industry.press.ShapeItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> WIRE_SHAPE = ITEMS.register("wire_shape", () -> new com.aof.industry.press.ShapeItem(new Item.Properties().stacksTo(1)));
 
     // ---- upgrades ----
     public static final RegistryObject<Item> UPGRADE_FRAME = item("upgrade_frame");
@@ -237,7 +238,6 @@ public final class Registry {
         return b;
     }
     private static RegistryObject<Item> item(String name) { return ITEMS.register(name, () -> new Item(new Item.Properties())); }
-    private static RegistryObject<Item> die(String name, int uses) { return ITEMS.register(name, () -> new Item(new Item.Properties().durability(uses))); }
     private static RegistryObject<Item> hammer(String name, com.aof.industry.anim.AnvilWork.Hammer tier) {
         return ITEMS.register(name, () -> new com.aof.industry.anvil.HammerItem(tier, new Item.Properties()));
     }

@@ -70,18 +70,18 @@ public class PipeTests {
         h.runAfterDelay(60, () -> { h.assertItemEntityCountIs(Items.IRON_INGOT, new BlockPos(2, 2, 3), 5, 4); is(count(a, Items.IRON_INGOT) + count(b, Items.IRON_INGOT) == 0, "copied"); h.succeed(); });        // dropped items can drift over 3 blocks, so look 5 round
     }
 
-    /** Barrel to press (through its side) to barrel: ingots and coal find their slots, plates come out. */
+    /** Barrel to press (through its side) to barrel: ingots go in, coal stays behind, plates come out. */
     @InGame(ticks = 500)
     public static void pipesFeedAndEmptyAPress(GameTestHelper h) {
         Container a = box(h, A), b = box(h, B); BlockPos at = new BlockPos(2, 2, 3);
-        h.setBlock(at, Registry.MECHANICAL_PRESS.get()); var p = (MechanicalPressBlockEntity) h.getBlockEntity(at); p.setItem(MechanicalPressBlockEntity.DIE, new ItemStack(Registry.PLATE_DIE.get()));
+        h.setBlock(at, Registry.MECHANICAL_PRESS.get()); var p = (MechanicalPressBlockEntity) h.getBlockEntity(at); for (int t = 1; t < 418; t++) h.runAfterDelay(t, () -> p.turn(Direction.UP, 10));
         for (int x : new int[]{1, 3, 4}) h.setBlock(new BlockPos(x, 2, 3), Registry.ITEM_PIPE.get());
         pipe(h, 1).setMode(Direction.WEST, SideMode.OUTPUT); pipe(h, 3).setMode(Direction.WEST, SideMode.OUTPUT);
         a.setItem(0, new ItemStack(Items.IRON_INGOT, 3)); a.setItem(1, new ItemStack(Items.COAL, 2));
-        h.runAfterDelay(420, () -> {
+        h.runAfterDelay(460, () -> {
             is(count(b, Registry.IRON_PLATE.get()) == 3, "plates delivered: " + count(b, Registry.IRON_PLATE.get()));
-            is(count(b, Items.IRON_INGOT) + count(b, Items.COAL) == 0, "the pipe took ingredients or fuel back out");
-            is(p.getItem(1).isEmpty() && p.getItem(2).isEmpty(), "coal or ingots went into the wrong input"); h.succeed();
+            is(count(b, Items.IRON_INGOT) + count(b, Items.COAL) == 0, "the pipe took ingots back out"); is(count(a, Items.COAL) == 2, "coal went to a press that burns none");
+            is(p.getItem(1).isEmpty(), "something landed on the shape plate's place"); h.succeed();
         });
     }
 

@@ -3,8 +3,8 @@ book screen reads. Plain English (docs/writing-standard.md). One tab per stage; 
 
     python3 tools/industry_book/journal.py
 
-Chapters follow the order the recipes really need: the press needs iron plates (from the anvil), and the Hearth
-Smelter needs an Emberbrass plate (from the press), so "The first machine" comes before "Fire and fuel".
+Chapters follow the order the recipes really need: the press needs iron plates (from the anvil), and the
+first gear needs Emberbrass (from the crucible), so "The first machine" comes before "Fire and fuel".
 """
 import json
 import shutil
@@ -80,7 +80,7 @@ ENTRIES = [
     ]),
     ("pouch", "Parts Pouch", "aof_industry:parts_pouch", [
         spot("aof_industry:parts_pouch",
-             "A small pouch with nine slots for parts: plates, gears, wire, springs, dies and upgrades. Right-click "
+             "A small pouch with nine slots for parts: plates, gears, wire, springs, shape plates and upgrades. Right-click "
              "to open it. It keeps small parts out of your inventory."),
         craft("parts_pouch"),
     ]),
@@ -90,43 +90,49 @@ ENTRIES = [
     ]),
     # ------------------------------------------------------------------ Chapter 2
     ("ch2_intro", "2. A First Machine", "aof_industry:mechanical_press", [
-        text(f"{B('Goal:')} press your first Emberbrass ingot.$(br2)The press crushes ore, stamps plates, gears and "
-             f"wire, and mixes alloys. You'll also find {I('Emberstone')}, deep underground.", "A Press of Your Own"),
+        text(f"{B('Goal:')} stamp your first gear.$(br2)Build a press and turn it by hand, find {I('Emberstone')} deep "
+             f"underground, and melt your first {I('Emberbrass')} in a crucible.", "A Press of Your Own"),
     ]),
     ("press", "Mechanical Press", "aof_industry:mechanical_press", [
-        text(f"Put the ingredients in, give it fuel, and choose a die. What it makes depends on the die in its die slot, "
-             f"or no die at all.$(br2)Hoppers: items in the top, fuel in the sides, results out of the bottom. The "
-             f"wrench can change any face.", "How It Works"),
-        craft("mechanical_press", t="Needs iron plates, so make them on the anvil first."),
-        text(f"Each better tier is crafted around the one before it. The Iron-bound, Emberbrass and Moonsilver presses "
-             f"press 3, 5 and 7 items per stroke.", "Tiers"),
+        text(f"Right-click the press with metal and it lies there, ready to stamp. Right-click with an empty hand to take "
+             f"the finished parts, or the metal back.$(br2)On its own it makes {I('plates')}.", "How It Works"),
+        craft("mechanical_press", "hand_crank", t="Iron plates come from the anvil."),
+        text(f"The press needs something to turn it. Start with a {I('Hand Crank')} on its side: hold right-click and it "
+             f"stamps.$(br2)Later, run a {I('Drive Belt')} to it from a {I('Water Wheel')}, which needs no fuel, or an "
+             f"{I('Ember Engine')}, which burns fuel and is twice as fast.", "Turning It"),
+        text(f"Hoppers: metal in the top or sides, parts out of the bottom. The wrench can change any side.$(br2)Each "
+             f"better tier is crafted around the one before it. The Iron-bound, Emberbrass and Moonsilver presses make 3, 5 "
+             f"and 7 parts per stroke.", "Hoppers and Tiers"),
     ]),
-    ("dies", "Dies", "aof_industry:plate_die", [
-        text(f"Dies decide what the press makes:$(li){I('Plate Die')}: ingots into plates.$(li){I('Gear Die')}: "
-             f"ingots into gears.$(li){I('Wire Die')}: ingots into wire, and wire into springs.$(li){I('Crushing Die')}"
-             f": ore into dust.", "Choosing a Die"),
-        text("With no die, the press mixes ingredients instead. Dies wear down as they're used."),
-        craft("plate_die", "crushing_die"),
-        craft("gear_die", "wire_die"),
+    ("shapes", "Shape Plates", "aof_industry:gear_shape", [
+        text(f"Lay a shape plate on the press to make something other than plates:$(li){I('Gear Shape')}: gears"
+             f"$(li){I('Wire Shape')}: wire$(br2)Sneak and right-click with an empty hand to take it off. Shape plates "
+             f"never wear out.", "Other Shapes"),
+        craft("gear_shape", "wire_shape"),
     ]),
     ("emberstone", "Emberstone", "aof_industry:raw_emberstone", [
         text(f"{B('Where:')} deep in the Overworld, between Y -48 and Y 16, most common around Y -16. Mine it with an "
-             f"iron pickaxe or better.$(br2)Emberstone can't be smelted. Crush {I('Raw Emberstone')} with a "
-             f"{I('Crushing Die')} to get {I('Ember Dust')}.", "Finding Emberstone"),
-        text(f"With no die, the press mixes Ember Dust two ways:$(li)with coal or charcoal: two {I('Ember Charge')}, a "
-             f"fuel that burns fifteen times longer than coal$(li)with two copper ingots and a gold ingot: an "
-             f"{I('Emberbrass Ingot')}", "Ember Dust"),
-        text(f"Press Emberbrass with the Plate Die for {I('Emberbrass Plates')}."),
+             f"iron pickaxe or better.$(br2)Emberstone can't be smelted. Hammer {I('Raw Emberstone')} on the anvil to get "
+             f"{I('Ember Dust')}.", "Finding Emberstone"),
+        text(f"Ember Dust has two uses:$(li)crafted with coal or charcoal: two {I('Ember Charge')}, a fuel that burns "
+             f"fifteen times longer than coal$(li)melted with two copper ingots and a gold ingot: two "
+             f"{I('Emberbrass Ingots')}", "Ember Dust"),
+    ]),
+    ("crucible", "Alloy Crucible", "aof_industry:alloy_crucible", [
+        text(f"Melts metals together. Put the metals and some fuel in its screen and wait for them to melt.$(br2)Then "
+             f"right-click to pour one ingot, let it cool, and right-click again to pop it out. Keep going until the pot is "
+             f"empty.", "Mixing Metals"),
+        craft("alloy_crucible"),
     ]),
     ("upgrades", "Upgrades", "aof_industry:speed_upgrade", [
-        text(f"Upgrades go in the panel on the side of a machine's or crate's screen. All are built on an "
+        text(f"Upgrades go in the panel on the side of a machine's or crate's screen. On the press, right-click with one. All are built on an "
              f"{I('Upgrade Frame')}.", "Machine Upgrades"),
         text(f"$(li){I('Speed')}: 1.5 times faster each, but uses more fuel.$(li)"
              f"{I('Efficiency')}: fuel lasts 25% longer each.$(li){I('Auto-output')}: pushes finished items into a "
              f"touching chest.$(li){I('Reach')}: widens a crate's pickup."),
     ]),
     ("ch2_next", "Next Step", "aof_industry:emberbrass_plate", [
-        text(f"An Emberbrass plate is what the {I('Hearth Smelter')} needs. Read on in Chapter 3.", "What's Next"),
+        text(f"Next, build the {I('Hearth Smelter')} and put your Ember Charge to work. Read on in Chapter 3.", "What's Next"),
     ]),
     # ------------------------------------------------------------------ Chapter 3
     ("ch3_intro", "3. Fire and Fuel", "aof_industry:hearth_smelter", [

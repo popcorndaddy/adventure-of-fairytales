@@ -21,7 +21,7 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.BooleanValue ANVIL_BEAT;
 
     public static final ForgeConfigSpec.BooleanValue ROTATION;
-    public static final ForgeConfigSpec.DoubleValue ROTATION_SPEED;
+    public static final ForgeConfigSpec.DoubleValue ROTATION_SPEED, ENGINE_SPEED;
     public static final ForgeConfigSpec.DoubleValue CREATE_STRESS;
     public static final ForgeConfigSpec.DoubleValue CREATE_MIN_SPEED;
 
@@ -58,17 +58,19 @@ public final class ServerConfig {
                 .define("beatBonus", true);
         b.pop();
         b.push("rotation");
-        ROTATION = b.comment("Machines such as the Mechanical Press can be turned instead of burning fuel: by a Hand Crank, a Water Wheel or a Create shaft.")
+        ROTATION = b.comment("Machines can be turned by a Hand Crank, a Water Wheel, an Ember Engine or a Create shaft. The Mechanical Press only works this way, so switching this off stops it.")
                 .define("enabled", true);
-        ROTATION_SPEED = b.comment("How fast a turned machine works, compared with burning fuel (0.75 = 75%). A machine with both uses whichever is faster.")
+        ROTATION_SPEED = b.comment("How fast a machine works when a Hand Crank, Water Wheel or Create shaft turns it (1 = the same as burning fuel). A machine with both uses whichever is faster.")
                 .defineInRange("speed", 0.75, 0.05, 4.0);
+        ENGINE_SPEED = b.comment("The same for an Ember Engine.")
+                .defineInRange("engineSpeed", 1.5, 0.05, 4.0);
         CREATE_STRESS = b.comment("Create only: the stress each machine puts on the shaft that turns it, in SU per RPM.")
                 .defineInRange("createStress", 4.0, 0.0, 1024.0);
         CREATE_MIN_SPEED = b.comment("Create only: the slowest shaft that can turn a machine, in RPM. 4 lets every Create power source work, large water wheels included.")
                 .defineInRange("createMinimumSpeed", 4.0, 1.0, 256.0);
         BELT_LENGTH = b.comment("The longest a Drive Belt can stretch, in blocks. A longer run needs a Belt Post.")
                 .defineInRange("beltLength", 5, 1, 32);
-        BELTS_PER_WHEEL = b.comment("How many machines one Water Wheel can turn.")
+        BELTS_PER_WHEEL = b.comment("How many machines one Water Wheel or Ember Engine can turn.")
                 .defineInRange("machinesPerWheel", 4, 1, 16);
         b.pop();
         b.push("itemPipes");

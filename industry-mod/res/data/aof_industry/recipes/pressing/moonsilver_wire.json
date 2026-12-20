@@ -13,7 +13,7 @@
     "count": 2
   },
   "time": 100,
-  "die": {
-    "item": "aof_industry:wire_die"
+  "shape": {
+    "item": "aof_industry:wire_shape"
   }
 }

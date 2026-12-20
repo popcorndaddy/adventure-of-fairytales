@@ -16,18 +16,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * One Mechanical Press recipe. The die (or no die) picks the kind of work: crushing, stamping or alloying.
- * The Alloy Crucible's and the Crusher's recipes are the same thing without a die, under their own types ({@link #kind()}).
- * Container layout used by the press and by tests: slots 0-2 are inputs, slot 3 is the die.
+ * One Mechanical Press recipe: metal, and the shape plate on the bed (or none, for plates).
+ * The Alloy Crucible's and the Crusher's recipes are the same thing without a shape, under their own types ({@link #kind()}).
+ * Container layout used by the press and by tests: slot 0 is the metal, slot 1 the shape plate.
  */
 public final class PressingRecipe implements Recipe<Container> {
-    public static final int DIE_SLOT = 3;
+    public static final int SHAPE_SLOT = 1;
 
     /** An ingredient that needs at least {@code count} items in one slot. */
     public record Counted(Ingredient ingredient, int count) {}
 
     private final ResourceLocation id;
-    private final Ingredient die;               // Ingredient.EMPTY = the die slot must be empty
+    private final Ingredient shape;               // Ingredient.EMPTY = nothing may lie on the bed
     private final List<Counted> inputs;
     private final ItemStack result;
     private final int time;
@@ -36,30 +36,30 @@ public final class PressingRecipe implements Recipe<Container> {
     /** Which machine a recipe belongs to. */
     public enum Kind { PRESSING, ALLOYING, CRUSHING }
 
-    public PressingRecipe(ResourceLocation id, Ingredient die, List<Counted> inputs, ItemStack result, int time) { this(id, die, inputs, result, time, Kind.PRESSING); }
-    public PressingRecipe(ResourceLocation id, Ingredient die, List<Counted> inputs, ItemStack result, int time, Kind kind) {
-        this.kind = kind; this.id = id; this.die = die; this.inputs = List.copyOf(inputs); this.result = result; this.time = time;
+    public PressingRecipe(ResourceLocation id, Ingredient shape, List<Counted> inputs, ItemStack result, int time) { this(id, shape, inputs, result, time, Kind.PRESSING); }
+    public PressingRecipe(ResourceLocation id, Ingredient shape, List<Counted> inputs, ItemStack result, int time, Kind kind) {
+        this.kind = kind; this.id = id; this.shape = shape; this.inputs = List.copyOf(inputs); this.result = result; this.time = time;
     }
 
-    public Ingredient die() { return die; }
+    public Ingredient shape() { return shape; }
     public List<Counted> inputs() { return inputs; }
     public ItemStack result() { return result; }
     public int time() { return time; }
     public Kind kind() { return kind; }
-    public boolean needsDie() { return !die.isEmpty(); }
+    public boolean needsShape() { return !shape.isEmpty(); }
 
     /**
-     * True when the die fits and the non-empty input stacks can be paired one-to-one with this recipe's ingredients,
+     * True when the shape fits and the non-empty input stacks can be paired one-to-one with this recipe's ingredients,
      * each stack holding at least the needed count. A stack left over (an item the recipe doesn't use) is no match,
      * so nothing is ever silently eaten.
      */
-    public boolean matches(List<ItemStack> stacks, ItemStack dieStack) { return assignment(stacks, dieStack) != null; }
+    public boolean matches(List<ItemStack> stacks, ItemStack shapeStack) { return assignment(stacks, shapeStack) != null; }
 
     /**
      * For a match: which index of {@code stacks} feeds each ingredient (same order as {@link #inputs()}); else null.
      */
-    public int[] assignment(List<ItemStack> stacks, ItemStack dieStack) {
-        if (needsDie() ? !die.test(dieStack) : !dieStack.isEmpty()) return null;
+    public int[] assignment(List<ItemStack> stacks, ItemStack shapeStack) {
+        if (needsShape() ? !shape.test(shapeStack) : !shapeStack.isEmpty()) return null;
         int filled = 0;
         for (ItemStack s : stacks) if (!s.isEmpty()) filled++;
         if (filled != inputs.size()) return null;
@@ -84,8 +84,8 @@ public final class PressingRecipe implements Recipe<Container> {
 
     @Override public boolean matches(Container c, Level level) {
         List<ItemStack> in = new ArrayList<>();
-        for (int i = 0; i < DIE_SLOT && i < c.getContainerSize(); i++) in.add(c.getItem(i));
-        return matches(in, c.getContainerSize() > DIE_SLOT ? c.getItem(DIE_SLOT) : ItemStack.EMPTY);
+        for (int i = 0; i < SHAPE_SLOT && i < c.getContainerSize(); i++) in.add(c.getItem(i));
+        return matches(in, c.getContainerSize() > SHAPE_SLOT ? c.getItem(SHAPE_SLOT) : ItemStack.EMPTY);
     }
     @Override public ItemStack assemble(Container c, RegistryAccess access) { return result.copy(); }
     @Override public boolean canCraftInDimensions(int w, int h) { return true; }

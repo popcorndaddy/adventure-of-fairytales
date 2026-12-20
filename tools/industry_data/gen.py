@@ -13,7 +13,7 @@ shutil.rmtree(D, ignore_errors=True)
 ITEMS = {"raw_emberstone": "Raw Emberstone", "raw_moonsilver": "Raw Moonsilver", "ember_dust": "Ember Dust", "ember_charge": "Ember Charge",
          "emberbrass_ingot": "Emberbrass Ingot", "moonsilver_ingot": "Moonsilver Ingot", "iron_plate": "Iron Plate", "emberbrass_plate": "Emberbrass Plate",
          "moonsilver_plate": "Moonsilver Plate", "emberbrass_gear": "Emberbrass Gear", "moonsilver_spring": "Moonsilver Spring", "moonsilver_wire": "Moonsilver Wire",
-         "crushing_die": "Crushing Die", "plate_die": "Plate Die", "gear_die": "Gear Die", "wire_die": "Wire Die",
+         
          "upgrade_frame": "Upgrade Frame", "speed_upgrade": "Speed Upgrade",
          "efficiency_upgrade": "Efficiency Upgrade", "output_upgrade": "Auto-output Upgrade", "reach_upgrade": "Reach Upgrade"}
 ORES = {"emberstone_ore": ("Emberstone Ore", "stone", "emberstone_ore_overlay", "raw_emberstone", True),
@@ -56,7 +56,7 @@ MACHINES = ["hearth_smelter", "mechanical_press"] + [f"{t}_{b}" for t in ("iron"
 for _t, _n in (("iron", "Iron-bound"), ("emberbrass", "Emberbrass"), ("moonsilver", "Moonsilver")):
     lang[f"block.{M}.{_t}_hearth_smelter"] = f"{_n} Hearth Smelter"; lang[f"block.{M}.{_t}_mechanical_press"] = f"{_n} Mechanical Press"
 lang.update({
- "jei.aof_industry.pressing": "Mechanical Press", "jei.aof_industry.seconds": "%ss", "jei.aof_industry.no_die": "no die",
+ "jei.aof_industry.pressing": "Mechanical Press", "jei.aof_industry.seconds": "%ss",
  "jei.aof_industry.info.crate": "A Sorting Crate is Leafy's inbox. Drop things in the top or sides; he sorts them into your chests and leaves anything he isn't sure about in the green bottom row.\n\nCraft it into an Iron-bound crate (iron plates, iron ingots, a barrel and an iron block around it) for more room and more upgrade slots.",
  "jei.aof_industry.info.iron_crate": "Iron-bound Sorting Crate: 81 slots and 2 upgrade slots.\n\nIron-bound and better crates that touch become one depot: when one fills up, the rest goes into the next, up to 16 crates.\n\nCraft the Emberbrass tier around it with Emberbrass plates and gears, a hopper and an Emberbrass ingot.",
  "jei.aof_industry.info.emberbrass_crate": "Emberbrass Sorting Crate: 108 slots and 3 upgrade slots.\n\nIt picks up dropped items within 4 blocks. Each Reach upgrade adds 4 blocks, and Speed makes it pick up faster.\n\nCraft the Moonsilver tier around it with Moonsilver plates, springs and ender pearls.",
@@ -161,7 +161,6 @@ tag("forge", "items", "wires", ["#forge:wires/moonsilver"]); tag("forge", "items
 CRATES = [f"{M}:sorting_crate", f"{M}:iron_sorting_crate", f"{M}:emberbrass_sorting_crate", f"{M}:moonsilver_sorting_crate"]
 tag("minecraft", "blocks", "mineable/axe", CRATES)
 tag("aof_buddies", "blocks", "leafy_inbox", CRATES)     # how Leafy (Buddies & Bosses) finds it, with no code link
-tag(M, "items", "dies", [f"{M}:crushing_die", f"{M}:plate_die", f"{M}:gear_die", f"{M}:wire_die"])
 tag(M, "items", "upgrades", [f"{M}:speed_upgrade", f"{M}:efficiency_upgrade", f"{M}:output_upgrade", f"{M}:reach_upgrade"])
 
 # ---------- worldgen ----------
@@ -185,19 +184,6 @@ w(f"{D}/{M}/forge/biome_modifier/add_ores.json", {"type": "forge:add_features", 
 R = f"{D}/{M}/recipes"
 def item(i, n=1): return {"item": i if ":" in i else f"{M}:{i}", **({"count": n} if n > 1 else {})}
 def ing(x): return {"tag": x[1:]} if x.startswith("#") else {"item": x if ":" in x else f"{M}:{x}"}
-def press(name, die, inputs, result, n=1, time=100):
-    r = {"type": f"{M}:pressing", "inputs": [{"ingredient": ing(i), "count": c} for i, c in inputs], "result": item(result, n), "time": time}
-    if die: r["die"] = ing(die)
-    w(f"{R}/pressing/{name}.json", r)
-press("crushing_emberstone", "crushing_die", [("raw_emberstone", 1)], "ember_dust")
-press("ember_charge", None, [("ember_dust", 1), ("#minecraft:coals", 1)], "ember_charge", 2, 160)
-press("emberbrass", None, [("#forge:ingots/copper", 2), ("#forge:ingots/gold", 1), ("ember_dust", 1)], "emberbrass_ingot", 2, 200)
-press("iron_plate", "plate_die", [("#forge:ingots/iron", 1)], "iron_plate")
-press("emberbrass_plate", "plate_die", [("emberbrass_ingot", 1)], "emberbrass_plate")
-press("moonsilver_plate", "plate_die", [("moonsilver_ingot", 1)], "moonsilver_plate")
-press("emberbrass_gear", "gear_die", [("emberbrass_ingot", 2)], "emberbrass_gear")
-press("moonsilver_wire", "wire_die", [("moonsilver_ingot", 1)], "moonsilver_wire", 2)
-press("moonsilver_spring", "wire_die", [("moonsilver_wire", 2)], "moonsilver_spring")
 for kind, t in (("smelting", 200), ("blasting", 100)):
     w(f"{R}/moonsilver_ingot_from_{kind}.json", {"type": f"minecraft:{kind}", "ingredient": {"item": f"{M}:raw_moonsilver"},
         "result": f"{M}:moonsilver_ingot", "experience": 0.7, "cookingtime": t})
@@ -228,10 +214,6 @@ tier("iron_mechanical_press", ["PIP", "BCK", "PIP"], {"P": "#forge:plates/iron",
 tier("emberbrass_mechanical_press", ["PGP", "DCD", "PGP"], {"P": "emberbrass_plate", "G": "emberbrass_gear", "D": "ember_dust", "C": "iron_mechanical_press"}, "emberbrass_mechanical_press")
 tier("moonsilver_mechanical_press", ["PSP", "ECE", "PSP"], {"P": "moonsilver_plate", "S": "moonsilver_spring", "E": "minecraft:ender_pearl",
      "C": "emberbrass_mechanical_press"}, "moonsilver_mechanical_press")
-shaped("crushing_die", ["FIF", "III"], {"F": "minecraft:flint", "I": "#forge:ingots/iron"}, "crushing_die")
-shaped("plate_die", ["SSS", "III"], {"S": "minecraft:smooth_stone", "I": "#forge:ingots/iron"}, "plate_die")
-shaped("gear_die", [" I ", "ICI", " I "], {"C": "#forge:ingots/copper", "I": "#forge:ingots/iron"}, "gear_die")
-shaped("wire_die", ["ISI", "III"], {"S": "minecraft:string", "I": "#forge:ingots/iron"}, "wire_die")
 shaped("upgrade_frame", ["NPN", "PMP", "NPN"], {"N": "minecraft:iron_nugget", "P": "#forge:plates/iron", "M": "#forge:plates/moonsilver"}, "upgrade_frame")
 shaped("speed_upgrade", ["RSR", "WFW", "RSR"], {"R": "minecraft:sugar", "S": "moonsilver_spring", "W": "moonsilver_wire", "F": "upgrade_frame"}, "speed_upgrade")
 shaped("efficiency_upgrade", ["DBD", "PFP", "DBD"], {"D": "ember_dust", "B": "minecraft:blaze_powder", "P": "emberbrass_plate", "F": "upgrade_frame"}, "efficiency_upgrade")

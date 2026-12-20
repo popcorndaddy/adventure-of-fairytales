@@ -14,9 +14,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * JSON: {"type":"aof_industry:pressing", "die":{ingredient} (optional), "inputs":[{"ingredient":{...},"count":2}, ...],
+ * JSON: {"type":"aof_industry:pressing", "shape":{ingredient} (optional), "inputs":[{"ingredient":{...},"count":2}, ...],
  *        "result":{"item":"...","count":2}, "time":100}. The Alloy Crucible's "aof_industry:alloying" and the Crusher's
- * "aof_industry:crushing" are the same without a die.
+ * "aof_industry:crushing" are the same without a shape.
  */
 public final class PressingSerializer implements RecipeSerializer<PressingRecipe> {
     private final PressingRecipe.Kind kind;
@@ -24,7 +24,7 @@ public final class PressingSerializer implements RecipeSerializer<PressingRecipe
 
     @Override
     public PressingRecipe fromJson(ResourceLocation id, JsonObject json) {
-        Ingredient die = kind == PressingRecipe.Kind.PRESSING && json.has("die") ? Ingredient.fromJson(json.get("die")) : Ingredient.EMPTY;
+        Ingredient shape = kind == PressingRecipe.Kind.PRESSING && json.has("shape") ? Ingredient.fromJson(json.get("shape")) : Ingredient.EMPTY;
         List<PressingRecipe.Counted> inputs = new ArrayList<>();
         for (JsonElement e : GsonHelper.getAsJsonArray(json, "inputs")) {
             JsonObject o = e.getAsJsonObject();
@@ -32,22 +32,22 @@ public final class PressingSerializer implements RecipeSerializer<PressingRecipe
         }
         if (inputs.isEmpty() || inputs.size() > 3) throw new IllegalArgumentException("pressing recipe " + id + ": 1 to 3 inputs");
         ItemStack result = ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(json, "result"));
-        return new PressingRecipe(id, die, inputs, result, GsonHelper.getAsInt(json, "time", 100), kind);
+        return new PressingRecipe(id, shape, inputs, result, GsonHelper.getAsInt(json, "time", 100), kind);
     }
 
     @Override
     public PressingRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buf) {
-        Ingredient die = buf.readBoolean() ? Ingredient.fromNetwork(buf) : Ingredient.EMPTY;
+        Ingredient shape = buf.readBoolean() ? Ingredient.fromNetwork(buf) : Ingredient.EMPTY;
         int n = buf.readVarInt();
         List<PressingRecipe.Counted> inputs = new ArrayList<>();
         for (int i = 0; i < n; i++) inputs.add(new PressingRecipe.Counted(Ingredient.fromNetwork(buf), buf.readVarInt()));
-        return new PressingRecipe(id, die, inputs, buf.readItem(), buf.readVarInt(), kind);
+        return new PressingRecipe(id, shape, inputs, buf.readItem(), buf.readVarInt(), kind);
     }
 
     @Override
     public void toNetwork(FriendlyByteBuf buf, PressingRecipe r) {
-        buf.writeBoolean(r.needsDie());
-        if (r.needsDie()) r.die().toNetwork(buf);
+        buf.writeBoolean(r.needsShape());
+        if (r.needsShape()) r.shape().toNetwork(buf);
         buf.writeVarInt(r.inputs().size());
         for (PressingRecipe.Counted c : r.inputs()) { c.ingredient().toNetwork(buf); buf.writeVarInt(c.count()); }
         buf.writeItem(r.result());

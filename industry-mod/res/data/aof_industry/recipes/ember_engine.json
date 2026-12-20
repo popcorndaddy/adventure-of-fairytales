@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SES",
+    "GBG",
+    "SES"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:plates/steel"
+    },
+    "E": {
+      "tag": "forge:plates/emberbrass"
+    },
+    "G": {
+      "tag": "forge:gears/steel"
+    },
+    "B": {
+      "item": "aof_industry:ember_boiler"
+    }
+  },
+  "result": {
+    "item": "aof_industry:ember_engine"
+  }
+}

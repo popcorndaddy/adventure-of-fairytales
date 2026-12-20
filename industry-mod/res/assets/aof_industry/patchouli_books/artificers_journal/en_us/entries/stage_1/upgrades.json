@@ -2,11 +2,11 @@
  "name": "Upgrades",
  "icon": "aof_industry:speed_upgrade",
  "category": "aof_industry:stage_1",
- "sortnum": 10,
+ "sortnum": 11,
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Upgrades go in the panel on the side of a machine's or crate's screen. All are built on an $(item)Upgrade Frame$().",
+   "text": "Upgrades go in the panel on the side of a machine's or crate's screen. On the press, right-click with one. All are built on an $(item)Upgrade Frame$().",
    "title": "Machine Upgrades"
   },
   {

@@ -2,7 +2,6 @@ package com.aof.industry.client;
 
 import com.aof.industry.machine.HearthSmelterBlockEntity;
 import com.aof.industry.machine.MachineBlock;
-import com.aof.industry.machine.MechanicalPressBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
@@ -18,11 +17,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.client.model.data.ModelData;
 
-/** Moving parts: the press head and both machines' gears are separate models drawn here, smoothly between ticks. */
+/** Moving parts: the smelter's gear is a separate model drawn here, smoothly between ticks. */
 public final class MachineRenderers {
     private MachineRenderers() {}
-    public static final ResourceLocation PRESS_HEAD = new ResourceLocation("aof_industry", "block/mechanical_press_head");
-    public static final ResourceLocation PRESS_WHEEL = new ResourceLocation("aof_industry", "block/mechanical_press_wheel");
     public static final ResourceLocation SMELTER_GEAR = new ResourceLocation("aof_industry", "block/hearth_smelter_gear");
 
     static float yRot(Direction f) { return switch (f) { case EAST -> 90; case SOUTH -> 180; case WEST -> 270; default -> 0; }; }
@@ -52,48 +49,6 @@ public final class MachineRenderers {
         pose.translate(1, cy / 16, cz / 16);
         pose.mulPose(Axis.XP.rotationDegrees(degrees));
         pose.translate(-1, -cy / 16, -cz / 16);
-    }
-
-    public static final class Press implements BlockEntityRenderer<MechanicalPressBlockEntity> {
-        public Press(BlockEntityRendererProvider.Context ctx) {}
-
-        @Override
-        public void render(MechanicalPressBlockEntity be, float pt, PoseStack pose, MultiBufferSource buf, int light, int overlay) {
-            BlockState state = be.getBlockState();
-            var mo = be.motion;
-            float drop = (float) mo.ram(pt, 3);
-            // the frame's shudder on impact is detail: only at Full detail and within the effect distance
-            float shake = ClientConfig.fullDetail(be.getBlockPos()) ? (float) mo.shake(pt) : 0f;
-            pose.pushPose();
-            face(pose, state);
-            pose.translate(shake / 16.0, 0, 0);          // the frame shudders for a moment on impact
-            // the item resting on the bed, flattened once the head comes down on it
-            ItemStack item = be.shownItem();
-            if (!item.isEmpty()) {
-                boolean squashed = mo.pressing(pt);
-                pose.pushPose();
-                pose.translate(8 / 16.0, 4.5 / 16.0 + 0.002, 8 / 16.0);
-                pose.mulPose(Axis.XP.rotationDegrees(90));
-                float sc = 0.42f;
-                if (squashed) pose.scale(sc * 1.18f, sc * 1.18f, sc * 0.35f); else pose.scale(sc, sc, sc);
-                Minecraft.getInstance().getItemRenderer().renderStatic(item, ItemDisplayContext.FIXED, light, overlay, pose, buf, be.getLevel(), 0);
-                pose.popPose();
-            }
-            // head and its rod
-            pose.pushPose();
-            pose.translate(0, -drop / 16.0, 0);
-            model(pose, buf, PRESS_HEAD, state, light, overlay);
-            pose.popPose();
-            // the hand-wheel on the screw is a flywheel: spins up, coasts down, stutters as the platen lands
-            float angle = (float) mo.flywheel.angle(pt);
-            pose.pushPose();
-            pose.translate(0.5, 0, 0.5);
-            pose.mulPose(Axis.YP.rotationDegrees(angle));
-            pose.translate(-0.5, 0, -0.5);
-            model(pose, buf, PRESS_WHEEL, state, light, overlay);
-            pose.popPose();
-            pose.popPose();
-        }
     }
 
     public static final class Smelter implements BlockEntityRenderer<HearthSmelterBlockEntity> {

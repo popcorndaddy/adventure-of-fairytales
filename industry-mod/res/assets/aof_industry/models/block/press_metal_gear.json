@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/block","textures":{"s":"aof_industry:block/ember_engine","particle":"minecraft:block/bricks"},"elements":[{"from":[4,6.03,3],"to":[12,6.04,11],"faces":{"up":{"texture":"#s","uv":[11.375,0.0,12.375,1.0],"tintindex":0}}}],"render_type":"minecraft:cutout"}

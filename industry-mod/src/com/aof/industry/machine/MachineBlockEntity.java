@@ -53,7 +53,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
     }
 
     // ---- layout supplied by each machine ----
-    protected abstract int fuelSlot();
+    protected abstract int fuelSlot();                      // -1 when it has no firebox of its own
     protected abstract int upgradeSlot(Upgrade u);          // -1 when the machine doesn't take that upgrade
     protected abstract int[] outputSlots();
     /** Whether a pipe should put {@code s} in with the ingredients that are already here (so it never jams the machine). */
@@ -84,6 +84,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
 
     // ---- rotation (redesign v2 §3): a Hand Crank, our Water Wheel, or a Create shaft running into a face ----
     private int turnTicks;
+    private double turnSpeed;
     /** Machines that can be turned instead of fuelled override this (the press and Crusher now; Vat and Assembler later). */
     public boolean acceptsRotation() { return false; }
     /** True while it's being turned. */
@@ -94,25 +95,26 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         return acceptsRotation() && face(face).in() && com.aof.industry.ServerConfig.ROTATION.get();
     }
     /** Something turns this machine through face {@code face} (whose wrench setting must let things in). */
-    public boolean turn(Direction face, int ticks) {
+    public boolean turn(Direction face, int ticks) { return turn(face, ticks, com.aof.industry.ServerConfig.ROTATION_SPEED.get()); }
+    /** The same at {@code speed} (1 = as fast as burning fuel). Two things turning it don't add up: the faster one counts. */
+    public boolean turn(Direction face, int ticks, double speed) {
         if (!canTurnFrom(face)) return false;
+        if (turnTicks > 0 && speed < turnSpeed) return true;
+        turnSpeed = speed;
         turnTicks = Math.max(turnTicks, ticks);
         return true;
     }
+    /** Whether turning it now would get something done (an Ember Engine saves its fuel otherwise). */
+    public boolean wantsTurning() { return acceptsRotation() && hasWork(); }
 
     // ---- shared heat (redesign v2 §3, Ch 4): an Ember Boiler heats machines touching it or its heat pipes ----
     private int heatTicks;
     /** Whether a boiler may heat this machine (boilers themselves say no). */
     public boolean acceptsHeat() { return true; }
-    /** Fuel owed for work done on shared heat beyond the per-tick rate (a higher tier's extra items in one stroke). */
-    private double heatDebt;
-    /** Fuel this machine needs from the boiler this tick, if it has work and isn't using something faster; else 0.
-     *  Only the boiler calls this, once a tick: it also hands over what the machine owes. */
+    /** Fuel this machine needs from the boiler this tick, if it has work and isn't using something faster; else 0. */
     public double takeHeatDemand() {
         if (!acceptsHeat() || isBurning() || turnTicks > 0 && turningIsFastest() || !hasWork()) return 0;
-        double d = Upgrade.fuelRate(upgrades(Upgrade.SPEED), upgrades(Upgrade.EFFICIENCY)) + heatDebt;
-        heatDebt = 0;
-        return d;
+        return Upgrade.fuelRate(upgrades(Upgrade.SPEED), upgrades(Upgrade.EFFICIENCY));
     }
     /** A boiler heats this machine for {@code ticks} ticks. */
     public void heat(int ticks) { heatTicks = Math.max(heatTicks, ticks); }
@@ -121,19 +123,9 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
     /** What did the work this tick. Heat and rotation never add up: the machine uses whichever is faster. */
     private enum Drive { NONE, FIRE, HEAT, TURN }
     private Drive drive = Drive.NONE;
-    private static boolean turningIsFastest() { return com.aof.industry.ServerConfig.ROTATION_SPEED.get() >= 1; }
+    private boolean turningIsFastest() { return turnSpeed >= 1; }
     /** Whether anything drove the machine this tick (its own fire, a boiler, or rotation). */
     protected boolean driven() { return drive != Drive.NONE; }
-    /** Pay for extra work in the same stroke: from the firebox, on the boiler's account, or free when turned. */
-    protected boolean payExtra(double fuel) {
-        switch (drive) {
-            case FIRE -> { if (burnLeft < fuel) return false; burnLeft -= fuel; return true; }
-            case HEAT -> { heatDebt += fuel; return true; }
-            case TURN -> { return true; }
-            default -> { return false; }
-        }
-    }
-
     private int shaftCheck;
     private static final boolean CREATE = net.minecraftforge.fml.ModList.get().isLoaded("create");
     /** Create (optional): a turning shaft that runs into one of our faces drives the machine. */
@@ -157,7 +149,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         boolean turning = turnTicks > 0, heated = heatTicks > 0, turnFirst = turning && turningIsFastest();
         if (turning) turnTicks--;
         if (heated) heatTicks--;
-        if (!isBurning() && work && !turnFirst && !heated) {
+        if (!isBurning() && work && !turnFirst && !heated && fuelSlot() >= 0) {
             ItemStack fuel = items.get(fuelSlot());
             int t = burnTime(fuel);
             if (t > 0) {
@@ -170,13 +162,13 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         if (isBurning()) {
             drive = work && turnFirst ? Drive.TURN : Drive.FIRE;
             burnLeft = Math.max(0, burnLeft - Upgrade.fuelRate(upgrades(Upgrade.SPEED), upgrades(Upgrade.EFFICIENCY)));
-            if (work) work(workRate() * (turnFirst ? com.aof.industry.ServerConfig.ROTATION_SPEED.get() : 1));
+            if (work) work(workRate() * (turnFirst ? turnSpeed : 1));
         } else if (heated && work && !turnFirst) {
             drive = Drive.HEAT;
             work(workRate());                                          // the boiler pays for the fuel
         } else if (turning && work) {
             drive = Drive.TURN;
-            work(workRate() * com.aof.industry.ServerConfig.ROTATION_SPEED.get());   // turned: slower, and no fuel at all
+            work(workRate() * turnSpeed);                              // turned: no fuel of its own
         }
         if (upgrades(Upgrade.OUTPUT) > 0 && --pushCooldown <= 0) { pushCooldown = 8; pushOutputs(); }
         if (--feedCooldown <= 0) { feedCooldown = 10; feedFromCrates(); }

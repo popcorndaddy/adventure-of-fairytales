@@ -7,7 +7,7 @@
   {
    "type": "patchouli:spotlight",
    "item": "aof_industry:parts_pouch",
-   "text": "A small pouch with nine slots for parts: plates, gears, wire, springs, dies and upgrades. Right-click to open it. It keeps small parts out of your inventory.",
+   "text": "A small pouch with nine slots for parts: plates, gears, wire, springs, shape plates and upgrades. Right-click to open it. It keeps small parts out of your inventory.",
    "link_recipe": true
   },
   {

@@ -12,7 +12,7 @@
     "item": "aof_industry:steel_gear"
   },
   "time": 100,
-  "die": {
-    "item": "aof_industry:gear_die"
+  "shape": {
+    "item": "aof_industry:gear_shape"
   }
 }

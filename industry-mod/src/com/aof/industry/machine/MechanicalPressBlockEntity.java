@@ -7,163 +7,198 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Mechanical Press: crushes, alloys and stamps, chosen by the die (or no die) and what goes in.
- * Slots: 0-2 inputs, 3 die, 4 fuel, 5 output, 6-8 Speed, Efficiency, Auto-output.
+ * The Mechanical Press (reworked with the owner, 20 Dec). It has no screen and no firebox: you lay metal on the bed, and a
+ * Hand Crank, Water Wheel, Ember Engine or Create shaft drives it. With a bare bed it makes plates; a shape plate on the
+ * bed makes that shape instead. Slots: 0 metal, 1 shape plate, 2 finished parts, 3 Speed, 4 Auto-output.
  *
  * Motion: the server tells clients when a stroke runs and how fast; each client advances the stroke itself every tick
- * and the renderer interpolates between ticks, so the head glides instead of stepping.
+ * and the renderer interpolates between ticks, so the ram glides instead of stepping.
  */
 public final class MechanicalPressBlockEntity extends MachineBlockEntity {
-    @Override public boolean acceptsRotation() { return true; }
-
-    public static final int IN = 0, DIE = 3, FUEL = 4, OUT = 5, SIZE = 9;
-    public static final TagKey<Item> DIES = ItemTags.create(new ResourceLocation("aof_industry", "dies"));
-    private static final int[] TOP = {0, 1, 2}, BOTTOM = {5}, SIDES = {4};
-    /** Stroke phases (fractions of one recipe's time): wind up, stamp, hold, rise. */
+    public static final int IN = 0, SHAPE = 1, OUT = 2, SPEED = 3, AUTO = 4, SIZE = 5;
+    public static final TagKey<Item> SHAPES = ItemTags.create(new ResourceLocation("aof_industry", "shapes"));
+    private static final int[] INPUT = {IN}, OUTPUT = {OUT};
+    /** Parts per stroke for each tier. */
+    public static final int[] BATCH = {1, 3, 5, 7};
 
     private PressingRecipe current;
     private double progress;
     private int time;
-    // client-side mirror for the renderer
     private boolean working;
     private double rate;
+    // client
     private double clientProgress, prevClientProgress;
-    private ItemStack shown = ItemStack.EMPTY;
+    private ItemStack making = ItemStack.EMPTY;
+    /** Things from a press saved before 20 Dec that have no place in this one. They drop out once. */
+    private final List<ItemStack> leftovers = new ArrayList<>();
 
-    public final ContainerData data = new ContainerData() {
-        @Override public int get(int i) { return i == 0 ? burnPermille() : time <= 0 ? 0 : (int) (1000 * progress / time); }
-        @Override public void set(int i, int v) {}
-        @Override public int getCount() { return 2; }
-    };
+    public MechanicalPressBlockEntity(BlockPos pos, BlockState state) { super(Registry.MECHANICAL_PRESS_BE.get(), pos, state, SIZE); }
+    @Override public boolean acceptsRotation() { return true; }
+    @Override public boolean acceptsHeat() { return false; }
 
-    public MechanicalPressBlockEntity(BlockPos pos, BlockState state) {
-        super(Registry.MECHANICAL_PRESS_BE.get(), pos, state, SIZE);
-    }
-
-    private List<ItemStack> inputs() { return List.of(items.get(0), items.get(1), items.get(2)); }
-
-    private PressingRecipe find() {
-        if (level == null) return null;
-        if (current != null && current.matches(inputs(), items.get(DIE))) return current;
-        for (PressingRecipe r : level.getRecipeManager().getAllRecipesFor(Registry.PRESSING.get()))
-            if (r.matches(inputs(), items.get(DIE))) return r;
-        return null;
-    }
-
-    // ---- fed by a touching crate (redesign §9.3) ----
-    @Override protected boolean hasInputs() { return !inputs().stream().allMatch(ItemStack::isEmpty); }
-
-    /** With empty inputs: find a recipe that fits the fitted die (or none) whose ingredients the crate has, and take
-     *  exactly one craft's worth, each ingredient into its own input slot. */
-    @Override protected boolean takeIngredients(net.minecraftforge.items.IItemHandler src) {
-        if (level == null || hasInputs()) return false;
-        ItemStack die = items.get(DIE);
-        for (PressingRecipe r : level.getRecipeManager().getAllRecipesFor(Registry.PRESSING.get())) {
-            if (r.needsDie() ? !r.die().test(die) : !die.isEmpty()) continue;
-            if (r.inputs().size() > 3) continue;
-            int[] from = new int[r.inputs().size()];
-            boolean[] used = new boolean[src.getSlots()];
-            boolean ok = true;
-            for (int k = 0; k < from.length && ok; k++) {
-                PressingRecipe.Counted c = r.inputs().get(k);
-                from[k] = -1;
-                for (int i = 0; i < src.getSlots(); i++) {
-                    ItemStack s = src.getStackInSlot(i);
-                    if (!used[i] && !s.isEmpty() && c.ingredient().test(s) && s.getCount() >= c.count()) { from[k] = i; used[i] = true; break; }
-                }
-                ok = from[k] >= 0;
+    // ---- by hand ----
+    /** Right-click: lay metal, a shape plate or an upgrade on it; an empty hand takes the finished parts, or else the metal
+     *  back; sneaking with an empty hand takes off the shape plate, then the upgrades. */
+    public InteractionResult use(Player p, InteractionHand hand) {
+        ItemStack held = p.getItemInHand(hand);
+        boolean client = level == null || level.isClientSide;
+        if (held.isEmpty()) {
+            if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+            for (int i : p.isShiftKeyDown() ? new int[]{SHAPE, AUTO, SPEED} : new int[]{OUT, IN}) {
+                if (items.get(i).isEmpty()) continue;
+                if (!client) { give(p, i); sound(i == SHAPE ? SoundEvents.CHAIN_PLACE : SoundEvents.ITEM_PICKUP, i == SHAPE ? 0.9f : 0.5f); }
+                return InteractionResult.sidedSuccess(client);
             }
-            if (!ok || !fits(r.result())) continue;
-            for (int k = 0; k < from.length; k++) items.set(k, src.extractItem(from[k], r.inputs().get(k).count(), false));
-            return true;
+            return InteractionResult.PASS;
         }
+        for (int i : new int[]{SPEED, AUTO}) if (canPlaceItem(i, held)) {
+            int max = i == SPEED ? Upgrade.SPEED.max : Upgrade.OUTPUT.max;
+            if (!client) {
+                if (items.get(i).getCount() < max) { put(p, held, i, 1); sound(SoundEvents.SMITHING_TABLE_USE, 0.5f); }
+                p.displayClientMessage(Component.translatable("message.aof_industry.press.upgrade", held.isEmpty() ? items.get(i).getHoverName() : held.getHoverName(), items.get(i).getCount(), max), true);
+            }
+            return InteractionResult.sidedSuccess(client);
+        }
+        if (held.is(SHAPES)) {
+            if (!client && !ItemStack.isSameItem(items.get(SHAPE), held)) {
+                ItemStack was = items.get(SHAPE), now = held.split(1);
+                items.set(SHAPE, now); setChanged();
+                p.getInventory().placeItemBackInInventory(was);
+                if (!items.get(IN).isEmpty() && !goes(items.get(IN), now)) give(p, IN);       // it can't be made of this metal
+                sound(SoundEvents.CHAIN_PLACE, 0.7f); syncToClients();
+            }
+            return InteractionResult.sidedSuccess(client);
+        }
+        if (goes(held, items.get(SHAPE))) {
+            ItemStack in = items.get(IN);
+            if (in.isEmpty() || ItemStack.isSameItemSameTags(in, held) && in.getCount() < in.getMaxStackSize()) {
+                if (!client) { put(p, held, IN, held.getCount()); sound(SoundEvents.METAL_PLACE, 0.8f); }
+                return InteractionResult.sidedSuccess(client);
+            }
+            return InteractionResult.CONSUME;
+        }
+        // a metal the press does know, but not in this shape: say so instead of doing nothing
+        if (known(held)) {
+            if (!client) p.displayClientMessage(Component.translatable(items.get(SHAPE).isEmpty() ? "message.aof_industry.press.needs_shape" : "message.aof_industry.press.wrong_shape", held.getHoverName(), items.get(SHAPE).getHoverName()), true);
+            return InteractionResult.sidedSuccess(client);
+        }
+        return InteractionResult.PASS;
+    }
+    private void give(Player p, int slot) { ItemStack s = items.get(slot); items.set(slot, ItemStack.EMPTY); setChanged(); syncToClients(); p.getInventory().placeItemBackInInventory(s); }
+    private void put(Player p, ItemStack held, int slot, int n) {
+        ItemStack in = items.get(slot); n = Math.min(n, held.getMaxStackSize() - in.getCount());
+        items.set(slot, held.copyWithCount(in.getCount() + n));
+        if (!p.getAbilities().instabuild) held.shrink(n);
+        setChanged(); syncToClients();
+    }
+    private void sound(SoundEvent s, float pitch) { level.playSound(null, worldPosition, s, SoundSource.BLOCKS, 0.7f, pitch); }
+
+    // ---- recipes ----
+    private List<PressingRecipe> recipes() { return level == null ? List.of() : level.getRecipeManager().getAllRecipesFor(Registry.PRESSING.get()); }
+    /** Whether this metal can be pressed with this shape plate (or none), however few there are. */
+    private boolean goes(ItemStack metal, ItemStack shape) {
+        if (!metal.isEmpty()) for (PressingRecipe r : recipes())
+            if ((r.needsShape() ? r.shape().test(shape) : shape.isEmpty()) && r.inputs().get(0).ingredient().test(metal)) return true;
         return false;
     }
-
+    private boolean known(ItemStack s) { for (PressingRecipe r : recipes()) if (r.inputs().get(0).ingredient().test(s)) return true; return false; }
+    private PressingRecipe find() {
+        List<ItemStack> in = List.of(items.get(IN));
+        if (items.get(IN).isEmpty()) return null;
+        if (current != null && current.matches(in, items.get(SHAPE))) return current;
+        for (PressingRecipe r : recipes()) if (r.matches(in, items.get(SHAPE))) return r;
+        return null;
+    }
     private boolean fits(ItemStack result) {
         ItemStack out = items.get(OUT);
-        return out.isEmpty() || (ItemStack.isSameItemSameTags(out, result) && out.getCount() + result.getCount() <= out.getMaxStackSize());
+        return out.isEmpty() || ItemStack.isSameItemSameTags(out, result) && out.getCount() + result.getCount() <= out.getMaxStackSize();
     }
 
+    @Override protected boolean hasInputs() { return !items.get(IN).isEmpty(); }
     @Override protected boolean hasWork() {
         PressingRecipe r = find();
         boolean ok = r != null && fits(r.result());
         if (r != current || !ok) {
-            boolean changed = (r != current) || working;
+            if (r != current) progress = 0;
             current = ok ? r : null;
-            if (!ok) progress = 0;
-            if (changed && !ok && working) { working = false; syncToClients(); }
+            if (!ok) { progress = 0; if (working) { working = false; syncToClients(); } }
         }
         return ok;
     }
-
     @Override protected void work(double amount) {
         time = current.time();
         boolean starting = progress == 0;
         progress += amount;
-        double newRate = amount;
-        if (starting || !working || newRate != rate) { working = true; rate = newRate; syncToClients(); }
-        if (progress >= time) {
-            // one stroke presses up to the tier's batch (1/3/5/7), as long as inputs, die, output room and fuel allow
-            int batch = BATCH[getBlockState().getBlock() instanceof MachineBlock b ? Math.min(3, b.tier()) : 0];
-            double perItem = time * Upgrade.fuelRate(upgrades(Upgrade.SPEED), upgrades(Upgrade.EFFICIENCY)) / workRate();
-            PressingRecipe r = current;
-            for (int n = 0; n < batch; n++) {
-                if (n > 0) {                                    // extra items: same recipe still matches, and fuel pays for them
-                    if (!r.matches(inputs(), items.get(DIE)) || !fits(r.result()) || !payExtra(perItem)) break;
-                }
-                pressOnce(r);
-            }
-            progress = 0;
-            syncToClients();
+        if (starting || !working || amount != rate) { working = true; rate = amount; syncToClients(); }
+        if (progress < time) return;
+        PressingRecipe r = current;
+        int batch = BATCH[getBlockState().getBlock() instanceof MachineBlock b ? Math.min(3, b.tier()) : 0];
+        for (int n = 0; n < batch && r.matches(List.of(items.get(IN)), items.get(SHAPE)) && fits(r.result()); n++) {
+            items.get(IN).shrink(r.inputs().get(0).count());
+            ItemStack out = items.get(OUT);
+            if (out.isEmpty()) items.set(OUT, r.result().copy()); else out.grow(r.result().getCount());
+            madeItems(r.result().getCount());
         }
-    }
-
-    public static final int[] BATCH = {1, 3, 5, 7};
-
-    /** Burning but idle: output full (PAUSE), a die recipe matches but there's no die (JAMMED), or nothing to press. */
-    @Override protected com.aof.industry.anim.AnimState stalledState() {
-        PressingRecipe r = find();
-        if (r != null && !fits(r.result())) return com.aof.industry.anim.AnimState.PAUSE;
-        if (r == null && items.get(DIE).isEmpty() && level != null)
-            for (PressingRecipe d : level.getRecipeManager().getAllRecipesFor(Registry.PRESSING.get()))
-                if (d.needsDie() && d.die().getItems().length > 0 && d.matches(inputs(), d.die().getItems()[0]))
-                    return com.aof.industry.anim.AnimState.JAMMED;
-        return com.aof.industry.anim.AnimState.STARVED;
-    }
-
-    private void pressOnce(PressingRecipe r) {
-        int[] pick = r.assignment(inputs(), items.get(DIE));
-        ItemStack result = r.result().copy();
-        for (int k = 0; k < pick.length; k++) items.get(pick[k]).shrink(r.inputs().get(k).count());
-        madeItems(result.getCount());
-        if (r.needsDie()) {
-            ItemStack die = items.get(DIE);
-            if (die.hurt(1, level.random, null)) { die.shrink(1); die.setDamageValue(0); }
-        }
-        ItemStack out = items.get(OUT);
-        if (out.isEmpty()) items.set(OUT, result); else out.grow(result.getCount());
+        progress = 0;
+        syncToClients();
     }
 
     @Override public void serverTick() {
+        for (ItemStack s : leftovers) net.minecraft.world.level.block.Block.popResource(level, worldPosition, s);
+        leftovers.clear();
         super.serverTick();
         if (working && !driven()) { working = false; syncToClients(); }
     }
+
+    // ---- crates, hoppers and pipes: metal goes in anywhere but the bottom, parts come out of the bottom ----
+    @Override protected boolean takeIngredients(net.minecraftforge.items.IItemHandler src) {
+        if (level == null || hasInputs()) return false;
+        for (int i = 0; i < src.getSlots(); i++)
+            for (PressingRecipe r : recipes())
+                if (r.matches(List.of(src.getStackInSlot(i)), items.get(SHAPE)) && fits(r.result())) {
+                    items.set(IN, src.extractItem(i, r.inputs().get(0).count(), false));
+                    syncToClients();
+                    return true;
+                }
+        return false;
+    }
+    @Override public boolean goesWithInputs(ItemStack s) { return goes(s, items.get(SHAPE)); }
+    @Override protected int fuelSlot() { return -1; }
+    @Override protected int[] outputSlots() { return OUTPUT; }
+    @Override protected int upgradeSlot(Upgrade u) { return switch (u) { case SPEED -> SPEED; case OUTPUT -> AUTO; default -> -1; }; }
+    @Override public int[] getSlotsForFace(Direction d) { return d == Direction.DOWN ? OUTPUT : INPUT; }
+    @Override public boolean canPlaceItem(int i, ItemStack s) {
+        return switch (i) { case IN -> goesWithInputs(s); case SHAPE -> s.is(SHAPES); case SPEED -> Upgrade.SPEED.is(s); case AUTO -> Upgrade.OUTPUT.is(s); default -> false; };
+    }
+    @Override public boolean canPlaceItemThroughFace(int i, ItemStack s, Direction d) { return i == IN && goesWithInputs(s); }
+    @Override public boolean canTakeItemThroughFace(int i, ItemStack s, Direction d) { return d == Direction.DOWN && i == OUT; }
+    @Override public void setItem(int i, ItemStack s) { super.setItem(i, s); syncToClients(); }
+    @Override public ItemStack removeItem(int i, int n) { ItemStack r = super.removeItem(i, n); syncToClients(); return r; }
+
+    @Override protected Component getDefaultName() { return getBlockState().getBlock().getName(); }
+    /** No screen. */
+    @Override protected AbstractContainerMenu createMenu(int id, Inventory inv) { return null; }
 
     // ---- client animation ----
     @Override public void clientTick() {
@@ -184,32 +219,37 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
     private int liftIn;
 
     public boolean isWorking() { return working; }
-    public ItemStack shownItem() { return shown; }
 
     private void impact() {
         if (level == null) return;
-        double x = worldPosition.getX() + 0.5, y = worldPosition.getY() + 6 / 16.0, z = worldPosition.getZ() + 0.5;
+        double x = worldPosition.getX() + 0.5, y = worldPosition.getY() + 5.5 / 16.0, z = worldPosition.getZ() + 0.5;
         Direction f = getBlockState().getValue(MachineBlock.FACING);
-        double[] c = HearthSmelterBlockEntity.rotate(0, -1.5 / 16.0, f);   // the bed sits a little toward the front
+        double[] c = HearthSmelterBlockEntity.rotate(0, -1 / 16.0, f);   // the bed sits a little toward the front
         x += c[0]; z += c[1];
         level.playLocalSound(x, y, z, com.aof.industry.Registry.PRESS_STAMP.get(), SoundSource.BLOCKS, 0.7f, 0.95f + level.random.nextFloat() * 0.1f, false);
         liftIn = (int) (com.aof.industry.anim.PressStroke.HOLD_END - com.aof.industry.anim.PressStroke.STRIKE_END);
         for (int i = 0; i < 6; i++)
             level.addParticle(ParticleTypes.POOF, x + (level.random.nextDouble() - 0.5) * 0.3, y, z + (level.random.nextDouble() - 0.5) * 0.3,
                     (level.random.nextDouble() - 0.5) * 0.06, 0.01, (level.random.nextDouble() - 0.5) * 0.06);
-        if (!shown.isEmpty())
+        if (!items.get(IN).isEmpty())
             for (int i = 0; i < 6; i++)
-                level.addParticle(new ItemParticleOption(ParticleTypes.ITEM, shown), x, y, z,
+                level.addParticle(new ItemParticleOption(ParticleTypes.ITEM, items.get(IN)), x, y, z,
                         (level.random.nextDouble() - 0.5) * 0.15, 0.08, (level.random.nextDouble() - 0.5) * 0.15);
     }
+
+    // ---- what the renderer shows ----
+    public ItemStack metal() { return items.get(IN); }
+    public ItemStack shape() { return items.get(SHAPE); }
+    public ItemStack finished() { return items.get(OUT); }
+    /** What the stroke that's running makes. */
+    public ItemStack making() { return making; }
 
     @Override protected void writeClientData(CompoundTag t) {
         super.writeClientData(t);
         t.putBoolean("Working", working); t.putDouble("Rate", rate); t.putInt("Time", time);
         t.putDouble("Progress", time > 0 ? progress / time : 0);
-        ItemStack s = ItemStack.EMPTY;
-        for (int i = 0; i < 3; i++) if (!items.get(i).isEmpty()) { s = items.get(i); break; }
-        t.put("Shown", s.copyWithCount(1).save(new CompoundTag()));
+        for (int i : new int[]{IN, SHAPE, OUT}) t.put("On" + i, items.get(i).save(new CompoundTag()));
+        t.put("Making", (current == null ? ItemStack.EMPTY : current.result()).save(new CompoundTag()));
     }
     @Override protected void readClientData(CompoundTag t) {
         super.readClientData(t);
@@ -219,63 +259,21 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
         if (!w) { clientProgress = prevClientProgress = 0; }
         else if (!working || Math.abs(p - clientProgress) > 0.25) { clientProgress = prevClientProgress = p; }
         working = w;
-        shown = ItemStack.of(t.getCompound("Shown"));
+        for (int i : new int[]{IN, SHAPE, OUT}) items.set(i, ItemStack.of(t.getCompound("On" + i)));
+        making = ItemStack.of(t.getCompound("Making"));
     }
 
-    @Override public void setItem(int i, ItemStack s) { super.setItem(i, s); if (i <= DIE) syncToClients(); }
-    @Override public ItemStack removeItem(int i, int n) { ItemStack r = super.removeItem(i, n); if (i <= DIE) syncToClients(); return r; }
-
-    @Override protected int fuelSlot() { return FUEL; }
-    @Override protected int[] outputSlots() { return new int[]{OUT}; }
-    @Override protected int upgradeSlot(Upgrade u) {
-        return switch (u) { case SPEED -> 6; case EFFICIENCY -> 7; case OUTPUT -> 8; default -> -1; };
-    }
-
-    private boolean pressable(ItemStack s) {
-        if (level == null) return false;
-        for (PressingRecipe r : level.getRecipeManager().getAllRecipesFor(Registry.PRESSING.get()))
-            for (PressingRecipe.Counted c : r.inputs()) if (c.ingredient().test(s)) return true;
-        return false;
-    }
-
-    /** Only what some recipe for this die uses together with everything already in the inputs. Fuel counts as an ingredient
-     *  only once its partner is here (coal joins Ember Dust; on its own it's for the firebox). */
-    @Override public boolean goesWithInputs(ItemStack s) {
-        if (level == null || feedFuel(s) && !hasInputs()) return false;
-        ItemStack die = items.get(DIE);
-        for (PressingRecipe r : level.getRecipeManager().getAllRecipesFor(Registry.PRESSING.get())) {
-            if (r.needsDie() ? !r.die().test(die) : !die.isEmpty()) continue;
-            if (r.inputs().stream().noneMatch(c -> c.ingredient().test(s))) continue;
-            if (inputs().stream().allMatch(in -> in.isEmpty() || r.inputs().stream().anyMatch(c -> c.ingredient().test(in)))) return true;
+    @Override protected void saveAdditional(CompoundTag tag) { super.saveAdditional(tag); tag.putDouble("Progress", progress); tag.putInt("Layout", 2); }
+    @Override public void load(CompoundTag tag) {
+        super.load(tag);
+        progress = tag.getDouble("Progress");
+        if (tag.contains("Layout") || !tag.contains("Items")) return;
+        // saved before 20 Dec: three inputs, a die, fuel, the result, then Speed, Efficiency and Auto-output
+        items.clear(); burnLeft = burnTotal = 0; progress = 0;
+        for (Tag x : tag.getList("Items", Tag.TAG_COMPOUND)) {
+            CompoundTag c = (CompoundTag) x; ItemStack s = ItemStack.of(c); int to = switch (c.getByte("Slot")) { case 5 -> OUT; case 6 -> SPEED; case 8 -> AUTO; default -> -1; };
+            if (s.isEmpty()) continue;
+            if (to >= 0) items.set(to, s); else leftovers.add(s);
         }
-        return false;
     }
-
-    @Override public int[] getSlotsForFace(Direction d) { return d == Direction.UP ? TOP : d == Direction.DOWN ? BOTTOM : SIDES; }
-    @Override public boolean canPlaceItem(int i, ItemStack s) {
-        if (i < DIE) return true;
-        if (i == DIE) return s.is(DIES);
-        if (i == FUEL) return burnTime(s) > 0;
-        if (i == 6) return Upgrade.SPEED.is(s);
-        if (i == 7) return Upgrade.EFFICIENCY.is(s);
-        if (i == 8) return Upgrade.OUTPUT.is(s);
-        return false;
-    }
-    @Override public boolean canPlaceItemThroughFace(int i, ItemStack s, Direction d) {
-        if (i < DIE) {
-            // keep each kind of item in one slot: hoppers would otherwise spread a stack over all three inputs
-            ItemStack cur = items.get(i);
-            if (!cur.isEmpty()) return ItemStack.isSameItemSameTags(cur, s);
-            for (int j = 0; j < DIE; j++) if (j != i && ItemStack.isSameItemSameTags(items.get(j), s)) return false;
-            return pressable(s);
-        }
-        return i == FUEL && burnTime(s) > 0;
-    }
-    @Override public boolean canTakeItemThroughFace(int i, ItemStack s, Direction d) { return d == Direction.DOWN && i == OUT; }
-
-    @Override protected Component getDefaultName() { return getBlockState().getBlock().getName(); }
-    @Override protected AbstractContainerMenu createMenu(int id, Inventory inv) { return new PressMenu(id, inv, this, data); }
-
-    @Override protected void saveAdditional(CompoundTag tag) { super.saveAdditional(tag); tag.putDouble("Progress", progress); }
-    @Override public void load(CompoundTag tag) { super.load(tag); progress = tag.getDouble("Progress"); }
 }

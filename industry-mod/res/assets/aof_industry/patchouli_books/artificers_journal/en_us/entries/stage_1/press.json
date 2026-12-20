@@ -6,18 +6,24 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Put the ingredients in, give it fuel, and choose a die. What it makes depends on the die in its die slot, or no die at all.$(br2)Hoppers: items in the top, fuel in the sides, results out of the bottom. The wrench can change any face.",
+   "text": "Right-click the press with metal and it lies there, ready to stamp. Right-click with an empty hand to take the finished parts, or the metal back.$(br2)On its own it makes $(item)plates$().",
    "title": "How It Works"
   },
   {
    "type": "patchouli:crafting",
    "recipe": "aof_industry:mechanical_press",
-   "text": "Needs iron plates, so make them on the anvil first."
+   "recipe2": "aof_industry:hand_crank",
+   "text": "Iron plates come from the anvil."
   },
   {
    "type": "patchouli:text",
-   "text": "Each better tier is crafted around the one before it. The Iron-bound, Emberbrass and Moonsilver presses press 3, 5 and 7 items per stroke.",
-   "title": "Tiers"
+   "text": "The press needs something to turn it. Start with a $(item)Hand Crank$() on its side: hold right-click and it stamps.$(br2)Later, run a $(item)Drive Belt$() to it from a $(item)Water Wheel$(), which needs no fuel, or an $(item)Ember Engine$(), which burns fuel and is twice as fast.",
+   "title": "Turning It"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Hoppers: metal in the top or sides, parts out of the bottom. The wrench can change any side.$(br2)Each better tier is crafted around the one before it. The Iron-bound, Emberbrass and Moonsilver presses make 3, 5 and 7 parts per stroke.",
+   "title": "Hoppers and Tiers"
   }
  ]
 }

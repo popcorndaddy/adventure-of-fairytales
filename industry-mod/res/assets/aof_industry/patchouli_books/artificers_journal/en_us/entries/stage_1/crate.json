@@ -2,7 +2,7 @@
  "name": "Sorting Crate",
  "icon": "aof_industry:sorting_crate",
  "category": "aof_industry:stage_1",
- "sortnum": 14,
+ "sortnum": 15,
  "pages": [
   {
    "type": "patchouli:text",

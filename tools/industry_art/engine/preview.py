@@ -22,8 +22,8 @@ def engine(s, o=shift(0, 0, 0), a=20, lit=True, fuel=1):
     left = (px - 5.6 * math.cos(k), py - 5.6 * math.sin(k)); right = (px + 3.6 * math.cos(k), py + 3.6 * math.sin(k))
     put(s, 'ember_engine_wheel', chain(about(a, cx, cy), o)); put(s, 'ember_engine_rod', chain(link(pin, left, -.7), o)); put(s, 'ember_engine_rod', chain(link((right[0], 9.5), right, .6), o))
     put(s, 'ember_engine_beam', chain(lambda p: (8 + (p[0] - 8) * .86 - 1.0, p[1], p[2]), about(-tilt, px, py), o))
-def press(s, o=shift(0, 0, 0), shape=None, metal=None, rgb=BRASS, drop=0, t=0):
-    put(s, 'press_open', o); put(s, 'press_open_ram', chain(shift(0, -drop, 0), o)); put(s, 'press_open_wheel', o)
+def press(s, o=shift(0, 0, 0), shape=None, metal=None, rgb=BRASS, drop=0, tier=''):
+    put(s, tier + 'mechanical_press', o); put(s, 'mechanical_press_head', chain(shift(0, -drop, 0), o)); put(s, 'mechanical_press_wheel', o)
     if shape: put(s, 'press_shape_' + shape, o)
     if metal == 'ingot': put(s, 'press_ingot', chain(shift(0, 1 if shape else 0, 0), o), rgb)
     elif metal == 'plate': put(s, 'press_plate', o, rgb)
@@ -34,6 +34,12 @@ if __name__ == '__main__':
     for i, (sh, me, c, d) in enumerate(((None, 'ingot', BRASS, 0), (None, 'plate', BRASS, 0), ('gear', None, BRASS, 0), ('gear', 'gear', BRASS, 0), ('wire', 'wire', SILVER, 0))):
         s = Scene(R, 15, (324, 420), (8, 8.5, 8), 28, 33); press(s, shape=sh, metal=me, rgb=c, drop=d); W.paste(s.image(), (324 * i, 560))
     W.crop((0, 0, 1620, 985)).save(OUT + '/press_engine.png')
+    T = Image.new('RGB', (1720, 900), (139, 139, 139))
+    for i, t in enumerate(('', 'iron_', 'emberbrass_', 'moonsilver_')): s = Scene(R, 17, (430, 470), (8, 8.5, 8), 30, 28); press(s, tier=t, metal='plate', rgb=(BRASS, (.8, .8, .82), BRASS, SILVER)[i]); T.paste(s.image(), (430 * i, 0))
+    s = Scene(R, 17, (860, 430), (14, 8.5, 8), 40, 24); press(s, shape='gear', metal='gear')                           # with a crank on its side
+    side = lambda p: (16 + 16 - p[2], p[1], p[0]); put(s, 'hand_crank', side); put(s, 'hand_crank_arm', side); T.paste(s.image(), (0, 470))
+    for i, n in enumerate(('gear_shape', 'wire_shape', 'emberbrass_plate', 'emberbrass_gear')): im = Image.open(f'{A}/textures/item/{n}.png').convert('RGBA'); b = im.resize((160, 160), 0); T.paste(b, (900 + 190 * i, 520), b); b = im.resize((48, 48), 0); T.paste(b, (950 + 190 * i, 720), b)
+    T.save(OUT + '/press_tiers.png')
     if len(sys.argv) > 4:
         fr = []; ease = lambda u: u * u * (3 - 2 * u)
         def stroke(i):                                  # 0 to 1: how far down. Lift a little, drive, hold, rise

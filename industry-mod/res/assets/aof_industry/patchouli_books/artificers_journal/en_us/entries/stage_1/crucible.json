@@ -1,0 +1,17 @@
+{
+ "name": "Alloy Crucible",
+ "icon": "aof_industry:alloy_crucible",
+ "category": "aof_industry:stage_1",
+ "sortnum": 10,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Melts metals together. Put the metals and some fuel in its screen and wait for them to melt.$(br2)Then right-click to pour one ingot, let it cool, and right-click again to pop it out. Keep going until the pot is empty.",
+   "title": "Mixing Metals"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:alloy_crucible"
+  }
+ ]
+}

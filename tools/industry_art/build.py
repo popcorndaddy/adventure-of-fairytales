@@ -246,9 +246,6 @@ def build(out=OUT):
     T["item/emberbrass_gear"] = sprite(GEAR, R["emberbrass"])
     T["item/moonsilver_spring"] = sprite(SPRING, R["moonsilver"])
     T["item/moonsilver_wire"] = sprite(WIRE, R["moonsilver"])
-    die = sprite(DIE, R["iron"])
-    for n, sym in (("crushing", SYM_CRUSH), ("plate", SYM_PLATE), ("gear", SYM_GEAR), ("wire", SYM_WIRE)):
-        T[f"item/{n}_die"] = stamp(die, sym, R["iron"])
     frame = sprite(FRAME, R["emberbrass"])
     T["item/upgrade_frame"] = frame
     for n, sym in (("speed", SYM_SPEED), ("parallel", SYM_PARALLEL), ("efficiency", SYM_EFFICIENCY), ("output", SYM_OUTPUT)):

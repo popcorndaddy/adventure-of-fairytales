@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "$(bold)Goal:$() press your first Emberbrass ingot.$(br2)The press crushes ore, stamps plates, gears and wire, and mixes alloys. You'll also find $(item)Emberstone$(), deep underground.",
+   "text": "$(bold)Goal:$() stamp your first gear.$(br2)Build a press and turn it by hand, find $(item)Emberstone$() deep underground, and melt your first $(item)Emberbrass$() in a crucible.",
    "title": "A Press of Your Own"
   }
  ]

@@ -25,9 +25,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
-/** Shared heat and rotation in a real world (redesign v2, Ch 3 and 4). A plate takes 100 ticks on fuel, 134 turned. */
+/** Shared heat and rotation in a real world (redesign v2, Ch 3 and 4). A plate takes 134 ticks by hand or water, 67 by engine. */
 public class RotationTests {
-    private static final int FUEL = MechanicalPressBlockEntity.FUEL, DIE = MechanicalPressBlockEntity.DIE, OUT = MechanicalPressBlockEntity.OUT;
+    private static final int OUT = MechanicalPressBlockEntity.OUT;
     private static final BlockPos PRESS = new BlockPos(3, 2, 3), NORTH = PRESS.north();
 
     private static void is(boolean ok, String what) { if (!ok) throw new GameTestAssertException(what); }
@@ -35,7 +35,6 @@ public class RotationTests {
     private static MechanicalPressBlockEntity press(GameTestHelper h, Block block, BlockPos at, int iron) {
         h.setBlock(at, block.defaultBlockState().setValue(MachineBlock.FACING, Direction.SOUTH));
         MechanicalPressBlockEntity p = (MechanicalPressBlockEntity) h.getBlockEntity(at);
-        p.setItem(DIE, new ItemStack(Registry.PLATE_DIE.get()));
         p.setItem(0, new ItemStack(Items.IRON_INGOT, iron));
         return p;
     }
@@ -78,8 +77,8 @@ public class RotationTests {
         channel(h, true); wheel(h);
         h.runAfterDelay(60, () -> {
             var p = press(h, Registry.MECHANICAL_PRESS.get(), FAR, 4); belt(h, WHEEL, Direction.UP, FAR, Direction.UP);
-            h.runAfterDelay(120, () -> is(plates(p) == 0, "a turned press must be slower than a fuelled one (plate within 120 ticks)"));
-            h.runAfterDelay(150, () -> { is(plates(p) == 1, "expected 1 plate after 150 ticks, got " + plates(p)); is(!p.isBurning(), "no fuel may burn"); h.succeed(); });
+            h.runAfterDelay(120, () -> is(plates(p) == 0, "a wheel should take about 134 ticks (plate within 120)"));
+            h.runAfterDelay(150, () -> { is(plates(p) == 1, "expected 1 plate after 150 ticks, got " + plates(p)); h.succeed(); });
         });
     }
 
@@ -260,11 +259,16 @@ public class RotationTests {
         h.runAfterDelay(145, () -> { is(plates(p) == 3, "an Iron-bound press should stamp 3 a stroke, got " + plates(p)); h.succeed(); });
     }
 
+    private static com.aof.industry.ore.CrusherBlockEntity crusher(GameTestHelper h, int ore) {
+        h.setBlock(PRESS, Registry.CRUSHER.get()); var c = (com.aof.industry.ore.CrusherBlockEntity) h.getBlockEntity(PRESS); c.setItem(0, new ItemStack(Items.RAW_IRON, ore)); return c;
+    }
+    private static int crushed(com.aof.industry.ore.CrusherBlockEntity c) { return c.countItem(Registry.CRUSHED_IRON.get()); }
+
     @InGame(ticks = 300)
     public static void fuelWinsBecauseItIsFaster(GameTestHelper h) {
-        var p = press(h, 4); p.setItem(FUEL, new ItemStack(Items.COAL));
-        for (int t = 1; t < 120; t++) h.runAfterDelay(t, () -> p.turn(Direction.UP, 10));
-        h.runAfterDelay(110, () -> { is(p.isBurning(), "coal should burn"); is(plates(p) == 1, "fuelled speed expected, got " + plates(p)); h.succeed(); });
+        var c = crusher(h, 4); c.setItem(1, new ItemStack(Items.COAL));
+        for (int t = 1; t < 120; t++) h.runAfterDelay(t, () -> c.turn(Direction.UP, 10));
+        h.runAfterDelay(110, () -> { is(c.isBurning(), "coal should burn"); is(crushed(c) == 1, "fuelled speed expected, got " + crushed(c)); h.succeed(); });
     }
 
     @InGame(ticks = 100)
@@ -283,35 +287,25 @@ public class RotationTests {
 
     @InGame(ticks = 500)
     public static void boilerHeatsThroughAPipeThenGoesOut(GameTestHelper h) {
-        var p = press(h, 1); var b = boiler(h, PRESS.east(2));
+        var c = crusher(h, 1); var b = boiler(h, PRESS.east(2));
         h.setBlock(PRESS.east(), Registry.HEAT_PIPE.get());
         b.setItem(EmberBoilerBlockEntity.FUEL, new ItemStack(Items.COAL, 2));
-        h.runAfterDelay(60, () -> is(p.isHeated() && p.isWorking(), "the press should be heated and working"));
-        h.runAfterDelay(130, () -> is(plates(p) == 1, "expected 1 plate at full speed, got " + plates(p)));
+        h.runAfterDelay(60, () -> is(c.isHeated(), "the crusher should be heated"));
+        h.runAfterDelay(130, () -> is(crushed(c) == 1, "expected 1 crushed iron at full speed, got " + crushed(c)));
         h.runAfterDelay(220, () -> {
             is(!b.getBlockState().getValue(MachineBlock.LIT), "the boiler is still lit with nothing to do");
-            is(!p.getBlockState().getValue(MachineBlock.LIT), "the press is still lit with nothing to do");
+            is(!c.getBlockState().getValue(MachineBlock.LIT), "the crusher is still lit with nothing to do");
             double used = 1600 - burnLeft(b);
-            is(used > 75 && used < 95, "one plate should cost about 80 (100 less 20%), used " + used);
+            is(used > 75 && used < 95, "one ore should cost about 80 (100 less 20%), used " + used);
             is(b.getItem(EmberBoilerBlockEntity.FUEL).getCount() == 1, "only one coal should be lit");
             h.succeed();
-        });
-    }
-
-    @InGame(ticks = 300)
-    public static void boilerPaysForAHigherTiersExtraItems(GameTestHelper h) {
-        var p = press(h, Registry.IRON_MECHANICAL_PRESS.get(), PRESS, 6); var b = boiler(h, PRESS.east());
-        b.setItem(EmberBoilerBlockEntity.FUEL, new ItemStack(Items.COAL));
-        h.runAfterDelay(230, () -> {
-            is(plates(p) == 6, "two strokes of 3 expected, got " + plates(p));
-            h.succeedWhen(() -> { double used = 1600 - burnLeft(b); is(used > 300 && used < 490, "6 plates should cost up to 480, used " + used); });
         });
     }
 
     @InGame(ticks = 100)
     public static void everyRecipeLoaded(GameTestHelper h) {
         var m = h.getLevel().getRecipeManager();
-        for (String id : new String[]{"water_wheel", "drive_belt", "belt_post", "item_pipe", "alloy_crucible", "crusher", "sifting_table", "sifter", "hand_crank", "ember_boiler", "brass_heat_pipe"})
+        for (String id : new String[]{"water_wheel", "drive_belt", "belt_post", "item_pipe", "alloy_crucible", "crusher", "sifting_table", "sifter", "hand_crank", "ember_boiler", "brass_heat_pipe", "ember_engine", "gear_shape", "wire_shape", "mechanical_press"})
             is(m.byKey(new net.minecraft.resources.ResourceLocation("aof_industry", id)).isPresent(), "recipe missing: " + id);
         is(!Block.getDrops(Registry.WATER_WHEEL.get().defaultBlockState(), h.getLevel(), h.absolutePos(PRESS), null).isEmpty(), "the Water Wheel drops nothing");
         h.succeed();

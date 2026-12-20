@@ -17,10 +17,6 @@
       "id": "#forge:springs",
       "required": false
     },
-    "aof_industry:crushing_die",
-    "aof_industry:plate_die",
-    "aof_industry:gear_die",
-    "aof_industry:wire_die",
     "aof_industry:upgrade_frame",
     "aof_industry:speed_upgrade",
     "aof_industry:efficiency_upgrade",
@@ -31,6 +27,7 @@
     "aof_industry:moonsilver_plate",
     "aof_industry:emberbrass_gear",
     "aof_industry:moonsilver_spring",
-    "aof_industry:moonsilver_wire"
+    "aof_industry:moonsilver_wire",
+    "#aof_industry:shapes"
   ]
 }

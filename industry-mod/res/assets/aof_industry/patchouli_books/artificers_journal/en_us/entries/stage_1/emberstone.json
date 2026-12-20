@@ -6,17 +6,13 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "$(bold)Where:$() deep in the Overworld, between Y -48 and Y 16, most common around Y -16. Mine it with an iron pickaxe or better.$(br2)Emberstone can't be smelted. Crush $(item)Raw Emberstone$() with a $(item)Crushing Die$() to get $(item)Ember Dust$().",
+   "text": "$(bold)Where:$() deep in the Overworld, between Y -48 and Y 16, most common around Y -16. Mine it with an iron pickaxe or better.$(br2)Emberstone can't be smelted. Hammer $(item)Raw Emberstone$() on the anvil to get $(item)Ember Dust$().",
    "title": "Finding Emberstone"
   },
   {
    "type": "patchouli:text",
-   "text": "With no die, the press mixes Ember Dust two ways:$(li)with coal or charcoal: two $(item)Ember Charge$(), a fuel that burns fifteen times longer than coal$(li)with two copper ingots and a gold ingot: an $(item)Emberbrass Ingot$()",
+   "text": "Ember Dust has two uses:$(li)crafted with coal or charcoal: two $(item)Ember Charge$(), a fuel that burns fifteen times longer than coal$(li)melted with two copper ingots and a gold ingot: two $(item)Emberbrass Ingots$()",
    "title": "Ember Dust"
-  },
-  {
-   "type": "patchouli:text",
-   "text": "Press Emberbrass with the Plate Die for $(item)Emberbrass Plates$()."
   }
  ]
 }

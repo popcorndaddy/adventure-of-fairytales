@@ -104,8 +104,8 @@ public final class IndustryJei implements IModPlugin {
         info(r, Registry.RAW_MOONSILVER.get(), "jei.aof_industry.info.raw_moonsilver");
         info(r, Registry.EMBER_DUST.get(), "jei.aof_industry.info.ember_dust");
         info(r, Registry.EMBER_CHARGE.get(), "jei.aof_industry.info.ember_charge");
-        for (ItemLike die : new ItemLike[] {Registry.PLATE_DIE.get(), Registry.GEAR_DIE.get(), Registry.WIRE_DIE.get(), Registry.CRUSHING_DIE.get()})
-            info(r, die, "jei.aof_industry.info.dies");
+        for (ItemLike s : new ItemLike[]{Registry.GEAR_SHAPE.get(), Registry.WIRE_SHAPE.get()}) info(r, s, "jei.aof_industry.info.shapes");
+        info(r, Registry.EMBER_ENGINE.get(), "jei.aof_industry.info.ember_engine");
         info(r, Registry.UPGRADE_FRAME.get(), "jei.aof_industry.info.upgrade_frame");
         info(r, Registry.EFFICIENCY_UPGRADE.get(), "jei.aof_industry.info.efficiency");
         info(r, Registry.OUTPUT_UPGRADE.get(), "jei.aof_industry.info.output");
@@ -156,7 +156,7 @@ public final class IndustryJei implements IModPlugin {
         for (ItemLike s : smelters()) r.addRecipeCatalyst(new ItemStack(s), RecipeTypes.SMELTING);
     }
 
-    /** Three inputs on the left, the die above the arrow, the result on the right; the time and "no die" under it. */
+    /** Three inputs on the left, the shape plate (if any) above the arrow, the result on the right, the time under it. */
     static final class PressCategory implements IRecipeCategory<PressingRecipe> {
         private final IDrawable icon;
         private final IDrawableAnimated arrow;
@@ -180,7 +180,7 @@ public final class IndustryJei implements IModPlugin {
                 for (ItemStack s : c.ingredient().getItems()) stacks.add(s.copyWithCount(c.count()));
                 b.addSlot(RecipeIngredientRole.INPUT, 1 + i * 18, 15).setStandardSlotBackground().addItemStacks(stacks);
             }
-            if (r.needsDie()) b.addSlot(RecipeIngredientRole.CATALYST, 66, 1).setStandardSlotBackground().addIngredients(r.die());
+            if (r.needsShape()) b.addSlot(RecipeIngredientRole.CATALYST, 66, 1).setStandardSlotBackground().addIngredients(r.shape());
             b.addSlot(RecipeIngredientRole.OUTPUT, 112, 15).setOutputSlotBackground().addItemStack(r.result());
         }
 
@@ -189,7 +189,6 @@ public final class IndustryJei implements IModPlugin {
             var font = Minecraft.getInstance().font;
             String t = Component.translatable("jei.aof_industry.seconds", String.format("%.1f", r.time() / 20f)).getString();
             g.drawString(font, t, 59, 37, 0xFF808080, false);
-            if (!r.needsDie() && r.kind() == PressingRecipe.Kind.PRESSING) g.drawString(font, Component.translatable("jei.aof_industry.no_die"), 58, 4, 0xFF808080, false);
         }
     }
 

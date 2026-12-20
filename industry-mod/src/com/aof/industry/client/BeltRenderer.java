@@ -3,8 +3,6 @@ package com.aof.industry.client;
 import com.aof.industry.belt.BeltNode;
 import com.aof.industry.belt.BeltPostBlockEntity;
 import com.aof.industry.belt.Belts;
-import com.aof.industry.wheel.WaterWheelBlock;
-import com.aof.industry.wheel.WaterWheelBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -36,10 +34,10 @@ final class BeltRenderer {
     private static final double R = Belts.RADIUS, HALF = 1 / 16.0, THICK = 0.25 / 16, GEAR = 3;
 
     /** Draws the belts {@code node} looks after. {@code wheel} turns them; null when nothing does. */
-    static void render(BeltNode node, WaterWheelBlockEntity wheel, float pt, PoseStack ps, MultiBufferSource buf, int overlay) {
+    static void render(BeltNode node, com.aof.industry.belt.Turner wheel, float pt, PoseStack ps, MultiBufferSource buf, int overlay) {
         Level level = node.getLevel(); BlockPos o = node.getBlockPos(); double time = level.getGameTime() + pt;
         double angle = wheel == null ? 0 : wheel.prevAngle + (wheel.angle - wheel.prevAngle) * pt, speed = wheel == null ? 0 : wheel.speed;
-        Vec3 facing = wheel == null ? new Vec3(0, 0, 1) : Vec3.atLowerCornerOf(wheel.getBlockState().getValue(WaterWheelBlock.FACING).getNormal());
+        Vec3 facing = wheel == null ? new Vec3(0, 0, 1) : Vec3.atLowerCornerOf(wheel.front().getNormal());
         for (BeltNode.Link l : node.links())
             if (l.mine()) draw(level, o, Belts.path(level, new Belts.End(o, Direction.UP), new Belts.End(l.pos(), l.face() == null ? Direction.UP : l.face())),
                     facing, angle, speed, time, node.getBlockState(), ps, buf, overlay, 0xFFFFFF);
@@ -61,7 +59,7 @@ final class BeltRenderer {
         Post(net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider.Context c) {}
         @Override public void render(BeltPostBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
             if (be.getLevel() == null) return;
-            WaterWheelBlockEntity w = be.wheel() != null && be.getLevel().getBlockEntity(be.wheel()) instanceof WaterWheelBlockEntity x ? x : null;
+            com.aof.industry.belt.Turner w = be.wheel() != null && be.getLevel().getBlockEntity(be.wheel()) instanceof com.aof.industry.belt.Turner x ? x : null;
             if (be.getBlockState().getValue(com.aof.industry.belt.BeltPostBlock.HEAD)) forks(be, ps, buf, light, overlay);
             BeltRenderer.render(be, w, pt, ps, buf, overlay);
         }

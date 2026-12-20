@@ -2,7 +2,7 @@
  "name": "3. Fire and Fuel",
  "icon": "aof_industry:hearth_smelter",
  "category": "aof_industry:stage_1",
- "sortnum": 12,
+ "sortnum": 13,
  "pages": [
   {
    "type": "patchouli:text",

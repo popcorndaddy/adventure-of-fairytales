@@ -297,6 +297,12 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
   band. The Wrench is mainly for pipes and belts, less for machine faces.
 - **Steel** is two metals melted in the crucible, from the Overworld (3 iron + 1 Emberbrass makes 4), with no coal in the
   recipe. Brimstone isn't part of it.
+- **The press has no screen and no dies.** Lay metal on it by hand; it makes plates, or another shape when a **shape plate**
+  (gear, wire) lies on the bed. Shape plates never wear out. It only shapes metal: crushing is the anvil's and the Crusher's
+  job, alloys are the crucible's. It burns nothing itself; something has to turn it.
+- **Ember Engine:** the Water Wheel's job done with fuel, through Drive Belts, at twice the speed. It costs steel, so it comes
+  after the wheel: Hand Crank (Ch 3), Water Wheel (Ch 4), Ember Engine (Ch 5).
+- **The Alloy Crucible and Emberbrass move to Ch 3,** because the first gear needs Emberbrass. Steel stays in Ch 5.
 
 ## 10. Already built, and what changes for it
 

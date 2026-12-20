@@ -11,8 +11,5 @@
   "result": {
     "item": "aof_industry:steel_plate"
   },
-  "time": 100,
-  "die": {
-    "item": "aof_industry:plate_die"
-  }
+  "time": 100
 }

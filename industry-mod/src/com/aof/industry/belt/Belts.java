@@ -2,8 +2,6 @@ package com.aof.industry.belt;
 
 import com.aof.industry.ServerConfig;
 import com.aof.industry.machine.MachineBlockEntity;
-import com.aof.industry.wheel.WaterWheelBlock;
-import com.aof.industry.wheel.WaterWheelBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
@@ -43,7 +41,7 @@ public final class Belts {
     public static boolean canTie(BlockGetter l, BlockPos p) { return node(l, p) || machine(l, p); }
 
     private static Vec3 middle(BlockGetter l, End e) {
-        if (l.getBlockEntity(e.pos) instanceof WaterWheelBlockEntity) return Vec3.atCenterOf(e.pos);
+        if (l.getBlockEntity(e.pos) instanceof Turner t) return t.axle();
         if (node(l, e.pos)) return new Vec3(e.pos.getX() + 0.5, e.pos.getY() + FORK, e.pos.getZ() + 0.5);
         return Vec3.atCenterOf(e.pos).relative(e.face, e.face == Direction.UP ? REACH_TOP : REACH);
     }
@@ -56,8 +54,8 @@ public final class Belts {
         return new Path(from.add(shift(l, a, ao, axle, b)), b == null ? to : to.add(shift(l, b, bo, axle, a)), ao, bo, axle);
     }
     private static Direction arm(BlockGetter l, End e, Vec3 towards) {
-        if (l.getBlockEntity(e.pos) instanceof WaterWheelBlockEntity) {
-            Direction f = l.getBlockState(e.pos).getValue(WaterWheelBlock.FACING);
+        if (l.getBlockEntity(e.pos) instanceof Turner t) {
+            Direction f = t.front();
             return towards.dot(Vec3.atLowerCornerOf(f.getNormal())) >= 0 ? f : f.getOpposite();
         }
         return node(l, e.pos) ? null : e.face;
@@ -167,7 +165,7 @@ public final class Belts {
         while (!q.isEmpty() && n.nodes.size() < MAX_NODES) {
             BlockPos p = q.poll();
             if (!level.isLoaded(p) || !(level.getBlockEntity(p) instanceof BeltNode b)) continue;
-            n.nodes.add(p); if (b instanceof WaterWheelBlockEntity) n.wheels++;
+            n.nodes.add(p); if (b instanceof Turner) n.wheels++;
             for (BeltNode.Link l : b.links()) if (l.face() != null) n.machines.add(new End(l.pos(), l.face())); else if (seen.add(l.pos())) q.add(l.pos());
         }
         return n;
