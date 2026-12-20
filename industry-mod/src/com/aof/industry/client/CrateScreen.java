@@ -26,6 +26,54 @@ public final class CrateScreen extends AbstractContainerScreen<CrateMenu> {
     private EditBox search;
     private String query = "";
 
+    // ---- searching every touching crate: while there's a search and more than one crate, the grid lists what they hold ----
+    private List<CrateMenu.Found> all = List.of(), found = List.of();
+    private boolean finding;
+    private int foundScroll;
+    /** From the server: what the touching crates hold. */
+    public static void found(int menu, List<CrateMenu.Found> items) {
+        if (net.minecraft.client.Minecraft.getInstance().screen instanceof CrateScreen s && s.menu.containerId == menu) { s.all = items; s.filter(); }
+    }
+    private void searchChanged() {
+        boolean now = !query.isEmpty() && menu.depotSize() > 1;
+        if (now != finding) {
+            finding = now; foundScroll = 0;
+            if (!now) { all = List.of(); found = List.of(); }
+            com.aof.industry.Net.toServer(new com.aof.industry.Net.Watch(menu.containerId, now));
+            menu.layout(rows, scroll, finding);
+        }
+        filter();
+    }
+    /** Names that start with the search come first, then the most plentiful. */
+    private void filter() {
+        found = finding ? all.stream().filter(f -> matches(f.item())).sorted(java.util.Comparator
+                .comparing((CrateMenu.Found f) -> !f.item().getHoverName().getString().toLowerCase(Locale.ROOT).startsWith(query))
+                .thenComparing(f -> -f.count()).thenComparing(f -> f.item().getHoverName().getString())).toList() : List.of();
+        foundScroll = Math.max(0, Math.min(foundScroll, foundMax()));
+    }
+    private int foundMax() { return Math.max(0, (found.size() + menu.cols - 1) / menu.cols - rows); }
+    private int cellAt(double mx, double my) {
+        double x = mx - leftPos - CrateMenu.GRID_X, y = my - topPos - CrateMenu.GRID_Y;
+        if (!finding || x < 0 || y < 0 || x >= menu.cols * 18 || y >= rows * 18) return -1;
+        return (foundScroll + (int) y / 18) * menu.cols + (int) x / 18;
+    }
+    private static String shortCount(int n) { return n < 1000 ? String.valueOf(n) : n < 10000 ? String.format(Locale.ROOT, "%.1fk", Math.floor(n / 100.0) / 10) : n / 1000 + "k"; }
+    private void drawFound(GuiGraphics g) {
+        for (int i = 0; i < rows * menu.cols; i++) {
+            int x = leftPos + CrateMenu.GRID_X + (i % menu.cols) * 18, y = topPos + CrateMenu.GRID_Y + (i / menu.cols) * 18, k = foundScroll * menu.cols + i;
+            Gui.slot(g, x, y, 0);
+            if (k >= found.size()) continue;
+            CrateMenu.Found f = found.get(k);
+            g.renderItem(f.item(), x + 1, y + 1);
+            g.renderItemDecorations(font, f.item(), x + 1, y + 1, "");
+            if (f.count() > 1) {                                        // big numbers at half size so they stay in the slot
+                String n = shortCount(f.count()); float k2 = n.length() > 2 ? 0.5f : 1f;
+                g.pose().pushPose(); g.pose().translate(x + 18 - font.width(n) * k2, y + 18 - 8 * k2 - (k2 < 1 ? 1 : 0), 200); g.pose().scale(k2, k2, 1);
+                g.drawString(font, n, 0, 0, 0xFFFFFF, true); g.pose().popPose();
+            }
+        }
+    }
+
     public CrateScreen(CrateMenu menu, Inventory inv, Component title) { super(menu, inv, title); }
 
     private boolean scrolls() { return rows < menu.totalRows; }
@@ -43,13 +91,13 @@ public final class CrateScreen extends AbstractContainerScreen<CrateMenu> {
         topPos = Math.max(4, (height - imageHeight) / 2);
         titleLabelX = 8; titleLabelY = 6;
         inventoryLabelX = 8; inventoryLabelY = CrateMenu.labelY(rows) + 2;
-        menu.layout(rows, scroll);
+        menu.layout(rows, scroll, finding);
         search = new EditBox(font, leftPos + 9, topPos + 18, 70, 10, Component.translatable("gui.aof_industry.search"));
         search.setBordered(false);
         search.setMaxLength(40);
         search.setTextColor(0xFFFFFF);
         search.setValue(query);
-        search.setResponder(s -> query = s.toLowerCase(Locale.ROOT).trim());
+        search.setResponder(s -> { query = s.toLowerCase(Locale.ROOT).trim(); searchChanged(); });
         addRenderableWidget(search);
     }
 
@@ -67,8 +115,13 @@ public final class CrateScreen extends AbstractContainerScreen<CrateMenu> {
     @Override public void render(GuiGraphics g, int mx, int my, float pt) {
         renderBackground(g);
         super.render(g, mx, my, pt);
-        int b = hoveredButton(mx, my);
-        if (b >= 0) g.renderComponentTooltip(font, buttonTip(b), mx, my);
+        int b = hoveredButton(mx, my), cell = cellAt(mx, my);
+        if (cell >= 0 && cell < found.size() && menu.getCarried().isEmpty()) {
+            CrateMenu.Found f = found.get(cell);
+            List<Component> tip = new java.util.ArrayList<>(getTooltipFromItem(minecraft, f.item()));
+            tip.add(Component.translatable(f.crates() == 1 ? "gui.aof_industry.found.one" : "gui.aof_industry.found.many", f.count(), f.crates()).withStyle(s -> s.withColor(0x9CC8FF)));
+            g.renderComponentTooltip(font, tip, mx, my);
+        } else if (b >= 0) g.renderComponentTooltip(font, buttonTip(b), mx, my);
         else if (hoveredSlot != null && menu.isUnsureSlot(hoveredSlot) && !hoveredSlot.hasItem())
             g.renderComponentTooltip(font, List.of(Component.translatable("tooltip.aof_industry.crate.unsure_1"),
                     Component.translatable("tooltip.aof_industry.crate.unsure_2")), mx, my);
@@ -104,7 +157,8 @@ public final class CrateScreen extends AbstractContainerScreen<CrateMenu> {
         g.fill(x + 8, y + 16, x + 8 + 72, y + 28, 0xFFA0A0A0);
         g.fill(x + 9, y + 17, x + 8 + 71, y + 27, 0xFF000000);
         int first = scroll * menu.cols;
-        for (int i = first; i < Math.min(menu.tier.inbox(), first + rows * menu.cols); i++) {
+        if (finding) drawFound(g);
+        else for (int i = first; i < Math.min(menu.tier.inbox(), first + rows * menu.cols); i++) {
             Slot s = menu.inboxSlot(i);
             Gui.slot(g, x + s.x - 1, y + s.y - 1, 0);
         }
@@ -131,7 +185,7 @@ public final class CrateScreen extends AbstractContainerScreen<CrateMenu> {
         int bx = barX(), by = barTop(), h = barH();
         g.fill(bx, by, bx + 6, by + h, 0xFF373737);
         g.fill(bx + 1, by + 1, bx + 6, by + h, 0xFF8B8B8B);
-        int kh = Math.max(10, h * rows / menu.totalRows), ky = by + (int) ((h - kh) * (scroll / (double) maxScroll()));
+        int kh = Math.max(10, h * rows / menu.totalRows), ky = by + (int) ((h - kh) * (finding ? foundScroll / (double) Math.max(1, foundMax()) : scroll / (double) maxScroll()));
         g.fill(bx + 1, ky, bx + 5, ky + kh, 0xFFC6C6C6);
         g.fill(bx + 1, ky, bx + 4, ky + kh - 1, 0xFFFFFFFF);
         g.fill(bx + 2, ky + 1, bx + 4, ky + kh - 1, 0xFFC6C6C6);
@@ -140,7 +194,12 @@ public final class CrateScreen extends AbstractContainerScreen<CrateMenu> {
     @Override protected void renderLabels(GuiGraphics g, int mx, int my) {
         super.renderLabels(g, mx, my);
         g.drawString(font, Component.translatable("gui.aof_industry.upgrades"), -CrateMenu.TAB_W + 4 + 7, 28, 0x404040, false);
-        if (!query.isEmpty()) {                                         // dim what doesn't match the search
+        if (finding) {
+            Component c = Component.translatable("gui.aof_industry.found.in", menu.depotSize());
+            g.drawString(font, c, CrateMenu.width(menu.cols) - 8 - font.width(c), 6, 0x404040, false);
+            int cell = cellAt(mx, my);
+            if (cell >= 0) { int i = cell - foundScroll * menu.cols; renderSlotHighlight(g, CrateMenu.GRID_X + 1 + (i % menu.cols) * 18, CrateMenu.GRID_Y + 1 + (i / menu.cols) * 18, 250); }
+        } else if (!query.isEmpty()) {                                         // dim what doesn't match the search
             g.pose().pushPose();
             g.pose().translate(0, 0, 300);
             int first = scroll * menu.cols;
@@ -178,6 +237,13 @@ public final class CrateScreen extends AbstractContainerScreen<CrateMenu> {
             press(switch (b) { case 0 -> CrateMenu.SORT; case 1 -> CrateMenu.MODE; case 2 -> all ? CrateMenu.TAKE_ALL : CrateMenu.TAKE; default -> all ? CrateMenu.PUT_ALL : CrateMenu.PUT; });
             return true;
         }
+        int cell = cellAt(mx, my);
+        if (cell >= 0 && button <= 1) {
+            boolean holding = !menu.getCarried().isEmpty(), on = cell < found.size();
+            if (holding || on) com.aof.industry.Net.toServer(new com.aof.industry.Net.Take(menu.containerId, on ? found.get(cell).item() : ItemStack.EMPTY,
+                    holding ? CrateMenu.FOUND_PUT : hasShiftDown() ? CrateMenu.FOUND_TO_INVENTORY : button == 1 ? CrateMenu.FOUND_HALF : CrateMenu.FOUND_STACK));
+            return true;
+        }
         if (scrolls() && button == 0 && mx >= barX() && mx < barX() + 6 && my >= barTop() && my < barTop() + barH()) {
             setScroll((int) Math.round((my - barTop()) / barH() * maxScroll()));
             return true;
@@ -186,12 +252,14 @@ public final class CrateScreen extends AbstractContainerScreen<CrateMenu> {
     }
 
     @Override public boolean mouseScrolled(double mx, double my, double delta) {
+        if (finding) { foundScroll = Math.max(0, Math.min(foundMax(), foundScroll - (int) Math.signum(delta))); return true; }
         if (scrolls()) { setScroll(scroll - (int) Math.signum(delta)); return true; }
         return super.mouseScrolled(mx, my, delta);
     }
 
     private void setScroll(int to) {
         int s = Math.max(0, Math.min(maxScroll(), to));
+        if (finding) { foundScroll = maxScroll() == 0 ? 0 : s * foundMax() / maxScroll(); return; }
         if (s != scroll) { scroll = s; menu.layout(rows, scroll); }
     }
 
@@ -208,6 +276,9 @@ public final class CrateScreen extends AbstractContainerScreen<CrateMenu> {
         if (mx >= left - CrateMenu.TAB_W + 4 && mx < left && my >= top + 22 && my < top + 22 + th) return false;
         return super.hasClickedOutside(mx, my, left, top, button);
     }
+
+    /** A crate can be added or broken while the screen is open. */
+    @Override protected void containerTick() { super.containerTick(); if (finding != (!query.isEmpty() && menu.depotSize() > 1)) searchChanged(); }
 
     @Override public void removed() { super.removed(); menu.layout(menu.totalRows, 0); }
 }

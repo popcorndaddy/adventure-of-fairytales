@@ -12,6 +12,7 @@ public final class Industry {
     public Industry() {
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
         Registry.init(bus);
+        Net.init();
         // balance settings for each world (redesign §9.3)
         net.minecraftforge.fml.ModLoadingContext.get().registerConfig(net.minecraftforge.fml.config.ModConfig.Type.SERVER, ServerConfig.SPEC);
         if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)

@@ -46,8 +46,8 @@ finished you can move on."
 
 ### Colten's review, 20 Dec 08:43
 - Pipes "look cool" and the see-through glass stays. Not the bright orange metal (wants it "slightly more rustic") nor the
-  white dots on the glass. Redrawn: worn rails, iron collars, even glass tint, duller bands. Three materials drawn
-  (`pipe.py <assets> bronze|iron|oak`); bronze is in the branch until he picks. Delete the other two sets after that.
+  white dots on the glass. Redrawn: worn rails, iron collars, even glass tint, duller bands. He picked weathered iron (08:55);
+  the other two are deleted.
 - Belts cut through the post (his screenshot). The post's plate is now an open fork (`BeltRenderer.forks`): belts running the
   same way sit side by side, others go on the next fork up. Belts may run off a post at 35 degrees at most. `Belts.problem`
   checks both strands, hanging, against every block and the machine itself (`wrong_side`).

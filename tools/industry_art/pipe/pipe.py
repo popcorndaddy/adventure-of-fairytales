@@ -1,4 +1,4 @@
-"""The Item Pipe, drawn by hand:  python3 pipe.py <assets/aof_industry folder> [bronze|iron|oak]
+"""The Item Pipe, drawn by hand:  python3 pipe.py <assets/aof_industry folder>
 
 Clear glass held in worn rails, with a bolted collar where two pipes meet, so you can see what's moving. Its ends show their
 mode twice over, by shape and by colour (owner, 20 Dec): Output opens into a wide mouth behind an ochre band, Import narrows
@@ -8,19 +8,11 @@ import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from hand import PAL, model, pack, part, save
 
-# the pipe's own metal, darkest first (a-f), its wear (x, y) and the collar (1-5)
-IRONWORK = {'0': (22, 20, 20), '1': (36, 33, 33), '2': (56, 51, 49), '3': (80, 73, 69), '4': (106, 98, 92), '5': (136, 127, 118)}
-SETS = {
-    # aged bronze: brown and dull, going green in the corners
-    'bronze': {'a': (46, 35, 25), 'b': (70, 53, 36), 'c': (94, 73, 48), 'd': (119, 95, 63), 'e': (145, 119, 82), 'f': (172, 147, 106),
-               'x': (72, 90, 70), 'y': (96, 116, 88), **IRONWORK},
-    # weathered iron: dark grey with rust
-    'iron': {'a': (34, 32, 33), 'b': (52, 49, 49), 'c': (72, 68, 66), 'd': (94, 89, 85), 'e': (118, 112, 106), 'f': (146, 139, 131),
-             'x': (100, 58, 38), 'y': (128, 78, 48), **IRONWORK},
-    # dark oak rails in iron collars
-    'oak': {'a': (43, 29, 20), 'b': (62, 42, 27), 'c': (82, 57, 36), 'd': (103, 73, 46), 'e': (124, 90, 58), 'f': (146, 110, 74),
-            'x': (52, 35, 24), 'y': (94, 66, 42), **IRONWORK},
-}
+# weathered iron (Colten's pick, 20 Dec), darkest first: the rails (a-f), rust (x, y), and the heavier ironwork (0-5)
+METAL = {'a': (34, 32, 33), 'b': (52, 49, 49), 'c': (72, 68, 66), 'd': (94, 89, 85), 'e': (118, 112, 106), 'f': (146, 139, 131),
+         'x': (100, 58, 38), 'y': (128, 78, 48),
+         '0': (22, 20, 20), '1': (36, 33, 33), '2': (56, 51, 49), '3': (80, 73, 69), '4': (106, 98, 92), '5': (136, 127, 118),
+         'g': (150, 176, 176, 46)}                                                  # the glass: one even tint
 G = {
  'rail6': ["edfcxd"], 'rail6v': ["e", "d", "e", "c", "x", "d"], 'rail5': ["dedcx"], 'rail5v': ["d", "e", "c", "d", "x"],
  'rail1': ["d"], 'rail4': ["decd"], 'rail4v': ["d", "e", "c", "d"], 'rail2': ["dc"], 'rail2v': ["d", "c"],
@@ -69,8 +61,8 @@ def imp():
             part([6, 6, 0], [10, 10, 1], north='tip_f', south='tip_f', up='tip_s', down='tip_s', east='tip_v', west='tip_v')]
 
 TURN = {'north': {}, 'east': {'y': 90}, 'south': {'y': 180}, 'west': {'y': 270}, 'up': {'x': 270}, 'down': {'x': 90}}
-def write(A, metal='bronze'):
-    im, at = pack(G, pal={**PAL, **SETS[metal], 'g': (150, 176, 176, 46)}); im.save(f'{A}/textures/block/item_pipe.png')
+def write(A):
+    im, at = pack(G, pal={**PAL, **METAL}); im.save(f'{A}/textures/block/item_pipe.png')
     M = lambda els, render='cutout', **k: model([(e, 0) for e in els], at, 'aof_industry:block/item_pipe', 'minecraft:block/iron_bars', render=render, **k)
     for n, els in (('core', core()), ('arm', arm()), ('output', output()), ('import', imp())): save(f'{A}/models/block/item_pipe_{n}.json', M(els))
     save(f'{A}/models/block/item_pipe_shut.json', M(pane(), 'translucent')); save(f'{A}/models/block/item_pipe_glass.json', M(panes(1), 'translucent'))
@@ -82,4 +74,4 @@ def write(A, metal='bronze'):
         for link, models in (('none', ['shut']), ('pipe', ['arm', 'glass']), ('import', ['import']), ('output', ['output'])):
             for m in models: parts.append({'when': {d: link}, 'apply': {'model': f'aof_industry:block/item_pipe_{m}', **t}})
     save(f'{A}/blockstates/item_pipe.json', {'multipart': parts})
-if __name__ == '__main__': write(*sys.argv[1:])
+if __name__ == '__main__': write(sys.argv[1])

@@ -36,6 +36,96 @@ public class CrateMenu extends AbstractContainerMenu {
     private final SortingCrateBlockEntity crate;      // null on the client
     private final DataSlot mode = DataSlot.standalone();
     private final int unsureStart, upgradeStart, playerStart;
+    private final DataSlot depot = DataSlot.standalone();
+
+    // ---- searching every touching crate at once (redesign v2, Ch 5) ----
+    /** One kind of item across the depot: a single one of it, how many there are, and in how many crates. */
+    public record Found(ItemStack item, int count, int crates) {}
+    public static final int FOUND_STACK = 0, FOUND_HALF = 1, FOUND_TO_INVENTORY = 2, FOUND_PUT = 3;
+    private boolean watching;
+    private int tick;
+    private List<Found> sent;
+
+    /** Crates touching this one that share its room, itself included (1 when it stands alone). */
+    public int depotSize() { return depot.get(); }
+
+    private List<SortingCrateBlockEntity> crates() {
+        List<SortingCrateBlockEntity> out = new ArrayList<>(); java.util.Set<Object> channels = new java.util.HashSet<>();
+        if (crate != null && crate.getLevel() != null) for (SortingCrateBlockEntity c : Depot.network(crate.getLevel(), crate.getBlockPos()))
+            if (c.channel() == null || channels.add(c.channel())) out.add(c);            // crates on one channel hold the same items
+        return out;
+    }
+    /** Everything in the depot's inboxes, by kind. The unsure rows are Leafy's and stay out of it. */
+    public List<Found> findAll() {
+        Map<Key, Integer> count = new java.util.LinkedHashMap<>(), in = new HashMap<>(); Map<Key, ItemStack> one = new HashMap<>();
+        for (SortingCrateBlockEntity c : crates()) {
+            java.util.Set<Key> here = new java.util.HashSet<>(); var inbox = c.ownInbox();
+            for (int i = 0; i < inbox.getSlots(); i++) {
+                ItemStack s = inbox.getStackInSlot(i);
+                if (s.isEmpty()) continue;
+                Key k = new Key(s.getItem(), s.getTag());
+                count.merge(k, s.getCount(), Integer::sum); one.putIfAbsent(k, s.copyWithCount(1));
+                if (here.add(k)) in.merge(k, 1, Integer::sum);
+            }
+        }
+        List<Found> out = new ArrayList<>();
+        count.forEach((k, n) -> out.add(new Found(one.get(k), n, in.get(k))));
+        return out;
+    }
+    public void watchDepot(boolean on) { watching = on; sent = null; tick = 0; }
+
+    @Override public void broadcastChanges() {
+        if (crate != null && tick++ % 10 == 0) {
+            depot.set(crates().size());
+            if (watching && viewer instanceof net.minecraft.server.level.ServerPlayer p) {
+                List<Found> now = findAll();
+                if (!same(now, sent)) { sent = now; com.aof.industry.Net.to(p, new com.aof.industry.Net.Items(containerId, now)); }
+            }
+        }
+        super.broadcastChanges();
+    }
+    private static boolean same(List<Found> a, List<Found> b) {
+        if (b == null || a.size() != b.size()) return false;
+        for (int i = 0; i < a.size(); i++)
+            if (a.get(i).count != b.get(i).count || a.get(i).crates != b.get(i).crates || !ItemStack.isSameItemSameTags(a.get(i).item, b.get(i).item)) return false;
+        return true;
+    }
+
+    /** A click on a found item: a stack or half of one onto the cursor, a stack into the inventory, or what's on the cursor
+     *  into the crates. */
+    public void takeFound(Player p, ItemStack kind, int how) {
+        if (crate == null) return;
+        ItemStack held = getCarried();
+        if (how == FOUND_PUT) {
+            for (SortingCrateBlockEntity c : crates()) if (!held.isEmpty()) held = ItemHandlerHelper.insertItemStacked(c.ownInbox(), held, false);
+            setCarried(held);
+        } else if (!kind.isEmpty() && (how == FOUND_TO_INVENTORY || held.isEmpty())) {
+            int total = 0; for (Found f : findAll()) if (ItemStack.isSameItemSameTags(f.item, kind)) total = f.count;
+            int want = Math.min(total, kind.getMaxStackSize()); if (how == FOUND_HALF) want = (want + 1) / 2;
+            ItemStack got = pull(kind, want);
+            if (how == FOUND_TO_INVENTORY) {
+                p.getInventory().add(got);                                             // leaves what didn't fit in got
+                for (SortingCrateBlockEntity c : crates()) if (!got.isEmpty()) got = ItemHandlerHelper.insertItemStacked(c.ownInbox(), got, false);
+                if (!got.isEmpty()) p.drop(got, false);
+            } else setCarried(got);
+        }
+        tick = 0;
+        broadcastChanges();
+    }
+    private ItemStack pull(ItemStack kind, int n) {
+        ItemStack out = ItemStack.EMPTY;
+        for (SortingCrateBlockEntity c : crates()) {
+            var inbox = c.ownInbox();
+            for (int i = 0; i < inbox.getSlots() && n > 0; i++) {
+                if (!ItemStack.isSameItemSameTags(inbox.getStackInSlot(i), kind)) continue;
+                ItemStack got = inbox.extractItem(i, n, false);
+                n -= got.getCount();
+                if (out.isEmpty()) out = got; else out.grow(got.getCount());
+            }
+        }
+        return out;
+    }
+    private final Player viewer;
 
     public static CrateMenu client(int id, Inventory inv, FriendlyByteBuf buf) {
         CrateTier t = CrateTier.values()[buf.readByte()];
@@ -47,7 +137,9 @@ public class CrateMenu extends AbstractContainerMenu {
 
     public CrateMenu(int id, Inventory inv, CrateTier tier, Container items, SimpleContainer upgrades, SortingCrateBlockEntity crate) {
         super(Registry.SORTING_CRATE_MENU.get(), id);
-        this.tier = tier; this.items = items; this.crate = crate;
+        this.tier = tier; this.items = items; this.crate = crate; this.viewer = inv.player;
+        depot.set(1);
+        addDataSlot(depot);
         cols = cols(tier);
         totalRows = (tier.inbox() + cols - 1) / cols;
         if (crate != null) addDataSlot(new DataSlot() {
@@ -92,11 +184,13 @@ public class CrateMenu extends AbstractContainerMenu {
      * Places every slot for {@code rows} visible inbox rows scrolled down by {@code scroll} rows. Inbox slots outside
      * the window go far off screen, where they can't be seen, hovered or clicked.
      */
-    public void layout(int rows, int scroll) {
+    public void layout(int rows, int scroll) { layout(rows, scroll, false); }
+    /** @param finding the search is showing other crates' items in the grid, so this crate's own slots step aside */
+    public void layout(int rows, int scroll, boolean finding) {
         int w = width(cols), mid = (w - 162) / 2;
         for (int i = 0; i < tier.inbox(); i++) {
             int r = i / cols - scroll;
-            if (r >= 0 && r < rows) move(slots.get(i), GRID_X + 1 + (i % cols) * 18, GRID_Y + 1 + r * 18);
+            if (!finding && r >= 0 && r < rows) move(slots.get(i), GRID_X + 1 + (i % cols) * 18, GRID_Y + 1 + r * 18);
             else move(slots.get(i), -10000, -10000);
         }
         for (int c = 0; c < 9; c++) move(slots.get(unsureStart + c), mid + 1 + c * 18, unsureY(rows) + 1);
