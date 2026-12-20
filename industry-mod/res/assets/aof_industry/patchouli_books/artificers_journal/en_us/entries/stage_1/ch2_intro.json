@@ -1,0 +1,13 @@
+{
+ "name": "2. A First Machine",
+ "icon": "aof_industry:mechanical_press",
+ "category": "aof_industry:stage_1",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Goal:$() press your first Emberbrass ingot.$(br2)The press crushes ore, stamps plates, gears and wire, and mixes alloys. You'll also find $(item)Emberstone$(), deep underground.",
+   "title": "A Press of Your Own"
+  }
+ ]
+}

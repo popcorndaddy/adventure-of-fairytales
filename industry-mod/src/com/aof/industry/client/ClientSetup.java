@@ -17,6 +17,7 @@ public final class ClientSetup {
             MenuScreens.register(Registry.SMELTER_MENU.get(), SmelterScreen::new);
             MenuScreens.register(Registry.PRESS_MENU.get(), PressScreen::new);
             MenuScreens.register(Registry.SORTING_CRATE_MENU.get(), CrateScreen::new);
+            MenuScreens.register(Registry.POUCH_MENU.get(), PouchScreen::new);
         }));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
             e.registerBlockEntityRenderer(Registry.MECHANICAL_PRESS_BE.get(), MachineRenderers.Press::new);
@@ -45,6 +46,8 @@ public final class ClientSetup {
                 e.registerSpriteSet(Registry.ANVIL_SPARK.get(), AnvilSparkParticle.Provider::new));
         MinecraftForge.EVENT_BUS.addListener(OutlineRenderer::tick);
         MinecraftForge.EVENT_BUS.addListener(OutlineRenderer::render);
+        MinecraftForge.EVENT_BUS.addListener(WrenchOverlay::tick);
+        MinecraftForge.EVENT_BUS.addListener(WrenchOverlay::render);
         MinecraftForge.EVENT_BUS.addListener(FrameRecorder::register);
         MinecraftForge.EVENT_BUS.addListener(FrameRecorder::onRenderTick);
     }

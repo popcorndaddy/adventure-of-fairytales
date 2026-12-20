@@ -1,0 +1,17 @@
+{
+ "name": "1. A Proper Bench",
+ "icon": "aof_industry:artificers_anvil",
+ "category": "aof_industry:stage_1",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Goal:$() make your first iron plate by hand.$(br2)Everything in this mod starts from plates, so this chapter comes first. You'll need an $(item)Artificer's Anvil$() and an $(item)Artificer's Hammer$().",
+   "title": "The First Plate"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Also new in this chapter: the $(item)Artificer's Wrench$(), the $(item)Parts Pouch$() and this journal."
+  }
+ ]
+}

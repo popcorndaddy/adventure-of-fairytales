@@ -1,0 +1,34 @@
+# Hand-off: Storage & Industry Chapter 1 (Main, 19 Dec 2026)
+
+Branch: `main-session/industry-ch1`. Industry 1.5.0 is built into `overrides/mods/` on this branch only; it is
+**not released** and **not tested in game**. Colten said he'll test it himself (19 Dec, "build the stuff first, ill
+test it"). Design: `docs/superpowers/specs/2026-12-19-industry-chapter1-design.md` (approved).
+
+## What's in it
+- **Artificer's Anvil** and **hammers** (iron, Emberbrass, Moonsilver): `industry-mod/src/com/aof/industry/anvil/`,
+  motion in `anim/AnvilWork|AnvilMotion|IngotShape`, client in `client/AnvilRenderer|MetalLook|AnvilSparkParticle`.
+  Art from `tools/industry_art/ch1/anvil.py` and `icons.py`. Sounds: Minecraft's own anvil sound, referenced in
+  `sounds.json` (owner: "stick to the minecraft default noise"); the beat tick is the campfire crackle.
+- **Artificer's Wrench**: `wrench/` (FaceMode, Faces: pure and tested; FaceGate wraps each face's item handler;
+  WrenchItem acts in `onItemUseFirst` so it beats the block's own screen). Machines and crates save `Faces` (absent =
+  all Both, so old worlds are unchanged). Machines' output pushing and crate feeding respect faces. Client overlay:
+  `client/WrenchOverlay` (face frames on the looked-at block, crate-to-machine feed lines within 16 blocks). A crate's
+  no-side capability (Leafy's learning code, null side) stays ungated.
+- **Parts Pouch**: `pouch/` (9 slots, NBT in the item, `aof_industry:parts` tag, vanilla one-row chest screen).
+- **Artificer's Journal**: a Patchouli book (`patchouli:guide_book` with `aof_industry:artificers_journal`) in the
+  shared book screen. books-lib now syncs a third copy into `industry-mod/src/com/aof/industry/books`. Pages from
+  `tools/industry_book/journal.py` (`book_check2` 0 problems). Theme from `tools/book_style/export_assets.py`
+  (brown leather, gear tab). Running that exporter re-touches the other two books' PNGs: I reverted those.
+
+## Recipes I picked (spec gave the ingredients only)
+- Parts Pouch: shapeless, 2 leather + 1 string.
+- Wrench: `I I / I / N` as the spec says. Journal: book + iron nugget (Patchouli shapeless book recipe).
+
+## For the owner to decide
+- The redesign's chapter table puts the Hearth Smelter (Ch 2) before the press (Ch 3), but the recipes need the
+  press first (the smelter takes an Emberbrass plate, which comes from the press). The journal follows the recipes:
+  1 Anvil, 2 Press, 3 Smelter and crate. Ask Colten whether to keep that or change the smelter recipe.
+
+## Checks
+`run_checks.py` 0 problems. AnvilTest 22/0, WrenchTest 13/0, AnimTest 74/0, CrateSort 9/0, Carry 4/0.
+Install on the PC needs Colten's go-ahead (game closed, keep 1.4.0 in the Recycle Bin).

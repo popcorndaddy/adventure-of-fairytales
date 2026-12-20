@@ -25,7 +25,16 @@ import net.minecraftforge.items.ItemHandlerHelper;
  * Shared machine core: a vanilla-style container (so hoppers, pipes and commands work), a fire-box that burns any
  * furnace fuel, and the upgrade panel's counts. Subclasses define their slots and their work.
  */
-public abstract class MachineBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
+public abstract class MachineBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer, com.aof.industry.wrench.Wrenchable {
+    // ---- faces set with the Artificer's Wrench (Both, In, Out, Closed), in world directions ----
+    private com.aof.industry.wrench.Faces faces = new com.aof.industry.wrench.Faces();
+    @Override public com.aof.industry.wrench.Faces faces() { return faces; }
+    @Override public void facesChanged() {
+        setChanged();
+        invalidateCaps(); reviveCaps();
+        if (level != null) { level.updateNeighborsAt(worldPosition, getBlockState().getBlock()); syncToClients(); }
+    }
+
     protected final NonNullList<ItemStack> items;
     /** Fuel left and the size of the last fuel item, in burn ticks (doubles: upgrades burn fractional amounts). */
     protected double burnLeft, burnTotal;
@@ -132,9 +141,10 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
             if (!(level.getBlockEntity(worldPosition.relative(d)) instanceof com.aof.industry.crate.SortingCrateBlockEntity crate)
                     || !crate.feeds(worldPosition)) continue;
             net.minecraftforge.items.IItemHandler src = crate.feedSource();
-            boolean moved = takeIngredients(src);
-            moved |= takeFuel(src);
-            moved |= returnResults(crate.feedResults());
+            var crateFace = crate.face(d.getOpposite());
+            boolean moved = false;
+            if (com.aof.industry.wrench.FaceMode.flows(crateFace, face(d))) { moved = takeIngredients(src); moved |= takeFuel(src); }
+            if (com.aof.industry.wrench.FaceMode.flows(face(d), crateFace)) moved |= returnResults(crate.feedResults());
             if (moved) setChanged();
         }
     }
@@ -195,7 +205,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
             ItemStack st = items.get(slot);
             if (st.isEmpty()) continue;
             for (Direction d : Direction.values()) {
-                if (d == Direction.UP) continue;
+                if (d == Direction.UP || !face(d).out()) continue;
                 BlockEntity be = level.getBlockEntity(worldPosition.relative(d));
                 if (be == null || be instanceof MachineBlockEntity) continue;
                 IItemHandler h = be.getCapability(ForgeCapabilities.ITEM_HANDLER, d.getOpposite()).orElse(null);
@@ -228,6 +238,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         ContainerHelper.saveAllItems(tag, items);
+        if (!faces.plain()) tag.putInt("Faces", faces.pack());
         tag.putDouble("BurnLeft", burnLeft);
         tag.putDouble("BurnTotal", burnTotal);
         if (made > 0) tag.putLong("Made", made);       // only when used, so unused machines still stack as items
@@ -238,26 +249,34 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         super.load(tag);
         items.clear();
         ContainerHelper.loadAllItems(tag, items);
+        faces = com.aof.industry.wrench.Faces.unpack(tag.getInt("Faces"));
         burnLeft = tag.getDouble("BurnLeft");
         burnTotal = tag.getDouble("BurnTotal");
         made = tag.getLong("Made");
     }
 
-    // ---- other mods' pipes see the same faces as hoppers: top = inputs, sides = fuel, bottom = outputs ----
-    private net.minecraftforge.common.util.LazyOptional<? extends IItemHandler>[] faceHandlers =
-            net.minecraftforge.items.wrapper.SidedInvWrapper.create(this, Direction.UP, Direction.DOWN, Direction.NORTH);
+    // ---- other mods' pipes see the same faces as hoppers (top = inputs, sides = fuel, bottom = outputs), each one
+    // passed through the face's wrench setting ----
+    private net.minecraftforge.common.util.LazyOptional<IItemHandler>[] faceHandlers = makeFaceHandlers();
+
+    @SuppressWarnings("unchecked")
+    private net.minecraftforge.common.util.LazyOptional<IItemHandler>[] makeFaceHandlers() {
+        net.minecraftforge.common.util.LazyOptional<IItemHandler>[] out = new net.minecraftforge.common.util.LazyOptional[6];
+        for (Direction d : Direction.values()) {
+            Direction as = d == Direction.UP || d == Direction.DOWN ? d : Direction.NORTH;
+            out[d.get3DDataValue()] = net.minecraftforge.common.util.LazyOptional.of(() ->
+                    new com.aof.industry.wrench.FaceGate(new net.minecraftforge.items.wrapper.SidedInvWrapper(this, as), () -> face(d)));
+        }
+        return out;
+    }
 
     @Override
     public <T> net.minecraftforge.common.util.LazyOptional<T> getCapability(net.minecraftforge.common.capabilities.Capability<T> cap, Direction side) {
-        if (cap == ForgeCapabilities.ITEM_HANDLER && side != null && !remove)
-            return faceHandlers[side == Direction.UP ? 0 : side == Direction.DOWN ? 1 : 2].cast();
+        if (cap == ForgeCapabilities.ITEM_HANDLER && side != null && !remove) return faceHandlers[side.get3DDataValue()].cast();
         return super.getCapability(cap, side);
     }
     @Override public void invalidateCaps() { super.invalidateCaps(); for (var h : faceHandlers) h.invalidate(); }
-    @Override public void reviveCaps() {
-        super.reviveCaps();
-        faceHandlers = net.minecraftforge.items.wrapper.SidedInvWrapper.create(this, Direction.UP, Direction.DOWN, Direction.NORTH);
-    }
+    @Override public void reviveCaps() { super.reviveCaps(); faceHandlers = makeFaceHandlers(); }
 
     // ---- client sync for renderers (machines keep it small) ----
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
@@ -266,10 +285,12 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
     @Override public void onDataPacket(net.minecraft.network.Connection net, ClientboundBlockEntityDataPacket pkt) { if (pkt.getTag() != null) readClientData(pkt.getTag()); }
     protected void writeClientData(CompoundTag t) {
         t.putDouble("BurnLeft", burnLeft); t.putDouble("BurnTotal", burnTotal);
+        t.putInt("Faces", faces.pack());
         t.putByte("Anim", (byte) animState.id()); t.putLong("AnimStart", stateStart);
     }
     protected void readClientData(CompoundTag t) {
         burnLeft = t.getDouble("BurnLeft"); burnTotal = t.getDouble("BurnTotal");
+        faces = com.aof.industry.wrench.Faces.unpack(t.getInt("Faces"));
         if (t.contains("Anim")) {
             animState = com.aof.industry.anim.AnimState.byId(t.getByte("Anim")); stateStart = t.getLong("AnimStart");
             motion.onState(animState, stateStart);

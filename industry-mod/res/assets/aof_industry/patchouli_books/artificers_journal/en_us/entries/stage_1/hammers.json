@@ -1,0 +1,26 @@
+{
+ "name": "Hammers",
+ "icon": "aof_industry:artificers_hammer",
+ "category": "aof_industry:stage_1",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "The $(item)Artificer's Hammer$() strikes once every 0.4 seconds.$(br2)Better hammers come later:$(li)$(item)Emberbrass Hammer$(): strikes faster, once every 0.25 seconds.$(li)$(item)Moonsilver Hammer$(): just as fast, and every strike counts twice.",
+   "title": "Three Hammers"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Each one is made from the hammer before it and two ingots of its metal."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:artificers_hammer"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:emberbrass_hammer",
+   "recipe2": "aof_industry:moonsilver_hammer"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "name": "Artificer's Journal",
+ "landing_text": "$(bold)Plates, fire and machines.$()$(br2)This journal follows Storage & Industry one stage at a time. Every page is open from the start, and JEI shows every recipe.$(br2)New here? Start with $(l:aof_industry:stage_1/ch1_intro)Chapter 1$(/l).",
+ "subtitle": "Plates, fire and machines",
+ "version": 1,
+ "model": "aof_industry:artificers_journal",
+ "book_texture": "patchouli:textures/gui/book_brown.png",
+ "show_progress": false,
+ "use_resource_pack": true,
+ "creative_tab": "aof_industry:main",
+ "header_color": "3A2418",
+ "text_color": "2E2A24",
+ "link_color": "A8541E",
+ "link_hover_color": "E0782E",
+ "pause_game": false,
+ "i18n": false
+}

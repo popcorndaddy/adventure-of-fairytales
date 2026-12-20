@@ -35,8 +35,9 @@ import tab_icons  # noqa: E402
 BOOKS = {
     "adventure_book": REPO / "buddies-mod/res/assets/aof_buddies",
     "field_guide": REPO / "mysticalbees-mod/res/assets/mysticalbees",
+    "artificers_journal": REPO / "industry-mod/res/assets/aof_industry",
 }
-NS = {"adventure_book": "aof_buddies", "field_guide": "mysticalbees"}
+NS = {"adventure_book": "aof_buddies", "field_guide": "mysticalbees", "artificers_journal": "aof_industry"}
 BUDDIES = BOOKS["adventure_book"]
 
 
@@ -115,6 +116,8 @@ def theme_json(book, spots, icons):
 
 
 def item(book, res):
+    if book == "artificers_journal":
+        return      # its icon is drawn with the Chapter 1 tools (tools/industry_art/ch1/icons.py)
     tex = res / f"textures/item/{book}.png"
     tex.parent.mkdir(parents=True, exist_ok=True)
     item_icon.render(book).save(tex)
@@ -124,16 +127,16 @@ def item(book, res):
                                  "textures": {"layer0": f"{NS[book]}:item/{book}"}}) + "\n")
 
 
-def fonts_for_bees():
-    """Copies aof_buddies' book fonts into mysticalbees, with the namespace in each font file changed."""
-    src, dst = BUDDIES, BOOKS["field_guide"]
+def fonts_for_bees(book="field_guide"):
+    """Copies aof_buddies' book fonts into another mod (Mystical Bees, Storage & Industry), with the namespace in each font file changed."""
+    src, dst = BUDDIES, BOOKS[book]
     for f in ("literata_regular.ttf", "literata_italic.ttf", "OFL-Literata.txt"):
         (dst / "font").mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src / "font" / f, dst / "font" / f)
     (dst / "textures/font").mkdir(parents=True, exist_ok=True)
     shutil.copyfile(src / "textures/font/book_hand.png", dst / "textures/font/book_hand.png")
     for name in ("book", "book_italic", "book_hand"):
-        t = (src / f"font/{name}.json").read_text().replace("aof_buddies:", "mysticalbees:")
+        t = (src / f"font/{name}.json").read_text().replace("aof_buddies:", NS[book] + ":")
         (dst / f"font/{name}.json").write_text(t)
 
 
@@ -151,7 +154,8 @@ def main():
         item(book, res)
         print(book, "->", out, f"({len(icons)} tab icons)")
     fonts_for_bees()
-    print("fonts copied into mysticalbees")
+    fonts_for_bees("artificers_journal")
+    print("fonts copied into mysticalbees and aof_industry")
 
 
 if __name__ == "__main__":

@@ -390,7 +390,9 @@ BEES_BOOK = {
 
 CREATURES = {"creatures": PAW, "companions": HEART, "bosses": SKULL}
 
-BOOKS = {"adventure_book": ADVENTURE, "field_guide": BEES_BOOK, "book_of_creatures": CREATURES}
+JOURNAL = {"stage_1": COG}   # Storage & Industry: one tab per stage, Stage I so far
+
+BOOKS = {"adventure_book": ADVENTURE, "field_guide": BEES_BOOK, "book_of_creatures": CREATURES, "artificers_journal": JOURNAL}
 
 
 def icons(book):

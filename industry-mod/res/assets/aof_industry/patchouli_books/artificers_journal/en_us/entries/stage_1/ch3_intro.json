@@ -1,0 +1,13 @@
+{
+ "name": "3. Fire and Fuel",
+ "icon": "aof_industry:hearth_smelter",
+ "category": "aof_industry:stage_1",
+ "sortnum": 12,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Goal:$() smelt a batch with Ember Charge.$(br2)New here: the $(item)Hearth Smelter$() and the $(item)Sorting Crate$().",
+   "title": "Feeding the Fire"
+  }
+ ]
+}

@@ -31,7 +31,16 @@ import net.minecraftforge.registries.ForgeRegistries;
  * of 9 is the "unsure" row where a sorter (Leafy) leaves what it couldn't place. Players can take from that row but
  * not put into it. Faces for automation and sorters: top and sides = the inbox, bottom = the unsure row.
  */
-public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider {
+public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider, com.aof.industry.wrench.Wrenchable {
+    // ---- faces set with the Artificer's Wrench (Both, In, Out, Closed), in world directions ----
+    private com.aof.industry.wrench.Faces faces = new com.aof.industry.wrench.Faces();
+    @Override public com.aof.industry.wrench.Faces faces() { return faces; }
+    @Override public void facesChanged() {
+        setChanged();
+        invalidateCaps(); reviveCaps();
+        if (level != null) { level.updateNeighborsAt(worldPosition, getBlockState().getBlock()); level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2); }
+    }
+
     /** Wooden sizes, kept for code that predates tiers. */
     public static final int SIZE = 54, INBOX = 45;
     private final CrateTier tier;
@@ -49,7 +58,8 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
     };
     private final InvWrapper all;
     private final IItemHandler ownInbox, inbox, unsure;
-    private LazyOptional<IItemHandler> inboxCap, unsureCap;
+    private LazyOptional<IItemHandler>[] faceCaps;
+    private LazyOptional<IItemHandler> anyCap;
 
     public static boolean isCrateUpgrade(ItemStack s) { return s.is(Registry.SPEED_UPGRADE.get()) || s.is(Registry.REACH_UPGRADE.get()); }
 
@@ -85,7 +95,7 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
                 try { return super.insertItem(slot, stack, simulate); } finally { sorterWriting = false; }
             }
         };
-        inboxCap = LazyOptional.of(() -> inbox); unsureCap = LazyOptional.of(() -> unsure);
+        faceCaps = makeFaceCaps(); anyCap = LazyOptional.of(() -> inbox);
     }
 
     public CrateTier tier() { return tier; }
@@ -366,10 +376,12 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
         if (channel != null) tag.put("Channel", channel.save());
         tag.put("Upgrades", saveList(upgrades));
         if (sortMode != 0) tag.putInt("SortMode", sortMode);
+        if (!faces.plain()) tag.putInt("Faces", faces.pack());
     }
     @Override public void load(CompoundTag tag) {
         super.load(tag);
         sortMode = Math.floorMod(tag.getInt("SortMode"), CrateSort.Mode.values().length);
+        faces = com.aof.industry.wrench.Faces.unpack(tag.getInt("Faces"));
         if (tag.contains("LastDelivery")) {
             long d = tag.getLong("LastDelivery");
             if (d != lastDelivery && level != null && level.isClientSide) {
@@ -402,9 +414,19 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
     }
 
     @Override public <T> LazyOptional<T> getCapability(Capability<T> c, Direction side) {
-        if (c == ForgeCapabilities.ITEM_HANDLER) return (side == Direction.DOWN ? unsureCap : inboxCap).cast();
+        if (c == ForgeCapabilities.ITEM_HANDLER) return (side == null ? anyCap : faceCaps[side.get3DDataValue()]).cast();
         return super.getCapability(c, side);
     }
-    @Override public void invalidateCaps() { super.invalidateCaps(); inboxCap.invalidate(); unsureCap.invalidate(); }
-    @Override public void reviveCaps() { super.reviveCaps(); inboxCap = LazyOptional.of(() -> inbox); unsureCap = LazyOptional.of(() -> unsure); }
+    /** Bottom = the unsure row, every other face = the inbox; each through that face's wrench setting. No side: the inbox, ungated. */
+    @SuppressWarnings("unchecked")
+    private LazyOptional<IItemHandler>[] makeFaceCaps() {
+        LazyOptional<IItemHandler>[] out = new LazyOptional[6];
+        for (Direction d : Direction.values()) {
+            IItemHandler h = d == Direction.DOWN ? unsure : inbox;
+            out[d.get3DDataValue()] = LazyOptional.of(() -> new com.aof.industry.wrench.FaceGate(h, () -> face(d)));
+        }
+        return out;
+    }
+    @Override public void invalidateCaps() { super.invalidateCaps(); for (var h : faceCaps) h.invalidate(); anyCap.invalidate(); }
+    @Override public void reviveCaps() { super.reviveCaps(); faceCaps = makeFaceCaps(); anyCap = LazyOptional.of(() -> inbox); }
 }

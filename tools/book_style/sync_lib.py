@@ -13,6 +13,7 @@ LIB = REPO / "books-lib/src/com/aof/books"
 TARGETS = {
     "com.aof.buddies.books": REPO / "buddies-mod/src/com/aof/buddies/books",
     "com.aof.mysticalbees.books": REPO / "mysticalbees-mod/src/com/aof/mysticalbees/books",
+    "com.aof.industry.books": REPO / "industry-mod/src/com/aof/industry/books",
 }
 NOTE = "// Copied from books-lib/src/com/aof/books by tools/book_style/sync_lib.py: edit it there, not here.\n"
 

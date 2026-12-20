@@ -1,0 +1,30 @@
+{
+ "name": "Artificer's Wrench",
+ "icon": "aof_industry:artificers_wrench",
+ "category": "aof_industry:stage_1",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Works on every block in this mod: crates, smelters and presses.$(li)$(bold)Right-click a face$() to choose what it lets through: in and out, in only, out only, or closed.$(li)$(bold)Sneak and right-click$() to turn the block to face you.",
+   "title": "Setting Faces"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Hoppers, pipes, Create funnels and Leafy all follow the faces you set."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "While you hold it, each face of the block you look at shows a coloured frame:$(li)green: in and out$(li)blue: in only$(li)orange: out only$(li)grey: closed",
+   "title": "What You See"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Lines also join each crate to the machines it feeds. A gold line means items flow; a dotted grey line means a face is stopping them."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:artificers_wrench"
+  }
+ ]
+}

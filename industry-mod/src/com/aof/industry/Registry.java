@@ -144,6 +144,10 @@ public final class Registry {
     public static final RegistryObject<Item> EFFICIENCY_UPGRADE = upgrade("efficiency_upgrade", 4);
     public static final RegistryObject<Item> OUTPUT_UPGRADE = upgrade("output_upgrade", 1);
     public static final RegistryObject<Item> REACH_UPGRADE = upgrade("reach_upgrade", 4);
+    public static final RegistryObject<Item> ARTIFICERS_WRENCH = ITEMS.register("artificers_wrench", () -> new com.aof.industry.wrench.WrenchItem(new Item.Properties()));
+    public static final RegistryObject<Item> PARTS_POUCH = ITEMS.register("parts_pouch", () -> new com.aof.industry.pouch.PartsPouchItem(new Item.Properties()));
+    public static final RegistryObject<MenuType<com.aof.industry.pouch.PouchMenu>> POUCH_MENU = MENUS.register("parts_pouch",
+            () -> IForgeMenuType.create(com.aof.industry.pouch.PouchMenu::new));
     public static final RegistryObject<Item> TUNING_FORK = ITEMS.register("moonsilver_tuning_fork", () -> new com.aof.industry.crate.TuningForkItem(new Item.Properties()));
 
     // ---- recipes ----

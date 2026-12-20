@@ -60,6 +60,14 @@ THEMES = {
         "w0": (110, 64, 8), "w1": (176, 116, 22), "w2": (232, 172, 62),
         "i1": (28, 111, 168),                               # storm-blue ink where the Adventure Book uses red
     },
+    "artificers_journal": {
+        # Storage & Industry: workshop-brown leather (the journal icon's), worn warm in the highlight, brass fittings
+        "l0": (30, 18, 10), "l1": (58, 34, 18), "l2": (84, 52, 28), "l3": (118, 78, 44),
+        "b0": (96, 62, 22), "b1": (176, 128, 52), "b2": (236, 196, 110),
+        "r0": (80, 50, 18), "r1": (140, 98, 36), "r2": (196, 150, 64),
+        "w0": (96, 58, 16), "w1": (160, 108, 34), "w2": (220, 162, 70),
+        "i1": (168, 84, 30),                                # ember-orange ink where the Adventure Book uses red
+    },
 }
 
 @contextmanager
@@ -240,7 +248,7 @@ def flow(s, boxes, y, paras, role="body"):
 ADV_BOOK = layout.load_book(ADV)
 import json as _json  # noqa: E402
 ADV_BOOK_JSON = _json.load(open(ADV / "book.json"))
-CATS = {"adventure_book": {c["id"]: c["name"] for c in ADV_BOOK.categories}, "field_guide": {}}
+CATS = {"adventure_book": {c["id"]: c["name"] for c in ADV_BOOK.categories}, "field_guide": {}, "artificers_journal": {}}
 for f in sorted((MB / "patchouli_books/field_guide/en_us/categories").glob("*.json")):
     import json
     d = json.load(open(f))

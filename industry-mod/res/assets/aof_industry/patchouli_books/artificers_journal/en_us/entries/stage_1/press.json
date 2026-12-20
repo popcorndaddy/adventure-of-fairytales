@@ -1,0 +1,23 @@
+{
+ "name": "Mechanical Press",
+ "icon": "aof_industry:mechanical_press",
+ "category": "aof_industry:stage_1",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Put the ingredients in, give it fuel, and choose a die. What it makes depends on the die in its die slot, or no die at all.$(br2)Hoppers: items in the top, fuel in the sides, results out of the bottom. The wrench can change any face.",
+   "title": "How It Works"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:mechanical_press",
+   "text": "Needs iron plates, so make them on the anvil first."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Each better tier is crafted around the one before it. The Iron-bound, Emberbrass and Moonsilver presses press 3, 5 and 7 items per stroke.",
+   "title": "Tiers"
+  }
+ ]
+}

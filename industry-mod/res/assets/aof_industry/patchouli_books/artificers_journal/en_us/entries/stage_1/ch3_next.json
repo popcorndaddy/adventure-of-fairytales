@@ -1,0 +1,13 @@
+{
+ "name": "Next Step",
+ "icon": "aof_industry:emberbrass_gear",
+ "category": "aof_industry:stage_1",
+ "sortnum": 15,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "That's the end of Stage I. The next stage, Mechanical Industry, brings water wheels, windmills and machines that run without your hands. Its pages are added here as it's built.",
+   "title": "What's Next"
+  }
+ ]
+}

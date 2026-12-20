@@ -1,0 +1,17 @@
+{
+ "name": "Upgrades",
+ "icon": "aof_industry:speed_upgrade",
+ "category": "aof_industry:stage_1",
+ "sortnum": 10,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Upgrades go in the panel on the side of a machine's or crate's screen. All are built on an $(item)Upgrade Frame$().",
+   "title": "Machine Upgrades"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(item)Speed$(): 1.5 times faster each, but uses more fuel.$(li)$(item)Efficiency$(): fuel lasts 25% longer each.$(li)$(item)Auto-output$(): pushes finished items into a touching chest.$(li)$(item)Reach$(): widens a crate's pickup."
+  }
+ ]
+}
