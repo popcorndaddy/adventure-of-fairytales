@@ -6,6 +6,9 @@
 
 # Storage & Industry, redesign v2: heat, sigils and the Rune Core
 
+**Teams:** everything here belongs to the player's team, not one player (owner, 19 Dec 21:32;
+`2026-12-19-teams-design.md`). Where this file says "owner" or "player" for a block's rights, read "team".
+
 ## 0. The owner's ideas, and what this design does with each
 
 | Owner's idea (19 Dec) | What this design does |
@@ -153,7 +156,7 @@ Ember Dust. The press's Crushing Die gives 2, so the press is the upgrade, not a
 - **Range:** 24 blocks at first; each Resonance Crystal pylon added to the multiblock adds 8 (4 pylons, 56 at most).
 - **Bound blocks:** up to 64, plus 16 per pylon. Every number is a server setting.
 - **Orders:** 3 at once, 5 with all four pylons.
-- **One Core per player or team** (setting), so it stays the heart of a base, not a spam block.
+- **One Core per team** (setting), so it stays the heart of a base, not a spam block.
 
 ### The multiblock (the Doctor Strange and Doctor Doom feeling, in our own shapes)
 - A 5x5 engraved base of Runesteel-banded stone; four brass pylons at the corners, each holding a floating crystal; in

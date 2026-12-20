@@ -47,6 +47,10 @@ Tome of Rebirth"). **Conversations with buttons stay in chat** (a knight's offer
 Stays as it is: the Wrench's face text, ability cooldowns and "ready" chimes, the bounty kill counter, the sealed-portal
 message, the horn's "can't reach you" line, and every knight conversation with buttons.
 
+## Who sees them
+The whole team: an order a teammate placed, a letter for the team, a team Leafy learning something (owner, 19 Dec:
+everything is the team's; `2026-12-19-teams-design.md`). A letter written to one player still says who it's for.
+
 ## Settings (client)
 - Pop-ups on or off, per mod, with a fallback to the old text when off.
 - Sound on or off.
