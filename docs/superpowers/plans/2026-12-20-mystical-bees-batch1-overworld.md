@@ -70,6 +70,17 @@ easter eggs like that".
   health. Saved on the bee, so caging and hives keep it.
 - One Field Guide line hints that it exists, without saying how to find it.
 
+## More easter eggs (owner, 20 Dec: "i like them all")
+
+Built the same way as Thor (a flag saved on the bee, an extra layer on Productive Bees' model, a config chance line,
+not passed to young, previewed first, one hint line in the Field Guide):
+
+- **Jack Frost:** a very rare Frost Bee in a tiny blue scarf, named Jack; grass where he lands gets a short-lived frost
+  look (snow layer on grass blocks only, melts in warm biomes).
+- **May Queen:** a very rare Bloom Bee with a flower crown, named May Queen; her hive's flower spreading works faster.
+- **jeb_ rainbow:** naming any of our bees "jeb_" with a name tag makes it cycle through rainbow colours, like
+  vanilla's sheep (client-side tint only).
+
 ## Decisions to confirm with the owner before building (one at a time)
 
 1. **Thunder Bee job:** settled 20 Dec. The lightning rod idea was turned down; the owner chose the storm guard.
