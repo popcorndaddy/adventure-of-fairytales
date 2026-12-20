@@ -57,5 +57,6 @@ Field Guide entries, Jade lines, selftest steps.
    **Answer (20 Dec): "Field Guide".** One plain hint line per special cross.
 4. **Mystical Agriculture:** decision 3 makes it optional, but crop tending still uses its crop class. Make it optional
    in phase 3 (tending works on vanilla and other mods' crops without it)?
+   **Answer (20 Dec): "Keep it required".** Mystical Agriculture stays a required mod (this changes bible decision 3).
 5. **Products:** each species' comb and pollen follow the Meadow Bee's pattern; the essences in the table feed the sets
    in phase 5. Confirm the product list per species before art starts.
