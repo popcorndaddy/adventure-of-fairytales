@@ -28,5 +28,5 @@ Branch `main-session/industry-ch1`. Not released, not installed, not seen in gam
 Minecraft's test launcher ignores `level-type` and builds a normal world with a random seed, so gravel, cave water and
 animals got into scenes: water wheel tests failed about one run in four with nothing wrong in the mod. `run.sh` now swaps in
 a bare stone floor, and the water tests have passed every run since. One other test, `breakingAPipeDropsWhatItCarried`,
-still fails now and then ("found 0"). Tick-by-tick traces of passing runs show the pipe dropping all 4 every time; being
-looked into (suspect: the chunk's items aren't loaded yet when the test counts them).
+failed now and then because dropped items can drift more than the 3 blocks it searched; all 4 were there at 5 blocks. It
+searches 5 now. The pipe was never losing anything.
