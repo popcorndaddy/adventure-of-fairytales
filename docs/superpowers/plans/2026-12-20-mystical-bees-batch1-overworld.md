@@ -49,7 +49,7 @@ phase 3 answers in `docs/superpowers/specs/2026-12-20-mystical-bees-phase3-scope
 | Glow | lush caves | glow berries or azalea | glowstone dust, glow berries, glow ink sac (rare) | Glow Wax: counts as wax (`forge:wax`); candles | cave vines near its hive grow berries faster |
 | Frost | snowy slopes, ice spikes, frozen peaks | Frost Bloom (new) or ice, packed ice, snow | snowballs, packed ice | Frost Pollen: Ars Nouveau Water Essence; Iron's Spells Permafrost Shard | fills a cauldron beside its hive with powder snow |
 | Gale | windswept hills, stony peaks | Stormbloom (Mystical Agriculture hybrid) or a lightning rod | feathers, phantom membrane (rare) | Storm Pollen: Ars Nouveau Air Essence | its hive works twice as fast in thunderstorms |
-| Thunder | lightning striking near a Gale Bee hive | Stormbloom or a lightning rod | redstone, Iron's Spells Bottle o' Lightning (rare) | Storm Essence: Iron's Spells Lightning Rune; the Storm set in phase 5 | in a thunderstorm, draws lightning to a lightning rod beside its hive (the rod gives its redstone pulse) |
+| Thunder | lightning striking near a Gale Bee hive | Stormbloom or a lightning rod | redstone, Iron's Spells Bottle o' Lightning (rare) | Storm Essence: Iron's Spells Lightning Rune; the Storm set in phase 5 | storm guard: in a thunderstorm it strikes hostile mobs that come close to its hive (owner 20 Dec) |
 
 Thunder has no wild nest in this batch (the bible's Aether storm nests are phase 6).
 
@@ -72,8 +72,7 @@ easter eggs like that".
 
 ## Decisions to confirm with the owner before building (one at a time)
 
-1. **Thunder Bee job:** the bible's "redstone pulse from the hive" can't come from Productive Bees' hive block, so the
-   proposal is drawing lightning to a lightning rod beside the hive in a storm; vanilla's rod gives the pulse.
+1. **Thunder Bee job:** settled 20 Dec. The lightning rod idea was turned down; the owner chose the storm guard.
 2. **Gale and Thunder flower:** Stormbloom or a lightning rod (the existing-block choice).
 3. **Comfort (Content, Uneasy, Unhappy):** start the basic version in this batch (a bee outside its climate works at
    half speed, reason in Jade), or keep all of comfort for batch 3.
@@ -84,7 +83,7 @@ easter eggs like that".
 
 - `species/MysticalBee.java`: becomes concrete; `speciesId()` reads the entity type's id. `MeadowBee.java` is deleted.
 - `species/SpeciesData.java`: adds `job` (one of `tend_crops`, `spread_bloom`, `ripen_vines`, `powder_snow`,
-  `storm_hive`, `lightning_rod`), `flowerBlocks` (extra existing blocks), `comb` (item id).
+  `storm_hive`, `storm_guard`), `flowerBlocks` (extra existing blocks), `comb` (item id).
 - `species/MBEntities.java`: one entity type per species, from a list.
 - `species/jobs/*.java`: one small goal or handler per job.
 - `nests/WildNest*.java`: the Meadow Nest classes renamed and driven by a `NestKind` (block id, host blocks, bee count,
@@ -136,17 +135,18 @@ Bee, sent to the owner; nothing committed until approved.
 
 ### Task 4: Jobs
 
-**Files:** `species/jobs/{SpreadBloomGoal,RipenVinesGoal,PowderSnowGoal,StormHive,LightningRod}.java`; Test
+**Files:** `species/jobs/{SpreadBloomGoal,RipenVinesGoal,PowderSnowGoal,StormHive,StormGuard}.java`; Test
 `tools/bench/javatest/JobRulesTest.java` for the pure rules (which block a job may change, odds, limits).
 
 - [ ] **Step 1: Write the failing tests:** `bloom only plants on dirt or grass with air above`, `powder snow skips a
-  full or water cauldron` (Review Focus 4), `storm hive doubles time only in a thunderstorm`, `lightning rod job needs
-  a rod within 2 blocks of the hive`.
+  full or water cauldron` (Review Focus 4), `storm hive doubles time only in a thunderstorm`, `storm guard only strikes hostile mobs, only in a thunderstorm,
+  and at most once every few seconds per hive`.
 - [ ] **Step 2: Run** `sh tools/bench/javatest/run_jobs.sh`. Expected: FAIL.
 - [ ] **Step 3: Implement.** Each goal works only within the species' radius of its hive and only in loaded chunks
   (Review Focus 3). Storm Hive adds ticks to Gale inhabitants' `ticksInHive` (public in Productive Bees'
-  `AdvancedBeehiveBlockEntityAbstract.Inhabitant`) while it thunders. Lightning Rod spawns one lightning bolt on a rod
-  beside a Thunder hive at most once a minute per hive in a thunderstorm.
+  `AdvancedBeehiveBlockEntityAbstract.Inhabitant`) while it thunders. Storm Guard strikes a hostile mob within the
+  species' radius of a Thunder hive in a thunderstorm, with a visual-only bolt and set damage, so it starts no fires and
+  never hurts players, pets or villagers.
 - [ ] **Step 4: Run** the tests. Expected: PASS. **Step 5: Commit.**
 
 ### Task 5: Thunder Bees from lightning
