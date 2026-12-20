@@ -1,0 +1,178 @@
+"""Accessories for the rare easter egg bees (owner, 20 Dec): Thor (Thunder Bee), Jack Frost (Frost Bee) and the May
+Queen (Bloom Bee). Each accessory is a few small boxes drawn over Productive Bees' own bee model by an extra layer, so
+the bee underneath stays Productive Bees' own; this script draws their textures as hand-placed pixel grids and
+previews them on the bee.
+
+Thor is "a generic Norse look, nothing from films or comics": a winged steel helmet with a gold ridge, a red cape and
+a tiny hammer carried under the front legs.
+
+    python3 tools/quality/easter_egg_art.py           # preview sheet
+    python3 tools/quality/easter_egg_art.py --write   # writes the accessory textures, after approval
+
+Model space is the bee's bone frame: the body box runs x -3.5..3.5, y -4..3 (top is y -4), z -5..5 (front is z -5).
+Each accessory texture is 64x64 and holds only accessory pixels, at v 26 and below (the bee's own layout ends at 24).
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import meadow_bee_art as m  # noqa: E402
+
+TEX = m.ROOT / "mysticalbees-mod/res/assets/mysticalbees/textures/entity/bee"
+
+PAL = {
+    # steel (light to edge), gold trim
+    "S": "#e3e8ee", "s": "#b4bcc7", "t": "#8a93a0", "M": "#5c6470", "G": "#f2c94c", "g": "#b8860f",
+    # helmet wings
+    "w": "#ffffff", "W": "#d9e0e8", "x": "#a9b4c2",
+    # cape
+    "R": "#d63c33", "r": "#a52b26", "q": "#701c1b",
+    # hammer handle and grip
+    "b": "#8a5a32", "B": "#6b4423", "l": "#3a2414",
+    # Jack Frost's scarf stripes
+    "i": "#f4f8ff",
+    # May Queen's crown: leaves, pink, white and yellow flowers
+    "L": "#7cc261", "k": "#4f8f3f", "F": "#f48fb1", "P": "#fffaf2", "Y": "#ffd84d",
+    ".": None,
+}
+
+
+def g(*rows):
+    return [list(r) for r in rows]
+
+
+# Each accessory: (x, y, z, w, h, d, u, v, faces). Faces are grids keyed north/south/east/west/up/down; side, top and
+# bottom grids run front to back like meadow_bee_art's grids.
+THOR = [
+    # helmet: a steel cap over the front of the body, gold ridge down the middle
+    (-4, -5, -5.5, 8, 2, 4, 0, 26, {
+        "up": g("sSSGGSSs", "sSSGgSSs", "sSsGgsSs", "tssGgsst"),
+        "north": g("MsSGGSsM", "MttggttM"),
+        "south": g("tssggsst", "MMMMMMMM"),
+        "east": g("sSst", "tttM"), "west": g("sSst", "tttM"),
+        "down": g("MMMMMMMM", "MMMMMMMM", "MMMMMMMM", "MMMMMMMM")}),
+    # helmet wings: flat, on each side, sweeping back and up
+    (4.01, -8, -5, 0, 4, 4, 24, 26, {"east": g("...w", "..wW", ".wWx", "wWx."), "west": g("...w", "..wW", ".wWx", "wWx.")}),
+    (-4.01, -8, -5, 0, 4, 4, 32, 26, {"east": g("...w", "..wW", ".wWx", "wWx."), "west": g("...w", "..wW", ".wWx", "wWx.")}),
+    # cape: lies along the back from the helmet, then hangs down over the tail
+    (-3, -4.05, -1.5, 6, 0, 6, 0, 34, {
+        "up": g("gGGGGg", "RRRRRR", "RrRRrR", "RRRRRR", "rRRrRR", "RRRRRR"),
+        "down": g("gGGGGg", "RRRRRR", "RrRRrR", "RRRRRR", "rRRrRR", "RRRRRR")}),
+    (-3, -4, 5.05, 6, 5, 0, 26, 34, {
+        "south": g("RRRRRR", "RrRRRR", "RRRrRR", "rRRRRr", "q.rq.q"),
+        "north": g("RRRRRR", "RRRRrR", "RRrRRR", "rRRRRr", "q.qr.q")}),
+    # hammer: handle held by the front legs, square steel head below
+    (2.5, 4, -3.5, 1, 3, 1, 42, 26, {"north": g("b", "B", "l"), "south": g("b", "B", "l"), "east": g("b", "B", "l"),
+                                     "west": g("b", "B", "l"), "up": g("b"), "down": g("l")}),
+    (1.5, 7, -4, 3, 2, 2, 48, 26, {"north": g("SSs", "stM"), "south": g("sst", "tMM"), "east": g("Ss", "tM"),
+                                   "west": g("Ss", "tM"), "up": g("SSS", "sss"), "down": g("ttt", "MMM")}),
+]
+JACK = [
+    # a thick red scarf with white stripes, wrapped round the body behind the face (red so it stands out on the
+    # Frost Bee's ice blue)
+    (-4.5, -5, -2.5, 9, 9, 2, 0, 26, {
+        "up": g("RiRRiRRiR", "rRrrRrrRr"), "down": g("rrrrrrrrr", "qqqqqqqqq"),
+        "north": g(*["RRRRRRRRR"] * 9), "south": g(*["rrrrrrrrr"] * 9),
+        "east": g("RR", "ii", "RR", "RR", "ii", "RR", "rr", "rr", "qq"),
+        "west": g("RR", "ii", "RR", "RR", "ii", "RR", "rr", "rr", "qq")}),
+    # its loose end, trailing back along the right side
+    (4.55, -2, -0.5, 0, 6, 3, 24, 26, {"east": g("RRR", "iii", "RRR", "RRR", "rrr", "q.q"),
+                                      "west": g("RRR", "iii", "RRR", "RRR", "rrr", "q.q")}),
+]
+QUEEN = [
+    # a band of leaves and flowers round the front of the body
+    (-4, -5, -5.5, 8, 1, 4, 0, 26, {
+        "up": g("LFkPLYkL", "k......k", "L......F", "kLYkLPkL"),
+        "north": g("LFkPLYkL"), "south": g("kLPkFkLk"),
+        "east": g("LYkF"), "west": g("FkYL"), "down": g("kkkkkkkk", "........", "........", "kkkkkkkk")}),
+    # three blossoms standing up from it
+    (-3, -6, -5, 1, 1, 1, 26, 26, {f: g("F") for f in ("north", "south", "east", "west", "up", "down")}),
+    (-0.5, -6.3, -5.5, 1, 1, 1, 30, 26, {f: g("P") for f in ("north", "south", "east", "west", "up", "down")}),
+    (2, -6, -5, 1, 1, 1, 34, 26, {f: g("Y") for f in ("north", "south", "east", "west", "up", "down")}),
+]
+EGGS = {"thor": ("thunder", "Thor", THOR), "jack_frost": ("frost", "Jack Frost", JACK),
+        "may_queen": ("bloom", "May Queen", QUEEN)}
+
+
+def mcbox(u, v, w, h, d):
+    f4, f5, f6, f8 = u, u + d, u + d + w, u + d + w + d
+    return {"down": (f5, v), "up": (f6, v), "west": (f4, v + d), "north": (f5, v + d), "east": (f6, v + d),
+            "south": (f8, v + d)}
+
+
+def paste(img, grid, xy):
+    for r, row in enumerate(grid):
+        for c, ch in enumerate(row):
+            if PAL[ch] is not None:
+                img.putpixel((xy[0] + c, xy[1] + r), m.rgba(PAL[ch]))
+
+
+def texture(parts):
+    img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    for x, y, z, w, h, d, u, v, faces in parts:
+        at = mcbox(u, v, w, h, d)
+        for face, grid in faces.items():
+            if face == "west": grid = m.flip(grid)
+            if face in ("up",): grid = m.vflip(grid)
+            if face == "down": grid = m.vflip(grid)
+            paste(img, grid, at[face])
+    return img
+
+
+def geo(parts):
+    base = json.load(open(m.bee_geo()))
+    bone = base["minecraft:geometry"][0]["bones"][0]
+
+    def uv(u, v, w, h, d):
+        f5, f6, f8 = u + d, u + d + w, u + d + w + d
+        faces = {"down": (f5, v, w, d), "up": (f6, v + d, w, -d), "west": (f5, v + d, -d, h),
+                 "north": (f5, v + d, w, h), "east": (f8, v + d, -d, h), "south": (f8, v + d, w, h)}
+        return {k: {"uv": [a, b], "uv_size": [c, e]} for k, (a, b, c, e) in faces.items()}
+
+    for x, y, z, w, h, d, u, v, _ in parts:
+        X0, Y0, Z0 = x, 19 + y, z
+        bone["cubes"].append({"origin": [-(X0 + w), 24 - Y0 - h, Z0], "size": [w, h, d], "uv": uv(u, v, w, h, d)})
+    p = Path("/tmp/egg_geo.json")
+    json.dump(base, open(p, "w"))
+    return p
+
+
+def combined(bee_tex: Path, acc: Image.Image, out: Path):
+    im = Image.open(bee_tex).convert("RGBA")
+    im.alpha_composite(acc)
+    im.save(out)
+    return out
+
+
+def preview(tag="v1"):
+    W, H = 300, 230
+    sheet = Image.new("RGBA", (W * 3, H * 2 + 150), (139, 139, 139, 255))
+    d = ImageDraw.Draw(sheet)
+    for i, (egg, (bee, name, parts)) in enumerate(EGGS.items()):
+        acc = texture(parts)
+        tex = combined(TEX / bee / "bee.png", acc, Path(f"/tmp/egg_{egg}.png"))
+        gp = geo(parts)
+        x = i * W
+        d.text((x + 8, 4), f"{name} (rare {bee.title()} Bee)", fill=(255, 255, 255, 255))
+        for j, (yaw, pitch) in enumerate(((28, -14), (215, -18))):
+            sheet.alpha_composite(m.geo_render.render(gp, tex, size=(W, H - 20), yaw=yaw, pitch=pitch, scale=14,
+                                                      center=(0, 6)), (x, 18 + j * H))
+        small = m.geo_render.render(gp, tex, size=(60, 50), yaw=28, pitch=-14, scale=2.2, center=(0, 6))
+        sheet.alpha_composite(small.resize((180, 150), Image.NEAREST), (x + 60, 2 * H + 2))
+    d.text((8, 2 * H + 132), "Bottom row: a few blocks away in game, shown 3x", fill=(255, 255, 255, 255))
+    out = m.PREVIEW / f"easter_eggs_{tag}.png"
+    sheet.save(out)
+    return out
+
+
+if __name__ == "__main__":
+    print(preview())
+    if "--write" in sys.argv:
+        for egg, (bee, _, parts) in EGGS.items():
+            texture(parts).save(TEX / bee / f"{egg}.png")

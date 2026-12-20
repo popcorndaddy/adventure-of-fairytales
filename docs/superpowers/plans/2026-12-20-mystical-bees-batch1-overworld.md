@@ -81,6 +81,13 @@ not passed to young, previewed first, one hint line in the Field Guide):
 - **jeb_ rainbow:** naming any of our bees "jeb_" with a name tag makes it cycle through rainbow colours, like
   vanilla's sheep (client-side tint only).
 
+## Art approved 20 Dec
+
+Bee colours (Gale: silver body, frosted white stripes), items with subtle effects (owner: "storm pollen and anything
+storm related needs subtle glowing/ flickering lightning effects"), Glow Wax from the owner's reference lump, the Glow
+Bee's soft night glow, and the four nests ("Looks right"). The Glow Nest gives off a soft light like glow berries
+(offered with the nest preview, which the owner approved); build it with light level 6 in Task 6.
+
 ## Decisions to confirm with the owner before building (one at a time)
 
 1. **Thunder Bee job:** settled 20 Dec. The lightning rod idea was turned down; the owner chose the storm guard.
