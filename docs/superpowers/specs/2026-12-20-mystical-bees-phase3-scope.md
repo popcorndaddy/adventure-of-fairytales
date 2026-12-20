@@ -1,6 +1,6 @@
 # Mystical Bees phase 3: the ecosystem (scope draft, 20 Dec 2026)
 
-> **Status (20 Dec 2026):** DRAFT. Questions below go to Colten one at a time; no plan or code until he answers.
+> **Status (20 Dec 2026):** APPROVED 20 Dec (owner answered every question below). Batch 1 plan: `docs/superpowers/plans/2026-12-20-mystical-bees-batch1-overworld.md`.
 > Source: `docs/superpowers/specs/2026-12-17-mystical-bees-design-bible.md` (live Doc
 > https://claude.ai/artifact/Xn5mSHKxyRQJNNKfmoabNt wins where they differ), sections 4 to 8, 15 and 28.
 

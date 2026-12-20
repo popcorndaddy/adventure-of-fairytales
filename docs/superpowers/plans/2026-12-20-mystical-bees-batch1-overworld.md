@@ -1,0 +1,163 @@
+# Mystical Bees phase 3, batch 1: the Overworld bees Implementation Plan
+
+> **Status (20 Dec 2026):** DRAFT for the owner's review. Nothing built. Board: Duet claims the next free number when
+> the owner approves.
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Add the Bloom, Glow, Frost, Gale and Thunder Bees as real Productive Bees bees, each with a useful comb, its own
+item with cross-mod uses, a job in the world, a wild nest (all but Thunder), a config rarity line, and the Frost Bloom
+flower.
+
+**Architecture:** The Meadow Bee code becomes a kit that every species reuses: one bee class whose species comes from
+its entity type, one wild-nest block class and one nest feature, both driven by data. Each species adds a JSON species
+file, an entity type, a nest, data recipes and textures. Jobs are small goals picked by name from the species file.
+
+**Tech Stack:** Forge 47.4.28, Minecraft 1.20.1, Mojang names, `tools/build_mod.sh`, Productive Bees 1.20.1-12.6.0,
+plain-Java tests in `tools/bench/javatest/`, `/mysticalbees selftest`.
+
+**Spec:** `docs/superpowers/specs/2026-12-17-mystical-bees-design-bible.md` sections 4 to 8 and 10, with the owner's
+phase 3 answers in `docs/superpowers/specs/2026-12-20-mystical-bees-phase3-scope.md` (those answers win).
+
+## Global Constraints
+
+- Our bees use Productive Bees' model, renderer and movement; only the texture differs, in colours clearly unlike
+  vanilla's bee (owner 19 and 20 Dec). Default bee sounds.
+- Combs use Productive Bees' comb textures, tinted; pollens use our pollen shape, recoloured (owner 20 Dec).
+- Every comb gives useful items straight from the centrifuge, and every item of ours has real uses that tie into the
+  pack's mods (owner 20 Dec: "this is a PROPER add on").
+- Every wild species has its own `wild_bees` line in `mysticalbees-common.toml`; no other new config lines.
+- A bee with a new flower also accepts a fitting existing block. New flowers grow wild only in their own place.
+- Cross hints go in the Field Guide, one plain line each. Mystical Agriculture stays required.
+- Plain wording everywhere. Art previewed and approved before it goes in. Ask before any PC test.
+
+## Review Focus
+
+1. **A species file with a job name that doesn't exist** must fail loudly on load, not crash a bee later.
+2. **A Thunder strike near a hive with no Gale Bees** changes nothing and costs no search beyond the hives in range.
+3. **Jobs in unloaded chunks:** a bee's job never loads a chunk or touches a block outside loaded chunks.
+4. **Frost Bee job on a full cauldron or a water cauldron** leaves it alone.
+5. **Two nests' worth of worldgen in one chunk** (two species sharing a biome) stays within each species' rarity.
+
+---
+
+## Species in this batch (from the bible and the owner's 20 Dec answers)
+
+| Bee | Found | Flower (new or existing) | Comb gives (plus honey and wax) | Its item and uses | Job |
+| --- | --- | --- | --- | --- | --- |
+| Bloom | flower forests (uncommon) | four or more kinds of flower within 5 blocks | bone meal, a small flower | Verdant Pollen: fertiliser that grows a crop two stages; Farmer's Delight Organic Compost; Ars Nouveau Earth Essence | spreads grass and small flowers onto bare dirt near its hive; saplings near it grow faster |
+| Glow | lush caves | glow berries or azalea | glowstone dust, glow berries, glow ink sac (rare) | Glow Wax: counts as wax (`forge:wax`); candles | cave vines near its hive grow berries faster |
+| Frost | snowy slopes, ice spikes, frozen peaks | Frost Bloom (new) or ice, packed ice, snow | snowballs, packed ice | Frost Pollen: Ars Nouveau Water Essence; Iron's Spells Permafrost Shard | fills a cauldron beside its hive with powder snow |
+| Gale | windswept hills, stony peaks | Stormbloom (Mystical Agriculture hybrid) or a lightning rod | feathers, phantom membrane (rare) | Storm Pollen: Ars Nouveau Air Essence | its hive works twice as fast in thunderstorms |
+| Thunder | lightning striking near a Gale Bee hive | Stormbloom or a lightning rod | redstone, Iron's Spells Bottle o' Lightning (rare) | Storm Essence: Iron's Spells Lightning Rune; the Storm set in phase 5 | in a thunderstorm, draws lightning to a lightning rod beside its hive (the rod gives its redstone pulse) |
+
+Thunder has no wild nest in this batch (the bible's Aether storm nests are phase 6).
+
+## Decisions to confirm with the owner before building (one at a time)
+
+1. **Thunder Bee job:** the bible's "redstone pulse from the hive" can't come from Productive Bees' hive block, so the
+   proposal is drawing lightning to a lightning rod beside the hive in a storm; vanilla's rod gives the pulse.
+2. **Gale and Thunder flower:** Stormbloom or a lightning rod (the existing-block choice).
+3. **Comfort (Content, Uneasy, Unhappy):** start the basic version in this batch (a bee outside its climate works at
+   half speed, reason in Jade), or keep all of comfort for batch 3.
+4. **Recipes in other mods:** the exact list (item counts, which Ars Nouveau and Iron's Spells recipes) as a one-page
+   preview before Task 7.
+
+## File structure
+
+- `species/MysticalBee.java`: becomes concrete; `speciesId()` reads the entity type's id. `MeadowBee.java` is deleted.
+- `species/SpeciesData.java`: adds `job` (one of `tend_crops`, `spread_bloom`, `ripen_vines`, `powder_snow`,
+  `storm_hive`, `lightning_rod`), `flowerBlocks` (extra existing blocks), `comb` (item id).
+- `species/MBEntities.java`: one entity type per species, from a list.
+- `species/jobs/*.java`: one small goal or handler per job.
+- `nests/WildNest*.java`: the Meadow Nest classes renamed and driven by a `NestKind` (block id, host blocks, bee count,
+  where it hangs or sits, config line). `MeadowNest*` are deleted.
+- `MBConfig.java`: `wild_bees.bloomBeeNestChunks`, `glowBeeNestChunks`, `frostBeeNestChunks`, `galeBeeNestChunks`.
+- `res/data/mysticalbees/mb_species/<bee>.json`, recipes, tags, worldgen per species.
+- `flowers/FrostBloom*.java` and its worldgen.
+- `client/ClientSetup.java`: one tint per comb.
+- `tools/quality/<bee>_art.py`, `tools/mb_book.py`, `tools/mb_quests.py`.
+
+### Task 1: Turn the Meadow Bee code into a species kit
+
+**Files:** Modify `species/MysticalBee.java`, `species/MBEntities.java`, `species/SpeciesData.java`; delete
+`species/MeadowBee.java`; rename `nests/MeadowNest*` to `nests/WildNest*`; Test `tools/bench/javatest/SpeciesDataTest.java`.
+
+**Interfaces:**
+- Produces: `MysticalBee(EntityType<? extends Bee>, Level)` with `String speciesId()` = the type's registry id;
+  `MBEntities.register(String path)` returning `RegistryObject<EntityType<MysticalBee>>`; `SpeciesData.job()`
+  (`String`), `SpeciesData.flowerBlocks()` (`List<String>`), `SpeciesData.comb()` (`String`);
+  `WildNest.register(NestKind)` returning the block, item and block entity; `NestKind` record (path, hostBlocks, hang
+  or sit, minBees, maxBees, configChunks supplier).
+
+- [ ] **Step 1: Write the failing tests:** `parses a job name`, `refuses an unknown job` (message names `job`),
+  `reads extra flower blocks`, `the Meadow file still parses with job tend_crops`.
+- [ ] **Step 2: Run** `sh tools/bench/javatest/run_species.sh`. Expected: the 4 new tests FAIL.
+- [ ] **Step 3: Implement** the fields in `SpeciesData`; the Meadow file gains `"job": "tend_crops"`. Move the Meadow
+  code onto the kit with the same block, item, entity and config ids, so worlds and the handoff stay valid.
+- [ ] **Step 4: Run** the species and hive-crop tests. Expected: all PASS. `python3 tools/ci/run_checks.py`: 0 problems.
+- [ ] **Step 5: Commit.**
+
+### Task 2: Species files, entity types and combs for the five bees
+
+**Files:** `res/data/mysticalbees/mb_species/{bloom,glow,frost,gale,thunder}_bee.json`; entity types; tag
+`minecraft:beehive_inhabitors`; `recipes/bee_produce/*.json`; `recipes/centrifuge/*_comb.json`; items
+`<bee>_comb`, `verdant_pollen`, `glow_wax`, `frost_pollen`, `storm_pollen`, `storm_essence`; lang; comb tints.
+
+- [ ] **Step 1: Selftest checks** (one per bee): tagged, species file loaded, Productive Bees lists it, starting genes
+  applied, hive makes its comb, centrifuge recipe present.
+- [ ] **Step 2: Write** the data. Centrifuge outputs as in the species table (counts and chances in the Task 7
+  preview). Glow Wax in `forge:wax`.
+- [ ] **Step 3: Run** `run_checks.py` and the JSON parse check. Expected: 0 problems.
+- [ ] **Step 4: Commit.**
+
+### Task 3: Art, previewed first
+
+Five bee textures on Productive Bees' layout (`tools/quality/<bee>_art.py`, each from the Meadow script's method), four
+nest blocks, the Frost Bloom, and recoloured pollens. One preview sheet per bee beside vanilla's bee and the Meadow
+Bee, sent to the owner; nothing committed until approved.
+
+### Task 4: Jobs
+
+**Files:** `species/jobs/{SpreadBloomGoal,RipenVinesGoal,PowderSnowGoal,StormHive,LightningRod}.java`; Test
+`tools/bench/javatest/JobRulesTest.java` for the pure rules (which block a job may change, odds, limits).
+
+- [ ] **Step 1: Write the failing tests:** `bloom only plants on dirt or grass with air above`, `powder snow skips a
+  full or water cauldron` (Review Focus 4), `storm hive doubles time only in a thunderstorm`, `lightning rod job needs
+  a rod within 2 blocks of the hive`.
+- [ ] **Step 2: Run** `sh tools/bench/javatest/run_jobs.sh`. Expected: FAIL.
+- [ ] **Step 3: Implement.** Each goal works only within the species' radius of its hive and only in loaded chunks
+  (Review Focus 3). Storm Hive adds ticks to Gale inhabitants' `ticksInHive` (public in Productive Bees'
+  `AdvancedBeehiveBlockEntityAbstract.Inhabitant`) while it thunders. Lightning Rod spawns one lightning bolt on a rod
+  beside a Thunder hive at most once a minute per hive in a thunderstorm.
+- [ ] **Step 4: Run** the tests. Expected: PASS. **Step 5: Commit.**
+
+### Task 5: Thunder Bees from lightning
+
+**Files:** `breeding/LightningMutation.java`; Test in `JobRulesTest.java`.
+
+- [ ] **Step 1: Failing tests:** `a strike with no Gale hive in 8 blocks changes nothing` (Review Focus 2), `the fifth
+  strike near the same hive always changes a bee`, `one bee changes per strike`.
+- [ ] **Step 2: Implement:** on a lightning bolt joining the level, look only at hives within 8 blocks; each try has a
+  25% chance and a counter per hive guarantees the fifth; the changed bee keeps its genes and name.
+- [ ] **Step 3: Run, commit.**
+
+### Task 6: Wild nests and the Frost Bloom
+
+Four nests on the kit (Bloom on the ground among flowers in flower forests; Glow on the ceilings of lush caves; Frost
+on packed ice or snow in snowy slopes, ice spikes and frozen peaks; Gale on stone in windswept hills and stony peaks),
+each with its biome tag, placed feature (count 1), biome modifier, Bumblezone tag and config line. Frost Bloom grows
+wild only in frozen biomes and has a potted version. Selftest: each nest holds its bees, refills only in its biomes,
+and its config line is read (Review Focus 5).
+
+### Task 7: Recipes in other mods (preview first)
+
+One page listing every recipe (Verdant Pollen fertiliser and compost, Ars Nouveau imbuement recipes for Earth, Water
+and Air Essence, Iron's Spells Permafrost Shard and Lightning Rune, Glow Wax candles) with ids checked against the
+installed mods; each recipe carries a `forge:mod_loaded` condition. Built after the owner approves the page.
+
+### Task 8: Field Guide, Jade, quests, review and handoff
+
+Field Guide entries per bee with its flower, nest, products, job and cross hint; Jade lines; side quests appended in
+`tools/mb_quests.py` (ids only added); a final whole-branch review on the most capable model; a handoff for Main and
+the PC test list. Ask the owner before any PC test.
