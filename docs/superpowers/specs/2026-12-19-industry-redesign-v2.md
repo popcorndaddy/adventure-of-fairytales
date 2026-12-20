@@ -56,7 +56,7 @@ Ember Dust. The press's Crushing Die gives 2, so the press is the upgrade, not a
 | 5. Steel | Pour your first steel ingot | Alloy Crucible, Steel (ingot, plate, gear), depot search across touching crates | Tip the crucible and watch the metal run into the mould |
 | 6. Ore into More | Get more than one ingot from an ore | Crusher, Sifting Table (brush crushed ore for bonus nuggets and finds), Sifter (the automatic version) | Brush the gravel away: nuggets glint, and now and then something old turns up |
 | 7. Things Move Themselves | A line that feeds itself | Conveyor Belt, Item Lift, Transfer Arm, Item Filter, Emberbrass tiers | Watch one ore ride the belt, climb the lift and drop into the press with no help |
-| 8. A Busy Workshop | Ask for something and have it made | Assembler (remembers 20 recipes, sees your whole storage, shows what's missing), Mixing Vat, Reclaimer | Ask for 16 of something; the Assembler pulls the parts from your crates and builds it |
+| 8. A Busy Workshop | Ask for something and have it made | Assembler (recipes from JEI, saves 20 or makes once, sees your storage, shows what's missing, uses your machines), Mixing Vat, Reclaimer | Ask for 16 of something; the Assembler pulls the parts from your crates and builds it |
 
 ### Stage III: Resonance (go exploring)
 
@@ -78,7 +78,7 @@ Ember Dust. The press's Crushing Die gives 2, so the press is the upgrade, not a
 |---|---|---|---|
 | 13. The Core Awakens | Awaken a Rune Core | Rune Core (multiblock), Core Key, Binding sigil, Awakened crate tier, Core search | The awakening: rings unfold, crystals rise, the Core lights every bound block |
 | 14. The Arcane Quarry | Mine a region you chose | Quarry Core and anchors, Surveyor's Rod, Overflow Grate | Floating pickaxes fly out, strike, and bring the ore home |
-| 15. Work Orders | Order something that needs machines, not just crafting | Orders (the Assembler hands smelting, pressing and crushing steps to your machines through the Core), Workshop Bell, Echo sigil, Artificer's Plaques | Machines on the order glow in turn; the bell rings when it's done |
+| 15. The Whole Workshop | Run several orders across your base at once | Core-wide orders (every Assembler and bound machine works together, several orders at once), ordering from anywhere with the Core Key, Workshop Bell, Echo sigil, Artificer's Plaques | Order from the field; machines across the base glow in turn; the bell rings back home |
 
 ## 3. Power: heat, with rotation as an option
 
@@ -242,16 +242,25 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
   reward for doing it yourself). Numbers checked against Create's crushing and washing so neither makes the other
   pointless.
 
-### The Assembler (the Stock Keeper is cut)
-- **Learns from your hands (approved §9.3):** craft a part yourself once (anvil or crafting table) and the
-  Assembler knows it. It remembers **20 recipes** (server setting); you pick which to keep from the ones you've made.
-- **Sees your storage:** everything in your crates and depots (and, from Ch 13, everything bound to the Core).
-- **Ask, and it plans:** choose an item and an amount. Before starting it shows the full plan: what it has, what it
-  will craft first (it makes sub-parts it knows by itself), and what's **missing, in red, with how many**. It only
-  starts when nothing is missing, and it sets the ingredients aside so nothing else takes them mid-job (the same
-  rules players know from Refined Storage).
-- **Ch 15 adds machine steps:** through the Core, an order can include smelting, pressing and crushing, handed to
-  your machines. Before Ch 15 the Assembler only does crafting.
+### The Assembler (owner, 19 Dec 21:28; the Stock Keeper is cut; replaces approved §9.3 mechanic 2)
+- **Quality bar:** Oritech's animated multiblock machines and Refined Storage's autocrafting are the benchmarks for
+  how this should look and how useful it should be (studied, never copied).
+- **Recipes come from JEI.** In the Assembler's screen, JEI's transfer button sends any recipe to it. Then choose:
+  - **Save** it (up to 20 saved recipes, server setting) for things you make often; or
+  - **Make once**: no save, for late-game things you only need one or two of.
+  Without JEI, a ghost 3x3 grid in the screen does the same.
+- **Sees your storage:** everything in your crates and depots (from Ch 13, everything bound to the Core).
+- **Plans before it starts:** what you have, what it will make first, and what's **missing, in red, with how many**.
+  It starts only when nothing is missing and sets the ingredients aside so nothing else takes them mid-job.
+- **Uses your machines (from Ch 8):** link machines to it with the Wrench (within 16 blocks). When a recipe needs a
+  part that only a machine makes (a plate from the press, steel from the crucible, an ingot from a smelter), it sends
+  the inputs to that machine, waits for the result, and carries on with the craft.
+  - Our machines work out of the box (their recipes are known).
+  - Other mods' machines work through a **machine recipe**: pick it in JEI (or set inputs and outputs by hand) and
+    link the machine; the Assembler puts the inputs in and takes the outputs out. Machines that need something done
+    in the world (Create's press on a depot, for example) may need their own setup; documented per mod.
+- **Moving items:** jobs travel to and from machines as floating items (§2 Ch 12 style), so you see the work happen.
+- **Ch 15 grows it to the whole base** (below).
 
 ### Finding and using Resonance
 - **Resonance Compass (replaces the Dowsing Rod):** points to the nearest pocket within 6 chunks, like a lodestone
