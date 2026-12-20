@@ -19,7 +19,8 @@ VAN = ROOT.parent / "ref/mcassets/assets/minecraft/textures/block"
 PAL = {
     "a": "#fff1b8", "b": "#f3d77e", "c": "#ddb665", "d": "#c6964a", "e": "#9e7037", "f": "#7b532a",
     "G": "#93c25a", "g": "#6b9a3e",                  # grass strands
-    "p": "#fbf7ff", "P": "#b99ad8", "y": "#f6cf36",  # flowers: white petal, lavender petal (the bee's colour), yellow centre
+    "p": "#fffdf5", "o": "#d6c8e2",                  # flowers: white petal and its shade
+    "P": "#a47ed8", "Q": "#77559f", "y": "#f8c92e",  # lavender petal (the bee's colour), its shade, yellow centre
     "h": "#6a4524", "H": "#3f2715",                  # entrance holes
     "w": "#b39467", "v": "#9a7c56", "k": "#6f553b",  # weathered base band
     ".": None,
@@ -34,9 +35,9 @@ SIDE = [
     "ccGcbbbbccccGbbc",
     "dddGcccccddcGbcd",
     "fffeeeefffffffff",
-    "ccbbcpypcbbbPbcc",
-    "cccccdpdcccPyPcc",
-    "dddddddddddddPdd",
+    "ccPcbccpcbccPcbc",
+    "cPyPGcpypGcPyPGc",
+    "ddQdgddodgddQdgd",
     "ffffffffffffffff",
     "dddGddddddddcccd",
     "wvvwwwvvvwGwwwww",
@@ -51,10 +52,10 @@ TOP = [
     "fbafeefffeefabbf",
     "fbaebbbbbbbbebcf",
     "ebaebaaaaaabfabe",
-    "fcbebaffffabfabf",
-    "fbafbafyPfabebbf",
-    "fbafbafPpfabebcf",
-    "ebaebaffffabfabe",
+    "fcbebafPPfabfabf",
+    "fbafbaPyyPabebbf",
+    "fbafbaQyyQabebcf",
+    "ebaebafQQfabfabe",
     "fcbebaaaaaabeabf",
     "fbaebbbbbbbbebbf",
     "fbafeeffeeffabcf",
@@ -85,7 +86,7 @@ def stamp(rows, hole, x0, y0):
 def faces():
     front = stamp(stamp(SIDE, HOLE, 9, 3), HOLE, 1, 11)
     # the bottom is the top seen weathered: the same rings in the base band's colours
-    bottom = [r.translate(str.maketrans({"a": "w", "b": "w", "c": "v", "y": "v", "P": "v", "p": "w", "e": "k", "f": "k"})) for r in TOP]
+    bottom = [r.translate(str.maketrans({"a": "w", "b": "w", "c": "v", "y": "v", "P": "v", "p": "w", "Q": "v", "o": "v", "e": "k", "f": "k"})) for r in TOP]
     return {"front": front, "side": SIDE, "top": TOP, "bottom": bottom}
 
 
