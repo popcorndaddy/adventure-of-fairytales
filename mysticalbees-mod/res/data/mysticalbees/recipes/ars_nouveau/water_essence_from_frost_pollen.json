@@ -1,0 +1,32 @@
+{
+  "type": "ars_nouveau:imbuement",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "count": 1,
+  "input": {
+    "tag": "forge:gems/source"
+  },
+  "output": "ars_nouveau:water_essence",
+  "pedestalItems": [
+    {
+      "item": {
+        "item": "mysticalbees:frost_pollen"
+      }
+    },
+    {
+      "item": {
+        "item": "mysticalbees:frost_pollen"
+      }
+    },
+    {
+      "item": {
+        "item": "mysticalbees:frost_pollen"
+      }
+    }
+  ],
+  "source": 2000
+}
