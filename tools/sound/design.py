@@ -19,16 +19,6 @@ RECIPES = {
     # the lid shutting: a metal clunk, then a latch locks (round 2, option C)
     'crate_lid_close': dict(layers=[(I+'impactPlate_medium_002.ogg', .85, 0, 0), (R+'metalLatch.ogg', .9, -4, .08)], gain=-4, length=.5),
 
-    # Chapter 1, the Artificer's Anvil (19 Dec, waiting for the owner): a strike, a strike on the beat, the beat, the plate
-    # a hammer on hot iron: a heavy metal hit with a low ring underneath
-    'anvil_strike': dict(layers=[(I+'impactMetal_heavy_001.ogg', .92, 0, 0), (I+'impactBell_heavy_001.ogg', .55, -12, 0)], lowpass=9000, length=.9),
-    # on the beat: the same hit, brighter, and the anvil rings out
-    'anvil_strike_beat': dict(layers=[(I+'impactMetal_heavy_002.ogg', 1.0, 0, 0), (I+'impactBell_heavy_002.ogg', .78, -4, 0)],
-                              echo='0.8:0.6:70|150:0.3|0.15', pad=.6, length=1.4),
-    # the beat: a coal crackling, quiet
-    'anvil_beat': dict(layers=[(I+'impactWood_light_002.ogg', 1.9, 0, 0)], highpass=900, gain=-14, length=.25),
-    # the finished plate flipping off the anvil
-    'anvil_done': dict(layers=[(I+'impactPlate_light_001.ogg', 1.1, 0, 0), (R+'metalClick.ogg', 1.2, -6, .05)], gain=-3, length=.5),
 }
 
 def build(name, out):

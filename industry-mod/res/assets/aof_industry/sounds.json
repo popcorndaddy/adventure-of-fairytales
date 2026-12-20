@@ -32,25 +32,59 @@
   "anvil.strike": {
     "subtitle": "subtitles.aof_industry.anvil.strike",
     "sounds": [
-      "aof_industry:anvil_strike"
+      {
+        "name": "minecraft:random/anvil_use",
+        "volume": 0.75
+      }
     ]
   },
   "anvil.strike_beat": {
     "subtitle": "subtitles.aof_industry.anvil.strike_beat",
     "sounds": [
-      "aof_industry:anvil_strike_beat"
+      {
+        "name": "minecraft:random/anvil_use",
+        "volume": 1.0,
+        "pitch": 1.12
+      }
     ]
   },
   "anvil.beat": {
     "subtitle": "subtitles.aof_industry.anvil.beat",
     "sounds": [
-      "aof_industry:anvil_beat"
+      {
+        "name": "minecraft:block/campfire/crackle1",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/campfire/crackle2",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/campfire/crackle3",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/campfire/crackle4",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/campfire/crackle5",
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/campfire/crackle6",
+        "volume": 0.6
+      }
     ]
   },
   "anvil.done": {
     "subtitle": "subtitles.aof_industry.anvil.done",
     "sounds": [
-      "aof_industry:anvil_done"
+      {
+        "name": "minecraft:random/anvil_land",
+        "volume": 0.45,
+        "pitch": 1.3
+      }
     ]
   }
 }
