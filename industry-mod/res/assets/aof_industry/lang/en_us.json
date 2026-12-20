@@ -138,5 +138,5 @@
   "jei.aof_industry.hammering": "Artificer's Anvil",
   "jei.aof_industry.strikes": "6 strikes, 3 on the beat",
   "block.aof_industry.hand_crank": "Hand Crank",
-  "jei.aof_industry.info.hand_crank": "Place it on a Mechanical Press and hold right-click to turn it. While you turn it, the press works at three-quarters of its normal speed and burns no fuel. Turning it makes you a little hungry. The face it's on must let things in (see the Artificer's Wrench)."
+  "jei.aof_industry.info.hand_crank": "Place it on top of a Mechanical Press and hold right-click to turn it. While you turn it, the press works at three-quarters of its normal speed and burns no fuel. Turning it makes you a little hungry. The top of the press must let things in (see the Artificer's Wrench)."
 }

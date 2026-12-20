@@ -6,7 +6,7 @@ TEX = {"panel": f"{M}:block/machine_panel", "panel2": f"{M}:block/machine_panel_
        "gear": f"{M}:block/machine_gear",
        # the redesigned press (owner, 19 Dec 22:02; tools/industry_art/stage1/press_art.py)
        "trim": f"{M}:block/press_trim", "post": f"{M}:block/press_post", "beam": f"{M}:block/press_beam",
-       "base": f"{M}:block/press_base", "wheel": f"{M}:block/press_wheel"}
+       "base": f"{M}:block/press_base", "plate": f"{M}:block/press_plate", "platen": f"{M}:block/press_platen"}
 
 SMELTER = [
     (0, 0, 0, 16, 2, 16, "band", "band", "band"),
@@ -20,40 +20,35 @@ SMELTER = [
     (0, 2, 0, 2, 12, 2, "brass", "brass", "brass"),          # fourth corner post (hidden in the approved view)
 ]
 SMELTER_GEAR = [(15, 3, 4, 16, 11, 12, None, None, "gear")]
-# The Mechanical Press, redesigned (owner, 19 Dec 22:02): an open four-post press. A deep brown base with a brass
-# rim; a stepped steel bed; four steel posts with brass collars; dark iron beams with brass tops round the top; a
-# crossbar carrying the screw; side rails a Hand Crank can sit on; brass knobs on the corners.
+# The Mechanical Press, redesigned (owner, 19 Dec 22:09, from his concept render; inspiration, not a copy): an open
+# four-post press. A dark slate base with a copper strip and a grey platform; a stepped steel bed; four light steel
+# posts on copper feet, with copper collars and dark caps; dark beams front and back, copper beams along the sides with
+# rivets, a grey top plate and a copper hub where the screw comes through. The Hand Crank sits on top of it.
 POSTS = [(x, z) for x in (1, 13) for z in (1, 13)]
 PRESS = [
-    (0, 0, 0, 16, 2.5, 16, "base", "base", "base"),                      # base
-    (0, 2.5, 0, 16, 3, 1, "trim", "trim", "trim"),                       # brass rim round the base's top edge
-    (0, 2.5, 15, 16, 3, 16, "trim", "trim", "trim"),
-    (0, 2.5, 1, 1, 3, 15, "trim", "trim", "trim"),
-    (15, 2.5, 1, 16, 3, 15, "trim", "trim", "trim"),
-    (3, 2.5, 3, 13, 4, 13, "post", "post", "post"),                      # bed, lower step
-    (4, 4, 4, 12, 5, 12, "beam", "post", "post"),                        # bed, the die face
-    *[(x, 3, z, x + 2, 13, z + 2, "post", "post", "post") for x, z in POSTS],
-    *[(x - 0.5, 3, z - 0.5, x + 2.5, 4.5, z + 2.5, "trim", "trim", "trim") for x, z in POSTS],     # foot collars
-    *[(x - 0.5, 11.5, z - 0.5, x + 2.5, 13, z + 2.5, "trim", "trim", "trim") for x, z in POSTS],  # head collars
-    (0, 13, 0, 16, 15.5, 3, "beam", "beam", "beam"),                     # front beam
-    (0, 13, 13, 16, 15.5, 16, "beam", "beam", "beam"),                   # back beam
-    (0, 13, 3, 3, 15.5, 13, "beam", "beam", "beam"),                     # left beam
-    (13, 13, 3, 16, 15.5, 13, "beam", "beam", "beam"),                   # right beam
-    (0, 15.5, 0, 16, 16, 3, "trim", "trim", "trim"),                     # thin brass caps on the beams
-    (0, 15.5, 13, 16, 16, 16, "trim", "trim", "trim"),
-    (0, 15.5, 3, 3, 16, 13, "trim", "trim", "trim"),
-    (13, 15.5, 3, 16, 16, 13, "trim", "trim", "trim"),
-    (3, 13.5, 6.5, 13, 15.5, 9.5, "beam", "beam", "beam"),               # crossbar under the screw
-    (6, 15.5, 6, 10, 16, 10, "trim", "trim", "trim"),                    # brass boss where the screw comes through
-    (0, 7.5, 3, 1, 8.5, 13, "post", "post", "post"),                     # tie rods (a Hand Crank sits on one)
-    (15, 7.5, 3, 16, 8.5, 13, "post", "post", "post"),
-    *[(x + 0.25, 16, z + 0.25, x + 1.75, 17, z + 1.75, "trim", "trim", "trim") for x, z in POSTS],  # corner knobs
+    (0, 0, 0, 16, 1.5, 16, "base", "base", "base"),                      # base
+    (0, 1.5, 0, 16, 2, 16, "trim", "trim", "trim"),                      # copper strip
+    (0.5, 2, 0.5, 15.5, 3, 15.5, "plate", "plate", "plate"),             # platform
+    (2.5, 3, 2.5, 13.5, 3.5, 13.5, "post", "post", "post"),              # bed: outer step
+    (3.5, 3.5, 3.5, 12.5, 4, 12.5, "beam", "beam", "beam"),              # bed: dark frame
+    (4.5, 4, 4.5, 11.5, 4.5, 11.5, "post", "post", "post"),              # bed: the die face
+    *[(x - 0.5, 3, z - 0.5, x + 2.5, 4.5, z + 2.5, "trim", "trim", "trim") for x, z in POSTS],     # copper feet
+    *[(x, 4.5, z, x + 2, 12.5, z + 2, "post", "post", "post") for x, z in POSTS],                 # posts
+    *[(x - 0.5, 12.5, z - 0.5, x + 2.5, 13.5, z + 2.5, "trim", "trim", "trim") for x, z in POSTS],  # collars
+    *[(x - 0.5, 13.5, z - 0.5, x + 2.5, 15, z + 2.5, "beam", "beam", "beam") for x, z in POSTS],    # caps
+    (2.5, 13.5, 1, 13.5, 15, 3, "beam", "beam", "beam"),                 # back beam
+    (2.5, 13.5, 13, 13.5, 15, 15, "beam", "beam", "beam"),               # front beam
+    (0.5, 15, 0.5, 3.5, 16, 15.5, "trim", "trim", "trim"),               # copper side beams
+    (12.5, 15, 0.5, 15.5, 16, 15.5, "trim", "trim", "trim"),
+    (3.5, 15, 3, 12.5, 15.5, 13, "plate", "plate", "plate"),             # top plate
+    (5.5, 15.5, 5.5, 10.5, 16, 10.5, "trim", "trim", "trim"),            # copper hub
+    *[(x + 0.5, 16, z + 0.5, x + 1.5, 16.5, z + 1.5, "trim", "trim", "trim") for x, z in POSTS],   # rivets
 ]
-PRESS_HEAD = [(7, 10, 7, 9, 13.5, 9, "post", "post", "post"),         # screw rod: rides up into the crossbar
-              (4, 9, 4, 12, 10, 12, "post", "post", "post"),          # platen
-              (5, 8, 5, 11, 9, 11, "beam", "beam", "beam")]           # the striking face; the renderer lowers it all
-PRESS_WHEEL = [(7, 16, 7, 9, 18.5, 9, "post", "post", "post"),        # spindle up through the boss
-               (5.5, 18.5, 5.5, 10.5, 20, 10.5, "wheel", "wheel", "wheel")]  # hand-wheel   # hand-wheel: turns while the press works
+PRESS_HEAD = [(7, 10.5, 7, 9, 15, 9, "post", "post", "post"),         # screw: rides up into the top plate
+              (6, 9.5, 6, 10, 10.5, 10, "trim", "trim", "trim"),      # copper block on the screw
+              (3, 8, 3, 13, 9.5, 13, "plate", "platen", "plate"),     # platen, brass bolts on its front
+              (3.5, 7.5, 3.5, 12.5, 8, 12.5, "beam", "beam", "beam")] # its striking face; the renderer lowers it all
+PRESS_WHEEL = [(6.75, 16, 6.75, 9.25, 16.75, 9.25, "post", "post", "post")]   # the nut: turns while the press works
 
 def elements(parts, front_key="front"):
     out = []

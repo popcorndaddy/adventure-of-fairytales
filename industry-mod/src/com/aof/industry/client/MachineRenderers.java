@@ -65,7 +65,7 @@ public final class MachineRenderers {
             if (!item.isEmpty()) {
                 boolean squashed = mo.pressing(pt);
                 pose.pushPose();
-                pose.translate(8 / 16.0, 5 / 16.0 + 0.002, 8 / 16.0);
+                pose.translate(8 / 16.0, 4.5 / 16.0 + 0.002, 8 / 16.0);
                 pose.mulPose(Axis.XP.rotationDegrees(90));
                 float sc = 0.42f;
                 if (squashed) pose.scale(sc * 1.18f, sc * 1.18f, sc * 0.35f); else pose.scale(sc, sc, sc);

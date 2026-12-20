@@ -1,149 +1,74 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "crank": "aof_industry:block/hand_crank",
-    "particle": "aof_industry:block/hand_crank"
+    "beam": "aof_industry:block/press_beam",
+    "post": "aof_industry:block/press_post",
+    "trim": "aof_industry:block/press_trim",
+    "wood": "aof_industry:block/press_wood",
+    "particle": "aof_industry:block/press_wood"
   },
   "elements": [
     {
       "from": [
         7,
         7,
-        11.5
+        12.5
       ],
       "to": [
         9,
-        15,
-        12.5
+        14.5,
+        13.5
       ],
       "faces": {
         "north": {
-          "texture": "#crank",
-          "uv": [
-            0,
-            6,
-            8,
-            8
-          ],
-          "rotation": 90
+          "texture": "#trim"
         },
         "south": {
-          "texture": "#crank",
-          "uv": [
-            0,
-            6,
-            8,
-            8
-          ],
-          "rotation": 90
+          "texture": "#trim"
         },
         "east": {
-          "texture": "#crank",
-          "uv": [
-            0,
-            7,
-            8,
-            8
-          ],
-          "rotation": 90
+          "texture": "#trim"
         },
         "west": {
-          "texture": "#crank",
-          "uv": [
-            0,
-            7,
-            8,
-            8
-          ],
-          "rotation": 90
+          "texture": "#trim"
         },
         "up": {
-          "texture": "#crank",
-          "uv": [
-            0,
-            6,
-            2,
-            7
-          ]
+          "texture": "#trim"
         },
         "down": {
-          "texture": "#crank",
-          "uv": [
-            0,
-            6,
-            2,
-            7
-          ]
+          "texture": "#trim"
         }
       }
     },
     {
       "from": [
         7,
-        13,
-        6.5
+        12.5,
+        9
       ],
       "to": [
         9,
-        15,
-        11.5
+        14.5,
+        12.5
       ],
       "faces": {
         "north": {
-          "texture": "#crank",
-          "uv": [
-            12,
-            8,
-            14,
-            10
-          ]
+          "texture": "#wood"
         },
         "south": {
-          "texture": "#crank",
-          "uv": [
-            12,
-            8,
-            14,
-            10
-          ]
+          "texture": "#wood"
         },
         "east": {
-          "texture": "#crank",
-          "uv": [
-            0,
-            8,
-            2,
-            13
-          ],
-          "rotation": 90
+          "texture": "#wood"
         },
         "west": {
-          "texture": "#crank",
-          "uv": [
-            0,
-            8,
-            2,
-            13
-          ],
-          "rotation": 90
+          "texture": "#wood"
         },
         "up": {
-          "texture": "#crank",
-          "uv": [
-            0,
-            8,
-            2,
-            13
-          ]
+          "texture": "#wood"
         },
         "down": {
-          "texture": "#crank",
-          "uv": [
-            0,
-            8,
-            2,
-            13
-          ]
+          "texture": "#wood"
         }
       }
     }

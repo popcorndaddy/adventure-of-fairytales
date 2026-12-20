@@ -1,50 +1,49 @@
-"""Preview of the redesigned Mechanical Press: each tier at rest, the platen down on an iron ingot, and a GIF of the
-Hand Crank turning continuously on the press's side rail (anim/CrankMotion: spin up, steady, coast down). Study only."""
+"""Preview of the redesigned Mechanical Press with the Hand Crank on top, rendered depth-correct from the real model
+files (tools/industry_art/zview): each tier, the platen down, and a GIF of the crank held and let go (anim/CrankMotion)
+with the platen working. Study only.  python3 press_preview.py <assets/aof_industry> <vanilla assets> <out dir>"""
 import math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '..', 'v6'))
+sys.path.insert(0, os.path.join(HERE, '..', 'zview'))
 from PIL import Image, ImageDraw
-import blockview as bv
-from modelview import parts_of
-from crank_preview import crank_parts
+import zview as Z
 
-ROOT = sys.argv[1]; OUT = sys.argv[2]
-M = lambda n: os.path.join(ROOT, 'models/block', n + '.json')
-key = lambda q: (q[0][0] + q[1][0]) / 2 + (q[0][2] + q[1][2]) / 2 + (q[0][1] + q[1][1]) / 2
+A, VAN, OUT = sys.argv[1:4]
+MODELS = os.path.join(A, 'models')
+ROOTS = {'aof_industry': os.path.join(A, 'textures'), 'minecraft': os.path.join(VAN, 'textures')}
+m = lambda n: os.path.join(MODELS, 'block', n + '.json')
 
-def press(tier='', drop=0.0):
-    name = (tier + '_' if tier else '') + 'mechanical_press'
-    body = parts_of(M(name), ROOT)
-    head = [((lo[0], lo[1] - drop, lo[2]), (hi[0], hi[1] - drop, hi[2]), fm, r) for lo, hi, fm, r in parts_of(M('mechanical_press_head'), ROOT)]
-    wheel = parts_of(M('mechanical_press_wheel'), ROOT)
-    return body + head + wheel
+def up_above(p):   # the crank's blockstate for facing=up (x 270), in the block above the press
+    x, y, z = p
+    return (x, 16 - z + 16, y)
 
-def draw(parts, s=14, size=520):
-    im = Image.new('RGBA', (size, size), (139, 139, 139, 255))
-    for p in sorted(parts, key=key):
-        im.alpha_composite(bv.render([p], s=s, size=size))
-    return im
+def scene(tier='', drop=0.0, crank=None, nut=0.0, size=(560, 600)):
+    sc = Z.Scene(ROOTS, scale=17, size=size, centre=(8, 12, 8))
+    sc.model(m((tier + '_' if tier else '') + 'mechanical_press'), MODELS)
+    sc.model(m('mechanical_press_head'), MODELS, move=Z.shift(dy=-drop))
+    sc.model(m('mechanical_press_wheel'), MODELS, move=Z.rot_y(nut))
+    if crank is not None:
+        sc.model(m('hand_crank'), MODELS, move=up_above)
+        sc.model(m('hand_crank_arm'), MODELS, move=Z.chain(Z.rot_z(-crank), up_above))
+    return sc.image()
 
-def label(im, t):
-    ImageDraw.Draw(im).text((12, 10), t, fill=(25, 25, 25)); return im
+def label(im, t): ImageDraw.Draw(im).text((12, 10), t, fill=(25, 25, 25)); return im
 
-tiers = [('', 'Mechanical Press'), ('iron', 'Iron-bound'), ('emberbrass', 'Emberbrass'), ('moonsilver', 'Moonsilver')]
-sheet = Image.new('RGBA', (520 * 3, 520 * 2), (139, 139, 139, 255))
-for i, (t, n) in enumerate(tiers):
-    sheet.alpha_composite(label(draw(press(t)), n), ((i % 3) * 520, (i // 3) * 520))
-sheet.alpha_composite(label(draw(press('', 3)), 'Platen down (pressing)'), (520, 520))
-# crank on the right rail: rail centre y 8, z 8; blockview's +x side is the press's right as you face it
-def crank_on(angle): return [((lo[0], lo[1], lo[2]), hi, fm, r) for lo, hi, fm, r in crank_parts(angle)]
-sheet.alpha_composite(label(draw(press() + crank_on(30)), 'With a Hand Crank'), (1040, 520))
+cells = [label(scene(t, crank=40), n) for t, n in (('', 'Mechanical Press'), ('iron', 'Iron-bound'), ('emberbrass', 'Emberbrass'), ('moonsilver', 'Moonsilver'))]
+cells.append(label(scene('', drop=3, crank=40), 'Platen down (pressing)'))
+cells.append(label(scene(''), 'Without a crank'))
+W, H = cells[0].size
+sheet = Image.new('RGB', (W * 3, H * 2), (139, 139, 139))
+for i, c in enumerate(cells): sheet.paste(c, ((i % 3) * W, (i // 3) * H))
 sheet.save(os.path.join(OUT, 'press_redesign.png'))
 
-def speed_next(v, held):   # anim/CrankMotion.next
+def nxt(v, held):   # anim/CrankMotion.next
     if held: return min(18, v + 1.5 + v * 0.5)
     s = v * 0.72 - 0.3; return s if s > 0 else 0
 frames, v, ang = [], 0.0, 0.0
-base = press()
-for t in range(70):                      # held for 50 ticks, then let go; one frame a tick
-    v = speed_next(v, t < 50); ang += v
-    frames.append(draw(base + crank_on(ang), s=12, size=440).convert('RGB'))
+for t in range(64):                        # held 44 ticks, then let go; the platen strokes once a second while turned
+    v = nxt(v, t < 44); ang += v
+    k = (t % 20) / 20.0
+    drop = 3 * math.sin(math.pi * min(1, k / 0.6)) if t < 48 else 0
+    frames.append(scene('', drop=drop, crank=ang, nut=ang * 0.5, size=(420, 460)))
 frames[0].save(os.path.join(OUT, 'crank_spin.gif'), save_all=True, append_images=frames[1:], duration=50, loop=0)
 print('ok')

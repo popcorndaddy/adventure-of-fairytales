@@ -60,3 +60,13 @@ Install on the PC needs Colten's go-ahead (game closed, keep 1.4.0 in the Recycl
   crate files and rewrites the language file. Only the press files were written from it (filtered writer). Fix or
   retire it before using it again.
 - Owner (22:06): other outdated blocks get remade later, once the mod is finished; only the press for now.
+
+## Update, 19 Dec 22:20: press from the owner's concept render, crank on top
+- Press parts rebuilt from Colten's second concept (slate base with a copper strip, grey platform, stepped bed, steel
+  posts on copper feet with copper collars and dark caps, copper side beams with rivets, grey top plate, copper hub;
+  a wide platen with brass bolts hung from the screw; a nut that turns while it works). Textures: press_art.py
+  (press_trim/post/beam/plate/platen/base/wood); the old press_wheel and hand_crank textures are deleted.
+- The Hand Crank sits on top of the press (owner): same block, restyled in the press's textures (copper arm, steel
+  hub, wooden handle). Any face still works for other machines later.
+- New preview renderer `tools/industry_art/zview/zview.py`: reads the real model JSON, depth per pixel, Minecraft's
+  face shading. The old box-sorting previews drew posts over beams wrongly; use zview for model previews from now on.
