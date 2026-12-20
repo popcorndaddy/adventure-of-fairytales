@@ -15,15 +15,15 @@ import math
 import numpy as np
 
 SH = np.array([0.0, 7.0])          # shoulder pivot (reach out, height) in pixels
-UPPER, FORE, HAND = 8.0, 8.0, 3.5
+UPPER, FORE, HAND = 9.0, 9.0, 4.5
 
 def ease(t): return t * t * (3 - 2 * t)                                    # smoothstep in-out
 def ease_out_back(t, k=1.6): t -= 1; return 1 + t * t * ((k + 1) * t + k)   # overshoots then settles
 def seg(t, a, b): return min(1.0, max(0.0, (t - a) / (b - a)))
 def lerp(a, b, k): return a + (b - a) * k
 
-REST, BACK, BACK_DOWN, LIFT, FRONT_DOWN = (7.5, 12.5), (10.0, 14.0), (12.0, 15.5), (10.0, 17.0), (12.0, 9.5)
-OPEN, WIDE, SHUT = 22.0, 30.0, 3.0
+REST, BACK, BACK_DOWN, LIFT, FRONT_DOWN = (7.5, 14.5), (10.0, 18.0), (11.0, 19.0), (10.0, 21.0), (12.0, 14.0)
+OPEN, WIDE, SHUT = 18.0, 40.0, 0.0
 
 def target(t):
     """(yaw degrees, wrist point (out, up), finger opening degrees, holding?) at tick t of the cycle."""
@@ -37,8 +37,8 @@ def target(t):
     elif t < 35:
         k = seg(t, 25, 35); yaw = lerp(180, 365, ease(k)); hand = (lerp(LIFT[0], FRONT_DOWN[0], ease(k) * .4), lerp(LIFT[1], FRONT_DOWN[1] + 4, ease(k)) + 1.5 * math.sin(k * math.pi)); fing = SHUT
     elif t < 37: k = ease(seg(t, 35, 37)); yaw = lerp(365, 360, k); hand = (lerp(lerp(LIFT[0], FRONT_DOWN[0], .4), FRONT_DOWN[0], k), lerp(FRONT_DOWN[1] + 4, FRONT_DOWN[1], k)); fing = SHUT
-    elif t < 39: k = seg(t, 37, 39); yaw = 360; hand = FRONT_DOWN; fing = lerp(SHUT, OPEN + 3, ease(k))
-    else: k = ease(seg(t, 39, 42)); yaw = 360; hand = (lerp(FRONT_DOWN[0], REST[0], k), lerp(FRONT_DOWN[1], REST[1], k)); fing = lerp(OPEN + 3, OPEN, k)
+    elif t < 39: k = seg(t, 37, 39); yaw = 360; hand = FRONT_DOWN; fing = lerp(SHUT, OPEN + 10, ease(k))
+    else: k = ease(seg(t, 39, 42)); yaw = 360; hand = (lerp(FRONT_DOWN[0], REST[0], k), lerp(FRONT_DOWN[1], REST[1], k)); fing = lerp(OPEN + 10, OPEN, k)
     return yaw % 360, hand, fing, 21 <= t < 38
 
 def joints(hand):

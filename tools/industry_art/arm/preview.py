@@ -11,6 +11,8 @@ R = {'aof_industry': A + '/textures', 'minecraft': VAN}
 
 def Rx(d):
     a = math.radians(d); c, s = math.cos(a), math.sin(a); return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
+def Rz(d):
+    a = math.radians(d); c, s = math.cos(a), math.sin(a); return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
 def Ry(d):
     a = math.radians(d); c, s = math.cos(a), math.sin(a); return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
 def box(s, M, o, lo, hi, tex, full=False):
@@ -54,27 +56,28 @@ def draw_arm(s, at, p, T, item=None):
     box(s, F, E, (-1.25, -1.25, -arm.FORE), (1.25, 1.25, 0.5), T['bronze'])
     W = E + F @ np.array([0, 0, -arm.FORE])
     box(s, Y, W, (-1.75, -1.75, -1.75), (1.75, 0.75, 1.75), T['iron'])
-    for side in (-1, 1):
-        G = Y @ Rx(side * p['fingers'] / 2)
-        box(s, G, W + Y @ np.array([0, -1.75, side * 0.75]), (-1, -arm.HAND, -0.5), (1, 0, 0.5), T['iron'])
-        box(s, G, W + Y @ np.array([0, -1.75, side * 0.75]), (-1, -arm.HAND - 0.8, -0.5 - side * 0.6), (1, -arm.HAND, 0.5 - side * 0.6), T['iron'])   # a tip turned in
+    for side in (-1, 1):                                                              # the claw: two jaws that swing apart sideways
+        G = Y @ Rz(-side * p['fingers'])
+        pin = W + Y @ np.array([side * 1.1, -1.75, 0])
+        box(s, G, pin, (-0.6 if side > 0 else -0.6, -arm.HAND, -1.1), (0.6, 0, 1.1), T['iron'])
+        box(s, G, pin, (-0.6 - side * 1.3, -arm.HAND - 1.2, -1.1), (0.6 - side * 0.2, -arm.HAND, 1.1), T['bronze'])   # bronze tip, turned in
     if item is not None and p['holding']:
-        c = W + Y @ np.array([0, -arm.HAND + 0.4, 0]); k = 3.2; d = Y @ np.array([k, 0, 0]); u = np.array([0, k, 0])
+        c = W + Y @ np.array([0, -1.75 - arm.HAND - 0.2, 0]); k = 2.4; d = Y @ np.array([0, 0, k]); u = np.array([0, k, 0])
         s.face((c - d + u, c + d + u, c - d - u), item, (0, 0, 16, 16), 0, 1.0); s.face((c + d + u, c - d + u, c + d - u), item, (0, 0, 16, 16), 0, 1.0)
 
 def cube(s, lo, hi, tex, top=None):
     for f in ('up', 'north', 'east', 'south', 'west'):
         a = [v % 16 for v in lo]; s.face(corners(f, lo, hi), top if f == 'up' and top is not None else tex, default_uv(f, a, [a[i] + hi[i] - lo[i] for i in range(3)]), 0, {'up': 1, 'north': .8, 'south': .8, 'east': .6, 'west': .6}[f])
 
-def frame(t, size=(560, 460), scale=11):
-    s = Scene(R, scale, size, (8, 10, 8), 38, 24)
+def frame(t, size=(560, 460), scale=11, centre=(8, 10, 8), yaw=38, barrel=True):
+    s = Scene(R, scale, size, centre, yaw, 24)
     T = {k: s.tex(v) for k, v in dict(iron='aof_industry:block/transfer_arm_iron', bronze='aof_industry:block/transfer_arm_bronze',
                                          gear='aof_industry:block/transfer_arm_gear', belt_frame='aof_industry:block/conveyor_frame').items()}
-    cube(s, (1, 0, 17), (15, 14, 31), s.tex('minecraft:block/barrel_side'), s.tex('minecraft:block/barrel_top'))    # what it takes from, behind
+    if barrel: cube(s, (1, 0, 17), (15, 14, 31), s.tex('minecraft:block/barrel_side'), s.tex('minecraft:block/barrel_top'))    # what it takes from, behind
     cube(s, (0, 0, -16), (16, 6, 0), T['belt_frame'], s.tex('aof_industry:block/conveyor_belt'))                          # stand-in for a belt in front
     cube(s, (-16, -16, -16), (32, 0, 32), s.tex('minecraft:block/stone'))
     p = arm.pose(t); draw_arm(s, (0, 0, 0), p, T, s.tex('minecraft:item/raw_iron'))
-    if t >= 38: c = (8, 7, -8); k = 3.2; s.face(((c[0] - k, c[1] + 2 * k, c[2]), (c[0] + k, c[1] + 2 * k, c[2]), (c[0] - k, c[1], c[2])), s.tex('minecraft:item/raw_iron'), (0, 0, 16, 16), 0, 1)
+    if t >= 38.5: c = (8, 7, -8); k = 3.2; s.face(((c[0] - k, c[1] + 2 * k, c[2]), (c[0] + k, c[1] + 2 * k, c[2]), (c[0] - k, c[1], c[2])), s.tex('minecraft:item/raw_iron'), (0, 0, 16, 16), 0, 1)
     return s.image()
 
 if __name__ == '__main__':
@@ -86,3 +89,7 @@ if __name__ == '__main__':
     for i, t in enumerate(picks):
         im = frame(t).resize((w, int(w * 460 / 560))); sheet.paste(im, ((i % cols) * w, (i // cols) * h)); d.text(((i % cols) * w + 6, (i // cols) * h + 4), f"tick {t}", fill=(20, 20, 20))
     sheet.save(OUT + '/transfer_arm_sheet.png')
+    # the claw up close from the front as it comes down, lets go and opens wide (ticks 32-42, then 0-6), slowed to half speed
+    ts = [t / 4 for t in range(128, 168)] + [t / 4 for t in range(0, 24)]
+    cl = [frame(t, (420, 360), 20, (8, 12, -3), 30, barrel=False).convert('RGB').quantize(128) for t in ts]
+    cl[0].save(OUT + '/transfer_arm_claw.gif', save_all=True, append_images=cl[1:], duration=25, loop=0)
