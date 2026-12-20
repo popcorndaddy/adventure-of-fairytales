@@ -43,6 +43,7 @@ Field Guide entries, Jade lines, selftest steps.
 1. **Size:** eleven species is a lot for one phase. Split phase 3 into three batches, each built, tested and shown
    before the next? Proposed: (a) Overworld: Bloom, Glow, Frost, Gale and Thunder; (b) Nether and dark: Cinder, Ember,
    Grave, Echo; (c) Moon and Rime, comfort's rare combinations and swarms.
+   **Answer (20 Dec): "Three batches".**
 2. **Flowers:** Frost Bloom, Emberbell, Moonpetal and Echo Bloom are phase 4 in the bible, but their bees need them.
    Bring each flower in with its bee?
 3. **Hints for special crosses:** the bible shows them as journal silhouettes. With the journal on hold, put the hint
