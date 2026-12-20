@@ -83,6 +83,92 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         return new com.aof.industry.power.PowerReading(fuelLeft(), fuelFull(), drive == Drive.FIRE ? rate * 20 : 0, each, s);
     }
 
+    // ---- by hand (owner, 20 Dec: "i dont like always having a UI system ... interact with things naturally in the world") ----
+    /** Slots an ingredient goes in. */
+    protected java.util.List<Integer> inputSlots() {
+        java.util.List<Integer> out = new java.util.ArrayList<>();
+        for (int i : getSlotsForFace(Direction.UP)) if (!isFuelSlot(i) && !isOutputSlot(i)) out.add(i);
+        return out;
+    }
+    /**
+     * Right-click: an ingredient goes in one a click; fuel goes in all at once; an upgrade is fitted one a click. An empty hand takes
+     * what's been made, or else the ingredients back; sneaking with an empty hand takes the upgrades off, then the fuel.
+     */
+    public net.minecraft.world.InteractionResult handUse(net.minecraft.world.entity.player.Player p, net.minecraft.world.InteractionHand hand) {
+        ItemStack held = p.getItemInHand(hand); boolean client = level == null || level.isClientSide;
+        var done = net.minecraft.world.InteractionResult.sidedSuccess(client);
+        if (held.isEmpty()) {
+            if (hand != net.minecraft.world.InteractionHand.MAIN_HAND) return net.minecraft.world.InteractionResult.PASS;
+            java.util.List<Integer> order = new java.util.ArrayList<>();
+            if (p.isShiftKeyDown()) { for (Upgrade u : Upgrade.values()) if (upgradeSlot(u) >= 0) order.add(0, upgradeSlot(u)); if (fuelSlot() >= 0) order.add(fuelSlot()); }
+            else { for (int o : outputSlots()) order.add(o); var in = inputSlots(); java.util.Collections.reverse(in); order.addAll(in); }
+            for (int i : order) {
+                if (items.get(i).isEmpty()) continue;
+                if (!client) { ItemStack s = items.get(i); items.set(i, ItemStack.EMPTY); p.getInventory().placeItemBackInInventory(s); setChanged(); syncToClients(); pling(0.6f); }
+                return done;
+            }
+            return net.minecraft.world.InteractionResult.PASS;
+        }
+        for (Upgrade u : Upgrade.values()) if (upgradeSlot(u) >= 0 && u.is(held)) {
+            int s = upgradeSlot(u);
+            if (!client) {
+                if (items.get(s).getCount() < u.max) { items.set(s, held.copyWithCount(items.get(s).getCount() + 1)); if (!p.getAbilities().instabuild) held.shrink(1); setChanged(); pling(1.1f); }
+                p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.aof_industry.press.upgrade", u.item().getDescription(), items.get(s).getCount(), u.max), true);
+            }
+            return done;
+        }
+        if (goesWithInputs(held)) {
+            int to = -1;
+            for (int i : inputSlots()) {
+                ItemStack in = items.get(i);
+                if (!canPlaceItem(i, held) || !canPlaceItemThroughFace(i, held, Direction.UP)) continue;
+                if (!in.isEmpty() && ItemStack.isSameItemSameTags(in, held) && in.getCount() < Math.min(in.getMaxStackSize(), getMaxStackSize())) { to = i; break; }
+                if (in.isEmpty() && to < 0) to = i;
+            }
+            if (to >= 0) {
+                if (!client) { ItemStack in = items.get(to); items.set(to, held.copyWithCount(in.getCount() + 1)); if (!p.getAbilities().instabuild) held.shrink(1); setChanged(); syncToClients(); pling(0.9f); }
+                return done;
+            }
+        }
+        int f = fuelSlot();
+        if (f >= 0 && burnTime(held) > 0 && canPlaceItem(f, held)) {
+            ItemStack in = items.get(f);
+            if (in.isEmpty() || ItemStack.isSameItemSameTags(in, held)) {
+                int n = Math.min(held.getCount(), held.getMaxStackSize() - in.getCount());
+                if (n > 0 && !client) { items.set(f, held.copyWithCount(in.getCount() + n)); if (!p.getAbilities().instabuild) held.shrink(n); setChanged(); syncToClients(); level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.GRAVEL_PLACE, net.minecraft.sounds.SoundSource.BLOCKS, 0.7f, 0.8f); }
+                if (n > 0) return done;
+            }
+        }
+        return goesWithInputs(held) ? net.minecraft.world.InteractionResult.CONSUME : net.minecraft.world.InteractionResult.PASS;
+    }
+    private void pling(float pitch) { level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.ITEM_FRAME_ADD_ITEM, net.minecraft.sounds.SoundSource.BLOCKS, 0.6f, pitch); }
+
+    /** Owner, 20 Dec: what a machine makes doesn't wait in it. A belt, pipe or container touching it takes it; with none, it pops out of
+     *  the front. If one is there but full, it waits for it. */
+    protected void eject(int slot) {
+        ItemStack s = items.get(slot); boolean waiting = false;
+        for (Direction d : Direction.values()) {
+            if (d == Direction.UP || s.isEmpty()) continue;
+            var be = level.getBlockEntity(worldPosition.relative(d));
+            if (be instanceof com.aof.industry.conveyor.ConveyorBlockEntity belt) { waiting = true; if (belt.put(s, false)) s = ItemStack.EMPTY; }
+            else if (be instanceof com.aof.industry.pipe.ItemPipeBlockEntity pipe) { waiting |= pipe.joined(d.getOpposite()); s = pipe.accept(s, d.getOpposite(), true); }
+            else if (d == Direction.DOWN && be != null && !(be instanceof MachineBlockEntity)) {
+                var h = be.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER, Direction.UP).orElse(null);
+                if (h != null) { waiting = true; s = net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(h, s, false); }
+            }
+        }
+        if (!s.isEmpty() && !waiting) {
+            Direction f = getBlockState().getValue(MachineBlock.FACING);
+            var e = new net.minecraft.world.entity.item.ItemEntity(level, worldPosition.getX() + 0.5 + f.getStepX() * 0.45, worldPosition.getY() + 0.4, worldPosition.getZ() + 0.5 + f.getStepZ() * 0.45, s,
+                    f.getStepX() * 0.08, 0.15, f.getStepZ() * 0.08);
+            e.setDefaultPickUpDelay(); level.addFreshEntity(e); s = ItemStack.EMPTY;
+            level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.ITEM_PICKUP, net.minecraft.sounds.SoundSource.BLOCKS, 0.4f, 0.8f);
+        }
+        if (s.getCount() != items.get(slot).getCount() || s.isEmpty()) { items.set(slot, s); setChanged(); syncToClients(); }
+    }
+    /** No screens on our machines. */
+    @Override protected final net.minecraft.world.inventory.AbstractContainerMenu createMenu(int id, net.minecraft.world.entity.player.Inventory inv) { return null; }
+
     public int upgrades(Upgrade u) {
         int s = upgradeSlot(u);
         if (s < 0) return 0;

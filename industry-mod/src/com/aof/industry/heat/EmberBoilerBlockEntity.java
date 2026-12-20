@@ -35,11 +35,6 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
     private final java.util.Map<BlockPos, Long> lastWork = new java.util.HashMap<>();
     private static final int COOL_TICKS = 40;
 
-    public final ContainerData data = new ContainerData() {
-        @Override public int get(int i) { return switch (i) { case 0 -> burnPermille(); case 1 -> heating; case 2 -> machines.size(); default -> 0; }; }
-        @Override public void set(int i, int v) {}
-        @Override public int getCount() { return 3; }
-    };
 
     public EmberBoilerBlockEntity(BlockPos pos, BlockState state) { super(Registry.EMBER_BOILER_BE.get(), pos, state, SIZE); }
 
@@ -139,5 +134,4 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
     @Override public boolean canPlaceItemThroughFace(int i, ItemStack s, Direction d) { return i == FUEL && burnTime(s) > 0; }
     @Override public boolean canTakeItemThroughFace(int i, ItemStack s, Direction d) { return i == FUEL && burnTime(s) <= 0; }
     @Override protected Component getDefaultName() { return getBlockState().getBlock().getName(); }
-    @Override protected AbstractContainerMenu createMenu(int id, Inventory inv) { return new BoilerMenu(id, inv, this, data); }
 }

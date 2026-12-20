@@ -80,9 +80,7 @@ public class MachineBlock extends BaseEntityBlock {
 
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity be && player instanceof ServerPlayer sp)
-            NetworkHooks.openScreen(sp, be, pos);
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return level.getBlockEntity(pos) instanceof MachineBlockEntity be ? be.handUse(player, hand) : InteractionResult.PASS;
     }
 
     @Override

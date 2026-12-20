@@ -24,7 +24,6 @@ public final class SifterBlockEntity extends OreMachineBlockEntity {
                 : new Job(r.result(), each <= 0 ? ItemStack.EMPTY : n.copyWithCount(each), TIME);
     }
     @Override protected ItemStack[] finish(ItemStack ore) { return SiftingRecipe.find(level, ore).sift(1, ServerConfig.SIFT_NUGGETS.get(), level.random); }
-    @Override protected AbstractContainerMenu createMenu(int id, Inventory inv) { return new OreMenu(Registry.SIFTER_MENU.get(), id, inv, this, data, 2); }
     @Override protected SoundEvent workSound() { return SoundEvents.BRUSH_GRAVEL; }
     @Override protected double[] crumbs() { return new double[]{8, 6}; }
 }

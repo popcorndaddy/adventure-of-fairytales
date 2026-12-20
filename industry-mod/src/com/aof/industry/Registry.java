@@ -3,7 +3,6 @@ package com.aof.industry;
 import com.aof.industry.machine.HearthSmelterBlockEntity;
 import com.aof.industry.machine.MachineBlock;
 import com.aof.industry.machine.MechanicalPressBlockEntity;
-import com.aof.industry.machine.SmelterMenu;
 import com.aof.industry.press.PressingRecipe;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -83,17 +82,12 @@ public final class Registry {
     public static final RegistryObject<BlockEntityType<MechanicalPressBlockEntity>> MECHANICAL_PRESS_BE = BLOCK_ENTITIES.register("mechanical_press",
             () -> BlockEntityType.Builder.of(MechanicalPressBlockEntity::new, MECHANICAL_PRESS.get(), IRON_MECHANICAL_PRESS.get(),
                     EMBERBRASS_MECHANICAL_PRESS.get(), MOONSILVER_MECHANICAL_PRESS.get()).build(null));
-    public static final RegistryObject<MenuType<SmelterMenu>> SMELTER_MENU = MENUS.register("hearth_smelter", () -> IForgeMenuType.create(SmelterMenu::new));
 
     // ---- Chapter 1: the Artificer's Anvil and its hammers ----
     // ---- Stage II, Ch 4: shared heat ----
     public static final RegistryObject<Block> EMBER_BOILER = block("ember_boiler", () -> new MachineBlock(machine(13), () -> Registry.EMBER_BOILER_BE.get()));
     public static final RegistryObject<BlockEntityType<com.aof.industry.heat.EmberBoilerBlockEntity>> EMBER_BOILER_BE = BLOCK_ENTITIES.register("ember_boiler",
             () -> BlockEntityType.Builder.of(com.aof.industry.heat.EmberBoilerBlockEntity::new, EMBER_BOILER.get()).build(null));
-    public static final RegistryObject<MenuType<com.aof.industry.heat.BoilerMenu>> BOILER_MENU = MENUS.register("ember_boiler",
-            () -> IForgeMenuType.create(com.aof.industry.heat.BoilerMenu::new));
-    public static final RegistryObject<MenuType<com.aof.industry.engine.EngineMenu>> ENGINE_MENU = MENUS.register("ember_engine",
-            () -> IForgeMenuType.create(com.aof.industry.engine.EngineMenu::new));
     public static final RegistryObject<Block> HEAT_PIPE = block("brass_heat_pipe", () -> new com.aof.industry.heat.HeatPipeBlock(
             BlockBehaviour.Properties.of().strength(2f, 6f).sound(net.minecraft.world.level.block.SoundType.COPPER).noOcclusion()
                     .lightLevel(s -> s.getValue(com.aof.industry.heat.HeatPipeBlock.HOT) ? 4 : 0)));
@@ -101,14 +95,10 @@ public final class Registry {
     public static final RegistryObject<Block> ALLOY_CRUCIBLE = block("alloy_crucible", () -> new com.aof.industry.crucible.AlloyCrucibleBlock(machine(13), () -> Registry.ALLOY_CRUCIBLE_BE.get()));
     public static final RegistryObject<BlockEntityType<com.aof.industry.crucible.AlloyCrucibleBlockEntity>> ALLOY_CRUCIBLE_BE = BLOCK_ENTITIES.register("alloy_crucible",
             () -> BlockEntityType.Builder.of(com.aof.industry.crucible.AlloyCrucibleBlockEntity::new, ALLOY_CRUCIBLE.get()).build(null));
-    public static final RegistryObject<MenuType<com.aof.industry.crucible.CrucibleMenu>> CRUCIBLE_MENU = MENUS.register("alloy_crucible",
-            () -> IForgeMenuType.create(com.aof.industry.crucible.CrucibleMenu::new));
     // ---- Stage II, Ch 6: more from every ore ----
     public static final RegistryObject<Block> CRUSHER = block("crusher", () -> new com.aof.industry.ore.OreMachineBlock(machine(8), () -> Registry.CRUSHER_BE.get(), com.aof.industry.ore.OreMachineBlock.CRUSHER_SHAPE));
     public static final RegistryObject<BlockEntityType<com.aof.industry.ore.CrusherBlockEntity>> CRUSHER_BE = BLOCK_ENTITIES.register("crusher",
             () -> BlockEntityType.Builder.of(com.aof.industry.ore.CrusherBlockEntity::new, CRUSHER.get()).build(null));
-    public static final RegistryObject<MenuType<com.aof.industry.ore.OreMenu>> CRUSHER_MENU = MENUS.register("crusher",
-            () -> IForgeMenuType.create((id, inv, buf) -> com.aof.industry.ore.OreMenu.client(Registry.CRUSHER_MENU.get(), id, inv, 1)));
     public static final RegistryObject<Block> SIFTING_TABLE = block("sifting_table", () -> new com.aof.industry.ore.SiftingTableBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD).noOcclusion()));
     public static final RegistryObject<BlockEntityType<com.aof.industry.ore.SiftingTableBlockEntity>> SIFTING_TABLE_BE = BLOCK_ENTITIES.register("sifting_table",
@@ -116,8 +106,6 @@ public final class Registry {
     public static final RegistryObject<Block> SIFTER = block("sifter", () -> new com.aof.industry.ore.OreMachineBlock(machine(8), () -> Registry.SIFTER_BE.get(), com.aof.industry.ore.OreMachineBlock.SIFTER_SHAPE));
     public static final RegistryObject<BlockEntityType<com.aof.industry.ore.SifterBlockEntity>> SIFTER_BE = BLOCK_ENTITIES.register("sifter",
             () -> BlockEntityType.Builder.of(com.aof.industry.ore.SifterBlockEntity::new, SIFTER.get()).build(null));
-    public static final RegistryObject<MenuType<com.aof.industry.ore.OreMenu>> SIFTER_MENU = MENUS.register("sifter",
-            () -> IForgeMenuType.create((id, inv, buf) -> com.aof.industry.ore.OreMenu.client(Registry.SIFTER_MENU.get(), id, inv, 2)));
     public static final RegistryObject<Block> HAND_CRANK = block("hand_crank", () -> new com.aof.industry.crank.HandCrankBlock(
             BlockBehaviour.Properties.of().strength(1.5f).sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion()));
     public static final RegistryObject<BlockEntityType<com.aof.industry.crank.HandCrankBlockEntity>> HAND_CRANK_BE = BLOCK_ENTITIES.register("hand_crank",

@@ -34,3 +34,14 @@ His notes and what changed:
 - Water Wheel: still water turns it at 0.6 (setting `rotation.stillWater`); looked at, water places it just above the surface; machines share
   its power (n machines: 1/n each).
 In-game tests 73/73 twice. Nothing seen on a client.
+
+## Round 3 (20 Dec, 15:30): no screens on machines (still Industry 1.6.1)
+Colten, 15:17: "the crusher, crucible, and sifter need to work without a UI ... i dont like always having a UI system", and 15:18: "that rule
+applies to most things as well". Every machine is worked by hand (`MachineBlockEntity.handUse`): an ingredient a click, fuel the whole
+stack, upgrades a click; an empty hand takes what's made, then the ingredients; sneaking takes upgrades, then fuel. Crusher and Sifter push
+or pop out what they make (`eject`), like the press. All machine menus and screens deleted (smelter, boiler, crusher, sifter, crucible,
+engine, and the shared MachineMenu/MachineScreen); crates and the Parts Pouch keep theirs (storage). Fuel numbers show through Jade.
+In-game tests 74/74 (new: `machinesByHand`).
+
+Colten, 15:27: no dead ends. Every item and block must tie into the pack's other mods or our own progression ("unless it actually makes
+sense"). Next: audit and proposals, before Chapter 7 goes on.

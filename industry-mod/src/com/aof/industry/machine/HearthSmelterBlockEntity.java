@@ -39,17 +39,6 @@ public final class HearthSmelterBlockEntity extends MachineBlockEntity {
     private final int[] total = new int[MAX_LANES];
     private final Map<Item, Optional<SmeltingRecipe>> recipes = new HashMap<>();
 
-    /** Synced to the screen as per-mille values (container data travels as 16-bit numbers). */
-    public final ContainerData data = new ContainerData() {
-        @Override public int get(int i) {
-            if (i == 0) return burnPermille();
-            if (i == 1) return lanes();
-            int l = i - 2;
-            return total[l] <= 0 ? 0 : (int) (1000 * progress[l] / total[l]);
-        }
-        @Override public void set(int i, int v) {}
-        @Override public int getCount() { return 2 + MAX_LANES; }
-    };
 
     public HearthSmelterBlockEntity(BlockPos pos, BlockState state) {
         super(Registry.HEARTH_SMELTER_BE.get(), pos, state, SIZE);
@@ -156,7 +145,6 @@ public final class HearthSmelterBlockEntity extends MachineBlockEntity {
     }
 
     @Override protected Component getDefaultName() { return getBlockState().getBlock().getName(); }
-    @Override protected AbstractContainerMenu createMenu(int id, Inventory inv) { return new SmelterMenu(id, inv, this, data); }
 
     @Override protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);

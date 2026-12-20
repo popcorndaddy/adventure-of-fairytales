@@ -34,18 +34,13 @@ import net.minecraftforge.items.wrapper.InvWrapper;
 
 /** Burns fuel to turn every machine it stands next to (owner, 20 Dec: no belts), faster than a Water Wheel does. The fire only
  *  burns while one of them has something to do, so nothing is wasted. */
-public final class EmberEngineBlockEntity extends BlockEntity implements MenuProvider, com.aof.industry.power.PowerReading.Source {
+public final class EmberEngineBlockEntity extends BlockEntity implements com.aof.industry.power.PowerReading.Source {
     private static final int CHECK = 10;
     public static final double TOP_SPEED = 9;
-    private final Box fuel = new Box();
-    /** Its fuel slot. */
-    public final class Box extends SimpleContainer implements com.aof.industry.power.PowerReading.Source {
-        private Box() { super(1); }
-        @Override public com.aof.industry.power.PowerReading power() { return EmberEngineBlockEntity.this.power(); }
+    private final SimpleContainer fuel = new SimpleContainer(1) {
         @Override public boolean canPlaceItem(int i, ItemStack s) { return isFuel(s); }
         @Override public void setChanged() { super.setChanged(); fuelChanged(); }
-        @Override public boolean stillValid(Player p) { return Container.stillValidBlockEntity(EmberEngineBlockEntity.this, p); }
-    }
+    };
     /** For hoppers and pipes: fuel goes in, and only what's left of it (an empty bucket) comes out. */
     private LazyOptional<IItemHandler> handler = LazyOptional.of(this::slot);
     private IItemHandler slot() {
@@ -78,14 +73,14 @@ public final class EmberEngineBlockEntity extends BlockEntity implements MenuPro
     public ItemStack fuel() { return fuel.getItem(0); }
     public SimpleContainer container() { return fuel; }
     public boolean lit() { return getBlockState().getValue(EmberEngineBlock.LIT); }
-    @Override public Component getDisplayName() { return getBlockState().getBlock().getName(); }
-    @Override public AbstractContainerMenu createMenu(int id, Inventory inv, Player p) {
-        return new EngineMenu(id, inv, fuel, new ContainerData() {
-            @Override public int get(int i) { return burnTotal <= 0 ? 0 : (int) Math.ceil(1000.0 * burnLeft / burnTotal); }
-            @Override public void set(int i, int v) {}
-            @Override public int getCount() { return 1; }
-        });
+    /** Right-click with any fuel to stoke it (the whole stack); with an empty hand to take it back (owner, 20 Dec: no screens). */
+    public void stoke(Player p, ItemStack held) {
+        ItemStack in = fuel(); if (!in.isEmpty() && !ItemStack.isSameItemSameTags(in, held)) return;
+        int n = Math.min(held.getCount(), held.getMaxStackSize() - in.getCount()); if (n <= 0) return;
+        fuel.setItem(0, held.copyWithCount(in.getCount() + n)); if (!p.getAbilities().instabuild) held.shrink(n);
+        level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.GRAVEL_PLACE, net.minecraft.sounds.SoundSource.BLOCKS, 0.7f, 0.8f);
     }
+    public void takeFuel(Player p) { ItemStack s = fuel(); fuel.setItem(0, ItemStack.EMPTY); p.getInventory().placeItemBackInInventory(s); }
     @Override public <T> LazyOptional<T> getCapability(Capability<T> c, Direction side) { return c == ForgeCapabilities.ITEM_HANDLER && !remove ? handler.cast() : super.getCapability(c, side); }
     @Override public void invalidateCaps() { super.invalidateCaps(); handler.invalidate(); }
     @Override public void reviveCaps() { super.reviveCaps(); handler = LazyOptional.of(this::slot); }

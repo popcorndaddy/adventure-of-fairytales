@@ -87,6 +87,7 @@ public abstract class OreMachineBlockEntity extends MachineBlockEntity {
 
     @Override public void serverTick() {
         super.serverTick();
+        if (level.getGameTime() % 4 == 0) for (int o : outputSlots()) if (!items.get(o).isEmpty()) eject(o);       // owner, 20 Dec: made things leave, as at the press
         boolean changed = false;
         for (int i = 0; i <= outs; i++) {
             ItemStack s = items.get(i == 0 ? IN : OUT + i - 1);

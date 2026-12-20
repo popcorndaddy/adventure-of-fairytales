@@ -38,6 +38,8 @@ public class OreTests {
         for (ItemEntity e : h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(AT)).inflate(5))) if (e.getItem().is(i)) n += e.getItem().getCount();
         return n;
     }
+    /** In the machine, or popped out of it. */
+    private static int got(GameTestHelper h, net.minecraft.world.Container m, Item i) { return m.countItem(i) + dropped(h, i); }
     private static CrusherBlockEntity crusher(GameTestHelper h, ItemStack in, boolean coal) {
         h.setBlock(AT, Registry.CRUSHER.get()); var c = (CrusherBlockEntity) h.getBlockEntity(AT);
         c.setItem(0, in); if (coal) c.setItem(OreMachineBlockEntity.FUEL, new ItemStack(Items.COAL, 2)); return c;
@@ -46,21 +48,21 @@ public class OreTests {
     @InGame(ticks = 400)
     public static void crusherCrushesIronOneForOne(GameTestHelper h) {
         var c = crusher(h, new ItemStack(Items.RAW_IRON, 3), true);
-        h.runAfterDelay(90, () -> is(c.countItem(Registry.CRUSHED_IRON.get()) == 0, "too fast"));
-        h.runAfterDelay(330, () -> { is(c.getItem(OreMachineBlockEntity.OUT).is(Registry.CRUSHED_IRON.get()) && c.getItem(OreMachineBlockEntity.OUT).getCount() == 3, "3 crushed iron, got " + c.getItem(OreMachineBlockEntity.OUT)); is(c.getItem(0).isEmpty(), "raw iron left"); h.succeed(); });
+        h.runAfterDelay(90, () -> is(got(h, c, Registry.CRUSHED_IRON.get()) == 0, "too fast"));
+        h.runAfterDelay(330, () -> { is(got(h, c, Registry.CRUSHED_IRON.get()) == 3, "3 crushed iron, got " + c.getItem(OreMachineBlockEntity.OUT)); is(c.getItem(0).isEmpty(), "raw iron left"); h.succeed(); });
     }
 
     @InGame(ticks = 300)
     public static void crusherTurnsEmberstoneIntoTwoDust(GameTestHelper h) {
         var c = crusher(h, new ItemStack(Registry.RAW_EMBERSTONE.get()), true);
-        h.runAfterDelay(130, () -> { is(c.countItem(Registry.EMBER_DUST.get()) == 2, "got " + c.getItem(OreMachineBlockEntity.OUT)); h.succeed(); });
+        h.runAfterDelay(130, () -> { is(got(h, c, Registry.EMBER_DUST.get()) == 2, "got " + c.getItem(OreMachineBlockEntity.OUT)); h.succeed(); });
     }
 
     @InGame(ticks = 400)
     public static void crankTurnsTheCrusherWithNoFuel(GameTestHelper h) {
         var c = crusher(h, new ItemStack(Items.RAW_GOLD), false);
-        h.runAfterDelay(50, () -> { is(c.countItem(Registry.CRUSHED_GOLD.get()) == 0 && !c.isBurning(), "it ran on nothing"); is(c.turn(Direction.EAST, 200), "it should take turning"); });
-        h.runAfterDelay(210, () -> { is(c.countItem(Registry.CRUSHED_GOLD.get()) == 1, "turning should crush it"); is(!c.isBurning(), "no fire needed"); h.succeed(); });
+        h.runAfterDelay(50, () -> { is(got(h, c, Registry.CRUSHED_GOLD.get()) == 0 && !c.isBurning(), "it ran on nothing"); is(c.turn(Direction.EAST, 200), "it should take turning"); });
+        h.runAfterDelay(210, () -> { is(got(h, c, Registry.CRUSHED_GOLD.get()) == 1, "turning should crush it"); is(!c.isBurning(), "no fire needed"); h.succeed(); });
     }
 
     @InGame(ticks = 700)
@@ -68,16 +70,17 @@ public class OreTests {
         h.setBlock(AT, Registry.SIFTER.get()); var s = (SifterBlockEntity) h.getBlockEntity(AT);
         s.setItem(0, new ItemStack(Registry.CRUSHED_IRON.get(), 2)); s.setItem(OreMachineBlockEntity.FUEL, new ItemStack(Items.COAL));
         is(!s.turn(Direction.EAST, 10), "the Sifter runs on heat, not turning");
-        h.runAfterDelay(190, () -> is(s.countItem(Registry.SIFTED_IRON.get()) == 0, "too fast"));
-        h.runAfterDelay(430, () -> { is(s.countItem(Registry.SIFTED_IRON.get()) == 2 && s.countItem(Items.IRON_NUGGET) == 12, "got " + s.getItem(2) + " and " + s.getItem(3)); h.succeed(); });
+        h.runAfterDelay(190, () -> is(got(h, s, Registry.SIFTED_IRON.get()) == 0, "too fast"));
+        h.runAfterDelay(430, () -> { is(got(h, s, Registry.SIFTED_IRON.get()) == 2 && got(h, s, Items.IRON_NUGGET) == 12, "got " + s.getItem(2) + " and " + s.getItem(3)); h.succeed(); });
     }
 
     @InGame(ticks = 400)
     public static void aFullTrayStopsTheSifter(GameTestHelper h) {
         h.setBlock(AT, Registry.SIFTER.get()); var s = (SifterBlockEntity) h.getBlockEntity(AT);
+        h.setBlock(AT.below(), Blocks.CHEST); var full = (net.minecraft.world.Container) h.getBlockEntity(AT.below()); for (int i = 0; i < 27; i++) full.setItem(i, new ItemStack(Blocks.DIRT, 64));     // a full chest below: what's made waits for it
         s.setItem(0, new ItemStack(Registry.CRUSHED_MOONSILVER.get())); s.setItem(OreMachineBlockEntity.FUEL, new ItemStack(Items.COAL)); s.setItem(3, new ItemStack(Registry.MOONSILVER_NUGGET.get(), 60));
-        h.runAfterDelay(230, () -> { is(s.countItem(Registry.SIFTED_MOONSILVER.get()) == 0 && !s.isBurning(), "no room for 6 more nuggets: it should wait and burn nothing"); s.setItem(3, ItemStack.EMPTY); });
-        h.runAfterDelay(390, () -> is(s.countItem(Registry.SIFTED_MOONSILVER.get()) == 0, "too fast"));
+        h.runAfterDelay(230, () -> { is(got(h, s, Registry.SIFTED_MOONSILVER.get()) == 0 && !s.isBurning(), "no room for 6 more nuggets: it should wait and burn nothing"); s.setItem(3, ItemStack.EMPTY); });
+        h.runAfterDelay(390, () -> is(got(h, s, Registry.SIFTED_MOONSILVER.get()) == 0, "too fast"));
         h.runAfterDelay(399, h::succeed);
     }
 
@@ -152,6 +155,6 @@ public class OreTests {
         h.setBlock(below, Registry.ITEM_PIPE.get()); h.setBlock(below.east(), Registry.ITEM_PIPE.get()); h.setBlock(below.east().above(), Registry.ITEM_PIPE.get()); h.setBlock(AT.east(2), Registry.SIFTER.get());
         ((ItemPipeBlockEntity) h.getBlockEntity(below)).setMode(Direction.UP, SideMode.OUTPUT);
         var s = (SifterBlockEntity) h.getBlockEntity(AT.east(2)); s.setItem(OreMachineBlockEntity.FUEL, new ItemStack(Items.COAL));
-        h.runAfterDelay(800, () -> { is(s.countItem(Registry.SIFTED_COPPER.get()) == 2, "sifted " + s.getItem(2) + ", crusher " + c.getItem(0) + c.getItem(2) + ", sifter in " + s.getItem(0)); h.succeed(); });
+        h.runAfterDelay(800, () -> { is(got(h, s, Registry.SIFTED_COPPER.get()) == 2, "sifted " + s.getItem(2) + ", crusher " + c.getItem(0) + c.getItem(2) + ", sifter in " + s.getItem(0)); h.succeed(); });
     }
 }

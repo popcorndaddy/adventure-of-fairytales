@@ -147,12 +147,6 @@ public final class IndustryJei implements IModPlugin {
         return new ShapelessRecipe(new ResourceLocation("aof_industry", "jei/" + id), "", CraftingBookCategory.MISC, result, list);
     }
 
-    /** JEI's item list moves aside for the tabs on our screens. */
-    @Override public void registerGuiHandlers(mezz.jei.api.registration.IGuiHandlerRegistration r) {
-        r.addGenericGuiContainerHandler(com.aof.industry.client.MachineScreen.class, new mezz.jei.api.gui.handlers.IGuiContainerHandler<com.aof.industry.client.MachineScreen<?>>() {
-            @Override public java.util.List<net.minecraft.client.renderer.Rect2i> getGuiExtraAreas(com.aof.industry.client.MachineScreen<?> s) { return s.extraAreas(); }
-        });
-    }
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration r) {
         for (ItemLike p : presses()) r.addRecipeCatalyst(new ItemStack(p), PRESSING);
         r.addRecipeCatalyst(new ItemStack(Registry.ALLOY_CRUCIBLE.get()), ALLOYING);

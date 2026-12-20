@@ -50,11 +50,6 @@ public final class AlloyCrucibleBlockEntity extends MachineBlockEntity {
     private double level01, prevLevel01, target01;
     private int lastBeat;
 
-    public final ContainerData data = new ContainerData() {
-        @Override public int get(int i) { return i == 0 ? burnPermille() : i == 1 ? (!molten.isEmpty() ? 1000 : time <= 0 ? 0 : (int) (1000 * progress / time)) : ready() ? 1 : 0; }
-        @Override public void set(int i, int v) {}
-        @Override public int getCount() { return 3; }
-    };
 
     public AlloyCrucibleBlockEntity(BlockPos pos, BlockState state) { super(Registry.ALLOY_CRUCIBLE_BE.get(), pos, state, SIZE); }
 
@@ -175,7 +170,6 @@ public final class AlloyCrucibleBlockEntity extends MachineBlockEntity {
     }
     @Override public boolean canTakeItemThroughFace(int i, ItemStack s, Direction d) { return d == Direction.DOWN && i == OUT; }
     @Override protected Component getDefaultName() { return getBlockState().getBlock().getName(); }
-    @Override protected AbstractContainerMenu createMenu(int id, Inventory inv) { return new CrucibleMenu(id, inv, this, data); }
 
     // ---- saving and sending ----
     @Override protected void saveAdditional(CompoundTag t) {

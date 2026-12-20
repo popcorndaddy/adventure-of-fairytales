@@ -26,7 +26,6 @@ public final class CrusherBlockEntity extends OreMachineBlockEntity {
             if (r.matches(List.of(ore), ItemStack.EMPTY)) return new Job(r.result(), ItemStack.EMPTY, r.time());
         return null;
     }
-    @Override protected AbstractContainerMenu createMenu(int id, Inventory inv) { return new OreMenu(Registry.CRUSHER_MENU.get(), id, inv, this, data, 1); }
     @Override protected SoundEvent workSound() { return SoundEvents.GRAVEL_BREAK; }
     @Override protected double[] crumbs() { return new double[]{9, 3}; }
 }

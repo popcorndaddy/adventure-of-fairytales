@@ -161,9 +161,10 @@ public class PressTests {
     @InGame(ticks = 200)
     public static void theEngineBurnsAnyFuel(GameTestHelper h) {
         var e = engine(h); var p = (MechanicalPressBlockEntity) h.getBlockEntity(AT); Player who = h.makeMockPlayer();
-        var menu = e.createMenu(1, who.getInventory(), who); is(menu.slots.size() == 37, "one slot and the player's own: " + menu.slots.size());
-        var slot = menu.slots.get(0); is(slot.mayPlace(new ItemStack(Registry.EMBER_CHARGE.get())) && slot.mayPlace(new ItemStack(Items.OAK_PLANKS)) && slot.mayPlace(new ItemStack(Items.LAVA_BUCKET)) && !slot.mayPlace(new ItemStack(Items.DIRT)) && !slot.mayPlace(new ItemStack(Registry.EMBER_DUST.get())), "what the slot takes");
-        who.getInventory().setItem(9, new ItemStack(Registry.EMBER_CHARGE.get(), 3)); menu.quickMoveStack(who, 1); is(e.fuel().is(Registry.EMBER_CHARGE.get()) && e.fuel().getCount() == 3, "shift-click should fill it: " + e.fuel()); who.discard();
+        is(EmberEngineBlockEntity.isFuel(new ItemStack(Registry.EMBER_CHARGE.get())) && EmberEngineBlockEntity.isFuel(new ItemStack(Items.OAK_PLANKS)) && EmberEngineBlockEntity.isFuel(new ItemStack(Items.LAVA_BUCKET)) && !EmberEngineBlockEntity.isFuel(new ItemStack(Items.DIRT)) && !EmberEngineBlockEntity.isFuel(new ItemStack(Registry.EMBER_DUST.get())), "what it burns");
+        is(click(h, who, ENGINE, new ItemStack(Registry.EMBER_CHARGE.get(), 3), false).isEmpty() && e.fuel().getCount() == 3, "a right-click puts the whole stack in: " + e.fuel());
+        click(h, who, ENGINE, ItemStack.EMPTY, false); is(e.fuel().isEmpty() && has(who, Registry.EMBER_CHARGE.get()) == 3, "an empty hand takes it back");
+        who.getInventory().clearContent(); click(h, who, ENGINE, new ItemStack(Registry.EMBER_CHARGE.get(), 3), false); who.discard();
         var hopper = e.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER, Direction.DOWN).resolve().orElseThrow(); is(hopper.extractItem(0, 64, true).isEmpty(), "a hopper must not take the fuel back out");
         p.setItem(IN, new ItemStack(Items.IRON_INGOT, 3));
         h.runAfterDelay(30, () -> { is(e.lit() && burn(e) > 23900 && e.fuel().getCount() == 2, "Ember Charge should last 24000 ticks: " + burn(e)); var t = e.saveWithoutMetadata(); t.putInt("BurnLeft", 0); e.load(t); e.container().setItem(0, new ItemStack(Items.LAVA_BUCKET)); });
@@ -204,5 +205,31 @@ public class PressTests {
         h.setBlock(AT.east(), Registry.CONVEYOR.get().defaultBlockState().setValue(com.aof.industry.conveyor.ConveyorBlock.FACING, Direction.EAST)); h.setBlock(AT.east(2), Blocks.CHEST);
         turn(h, p, 290);
         h.runAfterDelay(285, () -> { is(((net.minecraft.world.Container) h.getBlockEntity(AT.east(2))).countItem(Registry.IRON_PLATE.get()) == 2 && p.finished().isEmpty(), "the belt should carry both plates to the chest"); h.succeed(); });
+    }
+    /** Owner, 20 Dec: no screens. Every machine is worked by hand the same way: an ingredient a click, fuel all at once, upgrades a
+     *  click; an empty hand takes what's made, then the ingredients; sneaking takes upgrades, then fuel. What a Crusher makes pops out. */
+    @InGame(ticks = 300)
+    public static void machinesByHand(GameTestHelper h) {
+        Player who = h.makeMockPlayer(); BlockPos c = new BlockPos(1, 2, 1), s = new BlockPos(5, 2, 1), u = new BlockPos(1, 2, 5), b = new BlockPos(5, 2, 5);
+        h.setBlock(c, Registry.CRUSHER.get()); h.setBlock(s, Registry.HEARTH_SMELTER.get()); h.setBlock(u, Registry.ALLOY_CRUCIBLE.get()); h.setBlock(b, Registry.EMBER_BOILER.get());
+        var cr = (com.aof.industry.machine.MachineBlockEntity) h.getBlockEntity(c);
+        is(click(h, who, c, new ItemStack(Items.RAW_IRON, 2), false).getCount() == 1 && cr.getItem(0).getCount() == 1, "one raw iron a click");
+        is(click(h, who, c, new ItemStack(Items.COAL, 5), false).isEmpty() && cr.getItem(1).getCount() == 5, "fuel goes in all at once");
+        click(h, who, c, new ItemStack(Registry.SPEED_UPGRADE.get(), 2), false); is(cr.upgrades(com.aof.industry.machine.Upgrade.SPEED) == 1, "one upgrade a click");
+        click(h, who, c, ItemStack.EMPTY, true); is(cr.upgrades(com.aof.industry.machine.Upgrade.SPEED) == 0 && has(who, Registry.SPEED_UPGRADE.get()) == 1, "sneaking takes the upgrade");
+        var sm = (com.aof.industry.machine.MachineBlockEntity) h.getBlockEntity(s);
+        click(h, who, s, new ItemStack(Items.RAW_GOLD), false); click(h, who, s, new ItemStack(Items.COAL, 2), false); is(sm.getItem(0).is(Items.RAW_GOLD) && sm.getItem(com.aof.industry.machine.HearthSmelterBlockEntity.FUEL).getCount() == 2, "the smelter by hand");
+        var al = (com.aof.industry.machine.MachineBlockEntity) h.getBlockEntity(u);
+        for (var i : new net.minecraft.world.item.Item[]{Items.COPPER_INGOT, Items.COPPER_INGOT, Items.GOLD_INGOT, Registry.EMBER_DUST.get()}) click(h, who, u, new ItemStack(i), false);
+        int metal = 0; for (int i = 0; i < 3; i++) metal += al.getItem(i).getCount(); is(metal == 4, "four metals in the crucible: " + metal);
+        click(h, who, b, new ItemStack(Items.CHARCOAL, 7), false); is(((com.aof.industry.machine.MachineBlockEntity) h.getBlockEntity(b)).getItem(0).getCount() == 7, "the boiler by hand");
+        who.getInventory().clearContent();
+        h.runAfterDelay(250, () -> {
+            is(count(h, c, Registry.CRUSHED_IRON.get()) == 1 && cr.getItem(2).isEmpty(), "the crushed iron should pop out: " + count(h, c, Registry.CRUSHED_IRON.get()));
+            click(h, who, s, ItemStack.EMPTY, false); is(has(who, Items.GOLD_INGOT) == 1, "an empty hand takes the smelted gold"); who.discard(); h.succeed();
+        });
+    }
+    static int count(GameTestHelper h, BlockPos at, net.minecraft.world.item.Item item) {
+        int n = 0; for (var e : h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(h.absolutePos(at)).inflate(2))) if (e.getItem().is(item)) n += e.getItem().getCount(); return n;
     }
 }

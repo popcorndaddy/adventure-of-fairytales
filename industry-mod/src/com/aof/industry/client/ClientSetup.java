@@ -14,14 +14,8 @@ public final class ClientSetup {
 
     public static void init(IEventBus modBus) {
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
-            MenuScreens.register(Registry.SMELTER_MENU.get(), SmelterScreen::new);
             MenuScreens.register(Registry.SORTING_CRATE_MENU.get(), CrateScreen::new);
             MenuScreens.register(Registry.POUCH_MENU.get(), PouchScreen::new);
-            MenuScreens.register(Registry.BOILER_MENU.get(), BoilerScreen::new);
-            MenuScreens.register(Registry.ENGINE_MENU.get(), EngineScreen::new);
-            MenuScreens.register(Registry.CRUCIBLE_MENU.get(), CrucibleScreen::new);
-            MenuScreens.register(Registry.CRUSHER_MENU.get(), OreScreen::new);
-            MenuScreens.register(Registry.SIFTER_MENU.get(), OreScreen::new);
         }));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
             e.registerBlockEntityRenderer(Registry.MECHANICAL_PRESS_BE.get(), PressRenderer::new);

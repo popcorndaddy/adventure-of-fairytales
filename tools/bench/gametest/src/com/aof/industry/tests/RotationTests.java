@@ -278,7 +278,7 @@ public class RotationTests {
     private static com.aof.industry.ore.CrusherBlockEntity crusher(GameTestHelper h, int ore) {
         h.setBlock(PRESS, Registry.CRUSHER.get()); var c = (com.aof.industry.ore.CrusherBlockEntity) h.getBlockEntity(PRESS); c.setItem(0, new ItemStack(Items.RAW_IRON, ore)); return c;
     }
-    private static int crushed(com.aof.industry.ore.CrusherBlockEntity c) { return c.countItem(Registry.CRUSHED_IRON.get()); }
+    private static int crushed(com.aof.industry.ore.CrusherBlockEntity c) { int n = c.countItem(Registry.CRUSHED_IRON.get()); for (var e : c.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(c.getBlockPos()).inflate(3))) if (e.getItem().is(Registry.CRUSHED_IRON.get())) n += e.getItem().getCount(); return n; }      // in it, or popped out
 
     @InGame(ticks = 300)
     public static void fuelWinsBecauseItIsFaster(GameTestHelper h) {
