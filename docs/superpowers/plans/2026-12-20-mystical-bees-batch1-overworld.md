@@ -48,8 +48,8 @@ phase 3 answers in `docs/superpowers/specs/2026-12-20-mystical-bees-phase3-scope
 | Bloom | flower forests (uncommon) | four or more kinds of flower within 5 blocks | bone meal, a small flower | Verdant Pollen: fertiliser that grows a crop two stages; Farmer's Delight Organic Compost; Ars Nouveau Earth Essence | spreads grass and small flowers onto bare dirt near its hive; saplings near it grow faster |
 | Glow | lush caves | glow berries or azalea | glowstone dust, glow berries, glow ink sac (rare) | Glow Wax: counts as wax (`forge:wax`); candles | cave vines near its hive grow berries faster |
 | Frost | snowy slopes, ice spikes, frozen peaks | Frost Bloom (new) or ice, packed ice, snow | snowballs, packed ice | Frost Pollen: Ars Nouveau Water Essence; Iron's Spells Permafrost Shard | fills a cauldron beside its hive with powder snow |
-| Gale | windswept hills, stony peaks | Stormbloom (Mystical Agriculture hybrid) or a lightning rod | feathers, phantom membrane (rare) | Storm Pollen: Ars Nouveau Air Essence | its hive works twice as fast in thunderstorms |
-| Thunder | lightning striking near a Gale Bee hive | Stormbloom or a lightning rod | redstone, Iron's Spells Bottle o' Lightning (rare) | Storm Essence: Iron's Spells Lightning Rune; the Storm set in phase 5 | storm guard: in a thunderstorm it strikes hostile mobs that come close to its hive (owner 20 Dec) |
+| Gale | windswept hills, stony peaks | Stormbloom only (Mystical Agriculture hybrid; owner 20 Dec) | feathers, phantom membrane (rare) | Storm Pollen: Ars Nouveau Air Essence | its hive works twice as fast in thunderstorms |
+| Thunder | lightning striking near a Gale Bee hive | Stormbloom only | redstone, Iron's Spells Bottle o' Lightning (rare) | Storm Essence: Iron's Spells Lightning Rune; the Storm set in phase 5 | storm guard: in a thunderstorm it strikes hostile mobs that come close to its hive (owner 20 Dec) |
 
 Thunder has no wild nest in this batch (the bible's Aether storm nests are phase 6).
 
@@ -84,7 +84,7 @@ not passed to young, previewed first, one hint line in the Field Guide):
 ## Decisions to confirm with the owner before building (one at a time)
 
 1. **Thunder Bee job:** settled 20 Dec. The lightning rod idea was turned down; the owner chose the storm guard.
-2. **Gale and Thunder flower:** Stormbloom or a lightning rod (the existing-block choice).
+2. **Gale and Thunder flower:** settled 20 Dec: "Stormbloom only".
 3. **Comfort (Content, Uneasy, Unhappy):** start the basic version in this batch (a bee outside its climate works at
    half speed, reason in Jade), or keep all of comfort for batch 3.
 4. **Recipes in other mods:** the exact list (item counts, which Ars Nouveau and Iron's Spells recipes) as a one-page
