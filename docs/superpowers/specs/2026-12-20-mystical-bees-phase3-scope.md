@@ -46,6 +46,12 @@ Field Guide entries, Jade lines, selftest steps.
    **Answer (20 Dec): "Three batches".**
 2. **Flowers:** Frost Bloom, Emberbell, Moonpetal and Echo Bloom are phase 4 in the bible, but their bees need them.
    Bring each flower in with its bee?
+   **Answer (20 Dec):** "what if we did a combination of both? it could use either or, and so could their bees. and the
+   flowers could be found respectively, like the frostbloom in frozen areas only and the ember bell in the nether only
+   and the moonpetal high up with a glow on it". So each of these bees (and the bee it changes into) accepts either a
+   fitting existing block, as Productive Bees' bees do (ice and snow; magma, fire and nether wart; sculk; amethyst), or
+   its new flower. Each flower comes in the batch of its bee and grows wild only in its place: Frost Bloom in frozen
+   biomes, Emberbell in the Nether, Moonpetal high up and glowing, Echo Bloom in the deep dark (bible section 10).
 3. **Hints for special crosses:** the bible shows them as journal silhouettes. With the journal on hold, put the hint
    lines in the Field Guide instead?
 4. **Mystical Agriculture:** decision 3 makes it optional, but crop tending still uses its crop class. Make it optional
