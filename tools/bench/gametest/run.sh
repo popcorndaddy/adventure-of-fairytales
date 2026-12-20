@@ -29,11 +29,12 @@ javac -nowarn --release 17 -cp "$B/mod:$CP:$B/reg" -d "$B/t" $(find "$H/src" -na
 [ -f "$B/t/com/aof/industry/tests/TestMod.class" ] || { echo "The tests did not compile"; exit 1; }
 cp -r "$H/META-INF" "$B/t/"; mkdir -p "$B/t/data/aof_industry_tests/structures"
 echo '{"pack":{"pack_format":15,"description":"tests"}}' > "$B/t/pack.mcmeta"
-# The test launcher always makes a normal world with a random seed and ignores level-type, so gravel, cave water and animals
-# got into the scenes and made tests fail now and then. Replace that world with a bare stone floor just below them.
-mkdir -p "$B/t/data/minecraft/worldgen/world_preset"; cat > "$B/t/data/minecraft/worldgen/world_preset/normal.json" <<'J'
-{"dimensions":{"minecraft:overworld":{"type":"minecraft:overworld","generator":{"type":"minecraft:flat","settings":{"biome":"minecraft:the_void","features":false,"lakes":false,"structure_overrides":[],
-"layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:stone","height":3}]}}}}}
+# A bare stone floor just below the scenes. The game data this bench uses lists the normal dimensions as data files, which
+# beat level-type and world presets, so the overworld is replaced the same way. Before this, gravel and cave water fell into
+# scenes and failed tests now and then.
+mkdir -p "$B/t/data/minecraft/dimension"; cat > "$B/t/data/minecraft/dimension/overworld.json" <<'J'
+{"type":"minecraft:overworld","generator":{"type":"minecraft:flat","settings":{"biome":"minecraft:the_void","features":false,"lakes":false,"structure_overrides":[],
+"layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:stone","height":3}]}}}
 J
 python3 - "$B/t/data/aof_industry_tests/structures/empty.nbt" <<'P'
 import gzip, struct, sys                                  # an empty 7x7x7 structure: every test builds its own scene
@@ -60,4 +61,7 @@ timeout ${LIMIT:-900} "$JRE/bin/java" -Xmx3G -Djava.net.preferIPv6Addresses=syst
   -p "$MP" --add-modules ALL-MODULE-PATH --add-opens java.base/java.util.jar=cpw.mods.securejarhandler --add-opens java.base/java.lang.invoke=cpw.mods.securejarhandler \
   --add-exports java.base/sun.security.util=cpw.mods.securejarhandler --add-exports jdk.naming.dns/com.sun.jndi.dns=java.naming \
   cpw.mods.bootstraplauncher.BootstrapLauncher --launchTarget forgeserver --fml.forgeVersion 47.4.28 --fml.mcVersion $MC --fml.forgeGroup net.minecraftforge --fml.mcpVersion $MCP > console.log 2>&1 || echo "exit code $?"
+[ -n "${NO_CREATE:-}" ] || python3 -c "
+import gzip; d = gzip.open('world/level.dat').read()
+if b'minecraft:the_void' not in d: print('WARNING: the test world is not flat, so results can vary')"
 grep -E 'GameTest|passed|failed|required tests' console.log | grep -vE 'DEBUG|\[[ +xX]*\]$|	at ' | tail -${LINES_OUT:-40} | cut -c1-260

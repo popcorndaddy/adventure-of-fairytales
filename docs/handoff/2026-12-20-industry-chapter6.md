@@ -25,6 +25,9 @@ Branch `main-session/industry-ch1`, board row #190 (Main, Industry chat). Code i
 The press's Crushing Die gave 1 Ember Dust although the plan and the JEI page say 2. It gives 2 now.
 
 ## Tests
-In game 48 (`OreTests`, including a player holding a real brush). One rare failure, not understood yet: once in about 15
-runs `runningWaterTurnsThePress` said its belt was blocked. Belt failures now print every block in the scene.
-Unseen in game: all screens, animations and JEI pages.
+In game 48 (`OreTests`, including a player holding a real brush), run repeatedly on the flat world. Unseen in game: all
+screens, animations and JEI pages.
+
+**The test world was never flat until now.** The bench's game data lists the normal dimensions as data files, and those beat
+both `level-type` and the world preset swapped in earlier today, so gravel still fell into scenes about one run in fifteen.
+`run.sh` now replaces the overworld dimension itself, and warns if the saved world isn't flat.
