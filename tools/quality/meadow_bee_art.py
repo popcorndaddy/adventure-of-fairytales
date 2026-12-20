@@ -26,12 +26,12 @@ PREVIEW = Path("/mnt/project-files/aof-previews/mystical-bees")
 VANILLA = ROOT.parent / "ref/mcassets/assets/minecraft/textures/entity/bee/bee.png"
 
 PAL = {
-    # honey gold (darkest = edge)
-    "H": "#f7d66a", "L": "#ecbd47", "M": "#d99d2e", "S": "#ad6d20", "D": "#7a471a",
-    # brown stripes and rear
-    "b": "#7c4b23", "n": "#5c3518", "k": "#432612", "X": "#2e1a0d",
-    # pollen-dusted cream fuzz (the Meadow Bee's mark)
-    "w": "#fff3c4", "f": "#f3da8f", "s": "#d9b562", "d": "#ad8641",
+    # butter yellow (darkest = edge); owner picked the "Lavender" colours on 20 Dec
+    "H": "#fbe9a0", "L": "#f2d677", "M": "#dfb955", "S": "#b88d3c", "D": "#82602a",
+    # soft lavender stripes and rear
+    "b": "#9a7bb8", "n": "#7c5d9e", "k": "#5e437f", "X": "#3f2c5a",
+    # pale pollen-dusted fuzz (the Meadow Bee's mark)
+    "w": "#fffaf0", "f": "#f4ead2", "s": "#dccbab", "d": "#b29f80",
     # eyes: deep navy, meadow green, glint
     "e": "#1f1c2c", "i": "#3f7a4e", "g": "#eaf7e6",
     # angry brows

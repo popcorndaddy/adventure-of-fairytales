@@ -138,7 +138,7 @@ Conclusion: our own animated bee inside Productive Bees works without the fallba
 **Files:**
 - Create: `tools/quality/meadow_bee_art.py` (hand-drawn grids for Productive Bees' default model layout; angry and nectar variants; previews)
 - Create: `res/assets/mysticalbees/textures/entity/bee/meadow/bee.png`, `bee_angry.png`, `bee_nectar.png`, `bee_angry_nectar.png`
-- Create: `tools/quality/meadow_items.py`, `textures/item/meadow_comb.png`, `textures/item/wild_pollen.png`
+- Create: `textures/item/wild_pollen.png` (from `tools/quality/meadow_bee_colours.py --write`); the Meadow Comb model uses Productive Bees' comb textures, tinted (owner 20 Dec: comb and pollen "match that of vanilla or productive bees ... with only distinct coloring")
 - Create: `client/MysticalBeeRenderer.java` (extends Productive Bees' `ProductiveBeeRenderer`; only the texture path changes)
 - Modify: `client/ClientSetup.java` (register the renderer), `META-INF/mods.toml` (drop GeckoLib)
 

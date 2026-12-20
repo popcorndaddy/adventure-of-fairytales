@@ -71,7 +71,7 @@ public class MysticalBees {
     public static final RegistryObject<Item> WILD_POLLEN = ITEMS.register("wild_pollen",
             () -> new TipItem(new Item.Properties(), "tooltip.mysticalbees.wild_pollen"));
     public static final RegistryObject<Item> MEADOW_BEE_SPAWN_EGG = ITEMS.register("meadow_bee_spawn_egg",
-            () -> new net.minecraftforge.common.ForgeSpawnEggItem(com.aof.mysticalbees.species.MBEntities.MEADOW_BEE, 0xe6b33c, 0x5a3a1a, new Item.Properties()));
+            () -> new net.minecraftforge.common.ForgeSpawnEggItem(com.aof.mysticalbees.species.MBEntities.MEADOW_BEE, 0xf2d677, 0x7c5d9e, new Item.Properties()));
 
     // Cultivar flowers: what the new bees breed on and visit. Crafted from 1 crop essence + 1 dandelion.
     public static final RegistryObject<Block> HONEYBLOOM_FLOWER = flower("honeybloom_flower");
@@ -190,6 +190,7 @@ public class MysticalBees {
         net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
                 () -> () -> { bus.addListener(com.aof.mysticalbees.client.ClientSetup::init); bus.addListener(com.aof.mysticalbees.client.ClientSetup::layers);
                     bus.addListener(com.aof.mysticalbees.client.ClientSetup::particles); bus.addListener(com.aof.mysticalbees.client.ClientSetup::renderers);
+                    bus.addListener(com.aof.mysticalbees.client.ClientSetup::itemColors);
                     bus.addListener(com.aof.mysticalbees.client.FieldGuideClient::setup); });
         // the Field Guide opens in the shared AOF book screen (Patchouli's own stays as the classic option)
         com.aof.mysticalbees.books.BookOpener.intercept(new net.minecraft.resources.ResourceLocation("mysticalbees", "field_guide"));

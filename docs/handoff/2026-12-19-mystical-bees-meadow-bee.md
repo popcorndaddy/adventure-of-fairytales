@@ -3,8 +3,9 @@
 **Who:** Duet Claude (thread "Quality pass on Buddies and Mystical Bees"), board #205.
 **Branch:** `claude/project-thread-874y6f`.
 **State:** code done and reviewed (one fresh review on the whole branch, every Critical and Important finding fixed).
-**Not ready to build yet:** the Meadow Bee, Meadow Nest, Meadow Comb and Wild Pollen textures are waiting on Colten's
-approval. Until they are committed, a jar from this branch shows missing textures. Duet commits them and updates this
+**Not ready to build yet:** the Meadow Bee (Lavender colours, 20 Dec), Wild Pollen and Meadow Comb are approved and
+committed; the Meadow Comb uses Productive Bees' own comb textures, tinted in `ClientSetup.itemColors`. The Meadow
+Nest textures wait on Colten's approval; until they are committed the nest shows a missing texture. Duet updates this
 line when he approves.
 **Not built, not VERIFIED IN-GAME:** this container has no Minecraft toolchain.
 
@@ -60,5 +61,5 @@ line when he approves.
 
 Plan and rulings: `docs/superpowers/plans/2026-12-19-mystical-bees-meadow-bee.md`. Code: `mysticalbees-mod/src/com/aof/mysticalbees/species/`,
 `.../nests/`, `client/MysticalBeeRenderer.java`, `compat/MBJadePlugin.java`, `SelfTest.java`. Art scripts:
-`tools/quality/meadow_bee_art.py`, `meadow_items.py`, `meadow_nest_art.py`. Tests: `tools/bench/javatest/run_species.sh`
+`tools/quality/meadow_bee_art.py`, `meadow_bee_colours.py` (colour options, Wild Pollen), `meadow_nest_art.py`. Tests: `tools/bench/javatest/run_species.sh`
 (9/9), `run_hivecrops.sh` (9/9).

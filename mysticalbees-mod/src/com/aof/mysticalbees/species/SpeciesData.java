@@ -13,7 +13,7 @@ import java.util.Set;
  * <pre>
  * { "climate": "mild",                 // cold, mild or hot
  *   "flower": "minecraft:flowers",     // a block tag: the bee's home flowers
- *   "primary_color": "#e6b33c", "secondary_color": "#5a3a1a",
+ *   "primary_color": "#f2d677", "secondary_color": "#7c5d9e",
  *   "genes": { "productivity": 0 },    // optional starting values for Productive Bees' genes
  *   "tends_crops": true, "tend_radius": 6 }
  * </pre>

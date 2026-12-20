@@ -23,6 +23,13 @@ public final class ClientSetup {
         e.registerSpriteSet(MysticalBees.THRIVE_GLINT.get(), ThriveGlintParticle.Provider::new);
     }
 
+    /** The Meadow Comb is Productive Bees' own comb texture in the Meadow Bee's colours, tinted the way its combs are. */
+    public static final int MEADOW_COMB = 0xfbe39a, MEADOW_COMB_FLECKS = 0xd7b8ee;
+
+    public static void itemColors(net.minecraftforge.client.event.RegisterColorHandlersEvent.Item e) {
+        e.register((stack, tint) -> tint == 0 ? MEADOW_COMB : MEADOW_COMB_FLECKS, MysticalBees.MEADOW_COMB.get());
+    }
+
     public static void init(FMLClientSetupEvent e) {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new StormClientEffects());
         e.enqueueWork(() -> {

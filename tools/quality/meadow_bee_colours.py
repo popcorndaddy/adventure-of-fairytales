@@ -1,4 +1,4 @@
-"""Colour options for the Meadow Bee: the approved drawing (meadow_bee_art.py) with its colour ramps swapped.
+"""Colour options for the Meadow Bee (preview: python3 meadow_bee_colours.py; Wild Pollen texture: --write): the approved drawing (meadow_bee_art.py) with its colour ramps swapped.
 Owner, 20 Dec: "he looks extremely similar to the base minecraft bee, it should be a little more distinct with its
 colors, but design looks good". Writes one comparison sheet; the chosen option goes into meadow_bee_art.PAL."""
 import sys, tempfile
@@ -47,8 +47,6 @@ def main():
     d.text((8, 362), "In game a few blocks away (2x):", fill=(255, 255, 255, 255))
     out = art.PREVIEW / "meadow_bee_colours_v1.png"; sheet.save(out); print(out)
 
-if __name__ == "__main__":
-    main()
 
 
 # ---------------------------------------------------------------- items to match each option (owner, 20 Dec: "all comb
@@ -113,3 +111,20 @@ def item_sheet():
             sheet.alpha_composite(im, (x + 50 + j * 106, 200))
     d.text((8, 232), "Rows: 6x, in a slot at 2x GUI scale, true size", fill=(255, 255, 255, 255))
     out = art.PREVIEW / "meadow_items_colours_v1.png"; sheet.save(out); print(out)
+
+
+CHOSEN = "1 Lavender"   # owner, 20 Dec
+
+
+def write_items():
+    """Wild Pollen in the chosen colours. The Meadow Comb needs no file: its model uses Productive Bees' own comb
+    textures, tinted in code (ClientSetup.MEADOW_COMB)."""
+    out = MB_ITEMS / "wild_pollen.png"; pollen(ITEMS[CHOSEN]).save(out); return out
+
+
+if __name__ == "__main__" and "--write" in sys.argv:
+    print(write_items())
+
+
+if __name__ == "__main__" and "--write" not in sys.argv:
+    main(); item_sheet()
