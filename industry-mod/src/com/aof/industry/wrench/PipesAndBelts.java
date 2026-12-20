@@ -28,7 +28,12 @@ public final class PipesAndBelts {
     static boolean use(UseOnContext ctx, BlockState state) {
         Level level = ctx.getLevel(); BlockPos pos = ctx.getClickedPos(); Player p = ctx.getPlayer();
         boolean sneak = p != null && p.isShiftKeyDown(), pipe = state.getBlock() instanceof ItemPipeBlock;
-        if (sneak && (pipe || state.getBlock() instanceof HeatPipeBlock)) {              // pick it up
+        boolean conveyor = state.getBlock() instanceof com.aof.industry.conveyor.ConveyorBlock;
+        if (conveyor && !sneak) {
+            if (!level.isClientSide) { com.aof.industry.conveyor.ConveyorBlock.wrench(level, pos); level.playSound(null, pos, SoundEvents.LANTERN_HIT, SoundSource.BLOCKS, 0.7f, 1.3f); }
+            return true;
+        }
+        if (sneak && (pipe || conveyor || state.getBlock() instanceof HeatPipeBlock)) {              // pick it up
             if (!level.isClientSide) {
                 ItemStack s = new ItemStack(state.getBlock());
                 level.playSound(null, pos, SoundEvents.COPPER_BREAK, SoundSource.BLOCKS, 0.7f, 1.2f);

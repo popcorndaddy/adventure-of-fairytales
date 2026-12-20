@@ -140,6 +140,10 @@ public final class Registry {
             BlockBehaviour.Properties.of().strength(1.0f, 4.0f).sound(SoundType.COPPER).noOcclusion().isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false)));
     public static final RegistryObject<BlockEntityType<com.aof.industry.pipe.ItemPipeBlockEntity>> ITEM_PIPE_BE = BLOCK_ENTITIES.register("item_pipe",
             () -> BlockEntityType.Builder.of(com.aof.industry.pipe.ItemPipeBlockEntity::new, ITEM_PIPE.get()).build(null));
+    public static final RegistryObject<Block> CONVEYOR = block("conveyor", () -> new com.aof.industry.conveyor.ConveyorBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(1.0f, 4.0f).sound(SoundType.LANTERN).noOcclusion().isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false)));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.conveyor.ConveyorBlockEntity>> CONVEYOR_BE = BLOCK_ENTITIES.register("conveyor",
+            () -> BlockEntityType.Builder.of(com.aof.industry.conveyor.ConveyorBlockEntity::new, CONVEYOR.get()).build(null));
     public static final RegistryObject<Block> ARTIFICERS_ANVIL = block("artificers_anvil", () -> new com.aof.industry.anvil.ArtificersAnvilBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0f, 1200f).sound(SoundType.ANVIL)
                     .requiresCorrectToolForDrops().noOcclusion().lightLevel(s -> 4)));

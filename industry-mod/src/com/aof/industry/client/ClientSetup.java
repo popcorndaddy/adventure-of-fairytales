@@ -33,10 +33,17 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(Registry.EMBER_ENGINE_BE.get(), EngineRenderer::new);
             e.registerBlockEntityRenderer(Registry.ITEM_PIPE_BE.get(), ItemPipeRenderer::new);
             e.registerBlockEntityRenderer(Registry.BELT_POST_BE.get(), BeltRenderer.Post::new);
+            e.registerBlockEntityRenderer(Registry.CONVEYOR_BE.get(), ConveyorRenderer::new);
             e.registerBlockEntityRenderer(Registry.ALLOY_CRUCIBLE_BE.get(), CrucibleRenderer::new);
             e.registerBlockEntityRenderer(Registry.CRUSHER_BE.get(), OreRenderers.Crusher::new);
             e.registerBlockEntityRenderer(Registry.SIFTER_BE.get(), OreRenderers.Sifter::new);
             e.registerBlockEntityRenderer(Registry.SIFTING_TABLE_BE.get(), OreRenderers.Table::new);
+        });
+        modBus.addListener((ModelEvent.ModifyBakingResult e) -> {                        // the conveyor's mesh is worked out, not drawn in a file
+            var id = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(Registry.CONVEYOR.get());
+            var slot = new net.minecraft.client.resources.model.ModelResourceLocation(id, "inventory"); var model = new ConveyorModel(e.getModels().get(slot));
+            e.getModels().put(slot, model);
+            for (var s : Registry.CONVEYOR.get().getStateDefinition().getPossibleStates()) e.getModels().put(net.minecraft.client.renderer.block.BlockModelShaper.stateToModelLocation(s), model);
         });
         modBus.addListener((ModelEvent.RegisterAdditional e) -> {
             for (var m : PressRenderer.MODELS) e.register(m);

@@ -101,8 +101,25 @@ public class ItemPipeBlockEntity extends BlockEntity {
         return be == null ? null : PipeAccess.of(be, side.getOpposite());
     }
 
+    private long nextLot;
+    /** A conveyor runs into side {@code side}: send off one lot of what it brings, at the pipe's own pace. Returns what's left of it. */
+    public ItemStack accept(ItemStack s, Direction side) {
+        long now = level.getGameTime();
+        if (now < nextLot || trips.size() >= MAX_TRIPS || ItemPipeBlock.link(getBlockState(), side) != Link.OUTPUT) return s;
+        ItemStack lot = s.copyWithCount(Math.min(s.getCount(), ServerConfig.PIPE_ITEMS.get()));
+        for (Routes.Route r : Routes.find(worldPosition.asLong(), world(level), ServerConfig.PIPE_LENGTH.get())) {
+            int n = room(level, r, lot, worldPosition.relative(side));
+            if (n <= 0) continue;
+            trips.add(new Trip(lot.copyWithCount(n), worldPosition, side.get3DDataValue(), r.turns(), now));
+            nextLot = now + ServerConfig.PIPE_DELAY.get(); setChanged(); level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
+            return s.copyWithCount(s.getCount() - n);
+        }
+        return s;
+    }
+
     /** Take one lot from the container on side {@code d} and send it off. */
     private boolean take(Level level, Direction d) {
+        if (com.aof.industry.conveyor.ConveyorRules.runsInto(level, worldPosition.relative(d), worldPosition)) return false;       // it brings things here itself
         IItemHandler from = container(level, worldPosition, d);
         if (from == null || trips.size() >= MAX_TRIPS) return false;
         List<Routes.Route> routes = null;

@@ -1,0 +1,61 @@
+package com.aof.industry.client;
+
+import com.aof.industry.conveyor.BeltMesh;
+import com.aof.industry.conveyor.BeltPath;
+import com.aof.industry.conveyor.ConveyorBlockEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.ItemDisplayContext;
+import org.joml.Matrix3f;
+import org.joml.Matrix4f;
+import org.joml.Quaternionf;
+
+/** The belt's slats and what rides on it, both moving a pixel a tick, the leather's own speed. */
+public final class ConveyorRenderer implements BlockEntityRenderer<ConveyorBlockEntity> {
+    private static final double SLATS = 40 * 40;
+    public ConveyorRenderer(BlockEntityRendererProvider.Context c) {}
+    @Override public int getViewDistance() { return 64; }
+
+    @Override public void render(ConveyorBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
+        var level = be.getLevel(); if (level == null) return;
+        Direction f = be.facing(); int s = be.shape();
+        if (BeltPath.slopeUp(s) || BeltPath.slopeDown(s)) light = Math.max(light, LevelRenderer.getLightColor(level, be.getBlockPos().above()));
+        if (Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceToSqr(be.getBlockPos().getCenter()) < SLATS) {
+            VertexConsumer vc = buf.getBuffer(RenderType.solid()); TextureAtlasSprite t = ConveyorModel.sprite(ConveyorModel.FRAME); Matrix4f m = ps.last().pose(); Matrix3f nm = ps.last().normal();
+            for (var q : BeltMesh.slats(s, (level.getGameTime() % 8 + pt) % 8)) {
+                double[] n = ConveyorModel.turn(f, q.n()[0], q.n()[2]); float k = level.getShade(Direction.getNearest(n[0], q.n()[1], n[1]), true);
+                for (int i = 0; i < 4; i++) {
+                    double[] p = ConveyorModel.turn(f, q.p()[i][0] - 8, q.p()[i][2] - 8);
+                    vc.vertex(m, (float) (p[0] + 8) / 16, (float) q.p()[i][1] / 16, (float) (p[1] + 8) / 16).color(k, k, k, 1).uv(t.getU(q.uv()[i][0]), t.getV(q.uv()[i][1])).uv2(light).normal(nm, (float) n[0], (float) q.n()[1], (float) n[1]).endVertex();
+                }
+            }
+        }
+        if (be.rides().isEmpty()) return;
+        var items = Minecraft.getInstance().getItemRenderer();
+        ps.pushPose();
+        ps.translate(0.5, 0, 0.5); ps.mulPose(Axis.YP.rotationDegrees(f == Direction.WEST ? -90 : f == Direction.NORTH ? 180 : f == Direction.EAST ? 90 : 0)); ps.translate(-0.5, 0, -0.5);
+        for (var r : be.rides()) {
+            BeltPath.Spot a = be.path(r).at(r.moved ? r.pos - 1 + pt : r.pos); boolean block = items.getModel(r.stack, level, null, 0).isGui3d(); int copies = r.stack.getCount() > 16 ? 3 : r.stack.getCount() > 1 ? 2 : 1;
+            for (int i = 0; i < copies; i++) {
+                double up = (block ? 3 + i * 1.6 : 1.3 + i * 0.6) / 16, over = i == 0 ? 0 : (i == 1 ? 0.7 : -0.6) / 16;
+                ps.pushPose();
+                ps.translate(a.p()[0] / 16 + a.n()[0] * up + a.w()[0] * over, a.p()[1] / 16 + a.n()[1] * up, a.p()[2] / 16 + a.n()[2] * up + a.w()[2] * over);
+                // lying on its back: its top towards where it's going, its face out of the belt
+                ps.mulPose(new Quaternionf().setFromNormalized(new Matrix3f((float) -a.w()[0], (float) -a.w()[1], (float) -a.w()[2], (float) a.t()[0], (float) a.t()[1], (float) a.t()[2], (float) -a.n()[0], (float) -a.n()[1], (float) -a.n()[2])));
+                float k = block ? 0.55f : 0.5f; ps.scale(k, k, k);
+                items.renderStatic(r.stack, ItemDisplayContext.FIXED, light, overlay, ps, buf, level, r.id + i);
+                ps.popPose();
+            }
+        }
+        ps.popPose();
+    }
+}

@@ -34,6 +34,7 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.IntValue PIPE_DELAY;
     public static final ForgeConfigSpec.IntValue PIPE_PACE;
     public static final ForgeConfigSpec.IntValue PIPE_LENGTH;
+    public static final ForgeConfigSpec.BooleanValue CONVEYOR_RIDERS;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -72,6 +73,10 @@ public final class ServerConfig {
                 .defineInRange("beltLength", 5, 1, 32);
         BELTS_PER_WHEEL = b.comment("How many machines one Water Wheel can turn.")
                 .defineInRange("machinesPerWheel", 4, 1, 16);
+        b.pop();
+        b.push("conveyor");
+        CONVEYOR_RIDERS = b.comment("Conveyor Belts carry mobs and players along where they're level or sloped (sneak to stand still).")
+                .define("carriesRiders", true);
         b.pop();
         b.push("itemPipes");
         PIPE_ITEMS = b.comment("How many items an Output end takes at a time.")

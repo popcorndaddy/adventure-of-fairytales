@@ -310,13 +310,16 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
 - No drive shafts of our own: Create has them.
 - **Ch 7 keeps the conveyor, arm and filter** (owner, 20 Dec), so the mod works without Create and beside it. The conveyor **runs for
   free**: "it makes things too complicated and less fun any other way". It must look right flat, sloped, straight up, round corners
-  and split in a Y. Proposed, waiting for his OK on the moving preview (`tools/industry_art/conveyor/preview.py`):
+  and split in a Y. Built 20 Dec; look approved (colour B: charcoal belt, worn iron, Emberbrass straps):
   - One block. Each piece shapes itself to its neighbours; there are no separate corner, slope, lift or splitter blocks. The climbing
     belt takes the Item Lift's place.
   - Every piece is one curve from edge to edge, and neighbours meet at the same height and angle. Corners are always flat: a belt
     climbs or turns in one block, never both.
   - A Y shares items out in turn. An Item Filter on one way sends only those items there. If one way is full, the other takes them.
   - Belts can also join: a side belt feeds in where there's a gap, so items never overlap.
+  - It carries mobs and players on the level and up slopes, **never straight up** ("that would make no sense"). Sneaking stands still.
+  - A belt run into an Item Pipe feeds it with no wrench, and a pipe feeds a belt at its start or from above.
+  - Still to build in Ch 7: the Item Filter, then the Transfer Arm.
 - **The Alloy Crucible and Emberbrass move to Ch 3,** because the first gear needs Emberbrass. Steel stays in Ch 5.
 
 ## 10. Already built, and what changes for it

@@ -1,0 +1,152 @@
+package com.aof.industry.conveyor;
+
+import static com.aof.industry.conveyor.BeltPath.*;
+
+import com.aof.industry.Registry;
+import com.aof.industry.ServerConfig;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/**
+ * The Conveyor Belt (Ch 7; owner, 20 Dec): one block that runs for free and shapes itself (ConveyorRules). It runs the way you face as
+ * you place it. Placed on top of another belt it stands upright; sneak to lay it flat there instead. It carries items everywhere,
+ * and mobs and players where it's level or sloped (never straight up); sneaking keeps you where you are.
+ */
+public class ConveyorBlock extends BaseEntityBlock {
+    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    /** See {@link BeltPath}. */
+    public static final IntegerProperty SHAPE = IntegerProperty.create("shape", 0, SHAPES - 1);
+    public static final BooleanProperty FEET = BooleanProperty.create("feet");
+    private static final VoxelShape[] BOX = new VoxelShape[SHAPES * 4];
+
+    public ConveyorBlock(Properties p) { super(p); registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(SHAPE, 0).setValue(FEET, false)); }
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING, SHAPE, FEET); }
+
+    // ---- placing ----
+    @Override public BlockState getStateForPlacement(BlockPlaceContext c) {
+        BlockState under = c.getLevel().getBlockState(c.getClickedPos().below()), s = defaultBlockState().setValue(FACING, c.getHorizontalDirection());
+        if (c.getClickedFace() == Direction.UP && under.is(this) && !c.isSecondaryUseActive()) return s.setValue(FACING, under.getValue(FACING)).setValue(SHAPE, climb(under.getValue(SHAPE)) < 0 ? DROP : HEAD);
+        return s;
+    }
+    @Override public void onPlace(BlockState s, Level l, BlockPos p, BlockState was, boolean moving) { if (!l.isClientSide && !was.is(this)) ConveyorRules.refresh(l, p); }
+    @Override public void onRemove(BlockState s, Level l, BlockPos p, BlockState now, boolean moving) {
+        if (s.is(now.getBlock())) return;
+        if (l.getBlockEntity(p) instanceof ConveyorBlockEntity be) be.spill();
+        super.onRemove(s, l, p, now, moving);
+        if (!l.isClientSide) ConveyorRules.refresh(l, p);
+    }
+    @Override public BlockState updateShape(BlockState s, Direction d, BlockState n, LevelAccessor l, BlockPos p, BlockPos np) {
+        if (l instanceof Level v && !v.isClientSide && (d == Direction.DOWN || d == Direction.UP)) v.scheduleTick(p, this, 1);      // feet, and head room for a slope
+        return s;
+    }
+    @Override public void tick(BlockState s, net.minecraft.server.level.ServerLevel l, BlockPos p, net.minecraft.util.RandomSource r) { ConveyorRules.refresh(l, p); }
+    /** The wrench: a standing run turns round, up to down; any other belt turns a quarter. */
+    public static void wrench(Level l, BlockPos p) {
+        BlockState s = l.getBlockState(p); int c = climb(s.getValue(SHAPE));
+        if (c == 0) l.setBlock(p, s.setValue(FACING, s.getValue(FACING).getClockWise()).setValue(SHAPE, 0), 3);
+        else {
+            BlockPos q = p;
+            while (l.getBlockState(q.below()).is(s.getBlock()) && climb(l.getBlockState(q.below()).getValue(SHAPE)) == c) q = q.below();
+            for (; l.getBlockState(q).is(s.getBlock()) && climb(l.getBlockState(q).getValue(SHAPE)) == c; q = q.above()) { l.setBlock(q, l.getBlockState(q).setValue(SHAPE, c > 0 ? DROP : HEAD), 2 | 16); }
+            for (BlockPos k = p; l.getBlockState(k).is(s.getBlock()); k = k.above()) ConveyorRules.refresh(l, k);
+            for (BlockPos k = p; l.getBlockState(k).is(s.getBlock()); k = k.below()) ConveyorRules.refresh(l, k);
+        }
+        ConveyorRules.refresh(l, p);
+    }
+    @Override public BlockState rotate(BlockState s, Rotation r) { return s.setValue(FACING, r.rotate(s.getValue(FACING))); }
+    @Override public BlockState mirror(BlockState s, Mirror m) { return s.rotate(m.getRotation(s.getValue(FACING))); }
+
+    // ---- by hand ----
+    @Override public InteractionResult use(BlockState s, Level l, BlockPos p, Player player, InteractionHand hand, BlockHitResult hit) {
+        ItemStack held = player.getItemInHand(hand);
+        if (hand != InteractionHand.MAIN_HAND || held.is(asItem()) || !(l.getBlockEntity(p) instanceof ConveyorBlockEntity be)) return InteractionResult.PASS;
+        if (held.isEmpty()) {
+            if (be.rides().isEmpty()) return InteractionResult.PASS;
+            if (!l.isClientSide) { player.getInventory().placeItemBackInInventory(be.take(be.nearest(hit.getLocation()))); l.playSound(null, p, net.minecraft.sounds.SoundEvents.ITEM_PICKUP, net.minecraft.sounds.SoundSource.BLOCKS, 0.2f, 1.4f); }
+        } else if (!l.isClientSide && be.put(held.copy(), false)) { if (!player.getAbilities().instabuild) player.setItemInHand(hand, ItemStack.EMPTY); }
+        return InteractionResult.sidedSuccess(l.isClientSide);
+    }
+
+    // ---- riding ----
+    /** A pixel a tick, like the items. The ground slows a rider to 0.546 of its speed right after each push. */
+    private static final double PUSH = 1 / 16.0 * (1 - 0.546) / 0.546;
+    @Override public void stepOn(Level l, BlockPos p, BlockState s, Entity e) { carry(p, s, e); super.stepOn(l, p, s, e); }
+    @Override public void entityInside(BlockState s, Level l, BlockPos p, Entity e) {
+        if (!l.isClientSide && e instanceof ItemEntity item && item.isAlive() && !item.hasPickUpDelay() && l.getBlockEntity(p) instanceof ConveyorBlockEntity be && be.put(item.getItem().copy(), false)) item.discard();
+    }
+    /** Push whoever stands on it along. An upright belt is a wall: nobody rides up or down it. */
+    private static void carry(BlockPos p, BlockState s, Entity e) {
+        if (!ServerConfig.CONVEYOR_RIDERS.get() || e.isShiftKeyDown() || e.isPassenger() || e instanceof Player q && q.getAbilities().flying) return;
+        int k = s.getValue(SHAPE); if (k == RISE || k == FALL || e instanceof ItemEntity) return;
+        Direction f = s.getValue(FACING); Vec3 v = e.getDeltaMovement();
+        double[] at = local(f, (e.getX() - p.getX()) * 16, (e.getZ() - p.getZ()) * 16);
+        BeltPath path = of(k, firstIn(k), firstOut(k)); double[] t = path.at(path.nearest(at[0], (e.getY() - p.getY()) * 16, at[1])).t();
+        double[] w = world(f, t[0], t[2]);
+        e.setDeltaMovement(v.x + w[0] * PUSH, v.y, v.z + w[1] * PUSH); e.hasImpulse = true;
+    }
+    /** A spot in the block, in pixels, as a belt running south would see it; and a direction back again. */
+    static double[] local(Direction f, double x, double z) { return switch (f) { case WEST -> new double[]{z, 16 - x}; case NORTH -> new double[]{16 - x, 16 - z}; case EAST -> new double[]{16 - z, x}; default -> new double[]{x, z}; }; }
+    static double[] world(Direction f, double x, double z) { return switch (f) { case WEST -> new double[]{-z, x}; case NORTH -> new double[]{-x, -z}; case EAST -> new double[]{z, -x}; default -> new double[]{x, z}; }; }
+
+    // ---- what you bump into ----
+    private static VoxelShape box(Direction f, double x0, double y0, double z0, double x1, double y1, double z1) {
+        double[] a = world(f, x0 - 8, z0 - 8), b = world(f, x1 - 8, z1 - 8);
+        return Block.box(Math.min(a[0], b[0]) + 8, y0, Math.min(a[1], b[1]) + 8, Math.max(a[0], b[0]) + 8, y1, Math.max(a[1], b[1]) + 8);
+    }
+    private static VoxelShape shape(int k, Direction f) {
+        if (flat(k)) return Block.box(0, 0, 0, 16, 6, 16);
+        if (slopeUp(k) || slopeDown(k)) {
+            VoxelShape v = Shapes.empty();
+            for (int i = 0; i < 4; i++) { double h = 8 + 4 * (slopeUp(k) ? i : 3 - i); v = Shapes.or(v, box(f, 0, Math.max(0, h - 8), i * 4, 16, h, i * 4 + 4)); }
+            return v;
+        }
+        return switch (k) {
+            case FOOT -> Shapes.or(box(f, 0, 0, 0, 16, 6, 11), box(f, 0, 6, 8, 16, 16, 11));
+            case RISE -> box(f, 0, 0, 8, 16, 16, 11);
+            case HEAD -> box(f, 0, 0, 8, 16, 6, 16);
+            case DROP -> box(f, 0, 0, 0, 16, 6, 8);
+            case FALL -> box(f, 0, 0, 5, 16, 16, 8);
+            default -> Shapes.or(box(f, 0, 0, 5, 16, 6, 16), box(f, 0, 6, 5, 16, 16, 8));
+        };
+    }
+    @Override public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
+        int i = s.getValue(SHAPE) * 4 + s.getValue(FACING).get2DDataValue();
+        return BOX[i] == null ? BOX[i] = shape(s.getValue(SHAPE), s.getValue(FACING)) : BOX[i];
+    }
+    /** A slope reaches into the block above, like a fence: without this nobody on its upper half would count as standing on it. */
+    @Override public boolean collisionExtendsVertically(BlockState s, BlockGetter l, BlockPos p, Entity e) { return slopeUp(s.getValue(SHAPE)) || slopeDown(s.getValue(SHAPE)); }
+    @Override public VoxelShape getOcclusionShape(BlockState s, BlockGetter l, BlockPos p) { return Shapes.empty(); }
+    @Override public boolean isPathfindable(BlockState s, BlockGetter l, BlockPos p, net.minecraft.world.level.pathfinder.PathComputationType t) { return false; }
+    @Override public RenderShape getRenderShape(BlockState s) { return RenderShape.MODEL; }
+    @Override public BlockEntity newBlockEntity(BlockPos p, BlockState s) { return new ConveyorBlockEntity(p, s); }
+    @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level l, BlockState s, BlockEntityType<T> t) { return createTickerHelper(t, Registry.CONVEYOR_BE.get(), ConveyorBlockEntity::tick); }
+}

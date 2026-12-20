@@ -226,5 +226,7 @@
   "gui.aof_industry.power.turned": "Being turned",
   "tooltip.aof_industry.power.left": "Fuel: %s (using %s a second)",
   "tooltip.aof_industry.power.each": "Each item takes %s, enough for %s more",
-  "tooltip.aof_industry.power.engine": "Each item takes %s fuel from an Ember Engine"
+  "tooltip.aof_industry.power.engine": "Each item takes %s fuel from an Ember Engine",
+  "block.aof_industry.conveyor": "Conveyor Belt",
+  "jei.aof_industry.info.conveyor": "Carries items along in the open, for free. It runs the way you're facing when you place it, and shapes itself to the belts around it:\n- Turn: place the next belt facing a new way.\n- Slope: place the next belt one block higher or lower.\n- Straight up: place a belt on top of another. To run it down instead, right-click it with the Artificer's Wrench. Sneak to lay a belt flat on top of another.\n- Split: start a belt at its side, facing away. Items take turns.\n- Join: run a belt into its side.\n\nRight-click with an item to put it on, or with an empty hand to take one off. Dropped items land on it too. Machines beside the belt take what they can use, and the end fills whatever it runs into or drops onto: a machine, a chest or an Item Pipe.\n\nIt carries mobs and players on the level and up slopes. Sneak to stand still."
 }

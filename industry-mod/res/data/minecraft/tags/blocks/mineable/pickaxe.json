@@ -19,6 +19,7 @@
     "aof_industry:item_pipe",
     "aof_industry:crusher",
     "aof_industry:sifter",
-    "aof_industry:ember_engine"
+    "aof_industry:ember_engine",
+    "aof_industry:conveyor"
   ]
 }
