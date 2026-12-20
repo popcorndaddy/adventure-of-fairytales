@@ -94,6 +94,7 @@ public final class SelfTest {
             step("Meadow Bee", () -> meadowBee(origin));
             step("Batch 1 bees", () -> batchOneBees(origin));
             step("Batch 1 nests and the Frost Bloom", () -> batchOneNests(origin));
+            step("Rare look-alike bees", () -> easterEggs(origin));
             step("Mystical Agriculture crops", () -> cultivars(origin));
             step("Garden health", () -> garden(origin));
             step("Garden shimmer", () -> shimmer(origin));
@@ -171,6 +172,27 @@ public final class SelfTest {
                             || level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "centrifuge/" + comb + "_without_irons")).isPresent(),
                     "A centrifuge can open " + comb, "no centrifuge recipe for " + comb);
         }
+    }
+
+    private void easterEggs(BlockPos origin) {
+        var thor = com.aof.mysticalbees.species.SpeciesItems.THUNDER_BEE.get().create(level);
+        if (thor == null) { bad("A Thunder Bee can be made"); return; }
+        thor.moveTo(origin.getX() + 0.5, origin.getY() + 2, origin.getZ() + 0.5, 0, 0);
+        level.addFreshEntity(thor);
+        spawned.add(thor);
+        int prod = thor.getAttributeValue(cy.jdkdigital.productivebees.util.BeeAttributes.PRODUCTIVITY);
+        float health = thor.getMaxHealth();
+        com.aof.mysticalbees.species.EasterEggs.apply(thor, com.aof.mysticalbees.species.EasterEggs.THOR);
+        check("thor".equals(thor.egg()) && thor.getName().getString().equals(
+                        net.minecraft.network.chat.Component.translatable("entity.mysticalbees.egg.thor").getString()),
+                "A Thunder Bee can be Thor, and goes by that name", "egg " + thor.egg() + ", name " + thor.getName().getString());
+        check(thor.getAttributeValue(cy.jdkdigital.productivebees.util.BeeAttributes.PRODUCTIVITY) == Math.min(3, prod + 1)
+                        && thor.getMaxHealth() > health, "Thor is slightly stronger", "productivity or health unchanged");
+        net.minecraft.nbt.CompoundTag saved = new net.minecraft.nbt.CompoundTag();
+        thor.saveWithoutId(saved);
+        check("thor".equals(saved.getString("MBEgg")), "Thor stays Thor when saved (cages and hives keep him)", "MBEgg not saved");
+        check(com.aof.mysticalbees.species.EasterEggs.roll("meadow_bee", level.getRandom()).isEmpty(),
+                "Species without a look-alike never roll one", "a Meadow Bee rolled one");
     }
 
     private void batchOneNests(BlockPos origin) {

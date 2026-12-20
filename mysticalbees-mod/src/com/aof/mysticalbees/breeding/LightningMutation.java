@@ -60,6 +60,12 @@ public class LightningMutation {
                 int i = gale.get(level.getRandom().nextInt(gale.size()));
                 Inhabitant old = bees.get(i);
                 old.nbt.putString("id", THUNDER);   // genes, name and everything else stay as they were
+                String egg = com.aof.mysticalbees.species.EasterEggs.roll("thunder_bee", level.getRandom());
+                if (egg.isEmpty()) old.nbt.remove("MBEgg"); else old.nbt.putString("MBEgg", egg);
+                if (!egg.isEmpty()) {   // Thor is slightly stronger, as when he appears any other way
+                    old.nbt.putInt("bee_productivity", Math.min(3, old.nbt.getInt("bee_productivity") + 1));
+                    old.nbt.putInt("bee_endurance", Math.min(3, old.nbt.getInt("bee_endurance") + 1));
+                }
                 String name = old.nbt.contains("CustomName") ? old.localizedName
                         : SpeciesItems.THUNDER_BEE.get().getDescription().getString();
                 Inhabitant now = new Inhabitant(old.nbt, old.ticksInHive, old.minOccupationTicks, old.flowerPos, name);

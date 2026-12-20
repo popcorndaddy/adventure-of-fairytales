@@ -21,6 +21,8 @@ public class MysticalBeeRenderer extends ProductiveBeeRenderer {
     public MysticalBeeRenderer(EntityRendererProvider.Context context) {
         super(context);
         addLayer(new BeeGlowLayer(this, context.bakeLayer(PB_DEFAULT_LAYER)));
+        addLayer(new JebLayer(this, context.bakeLayer(PB_DEFAULT_LAYER)));
+        addLayer(new EggLayer(this, context.getModelSet()));
     }
 
     @Override

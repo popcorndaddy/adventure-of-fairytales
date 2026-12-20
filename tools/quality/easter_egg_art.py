@@ -211,6 +211,29 @@ def spark_gif(tag="v1"):
     return out
 
 
+JAVA = m.ROOT / "mysticalbees-mod/src/com/aof/mysticalbees/client/EggParts.java"
+
+
+def write_java():
+    """The accessory boxes for the client's EggLayer, from the same lists the textures are drawn from, so the two
+    never drift apart."""
+    def rows(parts):
+        return ",\n".join("            {%sF}" % "F, ".join(repr(float(v)) for v in p[:8]) for p in parts)
+    body = "\n".join(f"    static final float[][] {egg.upper()} = {{\n{rows(parts)}\n    }};" for egg, (_, _, parts) in EGGS.items())
+    JAVA.write_text(f"""package com.aof.mysticalbees.client;
+
+/**
+ * Written by tools/quality/easter_egg_art.py (don't edit by hand): the accessory boxes of the rare look-alike bees, each
+ * x, y, z, width, height, depth (in the bee body's frame, as Productive Bees' boxes are) and the texture's u, v.
+ */
+final class EggParts {{
+{body}
+
+    private EggParts() {{}}
+}}
+""")
+
+
 if __name__ == "__main__":
     print(preview())
     print(spark_gif())
@@ -219,3 +242,4 @@ if __name__ == "__main__":
             texture(parts).save(TEX / bee / f"{egg}.png")
         for i, frame in enumerate(THOR_SPARKS):
             texture(frame).save(TEX / "thunder" / f"thor_spark_{i}.png")
+        write_java()

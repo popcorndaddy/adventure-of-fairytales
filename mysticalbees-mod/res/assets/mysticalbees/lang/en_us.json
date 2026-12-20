@@ -175,5 +175,8 @@
  "tooltip.mysticalbees.frost_nest": "A wild nest of Frost Bees, found on snow and ice in snowy slopes, ice spikes and frozen peaks. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while.",
  "block.mysticalbees.gale_nest": "Gale Nest",
  "tooltip.mysticalbees.gale_nest": "A wild nest of Gale Bees, found on bare stone in windswept hills and stony peaks. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while.",
- "block.mysticalbees.potted_frost_bloom": "Potted Frost Bloom"
+ "block.mysticalbees.potted_frost_bloom": "Potted Frost Bloom",
+ "entity.mysticalbees.egg.thor": "Thor",
+ "entity.mysticalbees.egg.jack_frost": "Jack Frost",
+ "entity.mysticalbees.egg.may_queen": "May Queen"
 }

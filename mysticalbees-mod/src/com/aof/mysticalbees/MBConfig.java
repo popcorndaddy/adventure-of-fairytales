@@ -25,6 +25,9 @@ public final class MBConfig {
     public static final ForgeConfigSpec.IntValue GLOW_NEST_CHUNKS;
     public static final ForgeConfigSpec.IntValue FROST_NEST_CHUNKS;
     public static final ForgeConfigSpec.IntValue GALE_NEST_CHUNKS;
+    public static final ForgeConfigSpec.IntValue THOR_ODDS;
+    public static final ForgeConfigSpec.IntValue JACK_FROST_ODDS;
+    public static final ForgeConfigSpec.IntValue MAY_QUEEN_ODDS;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -90,6 +93,13 @@ public final class MBConfig {
                 .defineInRange("frostBeeNestChunks", 12, 1, 1000);
         GALE_NEST_CHUNKS = b.comment("Gale Bee nests (windswept hills, stony peaks; sit on bare stone)")
                 .defineInRange("galeBeeNestChunks", 12, 1, 1000);
+        // the rare look-alikes (owner, 20 Dec): random only, never passed on to young
+        THOR_ODDS = b.comment("Thor: one new Thunder Bee in about this many is Thor (0 turns him off)")
+                .defineInRange("thorOdds", 1000, 0, 1000000);
+        JACK_FROST_ODDS = b.comment("Jack Frost: one new Frost Bee in about this many is Jack Frost (0 turns him off)")
+                .defineInRange("jackFrostOdds", 500, 0, 1000000);
+        MAY_QUEEN_ODDS = b.comment("May Queen: one new Bloom Bee in about this many is the May Queen (0 turns her off)")
+                .defineInRange("mayQueenOdds", 500, 0, 1000000);
         b.pop();
         SPEC = b.build();
     }

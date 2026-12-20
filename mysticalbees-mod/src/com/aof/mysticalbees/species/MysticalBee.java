@@ -31,6 +31,15 @@ public class MysticalBee extends ProductiveBee {
     private String flowerId;
     private TagKey<Block> flowerKey;
 
+    /** Which rare look-alike this bee is ("" for none), synced so the client can draw it (EasterEggs, EggLayer). */
+    private static final net.minecraft.network.syncher.EntityDataAccessor<String> EGG =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(MysticalBee.class, net.minecraft.network.syncher.EntityDataSerializers.STRING);
+    static final String EGG_TAG = "MBEgg";
+    /** Jack Frost's frosted grass: where and when each patch thaws again (not saved; any left over is ordinary snow). */
+    private final java.util.ArrayDeque<long[]> frost = new java.util.ArrayDeque<>();
+    /** Jack Frost frosts the grass under him for this many ticks. */
+    static final int FROST_TICKS = 1200;
+
     public MysticalBee(EntityType<? extends Bee> type, Level level) {
         super(type, level);
         // Productive Bees' home search reads this field directly, so set it here as its own SolitaryBee does
@@ -72,8 +81,48 @@ public class MysticalBee extends ProductiveBee {
     @Override
     public void aiStep() {
         super.aiStep();
-        if (level().isClientSide && tickCount % 40 == 0 && getRandom().nextInt(3) == 0 && !isComfortable())
-            level().addParticle(net.minecraft.core.particles.ParticleTypes.ANGRY_VILLAGER, getX(), getY() + 0.6, getZ(), 0, 0, 0);
+        if (level().isClientSide) {
+            if (tickCount % 40 == 0 && getRandom().nextInt(3) == 0 && !isComfortable())
+                level().addParticle(net.minecraft.core.particles.ParticleTypes.ANGRY_VILLAGER, getX(), getY() + 0.6, getZ(), 0, 0, 0);
+            if (EasterEggs.THOR.equals(egg()) && thorSparkTick(tickCount, getId()) == 0) {   // a spark off his hammer
+                double yaw = Math.toRadians(yBodyRot), side = 0.45, fwd = 0.15;
+                level().addParticle(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK,
+                        getX() - Math.cos(yaw) * side - Math.sin(yaw) * fwd, getY() + 0.15,
+                        getZ() - Math.sin(yaw) * side + Math.cos(yaw) * fwd, 0, 0.05, 0);
+            }
+        } else if (EasterEggs.JACK_FROST.equals(egg())) {
+            jackFrost();
+        }
+    }
+
+    /** How long Thor's hammer waits between crackles, and how long one lasts, in ticks. */
+    public static final int THOR_CYCLE = 60, THOR_CRACKLE = 6;
+
+    /** Where this tick falls in Thor's crackle: 0 to THOR_CRACKLE - 1 while it crackles, -1 otherwise. */
+    public static int thorSparkTick(int tickCount, int id) {
+        int t = Math.floorMod(tickCount + id * 37, THOR_CYCLE);
+        return t < THOR_CRACKLE ? t : -1;
+    }
+
+    /** Now and then a light frost (a thin snow layer) on the grass block under Jack Frost, which thaws after a minute. */
+    private void jackFrost() {
+        net.minecraft.server.level.ServerLevel level = (net.minecraft.server.level.ServerLevel) level();
+        long now = level.getGameTime();
+        while (!frost.isEmpty() && frost.peekFirst()[1] <= now) {
+            BlockPos p = BlockPos.of(frost.pollFirst()[0]);
+            if (level.isLoaded(p) && level.getBlockState(p).is(net.minecraft.world.level.block.Blocks.SNOW)
+                    && level.getBlockState(p).getValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS) == 1)
+                level.removeBlock(p, false);
+        }
+        if (tickCount % 100 != 0 || getRandom().nextInt(3) != 0 || climateHere() == JobRules.Band.HOT || frost.size() >= 8) return;
+        BlockPos.MutableBlockPos p = blockPosition().mutable();
+        for (int i = 0; i < 4 && level.isLoaded(p) && level.getBlockState(p).isAir(); i++) p.move(net.minecraft.core.Direction.DOWN);
+        if (!level.isLoaded(p) || !level.getBlockState(p).is(net.minecraft.world.level.block.Blocks.GRASS_BLOCK)) return;
+        BlockPos top = p.above();
+        if (!level.getBlockState(top).isAir()) return;
+        level.setBlockAndUpdate(top, net.minecraft.world.level.block.Blocks.SNOW.defaultBlockState());
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.SNOWFLAKE, top.getX() + 0.5, top.getY() + 0.2, top.getZ() + 0.5, 6, 0.3, 0.1, 0.3, 0.01);
+        frost.addLast(new long[]{top.asLong(), now + FROST_TICKS});
     }
 
     /** The species file's id, which is this bee's entity type id, for example mysticalbees:meadow_bee. */
@@ -86,12 +135,46 @@ public class MysticalBee extends ProductiveBee {
         return SpeciesLoader.get(speciesId());
     }
 
-    /** Productive Bees gives every new bee random genes; ours then take the species' starting values. */
+    /** Productive Bees gives every new bee random genes; ours then take the species' starting values and, rarely,
+     *  turn out to be one of the look-alikes (rolled once here, so young never inherit it). */
     @Override
     public void setDefaultAttributes() {
         boolean fresh = !hasBeeAttributes();
         super.setDefaultAttributes();
-        if (fresh) applyStartingGenes();
+        if (fresh) {
+            applyStartingGenes();
+            String egg = EasterEggs.roll(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath(), getRandom());
+            if (!egg.isEmpty()) EasterEggs.apply(this, egg);
+        }
+    }
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(EGG, "");
+    }
+
+    public String egg() { return this.entityData.get(EGG); }
+
+    public void setEgg(String egg) { this.entityData.set(EGG, egg); }
+
+    @Override
+    public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        if (!egg().isEmpty()) tag.putString(EGG_TAG, egg());
+    }
+
+    @Override
+    public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.readAdditionalSaveData(tag);   // may roll a fresh bee's genes, and its egg, through setDefaultAttributes
+        if (tag.contains(EGG_TAG)) setEgg(tag.getString(EGG_TAG));
+    }
+
+    /** Thor, Jack Frost and the May Queen go by their own names unless a player names them. */
+    @Override
+    protected net.minecraft.network.chat.Component getTypeName() {
+        String egg = egg();
+        return egg.isEmpty() ? super.getTypeName() : net.minecraft.network.chat.Component.translatable("entity.mysticalbees.egg." + egg);
     }
 
     void applyStartingGenes() {

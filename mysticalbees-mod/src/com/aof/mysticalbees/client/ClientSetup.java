@@ -19,6 +19,13 @@ public final class ClientSetup {
         for (var type : com.aof.mysticalbees.species.MBEntities.ALL) e.registerEntityRenderer(type.get(), MysticalBeeRenderer::new);
     }
 
+    /** The look-alike bees' accessory models (EggModel). */
+    public static void layerDefinitions(net.minecraftforge.client.event.EntityRenderersEvent.RegisterLayerDefinitions e) {
+        e.registerLayerDefinition(EggModel.THOR, EggModel::thor);
+        e.registerLayerDefinition(EggModel.JACK_FROST, EggModel::jackFrost);
+        e.registerLayerDefinition(EggModel.MAY_QUEEN, EggModel::mayQueen);
+    }
+
     public static void particles(net.minecraftforge.client.event.RegisterParticleProvidersEvent e) {
         e.registerSpriteSet(MysticalBees.THRIVE_GLINT.get(), ThriveGlintParticle.Provider::new);
     }

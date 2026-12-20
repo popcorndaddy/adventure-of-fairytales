@@ -61,6 +61,7 @@ public class BeeJobGoal extends Goal {
     public boolean canUse() {
         if (bee.level().isClientSide || --wait > 0) return false;
         wait = INTERVAL + bee.getRandom().nextInt(INTERVAL / 2);
+        if (com.aof.mysticalbees.species.EasterEggs.MAY_QUEEN.equals(bee.egg())) wait /= 2;   // the May Queen spreads flowers faster
         SpeciesData d = bee.species();
         BlockPos hive = bee.getHivePos();
         return d != null && hive != null && WORKS.contains(d.job()) && bee.level().isLoaded(hive)
