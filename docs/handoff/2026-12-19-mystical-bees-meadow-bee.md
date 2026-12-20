@@ -3,10 +3,8 @@
 **Who:** Duet Claude (thread "Quality pass on Buddies and Mystical Bees"), board #205.
 **Branch:** `claude/project-thread-874y6f`.
 **State:** code done and reviewed (one fresh review on the whole branch, every Critical and Important finding fixed).
-**Not ready to build yet:** the Meadow Bee (Lavender colours, 20 Dec), Wild Pollen and Meadow Comb are approved and
-committed; the Meadow Comb uses Productive Bees' own comb textures, tinted in `ClientSetup.itemColors`. The Meadow
-Nest textures wait on Colten's approval; until they are committed the nest shows a missing texture. Duet updates this
-line when he approves.
+**Ready to build (20 Dec):** all art is approved and committed: the Meadow Bee (Lavender colours), Wild Pollen and
+the Meadow Nest. The Meadow Comb uses Productive Bees' own comb textures, tinted in `ClientSetup.itemColors`.
 **Not built, not VERIFIED IN-GAME:** this container has no Minecraft toolchain.
 
 ## What it adds
@@ -28,16 +26,15 @@ line when he approves.
 
 ## What Main does
 
-1. Wait for the art commit (see State above).
-2. Build with `tools/build_mod.sh` against Productive Bees 1.20.1 (pack fileID 5566102; confirm the jar name).
+1. Build with `tools/build_mod.sh` against Productive Bees 1.20.1 (pack fileID 5566102; confirm the jar name).
    GeckoLib is no longer a dependency of Mystical Bees.
-3. Bump `mysticalbees-mod` `mods.toml` to **1.4.0** (left at 1.3.0 so the version check passes until the jar exists),
+2. Bump `mysticalbees-mod` `mods.toml` to **1.4.0** (left at 1.3.0 so the version check passes until the jar exists),
    put `mysticalbees-1.4.0.jar` in `overrides/mods`, remove 1.3.0. Network version is already 4, so 1.3.0 clients
    can't join a 1.4.0 server.
-4. Bench: `/mysticalbees selftest`. New step "Meadow Bee" checks the tag, species file, PB ingredient list, starting
+3. Bench: `/mysticalbees selftest`. New step "Meadow Bee" checks the tag, species file, PB ingredient list, starting
    genes, caging, hive produce, centrifuge recipe, the hive crop list, the nest (empty-nest refill by biome, the bees'
    way home, capacity) and the Bumblezone tag.
-5. Ask Colten before any test on his PC.
+4. Ask Colten before any test on his PC.
 
 ## In-game list for the PC test
 
