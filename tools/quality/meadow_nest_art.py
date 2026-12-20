@@ -1,6 +1,6 @@
 """The Meadow Nest's block textures, drawn as 16x16 pixel grids (one character per pixel). It follows the layered
 straw look of vanilla's bee nest and Productive Bees' nests, so players read it as a nest at once, in paler meadow
-straw with green grass strands and small white and pink flowers woven into one band as its mark.
+straw with green grass strands and small white and lavender flowers woven into one band as its mark (lavender to match the bee, owner's pick 20 Dec).
 
     python3 tools/quality/meadow_nest_art.py        # writes front, side, top and bottom, and a review preview
 """
@@ -19,7 +19,7 @@ VAN = ROOT.parent / "ref/mcassets/assets/minecraft/textures/block"
 PAL = {
     "a": "#fff1b8", "b": "#f3d77e", "c": "#ddb665", "d": "#c6964a", "e": "#9e7037", "f": "#7b532a",
     "G": "#93c25a", "g": "#6b9a3e",                  # grass strands
-    "p": "#fbf7ff", "P": "#f2a9c9", "y": "#f6cf36",  # flowers: white petal, pink petal, yellow centre
+    "p": "#fbf7ff", "P": "#b99ad8", "y": "#f6cf36",  # flowers: white petal, lavender petal (the bee's colour), yellow centre
     "h": "#6a4524", "H": "#3f2715",                  # entrance holes
     "w": "#b39467", "v": "#9a7c56", "k": "#6f553b",  # weathered base band
     ".": None,
