@@ -67,12 +67,14 @@ THOR = [
     (-3, -4, 5.05, 6, 5, 0, 26, 34, {
         "south": g("RRRRRR", "RrRRRR", "RRRrRR", "rRRRRr", "q.rq.q"),
         "north": g("RRRRRR", "RRRRrR", "RRrRRR", "rRRRRr", "q.qr.q")}),
-    # hammer: handle gripped between the front legs, square steel head hanging below (centred under the bee; owner,
-    # 20 Dec: "the way hes holding the hammer is a little off")
-    (-0.5, 3.5, -2.5, 1, 3, 1, 42, 26, {"north": g("b", "B", "l"), "south": g("b", "B", "l"), "east": g("b", "B", "l"),
-                                     "west": g("b", "B", "l"), "up": g("b"), "down": g("l")}),
-    (-1.5, 6.5, -3, 3, 2, 2, 48, 26, {"north": g("SSs", "stM"), "south": g("sst", "tMM"), "east": g("Ss", "tM"),
-                                   "west": g("Ss", "tM"), "up": g("SSS", "sss"), "down": g("ttt", "MMM")}),
+    # hammer: held out to his right like a person holds one (owner, 20 Dec: "maybe put it horizontal, like hes holding
+    # it like a person would slightly ... its a funny easter egg"): the handle runs sideways from the front legs, the
+    # steel head stands upright at its end
+    (2.5, 3.5, -2.5, 4, 1, 1, 40, 34, {"north": g("lBbb"), "south": g("lBbb"), "up": g("lBbb"), "down": g("lBbb"),
+                                       "east": g("b"), "west": g("l")}),
+    (6.5, 2, -3.5, 2, 3, 3, 40, 26, {"north": g("SS", "st", "tM"), "south": g("Ss", "tt", "MM"),
+                                     "east": g("SSs", "sts", "tMM"), "west": g("sSS", "sts", "MMt"),
+                                     "up": g("SS", "SS", "ss"), "down": g("tt", "tM", "MM")}),
 ]
 JACK = [
     # a thick red scarf with white stripes, wrapped round the body behind the face (red so it stands out on the
@@ -102,15 +104,15 @@ QUEEN = [
 # spark particle beside it. Only the hammer's boxes, same places as in THOR.
 SPARK = {"a": "#cfeeff", "A": "#8fcfff", "z": "#ffffff"}
 PAL.update(SPARK)
-_HANDLE = (-0.5, 3.5, -2.5, 1, 3, 1, 42, 26)
-_HEAD = (-1.5, 6.5, -3, 3, 2, 2, 48, 26)
+_HANDLE = (2.5, 3.5, -2.5, 4, 1, 1, 40, 34)
+_HEAD = (6.5, 2, -3.5, 2, 3, 3, 40, 26)
 THOR_SPARKS = [
-    [(*_HANDLE, {"north": g(".", "a", "."), "east": g("a", ".", "A"), "west": g(".", "A", "."), "south": g("A", ".", ".")}),
-     (*_HEAD, {"north": g("zA.", ".az"), "south": g(".za", "A.."), "east": g("a.", ".A"), "west": g(".a", "A."),
-               "up": g("a.A", ".z."), "down": g(".a.", "A.a")})],
-    [(*_HANDLE, {"north": g("a", ".", "A"), "east": g(".", "a", "."), "west": g("A", ".", "a"), "south": g(".", "a", ".")}),
-     (*_HEAD, {"north": g(".az", "zA."), "south": g("A.z", ".a."), "east": g(".a", "A."), "west": g("a.", ".A"),
-               "up": g(".z.", "A.a"), "down": g("a.A", ".a.")})],
+    [(*_HANDLE, {"north": g(".a.A"), "up": g("..a."), "south": g("A.a.")}),
+     (*_HEAD, {"north": g("za", ".A", "a."), "south": g(".z", "A.", ".a"), "east": g("a.z", ".A.", "z.a"),
+               "west": g("z.a", ".A.", "a.z"), "up": g("a.", ".z", "A."), "down": g(".a", "A.", ".a")})],
+    [(*_HANDLE, {"north": g("A.a."), "up": g(".a.A"), "south": g(".a.A")}),
+     (*_HEAD, {"north": g(".A", "za", ".z"), "south": g("a.", ".z", "A."), "east": g(".A.", "z.a", ".z."),
+               "west": g(".z.", "a.z", ".A."), "up": g(".a", "z.", ".A"), "down": g("A.", ".a", "z.")})],
 ]
 
 EGGS = {"thor": ("thunder", "Thor", THOR), "jack_frost": ("frost", "Jack Frost", JACK),
@@ -201,7 +203,7 @@ def spark_gif(tag="v1"):
         if st is not None:
             acc.alpha_composite(texture(THOR_SPARKS[st]))
         tex = combined(TEX / bee / "bee.png", acc, Path(f"/tmp/thor_spark_{st}.png"))
-        im = m.geo_render.render(gp, tex, size=(320, 320), yaw=28, pitch=-14, scale=14, center=(0, 1))
+        im = m.geo_render.render(gp, tex, size=(360, 300), yaw=28, pitch=-14, scale=15, center=(0, 3))
         bg = Image.new("RGBA", im.size, (139, 139, 139, 255)); bg.alpha_composite(im)
         frames += [bg.convert("RGB").convert("P", palette=Image.ADAPTIVE, colors=128)] * t
     out = m.PREVIEW / f"thor_hammer_{tag}.gif"
