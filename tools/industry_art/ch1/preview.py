@@ -19,32 +19,37 @@ ITEMS = {'iron': ('/tmp/ref/vanilla/assets/minecraft/textures/item/iron_ingot.pn
                  '/home/claude/adventure-of-fairytales/industry-mod/res/assets/aof_industry/textures/item/iron_plate.png'),
          'copper': ('/tmp/ref/vanilla/assets/minecraft/textures/item/copper_ingot.png',
                     '/tmp/ref/create/assets/create/textures/item/copper_sheet.png')}
-def hot_icon(path, k):
-    """The item's own texture, glowing: each pixel keeps its shading but takes the glow colour for its brightness."""
-    im = Image.open(path).convert('RGBA').crop((0, 0, 16, 16)); px = im.load()
-    for y in range(16):
-        for x in range(16):
-            r, g, b, a = px[x, y]
-            if not a: continue
-            tone = (r + g + b) / 765
-            hc = glowcol(min(1, k * (0.55 + 0.45 * tone)))
-            m = min(1, k * 1.25)
-            px[x, y] = tuple(int((r, g, b)[i] + (hc[i] - (r, g, b)[i]) * m) for i in range(3)) + (a,)
-    return im
+def metal_texture(metal, kind, k):
+    """The worked-metal grid in the colours of the real item (its ingot or plate texture), glowing by heat k."""
+    pal = bench.metal_palette(Image.open(ITEMS[metal][0 if kind == 'ingot' else 1]).convert('RGBA').crop((0, 0, 16, 16)))
+    tone = {'3': pal[1], '4': pal[2], '5': pal[3]}
+    w = Image.new('RGBA', (16, 16))
+    for y, row in enumerate(bench.WORKED):
+        for x, ch in enumerate(row):
+            c = tone.get(ch, pal[0])
+            lum = (c[0] + c[1] + c[2]) / 765
+            hc = glowcol(min(1, k * (0.55 + 0.45 * lum))); m = min(1, k * 1.25)
+            w.putpixel((x, y), tuple(int(c[i] + (hc[i] - c[i]) * m) for i in range(3)) + (255,))
+    return w
 
-def metal_parts(step, metal, hot=None, size=None):
-    kind, sx, sz, h = bench.STEPS[step] if size is None else size
+def metal_parts(step, metal, hot=None, boxes=None):
     k = heat(step) if hot is None else hot
-    icon = hot_icon(ITEMS[metal][0 if kind == 'ingot' else 1], k)
-    cx, cy, cz = bench.PLATE_CENTRE
-    x0, x1 = 16 - (cx + sx / 2), 16 - (cx - sx / 2); z0, z1 = 16 - (cz + sz / 2), 16 - (cz - sz / 2)
-    return [((x0, cy, z0), (x1, cy + h, z1), {'up': (icon, (0, 0, 16, 16))}, None)]
+    boxes = bench.STEPS[step] if boxes is None else boxes
+    kind = 'plate' if len(boxes) == 1 else 'ingot'
+    w = metal_texture(metal, kind, k)
+    cx, y, cz = bench.PLATE_CENTRE; out = []
+    for sx, sz, h in boxes:
+        x0, x1 = 16 - (cx + sx / 2), 16 - (cx - sx / 2); z0, z1 = 16 - (cz + sz / 2), 16 - (cz - sz / 2)
+        u, v, hh = max(1, int(round(sx))), max(1, int(round(sz))), max(1, int(round(h)))
+        out.append(((x0, y, z0), (x1, y + h, z1), {'front': (w, (0, 0, u, hh)), 'side': (w, (0, 0, v, hh)), 'up': (w, (0, 0, u, v))}, None))
+        y += h
+    return out
 
 def frame(step=None, metal='iron', glow=False, s=9):
     p = parts_of('/tmp/bp/models/block/artificers_workbench.json', '/tmp/bp')
     if glow:   # the beat: the coals brighten
-        bright = bench.grid(["hij", "jij", "hih"])
-        p = [(lo, hi, ({**fm, 'up': (bright, (0, 0, 3, 3))} if 'up' in fm and fm['up'][1] == (4, 0, 7, 3) else fm), rot) for lo, hi, fm, rot in p]
+        bright = bench.grid(["hijh", "jiji", "ijij", "hjih"])
+        p = [(lo, hi, ({**fm, 'up': (bright, (0, 0, 4, 4))} if 'up' in fm and fm['up'][1] == (5, 0, 9, 4) else fm), rot) for lo, hi, fm, rot in p]
     # the preview renderer sorts faces roughly, so each box is drawn on its own and the boxes are stacked back to front
     # (the game's renderer has a real depth buffer)
     if step is not None: p += metal_parts(step, metal)
@@ -58,9 +63,9 @@ def frame(step=None, metal='iron', glow=False, s=9):
 
 if __name__ == '__main__':
     out = sys.argv[1]
-    shots = [('Empty, between beats', dict()), ('On the beat (coals glow)', dict(glow=True)),
-             ('Iron ingot laid down', dict(step=0)), ('After 2 strikes', dict(step=2)),
-             ('Last strike, then the plate pops up', dict(step=4)), ('Copper, halfway', dict(step=2, metal='copper'))]
+    shots = [('Empty, on the beat (forge glows)', dict(glow=True)), ('Iron ingot laid down (3D)', dict(step=0)),
+             ('After 1 strike', dict(step=1)), ('After 2 strikes', dict(step=2)),
+             ('After 3 strikes: a plate', dict(step=3)), ('Last strike, then it pops off', dict(step=4))]
     W = 270; c = Image.new('RGBA', (W * 3, W * 2 + 230), (139, 139, 139, 255)); d = ImageDraw.Draw(c)
     for i, (label, kw) in enumerate(shots):
         x, y = (i % 3) * W, (i // 3) * W

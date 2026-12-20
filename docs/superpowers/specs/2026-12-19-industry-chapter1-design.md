@@ -14,10 +14,13 @@ from plates, so this is the player's first hour with the mod.
   an empty hand to take it back.
 - **Hammering:** right-click the bench while holding the Artificer's Hammer to strike. Each strike flattens the metal
   you can see, in steps from ingot to plate, with sparks and a clang. When it's flat, the plate pops up.
-- **The metal shown is the real item** (owner, 19 Dec: the textures must match the metal on it through every phase): the
-  ingot you laid down, lying flat, then the plate it becomes, each in its own texture. It glows hot from the forge and
+- **The metal is a real 3D shape** (owner, 19 Dec: "fully 3D ... and need to flatten each time"): a proper ingot (a wide
+  base with a narrower top) that spreads wider and thinner with every strike until it is a plate. It wears the real
+  item's colours (owner, 19 Dec: the textures must match the metal on it through every phase), taken from the ingot's
+  own texture and then the plate's. It glows hot from the forge and
   cools with each strike, so its own texture shows through by the end.
-- **Look (approved 19 Dec):** a raised anvil, a small brick forge in the back corner, a tool board, a drawer and rails.
+- **Look:** our own anvil (a polished striking face with a hardy hole, dark iron sides, waist, feet and a horn;
+  owner, 19 Dec: "a plate you would hit things on similar to an anvil"), a small brick forge in the back corner, a tool board, a drawer and rails.
 - **The beat:** the bench's ember glows brighter for a moment every 0.8 seconds, with a soft tick. A strike on the
   glow counts double. Six strikes make a plate, or three on the beat. Nothing ever fails; rhythm just makes it faster.
 - **Metals:** iron, copper and gold, plus ours once they exist (Emberbrass, Moonsilver). Any ingot whose plate exists

@@ -31,6 +31,23 @@ FORGE = [  # the little brick forge: its mouth (4x3) at (0,0), the coal grate on
     "kijk.2gh2",
     ".....OkgO",
 ]
+ANVIL_PAL = {'K': (30, 31, 36), '2': (54, 56, 62), '3': (72, 74, 82), '4': (104, 106, 114), '5': (168, 170, 176)}
+ANVIL_SIDE = [  # dark wrought iron: a lit bevel along the top edge, smooth sides, a darker foot (16 wide, used in strips)
+    "4444444444444444",
+    "3333333333333333",
+    "2323232222323232",
+    "2222222222222222",
+    "2222K22222222K22",
+    "KKKKKKKKKKKKKKKK",
+]
+ANVIL_FACE = [  # the polished striking face (10x6): bright worn centre, darker rim, the square hardy hole at the heel
+    "4444444444",
+    "4555555554",
+    "4555555554",
+    "45555555K4",
+    "4555555554",
+    "3333333333",
+]
 WORKED = [  # the metal being hammered, in greys (tinted in game): dents from the strikes
     "5555555555555554",
     "5444444444444443",
@@ -49,12 +66,23 @@ WORKED = [  # the metal being hammered, in greys (tinted in game): dents from th
     "5444444444444443",
     "4333333333333333",
 ]
-# The five steps from ingot to plate. The metal is the real item lying flat on the anvil (the ingot you put down, then
-# the plate it becomes), so it always shows that metal's own texture. Each step: (which item, width, depth, height in
-# pixels). The ingot spreads wider and flatter for three strikes; from the fourth it is the plate.
-STEPS = [('ingot', 8.0, 8.0, 1.2), ('ingot', 8.8, 8.4, 1.0), ('ingot', 9.6, 8.8, 0.8), ('plate', 9.2, 8.6, 0.7),
-         ('plate', 9.8, 9.0, 0.6)]
-PLATE_CENTRE = (7.5, 16.0, 8.0)
+# The five steps from ingot to plate, as real 3D shapes in pixels: (width, depth, height) boxes stacked from the anvil
+# face up. Step 0 is a proper ingot (a wide base and a narrower top, like Minecraft's ingot); each strike spreads it
+# wider and thinner; step 4 is a flat plate. They are coloured from the ingot's own texture (see metal_palette).
+STEPS = [
+    [(6.0, 3.0, 1.0), (4.6, 2.0, 0.9)],
+    [(6.8, 3.6, 0.9), (5.4, 2.6, 0.6)],
+    [(7.6, 4.4, 0.8), (6.4, 3.4, 0.35)],
+    [(8.4, 5.2, 0.85)],
+    [(9.2, 6.0, 0.6)],
+]
+PLATE_CENTRE = (8.0, 17.0, 8.0)
+
+def metal_palette(icon):
+    """Five colours from an item texture, darkest to brightest, so the 3D metal wears that metal's own colours."""
+    px = [p[:3] for p in icon.getdata() if p[3] > 0]
+    px.sort(key=lambda c: c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11)
+    return [px[min(len(px) - 1, int(q * len(px)))] for q in (0.04, 0.3, 0.55, 0.8, 0.97)]
 
 def grid(rows, pal=P, size=16, im=None, ox=0, oy=0):
     im = im or Image.new('RGBA', (size, size), (0, 0, 0, 0))
@@ -65,7 +93,8 @@ def grid(rows, pal=P, size=16, im=None, ox=0, oy=0):
 
 def textures():
     return {'artificers_workbench_edge': grid(EDGE), 'artificers_workbench_apron': grid(APRON),
-            'artificers_workbench_rack': grid(RACK), 'artificers_workbench_forge': grid(FORGE), 'worked_metal': grid(WORKED)}
+            'artificers_workbench_rack': grid(RACK), 'artificers_workbench_forge': grid(FORGE), 'worked_metal': grid(WORKED),
+            'artificers_workbench_anvil_side': grid(ANVIL_SIDE, ANVIL_PAL), 'artificers_workbench_anvil_face': grid(ANVIL_FACE, ANVIL_PAL)}
 
 def F(t, uv): return {'texture': '#' + t, 'uv': uv}
 def box(fr, to, faces): return {'from': fr, 'to': to, 'faces': faces}
@@ -77,7 +106,7 @@ def model():
                                                           'up': F('log_top', [0, 0, 2, 2]), 'down': F('log_top', [0, 0, 2, 2])})
     return {'parent': 'minecraft:block/block', 'textures': {
         'planks': 'minecraft:block/oak_planks', 'log': 'minecraft:block/stripped_oak_log', 'log_top': 'minecraft:block/stripped_oak_log_top',
-        'anvil': 'minecraft:block/anvil', 'anvil_top': 'minecraft:block/anvil_top', 'bricks': 'minecraft:block/bricks',
+        'anvil': 'aof_industry:block/artificers_workbench_anvil_side', 'anvil_face': 'aof_industry:block/artificers_workbench_anvil_face', 'bricks': 'minecraft:block/bricks',
         'edge': 'aof_industry:block/artificers_workbench_edge', 'apron': 'aof_industry:block/artificers_workbench_apron',
         'rack': 'aof_industry:block/artificers_workbench_rack', 'forge': 'aof_industry:block/artificers_workbench_forge',
         'particle': 'minecraft:block/oak_planks'},
@@ -92,12 +121,14 @@ def model():
             box([3, 2, 14], [13, 3, 15], all_('log', [0, 0, 10, 1], [0, 0, 10, 1])),
             box([1, 2, 3], [2, 3, 13], all_('log', [0, 0, 10, 1], [0, 0, 1, 10])),
             box([14, 2, 3], [15, 3, 13], all_('log', [0, 0, 10, 1], [0, 0, 1, 10])),
-            # a small anvil: feet, waist, face and horn (Minecraft's own anvil textures)
-            box([5, 12, 6], [11, 13, 10], all_('anvil', [0, 0, 6, 1], [0, 0, 6, 4])),
-            box([6, 13, 7], [10, 14, 9], all_('anvil', [0, 0, 4, 1], [0, 0, 4, 2])),
-            box([3, 14, 5], [12, 16, 11], {**{d: F('anvil', [0, 0, 9, 2]) for d in SIDES},
-                                           'up': F('anvil_top', [3, 5, 12, 11]), 'down': F('anvil', [0, 0, 9, 6])}),
-            box([1, 14, 7], [3, 15, 9], all_('anvil', [0, 0, 2, 1], [0, 0, 2, 2])),
+            # the anvil: feet, waist, body, the polished face, and the horn stepping down to its tip
+            box([4, 12, 5], [12, 13, 11], all_('anvil', [0, 4, 8, 6], [0, 0, 8, 6])),
+            box([6, 13, 6], [10, 15, 10], all_('anvil', [0, 2, 4, 4], [0, 0, 4, 4])),
+            box([4, 15, 5], [12, 16, 11], all_('anvil', [0, 1, 8, 2], [0, 0, 8, 6])),
+            box([3, 16, 5], [13, 17, 11], {**{d: F('anvil', [0, 0, 10, 1]) for d in SIDES},
+                                           'up': F('anvil_face', [0, 0, 10, 6]), 'down': F('anvil', [0, 0, 10, 6])}),
+            box([1, 16, 6], [3, 17, 10], {**{d: F('anvil', [0, 0, 2, 1]) for d in SIDES}, 'up': F('anvil_face', [0, 1, 2, 5]), 'down': F('anvil', [0, 0, 2, 4])}),
+            box([0, 16.25, 7], [1, 16.85, 9], {**{d: F('anvil', [0, 0, 1, 1]) for d in SIDES}, 'up': F('anvil_face', [0, 2, 1, 4]), 'down': F('anvil', [0, 0, 1, 2])}),
             # the forge in the back corner, with its chimney
             box([1, 12, 11], [5, 15, 15], {'north': F('forge', [0, 0, 4, 3]), 'south': F('bricks', [0, 0, 4, 3]),
                                              'east': F('bricks', [4, 0, 8, 3]), 'west': F('bricks', [4, 0, 8, 3]),

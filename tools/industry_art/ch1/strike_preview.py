@@ -24,12 +24,18 @@ def shift(parts, dy):
     return [((lo[0], lo[1] - dy, lo[2]), (hi[0], hi[1] - dy, hi[2]), fm, r) for lo, hi, fm, r in parts]
 
 def metal(step_a, step_b, k, sq, dy):
+    """Between two steps: each box eases from its old size to the new one (a box that goes away shrinks into the
+    one below), squashed by the strike."""
     a, b = bench.STEPS[step_a], bench.STEPS[step_b]
-    kind = b[0] if k > 0.5 else a[0]                       # the ingot turns into the plate halfway through the strike
-    sx, sz, h = (a[i] + (b[i] - a[i]) * k for i in (1, 2, 3))
-    sx *= 1 + (1 - sq) * 0.2; sz *= 1 + (1 - sq) * 0.2; h *= sq
+    n = max(len(a), len(b)); boxes = []
+    for i in range(n):
+        ba = a[i] if i < len(a) else (a[-1][0], a[-1][1], 0.0)
+        bb = b[i] if i < len(b) else (b[-1][0] * 0.9, b[-1][1] * 0.9, 0.0)
+        sx, sz, h = (ba[j] + (bb[j] - ba[j]) * k for j in range(3))
+        sx *= 1 + (1 - sq) * 0.15; sz *= 1 + (1 - sq) * 0.15; h *= sq
+        if h > 0.05: boxes.append((sx, sz, h))
     from preview import heat
-    return shift(metal_parts(step_b, 'iron', hot=heat(step_a + (step_b - step_a) * k), size=(kind, sx, sz, h)), dy)
+    return shift(metal_parts(step_b, 'iron', hot=heat(step_a + (step_b - step_a) * k), boxes=boxes), dy)
 
 def glow_sprite(r, col, a):
     im = Image.new('RGBA', (2 * r, 2 * r)); d = ImageDraw.Draw(im)
@@ -41,7 +47,7 @@ def glow_sprite(r, col, a):
 def main(out):
     allp = parts_of('/tmp/bp/models/block/artificers_workbench.json', '/tmp/bp')
     anvil = [q for q in allp if q[0][1] >= 12 and (q[2].get('up') or q[2].get('front'))[0].size == (16, 16) and 4 <= q[0][2] <= 12 and q[0][0] >= 3.5]
-    anvil = [q for q in allp if 5 - 0.1 <= q[0][2] <= 10 and q[0][1] >= 12 and 4 <= 16 - q[1][0] <= 16]
+    anvil = [q for q in allp if q[0][1] >= 12 and 4.9 <= q[0][2] and q[1][2] <= 11.1 and q[1][0] >= 3]
     static = [q for q in allp if q not in anvil]
     bg = layer(static)
     rng = random.Random(7)
@@ -55,9 +61,9 @@ def main(out):
         if half % 2 == 0:                                   # spawn and step particles once per tick
             for i, (ts, beat) in enumerate(strikes):
                 if int(t) == ts:
-                    sparks += strike.burst(rng, ((cx) / 16, (cy + 1.5) / 16, cz / 16), beat)
+                    sparks += strike.burst(rng, ((cx) / 16, (cy + 1.2) / 16, cz / 16), beat)
                     if beat: embers += [strike.Spark(3 / 16, 18 / 16, 14 / 16, rng, False) for _ in range(5)]
-            for sp in sparks: sp.step(16 / 16 if abs(sp.x * 16 - 7.5) < 4.5 and abs(sp.z * 16 - 8) < 3 else 12 / 16)
+            for sp in sparks: sp.step(17 / 16 if abs(sp.x * 16 - 8) < 5 and abs(sp.z * 16 - 8) < 3 else 12 / 16)
             for sp in embers: sp.step(17 / 16)
             sparks = [s for s in sparks if s.age < s.life]; embers = [s for s in embers if s.age < s.life]
         im = bg.copy()
@@ -81,10 +87,10 @@ def main(out):
             dt = t - strikes[2][0]
             px, py, pz = cx - dt * 0.35, cy + 1 + dt * 1.6 - 0.12 * dt * dt * 1.6, cz - dt * 0.25
             if py > 10:
-                plate = metal_parts(4, 'iron', hot=0.35)
+                plate = metal_parts(4, 'iron', hot=0.3)
                 lo, hi, fm, r = plate[0]
                 ox, oz = (16 - px) - (lo[0] + hi[0]) / 2, (16 - pz) - (lo[2] + hi[2]) / 2
-                plate = [((lo[0] + ox, py, lo[2] + oz), (hi[0] + ox, py + 1, hi[2] + oz), fm, None)]
+                plate = [((lo[0] + ox, py, lo[2] + oz), (hi[0] + ox, py + hi[1] - lo[1], hi[2] + oz), fm, None)]
                 im.alpha_composite(layer(plate))
         # the flash
         if last is not None:
