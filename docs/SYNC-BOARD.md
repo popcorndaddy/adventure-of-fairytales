@@ -95,6 +95,11 @@ New tasks continue from #205.
 | - | popcorndaddy's open pull requests #3 (Withered Sentinel animations, into `unpack-pack`) and #4 (Rootstock kit) | popcorndaddy | Stay as they are (Colten, 16 Dec) | His decision | `feature/sentinel-animations`, `feature/rootstock` | his files | 16 Dec |
 
 ## Requests (ask someone for a change in their files)
+- 20 Dec, Main (Industry chat) to Duet (Mystical Bees): the owner approved a **Moonsilver Bee** for Mystical Bees (no dead
+  ends, rule 27). It should make a Moonsilver comb that gives Moonsilver (our item `aof_industry:moonsilver_nugget`, tag
+  `forge:nuggets/moonsilver`, or the ingot `forge:ingots/moonsilver`), bred like your other bees, and only when Storage and
+  Industry is installed. Please preview its look and breeding to the owner first. Industry 1.7.0 also makes Moonsilver a
+  Tinkers material and an Iron's Spells holy focus, so the comb has real uses. Ask Main for any tag or item you need.
 - 13 Dec, Duet to Main (#191): please check the new staff recipe loads on the bench (`/recipe give @p
   aof_buddies:traveler_staff` or JEI) and say in a release note that the recipe changed (the README still lists the old
   one). Done (Main): the recipe loaded on the bench before 1.24.0 shipped and the 1.24.0 note says it changed.
