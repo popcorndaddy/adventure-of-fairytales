@@ -10,7 +10,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
 /** Vanilla-gray machine screen with the Upgrades tab on its left edge (when it takes any), like the crate
- *  screen, and the fuel panel on its right edge. */
+ *  screen, and a fuel gauge on the right. */
 public abstract class MachineScreen<T extends MachineMenu> extends AbstractContainerScreen<T> {
     public static final ResourceLocation TEX = new ResourceLocation("aof_industry", "textures/gui/machine.png");
 
@@ -47,61 +47,50 @@ public abstract class MachineScreen<T extends MachineMenu> extends AbstractConta
 
     @Override protected void init() {
         super.init();
-        leftPos = (width - imageWidth - left() - POWER_W + 4) / 2 + left();
+        leftPos = (width - imageWidth - left()) / 2 + left();
     }
 
     private boolean tab() { return !menu.upgradeSlots().isEmpty(); }
     /** How far the Upgrades tab sticks out on the left. */
     private int left() { return tab() ? com.aof.industry.crate.CrateMenu.TAB_W - 4 : 0; }
-    private static final int POWER_W = 80, POWER_H = 82, POWER_Y = 22;
     /** Everything drawn outside the main panel, so JEI keeps clear of it. */
     public java.util.List<net.minecraft.client.renderer.Rect2i> extraAreas() {
-        var out = new java.util.ArrayList<net.minecraft.client.renderer.Rect2i>();
-        out.add(new net.minecraft.client.renderer.Rect2i(leftPos + imageWidth - 4, topPos + POWER_Y, POWER_W, POWER_H));
-        if (tab()) out.add(new net.minecraft.client.renderer.Rect2i(leftPos - left(), topPos + 22, left(), tabH()));
-        return out;
+        return tab() ? java.util.List.of(new net.minecraft.client.renderer.Rect2i(leftPos - left(), topPos + 22, left(), tabH())) : java.util.List.of();
     }
-    private boolean overPower(double mx, double my) { return mx >= leftPos + imageWidth && mx < leftPos + imageWidth - 4 + POWER_W && my >= topPos + POWER_Y && my < topPos + POWER_Y + POWER_H; }
 
-    /** The fuel panel on the right edge: how much is in there, how fast it goes and what each item takes. */
-    private void power(GuiGraphics g) {
-        var p = menu.power(); int x = leftPos + imageWidth + 4, y = topPos + POWER_Y + 18, w = POWER_W - 15;
-        g.fill(x, y, x + w, y + 7, 0xFF373737); g.fill(x + 1, y + 1, x + w, y + 7, 0xFFFFFFFF); g.fill(x + 1, y + 1, x + w - 1, y + 6, 0xFF8B8B8B);
-        int lit = p.full() <= 0 || p.left() <= 0 ? 0 : Math.max(1, (int) Math.round((w - 2) * Math.min(1, p.left() / p.full())));
-        if (lit > 0) { g.fill(x + 1, y + 1, x + 1 + lit, y + 6, 0xFFD9701E); g.fill(x + 1, y + 1, x + 1 + lit, y + 2, 0xFFF6B04A); g.fill(x + 1, y + 5, x + 1 + lit, y + 6, 0xFF9A3F12); }
+    /** The fuel gauge (owner's sketch, 20 Dec), in the same place on every machine: how full it is, against a full stack of the
+     *  fuel in it. Hover for the numbers. */
+    public static final int GAUGE_X = 154, GAUGE_Y = 16, GAUGE_W = 16, GAUGE_H = 53;
+    private void gauge(GuiGraphics g) {
+        var p = menu.power(); int x = leftPos + GAUGE_X, y = topPos + GAUGE_Y, r = x + GAUGE_W, b = y + GAUGE_H;
+        g.fill(x, y, r, b, 0xFFFFFFFF); g.fill(x, y, r - 1, b - 1, 0xFF2B2B2B); g.fill(r - 1, y, r, y + 1, 0xFF8B8B8B); g.fill(x, b - 1, x + 1, b, 0xFF8B8B8B);
+        g.fill(x + 1, y + 1, r - 1, b - 1, 0xFF7A7A7A);
+        int room = GAUGE_H - 2, lit = p.full() <= 0 || p.left() <= 0 ? 0 : Math.max(1, (int) Math.round(room * Math.min(1, p.left() / p.full())));
+        if (lit > 0) {                                                // embers: bright on top, darker to the right
+            int top = b - 1 - lit;
+            g.fill(x + 1, top, r - 1, b - 1, 0xFFD9701E); g.fill(x + 1, top, x + 3, b - 1, 0xFFE98A30); g.fill(r - 4, top, r - 1, b - 1, 0xFFB4521A); g.fill(x + 1, top, r - 1, top + 1, 0xFFF9C35C);
+        }
+        for (int i = 1; i < 10; i++) { int at = y + Math.round(i * (GAUGE_H - 1) / 10f); g.fill(x + 1, at, i == 5 ? r - 1 : x + 7, at + 1, 0xFF2B2B2B); }
     }
-    private void powerLabels(GuiGraphics g) {
-        var p = menu.power(); int x = imageWidth + 4, y = POWER_Y + 7; boolean item = p.each() > 0;
-        g.drawString(font, Component.translatable("gui.aof_industry.power"), x, y, 0x404040, false);
-        row(g, y + 22, "left", com.aof.industry.power.PowerReading.number(p.left()));
-        row(g, y + 32, "using", com.aof.industry.power.PowerReading.number(p.perSecond()) + "/s");
-        row(g, y + 42, "each", item ? com.aof.industry.power.PowerReading.number(p.each()) : "-");
-        row(g, y + 52, "makes", item ? com.aof.industry.power.PowerReading.number(p.makes()) : "-");
-        Component s = Component.translatable(p.state().key());
-        g.drawString(font, s, x, y + 63, switch (p.state()) { case EMPTY -> 0xA02020; case BURNING -> 0xA04A10; case HEATED, TURNED -> 0x2F6B2F; default -> 0x707070; }, false);
-    }
-    private void row(GuiGraphics g, int y, String key, String value) {
-        g.drawString(font, Component.translatable("gui.aof_industry.power." + key), imageWidth + 4, y, 0x707070, false);
-        g.drawString(font, value, imageWidth - 11 + POWER_W - font.width(value), y, 0x404040, false);
-    }
+    private boolean overGauge(int mx, int my) { return mx >= leftPos + GAUGE_X && mx < leftPos + GAUGE_X + GAUGE_W && my >= topPos + GAUGE_Y && my < topPos + GAUGE_Y + GAUGE_H; }
     private java.util.List<Component> explain() {
         var p = menu.power(); var out = new java.util.ArrayList<Component>();
-        out.add(Component.translatable("gui.aof_industry.power"));
-        for (String k : new String[]{"left", "using", "each", "makes"}) out.add(Component.translatable("gui.aof_industry.power." + k + ".tip").withStyle(s -> s.withColor(0xA0A0A0)));
-        out.add(Component.translatable(p.state().key() + ".tip").withStyle(s -> s.withColor(0xF6B04A)));
+        out.add(Component.translatable("gui.aof_industry.power.left", com.aof.industry.power.PowerReading.number(p.left())));
+        if (p.perSecond() > 0) out.add(line("using", com.aof.industry.power.PowerReading.number(p.perSecond())));
+        if (p.each() > 0) { out.add(line("each", com.aof.industry.power.PowerReading.number(p.each()))); out.add(line("makes", com.aof.industry.power.PowerReading.number(p.makes()))); }
+        out.add(Component.translatable(p.state().key()).withStyle(s -> s.withColor(p.state() == com.aof.industry.power.PowerReading.State.EMPTY ? 0xFF6A5A : 0xF6B04A)));
         return out;
     }
+    private static Component line(String key, String n) { return Component.translatable("gui.aof_industry.power." + key, n).withStyle(s -> s.withColor(0xA0A0A0)); }
 
     private int tabH() { return 16 + menu.upgradeSlots().size() * 18 + 7; }
 
     @Override protected void renderBg(GuiGraphics g, float pt, int mx, int my) {
         int tx = leftPos - com.aof.industry.crate.CrateMenu.TAB_W + 4, ty = topPos + 22;
-        Gui.panel(g, leftPos + imageWidth - 4, topPos + POWER_Y, POWER_W, POWER_H);
         if (tab()) Gui.panel(g, tx, ty, com.aof.industry.crate.CrateMenu.TAB_W, tabH());
         g.blit(TEX, leftPos, topPos, 0, 0, imageWidth, imageHeight);
         if (tab()) g.fill(leftPos, ty + 2, leftPos + 3, ty + tabH() - 3, Gui.PANEL);                 // join the tab to the panel
-        g.fill(leftPos + imageWidth - 3, topPos + POWER_Y + 2, leftPos + imageWidth, topPos + POWER_Y + POWER_H - 3, Gui.PANEL);
-        power(g);
+        gauge(g);
         for (MachineMenu.UpgradeSlot s : menu.upgradeSlots()) {
             slotFrame(g, s.x, s.y);
             if (!s.hasItem()) {                                  // faded hint of what goes here
@@ -116,7 +105,6 @@ public abstract class MachineScreen<T extends MachineMenu> extends AbstractConta
 
     @Override protected void renderLabels(GuiGraphics g, int mx, int my) {
         super.renderLabels(g, mx, my);
-        powerLabels(g);
         if (tab()) g.drawString(font, Component.translatable("gui.aof_industry.upgrades"), -com.aof.industry.crate.CrateMenu.TAB_W + 4 + 7, 28, 0x404040, false);
     }
 
@@ -131,7 +119,7 @@ public abstract class MachineScreen<T extends MachineMenu> extends AbstractConta
             g.renderComponentTooltip(font, lines, mx, my);
             return;
         }
-        if (hoveredSlot == null && menu.getCarried().isEmpty() && overPower(mx, my)) { g.renderComponentTooltip(font, explain(), mx, my); return; }
+        if (hoveredSlot == null && menu.getCarried().isEmpty() && overGauge(mx, my)) { g.renderComponentTooltip(font, explain(), mx, my); return; }
         super.renderTooltip(g, mx, my);
     }
 
@@ -145,7 +133,6 @@ public abstract class MachineScreen<T extends MachineMenu> extends AbstractConta
     private static String trim(double v) { String s = String.format("%.2f", v); return s.endsWith("0") ? s.substring(0, s.length() - 1) : s; }
 
     @Override protected boolean hasClickedOutside(double mx, double my, int left, int top, int button) {
-        if (overPower(mx, my)) return false;
         if (tab() && mx >= left - com.aof.industry.crate.CrateMenu.TAB_W + 4 && mx < left && my >= top + 22 && my < top + 22 + tabH()) return false;
         return super.hasClickedOutside(mx, my, left, top, button);
     }

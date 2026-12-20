@@ -22,7 +22,7 @@ on 20 Dec ("the rest looks pretty good"), asking for a plate that looks like a p
   shape plates, in `tools/industry_art/parts/parts.py`. This replaces his 13 Dec wish to keep the old wire and spring. Each
   shape plate's cut-out is the outline of what it makes.
 - **Spring icon** follows Colten's sketch (20 Dec): an open coil on the slant.
-- **Fuel panel** (`power/PowerReading`, `client/MachineScreen`): fuel left, use a second, cost of one finished item, how many more it
+- **Fuel gauge** (Colten's sketch, 20 Dec; numbers only on hover, not a side panel; `power/PowerReading`, `client/MachineScreen`): fuel left, use a second, cost of one finished item, how many more it
   makes, and the state. Counted in furnace ticks (coal 1,600). Machines say what one item costs with `unitsEach()`. The same reading
   shows in Jade; a press shows what an item would take from an engine. `tools/industry_art/engine/screen.py` draws the screens.
 - Art: `tools/industry_art/engine/` (`engine.py` writes the models, all four press tiers and the icons; `preview.py` draws them).

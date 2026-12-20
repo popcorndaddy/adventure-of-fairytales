@@ -305,8 +305,8 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
 - **Ember Engine:** the Water Wheel's job done with fuel, at twice the speed. It turns every machine it stands next to, with no
   belts (belts are the Water Wheel's). One slot, any furnace fuel, Ember Charge included. It costs steel, so it comes
   after the wheel: Hand Crank (Ch 3), Water Wheel (Ch 4), Ember Engine (Ch 5).
-- **Fuel panel** on the side of every screen that uses fuel: how much is left, how fast it burns, what each item takes and how
-  many more it can make.
+- **Fuel gauge**, upright with tick marks, built into every screen that uses fuel. Hovering over it says in plain words how much
+  is left, how fast it burns, what each item takes and how many more it can make.
 - No drive shafts of our own: Create has them.
 - **The Alloy Crucible and Emberbrass move to Ch 3,** because the first gear needs Emberbrass. Steel stays in Ch 5.
 

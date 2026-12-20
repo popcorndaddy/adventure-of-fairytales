@@ -38,7 +38,8 @@ public final class OreMenu extends MachineMenu {
         addUpgradeSlots(upg(outs), Upgrade.SPEED, Upgrade.EFFICIENCY, Upgrade.OUTPUT);
         addPlayerInventory(inv);
     }
-    public int outX(int i) { return OUT_X + i * 30; }
+    /** Two results sit closer together, clear of the fuel gauge. */
+    public int outX(int i) { return outs == 1 ? OUT_X : 103 + i * 27; }
     public int burn() { return data.get(0); }
     public int progress() { return data.get(1); }
 
