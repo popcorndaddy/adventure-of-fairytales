@@ -1,40 +1,75 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "pipe": "aof_industry:block/heat_pipe",
-    "ring": "aof_industry:block/press_trim",
-    "particle": "aof_industry:block/heat_pipe"
+    "s": "aof_industry:block/brass_heat_pipe_item",
+    "particle": "aof_industry:block/brass_heat_pipe_item"
   },
   "elements": [
     {
       "from": [
-        5.5,
-        5.5,
+        6,
+        6,
         0
       ],
       "to": [
-        10.5,
-        10.5,
+        10,
+        10,
         16
       ],
       "faces": {
         "north": {
-          "texture": "#pipe"
+          "texture": "#s",
+          "uv": [
+            3.5,
+            0.0,
+            4.5,
+            1.0
+          ]
         },
         "south": {
-          "texture": "#pipe"
+          "texture": "#s",
+          "uv": [
+            3.5,
+            0.0,
+            4.5,
+            1.0
+          ]
         },
         "east": {
-          "texture": "#pipe"
+          "texture": "#s",
+          "uv": [
+            4.75,
+            0.0,
+            8.75,
+            1.0
+          ]
         },
         "west": {
-          "texture": "#pipe"
+          "texture": "#s",
+          "uv": [
+            4.75,
+            0.0,
+            8.75,
+            1.0
+          ]
         },
         "up": {
-          "texture": "#pipe"
+          "texture": "#s",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            4.0
+          ]
         },
         "down": {
-          "texture": "#pipe"
+          "texture": "#s",
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            4.0
+          ]
         }
       }
     },
@@ -51,22 +86,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#ring"
+          "texture": "#s",
+          "uv": [
+            1.25,
+            0.0,
+            2.75,
+            1.5
+          ]
         },
         "south": {
-          "texture": "#ring"
+          "texture": "#s",
+          "uv": [
+            1.25,
+            0.0,
+            2.75,
+            1.5
+          ]
         },
         "east": {
-          "texture": "#ring"
+          "texture": "#s",
+          "uv": [
+            3.0,
+            0.0,
+            3.25,
+            1.5
+          ]
         },
         "west": {
-          "texture": "#ring"
+          "texture": "#s",
+          "uv": [
+            3.0,
+            0.0,
+            3.25,
+            1.5
+          ]
         },
         "up": {
-          "texture": "#ring"
+          "texture": "#s",
+          "uv": [
+            9.0,
+            0.0,
+            10.5,
+            0.25
+          ]
         },
         "down": {
-          "texture": "#ring"
+          "texture": "#s",
+          "uv": [
+            9.0,
+            0.0,
+            10.5,
+            0.25
+          ]
         }
       }
     },
@@ -83,22 +154,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#ring"
+          "texture": "#s",
+          "uv": [
+            1.25,
+            0.0,
+            2.75,
+            1.5
+          ]
         },
         "south": {
-          "texture": "#ring"
+          "texture": "#s",
+          "uv": [
+            1.25,
+            0.0,
+            2.75,
+            1.5
+          ]
         },
         "east": {
-          "texture": "#ring"
+          "texture": "#s",
+          "uv": [
+            3.0,
+            0.0,
+            3.25,
+            1.5
+          ]
         },
         "west": {
-          "texture": "#ring"
+          "texture": "#s",
+          "uv": [
+            3.0,
+            0.0,
+            3.25,
+            1.5
+          ]
         },
         "up": {
-          "texture": "#ring"
+          "texture": "#s",
+          "uv": [
+            9.0,
+            0.0,
+            10.5,
+            0.25
+          ]
         },
         "down": {
-          "texture": "#ring"
+          "texture": "#s",
+          "uv": [
+            9.0,
+            0.0,
+            10.5,
+            0.25
+          ]
         }
       }
     }

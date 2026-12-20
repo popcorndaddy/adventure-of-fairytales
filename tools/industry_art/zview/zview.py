@@ -88,8 +88,8 @@ class Scene:
         ss, tt = {0: (s, t), 90: (t, 1 - s), 180: (1 - s, 1 - t), 270: (1 - t, s)}[rot]
         u0, v0, u1, v1 = uv
         T = tex; th, tw = T.shape[:2]; k = tw / 16
-        tu = np.clip(((u0 + ss * (u1 - u0)) * k).astype(int), 0, tw - 1)
-        tv = np.clip(((v0 + tt * (v1 - v0)) * k).astype(int), 0, th - 1)
+        tu = np.clip(np.floor((u0 + ss * (u1 - u0)) * k - 1e-4 * np.sign(u1 - u0)).astype(int), 0, tw - 1)
+        tv = np.clip(np.floor((v0 + tt * (v1 - v0)) * k - 1e-4 * np.sign(v1 - v0)).astype(int), 0, th - 1)
         col = T[tv, tu]
         ok = inside & (col[..., 3] > 8) & (depth > self.z[y0:y1 + 1, x0:x1 + 1])
         zz = self.z[y0:y1 + 1, x0:x1 + 1]; im = self.img[y0:y1 + 1, x0:x1 + 1]

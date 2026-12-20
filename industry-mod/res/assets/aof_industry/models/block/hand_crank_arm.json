@@ -1,74 +1,211 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "beam": "aof_industry:block/press_beam",
-    "post": "aof_industry:block/press_post",
-    "trim": "aof_industry:block/press_trim",
-    "wood": "aof_industry:block/press_wood",
-    "particle": "aof_industry:block/press_wood"
+    "s": "aof_industry:block/hand_crank_arm",
+    "particle": "aof_industry:block/hand_crank_arm"
   },
   "elements": [
     {
       "from": [
         7,
         7,
-        12.5
+        12
       ],
       "to": [
         9,
-        14.5,
-        13.5
+        15,
+        13
       ],
       "faces": {
         "north": {
-          "texture": "#trim"
+          "texture": "#s",
+          "uv": [
+            0.0,
+            0.0,
+            0.5,
+            2.0
+          ]
         },
         "south": {
-          "texture": "#trim"
+          "texture": "#s",
+          "uv": [
+            0.0,
+            0.0,
+            0.5,
+            2.0
+          ]
         },
         "east": {
-          "texture": "#trim"
+          "texture": "#s",
+          "uv": [
+            0.75,
+            0.0,
+            1.0,
+            2.0
+          ]
         },
         "west": {
-          "texture": "#trim"
+          "texture": "#s",
+          "uv": [
+            0.75,
+            0.0,
+            1.0,
+            2.0
+          ]
         },
         "up": {
-          "texture": "#trim"
+          "texture": "#s",
+          "uv": [
+            4.0,
+            0.0,
+            4.5,
+            0.25
+          ]
         },
         "down": {
-          "texture": "#trim"
+          "texture": "#s",
+          "uv": [
+            4.0,
+            0.0,
+            4.5,
+            0.25
+          ]
         }
       }
     },
     {
       "from": [
         7,
-        12.5,
-        9
+        13,
+        8
       ],
       "to": [
         9,
-        14.5,
-        12.5
+        15,
+        12
       ],
       "faces": {
         "north": {
-          "texture": "#wood"
+          "texture": "#s",
+          "uv": [
+            2.0,
+            0.0,
+            2.5,
+            0.5
+          ]
         },
         "south": {
-          "texture": "#wood"
+          "texture": "#s",
+          "uv": [
+            2.0,
+            0.0,
+            2.5,
+            0.5
+          ]
         },
         "east": {
-          "texture": "#wood"
+          "texture": "#s",
+          "uv": [
+            2.75,
+            0.0,
+            3.75,
+            0.5
+          ]
         },
         "west": {
-          "texture": "#wood"
+          "texture": "#s",
+          "uv": [
+            2.75,
+            0.0,
+            3.75,
+            0.5
+          ]
         },
         "up": {
-          "texture": "#wood"
+          "texture": "#s",
+          "uv": [
+            1.25,
+            0.0,
+            1.75,
+            1.0
+          ]
         },
         "down": {
-          "texture": "#wood"
+          "texture": "#s",
+          "uv": [
+            1.25,
+            0.0,
+            1.75,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        13.5,
+        7.5
+      ],
+      "to": [
+        8.5,
+        14.5,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#s",
+          "uv": [
+            4.75,
+            0.0,
+            5.0,
+            0.25
+          ]
+        },
+        "south": {
+          "texture": "#s",
+          "uv": [
+            4.75,
+            0.0,
+            5.0,
+            0.25
+          ]
+        },
+        "east": {
+          "texture": "#s",
+          "uv": [
+            4.75,
+            0.0,
+            5.0,
+            0.25
+          ]
+        },
+        "west": {
+          "texture": "#s",
+          "uv": [
+            4.75,
+            0.0,
+            5.0,
+            0.25
+          ]
+        },
+        "up": {
+          "texture": "#s",
+          "uv": [
+            5.25,
+            0.0,
+            5.5,
+            0.25
+          ]
+        },
+        "down": {
+          "texture": "#s",
+          "uv": [
+            5.25,
+            0.0,
+            5.5,
+            0.25
+          ]
         }
       }
     }

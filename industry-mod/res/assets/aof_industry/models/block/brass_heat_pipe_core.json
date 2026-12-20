@@ -1,40 +1,75 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "pipe": "aof_industry:block/heat_pipe",
-    "ring": "aof_industry:block/press_trim",
-    "particle": "aof_industry:block/heat_pipe"
+    "s": "aof_industry:block/brass_heat_pipe_core",
+    "particle": "aof_industry:block/brass_heat_pipe_core"
   },
   "elements": [
     {
       "from": [
-        5.5,
-        5.5,
-        5.5
+        5,
+        5,
+        5
       ],
       "to": [
-        10.5,
-        10.5,
-        10.5
+        11,
+        11,
+        11
       ],
       "faces": {
         "north": {
-          "texture": "#pipe"
+          "texture": "#s",
+          "uv": [
+            0.0,
+            0.0,
+            1.5,
+            1.5
+          ]
         },
         "south": {
-          "texture": "#pipe"
+          "texture": "#s",
+          "uv": [
+            0.0,
+            0.0,
+            1.5,
+            1.5
+          ]
         },
         "east": {
-          "texture": "#pipe"
+          "texture": "#s",
+          "uv": [
+            0.0,
+            0.0,
+            1.5,
+            1.5
+          ]
         },
         "west": {
-          "texture": "#pipe"
+          "texture": "#s",
+          "uv": [
+            0.0,
+            0.0,
+            1.5,
+            1.5
+          ]
         },
         "up": {
-          "texture": "#pipe"
+          "texture": "#s",
+          "uv": [
+            1.75,
+            0.0,
+            3.25,
+            1.5
+          ]
         },
         "down": {
-          "texture": "#pipe"
+          "texture": "#s",
+          "uv": [
+            1.75,
+            0.0,
+            3.25,
+            1.5
+          ]
         }
       }
     }
