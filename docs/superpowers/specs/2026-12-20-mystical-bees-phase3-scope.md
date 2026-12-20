@@ -78,4 +78,9 @@ id and recipe type is checked against the installed mods before building.
 | Glow | glowstone dust, glow berries, glow ink sac | Glow Wax: counts as wax for Productive Bees' recipes; glowing candles and lanterns | cave vines fruit faster |
 | Frost | snowballs, packed ice | Frost Pollen: Iron's Spells ice materials; Ars Nouveau Water Essence; frost foods from the Delight mods | fills a cauldron with powder snow |
 | Gale | feathers, phantom membrane (rare) | Storm Pollen: Ars Nouveau Air Essence; arrows and Paraglider-friendly items | works twice as fast in thunderstorms |
-| Thunder | redstone, raw copper | Storm Essence: Iron's Spells lightning materials; the Storm set in phase 5 | redstone pulse when lightning is near |
+| Thunder | redstone, Iron's Spells Bottle o' Lightning (`irons_spellbooks:lightning_bottle`, now and then) | Storm Essence: Iron's Spells lightning materials; the Storm set in phase 5 | redstone pulse when lightning is near |
+
+**Answer (20 Dec):** "everything else seems useful though"; raw copper was out ("feels so strange and out of place"),
+replaced by Iron's Spells' Bottle o' Lightning ("Lightning in a Bottle"). Id checked in Iron's Spells' 1.20.1 source
+(branch 1.20.1-legacy, lang key `item.irons_spellbooks.lightning_bottle`); the pack's installed version is checked
+again before building.
