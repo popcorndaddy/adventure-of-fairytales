@@ -1,0 +1,76 @@
+package com.aof.mysticalbees.species;
+
+import com.aof.mysticalbees.MysticalBees;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FlowerBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraftforge.common.ForgeSpawnEggItem;
+import net.minecraftforge.registries.RegistryObject;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/**
+ * Phase 3 batch 1 (board #206): the Bloom, Glow, Frost, Gale and Thunder Bees, their combs and items, and the Frost
+ * Bloom. The data for each species (genes, flower, job, comb outputs) is written by tools/mb_species.py.
+ */
+public final class SpeciesItems {
+    public static final RegistryObject<EntityType<MysticalBee>> BLOOM_BEE = MBEntities.bee("bloom_bee");
+    public static final RegistryObject<EntityType<MysticalBee>> GLOW_BEE = MBEntities.bee("glow_bee");
+    public static final RegistryObject<EntityType<MysticalBee>> FROST_BEE = MBEntities.bee("frost_bee");
+    public static final RegistryObject<EntityType<MysticalBee>> GALE_BEE = MBEntities.bee("gale_bee");
+    public static final RegistryObject<EntityType<MysticalBee>> THUNDER_BEE = MBEntities.bee("thunder_bee");
+
+    /** Comb item -> its tint (base layer, fleck layer) on Productive Bees' comb textures. */
+    public static final Map<RegistryObject<Item>, int[]> COMB_TINTS = new LinkedHashMap<>();
+
+    public static final RegistryObject<Item> BLOOM_COMB = comb("bloom_comb", 0xf7b8cc, 0x7cc261);
+    public static final RegistryObject<Item> GLOW_COMB = comb("glow_comb", 0x8fe8d6, 0xfff0a0);
+    public static final RegistryObject<Item> FROST_COMB = comb("frost_comb", 0xe2f3ff, 0x4b80c5);
+    public static final RegistryObject<Item> GALE_COMB = comb("gale_comb", 0xd9dee5, 0xffffff);
+    public static final RegistryObject<Item> THUNDER_COMB = comb("thunder_comb", 0x6a7286, 0xffd93f);
+
+    public static final RegistryObject<Item> VERDANT_POLLEN = MysticalBees.ITEMS.register("verdant_pollen",
+            () -> new VerdantPollenItem(new Item.Properties()));
+    public static final RegistryObject<Item> GLOW_WAX = tip("glow_wax");
+    public static final RegistryObject<Item> FROST_POLLEN = tip("frost_pollen");
+    public static final RegistryObject<Item> STORM_POLLEN = tip("storm_pollen");
+    public static final RegistryObject<Item> STORM_ESSENCE = tip("storm_essence");
+
+    /** Grows wild only in frozen biomes; the Frost Bee's home flower (owner, 20 Dec). */
+    public static final RegistryObject<Block> FROST_BLOOM = MysticalBees.BLOCKS.register("frost_bloom",
+            () -> new FlowerBlock(() -> MobEffects.MOVEMENT_SLOWDOWN, 5, BlockBehaviour.Properties.copy(Blocks.POPPY)));
+    public static final RegistryObject<Item> FROST_BLOOM_ITEM = MysticalBees.ITEMS.register("frost_bloom",
+            () -> new MysticalBees.TipBlockItem(FROST_BLOOM.get(), new Item.Properties(), "tooltip.mysticalbees.frost_bloom"));
+
+    static {
+        egg("bloom_bee", BLOOM_BEE, 0xf59ac6, 0x4f8a3a);
+        egg("glow_bee", GLOW_BEE, 0xffd34d, 0x2f5d4a);
+        egg("frost_bee", FROST_BEE, 0xd6f1ff, 0x3f6fa3);
+        egg("gale_bee", GALE_BEE, 0xc9d8e2, 0x4e5d70);
+        egg("thunder_bee", THUNDER_BEE, 0xffe066, 0x33335e);
+    }
+
+    private static RegistryObject<Item> comb(String name, int base, int flecks) {
+        RegistryObject<Item> o = tip(name);
+        COMB_TINTS.put(o, new int[]{base, flecks});
+        return o;
+    }
+
+    private static RegistryObject<Item> tip(String name) {
+        return MysticalBees.ITEMS.register(name, () -> new MysticalBees.TipItem(new Item.Properties(), "tooltip.mysticalbees." + name));
+    }
+
+    private static void egg(String bee, RegistryObject<EntityType<MysticalBee>> type, int a, int b) {
+        MysticalBees.ITEMS.register(bee + "_spawn_egg", () -> new ForgeSpawnEggItem(type, a, b, new Item.Properties()));
+    }
+
+    /** Loads this class so its entries are listed before the shared registers go on the mod bus. */
+    public static void init() {}
+
+    private SpeciesItems() {}
+}

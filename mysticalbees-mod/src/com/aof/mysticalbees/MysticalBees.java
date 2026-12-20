@@ -172,6 +172,7 @@ public class MysticalBees {
 
     public MysticalBees() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+        com.aof.mysticalbees.species.SpeciesItems.init();   // batch 1 bees and items, listed before the registers go on the bus
         com.aof.mysticalbees.nests.WildNest.register(bus);   // lists the nests' entries before the shared registers go on the bus
         BLOCKS.register(bus);
         ITEMS.register(bus);

@@ -1,0 +1,19 @@
+{
+  "climate": "cold",
+  "flower": "mysticalbees:flowers/frost",
+  "primary_color": "#d6f1ff",
+  "secondary_color": "#3f6fa3",
+  "genes": {
+    "weather_tolerance": 1,
+    "endurance": 1,
+    "temper": 1
+  },
+  "job": "powder_snow",
+  "tend_radius": 2,
+  "comb": "mysticalbees:frost_comb",
+  "flower_blocks": [
+    "minecraft:ice",
+    "minecraft:packed_ice",
+    "minecraft:snow_block"
+  ]
+}

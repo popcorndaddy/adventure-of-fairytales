@@ -92,6 +92,7 @@ public final class SelfTest {
             step("Recipes", this::recipes);
             step("Bees", () -> bees(origin));
             step("Meadow Bee", () -> meadowBee(origin));
+            step("Batch 1 bees", () -> batchOneBees(origin));
             step("Mystical Agriculture crops", () -> cultivars(origin));
             step("Garden health", () -> garden(origin));
             step("Garden shimmer", () -> shimmer(origin));
@@ -143,6 +144,34 @@ public final class SelfTest {
     }
 
     // ---------------------------------------------------------------- 1. registry
+    // ---------------------------------------------------------------- phase 3 batch 1 (board #206)
+    private void batchOneBees(BlockPos origin) {
+        java.util.Map<String, net.minecraftforge.registries.RegistryObject<net.minecraft.world.item.Item>> combs = java.util.Map.of(
+                "bloom_bee", com.aof.mysticalbees.species.SpeciesItems.BLOOM_COMB, "glow_bee", com.aof.mysticalbees.species.SpeciesItems.GLOW_COMB,
+                "frost_bee", com.aof.mysticalbees.species.SpeciesItems.FROST_COMB, "gale_bee", com.aof.mysticalbees.species.SpeciesItems.GALE_COMB,
+                "thunder_bee", com.aof.mysticalbees.species.SpeciesItems.THUNDER_COMB);
+        for (var type : com.aof.mysticalbees.species.MBEntities.ALL) {
+            String id = type.getId().toString(), path = type.getId().getPath();
+            if (!combs.containsKey(path)) continue;
+            check(type.get().is(net.minecraft.tags.EntityTypeTags.BEEHIVE_INHABITORS), path + " is a beehive inhabitor", "missing from the tag");
+            var data = com.aof.mysticalbees.species.SpeciesLoader.get(id);
+            check(data != null && !data.job().equals("none"), path + "'s species file loaded with a job", "species file missing or has no job: " + data);
+            check(cy.jdkdigital.productivebees.compat.jei.ingredients.BeeIngredientFactory.getOrCreateList().containsKey(id),
+                    "Productive Bees lists " + path, "not in BeeIngredientFactory's list");
+            com.aof.mysticalbees.species.MysticalBee bee = type.get().create(level);
+            if (bee == null) { bad(path + " can be made"); continue; }
+            bee.moveTo(origin.getX() + 0.5, origin.getY() + 1, origin.getZ() + 0.5, 0, 0);
+            level.addFreshEntity(bee);
+            spawned.add(bee);
+            java.util.List<net.minecraft.world.item.ItemStack> produce = cy.jdkdigital.productivebees.util.BeeHelper.getBeeProduce(level, bee, false, 1.0);
+            check(produce.stream().anyMatch(st -> st.is(combs.get(path).get())), path + " in a hive makes its comb", "produce: " + produce);
+            String comb = combs.get(path).getId().getPath();
+            check(level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "centrifuge/" + comb)).isPresent()
+                            || level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "centrifuge/" + comb + "_without_irons")).isPresent(),
+                    "A centrifuge can open " + comb, "no centrifuge recipe for " + comb);
+        }
+    }
+
     // ---------------------------------------------------------------- the Meadow Bee (phase 2 of the 17 Dec reboot)
     private void meadowBee(BlockPos origin) {
         var type = com.aof.mysticalbees.species.MBEntities.MEADOW_BEE.get();

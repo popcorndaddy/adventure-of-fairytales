@@ -54,6 +54,7 @@ Thunder has no wild nest in this batch (the bible's Aether storm nests are phase
 
 ## Thor, the rare Thunder Bee (owner, 20 Dec)
 
+Owner, 20 Dec, asked whether to merge the older Storm Bee (bred, Stormbloom crop, Storm Resin) and the new Thunder Bee: "Keep both, Thor is Thunder".
 Owner: "for the storm bee, there should be an EXREMELY rare version of him that looks like thor, with the little helmet
 and red cape and a tiny little hammer ... his name can even show up as Thor, and he could be like slightly stronger than
 a normal one or something, he couldnt be purposefully breed or anything, just a random spawn rate. i like the little

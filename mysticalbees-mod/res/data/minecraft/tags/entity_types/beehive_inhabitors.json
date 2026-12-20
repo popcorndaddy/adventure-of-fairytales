@@ -1,6 +1,11 @@
 {
   "replace": false,
   "values": [
-    "mysticalbees:meadow_bee"
+    "mysticalbees:meadow_bee",
+    "mysticalbees:bloom_bee",
+    "mysticalbees:glow_bee",
+    "mysticalbees:frost_bee",
+    "mysticalbees:gale_bee",
+    "mysticalbees:thunder_bee"
   ]
 }

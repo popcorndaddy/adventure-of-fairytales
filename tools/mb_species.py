@@ -1,0 +1,118 @@
+"""Mystical Bees species data, written from one table so every species follows the same pattern (board #206).
+
+    python3 tools/mb_species.py      # writes species files, hive produce, centrifuge recipes, item models, tags
+
+Owner rules (20 Dec): every comb gives useful items straight from the centrifuge, like Productive Bees' own combs;
+combs use Productive Bees' comb textures tinted in code (ClientSetup.itemColors); our items have uses in other mods.
+Counts and chances are listed here so the Field Guide and the self-test can read the same numbers.
+"""
+import json
+import os
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../mysticalbees-mod/res")
+DATA, ASSETS = f"{ROOT}/data", f"{ROOT}/assets/mysticalbees"
+IRONS_BOTTLE = "irons_spellbooks:lightning_bottle"
+
+# id: climate, flower tag, extra flower blocks, colours, genes, job, job reach, comb tint (base, flecks), outputs
+# An output is (item or #tag, chance in percent or None, min, max).
+SPECIES = {
+    "bloom_bee": dict(climate="mild", flower="minecraft:flowers", blocks=[], colors=("#f59ac6", "#4f8a3a"),
+                      genes={"productivity": 1, "temper": 0}, job="spread_bloom", reach=5,
+                      comb="bloom_comb", tint=("#f7b3d4", "#8fcf6a"),
+                      outputs=[("minecraft:bone_meal", None, 1, 3), ("#minecraft:small_flowers", 30, 1, 1),
+                               ("mysticalbees:verdant_pollen", 25, 1, 1)]),
+    "glow_bee": dict(climate="mild", flower="mysticalbees:flowers/glow", blocks=[], colors=("#ffd34d", "#2f5d4a"),
+                     genes={"behavior": 2, "weather_tolerance": 2, "temper": 0}, job="ripen_vines", reach=6,
+                     comb="glow_comb", tint=("#ffe27a", "#9ee37d"), wax="mysticalbees:glow_wax",
+                     outputs=[("minecraft:glowstone_dust", None, 1, 2), ("minecraft:glow_berries", 40, 1, 2),
+                              ("minecraft:glow_ink_sac", 10, 1, 1)]),
+    "frost_bee": dict(climate="cold", flower="mysticalbees:flowers/frost",
+                      blocks=["minecraft:ice", "minecraft:packed_ice", "minecraft:snow_block"], colors=("#d6f1ff", "#3f6fa3"),
+                      genes={"weather_tolerance": 1, "endurance": 1, "temper": 1}, job="powder_snow", reach=2,
+                      comb="frost_comb", tint=("#dff4ff", "#7fb6e8"),
+                      outputs=[("minecraft:snowball", None, 2, 4), ("minecraft:packed_ice", 30, 1, 1),
+                               ("mysticalbees:frost_pollen", 25, 1, 1)]),
+    "gale_bee": dict(climate="cold", flower="mysticalbees:flowers/storm", blocks=[], colors=("#c9d8e2", "#4e5d70"),
+                     genes={"weather_tolerance": 2, "temper": 1}, job="storm_hive", reach=0,
+                     comb="gale_comb", tint=("#d7e3ea", "#9fb3c4"),
+                     outputs=[("minecraft:feather", 60, 1, 2), ("minecraft:phantom_membrane", 5, 1, 1),
+                              ("mysticalbees:storm_pollen", 25, 1, 1)]),
+    "thunder_bee": dict(climate="cold", flower="mysticalbees:flowers/storm", blocks=[], colors=("#ffe066", "#33335e"),
+                        genes={"weather_tolerance": 2, "temper": 2, "endurance": 2, "productivity": 1},
+                        job="storm_guard", reach=8, comb="thunder_comb", tint=("#ffe680", "#7a7ad8"),
+                        outputs=[("minecraft:redstone", None, 1, 3), ("mysticalbees:storm_essence", 20, 1, 1)],
+                        irons=(IRONS_BOTTLE, 5)),
+}
+# flower tags our species use (block tags); Stormbloom Flower is crafted from Stormbloom essence (owner: Stormbloom only)
+FLOWER_TAGS = {
+    "glow": ["minecraft:cave_vines", "minecraft:cave_vines_plant", "minecraft:azalea", "minecraft:flowering_azalea"],
+    "frost": ["mysticalbees:frost_bloom"],
+    "storm": ["mysticalbees:stormbloom_flower"],
+}
+# our own items that are plain generated sprites (the combs use Productive Bees' comb model instead)
+SPRITES = ["verdant_pollen", "glow_wax", "frost_pollen", "storm_pollen", "storm_essence"]
+
+
+COMB_OVERLAYS = {"thunder_comb": "thunder_comb_spark", "glow_comb": "glow_comb_shimmer"}
+
+
+def W(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        json.dump(obj, f, indent=2)
+        f.write("\n")
+
+
+def output(item, chance, lo, hi):
+    o = {"item": {"tag": item[1:]} if item.startswith("#") else {"item": item}}
+    if chance is not None: o["chance"] = chance
+    if hi > 1 or lo > 1: o["min"], o["max"] = lo, hi
+    return o
+
+
+def centrifuge(comb, s, extra=None):
+    outs = [output(*o) for o in s["outputs"]]
+    if extra: outs.append(output(extra[0], extra[1], 1, 1))
+    outs.append({"item": {"item": s["wax"]}} if "wax" in s else {"item": {"tag": "forge:wax"}})
+    outs.append({"fluid": {"fluid": "productivebees:honey"}, "amount": 100})
+    return {"type": "productivebees:centrifuge", "ingredient": {"item": f"mysticalbees:{comb}"}, "outputs": outs}
+
+
+def main():
+    inhabitants = ["mysticalbees:meadow_bee"]
+    for bee, s in SPECIES.items():
+        sp = {"climate": s["climate"], "flower": s["flower"], "primary_color": s["colors"][0],
+              "secondary_color": s["colors"][1], "genes": s["genes"], "job": s["job"], "tend_radius": s["reach"],
+              "comb": f"mysticalbees:{s['comb']}"}
+        if s["blocks"]: sp["flower_blocks"] = s["blocks"]
+        W(f"{DATA}/mysticalbees/mb_species/{bee}.json", sp)
+        W(f"{DATA}/mysticalbees/recipes/bee_produce/{bee}.json", {"type": "productivebees:advanced_beehive",
+          "ingredient": f"mysticalbees:{bee}", "results": [{"item": {"item": f"mysticalbees:{s['comb']}"}}]})
+        comb = s["comb"]
+        if "irons" in s:   # Iron's Spells is in the pack; without it the comb gives everything else
+            with_irons = centrifuge(comb, s, s["irons"])
+            with_irons["conditions"] = [{"type": "forge:mod_loaded", "modid": "irons_spellbooks"}]
+            W(f"{DATA}/mysticalbees/recipes/centrifuge/{comb}.json", with_irons)
+            without = centrifuge(comb, s)
+            without["conditions"] = [{"type": "forge:not", "value": {"type": "forge:mod_loaded", "modid": "irons_spellbooks"}}]
+            W(f"{DATA}/mysticalbees/recipes/centrifuge/{comb}_without_irons.json", without)
+        else:
+            W(f"{DATA}/mysticalbees/recipes/centrifuge/{comb}.json", centrifuge(comb, s))
+        tex = {"layer0": "productivebees:item/honeycombs/base", "layer1": "productivebees:item/honeycombs/crystals"}
+        if comb in COMB_OVERLAYS:   # an animated effect drawn over the tinted comb (owner, 20 Dec), left untinted
+            tex["layer2"] = f"mysticalbees:item/{COMB_OVERLAYS[comb]}"
+        W(f"{ASSETS}/models/item/{comb}.json", {"parent": "minecraft:item/generated", "textures": tex})
+        W(f"{ASSETS}/models/item/{bee}_spawn_egg.json", {"parent": "minecraft:item/template_spawn_egg"})
+        inhabitants.append(f"mysticalbees:{bee}")
+    for name in SPRITES:
+        W(f"{ASSETS}/models/item/{name}.json", {"parent": "minecraft:item/generated",
+          "textures": {"layer0": f"mysticalbees:item/{name}"}})
+    for tag, values in FLOWER_TAGS.items():
+        W(f"{DATA}/mysticalbees/tags/blocks/flowers/{tag}.json", {"replace": False, "values": values})
+    W(f"{DATA}/minecraft/tags/entity_types/beehive_inhabitors.json", {"replace": False, "values": inhabitants})
+    W(f"{DATA}/forge/tags/items/wax.json", {"replace": False, "values": ["mysticalbees:glow_wax"]})
+    print("ok:", ", ".join(SPECIES))
+
+
+if __name__ == "__main__":
+    main()

@@ -28,6 +28,9 @@ public final class ClientSetup {
 
     public static void itemColors(net.minecraftforge.client.event.RegisterColorHandlersEvent.Item e) {
         e.register((stack, tint) -> tint == 0 ? MEADOW_COMB : MEADOW_COMB_FLECKS, MysticalBees.MEADOW_COMB.get());
+        // layer 0 is the comb, layer 1 its flecks; layer 2 (the Thunder and Glow Combs' animated effect) keeps its own colours
+        com.aof.mysticalbees.species.SpeciesItems.COMB_TINTS.forEach((item, c) ->
+                e.register((stack, tint) -> tint == 0 ? c[0] : tint == 1 ? c[1] : -1, item.get()));
     }
 
     public static void init(FMLClientSetupEvent e) {

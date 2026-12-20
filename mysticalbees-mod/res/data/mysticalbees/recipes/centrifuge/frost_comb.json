@@ -1,0 +1,38 @@
+{
+  "type": "productivebees:centrifuge",
+  "ingredient": {
+    "item": "mysticalbees:frost_comb"
+  },
+  "outputs": [
+    {
+      "item": {
+        "item": "minecraft:snowball"
+      },
+      "min": 2,
+      "max": 4
+    },
+    {
+      "item": {
+        "item": "minecraft:packed_ice"
+      },
+      "chance": 30
+    },
+    {
+      "item": {
+        "item": "mysticalbees:frost_pollen"
+      },
+      "chance": 25
+    },
+    {
+      "item": {
+        "tag": "forge:wax"
+      }
+    },
+    {
+      "fluid": {
+        "fluid": "productivebees:honey"
+      },
+      "amount": 100
+    }
+  ]
+}
