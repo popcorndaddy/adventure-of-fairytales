@@ -36,3 +36,11 @@ tie into other mods or our own progression, and he likes items having several us
 - Owner tests 1.7.0 in the main pack.
 - Moonsilver Bee for Mystical Bees: request written to Claude Duet on the board (main).
 - Then Chapter 7 continues: Item Filter, Transfer Arm, Emberbrass tiers (previews first).
+
+## 1.7.1: JEI pass (owner, 20 Dec: simpler JEI pages, every way to make things shown in JEI)
+- Every `jei.aof_industry.info.*` page rewritten short and plain, the way a professional pack words them; "other uses"
+  lines added where an item now feeds another mod. Dead screen-era lang keys removed.
+- New JEI categories: **Sifter Finds** (gravel, sand, red sand, soul sand, each find with its chance in this pack) and
+  **Brushing Finds** (what brushing crushed ore on the Sifting Table can turn up). Shared `compat/ChanceCategory.java`.
+- Molten Moonsilver and Emberbrass (fluid and bucket) get a JEI info page; Tinkers' own JEI shows melting and casting.
+- Compiled and in-game tests 78/78; the JEI pages themselves have not been seen in a client.

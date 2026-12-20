@@ -46,6 +46,8 @@ public final class IndustryJei implements IModPlugin {
     public static final RecipeType<PressingRecipe> ALLOYING = RecipeType.create("aof_industry", "alloying", PressingRecipe.class);
     public static final RecipeType<PressingRecipe> CRUSHING = RecipeType.create("aof_industry", "crushing", PressingRecipe.class);
     public static final RecipeType<com.aof.industry.ore.SiftingRecipe> SIFTING = RecipeType.create("aof_industry", "sifting", com.aof.industry.ore.SiftingRecipe.class);
+    public static final RecipeType<ChanceCategory.Roll> LOOSE = RecipeType.create("aof_industry", "sifter_finds", ChanceCategory.Roll.class);
+    public static final RecipeType<ChanceCategory.Roll> BRUSHING = RecipeType.create("aof_industry", "brushing_finds", ChanceCategory.Roll.class);
     public static final RecipeType<com.aof.industry.anvil.HammeringRecipe> HAMMERING = RecipeType.create("aof_industry", "hammering", com.aof.industry.anvil.HammeringRecipe.class);
 
     @Override public ResourceLocation getPluginUid() { return new ResourceLocation("aof_industry", "jei"); }
@@ -63,6 +65,8 @@ public final class IndustryJei implements IModPlugin {
                 new PressCategory(r.getJeiHelpers().getGuiHelper(), CRUSHING, Registry.CRUSHER.get(), "jei.aof_industry.crushing"),
                 new SiftCategory(r.getJeiHelpers().getGuiHelper()));
         r.addRecipeCategories(new HammerCategory(r.getJeiHelpers().getGuiHelper()));
+        r.addRecipeCategories(new ChanceCategory(r.getJeiHelpers().getGuiHelper(), LOOSE, new ItemStack(Registry.SIFTER.get()), "jei.aof_industry.sifter_finds"),
+                new ChanceCategory(r.getJeiHelpers().getGuiHelper(), BRUSHING, new ItemStack(Registry.SIFTING_TABLE.get()), "jei.aof_industry.brushing_finds"));
     }
 
     @Override public void registerRecipes(IRecipeRegistration r) {
@@ -73,6 +77,8 @@ public final class IndustryJei implements IModPlugin {
         if (level != null) r.addRecipes(SIFTING, level.getRecipeManager().getAllRecipesFor(Registry.SIFTING.get()));
         r.addRecipes(RecipeTypes.CRAFTING, forkExamples());
         r.addRecipes(HAMMERING, hammering(level));
+        if (level != null) r.addRecipes(LOOSE, loose(level));
+        r.addRecipes(BRUSHING, brushing());
         info(r, Registry.ARTIFICERS_ANVIL.get(), "jei.aof_industry.info.anvil");
         info(r, Registry.ARTIFICERS_WRENCH.get(), "jei.aof_industry.info.wrench");
         info(r, Registry.PARTS_POUCH.get(), "jei.aof_industry.info.pouch");
@@ -113,6 +119,35 @@ public final class IndustryJei implements IModPlugin {
         info(r, Registry.OUTPUT_UPGRADE.get(), "jei.aof_industry.info.output");
         for (ItemLike s : smelters()) info(r, s, "jei.aof_industry.info.smelter");
         for (ItemLike p : presses()) info(r, p, "jei.aof_industry.info.press");
+        if (Molten.active()) for (Molten.Metal m : Molten.ALL) {
+            info(r, m.bucket.get(), "jei.aof_industry.info.molten");
+            r.addIngredientInfo(new net.minecraftforge.fluids.FluidStack(m.still.get(), 1000), mezz.jei.api.forge.ForgeTypes.FLUID_STACK, Component.translatable("jei.aof_industry.info.molten"));
+        }
+    }
+
+    /** The Sifter's loose ground: each find with its real chance in this pack. */
+    static List<ChanceCategory.Roll> loose(net.minecraft.world.level.Level level) {
+        List<ChanceCategory.Roll> out = new ArrayList<>();
+        for (var f : level.getRecipeManager().getAllRecipesFor(Registry.SIFTING_FINDS.get())) {
+            List<List<ItemStack>> items = new ArrayList<>(); List<Double> odds = new ArrayList<>();
+            for (var x : f.present()) { items.add(List.of(x.stack())); odds.add(f.chance(x)); }
+            out.add(new ChanceCategory.Roll(f.ingredient(), items, odds, ""));
+        }
+        return out;
+    }
+    /** What brushing crushed ore on the Sifting Table can turn up besides nuggets, per crushed ore. */
+    static List<ChanceCategory.Roll> brushing() {
+        var tags = net.minecraftforge.registries.ForgeRegistries.ITEMS.tags();
+        if (tags == null) return List.of();
+        double each = com.aof.industry.ServerConfig.SPEC.isLoaded() ? com.aof.industry.ServerConfig.SIFT_FINDS.get() : 0.05;
+        List<ItemStack> common = new ArrayList<>(), rare = new ArrayList<>();
+        tags.getTag(com.aof.industry.ore.SiftingTableBlockEntity.FINDS).forEach(i -> common.add(new ItemStack(i)));
+        tags.getTag(com.aof.industry.ore.SiftingTableBlockEntity.RARE).forEach(i -> rare.add(new ItemStack(i)));
+        List<List<ItemStack>> items = new ArrayList<>(); List<Double> odds = new ArrayList<>();
+        if (!common.isEmpty()) { items.add(common); odds.add(rare.isEmpty() ? each : each * 0.75); }
+        if (!rare.isEmpty()) { items.add(rare); odds.add(each * 0.25); }
+        if (items.isEmpty()) return List.of();
+        return List.of(new ChanceCategory.Roll(Ingredient.of(Registry.CRUSHED_IRON.get(), Registry.CRUSHED_GOLD.get(), Registry.CRUSHED_COPPER.get(), Registry.CRUSHED_MOONSILVER.get()), items, odds, "jei.aof_industry.brushing_note"));
     }
 
     private static void info(IRecipeRegistration r, ItemLike it, String key) { r.addIngredientInfo(it, Component.translatable(key)); }
@@ -154,6 +189,8 @@ public final class IndustryJei implements IModPlugin {
         r.addRecipeCatalyst(new ItemStack(Registry.SIFTING_TABLE.get()), SIFTING);
         r.addRecipeCatalyst(new ItemStack(Registry.SIFTER.get()), SIFTING);
         r.addRecipeCatalyst(new ItemStack(Registry.ARTIFICERS_ANVIL.get()), HAMMERING);
+        r.addRecipeCatalyst(new ItemStack(Registry.SIFTER.get()), LOOSE);
+        r.addRecipeCatalyst(new ItemStack(Registry.SIFTING_TABLE.get()), BRUSHING);
         r.addRecipeCatalyst(new ItemStack(Registry.ARTIFICERS_HAMMER.get()), HAMMERING);
         for (ItemLike s : smelters()) r.addRecipeCatalyst(new ItemStack(s), RecipeTypes.SMELTING);
     }
