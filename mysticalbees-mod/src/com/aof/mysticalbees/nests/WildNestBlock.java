@@ -18,7 +18,7 @@ public class WildNestBlock extends SolitaryNest {
     public final NestKind kind;
 
     public WildNestBlock(NestKind kind) {
-        super(BlockBehaviour.Properties.copy(Blocks.BEE_NEST));
+        super(BlockBehaviour.Properties.copy(Blocks.BEE_NEST).lightLevel(st -> kind.light()));
         this.kind = kind;
         registerDefaultState(defaultBlockState().setValue(BlockStateProperties.FACING,
                 kind.placement() == NestKind.Placement.ON_GROUND ? Direction.UP : Direction.DOWN));

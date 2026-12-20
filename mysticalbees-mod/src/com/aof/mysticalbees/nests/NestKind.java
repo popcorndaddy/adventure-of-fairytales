@@ -18,9 +18,10 @@ import java.util.function.Predicate;
  * @param maxBees   most bees a new nest holds
  * @param capacity  most bees the nest can hold
  * @param chunks    one try in about this many chunks
+ * @param light     light the nest gives off, 0 to 15
  */
 public record NestKind(String path, String beePath, String beeName, Placement placement, Predicate<BlockState> host,
-                       int minBees, int maxBees, int capacity, IntSupplier chunks) {
+                       int minBees, int maxBees, int capacity, IntSupplier chunks, int light) {
 
     public enum Placement {
         /** Under a tree canopy: walks down through the host blocks from the top and hangs at the first air below. */

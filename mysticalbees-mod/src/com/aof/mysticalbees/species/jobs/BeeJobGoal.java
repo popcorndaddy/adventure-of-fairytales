@@ -122,7 +122,9 @@ public class BeeJobGoal extends Goal {
     private BlockState randomFlower(ServerLevel level) {
         var tag = level.registryAccess().registryOrThrow(Registries.BLOCK).getTag(SMALL_FLOWERS);
         if (tag.isEmpty()) return null;
-        var list = tag.get().stream().filter(h -> !h.value().equals(Blocks.WITHER_ROSE)).toList();
+        // vanilla's own small flowers only: other mods' flowers (our Frost Bloom included) keep to their own places
+        var list = tag.get().stream().filter(h -> !h.value().equals(Blocks.WITHER_ROSE)
+                && h.unwrapKey().map(k -> k.location().getNamespace().equals("minecraft")).orElse(false)).toList();
         if (list.isEmpty()) return null;
         return list.get(bee.getRandom().nextInt(list.size())).value().defaultBlockState();
     }

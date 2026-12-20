@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "mysticalbees:block/bloom_nest_side",
+    "down": "mysticalbees:block/bloom_nest_bottom",
+    "up": "mysticalbees:block/bloom_nest_front",
+    "north": "mysticalbees:block/bloom_nest_side",
+    "south": "mysticalbees:block/bloom_nest_side",
+    "west": "mysticalbees:block/bloom_nest_side",
+    "east": "mysticalbees:block/bloom_nest_side"
+  }
+}

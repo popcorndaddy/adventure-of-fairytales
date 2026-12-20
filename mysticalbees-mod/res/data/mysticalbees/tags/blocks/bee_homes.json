@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "#minecraft:beehives",
-    "mysticalbees:meadow_nest"
+    "mysticalbees:meadow_nest",
+    "mysticalbees:bloom_nest",
+    "mysticalbees:glow_nest",
+    "mysticalbees:frost_nest",
+    "mysticalbees:gale_nest"
   ]
 }

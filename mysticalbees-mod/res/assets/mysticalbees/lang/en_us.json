@@ -166,5 +166,14 @@
  "jade.mysticalbees.comfort.uneasy": "Uneasy: it's %s here and it likes %s, so it works at half speed",
  "jade.mysticalbees.climate.cold": "cold",
  "jade.mysticalbees.climate.mild": "mild",
- "jade.mysticalbees.climate.hot": "hot"
+ "jade.mysticalbees.climate.hot": "hot",
+ "block.mysticalbees.bloom_nest": "Bloom Nest",
+ "tooltip.mysticalbees.bloom_nest": "A wild nest of Bloom Bees, found on the grass in flower forests. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while.",
+ "block.mysticalbees.glow_nest": "Glow Nest",
+ "tooltip.mysticalbees.glow_nest": "A wild nest of Glow Bees, found hanging from the ceilings of lush caves. It gives off a soft light. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while.",
+ "block.mysticalbees.frost_nest": "Frost Nest",
+ "tooltip.mysticalbees.frost_nest": "A wild nest of Frost Bees, found on snow and ice in snowy slopes, ice spikes and frozen peaks. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while.",
+ "block.mysticalbees.gale_nest": "Gale Nest",
+ "tooltip.mysticalbees.gale_nest": "A wild nest of Gale Bees, found on bare stone in windswept hills and stony peaks. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while.",
+ "block.mysticalbees.potted_frost_bloom": "Potted Frost Bloom"
 }

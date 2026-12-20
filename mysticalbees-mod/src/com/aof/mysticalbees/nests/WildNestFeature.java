@@ -35,7 +35,7 @@ public class WildNestFeature extends Feature<NoneFeatureConfiguration> {
         BlockPos at = switch (kind.placement()) {
             case HANG_UNDER -> hangUnder(level, ctx.origin());
             case ON_GROUND -> onGround(level, ctx.origin());
-            case CAVE_CEILING -> caveCeiling(level, ctx.origin());
+            case CAVE_CEILING -> caveCeilingTries(level, ctx.origin(), random);
         };
         if (at == null) return false;
         Direction facing = kind.placement() == NestKind.Placement.ON_GROUND ? Direction.UP : Direction.DOWN;
@@ -61,10 +61,31 @@ public class WildNestFeature extends Feature<NoneFeatureConfiguration> {
         return level.getBlockState(p.below()).isAir() ? p.immutable() : null;   // room for bees to fly out
     }
 
-    /** On the surface block, with two blocks of air above it. */
+    /** On the surface block, with two blocks of air above it. A thin snow layer on top is replaced by the nest. */
     private BlockPos onGround(WorldGenLevel level, BlockPos top) {
+        if (level.getBlockState(top.below()).is(net.minecraft.world.level.block.Blocks.SNOW)) top = top.below();
         if (!kind.host().test(level.getBlockState(top.below()))) return null;
         return level.getBlockState(top).isAir() && level.getBlockState(top.above()).isAir() ? top : null;
+    }
+
+    /** Tries this many underground points in the chunk; most points are inside rock, so one is rarely enough. */
+    static final int CAVE_TRIES = 24;
+
+    /**
+     * A ceiling spot somewhere in the chunk between y -40 and 40 (where lush caves are), checked against the nest's
+     * biome tag. The chunk's rarity roll has already passed, so these tries only find a spot; they don't make nests
+     * more common.
+     */
+    private BlockPos caveCeilingTries(WorldGenLevel level, BlockPos origin, RandomSource random) {
+        for (int i = 0; i < CAVE_TRIES; i++) {
+            BlockPos start = new BlockPos((origin.getX() & ~15) + random.nextInt(16), -40 + random.nextInt(81),
+                    (origin.getZ() & ~15) + random.nextInt(16));   // stays inside this chunk
+            if (!level.getBiome(start).is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME,
+                    new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "has_" + kind.path())))) continue;
+            BlockPos at = caveCeiling(level, start);
+            if (at != null) return at;
+        }
+        return null;
     }
 
     /** From an underground point, up through air to a host ceiling, with air below the nest. */

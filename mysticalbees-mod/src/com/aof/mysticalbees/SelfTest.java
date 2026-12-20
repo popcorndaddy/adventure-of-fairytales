@@ -93,6 +93,7 @@ public final class SelfTest {
             step("Bees", () -> bees(origin));
             step("Meadow Bee", () -> meadowBee(origin));
             step("Batch 1 bees", () -> batchOneBees(origin));
+            step("Batch 1 nests and the Frost Bloom", () -> batchOneNests(origin));
             step("Mystical Agriculture crops", () -> cultivars(origin));
             step("Garden health", () -> garden(origin));
             step("Garden shimmer", () -> shimmer(origin));
@@ -170,6 +171,51 @@ public final class SelfTest {
                             || level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "centrifuge/" + comb + "_without_irons")).isPresent(),
                     "A centrifuge can open " + comb, "no centrifuge recipe for " + comb);
         }
+    }
+
+    private void batchOneNests(BlockPos origin) {
+        var nests = java.util.List.of(com.aof.mysticalbees.nests.WildNest.BLOOM, com.aof.mysticalbees.nests.WildNest.GLOW,
+                com.aof.mysticalbees.nests.WildNest.FROST, com.aof.mysticalbees.nests.WildNest.GALE);
+        int x = 22;
+        for (var entry : nests) {
+            var kind = entry.kind();
+            String name = entry.block().getId().getPath();
+            BlockPos pos = origin.offset(x, 6, 6);
+            x += 2;
+            set(pos, entry.block().get().defaultBlockState());
+            check(kind.chunks().getAsInt() >= 1, name + "'s rarity line is read (" + kind.chunks().getAsInt() + " chunks)", "no config value");
+            check(level.getBlockState(pos).getLightEmission() == kind.light(), name + " gives off light " + kind.light(),
+                    "light is " + level.getBlockState(pos).getLightEmission());
+            if (!(level.getBlockEntity(pos) instanceof com.aof.mysticalbees.nests.WildNestBlockEntity nest)) { bad(name + " has its block entity"); continue; }
+            check(nest.canRepopulate() == level.getBiome(pos).is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME,
+                            new ResourceLocation(MysticalBees.MODID, "has_" + name))),
+                    "An empty " + name + " refills only in its own biomes", "refill answer doesn't match the biome tag here");
+            var type = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(MysticalBees.MODID, kind.beePath()));
+            if (type != null && type.create(level) instanceof com.aof.mysticalbees.species.MysticalBee homeBee) {
+                BlockState st = level.getBlockState(pos);
+                boolean findsIt = st.is(homeBee.getNestingTag())
+                        && net.minecraft.world.entity.ai.village.poi.PoiTypes.forState(st).map(homeBee.getBeehiveInterests()::test).orElse(false);
+                check(findsIt, "A " + kind.beeName() + " can find its nest and fly home to it", "missing from the home tag or home search");
+            } else bad(kind.beePath() + " can be made");
+            for (int i = 0; i < kind.capacity(); i++) {
+                net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+                tag.putString("id", MysticalBees.MODID + ":" + kind.beePath());
+                nest.addBee(tag, 0, 600, null, kind.beeName());
+            }
+            check(nest.getOccupantCount() == kind.capacity() && nest.isFull(), name + " holds " + kind.capacity() + " of its bees",
+                    nest.getOccupantCount() + " bees");
+            check(level.getBlockState(pos).is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
+                            new ResourceLocation("the_bumblezone", "dimension_teleportation/forced_allowed_teleportable_blocks"))),
+                    "The Bumblezone treats " + name + " as a hive", "missing from the Bumblezone's tag");
+        }
+        // the Frost Bloom takes root on snow, and a flower pot takes it
+        BlockPos snow = origin.offset(x + 2, 6, 6);
+        set(snow, Blocks.SNOW_BLOCK.defaultBlockState());
+        check(com.aof.mysticalbees.species.SpeciesItems.FROST_BLOOM.get().defaultBlockState().canSurvive(level, snow.above()),
+                "The Frost Bloom grows on snow", "canSurvive says no on a snow block");
+        check(((net.minecraft.world.level.block.FlowerPotBlock) Blocks.FLOWER_POT).getFullPotsView()
+                        .containsKey(com.aof.mysticalbees.species.SpeciesItems.FROST_BLOOM.getId()),
+                "A flower pot takes the Frost Bloom", "not added to the flower pot");
     }
 
     // ---------------------------------------------------------------- the Meadow Bee (phase 2 of the 17 Dec reboot)

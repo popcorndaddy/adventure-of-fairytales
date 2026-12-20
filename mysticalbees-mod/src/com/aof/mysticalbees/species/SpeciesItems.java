@@ -1,12 +1,10 @@
 package com.aof.mysticalbees.species;
 
 import com.aof.mysticalbees.MysticalBees;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.registries.RegistryObject;
@@ -42,17 +40,19 @@ public final class SpeciesItems {
     public static final RegistryObject<Item> STORM_ESSENCE = tip("storm_essence");
 
     /** Grows wild only in frozen biomes; the Frost Bee's home flower (owner, 20 Dec). */
-    public static final RegistryObject<Block> FROST_BLOOM = MysticalBees.BLOCKS.register("frost_bloom",
-            () -> new FlowerBlock(() -> MobEffects.MOVEMENT_SLOWDOWN, 5, BlockBehaviour.Properties.copy(Blocks.POPPY)));
+    public static final RegistryObject<Block> FROST_BLOOM = MysticalBees.BLOCKS.register("frost_bloom", FrostBloomBlock::new);
+    public static final RegistryObject<Block> POTTED_FROST_BLOOM = MysticalBees.BLOCKS.register("potted_frost_bloom",
+            () -> new net.minecraft.world.level.block.FlowerPotBlock(() -> (net.minecraft.world.level.block.FlowerPotBlock) Blocks.FLOWER_POT,
+                    FROST_BLOOM, BlockBehaviour.Properties.copy(Blocks.POTTED_POPPY)));
     public static final RegistryObject<Item> FROST_BLOOM_ITEM = MysticalBees.ITEMS.register("frost_bloom",
             () -> new MysticalBees.TipBlockItem(FROST_BLOOM.get(), new Item.Properties(), "tooltip.mysticalbees.frost_bloom"));
 
     static {
-        egg("bloom_bee", BLOOM_BEE, 0xf59ac6, 0x4f8a3a);
-        egg("glow_bee", GLOW_BEE, 0xffd34d, 0x2f5d4a);
-        egg("frost_bee", FROST_BEE, 0xd6f1ff, 0x3f6fa3);
-        egg("gale_bee", GALE_BEE, 0xc9d8e2, 0x4e5d70);
-        egg("thunder_bee", THUNDER_BEE, 0xffe066, 0x33335e);
+        egg("bloom_bee", BLOOM_BEE, 0xf7b0c4, 0x569649);
+        egg("glow_bee", GLOW_BEE, 0x439388, 0x97f3dc);
+        egg("frost_bee", FROST_BEE, 0xd1eafb, 0x3461a0);
+        egg("gale_bee", GALE_BEE, 0xa6aeb9, 0xf1f5f9);
+        egg("thunder_bee", THUNDER_BEE, 0x565e70, 0xffd93f);
     }
 
     private static RegistryObject<Item> comb(String name, int base, int flecks) {
@@ -67,6 +67,11 @@ public final class SpeciesItems {
 
     private static void egg(String bee, RegistryObject<EntityType<MysticalBee>> type, int a, int b) {
         MysticalBees.ITEMS.register(bee + "_spawn_egg", () -> new ForgeSpawnEggItem(type, a, b, new Item.Properties()));
+    }
+
+    /** Lets a flower pot take the Frost Bloom; called once in common setup. */
+    public static void addPottedPlants() {
+        ((net.minecraft.world.level.block.FlowerPotBlock) Blocks.FLOWER_POT).addPlant(FROST_BLOOM.getId(), POTTED_FROST_BLOOM);
     }
 
     /** Loads this class so its entries are listed before the shared registers go on the mod bus. */

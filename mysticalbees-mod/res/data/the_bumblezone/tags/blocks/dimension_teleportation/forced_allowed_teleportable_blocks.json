@@ -4,6 +4,22 @@
     {
       "id": "mysticalbees:meadow_nest",
       "required": false
+    },
+    {
+      "id": "mysticalbees:bloom_nest",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:glow_nest",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:frost_nest",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:gale_nest",
+      "required": false
     }
   ]
 }

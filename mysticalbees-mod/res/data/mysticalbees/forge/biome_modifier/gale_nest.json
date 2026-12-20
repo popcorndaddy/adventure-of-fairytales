@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#mysticalbees:has_gale_nest",
+  "features": "mysticalbees:gale_nest",
+  "step": "vegetal_decoration"
+}

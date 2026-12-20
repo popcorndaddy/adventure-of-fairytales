@@ -21,6 +21,10 @@ public final class MBConfig {
     public static final ForgeConfigSpec.IntValue CROSS_GAP, CROSS_WINDOW;
     public static final ForgeConfigSpec.DoubleValue CROSS_CHANCE, POLLEN_MULTIPLIER, POLLEN_DROP;
     public static final ForgeConfigSpec.IntValue MEADOW_NEST_CHUNKS;
+    public static final ForgeConfigSpec.IntValue BLOOM_NEST_CHUNKS;
+    public static final ForgeConfigSpec.IntValue GLOW_NEST_CHUNKS;
+    public static final ForgeConfigSpec.IntValue FROST_NEST_CHUNKS;
+    public static final ForgeConfigSpec.IntValue GALE_NEST_CHUNKS;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -78,6 +82,14 @@ public final class MBConfig {
                 "Lower numbers mean more nests. Changes apply to newly made chunks.").push("wild_bees");
         MEADOW_NEST_CHUNKS = b.comment("Meadow Bee nests (plains, sunflower plains, meadows, flower forests; a try needs oak or birch leaves)")
                 .defineInRange("meadowBeeNestChunks", 12, 1, 1000);
+        BLOOM_NEST_CHUNKS = b.comment("Bloom Bee nests (flower forests; a try needs a grass block with room above)")
+                .defineInRange("bloomBeeNestChunks", 16, 1, 1000);
+        GLOW_NEST_CHUNKS = b.comment("Glow Bee nests (lush caves; hang from the cave ceiling)")
+                .defineInRange("glowBeeNestChunks", 8, 1, 1000);
+        FROST_NEST_CHUNKS = b.comment("Frost Bee nests (snowy slopes, ice spikes, frozen peaks; sit on snow or ice)")
+                .defineInRange("frostBeeNestChunks", 12, 1, 1000);
+        GALE_NEST_CHUNKS = b.comment("Gale Bee nests (windswept hills, stony peaks; sit on bare stone)")
+                .defineInRange("galeBeeNestChunks", 12, 1, 1000);
         b.pop();
         SPEC = b.build();
     }

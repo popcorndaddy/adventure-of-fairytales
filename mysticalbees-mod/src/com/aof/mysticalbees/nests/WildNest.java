@@ -37,7 +37,23 @@ public final class WildNest {
 
     public static final Entry MEADOW = register(new NestKind("meadow_nest", "meadow_bee", "Meadow Bee",
             NestKind.Placement.HANG_UNDER, s -> s.is(Blocks.OAK_LEAVES) || s.is(Blocks.BIRCH_LEAVES), 2, 3, 3,
-            () -> MBConfig.MEADOW_NEST_CHUNKS.get()));
+            () -> MBConfig.MEADOW_NEST_CHUNKS.get(), 0));
+    public static final Entry BLOOM = register(new NestKind("bloom_nest", "bloom_bee", "Bloom Bee",
+            NestKind.Placement.ON_GROUND, s -> s.is(Blocks.GRASS_BLOCK), 2, 3, 3,
+            () -> MBConfig.BLOOM_NEST_CHUNKS.get(), 0));
+    /** Gives off a soft light like the glow berries woven into it (offered with the nest preview, approved 20 Dec). */
+    public static final Entry GLOW = register(new NestKind("glow_nest", "glow_bee", "Glow Bee",
+            NestKind.Placement.CAVE_CEILING, s -> s.is(Blocks.MOSS_BLOCK) || s.is(Blocks.STONE) || s.is(Blocks.DEEPSLATE)
+                    || s.is(Blocks.TUFF) || s.is(Blocks.ROOTED_DIRT) || s.is(Blocks.CLAY), 2, 3, 3,
+            () -> MBConfig.GLOW_NEST_CHUNKS.get(), 6));
+    public static final Entry FROST = register(new NestKind("frost_nest", "frost_bee", "Frost Bee",
+            NestKind.Placement.ON_GROUND, s -> s.is(Blocks.SNOW_BLOCK) || s.is(Blocks.PACKED_ICE) || s.is(Blocks.ICE)
+                    || s.is(Blocks.BLUE_ICE) || s.is(Blocks.POWDER_SNOW), 2, 3, 3,
+            () -> MBConfig.FROST_NEST_CHUNKS.get(), 0));
+    public static final Entry GALE = register(new NestKind("gale_nest", "gale_bee", "Gale Bee",
+            NestKind.Placement.ON_GROUND, s -> s.is(Blocks.STONE) || s.is(Blocks.ANDESITE) || s.is(Blocks.DIORITE)
+                    || s.is(Blocks.GRANITE) || s.is(Blocks.CALCITE) || s.is(Blocks.TUFF), 2, 3, 3,
+            () -> MBConfig.GALE_NEST_CHUNKS.get(), 0));
 
     /** Shared by every wild nest block. */
     public static final RegistryObject<BlockEntityType<WildNestBlockEntity>> BLOCK_ENTITY = MysticalBees.BLOCK_ENTITIES.register("wild_nest",

@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#mysticalbees:has_frost_bloom",
+  "features": "mysticalbees:frost_bloom_patch",
+  "step": "vegetal_decoration"
+}

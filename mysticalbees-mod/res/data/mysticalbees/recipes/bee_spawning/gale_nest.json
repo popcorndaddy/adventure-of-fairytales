@@ -1,0 +1,12 @@
+{
+  "type": "productivebees:bee_spawning",
+  "ingredient": {
+    "item": "mysticalbees:gale_nest"
+  },
+  "biomes": "#mysticalbees:has_gale_nest",
+  "results": [
+    {
+      "bee": "mysticalbees:gale_bee"
+    }
+  ]
+}

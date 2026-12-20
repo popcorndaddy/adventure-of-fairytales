@@ -200,6 +200,7 @@ public class MysticalBees {
 
     private void setup(FMLCommonSetupEvent e) {
         e.enqueueWork(MBNetwork::init);
+        e.enqueueWork(com.aof.mysticalbees.species.SpeciesItems::addPottedPlants);
     }
 
     static void tip(List<Component> list, String key) {

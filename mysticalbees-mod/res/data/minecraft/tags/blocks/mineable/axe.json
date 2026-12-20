@@ -1,1 +1,11 @@
-{"replace": false, "values": ["mysticalbees:garden_post", "mysticalbees:meadow_nest"]}
+{
+  "replace": false,
+  "values": [
+    "mysticalbees:garden_post",
+    "mysticalbees:meadow_nest",
+    "mysticalbees:bloom_nest",
+    "mysticalbees:glow_nest",
+    "mysticalbees:frost_nest",
+    "mysticalbees:gale_nest"
+  ]
+}
