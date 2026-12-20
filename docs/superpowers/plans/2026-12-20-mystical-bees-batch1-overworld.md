@@ -1,7 +1,6 @@
 # Mystical Bees phase 3, batch 1: the Overworld bees Implementation Plan
 
-> **Status (20 Dec 2026):** DRAFT for the owner's review. Nothing built. Board: Duet claims the next free number when
-> the owner approves.
+> **Status (20 Dec 2026):** APPROVED 20 Dec (owner settled every open choice). IN PROGRESS (board #206). Not built.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -87,8 +86,7 @@ not passed to young, previewed first, one hint line in the Field Guide):
 2. **Gale and Thunder flower:** settled 20 Dec: "Stormbloom only".
 3. **Comfort:** settled 20 Dec: climate starts in this batch (a bee outside its climate band works at half speed,
    reason in Jade, nothing dies); relationships between species stay in batch 3. Added to Task 4 as `ClimateComfort`.
-4. **Recipes in other mods:** the exact list (item counts, which Ars Nouveau and Iron's Spells recipes) as a one-page
-   preview before Task 7.
+4. **Recipes in other mods:** settled 20 Dec ("Looks right" to the list in Task 7).
 
 ## File structure
 

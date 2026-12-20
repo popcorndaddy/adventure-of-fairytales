@@ -69,7 +69,7 @@ The status line at the top of each file is the one to trust.
 | `superpowers/specs/2026-12-17-mystical-bees-design-bible.md` | APPROVED 17 Dec, the reboot. Read first |
 | `superpowers/plans/2026-12-19-mystical-bees-meadow-bee.md` | APPROVED 19 Dec, code done, art approved 20 Dec; with Main to build (board #205) |
 | `superpowers/specs/2026-12-20-mystical-bees-phase3-scope.md` | Phase 3 scope, owner's answers 20 Dec |
-| `superpowers/plans/2026-12-20-mystical-bees-batch1-overworld.md` | DRAFT 20 Dec: batch 1 (Bloom, Glow, Frost, Gale, Thunder) for the owner's review |
+| `superpowers/plans/2026-12-20-mystical-bees-batch1-overworld.md` | APPROVED 20 Dec, IN PROGRESS (board #206): batch 1 (Bloom, Glow, Frost, Gale, Thunder) |
 | `superpowers/specs/2026-12-17-mystical-bees-research.md` | Reference |
 | `superpowers/specs/2026-12-13-mystical-bees-rebuild-design.md` | APPROVED, phases 1 and 2 RELEASED (1.3.0); later phases replaced by the 17 Dec bible |
 | `superpowers/plans/2026-12-13-mystical-bees-phase1-living-garden.md` | RELEASED (1.3.0) |
