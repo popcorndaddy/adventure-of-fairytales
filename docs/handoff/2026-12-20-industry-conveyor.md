@@ -20,5 +20,7 @@ colour set B). Nobody has seen it on screen in the game yet.
 In game 69 (`ConveyorTests` 11), `tools/bench/javatest/run_conveyor.sh` 117. Not tested: anything on the client, a multiplayer client's view of a
 busy line, Create's belts, funnels and arms against it.
 
+Installed on Colten's main pack for him to test, 20 Dec: `2026-12-20-owner-test-install.md`.
+
 ## Next
 Item Filter (one item for pipes, belts and arms; on a Y it sends only those items that way), then the Transfer Arm. Previews first.

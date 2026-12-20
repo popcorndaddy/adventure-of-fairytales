@@ -26,5 +26,16 @@ public final class Industry {
                 com.aof.industry.client.ClientConfig.SPEC);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.ore.SiftingTableBlock::brushing);
         MinecraftForge.EVENT_BUS.addListener(DebugCommand::register);
+        MinecraftForge.EVENT_BUS.addListener(Industry::oldDies);
+    }
+
+    /** Worlds from 1.4.0 still hold the press's old dies: the gear and wire ones become the shape plates that took their place, the others go. */
+    private static void oldDies(net.minecraftforge.registries.MissingMappingsEvent e) {
+        for (var m : e.getMappings(net.minecraft.core.registries.Registries.ITEM, MODID)) switch (m.getKey().getPath()) {
+            case "gear_die" -> m.remap(Registry.GEAR_SHAPE.get());
+            case "wire_die" -> m.remap(Registry.WIRE_SHAPE.get());
+            case "plate_die", "crushing_die" -> m.ignore();
+            default -> { }
+        }
     }
 }

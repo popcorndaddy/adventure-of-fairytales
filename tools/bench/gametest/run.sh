@@ -49,6 +49,7 @@ LB="--lib $B/mod.jar"; for j in "$TC"/moj/*.jar; do LB="$LB --lib $j"; done
 rm -rf "$W"/mods/* "$W/world" "$W/logs" "$W"/crash-reports
 java -jar $(find "$TC/lib" -name 'ForgeAutoRenamingTool-*-all.jar' | head -1) --input "$B/t.jar" --output "$W/mods/aof_industry_tests.jar" --map "$TC/moj2srg.tsrg" $LB >/dev/null
 cp "$JAR" "$W/mods/aof_industry.jar"; if [ -n "${NO_CREATE:-}" ]; then rm "$W/mods/aof_industry_tests.jar"; else cp "$JARS"/create-*.jar "$W/mods/"; fi   # NO_CREATE=1: only check that the mod starts alone
+for j in ${WITH:-}; do cp "$j" "$W/mods/"; done   # WITH="a.jar b.jar": more mods to load beside it
 cd "$L"; p() { find . -name "$1" | sed 's|^\./|libraries/|' | head -1; }
 MP=$(for n in bootstraplauncher-*.jar securejarhandler-*.jar asm-9*.jar asm-commons-*.jar asm-tree-*.jar asm-util-*.jar asm-analysis-*.jar JarJarFileSystems-*.jar; do p "$n"; done | paste -sd:)
 LC=$(find . -name '*.jar' | grep -vE 'net/minecraft/|/forge/1|ForgeAutoRenaming|fmlcore|javafmllanguage|lowcodelanguage|/mclanguage|lwjgl|text2speech|blocklist|patchy|linux|earlydisplay' | sed 's|^\./|libraries/|' | paste -sd:)

@@ -1,0 +1,22 @@
+# Test install on Colten's main pack, 20 Dec 2026
+
+Main (Industry chat). Colten, 20 Dec 14:11 and 14:13: "you can put it in the main pack, i will test it" and "also pull and install anything
+else that has been done up to this point including claude duet stuff". **A test install on his PC only. Nothing is released:** `main`,
+`unpack-pack`, the pack zip and popcorndaddy's PC are unchanged.
+
+| Installed | From | Checked |
+|---|---|---|
+| Industry 1.6.0 | `main-session/industry-ch1` | in-game tests 69/69, also with Jade loaded |
+| Buddies 1.33.0 (#209) | the jar on `main-session/dragon-teamwork` | server starts with Book of Dragons; three dragons summoned, no errors. Obedience and teams NOT tested |
+| Mystical Bees 1.4.0 (#205, and #206 as far as it goes) | built from `claude/project-thread-874y6f` at 6eaab20, version set to 1.4.0 for the build only | `/mysticalbees selftest` 157 passed, 1 failed (full knockback resistance; 1.3.0 fails it too) |
+| `44_storm_and_pollen.snbt`, `quest_item_check.js` | the same bees branch | 526 quests load |
+
+- **Upgrade tried on a server:** a world made with 1.4.0 / 1.32.0 / 1.3.0 opened with the new jars. Gear and Wire Dies became shape plates, Plate and
+  Crushing Dies went, everything else in the chest stayed. Metal left in a press drops out once.
+- Both his worlds were copied first, into `Claude outputs/world backups 2026-12-20`. The three old jars are in his Recycle Bin.
+- **Nothing on any client has been seen.** He is testing now.
+- Don't run `Update Pack.bat` on his PC until these are released: it would put the released jars back.
+- The campfire title (#208) is only a design so far. Nothing to install.
+
+## For Duet (#205, #206)
+The branch builds with no changes. Please fix or explain the knockback self-test. Main still has to commit the 1.4.0 version bump at release.
