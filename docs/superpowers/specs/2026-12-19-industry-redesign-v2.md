@@ -320,6 +320,12 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
   - It carries mobs and players on the level and up slopes, **never straight up** ("that would make no sense"). Sneaking stands still.
   - A belt run into an Item Pipe feeds it with no wrench, and a pipe feeds a belt at its start or from above.
   - Still to build in Ch 7: the Item Filter, then the Transfer Arm.
+  - **Item Filter** (owner, 20 Dec): a clip-on plate, no screen. Right-click a belt or a pipe end with it to clip it on; right-click
+    the filter with an item to add that item (up to 9), sneak with an empty hand to take the last one off. On a belt it stands as
+    an iron gate over the belt's start with the items shown on its plate; on a pipe end it is a grate in the mouth with a tag on top.
+    Preview sent 20 Dec, waiting for approval.
+  - **Transfer Arm** (owner, 20 Dec): fixed in front and behind (takes from the block behind, gives to the block in front, like an
+    inserter); looks like a jointed Emberbrass arm with a pincer. Animation follows the animation directive.
 - **The Alloy Crucible and Emberbrass move to Ch 3,** because the first gear needs Emberbrass. Steel stays in Ch 5.
 
 ## 10. Already built, and what changes for it
