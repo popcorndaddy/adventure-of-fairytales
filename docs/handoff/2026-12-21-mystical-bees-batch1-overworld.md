@@ -63,6 +63,5 @@ phase 5 gives it a use of ours.
 
 - A storm guard bolt is show-only but may still power a lightning rod or scrape copper right under the struck mob
   (unverified; vanilla may not gate those on show-only bolts).
-- The plan's Bloom Bee rule "four or more kinds of flower within 5 blocks" is not built (it takes any flower); asked
-  Colten.
+- Bloom Bees take any flower; Colten, 21 Dec: "Keep any flower" (the plan's four-kinds rule is dropped).
 - Main's note: selftest "Full Stormforged set gives full knockback resistance" fails on 1.3.0 and 1.4.0; not touched here.

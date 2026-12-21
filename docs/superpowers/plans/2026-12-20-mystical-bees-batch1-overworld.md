@@ -44,7 +44,7 @@ phase 3 answers in `docs/superpowers/specs/2026-12-20-mystical-bees-phase3-scope
 
 | Bee | Found | Flower (new or existing) | Comb gives (plus honey and wax) | Its item and uses | Job |
 | --- | --- | --- | --- | --- | --- |
-| Bloom | flower forests (uncommon) | four or more kinds of flower within 5 blocks | bone meal, a small flower | Verdant Pollen: fertiliser that grows a crop two stages; Farmer's Delight Organic Compost; Ars Nouveau Earth Essence | spreads grass and small flowers onto bare dirt near its hive; saplings near it grow faster |
+| Bloom | flower forests (uncommon) | any flower (owner, 21 Dec: "Keep any flower") | bone meal, a small flower | Verdant Pollen: fertiliser that grows a crop two stages; Farmer's Delight Organic Compost; Ars Nouveau Earth Essence | spreads grass and small flowers onto bare dirt near its hive; saplings near it grow faster |
 | Glow | lush caves | glow berries or azalea | glowstone dust, glow berries, glow ink sac (rare) | Glow Wax: counts as wax (`forge:wax`); candles | cave vines near its hive grow berries faster |
 | Frost | snowy slopes, ice spikes, frozen peaks | Frost Bloom (new) or ice, packed ice, snow | snowballs, packed ice | Frost Pollen: Ars Nouveau Water Essence; Iron's Spells Permafrost Shard | fills a cauldron beside its hive with powder snow |
 | Gale | windswept hills, stony peaks | Stormbloom only (Mystical Agriculture hybrid; owner 20 Dec) | feathers, phantom membrane (rare) | Storm Pollen: Ars Nouveau Air Essence | its hive works twice as fast in thunderstorms |
