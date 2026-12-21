@@ -34,8 +34,9 @@ import java.util.Map;
  * chunk. What each job may change comes from JobRules.
  */
 public class BeeJobGoal extends Goal {
-    /** Ticks between two pieces of work by one bee (plus up to half again, so bees don't work in step). */
-    static final int INTERVAL = 160;
+    /** Checks between two pieces of work by one bee (plus up to half again, so bees don't work in step). Minecraft
+     *  checks a goal every other tick, so this is about 8 to 12 seconds. */
+    static final int INTERVAL = 80;
     /** A bee further than this from its hive does no work. */
     static final int NEAR_HIVE = 24;
     /** The Bloom Bee's chance to push a sapling one growth step when it picks one. */
@@ -64,7 +65,7 @@ public class BeeJobGoal extends Goal {
         if (com.aof.mysticalbees.species.EasterEggs.MAY_QUEEN.equals(bee.egg())) wait /= 2;   // the May Queen spreads flowers faster
         SpeciesData d = bee.species();
         BlockPos hive = bee.getHivePos();
-        return d != null && hive != null && WORKS.contains(d.job()) && bee.level().isLoaded(hive)
+        return d != null && hive != null && WORKS.contains(d.job()) && active((ServerLevel) bee.level(), hive)
                 && hive.closerToCenterThan(bee.position(), NEAR_HIVE);
     }
 
@@ -90,6 +91,18 @@ public class BeeJobGoal extends Goal {
         return false;   // one piece of work, then back to waiting
     }
 
+    /** Loaded and ticking: chunks at the edge of what is loaded don't tick, and a job never works there. */
+    static boolean active(ServerLevel level, BlockPos p) {
+        return level.isLoaded(p) && level.shouldTickBlocksAt(p);
+    }
+
+    /** Every chunk a tree grown from this sapling could reach is loaded and ticking, so growing it loads nothing. */
+    static boolean roomForTree(ServerLevel level, BlockPos p) {
+        int r = 7;
+        return active(level, p.offset(-r, 0, -r)) && active(level, p.offset(r, 0, -r))
+                && active(level, p.offset(-r, 0, r)) && active(level, p.offset(r, 0, r));
+    }
+
     // ---------------------------------------------------------------- jobs
     private BlockPos around(BlockPos hive, int reach, int up, int down) {
         RandomSource r = bee.getRandom();
@@ -99,10 +112,10 @@ public class BeeJobGoal extends Goal {
     /** Bare dirt near the hive turns to grass, grass grows a small flower, saplings grow a step now and then. */
     private void spreadBloom(ServerLevel level, BlockPos hive, int reach) {
         BlockPos p = around(hive, reach, 2, 3);
-        if (!level.isLoaded(p) || !level.isLoaded(p.above())) return;
+        if (!active(level, p) || !active(level, p.above())) return;
         BlockState s = level.getBlockState(p);
         if (s.getBlock() instanceof SaplingBlock sapling) {
-            if (bee.getRandom().nextFloat() < SAPLING_CHANCE) {
+            if (bee.getRandom().nextFloat() < SAPLING_CHANCE && roomForTree(level, p)) {
                 sapling.advanceTree(level, p, s, bee.getRandom());
                 level.levelEvent(1505, p, 0);   // the bone meal sparkle
             }
@@ -133,7 +146,7 @@ public class BeeJobGoal extends Goal {
     /** A cave vine near the hive with no berries grows them. */
     private void ripenVines(ServerLevel level, BlockPos hive, int reach) {
         BlockPos p = around(hive, reach, 3, 6);
-        if (!level.isLoaded(p)) return;
+        if (!active(level, p)) return;
         BlockState s = level.getBlockState(p);
         if (s.getBlock() instanceof CaveVines && s.hasProperty(CaveVines.BERRIES) && !s.getValue(CaveVines.BERRIES)
                 && bee.getRandom().nextFloat() < VINE_CHANCE) {
@@ -146,7 +159,7 @@ public class BeeJobGoal extends Goal {
     private void powderSnow(ServerLevel level, BlockPos hive) {
         for (Direction dir : new Direction[]{Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.DOWN}) {
             BlockPos p = hive.relative(dir);
-            if (!level.isLoaded(p)) continue;
+            if (!active(level, p)) continue;
             BlockState s = level.getBlockState(p);
             JobRules.Cauldron kind = s.is(Blocks.CAULDRON) ? JobRules.Cauldron.EMPTY
                     : s.is(Blocks.POWDER_SNOW_CAULDRON) ? JobRules.Cauldron.POWDER_SNOW
@@ -174,7 +187,9 @@ public class BeeJobGoal extends Goal {
         Mob target = null;
         double best = Double.MAX_VALUE;
         for (Mob m : level.getEntitiesOfClass(Mob.class, new AABB(hive).inflate(reach))) {
-            boolean protectedMob = m instanceof TamableAnimal t && t.isTame();
+            // pets and anything a player owns (Iron's Spells and Ars Nouveau summons are hostile-type mobs) are safe
+            boolean protectedMob = (m instanceof TamableAnimal t && t.isTame())
+                    || (m instanceof net.minecraft.world.entity.OwnableEntity o && o.getOwnerUUID() != null);
             if (!JobRules.mayStrike(true, m instanceof Enemy, protectedMob, since) || !m.isAlive()) continue;
             double dist = m.distanceToSqr(hive.getX() + 0.5, hive.getY() + 0.5, hive.getZ() + 0.5);
             if (dist < best) { best = dist; target = m; }

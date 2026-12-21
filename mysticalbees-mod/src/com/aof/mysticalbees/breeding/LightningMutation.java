@@ -66,8 +66,9 @@ public class LightningMutation {
                     old.nbt.putInt("bee_productivity", Math.min(3, old.nbt.getInt("bee_productivity") + 1));
                     old.nbt.putInt("bee_endurance", Math.min(3, old.nbt.getInt("bee_endurance") + 1));
                 }
-                String name = old.nbt.contains("CustomName") ? old.localizedName
-                        : SpeciesItems.THUNDER_BEE.get().getDescription().getString();
+                String name = old.nbt.contains("CustomName") ? old.localizedName : egg.isEmpty()
+                        ? SpeciesItems.THUNDER_BEE.get().getDescription().getString()
+                        : net.minecraft.network.chat.Component.translatable("entity.mysticalbees.egg." + egg).getString();
                 Inhabitant now = new Inhabitant(old.nbt, old.ticksInHive, old.minOccupationTicks, old.flowerPos, name);
                 bees.set(i, now);
                 be.getCapability(CapabilityBee.BEE).ifPresent(h -> h.setInhabitants(bees));
@@ -75,7 +76,7 @@ public class LightningMutation {
                 level.sendParticles(ParticleTypes.ELECTRIC_SPARK, hive.getX() + 0.5, hive.getY() + 0.7, hive.getZ() + 0.5, 20, 0.4, 0.4, 0.4, 0.05);
                 MISSES.remove(key);
                 changed = true;   // one bee per strike
-            } else {
+            } else if (!changed) {   // a hive only counts a miss when it had its own chance this strike
                 if (MISSES.size() > 4096) MISSES.clear();
                 MISSES.put(key, misses + 1);
             }

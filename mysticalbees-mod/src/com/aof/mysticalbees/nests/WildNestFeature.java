@@ -34,7 +34,7 @@ public class WildNestFeature extends Feature<NoneFeatureConfiguration> {
         if (random.nextInt(Math.max(1, kind.chunks().getAsInt())) != 0) return false;
         BlockPos at = switch (kind.placement()) {
             case HANG_UNDER -> hangUnder(level, ctx.origin());
-            case ON_GROUND -> onGround(level, ctx.origin());
+            case ON_GROUND -> onGroundTries(level, ctx.origin(), random);
             case CAVE_CEILING -> caveCeilingTries(level, ctx.origin(), random);
         };
         if (at == null) return false;
@@ -61,11 +61,38 @@ public class WildNestFeature extends Feature<NoneFeatureConfiguration> {
         return level.getBlockState(p.below()).isAir() ? p.immutable() : null;   // room for bees to fly out
     }
 
-    /** On the surface block, with two blocks of air above it. A thin snow layer on top is replaced by the nest. */
+    /** Surface spots tried in the chunk; a flower, grass or water on one spot is common, so one is rarely enough. */
+    static final int GROUND_TRIES = 8;
+
+    /**
+     * A surface spot in the chunk on a host block. The chunk's rarity roll has already passed, so these tries only find
+     * a spot; they don't make nests more common (the review found one try missed most of the time in flower forests).
+     */
+    private BlockPos onGroundTries(WorldGenLevel level, BlockPos origin, RandomSource random) {
+        for (int i = 0; i < GROUND_TRIES; i++) {
+            int x = (origin.getX() & ~15) + random.nextInt(16), z = (origin.getZ() & ~15) + random.nextInt(16);
+            BlockPos top = new BlockPos(x, level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z), z);
+            if (!level.getBiome(top).is(biomeTag())) continue;
+            BlockPos at = onGround(level, top);
+            if (at != null) return at;
+        }
+        return null;
+    }
+
+    /** On a host block at the surface. A small plant or snow layer on the spot is replaced; above it there is room. */
     private BlockPos onGround(WorldGenLevel level, BlockPos top) {
-        if (level.getBlockState(top.below()).is(net.minecraft.world.level.block.Blocks.SNOW)) top = top.below();
         if (!kind.host().test(level.getBlockState(top.below()))) return null;
-        return level.getBlockState(top).isAir() && level.getBlockState(top.above()).isAir() ? top : null;
+        return roomFor(level.getBlockState(top)) && roomFor(level.getBlockState(top.above())) ? top : null;
+    }
+
+    /** Air, or a plant or snow layer a nest can take the place of (never water or lava). */
+    private static boolean roomFor(BlockState s) {
+        return s.isAir() || (s.canBeReplaced() && s.getFluidState().isEmpty());
+    }
+
+    private net.minecraft.tags.TagKey<net.minecraft.world.level.biome.Biome> biomeTag() {
+        return net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME,
+                new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "has_" + kind.path()));
     }
 
     /** Tries this many underground points in the chunk; most points are inside rock, so one is rarely enough. */
@@ -80,8 +107,7 @@ public class WildNestFeature extends Feature<NoneFeatureConfiguration> {
         for (int i = 0; i < CAVE_TRIES; i++) {
             BlockPos start = new BlockPos((origin.getX() & ~15) + random.nextInt(16), -40 + random.nextInt(81),
                     (origin.getZ() & ~15) + random.nextInt(16));   // stays inside this chunk
-            if (!level.getBiome(start).is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME,
-                    new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "has_" + kind.path())))) continue;
+            if (!level.getBiome(start).is(biomeTag())) continue;
             BlockPos at = caveCeiling(level, start);
             if (at != null) return at;
         }

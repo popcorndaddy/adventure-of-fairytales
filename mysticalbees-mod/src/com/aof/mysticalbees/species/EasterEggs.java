@@ -4,7 +4,6 @@ import com.aof.mysticalbees.MBConfig;
 import cy.jdkdigital.productivebees.util.BeeAttribute;
 import cy.jdkdigital.productivebees.util.BeeAttributes;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 
 import java.util.Map;
 import java.util.function.IntSupplier;
@@ -21,9 +20,6 @@ public final class EasterEggs {
             "thunder_bee", Map.entry(THOR, () -> MBConfig.THOR_ODDS.get()),
             "frost_bee", Map.entry(JACK_FROST, () -> MBConfig.JACK_FROST_ODDS.get()),
             "bloom_bee", Map.entry(MAY_QUEEN, () -> MBConfig.MAY_QUEEN_ODDS.get()));
-    /** Thor's extra health (a Productive Bees bee has 10). */
-    static final double THOR_HEALTH = 4.0;
-
     /** The egg a new bee of this species turns out to be, or "" for an ordinary one. */
     public static String roll(String speciesPath, RandomSource random) {
         var e = BY_SPECIES.get(speciesPath);
@@ -32,14 +28,13 @@ public final class EasterEggs {
         return odds > 0 && random.nextInt(odds) == 0 ? e.getKey() : "";
     }
 
-    /** Makes the bee the given egg, with Thor slightly stronger: one more productivity and endurance, more health. */
+    /** Makes the bee the given egg, with Thor slightly stronger: one more productivity and endurance (endurance also
+     *  gives Productive Bees bees more health). */
     public static void apply(MysticalBee bee, String egg) {
         bee.setEgg(egg);
         if (!THOR.equals(egg)) return;
         bump(bee, BeeAttributes.PRODUCTIVITY, "productivity");
         bump(bee, BeeAttributes.ENDURANCE, "endurance");
-        var health = bee.getAttribute(Attributes.MAX_HEALTH);
-        if (health != null) health.setBaseValue(health.getBaseValue() + THOR_HEALTH);
         bee.setHealth(bee.getMaxHealth());
     }
 

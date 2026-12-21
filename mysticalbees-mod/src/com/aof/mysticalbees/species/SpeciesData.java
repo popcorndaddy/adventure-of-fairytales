@@ -62,6 +62,8 @@ public record SpeciesData(String id, Climate climate, String flowerTag, int prim
                 genes.put(name, n.intValue());
             }
         }
+        if (m.containsKey("job") && !(m.get("job") instanceof String))
+            throw new IllegalArgumentException(id + ": job must be a name like \"tend_crops\", not " + m.get("job"));
         String job = m.get("job") instanceof String j ? j : (Boolean.TRUE.equals(m.get("tends_crops")) ? "tend_crops" : "none");
         if (!JOBS.contains(job)) throw new IllegalArgumentException(id + ": unknown job " + job + " (use " + JOBS + ")");
         List<String> blocks = new ArrayList<>();

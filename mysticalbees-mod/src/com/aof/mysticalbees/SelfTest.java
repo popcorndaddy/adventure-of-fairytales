@@ -181,13 +181,14 @@ public final class SelfTest {
         level.addFreshEntity(thor);
         spawned.add(thor);
         int prod = thor.getAttributeValue(cy.jdkdigital.productivebees.util.BeeAttributes.PRODUCTIVITY);
-        float health = thor.getMaxHealth();
+        int endurance = thor.getAttributeValue(cy.jdkdigital.productivebees.util.BeeAttributes.ENDURANCE);
         com.aof.mysticalbees.species.EasterEggs.apply(thor, com.aof.mysticalbees.species.EasterEggs.THOR);
         check("thor".equals(thor.egg()) && thor.getName().getString().equals(
                         net.minecraft.network.chat.Component.translatable("entity.mysticalbees.egg.thor").getString()),
                 "A Thunder Bee can be Thor, and goes by that name", "egg " + thor.egg() + ", name " + thor.getName().getString());
         check(thor.getAttributeValue(cy.jdkdigital.productivebees.util.BeeAttributes.PRODUCTIVITY) == Math.min(3, prod + 1)
-                        && thor.getMaxHealth() > health, "Thor is slightly stronger", "productivity or health unchanged");
+                        && thor.getAttributeValue(cy.jdkdigital.productivebees.util.BeeAttributes.ENDURANCE) == Math.min(3, endurance + 1),
+                "Thor is slightly stronger (one more productivity and endurance)", "genes unchanged");
         net.minecraft.nbt.CompoundTag saved = new net.minecraft.nbt.CompoundTag();
         thor.saveWithoutId(saved);
         check("thor".equals(saved.getString("MBEgg")), "Thor stays Thor when saved (cages and hives keep him)", "MBEgg not saved");

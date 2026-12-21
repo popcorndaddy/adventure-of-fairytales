@@ -29,12 +29,15 @@ public class WildNestBlockEntity extends SolitaryNestBlockEntity {
         SolitaryNestBlockEntity.tick(level, pos, state, nest);
     }
 
-    /** Only the nest's own species moves in. */
+    /** Species a nest also takes in: a Gale Bee turned into a Thunder Bee by lightning keeps its home. */
+    static final java.util.Map<String, String> ALSO = java.util.Map.of("gale_bee", "thunder_bee");
+
+    /** Only the nest's own species moves in (and the one in ALSO). */
     @Override
     public boolean acceptsBee(Bee bee) {
-        return getBlockState().getBlock() instanceof WildNestBlock b
-                && BuiltInRegistries.ENTITY_TYPE.getKey(bee.getType()).getPath().equals(b.kind.beePath())
-                && super.acceptsBee(bee);
+        if (!(getBlockState().getBlock() instanceof WildNestBlock b)) return false;
+        String path = BuiltInRegistries.ENTITY_TYPE.getKey(bee.getType()).getPath();
+        return (path.equals(b.kind.beePath()) || path.equals(ALSO.get(b.kind.beePath()))) && super.acceptsBee(bee);
     }
 
     /** Whether a bee that calls this nest home is flying within 48 blocks of it. */

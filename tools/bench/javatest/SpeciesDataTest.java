@@ -24,6 +24,9 @@ public class SpeciesDataTest {
         String bad = err("x:y", "{\"climate\":\"warm\",\"flower\":\"minecraft:flowers\"}");
         ok("an unknown climate is refused and the message names the climate field", bad != null && bad.contains("climate"), bad);
 
+        String numJob = err("x:y", "{\"climate\":\"cold\",\"flower\":\"minecraft:flowers\",\"job\":5}");
+        ok("a job that isn't a name is refused, not ignored", numJob != null && numJob.contains("job"), numJob);
+
         String noFlower = err("x:y", "{\"climate\":\"cold\"}");
         ok("a species with no flower is refused and the message names the flower field", noFlower != null && noFlower.contains("flower"), noFlower);
 

@@ -35,6 +35,10 @@ public class MysticalBee extends ProductiveBee {
     private static final net.minecraft.network.syncher.EntityDataAccessor<String> EGG =
             net.minecraft.network.syncher.SynchedEntityData.defineId(MysticalBee.class, net.minecraft.network.syncher.EntityDataSerializers.STRING);
     static final String EGG_TAG = "MBEgg";
+    /** The climate the species likes ("cold", "mild", "hot", or "" before the server sets it), synced because species
+     *  files are server data: on a dedicated server the client has no species data of its own. */
+    private static final net.minecraft.network.syncher.EntityDataAccessor<String> LIKES =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(MysticalBee.class, net.minecraft.network.syncher.EntityDataSerializers.STRING);
     /** Jack Frost's frosted grass: where and when each patch thaws again (not saved; any left over is ordinary snow). */
     private final java.util.ArrayDeque<long[]> frost = new java.util.ArrayDeque<>();
     /** Jack Frost frosts the grass under him for this many ticks. */
@@ -59,10 +63,20 @@ public class MysticalBee extends ProductiveBee {
         return JobRules.band(level().getBiome(pos).value().getBaseTemperature(), pos.getY());
     }
 
-    /** True when the bee is in its species' climate band (or before its data has loaded). */
+    /** The climate band its species likes, or null before it is known (on a client, until the server syncs it). */
+    public JobRules.Band likedClimate() {
+        if (!level().isClientSide) {
+            SpeciesData d = species();
+            return d == null ? null : JobRules.Band.valueOf(d.climate().name());
+        }
+        String s = this.entityData.get(LIKES);
+        return s.isEmpty() ? null : JobRules.Band.valueOf(s);
+    }
+
+    /** True when the bee is in its species' climate band (or before that is known). Works on both sides. */
     public boolean isComfortable() {
-        SpeciesData d = species();
-        return d == null || d.climate().name().equals(climateHere().name());
+        JobRules.Band likes = likedClimate();
+        return likes == null || likes == climateHere();
     }
 
     /**
@@ -90,8 +104,12 @@ public class MysticalBee extends ProductiveBee {
                         getX() - Math.cos(yaw) * side - Math.sin(yaw) * fwd, getY() + 0.15,
                         getZ() - Math.sin(yaw) * side + Math.cos(yaw) * fwd, 0, 0.05, 0);
             }
-        } else if (EasterEggs.JACK_FROST.equals(egg())) {
-            jackFrost();
+        } else {
+            if (this.entityData.get(LIKES).isEmpty()) {   // tell clients the climate it likes (species data is server-only)
+                JobRules.Band likes = likedClimate();
+                if (likes != null) this.entityData.set(LIKES, likes.name());
+            }
+            if (EasterEggs.JACK_FROST.equals(egg())) jackFrost();
         }
     }
 
@@ -152,6 +170,7 @@ public class MysticalBee extends ProductiveBee {
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(EGG, "");
+        this.entityData.define(LIKES, "");
     }
 
     public String egg() { return this.entityData.get(EGG); }
