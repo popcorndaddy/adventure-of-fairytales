@@ -45,14 +45,14 @@ public class MBJadePlugin implements IWailaPlugin {
             // climate comfort and its reason (bible: "the reason is shown on sight"); the liked climate is synced
             var likes = bee.likedClimate();
             if (likes != null) {
-                if (bee.isComfortable()) {
-                    tip.add(Component.translatable("jade.mysticalbees.comfort.content").withStyle(ChatFormatting.GREEN));
-                } else {
-                    String here = bee.climateHere().name().toLowerCase(java.util.Locale.ROOT);
-                    tip.add(Component.translatable("jade.mysticalbees.comfort.uneasy",
-                            Component.translatable("jade.mysticalbees.climate." + here),
-                            Component.translatable("jade.mysticalbees.climate." + likes.name().toLowerCase(java.util.Locale.ROOT)))
-                            .withStyle(ChatFormatting.RED));
+                var comfort = bee.comfort();
+                String here = bee.climateHere().name().toLowerCase(java.util.Locale.ROOT);
+                var hereC = Component.translatable("jade.mysticalbees.climate." + here);
+                var likesC = Component.translatable("jade.mysticalbees.climate." + likes.name().toLowerCase(java.util.Locale.ROOT));
+                switch (comfort) {
+                    case CONTENT -> tip.add(Component.translatable("jade.mysticalbees.comfort.content").withStyle(ChatFormatting.GREEN));
+                    case EASED -> tip.add(Component.translatable("jade.mysticalbees.comfort.eased", hereC, likesC).withStyle(ChatFormatting.YELLOW));
+                    case UNEASY -> tip.add(Component.translatable("jade.mysticalbees.comfort.uneasy", hereC, likesC).withStyle(ChatFormatting.RED));
                 }
             }
         }

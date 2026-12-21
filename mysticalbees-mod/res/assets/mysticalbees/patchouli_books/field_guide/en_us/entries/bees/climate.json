@@ -11,6 +11,11 @@
   },
   {
    "type": "patchouli:text",
+   "text": "A block of the bee's climate within 3 blocks of its hive eases it: it works at three quarters speed instead of half.$(li)Cold: ice, packed ice, blue ice, snow block or powder snow$(li)Hot: a lit campfire or a magma block$(li)Mild: moss$(br2)Each bee looks for its own climate, so one hive can have ice and a campfire.",
+   "title": "Climate Blocks"
+  },
+  {
+   "type": "patchouli:text",
    "text": "Look at a bee with Jade to see whether it's comfortable and, if not, why.$(li)Cold: Frost, Gale and Thunder Bees$(li)Mild: Meadow, Bloom and Glow Bees",
    "title": "Which Bee Likes What"
   }

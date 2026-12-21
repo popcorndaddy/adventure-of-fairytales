@@ -95,6 +95,7 @@ public final class SelfTest {
             step("Batch 1 bees", () -> batchOneBees(origin));
             step("Batch 1 nests and the Frost Bloom", () -> batchOneNests(origin));
             step("Rare look-alike bees", () -> easterEggs(origin));
+            step("Climate blocks near a hive", () -> climateBlocks(origin));
             step("Mystical Agriculture crops", () -> cultivars(origin));
             step("Garden health", () -> garden(origin));
             step("Garden shimmer", () -> shimmer(origin));
@@ -172,6 +173,36 @@ public final class SelfTest {
                             || level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "centrifuge/" + comb + "_without_irons")).isPresent(),
                     "A centrifuge can open " + comb, "no centrifuge recipe for " + comb);
         }
+    }
+
+    private void climateBlocks(BlockPos origin) {
+        var bee = com.aof.mysticalbees.species.SpeciesItems.FROST_BEE.get().create(level);
+        if (bee == null) { bad("A Frost Bee can be made"); return; }
+        BlockPos hive = origin.above(12);
+        bee.moveTo(hive.getX() + 0.5, hive.getY() + 1, hive.getZ() + 0.5, 0, 0);
+        level.addFreshEntity(bee);
+        spawned.add(bee);
+        net.minecraft.nbt.CompoundTag t = new net.minecraft.nbt.CompoundTag();   // give it a home here, the way a saved bee has one
+        bee.addAdditionalSaveData(t);
+        t.put("HivePos", net.minecraft.nbt.NbtUtils.writeBlockPos(hive));
+        bee.readAdditionalSaveData(t);
+        var cold = com.aof.mysticalbees.species.jobs.JobRules.Band.COLD;
+        var hot = com.aof.mysticalbees.species.jobs.JobRules.Band.HOT;
+        check(!bee.climateBlockNearHive(cold), "No climate block in open air near the hive", "found one with nothing placed");
+        set(hive.east(3), Blocks.PACKED_ICE.defaultBlockState());
+        check(bee.climateBlockNearHive(cold), "Packed ice 3 blocks from the hive counts as cold", "it didn't count");
+        check(!bee.climateBlockNearHive(hot), "Ice doesn't count as hot", "it did");
+        set(hive.east(3), Blocks.AIR.defaultBlockState());
+        set(hive.east(4), Blocks.PACKED_ICE.defaultBlockState());
+        check(!bee.climateBlockNearHive(cold), "Ice 4 blocks away is out of range", "it still counted");
+        set(hive.east(4), Blocks.AIR.defaultBlockState());
+        set(hive.below(2), Blocks.CAMPFIRE.defaultBlockState().setValue(net.minecraft.world.level.block.CampfireBlock.LIT, false));
+        check(!bee.climateBlockNearHive(hot), "An unlit campfire doesn't count as hot", "it did");
+        set(hive.below(2), Blocks.CAMPFIRE.defaultBlockState().setValue(net.minecraft.world.level.block.CampfireBlock.LIT, true));
+        check(bee.climateBlockNearHive(hot), "A lit campfire counts as hot", "it didn't");
+        set(hive.below(2), Blocks.AIR.defaultBlockState());
+        set(hive.north(1), Blocks.MOSS_BLOCK.defaultBlockState());
+        check(bee.climateBlockNearHive(com.aof.mysticalbees.species.jobs.JobRules.Band.MILD), "Moss counts as mild", "it didn't");
     }
 
     private void easterEggs(BlockPos origin) {

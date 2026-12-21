@@ -1,6 +1,7 @@
 import com.aof.mysticalbees.species.jobs.JobRules;
 import com.aof.mysticalbees.species.jobs.JobRules.Band;
 import com.aof.mysticalbees.species.jobs.JobRules.Cauldron;
+import com.aof.mysticalbees.species.jobs.JobRules.Comfort;
 
 /** The pure rules behind the batch 1 bees' jobs, climate comfort and Thunder Bees from lightning (no Minecraft). */
 public class JobRulesTest {
@@ -25,10 +26,20 @@ public class JobRulesTest {
                         && JobRules.powderSnowNext(Cauldron.LAVA, 3) == -1 && JobRules.powderSnowNext(Cauldron.OTHER, 0) == -1);
         // storm_hive and comfort, through time in the hive
         check("storm hive halves time in the hive only in a thunderstorm",
-                JobRules.timeInHive(2400, "storm_hive", true, true) == 1200
-                        && JobRules.timeInHive(2400, "storm_hive", false, true) == 2400
-                        && JobRules.timeInHive(2400, "spread_bloom", true, true) == 2400);
-        check("an uneasy bee spends twice as long in the hive", JobRules.timeInHive(2400, "none", false, false) == 4800);
+                JobRules.timeInHive(2400, "storm_hive", true, Comfort.CONTENT) == 1200
+                        && JobRules.timeInHive(2400, "storm_hive", false, Comfort.CONTENT) == 2400
+                        && JobRules.timeInHive(2400, "spread_bloom", true, Comfort.CONTENT) == 2400);
+        check("an uneasy bee spends twice as long in the hive", JobRules.timeInHive(2400, "none", false, Comfort.UNEASY) == 4800);
+        check("an eased bee works at three quarters speed (a third longer in the hive)",
+                JobRules.timeInHive(2400, "none", false, Comfort.EASED) == 3200
+                        && JobRules.timeInHive(2400, "storm_hive", true, Comfort.EASED) == 1600);
+        check("a bee in its own climate is content, block or not",
+                JobRules.comfort(Band.COLD, Band.COLD, false) == Comfort.CONTENT
+                        && JobRules.comfort(Band.COLD, Band.COLD, true) == Comfort.CONTENT
+                        && JobRules.comfort(null, Band.HOT, false) == Comfort.CONTENT);
+        check("a block of its liked climate near the hive eases a bee out of its climate, otherwise it is uneasy",
+                JobRules.comfort(Band.COLD, Band.HOT, true) == Comfort.EASED
+                        && JobRules.comfort(Band.COLD, Band.HOT, false) == Comfort.UNEASY);
         // storm_guard
         check("storm guard only strikes hostile mobs, only in a thunderstorm, at most once a cooldown per hive",
                 JobRules.mayStrike(true, true, false, JobRules.GUARD_COOLDOWN)

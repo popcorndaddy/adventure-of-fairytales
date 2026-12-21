@@ -119,6 +119,7 @@ New tasks continue from #206.
   its selftest fails "Full Stormforged set gives full knockback resistance" (1.3.0 fails it too).
 
 ## Log (newest first; keep about the last ten lines)
+- 21 Dec, Duet: #206 adds climate blocks beside a hive (Colten's pick: three quarters speed), see the handoff; build from the branch head.
 - 21 Dec, Duet: #206 ready for Main (handoff `docs/handoff/2026-12-21-mystical-bees-batch1-overworld.md`): the final
   review's fixes are in; every batch 1 item checked against rule 27 (Storm Essence needs Iron's Spells until phase 5).
   The Moonsilver Bee request is noted; Duet previews it to Colten before building.

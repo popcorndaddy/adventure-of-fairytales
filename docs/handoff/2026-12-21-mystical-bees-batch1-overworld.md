@@ -17,6 +17,11 @@ toolchain in this container). Main's 1.4.0 test jar was built from `6eaab20`, be
   villagers or owned summons). Jobs only touch ticking chunks.
 - **Climate comfort:** a bee outside its band (cold below biome temperature 0.3 or at y 128 and up, hot from 1.5, else
   mild) stays twice as long in its hive and puffs now and then; Jade shows why. The liked climate is synced to clients.
+- **Climate blocks** (Colten, 21 Dec: "Three quarters speed"): a block of the bee's climate within 3 blocks of its hive
+  (`climate/cold`, `climate/hot`, `climate/mild` block tags: ice and snow blocks; lit campfire or magma; moss) lifts an
+  uneasy bee from half to three quarters speed. Each bee checks its own climate, so one hive can have ice and a fire.
+  Config `[comfort] climateBlockRange` (0 off). Jade shows "Eased"; Field Guide Climate page has a Climate Blocks page;
+  selftest step "Climate blocks near a hive". Later options (Moon Bees, Moonpetal, Ancient Bees, sets) bring full speed.
 - **Thunder Bees from lightning** (`breeding/LightningMutation.java`): a real strike within 8 blocks of a hive or Gale
   nest with Gale Bees turns one into a Thunder Bee, 25% a strike, sure on the fifth; genes and name kept.
 - **Items:** Verdant Pollen (bone meal on a 3x3 patch), Glow Wax (`forge:wax`, candles), Frost Pollen, Storm Pollen,
@@ -58,6 +63,7 @@ phase 5 gives it a use of ours.
 - `/summon mysticalbees:thunder_bee` with `thorOdds = 1`: Thor's helmet, cape and hammer move with the bee; the hammer
   crackles. Same for Jack Frost (scarf, frosted grass) and the May Queen (crown).
 - A bee outside its climate shows the uneasy Jade line on a dedicated server.
+- Packed ice within 3 blocks of a Frost Bee hive in a warm biome: the bee's Jade line turns to "Eased" and it stops puffing.
 
 ## Known and left
 

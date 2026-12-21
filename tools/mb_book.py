@@ -377,6 +377,9 @@ entry("bees", "climate", "Climate", "minecraft:snowball", 5, [
     text("Each wild bee likes a climate: $(bold)cold$(), $(bold)mild$() or $(bold)hot$(). It comes from the biome's temperature, "
          "and high up (from y 128) every place counts as cold.$(br2)A bee outside its climate is $(bold)uneasy$(): it stays twice as "
          "long in its hive, so it works at half speed, and now and then it puffs like an angry villager. Nothing dies.", "Comfort"),
+    text("A block of the bee's climate within 3 blocks of its hive eases it: it works at three quarters speed instead of half."
+         "$(li)Cold: ice, packed ice, blue ice, snow block or powder snow$(li)Hot: a lit campfire or a magma block"
+         "$(li)Mild: moss$(br2)Each bee looks for its own climate, so one hive can have ice and a campfire.", "Climate Blocks"),
     text("Look at a bee with Jade to see whether it's comfortable and, if not, why."
          "$(li)Cold: Frost, Gale and Thunder Bees$(li)Mild: Meadow, Bloom and Glow Bees", "Which Bee Likes What"),
 ])

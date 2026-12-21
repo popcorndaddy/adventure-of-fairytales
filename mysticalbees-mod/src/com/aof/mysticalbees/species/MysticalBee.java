@@ -39,6 +39,14 @@ public class MysticalBee extends ProductiveBee {
      *  files are server data: on a dedicated server the client has no species data of its own. */
     private static final net.minecraft.network.syncher.EntityDataAccessor<String> LIKES =
             net.minecraft.network.syncher.SynchedEntityData.defineId(MysticalBee.class, net.minecraft.network.syncher.EntityDataSerializers.STRING);
+    /** True when the bee is out of its climate but a block of its climate near its hive eases it; set by the server. */
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> EASED =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(MysticalBee.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
+    /** The blocks that count for each climate near a hive (data/mysticalbees/tags/blocks/climate/*.json). */
+    private static final java.util.Map<JobRules.Band, TagKey<Block>> CLIMATE_BLOCKS = java.util.Map.of(
+            JobRules.Band.COLD, TagKey.create(Registries.BLOCK, new ResourceLocation("mysticalbees", "climate/cold")),
+            JobRules.Band.MILD, TagKey.create(Registries.BLOCK, new ResourceLocation("mysticalbees", "climate/mild")),
+            JobRules.Band.HOT, TagKey.create(Registries.BLOCK, new ResourceLocation("mysticalbees", "climate/hot")));
     /** Jack Frost's frosted grass: where and when each patch thaws again (not saved; any left over is ordinary snow). */
     private final java.util.ArrayDeque<long[]> frost = new java.util.ArrayDeque<>();
     /** Jack Frost frosts the grass under him for this many ticks. */
@@ -73,22 +81,43 @@ public class MysticalBee extends ProductiveBee {
         return s.isEmpty() ? null : JobRules.Band.valueOf(s);
     }
 
-    /** True when the bee is in its species' climate band (or before that is known). Works on both sides. */
-    public boolean isComfortable() {
+    /** Content in its climate, eased by a climate block near its hive, or uneasy. Works on both sides (the client reads
+     *  the server's synced answer for the block check). */
+    public JobRules.Comfort comfort() {
         JobRules.Band likes = likedClimate();
-        return likes == null || likes == climateHere();
+        JobRules.Band here = climateHere();
+        if (likes == null || likes == here) return JobRules.Comfort.CONTENT;
+        boolean block = level().isClientSide ? this.entityData.get(EASED) : climateBlockNearHive(likes);
+        return JobRules.comfort(likes, here, block);
+    }
+
+    /** Is a block of this climate within the configured range of the bee's hive? A campfire only counts while lit. */
+    public boolean climateBlockNearHive(JobRules.Band likes) {
+        BlockPos hive = getHivePos();
+        int r = com.aof.mysticalbees.MBConfig.CLIMATE_BLOCK_RANGE.get();
+        if (hive == null || r <= 0) return false;
+        BlockPos from = hive.offset(-r, -r, -r), to = hive.offset(r, r, r);
+        if (!level().hasChunksAt(from, to)) return false;   // never load chunks for this
+        TagKey<Block> tag = CLIMATE_BLOCKS.get(likes);
+        for (BlockPos p : BlockPos.betweenClosed(from, to)) {
+            BlockState st = level().getBlockState(p);
+            if (st.is(tag) && (!st.hasProperty(net.minecraft.world.level.block.CampfireBlock.LIT)
+                    || st.getValue(net.minecraft.world.level.block.CampfireBlock.LIT))) return true;
+        }
+        return false;
     }
 
     /**
      * Productive Bees asks this when a bee goes into a hive. A bee outside its climate stays twice as long (half speed,
-     * nothing dies; owner, 20 Dec), and a Gale Bee's hive works twice as fast in a thunderstorm.
+     * nothing dies; owner, 20 Dec), or a third longer with a climate block near the hive (three quarters speed; owner,
+     * 21 Dec), and a Gale Bee's hive works twice as fast in a thunderstorm.
      */
     @Override
     public int getTimeInHive(boolean hasNectar) {
         int base = super.getTimeInHive(hasNectar);
         SpeciesData d = species();
         if (d == null) return base;
-        return JobRules.timeInHive(base, d.job(), level().isThundering(), isComfortable());
+        return JobRules.timeInHive(base, d.job(), level().isThundering(), comfort());
     }
 
     /** An uneasy bee shows it now and then with the angry puff vanilla villagers use. */
@@ -96,7 +125,7 @@ public class MysticalBee extends ProductiveBee {
     public void aiStep() {
         super.aiStep();
         if (level().isClientSide) {
-            if (tickCount % 40 == 0 && getRandom().nextInt(3) == 0 && !isComfortable())
+            if (tickCount % 40 == 0 && getRandom().nextInt(3) == 0 && comfort() == JobRules.Comfort.UNEASY)
                 level().addParticle(net.minecraft.core.particles.ParticleTypes.ANGRY_VILLAGER, getX(), getY() + 0.6, getZ(), 0, 0, 0);
             if (EasterEggs.THOR.equals(egg()) && thorSparkTick(tickCount, getId()) == 0) {   // a spark off his hammer
                 double yaw = Math.toRadians(yBodyRot), side = 0.45, fwd = 0.15;
@@ -108,6 +137,11 @@ public class MysticalBee extends ProductiveBee {
             if (this.entityData.get(LIKES).isEmpty()) {   // tell clients the climate it likes (species data is server-only)
                 JobRules.Band likes = likedClimate();
                 if (likes != null) this.entityData.set(LIKES, likes.name());
+            }
+            if (tickCount % 40 == 0) {   // tell clients whether a climate block near the hive eases it (for Jade and the puff)
+                JobRules.Band likes = likedClimate();
+                boolean eased = likes != null && likes != climateHere() && climateBlockNearHive(likes);
+                if (eased != this.entityData.get(EASED)) this.entityData.set(EASED, eased);
             }
             if (EasterEggs.JACK_FROST.equals(egg())) jackFrost();
         }
@@ -171,6 +205,7 @@ public class MysticalBee extends ProductiveBee {
         super.defineSynchedData();
         this.entityData.define(EGG, "");
         this.entityData.define(LIKES, "");
+        this.entityData.define(EASED, false);
     }
 
     public String egg() { return this.entityData.get(EGG); }

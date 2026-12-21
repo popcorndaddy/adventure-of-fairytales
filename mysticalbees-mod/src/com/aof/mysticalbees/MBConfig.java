@@ -28,6 +28,7 @@ public final class MBConfig {
     public static final ForgeConfigSpec.IntValue THOR_ODDS;
     public static final ForgeConfigSpec.IntValue JACK_FROST_ODDS;
     public static final ForgeConfigSpec.IntValue MAY_QUEEN_ODDS;
+    public static final ForgeConfigSpec.IntValue CLIMATE_BLOCK_RANGE;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -100,6 +101,11 @@ public final class MBConfig {
                 .defineInRange("jackFrostOdds", 500, 0, 1000000);
         MAY_QUEEN_ODDS = b.comment("May Queen: one new Bloom Bee in about this many is the May Queen (0 turns her off)")
                 .defineInRange("mayQueenOdds", 500, 0, 1000000);
+        b.pop();
+        b.push("comfort");
+        CLIMATE_BLOCK_RANGE = b.comment("How far (blocks) from a hive an ice, snow, lit campfire, magma or moss block helps bees that are",
+                        "out of their climate: they work at three quarters speed instead of half. 0 turns this off.")
+                .defineInRange("climateBlockRange", 3, 0, 8);
         b.pop();
         SPEC = b.build();
     }

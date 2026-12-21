@@ -37,10 +37,15 @@ public final class JobRules {
     // ---------------------------------------------------------------- time in the hive: storm_hive and comfort
     /**
      * How long a bee stays in its hive, from Productive Bees' own time. A Gale Bee's hive works twice as fast in a
-     * thunderstorm (half the stay); a bee outside its climate works at half speed (twice the stay).
+     * thunderstorm (half the stay). A bee outside its climate works at half speed (twice the stay), or at three quarters
+     * speed (a third longer) when a block of its climate is near its hive (owner, 21 Dec: "Three quarters speed").
      */
-    public static int timeInHive(int base, String job, boolean thundering, boolean comfortable) {
-        int t = comfortable ? base : base * 2;
+    public static int timeInHive(int base, String job, boolean thundering, Comfort comfort) {
+        int t = switch (comfort) {
+            case CONTENT -> base;
+            case EASED -> base * 4 / 3;
+            case UNEASY -> base * 2;
+        };
         if ("storm_hive".equals(job) && thundering) t /= 2;
         return t;
     }
@@ -56,6 +61,18 @@ public final class JobRules {
 
     // ---------------------------------------------------------------- climate comfort
     public enum Band { COLD, MILD, HOT }
+
+    /** Content in its climate; eased by a block of its climate near the hive; uneasy otherwise. */
+    public enum Comfort { CONTENT, EASED, UNEASY }
+
+    /** How far from the hive (blocks, in every direction) a block of the bee's climate counts; the config can change it. */
+    public static final int CLIMATE_BLOCK_RANGE = 3;
+
+    /** A bee in its liked band (or one whose band isn't known yet) is content; a climate block near the hive eases it. */
+    public static Comfort comfort(Band likes, Band here, boolean likedBlockNearHive) {
+        if (likes == null || likes == here) return Comfort.CONTENT;
+        return likedBlockNearHive ? Comfort.EASED : Comfort.UNEASY;
+    }
 
     /** At and above this height every biome counts as cold (thin mountain air), so peak bees are at home up there. */
     public static final int MOUNTAIN_Y = 128;
