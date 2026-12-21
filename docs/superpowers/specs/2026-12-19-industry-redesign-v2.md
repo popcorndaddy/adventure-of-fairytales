@@ -287,6 +287,15 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
 - **Assembler shape (owner, 20 Dec):** a mix of the two block-outs: the glass front with the ingredients floating in a ring (B) and
   the overhead gantry with its claw (A).
 
+- **Assembler look (owner, 20 Dec 19:55 to 20:07):** 3 long, 1 deep, 2 tall: a copper boiler with twin stacks, a glass-fronted
+  chamber (rune plate, crystal in armillary rings), an output dome on a stand, a bronze beam over the top. No bars, no gauge, no
+  green circles, no claw ("a little sci-fi"). The magic is purple runes: when a craft is done the crystal flashes purple, a smooth
+  purple swirl takes the item from the middle, and it reappears in the dome in the same swirl.
+- **The dome with several crafts (owner, 20 Dec):** each finished item appears in the dome and builds up (a small stack with a
+  count); when the batch is done it dissolves in purple into your storage and the next recipe starts with an empty dome.
+- **Repeats (owner, 20 Dec):** the first item plays the full 4-second craft; after that the rings keep spinning and each item
+  takes about 1 second with a quick flash and swirl.
+
 ### Chapter 8 machines (owner, 20 Dec 19:33)
 - **Mixing Vat:** "super cool, enormous potential across many mods": mixes solids and liquids, and should tie into the pack's
   mods (cooking, alchemy, dyes, molten metal and so on). Design to be proposed.
