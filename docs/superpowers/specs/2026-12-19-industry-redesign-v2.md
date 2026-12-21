@@ -270,6 +270,13 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
 - **Screens (owner, 20 Dec 19:33):** the no-screens rule is for things that are more "machine". Blocks actually meant for
   crafting and inventory management keep a screen, and the Assembler's is "extremely useful and required", exactly as above.
 
+- **Screen layout (owner, 20 Dec 19:41):** top half as mocked up (saved recipes, ghost grid, Make, Save / Make once). The plan
+  below is a grid of cells like a crafting preview: "Have: 8", "Need: 4" (made first), "Missing: 2" in red, each beside its item;
+  missing first, then what it makes, then what you have; scrolls. Linked machines are grouped by kind (one icon and a count per
+  kind, arrows when there are more kinds than fit, "11 linked" overall) so a big workshop doesn't crowd it.
+- **Any mod's machines (owner, 20 Dec 19:41):** linked machines must work with other mods directly: the vanilla furnace, Tinkers'
+  smeltery, Create's blocks and machines, and so on. The Assembler knows which JEI recipe types a linked block handles.
+
 ### Chapter 8 machines (owner, 20 Dec 19:33)
 - **Mixing Vat:** "super cool, enormous potential across many mods": mixes solids and liquids, and should tie into the pack's
   mods (cooking, alchemy, dyes, molten metal and so on). Design to be proposed.

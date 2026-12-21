@@ -46,7 +46,7 @@ def put(im, ic, x, y, n=None, ghost=False, red=False):
     im.alpha_composite(ic, (x, y))
     if n is not None: s = str(n); text(im, s, x + 17 - width(s), y + 9, 0xff5555 if red else 0xffffff, True)
 
-W, H = 256, 234
+W, H = 256, 296
 im = Image.new('RGBA', (W + 40, H + 40), (60, 60, 60, 255)); d = ImageDraw.Draw(im); X, Y = 20, 20
 panel(d, X, Y, W, H); text(im, 'Assembler', X + 8, Y + 6)
 I = {k: icon(k) for k in ('iron_plate', 'emberbrass_plate', 'emberbrass_gear', 'steel_gear', 'steel_plate', 'iron_ingot', 'redstone', 'stick', 'moonsilver_plate')}
@@ -72,19 +72,39 @@ inset(d, ax + 26, gy + 15, 26, 26); put(im, ARM, ax + 31, gy + 20, 4)
 # how many, save or make once
 qx, qy = gx, gy + 58; text(im, 'Make', qx, qy + 6); button(im, d, qx + 26, qy, 16, '-'); inset(d, qx + 44, qy + 2, 28, 16, '#000'); text(im, '4', qx + 44 + 14 - width('4') // 2, qy + 6, 0xffffff); button(im, d, qx + 74, qy, 16, '+')
 button(im, d, qx + 96, qy, 56, 'Save', on=True); button(im, d, qx + 96, qy + 22, 56, 'Make once')
-# linked machines
-text(im, 'Machines', X + 8, Y + 126)
-press = cube('machine_brass_emberbrass', 'machine_brass_emberbrass') if False else icon('mechanical_press') if False else None
-for i, m in enumerate(('Press', 'Crucible', 'Smelter')):
-    sx = X + 7 + i * 18; slot(d, sx, Y + 136)
-for i, n in enumerate(('mechanical_press', 'alloy_crucible', 'hearth_smelter')):
-    try: put(im, Image.open(f'/tmp/mach_{n}.png').convert('RGBA').resize((16, 16), Image.LANCZOS), X + 8 + i * 18, Y + 137)
-    except FileNotFoundError: pass
-text(im, '3 linked', X + 64, Y + 141, 0x707070)
-# the plan
-px, py = X + 7, Y + 158; inset(d, px, py, W - 14, 50, '#8b8b8b'); rect(d, px + 1, py + 1, W - 16, 48, '#a8a8a8')
-text(im, 'Have', px + 4, py + 4); put(im, I['iron_plate'], px + 36, py + 1, 8); put(im, I['emberbrass_plate'], px + 54, py + 1, 8); put(im, PIST, px + 72, py + 1, 2)
-text(im, 'Makes first', px + 4, py + 20); put(im, I['emberbrass_gear'], px + 64, py + 17, 4); text(im, 'Press', px + 84, py + 21, 0x505050); put(im, PIST, px + 120, py + 17, 2); text(im, 'crafting', px + 140, py + 21, 0x505050)
-text(im, 'Missing', px + 4, py + 36, 0xb02020); put(im, I['redstone'], px + 64, py + 33, 2, red=True); text(im, '2 Redstone Dust', px + 84, py + 37, 0xb02020)
-button(im, d, X + W - 7 - 70, Y + H - 26, 70, 'Start', red=False); rect(d, X + W - 7 - 69, Y + H - 25, 68, 18, '#6f6f6f'); text(im, 'Start', X + W - 7 - 35 - width('Start') // 2, Y + H - 20, 0xa0a0a0); text(im, 'Waiting for 2 Redstone Dust', X + 8, Y + H - 19, 0x707070)
+# linked machines, grouped by kind so a big workshop still fits: one icon per kind with how many, arrows past 8 kinds
+def iso(top, side, front=None):
+    return cube(top, side)
+def png(path): return Image.open(path).convert('RGBA').resize((16, 16), Image.LANCZOS)
+my = Y + 150; text(im, 'Machines', X + 8, Y + 140); text(im, '11 linked', X + W - 8 - width('11 linked'), Y + 140, 0x707070)
+kinds = [(cube('furnace_top', 'furnace_front'), 4), (png('/tmp/mach_mechanical_press.png'), 2), (png('/tmp/mach_create_press.png'), 1),
+         (cube('seared_top' if False else 'furnace_top', 'smeltery_inactive') if False else None, 1), (png('/tmp/mach_alloy_crucible.png'), 1), (png('/tmp/mach_hearth_smelter.png'), 2)]
+SM = Image.open('/home/claude/ref/tc2/assets/tconstruct/textures/block/smeltery/controller/smeltery_inactive.png').convert('RGBA').crop((0, 0, 16, 16))
+BR = Image.open('/home/claude/ref/tc2/assets/tconstruct/textures/block/smeltery/seared/bricks.png').convert('RGBA').crop((0, 0, 16, 16))
+def cube_img(t, sd):
+    global icon
+    keep = icon; icon = lambda n: {'T': t, 'S': sd}[n]; out = cube('T', 'S'); icon = keep; return out
+kinds[3] = (cube_img(BR, SM), 1)
+kx = X + 7
+for i, (ic, n) in enumerate(kinds):
+    sx = kx + i * 20; slot(d, sx, my); put(im, ic, sx + 1, my + 1, n if n > 1 else None)
+button(im, d, X + W - 7 - 32, my - 1, 15, '<'); button(im, d, X + W - 7 - 16, my - 1, 15, '>')
+# the plan, laid out like a crafting preview: what you have, what it will make first, what's missing
+gx0, gy0, cw, ch, cols, rows = X + 7, Y + 176, 77, 22, 3, 4
+inset(d, gx0, gy0, cols * cw + 8, rows * ch + 2)
+cells = [('Missing', 2, I['redstone']), ('Need', 4, I['emberbrass_gear']), ('Need', 2, PIST),
+         ('Have', 8, I['iron_plate']), ('Have', 8, I['emberbrass_plate']), ('Have', 2, PIST),
+         ('Have', 16, cube('cobblestone', 'cobblestone')), ('Have', 12, cube('oak_planks', 'oak_planks')), ('Have', 6, I['iron_ingot'])]
+BG = {'Have': '#b5b5b5', 'Need': '#c9b98f', 'Missing': '#d39a9a'}
+for i in range(cols * rows):
+    cx, cy = gx0 + 1 + (i % cols) * cw, gy0 + 1 + (i // cols) * ch
+    rect(d, cx, cy, cw - 1, ch - 1, BG[cells[i][0]] if i < len(cells) else '#a0a0a0')
+    if i < len(cells):
+        kind, n, ic = cells[i]; label = f'{kind}: {n}'
+        text(im, label, cx + cw - 22 - width(label), cy + 7, 0xa01818 if kind == 'Missing' else 0x404040)
+        im.alpha_composite(ic, (cx + cw - 20, cy + 3))
+sbx = gx0 + cols * cw + 1; rect(d, sbx, gy0 + 1, 6, rows * ch, '#555'); rect(d, sbx, gy0 + 1, 6, 18, '#c6c6c6'); rect(d, sbx, gy0 + 1, 5, 17, '#fff'); rect(d, sbx + 1, gy0 + 2, 5, 17, '#c6c6c6')
+rect(d, sbx + 1, gy0 + 18, 5, 1, '#555')
+button(im, d, X + W - 7 - 70, Y + H - 26, 70, 'Start'); rect(d, X + W - 7 - 69, Y + H - 25, 68, 18, '#6f6f6f'); text(im, 'Start', X + W - 7 - 35 - width('Start') // 2, Y + H - 20, 0xa0a0a0)
+text(im, 'Waiting for 2 Redstone Dust', X + 8, Y + H - 19, 0xa01818)
 im.crop((0, 0, W + 40, H + 40)).resize(((W + 40) * 3, (H + 40) * 3), Image.NEAREST).save(OUT)
