@@ -296,7 +296,19 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
 - **Repeats (owner, 20 Dec):** the first item plays the full 4-second craft; after that the rings keep spinning and each item
   takes about 1 second with a quick flash and swirl.
 
+- **Assembler look approved (owner, 20 Dec 20:28, "yes!"):** the 3-long design (boiler, glass chamber, dome, beam, stacks) in the
+  magic palette of docs/art/magic-direction.md: mossy dark stone, aged wood, black iron, worn copper boiler with a green
+  sight-glass, brass ring, violet rune strips, amethyst crystal, green smoke. Preview tools: tools/industry_art/assembler/anim.py
+  with PALETTE=medieval, atlas textures/block/assembler_medieval.png. The older atlases (transfer-arm-style bronze,
+  assembler.png, assembler_frame.png, assembler_arcane.png) are superseded for the Assembler.
+
 ### Chapter 8 machines (owner, 20 Dec 19:33)
+- **Assembler storage and machines: no linking (owner, 20 Dec 20:32 and 20:39, "the sophisticated storage route").** The Assembler is
+  the controller, like Sophisticated Storage's. Storage touching it joins, and the connection spreads block to block through touching
+  storage (any mod's chests, barrels, crates, drawers), up to 16 blocks away (config). A cheap **Storage Bridge** block carries the
+  connection across a gap (a doorway, a walkway). Machines join the same way (touching the Assembler, the storage or a bridge) and are
+  only ever used as machines, never read as storage, so a furnace's fuel is never taken for a craft. No wrench linking. The owner
+  expects the move to the late game (the Rune Core network) soon after.
 - **Mixing Vat:** "super cool, enormous potential across many mods": mixes solids and liquids, and should tie into the pack's
   mods (cooking, alchemy, dyes, molten metal and so on). Design to be proposed.
 - **Reclaimer:** breaks crafted gear and parts back into some of their materials, balanced. Enchantments come back as some
