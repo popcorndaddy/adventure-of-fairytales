@@ -40,7 +40,7 @@ public final class ArmTests {
     @InGame(ticks = 260)
     public static void aFilterChoosesWhatMoves(GameTestHelper h) {
         var from = chest(h, BEHIND, new ItemStack(Items.APPLE, 3), new ItemStack(Items.BREAD, 3)); var to = chest(h, FRONT);
-        var a = arm(h); var f = new ItemFilter(); f.add(new ItemStack(Items.BREAD)); a.setFilter(f);
+        var a = arm(h); var f = new ItemFilter(); f.add(new ItemStack(Items.BREAD)); f.toggle(Items.BREAD); a.setFilter(f);   // only bread, not all food
         h.runAfterDelay(240, () -> { is(to.countItem(Items.BREAD) == 3 && to.countItem(Items.APPLE) == 0, "only bread: " + to.countItem(Items.BREAD) + " bread, " + to.countItem(Items.APPLE) + " apples"); h.succeed(); });
     }
 

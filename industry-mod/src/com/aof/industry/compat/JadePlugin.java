@@ -64,7 +64,7 @@ public final class JadePlugin implements IWailaPlugin {
             if (f == null) return;
             if (f.isEmpty()) { t.add(Component.translatable("tooltip.aof_industry.filter.empty").withStyle(ChatFormatting.GRAY)); return; }
             t.add(Component.translatable("tooltip.aof_industry.filter.allows").withStyle(ChatFormatting.GOLD));
-            for (var i : f.items()) t.add(Component.literal(" ").append(new net.minecraft.world.item.ItemStack(i).getHoverName()).withStyle(ChatFormatting.GRAY));
+            for (var i : f.items()) t.add(Component.literal(" ").append(f.describe(i)).withStyle(ChatFormatting.GRAY));
         }
         @Override public ResourceLocation getUid() { return new ResourceLocation("aof_industry", "item_filter"); }
     }

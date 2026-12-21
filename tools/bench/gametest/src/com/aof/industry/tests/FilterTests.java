@@ -36,11 +36,11 @@ public final class FilterTests {
         h.runAfterDelay(5, () -> {
             be(h, at(2, 1, 1)).setFilter(of(Items.APPLE));
             h.setBlock(at(3, 2, 0), Blocks.HOPPER); var hop = (Container) h.getBlockEntity(at(3, 2, 0));
-            hop.setItem(0, new ItemStack(Items.APPLE, 6)); hop.setItem(1, new ItemStack(Items.BREAD, 6));
+            hop.setItem(0, new ItemStack(Items.APPLE, 6)); hop.setItem(1, new ItemStack(Items.COBBLESTONE, 6));
         });
         h.runAfterDelay(560, () -> {
-            is(in(h, at(1, 1, 1), Items.APPLE) == 6 && in(h, at(1, 1, 1), Items.BREAD) == 0, "filtered way: " + in(h, at(1, 1, 1), Items.APPLE) + " apples, " + in(h, at(1, 1, 1), Items.BREAD) + " bread; east " + in(h, at(5, 1, 1), Items.APPLE) + " apples; hopper " + ((Container) h.getBlockEntity(at(3, 2, 0))).countItem(Items.APPLE) + "; split " + be(h, at(3, 1, 1)).rides().stream().map(r -> r.stack + ">" + r.to + "@" + r.pos).toList() + " west " + be(h, at(2, 1, 1)).rides().size() + " first " + be(h, at(3, 1, 0)).rides().size());
-            is(in(h, at(5, 1, 1), Items.BREAD) == 6 && in(h, at(5, 1, 1), Items.APPLE) == 0, "other way: " + in(h, at(5, 1, 1), Items.BREAD) + " bread, " + in(h, at(5, 1, 1), Items.APPLE) + " apples");
+            is(in(h, at(1, 1, 1), Items.APPLE) == 6 && in(h, at(1, 1, 1), Items.COBBLESTONE) == 0, "filtered way: " + in(h, at(1, 1, 1), Items.APPLE) + " apples, " + in(h, at(1, 1, 1), Items.COBBLESTONE) + " cobblestone; east " + in(h, at(5, 1, 1), Items.APPLE) + " apples; hopper " + ((Container) h.getBlockEntity(at(3, 2, 0))).countItem(Items.APPLE) + "; split " + be(h, at(3, 1, 1)).rides().stream().map(r -> r.stack + ">" + r.to + "@" + r.pos).toList() + " west " + be(h, at(2, 1, 1)).rides().size() + " first " + be(h, at(3, 1, 0)).rides().size());
+            is(in(h, at(5, 1, 1), Items.COBBLESTONE) == 6 && in(h, at(5, 1, 1), Items.APPLE) == 0, "other way: " + in(h, at(5, 1, 1), Items.COBBLESTONE) + " cobblestone, " + in(h, at(5, 1, 1), Items.APPLE) + " apples");
             h.succeed();
         });
     }
@@ -49,8 +49,8 @@ public final class FilterTests {
     @InGame(ticks = 200)
     public static void aFilterGatesAStraightBelt(GameTestHelper h) {
         belt(h, Direction.SOUTH, at(2, 1, 0), at(2, 1, 1), at(2, 1, 2)); h.setBlock(at(2, 1, 3), Blocks.CHEST);
-        h.runAfterDelay(2, () -> { be(h, at(2, 1, 1)).setFilter(of(Items.APPLE)); be(h, at(2, 1, 0)).put(new ItemStack(Items.BREAD), false); });
-        h.runAfterDelay(150, () -> { is(in(h, at(2, 1, 3), Items.BREAD) == 0 && be(h, at(2, 1, 0)).rides().size() == 1, "the bread should wait before the gate"); h.succeed(); });
+        h.runAfterDelay(2, () -> { be(h, at(2, 1, 1)).setFilter(of(Items.APPLE)); be(h, at(2, 1, 0)).put(new ItemStack(Items.COBBLESTONE), false); });
+        h.runAfterDelay(150, () -> { is(in(h, at(2, 1, 3), Items.COBBLESTONE) == 0 && be(h, at(2, 1, 0)).rides().size() == 1, "the cobblestone should wait before the gate"); h.succeed(); });
     }
 
     /** Pipe ends: an Output end pulls only what its filter allows; an Import end takes only what its filter allows. */
@@ -61,13 +61,13 @@ public final class FilterTests {
         h.runAfterDelay(2, () -> {
             var a = (Container) h.getBlockEntity(at(1, 1, 1)); a.setItem(0, new ItemStack(Items.APPLE, 4)); a.setItem(1, new ItemStack(Items.IRON_INGOT, 4));
             var p = (ItemPipeBlockEntity) h.getBlockEntity(at(2, 1, 1)); p.setMode(Direction.WEST, SideMode.OUTPUT); p.setFilter(Direction.WEST, of(Items.IRON_INGOT));
-            var b = (Container) h.getBlockEntity(at(2, 1, 3)); b.setItem(0, new ItemStack(Items.BREAD, 4)); b.setItem(1, new ItemStack(Items.CARROT, 4));
+            var b = (Container) h.getBlockEntity(at(2, 1, 3)); b.setItem(0, new ItemStack(Items.COBBLESTONE, 4)); b.setItem(1, new ItemStack(Items.CARROT, 4));
             ((ItemPipeBlockEntity) h.getBlockEntity(at(3, 1, 3))).setMode(Direction.WEST, SideMode.OUTPUT);
             ((ItemPipeBlockEntity) h.getBlockEntity(at(4, 1, 3))).setFilter(Direction.EAST, of(Items.CARROT));
         });
         h.runAfterDelay(260, () -> {
             is(in(h, at(4, 1, 1), Items.IRON_INGOT) == 4 && in(h, at(4, 1, 1), Items.APPLE) == 0, "output end: " + in(h, at(4, 1, 1), Items.IRON_INGOT) + " iron, " + in(h, at(4, 1, 1), Items.APPLE) + " apples");
-            is(in(h, at(5, 1, 3), Items.CARROT) == 4 && in(h, at(5, 1, 3), Items.BREAD) == 0, "import end: " + in(h, at(5, 1, 3), Items.CARROT) + " carrots, " + in(h, at(5, 1, 3), Items.BREAD) + " bread");
+            is(in(h, at(5, 1, 3), Items.CARROT) == 4 && in(h, at(5, 1, 3), Items.COBBLESTONE) == 0, "import end: " + in(h, at(5, 1, 3), Items.CARROT) + " carrots, " + in(h, at(5, 1, 3), Items.COBBLESTONE) + " cobblestone");
             h.succeed();
         });
     }
@@ -91,5 +91,21 @@ public final class FilterTests {
         p.setShiftKeyDown(false); click.accept(new ItemStack(Registry.ITEM_FILTER.get()));
         l.destroyBlock(at, true);
         h.runAfterDelay(5, () -> { is(!l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(at).inflate(2), e -> e.getItem().is(Registry.ITEM_FILTER.get())).isEmpty(), "breaking the belt should drop its filter"); h.succeed(); });
+    }
+
+    @InGame(ticks = 20)
+    public static void oneItemStandsForItsKind(GameTestHelper h) {
+        var f = new com.aof.industry.filter.ItemFilter(); f.add(new ItemStack(Items.IRON_INGOT));
+        is(f.allows(new ItemStack(Items.GOLD_INGOT)) && !f.allows(new ItemStack(Items.COAL)), "one ingot means any ingot, not coal");
+        var sword = new ItemStack(Items.DIAMOND_SWORD); sword.enchant(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS, 3); sword.setDamageValue(100);
+        f.add(new ItemStack(Items.IRON_SWORD)); is(f.allows(sword), "any sword, enchanted and worn");
+        f.add(new ItemStack(Items.DIAMOND_CHESTPLATE)); is(f.allows(new ItemStack(Items.LEATHER_CHESTPLATE)) && !f.allows(new ItemStack(Items.IRON_HELMET)), "chestplates, not helmets");
+        f.toggle(Items.IRON_INGOT); is(!f.allows(new ItemStack(Items.GOLD_INGOT)) && f.allows(new ItemStack(Items.IRON_INGOT)), "switched to only iron");
+        var back = com.aof.industry.filter.ItemFilter.load(f.save()); is(!back.allows(new ItemStack(Items.GOLD_INGOT)) && back.allows(new ItemStack(Items.NETHERITE_SWORD)), "kept when saved");
+        f = new com.aof.industry.filter.ItemFilter(); f.add(new ItemStack(Items.OAK_LOG));
+        is(f.allows(new ItemStack(Items.WARPED_STEM)) && !f.allows(new ItemStack(Items.TWISTING_VINES)) && !f.allows(new ItemStack(Items.OAK_PLANKS)), "wood is wood (stems too), planks are planks, vines aren't");
+        f = new com.aof.industry.filter.ItemFilter(); f.add(new ItemStack(Items.IRON_ORE));
+        is(f.allows(new ItemStack(Items.DEEPSLATE_DIAMOND_ORE)) && !f.allows(new ItemStack(Items.STONE)) && !f.allows(new ItemStack(Items.RAW_IRON)), "ores, not stone or raw ore");
+        h.succeed();
     }
 }
