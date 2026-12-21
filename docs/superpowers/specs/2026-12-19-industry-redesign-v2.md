@@ -267,6 +267,15 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
 - **Moving items:** jobs travel to and from machines as floating items (§2 Ch 12 style), so you see the work happen.
 - **Ch 15 grows it to the whole base** (below).
 
+- **Screens (owner, 20 Dec 19:33):** the no-screens rule is for things that are more "machine". Blocks actually meant for
+  crafting and inventory management keep a screen, and the Assembler's is "extremely useful and required", exactly as above.
+
+### Chapter 8 machines (owner, 20 Dec 19:33)
+- **Mixing Vat:** "super cool, enormous potential across many mods": mixes solids and liquids, and should tie into the pack's
+  mods (cooking, alchemy, dyes, molten metal and so on). Design to be proposed.
+- **Reclaimer:** breaks crafted gear and parts back into some of their materials, balanced. Enchantments come back as some
+  experience; affixes and socketed gems come back too; heavily damaged items degrade a gem one step, with a warning first.
+
 ### Crafted pop-ups (owner, 19 Dec 21:31; replace the Workshop Bell, which is cut)
 - When an Assembler's craft finishes, a small tab slides in on the right side of the screen, like Minecraft's
   advancement and recipe toasts: the item's icon, "Steel Gear x16 crafted", and the machine's name in small text. It
