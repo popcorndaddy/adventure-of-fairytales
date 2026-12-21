@@ -12,6 +12,8 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.CraftingContainer;
@@ -59,8 +61,10 @@ public class AssemblerBlockEntity extends BlockEntity {
     private int tick, length = FIRST, wait;
     private ItemStack showing = ItemStack.EMPTY;        // what the current craft makes, for the chamber
     private StorageNet net; private int netAge = 1000;
+    private List<ItemStack> ingredients = List.of();   // the current craft's items, for the draw-in
     // client
     public int prevTick;
+    public float ring, prevRing;                        // the rings' turn, added up from the motion's speed
 
     public AssemblerBlockEntity(BlockPos p, BlockState s) { super(Registry.ASSEMBLER_BE.get(), p, s); }
 
@@ -70,6 +74,15 @@ public class AssemblerBlockEntity extends BlockEntity {
     public int tick() { return tick; }
     public int length() { return length; }
     public ItemStack showing() { return showing; }
+    public List<ItemStack> ingredients() { return ingredients; }
+    /** Which part of the motion is playing. */
+    public com.aof.industry.anim.AssemblerMotion.Mode mode() {
+        return switch (state) {
+            case CRAFTING -> repeat ? com.aof.industry.anim.AssemblerMotion.Mode.REPEAT : com.aof.industry.anim.AssemblerMotion.Mode.FIRST;
+            case SENDING -> com.aof.industry.anim.AssemblerMotion.Mode.SEND;
+            default -> com.aof.industry.anim.AssemblerMotion.Mode.IDLE;
+        };
+    }
     public Item domeItem() { return domeItem; }
     public int domeCount() { return domeCount; }
     public boolean repeating() { return repeat; }
@@ -110,8 +123,26 @@ public class AssemblerBlockEntity extends BlockEntity {
     public static void serverTick(Level l, BlockPos pos, BlockState s, AssemblerBlockEntity be) { be.netAge++; be.work(); }
     public static void clientTick(Level l, BlockPos pos, BlockState s, AssemblerBlockEntity be) {
         be.prevTick = be.tick;
-        if (be.state == State.CRAFTING || be.state == State.SENDING) be.tick++;
-        else be.tick = 0;
+        be.tick++;                                                           // idle too: the bob and slow turn keep going
+        var pose = com.aof.industry.anim.AssemblerMotion.at(be.mode(), be.tick);
+        be.prevRing = be.ring; be.ring += 4 * (float) pose.rings();
+        if (be.ring > 360000) { be.ring -= 360000; be.prevRing -= 360000; }
+        if (pose.puff() || l.random.nextInt(90) == 0) be.puff(l, pose.puff() ? 3 : 1);
+    }
+    /** Smoke from both stacks (model 5 and 11 across, 39 up, 11 back). */
+    private void puff(Level l, int n) {
+        for (int k = 0; k < n; k++) for (double x : new double[]{5, 11}) {
+            var w = world(x + (l.random.nextDouble() - .5), 39.2, 11 + (l.random.nextDouble() - .5));
+            l.addParticle(Registry.RUNE_SMOKE.get(), w[0], w[1], w[2], 0, k * .004, 0);
+        }
+    }
+    /** A point in the model's pixels (x 0..48 from the boiler end, z 0 at the glass) to world coordinates. */
+    public double[] world(double mx, double my, double mz) {
+        Direction f = front(), r = AssemblerBlock.right(f);
+        double ax = (mx - 24) / 16, az = (mz - 8) / 16;                     // from the middle column's centre
+        double x = worldPosition.getX() + .5 + r.getStepX() * ax - f.getStepX() * az;
+        double z = worldPosition.getZ() + .5 + r.getStepZ() * ax - f.getStepZ() * az;
+        return new double[]{x, worldPosition.getY() + my / 16, z};
     }
 
     private void work() {
@@ -141,10 +172,17 @@ public class AssemblerBlockEntity extends BlockEntity {
         setChanged(); sync();
     }
     private void begin() {
-        if (stepAt >= plan.steps().size()) { state = State.SENDING; tick = 0; showing = ItemStack.EMPTY; sync(); return; }
+        if (stepAt >= plan.steps().size()) {
+            state = State.SENDING; tick = 0; showing = ItemStack.EMPTY; ingredients = List.of();
+            level.playSound(null, worldPosition, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, .6f, 1.2f);
+            sync(); return;
+        }
         state = State.CRAFTING; tick = 0; length = repeat ? REPEAT : FIRST;
         Planner.Step<Item> st = plan.steps().get(stepAt);
         showing = new ItemStack(st.recipe().result(), st.recipe().makes());
+        List<ItemStack> in = new ArrayList<>();
+        for (Item k : st.picks()) if (k != null && in.size() < 4 && in.stream().noneMatch(x -> x.is(k))) in.add(new ItemStack(k));
+        ingredients = in;
         sync();
     }
     private void next() {
@@ -170,6 +208,7 @@ public class AssemblerBlockEntity extends BlockEntity {
             missing = new LinkedHashMap<>(); state = State.WAITING; wait = 0; sync(); return false;
         }
         ItemStack out = grid.recipe().assemble(g, level.registryAccess());
+        level.playSound(null, worldPosition, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, repeat ? .5f : .9f, .9f + level.random.nextFloat() * .2f);
         for (ItemStack left : CraftBook.leftovers(grid, g)) if (!left.isEmpty()) keep(storage().put(left, false));
         boolean last = stepAt == plan.steps().size() - 1;
         if (last && out.is(job.item())) { domeCount += out.getCount(); made += out.getCount(); }
@@ -257,22 +296,28 @@ public class AssemblerBlockEntity extends BlockEntity {
         CompoundTag t = new CompoundTag();
         t.putString("State", state.name()); t.putInt("Tick", tick); t.putInt("Length", length); t.putBoolean("Repeat", repeat);
         t.put("Showing", showing.save(new CompoundTag()));
+        ListTag in = new ListTag(); for (ItemStack i : ingredients) in.add(i.save(new CompoundTag())); t.put("In", in);
         t.putString("Dome", BuiltInRegistries.ITEM.getKey(domeItem).toString()); t.putInt("DomeCount", domeCount);
         return t;
     }
     private void readSync(CompoundTag t) {
         if (!t.contains("State")) return;                                   // the server's own save has no animation state
         State s = State.valueOf(t.getString("State"));
-        boolean restart = s != state || t.getInt("Tick") < tick - 2 || t.getInt("Tick") > tick + 2;
+        boolean moving = s == State.CRAFTING || s == State.SENDING;
+        boolean restart = s != state || (moving && (t.getInt("Tick") < tick - 2 || t.getInt("Tick") > tick + 2));
         state = s; if (restart) { tick = t.getInt("Tick"); prevTick = tick; }
         length = t.getInt("Length"); repeat = t.getBoolean("Repeat");
         showing = ItemStack.of(t.getCompound("Showing"));
+        List<ItemStack> in = new ArrayList<>(); for (Tag e : t.getList("In", Tag.TAG_COMPOUND)) in.add(ItemStack.of((CompoundTag) e)); ingredients = in;
         domeItem = BuiltInRegistries.ITEM.get(new ResourceLocation(t.getString("Dome"))); domeCount = t.getInt("DomeCount");
     }
     @Override public CompoundTag getUpdateTag() { return syncTag(); }
     @Override public void handleUpdateTag(CompoundTag t) { readSync(t); }
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this, be -> ((AssemblerBlockEntity) be).syncTag()); }
     private void sync() { if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3); }
+
+    /** The moving parts reach the whole structure and its smoke. */
+    @Override public net.minecraft.world.phys.AABB getRenderBoundingBox() { return new net.minecraft.world.phys.AABB(worldPosition).inflate(2, 0, 2).expandTowards(0, 2.5, 0); }
 
     /** Opens the Assembler's screen (written with the screen step). */
     public void open(ServerPlayer p) {}

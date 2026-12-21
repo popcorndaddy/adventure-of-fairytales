@@ -43,7 +43,7 @@ box((6.8, 8, 1.2), (9.2, 24, 2.6), 'flask', glow=True); box((6.4, 7.4, 1), (9.6,
 # the chamber: stone walls and back, a rune strip on each outer wall, the brass seat and floor rune, the crystal's stem, the glass
 box((16, 4, 1), (17, 28, 15), 'stone'); box((31, 4, 1), (32, 28, 15), 'stone'); box((17, 4, 14), (31, 28, 15.5), 'stone')
 box((15.8, 9, 6), (16, 23, 10), 'rune', glow=True); box((32, 9, 6), (32.2, 23, 10), 'rune', glow=True)
-box((20, 4, 4), (28, 5.5, 12), 'brass'); box((20.5, 5.5, 4.5), (27.5, 6, 11.5), 'altar_top', glow=True, faces={'up': 'altar_top'})
+box((20, 4, 4), (28, 5.5, 12), 'brass')          # the glowing rune plate on top is drawn by the renderer (it brightens with a craft)
 box((23.6, 6, 7.6), (24.4, 11, 8.4), 'iron')
 box((17, 4, 0.5), (31, 28, 1.3), 'glass')
 # the dome end: stone seat and stand, glass dome, stone lid with an iron knob, the iron post holding the beam's end
@@ -51,8 +51,22 @@ box((33, 4, 1), (47, 10, 15), 'stone'); box((36, 10, 4), (44, 11, 12), 'stone')
 cylinder((40, 8), 3.8, 11, 19, 'glass', th=.3)
 box((36, 19, 4), (44, 20.5, 12), 'stone'); box((39, 20.5, 7), (41, 22.5, 9), 'iron')
 box((44, 10, 6), (47, 30, 10), 'iron'); box((43.5, 28, 5.5), (47.5, 30, 10.5), 'iron')
+# the valve on the back of the dome end: a stub and a wheel (12.5-degree-free: 8 spokes of the rim turned in 22.5 steps about z)
+box((40, 6, 16), (41, 7, 17), 'iron')
+for k in range(8):
+    n = len(ELS); box((40.5 - 0.85, 7 + 2.0, 16.8), (40.5 + 0.85, 7 + 2.6, 17.6), 'brass')
+    if k: ELS[n] = ELS[n][:5] + ({"origin": [40.5, 7, 17.2], "axis": "z", "angle": 0},)
+    ELS[n][4]['spin'] = k
 # the chamber's wooden roof and the long beam
 box((15, 28, 1), (33, 29, 15), 'wood'); box((14, 30, 5), (48, 33, 11), 'wood')
+
+def spin_z(lo, hi, k, c=(40.5, 7)):
+    q, rest = divmod(45 * k, 90)
+    for _ in range(int(q) % 4):
+        pts = [(lo[0] - c[0], lo[1] - c[1]), (hi[0] - c[0], hi[1] - c[1])]; pts = [(-dy, dx) for dx, dy in pts]
+        xs = sorted((c[0] + pts[0][0], c[0] + pts[1][0])); ys = sorted((c[1] + pts[0][1], c[1] + pts[1][1]))
+        lo, hi = [xs[0], ys[0], lo[2]], [xs[1], ys[1], hi[2]]
+    return lo, hi, rest
 
 def face_uv(reg, f, lo, hi, sl):
     if reg == 'glass': return [0, 0, 16, 16]                              # whole glass pane, so its frame shows round the edge
@@ -61,12 +75,15 @@ def face_uv(reg, f, lo, hi, sl):
     return [round(v, 3) for v in u]
 
 def element(lo, hi, reg, glow, faces, rot, shift):
-    sl = faces.pop('slice', None)
+    sl = faces.pop('slice', None); k = faces.pop('spin', None)
+    if k is not None:
+        lo, hi, rest = spin_z(list(lo), list(hi), k)
+        rot = {"origin": [40.5, 7, 17.2], "axis": "z", "angle": rest} if rest else None
     e = {"from": [round(lo[i] - shift[i], 3) for i in range(3)], "to": [round(hi[i] - shift[i], 3) for i in range(3)], "faces": {}}
     for f in FACES:
         r = faces.get(f, reg)
         e["faces"][f] = {"texture": "#g" if r == 'glass' else "#a", "uv": face_uv(r, f, lo, hi, sl)}
-    if rot: e["rotation"] = {"origin": [round(rot["origin"][i] - shift[i], 3) for i in range(3)], "axis": "y", "angle": rot["angle"]}
+    if rot: e["rotation"] = {"origin": [round(rot["origin"][i] - shift[i], 3) for i in range(3)], "axis": rot.get("axis", "y"), "angle": rot["angle"]}
     if glow: e["forge_data"] = {"block_light": 15, "sky_light": 15}
     assert all(-16 <= v <= 32 for v in e["from"] + e["to"]), (reg, e["from"], e["to"])
     return e

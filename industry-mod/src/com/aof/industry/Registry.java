@@ -160,6 +160,9 @@ public final class Registry {
     public static final DeferredRegister<net.minecraft.core.particles.ParticleType<?>> PARTICLES = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, Industry.MODID);
     public static final RegistryObject<net.minecraft.core.particles.SimpleParticleType> ANVIL_SPARK = PARTICLES.register("anvil_spark",
             () -> new net.minecraft.core.particles.SimpleParticleType(false) {});
+    /** The Assembler's stacks: a slow green-grey smoke (vanilla's own smoke sprites, tinted). */
+    public static final RegistryObject<net.minecraft.core.particles.SimpleParticleType> RUNE_SMOKE = PARTICLES.register("rune_smoke",
+            () -> new net.minecraft.core.particles.SimpleParticleType(false) {});
 
     // ---- the Sorting Crate (moved in from Buddies & Bosses) ----
     private static RegistryObject<Block> crate(String name, com.aof.industry.crate.CrateTier tier, MapColor color, SoundType sound, float strength) {

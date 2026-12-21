@@ -46,3 +46,25 @@ def pose(t):
     p['swirl_there'] = ease(seg(t, 44, 50)) * (1 - ease(seg(t, 56, 70))) if 44 <= t < 70 else 0.0
     p['wind_there'] = 1 - ease(seg(t, 44, 58))
     return p
+
+# Repeats and sending home (owner, 20 Dec: "faster after the first", "show, then send to storage"); these mirror
+# industry-mod/src/com/aof/industry/anim/AssemblerMotion.java, which is what the game plays.
+REPEAT, SEND = 20, 30
+def pose_repeat(t, rings_at):
+    p = {'rings': rings_at, 'glow': 0.9, 'bob': 0.4 * math.sin(t * 0.15), 'swell': 1}
+    p['flash'] = math.sin(math.pi * seg(t, 8, 11)) if 8 <= t < 11 else 0.0
+    p['flare'] = 1 + 0.25 * math.sin(math.pi * seg(t, 8, 11)) if 8 <= t < 11 else 1.0
+    p['pull'] = ease(seg(t, 0, 8)) if t < 8 else 0.0
+    p['puff'] = 8 <= t < 9
+    p['here'] = 1 - ease(seg(t, 10, 13)) if 8 <= t < 13 else 0.0; p['here_spin'] = 60 * (t - 8)
+    p['there'] = ease_out_back(seg(t, 14, 18), 1.2) if t >= 14 else 0.0; p['there_spin'] = 25 * (t - 14) if t >= 14 else 0
+    p['swirl_here'] = ease(seg(t, 9, 11)) * (1 - ease(seg(t, 13, 15))) if 9 <= t < 15 else 0.0; p['wind_here'] = ease(seg(t, 9, 13))
+    p['swirl_there'] = ease(seg(t, 12, 14)) * (1 - ease(seg(t, 16, 20))) if 12 <= t < 20 else 0.0; p['wind_there'] = 1 - ease(seg(t, 12, 18))
+    return p
+def send_speed(t): return lerp(10, 1, ease_out_back(seg(t, 0, 20), 0.8))
+def pose_send(t, rings_at):
+    p = {'rings': rings_at, 'glow': lerp(0.9, 0.25, ease(seg(t, 0, 20))), 'bob': 0.4 * math.sin(t * 0.15), 'swell': 1, 'flash': 0.0, 'flare': 1.0,
+         'pull': 0.0, 'puff': False, 'here': 0.0, 'here_spin': 0, 'there': 0.0, 'there_spin': 0, 'swirl_here': 0.0, 'wind_here': 0}
+    p['swirl_there'] = ease(seg(t, 0, 6)) * (1 - ease(seg(t, 22, 30))); p['wind_there'] = ease(seg(t, 4, 22))
+    p['stack'] = 1 - ease(seg(t, 4, 22))
+    return p

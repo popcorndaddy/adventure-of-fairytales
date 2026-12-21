@@ -29,6 +29,7 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(Registry.BELT_POST_BE.get(), BeltRenderer.Post::new);
             e.registerBlockEntityRenderer(Registry.CONVEYOR_BE.get(), ConveyorRenderer::new);
             e.registerBlockEntityRenderer(Registry.TRANSFER_ARM_BE.get(), TransferArmRenderer::new);
+            e.registerBlockEntityRenderer(Registry.ASSEMBLER_BE.get(), AssemblerRenderer::new);
             e.registerBlockEntityRenderer(Registry.ALLOY_CRUCIBLE_BE.get(), CrucibleRenderer::new);
             e.registerBlockEntityRenderer(Registry.CRUSHER_BE.get(), OreRenderers.Crusher::new);
             e.registerBlockEntityRenderer(Registry.SIFTER_BE.get(), OreRenderers.Sifter::new);
@@ -66,7 +67,7 @@ public final class ClientSetup {
             return 0xFF000000 | (int) (c[0] * 255) << 16 | (int) (c[1] * 255) << 8 | (int) (c[2] * 255);
         }, Registry.TUNING_FORK.get()));
         modBus.addListener((net.minecraftforge.client.event.RegisterParticleProvidersEvent e) ->
-                e.registerSpriteSet(Registry.ANVIL_SPARK.get(), AnvilSparkParticle.Provider::new));
+                { e.registerSpriteSet(Registry.ANVIL_SPARK.get(), AnvilSparkParticle.Provider::new); e.registerSpriteSet(Registry.RUNE_SMOKE.get(), RuneSmokeParticle.Provider::new); });
         MinecraftForge.EVENT_BUS.addListener(OutlineRenderer::tick);
         MinecraftForge.EVENT_BUS.addListener(OutlineRenderer::render);
         MinecraftForge.EVENT_BUS.addListener(BeltPreview::render);

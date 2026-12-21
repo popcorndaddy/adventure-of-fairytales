@@ -42,8 +42,9 @@ if MEDIEVAL:
             'turret_top': 'stone', 'band': 'iron'}
     MAPQ = {'band': 'brass', 'copper': 'copper', 'crystal': 'amethyst', 'plate': 'altar_top', 'rim': 'iron'}
     MAPF = {'back': 'stone', 'beam_side': 'wood', 'beam_top': 'wood', 'wall': 'stone'}
-def frame(t, scale=13, size=(1000, 720), centre=(24, 17, 8), yaw=22, pitch=16):
-    p = MO.pose(t)
+def frame(t, scale=13, size=(1000, 720), centre=(24, 17, 8), yaw=22, pitch=16, p=None, stack=0, ptime=None):
+    """stack: items already in the dome (drawn as a small pile with its count); ptime: time used for drifting things."""
+    p = p or MO.pose(t)
     s = Scene(R, scale, size, centre, yaw, pitch)
     arm, asm, frm, glass = (s.tex('aof_industry:block/' + n) for n in ('transfer_arm', 'assembler', 'assembler_frame')), None, None, None
     arm, asm, frm = [s.tex('aof_industry:block/' + n) for n in ('transfer_arm', 'assembler', 'assembler_frame')]
@@ -81,7 +82,7 @@ def frame(t, scale=13, size=(1000, 720), centre=(24, 17, 8), yaw=22, pitch=16):
     ring(s, Rx(70) @ Rz(a), C, 4.0, asm, Q('band')); ring(s, Rz(70) @ Rx(-a * 1.3), C, 3.2, asm, Q('rim'))
     box(s, (23.6, 6, 7.6), (24.4, 11, 8.4), arm, U('rod'))
     icons = [s.tex('aof_industry:item/' + n) for n in ('iron_plate', 'emberbrass_gear', 'emberbrass_plate')] + [s.tex('minecraft:item/redstone')]
-    if t < 31:
+    if p['pull'] > 0:
         pl = p['pull']
         for i, ic in enumerate(icons):
             ang = t * .1 + pl * 3 + i * math.pi / 2; r = 5.5 * (1 - pl); y = 10 + 5 * pl + .5 * math.sin(t * .2 + i)
@@ -101,7 +102,10 @@ def frame(t, scale=13, size=(1000, 720), centre=(24, 17, 8), yaw=22, pitch=16):
     if p['flash'] > 0: box(s, (-1.4, -2, -1.4), (1.4, 2, 1.4), asm, Q('crystal'), Ry(a), C, light=1.0)
     # dome end: base, pedestal, open glass dome, valve wheel
     box(s, (33, 4, 1), (47, 10, 15), arm, U('turret_side')); box(s, (36, 10, 4), (44, 11, 12), arm, U('turret_top'))
-    if p['there'] > 0: item(s, res, (40, 14, 8), 2.2 * p['there'], p['there_spin'])
+    if stack > 0 and p.get('stack', 1) > 0:                                # the dome's pile, shrinking into the swirl when sent home
+        k = p.get('stack', 1)
+        for j in range(min(3, stack)): item(s, res, (40 + (j - 1) * 1.1, 13 + j * .6, 8 - j * .4), 2.0 * k, 15 + j * 40)
+    if p['there'] > 0: item(s, res, (40, 15.2 if stack else 14, 8), 2.2 * p['there'], p['there_spin'])
     swirl(40, 14.5, 8, p['swirl_there'], p['wind_there'], -t * .35)
     cylinder(s, (40, 8), 3.8, 11, 19, glass, (0, 0, 16, 16), seg=10); box(s, (36, 19, 4), (44, 20.5, 12), arm, U('turret_top')); box(s, (39, 20.5, 7), (41, 22.5, 9), arm, U('band'))
     box(s, (40, 6, 16), (41, 7, 17), arm, U('rod')); ring(s, Rx(90), np.array([40.5, 7, 17.2]), 2.2, arm, U('cylinder'), seg=12, w=.8, t=.8)
