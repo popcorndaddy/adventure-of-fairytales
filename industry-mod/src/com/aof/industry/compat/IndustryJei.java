@@ -81,6 +81,7 @@ public final class IndustryJei implements IModPlugin {
         info(r, Registry.TRANSFER_ARM.get(), "jei.aof_industry.info.transfer_arm");
         info(r, Registry.ASSEMBLER.get(), "jei.aof_industry.info.assembler");
         info(r, Registry.STORAGE_BRIDGE.get(), "jei.aof_industry.info.storage_bridge");
+        info(r, Registry.SORTING_CRATE.get(), "jei.aof_industry.info.sorting_crate");
         info(r, Registry.ITEM_PIPE.get(), "jei.aof_industry.info.item_pipe");
         info(r, Registry.EMBER_BOILER.get(), "jei.aof_industry.info.boiler");
         info(r, Registry.HEAT_PIPE.get(), "jei.aof_industry.info.heat_pipe");

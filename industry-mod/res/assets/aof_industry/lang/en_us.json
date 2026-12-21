@@ -250,5 +250,10 @@
   "message.aof_industry.assembler.full": "Your Assembler's saved list is full",
   "message.aof_industry.assembler.saved": "Saved %s to your Assembler",
   "message.aof_industry.assembler.unsaved": "Took %s off your Assembler's list",
-  "gui.aof_industry.assembler.no_machine": "No machine that makes this is touching it"
+  "gui.aof_industry.assembler.no_machine": "No machine that makes this is touching it",
+  "block.aof_industry.sorting_crate": "Sorting Crate",
+  "jei.aof_industry.info.sorting_crate": "An import crate. Put things in and it sends them out through the item pipes and conveyor belts touching it, so they end up where your filters send them.\n\nTo fill it: right-click it with a backpack in your hand, place a backpack on top of it, or open it and put things in by hand. It never takes anything from your inventory.\n\nAnything nothing takes waits inside. A Leafy Traveler can use it as his inbox too.",
+  "message.aof_industry.crate.emptied": "Emptied %s items into the crate",
+  "message.aof_industry.crate.backpack_empty": "That backpack is empty",
+  "message.aof_industry.crate.full": "The crate is full"
 }

@@ -85,6 +85,15 @@ public class PipeTests {
         });
     }
 
+    @InGame(ticks = 300)
+    public static void theCrateSendsEverythingDownThePipe(GameTestHelper h) {
+        h.setBlock(A, Registry.SORTING_CRATE.get()); var crate = (Container) h.getBlockEntity(A);
+        Container b = box(h, B);
+        for (int x = 1; x < 5; x++) h.setBlock(new BlockPos(x, 2, 3), Registry.ITEM_PIPE.get());   // no end set by hand
+        crate.setItem(0, new ItemStack(Items.IRON_INGOT, 20)); crate.setItem(30, new ItemStack(Items.COAL, 5));
+        h.runAfterDelay(280, () -> { is(count(b, Items.IRON_INGOT) == 20 && count(b, Items.COAL) == 5 && crate.isEmpty(), "all sent on: " + count(b, Items.IRON_INGOT) + " iron, " + count(b, Items.COAL) + " coal"); h.succeed(); });
+    }
+
     @InGame(ticks = 100)
     public static void wrenchOnPipes(GameTestHelper h) {
         box(h, A); box(h, B); run(h); pipe(h, 1).setMode(Direction.WEST, SideMode.IMPORT);

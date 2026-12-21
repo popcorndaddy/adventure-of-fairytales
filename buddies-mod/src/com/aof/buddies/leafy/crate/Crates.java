@@ -28,12 +28,7 @@ public final class Crates {
     public static final RegistryObject<Block> CRATE = BLOCKS.register("sorting_crate", () -> new SortingCrateBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD).ignitedByLava()));
     public static final RegistryObject<Item> CRATE_ITEM = BuddiesMod.ITEMS.register("sorting_crate",
-            () -> new BlockItem(CRATE.get(), new Item.Properties()) {
-                @Override public void appendHoverText(net.minecraft.world.item.ItemStack st, @org.jetbrains.annotations.Nullable net.minecraft.world.level.Level l,
-                                                      java.util.List<net.minecraft.network.chat.Component> tip, net.minecraft.world.item.TooltipFlag f) {
-                    tip.add(net.minecraft.network.chat.Component.translatable("tooltip.aof_buddies.sorting_crate").withStyle(net.minecraft.ChatFormatting.GRAY));
-                }
-            });
+            () -> new BlockItem(CRATE.get(), new Item.Properties()));
     @SuppressWarnings("ConstantConditions")
     public static final RegistryObject<BlockEntityType<SortingCrateBlockEntity>> CRATE_BE = BLOCK_ENTITIES.register("sorting_crate",
             () -> BlockEntityType.Builder.of(SortingCrateBlockEntity::new, CRATE.get()).build(null));

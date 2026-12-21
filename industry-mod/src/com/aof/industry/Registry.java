@@ -142,6 +142,11 @@ public final class Registry {
             () -> BlockEntityType.Builder.of(com.aof.industry.assembler.AssemblerBlockEntity::new, ASSEMBLER.get()).build(null));
     public static final RegistryObject<MenuType<com.aof.industry.assembler.AssemblerMenu>> ASSEMBLER_MENU = MENUS.register("assembler",
             () -> IForgeMenuType.create(com.aof.industry.assembler.AssemblerMenu::client));
+    /** An import bus (owner, 21 Dec): empty a backpack into it and it sends everything out through touching pipes and belts. */
+    public static final RegistryObject<Block> SORTING_CRATE = block("sorting_crate", () -> new com.aof.industry.crate.SortingCrateBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD)));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.crate.SortingCrateBlockEntity>> SORTING_CRATE_BE = BLOCK_ENTITIES.register("sorting_crate",
+            () -> BlockEntityType.Builder.of(com.aof.industry.crate.SortingCrateBlockEntity::new, SORTING_CRATE.get()).build(null));
     /** Carries the Assembler's storage connection across a gap, like Sophisticated Storage's connector. */
     public static final RegistryObject<Block> STORAGE_BRIDGE = block("storage_bridge", () -> new Block(
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f, 3.0f).sound(SoundType.WOOD)));

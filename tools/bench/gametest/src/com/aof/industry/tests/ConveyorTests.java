@@ -138,6 +138,14 @@ public class ConveyorTests {
 
     /** Colten, 20 Dec: "will belts be able to run into pipes easily?" A belt into a pipe, the pipe into another belt, into a chest: no wrench. */
     @InGame(ticks = 500)
+    public static void theCrateFeedsABelt(GameTestHelper h) {
+        h.setBlock(at(0, 1, 2), Registry.SORTING_CRATE.get()); var crate = (Container) h.getBlockEntity(at(0, 1, 2));
+        belt(h, E, at(1, 1, 2), at(2, 1, 2), at(3, 1, 2)); chest(h, at(4, 1, 2));
+        crate.setItem(5, new ItemStack(Items.APPLE, 12));
+        h.runAfterDelay(380, () -> { is(in(h, at(4, 1, 2), Items.APPLE) == 12 && crate.isEmpty(), "the belt took them all to the chest: " + in(h, at(4, 1, 2), Items.APPLE)); h.succeed(); });
+    }
+
+    @InGame(ticks = 400)
     public static void beltToPipeToBelt(GameTestHelper h) {
         belt(h, S, at(2, 1, 0)); h.setBlock(at(2, 1, 1), Registry.ITEM_PIPE.get()); h.setBlock(at(2, 2, 1), Registry.ITEM_PIPE.get()); h.setBlock(at(2, 2, 2), Registry.ITEM_PIPE.get()); h.setBlock(at(2, 1, 2), Blocks.STONE); belt(h, S, at(2, 2, 3), at(2, 2, 4)); chest(h, at(2, 2, 5));
         belt(h, N, at(3, 2, 2));                                                                      // runs past the pipe: left alone

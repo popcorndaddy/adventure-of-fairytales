@@ -119,6 +119,7 @@ public class BuddiesMod {
             .icon(() -> new ItemStack(BUNNY_COURIER_SPAWN_EGG.get()))
             .displayItems((p, out) -> { ITEMS.getEntries().forEach(i -> {
                 if (i.getId().getPath().startsWith("emblem_")) return;
+                if (i.getId().getPath().equals("sorting_crate") && net.minecraftforge.fml.ModList.get().isLoaded("aof_industry")) return;   // it lives there now
                 out.accept(i.get()); });
                 out.accept(com.aof.buddies.stamp.Stamps.STAMP.get());
                 for (var c : net.minecraft.world.item.DyeColor.values()) out.accept(com.aof.buddies.stamp.InkItem.of(c, false));
@@ -197,15 +198,8 @@ public class BuddiesMod {
             e.enqueueWork(com.aof.buddies.leafy.LeafyBackpacks::register);
     }
 
-    /** Worlds made with the old standalone Gate Knight mod keep their knights and eggs; Storage and Industry's Sorting Crates
-     *  (removed there, owner 21 Dec) come back as Leafy's crate. */
+    /** Worlds made with the old standalone Gate Knight mod keep their knights and eggs. */
     private void remap(net.minecraftforge.registries.MissingMappingsEvent e) {
-        for (String c : new String[]{"sorting_crate", "iron_sorting_crate", "emberbrass_sorting_crate", "moonsilver_sorting_crate"}) {
-            for (var m : e.getMappings(ForgeRegistries.Keys.BLOCKS, "aof_industry")) if (m.getKey().getPath().equals(c)) m.remap(com.aof.buddies.leafy.crate.Crates.CRATE.get());
-            for (var m : e.getMappings(ForgeRegistries.Keys.ITEMS, "aof_industry")) if (m.getKey().getPath().equals(c)) m.remap(com.aof.buddies.leafy.crate.Crates.CRATE_ITEM.get());
-        }
-        for (var m : e.getMappings(ForgeRegistries.Keys.BLOCK_ENTITY_TYPES, "aof_industry"))
-            if (m.getKey().getPath().equals("sorting_crate")) m.remap(com.aof.buddies.leafy.crate.Crates.CRATE_BE.get());
         for (var m : e.getMappings(ForgeRegistries.Keys.ENTITY_TYPES, "aof_gateknight"))
             if (m.getKey().getPath().equals("gate_knight")) m.remap(GATE_KNIGHT.get());
         for (var m : e.getMappings(ForgeRegistries.Keys.ITEMS, "aof_gateknight"))
