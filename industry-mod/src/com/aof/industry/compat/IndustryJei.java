@@ -93,6 +93,8 @@ public final class IndustryJei implements IModPlugin {
         info(r, Registry.CONVEYOR.get(), "jei.aof_industry.info.conveyor");
         info(r, Registry.ITEM_FILTER.get(), "jei.aof_industry.info.item_filter");
         info(r, Registry.TRANSFER_ARM.get(), "jei.aof_industry.info.transfer_arm");
+        info(r, Registry.ASSEMBLER.get(), "jei.aof_industry.info.assembler");
+        info(r, Registry.STORAGE_BRIDGE.get(), "jei.aof_industry.info.storage_bridge");
         info(r, Registry.ITEM_PIPE.get(), "jei.aof_industry.info.item_pipe");
         info(r, Registry.EMBER_BOILER.get(), "jei.aof_industry.info.boiler");
         info(r, Registry.HEAT_PIPE.get(), "jei.aof_industry.info.heat_pipe");
@@ -182,6 +184,41 @@ public final class IndustryJei implements IModPlugin {
         NonNullList<Ingredient> list = NonNullList.create();
         for (Ingredient i : in) list.add(i);
         return new ShapelessRecipe(new ResourceLocation("aof_industry", "jei/" + id), "", CraftingBookCategory.MISC, result, list);
+    }
+
+    /** The Assembler: JEI's transfer button picks the recipe, items dragged from JEI fill its ghost grid, its arrow opens the
+     *  crafting recipes (spec: "Recipes come from JEI"). */
+    @Override public void registerRecipeTransferHandlers(mezz.jei.api.registration.IRecipeTransferRegistration r) {
+        r.addRecipeTransferHandler(new mezz.jei.api.recipe.transfer.IRecipeTransferHandler<com.aof.industry.assembler.AssemblerMenu, CraftingRecipe>() {
+            @Override public Class<? extends com.aof.industry.assembler.AssemblerMenu> getContainerClass() { return com.aof.industry.assembler.AssemblerMenu.class; }
+            @Override public java.util.Optional<net.minecraft.world.inventory.MenuType<com.aof.industry.assembler.AssemblerMenu>> getMenuType() { return java.util.Optional.of(Registry.ASSEMBLER_MENU.get()); }
+            @Override public RecipeType<CraftingRecipe> getRecipeType() { return RecipeTypes.CRAFTING; }
+            @Override public mezz.jei.api.recipe.transfer.IRecipeTransferError transferRecipe(com.aof.industry.assembler.AssemblerMenu m, CraftingRecipe recipe, IRecipeSlotsView slots,
+                                                                                         net.minecraft.world.entity.player.Player p, boolean max, boolean doIt) {
+                if (recipe.isSpecial()) return r.getTransferHelper().createUserErrorWithTooltip(Component.translatable("jei.aof_industry.assembler.special"));
+                if (doIt) com.aof.industry.Net.toServer(new com.aof.industry.Net.AssemblerPick(m.containerId, recipe.getId()));
+                return null;
+            }
+        }, RecipeTypes.CRAFTING);
+    }
+    @Override public void registerGuiHandlers(mezz.jei.api.registration.IGuiHandlerRegistration r) {
+        r.addRecipeClickArea(com.aof.industry.client.AssemblerScreen.class, 88 + 58, 30 + 20, 22, 14, RecipeTypes.CRAFTING);
+        r.addGhostIngredientHandler(com.aof.industry.client.AssemblerScreen.class, new mezz.jei.api.gui.handlers.IGhostIngredientHandler<com.aof.industry.client.AssemblerScreen>() {
+            @Override public <I> List<Target<I>> getTargetsTyped(com.aof.industry.client.AssemblerScreen screen, mezz.jei.api.ingredients.ITypedIngredient<I> ing, boolean doStart) {
+                if (!(ing.getIngredient() instanceof ItemStack)) return List.of();
+                List<Target<I>> out = new ArrayList<>();
+                var cells = screen.ghostCells();
+                for (int i = 0; i < cells.size(); i++) {
+                    int cell = i; var area = cells.get(i);
+                    out.add(new Target<I>() {
+                        @Override public net.minecraft.client.renderer.Rect2i getArea() { return area; }
+                        @Override public void accept(I item) { screen.dropGhost(cell, (ItemStack) item); }
+                    });
+                }
+                return out;
+            }
+            @Override public void onComplete() {}
+        });
     }
 
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration r) {

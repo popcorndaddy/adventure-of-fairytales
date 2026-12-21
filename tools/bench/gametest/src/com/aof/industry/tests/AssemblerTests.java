@@ -100,4 +100,31 @@ public final class AssemblerTests {
             h.succeed();
         });
     }
+
+    @InGame(ticks = 240)
+    public static void theScreenPlansSavesAndStarts(GameTestHelper h) {
+        var a = place(h);
+        var c = chest(h, FRONT, new ItemStack(Items.OAK_LOG, 1));
+        var player = h.makeMockPlayer();
+        var m = new com.aof.industry.assembler.AssemblerMenu(1, player.getInventory(), a);
+        h.runAfterDelay(2, () -> {
+            m.pick(new net.minecraft.resources.ResourceLocation("minecraft:torch"));
+            var v = m.view();
+            is(v.result().is(Items.TORCH) && !v.canMake(), "torch picked, can't start without coal");
+            is(v.plan().get(0).kind() == com.aof.industry.assembler.AssemblerMenu.Cell.MISSING && v.plan().get(0).item().is(Items.COAL), "missing coal listed first: " + v.plan());
+            is(v.plan().stream().anyMatch(l -> l.kind() == com.aof.industry.assembler.AssemblerMenu.Cell.NEED && l.item().is(Items.STICK)), "sticks to be made first");
+            m.clickMenuButton(player, com.aof.industry.assembler.AssemblerMenu.SAVE);
+            is(a.saved().size() == 1 && m.view().isSaved(), "saved");
+            c.setItem(1, new ItemStack(Items.COAL));
+        });
+        h.runAfterDelay(6, () -> {
+            is(m.view().canMake(), "with coal it can start: " + m.view().plan());
+            m.clickMenuButton(player, com.aof.industry.assembler.AssemblerMenu.MAKE);
+        });
+        h.runAfterDelay(220, () -> {
+            is(c.countItem(Items.TORCH) == 4, "Start made 4 torches: " + c.countItem(Items.TORCH));
+            is(a.saveWithoutMetadata().getList("Saved", 8).size() == 1, "the saved recipe is kept");
+            h.succeed();
+        });
+    }
 }

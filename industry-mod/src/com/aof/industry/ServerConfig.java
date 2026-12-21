@@ -36,7 +36,7 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.IntValue PIPE_LENGTH;
     public static final ForgeConfigSpec.BooleanValue CONVEYOR_RIDERS;
     public static final ForgeConfigSpec.DoubleValue STILL_WATER;
-    public static final ForgeConfigSpec.IntValue ASSEMBLER_RANGE;
+    public static final ForgeConfigSpec.IntValue ASSEMBLER_RANGE, ASSEMBLER_SAVED;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -49,6 +49,8 @@ public final class ServerConfig {
         b.push("assembler");
         ASSEMBLER_RANGE = b.comment("How far (in blocks, each way) the Assembler's storage can reach through touching storage and Storage Bridges.")
                 .defineInRange("storageRange", 16, 1, 64);
+        ASSEMBLER_SAVED = b.comment("How many recipes each Assembler can save.")
+                .defineInRange("savedRecipes", 20, 0, 64);
         b.pop();
         b.push("seasoning");
         SEASONING = b.comment("Machines wear in: they count what they make and get a little faster at set milestones.")

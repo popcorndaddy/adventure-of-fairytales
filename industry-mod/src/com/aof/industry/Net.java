@@ -19,13 +19,17 @@ import java.util.function.Supplier;
 /** The mod's own messages between the game and the server. */
 public final class Net {
     private Net() {}
-    private static final String VERSION = "1";
+    private static final String VERSION = "2";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(new ResourceLocation(Industry.MODID, "main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
     static void init() {
         CHANNEL.registerMessage(0, Watch.class, Watch::write, Watch::new, Watch::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(1, Take.class, Take::write, Take::new, Take::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(2, Items.class, Items::write, Items::new, Items::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(3, AssemblerView.class, AssemblerView::write, AssemblerView::new, AssemblerView::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(4, AssemblerPick.class, AssemblerPick::write, AssemblerPick::new, AssemblerPick::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(5, AssemblerGhost.class, AssemblerGhost::write, AssemblerGhost::new, AssemblerGhost::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(6, AssemblerDone.class, AssemblerDone::write, AssemblerDone::new, AssemblerDone::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
     public static void toServer(Object m) { CHANNEL.sendToServer(m); }
     public static void to(ServerPlayer p, Object m) { CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), m); }
@@ -69,6 +73,48 @@ public final class Net {
         }
         void handle(Supplier<NetworkEvent.Context> c) {
             c.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.aof.industry.client.CrateScreen.found(menu, found)));
+            c.get().setPacketHandled(true);
+        }
+    }
+
+    private static com.aof.industry.assembler.AssemblerMenu assembler(Supplier<NetworkEvent.Context> c, int id) {
+        ServerPlayer p = c.get().getSender();
+        return p != null && p.containerMenu instanceof com.aof.industry.assembler.AssemblerMenu m && m.containerId == id && m.stillValid(p) && !p.isSpectator() ? m : null;
+    }
+
+    /** Assembler: the plan and everything else its screen shows. */
+    public record AssemblerView(int menu, com.aof.industry.assembler.AssemblerMenu.View view) {
+        AssemblerView(FriendlyByteBuf b) { this(b.readVarInt(), com.aof.industry.assembler.AssemblerMenu.View.read(b)); }
+        void write(FriendlyByteBuf b) { b.writeVarInt(menu); view.write(b); }
+        void handle(Supplier<NetworkEvent.Context> c) {
+            c.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.aof.industry.client.AssemblerScreen.view(menu, view)));
+            c.get().setPacketHandled(true);
+        }
+    }
+    /** Assembler: a recipe sent over from JEI's transfer button. */
+    public record AssemblerPick(int menu, ResourceLocation recipe) {
+        AssemblerPick(FriendlyByteBuf b) { this(b.readVarInt(), b.readResourceLocation()); }
+        void write(FriendlyByteBuf b) { b.writeVarInt(menu); b.writeResourceLocation(recipe); }
+        void handle(Supplier<NetworkEvent.Context> c) {
+            c.get().enqueueWork(() -> { var m = Net.assembler(c, menu); if (m != null) m.pick(recipe); });
+            c.get().setPacketHandled(true);
+        }
+    }
+    /** Assembler: an item put in (or taken out of, when empty) a cell of the ghost grid. */
+    public record AssemblerGhost(int menu, int cell, ItemStack item) {
+        AssemblerGhost(FriendlyByteBuf b) { this(b.readVarInt(), b.readByte(), b.readItem()); }
+        void write(FriendlyByteBuf b) { b.writeVarInt(menu); b.writeByte(cell); b.writeItem(item); }
+        void handle(Supplier<NetworkEvent.Context> c) {
+            c.get().enqueueWork(() -> { var m = Net.assembler(c, menu); if (m != null) m.setGhost(cell, item); });
+            c.get().setPacketHandled(true);
+        }
+    }
+    /** Assembler: a job is done (the pop-up). */
+    public record AssemblerDone(ItemStack item, int count) {
+        AssemblerDone(FriendlyByteBuf b) { this(b.readItem(), b.readVarInt()); }
+        void write(FriendlyByteBuf b) { b.writeItem(item); b.writeVarInt(count); }
+        void handle(Supplier<NetworkEvent.Context> c) {
+            c.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.aof.industry.client.AssemblerToast.show(item, count)));
             c.get().setPacketHandled(true);
         }
     }

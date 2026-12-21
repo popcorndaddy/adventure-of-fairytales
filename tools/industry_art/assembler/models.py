@@ -98,4 +98,11 @@ if __name__ == "__main__":
     for name, els in (("assembler_bottom", bottom), ("assembler_top", top)):
         json.dump({"parent": "minecraft:block/block", "textures": T, "elements": els, "render_type": "minecraft:cutout"}, open(f"{out}/{name}.json", "w"))
     json.dump({"textures": {"particle": "aof_industry:block/assembler_medieval"}}, open(f"{out}/assembler_part.json", "w"))
+    # the item: the whole machine in one model (shifted so it fits Minecraft's -16..32 limit), shrunk for slots and hands
+    whole = [element(lo, hi, reg, glow, dict(faces), rot, (16, 7, 0)) for lo, hi, reg, glow, faces, rot in ELS]
+    small = lambda k, rx=30, ry=225, ty=-1.2: {"rotation": [rx, ry, 0], "translation": [0, ty, 0], "scale": [k, k, k]}
+    json.dump({"parent": "minecraft:block/block", "textures": T, "elements": whole, "display": {
+        "gui": small(.27, 30, 225, -.7), "ground": small(.14, 0, 0, 1), "fixed": small(.33, 0, 180, -1),
+        "thirdperson_righthand": small(.13, 75, 225, 1), "firstperson_righthand": small(.16, 0, 225, 1),
+        "firstperson_lefthand": small(.16, 0, 45, 1), "head": small(.3, 0, 180, 4)}}, open(f"{out}/../item/assembler.json", "w"))
     print(len(bottom), "bottom elements,", len(top), "top elements")

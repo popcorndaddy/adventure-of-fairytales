@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GAG",
+    "PCP",
+    "KSK"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "P": {
+      "tag": "forge:plates/moonsilver"
+    },
+    "C": {
+      "item": "minecraft:crafting_table"
+    },
+    "K": {
+      "item": "minecraft:mossy_stone_bricks"
+    },
+    "S": {
+      "tag": "forge:gears/steel"
+    }
+  },
+  "result": {
+    "item": "aof_industry:assembler"
+  }
+}

@@ -40,14 +40,15 @@ import java.util.UUID;
  * storage"). Only plain items (no enchantments, damage or other data) are ever used as ingredients, so it never eats a
  * player's gear.
  */
-public class AssemblerBlockEntity extends BlockEntity {
+public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.world.MenuProvider {
     public static final int FIRST = 80, REPEAT = 20, SEND = 30, QUEUE = 8;
     /** When in a craft the items actually combine (the crystal's flash, motion.py 30-34). */
     public static final float FLASH = 30f / 80f;
     public enum State { IDLE, CRAFTING, WAITING, SENDING }
-    public record Request(Item item, int amount, UUID who) {}
+    public record Request(Item item, int amount, ResourceLocation recipe, UUID who) {}
 
     private UUID owner;
+    private final List<ResourceLocation> saved = new ArrayList<>();
     private final ArrayDeque<Request> queue = new ArrayDeque<>();
     private Request job;
     private int made;                                   // of the job's item, so far
@@ -60,7 +61,7 @@ public class AssemblerBlockEntity extends BlockEntity {
     private State state = State.IDLE;
     private int tick, length = FIRST, wait;
     private ItemStack showing = ItemStack.EMPTY;        // what the current craft makes, for the chamber
-    private StorageNet net; private int netAge = 1000;
+    private StorageNet reach; private int reachAge = 1000;
     private List<ItemStack> ingredients = List.of();   // the current craft's items, for the draw-in
     // client
     public int prevTick;
@@ -93,8 +94,8 @@ public class AssemblerBlockEntity extends BlockEntity {
 
     /** The storage it reaches, looked for again at most every 2 seconds. */
     public StorageNet storage() {
-        if (net == null || netAge > 40) { net = StorageNet.find(level, worldPosition, front()); netAge = 0; }
-        return net;
+        if (reach == null || reachAge > 40) { reach = StorageNet.find(level, worldPosition, front()); reachAge = 0; }
+        return reach;
     }
     /** What storage holds that may be used, plus parts waiting inside. */
     public Map<Item, Long> stock() {
@@ -106,12 +107,36 @@ public class AssemblerBlockEntity extends BlockEntity {
     static boolean plain(ItemStack s) { return !s.isEmpty() && !s.hasTag(); }
 
     /** Plans a request now, for the screen's Have / Need / Missing grid. */
-    public Planner.Plan<Item> preview(Item item, int amount) { return new Planner<>(CraftBook.of(level)).plan(stock(), item, amount); }
+    public Planner.Plan<Item> preview(Item item, int amount, ResourceLocation recipe) { return planner(item, recipe).plan(stock(), item, amount); }
+    /** A planner that tries the recipe the player picked first for the item itself (any recipe for the parts). */
+    private Planner<Item> planner(Item target, ResourceLocation recipe) {
+        CraftBook book = CraftBook.of(level);
+        return new Planner<>(k -> {
+            List<Planner.Recipe<Item>> all = book.making(k);
+            if (k != target || recipe == null) return all;
+            List<Planner.Recipe<Item>> out = new ArrayList<>();
+            for (var r : all) if (((CraftBook.Grid) r.handle()).recipe().getId().equals(recipe)) out.add(0, r); else out.add(r);
+            return out;
+        });
+    }
+
+    // saved recipes (up to the server setting; spec: 20)
+    public List<ResourceLocation> saved() { return List.copyOf(saved); }
+    public int savedMost() { return com.aof.industry.ServerConfig.ASSEMBLER_SAVED.get(); }
+    public void toggleSaved(ResourceLocation id) {
+        if (!saved.remove(id) && saved.size() < savedMost()) saved.add(id);
+        setChanged();
+    }
+    public void forgetSaved(int i) { if (i >= 0 && i < saved.size()) { saved.remove(i); setChanged(); } }
+
+    @Override public net.minecraft.network.chat.Component getDisplayName() { return net.minecraft.network.chat.Component.translatable("block.aof_industry.assembler"); }
+    @Override public net.minecraft.world.inventory.AbstractContainerMenu createMenu(int id, net.minecraft.world.entity.player.Inventory inv, Player p) { return new AssemblerMenu(id, inv, this); }
 
     /** Adds a request; false if the queue is full or nothing makes it. */
-    public boolean request(Item item, int amount, Player who) {
+    public boolean request(Item item, int amount, Player who) { return request(item, amount, null, who); }
+    public boolean request(Item item, int amount, ResourceLocation recipe, Player who) {
         if (queue.size() >= QUEUE || amount <= 0 || !CraftBook.of(level).canMake(item)) return false;
-        queue.add(new Request(item, Math.min(amount, 64 * 27), who.getUUID()));
+        queue.add(new Request(item, Math.min(amount, AssemblerMenu.MOST), recipe, who.getUUID()));
         setChanged(); sync(); return true;
     }
     public void cancel() {
@@ -120,7 +145,7 @@ public class AssemblerBlockEntity extends BlockEntity {
         setChanged(); sync();
     }
 
-    public static void serverTick(Level l, BlockPos pos, BlockState s, AssemblerBlockEntity be) { be.netAge++; be.work(); }
+    public static void serverTick(Level l, BlockPos pos, BlockState s, AssemblerBlockEntity be) { be.reachAge++; be.work(); }
     public static void clientTick(Level l, BlockPos pos, BlockState s, AssemblerBlockEntity be) {
         be.prevTick = be.tick;
         be.tick++;                                                           // idle too: the bob and slow turn keep going
@@ -164,8 +189,8 @@ public class AssemblerBlockEntity extends BlockEntity {
     }
     /** Plans what's left of the job against what's there now. */
     private void replan() {
-        net = null;
-        plan = new Planner<>(CraftBook.of(level)).plan(stock(), job.item(), job.amount() - made);
+        reach = null;
+        plan = planner(job.item(), job.recipe()).plan(stock(), job.item(), job.amount() - made);
         stepAt = 0; timesDone = 0;
         if (!plan.ok()) { missing = plan.missing(); state = State.WAITING; wait = 0; showing = ItemStack.EMPTY; }
         else { missing = new LinkedHashMap<>(); begin(); }
@@ -233,7 +258,10 @@ public class AssemblerBlockEntity extends BlockEntity {
     }
 
     private void finish() {
+        int n = domeCount; Item what = domeItem;
         sendHome();
+        ServerPlayer who = job.who() == null || level.getServer() == null ? null : level.getServer().getPlayerList().getPlayer(job.who());
+        if (who != null) com.aof.industry.Net.to(who, new com.aof.industry.Net.AssemblerDone(new ItemStack(what), n));
         job = null; plan = null; state = State.IDLE; tick = 0; showing = ItemStack.EMPTY; repeat = false;
         setChanged(); sync();
     }
@@ -266,6 +294,7 @@ public class AssemblerBlockEntity extends BlockEntity {
         for (Request r : queue) q.add(req(r));
         t.put("Queue", q);
         t.putInt("Made", made);
+        ListTag sv = new ListTag(); for (ResourceLocation id : saved) sv.add(net.minecraft.nbt.StringTag.valueOf(id.toString())); t.put("Saved", sv);
         ListTag h = new ListTag(); for (ItemStack s : held) h.add(s.save(new CompoundTag())); t.put("Held", h);
         t.putString("Dome", BuiltInRegistries.ITEM.getKey(domeItem).toString()); t.putInt("DomeCount", domeCount);
     }
@@ -277,6 +306,7 @@ public class AssemblerBlockEntity extends BlockEntity {
         held.clear(); for (Tag e : t.getList("Held", Tag.TAG_COMPOUND)) held.add(ItemStack.of((CompoundTag) e));
         domeItem = BuiltInRegistries.ITEM.get(new ResourceLocation(t.getString("Dome"))); domeCount = t.getInt("DomeCount");
         made = t.getInt("Made");
+        saved.clear(); for (Tag e : t.getList("Saved", Tag.TAG_STRING)) { ResourceLocation id = ResourceLocation.tryParse(e.getAsString()); if (id != null) saved.add(id); }
         if (made > 0 && !queue.isEmpty()) {                                // carry on the job that was running
             Request r = queue.poll(); job = r; repeat = true; state = State.WAITING; wait = 39;
         }
@@ -284,12 +314,13 @@ public class AssemblerBlockEntity extends BlockEntity {
     private static CompoundTag req(Request r) {
         CompoundTag c = new CompoundTag();
         c.putString("Item", BuiltInRegistries.ITEM.getKey(r.item()).toString()); c.putInt("Amount", r.amount());
+        if (r.recipe() != null) c.putString("Recipe", r.recipe().toString());
         if (r.who() != null) c.putUUID("Who", r.who());
         return c;
     }
     private static Request req(CompoundTag c) {
         Item i = BuiltInRegistries.ITEM.get(new ResourceLocation(c.getString("Item")));
-        return i == Items.AIR ? null : new Request(i, c.getInt("Amount"), c.hasUUID("Who") ? c.getUUID("Who") : null);
+        return i == Items.AIR ? null : new Request(i, c.getInt("Amount"), c.contains("Recipe") ? ResourceLocation.tryParse(c.getString("Recipe")) : null, c.hasUUID("Who") ? c.getUUID("Who") : null);
     }
 
     private CompoundTag syncTag() {
@@ -319,6 +350,5 @@ public class AssemblerBlockEntity extends BlockEntity {
     /** The moving parts reach the whole structure and its smoke. */
     @Override public net.minecraft.world.phys.AABB getRenderBoundingBox() { return new net.minecraft.world.phys.AABB(worldPosition).inflate(2, 0, 2).expandTowards(0, 2.5, 0); }
 
-    /** Opens the Assembler's screen (written with the screen step). */
-    public void open(ServerPlayer p) {}
+    public void open(ServerPlayer p) { net.minecraftforge.network.NetworkHooks.openScreen(p, this, worldPosition); }
 }
