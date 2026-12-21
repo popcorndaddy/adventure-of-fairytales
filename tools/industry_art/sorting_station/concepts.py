@@ -123,6 +123,12 @@ B4_PARTS = [p for p in B3_PARTS if not (isinstance(p[2], dict) and p[2].get('nor
             ((11.2, 12, 3.2), (20.8, 12.8, 12.8), 'brass'), ((11.2, 19, 3.2), (20.8, 19.8, 12.8), 'brass'),
             ((10.6, 8, 2.6), (21.4, 8.6, 13.4), {'north': 'altar_top', 'east': 'altar_top', 'west': 'altar_top', 'south': 'altar_top'}),
             ((10.6, 24, 2.6), (21.4, 24.6, 13.4), {'north': 'altar_top', 'east': 'altar_top', 'west': 'altar_top', 'south': 'altar_top'})]
+# B5 (owner 16:56): B3 with B2's gold caps on the side shoulders; the centre column stays empty and clean; all three orbs
+B5_PARTS = [p for p in B3_PARTS if p[2] != 'amethyst' or p[0][1] > 20] + [
+            ((0.5, 15, 1.5), (10.5, 16, 14.5), 'brass'), ((21.5, 15, 1.5), (31.5, 16, 14.5), 'brass'),
+            ((4, 16, 6), (7, 19, 9), 'amethyst'), ((25, 16, 6), (28, 19, 9), 'amethyst')]
+if len(sys.argv) > 4 and sys.argv[4] == 'b5':
+    render(B5_PARTS, 'B5  B3 with gold shoulder caps').save(OUT)
 if len(sys.argv) > 4 and sys.argv[4] == 'b4':
     render(B4_PARTS, 'B4  B3 with gold shelves').save(OUT)
 if len(sys.argv) > 4 and sys.argv[4] == 'round2':
