@@ -1,0 +1,11 @@
+{
+  "blocks": [
+    "minecraft:furnace"
+  ],
+  "recipe_types": [
+    "minecraft:smelting"
+  ],
+  "input": "up",
+  "output": "down",
+  "fuel": "north"
+}

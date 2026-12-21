@@ -1,0 +1,11 @@
+{
+  "mod": "create",
+  "blocks": [
+    "create:millstone"
+  ],
+  "recipe_types": [
+    "create:milling"
+  ],
+  "input": "any",
+  "output": "any"
+}

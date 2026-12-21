@@ -1,0 +1,11 @@
+{
+  "blocks": [
+    "aof_industry:alloy_crucible"
+  ],
+  "recipe_types": [
+    "aof_industry:alloying"
+  ],
+  "input": "up",
+  "output": "down",
+  "fuel": "north"
+}

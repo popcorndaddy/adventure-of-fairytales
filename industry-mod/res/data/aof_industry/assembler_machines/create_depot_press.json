@@ -1,0 +1,12 @@
+{
+  "mod": "create",
+  "blocks": [
+    "create:depot"
+  ],
+  "above": "create:mechanical_press",
+  "recipe_types": [
+    "create:pressing"
+  ],
+  "input": "any",
+  "output": "any"
+}

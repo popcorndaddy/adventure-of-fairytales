@@ -1,0 +1,11 @@
+{
+  "blocks": [
+    "minecraft:smoker"
+  ],
+  "recipe_types": [
+    "minecraft:smoking"
+  ],
+  "input": "up",
+  "output": "down",
+  "fuel": "north"
+}

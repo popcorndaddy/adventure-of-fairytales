@@ -249,7 +249,7 @@
   "jei.aof_industry.info.transfer_arm": "Moves items one at a time from the block behind it to the block in front, with no power needed. It faces the way you look when you place it.\n\nWorks with chests, machines, crates, conveyors and pipes. With open air in front, it sets items down on the ground. It waits when the front is full.\n\nClip on an Item Filter to choose what it moves. A redstone signal stops it.",
   "block.aof_industry.assembler": "Assembler",
   "block.aof_industry.storage_bridge": "Storage Bridge",
-  "jei.aof_industry.info.assembler": "Crafts things for you from your storage. It is three blocks long and two tall, and the whole machine is placed at once.\n\nIt uses any storage touching it: chests, barrels, crates and storage from other mods. Storage touching that storage joins too, up to 16 blocks away. A Storage Bridge carries the connection across a gap.\n\nPick a recipe with JEI's + button, choose how many, and press Start. It plans the whole job first, makes any parts it needs on the way, and shows what's missing. Finished items gather in the glass dome, then go into your storage.\n\nIt never uses items that are enchanted, damaged or named.",
+  "jei.aof_industry.info.assembler": "Crafts things for you from your storage. It is three blocks long and two tall, and the whole machine is placed at once.\n\nIt uses any storage touching it: chests, barrels, crates and storage from other mods. Storage touching that storage joins too, up to 16 blocks away. A Storage Bridge carries the connection across a gap.\n\nPick a recipe with JEI's + button, choose how many, and press Start. It plans the whole job first, makes any parts it needs on the way, and shows what's missing. Finished items gather in the glass dome, then go into your storage.\n\nMachines touching it or its storage help too: furnaces, our machines, and Create's depot under a press, basin under a mixer or press, and millstone. It loads them, keeps their fires going with fuel from storage, and collects what they make.\n\nIt never uses items that are enchanted, damaged or named.",
   "jei.aof_industry.info.storage_bridge": "Carries an Assembler's storage connection across a gap, like a doorway or a walkway. It holds nothing itself.\n\nSophisticated Storage's Storage Connectors work the same way.",
   "jei.aof_industry.assembler.special": "This recipe can't be made automatically",
   "gui.aof_industry.assembler.saved_label": "Saved",
@@ -271,5 +271,10 @@
   "gui.aof_industry.assembler.saved_hint": "Click to pick. Right-click to forget.",
   "gui.aof_industry.assembler.ghost_hint": "Drag an item here from JEI, or click with it in your hand. Right-click to clear.",
   "toast.aof_industry.assembler.title": "Assembler",
-  "toast.aof_industry.assembler.made": "Made %s %s"
+  "toast.aof_industry.assembler.made": "Made %s %s",
+  "gui.aof_industry.assembler.no_fuel": "No fuel in storage for its machines",
+  "gui.aof_industry.assembler.stuck": "The %s isn't working",
+  "gui.aof_industry.assembler.machines": "Machines",
+  "gui.aof_industry.assembler.joined": "%s touching",
+  "gui.aof_industry.assembler.no_machines": "None touching"
 }

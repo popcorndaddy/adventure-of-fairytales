@@ -47,8 +47,8 @@ public class AssemblerMenu extends AbstractContainerMenu {
     public enum Cell { MISSING, NEED, HAVE }
     public record Line(Cell kind, ItemStack item, long count) {}
     public record View(ResourceLocation recipe, ItemStack result, List<ItemStack> ghost, int amount, List<ResourceLocation> savedIds, List<ItemStack> saved,
-                       int savedMost, boolean isSaved, List<Line> plan, boolean canMake, Component status, boolean busy, boolean warn) {
-        public static final View EMPTY = new View(null, ItemStack.EMPTY, List.of(), 1, List.of(), List.of(), 20, false, List.of(), false, Component.empty(), false, false);
+                       int savedMost, boolean isSaved, List<Line> plan, boolean canMake, Component status, boolean busy, boolean warn, List<ItemStack> machines) {
+        public static final View EMPTY = new View(null, ItemStack.EMPTY, List.of(), 1, List.of(), List.of(), 20, false, List.of(), false, Component.empty(), false, false, List.of());
         public void write(FriendlyByteBuf b) {
             b.writeBoolean(recipe != null); if (recipe != null) b.writeResourceLocation(recipe);
             b.writeItem(result); b.writeVarInt(ghost.size()); for (ItemStack s : ghost) b.writeItem(s);
@@ -56,6 +56,7 @@ public class AssemblerMenu extends AbstractContainerMenu {
             b.writeVarInt(savedMost); b.writeBoolean(isSaved);
             b.writeVarInt(plan.size()); for (Line l : plan) { b.writeByte(l.kind.ordinal()); b.writeItem(l.item); b.writeVarLong(l.count); }
             b.writeBoolean(canMake); b.writeComponent(status); b.writeBoolean(busy); b.writeBoolean(warn);
+            b.writeVarInt(machines.size()); for (ItemStack m : machines) b.writeItem(m);
         }
         public static View read(FriendlyByteBuf b) {
             ResourceLocation r = b.readBoolean() ? b.readResourceLocation() : null;
@@ -64,7 +65,9 @@ public class AssemblerMenu extends AbstractContainerMenu {
             for (int i = b.readVarInt(); i > 0; i--) { ids.add(b.readResourceLocation()); sv.add(b.readItem()); }
             int most = b.readVarInt(); boolean isSaved = b.readBoolean();
             List<Line> plan = new ArrayList<>(); for (int i = b.readVarInt(); i > 0; i--) plan.add(new Line(Cell.values()[b.readByte()], b.readItem(), b.readVarLong()));
-            return new View(r, res, g, amount, ids, sv, most, isSaved, plan, b.readBoolean(), b.readComponent(), b.readBoolean(), b.readBoolean());
+            boolean can = b.readBoolean(); Component st = b.readComponent(); boolean busy = b.readBoolean(), warn = b.readBoolean();
+            List<ItemStack> mach = new ArrayList<>(); for (int i = b.readVarInt(); i > 0; i--) mach.add(b.readItem());
+            return new View(r, res, g, amount, ids, sv, most, isSaved, plan, can, st, busy, warn, mach);
         }
     }
 
@@ -170,6 +173,10 @@ public class AssemblerMenu extends AbstractContainerMenu {
         if (busy && be.state() == AssemblerBlockEntity.State.WAITING && !be.missing().isEmpty()) {
             var first = be.missing().entrySet().iterator().next();
             status = Component.translatable("gui.aof_industry.assembler.waiting", first.getValue(), new ItemStack(first.getKey()).getHoverName()); warn = true;
+        } else if (busy && be.state() == AssemblerBlockEntity.State.MACHINE && be.missing().containsKey(net.minecraft.world.item.Items.COAL)) {
+            status = Component.translatable("gui.aof_industry.assembler.no_fuel"); warn = true;
+        } else if (busy && !be.stuck().isEmpty()) {
+            status = Component.translatable("gui.aof_industry.assembler.stuck", be.stuck().getHoverName()); warn = true;
         } else if (busy) {
             status = Component.translatable("gui.aof_industry.assembler.making", Math.min(be.made(), be.job().amount()), be.job().amount(), new ItemStack(be.job().item()).getHoverName());
             if (!be.queue().isEmpty()) status = Component.translatable("gui.aof_industry.assembler.queued", status, be.queue().size());
@@ -177,6 +184,17 @@ public class AssemblerMenu extends AbstractContainerMenu {
         else if (be.storage().size() == 0) { status = Component.translatable("gui.aof_industry.assembler.no_storage"); warn = true; }
         else status = Component.empty();
         return new View(recipe, result, List.of(ghost), amount, ids, saved, be.savedMost(), recipe != null && be.saved().contains(recipe),
-                lines, can && be.queue().size() < AssemblerBlockEntity.QUEUE, status, busy, warn);
+                lines, can && be.queue().size() < AssemblerBlockEntity.QUEUE, status, busy, warn, machines());
+    }
+    /** The touching machines grouped by block: one icon each, its count as the stack size (spec: grouped by kind). */
+    private List<ItemStack> machines() {
+        List<ItemStack> out = new ArrayList<>();
+        for (MachineBook.Machine m : be.storage().machines()) {
+            ItemStack icon = new ItemStack(be.getLevel().getBlockState(m.pos()).getBlock());
+            if (icon.isEmpty()) continue;
+            ItemStack had = out.stream().filter(o -> ItemStack.isSameItem(o, icon)).findFirst().orElse(null);
+            if (had != null) had.grow(1); else out.add(icon);
+        }
+        return out;
     }
 }

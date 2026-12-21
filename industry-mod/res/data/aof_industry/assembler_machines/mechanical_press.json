@@ -1,0 +1,14 @@
+{
+  "blocks": [
+    "aof_industry:mechanical_press",
+    "aof_industry:iron_mechanical_press",
+    "aof_industry:emberbrass_mechanical_press",
+    "aof_industry:moonsilver_mechanical_press"
+  ],
+  "recipe_types": [
+    "aof_industry:pressing"
+  ],
+  "input": "up",
+  "output": "down",
+  "fuel": "north"
+}

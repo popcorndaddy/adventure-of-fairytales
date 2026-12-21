@@ -1,0 +1,11 @@
+{
+  "blocks": [
+    "minecraft:blast_furnace"
+  ],
+  "recipe_types": [
+    "minecraft:blasting"
+  ],
+  "input": "up",
+  "output": "down",
+  "fuel": "north"
+}

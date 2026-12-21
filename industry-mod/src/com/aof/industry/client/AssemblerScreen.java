@@ -18,13 +18,13 @@ import java.util.List;
 /**
  * The Assembler's screen, drawn to the approved mock-up (tools/industry_art/assembler/screen.py, owner 20 Dec 19:41-19:44): saved
  * recipes on the left, the recipe as a ghost grid with its result, how many to make, and below it the plan as Have / Need /
- * Missing cells (missing first, in red). Machines join in a later part, so their row isn't shown yet.
+ * Missing cells (missing first, in red). Machines touching it are shown grouped by kind, one icon and a count each.
  */
 public final class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu> {
-    static final int W = 256, H = 270;
-    private static final int GX = 88, GY = 30, PX = 7, PY = 140, CW = 77, CH = 22, COLS = 3, ROWS = 4;
+    static final int W = 256, H = 296;
+    private static final int GX = 88, GY = 30, PX = 7, PY = 176, MY = 150, SHOWN = 10, CW = 77, CH = 22, COLS = 3, ROWS = 4;
     private static final int HAVE = 0xFFB5B5B5, NEED = 0xFFC9B98F, MISSING = 0xFFD39A9A, EMPTY = 0xFFA0A0A0;
-    private int scroll;
+    private int scroll, machineScroll;
 
     public AssemblerScreen(AssemblerMenu m, Inventory inv, Component title) {
         super(m, inv, title);
@@ -79,6 +79,18 @@ public final class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu
         button(g, qx + 74, qy, 16, "+", false, true, hit(mx, my, qx + 74, qy, 16, 20));
         boolean any = v.recipe() != null;
         button(g, qx + 96, qy, 56, I18n("save" + (v.isSaved() ? "d" : "")), v.isSaved(), any && (v.isSaved() || v.saved().size() < v.savedMost()), hit(mx, my, qx + 96, qy, 56, 20));
+        // the machines it uses, grouped by kind, arrows when there are more kinds than fit
+        List<ItemStack> mach = v.machines();
+        machineScroll = Math.max(0, Math.min(machineScroll, mach.size() - SHOWN));
+        for (int i = 0; i < Math.min(SHOWN, mach.size() - machineScroll); i++) {
+            int sx = x + 7 + i * 20; ItemStack m = mach.get(i + machineScroll);
+            Gui.slot(g, sx, y + MY, 0); g.renderItem(m, sx + 1, y + MY + 1);
+            if (m.getCount() > 1) g.renderItemDecorations(font, m, sx + 1, y + MY + 1);
+        }
+        if (mach.size() > SHOWN) {
+            button(g, x + W - 7 - 32, y + MY - 1, 15, "<", false, machineScroll > 0, hit(mx, my, x + W - 7 - 32, y + MY - 1, 15, 20));
+            button(g, x + W - 7 - 16, y + MY - 1, 15, ">", false, machineScroll < mach.size() - SHOWN, hit(mx, my, x + W - 7 - 16, y + MY - 1, 15, 20));
+        }
         // the plan
         int gx0 = x + PX, gy0 = y + PY;
         inset(g, gx0, gy0, COLS * CW + 8, ROWS * CH + 2, 0xFF8B8B8B);
@@ -112,6 +124,10 @@ public final class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu
         if (!v.result().isEmpty()) g.drawString(font, font.plainSubstrByWidth(v.result().getHoverName().getString(), W - GX - 8), GX, 20, 0x404040, false);
         else g.drawString(font, I18n("pick"), GX, 20, 0x707070, false);
         g.drawString(font, I18n("make"), GX, GY + 64, 0x404040, false);
+        g.drawString(font, I18n("machines"), 8, MY - 10, 0x404040, false);
+        int n = v.machines().stream().mapToInt(ItemStack::getCount).sum();
+        String joined = n == 0 ? I18n("no_machines") : Component.translatable("gui.aof_industry.assembler.joined", n).getString();
+        g.drawString(font, joined, W - 8 - font.width(joined), MY - 10, 0x707070, false);
         g.drawString(font, I18n("plan"), 8, PY - 10, 0x404040, false);
         int left = W - 8 - 70 - (v.busy() ? 60 : 0) - 8;
         g.drawString(font, font.plainSubstrByWidth(v.status().getString(), left), 8, H - 19, v.warn() ? 0xA01818 : 0x404040, false);
@@ -137,6 +153,8 @@ public final class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu
             return;
         }
         if (!v.result().isEmpty() && hit(mx, my, x + GX + 84, y + GY + 15, 26, 26)) { g.renderTooltip(font, v.result(), mx, my); return; }
+        for (int i = 0; i < Math.min(SHOWN, v.machines().size() - machineScroll); i++)
+            if (hit(mx, my, x + 7 + i * 20, y + MY, 18, 18)) { g.renderTooltip(font, v.machines().get(i + machineScroll), mx, my); return; }
         for (int i = 0; i < COLS * ROWS; i++) {
             int k = i + scroll * COLS;
             if (k < v.plan().size() && hit(mx, my, x + PX + 1 + (i % COLS) * CW, y + PY + 1 + (i / COLS) * CH, CW - 1, CH - 1)) { g.renderTooltip(font, v.plan().get(k).item(), mx, my); return; }
@@ -158,6 +176,8 @@ public final class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu
         if (hit(mx, my, qx + 26, qy, 16, 20)) { press(hasShiftDown() ? AssemblerMenu.MINUS8 : AssemblerMenu.MINUS); return true; }
         if (hit(mx, my, qx + 74, qy, 16, 20)) { press(hasShiftDown() ? AssemblerMenu.PLUS8 : AssemblerMenu.PLUS); return true; }
         if (v.recipe() != null && hit(mx, my, qx + 96, qy, 56, 20)) { press(AssemblerMenu.SAVE); return true; }
+        if (v.machines().size() > SHOWN && hit(mx, my, x + W - 7 - 32, y + MY - 1, 15, 20)) { machineScroll = Math.max(0, machineScroll - 1); click(); return true; }
+        if (v.machines().size() > SHOWN && hit(mx, my, x + W - 7 - 16, y + MY - 1, 15, 20)) { machineScroll++; click(); return true; }
         if (v.canMake() && hit(mx, my, x + W - 7 - 70, by, 70, 20)) { press(AssemblerMenu.MAKE); return true; }
         if (v.busy() && hit(mx, my, x + W - 7 - 70 - 4 - 56, by, 56, 20)) { press(AssemblerMenu.CANCEL); return true; }
         return super.mouseClicked(mx, my, b);

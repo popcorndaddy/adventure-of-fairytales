@@ -1,0 +1,13 @@
+{
+  "mod": "create",
+  "blocks": [
+    "create:basin"
+  ],
+  "above": "create:mechanical_mixer",
+  "below": "create:blaze_burner",
+  "recipe_types": [
+    "create:mixing"
+  ],
+  "input": "any",
+  "output": "any"
+}

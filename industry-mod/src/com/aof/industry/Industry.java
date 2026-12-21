@@ -26,6 +26,7 @@ public final class Industry {
                 com.aof.industry.client.ClientConfig.SPEC);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.ore.SiftingTableBlock::brushing);
         MinecraftForge.EVENT_BUS.addListener(DebugCommand::register);
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.AddReloadListenerEvent e) -> e.addListener(new com.aof.industry.assembler.MachineKinds()));
         MinecraftForge.EVENT_BUS.addListener(Industry::oldDies);
     }
 

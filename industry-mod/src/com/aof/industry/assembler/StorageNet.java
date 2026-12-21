@@ -34,7 +34,7 @@ import java.util.function.Predicate;
  * the Assembler joins, and the connection spreads block to block through touching storage and Storage Bridges, within
  * {@link ServerConfig#ASSEMBLER_RANGE} blocks of it. What counts as storage is the block tag {@code aof_industry:assembler_storage}
  * (chests, barrels, shulker boxes, our crates, other mods' storage), so pack makers can add or take away blocks; machines are
- * never read as storage.
+ * never read as storage; the ones the Assembler knows ({@link MachineKinds}) are noted as machines.
  */
 public final class StorageNet {
     public static final TagKey<Block> STORAGE = TagKey.create(Registries.BLOCK, new ResourceLocation(Industry.MODID, "assembler_storage"));
@@ -44,9 +44,12 @@ public final class StorageNet {
 
     private final List<BlockPos> blocks;
     private final List<IItemHandler> stores;
-    private StorageNet(List<BlockPos> blocks, List<IItemHandler> stores) { this.blocks = blocks; this.stores = stores; }
+    private final List<MachineBook.Machine> machines;
+    private StorageNet(List<BlockPos> blocks, List<IItemHandler> stores, List<MachineBook.Machine> machines) { this.blocks = blocks; this.stores = stores; this.machines = machines; }
 
     public List<BlockPos> blocks() { return Collections.unmodifiableList(blocks); }
+    /** Machines touching the Assembler, its storage or a bridge (they join, but the connection doesn't pass through them). */
+    public List<MachineBook.Machine> machines() { return Collections.unmodifiableList(machines); }
     public int size() { return stores.size(); }
 
     /** Walks out from every face of the Assembler's six blocks. */
@@ -56,7 +59,7 @@ public final class StorageNet {
         for (int part = 0; part < 6; part++) own.add(AssemblerBlock.partPos(controller, front, part));
         seen.addAll(own);
         ArrayDeque<BlockPos> queue = new ArrayDeque<>(own);
-        List<BlockPos> blocks = new ArrayList<>(); List<IItemHandler> stores = new ArrayList<>();
+        List<BlockPos> blocks = new ArrayList<>(); List<IItemHandler> stores = new ArrayList<>(); List<MachineBook.Machine> machines = new ArrayList<>();
         Set<IItemHandler> had = Collections.newSetFromMap(new IdentityHashMap<>());
         while (!queue.isEmpty() && stores.size() < MOST) {
             BlockPos p = queue.poll();
@@ -65,14 +68,18 @@ public final class StorageNet {
                 if (!seen.add(n) || !near(n, controller, range) || !level.isLoaded(n)) continue;
                 BlockState s = level.getBlockState(n);
                 if (s.is(BRIDGE)) { queue.add(n); continue; }
-                if (!s.is(STORAGE)) continue;
+                if (!s.is(STORAGE)) {
+                    MachineKinds.Kind k = MachineKinds.of(level, n, s);
+                    if (k != null && machines.size() < 64) machines.add(new MachineBook.Machine(n, k));
+                    continue;
+                }
                 IItemHandler h = handler(level, n, s);
                 if (h == null) continue;
                 queue.add(n);
                 if (had.add(h)) { blocks.add(n); stores.add(h); }
             }
         }
-        return new StorageNet(blocks, stores);
+        return new StorageNet(blocks, stores, machines);
     }
     private static boolean near(BlockPos a, BlockPos b, int r) {
         return Math.abs(a.getX() - b.getX()) <= r && Math.abs(a.getY() - b.getY()) <= r && Math.abs(a.getZ() - b.getZ()) <= r;

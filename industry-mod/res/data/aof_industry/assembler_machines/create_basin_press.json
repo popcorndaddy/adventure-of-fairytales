@@ -1,0 +1,13 @@
+{
+  "mod": "create",
+  "blocks": [
+    "create:basin"
+  ],
+  "above": "create:mechanical_press",
+  "below": "create:blaze_burner",
+  "recipe_types": [
+    "create:compacting"
+  ],
+  "input": "any",
+  "output": "any"
+}

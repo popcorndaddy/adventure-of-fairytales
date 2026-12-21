@@ -44,7 +44,7 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
     public static final int FIRST = 80, REPEAT = 20, SEND = 30, QUEUE = 8;
     /** When in a craft the items actually combine (the crystal's flash, motion.py 30-34). */
     public static final float FLASH = 30f / 80f;
-    public enum State { IDLE, CRAFTING, WAITING, SENDING }
+    public enum State { IDLE, CRAFTING, MACHINE, WAITING, SENDING }
     public record Request(Item item, int amount, ResourceLocation recipe, UUID who) {}
 
     private UUID owner;
@@ -110,14 +110,27 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
     public Planner.Plan<Item> preview(Item item, int amount, ResourceLocation recipe) { return planner(item, recipe).plan(stock(), item, amount); }
     /** A planner that tries the recipe the player picked first for the item itself (any recipe for the parts). */
     private Planner<Item> planner(Item target, ResourceLocation recipe) {
-        CraftBook book = CraftBook.of(level);
+        Planner.Book<Item> book = book();
         return new Planner<>(k -> {
             List<Planner.Recipe<Item>> all = book.making(k);
             if (k != target || recipe == null) return all;
             List<Planner.Recipe<Item>> out = new ArrayList<>();
-            for (var r : all) if (((CraftBook.Grid) r.handle()).recipe().getId().equals(recipe)) out.add(0, r); else out.add(r);
+            for (var r : all) if (recipeOf(r).getId().equals(recipe)) out.add(0, r); else out.add(r);
             return out;
         });
+    }
+    /** Crafting-table recipes first, then what the touching machines can make. */
+    private Planner.Book<Item> book() {
+        CraftBook crafting = CraftBook.of(level);
+        Map<Item, List<Planner.Recipe<Item>>> machines = MachineBook.book(level, storage().machines());
+        return k -> {
+            List<Planner.Recipe<Item>> a = crafting.making(k), b = machines.getOrDefault(k, List.of());
+            if (b.isEmpty()) return a;
+            List<Planner.Recipe<Item>> out = new ArrayList<>(a); out.addAll(b); return out;
+        };
+    }
+    private static net.minecraft.world.item.crafting.Recipe<?> recipeOf(Planner.Recipe<Item> r) {
+        return r.handle() instanceof CraftBook.Grid g ? g.recipe() : ((MachineBook.Job) r.handle()).recipe();
     }
 
     // saved recipes (up to the server setting; spec: 20)
@@ -135,7 +148,7 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
     /** Adds a request; false if the queue is full or nothing makes it. */
     public boolean request(Item item, int amount, Player who) { return request(item, amount, null, who); }
     public boolean request(Item item, int amount, ResourceLocation recipe, Player who) {
-        if (queue.size() >= QUEUE || amount <= 0 || !CraftBook.of(level).canMake(item)) return false;
+        if (queue.size() >= QUEUE || amount <= 0 || book().making(item).isEmpty()) return false;
         queue.add(new Request(item, Math.min(amount, AssemblerMenu.MOST), recipe, who.getUUID()));
         setChanged(); sync(); return true;
     }
@@ -174,6 +187,7 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
         switch (state) {
             case IDLE -> { if (!queue.isEmpty()) start(queue.poll()); }
             case WAITING -> { if (++wait >= 40) { wait = 0; replan(); } }
+            case MACHINE -> { if (++tick % 10 == 0) machineWork(); }
             case CRAFTING -> {
                 tick++;
                 if (tick == Math.round(length * FLASH)) { if (!craftOnce()) return; }
@@ -202,9 +216,12 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
             level.playSound(null, worldPosition, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, .6f, 1.2f);
             sync(); return;
         }
-        state = State.CRAFTING; tick = 0; length = repeat ? REPEAT : FIRST;
         Planner.Step<Item> st = plan.steps().get(stepAt);
         showing = new ItemStack(st.recipe().result(), st.recipe().makes());
+        if (st.recipe().handle() instanceof MachineBook.Job) {                // a machine makes this part: hand it over and wait
+            state = State.MACHINE; tick = 0; sent = 0; got = 0; still = 0; ingredients = List.of(); sync(); return;
+        }
+        state = State.CRAFTING; tick = 0; length = repeat ? REPEAT : FIRST;
         List<ItemStack> in = new ArrayList<>();
         for (Item k : st.picks()) if (k != null && in.size() < 4 && in.stream().noneMatch(x -> x.is(k))) in.add(new ItemStack(k));
         ingredients = in;
@@ -215,6 +232,85 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
         Planner.Step<Item> st = plan.steps().get(stepAt);
         if (++timesDone >= st.times()) { stepAt++; timesDone = 0; }
         begin();
+    }
+
+    // machine steps
+    private long sent, got; private int still;
+    /** Which machine is holding things up, for the screen (null when none). */
+    private ItemStack stuck = ItemStack.EMPTY;
+    public ItemStack stuck() { return stuck; }
+
+    /** Every half second: collect finished items, keep fires lit, and send each machine more work. */
+    private void machineWork() {
+        Planner.Step<Item> st = plan.steps().get(stepAt);
+        MachineBook.Job j = (MachineBook.Job) st.recipe().handle();
+        long need = st.times() * st.recipe().makes(), before = got + sent;
+        boolean any = false;
+        for (MachineBook.Machine m : storage().machines()) {
+            if (!MachineBook.canRun(level, m, j)) continue;
+            BlockEntity be = level.getBlockEntity(m.pos());
+            if (be == null) continue;
+            any = true;
+            net.minecraftforge.items.IItemHandler in = side(be, m.kind().input()), out = side(be, m.kind().output());
+            if (out != null) for (int i = 0; i < out.getSlots() && got < need; i++) {
+                ItemStack s = out.getStackInSlot(i);
+                if (!s.is(j.result().getItem())) continue;
+                ItemStack took = out.extractItem(i, (int) Math.min(s.getCount(), need - got), false);
+                if (!took.isEmpty()) { got += took.getCount(); deliver(st, took); }
+            }
+            if (m.kind().fuel() != null) fuel(side(be, m.kind().fuel()), j);
+            for (int k = 0; k < 4 && in != null && sent < st.times(); k++) {
+                if (!sendOne(in, st.picks())) break;
+                sent++;
+            }
+        }
+        if (got >= need) { stuck = ItemStack.EMPTY; stepAt++; timesDone = 0; begin(); setChanged(); return; }
+        if (!any) { replan(); return; }                                  // the machine is gone or can't run it any more
+        still = got + sent == before ? still + 10 : 0;
+        ItemStack now = still >= 1200 ? new ItemStack(level.getBlockState(storage().machines().stream().filter(m -> MachineBook.canRun(level, m, j)).findFirst().get().pos()).getBlock()) : ItemStack.EMPTY;
+        if (!ItemStack.isSameItem(now, stuck)) { stuck = now; sync(); }
+        setChanged();
+    }
+    private static net.minecraftforge.items.IItemHandler side(BlockEntity be, Direction d) {
+        if (be instanceof com.aof.industry.machine.MachineBlockEntity) return com.aof.industry.pipe.PipeAccess.of(be, d == null ? Direction.UP : d);
+        return be.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER, d).orElse(null);
+    }
+    /** One run's items into the machine, all or nothing. */
+    private boolean sendOne(net.minecraftforge.items.IItemHandler in, List<Item> picks) {
+        Map<Item, Integer> need = new LinkedHashMap<>();
+        for (Item k : picks) if (k != null) need.merge(k, 1, Integer::sum);
+        for (var e : need.entrySet()) {
+            if (has(e.getKey()) < e.getValue()) { replan(); return false; }
+            if (!net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(in, new ItemStack(e.getKey(), e.getValue()), true).isEmpty()) return false;
+        }
+        for (var e : need.entrySet()) {
+            ItemStack go = ItemStack.EMPTY;
+            for (int i = 0; i < e.getValue(); i++) { ItemStack one = takeOne(e.getKey()); if (go.isEmpty()) go = one; else go.grow(one.getCount()); }
+            keep(net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(in, go, false));
+        }
+        return true;
+    }
+    /** Keeps a firebox going: when it's empty, one piece of fuel from storage (never something the plan needs). */
+    private void fuel(net.minecraftforge.items.IItemHandler f, MachineBook.Job j) {
+        if (f == null) return;
+        for (int i = 0; i < f.getSlots(); i++) if (!f.getStackInSlot(i).isEmpty()) return;
+        ItemStack pick = ItemStack.EMPTY; int best = 0;
+        for (ItemStack s : storage().contents()) {
+            if (!plain(s) || plan.uses().containsKey(s.getItem())) continue;
+            int burn = net.minecraftforge.common.ForgeHooks.getBurnTime(s, null);
+            if (burn > best && !s.hasCraftingRemainingItem()) { best = burn; pick = s; }
+        }
+        if (pick.isEmpty()) { missing = new LinkedHashMap<>(Map.of(Items.COAL, 1L)); return; }
+        Item k = pick.getItem();
+        if (!net.minecraftforge.items.ItemHandlerHelper.insertItem(f, new ItemStack(k), true).isEmpty()) return;
+        ItemStack one = storage().take(s -> plain(s) && s.is(k), 1, false);
+        keep(net.minecraftforge.items.ItemHandlerHelper.insertItem(f, one, false));
+        if (missing.containsKey(Items.COAL)) missing = new LinkedHashMap<>();
+    }
+    private void deliver(Planner.Step<Item> st, ItemStack s) {
+        boolean last = stepAt == plan.steps().size() - 1;
+        if (last && s.is(job.item())) { domeCount += s.getCount(); made += s.getCount(); sync(); }
+        else keep(s);
     }
 
     /** Takes one craft's items, makes it, and puts the result where it belongs. False (and waits) if something went missing. */

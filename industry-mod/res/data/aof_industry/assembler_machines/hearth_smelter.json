@@ -1,0 +1,14 @@
+{
+  "blocks": [
+    "aof_industry:hearth_smelter",
+    "aof_industry:iron_hearth_smelter",
+    "aof_industry:emberbrass_hearth_smelter",
+    "aof_industry:moonsilver_hearth_smelter"
+  ],
+  "recipe_types": [
+    "minecraft:smelting"
+  ],
+  "input": "up",
+  "output": "down",
+  "fuel": "north"
+}

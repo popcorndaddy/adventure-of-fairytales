@@ -1,0 +1,11 @@
+{
+  "blocks": [
+    "aof_industry:crusher"
+  ],
+  "recipe_types": [
+    "aof_industry:crushing"
+  ],
+  "input": "up",
+  "output": "down",
+  "fuel": "north"
+}

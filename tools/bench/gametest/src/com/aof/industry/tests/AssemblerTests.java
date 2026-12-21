@@ -127,4 +127,56 @@ public final class AssemblerTests {
             h.succeed();
         });
     }
+
+    @InGame(ticks = 460, batch = "machines")
+    public static void aTouchingFurnaceSmeltsForTheChain(GameTestHelper h) {
+        var a = place(h);
+        var c = chest(h, FRONT, new ItemStack(Items.RAW_IRON, 1), new ItemStack(Items.COAL, 1));
+        h.setBlock(new BlockPos(1, 1, 1), Blocks.FURNACE);                   // touching the chest, not the Assembler
+        h.runAfterDelay(2, () -> {
+            is(a.storage().machines().size() == 1, "the furnace joins: " + a.storage().machines());
+            is(a.request(Items.IRON_NUGGET, 9, h.makeMockPlayer()), "nuggets can be planned through the furnace");
+        });
+        h.runAfterDelay(30, () -> is(a.state() == AssemblerBlockEntity.State.MACHINE, "smelting first: " + a.state() + " " + a.missing()));
+        h.runAfterDelay(440, () -> {
+            is(c.countItem(Items.IRON_NUGGET) == 9 && c.countItem(Items.RAW_IRON) == 0, "9 nuggets from smelted raw iron: " + c.countItem(Items.IRON_NUGGET));
+            is(c.countItem(Items.COAL) == 0, "the coal went in as fuel");
+            h.succeed();
+        });
+    }
+
+    @InGame(ticks = 520, batch = "machines")
+    public static void itWaitsForFuel(GameTestHelper h) {
+        var a = place(h);
+        var c = chest(h, FRONT, new ItemStack(Items.RAW_GOLD, 1));
+        h.setBlock(new BlockPos(1, 1, 1), Blocks.FURNACE);
+        h.runAfterDelay(2, () -> a.request(Items.GOLD_INGOT, 1, h.makeMockPlayer()));
+        h.runAfterDelay(40, () -> is(a.missing().containsKey(Items.COAL) && a.state() == AssemblerBlockEntity.State.MACHINE, "no fuel shown: " + a.missing()));
+        h.runAfterDelay(50, () -> c.setItem(5, new ItemStack(Items.CHARCOAL)));
+        h.runAfterDelay(500, () -> { is(c.countItem(Items.GOLD_INGOT) == 1, "goes on once there's fuel: " + c.countItem(Items.GOLD_INGOT)); h.succeed(); });
+    }
+
+    @InGame(ticks = 700, batch = "machines")
+    public static void ourHearthSmelterWorksToo(GameTestHelper h) {
+        var a = place(h);
+        var c = chest(h, FRONT, new ItemStack(Items.RAW_COPPER, 2), new ItemStack(Items.COAL, 2));
+        h.setBlock(new BlockPos(0, 1, 2), Registry.HEARTH_SMELTER.get());     // touching the Assembler's boiler end
+        h.runAfterDelay(2, () -> is(a.request(Items.COPPER_INGOT, 2, h.makeMockPlayer()), "copper can be planned through the Hearth Smelter"));
+        h.runAfterDelay(680, () -> { is(c.countItem(Items.COPPER_INGOT) == 2, "2 copper ingots: " + c.countItem(Items.COPPER_INGOT) + " " + a.state() + " " + a.missing()); h.succeed(); });
+    }
+
+    @InGame(ticks = 400, batch = "machines")
+    public static void createsPressOnADepotWorks(GameTestHelper h) {
+        if (!net.minecraftforge.fml.ModList.get().isLoaded("create")) { h.succeed(); return; }
+        var a = place(h);
+        var c = chest(h, FRONT, new ItemStack(Items.IRON_INGOT, 2));
+        h.setBlock(new BlockPos(1, 1, 1), com.simibubi.create.AllBlocks.DEPOT.getDefaultState());
+        h.setBlock(new BlockPos(1, 3, 1), com.simibubi.create.AllBlocks.MECHANICAL_PRESS.getDefaultState()
+                .setValue(com.simibubi.create.content.kinetics.base.HorizontalKineticBlock.HORIZONTAL_FACING, net.minecraft.core.Direction.EAST));
+        h.setBlock(new BlockPos(0, 3, 1), com.simibubi.create.AllBlocks.CREATIVE_MOTOR.getDefaultState()
+                .setValue(com.simibubi.create.content.kinetics.base.DirectionalKineticBlock.FACING, net.minecraft.core.Direction.EAST));
+        var sheet = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("create", "iron_sheet"));
+        h.runAfterDelay(5, () -> is(a.request(sheet, 2, h.makeMockPlayer()), "iron sheets can be planned through the depot and press: " + a.storage().machines()));
+        h.runAfterDelay(380, () -> { is(c.countItem(sheet) == 2, "2 sheets pressed: " + c.countItem(sheet) + " " + a.state() + " stuck " + a.stuck()); h.succeed(); });
+    }
 }
