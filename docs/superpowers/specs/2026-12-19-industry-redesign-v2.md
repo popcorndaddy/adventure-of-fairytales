@@ -277,6 +277,10 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
 - **Any mod's machines (owner, 20 Dec 19:41):** linked machines must work with other mods directly: the vanilla furnace, Tinkers'
   smeltery, Create's blocks and machines, and so on. The Assembler knows which JEI recipe types a linked block handles.
 
+- **Crafting from storage (owner, 20 Dec 19:46):** like AE2, the storage search must let you start crafts from inside it: while
+  searching your inventory, items your Assemblers can make show too, and asking for one starts the craft (the plan above, then
+  a pop-up when done). This joins the Assembler to the depot search now and to the Core's search from Ch 13.
+
 ### Chapter 8 machines (owner, 20 Dec 19:33)
 - **Mixing Vat:** "super cool, enormous potential across many mods": mixes solids and liquids, and should tie into the pack's
   mods (cooking, alchemy, dyes, molten metal and so on). Design to be proposed.
