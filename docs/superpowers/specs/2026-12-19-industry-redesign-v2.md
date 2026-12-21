@@ -281,6 +281,23 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
   ("I don't like the way that works ... it will simplify everything"). Instead JEI shows a small **+** beside its bookmark star
   on every recipe the Assembler can make (crafting and machine recipes); hovering says "Save recipe to Assembler", pressing saves
   it to your Assembler (again: takes it off). Making things happens at the Assembler itself ("otherwise it would have no use").
+- **Sorting Station (owner, 21 Dec 15:20-16:48):** replaces the Sorting Crate (the single crate is dropped; nothing is live).
+  An "intelligent" import bus, Leafy in block form without the busywork: a small multiblock (2 long, 1 deep, 2 tall), later
+  game like the Assembler and harder to get, smart and crafted rather than sci-fi. You fill it by right-clicking with a
+  backpack in hand, placing a backpack on top, or through its screen; it never takes from your own inventory. It sends each
+  item once down touching belts and pipes, never pulls from chests to re-sort. Where an item goes, in order: (1) an Item Filter
+  on a chest; (2) the item's remembered home (learned from what the chests hold, kept when that chest runs dry; if in two,
+  the one holding most); (3) where it is now (moving things by hand moves the home); (4) for items that never had a home,
+  the chest holding most of its family; (5) otherwise it waits in the station, listed in its screen. No guessing what an item
+  is "for". Overflow from a full chest goes to the nearest chest touching it or one block away that is empty or holds the
+  same item; a filter keeps a chest separate. When an item's chests are full, its screen says so in red.
+- **Item Filters, broad (owner, 21 Dec 15:55-16:01):** data never matters (enchantments, durability, affixes, stats, spell
+  levels). Each item belongs to a family read from tags (all ores, all logs, all planks, all stone building blocks, ingots,
+  nuggets, gems, dusts, raw ores, each armour slot, swords, each tool, bows, arrows, enchanted books, spell scrolls, gems,
+  wool, glass, dyes, seeds, saplings, flowers, food, potions); one item in a filter takes its family. Sneak-click an icon for
+  "only this item". Hovering says what it takes. Filters also clip onto chests. Families are data files.
+- **Leafy, later (owner idea, 21 Dec 16:48):** instead of fully organizing, Leafy could tidy loose ends: move duplicates spread
+  over several chests into the one that holds more of them and fits best with what else is in it. Leafy is left alone for now.
 - **One Assembler per player (owner, 21 Dec):** "you only need one ... it should be able to access everything you have as one
   single machine." Placing a second is refused with where the first is; saved recipes belong to the player and stay when it's
   broken.
