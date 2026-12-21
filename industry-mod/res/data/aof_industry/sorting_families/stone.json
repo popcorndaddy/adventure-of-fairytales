@@ -1,0 +1,16 @@
+{
+  "priority": 45,
+  "tags": [
+    "forge:stone",
+    "forge:cobblestone",
+    "minecraft:stone_bricks",
+    "minecraft:stone_crafting_materials",
+    "forge:sandstone"
+  ],
+  "items": [
+    "minecraft:deepslate",
+    "minecraft:cobbled_deepslate",
+    "minecraft:tuff",
+    "minecraft:calcite"
+  ]
+}

@@ -60,7 +60,7 @@ public final class HearthSmelterBlockEntity extends MachineBlockEntity {
         return out.isEmpty() || (ItemStack.isSameItemSameTags(out, result) && out.getCount() + result.getCount() <= out.getMaxStackSize());
     }
 
-    // ---- fed by a touching crate (redesign §9.3) ----
+    // ---- inputs ----
     @Override protected boolean hasInputs() {
         for (int l = 0; l < lanes(); l++) if (!items.get(IN + l).isEmpty()) return true;
         return false;

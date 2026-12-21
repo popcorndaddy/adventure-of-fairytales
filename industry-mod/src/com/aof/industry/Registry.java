@@ -142,11 +142,15 @@ public final class Registry {
             () -> BlockEntityType.Builder.of(com.aof.industry.assembler.AssemblerBlockEntity::new, ASSEMBLER.get()).build(null));
     public static final RegistryObject<MenuType<com.aof.industry.assembler.AssemblerMenu>> ASSEMBLER_MENU = MENUS.register("assembler",
             () -> IForgeMenuType.create(com.aof.industry.assembler.AssemblerMenu::client));
-    /** An import bus (owner, 21 Dec): empty a backpack into it and it sends everything out through touching pipes and belts. */
-    public static final RegistryObject<Block> SORTING_CRATE = block("sorting_crate", () -> new com.aof.industry.crate.SortingCrateBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD)));
-    public static final RegistryObject<BlockEntityType<com.aof.industry.crate.SortingCrateBlockEntity>> SORTING_CRATE_BE = BLOCK_ENTITIES.register("sorting_crate",
-            () -> BlockEntityType.Builder.of(com.aof.industry.crate.SortingCrateBlockEntity::new, SORTING_CRATE.get()).build(null));
+    /** The Sorting Station (owner, 21 Dec): an intelligent import bus, 2 long x 2 tall. Fill it from a backpack; it sends
+     *  everything once down touching pipes and belts to where it belongs. */
+    public static final RegistryObject<Block> SORTING_STATION = block("sorting_station", () -> new com.aof.industry.sorting.SortingStationBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.5f, 8.0f).sound(SoundType.STONE).requiresCorrectToolForDrops().noOcclusion()
+                    .lightLevel(s -> 5)));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.sorting.SortingStationBlockEntity>> SORTING_STATION_BE = BLOCK_ENTITIES.register("sorting_station",
+            () -> BlockEntityType.Builder.of(com.aof.industry.sorting.SortingStationBlockEntity::new, SORTING_STATION.get()).build(null));
+    public static final RegistryObject<MenuType<com.aof.industry.sorting.SortingStationMenu>> SORTING_STATION_MENU = MENUS.register("sorting_station",
+            () -> IForgeMenuType.create(com.aof.industry.sorting.SortingStationMenu::client));
     /** Carries the Assembler's storage connection across a gap, like Sophisticated Storage's connector. */
     public static final RegistryObject<Block> STORAGE_BRIDGE = block("storage_bridge", () -> new Block(
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f, 3.0f).sound(SoundType.WOOD)));

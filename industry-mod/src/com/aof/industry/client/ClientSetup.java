@@ -16,6 +16,7 @@ public final class ClientSetup {
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
             MenuScreens.register(Registry.POUCH_MENU.get(), PouchScreen::new);
             MenuScreens.register(Registry.ASSEMBLER_MENU.get(), AssemblerScreen::new);
+            MenuScreens.register(Registry.SORTING_STATION_MENU.get(), SortingStationScreen::new);
         }));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
             e.registerBlockEntityRenderer(Registry.MECHANICAL_PRESS_BE.get(), PressRenderer::new);
@@ -29,6 +30,7 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(Registry.CONVEYOR_BE.get(), ConveyorRenderer::new);
             e.registerBlockEntityRenderer(Registry.TRANSFER_ARM_BE.get(), TransferArmRenderer::new);
             e.registerBlockEntityRenderer(Registry.ASSEMBLER_BE.get(), AssemblerRenderer::new);
+            e.registerBlockEntityRenderer(Registry.SORTING_STATION_BE.get(), SortingStationRenderer::new);
             e.registerBlockEntityRenderer(Registry.ALLOY_CRUCIBLE_BE.get(), CrucibleRenderer::new);
             e.registerBlockEntityRenderer(Registry.CRUSHER_BE.get(), OreRenderers.Crusher::new);
             e.registerBlockEntityRenderer(Registry.SIFTER_BE.get(), OreRenderers.Sifter::new);

@@ -66,6 +66,8 @@ public class ItemPipeBlock extends BaseEntityBlock {
         BlockPos n = p.relative(d);
         if (l.getBlockState(n).getBlock() instanceof ItemPipeBlock)
             return l.getBlockEntity(n) instanceof ItemPipeBlockEntity other && other.mode(d.getOpposite()) == SideMode.OFF ? Link.NONE : Link.PIPE;
+        BlockState ns = l.getBlockState(n);                                                    // a Sorting Station hands items out of its pillars
+        if (ns.getBlock() instanceof com.aof.industry.sorting.SortingStationBlock) return com.aof.industry.sorting.SortingStationBlock.exportFace(ns, d.getOpposite()) ? Link.OUTPUT : Link.NONE;
         BlockEntity be = l.getBlockEntity(n);
         if (be == null || PipeAccess.of(be, d.getOpposite()) == null) return Link.NONE;
         if (be instanceof com.aof.industry.conveyor.ConveyorBlockEntity) {                      // a belt running in feeds the pipe by itself

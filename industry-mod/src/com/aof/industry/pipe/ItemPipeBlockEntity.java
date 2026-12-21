@@ -127,6 +127,35 @@ public class ItemPipeBlockEntity extends BlockEntity {
         return s;
     }
 
+    /** An Import end this pipe's run reaches: the container's position, the container, and that end's filter (null for none). */
+    public record End(BlockPos at, IItemHandler items, com.aof.industry.filter.ItemFilter filter) {}
+    /** Every Import end reachable from this pipe, nearest first (the Sorting Station picks one). */
+    public List<End> ends() {
+        List<End> out = new ArrayList<>();
+        for (Routes.Route r : Routes.find(worldPosition.asLong(), world(level), ServerConfig.PIPE_LENGTH.get())) {
+            BlockPos pipe = BlockPos.of(r.pipe()); Direction side = Direction.from3DDataValue(r.side());
+            IItemHandler h = container(level, pipe, side);
+            if (h == null) continue;
+            var f = level.getBlockEntity(pipe) instanceof ItemPipeBlockEntity e ? e.filters[side.get3DDataValue()] : null;
+            out.add(new End(pipe.relative(side), h, f));
+        }
+        return out;
+    }
+    /** Like {@link #accept(ItemStack, Direction, boolean)} with any end, but only along a route that ends at {@code target}. */
+    public ItemStack acceptToward(ItemStack s, Direction side, BlockPos target) {
+        Link l = ItemPipeBlock.link(getBlockState(), side);
+        if (trips.size() >= MAX_TRIPS || !l.end() || !lets(side, s)) return s;
+        for (Routes.Route r : Routes.find(worldPosition.asLong(), world(level), ServerConfig.PIPE_LENGTH.get())) {
+            if (!BlockPos.of(r.pipe()).relative(Direction.from3DDataValue(r.side())).equals(target)) continue;
+            int n = room(level, r, s, worldPosition.relative(side));
+            if (n <= 0) continue;
+            trips.add(new Trip(s.copyWithCount(n), worldPosition, side.get3DDataValue(), r.turns(), level.getGameTime()));
+            setChanged(); level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
+            return s.copyWithCount(s.getCount() - n);
+        }
+        return s;
+    }
+
     /** Take one lot from the container on side {@code d} and send it off. */
     private boolean take(Level level, Direction d) {
         if (com.aof.industry.conveyor.ConveyorRules.runsInto(level, worldPosition.relative(d), worldPosition)) return false;       // it brings things here itself

@@ -1,0 +1,9 @@
+{
+  "priority": 20,
+  "tags": [
+    "forge:tools/shields"
+  ],
+  "kinds": [
+    "shield"
+  ]
+}

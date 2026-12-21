@@ -130,6 +130,27 @@ public final class ConveyorRules {
         BlockPos a = p.relative(f); IItemHandler h = open(l, a, f.getOpposite());
         return h != null || l.getBlockState(a).isCollisionShapeFullBlock(l, a) ? h : open(l, a.below(), Direction.UP);
     }
+    /** Where the container at the end of this piece stands (the one {@link #end} gives), or null. */
+    public static BlockPos endPos(Level l, BlockPos p) {
+        Direction f = facing(l, p); int s = l.getBlockState(p).getValue(ConveyorBlock.SHAPE);
+        if (BeltPath.climb(s) < 0) return open(l, p.below(), Direction.UP) != null ? p.below() : null;
+        BlockPos a = p.relative(f);
+        if (open(l, a, f.getOpposite()) != null) return a;
+        return !l.getBlockState(a).isCollisionShapeFullBlock(l, a) && open(l, a.below(), Direction.UP) != null ? a.below() : null;
+    }
+    /** The containers a line of belt ends at, following every way it splits (up to {@code most} pieces). */
+    public static java.util.List<BlockPos> lineEnds(Level l, BlockPos start, int most) {
+        java.util.List<BlockPos> ends = new ArrayList<>(); java.util.Set<BlockPos> seen = new java.util.HashSet<>();
+        java.util.ArrayDeque<BlockPos> q = new java.util.ArrayDeque<>(); q.add(start);
+        while (!q.isEmpty() && seen.size() < most) {
+            BlockPos p = q.poll();
+            if (!l.isLoaded(p) || !belt(l, p) || !seen.add(p)) continue;
+            List<Exit> ex = exits(l, p);
+            if (ex.isEmpty()) { BlockPos e = endPos(l, p); if (e != null && !ends.contains(e)) ends.add(e); }
+            for (Exit x : ex) q.add(x.pos());
+        }
+        return ends;
+    }
     /** A level belt whose line ends here (nothing to ride on to). */
     public static boolean levelEnd(BlockGetter l, BlockPos p) { return exits(l, p).isEmpty(); }
     /** A belt nothing feeds. */

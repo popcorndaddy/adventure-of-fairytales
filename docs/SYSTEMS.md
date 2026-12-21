@@ -21,11 +21,13 @@ in-game check for it on the board.
 
 ## Storage and Industry (`aof_industry`)
 - **Purpose:** fire-powered industry and automation: Mechanical Press, Hearth Smelter, Crusher, Sifter, Alloy Crucible,
-  pipes, belts, filters, the Transfer Arm and the Assembler, paced into chapters. Storage is vanilla and other mods'
-  (chests, barrels, Sophisticated Storage); the Sorting Crate tiers were removed on 21 Dec (owner), and the one basic
-  crate went back to Buddies as Leafy's inbox.
-- **Status:** IN PROGRESS (board #190). Industry 1.12.0 on `main-session/industry-ch1`. In-game bench 99/99.
-- **Code:** `industry-mod/src/com/aof/industry/` (`assembler/`, `machine/`, `press/`, `ore/`, `pipe/`, `conveyor/`, `anim/`).
+  pipes, belts, filters, the Transfer Arm, the Assembler and the Sorting Station, paced into chapters. Storage is vanilla and
+  other mods' (chests, barrels, Sophisticated Storage); the Sorting Crate is gone (21 Dec, owner). The Sorting Station
+  (2 x 2 multiblock) takes a backpack's contents and sends each item through touching pipes and belts to where it lives
+  (filter, where it is, remembered home, family, overflow), lifting it through its glass column; item families are data
+  files (`data/*/sorting_families/`). Leafy's own crate in Buddies is untouched.
+- **Status:** IN PROGRESS (board #190). Industry 1.13.0 on `main-session/industry-ch1`, not installed. In-game bench 107/107.
+- **Code:** `industry-mod/src/com/aof/industry/` (`assembler/`, `sorting/`, `machine/`, `press/`, `ore/`, `pipe/`, `conveyor/`, `anim/`).
 - **Specs:** `superpowers/specs/2026-12-19-industry-redesign-v2.md` (read first).
 
 ## Mystical Bees (`mysticalbees`)

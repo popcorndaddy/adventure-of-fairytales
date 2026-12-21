@@ -251,9 +251,17 @@
   "message.aof_industry.assembler.saved": "Saved %s to your Assembler",
   "message.aof_industry.assembler.unsaved": "Took %s off your Assembler's list",
   "gui.aof_industry.assembler.no_machine": "No machine that makes this is touching it",
-  "block.aof_industry.sorting_crate": "Sorting Crate",
-  "jei.aof_industry.info.sorting_crate": "An import crate. Put things in and it sends them out through the item pipes and conveyor belts touching it, so they end up where your filters send them.\n\nTo fill it: right-click it with a backpack in your hand, place a backpack on top of it, or open it and put things in by hand. It never takes anything from your inventory.\n\nAnything nothing takes waits inside. A Leafy Traveler can use it as his inbox too.",
-  "message.aof_industry.crate.emptied": "Emptied %s items into the crate",
-  "message.aof_industry.crate.backpack_empty": "That backpack is empty",
-  "message.aof_industry.crate.full": "The crate is full"
+  "block.aof_industry.sorting_station": "Sorting Station",
+  "jei.aof_industry.info.sorting_station": "Sorts what you bring home. Fill it, and it sends each item down the pipes and belts touching its pillars to the chest where it belongs. It is two blocks long and two tall, and the whole thing is placed at once.\n\nTo fill it: right-click it with a backpack in your hand, place a backpack against the front of the glass, or open it and put things in by hand. It never takes anything from your inventory.\n\nWhere things go, in order: a chest whose Item Filter takes it; the chest that already holds the most of it; the chest it was last kept in, even if that chest has run empty; and for something new, the chest holding most of its kind (logs with logs, swords with swords). When a chest is full, the rest goes to an empty chest beside it or one block away.\n\nAnything with no place waits inside, and its screen says why. Pipes and belts can join each pillar's end, front and back.",
+  "message.aof_industry.sorting_station.emptied": "Emptied %s items into the Sorting Station",
+  "message.aof_industry.sorting_station.backpack_empty": "That backpack is empty",
+  "message.aof_industry.sorting_station.full": "The Sorting Station is full",
+  "screen.aof_industry.sorting_station.waiting": "Waiting",
+  "screen.aof_industry.sorting_station.all_sorted": "Everything has a place",
+  "screen.aof_industry.sorting_station.full": "Its chest is full",
+  "screen.aof_industry.sorting_station.at": "at %s, %s, %s",
+  "screen.aof_industry.sorting_station.no_home": "No place for it yet",
+  "screen.aof_industry.sorting_station.no_home_hint": "Put one in a chest",
+  "screen.aof_industry.sorting_station.no_way": "No pipe or belt leads out",
+  "screen.aof_industry.sorting_station.more": "and %s more"
 }

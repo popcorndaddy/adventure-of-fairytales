@@ -2,7 +2,7 @@
 rune rings round a clear glass column, B2's gold caps on the shoulders, three amethyst orbs, a clean empty centre.
 Hand-drawn 32x32 atlas in the Assembler's palette (assembler_medieval/textures.py), cleaner stone than the Assembler's
 (less moss: this one is "smart", not old). Every glowing part has its own region so the renderer can light each one alone.
-python3 station.py <textures/block folder>  writes sorting_station.png"""
+python3 station.py <assets/aof_industry>  writes the textures, models and blockstate"""
 import sys, os, importlib.util
 from PIL import Image
 H = os.path.dirname(os.path.abspath(__file__))
@@ -102,4 +102,37 @@ def body(orb_lift=0.0):
 def glass():   # drawn last: tinted panes
     t = {'north': 'glass', 'south': 'glass', 'east': 'glass', 'west': 'glass'}
     return [el((11, 4, 3), (21, 16, 13), t), el((11, 16, 3), (21, 27, 13), t)]
-if __name__ == "__main__": build().save(f"{sys.argv[1]}/sorting_station.png")
+def glow_sheet():
+    """The bright copy the renderer lays over the glowing parts: every violet pixel two steps up its ramp, nothing else."""
+    im = build({n: 2 for n in R}); px = im.load()
+    for n, (x0, y0, rows) in R.items():
+        for y, r in enumerate(rows):
+            for x, c in enumerate(r):
+                if c not in VIOLET: px[x0 + x, y0 + y] = (0, 0, 0, 0)
+    return im
+def models(assets):
+    """The still model (everything but the hovering top orb, which the renderer draws), the empty part model, the item model."""
+    import json
+    els = [e for e in body() if not (e['from'][1] >= 29 and e['to'][1] > 30)] + glass()
+    block = {"parent": "block/block", "ambientocclusion": False, "render_type": "minecraft:translucent",
+             "textures": {"s": "aof_industry:block/sorting_station", "particle": "aof_industry:block/sorting_station"}, "elements": els}
+    json.dump(block, open(f"{assets}/models/block/sorting_station.json", "w"), indent=1)
+    json.dump({"textures": {"particle": "aof_industry:block/sorting_station"}}, open(f"{assets}/models/block/sorting_station_part.json", "w"), indent=1)
+    json.dump({"parent": "aof_industry:block/sorting_station", "display": {
+        "gui": {"rotation": [30, 225, 0], "translation": [-2.6, -2.2, 0], "scale": [0.36, 0.36, 0.36]},
+        "ground": {"rotation": [0, 0, 0], "translation": [-2, 3, 0], "scale": [0.2, 0.2, 0.2]},
+        "fixed": {"rotation": [0, 0, 0], "translation": [-4, -4, 0], "scale": [0.4, 0.4, 0.4]},
+        "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [-1, 2.5, -1], "scale": [0.2, 0.2, 0.2]},
+        "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [-2, 0, 0], "scale": [0.25, 0.25, 0.25]},
+        "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [-2, 0, 0], "scale": [0.25, 0.25, 0.25]}}},
+        open(f"{assets}/models/item/sorting_station.json", "w"), indent=1)
+    vs = {}
+    for f, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+        for part in range(4):
+            v = {"model": "aof_industry:block/sorting_station" + ("" if part == 0 else "_part")}
+            if y and part == 0: v["y"] = y
+            vs[f"facing={f},part={part}"] = v
+    json.dump({"variants": vs}, open(f"{assets}/blockstates/sorting_station.json", "w"), indent=1)
+if __name__ == "__main__":
+    a = sys.argv[1]                                   # assets/aof_industry
+    build().save(f"{a}/textures/block/sorting_station.png"); glow_sheet().save(f"{a}/textures/block/sorting_station_glow.png"); models(a)

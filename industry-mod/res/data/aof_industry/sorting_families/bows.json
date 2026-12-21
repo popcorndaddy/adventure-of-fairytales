@@ -1,0 +1,10 @@
+{
+  "priority": 20,
+  "tags": [
+    "forge:tools/bows"
+  ],
+  "kinds": [
+    "bow",
+    "crossbow"
+  ]
+}

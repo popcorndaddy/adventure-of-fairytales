@@ -99,3 +99,31 @@ Branch `main-session/industry-ch1`. Board row #190. Follows `docs/handoff/2026-1
 - Tests: in-game 99/99; all unit suites pass. Not seen in a client: the JEI button, the renamed crate.
 - **Install waits** for the owner to empty his crates (and the PC was offline at 08:20).
 - Owner wants to revisit Leafy's role next to this mod.
+
+## 21 Dec 17:30: Industry 1.13.0, the Sorting Station (crate undone and replaced)
+
+The owner said making the crate Leafy-only was a mistake. Buddies is back to 1.32.0 exactly and Leafy is left alone (his own
+crate in Buddies is untouched). The industry crate is gone (code, art, assets, recipe, tests, the `leafy_inbox` tag file).
+In its place, the **Sorting Station** (look B5, approved 16:57; motion approved 17:10):
+- `sorting/`: `SortRules` (filter > where it is now > remembered home > family for never-homed items > wait; overflow to the
+  nearest chest touching or one block away that's empty or holds it; a filter keeps a chest out), `SortMotion` (beat sheet),
+  `Families` (data files `data/aof_industry/sorting_families/*.json`, kinds for armour slots, tools, books, potions, food;
+  stems that make planks are wood), the 2 x 2 block, block entity, menu. Pipes get an Output end on any pillar end, front or
+  back; belts are followed to where their line ends. Items leave the station only when their animation reaches the port.
+  Hoppers and pipes can't reach into it (no item capability).
+- Client: `SortingStationRenderer` (hovering top orb, items through the column, sparks, motes, rune glow laid over from
+  `sorting_station_glow.png`; backpack sign glows when holding a backpack, ports when holding a pipe or belt),
+  `SortingStationScreen` (chest rows plus a "Waiting" list: red for a full chest with its position).
+- Art: `tools/industry_art/sorting_station/` (`station.py` writes textures, models, blockstate; `anim.py`, `views.py`,
+  `concepts.py` make the previews).
+- Recipe: amethyst, glass, Item Filters, an Eye of Ender, polished deepslate, a Moonsilver plate.
+
+Checks: unit tests 33/33 (`run_sort.sh`), planner 11, motion 19, arm 12, anim 56; in-game bench 107/107 (8 new station
+tests: sorting by home, family, waiting with a notice, overflow, full in red, a dry home kept, belts, no hopper access);
+`run_checks` 0 problems. The shipped block model was rendered and matches the approved look.
+**Not seen in a client:** the renderer, glow, screen, item model transforms, sounds. Not installed.
+
+## Next
+- Owner: OK to install 1.13.0 (PC on, game closed), then try it in game.
+- Item Filter rework (families, ignore data, clip onto chests) is the next piece; the station already uses pipe-end filters.
+- Journal page for the station (journal.py) when the Journal pass comes.

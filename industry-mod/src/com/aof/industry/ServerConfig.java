@@ -35,6 +35,7 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.BooleanValue CONVEYOR_RIDERS;
     public static final ForgeConfigSpec.DoubleValue STILL_WATER;
     public static final ForgeConfigSpec.IntValue ASSEMBLER_RANGE, ASSEMBLER_SAVED;
+    public static final ForgeConfigSpec.IntValue SORTER_PACE, SORTER_LOT, SORTER_REACH;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -43,6 +44,14 @@ public final class ServerConfig {
                 .defineInRange("storageRange", 16, 1, 64);
         ASSEMBLER_SAVED = b.comment("How many recipes each Assembler can save.")
                 .defineInRange("savedRecipes", 20, 0, 64);
+        b.pop();
+        b.push("sorting_station");
+        SORTER_PACE = b.comment("Ticks between the Sorting Station sending one lot (20 ticks = 1 second).")
+                .defineInRange("pace", 10, 2, 200);
+        SORTER_LOT = b.comment("How many items the Sorting Station sends at a time.")
+                .defineInRange("lot", 16, 1, 64);
+        SORTER_REACH = b.comment("How many belt pieces the Sorting Station follows to find where a belt line ends.")
+                .defineInRange("beltReach", 128, 8, 1024);
         b.pop();
         b.push("seasoning");
         SEASONING = b.comment("Machines wear in: they count what they make and get a little faster at set milestones.")
