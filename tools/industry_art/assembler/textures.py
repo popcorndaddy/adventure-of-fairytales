@@ -6,7 +6,7 @@ from PIL import Image
 PAL = {'a': '1C1B1E', 'b': '2A292D', 'c': '3A383D', 'd': '4C4A50', 'e': '646168', 'f': '85818A',
        'g': '33230F', 'h': '4F3618', 'i': '6C4E22', 'j': '8C6A30', 'k': 'AC8640', 'l': 'C9A458',
        'p': '6A3A24', 'q': '9A5634', 'r': 'C4774A', 's': 'E09A6A', 'm': '3F7A66', 'n': '5E9C80',
-       'w': '1F5E54', 'x': '2A8C78', 'y': '3FB8A0', 'z': '9AF0DC', 'u': 'E8FFF8'}
+       'w': '3A1F5E', 'x': '6A3AA8', 'y': '9A6AE0', 'z': 'D8B8FF', 'u': 'F6EEFF'}
 R = {
     'plate': (0, 0, ["....cddddddc....", "..cdkkkkkkkkdc..", ".cdkjbbbbbbjkdc.", ".dkjbbxzzxbbjkd.", "cdjbbzbbbbzbbjdc", "dkbbzbbyybbzbbkd",
                      "dkbxbbyzzybbxbkd", "dkbzbyzbbzybzbkd", "dkbzbyzbbzybzbkd", "dkbxbbyzzybbxbkd", "dkbbzbbyybbzbbkd", "cdjbbzbbbbzbbjdc",

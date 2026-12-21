@@ -56,8 +56,7 @@ def frame(t, scale=13, size=(1000, 720), centre=(24, 17, 8), yaw=22, pitch=16):
         item(s, smoke, (x, y, 11), kk, 20 + k * 40)
     # chamber: side walls, back, plate, crystal and rings, ingredients
     box(s, (16, 4, 1), (17, 28, 15), frm, F('wall'))
-    box(s, (31, 4, 1), (32, 19, 15), frm, F('wall'))                          # the dome side: a slot up top lets the claw through
-    box(s, (31, 19, 1), (32, 28, 4), frm, F('wall')); box(s, (31, 19, 12), (32, 28, 15), frm, F('wall'))
+    box(s, (31, 4, 1), (32, 28, 15), frm, F('wall'))
     box(s, (17, 4, 14), (31, 28, 15.5), frm, F('back'))
     g = p['glow']
     box(s, (20, 4, 4), (28, 5.5, 12), arm, U('cylinder')); box(s, (20.5, 5.5, 4.5), (27.5, 6, 11.5), asm, Q('plate'), light=.55 + .45 * g)
@@ -73,23 +72,22 @@ def frame(t, scale=13, size=(1000, 720), centre=(24, 17, 8), yaw=22, pitch=16):
             item(s, ic, (24 + r * math.cos(ang), y, 8 + r * .9 * math.sin(ang)), 1.6 * (1 - .7 * pl ** 3), math.degrees(-ang) + 90)
     result = s.tex('aof_industry:item/transfer_arm') if False else None
     RES = Image.open(sys.argv[4]).convert('RGBA') if len(sys.argv) > 4 else None
-    # claw from the beam
-    x, d, j = p['claw_x'], p['claw_drop'], p['jaws']; top = 29.5
-    box(s, (x - 3, top - 2.5, 5.5), (x + 3, top, 10.5), arm, U('knuckle'))
-    box(s, (x - .5, top - d, 7.5), (x + .5, top - 2.5, 8.5), arm, U('rod'))
-    hy = top - d
-    box(s, (x - 2.2, hy - 3.5, 5.8), (x + 2.2, hy, 10.2), arm, U('lens'))
-    for sd in (-1, 1):                                                       # jaws hinged left and right, so the front shows what they hold
-        G = Rz(sd * j); o = np.array([x + sd * 2.0, hy - 3.5, 8])
-        box(s, (-.7, -3.8, -2.2), (.7, 0, 2.2), arm, U('jaw'), G, o, faces={'north': U('jaw'), 'south': U('jaw')})
-    rt = s.tex('aof_industry:item/emberbrass_gear') if RES is None else None
-    if p['result']:
-        if t < 41: item(s, icons[1] if RES is None else rt, (24, 13.5 + p['bob'], 8), 2.2, t * 4)
-        else: item(s, icons[1], (x, hy - 5.6, 7.2), 2.0, 0, p['swing'])
+    spark = s.tex('preview:particle/spark')                                 # stands in for the game's purple particles
+    def swirl(cx, cy, cz, strength, wind, phase):
+        if strength <= 0: return
+        for arm_ in range(3):
+            for k in range(7):
+                f = k / 6; r = (1 - wind * .7) * (1.4 + 4.8 * f); ang = phase + arm_ * 2.094 + f * (2.6 + 2 * wind)
+                item(s, spark, (cx + r * math.cos(ang), cy + (f - .5) * 3 * (1 - wind * .6), cz + r * .8 * math.sin(ang)), (.8 + .5 * (1 - f)) * strength, 0)
+    res = icons[1]
+    if p['here'] > 0: item(s, res, (24, 20.5 + p['bob'], 6.5), 2.4 * p['here'], p['here_spin'])
+    swirl(24, 20.5, 7, p['swirl_here'], p['wind_here'], t * .35)
+    if p['flash'] > 0: box(s, (-1.4, -2, -1.4), (1.4, 2, 1.4), asm, Q('crystal'), Ry(a), C, light=1.0)
     # dome end: base, pedestal, open glass dome, valve wheel
     box(s, (33, 4, 1), (47, 10, 15), arm, U('turret_side')); box(s, (36, 10, 4), (44, 11, 12), arm, U('turret_top'))
-    if p['on_dome'] or t >= 67: item(s, icons[1], (40, 13.2, 8), 2.2, 20)
-    cylinder(s, (40, 8), 3.8, 11, 19, glass, (0, 0, 16, 16), seg=10); ring(s, np.eye(3), np.array([40, 19.3, 8]), 3.6, arm, U('cylinder'), seg=12, w=.8, t=.8)
+    if p['there'] > 0: item(s, res, (40, 14, 8), 2.2 * p['there'], p['there_spin'])
+    swirl(40, 14.5, 8, p['swirl_there'], p['wind_there'], -t * .35)
+    cylinder(s, (40, 8), 3.8, 11, 19, glass, (0, 0, 16, 16), seg=10); box(s, (36, 19, 4), (44, 20.5, 12), arm, U('turret_top')); box(s, (39, 20.5, 7), (41, 22.5, 9), arm, U('band'))
     box(s, (40, 6, 16), (41, 7, 17), arm, U('rod')); ring(s, Rx(90), np.array([40.5, 7, 17.2]), 2.2, arm, U('cylinder'), seg=12, w=.8, t=.8)
     box(s, (44, 10, 6), (47, 30, 10), arm, U('fore_side')); box(s, (43.5, 28, 5.5), (47.5, 30, 10.5), arm, U('band'))
     # roof over the chamber and the ridge beam (drawn last so the claw sits inside it)
@@ -102,8 +100,8 @@ if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     fr = [frame(t / 2, 12, (1000, 660), (24, 17, 8), 24, 16).convert('RGB') for t in range(MO.CYCLE * 2)]
     q = [f.quantize(200) for f in fr]; q[0].save(OUT + '/assembler_anim.gif', save_all=True, append_images=q[1:], duration=25, loop=0)
-    picks = [0, 6, 16, 26, 32, 38, 43, 52, 63, 68, 75]; cols = 4; w, h = 450, 280
+    picks = [0, 10, 22, 31, 36, 41, 45, 49, 53, 58, 66, 76]; cols = 4; w, h = 450, 280
     sheet = Image.new('RGB', (cols * w, math.ceil(len(picks) / cols) * h), (139, 139, 139)); dr = ImageDraw.Draw(sheet)
     for i, t in enumerate(picks): sheet.paste(fr[t * 2].resize((w, h)), ((i % cols) * w, (i // cols) * h)); dr.text(((i % cols) * w + 6, (i // cols) * h + 4), f"tick {t}", fill=(20, 20, 20))
     sheet.save(OUT + '/assembler_sheet.png')
-    frame(30.5, 15).save(OUT + '/assembler_flare.png')
+    frame(40, 15).save(OUT + '/assembler_swirl.png')

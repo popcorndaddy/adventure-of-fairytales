@@ -5,18 +5,20 @@ import sys
 from PIL import Image
 PAL = {'a': '1C1B1E', 'b': '2A292D', 'c': '3A383D', 'd': '4C4A50', 'e': '646168', 'f': '85818A',
        'g': '33230F', 'h': '4F3618', 'i': '6C4E22', 'j': '8C6A30', 'k': 'AC8640', 'l': 'C9A458',
-       'p': '6A3A24', 'q': '9A5634', 'r': 'C4774A', 'w': '1F5E54', 'x': '2A8C78', 'y': '3FB8A0', 'z': '9AF0DC'}
+       'p': '6A3A24', 'q': '9A5634', 'r': 'C4774A', 'w': '3A1F5E', 'x': '6A3AA8', 'y': '9A6AE0', 'z': 'D8B8FF'}
 R = {
-    'beam_side': (0, 0, ["j" + "lllf" * 7 + "llj", "jk" + "c" * 28 + "kj", "jk" + "cbba" * 7 + "kj", "h" + "iiih" * 7 + "iih"]),
+    'beam_side': (0, 0, ["j" + "lllf" * 7 + "llj", "jk" + "kkkj" * 7 + "kj", "jk" + "jkkk" * 7 + "kj", "h" + "iiih" * 7 + "iih"]),
     'beam_top': (0, 4, ["j" + "k" * 30 + "j", "j" + "kkkkkkkh" * 3 + "kkkkkkj", "h" + "j" * 30 + "h"]),
-    'wall': (0, 8, ["hjjjjjjjjjjjjjjh", "jlkkkkkkkkkkkklj", "jkfkkkkkkkkkkfkj", "jkkkkiiiiiikkkkj", "jkkkiddddddikkkj", "jkkiddwxxwddikkj",
-                    "jkkidwxyyxwdikkj", "jkidwxyzzyxwdikj", "jkidwxyzzyxwdikj", "jkkidwxyyxwdikkj", "jkkiddwxxwddikkj", "jkkkiddddddikkkj",
-                    "jkkkkiiiiiikkkkj", "jkkkkkkkkkkkkkkj", "jkfkkkkkkkkkkfkj", "jhhhhhhhhhhhhhhj", "jkkkkkkkkkkkkkkj", "jkiiiiiiiiiiiikj",
+    'wall': (0, 8, ["hjjjjjjjjjjjjjjh", "jlkkkkkkkkkkkklj", "jkfkkkkkkkkkkfkj", "jkkkkkiiiikkkkkj", "jkkkkibbbbikkkkj", "jkkkkibxybikkkkj",
+                    "jkkkkibbybikkkkj", "jkkkkibyzbikkkkj", "jkkkkibxybikkkkj", "jkkkkibbybikkkkj", "jkkkkibyxbikkkkj", "jkkkkibxbbikkkkj",
+                    "jkkkkibbbbikkkkj", "jkkkkkiiiikkkkkj", "jkfkkkkkkkkkkfkj", "jhhhhhhhhhhhhhhj", "jkkkkkkkkkkkkkkj", "jkiiiiiiiiiiiikj",
                     "jkbbbbbbbbbbbbkj", "jkiiiiiiiiiiiikj", "jkbbbbbbbbbbbbkj", "jkiiiiiiiiiiiikj", "jkfkkkkkkkkkkfkj", "hiiiiiiiiiiiiiih"]),
-    'back': (16, 8, ["cddddddddddddddc", "dbbbbbbbbbbbbbbd", "dbccccccccccccbd", "dbcbbbbwwbbbbcbd", "dbcbbbwxxwbbbcbd", "dbcbbwxbbxwbbcbd",
-                     "dbcbbbwxxwbbbcbd", "dbcbbbbwwbbbbcbd", "dbcbbbbxxbbbbcbd", "dbccccccccccccbd", "dqrrrrrrrrrrrrqd", "dpqqqqqqqqqqqqpd",
-                     "dbccccccccccccbd", "dbcbbbbxxbbbbcbd", "dbcbbbbwwbbbbcbd", "dbcbbbwxxwbbbcbd", "dbcbbwxbbxwbbcbd", "dbcbbbwxxwbbbcbd",
-                     "dbcbbbbwwbbbbcbd", "dbccccccccccccbd", "dbbbbbbbbbbbbbbd", "dbfbbbbbbbbbbfbd", "dbbbbbbbbbbbbbbd", "cddddddddddddddc"]),
+
+    'back': (16, 8, ["cddddddddddddddc", "dbbbbbbbbbbbbbbd", "dbccccccccccccbd", "dbcbbbbbybbbbcbd", "dbcbbbbxybbbbcbd", "dbcbbbbbxbbbbcbd",
+                     "dbcbbbbyxbbbbcbd", "dbcbbbbbybbbbcbd", "dbcbbbbxbbbbbcbd", "dbccccccccccccbd", "dqrrrrrrrrrrrrqd", "dpqqqqqqqqqqqqpd",
+                     "dbccccccccccccbd", "dbcbbbbybbbbbcbd", "dbcbbbbyxbbbbcbd", "dbcbbbbbybbbbcbd", "dbcbbbbxybbbbcbd", "dbcbbbbbxbbbbcbd",
+                     "dbcbbbbybbbbbcbd", "dbccccccccccccbd", "dbbbbbbbbbbbbbbd", "dbfbbbbbbbbbbfbd", "dbbbbbbbbbbbbbbd", "cddddddddddddddc"]),
+
 }
 def build():
     im = Image.new("RGBA", (32, 32))
