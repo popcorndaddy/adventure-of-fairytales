@@ -105,6 +105,10 @@ def frost_bloom():
     W(DATA / "mysticalbees/tags/worldgen/biome/has_frost_bloom.json", {"replace": False, "values": FROST_BLOOM_BIOMES})
     W(DATA / "mysticalbees/forge/biome_modifier/frost_bloom_patch.json", {"type": "forge:add_features",
         "biomes": "#mysticalbees:has_frost_bloom", "features": "mysticalbees:frost_bloom_patch", "step": "vegetal_decoration"})
+    # like every vanilla flower, it crafts into dye (no dead ends, briefing rule 27)
+    W(DATA / "mysticalbees/recipes/light_blue_dye_from_frost_bloom.json", {"type": "minecraft:crafting_shapeless",
+        "group": "light_blue_dye", "ingredients": [{"item": "mysticalbees:frost_bloom"}],
+        "result": {"item": "minecraft:light_blue_dye"}})
     merge_values(DATA / "minecraft/tags/blocks/flower_pots.json", ["mysticalbees:potted_frost_bloom"])
     merge_values(DATA / "minecraft/tags/blocks/small_flowers.json", ["mysticalbees:frost_bloom"])
     merge_values(DATA / "minecraft/tags/items/small_flowers.json", ["mysticalbees:frost_bloom"])
