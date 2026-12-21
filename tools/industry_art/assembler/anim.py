@@ -6,6 +6,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 from zview import Scene, corners
 import textures as TX
+def load_from(path):
+    sp = importlib.util.spec_from_file_location(os.path.basename(path)[:-3] + 'x', path); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 def load(n):
     sp = importlib.util.spec_from_file_location(n, f'{H}/{n}.py'); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 AT, FT, MO = load('textures'), load('frame_textures'), load('motion')
@@ -33,12 +35,22 @@ def item(s, tex, c, k=2.0, spin=0, tilt=0):
     M = Ry(spin) @ Rx(tilt); d = M @ np.array([k, 0, 0]); u = M @ np.array([0, k, 0]); c = np.array(c, float)
     s.face((c - d + u, c + d + u, c - d - u), tex, (0, 0, 16, 16), 0, 1.0); s.face((c + d + u, c - d + u, c + d - u), tex, (0, 0, 16, 16), 0, 1.0)
 
+MEDIEVAL = os.environ.get('PALETTE') == 'medieval'                        # owner, 20 Dec 20:26: this design, the new palette
+if MEDIEVAL:
+    MD = load_from(H + '/../assembler_medieval/textures.py')
+    MAPU = {'base_side': 'stone', 'cylinder': 'brass', 'fore_side': 'iron', 'pipe': 'copper', 'rod': 'iron', 'turret_side': 'stone',
+            'turret_top': 'stone', 'band': 'iron'}
+    MAPQ = {'band': 'brass', 'copper': 'copper', 'crystal': 'amethyst', 'plate': 'altar_top', 'rim': 'iron'}
+    MAPF = {'back': 'stone', 'beam_side': 'wood', 'beam_top': 'wood', 'wall': 'stone'}
 def frame(t, scale=13, size=(1000, 720), centre=(24, 17, 8), yaw=22, pitch=16):
     p = MO.pose(t)
     s = Scene(R, scale, size, centre, yaw, pitch)
     arm, asm, frm, glass = (s.tex('aof_industry:block/' + n) for n in ('transfer_arm', 'assembler', 'assembler_frame')), None, None, None
     arm, asm, frm = [s.tex('aof_industry:block/' + n) for n in ('transfer_arm', 'assembler', 'assembler_frame')]
     glass = s.tex('minecraft:block/glass'); U, Q, F = TX.uv, AT.uv, FT.uv
+    if MEDIEVAL:
+        arm = asm = frm = s.tex('aof_industry:block/assembler_medieval')
+        U = lambda n: MD.uv(MAPU[n]); Q = lambda n: MD.uv(MAPQ[n]); F = lambda n: MD.uv(MAPF[n])
     box(s, (-16, -1, -16), (64, 0, 32), s.tex('minecraft:block/stone_bricks'), (0, 0, 16, 16))
     box(s, (0, 0, 0), (48, 3, 16), arm, U('base_side')); box(s, (0.5, 3, 0.5), (47.5, 4, 15.5), frm, F('beam_top'))
     # boiler (swells a touch on the wind-up)
@@ -48,7 +60,9 @@ def frame(t, scale=13, size=(1000, 720), centre=(24, 17, 8), yaw=22, pitch=16):
     box(s, (3, 27, 3), (13, 29, 13), arm, U('turret_top'))
     for x in (5, 11): box(s, (x - 1.2, 29, 9.8), (x + 1.2, 38, 12.2), arm, U('fore_side')); box(s, (x - 1.6, 38, 9.4), (x + 1.6, 39, 12.6), arm, U('band'))
     box(s, (14, 18, 6.5), (17, 21, 9.5), arm, U('pipe'))
-    smoke = s.tex('preview:particle/puff')        # stands in for Minecraft's own smoke particles
+    if MEDIEVAL:
+        box(s, (6.8, 8, 1.2), (9.2, 24, 2.6), asm, MD.uv('flask'), light=1.0); box(s, (6.4, 7.4, 1), (9.6, 8, 2.8), asm, MD.uv('brass')); box(s, (6.4, 24, 1), (9.6, 24.6, 2.8), asm, MD.uv('brass'))
+    smoke = s.tex('preview:particle/green_smoke' if MEDIEVAL else 'preview:particle/puff')        # stands in for Minecraft's own smoke particles
     for k in range(4):                                                     # puffs drifting up from the stacks
         age = (t - 30) if 30 <= t < 48 else (t if t < 14 else None)
         if age is None: break
@@ -58,6 +72,8 @@ def frame(t, scale=13, size=(1000, 720), centre=(24, 17, 8), yaw=22, pitch=16):
     box(s, (16, 4, 1), (17, 28, 15), frm, F('wall'))
     box(s, (31, 4, 1), (32, 28, 15), frm, F('wall'))
     box(s, (17, 4, 14), (31, 28, 15.5), frm, F('back'))
+    if MEDIEVAL:                                                            # one carved rune strip on each outer chamber wall
+        box(s, (15.8, 9, 6), (16, 23, 10), asm, MD.uv('rune'), light=.95); box(s, (32, 9, 6), (32.2, 23, 10), asm, MD.uv('rune'), light=.95)
     g = p['glow']
     box(s, (20, 4, 4), (28, 5.5, 12), arm, U('cylinder')); box(s, (20.5, 5.5, 4.5), (27.5, 6, 11.5), asm, Q('plate'), light=.55 + .45 * g)
     C = np.array([24, 15 + p['bob'], 8.0]); fl = p['flare']; a = p['rings']
