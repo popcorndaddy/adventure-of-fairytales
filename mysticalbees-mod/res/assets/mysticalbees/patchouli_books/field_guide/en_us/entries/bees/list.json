@@ -13,6 +13,12 @@
    "type": "patchouli:text",
    "text": "$(li)The five wild bees live in nests in the world. The Thunder Bee comes from lightning. The rest are made by $(bold)breeding$().$(li)Each crop bee uses its own crop as its flower, so keep one planted near the hive.$(li)Their combs centrifuge into that crop's $(bold)essence$().$(li)Wild bees like a climate; see $(l:mysticalbees:bees/climate)Climate$(/l).",
    "title": "Good to Know"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "With Storage and Industry installed there is one more: the $(l:mysticalbees:bees/moonsilver)Moonsilver Bee$(/l), bred from a Gale Bee and an Iron Bee, which turns Moonsilver Ore into nuggets.",
+   "title": "With Storage and Industry",
+   "flag": "mod:aof_industry"
   }
  ]
 }

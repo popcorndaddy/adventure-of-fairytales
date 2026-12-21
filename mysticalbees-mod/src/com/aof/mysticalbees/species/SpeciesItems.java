@@ -14,7 +14,7 @@ import java.util.Map;
 
 /**
  * Phase 3 batch 1 (board #206): the Bloom, Glow, Frost, Gale and Thunder Bees, their combs and items, and the Frost
- * Bloom. The data for each species (genes, flower, job, comb outputs) is written by tools/mb_species.py.
+ * Bloom; and the Moonsilver Bee (with Storage and Industry). The data for each species (genes, flower, job, comb outputs) is written by tools/mb_species.py.
  */
 public final class SpeciesItems {
     public static final RegistryObject<EntityType<MysticalBee>> BLOOM_BEE = MBEntities.bee("bloom_bee");
@@ -22,6 +22,20 @@ public final class SpeciesItems {
     public static final RegistryObject<EntityType<MysticalBee>> FROST_BEE = MBEntities.bee("frost_bee");
     public static final RegistryObject<EntityType<MysticalBee>> GALE_BEE = MBEntities.bee("gale_bee");
     public static final RegistryObject<EntityType<MysticalBee>> THUNDER_BEE = MBEntities.bee("thunder_bee");
+    /** Bred from a Gale Bee and Productive Bees' Iron Bee; only with Storage and Industry (Main's request, owner 21 Dec). */
+    public static final RegistryObject<EntityType<MysticalBee>> MOONSILVER_BEE = MBEntities.bee("moonsilver_bee");
+    /** The mod the Moonsilver Bee needs: its flower is that mod's Moonsilver Ore and its comb gives that mod's nuggets. */
+    public static final String INDUSTRY = "aof_industry";
+
+    /** Items that only make sense with Storage and Industry; hidden from the creative tab and JEI without it. */
+    public static final java.util.List<RegistryObject<Item>> INDUSTRY_ONLY = new java.util.ArrayList<>();
+
+    /** True when this item should be shown: everything, except Storage and Industry items when that mod is missing. */
+    public static boolean shown(Item item) {
+        if (net.minecraftforge.fml.ModList.get().isLoaded(INDUSTRY)) return true;
+        for (RegistryObject<Item> o : INDUSTRY_ONLY) if (o.get() == item) return false;
+        return true;
+    }
 
     /** Comb item -> its tint (base layer, fleck layer) on Productive Bees' comb textures. */
     public static final Map<RegistryObject<Item>, int[]> COMB_TINTS = new LinkedHashMap<>();
@@ -31,6 +45,7 @@ public final class SpeciesItems {
     public static final RegistryObject<Item> FROST_COMB = comb("frost_comb", 0xe2f3ff, 0x4b80c5);
     public static final RegistryObject<Item> GALE_COMB = comb("gale_comb", 0xd9dee5, 0xffffff);
     public static final RegistryObject<Item> THUNDER_COMB = comb("thunder_comb", 0x6a7286, 0xffd93f);
+    public static final RegistryObject<Item> MOONSILVER_COMB = comb("moonsilver_comb", 0xc8d2f0, 0x5a62a8);
 
     public static final RegistryObject<Item> VERDANT_POLLEN = MysticalBees.ITEMS.register("verdant_pollen",
             () -> new VerdantPollenItem(new Item.Properties()));
@@ -53,6 +68,8 @@ public final class SpeciesItems {
         egg("frost_bee", FROST_BEE, 0xd1eafb, 0x3461a0);
         egg("gale_bee", GALE_BEE, 0xa6aeb9, 0xf1f5f9);
         egg("thunder_bee", THUNDER_BEE, 0x565e70, 0xffd93f);
+        INDUSTRY_ONLY.add(egg("moonsilver_bee", MOONSILVER_BEE, 0x464d8c, 0xd8e0f5));
+        INDUSTRY_ONLY.add(MOONSILVER_COMB);
     }
 
     private static RegistryObject<Item> comb(String name, int base, int flecks) {
@@ -65,8 +82,8 @@ public final class SpeciesItems {
         return MysticalBees.ITEMS.register(name, () -> new MysticalBees.TipItem(new Item.Properties(), "tooltip.mysticalbees." + name));
     }
 
-    private static void egg(String bee, RegistryObject<EntityType<MysticalBee>> type, int a, int b) {
-        MysticalBees.ITEMS.register(bee + "_spawn_egg", () -> new ForgeSpawnEggItem(type, a, b, new Item.Properties()));
+    private static RegistryObject<Item> egg(String bee, RegistryObject<EntityType<MysticalBee>> type, int a, int b) {
+        return MysticalBees.ITEMS.register(bee + "_spawn_egg", () -> new ForgeSpawnEggItem(type, a, b, new Item.Properties()));
     }
 
     /** Lets a flower pot take the Frost Bloom; called once in common setup. */

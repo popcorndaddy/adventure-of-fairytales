@@ -333,6 +333,9 @@ entry("bees", "list", "About the New Bees", 'productivebees:spawn_egg_configurab
          "$(li)Each crop bee uses its own crop as its flower, so keep one planted near the hive."
          "$(li)Their combs centrifuge into that crop's $(bold)essence$()."
          "$(li)Wild bees like a climate; see " + L("bees/climate", "Climate") + ".", "Good to Know"),
+    dict(text("With Storage and Industry installed there is one more: the " + L("bees/moonsilver", "Moonsilver Bee")
+              + ", bred from a Gale Bee and an Iron Bee, which turns Moonsilver Ore into nuggets.", "With Storage and Industry"),
+         flag="mod:aof_industry"),
 ])
 groups = [("elements", "Elemental Bees", BEES[0:10]), ("animals", "Animal Bees", BEES[10:19]), ("metals", "Twilight Metal Bees", BEES[19:])]
 for gi, (gid, gname, lst) in enumerate(groups):
@@ -443,6 +446,17 @@ entry("bees", "thunder", "Thunder Bee", MB + "thunder_bee_spawn_egg", 10, [
     spot(MB + "storm_essence", "With Iron's Spells it counts toward lightning runes.", "Storm Essence", link=False),
     text("Very rarely, a Thunder Bee turns up in a winged helmet and a red cape, carrying a tiny hammer.", "A Rumour"),
 ])
+
+# Moonsilver Bee: only with Storage and Industry (Main's request, owner 21 Dec "Build it"), so the entry is flagged
+entry("bees", "moonsilver", "Moonsilver Bee", MB + "moonsilver_bee_spawn_egg", 11, [
+    bee_page("moonsilver_bee", "Moonsilver Bee", "A night-blue bee with moonsilver stripes. Its only flower is "
+             "$(item)Moonsilver Ore$() from Storage and Industry, the ore found high on mountain tops. It likes the cold."),
+    {"type": "mysticalbees:breeding", "header": "Breeding", "parent1": MB + "gale_bee_spawn_egg",
+     "parent2": egg("productivebees:iron"), "entity": MB + "moonsilver_bee",
+     "text": "Breed a " + L("bees/gale", "Gale Bee") + " with Productive Bees' Iron Bee. Keep Moonsilver Ore near the hive."},
+    centrifuge("Moonsilver Comb", MB + "moonsilver_comb", "aof_industry:moonsilver_nugget",
+               "1 to 3 Moonsilver nuggets, plus honey and wax."),
+], flag="mod:aof_industry")
 
 # ---------------------------------------------------------------- Stormforged
 entry("stormforged", "overview", "Stormforged Set", MB + "stormforged_chestplate", 0, [

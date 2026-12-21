@@ -37,6 +37,21 @@ toolchain in this container). Main's 1.4.0 test jar was built from `6eaab20`, be
 - **Field Guide** (five bee pages, Climate page, list and numbers updated), Jade lines, five quests in
   `44_storm_and_pollen` (ids only added).
 
+## Moonsilver Bee (Main's request; owner chose the night sky look and said "Build it", 21 Dec)
+
+- Indigo body with moonsilver stripes (`tools/quality/species_bee_art.py`, "moonsilver"); comb tinted #c8d2f0 / #5a62a8.
+- Likes the cold; its only flower is `aof_industry:moonsilver_ore` (block tag `mysticalbees:flowers/moonsilver`,
+  optional entry); no job of its own.
+- Bred from `mysticalbees:gale_bee` and `productivebees:iron` (`recipes/bee_breeding/moonsilver_bee.json`).
+- Comb: 1 to 3 of `#forge:nuggets/moonsilver`, honey and wax.
+- Only with Storage and Industry: produce, breeding and centrifuge recipes carry `forge:mod_loaded aof_industry`;
+  without it the egg and comb are hidden from the creative tab and JEI, and the Field Guide entry is flagged
+  `mod:aof_industry`. The entity itself is always registered (Forge can't skip it), so it may still show in
+  Productive Bees' own JEI bee list.
+- **Needs from Industry:** an item in `forge:nuggets/moonsilver` (the nugget is on `main-session/industry-ch1`); the Field
+  Guide's centrifuge page shows `aof_industry:moonsilver_nugget`.
+- Selftest step "Moonsilver Bee" checks both cases.
+
 ## No dead ends (briefing rule 27)
 
 Every new item leads somewhere: combs → centrifuge; Verdant Pollen → fertiliser, compost, Ars Earth Essence, Iron's
@@ -63,6 +78,8 @@ phase 5 gives it a use of ours.
 - `/summon mysticalbees:thunder_bee` with `thorOdds = 1`: Thor's helmet, cape and hammer move with the bee; the hammer
   crackles. Same for Jack Frost (scarf, frosted grass) and the May Queen (crown).
 - A bee outside its climate shows the uneasy Jade line on a dedicated server.
+- With Storage and Industry: breed a Gale Bee and an Iron Bee into a Moonsilver Bee; with Moonsilver Ore near its hive
+  its comb centrifuges into nuggets. Without it: no egg or comb in the creative tab or JEI.
 - Packed ice within 3 blocks of a Frost Bee hive in a warm biome: the bee's Jade line turns to "Eased" and it stops puffing.
 
 ## Known and left

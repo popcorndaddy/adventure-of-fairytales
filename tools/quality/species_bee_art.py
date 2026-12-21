@@ -56,9 +56,16 @@ SPECIES = {
                 "b": "#fff47e", "n": "#ffd93f", "k": "#e9b31d", "X": "#b8870f",
                 "w": "#e2e8f3", "f": "#c5cfdf", "s": "#a0acc1", "d": "#78849b",
                 "e": "#0f1218", "i": "#ffe94a"},
+    # night-sky indigo body, moonsilver stripes and fuzz (owner, 21 Dec: option A "night sky", over a silver body that
+    # looked too close to the Frost Bee); the stripes use Storage and Industry's Moonsilver ingot ramp
+    "moonsilver": {"H": "#6e76b8", "L": "#5a62a8", "M": "#464d8c", "S": "#343a6e", "D": "#22264d",
+                   "b": "#f7faff", "n": "#d8e0f5", "k": "#b7c4e5", "X": "#8e9ecd",
+                   "w": "#f7faff", "f": "#e6ecf9", "s": "#c9d3ee", "d": "#a3b0d6",
+                   "e": "#0d0e1f", "i": "#d8e0f5"},
 }
 
-NAMES = {"bloom": "Bloom Bee", "glow": "Glow Bee", "frost": "Frost Bee", "gale": "Gale Bee", "thunder": "Thunder Bee"}
+NAMES = {"bloom": "Bloom Bee", "glow": "Glow Bee", "frost": "Frost Bee", "gale": "Gale Bee", "thunder": "Thunder Bee",
+         "moonsilver": "Moonsilver Bee"}
 
 
 def palette(sp):
@@ -118,7 +125,7 @@ def tile(geo, tex, size=(240, 200), yaw=28, pitch=-14, scale=13):
 def preview(out_root, tag="v1"):
     geo = m.bee_geo()
     gray = (139, 139, 139, 255)
-    order = ["bloom", "glow", "frost", "gale", "thunder"]
+    order = ["bloom", "glow", "frost", "gale", "thunder", "moonsilver"]
     cols = len(order) + 2
     W, H = 230, 210
     sheet = Image.new("RGBA", (W * cols, H * 3 + 270), gray)

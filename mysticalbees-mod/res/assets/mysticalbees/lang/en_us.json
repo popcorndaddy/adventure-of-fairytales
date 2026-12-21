@@ -135,11 +135,13 @@
  "entity.mysticalbees.frost_bee": "Frost Bee",
  "entity.mysticalbees.gale_bee": "Gale Bee",
  "entity.mysticalbees.thunder_bee": "Thunder Bee",
+ "entity.mysticalbees.moonsilver_bee": "Moonsilver Bee",
  "item.mysticalbees.bloom_bee_spawn_egg": "Bloom Bee Spawn Egg",
  "item.mysticalbees.glow_bee_spawn_egg": "Glow Bee Spawn Egg",
  "item.mysticalbees.frost_bee_spawn_egg": "Frost Bee Spawn Egg",
  "item.mysticalbees.gale_bee_spawn_egg": "Gale Bee Spawn Egg",
  "item.mysticalbees.thunder_bee_spawn_egg": "Thunder Bee Spawn Egg",
+ "item.mysticalbees.moonsilver_bee_spawn_egg": "Moonsilver Bee Spawn Egg",
  "item.mysticalbees.bloom_comb": "Bloom Comb",
  "tooltip.mysticalbees.bloom_comb": "Made by Bloom Bees. A centrifuge turns it into bone meal, small flowers, honey, wax and sometimes Verdant Pollen.",
  "item.mysticalbees.glow_comb": "Glow Comb",
@@ -150,6 +152,8 @@
  "tooltip.mysticalbees.gale_comb": "Made by Gale Bees. A centrifuge turns it into feathers, honey, wax, sometimes Storm Pollen and now and then a phantom membrane.",
  "item.mysticalbees.thunder_comb": "Thunder Comb",
  "tooltip.mysticalbees.thunder_comb": "Made by Thunder Bees. A centrifuge turns it into redstone, honey, wax, sometimes Storm Essence and now and then a Bottle o' Lightning.",
+ "item.mysticalbees.moonsilver_comb": "Moonsilver Comb",
+ "tooltip.mysticalbees.moonsilver_comb": "Made by Moonsilver Bees. A centrifuge turns it into 1 to 3 Moonsilver nuggets, honey and wax.",
  "item.mysticalbees.verdant_pollen": "Verdant Pollen",
  "tooltip.mysticalbees.verdant_pollen": "Works like bone meal on a plant and every plant around it in a 3x3 patch. Also makes Organic Compost, Ars Nouveau Earth Essence and Iron's Spells nature runes.",
  "item.mysticalbees.glow_wax": "Glow Wax",
@@ -184,5 +188,6 @@
  "jade.mysticalbees.bee.glow_bee": "Ripens cave vines near its hive. Flower: cave vines or azalea",
  "jade.mysticalbees.bee.frost_bee": "Fills a cauldron by its hive with powder snow. Flower: Frost Bloom, ice or snow",
  "jade.mysticalbees.bee.gale_bee": "Its hive works twice as fast in thunderstorms. Flower: Stormbloom",
- "jade.mysticalbees.bee.thunder_bee": "Guards its hive with lightning in thunderstorms. Flower: Stormbloom"
+ "jade.mysticalbees.bee.thunder_bee": "Guards its hive with lightning in thunderstorms. Flower: Stormbloom",
+ "jade.mysticalbees.bee.moonsilver_bee": "Gathers Moonsilver from its ore. Flower: Moonsilver Ore"
 }

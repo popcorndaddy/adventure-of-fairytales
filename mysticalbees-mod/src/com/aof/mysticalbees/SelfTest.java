@@ -96,6 +96,7 @@ public final class SelfTest {
             step("Batch 1 nests and the Frost Bloom", () -> batchOneNests(origin));
             step("Rare look-alike bees", () -> easterEggs(origin));
             step("Climate blocks near a hive", () -> climateBlocks(origin));
+            step("Moonsilver Bee", this::moonsilverBee);
             step("Mystical Agriculture crops", () -> cultivars(origin));
             step("Garden health", () -> garden(origin));
             step("Garden shimmer", () -> shimmer(origin));
@@ -172,6 +173,34 @@ public final class SelfTest {
             check(level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "centrifuge/" + comb)).isPresent()
                             || level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "centrifuge/" + comb + "_without_irons")).isPresent(),
                     "A centrifuge can open " + comb, "no centrifuge recipe for " + comb);
+        }
+    }
+
+    /** With Storage and Industry it is bred and its comb gives nuggets; without it nothing leads to it. */
+    private void moonsilverBee() {
+        var data = com.aof.mysticalbees.species.SpeciesLoader.get("mysticalbees:moonsilver_bee");
+        check(data != null && data.climate() == com.aof.mysticalbees.species.SpeciesData.Climate.COLD,
+                "The Moonsilver Bee's species file loaded (likes the cold)", "species: " + data);
+        boolean industry = net.minecraftforge.fml.ModList.get().isLoaded(com.aof.mysticalbees.species.SpeciesItems.INDUSTRY);
+        var rm = level.getRecipeManager();
+        boolean bred = rm.byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "bee_breeding/moonsilver_bee")).isPresent();
+        boolean spun = rm.byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "centrifuge/moonsilver_comb")).isPresent();
+        boolean made = rm.byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "bee_produce/moonsilver_bee")).isPresent();
+        if (industry) {
+            check(bred && spun && made, "With Storage and Industry: Moonsilver Bee breeding, produce and centrifuge recipes are loaded",
+                    "breeding " + bred + ", produce " + made + ", centrifuge " + spun);
+            var ore = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation("aof_industry", "moonsilver_ore"));
+            check(ore != null && ore.defaultBlockState().is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
+                            new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "flowers/moonsilver"))),
+                    "Moonsilver Ore is the Moonsilver Bee's flower", "ore " + ore);
+            check(!net.minecraft.core.registries.BuiltInRegistries.ITEM.getTag(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM,
+                            new net.minecraft.resources.ResourceLocation("forge", "nuggets/moonsilver"))).map(t -> t.size() == 0).orElse(true),
+                    "Storage and Industry has a Moonsilver nugget for the comb", "forge:nuggets/moonsilver is empty");
+        } else {
+            check(!bred && !spun && !made, "Without Storage and Industry no Moonsilver Bee recipe loads",
+                    "breeding " + bred + ", produce " + made + ", centrifuge " + spun);
+            check(!com.aof.mysticalbees.species.SpeciesItems.shown(com.aof.mysticalbees.species.SpeciesItems.MOONSILVER_COMB.get()),
+                    "Without Storage and Industry the Moonsilver Comb is hidden", "it is shown");
         }
     }
 

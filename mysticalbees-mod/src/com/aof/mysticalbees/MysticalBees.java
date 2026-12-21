@@ -151,7 +151,7 @@ public class MysticalBees {
             .title(Component.translatable("itemGroup.mysticalbees"))
             .icon(() -> new ItemStack(BLOOM_POLLEN.get()))
             .displayItems((params, out) -> {
-                ITEMS.getEntries().forEach(i -> out.accept(i.get().getDefaultInstance()));
+                ITEMS.getEntries().forEach(i -> { if (com.aof.mysticalbees.species.SpeciesItems.shown(i.get())) out.accept(i.get().getDefaultInstance()); });
                 // the four cultivars' seeds and essences (registered by Mystical Agriculture)
                 for (String c : BeeList.CULTIVARS)
                     for (String suffix : new String[]{"_seeds", "_essence"}) {

@@ -42,12 +42,20 @@ SPECIES = {
                         job="storm_guard", reach=8, comb="thunder_comb", tint=("#ffe680", "#7a7ad8"),
                         outputs=[("minecraft:redstone", None, 1, 3), ("mysticalbees:storm_essence", 20, 1, 1)],
                         irons=(IRONS_BOTTLE, 5)),
+    # Main's request, owner approved 21 Dec ("Build it"): only with Storage and Industry (aof_industry), whose Moonsilver
+    # ore is its flower and whose nuggets its comb gives; bred from a Gale Bee and Productive Bees' Iron Bee
+    "moonsilver_bee": dict(climate="cold", flower="mysticalbees:flowers/moonsilver", blocks=[], colors=("#464d8c", "#d8e0f5"),
+                           genes={"endurance": 1, "weather_tolerance": 1, "temper": 1}, job="none", reach=0,
+                           comb="moonsilver_comb", tint=("#c8d2f0", "#5a62a8"),
+                           outputs=[("#forge:nuggets/moonsilver", None, 1, 3)],
+                           requires="aof_industry", parents=("mysticalbees:gale_bee", "productivebees:iron")),
 }
 # flower tags our species use (block tags); Stormbloom Flower is crafted from Stormbloom essence (owner: Stormbloom only)
 FLOWER_TAGS = {
     "glow": ["minecraft:cave_vines", "minecraft:cave_vines_plant", "minecraft:azalea", "minecraft:flowering_azalea"],
     "frost": ["mysticalbees:frost_bloom"],
     "storm": ["mysticalbees:stormbloom_flower"],
+    "moonsilver": [{"id": "aof_industry:moonsilver_ore", "required": False}],
 }
 # our own items that are plain generated sprites (the combs use Productive Bees' comb model instead)
 SPRITES = ["verdant_pollen", "glow_wax", "frost_pollen", "storm_pollen", "storm_essence"]
@@ -86,10 +94,22 @@ def main():
               "comb": f"mysticalbees:{s['comb']}"}
         if s["blocks"]: sp["flower_blocks"] = s["blocks"]
         W(f"{DATA}/mysticalbees/mb_species/{bee}.json", sp)
-        W(f"{DATA}/mysticalbees/recipes/bee_produce/{bee}.json", {"type": "productivebees:advanced_beehive",
-          "ingredient": f"mysticalbees:{bee}", "results": [{"item": {"item": f"mysticalbees:{s['comb']}"}}]})
+        needs = [{"type": "forge:mod_loaded", "modid": s["requires"]}] if "requires" in s else []
+        produce = {"type": "productivebees:advanced_beehive",
+                   "ingredient": f"mysticalbees:{bee}", "results": [{"item": {"item": f"mysticalbees:{s['comb']}"}}]}
+        if needs: produce["conditions"] = needs
+        W(f"{DATA}/mysticalbees/recipes/bee_produce/{bee}.json", produce)
         comb = s["comb"]
-        if "irons" in s:   # Iron's Spells is in the pack; without it the comb gives everything else
+        if "parents" in s:   # bred like Productive Bees' own bees, only when every bee involved exists
+            p1, p2 = s["parents"]
+            W(f"{DATA}/mysticalbees/recipes/bee_breeding/{bee}.json", {"type": "productivebees:bee_breeding",
+              "parent1": p1, "parent2": p2, "offspring": [f"mysticalbees:{bee}"],
+              "conditions": needs + [{"type": "productivebees:bee_exists", "bee": b} for b in (f"mysticalbees:{bee}", p1, p2)]})
+        if needs:
+            only = centrifuge(comb, s)
+            only["conditions"] = needs
+            W(f"{DATA}/mysticalbees/recipes/centrifuge/{comb}.json", only)
+        elif "irons" in s:   # Iron's Spells is in the pack; without it the comb gives everything else
             with_irons = centrifuge(comb, s, s["irons"])
             with_irons["conditions"] = [{"type": "forge:mod_loaded", "modid": "irons_spellbooks"}]
             W(f"{DATA}/mysticalbees/recipes/centrifuge/{comb}.json", with_irons)
