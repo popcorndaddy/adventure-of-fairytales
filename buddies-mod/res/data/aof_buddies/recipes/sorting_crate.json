@@ -1,13 +1,4 @@
 {
-  "conditions": [
-    {
-      "type": "forge:not",
-      "value": {
-        "type": "forge:mod_loaded",
-        "modid": "aof_industry"
-      }
-    }
-  ],
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "LPL",

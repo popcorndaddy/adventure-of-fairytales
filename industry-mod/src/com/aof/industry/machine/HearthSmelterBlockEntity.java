@@ -66,25 +66,6 @@ public final class HearthSmelterBlockEntity extends MachineBlockEntity {
         return false;
     }
 
-    /** One smeltable item into each empty lane whose output has room (never fuel-only items like coal). */
-    @Override protected boolean takeIngredients(net.minecraftforge.items.IItemHandler src) {
-        boolean moved = false;
-        for (int l = 0; l < lanes(); l++) {
-            if (!items.get(IN + l).isEmpty()) continue;
-            for (int i = 0; i < src.getSlots(); i++) {
-                ItemStack s = src.getStackInSlot(i);
-                if (s.isEmpty() || feedFuel(s)) continue;
-                var r = recipe(s);
-                if (r.isEmpty()) continue;
-                ItemStack out = items.get(OUT + l), res = r.get().getResultItem(level.registryAccess());
-                if (!out.isEmpty() && (!ItemStack.isSameItemSameTags(out, res) || out.getCount() + res.getCount() > out.getMaxStackSize())) continue;
-                items.set(IN + l, src.extractItem(i, 1, false));
-                moved = true;
-                break;
-            }
-        }
-        return moved;
-    }
 
     @Override protected boolean hasWork() {
         for (int l = 0; l < lanes(); l++) if (canSmelt(l)) return true;

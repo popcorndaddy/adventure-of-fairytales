@@ -14,14 +14,12 @@ public final class ClientSetup {
 
     public static void init(IEventBus modBus) {
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> {
-            MenuScreens.register(Registry.SORTING_CRATE_MENU.get(), CrateScreen::new);
             MenuScreens.register(Registry.POUCH_MENU.get(), PouchScreen::new);
             MenuScreens.register(Registry.ASSEMBLER_MENU.get(), AssemblerScreen::new);
         }));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
             e.registerBlockEntityRenderer(Registry.MECHANICAL_PRESS_BE.get(), PressRenderer::new);
             e.registerBlockEntityRenderer(Registry.HEARTH_SMELTER_BE.get(), MachineRenderers.Smelter::new);
-            e.registerBlockEntityRenderer(Registry.SORTING_CRATE_BE.get(), CrateGemRenderer::new);
             e.registerBlockEntityRenderer(Registry.ARTIFICERS_ANVIL_BE.get(), AnvilRenderer::new);
             e.registerBlockEntityRenderer(Registry.HAND_CRANK_BE.get(), HandCrankRenderer::new);
             e.registerBlockEntityRenderer(Registry.WATER_WHEEL_BE.get(), WaterWheelRenderer::new);
@@ -54,23 +52,9 @@ public final class ClientSetup {
             e.register(MachineRenderers.SMELTER_GEAR);
             e.register(FilterRenderer.GATE); e.register(FilterRenderer.GRATE);
             for (var m : TransferArmRenderer.MODELS) e.register(m);
-            for (String c : new String[]{"sorting_crate", "iron_sorting_crate", "emberbrass_sorting_crate", "moonsilver_sorting_crate"})
-            {
-                e.register(CrateGemRenderer.lidModel(new net.minecraft.resources.ResourceLocation("aof_industry", c)));
-                e.register(CrateGemRenderer.latchModel(new net.minecraft.resources.ResourceLocation("aof_industry", c)));
-            }
         });
-        modBus.addListener((net.minecraftforge.client.event.RegisterColorHandlersEvent.Item e) -> e.register((stack, layer) -> {
-            if (layer == 0) return -1;
-            var d = com.aof.industry.crate.TuningForkItem.prong(stack, layer == 1 ? "ProngA" : "ProngB");
-            if (d == null) return -1;
-            float[] c = d.getTextureDiffuseColors();
-            return 0xFF000000 | (int) (c[0] * 255) << 16 | (int) (c[1] * 255) << 8 | (int) (c[2] * 255);
-        }, Registry.TUNING_FORK.get()));
         modBus.addListener((net.minecraftforge.client.event.RegisterParticleProvidersEvent e) ->
                 { e.registerSpriteSet(Registry.ANVIL_SPARK.get(), AnvilSparkParticle.Provider::new); e.registerSpriteSet(Registry.RUNE_SMOKE.get(), RuneSmokeParticle.Provider::new); });
-        MinecraftForge.EVENT_BUS.addListener(OutlineRenderer::tick);
-        MinecraftForge.EVENT_BUS.addListener(OutlineRenderer::render);
         MinecraftForge.EVENT_BUS.addListener(BeltPreview::render);
         MinecraftForge.EVENT_BUS.addListener(WrenchOverlay::tick);
         MinecraftForge.EVENT_BUS.addListener(WrenchOverlay::render);

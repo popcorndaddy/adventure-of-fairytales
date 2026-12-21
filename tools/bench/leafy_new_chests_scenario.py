@@ -44,7 +44,7 @@ cmds = [f"forceload add {X-40} {Z-40} {X+40} {Z+40}", "gamerule doMobSpawning fa
         f"setblock {STAMPED[0]} {STAMPED[1]} {STAMPED[2]} minecraft:chest[facing=north]"]
 for block, (x, y, z) in STORES.values():
     cmds.append(f"setblock {x} {y} {z} {block}")
-cmds.append(f"setblock {CRATE[0]} {CRATE[1]} {CRATE[2]} aof_industry:sorting_crate[facing=north]{{Items:{items(*LOAD)}}}")
+cmds.append(f"setblock {CRATE[0]} {CRATE[1]} {CRATE[2]} aof_buddies:sorting_crate[facing=north]{{Items:{items(*LOAD)}}}")
 say(cmds)
 say([f"leafy stamp {STAMPED[0]} {STAMPED[1]} {STAMPED[2]} up 8 8 red 64"])
 say([f'summon aof_buddies:leafy_traveler {X} {Y} {Z} {{Owner:[I;1,2,3,4],PersistenceRequired:1b,LeafyMode:2,SortingCharm:1b,'
@@ -89,7 +89,7 @@ check(far <= 8, f"idle in Organize mode he stays by his chests (farthest {far:.1
 before = {n: ids(*p) for n, (_, p) in STORES.items()}
 say([f"data merge entity {LEAFY} {{LeafyMode:3}}",
      f"setblock {CRATE[0]} {CRATE[1]} {CRATE[2]} air",
-     f"setblock {CRATE[0]} {CRATE[1]} {CRATE[2]} aof_industry:sorting_crate[facing=north]{{Items:{items(('minecraft:cooked_beef', 8))}}}"])
+     f"setblock {CRATE[0]} {CRATE[1]} {CRATE[2]} aof_buddies:sorting_crate[facing=north]{{Items:{items(('minecraft:cooked_beef', 8))}}}"])
 far = 0.0
 for _ in range(36):                               # 3 minutes
     time.sleep(5)

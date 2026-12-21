@@ -289,13 +289,12 @@ Each bigger tier smelts more side by side: three, five, then seven lanes at once
 Hoppers work the same as on the press: items in the top, fuel in the sides, results out of the bottom.
 """, [craft('aof_industry:hearth_smelter')], sort=2)
 entry('industry', 'tiers', 'Bigger Machines', 'aof_industry:moonsilver_hearth_smelter', """
-Smelters, presses and Sorting Crates all come in four tiers: the plain one, then $(l)Iron-bound$(), $(l)Emberbrass$() and $(l)Moonsilver$().
+Smelters and presses both come in four tiers: the plain one, then $(l)Iron-bound$(), $(l)Emberbrass$() and $(l)Moonsilver$().
 
-You build each tier in a crafting table with the one before it in the middle, the old machine wrapped in the new metal. A crate keeps its upgrades when you do; a machine drops them when you break it, so put them back afterwards.
+You build each tier in a crafting table with the one before it in the middle, the old machine wrapped in the new metal. A machine keeps its press die and wear-in when you do, but drops its upgrades when you break it, so put them back afterwards.
 
 $(li)Smelters: 1, 3, 5, then 7 lanes.
 $(li)Presses: 1, 3, 5, then 7 items each stroke. Every item still wears the die and burns its own share of fuel.
-$(li)Crates: see the Sorting Crates page.
 """, [craft('aof_industry:iron_hearth_smelter', 'aof_industry:emberbrass_hearth_smelter'), craft('aof_industry:moonsilver_hearth_smelter'),
       craft('aof_industry:iron_mechanical_press', 'aof_industry:emberbrass_mechanical_press'), craft('aof_industry:moonsilver_mechanical_press')], sort=3)
 entry('industry', 'upgrades', 'Upgrades', 'aof_industry:speed_upgrade', """
@@ -304,31 +303,14 @@ Every machine has a tab on the side of its screen. Click it to open the upgrade 
 $(li)$(l)Speed$(): 1.5 times faster each, up to four, but it eats fuel faster.
 $(li)$(l)Efficiency$(): makes fuel last longer, up to four.
 $(li)$(l)Auto-output$(): pushes finished items into the chest or machine beside it.
-$(li)$(l)Reach$(): for Sorting Crates only. Each one widens a gathering crate's pull by four blocks.
-
-Speed works in crates too.
-""", [craft('aof_industry:upgrade_frame', 'aof_industry:speed_upgrade'), craft('aof_industry:efficiency_upgrade', 'aof_industry:output_upgrade'),
-      craft('aof_industry:reach_upgrade')], sort=4)
-entry('industry', 'crates', 'Sorting Crates', 'aof_industry:sorting_crate', """
-A Sorting Crate is where you drop items for your Leafy Traveler to sort. Put items in the top or sides and it carries each one to the chest it belongs in. Anything it can't place waits in the green bottom row.
+""", [craft('aof_industry:upgrade_frame', 'aof_industry:speed_upgrade'), craft('aof_industry:efficiency_upgrade', 'aof_industry:output_upgrade')], sort=4)
+entry('industry', 'crates', "Leafy's Crate", 'aof_buddies:sorting_crate', """
+A Sorting Crate is your Leafy Traveler's inbox. Put things in the top or sides and Leafy carries each one to the chest it belongs in. Anything Leafy can't place waits in the green bottom row.
 
 He searches 32 blocks around his home, 10 up or down. Keep the crate somewhere handy instead? Right-click it with his staff and he'll remember it, and fetch from it as long as it's loaded.
 
-$(li)$(l)Wooden$(): 54 slots, one upgrade.
-$(li)$(l)Iron-bound$(): 81 slots, two upgrades. Iron-bound crates that touch become one depot: when one fills up, the rest goes into the next.
-$(li)$(l)Emberbrass$(): 108 slots, three upgrades. It picks up dropped items within four blocks.
-$(li)$(l)Moonsilver$(): 135 slots, four upgrades, and it can share its inventory with other Moonsilver crates.
-
-Empty a crate before you break it. Its upgrades stay with it, but the items fall out.
-""", [craft('aof_industry:sorting_crate'), craft('aof_industry:iron_sorting_crate', 'aof_industry:emberbrass_sorting_crate'),
-      craft('aof_industry:moonsilver_sorting_crate')], sort=5)
-entry('industry', 'channels', 'Crate Channels', 'aof_industry:moonsilver_tuning_fork', """
-Moonsilver crates can share one inventory, however far apart they are, as long as they're in the same dimension.
-
-Dye the prongs of a $(l)Moonsilver Tuning Fork$() in a crafting grid: the first dye colours the left prong, the second the right. A water bucket washes them both off. Then right-click a Moonsilver crate with it. Every crate of yours on the same two colours shares what's inside, so put one by your mine, one by your farm and one at home.
-
-Red and blue is a different channel from blue and red. The colours show as two gems on the crate's lid. Sneak-right-click takes a crate off its channel, and a crate must be empty before you move it to another.
-""", [craft('aof_industry:moonsilver_tuning_fork')], sort=6)
+It's only for Leafy. It doesn't link to other storage.
+""", [craft('aof_buddies:sorting_crate')], sort=5)
 entry('industry', 'stamp', 'Keeping Leafy Out', 'aof_buddies:stamp', """
 Some chests are for a purpose, and you don't want Leafy tidying them. Stamp them.
 

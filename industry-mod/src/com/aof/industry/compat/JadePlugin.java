@@ -1,7 +1,5 @@
 package com.aof.industry.compat;
 
-import com.aof.industry.crate.SortingCrateBlock;
-import com.aof.industry.crate.SortingCrateBlockEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -13,7 +11,7 @@ import snownee.jade.api.IWailaPlugin;
 import snownee.jade.api.WailaPlugin;
 import snownee.jade.api.config.IPluginConfig;
 
-/** Jade (only loaded when Jade is): "Channel: Red / Blue" on a tuned Moonsilver crate, and the fuel reading on machines. */
+/** Jade (only loaded when Jade is): the fuel reading on machines, and the filters on belts, pipes and arms. */
 @WailaPlugin
 public final class JadePlugin implements IWailaPlugin {
     @Override public void register(snownee.jade.api.IWailaCommonRegistration r) {
@@ -21,7 +19,6 @@ public final class JadePlugin implements IWailaPlugin {
         r.registerBlockDataProvider(Power.INSTANCE, com.aof.industry.engine.EmberEngineBlockEntity.class);
     }
     @Override public void registerClient(IWailaClientRegistration r) {
-        r.registerBlockComponent(Channel.INSTANCE, SortingCrateBlock.class);
         r.registerBlockComponent(Filters.INSTANCE, com.aof.industry.conveyor.ConveyorBlock.class);
         r.registerBlockComponent(Filters.INSTANCE, com.aof.industry.pipe.ItemPipeBlock.class);
         r.registerBlockComponent(Filters.INSTANCE, com.aof.industry.arm.TransferArmBlock.class);
@@ -51,17 +48,6 @@ public final class JadePlugin implements IWailaPlugin {
             if (p.each() > 0) t.add(Component.translatable("tooltip.aof_industry.power.each", com.aof.industry.power.PowerReading.number(p.each()), p.makes()));
         }
         @Override public ResourceLocation getUid() { return new ResourceLocation("aof_industry", "power"); }
-    }
-
-    enum Channel implements IBlockComponentProvider {
-        INSTANCE;
-        @Override public void appendTooltip(ITooltip t, BlockAccessor a, IPluginConfig c) {
-            if (a.getBlockEntity() instanceof SortingCrateBlockEntity crate && crate.channel() != null)
-                t.add(Component.translatable("tooltip.aof_industry.crate.channel",
-                        Component.translatable("color.minecraft." + crate.channel().a().getName()),
-                        Component.translatable("color.minecraft." + crate.channel().b().getName())).withStyle(ChatFormatting.AQUA));
-        }
-        @Override public ResourceLocation getUid() { return new ResourceLocation("aof_industry", "crate_channel"); }
     }
 
     /** The items set on a clipped-on Item Filter, all of them (the plate shows three at a time). */

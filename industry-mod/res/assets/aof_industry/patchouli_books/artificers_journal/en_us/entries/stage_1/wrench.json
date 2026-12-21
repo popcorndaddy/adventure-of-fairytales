@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Works on every block in this mod: crates, smelters and presses.$(li)$(bold)Right-click a face$() to choose what it lets through: in and out, in only, out only, or closed.$(li)$(bold)Sneak and right-click$() to turn the block to face you.",
+   "text": "Works on the machines in this mod: smelters, presses, crushers and the rest.$(li)$(bold)Right-click a face$() to choose what it lets through: in and out, in only, out only, or closed.$(li)$(bold)Sneak and right-click$() to turn the block to face you.",
    "title": "Setting Faces"
   },
   {
@@ -21,10 +21,6 @@
   {
    "type": "patchouli:text",
    "text": "The face you're looking at and its mode are also written above your hotbar, in the same colour."
-  },
-  {
-   "type": "patchouli:text",
-   "text": "Lines also join each crate to the machines it feeds. A gold line means items flow; a dotted grey line means a face is stopping them."
   },
   {
    "type": "patchouli:crafting",

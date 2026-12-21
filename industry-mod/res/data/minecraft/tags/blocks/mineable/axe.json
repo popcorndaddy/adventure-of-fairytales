@@ -1,10 +1,6 @@
 {
   "replace": false,
   "values": [
-    "aof_industry:sorting_crate",
-    "aof_industry:iron_sorting_crate",
-    "aof_industry:emberbrass_sorting_crate",
-    "aof_industry:moonsilver_sorting_crate",
     "aof_industry:hand_crank",
     "aof_industry:water_wheel",
     "aof_industry:belt_post",

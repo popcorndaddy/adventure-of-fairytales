@@ -107,14 +107,17 @@ public class AssemblerMenu extends AbstractContainerMenu {
         }
         dirty = true; return true;
     }
-    /** From JEI's transfer button. */
+    /** From JEI's transfer button or a saved recipe: crafting recipes keep their grid; a machine's inputs fill the grid in order. */
     public void pick(ResourceLocation id) {
         Optional<? extends Recipe<?>> r = be.getLevel().getRecipeManager().byKey(id);
-        if (r.isEmpty() || !(r.get() instanceof CraftingRecipe cr) || cr.isSpecial()) return;
+        if (r.isEmpty() || !AssemblerSync.usable(r.get())) return;
         recipe = id;
         java.util.Arrays.fill(ghost, ItemStack.EMPTY);
-        int w = cr instanceof ShapedRecipe s ? s.getWidth() : 3;
-        List<Ingredient> in = cr.getIngredients();
+        Recipe<?> rec = r.get();
+        int w = rec instanceof ShapedRecipe s ? s.getWidth() : 3;
+        List<Ingredient> in = new ArrayList<>();
+        if (rec instanceof com.aof.industry.press.PressingRecipe pr) { for (var c : pr.inputs()) for (int k = 0; k < c.count(); k++) in.add(c.ingredient()); }
+        else in.addAll(rec.getIngredients());
         for (int i = 0; i < in.size() && i < 9; i++) {
             ItemStack[] opts = in.get(i).getItems();
             if (opts.length > 0) ghost[(i / w) * 3 + i % w] = opts[0].copyWithCount(1);
@@ -131,13 +134,13 @@ public class AssemblerMenu extends AbstractContainerMenu {
         dirty = true;
     }
     private void make() {
-        CraftingRecipe r = current();
+        Recipe<?> r = current();
         if (r == null) return;
         if (be.request(r.getResultItem(be.getLevel().registryAccess()).getItem(), amount, recipe, player)) amount = 1;
     }
-    private CraftingRecipe current() {
+    private Recipe<?> current() {
         if (recipe == null) return null;
-        return be.getLevel().getRecipeManager().byKey(recipe).filter(r -> r instanceof CraftingRecipe).map(r -> (CraftingRecipe) r).orElse(null);
+        return be.getLevel().getRecipeManager().byKey(recipe).filter(AssemblerSync::usable).orElse(null);
     }
 
     /** Sends the plan twice a second while the screen is open, and at once after any change. */
@@ -151,15 +154,16 @@ public class AssemblerMenu extends AbstractContainerMenu {
 
     public View view() {
         var level = be.getLevel(); var regs = level.registryAccess();
-        CraftingRecipe r = current();
+        Recipe<?> r = current();
         ItemStack result = r == null ? ItemStack.EMPTY : r.getResultItem(regs).copy();
+        boolean noMachine = r != null && !(r instanceof CraftingRecipe) && !be.canRun(recipe);
         List<ResourceLocation> ids = new ArrayList<>(); List<ItemStack> saved = new ArrayList<>();
         for (ResourceLocation id : be.saved()) {
             var sr = level.getRecipeManager().byKey(id);
             if (sr.isPresent()) { ids.add(id); saved.add(sr.get().getResultItem(regs).copy()); }
         }
         List<Line> lines = new ArrayList<>(); boolean can = false;
-        if (r != null && !result.isEmpty()) {
+        if (r != null && !result.isEmpty() && !noMachine) {
             Planner.Plan<Item> plan = be.preview(result.getItem(), amount, recipe);
             can = plan.ok();
             plan.missing().forEach((k, n) -> lines.add(new Line(Cell.MISSING, new ItemStack(k), n)));
@@ -180,6 +184,7 @@ public class AssemblerMenu extends AbstractContainerMenu {
         } else if (busy) {
             status = Component.translatable("gui.aof_industry.assembler.making", Math.min(be.made(), be.job().amount()), be.job().amount(), new ItemStack(be.job().item()).getHoverName());
             if (!be.queue().isEmpty()) status = Component.translatable("gui.aof_industry.assembler.queued", status, be.queue().size());
+        } else if (noMachine) { status = Component.translatable("gui.aof_industry.assembler.no_machine"); warn = true;
         } else if (r != null && !can) { status = Component.translatable("gui.aof_industry.assembler.missing_status"); warn = true; }
         else if (be.storage().size() == 0) { status = Component.translatable("gui.aof_industry.assembler.no_storage"); warn = true; }
         else status = Component.empty();

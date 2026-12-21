@@ -45,7 +45,6 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
     @Override protected boolean hasWork() { return heating > 0; }
     @Override protected void work(double amount) {}
     @Override protected boolean hasInputs() { return !machines.isEmpty(); }
-    @Override protected boolean takeIngredients(net.minecraftforge.items.IItemHandler src) { return false; }
 
     /** What it burns for all its machines together, and their items between them. */
     @Override public com.aof.industry.power.PowerReading power() {

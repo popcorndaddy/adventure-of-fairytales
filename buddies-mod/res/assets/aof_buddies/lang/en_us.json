@@ -87,5 +87,6 @@
   "message.aof_buddies.book.befriended": "The %s's page is complete",
   "message.aof_buddies.storage.marked": "Chest marked as storage",
   "message.aof_buddies.storage.unmarked": "Chest unmarked",
-  "message.aof_buddies.leafy.no_place": "Leafy couldn't find a place for %s items. They're waiting in the crate"
+  "message.aof_buddies.leafy.no_place": "Leafy couldn't find a place for %s items. They're waiting in the crate",
+  "tooltip.aof_buddies.sorting_crate": "Leafy's inbox: put things in and a Leafy Traveler sorts them into your chests."
 }

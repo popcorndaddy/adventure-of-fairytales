@@ -20,13 +20,13 @@ in-game check for it on the board.
 - **Latest decision:** storage was simplified on 13 Dec (no rooms, networks or overflow).
 
 ## Storage and Industry (`aof_industry`)
-- **Purpose:** a standalone storage and fire-powered industry mod: Sorting Crates, Mechanical Press, Hearth Smelter,
-  upgrades and materials, paced into chapters.
-- **Status:** IN PROGRESS (board #190). Released up to Industry 1.4.0. TESTED: AnimTest 74, CrateSortTest 9, and
-  bench scenarios (crate tiers, channels, feeding, seasoning). Not seen in game.
-- **Code:** `industry-mod/src/com/aof/industry/` (`crate/`, `machine/`, `press/`, `anim/`). Data: `tools/industry_data/gen.py`.
-- **Specs:** `superpowers/specs/2026-12-13-storage-industry-redesign.md` (read first), then the 8 Dec design bible.
-- **Still to come:** the Wrench, Workbench, Artificer's Journal, learning from your hands, Brimstone.
+- **Purpose:** fire-powered industry and automation: Mechanical Press, Hearth Smelter, Crusher, Sifter, Alloy Crucible,
+  pipes, belts, filters, the Transfer Arm and the Assembler, paced into chapters. Storage is vanilla and other mods'
+  (chests, barrels, Sophisticated Storage); the Sorting Crate tiers were removed on 21 Dec (owner), and the one basic
+  crate went back to Buddies as Leafy's inbox.
+- **Status:** IN PROGRESS (board #190). Industry 1.12.0 on `main-session/industry-ch1`. In-game bench 99/99.
+- **Code:** `industry-mod/src/com/aof/industry/` (`assembler/`, `machine/`, `press/`, `ore/`, `pipe/`, `conveyor/`, `anim/`).
+- **Specs:** `superpowers/specs/2026-12-19-industry-redesign-v2.md` (read first).
 
 ## Mystical Bees (`mysticalbees`)
 - **Purpose:** Mystical Agriculture and Productive Bees add-on: bees make crops Thriving, the Garden Post and its

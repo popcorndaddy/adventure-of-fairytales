@@ -30,11 +30,6 @@ public class WrenchTest {
         ok("an all-Both block saves as 0 (old worlds load as Both)", new Faces().pack() == 0 && Faces.unpack(0).get(4) == FaceMode.BOTH, "");
         ok("all faces Both reads as plain", new Faces().plain() && !f.plain(), "");
 
-        // a crate feeding a touching machine: items leave the crate's face and enter the machine's face
-        ok("feeding needs the crate face to let out and the machine face to let in",
-                FaceMode.flows(FaceMode.BOTH, FaceMode.IN) && FaceMode.flows(FaceMode.OUT, FaceMode.BOTH)
-                && !FaceMode.flows(FaceMode.IN, FaceMode.BOTH) && !FaceMode.flows(FaceMode.BOTH, FaceMode.OUT)
-                && !FaceMode.flows(FaceMode.CLOSED, FaceMode.BOTH), "");
         System.out.println(passes + " passed, " + fails + " failed");
         if (fails > 0) System.exit(1);
     }

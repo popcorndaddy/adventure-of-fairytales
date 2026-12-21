@@ -66,7 +66,7 @@ if __name__ == '__main__':
     s = Scene(R, 13, (1180, 640), (34, 8, 8), 28, 24)
     for x in range(0, 5):
         for z in (0, 1): solid(s, (x, -1, z), 'minecraft:block/stone')
-    block(s, 'sorting_crate', (4, 0, 0)); solid(s, (0, 0, 0), 'minecraft:block/barrel_side', 'minecraft:block/barrel_top')
+    solid(s, (4, 0, 0), 'minecraft:block/barrel_side', 'minecraft:block/barrel_top'); solid(s, (0, 0, 0), 'minecraft:block/barrel_side', 'minecraft:block/barrel_top')
     for p, l in RUN: pipe(s, p, **l)
     for x, t, r in ((54, 'iron_ingot', 20), (40, 'gold_ingot', 60), (26, 'redstone', 100)): item(s, 'minecraft:item/' + t, (x, 8, 8), r)
     for p, l in RUN: pipe(s, p, True, **l)

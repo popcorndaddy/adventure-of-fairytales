@@ -190,17 +190,6 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
 
 
     // ---- crates, hoppers and pipes: metal goes in anywhere but the bottom, parts come out of the bottom ----
-    @Override protected boolean takeIngredients(net.minecraftforge.items.IItemHandler src) {
-        if (level == null || hasInputs()) return false;
-        for (int i = 0; i < src.getSlots(); i++)
-            for (PressingRecipe r : recipes())
-                if (r.matches(List.of(src.getStackInSlot(i)), items.get(SHAPE)) && fits(r.result())) {
-                    items.set(IN, src.extractItem(i, r.inputs().get(0).count(), false));
-                    syncToClients();
-                    return true;
-                }
-        return false;
-    }
     @Override public boolean goesWithInputs(ItemStack s) { return goes(s, items.get(SHAPE)); }
     @Override protected int fuelSlot() { return -1; }
     @Override protected int[] outputSlots() { return OUTPUT; }

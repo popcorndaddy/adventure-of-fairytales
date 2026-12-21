@@ -66,7 +66,6 @@ SYMBOLS = {  # 6x6 glyphs centred on the field (cols 5-10, rows 5-10): '#' main 
     'speed_upgrade': (["#..#..", "+#.+#.", ".+#.+#", ".+#.+#", "+#.+#.", "#..#.."], (255, 214, 72), (255, 246, 180), (150, 100, 20)),
     'efficiency_upgrade': (["....++", "...+#-", "..+#-.", ".+#-..", ".#-...", "#....."], (110, 200, 80), (190, 244, 150), (40, 110, 40)),
     'output_upgrade': (["....+.", "...++.", "#####+", "#####+", "...--.", "....-."], (244, 140, 50), (255, 206, 130), (150, 70, 20)),
-    'reach_upgrade': (["..##..", ".#..#.", "#.++.#", "#.++.#", ".#..#.", "..##.."], (180, 120, 230), (240, 210, 255), (90, 50, 140)),
 }
 
 def upgrade(name):
@@ -78,29 +77,10 @@ def upgrade(name):
                 if ch != '.': put(im, 5 + x, 5 + y, {'#': main, '+': light, '-': dark}[ch])
     return im
 
-# ---------------- the Moonsilver Tuning Fork, held like a tool: handle bottom-left, two prongs to the top-right ----------
-# Cells are placed along the diagonal: s = x + y picks the lane across the fork, u = x - y the distance along it.
-def fork():
-    base, ta, tb = img(), img(), img()
-    for y in range(16):
-        for x in range(16):
-            s, u = x + y, x - y
-            col = None
-            if 1 <= u <= 11 and s in (11, 12): col = MOON['7' if s == 11 else '5']; tip = ta if u >= 7 else None
-            elif 1 <= u <= 11 and s in (16, 17): col = MOON['6' if s == 16 else '3']; tip = tb if u >= 7 else None
-            elif -1 <= u <= 0 and 11 <= s <= 17: col = MOON['6' if s <= 13 else '4']; tip = None    # the yoke
-            elif -11 <= u <= -2 and 13 <= s <= 15: col = MOON[{13: '6', 14: '5', 15: '2'}[s]]; tip = None   # the handle
-            elif -13 <= u <= -12 and 12 <= s <= 16: col = MOON['5' if s <= 13 else '2']; tip = None  # the knob
-            else: continue
-            put(base, x, y, col)
-            if tip is not None: put(tip, x, y, (255, 255, 255) if s in (11, 16) else (196, 196, 196))
-    return base, ta, tb
-
 def build():
     out = {n: die(m) for n, m in CAVITIES.items()}
     out['upgrade_frame'] = medallion((70, 58, 52))
     for n in SYMBOLS: out[n] = upgrade(n)
-    out['moonsilver_tuning_fork'], out['moonsilver_tuning_fork_prong_a'], out['moonsilver_tuning_fork_prong_b'] = fork()
     return out
 
 if __name__ == '__main__':

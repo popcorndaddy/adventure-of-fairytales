@@ -41,8 +41,7 @@ public final class Registry {
     public static final DeferredRegister<net.minecraft.sounds.SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, Industry.MODID);
     /** Our own sounds (made from CC0 packs by tools/sound/design.py; credits in CREDITS-SOUNDS.md). */
     public static final RegistryObject<net.minecraft.sounds.SoundEvent> PRESS_STAMP = sound("machine.press.stamp"),
-            PRESS_LIFT = sound("machine.press.lift"), CRATE_LID_OPEN = sound("crate.lid.open"),
-            CRATE_LID_CLOSE = sound("crate.lid.close"), FORK_TUNE = sound("tool.tuning_fork.tune"),
+            PRESS_LIFT = sound("machine.press.lift"),
             ANVIL_STRIKE = sound("anvil.strike"), ANVIL_STRIKE_BEAT = sound("anvil.strike_beat"), ANVIL_BEAT = sound("anvil.beat"),
             ANVIL_DONE = sound("anvil.done");
     private static RegistryObject<net.minecraft.sounds.SoundEvent> sound(String name) {
@@ -166,22 +165,6 @@ public final class Registry {
     public static final RegistryObject<net.minecraft.core.particles.SimpleParticleType> RUNE_SMOKE = PARTICLES.register("rune_smoke",
             () -> new net.minecraft.core.particles.SimpleParticleType(false) {});
 
-    // ---- the Sorting Crate (moved in from Buddies & Bosses) ----
-    private static RegistryObject<Block> crate(String name, com.aof.industry.crate.CrateTier tier, MapColor color, SoundType sound, float strength) {
-        return block(name, () -> new com.aof.industry.crate.SortingCrateBlock(tier,
-                BlockBehaviour.Properties.of().mapColor(color).strength(strength, strength * 2).sound(sound)));
-    }
-    public static final RegistryObject<Block> SORTING_CRATE = block("sorting_crate", () -> new com.aof.industry.crate.SortingCrateBlock(com.aof.industry.crate.CrateTier.WOODEN,
-            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f).sound(SoundType.WOOD).ignitedByLava()));
-    public static final RegistryObject<Block> IRON_SORTING_CRATE = crate("iron_sorting_crate", com.aof.industry.crate.CrateTier.IRON, MapColor.METAL, SoundType.WOOD, 3.0f);
-    public static final RegistryObject<Block> EMBERBRASS_SORTING_CRATE = crate("emberbrass_sorting_crate", com.aof.industry.crate.CrateTier.EMBERBRASS, MapColor.COLOR_ORANGE, SoundType.WOOD, 3.5f);
-    public static final RegistryObject<Block> MOONSILVER_SORTING_CRATE = crate("moonsilver_sorting_crate", com.aof.industry.crate.CrateTier.MOONSILVER, MapColor.COLOR_LIGHT_BLUE, SoundType.WOOD, 4.0f);
-    @SuppressWarnings("ConstantConditions")
-    public static final RegistryObject<BlockEntityType<com.aof.industry.crate.SortingCrateBlockEntity>> SORTING_CRATE_BE = BLOCK_ENTITIES.register("sorting_crate",
-            () -> BlockEntityType.Builder.of(com.aof.industry.crate.SortingCrateBlockEntity::new, SORTING_CRATE.get(), IRON_SORTING_CRATE.get(),
-                    EMBERBRASS_SORTING_CRATE.get(), MOONSILVER_SORTING_CRATE.get()).build(null));
-    public static final RegistryObject<MenuType<com.aof.industry.crate.CrateMenu>> SORTING_CRATE_MENU = MENUS.register("sorting_crate",
-            () -> IForgeMenuType.create(com.aof.industry.crate.CrateMenu::client));
 
     // ---- materials ----
     public static final RegistryObject<Item> RAW_EMBERSTONE = item("raw_emberstone");
@@ -213,20 +196,16 @@ public final class Registry {
     public static final RegistryObject<Item> SPEED_UPGRADE = upgrade("speed_upgrade", 4);
     public static final RegistryObject<Item> EFFICIENCY_UPGRADE = upgrade("efficiency_upgrade", 4);
     public static final RegistryObject<Item> OUTPUT_UPGRADE = upgrade("output_upgrade", 1);
-    public static final RegistryObject<Item> REACH_UPGRADE = upgrade("reach_upgrade", 4);
     public static final RegistryObject<Item> ARTIFICERS_WRENCH = ITEMS.register("artificers_wrench", () -> new com.aof.industry.wrench.WrenchItem(new Item.Properties()));
     public static final RegistryObject<Item> PARTS_POUCH = ITEMS.register("parts_pouch", () -> new com.aof.industry.pouch.PartsPouchItem(new Item.Properties()));
     public static final RegistryObject<MenuType<com.aof.industry.pouch.PouchMenu>> POUCH_MENU = MENUS.register("parts_pouch",
             () -> IForgeMenuType.create(com.aof.industry.pouch.PouchMenu::new));
-    public static final RegistryObject<Item> TUNING_FORK = ITEMS.register("moonsilver_tuning_fork", () -> new com.aof.industry.crate.TuningForkItem(new Item.Properties()));
 
     // ---- recipes ----
     public static final RegistryObject<RecipeType<PressingRecipe>> PRESSING = RECIPE_TYPES.register("pressing",
             () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "pressing")));
-    public static final RegistryObject<RecipeSerializer<com.aof.industry.crate.CrateUpgradeRecipe>> CRATE_UPGRADE_SERIALIZER = SERIALIZERS.register("crate_upgrade",
-            com.aof.industry.crate.CrateUpgradeRecipe.Serializer::new);
-    public static final RegistryObject<RecipeSerializer<com.aof.industry.crate.ForkDyeRecipe>> FORK_DYE_SERIALIZER = SERIALIZERS.register("fork_dye",
-            () -> new net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<>(com.aof.industry.crate.ForkDyeRecipe::new));
+    public static final RegistryObject<RecipeSerializer<com.aof.industry.machine.TierUpgradeRecipe>> TIER_UPGRADE_SERIALIZER = SERIALIZERS.register("tier_upgrade",
+            com.aof.industry.machine.TierUpgradeRecipe.Serializer::new);
     public static final RegistryObject<RecipeType<com.aof.industry.anvil.HammeringRecipe>> HAMMERING = RECIPE_TYPES.register("hammering",
             () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "hammering")));
     public static final RegistryObject<RecipeSerializer<com.aof.industry.anvil.HammeringRecipe>> HAMMERING_SERIALIZER =

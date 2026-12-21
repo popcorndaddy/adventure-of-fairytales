@@ -28,7 +28,7 @@ LOGS, STONE, WOOD, PLANTS, EMPTY, CR = (X - 6, Y, Z - 4), (X - 2, Y, Z - 4), (X 
 chest = lambda c, *it: f"setblock {c[0]} {Y} {c[2]} minecraft:chest[facing=south]" + (f"{{Items:{items(*it)}}}" if it else "")
 say([chest(LOGS), chest(STONE, ("minecraft:cobblestone", 16)), chest(WOOD, ("minecraft:birch_planks", 16)),
      chest(PLANTS, ("minecraft:sugar_cane", 16), ("minecraft:kelp", 8)), chest(EMPTY),
-     f"setblock {CR[0]} {Y} {CR[2]} aof_industry:sorting_crate[facing=north]{{Items:{items(('minecraft:oak_log', 32), ('minecraft:oak_planks', 32), ('minecraft:bamboo', 16), ('minecraft:cobblestone', 16), ('minecraft:music_disc_cat', 1))}}}"] +
+     f"setblock {CR[0]} {Y} {CR[2]} aof_buddies:sorting_crate[facing=north]{{Items:{items(('minecraft:oak_log', 32), ('minecraft:oak_planks', 32), ('minecraft:bamboo', 16), ('minecraft:cobblestone', 16), ('minecraft:music_disc_cat', 1))}}}"] +
     [f"storage mark {c[0]} {Y} {c[2]}" for c in (LOGS, STONE, WOOD, PLANTS, EMPTY, CR)] +
     [f"storage purpose {LOGS[0]} {Y} {LOGS[2]} shape minecraft:logs"])
 for _ in range(5):
@@ -51,7 +51,7 @@ check("bamboo" in pl and "bamboo" not in em, f"bamboo goes with the plants, not 
 check(em == {"music_disc_cat"}, f"what nothing resembles: the empty chest, as the last resort ({em})")
 # with no empty chest left, what nothing resembles waits in the crate
 say([f"setblock {EMPTY[0]} {Y} {EMPTY[2]} minecraft:air", f"setblock {CR[0]} {Y} {CR[2]} minecraft:air",
-     f"setblock {CR[0]} {Y} {CR[2]} aof_industry:sorting_crate[facing=north]{{Items:{items(('minecraft:goat_horn', 1))}}}", f"storage mark {CR[0]} {Y} {CR[2]}"])
+     f"setblock {CR[0]} {Y} {CR[2]} aof_buddies:sorting_crate[facing=north]{{Items:{items(('minecraft:goat_horn', 1))}}}", f"storage mark {CR[0]} {Y} {CR[2]}"])
 time.sleep(45)
 cr = held(*CR)
 check("goat_horn" in cr, f"no empty chest left: what nothing resembles waits in the crate ({cr})")

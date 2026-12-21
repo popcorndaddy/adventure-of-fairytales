@@ -29,7 +29,7 @@ print(f"  empty area: {base:.2f} ms/tick")
 cmds = []
 for i in range(12):                                         # a storage room: 12 chests and a crate
     cmds.append(f"setblock {X-6+i} {Y} {Z-8} minecraft:chest[facing=south]")
-cmds.append(f"setblock {X} {Y} {Z-4} aof_industry:sorting_crate[facing=south]{{Items:{items(('minecraft:cobblestone', 64), ('minecraft:bread', 16), ('minecraft:iron_ingot', 32))}}}")
+cmds.append(f"setblock {X} {Y} {Z-4} aof_buddies:sorting_crate[facing=south]{{Items:{items(('minecraft:cobblestone', 64), ('minecraft:bread', 16), ('minecraft:iron_ingot', 32))}}}")
 for i in range(N):
     x, z = X - 10 + (i % 10) * 2, Z + (i // 10) * 3
     cmds.append(f'summon aof_buddies:leafy_traveler {x} {Y} {z} {{Owner:[I;1,2,3,4],PersistenceRequired:1b,LeafyMode:{2 if i % 2 == 0 else 3},SortingCharm:1b,'

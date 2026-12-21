@@ -321,7 +321,7 @@ public class RotationTests {
     @InGame(ticks = 100)
     public static void everyRecipeLoaded(GameTestHelper h) {
         var m = h.getLevel().getRecipeManager();
-        for (String id : new String[]{"water_wheel", "drive_belt", "belt_post", "item_pipe", "alloy_crucible", "crusher", "sifting_table", "sifter", "hand_crank", "ember_boiler", "brass_heat_pipe", "ember_engine", "gear_shape", "wire_shape", "mechanical_press", "moonsilver_spool", "speed_upgrade", "reach_upgrade"})
+        for (String id : new String[]{"water_wheel", "drive_belt", "belt_post", "item_pipe", "alloy_crucible", "crusher", "sifting_table", "sifter", "hand_crank", "ember_boiler", "brass_heat_pipe", "ember_engine", "gear_shape", "wire_shape", "mechanical_press", "moonsilver_spool", "speed_upgrade"})
             is(m.byKey(new net.minecraft.resources.ResourceLocation("aof_industry", id)).isPresent(), "recipe missing: " + id);
         is(!Block.getDrops(Registry.WATER_WHEEL.get().defaultBlockState(), h.getLevel(), h.absolutePos(PRESS), null).isEmpty(), "the Water Wheel drops nothing");
         h.succeed();

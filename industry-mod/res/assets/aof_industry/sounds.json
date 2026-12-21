@@ -11,24 +11,6 @@
       "aof_industry:press_lift"
     ]
   },
-  "crate.lid.open": {
-    "subtitle": "subtitles.aof_industry.crate.lid.open",
-    "sounds": [
-      "aof_industry:crate_lid_open"
-    ]
-  },
-  "crate.lid.close": {
-    "subtitle": "subtitles.aof_industry.crate.lid.close",
-    "sounds": [
-      "aof_industry:crate_lid_close"
-    ]
-  },
-  "tool.tuning_fork.tune": {
-    "subtitle": "subtitles.aof_industry.tool.tuning_fork.tune",
-    "sounds": [
-      "aof_industry:fork_tune"
-    ]
-  },
   "anvil.strike": {
     "subtitle": "subtitles.aof_industry.anvil.strike",
     "sounds": [

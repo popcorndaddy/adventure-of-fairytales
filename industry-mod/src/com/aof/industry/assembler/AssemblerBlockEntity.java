@@ -49,6 +49,7 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
 
     private UUID owner;
     private final List<ResourceLocation> saved = new ArrayList<>();
+    private boolean listed;
     private final ArrayDeque<Request> queue = new ArrayDeque<>();
     private Request job;
     private int made;                                   // of the job's item, so far
@@ -70,7 +71,21 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
     public AssemblerBlockEntity(BlockPos p, BlockState s) { super(Registry.ASSEMBLER_BE.get(), p, s); }
 
     public Direction front() { return getBlockState().getValue(AssemblerBlock.FACING); }
-    public void setOwner(Player p) { owner = p.getUUID(); setChanged(); }
+    public void setOwner(Player p) {
+        owner = p.getUUID(); setChanged();
+        if (level != null && level.getServer() != null) {
+            AssemblerRecords.of(level.getServer()).placed(owner, new AssemblerRecords.Where(level.dimension(), worldPosition));
+            if (p instanceof ServerPlayer sp) AssemblerSync.send(sp);
+        }
+    }
+    public UUID owner() { return owner; }
+    /** It's been broken: the player may build another (their saved recipes stay with them). */
+    void forgetOwner() {
+        if (owner == null || level == null || level.getServer() == null) return;
+        AssemblerRecords.of(level.getServer()).removed(owner, new AssemblerRecords.Where(level.dimension(), worldPosition));
+        ServerPlayer p = level.getServer().getPlayerList().getPlayer(owner);
+        if (p != null) AssemblerSync.send(p);
+    }
     public State state() { return state; }
     public int tick() { return tick; }
     public int length() { return length; }
@@ -129,18 +144,37 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
             List<Planner.Recipe<Item>> out = new ArrayList<>(a); out.addAll(b); return out;
         };
     }
+    /** Whether a touching machine can run this machine recipe now. */
+    public boolean canRun(ResourceLocation id) {
+        for (var list : MachineBook.book(level, storage().machines()).values())
+            for (var r : list) if (((MachineBook.Job) r.handle()).recipe().getId().equals(id)) return true;
+        return false;
+    }
     private static net.minecraft.world.item.crafting.Recipe<?> recipeOf(Planner.Recipe<Item> r) {
         return r.handle() instanceof CraftBook.Grid g ? g.recipe() : ((MachineBook.Job) r.handle()).recipe();
     }
 
-    // saved recipes (up to the server setting; spec: 20)
-    public List<ResourceLocation> saved() { return List.copyOf(saved); }
+    // saved recipes (up to the server setting; spec: 20). They belong to the owner (owner, 21 Dec), so JEI's button can add
+    // to them from anywhere; an Assembler with no owner (placed by a machine or a command) keeps its own list.
+    private AssemblerRecords records() { return owner != null && level != null && level.getServer() != null ? AssemblerRecords.of(level.getServer()) : null; }
+    public List<ResourceLocation> saved() { var r = records(); return r != null ? r.saved(owner) : List.copyOf(saved); }
     public int savedMost() { return com.aof.industry.ServerConfig.ASSEMBLER_SAVED.get(); }
     public void toggleSaved(ResourceLocation id) {
-        if (!saved.remove(id) && saved.size() < savedMost()) saved.add(id);
-        setChanged();
+        var r = records();
+        if (r != null) r.toggle(owner, id, savedMost());
+        else { if (!saved.remove(id) && saved.size() < savedMost()) saved.add(id); setChanged(); }
+        tellOwner();
     }
-    public void forgetSaved(int i) { if (i >= 0 && i < saved.size()) { saved.remove(i); setChanged(); } }
+    public void forgetSaved(int i) {
+        var r = records();
+        if (r != null) r.forget(owner, i);
+        else if (i >= 0 && i < saved.size()) { saved.remove(i); setChanged(); }
+        tellOwner();
+    }
+    private void tellOwner() {
+        ServerPlayer p = owner == null || level.getServer() == null ? null : level.getServer().getPlayerList().getPlayer(owner);
+        if (p != null) AssemblerSync.send(p);
+    }
 
     @Override public net.minecraft.network.chat.Component getDisplayName() { return net.minecraft.network.chat.Component.translatable("block.aof_industry.assembler"); }
     @Override public net.minecraft.world.inventory.AbstractContainerMenu createMenu(int id, net.minecraft.world.entity.player.Inventory inv, Player p) { return new AssemblerMenu(id, inv, this); }
@@ -158,7 +192,16 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
         setChanged(); sync();
     }
 
-    public static void serverTick(Level l, BlockPos pos, BlockState s, AssemblerBlockEntity be) { be.reachAge++; be.work(); }
+    public static void serverTick(Level l, BlockPos pos, BlockState s, AssemblerBlockEntity be) {
+        be.reachAge++;
+        var rec = be.records();
+        if (rec != null && !be.listed) {                                     // Assemblers built before the records existed
+            be.listed = true;
+            if (rec.where(be.owner) == null) rec.placed(be.owner, new AssemblerRecords.Where(l.dimension(), pos));
+            if (!be.saved.isEmpty()) { rec.adopt(be.owner, be.saved, be.savedMost()); be.saved.clear(); be.setChanged(); }
+        }
+        be.work();
+    }
     public static void clientTick(Level l, BlockPos pos, BlockState s, AssemblerBlockEntity be) {
         be.prevTick = be.tick;
         be.tick++;                                                           // idle too: the bob and slow turn keep going

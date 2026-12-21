@@ -43,7 +43,7 @@ say([f"setblock {PLAIN[0]} {Y} {PLAIN[2]} minecraft:chest[facing=south]",
      f"setblock {SHULKER[0]} {Y} {SHULKER[2]} minecraft:shulker_box[facing=up]",
      f'summon minecraft:item_frame {FOOD[0]} {Y} {FOOD[2] + 1} {{Facing:3b,Fixed:1b,Item:{{id:"minecraft:bread",Count:1b}}}}',
      f'summon minecraft:item_frame {SHULKER[0]} {Y} {SHULKER[2] + 1} {{Facing:3b,Fixed:1b,Item:{{id:"minecraft:iron_ingot",Count:1b}}}}',
-     f"setblock {CRATE[0]} {Y} {CRATE[2]} aof_industry:sorting_crate[facing=north]{{Items:{items(('minecraft:bread', 16), ('minecraft:iron_ingot', 12), ('minecraft:cobblestone', 32))}}}"])
+     f"setblock {CRATE[0]} {Y} {CRATE[2]} aof_buddies:sorting_crate[facing=north]{{Items:{items(('minecraft:bread', 16), ('minecraft:iron_ingot', 12), ('minecraft:cobblestone', 32))}}}"])
 leafy(X, Y, Z, new=True)
 say([f"leafy remember {CRATE[0]} {Y} {CRATE[2]}"])
 settle([PLAIN, FOOD, SHULKER, CRATE])
@@ -58,7 +58,7 @@ setup(X, Y, Z)
 time.sleep(5)
 A, B, CR = (X - 2, Y, Z - 3), (X + 2, Y, Z - 3), (X, Y, Z + 3)
 say([f"setblock {A[0]} {Y} {A[2]} minecraft:chest[facing=south]", f"setblock {B[0]} {Y} {B[2]} minecraft:chest[facing=south]",
-     f"setblock {CR[0]} {Y} {CR[2]} aof_industry:sorting_crate[facing=north]{{Items:{items(('minecraft:bread', 16), ('minecraft:cobblestone', 32))}}}"])
+     f"setblock {CR[0]} {Y} {CR[2]} aof_buddies:sorting_crate[facing=north]{{Items:{items(('minecraft:bread', 16), ('minecraft:cobblestone', 32))}}}"])
 leafy(X, Y, Z, new=False)
 say([f"leafy remember {CR[0]} {Y} {CR[2]}"])
 settle([A, B, CR])

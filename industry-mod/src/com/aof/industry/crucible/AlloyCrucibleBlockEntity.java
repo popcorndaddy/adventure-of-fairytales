@@ -129,23 +129,7 @@ public final class AlloyCrucibleBlockEntity extends MachineBlockEntity {
         if (step != shownStep) { shownStep = step; syncToClients(); }
     }
 
-    // ---- crates and pipes ----
-    @Override protected boolean takeIngredients(net.minecraftforge.items.IItemHandler src) {
-        if (level == null || hasInputs()) return false;
-        for (PressingRecipe r : recipes()) {
-            int[] from = new int[r.inputs().size()]; boolean[] used = new boolean[src.getSlots()]; boolean ok = true;
-            for (int k = 0; k < from.length && ok; k++) {
-                var c = r.inputs().get(k); from[k] = -1;
-                for (int i = 0; i < src.getSlots(); i++)
-                    if (!used[i] && c.ingredient().test(src.getStackInSlot(i)) && src.getStackInSlot(i).getCount() >= c.count()) { from[k] = i; used[i] = true; break; }
-                ok = from[k] >= 0;
-            }
-            if (!ok) continue;
-            for (int k = 0; k < from.length; k++) items.set(k, src.extractItem(from[k], r.inputs().get(k).count(), false));
-            return true;
-        }
-        return false;
-    }
+    // ---- pipes ----
     /** Only metals some alloy uses together with everything already here, so a pipe can't jam it. */
     @Override public boolean goesWithInputs(ItemStack s) {
         if (feedFuel(s) && !hasInputs()) return false;

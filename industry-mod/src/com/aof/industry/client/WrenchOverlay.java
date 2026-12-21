@@ -1,7 +1,6 @@
 package com.aof.industry.client;
 
 import com.aof.industry.Registry;
-import com.aof.industry.crate.SortingCrateBlockEntity;
 import com.aof.industry.machine.MachineBlockEntity;
 import com.aof.industry.wrench.FaceMode;
 import com.aof.industry.wrench.FaceLabel;
@@ -28,17 +27,13 @@ import java.util.List;
 
 /**
  * While the Artificer's Wrench is held: a thin frame on every face of the block you look at, in its face's colour
- * (green Both, blue In, orange Out, grey Closed), and a line from every crate within 16 blocks to each machine it
- * feeds, in the Tuning Fork's style (gold while items can flow, dotted grey where a face stops them). Fades over half
- * a second like the fork's outlines.
+ * (green Both, blue In, orange Out, grey Closed), and the face's mode above the hotbar. Fades over half a second.
  */
 public final class WrenchOverlay {
     private WrenchOverlay() {}
 
-    private static final int RANGE = 16, FADE_TICKS = 10;
+    private static final int FADE_TICKS = 10;
     private static float shown, shownPrev;
-    private static final List<SortingCrateBlockEntity> crates = new ArrayList<>();
-    private static int rescan;
 
     static boolean holding(Player p) {
         return p != null && (p.getMainHandItem().is(Registry.ARTIFICERS_WRENCH.get()) || p.getOffhandItem().is(Registry.ARTIFICERS_WRENCH.get()));
@@ -50,7 +45,7 @@ public final class WrenchOverlay {
         Player p = mc.player;
         shownPrev = shown;
         shown = Math.max(0, Math.min(1, shown + (holding(p) ? 1f : -1f) / FADE_TICKS));
-        if (shown <= 0 || mc.level == null || p == null) { crates.clear(); return; }
+        if (shown <= 0 || mc.level == null || p == null) return;
         // the face you're looking at and its mode, above the hotbar, kept up for as long as you look at it
         if (holding(p) && mc.hitResult instanceof BlockHitResult bh && bh.getType() == HitResult.Type.BLOCK
                 && mc.level.getBlockEntity(bh.getBlockPos()) instanceof Wrenchable w)
@@ -61,15 +56,6 @@ public final class WrenchOverlay {
             Direction side = com.aof.industry.pipe.ItemPipeBlock.side(bh.getLocation(), bh.getBlockPos(), bh.getDirection());
             var text = com.aof.industry.wrench.PipesAndBelts.label(mc.level, bh.getBlockPos(), side, pipe.mode(side));
             if (text != null) mc.gui.setOverlayMessage(text, false);
-        }
-        if (--rescan > 0) return;
-        rescan = 10;
-        crates.clear();
-        int cx = p.blockPosition().getX() >> 4, cz = p.blockPosition().getZ() >> 4, r = (RANGE >> 4) + 1;
-        for (int x = cx - r; x <= cx + r; x++) for (int z = cz - r; z <= cz + r; z++) {
-            if (!(mc.level.getChunk(x, z, ChunkStatus.FULL, false) instanceof LevelChunk ch)) continue;
-            for (var be : ch.getBlockEntities().values())
-                if (be instanceof SortingCrateBlockEntity c && c.getBlockPos().closerToCenterThan(p.position(), RANGE)) crates.add(c);
         }
     }
 
@@ -87,18 +73,7 @@ public final class WrenchOverlay {
         ps.translate(-cam.x, -cam.y, -cam.z);
         Matrix4f m = ps.last().pose();
         var n = ps.last().normal();
-        double time = (mc.level.getGameTime() + pt) / 20.0;
 
-        for (SortingCrateBlockEntity c : crates) {
-            if (c.isRemoved()) continue;
-            for (Direction d : Direction.values()) {
-                BlockPos at = c.getBlockPos().relative(d);
-                if (!(mc.level.getBlockEntity(at) instanceof MachineBlockEntity mach) || !c.feeds(at)) continue;
-                boolean flows = FaceMode.flows(c.face(d), mach.face(d.getOpposite())) || FaceMode.flows(mach.face(d.getOpposite()), c.face(d));
-                if (flows) OutlineRenderer.link(vc, m, n, c.getBlockPos(), at, OutlineRenderer.ACTIVE, alpha, time);
-                else OutlineRenderer.dashed(vc, m, n, centre(c.getBlockPos()), centre(at), OutlineRenderer.OBSTRUCTED, alpha * 0.8f, 6);
-            }
-        }
         HitResult hit = mc.hitResult;
         if (hit instanceof BlockHitResult bh && hit.getType() == HitResult.Type.BLOCK
                 && mc.level.getBlockEntity(bh.getBlockPos()) instanceof Wrenchable w)
@@ -106,8 +81,6 @@ public final class WrenchOverlay {
         ps.popPose();
         buf.endBatch(RenderType.lines());
     }
-
-    private static double[] centre(BlockPos p) { return new double[] {p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5}; }
 
     /** A square frame just off one face, inset from its edges so neighbouring faces' frames don't touch. */
     private static void frame(VertexConsumer vc, Matrix4f m, org.joml.Matrix3f n, BlockPos p, Direction d, int rgb, float a) {
@@ -122,6 +95,16 @@ public final class WrenchOverlay {
         int[][] s = {{-1, -1}, {1, -1}, {1, 1}, {-1, 1}};
         for (int i = 0; i < 4; i++)
             c[i] = new double[] {o[0] + s[i][0] * u[0] + s[i][1] * v[0], o[1] + s[i][0] * u[1] + s[i][1] * v[1], o[2] + s[i][0] * u[2] + s[i][1] * v[2]};
-        for (int i = 0; i < 4; i++) OutlineRenderer.line(vc, m, n, c[i], c[(i + 1) % 4], rgb, a);
+        for (int i = 0; i < 4; i++) line(vc, m, n, c[i], c[(i + 1) % 4], rgb, a);
+    }
+
+    private static void line(VertexConsumer vc, Matrix4f m, org.joml.Matrix3f n, double[] s, double[] e, int rgb, float a) {
+        float dx = (float) (e[0] - s[0]), dy = (float) (e[1] - s[1]), dz = (float) (e[2] - s[2]);
+        float l = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
+        if (l < 1e-5f) return;
+        dx /= l; dy /= l; dz /= l;
+        int r = rgb >> 16 & 255, g = rgb >> 8 & 255, b = rgb & 255, al = Math.round(Math.max(0, Math.min(1, a)) * 255);
+        vc.vertex(m, (float) s[0], (float) s[1], (float) s[2]).color(r, g, b, al).normal(n, dx, dy, dz).endVertex();
+        vc.vertex(m, (float) e[0], (float) e[1], (float) e[2]).color(r, g, b, al).normal(n, dx, dy, dz).endVertex();
     }
 }

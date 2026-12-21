@@ -97,15 +97,6 @@ public abstract class OreMachineBlockEntity extends MachineBlockEntity {
     }
 
     // ---- crates, hoppers and pipes ----
-    @Override protected boolean takeIngredients(net.minecraftforge.items.IItemHandler src) {
-        if (level == null || hasInputs()) return false;
-        for (int i = 0; i < src.getSlots(); i++)
-            if (goesWithInputs(src.getStackInSlot(i))) {
-                ItemStack got = src.extractItem(i, 1, false);
-                if (!got.isEmpty()) { items.set(IN, got); return true; }
-            }
-        return false;
-    }
     @Override public boolean goesWithInputs(ItemStack s) { return !s.isEmpty() && find(s) != null; }
     @Override protected int fuelSlot() { return FUEL; }
     @Override protected int[] outputSlots() { return bottom; }

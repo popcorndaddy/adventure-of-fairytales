@@ -9,15 +9,9 @@ RECIPES = {
     # all approved by the owner, 13 Dec
     # the press head landing: a pick striking ore, lowered, with a sharper metal edge (was option B)
     'press_stamp': dict(layers=[(I+'impactMining_000.ogg', .9, 0, 0), (I+'impactMetal_heavy_000.ogg', .85, -4, 0)], lowpass=7000, length=.6),
-    # the Moonsilver Tuning Fork tuning a crate: a high ring that hangs in the air (was option B)
-    'fork_tune': dict(layers=[(I+'impactBell_heavy_000.ogg', 2.0, 0, 0)], highpass=500, echo='0.8:0.75:90|180|300:0.45|0.3|0.18', pad=1.0, length=1.6),
 
     # the press head lifting again, quiet, just after the landing (round 2, option C)
     'press_lift': dict(layers=[(R+'drawKnife3.ogg', .6, 0, 0)], lowpass=5000, gain=-10, length=.55),
-    # the crate lid opening when something is delivered: a click, then a spring-loaded metal lid (round 2, option D)
-    'crate_lid_open': dict(layers=[(R+'metalClick.ogg', .8, 0, 0), (I+'impactPlate_light_000.ogg', .9, -6, .1)], gain=-4, length=.55),
-    # the lid shutting: a metal clunk, then a latch locks (round 2, option C)
-    'crate_lid_close': dict(layers=[(I+'impactPlate_medium_002.ogg', .85, 0, 0), (R+'metalLatch.ogg', .9, -4, .08)], gain=-4, length=.5),
 
 }
 

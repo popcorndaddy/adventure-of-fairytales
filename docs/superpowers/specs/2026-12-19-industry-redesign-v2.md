@@ -277,9 +277,16 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
 - **Any mod's machines (owner, 20 Dec 19:41):** linked machines must work with other mods directly: the vanilla furnace, Tinkers'
   smeltery, Create's blocks and machines, and so on. The Assembler knows which JEI recipe types a linked block handles.
 
-- **Crafting from storage (owner, 20 Dec 19:46):** like AE2, the storage search must let you start crafts from inside it: while
-  searching your inventory, items your Assemblers can make show too, and asking for one starts the craft (the plan above, then
-  a pop-up when done). This joins the Assembler to the depot search now and to the Core's search from Ch 13.
+- **Crafting from storage (owner, 20 Dec 19:46): replaced (owner, 21 Dec 07:47).** The craft-from-search idea was dropped
+  ("I don't like the way that works ... it will simplify everything"). Instead JEI shows a small **+** beside its bookmark star
+  on every recipe the Assembler can make (crafting and machine recipes); hovering says "Save recipe to Assembler", pressing saves
+  it to your Assembler (again: takes it off). Making things happens at the Assembler itself ("otherwise it would have no use").
+- **One Assembler per player (owner, 21 Dec):** "you only need one ... it should be able to access everything you have as one
+  single machine." Placing a second is refused with where the first is; saved recipes belong to the player and stay when it's
+  broken.
+- **Sorting Crates removed (owner, 21 Dec):** all four tiers, their depots, search, channels, Tuning Fork, Reach Upgrade and
+  crate feeding. The basic crate is Leafy's inbox and lives in Buddies again ("strictly for leafy"); crates already placed come
+  back as Leafy's crate. The owner wants to revisit Leafy's role next to this mod.
 
 - **Multiblocks (owner, 20 Dec 19:47, 19:49):** bigger structures and items should be more than one block wherever that helps;
   it gives room for detail. This goes beyond the Assembler: the magic side will need multiblock and bench-like structures, and the

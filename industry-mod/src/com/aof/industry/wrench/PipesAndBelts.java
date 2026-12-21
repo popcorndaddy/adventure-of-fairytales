@@ -99,7 +99,7 @@ public final class PipesAndBelts {
         if (p != null && text != null) p.displayClientMessage(text, true);
     }
 
-    /** "Output: takes items out of the Sorting Crate", in the band's colour; null where there's nothing to say. */
+    /** "Output: takes items out of the Chest", in the band's colour; null where there's nothing to say. */
     public static Component label(Level level, BlockPos pos, Direction side, SideMode m) {
         BlockPos at = pos.relative(side);
         if (level.getBlockState(at).getBlock() instanceof ItemPipeBlock)

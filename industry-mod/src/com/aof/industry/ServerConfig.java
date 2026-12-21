@@ -12,8 +12,6 @@ public final class ServerConfig {
     private ServerConfig() {}
 
     public static final ForgeConfigSpec SPEC;
-    public static final ForgeConfigSpec.BooleanValue CRATE_FEEDING;
-    public static final ForgeConfigSpec.ConfigValue<List<? extends Integer>> CRATE_FEED_LIMITS;
     public static final ForgeConfigSpec.BooleanValue SEASONING;
     public static final ForgeConfigSpec.ConfigValue<List<? extends Integer>> SEASONING_STEPS;
     public static final ForgeConfigSpec.DoubleValue SEASONING_BONUS;
@@ -40,12 +38,6 @@ public final class ServerConfig {
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
-        b.push("crateFeeding");
-        CRATE_FEEDING = b.comment("Machines touching a Sorting Crate take their ingredients and fuel from it and put their results back.")
-                .define("enabled", true);
-        CRATE_FEED_LIMITS = b.comment("How many touching machines each crate tier feeds: Wooden, Iron-bound, Emberbrass, Moonsilver.")
-                .defineList("machinesPerTier", List.of(1, 2, 4, 6), o -> o instanceof Integer i && i >= 0 && i <= 6);
-        b.pop();
         b.push("assembler");
         ASSEMBLER_RANGE = b.comment("How far (in blocks, each way) the Assembler's storage can reach through touching storage and Storage Bridges.")
                 .defineInRange("storageRange", 16, 1, 64);
@@ -118,10 +110,4 @@ public final class ServerConfig {
         return s;
     }
 
-    /** How many machines a crate of this tier feeds. */
-    public static int feedLimit(com.aof.industry.crate.CrateTier tier) {
-        List<? extends Integer> l = CRATE_FEED_LIMITS.get();
-        int i = tier.ordinal();
-        return i < l.size() ? l.get(i) : 0;
-    }
 }

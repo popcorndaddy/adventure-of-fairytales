@@ -23,7 +23,7 @@ chests = [(X - 4, Z - 4, (("minecraft:bread", 20), ("minecraft:apple", 10))), (X
 cmds = [f"setblock {x} {Y} {z} minecraft:chest[facing=south]{{Items:{items(*it)}}}" for x, z, it in chests]
 homeless = [("minecraft:" + n, 3) for n in ("diamond", "emerald", "ender_pearl", "blaze_rod", "slime_ball", "ghast_tear", "nether_star", "prismarine_shard",
                                              "phantom_membrane", "nautilus_shell", "heart_of_the_sea", "rabbit_foot")]
-cmds.append(f"setblock {X} {Y} {Z + 4} aof_industry:sorting_crate[facing=north]{{Items:{items(*homeless)}}}")
+cmds.append(f"setblock {X} {Y} {Z + 4} aof_buddies:sorting_crate[facing=north]{{Items:{items(*homeless)}}}")
 say(cmds)
 for _ in range(5):
     say([f'summon aof_buddies:leafy_traveler {X} {Y} {Z} {{Owner:[I;1,2,3,4],PersistenceRequired:1b,LeafyMode:2,SortingCharm:1b,'

@@ -46,7 +46,7 @@ if __name__ == '__main__':
     for i, (t, lit, yaw) in enumerate(((None, False, 35), (None, True, 35), (34, True, 35))):
         s = Scene(R, 20, (500, 520), (8, 8, 8), yaw, 26); draw(s, t, lit=lit); W.paste(s.image(), (500 * i, 0))
     s = Scene(R, 11, (900, 480), (-6, 8, 8), 30, 24); draw(s, None, (0, 0, 0))
-    for n, x in (('hearth_smelter', -18), ('sorting_crate', -36)): s.model(f'{M}{n}.json', A + '/models', shift(x, 0, 0))
+    for n, x in (('hearth_smelter', -18),): s.model(f'{M}{n}.json', A + '/models', shift(x, 0, 0))
     W.paste(s.image(), (0, 530))
     for i, n in enumerate(('steel_ingot', 'steel_plate', 'steel_gear', 'iron', 'emberbrass_ingot', 'moonsilver_ingot')):
         p = V + '/item/iron_ingot.png' if n == 'iron' else f'{A}/textures/item/{n}.png'; im = Image.open(p).convert('RGBA').crop((0, 0, 16, 16))

@@ -1,4 +1,4 @@
-"""Bench: the final-review findings (real right-clicks, double chests, channel dimension). PASS/FAIL; exit 1 on FAIL."""
+"""Bench: the final-review findings (real right-clicks, double chests). PASS/FAIL; exit 1 on FAIL."""
 import re, sys, time, uuid
 from rcon import run
 from leafy_scenario import as_long, items
@@ -18,10 +18,7 @@ def count(x, y, z, item):
 run([f"forceload add {X-24} {Z-24} {X+24} {Z+24}", f"fill {X-14} {Y-1} {Z-8} {X+14} {Y-1} {Z+8} minecraft:smooth_stone",
      f"fill {X-14} {Y} {Z-8} {X+14} {Y+4} {Z+8} minecraft:air", "kill @e[type=aof_buddies:leafy_traveler]", "kill @e[type=item]"])
 # 1. real right-clicks
-run([f"setblock {X+8} {Y} {Z} aof_industry:moonsilver_sorting_crate[facing=north]"])
-r = run([f'aofi useon {X+8} {Y} {Z} north false aof_industry:moonsilver_tuning_fork{{ProngA:"lime",ProngB:"purple"}}'])[0]; print(r.strip())
-r2 = run([f"aofi contents {X+8} {Y} {Z}"])[0]
-check("channel=lime/purple" in r2, "a plain right-click with a dyed fork tunes the crate (not just opens it)")
+run([f"setblock {X+8} {Y} {Z} aof_buddies:sorting_crate[facing=north]"])
 run([f"setblock {X+10} {Y} {Z} minecraft:barrel"])
 r = run([f'aofi useon {X+10} {Y} {Z} north false aof_buddies:stamp{{Ink:{{Colour:"orange",Glow:0b,Left:64}}}}'])[0]; print(r.strip())
 check(f"[{X+10},{Y},{Z} north" in run(["leafy stamps"])[0], "a plain right-click with an inked stamp stamps the barrel")
@@ -44,14 +41,4 @@ time.sleep(int(sys.argv[1]) if len(sys.argv) > 1 else 90)
 beef = count(X - 6, Y, Z - 3, "minecraft:cooked_beef") + count(X - 5, Y, Z - 3, "minecraft:cooked_beef")
 check(beef == 0 and count(X + 3, Y, Z - 3, "minecraft:cooked_beef") + beef >= 0 and count(X - 6, Y, Z - 3, "minecraft:bread") == 8,
       f"stamping one half of a double chest keeps Leafy out of both halves (beef in it: {beef})")
-# 5. a tuned crate placed in another dimension does not see the overworld channel
-owner = str(uuid.uuid4())
-run([f"setblock {X+12} {Y} {Z} minecraft:air", f"setblock {X+12} {Y} {Z} aof_industry:moonsilver_sorting_crate"])
-run([f"aofi tune {X+12} {Y} {Z} {owner} red red", f"aofi insert {X+12} {Y} {Z} minecraft:diamond 5"])
-ints = uuid.UUID(owner).int; parts = [(ints >> s) & 0xFFFFFFFF for s in (96, 64, 32, 0)]
-arr = "[I;" + ",".join(str(p - (1 << 32) if p >= (1 << 31) else p) for p in parts) + "]"
-run(["execute in minecraft:the_nether run forceload add 0 0", "execute in minecraft:the_nether run setblock 2 100 2 minecraft:air",
-     f'execute in minecraft:the_nether run setblock 2 100 2 aof_industry:moonsilver_sorting_crate{{Channel:{{Owner:{arr},Dim:"minecraft:overworld",A:"red",B:"red"}}}}'])
-r = run(["execute in minecraft:the_nether run aofi contents 2 100 2"])[0]; print(r.strip())
-check("diamond" not in r, "a crate placed in the Nether with an Overworld tuning does not share the Overworld channel")
 sys.exit(1 if fails else 0)

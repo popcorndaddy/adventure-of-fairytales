@@ -11,7 +11,7 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l)Auto-output$(): pushes finished items into the chest or machine beside it.$(li)$(l)Reach$(): for Sorting Crates only. Each one widens a gathering crate's pull by four blocks.$(br2)Speed works in crates too."
+			"text": "$(li)$(l)Auto-output$(): pushes finished items into the chest or machine beside it."
 		},
 		{
 			"type": "patchouli:crafting",
@@ -24,11 +24,6 @@
 			"recipe": "aof_industry:efficiency_upgrade",
 			"recipe2": "aof_industry:output_upgrade",
 			"anchor": "efficiency_upgrade"
-		},
-		{
-			"type": "patchouli:crafting",
-			"recipe": "aof_industry:reach_upgrade",
-			"anchor": "reach_upgrade"
 		}
 	]
 }

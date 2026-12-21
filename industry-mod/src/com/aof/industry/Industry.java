@@ -27,6 +27,11 @@ public final class Industry {
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.ore.SiftingTableBlock::brushing);
         MinecraftForge.EVENT_BUS.addListener(DebugCommand::register);
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.AddReloadListenerEvent e) -> e.addListener(new com.aof.industry.assembler.MachineKinds()));
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) -> {
+            if (e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) com.aof.industry.assembler.AssemblerSync.send(p); });
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.OnDatapackSyncEvent e) -> {
+            if (e.getPlayer() != null) com.aof.industry.assembler.AssemblerSync.send(e.getPlayer());
+            else e.getPlayerList().getPlayers().forEach(com.aof.industry.assembler.AssemblerSync::send); });
         MinecraftForge.EVENT_BUS.addListener(Industry::oldDies);
     }
 

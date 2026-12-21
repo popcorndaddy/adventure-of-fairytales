@@ -4,10 +4,6 @@
     "#forge:chests",
     "#forge:barrels",
     "#minecraft:shulker_boxes",
-    "aof_industry:sorting_crate",
-    "aof_industry:iron_sorting_crate",
-    "aof_industry:emberbrass_sorting_crate",
-    "aof_industry:moonsilver_sorting_crate",
     {
       "id": "sophisticatedstorage:shulker_box",
       "required": false

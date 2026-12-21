@@ -74,3 +74,28 @@ Branch `main-session/industry-ch1`. Board row #190. Follows `docs/handoff/2026-1
 - Crafting from the crate search (after the mock-up is approved).
 - Tinkers' smeltery (needs fluids: melt in the smeltery, cast on a table; its own step).
 - The spec's "items travel to machines as floating items" look (needs a preview).
+
+## 21 Dec 08:20: Industry 1.12.0 and Buddies 1.32.1 (owner's morning changes)
+- **Crates removed** (owner: "the sorting crate is super useless ... we can remove that", then "That can stay but it's
+  strictly for leafy"). Gone from Industry: all four crate tiers, depots, crate search (and its packets), Moonsilver channels,
+  Tuning Fork and fork dyeing, Reach Upgrade, crate feeding (and every machine's intake method), crate lid/latch motion,
+  outline renderer (its line helper moved into WrenchOverlay), crate debug commands and settings, their art/data/sound
+  generators, tests and bench scripts. The tier recipe type is now `aof_industry:tier_upgrade` (`machine/TierUpgradeRecipe`).
+- **Leafy's crate is back in Buddies** (1.32.1): no longer hands itself to Industry, craftable again, tooltip "Leafy's inbox";
+  Buddies remaps `aof_industry:*sorting_crate` blocks/items/block entity to its crate, so placed crates survive (anything past
+  54 slots of an upgraded crate is lost: the owner was told to empty crates first). Built with compile stand-ins for its two
+  library mixin targets (`tools/build_stubs/buddies/`). Not bench-tested: the bench has no GeckoLib. Buddies 1.32.1 also ships
+  the Map of Elderwyn page that was merged on main but not released before.
+- **Adventure Book:** industry pages updated (tiers, upgrades; crate page is now "Leafy's Crate"; channels page gone);
+  installer regenerated; KubeJS check lists updated (+ the staff recipe the list was missing).
+- **One Assembler per player** (`AssemblerRecords`, saved data `aof_industry_assemblers`): a second is refused with the first's
+  position; breaking frees it; Assemblers built before register themselves; their old saved lists move to the player.
+- **JEI "+" button** (`compat/AssemblerSaveButton`): beside the bookmark star on every crafting recipe (not special) and every
+  recipe type in the machine files; "Save recipe to Assembler"; pressing again takes it off. The server sends each player the
+  types, their saved list and whether they have an Assembler (`Net.AssemblerState`, on login, reload and changes).
+- The Assembler's screen now takes machine recipes too (grid filled with the inputs); says "No machine that makes this is
+  touching it" when none can.
+- Craft-from-search mock-up dropped.
+- Tests: in-game 99/99; all unit suites pass. Not seen in a client: the JEI button, the renamed crate.
+- **Install waits** for the owner to empty his crates (and the PC was offline at 08:20).
+- Owner wants to revisit Leafy's role next to this mod.

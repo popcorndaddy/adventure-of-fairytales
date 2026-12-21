@@ -85,13 +85,6 @@ public class PipeTests {
         });
     }
 
-    @InGame(ticks = 200)
-    public static void pipeFillsACrate(GameTestHelper h) {
-        Container a = box(h, A); h.setBlock(B, Registry.SORTING_CRATE.get()); run(h); a.setItem(0, new ItemStack(Items.IRON_INGOT, 8));
-        is(link(h, 4, Direction.EAST) == Link.IMPORT, "the pipe didn't join the crate");
-        h.runAfterDelay(100, () -> { is(count(a, Items.IRON_INGOT) == 0 && moving(h) == 0, "still waiting"); h.succeed(); });
-    }
-
     @InGame(ticks = 100)
     public static void wrenchOnPipes(GameTestHelper h) {
         box(h, A); box(h, B); run(h); pipe(h, 1).setMode(Direction.WEST, SideMode.IMPORT);

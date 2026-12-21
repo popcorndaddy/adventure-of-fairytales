@@ -1,7 +1,6 @@
 package com.aof.industry.compat;
 
 import com.aof.industry.Registry;
-import com.aof.industry.crate.TuningForkItem;
 import com.aof.industry.press.PressingRecipe;
 import mezz.jei.api.IModPlugin;
 
@@ -18,19 +17,14 @@ import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
-import mezz.jei.api.registration.ISubtypeRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraft.world.level.ItemLike;
 
 import java.util.ArrayList;
@@ -38,7 +32,7 @@ import java.util.List;
 
 /**
  * JEI (client only, loaded by JEI itself): the Mechanical Press as a recipe category, the smelters and presses as
- * catalysts, example recipes for dyeing the Tuning Fork, and info pages for the tiers, the fork and the Reach upgrade.
+ * catalysts, info pages, and the Assembler's hooks.
  */
 @mezz.jei.api.JeiPlugin
 public final class IndustryJei implements IModPlugin {
@@ -51,13 +45,6 @@ public final class IndustryJei implements IModPlugin {
     public static final RecipeType<com.aof.industry.anvil.HammeringRecipe> HAMMERING = RecipeType.create("aof_industry", "hammering", com.aof.industry.anvil.HammeringRecipe.class);
 
     @Override public ResourceLocation getPluginUid() { return new ResourceLocation("aof_industry", "jei"); }
-
-    @Override public void registerItemSubtypes(ISubtypeRegistration r) {
-        r.registerSubtypeInterpreter(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, Registry.TUNING_FORK.get(), (mezz.jei.api.ingredients.subtypes.IIngredientSubtypeInterpreter<ItemStack>) (s, ctx) -> {
-            DyeColor a = TuningForkItem.prong(s, "ProngA"), b = TuningForkItem.prong(s, "ProngB");
-            return (a == null ? "-" : a.getName()) + "/" + (b == null ? "-" : b.getName());
-        });
-    }
 
     @Override public void registerCategories(IRecipeCategoryRegistration r) {
         r.addRecipeCategories(new PressCategory(r.getJeiHelpers().getGuiHelper(), PRESSING, Registry.MECHANICAL_PRESS.get(), "jei.aof_industry.pressing"),
@@ -75,7 +62,6 @@ public final class IndustryJei implements IModPlugin {
         if (level != null) r.addRecipes(ALLOYING, level.getRecipeManager().getAllRecipesFor(Registry.ALLOYING.get()));
         if (level != null) r.addRecipes(CRUSHING, level.getRecipeManager().getAllRecipesFor(Registry.CRUSHING.get()));
         if (level != null) r.addRecipes(SIFTING, level.getRecipeManager().getAllRecipesFor(Registry.SIFTING.get()));
-        r.addRecipes(RecipeTypes.CRAFTING, forkExamples());
         r.addRecipes(HAMMERING, hammering(level));
         if (level != null) r.addRecipes(LOOSE, loose(level));
         r.addRecipes(BRUSHING, brushing());
@@ -100,12 +86,6 @@ public final class IndustryJei implements IModPlugin {
         info(r, Registry.HEAT_PIPE.get(), "jei.aof_industry.info.heat_pipe");
         for (var h : new net.minecraft.world.level.ItemLike[]{Registry.ARTIFICERS_HAMMER.get(), Registry.EMBERBRASS_HAMMER.get(), Registry.MOONSILVER_HAMMER.get()})
             info(r, h, "jei.aof_industry.info.hammer");
-        info(r, Registry.SORTING_CRATE.get(), "jei.aof_industry.info.crate");
-        info(r, Registry.IRON_SORTING_CRATE.get(), "jei.aof_industry.info.iron_crate");
-        info(r, Registry.EMBERBRASS_SORTING_CRATE.get(), "jei.aof_industry.info.emberbrass_crate");
-        info(r, Registry.MOONSILVER_SORTING_CRATE.get(), "jei.aof_industry.info.moonsilver_crate");
-        info(r, Registry.TUNING_FORK.get(), "jei.aof_industry.info.fork");
-        info(r, Registry.REACH_UPGRADE.get(), "jei.aof_industry.info.reach");
         info(r, Registry.SPEED_UPGRADE.get(), "jei.aof_industry.info.speed");
         // where things are found and what isn't obvious from a recipe (owner, 13 Dec)
         info(r, Registry.EMBERSTONE_ORE.get(), "jei.aof_industry.info.emberstone_ore");
@@ -163,29 +143,6 @@ public final class IndustryJei implements IModPlugin {
         return new ItemLike[]{Registry.MECHANICAL_PRESS.get(), Registry.IRON_MECHANICAL_PRESS.get(), Registry.EMBERBRASS_MECHANICAL_PRESS.get(), Registry.MOONSILVER_MECHANICAL_PRESS.get()};
     }
 
-    /** What the fork's special dye recipe does, shown as ordinary shapeless examples: each colour on the first prong,
-     *  each colour on the second (over a red first prong), and water washing both off. */
-    private static List<CraftingRecipe> forkExamples() {
-        List<CraftingRecipe> out = new ArrayList<>();
-        ItemStack bare = new ItemStack(Registry.TUNING_FORK.get());
-        ItemStack red = bare.copy(); TuningForkItem.setProng(red, "ProngA", DyeColor.RED);
-        for (DyeColor d : DyeColor.values()) {
-            ItemStack a = bare.copy(); TuningForkItem.setProng(a, "ProngA", d);
-            out.add(shapeless("fork_a_" + d.getName(), a, Ingredient.of(bare), Ingredient.of(dye(d))));
-            ItemStack b = red.copy(); TuningForkItem.setProng(b, "ProngB", d);
-            out.add(shapeless("fork_b_" + d.getName(), b, Ingredient.of(red), Ingredient.of(dye(d))));
-        }
-        ItemStack both = red.copy(); TuningForkItem.setProng(both, "ProngB", DyeColor.BLUE);
-        out.add(shapeless("fork_wash", bare, Ingredient.of(both), Ingredient.of(Items.WATER_BUCKET)));
-        return out;
-    }
-    static ItemLike dye(DyeColor d) { return net.minecraft.world.item.DyeItem.byColor(d); }
-    static CraftingRecipe shapeless(String id, ItemStack result, Ingredient... in) {
-        NonNullList<Ingredient> list = NonNullList.create();
-        for (Ingredient i : in) list.add(i);
-        return new ShapelessRecipe(new ResourceLocation("aof_industry", "jei/" + id), "", CraftingBookCategory.MISC, result, list);
-    }
-
     /** The Assembler: JEI's transfer button picks the recipe, items dragged from JEI fill its ghost grid, its arrow opens the
      *  crafting recipes (spec: "Recipes come from JEI"). */
     @Override public void registerRecipeTransferHandlers(mezz.jei.api.registration.IRecipeTransferRegistration r) {
@@ -201,6 +158,9 @@ public final class IndustryJei implements IModPlugin {
             }
         }, RecipeTypes.CRAFTING);
     }
+    /** The + on every recipe the Assembler can make: "Save recipe to Assembler" (owner, 21 Dec). */
+    @Override public void registerAdvanced(mezz.jei.api.registration.IAdvancedRegistration r) { r.addRecipeButtonFactory(new AssemblerSaveButton()); }
+
     @Override public void registerGuiHandlers(mezz.jei.api.registration.IGuiHandlerRegistration r) {
         r.addRecipeClickArea(com.aof.industry.client.AssemblerScreen.class, 88 + 58, 30 + 20, 22, 14, RecipeTypes.CRAFTING);
         r.addGhostIngredientHandler(com.aof.industry.client.AssemblerScreen.class, new mezz.jei.api.gui.handlers.IGhostIngredientHandler<com.aof.industry.client.AssemblerScreen>() {

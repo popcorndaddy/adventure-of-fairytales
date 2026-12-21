@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "$(bold)Goal:$() smelt a batch with Ember Charge.$(br2)New here: the $(item)Hearth Smelter$() and the $(item)Sorting Crate$().",
+   "text": "$(bold)Goal:$() smelt a batch with Ember Charge.$(br2)New here: the $(item)Hearth Smelter$().",
    "title": "Feeding the Fire"
   }
  ]

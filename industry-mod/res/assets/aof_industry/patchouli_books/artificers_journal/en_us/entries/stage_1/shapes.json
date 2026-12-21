@@ -17,7 +17,7 @@
   {
    "type": "patchouli:crafting",
    "recipe": "aof_industry:moonsilver_spool",
-   "text": "Wind bare wire onto a spool with two sticks. Speed and Reach Upgrades need one."
+   "text": "Wind bare wire onto a spool with two sticks. Speed Upgrades need one."
   }
  ]
 }

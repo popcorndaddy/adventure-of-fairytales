@@ -9,10 +9,10 @@ blocks = {"emberstone_ore_overlay": ores.overlay(ores.EMBER, "ember"), "moonsilv
           "machine_brass_band": machines.TEX["band"], "machine_brass": machines.TEX["brass"], "machine_soot": machines.TEX["dark"],
           "machine_gear": machines.TEX["gear"], "hearth_smelter_front": machines.TEX["front_off"], "hearth_smelter_front_on": machines.TEX["front_on"]}
 for f in glob.glob(ROOT + "/item/*.png*") + glob.glob(ROOT + "/block/*.png*"):
-    if "sorting_crate" not in f: os.remove(f)          # the crate keeps its approved art
+    os.remove(f)
 for n, im in its.items(): im.save(f"{ROOT}/item/{n}.png")
 for n, im in blocks.items(): im.save(f"{ROOT}/block/{n}.png")
-import export_crates; export_crates.run()          # crate tiers, fork, reach (and the Buddies stamp and ink)
+import export_stamp; export_stamp.run()          # the Buddies stamp and ink
 F = ImageFont.truetype("/home/claude/adventure-of-fairytales/tools/industry_art/fonts/Tiny5.ttf", 16)
 m = Image.open("/tmp/v5_machines.png").convert("RGBA").crop((0, 150, 1760, 540)); g = Image.open("/tmp/v5_gui.png").convert("RGBA")
 out = Image.new("RGBA", (max(g.width, 1760), 120 + m.height + g.height), (198, 198, 198, 255)); d = ImageDraw.Draw(out)

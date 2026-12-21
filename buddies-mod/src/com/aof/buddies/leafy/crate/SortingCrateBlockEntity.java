@@ -63,42 +63,8 @@ public class SortingCrateBlockEntity extends BlockEntity implements MenuProvider
         return true;
     }
 
-    private static final net.minecraft.resources.ResourceLocation NEW_CRATE = new net.minecraft.resources.ResourceLocation("aof_industry", "sorting_crate");
-
-    /**
-     * The crate now lives in AOF: Storage and Industry. When that mod is installed, an old crate swaps itself for the
-     * new one on its first tick, every stack kept in its own slot. Without it, this crate keeps working as before.
-     */
-    private static boolean migrate(Level level, BlockPos pos, BlockState state, SortingCrateBlockEntity old) {
-        net.minecraft.world.level.block.Block nb = ForgeRegistries.BLOCKS.getValue(NEW_CRATE);
-        if (nb == null || nb == net.minecraft.world.level.block.Blocks.AIR) return false;
-        ItemStack[] keep = new ItemStack[SIZE];
-        for (int i = 0; i < SIZE; i++) { keep[i] = old.items.getItem(i).copy(); old.items.setItem(i, ItemStack.EMPTY); }
-        BlockState ns = nb.defaultBlockState();
-        var facing = net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING;
-        if (ns.hasProperty(facing)) ns = ns.setValue(facing, state.getValue(SortingCrateBlock.FACING));
-        level.setBlock(pos, ns, 3);
-        BlockEntity be = level.getBlockEntity(pos);
-        IItemHandler in = be == null ? null : be.getCapability(ForgeCapabilities.ITEM_HANDLER, Direction.UP).orElse(null);
-        IItemHandler un = be == null ? null : be.getCapability(ForgeCapabilities.ITEM_HANDLER, Direction.DOWN).orElse(null);
-        int moved = 0;
-        for (int i = 0; i < SIZE; i++) {
-            ItemStack s = keep[i];
-            if (s.isEmpty()) continue;
-            IItemHandler h = i < INBOX ? in : un;
-            int slot = i < INBOX ? i : i - INBOX;
-            ItemStack left = h == null || slot >= h.getSlots() ? s : h.insertItem(slot, s, false);
-            if (!left.isEmpty()) left = h == null ? left : ItemHandlerHelper.insertItemStacked(h, left, false);
-            if (!left.isEmpty()) net.minecraft.world.Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, left);
-            else moved++;
-        }
-        com.aof.buddies.BuddiesMod.LOG.info("Sorting Crate at {} moved to AOF: Storage and Industry ({} stacks kept)", pos, moved);
-        return true;
-    }
-
     /** Once a second: empties a Sophisticated Backpack placed on top of the crate into the inbox. */
     public static void serverTick(Level level, BlockPos pos, BlockState state, SortingCrateBlockEntity crate) {
-        if (migrate(level, pos, state, crate)) return;
         if (level.getGameTime() % 20 != (pos.asLong() & 15)) return;
         BlockPos up = pos.above();
         var key = ForgeRegistries.BLOCKS.getKey(level.getBlockState(up).getBlock());

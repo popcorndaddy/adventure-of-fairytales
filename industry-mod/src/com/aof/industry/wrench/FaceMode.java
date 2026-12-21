@@ -16,6 +16,4 @@ public enum FaceMode {
     public FaceMode next() { return values()[(ordinal() + 1) % 4]; }
     public String key() { return name().toLowerCase(java.util.Locale.ROOT); }
 
-    /** Whether items can go from a block through its face {@code from} into a touching block through its face {@code to}. */
-    public static boolean flows(FaceMode from, FaceMode to) { return from.out && to.in; }
 }

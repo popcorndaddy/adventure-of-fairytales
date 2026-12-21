@@ -179,4 +179,66 @@ public final class AssemblerTests {
         h.runAfterDelay(5, () -> is(a.request(sheet, 2, h.makeMockPlayer()), "iron sheets can be planned through the depot and press: " + a.storage().machines()));
         h.runAfterDelay(380, () -> { is(c.countItem(sheet) == 2, "2 sheets pressed: " + c.countItem(sheet) + " " + a.state() + " stuck " + a.stuck()); h.succeed(); });
     }
+
+    private static net.minecraft.world.level.block.state.BlockState tryPlace(GameTestHelper h, net.minecraft.world.entity.player.Player p, BlockPos at) {
+        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(h.absolutePos(at)), Direction.UP, h.absolutePos(at), false);
+        return Registry.ASSEMBLER.get().getStateForPlacement(new net.minecraft.world.item.context.BlockPlaceContext(p, net.minecraft.world.InteractionHand.MAIN_HAND,
+                new ItemStack(Registry.ASSEMBLER.get()), hit));
+    }
+
+    @InGame(ticks = 60)
+    public static void onePerPlayer(GameTestHelper h) {
+        var p = h.makeMockPlayer();
+        BlockState s = Registry.ASSEMBLER.get().defaultBlockState().setValue(AssemblerBlock.FACING, Direction.NORTH);
+        h.setBlock(C, s);
+        Registry.ASSEMBLER.get().setPlacedBy(h.getLevel(), h.absolutePos(C), s, p, new ItemStack(Registry.ASSEMBLER.get()));
+        var rec = com.aof.industry.assembler.AssemblerRecords.of(h.getLevel().getServer());
+        is(h.absolutePos(C).equals(rec.where(p.getUUID()).pos()), "recorded as theirs");
+        is(tryPlace(h, p, new BlockPos(2, 1, 4)) == null, "a second one is refused");
+        is(tryPlace(h, h.makeMockPlayer(), new BlockPos(2, 1, 4)) != null, "someone else can still build their own");
+        h.getLevel().destroyBlock(h.absolutePos(C), false);
+        h.runAfterDelay(2, () -> {
+            is(rec.where(p.getUUID()) == null, "breaking it frees them to build another");
+            is(tryPlace(h, p, new BlockPos(2, 1, 4)) != null, "and they can");
+            h.succeed();
+        });
+    }
+
+    @InGame(ticks = 60)
+    public static void jeisSaveButtonSavesToYourAssembler(GameTestHelper h) {
+        var p = h.makeMockPlayer(); var server = h.getLevel().getServer();
+        var torch = new net.minecraft.resources.ResourceLocation("minecraft:torch");
+        var rec = com.aof.industry.assembler.AssemblerRecords.of(h.getLevel().getServer());
+        is(com.aof.industry.assembler.AssemblerSync.toggle(server, p.getUUID(), torch) == com.aof.industry.assembler.AssemblerSync.Result.NO_ASSEMBLER && rec.saved(p.getUUID()).isEmpty(), "nothing saved without an Assembler");
+        BlockState s = Registry.ASSEMBLER.get().defaultBlockState().setValue(AssemblerBlock.FACING, Direction.NORTH);
+        h.setBlock(C, s);
+        Registry.ASSEMBLER.get().setPlacedBy(h.getLevel(), h.absolutePos(C), s, p, new ItemStack(Registry.ASSEMBLER.get()));
+        var a = (AssemblerBlockEntity) h.getBlockEntity(C);
+        com.aof.industry.assembler.AssemblerSync.toggle(server, p.getUUID(), torch);
+        is(a.saved().contains(torch), "saved, and the Assembler shows it");
+        com.aof.industry.assembler.AssemblerSync.toggle(server, p.getUUID(), new net.minecraft.resources.ResourceLocation("minecraft:iron_ingot_from_smelting_raw_iron"));
+        is(a.saved().size() == 2, "a furnace recipe can be saved too");
+        com.aof.industry.assembler.AssemblerSync.toggle(server, p.getUUID(), new net.minecraft.resources.ResourceLocation("minecraft:map_cloning"));
+        is(a.saved().size() == 2, "special recipes can't");
+        com.aof.industry.assembler.AssemblerSync.toggle(server, p.getUUID(), torch);
+        is(!a.saved().contains(torch), "pressing again takes it off");
+        h.getLevel().destroyBlock(h.absolutePos(C), false);
+        h.runAfterDelay(2, () -> { is(rec.saved(p.getUUID()).size() == 1, "saved recipes stay with the player"); h.succeed(); });
+    }
+
+    @InGame(ticks = 80)
+    public static void aSavedFurnaceRecipeNeedsAFurnace(GameTestHelper h) {
+        var a = place(h);
+        chest(h, FRONT, new ItemStack(Items.RAW_IRON, 2), new ItemStack(Items.COAL, 1));
+        var m = new com.aof.industry.assembler.AssemblerMenu(1, h.makeMockPlayer().getInventory(), a);
+        h.runAfterDelay(2, () -> {
+            m.pick(new net.minecraft.resources.ResourceLocation("minecraft:iron_ingot_from_smelting_raw_iron"));
+            is(m.view().result().is(Items.IRON_INGOT) && !m.view().canMake(), "picked, but no furnace yet: " + m.view().status().getString());
+            h.setBlock(new BlockPos(1, 1, 1), Blocks.FURNACE);
+        });
+        h.runAfterDelay(50, () -> {                                      // after the Assembler looks again (every 2 seconds)
+            is(m.view().canMake(), "with a furnace touching it can: " + m.view().status().getString() + " " + m.view().plan());
+            h.succeed();
+        });
+    }
 }

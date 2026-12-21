@@ -67,15 +67,13 @@ ENTRIES = [
         craft("emberbrass_hammer", "moonsilver_hammer"),
     ]),
     ("wrench", "Artificer's Wrench", "aof_industry:artificers_wrench", [
-        text(f"Works on every block in this mod: crates, smelters and presses.$(li){B('Right-click a face')} to choose "
+        text(f"Works on the machines in this mod: smelters, presses, crushers and the rest.$(li){B('Right-click a face')} to choose "
              f"what it lets through: in and out, in only, out only, or closed.$(li){B('Sneak and right-click')} to turn "
              f"the block to face you.", "Setting Faces"),
         text("Hoppers, pipes, Create funnels and Leafy all follow the faces you set."),
         text(f"While you hold it, each face of the block you look at shows a coloured frame:$(li)green: in and out"
              f"$(li)blue: in only$(li)orange: out only$(li)grey: closed", "What You See"),
         text("The face you're looking at and its mode are also written above your hotbar, in the same colour."),
-        text("Lines also join each crate to the machines it feeds. A gold line means items flow; a dotted grey line "
-             "means a face is stopping them."),
         craft("artificers_wrench"),
     ]),
     ("pouch", "Parts Pouch", "aof_industry:parts_pouch", [
@@ -109,7 +107,7 @@ ENTRIES = [
              f"$(li){I('Wire Shape')}: wire$(br2)Sneak and right-click with an empty hand to take it off. Shape plates "
              f"never wear out.", "Other Shapes"),
         craft("gear_shape", "wire_shape"),
-        craft("moonsilver_spool", t="Wind bare wire onto a spool with two sticks. Speed and Reach Upgrades need one."),
+        craft("moonsilver_spool", t="Wind bare wire onto a spool with two sticks. Speed Upgrades need one."),
     ]),
     ("emberstone", "Emberstone", "aof_industry:raw_emberstone", [
         text(f"{B('Where:')} deep in the Overworld, between Y -48 and Y 16, most common around Y -16. Mine it with an "
@@ -126,32 +124,24 @@ ENTRIES = [
         craft("alloy_crucible"),
     ]),
     ("upgrades", "Upgrades", "aof_industry:speed_upgrade", [
-        text(f"Upgrades go in the panel on the side of a machine's or crate's screen. On the press, right-click with one. All are built on an "
+        text(f"Upgrades go in the panel on the side of a machine's screen. On the press, right-click with one. All are built on an "
              f"{I('Upgrade Frame')}.", "Machine Upgrades"),
         text(f"$(li){I('Speed')}: 1.5 times faster each, but uses more fuel.$(li)"
              f"{I('Efficiency')}: fuel lasts 25% longer each.$(li){I('Auto-output')}: pushes finished items into a "
-             f"touching chest.$(li){I('Reach')}: widens a crate's pickup."),
+             f"touching chest."),
     ]),
     ("ch2_next", "Next Step", "aof_industry:emberbrass_plate", [
         text(f"Next, build the {I('Hearth Smelter')} and put your Ember Charge to work. Read on in Chapter 3.", "What's Next"),
     ]),
     # ------------------------------------------------------------------ Chapter 3
     ("ch3_intro", "3. Fire and Fuel", "aof_industry:hearth_smelter", [
-        text(f"{B('Goal:')} smelt a batch with Ember Charge.$(br2)New here: the {I('Hearth Smelter')} and the "
-             f"{I('Sorting Crate')}.", "Feeding the Fire"),
+        text(f"{B('Goal:')} smelt a batch with Ember Charge.$(br2)New here: the {I('Hearth Smelter')}.", "Feeding the Fire"),
     ]),
     ("smelter", "Hearth Smelter", "aof_industry:hearth_smelter", [
         text(f"A furnace that grows. The Hearth Smelter smelts one item at a time at furnace speed. The Iron-bound, "
              f"Emberbrass and Moonsilver tiers smelt 3, 5 and 7 side by side.$(br2)Ember Charge burns fifteen times "
              f"longer than coal in it.", "A Growing Furnace"),
         craft("hearth_smelter"),
-    ]),
-    ("crate", "Sorting Crate", "aof_industry:sorting_crate", [
-        text(f"Leafy's inbox. Drop things in the top or sides and he sorts them into your chests, leaving anything he "
-             f"isn't sure about in the green bottom row.", "Leafy's Inbox"),
-        text(f"A crate touching a machine feeds it: the machine takes "
-             f"what it needs and sends its results back into the crate."),
-        craft("sorting_crate"),
     ]),
     ("ch3_next", "Next Step", "aof_industry:emberbrass_gear", [
         text("That's the end of Stage I. The next stage, Mechanical Industry, brings water wheels, windmills and "

@@ -2,7 +2,7 @@
  "name": "Next Step",
  "icon": "aof_industry:emberbrass_gear",
  "category": "aof_industry:stage_1",
- "sortnum": 16,
+ "sortnum": 15,
  "pages": [
   {
    "type": "patchouli:text",

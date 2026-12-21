@@ -1,6 +1,0 @@
-{
-  "parent": "aof_industry:block/moonsilver_sorting_crate_body",
-  "textures": {
-    "front": "aof_industry:block/moonsilver_sorting_crate_front_waiting"
-  }
-}

@@ -14,9 +14,9 @@ if __name__ == '__main__':
     # on the press, at close range, and at play distance
     s = scene(13, (900, 600), (8, 8, 14), 38, 24)
     s.model(M + '/block/mechanical_press.json', M, shift(0, 0, 16)); s.model(M + '/block/mechanical_press_head.json', M, shift(0, 0, 16))
-    draw(s, 12); s.model(M + '/block/sorting_crate.json', M, shift(-19, 0, 16)); W.paste(s.image(), (0, 570))
+    draw(s, 12); W.paste(s.image(), (0, 570))
     s = scene(5, (500, 260), (2, 8, 14), 38, 24)
-    s.model(M + '/block/mechanical_press.json', M, shift(0, 0, 16)); draw(s, 12); s.model(M + '/block/sorting_crate.json', M, shift(-19, 0, 16)); W.paste(s.image(), (950, 600))
+    s.model(M + '/block/mechanical_press.json', M, shift(0, 0, 16)); draw(s, 12); W.paste(s.image(), (950, 600))
     for j, k in enumerate((16, 32, 64, 128)):
         s = Scene(R, 20, (420, 420), (8, 8, 8), 30, 20); s.W, s.H = 420, 420; draw(s, 0)
         W.paste(s.image().resize((k, k), Image.LANCZOS if k < 100 else 0), (960 + sum((16, 32, 64, 128)[:j]) + 14 * j, 900))

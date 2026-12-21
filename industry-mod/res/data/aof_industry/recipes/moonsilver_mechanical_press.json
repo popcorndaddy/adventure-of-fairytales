@@ -1,5 +1,5 @@
 {
-  "type": "aof_industry:crate_upgrade",
+  "type": "aof_industry:tier_upgrade",
   "category": "misc",
   "pattern": [
     "PSP",

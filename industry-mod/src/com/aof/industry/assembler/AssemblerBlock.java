@@ -66,7 +66,23 @@ public class AssemblerBlock extends BaseEntityBlock {
             BlockPos p = partPos(at, front, part);
             if (part != CONTROLLER && (!l.getBlockState(p).canBeReplaced(c) || !l.getWorldBorder().isWithinBounds(p) || p.getY() >= l.getMaxBuildHeight())) return null;
         }
+        // one per player (owner, 21 Dec): a second one isn't placed, and you're told where your first one is
+        if (c.getPlayer() != null && l.getServer() != null) {
+            AssemblerRecords.Where w = AssemblerRecords.of(l.getServer()).where(c.getPlayer().getUUID());
+            if (w != null && stillThere(l.getServer(), w, c.getPlayer().getUUID())) {
+                c.getPlayer().displayClientMessage(net.minecraft.network.chat.Component.translatable("message.aof_industry.assembler.one",
+                        w.pos().getX(), w.pos().getY(), w.pos().getZ()), true);
+                return null;
+            }
+        }
         return defaultBlockState().setValue(FACING, front).setValue(PART, CONTROLLER);
+    }
+    /** Whether a player's recorded Assembler is still there (trusted when its chunk isn't loaded). */
+    static boolean stillThere(net.minecraft.server.MinecraftServer server, AssemblerRecords.Where w, java.util.UUID owner) {
+        Level l = server.getLevel(w.dim());
+        if (l == null) return false;
+        if (!l.isLoaded(w.pos())) return true;
+        return l.getBlockEntity(w.pos()) instanceof AssemblerBlockEntity be && owner.equals(be.owner());
     }
     @Override public void setPlacedBy(Level l, BlockPos pos, BlockState s, LivingEntity who, ItemStack stack) {
         if (l.isClientSide) return;
@@ -78,7 +94,7 @@ public class AssemblerBlock extends BaseEntityBlock {
     @Override public void onRemove(BlockState s, Level l, BlockPos pos, BlockState now, boolean moving) {
         if (!s.is(now.getBlock()) && !l.isClientSide && !clearing.get()) {
             BlockPos c = controller(pos, s);
-            if (l.getBlockEntity(c) instanceof AssemblerBlockEntity be) be.spill();
+            if (l.getBlockEntity(c) instanceof AssemblerBlockEntity be) { be.spill(); be.forgetOwner(); }
             clearing.set(true);
             try {
                 for (int part = 0; part < 6; part++) {

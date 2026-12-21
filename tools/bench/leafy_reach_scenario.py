@@ -32,7 +32,7 @@ for i in range(10):                                    # a staircase up to the f
 cmds.append(f"fill {X+26} {Y+8} {Z-2} {X+32} {Y+8} {Z+2} minecraft:smooth_stone")
 cmds.append(f"setblock {FAR[0]} {FAR[1]} {FAR[2]} minecraft:chest[facing=west]{{Items:{items(('minecraft:bread', 8), ('minecraft:baked_potato', 6), ('minecraft:apple', 4))}}} replace")
 cmds.append(f"setblock {NEAR[0]} {NEAR[1]} {NEAR[2]} minecraft:chest[facing=south]{{Items:{items(('minecraft:cooked_beef', 12), ('minecraft:iron_ingot', 5), ('minecraft:oak_planks', 30), ('minecraft:cobblestone', 30))}}} replace")
-cmds.append(f"setblock {CRATE[0]} {CRATE[1]} {CRATE[2]} aof_industry:sorting_crate[facing=east]{{Items:{items(('minecraft:cooked_porkchop', 9))}}} replace")
+cmds.append(f"setblock {CRATE[0]} {CRATE[1]} {CRATE[2]} aof_buddies:sorting_crate[facing=east]{{Items:{items(('minecraft:cooked_porkchop', 9))}}} replace")
 cmds.append(f'summon aof_buddies:leafy_traveler {X} {Y} {Z} {{Owner:[I;1,2,3,4],PersistenceRequired:1b,LeafyMode:2,SortingCharm:1b,'
             f'Home:{as_long(X, Y, Z)}L,Backpack:{{id:"sophisticatedbackpacks:backpack",Count:1b}}}}')
 say(cmds)

@@ -32,7 +32,7 @@ say([f"forceload add {X-24} {Z-24} {X+24} {Z+24}", "gamerule doMobSpawning false
      "kill @e[type=aof_buddies:leafy_traveler]"])
 time.sleep(6)
 cmds = [f"setblock {x} {y} {z} minecraft:chest[facing=south]" for x, y, z in CHESTS]
-cmds.append(f"setblock {CRATE[0]} {CRATE[1]} {CRATE[2]} aof_industry:sorting_crate[facing=north]{{Items:{items(*HAUL)}}}")
+cmds.append(f"setblock {CRATE[0]} {CRATE[1]} {CRATE[2]} aof_buddies:sorting_crate[facing=north]{{Items:{items(*HAUL)}}}")
 say(cmds)
 for i in range(2):
     say([f'summon aof_buddies:leafy_traveler {X + 2 * i - 1} {Y} {Z} {{Owner:[I;1,2,3,4],PersistenceRequired:1b,LeafyMode:2,SortingCharm:1b,'
