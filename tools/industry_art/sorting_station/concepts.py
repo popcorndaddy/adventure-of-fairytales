@@ -1,6 +1,6 @@
 """Sorting Station look concepts (owner, 21 Dec 16:48): 2 long, 1 deep, 2 tall, smart and crafted rather than sci-fi, later game
 like the Assembler (its magic palette, docs/art/magic-direction.md). Block-outs only, for the owner to pick a direction.
-python3 concepts.py <assets/aof_industry> <vanilla textures> <out.png>"""
+python3 concepts.py <assets/aof_industry> <vanilla textures> <out.png> [round2]"""
 import sys, os, json, importlib.util, math
 from PIL import Image, ImageDraw
 H = os.path.dirname(os.path.abspath(__file__))
@@ -17,13 +17,14 @@ def build(parts):
         for f in FACES:
             tt = t.get(f) if isinstance(t, dict) else t
             if tt is None: continue
-            if tt.startswith('mc:'): e["faces"][f] = {"texture": "#" + tt[3:].replace('/', '_'), "uv": [0, 0, 16, 16]}
+            if tt[:3] in ('mc:', 'aof'): e["faces"][f] = {"texture": "#" + tt.split(':')[1].replace('/', '_'), "uv": [0, 0, 16, 16]}
             else: e["faces"][f] = {"texture": "#a", "uv": list(MD.uv(tt))}
         els.append(e)
     tex = {"a": "aof_industry:block/assembler_medieval"}
     for lo, hi, t in parts:
         for tt in (t.values() if isinstance(t, dict) else [t]):
             if tt and tt.startswith('mc:'): tex[tt[3:].replace('/', '_')] = "minecraft:" + tt[3:]
+            if tt and tt.startswith('aof:'): tex[tt[4:].replace('/', '_')] = "aof_industry:" + tt[4:]
     return {"textures": tex, "elements": els}
 
 def item(x, y, z, name, k=3):   # a flat item picture facing front
@@ -77,8 +78,47 @@ def render(parts, title):
     s = Scene({'aof_industry': A + '/textures', 'minecraft': V}, 11, (520, 520), (16, 16, 8), 30, 18)
     s.model(path, A + '/models')
     im = s.image().convert('RGB'); ImageDraw.Draw(im).text((10, 8), title, fill=(20, 20, 20)); return im
-ims = [render(A_PARTS, 'A  Ledger Cabinet'), render(B_PARTS, 'B  Sorting Column'), render(C_PARTS, 'C  Clockwork Carousel')]
-sheet = Image.new('RGB', (sum(i.width for i in ims), ims[0].height), (139, 139, 139))
-x = 0
-for i in ims: sheet.paste(i, (x, 0)); x += i.width
-sheet.save(OUT)
+if len(sys.argv) <= 4:
+    ims = [render(A_PARTS, 'A  Ledger Cabinet'), render(B_PARTS, 'B  Sorting Column'), render(C_PARTS, 'C  Clockwork Carousel')]
+    sheet = Image.new('RGB', (sum(i.width for i in ims), ims[0].height), (139, 139, 139))
+    x = 0
+    for i in ims: sheet.paste(i, (x, 0)); x += i.width
+    sheet.save(OUT)
+
+# ---- round 2 (owner 16:52: "B, but slightly cleaner and more magic ... animated and fun to look at, seeing them work") ----
+def spark(x, y, z, k=0.9):
+    return ((x - k, y - k, z), (x + k, y + k, z + .01), {'north': 'aof:block/assembler_spark'})
+def column(items):
+    out = [((11, 4, 3), (21, 27, 13), {'north': 'mc:block/glass', 'south': 'mc:block/glass', 'east': 'mc:block/glass', 'west': 'mc:block/glass'})]
+    for (x, y, n) in items: out.append(item(x, y, 7.9, n, 2.0))
+    return out
+SWIRL = [(14, 9), (18.5, 12), (13, 15.5), (19, 19), (15.5, 22.5), (17.5, 7)]
+B2_PARTS = [((0, 0, 0), (32, 2, 16), 'stone'), ((0.5, 2, 0.5), (31.5, 2.6, 15.5), 'brass'),
+            ((1, 2.6, 2), (10, 17, 14), 'stone'), ((22, 2.6, 2), (31, 17, 14), 'stone'),
+            ((4, 5, 1.8), (7, 15, 2), {'north': 'rune'}), ((25, 5, 1.8), (28, 15, 2), {'north': 'rune'}),
+            ((0.5, 17, 1.5), (10.5, 18, 14.5), 'brass'), ((21.5, 17, 1.5), (31.5, 18, 14.5), 'brass'),
+            ((-0.3, 5, 4), (1, 13, 12), {'west': 'altar_top'}), ((31, 5, 4), (32.3, 13, 12), {'east': 'altar_top'}),
+            ((10.5, 2.6, 2.5), (21.5, 4, 13.5), 'brass'),
+            *column([(16, 9, 'iron_ingot'), (13.6, 15, 'enchanted_book'), (18.4, 20, 'wheat_seeds')]),
+            ((10.5, 12, 2.5), (21.5, 12.8, 13.5), 'brass'),
+            ((10, 27, 2), (22, 28.5, 14), 'brass'), ((12, 28.5, 4), (20, 29.5, 12), 'iron'), ((12.5, 29.4, 4.5), (19.5, 29.6, 11.5), {'up': 'mc:block/iron_bars'}),
+            ((14.5, 31, 6.5), (17.5, 34.5, 9.5), 'amethyst'),
+            *[spark(x, y, 7.6) for x, y in SWIRL]]
+# the same, darker and taller: rune rings round the glass instead of brass bands, crystal caps on the shoulders
+B3_PARTS = [((0, 0, 0), (32, 2, 16), 'stone'),
+            ((1, 2, 2), (10, 15, 14), 'stone'), ((22, 2, 2), (31, 15, 14), 'stone'),
+            ((4, 4, 1.8), (7, 13, 2), {'north': 'rune'}), ((25, 4, 1.8), (28, 13, 2), {'north': 'rune'}),
+            ((4, 15, 6), (7, 18, 9), 'amethyst'), ((25, 15, 6), (28, 18, 9), 'amethyst'),
+            ((-0.3, 4, 4), (1, 12, 12), {'west': 'altar_top'}), ((31, 4, 4), (32.3, 12, 12), {'east': 'altar_top'}),
+            ((10.5, 2, 2.5), (21.5, 4, 13.5), 'stone'),
+            *column([(15, 10, 'iron_ingot'), (17.5, 16, 'enchanted_book'), (14.5, 21.5, 'wheat_seeds')]),
+            ((10.6, 8, 2.6), (21.4, 8.6, 13.4), {'north': 'altar_top', 'east': 'altar_top', 'west': 'altar_top', 'south': 'altar_top'}),
+            ((10.6, 18, 2.6), (21.4, 18.6, 13.4), {'north': 'altar_top', 'east': 'altar_top', 'west': 'altar_top', 'south': 'altar_top'}),
+            ((10, 27, 2), (22, 28, 14), 'stone'), ((12.5, 28, 4.5), (19.5, 29, 11.5), 'brass'),
+            ((14.5, 30.5, 6.5), (17.5, 34, 9.5), 'amethyst'),
+            *[spark(x, y, 7.6) for x, y in SWIRL]]
+if len(sys.argv) > 4 and sys.argv[4] == 'round2':
+    ims = [render(B2_PARTS, 'B2  Column, stone and brass'), render(B3_PARTS, 'B3  Column, darker with rune rings')]
+    sheet = Image.new('RGB', (sum(i.width for i in ims), ims[0].height), (139, 139, 139)); x = 0
+    for i in ims: sheet.paste(i, (x, 0)); x += i.width
+    sheet.save(OUT)
