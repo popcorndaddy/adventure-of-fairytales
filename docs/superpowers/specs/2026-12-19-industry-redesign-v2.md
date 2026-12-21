@@ -296,6 +296,8 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
   nuggets, gems, dusts, raw ores, each armour slot, swords, each tool, bows, arrows, enchanted books, spell scrolls, gems,
   wool, glass, dyes, seeds, saplings, flowers, food, potions); one item in a filter takes its family. Sneak-click an icon for
   "only this item". Hovering says what it takes. Filters also clip onto chests. Families are data files.
+  Nether stems (owner, 21 Dec): crimson and warped stems make planks, so they count as wood; vine- or leaf-like things
+  (twisting and weeping vines, wart blocks, roots) do not. The rule for any modded "stem": it is wood only if it crafts into planks.
 - **Leafy, later (owner idea, 21 Dec 16:48):** instead of fully organizing, Leafy could tidy loose ends: move duplicates spread
   over several chests into the one that holds more of them and fits best with what else is in it. Leafy is left alone for now.
 - **One Assembler per player (owner, 21 Dec):** "you only need one ... it should be able to access everything you have as one
