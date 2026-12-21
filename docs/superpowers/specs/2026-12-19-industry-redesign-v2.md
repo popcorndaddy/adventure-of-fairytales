@@ -281,6 +281,12 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
   searching your inventory, items your Assemblers can make show too, and asking for one starts the craft (the plan above, then
   a pop-up when done). This joins the Assembler to the depot search now and to the Core's search from Ch 13.
 
+- **Multiblocks (owner, 20 Dec 19:47, 19:49):** bigger structures and items should be more than one block wherever that helps;
+  it gives room for detail. This goes beyond the Assembler: the magic side will need multiblock and bench-like structures, and the
+  Rune Core must be a real multiblock structure, like Pastel's. The Assembler is placed whole by one item, like a bed (owner).
+- **Assembler shape (owner, 20 Dec):** a mix of the two block-outs: the glass front with the ingredients floating in a ring (B) and
+  the overhead gantry with its claw (A).
+
 ### Chapter 8 machines (owner, 20 Dec 19:33)
 - **Mixing Vat:** "super cool, enormous potential across many mods": mixes solids and liquids, and should tie into the pack's
   mods (cooking, alchemy, dyes, molten metal and so on). Design to be proposed.

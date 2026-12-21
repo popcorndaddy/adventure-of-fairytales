@@ -61,6 +61,33 @@ def cabinet(t):
     part(s, (32, 10, 10), (33, 16, 16), arm, 'gauge')
     return s.image()
 
+def mixed(t):
+    """C (owner's mix): 2 x 2, 2 tall. A heavy foot and a turntable where the ingredients float in a ring behind a glass front (B);
+    the gantry beam spans the top and its claw plucks each ingredient from the ring and sets it in the middle, where the craft
+    comes together (A). Open iron-and-bronze frame on the other sides, so you can watch from anywhere."""
+    s = Scene(R, 8, (900, 640), (16, 15, 16), 32, 22); floor(s, 2, 2)
+    arm = s.tex('aof_industry:block/transfer_arm'); glass = s.tex('minecraft:block/glass'); top = s.tex('minecraft:block/crafting_table_top')
+    part(s, (0, 0, 0), (32, 4, 32), arm, 'base_side'); part(s, (1, 4, 1), (31, 5, 31), arm, 'beam_top')
+    part(s, (8, 5, 8), (24, 7, 24), arm, 'turret_top'); part(s, (13, 7, 13), (19, 8, 19), top)            # turntable, the work spot
+    for x, z in ((0, 0), (28, 0), (0, 28), (28, 28)): part(s, (x, 4, z), (x + 4, 30, z + 4), arm, 'fore_side')
+    for y in (12, 22): part(s, (4, y, 29), (28, y + 1.5, 31), arm, 'band'); part(s, (29, y, 4), (31, y + 1.5, 28), arm, 'band'); part(s, (1, y, 4), (3, y + 1.5, 28), arm, 'band')
+    for z in (6, 26): part(s, (0, 30, z - 2), (32, 34, z + 2), arm, 'beam_side')                          # twin gantry rails
+    cx = 16 + 8 * math.sin(t)
+    part(s, (cx - 4, 28, 3), (cx + 4, 33, 29), arm, 'beam_top')                                            # cross beam riding the rails
+    part(s, (cx - 3, 25, 13), (cx + 3, 30, 19), arm, 'knuckle')
+    drop = 5 + 4 * max(0, math.sin(t * 2))
+    part(s, (cx - .5, 25 - drop, 15.5), (cx + .5, 25, 16.5), arm, 'rod'); part(s, (cx - 2, 21 - drop, 14), (cx + 2, 25 - drop, 18), arm, 'lens')
+    for side in (-1, 1): part(s, (cx - 2, 17 - drop, 16 + side * 1.6 - .7), (cx + 2, 21 - drop, 16 + side * 1.6 + .7), arm, 'jaw')
+    for i in range(6):
+        a = t * .7 + i * math.pi / 3; c = (16 + 9 * math.cos(a), 12 + math.sin(a * 2), 16 + 9 * math.sin(a))
+        part(s, (c[0] - 1.5, c[1] - 1.5, c[2] - 1.5), (c[0] + 1.5, c[1] + 1.5, c[2] + 1.5), arm, ('pipe', 'cylinder', 'cheek')[i % 3])
+    part(s, (4, 5, 0.5), (28, 30, 1.5), glass)                                                             # the glass front
+    part(s, (32, 6, 12), (33, 12, 18), arm, 'gauge')
+    return s.image()
+
+if len(sys.argv) > 4 and sys.argv[4] == 'mixed':
+    o = Image.new('RGB', (1800, 680), (139, 139, 139))
+    o.paste(mixed(0.5), (0, 20)); o.paste(mixed(2.2), (900, 20)); o.save(OUT); sys.exit()
 o = Image.new('RGB', (1800, 640), (139, 139, 139)); d = ImageDraw.Draw(o)
 o.paste(gantry(0.6), (0, 30)); o.paste(cabinet(0.4), (900, 30))
 d.text((20, 8), "A  Gantry Workbench  (3 wide, 1 deep, 2 tall)", fill=(20, 20, 20)); d.text((920, 8), "B  Clockwork Cabinet  (2 x 2, 2 tall)", fill=(20, 20, 20))
