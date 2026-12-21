@@ -85,6 +85,63 @@ def mixed(t):
     part(s, (32, 6, 12), (33, 12, 18), arm, 'gauge')
     return s.image()
 
+import importlib.util
+_sp = importlib.util.spec_from_file_location('asmtex', H + '/textures.py'); AT = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(AT)
+def Rx(d): a = math.radians(d); c, s_ = math.cos(a), math.sin(a); return np.array([[1, 0, 0], [0, c, -s_], [0, s_, c]])
+def Ry(d): a = math.radians(d); c, s_ = math.cos(a), math.sin(a); return np.array([[c, 0, s_], [0, 1, 0], [-s_, 0, c]])
+def Rz(d): a = math.radians(d); c, s_ = math.cos(a), math.sin(a); return np.array([[c, -s_, 0], [s_, c, 0], [0, 0, 1]])
+def obox(s, M, o, lo, hi, tex, uv, bright=False):
+    for f in ('up', 'down', 'north', 'south', 'east', 'west'):
+        cs = [M @ np.array(c, float) + o for c in corners(f, lo, hi)]
+        n = np.cross(cs[1] - cs[0], cs[2] - cs[0]); n = -n / (np.linalg.norm(n) + 1e-9); ax = int(np.argmax(np.abs(n)))
+        s.face(cs, tex, uv, 0, 1.0 if bright else (.6, 1 if n[1] > 0 else .5, .8)[ax])
+def ring(s, M, o, r, tex, uv, seg=20, w=0.8, t=1.2):
+    """An armillary ring of `seg` short bands around o, in the plane M turns the x-z plane into."""
+    for k in range(seg):
+        a = 2 * math.pi * k / seg; L = 2 * math.pi * r / seg * 1.08
+        obox(s, M @ Ry(-math.degrees(a)), o, (r - w / 2, -t / 2, -L / 2), (r + w / 2, t / 2, L / 2), tex, uv)
+def item(s, tex, c, k=2.4, spin=0):
+    a = math.radians(spin); d = np.array([math.cos(a), 0, math.sin(a)]) * k; u = np.array([0, k, 0]); c = np.array(c, float)
+    s.face((c - d + u, c + d + u, c - d - u), tex, (0, 0, 16, 16), 0, 1.0); s.face((c + d + u, c - d + u, c + d - u), tex, (0, 0, 16, 16), 0, 1.0)
+
+def magic(t, scale=8, size=(900, 680), centre=(16, 16, 16), yaw=32):
+    """The Assembler, v2 (owner: no crafting-table face; steam machinery meets magic, make it unique). 2 x 2, 2 tall.
+    Below: a rune plate whose teal runes glow while it works, set in a bronze turntable; the ingredients float round it in a ring.
+    Above the plate: a focusing crystal held in two armillary rings that spin up as the craft comes together.
+    Overhead: twin gantry rails, a sliding cross-beam and a big claw that plucks each ingredient from the ring and gives it to the
+    crystal. Glass front, open iron-and-bronze frame elsewhere, a gauge, and a chimney that puffs."""
+    s = Scene(R, scale, size, centre, yaw, 22); floor(s, 2, 2)
+    arm = s.tex('aof_industry:block/transfer_arm'); asm = s.tex('aof_industry:block/assembler'); glass = s.tex('minecraft:block/glass')
+    part(s, (0, 0, 0), (32, 4, 32), arm, 'base_side'); part(s, (1, 4, 1), (31, 5, 31), arm, 'turret_top')
+    T = lambda n: TX.uv(n)
+    obox(s, np.eye(3), np.zeros(3), (6, 5, 6), (26, 6.5, 26), arm, T('cylinder'))                         # bronze turntable
+    obox(s, np.eye(3), np.zeros(3), (8, 6.5, 8), (24, 7, 24), asm, AT.uv('plate'), bright=True)             # the rune plate
+    for x, z in ((0, 0), (28, 0), (0, 28), (28, 28)): part(s, (x, 4, z), (x + 4, 30, z + 4), arm, 'fore_side')
+    for y in (12, 22): part(s, (4, y, 29), (28, y + 1.5, 31), arm, 'band'); part(s, (29, y, 4), (31, y + 1.5, 28), arm, 'band'); part(s, (1, y, 4), (3, y + 1.5, 28), arm, 'band')
+    for z in (6, 26): part(s, (0, 30, z - 2), (32, 34, z + 2), arm, 'beam_side')
+    part(s, (22, 34, 22), (28, 42, 28), arm, 'turret_side'); part(s, (21.5, 42, 21.5), (28.5, 43, 28.5), arm, 'band')   # chimney
+    C = np.array([16, 15, 16.0])                                                                           # crystal and armillary
+    spin = t * 90
+    obox(s, Ry(spin * .6), C, (-1.5, -2, -1.5), (1.5, 2, 1.5), asm, AT.uv('crystal'), bright=True)
+    ring(s, Rx(70) @ Rz(spin), C, 5.0, asm, AT.uv('band')); ring(s, Rz(70) @ Rx(-spin * 1.3), C, 4.0, asm, AT.uv('rim'))
+    obox(s, np.eye(3), np.zeros(3), (15.5, 7, 15.5), (16.5, 9.5, 16.5), arm, T('rod'))                     # the crystal's stem
+    cx = 16 + 9 * math.sin(t)                                                                              # gantry
+    part(s, (cx - 4, 28, 3), (cx + 4, 33, 29), arm, 'beam_top')
+    part(s, (cx - 3.5, 24, 12.5), (cx + 3.5, 30, 19.5), arm, 'knuckle')
+    drop = 3 + 3 * max(0, math.sin(t * 2))
+    part(s, (cx - .5, 23 - drop, 15.5), (cx + .5, 24, 16.5), arm, 'rod'); part(s, (cx - 3, 18 - drop, 13), (cx + 3, 23 - drop, 19), arm, 'lens')
+    for side in (-1, 1): part(s, (cx - 3, 12.5 - drop, 16 + side * 2.2 - 1), (cx + 3, 18 - drop, 16 + side * 2.2 + 1), arm, 'jaw')
+    icons = [s.tex('aof_industry:item/' + n) for n in ('iron_plate', 'emberbrass_gear', 'emberbrass_plate')] + [s.tex('minecraft:item/redstone'), s.tex('minecraft:item/iron_ingot'), s.tex('aof_industry:item/steel_plate')]
+    for i, ic in enumerate(icons):
+        a = t * .6 + i * math.pi / 3; item(s, ic, (16 + 10.5 * math.cos(a), 10 + 0.8 * math.sin(a * 2 + i), 16 + 10.5 * math.sin(a)), 2.4, -math.degrees(a) + 90)
+    item(s, icons[1], (cx, 11 - drop, 16), 2.0, 30)                                                        # one in the claw
+    part(s, (4, 5, 0.5), (28, 30, 1.5), glass)
+    part(s, (32, 6, 12), (33, 12, 18), arm, 'gauge')
+    return s.image()
+
+if len(sys.argv) > 4 and sys.argv[4] == 'magic':
+    o = Image.new('RGB', (1800, 700), (139, 139, 139)); o.paste(magic(0.5), (0, 10)); o.paste(magic(2.0, yaw=-40), (900, 10)); o.save(OUT)
+    c = magic(1.2, 18, (900, 700), (16, 14, 16), 25); c.save(OUT.replace('.png', '_close.png')); sys.exit()
 if len(sys.argv) > 4 and sys.argv[4] == 'mixed':
     o = Image.new('RGB', (1800, 680), (139, 139, 139))
     o.paste(mixed(0.5), (0, 20)); o.paste(mixed(2.2), (900, 20)); o.save(OUT); sys.exit()
