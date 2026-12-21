@@ -31,6 +31,8 @@ R = {
     'cap': (0, 16, ["JJJJJJJJJI", "JHIIIIIIHH", "JIIIIIIIIH", "JIIIIIIIIH", "JIIIIIIIIH", "JIIIIIIIIH", "JIIIIIIIIH",
                     "JIIIIIIIIH", "JIIIIIIIIH", "JIIIIIIIIH", "JIIIIIIIIH", "JHIIIIIIHH", "IHHHHHHHHH"]),
     'cap_edge': (0, 29, ["IIIIIIIIIIIIH"]),
+    # owner 17:06: a small sign in the front glass that a backpack can go there: a backpack drawn in rune light
+    'pack': (10, 16, ["..pp..", ".p..p.", "qqqqqq", "q....q", "q.rr.q", "q....q", "pqqqqp"]),
 }
 def rgb(c): return tuple(int(PAL[c][i:i + 2], 16) for i in (0, 2, 4))
 def mix(a, b, k): return tuple(round(x + (y - x) * k) for x, y in zip(a, b))
@@ -90,7 +92,12 @@ def body(orb_lift=0.0):
          el((10.5, 2, 2.5), (21.5, 4, 13.5), 'stone'),
          el((10, 27, 2), (22, 28, 14), 'stone'), el((13, 28, 5), (19, 29, 11), 'plate'),
          *orb(5.5, 18, 8, 'orb_l'), *orb(26.5, 18, 8, 'orb_r'), *orb(16, 31 + orb_lift, 8, 'orb_t'),
-         *ring(8), *ring(20)]
+         *ring(8), *ring(20),
+         # owner 17:05: each pillar sends out through all three open sides: its end (port), its front (the rune strip is the
+         # port there) and its back (a port like the end's)
+         el((1.5, 4, 14), (9.5, 12, 14.1), {'south': 'port_l'}),
+         el((22.5, 4, 14), (30.5, 12, 14.1), {'south': 'port_r'}),
+         el((13, 11, 2.95), (19, 18, 3), {'north': 'pack'})]
     return E
 def glass():   # drawn last: tinted panes
     t = {'north': 'glass', 'south': 'glass', 'east': 'glass', 'west': 'glass'}
