@@ -1,6 +1,6 @@
 # Mystical Bees phase 3, batch 1: the Overworld bees Implementation Plan
 
-> **Status (20 Dec 2026):** APPROVED 20 Dec (owner settled every open choice). IN PROGRESS (board #206). Not built.
+> **Status (21 Dec 2026):** APPROVED 20 Dec. DONE on the branch, READY FOR MAIN (board #206, handoff 2026-12-21). Not built here.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
