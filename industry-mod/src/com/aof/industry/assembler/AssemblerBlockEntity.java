@@ -1,0 +1,279 @@
+package com.aof.industry.assembler;
+
+import com.aof.industry.Registry;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Containers;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * The Assembler's controller (the middle bottom block). It takes crafting requests, plans them against the storage it reaches
+ * ({@link StorageNet}, owner 20 Dec: by touching, the Sophisticated Storage route) and runs them one craft at a time: the first
+ * takes 4 seconds with the full animation, each repeat about 1 second (owner, 20 Dec: "Faster after the first"). Parts made for a
+ * chain wait inside it; finished items build up in the dome and go to storage when the request is done ("Show, then send to
+ * storage"). Only plain items (no enchantments, damage or other data) are ever used as ingredients, so it never eats a
+ * player's gear.
+ */
+public class AssemblerBlockEntity extends BlockEntity {
+    public static final int FIRST = 80, REPEAT = 20, SEND = 30, QUEUE = 8;
+    /** When in a craft the items actually combine (the crystal's flash, motion.py 30-34). */
+    public static final float FLASH = 30f / 80f;
+    public enum State { IDLE, CRAFTING, WAITING, SENDING }
+    public record Request(Item item, int amount, UUID who) {}
+
+    private UUID owner;
+    private final ArrayDeque<Request> queue = new ArrayDeque<>();
+    private Request job;
+    private int made;                                   // of the job's item, so far
+    private Planner.Plan<Item> plan;
+    private int stepAt, timesDone;
+    private boolean repeat;
+    private final List<ItemStack> held = new ArrayList<>();   // parts made for a chain, waiting to be used
+    private Item domeItem = Items.AIR; private int domeCount;
+    private Map<Item, Long> missing = new LinkedHashMap<>();
+    private State state = State.IDLE;
+    private int tick, length = FIRST, wait;
+    private ItemStack showing = ItemStack.EMPTY;        // what the current craft makes, for the chamber
+    private StorageNet net; private int netAge = 1000;
+    // client
+    public int prevTick;
+
+    public AssemblerBlockEntity(BlockPos p, BlockState s) { super(Registry.ASSEMBLER_BE.get(), p, s); }
+
+    public Direction front() { return getBlockState().getValue(AssemblerBlock.FACING); }
+    public void setOwner(Player p) { owner = p.getUUID(); setChanged(); }
+    public State state() { return state; }
+    public int tick() { return tick; }
+    public int length() { return length; }
+    public ItemStack showing() { return showing; }
+    public Item domeItem() { return domeItem; }
+    public int domeCount() { return domeCount; }
+    public boolean repeating() { return repeat; }
+    public Request job() { return job; }
+    public int made() { return made; }
+    public Map<Item, Long> missing() { return missing; }
+    public List<Request> queue() { return List.copyOf(queue); }
+
+    /** The storage it reaches, looked for again at most every 2 seconds. */
+    public StorageNet storage() {
+        if (net == null || netAge > 40) { net = StorageNet.find(level, worldPosition, front()); netAge = 0; }
+        return net;
+    }
+    /** What storage holds that may be used, plus parts waiting inside. */
+    public Map<Item, Long> stock() {
+        Map<Item, Long> m = new HashMap<>();
+        for (ItemStack s : storage().contents()) if (plain(s)) m.merge(s.getItem(), (long) s.getCount(), Long::sum);
+        for (ItemStack s : held) m.merge(s.getItem(), (long) s.getCount(), Long::sum);
+        return m;
+    }
+    static boolean plain(ItemStack s) { return !s.isEmpty() && !s.hasTag(); }
+
+    /** Plans a request now, for the screen's Have / Need / Missing grid. */
+    public Planner.Plan<Item> preview(Item item, int amount) { return new Planner<>(CraftBook.of(level)).plan(stock(), item, amount); }
+
+    /** Adds a request; false if the queue is full or nothing makes it. */
+    public boolean request(Item item, int amount, Player who) {
+        if (queue.size() >= QUEUE || amount <= 0 || !CraftBook.of(level).canMake(item)) return false;
+        queue.add(new Request(item, Math.min(amount, 64 * 27), who.getUUID()));
+        setChanged(); sync(); return true;
+    }
+    public void cancel() {
+        if (job == null) return;
+        sendHome(); job = null; plan = null; state = State.IDLE; tick = 0; showing = ItemStack.EMPTY; missing = new LinkedHashMap<>();
+        setChanged(); sync();
+    }
+
+    public static void serverTick(Level l, BlockPos pos, BlockState s, AssemblerBlockEntity be) { be.netAge++; be.work(); }
+    public static void clientTick(Level l, BlockPos pos, BlockState s, AssemblerBlockEntity be) {
+        be.prevTick = be.tick;
+        if (be.state == State.CRAFTING || be.state == State.SENDING) be.tick++;
+        else be.tick = 0;
+    }
+
+    private void work() {
+        switch (state) {
+            case IDLE -> { if (!queue.isEmpty()) start(queue.poll()); }
+            case WAITING -> { if (++wait >= 40) { wait = 0; replan(); } }
+            case CRAFTING -> {
+                tick++;
+                if (tick == Math.round(length * FLASH)) { if (!craftOnce()) return; }
+                if (tick >= length) next();
+            }
+            case SENDING -> { if (++tick >= SEND) finish(); }
+        }
+    }
+
+    private void start(Request r) {
+        job = r; made = 0; repeat = false; domeItem = r.item(); domeCount = 0;
+        replan();
+    }
+    /** Plans what's left of the job against what's there now. */
+    private void replan() {
+        net = null;
+        plan = new Planner<>(CraftBook.of(level)).plan(stock(), job.item(), job.amount() - made);
+        stepAt = 0; timesDone = 0;
+        if (!plan.ok()) { missing = plan.missing(); state = State.WAITING; wait = 0; showing = ItemStack.EMPTY; }
+        else { missing = new LinkedHashMap<>(); begin(); }
+        setChanged(); sync();
+    }
+    private void begin() {
+        if (stepAt >= plan.steps().size()) { state = State.SENDING; tick = 0; showing = ItemStack.EMPTY; sync(); return; }
+        state = State.CRAFTING; tick = 0; length = repeat ? REPEAT : FIRST;
+        Planner.Step<Item> st = plan.steps().get(stepAt);
+        showing = new ItemStack(st.recipe().result(), st.recipe().makes());
+        sync();
+    }
+    private void next() {
+        repeat = true;
+        Planner.Step<Item> st = plan.steps().get(stepAt);
+        if (++timesDone >= st.times()) { stepAt++; timesDone = 0; }
+        begin();
+    }
+
+    /** Takes one craft's items, makes it, and puts the result where it belongs. False (and waits) if something went missing. */
+    private boolean craftOnce() {
+        Planner.Step<Item> st = plan.steps().get(stepAt);
+        CraftBook.Grid grid = (CraftBook.Grid) st.recipe().handle();
+        Map<Item, Integer> need = new LinkedHashMap<>();
+        for (Item k : st.picks()) if (k != null) need.merge(k, 1, Integer::sum);
+        for (var e : need.entrySet()) if (has(e.getKey()) < e.getValue()) { replan(); return false; }
+        List<ItemStack> cells = new ArrayList<>();
+        for (Item k : st.picks()) cells.add(k == null ? ItemStack.EMPTY : takeOne(k));
+        CraftingContainer g = CraftBook.grid();
+        CraftBook.fill(g, grid, cells);
+        if (!grid.recipe().matches(g, level)) {                         // shouldn't happen; give everything back
+            for (ItemStack c : cells) keep(c);
+            missing = new LinkedHashMap<>(); state = State.WAITING; wait = 0; sync(); return false;
+        }
+        ItemStack out = grid.recipe().assemble(g, level.registryAccess());
+        for (ItemStack left : CraftBook.leftovers(grid, g)) if (!left.isEmpty()) keep(storage().put(left, false));
+        boolean last = stepAt == plan.steps().size() - 1;
+        if (last && out.is(job.item())) { domeCount += out.getCount(); made += out.getCount(); }
+        else keep(out);
+        setChanged(); sync();
+        return true;
+    }
+    private long has(Item k) {
+        long n = storage().count(s -> plain(s) && s.is(k));
+        for (ItemStack s : held) if (s.is(k)) n += s.getCount();
+        return n;
+    }
+    /** Parts made inside are used first, then storage. */
+    private ItemStack takeOne(Item k) {
+        for (ItemStack s : held) if (s.is(k) && !s.isEmpty()) { ItemStack one = s.split(1); held.removeIf(ItemStack::isEmpty); return one; }
+        return storage().take(s -> plain(s) && s.is(k), 1, false);
+    }
+    private void keep(ItemStack s) {
+        if (s.isEmpty()) return;
+        for (ItemStack h : held) if (ItemStack.isSameItemSameTags(h, s)) { h.grow(s.getCount()); return; }
+        held.add(s.copy());
+    }
+
+    private void finish() {
+        sendHome();
+        job = null; plan = null; state = State.IDLE; tick = 0; showing = ItemStack.EMPTY; repeat = false;
+        setChanged(); sync();
+    }
+    /** The dome's items and any spare parts go to storage; what doesn't fit pops out in front. */
+    private void sendHome() {
+        List<ItemStack> out = new ArrayList<>();
+        int n = domeCount;
+        while (n > 0) { int k = Math.min(n, domeItem.getMaxStackSize()); out.add(new ItemStack(domeItem, k)); n -= k; }
+        out.addAll(held); held.clear(); domeCount = 0;
+        BlockPos drop = worldPosition.relative(front());
+        for (ItemStack s : out) {
+            ItemStack left = storage().put(s, false);
+            if (!left.isEmpty()) Containers.dropItemStack(level, drop.getX() + .5, drop.getY() + .3, drop.getZ() + .5, left);
+        }
+    }
+    public void spill() {
+        BlockPos p = worldPosition;
+        int n = domeCount;
+        while (n > 0) { int k = Math.min(n, domeItem.getMaxStackSize()); Containers.dropItemStack(level, p.getX() + .5, p.getY() + .5, p.getZ() + .5, new ItemStack(domeItem, k)); n -= k; }
+        for (ItemStack s : held) Containers.dropItemStack(level, p.getX() + .5, p.getY() + .5, p.getZ() + .5, s);
+        held.clear(); domeCount = 0;
+    }
+
+    // saving and syncing
+    @Override protected void saveAdditional(CompoundTag t) {
+        super.saveAdditional(t);
+        if (owner != null) t.putUUID("Owner", owner);
+        ListTag q = new ListTag();
+        if (job != null) q.add(req(job));
+        for (Request r : queue) q.add(req(r));
+        t.put("Queue", q);
+        t.putInt("Made", made);
+        ListTag h = new ListTag(); for (ItemStack s : held) h.add(s.save(new CompoundTag())); t.put("Held", h);
+        t.putString("Dome", BuiltInRegistries.ITEM.getKey(domeItem).toString()); t.putInt("DomeCount", domeCount);
+    }
+    @Override public void load(CompoundTag t) {
+        super.load(t);
+        owner = t.hasUUID("Owner") ? t.getUUID("Owner") : null;
+        queue.clear(); job = null; state = State.IDLE;
+        for (Tag e : t.getList("Queue", Tag.TAG_COMPOUND)) { Request r = req((CompoundTag) e); if (r != null) queue.add(r); }
+        held.clear(); for (Tag e : t.getList("Held", Tag.TAG_COMPOUND)) held.add(ItemStack.of((CompoundTag) e));
+        domeItem = BuiltInRegistries.ITEM.get(new ResourceLocation(t.getString("Dome"))); domeCount = t.getInt("DomeCount");
+        made = t.getInt("Made");
+        if (made > 0 && !queue.isEmpty()) {                                // carry on the job that was running
+            Request r = queue.poll(); job = r; repeat = true; state = State.WAITING; wait = 39;
+        }
+    }
+    private static CompoundTag req(Request r) {
+        CompoundTag c = new CompoundTag();
+        c.putString("Item", BuiltInRegistries.ITEM.getKey(r.item()).toString()); c.putInt("Amount", r.amount());
+        if (r.who() != null) c.putUUID("Who", r.who());
+        return c;
+    }
+    private static Request req(CompoundTag c) {
+        Item i = BuiltInRegistries.ITEM.get(new ResourceLocation(c.getString("Item")));
+        return i == Items.AIR ? null : new Request(i, c.getInt("Amount"), c.hasUUID("Who") ? c.getUUID("Who") : null);
+    }
+
+    private CompoundTag syncTag() {
+        CompoundTag t = new CompoundTag();
+        t.putString("State", state.name()); t.putInt("Tick", tick); t.putInt("Length", length); t.putBoolean("Repeat", repeat);
+        t.put("Showing", showing.save(new CompoundTag()));
+        t.putString("Dome", BuiltInRegistries.ITEM.getKey(domeItem).toString()); t.putInt("DomeCount", domeCount);
+        return t;
+    }
+    private void readSync(CompoundTag t) {
+        if (!t.contains("State")) return;                                   // the server's own save has no animation state
+        State s = State.valueOf(t.getString("State"));
+        boolean restart = s != state || t.getInt("Tick") < tick - 2 || t.getInt("Tick") > tick + 2;
+        state = s; if (restart) { tick = t.getInt("Tick"); prevTick = tick; }
+        length = t.getInt("Length"); repeat = t.getBoolean("Repeat");
+        showing = ItemStack.of(t.getCompound("Showing"));
+        domeItem = BuiltInRegistries.ITEM.get(new ResourceLocation(t.getString("Dome"))); domeCount = t.getInt("DomeCount");
+    }
+    @Override public CompoundTag getUpdateTag() { return syncTag(); }
+    @Override public void handleUpdateTag(CompoundTag t) { readSync(t); }
+    @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this, be -> ((AssemblerBlockEntity) be).syncTag()); }
+    private void sync() { if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3); }
+
+    /** Opens the Assembler's screen (written with the screen step). */
+    public void open(ServerPlayer p) {}
+}

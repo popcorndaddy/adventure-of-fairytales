@@ -5,6 +5,7 @@ Reads the real model JSON (elements, face uvs, uv rotation, texture references),
 moving parts overlap exactly as they do in game. Views from the north-east, above: the north (front) and east faces
 and the top show. Parts can be moved with a function on their corner points (a platen lowering, an arm turning).
 """
+import math
 import json, math, os
 import numpy as np
 from PIL import Image
@@ -109,9 +110,11 @@ class Scene:
             lo, hi = e['from'], e['to']
             er = e.get('rotation')
             turn = None
-            if er:                                        # an element turned about its own origin (z axis only so far)
-                assert er['axis'] == 'z', er
-                turn = rot_z(er['angle'], er['origin'][0], er['origin'][1])
+            if er:                                        # an element turned about its own origin
+                o = er['origin']; a = math.radians(er['angle']); c, sn = math.cos(a), math.sin(a)
+                if er['axis'] == 'z': turn = rot_z(er['angle'], o[0], o[1])
+                elif er['axis'] == 'y': turn = lambda p, o=o, c=c, sn=sn: (o[0] + (p[0] - o[0]) * c + (p[2] - o[2]) * sn, p[1], o[2] - (p[0] - o[0]) * sn + (p[2] - o[2]) * c)
+                else: turn = lambda p, o=o, c=c, sn=sn: (p[0], o[1] + (p[1] - o[1]) * c - (p[2] - o[2]) * sn, o[2] + (p[1] - o[1]) * sn + (p[2] - o[2]) * c)
             for name, f in e['faces'].items():
                 ref = resolve(f['texture'])
                 if textures and ref in textures: ref = textures[ref]

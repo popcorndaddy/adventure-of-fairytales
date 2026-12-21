@@ -36,6 +36,7 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.IntValue PIPE_LENGTH;
     public static final ForgeConfigSpec.BooleanValue CONVEYOR_RIDERS;
     public static final ForgeConfigSpec.DoubleValue STILL_WATER;
+    public static final ForgeConfigSpec.IntValue ASSEMBLER_RANGE;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -44,6 +45,10 @@ public final class ServerConfig {
                 .define("enabled", true);
         CRATE_FEED_LIMITS = b.comment("How many touching machines each crate tier feeds: Wooden, Iron-bound, Emberbrass, Moonsilver.")
                 .defineList("machinesPerTier", List.of(1, 2, 4, 6), o -> o instanceof Integer i && i >= 0 && i <= 6);
+        b.pop();
+        b.push("assembler");
+        ASSEMBLER_RANGE = b.comment("How far (in blocks, each way) the Assembler's storage can reach through touching storage and Storage Bridges.")
+                .defineInRange("storageRange", 16, 1, 64);
         b.pop();
         b.push("seasoning");
         SEASONING = b.comment("Machines wear in: they count what they make and get a little faster at set milestones.")

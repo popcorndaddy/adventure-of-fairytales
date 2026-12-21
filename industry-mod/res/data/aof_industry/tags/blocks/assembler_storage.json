@@ -1,0 +1,136 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:chests",
+    "#forge:barrels",
+    "#minecraft:shulker_boxes",
+    "aof_industry:sorting_crate",
+    "aof_industry:iron_sorting_crate",
+    "aof_industry:emberbrass_sorting_crate",
+    "aof_industry:moonsilver_sorting_crate",
+    {
+      "id": "sophisticatedstorage:shulker_box",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:copper_shulker_box",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:iron_shulker_box",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:gold_shulker_box",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:diamond_shulker_box",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:netherite_shulker_box",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_barrel_1",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_barrel_2",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_barrel_3",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_barrel_4",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_copper_barrel_1",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_copper_barrel_2",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_copper_barrel_3",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_copper_barrel_4",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_iron_barrel_1",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_iron_barrel_2",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_iron_barrel_3",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_iron_barrel_4",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_gold_barrel_1",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_gold_barrel_2",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_gold_barrel_3",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_gold_barrel_4",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_diamond_barrel_1",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_diamond_barrel_2",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_diamond_barrel_3",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_diamond_barrel_4",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_netherite_barrel_1",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_netherite_barrel_2",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_netherite_barrel_3",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:limited_netherite_barrel_4",
+      "required": false
+    },
+    {
+      "id": "enderstorage:ender_chest",
+      "required": false
+    }
+  ]
+}

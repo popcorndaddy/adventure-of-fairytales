@@ -21,6 +21,7 @@
     "aof_industry:sifter",
     "aof_industry:ember_engine",
     "aof_industry:conveyor",
-    "aof_industry:transfer_arm"
+    "aof_industry:transfer_arm",
+    "aof_industry:assembler"
   ]
 }

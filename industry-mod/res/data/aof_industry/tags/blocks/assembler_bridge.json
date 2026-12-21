@@ -1,0 +1,50 @@
+{
+  "replace": false,
+  "values": [
+    "aof_industry:storage_bridge",
+    {
+      "id": "sophisticatedstorage:oak_storage_connector",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:spruce_storage_connector",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:birch_storage_connector",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:jungle_storage_connector",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:acacia_storage_connector",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:dark_oak_storage_connector",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:mangrove_storage_connector",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:cherry_storage_connector",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:bamboo_storage_connector",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:crimson_storage_connector",
+      "required": false
+    },
+    {
+      "id": "sophisticatedstorage:warped_storage_connector",
+      "required": false
+    }
+  ]
+}

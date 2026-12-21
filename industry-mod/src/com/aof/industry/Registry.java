@@ -136,6 +136,14 @@ public final class Registry {
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0f, 6.0f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()));
     public static final RegistryObject<BlockEntityType<com.aof.industry.arm.TransferArmBlockEntity>> TRANSFER_ARM_BE = BLOCK_ENTITIES.register("transfer_arm",
             () -> BlockEntityType.Builder.of(com.aof.industry.arm.TransferArmBlockEntity::new, TRANSFER_ARM.get()).build(null));
+    /** Owner, 20 Dec: 3 long, 2 tall, 1 deep, placed whole; its storage joins by touching (the Sophisticated Storage route). */
+    public static final RegistryObject<Block> ASSEMBLER = block("assembler", () -> new com.aof.industry.assembler.AssemblerBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.5f, 8.0f).sound(SoundType.STONE).requiresCorrectToolForDrops().noOcclusion()));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.assembler.AssemblerBlockEntity>> ASSEMBLER_BE = BLOCK_ENTITIES.register("assembler",
+            () -> BlockEntityType.Builder.of(com.aof.industry.assembler.AssemblerBlockEntity::new, ASSEMBLER.get()).build(null));
+    /** Carries the Assembler's storage connection across a gap, like Sophisticated Storage's connector. */
+    public static final RegistryObject<Block> STORAGE_BRIDGE = block("storage_bridge", () -> new Block(
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f, 3.0f).sound(SoundType.WOOD)));
     public static final RegistryObject<Block> CONVEYOR = block("conveyor", () -> new com.aof.industry.conveyor.ConveyorBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(1.0f, 4.0f).sound(SoundType.LANTERN).noOcclusion().isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false)));
     public static final RegistryObject<BlockEntityType<com.aof.industry.conveyor.ConveyorBlockEntity>> CONVEYOR_BE = BLOCK_ENTITIES.register("conveyor",

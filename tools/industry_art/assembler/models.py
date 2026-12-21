@@ -1,0 +1,84 @@
+"""Baked block models for the Assembler's still parts (approved 20 Dec 20:28: the 3-long design in the magic palette).
+The structure is 48 x 32 x 16 pixels (3 long, 2 tall, 1 deep) with its front (the chamber's glass) to the north. Everything that
+doesn't move goes in two models on the middle column (bottom and top), whose -16..32 range covers the whole structure; the four
+outer part blocks draw nothing. Cylinders use 16 staves so every stave turns in Minecraft's 22.5-degree steps. Runes, the floor
+rune and the boiler's sight-glass are lit full bright (Forge's per-element light).
+python3 models.py <models/block folder>"""
+import json, math, os, sys, importlib.util
+H = os.path.dirname(os.path.abspath(__file__))
+sp = importlib.util.spec_from_file_location('md', H + '/../assembler_medieval/textures.py'); MD = importlib.util.module_from_spec(sp); sp.loader.exec_module(MD)
+FACES = ('north', 'south', 'east', 'west', 'up', 'down')
+ELS = []          # (from, to, region or 'glass', glow, rotation)
+
+def box(lo, hi, reg, glow=False, faces=None, rot=None):
+    ELS.append((list(lo), list(hi), reg, glow, faces or {}, rot))
+
+def cylinder(c, r, y0, y1, reg, th=1.0, seg=16, glow=False):
+    """Staves round (c[0], c[1]); each stave a box turned about the cylinder's axis in 22.5-degree steps."""
+    w = 2 * math.pi * r / seg * 1.06
+    for k in range(seg):
+        a = 360 * k / seg; q, rest = divmod(a, 90)
+        if rest > 45: q += 1; rest -= 90
+        # the stave pointing out along +x, then turned by q quarter turns (exactly, by swapping axes), then by `rest`
+        x0, x1, z0, z1 = c[0] + r - th, c[0] + r, c[1] - w / 2, c[1] + w / 2
+        for _ in range(int(q) % 4):                               # quarter turn about the axis: (dx, dz) -> (dz, -dx)
+            pts = [(x0 - c[0], z0 - c[1]), (x1 - c[0], z1 - c[1])]
+            pts = [(dz, -dx) for dx, dz in pts]
+            x0, x1 = sorted((c[0] + pts[0][0], c[0] + pts[1][0])); z0, z1 = sorted((c[1] + pts[0][1], c[1] + pts[1][1]))
+        n = len(ELS); box((x0, y0, z0), (x1, y1, z1), reg, glow)
+        if abs(rest) > 1e-6: ELS[n] = ELS[n][:5] + ({"origin": [c[0], (y0 + y1) / 2, c[1]], "axis": "y", "angle": rest},)
+        # the texture runs round it a slice per stave
+        ELS[n][4]['slice'] = k % 4
+
+# the stone foot and the wooden bench top
+box((0, 0, 0), (48, 3, 16), 'stone'); box((0.5, 3, 0.5), (47.5, 4, 15.5), 'wood')
+# the boiler: stone seat, copper drum, iron bands, stone cap, two iron stacks, the steam pipe, the green sight-glass
+box((1, 4, 1), (15, 6, 15), 'stone')
+cylinder((8, 8), 6, 6, 16.5, 'copper'); cylinder((8, 8), 6, 16.5, 27, 'copper')
+for y in (9, 16, 23): cylinder((8, 8), 6.4, y, y + 1.2, 'iron', th=.6)
+box((3, 27, 3), (13, 29, 13), 'stone')
+for x in (5, 11): box((x - 1.2, 29, 9.8), (x + 1.2, 38, 12.2), 'iron'); box((x - 1.6, 38, 9.4), (x + 1.6, 39, 12.6), 'iron')
+box((14, 18, 6.5), (17, 21, 9.5), 'copper')
+box((6.8, 8, 1.2), (9.2, 24, 2.6), 'flask', glow=True); box((6.4, 7.4, 1), (9.6, 8, 2.8), 'brass'); box((6.4, 24, 1), (9.6, 24.6, 2.8), 'brass')
+# the chamber: stone walls and back, a rune strip on each outer wall, the brass seat and floor rune, the crystal's stem, the glass
+box((16, 4, 1), (17, 28, 15), 'stone'); box((31, 4, 1), (32, 28, 15), 'stone'); box((17, 4, 14), (31, 28, 15.5), 'stone')
+box((15.8, 9, 6), (16, 23, 10), 'rune', glow=True); box((32, 9, 6), (32.2, 23, 10), 'rune', glow=True)
+box((20, 4, 4), (28, 5.5, 12), 'brass'); box((20.5, 5.5, 4.5), (27.5, 6, 11.5), 'altar_top', glow=True, faces={'up': 'altar_top'})
+box((23.6, 6, 7.6), (24.4, 11, 8.4), 'iron')
+box((17, 4, 0.5), (31, 28, 1.3), 'glass')
+# the dome end: stone seat and stand, glass dome, stone lid with an iron knob, the iron post holding the beam's end
+box((33, 4, 1), (47, 10, 15), 'stone'); box((36, 10, 4), (44, 11, 12), 'stone')
+cylinder((40, 8), 3.8, 11, 19, 'glass', th=.3)
+box((36, 19, 4), (44, 20.5, 12), 'stone'); box((39, 20.5, 7), (41, 22.5, 9), 'iron')
+box((44, 10, 6), (47, 30, 10), 'iron'); box((43.5, 28, 5.5), (47.5, 30, 10.5), 'iron')
+# the chamber's wooden roof and the long beam
+box((15, 28, 1), (33, 29, 15), 'wood'); box((14, 30, 5), (48, 33, 11), 'wood')
+
+def face_uv(reg, f, lo, hi, sl):
+    if reg == 'glass': return [0, 0, 16, 16]                              # whole glass pane, so its frame shows round the edge
+    u = list(MD.uv(reg))
+    if sl is not None: w = (u[2] - u[0]) / 4; u = [u[0] + w * sl, u[1], u[0] + w * (sl + 1), u[3]]
+    return [round(v, 3) for v in u]
+
+def element(lo, hi, reg, glow, faces, rot, shift):
+    sl = faces.pop('slice', None)
+    e = {"from": [round(lo[i] - shift[i], 3) for i in range(3)], "to": [round(hi[i] - shift[i], 3) for i in range(3)], "faces": {}}
+    for f in FACES:
+        r = faces.get(f, reg)
+        e["faces"][f] = {"texture": "#g" if r == 'glass' else "#a", "uv": face_uv(r, f, lo, hi, sl)}
+    if rot: e["rotation"] = {"origin": [round(rot["origin"][i] - shift[i], 3) for i in range(3)], "axis": "y", "angle": rot["angle"]}
+    if glow: e["forge_data"] = {"block_light": 15, "sky_light": 15}
+    assert all(-16 <= v <= 32 for v in e["from"] + e["to"]), (reg, e["from"], e["to"])
+    return e
+
+if __name__ == "__main__":
+    out = sys.argv[1]
+    T = {"a": "aof_industry:block/assembler_medieval", "g": "minecraft:block/glass", "particle": "aof_industry:block/assembler_medieval"}
+    bottom, top = [], []
+    for lo, hi, reg, glow, faces, rot in ELS:
+        cy = (lo[1] + hi[1]) / 2
+        (bottom if cy < 16 else top).append(element(lo, hi, reg, glow, dict(faces), rot, (16, 0, 0) if cy < 16 else (16, 16, 0)))
+    for name, els in (("assembler_bottom", bottom), ("assembler_top", top)):
+        json.dump({"parent": "minecraft:block/block", "textures": T, "elements": els, "render_type": "minecraft:cutout"}, open(f"{out}/{name}.json", "w"))
+    json.dump({"textures": {"particle": "aof_industry:block/assembler_medieval"}}, open(f"{out}/assembler_part.json", "w"))
+    print(len(bottom), "bottom elements,", len(top), "top elements")
