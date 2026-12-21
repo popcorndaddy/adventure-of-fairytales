@@ -122,7 +122,7 @@ def main():
         if comb in COMB_OVERLAYS:   # an animated effect drawn over the tinted comb (owner, 20 Dec), left untinted
             tex["layer2"] = f"mysticalbees:item/{COMB_OVERLAYS[comb]}"
         W(f"{ASSETS}/models/item/{comb}.json", {"parent": "minecraft:item/generated", "textures": tex})
-        W(f"{ASSETS}/models/item/{bee}_spawn_egg.json", {"parent": "minecraft:item/template_spawn_egg"})
+        W(f"{ASSETS}/models/item/{bee}_spawn_egg.json", {"parent": "productivebees:item/template_spawn_egg"})   # Productive Bees' own egg (owner, 21 Dec)
         inhabitants.append(f"mysticalbees:{bee}")
     for name in SPRITES:
         W(f"{ASSETS}/models/item/{name}.json", {"parent": "minecraft:item/generated",
