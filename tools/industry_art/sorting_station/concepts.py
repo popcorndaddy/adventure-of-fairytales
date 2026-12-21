@@ -117,6 +117,14 @@ B3_PARTS = [((0, 0, 0), (32, 2, 16), 'stone'),
             ((10, 27, 2), (22, 28, 14), 'stone'), ((12.5, 28, 4.5), (19.5, 29, 11.5), 'brass'),
             ((14.5, 30.5, 6.5), (17.5, 34, 9.5), 'amethyst'),
             *[spark(x, y, 7.6) for x, y in SWIRL]]
+# B4 (owner 16:55): B3, with B2's little gold shelves in the column, keeping all three amethyst orbs
+B4_PARTS = [p for p in B3_PARTS if not (isinstance(p[2], dict) and p[2].get('north') == 'altar_top' and p[1][1] - p[0][1] < 1) and p[:2] != ((10.5, 2, 2.5), (21.5, 4, 13.5))] + [
+            ((10.5, 2, 2.5), (21.5, 4, 13.5), 'brass'),
+            ((11.2, 12, 3.2), (20.8, 12.8, 12.8), 'brass'), ((11.2, 19, 3.2), (20.8, 19.8, 12.8), 'brass'),
+            ((10.6, 8, 2.6), (21.4, 8.6, 13.4), {'north': 'altar_top', 'east': 'altar_top', 'west': 'altar_top', 'south': 'altar_top'}),
+            ((10.6, 24, 2.6), (21.4, 24.6, 13.4), {'north': 'altar_top', 'east': 'altar_top', 'west': 'altar_top', 'south': 'altar_top'})]
+if len(sys.argv) > 4 and sys.argv[4] == 'b4':
+    render(B4_PARTS, 'B4  B3 with gold shelves').save(OUT)
 if len(sys.argv) > 4 and sys.argv[4] == 'round2':
     ims = [render(B2_PARTS, 'B2  Column, stone and brass'), render(B3_PARTS, 'B3  Column, darker with rune rings')]
     sheet = Image.new('RGB', (sum(i.width for i in ims), ims[0].height), (139, 139, 139)); x = 0
