@@ -16,7 +16,9 @@ PAL = dict(WP.PAL)
 PAL.update({'1': '34407A', '2': '4A5BA8', '3': '6B7FD6', '4': '8FB4EC', '5': '9FE6F2', '6': 'D2F7FA', '7': 'F4FFFF',   # Resonance
             'P': '8E9ECD', 'k': 'B7C4E5', 'l': '6475AD', 'x': '404880',                                              # Moonsilver
             'G': 'C8DCEE', 'F': '8EA6C4', 'Q': 'F4FFFF',                                                             # glass
-            '8': 'E8823A', '9': 'FFD36B', '0': '6E2A14', 'Y': 'FFF4C2', 'R': 'B8431E'})                                                            # embers
+            '8': 'E8823A', '9': 'FFD36B', '0': '6E2A14'})                                                            # embers
+PAL.update({'(': '1E1330', ')': '2E1B4A', '[': '42286A', ']': '5A3A8C', '{': '7653AE', '}': '9E7FD0', '~': 'C9B5EC'})   # Raw Resonance: murky violet
+RAW = '()[]{}~'; PURE = '1234567'
 ALPHA = {'G': 70, 'F': 165, 'Q': 210}
 
 class Painter(body.Painter):
@@ -56,22 +58,23 @@ class Painter(body.Painter):
         if min(W, H) >= 4 and (i, j) in ((1, 1), (W - 2, 1), (1, H - 2), (W - 2, H - 2)): return 'k'
         return 'k' if n < .07 else ('l' if n > .93 else 'P')
 
-    def m_grate(self, r, i, j, W, H, key):
-        """The firebox burning, seen through its bars: red at the top, orange, then a white-hot bed of coals at the bottom."""
-        if i in (0, W - 1): return 'c'
-        if i % 3 == 0: return 'b'
-        n = self.h('e', i, j, key)
-        if j == 0: return 'R' if n < .6 else '0'
-        if j == H - 1: return 'Y' if n < .45 else '9'
-        return '9' if n < .35 else '8'
+    def m_raw(self, r, i, j, W, H, key):
+        """Raw Resonance as it is drawn out of the crystals: cloudy dark violet, slow paler swirls through it."""
+        w = math.sin(i * 0.9 + j * 0.55) + math.sin(i * 0.37 - j * 1.1) + (self.h('r', i, j, key) - .5)
+        return RAW[1] if w < -1.1 else (RAW[2] if w < -0.2 else (RAW[3] if w < 0.6 else (RAW[4] if w < 1.3 else RAW[5])))
 
-    def m_grate_cold(self, r, i, j, W, H, key):
-        """The same door with the fire out: iron bars over grey ash and a last dull ember or two."""
-        if i in (0, W - 1) or j == 0: return 'd'
-        if i % 3 == 0: return 'c'
-        n = self.h('e', i, j, key)
-        if j == H - 1: return 'o' if n < .15 else ('d' if n < .5 else 'c')
-        return 'a' if n < .5 else 'b'
+    def m_refine(self, r, i, j, W, H, key):
+        """In the Attuner's column: murky violet at the bottom, clearing upward into bright pure Resonance at the top."""
+        if r['face'] in ('up', 'down'): return PURE[5] if r['face'] == 'up' else RAW[2]
+        f = 1 - j / max(1, H - 1)                                   # 0 at the bottom, 1 at the top
+        n = self.h('f', i, j, key) * .25
+        k = f + n - .12
+        if k < .2: return RAW[2]
+        if k < .35: return RAW[4]
+        if k < .5: return PURE[2]
+        if k < .68: return PURE[3]
+        if k < .85: return PURE[4]
+        return PURE[5] if k < 1 else PURE[6]
 
 P = Painter(PAL)
 PARTS = {}
@@ -91,48 +94,71 @@ def octagon(part, axis, lo, hi, mat, glow=False):
         if k != a: lo2[k] += (hi[k] - lo[k]) * 0.0429; hi2[k] -= (hi[k] - lo[k]) * 0.0429
     box(part, lo2, hi2, mat, rot={"origin": c, "axis": axis, "angle": 45}, glow=glow)
 
-# -- the Extractor: its front (firebox) faces north; the tap goes into the block behind (south) ----------------------------------
+# -- the Extractor (owner, 22 Dec: no fuel, no tap; set it in a geode and it draws from the crystals near it) -------------------
+#    a stone plinth and an iron drum, a glass belly of Raw Resonance in brass, and on its lid a brass tuning fork with a small crystal
+#    at its root: the fork rings while it draws, and threads of light run from each crystal to it (drawn by the renderer)
 E = 'extractor'
 box(E, (1, 0, 1), (15, 2, 15), 'stone')                                         # plinth
-box(E, (2, 2, 2), (14, 6, 13), 'iron')                                          # firebox body
-box(E, (4, 2.4, 1.6), (12, 5.8, 2), 'grate_cold')                              # its door, cold (the fire is extractor_fire)
-box(E, (3, 6, 3), (13, 7, 13), 'brass')                                         # brass seat
-box(E, (4, 7, 4), (12, 13, 12), 'glass')                                        # the glass belly
-for x, z in ((3.5, 3.5), (11.5, 3.5), (3.5, 11.5), (11.5, 11.5)): box(E, (x, 7, z), (x + 1, 13, z + 1), 'iron')   # corner straps
+box(E, (2, 2, 2), (14, 5, 14), 'iron')                                          # iron drum
+box(E, (1.8, 3, 1.8), (14.2, 3.8, 14.2), 'brass')                               # a brass band round it
+box(E, (3, 5, 3), (13, 6, 13), 'brass')                                         # brass seat
+box(E, (4, 6, 4), (12, 13, 12), 'glass')                                        # the glass belly (its Raw Resonance is extractor_level_N)
+for x, z in ((3.5, 3.5), (11.5, 3.5), (3.5, 11.5), (11.5, 11.5)): box(E, (x, 6, z), (x + 1, 13, z + 1), 'iron')   # corner straps
 box(E, (3, 13, 3), (13, 14, 13), 'brass')                                       # top band
 box(E, (4.5, 14, 4.5), (11.5, 15, 11.5), 'iron')                                # lid
-box(E, (7.5, 15, 7.5), (8.5, 16, 8.5), 'brass')                                 # valve stem
-box(E, (5.5, 15.6, 7.6), (10.5, 16, 8.4), 'brass'); box(E, (7.6, 15.6, 5.5), (8.4, 16, 10.5), 'brass')   # its wheel
-box(E, (7, 9, 12), (9, 11, 14.5), 'brass')                                      # the tap, out of the belly
-box(E, (6, 8, 14.5), (10, 12, 16), 'iron')                                      # flange against the stone
-box(E, (7.25, 9.25, 16), (8.75, 10.75, 17.5), 'steel')                          # driven into the stone behind
+box(E, (6.5, 15, 6.5), (9.5, 15.8, 9.5), 'brass')                              # the fork's foot on the lid
+box(E, (7.3, 15.8, 7.3), (8.7, 17.4, 8.7), 'crystal', glow=True)                # a small crystal set in it, lit while it draws
+box(E, (7.5, 17.4, 7.5), (8.5, 18.4, 8.5), 'brass')                             # the stem
+box(E, (6.2, 18.4, 7.5), (9.8, 19.2, 8.5), 'brass')                             # the bend of the fork
+box(E, (5.8, 19, 7.5), (6.8, 23.6, 8.5), 'brass'); box(E, (9.2, 19, 7.5), (10.2, 23.6, 8.5), 'brass')   # the two tines
+box(E, (5.9, 23.6, 7.6), (6.7, 24.2, 8.4), 'steel'); box(E, (9.3, 23.6, 7.6), (10.1, 24.2, 8.4), 'steel')   # their tips
+box(E, (6.8, 2.6, 1.2), (9.2, 4.6, 2), 'brass'); box(E, (7.5, 3, 0.4), (8.5, 4, 1.2), 'iron')   # a spout on the drum for buckets
 for x, z in ((1.6, 1.6), (13.6, 1.6), (1.6, 13.6), (13.6, 13.6)): box(E, (x, 2, z), (x + .8, 2.5, z + .8), 'brass')   # plinth bolts
-box('extractor_fire', (4.1, 2.5, 1.45), (11.9, 5.7, 1.6), 'grate', glow=True)   # the fire behind the bars, drawn when it's lit
-for n in range(1, 9):                                                           # Raw Resonance in the belly, in eighths of the tank
-    box(f'extractor_level_{n}', (4.6, 7, 4.6), (11.4, 7 + 5.6 * n / 8, 11.4), 'glow', glow=True)
-for b in (0, 1):                                                                # a pressure gauge on the firebox's side
-    box(E, (14, 2.6 + b * .02, 6.2), (14.6, 5.4 - b * .02, 9), 'gauge', faces={'east': 'gauge'},
-        rot={"origin": [14.3, 4, 7.6], "axis": "x", "angle": 45} if b else None)
-box(E, (2.5, 6, 10.5), (4.5, 15.5, 12.5), 'iron')                                # the firebox's flue, up the back corner
-box(E, (2.2, 15.5, 10.2), (4.8, 16.3, 12.8), 'iron')                            # its cap
-box(E, (2.3, 10, 10.3), (4.7, 10.8, 12.7), 'brass')                             # a brass collar where it passes the belly
 box(E, (12, 9.5, 5.2), (12.6, 12.5, 6.4), 'brass'); box(E, (12, 7.6, 5.2), (12.6, 8.2, 6.4), 'brass')   # level marks on the glass
-# -- the Attuner --------------------------------------------------------------------------------------------------------------
-A = 'attuner'
-box(A, (1, 0, 1), (15, 2, 15), 'stone')
-box(A, (2, 2, 2), (14, 4.5, 14), 'iron')
-box(A, (2.5, 4.5, 2.5), (13.5, 5.5, 13.5), 'brass')                             # brass ring
-box(A, (3, 5.5, 3), (13, 11.5, 13), 'glass')                                    # the dome's wall
-box(A, (4.5, 11.5, 4.5), (11.5, 13.5, 11.5), 'glass')                           # its shoulder
-for x, z in ((2.5, 2.5), (12.5, 2.5), (2.5, 12.5), (12.5, 12.5)): box(A, (x, 5.5, z), (x + 1, 12, z + 1), 'brass')   # brass ribs
-for lo, hi in (((3, 11.5, 3), (13, 12, 4)), ((3, 11.5, 12), (13, 12, 13)), ((3, 11.5, 4), (4, 12, 12)), ((12, 11.5, 4), (13, 12, 12))):
-    box(A, lo, hi, 'brass')                                                     # a brass frame round the dome's top edge
-box(A, (6.5, 5.5, 6.5), (9.5, 10.5, 9.5), 'crystal', glow=True)                 # the crystal it sings round
-box(A, (7, 10.5, 7), (9, 12, 9), 'crystal', glow=True)
-box(A, (4.5, 5.5, 7.5), (6, 8.5, 9), 'crystal', glow=True, rot={"origin": [6, 5.5, 8.25], "axis": "z", "angle": 22.5})
-box(A, (10, 5.5, 7), (11.5, 9, 8.5), 'crystal', glow=True, rot={"origin": [10, 5.5, 7.75], "axis": "z", "angle": -22.5})
-box(A, (6, 13.5, 6), (10, 14.5, 10), 'brass'); box(A, (6.75, 14.5, 6.75), (9.25, 16, 9.25), 'brass')   # the funnel
-box(A, (7.25, 15.5, 7.25), (8.75, 16.02, 8.75), 'under')                                                  # its mouth
+for n in range(1, 9):                                                           # Raw Resonance in the belly, in eighths of the tank
+    box(f'extractor_level_{n}', (4.6, 6, 4.6), (11.4, 6 + 6.6 * n / 8, 11.4), 'raw', glow=True)
+
+# -- the Attuner: three blocks stacked (owner, 22 Dec: it turns raw energy into a pure form for fuel and magic, and should look it)
+#    basin   an iron tub on a stone plinth: you pour Raw Resonance in and it churns, cloudy violet
+#    column  a glass column where the liquid rises and clears, violet to bright, through three brass rings that turn (attuner_ring)
+#    crown   brass prongs holding a floating crystal of pure light (attuner_crystal) that streams Resonance to the Cells
+B = 'attuner_basin'
+box(B, (0.5, 0, 0.5), (15.5, 2, 15.5), 'stone')
+box(B, (1.5, 2, 1.5), (14.5, 10, 3), 'iron'); box(B, (1.5, 2, 13), (14.5, 10, 14.5), 'iron')
+box(B, (1.5, 2, 3), (3, 10, 13), 'iron'); box(B, (13, 2, 3), (14.5, 10, 13), 'iron')
+box(B, (3, 2, 3), (13, 3, 13), 'under')
+box(B, (3, 3, 3), (13, 8.4, 13), 'raw', glow=True)                              # the churning Raw Resonance
+for y in (4, 7.5): box(B, (1.3, y, 1.3), (14.7, y + .7, 14.7), 'brass')        # bands round the tub
+box(B, (1, 10, 1), (15, 11, 2.5), 'brass'); box(B, (1, 10, 13.5), (15, 11, 15), 'brass')   # its brass rim
+box(B, (1, 10, 2.5), (2.5, 11, 13.5), 'brass'); box(B, (13.5, 10, 2.5), (15, 11, 13.5), 'brass')
+box(B, (6.5, 9.6, 0.2), (9.5, 10.6, 1.5), 'brass')                              # a pouring lip at the front
+box(B, (5.5, 8.4, 5.5), (10.5, 15, 10.5), 'glass')                              # a glass neck the liquid rises through
+box(B, (6.1, 8.4, 6.1), (9.9, 15, 9.9), 'raw', glow=True)
+box(B, (5, 8.4, 5), (11, 9.2, 11), 'iron'); box(B, (4.5, 15, 4.5), (11.5, 16, 11.5), 'brass')   # its iron foot and brass collar
+for x, z in ((0.8, 0.8), (14.2, 0.8), (0.8, 14.2), (14.2, 14.2)): box(B, (x, 2, z), (x + 1, 11, z + 1), 'iron')   # corner posts
+C = 'attuner_column'
+box(C, (3, 0, 3), (13, 1.5, 13), 'brass'); box(C, (3, 14.5, 3), (13, 16, 13), 'brass')
+octagon(C, 'y', (4, 1.5, 4), (12, 14.5, 12), 'glass')
+box(C, (5.2, 1.5, 5.2), (10.8, 14.5, 10.8), 'refine', glow=True)                # clearing as it rises
+for x, z in ((2.6, 2.6), (12.4, 2.6), (2.6, 12.4), (12.4, 12.4)): box(C, (x, 0, z), (x + 1, 16, z + 1), 'iron')   # posts
+R = 'attuner_ring'                                                              # one turning ring (the renderer draws three)
+box(R, (3.4, 7.7, 3.4), (12.6, 8.3, 4.2), 'brass'); box(R, (3.4, 7.7, 11.8), (12.6, 8.3, 12.6), 'brass')
+box(R, (3.4, 7.7, 4.2), (4.2, 8.3, 11.8), 'brass'); box(R, (11.8, 7.7, 4.2), (12.6, 8.3, 11.8), 'brass')
+for x, z in ((7.5, 3.0), (7.5, 12.6), (3.0, 7.5), (12.6, 7.5)): box(R, (x, 7.5, z), (x + 1, 8.5, z + .4) if z in (3.0, 12.6) else (x + .4, 8.5, z + 1), 'steel')   # studs
+K = 'attuner_crown'
+box(K, (2, 0, 2), (14, 1.5, 14), 'iron'); box(K, (2.5, 1.5, 2.5), (13.5, 2.5, 13.5), 'brass')
+box(K, (5, 2.5, 5), (11, 3, 11), 'glow', glow=True)                             # a pool of pure light the crystal hangs over
+for (lo, hi, ang, org) in (((7.25, 2.5, 2.6), (8.75, 10, 4.1), -22.5, (8, 2.5, 3.35)), ((7.25, 2.5, 11.9), (8.75, 10, 13.4), 22.5, (8, 2.5, 12.65))):
+    box(K, lo, hi, 'brass', rot={"origin": list(org), "axis": "x", "angle": ang})
+for (lo, hi, ang, org) in (((2.6, 2.5, 7.25), (4.1, 10, 8.75), 22.5, (3.35, 2.5, 8)), ((11.9, 2.5, 7.25), (13.4, 10, 8.75), -22.5, (12.65, 2.5, 8))):
+    box(K, lo, hi, 'brass', rot={"origin": list(org), "axis": "z", "angle": ang})
+for x, z in ((2.2, 2.2), (12.8, 2.2), (2.2, 12.8), (12.8, 12.8)): box(K, (x, 1.5, z), (x + 1, 4, z + 1), 'steel')   # corner studs
+X = 'attuner_crystal'                                                           # floats and turns above the crown
+box(X, (6.5, 7, 6.5), (9.5, 12, 9.5), 'crystal', glow=True)
+box(X, (6.5, 7.3, 6.5), (9.5, 11.7, 9.5), 'crystal', glow=True, rot={"origin": [8, 9.5, 8], "axis": "y", "angle": 45})
+box(X, (7.1, 12, 7.1), (8.9, 14, 8.9), 'crystal', glow=True); box(X, (7.1, 5.4, 7.1), (8.9, 7, 8.9), 'crystal', glow=True)
+box(X, (7.6, 14, 7.6), (8.4, 15, 8.4), 'crystal', glow=True)
+
 # -- the Cell (the jar; its light is cell_level_N). Iron and brass, to match the Extractor and Attuner (owner's pick of three,
 #    22 Dec, after the first Moonsilver jar's colours didn't land) ---------------------------------------------------------------
 def cell(part, cap, trim, post):
@@ -153,7 +179,6 @@ def element(part, i, e):
     out = {"from": [round(v, 3) for v in e['lo']], "to": [round(v, 3) for v in e['hi']], "faces": {}}
     for f in FACES:
         mat = e['faces'].get(f, e['mat'])
-        if mat in ('grate', 'grate_cold') and f != 'north': mat = 'iron'
         P.face((part, i, f), mat, f, e['lo'], e['hi'])
         out["faces"][f] = {"texture": "#a", "uv": P.uv((part, i, f)) if hasattr(P, 'pos') else None}
     if e['rot']: out["rotation"] = e['rot']

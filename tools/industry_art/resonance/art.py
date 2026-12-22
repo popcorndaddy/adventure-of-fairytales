@@ -10,7 +10,14 @@ from PIL import Image
 PAL = {  # resonant slate: cool, layered
     'a': '1C1F2B', 'b': '262A38', 'c': '313646', 'd': '3D4356', 'e': '4B5268', 'f': '5C6479',
     # Resonance: indigo root to cyan tip
-    'g': '262A55', 'h': '34407A', 'i': '4A5BA8', 'j': '6B7FD6', 'k': '8FB4EC', 'l': '9FE6F2', 'm': 'D2F7FA', 'n': 'F4FFFF'}
+    'g': '262A55', 'h': '34407A', 'i': '4A5BA8', 'j': '6B7FD6', 'k': '8FB4EC', 'l': '9FE6F2', 'm': 'D2F7FA', 'n': 'F4FFFF',
+    # a drained crystal: cold smoky grey-blue, the light gone out of it
+    'p': '2A2D3A', 'q': '3A3F52', 'r': '4D5468', 's': '626A80', 't': '7B8399', 'u': '979FB2'}
+# As the Extractor draws a crystal down it dims (each tone a step darker), and once it is empty it goes dark for good
+# (owner, 22 Dec: a geode only gives so much; drained geodes stay dead)
+DIM = dict(zip('ghijklmn', 'gghhijjk'))
+DARK = dict(zip('ghijklmn', 'abpqrstu'))
+def recolour(rows, m): return [''.join(m.get(c, c) for c in r) for r in rows]
 
 SLATE = ["cdddcccddcddcccd", "eddeedddeeddedde", "dddddcddddcdddcd", "ccdcccdccccdcccc", "bbcbbbbbcbbbbcbb", "deeeddeedeeedded",
          "ddddfdddddddddfd", "dcddddcdddcdddcd", "cccdcccccdcccdcc", "bbbbbcbbbbbbcbbb", "eedeeddeeedeedee", "ddddddfdddddddfd",
@@ -100,7 +107,8 @@ def models(M):
 if __name__ == '__main__':
     A = sys.argv[1]; T = A + '/textures/block/'
     slate().save(T + 'resonant_slate.png'); grid_img(BLOCK).save(T + 'resonance_block.png'); singing().save(T + 'singing_stone.png')
-    for n, g in (('resonance_cluster', CLUSTER), ('resonance_bloom', BLOOM), ('resonance_sliver', SLIVER)): grid_img(g).save(T + n + '.png')
+    for n, g in (('resonance_cluster', CLUSTER), ('resonance_bloom', BLOOM), ('resonance_sliver', SLIVER)):
+        grid_img(g).save(T + n + '.png'); grid_img(recolour(g, DIM)).save(T + n + '_dim.png'); grid_img(recolour(g, DARK)).save(T + n + '_dark.png')
     grid_img(echo_rows()).save(T + 'echo_bloom.png')
     models(A + '/models/block')
     print('ok')
