@@ -99,7 +99,7 @@ genes) with a deeper version. **Answer (22 Dec): "Keep, deeper form".**
 - **Config:** how often swarms come, in `[wild_bees]`.
 - **Spawned on purpose, not constantly** (owner: "would a farm with a bunch of flowers constantly be spawning swarms?
   especially if they are in a glass cage, i want to make sure they interact with the environment properly, and are
-  'spawned' on purpose"), proposed rules:
+  'spawned' on purpose"). **Answer (22 Dec): "Looks right"** to these rules:
   - at most one swarm within 64 blocks at a time, and at most one per area per in-game day or two;
   - it needs a natural tree (leaves that grew, not placed ones) with open sky above, so a glass-roofed or walled farm
     never gets one; the swarm flies in from outside and gathers on the leaves rather than appearing;
