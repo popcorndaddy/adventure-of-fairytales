@@ -44,18 +44,24 @@ def eout(t): return 1 - (1 - t) ** 3
 def eio(t): return t * t * (3 - 2 * t)
 def lerp(a, b, t): return a + (b - a) * t
 
-BODY = [el((0, 0, 0), (16, 2, 16), 'stone'), el((2.5, 2, 3), (13.5, 9, 13), 'stone'),            # plinth and waist
+BODY = [el((0, 0, 0), (16, 2, 16), 'stone'),                                                    # plinth
+        el((-0.1, 1.6, -0.1), (16.1, 2.2, 0.9), 'brass'), el((-0.1, 1.6, 15.1), (16.1, 2.2, 16.1), 'brass'),   # a thin brass rim round the plinth's edge
+        el((-0.1, 1.6, 0.9), (0.9, 2.2, 15.1), 'brass'), el((15.1, 1.6, 0.9), (16.1, 2.2, 15.1), 'brass'),
+        *[el((cx - 1.1, 0, cz - 1.1), (cx + 1.1, 2.4, cz + 1.1), 'brass') for cx, cz in ((1, 1), (15, 1), (1, 15), (15, 15))],   # small brass corner caps
+        el((2.5, 2.4, 3), (13.5, 9, 13), 'stone'),                                               # waist
         el((3.5, 4, 2.8), (12.5, 6.5, 3), {'north': 'rune'}),                                    # a rune line on the front
-        el((1, 9, 3), (15, 10, 13), 'iron'), el((0.5, 10, 4), (15.5, 13, 12), 'iron'),             # the anvil block
-        el((0.5, 12.9, 4), (15.5, 13, 12), {'up': 'altar_top'}),
-        el((-1.2, 10.5, 6), (0.5, 12.5, 10), 'iron'),                                            # the horn
-        el((13.6, 3, 7.5), (15.6, 6, 8.5), 'iron')]                                               # the grindstone's axle
-for k in range(10):                                                                             # the grindstone wheel at the side
-    a = k * 2 * math.pi / 10
-    BODY.append(el((14.2, 4.5 + 3 * math.sin(a) - 1, 8 + 3 * math.cos(a) - 1), (15.8, 4.5 + 3 * math.sin(a) + 1, 8 + 3 * math.cos(a) + 1), 'stone'))
+        el((2, 9, 2), (14, 10, 14), 'brass'),                                                    # brass collar under the anvil
+        el((0.5, 10, 2), (15.5, 13, 14), 'iron'),                                                # the anvil, deep enough for item and hammer
+                el((-1.2, 10.5, 6), (0.5, 12.5, 10), 'iron'),                                            # the horn
+        el((13.6, 3.6, 7.3), (16.6, 5.4, 8.7), 'brass')]                                          # the grindstone's brass axle
+for k in range(12):                                                                             # the grindstone: stone wheel, brass rim
+    a = k * 2 * math.pi / 12
+    BODY.append(el((14.4, 4.5 + 2.6 * math.sin(a) - 1, 8 + 2.6 * math.cos(a) - 1), (15.8, 4.5 + 2.6 * math.sin(a) + 1, 8 + 2.6 * math.cos(a) + 1), 'stone'))
+    BODY.append(el((14.6, 4.5 + 3.5 * math.sin(a) - .7, 8 + 3.5 * math.cos(a) - .7), (15.6, 4.5 + 3.5 * math.sin(a) + .7, 8 + 3.5 * math.cos(a) + .7), 'brass'))
+BODY.append(el((14.3, 3.3, 6.8), (15.9, 5.7, 9.2), 'copper'))                                    # copper hub
 
 TOP = 13.0
-def voxels(name, cx, cy, cz, px=0.45, flat=True, tilt=0):
+def voxels(name, cx, cy, cz, px=0.45, flat=True, tilt=0, turn=0):
     """An item drawn as Minecraft draws a held or dropped item: its picture, one pixel thick. flat: lying on its back."""
     img = Image.open(f"{V}/item/{name}.png").convert('RGBA'); out = []
     for v in range(16):
@@ -66,22 +72,23 @@ def voxels(name, cx, cy, cz, px=0.45, flat=True, tilt=0):
             else: lo, hi = (x0, cy + (7 - v) * px, cz), (x0 + px, cy + (8 - v) * px, cz + px)
             e = {"from": list(lo), "to": list(hi), "faces": {f: {"texture": "#minecraft_item_" + name, "uv": [u, v, u + 1, v + 1]} for f in FACES}}
             if tilt: e["rotation"] = {"origin": [cx, cy, cz], "axis": "x", "angle": tilt}
+            if turn: e["rotation"] = {"origin": [cx, cy, cz], "axis": "y", "angle": turn}
             out.append(e)
     return out
-ITEM_Z = 6.0; ARM = 10.5; HEAD = 3.0          # the item's centre; grip to head centre; half the head's height
+ITEM_Z = 6.6; ARM = 10.5; PX = 0.4; HEAD = 3.0          # the item's centre; grip to head centre; half the head's height
 def hammer_pose(f):
     """The grip (where an unseen hand would hold it: x, y, z) and the swing angle: 0 = handle level, head straight down;
     negative = head raised up and over toward the grip. Resting: face-down on the back of the anvil."""
-    rest = (8, TOP + HEAD, 11 + ARM, 0)
+    rest = (8, TOP + HEAD, 12.2 + ARM, 0)
     def at(lift, ang):                                         # grip placed so that at angle 0 the face lands on the item
-        return (8, TOP + 0.9 + HEAD + lift, ITEM_Z + ARM, ang)
-    keys = [(0, rest), (12, rest), (16, (8, TOP + HEAD + 1.2, 11 + ARM, -8)),      # it stirs: lifts off a little, tips
+        return (8, TOP + PX + HEAD + lift, ITEM_Z + ARM, ang)
+    keys = [(0, rest), (12, rest), (16, (8, TOP + HEAD + 1.2, 12.2 + ARM, -8)),      # it stirs: lifts off a little, tips
             (26, at(0, -85)),                                                       # floats over and winds up
             (30, at(0, 0)), (33, at(0, -22)),                                       # tap 1, bounce
             (38, at(0, -95)), (41, at(0, 0)), (44, at(0, -18)),                     # tap 2, harder, bounce
             (52, at(1.5, -125)), (55, at(1.5, -125)),                               # the big wind-up, a held beat
             (58, at(0, 0)), (61, at(0, -30)),                                       # the last blow: it breaks
-            (72, (8, TOP + HEAD + 2, 11 + ARM, -15)), (78, rest), (90, rest)]       # floats back and sets down
+            (72, (8, TOP + HEAD + 2, 12.2 + ARM, -15)), (78, rest), (90, rest)]       # floats back and sets down
     eases = {16: eout, 26: eio, 30: ein, 33: eout, 38: eio, 41: ein, 44: eout, 52: eio, 55: eio, 58: ein, 61: eout, 72: eio, 78: eio, 90: eio}
     for (a, pa), (b, pb) in zip(keys, keys[1:]):
         if a <= f <= b:
@@ -99,8 +106,8 @@ def hammer(f):
 
 ITEM = 'iron_pickaxe'
 SHARDS = [(-2, 0, -1.5, 'a'), (1.8, 0, -1, 'b'), (-1, 0, 2, 'c'), (2, 0, 1.6, 'd'), (0, 0, 0, 'e'), (-2.4, 0, 0.6, 'f')]
-DROPS = [('iron_ingot', -7.5, -6), ('iron_ingot', 6.5, -7), ('stick', -2, -10.5)]
-ORBS = [(-4, -4, 1.6), (5, -3, 1.3), (1, -6, 1.8), (-6, 2, 1.2)]
+DROPS = [('iron_ingot', -11, -4), ('iron_ingot', 10.5, -5), ('stick', -1, -11)]      # they land clear of the block, in front
+ORBS = [(-6, -9, 1.6), (6, -9.5, 1.3), (2, -12, 1.8), (-10, -8, 1.2)]
 def ballistic(t, dx, dz, up, land):
     """Pop out in an arc and bounce once: t in 0..1 over the flight."""
     if t < 0.75:
@@ -116,7 +123,7 @@ def frame(f):
         for c, k in ((30, 0.7), (41, 1.1)):
             if c <= f < c + 4: jump = k * math.sin(math.pi * (f - c) / 4)
         shake = 0.3 * math.sin(f * 3.1) if 41 <= f < 47 else 0
-        els += voxels(ITEM, 8 + shake, TOP + 0.6 + jump, ITEM_Z, tilt=-22.5)       # propped on its head, so its thickness shows
+        els += voxels(ITEM, 8 + shake, TOP + jump, ITEM_Z, PX, turn=22.5)             # lying on the anvil, turned a little
     else:                                                                                       # shards of it, flying and falling
         t = (f - 58) / 10.0
         if t < 1:
