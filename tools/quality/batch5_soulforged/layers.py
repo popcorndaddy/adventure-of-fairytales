@@ -31,7 +31,14 @@ def glow_of(img):
             if c[3] and inv.get(c[:3]) in GLOW: pg[x, y] = c
     return g
 
-def build():
+CHEST = {
+    'gem': ["...cd......dc...", "...bcdd..ddcb...", "....bcdoodcb....", "....bohiihob....", "....ohijjiho....",
+            "....bohiihob....", ".....bohhob.....", "......bggb......", ".......bb......."],
+    'skull': [".....oooooo.....", "....odeeeedo....", "...odeeeeeedo...", "...oeohddhoeo...", "...odhiddihdo...",
+              "...oddeooeddo...", "....odcddcdo....", "....obobbobo....", ".....oooooo....."],
+}
+
+def build(chest='gem'):
     l1 = convert('stormforged_layer_1.png'); l2 = convert('stormforged_layer_2.png')
     inv = {v: k for k, v in PAL.items()}
     p1 = l1.load()
@@ -42,16 +49,25 @@ def build():
                 if c[3] and inv.get(c[:3]) in GLOW: p1[x, y] = PAL[to] + (255,)
     clear_glow(16, 16, 32, 32, '1')      # Stormforged's cheek lightning
     clear_glow(40, 40, 56, 64, '3')      # Stormforged's chest lightning
-    # helmet front (128x64 texture: head front face at 16..32, 16..32): soul eyes in the visor
-    stamp(l1, 18, 22, [
-        "..oooo....oooo..",
-        ".o1hio....oih1o.",
-        ".o1gjo....ojg1o.",
-        "..oogo....ogoo..",
+    # helmet front (head front face at 16..32, 16..32): mirror the left half so the mask is symmetrical,
+    # then two soul eyes centred either side of the middle, both looking straight ahead
+    for y in range(16, 32):
+        for x in range(16, 24):
+            p1[47 - x, y] = p1[x, y]
+    stamp(l1, 18, 21, [
+        "oooo....oooo",
+        "o1io....oi1o",
+        "ohjo....ojho",
+        "o1go....og1o",
+        "oooo....oooo",
     ])
-    # chest front (body front face at 40..56, 40..64): bone ribcage with soul light between the ribs
-    # chest front (body front face at 40..56, 40..64): bone ribcage with soul light between the ribs
-    stamp(l1, 40, 42, ['..bcccddddcccb..', '.b1gghcddchgg1b.', '.bccccddddccccb.', '..1gghcddchgg1..', '..bcccddddcccb..', '...1ghcddchg1...', '...bccddddccb...', '......cddc......', '......bccb......'])
+    # take the forearm glow off so it doesn't read as part of the chest
+    for y in range(40, 64):
+        for x in range(80, 112):
+            c = p1[x, y]
+            k = inv.get(c[:3]) if c[3] else None
+            if k in ('g', 'h', 'i', 'j'): p1[x, y] = PAL['3'] + (255,)
+    stamp(l1, 40, 42, CHEST[chest])
     return l1, l2
 
 if __name__ == '__main__':
