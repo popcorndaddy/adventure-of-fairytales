@@ -10,16 +10,58 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'v5')); from in
 
 RAMP = {'1': '121615', '2': '1B2120', '3': '252D2C', '4': '303A38', '5': '3E4A48', '6': '52615E', '7': '6A7C78', '8': '9CB2AB'}
 VIOLET = {'a': '5E3E9E', 'b': '9A72E0', 'c': 'E2D0FF'}       # rune: edge, glow, white-hot core
-# along the top face where Emberbrass carries its crack (the approved mark's line), with a dark scorch under it
-RUNE = [(4, 6, 'a'), (5, 6, 'b'), (6, 5, 'c'), (7, 5, 'c'), (8, 5, 'b'), (9, 4, 'b'), (10, 4, 'a'), (5, 7, '2'), (6, 6, '2'), (7, 6, '2'), (8, 6, '2')]
+# Glowing violet cracks through the bar (owner, 22 Dec: "more purple glowing lines through it almost like cracks"): a main crack
+# across the top face, one running over the ridge and down the front, a short fork; scorched metal beside them (s) and a soft violet
+# halo on the plain metal next to each lit pixel. a = edge glow, b = glow, c = white-hot core. It pulses slowly (4 frames).
+CR = [
+"................",
+"................",
+"................",
+"..........ab....",
+"........abs.....",
+"...a..bc........",
+"..ab.cb.........",
+"..s..ba.........",
+".....bc.........",
+"......ca..ab....",
+"......sbcb......",
+"........s.......",
+"................",
+"................",
+"................",
+"................"]
 
-def ingot():
+def hexrgb(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+def ingot(level=1.0):
     im = Image.new('RGBA', (16, 16))
     for y, r in enumerate(INGOT):
         for x, c in enumerate(r):
-            if c != '.': im.putpixel((x, y), tuple(int(RAMP[c][i:i + 2], 16) for i in (0, 2, 4)) + (255,))
-    for x, y, t in RUNE: im.putpixel((x, y), tuple(int((VIOLET.get(t) or RAMP[t])[i:i + 2], 16) for i in (0, 2, 4)) + (255,))
-    return im
+            if c != '.': im.putpixel((x, y), hexrgb(RAMP[c]) + (255,))
+    for y, r in enumerate(CR):
+        for x, c in enumerate(r):
+            if c == '.' or INGOT[y][x] in '.1': continue
+            if c == 's': col = hexrgb(RAMP['2'])
+            else:
+                col, base = hexrgb(VIOLET[c]), hexrgb(RAMP[INGOT[y][x]])
+                col = tuple(round(base[i] + (col[i] - base[i]) * level) for i in range(3))
+            im.putpixel((x, y), col + (255,))
+    out = im.copy()
+    for y in range(16):
+        for x in range(16):
+            if INGOT[y][x] in '.1' or CR[y][x] != '.': continue
+            n = sum(1 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if 0 <= x + dx < 16 and 0 <= y + dy < 16 and CR[y + dy][x + dx] in 'bc')
+            if n:
+                p, v, t = im.getpixel((x, y)), hexrgb(VIOLET['a']), min(0.35, 0.2 * n) * level
+                out.putpixel((x, y), tuple(round(p[i] + (v[i] - p[i]) * t) for i in range(3)) + (255,))
+    return out
+
+def ingot_strip():
+    """The pulse: bright, dimming, dim, brightening; frametime 6 in runesteel_ingot.png.mcmeta."""
+    frames = [ingot(l) for l in (1.0, 0.9, 0.75, 0.9)]
+    out = Image.new('RGBA', (16, 64))
+    for i, f in enumerate(frames): out.paste(f, (0, 16 * i))
+    return out
 
 DISC = ["................",
         ".....oooooo.....",
@@ -64,8 +106,13 @@ GLYPHS = {
                   ".####.",
                   "#.##.#",
                   "......"], 'EEF0F4', 'A0A6B0'),          # a closed eye, its lashes down
+    'glean':    (["..##..",
+                  ".#..#.",
+                  "#.##.#",
+                  "#.##.#",
+                  ".#..#.",
+                  "..##.."], 'E4FF8A', '7FD14A'),          # an experience orb: a ring with a bright heart (proposed in place of Quiet)
 }
-def hexrgb(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 def mix(a, b, t): return tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
 def disc(glyph=None):
@@ -88,6 +135,6 @@ def disc(glyph=None):
 
 if __name__ == '__main__':
     T = sys.argv[1] + '/textures/item/'; os.makedirs(T, exist_ok=True)
-    ingot().save(T + 'runesteel_ingot.png'); disc().save(T + 'blank_sigil.png')
+    ingot_strip().save(T + 'runesteel_ingot.png'); open(T + 'runesteel_ingot.png.mcmeta', 'w').write('{"animation": {"frametime": 6, "interpolate": true}}'); disc().save(T + 'blank_sigil.png')
     for g in GLYPHS: disc(g).save(T + f'{g}_sigil.png')
     print('ok')

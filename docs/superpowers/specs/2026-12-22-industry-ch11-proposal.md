@@ -1,6 +1,6 @@
 # Chapter 11, "The Rune Table": proposal (Duet, 22 Dec 2026, for the owner's OK)
 
-> **Status:** PROPOSED. Nothing built yet. From the v2 spec (§2 Ch 11 and §4 "Sigils and the Rune Table"): Runesteel, the Rune
+> **Status:** PROPOSED, revised 22 Dec (sigils, Runesteel, Extractor fixes). Nothing built yet. From the v2 spec (§2 Ch 11 and §4 "Sigils and the Rune Table"): Runesteel, the Rune
 Table and its ceremony, Blank Sigils, and the first four sigils (Kindling, Reach, Ward, Quiet).
 
 ## The player's moment
@@ -23,27 +23,40 @@ turning, until you take it. Then you press it onto your oldest Hearth Smelter an
   metals (optional).
 - **Blank Sigil:** a Runesteel ingot in the centre and a Resonance Shard on a pedestal makes **two**.
 
-## 3. Sigils (the spec's rule: upgrades change numbers, sigils add a behaviour)
-- **Binding:** hold a sigil and sneak-right-click a face of one of our machines: the glyph draws itself onto that face in light (about
-  a second) and stays as a soft glowing mark. Sneak-right-click with an empty hand takes the last one off, whole. Nothing is lost.
-- **Slots:** by tier: base 1, Iron-bound 2, Emberbrass 3, Moonsilver 4 (Awakened 5 in Ch 13). Machines without tiers (the
-  Assembler, Mixing Vat, Reclaimer, Sorting Station, Transfer Arm, Extractor, Attuner) get 2.
-- **Kindling** (ember orange): runs the machine on Resonance from Cells within 8 blocks instead of fuel. 2 Resonance per tick of
-  burning, so a piece of coal is worth 3,200 Resonance. A pocket with 8 stones feeds about two busy machines for good.
-- **Reach** (sky blue): **changed, because the crates it fed from are gone.** It joins the machine to an Assembler's network from up to
-  8 blocks away, without touching storage or a bridge, so you can lay out a workshop the way you like.
-- **Ward** (pale gold): explosions, mobs and other players can't break the block or take from it. Owner and team only.
-- **Quiet** (soft grey): no sounds or particles from the block. It's cosmetic, so it's the cheapest sigil.
-- **What you see:** the glowing marks on the block; the Spectacles and Jade list them; the Wrench shows free slots.
-- **How it's kept:** sigils are stored per world against the block's position (not inside each machine), so every machine of ours takes
-  them without changing each one, and they come off cleanly if the block is broken (they drop as items).
+## 3. Sigils, revised 22 Dec after the owner's note ("make sure the sigils have purpose and aren't merely upgrades, they should
+have some true benefits since it's so late game")
+- **Binding and slots** stay as above: sneak-right-click to bind, empty hand to take the last one off whole; slots by tier (base 1,
+  Iron-bound 2, Emberbrass 3, Moonsilver 4, Awakened 5); machines without tiers get 2. Kept per world against the block's position.
+- **Kindling** (ember orange): runs the machine on Resonance from Cells within 8 blocks (or the Core) instead of fuel, with no
+  warm-up. **On an Ember Boiler it runs the whole heat network on Resonance,** so one kindled boiler frees a workshop from coal for
+  good. 2 Resonance per tick of burning.
+- **Reach** (sky blue): the machine **fetches its own inputs** from any storage within 8 blocks (chests, our crates, Sophisticated
+  Storage, other machines' outputs), and you see the items drift across to it. With Flow (Ch 12) sending results out, a machine needs
+  no belts, arms or hoppers at all. (Joining an Assembler's network from a distance comes with it.)
+- **Ward** (pale gold): the machine **and every block of ours within 4 blocks** can't be broken by explosions, mobs or other players
+  (owner and team only), and **hostile mobs can't spawn within 16 blocks.** One Ward makes a workshop creeper-proof.
+- **Glean** (experience green, **proposed in place of Quiet**): the machine keeps the experience its work makes (what a furnace would
+  give, and a little for crushing and alloying) and stores up to 30 levels. Right-click to take it, or it fills glass bottles into
+  Bottles o' Enchanting. Ties the workshop to enchanting and the Deep Dark.
+- **Quiet becomes a free Wrench toggle** (sneak-right-click with the Wrench silences a block), so nobody spends a late-game slot on
+  comfort.
 
-## 4. Costs (each recipe also needs a Resonance Phial on a pedestal, which comes back empty)
-- Kindling: Blank Sigil + Ember Charge + Blaze Powder.
-- Reach: Blank Sigil + Moonsilver Wire + Ender Pearl.
-- Ward: Blank Sigil + Obsidian + a Shield (or Iron's Arcane Essence instead of the Shield).
-- Quiet: Blank Sigil + Wool.
+## 4. Costs (each recipe also needs a full Resonance Phial on a pedestal, which comes back empty; late-game ingredients on purpose)
+- Kindling: Blank Sigil + Ember Charge + Blaze Rod.
+- Reach: Blank Sigil + Moonsilver Wire + Eye of Ender.
+- Ward: Blank Sigil + Crying Obsidian + Shulker Shell.
+- Glean: Blank Sigil + Sculk Catalyst + Bottle o' Enchanting.
 - **Iron's Spells (optional):** a Blank Runestone can stand in for a Blank Sigil, and Arcane Essence for the rarer ingredient.
+
+## 4a. Runesteel art (owner, 22 Dec)
+Glowing violet cracks through the bar, pulsing slowly (tools/industry_art/runes/items.py).
+
+## 4b. Extractor fixes found while drawing it at work (Ch 10, proposed)
+- The firebox fire shows only while it burns (it glowed even when cold): a cold door in the block model, the fire as
+  resonance_extractor_fire drawn when lit=true.
+- The belly shows how full the tank is, in eighths (resonance_extractor_level_1..8), like the Cells; it was a fixed amount.
+- Faint violet motes drift from each Singing Stone it counts into the tap, so you can see which stones are in range.
+The art script (tools/industry_art/resonance/machines.py) has the first two; the block assets are regenerated once approved.
 
 ## 5. My opinions
 - **Quiet is weak as a sigil,** since it spends a slot on comfort. I'd keep it cheap rather than cut it: people with big workshops

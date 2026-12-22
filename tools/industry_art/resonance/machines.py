@@ -16,7 +16,7 @@ PAL = dict(WP.PAL)
 PAL.update({'1': '34407A', '2': '4A5BA8', '3': '6B7FD6', '4': '8FB4EC', '5': '9FE6F2', '6': 'D2F7FA', '7': 'F4FFFF',   # Resonance
             'P': '8E9ECD', 'k': 'B7C4E5', 'l': '6475AD', 'x': '404880',                                              # Moonsilver
             'G': 'C8DCEE', 'F': '8EA6C4', 'Q': 'F4FFFF',                                                             # glass
-            '8': 'E8823A', '9': 'FFD36B', '0': '6E2A14'})                                                            # embers
+            '8': 'E8823A', '9': 'FFD36B', '0': '6E2A14', 'Y': 'FFF4C2', 'R': 'B8431E'})                                                            # embers
 ALPHA = {'G': 70, 'F': 165, 'Q': 210}
 
 class Painter(body.Painter):
@@ -57,11 +57,21 @@ class Painter(body.Painter):
         return 'k' if n < .07 else ('l' if n > .93 else 'P')
 
     def m_grate(self, r, i, j, W, H, key):
-        """A firebox door: an iron frame, bars, embers glowing between them."""
-        if i in (0, W - 1) or j in (0, H - 1): return 'b' if j == H - 1 or i == W - 1 else 'd'
-        if i % 2 == 0: return 'c'
+        """The firebox burning, seen through its bars: red at the top, orange, then a white-hot bed of coals at the bottom."""
+        if i in (0, W - 1): return 'c'
+        if i % 3 == 0: return 'b'
         n = self.h('e', i, j, key)
-        return '9' if (j >= H - 3 and n < .5) else ('8' if j >= H / 2 or n < .3 else '0')
+        if j == 0: return 'R' if n < .6 else '0'
+        if j == H - 1: return 'Y' if n < .45 else '9'
+        return '9' if n < .35 else '8'
+
+    def m_grate_cold(self, r, i, j, W, H, key):
+        """The same door with the fire out: iron bars over grey ash and a last dull ember or two."""
+        if i in (0, W - 1) or j == 0: return 'd'
+        if i % 3 == 0: return 'c'
+        n = self.h('e', i, j, key)
+        if j == H - 1: return 'o' if n < .15 else ('d' if n < .5 else 'c')
+        return 'a' if n < .5 else 'b'
 
 P = Painter(PAL)
 PARTS = {}
@@ -85,10 +95,9 @@ def octagon(part, axis, lo, hi, mat, glow=False):
 E = 'extractor'
 box(E, (1, 0, 1), (15, 2, 15), 'stone')                                         # plinth
 box(E, (2, 2, 2), (14, 6, 13), 'iron')                                          # firebox body
-box(E, (4, 2.5, 1.6), (12, 5.5, 2), 'grate', glow=True)                         # its glowing door
+box(E, (4, 2.4, 1.6), (12, 5.8, 2), 'grate_cold')                              # its door, cold (the fire is extractor_fire)
 box(E, (3, 6, 3), (13, 7, 13), 'brass')                                         # brass seat
 box(E, (4, 7, 4), (12, 13, 12), 'glass')                                        # the glass belly
-box(E, (4.6, 7, 4.6), (11.4, 11, 11.4), 'glow', glow=True)                      # Raw Resonance inside it
 for x, z in ((3.5, 3.5), (11.5, 3.5), (3.5, 11.5), (11.5, 11.5)): box(E, (x, 7, z), (x + 1, 13, z + 1), 'iron')   # corner straps
 box(E, (3, 13, 3), (13, 14, 13), 'brass')                                       # top band
 box(E, (4.5, 14, 4.5), (11.5, 15, 11.5), 'iron')                                # lid
@@ -98,6 +107,9 @@ box(E, (7, 9, 12), (9, 11, 14.5), 'brass')                                      
 box(E, (6, 8, 14.5), (10, 12, 16), 'iron')                                      # flange against the stone
 box(E, (7.25, 9.25, 16), (8.75, 10.75, 17.5), 'steel')                          # driven into the stone behind
 for x, z in ((1.6, 1.6), (13.6, 1.6), (1.6, 13.6), (13.6, 13.6)): box(E, (x, 2, z), (x + .8, 2.5, z + .8), 'brass')   # plinth bolts
+box('extractor_fire', (4.1, 2.5, 1.45), (11.9, 5.7, 1.6), 'grate', glow=True)   # the fire behind the bars, drawn when it's lit
+for n in range(1, 9):                                                           # Raw Resonance in the belly, in eighths of the tank
+    box(f'extractor_level_{n}', (4.6, 7, 4.6), (11.4, 7 + 5.6 * n / 8, 11.4), 'glow', glow=True)
 for b in (0, 1):                                                                # a pressure gauge on the firebox's side
     box(E, (14, 2.6 + b * .02, 6.2), (14.6, 5.4 - b * .02, 9), 'gauge', faces={'east': 'gauge'},
         rot={"origin": [14.3, 4, 7.6], "axis": "x", "angle": 45} if b else None)
@@ -141,7 +153,7 @@ def element(part, i, e):
     out = {"from": [round(v, 3) for v in e['lo']], "to": [round(v, 3) for v in e['hi']], "faces": {}}
     for f in FACES:
         mat = e['faces'].get(f, e['mat'])
-        if mat == 'grate' and f != 'north': mat = 'iron'
+        if mat in ('grate', 'grate_cold') and f != 'north': mat = 'iron'
         P.face((part, i, f), mat, f, e['lo'], e['hi'])
         out["faces"][f] = {"texture": "#a", "uv": P.uv((part, i, f)) if hasattr(P, 'pos') else None}
     if e['rot']: out["rotation"] = e['rot']
