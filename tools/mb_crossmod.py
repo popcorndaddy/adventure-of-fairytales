@@ -34,9 +34,12 @@ for pollen, essence in (("verdant_pollen", "earth_essence"), ("rime_pollen", "wa
 
 # Iron's Spells makes its runes and school upgrades from "focus" item tags; joining the tag is the whole link
 for school, ours in (("nature", ["verdant_pollen"]), ("ice", ["rime_pollen", "frost_essence"]), ("lightning", ["storm_essence"]),
-                     ("fire", ["ember_pollen", "ember_essence"]), ("blood", ["soul_wax"]), ("eldritch", ["echo_pollen"]),
+                     ("fire", ["ember_pollen", "ember_essence"]), ("blood", ["soul_wax"]), ("eldritch", ["echo_pollen", "hush_pollen"]),
                      ("holy", ["moon_pollen"])):
     W(f"irons_spellbooks/tags/items/{school}_focus.json", {"replace": False, "values": [f"mysticalbees:{o}" for o in ours]})
+
+# the Muffling Charm goes in a Curios charm slot (it also works just carried)
+W("curios/tags/items/charm.json", {"replace": False, "values": ["mysticalbees:muffling_charm"]})
 
 # Soul Wax and sticks make soul torches (a soul wick in place of coal and soul soil; owner, 22 Dec)
 W("mysticalbees/recipes/soul_torches_from_soul_wax.json", {

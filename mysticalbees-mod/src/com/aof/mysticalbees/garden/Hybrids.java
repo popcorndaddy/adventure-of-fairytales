@@ -88,6 +88,8 @@ public final class Hybrids {
                 || Charms.pollenHybrids(PostIndex.charmsReaching(level, b)).contains(h.result());
         double base = chanceOverride != null ? chanceOverride : MBConfig.CROSS_CHANCE.get();
         double chance = CrossRules.crossChance(base, pollen, MBConfig.POLLEN_MULTIPLIER.get());
+        chance = com.aof.mysticalbees.combos.ComboRules.stormCrossChance(chance,   // three times as often in a storm-fed field
+                com.aof.mysticalbees.combos.StormField.inField(level, a) || com.aof.mysticalbees.combos.StormField.inField(level, b));
         lastChance = chance;
         if (level.getRandom().nextDouble() >= chance) return;
         garden.markCrossed(a);

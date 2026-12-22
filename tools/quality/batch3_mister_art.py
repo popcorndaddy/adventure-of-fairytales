@@ -172,6 +172,69 @@ def gif(tag="v4", metal="copper"):
     return p
 
 
+# ---------------------------------------------------------------- in game: block models and their texture
+MOD = HERE.parents[1] / "mysticalbees-mod/res/assets/mysticalbees"
+
+
+def write_game():
+    """The approved v4 parts as Java block models sharing one 64 by 64 texture. Each face is drawn as seen from
+    outside, so the faces keep the preview's look. The arms are their own model, spun by MisterRenderer."""
+    body, mist_p, arms = parts(False)[:6], parts(True)[6], parts(False)[6:]
+    img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    cur = [0, 0, 0]   # x, y, row height of a simple shelf packer
+    def place(grid):
+        w, h = len(grid[0]), len(grid)
+        if cur[0] + w > 64: cur[0], cur[1], cur[2] = 0, cur[1] + cur[2], 0
+        x, y = cur[0], cur[1]
+        assert y + h <= 64, "texture full"
+        e.paste(img, grid, (x, y))
+        cur[0] += w; cur[2] = max(cur[2], h)
+        return [x / 4, y / 4, (x + w) / 4, (y + h) / 4]
+    def element(pt):
+        x, y, z, w, h, d, u, v, faces = pt
+        f = {k: {"uv": place(g), "texture": "#all"} for k, g in faces.items()}
+        return {"from": [x + 8, y, z + 8], "to": [x + w + 8, y + h, z + d + 8], "faces": f}
+    els_body = [element(pt) for pt in body]
+    # the globe's walls seen from inside (Java faces are one-sided): flat panes facing in, so the far side of the globe
+    # shows through the glass as it does in the preview
+    gx, gy, gz, gw, gh, gd = body[3][:6]
+    flip = lambda g: [row[::-1] for row in g]
+    pane = lambda frm, to, face, grid: {"from": frm, "to": to, "faces": {face: {"uv": place(grid), "texture": "#all"}}}
+    X0, X1, Z0, Z1, Y0, Y1 = gx + 8, gx + gw + 8, gz + 8, gz + gd + 8, gy, gy + gh
+    els_body += [pane([X0, Y0, Z0], [X1, Y1, Z0], "south", flip(_grid(gw, gh, glass))),
+                 pane([X0, Y0, Z1], [X1, Y1, Z1], "north", flip(_grid(gw, gh, glass))),
+                 pane([X0, Y0, Z0], [X0, Y1, Z1], "east", flip(_grid(gd, gh, glass))),
+                 pane([X1, Y0, Z0], [X1, Y1, Z1], "west", flip(_grid(gd, gh, glass))),
+                 pane([X0, Y1, Z0], [X1, Y1, Z1], "down", _grid(gw, gd, glass))]
+    el_mist = element(mist_p)
+    els_arms = [element(pt) for pt in arms]
+    img.save(MOD / "textures/block/mister.png")
+    tex = {"all": "mysticalbees:block/mister", "particle": "mysticalbees:block/mister"}
+    def model(name, els):
+        with open(MOD / f"models/block/{name}.json", "w") as f:
+            json.dump({"render_type": "minecraft:cutout", "ambientocclusion": False, "textures": tex, "elements": els}, f, indent=1)
+    model("mister", els_body)
+    model("mister_full", els_body + [el_mist])
+    model("mister_arms", els_arms)
+    item = {"render_type": "minecraft:cutout", "ambientocclusion": False, "textures": tex, "elements": els_body + [el_mist] + els_arms,
+            "display": {"gui": {"rotation": [30, 225, 0], "translation": [0, -1.5, 0], "scale": [0.55, 0.55, 0.55]},
+                        "ground": {"translation": [0, 3, 0], "scale": [0.25, 0.25, 0.25]},
+                        "fixed": {"translation": [0, -1, 0], "scale": [0.5, 0.5, 0.5]},
+                        "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
+                        "firstperson_righthand": {"rotation": [0, 45, 0], "scale": [0.4, 0.4, 0.4]},
+                        "firstperson_lefthand": {"rotation": [0, 225, 0], "scale": [0.4, 0.4, 0.4]}}}
+    with open(MOD / "models/item/mister.json", "w") as f:
+        json.dump(item, f, indent=1)
+    with open(MOD / "blockstates/mister.json", "w") as f:
+        json.dump({"variants": {"misting=false": {"model": "mysticalbees:block/mister"},
+                                "misting=true": {"model": "mysticalbees:block/mister_full"}}}, f, indent=1)
+    return img
+
+
 if __name__ == "__main__":
     tag = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--tag=")), "v4")
-    print(sheet(tag))
+    if "--write" in sys.argv:
+        write_game()
+        print("wrote the Mister's models and texture")
+    else:
+        print(sheet(tag))

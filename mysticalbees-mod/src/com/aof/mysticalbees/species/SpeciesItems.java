@@ -72,6 +72,22 @@ public final class SpeciesItems {
     public static final RegistryObject<Item> RIME_POLLEN = tip("rime_pollen");
     public static final RegistryObject<Item> FROST_ESSENCE = tip("frost_essence");
     public static final RegistryObject<Item> MOON_POLLEN = tip("moon_pollen");
+    // batch 3's rare combinations (combos/ComboRules)
+    public static final RegistryObject<Item> MIST_POLLEN = tip("mist_pollen");
+    public static final RegistryObject<Item> HUSH_POLLEN = tip("hush_pollen");
+    public static final RegistryObject<Item> GHOST_COMB = comb("ghost_comb", 0xd6cdb4, 0x6fe9f2);
+    public static final RegistryObject<Item> HUSH_COMB = comb("hush_comb", 0x2a2833, 0xd7dbe6);
+    public static final RegistryObject<Item> ECTOPLASM = MysticalBees.ITEMS.register("ectoplasm",
+            () -> new com.aof.mysticalbees.combos.EctoplasmItem(new Item.Properties()));
+    public static final RegistryObject<Item> MUFFLING_CHARM = MysticalBees.ITEMS.register("muffling_charm",
+            () -> new MysticalBees.TipItem(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON), "tooltip.mysticalbees.muffling_charm"));
+    /** The Mister (steam garden): keeps a 5 by 5 patch of crops Thriving while it has Mist Pollen. */
+    public static final RegistryObject<Block> MISTER = MysticalBees.BLOCKS.register("mister", com.aof.mysticalbees.combos.MisterBlock::new);
+    public static final RegistryObject<Item> MISTER_ITEM = MysticalBees.ITEMS.register("mister",
+            () -> new MysticalBees.TipBlockItem(MISTER.get(), new Item.Properties(), "tooltip.mysticalbees.mister"));
+    public static final RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<com.aof.mysticalbees.combos.MisterBlockEntity>> MISTER_BE =
+            MysticalBees.BLOCK_ENTITIES.register("mister", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder
+                    .of(com.aof.mysticalbees.combos.MisterBlockEntity::new, MISTER.get()).build(null));
 
     /**
      * The Calm Hive upgrade (batch 3, steam garden): a Productive Bees hive upgrade; bees in a hive with one are never

@@ -16,10 +16,16 @@ public final class ClientSetup {
 
     public static void renderers(net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers e) {
         e.registerBlockEntityRenderer(MysticalBees.GARDEN_POST_BE.get(), GardenPostRenderer::new);
+        e.registerBlockEntityRenderer(com.aof.mysticalbees.species.SpeciesItems.MISTER_BE.get(), MisterRenderer::new);
         for (var type : com.aof.mysticalbees.species.MBEntities.ALL) e.registerEntityRenderer(type.get(), MysticalBeeRenderer::new);
     }
 
     /** The look-alike bees' accessory models (EggModel). */
+    /** The Mister's spray arms, drawn turning by MisterRenderer. */
+    public static void extraModels(net.minecraftforge.client.event.ModelEvent.RegisterAdditional e) {
+        e.register(MisterRenderer.ARMS);
+    }
+
     public static void layerDefinitions(net.minecraftforge.client.event.EntityRenderersEvent.RegisterLayerDefinitions e) {
         e.registerLayerDefinition(EggModel.THOR, EggModel::thor);
         e.registerLayerDefinition(EggModel.JACK_FROST, EggModel::jackFrost);

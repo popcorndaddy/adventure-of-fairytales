@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mysticalbees:echo_pollen"
+    "mysticalbees:echo_pollen",
+    "mysticalbees:hush_pollen"
   ]
 }

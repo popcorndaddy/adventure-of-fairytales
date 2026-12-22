@@ -253,6 +253,7 @@ public class BeeJobGoal extends Goal {
      * targets; hostile mobs only. Owner, 20 Dec: chosen over a lightning rod so nothing catches fire.
      */
     private void stormGuard(ServerLevel level, BlockPos hive, int reach) {
+        HiveMarks.markThunder(level, hive);   // the storm-fed field (combos/StormField) works from marked hives
         String key = level.dimension().location() + "@" + hive.asLong();
         long now = level.getGameTime();
         long since = now - LAST_STRIKE.getOrDefault(key, Long.MIN_VALUE / 2);

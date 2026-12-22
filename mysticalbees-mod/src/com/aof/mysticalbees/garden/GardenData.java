@@ -48,6 +48,17 @@ public class GardenData extends SavedData {
         return p;
     }
 
+    /**
+     * Keeps a crop Thriving until at least {@code until} with no bee visits (the Mister). A crop already Thriving for
+     * longer keeps its time; a crop that wasn't becomes Thriving now.
+     */
+    public void keepThriving(BlockPos pos, long now, long until) {
+        Plot p = plot(pos, now);
+        if (p != null && p.until() >= until) return;
+        plots.put(pos.asLong(), new Plot(MBConfig.THRIVE_POINTS.get(), until, now));
+        setDirty();
+    }
+
     public boolean thriving(BlockPos pos, long now) {
         Plot p = plots.get(pos.asLong());
         return p != null && p.thriving(now);

@@ -100,7 +100,18 @@ FLOWER_TAGS = {
 }
 # our own items that are plain generated sprites (the combs use Productive Bees' comb model instead)
 SPRITES = ["verdant_pollen", "glow_wax", "rime_pollen", "frost_essence", "moon_pollen", "calm_hive_upgrade", "storm_pollen", "storm_essence",
-           "ember_pollen", "ember_essence", "ember_honey", "soul_wax", "echo_pollen"]
+           "ember_pollen", "ember_essence", "ember_honey", "soul_wax", "echo_pollen",
+           "mist_pollen", "hush_pollen", "ectoplasm", "muffling_charm"]   # batch 3's rare combinations
+
+# combs no bee makes alone: a bee brings them home only from a rare combination (combos/ComboRules, batch 3)
+COMBO_COMBS = {
+    # moonlit graveyard (Grave and Moon hives, full moon): start of the necromancy path
+    "ghost_comb": dict(outputs=[("minecraft:soul_sand", None, 1, 2), ("mysticalagriculture:soulium_dust", 40, 1, 1),
+                                ("mysticalbees:ectoplasm", 35, 1, 1)], wax="mysticalbees:soul_wax"),
+    # silent grove (an Echo hive and a Moon hive alone together)
+    "hush_comb": dict(outputs=[("minecraft:sculk", None, 1, 2), ("mysticalbees:hush_pollen", 35, 1, 1),
+                               ("minecraft:echo_shard", 15, 1, 1)]),
+}
 
 
 COMB_OVERLAYS = {"thunder_comb": "thunder_comb_spark", "glow_comb": "glow_comb_shimmer", "ember_comb": "ember_comb_glow"}
@@ -166,6 +177,10 @@ def main():
         W(f"{ASSETS}/models/item/{comb}.json", {"parent": "minecraft:item/generated", "textures": tex})
         W(f"{ASSETS}/models/item/{bee}_spawn_egg.json", {"parent": "productivebees:item/template_spawn_egg"})   # Productive Bees' own egg (owner, 21 Dec)
         inhabitants.append(f"mysticalbees:{bee}")
+    for comb, s in COMBO_COMBS.items():
+        W(f"{DATA}/mysticalbees/recipes/centrifuge/{comb}.json", centrifuge(comb, s))
+        W(f"{ASSETS}/models/item/{comb}.json", {"parent": "minecraft:item/generated", "textures": {
+          "layer0": "productivebees:item/honeycombs/base", "layer1": "productivebees:item/honeycombs/crystals"}})
     for name in SPRITES:
         W(f"{ASSETS}/models/item/{name}.json", {"parent": "minecraft:item/generated",
           "textures": {"layer0": f"mysticalbees:item/{name}"}})

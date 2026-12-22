@@ -30,6 +30,7 @@ public final class HiveMarks {
     private static final Map<ResourceKey<Level>, Map<Long, Long>> QUIET = new HashMap<>();
     private static final Map<ResourceKey<Level>, Map<Long, Long>> FROST = new HashMap<>();
     private static final Map<ResourceKey<Level>, Map<Long, Long>> MOON = new HashMap<>();
+    private static final Map<ResourceKey<Level>, Map<Long, Long>> THUNDER = new HashMap<>();
 
     static void markHearth(ServerLevel level, BlockPos hive) {
         HEARTH.computeIfAbsent(level.dimension(), k -> new HashMap<>()).put(hive.asLong(), level.getGameTime() + LASTS);
@@ -45,6 +46,15 @@ public final class HiveMarks {
 
     static void markMoon(ServerLevel level, BlockPos hive) {
         MOON.computeIfAbsent(level.dimension(), k -> new HashMap<>()).put(hive.asLong(), level.getGameTime() + LASTS);
+    }
+
+    static void markThunder(ServerLevel level, BlockPos hive) {
+        THUNDER.computeIfAbsent(level.dimension(), k -> new HashMap<>()).put(hive.asLong(), level.getGameTime() + LASTS);
+    }
+
+    /** Working Thunder Bee hives (the storm-fed field, combos/StormField). */
+    public static Set<BlockPos> thunderHives(ServerLevel level) {
+        return live(level, THUNDER);
     }
 
     /** Is a working Moon Bee hive within {@code range} blocks of {@code pos}? (moon_calm; species/Relations reads it.) */
@@ -79,6 +89,7 @@ public final class HiveMarks {
         QUIET.clear();
         FROST.clear();
         MOON.clear();
+        THUNDER.clear();
     }
 
     /** frost_guard: Slowness II for 3 seconds on hostile mobs within 6 blocks of a Frost hive, renewed every 2 seconds. */
