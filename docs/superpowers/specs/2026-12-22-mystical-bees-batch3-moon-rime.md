@@ -143,5 +143,6 @@ genes) with a deeper version. **Answer (22 Dec): "Keep, deeper form".**
    **Items (22 Dec, `batch3_items_art.py`):** combs, pollens, Frost Essence, Calm Hive upgrade: "the rest looks really
    good". Ectoplasm: "should have like little 'souls' flying through it every now and then" (added: two small souls
    rise through it every few seconds). Muffling Charm: the sleeping face read as a smile; of a wrapped bell and fading
-   rings the owner chose "Fading rings".
+   rings the owner chose "Fading rings". Effects (Moon Pollen glints, Mist Pollen steam, Hush Pollen pulse, Frost
+   Essence motes, Ectoplasm souls, charm rings): "Add them".
 7. Rare look-alikes for Moon and Rime, if the owner wants more.
