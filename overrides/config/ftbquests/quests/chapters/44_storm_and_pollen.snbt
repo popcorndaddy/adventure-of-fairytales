@@ -731,8 +731,8 @@
 			shape: "circle"
 		}
 		{
-			description: ["Frost Nests sit on snow and ice in snowy slopes, ice spikes and frozen peaks. Look at one up close to finish this quest."]
-			icon: "mysticalbees:frost_nest"
+			description: ["Rime Nests sit on snow and ice in snowy slopes, ice spikes and frozen peaks. Look at one up close to finish this quest."]
+			icon: "mysticalbees:rime_nest"
 			id: "2D99E514B0B03912"
 			rewards: [
 				{
@@ -751,11 +751,11 @@
 				id: "6CFF5F39D2C06FC5"
 				observe_type: 0
 				timer: 0L
-				title: "Find a Frost Nest"
-				to_observe: "mysticalbees:frost_nest"
+				title: "Find a Rime Nest"
+				to_observe: "mysticalbees:rime_nest"
 				type: "observation"
 			}]
-			title: "Find a Frost Nest"
+			title: "Find a Rime Nest"
 			x: 3.0d
 			y: -3.0d
 			shape: "circle"
@@ -938,6 +938,156 @@
 			title: "Born of Lava"
 			x: 6.0d
 			y: -4.5d
+			shape: "circle"
+		}
+		{
+			description: ["Moon Nests are geodes high on mountain peaks and slopes, from y 120 up. Their bees only come out at night. Look at one up close to finish this quest."]
+			icon: "mysticalbees:moon_nest"
+			id: "21A3F8FE8FFEEC8B"
+			rewards: [
+				{
+					count: 2
+					id: "3FA9BE3A131B5242"
+					item: "productivebees:bee_cage"
+					type: "item"
+				}
+				{
+					id: "2160AAEE3F140943"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [{
+				id: "2D0413ED8A31DAB6"
+				observe_type: 0
+				timer: 0L
+				title: "Find a Moon Nest"
+				to_observe: "mysticalbees:moon_nest"
+				type: "observation"
+			}]
+			title: "Find a Moon Nest"
+			x: 10.5d
+			y: -3.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["2D99E514B0B03912"]
+			description: ["Keep Rime Bees in a hive in the Twilight Forest's snowy forest or glacier, or in Aquamirae's Ice Maze. One may come back as a Frost Bee, whose hive slows hostile mobs. Collect a Frost Comb."]
+			icon: "mysticalbees:frost_comb"
+			id: "6BECE340DD7B1F76"
+			rewards: [
+				{
+					count: 8
+					id: "4DD75F671C980041"
+					item: "productivebees:honey_treat"
+					type: "item"
+				}
+				{
+					id: "3819CCB5C7C33F24"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "368E9CD0FF22634D"
+				item: "mysticalbees:frost_comb"
+				type: "item"
+			}]
+			title: "Something Colder"
+			x: 3.0d
+			y: -4.5d
+			shape: "circle"
+		}
+		{
+			dependencies: ["3AFD25D56FD6E22D"]
+			description: ["Put a water cauldron on a lit campfire within 5 blocks of a hot hive and a cold hive. Their feud ends, and their bees bring home Mist Pollen. Load it into a Mister to keep crops Thriving."]
+			icon: "mysticalbees:mist_pollen"
+			id: "1060D78009F2B77F"
+			rewards: [
+				{
+					count: 16
+					id: "70062EA877CA74D3"
+					item: "mysticalagriculture:prudentium_essence"
+					type: "item"
+				}
+				{
+					id: "6767EFBA846936F0"
+					type: "xp"
+					xp: 200
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 4L
+				id: "68407ADD4C1D9EF7"
+				item: "mysticalbees:mist_pollen"
+				type: "item"
+			}]
+			title: "A Steam Garden"
+			x: 6.0d
+			y: -6.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["1B322F199ECFAC7E"]
+			description: ["Keep Grave Bees and Moon Bees with their hives within 8 blocks of each other. On full-moon nights they bring home Ghost Comb, which spins into Soulium Dust and Ectoplasm."]
+			icon: "mysticalbees:ghost_comb"
+			id: "77725A7FB0B9803D"
+			rewards: [
+				{
+					count: 8
+					id: "50711B028B408A0D"
+					item: "mysticalagriculture:soulium_dust"
+					type: "item"
+				}
+				{
+					id: "7977D3D24119034F"
+					type: "xp"
+					xp: 250
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "2C266089C3457370"
+				item: "mysticalbees:ghost_comb"
+				type: "item"
+			}]
+			title: "Under a Full Moon"
+			x: 7.5d
+			y: -6.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["51D6802289844A0C"]
+			description: ["Keep an Echo Bee hive and a Moon Bee hive within 8 blocks of each other, with no other hive that close. Their bees bring home Hush Comb, the start of the Muffling Charm."]
+			icon: "mysticalbees:hush_comb"
+			id: "5689BB1FCFCE74CE"
+			rewards: [
+				{
+					count: 2
+					id: "366E601F037D9CA7"
+					item: "minecraft:sculk_sensor"
+					type: "item"
+				}
+				{
+					id: "7AC8CD41191DF355"
+					type: "xp"
+					xp: 250
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "7F26C63CEA5B3B1E"
+				item: "mysticalbees:hush_comb"
+				type: "item"
+			}]
+			title: "The Silent Grove"
+			x: 9.0d
+			y: -6.0d
 			shape: "circle"
 		}
 	]

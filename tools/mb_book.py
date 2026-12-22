@@ -63,8 +63,9 @@ cat("garden", "Thriving Crops", "How bee visits make crops grow faster and give 
 cat("cross", "Garden Posts and Crossing", "Charms that help the crops around them, and crossing two crops into a new one.", MB + "garden_post", 3)
 cat("cultivars", "Cultivars", "Four new crops, their bees, and what their combs give.", MA + "stormbloom_seeds", 4)
 cat("bees", "New Bees", "Every bee this mod adds and how to breed it.", 'productivebees:spawn_egg_configurable_bee{EntityTag:{type:"mysticalbees:stormbloom"}}', 5)
-cat("stormforged", "Stormforged", "The end goal: building and using the Stormforged gear.", MB + "stormforged_chestplate", 6)
-cat("reference", "Reference", "Numbers, settings and the self-test command.", "minecraft:writable_book", 7)
+cat("combos", "Rare Combinations", "Bees kept together in the right way bring home things no bee makes alone.", MB + "mister", 6)
+cat("stormforged", "Stormforged", "The end goal: building and using the Stormforged gear.", MB + "stormforged_chestplate", 7)
+cat("reference", "Reference", "Numbers, settings and the self-test command.", "minecraft:writable_book", 8)
 
 # ---------------------------------------------------------------- Getting Started
 entry("start", "welcome", "Welcome", MB + "bloom_pollen", 0, [
@@ -325,12 +326,14 @@ def pretty(b):
     return n + " Bee"
 entry("bees", "list", "About the New Bees", 'productivebees:spawn_egg_configurable_bee{EntityTag:{type:"mysticalbees:air"}}', 0, [
     text("Productive Bees has bees for most resources, but some Mystical Agriculture crops had none. "
-         "This mod adds $(bold)37 bees$(): one for each of those crops, the four cultivar bees, eight wild bees ("
+         "This mod adds $(bold)39 bees$(): one for each of those crops, the four cultivar bees, nine wild bees ("
          + L("bees/meadow", "Meadow") + ", " + L("bees/bloom", "Bloom") + ", " + L("bees/glow", "Glow") + ", "
          + L("bees/rime", "Rime") + ", " + L("bees/gale", "Gale") + ", " + L("bees/cinder", "Cinder") + ", "
-         + L("bees/grave", "Grave") + " and " + L("bees/echo", "Echo") + "), the " + L("bees/thunder", "Thunder Bee")
-         + " and the " + L("bees/ember", "Ember Bee") + ".$(br2)Each crop bee $(bold)matches$() the crop it's named after.", "37 New Bees"),
-    text("$(li)The eight wild bees live in nests in the world. The Thunder Bee comes from lightning and the Ember Bee from lava. "
+         + L("bees/grave", "Grave") + ", " + L("bees/echo", "Echo") + " and " + L("bees/moon", "Moon") + "), and three bees "
+         "made from others: the " + L("bees/thunder", "Thunder Bee") + ", the " + L("bees/ember", "Ember Bee") + " and the "
+         + L("bees/frost", "Frost Bee") + ".$(br2)Each crop bee $(bold)matches$() the crop it's named after.", "39 New Bees"),
+    text("$(li)The nine wild bees live in nests in the world, and some turn up as " + L("bees/swarms", "swarms") + ". The Thunder "
+         "Bee comes from lightning, the Ember Bee from lava and the Frost Bee from bitter cold. "
          "The rest are made by $(bold)breeding$()."
          "$(li)Each crop bee uses its own crop as its flower, so keep one planted near the hive."
          "$(li)Their combs centrifuge into that crop's $(bold)essence$()."
@@ -386,7 +389,7 @@ entry("bees", "climate", "Climate", "minecraft:snowball", 5, [
          "$(li)Cold: ice, packed ice, blue ice, snow block or powder snow$(li)Hot: a lit campfire or a magma block"
          "$(li)Mild: moss$(br2)Each bee looks for its own climate, so one hive can have ice and a campfire.", "Climate Blocks"),
     text("Look at a bee with Jade to see whether it's comfortable and, if not, why."
-         "$(li)Cold: Rime, Frost, Gale and Thunder Bees$(li)Mild: Meadow, Bloom, Glow and Echo Bees"
+         "$(li)Cold: Rime, Frost, Gale, Thunder and Moon Bees$(li)Mild: Meadow, Bloom, Glow and Echo Bees"
          "$(li)Hot: Cinder and Ember Bees$(li)Anywhere: Grave Bees, which are undead", "Which Bee Likes What"),
 ])
 entry("bees", "bloom", "Bloom Bee", MB + "bloom_bee_spawn_egg", 6, [
@@ -528,6 +531,94 @@ entry("bees", "echo", "Echo Bee", MB + "echo_bee_spawn_egg", 15, [
                "Enchanting now and then and, very rarely, an Echo Shard, plus honey and wax."),
     spot(MB + "echo_pollen", "With Ars Nouveau it makes Manipulation Essence; with Iron's Spells it counts toward eldritch runes.",
          "Echo Pollen", link=False),
+])
+entry("bees", "moon", "Moon Bee", MB + "moon_bee_spawn_egg", 16, [
+    bee_page("moon_bee", "Moon Bee", "A calm wild bee from high mountain peaks. Its flowers are the Moonpetal and amethyst clusters. "
+             "It only comes out at night, and likes the cold."),
+    spot(MB + "moon_nest", "A geode turned into a nest, sitting on stone, calcite, snow or ice on peaks and slopes, and only "
+         "from y 120 up, with 2 or 3 bees inside. It glows a little. " + NEST_NOTE, "Moon Nest", link=False),
+    spot(MB + "moonpetal", "Grows wild only high on mountains (from y 120). It opens at dusk and closes at dawn, in two steps, "
+         "and glows softly while open. It takes root on stone, calcite, snow and gravel, fits in a flower pot and crafts into "
+         "purple dye.", "Moonpetal", link=False),
+    text("At night, a Moon Bee hive calms the hives within 6 blocks of it: an uneasy hive becomes content, and an Unhappy one "
+         "only uneasy.$(br2)Budding amethyst within 4 blocks of the hive also grows faster at night.", "Its Job"),
+    centrifuge("Moon Comb", MB + "moon_comb", MB + "moon_pollen", "1 or 2 amethyst shards and Moon Pollen about 1 time in 4, "
+               "and with Iron's Spells Arcane Essence about 1 time in 10, plus honey and wax."),
+    spot(MB + "moon_pollen", "With Ars Nouveau it makes Abjuration Essence; with Iron's Spells it counts toward holy runes.",
+         "Moon Pollen", link=False),
+    text("Some say a Moon Bee is sometimes found asleep in a nightcap.", "A Rumour"),
+])
+entry("bees", "neighbours", "Neighbours", "minecraft:beehive", 17, [
+    text("Our bees care who lives next door. Some kinds $(bold)feud$() when their hives are within 5 blocks of each other:"
+         "$(li)Hot bees (Cinder, Ember) with cold bees (Rime, Frost)$(li)The Grave Bee with any living bee"
+         "$(br2)A bee with one problem (a feud, the wrong climate, or a crowd) is $(bold)uneasy$() and works at half speed. "
+         "With two at once it is $(bold)Unhappy$() and works at a quarter speed.", "Feuds"),
+    text("Feuding bees that meet in the air scuffle: they push apart, buzz angrily, and now and then one stings the other. "
+         "A sting never takes a bee below 2 health.$(br2)An Echo Bee hive with 3 or more other hives within 8 blocks is "
+         "crowded.$(br2)A bee left Unhappy for three in-game days leaves its hive for good, and forms a "
+         + L("bees/swarms", "swarm") + " on a tree nearby if there is one.", "Trouble"),
+    text("$(li)A $(bold)steaming pot$() (a water cauldron on a lit campfire) within 5 blocks of a hot hive and a cold hive "
+         "ends their feud, and gives " + L("combos/steam", "Mist Pollen") + ".$(li)A Moonpetal within 3 blocks of a living bee's "
+         "hive ends its feud with Grave Bees.$(li)A Moon Bee hive calms its neighbours at night.$(li)Look at a bee with Jade "
+         "to see what is wrong.", "Making Peace"),
+    text("Some neighbours help each other:$(li)A Gale Bee hive near a Thunder Bee hive gets its storm speed in any rain."
+         "$(li)Crops near both Meadow and Bloom Bees count every visit a little more, so they reach Thriving sooner.", "Good Neighbours"),
+    spot(MB + "calm_hive_upgrade", "A Productive Bees hive upgrade. Bees in a hive with one are never uneasy or Unhappy, "
+         "whatever their climate or neighbours.", "Calm Hive Upgrade", link=False),
+])
+entry("bees", "swarms", "Swarms", MB + "moonpetal", 18, [
+    text("Now and then a swarm of wild bees hangs under a tree's leaves near you: a clump of wax with bees crawling on it. "
+         "It stays about ten minutes, then flies off.$(br2)Swarms come to trees with natural leaves and open sky, in a "
+         "biome where their nests grow, when their bees would be out. Any one spot gets one at most every 1 to 2 days.", "Swarms"),
+    text("$(bold)Your garden decides who comes.$() The more of a bee's flowers grow near a tree (up to 8 count), the likelier "
+         "its swarm is there. A Thriving Mystical Agriculture farm draws Meadow and Bloom Bees; a Moonpetal patch draws Moon "
+         "Bees.", "Drawing a Swarm"),
+    text("A swarm holds three bees.$(li)An empty $(item)Bee Cage$() takes one.$(li)An empty hive within 4 blocks takes in "
+         "all that are left.$(li)Breaking the swarm lets the bees out, angry at you.", "Catching One"),
+    text("Swarm bees have one gene a step higher than nest bees. One swarm in 20 carries a rare look-alike, and a Moon Bee "
+         "swarm leaves a Moonpetal or two behind.$(br2)How often swarms come is in the config, in the wild bees section.",
+         "Worth Chasing"),
+])
+
+# ---------------------------------------------------------------- Rare combinations
+entry("combos", "about", "Rare Combinations", MB + "mister", 0, [
+    text("Some bees, kept together in the right way, bring home things no bee makes alone, and those things lead into "
+         "Mystical Agriculture, Iron's Spells and the deep dark.$(br2)The extra item comes with the bee's normal comb, as it "
+         "comes home to its hive.", "Bees Together"),
+])
+entry("combos", "steam", "Steam Garden", MB + "mist_pollen", 1, [
+    text("A hot bee (Cinder or Ember) and a cold bee (Rime or Frost) feud, unless a $(bold)steaming pot$() (a water cauldron "
+         "on a lit campfire) stands within 5 blocks of both their hives. Then both visit the steam, and about 1 trip in 5 "
+         "they bring home Mist Pollen.", "Steam Garden"),
+    spot(MB + "mister", "Load it with Mist Pollen by hand or with a hopper (it holds 64). While it has pollen, every crop in the "
+         "5x5 around it, one block up or down, stays $(bold)Thriving$() with no bees needed. One pollen lasts 5 minutes. "
+         "Right-click with an empty hand to take the pollen back out.", "The Mister", link=False),
+    spot(MB + "calm_hive_upgrade", "Mist Pollen also makes the Calm Hive upgrade (see " + L("bees/neighbours", "Neighbours") + ").",
+         "Calm Hives", link=False),
+])
+entry("combos", "storm", "Storm-Fed Field", MB + "charged_pollen", 2, [
+    text("In a thunderstorm, every Thriving crop within 8 blocks of a working Thunder Bee hive grows a stage every minute, and "
+         "hybrid seeds turn up there three times as often.$(br2)About one minute in four, a harmless bolt (no fire, no "
+         "damage) strikes one of those crops and leaves Charged Pollen.", "Storm-Fed Field"),
+    spot(MB + "charged_pollen", "Used on a Mystical Agriculture $(item)Growth Accelerator$(), it makes it work twice as fast for "
+         "one in-game day. Using another starts the day over.", "Charged Accelerators", link=False),
+])
+entry("combos", "graveyard", "Moonlit Graveyard", MB + "ghost_comb", 3, [
+    text("On full-moon nights, Grave Bees and Moon Bees whose hives are within 8 blocks of each other sometimes bring home "
+         "Ghost Comb (about 1 trip in 4).", "Moonlit Graveyard"),
+    centrifuge("Ghost Comb", MB + "ghost_comb", MB + "ectoplasm", "1 or 2 soul sand, Soulium Dust about 2 times in 5, "
+               "Ectoplasm about 1 time in 3, plus Soul Wax and honey."),
+    spot(MB + "ectoplasm", "Right-click it onto a Mystical Agriculture $(item)Soul Jar$() that already holds souls (or use it "
+         "with the jar in your other hand) to add one soul of that kind. It never fills past the jar's limit.", "Ectoplasm", link=False),
+])
+entry("combos", "grove", "Silent Grove", MB + "hush_comb", 4, [
+    text("An Echo Bee hive and a Moon Bee hive within 8 blocks of each other, with $(bold)no other hive$() that close, make a "
+         "silent grove. Their bees sometimes bring home Hush Comb (about 1 trip in 5).", "Silent Grove"),
+    centrifuge("Hush Comb", MB + "hush_comb", MB + "hush_pollen", "1 or 2 sculk, Hush Pollen about 1 time in 3 and an Echo Shard "
+               "about 1 time in 7, plus honey and wax."),
+    spot(MB + "muffling_charm", "Worn in a charm slot or just carried, your steps and actions don't set off sculk sensors or "
+         "shriekers. Made for ancient cities and the Otherside. A warden within 8 blocks still hears you.", "Muffling Charm", link=False),
+    spot(MB + "hush_pollen", "With Iron's Spells it counts toward eldritch runes.", "Hush Pollen", link=False),
 ])
 
 # ---------------------------------------------------------------- Stormforged

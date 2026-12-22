@@ -44,6 +44,9 @@ public class SwarmBlockEntity extends BlockEntity {
 
     public int left() { return bees.size(); }
 
+    /** Ticks until the swarm flies off. */
+    public long ticksLeft(long now) { return Math.max(0, born + SwarmRules.LIFETIME - now); }
+
     public void fill(String speciesId, List<CompoundTag> saved, long now) {
         species = speciesId;
         bees.clear();
@@ -64,7 +67,7 @@ public class SwarmBlockEntity extends BlockEntity {
     }
 
     /** An empty hive within 4 blocks takes in every bee left. */
-    void tryHive(ServerLevel level, BlockPos pos) {
+    public void tryHive(ServerLevel level, BlockPos pos) {
         int r = SwarmRules.HIVE_REACH;
         for (BlockPos p : BlockPos.betweenClosed(pos.offset(-r, -r, -r), pos.offset(r, r, r))) {
             if (!(level.getBlockEntity(p) instanceof BeehiveBlockEntity hive) || !hive.isEmpty()) continue;

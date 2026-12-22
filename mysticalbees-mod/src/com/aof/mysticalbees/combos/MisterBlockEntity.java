@@ -36,6 +36,9 @@ public class MisterBlockEntity extends BlockEntity {
 
     public int stored() { return pollen; }
 
+    /** Ticks of misting left, counting the pollen in use and the pollen stored. */
+    public long ticksLeft() { return left + (long) pollen * ComboRules.MISTER_TICKS_PER_POLLEN; }
+
     /** Takes up to {@code count} Mist Pollen; returns how many fit. {@code simulate} changes nothing. */
     public int add(int count, boolean simulate) {
         int took = Math.max(0, Math.min(count, ComboRules.MISTER_CAP - pollen));
@@ -64,7 +67,7 @@ public class MisterBlockEntity extends BlockEntity {
     }
 
     /** Keeps every tended crop in the patch Thriving a little longer. */
-    void renew(ServerLevel level, BlockPos pos) {
+    public void renew(ServerLevel level, BlockPos pos) {
         GardenData garden = GardenData.get(level);
         long now = level.getGameTime();
         int r = ComboRules.MISTER_REACH;

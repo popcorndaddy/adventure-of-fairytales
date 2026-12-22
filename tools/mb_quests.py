@@ -204,6 +204,38 @@ out += ['\t\t{', f'\t\t\tdependencies: ["{nest_ids["cinder"]}"]', f'\t\t\tdescri
         '\t\t\t\t{', f'\t\t\t\t\tid: "{nid()}"', '\t\t\t\t\ttype: "xp"', '\t\t\t\t\txp: 120', '\t\t\t\t}', '\t\t\t]',
         '\t\t\ttasks: [{', '\t\t\t\tconsume_items: false', '\t\t\t\tcount: 1L', f'\t\t\t\tid: "{nid()}"', f'\t\t\t\titem: "{MB}ember_comb"', '\t\t\t\ttype: "item"', '\t\t\t}]',
         '\t\t\ttitle: "Born of Lava"', '\t\t\tx: 6.0d', '\t\t\ty: -4.5d', '\t\t\tshape: "circle"', '\t\t}']
+# Batch 3 (22 Dec 2026), drawn after batch 2's ids so none of those move: the Moon Nest in the nest row, the Frost Bee
+# after the Rime Nest, and a row for the rare combinations.
+def item_quest(title, desc, icon, task, count, reward, rcount, xp, x, y, dep=None):
+    q = ['\t\t{'] + ([f'\t\t\tdependencies: ["{dep}"]'] if dep else []) + [
+         f'\t\t\tdescription: ["{esc(desc)}"]', f'\t\t\ticon: "{icon}"', f'\t\t\tid: "{nid()}"',
+         '\t\t\trewards: [',
+         '\t\t\t\t{', f'\t\t\t\t\tcount: {rcount}', f'\t\t\t\t\tid: "{nid()}"', f'\t\t\t\t\titem: "{reward}"', '\t\t\t\t\ttype: "item"', '\t\t\t\t}',
+         '\t\t\t\t{', f'\t\t\t\t\tid: "{nid()}"', '\t\t\t\t\ttype: "xp"', f'\t\t\t\t\txp: {xp}', '\t\t\t\t}', '\t\t\t]',
+         '\t\t\ttasks: [{', '\t\t\t\tconsume_items: false', f'\t\t\t\tcount: {count}L', f'\t\t\t\tid: "{nid()}"', f'\t\t\t\titem: "{task}"', '\t\t\t\ttype: "item"', '\t\t\t}]',
+         f'\t\t\ttitle: "{esc(title)}"', f'\t\t\tx: {x:.1f}d', f'\t\t\ty: {y:.1f}d', '\t\t\tshape: "circle"', '\t\t}']
+    return q
+qid = nid(); nest_ids["moon"] = qid
+desc = "Moon Nests are geodes high on mountain peaks and slopes, from y 120 up. Their bees only come out at night. Look at one up close to finish this quest."
+out += ['\t\t{', f'\t\t\tdescription: ["{esc(desc)}"]', f'\t\t\ticon: "{MB}moon_nest"', f'\t\t\tid: "{qid}"',
+        '\t\t\trewards: [',
+        '\t\t\t\t{', '\t\t\t\t\tcount: 2', f'\t\t\t\t\tid: "{nid()}"', '\t\t\t\t\titem: "productivebees:bee_cage"', '\t\t\t\t\ttype: "item"', '\t\t\t\t}',
+        '\t\t\t\t{', f'\t\t\t\t\tid: "{nid()}"', '\t\t\t\t\ttype: "xp"', '\t\t\t\t\txp: 80', '\t\t\t\t}', '\t\t\t]',
+        '\t\t\ttasks: [{', f'\t\t\t\tid: "{nid()}"', '\t\t\t\tobserve_type: 0', '\t\t\t\ttimer: 0L', '\t\t\t\ttitle: "Find a Moon Nest"',
+        f'\t\t\t\tto_observe: "{MB}moon_nest"', '\t\t\t\ttype: "observation"', '\t\t\t}]',
+        '\t\t\ttitle: "Find a Moon Nest"', '\t\t\tx: 10.5d', '\t\t\ty: -3.0d', '\t\t\tshape: "circle"', '\t\t}']
+out += item_quest("Something Colder", "Keep Rime Bees in a hive in the Twilight Forest's snowy forest or glacier, or in Aquamirae's Ice Maze. "
+                  "One may come back as a Frost Bee, whose hive slows hostile mobs. Collect a Frost Comb.",
+                  MB + "frost_comb", MB + "frost_comb", 1, "productivebees:honey_treat", 8, 150, 3.0, -4.5, nest_ids["rime"])
+out += item_quest("A Steam Garden", "Put a water cauldron on a lit campfire within 5 blocks of a hot hive and a cold hive. "
+                  "Their feud ends, and their bees bring home Mist Pollen. Load it into a Mister to keep crops Thriving.",
+                  MB + "mist_pollen", MB + "mist_pollen", 4, MA + "prudentium_essence", 16, 200, 6.0, -6.0, nest_ids["cinder"])
+out += item_quest("Under a Full Moon", "Keep Grave Bees and Moon Bees with their hives within 8 blocks of each other. On full-moon "
+                  "nights they bring home Ghost Comb, which spins into Soulium Dust and Ectoplasm.",
+                  MB + "ghost_comb", MB + "ghost_comb", 1, MA + "soulium_dust", 8, 250, 7.5, -6.0, nest_ids["grave"])
+out += item_quest("The Silent Grove", "Keep an Echo Bee hive and a Moon Bee hive within 8 blocks of each other, with no other hive "
+                  "that close. Their bees bring home Hush Comb, the start of the Muffling Charm.",
+                  MB + "hush_comb", MB + "hush_comb", 1, "minecraft:sculk_sensor", 2, 250, 9.0, -6.0, nest_ids["echo"])
 out += ['\t]', '\tsubtitle: ["Mystical Bees, from the first pollen to the storm."]', '\ttitle: "Storm and Pollen"', '}']
 open(os.path.join(CH, FN + '.snbt'), 'w').write('\n'.join(out) + '\n')
 print(len(LIVE) + 13, 'quests ->', FN)

@@ -30,13 +30,19 @@ public class EctoplasmItem extends MysticalBees.TipItem {
 
     /** Pours one Ectoplasm into the jar. False (and nothing changes) for anything but a Soul Jar with room. */
     public static boolean pour(ItemStack jar, ItemStack ecto, Player player) {
-        if (jar.isEmpty() || ecto.isEmpty() || !SOUL_JAR.equals(ForgeRegistries.ITEMS.getKey(jar.getItem()))) return false;
+        if (ecto.isEmpty() || !addSoul(jar)) return false;
+        if (!player.getAbilities().instabuild) ecto.shrink(1);
+        player.level().playSound(player, player.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.PLAYERS, 0.8F, 1.1F);
+        return true;
+    }
+
+    /** Adds one Ectoplasm's soul to a Soul Jar that already holds souls; false (and no change) for anything else. */
+    public static boolean addSoul(ItemStack jar) {
+        if (jar.isEmpty() || !SOUL_JAR.equals(ForgeRegistries.ITEMS.getKey(jar.getItem()))) return false;
         MobSoulType type = MobSoulUtils.getType(jar);
         double add = ComboRules.ectoplasmAdds(type != null, MobSoulUtils.getSouls(jar), type == null ? 0 : type.getSoulRequirement());
         if (add <= 0) return false;
         MobSoulUtils.addSoulsToJar(jar, type, add);
-        if (!player.getAbilities().instabuild) ecto.shrink(1);
-        player.level().playSound(player, player.blockPosition(), SoundEvents.SOUL_ESCAPE, SoundSource.PLAYERS, 0.8F, 1.1F);
         return true;
     }
 

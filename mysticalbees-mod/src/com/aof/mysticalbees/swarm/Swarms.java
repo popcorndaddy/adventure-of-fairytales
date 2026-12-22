@@ -93,7 +93,7 @@ public final class Swarms {
     }
 
     /** The air block just under the lowest leaves of a natural tree top at this column, with open sky above it. */
-    static BlockPos spotUnderCanopy(ServerLevel level, int x, int z) {
+    public static BlockPos spotUnderCanopy(ServerLevel level, int x, int z) {
         if (!level.hasChunk(x >> 4, z >> 4)) return null;
         int top = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z) - 1;
         BlockPos p = new BlockPos(x, top, z);
@@ -166,7 +166,7 @@ public final class Swarms {
     }
 
     /** A swarm bee: a fresh bee of the species with one gene a step higher, saved whole. */
-    static CompoundTag newBee(ServerLevel level, String species, BlockPos at, boolean lookalike) {
+    public static CompoundTag newBee(ServerLevel level, String species, BlockPos at, boolean lookalike) {
         var type = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation("mysticalbees", species));
         if (type == null || !(type.create(level) instanceof MysticalBee bee)) return null;
         bee.moveTo(at.getX() + 0.5, at.getY() + 0.3, at.getZ() + 0.5);
@@ -188,7 +188,7 @@ public final class Swarms {
         return t;
     }
 
-    static boolean place(ServerLevel level, BlockPos spot, String speciesId, List<CompoundTag> bees) {
+    public static boolean place(ServerLevel level, BlockPos spot, String speciesId, List<CompoundTag> bees) {
         if (!level.setBlock(spot, SWARM.get().defaultBlockState(), 3)) return false;
         if (!(level.getBlockEntity(spot) instanceof SwarmBlockEntity s)) return false;
         s.fill(speciesId, bees, level.getGameTime());

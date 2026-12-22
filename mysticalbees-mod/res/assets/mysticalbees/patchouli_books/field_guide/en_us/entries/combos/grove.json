@@ -1,0 +1,35 @@
+{
+ "name": "Silent Grove",
+ "icon": "mysticalbees:hush_comb",
+ "category": "mysticalbees:combos",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "An Echo Bee hive and a Moon Bee hive within 8 blocks of each other, with $(bold)no other hive$() that close, make a silent grove. Their bees sometimes bring home Hush Comb (about 1 trip in 5).",
+   "title": "Silent Grove"
+  },
+  {
+   "type": "mysticalbees:centrifuge",
+   "header": "Hush Comb",
+   "input": "mysticalbees:hush_comb",
+   "output": "mysticalbees:hush_pollen",
+   "extra": "productivebees:wax",
+   "text": "1 or 2 sculk, Hush Pollen about 1 time in 3 and an Echo Shard about 1 time in 7, plus honey and wax."
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:muffling_charm",
+   "text": "Worn in a charm slot or just carried, your steps and actions don't set off sculk sensors or shriekers. Made for ancient cities and the Otherside. A warden within 8 blocks still hears you.",
+   "link_recipe": false,
+   "title": "Muffling Charm"
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:hush_pollen",
+   "text": "With Iron's Spells it counts toward eldritch runes.",
+   "link_recipe": false,
+   "title": "Hush Pollen"
+  }
+ ]
+}

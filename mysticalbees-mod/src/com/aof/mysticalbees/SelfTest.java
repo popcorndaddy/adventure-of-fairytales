@@ -97,6 +97,8 @@ public final class SelfTest {
             step("Rime and Frost Bees", () -> rimeAndFrost(origin));
             step("Moon Bee and Moonpetal", () -> moonBee(origin));
             step("Neighbours, feuds and Unhappy", () -> relations(origin));
+            step("Rare combinations", () -> combos(origin));
+            step("Wild swarms", () -> swarms(origin));
             step("Rare look-alike bees", () -> easterEggs(origin));
             step("Climate blocks near a hive", () -> climateBlocks(origin));
             step("Moonsilver Bee", this::moonsilverBee);
@@ -498,6 +500,128 @@ public final class SelfTest {
         check(com.aof.mysticalbees.species.Relations.stingDamage(ember.getHealth()) <= 1F
                         && com.aof.mysticalbees.species.Relations.stingDamage(2F) == 0F,
                 "A feud's sting does at most 1 damage and never takes a bee below 2 health", "it could");
+    }
+
+    /** A bee of this type at its hive (its home set through a save, as a bee coming out of the hive has it). */
+    private com.aof.mysticalbees.species.MysticalBee beeAt(net.minecraft.world.entity.EntityType<com.aof.mysticalbees.species.MysticalBee> type, BlockPos hive) {
+        var b = type.create(level);
+        if (b == null) return null;
+        b.moveTo(hive.getX() + 0.5, hive.getY() + 1, hive.getZ() + 0.5, 0, 0);
+        net.minecraft.nbt.CompoundTag t = new net.minecraft.nbt.CompoundTag();
+        b.addAdditionalSaveData(t);
+        t.put("HivePos", net.minecraft.nbt.NbtUtils.writeBlockPos(hive));
+        b.readAdditionalSaveData(t);
+        level.addFreshEntity(b);
+        spawned.add(b);
+        return b;
+    }
+
+    private void combos(BlockPos origin) {
+        com.aof.mysticalbees.combos.Combos.alwaysForTest = true;
+        try {
+            // steam garden: an Ember hive and a Frost hive with a steaming pot between them
+            BlockPos hot = origin.above(46), cold = hot.east(4), pot = hot.east(2).above(2);
+            set(hot, Blocks.BEEHIVE.defaultBlockState());
+            set(cold, Blocks.BEEHIVE.defaultBlockState());
+            set(pot.below(), Blocks.CAMPFIRE.defaultBlockState());
+            set(pot, Blocks.WATER_CAULDRON.defaultBlockState());
+            var ember = beeAt(com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get(), hot);
+            beeAt(com.aof.mysticalbees.species.SpeciesItems.FROST_BEE.get(), cold);
+            if (ember == null) { bad("An Ember Bee can be made"); return; }
+            var extras = com.aof.mysticalbees.combos.Combos.extras(level, ember);
+            check(extras.stream().anyMatch(st -> st.is(com.aof.mysticalbees.species.SpeciesItems.MIST_POLLEN.get())),
+                    "An Ember Bee sharing a steaming pot with a Frost hive brings home Mist Pollen", "it brought " + extras);
+            // silent grove: an Echo hive and a Moon hive alone together
+            BlockPos echo = origin.above(54).east(30), moon = echo.east(5);
+            set(echo, Blocks.BEEHIVE.defaultBlockState());
+            set(moon, Blocks.BEEHIVE.defaultBlockState());
+            var echoBee = beeAt(com.aof.mysticalbees.species.SpeciesItems.ECHO_BEE.get(), echo);
+            beeAt(com.aof.mysticalbees.species.SpeciesItems.MOON_BEE.get(), moon);
+            if (echoBee != null) {
+                var hush = com.aof.mysticalbees.combos.Combos.extras(level, echoBee);
+                check(hush.stream().anyMatch(st -> st.is(com.aof.mysticalbees.species.SpeciesItems.HUSH_COMB.get())),
+                        "An Echo hive and a Moon hive alone together give Hush Comb", "it brought " + hush);
+            } else bad("An Echo Bee can be made");
+            // the Mister keeps the crop beside it Thriving while it has pollen
+            BlockPos ground = origin.above(46).south(12);
+            var cropBlock = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new ResourceLocation("mysticalagriculture", "inferium_crop"));
+            set(ground, Blocks.FARMLAND.defaultBlockState());
+            set(ground.above(), cropBlock.defaultBlockState());
+            set(ground.east(), Blocks.STONE.defaultBlockState());
+            BlockPos misterPos = ground.east().above();
+            set(misterPos, com.aof.mysticalbees.species.SpeciesItems.MISTER.get().defaultBlockState());
+            if (level.getBlockEntity(misterPos) instanceof com.aof.mysticalbees.combos.MisterBlockEntity m) {
+                check(m.add(70, false) == com.aof.mysticalbees.combos.ComboRules.MISTER_CAP, "The Mister holds 64 Mist Pollen and no more", "it took more or less");
+                com.aof.mysticalbees.combos.MisterBlockEntity.tick(level, misterPos, level.getBlockState(misterPos), m);
+                check(level.getBlockState(misterPos).getValue(com.aof.mysticalbees.combos.MisterBlock.MISTING) && m.stored() == 63,
+                        "A loaded Mister starts misting and uses one pollen", "stored " + m.stored());
+                m.renew(level, misterPos);
+                check(com.aof.mysticalbees.garden.GardenData.get(level).thriving(ground.above(), level.getGameTime()),
+                        "A crop next to a misting Mister is Thriving with no bees", "it isn't");
+                check(m.takeAll() == 63 && m.stored() == 0, "An empty hand takes the stored pollen back out", "it didn't");
+            } else bad("The Mister has its block entity");
+            // Ectoplasm on a Soul Jar
+            var jarItem = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation("mysticalagriculture", "soul_jar"));
+            var zombie = com.blakebr0.mysticalagriculture.api.MysticalAgricultureAPI.getMobSoulTypeRegistry()
+                    .getMobSoulTypeById(new ResourceLocation("mysticalagriculture", "zombie"));
+            if (jarItem != null && zombie != null) {
+                ItemStack jar = new ItemStack(jarItem);
+                check(!com.aof.mysticalbees.combos.EctoplasmItem.addSoul(jar), "Ectoplasm does nothing to an empty Soul Jar", "it filled it");
+                jar.setTag(com.blakebr0.mysticalagriculture.api.util.MobSoulUtils.makeTag(zombie, 1));
+                double before = com.blakebr0.mysticalagriculture.api.util.MobSoulUtils.getSouls(jar);
+                check(com.aof.mysticalbees.combos.EctoplasmItem.addSoul(jar)
+                                && com.blakebr0.mysticalagriculture.api.util.MobSoulUtils.getSouls(jar) == before + 1,
+                        "Ectoplasm adds one zombie soul to a jar of zombie souls", "souls " + com.blakebr0.mysticalagriculture.api.util.MobSoulUtils.getSouls(jar));
+                jar.setTag(com.blakebr0.mysticalagriculture.api.util.MobSoulUtils.makeTag(zombie, zombie.getSoulRequirement()));
+                check(!com.aof.mysticalbees.combos.EctoplasmItem.addSoul(jar), "Ectoplasm never fills a jar past its limit", "it did");
+            } else bad("Mystical Agriculture's Soul Jar and zombie souls are there");
+            // Charged Pollen on a Growth Accelerator
+            BlockPos acc = origin.above(46).south(16);
+            var accBlock = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new ResourceLocation("mysticalagriculture", "inferium_growth_accelerator"));
+            set(acc, accBlock.defaultBlockState());
+            var charged = com.aof.mysticalbees.combos.ChargedAccelerators.get(level);
+            charged.charge(acc, level.getGameTime());
+            check(charged.charged(acc, level.getGameTime() + 23999) && !charged.charged(acc, level.getGameTime() + 24000),
+                    "Charged Pollen doubles a Growth Accelerator for one in-game day", "the charge lasts the wrong time");
+            check(com.aof.mysticalbees.combos.ComboRules.acceleratorReach(net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(accBlock).toString()) == 12,
+                    "The Inferium Growth Accelerator is known by its id", "its id didn't match");
+            check(level.isThundering() || !com.aof.mysticalbees.combos.StormField.inField(level, ground.above()),
+                    "No storm field without a thunderstorm", "there was one");
+        } finally {
+            com.aof.mysticalbees.combos.Combos.alwaysForTest = false;
+        }
+    }
+
+    private void swarms(BlockPos origin) {
+        // a lone natural leaf block high up with open sky, as a tree top
+        BlockPos leaf = origin.above(70).west(30);
+        set(leaf, Blocks.OAK_LEAVES.defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, false)
+                .setValue(net.minecraft.world.level.block.LeavesBlock.DISTANCE, 1));
+        BlockPos spot = com.aof.mysticalbees.swarm.Swarms.spotUnderCanopy(level, leaf.getX(), leaf.getZ());
+        check(leaf.below().equals(spot), "A swarm hangs just under natural leaves with open sky", "spot was " + spot);
+        set(leaf.above(), Blocks.OAK_LEAVES.defaultBlockState());   // player-placed leaves on top: not a wild tree any more
+        check(com.aof.mysticalbees.swarm.Swarms.spotUnderCanopy(level, leaf.getX(), leaf.getZ()) == null,
+                "No swarm under placed leaves", "it found a spot");
+        set(leaf.above(), Blocks.AIR.defaultBlockState());
+        java.util.List<net.minecraft.nbt.CompoundTag> bees = new java.util.ArrayList<>();
+        for (int i = 0; i < 3; i++) bees.add(com.aof.mysticalbees.swarm.Swarms.newBee(level, "moon_bee", leaf.below(), i == 0));
+        check(bees.stream().allMatch(java.util.Objects::nonNull), "Swarm bees can be made", "one was missing");
+        if (!com.aof.mysticalbees.swarm.Swarms.place(level, leaf.below(), "mysticalbees:moon_bee", bees)
+                || !(level.getBlockEntity(leaf.below()) instanceof com.aof.mysticalbees.swarm.SwarmBlockEntity s)) {
+            bad("A swarm can be hung"); return;
+        }
+        placed.add(leaf.below());
+        check(s.left() == 3, "A swarm holds three bees", "it holds " + s.left());
+        BlockPos hive = leaf.below().below(3);
+        set(hive, Blocks.BEEHIVE.defaultBlockState());
+        s.tryHive(level, leaf.below());
+        boolean moved = level.getBlockEntity(hive) instanceof net.minecraft.world.level.block.entity.BeehiveBlockEntity h && h.getOccupantCount() == 3;
+        check(moved && !level.getBlockState(leaf.below()).is(com.aof.mysticalbees.swarm.Swarms.SWARM.get()),
+                "An empty hive within 4 blocks takes in the whole swarm", "the hive has the bees: " + moved);
+        var petals = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(leaf).inflate(3),
+                e -> e.getItem().is(com.aof.mysticalbees.species.SpeciesItems.MOONPETAL_ITEM.get()));
+        check(!petals.isEmpty(), "A Moon Bee swarm leaves Moonpetals behind", "none dropped");
+        petals.forEach(net.minecraft.world.entity.Entity::discard);
     }
 
     private void batchOneNests(BlockPos origin) {

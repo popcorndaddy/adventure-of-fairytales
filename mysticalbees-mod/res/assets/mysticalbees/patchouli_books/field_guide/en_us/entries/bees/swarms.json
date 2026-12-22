@@ -1,0 +1,28 @@
+{
+ "name": "Swarms",
+ "icon": "mysticalbees:moonpetal",
+ "category": "mysticalbees:bees",
+ "sortnum": 18,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Now and then a swarm of wild bees hangs under a tree's leaves near you: a clump of wax with bees crawling on it. It stays about ten minutes, then flies off.$(br2)Swarms come to trees with natural leaves and open sky, in a biome where their nests grow, when their bees would be out. Any one spot gets one at most every 1 to 2 days.",
+   "title": "Swarms"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Your garden decides who comes.$() The more of a bee's flowers grow near a tree (up to 8 count), the likelier its swarm is there. A Thriving Mystical Agriculture farm draws Meadow and Bloom Bees; a Moonpetal patch draws Moon Bees.",
+   "title": "Drawing a Swarm"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "A swarm holds three bees.$(li)An empty $(item)Bee Cage$() takes one.$(li)An empty hive within 4 blocks takes in all that are left.$(li)Breaking the swarm lets the bees out, angry at you.",
+   "title": "Catching One"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Swarm bees have one gene a step higher than nest bees. One swarm in 20 carries a rare look-alike, and a Moon Bee swarm leaves a Moonpetal or two behind.$(br2)How often swarms come is in the config, in the wild bees section.",
+   "title": "Worth Chasing"
+  }
+ ]
+}

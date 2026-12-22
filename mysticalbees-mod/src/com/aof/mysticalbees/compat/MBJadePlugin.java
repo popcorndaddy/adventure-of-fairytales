@@ -25,6 +25,68 @@ public class MBJadePlugin implements IWailaPlugin {
         reg.registerBlockComponent(Provider.INSTANCE, net.minecraft.world.level.block.StemBlock.class);
         // Productive Bees' own Jade lines already show genes and nest contents; ours add what the species does.
         reg.registerEntityComponent(BeeProvider.INSTANCE, com.aof.mysticalbees.species.MysticalBee.class);
+        reg.registerBlockComponent(MisterProvider.INSTANCE, com.aof.mysticalbees.combos.MisterBlock.class);
+        reg.registerBlockComponent(SwarmProvider.INSTANCE, com.aof.mysticalbees.swarm.SwarmBlock.class);
+    }
+
+    @Override
+    public void register(snownee.jade.api.IWailaCommonRegistration reg) {
+        reg.registerBlockDataProvider(MisterProvider.INSTANCE, com.aof.mysticalbees.combos.MisterBlockEntity.class);
+        reg.registerBlockDataProvider(SwarmProvider.INSTANCE, com.aof.mysticalbees.swarm.SwarmBlockEntity.class);
+    }
+
+    /** The Mister: how much Mist Pollen it holds and how long it keeps its patch Thriving. */
+    public enum MisterProvider implements IBlockComponentProvider, snownee.jade.api.IServerDataProvider<BlockAccessor> {
+        INSTANCE;
+        private static final ResourceLocation UID = new ResourceLocation(MysticalBees.MODID, "mister");
+
+        @Override
+        public ResourceLocation getUid() { return UID; }
+
+        @Override
+        public void appendServerData(net.minecraft.nbt.CompoundTag data, BlockAccessor acc) {
+            if (acc.getBlockEntity() instanceof com.aof.mysticalbees.combos.MisterBlockEntity m) {
+                data.putInt("MistPollen", m.stored());
+                data.putLong("MistLeft", m.ticksLeft());
+            }
+        }
+
+        @Override
+        public void appendTooltip(ITooltip tip, BlockAccessor acc, IPluginConfig cfg) {
+            var d = acc.getServerData();
+            if (!d.contains("MistLeft")) return;
+            long left = d.getLong("MistLeft");
+            tip.add(left > 0
+                    ? Component.translatable("jade.mysticalbees.mister", d.getInt("MistPollen"), minutes(left)).withStyle(ChatFormatting.AQUA)
+                    : Component.translatable("jade.mysticalbees.mister_empty").withStyle(ChatFormatting.GRAY));
+        }
+    }
+
+    /** A swarm: whose it is, how many bees are left and when it flies off. */
+    public enum SwarmProvider implements IBlockComponentProvider, snownee.jade.api.IServerDataProvider<BlockAccessor> {
+        INSTANCE;
+        private static final ResourceLocation UID = new ResourceLocation(MysticalBees.MODID, "swarm");
+
+        @Override
+        public ResourceLocation getUid() { return UID; }
+
+        @Override
+        public void appendServerData(net.minecraft.nbt.CompoundTag data, BlockAccessor acc) {
+            if (acc.getBlockEntity() instanceof com.aof.mysticalbees.swarm.SwarmBlockEntity s) {
+                data.putString("SwarmOf", s.species());
+                data.putInt("SwarmBees", s.left());
+                data.putLong("SwarmLeft", s.ticksLeft(acc.getLevel().getGameTime()));
+            }
+        }
+
+        @Override
+        public void appendTooltip(ITooltip tip, BlockAccessor acc, IPluginConfig cfg) {
+            var d = acc.getServerData();
+            if (!d.contains("SwarmOf")) return;
+            ResourceLocation of = new ResourceLocation(d.getString("SwarmOf"));
+            tip.add(Component.translatable("jade.mysticalbees.swarm", Component.translatable("entity." + of.getNamespace() + "." + of.getPath()), d.getInt("SwarmBees"),
+                    minutes(d.getLong("SwarmLeft"))).withStyle(ChatFormatting.YELLOW));
+        }
     }
 
     /** One plain line per species from the language file ("jade.mysticalbees.bee.<species path>"); client-side only. */

@@ -281,5 +281,10 @@
  "tooltip.mysticalbees.muffling_charm": "Worn in a charm slot or just carried, your steps and actions don't set off sculk sensors or shriekers. A warden within 8 blocks still hears you.",
  "block.mysticalbees.mister": "Mister",
  "tooltip.mysticalbees.mister": "Right-click with Mist Pollen to load it (it holds 64), or feed it with a hopper. While it has pollen, every crop in the 5x5 around it stays Thriving. One pollen lasts 5 minutes. Right-click with an empty hand to take the pollen back out.",
- "block.mysticalbees.swarm": "Bee Swarm"
+ "block.mysticalbees.swarm": "Bee Swarm",
+ "jade.mysticalbees.mister": "%s Mist Pollen; keeps its 5x5 Thriving about %s more min",
+ "jade.mysticalbees.mister_empty": "Empty: load it with Mist Pollen",
+ "jade.mysticalbees.swarm": "%s swarm: %s bees left, flies off in about %s min",
+ "config.jade.plugin_mysticalbees.mister": "Mystical Bees: Mister",
+ "config.jade.plugin_mysticalbees.swarm": "Mystical Bees: swarms"
 }

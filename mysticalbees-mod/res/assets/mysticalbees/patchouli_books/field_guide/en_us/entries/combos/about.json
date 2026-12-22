@@ -1,0 +1,13 @@
+{
+ "name": "Rare Combinations",
+ "icon": "mysticalbees:mister",
+ "category": "mysticalbees:combos",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Some bees, kept together in the right way, bring home things no bee makes alone, and those things lead into Mystical Agriculture, Iron's Spells and the deep dark.$(br2)The extra item comes with the bee's normal comb, as it comes home to its hive.",
+   "title": "Bees Together"
+  }
+ ]
+}
