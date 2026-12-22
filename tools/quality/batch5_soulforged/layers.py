@@ -38,7 +38,7 @@ CHEST = {
               "...oddeooeddo...", "....odcddcdo....", "....obobbobo....", ".....oooooo....."],
 }
 
-def build(chest='gem'):
+def build(chest='skull'):
     l1 = convert('stormforged_layer_1.png'); l2 = convert('stormforged_layer_2.png')
     inv = {v: k for k, v in PAL.items()}
     p1 = l1.load()
