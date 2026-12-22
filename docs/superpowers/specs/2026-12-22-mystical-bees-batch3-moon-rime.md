@@ -145,4 +145,7 @@ genes) with a deeper version. **Answer (22 Dec): "Keep, deeper form".**
    rise through it every few seconds). Muffling Charm: the sleeping face read as a smile; of a wrapped bell and fading
    rings the owner chose "Fading rings". Effects (Moon Pollen glints, Mist Pollen steam, Hush Pollen pulse, Frost
    Essence motes, Ectoplasm souls, charm rings): "Add them".
+   **Moonpetal (22 Dec, `batch3_flowers_art.py`):** first star bloom "a little long and ... kind of starfish like";
+   redrawn with five short rounded petals, and a half-open stage so it opens at sunset and closes at sunrise in two
+   steps (owner asked "is there a closing animation too?"): "Looks right".
 7. Rare look-alikes for Moon and Rime, if the owner wants more.
