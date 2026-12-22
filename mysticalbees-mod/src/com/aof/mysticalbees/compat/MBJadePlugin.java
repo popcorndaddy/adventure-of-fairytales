@@ -42,20 +42,29 @@ public class MBJadePlugin implements IWailaPlugin {
             if (net.minecraft.locale.Language.getInstance().has(key)) {
                 tip.add(Component.translatable(key).withStyle(ChatFormatting.GOLD));
             }
-            // climate comfort and its reason (bible: "the reason is shown on sight"); the liked climate is synced
+            // comfort and every reason for it (bible: "the reason is shown on sight"); the server's answer is synced
             var likes = bee.likedClimate();
-            if (likes == null && bee.likesAnywhere())
+            var mood = bee.mood();
+            if (likes == null && bee.likesAnywhere() && mood.problems().isEmpty())
                 tip.add(Component.translatable("jade.mysticalbees.comfort.anywhere").withStyle(ChatFormatting.GREEN));
-            if (likes != null) {
-                var comfort = bee.comfort();
+            else {
                 String here = bee.climateHere().name().toLowerCase(java.util.Locale.ROOT);
                 var hereC = Component.translatable("jade.mysticalbees.climate." + here);
-                var likesC = Component.translatable("jade.mysticalbees.climate." + likes.name().toLowerCase(java.util.Locale.ROOT));
-                switch (comfort) {
+                var likesC = likes == null ? hereC : Component.translatable("jade.mysticalbees.climate." + likes.name().toLowerCase(java.util.Locale.ROOT));
+                switch (mood.comfort()) {
                     case CONTENT -> tip.add(Component.translatable("jade.mysticalbees.comfort.content").withStyle(ChatFormatting.GREEN));
                     case EASED -> tip.add(Component.translatable("jade.mysticalbees.comfort.eased", hereC, likesC).withStyle(ChatFormatting.YELLOW));
-                    case UNEASY -> tip.add(Component.translatable("jade.mysticalbees.comfort.uneasy", hereC, likesC).withStyle(ChatFormatting.RED));
+                    case UNEASY -> tip.add(Component.translatable("jade.mysticalbees.comfort.uneasy").withStyle(ChatFormatting.RED));
+                    case UNHAPPY -> tip.add(Component.translatable("jade.mysticalbees.comfort.unhappy").withStyle(ChatFormatting.DARK_RED));
                 }
+                for (var p : mood.problems()) {
+                    String k = "jade.mysticalbees.problem." + p.name().toLowerCase(java.util.Locale.ROOT);
+                    tip.add(p == com.aof.mysticalbees.species.Relations.Problem.CLIMATE
+                            ? Component.translatable(k, hereC, likesC) : Component.translatable(k));
+                }
+                if (mood.calmUpgrade()) tip.add(Component.translatable("jade.mysticalbees.help.calm").withStyle(ChatFormatting.AQUA));
+                else if (mood.moonCalm() && !mood.problems().isEmpty())
+                    tip.add(Component.translatable("jade.mysticalbees.help.moon").withStyle(ChatFormatting.LIGHT_PURPLE));
             }
         }
     }

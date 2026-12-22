@@ -187,7 +187,8 @@ public class MysticalBees {
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, MBConfig.SPEC);
         MinecraftForge.EVENT_BUS.register(new ForgeEvents());
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.HiveCrops.class);
-        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.Migration.class);   // 1.4.0 test worlds: Frost to Rime
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.Migration.class);
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.HiveSurvey.class);   // 1.4.0 test worlds: Frost to Rime
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.GardenEvents.class);
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.GardenFx.class);
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormAbilities());

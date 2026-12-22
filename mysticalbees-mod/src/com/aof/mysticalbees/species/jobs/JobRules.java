@@ -71,11 +71,6 @@ public final class JobRules {
     /** How far from the hive (blocks, in every direction) a block of the bee's climate counts; the config can change it. */
     public static final int CLIMATE_BLOCK_RANGE = 3;
 
-    /** A bee in its liked band (or one whose band isn't known yet) is content; a climate block near the hive eases it. */
-    public static Comfort comfort(Band likes, Band here, boolean likedBlockNearHive) {
-        if (likes == null || likes == here) return Comfort.CONTENT;
-        return likedBlockNearHive ? Comfort.EASED : Comfort.UNEASY;
-    }
 
     /** At and above this height every biome counts as cold (thin mountain air), so peak bees are at home up there. */
     public static final int MOUNTAIN_Y = 128;

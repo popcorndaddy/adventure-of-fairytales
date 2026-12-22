@@ -96,6 +96,7 @@ public final class SelfTest {
             step("Batch 1 nests and the Frost Bloom", () -> batchOneNests(origin));
             step("Rime and Frost Bees", () -> rimeAndFrost(origin));
             step("Moon Bee and Moonpetal", () -> moonBee(origin));
+            step("Neighbours, feuds and Unhappy", () -> relations(origin));
             step("Rare look-alike bees", () -> easterEggs(origin));
             step("Climate blocks near a hive", () -> climateBlocks(origin));
             step("Moonsilver Bee", this::moonsilverBee);
@@ -455,6 +456,48 @@ public final class SelfTest {
         spawned.add(moon);
         check(moon.isFlowerBlock(petal) && moon.isFlowerBlock(Blocks.AMETHYST_CLUSTER.defaultBlockState()),
                 "Moon Bees take the Moonpetal or an amethyst cluster as their flower", "they don't");
+    }
+
+    /** Batch 3 (owner, 22 Dec): hot and cold hives feud within 5 blocks; a steaming pot settles it; Unhappy with two. */
+    private void relations(BlockPos origin) {
+        BlockPos base = origin.above(40);
+        BlockPos hot = base, cold = base.east(4);
+        set(hot, Blocks.BEEHIVE.defaultBlockState());
+        set(cold, Blocks.BEEHIVE.defaultBlockState());
+        var ember = com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get().create(level);
+        var rime = com.aof.mysticalbees.species.SpeciesItems.RIME_BEE.get().create(level);
+        if (ember == null || rime == null) { bad("Ember and Rime Bees can be made"); return; }
+        for (var pair : java.util.List.of(java.util.Map.entry(ember, hot), java.util.Map.entry(rime, cold))) {
+            var b = pair.getKey();
+            b.moveTo(pair.getValue().getX() + 0.5, pair.getValue().getY() + 1, pair.getValue().getZ() + 0.5, 0, 0);
+            net.minecraft.nbt.CompoundTag t = new net.minecraft.nbt.CompoundTag();
+            b.addAdditionalSaveData(t);
+            t.put("HivePos", net.minecraft.nbt.NbtUtils.writeBlockPos(pair.getValue()));
+            b.readAdditionalSaveData(t);
+            level.addFreshEntity(b);
+            spawned.add(b);
+        }
+        var look = com.aof.mysticalbees.species.HiveSurvey.around(level, hot);
+        check(look.neighbours().stream().anyMatch(n -> n.species().contains("rime_bee") && n.distance() <= 5),
+                "A Rime Bee's hive 4 blocks from an Ember hive is seen as its neighbour", "neighbours: " + look.neighbours());
+        var mood = ember.mood();
+        check(mood.problems().contains(com.aof.mysticalbees.species.Relations.Problem.HEAT_FEUD) && ember.feuding(),
+                "Ember and Rime hives 4 blocks apart feud", "problems: " + mood.problems());
+        // a steaming pot between them settles it
+        BlockPos pot = base.east(2).above(2);
+        set(pot.below(), Blocks.CAMPFIRE.defaultBlockState());
+        set(pot, Blocks.WATER_CAULDRON.defaultBlockState());
+        check(com.aof.mysticalbees.species.HiveSurvey.steamPot(level, pot), "A water cauldron over a lit campfire is a steaming pot", "it isn't");
+        var settled = com.aof.mysticalbees.species.HiveSurvey.fresh(level, hot).neighbours();
+        check(com.aof.mysticalbees.species.Relations.problems("ember_bee", false, settled, false).isEmpty(),
+                "A steaming pot within 5 blocks of both hives settles the feud", "neighbours: " + settled);
+        set(pot, Blocks.AIR.defaultBlockState());
+        set(pot.below(), Blocks.AIR.defaultBlockState());
+        set(hot, Blocks.AIR.defaultBlockState());
+        set(cold, Blocks.AIR.defaultBlockState());
+        check(com.aof.mysticalbees.species.Relations.stingDamage(ember.getHealth()) <= 1F
+                        && com.aof.mysticalbees.species.Relations.stingDamage(2F) == 0F,
+                "A feud's sting does at most 1 damage and never takes a bee below 2 health", "it could");
     }
 
     private void batchOneNests(BlockPos origin) {

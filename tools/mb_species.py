@@ -99,7 +99,7 @@ FLOWER_TAGS = {
     "moon": ["mysticalbees:moonpetal"],
 }
 # our own items that are plain generated sprites (the combs use Productive Bees' comb model instead)
-SPRITES = ["verdant_pollen", "glow_wax", "rime_pollen", "frost_essence", "moon_pollen", "storm_pollen", "storm_essence",
+SPRITES = ["verdant_pollen", "glow_wax", "rime_pollen", "frost_essence", "moon_pollen", "calm_hive_upgrade", "storm_pollen", "storm_essence",
            "ember_pollen", "ember_essence", "ember_honey", "soul_wax", "echo_pollen"]
 
 

@@ -39,9 +39,9 @@ public class MysticalBee extends ProductiveBee {
      *  files are server data: on a dedicated server the client has no species data of its own. */
     private static final net.minecraft.network.syncher.EntityDataAccessor<String> LIKES =
             net.minecraft.network.syncher.SynchedEntityData.defineId(MysticalBee.class, net.minecraft.network.syncher.EntityDataSerializers.STRING);
-    /** True when the bee is out of its climate but a block of its climate near its hive eases it; set by the server. */
-    private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> EASED =
-            net.minecraft.network.syncher.SynchedEntityData.defineId(MysticalBee.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
+    /** The server's comfort answer for clients (Jade and the angry puff), packed by packComfort; -1 before it is known. */
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> MOOD =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(MysticalBee.class, net.minecraft.network.syncher.EntityDataSerializers.INT);
     /** The blocks that count for each climate near a hive (data/mysticalbees/tags/blocks/climate/*.json). */
     private static final java.util.Map<JobRules.Band, TagKey<Block>> CLIMATE_BLOCKS = java.util.Map.of(
             JobRules.Band.COLD, TagKey.create(Registries.BLOCK, new ResourceLocation("mysticalbees", "climate/cold")),
@@ -100,14 +100,66 @@ public class MysticalBee extends ProductiveBee {
         return ANYWHERE.equals(this.entityData.get(LIKES));
     }
 
-    /** Content in its climate, eased by a climate block near its hive, or uneasy. Works on both sides (the client reads
-     *  the server's synced answer for the block check). */
+    // ---------------------------------------------------------------- comfort (climate and neighbours; species/Relations)
+    /** The last answer, worked out on the server every two seconds. */
+    private Mood mood;
+
+    /** How the bee feels and why: its comfort, its problems, and what is helping. */
+    public record Mood(JobRules.Comfort comfort, java.util.Set<Relations.Problem> problems, boolean eased,
+                       boolean moonCalm, boolean calmUpgrade, boolean thunderNear) {
+        static final Mood CONTENT = new Mood(JobRules.Comfort.CONTENT, java.util.EnumSet.noneOf(Relations.Problem.class),
+                false, false, false, false);
+
+        int pack() {
+            int bits = comfort.ordinal();
+            for (Relations.Problem p : problems) bits |= 1 << (3 + p.ordinal());
+            if (eased) bits |= 1 << 8;
+            if (moonCalm) bits |= 1 << 9;
+            if (calmUpgrade) bits |= 1 << 10;
+            if (thunderNear) bits |= 1 << 11;
+            return bits;
+        }
+
+        static Mood unpack(int bits) {
+            if (bits < 0) return CONTENT;
+            java.util.Set<Relations.Problem> ps = java.util.EnumSet.noneOf(Relations.Problem.class);
+            for (Relations.Problem p : Relations.Problem.values()) if ((bits & (1 << (3 + p.ordinal()))) != 0) ps.add(p);
+            return new Mood(JobRules.Comfort.values()[bits & 7], ps, (bits & (1 << 8)) != 0, (bits & (1 << 9)) != 0,
+                    (bits & (1 << 10)) != 0, (bits & (1 << 11)) != 0);
+        }
+    }
+
+    /** How the bee feels and why. On the server it is worked out (and kept two seconds); clients read the server's. */
+    public Mood mood() {
+        if (level().isClientSide) return Mood.unpack(this.entityData.get(MOOD));
+        if (mood == null) mood = workOutMood();
+        return mood;
+    }
+
+    /** Content, eased, uneasy or Unhappy (species/Relations). Works on both sides. */
     public JobRules.Comfort comfort() {
+        return mood().comfort();
+    }
+
+    private Mood workOutMood() {
         JobRules.Band likes = likedClimate();
-        JobRules.Band here = climateHere();
-        if (likes == null || likes == here) return JobRules.Comfort.CONTENT;
-        boolean block = level().isClientSide ? this.entityData.get(EASED) : climateBlockNearHive(likes);
-        return JobRules.comfort(likes, here, block);
+        boolean climateOff = likes != null && likes != climateHere();
+        boolean eased = climateOff && climateBlockNearHive(likes);
+        BlockPos hive = getHivePos();
+        HiveSurvey.Look look = hive != null && level() instanceof net.minecraft.server.level.ServerLevel sl && sl.isLoaded(hive)
+                ? HiveSurvey.around(sl, hive) : null;
+        String path = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();
+        var problems = Relations.problems(path, climateOff && !eased, look == null ? java.util.List.of() : look.neighbours(),
+                look != null && look.moonpetalNear());
+        boolean moon = look != null && look.moonHiveNear(), calm = look != null && look.calmUpgrade();
+        return new Mood(Relations.comfort(problems, eased, moon, calm), problems, eased, moon, calm,
+                look != null && look.thunderHiveNear());
+    }
+
+    /** True when this bee's hive is troubled by a feud (so its bees scuffle with the other side when they meet). */
+    public boolean feuding() {
+        var ps = mood().problems();
+        return !mood().calmUpgrade() && (ps.contains(Relations.Problem.HEAT_FEUD) || ps.contains(Relations.Problem.GRAVE_FEUD));
     }
 
     /** Is a block of this climate within the configured range of the bee's hive? A campfire only counts while lit. */
@@ -127,24 +179,27 @@ public class MysticalBee extends ProductiveBee {
     }
 
     /**
-     * Productive Bees asks this when a bee goes into a hive. A bee outside its climate stays twice as long (half speed,
-     * nothing dies; owner, 20 Dec), or a third longer with a climate block near the hive (three quarters speed; owner,
-     * 21 Dec), and a Gale Bee's hive works twice as fast in a thunderstorm.
+     * Productive Bees asks this when a bee goes into a hive. An uneasy bee stays twice as long (half speed, nothing
+     * dies; owner, 20 Dec), an eased one a third longer (owner, 21 Dec), an Unhappy one four times as long (owner,
+     * 22 Dec); a Gale Bee's hive works twice as fast in a thunderstorm, or in any rain with a Thunder hive near it.
      */
     @Override
     public int getTimeInHive(boolean hasNectar) {
         int base = super.getTimeInHive(hasNectar);
         SpeciesData d = species();
         if (d == null) return base;
-        return JobRules.timeInHive(base, d.job(), level().isThundering(), comfort());
+        mood = workOutMood();   // fresh as it goes in
+        boolean storm = Relations.galeStormSpeed(level().isThundering(), level().isRaining(), mood.thunderNear());
+        return JobRules.timeInHive(base, d.job(), storm, mood.comfort());
     }
 
-    /** An uneasy bee shows it now and then with the angry puff vanilla villagers use. */
+    /** An uneasy bee shows it now and then with the angry puff vanilla villagers use; an Unhappy one more often. */
     @Override
     public void aiStep() {
         super.aiStep();
         if (level().isClientSide) {
-            if (tickCount % 40 == 0 && getRandom().nextInt(3) == 0 && comfort() == JobRules.Comfort.UNEASY)
+            var c = comfort();
+            if (tickCount % 40 == 0 && (c == JobRules.Comfort.UNHAPPY || (c == JobRules.Comfort.UNEASY && getRandom().nextInt(3) == 0)))
                 level().addParticle(net.minecraft.core.particles.ParticleTypes.ANGRY_VILLAGER, getX(), getY() + 0.6, getZ(), 0, 0, 0);
             if (EasterEggs.THOR.equals(egg()) && thorSparkTick(tickCount, getId()) == 0) {   // a spark off his hammer
                 double yaw = Math.toRadians(yBodyRot), side = 0.45, fwd = 0.15;
@@ -159,14 +214,67 @@ public class MysticalBee extends ProductiveBee {
                 if (likes != null) this.entityData.set(LIKES, likes.name());
                 else if (likesAnywhere()) this.entityData.set(LIKES, ANYWHERE);
             }
-            if (tickCount % 40 == 0) {   // tell clients whether a climate block near the hive eases it (for Jade and the puff)
-                JobRules.Band likes = likedClimate();
-                boolean eased = likes != null && likes != climateHere() && climateBlockNearHive(likes);
-                if (eased != this.entityData.get(EASED)) this.entityData.set(EASED, eased);
+            if ((tickCount + getId()) % 40 == 0) {   // how it feels, for Jade and the puff; feuds and staying Unhappy
+                mood = workOutMood();
+                int packed = mood.pack();
+                if (packed != this.entityData.get(MOOD)) this.entityData.set(MOOD, packed);
+                unhappyClock();
+                if (feuding()) scuffle();
             }
             if (oldWildFrost) { oldWildFrost = false; Migration.migrate(this); return; }
             if (EasterEggs.JACK_FROST.equals(egg())) jackFrost();
             if (!checkedTrip) { checkedTrip = true; madeTrip(); }
+        }
+    }
+
+    // ---------------------------------------------------------------- feuds and staying Unhappy (owner, 22 Dec)
+    static final String UNHAPPY_SINCE = "MBUnhappySince";
+    /** When this bee last scuffled (not saved: a restart only lets the next scuffle come a little sooner). */
+    private long lastScuffle = Long.MIN_VALUE / 2;
+
+    /** Remembers when the bee became Unhappy; Relations.leavesAsSwarm says when it has had enough (swarm/Swarms). */
+    private void unhappyClock() {
+        long now = level().getGameTime();
+        var data = getPersistentData();
+        if (comfort() != JobRules.Comfort.UNHAPPY) { data.remove(UNHAPPY_SINCE); return; }
+        if (!data.contains(UNHAPPY_SINCE)) data.putLong(UNHAPPY_SINCE, now);
+        if (Relations.leavesAsSwarm(data.getLong(UNHAPPY_SINCE), now)) {
+            data.remove(UNHAPPY_SINCE);
+            com.aof.mysticalbees.swarm.Swarms.leaveUnhappy((net.minecraft.server.level.ServerLevel) level(), this);
+        }
+    }
+
+    /**
+     * Bees of feuding hives scuffle when they meet (owner, 22 Dec: "i wish they were slightly hostile to each other ...
+     * not just work slower"): they bump apart with an angry puff, and about one scuffle in four ends in a sting
+     * ("never enough to REALLY hurt or kill them"): 1 damage, never below 2 health, and the stinger keeps its sting. The
+     * sting has no attacker, so it never sets off a bee's real anger.
+     */
+    private void scuffle() {
+        var level = (net.minecraft.server.level.ServerLevel) level();
+        long now = level.getGameTime();
+        if (now - lastScuffle < Relations.SCUFFLE_EVERY) return;
+        String me = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();
+        for (MysticalBee other : level.getEntitiesOfClass(MysticalBee.class, getBoundingBox().inflate(Relations.SCUFFLE_RANGE))) {
+            if (other == this || !other.isAlive() || now - other.lastScuffle < Relations.SCUFFLE_EVERY) continue;
+            String them = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(other.getType()).getPath();
+            if (!Relations.feud(me, them)) continue;
+            lastScuffle = other.lastScuffle = now;
+            var away = other.position().subtract(position()).normalize().scale(0.35);
+            other.push(away.x, 0.1, away.z);
+            push(-away.x, 0.1, -away.z);
+            for (MysticalBee b : java.util.List.of(this, other))
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.ANGRY_VILLAGER, b.getX(), b.getY() + 0.6, b.getZ(), 1, 0, 0, 0, 0);
+            level.playSound(null, blockPosition(), net.minecraft.sounds.SoundEvents.BEE_HURT, net.minecraft.sounds.SoundSource.NEUTRAL, 0.5F, 1.3F);
+            if (getRandom().nextInt(Relations.STING_ONE_IN) == 0) {
+                MysticalBee stung = getRandom().nextBoolean() ? other : this;
+                float dmg = Relations.stingDamage(stung.getHealth());
+                if (dmg > 0) {
+                    stung.hurt(level.damageSources().generic(), dmg);
+                    level.playSound(null, stung.blockPosition(), net.minecraft.sounds.SoundEvents.BEE_STING, net.minecraft.sounds.SoundSource.NEUTRAL, 0.6F, 1.0F);
+                }
+            }
+            return;
         }
     }
 
@@ -326,7 +434,7 @@ public class MysticalBee extends ProductiveBee {
         super.defineSynchedData();
         this.entityData.define(EGG, "");
         this.entityData.define(LIKES, "");
-        this.entityData.define(EASED, false);
+        this.entityData.define(MOOD, -1);
     }
 
     public String egg() { return this.entityData.get(EGG); }

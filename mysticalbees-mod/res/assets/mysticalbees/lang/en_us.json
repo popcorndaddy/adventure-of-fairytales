@@ -173,7 +173,7 @@
  "block.mysticalbees.frost_bloom": "Frost Bloom",
  "tooltip.mysticalbees.frost_bloom": "Grows wild only in frozen biomes. Rime and Frost Bees use it as their flower.",
  "jade.mysticalbees.comfort.content": "Comfortable here",
- "jade.mysticalbees.comfort.uneasy": "Uneasy: it's %s here and it likes %s, so it works at half speed. A block of its climate near the hive helps.",
+ "jade.mysticalbees.comfort.uneasy": "Uneasy, so it works at half speed:",
  "jade.mysticalbees.comfort.eased": "Eased: it's %s here and it likes %s, but a block near its hive helps, so it works at three quarters speed",
  "jade.mysticalbees.climate.cold": "cold",
  "jade.mysticalbees.climate.mild": "mild",
@@ -257,5 +257,14 @@
  "tooltip.mysticalbees.moon_comb": "Made by Moon Bees. A centrifuge turns it into amethyst shards, honey, wax and sometimes Moon Pollen or Arcane Essence.",
  "item.mysticalbees.moon_pollen": "Moon Pollen",
  "tooltip.mysticalbees.moon_pollen": "Makes Ars Nouveau Abjuration Essence and counts as a holy ingredient for Iron's Spells runes.",
- "jade.mysticalbees.bee.moon_bee": "Out only at night. Calms uneasy hives near it at night and speeds budding amethyst. Flower: Moonpetal or amethyst"
+ "jade.mysticalbees.bee.moon_bee": "Out only at night. Calms uneasy hives near it at night and speeds budding amethyst. Flower: Moonpetal or amethyst",
+ "jade.mysticalbees.comfort.unhappy": "Unhappy, so it works at a quarter speed. Left like this for three days, one of its bees flies off as a swarm:",
+ "jade.mysticalbees.problem.climate": "It's %s here and it likes %s. A block of its climate near the hive helps.",
+ "jade.mysticalbees.problem.heat_feud": "Hot and cold bees don't get along, and a hive of the other kind is within 5 blocks. Move them apart, or set a water cauldron over a lit campfire between them.",
+ "jade.mysticalbees.problem.grave_feud": "A Grave Bee hive is within 5 blocks. Move them apart, or plant a Moonpetal within 3 blocks of this hive.",
+ "jade.mysticalbees.problem.crowded": "Echo Bees like quiet, and 3 or more other hives are within 8 blocks.",
+ "jade.mysticalbees.help.moon": "A Moon Bee hive nearby calms it tonight",
+ "jade.mysticalbees.help.calm": "Its hive's Calm Hive upgrade keeps it content",
+ "item.mysticalbees.calm_hive_upgrade": "Upgrade: Calm Hive",
+ "productivebees.information.upgrade.calm_hive_upgrade": "Bees living in this hive are never uneasy or Unhappy, whatever their climate or neighbours."
 }

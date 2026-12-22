@@ -33,13 +33,6 @@ public class JobRulesTest {
         check("an eased bee works at three quarters speed (a third longer in the hive)",
                 JobRules.timeInHive(2400, "none", false, Comfort.EASED) == 3200
                         && JobRules.timeInHive(2400, "storm_hive", true, Comfort.EASED) == 1600);
-        check("a bee in its own climate is content, block or not",
-                JobRules.comfort(Band.COLD, Band.COLD, false) == Comfort.CONTENT
-                        && JobRules.comfort(Band.COLD, Band.COLD, true) == Comfort.CONTENT
-                        && JobRules.comfort(null, Band.HOT, false) == Comfort.CONTENT);
-        check("a block of its liked climate near the hive eases a bee out of its climate, otherwise it is uneasy",
-                JobRules.comfort(Band.COLD, Band.HOT, true) == Comfort.EASED
-                        && JobRules.comfort(Band.COLD, Band.HOT, false) == Comfort.UNEASY);
         // batch 2
         check("nether wart grows one stage at a time up to its last (3)",
                 JobRules.wartNext(0) == 1 && JobRules.wartNext(2) == 3 && JobRules.wartNext(3) == -1);

@@ -72,6 +72,20 @@ public final class SpeciesItems {
     public static final RegistryObject<Item> RIME_POLLEN = tip("rime_pollen");
     public static final RegistryObject<Item> FROST_ESSENCE = tip("frost_essence");
     public static final RegistryObject<Item> MOON_POLLEN = tip("moon_pollen");
+
+    /**
+     * The Calm Hive upgrade (batch 3, steam garden): a Productive Bees hive upgrade; bees in a hive with one are never
+     * uneasy or Unhappy (HiveSurvey.calmUpgrade). It is Productive Bees' own upgrade item class, made by name, so the
+     * hive's upgrade slots take it and this mod needs no compile-time link to Productive Bees' library.
+     */
+    public static final RegistryObject<Item> CALM_HIVE_UPGRADE = MysticalBees.ITEMS.register("calm_hive_upgrade", () -> {
+        try {
+            return (Item) Class.forName("cy.jdkdigital.productivebees.common.item.UpgradeItem")
+                    .getConstructor(Item.Properties.class).newInstance(new Item.Properties());
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Productive Bees' UpgradeItem is missing", e);
+        }
+    });
     public static final RegistryObject<Item> STORM_POLLEN = tip("storm_pollen");
     public static final RegistryObject<Item> STORM_ESSENCE = tip("storm_essence");
 

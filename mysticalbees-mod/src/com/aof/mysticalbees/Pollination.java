@@ -173,6 +173,8 @@ public final class Pollination {
         GardenData garden = GardenData.get(level);
         boolean was = garden.thriving(pos, now);
         int add = crop == null ? 1 : GardenRules.points(BeeMatches.matches(species, crop.getId()));
+        add = com.aof.mysticalbees.species.Relations.visitPoints(add,
+                com.aof.mysticalbees.species.HiveSurvey.meadowAndBloomNear(level, pos));   // good neighbours (bible section 6)
         long duration = GardenRules.duration(MBConfig.THRIVE_TICKS.get(), distinctKinds(level, pos),
                 MBConfig.VARIETY_KINDS.get(), MBConfig.VARIETY_MULTIPLIER.get());
         if (Charms.has(PostIndex.charmsReaching(level, pos), Charms.Kind.BLOOM))
