@@ -136,4 +136,6 @@ genes) with a deeper version. **Answer (22 Dec): "Keep, deeper form".**
    feuding neighbour) works at a quarter speed, and if it stays Unhappy for a long while one of its bees leaves as a
    swarm (which follows the swarm rules above and can be caught or lost).
 6. Looks: bees, combs, items, the Moonpetal, the Moon Nest, swarms; previewed before anything goes in.
+   **Moon Bee (22 Dec):** three looks and a mix shown (`batch3_bee_art.py`); owner: "i still think im going to stick
+   with C": moonbeam body (pale silver-lilac), deep amethyst stripes, a gold crescent on its back.
 7. Rare look-alikes for Moon and Rime, if the owner wants more.
