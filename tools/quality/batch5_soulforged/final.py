@@ -1,10 +1,10 @@
 from PIL import Image, ImageDraw, ImageFont
-import sf, h2, c2, lb2, w2
+import sf, h2, c2, lb2, w2, s3, st3
 P=sf.PIECES
 S='/home/user/aof/mysticalbees-mod/res/assets/mysticalbees/textures/item/'
 font=ImageFont.load_default()
 items=[('Helmet','helmet','stormforged_helmet'),('Chestplate','chestplate','stormforged_chestplate'),('Leggings','leggings','stormforged_leggings'),('Boots','boots','stormforged_boots'),
-       ('Soul Scythe','scythe','stormforged_sword'),('Gravecaller Staff','staff','stormforged_axe'),('Wailing Bow','bow','stormforged_bow'),('Bone Ward (front)','shield_face',None),('Soulforged Ingot','ingot16',None)]
+       ('Soul Scythe','scythe3','stormforged_sword'),('Gravecaller Staff (frame 1 of 12)','staff3','stormforged_axe'),('Wailing Bow','bow','stormforged_bow'),('Bone Ward (front)','shield_face',None),('Soulforged Ingot','ingot16',None)]
 sc=8; cell=32*sc+24
 W=cell*5; H=(32*sc+60+170)*2
 out=Image.new('RGBA',(W,H),(139,139,139,255)); d=ImageDraw.Draw(out)

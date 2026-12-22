@@ -26,6 +26,7 @@ HELM=mirror([
 "............oo..",
 ])
 PIECES['helmet']=pad(HELM,3)
-S='/home/user/aof/mysticalbees-mod/res/assets/mysticalbees/textures/item/'
-V='/home/user/ref/mcassets/assets/minecraft/textures/item/'
-sheet(['helmet'],[V+'netherite_helmet.png',S+'stormforged_helmet.png'])
+if __name__=='__main__':
+  S='/home/user/aof/mysticalbees-mod/res/assets/mysticalbees/textures/item/'
+  V='/home/user/ref/mcassets/assets/minecraft/textures/item/'
+  sheet(['helmet'],[V+'netherite_helmet.png',S+'stormforged_helmet.png'])
