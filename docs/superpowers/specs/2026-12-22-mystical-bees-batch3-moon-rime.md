@@ -85,11 +85,15 @@ Mystical Agriculture item ids (Soulium Dust, Soul Jar, Growth Accelerator) still
    shriekers, for ancient cities and Deeper and Darker's Otherside (a warden still notices you up close). Also Iron's
    eldritch focus.
 
-## Proposal: swarms (bible section 15)
+## Proposal: swarms (bible section 15), with the depth the owner asked for
 
-Now and then, near a player, a swarm of a species whose nest is in that biome hangs from a tree's leaves. An empty
-Productive Bees bee cage used on it takes one bee; it holds three, then flies off. It leaves on its own after a few
-minutes if left alone.
+Now and then, near a player, a swarm of a species whose nest is in that biome hangs from a tree's leaves (a block
+with bees buzzing round it). It leaves on its own after about ten minutes.
+- **Catch:** an empty Productive Bees bee cage used on it takes one bee; a swarm holds three.
+- **Move them in:** put an empty hive within 4 blocks and the whole swarm moves into it, as real swarms do.
+- **Worth chasing:** a swarm's bees often have better genes than nest bees (one gene a step higher), and a Moon Bee
+  swarm leaves Moonpetal seeds behind (bible section 10).
+- **Config:** how often swarms appear, in `[wild_bees]`.
 
 ## Questions for the owner (one at a time)
 
@@ -113,6 +117,7 @@ minutes if left alone.
    buzzing) and now and then one stings the other for a little damage, never taking it below a safe floor, and the
    sting doesn't cost the bee its life as a vanilla sting does.
 3. Rare combinations and their new items. First version: owner asked for more depth (see the second version above).
+   **Answer (22 Dec) to the second version: "YES this is the kind of content im talking about!"**
 4. Swarms.
 5. Comfort's third level, "Unhappy": the bible names it but never says what it does. Leave it out (Content, Eased,
    Uneasy only)?
