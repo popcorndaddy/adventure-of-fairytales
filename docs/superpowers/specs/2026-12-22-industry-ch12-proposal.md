@@ -1,74 +1,61 @@
-# Chapter 12, "Floating Items": proposal (Duet, 22 Dec 2026, for the owner's OK)
+# Chapters 12 to 15 rebuilt around the Rune Core: proposal (Duet, 22 Dec 2026)
 
-> **Status:** PROPOSED 22 Dec. Nothing built or drawn yet. From the v2 spec (§2 Ch 12 and §4's Flow sigil): the Arcane Anchor, the
-> Flow sigil, the Runesteel Wrench and the Wisp Lantern. Two changes suggested below (cut Flow; the Lantern becomes a relay).
+> **Status:** DIRECTION APPROVED 22 Dec (owner: "the core becomes the hub for your stuff, it is ALL your inventory in one single
+> location ... just like AE2 except without storage drives ... that should be the thing that makes everything float around and work
+> magically on its own"). Previews of the Rune Core and Wisp Lantern next; nothing built. Replaces the first Ch 12 proposal
+> (Arcane Anchors, Runesteel Wrench linking, Flow sigil), which the owner turned down: "we already have so many things that go on
+> chests ... This magic stuff needs to basically become automatic."
 
-## The player's moment
-You put an Arcane Anchor on a chest full of raw ore and another on your smelter, click one then the other with the Runesteel Wrench,
-and a faint teal line joins them. A second later the chest's anchor ring spins up, a handful of ore lifts out of the chest and
-drifts across the room, turning slowly, and sinks into the smelter. No belts, no pipes, no hands. Later the ingots float back to a
-storage chest on the far side of the base, stopping to circle the Wisp Lanterns that light the way.
+## The owner's vision, in his words
+"When you get to the magic side of this modpack it will automatically gather what you need from whoever and put it where it belongs
+or into the assembler all for you, you just need to go into the assembler and select a recipe you want and the rest works on its own,
+no additional crazy ass setup, and all your inventory will self organize and self sort and everything."
 
-## What already moves items, so Chapter 12 doesn't repeat it
-- Conveyors, pipes and the Transfer Arm move items between touching or nearby blocks.
-- The Reach sigil (Ch 11) pulls what a machine needs from storage within 8 blocks.
-- Chapter 12's own job is **sending items far and on purpose**: from any container to any other, across a base, sorted in the air.
+## The rule for everything from here on
+Nothing on the magic side needs placing on containers, linking, binding or configuring to work. You build the Core; everything in its
+range joins it. Settings exist only to opt something out.
 
-## 1. Arcane Anchor
-- **What it is:** a small block you put on the top or side of any container, ours or another mod's (vanilla chests and barrels,
-  Sophisticated Storage, Create vaults, Productive Bees hives, our crates and machines). A brass collar with a Runesteel ring
-  floating over it and a teal crystal heart.
-- **Sending:** every second, a linked anchor lifts up to 8 items out of the block it sits on and sends them to the anchor it's
-  linked to, which puts them into its own block. On one of our machines it only takes finished results, never ingredients or fuel.
-  If the target has no room, nothing is sent (nothing ever drops on the floor).
-- **Several links:** an anchor can send to up to 4 anchors, taking turns, and receive from any number.
-- **Sorting in the air:** right-click an anchor with an Item Filter to put it in. A receiving anchor with a filter only accepts what
-  the filter allows, and the sender skips it for anything else. So one chest's anchor can send ore to the smelter, wood to the
-  sawmill and everything else to storage.
-- **Range:** 32 blocks a link (setting). No screen.
+## Cuts (owner's OK, 22 Dec)
+- **Flow sigil, Arcane Anchor, Runesteel Wrench linking:** manual setup, the opposite of the vision.
+- **Binding sigil (was Ch 13):** storage joins the Core by itself.
+- Kept: **Kindling, Reach, Glean** (Ch 11; they work before you have a Core, and Kindling machines in the Core's range draw from it).
 
-## 2. Runesteel Wrench (the Artificer's Wrench, grown up)
-- Made at the Rune Table: Artificer's Wrench in the centre, 2 Runesteel and an Ender Pearl on the pedestals.
-- Does everything the old wrench does (face settings, turning blocks), and **links**: sneak-use one anchor or lantern, then use
-  another to link the first to the second. Use the same pair again to unlink.
-- While you hold it, every link nearby shows as a faint teal arc with small beads moving along it in the direction items go.
+## Chapter 12: the Rune Core wakes
+- **The multiblock** (v2 spec §5's look, unchanged): a 5x5 engraved base of Runesteel-banded stone, four brass pylons at the corners
+  each holding a floating crystal, and in the centre the Core crystal floating above three nested rings of glyphs turning at different
+  speeds and angles. Built by hand, then awakened with a hammer strike: the rings unfold from the floor, the crystals rise, a pulse runs
+  out across the base, then the slow idle turn.
+- **It is your whole inventory:** every chest, barrel, crate, shulker box, our machines' results and other mods' storage
+  (Sophisticated Storage, Create vaults and so on) within range shows up in the Core's one screen, like AE2 but with no drives.
+  Search, take, put away. Opened at the Core, or anywhere in range with a Core Key.
+- **It sorts itself:** whatever lands in a joined container drifts, as a floating item, to where that kind of item is already kept
+  (the container holding the most of it; a crate or chest with an Item Filter claims its kinds first). New kinds go to the emptiest
+  container. Items you put away through the Core go straight to the right place. You watch your base tidy itself.
+- **Wisp Lanterns** stretch its range: each lantern placed anywhere inside the range pushes the range out around itself, and lights
+  the area (level 15). The wisp inside flares as items float past. No linking: place them where your base is.
+- **Range:** 24 blocks from the Core, +8 for each pylon crystal you upgrade, and +12 around each Wisp Lantern (settings).
+- **Opting out** (the only setting a player ever touches): the Artificer's Wrench, used on a container, marks it "keep to itself" so
+  the Core never takes from it or sorts into it (a chest of keepsakes, a farm's own output chest).
 
-## 3. Wisp Lantern: suggested as a relay and a light
-- The spec had it pausing and resuming machines on conditions. That overlaps redstone and our wrench's face settings, and nobody
-  would build it for that, so I'd suggest something you'd actually want:
-- **A relay:** link anchor to lantern to lantern to anchor to go further than 32 blocks. Items reaching a lantern slow down, circle
-  its wisp once and go on.
-- **A light:** light level 15, hangs from a ceiling or stands like a vanilla lantern. The wisp inside drifts lazily, and flares
-  when items pass through, so your item routes show up across the base at night.
-- Crafted: emberbrass ingot on top, glass at the sides, a Resonance Shard in the middle, an iron plate below (shaped like a lantern).
+## Chapter 13: the Assembler asks the Core
+- Pick a recipe in the Assembler (or the Core's screen) and the Core gathers the ingredients from anywhere in range; they float to the
+  Assembler.
+- **Missing parts get made:** if a recipe needs plates, gears, wire or ingots you don't have, the Core sends the raw material to the
+  machine that makes it (press, smelter, crucible, vat), waits, and brings the result on. Machines in range are used automatically.
+- The Core's screen gets the Assembler's crafting tab, so you can order from it directly.
+- Kindling machines in range run on the Core's Resonance (the Core draws from Cells in range).
 
-## 4. The Flow sigil: suggested cut
-- Flow would send a machine's finished items to an anchor within 32 blocks. An anchor on the machine already does exactly that, and
-  works on every container, so the sigil would be a second way to do one thing. I'd cut it (sigils stay Kindling, Reach, Glean, and
-  Binding in Chapter 13).
+## Chapter 14: the Arcane Quarry
+- As in the v2 spec: mine a region you choose; floating pickaxes fly out, strike and bring the ore home. Home is the Core: the ore
+  floats in and sorts itself (or waits in the Quarry when there's no Core).
 
-## 5. Cost and where it comes from
-- **Arcane Anchor ×4:** Rune Table: Runesteel in the centre, a Shulker Shell and 2 Resonance Shards on the pedestals, 1,500 Resonance.
-  The shell is what lets things float (approved progression, §10: the End). So anchors are an after-the-End reward, which fits a
-  late chapter.
-- **Wisp Lantern:** crafting, above.
+## Chapter 15: the finished workshop
+- **Standing orders:** "always keep 64 steel gears" or "keep 2 stacks of iron ingots"; the Core makes more when stock drops.
+- **Done notes:** a small pop-up slides in when an order finishes.
+- **Auto-process (opt-in per kind):** raw ore that lands in storage goes to the smelter or ore machines by itself.
 
-## 6. Motion (to be planned beat by beat under `docs/animation-directive.md`, previewed before building)
-- **The hop:** the Assembler's approved floating-item motion: lift with a small overshoot, aim, drift on an arc turning slowly, settle,
-  sink in. The sending anchor's ring speeds up as the item lifts and eases back; the receiving ring gives a small dip as it catches it.
-- **Through a lantern:** the item slows into one easy circle round the wisp, the wisp brightens, and the item leaves on the next arc.
-- **Anchor at rest:** the ring floats a pixel up and down and turns slowly; the crystal glows softly.
-
-## 7. Previews I'd draw once you OK the plan
-1. The Anchor on a chest and on a Hearth Smelter, beside vanilla's lantern and a Create item vault for scale.
-2. The Wisp Lantern hanging and standing, lit and in the dark.
-3. The Runesteel Wrench next to the old wrench.
-4. A strip of frames: ore lifting from a chest, passing a lantern, sinking into a smelter, with the link arcs shown.
-
-## Settings
-`[anchors]`: link range (32), items a send (8), ticks between sends (20), links an anchor can send to (4).
-
-## Tests
-- Rules (no Minecraft): the hop and the lantern circle have no jumps; round-robin and filter choice.
-- In game: ore goes chest to smelter; a filtered receiver is skipped; a full target stops sending; anchors on our machines only take
-  results; a lantern relays past 32 blocks; breaking a target drops what's in the air at it.
+## Previews next
+1. The Rune Core multiblock, asleep and awake, beside a Rune Table and a Create item vault for scale.
+2. The Wisp Lantern hanging and standing, in daylight and at night.
+3. A strip of frames of the awakening.
+Then the floating sorting motion and the Core's screen, once the look is approved.

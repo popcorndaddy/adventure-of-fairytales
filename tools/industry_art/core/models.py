@@ -1,0 +1,175 @@
+"""Chapter 12's Rune Core multiblock and the Wisp Lantern, painted face by face by the rune painter (runes/models.py) on
+rune_core.png. The spec's look (v2 §5): a 5x5 engraved base of Runesteel-banded stone, four brass pylons at the corners each holding
+a floating crystal, and the Core crystal floating over three nested rings of glyphs. Our own shapes and glyphs only.
+  core_flagstone   the floor block: dark dressed stone slabs with a Runesteel band round the top edge
+  rune_core        the centre block: a stepped plinth, a carved drum with the glyph, a brass crown that holds the crystal's light
+  core_pylon       a corner block: a carved post bound in brass, four brass prongs on top that the pylon crystal floats in
+  core_crystal     the Core's crystal (drawn by the renderer, floating and turning); core_crystal_small for the pylons
+  core_ring_<n>    the three glyph rings (inner, middle, outer), 16 tiles each, drawn by the renderer at their own tilts and speeds
+  wisp_lantern     a brass lantern with a Runesteel cap and violet glass; the wisp inside is drawn by the renderer
+  wisp_lantern_hanging   the same on a chain
+  wisp             the wisp: a small bright mote and its glow
+    python3 models.py <assets/aof_industry>"""
+import json, math, os, sys, importlib.util
+H = os.path.dirname(os.path.abspath(__file__))
+sp = importlib.util.spec_from_file_location('runemodels', H + '/../runes/models.py'); RM = importlib.util.module_from_spec(sp); sp.loader.exec_module(RM)
+
+PAL = dict(RM.PAL)
+PAL.update({'c1': '2A1A4A', 'c2': '4B2F86', 'c3': '7A52C8', 'c4': 'B08CF0', 'c5': 'E9DCFF', 'c6': 'FFFFFF',   # crystal facets
+            'g1': '6C4FA4', 'g2': '9A7FD0',                                                                    # violet glass (translucent)
+            'w1': 'C8A8FF', 'w2': 'F4ECFF'})                                                                   # the wisp
+ALPHA = {'g1': 150, 'g2': 120}
+
+class Painter(RM.Painter):
+    def image(self):
+        from PIL import Image
+        im = Image.new("RGBA", (self.size, self.size))
+        for k in self.order:
+            r = self.req[k]; x0, y0 = self.pos[k]; W, Hh = max(1, math.ceil(r['w'])), max(1, math.ceil(r['h']))
+            for j in range(Hh):
+                for i in range(W):
+                    c = getattr(self, 'm_' + r['mat'])(r, i, j, W, Hh, k)
+                    im.putpixel((x0 + i, y0 + j), tuple(int(self.pal[c][n:n + 2], 16) for n in (0, 2, 4)) + (ALPHA.get(c, 255),))
+        return im
+
+    def m_flag(self, r, i, j, W, H, key):
+        """Floor slabs: on top, a Runesteel band round the block's edge (so a floor of them reads as banded stone) and two big
+        slabs inside; on the sides, dressed stone under a band."""
+        if r['face'] == 'up':
+            if i == 0 or j == 0: return 'r3'
+            if i == W - 1 or j == H - 1: return 'r1'
+            if i == 1 or j == 1: return 'r2'
+            if i == W - 2 or j == H - 2: return 's1'
+            if j == 8 and 1 < i < W - 2: return 's1'                                  # the joint between the two slabs
+            if j == 9: return 's5' if self.h('fj', i, key) < .7 else 's4'
+            n = self.h('fl', i, j, key)
+            return 's5' if n < .05 else 's2' if n > .94 else ('s4' if (j < 8) == (self.h('sl', key) < .5) else 's3')
+        if j == 0: return 'r3'
+        if j == 1: return 'r1'
+        return self.m_rstone(r, i, j, W, H, key)
+
+    def m_crys(self, r, i, j, W, H, key):
+        """Crystal: a lit facet on the upper-left, a deep one on the lower-right, a bright glint, a pale edge."""
+        f = r['face']; t = (i + .5) / W; v = (j + .5) / H
+        if f == 'up': return 'c5' if (i + j) % 3 else 'c4'
+        if f == 'down': return 'c2'
+        lit = {'north': 1.0, 'west': .85, 'east': .6, 'south': .7}[f]
+        d = t * .6 + v * .4                                                           # 0 top-left .. 1 bottom-right
+        if i == 0 and H > 2: return 'c5'
+        if W > 1 and abs(t - .3) < .17 and v < .45 and lit > .8: return 'c6' if j % 3 == 1 else 'c5'   # glint
+        x = d / lit
+        return 'c4' if x < .35 else 'c3' if x < .75 else 'c2' if x < 1.1 else 'c1'
+
+    def m_glass(self, r, i, j, W, H, key):
+        if i in (0, W - 1) or j in (0, H - 1): return 'J' if (i == 0 or j == 0) else 'H'   # a brass frame round each pane
+        return 'g2' if (i + j) % 4 == 0 and j < H / 2 else 'g1'
+
+    def m_wisp(self, r, i, j, W, H, key):
+        return 'w2' if (0 < i < W - 1 and 0 < j < H - 1) or W <= 2 else 'w1'
+
+    def m_rcap(self, r, i, j, W, H, key):
+        """The lantern's Runesteel cap: a lit top edge and a dark lip; on top, a small violet stud in the middle."""
+        if r['face'] == 'up':
+            if abs(i - (W - 1) / 2) < 1 and abs(j - (H - 1) / 2) < 1 and W >= 5: return 'v3'
+            if i == 0 or j == 0: return 'r4'
+            if i == W - 1 or j == H - 1: return 'r1'
+            return 'r3' if self.h('rc', i, j, key) < .8 else 'r2'
+        if r['face'] == 'down': return 'r1'
+        if j == 0: return 'r4'
+        if j == H - 1: return 'r1'
+        return 'r2' if i % 3 else 'r3'
+
+P = Painter(PAL)
+PARTS = {}
+FACES = ('north', 'south', 'east', 'west', 'up', 'down')
+T = {"a": "aof_industry:block/rune_core", "particle": "aof_industry:block/rune_core"}
+def box(part, lo, hi, mat, rot=None, glow=False, faces=None):
+    PARTS.setdefault(part, []).append(dict(lo=list(lo), hi=list(hi), mat=mat, rot=rot, glow=glow, faces=faces or {}))
+
+# -- floor --------------------------------------------------------------------------------------------------------------------
+box('core_flagstone', (0, 0, 0), (16, 16, 16), 'flag', faces={'down': 'rstone'})
+# -- the centre block ---------------------------------------------------------------------------------------------------------
+c = 'rune_core'
+box(c, (1, 0, 1), (15, 3, 15), 'rstone')
+box(c, (2.5, 3, 2.5), (13.5, 4, 13.5), 'brass')
+box(c, (3, 4, 3), (13, 11, 13), 'carved', faces={'up': 'rstone', 'down': 'rstone'})
+for x, z in ((2, 2), (12, 2), (2, 12), (12, 12)): box(c, (x, 4, z), (x + 2, 11, z + 2), 'rstone')      # four buttresses
+box(c, (2, 11, 2), (14, 13, 14), 'rstone')
+box(c, (3, 13, 3), (13, 14, 13), 'brass')
+box(c, (5, 14, 5), (11, 14.5, 11), 'rsteel')
+for x, z in ((3, 3), (12, 3), (3, 12), (12, 12)): box(c, (x, 14, z), (x + 1, 16, z + 1), 'brass')     # crown prongs
+# -- a corner pylon -----------------------------------------------------------------------------------------------------------
+p = 'core_pylon'
+box(p, (2, 0, 2), (14, 3, 14), 'rstone')
+box(p, (4, 3, 4), (12, 12, 12), 'carved', faces={'up': 'rstone', 'down': 'rstone'})
+for y in (4.5, 9.5): box(p, (3.6, y, 3.6), (12.4, y + 1.2, 12.4), 'brass')                           # brass bands
+box(p, (3, 12, 3), (13, 13.5, 13), 'rstone')
+box(p, (5, 13.5, 5), (11, 14, 11), 'brass')
+for x, z, dx, dz in ((3.5, 3.5, 1, 1), (11.5, 3.5, -1, 1), (3.5, 11.5, 1, -1), (11.5, 11.5, -1, -1)):
+    box(p, (x, 13.5, z), (x + 1, 17, z + 1), 'brass')                                                 # prongs, the tips lean in
+    box(p, (x + dx * .6, 17, z + dz * .6), (x + 1 + dx * .6, 18.5, z + 1 + dz * .6), 'brass')
+# -- crystals (a long octahedron from stepped boxes, turned 45 degrees) --------------------------------------------------------
+def crystal(part, s):
+    for (w, y0, y1) in ((2.0, -9, -7), (4.0, -7, -4.5), (5.6, -4.5, 2.5), (4.0, 2.5, 5.5), (2.0, 5.5, 8.5)):
+        box(part, (8 - w * s / 2, 8 + y0 * s, 8 - w * s / 2), (8 + w * s / 2, 8 + y1 * s, 8 + w * s / 2), 'crys', glow=True,
+            rot={"origin": [8, 8, 8], "axis": "y", "angle": 45})
+crystal('core_crystal', 1.0)
+crystal('core_crystal_small', 0.62)
+# -- the three glyph rings: 16 tiles each, tangent to the circle; radii 11, 17 and 23 px from the centre -------------------------
+def ring(part, R, lit):
+    """16 tiles round a circle, each as long as the chord between its neighbours (plus a hair, so they meet), 2 px across and
+    1 thick; every other tile is a glyph stone, the rest Runesteel links, so the ring reads as one band with a rhythm."""
+    L = 2 * R * math.sin(math.radians(11.25)) + 0.4
+    for k in range(16):
+        th = k * 22.5
+        cx, cz = 8 + R * math.cos(math.radians(th)), 8 + R * math.sin(math.radians(th))
+        d = ((th + 90 + 90) % 180) - 90                                           # the tangent's direction, folded to -90..90
+        if abs(d) <= 45: a, b, ang = L / 2, 1, -d                                 # a tile along x, turned (Minecraft: +angle turns x toward -z)
+        else: a, b, ang = 1, L / 2, -(d - 90 if d > 0 else d + 90)                # a tile along z, turned
+        phi = -ang
+        mat = ('carved_lit' if lit else 'carved') if k % 2 == 0 else 'rsteel'
+        box(part, (cx - a, 7.5, cz - b), (cx + a, 8.5, cz + b), mat, glow=lit and k % 2 == 0,
+            rot={"origin": [round(cx, 3), 8, round(cz, 3)], "axis": "y", "angle": -phi} if phi else None)
+for n, R in enumerate((11, 17, 23)):
+    ring(f'core_ring_{n}', R, False); ring(f'core_ring_{n}_lit', R, True)
+# -- the Wisp Lantern ---------------------------------------------------------------------------------------------------------
+def lantern(part, y):
+    box(part, (4.5, y, 4.5), (11.5, y + 1, 11.5), 'rsteel')                    # base plate
+    box(part, (5, y + 1, 5), (11, y + 8, 11), 'glass', faces={'up': 'brass', 'down': 'brass'})
+    for x, z in ((4.5, 4.5), (10.5, 4.5), (4.5, 10.5), (10.5, 10.5)): box(part, (x, y + 1, z), (x + 1, y + 8, z + 1), 'brass')   # posts
+    box(part, (4.5, y + 8, 4.5), (11.5, y + 9, 11.5), 'rcap')                  # cap, stepped
+    box(part, (5.5, y + 9, 5.5), (10.5, y + 10, 10.5), 'rcap')
+    box(part, (7, y + 10, 7), (9, y + 10.5, 9), 'brass')                       # finial ring the handle or chain hooks on
+box('wisp', (7, 7, 7), (9, 9, 9), 'wisp', glow=True)
+box('wisp', (7.5, 6.5, 7.5), (8.5, 9.5, 8.5), 'wisp', glow=True)
+box('wisp', (6.5, 7.5, 7.5), (9.5, 8.5, 8.5), 'wisp', glow=True)
+box('wisp', (7.5, 7.5, 6.5), (8.5, 8.5, 9.5), 'wisp', glow=True)
+lantern('wisp_lantern', 0)
+lantern('wisp_lantern_hanging', 2)
+box('wisp_lantern', (6, 10, 7.75), (6.5, 12.5, 8.25), 'brass')               # the standing lantern's handle: a thin brass arch over the cap
+box('wisp_lantern', (9.5, 10, 7.75), (10, 12.5, 8.25), 'brass')
+box('wisp_lantern', (6, 12.5, 7.75), (10, 13, 8.25), 'brass')
+
+def element(part, i, e):
+    out = {"from": [round(v, 3) for v in e['lo']], "to": [round(v, 3) for v in e['hi']], "faces": {}}
+    for f in FACES:
+        P.face((part, i, f), e['faces'].get(f, e['mat']), f, e['lo'], e['hi'])
+        out["faces"][f] = {"texture": "#a", "uv": P.uv((part, i, f)) if hasattr(P, 'pos') else None}
+    if e['rot']: out["rotation"] = e['rot']
+    if e['glow']: out["forge_data"] = {"block_light": 15, "sky_light": 15}
+    return out
+
+if __name__ == "__main__":
+    A = sys.argv[1]; MB = A + '/models/block'; os.makedirs(MB, exist_ok=True); os.makedirs(A + '/textures/block', exist_ok=True)
+    for part, els in PARTS.items():
+        for i, e in enumerate(els): element(part, i, e)
+    P.pack(); P.image().save(A + '/textures/block/rune_core.png')
+    CHAIN = [{"from": [6.5, 12.5, 8], "to": [9.5, 16, 8], "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45}, "shade": False,
+              "faces": {"north": {"uv": [0, 0, 3, 3.5], "texture": "#chain"}, "south": {"uv": [0, 0, 3, 3.5], "texture": "#chain"}}},
+             {"from": [8, 12.5, 6.5], "to": [8, 16, 9.5], "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45}, "shade": False,
+              "faces": {"west": {"uv": [3, 0, 6, 3.5], "texture": "#chain"}, "east": {"uv": [3, 0, 6, 3.5], "texture": "#chain"}}}]
+    for part, els in PARTS.items():
+        extra = CHAIN if part == 'wisp_lantern_hanging' else []
+        json.dump({"parent": "minecraft:block/block", "textures": dict(T, **({"chain": "minecraft:block/chain"} if extra else {})), "render_type": "minecraft:translucent" if 'lantern' in part else "minecraft:cutout",
+                   "elements": [element(part, i, e) for i, e in enumerate(els)] + extra}, open(f"{MB}/{part}.json", "w"))
+    print("atlas", P.size, {k: len(v) for k, v in PARTS.items()})
