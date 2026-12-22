@@ -14,7 +14,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.TickEvent;
 
-/** The Resonance Compass on the client: its needle (vanilla's compass logic, aimed at the pocket) and its hum; the Phial's fill. */
+/** The Resonance Compass on the client: its needle (vanilla's compass logic, aimed at the pocket) and its hum. */
 public final class ResonanceClient {
     private ResonanceClient() {}
 
@@ -24,9 +24,6 @@ public final class ResonanceClient {
     public static void setup() {
         ItemProperties.register(Registry.RESONANCE_COMPASS.get(), new ResourceLocation("angle"),
                 new CompassItemPropertyFunction((level, stack, entity) -> ResonanceCompassItem.target(stack)));
-        ItemProperties.register(Registry.RESONANCE_PHIAL.get(), new ResourceLocation("aof_industry", "fill"), (stack, level, entity, seed) ->
-                com.aof.industry.resonance.ResonanceFlow.phialLevel(com.aof.industry.resonance.ResonancePhialItem.charge(stack),
-                        com.aof.industry.resonance.ResonancePhialItem.capacity()) / 3f);
     }
 
     /** The hum: a soft amethyst chime, only while a compass with a pocket in reach is in your hotbar or off hand; every 2 seconds

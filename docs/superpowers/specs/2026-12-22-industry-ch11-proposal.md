@@ -1,6 +1,6 @@
 # Chapter 11, "The Rune Table": proposal (Duet, 22 Dec 2026, for the owner's OK)
 
-> **Status:** PROPOSED, revised 22 Dec (sigils, Runesteel, Extractor fixes). Nothing built yet. From the v2 spec (§2 Ch 11 and §4 "Sigils and the Rune Table"): Runesteel, the Rune
+> **Status:** PROPOSED, revised 22 Dec (sigils, Runesteel, Extractor fixes; Phial cut, Ward and Quiet cut, Ch 9-10 redesign pending). Nothing built yet. From the v2 spec (§2 Ch 11 and §4 "Sigils and the Rune Table"): Runesteel, the Rune
 Table and its ceremony, Blank Sigils, and the first four sigils (Kindling, Reach, Ward, Quiet).
 
 ## The player's moment
@@ -41,7 +41,8 @@ have some true benefits since it's so late game")
 - **Quiet becomes a free Wrench toggle** (sneak-right-click with the Wrench silences a block), so nobody spends a late-game slot on
   comfort.
 
-## 4. Costs (each recipe also needs a full Resonance Phial on a pedestal, which comes back empty; late-game ingredients on purpose)
+## 4. Costs (each ceremony also draws Resonance from a Cell within 6 blocks of the table; late-game ingredients on purpose)
+(Owner, 22 Dec: the Resonance Phial is cut, since a Cell already carries Resonance and keeps it when broken.)
 - Kindling: Blank Sigil + Ember Charge + Blaze Rod.
 - Reach: Blank Sigil + Moonsilver Wire + Eye of Ender.
 - Ward: Blank Sigil + Crying Obsidian + Shulker Shell.

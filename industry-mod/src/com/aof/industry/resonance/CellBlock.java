@@ -20,7 +20,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** A Resonance Cell: right-click with a Phial to fill it; with an empty hand to see what the stack holds. No screen. */
+/** A Resonance Cell: right-click with an empty hand to see what the stack holds. No screen. */
 public class CellBlock extends BaseEntityBlock {
     public static final IntegerProperty LEVEL = IntegerProperty.create("level", 0, 8);
     private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 16, 14);
@@ -37,10 +37,6 @@ public class CellBlock extends BaseEntityBlock {
     @Override public InteractionResult use(BlockState s, Level l, BlockPos p, Player who, InteractionHand hand, BlockHitResult hit) {
         if (!(l.getBlockEntity(p) instanceof CellBlockEntity cell)) return InteractionResult.PASS;
         var held = who.getItemInHand(hand);
-        if (held.is(Registry.RESONANCE_PHIAL.get())) {
-            if (!l.isClientSide) ResonancePhialItem.fillFrom(held, cell::extract, who);
-            return InteractionResult.sidedSuccess(l.isClientSide);
-        }
         if (!held.isEmpty()) return InteractionResult.PASS;
         if (!l.isClientSide) {
             long[] t = cell.stackTotals();

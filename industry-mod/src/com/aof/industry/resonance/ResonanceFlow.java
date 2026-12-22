@@ -2,7 +2,7 @@ package com.aof.industry.resonance;
 
 /**
  * Chapter 10's numbers, kept apart from Minecraft so the bench can check them: how fast an Extractor draws, how a stack of
- * Cells fills and empties, what the jars and Phials show, and the arc the stream of light follows.
+ * Cells fills and empties, what the jars show, and the arc the stream of light follows.
  */
 public final class ResonanceFlow {
     private ResonanceFlow() {}
@@ -14,8 +14,6 @@ public final class ResonanceFlow {
 
     /** The light in a Cell, 0 (empty) to 8 (full). Any charge shows at least one step; only a full Cell shows all eight. */
     public static int cellLevel(long stored, long cap) { return steps(stored, cap, 8); }
-    /** A Phial's look, 0 (empty) to 3 (full). */
-    public static int phialLevel(long stored, long cap) { return steps(stored, cap, 3); }
     private static int steps(long stored, long cap, int n) {
         if (stored <= 0 || cap <= 0) return 0;
         if (stored >= cap) return n;

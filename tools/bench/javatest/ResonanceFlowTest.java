@@ -15,7 +15,6 @@ public class ResonanceFlowTest {
         check("just short of full shows 7", ResonanceFlow.cellLevel(49999, 50000) == 7);
         check("full shows 8", ResonanceFlow.cellLevel(50000, 50000) == 8);
         check("half shows 4", ResonanceFlow.cellLevel(25000, 50000) == 4);
-        check("phial: empty, part, full", ResonanceFlow.phialLevel(0, 1000) == 0 && ResonanceFlow.phialLevel(500, 1000) == 2 && ResonanceFlow.phialLevel(1000, 1000) == 3);
         long[] stack = {0, 0, 0};
         check("fills bottom first", ResonanceFlow.fill(stack, 100, 150) == 150 && stack[0] == 100 && stack[1] == 50 && stack[2] == 0);
         check("stops when the stack is full", ResonanceFlow.fill(stack, 100, 500) == 150 && stack[2] == 100);

@@ -351,9 +351,5 @@
   "block.aof_industry.resonance_attuner.no_cell": "no Cell with room in reach",
   "block.aof_industry.resonance_attuner.to_cell": "sending to a Cell",
   "block.aof_industry.resonance_cell": "Resonance Cell",
-  "block.aof_industry.resonance_cell.holds": "%s / %s Resonance",
-  "item.aof_industry.resonance_phial": "Resonance Phial",
-  "item.aof_industry.resonance_phial.holds": "%s / %s Resonance",
-  "item.aof_industry.resonance_phial.mana": "Drink when full to get back some mana",
-  "item.aof_industry.resonance_phial.mana_full": "Your mana is already full"
+  "block.aof_industry.resonance_cell.holds": "%s / %s Resonance"
 }

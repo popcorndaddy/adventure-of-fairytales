@@ -21,7 +21,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.fluids.FluidUtil;
 
-/** The Resonance Attuner. No screen: pour Raw Resonance in with a bucket, drop shards in by hand, fill a Phial from it, or
+/** The Resonance Attuner. No screen: pour Raw Resonance in with a bucket, drop shards in by hand, or
  *  right-click with an empty hand to see what it holds. */
 public class AttunerBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 16, 15);
@@ -42,10 +42,6 @@ public class AttunerBlock extends BaseEntityBlock {
                 if (!who.getAbilities().instabuild) held.shrink(1);
                 l.playSound(null, p, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 0.8f, 1.2f);
             }
-            return InteractionResult.sidedSuccess(l.isClientSide);
-        }
-        if (held.is(Registry.RESONANCE_PHIAL.get())) {
-            if (!l.isClientSide) ResonancePhialItem.fillFrom(held, a::take, who);
             return InteractionResult.sidedSuccess(l.isClientSide);
         }
         if (!held.isEmpty()) return InteractionResult.PASS;

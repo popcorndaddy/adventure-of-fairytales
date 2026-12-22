@@ -110,3 +110,14 @@ Plan `docs/superpowers/specs/2026-12-22-industry-ch10-proposal.md` (APPROVED wit
   names (`io.redspace.ironsspellbooks.api.magic.MagicData`, `...api.registry.AttributeRegistry`), `FluidTank` with a predicate.
   `tools/setup_toolchain.sh` now converts Iron's Spells too.
 - **Not done:** Tinkers melting for shards (optional), Cell-to-Cell streams, journal page.
+
+## 22 Dec 16:40 (Duet): owner's Ch 9-11 redesign, and the Phial cut
+- **Cut (owner's yes):** the Resonance Phial (item, recipe, models, textures, fill property, config, lang) and `compat/IronsCompat.java`
+  (it only served the Phial); `tools/setup_toolchain.sh` no longer converts Iron's Spells. A Cell keeps its charge when broken, so it
+  already carries Resonance; Iron's has its own mana potions. The Rune Table will draw from a Cell within 6 blocks instead.
+- **Cut (owner):** Ward and Quiet sigils. Ch 11 keeps Kindling, Reach and Glean (Glean proposed; see the Ch 11 proposal).
+- **Redesign agreed, previews sent, waiting on "rebuild Ch 9-10":** no Singing Stone concept (the block becomes Budding Resonance, same
+  texture); the Extractor has no fuel or tap, draws from every crystal within 6 blocks, crystals dim and go dark (`_dim`/`_dark`
+  textures in `art.py`), draining a crystal stops its budding block, drained geodes stay dead (owner's pick; config for regrowth).
+  Raw Resonance turns murky violet. The Attuner becomes three stacked blocks: basin, column (three turning rings), crown (floating
+  crystal). Art scripts updated in `machines.py`/`art.py`; block assets NOT regenerated and Java not changed yet.

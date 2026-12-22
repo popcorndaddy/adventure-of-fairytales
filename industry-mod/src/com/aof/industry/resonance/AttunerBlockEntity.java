@@ -29,7 +29,7 @@ import javax.annotation.Nullable;
 /**
  * The Resonance Attuner: pour Raw Resonance in (bucket or any pipe) or drop shards in (100 mB each), and it turns it into
  * Resonance, 10 for each mB, 200 a second, with no fuel. What it makes drifts through the air as a ribbon of light to the nearest
- * Cell stack with room within 12 blocks. A Phial fills from it directly too.
+ * Cell stack with room within 12 blocks.
  */
 public class AttunerBlockEntity extends BlockEntity {
     private static final DustParticleOptions LIGHT = new DustParticleOptions(new Vector3f(0.62f, 0.9f, 0.95f), 0.7f),
@@ -49,13 +49,6 @@ public class AttunerBlockEntity extends BlockEntity {
 
     public long buffer() { return buffer; }
     public FluidTank tank() { return tank; }
-
-    /** Takes Resonance for a Phial. */
-    public long take(long amount, boolean simulate) {
-        long t = Math.min(amount, buffer);
-        if (!simulate && t > 0) { buffer -= t; setChanged(); }
-        return t;
-    }
 
     /** A shard dropped in melts to 100 mB, if there's room. */
     public boolean addShard() {

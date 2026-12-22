@@ -133,7 +133,7 @@ f = f'{A}/lang/en_us.json'; lang = json.load(open(f)); lang.update(LANG)
 open(f, 'w').write(json.dumps(lang, indent=2, ensure_ascii=False) + '\n')
 print('ok')
 
-# ======== Chapter 10: Raw Resonance, the Extractor, Attuner, Cells and Phials ========
+# ======== Chapter 10: Raw Resonance, the Extractor, Attuner, Cells ========
 FACE_Y = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
 w(f'{A}/blockstates/resonance_extractor.json', {"variants": {f"facing={f},lit={l}": dict({"model": f"{M}:block/resonance_extractor"}, **({"y": y} if y else {}))
                                                               for f, y in FACE_Y.items() for l in ("false", "true")}})
@@ -145,10 +145,6 @@ w(f'{A}/models/block/raw_resonance.json', {"textures": {"particle": f"{M}:block/
 for n in ('resonance_extractor', 'resonance_attuner', 'resonance_cell'):
     w(f'{A}/models/item/{n}.json', {"parent": f"{M}:block/{n}", "display": BLOCK_DISPLAY})
 w(f'{A}/models/item/raw_resonance_bucket.json', {"parent": "minecraft:item/generated", "textures": {"layer0": f"{M}:item/raw_resonance_bucket"}})
-for k in range(1, 4):
-    w(f'{A}/models/item/phial/resonance_phial_{k}.json', {"parent": "minecraft:item/generated", "textures": {"layer0": f"{M}:item/resonance_phial_{k}"}})
-w(f'{A}/models/item/resonance_phial.json', {"parent": "minecraft:item/generated", "textures": {"layer0": f"{M}:item/resonance_phial_0"},
-  "overrides": [{"predicate": {f"{M}:fill": round(k / 3, 3) - 0.01}, "model": f"{M}:item/phial/resonance_phial_{k}"} for k in range(1, 4)]})
 
 def keep(name, ops):   # the block drops itself with what it held
     return {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0, "conditions": [{"condition": "minecraft:survives_explosion"}],
@@ -169,8 +165,6 @@ w(f'{D}/{M}/recipes/resonance_attuner.json', {"type": "minecraft:crafting_shaped
 w(f'{D}/{M}/recipes/resonance_cell.json', {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["PBP", "GSG", "PBP"],
   "key": {"P": I(f"{M}:iron_plate"), "B": I(f"{M}:emberbrass_ingot"), "G": I("minecraft:glass"), "S": I(f"{M}:resonance_shard")},
   "result": {"item": f"{M}:resonance_cell"}})
-w(f'{D}/{M}/recipes/resonance_phial.json', {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" N ", "G G", " G "],
-  "key": {"N": I(f"{M}:moonsilver_nugget"), "G": I("minecraft:glass")}, "result": {"item": f"{M}:resonance_phial", "count": 2}})
 tag('minecraft/tags/blocks/mineable/pickaxe', [f"{M}:resonance_extractor", f"{M}:resonance_attuner", f"{M}:resonance_cell"])
 w(f'{D}/forge/tags/fluids/raw_resonance.json', {"replace": False, "values": [f"{M}:raw_resonance", f"{M}:flowing_raw_resonance"]})
 
@@ -190,10 +184,6 @@ LANG10 = {
   "block.aof_industry.resonance_attuner.to_cell": "sending to a Cell",
   "block.aof_industry.resonance_cell": "Resonance Cell",
   "block.aof_industry.resonance_cell.holds": "%s / %s Resonance",
-  "item.aof_industry.resonance_phial": "Resonance Phial",
-  "item.aof_industry.resonance_phial.holds": "%s / %s Resonance",
-  "item.aof_industry.resonance_phial.mana": "Drink when full to get back some mana",
-  "item.aof_industry.resonance_phial.mana_full": "Your mana is already full",
 }
 f = f'{A}/lang/en_us.json'; lang = json.load(open(f)); lang.update(LANG10)
 open(f, 'w').write(json.dumps(lang, indent=2, ensure_ascii=False) + '\n')
