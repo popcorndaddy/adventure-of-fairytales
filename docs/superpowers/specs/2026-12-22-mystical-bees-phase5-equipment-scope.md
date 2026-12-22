@@ -1,7 +1,7 @@
 # Mystical Bees phase 5, Equipment: scope proposal (22 Dec 2026)
 
-> **Status (22 Dec 2026):** picks answered 22 Dec (below); the numbers, recipes and Necromancy weapons in E wait on the
-> owner's OK. Nothing is built.
+> **Status (22 Dec 2026):** APPROVED 22 Dec (E: "It looks right"); the set is named Soulforged and is purple (owner).
+> Art next, previewed before anything is built.
 
 Owner, 22 Dec: "Start phase 5". Source: the design bible
 (`docs/superpowers/specs/2026-12-17-mystical-bees-design-bible.md`), sections 12, 13 and 28; the owner's wish for a
@@ -80,3 +80,5 @@ baseline and the loop system before three more are drawn, and Necromancy is the 
 - **Necromancy weapons:** Soul Scythe (wide sweep, heals per mob hit, kills give extra Souls); Gravecaller Staff
   (spends Souls to raise ghost bees on command); Wailing Bow (arrows leave a soul wisp that seeks the nearest hostile
   mob); Bone Ward (a shield; blocking a hit gives a Soul).
+
+Owner, 22 Dec: "It looks right, soulforged is the best name for it, definitely needs to be a purple outfit".
