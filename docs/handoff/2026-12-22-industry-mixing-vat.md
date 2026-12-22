@@ -146,3 +146,34 @@ Plan `docs/superpowers/specs/2026-12-22-industry-ch10-proposal.md` (APPROVED wit
   `AmethystClusterBlock` subclass; `AttunerPartBlock.getTicker` returning null on the server; `AttunerRenderer` using
   `MachineRenderers.model` with `LightTexture.FULL_BRIGHT`; the multipart Extractor blockstate.
 - **Next:** Chapter 11 (Kindling, Reach, Glean; the Rune Table draws from a Cell within 6 blocks), plan already in the Ch 11 proposal.
+
+## 22 Dec 23:30 (Duet): Chapter 11 built: Rune Table, Runesteel, Kindling, Reach and Glean (not compiled)
+- **Rune Table + four Rune Pedestals** (`rune/`): pedestals stand two blocks out on the diagonals. Put the centre item on the table
+  by hand, items on the pedestals, then strike the table with any of our hammers or give it a redstone pulse. The ritual
+  (`RuneRitualRecipe`, type `aof_industry:rune_ritual`, recipes in `data/aof_industry/recipes/rune_ritual/`) draws its Resonance
+  whole from Cells within 6 blocks (`CellBlockEntity.draw`, config `ritualCellReach`). The motion is planned beat by beat in
+  `RuneRules` (dip, lift with overshoot, hover, ingredients spiral in and shrink away, glyph drawn, flash, result pops in, heavy fall,
+  one small bounce; 84 ticks) and drawn by `client/RuneRenderers`. `run_rune.sh` 18/18 checks it for pops.
+- **Rituals:** Runesteel = Steel Ingot + 4 Resonance Shards, 2,000; Blank Sigil x2 = Runesteel + 2 Shards, 1,000; Kindling = Blank +
+  2 Ember Charges + 2 Blaze Rods, 5,000; Reach = Blank + 2 Moonsilver Wire + 2 Eyes of Ender, 5,000; Glean = Blank + Sculk Catalyst
+  + 2 Bottles o' Enchanting + Lapis Block, 5,000. Crafting: Rune Table `BRB / DDD / D D`, Pedestal ` B / D / DDD`.
+- **Sigils bind to a machine face** (sneak-use the sigil on it; sneak-use an empty hand on that face takes it back). One of each kind;
+  slots: tiered smelter/press = tier + 1 (base 1, Moonsilver 4), other machines 2. Stored in `MachineBlockEntity` (`Sigils` NBT,
+  synced), dropped whole when the machine breaks; `client/SigilMarks` draws each mark on its face, breathing, full bright
+  (`textures/block/sigil_mark_*`, 32 px).
+- **Kindling:** a fuel-burning machine (or the Ember Boiler, so the whole heat network) lights from Cells within 8 blocks before it
+  touches fuel: 100 ticks of fire for 200 Resonance (`kindlingPerTick` 2); with no Resonance it falls back to fuel. Reach won't fetch
+  fuel for a kindled machine.
+- **Reach:** every second, one stack (up to 16) of something the machine can use floats in from storage within 8 blocks
+  (`reachRange`), nearest first, with the Assembler's floating-item motion; from other machines it only takes finished results, never
+  from the Rune Table or pedestals. The smelter only takes what it can cook (`reachWants`).
+- **Glean:** banks experience from what the machine makes (the smelter: the recipe's own, like a furnace; others 0.1 an item), up to
+  level 30's worth (1,395 points). An empty hand takes it all; glass bottles make Bottles o' Enchanting at 8 points each. Breaking the
+  machine drops it as orbs.
+- **JEI:** a Rune Ritual category (pedestals at the corners, centre in the middle, Resonance cost under the arrow).
+- **Tests:** `run_rune.sh` 18/18 here; `RuneTests` gametests (ritual makes Runesteel from a Cell; Kindling smelts with no fuel; slot
+  and one-of-each rules; Glean banks and bottles; Reach brings raw gold and coal, leaves dirt) not run.
+- **Likely compile spots:** `MachineBlockEntity` sigil section (records `Sigil`/`Flight`, `resultsOnly` handler), `MachineBlock.sigilUse`
+  (static, also used by `PressBlock`), `SigilMarks` (`RenderLevelStageEvent.Stage.AFTER_PARTICLES`, `Direction.getRotation`),
+  `RuneRenderers` quads, `IndustryJei.RitualCategory`, `RuneRitualRecipe.Serializer` network methods.
+- **Next:** Chapter 12 (Floating Items) proposal and previews.

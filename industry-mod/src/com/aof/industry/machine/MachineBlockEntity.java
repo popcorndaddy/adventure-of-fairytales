@@ -257,7 +257,8 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         boolean turning = turnTicks > 0, heated = heatTicks > 0, turnFirst = turning && turningIsFastest();
         if (turning) turnTicks--;
         if (heated) heatTicks--;
-        if (!isBurning() && work && !turnFirst && !heated && fuelSlot() >= 0) {
+        if (!isBurning() && work && !turnFirst && !heated && fuelSlot() >= 0 && kindle()) { /* a Kindling sigil lit it from the Cells */ }
+        else if (!isBurning() && work && !turnFirst && !heated && fuelSlot() >= 0) {
             ItemStack fuel = items.get(fuelSlot());
             int t = burnTime(fuel);
             if (t > 0) {
@@ -279,6 +280,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
             work(workRate() * turnSpeed);                              // turned: no fuel of its own
         }
         if (upgrades(Upgrade.OUTPUT) > 0 && --pushCooldown <= 0) { pushCooldown = 8; pushOutputs(); }
+        sigilTick();
         boolean hot = isBurning() || heated;
         if (wasHot != hot) level.setBlock(worldPosition, getBlockState().setValue(MachineBlock.LIT, hot), 3);
         updateAnimState(wasHot, hot, work, turning);
@@ -329,7 +331,9 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         return r;
     }
     /** Called when the machine finishes items. */
-    protected void madeItems(int n) { made += n; }
+    public void madeItems(int n) { made += n; if (hasSigil(com.aof.industry.rune.SigilType.GLEAN)) glean(n * xpEach()); }
+    /** Experience one finished item is worth, for a Glean sigil (the smelter gives the recipe's own, like a furnace). */
+    protected float xpEach() { return 0.1f; }
 
     /** Whether any input slot holds something (so fuel is only taken when there's work to burn it on). */
     protected abstract boolean hasInputs();
@@ -377,6 +381,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         tag.putDouble("BurnLeft", burnLeft);
         tag.putDouble("BurnTotal", burnTotal);
         if (made > 0) tag.putLong("Made", made);       // only when used, so unused machines still stack as items
+        saveSigils(tag);
     }
 
     @Override
@@ -388,6 +393,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         burnLeft = tag.getDouble("BurnLeft");
         burnTotal = tag.getDouble("BurnTotal");
         made = tag.getLong("Made");
+        loadSigils(tag);
     }
 
     // ---- other mods' pipes see the same faces as hoppers (top = inputs, sides = fuel, bottom = outputs), each one
@@ -422,6 +428,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         t.putDouble("BurnLeft", burnLeft); t.putDouble("BurnTotal", burnTotal);
         t.putInt("Faces", faces.pack());
         t.putByte("Anim", (byte) animState.id()); t.putLong("AnimStart", stateStart);
+        saveSigils(t);
     }
     protected void readClientData(CompoundTag t) {
         burnLeft = t.getDouble("BurnLeft"); burnTotal = t.getDouble("BurnTotal");
@@ -430,6 +437,195 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
             animState = com.aof.industry.anim.AnimState.byId(t.getByte("Anim")); stateStart = t.getLong("AnimStart");
             motion.onState(animState, stateStart);
         }
+        loadSigils(t);
+        if (sigils.isEmpty() && flights.isEmpty()) com.aof.industry.rune.SigilBound.CLIENT.remove(this); else com.aof.industry.rune.SigilBound.CLIENT.add(this);
+    }
+
+    // ---- sigils (Ch 11, owner 22 Dec): bound to a face, glowing there; Kindling, Reach and Glean ----
+    public record Sigil(com.aof.industry.rune.SigilType type, Direction face) {}
+    /** A Reach sigil's delivery floating in from storage: it goes into the machine when it lands. */
+    public record Flight(ItemStack stack, net.minecraft.world.phys.Vec3 from, net.minecraft.world.phys.Vec3 to, long start, int slot) {
+        public long lands() { return start + (long) com.aof.industry.anim.TransitMotion.duration(from.distanceTo(to)); }
+    }
+    private final java.util.List<Sigil> sigils = new java.util.ArrayList<>();
+    private final java.util.List<Flight> flights = new java.util.ArrayList<>();
+    private float gleaned;
+    public java.util.List<Sigil> sigils() { return sigils; }
+    public java.util.List<Flight> flights() { return flights; }
+    public float gleaned() { return gleaned; }
+    public boolean hasSigil(com.aof.industry.rune.SigilType t) { for (Sigil s : sigils) if (s.type() == t) return true; return false; }
+    /** Smelters and presses come in tiers (one more slot each); the other machines get 2. */
+    protected boolean tiered() { return false; }
+    public int sigilSlots() {
+        int tier = getBlockState().getBlock() instanceof MachineBlock b ? b.tier() : 0;
+        return com.aof.industry.rune.RuneRules.slots(tiered(), tier);
+    }
+    /** Binds a sigil to a face; returns why not, or null when it's bound. */
+    @javax.annotation.Nullable public net.minecraft.network.chat.Component bindSigil(com.aof.industry.rune.SigilType t, Direction face) {
+        if (hasSigil(t)) return net.minecraft.network.chat.Component.translatable("machine.aof_industry.sigil.already");
+        if (sigils.size() >= sigilSlots()) return net.minecraft.network.chat.Component.translatable("machine.aof_industry.sigil.full", sigilSlots());
+        if (t == com.aof.industry.rune.SigilType.KINDLING && fuelSlot() < 0 && !(this instanceof com.aof.industry.heat.EmberBoilerBlockEntity))
+            return net.minecraft.network.chat.Component.translatable("machine.aof_industry.sigil.no_fire");
+        sigils.add(new Sigil(t, face)); setChanged(); syncToClients();
+        return null;
+    }
+    /** Takes the last sigil off a face (sneak-right-click it with an empty hand); empty if that face has none. */
+    public ItemStack unbindSigil(Direction face) {
+        for (int i = sigils.size() - 1; i >= 0; i--) if (sigils.get(i).face() == face) {
+            Sigil s = sigils.remove(i); setChanged(); syncToClients();
+            return new ItemStack(com.aof.industry.rune.Sigils.item(s.type()));
+        }
+        return ItemStack.EMPTY;
+    }
+    /** Broken: its sigils drop whole, its banked experience as orbs, and anything still floating in lands at once. */
+    public void dropSigils() {
+        if (level == null || level.isClientSide) return;
+        for (Sigil s : sigils) net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + .5, worldPosition.getY() + .5, worldPosition.getZ() + .5,
+                new ItemStack(com.aof.industry.rune.Sigils.item(s.type())));
+        for (Flight f : flights) net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + .5, worldPosition.getY() + .5, worldPosition.getZ() + .5, f.stack());
+        if (gleaned >= 1 && level instanceof net.minecraft.server.level.ServerLevel sl)
+            net.minecraft.world.entity.ExperienceOrb.award(sl, net.minecraft.world.phys.Vec3.atCenterOf(worldPosition), (int) gleaned);
+        sigils.clear(); flights.clear(); gleaned = 0;
+    }
+
+    /** Kindling: light the fire from the Cells within reach, a stretch at a time; false with no sigil or not enough Resonance. */
+    protected boolean kindle() {
+        if (!hasSigil(com.aof.industry.rune.SigilType.KINDLING) || level == null) return false;
+        int ticks = 100;
+        long cost = com.aof.industry.rune.RuneRules.kindleCost(ticks, com.aof.industry.ServerConfig.KINDLING_PER_TICK.get());
+        if (com.aof.industry.resonance.CellBlockEntity.draw(level, worldPosition, com.aof.industry.ServerConfig.KINDLING_REACH.get(), cost, true) < cost) return false;
+        burnLeft = burnTotal = ticks;
+        return true;
+    }
+
+    /** Glean: banks experience, up to what level 30 takes. */
+    protected void glean(float xp) {
+        float was = gleaned;
+        gleaned = Math.min(com.aof.industry.rune.RuneRules.gleanCap(), gleaned + xp);
+        if ((int) was != (int) gleaned) setChanged();
+    }
+    /** A player takes the banked experience (an empty hand) or bottles it (a glass bottle: 8 points a bottle). */
+    public boolean takeGleaned(net.minecraft.world.entity.player.Player p, ItemStack held) {
+        if (!hasSigil(com.aof.industry.rune.SigilType.GLEAN) || gleaned < 1) return false;
+        if (held.is(net.minecraft.world.item.Items.GLASS_BOTTLE)) {
+            int n = Math.min(held.getCount(), (int) (gleaned / com.aof.industry.rune.RuneRules.BOTTLE_POINTS));
+            if (n <= 0) return false;
+            gleaned -= n * com.aof.industry.rune.RuneRules.BOTTLE_POINTS;
+            if (!p.getAbilities().instabuild) held.shrink(n);
+            p.getInventory().placeItemBackInInventory(new ItemStack(net.minecraft.world.item.Items.EXPERIENCE_BOTTLE, n));
+            level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.BOTTLE_FILL, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.2f);
+        } else if (held.isEmpty()) {
+            p.giveExperiencePoints((int) gleaned);
+            gleaned -= (int) gleaned;
+            level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.EXPERIENCE_ORB_PICKUP, net.minecraft.sounds.SoundSource.PLAYERS, 0.6f, 1.1f);
+        } else return false;
+        setChanged();
+        return true;
+    }
+
+    private int reachLook;
+    /** Whether a Reach sigil should bring this item for the inputs (machines that take anything narrow it to what they can use). */
+    protected boolean reachWants(ItemStack s) { return goesWithInputs(s); }
+    /** Every tick: Reach deliveries land; now and then Reach looks for something the machine could use. */
+    protected void sigilTick() {
+        if (!flights.isEmpty()) {
+            long now = level.getGameTime(); boolean landed = false;
+            for (var it = flights.iterator(); it.hasNext(); ) {
+                Flight f = it.next();
+                if (now < f.lands()) continue;
+                it.remove(); landed = true;
+                ItemStack in = items.get(f.slot()), rest = f.stack();
+                if (canPlaceItem(f.slot(), rest) && (in.isEmpty() || ItemStack.isSameItemSameTags(in, rest))) {
+                    int room = Math.min(rest.getMaxStackSize(), getMaxStackSize()) - in.getCount(), n = Math.min(room, rest.getCount());
+                    if (n > 0) { items.set(f.slot(), rest.copyWithCount(in.getCount() + n)); rest = rest.copyWithCount(rest.getCount() - n); }
+                }
+                if (!rest.isEmpty()) net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + .5, worldPosition.getY() + 1.1, worldPosition.getZ() + .5, rest);
+            }
+            if (landed) { setChanged(); syncToClients(); }
+        }
+        if (hasSigil(com.aof.industry.rune.SigilType.REACH) && --reachLook <= 0) { reachLook = 20; reach(); }
+    }
+
+    /** Reach: one item stack (up to 16) this machine can take, from storage within 8 blocks, floats over to the slot it fits. */
+    private void reach() {
+        java.util.List<Integer> slots = new java.util.ArrayList<>(inputSlots());
+        if (fuelSlot() >= 0 && !hasSigil(com.aof.industry.rune.SigilType.KINDLING)) slots.add(fuelSlot());
+        int reach = com.aof.industry.ServerConfig.REACH_RANGE.get();
+        for (var be : com.aof.industry.rune.Sigils.storageNear(level, worldPosition, reach)) {
+            if (be == this) continue;
+            var src = com.aof.industry.rune.Sigils.source(be);
+            if (src == null) continue;
+            for (int k = 0; k < src.getSlots(); k++) {
+                ItemStack s = src.getStackInSlot(k);
+                if (s.isEmpty()) continue;
+                for (int i : slots) {
+                    ItemStack in = items.get(i);
+                    int coming = 0; for (Flight f : flights) if (f.slot() == i) coming += f.stack().getCount();
+                    boolean fuel = i == fuelSlot();
+                    if (fuel ? burnTime(s) <= 0 : !reachWants(s)) continue;
+                    if (!canPlaceItem(i, s) || !in.isEmpty() && !ItemStack.isSameItemSameTags(in, s)) continue;
+                    if (in.isEmpty() && coming > 0) continue;   // one kind on its way at a time
+                    int room = Math.min(s.getMaxStackSize(), getMaxStackSize()) - in.getCount() - coming, n = Math.min(Math.min(16, room), s.getCount());
+                    if (n <= 0) continue;
+                    ItemStack got = src.extractItem(k, n, false);
+                    if (got.isEmpty()) continue;
+                    var from = net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()).add(0, .5, 0);
+                    flights.add(new Flight(got, from, net.minecraft.world.phys.Vec3.atCenterOf(worldPosition).add(0, .5, 0), level.getGameTime(), i));
+                    setChanged(); syncToClients();
+                    return;
+                }
+            }
+        }
+    }
+
+    /** Only this machine's finished results, for another machine's Reach sigil to take from. */
+    public IItemHandler resultsOnly() {
+        return new IItemHandler() {
+            @Override public int getSlots() { return outputSlots().length; }
+            @Override public ItemStack getStackInSlot(int k) { return items.get(outputSlots()[k]); }
+            @Override public ItemStack insertItem(int k, ItemStack s, boolean sim) { return s; }
+            @Override public ItemStack extractItem(int k, int n, boolean sim) {
+                int slot = outputSlots()[k]; ItemStack in = items.get(slot);
+                if (in.isEmpty() || n <= 0) return ItemStack.EMPTY;
+                ItemStack out = in.copyWithCount(Math.min(n, in.getCount()));
+                if (!sim) { in.shrink(out.getCount()); setChanged(); syncToClients(); }
+                return out;
+            }
+            @Override public int getSlotLimit(int k) { return 64; }
+            @Override public boolean isItemValid(int k, ItemStack s) { return false; }
+        };
+    }
+
+    private void saveSigils(CompoundTag t) {
+        if (!sigils.isEmpty()) {
+            net.minecraft.nbt.ListTag l = new net.minecraft.nbt.ListTag();
+            for (Sigil s : sigils) { CompoundTag c = new CompoundTag(); c.putString("Type", s.type().id()); c.putByte("Face", (byte) s.face().get3DDataValue()); l.add(c); }
+            t.put("Sigils", l);
+        }
+        if (!flights.isEmpty()) {
+            net.minecraft.nbt.ListTag l = new net.minecraft.nbt.ListTag();
+            for (Flight f : flights) {
+                CompoundTag c = f.stack().save(new CompoundTag());
+                c.putDouble("FX", f.from().x); c.putDouble("FY", f.from().y); c.putDouble("FZ", f.from().z);
+                c.putDouble("TX", f.to().x); c.putDouble("TY", f.to().y); c.putDouble("TZ", f.to().z);
+                c.putLong("Start", f.start()); c.putInt("Slot", f.slot()); l.add(c);
+            }
+            t.put("Flights", l);
+        }
+        if (gleaned > 0) t.putFloat("Gleaned", gleaned);
+    }
+    private void loadSigils(CompoundTag t) {
+        sigils.clear(); flights.clear();
+        for (var x : t.getList("Sigils", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
+            CompoundTag c = (CompoundTag) x; var ty = com.aof.industry.rune.SigilType.byId(c.getString("Type"));
+            if (ty != null) sigils.add(new Sigil(ty, Direction.from3DDataValue(c.getByte("Face"))));
+        }
+        for (var x : t.getList("Flights", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
+            CompoundTag c = (CompoundTag) x;
+            flights.add(new Flight(ItemStack.of(c), new net.minecraft.world.phys.Vec3(c.getDouble("FX"), c.getDouble("FY"), c.getDouble("FZ")),
+                    new net.minecraft.world.phys.Vec3(c.getDouble("TX"), c.getDouble("TY"), c.getDouble("TZ")), c.getLong("Start"), c.getInt("Slot")));
+        }
+        gleaned = t.getFloat("Gleaned");
     }
     protected void syncToClients() { if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2); }
 }

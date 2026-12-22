@@ -243,6 +243,25 @@ public final class Registry {
     public static final RegistryObject<BlockEntityType<com.aof.industry.resonance.CellBlockEntity>> RESONANCE_CELL_BE = BLOCK_ENTITIES.register("resonance_cell",
             () -> BlockEntityType.Builder.of(com.aof.industry.resonance.CellBlockEntity::new, RESONANCE_CELL.get()).build(null));
 
+    // ---- Stage III, Ch 11: runes and sigils (owner approved 22 Dec: Kindling, Reach and Glean) ----
+    private static BlockBehaviour.Properties runeStone() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).strength(3.5f, 9.0f).sound(SoundType.DEEPSLATE_BRICKS).requiresCorrectToolForDrops().noOcclusion().lightLevel(s -> 4);
+    }
+    public static final RegistryObject<Block> RUNE_TABLE = block("rune_table", () -> new com.aof.industry.rune.RuneTableBlock(runeStone()));
+    public static final RegistryObject<Block> RUNE_PEDESTAL = block("rune_pedestal", () -> new com.aof.industry.rune.RunePedestalBlock(runeStone()));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.rune.RuneTableBlockEntity>> RUNE_TABLE_BE = BLOCK_ENTITIES.register("rune_table",
+            () -> BlockEntityType.Builder.of(com.aof.industry.rune.RuneTableBlockEntity::new, RUNE_TABLE.get()).build(null));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.rune.RunePedestalBlockEntity>> RUNE_PEDESTAL_BE = BLOCK_ENTITIES.register("rune_pedestal",
+            () -> BlockEntityType.Builder.of(com.aof.industry.rune.RunePedestalBlockEntity::new, RUNE_PEDESTAL.get()).build(null));
+    public static final RegistryObject<Item> RUNESTEEL_INGOT = item("runesteel_ingot");
+    public static final RegistryObject<Item> BLANK_SIGIL = ITEMS.register("blank_sigil", () -> new Item(new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> KINDLING_SIGIL = ITEMS.register("kindling_sigil",
+            () -> new com.aof.industry.rune.SigilItem(com.aof.industry.rune.SigilType.KINDLING, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final RegistryObject<Item> REACH_SIGIL = ITEMS.register("reach_sigil",
+            () -> new com.aof.industry.rune.SigilItem(com.aof.industry.rune.SigilType.REACH, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final RegistryObject<Item> GLEAN_SIGIL = ITEMS.register("glean_sigil",
+            () -> new com.aof.industry.rune.SigilItem(com.aof.industry.rune.SigilType.GLEAN, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
+
     // ---- materials ----
     public static final RegistryObject<Item> RAW_EMBERSTONE = item("raw_emberstone");
     public static final RegistryObject<Item> RAW_MOONSILVER = item("raw_moonsilver");
@@ -287,6 +306,10 @@ public final class Registry {
             () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "hammering")));
     public static final RegistryObject<RecipeSerializer<com.aof.industry.anvil.HammeringRecipe>> HAMMERING_SERIALIZER =
             SERIALIZERS.register("hammering", com.aof.industry.anvil.HammeringRecipe.Serializer::new);
+    public static final RegistryObject<RecipeType<com.aof.industry.rune.RuneRitualRecipe>> RUNE_RITUAL = RECIPE_TYPES.register("rune_ritual",
+            () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "rune_ritual")));
+    public static final RegistryObject<RecipeSerializer<com.aof.industry.rune.RuneRitualRecipe>> RUNE_RITUAL_SERIALIZER =
+            SERIALIZERS.register("rune_ritual", com.aof.industry.rune.RuneRitualRecipe.Serializer::new);
     public static final RegistryObject<RecipeSerializer<PressingRecipe>> PRESSING_SERIALIZER = SERIALIZERS.register("pressing", () -> new PressingSerializer(PressingRecipe.Kind.PRESSING));
     public static final RegistryObject<RecipeType<PressingRecipe>> ALLOYING = RECIPE_TYPES.register("alloying",
             () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "alloying")));

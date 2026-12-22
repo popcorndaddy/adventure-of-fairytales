@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BRB",
+    "DDD",
+    "D D"
+  ],
+  "key": {
+    "B": {
+      "item": "aof_industry:emberbrass_ingot"
+    },
+    "R": {
+      "item": "aof_industry:resonance_block"
+    },
+    "D": {
+      "item": "minecraft:polished_deepslate"
+    }
+  },
+  "result": {
+    "item": "aof_industry:rune_table"
+  }
+}

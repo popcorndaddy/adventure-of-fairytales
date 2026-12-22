@@ -40,6 +40,8 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(Registry.SIFTER_BE.get(), OreRenderers.Sifter::new);
             e.registerBlockEntityRenderer(Registry.SIFTING_TABLE_BE.get(), OreRenderers.Table::new);
             e.registerBlockEntityRenderer(Registry.RESONANCE_ATTUNER_PART_BE.get(), AttunerRenderer::new);
+            e.registerBlockEntityRenderer(Registry.RUNE_TABLE_BE.get(), RuneRenderers.Table::new);
+            e.registerBlockEntityRenderer(Registry.RUNE_PEDESTAL_BE.get(), RuneRenderers.Pedestal::new);
         });
         modBus.addListener((ModelEvent.ModifyBakingResult e) -> {                        // the conveyor's mesh is worked out, not drawn in a file
             var id = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(Registry.CONVEYOR.get());
@@ -60,6 +62,7 @@ public final class ClientSetup {
             e.register(FilterRenderer.GATE); e.register(FilterRenderer.GRATE);
             for (var m : TransferArmRenderer.MODELS) e.register(m);
             e.register(AttunerRenderer.RING); e.register(AttunerRenderer.CRYSTAL);
+            e.register(RuneRenderers.RING); e.register(RuneRenderers.RING_LIT);
         });
         modBus.addListener((net.minecraftforge.client.event.RegisterParticleProvidersEvent e) ->
                 { e.registerSpriteSet(Registry.ANVIL_SPARK.get(), AnvilSparkParticle.Provider::new); e.registerSpriteSet(Registry.RUNE_SMOKE.get(), RuneSmokeParticle.Provider::new);
@@ -70,6 +73,7 @@ public final class ClientSetup {
         MinecraftForge.EVENT_BUS.addListener(ResonanceClient::tick);
         MinecraftForge.EVENT_BUS.addListener(SpectaclesOverlay::tick);
         MinecraftForge.EVENT_BUS.addListener(SpectaclesOverlay::render);
+        MinecraftForge.EVENT_BUS.addListener(SigilMarks::render);
         modBus.addListener((net.minecraftforge.client.event.RegisterGuiOverlaysEvent e) ->
                 e.registerAbove(net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.CROSSHAIR.id(), "spectacles", SpectaclesOverlay::hud));
         MinecraftForge.EVENT_BUS.addListener(FrameRecorder::register);

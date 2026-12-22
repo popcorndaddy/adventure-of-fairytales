@@ -21,6 +21,7 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.IntValue POCKET_RARITY, COMPASS_REACH, SPECTACLES_RANGE;
     public static final ForgeConfigSpec.DoubleValue ECHO_BLOOM_CHANCE, RESONANCE_GROWTH;
     public static final ForgeConfigSpec.DoubleValue EXTRACTOR_DRAW;
+    public static final ForgeConfigSpec.IntValue KINDLING_PER_TICK, KINDLING_REACH, REACH_RANGE, RITUAL_CELL_REACH;
     public static final ForgeConfigSpec.IntValue EXTRACTOR_REACH, EXTRACTOR_MOST, SLIVER_MB, BLOOM_MB, CLUSTER_MB, ATTUNE_RATE, RESONANCE_PER_MB, CELL_CAPACITY, STREAM_REACH;
     public static final ForgeConfigSpec.BooleanValue GEODES_REGROW;
     public static final ForgeConfigSpec.BooleanValue ANVIL_BEAT;
@@ -111,6 +112,13 @@ public final class ServerConfig {
         RESONANCE_PER_MB = b.comment("Resonance made from each mB of Raw Resonance.").defineInRange("resonancePerMb", 25, 1, 1000);
         CELL_CAPACITY = b.comment("Resonance one Resonance Cell holds.").defineInRange("cellCapacity", 50000, 1000, 10_000_000);
         STREAM_REACH = b.comment("How many blocks the Attuner's stream of light reaches to find a Cell.").defineInRange("streamReach", 12, 2, 32);
+        b.pop();
+        b.push("sigils");
+        KINDLING_PER_TICK = b.comment("Resonance a Kindling sigil takes from the Cells for each tick of fire (20 ticks = 1 second).",
+                "At 2, a Cell of 50,000 keeps one smelter burning about 20 minutes.").defineInRange("kindlingPerTick", 2, 0, 1000);
+        KINDLING_REACH = b.comment("How many blocks away a Kindling sigil draws from Resonance Cells.").defineInRange("kindlingReach", 8, 2, 32);
+        REACH_RANGE = b.comment("How many blocks away a Reach sigil takes items from chests and other storage.").defineInRange("reachRange", 8, 2, 32);
+        RITUAL_CELL_REACH = b.comment("How many blocks away the Rune Table draws Resonance for a ritual.").defineInRange("ritualCellReach", 6, 2, 32);
         b.pop();
         b.push("sorting_station");
         SORTER_PACE = b.comment("Ticks between the Sorting Station sending one lot (20 ticks = 1 second).")

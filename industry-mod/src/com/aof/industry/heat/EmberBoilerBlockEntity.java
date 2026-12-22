@@ -94,10 +94,11 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
                 if (now - lastWork.getOrDefault(p, now - COOL_TICKS) < COOL_TICKS) { want.add(m); demand.add(d); }
             }
         }
+        sigilTick();
         boolean wasLit = getBlockState().getValue(MachineBlock.LIT);
         heating = 0; using = 0;
         if (!want.isEmpty()) {
-            if (burnLeft <= 0 && total > 0) {
+            if (burnLeft <= 0 && total > 0 && !kindle()) {           // a Kindling sigil runs the whole network on Resonance
                 ItemStack fuel = items.get(FUEL);
                 int t = burnTime(fuel);
                 if (t > 0) {

@@ -1,6 +1,6 @@
 # Chapter 11, "The Rune Table": proposal (Duet, 22 Dec 2026, for the owner's OK)
 
-> **Status:** PROPOSED, revised 22 Dec (sigils, Runesteel, Extractor fixes; Phial cut, Ward and Quiet cut, Ch 9-10 redesign pending). Nothing built yet. From the v2 spec (§2 Ch 11 and §4 "Sigils and the Rune Table"): Runesteel, the Rune
+> **Status:** IMPLEMENTED 22 Dec 23:30 by Duet (owner's "Build it" for Kindling, Reach and Glean), not compiled; see the handoff's newest section. Earlier: revised 22 Dec (sigils, Runesteel, Extractor fixes; Phial cut, Ward and Quiet cut). From the v2 spec (§2 Ch 11 and §4 "Sigils and the Rune Table"): Runesteel, the Rune
 Table and its ceremony, Blank Sigils, and the first four sigils (Kindling, Reach, Ward, Quiet).
 
 ## The player's moment

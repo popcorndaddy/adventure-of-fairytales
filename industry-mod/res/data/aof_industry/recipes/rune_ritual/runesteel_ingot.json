@@ -1,0 +1,24 @@
+{
+  "type": "aof_industry:rune_ritual",
+  "centre": {
+    "item": "aof_industry:steel_ingot"
+  },
+  "pedestals": [
+    {
+      "item": "aof_industry:resonance_shard"
+    },
+    {
+      "item": "aof_industry:resonance_shard"
+    },
+    {
+      "item": "aof_industry:resonance_shard"
+    },
+    {
+      "item": "aof_industry:resonance_shard"
+    }
+  ],
+  "resonance": 2000,
+  "result": {
+    "item": "aof_industry:runesteel_ingot"
+  }
+}

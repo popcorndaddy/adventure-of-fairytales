@@ -37,6 +37,8 @@
     "aof_industry:resonance_attuner",
     "aof_industry:resonance_cell",
     "aof_industry:resonance_attuner_column",
-    "aof_industry:resonance_attuner_crown"
+    "aof_industry:resonance_attuner_crown",
+    "aof_industry:rune_table",
+    "aof_industry:rune_pedestal"
   ]
 }

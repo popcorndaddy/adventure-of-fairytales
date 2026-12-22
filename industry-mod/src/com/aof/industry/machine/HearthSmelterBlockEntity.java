@@ -91,6 +91,7 @@ public final class HearthSmelterBlockEntity extends MachineBlockEntity {
                 ItemStack out = items.get(OUT + l);
                 if (out.isEmpty()) items.set(OUT + l, result); else out.grow(result.getCount());
                 items.get(IN + l).shrink(1);
+                lastXp = r.getExperience();
                 madeItems(result.getCount());
             }
         }
@@ -106,6 +107,12 @@ public final class HearthSmelterBlockEntity extends MachineBlockEntity {
     @Override public void clientTick() { motion.tickWheel(getBlockState().getValue(MachineBlock.LIT)); }
 
     @Override protected int fuelSlot() { return FUEL; }
+    @Override protected boolean tiered() { return true; }
+    /** A Reach sigil only brings what this smelter can cook. */
+    @Override protected boolean reachWants(ItemStack s) { return recipe(s).isPresent(); }
+    private float lastXp;
+    /** A Glean sigil banks what a furnace would give for it. */
+    @Override protected float xpEach() { return lastXp; }
     @Override protected int[] outputSlots() { return new int[]{7, 8, 9, 10, 11, 12, 13}; }
     @Override protected int upgradeSlot(Upgrade u) { return UPG + u.ordinal(); }
 

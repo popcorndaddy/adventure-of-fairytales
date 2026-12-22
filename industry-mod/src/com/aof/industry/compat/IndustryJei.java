@@ -42,6 +42,7 @@ public final class IndustryJei implements IModPlugin {
     public static final RecipeType<com.aof.industry.ore.SiftingRecipe> SIFTING = RecipeType.create("aof_industry", "sifting", com.aof.industry.ore.SiftingRecipe.class);
     public static final RecipeType<ChanceCategory.Roll> LOOSE = RecipeType.create("aof_industry", "sifter_finds", ChanceCategory.Roll.class);
     public static final RecipeType<ChanceCategory.Roll> BRUSHING = RecipeType.create("aof_industry", "brushing_finds", ChanceCategory.Roll.class);
+    public static final RecipeType<com.aof.industry.rune.RuneRitualRecipe> RUNE_RITUAL = RecipeType.create("aof_industry", "rune_ritual", com.aof.industry.rune.RuneRitualRecipe.class);
     public static final RecipeType<com.aof.industry.anvil.HammeringRecipe> HAMMERING = RecipeType.create("aof_industry", "hammering", com.aof.industry.anvil.HammeringRecipe.class);
 
     @Override public ResourceLocation getPluginUid() { return new ResourceLocation("aof_industry", "jei"); }
@@ -52,6 +53,7 @@ public final class IndustryJei implements IModPlugin {
                 new PressCategory(r.getJeiHelpers().getGuiHelper(), CRUSHING, Registry.CRUSHER.get(), "jei.aof_industry.crushing"),
                 new SiftCategory(r.getJeiHelpers().getGuiHelper()));
         r.addRecipeCategories(new HammerCategory(r.getJeiHelpers().getGuiHelper()));
+        r.addRecipeCategories(new RitualCategory(r.getJeiHelpers().getGuiHelper()));
         r.addRecipeCategories(new ChanceCategory(r.getJeiHelpers().getGuiHelper(), LOOSE, new ItemStack(Registry.SIFTER.get()), "jei.aof_industry.sifter_finds"),
                 new ChanceCategory(r.getJeiHelpers().getGuiHelper(), BRUSHING, new ItemStack(Registry.SIFTING_TABLE.get()), "jei.aof_industry.brushing_finds"));
     }
@@ -63,6 +65,7 @@ public final class IndustryJei implements IModPlugin {
         if (level != null) r.addRecipes(CRUSHING, level.getRecipeManager().getAllRecipesFor(Registry.CRUSHING.get()));
         if (level != null) r.addRecipes(SIFTING, level.getRecipeManager().getAllRecipesFor(Registry.SIFTING.get()));
         r.addRecipes(HAMMERING, hammering(level));
+        if (level != null) r.addRecipes(RUNE_RITUAL, level.getRecipeManager().getAllRecipesFor(Registry.RUNE_RITUAL.get()));
         if (level != null) r.addRecipes(LOOSE, loose(level));
         r.addRecipes(BRUSHING, brushing());
         info(r, Registry.ARTIFICERS_ANVIL.get(), "jei.aof_industry.info.anvil");
@@ -191,6 +194,8 @@ public final class IndustryJei implements IModPlugin {
         r.addRecipeCatalyst(new ItemStack(Registry.SIFTING_TABLE.get()), SIFTING);
         r.addRecipeCatalyst(new ItemStack(Registry.SIFTER.get()), SIFTING);
         r.addRecipeCatalyst(new ItemStack(Registry.ARTIFICERS_ANVIL.get()), HAMMERING);
+        r.addRecipeCatalyst(new ItemStack(Registry.RUNE_TABLE.get()), RUNE_RITUAL);
+        r.addRecipeCatalyst(new ItemStack(Registry.RUNE_PEDESTAL.get()), RUNE_RITUAL);
         r.addRecipeCatalyst(new ItemStack(Registry.SIFTER.get()), LOOSE);
         r.addRecipeCatalyst(new ItemStack(Registry.SIFTING_TABLE.get()), BRUSHING);
         r.addRecipeCatalyst(new ItemStack(Registry.ARTIFICERS_HAMMER.get()), HAMMERING);
@@ -296,6 +301,31 @@ public final class IndustryJei implements IModPlugin {
         @Override public void draw(com.aof.industry.anvil.HammeringRecipe r, IRecipeSlotsView v, GuiGraphics g, double mx, double my) {
             arrow.draw(g, 46, 19);
             g.drawString(Minecraft.getInstance().font, Component.translatable("jei.aof_industry.strikes"), 30, 31, 0xFF808080, false);
+        }
+    }
+
+    /** The centre item in the middle, the four pedestals round it at the corners (as they stand round the table), the result to the
+     *  right, and the Resonance the ritual draws from Cells written underneath. */
+    static final class RitualCategory implements IRecipeCategory<com.aof.industry.rune.RuneRitualRecipe> {
+        private final IDrawable icon, arrow;
+        RitualCategory(IGuiHelper g) {
+            icon = g.createDrawableItemStack(new ItemStack(Registry.RUNE_TABLE.get()));
+            arrow = g.getRecipeArrow();
+        }
+        @Override public RecipeType<com.aof.industry.rune.RuneRitualRecipe> getRecipeType() { return RUNE_RITUAL; }
+        @Override public Component getTitle() { return Component.translatable("jei.aof_industry.rune_ritual"); }
+        @Override public IDrawable getIcon() { return icon; }
+        @Override public int getWidth() { return 130; }
+        @Override public int getHeight() { return 66; }
+        @Override public void setRecipe(IRecipeLayoutBuilder b, com.aof.industry.rune.RuneRitualRecipe r, IFocusGroup f) {
+            int[][] at = {{1, 1}, {41, 1}, {1, 41}, {41, 41}};
+            for (int i = 0; i < r.pedestals().size(); i++) b.addSlot(RecipeIngredientRole.INPUT, at[i][0], at[i][1]).setStandardSlotBackground().addIngredients(r.pedestals().get(i));
+            b.addSlot(RecipeIngredientRole.INPUT, 21, 21).setStandardSlotBackground().addIngredients(r.centre());
+            b.addSlot(RecipeIngredientRole.OUTPUT, 104, 21).setOutputSlotBackground().addItemStack(r.result());
+        }
+        @Override public void draw(com.aof.industry.rune.RuneRitualRecipe r, IRecipeSlotsView v, GuiGraphics g, double mx, double my) {
+            arrow.draw(g, 70, 21);
+            if (r.resonance() > 0) g.drawString(Minecraft.getInstance().font, Component.translatable("jei.aof_industry.rune_ritual.resonance", r.resonance()), 62, 46, 0xFF8A5FC8, false);
         }
     }
 }

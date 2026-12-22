@@ -1,0 +1,24 @@
+{
+  "type": "aof_industry:rune_ritual",
+  "centre": {
+    "item": "aof_industry:blank_sigil"
+  },
+  "pedestals": [
+    {
+      "item": "aof_industry:ember_charge"
+    },
+    {
+      "item": "aof_industry:ember_charge"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    }
+  ],
+  "resonance": 5000,
+  "result": {
+    "item": "aof_industry:kindling_sigil"
+  }
+}

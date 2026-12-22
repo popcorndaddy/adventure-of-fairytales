@@ -94,24 +94,12 @@ GLYPHS = {
                   "...#.#",
                   "..#.#.",
                   ".#.#.."], 'D8F0FF', '6FB8F0'),          # two chevrons reaching forward
-    'ward':     (["######",
-                  "#....#",
-                  "#.##.#",
-                  "#.##.#",
-                  ".#..#.",
-                  "..##.."], 'FFF2B8', 'D8B85A'),          # a shield with a keep inside
-    'quiet':    (["......",
-                  "......",
-                  "#....#",
-                  ".####.",
-                  "#.##.#",
-                  "......"], 'EEF0F4', 'A0A6B0'),          # a closed eye, its lashes down
     'glean':    (["..##..",
                   ".#..#.",
                   "#.##.#",
                   "#.##.#",
                   ".#..#.",
-                  "..##.."], 'E4FF8A', '7FD14A'),          # an experience orb: a ring with a bright heart (proposed in place of Quiet)
+                  "..##.."], 'E4FF8A', '7FD14A'),          # an experience orb: a ring with a bright heart
 }
 def mix(a, b, t): return tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
@@ -133,8 +121,47 @@ def disc(glyph=None):
                     im.putpixel(p, mix(hexrgb(DISC_PAL['f']), hexrgb(glow), 0.45) + (255,))
     return im
 
+# The mark a bound sigil leaves glowing on a machine's face (and the Rune Table's ritual rune): a faint ring and the glyph at twice
+# size, its core bright and a soft edge of the same colour round it. Drawn translucent, full bright, in the block atlas.
+def ring32():
+    # a crisp one-pixel circle, radius 14.5 on a 32 grid (midpoint circle, so every step is a whole pixel)
+    pts, x, y, d = set(), 14, 0, 1 - 14
+    while x >= y:
+        for a, b in ((x, y), (y, x)):
+            for sa in (1, -1):
+                for sb in (1, -1): pts.add((15 + (a if sa > 0 else -a + 1), 15 + (b if sb > 0 else -b + 1)))
+        y += 1
+        if d < 0: d += 2 * y + 1
+        else: x -= 1; d += 2 * (y - x) + 1
+    return pts
+RUNE = (["#....#",
+         ".#..#.",
+         "..##..",
+         "..##..",
+         ".#..#.",
+         "#.##.#"], 'E6D4FF', '9B6FE0')                 # the ritual's own rune: a crossed stave over a cup, in Resonance violet
+
+def mark(rows, core, glow):
+    # 32 x 32: the ring faint, the glyph at three times size (18 px, centred), its edge a step toward the glow colour and a thin,
+    # dim halo outside it, so the shape still reads on a busy machine face.
+    im = Image.new('RGBA', (32, 32)); G, C = hexrgb(glow), hexrgb(core)
+    for p in ring32(): im.putpixel(p, G + (120,))
+    on = {(7 + 3 * i + a, 7 + 3 * j + b) for j, row in enumerate(rows) for i, ch in enumerate(row) if ch == '#' for a in range(3) for b in range(3)}
+    for (x, y) in on:
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            p = (x + dx, y + dy)
+            if p not in on: im.putpixel(p, G + (95,))
+    for (x, y) in on:
+        lit = (x - 1, y) not in on or (x, y - 1) not in on          # top-left edges paler, bottom-right edges toward the glow
+        dark = (x + 1, y) not in on or (x, y + 1) not in on
+        c = mix(C, (255, 255, 255), 0.35) if lit and not dark else mix(C, G, 0.45) if dark else C
+        im.putpixel((x, y), c + (255,))
+    return im
+
 if __name__ == '__main__':
     T = sys.argv[1] + '/textures/item/'; os.makedirs(T, exist_ok=True)
     ingot_strip().save(T + 'runesteel_ingot.png'); open(T + 'runesteel_ingot.png.mcmeta', 'w').write('{"animation": {"frametime": 6, "interpolate": true}}'); disc().save(T + 'blank_sigil.png')
     for g in GLYPHS: disc(g).save(T + f'{g}_sigil.png')
+    B = sys.argv[1] + '/textures/block/'; os.makedirs(B, exist_ok=True)
+    for g, (rows, core, glow) in {**GLYPHS, 'rune': RUNE}.items(): mark(rows, core, glow).save(B + f'sigil_mark_{g}.png')
     print('ok')

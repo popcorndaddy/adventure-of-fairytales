@@ -89,4 +89,28 @@ public class CellBlockEntity extends BlockEntity {
             }
         return best;
     }
+
+    /** Takes up to amount Resonance from the Cell stacks within reach blocks of pos, nearest first (all or nothing when
+     *  whole is true); returns how much came out. Used by the Rune Table and the Kindling sigil (Ch 11). */
+    public static long draw(Level level, BlockPos pos, int reach, long amount, boolean whole) {
+        List<CellBlockEntity> stacks = new ArrayList<>();
+        int cr = (reach >> 4) + 1;
+        for (int cx = (pos.getX() >> 4) - cr; cx <= (pos.getX() >> 4) + cr; cx++)
+            for (int cz = (pos.getZ() >> 4) - cr; cz <= (pos.getZ() >> 4) + cr; cz++) {
+                var chunk = level.getChunkSource().getChunkNow(cx, cz);
+                if (chunk == null) continue;
+                for (BlockEntity be : chunk.getBlockEntities().values())
+                    if (be instanceof CellBlockEntity c && !(level.getBlockEntity(c.worldPosition.below()) instanceof CellBlockEntity)
+                            && c.worldPosition.distSqr(pos) <= (double) reach * reach) stacks.add(c);
+            }
+        stacks.sort(java.util.Comparator.comparingDouble(c -> c.worldPosition.distSqr(pos)));
+        if (whole) {
+            long have = 0;
+            for (CellBlockEntity c : stacks) have += c.extract(amount - have, true);
+            if (have < amount) return 0;
+        }
+        long got = 0;
+        for (CellBlockEntity c : stacks) { if (got >= amount) break; got += c.extract(amount - got, false); }
+        return got;
+    }
 }

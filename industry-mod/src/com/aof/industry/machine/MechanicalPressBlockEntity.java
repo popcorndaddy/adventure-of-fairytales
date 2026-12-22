@@ -192,6 +192,7 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
     // ---- crates, hoppers and pipes: metal goes in anywhere but the bottom, parts come out of the bottom ----
     @Override public boolean goesWithInputs(ItemStack s) { return goes(s, items.get(SHAPE)); }
     @Override protected int fuelSlot() { return -1; }
+    @Override protected boolean tiered() { return true; }
     @Override protected int[] outputSlots() { return OUTPUT; }
     @Override protected int upgradeSlot(Upgrade u) { return switch (u) { case SPEED -> SPEED; case OUTPUT -> AUTO; default -> -1; }; }
     @Override public int[] getSlotsForFace(Direction d) { return d == Direction.DOWN ? OUTPUT : INPUT; }

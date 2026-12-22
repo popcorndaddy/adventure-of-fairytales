@@ -1,0 +1,24 @@
+{
+  "type": "aof_industry:rune_ritual",
+  "centre": {
+    "item": "aof_industry:blank_sigil"
+  },
+  "pedestals": [
+    {
+      "item": "minecraft:sculk_catalyst"
+    },
+    {
+      "item": "minecraft:experience_bottle"
+    },
+    {
+      "item": "minecraft:experience_bottle"
+    },
+    {
+      "item": "minecraft:lapis_block"
+    }
+  ],
+  "resonance": 5000,
+  "result": {
+    "item": "aof_industry:glean_sigil"
+  }
+}

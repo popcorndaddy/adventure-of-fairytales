@@ -32,6 +32,8 @@ public class PressBlock extends MachineBlock {
         return switch (s.getValue(FACING)) { case SOUTH -> SOUTH; case WEST -> WEST; case EAST -> EAST; default -> NORTH; };
     }
     @Override public InteractionResult use(BlockState s, Level l, BlockPos p, Player player, InteractionHand hand, BlockHitResult hit) {
-        return l.getBlockEntity(p) instanceof MechanicalPressBlockEntity be ? be.use(player, hand) : InteractionResult.PASS;
+        if (!(l.getBlockEntity(p) instanceof MechanicalPressBlockEntity be)) return InteractionResult.PASS;
+        var r = sigilUse(be, l, p, player, hand, hit);
+        return r != null ? r : be.use(player, hand);
     }
 }
