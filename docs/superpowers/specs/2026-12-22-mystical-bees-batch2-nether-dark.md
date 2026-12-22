@@ -43,4 +43,6 @@ fire or lava in the Overworld) and **Echo Bloom** (wild in the deep dark; sways 
    ribs, spine; not like Productive Bees' Zombie or Skeletal Bee): "Looks right".
    **Items (22 Dec):** combs, Ember and Echo Pollen, Ember Essence, Ember Honey, Soul Wax (`batch2_items_art.py`):
    "Looks right". Effects (ember flicker, ember comb glow, echo pulse, soul glints): "Add them".
+   **Flowers (22 Dec):** Emberbell and Echo Bloom (`batch2_flowers_art.py`): "Looks right, with glow" (faint light like
+   glow berries; slow flicker on the Emberbell, pulse on the Echo Bloom).
 5. Easter eggs for this batch, if the owner wants more.
