@@ -97,6 +97,15 @@ genes) with a deeper version. **Answer (22 Dec): "Keep, deeper form".**
 - **Worth chasing:** swarm bees often have one gene a step higher than nest bees; now and then a swarm carries a
   look-alike (Thor, the Phoenix and the rest); a Moon Bee swarm leaves Moonpetal seeds.
 - **Config:** how often swarms come, in `[wild_bees]`.
+- **Spawned on purpose, not constantly** (owner: "would a farm with a bunch of flowers constantly be spawning swarms?
+  especially if they are in a glass cage, i want to make sure they interact with the environment properly, and are
+  'spawned' on purpose"), proposed rules:
+  - at most one swarm within 64 blocks at a time, and at most one per area per in-game day or two;
+  - it needs a natural tree (leaves that grew, not placed ones) with open sky above, so a glass-roofed or walled farm
+    never gets one; the swarm flies in from outside and gathers on the leaves rather than appearing;
+  - more flowers raise the chance only up to a small cap (about 8 of the bee's flowers), so a field of them is no
+    better than a good patch;
+  - only when the bee would be out: by day, not in rain (Gale in rain, Moon at night), in a biome where it can live.
 
 ## Questions for the owner (one at a time)
 
