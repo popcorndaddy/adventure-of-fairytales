@@ -1,6 +1,6 @@
 # Mystical Bees phase 3, batch 2: the Nether and dark bees (proposal, 22 Dec 2026)
 
-> **Status:** APPROVED 22 Dec (all looks and rules settled; question 5 open). Building.
+> **Status:** DONE 22 Dec on the branch, READY FOR MAIN (board #210, handoff 2026-12-22). Question 5 (easter eggs) open.
 > Was: PROPOSAL. Owner said "Start batch 2" (21 Dec). Nothing is built until each question below is answered.
 > Sources: design bible `docs/superpowers/specs/2026-12-17-mystical-bees-design-bible.md` (lines 85-91, 128-137,
 > 180-181, 299-302), phase 3 scope `docs/superpowers/specs/2026-12-20-mystical-bees-phase3-scope.md`, and the batch 1

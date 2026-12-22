@@ -72,7 +72,7 @@ popcorndaddy's PC: gets releases through the updater or the pack zip only.
 
 ## Tasks
 
-New tasks continue from #206.
+New tasks continue from #210.
 
 | # | Task | Owner | Status | Missing evidence | Branch | Files owned | Updated |
 |---|---|---|---|---|---|---|---|
@@ -86,6 +86,7 @@ New tasks continue from #206.
 | 194 | Mystical Bees creative reboot: audit and Design Bible (owner's directive of 17 Dec) | Duet | APPROVED 17 Dec: all decisions in; bees built on Productive Bees (PB and GeckoLib required). Nothing in the mod changed | - | `claude/project-thread-b5dtpa` (merged into `claude/project-thread-874y6f`) | `docs/superpowers/specs/2026-12-17-mystical-bees-*.md` | 17 Dec |
 | 205 | Mystical Bees phase 2: the Meadow Bee vertical slice (`docs/superpowers/plans/2026-12-19-mystical-bees-meadow-bee.md`, owner answered all 6 questions 19 Dec) | Duet | READY FOR MAIN: code done and reviewed; all art approved by the owner and committed (20 Dec). Uses Productive Bees' own bee model (owner 19 Dec), no GeckoLib | Main: build with PB, bump to 1.4.0, selftest, in-game list in `docs/handoff/2026-12-19-mystical-bees-meadow-bee.md` | `claude/project-thread-874y6f` | all of `mysticalbees-mod/` | 19 Dec |
 | 206 | Mystical Bees phase 3 batch 1: Bloom, Glow, Frost, Gale and Thunder Bees, Frost Bloom, climate comfort, easter eggs (`docs/superpowers/plans/2026-12-20-mystical-bees-batch1-overworld.md`, owner settled every choice 20 Dec) | Duet | READY FOR MAIN (21 Dec): code done, reviewed, review fixes in (`8dc24887`); all art approved by the owner. Not built here | Main: build (Colten has 1.4.0 from `6eaab20`, before the fixes), selftest, in-game list in `docs/handoff/2026-12-21-mystical-bees-batch1-overworld.md` | `claude/project-thread-874y6f` | all of `mysticalbees-mod/` | 21 Dec |
+| 210 | Mystical Bees phase 3 batch 2: Cinder, Ember, Grave and Echo Bees, Emberbell, Echo Bloom, three nests, jobs, Ember Bees from lava (`docs/superpowers/specs/2026-12-22-mystical-bees-batch2-nether-dark.md`, owner approved every part 22 Dec) | Duet | READY FOR MAIN (22 Dec): code done, reviewed, review fixes in (`9aee177a`); all art approved. Not built here | Main: build with #206 from the branch head, selftest, in-game list in `docs/handoff/2026-12-22-mystical-bees-batch2-nether-dark.md` | `claude/project-thread-874y6f` | all of `mysticalbees-mod/` | 22 Dec |
 | 198 | Crate and machine screens (crate screen done, lid opens while the crate is open) | Main | RELEASED (Industry 1.4.0) | Owner's in-game check | `creature-mind-integration` | Industry screen code | 13 Dec |
 | 199 | Adventure Book screen, pages and Map of Elderwyn | Duet | RELEASED (pack 1.24.0 and 1.25.0) | In-game look at the book and map; the dragon entity ids are unchecked | merged | `books-lib/`, Adventure Book files | 13 Dec |
 | 200 | Shared development setup: audit, board, docs index, automatic checks, ChatGPT snapshot | Duet | RELEASED onto `main` 19 Dec after Main's double-check (workflows, CLAUDE.md, board, checks all read; `run_checks.py`: 0 problems) | - | `claude/project-thread-zl1zd7` | `docs/SYNC-BOARD.md`, `docs/INDEX.md`, `docs/SYSTEMS.md`, `docs/chatgpt-sync/`, `docs/reports/`, `tools/ci/`, `tools/chatgpt_snapshot.py`, `.github/workflows/checks.yml`, the gate in `pack-zip.yml`, status lines at the top of specs and plans | 16 Dec |
@@ -119,6 +120,7 @@ New tasks continue from #206.
   its selftest fails "Full Stormforged set gives full knockback resistance" (1.3.0 fails it too).
 
 ## Log (newest first; keep about the last ten lines)
+- 22 Dec, Duet: #210 ready for Main (Mystical Bees batch 2, handoff `docs/handoff/2026-12-22-mystical-bees-batch2-nether-dark.md`); same branch as #206, build them together. Spawn eggs now use Productive Bees' egg design (owner).
 - 21 Dec, Duet: #206 adds the Moonsilver Bee you asked for (owner approved look and plan): only with Storage and Industry; its comb needs an item in `forge:nuggets/moonsilver` (on industry-ch1). Details in the batch 1 handoff.
 - 21 Dec, Duet: #206 adds climate blocks beside a hive (Colten's pick: three quarters speed), see the handoff; build from the branch head.
 - 21 Dec, Duet: #206 ready for Main (handoff `docs/handoff/2026-12-21-mystical-bees-batch1-overworld.md`): the final
