@@ -24,8 +24,9 @@ R = {
                      "CDDrqDDC", "BCCDqCCB", "CDDpqpDC", "CDDDrDDC", "BnBmBBnB", "CCCDCCCC"]),
     'iron': (24, 0, ["deeeeeed", "cdddoddc", "cddOdddc", "bccccccb"]),
     'chain': (24, 4, [".dc.", "d..c", "d..c", ".cb.", ".dc.", "d..c", "d..c", ".cb."]),
-    'copper': (0, 16, ["URRRSRRURRRSRwRR", "SRSSTSSSRSSTSvSS"]),      # worn copper, a little verdigris
-    'flask': (0, 18, ["hhiijiihhhiijjih", "ghhiiihggghiiihg", "gghhihgggghhhhgg", "ggghhggggggghhgg", "ghhgggghhgggghhg", "hiihgghiihgghiih"]),
+    # worn copper, darker and duller (22 Dec cleanup: it read as a new wooden barrel), verdigris in the seams
+    'copper': (0, 16, ["SSRSSSSRSSSvSSRS", "SSSSTSSSSTSwSSSS"]),
+    'flask': (0, 18, ["ghhiihhgghhiihhg", "gghhihggghhhihgg", "ggghhggggghhgggg", "gggghggggggghggg", "ggghhggggghhgggg", "gghhihggghhhihgg"]),   # a darker sight-glass, one bright line
     'amethyst': (16, 16, ["..ss..", ".srrq.", "strrqq", "srrqqp", "rrqqpp", "rqqppp", ".qqpp.", "..pp.."]),
     'flame': (22, 16, [".s..", ".rs.", "srr.", "rqrs", "rqqr", ".pq."]),
     # aged dark wood planks with iron nail heads, and a brass band
@@ -45,4 +46,14 @@ def build():
                     im.putpixel((x0 + x, y0 + y), tuple(int(PAL[c][i:i + 2], 16) for i in (0, 2, 4)) + (255,))
     return im
 def uv(n): x0, y0, rows = R[n]; return (x0 / 2, y0 / 2, (x0 + len(rows[0])) / 2, (y0 + len(rows)) / 2)
-if __name__ == "__main__": build().save(f"{sys.argv[1]}/assembler_medieval.png")
+def glass():
+    """The Assembler's glass (22 Dec cleanup: vanilla's pale frame looked cheap against the dark stone): clear, with a slim black-iron
+    frame and a few glints, 16x16 like vanilla's."""
+    im = Image.new("RGBA", (16, 16))
+    c = lambda k: tuple(int(PAL[k][i:i + 2], 16) for i in (0, 2, 4)) + (255,)
+    for i in range(16):
+        for p in ((i, 0), (i, 15), (0, i), (15, i)): im.putpixel(p, c('c'))
+    for p in ((0, 0), (15, 0), (0, 15), (15, 15)): im.putpixel(p, c('d'))
+    for x, y in ((3, 5), (4, 4), (5, 3), (11, 12), (12, 11)): im.putpixel((x, y), (232, 240, 242, 255))
+    return im
+if __name__ == "__main__": build().save(f"{sys.argv[1]}/assembler_medieval.png"); glass().save(f"{sys.argv[1]}/assembler_glass.png")

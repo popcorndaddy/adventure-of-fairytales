@@ -39,11 +39,11 @@ for y in (9, 16, 23): cylinder((8, 8), 6.4, y, y + 1.2, 'iron', th=.6)
 box((3, 27, 3), (13, 29, 13), 'stone')
 for x in (5, 11): box((x - 1.2, 29, 9.8), (x + 1.2, 38, 12.2), 'iron'); box((x - 1.6, 38, 9.4), (x + 1.6, 39, 12.6), 'iron')
 box((14, 18, 6.5), (17, 21, 9.5), 'copper')
-box((6.8, 8, 1.2), (9.2, 24, 2.6), 'flask', glow=True); box((6.4, 7.4, 1), (9.6, 8, 2.8), 'brass'); box((6.4, 24, 1), (9.6, 24.6, 2.8), 'brass')
+box((7.2, 8, 1.2), (8.8, 24, 2.4), 'flask', glow=True); box((6.8, 7.4, 1), (9.2, 8, 2.6), 'brass'); box((6.8, 24, 1), (9.2, 24.6, 2.6), 'brass')   # slimmer (22 Dec)
 # the chamber: stone walls and back, a rune strip on each outer wall, the brass seat and floor rune, the crystal's stem, the glass
 box((16, 4, 1), (17, 28, 15), 'stone'); box((31, 4, 1), (32, 28, 15), 'stone'); box((17, 4, 14), (31, 28, 15.5), 'stone')
 box((15.8, 9, 6), (16, 23, 10), 'rune', glow=True); box((32, 9, 6), (32.2, 23, 10), 'rune', glow=True)
-box((20, 4, 4), (28, 5.5, 12), 'brass')          # the glowing rune plate on top is drawn by the renderer (it brightens with a craft)
+box((20, 4, 4), (28, 5.5, 12), 'iron')           # (black iron since 22 Dec, was bright brass) the glowing rune plate on top is drawn by the renderer (it brightens with a craft)
 box((23.6, 6, 7.6), (24.4, 11, 8.4), 'iron')
 box((17, 4, 0.5), (31, 28, 1.3), 'glass')
 # the dome end: stone seat and stand, glass dome, stone lid with an iron knob, the iron post holding the beam's end
@@ -69,7 +69,7 @@ def spin_z(lo, hi, k, c=(40.5, 7)):
     return lo, hi, rest
 
 def face_uv(reg, f, lo, hi, sl):
-    if reg == 'glass': return [0, 0, 16, 16]                              # whole glass pane, so its frame shows round the edge
+    if reg == 'glass': return [0, 0, 16, 16] if sl is None else [0, 2, 3, 14]   # a pane shows its frame; each dome stave an iron rib and clear glass
     u = list(MD.uv(reg))
     if sl is not None: w = (u[2] - u[0]) / 4; u = [u[0] + w * sl, u[1], u[0] + w * (sl + 1), u[3]]
     return [round(v, 3) for v in u]
@@ -90,7 +90,7 @@ def element(lo, hi, reg, glow, faces, rot, shift):
 
 if __name__ == "__main__":
     out = sys.argv[1]
-    T = {"a": "aof_industry:block/assembler_medieval", "g": "minecraft:block/glass", "particle": "aof_industry:block/assembler_medieval"}
+    T = {"a": "aof_industry:block/assembler_medieval", "g": "aof_industry:block/assembler_glass", "particle": "aof_industry:block/assembler_medieval"}
     bottom, top = [], []
     for lo, hi, reg, glow, faces, rot in ELS:
         cy = (lo[1] + hi[1]) / 2
