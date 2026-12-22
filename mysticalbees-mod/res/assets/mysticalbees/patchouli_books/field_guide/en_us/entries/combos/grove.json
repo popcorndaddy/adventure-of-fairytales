@@ -18,6 +18,11 @@
    "text": "1 or 2 sculk, Hush Pollen about 1 time in 3 and an Echo Shard about 1 time in 7, plus honey and wax."
   },
   {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:muffling_charm",
+   "text": "String over an Echo Shard, with Hush Pollen on either side and one below."
+  },
+  {
    "type": "patchouli:spotlight",
    "item": "mysticalbees:muffling_charm",
    "text": "Worn in a charm slot or just carried, your steps and actions don't set off sculk sensors or shriekers. Made for ancient cities and the Otherside. A warden within 8 blocks still hears you.",

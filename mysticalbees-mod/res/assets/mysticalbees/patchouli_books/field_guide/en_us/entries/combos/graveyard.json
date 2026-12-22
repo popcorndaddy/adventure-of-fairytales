@@ -23,6 +23,12 @@
    "text": "Right-click it onto a Mystical Agriculture $(item)Soul Jar$() that already holds souls (or use it with the jar in your other hand) to add one soul of that kind. It never fills past the jar's limit.",
    "link_recipe": false,
    "title": "Ectoplasm"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Ectoplasm counts as a blood ingredient for Iron's Spells. Among the blood spells is $(bold)Raise Swarm$(): it calls up ghost bees round you that sting what you fight for 15 seconds, 3 at level 1 and one more each level. Their stings grow with your blood spell power.",
+   "title": "Raise Swarm",
+   "flag": "mod:irons_spellbooks"
   }
  ]
 }

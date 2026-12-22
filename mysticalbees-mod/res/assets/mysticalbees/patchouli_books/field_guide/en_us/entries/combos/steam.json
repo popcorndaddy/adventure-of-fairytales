@@ -10,6 +10,11 @@
    "title": "Steam Garden"
   },
   {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:mister",
+   "text": "Three copper ingots, glass on either side of a Mist Pollen, and a wooden slab for its foot."
+  },
+  {
    "type": "patchouli:spotlight",
    "item": "mysticalbees:mister",
    "text": "Load it with Mist Pollen by hand or with a hopper (it holds 64). While it has pollen, every crop in the 5x5 around it, one block up or down, stays $(bold)Thriving$() with no bees needed. One pollen lasts 5 minutes. Right-click with an empty hand to take the pollen back out.",
@@ -17,11 +22,9 @@
    "title": "The Mister"
   },
   {
-   "type": "patchouli:spotlight",
-   "item": "mysticalbees:calm_hive_upgrade",
-   "text": "Mist Pollen also makes the Calm Hive upgrade (see $(l:mysticalbees:bees/neighbours)Neighbours$(/l)).",
-   "link_recipe": false,
-   "title": "Calm Hives"
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:calm_hive_upgrade",
+   "text": "Four Mist Pollen round an Upgrade Base, with honeycomb blocks in the corners, like Productive Bees' own upgrades. See $(l:mysticalbees:bees/neighbours)Neighbours$(/l)."
   }
  ]
 }

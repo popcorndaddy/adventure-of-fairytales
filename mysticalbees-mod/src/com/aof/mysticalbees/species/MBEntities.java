@@ -24,6 +24,11 @@ public final class MBEntities {
 
     public static final RegistryObject<EntityType<MysticalBee>> MEADOW_BEE = bee("meadow_bee");
 
+    /** The Raise Swarm spell's ghost bee (batch 3; Iron's Spells only casts it, but the type always exists). */
+    public static final RegistryObject<EntityType<com.aof.mysticalbees.combos.GhostBee>> GHOST_BEE = ENTITIES.register("ghost_bee",
+            () -> EntityType.Builder.<com.aof.mysticalbees.combos.GhostBee>of(com.aof.mysticalbees.combos.GhostBee::new, MobCategory.MISC)
+                    .sized(0.5F, 0.45F).setTrackingRange(8).fireImmune().build(MysticalBees.MODID + ":ghost_bee"));
+
     /** Same size and tracking range as Productive Bees' hive bees. */
     public static RegistryObject<EntityType<MysticalBee>> bee(String path) {
         return bee(path, false);
@@ -48,6 +53,7 @@ public final class MBEntities {
 
     private static void attributes(EntityAttributeCreationEvent e) {
         for (RegistryObject<EntityType<MysticalBee>> o : ALL) e.put(o.get(), Bee.createAttributes().build());
+        e.put(GHOST_BEE.get(), Bee.createAttributes().add(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 6).build());
     }
 
     private MBEntities() {}

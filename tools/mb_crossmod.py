@@ -34,9 +34,32 @@ for pollen, essence in (("verdant_pollen", "earth_essence"), ("rime_pollen", "wa
 
 # Iron's Spells makes its runes and school upgrades from "focus" item tags; joining the tag is the whole link
 for school, ours in (("nature", ["verdant_pollen"]), ("ice", ["rime_pollen", "frost_essence"]), ("lightning", ["storm_essence"]),
-                     ("fire", ["ember_pollen", "ember_essence"]), ("blood", ["soul_wax"]), ("eldritch", ["echo_pollen", "hush_pollen"]),
+                     ("fire", ["ember_pollen", "ember_essence"]), ("blood", ["soul_wax", "ectoplasm"]), ("eldritch", ["echo_pollen", "hush_pollen"]),
                      ("holy", ["moon_pollen"])):
     W(f"irons_spellbooks/tags/items/{school}_focus.json", {"replace": False, "values": [f"mysticalbees:{o}" for o in ours]})
+
+# batch 3's rare combinations (owner, 22 Dec: recipes as he set them; "not every recipe needs to use the entire
+# crafting grid, it should closely resemble the item it's making")
+W("mysticalbees/recipes/mister.json", {
+    "type": "minecraft:crafting_shaped", "category": "misc",
+    "pattern": ["CCC", "GMG", " S "],
+    "key": {"C": {"tag": "forge:ingots/copper"}, "G": {"tag": "forge:glass"}, "M": item("mysticalbees:mist_pollen"),
+            "S": {"tag": "minecraft:wooden_slabs"}},
+    "result": {"item": "mysticalbees:mister"}})
+W("mysticalbees/recipes/muffling_charm.json", {
+    "type": "minecraft:crafting_shaped", "category": "misc",
+    "pattern": [" S ", "HEH", " H "],
+    "key": {"S": {"tag": "forge:string"}, "H": item("mysticalbees:hush_pollen"), "E": item("minecraft:echo_shard")},
+    "result": {"item": "mysticalbees:muffling_charm"}})
+
+# the Calm Hive upgrade, laid out exactly like Productive Bees' own Time, Range and Breeding upgrades (owner: "Four Mist
+# Pollen")
+W("mysticalbees/recipes/calm_hive_upgrade.json", {
+    "type": "minecraft:crafting_shaped", "category": "misc",
+    "pattern": ["CMC", "MBM", "CMC"],
+    "key": {"B": item("productivebees:upgrade_base"), "M": item("mysticalbees:mist_pollen"),
+            "C": {"tag": "forge:storage_blocks/honeycombs"}},
+    "result": {"item": "mysticalbees:calm_hive_upgrade"}})
 
 # the Muffling Charm goes in a Curios charm slot (it also works just carried)
 W("curios/tags/items/charm.json", {"replace": False, "values": ["mysticalbees:muffling_charm"]})

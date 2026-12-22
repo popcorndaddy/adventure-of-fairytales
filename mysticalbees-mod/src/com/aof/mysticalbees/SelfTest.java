@@ -587,6 +587,12 @@ public final class SelfTest {
                     "The Inferium Growth Accelerator is known by its id", "its id didn't match");
             check(level.isThundering() || !com.aof.mysticalbees.combos.StormField.inField(level, ground.above()),
                     "No storm field without a thunderstorm", "there was one");
+            check(com.aof.mysticalbees.species.MBEntities.GHOST_BEE.get().create(level) != null, "A ghost bee can be made", "it can't");
+            if (net.minecraftforge.fml.ModList.get().isLoaded("irons_spellbooks")) {
+                var spells = net.minecraftforge.registries.RegistryManager.ACTIVE.getRegistry(new ResourceLocation("irons_spellbooks", "spells"));
+                check(spells != null && spells.containsKey(new ResourceLocation(MysticalBees.MODID, "raise_swarm")),
+                        "Raise Swarm is one of Iron's Spells' blood spells", "it isn't registered");
+            }
         } finally {
             com.aof.mysticalbees.combos.Combos.alwaysForTest = false;
         }

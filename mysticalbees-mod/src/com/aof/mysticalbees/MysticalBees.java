@@ -181,6 +181,8 @@ public class MysticalBees {
         BLOCKS.register(bus);
         ITEMS.register(bus);
         com.aof.mysticalbees.species.MBEntities.register(bus);
+        if (net.minecraftforge.fml.ModList.get().isLoaded("irons_spellbooks"))
+            com.aof.mysticalbees.compat.irons.IronsSpells.register(bus);   // Raise Swarm (batch 3)
         TABS.register(bus);
         BLOCK_ENTITIES.register(bus);
         PARTICLES.register(bus);

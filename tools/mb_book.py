@@ -590,11 +590,12 @@ entry("combos", "steam", "Steam Garden", MB + "mist_pollen", 1, [
     text("A hot bee (Cinder or Ember) and a cold bee (Rime or Frost) feud, unless a $(bold)steaming pot$() (a water cauldron "
          "on a lit campfire) stands within 5 blocks of both their hives. Then both visit the steam, and about 1 trip in 5 "
          "they bring home Mist Pollen.", "Steam Garden"),
+    craft("mister", "Three copper ingots, glass on either side of a Mist Pollen, and a wooden slab for its foot."),
     spot(MB + "mister", "Load it with Mist Pollen by hand or with a hopper (it holds 64). While it has pollen, every crop in the "
          "5x5 around it, one block up or down, stays $(bold)Thriving$() with no bees needed. One pollen lasts 5 minutes. "
          "Right-click with an empty hand to take the pollen back out.", "The Mister", link=False),
-    spot(MB + "calm_hive_upgrade", "Mist Pollen also makes the Calm Hive upgrade (see " + L("bees/neighbours", "Neighbours") + ").",
-         "Calm Hives", link=False),
+    craft("calm_hive_upgrade", "Four Mist Pollen round an Upgrade Base, with honeycomb blocks in the corners, like Productive "
+          "Bees' own upgrades. See " + L("bees/neighbours", "Neighbours") + "."),
 ])
 entry("combos", "storm", "Storm-Fed Field", MB + "charged_pollen", 2, [
     text("In a thunderstorm, every Thriving crop within 8 blocks of a working Thunder Bee hive grows a stage every minute, and "
@@ -610,12 +611,16 @@ entry("combos", "graveyard", "Moonlit Graveyard", MB + "ghost_comb", 3, [
                "Ectoplasm about 1 time in 3, plus Soul Wax and honey."),
     spot(MB + "ectoplasm", "Right-click it onto a Mystical Agriculture $(item)Soul Jar$() that already holds souls (or use it "
          "with the jar in your other hand) to add one soul of that kind. It never fills past the jar's limit.", "Ectoplasm", link=False),
+    dict(text("Ectoplasm counts as a blood ingredient for Iron's Spells. Among the blood spells is $(bold)Raise Swarm$(): it "
+              "calls up ghost bees round you that sting what you fight for 15 seconds, 3 at level 1 and one more each level. "
+              "Their stings grow with your blood spell power.", "Raise Swarm"), flag="mod:irons_spellbooks"),
 ])
 entry("combos", "grove", "Silent Grove", MB + "hush_comb", 4, [
     text("An Echo Bee hive and a Moon Bee hive within 8 blocks of each other, with $(bold)no other hive$() that close, make a "
          "silent grove. Their bees sometimes bring home Hush Comb (about 1 trip in 5).", "Silent Grove"),
     centrifuge("Hush Comb", MB + "hush_comb", MB + "hush_pollen", "1 or 2 sculk, Hush Pollen about 1 time in 3 and an Echo Shard "
                "about 1 time in 7, plus honey and wax."),
+    craft("muffling_charm", "String over an Echo Shard, with Hush Pollen on either side and one below."),
     spot(MB + "muffling_charm", "Worn in a charm slot or just carried, your steps and actions don't set off sculk sensors or "
          "shriekers. Made for ancient cities and the Otherside. A warden within 8 blocks still hears you.", "Muffling Charm", link=False),
     spot(MB + "hush_pollen", "With Iron's Spells it counts toward eldritch runes.", "Hush Pollen", link=False),

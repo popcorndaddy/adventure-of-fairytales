@@ -112,6 +112,21 @@ def sheet(tag="v1"):
     return out, out2
 
 
+def write_game():
+    """After approval (owner, 22 Dec: "let's do option B"): the ghost bee's texture, with the see-through baked into
+    its alpha (GhostBeeRenderer draws it translucent and full-bright), and the spell icon where Iron's looks for it."""
+    mod = HERE.parents[1] / "mysticalbees-mod/res/assets/mysticalbees/textures"
+    s.write_species("ghost_b", SCRATCH)
+    img = Image.open(SCRATCH / "ghost_b" / "bee.png").convert("RGBA")
+    see_through(img).save(mod / "entity/ghost_bee.png")
+    (mod / "gui/spell_icons").mkdir(parents=True, exist_ok=True)
+    icon().save(mod / "gui/spell_icons/raise_swarm.png")
+
+
 if __name__ == "__main__":
     tag = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--tag=")), "v1")
-    print(*sheet(tag))
+    if "--write" in sys.argv:
+        write_game()
+        print("wrote the ghost bee texture and the Raise Swarm icon")
+    else:
+        print(*sheet(tag))

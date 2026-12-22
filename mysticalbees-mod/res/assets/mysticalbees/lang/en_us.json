@@ -286,5 +286,8 @@
  "jade.mysticalbees.mister_empty": "Empty: load it with Mist Pollen",
  "jade.mysticalbees.swarm": "%s swarm: %s bees left, flies off in about %s min",
  "config.jade.plugin_mysticalbees.mister": "Mystical Bees: Mister",
- "config.jade.plugin_mysticalbees.swarm": "Mystical Bees: swarms"
+ "config.jade.plugin_mysticalbees.swarm": "Mystical Bees: swarms",
+ "entity.mysticalbees.ghost_bee": "Ghost Bee",
+ "spell.mysticalbees.raise_swarm": "Raise Swarm",
+ "spell.mysticalbees.raise_swarm.guide": "Calls up ghost bees round you that sting what you fight for 15 seconds. Each level raises one more."
 }
