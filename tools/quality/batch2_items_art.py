@@ -117,3 +117,86 @@ if __name__ == "__main__":
     print(sheet(imgs))
     if "--write" in sys.argv:
         write(imgs)
+
+
+# ---------------------------------------------------------------- subtle effects (owner, 20 Dec: storm items flicker,
+# "anything else that makes sense should get their own subtle effects as well")
+def ember_pollen():
+    base = build()["ember_pollen"]
+    e, dk, md, lt, fl, hi = [fx.rgb(c) for c in POLLENS["ember_pollen"]]
+    glow = {dk: "#e0581c", md: "#ffa040", lt: "#ffe07a"}
+    f1 = fx.remap(base, glow, (8, 1, 13, 7))                    # one ball flares
+    f2 = fx.dots(fx.remap(base, {md: "#f47a2a", lt: "#ffc860"}, (8, 1, 13, 7)), [(11, 0)], "#ffd36b")   # a spark lifts off
+    f3 = fx.dots(base, [(12, 0)], "#ff8a3a")
+    return [base, f1, f2, f3], [(0, 30), (1, 3), (2, 3), (3, 3), (0, 20)]
+
+
+def ember_essence():
+    pal = EMBER_ESSENCE_PAL
+    clean = [r.replace("a", ".").replace("A", ".") for r in b1.STORM_ESSENCE]
+
+    def sparks(rows, pts):
+        rows = [list(r) for r in rows]
+        for (x, y), c in pts.items():
+            rows[y][x] = c
+        return ["".join(r) for r in rows]
+
+    bright = dict(pal); bright.update({"1": pal["2"], "2": pal["3"], "3": pal["4"], "4": pal["5"]})
+    f0 = draw(clean, pal)
+    f1 = draw(sparks(clean, {(11, 3): "A"}), pal)               # embers drift up off the orb
+    f2 = draw(sparks(clean, {(11, 2): "a", (4, 3): "A"}), bright)
+    f3 = draw(sparks(clean, {(12, 1): "a", (4, 2): "a"}), pal)
+    return [f0, f1, f2, f3], [(0, 14), (1, 4), (2, 4), (3, 4), (0, 10)]
+
+
+def echo_pollen():
+    base = build()["echo_pollen"]
+    e, dk, md, lt, fl, hi = [fx.rgb(c) for c in POLLENS["echo_pollen"]]
+    lit = fx.remap(base, {dk: "#127a78", md: "#27c2b8", lt: "#7ff5ea"})
+    return [base, lit], None                                     # a slow sculk pulse
+
+
+def soul_wax_glow():
+    base = soul_wax()
+    lit = fx.dots(base, [(x, y) for x, y, _ in SOUL_GLINTS], "#c9fbff", only_clear=False)
+    return [base, lit], None
+
+
+def ember_comb_glow():
+    return fx.comb_overlay([[(6, 6), (10, 9)], [(6, 6), (10, 9), (8, 4)], [(8, 4)]],
+                           ["#ffd36b", "#ffe9a0", "#ffd36b"], [(0, 28), (1, 5), (2, 6), (3, 5), (0, 12)])
+
+
+def anims():
+    combs = build()
+    return {"ember_pollen": (*ember_pollen(), None), "ember_essence": (*ember_essence(), None),
+            "echo_pollen": (*echo_pollen(), None), "soul_wax": (*soul_wax_glow(), None),
+            "ember_comb_glow": (*ember_comb_glow(), combs["ember_comb"])}
+
+
+def anim_sheet_gif():
+    """All the effects side by side as one looping GIF, 8x, on Minecraft gray."""
+    from PIL import ImageDraw
+    a = anims()
+    seqs = {n: fx.frames_from(t, f) for n, (f, t, _) in a.items()}
+    n_frames = max(len(s) for s in seqs.values())
+    W = 150
+    pics = []
+    for i in range(n_frames):
+        sh = Image.new("RGBA", (W * len(a), 170), (139, 139, 139, 255))
+        d = ImageDraw.Draw(sh)
+        for j, (name, (_, _, under)) in enumerate(a.items()):
+            seq = seqs[name]
+            bg = Image.new("RGBA", (16, 16), (139, 139, 139, 255))
+            if under is not None: bg.alpha_composite(under)
+            bg.alpha_composite(seq[i % len(seq)])
+            sh.alpha_composite(bg.resize((128, 128), Image.NEAREST), (j * W + 11, 26))
+            d.text((j * W + 8, 6), name.replace("_", " "), fill=(255, 255, 255, 255))
+        pics.append(sh.convert("P", palette=Image.ADAPTIVE))
+    p = b1.PREVIEW / "batch2_effects_v1.gif"
+    pics[0].save(p, save_all=True, append_images=pics[1:], duration=50, loop=0, disposal=2)
+    return p
+
+
+if __name__ == "__main__" and "--effects" in sys.argv:
+    print(anim_sheet_gif())
