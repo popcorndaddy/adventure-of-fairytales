@@ -1,0 +1,58 @@
+# Mystical Bees phase 5, Equipment: scope proposal (22 Dec 2026)
+
+> **Status (22 Dec 2026):** DRAFT, waiting on the owner's picks (questions at the end). Nothing is built.
+
+Owner, 22 Dec: "Start phase 5". Source: the design bible
+(`docs/superpowers/specs/2026-12-17-mystical-bees-design-bible.md`), sections 12, 13 and 28; the owner's wish for a
+Necromancy set (22 Dec, "REALLY" wants one) and phase 4's set hybrids, whose essences are meant for the sets.
+
+Bible section 28, phase 5: "the shared baseline numbers, Stormforged moved onto it with its loop, then a second set;
+damage tests against the pack's bosses". The remaining sets are phase 7.
+
+## A. The shared baseline (approved 17 Dec, bible section 13)
+
+Every set: armour 7, 12, 10, 7 (36), toughness 20, knockback resistance 40%, unbreakable. Built in: Protection V on
+every piece, Respiration III and Aqua Affinity (helmet), Swift Sneak III (leggings), Feather Falling IV and Depth
+Strider III (boots). Magic: +125 Iron's mana, +5% school spell power and +50 Ars Nouveau mana per piece; the full set
+adds +25% school spell power and +15% resistance to its school.
+
+## B. Stormforged moved onto it
+
+- Today: 44 armour, 24 toughness, 100% knockback resistance, +16 health, 60% magic resistance, Blast Protection V,
+  sword 34 damage. On the baseline it drops to 36 armour and loses the extra health, magic resistance and Blast
+  Protection. Approved on 17 Dec; repeated here because players who have it will notice.
+- Its loop (bible section 12): sprinting and hitting build Charge; a full Charge makes the next hit chain lightning to
+  up to 4 hostile mobs. Full-set ability: Storm Dash, a short lightning dash with a cooldown.
+- Its recipe: the bible replaces the long chain (Storm, Ward and Royal Resin from the old hybrid bees, plates, the Crown
+  Sigil and the Storm Core) with one essence per element. Proposed: each piece is a smithing upgrade of Mystical
+  Agriculture's Supremium armour with a Storm Plating made from Storm Essence, Stormbloom Essence and Charged Pollen.
+  The old Storm, Ward and Crown Bees and their resins then have no job left (retired in phase 8 with your OK).
+- Weapon damage: every set's weapon shares one tier, set after comparing with the pack's best weapons on your PC.
+
+## C. The second set: choices
+
+1. **Ember** (bible order): Heat from hitting burning enemies, a fire burst when full, then a few seconds of fire and
+   lava immunity. Ember Axe, a sweeping fire cleave. Plating from Ember Essence, Cinderbloom Essence and Ember Honey.
+2. **Necromancy** (owner's wish, not in the bible): see D.
+3. **All of them now** (Ember, Frost, Verdant and Necromancy as well as Storm): finishes the sets in one phase, but it
+   is the largest piece of art and code so far, five armour sets and five weapons.
+
+Recommendation: Stormforged and Necromancy now, the other three in phase 7. Two very different sets prove the shared
+baseline and the loop system before three more are drawn, and Necromancy is the one you asked for.
+
+## D. Necromancy set: two ways it could play (school: Iron's blood, like Raise Swarm)
+
+- **A. Souls:** kills fill Souls (a soft glow on the armour). When full, ghost bees rise and fight beside you for 15
+  seconds, the same bees as Raise Swarm. Full-set ability, Last Breath: once every 5 minutes, a hit that would kill you
+  leaves you at 4 hearts and sends the ghost bees out. Weapon: Soul Scythe, a wide sweep that heals you a little for
+  each mob it hits. Plating from Duskshade Essence, Ectoplasm and Soul Wax.
+- **B. Drain:** every hit drains a little life back to you. Full-set ability, Grave Swarm: ghost bees circle you and
+  sting nearby hostile mobs the whole time you fight, weaker but always there. Weapon: a bone staff that throws a
+  wailing soul. Same plating.
+
+## Questions for the owner
+
+1. Which sets this phase: Stormforged and Necromancy (recommended), Stormforged and Ember, or all five?
+2. Necromancy: Souls (A) or Drain (B)?
+3. Stormforged's recipe: the simpler plating from Storm Essence (old resin chain and old hybrid bees retired later),
+   or keep today's chain?
