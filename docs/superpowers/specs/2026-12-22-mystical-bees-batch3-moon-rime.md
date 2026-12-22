@@ -51,13 +51,39 @@ a hive it calms the hostility below.
 
 Jade names the reason ("Uneasy: an Ember Bee hive is 6 blocks away"). The Ancient Bee's pair waits for phase 6.
 
-## Proposal: rare combinations (bible section 6)
+## Proposal: rare combinations, second version (owner asked for more depth, 22 Dec)
 
-- **Steam garden:** Frost and Ember hives with running water between them stop being hostile and both give Mist Pollen.
-- **Storm-fed field:** a Thunder hive beside Thriving crops in a thunderstorm makes them grow a full stage at once.
-- **Moonlit graveyard:** Grave and Moon hives together under a full moon give Ghost Comb.
-- **Silent grove:** Echo and Moon hives alone together give extra Echo Shards (the bible's Void Essence was never made
-  in batch 2; the Echo Bee gives Echo Shards).
+Owner on the first version: "there should be a smarter and better way of obtaining this than separating your bee farm
+with a water stream, the mist pollen should also be used for something more ... something that goes a little deeper";
+the storm field "would be cool to see a little more from"; the moonlit graveyard is "entirely too cool to not be used
+in more ways, i REALLY want a necromancy set, and this would be the perfect introduction down that path. and maybe
+something with summoning spells and stuff as well for irons"; the silent grove should "tie it into other mods or
+progression elsewhere like dimensions or something, these are cool features that need real value."
+
+Checked in Iron's Spells 1.20.1: `summon_damage` attribute, Raise Dead, Summon Vex and Summon Polar Bear spells.
+Mystical Agriculture item ids (Soulium Dust, Soul Jar, Growth Accelerator) still to check on the installed jar.
+
+1. **Steam garden:** a water cauldron over a lit campfire within 5 blocks of a cold hive (Rime or Frost) and a hot hive
+   (Cinder or Ember) settles their feud: both visit the steaming pot and both give Mist Pollen. Uses:
+   - **Mister** (new block): load it with Mist Pollen by hand or hopper; it mists a 5 by 5 patch, and every crop in it
+     stays Thriving while it has pollen. Built for Mystical Agriculture essence farms.
+   - **Calm Hive upgrade** (a Productive Bees hive upgrade): a hive with it is never uneasy, from climate or a feud. The
+     late-game answer to comfort.
+   - The Verdant set (phase 5).
+2. **Storm-fed field:** in a thunderstorm, Thriving crops near a Thunder hive grow a full stage at once, hybrid seeds
+   (Honeybloom, Stormbloom, Wardlace, Crownflower) turn up three times as often, and now and then a harmless bolt (no
+   fire) leaves Storm-Charged Pollen on a crop. That pollen used on a Mystical Agriculture Growth Accelerator makes it
+   work twice as fast for a day.
+3. **Moonlit graveyard (start of the necromancy path):** Grave and Moon hives together under a full moon give Ghost
+   Comb: soul sand, Mystical Agriculture's Soulium Dust and Ectoplasm. Ectoplasm:
+   - poured on a Mystical Agriculture Soul Jar, adds souls to it (a little), so bees help fill mob-essence seeds;
+   - a new Iron's Spells spell, **Raise Swarm** (blood school): ghostly bees that sting your enemies for a while;
+   - the **Necromancy set** (phase 5, a fifth set): summon damage and blood spell power, with Ars Nouveau and Iron's
+     summons lasting longer.
+4. **Silent grove:** an Echo hive and a Moon hive with no other hives within 8 blocks give Hush Comb: Echo Shards and
+   Hush Pollen. Hush Pollen makes a **Muffling Charm** (Curios): your steps and actions don't set off sculk sensors or
+   shriekers, for ancient cities and Deeper and Darker's Otherside (a warden still notices you up close). Also Iron's
+   eldritch focus.
 
 ## Proposal: swarms (bible section 15)
 
@@ -86,7 +112,7 @@ minutes if left alone.
    never enough to REALLY hurt or kill them". So when their bees meet outside they scuffle (chase, bump, angry puffs,
    buzzing) and now and then one stings the other for a little damage, never taking it below a safe floor, and the
    sting doesn't cost the bee its life as a vanilla sting does.
-3. Rare combinations and their two new items (Mist Pollen, Ghost Comb).
+3. Rare combinations and their new items. First version: owner asked for more depth (see the second version above).
 4. Swarms.
 5. Comfort's third level, "Unhappy": the bible names it but never says what it does. Leave it out (Content, Eased,
    Uneasy only)?
