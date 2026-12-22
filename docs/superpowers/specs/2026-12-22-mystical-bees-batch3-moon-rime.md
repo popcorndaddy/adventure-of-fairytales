@@ -131,7 +131,9 @@ genes) with a deeper version. **Answer (22 Dec): "Keep, deeper form".**
 3. Rare combinations and their new items. First version: owner asked for more depth (see the second version above).
    **Answer (22 Dec) to the second version: "YES this is the kind of content im talking about!"**
 4. Swarms. **Answer (22 Dec): "Keep, deeper form"** (above).
-5. Comfort's third level, "Unhappy": the bible names it but never says what it does. Leave it out (Content, Eased,
-   Uneasy only)?
+5. Comfort's third level, "Unhappy": the bible names it but never says what it does.
+   **Answer (22 Dec): add it** (option 1): a hive with two problems at once (for example the wrong climate and a
+   feuding neighbour) works at a quarter speed, and if it stays Unhappy for a long while one of its bees leaves as a
+   swarm (which follows the swarm rules above and can be caught or lost).
 6. Looks: bees, combs, items, the Moonpetal, the Moon Nest, swarms; previewed before anything goes in.
 7. Rare look-alikes for Moon and Rime, if the owner wants more.
