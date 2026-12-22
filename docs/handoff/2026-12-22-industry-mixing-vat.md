@@ -69,3 +69,24 @@ game's own motion code (PoseDump.java next to each preview script).
 - **Owner to decide (asked separately):** deleting the unused old Assembler atlases (`assembler.png`, `assembler_frame.png`,
   `assembler_arcane.png`) and the arm's old `textures.py`, `arm.py`, `ingame_check.py`; and whether the Assembler should drive
   Tinkers' smeltery now.
+
+## 22 Dec 07:30: Chapter 9, Resonance (Duet)
+
+Plan: `docs/superpowers/specs/2026-12-22-industry-ch9-proposal.md` (APPROVED; owner's changes listed at its top). Art APPROVED:
+pocket blocks and crystals, shard, compass, heart, spectacles icon. Worn spectacles sent for OK.
+
+- **New code:** `resonance/` (ResonanceRules, SingingStoneBlock, ResonanceCrystalBlock, ResonancePocketFeature, ResonanceCompassItem,
+  SpectaclesItem, Spectacles), `client/ResonanceClient.java`, `client/SpectaclesOverlay.java`; Registry (blocks, items, FEATURES and
+  POI_TYPES registers), ServerConfig `[resonance]`, ClientConfig `compassHum`/`compassHumVolume`, Net messages 6 to 8,
+  `AssemblerBlockEntity.reach()`.
+- **Data:** written by `tools/industry_art/resonance/{art,items,data}.py` (re-runnable; merges tags and lang). Worldgen is vanilla's
+  geode with our blocks plus our feature type (rarity from config, Echo Bloom); biome modifier `add_resonance_pockets.json`.
+- **Tests:** `tools/bench/javatest/run_resonance.sh` 14/14 here; three new gametests in `ResonanceTests.java` (growth, drops, compass
+  finding the stone), not run.
+- **For the Industry chat, likely compile spots:** `SpectaclesOverlay.Xray` (RenderType subclass calling `create` with no depth test),
+  the `forge:separate_transforms` item model for the worn spectacles, `CompassItemPropertyFunction` lambda, `Equipable` use.
+  In game, check: the worn glasses sit on the eyes (my placement is an estimate), pockets generate (`/place feature
+  aof_industry:resonance_pocket`; config rarity applies there too, set `pocketRarity` 1 to test), the hum, the outlines.
+- **Still to do in Ch 9:** Curios slot for the spectacles (approved in the plan); journal page with the Journal pass.
+- **Old file worth deleting (owner to decide):** `tools/industry_data/gen.py` is out of date (no Vat, Arm, Ch 9) and wipes every
+  blockstate, model, lang and data file when run.
