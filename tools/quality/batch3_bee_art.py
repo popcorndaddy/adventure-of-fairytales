@@ -42,7 +42,25 @@ LOOKS = {
                   "w": "#ffffff", "f": "#eef9ff", "s": "#cdeaf7", "d": "#9cc9e2",
                   "e": "#0b2238", "i": "#e9fbff", "c": "#ffffff"},
 }
-NAMES = {"moon_a": "Moon A: twilight and gold", "moon_b": "Moon B: night and amethyst",
+# owner, 22 Dec: "i like the face of C but the body of B, can we make a combination": B's night body and stripes, with
+# C's pale moonbeam face (1-5 its body ramp, 6 its fuzz, 7 its eye light, 8 its eye dark)
+LOOKS["moon_bc"] = dict(LOOKS["moon_b"], **{"1": "#f3effb", "2": "#e1d9f1", "3": "#c9bde3", "4": "#a697c8",
+                                             "5": "#7a6aa3", "6": "#f6f2fd", "7": "#9b6ad9", "8": "#1b1030"})
+MOON_FACE = m.g("1 1 1 1 1 1 1",
+                "2 2 2 2 2 2 2",
+                "8 g 2 2 2 g 8",
+                "8 7 3 2 3 7 8",
+                "8 8 3 6 3 8 8",
+                "4 3 3 6 3 3 4",
+                "5 4 4 4 4 4 5")
+MOON_FACE_ANGRY = m.g("1 1 1 1 1 1 1",
+                      "r r 2 2 2 r r",
+                      "8 r 2 2 2 r 8",
+                      "8 7 3 2 3 7 8",
+                      "8 8 3 6 3 8 8",
+                      "4 3 3 6 3 3 4",
+                      "5 4 4 4 4 4 5")
+NAMES = {"moon_bc": "Moon: B's body, C's face", "moon_a": "Moon A: twilight and gold", "moon_b": "Moon B: night and amethyst",
          "moon_c": "Moon C: moonbeam and amethyst", "frost_new": "new Frost Bee (glacier)",
          "frost": "Rime Bee (batch 1's look)"}
 
@@ -73,11 +91,14 @@ for key, pal in LOOKS.items():
     s.SPECIES[key] = pal
     s.NAMES[key] = NAMES[key]
     s.GRIDS[key] = {"TOP": FROST_TOP if key == "frost_new" else MOON_TOP}
+s.GRIDS["moon_bc"].update({"FACE": MOON_FACE, "FACE_ANGRY": MOON_FACE_ANGRY})
 s.NAMES["frost"] = NAMES["frost"]
 
 if __name__ == "__main__":
     tag = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--tag=")), "v1")
     for key in list(LOOKS) + ["frost", "gale", "echo", "moonsilver"]:
         s.write_species(key, s.SCRATCH)
-    print(s.preview(s.SCRATCH, f"batch3_{tag}", ["moon_a", "moon_b", "moon_c", "moonsilver", "frost_new", "frost",
-                                                 "gale", "echo"]))
+    order = ["moon_bc", "moon_b", "moon_c", "moonsilver", "frost_new", "frost", "gale", "echo"]
+    if "--first" in sys.argv:
+        order = ["moon_a", "moon_b", "moon_c", "moonsilver", "frost_new", "frost", "gale", "echo"]
+    print(s.preview(s.SCRATCH, f"batch3_{tag}", order))
