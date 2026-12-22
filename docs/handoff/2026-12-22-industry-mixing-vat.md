@@ -96,3 +96,17 @@ pocket blocks and crystals, shard, compass, heart, spectacles icon. Worn spectac
   the face from the Curios slot), data `data/aof_industry/curios/` and `data/curios/tags/items/head.json`. Needs Curios 5.3+ (uses
   `CuriosApi.getCuriosInventory`); `tools/setup_toolchain.sh` now converts the Curios jar for compiling.
 - Ch 10 proposal sent for the owner's OK: `docs/superpowers/specs/2026-12-22-industry-ch10-proposal.md`.
+
+## 22 Dec 09:45: Chapter 10, Holding the Hum (Duet)
+Plan `docs/superpowers/specs/2026-12-22-industry-ch10-proposal.md` (APPROVED with both suggestions). Art APPROVED (Cell: iron and brass).
+- **Code:** `resonance/` RawResonance (fluid, block, bucket; own registers, always on), ExtractorBlock/BlockEntity (fuel, stone count,
+  one per pocket, keeps tank via loot copy_nbt), AttunerBlock/BlockEntity (shards and Raw in, stream particles), CellBlock/BlockEntity
+  (stacks fill bottom first, LEVEL 0-8 blockstate), ResonancePhialItem (fill property, mana hook), ResonanceFlow (pure rules);
+  `compat/IronsCompat.java` (Iron's `MagicData`, `AttributeRegistry.MAX_MANA`; stops 1 short of full so Iron's regen syncs it);
+  ServerConfig `[resonance]` gained the Ch 10 numbers; Spectacles read Cells, Attuner, Extractor.
+- **Art/data:** `tools/industry_art/resonance/{liquid,machines,data}.py`.
+- **Tests:** `run_resonance_flow.sh` 16/16 here; `HumTests.java` (3 gametests) not run.
+- **Likely compile spots:** `RawResonance` static registration order (registers into Registry.BLOCKS/ITEMS from its own class), Iron's API
+  names (`io.redspace.ironsspellbooks.api.magic.MagicData`, `...api.registry.AttributeRegistry`), `FluidTank` with a predicate.
+  `tools/setup_toolchain.sh` now converts Iron's Spells too.
+- **Not done:** Tinkers melting for shards (optional), Cell-to-Cell streams, journal page.

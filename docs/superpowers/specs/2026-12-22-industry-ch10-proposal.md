@@ -1,6 +1,8 @@
 # Chapter 10, "Holding the Hum": proposal (Duet, 22 Dec 2026, for the owner's OK)
 
-> **Status:** APPROVED (owner, 22 Dec 09:02, with both suggestions: the Phial restores Iron's mana; Moonsilver channels dropped). Building. From the v2 spec (§2 Ch 10 and "Finding and using Resonance"): Resonance Extractor, Raw
+> **Status:** APPROVED (owner, 22 Dec 09:02, with both suggestions: the Phial restores Iron's mana; Moonsilver channels dropped). IMPLEMENTED on claude/project-thread-wiqmxr, not compiled. Art approved: liquid and
+Phial; Cell in iron and brass (owner's pick of three). The Extractor burns furnace fuel only (no Ember Boiler heat: pockets are far
+from boilers). Cells don't pass to other Cells yet; the Attuner sends to the nearest stack with room. From the v2 spec (§2 Ch 10 and "Finding and using Resonance"): Resonance Extractor, Raw
 Resonance, Resonance Attuner, Resonance Cell and Phial, streams of light between Resonance blocks, no pipes.
 
 ## The player's moment
