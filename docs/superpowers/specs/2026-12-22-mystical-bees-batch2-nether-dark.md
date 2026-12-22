@@ -35,6 +35,7 @@ fire or lava in the Overworld) and **Echo Bloom** (wild in the deep dark; sways 
    **Answer (22 Dec): "Looks right".**
 2. How a Cinder Bee becomes an Ember Bee (proposed: each time it comes home to a hive with lava within 4 blocks,
    about 1 in 20, sure by the tenth time, like the Thunder Bee's lightning rule). Also rare in bastions?
+   **Answer (22 Dec): "Lava only".** No bastion nests; lava is the only way.
 3. Grave Bee climate: never uneasy (undead), or hot like its valley?
 4. Looks: bees, combs, items, flowers and nests, previewed before anything goes in.
 5. Easter eggs for this batch, if the owner wants more.
