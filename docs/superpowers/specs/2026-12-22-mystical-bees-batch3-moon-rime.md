@@ -73,7 +73,11 @@ minutes if left alone.
    the bee made from it in the Twilight Forest or the Ice Maze is the Frost Bee, which gives Frost Essence. Its job:
    slowing hostile mobs near its hive ("the option for slowing hostiles is awesome i like that idea best"), in place
    of keeping water unfrozen. Asked about the Moon Bee giving rare "moonstone nuggets"; proposed Soul's Weapons
-   moonstone at about 1 comb in 30 (moonsilver stays with the Moonsilver Bee). Waiting on the swap details and that.
+   moonstone at about 1 comb in 30 (moonsilver stays with the Moonsilver Bee). Owner: "i guess not, its a rare bee but
+   we can maybe work some of that stuff out later into the whole combination of other mods and mystical agg". So no
+   moonstone now; the Moon Bee's links to other mods and Mystical Agriculture are worked out later. The swap as laid out
+   (Rime keeps batch 1's nest, pollen, powder snow job and look; the new Frost Bee gets deeper icy colours; Frost Bloom
+   serves both; Jack Frost stays a wild bee and stays himself if he becomes a Frost Bee) had no objection.
 2. Relationships and their fixes.
 3. Rare combinations and their two new items (Mist Pollen, Ghost Comb).
 4. Swarms.
