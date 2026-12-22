@@ -152,3 +152,25 @@ Owner, 21 Dec 17:27: keep building and testing on the branch; install everything
 - Art: `tools/industry_art/reclaimer/` (`art.py` atlas, `anim.py` preview and model, `check.py` geometry checks). Lesson
   (owner 20:27): study vanilla and mod blocks before drawing; tiers, bevelled faces drawn to size, contrasting parts.
 - Checks: in game 116/116 (6 new Reclaimer tests), unit reclaim 13/13, sort 33/33; run_checks clean. Not seen in a client.
+
+## 21 Dec 21:05: hand-off point (Mixing Vat next; nothing installed since 1.11.0)
+Owner wants the rest built, tested on this branch and installed all at once at the end. The next session can start here.
+**Mixing Vat: look approved, rules agreed, code not started.**
+- Look (owner 20:50-21:00, "absolutely perfect"): a witch's cauldron, one block. Art and geometry: `tools/industry_art/vat/`
+  (`art.py` atlas -> `textures/block/mixing_vat.png`, already written; `anim.py` has `pot(dy, legs)`, `STAND`, `HANG`,
+  `ON_FIRE`, `fire_floor()`, `licks()`, `paddle()`). Three mounts, picked from neighbours: on the floor (STAND); on a campfire
+  (ON_FIRE: sits down onto the logs, `fire_floor` hides the campfire flame, one small centred flame tongue per side flickering
+  gently); with a chain above, hanging from a bail (HANG). No fire of its own.
+- Rules (spec, "Mixing Vat rules"): runs Create mixing, Farmer's Delight cooking pot, vanilla/Forge brewing, dyeing and our
+  own vat recipes at exactly the source machine's cost and yield (8 potions = 3 brewing batches with their ingredients and
+  the brewing stand's blaze powder rate; dyeing as vanilla crafts it). Heat only for recipes that need it, from the block
+  below (campfire, fire, lava, magma, our hearths; Create superheated recipes skipped). No metal alloying or melting: a deny
+  list (data tag) on outputs such as forge:ingots and molten fluids. No screen: right-click items and buckets in, take
+  results by hand with the right container (bowl, bottle, bucket) or by pipe. Smoke and brew colour match what it makes
+  (dye colour, potion colour, plain steam for food).
+- Create 6.0.8 and Farmer's Delight 1.3.4 are on the test bench, not the compile classpath: read their recipes through
+  `RecipeManager` by type id and reflection on their public methods (as `assembler/MachineBook` does for fluids).
+- Then: board #190 rest of Ch 8 (Assembler handing work to machines with the floating-items look, preview first; the
+  Assembler and Tinkers' smeltery, owner to decide if wanted now), Ch 9-15, the one big install with owner OK.
+Lessons from today (owner): study vanilla and major mod blocks before drawing; check every preview yourself (geometry
+checks, several angles) before sending; keep effects modest.
