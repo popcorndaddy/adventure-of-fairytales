@@ -39,15 +39,14 @@ def ring(x0, z0, x1, z1, y0, y1, t, top=None, inner=None, th=1):
     if top: o['up'] = top
     return [el((x0, y0, z0), (x1, y1, z0 + th), dict(o, south=inner)), el((x0, y0, z1 - th), (x1, y1, z1), dict(o, north=inner)),
             el((x0, y0, z0 + th), (x0 + th, y1, z1 - th), dict(o, east=inner)), el((x1 - th, y0, z0 + th), (x1, y1, z1 - th), dict(o, west=inner))]
-def pot(dy, legs=True, reach=0.0):
-    """The pot, shifted down by dy; standing on four stubby legs, or (legs=False) hanging by a bail from a chain above.
-    reach: how far the legs go down into the block below, to stand on a campfire's logs (9 for a campfire)."""
+def pot(dy, legs=True):
+    """The pot, shifted down by dy; standing on four stubby legs, or (legs=False) hanging by a bail from a chain above. On a
+    campfire it sits down onto the logs (owner, 21 Dec 20:57): ON_FIRE, nine pixels lower, its own legs on the logs."""
     m = lambda lo, hi: ((lo[0], lo[1] + dy, lo[2]), (hi[0], hi[1] + dy, hi[2]))
     e = []
     if legs:
         for cx, cz in ((3.2, 3.2), (12.8, 3.2), (3.2, 12.8), (12.8, 12.8)):
             e.append(el(*m((cx - 1, 5.5, cz - 1), (cx + 1, 8, cz + 1)), 'leg'))
-            if reach: e.append(el((cx - .8, 5.5 + dy - reach, cz - .8), (cx + .8, 5.5 + dy, cz + .8), 'leg'))   # long trivet legs
     e += [el(*m((4, 6.5, 4), (12, 7.5, 12)), sides('bottom', down='bottom')),
           el(*m((2.5, 7.5, 2.5), (13.5, 9.5, 13.5)), sides('tier', down='tier')),
           el(*m((1.5, 9.5, 3), (14.5, 13.5, 13)), sides('belly')), el(*m((3, 9.5, 1.5), (13, 13.5, 14.5)), sides('belly'))]
@@ -63,7 +62,20 @@ def pot(dy, legs=True, reach=0.0):
               el((7.2, 15.2, 7.2), (8.8, 16, 8.8), 'handle')]
     return e
 STAND, HANG = -5.5, -2.5                                # how far the pot sits down in its block, standing and hanging
+ON_FIRE = STAND - 9                                     # sitting on a campfire's logs (the campfire is 7 pixels tall)
 BODY = pot(STAND)
+def licks(dy, f):
+    """On a campfire the flames spread up round the pot's belly (owner, 21 Dec 20:57): two small tongues of fire on each side,
+    whole flame shapes (pointed tips) hugging the belly, flickering in height out of step with each other."""
+    out = []; y0 = 6.2 + dy; k = 0
+    for face, plane, fixed in (('north', 'x', 1.0), ('south', 'x', 15.0), ('west', 'z', 1.0), ('east', 'z', 15.0)):
+        for c in (5.2, 10.8):
+            h = 5.2 + 1.0 * math.sin(f * 0.9 + k * 1.7); w = 2.4; k += 1
+            if plane == 'x': lo, hi = (c - w, y0, fixed), (c + w, y0 + h, fixed + .01)
+            else: lo, hi = (fixed, y0, c - w), (fixed + .01, y0 + h, c + w)
+            opp = {'north': 'south', 'south': 'north', 'west': 'east', 'east': 'west'}[face]
+            out.append({"from": list(lo), "to": list(hi), "faces": {face: {"texture": "#fire", "uv": [0, 0, 16, 16]}, opp: {"texture": "#fire", "uv": [0, 0, 16, 16]}}})
+    return out
 SURF = 14.6 + STAND                             # the brew's surface, inside the rim
 def paddle(f):
     """The paddle circles the pot once a loop, eased (slow through the far side), leaning into the stir; its blade stays in

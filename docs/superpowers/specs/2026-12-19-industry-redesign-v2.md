@@ -344,7 +344,8 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
   multi-purpose. The smoke or steam matches what it's making (pink dye, pink smoke; a potion's colour; plain steam for food).
 - **Mixing Vat look (owner, 21 Dec 20:50-20:53):** a witch's cauldron, one block ("absolutely perfect"). No fire of its own:
   recipes that need heat look for a heat source in the block below (campfire, fire, lava, magma, our hearths); the rest need
-  none. On a campfire it stands on long trivet legs on the logs; with a chain above it hangs from a bail instead of standing.
+  none. On a campfire it sits down onto the logs on its own legs and the fire spreads up round its belly in small tongues
+  (owner 20:57; the trivet legs were cut); with a chain above it hangs from a bail instead of standing.
 - **Reclaimer:** breaks crafted gear and parts back into some of their materials, balanced. Enchantments come back as some
   experience; affixes and socketed gems come back too; heavily damaged items degrade a gem one step, with a warning first.
 
