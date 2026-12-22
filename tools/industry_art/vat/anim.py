@@ -8,20 +8,22 @@ from PIL import Image
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, H + '/../zview'); from zview import Scene
 sp = importlib.util.spec_from_file_location('art', H + '/art.py'); ART = importlib.util.module_from_spec(sp); sp.loader.exec_module(ART)
-A, V, OUT = sys.argv[1:4]
-T = '/tmp/vat_tex/textures'; os.makedirs(T, exist_ok=True)
-w = Image.open(V + '/block/water_still.png').convert('RGBA').crop((0, 0, 16, 16)); px = w.load()
-for y in range(16):
-    for x in range(16):
-        r, g, b, a = px[x, y]; v = (r + g + b) / 765; px[x, y] = (int(235 * v + 20), int(110 * v + 15), int(165 * v + 25), 255)
-w.save(T + '/brew.png')
-for name, base in (('puff', (238, 150, 196)), ('bubble', (250, 196, 222))):
-    im = Image.new('RGBA', (8, 8))
-    for y in range(8):
-        for x in range(8):
-            r = math.hypot(x - 3.5, y - 3.5)
-            if r < 3.6: im.putpixel((x, y), tuple(min(255, c + (18 if r < 2.2 else 0)) for c in base) + (255,))
-    im.save(T + f'/{name}.png')
+T = '/tmp/vat_tex/textures'
+def prep(V):
+    """Preview-only textures: the brew (vanilla water tinted pink), smoke puffs and bubbles."""
+    os.makedirs(T, exist_ok=True)
+    w = Image.open(V + '/block/water_still.png').convert('RGBA').crop((0, 0, 16, 16)); px = w.load()
+    for y in range(16):
+        for x in range(16):
+            r, g, b, a = px[x, y]; v = (r + g + b) / 765; px[x, y] = (int(235 * v + 20), int(110 * v + 15), int(165 * v + 25), 255)
+    w.save(T + '/brew.png')
+    for name, base in (('puff', (238, 150, 196)), ('bubble', (250, 196, 222))):
+        im = Image.new('RGBA', (8, 8))
+        for y in range(8):
+            for x in range(8):
+                r = math.hypot(x - 3.5, y - 3.5)
+                if r < 3.6: im.putpixel((x, y), tuple(min(255, c + (18 if r < 2.2 else 0)) for c in base) + (255,))
+        im.save(T + f'/{name}.png')
 FACES = ('north', 'south', 'east', 'west', 'up', 'down')
 def el(lo, hi, t, rot=None, uv=None):
     e = {"from": list(lo), "to": list(hi), "faces": {}}
@@ -56,12 +58,14 @@ def pot(dy, legs=True):
     e += ring(2, 2, 14, 14, 14.3 + dy, 16 + dy, 'rim', top='rim_top', inner='inner', th=1.2)
     e += [el(*m((0.4, 11.5, 7), (1.5, 13.5, 9)), 'handle'), el(*m((14.5, 11.5, 7), (15.6, 13.5, 9)), 'handle')]
     if not legs:                                       # the bail: from each handle up to a hook under the chain
-        hy = 12.5 + dy; top = 15.4; L = math.hypot(7, top - hy); ang = math.degrees(math.atan2(top - hy, 7))
+        # Minecraft only turns model parts in steps of 22.5 degrees, so the bail rises at 45 degrees: the pot hangs a little
+        # lower (HANG) so the two arms meet under the hook.
+        hy = 12.5 + dy; L = 7 * math.sqrt(2); ang = 45
         e += [el((1, hy - .4, 7.6), (1 + L, hy + .4, 8.4), 'leg', rot={"origin": [1, hy, 8], "axis": "z", "angle": ang}),
               el((15 - L, hy - .4, 7.6), (15, hy + .4, 8.4), 'leg', rot={"origin": [15, hy, 8], "axis": "z", "angle": -ang}),
               el((7.2, 15.2, 7.2), (8.8, 16, 8.8), 'handle')]
     return e
-STAND, HANG = -5.5, -2.5                                # how far the pot sits down in its block, standing and hanging
+STAND, HANG = -5.5, -4.0                                # how far the pot sits down in its block, standing and hanging
 ON_FIRE = STAND - 9                                     # sitting on a campfire's logs (the campfire is 7 pixels tall)
 # The campfire's own flame reaches a pixel into the block above, which on a campfire is inside the pot: there the pot is filled
 # up to just over that (FIRE_FLOOR), so the flame never shows inside it, and the brew sits near the brim.
@@ -115,10 +119,12 @@ def frame(f):
         if t < 0.9: els.append({"from": [x - k, y - k, z], "to": [x + k, y + k, z + .01], "faces": {"north": {"texture": "#puff", "uv": [0, 0, 16, 16]}}})
     tex = {"a": "aof_industry:block/mixing_vat", "brew": "tmp:brew", "puff": "tmp:puff", "bubble": "tmp:bubble"}
     json.dump({"textures": tex, "elements": els}, open('/tmp/vat_frame.json', 'w'))
+    A, V = sys.argv[1:3]
     s = Scene({'aof_industry': A + '/textures', 'minecraft': V, 'tmp': T}, 20, (520, 560), (8, 12, 8), 30, 26)
     s.model('/tmp/vat_frame.json', A + '/models')
     return s.image().convert('RGB')
 if __name__ == '__main__':
+    A, V, OUT = sys.argv[1:4]; prep(V)
     frames = [frame(f) for f in range(30)]
     pal = frames[0].quantize(colors=255, method=Image.Quantize.MEDIANCUT)
     q = [fr.quantize(palette=pal, dither=Image.Dither.NONE) for fr in frames]

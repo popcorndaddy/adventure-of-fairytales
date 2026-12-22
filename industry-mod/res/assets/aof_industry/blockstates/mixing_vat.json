@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "mount=stand": {
+   "model": "aof_industry:block/mixing_vat_stand"
+  },
+  "mount=campfire": {
+   "model": "aof_industry:block/mixing_vat_campfire"
+  },
+  "mount=campfire_lit": {
+   "model": "aof_industry:block/mixing_vat_campfire_lit"
+  },
+  "mount=hang": {
+   "model": "aof_industry:block/mixing_vat_hang"
+  }
+ }
+}
