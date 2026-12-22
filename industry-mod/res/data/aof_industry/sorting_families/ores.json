@@ -4,6 +4,7 @@
     "forge:ores",
     "forge:raw_materials",
     "aof_industry:crushed_ores",
+    "forge:ingots",
     "forge:nuggets",
     "forge:gems"
   ],

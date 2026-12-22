@@ -56,10 +56,10 @@ public class SortingStationTests {
     @InGame(ticks = 200, batch = "sorting")
     public static void withNoHomeItWaitsAndSaysSo(GameTestHelper h) {
         var s = station(h); barrel(h, X, Items.IRON_INGOT, 1); barrel(h, Y, Items.COAL, 1); pipes(h);
-        give(s, new ItemStack(Items.DIAMOND, 3));
+        give(s, new ItemStack(Items.FEATHER, 3));
         h.runAfterDelay(150, () -> {
-            is(s.countItem(Items.DIAMOND) == 3, "the diamonds should wait");
-            is(s.notices().stream().anyMatch(n -> n.item() == Items.DIAMOND && n.why() == SortRules.Why.WAIT), "no notice: " + s.notices());
+            is(s.countItem(Items.FEATHER) == 3, "the feathers should wait");
+            is(s.notices().stream().anyMatch(n -> n.item() == Items.FEATHER && n.why() == SortRules.Why.WAIT), "no notice: " + s.notices());
             h.succeed();
         });
     }

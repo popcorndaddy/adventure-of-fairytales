@@ -96,7 +96,7 @@ public final class FilterTests {
     @InGame(ticks = 20)
     public static void oneItemStandsForItsKind(GameTestHelper h) {
         var f = new com.aof.industry.filter.ItemFilter(); f.add(new ItemStack(Items.IRON_INGOT));
-        is(f.allows(new ItemStack(Items.GOLD_INGOT)) && !f.allows(new ItemStack(Items.COAL)), "one ingot means any ingot, not coal");
+        is(f.allows(new ItemStack(Items.GOLD_INGOT)) && !f.allows(new ItemStack(Items.COAL)), "one ingot means any ingot or ore, not coal");
         var sword = new ItemStack(Items.DIAMOND_SWORD); sword.enchant(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS, 3); sword.setDamageValue(100);
         f.add(new ItemStack(Items.IRON_SWORD)); is(f.allows(sword), "any sword, enchanted and worn");
         f.add(new ItemStack(Items.DIAMOND_CHESTPLATE)); is(f.allows(new ItemStack(Items.LEATHER_CHESTPLATE)) && !f.allows(new ItemStack(Items.IRON_HELMET)), "chestplates, not helmets");
@@ -108,7 +108,7 @@ public final class FilterTests {
         is(f.allows(new ItemStack(Items.DEEPSLATE_DIAMOND_ORE)) && !f.allows(new ItemStack(Items.STONE)), "ores, not stone");
         for (var o : new net.minecraft.world.item.Item[]{Items.RAW_IRON, Registry.CRUSHED_IRON.get(), Items.GOLD_NUGGET, Items.DIAMOND, Items.EMERALD, Items.AMETHYST_SHARD})
             is(f.allows(new ItemStack(o)), "ores take raw and crushed ore, nuggets and gems: " + o);
-        is(!f.allows(new ItemStack(Items.IRON_INGOT)), "ingots are their own kind");
+        is(f.allows(new ItemStack(Items.IRON_INGOT)) && !f.allows(new ItemStack(Items.REDSTONE)), "ingots go with ores (owner 18:54), redstone dust doesn't");
         h.succeed();
     }
 }
