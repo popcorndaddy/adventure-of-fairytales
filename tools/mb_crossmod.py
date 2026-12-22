@@ -24,15 +24,23 @@ def item(i):
 
 
 # Ars Nouveau's Imbuement Chamber: a source gem with three of our pollens on the pedestals (same source cost as its own)
-for pollen, essence in (("verdant_pollen", "earth_essence"), ("frost_pollen", "water_essence"), ("storm_pollen", "air_essence")):
+for pollen, essence in (("verdant_pollen", "earth_essence"), ("frost_pollen", "water_essence"), ("storm_pollen", "air_essence"),
+                        ("ember_pollen", "fire_essence"), ("echo_pollen", "manipulation_essence")):   # batch 2 (owner, 22 Dec)
     W(f"mysticalbees/recipes/ars_nouveau/{essence}_from_{pollen}.json", {
         "type": "ars_nouveau:imbuement", "conditions": loaded("ars_nouveau"), "count": 1,
         "input": {"tag": "forge:gems/source"}, "output": f"ars_nouveau:{essence}",
         "pedestalItems": [{"item": item(f"mysticalbees:{pollen}")}] * 3, "source": 2000})
 
 # Iron's Spells makes its runes and school upgrades from "focus" item tags; joining the tag is the whole link
-for school, ours in (("nature", "verdant_pollen"), ("ice", "frost_pollen"), ("lightning", "storm_essence")):
-    W(f"irons_spellbooks/tags/items/{school}_focus.json", {"replace": False, "values": [f"mysticalbees:{ours}"]})
+for school, ours in (("nature", ["verdant_pollen"]), ("ice", ["frost_pollen"]), ("lightning", ["storm_essence"]),
+                     ("fire", ["ember_pollen", "ember_essence"]), ("blood", ["soul_wax"]), ("eldritch", ["echo_pollen"])):
+    W(f"irons_spellbooks/tags/items/{school}_focus.json", {"replace": False, "values": [f"mysticalbees:{o}" for o in ours]})
+
+# Soul Wax and sticks make soul torches (a soul wick in place of coal and soul soil; owner, 22 Dec)
+W("mysticalbees/recipes/soul_torches_from_soul_wax.json", {
+    "type": "minecraft:crafting_shaped", "category": "misc", "group": "soul_torch",
+    "pattern": ["W", "S"], "key": {"W": item("mysticalbees:soul_wax"), "S": item("minecraft:stick")},
+    "result": {"item": "minecraft:soul_torch", "count": 4}})
 
 # Farmer's Delight Organic Compost: four Verdant Pollen in place of the tree bark, like Wild Pollen's recipe
 W("mysticalbees/recipes/organic_compost_from_verdant_pollen.json", {

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "productivebees:item/honeycombs/base",
+    "layer1": "productivebees:item/honeycombs/crystals",
+    "layer2": "mysticalbees:item/ember_comb_glow"
+  }
+}

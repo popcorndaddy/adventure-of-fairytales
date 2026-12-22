@@ -40,6 +40,20 @@ public class JobRulesTest {
         check("a block of its liked climate near the hive eases a bee out of its climate, otherwise it is uneasy",
                 JobRules.comfort(Band.COLD, Band.HOT, true) == Comfort.EASED
                         && JobRules.comfort(Band.COLD, Band.HOT, false) == Comfort.UNEASY);
+        // batch 2
+        check("nether wart grows one stage at a time up to its last (3)",
+                JobRules.wartNext(0) == 1 && JobRules.wartNext(2) == 3 && JobRules.wartNext(3) == -1);
+        check("melt_snow clears snow layers and melts ice, leaves packed ice and snow blocks alone",
+                JobRules.melt(JobRules.Frozen.SNOW_LAYER) == JobRules.Melt.CLEAR
+                        && JobRules.melt(JobRules.Frozen.ICE) == JobRules.Melt.WATER
+                        && JobRules.melt(JobRules.Frozen.OTHER) == JobRules.Melt.NONE);
+        check("melted ice gives water, but no water in the Nether (it boils away, as vanilla's ice does)",
+                JobRules.meltedIce(false) == JobRules.Melt.WATER && JobRules.meltedIce(true) == JobRules.Melt.CLEAR);
+        check("an Ember hive runs a furnace one extra tick every fourth tick (about a quarter faster)",
+                JobRules.HEARTH_EVERY == 4 && JobRules.hearthTick(8) && !JobRules.hearthTick(9));
+        check("a Cinder Bee near lava turns about 1 time in 20, and always by its tenth trip home",
+                JobRules.lavaChanges(1, 0.04) && !JobRules.lavaChanges(1, 0.06)
+                        && JobRules.lavaChanges(JobRules.LAVA_SURE_AT, 0.99) && !JobRules.lavaChanges(9, 0.99));
         // storm_guard
         check("storm guard only strikes hostile mobs, only in a thunderstorm, at most once a cooldown per hive",
                 JobRules.mayStrike(true, true, false, JobRules.GUARD_COOLDOWN)

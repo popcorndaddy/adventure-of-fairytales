@@ -189,6 +189,7 @@ public class MysticalBees {
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormAbilities());
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormEffects());
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.breeding.LightningMutation());   // Thunder Bees from lightning
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.jobs.HiveMarks.class);    // Ember hearths, Echo quiet
         net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
                 () -> () -> { bus.addListener(com.aof.mysticalbees.client.ClientSetup::init); bus.addListener(com.aof.mysticalbees.client.ClientSetup::layers);
                     bus.addListener(com.aof.mysticalbees.client.ClientSetup::layerDefinitions);

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "mysticalbees:block/echo_nest_front",
+    "side": "mysticalbees:block/echo_nest_side",
+    "top": "mysticalbees:block/echo_nest_top",
+    "bottom": "mysticalbees:block/echo_nest_bottom"
+  }
+}

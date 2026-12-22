@@ -25,6 +25,7 @@ public final class MBConfig {
     public static final ForgeConfigSpec.IntValue GLOW_NEST_CHUNKS;
     public static final ForgeConfigSpec.IntValue FROST_NEST_CHUNKS;
     public static final ForgeConfigSpec.IntValue GALE_NEST_CHUNKS;
+    public static final ForgeConfigSpec.IntValue CINDER_NEST_CHUNKS, GRAVE_NEST_CHUNKS, ECHO_NEST_CHUNKS;
     public static final ForgeConfigSpec.IntValue THOR_ODDS;
     public static final ForgeConfigSpec.IntValue JACK_FROST_ODDS;
     public static final ForgeConfigSpec.IntValue MAY_QUEEN_ODDS;
@@ -94,6 +95,12 @@ public final class MBConfig {
                 .defineInRange("frostBeeNestChunks", 12, 1, 1000);
         GALE_NEST_CHUNKS = b.comment("Gale Bee nests (windswept hills, stony peaks; sit on bare stone)")
                 .defineInRange("galeBeeNestChunks", 12, 1, 1000);
+        CINDER_NEST_CHUNKS = b.comment("Cinder Bee nests (nether wastes, basalt deltas; sit on netherrack, basalt or blackstone)")
+                .defineInRange("cinderBeeNestChunks", 10, 1, 1000);
+        GRAVE_NEST_CHUNKS = b.comment("Grave Bee nests (soul sand valleys; sit on soul soil or soul sand)")
+                .defineInRange("graveBeeNestChunks", 10, 1, 1000);
+        ECHO_NEST_CHUNKS = b.comment("Echo Bee nests (the deep dark; sit on sculk or deepslate)")
+                .defineInRange("echoBeeNestChunks", 6, 1, 1000);
         // the rare look-alikes (owner, 20 Dec): random only, never passed on to young
         THOR_ODDS = b.comment("Thor: one new Thunder Bee in about this many is Thor (0 turns him off)")
                 .defineInRange("thorOdds", 1000, 0, 1000000);

@@ -75,10 +75,22 @@ public class MysticalBee extends ProductiveBee {
     public JobRules.Band likedClimate() {
         if (!level().isClientSide) {
             SpeciesData d = species();
-            return d == null ? null : JobRules.Band.valueOf(d.climate().name());
+            return d == null || d.climate() == SpeciesData.Climate.ANY ? null : JobRules.Band.valueOf(d.climate().name());
         }
         String s = this.entityData.get(LIKES);
-        return s.isEmpty() ? null : JobRules.Band.valueOf(s);
+        return s.isEmpty() || s.equals(ANYWHERE) ? null : JobRules.Band.valueOf(s);
+    }
+
+    /** What LIKES holds for a species that is never uneasy. */
+    static final String ANYWHERE = "ANY";
+
+    /** True for a species that is comfortable anywhere (the Grave Bee). Works on both sides. */
+    public boolean likesAnywhere() {
+        if (!level().isClientSide) {
+            SpeciesData d = species();
+            return d != null && d.climate() == SpeciesData.Climate.ANY;
+        }
+        return ANYWHERE.equals(this.entityData.get(LIKES));
     }
 
     /** Content in its climate, eased by a climate block near its hive, or uneasy. Works on both sides (the client reads
@@ -137,6 +149,7 @@ public class MysticalBee extends ProductiveBee {
             if (this.entityData.get(LIKES).isEmpty()) {   // tell clients the climate it likes (species data is server-only)
                 JobRules.Band likes = likedClimate();
                 if (likes != null) this.entityData.set(LIKES, likes.name());
+                else if (likesAnywhere()) this.entityData.set(LIKES, ANYWHERE);
             }
             if (tickCount % 40 == 0) {   // tell clients whether a climate block near the hive eases it (for Jade and the puff)
                 JobRules.Band likes = likedClimate();
@@ -144,7 +157,51 @@ public class MysticalBee extends ProductiveBee {
                 if (eased != this.entityData.get(EASED)) this.entityData.set(EASED, eased);
             }
             if (EasterEggs.JACK_FROST.equals(egg())) jackFrost();
+            if (!checkedTrip) { checkedTrip = true; lavaTrip(); }
         }
+    }
+
+    // ---------------------------------------------------------------- Ember Bees from lava (owner, 22 Dec: "Lava only")
+    static final String LAVA_TRIPS = "MBLavaTrips";
+    /** Checked once per entity: a bee that has just come out of its hive starts right at the hive. */
+    private boolean checkedTrip;
+
+    /**
+     * A Cinder Bee that has just come out of a hive with lava within 4 blocks counts a trip; about 1 trip in 20 turns it
+     * into an Ember Bee, and the tenth always does (JobRules.lavaChanges). It keeps its genes and its name.
+     */
+    private void lavaTrip() {
+        if (!(level() instanceof net.minecraft.server.level.ServerLevel level) || tickCount > 2
+                || !getType().equals(SpeciesItems.CINDER_BEE.get())) return;
+        BlockPos hive = getHivePos();
+        if (hive == null || hive.getCenter().distanceToSqr(position()) > 4.0 || !lavaNear(level, hive)) return;
+        int trip = getPersistentData().getInt(LAVA_TRIPS) + 1;
+        getPersistentData().putInt(LAVA_TRIPS, trip);
+        if (JobRules.lavaChanges(trip, getRandom().nextDouble())) becomeEmber(level);
+    }
+
+    public static boolean lavaNear(net.minecraft.server.level.ServerLevel level, BlockPos hive) {
+        int r = JobRules.LAVA_RANGE;
+        BlockPos from = hive.offset(-r, -r, -r), to = hive.offset(r, r, r);
+        if (!level.hasChunksAt(from, to)) return false;
+        for (BlockPos p : BlockPos.betweenClosed(from, to))
+            if (level.getFluidState(p).is(net.minecraft.tags.FluidTags.LAVA)) return true;
+        return false;
+    }
+
+    /** Swaps this Cinder Bee for an Ember Bee in the same place, with the same genes, name and home. */
+    public void becomeEmber(net.minecraft.server.level.ServerLevel level) {
+        MysticalBee ember = SpeciesItems.EMBER_BEE.get().create(level);
+        if (ember == null) return;
+        net.minecraft.nbt.CompoundTag t = this.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+        t.remove("UUID");
+        ember.load(t);
+        ember.getPersistentData().remove(LAVA_TRIPS);
+        ember.checkedTrip = true;
+        level.addFreshEntity(ember);
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, getX(), getY() + 0.3, getZ(), 12, 0.25, 0.2, 0.25, 0.02);
+        level.playSound(null, blockPosition(), net.minecraft.sounds.SoundEvents.BLAZE_SHOOT, net.minecraft.sounds.SoundSource.NEUTRAL, 0.4F, 1.6F);
+        this.discard();
     }
 
     /** How long Thor's hammer waits between crackles, and how long one lasts, in ticks. */

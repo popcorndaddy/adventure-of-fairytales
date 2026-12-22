@@ -16,7 +16,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Look at a bee with Jade to see whether it's comfortable and, if not, why.$(li)Cold: Frost, Gale and Thunder Bees$(li)Mild: Meadow, Bloom and Glow Bees",
+   "text": "Look at a bee with Jade to see whether it's comfortable and, if not, why.$(li)Cold: Frost, Gale and Thunder Bees$(li)Mild: Meadow, Bloom, Glow and Echo Bees$(li)Hot: Cinder and Ember Bees$(li)Anywhere: Grave Bees, which are undead",
    "title": "Which Bee Likes What"
   }
  ]

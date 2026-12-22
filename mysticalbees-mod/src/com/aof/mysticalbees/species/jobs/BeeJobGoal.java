@@ -28,7 +28,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The batch 1 bees' jobs in the world, done near the bee's own hive while the bee is out and close to it. It holds no
+ * The bees' jobs in the world (batch 1 and 2), done near the bee's own hive while the bee is out and close to it. It holds no
  * movement or look controls, so the bee keeps flying and pollinating as Productive Bees' bees do; every few seconds
  * it does one small piece of work. Every block it reads or changes is checked as loaded first, so a job never loads a
  * chunk. What each job may change comes from JobRules.
@@ -69,7 +69,8 @@ public class BeeJobGoal extends Goal {
                 && hive.closerToCenterThan(bee.position(), NEAR_HIVE);
     }
 
-    static final List<String> WORKS = List.of("spread_bloom", "ripen_vines", "powder_snow", "storm_guard");
+    static final List<String> WORKS = List.of("spread_bloom", "ripen_vines", "powder_snow", "storm_guard",
+            "melt_snow", "hearth", "ripen_wart", "quiet_sculk");
 
     @Override
     public void start() {
@@ -82,6 +83,10 @@ public class BeeJobGoal extends Goal {
             case "ripen_vines" -> ripenVines(level, hive, reach);
             case "powder_snow" -> powderSnow(level, hive);
             case "storm_guard" -> stormGuard(level, hive, reach);
+            case "melt_snow" -> meltSnow(level, hive, reach);
+            case "hearth" -> HiveMarks.markHearth(level, hive);
+            case "ripen_wart" -> ripenWart(level, hive, reach);
+            case "quiet_sculk" -> HiveMarks.markQuiet(level, hive);
             default -> { }
         }
     }
@@ -92,7 +97,7 @@ public class BeeJobGoal extends Goal {
     }
 
     /** Loaded and ticking: chunks at the edge of what is loaded don't tick, and a job never works there. */
-    static boolean active(ServerLevel level, BlockPos p) {
+    public static boolean active(ServerLevel level, BlockPos p) {
         return level.isLoaded(p) && level.shouldTickBlocksAt(p);
     }
 
@@ -153,6 +158,45 @@ public class BeeJobGoal extends Goal {
             level.setBlockAndUpdate(p, s.setValue(CaveVines.BERRIES, true));
             level.levelEvent(1505, p, 0);
         }
+    }
+
+    /** The Cinder Bee's chance to push a crop one stage when it is cold enough to snow there. */
+    static final float WINTER_CROP_CHANCE = 0.25F;
+
+    /**
+     * Snow layers near the hive go and plain ice melts (owner, 22 Dec). Where it is cold enough to snow (a cold biome,
+     * or winter with Serene Seasons), a crop it picks now and then grows a stage, so a garden by its hive keeps going.
+     */
+    private void meltSnow(ServerLevel level, BlockPos hive, int reach) {
+        for (int i = 0; i < 3; i++) {   // a few spots a visit: melting is quick work
+            BlockPos p = around(hive, reach, 2, 3);
+            if (!active(level, p)) continue;
+            BlockState s = level.getBlockState(p);
+            JobRules.Frozen f = s.is(Blocks.SNOW) ? JobRules.Frozen.SNOW_LAYER : s.is(Blocks.ICE) ? JobRules.Frozen.ICE : JobRules.Frozen.OTHER;
+            JobRules.Melt m = JobRules.melt(f);
+            if (m == JobRules.Melt.WATER) m = JobRules.meltedIce(level.dimensionType().ultraWarm());
+            if (m == JobRules.Melt.CLEAR) level.setBlockAndUpdate(p, Blocks.AIR.defaultBlockState());
+            else if (m == JobRules.Melt.WATER) level.setBlockAndUpdate(p, Blocks.WATER.defaultBlockState());
+            else if (s.getBlock() instanceof net.minecraft.world.level.block.CropBlock crop && !crop.isMaxAge(s)
+                    && level.getBiome(p).value().coldEnoughToSnow(p) && bee.getRandom().nextFloat() < WINTER_CROP_CHANCE) {
+                level.setBlockAndUpdate(p, crop.getStateForAge(Math.min(crop.getMaxAge(), crop.getAge(s) + 1)));
+                level.levelEvent(1505, p, 0);
+                continue;
+            }
+            if (m != JobRules.Melt.NONE) level.levelEvent(2001, p, net.minecraft.world.level.block.Block.getId(s));   // the breaking puff
+        }
+    }
+
+    /** Nether wart near the hive grows a stage now and then (the Grave Bee). */
+    private void ripenWart(ServerLevel level, BlockPos hive, int reach) {
+        BlockPos p = around(hive, reach, 2, 3);
+        if (!active(level, p)) return;
+        BlockState s = level.getBlockState(p);
+        if (!s.is(Blocks.NETHER_WART) || bee.getRandom().nextFloat() >= VINE_CHANCE) return;
+        int next = JobRules.wartNext(s.getValue(net.minecraft.world.level.block.NetherWartBlock.AGE));
+        if (next < 0) return;
+        level.setBlockAndUpdate(p, s.setValue(net.minecraft.world.level.block.NetherWartBlock.AGE, next));
+        level.levelEvent(1505, p, 0);
     }
 
     /** A cauldron right beside or under the hive fills with powder snow, one level at a time. */

@@ -42,6 +42,26 @@ SPECIES = {
                         job="storm_guard", reach=8, comb="thunder_comb", tint=("#ffe680", "#7a7ad8"),
                         outputs=[("minecraft:redstone", None, 1, 3), ("mysticalbees:storm_essence", 20, 1, 1)],
                         irons=(IRONS_BOTTLE, 5)),
+    # batch 2 (owner, 22 Dec: products, uses and jobs "Looks right"; Ember from lava only; Grave never uneasy)
+    "cinder_bee": dict(climate="hot", flower="mysticalbees:flowers/ember", blocks=[], colors=("#8e7f77", "#f47c2c"),
+                       genes={"temper": 1, "weather_tolerance": 1}, job="melt_snow", reach=5,
+                       comb="cinder_comb", tint=("#a89a91", "#f47c2c"),
+                       outputs=[("minecraft:charcoal", None, 1, 3), ("minecraft:magma_cream", 20, 1, 1),
+                                ("mysticalbees:ember_pollen", 25, 1, 1)]),
+    "ember_bee": dict(climate="hot", flower="mysticalbees:flowers/ember", blocks=[], colors=("#ffb53d", "#9e1a16"),
+                      genes={"temper": 2, "endurance": 1, "productivity": 1}, job="hearth", reach=4,
+                      comb="ember_comb", tint=("#ffb53d", "#9e1a16"),
+                      outputs=[("minecraft:blaze_powder", None, 1, 2), ("mysticalbees:ember_essence", 20, 1, 1),
+                               ("mysticalbees:ember_honey", 15, 1, 1)]),
+    "grave_bee": dict(climate="any", flower="mysticalbees:flowers/grave", blocks=[], colors=("#6e5646", "#f2ecdc"),
+                      genes={"temper": 2, "endurance": 2, "behavior": 2}, job="ripen_wart", reach=6,
+                      comb="grave_comb", tint=("#8a6f5c", "#6fe9f2"), wax="mysticalbees:soul_wax",
+                      outputs=[("minecraft:bone", None, 1, 3), ("minecraft:soul_sand", 20, 1, 1)]),
+    "echo_bee": dict(climate="mild", flower="mysticalbees:flowers/echo", blocks=[], colors=("#1f3b48", "#4fe3d6"),
+                     genes={"behavior": 2, "temper": 0}, job="quiet_sculk", reach=8,
+                     comb="echo_comb", tint=("#1f3b48", "#4fe3d6"),
+                     outputs=[("minecraft:sculk", None, 1, 2), ("minecraft:experience_bottle", 10, 1, 1),
+                              ("minecraft:echo_shard", 2, 1, 1), ("mysticalbees:echo_pollen", 25, 1, 1)]),
     # Main's request, owner approved 21 Dec ("Build it"): only with Storage and Industry (aof_industry), whose Moonsilver
     # ore is its flower and whose nuggets its comb gives; bred from a Gale Bee and Productive Bees' Iron Bee
     "moonsilver_bee": dict(climate="cold", flower="mysticalbees:flowers/moonsilver", blocks=[], colors=("#464d8c", "#d8e0f5"),
@@ -56,12 +76,17 @@ FLOWER_TAGS = {
     "frost": ["mysticalbees:frost_bloom"],
     "storm": ["mysticalbees:stormbloom_flower"],
     "moonsilver": [{"id": "aof_industry:moonsilver_ore", "required": False}],
+    # batch 2: each bee takes its new flower or a fitting existing block (owner, 20 Dec)
+    "ember": ["mysticalbees:emberbell", "minecraft:magma_block", "minecraft:nether_wart"],
+    "grave": ["minecraft:wither_rose", "minecraft:soul_fire", "minecraft:soul_campfire"],
+    "echo": ["mysticalbees:echo_bloom", "minecraft:sculk", "minecraft:sculk_catalyst"],
 }
 # our own items that are plain generated sprites (the combs use Productive Bees' comb model instead)
-SPRITES = ["verdant_pollen", "glow_wax", "frost_pollen", "storm_pollen", "storm_essence"]
+SPRITES = ["verdant_pollen", "glow_wax", "frost_pollen", "storm_pollen", "storm_essence",
+           "ember_pollen", "ember_essence", "ember_honey", "soul_wax", "echo_pollen"]
 
 
-COMB_OVERLAYS = {"thunder_comb": "thunder_comb_spark", "glow_comb": "glow_comb_shimmer"}
+COMB_OVERLAYS = {"thunder_comb": "thunder_comb_spark", "glow_comb": "glow_comb_shimmer", "ember_comb": "ember_comb_glow"}
 
 
 def W(path, obj):
@@ -130,7 +155,7 @@ def main():
     for tag, values in FLOWER_TAGS.items():
         W(f"{DATA}/mysticalbees/tags/blocks/flowers/{tag}.json", {"replace": False, "values": values})
     W(f"{DATA}/minecraft/tags/entity_types/beehive_inhabitors.json", {"replace": False, "values": inhabitants})
-    W(f"{DATA}/forge/tags/items/wax.json", {"replace": False, "values": ["mysticalbees:glow_wax"]})
+    W(f"{DATA}/forge/tags/items/wax.json", {"replace": False, "values": ["mysticalbees:glow_wax", "mysticalbees:soul_wax"]})
     print("ok:", ", ".join(SPECIES))
 
 

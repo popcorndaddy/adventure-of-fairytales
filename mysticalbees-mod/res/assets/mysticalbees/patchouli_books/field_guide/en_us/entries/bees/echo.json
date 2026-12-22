@@ -1,0 +1,50 @@
+{
+ "name": "Echo Bee",
+ "icon": "mysticalbees:echo_bee_spawn_egg",
+ "category": "mysticalbees:bees",
+ "sortnum": 15,
+ "pages": [
+  {
+   "type": "patchouli:entity",
+   "entity": "mysticalbees:echo_bee",
+   "name": "Echo Bee",
+   "scale": 1.0,
+   "offset": 0.1,
+   "text": "A quiet bee from the deep dark (and Deeper and Darker's Otherside). Its flowers are the Echo Bloom, sculk and sculk catalysts. It likes a mild climate."
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:echo_nest",
+   "text": "Sits on sculk or deepslate in the deep dark, with 2 or 3 bees inside. Catch them with a $(item)Bee Cage$() and let them out near your hive.$(br2)Once all its bees are gone, a new bee moves in after about 20 minutes, as long as the nest is still in one of those biomes.",
+   "link_recipe": false,
+   "title": "Echo Nest"
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:echo_bloom",
+   "text": "Grows wild only in the deep dark, and glows faintly. It takes root on sculk and deepslate, fits in a flower pot and crafts into cyan dye.",
+   "link_recipe": false,
+   "title": "Echo Bloom"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Within 8 blocks of an Echo Bee hive, sculk sensors, shriekers and wardens hear nothing.",
+   "title": "Its Job"
+  },
+  {
+   "type": "mysticalbees:centrifuge",
+   "header": "Echo Comb",
+   "input": "mysticalbees:echo_comb",
+   "output": "mysticalbees:echo_pollen",
+   "extra": "productivebees:wax",
+   "text": "1 or 2 sculk, Echo Pollen about 1 time in 4, a Bottle o' Enchanting now and then and, very rarely, an Echo Shard, plus honey and wax."
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:echo_pollen",
+   "text": "With Ars Nouveau it makes Manipulation Essence; with Iron's Spells it counts toward eldritch runes.",
+   "link_recipe": false,
+   "title": "Echo Pollen"
+  }
+ ]
+}

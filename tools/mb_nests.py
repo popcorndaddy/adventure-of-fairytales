@@ -28,6 +28,20 @@ NESTS = {
     "gale_nest": ("gale_bee", ["minecraft:windswept_hills", "minecraft:stony_peaks"], False, "Gale Nest",
                   "A wild nest of Gale Bees, found on bare stone in windswept hills and stony peaks. Catch its bees with "
                   "a bee cage; once they're all gone, a new bee moves in after a while."),
+    # batch 2 (owner, 22 Dec); the Ember Bee has no nest. "Cave" here means the nest finds its own floor (Nether, deep dark)
+    "cinder_nest": ("cinder_bee", ["minecraft:nether_wastes", "minecraft:basalt_deltas"], True, "Cinder Nest",
+                    "A wild nest of Cinder Bees, found on netherrack and basalt in nether wastes and basalt deltas. Its "
+                    "holes glow like embers. Catch its bees with a bee cage; once they're all gone, a new bee moves in "
+                    "after a while."),
+    "grave_nest": ("grave_bee", ["minecraft:soul_sand_valley"], True, "Grave Nest",
+                   "A wild nest of Grave Bees, found on soul soil in soul sand valleys. Catch its bees with a bee cage; "
+                   "once they're all gone, a new bee moves in after a while."),
+    "echo_nest": ("echo_bee", ["minecraft:deep_dark", {"id": "deeperdarker:deeplands", "required": False},
+                               {"id": "deeperdarker:echoing_forest", "required": False},
+                               {"id": "deeperdarker:overcast_columns", "required": False},
+                               {"id": "deeperdarker:blooming_caverns", "required": False}], True, "Echo Nest",
+                  "A wild nest of Echo Bees, found on sculk in the deep dark (and in Deeper and Darker's Otherside). "
+                  "Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while."),
 }
 FROST_BLOOM_BIOMES = ["minecraft:snowy_plains", "minecraft:snowy_slopes", "minecraft:ice_spikes", "minecraft:frozen_peaks",
                       "minecraft:snowy_taiga", "minecraft:grove"]
@@ -114,6 +128,62 @@ def frost_bloom():
     merge_values(DATA / "minecraft/tags/items/small_flowers.json", ["mysticalbees:frost_bloom"])
 
 
+# the batch 2 flowers (owner, 20 Dec: each grows wild only in its own place; 22 Dec: with a faint glow)
+GLOW_FLOWERS = {
+    "emberbell": ("Emberbell", ["minecraft:nether_wastes", "minecraft:basalt_deltas"], "nether", "orange_dye",
+                  "The Cinder and Ember Bees' flower. Grows wild only in nether wastes and basalt deltas, and glows faintly. "
+                  "In the Overworld it takes root beside fire or lava."),
+    "echo_bloom": ("Echo Bloom", ["minecraft:deep_dark"], "deep", "cyan_dye",
+                   "The Echo Bee's flower. Grows wild only in the deep dark, on sculk and deepslate, and glows faintly."),
+}
+
+
+def glow_flower(name, title, biomes, where, dye):
+    W(ASSETS / f"blockstates/{name}.json", {"variants": {"": {"model": f"mysticalbees:block/{name}"}}})
+    W(ASSETS / f"models/block/{name}.json", {"parent": "minecraft:block/cross", "render_type": "minecraft:cutout",
+        "textures": {"cross": f"mysticalbees:block/{name}"}})
+    W(ASSETS / f"models/item/{name}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"mysticalbees:block/{name}"}})
+    W(ASSETS / f"blockstates/potted_{name}.json", {"variants": {"": {"model": f"mysticalbees:block/potted_{name}"}}})
+    W(ASSETS / f"models/block/potted_{name}.json", {"parent": "minecraft:block/flower_pot_cross",
+        "render_type": "minecraft:cutout", "textures": {"plant": f"mysticalbees:block/{name}"}})
+    W(DATA / f"mysticalbees/loot_tables/blocks/{name}.json", {"type": "minecraft:block", "pools": [{"rolls": 1,
+        "entries": [{"type": "minecraft:item", "name": f"mysticalbees:{name}"}],
+        "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    W(DATA / f"mysticalbees/loot_tables/blocks/potted_{name}.json", {"type": "minecraft:block", "pools": [
+        {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:flower_pot"}],
+         "conditions": [{"condition": "minecraft:survives_explosion"}]},
+        {"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"mysticalbees:{name}"}],
+         "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    W(DATA / f"mysticalbees/worldgen/configured_feature/{name}_patch.json", {"type": "minecraft:flower", "config": {
+        "tries": 24, "xz_spread": 4, "y_spread": 2, "feature": {"feature": {"type": "minecraft:simple_block", "config": {
+            "to_place": {"type": "minecraft:simple_state_provider", "state": {"Name": f"mysticalbees:{name}"}}}},
+            "placement": [{"type": "minecraft:block_predicate_filter", "predicate": {"type": "minecraft:all_of",
+                "predicates": [{"type": "minecraft:matching_blocks", "blocks": "minecraft:air"},
+                               {"type": "minecraft:would_survive", "state": {"Name": f"mysticalbees:{name}"}}]}}]}}})
+    if where == "nether":   # the Nether has a roof: try every floor layer, as vanilla's nether plants do
+        placement = [{"type": "minecraft:rarity_filter", "chance": 4}, {"type": "minecraft:count_on_every_layer", "count": 1},
+                     {"type": "minecraft:biome"}]
+    else:                   # underground: a point in the deep dark's height, then down to the floor
+        placement = [{"type": "minecraft:rarity_filter", "chance": 2}, {"type": "minecraft:in_square"},
+                     {"type": "minecraft:height_range", "height": {"type": "minecraft:uniform",
+                      "min_inclusive": {"absolute": -56}, "max_inclusive": {"absolute": 0}}},
+                     {"type": "minecraft:environment_scan", "direction_of_search": "down", "max_steps": 12,
+                      "target_condition": {"type": "minecraft:solid"},
+                      "allowed_search_condition": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}},
+                     {"type": "minecraft:random_offset", "xz_spread": 0, "y_spread": 1},
+                     {"type": "minecraft:biome"}]
+    W(DATA / f"mysticalbees/worldgen/placed_feature/{name}_patch.json", {"feature": f"mysticalbees:{name}_patch",
+        "placement": placement})
+    W(DATA / f"mysticalbees/tags/worldgen/biome/has_{name}.json", {"replace": False, "values": biomes})
+    W(DATA / f"mysticalbees/forge/biome_modifier/{name}_patch.json", {"type": "forge:add_features",
+        "biomes": f"#mysticalbees:has_{name}", "features": f"mysticalbees:{name}_patch", "step": "vegetal_decoration"})
+    W(DATA / f"mysticalbees/recipes/{dye}_from_{name}.json", {"type": "minecraft:crafting_shapeless", "group": dye,
+        "ingredients": [{"item": f"mysticalbees:{name}"}], "result": {"item": f"minecraft:{dye}"}})
+    merge_values(DATA / "minecraft/tags/blocks/flower_pots.json", [f"mysticalbees:potted_{name}"])
+    merge_values(DATA / "minecraft/tags/blocks/small_flowers.json", [f"mysticalbees:{name}"])
+    merge_values(DATA / "minecraft/tags/items/small_flowers.json", [f"mysticalbees:{name}"])
+
+
 def main():
     lang_p = ASSETS / "lang/en_us.json"
     lang = json.loads(lang_p.read_text())
@@ -122,6 +192,11 @@ def main():
         lang[f"block.mysticalbees.{name}"] = title
         lang[f"tooltip.mysticalbees.{name}"] = tip
     lang["block.mysticalbees.potted_frost_bloom"] = "Potted Frost Bloom"
+    for name, (title, biomes, where, dye, tip) in GLOW_FLOWERS.items():
+        glow_flower(name, title, biomes, where, dye)
+        lang[f"block.mysticalbees.{name}"] = title
+        lang[f"block.mysticalbees.potted_{name}"] = f"Potted {title}"
+        lang[f"tooltip.mysticalbees.{name}"] = tip
     lang_p.write_text(json.dumps(lang, indent=1, ensure_ascii=False) + "\n")
     merge_values(DATA / "mysticalbees/tags/blocks/bee_homes.json", [f"mysticalbees:{n}" for n in NESTS])
     merge_values(DATA / "minecraft/tags/blocks/mineable/axe.json", [f"mysticalbees:{n}" for n in NESTS])
@@ -133,7 +208,7 @@ def main():
             obj["values"].append(entry)
     bz.write_text(json.dumps(obj, indent=2) + "\n")
     frost_bloom()
-    print("ok:", ", ".join(NESTS), "and the Frost Bloom")
+    print("ok:", ", ".join(NESTS), "and the Frost Bloom,", ", ".join(GLOW_FLOWERS))
 
 
 if __name__ == "__main__":

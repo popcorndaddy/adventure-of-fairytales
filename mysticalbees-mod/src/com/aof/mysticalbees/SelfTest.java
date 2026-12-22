@@ -97,6 +97,8 @@ public final class SelfTest {
             step("Rare look-alike bees", () -> easterEggs(origin));
             step("Climate blocks near a hive", () -> climateBlocks(origin));
             step("Moonsilver Bee", this::moonsilverBee);
+            step("Batch 2 bees", () -> batchTwoBees(origin));
+            step("Batch 2 flowers, nests and Ember Bees", () -> batchTwoWorld(origin));
             step("Mystical Agriculture crops", () -> cultivars(origin));
             step("Garden health", () -> garden(origin));
             step("Garden shimmer", () -> shimmer(origin));
@@ -202,6 +204,67 @@ public final class SelfTest {
             check(!com.aof.mysticalbees.species.SpeciesItems.shown(com.aof.mysticalbees.species.SpeciesItems.MOONSILVER_COMB.get()),
                     "Without Storage and Industry the Moonsilver Comb is hidden", "it is shown");
         }
+    }
+
+    private void batchTwoBees(BlockPos origin) {
+        java.util.Map<String, net.minecraftforge.registries.RegistryObject<net.minecraft.world.item.Item>> combs = java.util.Map.of(
+                "cinder_bee", com.aof.mysticalbees.species.SpeciesItems.CINDER_COMB, "ember_bee", com.aof.mysticalbees.species.SpeciesItems.EMBER_COMB,
+                "grave_bee", com.aof.mysticalbees.species.SpeciesItems.GRAVE_COMB, "echo_bee", com.aof.mysticalbees.species.SpeciesItems.ECHO_COMB);
+        for (var type : com.aof.mysticalbees.species.MBEntities.ALL) {
+            String id = type.getId().toString(), path = type.getId().getPath();
+            if (!combs.containsKey(path)) continue;
+            check(type.get().is(net.minecraft.tags.EntityTypeTags.BEEHIVE_INHABITORS), path + " is a beehive inhabitor", "missing from the tag");
+            var data = com.aof.mysticalbees.species.SpeciesLoader.get(id);
+            check(data != null && !data.job().equals("none"), path + "'s species file loaded with a job", "species: " + data);
+            com.aof.mysticalbees.species.MysticalBee bee = type.get().create(level);
+            if (bee == null) { bad(path + " can be made"); continue; }
+            bee.moveTo(origin.getX() + 0.5, origin.getY() + 1, origin.getZ() + 0.5, 0, 0);
+            level.addFreshEntity(bee);
+            spawned.add(bee);
+            var produce = cy.jdkdigital.productivebees.util.BeeHelper.getBeeProduce(level, bee, false, 1.0);
+            check(produce.stream().anyMatch(st -> st.is(combs.get(path).get())), path + " in a hive makes its comb", "produce: " + produce);
+            String comb = combs.get(path).getId().getPath();
+            check(level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "centrifuge/" + comb)).isPresent(),
+                    "A centrifuge can open " + comb, "no centrifuge recipe for " + comb);
+            if (path.equals("grave_bee"))
+                check(bee.likesAnywhere() && bee.comfort() == com.aof.mysticalbees.species.jobs.JobRules.Comfort.CONTENT,
+                        "The Grave Bee is comfortable anywhere", "comfort " + bee.comfort());
+        }
+    }
+
+    private void batchTwoWorld(BlockPos origin) {
+        // the two flowers take root on their own ground, and glow faintly
+        BlockPos f = origin.above(20);
+        set(f.below(), Blocks.NETHERRACK.defaultBlockState());
+        var ember = com.aof.mysticalbees.species.SpeciesItems.EMBERBELL.get().defaultBlockState();
+        check(ember.canSurvive(level, f) && ember.getLightEmission() > 0, "The Emberbell grows on netherrack and glows",
+                "survives " + ember.canSurvive(level, f) + ", light " + ember.getLightEmission());
+        set(f.below(), Blocks.SCULK.defaultBlockState());
+        var echo = com.aof.mysticalbees.species.SpeciesItems.ECHO_BLOOM.get().defaultBlockState();
+        check(echo.canSurvive(level, f) && echo.getLightEmission() > 0, "The Echo Bloom grows on sculk and glows",
+                "survives " + echo.canSurvive(level, f) + ", light " + echo.getLightEmission());
+        check(!ember.canSurvive(level, f), "The Emberbell won't grow on sculk with no fire near", "it would");
+        // nests are registered as Productive Bees nests with their bees
+        for (String n : new String[]{"cinder_nest", "grave_nest", "echo_nest"})
+            check(com.aof.mysticalbees.nests.WildNest.ALL.containsKey(n), n + " is a registered wild nest", "missing");
+        // a Cinder Bee near lava can become an Ember Bee, keeping its name
+        BlockPos hive = origin.above(24);
+        check(!com.aof.mysticalbees.species.MysticalBee.lavaNear(level, hive), "No lava near an open-air spot", "found lava");
+        set(hive.east(3), Blocks.LAVA.defaultBlockState());
+        check(com.aof.mysticalbees.species.MysticalBee.lavaNear(level, hive), "Lava 3 blocks away counts", "it didn't");
+        set(hive.east(3), Blocks.AIR.defaultBlockState());
+        var cinder = com.aof.mysticalbees.species.SpeciesItems.CINDER_BEE.get().create(level);
+        if (cinder == null) { bad("A Cinder Bee can be made"); return; }
+        cinder.moveTo(hive.getX() + 0.5, hive.getY() + 1, hive.getZ() + 0.5, 0, 0);
+        cinder.setCustomName(net.minecraft.network.chat.Component.literal("Sparky"));
+        level.addFreshEntity(cinder);
+        cinder.becomeEmber(level);
+        var embers = level.getEntitiesOfClass(com.aof.mysticalbees.species.MysticalBee.class, new net.minecraft.world.phys.AABB(hive).inflate(3),
+                b -> b.getType() == com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get());
+        spawned.addAll(embers);
+        check(cinder.isRemoved() && embers.size() == 1 && embers.get(0).hasCustomName()
+                        && embers.get(0).getCustomName().getString().equals("Sparky"),
+                "A Cinder Bee becomes an Ember Bee and keeps its name", "removed " + cinder.isRemoved() + ", embers " + embers.size());
     }
 
     private void climateBlocks(BlockPos origin) {

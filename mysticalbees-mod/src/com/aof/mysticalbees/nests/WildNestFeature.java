@@ -36,9 +36,15 @@ public class WildNestFeature extends Feature<NoneFeatureConfiguration> {
             case HANG_UNDER -> hangUnder(level, ctx.origin());
             case ON_GROUND -> onGroundTries(level, ctx.origin(), random);
             case CAVE_CEILING -> caveCeilingTries(level, ctx.origin(), random);
+            case NETHER_FLOOR -> floorTries(level, ctx.origin(), random, 32, 112);
+            // the deep dark in the Overworld; in another dimension (Deeper and Darker's Otherside) its own floors
+            case DEEP_FLOOR -> level.getLevel().dimension() == net.minecraft.world.level.Level.OVERWORLD
+                    ? floorTries(level, ctx.origin(), random, -56, 0)
+                    : floorTries(level, ctx.origin(), random, level.getMinBuildHeight() + 8, level.getMinBuildHeight() + 120);
         };
         if (at == null) return false;
-        Direction facing = kind.placement() == NestKind.Placement.ON_GROUND ? Direction.UP : Direction.DOWN;
+        Direction facing = kind.placement() == NestKind.Placement.HANG_UNDER || kind.placement() == NestKind.Placement.CAVE_CEILING
+                ? Direction.DOWN : Direction.UP;
         BlockState state = WildNest.ALL.get(kind.path()).block().get().defaultBlockState().setValue(BlockStateProperties.FACING, facing);
         level.setBlock(at, state, 2);
         if (level.getBlockEntity(at) instanceof WildNestBlockEntity nest) {
@@ -112,6 +118,31 @@ public class WildNestFeature extends Feature<NoneFeatureConfiguration> {
             if (at != null) return at;
         }
         return null;
+    }
+
+    /**
+     * A floor spot somewhere in the chunk between minY and maxY, checked against the nest's biome tag: the Nether has a
+     * roof, and the deep dark is underground, so neither can use the surface height. The chunk's rarity roll has
+     * already passed, so these tries only find a spot.
+     */
+    private BlockPos floorTries(WorldGenLevel level, BlockPos origin, RandomSource random, int minY, int maxY) {
+        for (int i = 0; i < CAVE_TRIES; i++) {
+            BlockPos start = new BlockPos((origin.getX() & ~15) + random.nextInt(16), minY + random.nextInt(maxY - minY + 1),
+                    (origin.getZ() & ~15) + random.nextInt(16));   // stays inside this chunk
+            if (!level.getBiome(start).is(biomeTag())) continue;
+            BlockPos at = floor(level, start);
+            if (at != null) return at;
+        }
+        return null;
+    }
+
+    /** From an open point, down through air (or a small plant) to a host floor, with room above the nest. */
+    private BlockPos floor(WorldGenLevel level, BlockPos start) {
+        if (!roomFor(level.getBlockState(start))) return null;
+        BlockPos.MutableBlockPos p = start.mutable();
+        for (int i = 0; i < MAX_WALK && roomFor(level.getBlockState(p.below())); i++) p.move(Direction.DOWN);
+        if (!kind.host().test(level.getBlockState(p.below()))) return null;
+        return roomFor(level.getBlockState(p.above())) ? p.immutable() : null;
     }
 
     /** From an underground point, up through air to a host ceiling, with air below the nest. */

@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#mysticalbees:has_echo_bloom",
+  "features": "mysticalbees:echo_bloom_patch",
+  "step": "vegetal_decoration"
+}

@@ -87,6 +87,56 @@ public final class JobRules {
         return Band.MILD;
     }
 
+    // ---------------------------------------------------------------- batch 2 jobs (owner, 22 Dec: "Looks right")
+    /** ripen_wart (Grave Bee): nether wart's next stage, or -1 when it is already ripe (stage 3). */
+    public static int wartNext(int age) {
+        return age < 3 ? age + 1 : -1;
+    }
+
+    /** What melt_snow (Cinder Bee) finds at a spot. */
+    public enum Frozen { SNOW_LAYER, ICE, OTHER }
+
+    /** What it leaves there. */
+    public enum Melt { CLEAR, WATER, NONE }
+
+    /** Snow layers go, plain ice melts; packed ice, blue ice and snow blocks stay (players build with them). */
+    public static Melt melt(Frozen f) {
+        return switch (f) {
+            case SNOW_LAYER -> Melt.CLEAR;
+            case ICE -> Melt.WATER;
+            case OTHER -> Melt.NONE;
+        };
+    }
+
+    /** Ice melting where water can't stay (the Nether) leaves nothing, as vanilla's ice does. */
+    public static Melt meltedIce(boolean ultraWarm) {
+        return ultraWarm ? Melt.CLEAR : Melt.WATER;
+    }
+
+    /** hearth (Ember Bee): a lit furnace near the hive gets one extra tick every this many ticks (about 25% faster). */
+    public static final int HEARTH_EVERY = 4;
+    /** How far from an Ember hive a furnace, smoker or blast furnace counts. */
+    public static final int HEARTH_RANGE = 4;
+
+    public static boolean hearthTick(long gameTime) {
+        return gameTime % HEARTH_EVERY == 0;
+    }
+
+    /** quiet_sculk (Echo Bee): sculk near the hive hears nothing within this many blocks. */
+    public static final int QUIET_RANGE = 8;
+
+    // ---------------------------------------------------------------- Ember Bees from lava (owner, 22 Dec: "Lava only")
+    /** How far from a Cinder Bee's hive lava counts. */
+    public static final int LAVA_RANGE = 4;
+    public static final double LAVA_CHANCE = 1.0 / 20;
+    /** On this trip home near lava (counting from 1), a Cinder Bee always turns. */
+    public static final int LAVA_SURE_AT = 10;
+
+    /** Whether this trip home turns the Cinder Bee into an Ember Bee; trip counts from 1, roll is 0 to 1. */
+    public static boolean lavaChanges(int trip, double roll) {
+        return trip >= LAVA_SURE_AT || roll < LAVA_CHANCE;
+    }
+
     // ---------------------------------------------------------------- Thunder Bees from lightning
     /** How far from a strike a Gale Bee hive can be. */
     public static final int LIGHTNING_RANGE = 8;

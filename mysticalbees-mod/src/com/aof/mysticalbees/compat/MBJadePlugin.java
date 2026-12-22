@@ -44,6 +44,8 @@ public class MBJadePlugin implements IWailaPlugin {
             }
             // climate comfort and its reason (bible: "the reason is shown on sight"); the liked climate is synced
             var likes = bee.likedClimate();
+            if (likes == null && bee.likesAnywhere())
+                tip.add(Component.translatable("jade.mysticalbees.comfort.anywhere").withStyle(ChatFormatting.GREEN));
             if (likes != null) {
                 var comfort = bee.comfort();
                 String here = bee.climateHere().name().toLowerCase(java.util.Locale.ROOT);

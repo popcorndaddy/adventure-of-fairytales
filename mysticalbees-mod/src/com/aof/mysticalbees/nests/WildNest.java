@@ -55,6 +55,25 @@ public final class WildNest {
                     || s.is(Blocks.GRANITE) || s.is(Blocks.CALCITE) || s.is(Blocks.TUFF), 2, 3, 3,
             () -> MBConfig.GALE_NEST_CHUNKS.get(), 0));
 
+    // batch 2 (owner, 22 Dec): each its own design; the Ember Bee has no nest (it only comes from Cinder Bees near lava)
+    /** Glows faintly from its ember-lit holes. */
+    public static final Entry CINDER = register(new NestKind("cinder_nest", "cinder_bee", "Cinder Bee",
+            NestKind.Placement.NETHER_FLOOR, s -> s.is(Blocks.NETHERRACK) || s.is(Blocks.BASALT) || s.is(Blocks.BLACKSTONE),
+            2, 3, 3, () -> MBConfig.CINDER_NEST_CHUNKS.get(), 5));
+    public static final Entry GRAVE = register(new NestKind("grave_nest", "grave_bee", "Grave Bee",
+            NestKind.Placement.NETHER_FLOOR, s -> s.is(Blocks.SOUL_SOIL) || s.is(Blocks.SOUL_SAND), 2, 3, 3,
+            () -> MBConfig.GRAVE_NEST_CHUNKS.get(), 3));
+    public static final Entry ECHO = register(new NestKind("echo_nest", "echo_bee", "Echo Bee",
+            NestKind.Placement.DEEP_FLOOR, s -> s.is(Blocks.SCULK) || s.is(Blocks.DEEPSLATE) || otherside(s), 2, 3, 3,
+            () -> MBConfig.ECHO_NEST_CHUNKS.get(), 4));
+
+    /** Deeper and Darker's Otherside floor blocks, when that mod is installed (the Echo Bee lives there too). */
+    public static boolean otherside(net.minecraft.world.level.block.state.BlockState s) {
+        var id = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(s.getBlock());
+        return id != null && id.getNamespace().equals("deeperdarker")
+                && (id.getPath().equals("sculk_stone") || id.getPath().equals("gloomslate"));
+    }
+
     /** Shared by every wild nest block. */
     public static final RegistryObject<BlockEntityType<WildNestBlockEntity>> BLOCK_ENTITY = MysticalBees.BLOCK_ENTITIES.register("wild_nest",
             () -> BlockEntityType.Builder.of(WildNestBlockEntity::new,

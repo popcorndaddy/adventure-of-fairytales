@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "mysticalbees:potted_frost_bloom"
+    "mysticalbees:potted_frost_bloom",
+    "mysticalbees:potted_emberbell",
+    "mysticalbees:potted_echo_bloom"
   ]
 }

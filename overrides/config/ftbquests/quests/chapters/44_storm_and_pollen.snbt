@@ -820,6 +820,126 @@
 			y: -4.5d
 			shape: "circle"
 		}
+		{
+			description: ["Cinder Nests sit on netherrack and basalt in nether wastes and basalt deltas. Look at one up close to finish this quest."]
+			icon: "mysticalbees:cinder_nest"
+			id: "3AFD25D56FD6E22D"
+			rewards: [
+				{
+					count: 2
+					id: "4CEF46A2AA3B4BF7"
+					item: "productivebees:bee_cage"
+					type: "item"
+				}
+				{
+					id: "506216413566EF43"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [{
+				id: "43F96F97F8C7B70D"
+				observe_type: 0
+				timer: 0L
+				title: "Find a Cinder Nest"
+				to_observe: "mysticalbees:cinder_nest"
+				type: "observation"
+			}]
+			title: "Find a Cinder Nest"
+			x: 6.0d
+			y: -3.0d
+			shape: "circle"
+		}
+		{
+			description: ["Grave Nests sit on soul soil in soul sand valleys. Look at one up close to finish this quest."]
+			icon: "mysticalbees:grave_nest"
+			id: "1B322F199ECFAC7E"
+			rewards: [
+				{
+					count: 2
+					id: "62E0BA544C902D84"
+					item: "productivebees:bee_cage"
+					type: "item"
+				}
+				{
+					id: "7BBC834DA099F8D7"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [{
+				id: "386522444076B54F"
+				observe_type: 0
+				timer: 0L
+				title: "Find a Grave Nest"
+				to_observe: "mysticalbees:grave_nest"
+				type: "observation"
+			}]
+			title: "Find a Grave Nest"
+			x: 7.5d
+			y: -3.0d
+			shape: "circle"
+		}
+		{
+			description: ["Echo Nests sit on sculk in the deep dark. Look at one up close to finish this quest."]
+			icon: "mysticalbees:echo_nest"
+			id: "51D6802289844A0C"
+			rewards: [
+				{
+					count: 2
+					id: "53C5577365DDDA8D"
+					item: "productivebees:bee_cage"
+					type: "item"
+				}
+				{
+					id: "7C55FEDB5117055F"
+					type: "xp"
+					xp: 80
+				}
+			]
+			tasks: [{
+				id: "3A8E88A6EAFEA101"
+				observe_type: 0
+				timer: 0L
+				title: "Find a Echo Nest"
+				to_observe: "mysticalbees:echo_nest"
+				type: "observation"
+			}]
+			title: "Find a Echo Nest"
+			x: 9.0d
+			y: -3.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["3AFD25D56FD6E22D"]
+			description: ["Keep Cinder Bees in a hive with lava within 4 blocks. Each time one comes out it may become an Ember Bee, and by its tenth trip it always does. Collect an Ember Comb."]
+			icon: "mysticalbees:ember_comb"
+			id: "6F8A22D865E2D670"
+			rewards: [
+				{
+					count: 8
+					id: "201BB6EDEC346CB6"
+					item: "productivebees:honey_treat"
+					type: "item"
+				}
+				{
+					id: "567617A35EA0F811"
+					type: "xp"
+					xp: 120
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "4AB87712AF735FF4"
+				item: "mysticalbees:ember_comb"
+				type: "item"
+			}]
+			title: "Born of Lava"
+			x: 6.0d
+			y: -4.5d
+			shape: "circle"
+		}
 	]
 	subtitle: ["Mystical Bees, from the first pollen to the storm."]
 	title: "Storm and Pollen"

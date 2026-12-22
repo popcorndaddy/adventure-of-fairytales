@@ -29,6 +29,10 @@ public record NestKind(String path, String beePath, String beeName, Placement pl
         /** On the ground: sits on top of a host block at the surface, with air above. */
         ON_GROUND,
         /** On a cave ceiling: from a point underground, looks up for a host ceiling with air below it. */
-        CAVE_CEILING
+        CAVE_CEILING,
+        /** On a Nether floor: from a point between y 32 and 112, looks down for a host floor with air above it. */
+        NETHER_FLOOR,
+        /** On a deep dark floor: from a point between y -56 and 0, looks down for a host floor with air above it. */
+        DEEP_FLOOR
     }
 }

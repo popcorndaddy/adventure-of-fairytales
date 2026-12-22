@@ -6,6 +6,9 @@
     "mysticalbees:bloom_nest",
     "mysticalbees:glow_nest",
     "mysticalbees:frost_nest",
-    "mysticalbees:gale_nest"
+    "mysticalbees:gale_nest",
+    "mysticalbees:cinder_nest",
+    "mysticalbees:grave_nest",
+    "mysticalbees:echo_nest"
   ]
 }

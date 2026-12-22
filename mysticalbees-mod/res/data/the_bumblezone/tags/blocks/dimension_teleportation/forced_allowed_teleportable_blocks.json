@@ -20,6 +20,18 @@
     {
       "id": "mysticalbees:gale_nest",
       "required": false
+    },
+    {
+      "id": "mysticalbees:cinder_nest",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:grave_nest",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:echo_nest",
+      "required": false
     }
   ]
 }

@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#mysticalbees:has_cinder_nest",
+  "features": "mysticalbees:cinder_nest",
+  "step": "underground_decoration"
+}

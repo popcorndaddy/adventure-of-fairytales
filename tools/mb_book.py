@@ -325,11 +325,13 @@ def pretty(b):
     return n + " Bee"
 entry("bees", "list", "About the New Bees", 'productivebees:spawn_egg_configurable_bee{EntityTag:{type:"mysticalbees:air"}}', 0, [
     text("Productive Bees has bees for most resources, but some Mystical Agriculture crops had none. "
-         "This mod adds $(bold)33 bees$(): one for each of those crops, the four cultivar bees, five wild bees ("
+         "This mod adds $(bold)37 bees$(): one for each of those crops, the four cultivar bees, eight wild bees ("
          + L("bees/meadow", "Meadow") + ", " + L("bees/bloom", "Bloom") + ", " + L("bees/glow", "Glow") + ", "
-         + L("bees/frost", "Frost") + " and " + L("bees/gale", "Gale") + ") and the " + L("bees/thunder", "Thunder Bee") + ".$(br2)"
-         "Each crop bee $(bold)matches$() the crop it's named after.", "33 New Bees"),
-    text("$(li)The five wild bees live in nests in the world. The Thunder Bee comes from lightning. The rest are made by $(bold)breeding$()."
+         + L("bees/frost", "Frost") + ", " + L("bees/gale", "Gale") + ", " + L("bees/cinder", "Cinder") + ", "
+         + L("bees/grave", "Grave") + " and " + L("bees/echo", "Echo") + "), the " + L("bees/thunder", "Thunder Bee")
+         + " and the " + L("bees/ember", "Ember Bee") + ".$(br2)Each crop bee $(bold)matches$() the crop it's named after.", "37 New Bees"),
+    text("$(li)The eight wild bees live in nests in the world. The Thunder Bee comes from lightning and the Ember Bee from lava. "
+         "The rest are made by $(bold)breeding$()."
          "$(li)Each crop bee uses its own crop as its flower, so keep one planted near the hive."
          "$(li)Their combs centrifuge into that crop's $(bold)essence$()."
          "$(li)Wild bees like a climate; see " + L("bees/climate", "Climate") + ".", "Good to Know"),
@@ -384,7 +386,8 @@ entry("bees", "climate", "Climate", "minecraft:snowball", 5, [
          "$(li)Cold: ice, packed ice, blue ice, snow block or powder snow$(li)Hot: a lit campfire or a magma block"
          "$(li)Mild: moss$(br2)Each bee looks for its own climate, so one hive can have ice and a campfire.", "Climate Blocks"),
     text("Look at a bee with Jade to see whether it's comfortable and, if not, why."
-         "$(li)Cold: Frost, Gale and Thunder Bees$(li)Mild: Meadow, Bloom and Glow Bees", "Which Bee Likes What"),
+         "$(li)Cold: Frost, Gale and Thunder Bees$(li)Mild: Meadow, Bloom, Glow and Echo Bees"
+         "$(li)Hot: Cinder and Ember Bees$(li)Anywhere: Grave Bees, which are undead", "Which Bee Likes What"),
 ])
 entry("bees", "bloom", "Bloom Bee", MB + "bloom_bee_spawn_egg", 6, [
     bee_page("bloom_bee", "Bloom Bee", "A calm wild bee from flower forests. Any flower is its flower. It works during the day."),
@@ -457,6 +460,61 @@ entry("bees", "moonsilver", "Moonsilver Bee", MB + "moonsilver_bee_spawn_egg", 1
     centrifuge("Moonsilver Comb", MB + "moonsilver_comb", "aof_industry:moonsilver_nugget",
                "1 to 3 Moonsilver nuggets, plus honey and wax."),
 ], flag="mod:aof_industry")
+
+# ---------------------------------------------------------------- batch 2: the Nether and dark bees (owner, 22 Dec)
+entry("bees", "cinder", "Cinder Bee", MB + "cinder_bee_spawn_egg", 12, [
+    bee_page("cinder_bee", "Cinder Bee", "A wild bee from nether wastes and basalt deltas. Its flowers are the Emberbell, magma "
+             "blocks and nether wart. It likes the heat."),
+    spot(MB + "cinder_nest", "Sits on netherrack, basalt or blackstone in those biomes, with 2 or 3 bees inside. Its holes glow "
+         "like embers. " + NEST_NOTE, "Cinder Nest", link=False),
+    spot(MB + "emberbell", "Grows wild only in nether wastes and basalt deltas, and glows faintly. In the Overworld it takes "
+         "root beside fire or lava. It fits in a flower pot and crafts into orange dye.", "Emberbell", link=False),
+    text("Near its hive (up to 5 blocks away) a Cinder Bee clears snow layers and melts ice. Where it's cold enough to snow, "
+         "including winter with Serene Seasons, it also helps crops there grow now and then.", "Its Job"),
+    centrifuge("Cinder Comb", MB + "cinder_comb", MB + "ember_pollen", "1 to 3 charcoal, magma cream about 1 time in 5, and "
+               "Ember Pollen about 1 time in 4, plus honey and wax."),
+    spot(MB + "ember_pollen", "With Ars Nouveau it makes Fire Essence; with Iron's Spells it counts toward fire runes.",
+         "Ember Pollen", link=False),
+])
+entry("bees", "ember", "Ember Bee", MB + "ember_bee_spawn_egg", 13, [
+    bee_page("ember_bee", "Ember Bee", "A fierce bee born from lava. Its flowers are the Emberbell, magma blocks and nether wart. "
+             "It likes the heat."),
+    text("Keep " + L("bees/cinder", "Cinder Bees") + " in a hive with lava within $(bold)4 blocks$(). Each time one comes out, "
+         "it may become an Ember Bee: about 1 time in 20, and always by its tenth trip. It keeps its genes and its name."
+         "$(br2)This is the only way to get one.", "How to Get One"),
+    text("Furnaces, smokers and blast furnaces within 4 blocks of an Ember Bee hive cook about a quarter faster while they're lit.",
+         "Its Job"),
+    centrifuge("Ember Comb", MB + "ember_comb", MB + "ember_essence", "1 or 2 blaze powder, Ember Essence about 1 time in 5, "
+               "and Ember Honey now and then, plus honey and wax."),
+    spot(MB + "ember_essence", "With Iron's Spells it counts toward fire runes. The Ember set will be made from it.",
+         "Ember Essence", link=False),
+    spot(MB + "ember_honey", "Drink it for 30 seconds of Fire Resistance. It also thaws you out if you're freezing.",
+         "Ember Honey", link=False),
+])
+entry("bees", "grave", "Grave Bee", MB + "grave_bee_spawn_egg", 14, [
+    bee_page("grave_bee", "Grave Bee", "An undead bee from soul sand valleys. Its flowers are wither roses, soul fire and soul "
+             "campfires. It's comfortable anywhere."),
+    spot(MB + "grave_nest", "Sits on soul soil or soul sand in soul sand valleys, with 2 or 3 bees inside. " + NEST_NOTE,
+         "Grave Nest", link=False),
+    text("Nether wart near its hive (up to 6 blocks away) grows a stage now and then.", "Its Job"),
+    centrifuge("Grave Comb", MB + "grave_comb", MB + "soul_wax", "1 to 3 bones and soul sand about 1 time in 5, plus honey "
+               "and Soul Wax in place of wax."),
+    spot(MB + "soul_wax", "Counts as wax. A Soul Wax over a stick makes 4 soul torches. With Iron's Spells it counts toward "
+         "blood runes.", "Soul Wax", link=False),
+])
+entry("bees", "echo", "Echo Bee", MB + "echo_bee_spawn_egg", 15, [
+    bee_page("echo_bee", "Echo Bee", "A quiet bee from the deep dark (and Deeper and Darker's Otherside). Its flowers are the "
+             "Echo Bloom, sculk and sculk catalysts. It likes a mild climate."),
+    spot(MB + "echo_nest", "Sits on sculk or deepslate in the deep dark, with 2 or 3 bees inside. " + NEST_NOTE,
+         "Echo Nest", link=False),
+    spot(MB + "echo_bloom", "Grows wild only in the deep dark, and glows faintly. It takes root on sculk and deepslate, fits "
+         "in a flower pot and crafts into cyan dye.", "Echo Bloom", link=False),
+    text("Within 8 blocks of an Echo Bee hive, sculk sensors, shriekers and wardens hear nothing.", "Its Job"),
+    centrifuge("Echo Comb", MB + "echo_comb", MB + "echo_pollen", "1 or 2 sculk, Echo Pollen about 1 time in 4, a Bottle o' "
+               "Enchanting now and then and, very rarely, an Echo Shard, plus honey and wax."),
+    spot(MB + "echo_pollen", "With Ars Nouveau it makes Manipulation Essence; with Iron's Spells it counts toward eldritch runes.",
+         "Echo Pollen", link=False),
+])
 
 # ---------------------------------------------------------------- Stormforged
 entry("stormforged", "overview", "Stormforged Set", MB + "stormforged_chestplate", 0, [
