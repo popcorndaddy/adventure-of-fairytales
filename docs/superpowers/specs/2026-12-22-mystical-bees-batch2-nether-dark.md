@@ -1,6 +1,7 @@
 # Mystical Bees phase 3, batch 2: the Nether and dark bees (proposal, 22 Dec 2026)
 
-> **Status:** PROPOSAL. Owner said "Start batch 2" (21 Dec). Nothing is built until each question below is answered.
+> **Status:** APPROVED 22 Dec (all looks and rules settled; question 5 open). Building.
+> Was: PROPOSAL. Owner said "Start batch 2" (21 Dec). Nothing is built until each question below is answered.
 > Sources: design bible `docs/superpowers/specs/2026-12-17-mystical-bees-design-bible.md` (lines 85-91, 128-137,
 > 180-181, 299-302), phase 3 scope `docs/superpowers/specs/2026-12-20-mystical-bees-phase3-scope.md`, and the batch 1
 > plan, whose kit (species file, Productive Bees' model, wild nest, job goal, climate, Field Guide, Jade, quests,
@@ -45,4 +46,7 @@ fire or lava in the Overworld) and **Echo Bloom** (wild in the deep dark; sways 
    "Looks right". Effects (ember flicker, ember comb glow, echo pulse, soul glints): "Add them".
    **Flowers (22 Dec):** Emberbell and Echo Bloom (`batch2_flowers_art.py`): "Looks right, with glow" (faint light like
    glow berries; slow flicker on the Emberbell, pulse on the Echo Bloom).
+   **Nests (22 Dec):** first try (recoloured Meadow Nests) turned down; second try: Echo Nest kept ("echo nest is
+   cool"), Cinder and Grave too far from a bee nest; third try for those two (a bee nest's build in their own
+   materials, `batch2_nest_art.py`): "Looks right".
 5. Easter eggs for this batch, if the owner wants more.
