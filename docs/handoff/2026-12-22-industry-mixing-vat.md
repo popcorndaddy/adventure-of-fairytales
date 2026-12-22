@@ -41,3 +41,31 @@ checks in `models.py`, and a syntax-only `javac` pass.
 ## Also asked (21 Dec 21:22)
 Colten asked Duet to redo the designs and animations of the recently added blocks. Duet asked which ones (Reclaimer, Sorting
 Station and chest filters, Assembler, Transfer Arm, Conveyor and Item Filter) and is waiting for his answer.
+
+## 22 Dec 04:45: the five blocks redone, and floating items for the Assembler (Duet, same branch, nothing compiled)
+Owner approved each preview. All art is drawn at vanilla's pixel density; previews are drawn from the shipped models and the
+game's own motion code (PoseDump.java next to each preview script).
+- **Reclaimer, Sorting Station:** new art and motion (ReclaimMotion rewritten, SortMotion landing hop).
+- **Assembler:** workshop colours (owner's pick, option A) and a full detail pass: every visible face has its own patch on
+  `textures/block/assembler_body.png`, painted by `tools/industry_art/assembler_medieval/body.py` (the shared workshop
+  painter: stone, wood, iron, brass, steel, boiler, gauge, lens). Stepped plinth, chamber corner straps, cornice. The renderer's
+  moving parts still use `assembler_medieval.png` (regions unchanged).
+- **Transfer Arm:** new models on the same pivots (`tools/industry_art/arm/models.py`, texture `transfer_arm.png` from the same
+  painter). `ArmMotion.Pose` gained `sway` and `tilt` (the wrist's follow-through); `TransferArmRenderer` turns the wrist, jaws
+  and held item about the wrist point; a 0.6 px pop after the grip is fixed. ArmTest 17/17.
+- **Conveyor and Item Filter:** texture detail pass (same layout). `BeltMesh`: the lower half of each side steps in 0.5 px under
+  the rail, bearing caps at open ends, feet are two legs on pads with a tie bar. ConveyorTest 117/117 (shape -1 prints the feet).
+- **Assembler floating items** (spec: jobs travel to machines as floating items): `anim/TransitMotion` (beat sheet in its
+  javadoc; TransitTest 30/30). `AssemblerBlockEntity`: machine inputs are taken from storage and float from the storage block
+  holding them to the machine, going in when they land (up to 4 runs per trip, one trip in the air per machine); results float
+  from the machine to the dome lid and are delivered when they land; a step ends only when nothing is in the air; anything in
+  the air is saved as held and put down at once on a replan or when broken. `StorageNet.holding()` finds where an item is.
+  Client: `AssemblerRenderer.flights()` draws the game's item model (GROUND, so blocks are 3D) turning on three axes, with a
+  violet glow (`textures/block/assembler_glow.png`, from `tools/industry_art/transit/glow.py`); `clientTick` leaves a trail of
+  violet dust. Render box grows to cover the trips. Bench: machine-test timeouts lengthened, and the furnace test now checks the
+  raw iron is in the air at tick 50 and kept by a save.
+- **For the Industry chat:** compile and run the bench. Likely error spots: `AssemblerBlockEntity` (Flight record, `land()`,
+  `sendRuns`), `AssemblerRenderer.flights()`, `TransferArmRenderer` wrist block, `BeltMesh.boxAt`.
+- **Owner to decide (asked separately):** deleting the unused old Assembler atlases (`assembler.png`, `assembler_frame.png`,
+  `assembler_arcane.png`) and the arm's old `textures.py`, `arm.py`, `ingame_check.py`; and whether the Assembler should drive
+  Tinkers' smeltery now.

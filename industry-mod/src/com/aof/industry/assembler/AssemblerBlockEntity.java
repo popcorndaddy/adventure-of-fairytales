@@ -23,6 +23,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+import com.aof.industry.anim.TransitMotion;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -209,6 +211,13 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
         be.prevRing = be.ring; be.ring += 4 * (float) pose.rings();
         if (be.ring > 360000) { be.ring -= 360000; be.prevRing -= 360000; }
         if (pose.puff() || l.random.nextInt(90) == 0) be.puff(l, pose.puff() ? 3 : 1);
+        for (Flight f : be.flights) {                                       // a faint violet trail of glints behind each floating item
+            double t = l.getGameTime() - f.start(), D = f.length();
+            if (t < TransitMotion.LIFT + TransitMotion.AIM || t > D - TransitMotion.ARRIVE - TransitMotion.SINK || ((long) t & 1) != 0) continue;
+            var q = TransitMotion.at(t, new double[]{f.from().x, f.from().y, f.from().z}, new double[]{f.to().x, f.to().y, f.to().z});
+            l.addParticle(new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(.75f, .55f, 1f), .5f),
+                    q.x() + (l.random.nextDouble() - .5) * .15, q.y() + (l.random.nextDouble() - .5) * .15, q.z() + (l.random.nextDouble() - .5) * .15, 0, 0, 0);
+        }
     }
     /** Smoke from both stacks (model 5 and 11 across, 39 up, 11 back). */
     private void puff(Level l, int n) {
@@ -227,6 +236,7 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
     }
 
     private void work() {
+        land();
         switch (state) {
             case IDLE -> { if (!queue.isEmpty()) start(queue.poll()); }
             case WAITING -> { if (++wait >= 40) { wait = 0; replan(); } }
@@ -246,6 +256,7 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
     }
     /** Plans what's left of the job against what's there now. */
     private void replan() {
+        landAll();
         reach = null;
         plan = planner(job.item(), job.recipe()).plan(stock(), job.item(), job.amount() - made);
         stepAt = 0; timesDone = 0;
@@ -299,16 +310,14 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
                 ItemStack s = out.getStackInSlot(i);
                 if (!s.is(j.result().getItem())) continue;
                 ItemStack took = out.extractItem(i, (int) Math.min(s.getCount(), need - got), false);
-                if (!took.isEmpty()) { got += took.getCount(); deliver(st, took); }
+                if (!took.isEmpty()) { got += took.getCount(); launch(took, top(m.pos()), dome(), m.pos(), true, 0); }   // floats home
             }
             if (m.kind().fuel() != null) fuel(side(be, m.kind().fuel()), j);
-            for (int k = 0; k < 4 && in != null && sent < st.times(); k++) {
-                if (!sendOne(in, st.picks())) break;
-                sent++;
-            }
+            if (in != null && sent < st.times() && flights.stream().noneMatch(f -> !f.home() && f.machine().equals(m.pos())))
+                sent += sendRuns(m, in, st.picks(), (int) Math.min(4, st.times() - sent));          // up to 4 runs float over together
         }
-        if (got >= need) { stuck = ItemStack.EMPTY; stepAt++; timesDone = 0; begin(); setChanged(); return; }
-        if (!any) { replan(); return; }                                  // the machine is gone or can't run it any more
+        if (got >= need && flights.isEmpty()) { stuck = ItemStack.EMPTY; stepAt++; timesDone = 0; begin(); setChanged(); return; }
+        if (!any) { landAll(); replan(); return; }                       // the machine is gone or can't run it any more
         still = got + sent == before ? still + 10 : 0;
         ItemStack now = still >= 1200 ? new ItemStack(level.getBlockState(storage().machines().stream().filter(m -> MachineBook.canRun(level, m, j)).findFirst().get().pos()).getBlock()) : ItemStack.EMPTY;
         if (!ItemStack.isSameItem(now, stuck)) { stuck = now; sync(); }
@@ -318,20 +327,71 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
         if (be instanceof com.aof.industry.machine.MachineBlockEntity) return com.aof.industry.pipe.PipeAccess.of(be, d == null ? Direction.UP : d);
         return be.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER, d).orElse(null);
     }
-    /** One run's items into the machine, all or nothing. */
-    private boolean sendOne(net.minecraftforge.items.IItemHandler in, List<Item> picks) {
-        Map<Item, Integer> need = new LinkedHashMap<>();
-        for (Item k : picks) if (k != null) need.merge(k, 1, Integer::sum);
-        for (var e : need.entrySet()) {
-            if (has(e.getKey()) < e.getValue()) { replan(); return false; }
-            if (!net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(in, new ItemStack(e.getKey(), e.getValue()), true).isEmpty()) return false;
+    /** Up to {@code most} runs' items for one machine, all or nothing per run, taken from storage and sent floating to it
+     *  (one floating item per kind). They go in when they land. Returns how many runs went. */
+    private int sendRuns(MachineBook.Machine m, net.minecraftforge.items.IItemHandler in, List<Item> picks, int most) {
+        Map<Item, Integer> one = new LinkedHashMap<>();
+        for (Item k : picks) if (k != null) one.merge(k, 1, Integer::sum);
+        int runs = 0;
+        for (; runs < most; runs++) {                                   // how many runs fit and are in stock
+            boolean fits = true;
+            for (var e : one.entrySet()) {
+                int n = e.getValue() * (runs + 1);
+                if (has(e.getKey()) < n) { if (runs == 0) replan(); fits = false; break; }
+                if (!net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(in, new ItemStack(e.getKey(), n), true).isEmpty()) { fits = false; break; }
+            }
+            if (!fits) break;
         }
-        for (var e : need.entrySet()) {
+        boolean first = true;
+        for (var e : one.entrySet()) {
+            if (runs == 0) break;
+            BlockPos from = storage().holding(s -> plain(s) && s.is(e.getKey()));
             ItemStack go = ItemStack.EMPTY;
-            for (int i = 0; i < e.getValue(); i++) { ItemStack one = takeOne(e.getKey()); if (go.isEmpty()) go = one; else go.grow(one.getCount()); }
-            keep(net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(in, go, false));
+            for (int i = 0; i < e.getValue() * runs; i++) { ItemStack o = takeOne(e.getKey()); if (go.isEmpty()) go = o; else go.grow(o.getCount()); }
+            launch(go, from == null ? dome() : top(from), top(m.pos()), m.pos(), false, first ? runs : 0); first = false;
         }
-        return true;
+        return runs;
+    }
+
+    // floating items (owner, 22 Dec: approved look; anim/TransitMotion)
+    /** An item floating from storage to a machine, or a machine's result floating home to the dome. {@code runs}: the runs it
+     *  carries (counted on one floating item of each send, so a send that can't go in is sent again). */
+    public record Flight(ItemStack stack, Vec3 from, Vec3 to, long start, BlockPos machine, boolean home, int runs) {
+        public double length() { return TransitMotion.duration(from.distanceTo(to)); }
+    }
+    private final List<Flight> flights = new ArrayList<>();
+    public List<Flight> flights() { return flights; }
+    private static Vec3 top(BlockPos p) { return new Vec3(p.getX() + .5, p.getY() + 1, p.getZ() + .5); }
+    /** The top of the output dome's lid (model 40 across, 21 up, 8 back). */
+    private Vec3 dome() { double[] w = world(40, 21, 8); return new Vec3(w[0], w[1], w[2]); }
+    private void launch(ItemStack s, Vec3 from, Vec3 to, BlockPos machine, boolean home, int runs) {
+        if (s.isEmpty()) return;
+        flights.add(new Flight(s, from, to, level.getGameTime(), machine, home, runs)); setChanged(); sync();
+    }
+    /** Every tick: what has landed goes in (or, home, to the job); a send that no longer fits waits inside to go again. */
+    private void land() {
+        if (flights.isEmpty()) return;
+        long now = level.getGameTime(); boolean any = false;
+        for (var it = flights.iterator(); it.hasNext(); ) {
+            Flight f = it.next();
+            if (now - f.start() < f.length()) continue;
+            it.remove(); any = true;
+            if (f.home()) { if (plan != null && stepAt < plan.steps().size()) deliver(plan.steps().get(stepAt), f.stack()); else keep(f.stack()); continue; }
+            ItemStack left = f.stack();
+            for (MachineBook.Machine m : storage().machines()) {
+                if (!m.pos().equals(f.machine())) continue;
+                BlockEntity be = level.getBlockEntity(m.pos());
+                var in = be == null ? null : side(be, m.kind().input());
+                if (in != null) left = net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(in, left, false);
+            }
+            if (!left.isEmpty()) { keep(left); if (f.runs() > 0) sent = Math.max(0, sent - f.runs()); }
+        }
+        if (any) { setChanged(); sync(); }
+    }
+    /** Puts everything in the air down at once (the job changed, the Assembler is saving or being broken). */
+    private void landAll() {
+        for (Flight f : flights) keep(f.stack());
+        if (!flights.isEmpty()) { flights.clear(); setChanged(); sync(); }
     }
     /** Keeps a firebox going: when it's empty, one piece of fuel from storage (never something the plan needs). */
     private void fuel(net.minecraftforge.items.IItemHandler f, MachineBook.Job j) {
@@ -417,6 +477,7 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
         }
     }
     public void spill() {
+        landAll();
         BlockPos p = worldPosition;
         int n = domeCount;
         while (n > 0) { int k = Math.min(n, domeItem.getMaxStackSize()); Containers.dropItemStack(level, p.getX() + .5, p.getY() + .5, p.getZ() + .5, new ItemStack(domeItem, k)); n -= k; }
@@ -434,7 +495,9 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
         t.put("Queue", q);
         t.putInt("Made", made);
         ListTag sv = new ListTag(); for (ResourceLocation id : saved) sv.add(net.minecraft.nbt.StringTag.valueOf(id.toString())); t.put("Saved", sv);
-        ListTag h = new ListTag(); for (ItemStack s : held) h.add(s.save(new CompoundTag())); t.put("Held", h);
+        ListTag h = new ListTag(); for (ItemStack s : held) h.add(s.save(new CompoundTag()));
+        for (Flight f : flights) h.add(f.stack().save(new CompoundTag()));   // anything in the air is kept as held
+        t.put("Held", h);
         t.putString("Dome", BuiltInRegistries.ITEM.getKey(domeItem).toString()); t.putInt("DomeCount", domeCount);
     }
     @Override public void load(CompoundTag t) {
@@ -468,6 +531,13 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
         t.put("Showing", showing.save(new CompoundTag()));
         ListTag in = new ListTag(); for (ItemStack i : ingredients) in.add(i.save(new CompoundTag())); t.put("In", in);
         t.putString("Dome", BuiltInRegistries.ITEM.getKey(domeItem).toString()); t.putInt("DomeCount", domeCount);
+        ListTag fl = new ListTag();
+        for (Flight f : flights) {
+            CompoundTag c = new CompoundTag(); c.put("Item", f.stack().save(new CompoundTag())); c.putLong("Start", f.start());
+            c.putDouble("FX", f.from().x); c.putDouble("FY", f.from().y); c.putDouble("FZ", f.from().z);
+            c.putDouble("TX", f.to().x); c.putDouble("TY", f.to().y); c.putDouble("TZ", f.to().z); fl.add(c);
+        }
+        t.put("Flights", fl);
         return t;
     }
     private void readSync(CompoundTag t) {
@@ -480,6 +550,12 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
         showing = ItemStack.of(t.getCompound("Showing"));
         List<ItemStack> in = new ArrayList<>(); for (Tag e : t.getList("In", Tag.TAG_COMPOUND)) in.add(ItemStack.of((CompoundTag) e)); ingredients = in;
         domeItem = BuiltInRegistries.ITEM.get(new ResourceLocation(t.getString("Dome"))); domeCount = t.getInt("DomeCount");
+        flights.clear();
+        for (Tag e : t.getList("Flights", Tag.TAG_COMPOUND)) {
+            CompoundTag c = (CompoundTag) e;
+            flights.add(new Flight(ItemStack.of(c.getCompound("Item")), new Vec3(c.getDouble("FX"), c.getDouble("FY"), c.getDouble("FZ")),
+                    new Vec3(c.getDouble("TX"), c.getDouble("TY"), c.getDouble("TZ")), c.getLong("Start"), BlockPos.ZERO, false, 0));
+        }
     }
     @Override public CompoundTag getUpdateTag() { return syncTag(); }
     @Override public void handleUpdateTag(CompoundTag t) { readSync(t); }
@@ -487,7 +563,11 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
     private void sync() { if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3); }
 
     /** The moving parts reach the whole structure and its smoke. */
-    @Override public net.minecraft.world.phys.AABB getRenderBoundingBox() { return new net.minecraft.world.phys.AABB(worldPosition).inflate(2, 0, 2).expandTowards(0, 2.5, 0); }
+    @Override public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        var box = new net.minecraft.world.phys.AABB(worldPosition).inflate(2, 0, 2).expandTowards(0, 2.5, 0);
+        for (Flight f : flights) box = box.minmax(new net.minecraft.world.phys.AABB(f.from(), f.to()).inflate(1, 2.5, 1));   // and whatever is floating
+        return box;
+    }
 
     public void open(ServerPlayer p) { net.minecraftforge.network.NetworkHooks.openScreen(p, this, worldPosition); }
 }

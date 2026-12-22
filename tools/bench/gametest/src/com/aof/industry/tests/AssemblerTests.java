@@ -128,7 +128,7 @@ public final class AssemblerTests {
         });
     }
 
-    @InGame(ticks = 460, batch = "machines")
+    @InGame(ticks = 640, batch = "machines")
     public static void aTouchingFurnaceSmeltsForTheChain(GameTestHelper h) {
         var a = place(h);
         var c = chest(h, FRONT, new ItemStack(Items.RAW_IRON, 1), new ItemStack(Items.COAL, 1));
@@ -138,14 +138,20 @@ public final class AssemblerTests {
             is(a.request(Items.IRON_NUGGET, 9, h.makeMockPlayer()), "nuggets can be planned through the furnace");
         });
         h.runAfterDelay(30, () -> is(a.state() == AssemblerBlockEntity.State.MACHINE, "smelting first: " + a.state() + " " + a.missing()));
-        h.runAfterDelay(440, () -> {
+        h.runAfterDelay(50, () -> {                                           // the raw iron floats over from the chest
+            is(a.flights().size() == 1 && !a.flights().get(0).home() && a.flights().get(0).stack().is(Items.RAW_IRON), "raw iron in the air: " + a.flights());
+            var held = a.saveWithoutMetadata().getList("Held", 10);
+            is(held.stream().anyMatch(t -> ItemStack.of((net.minecraft.nbt.CompoundTag) t).is(Items.RAW_IRON)), "saving mid-air keeps it: " + held);
+        });
+        h.runAfterDelay(620, () -> {
+            is(a.flights().isEmpty(), "nothing left in the air: " + a.flights());
             is(c.countItem(Items.IRON_NUGGET) == 9 && c.countItem(Items.RAW_IRON) == 0, "9 nuggets from smelted raw iron: " + c.countItem(Items.IRON_NUGGET));
             is(c.countItem(Items.COAL) == 0, "the coal went in as fuel");
             h.succeed();
         });
     }
 
-    @InGame(ticks = 520, batch = "machines")
+    @InGame(ticks = 700, batch = "machines")
     public static void itWaitsForFuel(GameTestHelper h) {
         var a = place(h);
         var c = chest(h, FRONT, new ItemStack(Items.RAW_GOLD, 1));
@@ -153,19 +159,19 @@ public final class AssemblerTests {
         h.runAfterDelay(2, () -> a.request(Items.GOLD_INGOT, 1, h.makeMockPlayer()));
         h.runAfterDelay(40, () -> is(a.missing().containsKey(Items.COAL) && a.state() == AssemblerBlockEntity.State.MACHINE, "no fuel shown: " + a.missing()));
         h.runAfterDelay(50, () -> c.setItem(5, new ItemStack(Items.CHARCOAL)));
-        h.runAfterDelay(500, () -> { is(c.countItem(Items.GOLD_INGOT) == 1, "goes on once there's fuel: " + c.countItem(Items.GOLD_INGOT)); h.succeed(); });
+        h.runAfterDelay(680, () -> { is(c.countItem(Items.GOLD_INGOT) == 1, "goes on once there's fuel: " + c.countItem(Items.GOLD_INGOT)); h.succeed(); });
     }
 
-    @InGame(ticks = 700, batch = "machines")
+    @InGame(ticks = 900, batch = "machines")
     public static void ourHearthSmelterWorksToo(GameTestHelper h) {
         var a = place(h);
         var c = chest(h, FRONT, new ItemStack(Items.RAW_COPPER, 2), new ItemStack(Items.COAL, 2));
         h.setBlock(new BlockPos(0, 1, 2), Registry.HEARTH_SMELTER.get());     // touching the Assembler's boiler end
         h.runAfterDelay(2, () -> is(a.request(Items.COPPER_INGOT, 2, h.makeMockPlayer()), "copper can be planned through the Hearth Smelter"));
-        h.runAfterDelay(680, () -> { is(c.countItem(Items.COPPER_INGOT) == 2, "2 copper ingots: " + c.countItem(Items.COPPER_INGOT) + " " + a.state() + " " + a.missing()); h.succeed(); });
+        h.runAfterDelay(880, () -> { is(c.countItem(Items.COPPER_INGOT) == 2, "2 copper ingots: " + c.countItem(Items.COPPER_INGOT) + " " + a.state() + " " + a.missing()); h.succeed(); });
     }
 
-    @InGame(ticks = 400, batch = "machines")
+    @InGame(ticks = 560, batch = "machines")
     public static void createsPressOnADepotWorks(GameTestHelper h) {
         if (!net.minecraftforge.fml.ModList.get().isLoaded("create")) { h.succeed(); return; }
         var a = place(h);
@@ -177,7 +183,7 @@ public final class AssemblerTests {
                 .setValue(com.simibubi.create.content.kinetics.base.DirectionalKineticBlock.FACING, net.minecraft.core.Direction.EAST));
         var sheet = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("create", "iron_sheet"));
         h.runAfterDelay(5, () -> is(a.request(sheet, 2, h.makeMockPlayer()), "iron sheets can be planned through the depot and press: " + a.storage().machines()));
-        h.runAfterDelay(380, () -> { is(c.countItem(sheet) == 2, "2 sheets pressed: " + c.countItem(sheet) + " " + a.state() + " stuck " + a.stuck()); h.succeed(); });
+        h.runAfterDelay(540, () -> { is(c.countItem(sheet) == 2, "2 sheets pressed: " + c.countItem(sheet) + " " + a.state() + " stuck " + a.stuck()); h.succeed(); });
     }
 
     private static net.minecraft.world.level.block.state.BlockState tryPlace(GameTestHelper h, net.minecraft.world.entity.player.Player p, BlockPos at) {

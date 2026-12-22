@@ -30,13 +30,13 @@ def tex(name):
     return TEX[name]
 GLINT = np.zeros((2, 2, 4), np.float32); GLINT[:] = (200, 160, 255, 255)
 
+import importlib.util as _iu
+_g = _iu.spec_from_file_location('glow', H + '/glow.py'); GL = _iu.module_from_spec(_g); _g.loader.exec_module(GL)
 HALO = None
 def halo_tex():
-    """A soft violet glow: brightest in the middle, fading to nothing at the edge."""
+    """The game's own glow texture (glow.py writes textures/block/assembler_glow.png)."""
     global HALO
-    if HALO is None:
-        y, x = np.mgrid[0:32, 0:32]; r = np.hypot(x - 15.5, y - 15.5) / 16; a = np.clip(1 - r, 0, 1) ** 1.6 * 140
-        HALO = np.zeros((32, 32, 4), np.float32); HALO[..., :3] = (180, 120, 255); HALO[..., 3] = np.where(a > 9, a, 0)
+    if HALO is None: HALO = GL.glow().astype(np.float32)
     return HALO
 def item(s, q, name, block=None):
     """An item as the game draws it in the air: a flat sprite (0.45 blocks), or a real 3D block (0.3 blocks) for a block item,

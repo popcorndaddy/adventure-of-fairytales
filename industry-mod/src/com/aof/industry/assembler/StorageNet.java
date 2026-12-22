@@ -110,6 +110,11 @@ public final class StorageNet {
         }
         return got;
     }
+    /** The storage block holding a matching item (the first found), or null: where a floating item lifts off from. */
+    public BlockPos holding(Predicate<ItemStack> match) {
+        for (int k = 0; k < stores.size(); k++) { IItemHandler h = stores.get(k); for (int i = 0; i < h.getSlots(); i++) { ItemStack s = h.getStackInSlot(i); if (!s.isEmpty() && match.test(s)) return blocks.get(k); } }
+        return null;
+    }
     /** Puts a stack away, filling matching stacks first; returns what didn't fit. */
     public ItemStack put(ItemStack stack, boolean simulate) {
         for (IItemHandler h : stores) {
