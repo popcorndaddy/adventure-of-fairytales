@@ -17,7 +17,7 @@ public class ConveyorTest {
     public static void main(String[] args) {
         int flat = flatShape(1, 1);
         if (args.length > 0) { var sb = new StringBuilder(); for (String s : args) { String[] k = s.split(":"); int sh = Integer.parseInt(k[0]); sb.append("shape ").append(s).append('\n');
-            for (int pass = 0; pass < 2; pass++) for (var q : pass == 0 ? BeltMesh.still(sh) : BeltMesh.slats(sh, Double.parseDouble(k[1]))) { sb.append(q.belt() ? 1 : 0); for (double v : q.n()) sb.append(' ').append((float) v); for (int i = 0; i < 4; i++) { for (double v : q.p()[i]) sb.append(' ').append((float) v); for (double v : q.uv()[i]) sb.append(' ').append((float) v); } sb.append('\n'); } }
+            for (int pass = 0; pass < 2; pass++) for (var q : sh < 0 ? (pass == 0 ? BeltMesh.feet() : java.util.List.<BeltMesh.Quad>of()) : pass == 0 ? BeltMesh.still(sh) : BeltMesh.slats(sh, Double.parseDouble(k[1]))) { /* shape -1: the feet */ sb.append(q.belt() ? 1 : 0); for (double v : q.n()) sb.append(' ').append((float) v); for (int i = 0; i < 4; i++) { for (double v : q.p()[i]) sb.append(' ').append((float) v); for (double v : q.uv()[i]) sb.append(' ').append((float) v); } sb.append('\n'); } }
             System.out.print(sb); return; }
         joint("flat to flat", flat, flat, 0, 16); joint("flat to slope", flat, SLOPE_UP + 1, 0, 16); joint("slope to slope", SLOPE_UP + 1, SLOPE_UP + 2, 16, 16); joint("slope to flat", SLOPE_UP + 3, flat, 16, 16);
         joint("flat to slope down", flat, SLOPE_DOWN + 1, -16, 16); joint("down to down", SLOPE_DOWN + 1, SLOPE_DOWN + 2, -16, 16); joint("slope down to flat", SLOPE_DOWN + 3, flat, 0, 16);

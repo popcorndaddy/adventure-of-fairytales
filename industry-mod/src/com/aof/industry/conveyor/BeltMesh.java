@@ -13,6 +13,8 @@ public final class BeltMesh {
     public record Quad(double[][] p, double[][] uv, double[] n, boolean belt) {}
     /** Rows of the frame's texture: rail top, outer side, inner lip, roller, slat top and face, and plain metal. */
     private static final int RAIL = 0, SIDE = 2, LIP = 6, ROLL = 7, SLAT = 10, SLAT_F = 11, METAL = 12;
+    /** How far the lower half of each side steps in under the rail (22 Dec: the rail reads as a flange, with depth). */
+    static final double STEP = 0.5;
 
     private static double[] off(Spot s, double w, double n) { double[] o = new double[3]; for (int c = 0; c < 3; c++) o[c] = s.p()[c] + s.w()[c] * w + s.n()[c] * n; return o; }
     private static double[] sum(double[] a, double[] b, double k) { return new double[]{a[0] * k + b[0] * k, a[1] * k + b[1] * k, a[2] * k + b[2] * k}; }
@@ -46,7 +48,8 @@ public final class BeltMesh {
     private static void under(List<Quad> o, BeltPath path, boolean straight) { under(o, path, straight, 0, path.steps); }
     private static void under(List<Quad> o, BeltPath path, boolean straight, int u0, int u1) {
         int step = straight ? u1 - u0 : 2;
-        for (int u = u0; u < u1; u += step) { Spot a = path.at(u), b = path.at(Math.min(u + step, u1)); double[] n = times(sum(a.n(), b.n(), 0.5), -1); double v = u % 16; quad(o, false, n, off(a, -EDGE, -3), off(a, EDGE, -3), off(b, EDGE, -3), off(b, -EDGE, -3), v, METAL + 3, v + Math.min(Math.min(step, u1 - u), 16 - v), METAL + 4); }
+        double e = EDGE - STEP;
+        for (int u = u0; u < u1; u += step) { Spot a = path.at(u), b = path.at(Math.min(u + step, u1)); double[] n = times(sum(a.n(), b.n(), 0.5), -1); double v = u % 16; quad(o, false, n, off(a, -e, -3), off(a, e, -3), off(b, e, -3), off(b, -e, -3), v, METAL + 3, v + Math.min(Math.min(step, u1 - u), 16 - v), METAL + 4); }
     }
     private static void rail(List<Quad> o, BeltPath path, int side, boolean straight) { rail(o, path, side, straight, 0, path.steps); }
     private static void rail(List<Quad> o, BeltPath path, int side, boolean straight, int u0, int u1) {
@@ -54,12 +57,30 @@ public final class BeltMesh {
         for (int u = u0; u < u1; u += step) {
             int e = Math.min(u + step, u1); Spot a = path.at(u), b = path.at(e); double v = u % 16, v1 = v + (e - u); double in = HALF * side, ex = EDGE * side;
             quad(o, false, sum(a.n(), b.n(), 0.5), off(a, ex, 1), off(a, in, 1), off(b, in, 1), off(b, ex, 1), v, RAIL, v1, RAIL + 2);
-            quad(o, false, times(sum(a.w(), b.w(), 0.5), side), off(a, ex, 1), off(a, ex, -3), off(b, ex, -3), off(b, ex, 1), v, SIDE, v1, SIDE + 4);
+            double[] wo = times(sum(a.w(), b.w(), 0.5), side); double low = ex - STEP * side;
+            quad(o, false, wo, off(a, ex, 1), off(a, ex, -1), off(b, ex, -1), off(b, ex, 1), v, SIDE, v1, SIDE + 2);                 // the rail's flange
+            quad(o, false, times(sum(a.n(), b.n(), 0.5), -1), off(a, ex, -1), off(a, low, -1), off(b, low, -1), off(b, ex, -1), v, METAL + 3, v1, METAL + 4);   // its underside
+            quad(o, false, wo, off(a, low, -1), off(a, low, -3), off(b, low, -3), off(b, low, -1), v, SIDE + 2, v1, SIDE + 4);       // the side under it
             quad(o, false, times(sum(a.w(), b.w(), 0.5), -side), off(a, in, 1), off(a, in, 0), off(b, in, 0), off(b, in, 1), v, LIP, v1, LIP + 1);
         }
     }
+    private static double[] at(Spot s, double w, double n, double t) { double[] o = off(s, w, n); for (int c = 0; c < 3; c++) o[c] += s.t()[c] * t; return o; }
+    /** A box set along the belt at {@code s}: across w0..w1, up n0..n1, along t0..t1; faces from the texture at u0, v0 (one pixel a pixel). */
+    private static void boxAt(List<Quad> o, Spot s, double w0, double w1, double n0, double n1, double t0, double t1, double u0, double v0) {
+        double dw = w1 - w0, dn = n1 - n0, dt = t1 - t0;
+        quad(o, false, times(s.w(), -1), at(s, w0, n1, t0), at(s, w0, n0, t0), at(s, w0, n0, t1), at(s, w0, n1, t1), u0, v0, u0 + dt, v0 + dn);
+        quad(o, false, s.w(), at(s, w1, n1, t0), at(s, w1, n0, t0), at(s, w1, n0, t1), at(s, w1, n1, t1), u0, v0, u0 + dt, v0 + dn);
+        quad(o, false, s.n(), at(s, w0, n1, t0), at(s, w0, n1, t1), at(s, w1, n1, t1), at(s, w1, n1, t0), u0, v0, u0 + dw, v0 + dt);
+        quad(o, false, times(s.n(), -1), at(s, w0, n0, t0), at(s, w0, n0, t1), at(s, w1, n0, t1), at(s, w1, n0, t0), u0, v0, u0 + dw, v0 + dt);
+        quad(o, false, times(s.t(), -1), at(s, w0, n1, t0), at(s, w0, n0, t0), at(s, w1, n0, t0), at(s, w1, n1, t0), u0, v0, u0 + dw, v0 + dn);
+        quad(o, false, s.t(), at(s, w0, n1, t1), at(s, w0, n0, t1), at(s, w1, n0, t1), at(s, w1, n1, t1), u0, v0, u0 + dw, v0 + dn);
+    }
     private static void roller(List<Quad> o, Spot s, int way) {
-        quad(o, false, times(s.t(), way), off(s, -EDGE, 0), off(s, -EDGE, -3), off(s, EDGE, -3), off(s, EDGE, 0), 0, ROLL, 16, ROLL + 3);
+        double e = EDGE - STEP;                                                                     // the end follows the stepped sides
+        quad(o, false, times(s.t(), way), off(s, -EDGE, 0), off(s, -EDGE, -1), off(s, EDGE, -1), off(s, EDGE, 0), 0, ROLL, 16, ROLL + 1);
+        quad(o, false, times(s.t(), way), off(s, -e, -1), off(s, -e, -3), off(s, e, -3), off(s, e, -1), STEP, ROLL + 1, 16 - STEP, ROLL + 3);
+        // the roller's bearing caps: Emberbrass bosses in the step under each rail, a little in from the end
+        for (int d = -1; d <= 1; d += 2) boxAt(o, s, d < 0 ? -EDGE : e, d < 0 ? -e : EDGE, -2.6, -1.2, way > 0 ? -2.4 : 1, way > 0 ? -1 : 2.4, 4, ROLL);
         for (int d = -1; d <= 1; d += 2) quad(o, false, times(s.t(), way), off(s, d * EDGE, 1), off(s, d * EDGE, 0), off(s, d * HALF, 0), off(s, d * HALF, 1), 0, LIP, 2, LIP + 1);
     }
     /** A closed edge of a piece with several ways through. */
@@ -80,7 +101,12 @@ public final class BeltMesh {
         return o;
     }
     /** For a level piece with something under it. */
-    public static List<Quad> feet() { List<Quad> o = new ArrayList<>(); for (int x : new int[]{1, 13}) box(o, x, 0, 6, x + 2, 3, 10); return o; }
+    public static List<Quad> feet() {                       // 22 Dec: two iron legs on wide pads, tied together under the belt
+        List<Quad> o = new ArrayList<>();
+        for (int x : new int[]{1, 13}) { box(o, x - 0.5, 0, 5.5, x + 2.5, 0.75, 10.5); box(o, x + 0.25, 0.75, 6.75, x + 1.75, 3, 9.25); }
+        box(o, 2.75, 1.25, 7.5, 13.25, 2.25, 8.5);
+        return o;
+    }
     /** Where ways meet (a split or a join): a short straight of belt from each open side to an iron turntable in the middle, so no two
      *  belts cross. Items ride the curves over the plate. */
     static final int STUB = 5;

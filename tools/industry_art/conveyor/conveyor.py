@@ -25,10 +25,10 @@ FRAME = [
  "bbabnmmmnbabbaab",
  "aabdbcbbbbcbdbaa",  # a cleat, seen from above: dark iron, a bolt head at each end
  "aaabaabaabaabaaa",  #   and its front
- "cddddddccddddddc",  # a riveted plate for feet, walls and the wedge
- "cecccdcccecccdcc",
- "babbcbbabbbbcbba",
- "bbabbabbabbabbab"]
+ "bccccccbbccccccb",  # a riveted plate for feet, walls and the wedge
+ "bdbbbcbbbdbbbcbb",
+ "aaabbaabaaabbaab",
+ "aaaabaaaaabaaaab"]
 rgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
 if __name__ == '__main__':
     A = sys.argv[1]; B = A + '/textures/block/conveyor_'
