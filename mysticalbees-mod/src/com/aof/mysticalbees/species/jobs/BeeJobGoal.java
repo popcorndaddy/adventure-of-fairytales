@@ -70,7 +70,7 @@ public class BeeJobGoal extends Goal {
     }
 
     static final List<String> WORKS = List.of("spread_bloom", "ripen_vines", "powder_snow", "storm_guard",
-            "melt_snow", "hearth", "ripen_wart", "quiet_sculk", "frost_guard");
+            "melt_snow", "hearth", "ripen_wart", "quiet_sculk", "frost_guard", "moon_calm");
 
     @Override
     public void start() {
@@ -88,6 +88,7 @@ public class BeeJobGoal extends Goal {
             case "ripen_wart" -> ripenWart(level, hive, reach);
             case "quiet_sculk" -> HiveMarks.markQuiet(level, hive);
             case "frost_guard" -> HiveMarks.markFrost(level, hive);
+            case "moon_calm" -> moonCalm(level, hive);
             default -> { }
         }
     }
@@ -95,6 +96,27 @@ public class BeeJobGoal extends Goal {
     @Override
     public boolean canContinueToUse() {
         return false;   // one piece of work, then back to waiting
+    }
+
+    /** The chance each budding amethyst near a Moon hive gets an extra growth try when a Moon Bee works there. */
+    static final float AMETHYST_CHANCE = 0.125F;
+
+    /**
+     * moon_calm (Moon Bee; owner, 22 Dec): marks the hive so it calms uneasy hives near it at night (species/Relations),
+     * and at night gives each budding amethyst within 4 blocks of it a chance at an extra growth try, so amethyst buds
+     * grow faster near Moon Bees.
+     */
+    private void moonCalm(ServerLevel level, BlockPos hive) {
+        HiveMarks.markMoon(level, hive);
+        boolean night = JobRules.night(level.getDayTime());
+        if (!night) return;
+        int r = JobRules.MOON_AMETHYST_RANGE;
+        for (BlockPos p : BlockPos.betweenClosed(hive.offset(-r, -r, -r), hive.offset(r, r, r))) {
+            if (!JobRules.moonAmethyst(night, p.distSqr(hive)) || !active(level, p)) continue;
+            BlockState st = level.getBlockState(p);
+            if (st.is(Blocks.BUDDING_AMETHYST) && bee.getRandom().nextFloat() < AMETHYST_CHANCE)
+                st.randomTick(level, p.immutable(), bee.getRandom());
+        }
     }
 
     /** Pets and anything a player owns (Iron's Spells and Ars Nouveau summons are hostile-type mobs) are never targeted. */

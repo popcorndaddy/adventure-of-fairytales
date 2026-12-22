@@ -95,6 +95,7 @@ public final class SelfTest {
             step("Batch 1 bees", () -> batchOneBees(origin));
             step("Batch 1 nests and the Frost Bloom", () -> batchOneNests(origin));
             step("Rime and Frost Bees", () -> rimeAndFrost(origin));
+            step("Moon Bee and Moonpetal", () -> moonBee(origin));
             step("Rare look-alike bees", () -> easterEggs(origin));
             step("Climate blocks near a hive", () -> climateBlocks(origin));
             step("Moonsilver Bee", this::moonsilverBee);
@@ -422,6 +423,38 @@ public final class SelfTest {
         check(old.isRemoved() && moved.size() == 1 && com.aof.mysticalbees.species.EasterEggs.SNOW_QUEEN.equals(moved.get(0).egg()),
                 "An old wild Jack Frost from a 1.4.0 world loads as a Snow Queen Rime Bee",
                 moved.isEmpty() ? "no Rime Bee" : "egg " + moved.get(0).egg());
+    }
+
+    /** Batch 3 (owner, 22 Dec): the Moon Bee, its nest and the Moonpetal. */
+    private void moonBee(BlockPos origin) {
+        var data = com.aof.mysticalbees.species.SpeciesLoader.get("mysticalbees:moon_bee");
+        check(data != null && data.job().equals("moon_calm") && Integer.valueOf(1).equals(data.startingGenes().get("behavior")),
+                "The Moon Bee's species file loaded: moon calm, out only at night", "species: " + data);
+        check(com.aof.mysticalbees.nests.WildNest.ALL.containsKey("moon_nest"), "The Moon Nest is a registered wild nest", "missing");
+        check(level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "centrifuge/moon_comb")).isPresent(),
+                "A centrifuge can open the Moon Comb", "no recipe");
+        BlockPos f = origin.above(34);
+        set(f.below(), Blocks.CALCITE.defaultBlockState());
+        var petal = com.aof.mysticalbees.species.SpeciesItems.MOONPETAL.get().defaultBlockState();
+        check(petal.canSurvive(level, f), "The Moonpetal grows on calcite (mountain ground)", "it can't");
+        var stage = com.aof.mysticalbees.species.jobs.JobRules.moonpetalStage(level.getDayTime());
+        var open = petal.setValue(com.aof.mysticalbees.flowers.MoonpetalBlock.BLOOM, com.aof.mysticalbees.flowers.MoonpetalBlock.Bloom.OPEN);
+        var shut = petal.setValue(com.aof.mysticalbees.flowers.MoonpetalBlock.BLOOM, com.aof.mysticalbees.flowers.MoonpetalBlock.Bloom.CLOSED);
+        check(open.getLightEmission() > 0 && shut.getLightEmission() == 0, "An open Moonpetal glows faintly; a shut one doesn't",
+                "open " + open.getLightEmission() + ", shut " + shut.getLightEmission());
+        set(f, shut);
+        level.getBlockState(f).randomTick(level, f, level.getRandom());
+        check(level.getBlockState(f).getValue(com.aof.mysticalbees.flowers.MoonpetalBlock.BLOOM).name().equals(stage.name()),
+                "A Moonpetal opens or shuts to match the time of day (now " + stage + ")",
+                "it shows " + level.getBlockState(f).getValue(com.aof.mysticalbees.flowers.MoonpetalBlock.BLOOM));
+        set(f, Blocks.AIR.defaultBlockState());
+        var moon = com.aof.mysticalbees.species.SpeciesItems.MOON_BEE.get().create(level);
+        if (moon == null) { bad("A Moon Bee can be made"); return; }
+        moon.moveTo(f.getX() + 0.5, f.getY() + 1, f.getZ() + 0.5, 0, 0);
+        level.addFreshEntity(moon);
+        spawned.add(moon);
+        check(moon.isFlowerBlock(petal) && moon.isFlowerBlock(Blocks.AMETHYST_CLUSTER.defaultBlockState()),
+                "Moon Bees take the Moonpetal or an amethyst cluster as their flower", "they don't");
     }
 
     private void batchOneNests(BlockPos origin) {

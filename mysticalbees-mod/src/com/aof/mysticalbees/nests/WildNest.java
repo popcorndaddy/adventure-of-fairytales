@@ -67,12 +67,22 @@ public final class WildNest {
             NestKind.Placement.DEEP_FLOOR, s -> s.is(Blocks.SCULK) || s.is(Blocks.DEEPSLATE) || otherside(s), 2, 3, 3,
             () -> MBConfig.ECHO_NEST_CHUNKS.get(), 4));
 
+    // batch 3 (owner, 22 Dec): the Moon Bee's geode nest, only high on mountains (y 120 and up); a faint glow
+    public static final Entry MOON = register(new NestKind("moon_nest", "moon_bee", "Moon Bee",
+            NestKind.Placement.HIGH_GROUND, s -> s.is(Blocks.STONE) || s.is(Blocks.CALCITE) || s.is(Blocks.SNOW_BLOCK)
+                    || s.is(Blocks.PACKED_ICE) || s.is(Blocks.GRAVEL) || s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.POWDER_SNOW), 2, 3, 3,
+            () -> MBConfig.MOON_NEST_CHUNKS.get(), 3));
+
     /** Deeper and Darker's Otherside floor blocks, when that mod is installed (the Echo Bee lives there too). */
     public static boolean otherside(net.minecraft.world.level.block.state.BlockState s) {
         var id = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(s.getBlock());
         return id != null && id.getNamespace().equals("deeperdarker")
                 && (id.getPath().equals("sculk_stone") || id.getPath().equals("gloomslate"));
     }
+
+    /** The Moonpetal's wild patches, only high on mountains (batch 3). */
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> MOONPETAL_PATCH = FEATURES.register("moonpetal_patch",
+            com.aof.mysticalbees.flowers.MoonpetalFeature::new);
 
     /** Shared by every wild nest block. */
     public static final RegistryObject<BlockEntityType<WildNestBlockEntity>> BLOCK_ENTITY = MysticalBees.BLOCK_ENTITIES.register("wild_nest",

@@ -1,0 +1,44 @@
+{
+  "type": "productivebees:centrifuge",
+  "ingredient": {
+    "item": "mysticalbees:moon_comb"
+  },
+  "outputs": [
+    {
+      "item": {
+        "item": "minecraft:amethyst_shard"
+      },
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": {
+        "item": "mysticalbees:moon_pollen"
+      },
+      "chance": 25
+    },
+    {
+      "item": {
+        "item": "irons_spellbooks:arcane_essence"
+      },
+      "chance": 10
+    },
+    {
+      "item": {
+        "tag": "forge:wax"
+      }
+    },
+    {
+      "fluid": {
+        "fluid": "productivebees:honey"
+      },
+      "amount": 100
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ]
+}

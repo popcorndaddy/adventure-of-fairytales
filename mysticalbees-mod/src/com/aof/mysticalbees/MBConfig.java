@@ -25,7 +25,7 @@ public final class MBConfig {
     public static final ForgeConfigSpec.IntValue GLOW_NEST_CHUNKS;
     public static final ForgeConfigSpec.IntValue RIME_NEST_CHUNKS;
     public static final ForgeConfigSpec.IntValue GALE_NEST_CHUNKS;
-    public static final ForgeConfigSpec.IntValue CINDER_NEST_CHUNKS, GRAVE_NEST_CHUNKS, ECHO_NEST_CHUNKS;
+    public static final ForgeConfigSpec.IntValue CINDER_NEST_CHUNKS, GRAVE_NEST_CHUNKS, ECHO_NEST_CHUNKS, MOON_NEST_CHUNKS;
     public static final ForgeConfigSpec.IntValue THOR_ODDS;
     public static final ForgeConfigSpec.IntValue JACK_FROST_ODDS;
     public static final ForgeConfigSpec.IntValue MAY_QUEEN_ODDS;
@@ -107,6 +107,8 @@ public final class MBConfig {
                 .defineInRange("graveBeeNestChunks", 10, 1, 1000);
         ECHO_NEST_CHUNKS = b.comment("Echo Bee nests (the deep dark; sit on sculk or deepslate)")
                 .defineInRange("echoBeeNestChunks", 6, 1, 1000);
+        MOON_NEST_CHUNKS = b.comment("Moon Bee nests (mountain peaks and slopes, only from y 120 up; sit on stone, calcite, snow or ice)")
+                .defineInRange("moonBeeNestChunks", 6, 1, 1000);
         // the rare look-alikes (owner, 20 Dec): random only, never passed on to young
         THOR_ODDS = b.comment("Thor: one new Thunder Bee in about this many is Thor (0 turns him off)")
                 .defineInRange("thorOdds", 1000, 0, 1000000);

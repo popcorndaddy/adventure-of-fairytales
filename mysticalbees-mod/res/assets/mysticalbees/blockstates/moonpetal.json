@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "bloom=closed": {
+      "model": "mysticalbees:block/moonpetal_closed"
+    },
+    "bloom=half": {
+      "model": "mysticalbees:block/moonpetal_half"
+    },
+    "bloom=open": {
+      "model": "mysticalbees:block/moonpetal"
+    }
+  }
+}

@@ -166,6 +166,41 @@ public final class JobRules {
         return hostile && !protectedMob && distSq <= FROST_GUARD_RANGE * FROST_GUARD_RANGE;
     }
 
+    // ---------------------------------------------------------------- the Moon Bee and the Moonpetal (owner, 22 Dec)
+    /** The Moonpetal's three looks: shut by day, half open at dusk and dawn, open and faintly glowing at night. */
+    public enum Bloom3 { CLOSED, HALF, OPEN }
+
+    /** Vanilla's day cycle: the sun sets from 12000, night is 13000 to 22999, the sun rises from 23000. */
+    public static final int DUSK = 12000, NIGHT = 13000, DAWN = 23000, DAY = 24000;
+
+    public static Bloom3 moonpetalStage(long dayTime) {
+        long t = Math.floorMod(dayTime, DAY);
+        if (t >= NIGHT && t < DAWN) return Bloom3.OPEN;
+        if (t >= DUSK) return Bloom3.HALF;   // dusk, or dawn (23000 on)
+        return Bloom3.CLOSED;
+    }
+
+    public static boolean night(long dayTime) {
+        long t = Math.floorMod(dayTime, DAY);
+        return t >= NIGHT && t < DAWN;
+    }
+
+    /** Light the Moonpetal gives: faint when open, fainter half open, none shut. */
+    public static int moonpetalLight(Bloom3 stage) {
+        return switch (stage) { case OPEN -> 5; case HALF -> 2; case CLOSED -> 0; };
+    }
+
+    /** How far from a Moon Bee's hive budding amethyst grows faster, and calming reaches (Relations). */
+    public static final int MOON_AMETHYST_RANGE = 4, MOON_CALM_RANGE = 6;
+
+    /** moon_calm: at night a Moon hive gives each budding amethyst within 4 blocks an extra growth try now and then. */
+    public static boolean moonAmethyst(boolean night, double distSq) {
+        return night && distSq <= MOON_AMETHYST_RANGE * MOON_AMETHYST_RANGE;
+    }
+
+    /** Moon Bee nests sit only this high up (owner: "high on mountains"). */
+    public static final int MOON_NEST_Y = 120;
+
     // ---------------------------------------------------------------- Thunder Bees from lightning
     /** How far from a strike a Gale Bee hive can be. */
     public static final int LIGHTNING_RANGE = 8;

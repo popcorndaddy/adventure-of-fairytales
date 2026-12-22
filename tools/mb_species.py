@@ -71,6 +71,13 @@ SPECIES = {
                      comb="echo_comb", tint=("#1f3b48", "#4fe3d6"),
                      outputs=[("minecraft:sculk", None, 1, 2), ("minecraft:experience_bottle", 10, 1, 1),
                               ("minecraft:echo_shard", 2, 1, 1), ("mysticalbees:echo_pollen", 25, 1, 1)]),
+    # batch 3 (owner, 22 Dec): wild high on mountains, out only at night (nocturnal behavior gene, as Productive Bees'
+    # own night bees); calms uneasy hives near it at night and speeds budding amethyst
+    "moon_bee": dict(climate="cold", flower="mysticalbees:flowers/moon", blocks=["minecraft:amethyst_cluster"],
+                     colors=("#e1d9f1", "#7b4cbf"), genes={"behavior": 1, "temper": 0, "weather_tolerance": 1},
+                     job="moon_calm", reach=6, comb="moon_comb", tint=("#e1d9f1", "#7b4cbf"),
+                     outputs=[("minecraft:amethyst_shard", None, 1, 2), ("mysticalbees:moon_pollen", 25, 1, 1)],
+                     irons=("irons_spellbooks:arcane_essence", 10)),
     # Main's request, owner approved 21 Dec ("Build it"): only with Storage and Industry (aof_industry), whose Moonsilver
     # ore is its flower and whose nuggets its comb gives; bred from a Gale Bee and Productive Bees' Iron Bee
     "moonsilver_bee": dict(climate="cold", flower="mysticalbees:flowers/moonsilver", blocks=[], colors=("#464d8c", "#d8e0f5"),
@@ -89,9 +96,10 @@ FLOWER_TAGS = {
     "ember": ["mysticalbees:emberbell", "minecraft:magma_block", "minecraft:nether_wart"],
     "grave": ["minecraft:wither_rose", "minecraft:soul_fire", "minecraft:soul_campfire"],
     "echo": ["mysticalbees:echo_bloom", "minecraft:sculk", "minecraft:sculk_catalyst"],
+    "moon": ["mysticalbees:moonpetal"],
 }
 # our own items that are plain generated sprites (the combs use Productive Bees' comb model instead)
-SPRITES = ["verdant_pollen", "glow_wax", "rime_pollen", "frost_essence", "storm_pollen", "storm_essence",
+SPRITES = ["verdant_pollen", "glow_wax", "rime_pollen", "frost_essence", "moon_pollen", "storm_pollen", "storm_essence",
            "ember_pollen", "ember_essence", "ember_honey", "soul_wax", "echo_pollen"]
 
 

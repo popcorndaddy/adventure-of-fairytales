@@ -33,6 +33,8 @@ public record NestKind(String path, String beePath, String beeName, Placement pl
         /** On a Nether floor: from a point between y 32 and 112, looks down for a host floor with air above it. */
         NETHER_FLOOR,
         /** On a deep dark floor: from a point between y -56 and 0, looks down for a host floor with air above it. */
-        DEEP_FLOOR
+        DEEP_FLOOR,
+        /** On the ground like ON_GROUND, but only high up (y 120 and above): the Moon Bee's mountain tops. */
+        HIGH_GROUND
     }
 }

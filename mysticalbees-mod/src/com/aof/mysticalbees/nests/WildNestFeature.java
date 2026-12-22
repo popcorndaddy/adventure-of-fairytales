@@ -34,7 +34,8 @@ public class WildNestFeature extends Feature<NoneFeatureConfiguration> {
         if (random.nextInt(Math.max(1, kind.chunks().getAsInt())) != 0) return false;
         BlockPos at = switch (kind.placement()) {
             case HANG_UNDER -> hangUnder(level, ctx.origin());
-            case ON_GROUND -> onGroundTries(level, ctx.origin(), random);
+            case ON_GROUND -> onGroundTries(level, ctx.origin(), random, Integer.MIN_VALUE);
+            case HIGH_GROUND -> onGroundTries(level, ctx.origin(), random, com.aof.mysticalbees.species.jobs.JobRules.MOON_NEST_Y);
             case CAVE_CEILING -> caveCeilingTries(level, ctx.origin(), random);
             case NETHER_FLOOR -> floorTries(level, ctx.origin(), random, 32, 112);
             // the deep dark in the Overworld; in another dimension (Deeper and Darker's Otherside) its own floors
@@ -74,11 +75,11 @@ public class WildNestFeature extends Feature<NoneFeatureConfiguration> {
      * A surface spot in the chunk on a host block. The chunk's rarity roll has already passed, so these tries only find
      * a spot; they don't make nests more common (the review found one try missed most of the time in flower forests).
      */
-    private BlockPos onGroundTries(WorldGenLevel level, BlockPos origin, RandomSource random) {
+    private BlockPos onGroundTries(WorldGenLevel level, BlockPos origin, RandomSource random, int minY) {
         for (int i = 0; i < GROUND_TRIES; i++) {
             int x = (origin.getX() & ~15) + random.nextInt(16), z = (origin.getZ() & ~15) + random.nextInt(16);
             BlockPos top = new BlockPos(x, level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z), z);
-            if (!level.getBiome(top).is(biomeTag())) continue;
+            if (top.getY() < minY || !level.getBiome(top).is(biomeTag())) continue;
             BlockPos at = onGround(level, top);
             if (at != null) return at;
         }

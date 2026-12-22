@@ -29,6 +29,7 @@ public final class HiveMarks {
     private static final Map<ResourceKey<Level>, Map<Long, Long>> HEARTH = new HashMap<>();
     private static final Map<ResourceKey<Level>, Map<Long, Long>> QUIET = new HashMap<>();
     private static final Map<ResourceKey<Level>, Map<Long, Long>> FROST = new HashMap<>();
+    private static final Map<ResourceKey<Level>, Map<Long, Long>> MOON = new HashMap<>();
 
     static void markHearth(ServerLevel level, BlockPos hive) {
         HEARTH.computeIfAbsent(level.dimension(), k -> new HashMap<>()).put(hive.asLong(), level.getGameTime() + LASTS);
@@ -40,6 +41,18 @@ public final class HiveMarks {
 
     static void markFrost(ServerLevel level, BlockPos hive) {
         FROST.computeIfAbsent(level.dimension(), k -> new HashMap<>()).put(hive.asLong(), level.getGameTime() + LASTS);
+    }
+
+    static void markMoon(ServerLevel level, BlockPos hive) {
+        MOON.computeIfAbsent(level.dimension(), k -> new HashMap<>()).put(hive.asLong(), level.getGameTime() + LASTS);
+    }
+
+    /** Is a working Moon Bee hive within {@code range} blocks of {@code pos}? (moon_calm; species/Relations reads it.) */
+    public static boolean moonHiveWithin(ServerLevel level, BlockPos pos, int range) {
+        if (!MOON.containsKey(level.dimension())) return false;
+        double r2 = (double) range * range;
+        for (BlockPos hive : live(level, MOON)) if (!hive.equals(pos) && hive.getCenter().distanceToSqr(pos.getCenter()) <= r2) return true;
+        return false;
     }
 
     /** Drops marks that ran out or whose hive is gone, and checks the rest is loaded and ticking. */
@@ -65,6 +78,7 @@ public final class HiveMarks {
         HEARTH.clear();
         QUIET.clear();
         FROST.clear();
+        MOON.clear();
     }
 
     /** frost_guard: Slowness II for 3 seconds on hostile mobs within 6 blocks of a Frost hive, renewed every 2 seconds. */

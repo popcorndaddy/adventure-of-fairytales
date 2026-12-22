@@ -32,6 +32,10 @@
     {
       "id": "mysticalbees:rime_nest",
       "required": false
+    },
+    {
+      "id": "mysticalbees:moon_nest",
+      "required": false
     }
   ]
 }

@@ -14,6 +14,9 @@ RES = ROOT / "mysticalbees-mod/res"
 ASSETS = RES / "assets/mysticalbees"
 DATA = RES / "data"
 
+# the Moon Bee's and the Moonpetal's mountains (both only from y 120 up, checked in code)
+MOON_BIOMES = ["minecraft:jagged_peaks", "minecraft:frozen_peaks", "minecraft:stony_peaks", "minecraft:snowy_slopes",
+               "minecraft:grove", "minecraft:meadow"]
 # nest -> (bee, biomes, cave nest?, name, tooltip)
 NESTS = {
     "bloom_nest": ("bloom_bee", ["minecraft:flower_forest"], False, "Bloom Nest",
@@ -42,6 +45,11 @@ NESTS = {
                                {"id": "deeperdarker:blooming_caverns", "required": False}], True, "Echo Nest",
                   "A wild nest of Echo Bees, found on sculk in the deep dark (and in Deeper and Darker's Otherside). "
                   "Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while."),
+    # batch 3 (owner, 22 Dec): a geode nest, only high on mountains (y 120 and up, WildNestFeature HIGH_GROUND)
+    "moon_nest": ("moon_bee", MOON_BIOMES, False, "Moon Nest",
+                  "A wild nest of Moon Bees, a little geode found high on mountain peaks and slopes, above y 120. Its "
+                  "bees only come out at night. Catch its bees with a bee cage; once they're all gone, a new bee moves "
+                  "in after a while."),
 }
 FROST_BLOOM_BIOMES = ["minecraft:snowy_plains", "minecraft:snowy_slopes", "minecraft:ice_spikes", "minecraft:frozen_peaks",
                       "minecraft:snowy_taiga", "minecraft:grove"]
@@ -184,6 +192,42 @@ def glow_flower(name, title, biomes, where, dye):
     merge_values(DATA / "minecraft/tags/items/small_flowers.json", [f"mysticalbees:{name}"])
 
 
+def moonpetal():
+    """The Moon Bee's flower (batch 3): three looks by the time of day, wild only high on mountains, potted, dye."""
+    W(ASSETS / "blockstates/moonpetal.json", {"variants": {
+        "bloom=closed": {"model": "mysticalbees:block/moonpetal_closed"},
+        "bloom=half": {"model": "mysticalbees:block/moonpetal_half"},
+        "bloom=open": {"model": "mysticalbees:block/moonpetal"}}})
+    for model in ("moonpetal", "moonpetal_closed", "moonpetal_half"):
+        W(ASSETS / f"models/block/{model}.json", {"parent": "minecraft:block/cross", "render_type": "minecraft:cutout",
+            "textures": {"cross": f"mysticalbees:block/{model}"}})
+    W(ASSETS / "models/item/moonpetal.json", {"parent": "minecraft:item/generated",
+        "textures": {"layer0": "mysticalbees:block/moonpetal"}})
+    W(DATA / "mysticalbees/loot_tables/blocks/moonpetal.json", {"type": "minecraft:block", "pools": [{"rolls": 1,
+        "entries": [{"type": "minecraft:item", "name": "mysticalbees:moonpetal"}],
+        "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    W(DATA / "mysticalbees/loot_tables/blocks/potted_moonpetal.json", {"type": "minecraft:block", "pools": [
+        {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:flower_pot"}],
+         "conditions": [{"condition": "minecraft:survives_explosion"}]},
+        {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "mysticalbees:moonpetal"}],
+         "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    W(ASSETS / "blockstates/potted_moonpetal.json", {"variants": {"": {"model": "mysticalbees:block/potted_moonpetal"}}})
+    W(ASSETS / "models/block/potted_moonpetal.json", {"parent": "minecraft:block/flower_pot_cross",
+        "render_type": "minecraft:cutout", "textures": {"plant": "mysticalbees:block/moonpetal_half"}})
+    W(DATA / "mysticalbees/worldgen/configured_feature/moonpetal_patch.json", {"type": "mysticalbees:moonpetal_patch", "config": {}})
+    W(DATA / "mysticalbees/worldgen/placed_feature/moonpetal_patch.json", {"feature": "mysticalbees:moonpetal_patch",
+        "placement": [{"type": "minecraft:rarity_filter", "chance": 6}, {"type": "minecraft:in_square"},
+                      {"type": "minecraft:heightmap", "heightmap": "MOTION_BLOCKING"}, {"type": "minecraft:biome"}]})
+    W(DATA / "mysticalbees/tags/worldgen/biome/has_moonpetal.json", {"replace": False, "values": MOON_BIOMES})
+    W(DATA / "mysticalbees/forge/biome_modifier/moonpetal_patch.json", {"type": "forge:add_features",
+        "biomes": "#mysticalbees:has_moonpetal", "features": "mysticalbees:moonpetal_patch", "step": "vegetal_decoration"})
+    W(DATA / "mysticalbees/recipes/purple_dye_from_moonpetal.json", {"type": "minecraft:crafting_shapeless",
+        "group": "purple_dye", "ingredients": [{"item": "mysticalbees:moonpetal"}], "result": {"item": "minecraft:purple_dye"}})
+    merge_values(DATA / "minecraft/tags/blocks/flower_pots.json", ["mysticalbees:potted_moonpetal"])
+    merge_values(DATA / "minecraft/tags/blocks/small_flowers.json", ["mysticalbees:moonpetal"])
+    merge_values(DATA / "minecraft/tags/items/small_flowers.json", ["mysticalbees:moonpetal"])
+
+
 def main():
     lang_p = ASSETS / "lang/en_us.json"
     lang = json.loads(lang_p.read_text())
@@ -192,6 +236,10 @@ def main():
         lang[f"block.mysticalbees.{name}"] = title
         lang[f"tooltip.mysticalbees.{name}"] = tip
     lang["block.mysticalbees.potted_frost_bloom"] = "Potted Frost Bloom"
+    lang["block.mysticalbees.moonpetal"] = "Moonpetal"
+    lang["block.mysticalbees.potted_moonpetal"] = "Potted Moonpetal"
+    lang["tooltip.mysticalbees.moonpetal"] = ("Grows wild only high on mountains. Opens at night and glows faintly. Moon Bees "
+                                              "use it as their flower, and near a hive it calms Grave Bees' neighbours.")
     for name, (title, biomes, where, dye, tip) in GLOW_FLOWERS.items():
         glow_flower(name, title, biomes, where, dye)
         lang[f"block.mysticalbees.{name}"] = title
@@ -208,7 +256,8 @@ def main():
             obj["values"].append(entry)
     bz.write_text(json.dumps(obj, indent=2) + "\n")
     frost_bloom()
-    print("ok:", ", ".join(NESTS), "and the Frost Bloom,", ", ".join(GLOW_FLOWERS))
+    moonpetal()
+    print("ok:", ", ".join(NESTS), "and the Frost Bloom, Moonpetal,", ", ".join(GLOW_FLOWERS))
 
 
 if __name__ == "__main__":

@@ -79,6 +79,18 @@ public class JobRulesTest {
                 JobRules.FROST_GUARD_AMPLIFIER == 1 && JobRules.FROST_GUARD_TICKS == 60 && JobRules.FROST_GUARD_EVERY == 40);
         check("an uneasy, eased or content bee's hive times still hold, and Unhappy is a quarter speed",
                 JobRules.timeInHive(2400, "none", false, Comfort.UNHAPPY) == 9600);
+        // batch 3: the Moon Bee and the Moonpetal (owner, 22 Dec)
+        check("the Moonpetal is closed by day, half open at dusk and dawn, open at night",
+                JobRules.moonpetalStage(6000) == JobRules.Bloom3.CLOSED && JobRules.moonpetalStage(12500) == JobRules.Bloom3.HALF
+                        && JobRules.moonpetalStage(18000) == JobRules.Bloom3.OPEN && JobRules.moonpetalStage(23500) == JobRules.Bloom3.HALF
+                        && JobRules.moonpetalStage(24000 + 18000) == JobRules.Bloom3.OPEN && JobRules.moonpetalStage(0) == JobRules.Bloom3.CLOSED);
+        check("night is from 13000 to 22999 in the day's cycle", JobRules.night(13000) && JobRules.night(22999)
+                && !JobRules.night(12999) && !JobRules.night(23000) && JobRules.night(24000 * 5 + 15000));
+        check("a Moon Bee hive speeds a budding amethyst within 4 blocks, only at night",
+                JobRules.moonAmethyst(true, 16) && !JobRules.moonAmethyst(true, 17) && !JobRules.moonAmethyst(false, 1));
+        check("the Moonpetal glows faintly only when open or half open",
+                JobRules.moonpetalLight(JobRules.Bloom3.OPEN) == 5 && JobRules.moonpetalLight(JobRules.Bloom3.HALF) == 2
+                        && JobRules.moonpetalLight(JobRules.Bloom3.CLOSED) == 0);
         // lightning
         check("a strike with no Gale hive in 8 blocks changes nothing", !JobRules.lightningChanges(0, false, 0.0));
         check("one in four tries changes a bee", JobRules.lightningChanges(0, true, 0.24) && !JobRules.lightningChanges(0, true, 0.25));

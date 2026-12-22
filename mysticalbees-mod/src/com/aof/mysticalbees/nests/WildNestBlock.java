@@ -21,7 +21,7 @@ public class WildNestBlock extends SolitaryNest {
         super(BlockBehaviour.Properties.copy(Blocks.BEE_NEST).lightLevel(st -> kind.light()));
         this.kind = kind;
         registerDefaultState(defaultBlockState().setValue(BlockStateProperties.FACING,
-                kind.placement() == NestKind.Placement.ON_GROUND ? Direction.UP : Direction.DOWN));
+                (kind.placement() == NestKind.Placement.ON_GROUND || kind.placement() == NestKind.Placement.HIGH_GROUND) ? Direction.UP : Direction.DOWN));
     }
 
     @Override

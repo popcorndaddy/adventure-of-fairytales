@@ -33,6 +33,8 @@ public final class SpeciesItems {
     // batch 3 (owner, 22 Dec)
     /** Only from Rime Bees kept in a bitterly cold place (breeding/FrostMaking); gives the Frost set's Frost Essence. */
     public static final RegistryObject<EntityType<MysticalBee>> FROST_BEE = MBEntities.bee("frost_bee");
+    /** Wild high on mountains, out only at night (its starting behavior gene is nocturnal, as Productive Bees' are). */
+    public static final RegistryObject<EntityType<MysticalBee>> MOON_BEE = MBEntities.bee("moon_bee");
     /** Bred from a Gale Bee and Productive Bees' Iron Bee; only with Storage and Industry (Main's request, owner 21 Dec). */
     public static final RegistryObject<EntityType<MysticalBee>> MOONSILVER_BEE = MBEntities.bee("moonsilver_bee");
     /** The mod the Moonsilver Bee needs: its flower is that mod's Moonsilver Ore and its comb gives that mod's nuggets. */
@@ -55,6 +57,7 @@ public final class SpeciesItems {
     public static final RegistryObject<Item> GLOW_COMB = comb("glow_comb", 0x8fe8d6, 0xfff0a0);
     public static final RegistryObject<Item> RIME_COMB = comb("rime_comb", 0xe2f3ff, 0x4b80c5);
     public static final RegistryObject<Item> FROST_COMB = comb("frost_comb", 0x74ccf4, 0xffffff);
+    public static final RegistryObject<Item> MOON_COMB = comb("moon_comb", 0xe1d9f1, 0x7b4cbf);
     public static final RegistryObject<Item> GALE_COMB = comb("gale_comb", 0xd9dee5, 0xffffff);
     public static final RegistryObject<Item> THUNDER_COMB = comb("thunder_comb", 0x6a7286, 0xffd93f);
     public static final RegistryObject<Item> CINDER_COMB = comb("cinder_comb", 0xa89a91, 0xf47c2c);
@@ -68,6 +71,7 @@ public final class SpeciesItems {
     public static final RegistryObject<Item> GLOW_WAX = tip("glow_wax");
     public static final RegistryObject<Item> RIME_POLLEN = tip("rime_pollen");
     public static final RegistryObject<Item> FROST_ESSENCE = tip("frost_essence");
+    public static final RegistryObject<Item> MOON_POLLEN = tip("moon_pollen");
     public static final RegistryObject<Item> STORM_POLLEN = tip("storm_pollen");
     public static final RegistryObject<Item> STORM_ESSENCE = tip("storm_essence");
 
@@ -128,6 +132,14 @@ public final class SpeciesItems {
     public static final RegistryObject<Item> FROST_BLOOM_ITEM = MysticalBees.ITEMS.register("frost_bloom",
             () -> new MysticalBees.TipBlockItem(FROST_BLOOM.get(), new Item.Properties(), "tooltip.mysticalbees.frost_bloom"));
 
+    /** The Moon Bee's flower (batch 3): wild only high on mountains; opens at night and glows faintly. */
+    public static final RegistryObject<Block> MOONPETAL = MysticalBees.BLOCKS.register("moonpetal", com.aof.mysticalbees.flowers.MoonpetalBlock::new);
+    public static final RegistryObject<Block> POTTED_MOONPETAL = MysticalBees.BLOCKS.register("potted_moonpetal",
+            () -> new net.minecraft.world.level.block.FlowerPotBlock(() -> (net.minecraft.world.level.block.FlowerPotBlock) Blocks.FLOWER_POT,
+                    MOONPETAL, BlockBehaviour.Properties.copy(Blocks.POTTED_POPPY)));
+    public static final RegistryObject<Item> MOONPETAL_ITEM = MysticalBees.ITEMS.register("moonpetal",
+            () -> new MysticalBees.TipBlockItem(MOONPETAL.get(), new Item.Properties(), "tooltip.mysticalbees.moonpetal"));
+
     static {
         egg("bloom_bee", BLOOM_BEE, 0xf7b0c4, 0x569649);
         egg("glow_bee", GLOW_BEE, 0x2f766b, 0xe2fff8);   // spots deepened (owner, 22 Dec)
@@ -139,6 +151,7 @@ public final class SpeciesItems {
         egg("ember_bee", EMBER_BEE, 0xffb53d, 0x9e1a16);
         egg("grave_bee", GRAVE_BEE, 0x6e5646, 0x6fe9f2);
         egg("echo_bee", ECHO_BEE, 0x1f3b48, 0x4fe3d6);
+        egg("moon_bee", MOON_BEE, 0xe1d9f1, 0x7b4cbf);
         INDUSTRY_ONLY.add(egg("moonsilver_bee", MOONSILVER_BEE, 0x464d8c, 0xd8e0f5));
         INDUSTRY_ONLY.add(MOONSILVER_COMB);
     }
@@ -162,6 +175,7 @@ public final class SpeciesItems {
         ((net.minecraft.world.level.block.FlowerPotBlock) Blocks.FLOWER_POT).addPlant(FROST_BLOOM.getId(), POTTED_FROST_BLOOM);
         ((net.minecraft.world.level.block.FlowerPotBlock) Blocks.FLOWER_POT).addPlant(EMBERBELL.getId(), POTTED_EMBERBELL);
         ((net.minecraft.world.level.block.FlowerPotBlock) Blocks.FLOWER_POT).addPlant(ECHO_BLOOM.getId(), POTTED_ECHO_BLOOM);
+        ((net.minecraft.world.level.block.FlowerPotBlock) Blocks.FLOWER_POT).addPlant(MOONPETAL.getId(), POTTED_MOONPETAL);
     }
 
     /** Loads this class so its entries are listed before the shared registers go on the mod bus. */

@@ -25,7 +25,8 @@ def item(i):
 
 # Ars Nouveau's Imbuement Chamber: a source gem with three of our pollens on the pedestals (same source cost as its own)
 for pollen, essence in (("verdant_pollen", "earth_essence"), ("rime_pollen", "water_essence"), ("storm_pollen", "air_essence"),
-                        ("ember_pollen", "fire_essence"), ("echo_pollen", "manipulation_essence")):   # batch 2 (owner, 22 Dec)
+                        ("ember_pollen", "fire_essence"), ("echo_pollen", "manipulation_essence"),   # batch 2 (owner, 22 Dec)
+                        ("moon_pollen", "abjuration_essence")):   # batch 3 (owner, 22 Dec)
     W(f"mysticalbees/recipes/ars_nouveau/{essence}_from_{pollen}.json", {
         "type": "ars_nouveau:imbuement", "conditions": loaded("ars_nouveau"), "count": 1,
         "input": {"tag": "forge:gems/source"}, "output": f"ars_nouveau:{essence}",
@@ -33,7 +34,8 @@ for pollen, essence in (("verdant_pollen", "earth_essence"), ("rime_pollen", "wa
 
 # Iron's Spells makes its runes and school upgrades from "focus" item tags; joining the tag is the whole link
 for school, ours in (("nature", ["verdant_pollen"]), ("ice", ["rime_pollen", "frost_essence"]), ("lightning", ["storm_essence"]),
-                     ("fire", ["ember_pollen", "ember_essence"]), ("blood", ["soul_wax"]), ("eldritch", ["echo_pollen"])):
+                     ("fire", ["ember_pollen", "ember_essence"]), ("blood", ["soul_wax"]), ("eldritch", ["echo_pollen"]),
+                     ("holy", ["moon_pollen"])):
     W(f"irons_spellbooks/tags/items/{school}_focus.json", {"replace": False, "values": [f"mysticalbees:{o}" for o in ours]})
 
 # Soul Wax and sticks make soul torches (a soul wick in place of coal and soul soil; owner, 22 Dec)

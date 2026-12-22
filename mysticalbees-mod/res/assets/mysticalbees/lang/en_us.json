@@ -245,5 +245,17 @@
  "block.mysticalbees.rime_nest": "Rime Nest",
  "tooltip.mysticalbees.rime_nest": "A wild nest of Rime Bees, found on snow and ice in snowy slopes, ice spikes and frozen peaks. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while.",
  "entity.mysticalbees.egg.snow_queen": "Snow Queen",
- "entity.mysticalbees.egg.sleepyhead": "Sleepyhead"
+ "entity.mysticalbees.egg.sleepyhead": "Sleepyhead",
+ "block.mysticalbees.moon_nest": "Moon Nest",
+ "tooltip.mysticalbees.moon_nest": "A wild nest of Moon Bees, a little geode found high on mountain peaks and slopes, above y 120. Its bees only come out at night. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while.",
+ "block.mysticalbees.moonpetal": "Moonpetal",
+ "block.mysticalbees.potted_moonpetal": "Potted Moonpetal",
+ "tooltip.mysticalbees.moonpetal": "Grows wild only high on mountains. Opens at night and glows faintly. Moon Bees use it as their flower, and near a hive it calms Grave Bees' neighbours.",
+ "entity.mysticalbees.moon_bee": "Moon Bee",
+ "item.mysticalbees.moon_bee_spawn_egg": "Moon Bee Spawn Egg",
+ "item.mysticalbees.moon_comb": "Moon Comb",
+ "tooltip.mysticalbees.moon_comb": "Made by Moon Bees. A centrifuge turns it into amethyst shards, honey, wax and sometimes Moon Pollen or Arcane Essence.",
+ "item.mysticalbees.moon_pollen": "Moon Pollen",
+ "tooltip.mysticalbees.moon_pollen": "Makes Ars Nouveau Abjuration Essence and counts as a holy ingredient for Iron's Spells runes.",
+ "jade.mysticalbees.bee.moon_bee": "Out only at night. Calms uneasy hives near it at night and speeds budding amethyst. Flower: Moonpetal or amethyst"
 }
