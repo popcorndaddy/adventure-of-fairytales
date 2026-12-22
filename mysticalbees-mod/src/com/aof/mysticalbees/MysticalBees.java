@@ -176,6 +176,7 @@ public class MysticalBees {
     public MysticalBees() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         com.aof.mysticalbees.species.SpeciesItems.init();   // batch 1 bees and items, listed before the registers go on the bus
+        com.aof.mysticalbees.swarm.Swarms.init();           // the swarm block, likewise
         com.aof.mysticalbees.nests.WildNest.register(bus);   // lists the nests' entries before the shared registers go on the bus
         BLOCKS.register(bus);
         ITEMS.register(bus);
@@ -198,6 +199,7 @@ public class MysticalBees {
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.combos.StormField.class);          // batch 3's rare combinations
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.combos.ChargedAccelerators.class);
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.combos.MufflingCharm.class);
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.swarm.Swarms.class);               // wild swarms
         net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
                 () -> () -> { bus.addListener(com.aof.mysticalbees.client.ClientSetup::init); bus.addListener(com.aof.mysticalbees.client.ClientSetup::layers);
                     bus.addListener(com.aof.mysticalbees.client.ClientSetup::layerDefinitions);

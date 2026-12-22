@@ -42,6 +42,12 @@ public final class EasterEggs {
     public static String afterChange(String newSpeciesPath, String egg) {
         return EggRules.afterChange(newSpeciesPath, egg);
     }
+    /** The look-alike this species can have, or "" (a swarm now and then carries one; swarm/SwarmSpawner). */
+    public static String eggFor(String speciesPath) {
+        var e = BY_SPECIES.get(speciesPath);
+        return e == null ? "" : e.getKey();
+    }
+
     /** The egg a new bee of this species turns out to be, or "" for an ordinary one. */
     public static String roll(String speciesPath, RandomSource random) {
         var e = BY_SPECIES.get(speciesPath);

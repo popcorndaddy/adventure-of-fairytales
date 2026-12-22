@@ -269,6 +269,48 @@ def gif(tag="v4"):
     return p
 
 
+# ---------------------------------------------------------------- in game: the clump as a block model
+MOD = HERE.parents[1] / "mysticalbees-mod/res/assets/mysticalbees"
+
+
+def write_game():
+    """The clump's five layers as a Java block model with one 64 by 64 texture, each face cut from the comb tile and
+    shaded like the preview (lower layers darker, in the clump's own shadow). The bees are drawn by SwarmRenderer."""
+    img = Image.new("RGBA", (64, 64))
+    cur = [0, 0, 0]
+    def place(w, h, u0, v0, shade):
+        w, h = int(math.ceil(w)), int(math.ceil(h))
+        if cur[0] + w > 64: cur[0], cur[1], cur[2] = 0, cur[1] + cur[2], 0
+        x, y = cur[0], cur[1]
+        assert y + h <= 64
+        for yy in range(h):
+            for xx in range(w):
+                c = WAX[TILE[(yy + v0) % 8][(xx + u0) % 8]]
+                img.putpixel((x + xx, y + yy), tuple(int(k * shade) for k in c) + (255,))
+        cur[0] += w; cur[2] = max(cur[2], h)
+        return [x / 4, y / 4, (x + w) / 4, (y + h) / 4]
+    els = []
+    for li, (r, y0, h) in enumerate(LAYERS):
+        shade = (1.0, 0.97, 0.92, 0.86, 0.8)[li]
+        w = 2 * r
+        faces = {}
+        for k, face in enumerate(("north", "south", "east", "west")):
+            faces[face] = {"uv": place(w, h, k * 3 + li, li * 2, shade), "texture": "#comb"}
+        for face in ("up", "down"):
+            faces[face] = {"uv": place(w, w, li, li * 3, shade * (0.85 if face == "down" else 1)), "texture": "#comb"}
+        els.append({"from": [8 - r, y0, 8 - r], "to": [8 + r, y0 + h, 8 + r], "faces": faces})
+    img.save(MOD / "textures/block/swarm.png")
+    with open(MOD / "models/block/swarm.json", "w") as f:
+        json.dump({"ambientocclusion": False, "textures": {"comb": "mysticalbees:block/swarm", "particle": "mysticalbees:block/swarm"},
+                   "elements": els}, f, indent=1)
+    with open(MOD / "blockstates/swarm.json", "w") as f:
+        json.dump({"variants": {"": {"model": "mysticalbees:block/swarm"}}}, f, indent=1)
+
+
 if __name__ == "__main__":
     tag = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--tag=")), "v4")
-    print(sheet(tag))
+    if "--write" in sys.argv:
+        write_game()
+        print("wrote the swarm's block model and texture")
+    else:
+        print(sheet(tag))
