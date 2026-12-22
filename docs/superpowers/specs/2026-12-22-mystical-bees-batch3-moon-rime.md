@@ -171,3 +171,7 @@ genes) with a deeper version. **Answer (22 Dec): "Keep, deeper form".**
    and the wild Rime Bee gets the **Snow Queen** (ice crown, frost cape). Asked whether a Snow Queen becomes Jack Frost
    when made into a Frost Bee, as a Prometheus becomes the Phoenix: **"Yes, becomes Jack Frost"**. Both get the
    STRONGER bonus like the other look-alikes and their own odds line in the config; art previewed before building.
+   **Art (22 Dec, `batch3_egg_art.py`, Jack Frost in `easter_egg_art.py`):** Sleepyhead and the Snow Queen "looks
+   good"; Jack Frost's scarf "doesn't read as a scarf ... there is no distinction between its fold over", redrawn in
+   layers (wrap with knit stripes, a knot on the right, two ends hanging apart, front lit and back in shadow, fringed):
+   **"Looks right"**. All batch 3 art is approved.
