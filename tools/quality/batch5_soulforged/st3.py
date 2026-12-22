@@ -9,7 +9,6 @@ CAGE_L=[
 "......o64o......",
 "......ocbo......",
 "......o64o......",
-"......o64o......",
 ".......o64o.....",
 "........o64o....",
 ".........o64o...",
@@ -17,6 +16,7 @@ CAGE_L=[
 "...........obcdd",
 "............o3bc",
 "............obcd",
+"..............o5",
 "..............o5",
 "..............o5",
 "..............o5",
@@ -56,7 +56,7 @@ def frame(f,n=12):
         pts=[]
         for t in (0,-0.4):
             th=th0+k*math.pi+t
-            x=15.5+7.4*math.cos(th); y=7.5+2.6*math.sin(th)-0.6*math.cos(th)
+            x=15.5+7.4*math.cos(th); y=7.0+2.4*math.sin(th)-0.6*math.cos(th)
             pts.append((int(round(x)),int(round(y)),math.sin(th)))
         wisps.append(pts)
     def draw_w(front):
@@ -67,7 +67,7 @@ def frame(f,n=12):
                 if 0<=x<32 and 0<=y<32: g[y][x]=ch
     draw_w(False)
     sk=SKULLS[(f//2)%6]
-    bob=1 if f%6 in (3,4,5) else 0
+    bob=0
     for y,r in enumerate(sk):
         for x,ch in enumerate(r):
             if ch!='.': g[3+y+bob][12+x]=ch
