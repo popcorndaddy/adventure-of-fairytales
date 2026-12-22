@@ -149,5 +149,7 @@ genes) with a deeper version. **Answer (22 Dec): "Keep, deeper form".**
    redrawn with five short rounded petals, and a half-open stage so it opens at sunset and closes at sunrise in two
    steps (owner asked "is there a closing animation too?"): "Looks right".
    **Moon Nest (22 Dec, `batch3_nest_art.py`):** a geode made into a bee nest; "can you make it a little more purple"
-   (lilac layers, more amethyst): "it looks better".
+   (lilac layers, more amethyst): "it looks better". Owner asked whether the made bees (Frost, Thunder, Ember) need a
+   hive; they live in the player's Productive Bees hives like every bee, a nest is only where wild bees are found.
+   Offered rare wild nests for Frost and Thunder: **"Keep them made only".**
 7. Rare look-alikes for Moon and Rime, if the owner wants more.
