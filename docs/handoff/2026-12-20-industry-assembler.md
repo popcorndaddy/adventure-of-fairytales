@@ -127,3 +127,15 @@ tests: sorting by home, family, waiting with a notice, overflow, full in red, a 
 - Owner: OK to install 1.13.0 (PC on, game closed), then try it in game.
 - Item Filter rework (families, ignore data, clip onto chests) is the next piece; the station already uses pipe-end filters.
 - Journal page for the station (journal.py) when the Journal pass comes.
+
+## 21 Dec 18:55: Item Filters, broad, and on chests (still 1.13.0, not installed)
+Owner, 21 Dec 17:27: keep building and testing on the branch; install everything into the pack at once when it's all done.
+- Filters: one item stands for its family; clicking again with the same item switches it to only that item. Data never
+  counts. Ores (owner 18:46) take raw and crushed ore, nuggets, and gems (diamond, emerald, amethyst, lapis, quartz);
+  ingots, dusts stay their own families. `aof_industry:crushed_ores` tag added.
+- Chest filters: `filter/ChestFilter` (an entity on the chest face; right-click storage with an Item Filter to clip it on;
+  hit it to take it off; falls off when the storage goes), `ChestFilterRenderer` (two plates beside the latch, two items at a
+  time, turning every 2 s; just under the lid so they don't float when it opens). Pipes' Import ends and the Sorting
+  Station respect it; Jade shows what it takes.
+- In-game bench 110/110. Note: the sifting "brushing finds" test can fail when the bench's saved server config is stale;
+  delete `testbench/gametest/world/serverconfig/aof_industry-server.toml` before a run.

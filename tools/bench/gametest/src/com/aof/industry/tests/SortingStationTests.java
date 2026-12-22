@@ -108,6 +108,33 @@ public class SortingStationTests {
         is(com.aof.industry.pipe.ItemPipeBlock.link(placePipe(h), Direction.EAST) == com.aof.industry.pipe.Link.OUTPUT, "a pipe on a pillar end should get an Output end");
         h.succeed();
     }
+    @InGame(ticks = 400, batch = "sorting")
+    public static void aFilterOnAChestDecides(GameTestHelper h) {
+        var s = station(h); Container x = barrel(h, X, null, 0), y = barrel(h, Y, Items.IRON_INGOT, 1); pipes(h);
+        var f = com.aof.industry.filter.ChestFilter.on(h.getLevel(), h.absolutePos(X), Direction.WEST);
+        h.getLevel().addFreshEntity(f);
+        var p = h.makeMockPlayer(); p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.COAL)); f.interact(p, net.minecraft.world.InteractionHand.MAIN_HAND);
+        is(f.filter().has(Items.COAL), "clicking with coal should set it");
+        give(s, new ItemStack(Items.COAL, 5), new ItemStack(Items.IRON_INGOT, 5));
+        h.runAfterDelay(380, () -> {
+            is(x.countItem(Items.COAL) == 5 && x.countItem(Items.IRON_INGOT) == 0 && y.countItem(Items.IRON_INGOT) == 6, "coal to the filtered chest, iron home: " + x.countItem(Items.COAL) + " " + y.countItem(Items.IRON_INGOT));
+            h.succeed();
+        });
+    }
+
+    @InGame(ticks = 80, batch = "sorting")
+    public static void aChestFilterFallsOffWithItsChest(GameTestHelper h) {
+        barrel(h, X, null, 0);
+        var f = com.aof.industry.filter.ChestFilter.on(h.getLevel(), h.absolutePos(X), Direction.WEST); h.getLevel().addFreshEntity(f);
+        is(com.aof.industry.filter.ChestFilter.of(h.getLevel(), h.absolutePos(X)) != null, "the chest should report its filter");
+        h.setBlock(X, Blocks.AIR);
+        h.runAfterDelay(40, () -> {
+            is(f.isRemoved(), "the filter should come off");
+            is(!h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(h.absolutePos(X)).inflate(2), e -> e.getItem().is(Registry.ITEM_FILTER.get())).isEmpty(), "and drop");
+            h.succeed();
+        });
+    }
+
     private static net.minecraft.world.level.block.state.BlockState placePipe(GameTestHelper h) {
         BlockPos p = new BlockPos(1, 1, 2); h.setBlock(p, Registry.ITEM_PIPE.get());
         var st = com.aof.industry.pipe.ItemPipeBlock.class; h.getLevel().neighborChanged(h.absolutePos(p), Blocks.AIR, h.absolutePos(C));

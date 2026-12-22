@@ -213,6 +213,8 @@ public class SortingStationBlockEntity extends BaseContainerBlockEntity {
         s.empty = empty;
         s.room = lot.getCount() - ItemHandlerHelper.insertItemStacked(d.items(), lot, true).getCount();
         if (d.filter() != null && !d.filter().isEmpty()) { s.filtered = true; s.takes = d.filter().allows(lot); }
+        var onChest = com.aof.industry.filter.ChestFilter.of(level, d.at());           // a filter clipped on the chest itself
+        if (onChest != null && !onChest.isEmpty()) { s.takes = (s.filtered ? s.takes : true) && onChest.allows(lot); s.filtered = true; }
         return s;
     }
     /** At the port: into the pipe toward its chest, or onto the belt. What isn't taken comes back to wait. */

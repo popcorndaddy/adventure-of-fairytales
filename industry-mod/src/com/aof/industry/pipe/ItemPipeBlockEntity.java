@@ -187,6 +187,8 @@ public class ItemPipeBlockEntity extends BlockEntity {
         IItemHandler to = container(level, pipe, side);
         if (to == null) return 0;
         if (level.getBlockEntity(pipe) instanceof ItemPipeBlockEntity end && !end.lets(side, s)) return 0;   // that end's filter turns it away
+        var onChest = com.aof.industry.filter.ChestFilter.of(level, pipe.relative(side));
+        if (onChest != null && !onChest.allows(s)) return 0;                     // so does a filter clipped on the chest
         int coming = 0;
         for (Trip t : trips) if (ItemStack.isSameItemSameTags(t.stack, s) && t.last().relative(t.out()).equals(pipe.relative(side))) coming += t.stack.getCount();
         ItemStack all = s.copyWithCount(s.getCount() + coming);

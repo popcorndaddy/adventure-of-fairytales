@@ -1,6 +1,13 @@
 {
-  "priority": 31,
+  "priority": 30,
   "tags": [
-    "forge:ores"
+    "forge:ores",
+    "forge:raw_materials",
+    "aof_industry:crushed_ores",
+    "forge:nuggets",
+    "forge:gems"
+  ],
+  "items": [
+    "minecraft:amethyst_shard"
   ]
 }

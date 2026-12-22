@@ -20,6 +20,7 @@ public final class JadePlugin implements IWailaPlugin {
     }
     @Override public void registerClient(IWailaClientRegistration r) {
         r.registerBlockComponent(Filters.INSTANCE, com.aof.industry.conveyor.ConveyorBlock.class);
+        r.registerEntityComponent(ChestFilters.INSTANCE, com.aof.industry.filter.ChestFilter.class);
         r.registerBlockComponent(Filters.INSTANCE, com.aof.industry.pipe.ItemPipeBlock.class);
         r.registerBlockComponent(Filters.INSTANCE, com.aof.industry.arm.TransferArmBlock.class);
         r.registerBlockComponent(Power.INSTANCE, com.aof.industry.machine.MachineBlock.class);
@@ -67,5 +68,17 @@ public final class JadePlugin implements IWailaPlugin {
             for (var i : f.items()) t.add(Component.literal(" ").append(f.describe(i)).withStyle(ChatFormatting.GRAY));
         }
         @Override public ResourceLocation getUid() { return new ResourceLocation("aof_industry", "item_filter"); }
+    }
+    /** A filter clipped on a chest: what it takes. */
+    enum ChestFilters implements snownee.jade.api.IEntityComponentProvider {
+        INSTANCE;
+        @Override public void appendTooltip(ITooltip t, snownee.jade.api.EntityAccessor a, IPluginConfig c) {
+            if (!(a.getEntity() instanceof com.aof.industry.filter.ChestFilter cf)) return;
+            var f = cf.filter();
+            if (f.isEmpty()) { t.add(Component.translatable("tooltip.aof_industry.filter.empty").withStyle(ChatFormatting.GRAY)); return; }
+            t.add(Component.translatable("tooltip.aof_industry.filter.allows").withStyle(ChatFormatting.GOLD));
+            for (var i : f.items()) t.add(Component.literal(" ").append(f.describe(i)).withStyle(ChatFormatting.GRAY));
+        }
+        @Override public ResourceLocation getUid() { return new ResourceLocation("aof_industry", "chest_filter"); }
     }
 }

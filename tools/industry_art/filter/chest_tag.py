@@ -32,9 +32,17 @@ def render(extra, title):
     s = Scene({'aof_industry': A + '/textures', 'minecraft': V}, 22, (420, 420), (8, 7, 8), 28, 16)
     s.model('/tmp/chest_tag.json', A + '/models'); im = s.image().convert('RGB')
     ImageDraw.Draw(im).text((10, 8), title, fill=(20, 20, 20)); return im
-ims = [render(TAG_A, 'A  Tag hanging from the latch'), render(TAG_B, 'B  Label plates on the lid')]
+def built(a, b):   # as built (ChestFilterRenderer): plates just under the lid so they stay put when it opens; two items at a time
+    pl = lambda x0, x1: box([x0, 5.2, -1.2], [x1, 9, 0.3], {"north": {"texture": "#f", "uv": [1, 1, 13, 6]}, "up": {"texture": "#f", "uv": [11, 7, 14, 8]}, "east": {"texture": "#f", "uv": [11, 8, 12, 12]}, "west": {"texture": "#f", "uv": [11, 8, 12, 12]}})
+    return [pl(2, 6.5), pl(9.5, 14)] + icons([11.75, 4.25], 7.1, -1.25, 1.4, [a, b])
+if len(sys.argv) > 4:
+    N += ['gold_ingot', 'diamond', 'oak_log']
+    ims = [render(built('iron_ingot', 'iron_sword'), 'Built: items 1 and 2'), render(built('diamond_chestplate', 'gold_ingot'), '2 seconds later: items 3 and 4')]
+else:
+    ims = [render(TAG_A, 'A  Tag hanging from the latch'), render(TAG_B, 'B  Label plates on the lid')]
 sheet = Image.new('RGB', (840, 470), (139, 139, 139)); sheet.paste(ims[0], (0, 0)); sheet.paste(ims[1], (420, 0))
 d = ImageDraw.Draw(sheet)
+if len(sys.argv) > 4: d.rectangle((250, 424, 590, 462), fill=(139, 139, 139))
 d.rectangle((250, 424, 590, 462), fill=(16, 0, 16)); d.rectangle((251, 425, 589, 461), outline=(60, 0, 140))
 d.text((258, 428), "Filter takes:", fill=(255, 170, 0)); d.text((258, 443), " Ingots (any)   Swords (any)   Chestplates (any)", fill=(170, 170, 170))
 sheet.save(OUT)

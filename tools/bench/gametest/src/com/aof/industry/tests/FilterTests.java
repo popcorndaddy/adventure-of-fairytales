@@ -105,7 +105,10 @@ public final class FilterTests {
         f = new com.aof.industry.filter.ItemFilter(); f.add(new ItemStack(Items.OAK_LOG));
         is(f.allows(new ItemStack(Items.WARPED_STEM)) && !f.allows(new ItemStack(Items.TWISTING_VINES)) && !f.allows(new ItemStack(Items.OAK_PLANKS)), "wood is wood (stems too), planks are planks, vines aren't");
         f = new com.aof.industry.filter.ItemFilter(); f.add(new ItemStack(Items.IRON_ORE));
-        is(f.allows(new ItemStack(Items.DEEPSLATE_DIAMOND_ORE)) && !f.allows(new ItemStack(Items.STONE)) && !f.allows(new ItemStack(Items.RAW_IRON)), "ores, not stone or raw ore");
+        is(f.allows(new ItemStack(Items.DEEPSLATE_DIAMOND_ORE)) && !f.allows(new ItemStack(Items.STONE)), "ores, not stone");
+        for (var o : new net.minecraft.world.item.Item[]{Items.RAW_IRON, Registry.CRUSHED_IRON.get(), Items.GOLD_NUGGET, Items.DIAMOND, Items.EMERALD, Items.AMETHYST_SHARD})
+            is(f.allows(new ItemStack(o)), "ores take raw and crushed ore, nuggets and gems: " + o);
+        is(!f.allows(new ItemStack(Items.IRON_INGOT)), "ingots are their own kind");
         h.succeed();
     }
 }

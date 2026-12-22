@@ -36,6 +36,7 @@ public final class Registry {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Industry.MODID);
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Industry.MODID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, Industry.MODID);
+    public static final DeferredRegister<net.minecraft.world.entity.EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, Industry.MODID);
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, Industry.MODID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Industry.MODID);
     public static final DeferredRegister<net.minecraft.sounds.SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, Industry.MODID);
@@ -129,6 +130,10 @@ public final class Registry {
     public static final RegistryObject<BlockEntityType<com.aof.industry.pipe.ItemPipeBlockEntity>> ITEM_PIPE_BE = BLOCK_ENTITIES.register("item_pipe",
             () -> BlockEntityType.Builder.of(com.aof.industry.pipe.ItemPipeBlockEntity::new, ITEM_PIPE.get()).build(null));
     /** Owner, 20 Dec: a clip-on plate for belts, pipe ends and the Transfer Arm; set by right-clicking, no screen. */
+    /** An Item Filter clipped onto a chest or other storage (owner, 21 Dec). */
+    public static final RegistryObject<net.minecraft.world.entity.EntityType<com.aof.industry.filter.ChestFilter>> CHEST_FILTER = ENTITIES.register("chest_filter",
+            () -> net.minecraft.world.entity.EntityType.Builder.<com.aof.industry.filter.ChestFilter>of(com.aof.industry.filter.ChestFilter::new, net.minecraft.world.entity.MobCategory.MISC)
+                    .sized(0.8f, 0.3f).fireImmune().clientTrackingRange(10).updateInterval(Integer.MAX_VALUE).build("chest_filter"));
     public static final RegistryObject<Item> ITEM_FILTER = ITEMS.register("item_filter", () -> new Item(new Item.Properties()));
     /** Owner, 20 Dec: takes from behind, gives in front, one item a swing, no power needed; look v4 approved. */
     public static final RegistryObject<Block> TRANSFER_ARM = block("transfer_arm", () -> new com.aof.industry.arm.TransferArmBlock(
@@ -256,6 +261,7 @@ public final class Registry {
         ITEMS.register(bus);
         BLOCK_ENTITIES.register(bus);
         MENUS.register(bus);
+        ENTITIES.register(bus);
         TABS.register(bus);
         RECIPE_TYPES.register(bus);
         SERIALIZERS.register(bus);
