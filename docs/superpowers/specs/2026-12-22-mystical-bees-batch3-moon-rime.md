@@ -72,8 +72,9 @@ Mystical Agriculture item ids (Soulium Dust, Soul Jar, Growth Accelerator) still
    - The Verdant set (phase 5).
 2. **Storm-fed field:** in a thunderstorm, Thriving crops near a Thunder hive grow a full stage at once, hybrid seeds
    (Honeybloom, Stormbloom, Wardlace, Crownflower) turn up three times as often, and now and then a harmless bolt (no
-   fire) leaves Storm-Charged Pollen on a crop. That pollen used on a Mystical Agriculture Growth Accelerator makes it
-   work twice as fast for a day.
+   fire) leaves pollen on a crop. That pollen used on a Mystical Agriculture Growth Accelerator makes it work twice as
+   fast for a day. (Drawing the items showed the mod already has Charged Pollen, from Thriving Stormbloom, used on the
+   Garden Post; the bolt leaves that item, which gains the Growth Accelerator use, instead of a near-copy.)
 3. **Moonlit graveyard (start of the necromancy path):** Grave and Moon hives together under a full moon give Ghost
    Comb: soul sand, Mystical Agriculture's Soulium Dust and Ectoplasm. Ectoplasm:
    - poured on a Mystical Agriculture Soul Jar, adds souls to it (a little), so bees help fill mob-essence seeds;
