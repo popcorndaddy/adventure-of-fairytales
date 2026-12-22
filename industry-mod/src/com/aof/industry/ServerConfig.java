@@ -37,6 +37,8 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.IntValue ASSEMBLER_RANGE, ASSEMBLER_SAVED;
     public static final ForgeConfigSpec.IntValue SORTER_PACE, SORTER_LOT, SORTER_REACH;
     public static final ForgeConfigSpec.DoubleValue RECLAIM_SHARE, RECLAIM_XP, RECLAIM_WORN;
+    public static final ForgeConfigSpec.BooleanValue VAT_MIXING, VAT_COOKING, VAT_BREWING, VAT_DYEING, VAT_DROP_IN;
+    public static final ForgeConfigSpec.IntValue VAT_TANK, VAT_BREW_TICKS, VAT_DYE_TICKS;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -53,6 +55,24 @@ public final class ServerConfig {
                 .defineInRange("experience", 0.5, 0.0, 2.0);
         RECLAIM_WORN = b.comment("Below this much durability an item is badly worn: socketed gems come back one rarity lower (with a warning first).")
                 .defineInRange("wornBelow", 0.25, 0.0, 1.0);
+        b.pop();
+        b.push("mixing_vat");
+        VAT_MIXING = b.comment("The Mixing Vat runs Create's mixing recipes (when Create is installed), at Create's own cost and yield.")
+                .define("createMixing", true);
+        VAT_COOKING = b.comment("The Mixing Vat runs Farmer's Delight's cooking pot recipes (when it is installed), at the pot's own cost and yield.")
+                .define("cookingPot", true);
+        VAT_BREWING = b.comment("The Mixing Vat brews potions, at a brewing stand's cost: one ingredient for up to three bottles, one blaze powder for 20 brews.")
+                .define("brewing", true);
+        VAT_DYEING = b.comment("The Mixing Vat dyes things in water, at vanilla's cost (one dye for what one crafting recipe dyes).")
+                .define("dyeing", true);
+        VAT_DROP_IN = b.comment("Items dropped into the Mixing Vat go in, as well as items put in by hand or by pipe.")
+                .define("dropItemsIn", true);
+        VAT_TANK = b.comment("How much liquid the Mixing Vat holds, in millibuckets (1000 = one bucket = three potions).")
+                .defineInRange("capacity", 4000, 1000, 64000);
+        VAT_BREW_TICKS = b.comment("Ticks one brew takes (a brewing stand takes 400).")
+                .defineInRange("brewTicks", 400, 20, 2400);
+        VAT_DYE_TICKS = b.comment("Ticks one lot of dyeing takes (all it can dye at once).")
+                .defineInRange("dyeTicks", 60, 10, 1200);
         b.pop();
         b.push("sorting_station");
         SORTER_PACE = b.comment("Ticks between the Sorting Station sending one lot (20 ticks = 1 second).")

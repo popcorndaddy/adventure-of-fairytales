@@ -25,7 +25,7 @@ SURFACE = {'stand': (13.75 + V.STAND, 15.3 + V.STAND), 'hang': (13.75 + V.HANG, 
 def model(els):
     tex = {"a": "aof_industry:block/mixing_vat", "particle": "aof_industry:block/mixing_vat"}
     if any(f['texture'] == '#fire' for e in els for f in e['faces'].values()): tex["fire"] = "minecraft:block/campfire_fire"
-    return {"textures": tex, "elements": els}
+    return {"render_type": "minecraft:cutout", "textures": tex, "elements": els}
 
 def check(name, m):
     for e in m['elements']:

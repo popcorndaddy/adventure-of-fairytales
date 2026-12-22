@@ -299,5 +299,20 @@
   "message.aof_industry.reclaimer.busy": "The hammer is still working",
   "message.aof_industry.reclaimer.nothing": "There's nothing to get back from that",
   "message.aof_industry.reclaimer.worn": "This is badly worn: its gems will come back one rarity lower. Offer it again to go ahead.",
-  "jei.aof_industry.info.reclaimer": "Takes gear apart. Right-click it with a tool, weapon or piece of armour to lay it on the anvil; the hammer gets up by itself, taps it apart, and what's left pops out onto the ground in front.\n\nYou get back about three quarters of what it was crafted from, less the more worn it is. Netherite gear gives back its netherite ingot and the diamond gear under it, taken apart in turn. Enchantments come back as experience. Apotheosis gear also gives some of its rarity's salvage material, and every socketed gem comes back. Below a quarter durability, gems come back one rarity lower; it warns you first."
+  "jei.aof_industry.info.reclaimer": "Takes gear apart. Right-click it with a tool, weapon or piece of armour to lay it on the anvil; the hammer gets up by itself, taps it apart, and what's left pops out onto the ground in front.\n\nYou get back about three quarters of what it was crafted from, less the more worn it is. Netherite gear gives back its netherite ingot and the diamond gear under it, taken apart in turn. Enchantments come back as experience. Apotheosis gear also gives some of its rarity's salvage material, and every socketed gem comes back. Below a quarter durability, gems come back one rarity lower; it warns you first.",
+  "block.aof_industry.mixing_vat": "Mixing Vat",
+  "message.aof_industry.vat.empty": "The vat is empty. Put in ingredients, and water or another liquid if the recipe needs it",
+  "message.aof_industry.vat.nothing": "Nothing in the vat makes anything yet",
+  "message.aof_industry.vat.working": "Making %s",
+  "message.aof_industry.vat.needs_heat": "This needs heat: set the vat on a lit campfire, fire, lava, magma or a lit hearth",
+  "message.aof_industry.vat.needs_fuel": "Brewing needs blaze powder, as a brewing stand does",
+  "message.aof_industry.vat.more": "Not enough of the ingredient for every bottle: each one brews up to three",
+  "message.aof_industry.vat.full": "The vat is full. Take out what's finished to make room",
+  "message.aof_industry.vat.serve": "Use a %s to serve it",
+  "message.aof_industry.vat.potion_first": "Take the potion out with bottles before adding another liquid",
+  "message.aof_industry.vat.liquid_first": "Empty the liquid before pouring in a potion",
+  "message.aof_industry.vat.other_potion": "The vat already holds a different potion",
+  "message.aof_industry.vat.other_liquid": "The vat already holds a different liquid",
+  "message.aof_industry.vat.no_metal": "The vat doesn't melt metal: use a smeltery or the Alloy Crucible",
+  "jei.aof_industry.info.mixing_vat": "A cauldron that mixes, cooks, brews and dyes, at the same cost as the machine each recipe comes from. No screen: right-click it with ingredients or drop them in, pour liquids in with buckets or bottles, and it starts by itself when the contents make something. An empty hand takes out finished items; a bottle, bowl or bucket takes potions, meals or liquid. Sneak with an empty hand to take back the last thing you put in. Pipes can fill it and empty it.\n\nIt has no fire of its own. Recipes that need heat (Create's heated mixing, Farmer's Delight cooking) need a heat source under it: a lit campfire, fire, lava, magma or a lit hearth. Set it on a campfire and it sits down onto the logs; put a chain above it and it hangs from its handle.\n\nBrewing: a bucket of water is three bottles. One ingredient brews up to three bottles and one blaze powder lasts 20 brews, as in a brewing stand. Dyeing needs water in the vat, which it doesn't use up. It never melts or alloys metal."
 }

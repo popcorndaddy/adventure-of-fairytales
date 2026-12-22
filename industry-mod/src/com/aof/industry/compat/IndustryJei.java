@@ -83,6 +83,7 @@ public final class IndustryJei implements IModPlugin {
         info(r, Registry.STORAGE_BRIDGE.get(), "jei.aof_industry.info.storage_bridge");
         info(r, Registry.SORTING_STATION.get(), "jei.aof_industry.info.sorting_station");
         info(r, Registry.RECLAIMER.get(), "jei.aof_industry.info.reclaimer");
+        info(r, Registry.MIXING_VAT.get(), "jei.aof_industry.info.mixing_vat");
         info(r, Registry.ITEM_PIPE.get(), "jei.aof_industry.info.item_pipe");
         info(r, Registry.EMBER_BOILER.get(), "jei.aof_industry.info.boiler");
         info(r, Registry.HEAT_PIPE.get(), "jei.aof_industry.info.heat_pipe");
@@ -194,6 +195,11 @@ public final class IndustryJei implements IModPlugin {
         r.addRecipeCatalyst(new ItemStack(Registry.SIFTING_TABLE.get()), BRUSHING);
         r.addRecipeCatalyst(new ItemStack(Registry.ARTIFICERS_HAMMER.get()), HAMMERING);
         for (ItemLike s : smelters()) r.addRecipeCatalyst(new ItemStack(s), RecipeTypes.SMELTING);
+        // the Mixing Vat runs these at their own cost: show it beside them (Create's and Farmer's Delight's types only when installed)
+        ItemStack vat = new ItemStack(Registry.MIXING_VAT.get());
+        r.addRecipeCatalyst(vat, RecipeTypes.BREWING);
+        for (String id : new String[]{"create:mixing", "farmersdelight:cooking"})
+            r.getJeiHelpers().getRecipeType(new ResourceLocation(id)).ifPresent(t -> r.addRecipeCatalyst(vat, t));
     }
 
     /** Three inputs on the left, the shape plate (if any) above the arrow, the result on the right, the time under it. */

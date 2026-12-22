@@ -168,6 +168,11 @@ public final class Registry {
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0f, 1200f).sound(SoundType.ANVIL).requiresCorrectToolForDrops().noOcclusion()));
     public static final RegistryObject<BlockEntityType<com.aof.industry.reclaim.ReclaimerBlockEntity>> RECLAIMER_BE = BLOCK_ENTITIES.register("reclaimer",
             () -> BlockEntityType.Builder.of(com.aof.industry.reclaim.ReclaimerBlockEntity::new, RECLAIMER.get()).build(null));
+    /** The Mixing Vat (owner, 21 Dec): a witch's cauldron that runs other machines' mixing, cooking, brewing and dyeing. */
+    public static final RegistryObject<Block> MIXING_VAT = block("mixing_vat", () -> new com.aof.industry.vat.MixingVatBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0f, 6.0f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.vat.MixingVatBlockEntity>> MIXING_VAT_BE = BLOCK_ENTITIES.register("mixing_vat",
+            () -> BlockEntityType.Builder.of(com.aof.industry.vat.MixingVatBlockEntity::new, MIXING_VAT.get()).build(null));
     public static final RegistryObject<Block> ARTIFICERS_ANVIL = block("artificers_anvil", () -> new com.aof.industry.anvil.ArtificersAnvilBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0f, 1200f).sound(SoundType.ANVIL)
                     .requiresCorrectToolForDrops().noOcclusion().lightLevel(s -> 4)));
@@ -182,6 +187,9 @@ public final class Registry {
             () -> new net.minecraft.core.particles.SimpleParticleType(false) {});
     /** The Assembler's stacks: a slow green-grey smoke (vanilla's own smoke sprites, tinted). */
     public static final RegistryObject<net.minecraft.core.particles.SimpleParticleType> RUNE_SMOKE = PARTICLES.register("rune_smoke",
+            () -> new net.minecraft.core.particles.SimpleParticleType(false) {});
+    /** The Mixing Vat's smoke: vanilla's smoke sprites, tinted on the client to what the vat is making. */
+    public static final RegistryObject<net.minecraft.core.particles.SimpleParticleType> VAT_SMOKE = PARTICLES.register("vat_smoke",
             () -> new net.minecraft.core.particles.SimpleParticleType(false) {});
 
 
@@ -242,6 +250,9 @@ public final class Registry {
     public static final RegistryObject<RecipeType<com.aof.industry.ore.SiftingFinds>> SIFTING_FINDS = RECIPE_TYPES.register("sifting_finds",
             () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "sifting_finds")));
     public static final RegistryObject<RecipeSerializer<com.aof.industry.ore.SiftingFinds>> SIFTING_FINDS_SERIALIZER = SERIALIZERS.register("sifting_finds", com.aof.industry.ore.SiftingFinds.Serializer::new);
+    public static final RegistryObject<RecipeType<com.aof.industry.vat.VatRecipe>> VAT_MIXING = RECIPE_TYPES.register("vat_mixing",
+            () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "vat_mixing")));
+    public static final RegistryObject<RecipeSerializer<com.aof.industry.vat.VatRecipe>> VAT_MIXING_SERIALIZER = SERIALIZERS.register("vat_mixing", com.aof.industry.vat.VatRecipe.Serializer::new);
 
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.aof_industry"))

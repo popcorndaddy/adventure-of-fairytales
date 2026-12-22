@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "#forge:molten_iron",
+      "required": false
+    },
+    {
+      "id": "#forge:molten_gold",
+      "required": false
+    },
+    {
+      "id": "#forge:molten_copper",
+      "required": false
+    },
+    {
+      "id": "#tconstruct:molten_metals",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+-d
+/tmp/tmp.tdkwjBPfjL
+-proc:none
+src/com/aof/industry/vat/MixingVatBlock.java
+src/com/aof/industry/vat/MixingVatBlockEntity.java
+src/com/aof/industry/vat/VatMotion.java
+src/com/aof/industry/vat/VatRecipe.java
+src/com/aof/industry/vat/VatRecipes.java
+src/com/aof/industry/vat/VatRules.java
+src/com/aof/industry/client/MixingVatRenderer.java
+src/com/aof/industry/client/VatSmokeParticle.java
