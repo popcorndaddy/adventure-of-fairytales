@@ -79,6 +79,10 @@ minutes if left alone.
    (Rime keeps batch 1's nest, pollen, powder snow job and look; the new Frost Bee gets deeper icy colours; Frost Bloom
    serves both; Jack Frost stays a wild bee and stays himself if he becomes a Frost Bee) had no objection.
 2. Relationships and their fixes.
+   **Answer (22 Dec):** "make it 5 blocks apart for options 5 and 6, and i wish they were slightly hostile to each other
+   if they dont get along as well, not just work slower." So Cinder or Ember against Rime or Frost, and Grave against
+   living bees, are within 5 blocks (not 8), and bees that don't get along also show it when they meet; how hostile is
+   asked next.
 3. Rare combinations and their two new items (Mist Pollen, Ghost Comb).
 4. Swarms.
 5. Comfort's third level, "Unhappy": the bible names it but never says what it does. Leave it out (Content, Eased,
