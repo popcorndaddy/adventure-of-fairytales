@@ -36,6 +36,7 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.DoubleValue STILL_WATER;
     public static final ForgeConfigSpec.IntValue ASSEMBLER_RANGE, ASSEMBLER_SAVED;
     public static final ForgeConfigSpec.IntValue SORTER_PACE, SORTER_LOT, SORTER_REACH;
+    public static final ForgeConfigSpec.DoubleValue RECLAIM_SHARE, RECLAIM_XP, RECLAIM_WORN;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -44,6 +45,14 @@ public final class ServerConfig {
                 .defineInRange("storageRange", 16, 1, 64);
         ASSEMBLER_SAVED = b.comment("How many recipes each Assembler can save.")
                 .defineInRange("savedRecipes", 20, 0, 64);
+        b.pop();
+        b.push("reclaimer");
+        RECLAIM_SHARE = b.comment("Share of an item's crafting materials the Reclaimer gives back at full health (less as it wears).")
+                .defineInRange("materials", 0.75, 0.0, 1.0);
+        RECLAIM_XP = b.comment("Share of what its enchantments cost that comes back as experience.")
+                .defineInRange("experience", 0.5, 0.0, 2.0);
+        RECLAIM_WORN = b.comment("Below this much durability an item is badly worn: socketed gems come back one rarity lower (with a warning first).")
+                .defineInRange("wornBelow", 0.25, 0.0, 1.0);
         b.pop();
         b.push("sorting_station");
         SORTER_PACE = b.comment("Ticks between the Sorting Station sending one lot (20 ticks = 1 second).")
