@@ -337,6 +337,11 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
   expects the move to the late game (the Rune Core network) soon after.
 - **Mixing Vat:** "super cool, enormous potential across many mods": mixes solids and liquids, and should tie into the pack's
   mods (cooking, alchemy, dyes, molten metal and so on). Design to be proposed.
+- **Mixing Vat rules (owner, 21 Dec 20:46):** it runs other machines' recipes (Create mixing, Farmer's Delight cooking pot,
+  potions, dyeing, our own) at exactly their own cost and yield: 8 potions take the ingredients a brewing stand would use for
+  8 (3 batches of up to 3), dyeing takes the dye vanilla takes, and so on; it never makes another machine obsolete. No metal
+  alloying or melting (that's Tinkers' smeltery and our Crucible): limits on what may go in, a deny list in data. Fun and
+  multi-purpose. The smoke or steam matches what it's making (pink dye, pink smoke; a potion's colour; plain steam for food).
 - **Reclaimer:** breaks crafted gear and parts back into some of their materials, balanced. Enchantments come back as some
   experience; affixes and socketed gems come back too; heavily damaged items degrade a gem one step, with a warning first.
 
