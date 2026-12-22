@@ -54,28 +54,48 @@ for k in range(10):                                                             
     a = k * 2 * math.pi / 10
     BODY.append(el((14.2, 4.5 + 3 * math.sin(a) - 1, 8 + 3 * math.cos(a) - 1), (15.8, 4.5 + 3 * math.sin(a) + 1, 8 + 3 * math.cos(a) + 1), 'stone'))
 
-TOP = 13.02
+TOP = 13.0
+def voxels(name, cx, cy, cz, px=0.45, flat=True, tilt=0):
+    """An item drawn as Minecraft draws a held or dropped item: its picture, one pixel thick. flat: lying on its back."""
+    img = Image.open(f"{V}/item/{name}.png").convert('RGBA'); out = []
+    for v in range(16):
+        for u in range(16):
+            if img.getpixel((u, v))[3] < 128: continue
+            x0 = cx + (u - 8) * px
+            if flat: lo, hi = (x0, cy, cz + (v - 8) * px), (x0 + px, cy + px, cz + (v - 7) * px)
+            else: lo, hi = (x0, cy + (7 - v) * px, cz), (x0 + px, cy + (8 - v) * px, cz + px)
+            e = {"from": list(lo), "to": list(hi), "faces": {f: {"texture": "#minecraft_item_" + name, "uv": [u, v, u + 1, v + 1]} for f in FACES}}
+            if tilt: e["rotation"] = {"origin": [cx, cy, cz], "axis": "x", "angle": tilt}
+            out.append(e)
+    return out
+ITEM_Z = 6.0; ARM = 10.5; HEAD = 3.0          # the item's centre; grip to head centre; half the head's height
 def hammer_pose(f):
-    """Where the hammer's head is (x, y, z) and how far it tips back (degrees), by beat."""
-    idle = (8, 21 + 0.6 * math.sin(f / 6), 14.5, 10)
-    over = lambda h, tip: (8, TOP + 1.5 + h, 8, tip)
-    keys = [(0, idle), (10, idle), (20, over(6, -35)), (23, over(0, 5)), (26, over(2.5, -8)), (30, over(7, -40)),
-            (33, over(0, 8)), (36, over(4, -15)), (44, over(11, -70)), (46, over(0, 12)), (50, over(3.5, -10)),
-            (62, (8, 21, 14.5, 10)), (80, idle)]
-    eases = {20: eio, 23: ein, 26: eout, 30: eio, 33: ein, 36: eout, 44: eio, 46: ein, 50: eout, 62: eio, 80: eio, 10: eio}
+    """The grip (where an unseen hand would hold it: x, y, z) and the swing angle: 0 = handle level, head straight down;
+    negative = head raised up and over toward the grip. Resting: face-down on the back of the anvil."""
+    rest = (8, TOP + HEAD, 11 + ARM, 0)
+    def at(lift, ang):                                         # grip placed so that at angle 0 the face lands on the item
+        return (8, TOP + 0.9 + HEAD + lift, ITEM_Z + ARM, ang)
+    keys = [(0, rest), (12, rest), (16, (8, TOP + HEAD + 1.2, 11 + ARM, -8)),      # it stirs: lifts off a little, tips
+            (26, at(0, -85)),                                                       # floats over and winds up
+            (30, at(0, 0)), (33, at(0, -22)),                                       # tap 1, bounce
+            (38, at(0, -95)), (41, at(0, 0)), (44, at(0, -18)),                     # tap 2, harder, bounce
+            (52, at(1.5, -125)), (55, at(1.5, -125)),                               # the big wind-up, a held beat
+            (58, at(0, 0)), (61, at(0, -30)),                                       # the last blow: it breaks
+            (72, (8, TOP + HEAD + 2, 11 + ARM, -15)), (78, rest), (90, rest)]       # floats back and sets down
+    eases = {16: eout, 26: eio, 30: ein, 33: eout, 38: eio, 41: ein, 44: eout, 52: eio, 55: eio, 58: ein, 61: eout, 72: eio, 78: eio, 90: eio}
     for (a, pa), (b, pb) in zip(keys, keys[1:]):
         if a <= f <= b:
-            t = (eases.get(b, eio))(seg(f, a, b))
-            if f >= 40 and f < 44: t = eio(seg(f, a, b))
+            t = eases.get(b, eio)(seg(f, a, b))
             return tuple(lerp(x, y, t) for x, y in zip(pa, pb))
-    return idle
+    return rest
 def hammer(f):
-    x, y, z, tip = hammer_pose(f)
-    rot = {"origin": [x, y, z], "axis": "x", "angle": max(-45, min(45, tip))}
-    return [el((x - 3.5, y - 1.5, z - 1.5), (x + 3.5, y + 1.5, z + 1.5), 'iron', rot),             # head
-            el((x - 3.8, y - 1.6, z - 1.6), (x - 3.4, y + 1.6, z + 1.6), 'brass', rot),            # brass rings at both faces
-            el((x + 3.4, y - 1.6, z - 1.6), (x + 3.8, y + 1.6, z + 1.6), 'brass', rot),
-            el((x - 0.6, y - 0.6, z + 1.5), (x + 0.6, y + 0.6, z + 10), 'wood', rot)]               # handle, toward the back
+    x, y, z, ang = hammer_pose(f)
+    rot = {"origin": [x, y, z], "axis": "x", "angle": -ang}          # the renderer turns the other way round x
+    hz = z - ARM                                               # head centre at angle 0
+    return [el((x - 1.6, y - HEAD, hz - 1.6), (x + 1.6, y + HEAD, hz + 1.6), 'iron', rot),        # head, upright
+            el((x - 1.8, y - HEAD - 0.01, hz - 1.8), (x + 1.8, y - HEAD + 0.7, hz + 1.8), 'brass', rot),   # striking face band
+            el((x - 1.8, y + HEAD - 0.7, hz - 1.8), (x + 1.8, y + HEAD + 0.01, hz + 1.8), 'brass', rot),
+            el((x - 0.6, y - 0.6, hz + 1.6), (x + 0.6, y + 0.6, z + 1), 'wood', rot)]                # handle back to the grip
 
 ITEM = 'iron_pickaxe'
 SHARDS = [(-2, 0, -1.5, 'a'), (1.8, 0, -1, 'b'), (-1, 0, 2, 'c'), (2, 0, 1.6, 'd'), (0, 0, 0, 'e'), (-2.4, 0, 0.6, 'f')]
@@ -91,43 +111,43 @@ def frame(f):
     els = BODY + hammer(f)
     tex = {"a": "aof_industry:block/assembler_medieval", "minecraft_item_" + ITEM: "minecraft:item/" + ITEM, "tmp_orb": "tmp:orb",
            "minecraft_item_iron_ingot": "minecraft:item/iron_ingot", "minecraft_item_stick": "minecraft:item/stick", "aof_industry_block_assembler_spark": "aof_industry:block/assembler_spark"}
-    if f < 46:                                                                                  # the item, lying on the anvil
+    if f < 58:                                                                                  # the item, lying on the anvil
         jump = 0
-        for c, k in ((23, 0.8), (33, 1.3), (46, 0)):
+        for c, k in ((30, 0.7), (41, 1.1)):
             if c <= f < c + 4: jump = k * math.sin(math.pi * (f - c) / 4)
-        shake = 0.35 * math.sin(f * 3.1) if 33 <= f < 46 else 0
-        els.append(el((8 - 3.6 + shake, TOP + jump, 8 - 3.6), (8 + 3.6 + shake, TOP + jump + 0.01, 8 + 3.6), {'up': 'minecraft:item/' + ITEM}))
+        shake = 0.3 * math.sin(f * 3.1) if 41 <= f < 47 else 0
+        els += voxels(ITEM, 8 + shake, TOP + 0.6 + jump, ITEM_Z, tilt=-22.5)       # propped on its head, so its thickness shows
     else:                                                                                       # shards of it, flying and falling
-        t = (f - 46) / 10.0
+        t = (f - 58) / 10.0
         if t < 1:
             for i, (sx, _, sz, _) in enumerate(SHARDS):
-                x, y, z = 8 + sx * (1 + 3 * t), TOP + 2 + 5 * t - 9 * t * t, 8 + sz * (1 + 3 * t)
+                x, y, z = 8 + sx * (1 + 3 * t), TOP + 1 + 5 * t - 9 * t * t, ITEM_Z + sz * (1 + 3 * t)
                 k = 1.1 * (1 - 0.5 * t)
                 u0, v0 = (i % 3) * 5, (i // 3) * 6
                 e = el((x - k, y - k, z), (x + k, y + k, z + .01), {'north': 'minecraft:item/' + ITEM, 'south': 'minecraft:item/' + ITEM})
                 for fc in e["faces"].values(): fc["uv"] = [u0, v0 + 3, u0 + 5, v0 + 8]
                 els.append(e)
-    if f >= 47:                                                                                 # what's left pops out
+    if f >= 59:                                                                                 # what's left pops out
         for i, (n, dx, dz) in enumerate(DROPS):
-            t = clamp((f - 47 - 2 * i) / 12)
-            if f - 47 - 2 * i < 0: continue
-            x, y, z = ballistic(t, dx, dz, 6, 1.5)
-            els.append(el((8 + x - 2, y, 8 + z - 2), (8 + x + 2, y + 4, 8 + z - 1.99), {'north': 'minecraft:item/' + n, 'south': 'minecraft:item/' + n}))
+            t = clamp((f - 59 - 2 * i) / 12)
+            if f - 59 - 2 * i < 0: continue
+            x, y, z = ballistic(t, dx, dz, 6, 0.2)
+            els += voxels(n, 8 + x, y, ITEM_Z + z, 0.3, flat=t >= 1)
         for i, (dx, dz, k) in enumerate(ORBS):
-            t = clamp((f - 47 - i) / 11)
-            if f - 47 - i < 0: continue
+            t = clamp((f - 59 - i) / 11)
+            if f - 59 - i < 0: continue
             x, y, z = ballistic(t, dx, dz, 8, 2.5)
-            y += 0.6 * math.sin(f / 3 + i) * clamp((f - 58) / 4)
+            y += 0.6 * math.sin(f / 3 + i) * clamp((f - 70) / 4)
             kk = k * (0.85 + 0.15 * math.sin(f * 0.9 + i))
-            els.append(el((8 + x - kk, y - kk, 8 + z), (8 + x + kk, y + kk, 8 + z + .01), {'north': 'tmp:orb'}))
-    for c, n in ((23, 3), (33, 5), (46, 8)):                                                    # sparks at each blow
+            els.append(el((8 + x - kk, y - kk, ITEM_Z + z), (8 + x + kk, y + kk, ITEM_Z + z + .01), {'north': 'tmp:orb'}))
+    for c, n in ((30, 3), (41, 5), (58, 8)):                                                    # sparks at each blow
         if c <= f < c + 5:
             t = (f - c) / 5
             for i in range(n):
                 a = i * 2 * math.pi / n + c
                 r = 2 + 6 * eout(t); x, y = 8 + r * math.cos(a), TOP + 1 + 3 * math.sin(a) ** 2 * (1 - t) + 2 * t
                 k = 0.9 * (1 - t)
-                els.append(el((x - k, y - k, 4), (x + k, y + k, 4.01), {'north': 'aof_industry:block/assembler_spark'}))
+                els.append(el((x - k, y - k, ITEM_Z - 3), (x + k, y + k, ITEM_Z - 2.99), {'north': 'aof_industry:block/assembler_spark'}))
     for e in els:
         for fc in e["faces"].values():
             tx = fc["texture"][1:]
@@ -142,18 +162,16 @@ def frame(f):
             elif ns == 'tmp': tex2[k] = 'tmp:' + path
             else: tex2[k] = 'aof_industry:' + path.replace('block_', 'block/', 1)
     json.dump({"textures": tex2, "elements": els}, open('/tmp/rc_frame.json', 'w'))
-    s = Scene({'aof_industry': A + '/textures', 'minecraft': V, 'tmp': TMP + '/textures'}, 12, (520, 480), (8, 12, 8), 30, 22)
+    s = Scene({'aof_industry': A + '/textures', 'minecraft': V, 'tmp': TMP + '/textures'}, 12, (520, 480), (8, 13, 9), 30, 22)
     s.model('/tmp/rc_frame.json', A + '/models')
     out = s.image().convert('RGB')
-    # the hammer's soft violet glow: it moves by magic
-    x, y, z, _ = hammer_pose(f)
     return out
 
 if __name__ == '__main__':
-    frames = [frame(f) for f in range(80)]
+    frames = [frame(f) for f in range(90)]
     pal = frames[50].quantize(colors=255, method=Image.Quantize.MEDIANCUT)
     q = [fr.quantize(palette=pal, dither=Image.Dither.NONE) for fr in frames]
     q[0].save(OUT, save_all=True, append_images=q[1:], duration=67, loop=0, disposal=1)
     sheet = Image.new('RGB', (4 * 260, 2 * 240))
-    for i, f in enumerate([5, 19, 23, 32, 43, 46, 52, 70]): sheet.paste(frames[f].resize((260, 240)), ((i % 4) * 260, (i // 4) * 240))
+    for i, f in enumerate([5, 26, 30, 38, 53, 58, 64, 80]): sheet.paste(frames[f].resize((260, 240)), ((i % 4) * 260, (i // 4) * 240))
     sheet.save(OUT.replace('.gif', '_sheet.png'))
