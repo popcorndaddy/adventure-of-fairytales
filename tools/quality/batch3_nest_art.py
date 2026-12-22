@@ -24,7 +24,8 @@ import meadow_nest_art as mn  # noqa: E402
 from batch2_nest_art import _rows  # noqa: E402
 from pix import draw  # noqa: E402
 
-MOON_PAL = {"a": "#f4f2f6", "b": "#dedbe3", "c": "#c6c2cd", "d": "#aaa5b3", "e": "#8c8697", "f": "#6e687a",
+# layers tinted moonbeam lilac, the Moon Bee's body (owner, 22 Dec: "can you make it a little more purple")
+MOON_PAL = {"a": "#efe8fa", "b": "#dcd0f0", "c": "#c5b5e3", "d": "#a995cf", "e": "#8c76b6", "f": "#6c5796",
             "G": "#c99cf2", "g": "#8a5ec7",                      # amethyst buds in the seams
             "P": "#a874dc", "Q": "#6b42a3", "y": "#f2e3ff",      # amethyst cells: crystal, its shade, a glint
             "p": "#d9c4f5", "o": "#9d7ad0",
@@ -32,8 +33,8 @@ MOON_PAL = {"a": "#f4f2f6", "b": "#dedbe3", "c": "#c6c2cd", "d": "#aaa5b3", "e":
             "h": "#3a2c4c", "H": "#1e1630",                      # entrance holes
             "w": "#5a5d68", "v": "#4a4d57", "k": "#3b3d46"}      # smooth basalt base, as a geode's shell
 MOON_SIDE = _rows(mn.SIDE, None, {
-    3: "effGfeeeffeegeff",
-    7: "fffeegefffffGfff",
+    3: "effGfeegffeeGegf",
+    7: "fGfeegefffGffgff",
     8: "ccPcbcopcbccPcbc",
     9: "cPyPgcpyPgcPyPgc",
     10: "ddQdgddQdgddQdgd"})
