@@ -17,7 +17,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 
-/** Owner, 20 Dec: the Transfer Arm takes from behind and gives in front, one item a swing, no power. */
+/** Owner, 20 Dec: the Transfer Arm takes from behind and gives in front, no power. 22 Dec: up to 16 of one item a swing. */
 public final class ArmTests {
     private ArmTests() {}
     private static void is(boolean ok, String what) { if (!ok) throw new GameTestAssertException(what); }
@@ -31,10 +31,22 @@ public final class ArmTests {
     }
 
     @InGame(ticks = 320)
-    public static void oneItemASwingBehindToFront(GameTestHelper h) {
-        var from = chest(h, BEHIND, new ItemStack(Items.APPLE, 5)); var to = chest(h, FRONT); arm(h);
-        h.runAfterDelay(60, () -> is(to.countItem(Items.APPLE) <= 1, "one swing takes about 2 seconds, so at most one item yet: " + to.countItem(Items.APPLE)));
-        h.runAfterDelay(300, () -> { is(to.countItem(Items.APPLE) == 5 && from.countItem(Items.APPLE) == 0, "5 apples should have moved: " + to.countItem(Items.APPLE)); h.succeed(); });
+    public static void aHandfulASwingBehindToFront(GameTestHelper h) {
+        var from = chest(h, BEHIND, new ItemStack(Items.APPLE, 40)); var to = chest(h, FRONT); arm(h);
+        h.runAfterDelay(60, () -> is(to.countItem(Items.APPLE) == 0 || to.countItem(Items.APPLE) == 16, "16 at a time: " + to.countItem(Items.APPLE)));
+        h.runAfterDelay(300, () -> { is(to.countItem(Items.APPLE) == 40 && from.countItem(Items.APPLE) == 0, "40 apples in three swings: " + to.countItem(Items.APPLE)); h.succeed(); });
+    }
+
+    @InGame(ticks = 160)
+    public static void itCarriesOnlyWhatFitsInFront(GameTestHelper h) {
+        var from = chest(h, BEHIND, new ItemStack(Items.APPLE, 20)); var to = chest(h, FRONT); var a = arm(h);
+        for (int i = 1; i < 27; i++) to.setItem(i, new ItemStack(Items.DIRT, 64));
+        to.setItem(0, new ItemStack(Items.APPLE, 59));
+        h.runAfterDelay(140, () -> {
+            is(to.countItem(Items.APPLE) == 64 && from.countItem(Items.APPLE) == 15, "only the 5 that fit: " + to.countItem(Items.APPLE) + " / " + from.countItem(Items.APPLE));
+            is(a.held().isEmpty() && h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(FRONT)).inflate(1)).isEmpty(), "nothing held or dropped");
+            h.succeed();
+        });
     }
 
     @InGame(ticks = 260)

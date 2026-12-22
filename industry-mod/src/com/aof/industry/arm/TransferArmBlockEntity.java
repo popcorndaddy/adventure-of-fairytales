@@ -22,9 +22,10 @@ import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemHandlerHelper;
 
 /**
- * One swing moves one item: it starts only when the block behind has something the filter allows and the block in front can take
- * it, grips it at {@link ArmMotion#GRIP} and lets go at {@link ArmMotion#RELEASE}. If the front fills up meanwhile it waits, holding
- * the item over it. With nothing in front but open air it sets the item down there. Both sides run the same clock; the server
+ * One swing moves up to {@code transfer_arm.carry} of one item (16; owner, 22 Dec: one at a time was slower than a hopper): it
+ * starts only when the block behind has something the filter allows and the block in front can take it, grips at
+ * {@link ArmMotion#GRIP} as many as the front has room for, and lets go at {@link ArmMotion#RELEASE}. If the front fills up
+ * meanwhile it waits, holding them over it until they all fit. With nothing in front but open air it sets the item down there. Both sides run the same clock; the server
  * only speaks when something changes (a swing starts, an item is taken or let go, it waits).
  */
 public class TransferArmBlockEntity extends BlockEntity {
@@ -60,7 +61,7 @@ public class TransferArmBlockEntity extends BlockEntity {
             tick = 0; sync(); return;
         }
         if (tick == ArmMotion.WAIT && !held.isEmpty()) {
-            boolean room = put(held, true).getCount() < held.getCount();
+            boolean room = put(held, true).isEmpty();
             if (!room) { if (!waiting) { waiting = true; sync(); } return; }
             if (waiting) { waiting = false; sync(); }
         }
@@ -74,13 +75,16 @@ public class TransferArmBlockEntity extends BlockEntity {
         BlockEntity be = level.getBlockEntity(worldPosition.relative(d));
         return be == null ? null : PipeAccess.of(be, d.getOpposite());
     }
-    /** One item from behind that the filter allows and the front can take (simulate: just look). */
+    /** A handful of one item from behind that the filter allows, as many as the front can take (simulate: just look). */
     private ItemStack find(boolean simulate) {
         IItemHandler from = behind(); if (from == null) return ItemStack.EMPTY;
+        int carry = com.aof.industry.ServerConfig.ARM_CARRY.get();
         for (int i = 0; i < from.getSlots(); i++) {
-            ItemStack s = from.extractItem(i, 1, true);
-            if (s.isEmpty() || filter != null && !filter.allows(s) || put(s, true).getCount() >= s.getCount()) continue;
-            return simulate ? s : from.extractItem(i, 1, false);
+            ItemStack s = from.extractItem(i, carry, true);
+            if (s.isEmpty() || filter != null && !filter.allows(s)) continue;
+            int fits = s.getCount() - put(s, true).getCount();
+            if (fits <= 0) continue;
+            return simulate ? s.copyWithCount(fits) : from.extractItem(i, fits, false);
         }
         return ItemStack.EMPTY;
     }
