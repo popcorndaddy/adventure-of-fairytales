@@ -93,22 +93,23 @@ def grave():
             "top": draw(GRAVE_TOP, GRAVE_PAL), "bottom": draw(bottom, GRAVE_PAL)}
 
 
-# ---------------------------------------------------------------- Echo Nest
+# ---------------------------------------------------------------- Echo Nest (rows 3, 7 and 11 are a bee nest's layer seams;
+# owner, 22 Dec: "add the hive stripes to the echo one")
 ECHO_PAL = {"1": "#1f4a56", "2": "#163a45", "3": "#102d36", "4": "#0b2129", "5": "#06161c",
             "c": "#1fbdb4", "C": "#4fe3d6", "W": "#c9fff8", "p": "#cfd9c0", "P": "#a8b39a", "h": "#010406"}
 ECHO_SIDE = [
     "1223212232123221",
     "2312C32123212332",
     "3221232321c32123",
-    "2132123213C21232",
-    "3213212323212321",
+    "5445545c45544554",
+    "1213212121212121",
     "2c23212321232c23",
     "32C2123232123C32",
-    "2321232c21232123",
-    "3212323C32123212",
+    "54454c5445445C45",
+    "1212121C12121212",
     "2123212c21232123",
     "3212c32123212c32",
-    "23213C2321232C23",
+    "5544c5455454c545",
     "3232123232123232",
     "4323434c23434323",
     "4434343443434434",
@@ -143,6 +144,6 @@ if __name__ == "__main__":
         for kind, imgs in sets.items():
             n1.write(kind, imgs)
     out = n1.preview(sets, "batch2_tmp")   # its own name, so batch 1's preview is never overwritten
-    target = out.with_name("batch2_nests_v3.png")
+    target = out.with_name("batch2_nests_v4.png")
     out.replace(target)
     print(target)
