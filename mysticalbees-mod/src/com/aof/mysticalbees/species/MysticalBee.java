@@ -152,6 +152,7 @@ public class MysticalBee extends ProductiveBee {
                         getX() - Math.cos(yaw) * side - Math.sin(yaw) * fwd, getY() + 0.15,
                         getZ() - Math.sin(yaw) * side + Math.cos(yaw) * fwd, 0, 0.05, 0);
             }
+            eggParticles();
         } else {
             if (this.entityData.get(LIKES).isEmpty()) {   // tell clients the climate it likes (species data is server-only)
                 JobRules.Band likes = likedClimate();
@@ -206,12 +207,34 @@ public class MysticalBee extends ProductiveBee {
         t.remove("UUID");
         t.remove("Leash");   // a lead stays with the old bee's knot; the Ember Bee starts free
         ember.load(t);
+        ember.setEgg(EasterEggs.afterEmber(egg()));   // keeps the Cinder Bee's look-alike (or none), not a fresh roll
         ember.getPersistentData().remove(LAVA_TRIPS);
         ember.checkedTrip = true;
         level.addFreshEntity(ember);
         level.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, getX(), getY() + 0.3, getZ(), 12, 0.25, 0.2, 0.25, 0.02);
         level.playSound(null, blockPosition(), net.minecraft.sounds.SoundEvents.BLAZE_SHOOT, net.minecraft.sounds.SoundSource.NEUTRAL, 0.4F, 1.6F);
         this.discard();
+    }
+
+    /** Now and then a small flame off Prometheus's torch or the Phoenix's tail, or a soul off Little Warden's heart. */
+    private void eggParticles() {
+        String egg = egg();
+        if (egg.isEmpty() || EasterEggs.THOR.equals(egg)) return;
+        net.minecraft.core.particles.ParticleOptions p;
+        double side, fwd, up;   // where on the bee, in blocks: to its right, ahead, above its feet
+        if (EasterEggs.PROMETHEUS.equals(egg)) {
+            if (tickCount % 6 != 0 || getRandom().nextInt(3) != 0) return;
+            p = net.minecraft.core.particles.ParticleTypes.SMALL_FLAME; side = 0.31; fwd = 0.22; up = 0.55;
+        } else if (EasterEggs.PHOENIX.equals(egg)) {
+            if (tickCount % 10 != 0 || getRandom().nextInt(2) != 0) return;
+            p = net.minecraft.core.particles.ParticleTypes.SMALL_FLAME; side = 0; fwd = -0.6; up = 0.4;
+        } else if (EasterEggs.LITTLE_WARDEN.equals(egg)) {
+            if (tickCount % 80 != 0 || getRandom().nextInt(2) != 0) return;
+            p = net.minecraft.core.particles.ParticleTypes.SCULK_SOUL; side = 0; fwd = -0.06; up = 0.6;
+        } else return;
+        double yaw = Math.toRadians(yBodyRot);
+        level().addParticle(p, getX() - Math.cos(yaw) * side - Math.sin(yaw) * fwd, getY() + up,
+                getZ() - Math.sin(yaw) * side + Math.cos(yaw) * fwd, 0, 0.01, 0);
     }
 
     /** How long Thor's hammer waits between crackles, and how long one lasts, in ticks. */

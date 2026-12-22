@@ -33,6 +33,23 @@ toolchain in the cloud); it builds together with #206 from the same branch.
   four quests ("Find a Cinder/Grave Nest", "Find an Echo Nest", "Born of Lava"; earlier quest ids unchanged), selftest
   steps "Batch 2 bees" and "Batch 2 flowers, nests and Ember Bees".
 
+## Rare look-alikes (owner, 22 Dec: "i like them all", previews approved: "Build them")
+
+Built like Thor, Jack Frost and the May Queen: very rare when a bee of the species is first made, named, one more
+productivity and endurance, never passed to young. Odds in `[wild_bees]`: `prometheusOdds`, `phoenixOdds`,
+`headlessHorsemanOdds`, `headlessHorsemanOctoberOdds` (100, used in October), `littleWardenOdds` (all 1000).
+
+- **Prometheus** (Cinder Bee): a lit torch held upright, a gold circlet; the flame flickers and gives off small flames.
+- **Phoenix** (Ember Bee): flame-feather mantle, plume tail and crest that glow and flicker; small flames off the tail.
+  A Prometheus that lava turns into an Ember Bee becomes the Phoenix (`EasterEggs.afterEmber`).
+- **Headless Horseman** (Grave Bee): a carved pumpkin lit from inside in place of the head, a ragged dark cloak.
+- **Little Warden** (Echo Bee): warden tendrils that glow steadily, a heart on its back that beats twice then rests,
+  and now and then a sculk soul.
+
+Art: `tools/quality/batch2_egg_art.py` (writes the textures and, through `easter_egg_art.write_java`, `EggParts`).
+Glow timing: `species/EggGlow.java`, rule test `tools/bench/javatest/run_eggglow.sh`. Drawn by `EggLayer` (glow frames
+with `RenderType.eyes`, like Thor's sparks). Selftest: "Batch 2's look-alikes" checks inside the easter egg step.
+
 ## No dead ends (briefing rule 27)
 
 Every new item leads somewhere: pollens into Ars Nouveau essences and Iron's Spells foci, Ember Essence into Iron's
@@ -49,6 +66,9 @@ Build from the branch head with #206, run the selftest (all batch 2 steps), and 
 - Emberbell and Echo Bloom patches appear only in their biomes, glow faintly and flicker or pulse.
 - A Cinder Bee hive with lava nearby turns a bee into an Ember Bee within ten trips.
 - A furnace beside an Ember hive cooks faster; a sculk sensor beside an Echo hive stays quiet.
+- The four look-alikes (summon a bee and run `EasterEggs.apply` through the selftest, or set the odds to 1): accessories
+  sit on the body and move with it, glow parts are bright at night and flicker, particles come from the torch, tail
+  and heart.
 
 ## Known and left
 

@@ -17,7 +17,9 @@ import net.minecraft.resources.ResourceLocation;
  * model class, so its wing beat, hover and roll move the accessories exactly as they move the bee.
  */
 public class EggModel extends ProductiveBeeModel<ProductiveBee> {
-    public static final ModelLayerLocation THOR = layer("thor"), JACK_FROST = layer("jack_frost"), MAY_QUEEN = layer("may_queen");
+    public static final ModelLayerLocation THOR = layer("thor"), JACK_FROST = layer("jack_frost"), MAY_QUEEN = layer("may_queen"),
+            PROMETHEUS = layer("prometheus"), PHOENIX = layer("phoenix"), HEADLESS_HORSEMAN = layer("headless_horseman"),
+            LITTLE_WARDEN = layer("little_warden");
 
     public EggModel(ModelPart part) {
         super(part);
@@ -42,4 +44,8 @@ public class EggModel extends ProductiveBeeModel<ProductiveBee> {
     public static LayerDefinition thor() { return create(EggParts.THOR); }
     public static LayerDefinition jackFrost() { return create(EggParts.JACK_FROST); }
     public static LayerDefinition mayQueen() { return create(EggParts.MAY_QUEEN); }
+    public static LayerDefinition prometheus() { return create(EggParts.PROMETHEUS); }
+    public static LayerDefinition phoenix() { return create(EggParts.PHOENIX); }
+    public static LayerDefinition headlessHorseman() { return create(EggParts.HEADLESS_HORSEMAN); }
+    public static LayerDefinition littleWarden() { return create(EggParts.LITTLE_WARDEN); }
 }

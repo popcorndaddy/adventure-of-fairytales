@@ -322,6 +322,54 @@ public final class SelfTest {
         check("thor".equals(saved.getString("MBEgg")), "Thor stays Thor when saved (cages and hives keep him)", "MBEgg not saved");
         check(com.aof.mysticalbees.species.EasterEggs.roll("meadow_bee", level.getRandom()).isEmpty(),
                 "Species without a look-alike never roll one", "a Meadow Bee rolled one");
+        batchTwoEggs(origin);
+    }
+
+    /** Batch 2's look-alikes (owner, 22 Dec): each is its species, named, a little stronger, and kept when saved. */
+    private void batchTwoEggs(BlockPos origin) {
+        record Egg(net.minecraft.world.entity.EntityType<? extends com.aof.mysticalbees.species.MysticalBee> type, String egg) {}
+        var eggs = java.util.List.of(
+                new Egg(com.aof.mysticalbees.species.SpeciesItems.CINDER_BEE.get(), com.aof.mysticalbees.species.EasterEggs.PROMETHEUS),
+                new Egg(com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get(), com.aof.mysticalbees.species.EasterEggs.PHOENIX),
+                new Egg(com.aof.mysticalbees.species.SpeciesItems.GRAVE_BEE.get(), com.aof.mysticalbees.species.EasterEggs.HEADLESS_HORSEMAN),
+                new Egg(com.aof.mysticalbees.species.SpeciesItems.ECHO_BEE.get(), com.aof.mysticalbees.species.EasterEggs.LITTLE_WARDEN));
+        int x = 2;
+        for (Egg e : eggs) {
+            var bee = e.type().create(level);
+            if (bee == null) { bad("A bee for " + e.egg() + " can be made"); continue; }
+            bee.moveTo(origin.getX() + x, origin.getY() + 2, origin.getZ() + 0.5, 0, 0);
+            x += 2;
+            level.addFreshEntity(bee);
+            spawned.add(bee);
+            int prod = bee.getAttributeValue(cy.jdkdigital.productivebees.util.BeeAttributes.PRODUCTIVITY);
+            com.aof.mysticalbees.species.EasterEggs.apply(bee, e.egg());
+            String name = net.minecraft.network.chat.Component.translatable("entity.mysticalbees.egg." + e.egg()).getString();
+            check(e.egg().equals(bee.egg()) && bee.getName().getString().equals(name) && !name.startsWith("entity."),
+                    "A " + bee.getType().getDescription().getString() + " can be " + name + ", and goes by that name",
+                    "egg " + bee.egg() + ", name " + bee.getName().getString());
+            check(bee.getAttributeValue(cy.jdkdigital.productivebees.util.BeeAttributes.PRODUCTIVITY) == Math.min(3, prod + 1),
+                    name + " is a little stronger", "productivity unchanged");
+            net.minecraft.nbt.CompoundTag saved = new net.minecraft.nbt.CompoundTag();
+            bee.saveWithoutId(saved);
+            check(e.egg().equals(saved.getString("MBEgg")), name + " stays " + name + " when saved", "MBEgg not saved");
+        }
+        check(com.aof.mysticalbees.species.EasterEggs.horsemanOdds(java.time.Month.OCTOBER)
+                        < com.aof.mysticalbees.species.EasterEggs.horsemanOdds(java.time.Month.MARCH)
+                        || MBConfig.HORSEMAN_OCTOBER_ODDS.get() >= MBConfig.HORSEMAN_ODDS.get(),
+                "The Headless Horseman turns up more often in October", "October odds are no better");
+        // lava makes a Prometheus into the Phoenix
+        var cinder = com.aof.mysticalbees.species.SpeciesItems.CINDER_BEE.get().create(level);
+        if (cinder == null) { bad("A Cinder Bee can be made"); return; }
+        cinder.moveTo(origin.getX() + x, origin.getY() + 2, origin.getZ() + 0.5, 0, 0);
+        level.addFreshEntity(cinder);
+        com.aof.mysticalbees.species.EasterEggs.apply(cinder, com.aof.mysticalbees.species.EasterEggs.PROMETHEUS);
+        cinder.becomeEmber(level);
+        var ember = level.getEntitiesOfClass(com.aof.mysticalbees.species.MysticalBee.class,
+                new net.minecraft.world.phys.AABB(cinder.blockPosition()).inflate(2),
+                b -> b.getType().equals(com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get()));
+        spawned.addAll(ember);
+        check(ember.size() == 1 && com.aof.mysticalbees.species.EasterEggs.PHOENIX.equals(ember.get(0).egg()),
+                "Lava makes Prometheus into the Phoenix", ember.isEmpty() ? "no Ember Bee" : "egg " + ember.get(0).egg());
     }
 
     private void batchOneNests(BlockPos origin) {

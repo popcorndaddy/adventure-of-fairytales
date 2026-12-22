@@ -24,6 +24,10 @@ public final class ClientSetup {
         e.registerLayerDefinition(EggModel.THOR, EggModel::thor);
         e.registerLayerDefinition(EggModel.JACK_FROST, EggModel::jackFrost);
         e.registerLayerDefinition(EggModel.MAY_QUEEN, EggModel::mayQueen);
+        e.registerLayerDefinition(EggModel.PROMETHEUS, EggModel::prometheus);
+        e.registerLayerDefinition(EggModel.PHOENIX, EggModel::phoenix);
+        e.registerLayerDefinition(EggModel.HEADLESS_HORSEMAN, EggModel::headlessHorseman);
+        e.registerLayerDefinition(EggModel.LITTLE_WARDEN, EggModel::littleWarden);
     }
 
     public static void particles(net.minecraftforge.client.event.RegisterParticleProvidersEvent e) {

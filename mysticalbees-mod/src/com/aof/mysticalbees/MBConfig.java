@@ -29,6 +29,11 @@ public final class MBConfig {
     public static final ForgeConfigSpec.IntValue THOR_ODDS;
     public static final ForgeConfigSpec.IntValue JACK_FROST_ODDS;
     public static final ForgeConfigSpec.IntValue MAY_QUEEN_ODDS;
+    public static final ForgeConfigSpec.IntValue PROMETHEUS_ODDS;
+    public static final ForgeConfigSpec.IntValue PHOENIX_ODDS;
+    public static final ForgeConfigSpec.IntValue HORSEMAN_ODDS;
+    public static final ForgeConfigSpec.IntValue HORSEMAN_OCTOBER_ODDS;
+    public static final ForgeConfigSpec.IntValue LITTLE_WARDEN_ODDS;
     public static final ForgeConfigSpec.IntValue CLIMATE_BLOCK_RANGE;
 
     static {
@@ -108,6 +113,18 @@ public final class MBConfig {
                 .defineInRange("jackFrostOdds", 500, 0, 1000000);
         MAY_QUEEN_ODDS = b.comment("May Queen: one new Bloom Bee in about this many is the May Queen (0 turns her off)")
                 .defineInRange("mayQueenOdds", 500, 0, 1000000);
+        // batch 2's look-alikes (owner, 22 Dec)
+        PROMETHEUS_ODDS = b.comment("Prometheus: one new Cinder Bee in about this many is Prometheus (0 turns him off)")
+                .defineInRange("prometheusOdds", 1000, 0, 1000000);
+        PHOENIX_ODDS = b.comment("Phoenix: one new Ember Bee in about this many is the Phoenix (0 turns it off).",
+                        "A Prometheus that lava turns into an Ember Bee always becomes the Phoenix.")
+                .defineInRange("phoenixOdds", 1000, 0, 1000000);
+        HORSEMAN_ODDS = b.comment("Headless Horseman: one new Grave Bee in about this many is the Headless Horseman (0 turns him off)")
+                .defineInRange("headlessHorsemanOdds", 1000, 0, 1000000);
+        HORSEMAN_OCTOBER_ODDS = b.comment("The same during October, when he turns up more often (0 turns him off in October)")
+                .defineInRange("headlessHorsemanOctoberOdds", 100, 0, 1000000);
+        LITTLE_WARDEN_ODDS = b.comment("Little Warden: one new Echo Bee in about this many is Little Warden (0 turns him off)")
+                .defineInRange("littleWardenOdds", 1000, 0, 1000000);
         b.pop();
         b.push("comfort");
         CLIMATE_BLOCK_RANGE = b.comment("How far (blocks) from a hive an ice, snow, lit campfire, magma or moss block helps bees that are",
