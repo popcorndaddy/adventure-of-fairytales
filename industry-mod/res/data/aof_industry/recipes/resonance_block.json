@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "aof_industry:resonance_shard"
+    }
+  },
+  "result": {
+    "item": "aof_industry:resonance_block"
+  }
+}

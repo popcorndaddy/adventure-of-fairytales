@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "W W",
+    "SWS"
+  ],
+  "key": {
+    "W": {
+      "item": "aof_industry:moonsilver_wire"
+    },
+    "S": {
+      "item": "aof_industry:resonance_shard"
+    }
+  },
+  "result": {
+    "item": "aof_industry:inspectors_spectacles"
+  }
+}

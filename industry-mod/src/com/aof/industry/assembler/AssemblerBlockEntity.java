@@ -73,6 +73,11 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
     public AssemblerBlockEntity(BlockPos p, BlockState s) { super(Registry.ASSEMBLER_BE.get(), p, s); }
 
     public Direction front() { return getBlockState().getValue(AssemblerBlock.FACING); }
+    /** What this Assembler reaches, for the Inspector's Spectacles: the last walk if it's recent, else a fresh one. */
+    public StorageNet reach() {
+        if (reach == null || reachAge > 40) { reach = StorageNet.find(level, worldPosition, front()); reachAge = 0; }
+        return reach;
+    }
     public void setOwner(Player p) {
         owner = p.getUUID(); setChanged();
         if (level != null && level.getServer() != null) {

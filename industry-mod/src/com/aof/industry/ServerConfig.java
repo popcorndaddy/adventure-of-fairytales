@@ -17,6 +17,9 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.DoubleValue SEASONING_BONUS;
     public static final ForgeConfigSpec.IntValue ANVIL_POINTS;
     public static final ForgeConfigSpec.IntValue ARM_CARRY;
+    public static final ForgeConfigSpec.BooleanValue POCKETS;
+    public static final ForgeConfigSpec.IntValue POCKET_RARITY, COMPASS_REACH, SPECTACLES_RANGE;
+    public static final ForgeConfigSpec.DoubleValue ECHO_BLOOM_CHANCE, RESONANCE_GROWTH;
     public static final ForgeConfigSpec.BooleanValue ANVIL_BEAT;
 
     public static final ForgeConfigSpec.BooleanValue ROTATION;
@@ -78,6 +81,20 @@ public final class ServerConfig {
         b.push("transfer_arm");
         ARM_CARRY = b.comment("How many of one item the Transfer Arm carries each swing (owner, 22 Dec: one at a time was slower than a hopper).")
                 .defineInRange("carry", 16, 1, 64);
+        b.pop();
+        b.push("resonance");
+        POCKETS = b.comment("Resonance pockets generate in new Overworld chunks (y -50 to 20; the height is in the data pack's placed feature).")
+                .define("pockets", true);
+        POCKET_RARITY = b.comment("About one pocket in this many chunks (amethyst geodes are one in 24).")
+                .defineInRange("pocketRarity", 25, 1, 1000);
+        ECHO_BLOOM_CHANCE = b.comment("Chance that a pocket has an Echo Bloom (it drops a Resonant Heart).")
+                .defineInRange("echoBloomChance", 0.2, 0.0, 1.0);
+        RESONANCE_GROWTH = b.comment("Chance that a Singing Stone grows a crystal stage when it gets a random tick (budding amethyst: 0.2).")
+                .defineInRange("growthChance", 0.2, 0.0, 1.0);
+        COMPASS_REACH = b.comment("How many chunks away the Resonance Compass finds a pocket.")
+                .defineInRange("compassReach", 6, 1, 16);
+        SPECTACLES_RANGE = b.comment("How many blocks away the Inspector's Spectacles outline what an Assembler reaches.")
+                .defineInRange("spectaclesRange", 16, 4, 64);
         b.pop();
         b.push("sorting_station");
         SORTER_PACE = b.comment("Ticks between the Sorting Station sending one lot (20 ticks = 1 second).")

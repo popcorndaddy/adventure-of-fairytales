@@ -1,0 +1,15 @@
+{
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:item/generated",
+    "textures": {
+      "layer0": "aof_industry:item/inspectors_spectacles"
+    }
+  },
+  "perspectives": {
+    "head": {
+      "parent": "aof_industry:item/worn/inspectors_spectacles"
+    }
+  }
+}

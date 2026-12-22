@@ -48,6 +48,8 @@ public final class Registry {
     private static RegistryObject<net.minecraft.sounds.SoundEvent> sound(String name) {
         return SOUNDS.register(name, () -> net.minecraft.sounds.SoundEvent.createVariableRangeEvent(new net.minecraft.resources.ResourceLocation(Industry.MODID, name)));
     }
+    public static final DeferredRegister<net.minecraft.world.level.levelgen.feature.Feature<?>> FEATURES = DeferredRegister.create(ForgeRegistries.FEATURES, Industry.MODID);
+    public static final DeferredRegister<net.minecraft.world.entity.ai.village.poi.PoiType> POI_TYPES = DeferredRegister.create(ForgeRegistries.POI_TYPES, Industry.MODID);
     public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, Industry.MODID);
     public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, Industry.MODID);
 
@@ -193,6 +195,34 @@ public final class Registry {
             () -> new net.minecraft.core.particles.SimpleParticleType(false) {});
 
 
+    // ---- Stage III, Ch 9: Resonance pockets (owner approved 22 Dec) ----
+    private static BlockBehaviour.Properties crystal(int light, SoundType sound) {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).forceSolidOn().noOcclusion().sound(sound).strength(1.5f)
+                .lightLevel(s -> light).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY);
+    }
+    public static final RegistryObject<Block> RESONANT_SLATE = block("resonant_slate", () -> new Block(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.DEEPSLATE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(3.0f, 6.0f).sound(SoundType.DEEPSLATE)));
+    /** Quiet underfoot (calcite's sound, not amethyst's chime), so a pocket stays silent until a compass finds it. */
+    public static final RegistryObject<Block> RESONANCE_BLOCK = block("resonance_block", () -> new Block(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_LIGHT_BLUE).requiresCorrectToolForDrops().strength(1.5f).sound(SoundType.CALCITE)));
+    public static final RegistryObject<Block> SINGING_STONE = block("singing_stone", () -> new com.aof.industry.resonance.SingingStoneBlock(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_LIGHT_BLUE).randomTicks().requiresCorrectToolForDrops().strength(1.5f).sound(SoundType.CALCITE)
+            .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+    public static final RegistryObject<Block> RESONANCE_SLIVER = block("resonance_sliver", () -> new com.aof.industry.resonance.ResonanceCrystalBlock(3, 4, 0, crystal(1, SoundType.SMALL_AMETHYST_BUD)));
+    public static final RegistryObject<Block> RESONANCE_BLOOM = block("resonance_bloom", () -> new com.aof.industry.resonance.ResonanceCrystalBlock(5, 3, 24, crystal(2, SoundType.LARGE_AMETHYST_BUD)));
+    public static final RegistryObject<Block> RESONANCE_CLUSTER = block("resonance_cluster", () -> new com.aof.industry.resonance.ResonanceCrystalBlock(7, 3, 10, crystal(4, SoundType.AMETHYST_CLUSTER)));
+    /** About one pocket in five has one on its floor; it drops a Resonant Heart. */
+    public static final RegistryObject<Block> ECHO_BLOOM = block("echo_bloom", () -> new com.aof.industry.resonance.ResonanceCrystalBlock(16, 4, 4, crystal(10, SoundType.AMETHYST_CLUSTER).strength(3f)));
+    public static final RegistryObject<net.minecraft.world.level.levelgen.feature.Feature<?>> RESONANCE_POCKET = FEATURES.register("resonance_pocket",
+            () -> new com.aof.industry.resonance.ResonancePocketFeature(net.minecraft.world.level.levelgen.feature.configurations.GeodeConfiguration.CODEC));
+    /** Singing Stone as a point of interest (the way villages track beds), which is how the compass finds pockets cheaply. */
+    public static final RegistryObject<net.minecraft.world.entity.ai.village.poi.PoiType> SINGING_STONE_POI = POI_TYPES.register("singing_stone",
+            () -> new net.minecraft.world.entity.ai.village.poi.PoiType(com.google.common.collect.ImmutableSet.copyOf(SINGING_STONE.get().getStateDefinition().getPossibleStates()), 0, 1));
+    public static final RegistryObject<Item> RESONANCE_SHARD = item("resonance_shard");
+    public static final RegistryObject<Item> RESONANT_HEART = ITEMS.register("resonant_heart", () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> RESONANCE_COMPASS = ITEMS.register("resonance_compass", () -> new com.aof.industry.resonance.ResonanceCompassItem(new Item.Properties()));
+    public static final RegistryObject<Item> INSPECTORS_SPECTACLES = ITEMS.register("inspectors_spectacles", () -> new com.aof.industry.resonance.SpectaclesItem(new Item.Properties()));
+
     // ---- materials ----
     public static final RegistryObject<Item> RAW_EMBERSTONE = item("raw_emberstone");
     public static final RegistryObject<Item> RAW_MOONSILVER = item("raw_moonsilver");
@@ -283,5 +313,7 @@ public final class Registry {
         SERIALIZERS.register(bus);
         SOUNDS.register(bus);
         PARTICLES.register(bus);
+        FEATURES.register(bus);
+        POI_TYPES.register(bus);
     }
 }

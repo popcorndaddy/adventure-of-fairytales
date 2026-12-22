@@ -26,6 +26,9 @@ public final class Net {
         CHANNEL.registerMessage(3, AssemblerDone.class, AssemblerDone::write, AssemblerDone::new, AssemblerDone::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(4, AssemblerState.class, AssemblerState::write, AssemblerState::new, AssemblerState::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(5, AssemblerSave.class, AssemblerSave::write, AssemblerSave::new, AssemblerSave::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(6, SpectaclesView.class, SpectaclesView::write, SpectaclesView::new, SpectaclesView::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(7, SpectaclesAsk.class, SpectaclesAsk::write, SpectaclesAsk::new, SpectaclesAsk::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(8, SpectaclesSay.class, SpectaclesSay::write, SpectaclesSay::new, SpectaclesSay::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
     public static void toServer(Object m) { CHANNEL.sendToServer(m); }
     public static void to(ServerPlayer p, Object m) { CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), m); }
@@ -87,6 +90,34 @@ public final class Net {
         void write(FriendlyByteBuf b) { b.writeResourceLocation(recipe); }
         void handle(Supplier<NetworkEvent.Context> c) {
             c.get().enqueueWork(() -> { ServerPlayer p = c.get().getSender(); if (p != null && !p.isSpectator()) com.aof.industry.assembler.AssemblerSync.toggle(p, recipe); });
+            c.get().setPacketHandled(true);
+        }
+    }
+
+    /** Inspector's Spectacles: the storage blocks and machines joined to Assemblers near the wearer. */
+    public record SpectaclesView(java.util.List<net.minecraft.core.BlockPos> storage, java.util.List<net.minecraft.core.BlockPos> machines) {
+        SpectaclesView(FriendlyByteBuf b) { this(b.readList(FriendlyByteBuf::readBlockPos), b.readList(FriendlyByteBuf::readBlockPos)); }
+        void write(FriendlyByteBuf b) { b.writeCollection(storage, FriendlyByteBuf::writeBlockPos); b.writeCollection(machines, FriendlyByteBuf::writeBlockPos); }
+        void handle(Supplier<NetworkEvent.Context> c) {
+            c.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.aof.industry.client.SpectaclesOverlay.view(storage, machines)));
+            c.get().setPacketHandled(true);
+        }
+    }
+    /** Inspector's Spectacles: the wearer looks at a block and wants its readout. */
+    public record SpectaclesAsk(net.minecraft.core.BlockPos pos) {
+        SpectaclesAsk(FriendlyByteBuf b) { this(b.readBlockPos()); }
+        void write(FriendlyByteBuf b) { b.writeBlockPos(pos); }
+        void handle(Supplier<NetworkEvent.Context> c) {
+            c.get().enqueueWork(() -> { ServerPlayer p = c.get().getSender(); if (p != null) com.aof.industry.resonance.Spectacles.ask(p, pos); });
+            c.get().setPacketHandled(true);
+        }
+    }
+    /** Inspector's Spectacles: the readout, a few plain lines. */
+    public record SpectaclesSay(net.minecraft.core.BlockPos pos, java.util.List<net.minecraft.network.chat.Component> lines) {
+        SpectaclesSay(FriendlyByteBuf b) { this(b.readBlockPos(), b.readList(FriendlyByteBuf::readComponent)); }
+        void write(FriendlyByteBuf b) { b.writeBlockPos(pos); b.writeCollection(lines, FriendlyByteBuf::writeComponent); }
+        void handle(Supplier<NetworkEvent.Context> c) {
+            c.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.aof.industry.client.SpectaclesOverlay.say(pos, lines)));
             c.get().setPacketHandled(true);
         }
     }

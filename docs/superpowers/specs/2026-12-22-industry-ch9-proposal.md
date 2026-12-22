@@ -1,6 +1,8 @@
 # Chapter 9, "Something Hums": proposal (Duet, 22 Dec 2026, for the owner's OK)
 
-Status: PROPOSED. Nothing built yet. From the v2 spec (§2 Ch 9 and "Finding and using Resonance"): the Resonance Compass,
+Status: APPROVED (owner, 22 Dec) and IMPLEMENTED on claude/project-thread-wiqmxr, not compiled yet. Owner's changes: the
+Monocle became Inspector's Spectacles (round wire glasses); its lens needs a Resonance Shard; the shard and compass are recolours of
+vanilla's amethyst shard and recovery compass; pockets are round, like geodes. From the v2 spec (§2 Ch 9 and "Finding and using Resonance"): the Resonance Compass,
 Resonance pockets and shards, the Inspector's Monocle, and the Portable Crate.
 
 ## The player's moment

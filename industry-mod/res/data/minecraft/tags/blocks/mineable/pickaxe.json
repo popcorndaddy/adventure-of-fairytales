@@ -25,6 +25,13 @@
     "aof_industry:assembler",
     "aof_industry:sorting_station",
     "aof_industry:reclaimer",
-    "aof_industry:mixing_vat"
+    "aof_industry:mixing_vat",
+    "aof_industry:resonant_slate",
+    "aof_industry:resonance_block",
+    "aof_industry:singing_stone",
+    "aof_industry:resonance_sliver",
+    "aof_industry:resonance_bloom",
+    "aof_industry:resonance_cluster",
+    "aof_industry:echo_bloom"
   ]
 }

@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "aof_industry:block/echo_bloom",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "aof_industry:block/echo_bloom",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "aof_industry:block/echo_bloom",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "aof_industry:block/echo_bloom",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "aof_industry:block/echo_bloom"
+    },
+    "facing=west": {
+      "model": "aof_industry:block/echo_bloom",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

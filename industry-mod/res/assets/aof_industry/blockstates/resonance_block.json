@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "aof_industry:block/resonance_block"
+      },
+      {
+        "model": "aof_industry:block/resonance_block",
+        "y": 90
+      },
+      {
+        "model": "aof_industry:block/resonance_block",
+        "y": 180
+      },
+      {
+        "model": "aof_industry:block/resonance_block",
+        "y": 270
+      }
+    ]
+  }
+}

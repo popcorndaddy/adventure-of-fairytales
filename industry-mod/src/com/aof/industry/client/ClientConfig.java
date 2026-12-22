@@ -16,7 +16,8 @@ public final class ClientConfig {
     public static final ForgeConfigSpec SPEC;
     public static final ForgeConfigSpec.EnumValue<Detail> DETAIL;
     public static final ForgeConfigSpec.IntValue EFFECT_DISTANCE;
-    public static final ForgeConfigSpec.BooleanValue ANVIL_SPARKS, ANVIL_BEAT_TICK;
+    public static final ForgeConfigSpec.BooleanValue ANVIL_SPARKS, ANVIL_BEAT_TICK, COMPASS_HUM;
+    public static final ForgeConfigSpec.DoubleValue COMPASS_HUM_VOLUME;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -28,6 +29,8 @@ public final class ClientConfig {
                 .defineInRange("effectDistance", 32, 8, 128);
         ANVIL_SPARKS = b.comment("Sparks fly when you strike the Artificer's Anvil.").define("anvilSparks", true);
         ANVIL_BEAT_TICK = b.comment("A soft tick on each beat while metal lies on the Artificer's Anvil.").define("anvilBeatTick", true);
+        COMPASS_HUM = b.comment("The Resonance Compass hums faster as you near a pocket.").define("compassHum", true);
+        COMPASS_HUM_VOLUME = b.comment("How loud the compass hums.").defineInRange("compassHumVolume", 0.35, 0.0, 1.0);
         SPEC = b.build();
     }
 

@@ -81,11 +81,39 @@ def heart():
         sheet.paste(img([r.replace('{', a).replace('[', b).replace(']', c).replace('}', a) for r in HEART]), (0, 16 * i))
     return sheet
 
+# The spectacles on your head: thin Moonsilver frames over the eyes, a bridge, and arms back along the sides of the head. Model
+# units map to the head as vanilla's carved pumpkin does (1 head pixel = 1.6 units, the face at z 1.6, the eyes at y 6.4 to 8).
+WORN_TEX = ["qqrr............", "qqrr............", "ooopp...........", "ooopp...........", "xxxxnm..........", "xxxxm...........",
+            "xxxxx...........", "xxxxx...........", "................", "................", "................", "................",
+            "................", "................", "................", "................"]
+def worn_model():
+    T = "aof_industry:item/inspectors_spectacles_worn"
+    def box(lo, hi, uv=(0, 0, 2, 2)):
+        return {"from": lo, "to": hi, "faces": {f: {"uv": list(uv), "texture": "#t"} for f in ("north", "south", "east", "west", "up", "down")}}
+    def lens(x0):   # straight sides and four short corner pieces at 45 degrees, so the frames read round; the glass inside
+        x1 = x0 + 4
+        els = [box([x0 + 0.8, 8.8, 1.0], [x1 - 0.8, 9.2, 1.4]), box([x0 + 0.8, 5.2, 1.0], [x1 - 0.8, 5.6, 1.4], (2, 2, 4, 4)),
+               box([x0, 6.0, 1.0], [x0 + 0.4, 8.4, 1.4]), box([x1 - 0.4, 6.0, 1.0], [x1, 8.4, 1.4], (2, 2, 4, 4)),
+               {"from": [x0 + 0.4, 5.6, 1.2], "to": [x1 - 0.4, 8.8, 1.2],
+                "faces": {"north": {"uv": [0, 4, 5, 8], "texture": "#t"}, "south": {"uv": [0, 4, 5, 8], "texture": "#t"}}}]
+        for cx, cy, a in ((x0 + 0.45, 8.75, 45), (x1 - 0.45, 8.75, -45), (x0 + 0.45, 5.65, -45), (x1 - 0.45, 5.65, 45)):
+            c = box([cx - 0.5, cy - 0.2, 1.0], [cx + 0.5, cy + 0.2, 1.4], (0, 0, 2, 2) if cy > 7 else (2, 2, 4, 4))
+            c["rotation"] = {"origin": [cx, cy, 1.2], "axis": "z", "angle": a}
+            els.append(c)
+        return els
+    els = lens(2.8) + lens(9.2)
+    els += [box([6.8, 7.6, 1.0], [9.2, 8.0, 1.4]),                                    # bridge
+            box([1.2, 8.0, 1.0], [2.8, 8.4, 1.4]), box([13.2, 8.0, 1.0], [14.8, 8.4, 1.4]),   # hinges
+            box([1.2, 8.0, 1.4], [1.6, 8.4, 9.0], (2, 2, 4, 4)), box([14.4, 8.0, 1.4], [14.8, 8.4, 9.0], (2, 2, 4, 4))]   # arms
+    return {"render_type": "minecraft:translucent", "textures": {"t": T, "particle": T}, "elements": els}
+
 if __name__ == '__main__':
     T = sys.argv[1] + '/textures/item/'; os.makedirs(T, exist_ok=True)
     recolour('amethyst_shard', SHARD_MAP).save(T + 'resonance_shard.png')
     for k in range(32): recolour(f'recovery_compass_{k:02d}', COMPASS_MAP).save(T + f'resonance_compass_{k:02d}.png')
-    img(GLASSES).save(T + 'inspectors_spectacles.png')
+    img(GLASSES).save(T + 'inspectors_spectacles.png'); img(WORN_TEX).save(T + 'inspectors_spectacles_worn.png')
+    import json; os.makedirs(sys.argv[1] + '/models/item/worn', exist_ok=True)
+    json.dump(worn_model(), open(sys.argv[1] + '/models/item/worn/inspectors_spectacles.json', 'w'), indent=2)
     heart().save(T + 'resonant_heart.png')
     open(T + 'resonant_heart.png.mcmeta', 'w').write('{"animation": {"frametime": 6, "interpolate": false}}\n')
     print('ok')

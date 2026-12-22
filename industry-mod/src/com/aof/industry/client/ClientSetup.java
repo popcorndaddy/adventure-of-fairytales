@@ -17,6 +17,7 @@ public final class ClientSetup {
             MenuScreens.register(Registry.POUCH_MENU.get(), PouchScreen::new);
             MenuScreens.register(Registry.ASSEMBLER_MENU.get(), AssemblerScreen::new);
             MenuScreens.register(Registry.SORTING_STATION_MENU.get(), SortingStationScreen::new);
+            ResonanceClient.setup();
         }));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
             e.registerBlockEntityRenderer(Registry.MECHANICAL_PRESS_BE.get(), PressRenderer::new);
@@ -64,6 +65,11 @@ public final class ClientSetup {
         MinecraftForge.EVENT_BUS.addListener(BeltPreview::render);
         MinecraftForge.EVENT_BUS.addListener(WrenchOverlay::tick);
         MinecraftForge.EVENT_BUS.addListener(WrenchOverlay::render);
+        MinecraftForge.EVENT_BUS.addListener(ResonanceClient::tick);
+        MinecraftForge.EVENT_BUS.addListener(SpectaclesOverlay::tick);
+        MinecraftForge.EVENT_BUS.addListener(SpectaclesOverlay::render);
+        modBus.addListener((net.minecraftforge.client.event.RegisterGuiOverlaysEvent e) ->
+                e.registerAbove(net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.CROSSHAIR.id(), "spectacles", SpectaclesOverlay::hud));
         MinecraftForge.EVENT_BUS.addListener(FrameRecorder::register);
         MinecraftForge.EVENT_BUS.addListener(FrameRecorder::onRenderTick);
     }
