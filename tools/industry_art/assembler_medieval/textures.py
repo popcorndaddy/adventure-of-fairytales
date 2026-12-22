@@ -4,16 +4,18 @@ copper, green alchemical glass, amethyst, and a quiet violet glow cut into the s
 Hand-drawn 32x32 atlas.   python3 textures.py <textures/block folder>"""
 import sys
 from PIL import Image
-PAL = {  # dark stone (cool, a little green), moss
-    'A': '1E2024', 'B': '2B2E33', 'C': '3A3E44', 'D': '4B4F56', 'E': '5E636A', 'm': '2F4A2A', 'n': '466B37',
+PAL = {  # the workshop set (owner's pick, 22 Dec, colour option A): matches the Reclaimer and the Sorting Station
+    # dressed dark stone, no moss ('m'/'n' are kept as joint shades)
+    'A': '1E2024', 'B': '2B2E33', 'C': '3A3E44', 'D': '4B4F56', 'E': '5E636A', 'm': '2B2E33', 'n': '3A3E44',
     # black iron and rust
     'a': '18171A', 'b': '27252A', 'c': '38353B', 'd': '4E4A52', 'e': '6A6570', 'o': '6B3B22', 'O': '8E5530',
-    # verdigris copper
-    'R': 'C4774A', 'S': '9A5634', 'T': '6A3A24', 'U': 'E09A6A',
-    'v': '2E5E4E', 'w': '4A8A6E', 'x': '7CB89A', 'k': '8A5A34',
-    # alchemist's green (glows)
-    'K': '2A1C12', 'L': '3A2818', 'M': '4E3622', 'N': '664830', 'H': '9A7A2E', 'I': 'D4AE4E', 'J': 'F0D27A',
-    'g': '163A22', 'h': '24603A', 'i': '3E9A58', 'j': '8BE6A0',
+    # the boiler: black iron ('R'-'U', light to dark is U R S T) with brass in the seams ('v', 'w')
+    'R': '6A6570', 'S': '4E4A52', 'T': '38353B', 'U': '857F8A',
+    'v': '9A7A2E', 'w': 'D4AE4E', 'x': '7CB89A', 'k': '8A5A34',
+    # dark oak, and brass
+    'K': '1E140C', 'L': '2A1C12', 'M': '3A2818', 'N': '4E3622', 'H': '9A7A2E', 'I': 'D4AE4E', 'J': 'F0D27A',
+    # violet sight-glass (glows)
+    'g': '2A1646', 'h': '3E2468', 'i': '7A4AC0', 'j': 'C8A8F0',
     # amethyst and violet (glows)
     'p': '3A1F5E', 'q': '6A3AA8', 'r': '9A6AE0', 's': 'D8B8FF', 't': 'F6EEFF'}
 R = {
@@ -24,7 +26,7 @@ R = {
                      "CDDrqDDC", "BCCDqCCB", "CDDpqpDC", "CDDDrDDC", "BnBmBBnB", "CCCDCCCC"]),
     'iron': (24, 0, ["deeeeeed", "cdddoddc", "cddOdddc", "bccccccb"]),
     'chain': (24, 4, [".dc.", "d..c", "d..c", ".cb.", ".dc.", "d..c", "d..c", ".cb."]),
-    # worn copper, darker and duller (22 Dec cleanup: it read as a new wooden barrel), verdigris in the seams
+    # the boiler's plates and seams
     'copper': (0, 16, ["SSRSSSSRSSSvSSRS", "SSSSTSSSSTSwSSSS"]),
     'flask': (0, 18, ["ghhiihhgghhiihhg", "gghhihggghhhihgg", "ggghhggggghhgggg", "gggghggggggghggg", "ggghhggggghhgggg", "gghhihggghhhihgg"]),   # a darker sight-glass, one bright line
     'amethyst': (16, 16, ["..ss..", ".srrq.", "strrqq", "srrqqp", "rrqqpp", "rqqppp", ".qqpp.", "..pp.."]),
