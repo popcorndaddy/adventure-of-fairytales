@@ -58,23 +58,43 @@ ECTOPLASM = [
     "...o.......d....",
     "................"]
 
-# a sculk charm on a cord, a sleeping face in silver on it: hush
-CHARM_PAL = {"c": "#7a6a5a", "C": "#4f4338", "D": "#0b171d", "R": "#1f3b48", "m": "#2a6f70", "M": "#3f9a97",
-             "s": "#e2e6ef", "S": "#a9b0c2"}
-MUFFLING_CHARM = [
+# The Muffling Charm. The first try (a sleeping face) read as a smile (owner, 22 Dec), so two other marks:
+# A: a little bell wrapped in a band of cloth, the plain sign of something muffled
+CHARM_PAL = {"c": "#7a6a5a", "C": "#4f4338", "B": "#6e4a12", "b": "#b8860f", "y": "#f2c94c", "Y": "#fff2b0",
+             "w": "#e2e6ef", "g": "#a9b0c2", "G": "#5f6470",
+             "D": "#0b171d", "R": "#1f3b48", "M": "#2a6f70", "s": "#e2e6ef", "S": "#a9b0c2"}
+CHARM_BELL = [
+    "................",
+    ".......cc.......",
+    "......c..C......",
+    ".......CC.......",
+    "......BBBB......",
+    ".....BYyybB.....",
+    ".....ByyybB.....",
+    "....wwwwwwgG....",
+    "....wggggggG....",
+    "....GGGGGGGG....",
+    "....BybbbbbB....",
+    "...BybbbbbbbB...",
+    "...BBBBBBBBBB...",
+    ".......Bb.......",
+    "................",
+    "................"]
+# B: a sculk disc with a sound fading out in rings, bright at its source and gone by the edge
+CHARM_RINGS = [
     "................",
     ".......cc.......",
     "......c..C......",
     "......c..C......",
     ".......CC.......",
     ".....DDDDDD.....",
-    "....DRRMMRRD....",
-    "...DRMMmmMMRD...",
-    "...DRmSmmSmRD...",
-    "...DRmmmmmmRD...",
-    "...DRmmssSmRD...",
-    "...DRRmmmmRRD...",
-    "....DRRRRRRD....",
+    "....DRRRRMRD....",
+    "...DRRSRRRMRD...",
+    "...DRSRRMRRMD...",
+    "...DsSRRMRRMD...",
+    "...DRSRRMRRMD...",
+    "...DRRSRRRMRD...",
+    "....DRRRRMRD....",
     ".....DDDDDD.....",
     "................",
     "................"]
@@ -107,7 +127,8 @@ def build():
     out["frost_essence"] = draw(b1.STORM_ESSENCE, FROST_ESSENCE_PAL)
     out["ectoplasm"] = draw(ECTOPLASM, ECTOPLASM_PAL)
     out["calm_hive_upgrade"] = calm_upgrade()
-    out["muffling_charm"] = draw(MUFFLING_CHARM, CHARM_PAL)
+    out["muffling_charm_a_bell"] = draw(CHARM_BELL, CHARM_PAL)
+    out["muffling_charm_b_rings"] = draw(CHARM_RINGS, CHARM_PAL)
     return out
 
 
@@ -148,9 +169,50 @@ def write(imgs):
             im.save(b1.ITEMS / f"{name}.png")
 
 
+# Ectoplasm (owner, 22 Dec: "should have like little 'souls' flying through it every now and then"): now and then a
+# small pale soul rises through the goo and out of its wisp
+# two souls, a little apart; each is a 2 by 2 wisp, white over soul-fire cyan, so it shows against the pale goo
+SOUL_PATHS = [[(5, 10), (6, 9), (6, 8), (7, 7), (7, 6), (8, 5), (8, 3), (8, 1)],
+              [None, None, None, (9, 10), (9, 9), (10, 8), (9, 7), (9, 6), (8, 5), (8, 3), (8, 1)]]
+
+
+def ectoplasm_frames():
+    import batch1_effects_art as fx
+    base = draw(ECTOPLASM, ECTOPLASM_PAL)
+    steps = max(len(p) for p in SOUL_PATHS)
+    frames = [base]
+    for i in range(steps):
+        f = base
+        for path in SOUL_PATHS:
+            pt = path[i] if i < len(path) else None
+            if pt is None:
+                continue
+            x, y = pt
+            f = fx.dots(f, [(x, y), (x + 1, y)], "#ffffff", only_clear=False)
+            f = fx.dots(f, [(x, y + 1), (x + 1, y + 1)], "#4fd8e6", only_clear=False)
+        frames.append(f)
+    timing = [(0, 50)] + [(i + 1, 2) for i in range(steps)] + [(0, 30)]
+    return frames, timing
+
+
+def ectoplasm_gif(tag="v1"):
+    import batch1_effects_art as fx
+    frames, timing = ectoplasm_frames()
+    seq = fx.frames_from(timing, frames)
+    pics = []
+    for f in seq:
+        bg = Image.new("RGBA", (16, 16), (139, 139, 139, 255))
+        bg.alpha_composite(f)
+        pics.append(bg.resize((160, 160), Image.NEAREST).convert("P", palette=Image.ADAPTIVE))
+    p = b1.PREVIEW / f"batch3_ectoplasm_{tag}.gif"
+    pics[0].save(p, save_all=True, append_images=pics[1:], duration=50, loop=0, disposal=2)
+    return p
+
+
 if __name__ == "__main__":
     tag = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--tag=")), "v1")
     imgs = build()
     print(sheet(imgs, tag))
+    print(ectoplasm_gif(tag))
     if "--write" in sys.argv:
         write(imgs)
