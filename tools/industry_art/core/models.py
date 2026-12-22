@@ -88,35 +88,54 @@ def box(part, lo, hi, mat, rot=None, glow=False, faces=None):
 
 # -- floor --------------------------------------------------------------------------------------------------------------------
 box('core_flagstone', (0, 0, 0), (16, 16, 16), 'flag', faces={'down': 'rstone'})
-# -- the centre block ---------------------------------------------------------------------------------------------------------
-c = 'rune_core'
-box(c, (1, 0, 1), (15, 3, 15), 'rstone')
-box(c, (2.5, 3, 2.5), (13.5, 4, 13.5), 'brass')
-box(c, (3, 4, 3), (13, 11, 13), 'carved', faces={'up': 'rstone', 'down': 'rstone'})
-for x, z in ((2, 2), (12, 2), (2, 12), (12, 12)): box(c, (x, 4, z), (x + 2, 11, z + 2), 'rstone')      # four buttresses
-box(c, (2, 11, 2), (14, 13, 14), 'rstone')
-box(c, (3, 13, 3), (13, 14, 13), 'brass')
-box(c, (5, 14, 5), (11, 14.5, 11), 'rsteel')
-for x, z in ((3, 3), (12, 3), (3, 12), (12, 12)): box(c, (x, 14, z), (x + 1, 16, z + 1), 'brass')     # crown prongs
-# -- a corner pylon -----------------------------------------------------------------------------------------------------------
-p = 'core_pylon'
-box(p, (2, 0, 2), (14, 3, 14), 'rstone')
-box(p, (4, 3, 4), (12, 12, 12), 'carved', faces={'up': 'rstone', 'down': 'rstone'})
-for y in (4.5, 9.5): box(p, (3.6, y, 3.6), (12.4, y + 1.2, 12.4), 'brass')                           # brass bands
-box(p, (3, 12, 3), (13, 13.5, 13), 'rstone')
-box(p, (5, 13.5, 5), (11, 14, 11), 'brass')
-for x, z, dx, dz in ((3.5, 3.5, 1, 1), (11.5, 3.5, -1, 1), (3.5, 11.5, 1, -1), (11.5, 11.5, -1, -1)):
-    box(p, (x, 13.5, z), (x + 1, 17, z + 1), 'brass')                                                 # prongs, the tips lean in
-    box(p, (x + dx * .6, 17, z + dz * .6), (x + 1 + dx * .6, 18.5, z + 1 + dz * .6), 'brass')
+# -- the centre block (rune_core asleep, rune_core_lit awake: its glyphs glow) and a corner pylon (the same) ---------------------
+def centre(c, lit):
+    carved = 'carved_lit' if lit else 'carved'
+    box(c, (0.5, 0, 0.5), (15.5, 2.5, 15.5), 'rstone')
+    box(c, (1.5, 2.5, 1.5), (14.5, 3.5, 14.5), 'brass')
+    box(c, (2.5, 3.5, 2.5), (13.5, 11, 13.5), carved, glow=lit, faces={'up': 'rstone', 'down': 'rstone'})
+    for x, z in ((1.5, 1.5), (12.5, 1.5), (1.5, 12.5), (12.5, 12.5)): box(c, (x, 3.5, z), (x + 2, 11, z + 2), 'rstone')   # buttresses
+    for x, z in ((1.2, 1.2), (12.8, 1.2), (1.2, 12.8), (12.8, 12.8)): box(c, (x, 6, z), (x + 2, 7, z + 2), 'brass')       # their bands
+    box(c, (1.5, 11, 1.5), (14.5, 13, 14.5), 'rstone')
+    box(c, (2.5, 13, 2.5), (13.5, 14, 13.5), 'brass')
+    box(c, (4.5, 14, 4.5), (11.5, 14.5, 11.5), 'rsteel')
+    for k in range(8):                                                       # eight brass prongs curling up and in
+        a = math.radians(k * 45 + 22.5); x, z = 8 + 5.2 * math.cos(a), 8 + 5.2 * math.sin(a); x2, z2 = 8 + 4.2 * math.cos(a), 8 + 4.2 * math.sin(a)
+        box(c, (x - .5, 14, z - .5), (x + .5, 16.5, z + .5), 'brass')
+        box(c, (x2 - .5, 16.5, z2 - .5), (x2 + .5, 18, z2 + .5), 'brass')
+centre('rune_core', False); centre('rune_core_lit', True)
+def pylon(p, lit):
+    box(p, (2, 0, 2), (14, 3, 14), 'rstone')
+    box(p, (4, 3, 4), (12, 12, 12), 'carved_lit' if lit else 'carved', glow=lit, faces={'up': 'rstone', 'down': 'rstone'})
+    for y in (4.5, 9.5): box(p, (3.6, y, 3.6), (12.4, y + 1.2, 12.4), 'brass')
+    box(p, (3, 12, 3), (13, 13.5, 13), 'rstone')
+    box(p, (5, 13.5, 5), (11, 14, 11), 'brass')
+    for x, z, dx, dz in ((3.5, 3.5, 1, 1), (11.5, 3.5, -1, 1), (3.5, 11.5, 1, -1), (11.5, 11.5, -1, -1)):
+        box(p, (x, 13.5, z), (x + 1, 17, z + 1), 'brass')
+        box(p, (x + dx * .6, 17, z + dz * .6), (x + 1 + dx * .6, 18.5, z + 1 + dz * .6), 'brass')
+pylon('core_pylon', False); pylon('core_pylon_lit', True)
 # -- crystals (a long octahedron from stepped boxes, turned 45 degrees) --------------------------------------------------------
 def crystal(part, s):
     for (w, y0, y1) in ((2.0, -9, -7), (4.0, -7, -4.5), (5.6, -4.5, 2.5), (4.0, 2.5, 5.5), (2.0, 5.5, 8.5)):
         box(part, (8 - w * s / 2, 8 + y0 * s, 8 - w * s / 2), (8 + w * s / 2, 8 + y1 * s, 8 + w * s / 2), 'crys', glow=True,
             rot={"origin": [8, 8, 8], "axis": "y", "angle": 45})
-crystal('core_crystal', 1.0)
+crystal('core_crystal', 1.25)
 crystal('core_crystal_small', 0.62)
+crystal('core_shard', 0.36)
+# a long obelisk crystal (option C): a tall hexagonal-ish column with pointed ends
+for (w, y0, y1) in ((1.6, -26, -22), (3.4, -22, -18), (5.2, -18, 16), (3.4, 16, 21), (1.6, 21, 25)):
+    box('core_obelisk', (8 - w / 2, 8 + y0, 8 - w / 2), (8 + w / 2, 8 + y1, 8 + w / 2), 'crys', glow=True, rot={"origin": [8, 8, 8], "axis": "y", "angle": 45})
+# a rune tablet (option C): a carved stone plate lit on both faces, Runesteel edges
+box('core_tablet', (5, 3.5, 7.5), (11, 12.5, 8.5), 'carved_lit', glow=True, faces={'up': 'rsteel', 'down': 'rsteel', 'east': 'rsteel', 'west': 'rsteel'})
+# a petal segment (option B): a brass strip with a lit rune channel on its inner face, hinged at its bottom (y 8)
+# a petal segment (option B): a broad brass leaf-plate with a lit rune channel down its inner face, hinged at its bottom (y 8);
+# three make a petal, the last one narrower so the petal tapers
+box('core_petal', (5, 8, 7.4), (11, 15, 8.2), 'brass')
+box('core_petal', (7.2, 8.6, 8.2), (8.8, 14.4, 8.5), 'carved_lit', glow=True)
+box('core_petal_tip', (6, 8, 7.4), (10, 13, 8.2), 'brass')
+box('core_petal_tip', (7.4, 8.6, 8.2), (8.6, 12, 8.5), 'carved_lit', glow=True)
 # -- the three glyph rings: 16 tiles each, tangent to the circle; radii 11, 17 and 23 px from the centre -------------------------
-def ring(part, R, lit):
+def ring(part, R, lit, Wd=2.0, Ht=1.4):
     """16 tiles round a circle, each as long as the chord between its neighbours (plus a hair, so they meet), 2 px across and
     1 thick; every other tile is a glyph stone, the rest Runesteel links, so the ring reads as one band with a rhythm."""
     L = 2 * R * math.sin(math.radians(11.25)) + 0.4
@@ -124,14 +143,14 @@ def ring(part, R, lit):
         th = k * 22.5
         cx, cz = 8 + R * math.cos(math.radians(th)), 8 + R * math.sin(math.radians(th))
         d = ((th + 90 + 90) % 180) - 90                                           # the tangent's direction, folded to -90..90
-        if abs(d) <= 45: a, b, ang = L / 2, 1, -d                                 # a tile along x, turned (Minecraft: +angle turns x toward -z)
-        else: a, b, ang = 1, L / 2, -(d - 90 if d > 0 else d + 90)                # a tile along z, turned
+        if abs(d) <= 45: a, b, ang = L / 2, Wd / 2, -d                                 # a tile along x, turned (Minecraft: +angle turns x toward -z)
+        else: a, b, ang = Wd / 2, L / 2, -(d - 90 if d > 0 else d + 90)                # a tile along z, turned
         phi = -ang
         mat = ('carved_lit' if lit else 'carved') if k % 2 == 0 else 'rsteel'
-        box(part, (cx - a, 7.5, cz - b), (cx + a, 8.5, cz + b), mat, glow=lit and k % 2 == 0,
+        box(part, (cx - a, 8 - Ht / 2, cz - b), (cx + a, 8 + Ht / 2, cz + b), mat, glow=lit and k % 2 == 0,
             rot={"origin": [round(cx, 3), 8, round(cz, 3)], "axis": "y", "angle": -phi} if phi else None)
-for n, R in enumerate((11, 17, 23)):
-    ring(f'core_ring_{n}', R, False); ring(f'core_ring_{n}_lit', R, True)
+for n, (R, Wd) in enumerate(((12, 2.0), (18, 2.4), (24, 3.0))):
+    ring(f'core_ring_{n}', R, False, Wd); ring(f'core_ring_{n}_lit', R, True, Wd)
 # -- the Wisp Lantern ---------------------------------------------------------------------------------------------------------
 def lantern(part, y):
     box(part, (4.5, y, 4.5), (11.5, y + 1, 11.5), 'rsteel')                    # base plate

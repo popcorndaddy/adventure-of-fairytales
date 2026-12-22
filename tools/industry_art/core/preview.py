@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H + '/../zview')
 import zview as Z
 
-A = sys.argv[1]; OUT = sys.argv[2]; MB = A + '/models/block'
+A = sys.argv[1] if len(sys.argv) > 1 else ''; OUT = sys.argv[2] if len(sys.argv) > 2 else ''; MB = A + '/models/block'
 ROOTS = {'aof_industry': A + '/textures', 'minecraft': '/tmp/vanilla/tex'}
 
 def circle(r):
@@ -95,15 +95,16 @@ def halo(S, c, r):
     c = np.array(c, float); R, U = S.r * r, S.u * r
     S.face((tuple(c - R + U), tuple(c + R + U), tuple(c - R - U)), T, (0, 0, 16, 16), 0, 1.0)
 
-os.makedirs(OUT, exist_ok=True)
-a = label(core_scene(False).image(), "Asleep: rings lie on the floor, crystals rest")
-b = label(core_scene(True, t=20).image(), "Awake: crystals float, three rings turn, the circle lights")
-sheet = Image.new('RGB', (a.width * 2, a.height), (139, 139, 139)); sheet.paste(a, (0, 0)); sheet.paste(b, (a.width, 0))
-sheet.save(OUT + '/ch12_rune_core.png')
-frames = [core_scene(True, t=t, size=(700, 640), scale=5.2).image() for t in range(0, 120, 4)]
-frames[0].save(OUT + '/ch12_rune_core_idle.gif', save_all=True, append_images=frames[1:], duration=80, loop=0)
-L = [lantern_scene('wisp_lantern').image(), lantern_scene('wisp_lantern_hanging').image()]
-ls = Image.new('RGB', (sum(i.width for i in L) + 20, L[0].height + 30), (139, 139, 139)); x = 0
-for i, t in zip(L, ("Wisp Lantern, standing", "hanging")): ls.paste(i, (x, 0)); ImageDraw.Draw(ls).text((x + 10, L[0].height + 6), t, fill=(30, 30, 30)); x += i.width + 20
-ls.save(OUT + '/ch12_wisp_lantern.png')
-print('ok')
+if __name__ == '__main__':
+  os.makedirs(OUT, exist_ok=True)
+  a = label(core_scene(False).image(), "Asleep: rings lie on the floor, crystals rest")
+  b = label(core_scene(True, t=20).image(), "Awake: crystals float, three rings turn, the circle lights")
+  sheet = Image.new('RGB', (a.width * 2, a.height), (139, 139, 139)); sheet.paste(a, (0, 0)); sheet.paste(b, (a.width, 0))
+  sheet.save(OUT + '/ch12_rune_core.png')
+  frames = [core_scene(True, t=t, size=(700, 640), scale=5.2).image() for t in range(0, 120, 4)]
+  frames[0].save(OUT + '/ch12_rune_core_idle.gif', save_all=True, append_images=frames[1:], duration=80, loop=0)
+  L = [lantern_scene('wisp_lantern').image(), lantern_scene('wisp_lantern_hanging').image()]
+  ls = Image.new('RGB', (sum(i.width for i in L) + 20, L[0].height + 30), (139, 139, 139)); x = 0
+  for i, t in zip(L, ("Wisp Lantern, standing", "hanging")): ls.paste(i, (x, 0)); ImageDraw.Draw(ls).text((x + 10, L[0].height + 6), t, fill=(30, 30, 30)); x += i.width + 20
+  ls.save(OUT + '/ch12_wisp_lantern.png')
+  print('ok')
