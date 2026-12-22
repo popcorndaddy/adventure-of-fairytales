@@ -198,5 +198,13 @@ def anim_sheet_gif():
     return p
 
 
+def write_anims():
+    """The approved effects (owner, 22 Dec: "Add them"): animated strips with .mcmeta, over the static textures."""
+    for name, (frames, timing, _) in anims().items():
+        fx.write_anim(b1.ITEMS, name, frames, timing)
+
+
 if __name__ == "__main__" and "--effects" in sys.argv:
     print(anim_sheet_gif())
+if __name__ == "__main__" and "--write" in sys.argv:
+    write_anims()

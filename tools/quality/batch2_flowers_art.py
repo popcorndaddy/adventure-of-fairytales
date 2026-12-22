@@ -100,9 +100,22 @@ def sheet(imgs):
     return p
 
 
+def glow_frames():
+    """Owner, 22 Dec: "Looks right, with glow": a slow flicker in the Emberbell's bells, a slow pulse in the Echo Bloom."""
+    import batch1_effects_art as fx
+    dim = dict(EMBERBELL_PAL); dim.update({"O": "#f07a28", "y": "#ffb84a", "Y": "#ffe08a"})
+    bright = dict(EMBERBELL_PAL); bright.update({"o": "#ff7a2a", "O": "#ffb24a", "y": "#ffe48a", "Y": "#ffffff"})
+    ember = ([draw(EMBERBELL, EMBERBELL_PAL), draw(EMBERBELL, dim), draw(EMBERBELL, bright)],
+             [(0, 30), (1, 6), (0, 10), (2, 4), (0, 24), (1, 4), (0, 12)])
+    lit = dict(ECHO_BLOOM_PAL); lit.update({"P": "#2fd3cf", "c": "#7ff5ea", "C": "#d8fffa"})
+    echo = ([draw(ECHO_BLOOM, ECHO_BLOOM_PAL), draw(ECHO_BLOOM, lit)], None)
+    return {"emberbell": ember, "echo_bloom": echo}, fx
+
+
 if __name__ == "__main__":
     imgs = build()
     print(sheet(imgs))
     if "--write" in sys.argv:
-        for name, im in imgs.items():
-            im.save(b1.BLOCKS / f"{name}.png")
+        anims, fx = glow_frames()
+        for name, (frames, timing) in anims.items():
+            fx.write_anim(b1.BLOCKS, name, frames, timing)
