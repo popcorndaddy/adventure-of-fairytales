@@ -82,3 +82,31 @@ baseline and the loop system before three more are drawn, and Necromancy is the 
   mob); Bone Ward (a shield; blocking a hit gives a Soul).
 
 Owner, 22 Dec: "It looks right, soulforged is the best name for it, definitely needs to be a purple outfit".
+
+Owner, 22 Dec, on the worn armour: chest picked "Skull emblem"; helmet eyes fixed (centred, symmetrical).
+
+## F. Stormforged redesign (proposal, waiting on the owner)
+
+Owner, 22 Dec: "You have FULL permission to re design and assign new weapons and equipment for the stormforged gear,
+same with its attributes and such."
+
+Today: sword, battleaxe, spade, longbow and Bulwark shield that all just chain lightning; armour at +8 hearts and 60%
+magic resistance. Soulforged's play is Souls; Stormforged gets its own: **Charge**.
+
+- **Charge (0 to 100):** builds when you hit mobs, when you block, and twice as fast while it rains; a thunderstorm or
+  being struck by lightning (a lightning rod nearby) fills it at once and does you no harm in the full set. Shown as a
+  small bar by the hotbar while holding a Stormforged weapon.
+- **Thunderstrike Hammer** (replaces the sword and battleaxe): heavy hits chain lightning to up to 3 mobs. Crouch and
+  strike the ground at full Charge for a slam: a shockwave that knocks back and strikes every hostile within 5 blocks.
+  A nod to Thor, the Thunder Bee.
+- **Tempest Spear** (replaces the longbow): thrown like a trident and returns on its own. At full Charge the throw calls
+  a lightning bolt where it lands; in rain it flies faster.
+- **Stormcaller Rod** (new, ties into Iron's Spells): counts as a lightning-school staff (+lightning spell power, +mana).
+  Right-click spends 50 Charge to cast a chain lightning burst without mana.
+- **Stormforged Bulwark** (kept): every blocked hit adds Charge; blocking at full Charge releases a thunderclap that
+  knocks attackers back.
+- **The spade is dropped** (Mystical Agriculture's own tools already cover digging).
+- **Armour:** the shared numbers (+1 heart and 10% magic resistance a piece). Full set: Storm Dash (double-tap jump in
+  the air to dash forward on a lightning trail, 30 Charge, short cooldown), immunity to lightning, and Thunder Bees
+  within 16 blocks defend you as their storm-guard job.
+- **Recipe:** the Stormforged Ingot on the Infusion Altar, then normal shapes with blaze rods as handles, like Soulforged.
