@@ -20,8 +20,9 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.BooleanValue POCKETS;
     public static final ForgeConfigSpec.IntValue POCKET_RARITY, COMPASS_REACH, SPECTACLES_RANGE;
     public static final ForgeConfigSpec.DoubleValue ECHO_BLOOM_CHANCE, RESONANCE_GROWTH;
-    public static final ForgeConfigSpec.DoubleValue EXTRACTOR_PER_STONE;
-    public static final ForgeConfigSpec.IntValue EXTRACTOR_MAX_STONES, ATTUNE_RATE, RESONANCE_PER_MB, SHARD_MB, CELL_CAPACITY, STREAM_REACH;
+    public static final ForgeConfigSpec.DoubleValue EXTRACTOR_DRAW;
+    public static final ForgeConfigSpec.IntValue EXTRACTOR_REACH, EXTRACTOR_MOST, SLIVER_MB, BLOOM_MB, CLUSTER_MB, ATTUNE_RATE, RESONANCE_PER_MB, CELL_CAPACITY, STREAM_REACH;
+    public static final ForgeConfigSpec.BooleanValue GEODES_REGROW;
     public static final ForgeConfigSpec.BooleanValue ANVIL_BEAT;
 
     public static final ForgeConfigSpec.BooleanValue ROTATION;
@@ -91,18 +92,23 @@ public final class ServerConfig {
                 .defineInRange("pocketRarity", 25, 1, 1000);
         ECHO_BLOOM_CHANCE = b.comment("Chance that a pocket has an Echo Bloom (it drops a Resonant Heart).")
                 .defineInRange("echoBloomChance", 0.2, 0.0, 1.0);
-        RESONANCE_GROWTH = b.comment("Chance that a Singing Stone grows a crystal stage when it gets a random tick (budding amethyst: 0.2).")
+        RESONANCE_GROWTH = b.comment("Chance that a Budding Resonance grows a crystal stage when it gets a random tick (budding amethyst: 0.2).")
                 .defineInRange("growthChance", 0.2, 0.0, 1.0);
         COMPASS_REACH = b.comment("How many chunks away the Resonance Compass finds a pocket.")
                 .defineInRange("compassReach", 6, 1, 16);
         SPECTACLES_RANGE = b.comment("How many blocks away the Inspector's Spectacles outline what an Assembler reaches.")
                 .defineInRange("spectaclesRange", 16, 4, 64);
-        EXTRACTOR_PER_STONE = b.comment("mB of Raw Resonance a Resonance Extractor draws each second for every Singing Stone within 6 blocks.")
-                .defineInRange("extractorPerStone", 1.0, 0.0, 100.0);
-        EXTRACTOR_MAX_STONES = b.comment("Most Singing Stones an Extractor counts.").defineInRange("extractorMostStones", 12, 1, 64);
-        ATTUNE_RATE = b.comment("Resonance the Attuner makes each tick (20 ticks = 1 second).").defineInRange("attuneRate", 10, 1, 1000);
-        RESONANCE_PER_MB = b.comment("Resonance made from each mB of Raw Resonance.").defineInRange("resonancePerMb", 10, 1, 1000);
-        SHARD_MB = b.comment("mB of Raw Resonance one Resonance Shard melts into in the Attuner.").defineInRange("shardMb", 100, 1, 1000);
+        EXTRACTOR_REACH = b.comment("How many blocks away the Resonance Extractor draws from crystals.").defineInRange("extractorReach", 6, 2, 12);
+        EXTRACTOR_DRAW = b.comment("mB of Raw Resonance the Extractor draws from each crystal every tick (20 ticks = 1 second).")
+                .defineInRange("extractorDraw", 0.5, 0.01, 100.0);
+        EXTRACTOR_MOST = b.comment("Most crystals the Extractor draws from at once (the nearest first).").defineInRange("extractorMostCrystals", 8, 1, 64);
+        SLIVER_MB = b.comment("mB of Raw Resonance a Resonance Sliver holds.").defineInRange("sliverHolds", 250, 0, 100000);
+        BLOOM_MB = b.comment("mB of Raw Resonance a Resonance Bloom holds.").defineInRange("bloomHolds", 600, 0, 100000);
+        CLUSTER_MB = b.comment("mB of Raw Resonance a Resonance Cluster holds.").defineInRange("clusterHolds", 1500, 0, 100000);
+        GEODES_REGROW = b.comment("When a crystal is drained dark, its Budding Resonance keeps growing new crystals (false: the geode dies, so",
+                "players go looking for new ones; owner's choice, 22 Dec).").define("drainedGeodesRegrow", false);
+        ATTUNE_RATE = b.comment("Resonance the Attuner makes each tick (20 ticks = 1 second).").defineInRange("attuneRate", 50, 1, 10000);
+        RESONANCE_PER_MB = b.comment("Resonance made from each mB of Raw Resonance.").defineInRange("resonancePerMb", 25, 1, 1000);
         CELL_CAPACITY = b.comment("Resonance one Resonance Cell holds.").defineInRange("cellCapacity", 50000, 1000, 10_000_000);
         STREAM_REACH = b.comment("How many blocks the Attuner's stream of light reaches to find a Cell.").defineInRange("streamReach", 12, 2, 32);
         b.pop();

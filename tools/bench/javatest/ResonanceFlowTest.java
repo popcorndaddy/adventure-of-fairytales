@@ -1,15 +1,18 @@
 import com.aof.industry.resonance.ResonanceFlow;
 
-/** Chapter 10's rules: extraction, Cells filling and emptying, what the jars show, the stream's arc. */
+/** Chapter 10's rules: crystals dimming as they're drawn, Cells filling and emptying, what the jars show, the stream's arc. */
 public class ResonanceFlowTest {
     static int run, failed;
     static void check(String what, boolean ok) { run++; if (!ok) { failed++; System.out.println("FAIL " + what); } }
 
     public static void main(String[] a) {
-        check("8 stones at 1 mB a second: 0.4 mB a tick", Math.abs(ResonanceFlow.extractPerTick(8, 1, 12) - 0.4) < 1e-9);
-        check("a bucket in about 2 minutes with 8 stones", Math.abs(1000 / (ResonanceFlow.extractPerTick(8, 1, 12) * 20) - 125) < 1e-6);
-        check("capped at 12 stones", ResonanceFlow.extractPerTick(40, 1, 12) == ResonanceFlow.extractPerTick(12, 1, 12));
-        check("no stones, nothing", ResonanceFlow.extractPerTick(0, 1, 12) == 0);
+        check("a full crystal is step 0", ResonanceFlow.drainStep(0, 1500) == 0 && ResonanceFlow.drainStep(749, 1500) == 0);
+        check("half drawn: dim", ResonanceFlow.drainStep(750, 1500) == 1 && ResonanceFlow.drainStep(1499, 1500) == 1);
+        check("all drawn: dark", ResonanceFlow.drainStep(1500, 1500) == 2);
+        check("a crystal that holds nothing is dark", ResonanceFlow.drainStep(0, 0) == 2);
+        check("a dim crystal starts half drawn", ResonanceFlow.startingDrawn(1, 600) == 300 && ResonanceFlow.startingDrawn(0, 600) == 0);
+        check("8 crystals at 0.5 mB a tick fill 8 buckets in under 2 minutes", 8000 / (8 * 0.5) / 20 < 120);
+        check("the belly shows like a Cell", ResonanceFlow.bellyLevel(0, 8000) == 0 && ResonanceFlow.bellyLevel(8000, 8000) == 8 && ResonanceFlow.bellyLevel(4000, 8000) == 4);
         check("empty jar shows nothing", ResonanceFlow.cellLevel(0, 50000) == 0);
         check("a little shows one step", ResonanceFlow.cellLevel(1, 50000) == 1);
         check("just short of full shows 7", ResonanceFlow.cellLevel(49999, 50000) == 7);

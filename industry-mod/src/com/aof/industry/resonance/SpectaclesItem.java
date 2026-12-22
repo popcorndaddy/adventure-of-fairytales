@@ -20,7 +20,7 @@ import java.util.List;
  * Inspector's Spectacles (the owner's pick over a monocle, 22 Dec): round wire glasses worn in the head slot, or Curios's
  * head slot when Curios is installed, so they don't cost you a helmet. While you wear
  * them you see the workshop's hidden workings: what your Assembler reaches (outlined through walls), which way belts and arms
- * carry, and a readout of the machine or Singing Stone you look at. The work is in Spectacles (server) and SpectaclesOverlay.
+ * carry, and a readout of the machine or Budding Resonance you look at. The work is in Spectacles (server) and SpectaclesOverlay.
  */
 public class SpectaclesItem extends Item implements Equipable {
     public SpectaclesItem(Properties p) { super(p.stacksTo(1)); }

@@ -104,6 +104,7 @@ New tasks continue from #205.
   Done 19 Dec (Main): #201 settled, branch on `main`.
 
 ## Log (newest first; keep about the last ten lines)
+- 22 Dec 19:55, Duet: #190 Ch 9-10 rebuilt to the owner's redesign (Budding Resonance, crystals that dim and go dark, fuel-free Extractor, three-block Attuner), not compiled; see the handoff.
 - 22 Dec 16:40, Duet: #190 owner cut the Resonance Phial, Ward and Quiet; Ch 9-10 redesign (crystals feed the Extractor, finite geodes, three-block Attuner) previewed, waiting on the owner's OK; see the handoff.
 - 22 Dec 09:45, Duet: #190 Chapter 10 implemented (not compiled); Curios slot for the spectacles; see the handoff's newest section.
 - 22 Dec 07:30, Duet: #190 Chapter 9 (Resonance pockets, compass, Inspector's Spectacles) implemented on `claude/project-thread-wiqmxr`, not compiled; see the handoff's newest section.

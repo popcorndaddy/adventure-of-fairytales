@@ -1,16 +1,23 @@
 package com.aof.industry.resonance;
 
 /**
- * Chapter 10's numbers, kept apart from Minecraft so the bench can check them: how fast an Extractor draws, how a stack of
+ * Chapter 10's numbers, kept apart from Minecraft so the bench can check them: how a crystal dims as an Extractor draws it, how a stack of
  * Cells fills and empties, what the jars show, and the arc the stream of light follows.
  */
 public final class ResonanceFlow {
     private ResonanceFlow() {}
 
-    /** mB of Raw Resonance an Extractor draws each tick: perStone mB a second for every Singing Stone in reach, up to maxStones. */
-    public static double extractPerTick(int stones, double perStone, int maxStones) {
-        return Math.min(Math.max(stones, 0), maxStones) * perStone / 20.0;
+    /** How dim a crystal is once drawn mB of its holds mB have been taken: 0 full, 1 dim (half or more gone), 2 dark (empty). */
+    public static int drainStep(double drawn, double holds) {
+        if (holds <= 0 || drawn >= holds - 1e-9) return 2;
+        return drawn >= holds / 2 - 1e-9 ? 1 : 0;
     }
+
+    /** Where to start counting on a crystal that is already dim (a dim one has half its energy left). */
+    public static double startingDrawn(int step, double holds) { return step <= 0 ? 0 : step == 1 ? holds / 2 : holds; }
+
+    /** The Extractor's belly, 0 (empty) to 8 (full), the same way a Cell shows. */
+    public static int bellyLevel(long stored, long cap) { return steps(stored, cap, 8); }
 
     /** The light in a Cell, 0 (empty) to 8 (full). Any charge shows at least one step; only a full Cell shows all eight. */
     public static int cellLevel(long stored, long cap) { return steps(stored, cap, 8); }

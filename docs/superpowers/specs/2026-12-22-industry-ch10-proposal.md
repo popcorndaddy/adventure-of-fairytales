@@ -5,7 +5,7 @@ Phial; Cell in iron and brass (owner's pick of three). The Extractor burns furna
 from boilers). Cells don't pass to other Cells yet; the Attuner sends to the nearest stack with room. From the v2 spec (§2 Ch 10 and "Finding and using Resonance"): Resonance Extractor, Raw
 Resonance, Resonance Attuner, Resonance Cell and Phial, streams of light between Resonance blocks, no pipes.
 >
-> **22 Dec, owner:** the Resonance Phial is cut (a Cell carries Resonance and keeps it when broken; Iron's has its own mana potions). The Extractor and Attuner are being redesigned (crystals feed the Extractor, drained geodes stay dead, the Attuner becomes three blocks); see the newest handoff.
+> **22 Dec, owner:** the Resonance Phial is cut (a Cell carries Resonance and keeps it when broken; Iron's has its own mana potions). The Extractor and Attuner were redesigned and rebuilt the same day (crystals feed the Extractor, drained geodes stay dead, the Attuner is three blocks); see the handoff's 19:55 section.
 
 ## The player's moment
 You set an Extractor into the wall of your pocket and light it. It drinks from the Singing Stones and fills with glowing Raw

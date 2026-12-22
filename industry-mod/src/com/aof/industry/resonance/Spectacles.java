@@ -55,9 +55,9 @@ public final class Spectacles {
     static List<Component> readout(ServerLevel level, BlockPos pos) {
         List<Component> out = new ArrayList<>();
         var state = level.getBlockState(pos);
-        if (state.is(Registry.SINGING_STONE.get())) {
+        if (state.is(Registry.BUDDING_RESONANCE.get())) {
             int ripe = 0, growing = 0, empty = 0;
-            for (ResonanceRules.Stage s : SingingStoneBlock.faces(level, pos))
+            for (ResonanceRules.Stage s : BuddingResonanceBlock.faces(level, pos))
                 switch (s) { case CLUSTER -> ripe++; case SLIVER, BLOOM -> growing++; default -> empty++; }
             out.add(Component.translatable("spectacles.aof_industry.stone.ripe", ripe));
             out.add(Component.translatable("spectacles.aof_industry.stone.growing", growing));
@@ -66,7 +66,18 @@ public final class Spectacles {
                     : Component.translatable("spectacles.aof_industry.stone.pace", ResonanceRules.roughly(secs)));
             return out;
         }
+        if (state.getBlock() instanceof ResonanceCrystalBlock.Drainable d) {
+            int step = state.getValue(ResonanceCrystalBlock.Drainable.DRAIN);
+            out.add(step == 2 ? Component.translatable("spectacles.aof_industry.crystal.drained")
+                    : Component.translatable("spectacles.aof_industry.crystal.holds", PowerReading.number((long) (d.holds() - ResonanceFlow.startingDrawn(step, d.holds())))));
+            return out;
+        }
         BlockEntity be = level.getBlockEntity(pos);
+        if (be instanceof AttunerPartBlockEntity) {
+            AttunerBlockEntity a = AttunerPartBlock.basin(level, pos, state.getBlock() instanceof AttunerPartBlock b && b.crown());
+            out.add(a != null ? a.status() : Component.translatable("block.aof_industry.resonance_attuner.no_basin"));
+            return out;
+        }
         if (be instanceof CellBlockEntity c) {
             long[] t = c.stackTotals();
             out.add(Component.translatable("block.aof_industry.resonance_cell.holds", PowerReading.number(t[0]), PowerReading.number(t[1])));

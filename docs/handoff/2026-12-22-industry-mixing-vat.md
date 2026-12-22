@@ -121,3 +121,28 @@ Plan `docs/superpowers/specs/2026-12-22-industry-ch10-proposal.md` (APPROVED wit
   textures in `art.py`), draining a crystal stops its budding block, drained geodes stay dead (owner's pick; config for regrowth).
   Raw Resonance turns murky violet. The Attuner becomes three stacked blocks: basin, column (three turning rings), crown (floating
   crystal). Art scripts updated in `machines.py`/`art.py`; block assets NOT regenerated and Java not changed yet.
+
+## 22 Dec 19:55 (Duet): Ch 9-10 rebuilt to the owner's redesign (not compiled)
+- **Budding Resonance** replaces the Singing Stone (id `budding_resonance`, class `BuddingResonanceBlock`, same texture; POI and compass
+  follow). It only grows crystals that are still full.
+- **Crystals hold energy:** sliver/bloom/cluster are `ResonanceCrystalBlock.Drainable` with `drain` 0 full / 1 dim / 2 dark (light and
+  motes drop with it; `_dim`/`_dark` models and textures). Holds 250 / 600 / 1,500 mB (config). When one goes dark,
+  `BuddingResonanceBlock.exhaust` turns the Budding Resonance it grew from into a plain Resonance Block, so a geode is finite
+  (`drainedGeodesRegrow`, default false). The Echo Bloom isn't drainable.
+- **Extractor:** no fuel, no tap, no stone count, no one-per-pocket rule. Draws 0.5 mB a tick from each charged crystal within 6
+  blocks, up to 8 at once, nearest first; blockstate `facing`, `drawing`, `level` 0-8 (multipart belly overlay); client threads of
+  light to the fork and a ring now and then; keeps its tank when broken (loot copies `Tank` only).
+- **Attuner = three blocks:** `resonance_attuner` (Basin, the block entity: tank, attuning, stream), `resonance_attuner_column`,
+  `resonance_attuner_crown` (`AttunerPartBlock`, one `resonance_attuner_part` block entity for client motion only). Works only when
+  stacked Basin, Column, Crown; the stream leaves from the Crown. `AttunerRenderer` turns three rings on the Column (ease in and out,
+  about two seconds) and floats and turns the Crown's crystal, full bright. Shards no longer go into the Attuner (only the Extractor
+  makes Raw Resonance, so nothing is infinite). Rates: 25 Resonance per mB, 50 a tick.
+- **Raw Resonance** is murky violet (liquid, bucket, map colour purple).
+- **Recipes shaped like the blocks:** Extractor `B B / GSG / PPP`, Basin `P P / P P / BPB`, Column ` G / BGB / G `, Crown
+  `B B / R / PBP`.
+- **Tests:** `run_resonance_flow.sh` 18/18, `run_resonance.sh` 14/14 here; `HumTests` rewritten (crystals dim and go dark, the root
+  dies; the Attuner works only whole and fills Cells bottom first), `ResonanceTests` renamed; gametests not run.
+- **Likely compile spots:** `ResonanceCrystalBlock.Drainable` adding a property in `createBlockStateDefinition` of an
+  `AmethystClusterBlock` subclass; `AttunerPartBlock.getTicker` returning null on the server; `AttunerRenderer` using
+  `MachineRenderers.model` with `LightTexture.FULL_BRIGHT`; the multipart Extractor blockstate.
+- **Next:** Chapter 11 (Kindling, Reach, Glean; the Rune Table draws from a Cell within 6 blocks), plan already in the Ch 11 proposal.

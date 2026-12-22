@@ -30,7 +30,7 @@ VEIN = [(13, 1, 'j'), (12, 2, 'k'), (12, 3, 'l'), (11, 4, 'l'), (10, 5, 'k'), (1
 BLOCK = ["jlkjjjiihgijjjjh", "jjjjjiihhgijkjih", "jjjkiihhgiijjjih", "ijjiihhgiiijjiih", "iiiihhggijjjiihg", "ghhhhggijjkjiihg",
          "hgggggijjkljiihg", "hhhhgijjkkjjiihg", "iihhgijkkjjiihhg", "jiihgijjjjiihhgg", "jjihggiiiiihhggh", "jjjhgghhhhhhggii",
          "kjjihggggggggiij", "jkjiihhhgghiijjj", "ijjjiihhhghijjkj", "iijjjiihhghijjjj"]   # big broken facets, lit top-left, dark joints (22 Dec, redrawn: the scale pattern read as fish scales)
-# Singing Stone: the same crystal, split from a dark heart by four lit cracks and broken rings, like a sound spreading out:
+# Budding Resonance: the same crystal, split from a dark heart by four lit cracks and broken rings, like a sound spreading out:
 # our mark, unlike budding amethyst's dark cross
 SING_MARKS = {(7, 7): 'g', (8, 7): 'g', (7, 8): 'g', (8, 8): 'g', (6, 6): 'h', (9, 6): 'h', (6, 9): 'h', (9, 9): 'h',
               (5, 5): 'l', (4, 4): 'l', (3, 3): 'k', (10, 5): 'l', (11, 4): 'l', (12, 3): 'k', (5, 10): 'l', (4, 11): 'l', (3, 12): 'k',
@@ -81,7 +81,7 @@ def models(M):
     """Block models: cube blocks; the three crystal stages as crossed planes (like vanilla's buds, growing on whichever face
     they're on, turned by the blockstate); the Echo Bloom as a lit prism with four leaning side prisms."""
     os.makedirs(M, exist_ok=True)
-    for n in ('resonant_slate', 'resonance_block', 'singing_stone'):
+    for n in ('resonant_slate', 'resonance_block', 'budding_resonance'):
         faces = {f: {"uv": [0, 0, 16, 16], "texture": "#all", "cullface": f} for f in ("north", "south", "east", "west", "up", "down")}
         json.dump({"parent": "minecraft:block/block", "textures": {"all": f"aof_industry:block/{n}", "particle": f"aof_industry:block/{n}"},
                    "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": faces}]}, open(f"{M}/{n}.json", "w"))
@@ -92,6 +92,8 @@ def models(M):
         json.dump({"ambientocclusion": False, "textures": {"particle": t, "c": t}, "render_type": "minecraft:cutout",
                    "elements": [plane([0.8, 0, 8], [15.2, 16, 8], "north", "south"), plane([8, 0, 0.8], [8, 16, 15.2], "west", "east")]},
                   open(f"{M}/{n}.json", "w"))
+        for k in ('dim', 'dark'):          # drawn down by an Extractor: the same planes, dimmer pictures
+            json.dump({"parent": f"aof_industry:block/{n}", "textures": {"particle": f"{t}_{k}", "c": f"{t}_{k}"}}, open(f"{M}/{n}_{k}.json", "w"))
     t = "aof_industry:block/echo_bloom"; F = lambda uv: {k: {"uv": uv, "texture": "#e"} for k in ("north", "south", "east", "west")}
     def el(lo, hi, side_uv, rot, top_uv=(10, 0, 14, 4)):
         f = F(list(side_uv)); f["up"] = {"uv": list(top_uv), "texture": "#e"}; f["down"] = {"uv": [0, 15, 4, 16], "texture": "#e"}
@@ -106,7 +108,7 @@ def models(M):
 
 if __name__ == '__main__':
     A = sys.argv[1]; T = A + '/textures/block/'
-    slate().save(T + 'resonant_slate.png'); grid_img(BLOCK).save(T + 'resonance_block.png'); singing().save(T + 'singing_stone.png')
+    slate().save(T + 'resonant_slate.png'); grid_img(BLOCK).save(T + 'resonance_block.png'); singing().save(T + 'budding_resonance.png')
     for n, g in (('resonance_cluster', CLUSTER), ('resonance_bloom', BLOOM), ('resonance_sliver', SLIVER)):
         grid_img(g).save(T + n + '.png'); grid_img(recolour(g, DIM)).save(T + n + '_dim.png'); grid_img(recolour(g, DARK)).save(T + n + '_dark.png')
     grid_img(echo_rows()).save(T + 'echo_bloom.png')

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B B",
+    " R ",
+    "PBP"
+  ],
+  "key": {
+    "B": {
+      "item": "aof_industry:emberbrass_ingot"
+    },
+    "R": {
+      "item": "aof_industry:resonance_block"
+    },
+    "P": {
+      "item": "aof_industry:iron_plate"
+    }
+  },
+  "result": {
+    "item": "aof_industry:resonance_attuner_crown"
+  }
+}

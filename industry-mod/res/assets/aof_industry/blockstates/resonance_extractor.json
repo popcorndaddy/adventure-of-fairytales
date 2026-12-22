@@ -1,34 +1,103 @@
 {
-  "variants": {
-    "facing=north,lit=false": {
-      "model": "aof_industry:block/resonance_extractor"
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "aof_industry:block/resonance_extractor"
+      }
     },
-    "facing=north,lit=true": {
-      "model": "aof_industry:block/resonance_extractor"
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "aof_industry:block/resonance_extractor",
+        "y": 90
+      }
     },
-    "facing=east,lit=false": {
-      "model": "aof_industry:block/resonance_extractor",
-      "y": 90
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "aof_industry:block/resonance_extractor",
+        "y": 180
+      }
     },
-    "facing=east,lit=true": {
-      "model": "aof_industry:block/resonance_extractor",
-      "y": 90
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "aof_industry:block/resonance_extractor",
+        "y": 270
+      }
     },
-    "facing=south,lit=false": {
-      "model": "aof_industry:block/resonance_extractor",
-      "y": 180
+    {
+      "when": {
+        "level": "1"
+      },
+      "apply": {
+        "model": "aof_industry:block/resonance_extractor_level_1"
+      }
     },
-    "facing=south,lit=true": {
-      "model": "aof_industry:block/resonance_extractor",
-      "y": 180
+    {
+      "when": {
+        "level": "2"
+      },
+      "apply": {
+        "model": "aof_industry:block/resonance_extractor_level_2"
+      }
     },
-    "facing=west,lit=false": {
-      "model": "aof_industry:block/resonance_extractor",
-      "y": 270
+    {
+      "when": {
+        "level": "3"
+      },
+      "apply": {
+        "model": "aof_industry:block/resonance_extractor_level_3"
+      }
     },
-    "facing=west,lit=true": {
-      "model": "aof_industry:block/resonance_extractor",
-      "y": 270
+    {
+      "when": {
+        "level": "4"
+      },
+      "apply": {
+        "model": "aof_industry:block/resonance_extractor_level_4"
+      }
+    },
+    {
+      "when": {
+        "level": "5"
+      },
+      "apply": {
+        "model": "aof_industry:block/resonance_extractor_level_5"
+      }
+    },
+    {
+      "when": {
+        "level": "6"
+      },
+      "apply": {
+        "model": "aof_industry:block/resonance_extractor_level_6"
+      }
+    },
+    {
+      "when": {
+        "level": "7"
+      },
+      "apply": {
+        "model": "aof_industry:block/resonance_extractor_level_7"
+      }
+    },
+    {
+      "when": {
+        "level": "8"
+      },
+      "apply": {
+        "model": "aof_industry:block/resonance_extractor_level_8"
+      }
     }
-  }
+  ]
 }

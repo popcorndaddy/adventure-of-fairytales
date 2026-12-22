@@ -40,7 +40,7 @@ public class ResonancePocketFeature extends GeodeFeature {
         for (BlockPos p : BlockPos.betweenClosed(centre.offset(-4, -5, -4), centre.offset(4, 3, 4))) {
             if (!level.getBlockState(p).isAir() || !level.getBlockState(p.above()).isAir()) continue;
             BlockState below = level.getBlockState(p.below());
-            if (!below.is(Registry.RESONANCE_BLOCK.get()) && !below.is(Registry.SINGING_STONE.get())) continue;
+            if (!below.is(Registry.RESONANCE_BLOCK.get()) && !below.is(Registry.BUDDING_RESONANCE.get())) continue;
             double d = p.distSqr(centre) + r.nextDouble();
             if (d < bestD) { bestD = d; best = p.immutable(); }
         }

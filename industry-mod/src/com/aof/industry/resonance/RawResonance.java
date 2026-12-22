@@ -57,7 +57,7 @@ public final class RawResonance {
     public static final RegistryObject<FlowingFluid> STILL_FLUID = FLUIDS.register("raw_resonance", () -> new ForgeFlowingFluid.Source(PROPS[0]));
     public static final RegistryObject<FlowingFluid> FLOWING_FLUID = FLUIDS.register("flowing_raw_resonance", () -> new ForgeFlowingFluid.Flowing(PROPS[0]));
     public static final RegistryObject<LiquidBlock> BLOCK = Registry.BLOCKS.register("raw_resonance", () -> new Glowing(STILL_FLUID,
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).replaceable().noCollission().strength(100f).noLootTable()
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).replaceable().noCollission().strength(100f).noLootTable()
                     .liquid().pushReaction(PushReaction.DESTROY).lightLevel(s -> 10)));
     public static final RegistryObject<Item> BUCKET = Registry.ITEMS.register("raw_resonance_bucket",
             () -> new BucketItem(STILL_FLUID, new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));

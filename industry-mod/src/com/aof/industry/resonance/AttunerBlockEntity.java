@@ -11,7 +11,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -21,15 +20,15 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
-import net.minecraftforge.items.IItemHandler;
 import org.joml.Vector3f;
 
 import javax.annotation.Nullable;
 
 /**
- * The Resonance Attuner: pour Raw Resonance in (bucket or any pipe) or drop shards in (100 mB each), and it turns it into
- * Resonance, 10 for each mB, 200 a second, with no fuel. What it makes drifts through the air as a ribbon of light to the nearest
- * Cell stack with room within 12 blocks.
+ * The Resonance Attuner, a three-block stack (owner, 22 Dec: it turns raw energy into a pure form and should look it): this Basin
+ * at the bottom, an Attuner Column on it and an Attuner Crown on top. Pour Raw Resonance into the Basin (bucket or any pipe) and,
+ * once the stack is whole, it turns it into Resonance (25 for each mB, 1,000 a second, no fuel); the liquid rises and clears up
+ * the column and the Crown's crystal sends it as a ribbon of light to the nearest Cell stack with room within 12 blocks.
  */
 public class AttunerBlockEntity extends BlockEntity {
     private static final DustParticleOptions LIGHT = new DustParticleOptions(new Vector3f(0.62f, 0.9f, 0.95f), 0.7f),
@@ -50,12 +49,12 @@ public class AttunerBlockEntity extends BlockEntity {
     public long buffer() { return buffer; }
     public FluidTank tank() { return tank; }
 
-    /** A shard dropped in melts to 100 mB, if there's room. */
-    public boolean addShard() {
-        int mb = ServerConfig.SHARD_MB.get();
-        if (tank.getSpace() < mb) return false;
-        tank.fill(new FluidStack(RawResonance.STILL_FLUID.get(), mb), IFluidHandler.FluidAction.EXECUTE);
-        return true;
+    public boolean attuning() { return attuning; }
+
+    /** The stack is whole: a Column on this Basin and a Crown on the Column. */
+    public boolean whole() {
+        return level != null && level.getBlockState(worldPosition.above()).is(Registry.RESONANCE_ATTUNER_COLUMN.get())
+                && level.getBlockState(worldPosition.above(2)).is(Registry.RESONANCE_ATTUNER_CROWN.get());
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState s, AttunerBlockEntity a) { a.work(); }
@@ -64,14 +63,14 @@ public class AttunerBlockEntity extends BlockEntity {
         int rate = ServerConfig.ATTUNE_RATE.get(), perMb = ServerConfig.RESONANCE_PER_MB.get();
         boolean nowAttuning = false;
         double need = (double) rate / perMb;                                   // mB this tick
-        if (buffer + rate <= BUFFER && tank.getFluidAmount() >= Math.ceil(owed + need - 1e-9)) {
+        if (whole() && buffer + rate <= BUFFER && tank.getFluidAmount() >= Math.ceil(owed + need - 1e-9)) {
             owed += need;
             int whole = (int) (owed + 1e-9);
             if (whole > 0) { owed -= whole; tank.drain(whole, IFluidHandler.FluidAction.EXECUTE); }
             buffer += rate; nowAttuning = true; setChanged();
         }
         boolean nowSending = false;
-        if (buffer > 0) {
+        if (buffer > 0 && whole()) {
             if (--look <= 0 || target == null || !(level.getBlockEntity(target) instanceof CellBlockEntity)) {
                 look = 20;
                 CellBlockEntity c = CellBlockEntity.nearestWithRoom(level, worldPosition, ServerConfig.STREAM_REACH.get());
@@ -86,16 +85,16 @@ public class AttunerBlockEntity extends BlockEntity {
         if (nowAttuning != attuning || nowSending != sending) { attuning = nowAttuning; sending = nowSending; sync(); }
     }
 
-    /** The liquid swirling up in the dome while it attunes, and the ribbon of light while it sends. */
+    /** Motes spiralling up the column while it attunes, and the ribbon of light from the Crown's crystal while it sends. */
     public static void clientTick(Level level, BlockPos pos, BlockState s, AttunerBlockEntity a) {
         var r = level.random;
         long t = level.getGameTime();
         if (a.attuning && r.nextInt(2) == 0) {
-            double ang = t * 0.35 + r.nextDouble(), rad = 0.22 + r.nextDouble() * 0.06, y = 0.38 + (t % 20) / 20.0 * 0.35;
+            double ang = t * 0.35 + r.nextDouble(), rad = 0.22 + r.nextDouble() * 0.06, y = 1.1 + (t % 30) / 30.0 * 0.85;
             level.addParticle(DEEP, pos.getX() + 0.5 + Math.cos(ang) * rad, pos.getY() + y, pos.getZ() + 0.5 + Math.sin(ang) * rad, 0, 0.01, 0);
         }
         if (a.sending && a.target != null) {
-            double[] from = {pos.getX() + 0.5, pos.getY() + 0.95, pos.getZ() + 0.5}, to = {a.target.getX() + 0.5, a.target.getY() + 0.85, a.target.getZ() + 0.5};
+            double[] from = {pos.getX() + 0.5, pos.getY() + 2.7, pos.getZ() + 0.5}, to = {a.target.getX() + 0.5, a.target.getY() + 0.85, a.target.getZ() + 0.5};
             for (int k = 0; k < 4; k++) {                                   // four motes spaced along the arc, moving along it over time
                 double u = ((t % 40) / 40.0 + k / 4.0) % 1.0;
                 double[] p = ResonanceFlow.stream(from, to, u);
@@ -105,11 +104,12 @@ public class AttunerBlockEntity extends BlockEntity {
     }
 
     public Component status() {
+        if (!whole()) return Component.translatable("block.aof_industry.resonance_attuner.unbuilt", tank.getFluidAmount(), tank.getCapacity());
         return Component.translatable("block.aof_industry.resonance_attuner.status", tank.getFluidAmount(), tank.getCapacity(), buffer,
                 Component.translatable(target == null ? "block.aof_industry.resonance_attuner.no_cell" : "block.aof_industry.resonance_attuner.to_cell"));
     }
 
-    // ---- Raw Resonance and shards in
+    // ---- Raw Resonance in
     private final IFluidHandler fillOnly = new IFluidHandler() {
         @Override public int getTanks() { return 1; }
         @Override public FluidStack getFluidInTank(int t) { return tank.getFluid(); }
@@ -119,29 +119,13 @@ public class AttunerBlockEntity extends BlockEntity {
         @Override public FluidStack drain(FluidStack s, FluidAction a) { return FluidStack.EMPTY; }
         @Override public FluidStack drain(int n, FluidAction a) { return FluidStack.EMPTY; }
     };
-    private final IItemHandler shardsIn = new IItemHandler() {
-        @Override public int getSlots() { return 1; }
-        @Override public ItemStack getStackInSlot(int s) { return ItemStack.EMPTY; }
-        @Override public ItemStack insertItem(int slot, ItemStack s, boolean sim) {
-            if (!s.is(Registry.RESONANCE_SHARD.get())) return s;
-            int room = tank.getSpace() / ServerConfig.SHARD_MB.get(), n = Math.min(room, s.getCount());
-            if (n <= 0) return s;
-            if (!sim) for (int i = 0; i < n; i++) addShard();
-            return s.copyWithCount(s.getCount() - n);
-        }
-        @Override public ItemStack extractItem(int slot, int n, boolean sim) { return ItemStack.EMPTY; }
-        @Override public int getSlotLimit(int s) { return 64; }
-        @Override public boolean isItemValid(int slot, ItemStack s) { return s.is(Registry.RESONANCE_SHARD.get()); }
-    };
     private LazyOptional<IFluidHandler> fluids = LazyOptional.of(() -> fillOnly);
-    private LazyOptional<IItemHandler> items = LazyOptional.of(() -> shardsIn);
     @Override public <T> LazyOptional<T> getCapability(Capability<T> c, @Nullable Direction side) {
         if (c == ForgeCapabilities.FLUID_HANDLER) return fluids.cast();
-        if (c == ForgeCapabilities.ITEM_HANDLER) return items.cast();
         return super.getCapability(c, side);
     }
-    @Override public void invalidateCaps() { super.invalidateCaps(); fluids.invalidate(); items.invalidate(); }
-    @Override public void reviveCaps() { super.reviveCaps(); fluids = LazyOptional.of(() -> fillOnly); items = LazyOptional.of(() -> shardsIn); }
+    @Override public void invalidateCaps() { super.invalidateCaps(); fluids.invalidate(); }
+    @Override public void reviveCaps() { super.reviveCaps(); fluids = LazyOptional.of(() -> fillOnly); }
 
     private void sync() { setChanged(); if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3); }
     @Override protected void saveAdditional(CompoundTag t) {

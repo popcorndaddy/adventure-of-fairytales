@@ -23,7 +23,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 /**
- * The Resonance Compass: points to the nearest Singing Stone within its reach (6 chunks by default), like a lodestone compass,
+ * The Resonance Compass: points to the nearest Budding Resonance within its reach (6 chunks by default), like a lodestone compass,
  * and hums in your hand or hotbar, faster as you close in (the hum is client-side, in ResonanceClient). Out of reach the needle
  * wanders. The server looks once a second, only while the compass is carried where you can use it.
  */
@@ -38,9 +38,9 @@ public class ResonanceCompassItem extends Item {
         aim(stack, find(sl, p.blockPosition(), ServerConfig.COMPASS_REACH.get() * 16), sl.dimension());
     }
 
-    /** The nearest Singing Stone within reach blocks, from the points of interest of loaded chunks; null if none. */
+    /** The nearest Budding Resonance within reach blocks, from the points of interest of loaded chunks; null if none. */
     @Nullable public static BlockPos find(ServerLevel level, BlockPos from, int reach) {
-        return level.getPoiManager().findClosest(h -> h.is(Registry.SINGING_STONE_POI.getKey()), from, reach, PoiManager.Occupancy.ANY).orElse(null);
+        return level.getPoiManager().findClosest(h -> h.is(Registry.BUDDING_RESONANCE_POI.getKey()), from, reach, PoiManager.Occupancy.ANY).orElse(null);
     }
 
     /** Writes the target only when it changes, so the item doesn't twitch in the hand. */

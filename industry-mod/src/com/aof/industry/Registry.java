@@ -198,26 +198,26 @@ public final class Registry {
     // ---- Stage III, Ch 9: Resonance pockets (owner approved 22 Dec) ----
     private static BlockBehaviour.Properties crystal(int light, SoundType sound) {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).forceSolidOn().noOcclusion().sound(sound).strength(1.5f)
-                .lightLevel(s -> light).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY);
+                .lightLevel(s -> com.aof.industry.resonance.ResonanceCrystalBlock.Drainable.light(s, light)).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY);
     }
     public static final RegistryObject<Block> RESONANT_SLATE = block("resonant_slate", () -> new Block(BlockBehaviour.Properties.of()
             .mapColor(MapColor.DEEPSLATE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(3.0f, 6.0f).sound(SoundType.DEEPSLATE)));
     /** Quiet underfoot (calcite's sound, not amethyst's chime), so a pocket stays silent until a compass finds it. */
     public static final RegistryObject<Block> RESONANCE_BLOCK = block("resonance_block", () -> new Block(BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_LIGHT_BLUE).requiresCorrectToolForDrops().strength(1.5f).sound(SoundType.CALCITE)));
-    public static final RegistryObject<Block> SINGING_STONE = block("singing_stone", () -> new com.aof.industry.resonance.SingingStoneBlock(BlockBehaviour.Properties.of()
+    public static final RegistryObject<Block> BUDDING_RESONANCE = block("budding_resonance", () -> new com.aof.industry.resonance.BuddingResonanceBlock(BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_LIGHT_BLUE).randomTicks().requiresCorrectToolForDrops().strength(1.5f).sound(SoundType.CALCITE)
             .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
-    public static final RegistryObject<Block> RESONANCE_SLIVER = block("resonance_sliver", () -> new com.aof.industry.resonance.ResonanceCrystalBlock(3, 4, 0, crystal(1, SoundType.SMALL_AMETHYST_BUD)));
-    public static final RegistryObject<Block> RESONANCE_BLOOM = block("resonance_bloom", () -> new com.aof.industry.resonance.ResonanceCrystalBlock(5, 3, 24, crystal(2, SoundType.LARGE_AMETHYST_BUD)));
-    public static final RegistryObject<Block> RESONANCE_CLUSTER = block("resonance_cluster", () -> new com.aof.industry.resonance.ResonanceCrystalBlock(7, 3, 10, crystal(4, SoundType.AMETHYST_CLUSTER)));
+    public static final RegistryObject<Block> RESONANCE_SLIVER = block("resonance_sliver", () -> new com.aof.industry.resonance.ResonanceCrystalBlock.Drainable(com.aof.industry.resonance.ResonanceRules.Stage.SLIVER, 3, 4, 0, crystal(1, SoundType.SMALL_AMETHYST_BUD)));
+    public static final RegistryObject<Block> RESONANCE_BLOOM = block("resonance_bloom", () -> new com.aof.industry.resonance.ResonanceCrystalBlock.Drainable(com.aof.industry.resonance.ResonanceRules.Stage.BLOOM, 5, 3, 24, crystal(2, SoundType.LARGE_AMETHYST_BUD)));
+    public static final RegistryObject<Block> RESONANCE_CLUSTER = block("resonance_cluster", () -> new com.aof.industry.resonance.ResonanceCrystalBlock.Drainable(com.aof.industry.resonance.ResonanceRules.Stage.CLUSTER, 7, 3, 10, crystal(4, SoundType.AMETHYST_CLUSTER)));
     /** About one pocket in five has one on its floor; it drops a Resonant Heart. */
     public static final RegistryObject<Block> ECHO_BLOOM = block("echo_bloom", () -> new com.aof.industry.resonance.ResonanceCrystalBlock(16, 4, 4, crystal(10, SoundType.AMETHYST_CLUSTER).strength(3f)));
     public static final RegistryObject<net.minecraft.world.level.levelgen.feature.Feature<?>> RESONANCE_POCKET = FEATURES.register("resonance_pocket",
             () -> new com.aof.industry.resonance.ResonancePocketFeature(net.minecraft.world.level.levelgen.feature.configurations.GeodeConfiguration.CODEC));
-    /** Singing Stone as a point of interest (the way villages track beds), which is how the compass finds pockets cheaply. */
-    public static final RegistryObject<net.minecraft.world.entity.ai.village.poi.PoiType> SINGING_STONE_POI = POI_TYPES.register("singing_stone",
-            () -> new net.minecraft.world.entity.ai.village.poi.PoiType(com.google.common.collect.ImmutableSet.copyOf(SINGING_STONE.get().getStateDefinition().getPossibleStates()), 0, 1));
+    /** Budding Resonance as a point of interest (the way villages track beds), which is how the compass finds pockets cheaply. */
+    public static final RegistryObject<net.minecraft.world.entity.ai.village.poi.PoiType> BUDDING_RESONANCE_POI = POI_TYPES.register("budding_resonance",
+            () -> new net.minecraft.world.entity.ai.village.poi.PoiType(com.google.common.collect.ImmutableSet.copyOf(BUDDING_RESONANCE.get().getStateDefinition().getPossibleStates()), 0, 1));
     public static final RegistryObject<Item> RESONANCE_SHARD = item("resonance_shard");
     public static final RegistryObject<Item> RESONANT_HEART = ITEMS.register("resonant_heart", () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
     public static final RegistryObject<Item> RESONANCE_COMPASS = ITEMS.register("resonance_compass", () -> new com.aof.industry.resonance.ResonanceCompassItem(new Item.Properties()));
@@ -228,14 +228,18 @@ public final class Registry {
         return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0f, 6.0f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion().lightLevel(light);
     }
     public static final RegistryObject<Block> RESONANCE_EXTRACTOR = block("resonance_extractor", () -> new com.aof.industry.resonance.ExtractorBlock(
-            resonanceMachine(s -> s.getValue(com.aof.industry.resonance.ExtractorBlock.LIT) ? 11 : 6)));
+            resonanceMachine(s -> s.getValue(com.aof.industry.resonance.ExtractorBlock.DRAWING) ? 10 : 5)));
     public static final RegistryObject<Block> RESONANCE_ATTUNER = block("resonance_attuner", () -> new com.aof.industry.resonance.AttunerBlock(resonanceMachine(s -> 9)));
+    public static final RegistryObject<Block> RESONANCE_ATTUNER_COLUMN = block("resonance_attuner_column", () -> new com.aof.industry.resonance.AttunerPartBlock(false, resonanceMachine(s -> 7)));
+    public static final RegistryObject<Block> RESONANCE_ATTUNER_CROWN = block("resonance_attuner_crown", () -> new com.aof.industry.resonance.AttunerPartBlock(true, resonanceMachine(s -> 12)));
     public static final RegistryObject<Block> RESONANCE_CELL = block("resonance_cell", () -> new com.aof.industry.resonance.CellBlock(
             resonanceMachine(s -> s.getValue(com.aof.industry.resonance.CellBlock.LEVEL) == 0 ? 0 : 4 + s.getValue(com.aof.industry.resonance.CellBlock.LEVEL))));
     public static final RegistryObject<BlockEntityType<com.aof.industry.resonance.ExtractorBlockEntity>> RESONANCE_EXTRACTOR_BE = BLOCK_ENTITIES.register("resonance_extractor",
             () -> BlockEntityType.Builder.of(com.aof.industry.resonance.ExtractorBlockEntity::new, RESONANCE_EXTRACTOR.get()).build(null));
     public static final RegistryObject<BlockEntityType<com.aof.industry.resonance.AttunerBlockEntity>> RESONANCE_ATTUNER_BE = BLOCK_ENTITIES.register("resonance_attuner",
             () -> BlockEntityType.Builder.of(com.aof.industry.resonance.AttunerBlockEntity::new, RESONANCE_ATTUNER.get()).build(null));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.resonance.AttunerPartBlockEntity>> RESONANCE_ATTUNER_PART_BE = BLOCK_ENTITIES.register("resonance_attuner_part",
+            () -> BlockEntityType.Builder.of(com.aof.industry.resonance.AttunerPartBlockEntity::new, RESONANCE_ATTUNER_COLUMN.get(), RESONANCE_ATTUNER_CROWN.get()).build(null));
     public static final RegistryObject<BlockEntityType<com.aof.industry.resonance.CellBlockEntity>> RESONANCE_CELL_BE = BLOCK_ENTITIES.register("resonance_cell",
             () -> BlockEntityType.Builder.of(com.aof.industry.resonance.CellBlockEntity::new, RESONANCE_CELL.get()).build(null));
 

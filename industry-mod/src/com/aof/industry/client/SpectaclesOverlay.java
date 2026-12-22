@@ -34,7 +34,7 @@ import java.util.OptionalDouble;
 /**
  * What the Inspector's Spectacles show while worn: a faint violet outline, through walls, on every storage block an Assembler
  * near you reaches (gold on the Assembler and the machines it uses); small arrows over belts and Transfer Arms showing which
- * way items go; and beside the crosshair, a few plain lines on the machine or Singing Stone you look at. Fades in and out.
+ * way items go; and beside the crosshair, a few plain lines on the machine or Budding Resonance you look at. Fades in and out.
  */
 public final class SpectaclesOverlay {
     private SpectaclesOverlay() {}

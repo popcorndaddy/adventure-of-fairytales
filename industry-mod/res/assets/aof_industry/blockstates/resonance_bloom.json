@@ -1,28 +1,80 @@
 {
   "variants": {
-    "facing=down": {
+    "drain=0,facing=down": {
       "model": "aof_industry:block/resonance_bloom",
       "x": 180
     },
-    "facing=east": {
+    "drain=1,facing=down": {
+      "model": "aof_industry:block/resonance_bloom_dim",
+      "x": 180
+    },
+    "drain=2,facing=down": {
+      "model": "aof_industry:block/resonance_bloom_dark",
+      "x": 180
+    },
+    "drain=0,facing=east": {
       "model": "aof_industry:block/resonance_bloom",
       "x": 90,
       "y": 90
     },
-    "facing=north": {
+    "drain=1,facing=east": {
+      "model": "aof_industry:block/resonance_bloom_dim",
+      "x": 90,
+      "y": 90
+    },
+    "drain=2,facing=east": {
+      "model": "aof_industry:block/resonance_bloom_dark",
+      "x": 90,
+      "y": 90
+    },
+    "drain=0,facing=north": {
       "model": "aof_industry:block/resonance_bloom",
       "x": 90
     },
-    "facing=south": {
+    "drain=1,facing=north": {
+      "model": "aof_industry:block/resonance_bloom_dim",
+      "x": 90
+    },
+    "drain=2,facing=north": {
+      "model": "aof_industry:block/resonance_bloom_dark",
+      "x": 90
+    },
+    "drain=0,facing=south": {
       "model": "aof_industry:block/resonance_bloom",
       "x": 90,
       "y": 180
     },
-    "facing=up": {
+    "drain=1,facing=south": {
+      "model": "aof_industry:block/resonance_bloom_dim",
+      "x": 90,
+      "y": 180
+    },
+    "drain=2,facing=south": {
+      "model": "aof_industry:block/resonance_bloom_dark",
+      "x": 90,
+      "y": 180
+    },
+    "drain=0,facing=up": {
       "model": "aof_industry:block/resonance_bloom"
     },
-    "facing=west": {
+    "drain=1,facing=up": {
+      "model": "aof_industry:block/resonance_bloom_dim"
+    },
+    "drain=2,facing=up": {
+      "model": "aof_industry:block/resonance_bloom_dark"
+    },
+    "drain=0,facing=west": {
       "model": "aof_industry:block/resonance_bloom",
+      "x": 90,
+      "y": 270
+    },
+    "drain=1,facing=west": {
+      "model": "aof_industry:block/resonance_bloom_dim",
+      "x": 90,
+      "y": 270
+    },
+    "drain=2,facing=west": {
+      "model": "aof_industry:block/resonance_bloom_dark",
       "x": 90,
       "y": 270
     }

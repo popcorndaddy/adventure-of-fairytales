@@ -2,8 +2,6 @@ package com.aof.industry.resonance;
 
 import com.aof.industry.Registry;
 import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -21,10 +19,10 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.fluids.FluidUtil;
 
-/** The Resonance Attuner. No screen: pour Raw Resonance in with a bucket, drop shards in by hand, or
- *  right-click with an empty hand to see what it holds. */
+/** The Resonance Attuner's Basin, the bottom of the three-block stack (Basin, Column, Crown). No screen: pour Raw Resonance in
+ *  with a bucket, or right-click with an empty hand to see what it holds. */
 public class AttunerBlock extends BaseEntityBlock {
-    private static final VoxelShape SHAPE = Block.box(1, 0, 1, 15, 16, 15);
+    private static final VoxelShape SHAPE = Block.box(0.5, 0, 0.5, 15.5, 16, 15.5);
     public AttunerBlock(Properties p) { super(p); }
     @Override public RenderShape getRenderShape(BlockState s) { return RenderShape.MODEL; }
     @Override public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return SHAPE; }
@@ -37,13 +35,6 @@ public class AttunerBlock extends BaseEntityBlock {
         if (!(l.getBlockEntity(p) instanceof AttunerBlockEntity a)) return InteractionResult.PASS;
         var held = who.getItemInHand(hand);
         if (FluidUtil.interactWithFluidHandler(who, hand, l, p, hit.getDirection())) return InteractionResult.sidedSuccess(l.isClientSide);
-        if (held.is(Registry.RESONANCE_SHARD.get())) {
-            if (!l.isClientSide && a.addShard()) {
-                if (!who.getAbilities().instabuild) held.shrink(1);
-                l.playSound(null, p, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 0.8f, 1.2f);
-            }
-            return InteractionResult.sidedSuccess(l.isClientSide);
-        }
         if (!held.isEmpty()) return InteractionResult.PASS;
         if (!l.isClientSide) who.displayClientMessage(a.status(), true);
         return InteractionResult.sidedSuccess(l.isClientSide);

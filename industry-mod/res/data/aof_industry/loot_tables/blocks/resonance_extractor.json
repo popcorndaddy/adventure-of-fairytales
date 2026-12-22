@@ -22,11 +22,6 @@
                   "source": "Tank",
                   "target": "BlockEntityTag.Tank",
                   "op": "replace"
-                },
-                {
-                  "source": "Fuel",
-                  "target": "BlockEntityTag.Fuel",
-                  "op": "replace"
                 }
               ]
             }

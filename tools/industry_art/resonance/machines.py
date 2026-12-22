@@ -1,7 +1,7 @@
 """Chapter 10's machines in the workshop set, painted face by face by the shared painter
 (tools/industry_art/assembler_medieval/body.py) on one sheet, resonance_machines.png:
   extractor  a stone plinth, an iron firebox with a glowing grate at the front, a glass belly of Raw Resonance in brass bands, and
-             a brass tap driven into the block behind it (the Singing Stone); an iron lid with a valve wheel
+             a brass tap driven into the block behind it (the Budding Resonance); an iron lid with a valve wheel
   attuner    an iron and stone base with a brass ring, a glass dome over a small crystal that the liquid swirls round, a brass funnel
   cell       a jar of light: an iron lid and foot with brass rings and knob, iron corner posts, glass between; the light fills in 8 steps
              (resonance_cell_level_1..8, drawn over the jar by the blockstate)

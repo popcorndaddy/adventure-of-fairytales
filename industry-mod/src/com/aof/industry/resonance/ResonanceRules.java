@@ -2,7 +2,7 @@ package com.aof.industry.resonance;
 
 /**
  * Chapter 9's numbers, kept apart from Minecraft so the bench can check them: how fast the Resonance Compass hums, how the
- * crystals on a Singing Stone grow, and how long that takes on average.
+ * crystals on a Budding Resonance grow, and how long that takes on average.
  */
 public final class ResonanceRules {
     private ResonanceRules() {}
@@ -21,13 +21,13 @@ public final class ResonanceRules {
         return (float) (1.4 - 0.6 * k);
     }
 
-    /** The three stages a crystal grows through on a Singing Stone; NONE is an empty face. */
+    /** The three stages a crystal grows through on a Budding Resonance; NONE is an empty face. */
     public enum Stage { NONE, SLIVER, BLOOM, CLUSTER;
         /** What one growth step turns this into: an empty face sprouts a sliver, a cluster stays a cluster. */
         public Stage next() { return this == CLUSTER ? CLUSTER : values()[ordinal() + 1]; }
     }
 
-    /** Average seconds between growth steps on one Singing Stone face: a block gets a random tick on average every
+    /** Average seconds between growth steps on one Budding Resonance face: a block gets a random tick on average every
      *  4096 / randomTickSpeed ticks; each tick grows one of its six faces (chosen at random) with the given chance. */
     public static double secondsPerStep(double chance, int randomTickSpeed) {
         if (chance <= 0 || randomTickSpeed <= 0) return Double.POSITIVE_INFINITY;

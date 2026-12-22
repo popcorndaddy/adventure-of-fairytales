@@ -13,15 +13,15 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Chapter 9 (owner approved 22 Dec): Singing Stone grows crystals, what each crystal drops, and the compass finding a pocket. */
+/** Chapter 9 (owner approved 22 Dec): Budding Resonance grows crystals, what each crystal drops, and the compass finding a pocket. */
 public final class ResonanceTests {
     private ResonanceTests() {}
     private static void is(boolean ok, String what) { if (!ok) throw new GameTestAssertException(what); }
     private static final BlockPos STONE = new BlockPos(2, 2, 2);
 
     @InGame(ticks = 20)
-    public static void singingStoneGrowsSliverBloomCluster(GameTestHelper h) {
-        h.setBlock(STONE, Registry.SINGING_STONE.get());
+    public static void buddingResonanceGrowsSliverBloomCluster(GameTestHelper h) {
+        h.setBlock(STONE, Registry.BUDDING_RESONANCE.get());
         var level = h.getLevel(); BlockPos at = h.absolutePos(STONE); BlockState stone = level.getBlockState(at);
         for (int i = 0; i < 2000; i++) stone.randomTick(level, at, level.random);   // ~400 growth steps at the default chance
         int clusters = 0;
@@ -33,7 +33,7 @@ public final class ResonanceTests {
             clusters++;
         }
         is(clusters >= 4, "the open faces ripened to clusters: " + clusters);
-        is(level.getBlockState(at).is(Registry.SINGING_STONE.get()), "the stone itself never runs out");
+        is(level.getBlockState(at).is(Registry.BUDDING_RESONANCE.get()), "it keeps growing while nothing drains it");
         h.succeed();
     }
 
@@ -41,7 +41,7 @@ public final class ResonanceTests {
     public static void whatEachCrystalDrops(GameTestHelper h) {
         var level = h.getLevel(); BlockPos at = h.absolutePos(STONE);
         ItemStack pick = new ItemStack(Items.DIAMOND_PICKAXE);
-        is(Block.getDrops(Registry.SINGING_STONE.get().defaultBlockState(), level, at, null, null, pick).isEmpty(), "Singing Stone drops nothing");
+        is(Block.getDrops(Registry.BUDDING_RESONANCE.get().defaultBlockState(), level, at, null, null, pick).isEmpty(), "Budding Resonance drops nothing");
         is(Block.getDrops(Registry.RESONANCE_SLIVER.get().defaultBlockState(), level, at, null, null, pick).isEmpty(), "an unripe sliver drops nothing");
         for (int i = 0; i < 20; i++) {
             var drops = Block.getDrops(Registry.RESONANCE_CLUSTER.get().defaultBlockState(), level, at, null, null, pick);
@@ -56,8 +56,8 @@ public final class ResonanceTests {
     }
 
     @InGame(ticks = 40)
-    public static void compassFindsTheSingingStone(GameTestHelper h) {
-        h.setBlock(STONE, Registry.SINGING_STONE.get());
+    public static void compassFindsTheBuddingResonance(GameTestHelper h) {
+        h.setBlock(STONE, Registry.BUDDING_RESONANCE.get());
         h.setBlock(STONE.above(), Blocks.STONE);
         h.runAfterDelay(5, () -> {
             BlockPos found = ResonanceCompassItem.find(h.getLevel(), h.absolutePos(new BlockPos(0, 2, 0)), 96);

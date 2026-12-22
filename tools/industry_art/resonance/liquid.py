@@ -5,7 +5,7 @@ import json, os, sys
 from PIL import Image
 sys.path.insert(0, os.path.dirname(__file__)); from art import PAL as RES
 VANILLA = os.environ.get('VANILLA_TEX', '/tmp/vanilla/tex')   # vanilla 1.20.1 textures, fetched for reference only
-RAMP = [RES[c] for c in 'hijklmn']   # indigo to near-white: the liquid's darkest swirl is a deep periwinkle, its bright veins white
+RAMP = ['1E1330', '2E1B4A', '42286A', '5A3A8C', '7653AE', '9E7FD0', 'C9B5EC']   # murky violet (owner, 22 Dec): raw, cloudy, unlike pure Resonance's bright blue
 def hexrgb(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
 def ramp_recolour(src):
@@ -21,7 +21,7 @@ def ramp_recolour(src):
             out.putpixel((x, y), tuple(round(R[i][k] + (R[i + 1][k] - R[i][k]) * f) for k in range(3)) + (p[3],))
     return out
 
-BUCKET_MAP = {'E38C3F': '8FB4EC', 'CC4628': '6B7FD6', 'E4D25C': 'D2F7FA', '7F3E2C': '34407A', '9F7F78': '8790B8', 'B68C7B': '9FA8CC'}
+BUCKET_MAP = {'E38C3F': '9E7FD0', 'CC4628': '7653AE', 'E4D25C': 'C9B5EC', '7F3E2C': '42286A', '9F7F78': '8790B8', 'B68C7B': '9FA8CC'}
 def bucket():
     src = Image.open(f'{VANILLA}/item/lava_bucket.png').convert('RGBA'); out = src.copy()
     for y in range(16):

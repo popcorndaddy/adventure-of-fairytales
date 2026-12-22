@@ -39,6 +39,7 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(Registry.CRUSHER_BE.get(), OreRenderers.Crusher::new);
             e.registerBlockEntityRenderer(Registry.SIFTER_BE.get(), OreRenderers.Sifter::new);
             e.registerBlockEntityRenderer(Registry.SIFTING_TABLE_BE.get(), OreRenderers.Table::new);
+            e.registerBlockEntityRenderer(Registry.RESONANCE_ATTUNER_PART_BE.get(), AttunerRenderer::new);
         });
         modBus.addListener((ModelEvent.ModifyBakingResult e) -> {                        // the conveyor's mesh is worked out, not drawn in a file
             var id = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(Registry.CONVEYOR.get());
@@ -58,6 +59,7 @@ public final class ClientSetup {
             e.register(MachineRenderers.SMELTER_GEAR);
             e.register(FilterRenderer.GATE); e.register(FilterRenderer.GRATE);
             for (var m : TransferArmRenderer.MODELS) e.register(m);
+            e.register(AttunerRenderer.RING); e.register(AttunerRenderer.CRYSTAL);
         });
         modBus.addListener((net.minecraftforge.client.event.RegisterParticleProvidersEvent e) ->
                 { e.registerSpriteSet(Registry.ANVIL_SPARK.get(), AnvilSparkParticle.Provider::new); e.registerSpriteSet(Registry.RUNE_SMOKE.get(), RuneSmokeParticle.Provider::new);

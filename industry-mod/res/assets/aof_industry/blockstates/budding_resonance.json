@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "aof_industry:block/budding_resonance"
+      },
+      {
+        "model": "aof_industry:block/budding_resonance",
+        "y": 90
+      },
+      {
+        "model": "aof_industry:block/budding_resonance",
+        "y": 180
+      },
+      {
+        "model": "aof_industry:block/budding_resonance",
+        "y": 270
+      }
+    ]
+  }
+}
