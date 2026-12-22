@@ -65,12 +65,12 @@ STAND, HANG = -5.5, -2.5                                # how far the pot sits d
 ON_FIRE = STAND - 9                                     # sitting on a campfire's logs (the campfire is 7 pixels tall)
 BODY = pot(STAND)
 def licks(dy, f):
-    """On a campfire the flames spread up round the pot's belly (owner, 21 Dec 20:57): two small tongues of fire on each side,
-    whole flame shapes (pointed tips) hugging the belly, flickering in height out of step with each other."""
+    """On a campfire the flames spread up round the pot's belly (owner, 21 Dec 20:57; "slightly less", 20:59): one small tongue
+    of fire on each side, a whole flame shape hugging the belly, flickering gently, out of step with the others."""
     out = []; y0 = 6.2 + dy; k = 0
     for face, plane, fixed in (('north', 'x', 1.0), ('south', 'x', 15.0), ('west', 'z', 1.0), ('east', 'z', 15.0)):
-        for c in (5.2, 10.8):
-            h = 5.2 + 1.0 * math.sin(f * 0.9 + k * 1.7); w = 2.4; k += 1
+        for c in ((6.4,) if face in ('north', 'east') else (9.6,)):
+            h = 3.4 + 0.45 * math.sin(f * 0.7 + k * 1.9); w = 1.9; k += 1
             if plane == 'x': lo, hi = (c - w, y0, fixed), (c + w, y0 + h, fixed + .01)
             else: lo, hi = (fixed, y0, c - w), (fixed + .01, y0 + h, c + w)
             opp = {'north': 'south', 'south': 'north', 'west': 'east', 'east': 'west'}[face]
