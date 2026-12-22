@@ -50,7 +50,8 @@ public final class SortMotion {
             double[] p = port(side, face), a = away(side, face);
             double k = 6.5 * eout(seg(t, OUT, LANDED)) + 0.5;
             double sc = back(seg(t, OUT, OUT + 5), 2.2) * (1 - eio(seg(t, FADE - 8, FADE)));
-            return new Pose(sc > 0.01, p[0] + a[0] * k, p[1] - 3.5 * eio(seg(t, OUT, LANDED)), p[2] + a[2] * k, Math.max(0, sc), 0);
+            double hop = 0.7 * Math.sin(Math.PI * seg(t, LANDED, LANDED + 6));       // follow-through: one small hop as it lands
+            return new Pose(sc > 0.01, p[0] + a[0] * k, p[1] - 3.5 * eio(seg(t, OUT, LANDED)) + hop, p[2] + a[2] * k, Math.max(0, sc), 0);
         }
         return new Pose(false, 0, 0, 0, 0, 0);
     }

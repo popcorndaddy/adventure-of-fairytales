@@ -65,6 +65,8 @@ public class SortRulesTest {
         }
         check("sinks down the column", SortMotion.item(SortMotion.BLOOM, -1, 0).y() > SortMotion.item(SortMotion.SUNK, -1, 0).y() + 10);
         check("leans to its own side", SortMotion.item(SortMotion.GONE - 1, -1, 0).x() < 13 && SortMotion.item(SortMotion.GONE - 1, 1, 0).x() > 19);
+        check("hops once as it lands", SortMotion.item(SortMotion.LANDED + 3, 1, 0).y() > SortMotion.item(SortMotion.LANDED, 1, 0).y() + 0.5
+                && Math.abs(SortMotion.item(SortMotion.LANDED + 7, 1, 0).y() - SortMotion.item(SortMotion.LANDED, 1, 0).y()) < 1e-6);
         check("glow settles", SortMotion.strip(SortMotion.LENGTH) < 1e-6 && SortMotion.orb(SortMotion.LENGTH) < 1e-6 && SortMotion.portFlash(SortMotion.LENGTH) < 1e-6);
         System.out.println(pass + " passed, " + fail + " failed");
         if (fail > 0) System.exit(1);

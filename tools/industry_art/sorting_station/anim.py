@@ -45,7 +45,7 @@ def item_state(f, side):
         pos = (x, y, 8)
     elif 43 <= f < 62:
         t = seg(f, 43, 52)
-        x = 16 + side * (16.5 + 6.5 * eout(t)); y = 8 - 3.5 * eio(t)
+        x = 16 + side * (16.5 + 6.5 * eout(t)); y = 8 - 3.5 * eio(t) + 0.7 * math.sin(math.pi * seg(f, 52, 56.5))   # a small hop as it lands (SortMotion)
         sc = back(seg(f, 43, 47), 2.2) * (1 - eio(seg(f, 56, 62)))
         pos = (x, y, 8)
     return pos, sc, spin, g

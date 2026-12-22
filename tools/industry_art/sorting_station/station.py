@@ -8,16 +8,18 @@ from PIL import Image
 H = os.path.dirname(os.path.abspath(__file__))
 sp = importlib.util.spec_from_file_location('md', H + '/../assembler_medieval/textures.py'); MD = importlib.util.module_from_spec(sp); sp.loader.exec_module(MD)
 PAL = dict(MD.PAL)
-PAL.update({'W': 'F2FAFC', 'X': 'C6E2E8', 'Y': '96BCC6'})          # glass: frame light, frame, frame shade
-GLASS_A = {'W': 150, 'X': 200, 'Y': 210, '.': 34}                   # glass is tinted, not empty: a faint pane in the middle
+PAL.update({'W': 'F2FAFC', 'X': '6A6570', 'Y': '4E4A52'})          # glass: a glint, and a slim black-iron frame (22 Dec: was pale cyan)
+GLASS_A = {'W': 150, 'X': 235, 'Y': 240, '.': 34}                   # glass is tinted, not empty: a faint pane in the middle
 VIOLET = 'pqrst'
 
 A_ = ["EEEEEEDBEEEDEEDB", "DDDEDDCBDDDDDDCB", "CDDDDCCBDCDDDCCB", "BBBmBBBBBBBBBBBB"]
 B_ = ["EEDBEEEDEEDBEEEE", "DDCBDDDDDDCBDEDD", "CCCBCDDCDCCBCDDC", "BBBBBBBBBBnBBBBB"]
 A2 = ["EEEDEEDBEEEEEEDB", "DDDDDDCBDDDEDDCB", "DCDDDCCBCDDDDCCB", "BBBBBBBBBBBBBmBB"]
 B2 = ["EEDBEEEEEEDBEEED", "DECBDDDEDDCBDDDD", "CCCBCDCCDCCBCDCC", "BBBBBnBBBBBBBBBB"]
-STRIP = ["ApA", "AqA", "qrq", "AsA", "ArA", "AqA", "qsq", "ArA", "AqA", "ApA"]
-PORT = ["CDDDDDDC", "DCqrrqCD", "DqCDDCqD", "DrDstDpD", "DqDssDpD", "DqCDDCpD", "DCpqqpCD", "CDDDDDDC"]
+# 22 Dec (owner: "clean up the designs"): less violet at rest. A thin carved line with three nodes; ports are stone arches with a
+# dark mouth, a rune keystone and rune-lined jambs, so only the rune lights when an item leaves.
+STRIP = ["ABA", "ApA", "ApA", "AqA", "ApA", "ApA", "AqA", "ApA", "ApA", "ABA"]
+PORT = ["CDDqqDDC", "DCDrrDCD", "DCCCCCCD", "DpCBBCpD", "DpBABBpD", "DpBBABpD", "DCBBBBCD", "CDDDDDDC"]
 ORB = ["rssq", "srqq", "rqqp", "qqpp"]
 R = {
     'stone': (0, 0, A_ + B_ + A2 + B2),
@@ -26,13 +28,16 @@ R = {
     'rune_l': (26, 0, STRIP), 'rune_r': (29, 0, STRIP),
     'port_l': (16, 12, PORT), 'port_r': (24, 12, PORT),
     'orb_t': (16, 20, ORB), 'orb_l': (20, 20, ORB), 'orb_r': (24, 20, ORB),
-    'ring': (16, 24, ["qrqpqsqpqrq"]),
-    'plate': (16, 26, ["JJJJJI", "JIIIIH", "JIHHIH", "JIHHIH", "JIIIIH", "IHHHHH"]),
-    'cap': (0, 16, ["JJJJJJJJJI", "JHIIIIIIHH", "JIIIIIIIIH", "JIIIIIIIIH", "JIIIIIIIIH", "JIIIIIIIIH", "JIIIIIIIIH",
-                    "JIIIIIIIIH", "JIIIIIIIIH", "JIIIIIIIIH", "JIIIIIIIIH", "JHIIIIIIHH", "IHHHHHHHHH"]),
-    'cap_edge': (0, 29, ["IIIIIIIIIIIIH"]),
+    'ring': (16, 24, ["HIIHpHIIHpH"]),                                # brass bands with violet inlays (was solid violet)
+    'plate': (16, 26, ["IHHHHI", "HEDDDH", "HDCCDH", "HDCCDH", "HDDDCH", "IHHHHI"]),
+    # stone caps with a thin brass rim (was flat gold slabs)
+    'cap': (0, 16, ["IIIIIIIIIH", "IEEEEEEEDH", "IEDDDDDDCH", "IEDDCDDDCH", "IEDDDDDDCH", "IEDDDDCDCH", "IEDDDDDDCH",
+                    "IEDCDDDDCH", "IEDDDDDDCH", "IEDDDDDCCH", "IEDDDDDDCH", "IDCCCCCCCH", "HHHHHHHHHH"]),
+    'cap_edge': (0, 29, ["HIHHHIHHHIHHH"]),
+    'post': (22, 26, ["d", "c", "c", "d", "c", "b"]),
+    'socket': (23, 26, ["IJJI", "HIIH"]),
     # owner 17:06: a small sign in the front glass that a backpack can go there: a backpack drawn in rune light
-    'pack': (10, 16, ["..pp..", ".p..p.", "qqqqqq", "q....q", "q.rr.q", "q....q", "pqqqqp"]),
+    'pack': (10, 16, ["..pp..", ".p..p.", "pppppp", "p....p", "p.qq.p", "p....p", "pppppp"]),
 }
 def rgb(c): return tuple(int(PAL[c][i:i + 2], 16) for i in (0, 2, 4))
 def mix(a, b, k): return tuple(round(x + (y - x) * k) for x, y in zip(a, b))
@@ -92,6 +97,10 @@ def body(orb_lift=0.0):
          el((10.5, 2, 2.5), (21.5, 4, 13.5), 'stone'),
          el((10, 27, 2), (22, 28, 14), 'stone'), el((13, 28, 5), (19, 29, 11), 'plate'),
          *orb(5.5, 18, 8, 'orb_l'), *orb(26.5, 18, 8, 'orb_r'), *orb(16, 31 + orb_lift, 8, 'orb_t'),
+         # 22 Dec: brass sockets the side crystals sit in; a cornice step under each cap; black-iron posts at the glass corners
+         el((3.5, 16, 6), (7.5, 16.6, 10), 'socket'), el((24.5, 16, 6), (28.5, 16.6, 10), 'socket'),
+         el((0.8, 14.4, 1.8), (10.2, 15, 14.2), 'stone'), el((21.8, 14.4, 1.8), (31.2, 15, 14.2), 'stone'),
+         *[el((x - .35, 4, z - .35), (x + .35, 27, z + .35), 'post') for x in (11, 21) for z in (3, 13)],
          *ring(8), *ring(20),
          # owner 17:05: each pillar sends out through all three open sides: its end (port), its front (the rune strip is the
          # port there) and its back (a port like the end's)
