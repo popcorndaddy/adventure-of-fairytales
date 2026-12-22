@@ -26,13 +26,18 @@ import java.util.stream.Collectors;
  * harvested or broken. A Hybrid Pollen charm on a post in range makes crossing toward its hybrid more likely.
  */
 public final class Hybrids {
-    /** The phase 2 hybrids (Crownflower needs two Thriving hybrids, so it comes last). A parent starting with # is a block tag (other packs can add their flowers to it). */
+    /** Every hybrid: phase 2's four (Crownflower needs two Thriving hybrids) and phase 4's set hybrids. A parent starting with # is a block tag (other packs can add their flowers to it). */
     public static final List<Hybrid> TABLE = List.of(
             new Hybrid("mysticalbees:honeybloom", "mysticalagriculture:inferium", "#mysticalbees:flower_crops"),
             new Hybrid("mysticalbees:wardlace", "mysticalagriculture:iron", "mysticalagriculture:obsidian"),
             new Hybrid("mysticalbees:stormbloom", "mysticalagriculture:air", "mysticalagriculture:redstone"),
             // Colten, 14 Dec: Crownflower comes from crossing the two hybrids (the old pollen-from-a-stake route is gone)
-            new Hybrid("mysticalbees:crownflower", "mysticalbees:stormbloom", "mysticalbees:wardlace"));
+            new Hybrid("mysticalbees:crownflower", "mysticalbees:stormbloom", "mysticalbees:wardlace"),
+            // phase 4 (owner, 22 Dec): one hybrid for each set path, crossed in the field only
+            new Hybrid("mysticalbees:cinderbloom", "mysticalagriculture:fire", "mysticalagriculture:nether"),
+            new Hybrid("mysticalbees:rimebloom", "mysticalagriculture:water", "mysticalagriculture:ice"),
+            new Hybrid("mysticalbees:mossbloom", "mysticalagriculture:nature", "mysticalagriculture:wood"),
+            new Hybrid("mysticalbees:duskshade", "mysticalagriculture:soulium", "mysticalagriculture:zombie"));
 
     static final String LAST_CROP = "mysticalbees:last_crop", LAST_POS = "mysticalbees:last_pos", LAST_TIME = "mysticalbees:last_time";
 
@@ -105,11 +110,8 @@ public final class Hybrids {
     /** The Hybrid Pollen a Thriving hybrid crop can drop at harvest, or empty for other crops. */
     public static ItemStack pollenFor(Crop crop) {
         String id = crop.getId().toString();
-        for (var e : List.of(com.aof.mysticalbees.MysticalBees.BLOOM_POLLEN, com.aof.mysticalbees.MysticalBees.WARDING_POLLEN,
-                com.aof.mysticalbees.MysticalBees.CHARGED_POLLEN, com.aof.mysticalbees.MysticalBees.SOVEREIGN_POLLEN)) {
-            ItemStack s = new ItemStack(e.get());
-            if (id.equals(Charms.pollenHybrid(s))) return s;
-        }
+        for (var e : Charms.HYBRID_POLLENS.entrySet())
+            if (id.equals(e.getValue())) return new ItemStack(e.getKey().get());
         return ItemStack.EMPTY;
     }
 }

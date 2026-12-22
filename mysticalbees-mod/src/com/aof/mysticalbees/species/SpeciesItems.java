@@ -119,8 +119,8 @@ public final class SpeciesItems {
     /** Wild only in nether wastes and basalt deltas; in the Overworld it takes root beside fire or lava. Faint light. */
     public static final RegistryObject<Block> EMBERBELL = MysticalBees.BLOCKS.register("emberbell", () -> new GlowFlowerBlock(
             () -> net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 4, 5, (below, at) -> netherGround(below) || nearHeat(at)));
-    /** Wild only in the deep dark; takes root on sculk and deepslate. Faint light. */
-    public static final RegistryObject<Block> ECHO_BLOOM = MysticalBees.BLOCKS.register("echo_bloom", () -> new GlowFlowerBlock(
+    /** Wild only in the deep dark; takes root on sculk and deepslate. Faint light; sways when a sculk sensor near it fires. */
+    public static final RegistryObject<Block> ECHO_BLOOM = MysticalBees.BLOCKS.register("echo_bloom", () -> new com.aof.mysticalbees.flowers.EchoBloomBlock(
             () -> net.minecraft.world.effect.MobEffects.DARKNESS, 4, 4, (below, at) -> below.is(Blocks.SCULK)
                     || below.is(Blocks.SCULK_CATALYST) || below.is(Blocks.DEEPSLATE) || below.is(Blocks.COBBLED_DEEPSLATE)
                     || below.is(Blocks.MOSS_BLOCK) || com.aof.mysticalbees.nests.WildNest.otherside(below)));

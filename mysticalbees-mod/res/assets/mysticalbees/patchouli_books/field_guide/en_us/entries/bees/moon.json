@@ -22,7 +22,7 @@
   {
    "type": "patchouli:spotlight",
    "item": "mysticalbees:moonpetal",
-   "text": "Grows wild only high on mountains (from y 120). It opens at dusk and closes at dawn, in two steps, and glows softly while open. It takes root on stone, calcite, snow and gravel, fits in a flower pot and crafts into purple dye.",
+   "text": "Grows wild only high on mountains (from y 120). It opens at dusk and closes at dawn, in two steps, and glows softly while open. Within 3 blocks of a hive it calms the bees one step, day or night. It takes root on stone, calcite, snow and gravel, fits in a flower pot and crafts into purple dye.",
    "link_recipe": false,
    "title": "Moonpetal"
   },

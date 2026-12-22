@@ -37,16 +37,20 @@ public class RelationsTest {
                 Relations.problems("meadow_bee", false, List.of(n("a", 1), n("b", 1), n("c", 1), n("d", 1)), false).isEmpty());
         Set<Problem> two = EnumSet.of(Problem.CLIMATE, Problem.HEAT_FEUD), one = EnumSet.of(Problem.CLIMATE), none = EnumSet.noneOf(Problem.class);
         check("no problems is content, one uneasy, two Unhappy",
-                Relations.comfort(none, false, false, false) == Comfort.CONTENT && Relations.comfort(one, false, false, false) == Comfort.UNEASY
-                        && Relations.comfort(two, false, false, false) == Comfort.UNHAPPY);
+                Relations.comfort(none, false, false, false, false) == Comfort.CONTENT && Relations.comfort(one, false, false, false, false) == Comfort.UNEASY
+                        && Relations.comfort(two, false, false, false, false) == Comfort.UNHAPPY);
         check("three problems is still Unhappy, nothing worse",
-                Relations.comfort(EnumSet.of(Problem.CLIMATE, Problem.HEAT_FEUD, Problem.CROWDED), false, false, false) == Comfort.UNHAPPY);
+                Relations.comfort(EnumSet.of(Problem.CLIMATE, Problem.HEAT_FEUD, Problem.CROWDED), false, false, false, false) == Comfort.UNHAPPY);
         check("an eased climate alone is eased, and doesn't count toward Unhappy",
-                Relations.comfort(none, true, false, false) == Comfort.EASED
-                        && Relations.comfort(EnumSet.of(Problem.HEAT_FEUD), true, false, false) == Comfort.UNEASY);
+                Relations.comfort(none, true, false, false, false) == Comfort.EASED
+                        && Relations.comfort(EnumSet.of(Problem.HEAT_FEUD), true, false, false, false) == Comfort.UNEASY);
         check("a Moon hive at night lifts a hive one step",
-                Relations.comfort(two, false, true, false) == Comfort.UNEASY && Relations.comfort(one, false, true, false) == Comfort.CONTENT);
-        check("a Calm Hive upgrade means content whatever happens", Relations.comfort(two, false, false, true) == Comfort.CONTENT);
+                Relations.comfort(two, false, true, false, false) == Comfort.UNEASY && Relations.comfort(one, false, true, false, false) == Comfort.CONTENT);
+        check("a Moonpetal within 3 of a hive lifts it one step, day or night (phase 4)",
+                Relations.comfort(two, false, false, true, false) == Comfort.UNEASY && Relations.comfort(one, false, false, true, false) == Comfort.CONTENT);
+        check("a Moonpetal and a Moon hive together still lift a hive one step, not two",
+                Relations.comfort(two, false, true, true, false) == Comfort.UNEASY);
+        check("a Calm Hive upgrade means content whatever happens", Relations.comfort(two, false, false, false, true) == Comfort.CONTENT);
         check("Unhappy works at a quarter speed", JobRules.timeInHive(1000, "none", false, Comfort.UNHAPPY) == 4000);
         check("feuds: hot and cold, grave and living; never two of a kind or two living bees",
                 Relations.feud("cinder_bee", "frost_bee") && Relations.feud("rime_bee", "ember_bee") && Relations.feud("grave_bee", "meadow_bee")

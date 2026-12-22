@@ -1090,6 +1090,180 @@
 			y: -6.0d
 			shape: "circle"
 		}
+		{
+			description: ["Plant Fire and Nether crops side by side and keep both Thriving. A bee that visits one, then the other, can drop a Cinderbloom seed between them. Its flower is home to Cinder and Ember Bees."]
+			icon: "mysticalagriculture:cinderbloom_seeds"
+			id: "3D1A1C846603D89C"
+			rewards: [
+				{
+					count: 4
+					id: "3BE6DA7244E32E5A"
+					item: "minecraft:blaze_rod"
+					type: "item"
+				}
+				{
+					id: "2C6DE7AF4042E6C7"
+					type: "xp"
+					xp: 250
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "5E007B11877FBCA8"
+				item: "mysticalagriculture:cinderbloom_seeds"
+				type: "item"
+			}]
+			title: "Fire and Nether"
+			x: 3.0d
+			y: -7.5d
+			shape: "circle"
+		}
+		{
+			description: ["Plant Water and Ice crops side by side and keep both Thriving. A bee that visits one, then the other, can drop a Rimebloom seed between them. Its flower is home to Rime and Frost Bees."]
+			icon: "mysticalagriculture:rimebloom_seeds"
+			id: "1BC4F30645EC436D"
+			rewards: [
+				{
+					count: 4
+					id: "5F729B5EF6967C87"
+					item: "minecraft:blue_ice"
+					type: "item"
+				}
+				{
+					id: "675ECCFC2D08EE68"
+					type: "xp"
+					xp: 200
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "3D73952830A5B650"
+				item: "mysticalagriculture:rimebloom_seeds"
+				type: "item"
+			}]
+			title: "Water and Ice"
+			x: 4.5d
+			y: -7.5d
+			shape: "circle"
+		}
+		{
+			description: ["Plant Nature and Wood crops side by side and keep both Thriving. A bee that visits one, then the other, can drop a Mossbloom seed between them. Bloom and Meadow Bees take its flower."]
+			icon: "mysticalagriculture:mossbloom_seeds"
+			id: "180B6BFBF8074C62"
+			rewards: [
+				{
+					count: 8
+					id: "49E4D92E90A21A58"
+					item: "minecraft:moss_block"
+					type: "item"
+				}
+				{
+					id: "67E7ED5C1E943EC9"
+					type: "xp"
+					xp: 250
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "3E6E8A9BAFA018ED"
+				item: "mysticalagriculture:mossbloom_seeds"
+				type: "item"
+			}]
+			title: "Nature and Wood"
+			x: 6.0d
+			y: -7.5d
+			shape: "circle"
+		}
+		{
+			description: ["Plant Soulium and Zombie crops side by side and keep both Thriving. A bee that visits one, then the other, can drop a Duskshade seed between them. Its flower is home to Grave Bees."]
+			icon: "mysticalagriculture:duskshade_seeds"
+			id: "7E98E79E156BE713"
+			rewards: [
+				{
+					count: 8
+					id: "2CC3027040FA1D45"
+					item: "mysticalagriculture:soulium_dust"
+					type: "item"
+				}
+				{
+					id: "1E63613A0F490BE6"
+					type: "xp"
+					xp: 400
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "7CD1AD2BA6B3CBA6"
+				item: "mysticalagriculture:duskshade_seeds"
+				type: "item"
+			}]
+			title: "Soulium and Zombie"
+			x: 7.5d
+			y: -7.5d
+			shape: "circle"
+		}
+		{
+			description: ["Four Productive Bees wax make a block of Smooth Beeswax. It turns into tiles, carved blocks, stairs and slabs at a crafting table or a stonecutter."]
+			icon: "mysticalbees:smooth_beeswax"
+			id: "1FFCF1D91796C5A6"
+			rewards: [
+				{
+					count: 8
+					id: "667775CCB2547B02"
+					item: "minecraft:honeycomb"
+					type: "item"
+				}
+				{
+					id: "37843380FEF3C95B"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 8L
+				id: "49742789BFFB379A"
+				item: "mysticalbees:smooth_beeswax"
+				type: "item"
+			}]
+			title: "Beeswax"
+			x: 9.0d
+			y: -7.5d
+			shape: "circle"
+		}
+		{
+			description: ["String on a lump of Glow Wax makes a candle that comes lit, never burns and keeps glowing underwater. A bare hand turns it off and on."]
+			icon: "mysticalbees:glow_wax_candle"
+			id: "7C7B36563062D875"
+			rewards: [
+				{
+					count: 4
+					id: "7B5E5BA54A09E281"
+					item: "productivebees:honey_treat"
+					type: "item"
+				}
+				{
+					id: "3573243519EBCBE6"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "747A544910CE8B7E"
+				item: "mysticalbees:glow_wax_candle"
+				type: "item"
+			}]
+			title: "Light Without Fire"
+			x: 10.5d
+			y: -7.5d
+			shape: "circle"
+		}
 	]
 	subtitle: ["Mystical Bees, from the first pollen to the storm."]
 	title: "Storm and Pollen"

@@ -1,5 +1,7 @@
 # Mystical Bees phase 4, Botany: scope proposal (22 Dec 2026)
 
+> **Status (22 Dec 2026):** APPROVED 22 Dec and built on `claude/project-thread-874y6f` (art approved; Rimebloom, Mossbloom and Duskshade flowers redrawn, option A picked for each). Essence uses beyond the flower: asked, waiting on the owner.
+
 Owner, 22 Dec: "Start phase 4 first" (test phase 3 on his PC later; he is away from home).
 
 Bible section 28, phase 4: "new flowers, wild nests in world generation, the hybrid crops updated, decorations started".
@@ -47,3 +49,17 @@ Crownflower (late capstone; keeps its infusion until the Grand Apiary in phase 7
 
 Owner, 22 Dec: "Three set hybrids", "Duskshade hybrid too", "Flower behaviours", "Wax blocks and candles". The bee jar
 is not wanted now. Art is previewed before anything is built.
+
+## Built (22 Dec)
+
+- Hybrids: Cinderbloom (Fire + Nether, tier 3), Rimebloom (Water + Ice, tier 2), Mossbloom (Nature + Wood, tier 3),
+  Duskshade (Soulium + Zombie, tier 5); each tier is one above its higher parent. Pollens: Smoulder, Hoarfrost, Moss,
+  Dusk. Flowers: Cinderbloom in flowers/ember, Rimebloom in flowers/frost, Duskshade in flowers/grave; all in
+  small_flowers (Bloom and Meadow Bees). Art: tools/quality/batch4_flowers.py and batch4_botany_art.py; data:
+  tools/mb_botany.py.
+- Flower behaviours: Frost Bloom snowflake mist (client only); Echo Bloom `sway` 0-4 stepped every 4 ticks when a sculk
+  sensor within 8 fires (VanillaGameEvent SCULK_SENSOR_TENDRILS_CLICKING); a Moonpetal within 3 lifts a hive one comfort
+  step, like a Moon hive at night (both together still one step).
+- Decorations: Smooth Beeswax (4 wax), Beeswax Tiles (4 smooth make 4), Carved Beeswax (2 slabs), stairs and slabs for
+  smooth and tiles, stonecutter recipes; Glow Wax Candle (comes lit, bare hand toggles, glows underwater), Soul Wax
+  Candle (soul-blue flame, a Grave Bee flower), Moonpetal Lantern (light 12).

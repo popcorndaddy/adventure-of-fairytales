@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S",
+    "W"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "W": {
+      "item": "mysticalbees:soul_wax"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:soul_wax_candle",
+    "count": 1
+  }
+}

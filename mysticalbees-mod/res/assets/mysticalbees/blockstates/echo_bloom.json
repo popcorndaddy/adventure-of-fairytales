@@ -1,7 +1,21 @@
 {
   "variants": {
-    "": {
+    "sway=0": {
       "model": "mysticalbees:block/echo_bloom"
+    },
+    "sway=1": {
+      "model": "mysticalbees:block/echo_bloom_lean"
+    },
+    "sway=2": {
+      "model": "mysticalbees:block/echo_bloom_lean",
+      "y": 180
+    },
+    "sway=3": {
+      "model": "mysticalbees:block/echo_bloom_lean"
+    },
+    "sway=4": {
+      "model": "mysticalbees:block/echo_bloom_lean",
+      "y": 180
     }
   }
 }

@@ -110,6 +110,7 @@ public final class SelfTest {
             step("Garden Post", () -> gardenPost(origin));
             step("Charm effects", () -> charmEffects(origin));
             step("Crossing in the field", () -> crossing(origin));
+            step("Phase 4: set hybrids, flower behaviours and decorations", () -> botany(origin));
             step("Stormforged gear", () -> storm(origin));
         } finally {
             // take charms off first, or removing a post would drop its charm into the world
@@ -1230,6 +1231,65 @@ public final class SelfTest {
         Bee bee = freshBee();
         Pollination.visit(level, first, Pollination.VANILLA_BEE, bee);
         Pollination.visit(level, second, Pollination.VANILLA_BEE, bee);
+    }
+
+    // ---------------------------------------------------------------- phase 4 (Botany)
+    private void botany(BlockPos o) {
+        // each set hybrid crosses from its two parents in the field, and its pollen points back at it
+        var g = com.aof.mysticalbees.garden.GardenData.get(level);
+        int x = 0;
+        try {
+            com.aof.mysticalbees.garden.Hybrids.chanceOverride = 1.0;
+            for (var h : com.aof.mysticalbees.garden.Hybrids.TABLE.subList(4, com.aof.mysticalbees.garden.Hybrids.TABLE.size())) {
+                Crop result = crop(new ResourceLocation(h.result()));
+                Crop a = crop(new ResourceLocation(h.parentA())), b = crop(new ResourceLocation(h.parentB()));
+                if (result == null || a == null || b == null) { warn(h.result() + " or a parent is disabled in this pack, its checks skipped"); continue; }
+                BlockPos pa = o.offset(x, 7, 12), pb = o.offset(x + 1, 7, 12);
+                x += 3;
+                thriving(pa, a); thriving(pb, b);
+                flyBetween(pa, pb);
+                check(seedsBetween(pa, pb, result) == 1, h.parentA() + " then " + h.parentB() + " drops a " + h.result() + " seed",
+                        "no seed at the midpoint");
+                ItemStack pollen = com.aof.mysticalbees.garden.Hybrids.pollenFor(result);
+                check(!pollen.isEmpty() && h.result().equals(com.aof.mysticalbees.garden.Charms.pollenHybrid(pollen)),
+                        result.getId() + " drops its own pollen, a charm for crossing toward it", "pollen was " + pollen);
+            }
+        } finally {
+            com.aof.mysticalbees.garden.Hybrids.chanceOverride = null;
+        }
+
+        // the Echo Bloom sways when a sculk sensor near it fires, and settles again
+        BlockPos bloom = o.offset(0, 9, 12);
+        set(bloom.below(), Blocks.DEEPSLATE.defaultBlockState());
+        set(bloom, com.aof.mysticalbees.species.SpeciesItems.ECHO_BLOOM.get().defaultBlockState());
+        level.gameEvent((net.minecraft.world.entity.Entity) null, net.minecraft.world.level.gameevent.GameEvent.SCULK_SENSOR_TENDRILS_CLICKING, bloom.east(4));
+        BlockState swaying = level.getBlockState(bloom);
+        check(swaying.hasProperty(com.aof.mysticalbees.flowers.EchoBloomBlock.SWAY)
+                        && swaying.getValue(com.aof.mysticalbees.flowers.EchoBloomBlock.SWAY) == 1,
+                "An Echo Bloom 4 blocks from a firing sculk sensor starts to sway", "state " + swaying);
+        BlockState far = com.aof.mysticalbees.species.SpeciesItems.ECHO_BLOOM.get().defaultBlockState();
+        set(bloom.east(12), far);
+        level.gameEvent((net.minecraft.world.entity.Entity) null, net.minecraft.world.level.gameevent.GameEvent.SCULK_SENSOR_TENDRILS_CLICKING, bloom.west(1));
+        check(level.getBlockState(bloom.east(12)).getValue(com.aof.mysticalbees.flowers.EchoBloomBlock.SWAY) == 0,
+                "One 13 blocks away stays still", "it swayed");
+
+        // Glow Wax candles keep glowing underwater; Soul Wax candles light like any candle and are a Grave Bee flower
+        var glow = com.aof.mysticalbees.decor.Decor.GLOW_WAX_CANDLE.get();
+        BlockPos c = o.offset(3, 9, 12);
+        set(c.below(), Blocks.STONE.defaultBlockState());
+        BlockState lit = glow.defaultBlockState().setValue(net.minecraft.world.level.block.CandleBlock.LIT, true);
+        set(c, lit);
+        ((net.minecraft.world.level.block.LiquidBlockContainer) glow).placeLiquid(level, c, lit,
+                net.minecraft.world.level.material.Fluids.WATER.getSource(false));
+        BlockState wet = level.getBlockState(c);
+        check(wet.getValue(net.minecraft.world.level.block.CandleBlock.LIT) && wet.getValue(net.minecraft.world.level.block.CandleBlock.WATERLOGGED),
+                "A Glow Wax candle keeps glowing underwater", "state " + wet);
+        BlockState soul = com.aof.mysticalbees.decor.Decor.SOUL_WAX_CANDLE.get().defaultBlockState();
+        check(net.minecraft.world.level.block.CandleBlock.canLight(soul),
+                "Flint and steel can light a Soul Wax candle (it's in the candles tag)", "it can't be lit");
+        check(soul.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK,
+                        new ResourceLocation(MysticalBees.MODID, "flowers/grave"))),
+                "Grave Bees take a Soul Wax candle as their flower", "not in flowers/grave");
     }
 
     private void crossing(BlockPos o) {

@@ -236,6 +236,23 @@ out += item_quest("Under a Full Moon", "Keep Grave Bees and Moon Bees with their
 out += item_quest("The Silent Grove", "Keep an Echo Bee hive and a Moon Bee hive within 8 blocks of each other, with no other hive "
                   "that close. Their bees bring home Hush Comb, the start of the Muffling Charm.",
                   MB + "hush_comb", MB + "hush_comb", 1, "minecraft:sculk_sensor", 2, 250, 9.0, -6.0, nest_ids["echo"])
+# Phase 4 (22 Dec 2026), drawn after batch 3's ids: a row for the set hybrids and the first decorations
+for i, (title, seeds, desc, reward, rcount, xp) in enumerate([
+        ("Fire and Nether", "cinderbloom", "Plant Fire and Nether crops side by side and keep both Thriving. A bee that visits one, "
+         "then the other, can drop a Cinderbloom seed between them. Its flower is home to Cinder and Ember Bees.", "minecraft:blaze_rod", 4, 250),
+        ("Water and Ice", "rimebloom", "Plant Water and Ice crops side by side and keep both Thriving. A bee that visits one, "
+         "then the other, can drop a Rimebloom seed between them. Its flower is home to Rime and Frost Bees.", "minecraft:blue_ice", 4, 200),
+        ("Nature and Wood", "mossbloom", "Plant Nature and Wood crops side by side and keep both Thriving. A bee that visits one, "
+         "then the other, can drop a Mossbloom seed between them. Bloom and Meadow Bees take its flower.", "minecraft:moss_block", 8, 250),
+        ("Soulium and Zombie", "duskshade", "Plant Soulium and Zombie crops side by side and keep both Thriving. A bee that visits "
+         "one, then the other, can drop a Duskshade seed between them. Its flower is home to Grave Bees.", MA + "soulium_dust", 8, 400)]):
+    out += item_quest(title, desc, MA + seeds + "_seeds", MA + seeds + "_seeds", 1, reward, rcount, xp, 3.0 + 1.5 * i, -7.5)
+out += item_quest("Beeswax", "Four Productive Bees wax make a block of Smooth Beeswax. It turns into tiles, carved blocks, stairs "
+                  "and slabs at a crafting table or a stonecutter.", MB + "smooth_beeswax", MB + "smooth_beeswax", 8,
+                  "minecraft:honeycomb", 8, 100, 9.0, -7.5)
+out += item_quest("Light Without Fire", "String on a lump of Glow Wax makes a candle that comes lit, never burns and keeps glowing "
+                  "underwater. A bare hand turns it off and on.", MB + "glow_wax_candle", MB + "glow_wax_candle", 1,
+                  "productivebees:honey_treat", 4, 100, 10.5, -7.5)
 out += ['\t]', '\tsubtitle: ["Mystical Bees, from the first pollen to the storm."]', '\ttitle: "Storm and Pollen"', '}']
 open(os.path.join(CH, FN + '.snbt'), 'w').write('\n'.join(out) + '\n')
-print(len(LIVE) + 13, 'quests ->', FN)
+print(len(LIVE) + 19, 'quests ->', FN)

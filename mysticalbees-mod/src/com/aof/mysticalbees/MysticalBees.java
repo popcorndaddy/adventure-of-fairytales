@@ -67,6 +67,11 @@ public class MysticalBees {
             () -> new TipItem(new Item.Properties().rarity(Rarity.UNCOMMON), "tooltip.mysticalbees.warding_pollen"));
     public static final RegistryObject<Item> SOVEREIGN_POLLEN = ITEMS.register("sovereign_pollen",
             () -> new TipItem(new Item.Properties().rarity(Rarity.RARE), "tooltip.mysticalbees.sovereign_pollen"));
+    // phase 4's set hybrids: each drops its pollen at a Thriving harvest, a Garden Post charm for crossing toward it
+    public static final RegistryObject<Item> SMOULDER_POLLEN = simple("smoulder_pollen", Rarity.UNCOMMON);
+    public static final RegistryObject<Item> HOARFROST_POLLEN = simple("hoarfrost_pollen", Rarity.UNCOMMON);
+    public static final RegistryObject<Item> MOSS_POLLEN = simple("moss_pollen", Rarity.UNCOMMON);
+    public static final RegistryObject<Item> DUSK_POLLEN = simple("dusk_pollen", Rarity.RARE);
 
     // The Meadow Bee (phase 2 of the 17 Dec reboot): its comb, its pollen and its spawn egg
     public static final RegistryObject<Item> MEADOW_COMB = ITEMS.register("meadow_comb",
@@ -81,6 +86,10 @@ public class MysticalBees {
     public static final RegistryObject<Block> STORMBLOOM_FLOWER = flower("stormbloom_flower");
     public static final RegistryObject<Block> WARDLACE_FLOWER = flower("wardlace_flower");
     public static final RegistryObject<Block> CROWNFLOWER_FLOWER = flower("crownflower_flower");
+    public static final RegistryObject<Block> CINDERBLOOM_FLOWER = flower("cinderbloom_flower");
+    public static final RegistryObject<Block> RIMEBLOOM_FLOWER = flower("rimebloom_flower");
+    public static final RegistryObject<Block> MOSSBLOOM_FLOWER = flower("mossbloom_flower");
+    public static final RegistryObject<Block> DUSKSHADE_FLOWER = flower("duskshade_flower");
 
     // Comb products (Centrifuge).
     public static final RegistryObject<Item> NURSERY_WAX = simple("nursery_wax", Rarity.COMMON);
@@ -155,7 +164,7 @@ public class MysticalBees {
             .icon(() -> new ItemStack(BLOOM_POLLEN.get()))
             .displayItems((params, out) -> {
                 ITEMS.getEntries().forEach(i -> { if (com.aof.mysticalbees.species.SpeciesItems.shown(i.get())) out.accept(i.get().getDefaultInstance()); });
-                // the four cultivars' seeds and essences (registered by Mystical Agriculture)
+                // the cultivars' seeds and essences (registered by Mystical Agriculture)
                 for (String c : BeeList.CULTIVARS)
                     for (String suffix : new String[]{"_seeds", "_essence"}) {
                         Item it = ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("mysticalagriculture", c + suffix));
@@ -177,6 +186,7 @@ public class MysticalBees {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         com.aof.mysticalbees.species.SpeciesItems.init();   // batch 1 bees and items, listed before the registers go on the bus
         com.aof.mysticalbees.swarm.Swarms.init();           // the swarm block, likewise
+        com.aof.mysticalbees.decor.Decor.init();            // phase 4's beeswax blocks, candles and lantern, likewise
         com.aof.mysticalbees.nests.WildNest.register(bus);   // lists the nests' entries before the shared registers go on the bus
         BLOCKS.register(bus);
         ITEMS.register(bus);
@@ -202,6 +212,7 @@ public class MysticalBees {
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.combos.ChargedAccelerators.class);
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.combos.MufflingCharm.class);
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.swarm.Swarms.class);               // wild swarms
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.flowers.EchoBloomBlock.class);     // phase 4: Echo Blooms sway
         net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
                 () -> () -> { bus.addListener(com.aof.mysticalbees.client.ClientSetup::init); bus.addListener(com.aof.mysticalbees.client.ClientSetup::layers);
                     bus.addListener(com.aof.mysticalbees.client.ClientSetup::layerDefinitions);

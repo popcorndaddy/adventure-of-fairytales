@@ -89,12 +89,13 @@ SPECIES = {
 # flower tags our species use (block tags); Stormbloom Flower is crafted from Stormbloom essence (owner: Stormbloom only)
 FLOWER_TAGS = {
     "glow": ["minecraft:cave_vines", "minecraft:cave_vines_plant", "minecraft:azalea", "minecraft:flowering_azalea"],
-    "frost": ["mysticalbees:frost_bloom"],
+    "frost": ["mysticalbees:frost_bloom", "mysticalbees:rimebloom_flower"],
     "storm": ["mysticalbees:stormbloom_flower"],
     "moonsilver": [{"id": "aof_industry:moonsilver_ore", "required": False}],
     # batch 2: each bee takes its new flower or a fitting existing block (owner, 20 Dec)
-    "ember": ["mysticalbees:emberbell", "minecraft:magma_block", "minecraft:nether_wart"],
-    "grave": ["minecraft:wither_rose", "minecraft:soul_fire", "minecraft:soul_campfire"],
+    "ember": ["mysticalbees:emberbell", "minecraft:magma_block", "minecraft:nether_wart", "mysticalbees:cinderbloom_flower"],
+    "grave": ["minecraft:wither_rose", "minecraft:soul_fire", "minecraft:soul_campfire", "mysticalbees:duskshade_flower",
+              "mysticalbees:soul_wax_candle"],   # phase 4: the set hybrids' flowers are home to their bees
     "echo": ["mysticalbees:echo_bloom", "minecraft:sculk", "minecraft:sculk_catalyst"],
     "moon": ["mysticalbees:moonpetal"],
 }

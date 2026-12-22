@@ -152,7 +152,7 @@ public class MysticalBee extends ProductiveBee {
         var problems = Relations.problems(path, climateOff && !eased, look == null ? java.util.List.of() : look.neighbours(),
                 look != null && look.moonpetalNear());
         boolean moon = look != null && look.moonHiveNear(), calm = look != null && look.calmUpgrade();
-        return new Mood(Relations.comfort(problems, eased, moon, calm), problems, eased, moon, calm,
+        return new Mood(Relations.comfort(problems, eased, moon, look != null && look.moonpetalNear(), calm), problems, eased, moon, calm,
                 look != null && look.thunderHiveNear());
     }
 

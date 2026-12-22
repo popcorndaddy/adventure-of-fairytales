@@ -1,0 +1,23 @@
+{
+ "name": "Beeswax Blocks",
+ "icon": "mysticalbees:smooth_beeswax",
+ "category": "mysticalbees:decor",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Productive Bees' $(item)wax$() makes a family of building blocks, paler and smoother than a honeycomb block.$(li)$(bold)Smooth Beeswax$(): four wax$(li)$(bold)Beeswax Tiles$(): four Smooth Beeswax make four$(li)$(bold)Carved Beeswax$(): two Smooth Beeswax Slabs, one on the other$(br)Smooth Beeswax and Beeswax Tiles also come as stairs and slabs, and a stonecutter makes all of them.",
+   "title": "Beeswax"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:smooth_beeswax",
+   "recipe2": "mysticalbees:beeswax_tiles"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:carved_beeswax",
+   "recipe2": "mysticalbees:smooth_beeswax_stairs"
+  }
+ ]
+}

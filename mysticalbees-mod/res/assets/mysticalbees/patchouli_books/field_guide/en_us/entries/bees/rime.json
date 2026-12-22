@@ -22,7 +22,7 @@
   {
    "type": "patchouli:spotlight",
    "item": "mysticalbees:frost_bloom",
-   "text": "Grows wild only in snowy and frozen biomes. It takes root on snow and ice as well as grass and dirt, and fits in a flower pot.",
+   "text": "Grows wild only in snowy and frozen biomes, and gives off a faint cold mist. It takes root on snow and ice as well as grass and dirt, and fits in a flower pot.",
    "link_recipe": false,
    "title": "Frost Bloom"
   },

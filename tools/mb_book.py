@@ -61,11 +61,12 @@ cat("start", "Getting Started", "What this mod adds, how it fits together, and w
 cat("pollination", "Bees on Crops", "How bees pollinate Mystical Agriculture crops and what that gives you.", MA + "inferium_seeds", 1)
 cat("garden", "Thriving Crops", "How bee visits make crops grow faster and give more essence.", "minecraft:wheat", 2)
 cat("cross", "Garden Posts and Crossing", "Charms that help the crops around them, and crossing two crops into a new one.", MB + "garden_post", 3)
-cat("cultivars", "Cultivars", "Four new crops, their bees, and what their combs give.", MA + "stormbloom_seeds", 4)
+cat("cultivars", "Cultivars", "New crops, their bees, and what their combs give.", MA + "stormbloom_seeds", 4)
 cat("bees", "New Bees", "Every bee this mod adds and how to breed it.", 'productivebees:spawn_egg_configurable_bee{EntityTag:{type:"mysticalbees:stormbloom"}}', 5)
 cat("combos", "Rare Combinations", "Bees kept together in the right way bring home things no bee makes alone.", MB + "mister", 6)
 cat("stormforged", "Stormforged", "The end goal: building and using the Stormforged gear.", MB + "stormforged_chestplate", 7)
-cat("reference", "Reference", "Numbers, settings and the self-test command.", "minecraft:writable_book", 8)
+cat("decor", "Beeswax and Lights", "Building blocks made from wax, wax candles and the Moonpetal Lantern.", MB + "carved_beeswax", 8)
+cat("reference", "Reference", "Numbers, settings and the self-test command.", "minecraft:writable_book", 9)
 
 # ---------------------------------------------------------------- Getting Started
 entry("start", "welcome", "Welcome", MB + "bloom_pollen", 0, [
@@ -222,7 +223,11 @@ entry("cross", "crossing", "Crossing Crops", MB + "bloom_pollen", 2, [
     text("$(li)$(bold)Honeybloom$(): Inferium + a flower crop (Nature, Dye or Mystical Flower)"
          "$(li)$(bold)Wardlace$(): Iron + Obsidian"
          "$(li)$(bold)Stormbloom$(): Air + Redstone"
-         "$(li)$(bold)Crownflower$(): Stormbloom + Wardlace", "The Hybrids"),
+         "$(li)$(bold)Crownflower$(): Stormbloom + Wardlace"
+         "$(li)$(bold)Cinderbloom$(): Fire + Nether"
+         "$(li)$(bold)Rimebloom$(): Water + Ice"
+         "$(li)$(bold)Mossbloom$(): Nature + Wood"
+         "$(li)$(bold)Duskshade$(): Soulium + Zombie", "The Hybrids"),
     text("$(li)Each visit that qualifies has a $(bold)5%$() chance."
          "$(li)A crop gives one hybrid seed at most, until you harvest or replant it."
          "$(li)Planting rows of the two crops side by side gives the bees many chances at once."
@@ -237,6 +242,16 @@ entry("cross", "charged", "Charged Pollen", MB + "charged_pollen", 3, [
 entry("cross", "warding", "Warding Pollen", MB + "warding_pollen", 4, [
     spot(MB + "warding_pollen", "Thriving $(item)Wardlace$() crops can drop it at harvest. On a Garden Post, it makes "
          "crossing into Wardlace 5 times as likely.", "How to Get It"),
+])
+entry("cross", "set_pollens", "Smoulder, Hoarfrost, Moss and Dusk Pollen", MB + "smoulder_pollen", 6, [
+    spot(MB + "smoulder_pollen", "Thriving $(item)Cinderbloom$() can drop it at harvest. On a Garden Post, it makes "
+         "crossing into Cinderbloom 5 times as likely.", "Smoulder Pollen"),
+    spot(MB + "hoarfrost_pollen", "Thriving $(item)Rimebloom$() can drop it at harvest. On a Garden Post, it makes "
+         "crossing into Rimebloom 5 times as likely.", "Hoarfrost Pollen"),
+    spot(MB + "moss_pollen", "Thriving $(item)Mossbloom$() can drop it at harvest. On a Garden Post, it makes "
+         "crossing into Mossbloom 5 times as likely.", "Moss Pollen"),
+    spot(MB + "dusk_pollen", "Thriving $(item)Duskshade$() can drop it at harvest. On a Garden Post, it makes "
+         "crossing into Duskshade 5 times as likely.", "Dusk Pollen"),
 ])
 entry("cross", "sovereign", "Sovereign Pollen", MB + "sovereign_pollen", 5, [
     spot(MB + "sovereign_pollen", "Thriving $(item)Crownflower$() crops can drop it at harvest. It goes into the "
@@ -288,11 +303,28 @@ cultivar("crownflower", 4, "Crownflower", MA + "wardlace_seeds",
          L("cross/crossing", "Cross") + " Thriving $(item)Stormbloom$() with Thriving $(item)Wardlace$() crops planted side by side. "
          "Once you grow Crownflower, its Sovereign Pollen also lets you infuse more seeds (next page).")
 
+# phase 4: one hybrid for each set's path, crossed in the field only
+entry("cultivars", "set_hybrids", "Set Hybrids", MA + "cinderbloom_seeds", 6, [
+    text("Four more hybrids, each found only by " + L("cross/crossing", "crossing") + " two Thriving crops side by side. "
+         "Each one leads toward a set of gear that comes later: Ember, Frost, Verdant and Necromancy.$(br2)"
+         "Their essence crafts their flower, and Thriving ones drop their own " + L("cross/set_pollens", "pollen") + ".", "Set Hybrids"),
+    spot(MA + "cinderbloom_seeds", "Thriving $(item)Fire$() + Thriving $(item)Nether$(). Tier 3. Its flower is home to "
+         "Cinder and Ember Bees.", "Cinderbloom"),
+    spot(MA + "rimebloom_seeds", "Thriving $(item)Water$() + Thriving $(item)Ice$(). Tier 2. Its flower is home to "
+         "Rime and Frost Bees.", "Rimebloom"),
+    spot(MA + "mossbloom_seeds", "Thriving $(item)Nature$() + Thriving $(item)Wood$(). Tier 3. Its flower is home to "
+         "Bloom and Meadow Bees.", "Mossbloom"),
+    spot(MA + "duskshade_seeds", "Thriving $(item)Soulium$() + Thriving $(item)Zombie$(). Tier 5. Its flower is home to "
+         "Grave Bees.", "Duskshade"),
+])
+
 entry("cultivars", "flowers", "Cultivar Flowers", MB + "stormbloom_flower", 5, [
     text("Each cultivar bee needs its $(bold)own flower$() near its hive to breed and to work.$(br2)"
          "Craft a flower from one of the crop's essence and a $(item)dandelion$(), then plant it like any flower.", "Bee Flowers"),
     craft("honeybloom_flower", None, "stormbloom_flower"),
     craft("wardlace_flower", None, "crownflower_flower"),
+    craft("cinderbloom_flower", None, "rimebloom_flower"),
+    craft("mossbloom_flower", None, "duskshade_flower"),
 ])
 
 # ---------------------------------------------------------------- New Bees
@@ -418,8 +450,8 @@ entry("bees", "rime", "Rime Bee", MB + "rime_bee_spawn_egg", 8, [
     bee_page("rime_bee", "Rime Bee", "A wild bee from snowy slopes, ice spikes and frozen peaks. Its flowers are the Frost Bloom, "
              "ice, packed ice and snow blocks. It doesn't mind rain or snow."),
     spot(MB + "rime_nest", "Sits on snow or ice in those biomes, with 2 or 3 bees inside. " + NEST_NOTE, "Rime Nest", link=False),
-    spot(MB + "frost_bloom", "Grows wild only in snowy and frozen biomes. It takes root on snow and ice as well as grass and dirt, "
-         "and fits in a flower pot.", "Frost Bloom", link=False),
+    spot(MB + "frost_bloom", "Grows wild only in snowy and frozen biomes, and gives off a faint cold mist. It takes root on snow "
+         "and ice as well as grass and dirt, and fits in a flower pot.", "Frost Bloom", link=False),
     text("Put a cauldron right beside or under a Rime Bee's hive and the bees fill it with powder snow, one level at a time. "
          "They leave a cauldron of water or lava alone.", "Its Job"),
     centrifuge("Rime Comb", MB + "rime_comb", MB + "rime_pollen", "2 to 4 snowballs, packed ice about 1 time in 3, and Rime "
@@ -524,8 +556,8 @@ entry("bees", "echo", "Echo Bee", MB + "echo_bee_spawn_egg", 15, [
              "Echo Bloom, sculk and sculk catalysts. It likes a mild climate."),
     spot(MB + "echo_nest", "Sits on sculk or deepslate in the deep dark, with 2 or 3 bees inside. " + NEST_NOTE,
          "Echo Nest", link=False),
-    spot(MB + "echo_bloom", "Grows wild only in the deep dark, and glows faintly. It takes root on sculk and deepslate, fits "
-         "in a flower pot and crafts into cyan dye.", "Echo Bloom", link=False),
+    spot(MB + "echo_bloom", "Grows wild only in the deep dark, and glows faintly. When a sculk sensor within 8 blocks goes off, "
+         "it sways. It takes root on sculk and deepslate, fits in a flower pot and crafts into cyan dye.", "Echo Bloom", link=False),
     text("Within 8 blocks of an Echo Bee hive, sculk sensors, shriekers and wardens hear nothing.", "Its Job"),
     centrifuge("Echo Comb", MB + "echo_comb", MB + "echo_pollen", "1 or 2 sculk, Echo Pollen about 1 time in 4, a Bottle o' "
                "Enchanting now and then and, very rarely, an Echo Shard, plus honey and wax."),
@@ -538,8 +570,8 @@ entry("bees", "moon", "Moon Bee", MB + "moon_bee_spawn_egg", 16, [
     spot(MB + "moon_nest", "A geode turned into a nest, sitting on stone, calcite, snow or ice on peaks and slopes, and only "
          "from y 120 up, with 2 or 3 bees inside. It glows a little. " + NEST_NOTE, "Moon Nest", link=False),
     spot(MB + "moonpetal", "Grows wild only high on mountains (from y 120). It opens at dusk and closes at dawn, in two steps, "
-         "and glows softly while open. It takes root on stone, calcite, snow and gravel, fits in a flower pot and crafts into "
-         "purple dye.", "Moonpetal", link=False),
+         "and glows softly while open. Within 3 blocks of a hive it calms the bees one step, day or night. It takes root on stone, "
+         "calcite, snow and gravel, fits in a flower pot and crafts into purple dye.", "Moonpetal", link=False),
     text("At night, a Moon Bee hive calms the hives within 6 blocks of it: an uneasy hive becomes content, and an Unhappy one "
          "only uneasy.$(br2)Budding amethyst within 4 blocks of the hive also grows faster at night.", "Its Job"),
     centrifuge("Moon Comb", MB + "moon_comb", MB + "moon_pollen", "1 or 2 amethyst shards and Moon Pollen about 1 time in 4, "
@@ -712,6 +744,22 @@ entry("stormforged", "arrows", "Charges & Arrows", MB + "stormcharged_arrow", 10
     craft("storm_charge", "Makes 4. Used to make Stormcharged Arrows."),
     craft("stormcharged_arrow", "One arrow and one Storm Charge make one. From the $(item)Stormforged Longbow$() it chains lightning on every hit."),
 ])
+# ---------------------------------------------------------------- Beeswax and Lights (phase 4)
+entry("decor", "beeswax", "Beeswax Blocks", MB + "smooth_beeswax", 0, [
+    text("Productive Bees' $(item)wax$() makes a family of building blocks, paler and smoother than a honeycomb block."
+         "$(li)$(bold)Smooth Beeswax$(): four wax"
+         "$(li)$(bold)Beeswax Tiles$(): four Smooth Beeswax make four"
+         "$(li)$(bold)Carved Beeswax$(): two Smooth Beeswax Slabs, one on the other"
+         "$(br)Smooth Beeswax and Beeswax Tiles also come as stairs and slabs, and a stonecutter makes all of them.", "Beeswax"),
+    craft("smooth_beeswax", None, "beeswax_tiles"),
+    craft("carved_beeswax", None, "smooth_beeswax_stairs"),
+])
+entry("decor", "lights", "Wax Candles and the Moonpetal Lantern", MB + "glow_wax_candle", 1, [
+    craft("glow_wax_candle", "Light without fire. It comes lit, a bare hand turns it off and on again, and it keeps glowing underwater."),
+    craft("soul_wax_candle", "Lit like any candle, with a soul-blue flame. Grave Bees take it as their flower."),
+    craft("moonpetal_lantern", "A Moonpetal in an iron lantern gives a soft lavender light. It stands or hangs like any lantern."),
+])
+
 # ---------------------------------------------------------------- Reference
 entry("reference", "numbers", "All the Numbers", "minecraft:clock", 0, [
     text("$(li)Bee search range: 6 blocks$(li)Hover time: 2 s$(li)Rest between visits: 30 s"

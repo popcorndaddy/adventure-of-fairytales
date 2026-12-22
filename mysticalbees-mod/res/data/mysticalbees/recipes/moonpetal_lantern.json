@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "NNN",
+    "NMN",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "M": {
+      "item": "mysticalbees:moonpetal"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:moonpetal_lantern",
+    "count": 1
+  }
+}

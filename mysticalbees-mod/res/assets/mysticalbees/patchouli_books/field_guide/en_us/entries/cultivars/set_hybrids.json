@@ -1,0 +1,41 @@
+{
+ "name": "Set Hybrids",
+ "icon": "mysticalagriculture:cinderbloom_seeds",
+ "category": "mysticalbees:cultivars",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Four more hybrids, each found only by $(l:mysticalbees:cross/crossing)crossing$(/l) two Thriving crops side by side. Each one leads toward a set of gear that comes later: Ember, Frost, Verdant and Necromancy.$(br2)Their essence crafts their flower, and Thriving ones drop their own $(l:mysticalbees:cross/set_pollens)pollen$(/l).",
+   "title": "Set Hybrids"
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalagriculture:cinderbloom_seeds",
+   "text": "Thriving $(item)Fire$() + Thriving $(item)Nether$(). Tier 3. Its flower is home to Cinder and Ember Bees.",
+   "link_recipe": true,
+   "title": "Cinderbloom"
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalagriculture:rimebloom_seeds",
+   "text": "Thriving $(item)Water$() + Thriving $(item)Ice$(). Tier 2. Its flower is home to Rime and Frost Bees.",
+   "link_recipe": true,
+   "title": "Rimebloom"
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalagriculture:mossbloom_seeds",
+   "text": "Thriving $(item)Nature$() + Thriving $(item)Wood$(). Tier 3. Its flower is home to Bloom and Meadow Bees.",
+   "link_recipe": true,
+   "title": "Mossbloom"
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalagriculture:duskshade_seeds",
+   "text": "Thriving $(item)Soulium$() + Thriving $(item)Zombie$(). Tier 5. Its flower is home to Grave Bees.",
+   "link_recipe": true,
+   "title": "Duskshade"
+  }
+ ]
+}

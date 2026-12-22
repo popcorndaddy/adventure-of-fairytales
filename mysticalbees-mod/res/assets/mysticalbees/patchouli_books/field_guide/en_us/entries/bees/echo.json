@@ -22,7 +22,7 @@
   {
    "type": "patchouli:spotlight",
    "item": "mysticalbees:echo_bloom",
-   "text": "Grows wild only in the deep dark, and glows faintly. It takes root on sculk and deepslate, fits in a flower pot and crafts into cyan dye.",
+   "text": "Grows wild only in the deep dark, and glows faintly. When a sculk sensor within 8 blocks goes off, it sways. It takes root on sculk and deepslate, fits in a flower pot and crafts into cyan dye.",
    "link_recipe": false,
    "title": "Echo Bloom"
   },

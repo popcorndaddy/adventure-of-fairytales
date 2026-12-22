@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_three_candles",
+  "textures": {
+    "all": "mysticalbees:block/glow_wax_candle_lit",
+    "particle": "mysticalbees:block/glow_wax_candle_lit"
+  }
+}

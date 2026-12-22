@@ -70,13 +70,16 @@ public final class Relations {
 
     /**
      * How the bee feels: content with no problems (eased when only a climate block is helping), uneasy with one,
-     * Unhappy with two or more; then a Moon hive at night lifts it one step, and a Calm Hive upgrade makes it content.
+     * Unhappy with two or more; then a Moon hive at night or a Moonpetal within 3 lifts it one step, and a Calm Hive upgrade makes it content.
      */
-    public static Comfort comfort(Set<Problem> problems, boolean climateEased, boolean moonCalmNow, boolean calmUpgrade) {
+    public static Comfort comfort(Set<Problem> problems, boolean climateEased, boolean moonCalmNow, boolean moonpetalNear,
+                                  boolean calmUpgrade) {
         if (calmUpgrade) return Comfort.CONTENT;
         Comfort c = problems.size() >= 2 ? Comfort.UNHAPPY : problems.size() == 1 ? Comfort.UNEASY
                 : climateEased ? Comfort.EASED : Comfort.CONTENT;
-        if (!moonCalmNow) return c;
+        // a working Moon hive at night, or a Moonpetal within 3 of the hive (phase 4), lifts it one step; both together
+        // still lift it one step
+        if (!moonCalmNow && !moonpetalNear) return c;
         return switch (c) {
             case UNHAPPY -> Comfort.UNEASY;
             case UNEASY, EASED, CONTENT -> Comfort.CONTENT;

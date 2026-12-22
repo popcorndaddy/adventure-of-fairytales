@@ -142,12 +142,29 @@ GLOW_FLOWERS = {
                   "The Cinder and Ember Bees' flower. Grows wild only in nether wastes and basalt deltas, and glows faintly. "
                   "In the Overworld it takes root beside fire or lava."),
     "echo_bloom": ("Echo Bloom", ["minecraft:deep_dark"], "deep", "cyan_dye",
-                   "The Echo Bee's flower. Grows wild only in the deep dark, on sculk and deepslate, and glows faintly."),
+                   "The Echo Bee's flower. Grows wild only in the deep dark, on sculk and deepslate, and glows faintly. "
+                   "It sways when a sculk sensor near it goes off."),
 }
 
 
+def lean_model(name):
+    """A cross flower leaning toward the south (two upright planes tilted 22.5 degrees): the Echo Bloom's sway."""
+    plane = lambda frm, to, faces: {"from": frm, "to": to, "shade": False,
+        "rotation": {"origin": [8, 0, 8], "axis": "x", "angle": 22.5, "rescale": False},
+        "faces": {f: {"uv": [0, 0, 16, 16], "texture": "#cross"} for f in faces}}
+    return {"parent": "minecraft:block/block", "ambientocclusion": False, "render_type": "minecraft:cutout",
+            "textures": {"particle": f"mysticalbees:block/{name}", "cross": f"mysticalbees:block/{name}"},
+            "elements": [plane([0.8, 0, 8], [15.2, 16, 8], ["north", "south"]), plane([8, 0, 0.8], [8, 16, 15.2], ["west", "east"])]}
+
+
 def glow_flower(name, title, biomes, where, dye):
-    W(ASSETS / f"blockstates/{name}.json", {"variants": {"": {"model": f"mysticalbees:block/{name}"}}})
+    if name == "echo_bloom":   # phase 4: sways (left, right, left, right) when a sculk sensor near it fires
+        lean = {"model": f"mysticalbees:block/{name}_lean"}
+        W(ASSETS / f"blockstates/{name}.json", {"variants": {"sway=0": {"model": f"mysticalbees:block/{name}"},
+            "sway=1": lean, "sway=2": dict(lean, y=180), "sway=3": lean, "sway=4": dict(lean, y=180)}})
+        W(ASSETS / f"models/block/{name}_lean.json", lean_model(name))
+    else:
+        W(ASSETS / f"blockstates/{name}.json", {"variants": {"": {"model": f"mysticalbees:block/{name}"}}})
     W(ASSETS / f"models/block/{name}.json", {"parent": "minecraft:block/cross", "render_type": "minecraft:cutout",
         "textures": {"cross": f"mysticalbees:block/{name}"}})
     W(ASSETS / f"models/item/{name}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"mysticalbees:block/{name}"}})
@@ -239,7 +256,8 @@ def main():
     lang["block.mysticalbees.moonpetal"] = "Moonpetal"
     lang["block.mysticalbees.potted_moonpetal"] = "Potted Moonpetal"
     lang["tooltip.mysticalbees.moonpetal"] = ("Grows wild only high on mountains. Opens at night and glows faintly. Moon Bees "
-                                              "use it as their flower, and near a hive it calms Grave Bees' neighbours.")
+                                              "use it as their flower. Within 3 blocks of a hive it calms the bees one step, from Unhappy to "
+                                              "uneasy or from uneasy to content, and keeps Grave Bees' neighbours from minding them.")
     for name, (title, biomes, where, dye, tip) in GLOW_FLOWERS.items():
         glow_flower(name, title, biomes, where, dye)
         lang[f"block.mysticalbees.{name}"] = title
