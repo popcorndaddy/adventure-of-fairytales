@@ -1,6 +1,7 @@
 # Mystical Bees phase 5, Equipment: scope proposal (22 Dec 2026)
 
-> **Status (22 Dec 2026):** DRAFT, waiting on the owner's picks (questions at the end). Nothing is built.
+> **Status (22 Dec 2026):** picks answered 22 Dec (below); the numbers, recipes and Necromancy weapons in E wait on the
+> owner's OK. Nothing is built.
 
 Owner, 22 Dec: "Start phase 5". Source: the design bible
 (`docs/superpowers/specs/2026-12-17-mystical-bees-design-bible.md`), sections 12, 13 and 28; the owner's wish for a
@@ -58,3 +59,24 @@ baseline and the loop system before three more are drawn, and Necromancy is the 
 2. Necromancy: Souls (A) or Drain (B)?
 3. Stormforged's recipe: the simpler plating from Storm Essence (old resin chain and old hybrid bees retired later),
    or keep today's chain?
+
+## Answers (owner, 22 Dec)
+
+1. "do storm and necromancy". Ember, Frost and Verdant come later.
+2. "A (also since this set does so much and has creative and unique weapons so should each set)".
+3. "keep it simpler, but still extremely hard to obtain, I want the armor crafted the same way normal armor is but with
+   high end stuff that you work for, the armor sets also need to keep their magic resistance and still give some extra
+   hearts, within balance reasoning".
+
+## E. Proposal after the answers (waiting on the owner)
+
+- **Each set's ingot** on Mystical Agriculture's Infusion Altar: a Netherite Ingot in the middle; around it 2 Insanium
+  Ingots, 2 of the family's essence, 2 of its hybrid's essence and 2 of its rare item. Stormforged Ingot: Storm
+  Essence, Stormbloom Essence, Charged Pollen. Necromancy (name to pick): Duskshade Essence, Ectoplasm, Soul Wax.
+- **Armour in the normal shapes** from those ingots (helmet 5, chestplate 8, leggings 7, boots 4: 24 ingots a set).
+  Weapons in their normal shapes too, with blaze rods (Storm) or bones (Necromancy) as handles.
+- **Extra on top of the baseline:** +1 heart and 10% magic resistance per piece, so a full set gives +4 hearts and 40%
+  (Stormforged today: +8 hearts, 60%).
+- **Necromancy weapons:** Soul Scythe (wide sweep, heals per mob hit, kills give extra Souls); Gravecaller Staff
+  (spends Souls to raise ghost bees on command); Wailing Bow (arrows leave a soul wisp that seeks the nearest hostile
+  mob); Bone Ward (a shield; blocking a hit gives a Soul).
