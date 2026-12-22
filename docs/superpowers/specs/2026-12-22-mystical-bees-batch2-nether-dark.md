@@ -41,4 +41,6 @@ fire or lava in the Overworld) and **Echo Bloom** (wild in the deep dark; sways 
 4. Looks: bees, combs, items, flowers and nests, previewed before anything goes in.
    **Bees (22 Dec):** colours previewed (batch1_bees_batch2_v2); Grave redrawn undead at the owner's ask (half skull,
    ribs, spine; not like Productive Bees' Zombie or Skeletal Bee): "Looks right".
+   **Items (22 Dec):** combs, Ember and Echo Pollen, Ember Essence, Ember Honey, Soul Wax (`batch2_items_art.py`):
+   "Looks right". Effects (ember flicker, ember comb glow, echo pulse, soul glints): "Add them".
 5. Easter eggs for this batch, if the owner wants more.
