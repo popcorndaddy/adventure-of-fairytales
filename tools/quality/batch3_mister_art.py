@@ -24,13 +24,12 @@ import batch1_items_art as b1  # noqa: E402
 import easter_egg_art as e  # noqa: E402
 import meadow_bee_art as m  # noqa: E402
 
-# honey wood (from vanilla's beehive), the metal (two choices for the owner, below), soft glass, the mist
+# honey wood (from vanilla's beehive), soft glass, the mist; the metal below
 PAL = {"A": "#c29d62", "B": "#b8945f", "C": "#af8f55", "D": "#987e47", "E": "#7e6237", "F": "#67502c",
        "g": "#eef4f5", "G": "#c6d5da", "W": "#ffffff",
        "m": "#eef0f2", "M": "#d3d8de", "n": "#aab1ba", "o": "#f3d3a4", ".": None}
-# metal ramp: r highlight, k lit, K body, q shade, Q darkest edge
-METALS = {"copper": {"r": "#eea083", "k": "#d67b5b", "K": "#c26b4c", "q": "#a75a40", "Q": "#87442e"},
-          "brass": {"r": "#f8e3a0", "k": "#e9c46a", "K": "#d2a44a", "q": "#a97a30", "Q": "#7d5622"}}
+# copper (owner's pick over brass, 22 Dec), from vanilla's copper: r highlight, k lit, K body, q shade, Q darkest edge
+METALS = {"copper": {"r": "#eea083", "k": "#d67b5b", "K": "#c26b4c", "q": "#a75a40", "Q": "#87442e"}}
 e.PAL.update(PAL)
 e.PAL.update(METALS["copper"])
 
@@ -145,9 +144,9 @@ def render(full=True, turned=False, yaw=28, pitch=-20, size=(300, 340), scale=12
 
 def sheet(tag="v4"):
     W, H = 260, 300
-    sh = Image.new("RGBA", (W * 4, H * 2 + 40), (139, 139, 139, 255))
+    sh = Image.new("RGBA", (W * 4, H + 30), (139, 139, 139, 255))
     d = ImageDraw.Draw(sh)
-    for r, metal in enumerate(("copper", "brass")):
+    for r, metal in enumerate(("copper",)):
         y = r * (H + 20)
         for i, (label, full, yaw) in enumerate((("with Mist Pollen", True, 28), ("run dry", False, 28),
                                                 ("from the side", True, 100))):

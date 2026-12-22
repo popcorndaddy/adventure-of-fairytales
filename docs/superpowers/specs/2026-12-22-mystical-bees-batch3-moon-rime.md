@@ -152,4 +152,16 @@ genes) with a deeper version. **Answer (22 Dec): "Keep, deeper form".**
    (lilac layers, more amethyst): "it looks better". Owner asked whether the made bees (Frost, Thunder, Ember) need a
    hive; they live in the player's Productive Bees hives like every bee, a nest is only where wild bees are found.
    Offered rare wild nests for Frost and Thunder: **"Keep them made only".**
+   **Mister (22 Dec, `batch3_mister_art.py`):** a block-shaped first try; owner: "doesnt need to be shaped like an
+   actual block, get a little creative". Redrawn as a model: honey-wood foot, metal pipe, a glass globe in a ring with
+   the Mist Pollen inside (clear when dry), a cap, a nozzle and two spray arms that turn while it works (block entity
+   renderer). Owner: "the design is cool, the colors and glass is an eye sore": metal made smooth and shaded, glass
+   pale and soft; of copper or brass the owner chose **"Copper"**.
+   **Swarm (22 Dec, `batch3_swarm_art.py`):** a flat drawn clump "look like ant nests stuck to a tree"; a clump covered
+   in tiny bees was "ENTIRELY over crowded", the bees "stationary and just gliding along", and the clump "should be
+   dumbed down to more basic bee hive textures". Now a plain wax comb clump hanging under the leaves with six real
+   Productive Bees bee models (scale 0.3, species texture) drawn by a block entity renderer. Each crawler turns first,
+   walks a short leg with an eased start and stop and a small bob, pauses, and sometimes flicks its wings; one bee
+   takes off (crouch first), darts between a few points with hovers, then eases in and lands where it started. Owner:
+   **"swarm looks right"**.
 7. Rare look-alikes for Moon and Rime, if the owner wants more.
