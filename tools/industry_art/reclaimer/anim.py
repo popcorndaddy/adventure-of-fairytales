@@ -16,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFilter
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, H + '/../zview'); from zview import Scene
-sp = importlib.util.spec_from_file_location('md', H + '/../assembler_medieval/textures.py'); MD = importlib.util.module_from_spec(sp); sp.loader.exec_module(MD)
+sp = importlib.util.spec_from_file_location('art', H + '/art.py'); ART = importlib.util.module_from_spec(sp); sp.loader.exec_module(ART)
 A, V, OUT = sys.argv[1:4]
 FACES = ('north', 'south', 'east', 'west', 'up', 'down')
 TMP = '/tmp/rc_tex'; os.makedirs(TMP + '/textures', exist_ok=True)
@@ -34,7 +34,7 @@ def el(lo, hi, t, rot=None):
         n = t.get(f) if isinstance(t, dict) else t
         if n is None: continue
         if ':' in n: e["faces"][f] = {"texture": "#" + n.replace(':', '_').replace('/', '_'), "uv": [0, 0, 16, 16]}
-        else: e["faces"][f] = {"texture": "#a", "uv": list(MD.uv(n))}
+        else: e["faces"][f] = {"texture": "#a", "uv": ART.uvs(n, f, lo, hi)}
     if rot: e["rotation"] = rot
     return e
 def clamp(x): return max(0.0, min(1.0, x))
@@ -51,14 +51,14 @@ BODY = [el((0, 0, 0), (16, 2, 16), 'stone'),                                    
         el((2.5, 2.4, 3), (13.5, 9, 13), 'stone'),                                               # waist
         el((3.5, 4, 2.8), (12.5, 6.5, 3), {'north': 'rune'}),                                    # a rune line on the front
         el((2, 9, 2), (14, 10, 14), 'brass'),                                                    # brass collar under the anvil
-        el((0.5, 10, 2), (15.5, 13, 14), 'iron'),                                                # the anvil, deep enough for item and hammer
-                el((-1.2, 10.5, 6), (0.5, 12.5, 10), 'iron'),                                            # the horn
+        el((0.5, 10, 2), (15.5, 13, 14), {'north': 'anvil', 'south': 'anvil', 'east': 'anvil', 'west': 'anvil', 'up': 'anvil_top', 'down': 'anvil'}),   # the anvil
+                el((-1.2, 10.5, 6), (0.5, 12.5, 10), 'anvil'),                                            # the horn
         el((13.6, 3.6, 7.3), (16.6, 5.4, 8.7), 'brass')]                                          # the grindstone's brass axle
 for k in range(12):                                                                             # the grindstone: stone wheel, brass rim
     a = k * 2 * math.pi / 12
-    BODY.append(el((14.4, 4.5 + 2.6 * math.sin(a) - 1, 8 + 2.6 * math.cos(a) - 1), (15.8, 4.5 + 2.6 * math.sin(a) + 1, 8 + 2.6 * math.cos(a) + 1), 'stone'))
+    BODY.append(el((14.4, 4.5 + 2.6 * math.sin(a) - 1, 8 + 2.6 * math.cos(a) - 1), (15.8, 4.5 + 2.6 * math.sin(a) + 1, 8 + 2.6 * math.cos(a) + 1), 'grind'))
     BODY.append(el((14.6, 4.5 + 3.5 * math.sin(a) - .7, 8 + 3.5 * math.cos(a) - .7), (15.6, 4.5 + 3.5 * math.sin(a) + .7, 8 + 3.5 * math.cos(a) + .7), 'brass'))
-BODY.append(el((14.3, 3.3, 6.8), (15.9, 5.7, 9.2), 'copper'))                                    # copper hub
+BODY.append(el((14.3, 3.3, 6.8), (15.9, 5.7, 9.2), 'copper')); BODY.append(el((13.9, 4.3, 7.8), (14.4, 4.7, 8.2), 'grind'))                                    # copper hub
 
 TOP = 13.0
 def voxels(name, cx, cy, cz, px=0.45, flat=True, tilt=0, turn=0):
@@ -76,33 +76,35 @@ def voxels(name, cx, cy, cz, px=0.45, flat=True, tilt=0, turn=0):
             out.append(e)
     return out
 ITEM_Z = 6.6; ARM = 10.5; PX = 0.4; HEAD = 3.0          # the item's centre; grip to head centre; half the head's height
+LIE = 1.6                                         # half the head's width: lying on its side, the handle is this high
 def hammer_pose(f):
-    """The grip (where an unseen hand would hold it: x, y, z) and the swing angle: 0 = handle level, head straight down;
-    negative = head raised up and over toward the grip. Resting: face-down on the back of the anvil."""
-    rest = (8, TOP + HEAD, 12.2 + ARM, 0)
-    def at(lift, ang):                                         # grip placed so that at angle 0 the face lands on the item
-        return (8, TOP + PX + HEAD + lift, ITEM_Z + ARM, ang)
-    keys = [(0, rest), (12, rest), (16, (8, TOP + HEAD + 1.2, 12.2 + ARM, -8)),      # it stirs: lifts off a little, tips
+    """The grip (x, y, z), the swing (0 = handle level, head down; negative raises the head up and over) and the roll about
+    the handle (90 = lying on its side). Roll only changes while the swing is 0, so one turn happens at a time."""
+    lying = (8, TOP + LIE, 12.2 + ARM, 0, 90)
+    up = (8, TOP + HEAD + 1.5, 12.2 + ARM, 0, 0)
+    def at(lift, ang): return (8, TOP + PX + HEAD + lift, ITEM_Z + ARM, ang, 0)
+    raised = (8, TOP + HEAD + 1.5, 12.2 + ARM, 0, 90)
+    keys = [(0, lying), (12, lying), (14, raised), (18, up),                       # it wakes: lifts clear, then rolls upright
             (26, at(0, -85)),                                                       # floats over and winds up
             (30, at(0, 0)), (33, at(0, -22)),                                       # tap 1, bounce
             (38, at(0, -95)), (41, at(0, 0)), (44, at(0, -18)),                     # tap 2, harder, bounce
             (52, at(1.5, -125)), (55, at(1.5, -125)),                               # the big wind-up, a held beat
             (58, at(0, 0)), (61, at(0, -30)),                                       # the last blow: it breaks
-            (72, (8, TOP + HEAD + 2, 12.2 + ARM, -15)), (78, rest), (90, rest)]       # floats back and sets down
-    eases = {16: eout, 26: eio, 30: ein, 33: eout, 38: eio, 41: ein, 44: eout, 52: eio, 55: eio, 58: ein, 61: eout, 72: eio, 78: eio, 90: eio}
+            (70, up), (74, raised), (79, lying), (90, lying)]                       # floats back, rolls, lies down
+    eases = {14: eout, 18: eio, 26: eio, 74: eio, 79: eio, 30: ein, 33: eout, 38: eio, 41: ein, 44: eout, 52: eio, 55: eio, 58: ein, 61: eout, 70: eio, 78: eio, 90: eio}
     for (a, pa), (b, pb) in zip(keys, keys[1:]):
         if a <= f <= b:
             t = eases.get(b, eio)(seg(f, a, b))
             return tuple(lerp(x, y, t) for x, y in zip(pa, pb))
-    return rest
+    return lying
 def hammer(f):
-    x, y, z, ang = hammer_pose(f)
-    rot = {"origin": [x, y, z], "axis": "x", "angle": -ang}          # the renderer turns the other way round x
-    hz = z - ARM                                               # head centre at angle 0
-    return [el((x - 1.6, y - HEAD, hz - 1.6), (x + 1.6, y + HEAD, hz + 1.6), 'iron', rot),        # head, upright
-            el((x - 1.8, y - HEAD - 0.01, hz - 1.8), (x + 1.8, y - HEAD + 0.7, hz + 1.8), 'brass', rot),   # striking face band
+    x, y, z, ang, roll = hammer_pose(f)
+    rot = {"origin": [x, y, z], "axis": "z", "angle": roll} if abs(roll) > 0.01 else {"origin": [x, y, z], "axis": "x", "angle": -ang}
+    hz = z - ARM
+    return [el((x - 1.6, y - HEAD, hz - 1.6), (x + 1.6, y + HEAD, hz + 1.6), 'head', rot),
+            el((x - 1.8, y - HEAD - 0.01, hz - 1.8), (x + 1.8, y - HEAD + 0.7, hz + 1.8), 'brass', rot),
             el((x - 1.8, y + HEAD - 0.7, hz - 1.8), (x + 1.8, y + HEAD + 0.01, hz + 1.8), 'brass', rot),
-            el((x - 0.6, y - 0.6, hz + 1.6), (x + 0.6, y + 0.6, z + 1), 'wood', rot)]                # handle back to the grip
+            el((x - 0.6, y - 0.6, hz + 1.6), (x + 0.6, y + 0.6, z + 1), 'wood', rot)]
 
 ITEM = 'iron_pickaxe'
 SHARDS = [(-2, 0, -1.5, 'a'), (1.8, 0, -1, 'b'), (-1, 0, 2, 'c'), (2, 0, 1.6, 'd'), (0, 0, 0, 'e'), (-2.4, 0, 0.6, 'f')]
@@ -116,7 +118,7 @@ def ballistic(t, dx, dz, up, land):
 
 def frame(f):
     els = BODY + hammer(f)
-    tex = {"a": "aof_industry:block/assembler_medieval", "minecraft_item_" + ITEM: "minecraft:item/" + ITEM, "tmp_orb": "tmp:orb",
+    tex = {"a": "aof_industry:block/reclaimer", "minecraft_item_" + ITEM: "minecraft:item/" + ITEM, "tmp_orb": "tmp:orb",
            "minecraft_item_iron_ingot": "minecraft:item/iron_ingot", "minecraft_item_stick": "minecraft:item/stick", "aof_industry_block_assembler_spark": "aof_industry:block/assembler_spark"}
     if f < 58:                                                                                  # the item, lying on the anvil
         jump = 0
@@ -159,7 +161,7 @@ def frame(f):
         for fc in e["faces"].values():
             tx = fc["texture"][1:]
             if tx != 'a': fc["texture"] = "#" + tx.replace(':', '_').replace('/', '_')
-    tex2 = {"a": "aof_industry:block/assembler_medieval"}
+    tex2 = {"a": "aof_industry:block/reclaimer"}
     for e in els:
         for fc in e["faces"].values():
             k = fc["texture"][1:]

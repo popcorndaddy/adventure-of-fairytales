@@ -21,7 +21,13 @@ for e in vs:
 ok(min(xs) >= 0.5 and max(xs) <= 15.5 and min(zs) >= 2 and max(zs) <= 14, f"item off the anvil top: x {min(xs):.1f}..{max(xs):.1f} z {min(zs):.1f}..{max(zs):.1f}")
 ok(all(abs(e['from'][1] - TOP) < 1e-6 for e in vs), "item not lying on the anvil")
 def head(f):
-    x, y, z, ang = g["hammer_pose"](f); t = -math.radians(ang)          # as drawn: a negative swing lifts the head
+    x, y, z, ang, roll = g["hammer_pose"](f); t = -math.radians(ang)     # as drawn: a negative swing lifts the head
+    if abs(roll) > 0.01:                                                  # rolling on the handle: the head swings out sideways
+        r = math.radians(roll); pts = []
+        for dx in (-1.6, 1.6):
+            for dy in (-HEAD, HEAD):
+                for dz in (-ARM - 1.6, -ARM + 1.6): pts.append((y + dx * math.sin(r) + dy * math.cos(r), z + dz))
+        return pts
     pts = []
     for dy in (-HEAD, HEAD):
         for dz in (-ARM - 1.6, -ARM + 1.6):                       # head corners relative to the grip, before turning
@@ -30,7 +36,8 @@ def head(f):
             pts.append((y + ry, z + rz))
     return pts
 rest = head(0); ys = [p[0] for p in rest]; zz = [p[1] for p in rest]
-ok(abs(min(ys) - TOP) < 0.05, f"resting hammer not on the anvil (bottom {min(ys):.2f})")
+ok(abs(min(ys) - TOP) < 0.05, f"resting hammer not lying on the anvil (bottom {min(ys):.2f})")
+ok(g["hammer_pose"](0)[4] == 90, "resting hammer should lie on its side")
 ok(min(zz) > max(zs) and max(zz) <= 14.5, f"resting hammer overlaps the item or hangs off: head z {min(zz):.1f}..{max(zz):.1f}, item to {max(zs):.1f}")
 for c in (30, 41, 58):
     p = head(c); lo = min(q[0] for q in p); z0, z1 = min(q[1] for q in p), max(q[1] for q in p)
