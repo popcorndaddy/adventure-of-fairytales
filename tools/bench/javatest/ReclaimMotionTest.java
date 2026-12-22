@@ -10,12 +10,12 @@ public class ReclaimMotionTest {
         Pose rest = ReclaimMotion.hammer(0); double[][] rc = ReclaimMotion.corners(rest);
         check("at rest it lies on its side", rest.roll() == 90);
         check("lying on the anvil top", Math.abs(lo(rest, 0, 16) - ReclaimMotion.TOP) < 0.05);
-        boolean on = true; for (double[] c : rc) on &= c[0] >= 2 && c[0] <= 14 && c[2] >= 2 && c[2] <= 14;
+        boolean on = true; for (double[] c : rc) on &= c[0] >= ReclaimMotion.X0 && c[0] <= ReclaimMotion.X1 && c[2] >= ReclaimMotion.Z0 && c[2] <= ReclaimMotion.Z1;
         check("wholly on the anvil top", on);
         double deepest = 99, worst = 0; Pose prev = null; boolean oneTurn = true;
         for (double t = 0; t <= ReclaimMotion.END; t += 0.05) {
             Pose p = ReclaimMotion.hammer(t);
-            for (double[] c : ReclaimMotion.corners(p)) if (c[0] >= 2 && c[0] <= 14 && c[2] >= 2 && c[2] <= 14) deepest = Math.min(deepest, c[1]);
+            for (double[] c : ReclaimMotion.corners(p)) if (c[0] >= ReclaimMotion.X0 && c[0] <= ReclaimMotion.X1 && c[2] >= ReclaimMotion.Z0 && c[2] <= ReclaimMotion.Z1) deepest = Math.min(deepest, c[1]);
             oneTurn &= Math.abs(p.roll()) < 1e-6 || Math.abs(p.swing()) < 1e-6;
             if (prev != null) worst = Math.max(worst, Math.abs(p.y() - prev.y()) + Math.abs(p.z() - prev.z()) + Math.abs(p.swing() - prev.swing()) / 10 + Math.abs(p.roll() - prev.roll()) / 10);
             prev = p;
@@ -30,6 +30,15 @@ public class ReclaimMotionTest {
             check("blow at " + c + " is over the item", x0 < ReclaimMotion.IX && ReclaimMotion.IX < x1);
         }
         check("lying down again at the end", ReclaimMotion.hammer(ReclaimMotion.END).roll() == 90);
+        check("wakes with a rock onto its edge", Math.abs(ReclaimMotion.hammer(2).roll() - 90) > 4);
+        for (double c : new double[]{ReclaimMotion.TAP1, ReclaimMotion.TAP2})
+            check("holds on contact a tick at " + c, Math.abs(ReclaimMotion.hammer(c + 0.9).swing()) < 1e-6);
+        check("the last blow holds three ticks (its weight)", Math.abs(ReclaimMotion.hammer(ReclaimMotion.BREAK + 2.9).swing()) < 1e-6);
+        check("the big wind-up keeps moving while it gathers itself", ReclaimMotion.hammer(57).swing() != ReclaimMotion.hammer(61).swing());
+        check("settles with a small rock", Math.abs(ReclaimMotion.hammer(95).roll() - 90) > 2);
+        double zmax = -99; for (double[] c : rc) zmax = Math.max(zmax, c[2]);
+        double zmin = 99; for (double[] c : rc) zmin = Math.min(zmin, c[2]);
+        check("rests behind the item (" + zmin + ")", zmin > ReclaimMotion.IZ + 2.4);
         System.out.println(pass + " passed, " + fail + " failed");
         if (fail > 0) System.exit(1);
     }

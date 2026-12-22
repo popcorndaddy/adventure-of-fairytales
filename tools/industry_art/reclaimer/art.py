@@ -1,4 +1,5 @@
-"""The Reclaimer's hand-drawn 32x32 atlas, second pass (owner, 21 Dec 20:27: the first looked flat). Studied against vanilla's
+"""The Reclaimer's hand-drawn 32x32 atlas, third pass (22 Dec: anvil made long and narrow like vanilla's, gold corner
+blocks replaced by dark iron straps, the glowing window replaced by a small engraved rune; earlier: second pass (owner, 21 Dec 20:27: the first looked flat). Studied against vanilla's
 anvil, grindstone and lectern: every face is drawn to its own size with a bevel (a lighter top and left edge, a darker bottom
 and right edge, never black), parts contrast with each other (stone plinth, iron anvil, brass trim), the
 anvil's striking face is polished lighter with lengthwise wear and a few dents. Assembler palette plus two polished-iron
@@ -9,21 +10,28 @@ H = os.path.dirname(os.path.abspath(__file__))
 sp = importlib.util.spec_from_file_location('md', H + '/../assembler_medieval/textures.py'); MD = importlib.util.module_from_spec(sp); sp.loader.exec_module(MD)
 PAL = dict(MD.PAL); PAL.update({'f': '858090', 'F': 'A39EAC'})
 R = {
-    'plinth_top': (0, 0, ["EEEEEEEEEEEEED", "EDDDDDDBDDDDDC", "EDDCDDDBDDDDDC", "EDDDDDDBDDCDDC", "EDDDDDDBDDDDDC", "EDCDDDDBDDDDDC",
-                          "EDDDDDDBDDDDDC", "EBBBBBBBBBBBBC", "EDDDDDDBDDDDDC", "EDDDDCDBDDDDDC", "EDDDDDDBDDDCDC", "EDDDDDDBDDDDDC",
-                          "EDDCDDDBDDDDDC", "DCCCCCCCCCCCCC"]),
-    'top_face': (14, 0, ["eeeeeeeeeeee", "effffffffffd", "effffffffffd", "efffffeffffd", "eFFFFFFFFFFd", "eFFFFFFFFFFd", "effffffffffd", "effefffffffd", "effffffffffd", "effffffffefd", "effffffffffd", "dddddddddddd"]),   # polished: a calm lighter band down its length, two dents
-    'neck': (26, 0, ["cccccb", "eddddc", "edddcc", "eddddc"]),
-    'neck_front': (26, 4, ["ccccc", "epqpc", "eqsqc", "epqpc"]),
+    # dark stone plinth: a chiselled border, a lighter top-left edge, a darker bottom-right edge (never black)
+    'plinth_top': (0, 0, ["EEEEEEEEEEEEED", "EDDDDDDDDDDDDC", "EDCCCCCCCCCCDC", "EDCDDDDDDDDCDC", "EDCDDDDCDDDCDC", "EDCDDDDDDDDCDC",
+                          "EDCDCDDDDDDCDC", "EDCDDDDDDDDCDC", "EDCDDDDDDCDCDC", "EDCDDDDDDDDCDC", "EDCDDCDDDDDCDC", "EDCDDDDDDDDCDC",
+                          "EDCCCCCCCCCCDC", "DCCCCCCCCCCCCC"]),
+    # the anvil's striking face, long and narrow like vanilla's: polished, a calm lighter band down its length, two dents,
+    # the hardy hole (square) and the pritchel hole (round) near the heel
+    'top_face': (14, 0, ["eeeeeeeeeeee", "efffffffffFd", "effffeffffFd", "eFFFFFFFbcFd", "eFFFFFFccbFd", "eFFFFFFFFFFd", "efffffffeffd",
+                         "effffffffffd", "dddddddddddd"]),
+    'neck': (14, 24, ["ccccccb", "edddddc", "eddcddc", "edddddc"]),
+    'neck_front': (21, 24, ["ccccccb", "edddddc", "edpqpdc", "edddddc"]),    # a thin engraved rune line: the magic that lifts the hammer
     'hammer_side': (26, 8, ["edc", "fdc", "edc", "dcc"]),
     'hammer_end': (29, 8, ["FFf", "Ffe", "fee"]),
     'brass': (29, 11, ["JJI", "JIH", "JIH", "IHH"]),
-    'plinth_side': (0, 14, ["EEEEDEEEEEEDEE", "DDCDDDDDCDDDDD", "CCCBCCCCCCBCCC"]),
-    'top_side': (14, 12, ["FFfFFFFFFfFF", "eeeeeefeeeee", "deeddeeeedde", "cccccbcccccc"]),
-    'foot_side': (0, 17, ["JJIJJJJIJJ", "dcddcdddcd"]),
-    'foot_top': (0, 19, ["eeeeeeeeee"] + ["eddddddddc"] * 8 + ["dccccccccc"]),
+    'top_side': (14, 9, ["FFfFFFFFFfFF", "eeeeeeefeeee", "deeddeeeedde", "dddcddddcddd", "cccccbcccccc"]),
+    'plinth_side': (0, 14, ["EEEDEEEEEDEEEE", "DDCDDDDDCDDDDD", "CCBCCCCBCCCCBC"]),
     'handle': (18, 16, ["NMNNMNMN"]),
     'wrap': (18, 17, ["OoO"]),
+    'foot_side': (0, 17, ["HIHHIHHHIHHH", "dcddcdddcdcd"]),                 # a thin brass rim over dark iron
+    'foot_top': (0, 19, ["eeeeeeeeeeee"] + ["eddddddddddc"] * 8 + ["dccccccccccc"]),
+    'top_end': (14, 18, ["FFfFFFFFF", "eeeefeeee", "deeddeede", "dddcddddd", "ccccbcccc"]),
+    'strap': (23, 18, ["dcb", "cIb", "cbb", "bba"]),                       # dark iron corner straps, one brass rivet
+    'underside': (14, 23, ["bbcbbbbcbbb"]),
 }
 def rgb(c): return tuple(int(PAL[c][i:i + 2], 16) for i in (0, 2, 4))
 def build():

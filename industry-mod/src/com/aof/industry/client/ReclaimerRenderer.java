@@ -52,7 +52,7 @@ public class ReclaimerRenderer implements BlockEntityRenderer<ReclaimerBlockEnti
         VertexConsumer vc = buf.getBuffer(RenderType.cutout());
         ps.pushPose();
         ps.translate(p.x(), p.y(), p.z());
-        if (Math.abs(p.roll()) > 1e-6) ps.mulPose(Axis.XP.rotationDegrees((float) p.roll())); else ps.mulPose(Axis.ZP.rotationDegrees((float) p.swing()));
+        if (Math.abs(p.roll()) > 1e-6) { ps.mulPose(Axis.ZP.rotationDegrees((float) ReclaimMotion.tilt(p))); ps.mulPose(Axis.XP.rotationDegrees((float) p.roll())); } else ps.mulPose(Axis.ZP.rotationDegrees((float) p.swing()));
         float A = (float) ReclaimMotion.ARM, H = (float) ReclaimMotion.HEAD, W = (float) ReclaimMotion.W, hx = -A;
         box(ps, vc, sp, hx - W, -H, -W, hx + W, H, W, SIDE, END, light);
         box(ps, vc, sp, hx - W - .15f, -H - .01f, -W - .15f, hx + W + .15f, -H + .5f, W + .15f, BRASS, BRASS, light);
