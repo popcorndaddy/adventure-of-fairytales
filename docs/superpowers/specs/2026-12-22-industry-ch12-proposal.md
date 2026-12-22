@@ -50,9 +50,19 @@ range joins it. Settings exist only to opt something out.
   floats in and sorts itself (or waits in the Quarry when there's no Core).
 
 ## Chapter 15: the finished workshop
-- **Standing orders:** "always keep 64 steel gears" or "keep 2 stacks of iron ingots"; the Core makes more when stock drops.
-- **Done notes:** a small pop-up slides in when an order finishes.
-- **Auto-process (opt-in per kind):** raw ore that lands in storage goes to the smelter or ore machines by itself.
+- Standing orders and the Orders tab are cut (owner, 22 Dec). What's left for Ch 15 is to be planned with the owner.
+- **Done notes:** a small pop-up slides in when a craft finishes.
+
+## Decisions since (owner, 22 Dec)
+- **Look:** the Armillary (three rings round a great crystal, pylon beams, shards circling); when you come close the rings swing round
+  to face you like an eye and the crystal points at you. Awakening clip approved for planning (about 6 seconds, beat by beat).
+- **The Core becomes your storage:** "anything you craft in the assembler through that screen goes directly into your inventory system
+  where it belongs, honestly the core itself should eventually or just naturally BECOME your storage, so all things flow to and from
+  it, eventually eliminating all chests from around everything."
+- **Screen:** two tabs, Storage and Craft. Storage looks like AE2's terminal in three sizes (small; medium with a 3x3 crafting grid;
+  tall, where things the Core can make show "Craft"), sort, direction and view buttons down the left. Craft is the Assembler's own
+  screen (saved recipes, recipe grid, plan of have / make / missing), with a 1 to 100 amount on up and down arrows. No Orders tab, no
+  container count, no hint lines.
 
 ## Previews next
 1. The Rune Core multiblock, asleep and awake, beside a Rune Table and a Create item vault for scale.
