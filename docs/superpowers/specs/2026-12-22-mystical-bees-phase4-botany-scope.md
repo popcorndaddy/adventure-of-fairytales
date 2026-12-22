@@ -45,4 +45,5 @@ Crownflower (late capstone; keeps its infusion until the Grand Apiary in phase 7
 
 ## Answers
 
-(waiting on the owner)
+Owner, 22 Dec: "Three set hybrids", "Duskshade hybrid too", "Flower behaviours", "Wax blocks and candles". The bee jar
+is not wanted now. Art is previewed before anything is built.
