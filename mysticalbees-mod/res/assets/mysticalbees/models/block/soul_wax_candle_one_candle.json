@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:block/template_candle",
+  "render_type": "minecraft:cutout",
   "textures": {
     "all": "mysticalbees:block/soul_wax_candle",
     "particle": "mysticalbees:block/soul_wax_candle"

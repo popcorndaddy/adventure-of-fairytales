@@ -153,7 +153,8 @@ def candle(name):
         for lit in (False, True):
             tex = f"mysticalbees:block/{name}" + ("_lit" if lit else "")
             model = f"{name}_{words[n]}_candle" + ("_lit" if lit else "")
-            W(ASSETS / f"models/block/{model}.json", {"parent": f"minecraft:block/{t}", "textures": {"all": tex, "particle": tex}})
+            W(ASSETS / f"models/block/{model}.json", {"parent": f"minecraft:block/{t}", "render_type": "minecraft:cutout",
+                                                        "textures": {"all": tex, "particle": tex}})
             variants[f"candles={n},lit={'true' if lit else 'false'}"] = {"model": f"mysticalbees:block/{model}"}
     W(ASSETS / f"blockstates/{name}.json", {"variants": variants})
     item_model(name, texture=f"mysticalbees:item/{name}")
@@ -166,8 +167,10 @@ def candle(name):
 
 def lantern(name):
     tex = f"mysticalbees:block/{name}"
-    W(ASSETS / f"models/block/{name}.json", {"parent": "minecraft:block/template_lantern", "textures": {"lantern": tex}})
-    W(ASSETS / f"models/block/{name}_hanging.json", {"parent": "minecraft:block/template_hanging_lantern", "textures": {"lantern": tex}})
+    W(ASSETS / f"models/block/{name}.json", {"parent": "minecraft:block/template_lantern", "render_type": "minecraft:cutout",
+                                                "textures": {"lantern": tex}})
+    W(ASSETS / f"models/block/{name}_hanging.json", {"parent": "minecraft:block/template_hanging_lantern",
+                                                        "render_type": "minecraft:cutout", "textures": {"lantern": tex}})
     W(ASSETS / f"blockstates/{name}.json", {"variants": {
         "hanging=false": {"model": f"mysticalbees:block/{name}"},
         "hanging=true": {"model": f"mysticalbees:block/{name}_hanging"}}})
@@ -256,6 +259,7 @@ def main():
     for name, args in HYBRIDS.items():
         hybrid(name, *args, lang)
     decorations(lang)
+    lang["jade.mysticalbees.help.moonpetal"] = "A Moonpetal by its hive calms it"
     lang["tooltip.mysticalbees.frost_bloom"] = ("Grows wild only in frozen biomes, and gives off a faint cold mist. Rime "
                                                 "and Frost Bees use it as their flower.")
     lang_p.write_text(json.dumps(lang, indent=1, ensure_ascii=False) + "\n")

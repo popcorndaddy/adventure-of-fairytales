@@ -21,9 +21,10 @@ public class SoulWaxCandleBlock extends CandleBlock {
         if (!state.getValue(LIT)) return;
         getParticleOffsets(state).forEach(o -> {
             Vec3 p = o.add(pos.getX(), pos.getY(), pos.getZ());
-            if (r.nextFloat() < 0.3F) {
+            float roll = r.nextFloat();
+            if (roll < 0.3F) {
                 level.addParticle(ParticleTypes.SMOKE, p.x, p.y, p.z, 0.0, 0.0, 0.0);
-                if (r.nextFloat() < 0.17F)
+                if (roll < 0.17F)
                     level.playLocalSound(p.x, p.y, p.z, SoundEvents.CANDLE_AMBIENT, SoundSource.BLOCKS, 1.0F + r.nextFloat(), r.nextFloat() * 0.7F + 0.3F, false);
             }
             level.addParticle(ParticleTypes.SOUL_FIRE_FLAME,

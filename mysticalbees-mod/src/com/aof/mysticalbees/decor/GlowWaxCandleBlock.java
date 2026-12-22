@@ -28,7 +28,10 @@ public class GlowWaxCandleBlock extends CandleBlock {
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         BlockState s = super.getStateForPlacement(ctx);
-        return s == null ? null : s.setValue(LIT, true);
+        if (s == null) return null;
+        // adding a candle to a cluster keeps the cluster on or off as it was; a new one comes lit
+        BlockState here = ctx.getLevel().getBlockState(ctx.getClickedPos());
+        return s.setValue(LIT, here.is(this) ? here.getValue(LIT) : true);
     }
 
     @Override

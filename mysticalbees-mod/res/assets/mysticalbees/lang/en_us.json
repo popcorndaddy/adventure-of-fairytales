@@ -317,5 +317,6 @@
  "block.mysticalbees.soul_wax_candle": "Soul Wax Candle",
  "block.mysticalbees.moonpetal_lantern": "Moonpetal Lantern",
  "tooltip.mysticalbees.glow_wax_candle": "Light without fire: it comes lit, a bare hand turns it off and on again, and it keeps glowing underwater.",
- "tooltip.mysticalbees.soul_wax_candle": "Lit like any candle, but burns with a soul-blue flame. Grave Bees take it as their flower."
+ "tooltip.mysticalbees.soul_wax_candle": "Lit like any candle, but burns with a soul-blue flame. Grave Bees take it as their flower.",
+ "jade.mysticalbees.help.moonpetal": "A Moonpetal by its hive calms it"
 }

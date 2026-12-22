@@ -127,6 +127,8 @@ public class MBJadePlugin implements IWailaPlugin {
                 if (mood.calmUpgrade()) tip.add(Component.translatable("jade.mysticalbees.help.calm").withStyle(ChatFormatting.AQUA));
                 else if (mood.moonCalm() && !mood.problems().isEmpty())
                     tip.add(Component.translatable("jade.mysticalbees.help.moon").withStyle(ChatFormatting.LIGHT_PURPLE));
+                else if (mood.moonpetalCalm() && !mood.problems().isEmpty())
+                    tip.add(Component.translatable("jade.mysticalbees.help.moonpetal").withStyle(ChatFormatting.LIGHT_PURPLE));
             }
         }
     }

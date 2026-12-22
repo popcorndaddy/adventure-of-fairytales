@@ -106,9 +106,9 @@ public class MysticalBee extends ProductiveBee {
 
     /** How the bee feels and why: its comfort, its problems, and what is helping. */
     public record Mood(JobRules.Comfort comfort, java.util.Set<Relations.Problem> problems, boolean eased,
-                       boolean moonCalm, boolean calmUpgrade, boolean thunderNear) {
+                       boolean moonCalm, boolean calmUpgrade, boolean thunderNear, boolean moonpetalCalm) {
         static final Mood CONTENT = new Mood(JobRules.Comfort.CONTENT, java.util.EnumSet.noneOf(Relations.Problem.class),
-                false, false, false, false);
+                false, false, false, false, false);
 
         int pack() {
             int bits = comfort.ordinal();
@@ -117,6 +117,7 @@ public class MysticalBee extends ProductiveBee {
             if (moonCalm) bits |= 1 << 9;
             if (calmUpgrade) bits |= 1 << 10;
             if (thunderNear) bits |= 1 << 11;
+            if (moonpetalCalm) bits |= 1 << 12;
             return bits;
         }
 
@@ -125,7 +126,7 @@ public class MysticalBee extends ProductiveBee {
             java.util.Set<Relations.Problem> ps = java.util.EnumSet.noneOf(Relations.Problem.class);
             for (Relations.Problem p : Relations.Problem.values()) if ((bits & (1 << (3 + p.ordinal()))) != 0) ps.add(p);
             return new Mood(JobRules.Comfort.values()[bits & 7], ps, (bits & (1 << 8)) != 0, (bits & (1 << 9)) != 0,
-                    (bits & (1 << 10)) != 0, (bits & (1 << 11)) != 0);
+                    (bits & (1 << 10)) != 0, (bits & (1 << 11)) != 0, (bits & (1 << 12)) != 0);
         }
     }
 
@@ -152,8 +153,9 @@ public class MysticalBee extends ProductiveBee {
         var problems = Relations.problems(path, climateOff && !eased, look == null ? java.util.List.of() : look.neighbours(),
                 look != null && look.moonpetalNear());
         boolean moon = look != null && look.moonHiveNear(), calm = look != null && look.calmUpgrade();
-        return new Mood(Relations.comfort(problems, eased, moon, look != null && look.moonpetalNear(), calm), problems, eased, moon, calm,
-                look != null && look.thunderHiveNear());
+        boolean petal = look != null && look.moonpetalNear();
+        return new Mood(Relations.comfort(problems, eased, moon, petal, calm), problems, eased, moon, calm,
+                look != null && look.thunderHiveNear(), petal);
     }
 
     /** True when this bee's hive is troubled by a feud (so its bees scuffle with the other side when they meet). */

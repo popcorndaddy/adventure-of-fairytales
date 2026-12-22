@@ -137,13 +137,13 @@ public final class SelfTest {
         }
     }
 
-    /** First spot at least 20 blocks up with a 27x12x9 box of air, so nothing the player built is touched. */
+    /** First spot at least 20 blocks up with a 27x12x17 box of air, so nothing the player built is touched. */
     private BlockPos findAir(BlockPos start) {
         int top = level.getMaxBuildHeight() - 8;
         for (int y = Math.min(start.getY() + 20, top); y <= top; y += 4) {
             BlockPos o = new BlockPos(start.getX(), y, start.getZ());
             boolean clear = true;
-            for (BlockPos p : BlockPos.betweenClosed(o.offset(-2, -1, -2), o.offset(24, 10, 6)))
+            for (BlockPos p : BlockPos.betweenClosed(o.offset(-2, -1, -2), o.offset(24, 10, 14)))
                 if (!level.getBlockState(p).isAir()) { clear = false; break; }
             if (clear) return o;
         }
@@ -1236,7 +1236,6 @@ public final class SelfTest {
     // ---------------------------------------------------------------- phase 4 (Botany)
     private void botany(BlockPos o) {
         // each set hybrid crosses from its two parents in the field, and its pollen points back at it
-        var g = com.aof.mysticalbees.garden.GardenData.get(level);
         int x = 0;
         try {
             com.aof.mysticalbees.garden.Hybrids.chanceOverride = 1.0;
@@ -1268,6 +1267,7 @@ public final class SelfTest {
                         && swaying.getValue(com.aof.mysticalbees.flowers.EchoBloomBlock.SWAY) == 1,
                 "An Echo Bloom 4 blocks from a firing sculk sensor starts to sway", "state " + swaying);
         BlockState far = com.aof.mysticalbees.species.SpeciesItems.ECHO_BLOOM.get().defaultBlockState();
+        set(bloom.east(12).below(), Blocks.DEEPSLATE.defaultBlockState());
         set(bloom.east(12), far);
         level.gameEvent((net.minecraft.world.entity.Entity) null, net.minecraft.world.level.gameevent.GameEvent.SCULK_SENSOR_TENDRILS_CLICKING, bloom.west(1));
         check(level.getBlockState(bloom.east(12)).getValue(com.aof.mysticalbees.flowers.EchoBloomBlock.SWAY) == 0,
