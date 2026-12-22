@@ -169,7 +169,7 @@ def glow_flower(name, title, biomes, where, dye):
                       "min_inclusive": {"absolute": -56}, "max_inclusive": {"absolute": 0}}},
                      {"type": "minecraft:environment_scan", "direction_of_search": "down", "max_steps": 12,
                       "target_condition": {"type": "minecraft:solid"},
-                      "allowed_search_condition": {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"}},
+                      "allowed_search_condition": {"type": "minecraft:matching_blocks", "blocks": ["minecraft:air", "minecraft:cave_air"]}},
                      {"type": "minecraft:random_offset", "xz_spread": 0, "y_spread": 1},
                      {"type": "minecraft:biome"}]
     W(DATA / f"mysticalbees/worldgen/placed_feature/{name}_patch.json", {"feature": f"mysticalbees:{name}_patch",

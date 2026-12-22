@@ -24,10 +24,10 @@ public final class SpeciesItems {
     public static final RegistryObject<EntityType<MysticalBee>> GALE_BEE = MBEntities.bee("gale_bee");
     public static final RegistryObject<EntityType<MysticalBee>> THUNDER_BEE = MBEntities.bee("thunder_bee");
     // batch 2 (owner, 22 Dec): Nether and dark bees
-    public static final RegistryObject<EntityType<MysticalBee>> CINDER_BEE = MBEntities.bee("cinder_bee");
-    /** Only from Cinder Bees whose hive is near lava (owner, 22 Dec: "Lava only"); see LavaMutation. */
-    public static final RegistryObject<EntityType<MysticalBee>> EMBER_BEE = MBEntities.bee("ember_bee");
-    public static final RegistryObject<EntityType<MysticalBee>> GRAVE_BEE = MBEntities.bee("grave_bee");
+    public static final RegistryObject<EntityType<MysticalBee>> CINDER_BEE = MBEntities.bee("cinder_bee", true);
+    /** Only from Cinder Bees whose hive is near lava (owner, 22 Dec: "Lava only"); see MysticalBee.lavaTrip. */
+    public static final RegistryObject<EntityType<MysticalBee>> EMBER_BEE = MBEntities.bee("ember_bee", true);
+    public static final RegistryObject<EntityType<MysticalBee>> GRAVE_BEE = MBEntities.bee("grave_bee", true);
     public static final RegistryObject<EntityType<MysticalBee>> ECHO_BEE = MBEntities.bee("echo_bee");
     /** Bred from a Gale Bee and Productive Bees' Iron Bee; only with Storage and Industry (Main's request, owner 21 Dec). */
     public static final RegistryObject<EntityType<MysticalBee>> MOONSILVER_BEE = MBEntities.bee("moonsilver_bee");
@@ -102,7 +102,7 @@ public final class SpeciesItems {
         for (net.minecraft.core.BlockPos p : net.minecraft.core.BlockPos.betweenClosed(at.pos().offset(-2, -1, -2), at.pos().offset(2, 1, 2))) {
             BlockState s = at.level().getBlockState(p);
             if (s.is(net.minecraft.tags.BlockTags.FIRE) || s.is(Blocks.MAGMA_BLOCK) || s.getFluidState().is(net.minecraft.tags.FluidTags.LAVA)
-                    || (s.is(net.minecraft.tags.BlockTags.CAMPFIRES) && s.getValue(net.minecraft.world.level.block.CampfireBlock.LIT)))
+                    || (s.is(net.minecraft.tags.BlockTags.CAMPFIRES) && s.getOptionalValue(net.minecraft.world.level.block.CampfireBlock.LIT).orElse(false)))
                 return true;
         }
         return false;

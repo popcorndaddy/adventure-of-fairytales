@@ -226,6 +226,11 @@ public final class SelfTest {
             String comb = combs.get(path).getId().getPath();
             check(level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "centrifuge/" + comb)).isPresent(),
                     "A centrifuge can open " + comb, "no centrifuge recipe for " + comb);
+            if (!path.equals("echo_bee"))
+                check(type.get().fireImmune(), path + " doesn't burn (it lives by lava and fire)", "it can burn");
+            if (path.equals("grave_bee"))
+                check(!bee.canBeAffected(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WITHER, 40)),
+                        "Wither roses don't wither the Grave Bee", "it can be withered");
             if (path.equals("grave_bee"))
                 check(bee.likesAnywhere() && bee.comfort() == com.aof.mysticalbees.species.jobs.JobRules.Comfort.CONTENT,
                         "The Grave Bee is comfortable anywhere", "comfort " + bee.comfort());

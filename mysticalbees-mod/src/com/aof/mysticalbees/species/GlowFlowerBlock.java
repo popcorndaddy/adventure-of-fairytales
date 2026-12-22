@@ -29,7 +29,7 @@ public class GlowFlowerBlock extends FlowerBlock {
     }
 
     @Override
-    protected boolean mayPlaceOn(BlockState below, BlockGetter level, BlockPos pos) {
+    public boolean mayPlaceOn(BlockState below, BlockGetter level, BlockPos pos) {
         return super.mayPlaceOn(below, level, pos) || ground.test(below, new PlaceCheck(level, pos));
     }
 }

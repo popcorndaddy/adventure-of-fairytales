@@ -81,6 +81,13 @@ public class MysticalBee extends ProductiveBee {
         return s.isEmpty() || s.equals(ANYWHERE) ? null : JobRules.Band.valueOf(s);
     }
 
+    /** The undead Grave Bee works wither roses as a flower, so their withering never hurts it. */
+    @Override
+    public boolean canBeAffected(net.minecraft.world.effect.MobEffectInstance effect) {
+        if (effect.getEffect() == net.minecraft.world.effect.MobEffects.WITHER && getType().equals(SpeciesItems.GRAVE_BEE.get())) return false;
+        return super.canBeAffected(effect);
+    }
+
     /** What LIKES holds for a species that is never uneasy. */
     static final String ANYWHERE = "ANY";
 
@@ -174,7 +181,9 @@ public class MysticalBee extends ProductiveBee {
         if (!(level() instanceof net.minecraft.server.level.ServerLevel level) || tickCount > 2
                 || !getType().equals(SpeciesItems.CINDER_BEE.get())) return;
         BlockPos hive = getHivePos();
-        if (hive == null || hive.getCenter().distanceToSqr(position()) > 4.0 || !lavaNear(level, hive)) return;
+        if (hive == null || hive.getCenter().distanceToSqr(position()) > 4.0) return;
+        // a hive the player keeps, not a wild nest: Ember Bees are only made (owner, 22 Dec: "Lava only")
+        if (level.getBlockEntity(hive) instanceof com.aof.mysticalbees.nests.WildNestBlockEntity || !lavaNear(level, hive)) return;
         int trip = getPersistentData().getInt(LAVA_TRIPS) + 1;
         getPersistentData().putInt(LAVA_TRIPS, trip);
         if (JobRules.lavaChanges(trip, getRandom().nextDouble())) becomeEmber(level);
@@ -195,6 +204,7 @@ public class MysticalBee extends ProductiveBee {
         if (ember == null) return;
         net.minecraft.nbt.CompoundTag t = this.saveWithoutId(new net.minecraft.nbt.CompoundTag());
         t.remove("UUID");
+        t.remove("Leash");   // a lead stays with the old bee's knot; the Ember Bee starts free
         ember.load(t);
         ember.getPersistentData().remove(LAVA_TRIPS);
         ember.checkedTrip = true;

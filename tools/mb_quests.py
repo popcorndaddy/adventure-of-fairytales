@@ -182,6 +182,7 @@ out += ['\t\t{', f'\t\t\tdependencies: ["{nest_ids["gale"]}"]', f'\t\t\tdescript
         '\t\t\ttitle: "Caught by Lightning"', '\t\t\tx: 4.5d', '\t\t\ty: -4.5d', '\t\t\tshape: "circle"', '\t\t}']
 # Batch 2 wild bees (22 Dec 2026), drawn after batch 1's ids so none of those move: three more nests in the same row
 # and the Ember Bee after the Cinder Nest.
+def article(name): return 'an' if name[0] in 'AEIOU' else 'a'
 NESTS2 = [("cinder", "Cinder Nest", "Cinder Nests sit on netherrack and basalt in nether wastes and basalt deltas."),
           ("grave", "Grave Nest", "Grave Nests sit on soul soil in soul sand valleys."),
           ("echo", "Echo Nest", "Echo Nests sit on sculk in the deep dark.")]
@@ -192,9 +193,9 @@ for i, (key, name, where) in enumerate(NESTS2):
             '\t\t\trewards: [',
             '\t\t\t\t{', '\t\t\t\t\tcount: 2', f'\t\t\t\t\tid: "{nid()}"', '\t\t\t\t\titem: "productivebees:bee_cage"', '\t\t\t\t\ttype: "item"', '\t\t\t\t}',
             '\t\t\t\t{', f'\t\t\t\t\tid: "{nid()}"', '\t\t\t\t\ttype: "xp"', '\t\t\t\t\txp: 80', '\t\t\t\t}', '\t\t\t]',
-            '\t\t\ttasks: [{', f'\t\t\t\tid: "{nid()}"', '\t\t\t\tobserve_type: 0', '\t\t\t\ttimer: 0L', f'\t\t\t\ttitle: "Find a {name}"',
+            '\t\t\ttasks: [{', f'\t\t\t\tid: "{nid()}"', '\t\t\t\tobserve_type: 0', '\t\t\t\ttimer: 0L', f'\t\t\t\ttitle: "Find {article(name)} {name}"',
             f'\t\t\t\tto_observe: "{MB}{key}_nest"', '\t\t\t\ttype: "observation"', '\t\t\t}]',
-            f'\t\t\ttitle: "Find a {name}"', f'\t\t\tx: {6.0 + i * 1.5:.1f}d', '\t\t\ty: -3.0d', '\t\t\tshape: "circle"', '\t\t}']
+            f'\t\t\ttitle: "Find {article(name)} {name}"', f'\t\t\tx: {6.0 + i * 1.5:.1f}d', '\t\t\ty: -3.0d', '\t\t\tshape: "circle"', '\t\t}']
 desc = ("Keep Cinder Bees in a hive with lava within 4 blocks. Each time one comes out it may become an Ember Bee, "
         "and by its tenth trip it always does. Collect an Ember Comb.")
 out += ['\t\t{', f'\t\t\tdependencies: ["{nest_ids["cinder"]}"]', f'\t\t\tdescription: ["{esc(desc)}"]', f'\t\t\ticon: "{MB}ember_comb"', f'\t\t\tid: "{nid()}"',

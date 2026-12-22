@@ -11,7 +11,7 @@ import java.util.Set;
  * tested in plain Java (tools/bench/javatest/run_species.sh).
  *
  * <pre>
- * { "climate": "mild",                 // cold, mild or hot
+ * { "climate": "mild",                 // cold, mild, hot or any
  *   "flower": "minecraft:flowers",     // a block tag: the bee's home flowers
  *   "primary_color": "#f2d677", "secondary_color": "#7c5d9e",
  *   "genes": { "productivity": 0 },    // optional starting values for Productive Bees' genes
@@ -46,7 +46,7 @@ public record SpeciesData(String id, Climate climate, String flowerTag, int prim
         String climate = str(m, "climate", id, null);
         Climate c;
         try { c = Climate.valueOf(climate.toUpperCase(java.util.Locale.ROOT)); }
-        catch (IllegalArgumentException e) { throw new IllegalArgumentException(id + ": climate must be cold, mild or hot, not " + climate); }
+        catch (IllegalArgumentException e) { throw new IllegalArgumentException(id + ": climate must be cold, mild, hot or any, not " + climate); }
         String flower = str(m, "flower", id, null);
         if (!flower.matches("[a-z0-9_.-]+:[a-z0-9_./-]+"))
             throw new IllegalArgumentException(id + ": flower must be a block tag id like minecraft:flowers (no #), not " + flower);

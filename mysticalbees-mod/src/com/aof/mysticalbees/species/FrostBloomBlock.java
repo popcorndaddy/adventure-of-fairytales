@@ -18,7 +18,7 @@ public class FrostBloomBlock extends FlowerBlock {
     }
 
     @Override
-    protected boolean mayPlaceOn(BlockState below, BlockGetter level, BlockPos pos) {
+    public boolean mayPlaceOn(BlockState below, BlockGetter level, BlockPos pos) {
         return super.mayPlaceOn(below, level, pos) || below.is(Blocks.SNOW_BLOCK) || below.is(Blocks.SNOW)
                 || below.is(Blocks.PACKED_ICE) || below.is(Blocks.ICE);
     }

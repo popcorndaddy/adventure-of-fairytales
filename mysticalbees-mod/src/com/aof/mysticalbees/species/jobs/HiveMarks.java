@@ -53,6 +53,13 @@ public final class HiveMarks {
         return out;
     }
 
+    /** Marks belong to one world; a new world in the same game starts with none. */
+    @SubscribeEvent
+    public static void onServerStopped(net.minecraftforge.event.server.ServerStoppedEvent e) {
+        HEARTH.clear();
+        QUIET.clear();
+    }
+
     /** hearth: each lit furnace, smoker or blast furnace near an Ember hive gets an extra tick now and then. */
     @SubscribeEvent
     public static void onLevelTick(TickEvent.LevelTickEvent e) {

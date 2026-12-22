@@ -901,11 +901,11 @@
 				id: "3A8E88A6EAFEA101"
 				observe_type: 0
 				timer: 0L
-				title: "Find a Echo Nest"
+				title: "Find an Echo Nest"
 				to_observe: "mysticalbees:echo_nest"
 				type: "observation"
 			}]
-			title: "Find a Echo Nest"
+			title: "Find an Echo Nest"
 			x: 9.0d
 			y: -3.0d
 			shape: "circle"

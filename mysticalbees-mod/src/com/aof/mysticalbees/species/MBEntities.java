@@ -26,9 +26,17 @@ public final class MBEntities {
 
     /** Same size and tracking range as Productive Bees' hive bees. */
     public static RegistryObject<EntityType<MysticalBee>> bee(String path) {
-        RegistryObject<EntityType<MysticalBee>> o = ENTITIES.register(path,
-                () -> EntityType.Builder.<MysticalBee>of(MysticalBee::new, MobCategory.CREATURE).sized(0.7F, 0.6F).setTrackingRange(8)
-                        .build(MysticalBees.MODID + ":" + path));
+        return bee(path, false);
+    }
+
+    /** fireImmune: Nether bees, which live by lava and fire and work soul fire as a flower, don't burn. */
+    public static RegistryObject<EntityType<MysticalBee>> bee(String path, boolean fireImmune) {
+        RegistryObject<EntityType<MysticalBee>> o = ENTITIES.register(path, () -> {
+            EntityType.Builder<MysticalBee> b = EntityType.Builder.<MysticalBee>of(MysticalBee::new, MobCategory.CREATURE)
+                    .sized(0.7F, 0.6F).setTrackingRange(8);
+            if (fireImmune) b = b.fireImmune();
+            return b.build(MysticalBees.MODID + ":" + path);
+        });
         ALL.add(o);
         return o;
     }
