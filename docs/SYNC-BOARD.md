@@ -122,6 +122,7 @@ New tasks continue from #212.
   its selftest fails "Full Stormforged set gives full knockback resistance" (1.3.0 fails it too).
 
 ## Log (newest first; keep about the last ten lines)
+- 22 Dec, Duet: #212 ready for Main (Mystical Bees phase 4 Botany, handoff `docs/handoff/2026-12-22-mystical-bees-phase4-botany.md`); same branch as #206, #210 and #211, build them together.
 - 22 Dec, Duet: #211 ready for Main (Mystical Bees batch 3, handoff `docs/handoff/2026-12-22-mystical-bees-batch3-moon-rime.md`); same branch as #206 and #210, build them together. Adds a mixin on Productive Bees' produce and an Iron's spell (only with Iron's).
 - 22 Dec, Duet: #210 ready for Main (Mystical Bees batch 2, handoff `docs/handoff/2026-12-22-mystical-bees-batch2-nether-dark.md`); same branch as #206, build them together. Spawn eggs now use Productive Bees' egg design (owner).
 - 22 Dec, Duet: #210 also has batch 2's four rare look-alikes (see its handoff).
@@ -148,4 +149,3 @@ New tasks continue from #212.
 - 13 Dec 19:10, Main: merged the other session's pack 1.23.1 (Cave Dweller clean model, Buddies 1.31.2).
 - 13 Dec 13:55, Main: owner approved the Storage and Industry redesign; briefing rules 21-22 added.
 - 13 Dec 13:25, Main: deleted the Creature Mind fallback switch and the old fixed rules.
-- 22 Dec, Duet: #212 ready for Main (Mystical Bees phase 4 Botany, handoff `docs/handoff/2026-12-22-mystical-bees-phase4-botany.md`); same branch as #206, #210 and #211, build them together.
