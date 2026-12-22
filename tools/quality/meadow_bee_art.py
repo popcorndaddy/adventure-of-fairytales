@@ -129,6 +129,8 @@ WING = g(". . . v v v . . .",
          ". . . v . . . . v",
          ". . . . v v . . v",
          ". . . . . . v v .")
+# A species may give its west side its own drawing (None: the west side mirrors SIDE)
+SIDE_WEST = None
 # Which way the down face's rows run in the layout; checked against vanilla's bee in the preview.
 DOWN_BACK_FIRST = True
 
@@ -149,7 +151,7 @@ def paste(img, grid, xy):
 def texture(angry=False, nectar=False):
     img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     b = mcbox(0, 0, 7, 7, 10)
-    paste(img, flip(SIDE), b["west"])                  # west's texture runs back -> front (front edge meets the face)
+    paste(img, flip(SIDE_WEST or SIDE), b["west"])     # west's texture runs back -> front (front edge meets the face)
     paste(img, SIDE, b["east"])                        # east's runs front -> back
     paste(img, FACE_ANGRY if angry else FACE, b["north"])
     paste(img, BACK, b["south"])

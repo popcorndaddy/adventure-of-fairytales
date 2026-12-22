@@ -72,11 +72,13 @@ SPECIES = {
               "b": "#c4261c", "n": "#9e1a16", "k": "#761210", "X": "#4f0b0a",
               "w": "#fff0c4", "f": "#ffdf9a", "s": "#f6b968", "d": "#d48a3c",
               "e": "#2a0a06", "i": "#fff07a"},
-    # soul-sand brown body, bone-white stripes and fuzz, soul-fire cyan eyes
+    # undead (owner, 22 Dec: "should look more undead ... maybe like a rib cage showing or part of his skull", and not
+    # like Productive Bees' green Zombie Bee or grey Skeletal Bee): soul-sand brown flesh, a bare skull on one half of
+    # the face with a soul-fire socket, ribs showing through one side; o O bone, c hollow, q soul fire
     "grave": {"H": "#8a6f5c", "L": "#6e5646", "M": "#574235", "S": "#413128", "D": "#2c201a",
-              "b": "#f2ecdc", "n": "#ddd5c0", "k": "#bdb39c", "X": "#958b75",
-              "w": "#f2ecdc", "f": "#ddd5c0", "s": "#bdb39c", "d": "#958b75",
-              "e": "#0d1416", "i": "#6fe9f2"},
+              "b": "#6e5646", "n": "#574235", "k": "#413128", "X": "#2c201a",
+              "w": "#9c8d80", "f": "#85766a", "s": "#6d5f55", "d": "#554940",
+              "e": "#0d1416", "i": "#6fe9f2", "o": "#f2ecdc", "O": "#d6cdb4", "c": "#1a1310", "q": "#6fe9f2"},
     # deep-dark sculk body, dark sculk-teal stripes; the bright sculk cyan only in the eyes
     "echo": {"H": "#2b4d5c", "L": "#1f3b48", "M": "#162d38", "S": "#0f2029", "D": "#08141b",
              "b": "#2a8f8c", "n": "#1a6b6c", "k": "#114f52", "X": "#0a3639",
@@ -95,10 +97,65 @@ def palette(sp):
     return pal
 
 
+# Species that change the drawing itself, not only its colours: grid name -> rows (same letters as the palette)
+GRIDS = {
+    "grave": {
+        "FACE": m.g("H H H H O O O",
+                    "L L L O O o O",
+                    "e g L O O c c",
+                    "e i M O O q c",
+                    "e e M O O c c",
+                    "S M M O c O c",
+                    "D S S d O d O"),
+        "FACE_ANGRY": m.g("H H H H O O O",
+                          "r r L O O o O",
+                          "e r L O O c c",
+                          "e i M O O q c",
+                          "e e M O O c c",
+                          "S M M O c O c",
+                          "D S S d O d O"),
+        # east side, front -> back: torn flesh with three ribs over the hollow
+        "SIDE": m.g("L L w w H H H H L k",
+                    "L L w f O c O c O k",
+                    "M L f w o c o c o k",
+                    "M M w f O c O c O k",
+                    "M M f f O c O c O k",
+                    "S S f s S c S c S X",
+                    "D D s d D D D D X X"),
+        # west side, front -> back: whole flesh with a darker rotted patch
+        "SIDE_WEST": m.g("L L w w H H L H k k",
+                         "L L w f L S S L k k",
+                         "M L f w S D S M k k",
+                         "M M w f M S M M n k",
+                         "M M f f M M M M n k",
+                         "S S f s S S S S k X",
+                         "D D s d D D D D X X"),
+        # top: the spine's knuckles showing down the middle of the back
+        "TOP": m.g("L H H H H H L",
+                   "L H H H H H L",
+                   "f w w f w w f",
+                   "w f w w f w w",
+                   "L H H o H H L",
+                   "S H H O H H S",
+                   "L H H o H H L",
+                   "S H H O H H S",
+                   "k n n O n n k",
+                   "k k k k k k k"),
+    },
+}
+
+
 def write_species(sp, out_root):
     m.PAL = palette(sp)
     m.OUT = out_root / sp
-    return m.write()
+    saved = {k: getattr(m, k) for k in ("FACE", "FACE_ANGRY", "SIDE", "SIDE_WEST", "TOP")}
+    for k, grid in GRIDS.get(sp, {}).items():
+        setattr(m, k, grid)
+    try:
+        return m.write()
+    finally:
+        for k, grid in saved.items():
+            setattr(m, k, grid)
 
 
 # The Glow Bee's soft glow: these parts are drawn again at night by a full-bright layer, dimmed so it only glows a little
@@ -211,7 +268,7 @@ if __name__ == "__main__":
     for s in SPECIES:
         write_species(s, root)
     if "--batch2" in sys.argv:
-        print(preview(root, "batch2_v2", ["cinder", "ember", "grave", "echo", "glow", "thunder", "gale"]))
+        print(preview(root, "batch2_v3", ["grave", "cinder", "ember", "echo", "gale", "glow", "thunder"]))
         sys.exit()
     print(preview(root, "v3"))
     print(glow_preview(root))
