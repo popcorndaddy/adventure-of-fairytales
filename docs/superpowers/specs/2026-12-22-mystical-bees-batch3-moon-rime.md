@@ -68,6 +68,12 @@ minutes if left alone.
 ## Questions for the owner (one at a time)
 
 1. Moon and Rime: where found, products, uses and jobs in the first table.
+   **Answers so far (22 Dec):** keep the Rime Bee, but swap the names: "swap the Rime bee with the frost bee, so the
+   frost bee is what gives the frost set. it would make sense". So batch 1's wild snowy bee becomes the Rime Bee, and
+   the bee made from it in the Twilight Forest or the Ice Maze is the Frost Bee, which gives Frost Essence. Its job:
+   slowing hostile mobs near its hive ("the option for slowing hostiles is awesome i like that idea best"), in place
+   of keeping water unfrozen. Asked about the Moon Bee giving rare "moonstone nuggets"; proposed Soul's Weapons
+   moonstone at about 1 comb in 30 (moonsilver stays with the Moonsilver Bee). Waiting on the swap details and that.
 2. Relationships and their fixes.
 3. Rare combinations and their two new items (Mist Pollen, Ghost Comb).
 4. Swarms.
