@@ -1,13 +1,13 @@
 """The Reclaimer's hand-drawn 32x32 atlas, second pass (owner, 21 Dec 20:27: the first looked flat). Studied against vanilla's
 anvil, grindstone and lectern: every face is drawn to its own size with a bevel (a lighter top and left edge, a darker bottom
-and right edge, never black), parts contrast with each other (stone plinth, iron anvil, brass trim, pale grindstone), the
+and right edge, never black), parts contrast with each other (stone plinth, iron anvil, brass trim), the
 anvil's striking face is polished lighter with lengthwise wear and a few dents. Assembler palette plus two polished-iron
-highlights and three grindstone greys from vanilla's grindstone.   python3 art.py <assets/aof_industry>"""
+highlights.   python3 art.py <assets/aof_industry>"""
 import sys, os, importlib.util
 from PIL import Image
 H = os.path.dirname(os.path.abspath(__file__))
 sp = importlib.util.spec_from_file_location('md', H + '/../assembler_medieval/textures.py'); MD = importlib.util.module_from_spec(sp); sp.loader.exec_module(MD)
-PAL = dict(MD.PAL); PAL.update({'f': '858090', 'F': 'A39EAC', 'W': 'C2C2BE', 'X': 'A0A09C', 'Y': '7E7E7A'})
+PAL = dict(MD.PAL); PAL.update({'f': '858090', 'F': 'A39EAC'})
 R = {
     'plinth_top': (0, 0, ["EEEEEEEEEEEEED", "EDDDDDDBDDDDDC", "EDDCDDDBDDDDDC", "EDDDDDDBDDCDDC", "EDDDDDDBDDDDDC", "EDCDDDDBDDDDDC",
                           "EDDDDDDBDDDDDC", "EBBBBBBBBBBBBC", "EDDDDDDBDDDDDC", "EDDDDCDBDDDDDC", "EDDDDDDBDDDCDC", "EDDDDDDBDDDDDC",
@@ -22,8 +22,6 @@ R = {
     'top_side': (14, 12, ["FFfFFFFFFfFF", "eeeeeefeeeee", "deeddeeeedde", "cccccbcccccc"]),
     'foot_side': (0, 17, ["JJIJJJJIJJ", "dcddcdddcd"]),
     'foot_top': (0, 19, ["eeeeeeeeee"] + ["eddddddddc"] * 8 + ["dccccccccc"]),
-    'wheel_face': (10, 17, ["YWWWWY", "WXXXXW", "WXHHXW", "WXHHXW", "WXXXXW", "YWWWWY"]),
-    'wheel_edge': (16, 16, ["WX", "XX", "XW", "WX", "XX", "XY"]),
     'handle': (18, 16, ["NMNNMNMN"]),
     'wrap': (18, 17, ["OoO"]),
 }

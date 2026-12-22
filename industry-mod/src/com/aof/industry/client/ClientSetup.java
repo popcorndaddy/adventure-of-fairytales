@@ -31,6 +31,7 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(Registry.TRANSFER_ARM_BE.get(), TransferArmRenderer::new);
             e.registerBlockEntityRenderer(Registry.ASSEMBLER_BE.get(), AssemblerRenderer::new);
             e.registerBlockEntityRenderer(Registry.SORTING_STATION_BE.get(), SortingStationRenderer::new);
+            e.registerBlockEntityRenderer(Registry.RECLAIMER_BE.get(), ReclaimerRenderer::new);
             e.registerEntityRenderer(Registry.CHEST_FILTER.get(), ChestFilterRenderer::new);
             e.registerBlockEntityRenderer(Registry.ALLOY_CRUCIBLE_BE.get(), CrucibleRenderer::new);
             e.registerBlockEntityRenderer(Registry.CRUSHER_BE.get(), OreRenderers.Crusher::new);

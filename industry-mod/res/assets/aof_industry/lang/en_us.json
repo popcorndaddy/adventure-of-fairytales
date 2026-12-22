@@ -294,5 +294,10 @@
   "family.aof_industry.saplings": "Saplings",
   "family.aof_industry.flowers": "Flowers",
   "family.aof_industry.food": "Food",
-  "entity.aof_industry.chest_filter": "Item Filter"
+  "entity.aof_industry.chest_filter": "Item Filter",
+  "block.aof_industry.reclaimer": "Reclaimer",
+  "message.aof_industry.reclaimer.busy": "The hammer is still working",
+  "message.aof_industry.reclaimer.nothing": "There's nothing to get back from that",
+  "message.aof_industry.reclaimer.worn": "This is badly worn: its gems will come back one rarity lower. Offer it again to go ahead.",
+  "jei.aof_industry.info.reclaimer": "Takes gear apart. Right-click it with a tool, weapon or piece of armour to lay it on the anvil; the hammer gets up by itself, taps it apart, and what's left pops out onto the ground in front.\n\nYou get back about three quarters of what it was crafted from, less the more worn it is. Netherite gear gives back its netherite ingot and the diamond gear under it, taken apart in turn. Enchantments come back as experience. Apotheosis gear also gives some of its rarity's salvage material, and every socketed gem comes back. Below a quarter durability, gems come back one rarity lower; it warns you first."
 }

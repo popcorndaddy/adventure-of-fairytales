@@ -139,3 +139,16 @@ Owner, 21 Dec 17:27: keep building and testing on the branch; install everything
   Station respect it; Jade shows what it takes.
 - In-game bench 110/110. Note: the sifting "brushing finds" test can fail when the bench's saved server config is stale;
   delete `testbench/gametest/world/serverconfig/aof_industry-server.toml` before a run.
+
+## 21 Dec 20:40: the Reclaimer (still 1.13.0, not installed)
+- Ores family takes ingots too (owner 18:54: "ingots and ores are basically the same").
+- Reclaimer (look and motion approved 20:23-20:33 after a second art pass; grindstone cut): `reclaim/` (`ReclaimMotion` beats,
+  `Reclaiming` rules, block, block entity), `client/ReclaimerRenderer`. Right-click gear onto the anvil; the hammer lifts off
+  its side, swings round its grip three times, the item shatters and its parts and raw experience pop out of the front onto the
+  ground (no pipes, owner 19:07). Returns: 75% of the crafting materials scaled by durability; netherite gives its ingot and
+  the diamond gear taken apart; enchantments as about half their cost in experience; Apotheosis `affix_data.rarity` gives 1-2
+  of `apotheosis:<rarity>_material`; `affix_data.gems` come back, one rarity lower under 25% durability after a warning.
+  Config: `reclaimer.materials/experience/wornBelow`. Tag `aof_industry:reclaimable` for stackable extras (empty).
+- Art: `tools/industry_art/reclaimer/` (`art.py` atlas, `anim.py` preview and model, `check.py` geometry checks). Lesson
+  (owner 20:27): study vanilla and mod blocks before drawing; tiers, bevelled faces drawn to size, contrasting parts.
+- Checks: in game 116/116 (6 new Reclaimer tests), unit reclaim 13/13, sort 33/33; run_checks clean. Not seen in a client.

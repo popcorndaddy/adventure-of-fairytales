@@ -53,10 +53,7 @@ BODY = [el((1, 0, 1), (15, 3, 15), sides('plinth_side', 'plinth_top', 'plinth_to
         el((5.5, 5, 5), (10.5, 9, 11), sides('neck', north='neck_front')),                            # the narrow neck, a rune in front
         el((2, 9, 2), (14, 13, 14), sides('top_side', 'top_face', 'top_side')),                        # the anvil's top
         el((0, 10, 5), (2, 12.6, 11), 'top_side'), el((-1.6, 11, 6.5), (0, 12.4, 9.5), 'top_side'),    # horn, tapering
-        el((14, 10.2, 4.5), (15.4, 13, 11.5), 'top_side'),                                             # heel
-        el((13.2, 3.9, 5.2), (14.8, 8.5, 10.8), sides('wheel_edge') | {'east': 'wheel_face', 'west': 'wheel_face', 'up': 'wheel_edge', 'down': 'wheel_edge'}),
-        el((13.2, 3.4, 5.7), (14.8, 9.0, 10.3), sides('wheel_edge') | {'east': 'wheel_face', 'west': 'wheel_face', 'up': 'wheel_edge', 'down': 'wheel_edge'}),
-        el((10.5, 5.8, 7.6), (15.4, 6.6, 8.4), 'brass'), el((15.4, 5.5, 7.3), (16, 6.9, 8.7), 'brass')]   # axle and its cap
+        el((14, 10.2, 4.5), (15.4, 13, 11.5), 'top_side')]                                             # heel   # the grindstone was cut (owner, 21 Dec 20:33: it looked out of place)
 
 TOP = 13.0; IX, IZ = 6.0, 5.6; PX = 0.36; ARM = 7.0; HEAD = 2.0; W = 1.2
 def hammer_pose(f):

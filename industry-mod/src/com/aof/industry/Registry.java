@@ -163,6 +163,11 @@ public final class Registry {
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(1.0f, 4.0f).sound(SoundType.LANTERN).noOcclusion().isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false)));
     public static final RegistryObject<BlockEntityType<com.aof.industry.conveyor.ConveyorBlockEntity>> CONVEYOR_BE = BLOCK_ENTITIES.register("conveyor",
             () -> BlockEntityType.Builder.of(com.aof.industry.conveyor.ConveyorBlockEntity::new, CONVEYOR.get()).build(null));
+    /** The Reclaimer (owner, 21 Dec): an anvil whose hammer takes gear apart by itself. */
+    public static final RegistryObject<Block> RECLAIMER = block("reclaimer", () -> new com.aof.industry.reclaim.ReclaimerBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0f, 1200f).sound(SoundType.ANVIL).requiresCorrectToolForDrops().noOcclusion()));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.reclaim.ReclaimerBlockEntity>> RECLAIMER_BE = BLOCK_ENTITIES.register("reclaimer",
+            () -> BlockEntityType.Builder.of(com.aof.industry.reclaim.ReclaimerBlockEntity::new, RECLAIMER.get()).build(null));
     public static final RegistryObject<Block> ARTIFICERS_ANVIL = block("artificers_anvil", () -> new com.aof.industry.anvil.ArtificersAnvilBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5.0f, 1200f).sound(SoundType.ANVIL)
                     .requiresCorrectToolForDrops().noOcclusion().lightLevel(s -> 4)));

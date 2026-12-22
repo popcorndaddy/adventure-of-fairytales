@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BNB",
+    "PAP",
+    "SSS"
+  ],
+  "key": {
+    "B": {
+      "tag": "forge:ingots/emberbrass"
+    },
+    "N": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "A": {
+      "item": "minecraft:anvil"
+    },
+    "S": {
+      "item": "minecraft:stone_bricks"
+    }
+  },
+  "result": {
+    "item": "aof_industry:reclaimer"
+  }
+}
