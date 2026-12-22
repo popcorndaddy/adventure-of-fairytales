@@ -1151,6 +1151,8 @@ public final class SelfTest {
             fp.setItemSlot(EquipmentSlot.CHEST, MysticalBees.STORMFORGED_CHESTPLATE.get().getDefaultInstance());
             fp.setItemSlot(EquipmentSlot.LEGS, MysticalBees.STORMFORGED_LEGGINGS.get().getDefaultInstance());
             fp.setItemSlot(EquipmentSlot.FEET, MysticalBees.STORMFORGED_BOOTS.get().getDefaultInstance());
+            for (EquipmentSlot es : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET})
+                fp.getAttributes().addTransientAttributeModifiers(fp.getItemBySlot(es).getAttributeModifiers(es));   // as the next tick would
             double kb = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);
             check(kb >= 0.99, "Full Stormforged set gives full knockback resistance", "got " + kb);
         } finally {
