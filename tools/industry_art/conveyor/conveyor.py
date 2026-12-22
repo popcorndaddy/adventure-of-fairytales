@@ -8,24 +8,27 @@ T = {'0': '1f2025', '1': '26272c', '2': '2f3036', '3': '393a41', '4': '45464d', 
      'a': '3e3c3a', 'b': '55524e', 'c': '6e6a64', 'd': '8a857d', 'e': 'a9a39a', 'f': 'c2bdb2',                            # weathered iron, warm as the Item Pipe's
      'm': '6a3418', 'n': '944c22', 'o': 'c06a30', 'p': 'e08a48', 'q': 'f0ac70'}                                           # Emberbrass
 # across the belt (14 rows used, the edges under the rails), 8 pixels along: it repeats every slat
-LEATHER = ["11111111", "11111111", "12212111", "22232212", "23222322", "22322223", "32223222", "22232232", "23222223", "22322322", "32222232", "22323222", "22212221", "11121211", "11111111", "11111111"]
+LEATHER = ["11111111", "11111111", "41414141", "22232212", "23222322", "22322223", "33233323", "32333233", "23332333", "33323233",
+           "22322322", "32222232", "22323222", "41414141", "11111111", "11111111"]   # stitched edges, a worn lane down the middle (22 Dec)
+# 22 Dec detail pass (owner: blocks looked flat; "everything should have that same effort"): plate joints every 8 pixels, rivets,
+# a worn rail top, dark iron cleats with bolt heads, a riveted plate for feet and walls. Same rows as before (BeltMesh reads them).
 FRAME = [
- "edeedepoeeddeede",  # rail, the edge
- "dcddcdondcddcddc",
- "deddcdpoddcddedd",  # outer side, lit to dark
- "cddccdonccddccdc",
- "ccbccbnmcbccbccb",
- "bbabbbmmabbabbba",
- "ccbcccnncbccbccb",  # inner lip
+ "cefeefedcefepqef",  # rail top: worn bright, plate joints at 0 and 8, the Emberbrass strap at 12-13
+ "bdeddedcbddeopde",
+ "adeddeddadedopdd",  # outer side: lit top
+ "acfcccfcacfcnocc",  #   rivets
+ "acbcdcbcacbcnncb",  #   their shadows
+ "abbabbbaabbbmmba",  #   shaded foot
+ "bcbbcbbbbcbbcbbb",  # inner lip
  "deedponopeededdc",  # roller, its Emberbrass boss in the middle
  "cddconmnocddccdb",
  "bbabnmmmnbabbaab",
- "bbefeeffeefeefbb",  # a slat, seen from above and in front
- "aacdccddccdccdaa",
- "eeddeeddedeedded",  # plain iron for feet, walls and the wedge
- "dcddccdddccddcdd",
- "ccbccccbccccbccb",
- "bababbbabbabbbab"]
+ "aabdbcbbbbcbdbaa",  # a cleat, seen from above: dark iron, a bolt head at each end
+ "aaabaabaabaabaaa",  #   and its front
+ "cddddddccddddddc",  # a riveted plate for feet, walls and the wedge
+ "cecccdcccecccdcc",
+ "babbcbbabbbbcbba",
+ "bbabbabbabbabbab"]
 rgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
 if __name__ == '__main__':
     A = sys.argv[1]; B = A + '/textures/block/conveyor_'

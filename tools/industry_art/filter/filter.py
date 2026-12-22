@@ -6,10 +6,10 @@ import sys
 from PIL import Image
 P = {'2': '55524E', '3': '6E6A64', '4': '8A857D', '5': 'A9A39A', '6': 'C2BDB2', 'k': '44413E', 'm': '4C4946',
      'g': '6A3418', 'h': '944C22', 'i': 'C06A30', 'j': 'E08A48'}
-PLATE = ["26555455545562", "4kkkkkkkkkkkk4", "5kmmmmmmmmmmk4", "4kmmmmmmmmmmk5", "5kmmmmmmmmmmk4", "4kkkkkkkkkkkk4", "23333433343332"]
+PLATE = ["56555455545565", "4kkkkkkkkkkkk3", "5kmmmmmmmmmmk3", "6kmmmmmmmmmmk6", "5kmmmmmmmmmmk3", "4kkkkkkkkkkkk3", "23333433343332"]   # rivets each side (22 Dec)
 GRATE = ["22333433322", "3.4.4.4.4.3", "34545454543", "3.4.4.4.4.3", "34545454543", "3.4.4.4.4.3", "34545454543", "3.4.4.4.4.3", "22333433322"]
 EDGE = ["345", "454", "345", "454", "345", "454", "345", "454", "234"]
-POST = ["ji", "ih", "hg", "45", "34", "45", "34", "45", "34", "45", "34", "45", "34", "45", "34", "23"]
+POST = ["ji", "ih", "hg", "54", "43", "43", "64", "43", "43", "43", "43", "64", "43", "43", "43", "32"]   # lit on one side, two rivets (22 Dec)
 ROWS = [PLATE[y] + POST[y] for y in range(7)] + [GRATE[y] + EDGE[y] + POST[y + 7] for y in range(9)]
 assert all(len(r) == 16 for r in ROWS) and len(ROWS) == 16, [len(r) for r in ROWS]
 im = Image.new("RGBA", (16, 16))
