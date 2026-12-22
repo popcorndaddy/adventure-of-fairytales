@@ -90,3 +90,9 @@ pocket blocks and crystals, shard, compass, heart, spectacles icon. Worn spectac
 - **Still to do in Ch 9:** Curios slot for the spectacles (approved in the plan); journal page with the Journal pass.
 - **Old file worth deleting (owner to decide):** `tools/industry_data/gen.py` is out of date (no Vat, Arm, Ch 9) and wipes every
   blockstate, model, lang and data file when run.
+
+## 22 Dec 09:10: Ch 9 done on Duet's side; Ch 10 proposed (Duet)
+- Worn spectacles APPROVED. Curios support added: `compat/CuriosCompat.java` (worn check), `compat/CuriosClient.java` (draws them on
+  the face from the Curios slot), data `data/aof_industry/curios/` and `data/curios/tags/items/head.json`. Needs Curios 5.3+ (uses
+  `CuriosApi.getCuriosInventory`); `tools/setup_toolchain.sh` now converts the Curios jar for compiling.
+- Ch 10 proposal sent for the owner's OK: `docs/superpowers/specs/2026-12-22-industry-ch10-proposal.md`.
