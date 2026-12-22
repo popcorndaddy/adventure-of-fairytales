@@ -64,9 +64,9 @@ public final class SpeciesItems {
 
     static {
         egg("bloom_bee", BLOOM_BEE, 0xf7b0c4, 0x569649);
-        egg("glow_bee", GLOW_BEE, 0x439388, 0x97f3dc);
+        egg("glow_bee", GLOW_BEE, 0x2f766b, 0xe2fff8);   // spots deepened (owner, 22 Dec)
         egg("frost_bee", FROST_BEE, 0xd1eafb, 0x3461a0);
-        egg("gale_bee", GALE_BEE, 0xa6aeb9, 0xf1f5f9);
+        egg("gale_bee", GALE_BEE, 0xdfe3e8, 0x5c6470);   // spots deepened (owner, 22 Dec)
         egg("thunder_bee", THUNDER_BEE, 0x565e70, 0xffd93f);
         INDUSTRY_ONLY.add(egg("moonsilver_bee", MOONSILVER_BEE, 0x464d8c, 0xd8e0f5));
         INDUSTRY_ONLY.add(MOONSILVER_COMB);
