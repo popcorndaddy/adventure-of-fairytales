@@ -24,7 +24,7 @@ def item(i):
 
 
 # Ars Nouveau's Imbuement Chamber: a source gem with three of our pollens on the pedestals (same source cost as its own)
-for pollen, essence in (("verdant_pollen", "earth_essence"), ("frost_pollen", "water_essence"), ("storm_pollen", "air_essence"),
+for pollen, essence in (("verdant_pollen", "earth_essence"), ("rime_pollen", "water_essence"), ("storm_pollen", "air_essence"),
                         ("ember_pollen", "fire_essence"), ("echo_pollen", "manipulation_essence")):   # batch 2 (owner, 22 Dec)
     W(f"mysticalbees/recipes/ars_nouveau/{essence}_from_{pollen}.json", {
         "type": "ars_nouveau:imbuement", "conditions": loaded("ars_nouveau"), "count": 1,
@@ -32,7 +32,7 @@ for pollen, essence in (("verdant_pollen", "earth_essence"), ("frost_pollen", "w
         "pedestalItems": [{"item": item(f"mysticalbees:{pollen}")}] * 3, "source": 2000})
 
 # Iron's Spells makes its runes and school upgrades from "focus" item tags; joining the tag is the whole link
-for school, ours in (("nature", ["verdant_pollen"]), ("ice", ["frost_pollen"]), ("lightning", ["storm_essence"]),
+for school, ours in (("nature", ["verdant_pollen"]), ("ice", ["rime_pollen", "frost_essence"]), ("lightning", ["storm_essence"]),
                      ("fire", ["ember_pollen", "ember_essence"]), ("blood", ["soul_wax"]), ("eldritch", ["echo_pollen"])):
     W(f"irons_spellbooks/tags/items/{school}_focus.json", {"replace": False, "values": [f"mysticalbees:{o}" for o in ours]})
 

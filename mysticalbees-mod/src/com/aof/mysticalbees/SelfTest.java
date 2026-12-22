@@ -94,6 +94,7 @@ public final class SelfTest {
             step("Meadow Bee", () -> meadowBee(origin));
             step("Batch 1 bees", () -> batchOneBees(origin));
             step("Batch 1 nests and the Frost Bloom", () -> batchOneNests(origin));
+            step("Rime and Frost Bees", () -> rimeAndFrost(origin));
             step("Rare look-alike bees", () -> easterEggs(origin));
             step("Climate blocks near a hive", () -> climateBlocks(origin));
             step("Moonsilver Bee", this::moonsilverBee);
@@ -154,7 +155,7 @@ public final class SelfTest {
     private void batchOneBees(BlockPos origin) {
         java.util.Map<String, net.minecraftforge.registries.RegistryObject<net.minecraft.world.item.Item>> combs = java.util.Map.of(
                 "bloom_bee", com.aof.mysticalbees.species.SpeciesItems.BLOOM_COMB, "glow_bee", com.aof.mysticalbees.species.SpeciesItems.GLOW_COMB,
-                "frost_bee", com.aof.mysticalbees.species.SpeciesItems.FROST_COMB, "gale_bee", com.aof.mysticalbees.species.SpeciesItems.GALE_COMB,
+                "rime_bee", com.aof.mysticalbees.species.SpeciesItems.RIME_COMB, "gale_bee", com.aof.mysticalbees.species.SpeciesItems.GALE_COMB,
                 "thunder_bee", com.aof.mysticalbees.species.SpeciesItems.THUNDER_COMB);
         for (var type : com.aof.mysticalbees.species.MBEntities.ALL) {
             String id = type.getId().toString(), path = type.getId().getPath();
@@ -263,7 +264,7 @@ public final class SelfTest {
         cinder.moveTo(hive.getX() + 0.5, hive.getY() + 1, hive.getZ() + 0.5, 0, 0);
         cinder.setCustomName(net.minecraft.network.chat.Component.literal("Sparky"));
         level.addFreshEntity(cinder);
-        cinder.becomeEmber(level);
+        cinder.become(level, com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get());
         var embers = level.getEntitiesOfClass(com.aof.mysticalbees.species.MysticalBee.class, new net.minecraft.world.phys.AABB(hive).inflate(3),
                 b -> b.getType() == com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get());
         spawned.addAll(embers);
@@ -273,8 +274,8 @@ public final class SelfTest {
     }
 
     private void climateBlocks(BlockPos origin) {
-        var bee = com.aof.mysticalbees.species.SpeciesItems.FROST_BEE.get().create(level);
-        if (bee == null) { bad("A Frost Bee can be made"); return; }
+        var bee = com.aof.mysticalbees.species.SpeciesItems.RIME_BEE.get().create(level);
+        if (bee == null) { bad("A Rime Bee can be made"); return; }
         BlockPos hive = origin.above(12);
         bee.moveTo(hive.getX() + 0.5, hive.getY() + 1, hive.getZ() + 0.5, 0, 0);
         level.addFreshEntity(bee);
@@ -363,7 +364,7 @@ public final class SelfTest {
         cinder.moveTo(origin.getX() + x, origin.getY() + 2, origin.getZ() + 0.5, 0, 0);
         level.addFreshEntity(cinder);
         com.aof.mysticalbees.species.EasterEggs.apply(cinder, com.aof.mysticalbees.species.EasterEggs.PROMETHEUS);
-        cinder.becomeEmber(level);
+        cinder.become(level, com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get());
         var ember = level.getEntitiesOfClass(com.aof.mysticalbees.species.MysticalBee.class,
                 new net.minecraft.world.phys.AABB(cinder.blockPosition()).inflate(2),
                 b -> b.getType().equals(com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get()));
@@ -372,9 +373,60 @@ public final class SelfTest {
                 "Lava makes Prometheus into the Phoenix", ember.isEmpty() ? "no Ember Bee" : "egg " + ember.get(0).egg());
     }
 
+    /** Batch 3 (owner, 22 Dec): the wild Rime Bee, the made Frost Bee, their look-alikes, and old test worlds. */
+    private void rimeAndFrost(BlockPos origin) {
+        var frostType = com.aof.mysticalbees.species.SpeciesItems.FROST_BEE.get();
+        var data = com.aof.mysticalbees.species.SpeciesLoader.get("mysticalbees:frost_bee");
+        check(data != null && data.job().equals("frost_guard"), "The Frost Bee's species file loaded with frost guard", "species: " + data);
+        var rimeData = com.aof.mysticalbees.species.SpeciesLoader.get("mysticalbees:rime_bee");
+        check(rimeData != null && rimeData.job().equals("powder_snow"), "The Rime Bee keeps the powder snow job", "species: " + rimeData);
+        check(frostType.is(net.minecraft.tags.EntityTypeTags.BEEHIVE_INHABITORS), "The Frost Bee lives in hives", "missing from the tag");
+        check(!com.aof.mysticalbees.nests.WildNest.ALL.containsKey("frost_nest") && com.aof.mysticalbees.nests.WildNest.ALL.containsKey("rime_nest"),
+                "Only the Rime Bee has a wild nest (Frost Bees are made only)", "nests: " + com.aof.mysticalbees.nests.WildNest.ALL.keySet());
+        for (String comb : new String[]{"rime_comb", "frost_comb"})
+            check(level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "centrifuge/" + comb)).isPresent(),
+                    "A centrifuge can open the " + comb, "no recipe");
+        // a Snow Queen Rime Bee made into a Frost Bee becomes Jack Frost, keeping her name
+        BlockPos at = origin.above(30);
+        var rime = com.aof.mysticalbees.species.SpeciesItems.RIME_BEE.get().create(level);
+        if (rime == null) { bad("A Rime Bee can be made"); return; }
+        rime.moveTo(at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, 0, 0);
+        rime.setCustomName(net.minecraft.network.chat.Component.literal("Elsa"));
+        level.addFreshEntity(rime);
+        com.aof.mysticalbees.species.EasterEggs.apply(rime, com.aof.mysticalbees.species.EasterEggs.SNOW_QUEEN);
+        rime.become(level, frostType);
+        var frost = level.getEntitiesOfClass(com.aof.mysticalbees.species.MysticalBee.class, new net.minecraft.world.phys.AABB(at).inflate(3),
+                b -> b.getType() == frostType);
+        spawned.addAll(frost);
+        check(rime.isRemoved() && frost.size() == 1 && com.aof.mysticalbees.species.EasterEggs.JACK_FROST.equals(frost.get(0).egg())
+                        && frost.get(0).getCustomName() != null && frost.get(0).getCustomName().getString().equals("Elsa"),
+                "A Snow Queen made into a Frost Bee becomes Jack Frost and keeps her name",
+                frost.isEmpty() ? "no Frost Bee" : "egg " + frost.get(0).egg());
+        // an old wild frost_bee from a 1.4.0 test world (saved without the batch 3 mark) loads as a Rime Bee
+        var made = frostType.create(level), old = frostType.create(level);
+        if (made == null || old == null) { bad("A Frost Bee can be made"); return; }
+        net.minecraft.nbt.CompoundTag save = made.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+        old.load(save);
+        check(!old.needsMigration(), "A Frost Bee saved by this version stays a Frost Bee", "it would be moved");
+        save.remove(com.aof.mysticalbees.species.Migration.SAVED_V3);
+        save.remove("UUID");
+        old.load(save);
+        check(old.needsMigration(), "A frost_bee saved before batch 3 is seen as an old wild bee", "it wasn't");
+        old.moveTo(at.getX() + 3.5, at.getY() + 1, at.getZ() + 0.5, 0, 0);
+        com.aof.mysticalbees.species.EasterEggs.apply(old, com.aof.mysticalbees.species.EasterEggs.JACK_FROST);
+        level.addFreshEntity(old);
+        com.aof.mysticalbees.species.Migration.migrate(old);
+        var moved = level.getEntitiesOfClass(com.aof.mysticalbees.species.MysticalBee.class, new net.minecraft.world.phys.AABB(at.east(3)).inflate(3),
+                b -> b.getType() == com.aof.mysticalbees.species.SpeciesItems.RIME_BEE.get());
+        spawned.addAll(moved);
+        check(old.isRemoved() && moved.size() == 1 && com.aof.mysticalbees.species.EasterEggs.SNOW_QUEEN.equals(moved.get(0).egg()),
+                "An old wild Jack Frost from a 1.4.0 world loads as a Snow Queen Rime Bee",
+                moved.isEmpty() ? "no Rime Bee" : "egg " + moved.get(0).egg());
+    }
+
     private void batchOneNests(BlockPos origin) {
         var nests = java.util.List.of(com.aof.mysticalbees.nests.WildNest.BLOOM, com.aof.mysticalbees.nests.WildNest.GLOW,
-                com.aof.mysticalbees.nests.WildNest.FROST, com.aof.mysticalbees.nests.WildNest.GALE);
+                com.aof.mysticalbees.nests.WildNest.RIME, com.aof.mysticalbees.nests.WildNest.GALE);
         int x = 22;
         for (var entry : nests) {
             var kind = entry.kind();

@@ -164,30 +164,44 @@ public class MysticalBee extends ProductiveBee {
                 boolean eased = likes != null && likes != climateHere() && climateBlockNearHive(likes);
                 if (eased != this.entityData.get(EASED)) this.entityData.set(EASED, eased);
             }
+            if (oldWildFrost) { oldWildFrost = false; Migration.migrate(this); return; }
             if (EasterEggs.JACK_FROST.equals(egg())) jackFrost();
-            if (!checkedTrip) { checkedTrip = true; lavaTrip(); }
+            if (!checkedTrip) { checkedTrip = true; madeTrip(); }
         }
     }
 
-    // ---------------------------------------------------------------- Ember Bees from lava (owner, 22 Dec: "Lava only")
-    static final String LAVA_TRIPS = "MBLavaTrips";
+    // ---------------------------------------------------------------- bees made from others
+    // Ember Bees from Cinder Bees near lava (owner, 22 Dec: "Lava only"); Frost Bees from Rime Bees kept somewhere
+    // bitterly cold (owner, 22 Dec). Only from a hive the player keeps, never a wild nest; the new bee keeps the old
+    // one's genes, name and home.
+    static final String LAVA_TRIPS = "MBLavaTrips", FROST_TRIPS = "MBFrostTrips";
+    /** Where a Rime Bee's hive can turn it into a Frost Bee: the Twilight Forest's snowy forest and glacier, Aquamirae's
+     *  Ice Maze (data/mysticalbees/tags/worldgen/biome/makes_frost_bees.json). */
+    public static final TagKey<net.minecraft.world.level.biome.Biome> MAKES_FROST = TagKey.create(Registries.BIOME,
+            new ResourceLocation("mysticalbees", "makes_frost_bees"));
     /** Checked once per entity: a bee that has just come out of its hive starts right at the hive. */
     private boolean checkedTrip;
 
-    /**
-     * A Cinder Bee that has just come out of a hive with lava within 4 blocks counts a trip; about 1 trip in 20 turns it
-     * into an Ember Bee, and the tenth always does (JobRules.lavaChanges). It keeps its genes and its name.
-     */
-    private void lavaTrip() {
-        if (!(level() instanceof net.minecraft.server.level.ServerLevel level) || tickCount > 2
-                || !getType().equals(SpeciesItems.CINDER_BEE.get())) return;
+    /** A bee that has just come out of a player's hive counts a trip toward turning into another kind. */
+    private void madeTrip() {
+        if (!(level() instanceof net.minecraft.server.level.ServerLevel level) || tickCount > 2) return;
+        boolean cinder = getType().equals(SpeciesItems.CINDER_BEE.get()), rime = getType().equals(SpeciesItems.RIME_BEE.get());
+        if (!cinder && !rime) return;
         BlockPos hive = getHivePos();
-        if (hive == null || hive.getCenter().distanceToSqr(position()) > 4.0) return;
-        // a hive the player keeps, not a wild nest: Ember Bees are only made (owner, 22 Dec: "Lava only")
-        if (level.getBlockEntity(hive) instanceof com.aof.mysticalbees.nests.WildNestBlockEntity || !lavaNear(level, hive)) return;
-        int trip = getPersistentData().getInt(LAVA_TRIPS) + 1;
-        getPersistentData().putInt(LAVA_TRIPS, trip);
-        if (JobRules.lavaChanges(trip, getRandom().nextDouble())) becomeEmber(level);
+        if (hive == null || hive.getCenter().distanceToSqr(position()) > 4.0 || !level.isLoaded(hive)) return;
+        boolean wild = level.getBlockEntity(hive) instanceof com.aof.mysticalbees.nests.WildNestBlockEntity;
+        if (cinder) {
+            if (wild || !lavaNear(level, hive)) return;
+            int trip = getPersistentData().getInt(LAVA_TRIPS) + 1;
+            getPersistentData().putInt(LAVA_TRIPS, trip);
+            if (JobRules.lavaChanges(trip, getRandom().nextDouble())) become(level, SpeciesItems.EMBER_BEE.get());
+        } else {
+            boolean cold = level.getBiome(hive).is(MAKES_FROST);
+            if (wild || !cold) return;
+            int trip = getPersistentData().getInt(FROST_TRIPS) + 1;
+            getPersistentData().putInt(FROST_TRIPS, trip);
+            if (JobRules.frostChanges(trip, cold, wild, getRandom().nextDouble())) become(level, SpeciesItems.FROST_BEE.get());
+        }
     }
 
     public static boolean lavaNear(net.minecraft.server.level.ServerLevel level, BlockPos hive) {
@@ -199,24 +213,37 @@ public class MysticalBee extends ProductiveBee {
         return false;
     }
 
-    /** Swaps this Cinder Bee for an Ember Bee in the same place, with the same genes, name and home. */
-    public void becomeEmber(net.minecraft.server.level.ServerLevel level) {
-        MysticalBee ember = SpeciesItems.EMBER_BEE.get().create(level);
-        if (ember == null) return;
+    /**
+     * Swaps this bee for one of {@code type} in the same place, with the same genes, name and home. Its look-alike
+     * carries over (Prometheus becomes the Phoenix, a Snow Queen becomes Jack Frost). A Rime Bee with none rolls for
+     * Jack Frost as it turns, since Frost Bees are only made (owner, 22 Dec: Jack Frost "should be for the frost bee");
+     * an Ember Bee made from lava keeps the Cinder Bee's look-alike or none, as approved for batch 2.
+     */
+    public void become(net.minecraft.server.level.ServerLevel level, EntityType<MysticalBee> type) {
+        MysticalBee made = type.create(level);
+        if (made == null) return;
         net.minecraft.nbt.CompoundTag t = this.saveWithoutId(new net.minecraft.nbt.CompoundTag());
         t.remove("UUID");
-        t.remove("Leash");   // a lead stays with the old bee's knot; the Ember Bee starts free
-        ember.load(t);
-        ember.setEgg(EasterEggs.afterEmber(egg()));   // keeps the Cinder Bee's look-alike (or none), not a fresh roll
-        ember.getPersistentData().remove(LAVA_TRIPS);
-        ember.checkedTrip = true;
-        level.addFreshEntity(ember);
-        level.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, getX(), getY() + 0.3, getZ(), 12, 0.25, 0.2, 0.25, 0.02);
-        level.playSound(null, blockPosition(), net.minecraft.sounds.SoundEvents.BLAZE_SHOOT, net.minecraft.sounds.SoundSource.NEUTRAL, 0.4F, 1.6F);
+        t.remove("Leash");   // a lead stays with the old bee's knot; the new bee starts free
+        made.load(t);
+        String path = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath();
+        String egg = EasterEggs.afterChange(path, egg());
+        if (egg.isEmpty() && type == SpeciesItems.FROST_BEE.get()) egg = EasterEggs.roll(path, getRandom());
+        made.setEgg(egg);
+        made.getPersistentData().remove(LAVA_TRIPS);
+        made.getPersistentData().remove(FROST_TRIPS);
+        made.checkedTrip = true;
+        level.addFreshEntity(made);
+        boolean frost = type == SpeciesItems.FROST_BEE.get();
+        level.sendParticles(frost ? net.minecraft.core.particles.ParticleTypes.SNOWFLAKE : net.minecraft.core.particles.ParticleTypes.FLAME,
+                getX(), getY() + 0.3, getZ(), 12, 0.25, 0.2, 0.25, 0.02);
+        level.playSound(null, blockPosition(), frost ? net.minecraft.sounds.SoundEvents.GLASS_BREAK : net.minecraft.sounds.SoundEvents.BLAZE_SHOOT,
+                net.minecraft.sounds.SoundSource.NEUTRAL, 0.4F, 1.6F);
         this.discard();
     }
 
-    /** Now and then a small flame off Prometheus's torch or the Phoenix's tail, or a soul off Little Warden's heart. */
+    /** Now and then a small flame off Prometheus's torch or the Phoenix's tail, a soul off Little Warden's heart or a
+     *  sleepy "Zz" from Sleepyhead. */
     private void eggParticles() {
         String egg = egg();
         if (egg.isEmpty() || EasterEggs.THOR.equals(egg)) return;
@@ -231,6 +258,10 @@ public class MysticalBee extends ProductiveBee {
         } else if (EasterEggs.LITTLE_WARDEN.equals(egg)) {
             if (tickCount % 80 != 0 || getRandom().nextInt(2) != 0) return;
             p = net.minecraft.core.particles.ParticleTypes.SCULK_SOUL; side = 0; fwd = -0.06; up = 0.6;
+        } else if (EasterEggs.SLEEPYHEAD.equals(egg)) {   // "Zz": two letters, a moment apart, while it hovers
+            int t = (tickCount + getId() * 13) % 90;
+            if ((t != 0 && t != 12) || getDeltaMovement().lengthSqr() > 0.01) return;
+            p = com.aof.mysticalbees.MysticalBees.SLEEP_Z.get(); side = 0.1; fwd = 0.2; up = 0.7;
         } else return;
         double yaw = Math.toRadians(yBodyRot);
         level().addParticle(p, getX() - Math.cos(yaw) * side - Math.sin(yaw) * fwd, getY() + up,
@@ -302,17 +333,26 @@ public class MysticalBee extends ProductiveBee {
 
     public void setEgg(String egg) { this.entityData.set(EGG, egg); }
 
+    /** Set when this bee loaded from a 1.4.0 save as an old wild frost_bee; it becomes a Rime Bee on its next tick. */
+    private boolean oldWildFrost;
+
     @Override
     public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         if (!egg().isEmpty()) tag.putString(EGG_TAG, egg());
+        tag.putBoolean(Migration.SAVED_V3, true);
     }
 
     @Override
     public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
         super.readAdditionalSaveData(tag);   // may roll a fresh bee's genes, and its egg, through setDefaultAttributes
         if (tag.contains(EGG_TAG)) setEgg(tag.getString(EGG_TAG));
+        String path = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();
+        oldWildFrost = Migration.oldWildFrost(path, tag.getBoolean(Migration.SAVED_V3));
     }
+
+    /** True for a bee that loaded from a 1.4.0 save as an old wild frost_bee (for the self-test). */
+    public boolean needsMigration() { return oldWildFrost; }
 
     /** Thor, Jack Frost and the May Queen go by their own names unless a player names them. */
     @Override

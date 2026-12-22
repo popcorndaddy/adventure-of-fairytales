@@ -70,7 +70,7 @@ public class BeeJobGoal extends Goal {
     }
 
     static final List<String> WORKS = List.of("spread_bloom", "ripen_vines", "powder_snow", "storm_guard",
-            "melt_snow", "hearth", "ripen_wart", "quiet_sculk");
+            "melt_snow", "hearth", "ripen_wart", "quiet_sculk", "frost_guard");
 
     @Override
     public void start() {
@@ -87,6 +87,7 @@ public class BeeJobGoal extends Goal {
             case "hearth" -> HiveMarks.markHearth(level, hive);
             case "ripen_wart" -> ripenWart(level, hive, reach);
             case "quiet_sculk" -> HiveMarks.markQuiet(level, hive);
+            case "frost_guard" -> HiveMarks.markFrost(level, hive);
             default -> { }
         }
     }
@@ -94,6 +95,12 @@ public class BeeJobGoal extends Goal {
     @Override
     public boolean canContinueToUse() {
         return false;   // one piece of work, then back to waiting
+    }
+
+    /** Pets and anything a player owns (Iron's Spells and Ars Nouveau summons are hostile-type mobs) are never targeted. */
+    public static boolean protectedMob(Mob m) {
+        return (m instanceof TamableAnimal t && t.isTame())
+                || (m instanceof net.minecraft.world.entity.OwnableEntity o && o.getOwnerUUID() != null);
     }
 
     /** Loaded and ticking: chunks at the edge of what is loaded don't tick, and a job never works there. */
@@ -231,10 +238,7 @@ public class BeeJobGoal extends Goal {
         Mob target = null;
         double best = Double.MAX_VALUE;
         for (Mob m : level.getEntitiesOfClass(Mob.class, new AABB(hive).inflate(reach))) {
-            // pets and anything a player owns (Iron's Spells and Ars Nouveau summons are hostile-type mobs) are safe
-            boolean protectedMob = (m instanceof TamableAnimal t && t.isTame())
-                    || (m instanceof net.minecraft.world.entity.OwnableEntity o && o.getOwnerUUID() != null);
-            if (!JobRules.mayStrike(true, m instanceof Enemy, protectedMob, since) || !m.isAlive()) continue;
+            if (!JobRules.mayStrike(true, m instanceof Enemy, protectedMob(m), since) || !m.isAlive()) continue;
             double dist = m.distanceToSqr(hive.getX() + 0.5, hive.getY() + 0.5, hive.getZ() + 0.5);
             if (dist < best) { best = dist; target = m; }
         }

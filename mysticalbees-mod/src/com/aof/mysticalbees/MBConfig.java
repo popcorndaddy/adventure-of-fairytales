@@ -23,7 +23,7 @@ public final class MBConfig {
     public static final ForgeConfigSpec.IntValue MEADOW_NEST_CHUNKS;
     public static final ForgeConfigSpec.IntValue BLOOM_NEST_CHUNKS;
     public static final ForgeConfigSpec.IntValue GLOW_NEST_CHUNKS;
-    public static final ForgeConfigSpec.IntValue FROST_NEST_CHUNKS;
+    public static final ForgeConfigSpec.IntValue RIME_NEST_CHUNKS;
     public static final ForgeConfigSpec.IntValue GALE_NEST_CHUNKS;
     public static final ForgeConfigSpec.IntValue CINDER_NEST_CHUNKS, GRAVE_NEST_CHUNKS, ECHO_NEST_CHUNKS;
     public static final ForgeConfigSpec.IntValue THOR_ODDS;
@@ -34,6 +34,7 @@ public final class MBConfig {
     public static final ForgeConfigSpec.IntValue HORSEMAN_ODDS;
     public static final ForgeConfigSpec.IntValue HORSEMAN_OCTOBER_ODDS;
     public static final ForgeConfigSpec.IntValue LITTLE_WARDEN_ODDS;
+    public static final ForgeConfigSpec.IntValue SNOW_QUEEN_ODDS, SLEEPYHEAD_ODDS;
     public static final ForgeConfigSpec.IntValue CLIMATE_BLOCK_RANGE;
 
     static {
@@ -96,8 +97,8 @@ public final class MBConfig {
                 .defineInRange("bloomBeeNestChunks", 16, 1, 1000);
         GLOW_NEST_CHUNKS = b.comment("Glow Bee nests (lush caves; hang from the cave ceiling)")
                 .defineInRange("glowBeeNestChunks", 8, 1, 1000);
-        FROST_NEST_CHUNKS = b.comment("Frost Bee nests (snowy slopes, ice spikes, frozen peaks; sit on snow or ice)")
-                .defineInRange("frostBeeNestChunks", 12, 1, 1000);
+        RIME_NEST_CHUNKS = b.comment("Rime Bee nests (snowy slopes, ice spikes, frozen peaks; sit on snow or ice)")
+                .defineInRange("rimeBeeNestChunks", 12, 1, 1000);
         GALE_NEST_CHUNKS = b.comment("Gale Bee nests (windswept hills, stony peaks; sit on bare stone)")
                 .defineInRange("galeBeeNestChunks", 12, 1, 1000);
         CINDER_NEST_CHUNKS = b.comment("Cinder Bee nests (nether wastes, basalt deltas; sit on netherrack, basalt or blackstone)")
@@ -109,7 +110,8 @@ public final class MBConfig {
         // the rare look-alikes (owner, 20 Dec): random only, never passed on to young
         THOR_ODDS = b.comment("Thor: one new Thunder Bee in about this many is Thor (0 turns him off)")
                 .defineInRange("thorOdds", 1000, 0, 1000000);
-        JACK_FROST_ODDS = b.comment("Jack Frost: one new Frost Bee in about this many is Jack Frost (0 turns him off)")
+        JACK_FROST_ODDS = b.comment("Jack Frost: one new Frost Bee (bred, or made from a Rime Bee) in about this many is Jack Frost (0 turns him off).",
+                        "A Snow Queen made into a Frost Bee always becomes Jack Frost.")
                 .defineInRange("jackFrostOdds", 500, 0, 1000000);
         MAY_QUEEN_ODDS = b.comment("May Queen: one new Bloom Bee in about this many is the May Queen (0 turns her off)")
                 .defineInRange("mayQueenOdds", 500, 0, 1000000);
@@ -125,6 +127,11 @@ public final class MBConfig {
                 .defineInRange("headlessHorsemanOctoberOdds", 100, 0, 1000000);
         LITTLE_WARDEN_ODDS = b.comment("Little Warden: one new Echo Bee in about this many is Little Warden (0 turns him off)")
                 .defineInRange("littleWardenOdds", 1000, 0, 1000000);
+        // batch 3's look-alikes (owner, 22 Dec)
+        SNOW_QUEEN_ODDS = b.comment("Snow Queen: one new Rime Bee in about this many is the Snow Queen (0 turns her off)")
+                .defineInRange("snowQueenOdds", 1000, 0, 1000000);
+        SLEEPYHEAD_ODDS = b.comment("Sleepyhead: one new Moon Bee in about this many is Sleepyhead (0 turns it off)")
+                .defineInRange("sleepyheadOdds", 1000, 0, 1000000);
         b.pop();
         b.push("comfort");
         CLIMATE_BLOCK_RANGE = b.comment("How far (blocks) from a hive an ice, snow, lit campfire, magma or moss block helps bees that are",

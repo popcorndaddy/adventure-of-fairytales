@@ -28,14 +28,16 @@ import batch3_bee_art as bb  # noqa: E402
 import easter_egg_art as e  # noqa: E402
 import meadow_bee_art as m  # noqa: E402
 
-e.PAL.update({
+# Batch 3's own colours. easter_egg_art keeps one shared palette for every look-alike, so these letters are moved to
+# private characters (local()) before they reach it, and never change another look-alike's colours.
+LOCAL = {
     # the cap: night blue, lit to shaded, and its gold stars (the Moon Bee's crescent gold)
     "1": "#575cb8", "2": "#4a4fa8", "3": "#3a3d8a", "4": "#2b2d6a", "*": "#f2c94c",
     # white fur band and pom-pom
     "f": "#f6f4fb", "F": "#dcd8ec", "G": "#b9b4d4",
     # closed eyes: lids in the Moon Bee's own body colours, a soft dark lash line
     "l": "#e1d9f1", "L": "#c9bde3", "k": "#3b2a5c",
-})
+}
 
 
 def fill(w, h, fn):
@@ -71,7 +73,7 @@ SLEEPYHEAD = [
     (-3.5, -4, -5.1, 7, 7, 0, 30, 33, {"north": [r.replace(" ", ".") for r in LIDS]}),        # eyes closed
 ]
 
-e.PAL.update({
+LOCAL.update({
     # ice crown, from vanilla's packed and blue ice: bright tip to deep edge
     "6": "#f4fbff", "7": "#bfe9fb", "8": "#7fcbeb", "9": "#4fa6cf",
     # the cape: frost white, its shade, pale blue snowflakes
@@ -95,7 +97,7 @@ def cape(w, h, flakes=(), hem=False):
                 "C" if x in (0, w - 1) or y == h - 1 else "c")
 
 
-SNOW_QUEEN = [
+SNOW_QUEEN_RAW = [
     (-3.5, -5, -5.5, 7, 1, 4, 0, 26, faces(7, 1, 4, ice)),                     # crown band
     (-0.5, -8, -5.5, 1, 3, 1, 22, 26, spike(3)),                                # middle spike, tallest
     (-2.5, -7, -5.5, 1, 2, 1, 26, 26, spike(2)), (1.5, -7, -5.5, 1, 2, 1, 30, 26, spike(2)),
@@ -104,11 +106,25 @@ SNOW_QUEEN = [
     (-3, -4.05, -0.5, 6, 0, 5, 0, 34, {"up": cape(6, 5, {(1, 1), (4, 3)}), "down": cape(6, 5)}),
     (-3, -4, 5.05, 6, 5, 0, 24, 34, {"south": cape(6, 5, {(1, 1), (4, 2), (2, 3)}, True), "north": cape(6, 5, hem=True)}),
 ]
-EGGS = {"sleepyhead": ("moon", "Sleepyhead", SLEEPYHEAD), "snow_queen": ("frost", "Snow Queen", SNOW_QUEEN)}
-# the bees they belong to, in batch 3's ids ("frost" here is batch 1's wild bee, renamed rime in the build)
+_KEY = {k: chr(0xE000 + i) for i, k in enumerate(LOCAL)}
+e.PAL.update({_KEY[k]: v for k, v in LOCAL.items()})
+
+
+def local(parts):
+    """The same boxes with this file's palette letters moved to their private characters ('.' stays clear)."""
+    def row(r):
+        return "".join(_KEY.get(c, c) if c != "." else c for c in (r if isinstance(r, str) else "".join(r)))
+    return [(*p[:8], {f: [row(r) for r in g] for f, g in p[8].items()}) for p in parts]
+
+
+SLEEPYHEAD = local(SLEEPYHEAD)
+SNOW_QUEEN = local(SNOW_QUEEN_RAW)
+# texture folder in the mod (the bee's name), the name, the boxes
+EGGS = {"sleepyhead": ("moon", "Sleepyhead", SLEEPYHEAD), "snow_queen": ("rime", "Snow Queen", SNOW_QUEEN)}
+# for the preview: the bee look each is drawn on, by its species art key
 SHOWN = [("sleepyhead", "Sleepyhead (rare Moon Bee)", "moon", SLEEPYHEAD),
-         ("snow_queen", "Snow Queen (rare Rime Bee)", "frost", SNOW_QUEEN),
-         ("jack_frost", "Jack Frost (rare Frost Bee)", "frost_new", e.JACK)]
+         ("snow_queen", "Snow Queen (rare Rime Bee)", "rime", SNOW_QUEEN),
+         ("jack_frost", "Jack Frost (rare Frost Bee)", "frost", e.JACK)]
 
 
 def bee_tex(key):

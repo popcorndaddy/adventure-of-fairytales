@@ -159,7 +159,7 @@ out += ['\t\t{', f'\t\t\tdependencies: ["{nest_qid}"]', f'\t\t\tdescription: ["{
 # nest quests above the Meadow Bee's, and the Thunder Bee after the Gale Nest.
 NESTS = [("bloom", "Bloom Nest", "Bloom Nests sit on the grass in flower forests."),
          ("glow", "Glow Nest", "Glow Nests hang from the ceilings of lush caves and give off a soft light."),
-         ("frost", "Frost Nest", "Frost Nests sit on snow and ice in snowy slopes, ice spikes and frozen peaks."),
+         ("rime", "Rime Nest", "Rime Nests sit on snow and ice in snowy slopes, ice spikes and frozen peaks."),
          ("gale", "Gale Nest", "Gale Nests sit on bare stone in windswept hills and stony peaks.")]
 nest_ids = {}
 for i, (key, name, where) in enumerate(NESTS):

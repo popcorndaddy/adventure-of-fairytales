@@ -1,6 +1,0 @@
-{
-  "type": "forge:add_features",
-  "biomes": "#mysticalbees:has_frost_nest",
-  "features": "mysticalbees:frost_nest",
-  "step": "vegetal_decoration"
-}

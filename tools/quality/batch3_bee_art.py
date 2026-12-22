@@ -29,12 +29,12 @@ LOOKS = {
                "w": "#ffffff", "f": "#f6f2fd", "s": "#ddd4ef", "d": "#b5a8d4",
                "e": "#1b1030", "i": "#9b6ad9", "c": "#f2c94c"},
     # the new Frost Bee: vivid glacier blue body, brilliant white rime stripes, a frost crystal on its back
-    "frost_new": {"H": "#a7e6ff", "L": "#74ccf4", "M": "#45aade", "S": "#2d82bb", "D": "#1c5889",
+    "frost": {"H": "#a7e6ff", "L": "#74ccf4", "M": "#45aade", "S": "#2d82bb", "D": "#1c5889",
                   "b": "#ffffff", "n": "#eaf9ff", "k": "#c5edfc", "X": "#8fd2ef",
                   "w": "#ffffff", "f": "#eef9ff", "s": "#cdeaf7", "d": "#9cc9e2",
                   "e": "#0b2238", "i": "#e9fbff", "c": "#ffffff"},
 }
-NAMES = {"moon": "Moon Bee", "frost_new": "new Frost Bee (glacier)", "frost": "Rime Bee (batch 1's look)"}
+NAMES = {"moon": "Moon Bee", "frost": "Frost Bee"}
 
 # the crescent, opening to the bee's right, between the stripes on its back (front row first)
 MOON_TOP = m.g("L H H H H H L",
@@ -62,12 +62,14 @@ FROST_TOP = m.g("L H H H H H L",
 for key, pal in LOOKS.items():
     s.SPECIES[key] = pal
     s.NAMES[key] = NAMES[key]
-    s.GRIDS[key] = {"TOP": FROST_TOP if key == "frost_new" else MOON_TOP}
-s.NAMES["frost"] = NAMES["frost"]
+    s.GRIDS[key] = {"TOP": FROST_TOP if key == "frost" else MOON_TOP}
 
 if __name__ == "__main__":
     tag = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--tag=")), "v1")
-    for key in list(LOOKS) + ["frost", "gale", "echo", "moonsilver"]:
+    for key in list(LOOKS) + ["rime", "gale", "echo", "moonsilver"]:
         s.write_species(key, s.SCRATCH)
-    order = ["moon", "moonsilver", "frost_new", "frost", "gale", "echo"]
+    order = ["moon", "moonsilver", "frost", "rime", "gale", "echo"]
     print(s.preview(s.SCRATCH, f"batch3_{tag}", order))
+    if "--write" in sys.argv:   # after approval (owner, 22 Dec): the Moon Bee (look C) and the Frost Bee
+        for key in LOOKS:
+            s.write_species(key, s.MOD_TEX)

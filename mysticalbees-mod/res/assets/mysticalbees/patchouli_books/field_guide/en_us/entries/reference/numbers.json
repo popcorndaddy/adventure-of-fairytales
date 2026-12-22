@@ -31,7 +31,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)Bloom, Gale and Frost nests: 1 try per 16, 12 and 12 chunks$(li)Glow nests: 1 try per 8 chunks$(li)Thunder Bee from lightning: 25%, sure by the 5th strike, 8 blocks$(li)Storm guard: 8 blocks, 6 damage, 5 s$(li)Uneasy bees: half speed",
+   "text": "$(li)Bloom, Gale and Rime nests: 1 try per 16, 12 and 12 chunks$(li)Glow nests: 1 try per 8 chunks$(li)Thunder Bee from lightning: 25%, sure by the 5th strike, 8 blocks$(li)Storm guard: 8 blocks, 6 damage, 5 s$(li)Uneasy bees: half speed",
    "title": "Wild Bees"
   },
   {

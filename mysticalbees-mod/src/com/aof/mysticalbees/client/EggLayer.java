@@ -44,7 +44,9 @@ public class EggLayer extends RenderLayer<ProductiveBee, ProductiveBeeModel<Prod
                 EasterEggs.PROMETHEUS, glowing(models, EggModel.PROMETHEUS, "cinder", "prometheus"),
                 EasterEggs.PHOENIX, glowing(models, EggModel.PHOENIX, "ember", "phoenix"),
                 EasterEggs.HEADLESS_HORSEMAN, glowing(models, EggModel.HEADLESS_HORSEMAN, "grave", "headless_horseman"),
-                EasterEggs.LITTLE_WARDEN, glowing(models, EggModel.LITTLE_WARDEN, "echo", "little_warden"));
+                EasterEggs.LITTLE_WARDEN, glowing(models, EggModel.LITTLE_WARDEN, "echo", "little_warden"),
+                EasterEggs.SLEEPYHEAD, new Look(new EggModel(models.bakeLayer(EggModel.SLEEPYHEAD)), tex("moon", "sleepyhead")),
+                EasterEggs.SNOW_QUEEN, new Look(new EggModel(models.bakeLayer(EggModel.SNOW_QUEEN)), tex("rime", "snow_queen")));
     }
 
     private static Look glowing(EntityModelSet models, net.minecraft.client.model.geom.ModelLayerLocation layer, String bee, String egg) {

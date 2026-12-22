@@ -1,7 +1,7 @@
 package com.aof.mysticalbees.species.jobs;
 
 /**
- * The plain rules behind the batch 1 bees' jobs, climate comfort and Thunder Bees from lightning. No Minecraft classes
+ * The plain rules behind our bees' jobs, climate comfort, and bees made from others (Thunder, Ember, Frost). No Minecraft classes
  * here, so every rule is tested in plain Java (tools/bench/javatest/run_jobs.sh); the goals and handlers that act in
  * the world only ask these rules what to do.
  */
@@ -38,13 +38,15 @@ public final class JobRules {
     /**
      * How long a bee stays in its hive, from Productive Bees' own time. A Gale Bee's hive works twice as fast in a
      * thunderstorm (half the stay). A bee outside its climate works at half speed (twice the stay), or at three quarters
-     * speed (a third longer) when a block of its climate is near its hive (owner, 21 Dec: "Three quarters speed").
+     * speed (a third longer) when a block of its climate is near its hive (owner, 21 Dec: "Three quarters speed"). A bee
+     * with two problems at once is Unhappy and works at a quarter speed (owner, 22 Dec).
      */
     public static int timeInHive(int base, String job, boolean thundering, Comfort comfort) {
         int t = switch (comfort) {
             case CONTENT -> base;
             case EASED -> base * 4 / 3;
             case UNEASY -> base * 2;
+            case UNHAPPY -> base * 4;
         };
         if ("storm_hive".equals(job) && thundering) t /= 2;
         return t;
@@ -62,8 +64,9 @@ public final class JobRules {
     // ---------------------------------------------------------------- climate comfort
     public enum Band { COLD, MILD, HOT }
 
-    /** Content in its climate; eased by a block of its climate near the hive; uneasy otherwise. */
-    public enum Comfort { CONTENT, EASED, UNEASY }
+    /** Content in its climate; eased by a block of its climate near the hive; uneasy otherwise; Unhappy with two problems
+     *  at once (batch 3, species/Relations). */
+    public enum Comfort { CONTENT, EASED, UNEASY, UNHAPPY }
 
     /** How far from the hive (blocks, in every direction) a block of the bee's climate counts; the config can change it. */
     public static final int CLIMATE_BLOCK_RANGE = 3;
@@ -135,6 +138,32 @@ public final class JobRules {
     /** Whether this trip home turns the Cinder Bee into an Ember Bee; trip counts from 1, roll is 0 to 1. */
     public static boolean lavaChanges(int trip, double roll) {
         return trip >= LAVA_SURE_AT || roll < LAVA_CHANCE;
+    }
+
+    // ---------------------------------------------------------------- Frost Bees from Rime Bees (owner, 22 Dec)
+    public static final double FROST_CHANCE = 1.0 / 20;
+    /** On this trip home in a cold enough place (counting from 1), a Rime Bee always turns. */
+    public static final int FROST_SURE_AT = 10;
+
+    /**
+     * Whether this trip home turns a Rime Bee into a Frost Bee: only from a hive the player keeps (not a wild nest), only
+     * in the Twilight Forest's snowy forest or glacier or Aquamirae's Ice Maze ({@code coldEnough}); about 1 trip in 20,
+     * and the tenth always.
+     */
+    public static boolean frostChanges(int trip, boolean coldEnough, boolean wildNest, double roll) {
+        if (!coldEnough || wildNest) return false;
+        return trip >= FROST_SURE_AT || roll < FROST_CHANCE;
+    }
+
+    // ---------------------------------------------------------------- frost_guard (Frost Bee; owner, 22 Dec)
+    /** How far from a Frost Bee's hive hostile mobs are slowed. */
+    public static final int FROST_GUARD_RANGE = 6;
+    /** Slowness II for 3 seconds, renewed every 2 seconds while the mob stays near. */
+    public static final int FROST_GUARD_AMPLIFIER = 1, FROST_GUARD_TICKS = 60, FROST_GUARD_EVERY = 40;
+
+    /** Only hostile mobs, never protected ones (players, pets, villagers), and only within range (squared blocks). */
+    public static boolean frostGuardSlows(boolean hostile, boolean protectedMob, double distSq) {
+        return hostile && !protectedMob && distSq <= FROST_GUARD_RANGE * FROST_GUARD_RANGE;
     }
 
     // ---------------------------------------------------------------- Thunder Bees from lightning

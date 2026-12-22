@@ -26,12 +26,21 @@ SPECIES = {
                      comb="glow_comb", tint=("#ffe27a", "#9ee37d"), wax="mysticalbees:glow_wax",
                      outputs=[("minecraft:glowstone_dust", None, 1, 2), ("minecraft:glow_berries", 40, 1, 2),
                               ("minecraft:glow_ink_sac", 10, 1, 1)]),
-    "frost_bee": dict(climate="cold", flower="mysticalbees:flowers/frost",
+    # batch 1's wild snowy bee, renamed the Rime Bee in batch 3 (owner, 22 Dec: "swap the Rime bee with the frost bee")
+    "rime_bee": dict(climate="cold", flower="mysticalbees:flowers/frost",
                       blocks=["minecraft:ice", "minecraft:packed_ice", "minecraft:snow_block"], colors=("#d6f1ff", "#3f6fa3"),
                       genes={"weather_tolerance": 1, "endurance": 1, "temper": 1}, job="powder_snow", reach=2,
-                      comb="frost_comb", tint=("#dff4ff", "#7fb6e8"),
+                      comb="rime_comb", tint=("#dff4ff", "#7fb6e8"),
                       outputs=[("minecraft:snowball", None, 2, 4), ("minecraft:packed_ice", 30, 1, 1),
-                               ("mysticalbees:frost_pollen", 25, 1, 1)]),
+                               ("mysticalbees:rime_pollen", 25, 1, 1)]),
+    # batch 3 (owner, 22 Dec): made only, from Rime Bees kept in the Twilight Forest's snowy forest or glacier or
+    # Aquamirae's Ice Maze; gives the Frost set's Frost Essence; its job slows hostile mobs near its hive
+    "frost_bee": dict(climate="cold", flower="mysticalbees:flowers/frost",
+                      blocks=["minecraft:packed_ice", "minecraft:blue_ice"], colors=("#a7e6ff", "#1c5889"),
+                      genes={"weather_tolerance": 2, "endurance": 2, "temper": 1, "productivity": 1}, job="frost_guard", reach=6,
+                      comb="frost_comb", tint=("#74ccf4", "#ffffff"),
+                      outputs=[("minecraft:blue_ice", None, 1, 1), ("mysticalbees:frost_essence", 20, 1, 1)],
+                      irons=("irons_spellbooks:permafrost_shard", 10)),
     "gale_bee": dict(climate="cold", flower="mysticalbees:flowers/storm", blocks=[], colors=("#c9d8e2", "#4e5d70"),
                      genes={"weather_tolerance": 2, "temper": 1}, job="storm_hive", reach=0,
                      comb="gale_comb", tint=("#d7e3ea", "#9fb3c4"),
@@ -82,7 +91,7 @@ FLOWER_TAGS = {
     "echo": ["mysticalbees:echo_bloom", "minecraft:sculk", "minecraft:sculk_catalyst"],
 }
 # our own items that are plain generated sprites (the combs use Productive Bees' comb model instead)
-SPRITES = ["verdant_pollen", "glow_wax", "frost_pollen", "storm_pollen", "storm_essence",
+SPRITES = ["verdant_pollen", "glow_wax", "rime_pollen", "frost_essence", "storm_pollen", "storm_essence",
            "ember_pollen", "ember_essence", "ember_honey", "soul_wax", "echo_pollen"]
 
 

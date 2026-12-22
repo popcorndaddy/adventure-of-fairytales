@@ -46,10 +46,10 @@ public final class WildNest {
             NestKind.Placement.CAVE_CEILING, s -> s.is(Blocks.MOSS_BLOCK) || s.is(Blocks.STONE) || s.is(Blocks.DEEPSLATE)
                     || s.is(Blocks.TUFF) || s.is(Blocks.ROOTED_DIRT) || s.is(Blocks.CLAY), 2, 3, 3,
             () -> MBConfig.GLOW_NEST_CHUNKS.get(), 6));
-    public static final Entry FROST = register(new NestKind("frost_nest", "frost_bee", "Frost Bee",
+    public static final Entry RIME = register(new NestKind("rime_nest", "rime_bee", "Rime Bee",
             NestKind.Placement.ON_GROUND, s -> s.is(Blocks.SNOW_BLOCK) || s.is(Blocks.PACKED_ICE) || s.is(Blocks.ICE)
                     || s.is(Blocks.BLUE_ICE) || s.is(Blocks.POWDER_SNOW), 2, 3, 3,
-            () -> MBConfig.FROST_NEST_CHUNKS.get(), 0));
+            () -> MBConfig.RIME_NEST_CHUNKS.get(), 0));
     public static final Entry GALE = register(new NestKind("gale_nest", "gale_bee", "Gale Bee",
             NestKind.Placement.ON_GROUND, s -> s.is(Blocks.STONE) || s.is(Blocks.ANDESITE) || s.is(Blocks.DIORITE)
                     || s.is(Blocks.GRANITE) || s.is(Blocks.CALCITE) || s.is(Blocks.TUFF), 2, 3, 3,

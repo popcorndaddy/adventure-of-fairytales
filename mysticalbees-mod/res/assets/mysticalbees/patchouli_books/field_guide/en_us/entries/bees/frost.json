@@ -10,45 +10,31 @@
    "name": "Frost Bee",
    "scale": 1.0,
    "offset": 0.1,
-   "text": "A wild bee from snowy slopes, ice spikes and frozen peaks. Its flowers are the Frost Bloom, ice, packed ice and snow blocks. It doesn't mind rain or snow."
-  },
-  {
-   "type": "patchouli:spotlight",
-   "item": "mysticalbees:frost_nest",
-   "text": "Sits on snow or ice in those biomes, with 2 or 3 bees inside. Catch them with a $(item)Bee Cage$() and let them out near your hive.$(br2)Once all its bees are gone, a new bee moves in after about 20 minutes, as long as the nest is still in one of those biomes.",
-   "link_recipe": false,
-   "title": "Frost Nest"
-  },
-  {
-   "type": "patchouli:spotlight",
-   "item": "mysticalbees:frost_bloom",
-   "text": "Grows wild only in snowy and frozen biomes. It takes root on snow and ice as well as grass and dirt, and fits in a flower pot.",
-   "link_recipe": false,
-   "title": "Frost Bloom"
+   "text": "Never found wild. A Rime Bee kept in a hive in the Twilight Forest's snowy forest or glacier, or in Aquamirae's Ice Maze, may come back as a Frost Bee, about 1 trip in 20 and always by its tenth. It keeps its genes and name. Its flowers are the Frost Bloom, packed ice and blue ice."
   },
   {
    "type": "patchouli:text",
-   "text": "Put a cauldron right beside or under a Frost Bee's hive and the bees fill it with powder snow, one level at a time. They leave a cauldron of water or lava alone.",
+   "text": "Hostile mobs that come within 6 blocks of a Frost Bee's hive are slowed (Slowness II) while they stay near. It never slows players, pets or villagers.",
    "title": "Its Job"
   },
   {
    "type": "mysticalbees:centrifuge",
    "header": "Frost Comb",
    "input": "mysticalbees:frost_comb",
-   "output": "mysticalbees:frost_pollen",
+   "output": "mysticalbees:frost_essence",
    "extra": "productivebees:wax",
-   "text": "2 to 4 snowballs, packed ice about 1 time in 3, and Frost Pollen about 1 time in 4, plus honey and wax."
+   "text": "A block of blue ice, Frost Essence about 1 time in 5, and with Iron's Spells a Permafrost Shard about 1 time in 10, plus honey and wax."
   },
   {
    "type": "patchouli:spotlight",
-   "item": "mysticalbees:frost_pollen",
-   "text": "With Ars Nouveau it makes Water Essence; with Iron's Spells it counts toward ice runes.",
+   "item": "mysticalbees:frost_essence",
+   "text": "With Iron's Spells it counts toward ice runes and ice upgrades.",
    "link_recipe": false,
-   "title": "Frost Pollen"
+   "title": "Frost Essence"
   },
   {
    "type": "patchouli:text",
-   "text": "Some say one Frost Bee in hundreds wears a red scarf and leaves frost wherever it flies.",
+   "text": "Some say a Rime Bee with a crown of ice becomes one in a red scarf when it turns, and that he leaves frost wherever he flies.",
    "title": "A Rumour"
   }
  ]

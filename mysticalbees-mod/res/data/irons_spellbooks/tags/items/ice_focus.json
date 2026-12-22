@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mysticalbees:frost_pollen"
+    "mysticalbees:rime_pollen",
+    "mysticalbees:frost_essence"
   ]
 }

@@ -16,8 +16,9 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * The two batch 2 jobs that work from the hive itself rather than from one bee's visit: an Ember Bee hive warms the
- * furnaces near it (hearth) and an Echo Bee hive quiets the sculk near it (quiet_sculk). A bee working near its hive
+ * The jobs that work from the hive itself rather than from one bee's visit: an Ember Bee hive warms the furnaces near it
+ * (hearth), an Echo Bee hive quiets the sculk near it (quiet_sculk), and a Frost Bee hive slows hostile mobs near it
+ * (frost_guard, batch 3; owner, 22 Dec: "the option for slowing hostiles is awesome"). A bee working near its hive
  * marks it (BeeJobGoal); a mark lasts a while after the bees go inside and is dropped when the hive is gone. Nothing
  * here is saved: marks come back as soon as the bees fly again after a restart.
  */
@@ -27,6 +28,7 @@ public final class HiveMarks {
 
     private static final Map<ResourceKey<Level>, Map<Long, Long>> HEARTH = new HashMap<>();
     private static final Map<ResourceKey<Level>, Map<Long, Long>> QUIET = new HashMap<>();
+    private static final Map<ResourceKey<Level>, Map<Long, Long>> FROST = new HashMap<>();
 
     static void markHearth(ServerLevel level, BlockPos hive) {
         HEARTH.computeIfAbsent(level.dimension(), k -> new HashMap<>()).put(hive.asLong(), level.getGameTime() + LASTS);
@@ -34,6 +36,10 @@ public final class HiveMarks {
 
     static void markQuiet(ServerLevel level, BlockPos hive) {
         QUIET.computeIfAbsent(level.dimension(), k -> new HashMap<>()).put(hive.asLong(), level.getGameTime() + LASTS);
+    }
+
+    static void markFrost(ServerLevel level, BlockPos hive) {
+        FROST.computeIfAbsent(level.dimension(), k -> new HashMap<>()).put(hive.asLong(), level.getGameTime() + LASTS);
     }
 
     /** Drops marks that ran out or whose hive is gone, and checks the rest is loaded and ticking. */
@@ -58,6 +64,27 @@ public final class HiveMarks {
     public static void onServerStopped(net.minecraftforge.event.server.ServerStoppedEvent e) {
         HEARTH.clear();
         QUIET.clear();
+        FROST.clear();
+    }
+
+    /** frost_guard: Slowness II for 3 seconds on hostile mobs within 6 blocks of a Frost hive, renewed every 2 seconds. */
+    @SubscribeEvent
+    public static void onFrostTick(TickEvent.LevelTickEvent e) {
+        if (e.phase != TickEvent.Phase.END || !(e.level instanceof ServerLevel level)
+                || level.getGameTime() % JobRules.FROST_GUARD_EVERY != 0 || !FROST.containsKey(level.dimension())) return;
+        int r = JobRules.FROST_GUARD_RANGE;
+        for (BlockPos hive : live(level, FROST)) {
+            var box = new net.minecraft.world.phys.AABB(hive).inflate(r);
+            if (!level.hasChunksAt(BlockPos.containing(box.minX, box.minY, box.minZ), BlockPos.containing(box.maxX, box.maxY, box.maxZ))) continue;
+            for (var m : level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, box)) {
+                double d = m.distanceToSqr(hive.getX() + 0.5, hive.getY() + 0.5, hive.getZ() + 0.5);
+                if (!m.isAlive() || !JobRules.frostGuardSlows(m instanceof net.minecraft.world.entity.monster.Enemy, BeeJobGoal.protectedMob(m), d)) continue;
+                m.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,
+                        JobRules.FROST_GUARD_TICKS, JobRules.FROST_GUARD_AMPLIFIER, false, true));
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.SNOWFLAKE, m.getX(), m.getY() + m.getBbHeight() * 0.6, m.getZ(),
+                        3, 0.25, 0.3, 0.25, 0.01);
+            }
+        }
     }
 
     /** hearth: each lit furnace, smoker or blast furnace near an Ember hive gets an extra tick now and then. */

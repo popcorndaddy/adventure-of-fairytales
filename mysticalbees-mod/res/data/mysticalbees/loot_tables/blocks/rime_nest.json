@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "mysticalbees:frost_nest",
+          "name": "mysticalbees:rime_nest",
           "functions": [
             {
               "function": "minecraft:copy_nbt",

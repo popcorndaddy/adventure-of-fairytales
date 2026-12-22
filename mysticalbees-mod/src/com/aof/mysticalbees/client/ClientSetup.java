@@ -28,10 +28,13 @@ public final class ClientSetup {
         e.registerLayerDefinition(EggModel.PHOENIX, EggModel::phoenix);
         e.registerLayerDefinition(EggModel.HEADLESS_HORSEMAN, EggModel::headlessHorseman);
         e.registerLayerDefinition(EggModel.LITTLE_WARDEN, EggModel::littleWarden);
+        e.registerLayerDefinition(EggModel.SLEEPYHEAD, EggModel::sleepyhead);
+        e.registerLayerDefinition(EggModel.SNOW_QUEEN, EggModel::snowQueen);
     }
 
     public static void particles(net.minecraftforge.client.event.RegisterParticleProvidersEvent e) {
         e.registerSpriteSet(MysticalBees.THRIVE_GLINT.get(), ThriveGlintParticle.Provider::new);
+        e.registerSpriteSet(MysticalBees.SLEEP_Z.get(), SleepZParticle.Provider::new);
     }
 
     /** The Meadow Comb is Productive Bees' own comb texture in the Meadow Bee's colours, tinted the way its combs are. */

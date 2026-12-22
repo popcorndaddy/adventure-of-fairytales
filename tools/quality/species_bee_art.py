@@ -41,7 +41,7 @@ SPECIES = {
              "w": "#fff2c6", "f": "#ffd98c", "s": "#f0b962", "d": "#c98c3e",
              "e": "#0e1f22", "i": "#8ff5e2", "v": "#a8f5e3", "V": "#e6fff9"},
     # ice-blue body, deep navy stripes, snow-white collar
-    "frost": {"H": "#f0f9ff", "L": "#d1eafb", "M": "#aad3f1", "S": "#7ca9d1", "D": "#4f78a6",
+    "rime": {"H": "#f0f9ff", "L": "#d1eafb", "M": "#aad3f1", "S": "#7ca9d1", "D": "#4f78a6",
               "b": "#4b80c5", "n": "#3461a0", "k": "#25487b", "X": "#183056",
               "w": "#ffffff", "f": "#f1f8ff", "s": "#d6e7f5", "d": "#a9c2d8",
               "e": "#142035", "i": "#62caf2"},
@@ -86,7 +86,7 @@ SPECIES = {
              "e": "#030a0d", "i": "#4fe3d6"},
 }
 
-NAMES = {"bloom": "Bloom Bee", "glow": "Glow Bee", "frost": "Frost Bee", "gale": "Gale Bee", "thunder": "Thunder Bee",
+NAMES = {"bloom": "Bloom Bee", "glow": "Glow Bee", "rime": "Rime Bee", "gale": "Gale Bee", "thunder": "Thunder Bee",
          "moonsilver": "Moonsilver Bee",
          "cinder": "Cinder Bee", "ember": "Ember Bee", "grave": "Grave Bee", "echo": "Echo Bee"}
 
@@ -203,7 +203,7 @@ def tile(geo, tex, size=(240, 200), yaw=28, pitch=-14, scale=13):
 def preview(out_root, tag="v1", order=None):
     geo = m.bee_geo()
     gray = (139, 139, 139, 255)
-    order = order or ["bloom", "glow", "frost", "gale", "thunder", "moonsilver"]
+    order = order or ["bloom", "glow", "rime", "gale", "thunder", "moonsilver"]
     cols = len(order) + 2
     W, H = 230, 210
     sheet = Image.new("RGBA", (W * cols, H * 3 + 270), gray)

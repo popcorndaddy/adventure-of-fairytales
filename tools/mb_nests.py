@@ -22,8 +22,8 @@ NESTS = {
     "glow_nest": ("glow_bee", ["minecraft:lush_caves"], True, "Glow Nest",
                   "A wild nest of Glow Bees, found hanging from the ceilings of lush caves. It gives off a soft light. "
                   "Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while."),
-    "frost_nest": ("frost_bee", ["minecraft:snowy_slopes", "minecraft:ice_spikes", "minecraft:frozen_peaks"], False,
-                   "Frost Nest", "A wild nest of Frost Bees, found on snow and ice in snowy slopes, ice spikes and "
+    "rime_nest": ("rime_bee", ["minecraft:snowy_slopes", "minecraft:ice_spikes", "minecraft:frozen_peaks"], False,
+                   "Rime Nest", "A wild nest of Rime Bees, found on snow and ice in snowy slopes, ice spikes and "
                    "frozen peaks. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while."),
     "gale_nest": ("gale_bee", ["minecraft:windswept_hills", "minecraft:stony_peaks"], False, "Gale Nest",
                   "A wild nest of Gale Bees, found on bare stone in windswept hills and stony peaks. Catch its bees with "

@@ -1,4 +1,5 @@
 import com.aof.mysticalbees.species.EggGlow;
+import com.aof.mysticalbees.species.EggRules;
 
 /** EggGlow: the batch 2 look-alikes' glow frames (owner, 22 Dec). */
 public class EggGlowTest {
@@ -28,6 +29,18 @@ public class EggGlowTest {
                         || EggGlow.frame("little_warden", 4, 0) != EggGlow.frame("little_warden", 4, 1),
                 "Two Little Wardens don't beat in step");
         check(EggGlow.frame("prometheus", -7, 3) >= 0, "A negative tick is still a frame");
+        // carried over when a bee changes kind (owner, 22 Dec: "Yes, becomes Jack Frost")
+        check(EggRules.afterChange("ember_bee", "prometheus").equals("phoenix"), "Prometheus becomes the Phoenix");
+        check(EggRules.afterChange("frost_bee", "snow_queen").equals("jack_frost"), "A Snow Queen becomes Jack Frost");
+        check(EggRules.afterChange("frost_bee", "").isEmpty() && EggRules.afterChange("thunder_bee", "").isEmpty(),
+                "An ordinary bee stays ordinary");
+        // test worlds from 1.4.0: the old wild frost_bee is now the Rime Bee (owner, 22 Dec: Jack Frost "should be for
+        // the frost bee, you can make the rime bee like the snow queen")
+        check(EggRules.oldWildFrost("jack_frost").equals("snow_queen") && EggRules.oldWildFrost("").isEmpty(),
+                "An old wild Jack Frost loads as a Snow Queen Rime Bee");
+        check(EggRules.STRONGER.contains("sleepyhead") && EggRules.STRONGER.contains("snow_queen")
+                && !EggRules.STRONGER.contains("jack_frost") && !EggRules.STRONGER.contains("may_queen"),
+                "The new batch 3 look-alikes are a little stronger, like batch 2's; batch 1's stay as they were");
         System.out.println(failures == 0 ? "all passed" : failures + " failed");
         if (failures > 0) System.exit(1);
     }

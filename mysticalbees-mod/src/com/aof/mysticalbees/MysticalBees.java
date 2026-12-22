@@ -38,7 +38,10 @@ public class MysticalBees {
     public static final DeferredRegister<net.minecraft.core.particles.ParticleType<?>> PARTICLES = DeferredRegister.create(Registries.PARTICLE_TYPE, MODID);
     /** The sparkle a Thriving crop gives off (garden/GardenFx, client/ThriveGlintParticle). */
     public static final RegistryObject<net.minecraft.core.particles.SimpleParticleType> THRIVE_GLINT =
-            PARTICLES.register("thrive_glint", () -> new net.minecraft.core.particles.SimpleParticleType(false) {});   // {}: the constructor is protected without Forge's access transformer
+            PARTICLES.register("thrive_glint", () -> new net.minecraft.core.particles.SimpleParticleType(false) {});
+    /** Sleepyhead's drifting "Z" (batch 3; client/SleepZParticle). */
+    public static final RegistryObject<net.minecraft.core.particles.SimpleParticleType> SLEEP_Z =
+            PARTICLES.register("sleep_z", () -> new net.minecraft.core.particles.SimpleParticleType(false) {});   // {}: the constructor is protected without Forge's access transformer
 
     public static final DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, MODID);
@@ -184,6 +187,7 @@ public class MysticalBees {
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, MBConfig.SPEC);
         MinecraftForge.EVENT_BUS.register(new ForgeEvents());
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.HiveCrops.class);
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.Migration.class);   // 1.4.0 test worlds: Frost to Rime
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.GardenEvents.class);
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.GardenFx.class);
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormAbilities());

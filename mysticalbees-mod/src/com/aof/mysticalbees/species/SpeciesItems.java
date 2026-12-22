@@ -14,21 +14,25 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Phase 3 batch 1 (board #206): the Bloom, Glow, Frost, Gale and Thunder Bees, their combs and items, and the Frost
+ * Phase 3 batch 1 (board #206): the Bloom, Glow, Rime (then called Frost), Gale and Thunder Bees, their combs and items, and the Frost
  * Bloom; and the Moonsilver Bee (with Storage and Industry). The data for each species (genes, flower, job, comb outputs) is written by tools/mb_species.py.
  */
 public final class SpeciesItems {
     public static final RegistryObject<EntityType<MysticalBee>> BLOOM_BEE = MBEntities.bee("bloom_bee");
     public static final RegistryObject<EntityType<MysticalBee>> GLOW_BEE = MBEntities.bee("glow_bee");
-    public static final RegistryObject<EntityType<MysticalBee>> FROST_BEE = MBEntities.bee("frost_bee");
+    /** Batch 1's wild snowy bee, renamed in batch 3 (owner, 22 Dec: "swap the Rime bee with the frost bee"). */
+    public static final RegistryObject<EntityType<MysticalBee>> RIME_BEE = MBEntities.bee("rime_bee");
     public static final RegistryObject<EntityType<MysticalBee>> GALE_BEE = MBEntities.bee("gale_bee");
     public static final RegistryObject<EntityType<MysticalBee>> THUNDER_BEE = MBEntities.bee("thunder_bee");
     // batch 2 (owner, 22 Dec): Nether and dark bees
     public static final RegistryObject<EntityType<MysticalBee>> CINDER_BEE = MBEntities.bee("cinder_bee", true);
-    /** Only from Cinder Bees whose hive is near lava (owner, 22 Dec: "Lava only"); see MysticalBee.lavaTrip. */
+    /** Only from Cinder Bees whose hive is near lava (owner, 22 Dec: "Lava only"); see MysticalBee.madeTrip. */
     public static final RegistryObject<EntityType<MysticalBee>> EMBER_BEE = MBEntities.bee("ember_bee", true);
     public static final RegistryObject<EntityType<MysticalBee>> GRAVE_BEE = MBEntities.bee("grave_bee", true);
     public static final RegistryObject<EntityType<MysticalBee>> ECHO_BEE = MBEntities.bee("echo_bee");
+    // batch 3 (owner, 22 Dec)
+    /** Only from Rime Bees kept in a bitterly cold place (breeding/FrostMaking); gives the Frost set's Frost Essence. */
+    public static final RegistryObject<EntityType<MysticalBee>> FROST_BEE = MBEntities.bee("frost_bee");
     /** Bred from a Gale Bee and Productive Bees' Iron Bee; only with Storage and Industry (Main's request, owner 21 Dec). */
     public static final RegistryObject<EntityType<MysticalBee>> MOONSILVER_BEE = MBEntities.bee("moonsilver_bee");
     /** The mod the Moonsilver Bee needs: its flower is that mod's Moonsilver Ore and its comb gives that mod's nuggets. */
@@ -49,7 +53,8 @@ public final class SpeciesItems {
 
     public static final RegistryObject<Item> BLOOM_COMB = comb("bloom_comb", 0xf7b8cc, 0x7cc261);
     public static final RegistryObject<Item> GLOW_COMB = comb("glow_comb", 0x8fe8d6, 0xfff0a0);
-    public static final RegistryObject<Item> FROST_COMB = comb("frost_comb", 0xe2f3ff, 0x4b80c5);
+    public static final RegistryObject<Item> RIME_COMB = comb("rime_comb", 0xe2f3ff, 0x4b80c5);
+    public static final RegistryObject<Item> FROST_COMB = comb("frost_comb", 0x74ccf4, 0xffffff);
     public static final RegistryObject<Item> GALE_COMB = comb("gale_comb", 0xd9dee5, 0xffffff);
     public static final RegistryObject<Item> THUNDER_COMB = comb("thunder_comb", 0x6a7286, 0xffd93f);
     public static final RegistryObject<Item> CINDER_COMB = comb("cinder_comb", 0xa89a91, 0xf47c2c);
@@ -61,7 +66,8 @@ public final class SpeciesItems {
     public static final RegistryObject<Item> VERDANT_POLLEN = MysticalBees.ITEMS.register("verdant_pollen",
             () -> new VerdantPollenItem(new Item.Properties()));
     public static final RegistryObject<Item> GLOW_WAX = tip("glow_wax");
-    public static final RegistryObject<Item> FROST_POLLEN = tip("frost_pollen");
+    public static final RegistryObject<Item> RIME_POLLEN = tip("rime_pollen");
+    public static final RegistryObject<Item> FROST_ESSENCE = tip("frost_essence");
     public static final RegistryObject<Item> STORM_POLLEN = tip("storm_pollen");
     public static final RegistryObject<Item> STORM_ESSENCE = tip("storm_essence");
 
@@ -114,7 +120,7 @@ public final class SpeciesItems {
                 BlockBehaviour.Properties.copy(Blocks.POTTED_POPPY).lightLevel(st -> plant.get().defaultBlockState().getLightEmission())));
     }
 
-    /** Grows wild only in frozen biomes; the Frost Bee's home flower (owner, 20 Dec). */
+    /** Grows wild only in frozen biomes; the Rime and Frost Bees' home flower (owner, 20 and 22 Dec). */
     public static final RegistryObject<Block> FROST_BLOOM = MysticalBees.BLOCKS.register("frost_bloom", FrostBloomBlock::new);
     public static final RegistryObject<Block> POTTED_FROST_BLOOM = MysticalBees.BLOCKS.register("potted_frost_bloom",
             () -> new net.minecraft.world.level.block.FlowerPotBlock(() -> (net.minecraft.world.level.block.FlowerPotBlock) Blocks.FLOWER_POT,
@@ -125,7 +131,8 @@ public final class SpeciesItems {
     static {
         egg("bloom_bee", BLOOM_BEE, 0xf7b0c4, 0x569649);
         egg("glow_bee", GLOW_BEE, 0x2f766b, 0xe2fff8);   // spots deepened (owner, 22 Dec)
-        egg("frost_bee", FROST_BEE, 0xd1eafb, 0x3461a0);
+        egg("rime_bee", RIME_BEE, 0xd1eafb, 0x3461a0);
+        egg("frost_bee", FROST_BEE, 0x74ccf4, 0x1c5889);
         egg("gale_bee", GALE_BEE, 0xdfe3e8, 0x5c6470);   // spots deepened (owner, 22 Dec)
         egg("thunder_bee", THUNDER_BEE, 0x565e70, 0xffd93f);
         egg("cinder_bee", CINDER_BEE, 0x8e7f77, 0xf47c2c);

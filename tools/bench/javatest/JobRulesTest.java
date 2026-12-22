@@ -66,6 +66,19 @@ public class JobRulesTest {
                 JobRules.band(0.0f, 70) == Band.COLD && JobRules.band(0.8f, 70) == Band.MILD && JobRules.band(2.0f, 70) == Band.HOT);
         check("high mountains count as cold whatever the biome", JobRules.band(1.0f, JobRules.MOUNTAIN_Y) == Band.COLD
                 && JobRules.band(1.0f, JobRules.MOUNTAIN_Y - 1) == Band.MILD);
+        // batch 3: Frost Bees made from Rime Bees, and the Frost Bee's frost guard (owner, 22 Dec)
+        check("a Rime Bee in the right biome turns about 1 time in 20, and always by its tenth trip home",
+                JobRules.frostChanges(1, true, false, 0.04) && !JobRules.frostChanges(1, true, false, 0.06)
+                        && JobRules.frostChanges(JobRules.FROST_SURE_AT, true, false, 0.99) && !JobRules.frostChanges(9, true, false, 0.99));
+        check("a Rime Bee outside the listed biomes, or in a wild nest, never turns",
+                !JobRules.frostChanges(JobRules.FROST_SURE_AT, false, false, 0.0) && !JobRules.frostChanges(JobRules.FROST_SURE_AT, true, true, 0.0));
+        check("frost guard slows only hostile mobs within 6 blocks of the hive, never protected ones",
+                JobRules.frostGuardSlows(true, false, 6 * 6) && !JobRules.frostGuardSlows(true, false, 6 * 6 + 1)
+                        && !JobRules.frostGuardSlows(false, false, 1) && !JobRules.frostGuardSlows(true, true, 1));
+        check("frost guard's slow is Slowness II for 3 seconds, renewed every 2 seconds",
+                JobRules.FROST_GUARD_AMPLIFIER == 1 && JobRules.FROST_GUARD_TICKS == 60 && JobRules.FROST_GUARD_EVERY == 40);
+        check("an uneasy, eased or content bee's hive times still hold, and Unhappy is a quarter speed",
+                JobRules.timeInHive(2400, "none", false, Comfort.UNHAPPY) == 9600);
         // lightning
         check("a strike with no Gale hive in 8 blocks changes nothing", !JobRules.lightningChanges(0, false, 0.0));
         check("one in four tries changes a bee", JobRules.lightningChanges(0, true, 0.24) && !JobRules.lightningChanges(0, true, 0.25));

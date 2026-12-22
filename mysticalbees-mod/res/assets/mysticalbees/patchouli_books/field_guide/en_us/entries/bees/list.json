@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Productive Bees has bees for most resources, but some Mystical Agriculture crops had none. This mod adds $(bold)37 bees$(): one for each of those crops, the four cultivar bees, eight wild bees ($(l:mysticalbees:bees/meadow)Meadow$(/l), $(l:mysticalbees:bees/bloom)Bloom$(/l), $(l:mysticalbees:bees/glow)Glow$(/l), $(l:mysticalbees:bees/frost)Frost$(/l), $(l:mysticalbees:bees/gale)Gale$(/l), $(l:mysticalbees:bees/cinder)Cinder$(/l), $(l:mysticalbees:bees/grave)Grave$(/l) and $(l:mysticalbees:bees/echo)Echo$(/l)), the $(l:mysticalbees:bees/thunder)Thunder Bee$(/l) and the $(l:mysticalbees:bees/ember)Ember Bee$(/l).$(br2)Each crop bee $(bold)matches$() the crop it's named after.",
+   "text": "Productive Bees has bees for most resources, but some Mystical Agriculture crops had none. This mod adds $(bold)37 bees$(): one for each of those crops, the four cultivar bees, eight wild bees ($(l:mysticalbees:bees/meadow)Meadow$(/l), $(l:mysticalbees:bees/bloom)Bloom$(/l), $(l:mysticalbees:bees/glow)Glow$(/l), $(l:mysticalbees:bees/rime)Rime$(/l), $(l:mysticalbees:bees/gale)Gale$(/l), $(l:mysticalbees:bees/cinder)Cinder$(/l), $(l:mysticalbees:bees/grave)Grave$(/l) and $(l:mysticalbees:bees/echo)Echo$(/l)), the $(l:mysticalbees:bees/thunder)Thunder Bee$(/l) and the $(l:mysticalbees:bees/ember)Ember Bee$(/l).$(br2)Each crop bee $(bold)matches$() the crop it's named after.",
    "title": "37 New Bees"
   },
   {

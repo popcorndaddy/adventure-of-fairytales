@@ -1,19 +1,19 @@
 {
   "climate": "cold",
   "flower": "mysticalbees:flowers/frost",
-  "primary_color": "#d6f1ff",
-  "secondary_color": "#3f6fa3",
+  "primary_color": "#a7e6ff",
+  "secondary_color": "#1c5889",
   "genes": {
-    "weather_tolerance": 1,
-    "endurance": 1,
-    "temper": 1
+    "weather_tolerance": 2,
+    "endurance": 2,
+    "temper": 1,
+    "productivity": 1
   },
-  "job": "powder_snow",
-  "tend_radius": 2,
+  "job": "frost_guard",
+  "tend_radius": 6,
   "comb": "mysticalbees:frost_comb",
   "flower_blocks": [
-    "minecraft:ice",
     "minecraft:packed_ice",
-    "minecraft:snow_block"
+    "minecraft:blue_ice"
   ]
 }

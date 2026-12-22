@@ -14,10 +14,6 @@
       "required": false
     },
     {
-      "id": "mysticalbees:frost_nest",
-      "required": false
-    },
-    {
       "id": "mysticalbees:gale_nest",
       "required": false
     },
@@ -31,6 +27,10 @@
     },
     {
       "id": "mysticalbees:echo_nest",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:rime_nest",
       "required": false
     }
   ]

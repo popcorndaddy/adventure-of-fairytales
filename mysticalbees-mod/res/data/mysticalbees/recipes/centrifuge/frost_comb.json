@@ -6,22 +6,20 @@
   "outputs": [
     {
       "item": {
-        "item": "minecraft:snowball"
-      },
-      "min": 2,
-      "max": 4
+        "item": "minecraft:blue_ice"
+      }
     },
     {
       "item": {
-        "item": "minecraft:packed_ice"
+        "item": "mysticalbees:frost_essence"
       },
-      "chance": 30
+      "chance": 20
     },
     {
       "item": {
-        "item": "mysticalbees:frost_pollen"
+        "item": "irons_spellbooks:permafrost_shard"
       },
-      "chance": 25
+      "chance": 10
     },
     {
       "item": {
@@ -33,6 +31,12 @@
         "fluid": "productivebees:honey"
       },
       "amount": 100
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "irons_spellbooks"
     }
   ]
 }

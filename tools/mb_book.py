@@ -327,7 +327,7 @@ entry("bees", "list", "About the New Bees", 'productivebees:spawn_egg_configurab
     text("Productive Bees has bees for most resources, but some Mystical Agriculture crops had none. "
          "This mod adds $(bold)37 bees$(): one for each of those crops, the four cultivar bees, eight wild bees ("
          + L("bees/meadow", "Meadow") + ", " + L("bees/bloom", "Bloom") + ", " + L("bees/glow", "Glow") + ", "
-         + L("bees/frost", "Frost") + ", " + L("bees/gale", "Gale") + ", " + L("bees/cinder", "Cinder") + ", "
+         + L("bees/rime", "Rime") + ", " + L("bees/gale", "Gale") + ", " + L("bees/cinder", "Cinder") + ", "
          + L("bees/grave", "Grave") + " and " + L("bees/echo", "Echo") + "), the " + L("bees/thunder", "Thunder Bee")
          + " and the " + L("bees/ember", "Ember Bee") + ".$(br2)Each crop bee $(bold)matches$() the crop it's named after.", "37 New Bees"),
     text("$(li)The eight wild bees live in nests in the world. The Thunder Bee comes from lightning and the Ember Bee from lava. "
@@ -386,7 +386,7 @@ entry("bees", "climate", "Climate", "minecraft:snowball", 5, [
          "$(li)Cold: ice, packed ice, blue ice, snow block or powder snow$(li)Hot: a lit campfire or a magma block"
          "$(li)Mild: moss$(br2)Each bee looks for its own climate, so one hive can have ice and a campfire.", "Climate Blocks"),
     text("Look at a bee with Jade to see whether it's comfortable and, if not, why."
-         "$(li)Cold: Frost, Gale and Thunder Bees$(li)Mild: Meadow, Bloom, Glow and Echo Bees"
+         "$(li)Cold: Rime, Frost, Gale and Thunder Bees$(li)Mild: Meadow, Bloom, Glow and Echo Bees"
          "$(li)Hot: Cinder and Ember Bees$(li)Anywhere: Grave Bees, which are undead", "Which Bee Likes What"),
 ])
 entry("bees", "bloom", "Bloom Bee", MB + "bloom_bee_spawn_egg", 6, [
@@ -411,19 +411,33 @@ entry("bees", "glow", "Glow Bee", MB + "glow_bee_spawn_egg", 7, [
                "sac now and then, and Glow Wax, plus honey."),
     craft("candles_from_glow_wax", "Glow Wax counts as wax in any recipe that takes wax. With string it makes two candles."),
 ])
-entry("bees", "frost", "Frost Bee", MB + "frost_bee_spawn_egg", 8, [
-    bee_page("frost_bee", "Frost Bee", "A wild bee from snowy slopes, ice spikes and frozen peaks. Its flowers are the Frost Bloom, "
+entry("bees", "rime", "Rime Bee", MB + "rime_bee_spawn_egg", 8, [
+    bee_page("rime_bee", "Rime Bee", "A wild bee from snowy slopes, ice spikes and frozen peaks. Its flowers are the Frost Bloom, "
              "ice, packed ice and snow blocks. It doesn't mind rain or snow."),
-    spot(MB + "frost_nest", "Sits on snow or ice in those biomes, with 2 or 3 bees inside. " + NEST_NOTE, "Frost Nest", link=False),
+    spot(MB + "rime_nest", "Sits on snow or ice in those biomes, with 2 or 3 bees inside. " + NEST_NOTE, "Rime Nest", link=False),
     spot(MB + "frost_bloom", "Grows wild only in snowy and frozen biomes. It takes root on snow and ice as well as grass and dirt, "
          "and fits in a flower pot.", "Frost Bloom", link=False),
-    text("Put a cauldron right beside or under a Frost Bee's hive and the bees fill it with powder snow, one level at a time. "
+    text("Put a cauldron right beside or under a Rime Bee's hive and the bees fill it with powder snow, one level at a time. "
          "They leave a cauldron of water or lava alone.", "Its Job"),
-    centrifuge("Frost Comb", MB + "frost_comb", MB + "frost_pollen", "2 to 4 snowballs, packed ice about 1 time in 3, and Frost "
+    centrifuge("Rime Comb", MB + "rime_comb", MB + "rime_pollen", "2 to 4 snowballs, packed ice about 1 time in 3, and Rime "
                "Pollen about 1 time in 4, plus honey and wax."),
-    spot(MB + "frost_pollen", "With Ars Nouveau it makes Water Essence; with Iron's Spells it counts toward ice runes.",
-         "Frost Pollen", link=False),
-    text("Some say one Frost Bee in hundreds wears a red scarf and leaves frost wherever it flies.", "A Rumour"),
+    spot(MB + "rime_pollen", "With Ars Nouveau it makes Water Essence; with Iron's Spells it counts toward ice runes.",
+         "Rime Pollen", link=False),
+    text("Keep Rime Bees in a hive somewhere bitterly cold, and one may come back as a " + L("bees/frost", "Frost Bee") + ".",
+         "Something Colder"),
+    text("Some say one Rime Bee in a thousand wears a crown of ice and a frost cape.", "A Rumour"),
+])
+entry("bees", "frost", "Frost Bee", MB + "frost_bee_spawn_egg", 8, [
+    bee_page("frost_bee", "Frost Bee", "Never found wild. A Rime Bee kept in a hive in the Twilight Forest's snowy forest or "
+             "glacier, or in Aquamirae's Ice Maze, may come back as a Frost Bee, about 1 trip in 20 and always by its tenth. "
+             "It keeps its genes and name. Its flowers are the Frost Bloom, packed ice and blue ice."),
+    text("Hostile mobs that come within 6 blocks of a Frost Bee's hive are slowed (Slowness II) while they stay near. It "
+         "never slows players, pets or villagers.", "Its Job"),
+    centrifuge("Frost Comb", MB + "frost_comb", MB + "frost_essence", "A block of blue ice, Frost Essence about 1 time in 5, "
+               "and with Iron's Spells a Permafrost Shard about 1 time in 10, plus honey and wax."),
+    spot(MB + "frost_essence", "With Iron's Spells it counts toward ice runes and ice upgrades.", "Frost Essence", link=False),
+    text("Some say a Rime Bee with a crown of ice becomes one in a red scarf when it turns, and that he leaves frost "
+         "wherever he flies.", "A Rumour"),
 ])
 entry("bees", "gale", "Gale Bee", MB + "gale_bee_spawn_egg", 9, [
     bee_page("gale_bee", "Gale Bee", "A wild bee from windswept hills and stony peaks. Its only flower is the Stormbloom. It works "
@@ -613,7 +627,7 @@ entry("reference", "numbers", "All the Numbers", "minecraft:clock", 0, [
     text("$(li)Armor: 12 dmg, 5 blocks, 6 s$(li)Sword/bow: 12 dmg, 4 blocks, 3 s", "Stormforged"),
     text("$(li)Tending reach: 6 blocks each side, 4 down, 2 up$(li)Nest: 2 or 3 bees, room for 3$(li)Nests: 1 try per 12 chunks$(li)New bee in an emptied nest: 20 min (24000 ticks)"
          "$(li)Wild Pollen from a Meadow Comb: 25%", "Meadow Bee"),
-    text("$(li)Bloom, Gale and Frost nests: 1 try per 16, 12 and 12 chunks$(li)Glow nests: 1 try per 8 chunks$(li)Thunder Bee from "
+    text("$(li)Bloom, Gale and Rime nests: 1 try per 16, 12 and 12 chunks$(li)Glow nests: 1 try per 8 chunks$(li)Thunder Bee from "
          "lightning: 25%, sure by the 5th strike, 8 blocks$(li)Storm guard: 8 blocks, 6 damage, 5 s$(li)Uneasy bees: half speed", "Wild Bees"),
     text("Every number here can be changed in $(item)config/mysticalbees-common.toml$(). The book keeps the default values.", "Changing Them"),
 ])
