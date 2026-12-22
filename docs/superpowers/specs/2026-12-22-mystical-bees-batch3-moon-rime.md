@@ -165,3 +165,9 @@ genes) with a deeper version. **Answer (22 Dec): "Keep, deeper form".**
    takes off (crouch first), darts between a few points with hovers, then eases in and lands where it started. Owner:
    **"swarm looks right"**.
 7. Rare look-alikes for Moon and Rime, if the owner wants more.
+   **Answer (22 Dec):** of Moon Rabbit, Sleepyhead and Snow Queen: **"Sleepyhead"** (Moon Bee: a night-blue nightcap
+   with a pom-pom, eyes closed, a small Zz now and then while it rests). Then: "jack frost should be for the frost bee,
+   you can make the rime bee like the snow queen": Jack Frost moves to the made Frost Bee (a chance when one is made),
+   and the wild Rime Bee gets the **Snow Queen** (ice crown, frost cape). Asked whether a Snow Queen becomes Jack Frost
+   when made into a Frost Bee, as a Prometheus becomes the Phoenix: **"Yes, becomes Jack Frost"**. Both get the
+   STRONGER bonus like the other look-alikes and their own odds line in the config; art previewed before building.
