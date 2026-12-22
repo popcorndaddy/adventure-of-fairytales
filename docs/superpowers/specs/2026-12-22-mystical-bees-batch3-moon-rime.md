@@ -138,4 +138,5 @@ genes) with a deeper version. **Answer (22 Dec): "Keep, deeper form".**
 6. Looks: bees, combs, items, the Moonpetal, the Moon Nest, swarms; previewed before anything goes in.
    **Moon Bee (22 Dec):** three looks and a mix shown (`batch3_bee_art.py`); owner: "i still think im going to stick
    with C": moonbeam body (pale silver-lilac), deep amethyst stripes, a gold crescent on its back.
+   **Frost Bee (22 Dec):** vivid glacier blue body, white rime stripes, a frost crystal on its back: "Looks right".
 7. Rare look-alikes for Moon and Rime, if the owner wants more.
