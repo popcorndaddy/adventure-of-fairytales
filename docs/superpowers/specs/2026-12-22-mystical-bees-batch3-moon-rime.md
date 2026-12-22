@@ -9,6 +9,10 @@
 
 ## Rules that carry over
 
+- Owner, 22 Dec: "this mod is not only an extension for productive bees but an extension and perfect blend for
+  productive bees and mystical agriculture as well as some other mods, but mostly mystical agg." Every part of this
+  batch should tie Productive Bees and Mystical Agriculture together where it can.
+
 - Productive Bees' model, renderer, movement and spawn egg design; our own colours, clearly apart from vanilla's and
   from our other bees (the Meadow Bee is lavender, the Moonsilver Bee indigo and silver); default bee sounds.
 - Combs on Productive Bees' comb texture, tinted; pollen on our pollen shape; every item has a real use in other mods
