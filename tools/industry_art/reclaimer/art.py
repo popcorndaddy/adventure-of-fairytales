@@ -1,25 +1,31 @@
-"""The Reclaimer's hand-drawn 32x32 atlas (owner approved the look and motion, 21 Dec 20:23). Assembler palette
-(assembler_medieval/textures.py) plus three grindstone greys studied from vanilla's grindstone. Iron follows vanilla's anvil:
-soft value bands, worn lighter on the striking face, edges a darker shade of iron, never black.
-python3 art.py <assets/aof_industry> writes textures/block/reclaimer.png"""
+"""The Reclaimer's hand-drawn 32x32 atlas, second pass (owner, 21 Dec 20:27: the first looked flat). Studied against vanilla's
+anvil, grindstone and lectern: every face is drawn to its own size with a bevel (a lighter top and left edge, a darker bottom
+and right edge, never black), parts contrast with each other (stone plinth, iron anvil, brass trim, pale grindstone), the
+anvil's striking face is polished lighter with lengthwise wear and a few dents. Assembler palette plus two polished-iron
+highlights and three grindstone greys from vanilla's grindstone.   python3 art.py <assets/aof_industry>"""
 import sys, os, importlib.util
 from PIL import Image
 H = os.path.dirname(os.path.abspath(__file__))
 sp = importlib.util.spec_from_file_location('md', H + '/../assembler_medieval/textures.py'); MD = importlib.util.module_from_spec(sp); sp.loader.exec_module(MD)
-st = importlib.util.spec_from_file_location('st', H + '/../sorting_station/station.py'); ST = importlib.util.module_from_spec(st); st.loader.exec_module(ST)
-PAL = dict(MD.PAL); PAL.update({'W': 'BABAB6', 'X': '9C9C98', 'Y': '7E7E7A'})
+PAL = dict(MD.PAL); PAL.update({'f': '858090', 'F': 'A39EAC', 'W': 'C2C2BE', 'X': 'A0A09C', 'Y': '7E7E7A'})
 R = {
-    'stone': (0, 0, ST.R['stone'][2]),                       # the Sorting Station's dressed stone: the same workshop
-    'anvil': (16, 0, ["eedeeeedeeeeedee", "ddcdddddcddddcdd", "ccbccccccbcccccc"]),
-    'anvil_top': (16, 3, ["dddddddddddddddd", "deeeeeeedeeeeeed", "deeedeeeeeeeeeed", "deeeeeeeeeedeeed", "deeeeeeeeeeeeeed",
-                          "dedeeeeeeeeeeeed", "deeeeeeeeeeeeded", "deeeeedeeeeeeeed", "deeeeeeeeeeeeeed", "deeeeeeeedeeeeed",
-                          "deeeeeeeeeeeeeed", "cddddddddddddddc"]),
-    'head': (16, 15, ["edde", "dccd", "dcdd", "dccd", "ddcd", "cddc"]),
-    'rune': (20, 15, ["AqqpqrqqA", "prsrtrsrp", "AqqpqrqqA"]),
-    'brass': (0, 16, ["JJJI", "JIIH", "JIIH", "IHHH"]),
-    'copper': (4, 16, ["URRS", "RRRS", "RRSS", "SSST"]),
-    'grind': (8, 16, ["WWXW", "WXXX", "XXYX", "XYYY"]),
-    'wood': (0, 20, ["NMNNMNNMNNMN", "LMLLMLLLMLLM"]),
+    'plinth_top': (0, 0, ["EEEEEEEEEEEEED", "EDDDDDDBDDDDDC", "EDDCDDDBDDDDDC", "EDDDDDDBDDCDDC", "EDDDDDDBDDDDDC", "EDCDDDDBDDDDDC",
+                          "EDDDDDDBDDDDDC", "EBBBBBBBBBBBBC", "EDDDDDDBDDDDDC", "EDDDDCDBDDDDDC", "EDDDDDDBDDDCDC", "EDDDDDDBDDDDDC",
+                          "EDDCDDDBDDDDDC", "DCCCCCCCCCCCCC"]),
+    'top_face': (14, 0, ["eeeeeeeeeeee", "effffffffffd", "effffffffffd", "efffffeffffd", "eFFFFFFFFFFd", "eFFFFFFFFFFd", "effffffffffd", "effefffffffd", "effffffffffd", "effffffffefd", "effffffffffd", "dddddddddddd"]),   # polished: a calm lighter band down its length, two dents
+    'neck': (26, 0, ["cccccb", "eddddc", "edddcc", "eddddc"]),
+    'neck_front': (26, 4, ["ccccc", "epqpc", "eqsqc", "epqpc"]),
+    'hammer_side': (26, 8, ["edc", "fdc", "edc", "dcc"]),
+    'hammer_end': (29, 8, ["FFf", "Ffe", "fee"]),
+    'brass': (29, 11, ["JJI", "JIH", "JIH", "IHH"]),
+    'plinth_side': (0, 14, ["EEEEDEEEEEEDEE", "DDCDDDDDCDDDDD", "CCCBCCCCCCBCCC"]),
+    'top_side': (14, 12, ["FFfFFFFFFfFF", "eeeeeefeeeee", "deeddeeeedde", "cccccbcccccc"]),
+    'foot_side': (0, 17, ["JJIJJJJIJJ", "dcddcdddcd"]),
+    'foot_top': (0, 19, ["eeeeeeeeee"] + ["eddddddddc"] * 8 + ["dccccccccc"]),
+    'wheel_face': (10, 17, ["YWWWWY", "WXXXXW", "WXHHXW", "WXHHXW", "WXXXXW", "YWWWWY"]),
+    'wheel_edge': (16, 16, ["WX", "XX", "XW", "WX", "XX", "XY"]),
+    'handle': (18, 16, ["NMNNMNMN"]),
+    'wrap': (18, 17, ["OoO"]),
 }
 def rgb(c): return tuple(int(PAL[c][i:i + 2], 16) for i in (0, 2, 4))
 def build():
@@ -33,10 +39,9 @@ def build():
     return im
 def region(n): x0, y0, rows = R[n]; return x0, y0, len(rows[0]), len(rows)
 def uvs(name, face, lo, hi):
-    """One pixel per model unit, never stretched; a face takes the patch of its region it needs."""
+    """The face takes its region from the top-left, one pixel per unit; a face bigger than its region is never stretched past it."""
     d = [hi[i] - lo[i] for i in range(3)]
     w, h = {'north': (d[0], d[1]), 'south': (d[0], d[1]), 'east': (d[2], d[1]), 'west': (d[2], d[1]), 'up': (d[0], d[2]), 'down': (d[0], d[2])}[face]
-    x0, y0, rw, rh = region(name); w, h = max(1, min(rw, round(w))), max(1, min(rh, round(h)))
-    ox = int(abs(lo[0]) + abs(lo[2])) % (rw - w + 1); oy = int(abs(lo[1])) % (rh - h + 1)
-    return [(x0 + ox) / 2, (y0 + oy) / 2, (x0 + ox + w) / 2, (y0 + oy + h) / 2]
+    x0, y0, rw, rh = region(name); w, h = min(rw, w), min(rh, h)
+    return [x0 / 2, y0 / 2, (x0 + w) / 2, (y0 + h) / 2]
 if __name__ == "__main__": build().save(f"{sys.argv[1]}/textures/block/reclaimer.png")

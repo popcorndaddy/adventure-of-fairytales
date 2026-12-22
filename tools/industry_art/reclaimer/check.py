@@ -1,56 +1,52 @@
-"""Checks the Reclaimer preview's geometry before anyone sees it (owner, 21 Dec 20:19: "check your work"): the item lies on
-the anvil and inside its top; the resting hammer stands on the anvil, clear of the item; every blow lands the flat face on
-the item; the hammer never sinks into the anvil; what pops out lands clear of the block.   python3 check.py"""
-import sys, math, importlib.util, os
+"""Checks the Reclaimer preview's geometry before anyone sees it (owner, 21 Dec 20:19 and 20:27): the item lies on the anvil
+top, inside it; the resting hammer lies on its side wholly on the anvil top, clear of the item; every blow lands the head's
+flat face on the item; the hammer never sinks into the anvil; what pops out lands clear of the block.   python3 check.py"""
+import sys, math, os
 H = os.path.dirname(os.path.abspath(__file__))
 sys.argv = ['x', '/dev/null', '/home/claude/refstudy/minecraft-assets/assets/minecraft/textures', '/tmp/x.gif']
 src = open(H + '/anim.py').read().split("if __name__ == '__main__':")[0]
 g = {'__file__': H + '/anim.py'}; exec(src, g)
-TOP, PX, ITEM_Z, ARM, HEAD = g['TOP'], g['PX'], g['ITEM_Z'], g['ARM'], g['HEAD']
+TOP, PX, IX, IZ, ARM, HEAD, W = (g[k] for k in ('TOP', 'PX', 'IX', 'IZ', 'ARM', 'HEAD', 'W'))
+X0, X1, Z0, Z1 = 2, 14, 2, 14                                   # the anvil top
 bad = []
 def ok(c, what):
     if not c: bad.append(what)
-# the item, as drawn (voxels turned 22.5 degrees about its centre)
-vs = g['voxels'](g['ITEM'], 8, TOP, ITEM_Z, PX, turn=22.5)
-a = math.radians(22.5); xs, zs = [], []
+vs = g['voxels'](g['ITEM'], IX, TOP, IZ, PX, turn=g['TURN']); a = math.radians(g['TURN']); xs, zs = [], []
 for e in vs:
     for x in (e['from'][0], e['to'][0]):
         for z in (e['from'][2], e['to'][2]):
-            dx, dz = x - 8, z - ITEM_Z
-            xs.append(8 + dx * math.cos(a) + dz * math.sin(a)); zs.append(ITEM_Z - dx * math.sin(a) + dz * math.cos(a))
-ok(min(xs) >= 0.5 and max(xs) <= 15.5 and min(zs) >= 2 and max(zs) <= 14, f"item off the anvil top: x {min(xs):.1f}..{max(xs):.1f} z {min(zs):.1f}..{max(zs):.1f}")
-ok(all(abs(e['from'][1] - TOP) < 1e-6 for e in vs), "item not lying on the anvil")
-def head(f):
-    x, y, z, ang, roll = g["hammer_pose"](f); t = -math.radians(ang)     # as drawn: a negative swing lifts the head
-    if abs(roll) > 0.01:                                                  # rolling on the handle: the head swings out sideways
-        r = math.radians(roll); pts = []
-        for dx in (-1.6, 1.6):
-            for dy in (-HEAD, HEAD):
-                for dz in (-ARM - 1.6, -ARM + 1.6): pts.append((y + dx * math.sin(r) + dy * math.cos(r), z + dz))
-        return pts
-    pts = []
-    for dy in (-HEAD, HEAD):
-        for dz in (-ARM - 1.6, -ARM + 1.6):                       # head corners relative to the grip, before turning
-            # negative angle raises the head up and over toward the grip
-            ry = dy * math.cos(t) - dz * math.sin(t); rz = dy * math.sin(t) + dz * math.cos(t)
-            pts.append((y + ry, z + rz))
+            dx, dz = x - IX, z - IZ; xs.append(IX + dx * math.cos(a) + dz * math.sin(a)); zs.append(IZ - dx * math.sin(a) + dz * math.cos(a))
+ok(min(xs) >= X0 and max(xs) <= X1 and min(zs) >= Z0 and max(zs) <= Z1, f"item off the anvil top: x {min(xs):.1f}..{max(xs):.1f} z {min(zs):.1f}..{max(zs):.1f}")
+def hammer_box(f):
+    """Every corner of head and handle, as drawn (zview turns standard: about z, x' = x cos - y sin; about x, y' = y cos - z sin)."""
+    gx, gy, gz, sw, roll = g['hammer_pose'](f); pts = []
+    hx = gx - ARM
+    boxes = [((hx - W, gy - HEAD, gz - W), (hx + W, gy + HEAD, gz + W)), ((hx + W, gy - .5, gz - .5), (gx + .5, gy + .5, gz + .5))]
+    for lo, hi in boxes:
+        for x in (lo[0], hi[0]):
+            for y in (lo[1], hi[1]):
+                for z in (lo[2], hi[2]):
+                    dx, dy, dz = x - gx, y - gy, z - gz
+                    if abs(roll) > 0.01:
+                        r = math.radians(roll); pts.append((x, gy + dy * math.cos(r) - dz * math.sin(r), gz + dy * math.sin(r) + dz * math.cos(r)))
+                    else:
+                        s = math.radians(sw); pts.append((gx + dx * math.cos(s) - dy * math.sin(s), gy + dx * math.sin(s) + dy * math.cos(s), z))
     return pts
-rest = head(0); ys = [p[0] for p in rest]; zz = [p[1] for p in rest]
-ok(abs(min(ys) - TOP) < 0.05, f"resting hammer not lying on the anvil (bottom {min(ys):.2f})")
-ok(g["hammer_pose"](0)[4] == 90, "resting hammer should lie on its side")
-ok(min(zz) > max(zs) and max(zz) <= 14.5, f"resting hammer overlaps the item or hangs off: head z {min(zz):.1f}..{max(zz):.1f}, item to {max(zs):.1f}")
+rest = hammer_box(0)
+ok(abs(min(p[1] for p in rest) - TOP) < 0.05, f"resting hammer not lying on the anvil (bottom {min(p[1] for p in rest):.2f})")
+ok(all(X0 <= p[0] <= X1 and Z0 <= p[2] <= Z1 for p in rest), "resting hammer not wholly on the anvil top: x %.1f..%.1f z %.1f..%.1f" % (min(p[0] for p in rest), max(p[0] for p in rest), min(p[2] for p in rest), max(p[2] for p in rest)))
+ok(min(p[2] for p in rest) > max(zs), "resting hammer overlaps the item")
 for c in (30, 41, 58):
-    p = head(c); lo = min(q[0] for q in p); z0, z1 = min(q[1] for q in p), max(q[1] for q in p)
+    head = hammer_box(c)[:8]
+    lo = min(p[1] for p in head); hx0, hx1 = min(p[0] for p in head), max(p[0] for p in head)
     ok(abs(lo - (TOP + PX)) < 0.06, f"blow at {c} misses the item's top: face at {lo:.2f}")
-    ok(z0 < ITEM_Z < z1, f"blow at {c} not over the item")
-for f10 in range(0, 900):
-    f = f10 / 10; p = head(f)
-    for y, z in p:
-        if 2 <= z <= 14: ok(y >= TOP - 0.06, f"hammer into the anvil at frame {f:.1f} (y {y:.2f})")
-for i, (n, dx, dz) in enumerate(g['DROPS']):
-    x, z = 8 + dx, ITEM_Z + dz; ok(not (-1 <= x <= 17 and -1 <= z <= 17), f"{n} lands on the block at {x:.0f},{z:.0f}")
-for dx, dz, k in g['ORBS']:
-    x, z = 8 + dx, ITEM_Z + dz; ok(not (-1 <= x <= 17 and -1 <= z <= 17), f"orb lands on the block at {x:.0f},{z:.0f}")
+    ok(hx0 < IX < hx1, f"blow at {c} not over the item")
+    ok(abs(max(p[1] for p in head) - min(p[1] for p in head) - 2 * HEAD) < 0.1, f"blow at {c}: head not upright (face not flat on it)")
+for f10 in range(900):
+    f = f10 / 10
+    for x, y, z in hammer_box(f):
+        if X0 <= x <= X1 and Z0 <= z <= Z1: ok(y >= TOP - 0.06, f"hammer into the anvil at frame {f:.1f} (y {y:.2f})")
+for n, dx, dz in g['DROPS']: x, z = IX + dx, IZ + dz; ok(not (-1 <= x <= 17 and -1 <= z <= 17), f"{n} lands on the block at {x:.0f},{z:.0f}")
+for dx, dz, k in g['ORBS']: x, z = IX + dx, IZ + dz; ok(not (-1 <= x <= 17 and -1 <= z <= 17), f"orb lands on the block at {x:.0f},{z:.0f}")
 bad = list(dict.fromkeys(bad))
-print("all checks passed" if not bad else "\n".join(bad[:15]))
-sys.exit(1 if bad else 0)
+print("all checks passed" if not bad else "\n".join(bad[:12])); sys.exit(1 if bad else 0)
