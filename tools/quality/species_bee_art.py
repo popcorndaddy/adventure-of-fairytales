@@ -62,10 +62,31 @@ SPECIES = {
                    "b": "#f7faff", "n": "#d8e0f5", "k": "#b7c4e5", "X": "#8e9ecd",
                    "w": "#f7faff", "f": "#e6ecf9", "s": "#c9d3ee", "d": "#a3b0d6",
                    "e": "#0d0e1f", "i": "#d8e0f5"},
+    # batch 2 (proposal, 22 Dec, not yet approved): ash-grey body with ember-orange stripes
+    "cinder": {"H": "#a89a91", "L": "#8e7f77", "M": "#74655e", "S": "#5a4c46", "D": "#3e322d",
+               "b": "#ffb15a", "n": "#f47c2c", "k": "#d4521b", "X": "#9e3412",
+               "w": "#d9cfc8", "f": "#bfb3ab", "s": "#9c8f88", "d": "#776a64",
+               "e": "#1c1412", "i": "#ff8a3a"},
+    # molten gold-orange body, crimson stripes, warm cream fuzz
+    "ember": {"H": "#ffd77a", "L": "#ffb53d", "M": "#f08a1e", "S": "#c9601a", "D": "#8f3a12",
+              "b": "#c4261c", "n": "#9e1a16", "k": "#761210", "X": "#4f0b0a",
+              "w": "#fff0c4", "f": "#ffdf9a", "s": "#f6b968", "d": "#d48a3c",
+              "e": "#2a0a06", "i": "#fff07a"},
+    # soul-sand brown body, bone-white stripes and fuzz, soul-fire cyan eyes
+    "grave": {"H": "#8a6f5c", "L": "#6e5646", "M": "#574235", "S": "#413128", "D": "#2c201a",
+              "b": "#f2ecdc", "n": "#ddd5c0", "k": "#bdb39c", "X": "#958b75",
+              "w": "#f2ecdc", "f": "#ddd5c0", "s": "#bdb39c", "d": "#958b75",
+              "e": "#0d1416", "i": "#6fe9f2"},
+    # deep-dark sculk body, dark sculk-teal stripes; the bright sculk cyan only in the eyes
+    "echo": {"H": "#2b4d5c", "L": "#1f3b48", "M": "#162d38", "S": "#0f2029", "D": "#08141b",
+             "b": "#2a8f8c", "n": "#1a6b6c", "k": "#114f52", "X": "#0a3639",
+             "w": "#6f8f99", "f": "#57767f", "s": "#415c65", "d": "#2d444c",
+             "e": "#030a0d", "i": "#4fe3d6"},
 }
 
 NAMES = {"bloom": "Bloom Bee", "glow": "Glow Bee", "frost": "Frost Bee", "gale": "Gale Bee", "thunder": "Thunder Bee",
-         "moonsilver": "Moonsilver Bee"}
+         "moonsilver": "Moonsilver Bee",
+         "cinder": "Cinder Bee", "ember": "Ember Bee", "grave": "Grave Bee", "echo": "Echo Bee"}
 
 
 def palette(sp):
@@ -122,10 +143,10 @@ def tile(geo, tex, size=(240, 200), yaw=28, pitch=-14, scale=13):
     return m.geo_render.render(geo, tex, size=size, yaw=yaw, pitch=pitch, scale=scale, center=(0, 5))
 
 
-def preview(out_root, tag="v1"):
+def preview(out_root, tag="v1", order=None):
     geo = m.bee_geo()
     gray = (139, 139, 139, 255)
-    order = ["bloom", "glow", "frost", "gale", "thunder", "moonsilver"]
+    order = order or ["bloom", "glow", "frost", "gale", "thunder", "moonsilver"]
     cols = len(order) + 2
     W, H = 230, 210
     sheet = Image.new("RGBA", (W * cols, H * 3 + 270), gray)
@@ -189,5 +210,8 @@ if __name__ == "__main__":
     root = MOD_TEX if "--write" in sys.argv else SCRATCH
     for s in SPECIES:
         write_species(s, root)
+    if "--batch2" in sys.argv:
+        print(preview(root, "batch2_v2", ["cinder", "ember", "grave", "echo", "glow", "thunder", "gale"]))
+        sys.exit()
     print(preview(root, "v3"))
     print(glow_preview(root))
