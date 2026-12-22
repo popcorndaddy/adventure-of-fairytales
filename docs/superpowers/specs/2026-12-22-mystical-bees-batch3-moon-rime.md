@@ -81,8 +81,11 @@ minutes if left alone.
 2. Relationships and their fixes.
    **Answer (22 Dec):** "make it 5 blocks apart for options 5 and 6, and i wish they were slightly hostile to each other
    if they dont get along as well, not just work slower." So Cinder or Ember against Rime or Frost, and Grave against
-   living bees, are within 5 blocks (not 8), and bees that don't get along also show it when they meet; how hostile is
-   asked next.
+   living bees, are within 5 blocks (not 8), and bees that don't get along also show it when they meet.
+   Owner on how hostile: "how about both, the occasional sting so theres actually a reason to solve the issue, but its
+   never enough to REALLY hurt or kill them". So when their bees meet outside they scuffle (chase, bump, angry puffs,
+   buzzing) and now and then one stings the other for a little damage, never taking it below a safe floor, and the
+   sting doesn't cost the bee its life as a vanilla sting does.
 3. Rare combinations and their two new items (Mist Pollen, Ghost Comb).
 4. Swarms.
 5. Comfort's third level, "Unhappy": the bible names it but never says what it does. Leave it out (Content, Eased,
