@@ -315,7 +315,16 @@ entry("cultivars", "set_hybrids", "Set Hybrids", MA + "cinderbloom_seeds", 6, [
     spot(MA + "mossbloom_seeds", "Thriving $(item)Nature$() + Thriving $(item)Wood$(). Tier 3. Its flower is home to "
          "Bloom and Meadow Bees.", "Mossbloom"),
     spot(MA + "duskshade_seeds", "Thriving $(item)Soulium$() + Thriving $(item)Zombie$(). Tier 5. Its flower is home to "
-         "Grave Bees.", "Duskshade"),
+         "Grave Bees.", "Duskshade"),    text("Until their sets arrive, the essences also craft into:"
+         "$(li)$(bold)Cinderbloom$(): Blaze Powder, and Magma Cream with a slime ball"
+         "$(li)$(bold)Rimebloom$(): Packed Ice, and Blue Ice with packed ice"
+         "$(li)$(bold)Mossbloom$(): Moss Blocks, and Mossy Cobblestone with cobblestone"
+         "$(li)$(bold)Duskshade$(): Soul Soil and Bones"
+         "$(br)With Iron's Spells they also count toward fire, ice, nature and blood runes.", "Essence Uses"),
+    craft("essence/cinderbloom_blaze_powder", None, "essence/cinderbloom_magma_cream"),
+    craft("essence/rimebloom_packed_ice", None, "essence/rimebloom_blue_ice"),
+    craft("essence/mossbloom_moss_block", None, "essence/mossbloom_mossy_cobblestone"),
+    craft("essence/duskshade_soul_soil", None, "essence/duskshade_bone"),
 ])
 
 entry("cultivars", "flowers", "Cultivar Flowers", MB + "stormbloom_flower", 5, [

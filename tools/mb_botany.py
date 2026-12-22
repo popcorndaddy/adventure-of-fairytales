@@ -253,12 +253,39 @@ def decorations(lang):
     })
 
 
+# ---------------------------------------------------------------- essence uses before the sets (owner, 22 Dec: "Add the resources")
+ESSENCE_USES = {
+    # recipe name: (pattern, extra key items, result, count)
+    "cinderbloom": [("blaze_powder", ["E E", " E "], {}, "minecraft:blaze_powder", 6),
+                    ("magma_cream", [" E ", "ESE", " E "], {"S": "minecraft:slime_ball"}, "minecraft:magma_cream", 4)],
+    "rimebloom": [("packed_ice", ["EE", "EE"], {}, "minecraft:packed_ice", 8),
+                  ("blue_ice", [" E ", "EPE", " E "], {"P": "minecraft:packed_ice"}, "minecraft:blue_ice", 2)],
+    "mossbloom": [("moss_block", ["EE", "EE"], {}, "minecraft:moss_block", 8),
+                  ("mossy_cobblestone", ["CCC", "CEC", "CCC"], {"C": "minecraft:cobblestone"}, "minecraft:mossy_cobblestone", 8)],
+    "duskshade": [("soul_soil", ["EE", "EE"], {}, "minecraft:soul_soil", 8),
+                  ("bone", ["E", "E", "E"], {}, "minecraft:bone", 6)],
+}
+# each essence also counts for one kind of Iron's Spells rune
+RUNE_FOCUS = {"cinderbloom": "fire_focus", "rimebloom": "ice_focus", "mossbloom": "nature_focus", "duskshade": "blood_focus"}
+
+
+def essence_uses():
+    for hybrid, recipes in ESSENCE_USES.items():
+        for name, pattern, extra, result, count in recipes:
+            key = {"E": {"item": f"mysticalagriculture:{hybrid}_essence"}}
+            key.update({k: {"item": v} for k, v in extra.items()})
+            W(DATA / f"mysticalbees/recipes/essence/{hybrid}_{name}.json", {"type": "minecraft:crafting_shaped",
+                "category": "misc", "pattern": pattern, "key": key, "result": {"item": result, "count": count}})
+        merge_values(DATA / f"irons_spellbooks/tags/items/{RUNE_FOCUS[hybrid]}.json", [f"mysticalagriculture:{hybrid}_essence"])
+
+
 def main():
     lang_p = ASSETS / "lang/en_us.json"
     lang = json.loads(lang_p.read_text())
     for name, args in HYBRIDS.items():
         hybrid(name, *args, lang)
     decorations(lang)
+    essence_uses()
     lang["jade.mysticalbees.help.moonpetal"] = "A Moonpetal by its hive calms it"
     lang["tooltip.mysticalbees.frost_bloom"] = ("Grows wild only in frozen biomes, and gives off a faint cold mist. Rime "
                                                 "and Frost Bees use it as their flower.")

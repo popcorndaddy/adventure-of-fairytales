@@ -36,6 +36,31 @@
    "text": "Thriving $(item)Soulium$() + Thriving $(item)Zombie$(). Tier 5. Its flower is home to Grave Bees.",
    "link_recipe": true,
    "title": "Duskshade"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Until their sets arrive, the essences also craft into:$(li)$(bold)Cinderbloom$(): Blaze Powder, and Magma Cream with a slime ball$(li)$(bold)Rimebloom$(): Packed Ice, and Blue Ice with packed ice$(li)$(bold)Mossbloom$(): Moss Blocks, and Mossy Cobblestone with cobblestone$(li)$(bold)Duskshade$(): Soul Soil and Bones$(br)With Iron's Spells they also count toward fire, ice, nature and blood runes.",
+   "title": "Essence Uses"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:essence/cinderbloom_blaze_powder",
+   "recipe2": "mysticalbees:essence/cinderbloom_magma_cream"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:essence/rimebloom_packed_ice",
+   "recipe2": "mysticalbees:essence/rimebloom_blue_ice"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:essence/mossbloom_moss_block",
+   "recipe2": "mysticalbees:essence/mossbloom_mossy_cobblestone"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:essence/duskshade_soul_soil",
+   "recipe2": "mysticalbees:essence/duskshade_bone"
   }
  ]
 }
