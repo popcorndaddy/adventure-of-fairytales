@@ -39,28 +39,32 @@ def ring(x0, z0, x1, z1, y0, y1, t, top=None, inner=None, th=1):
     if top: o['up'] = top
     return [el((x0, y0, z0), (x1, y1, z0 + th), dict(o, south=inner)), el((x0, y0, z1 - th), (x1, y1, z1), dict(o, north=inner)),
             el((x0, y0, z0 + th), (x0 + th, y1, z1 - th), dict(o, east=inner)), el((x1 - th, y0, z0 + th), (x1, y1, z1 - th), dict(o, west=inner))]
-LOG = {'north': 'tmpv:log_end', 'south': 'tmpv:log_end'}
-BODY = []
-# the fire: vanilla's campfire logs (two along z below, two along x above, shortened), embers and flames between
-for x0 in (1, 11): BODY.append({"from": [x0, 0, 1], "to": [x0 + 4, 3, 15], "faces": {"north": {"texture": "#log", "uv": [0, 4, 4, 7]}, "south": {"texture": "#log", "uv": [0, 4, 4, 7]},
-                               "east": {"texture": "#log", "uv": [0, 1, 14, 4]}, "west": {"texture": "#log", "uv": [14, 0, 0, 3]}, "up": {"texture": "#log", "uv": [0, 0, 14, 4]}}})
-for z0 in (1, 11): BODY.append({"from": [1, 2.5, z0], "to": [15, 5.5, z0 + 4], "faces": {"north": {"texture": "#log", "uv": [0, 0, 14, 3]}, "south": {"texture": "#log", "uv": [0, 0, 14, 3]},
-                               "east": {"texture": "#log", "uv": [0, 4, 4, 7]}, "west": {"texture": "#log", "uv": [0, 4, 4, 7]}, "up": {"texture": "#log", "uv": [0, 0, 14, 4]}, "down": {"texture": "#log", "uv": [0, 4, 14, 8]}}})
-BODY.append({"from": [5, 0, 5], "to": [11, 0.8, 11], "faces": {"up": {"texture": "#loglit", "uv": [0, 8, 16, 14]}}})
-BODY += [{"from": [1.6, 0.5, 8], "to": [14.4, 9, 8], "faces": {"north": {"texture": "#fire"}, "south": {"texture": "#fire"}}},
-         {"from": [8, 0.5, 1.6], "to": [8, 9, 14.4], "faces": {"east": {"texture": "#fire"}, "west": {"texture": "#fire"}}}]
-# the pot: stubby legs, a rounded belly in tiers with chamfered corners, a shoulder, and a lipped rim; open at the top
-for cx, cz in ((3.2, 3.2), (12.8, 3.2), (3.2, 12.8), (12.8, 12.8)): BODY.append(el((cx - 1, 5.5, cz - 1), (cx + 1, 8, cz + 1), 'leg'))
-BODY += [el((4, 6.5, 4), (12, 7.5, 12), sides('bottom', down='bottom')),
-         el((2.5, 7.5, 2.5), (13.5, 9.5, 13.5), sides('tier', down='tier')),
-         el((1.5, 9.5, 3), (14.5, 13.5, 13), sides('belly')), el((3, 9.5, 1.5), (13, 13.5, 14.5), sides('belly'))]
-for cx, cz in ((2.7, 2.7), (13.3, 2.7), (2.7, 13.3), (13.3, 13.3)):
-    BODY.append(el((cx - 1.4, 9.5, cz - .6), (cx + 1.4, 13.5, cz + .6), sides('belly_c'), rot={"origin": [cx, 9.5, cz], "axis": "y", "angle": 45}))
-BODY += ring(2.5, 2.5, 13.5, 13.5, 13.5, 14.3, 'shoulder', top='shoulder', inner='inner', th=1.2)
-BODY += ring(2, 2, 14, 14, 14.3, 16, 'rim', top='rim_top', inner='inner', th=1.2)
-BODY += [el((0.4, 11.5, 7), (1.5, 13.5, 9), 'handle'), el((14.5, 11.5, 7), (15.6, 13.5, 9), 'handle')]     # side handles
-
-SURF = 14.6                                     # the brew's surface, inside the rim
+def pot(dy, legs=True, reach=0.0):
+    """The pot, shifted down by dy; standing on four stubby legs, or (legs=False) hanging by a bail from a chain above.
+    reach: how far the legs go down into the block below, to stand on a campfire's logs (9 for a campfire)."""
+    m = lambda lo, hi: ((lo[0], lo[1] + dy, lo[2]), (hi[0], hi[1] + dy, hi[2]))
+    e = []
+    if legs:
+        for cx, cz in ((3.2, 3.2), (12.8, 3.2), (3.2, 12.8), (12.8, 12.8)):
+            e.append(el(*m((cx - 1, 5.5, cz - 1), (cx + 1, 8, cz + 1)), 'leg'))
+            if reach: e.append(el((cx - .8, 5.5 + dy - reach, cz - .8), (cx + .8, 5.5 + dy, cz + .8), 'leg'))   # long trivet legs
+    e += [el(*m((4, 6.5, 4), (12, 7.5, 12)), sides('bottom', down='bottom')),
+          el(*m((2.5, 7.5, 2.5), (13.5, 9.5, 13.5)), sides('tier', down='tier')),
+          el(*m((1.5, 9.5, 3), (14.5, 13.5, 13)), sides('belly')), el(*m((3, 9.5, 1.5), (13, 13.5, 14.5)), sides('belly'))]
+    for cx, cz in ((2.7, 2.7), (13.3, 2.7), (2.7, 13.3), (13.3, 13.3)):
+        e.append(el(*m((cx - 1.4, 9.5, cz - .6), (cx + 1.4, 13.5, cz + .6)), sides('belly_c'), rot={"origin": [cx, 9.5 + dy, cz], "axis": "y", "angle": 45}))
+    e += ring(2.5, 2.5, 13.5, 13.5, 13.5 + dy, 14.3 + dy, 'shoulder', top='shoulder', inner='inner', th=1.2)
+    e += ring(2, 2, 14, 14, 14.3 + dy, 16 + dy, 'rim', top='rim_top', inner='inner', th=1.2)
+    e += [el(*m((0.4, 11.5, 7), (1.5, 13.5, 9)), 'handle'), el(*m((14.5, 11.5, 7), (15.6, 13.5, 9)), 'handle')]
+    if not legs:                                       # the bail: from each handle up to a hook under the chain
+        hy = 12.5 + dy; top = 15.4; L = math.hypot(7, top - hy); ang = math.degrees(math.atan2(top - hy, 7))
+        e += [el((1, hy - .4, 7.6), (1 + L, hy + .4, 8.4), 'leg', rot={"origin": [1, hy, 8], "axis": "z", "angle": ang}),
+              el((15 - L, hy - .4, 7.6), (15, hy + .4, 8.4), 'leg', rot={"origin": [15, hy, 8], "axis": "z", "angle": -ang}),
+              el((7.2, 15.2, 7.2), (8.8, 16, 8.8), 'handle')]
+    return e
+STAND, HANG = -5.5, -2.5                                # how far the pot sits down in its block, standing and hanging
+BODY = pot(STAND)
+SURF = 14.6 + STAND                             # the brew's surface, inside the rim
 def paddle(f):
     """The paddle circles the pot once a loop, eased (slow through the far side), leaning into the stir; its blade stays in
     the brew, its handle rests against the rim's inside."""
@@ -72,10 +76,17 @@ def paddle(f):
     rot = {"origin": [bx, 12.5, bz], "axis": "z", "angle": lean}
     return [el((bx - .5, 12.5, bz - .5), (bx + .5, 24, bz + .5), 'paddle', rot),
             el((bx - 1.5, 11.5, bz - .5), (bx + 1.5, 15, bz + .5), 'blade', rot)], (bx, bz, a)
+def shifted(els, dy):
+    out = []
+    for e in els:
+        e = json.loads(json.dumps(e)); e['from'][1] += dy; e['to'][1] += dy
+        if 'rotation' in e: e['rotation']['origin'][1] += dy
+        out.append(e)
+    return out
 def frame(f):
     els = list(BODY)
     els.append({"from": [3.2, SURF, 3.2], "to": [12.8, SURF + .01, 12.8], "faces": {"up": {"texture": "#brew", "uv": [0, 0, 16, 16]}}})
-    p, (bx, bz, a) = paddle(f); els += p
+    p, (bx, bz, a) = paddle(f); els += shifted(p, STAND)
     for i, (x, z, ph) in enumerate(((5.5, 9.5, 0), (10, 6, 11), (7, 5.5, 19), (10.5, 10.5, 6))):   # bubbles, out of step
         t = ((f + ph) % 30) / 30.0
         if t < 0.7:
@@ -86,8 +97,7 @@ def frame(f):
         y = SURF + 1 + 14 * t; k = 0.8 + 1.6 * t
         x = 8 + 2.5 * math.sin(i * 1.9 + t * 3) ; z = 7 + 2 * math.cos(i * 2.3)
         if t < 0.9: els.append({"from": [x - k, y - k, z], "to": [x + k, y + k, z + .01], "faces": {"north": {"texture": "#puff", "uv": [0, 0, 16, 16]}}})
-    tex = {"a": "aof_industry:block/mixing_vat", "log": "minecraft:block/campfire_log", "loglit": "minecraft:block/campfire_log_lit",
-           "fire": "minecraft:block/campfire_fire", "brew": "tmp:brew", "puff": "tmp:puff", "bubble": "tmp:bubble"}
+    tex = {"a": "aof_industry:block/mixing_vat", "brew": "tmp:brew", "puff": "tmp:puff", "bubble": "tmp:bubble"}
     json.dump({"textures": tex, "elements": els}, open('/tmp/vat_frame.json', 'w'))
     s = Scene({'aof_industry': A + '/textures', 'minecraft': V, 'tmp': T}, 20, (520, 560), (8, 12, 8), 30, 26)
     s.model('/tmp/vat_frame.json', A + '/models')

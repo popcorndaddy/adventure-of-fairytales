@@ -342,6 +342,9 @@ families (unchanged, approved §2.5), 7 sigils. Smaller than the 13 Dec catalogu
   8 (3 batches of up to 3), dyeing takes the dye vanilla takes, and so on; it never makes another machine obsolete. No metal
   alloying or melting (that's Tinkers' smeltery and our Crucible): limits on what may go in, a deny list in data. Fun and
   multi-purpose. The smoke or steam matches what it's making (pink dye, pink smoke; a potion's colour; plain steam for food).
+- **Mixing Vat look (owner, 21 Dec 20:50-20:53):** a witch's cauldron, one block ("absolutely perfect"). No fire of its own:
+  recipes that need heat look for a heat source in the block below (campfire, fire, lava, magma, our hearths); the rest need
+  none. On a campfire it stands on long trivet legs on the logs; with a chain above it hangs from a bail instead of standing.
 - **Reclaimer:** breaks crafted gear and parts back into some of their materials, balanced. Enchantments come back as some
   experience; affixes and socketed gems come back too; heavily damaged items degrade a gem one step, with a warning first.
 
