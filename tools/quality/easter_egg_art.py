@@ -35,8 +35,8 @@ PAL = {
     "R": "#d63c33", "r": "#a52b26", "q": "#701c1b",
     # hammer handle and grip
     "b": "#8a5a32", "B": "#6b4423", "l": "#3a2414",
-    # Jack Frost's scarf stripes
-    "i": "#f4f8ff",
+    # Jack Frost's scarf stripes, lit and in shadow
+    "i": "#f4f8ff", "%": "#c9d3e6",
     # May Queen's crown: leaves, pink, white and yellow flowers
     "L": "#7cc261", "k": "#4f8f3f", "F": "#f48fb1", "P": "#fffaf2", "Y": "#ffd84d",
     ".": None,
@@ -77,16 +77,27 @@ THOR = [
                                      "up": g("SS", "SS", "ss"), "down": g("tt", "tM", "MM")}),
 ]
 JACK = [
-    # a thick red scarf with white stripes, wrapped round the body behind the face (red so it stands out on the
-    # Frost Bee's ice blue)
-    (-4.5, -5, -2.5, 9, 9, 2, 0, 26, {
-        "up": g("RiRRiRRiR", "rRrrRrrRr"), "down": g("rrrrrrrrr", "qqqqqqqqq"),
-        "north": g(*["RRRRRRRRR"] * 9), "south": g(*["rrrrrrrrr"] * 9),
-        "east": g("RR", "ii", "RR", "RR", "ii", "RR", "rr", "rr", "qq"),
-        "west": g("RR", "ii", "RR", "RR", "ii", "RR", "rr", "rr", "qq")}),
-    # its loose end, trailing back along the right side
-    (4.55, -2, -0.5, 0, 6, 3, 24, 26, {"east": g("RRR", "iii", "RRR", "RRR", "rrr", "q.q"),
-                                      "west": g("RRR", "iii", "RRR", "RRR", "rrr", "q.q")}),
+    # a red knit scarf (red so it stands out on the Frost Bee's ice blue). Owner, 22 Dec, on a first scarf drawn as one
+    # block with a flat end: "it doesn't read as a scarf ... there is no distinction between its fold over". So it is
+    # built in layers: the wrap round the neck with white knit stripes running across it, a knot on its right side
+    # with a darker fold line, and two ends hanging from the knot, the front one lit and the back one in shadow,
+    # standing apart from each other and from the body, each ending in a fringe.
+    (-4, -4.5, -3, 8, 8, 2, 0, 26, {
+        "up": g("RiRRRiRR", "rirrrirr"), "down": g("rirrrirr", "qrqqqrqq"),
+        "north": g(*["RRRRRRRR"] * 7, "rrrrrrrr"), "south": g(*["rrrrrrrr"] * 7, "qqqqqqqq"),
+        "east": g("RR", "ii", "RR", "RR", "RR", "ii", "RR", "rq"),
+        "west": g("RR", "ii", "RR", "RR", "RR", "ii", "RR", "rq")}),
+    # the knot, standing out from the wrap on the right
+    (4, -2, -3.5, 2, 2, 3, 20, 26, {"north": g("Rr", "rq"), "south": g("rq", "qq"), "up": g("RR", "Rr", "rr"),
+                                     "down": g("qq", "qq", "qq"), "east": g("RqR", "rqr"), "west": g("RqR", "rqr")}),
+    # the front end, lit, hanging from the knot, white stripes across it and a fringe
+    (4.5, 0, -4, 1, 6, 2, 30, 26, {"north": g("R", "i", "R", "R", "i", "r"), "south": g("r", "%", "r", "r", "%", "q"),
+                                    "east": g("RR", "ii", "RR", "RR", "ii", "R."), "west": g("rr", "%%", "rr", "rr", "%%", "r."),
+                                    "up": g("R", "R"), "down": g("q", "q")}),
+    # the back end, a little shorter, further out and behind, in shadow
+    (5.5, 0, -1.5, 1, 5, 2, 36, 26, {"north": g("r", "%", "r", "r", "q"), "south": g("r", "%", "r", "r", "q"),
+                                      "east": g("rr", "%%", "rr", "rr", ".q"), "west": g("rr", "%%", "rr", "rr", ".q"),
+                                      "up": g("r", "r"), "down": g("q", "q")}),
 ]
 QUEEN = [
     # a band of leaves and flowers round the front of the body

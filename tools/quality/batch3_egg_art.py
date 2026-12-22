@@ -116,7 +116,7 @@ def bee_tex(key):
     return bb.s.SCRATCH / key / "bee.png"
 
 
-def preview(tag="v2"):
+def preview(tag="v3"):
     W, H = 280, 230
     sheet = Image.new("RGBA", (W * 4, H * 3 + 20), (139, 139, 139, 255))
     d = ImageDraw.Draw(sheet)
@@ -137,7 +137,7 @@ def preview(tag="v2"):
 
 
 if __name__ == "__main__":
-    tag = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--tag=")), "v2")
+    tag = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--tag=")), "v3")
     print(preview(tag))
     if "--write" in sys.argv:
         for egg, (bee, _, parts) in EGGS.items():
