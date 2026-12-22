@@ -85,15 +85,18 @@ Mystical Agriculture item ids (Soulium Dust, Soul Jar, Growth Accelerator) still
    shriekers, for ancient cities and Deeper and Darker's Otherside (a warden still notices you up close). Also Iron's
    eldritch focus.
 
-## Proposal: swarms (bible section 15), with the depth the owner asked for
+## Swarms (bible section 15), approved deeper form
 
-Now and then, near a player, a swarm of a species whose nest is in that biome hangs from a tree's leaves (a block
-with bees buzzing round it). It leaves on its own after about ten minutes.
-- **Catch:** an empty Productive Bees bee cage used on it takes one bee; a swarm holds three.
-- **Move them in:** put an empty hive within 4 blocks and the whole swarm moves into it, as real swarms do.
-- **Worth chasing:** a swarm's bees often have better genes than nest bees (one gene a step higher), and a Moon Bee
-  swarm leaves Moonpetal seeds behind (bible section 10).
-- **Config:** how often swarms appear, in `[wild_bees]`.
+Owner asked "can i ask what the swarm is for?"; answered (a second way to get bees, brought to you, often with better
+genes) with a deeper version. **Answer (22 Dec): "Keep, deeper form".**
+- **Attracting:** growing a bee's flower, or the crops it tends, can draw its swarm to that spot (a Moonpetal patch a
+  Moon Bee swarm, a Thriving Mystical Agriculture farm Meadow and Bloom swarms). Your garden decides which bees find you.
+- **Where:** hangs from a tree's leaves nearby (a block with bees buzzing round it); flies off after about ten minutes.
+- **Catch:** an empty Productive Bees bee cage takes one bee; a swarm holds three.
+- **Move them in:** an empty hive within 4 blocks takes in the whole swarm.
+- **Worth chasing:** swarm bees often have one gene a step higher than nest bees; now and then a swarm carries a
+  look-alike (Thor, the Phoenix and the rest); a Moon Bee swarm leaves Moonpetal seeds.
+- **Config:** how often swarms come, in `[wild_bees]`.
 
 ## Questions for the owner (one at a time)
 
@@ -118,7 +121,7 @@ with bees buzzing round it). It leaves on its own after about ten minutes.
    sting doesn't cost the bee its life as a vanilla sting does.
 3. Rare combinations and their new items. First version: owner asked for more depth (see the second version above).
    **Answer (22 Dec) to the second version: "YES this is the kind of content im talking about!"**
-4. Swarms.
+4. Swarms. **Answer (22 Dec): "Keep, deeper form"** (above).
 5. Comfort's third level, "Unhappy": the bible names it but never says what it does. Leave it out (Content, Eased,
    Uneasy only)?
 6. Looks: bees, combs, items, the Moonpetal, the Moon Nest, swarms; previewed before anything goes in.
