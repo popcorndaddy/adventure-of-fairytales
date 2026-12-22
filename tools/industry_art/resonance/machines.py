@@ -97,6 +97,14 @@ box(E, (5.5, 15.6, 7.6), (10.5, 16, 8.4), 'brass'); box(E, (7.6, 15.6, 5.5), (8.
 box(E, (7, 9, 12), (9, 11, 14.5), 'brass')                                      # the tap, out of the belly
 box(E, (6, 8, 14.5), (10, 12, 16), 'iron')                                      # flange against the stone
 box(E, (7.25, 9.25, 16), (8.75, 10.75, 17.5), 'steel')                          # driven into the stone behind
+for x, z in ((1.6, 1.6), (13.6, 1.6), (1.6, 13.6), (13.6, 13.6)): box(E, (x, 2, z), (x + .8, 2.5, z + .8), 'brass')   # plinth bolts
+for b in (0, 1):                                                                # a pressure gauge on the firebox's side
+    box(E, (14, 2.6 + b * .02, 6.2), (14.6, 5.4 - b * .02, 9), 'gauge', faces={'east': 'gauge'},
+        rot={"origin": [14.3, 4, 7.6], "axis": "x", "angle": 45} if b else None)
+box(E, (2.5, 6, 10.5), (4.5, 15.5, 12.5), 'iron')                                # the firebox's flue, up the back corner
+box(E, (2.2, 15.5, 10.2), (4.8, 16.3, 12.8), 'iron')                            # its cap
+box(E, (2.3, 10, 10.3), (4.7, 10.8, 12.7), 'brass')                             # a brass collar where it passes the belly
+box(E, (12, 9.5, 5.2), (12.6, 12.5, 6.4), 'brass'); box(E, (12, 7.6, 5.2), (12.6, 8.2, 6.4), 'brass')   # level marks on the glass
 # -- the Attuner --------------------------------------------------------------------------------------------------------------
 A = 'attuner'
 box(A, (1, 0, 1), (15, 2, 15), 'stone')
@@ -113,13 +121,23 @@ box(A, (4.5, 5.5, 7.5), (6, 8.5, 9), 'crystal', glow=True, rot={"origin": [6, 5.
 box(A, (10, 5.5, 7), (11.5, 9, 8.5), 'crystal', glow=True, rot={"origin": [10, 5.5, 7.75], "axis": "z", "angle": -22.5})
 box(A, (6, 13.5, 6), (10, 14.5, 10), 'brass'); box(A, (6.75, 14.5, 6.75), (9.25, 16, 9.25), 'brass')   # the funnel
 box(A, (7.25, 15.5, 7.25), (8.75, 16.02, 8.75), 'under')                                                  # its mouth
-# -- the Cell (the jar; its light is cell_level_N) -------------------------------------------------------------------------------
-C = 'cell'
-box(C, (2, 0, 2), (14, 2.5, 14), 'moon'); box(C, (2, 13.5, 2), (14, 16, 14), 'moon')
-for x, z in ((2.5, 2.5), (12.5, 2.5), (2.5, 12.5), (12.5, 12.5)): box(C, (x, 2.5, z), (x + 1, 13.5, z + 1), 'moon')
-box(C, (3, 2.5, 3), (13, 13.5, 13), 'glass')
+# -- the Cell (the jar; its light is cell_level_N). Three colour options for the owner (22 Dec: "not a fan of the cells' colour
+#    palette"): A workshop iron and brass, B dark iron with Moonsilver, C dark oak with brass, like an apothecary's jar --------
+def cell(part, cap, trim, post):
+    box(part, (2, 0, 2), (14, 2, 14), cap)                                      # foot
+    box(part, (2.5, 2, 2.5), (13.5, 2.8, 13.5), trim)                           # ring the glass sits in
+    box(part, (2.5, 12.7, 2.5), (13.5, 13.5, 13.5), trim)                       # and under the lid
+    box(part, (2, 13.5, 2), (14, 15, 14), cap)                                  # lid
+    box(part, (4.5, 15, 4.5), (11.5, 15.6, 11.5), cap)                          # its raised top
+    box(part, (7, 15.6, 7), (9, 16.4, 9), trim)                                 # knob
+    for x, z in ((2.5, 2.5), (12.5, 2.5), (2.5, 12.5), (12.5, 12.5)): box(part, (x, 2.8, z), (x + 1, 12.7, z + 1), post)
+    box(part, (3, 2.8, 3), (13, 12.7, 13), 'glass')
+    for x, z in ((2.2, 2.2), (13.2, 2.2), (2.2, 13.2), (13.2, 13.2)): box(part, (x, 0.6, z), (x + .6, 1.4, z + .6), trim)   # foot bolts
+cell('cell_a', 'iron', 'brass', 'iron')
+cell('cell_b', 'iron', 'moon', 'moon')
+cell('cell_c', 'wood', 'brass', 'brass')
 for n in range(1, 9):
-    box(f'cell_level_{n}', (4, 2.5, 4), (12, 2.5 + 11 * n / 8 - 0.02, 12), 'glow', glow=True)
+    box(f'cell_level_{n}', (4, 2.8, 4), (12, 2.8 + 9.9 * n / 8 - 0.02, 12), 'glow', glow=True)
 
 def element(part, i, e):
     out = {"from": [round(v, 3) for v in e['lo']], "to": [round(v, 3) for v in e['hi']], "faces": {}}
