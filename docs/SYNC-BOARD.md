@@ -104,7 +104,7 @@ New tasks continue from #205.
   Done 19 Dec (Main): #201 settled, branch on `main`.
 
 ## Log (newest first; keep about the last ten lines)
-- 22 Dec 21:55 (21 Dec Chicago), Duet: Mixing Vat written, unit-tested, handed over for compile and bench (owner: compile after each piece).
+- 21 Dec 21:55, Duet: Mixing Vat written, unit-tested, handed over for compile and bench (owner: compile after each piece).
 - 21 Dec 21:15, Duet: claimed #190 on Colten's word (Tasks page, 21 Dec): Mixing Vat first, then Ch 8 and Ch 9-15, on `claude/project-thread-wiqmxr`.
 - 19 Dec 23:15, Main (Industry chat): took over #190 in its own chat on Colten's word. Toolchain restored there, Industry 1.6.0
   builds (same code as the committed jar), all seven Industry test sets pass. #207 (art) stays with Duet.
