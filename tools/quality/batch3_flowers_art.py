@@ -2,7 +2,8 @@
 bluet, allium and lily of the valley; nothing copied).
 
 Owner, 20 Dec: "the moonpetal high up with a glow on it". Wild only high on mountains. By day it is a closed bud; at
-night it opens into a pale moon-white bloom with a gold heart and glows faintly. Its leaves curl up like crescents.
+dusk it opens in two steps (a half-open stage) into a pale moon-white bloom with a gold heart that glows faintly, and
+closes the same way at dawn. Its leaves curl up like crescents.
 Colours from the Moon Bee the owner chose (22 Dec, look C): moonbeam lilac and white, deep amethyst, moon gold.
 
     python3 tools/quality/batch3_flowers_art.py           # preview sheet and night glow
@@ -32,20 +33,34 @@ LEAVES = [
     ".lL....g....Ll..",
     "..ll..gG...ll...",
     ".......g........"]
-# a five-pointed star of a bloom, white at the tips and moonbeam lilac toward a small gold heart (kept apart from the
-# round white oxeye daisy)
+# a bloom of five short, rounded petals, white at the tips and moonbeam lilac toward a small gold heart (kept apart
+# from the round oxeye daisy; the first longer star read as a starfish, owner 22 Dec)
 OPEN = [
     "................",
-    ".......W........",
+    "................",
     "......wWw.......",
-    "......PwP.......",
-    ".Ww...pPp...wW..",
-    "..WwP.pYp.PwW...",
-    "...PwPYyYPwP....",
+    "...Ww.PwP.wW....",
+    "...WwPpPpPwW....",
+    "....PpYyYpP.....",
     "....pPyYyPp.....",
-    "....PwpYpwP.....",
-    "...WwP.G.PwW....",
-    "..Ww...g...wW..."] + LEAVES
+    "...WwPpYpPwW....",
+    "...Ww.PgP.wW....",
+    ".......g........",
+    ".......Gg......."] + LEAVES
+# halfway, at dusk and dawn (owner, 22 Dec: "is there a closing animation too?"): the bud's tips parting, the white and
+# gold inside just showing
+HALF = [
+    "................",
+    "................",
+    "......b..b......",
+    ".....bBwwBb.....",
+    ".....BwYYwB.....",
+    "......BwwB......",
+    "......bBBb......",
+    "......gbbg......",
+    ".......g........",
+    ".......g........",
+    ".......Gg......."] + LEAVES
 CLOSED = [
     "................",
     "................",
@@ -61,7 +76,8 @@ CLOSED = [
 
 
 def build():
-    return {"moonpetal_open (night)": draw(OPEN, PAL), "moonpetal_closed (day)": draw(CLOSED, PAL)}
+    return {"moonpetal_open (night)": draw(OPEN, PAL), "moonpetal_half (dusk, dawn)": draw(HALF, PAL),
+            "moonpetal_closed (day)": draw(CLOSED, PAL)}
 
 
 def in_world(plant, ground, sky):
@@ -76,7 +92,7 @@ def night(img, k=0.28):
     in the plant's own top 16 rows; the ground below is always dark)."""
     out = img.copy()
     px = out.load()
-    glow = {draw([c], PAL).getpixel((0, 0))[:3] for c in "PwWYy"}
+    glow = {draw([c], pal).getpixel((0, 0))[:3] for pal in (PAL, BRIGHT) for c in "PwWYy"}
     for y in range(img.height):
         for x in range(img.width):
             r, g, b, a = px[x, y]
@@ -114,11 +130,13 @@ def sheet(imgs, tag="v1"):
     return p
 
 
+BRIGHT = dict(PAL, P="#e6ddf6", w="#fbf8ff", y="#f2c94c", Y="#fff7c8")
+
+
 def glow_frames():
     """The open bloom's slow shimmer at night: the petals brighten a little and the heart warms, then settle."""
     import batch1_effects_art as fx
-    bright = dict(PAL); bright.update({"P": "#e6ddf6", "w": "#fbf8ff", "y": "#f2c94c", "Y": "#fff7c8"})
-    return [draw(OPEN, PAL), draw(OPEN, bright)], None, fx
+    return [draw(OPEN, PAL), draw(OPEN, BRIGHT)], None, fx
 
 
 def glow_gif(tag="v1"):
@@ -133,12 +151,44 @@ def glow_gif(tag="v1"):
     return p
 
 
+def sky_at(t):
+    """Sky colour through dusk: t 0 is day, 1 is night."""
+    day, dusk, nite = (150, 190, 230), (196, 120, 110), (12, 14, 34)
+    if t < 0.5:
+        a, b, k = day, dusk, t / 0.5
+    else:
+        a, b, k = dusk, nite, (t - 0.5) / 0.5
+    return tuple(int(a[i] + (b[i] - a[i]) * k) for i in range(3)) + (255,)
+
+
+def opening_gif(tag="v1"):
+    """Dusk to night and back: the bud opens in two steps as the sky darkens, glows through the night, then closes
+    again at dawn. In game each step takes about a second, at sunset and at sunrise."""
+    imgs = build()
+    o, h, c = imgs["moonpetal_open (night)"], imgs["moonpetal_half (dusk, dawn)"], imgs["moonpetal_closed (day)"]
+    frames_g, _, _ = glow_frames()
+    plan = [(c, 0.0, 12), (c, 0.4, 6), (h, 0.6, 8), (o, 0.85, 8), (frames_g[0], 1.0, 10), (frames_g[1], 1.0, 10),
+            (frames_g[0], 1.0, 10), (o, 0.85, 6), (h, 0.6, 8), (c, 0.4, 6), (c, 0.0, 10)]
+    pics = []
+    for plant, t, n in plan:
+        scene = in_world(plant, "stone", sky_at(t))
+        if t >= 0.85:
+            scene = night(scene)
+        pic = scene.resize((128, 256), Image.NEAREST).convert("P", palette=Image.ADAPTIVE)
+        pics += [pic] * n
+    p = b1.PREVIEW / f"batch3_moonpetal_opening_{tag}.gif"
+    pics[0].save(p, save_all=True, append_images=pics[1:], duration=80, loop=0)
+    return p
+
+
 if __name__ == "__main__":
     tag = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--tag=")), "v1")
     imgs = build()
     print(sheet(imgs, tag))
     print(glow_gif(tag))
+    print(opening_gif(tag))
     if "--write" in sys.argv:
         frames, timing, fx = glow_frames()
         fx.write_anim(b1.BLOCKS, "moonpetal", frames, timing)
         imgs["moonpetal_closed (day)"].save(b1.BLOCKS / "moonpetal_closed.png")
+        imgs["moonpetal_half (dusk, dawn)"].save(b1.BLOCKS / "moonpetal_half.png")
