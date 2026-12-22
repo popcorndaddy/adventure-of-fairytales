@@ -12,13 +12,19 @@ public class TransitTest {
             ok(n + "starts inside the block it leaves, small", p0.y() < f[1] && p0.scale() <= 0.5 + 1e-9, p0);
             ok(n + "ends inside the block it goes into, small", pE.y() < to[1] && pE.scale() < 0.5 && Math.abs(pE.x() - to[0]) < 1e-9, pE);
             ok(n + "is gone once it has sunk in", TransitMotion.at(D, f, to).gone() && !TransitMotion.at(D - 1, f, to).gone(), "");
-            double worst = 0, top = -9, maxLean = 0;
+            double worst = 0, top = -9, maxLean = 0, worstTurn = 0;
             for (double t = 0.25; t <= D; t += 0.25) { var p = TransitMotion.at(t, f, to); var q = TransitMotion.at(t - 0.25, f, to);
-                worst = Math.max(worst, Math.hypot(Math.hypot(p.x() - q.x(), p.y() - q.y()), p.z() - q.z())); top = Math.max(top, p.y()); maxLean = Math.max(maxLean, Math.abs(p.lean())); }
-            ok(n + "never jumps (under 0.2 blocks a quarter tick)", worst < 0.2, worst);
+                worst = Math.max(worst, Math.hypot(Math.hypot(p.x() - q.x(), p.y() - q.y()), p.z() - q.z())); top = Math.max(top, p.y());
+                maxLean = Math.max(maxLean, Math.max(Math.abs(p.pitch()), Math.abs(p.roll())));
+                worstTurn = Math.max(worstTurn, Math.max(Math.abs(p.pitch() - q.pitch()), Math.max(Math.abs(p.roll() - q.roll()), Math.abs(p.yaw() - q.yaw())))); }
+            ok(n + "never jumps (under 0.12 blocks a quarter tick)", worst < 0.12, worst);
+            ok(n + "turns slowly (under 3 degrees a quarter tick on any axis)", worstTurn < 3, worstTurn);
+            var a0 = TransitMotion.at(1, f, to); var aE = TransitMotion.at(D - 2, f, to);
+            ok(n + "lifts off and lands upright", Math.abs(a0.pitch()) < 1 && Math.abs(a0.roll()) < 1 && Math.abs(aE.pitch()) < 1 && Math.abs(aE.roll()) < 1, a0 + " / " + aE);
+            ok(n + "glows on the way, the glow fading as it sinks in", TransitMotion.at(D / 2, f, to).glow() > 0.99 && aE.glow() < 0.5 && a0.glow() < 0.3, aE.glow());
             ok(n + "arcs above both ends", top > Math.max(f[1], to[1]) + 0.5, top);
-            ok(n + "leans gently (under 15 degrees)", maxLean <= 15, maxLean);
-            ok(n + "takes a sensible time (1 to 3 seconds)", D >= 20 && D <= 60, D);
+            ok(n + "tumbles gently (under 30 degrees)", maxLean <= 30, maxLean);
+            ok(n + "takes its time (2 to 5 seconds)", D >= 40 && D <= 100, D);
         }
         System.out.println(passes + " passed, " + fails + " failed");
         if (fails > 0) System.exit(1);

@@ -8,7 +8,7 @@ public class PoseDump {
             String[] v = l.trim().split(" "); double t = Double.parseDouble(v[0]);
             double[] f = {Double.parseDouble(v[1]), Double.parseDouble(v[2]), Double.parseDouble(v[3])}, to = {Double.parseDouble(v[4]), Double.parseDouble(v[5]), Double.parseDouble(v[6])};
             var p = TransitMotion.at(t, f, to);
-            System.out.println(p.x() + " " + p.y() + " " + p.z() + " " + p.yaw() + " " + p.lean() + " " + p.scale() + " " + p.heading() + " " + p.gone()
+            System.out.println(p.x() + " " + p.y() + " " + p.z() + " " + p.yaw() + " " + p.pitch() + " " + p.roll() + " " + p.scale() + " " + p.glow() + " " + p.gone()
                     + " " + TransitMotion.duration(Math.sqrt((to[0] - f[0]) * (to[0] - f[0]) + (to[1] - f[1]) * (to[1] - f[1]) + (to[2] - f[2]) * (to[2] - f[2]))));
         }
     }
