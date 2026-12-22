@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "GSG",
+    "PPP"
+  ],
+  "key": {
+    "B": {
+      "item": "aof_industry:emberbrass_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "S": {
+      "item": "aof_industry:resonance_shard"
+    },
+    "P": {
+      "item": "aof_industry:iron_plate"
+    }
+  },
+  "result": {
+    "item": "aof_industry:resonance_attuner"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PBP",
+    "GSG",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "item": "aof_industry:iron_plate"
+    },
+    "B": {
+      "item": "aof_industry:emberbrass_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "S": {
+      "item": "aof_industry:resonance_shard"
+    }
+  },
+  "result": {
+    "item": "aof_industry:resonance_cell"
+  }
+}

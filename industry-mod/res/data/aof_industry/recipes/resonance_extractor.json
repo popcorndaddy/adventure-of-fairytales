@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "PGP",
+    "PFP"
+  ],
+  "key": {
+    "B": {
+      "item": "aof_industry:emberbrass_ingot"
+    },
+    "P": {
+      "item": "aof_industry:iron_plate"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    }
+  },
+  "result": {
+    "item": "aof_industry:resonance_extractor"
+  }
+}

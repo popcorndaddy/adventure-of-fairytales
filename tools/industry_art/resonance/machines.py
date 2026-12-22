@@ -3,7 +3,7 @@
   extractor  a stone plinth, an iron firebox with a glowing grate at the front, a glass belly of Raw Resonance in brass bands, and
              a brass tap driven into the block behind it (the Singing Stone); an iron lid with a valve wheel
   attuner    an iron and stone base with a brass ring, a glass dome over a small crystal that the liquid swirls round, a brass funnel
-  cell       a jar of light: Moonsilver cap and foot, four Moonsilver ribs, glass between; the light inside fills in 8 steps
+  cell       a jar of light: an iron lid and foot with brass rings and knob, iron corner posts, glass between; the light fills in 8 steps
              (resonance_cell_level_1..8, drawn over the jar by the blockstate)
 Moving and glowing parts (the swirl, the stream of light) are drawn by the renderers.
     python3 machines.py <assets/aof_industry>"""
@@ -121,8 +121,8 @@ box(A, (4.5, 5.5, 7.5), (6, 8.5, 9), 'crystal', glow=True, rot={"origin": [6, 5.
 box(A, (10, 5.5, 7), (11.5, 9, 8.5), 'crystal', glow=True, rot={"origin": [10, 5.5, 7.75], "axis": "z", "angle": -22.5})
 box(A, (6, 13.5, 6), (10, 14.5, 10), 'brass'); box(A, (6.75, 14.5, 6.75), (9.25, 16, 9.25), 'brass')   # the funnel
 box(A, (7.25, 15.5, 7.25), (8.75, 16.02, 8.75), 'under')                                                  # its mouth
-# -- the Cell (the jar; its light is cell_level_N). Three colour options for the owner (22 Dec: "not a fan of the cells' colour
-#    palette"): A workshop iron and brass, B dark iron with Moonsilver, C dark oak with brass, like an apothecary's jar --------
+# -- the Cell (the jar; its light is cell_level_N). Iron and brass, to match the Extractor and Attuner (owner's pick of three,
+#    22 Dec, after the first Moonsilver jar's colours didn't land) ---------------------------------------------------------------
 def cell(part, cap, trim, post):
     box(part, (2, 0, 2), (14, 2, 14), cap)                                      # foot
     box(part, (2.5, 2, 2.5), (13.5, 2.8, 13.5), trim)                           # ring the glass sits in
@@ -133,9 +133,7 @@ def cell(part, cap, trim, post):
     for x, z in ((2.5, 2.5), (12.5, 2.5), (2.5, 12.5), (12.5, 12.5)): box(part, (x, 2.8, z), (x + 1, 12.7, z + 1), post)
     box(part, (3, 2.8, 3), (13, 12.7, 13), 'glass')
     for x, z in ((2.2, 2.2), (13.2, 2.2), (2.2, 13.2), (13.2, 13.2)): box(part, (x, 0.6, z), (x + .6, 1.4, z + .6), trim)   # foot bolts
-cell('cell_a', 'iron', 'brass', 'iron')
-cell('cell_b', 'iron', 'moon', 'moon')
-cell('cell_c', 'wood', 'brass', 'brass')
+cell('cell', 'iron', 'brass', 'iron')
 for n in range(1, 9):
     box(f'cell_level_{n}', (4, 2.8, 4), (12, 2.8 + 9.9 * n / 8 - 0.02, 12), 'glow', glow=True)
 

@@ -223,6 +223,23 @@ public final class Registry {
     public static final RegistryObject<Item> RESONANCE_COMPASS = ITEMS.register("resonance_compass", () -> new com.aof.industry.resonance.ResonanceCompassItem(new Item.Properties()));
     public static final RegistryObject<Item> INSPECTORS_SPECTACLES = ITEMS.register("inspectors_spectacles", () -> new com.aof.industry.resonance.SpectaclesItem(new Item.Properties()));
 
+    // ---- Stage III, Ch 10: holding the hum (owner approved 22 Dec; the liquid is in resonance/RawResonance) ----
+    private static BlockBehaviour.Properties resonanceMachine(java.util.function.ToIntFunction<net.minecraft.world.level.block.state.BlockState> light) {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0f, 6.0f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion().lightLevel(light);
+    }
+    public static final RegistryObject<Block> RESONANCE_EXTRACTOR = block("resonance_extractor", () -> new com.aof.industry.resonance.ExtractorBlock(
+            resonanceMachine(s -> s.getValue(com.aof.industry.resonance.ExtractorBlock.LIT) ? 11 : 6)));
+    public static final RegistryObject<Block> RESONANCE_ATTUNER = block("resonance_attuner", () -> new com.aof.industry.resonance.AttunerBlock(resonanceMachine(s -> 9)));
+    public static final RegistryObject<Block> RESONANCE_CELL = block("resonance_cell", () -> new com.aof.industry.resonance.CellBlock(
+            resonanceMachine(s -> s.getValue(com.aof.industry.resonance.CellBlock.LEVEL) == 0 ? 0 : 4 + s.getValue(com.aof.industry.resonance.CellBlock.LEVEL))));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.resonance.ExtractorBlockEntity>> RESONANCE_EXTRACTOR_BE = BLOCK_ENTITIES.register("resonance_extractor",
+            () -> BlockEntityType.Builder.of(com.aof.industry.resonance.ExtractorBlockEntity::new, RESONANCE_EXTRACTOR.get()).build(null));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.resonance.AttunerBlockEntity>> RESONANCE_ATTUNER_BE = BLOCK_ENTITIES.register("resonance_attuner",
+            () -> BlockEntityType.Builder.of(com.aof.industry.resonance.AttunerBlockEntity::new, RESONANCE_ATTUNER.get()).build(null));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.resonance.CellBlockEntity>> RESONANCE_CELL_BE = BLOCK_ENTITIES.register("resonance_cell",
+            () -> BlockEntityType.Builder.of(com.aof.industry.resonance.CellBlockEntity::new, RESONANCE_CELL.get()).build(null));
+    public static final RegistryObject<Item> RESONANCE_PHIAL = ITEMS.register("resonance_phial", () -> new com.aof.industry.resonance.ResonancePhialItem(new Item.Properties()));
+
     // ---- materials ----
     public static final RegistryObject<Item> RAW_EMBERSTONE = item("raw_emberstone");
     public static final RegistryObject<Item> RAW_MOONSILVER = item("raw_moonsilver");
@@ -303,6 +320,7 @@ public final class Registry {
 
     public static void init(IEventBus bus) {
         com.aof.industry.compat.Molten.register(bus);     // before BLOCKS and ITEMS, which carry its blocks and buckets
+        com.aof.industry.resonance.RawResonance.register(bus);   // the same for Raw Resonance
         BLOCKS.register(bus);
         ITEMS.register(bus);
         BLOCK_ENTITIES.register(bus);

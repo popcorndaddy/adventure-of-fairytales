@@ -67,6 +67,13 @@ public final class Spectacles {
             return out;
         }
         BlockEntity be = level.getBlockEntity(pos);
+        if (be instanceof CellBlockEntity c) {
+            long[] t = c.stackTotals();
+            out.add(Component.translatable("block.aof_industry.resonance_cell.holds", PowerReading.number(t[0]), PowerReading.number(t[1])));
+            return out;
+        }
+        if (be instanceof AttunerBlockEntity a) { out.add(a.status()); return out; }
+        if (be instanceof ExtractorBlockEntity x) { out.add(x.status()); return out; }
         if (be instanceof AssemblerBlockEntity a) {
             StorageNet net = a.reach();
             out.add(Component.translatable("spectacles.aof_industry.assembler", net.size(), net.machines().size()));

@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "aof_industry:item/resonance_phial_0"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "aof_industry:fill": 0.323
+      },
+      "model": "aof_industry:item/phial/resonance_phial_1"
+    },
+    {
+      "predicate": {
+        "aof_industry:fill": 0.657
+      },
+      "model": "aof_industry:item/phial/resonance_phial_2"
+    },
+    {
+      "predicate": {
+        "aof_industry:fill": 0.99
+      },
+      "model": "aof_industry:item/phial/resonance_phial_3"
+    }
+  ]
+}

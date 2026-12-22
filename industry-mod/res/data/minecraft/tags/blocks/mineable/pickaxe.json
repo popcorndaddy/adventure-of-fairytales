@@ -32,6 +32,9 @@
     "aof_industry:resonance_sliver",
     "aof_industry:resonance_bloom",
     "aof_industry:resonance_cluster",
-    "aof_industry:echo_bloom"
+    "aof_industry:echo_bloom",
+    "aof_industry:resonance_extractor",
+    "aof_industry:resonance_attuner",
+    "aof_industry:resonance_cell"
   ]
 }

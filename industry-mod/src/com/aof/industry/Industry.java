@@ -28,6 +28,8 @@ public final class Industry {
         MinecraftForge.EVENT_BUS.addListener(DebugCommand::register);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.filter.ChestFilter::clip);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.resonance.Spectacles::tick);
+        if (net.minecraftforge.fml.ModList.get().isLoaded("irons_spellbooks"))        // a full Resonance Phial gives back mana
+            bus.addListener((net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent e) -> com.aof.industry.compat.IronsCompat.init());
         if (net.minecraftforge.fml.ModList.get().isLoaded("curios")) {               // the spectacles in Curios's head slot
             bus.addListener((net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent e) -> com.aof.industry.compat.CuriosCompat.init());
             if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)

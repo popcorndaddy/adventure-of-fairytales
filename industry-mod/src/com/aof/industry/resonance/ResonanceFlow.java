@@ -1,0 +1,53 @@
+package com.aof.industry.resonance;
+
+/**
+ * Chapter 10's numbers, kept apart from Minecraft so the bench can check them: how fast an Extractor draws, how a stack of
+ * Cells fills and empties, what the jars and Phials show, and the arc the stream of light follows.
+ */
+public final class ResonanceFlow {
+    private ResonanceFlow() {}
+
+    /** mB of Raw Resonance an Extractor draws each tick: perStone mB a second for every Singing Stone in reach, up to maxStones. */
+    public static double extractPerTick(int stones, double perStone, int maxStones) {
+        return Math.min(Math.max(stones, 0), maxStones) * perStone / 20.0;
+    }
+
+    /** The light in a Cell, 0 (empty) to 8 (full). Any charge shows at least one step; only a full Cell shows all eight. */
+    public static int cellLevel(long stored, long cap) { return steps(stored, cap, 8); }
+    /** A Phial's look, 0 (empty) to 3 (full). */
+    public static int phialLevel(long stored, long cap) { return steps(stored, cap, 3); }
+    private static int steps(long stored, long cap, int n) {
+        if (stored <= 0 || cap <= 0) return 0;
+        if (stored >= cap) return n;
+        return (int) Math.max(1, Math.min(n - 1, Math.ceil(n * (double) stored / cap)));
+    }
+
+    /** Fills a stack of Cells bottom first (index 0 is the bottom); returns how much went in. */
+    public static long fill(long[] stored, long cap, long amount) {
+        long in = 0;
+        for (int i = 0; i < stored.length && amount > in; i++) {
+            long take = Math.min(cap - stored[i], amount - in);
+            if (take > 0) { stored[i] += take; in += take; }
+        }
+        return in;
+    }
+
+    /** Takes from a stack of Cells top first; returns how much came out. */
+    public static long drain(long[] stored, long amount) {
+        long out = 0;
+        for (int i = stored.length - 1; i >= 0 && amount > out; i--) {
+            long take = Math.min(stored[i], amount - out);
+            if (take > 0) { stored[i] -= take; out += take; }
+        }
+        return out;
+    }
+
+    /** A point on the stream of light at t (0 at the sender, 1 at the Cell): a gentle arc that rises higher the further it goes. */
+    public static double[] stream(double[] a, double[] b, double t) {
+        double dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2];
+        double lift = 0.8 + 0.12 * Math.sqrt(dx * dx + dy * dy + dz * dz);
+        double[] c = {(a[0] + b[0]) / 2, Math.max(a[1], b[1]) + lift, (a[2] + b[2]) / 2};
+        double u = 1 - t;
+        return new double[]{u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1], u * u * a[2] + 2 * u * t * c[2] + t * t * b[2]};
+    }
+}

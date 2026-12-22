@@ -20,6 +20,8 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.BooleanValue POCKETS;
     public static final ForgeConfigSpec.IntValue POCKET_RARITY, COMPASS_REACH, SPECTACLES_RANGE;
     public static final ForgeConfigSpec.DoubleValue ECHO_BLOOM_CHANCE, RESONANCE_GROWTH;
+    public static final ForgeConfigSpec.DoubleValue EXTRACTOR_PER_STONE, PHIAL_MANA_SHARE;
+    public static final ForgeConfigSpec.IntValue EXTRACTOR_MAX_STONES, ATTUNE_RATE, RESONANCE_PER_MB, SHARD_MB, CELL_CAPACITY, STREAM_REACH, PHIAL_CAPACITY, PHIAL_COOLDOWN;
     public static final ForgeConfigSpec.BooleanValue ANVIL_BEAT;
 
     public static final ForgeConfigSpec.BooleanValue ROTATION;
@@ -95,6 +97,18 @@ public final class ServerConfig {
                 .defineInRange("compassReach", 6, 1, 16);
         SPECTACLES_RANGE = b.comment("How many blocks away the Inspector's Spectacles outline what an Assembler reaches.")
                 .defineInRange("spectaclesRange", 16, 4, 64);
+        EXTRACTOR_PER_STONE = b.comment("mB of Raw Resonance a Resonance Extractor draws each second for every Singing Stone within 6 blocks.")
+                .defineInRange("extractorPerStone", 1.0, 0.0, 100.0);
+        EXTRACTOR_MAX_STONES = b.comment("Most Singing Stones an Extractor counts.").defineInRange("extractorMostStones", 12, 1, 64);
+        ATTUNE_RATE = b.comment("Resonance the Attuner makes each tick (20 ticks = 1 second).").defineInRange("attuneRate", 10, 1, 1000);
+        RESONANCE_PER_MB = b.comment("Resonance made from each mB of Raw Resonance.").defineInRange("resonancePerMb", 10, 1, 1000);
+        SHARD_MB = b.comment("mB of Raw Resonance one Resonance Shard melts into in the Attuner.").defineInRange("shardMb", 100, 1, 1000);
+        CELL_CAPACITY = b.comment("Resonance one Resonance Cell holds.").defineInRange("cellCapacity", 50000, 1000, 10_000_000);
+        STREAM_REACH = b.comment("How many blocks the Attuner's stream of light reaches to find a Cell.").defineInRange("streamReach", 12, 2, 32);
+        PHIAL_CAPACITY = b.comment("Resonance one Resonance Phial carries.").defineInRange("phialCapacity", 1000, 100, 100_000);
+        PHIAL_MANA_SHARE = b.comment("With Iron's Spells: the share of your mana a full Phial gives back (0 turns it off).")
+                .defineInRange("phialManaShare", 0.33, 0.0, 1.0);
+        PHIAL_COOLDOWN = b.comment("Ticks before you can drink another Phial.").defineInRange("phialCooldown", 600, 0, 72000);
         b.pop();
         b.push("sorting_station");
         SORTER_PACE = b.comment("Ticks between the Sorting Station sending one lot (20 ticks = 1 second).")
