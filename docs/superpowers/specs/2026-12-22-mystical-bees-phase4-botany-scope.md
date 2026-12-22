@@ -1,6 +1,6 @@
 # Mystical Bees phase 4, Botany: scope proposal (22 Dec 2026)
 
-> **Status (22 Dec 2026):** APPROVED 22 Dec and built on `claude/project-thread-874y6f` (art approved; Rimebloom, Mossbloom and Duskshade flowers redrawn, option A picked for each). Essence uses beyond the flower: asked, waiting on the owner.
+> **Status (22 Dec 2026):** APPROVED 22 Dec and built on `claude/project-thread-874y6f` (art approved; Rimebloom, Mossbloom and Duskshade flowers redrawn, option A picked for each). Essence uses: owner said "Add the resources" (22 Dec), built.
 
 Owner, 22 Dec: "Start phase 4 first" (test phase 3 on his PC later; he is away from home).
 
@@ -63,3 +63,5 @@ is not wanted now. Art is previewed before anything is built.
 - Decorations: Smooth Beeswax (4 wax), Beeswax Tiles (4 smooth make 4), Carved Beeswax (2 slabs), stairs and slabs for
   smooth and tiles, stonecutter recipes; Glow Wax Candle (comes lit, bare hand toggles, glows underwater), Soul Wax
   Candle (soul-blue flame, a Grave Bee flower), Moonpetal Lantern (light 12).
+- Essence uses (owner, 22 Dec: "Add the resources"): Blaze Powder and Magma Cream; Packed and Blue Ice; Moss Blocks
+  and Mossy Cobblestone; Soul Soil and Bones; each essence in one Iron's focus tag (fire, ice, nature, blood).

@@ -30,10 +30,12 @@ checked air box) are fixed.
   **Selftest:** "Phase 4" step (each hybrid crosses and drops its pollen, Echo Bloom sways near a sensor and not 13
   away, Glow Wax candle stays lit underwater, Soul Wax candle lights and is a Grave flower). Its air box is now 17 deep.
 
-## Still open
+## Essence uses (owner, 22 Dec: "Add the resources")
 
-- Colten has been asked whether the four essences should also craft into a few resources before the sets arrive in
-  phase 5. If he says yes, the recipes follow on the same branch as a small addendum.
+Until the sets arrive in phase 5, each essence also crafts into resources (`recipes/essence/`, shaped): Cinderbloom
+6 Blaze Powder, 4 Magma Cream (with a slime ball); Rimebloom 8 Packed Ice, 2 Blue Ice (round packed ice); Mossbloom 8
+Moss Blocks, 8 Mossy Cobblestone (round 8 cobblestone); Duskshade 8 Soul Soil, 6 Bones. Each essence joins one Iron's
+Spells focus tag: fire, ice, nature, blood. The Field Guide's Set Hybrids entry shows them.
 
 ## Check in game
 
