@@ -58,28 +58,10 @@ ECTOPLASM = [
     "...o.......d....",
     "................"]
 
-# The Muffling Charm. The first try (a sleeping face) read as a smile (owner, 22 Dec), so two other marks:
-# A: a little bell wrapped in a band of cloth, the plain sign of something muffled
-CHARM_PAL = {"c": "#7a6a5a", "C": "#4f4338", "B": "#6e4a12", "b": "#b8860f", "y": "#f2c94c", "Y": "#fff2b0",
-             "w": "#e2e6ef", "g": "#a9b0c2", "G": "#5f6470",
-             "D": "#0b171d", "R": "#1f3b48", "M": "#2a6f70", "s": "#e2e6ef", "S": "#a9b0c2"}
-CHARM_BELL = [
-    "................",
-    ".......cc.......",
-    "......c..C......",
-    ".......CC.......",
-    "......BBBB......",
-    ".....BYyybB.....",
-    ".....ByyybB.....",
-    "....wwwwwwgG....",
-    "....wggggggG....",
-    "....GGGGGGGG....",
-    "....BybbbbbB....",
-    "...BybbbbbbbB...",
-    "...BBBBBBBBBB...",
-    ".......Bb.......",
-    "................",
-    "................"]
+# The Muffling Charm. The first try (a sleeping face) read as a smile (owner, 22 Dec); of a wrapped bell and fading
+# rings, the owner chose the rings ("Fading rings").
+CHARM_PAL = {"c": "#7a6a5a", "C": "#4f4338", "D": "#0b171d", "R": "#1f3b48", "M": "#2a6f70", "s": "#e2e6ef",
+             "S": "#a9b0c2"}
 # B: a sculk disc with a sound fading out in rings, bright at its source and gone by the edge
 CHARM_RINGS = [
     "................",
@@ -127,8 +109,7 @@ def build():
     out["frost_essence"] = draw(b1.STORM_ESSENCE, FROST_ESSENCE_PAL)
     out["ectoplasm"] = draw(ECTOPLASM, ECTOPLASM_PAL)
     out["calm_hive_upgrade"] = calm_upgrade()
-    out["muffling_charm_a_bell"] = draw(CHARM_BELL, CHARM_PAL)
-    out["muffling_charm_b_rings"] = draw(CHARM_RINGS, CHARM_PAL)
+    out["muffling_charm"] = draw(CHARM_RINGS, CHARM_PAL)
     return out
 
 
@@ -216,3 +197,105 @@ if __name__ == "__main__":
     print(ectoplasm_gif(tag))
     if "--write" in sys.argv:
         write(imgs)
+
+
+# ---------------------------------------------------------------- subtle effects, as batches 1 and 2 have
+def _fx():
+    import batch1_effects_art as fx
+    return fx
+
+
+def moon_pollen_fx():
+    """The gold flecks glint in turn, with a small cross of light."""
+    fx = _fx()
+    base = build()["moon_pollen"]
+    f1 = fx.dots(base, [(2, 1)], "#fff6c8", only_clear=False)
+    f1 = fx.dots(f1, [(2, 0), (1, 1), (3, 1)], "#f2c94c")
+    f2 = fx.dots(base, [(14, 7)], "#fff6c8", only_clear=False)
+    f2 = fx.dots(f2, [(14, 6), (13, 7), (15, 7), (14, 8)], "#f2c94c")
+    return [base, f1, f2], [(0, 40), (1, 4), (0, 30), (2, 4), (0, 10)]
+
+
+def mist_pollen_fx():
+    """A wisp of steam lifts off the top and fades."""
+    fx = _fx()
+    base = build()["mist_pollen"]
+    f1 = fx.dots(base, [(11, 0)], "#e9ecef")
+    f2 = fx.dots(base, [(12, 0)], "#b8bec6")
+    f3 = fx.dots(fx.dots(base, [(10, 0)], "#e9ecef"), [(3, 2)], "#b8bec6")
+    return [base, f1, f2, f3], [(0, 24), (1, 4), (2, 4), (0, 16), (3, 4), (0, 8)]
+
+
+def hush_pollen_fx():
+    """A slow, faint pulse, the way sculk breathes."""
+    fx = _fx()
+    base = build()["hush_pollen"]
+    e, dk, md, lt, fl, hi = [fx.rgb(c) for c in POLLENS["hush_pollen"]]
+    return [base, fx.remap(base, {md: "#5d5776", lt: "#a39dbb"})], None
+
+
+def frost_essence_fx():
+    """Frost motes drift off the orb, like the Storm and Ember Essences' sparks."""
+    clean = [r.replace("a", ".").replace("A", ".") for r in b1.STORM_ESSENCE]
+
+    def motes(rows, pts):
+        rows = [list(r) for r in rows]
+        for (x, y), c in pts.items():
+            rows[y][x] = c
+        return ["".join(r) for r in rows]
+
+    pal = FROST_ESSENCE_PAL
+    bright = dict(pal); bright.update({"2": pal["3"], "3": pal["4"]})
+    return [draw(clean, pal), draw(motes(clean, {(11, 3): "A"}), pal),
+            draw(motes(clean, {(11, 2): "a", (4, 3): "A"}), bright), draw(motes(clean, {(12, 1): "a", (4, 2): "a"}), pal)], \
+        [(0, 16), (1, 4), (2, 4), (3, 4), (0, 10)]
+
+
+def charm_fx():
+    """A sound fading out: the rings light up from the source outward, then go quiet."""
+    up = lambda rows, ch, to: [r.replace(ch, to) for r in rows]
+    pal = dict(CHARM_PAL); pal.update({"L": "#e2e6ef", "K": "#7fc2c0"})
+    f0 = draw(CHARM_RINGS, pal)
+    f1 = draw(up(CHARM_RINGS, "S", "L"), pal)
+    f2 = draw(up(up(CHARM_RINGS, "M", "K"), "S", "S"), pal)
+    return [f0, f1, f2], [(0, 40), (1, 3), (2, 3), (0, 20)]
+
+
+def anims():
+    return {"moon_pollen": (*moon_pollen_fx(), None), "mist_pollen": (*mist_pollen_fx(), None),
+            "hush_pollen": (*hush_pollen_fx(), None), "frost_essence": (*frost_essence_fx(), None),
+            "ectoplasm": (*ectoplasm_frames(), None), "muffling_charm": (*charm_fx(), None)}
+
+
+def anim_sheet_gif(tag="v1"):
+    fx = _fx()
+    a = anims()
+    seqs = {n: fx.frames_from(t, f) for n, (f, t, _) in a.items()}
+    n_frames = max(len(sq) for sq in seqs.values())
+    W = 150
+    pics = []
+    for i in range(n_frames):
+        sh = Image.new("RGBA", (W * len(a), 170), (139, 139, 139, 255))
+        d = ImageDraw.Draw(sh)
+        for j, name in enumerate(a):
+            sq = seqs[name]
+            bg = Image.new("RGBA", (16, 16), (139, 139, 139, 255))
+            bg.alpha_composite(sq[i % len(sq)])
+            sh.alpha_composite(bg.resize((128, 128), Image.NEAREST), (j * W + 11, 26))
+            d.text((j * W + 8, 6), name.replace("_", " "), fill=(255, 255, 255, 255))
+        pics.append(sh.convert("P", palette=Image.ADAPTIVE))
+    p = b1.PREVIEW / f"batch3_effects_{tag}.gif"
+    pics[0].save(p, save_all=True, append_images=pics[1:], duration=50, loop=0, disposal=2)
+    return p
+
+
+def write_anims():
+    fx = _fx()
+    for name, (frames, timing, _) in anims().items():
+        fx.write_anim(b1.ITEMS, name, frames, timing)
+
+
+if __name__ == "__main__" and "--effects" in sys.argv:
+    print(anim_sheet_gif(tag))
+if __name__ == "__main__" and "--write" in sys.argv:
+    write_anims()

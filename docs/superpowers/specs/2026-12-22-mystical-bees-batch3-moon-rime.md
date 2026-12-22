@@ -140,4 +140,8 @@ genes) with a deeper version. **Answer (22 Dec): "Keep, deeper form".**
    **Moon Bee (22 Dec):** three looks and a mix shown (`batch3_bee_art.py`); owner: "i still think im going to stick
    with C": moonbeam body (pale silver-lilac), deep amethyst stripes, a gold crescent on its back.
    **Frost Bee (22 Dec):** vivid glacier blue body, white rime stripes, a frost crystal on its back: "Looks right".
+   **Items (22 Dec, `batch3_items_art.py`):** combs, pollens, Frost Essence, Calm Hive upgrade: "the rest looks really
+   good". Ectoplasm: "should have like little 'souls' flying through it every now and then" (added: two small souls
+   rise through it every few seconds). Muffling Charm: the sleeping face read as a smile; of a wrapped bell and fading
+   rings the owner chose "Fading rings".
 7. Rare look-alikes for Moon and Rime, if the owner wants more.
