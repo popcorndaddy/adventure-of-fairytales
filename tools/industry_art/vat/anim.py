@@ -63,13 +63,17 @@ def pot(dy, legs=True):
     return e
 STAND, HANG = -5.5, -2.5                                # how far the pot sits down in its block, standing and hanging
 ON_FIRE = STAND - 9                                     # sitting on a campfire's logs (the campfire is 7 pixels tall)
+# The campfire's own flame reaches a pixel into the block above, which on a campfire is inside the pot: there the pot is filled
+# up to just over that (FIRE_FLOOR), so the flame never shows inside it, and the brew sits near the brim.
+FIRE_FLOOR = 1.3
+def fire_floor(): return [el((2.4, ON_FIRE + 13.5, 2.4), (13.4, FIRE_FLOOR, 13.4), {'up': 'floor'})]
 BODY = pot(STAND)
 def licks(dy, f):
     """On a campfire the flames spread up round the pot's belly (owner, 21 Dec 20:57; "slightly less", 20:59): one small tongue
     of fire on each side, a whole flame shape hugging the belly, flickering gently, out of step with the others."""
     out = []; y0 = 6.2 + dy; k = 0
     for face, plane, fixed in (('north', 'x', 1.0), ('south', 'x', 15.0), ('west', 'z', 1.0), ('east', 'z', 15.0)):
-        for c in ((6.4,) if face in ('north', 'east') else (9.6,)):
+        for c in (8.0,):                                                 # centred on each side (owner 21:00)
             h = 3.4 + 0.45 * math.sin(f * 0.7 + k * 1.9); w = 1.9; k += 1
             if plane == 'x': lo, hi = (c - w, y0, fixed), (c + w, y0 + h, fixed + .01)
             else: lo, hi = (fixed, y0, c - w), (fixed + .01, y0 + h, c + w)
