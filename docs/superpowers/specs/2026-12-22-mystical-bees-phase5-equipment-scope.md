@@ -24,8 +24,10 @@ adds +25% school spell power and +15% resistance to its school.
 - Its loop (bible section 12): sprinting and hitting build Charge; a full Charge makes the next hit chain lightning to
   up to 4 hostile mobs. Full-set ability: Storm Dash, a short lightning dash with a cooldown.
 - Its recipe: the bible replaces the long chain (Storm, Ward and Royal Resin from the old hybrid bees, plates, the Crown
-  Sigil and the Storm Core) with one essence per element. Proposed: each piece is a smithing upgrade of Mystical
-  Agriculture's Supremium armour with a Storm Plating made from Storm Essence, Stormbloom Essence and Charged Pollen.
+  Sigil and the Storm Core) with one essence per element. Today each piece is a smithing upgrade of Mystical
+  Agriculture's Awakened Supremium armour (Storm Core as the template, a Stormforged Plating as the addition); proposed:
+  keep that upgrade, but make the plating from Storm Essence, Stormbloom Essence and Charged Pollen, and the template
+  from one Storm Core-like item per set.
   The old Storm, Ward and Crown Bees and their resins then have no job left (retired in phase 8 with your OK).
 - Weapon damage: every set's weapon shares one tier, set after comparing with the pack's best weapons on your PC.
 
