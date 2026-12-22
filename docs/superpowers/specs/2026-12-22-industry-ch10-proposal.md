@@ -1,6 +1,6 @@
 # Chapter 10, "Holding the Hum": proposal (Duet, 22 Dec 2026, for the owner's OK)
 
-Status: PROPOSED. Nothing built yet. From the v2 spec (§2 Ch 10 and "Finding and using Resonance"): Resonance Extractor, Raw
+> **Status:** PROPOSED. Nothing built yet. From the v2 spec (§2 Ch 10 and "Finding and using Resonance"): Resonance Extractor, Raw
 Resonance, Resonance Attuner, Resonance Cell and Phial, streams of light between Resonance blocks, no pipes.
 
 ## The player's moment
