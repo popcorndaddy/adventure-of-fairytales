@@ -70,7 +70,7 @@ def frame(f,n=12):
     bob=0
     for y,r in enumerate(sk):
         for x,ch in enumerate(r):
-            if ch!='.': g[3+y+bob][12+x]=ch
+            if ch!='.': g[2+y+bob][12+x]=ch
     draw_w(True)
     return [''.join(r) for r in g]
 FRAMES=[frame(f) for f in range(12)]

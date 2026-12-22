@@ -74,9 +74,9 @@ for f, t, reg in (((12.55, 21.5, 7.75), (13.05, 24.5, 8.25), R_CHAIN), ((12.3, 2
     e = cube(f, t, reg, reg); e['rot'] = -45; E.append(e)
 # skull (drawn spinning by the item renderer; group 'skull')
 SK = []
-SK.append(cube((6, 24, 6), (10, 28, 10), R_SKULL_SIDE, R_SKULL_TOP, R_SKULL_BOTTOM, R_SKULL_FRONT, 'skull'))
+SK.append(cube((6.5, 24.5, 6.5), (9.5, 27.5, 9.5), R_SKULL_SIDE, R_SKULL_TOP, R_SKULL_BOTTOM, R_SKULL_FRONT, 'skull'))
 SK[-1]['faces']['north'] = R_SKULL_BACK
-SK.append(cube((6.5, 22.5, 6.75), (9.5, 24, 9.75), R_JAW_SIDE, R_JAW_TOP, R_JAW_TOP, R_JAW_FRONT, 'skull'))
+SK.append(cube((6.9, 23.4, 7.1), (9.1, 24.5, 9.35), R_JAW_SIDE, R_JAW_TOP, R_JAW_TOP, R_JAW_FRONT, 'skull'))
 
 # ---- Minecraft JSON ----
 def uv(reg):
@@ -163,7 +163,7 @@ def flames(t):
     out = []
     for k in range(2):
         th = t + k * math.pi
-        x, z, y = 8 + 3.2 * math.cos(th), 8 + 3.2 * math.sin(th), 25.5 + 0.8 * math.sin(2 * th)
+        x, z, y = 8 + 2.9 * math.cos(th), 8 + 2.9 * math.sin(th), 25.5 + 0.8 * math.sin(2 * th)
         out.append(((x, y, z), R_SOUL, 1.6))
     return out
 
