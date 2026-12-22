@@ -32,6 +32,7 @@ fire or lava in the Overworld) and **Echo Bloom** (wild in the deep dark; sways 
 ## Questions for the owner (one at a time)
 
 1. Products, uses and jobs in the table above.
+   **Answer (22 Dec): "Looks right".**
 2. How a Cinder Bee becomes an Ember Bee (proposed: each time it comes home to a hive with lava within 4 blocks,
    about 1 in 20, sure by the tenth time, like the Thunder Bee's lightning rule). Also rare in bastions?
 3. Grave Bee climate: never uneasy (undead), or hot like its valley?
