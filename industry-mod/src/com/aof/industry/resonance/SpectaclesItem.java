@@ -17,7 +17,8 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 /**
- * Inspector's Spectacles (the owner's pick over a monocle, 22 Dec): round wire glasses worn in the head slot. While you wear
+ * Inspector's Spectacles (the owner's pick over a monocle, 22 Dec): round wire glasses worn in the head slot, or Curios's
+ * head slot when Curios is installed, so they don't cost you a helmet. While you wear
  * them you see the workshop's hidden workings: what your Assembler reaches (outlined through walls), which way belts and arms
  * carry, and a readout of the machine or Singing Stone you look at. The work is in Spectacles (server) and SpectaclesOverlay.
  */
@@ -28,7 +29,12 @@ public class SpectaclesItem extends Item implements Equipable {
     @Override public SoundEvent getEquipSound() { return SoundEvents.ARMOR_EQUIP_CHAIN; }
     @Override public InteractionResultHolder<ItemStack> use(Level level, Player p, InteractionHand hand) { return swapWithEquipmentSlot(this, level, p, hand); }
 
-    public static boolean worn(@Nullable Player p) { return p != null && p.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof SpectaclesItem; }
+    /** Set by the Curios compat when Curios is installed: whether the player wears them in a Curios slot. */
+    public static java.util.function.Predicate<Player> inCurioSlot = p -> false;
+
+    public static boolean worn(@Nullable Player p) {
+        return p != null && (p.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof SpectaclesItem || inCurioSlot.test(p));
+    }
 
     @Override public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tip, TooltipFlag flag) {
         tip.add(Component.translatable("item.aof_industry.inspectors_spectacles.tip").withStyle(net.minecraft.ChatFormatting.GRAY));

@@ -28,6 +28,11 @@ public final class Industry {
         MinecraftForge.EVENT_BUS.addListener(DebugCommand::register);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.filter.ChestFilter::clip);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.resonance.Spectacles::tick);
+        if (net.minecraftforge.fml.ModList.get().isLoaded("curios")) {               // the spectacles in Curios's head slot
+            bus.addListener((net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent e) -> com.aof.industry.compat.CuriosCompat.init());
+            if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
+                bus.addListener((net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent e) -> com.aof.industry.compat.CuriosClient.init());
+        }
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.AddReloadListenerEvent e) -> { e.addListener(new com.aof.industry.assembler.MachineKinds()); e.addListener(new com.aof.industry.sorting.Families()); });
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) -> {
             if (e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) com.aof.industry.assembler.AssemblerSync.send(p); });
