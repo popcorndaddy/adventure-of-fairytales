@@ -27,6 +27,16 @@ public class ArmTest {
         boolean moves = true; for (int t = 0; t < ArmMotion.CYCLE; t += 3) { var p = ArmMotion.at(t); var q = ArmMotion.at(t + 3); if (dyaw(p.yaw(), q.yaw()) + Math.abs(p.shoulder() - q.shoulder()) + Math.abs(p.elbow() - q.elbow()) + Math.abs(p.jaws() - q.jaws()) < .2) moves = false; }
         ok("nothing is frozen: some part moves in every 3 ticks", moves, "");
         ok("idle breathes but stays near rest", Math.abs(ArmMotion.idle(37, 0).jaws() - p0.jaws()) <= 1.3 && ArmMotion.idle(0, 0).yaw() == p0.yaw(), ArmMotion.idle(37, 0));
+        // follow-through (22 Dec): the wrist lags the turn, settles, and never jumps
+        ok("the wrist hangs still at rest", Math.abs(p0.sway()) < .01 && Math.abs(p0.tilt()) < .01 && Math.abs(pEnd.sway()) < .01 && Math.abs(pEnd.tilt()) < .01, p0 + " / " + pEnd);
+        ok("the wrist swings against the turn mid-swing", ArmMotion.at(9).sway() < -2 && ArmMotion.at(30).sway() < -2, ArmMotion.at(9).sway() + " " + ArmMotion.at(30).sway());
+        ok("it swings back a little after the turn stops", ArmMotion.at(17).sway() > 0.3, ArmMotion.at(17).sway());
+        ok("it has all but settled (under 2 degrees) when it grips and lets go", Math.abs(ArmMotion.at(ArmMotion.GRIP).sway()) < 2 && Math.abs(ArmMotion.at(ArmMotion.RELEASE).sway()) < 2,
+                ArmMotion.at(ArmMotion.GRIP).sway() + " " + ArmMotion.at(ArmMotion.RELEASE).sway());
+        double worstS = 0, maxS = 0;
+        for (int i = 1; i <= ArmMotion.CYCLE * 4; i++) { var p = ArmMotion.at(i / 4.0); var q = ArmMotion.at((i - 1) / 4.0);
+            worstS = Math.max(worstS, Math.max(Math.abs(p.sway() - q.sway()), Math.abs(p.tilt() - q.tilt()))); maxS = Math.max(maxS, Math.max(Math.abs(p.sway()), Math.abs(p.tilt()))); }
+        ok("the wrist's swing is smooth (under 2 degrees a quarter tick) and modest (under 12)", worstS < 2 && maxS <= 12, worstS + " / " + maxS);
         System.out.println(passes + " passed, " + fails + " failed");
         if (fails > 0) System.exit(1);
     }

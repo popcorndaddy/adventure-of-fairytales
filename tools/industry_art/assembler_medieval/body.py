@@ -159,3 +159,37 @@ class Painter:
         if j == 0: return 'e'
         if j == H - 1 and H > 1: return 'b'
         return 'e' if i % 5 == 2 else ('b' if i % 5 == 3 else 'd')
+
+    # -- more workshop materials (22 Dec, for the Transfer Arm and the blocks after it) --------------------------------------
+    def m_brass(self, r, i, j, W, H, key):
+        n = self.h('br', i, j, key)
+        if j == 0 or (i == 0 and W > 2): return 'J' if n < .8 else 'I'               # polished edge
+        if (j == H - 1 and H > 1) or (i == W - 1 and W > 2): return 'H'
+        return 'J' if n < .08 else ('H' if n > .9 else 'I')
+
+    def m_steel(self, r, i, j, W, H, key):
+        along = i if W >= H else j                                                    # polished along its length
+        if (j == 0 and H > 1) or (i == 0 and W > 1 and H > W): return 'Z'
+        if (j == H - 1 and H > 1) or (i == W - 1 and W > 1 and H > W): return 'X'
+        return 'Z' if self.h('sl', along // 3, key) < .2 else 'Y'
+
+    def m_gauge(self, r, i, j, W, H, key):
+        """A pressure gauge: brass rim, cream dial, a red needle."""
+        if i in (0, W - 1) or j in (0, H - 1): return 'J' if j < H / 2 else 'H'   # brass rim
+        if i == W - 2 and j == 1: return 'W'                                          # the needle's tip, up to the right
+        if (i, j) == (W // 2, H // 2) or (W > 4 and (i, j) == (W // 2 + 1, H // 2 - 1)): return 'W'
+        return 'V'
+
+    def m_lens(self, r, i, j, W, H, key):
+        """A violet glass eye in an iron rim (glows)."""
+        if i in (0, W - 1) or j in (0, H - 1): return 'c'
+        if i == 1 and j == 1: return 't'
+        return 'r' if j < H / 2 else 'q'
+
+    def m_tdrum(self, r, i, j, W, H, key):
+        """The arm's turntable, unrolled: iron plates, a brass band round the top, rivets low down."""
+        if j == 0: return 'J' if i % 4 else 'I'
+        if j == H - 2 and i % 3 == 1: return 'e'
+        if j == H - 1: return 'b'
+        if i % (W // 4) == 0: return 'b'
+        return 'd' if (i % (W // 4)) in (2, 3) else 'c'

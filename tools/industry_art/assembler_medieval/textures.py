@@ -17,7 +17,9 @@ PAL = {  # the workshop set (owner's pick, 22 Dec, colour option A): matches the
     # violet sight-glass (glows)
     'g': '2A1646', 'h': '3E2468', 'i': '7A4AC0', 'j': 'C8A8F0',
     # amethyst and violet (glows)
-    'p': '3A1F5E', 'q': '6A3AA8', 'r': '9A6AE0', 's': 'D8B8FF', 't': 'F6EEFF'}
+    'p': '3A1F5E', 'q': '6A3AA8', 'r': '9A6AE0', 's': 'D8B8FF', 't': 'F6EEFF',
+    # polished steel, a gauge's dial and needle (used by the other workshop blocks through body.py)
+    'X': '7E8088', 'Y': 'A4A6AE', 'Z': 'CACCD2', 'V': 'E8DCC0', 'W': 'A8301E'}
 R = {
     'stone': (0, 0, ["BCCDCCBCBCCDCCCB", "CDDEDDCDCDDDEDDC", "CDDDDDCDCDDDDDDC", "BCCDDCBmBCCDCCCB", "AmBBBAnmABBBBBnA", "CCDCCBCCCCDCCBCD",
                      "DDEDDCDDDDEDDCDD", "DDDDDCDDDDDDDCDD", "CCDDCBCCCDDCBCCD", "BnBBAmBBBBBBAmBB", "CCCDCCCCDCCCBCCD", "CDDEDDCDCDDEDDCD",

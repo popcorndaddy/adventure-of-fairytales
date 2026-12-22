@@ -44,6 +44,10 @@ public final class TransferArmRenderer implements BlockEntityRenderer<TransferAr
         stretch(ps, buf, ROD, st, light, overlay, a0, pitch, L);
         part(ps, buf, KNUCKLE, st, light, overlay, E[0], E[1], E[2], p.shoulder(), 0, false);
         part(ps, buf, FORE, st, light, overlay, E[0], E[1], E[2], p.elbow(), 0, false);
+        // the wrist hangs from the forearm: it swings against each turn and tips as it rises and falls (ArmMotion's follow-through)
+        ps.pushPose(); ps.translate(W[0] / 16, W[1] / 16, W[2] / 16);
+        ps.mulPose(Axis.ZP.rotationDegrees((float) p.sway())); ps.mulPose(Axis.XP.rotationDegrees((float) p.tilt()));
+        ps.translate(-W[0] / 16, -W[1] / 16, -W[2] / 16);
         part(ps, buf, HOUSING, st, light, overlay, W[0], W[1], W[2], 0, 0, false);
         for (int side = -1; side <= 1; side += 2) part(ps, buf, JAW, st, light, overlay, W[0], W[1] - 3.5, W[2] + side * 1.6, -side * p.jaws(), 0, side < 0);
         if (!be.held().isEmpty()) {
@@ -52,6 +56,7 @@ public final class TransferArmRenderer implements BlockEntityRenderer<TransferAr
             Minecraft.getInstance().getItemRenderer().renderStatic(be.held(), ItemDisplayContext.FIXED, light, overlay, ps, buf, level, 0);
             ps.popPose();
         }
+        ps.popPose();
         ps.popPose();
     }
     /** A part whose pivot (model 8,8,8) sits at x,y,z pixels, pitched about x; {@code mirror} turns it round to face the other way. */

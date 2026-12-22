@@ -1,103 +1,61 @@
-"""Transfer Arm preview: a GIF of one cycle at game speed (half-tick frames) and a contact sheet every 3 ticks.
+"""Transfer Arm preview from the shipped models, moved by the game's own ArmMotion (through PoseDump.java) with the same steps as
+client/TransferArmRenderer.java: a GIF of one cycle at game speed (half-tick frames) and a sheet of key ticks.
 python3 preview.py <assets/aof_industry> <vanilla textures> <out folder>     (vanilla textures: keep the output outside the repo)"""
-import math, os, sys
-H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H + '/../zview'); sys.path.insert(0, H)
+import math, os, sys, subprocess, tempfile, glob
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H + '/../zview')
 import numpy as np
 from PIL import Image, ImageDraw
-from zview import Scene, corners, default_uv
-import arm
+from zview import Scene
 A, VAN, OUT = sys.argv[1:4]
-R = {'aof_industry': A + '/textures', 'minecraft': VAN}
+M = A + '/models'; R = {'aof_industry': A + '/textures', 'minecraft': VAN}
+SH_Y, UPPER, FORE = 8, 10, 9
 
-def Rx(d):
-    a = math.radians(d); c, s = math.cos(a), math.sin(a); return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
-def Rz(d):
-    a = math.radians(d); c, s = math.cos(a), math.sin(a); return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
-def Ry(d):
-    a = math.radians(d); c, s = math.cos(a), math.sin(a); return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
-def box(s, M, o, lo, hi, tex, full=False):
-    """A box given in a part's own frame, turned by M and moved to o."""
-    for f in ('up', 'down', 'north', 'south', 'east', 'west'):
-        cs = [M @ np.array(c, float) + o for c in corners(f, lo, hi)]
-        n = np.cross(cs[1] - cs[0], cs[2] - cs[0]); n = -n / (np.linalg.norm(n) + 1e-9)
-        ax = int(np.argmax(np.abs(n))); sh = (.6, 1 if n[1] > 0 else .5, .8)[ax]
-        a = [v % 16 for v in lo]; uv = (0, 0, 16, 16) if full and f in ('east', 'west') else default_uv(f, a, [a[i] + hi[i] - lo[i] for i in range(3)])
-        s.face(cs, tex, uv, 0, sh)
+def poses(ticks):
+    root = H + '/../../..'; o = tempfile.mkdtemp()
+    subprocess.run(['javac', '--release', '17', '-d', o] + glob.glob(root + '/industry-mod/src/com/aof/industry/anim/*.java') + [H + '/PoseDump.java'], check=True)
+    r = subprocess.run(['java', '-cp', o, 'PoseDump'], input='\n'.join(map(str, ticks)), capture_output=True, text=True, check=True)
+    return [dict(zip(('yaw', 'shoulder', 'elbow', 'jaws', 'sway', 'tilt'), map(float, l.split()))) for l in r.stdout.split('\n') if l.strip()]
 
-import textures as TX
-def along(a, b):
-    """A frame whose -z runs from a to b (for rods)."""
-    z = -(b - a) / np.linalg.norm(b - a); up = np.array([0, 1.0, 0]) if abs(z[1]) < .95 else np.array([1.0, 0, 0])
-    x = np.cross(up, z); x /= np.linalg.norm(x); y = np.cross(z, x)
-    return np.stack([x, y, z], axis=1)
+def Rx(d): a = math.radians(d); c, s = math.cos(a), math.sin(a); return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
+def Ry(d): a = math.radians(d); c, s = math.cos(a), math.sin(a); return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+def Rz(d): a = math.radians(d); c, s = math.cos(a), math.sin(a); return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
 
-def part(s, M, o, lo, hi, tex, faces):
-    """A box with a designed atlas region on each face: faces = {face: (region, rotation)}; unnamed faces use '*'."""
-    for f in ('up', 'down', 'north', 'south', 'east', 'west'):
-        reg, rot = faces.get(f, faces.get('*'))
-        cs = [M @ np.array(c, float) + o for c in corners(f, lo, hi)]
-        n = np.cross(cs[1] - cs[0], cs[2] - cs[0]); n = -n / (np.linalg.norm(n) + 1e-9)
-        ax = int(np.argmax(np.abs(n))); sh = (.6, 1 if n[1] > 0 else .5, .8)[ax]
-        s.face(cs, tex, TX.uv(reg), rot, sh)
-
-def draw_arm(s, at, p, T, item=None):
-    """The arm at block `at` (pixel corner), facing north at yaw 0."""
-    t = T['arm']; o = np.array(at, float); C = o + np.array([8, 0, 8])
-    part(s, np.eye(3), o, (2, 0, 2), (14, 2, 14), t, {'up': ('base_top', 0), '*': ('base_side', 0)})
-    Y = Ry(-p['yaw'])
-    part(s, Y, C, (-4, 2, -4), (4, 6, 4), t, {'up': ('turret_top', 0), '*': ('turret_side', 0)})
-    part(s, Y, C, (-2, 2.5, 4), (2, 5.5, 4.6), t, {'south': ('gauge', 0), '*': ('band', 0)})                  # pressure gauge on the back
-    S = C + Y @ np.array([0, arm.SH[1] + 1, 0])
-    for side in (-1, 1):
-        part(s, Y, S + Y @ np.array([side * 3.75, 0, 0]), (-0.75, -3, -3), (0.75, 3, 3), t, {'east': ('cheek', 0), 'west': ('cheek', 0), '*': ('band', 0)})
-        part(s, Y @ Rx(p['shoulder'] * 2), S + Y @ np.array([side * 4.75, 0, 0]), (-0.25, -2.5, -2.5), (0.25, 2.5, 2.5), t, {'*': ('gear', 0)})
-    U = Y @ Rx(p['shoulder'])
-    part(s, U, S, (-2.5, -1.5, -arm.UPPER), (2.5, 1.5, 1.5), t, {'east': ('beam_side', 0), 'west': ('beam_side', 0), 'up': ('beam_top', 90), 'down': ('beam_top', 90), '*': ('band', 0)})
-    a0 = C + Y @ np.array([0, 6, 3]); a1 = S + U @ np.array([0, -1.5, -5])                      # steam piston, turret to arm
-    Pm = along(a0, a1); L = np.linalg.norm(a1 - a0)
-    part(s, Pm, a0, (-1, -1, -L * 0.55), (1, 1, 0), t, {'*': ('cylinder', 90)})
-    part(s, Pm, a0, (-0.5, -0.5, -L), (0.5, 0.5, 0), t, {'*': ('rod', 90)})
-    E = S + U @ np.array([0, 0, -arm.UPPER])
-    part(s, U, E, (-3, -2, -2), (3, 2, 2), t, {'east': ('knuckle', 0), 'west': ('knuckle', 0), '*': ('band', 0)})
-    F = Y @ Rx(p['elbow'])
-    part(s, F, E, (-1.5, -1.5, -arm.FORE), (1.5, 1.5, 1), t, {'east': ('fore_side', 0), 'west': ('fore_side', 0), 'up': ('fore_top', 90), 'down': ('fore_top', 90), '*': ('band', 0)})
-    part(s, F, E, (-0.5, 1.5, -arm.FORE + 1), (0.5, 2.5, -1), t, {'*': ('pipe', 90)})              # copper steam line along the top
-    W = E + F @ np.array([0, 0, -arm.FORE])
-    part(s, Y, W, (-2, -3.5, -2), (2, 1, 2), t, {'north': ('lens', 0), 'south': ('lens', 0), 'up': ('turret_top', 0), '*': ('knuckle', 0)})
-    for side in (-1, 1):                                                                       # two jaws hinged fore and aft, never crossing
-        G = Y @ Rx(-side * max(-3.0, p['fingers']))
-        hinge = W + Y @ np.array([0, -3.5, side * 1.6])
-        part(s, G, hinge, (-2, -arm.HAND, -0.75), (2, 0, 0.75), t, {'east': ('jaw', 90), 'west': ('jaw', 90), '*': ('jaw', 0)})
-        z0, z1 = (-1.6, 0.75) if side > 0 else (-0.75, 1.6)
-        part(s, G, hinge, (-2, -arm.HAND - 1.2, z0), (2, -arm.HAND, z1), t, {'*': ('jaw', 0)})       # hooked tip, turned in
-    if item is not None and p['holding']:
-        c = W + Y @ np.array([0, -3.5 - arm.HAND * 0.6, 0]); k = 2.6; d = Y @ np.array([k, 0, 0]); u = np.array([0, k, 0])
-        s.face((c - d + u, c + d + u, c - d - u), item, (0, 0, 16, 16), 0, 1.0); s.face((c + d + u, c - d + u, c + d - u), item, (0, 0, 16, 16), 0, 1.0)
-
-def cube(s, lo, hi, tex, top=None):
-    for f in ('up', 'north', 'east', 'south', 'west'):
-        a = [v % 16 for v in lo]; s.face(corners(f, lo, hi), top if f == 'up' and top is not None else tex, default_uv(f, a, [a[i] + hi[i] - lo[i] for i in range(3)]), 0, {'up': 1, 'north': .8, 'south': .8, 'east': .6, 'west': .6}[f])
-
-def frame(t, size=(560, 460), scale=11, centre=(8, 10, 8), yaw=38, barrel=True):
-    s = Scene(R, scale, size, centre, yaw, 24)
-    T = {k: s.tex(v) for k, v in dict(arm='aof_industry:block/transfer_arm', belt_frame='aof_industry:block/conveyor_frame').items()}
-    if barrel: cube(s, (1, 0, 17), (15, 14, 31), s.tex('minecraft:block/barrel_side'), s.tex('minecraft:block/barrel_top'))    # what it takes from, behind
-    cube(s, (0, 0, -16), (16, 6, 0), T['belt_frame'], s.tex('aof_industry:block/conveyor_belt'))                          # stand-in for a belt in front
-    cube(s, (-16, -16, -16), (32, 0, 32), s.tex('minecraft:block/stone'))
-    p = arm.pose(t); draw_arm(s, (0, 0, 0), p, T, s.tex('minecraft:item/raw_iron'))
-    if t >= 38.5: c = (8, 7, -8); k = 3.2; s.face(((c[0] - k, c[1] + 2 * k, c[2]), (c[0] + k, c[1] + 2 * k, c[2]), (c[0] - k, c[1], c[2])), s.tex('minecraft:item/raw_iron'), (0, 0, 16, 16), 0, 1)
+def frame(p, yaw0=38, size=(520, 560), scale=16, extra=None):
+    s = Scene(R, scale, size, (8, 13, 8), yaw0, 22)
+    def draw(name, mat, off): s.model(f'{M}/block/transfer_arm{"_" + name if name else ""}.json', M, lambda q: tuple(mat @ np.array(q, float) + off))
+    if extra: extra(s)
+    draw('', np.eye(3), np.zeros(3))
+    Y = Ry(-p['yaw']); C = np.array([8, 0, 8.0])
+    def place(name, at, mat, pre=np.eye(3), pivot=None):            # the renderer's part(): pivot (8,8,8) at `at`, then the turret's turn
+        m = Y @ pre @ mat; o = C + Y @ (pre @ (np.array(at, float) - (pivot if pivot is not None else C)) + ((pivot if pivot is not None else C) - C))
+        draw(name, m, o - m @ np.array([8, 8, 8.0]))
+    m = Y; draw('turret', m, C - m @ C)
+    sh, el = math.radians(p['shoulder']), math.radians(p['elbow'])
+    S = np.array([8, SH_Y + 1, 8.0]); E = S + [0, UPPER * math.sin(sh), -UPPER * math.cos(sh)]; W = E + [0, FORE * math.sin(el), -FORE * math.cos(el)]
+    for side in (-1, 1): place('gear', S + [side * 4.75, 0, 0], Rx(p['shoulder'] * 2))
+    place('upper', S, Rx(p['shoulder']))
+    a0 = np.array([8, 6, 11.0]); a1 = np.array([8, S[1] - 1.5 * math.cos(sh) + 5 * math.sin(sh), S[2] - 1.5 * math.sin(sh) - 5 * math.cos(sh)])
+    L = np.linalg.norm(a1 - a0); pitch = math.degrees(math.atan2(a1[1] - a0[1], -(a1[2] - a0[2])))
+    for name, k in (('cylinder', .55), ('rod', 1)): place(name, a0, Rx(pitch) @ np.diag([1, 1, L * k / 16]))
+    place('knuckle', E, Rx(p['shoulder'])); place('fore', E, Rx(p['elbow']))
+    hang = Rz(p['sway']) @ Rx(p['tilt'])                              # the wrist's follow-through, about the wrist point
+    place('housing', W, np.eye(3), hang, W)
+    for side in (-1, 1): place('jaw', W + [0, -3.5, side * 1.6], Rx(-side * max(-3, p['jaws'])) @ (Ry(180) if side < 0 else np.eye(3)), hang, W)
     return s.image()
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    fr = [frame(t / 2) for t in range(arm.CYCLE * 2)]
-    q = [f.convert('RGB').quantize(128) for f in fr]; q[0].save(OUT + '/transfer_arm.gif', save_all=True, append_images=q[1:], duration=25, loop=0)
-    picks = list(range(0, arm.CYCLE, 3)); cols = 5; w, h = 280, 230
-    sheet = Image.new('RGB', (cols * w, math.ceil(len(picks) / cols) * h), (139, 139, 139)); d = ImageDraw.Draw(sheet)
-    for i, t in enumerate(picks):
-        im = frame(t).resize((w, int(w * 460 / 560))); sheet.paste(im, ((i % cols) * w, (i // cols) * h)); d.text(((i % cols) * w + 6, (i // cols) * h + 4), f"tick {t}", fill=(20, 20, 20))
-    sheet.save(OUT + '/transfer_arm_sheet.png')
-    # the claw up close from the front as it comes down, lets go and opens wide (ticks 32-42, then 0-6), slowed to half speed
-    ts = [t / 4 for t in range(128, 168)] + [t / 4 for t in range(0, 24)]
-    cl = [frame(t, (420, 360), 20, (8, 12, -3), 30, barrel=False).convert('RGB').quantize(128) for t in ts]
-    cl[0].save(OUT + '/transfer_arm_claw.gif', save_all=True, append_images=cl[1:], duration=25, loop=0)
+    def floor(s):                                                      # two blocks to work between: a barrel behind, a chest in front
+        pass
+    ts = [i / 2 for i in range(0, 85)]
+    ps = poses(ts)
+    frames = [frame(p).convert('P', palette=Image.ADAPTIVE) for p in ps]
+    frames[0].save(f'{OUT}/arm_cycle.gif', save_all=True, append_images=frames[1:], duration=25, loop=0)
+    keys = [0, 3, 9, 14, 17, 20, 21.5, 25, 30, 35, 37, 39]
+    sheet = Image.new('RGB', (4 * 520, 3 * 560), (139, 139, 139)); d = ImageDraw.Draw(sheet)
+    for i, (t, p) in enumerate(zip(keys, poses(keys))):
+        sheet.paste(frame(p), ((i % 4) * 520, (i // 4) * 560)); d.text(((i % 4) * 520 + 8, (i // 4) * 560 + 8), f'tick {t}', fill=(255, 255, 255))
+    sheet.save(f'{OUT}/arm_sheet.png')
+    big = Image.new('RGB', (1600, 900), (139, 139, 139))
+    for i, yaw0 in enumerate((38, 218)): big.paste(frame(ps[0], yaw0, (800, 900), 32), (i * 800, 0))
+    big.save(f'{OUT}/arm_rest.png')
