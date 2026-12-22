@@ -225,6 +225,7 @@ public final class Swarms {
      * to be caught or moved into a better spot; otherwise it just flies off.
      */
     public static void leaveUnhappy(ServerLevel level, MysticalBee bee) {
+        BlockPos left = bee.getHivePos();
         forgetHome(bee);
         level.sendParticles(net.minecraft.core.particles.ParticleTypes.ANGRY_VILLAGER, bee.getX(), bee.getY() + 0.6, bee.getZ(), 3, 0.3, 0.2, 0.3, 0);
         level.playSound(null, bee.blockPosition(), net.minecraft.sounds.SoundEvents.BEE_LOOP_AGGRESSIVE, net.minecraft.sounds.SoundSource.NEUTRAL, 0.6F, 1.0F);
@@ -234,6 +235,7 @@ public final class Swarms {
             CompoundTag t = new CompoundTag();
             bee.save(t);
             if (place(level, spot, bee.speciesId(), List.of(t))) {
+                if (level.getBlockEntity(spot) instanceof SwarmBlockEntity s) s.leftFrom(left);
                 bee.discard();
                 return;
             }

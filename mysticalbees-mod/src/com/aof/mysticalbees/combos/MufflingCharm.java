@@ -32,9 +32,18 @@ public final class MufflingCharm {
         e.setCanceled(true);
     }
 
+    /** Each player's answer, kept a second: every footstep asks, and the inventory and Curios needn't be read each time. */
+    private static final java.util.Map<java.util.UUID, long[]> WEARING = new java.util.concurrent.ConcurrentHashMap<>();
+
     public static boolean wearing(Player player) {
+        long now = player.level().getGameTime();
+        long[] kept = WEARING.get(player.getUUID());
+        if (kept != null && now - kept[0] < 20 && now >= kept[0]) return kept[1] == 1;
         Item charm = SpeciesItems.MUFFLING_CHARM.get();
-        return player.getInventory().contains(new net.minecraft.world.item.ItemStack(charm)) || inCurios(player, charm);
+        boolean on = player.getInventory().contains(new net.minecraft.world.item.ItemStack(charm)) || inCurios(player, charm);
+        if (WEARING.size() > 512) WEARING.clear();
+        WEARING.put(player.getUUID(), new long[]{now, on ? 1 : 0});
+        return on;
     }
 
     private static Method getInventory, findFirst;

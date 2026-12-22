@@ -35,6 +35,8 @@ public class SwarmBlockEntity extends BlockEntity {
     private String species = "mysticalbees:meadow_bee";
     private final List<CompoundTag> bees = new ArrayList<>();
     private long born;
+    /** The hive an Unhappy bee left to form this swarm: never moved back into (it "leaves for good"). */
+    private BlockPos leftHive;
 
     public SwarmBlockEntity(BlockPos pos, BlockState state) {
         super(Swarms.SWARM_BE.get(), pos, state);
@@ -46,6 +48,11 @@ public class SwarmBlockEntity extends BlockEntity {
 
     /** Ticks until the swarm flies off. */
     public long ticksLeft(long now) { return Math.max(0, born + SwarmRules.LIFETIME - now); }
+
+    public void leftFrom(BlockPos hive) {
+        leftHive = hive == null ? null : hive.immutable();
+        setChanged();
+    }
 
     public void fill(String speciesId, List<CompoundTag> saved, long now) {
         species = speciesId;
@@ -70,23 +77,33 @@ public class SwarmBlockEntity extends BlockEntity {
     public void tryHive(ServerLevel level, BlockPos pos) {
         int r = SwarmRules.HIVE_REACH;
         for (BlockPos p : BlockPos.betweenClosed(pos.offset(-r, -r, -r), pos.offset(r, r, r))) {
-            if (!(level.getBlockEntity(p) instanceof BeehiveBlockEntity hive) || !hive.isEmpty()) continue;
+            if (p.equals(leftHive) || !(level.getBlockEntity(p) instanceof BeehiveBlockEntity hive) || !hive.isEmpty()) continue;
             int takes = SwarmRules.hiveTakes(bees.size(), true, Math.sqrt(p.distSqr(pos)));
             if (takes == 0) continue;
             BlockPos at = p.immutable();
-            for (CompoundTag t : new ArrayList<>(bees.subList(0, takes))) {
+            // a hive can refuse a bee (a one-bee nest that is full, a filter upgrade): only bees it really stored leave
+            int moved = 0;
+            for (java.util.Iterator<CompoundTag> it = bees.iterator(); it.hasNext() && moved < takes; ) {
+                CompoundTag t = it.next();
                 Entity e = EntityType.create(t, level).orElse(null);
                 if (!(e instanceof Bee bee)) continue;
                 bee.moveTo(pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5);
                 Swarms.setHome(bee, at);
+                int before = hive.getOccupantCount();
                 hive.addOccupant(bee, false);
+                if (hive.getOccupantCount() <= before) break;   // full or refused: the rest stay in the swarm
+                it.remove();
+                moved++;
             }
-            bees.clear();
+            if (moved == 0) continue;
+            setChanged();
             level.sendParticles(ParticleTypes.WAX_ON, at.getX() + 0.5, at.getY() + 0.8, at.getZ() + 0.5, 10, 0.4, 0.3, 0.4, 0.02);
             level.playSound(null, at, SoundEvents.BEEHIVE_ENTER, SoundSource.BLOCKS, 1.0F, 1.0F);
-            end(level, null);
-            level.removeBlock(pos, false);
-            return;
+            if (bees.isEmpty()) {
+                end(level, null);
+                level.removeBlock(pos, false);
+                return;
+            }
         }
     }
 
@@ -143,6 +160,7 @@ public class SwarmBlockEntity extends BlockEntity {
         super.saveAdditional(tag);
         tag.putString("Species", species);
         tag.putLong("Born", born);
+        if (leftHive != null) tag.putLong("LeftHive", leftHive.asLong());
         ListTag list = new ListTag();
         list.addAll(bees);
         tag.put("Bees", list);
@@ -153,6 +171,7 @@ public class SwarmBlockEntity extends BlockEntity {
         super.load(tag);
         species = tag.getString("Species");
         born = tag.getLong("Born");
+        leftHive = tag.contains("LeftHive") ? BlockPos.of(tag.getLong("LeftHive")) : null;
         bees.clear();
         for (Tag t : tag.getList("Bees", Tag.TAG_COMPOUND)) bees.add((CompoundTag) t);
     }

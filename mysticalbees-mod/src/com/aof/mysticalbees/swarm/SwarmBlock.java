@@ -85,6 +85,13 @@ public class SwarmBlock extends Block implements EntityBlock {
         super.playerWillDestroy(level, pos, state, player);
     }
 
+    /** However the block goes (an explosion, /setblock, another mod), the saved list forgets it. */
+    @Override
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
+        if (!state.is(newState.getBlock()) && level instanceof net.minecraft.server.level.ServerLevel sl) SwarmData.get(sl).gone(pos);
+        super.onRemove(state, level, pos, newState, moving);
+    }
+
     /** The buzz of a swarm, now and then. */
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource r) {

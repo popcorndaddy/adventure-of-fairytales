@@ -156,8 +156,8 @@ public final class HiveSurvey {
     }
 
     // ---------------------------------------------------------------- the Calm Hive upgrade
-    private static java.lang.reflect.Method upgradeCount;
-    private static boolean upgradeCountMissing;
+    /** Each hive class's getUpgradeCount(Item), looked up once (empty for hives without upgrade slots). */
+    private static final Map<Class<?>, java.util.Optional<java.lang.reflect.Method>> UPGRADE_COUNT = new java.util.concurrent.ConcurrentHashMap<>();
 
     /**
      * Does this hive have a Calm Hive upgrade in its upgrade slots? Productive Bees counts upgrades through its library
@@ -165,15 +165,15 @@ public final class HiveSurvey {
      */
     public static boolean calmUpgrade(ServerLevel level, BlockPos hive) {
         BlockEntity be = level.getBlockEntity(hive);
-        if (be == null || upgradeCountMissing) return false;
+        if (be == null) return false;
+        var m = UPGRADE_COUNT.computeIfAbsent(be.getClass(), c -> {
+            try { return java.util.Optional.of(c.getMethod("getUpgradeCount", net.minecraft.world.item.Item.class)); }
+            catch (NoSuchMethodException e) { return java.util.Optional.empty(); }   // a vanilla beehive or a wild nest
+        });
+        if (m.isEmpty()) return false;
         try {
-            if (upgradeCount == null) upgradeCount = be.getClass().getMethod("getUpgradeCount", net.minecraft.world.item.Item.class);
-            if (!upgradeCount.getDeclaringClass().isInstance(be)) return false;
-            return ((Integer) upgradeCount.invoke(be, SpeciesItems.CALM_HIVE_UPGRADE.get())) > 0;
-        } catch (NoSuchMethodException e) {
-            return false;   // not an upgradeable hive (a vanilla beehive or a wild nest)
+            return ((Integer) m.get().invoke(be, SpeciesItems.CALM_HIVE_UPGRADE.get())) > 0;
         } catch (ReflectiveOperationException | ClassCastException e) {
-            upgradeCountMissing = true;
             return false;
         }
     }

@@ -73,8 +73,8 @@ public class MisterBlock extends Block implements EntityBlock {
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        if (held.isEmpty() && hand == InteractionHand.MAIN_HAND && m.stored() > 0) {
-            if (!level.isClientSide) {
+        if (held.isEmpty() && hand == InteractionHand.MAIN_HAND) {
+            if (!level.isClientSide && m.stored() > 0) {
                 player.getInventory().placeItemBackInInventory(new ItemStack(SpeciesItems.MIST_POLLEN.get(), m.takeAll()));
                 level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 0.7F, 1.3F);
             }

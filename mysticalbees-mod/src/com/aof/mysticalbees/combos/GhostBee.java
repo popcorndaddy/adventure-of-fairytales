@@ -78,9 +78,16 @@ public class GhostBee extends Bee {
         return !friendly(target) && super.canAttack(target);
     }
 
+    /** Anything that tells a bee to attack (a broken hive angers every bee near it) is ignored for a friend. */
+    @Override
+    public void setTarget(LivingEntity target) {
+        super.setTarget(target != null && friendly(target) ? null : target);
+    }
+
     /** A sting that doesn't cost the ghost its life (a living bee dies after stinging). */
     @Override
     public boolean doHurtTarget(Entity target) {
+        if (target instanceof LivingEntity le && friendly(le)) return false;
         boolean hit = target.hurt(damageSources().mobAttack(this), damage);
         if (hit) {
             playSound(SoundEvents.BEE_STING, 1.0F, 1.2F);
@@ -99,7 +106,8 @@ public class GhostBee extends Bee {
                         getZ() + (random.nextDouble() - 0.5) * 0.3, 0, -0.01, 0);
             return;
         }
-        if (--life <= 0 || owner() == null) {
+        LivingEntity o = owner();
+        if (--life <= 0 || o == null || !o.isAlive()) {
             ((ServerLevel) level()).sendParticles(ParticleTypes.SOUL, getX(), getY() + 0.3, getZ(), 6, 0.2, 0.2, 0.2, 0.02);
             playSound(SoundEvents.SOUL_ESCAPE, 0.6F, 1.3F);
             discard();

@@ -456,7 +456,9 @@ public class MysticalBee extends ProductiveBee {
         super.readAdditionalSaveData(tag);   // may roll a fresh bee's genes, and its egg, through setDefaultAttributes
         if (tag.contains(EGG_TAG)) setEgg(tag.getString(EGG_TAG));
         String path = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();
-        oldWildFrost = Migration.oldWildFrost(path, tag.getBoolean(Migration.SAVED_V3));
+        // a bee Productive Bees saved always has bee_type; a /summon or spawn egg tag doesn't, so a new Frost Bee made
+        // from such a tag isn't taken for an old one
+        oldWildFrost = tag.contains("bee_type") && Migration.oldWildFrost(path, tag.getBoolean(Migration.SAVED_V3));
     }
 
     /** True for a bee that loaded from a 1.4.0 save as an old wild frost_bee (for the self-test). */
