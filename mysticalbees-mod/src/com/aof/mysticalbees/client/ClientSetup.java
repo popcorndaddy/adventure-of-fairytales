@@ -41,6 +41,7 @@ public final class ClientSetup {
         e.registerLayerDefinition(EggModel.HEADLESS_HORSEMAN, EggModel::headlessHorseman);
         e.registerLayerDefinition(EggModel.LITTLE_WARDEN, EggModel::littleWarden);
         e.registerLayerDefinition(EggModel.SLEEPYHEAD, EggModel::sleepyhead);
+        e.registerLayerDefinition(EggModel.MUMMY, EggModel::mummy);
         e.registerLayerDefinition(EggModel.SNOW_QUEEN, EggModel::snowQueen);
     }
 

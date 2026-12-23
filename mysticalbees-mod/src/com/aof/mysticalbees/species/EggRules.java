@@ -12,10 +12,12 @@ public final class EggRules {
             LITTLE_WARDEN = "little_warden";
     /** Batch 3 (owner, 22 Dec): "Sleepyhead" for the Moon Bee, the Snow Queen for the Rime Bee. */
     public static final String SLEEPYHEAD = "sleepyhead", SNOW_QUEEN = "snow_queen";
+    /** Phase 6 (owner, 23 Dec): the Mummy, the revived Ancient Bee's secret look. */
+    public static final String MUMMY = "mummy";
 
     /** The look-alikes that are a little stronger than their kind: Thor, batch 2's four and batch 3's two new ones. */
     public static final Set<String> STRONGER = Set.of(THOR, PROMETHEUS, PHOENIX, HEADLESS_HORSEMAN, LITTLE_WARDEN,
-            SLEEPYHEAD, SNOW_QUEEN);
+            SLEEPYHEAD, SNOW_QUEEN, MUMMY);
 
     /**
      * The look-alike a bee keeps when it turns into {@code newSpecies} (an id path): lava makes Prometheus the Phoenix

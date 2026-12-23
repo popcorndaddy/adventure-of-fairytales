@@ -344,5 +344,6 @@
   "tooltip.mysticalbees.heirloom.what": "Planted Thriving, and stays Thriving twice as long. Bees still need to visit it.",
   "jade.mysticalbees.bee.ancient_bee": "Slow, unless a Moon Bee hive is within 8 blocks. Brings home relics. Flower: Torchflower or Pitcher Plant",
   "block.mysticalbees.thunder_nest": "Thunder Nest",
-  "tooltip.mysticalbees.thunder_nest": "A wild nest of Thunder Bees, built from packed storm cloud and found on top of the Aether's clouds. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while."
+  "tooltip.mysticalbees.thunder_nest": "A wild nest of Thunder Bees, built from packed storm cloud and found on top of the Aether's clouds. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while.",
+  "entity.mysticalbees.egg.mummy": "Mummy"
 }

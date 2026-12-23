@@ -19,7 +19,8 @@ import net.minecraft.resources.ResourceLocation;
 public class EggModel extends ProductiveBeeModel<ProductiveBee> {
     public static final ModelLayerLocation THOR = layer("thor"), JACK_FROST = layer("jack_frost"), MAY_QUEEN = layer("may_queen"),
             PROMETHEUS = layer("prometheus"), PHOENIX = layer("phoenix"), HEADLESS_HORSEMAN = layer("headless_horseman"),
-            LITTLE_WARDEN = layer("little_warden"), SLEEPYHEAD = layer("sleepyhead"), SNOW_QUEEN = layer("snow_queen");
+            LITTLE_WARDEN = layer("little_warden"), SLEEPYHEAD = layer("sleepyhead"), SNOW_QUEEN = layer("snow_queen"),
+            MUMMY = layer("mummy");
 
     public EggModel(ModelPart part) {
         super(part);
@@ -50,4 +51,5 @@ public class EggModel extends ProductiveBeeModel<ProductiveBee> {
     public static LayerDefinition littleWarden() { return create(EggParts.LITTLE_WARDEN); }
     public static LayerDefinition sleepyhead() { return create(EggParts.SLEEPYHEAD); }
     public static LayerDefinition snowQueen() { return create(EggParts.SNOW_QUEEN); }
+    public static LayerDefinition mummy() { return create(EggParts.MUMMY); }
 }

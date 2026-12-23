@@ -8,7 +8,8 @@ decorated pot sherds and the Sniffer, and kept apart from the Meadow (butter and
 dark red) and Cinder (ash and ember) bees. Edges are the darkest shade of each material, never black.
 
     python3 tools/quality/batch6_ancient_art.py                 # preview sheets
-    python3 tools/quality/batch6_ancient_art.py --write=B       # after approval: the chosen bee look and the items
+    python3 tools/quality/batch6_ancient_art.py --write=B       # after approval: the chosen bee look (owner, 23 Dec: terracotta)
+    python3 tools/quality/batch6_ancient_art.py --items         # after approval: the amber and the nectar
 """
 from __future__ import annotations
 
@@ -148,5 +149,7 @@ if __name__ == "__main__":
         dst = s.MOD_TEX / "ancient"
         if dst.exists(): shutil.rmtree(dst)
         shutil.copytree(s.SCRATCH / key, dst)
-        items(m.ROOT / "mysticalbees-mod/res/assets/mysticalbees/textures/item")
         print("written", key)
+    if "--items" in sys.argv:   # the amber and the nectar, once approved
+        items(m.ROOT / "mysticalbees-mod/res/assets/mysticalbees/textures/item")
+        print("written items")

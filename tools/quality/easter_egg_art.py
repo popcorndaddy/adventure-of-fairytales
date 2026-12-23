@@ -232,8 +232,9 @@ def write_java():
         return ",\n".join("            {%sF}" % "F, ".join(repr(float(v)) for v in p[:8]) for p in parts)
     import batch2_egg_art as b2   # the batch 2 look-alikes (owner, 22 Dec), kept in the same class
     import batch3_egg_art as b3   # and batch 3's (owner, 22 Dec)
+    import batch6_egg_art as b6   # and phase 6's Mummy (owner, 23 Dec)
     eggs = ([(egg, parts) for egg, (_, _, parts) in EGGS.items()] + [(egg, v[2]) for egg, v in b2.EGGS.items()]
-            + [(egg, v[2]) for egg, v in b3.EGGS.items()])
+            + [(egg, v[2]) for egg, v in b3.EGGS.items()] + [(egg, v[2]) for egg, v in b6.EGGS.items()])
     body = "\n".join(f"    static final float[][] {egg.upper()} = {{\n{rows(parts)}\n    }};" for egg, parts in eggs)
     JAVA.write_text(f"""package com.aof.mysticalbees.client;
 

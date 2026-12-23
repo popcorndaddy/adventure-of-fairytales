@@ -20,7 +20,7 @@ public final class EasterEggs {
     public static final String THOR = EggRules.THOR, JACK_FROST = EggRules.JACK_FROST, MAY_QUEEN = EggRules.MAY_QUEEN;
     public static final String PROMETHEUS = EggRules.PROMETHEUS, PHOENIX = EggRules.PHOENIX,
             HEADLESS_HORSEMAN = EggRules.HEADLESS_HORSEMAN, LITTLE_WARDEN = EggRules.LITTLE_WARDEN;
-    public static final String SLEEPYHEAD = EggRules.SLEEPYHEAD, SNOW_QUEEN = EggRules.SNOW_QUEEN;
+    public static final String SLEEPYHEAD = EggRules.SLEEPYHEAD, SNOW_QUEEN = EggRules.SNOW_QUEEN, MUMMY = EggRules.MUMMY;
     /** Species id path -> (egg, odds). */
     private static final Map<String, Map.Entry<String, IntSupplier>> BY_SPECIES = Map.of(
             "thunder_bee", Map.entry(THOR, () -> MBConfig.THOR_ODDS.get()),
@@ -31,7 +31,8 @@ public final class EasterEggs {
             "cinder_bee", Map.entry(PROMETHEUS, () -> MBConfig.PROMETHEUS_ODDS.get()),
             "ember_bee", Map.entry(PHOENIX, () -> MBConfig.PHOENIX_ODDS.get()),
             "grave_bee", Map.entry(HEADLESS_HORSEMAN, () -> horsemanOdds(java.time.LocalDate.now().getMonth())),
-            "echo_bee", Map.entry(LITTLE_WARDEN, () -> MBConfig.LITTLE_WARDEN_ODDS.get()));
+            "echo_bee", Map.entry(LITTLE_WARDEN, () -> MBConfig.LITTLE_WARDEN_ODDS.get()),
+            "ancient_bee", Map.entry(MUMMY, () -> MBConfig.MUMMY_ODDS.get()));
 
     /** The Headless Horseman turns up more often in October, the month vanilla's mobs put on pumpkins. */
     public static int horsemanOdds(java.time.Month month) {

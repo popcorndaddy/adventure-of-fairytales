@@ -68,6 +68,10 @@ final class EggParts {
             {-3.0F, -4.05F, -0.5F, 6.0F, 0.0F, 5.0F, 0.0F, 34.0F},
             {-3.0F, -4.0F, 5.05F, 6.0F, 5.0F, 0.0F, 24.0F, 34.0F}
     };
+    static final float[][] MUMMY = {
+            {-4.0F, -4.5F, -5.5F, 8.0F, 8.0F, 11.0F, 0.0F, 26.0F},
+            {1.5F, 1.0F, 5.55F, 2.0F, 5.0F, 0.0F, 40.0F, 26.0F}
+    };
 
     private EggParts() {}
 }

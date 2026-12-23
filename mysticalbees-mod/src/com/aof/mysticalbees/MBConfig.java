@@ -31,7 +31,7 @@ public final class MBConfig {
     public static final ForgeConfigSpec.IntValue HORSEMAN_ODDS;
     public static final ForgeConfigSpec.IntValue HORSEMAN_OCTOBER_ODDS;
     public static final ForgeConfigSpec.IntValue LITTLE_WARDEN_ODDS;
-    public static final ForgeConfigSpec.IntValue SNOW_QUEEN_ODDS, SLEEPYHEAD_ODDS;
+    public static final ForgeConfigSpec.IntValue SNOW_QUEEN_ODDS, SLEEPYHEAD_ODDS, MUMMY_ODDS;
     public static final ForgeConfigSpec.DoubleValue SWARM_CHANCE;
     public static final ForgeConfigSpec.IntValue CLIMATE_BLOCK_RANGE;
 
@@ -128,6 +128,8 @@ public final class MBConfig {
                 .defineInRange("snowQueenOdds", 1000, 0, 1000000);
         SLEEPYHEAD_ODDS = b.comment("Sleepyhead: one new Moon Bee in about this many is Sleepyhead (0 turns it off)")
                 .defineInRange("sleepyheadOdds", 1000, 0, 1000000);
+        MUMMY_ODDS = b.comment("Mummy: one revived Ancient Bee in about this many is a Mummy (0 turns it off)")
+                .defineInRange("mummyOdds", 25, 0, 1000000);
         // wild swarms (batch 3; owner, 22 Dec: "Keep, deeper form")
         SWARM_CHANCE = b.comment("Wild swarms: the chance each minute that a swarm turns up near each player (0 turns swarms off).",
                         "A swarm still needs a good tree nearby, and each 64 by 64 block area gets one at most every 1 to 2 in-game days.")
