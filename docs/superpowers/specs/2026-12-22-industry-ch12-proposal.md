@@ -68,14 +68,15 @@ range joins it. Settings exist only to opt something out.
 - **Wisdom Sigil** (the Glean sigil, renamed): binds on tanks only. The tank draws experience from our machines' work and the Quarry
   within 8 blocks, and loose orbs drift to it. Machines no longer bank experience themselves.
 
-## Chapter 15: the finished workshop (owner picked done notes and a Core Key, 23 Dec 03:02, then made it a tablet; done notes look approved 03:07)
+## Chapter 15: the finished workshop (owner picked done notes and a Core Key, 23 Dec 03:02, then asked for a magic item, not a key or a tablet; done notes look approved 03:07)
 - Standing orders and the Orders tab are cut (owner, 22 Dec).
-- **Core Tablet** (owner, 23 Dec: "it doesnt need to be actual key... it can be a tablet or a wireless transmitter of sorts"; once
-  linked "it should work anywhere in the world, and have a dimensional upgrade"): a slate in a brass frame with a screen and a
-  Resonance crystal antenna (preview ch15_core_tablet_and_notes.png). Sneak-right-click a Rune Core to link it. Right-click to open
-  the Core's Storage and Craft screens anywhere in the same dimension; with a Dimensional Upgrade (crafted onto it) from any
-  dimension. Sneak-right-click the air: everything in your main inventory (not the hotbar, armour or offhand) goes to the Core. Worn
-  in a Curios charm slot, a key press opens it. While its screen is open it keeps the Core's area loaded, so far-off chests answer.
+- **Scrying Orb** (owner, 23 Dec: a key, then a tablet, were wrong: "too futuristic ... MAGIC MOD ... NOT SIFI"; "once its linked, it
+  should work anywhere in the world, and have a dimensional upgrade"): a crystal ball of violet glass on a brass claw stand (preview
+  ch15_scrying_orb_and_notes.png). Sneak-right-click a Rune Core to link it. Right-click to look into it: the Core's Storage and Craft
+  screens, anywhere in the same dimension. Attune it on the Rune Table (with ender eyes and an echo shard) and it works from every
+  dimension; teal starlight shows inside. Sneak-right-click the air: everything in your main inventory (not the hotbar, armour or
+  offhand) floats off to the Core. Worn in a Curios charm slot, a key press opens it. While its screen is open it keeps the Core's
+  area loaded, so far-off chests answer.
 - **Done notes:** the Assembler already shows one when a job finishes (Ch 7). New: the Quarry sends one to whoever started it, wherever
   they are, when it finishes ("7 x 6 dug out, 312 items") or stops (full, pickaxe needs mending, out of Resonance). Vanilla's light
   pop-up, as the Assembler's (look approved 23 Dec 03:07).
