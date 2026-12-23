@@ -11,7 +11,7 @@ public final class TestMod {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ServerTickEvent e) -> {
             if (e.phase == net.minecraftforge.event.TickEvent.Phase.END) net.minecraft.gametest.framework.GameTestTicker.SINGLETON.tick();
         });
-        for (Class<?> c : new Class<?>[]{RotationTests.class, PipeTests.class, CrucibleTests.class, OreTests.class, PressTests.class, ConveyorTests.class, CompatTests.class, FilterTests.class, ArmTests.class, AssemblerTests.class, SortingStationTests.class, ReclaimerTests.class, VatTests.class, ResonanceTests.class, HumTests.class, RuneTests.class})
+        for (Class<?> c : new Class<?>[]{RotationTests.class, PipeTests.class, CrucibleTests.class, OreTests.class, PressTests.class, ConveyorTests.class, CompatTests.class, FilterTests.class, ArmTests.class, AssemblerTests.class, SortingStationTests.class, ReclaimerTests.class, VatTests.class, ResonanceTests.class, HumTests.class, RuneTests.class, CoreTests.class})
             for (var m : c.getDeclaredMethods()) {
                 InGame t = m.getAnnotation(InGame.class);
                 if (t == null) continue;

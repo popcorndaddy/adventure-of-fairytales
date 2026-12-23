@@ -17,7 +17,12 @@ sp = importlib.util.spec_from_file_location('runemodels', H + '/../runes/models.
 PAL = dict(RM.PAL)
 PAL.update({'c1': '2A1A4A', 'c2': '4B2F86', 'c3': '7A52C8', 'c4': 'B08CF0', 'c5': 'E9DCFF', 'c6': 'FFFFFF',   # crystal facets
             'g1': '6C4FA4', 'g2': '9A7FD0',                                                                    # violet glass (translucent)
-            'w1': 'C8A8FF', 'w2': 'F4ECFF'})                                                                   # the wisp
+            'w1': 'C8A8FF', 'w2': 'F4ECFF',                                                                    # the wisp
+            # pylon gems by grade (owner, 22 Dec: gem and beam colour by grade): Rough violet, Cut sky blue, Polished gold, Radiant white
+            'Ra1': '3A2560', 'Ra2': '5E3F98', 'Ra3': '8A63CF', 'Ra4': 'B597EE', 'Ra5': 'DCCBFF', 'Ra6': 'F4EEFF',
+            'Cu1': '173A5E', 'Cu2': '2A6496', 'Cu3': '4C95CF', 'Cu4': '86C4F2', 'Cu5': 'C6E7FF', 'Cu6': 'FFFFFF',
+            'Po1': '6E4A16', 'Po2': 'A97C28', 'Po3': 'DDB045', 'Po4': 'F6D872', 'Po5': 'FFE9A6', 'Po6': 'FFFBEA',
+            'Rd1': '8E9EC4', 'Rd2': 'BCCCE8', 'Rd3': 'DDE8F8', 'Rd4': 'F1F6FF', 'Rd5': 'F6FAFF', 'Rd6': 'FFFFFF'})
 ALPHA = {'g1': 150, 'g2': 120}
 
 class Painter(RM.Painter):
@@ -59,6 +64,28 @@ class Painter(RM.Painter):
         if W > 1 and abs(t - .3) < .17 and v < .45 and lit > .8: return 'c6' if j % 3 == 1 else 'c5'   # glint
         x = d / lit
         return 'c4' if x < .35 else 'c3' if x < .75 else 'c2' if x < 1.1 else 'c1'
+
+    def m_gem_ro(self, r, i, j, W, H, key): return self.gem(r, i, j, W, H, key, 'Ra', rough=True)
+    def m_gem_cu(self, r, i, j, W, H, key): return self.gem(r, i, j, W, H, key, 'Cu')
+    def m_gem_po(self, r, i, j, W, H, key): return self.gem(r, i, j, W, H, key, 'Po')
+    def m_gem_rd(self, r, i, j, W, H, key):
+        c = self.gem(r, i, j, W, H, key, 'Rd')
+        # Radiant: a thin rainbow fleck along the facet edges, like light split in a prism
+        if r['face'] in ('north', 'east', 'south', 'west') and (i + j * 2) % 7 == 3 and c in ('Rd3', 'Rd4'): return ('Ra4', 'Cu4', 'Po4')[(i + j) % 3]
+        return c
+    def gem(self, r, i, j, W, H, key, k, rough=False):
+        """A pylon gem facet in its grade's colours: lit upper-left, deep lower-right, a glint; a Rough gem's facets are mottled
+        and its glint dull, so the upgrades read as the same stone cut finer."""
+        f = r['face']; t = (i + .5) / W; v = (j + .5) / H
+        if f == 'up': return k + ('5' if (i + j) % 3 else '4')
+        if f == 'down': return k + '2'
+        lit = {'north': 1.0, 'west': .85, 'east': .6, 'south': .7}[f]
+        d = t * .6 + v * .4
+        if rough and self.h('gr', i, j, key) < .18: d += .3
+        if i == 0 and H > 2 and not rough: return k + '5'
+        if not rough and W > 1 and abs(t - .3) < .17 and v < .45 and lit > .8: return k + ('6' if j % 3 == 1 else '5')
+        x = d / lit
+        return k + ('4' if x < .35 else '3' if x < .75 else '2' if x < 1.1 else '1')
 
     def m_glass(self, r, i, j, W, H, key):
         if i in (0, W - 1) or j in (0, H - 1): return 'J' if (i == 0 or j == 0) else 'H'   # a brass frame round each pane
@@ -122,6 +149,18 @@ def crystal(part, s):
 crystal('core_crystal', 1.25)
 crystal('core_crystal_small', 0.62)
 crystal('core_shard', 0.36)
+# -- the pylon gems: a Rough gem is a raw lump of three uneven pieces; Cut, Polished and Radiant are the long octahedron, cut finer
+for (lo, hi) in (((5.8, 4.6, 5.8), (10.0, 10.2, 10.0)), ((7.0, 10.2, 6.4), (9.8, 12.4, 9.0)), ((4.3, 5.2, 7.2), (5.8, 8.6, 9.8)),
+                 ((10.0, 4.8, 6.4), (11.3, 7.4, 8.8)), ((6.2, 3.6, 6.6), (9.0, 4.6, 9.4))):
+    box('core_gem_rough', lo, hi, 'gem_ro', glow=True, rot={"origin": [8, 8, 8], "axis": "y", "angle": 22.5})
+def gemcut(part, mat, s, tiers):
+    for (w, y0, y1) in tiers:
+        box(part, (8 - w * s / 2, 8 + y0 * s, 8 - w * s / 2), (8 + w * s / 2, 8 + y1 * s, 8 + w * s / 2), mat, glow=True,
+            rot={"origin": [8, 8, 8], "axis": "y", "angle": 45})
+OCTA = ((2.0, -9, -7), (4.0, -7, -4.5), (5.6, -4.5, 2.5), (4.0, 2.5, 5.5), (2.0, 5.5, 8.5))
+gemcut('core_gem_cut', 'gem_cu', 0.62, OCTA)
+gemcut('core_gem_polished', 'gem_po', 0.66, ((1.2, -10, -8.5),) + OCTA + ((1.2, 8.5, 10),))                # finer: longer points
+gemcut('core_gem_radiant', 'gem_rd', 0.72, ((1.2, -10, -8.5),) + OCTA + ((1.2, 8.5, 10),))
 # a long obelisk crystal (option C): a tall hexagonal-ish column with pointed ends
 for (w, y0, y1) in ((1.6, -26, -22), (3.4, -22, -18), (5.2, -18, 16), (3.4, 16, 21), (1.6, 21, 25)):
     box('core_obelisk', (8 - w / 2, 8 + y0, 8 - w / 2), (8 + w / 2, 8 + y1, 8 + w / 2), 'crys', glow=True, rot={"origin": [8, 8, 8], "axis": "y", "angle": 45})
@@ -187,7 +226,9 @@ if __name__ == "__main__":
               "faces": {"north": {"uv": [0, 0, 3, 3.5], "texture": "#chain"}, "south": {"uv": [0, 0, 3, 3.5], "texture": "#chain"}}},
              {"from": [8, 12.5, 6.5], "to": [8, 16, 9.5], "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45}, "shade": False,
               "faces": {"west": {"uv": [3, 0, 6, 3.5], "texture": "#chain"}, "east": {"uv": [3, 0, 6, 3.5], "texture": "#chain"}}}]
+    SKIP = {'core_obelisk', 'core_tablet', 'core_petal', 'core_petal_tip', 'core_crystal_small'} if '--game' in sys.argv else set()
     for part, els in PARTS.items():
+        if part in SKIP: continue
         extra = CHAIN if part == 'wisp_lantern_hanging' else []
         json.dump({"parent": "minecraft:block/block", "textures": dict(T, **({"chain": "minecraft:block/chain"} if extra else {})), "render_type": "minecraft:translucent" if 'lantern' in part else "minecraft:cutout",
                    "elements": [element(part, i, e) for i, e in enumerate(els)] + extra}, open(f"{MB}/{part}.json", "w"))

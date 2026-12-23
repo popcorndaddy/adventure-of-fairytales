@@ -177,3 +177,24 @@ Plan `docs/superpowers/specs/2026-12-22-industry-ch10-proposal.md` (APPROVED wit
   (static, also used by `PressBlock`), `SigilMarks` (`RenderLevelStageEvent.Stage.AFTER_PARTICLES`, `Direction.getRotation`),
   `RuneRenderers` quads, `IndustryJei.RitualCategory`, `RuneRitualRecipe.Serializer` network methods.
 - **Next:** Chapter 12 (Floating Items) proposal and previews.
+
+## 23 Dec 01:30 (Duet): Chapter 12 built: the Rune Core (not compiled)
+
+Owner approved the Armillary look, the awakening, the AE2-style Storage tab in three sizes and pylon gems like AE2 cells ("Build it",
+22 Dec). Nothing here has been compiled or run; it needs the Industry chat's compile and bench run.
+
+- **Multiblock** (`runecore/`): 5x5 Core Flagstone floor, a Core Pylon at each corner (±2, 0, ±2), the Rune Core in the middle.
+  Strike it with a hammer when whole; it wakes over 120 ticks (`CoreRules` beats) and sleeps again if a part is broken.
+- **Storage:** each pylon holds one gem (`GemItem`): Rough 8k, Cut 32k, Polished 128k, Radiant 512k items, 63 kinds each, contents
+  in the gem's NBT. Sneak with an empty hand takes the gem out whole. Upgrades are Rune Table rituals; `RuneTableBlockEntity.begin`
+  copies the gem's tag to the result. `CoreStore` joins the gems with every chest and storage block in range (24 blocks; Wisp
+  Lanterns chain the reach 12 blocks each) and our machines' results. Joined chests empty into the gems over time, floating in; a
+  chest marked with a sneak-use of the Artificer's Wrench stays joined but isn't emptied. Config: `[rune_core]` in the server config.
+- **Screen** (`CoreMenu`, `client/CoreScreen`, packets 9-11 in `Net`, version 4): the Storage tab, three sizes, search (`@mod`), sort
+  by count, name or mod, blocks or items only, crafting grid in the medium size. The Craft tab comes with Chapter 13.
+- **Renderers** (`client/CoreRenderers`): floor circle lighting from the centre, three rings lifting and tilting, crystal rising,
+  shards, beams from each gem coloured by grade, and the turn toward you within 8 blocks (`client/CoreClient`).
+- **Art and data:** `tools/industry_art/core/{models,items,data}.py` (run `data.py`); preview `ch12_pylon_gems.png`.
+- **Tests:** `tools/bench/javatest/run_core.sh` 18/18 pass here; gametests `CoreTests` added to `TestMod` (not run).
+- **Check first when compiling:** JOML calls in `CoreRenderers` (`rotationTo`, `slerp`), `EditBox` focus handling in `CoreScreen`,
+  and that the Core's item handler works with the Assembler (tagged `assembler_storage`).

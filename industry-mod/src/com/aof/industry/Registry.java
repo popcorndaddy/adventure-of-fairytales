@@ -262,6 +262,28 @@ public final class Registry {
     public static final RegistryObject<Item> GLEAN_SIGIL = ITEMS.register("glean_sigil",
             () -> new com.aof.industry.rune.SigilItem(com.aof.industry.rune.SigilType.GLEAN, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
 
+
+    // ---- Stage III, Ch 12: the Rune Core (owner approved 22 Dec: the Armillary; pylon gems like AE2 cells) ----
+        public static final RegistryObject<Block> CORE_FLAGSTONE = block("core_flagstone", () -> new Block(runeStone().lightLevel(s -> 0)));
+    public static final RegistryObject<Block> RUNE_CORE = block("rune_core", () -> new com.aof.industry.runecore.RuneCoreBlock(runeStone().lightLevel(s -> s.getValue(com.aof.industry.runecore.RuneCoreBlock.AWAKE) ? 15 : 4)));
+    public static final RegistryObject<Block> CORE_PYLON = block("core_pylon", () -> new com.aof.industry.runecore.CorePylonBlock(runeStone().lightLevel(s -> s.getValue(com.aof.industry.runecore.CorePylonBlock.LIT) ? 10 : 2)));
+    public static final RegistryObject<Block> WISP_LANTERN = block("wisp_lantern", () -> new com.aof.industry.runecore.WispLanternBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).sound(SoundType.LANTERN).lightLevel(s -> 12).noOcclusion().requiresCorrectToolForDrops()));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.runecore.RuneCoreBlockEntity>> RUNE_CORE_BE = BLOCK_ENTITIES.register("rune_core",
+            () -> BlockEntityType.Builder.of(com.aof.industry.runecore.RuneCoreBlockEntity::new, RUNE_CORE.get()).build(null));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.runecore.CorePylonBlockEntity>> CORE_PYLON_BE = BLOCK_ENTITIES.register("core_pylon",
+            () -> BlockEntityType.Builder.of(com.aof.industry.runecore.CorePylonBlockEntity::new, CORE_PYLON.get()).build(null));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.runecore.WispLanternBlockEntity>> WISP_LANTERN_BE = BLOCK_ENTITIES.register("wisp_lantern",
+            () -> BlockEntityType.Builder.of(com.aof.industry.runecore.WispLanternBlockEntity::new, WISP_LANTERN.get()).build(null));
+    public static final RegistryObject<MenuType<com.aof.industry.runecore.CoreMenu>> CORE_MENU = MENUS.register("rune_core",
+            () -> IForgeMenuType.create(com.aof.industry.runecore.CoreMenu::client));
+    public static final RegistryObject<Item> ROUGH_GEM = gem(com.aof.industry.runecore.CoreRules.Grade.ROUGH, net.minecraft.world.item.Rarity.UNCOMMON);
+    public static final RegistryObject<Item> CUT_GEM = gem(com.aof.industry.runecore.CoreRules.Grade.CUT, net.minecraft.world.item.Rarity.UNCOMMON);
+    public static final RegistryObject<Item> POLISHED_GEM = gem(com.aof.industry.runecore.CoreRules.Grade.POLISHED, net.minecraft.world.item.Rarity.RARE);
+    public static final RegistryObject<Item> RADIANT_GEM = gem(com.aof.industry.runecore.CoreRules.Grade.RADIANT, net.minecraft.world.item.Rarity.EPIC);
+    private static RegistryObject<Item> gem(com.aof.industry.runecore.CoreRules.Grade g, net.minecraft.world.item.Rarity r) {
+        return ITEMS.register(g.id(), () -> new com.aof.industry.runecore.GemItem(g, new Item.Properties().rarity(r).fireResistant()));
+    }
     // ---- materials ----
     public static final RegistryObject<Item> RAW_EMBERSTONE = item("raw_emberstone");
     public static final RegistryObject<Item> RAW_MOONSILVER = item("raw_moonsilver");

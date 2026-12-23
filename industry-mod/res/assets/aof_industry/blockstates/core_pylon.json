@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "aof_industry:block/core_pylon"
+    },
+    "lit=true": {
+      "model": "aof_industry:block/core_pylon_lit"
+    }
+  }
+}

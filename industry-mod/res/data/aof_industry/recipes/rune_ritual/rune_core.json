@@ -1,0 +1,24 @@
+{
+  "type": "aof_industry:rune_ritual",
+  "centre": {
+    "item": "aof_industry:resonance_block"
+  },
+  "pedestals": [
+    {
+      "item": "aof_industry:runesteel_ingot"
+    },
+    {
+      "item": "minecraft:ender_eye"
+    },
+    {
+      "item": "aof_industry:runesteel_ingot"
+    },
+    {
+      "item": "minecraft:ender_eye"
+    }
+  ],
+  "resonance": 10000,
+  "result": {
+    "item": "aof_industry:rune_core"
+  }
+}

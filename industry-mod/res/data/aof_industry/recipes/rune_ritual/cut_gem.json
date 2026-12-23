@@ -1,0 +1,24 @@
+{
+  "type": "aof_industry:rune_ritual",
+  "centre": {
+    "item": "aof_industry:rough_gem"
+  },
+  "pedestals": [
+    {
+      "item": "aof_industry:moonsilver_ingot"
+    },
+    {
+      "item": "aof_industry:resonance_shard"
+    },
+    {
+      "item": "aof_industry:moonsilver_ingot"
+    },
+    {
+      "item": "aof_industry:resonance_shard"
+    }
+  ],
+  "resonance": 4000,
+  "result": {
+    "item": "aof_industry:cut_gem"
+  }
+}

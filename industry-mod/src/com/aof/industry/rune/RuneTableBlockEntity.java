@@ -91,6 +91,10 @@ public class RuneTableBlockEntity extends BlockEntity {
         taken.add(centre); from.add(BlockPos.ZERO);                     // the centre item goes in last, from the table itself
         centre = ItemStack.EMPTY;
         making = found.result().copy();
+        // a pylon gem upgraded on the table keeps everything it holds (owner, 22 Dec: "work the same way the AE2 ones do")
+        ItemStack old = taken.get(taken.size() - 1);
+        if (old.getItem() instanceof com.aof.industry.runecore.GemItem && making.getItem() instanceof com.aof.industry.runecore.GemItem && old.hasTag())
+            making.setTag(old.getTag().copy());
         start = level.getGameTime();
         level.playSound(null, worldPosition, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.35f, 1.6f);   // the strike
         sync();

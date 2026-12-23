@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B B",
+    "DRD",
+    "DDD"
+  ],
+  "key": {
+    "B": {
+      "item": "aof_industry:emberbrass_ingot"
+    },
+    "R": {
+      "item": "aof_industry:runesteel_ingot"
+    },
+    "D": {
+      "item": "minecraft:polished_deepslate"
+    }
+  },
+  "result": {
+    "item": "aof_industry:core_pylon"
+  }
+}

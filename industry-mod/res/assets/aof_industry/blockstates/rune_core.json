@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "awake=false": {
+      "model": "aof_industry:block/rune_core"
+    },
+    "awake=true": {
+      "model": "aof_industry:block/rune_core_lit"
+    }
+  }
+}

@@ -1,0 +1,278 @@
+package com.aof.industry.runecore;
+
+import com.aof.industry.Registry;
+import com.aof.industry.ServerConfig;
+import com.aof.industry.assembler.StorageNet;
+import com.aof.industry.machine.MachineBlockEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.LongTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.ChestType;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.items.wrapper.InvWrapper;
+
+import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * The Rune Core's state and storage. Built (floor, pylons) and struck, it wakes (CoreRules' beats, about 6 seconds). Awake, it is
+ * your storage: the gems on its pylons, plus every container in its range, which empty into it a little at a time as floating
+ * items (owner: "the core itself should eventually or just naturally BECOME your storage, so all things flow to and from it").
+ * Our machines in range hand it their finished results the same way. A container marked "keep to itself" with the Artificer's
+ * Wrench (sneak-use) is left alone.
+ */
+public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
+    public enum State { ASLEEP, AWAKENING, AWAKE }
+    public static final BlockPos[] PYLONS = {new BlockPos(-2, 0, -2), new BlockPos(2, 0, -2), new BlockPos(-2, 0, 2), new BlockPos(2, 0, 2)};
+
+    private State state = State.ASLEEP;
+    private long start = -1;                                   // the game tick of the strike
+    private final Set<BlockPos> keep = new HashSet<>();        // containers marked "keep to itself"
+    private final List<CoreFlight> flights = new ArrayList<>();
+    private final List<BlockPos> joined = new ArrayList<>();   // containers and machines in range (refreshed every few seconds)
+    private final List<BlockPos> lanterns = new ArrayList<>();
+    private int scanIn, drainIn, checkIn, next;
+
+    // client only: how far it has turned to you
+    public double noticeSince = -1, noticeGone = -1, noticeHeld;
+
+    public RuneCoreBlockEntity(BlockPos p, BlockState s) { super(Registry.RUNE_CORE_BE.get(), p, s); }
+
+    public State state() { return state; }
+    public long start() { return start; }
+    public boolean awake() { return state != State.ASLEEP; }
+    public List<CoreFlight> flights() { return flights; }
+    public Set<BlockPos> keep() { return keep; }
+    public List<BlockPos> lanterns() { return lanterns; }
+    /** Where the great crystal floats (the beams and floating items aim there). */
+    public Vec3 crystal() { return Vec3.atBottomCenterOf(worldPosition).add(0, 1 + 30 / 16.0, 0); }
+
+    // ---- the build ----
+    /** What's missing from the build, as a lang key suffix ("no_floor", "no_pylons"), or null when it's whole. */
+    @Nullable public String missingPart() {
+        if (level == null) return "no_floor";
+        for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++)
+            if (!level.getBlockState(worldPosition.offset(x, -1, z)).is(Registry.CORE_FLAGSTONE.get())) return "no_floor";
+        for (BlockPos o : PYLONS) if (!level.getBlockState(worldPosition.offset(o)).is(Registry.CORE_PYLON.get())) return "no_pylons";
+        return null;
+    }
+    public List<CorePylonBlockEntity> pylons() {
+        List<CorePylonBlockEntity> out = new ArrayList<>();
+        if (level != null) for (BlockPos o : PYLONS) if (level.getBlockEntity(worldPosition.offset(o)) instanceof CorePylonBlockEntity p) out.add(p);
+        return out;
+    }
+    public void awaken() {
+        if (level == null || awake()) return;
+        state = State.AWAKENING; start = level.getGameTime();
+        level.playSound(null, worldPosition, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.4f, 1.5f);          // the strike
+        level.playSound(null, worldPosition, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1f, 0.8f);
+        setLit(true); scanIn = 0; sync();
+    }
+    private void sleep() {
+        state = State.ASLEEP; start = -1;
+        if (level != null) level.playSound(null, worldPosition, SoundEvents.BEACON_DEACTIVATE, SoundSource.BLOCKS, 1f, 0.8f);
+        landAll(); setLit(false); sync();
+    }
+    private void setLit(boolean on) {
+        if (level == null) return;
+        BlockState s = getBlockState();
+        if (s.hasProperty(RuneCoreBlock.AWAKE) && s.getValue(RuneCoreBlock.AWAKE) != on) level.setBlock(worldPosition, s.setValue(RuneCoreBlock.AWAKE, on), 3);
+        for (BlockPos o : PYLONS) {
+            BlockPos p = worldPosition.offset(o); BlockState ps = level.getBlockState(p);
+            if (ps.hasProperty(CorePylonBlock.LIT) && ps.getValue(CorePylonBlock.LIT) != on) level.setBlock(p, ps.setValue(CorePylonBlock.LIT, on), 3);
+            if (level.getBlockEntity(p) instanceof CorePylonBlockEntity pe) pe.setCore(on ? worldPosition : null);
+        }
+    }
+    /** The Core block itself was broken: what's in the air lands, the pylons go dark (their gems keep everything). */
+    public void broken() { landAll(); setLitPylonsOff(); }
+    private void setLitPylonsOff() {
+        if (level == null) return;
+        for (BlockPos o : PYLONS) {
+            BlockPos p = worldPosition.offset(o); BlockState ps = level.getBlockState(p);
+            if (ps.hasProperty(CorePylonBlock.LIT) && ps.getValue(CorePylonBlock.LIT)) level.setBlock(p, ps.setValue(CorePylonBlock.LIT, false), 3);
+            if (level.getBlockEntity(p) instanceof CorePylonBlockEntity pe) pe.setCore(null);
+        }
+    }
+
+    // ---- storage ----
+    public CoreStore store() {
+        List<IItemHandler> hs = new ArrayList<>();
+        if (level != null) for (BlockPos p : joined) { IItemHandler h = handlerAt(level, p, true); if (h != null) hs.add(h); }
+        return new CoreStore(pylons(), hs);
+    }
+    /** A container's items, or one of our machines' finished results only; null for anything else. */
+    @Nullable static IItemHandler handlerAt(Level level, BlockPos p, boolean resultsOnly) {
+        BlockEntity be = level.getBlockEntity(p); if (be == null) return null;
+        if (be instanceof MachineBlockEntity m) return resultsOnly ? m.resultsOnly() : null;
+        BlockState s = be.getBlockState();
+        if (!s.is(StorageNet.STORAGE)) return null;
+        if (be instanceof ChestBlockEntity chest && s.hasProperty(ChestBlock.TYPE) && s.getValue(ChestBlock.TYPE) != ChestType.SINGLE) return new InvWrapper(chest);
+        return be.getCapability(ForgeCapabilities.ITEM_HANDLER, null).orElse(null);
+    }
+    /** Marks a container in range "keep to itself", or takes the mark off; returns the new mark. */
+    public boolean toggleKeep(BlockPos p) {
+        boolean now = !keep.remove(p); if (now) keep.add(p.immutable());
+        scanIn = 0; setChanged(); return now;
+    }
+    public boolean inRange(BlockPos p) {
+        int core = ServerConfig.CORE_RANGE.get(), lantern = ServerConfig.LANTERN_RANGE.get();
+        List<int[]> ls = new ArrayList<>(); for (BlockPos l : lanterns) ls.add(new int[]{l.getX(), l.getY(), l.getZ()});
+        return CoreRules.inRange(new int[]{p.getX(), p.getY(), p.getZ()}, new int[]{worldPosition.getX(), worldPosition.getY(), worldPosition.getZ()}, core, ls, lantern);
+    }
+
+    /** Finds the lanterns and containers in range: the Core's own reach, stretched by Wisp Lanterns (they chain). */
+    private void scan() {
+        int core = ServerConfig.CORE_RANGE.get(), lantern = ServerConfig.LANTERN_RANGE.get();
+        List<BlockEntity> all = new ArrayList<>(); List<int[]> ls = new ArrayList<>(); List<BlockPos> lp = new ArrayList<>();
+        int reach = core + lantern * 4, cr = (reach >> 4) + 1;
+        for (int cx = (worldPosition.getX() >> 4) - cr; cx <= (worldPosition.getX() >> 4) + cr; cx++)
+            for (int cz = (worldPosition.getZ() >> 4) - cr; cz <= (worldPosition.getZ() >> 4) + cr; cz++) {
+                var chunk = level.getChunkSource().getChunkNow(cx, cz); if (chunk == null) continue;
+                for (BlockEntity be : chunk.getBlockEntities().values()) {
+                    if (be instanceof WispLanternBlockEntity) { lp.add(be.getBlockPos()); ls.add(new int[]{be.getBlockPos().getX(), be.getBlockPos().getY(), be.getBlockPos().getZ()}); }
+                    else all.add(be);
+                }
+            }
+        int[] c = {worldPosition.getX(), worldPosition.getY(), worldPosition.getZ()};
+        List<int[]> reaching = CoreRules.reachingLanterns(c, core, ls, lantern);
+        lanterns.clear(); for (int[] l : reaching) lanterns.add(new BlockPos(l[0], l[1], l[2]));
+        joined.clear();
+        for (BlockEntity be : all) {
+            BlockPos p = be.getBlockPos();
+            if (be == this || be instanceof CorePylonBlockEntity) continue;      // kept ones join too; they just aren't emptied
+            if (handlerAt(level, p, true) == null) continue;
+            if (!CoreRules.inRange(new int[]{p.getX(), p.getY(), p.getZ()}, c, core, reaching, lantern)) continue;
+            joined.add(p.immutable());
+            if (ServerConfig.CORE_MOST_CONTAINERS.get() > 0 && joined.size() >= ServerConfig.CORE_MOST_CONTAINERS.get()) break;
+        }
+    }
+
+    /** Lifts one handful out of the next container in range and sends it floating to the Core, if the gems have room for it. */
+    private void drain() {
+        if (joined.isEmpty() || !ServerConfig.CORE_EMPTIES_CONTAINERS.get()) return;
+        CoreStore gems = new CoreStore(pylons(), List.of());
+        for (int tries = 0; tries < joined.size(); tries++) {
+            BlockPos p = joined.get(next++ % joined.size());
+            if (keep.contains(p)) continue;
+            IItemHandler h = handlerAt(level, p, true); if (h == null) continue;
+            for (int i = 0; i < h.getSlots(); i++) {
+                ItemStack s = h.getStackInSlot(i); if (s.isEmpty()) continue;
+                int want = (int) Math.min(gems.gemRoom(s.copyWithCount(Math.min(s.getCount(), ServerConfig.CORE_HANDFUL.get()))), Integer.MAX_VALUE);
+                want -= inAir(s); if (want <= 0) continue;
+                ItemStack got = h.extractItem(i, want, false); if (got.isEmpty()) continue;
+                flights.add(new CoreFlight(got, Vec3.atCenterOf(p).add(0, .5, 0), crystal(), level.getGameTime()));
+                setChanged(); sync(); return;
+            }
+        }
+    }
+    private int inAir(ItemStack s) { int n = 0; for (CoreFlight f : flights) if (ItemStack.isSameItemSameTags(f.stack(), s)) n += f.stack().getCount(); return n; }
+    private void land() {
+        long now = level.getGameTime(); boolean any = false;
+        for (var it = flights.iterator(); it.hasNext(); ) {
+            CoreFlight f = it.next(); if (now < f.lands()) continue;
+            it.remove(); any = true; store(f.stack());
+        }
+        if (any) { setChanged(); sync(); }
+    }
+    private void landAll() { for (CoreFlight f : flights) store(f.stack()); flights.clear(); }
+    /** Puts a stack in the Core's storage; whatever can't go anywhere drops beside the Core. */
+    private void store(ItemStack s) {
+        if (level == null || level.isClientSide) return;
+        ItemStack rest = store().insert(s, false);
+        if (!rest.isEmpty()) net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + .5, worldPosition.getY() + 1.2, worldPosition.getZ() + .5, rest);
+    }
+
+    // ---- ticking ----
+    public static void serverTick(Level level, BlockPos pos, BlockState s, RuneCoreBlockEntity e) {
+        if (--e.checkIn <= 0) {
+            e.checkIn = 20;
+            if (e.awake() && e.missingPart() != null) e.sleep();
+        }
+        if (!e.awake()) return;
+        if (e.state == State.AWAKENING && level.getGameTime() - e.start >= CoreRules.AWAKEN) { e.state = State.AWAKE; e.setChanged(); e.sync(); }
+        if (e.state != State.AWAKE) return;
+        if (--e.scanIn <= 0) { e.scanIn = 100; e.scan(); }
+        if (!e.flights.isEmpty()) e.land();
+        if (--e.drainIn <= 0) { e.drainIn = ServerConfig.CORE_DRAIN_EVERY.get(); e.drain(); }
+    }
+    public static void clientTick(Level level, BlockPos pos, BlockState s, RuneCoreBlockEntity e) { com.aof.industry.client.CoreClient.tick(e); }
+
+    // ---- the screen ----
+    public void open(ServerPlayer p) {
+        int size = p.getPersistentData().getInt(CoreMenu.SIZE_KEY);
+        net.minecraftforge.network.NetworkHooks.openScreen(p, this, b -> { b.writeBlockPos(worldPosition); b.writeByte(size); });
+    }
+    @Override public Component getDisplayName() { return Component.translatable("block.aof_industry.rune_core"); }
+    @Nullable @Override public AbstractContainerMenu createMenu(int id, Inventory inv, Player p) {
+        return new CoreMenu(id, inv, this, p.getPersistentData().getInt(CoreMenu.SIZE_KEY));
+    }
+
+    // ---- pipes and hoppers reach the store ----
+    private LazyOptional<IItemHandler> cap = LazyOptional.of(this::capHandler);
+    private IItemHandler capHandler() {
+        return new IItemHandler() {                                           // re-reads the store on every call, so it's never stale
+            @Override public int getSlots() { return awake() ? store().handler().getSlots() : 0; }
+            @Override public ItemStack getStackInSlot(int i) { return awake() ? store().handler().getStackInSlot(i) : ItemStack.EMPTY; }
+            @Override public ItemStack insertItem(int i, ItemStack s, boolean sim) { return awake() ? store().insert(s, sim) : s; }
+            @Override public ItemStack extractItem(int i, int n, boolean sim) { return awake() ? store().handler().extractItem(i, n, sim) : ItemStack.EMPTY; }
+            @Override public int getSlotLimit(int i) { return 64; }
+            @Override public boolean isItemValid(int i, ItemStack s) { return true; }
+        };
+    }
+    @Override public <T> LazyOptional<T> getCapability(Capability<T> c, @Nullable Direction side) {
+        return c == ForgeCapabilities.ITEM_HANDLER ? cap.cast() : super.getCapability(c, side);
+    }
+    @Override public void invalidateCaps() { super.invalidateCaps(); cap.invalidate(); }
+    @Override public void reviveCaps() { super.reviveCaps(); cap = LazyOptional.of(this::capHandler); }
+
+    // ---- saving and syncing ----
+    @Override protected void saveAdditional(CompoundTag t) {
+        super.saveAdditional(t);
+        t.putByte("State", (byte) state.ordinal()); t.putLong("Start", start);
+        ListTag k = new ListTag(); for (BlockPos p : keep) k.add(LongTag.valueOf(p.asLong())); t.put("Keep", k);
+        ListTag f = new ListTag();
+        for (CoreFlight x : flights) { CompoundTag c = x.stack().save(new CompoundTag()); c.putDouble("FX", x.from().x); c.putDouble("FY", x.from().y); c.putDouble("FZ", x.from().z); c.putLong("Start", x.start()); f.add(c); }
+        t.put("Flights", f);
+    }
+    @Override public void load(CompoundTag t) {
+        super.load(t);
+        state = State.values()[Math.min(2, t.getByte("State"))]; start = t.getLong("Start");
+        keep.clear(); for (Tag x : t.getList("Keep", Tag.TAG_LONG)) keep.add(BlockPos.of(((LongTag) x).getAsLong()));
+        flights.clear();
+        for (Tag x : t.getList("Flights", Tag.TAG_COMPOUND)) {
+            CompoundTag c = (CompoundTag) x;
+            flights.add(new CoreFlight(ItemStack.of(c), new Vec3(c.getDouble("FX"), c.getDouble("FY"), c.getDouble("FZ")), crystal(), c.getLong("Start")));
+        }
+    }
+    @Override public CompoundTag getUpdateTag() { CompoundTag t = new CompoundTag(); saveAdditional(t); t.remove("Keep"); return t; }
+    @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
+    private void sync() { setChanged(); if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3); }
+    @Override public net.minecraft.world.phys.AABB getRenderBoundingBox() { return new net.minecraft.world.phys.AABB(worldPosition).inflate(4, 5, 4); }
+}

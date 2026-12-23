@@ -1,0 +1,24 @@
+{
+  "type": "aof_industry:rune_ritual",
+  "centre": {
+    "item": "aof_industry:polished_gem"
+  },
+  "pedestals": [
+    {
+      "item": "minecraft:echo_shard"
+    },
+    {
+      "item": "aof_industry:resonance_block"
+    },
+    {
+      "item": "minecraft:echo_shard"
+    },
+    {
+      "item": "aof_industry:resonance_block"
+    }
+  ],
+  "resonance": 16000,
+  "result": {
+    "item": "aof_industry:radiant_gem"
+  }
+}

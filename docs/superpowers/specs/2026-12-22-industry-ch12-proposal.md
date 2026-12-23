@@ -1,6 +1,6 @@
 # Chapters 12 to 15 rebuilt around the Rune Core: proposal (Duet, 22 Dec 2026)
 
-> **Status:** DIRECTION APPROVED 22 Dec (owner: "the core becomes the hub for your stuff, it is ALL your inventory in one single
+> **Status:** Chapter 12 IMPLEMENTED 23 Dec (not compiled; Duet, `claude/project-thread-wiqmxr`). DIRECTION APPROVED 22 Dec (owner: "the core becomes the hub for your stuff, it is ALL your inventory in one single
 > location ... just like AE2 except without storage drives ... that should be the thing that makes everything float around and work
 > magically on its own"). Previews of the Rune Core and Wisp Lantern next; nothing built. Replaces the first Ch 12 proposal
 > (Arcane Anchors, Runesteel Wrench linking, Flow sigil), which the owner turned down: "we already have so many things that go on

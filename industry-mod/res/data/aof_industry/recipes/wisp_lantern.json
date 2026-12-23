@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "GSG",
+    " R "
+  ],
+  "key": {
+    "B": {
+      "item": "aof_industry:emberbrass_ingot"
+    },
+    "G": {
+      "item": "minecraft:purple_stained_glass_pane"
+    },
+    "S": {
+      "item": "aof_industry:resonance_shard"
+    },
+    "R": {
+      "item": "aof_industry:runesteel_ingot"
+    }
+  },
+  "result": {
+    "item": "aof_industry:wisp_lantern",
+    "count": 2
+  }
+}

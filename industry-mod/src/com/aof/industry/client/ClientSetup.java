@@ -17,6 +17,7 @@ public final class ClientSetup {
             MenuScreens.register(Registry.POUCH_MENU.get(), PouchScreen::new);
             MenuScreens.register(Registry.ASSEMBLER_MENU.get(), AssemblerScreen::new);
             MenuScreens.register(Registry.SORTING_STATION_MENU.get(), SortingStationScreen::new);
+            MenuScreens.register(Registry.CORE_MENU.get(), CoreScreen::new);
             ResonanceClient.setup();
         }));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
@@ -42,6 +43,8 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(Registry.RESONANCE_ATTUNER_PART_BE.get(), AttunerRenderer::new);
             e.registerBlockEntityRenderer(Registry.RUNE_TABLE_BE.get(), RuneRenderers.Table::new);
             e.registerBlockEntityRenderer(Registry.RUNE_PEDESTAL_BE.get(), RuneRenderers.Pedestal::new);
+            e.registerBlockEntityRenderer(Registry.RUNE_CORE_BE.get(), CoreRenderers.Core::new);
+            e.registerBlockEntityRenderer(Registry.CORE_PYLON_BE.get(), CoreRenderers.Pylon::new);
         });
         modBus.addListener((ModelEvent.ModifyBakingResult e) -> {                        // the conveyor's mesh is worked out, not drawn in a file
             var id = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(Registry.CONVEYOR.get());
@@ -63,6 +66,10 @@ public final class ClientSetup {
             for (var m : TransferArmRenderer.MODELS) e.register(m);
             e.register(AttunerRenderer.RING); e.register(AttunerRenderer.CRYSTAL);
             e.register(RuneRenderers.RING); e.register(RuneRenderers.RING_LIT);
+            for (var m : CoreRenderers.RINGS) e.register(m);
+            for (var m : CoreRenderers.RINGS_DIM) e.register(m);
+            for (var m : CoreRenderers.GEMS) e.register(m);
+            e.register(CoreRenderers.CRYSTAL); e.register(CoreRenderers.SHARD);
         });
         modBus.addListener((net.minecraftforge.client.event.RegisterParticleProvidersEvent e) ->
                 { e.registerSpriteSet(Registry.ANVIL_SPARK.get(), AnvilSparkParticle.Provider::new); e.registerSpriteSet(Registry.RUNE_SMOKE.get(), RuneSmokeParticle.Provider::new);

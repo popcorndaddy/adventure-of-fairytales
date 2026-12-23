@@ -16,7 +16,7 @@ import java.util.function.Supplier;
 /** The mod's own messages between the game and the server. */
 public final class Net {
     private Net() {}
-    private static final String VERSION = "3";
+    private static final String VERSION = "4";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(new ResourceLocation(Industry.MODID, "main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
     static void init() {
@@ -29,6 +29,9 @@ public final class Net {
         CHANNEL.registerMessage(6, SpectaclesView.class, SpectaclesView::write, SpectaclesView::new, SpectaclesView::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(7, SpectaclesAsk.class, SpectaclesAsk::write, SpectaclesAsk::new, SpectaclesAsk::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(8, SpectaclesSay.class, SpectaclesSay::write, SpectaclesSay::new, SpectaclesSay::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(9, CoreView.class, CoreView::write, CoreView::new, CoreView::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(10, CoreClick.class, CoreClick::write, CoreClick::new, CoreClick::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(11, CoreSize.class, CoreSize::write, CoreSize::new, CoreSize::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
     public static void toServer(Object m) { CHANNEL.sendToServer(m); }
     public static void to(ServerPlayer p, Object m) { CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), m); }
@@ -118,6 +121,38 @@ public final class Net {
         void write(FriendlyByteBuf b) { b.writeBlockPos(pos); b.writeCollection(lines, FriendlyByteBuf::writeComponent); }
         void handle(Supplier<NetworkEvent.Context> c) {
             c.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.aof.industry.client.SpectaclesOverlay.say(pos, lines)));
+            c.get().setPacketHandled(true);
+        }
+    }
+
+    private static com.aof.industry.runecore.CoreMenu core(Supplier<NetworkEvent.Context> c, int id) {
+        ServerPlayer p = c.get().getSender();
+        return p != null && p.containerMenu instanceof com.aof.industry.runecore.CoreMenu m && m.containerId == id && m.stillValid(p) && !p.isSpectator() ? m : null;
+    }
+    /** Rune Core: everything it holds, one entry per kind with the full count, and the gems' totals. */
+    public record CoreView(int menu, java.util.List<com.aof.industry.runecore.CoreStore.Kind> kinds, long[] totals) {
+        CoreView(FriendlyByteBuf b) { this(b.readVarInt(), b.readList(x -> new com.aof.industry.runecore.CoreStore.Kind(x.readItem(), x.readVarLong())), b.readLongArray()); }
+        void write(FriendlyByteBuf b) { b.writeVarInt(menu); b.writeCollection(kinds, (x, k) -> { x.writeItem(k.key()); x.writeVarLong(k.count()); }); b.writeLongArray(totals); }
+        void handle(Supplier<NetworkEvent.Context> c) {
+            c.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.aof.industry.client.CoreScreen.view(menu, kinds, totals)));
+            c.get().setPacketHandled(true);
+        }
+    }
+    /** Rune Core: a click on the storage grid (take, take half, take to inventory, put, put one). */
+    public record CoreClick(int menu, ItemStack key, int action) {
+        CoreClick(FriendlyByteBuf b) { this(b.readVarInt(), b.readItem(), b.readByte()); }
+        void write(FriendlyByteBuf b) { b.writeVarInt(menu); b.writeItem(key); b.writeByte(action); }
+        void handle(Supplier<NetworkEvent.Context> c) {
+            c.get().enqueueWork(() -> { var m = Net.core(c, menu); if (m != null) m.click(key, action); });
+            c.get().setPacketHandled(true);
+        }
+    }
+    /** Rune Core: the player picked another screen size. */
+    public record CoreSize(int menu, int size) {
+        CoreSize(FriendlyByteBuf b) { this(b.readVarInt(), b.readByte()); }
+        void write(FriendlyByteBuf b) { b.writeVarInt(menu); b.writeByte(size); }
+        void handle(Supplier<NetworkEvent.Context> c) {
+            c.get().enqueueWork(() -> { var m = Net.core(c, menu); if (m != null) m.resize(c.get().getSender(), size); });
             c.get().setPacketHandled(true);
         }
     }

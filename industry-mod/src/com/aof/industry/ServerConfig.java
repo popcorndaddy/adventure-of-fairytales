@@ -22,6 +22,9 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.DoubleValue ECHO_BLOOM_CHANCE, RESONANCE_GROWTH;
     public static final ForgeConfigSpec.DoubleValue EXTRACTOR_DRAW;
     public static final ForgeConfigSpec.IntValue KINDLING_PER_TICK, KINDLING_REACH, REACH_RANGE, RITUAL_CELL_REACH;
+    public static final ForgeConfigSpec.IntValue CORE_RANGE, LANTERN_RANGE, CORE_MOST_CONTAINERS, CORE_HANDFUL, CORE_DRAIN_EVERY;
+    public static final ForgeConfigSpec.BooleanValue CORE_EMPTIES_CONTAINERS;
+    public static final ForgeConfigSpec.LongValue GEM_ROUGH, GEM_CUT, GEM_POLISHED, GEM_RADIANT;
     public static final ForgeConfigSpec.IntValue EXTRACTOR_REACH, EXTRACTOR_MOST, SLIVER_MB, BLOOM_MB, CLUSTER_MB, ATTUNE_RATE, RESONANCE_PER_MB, CELL_CAPACITY, STREAM_REACH;
     public static final ForgeConfigSpec.BooleanValue GEODES_REGROW;
     public static final ForgeConfigSpec.BooleanValue ANVIL_BEAT;
@@ -119,6 +122,20 @@ public final class ServerConfig {
         KINDLING_REACH = b.comment("How many blocks away a Kindling sigil draws from Resonance Cells.").defineInRange("kindlingReach", 8, 2, 32);
         REACH_RANGE = b.comment("How many blocks away a Reach sigil takes items from chests and other storage.").defineInRange("reachRange", 8, 2, 32);
         RITUAL_CELL_REACH = b.comment("How many blocks away the Rune Table draws Resonance for a ritual.").defineInRange("ritualCellReach", 6, 2, 32);
+        b.pop();
+        b.push("rune_core");
+        CORE_RANGE = b.comment("How many blocks around it the Rune Core reaches chests and other storage.").defineInRange("range", 24, 4, 64);
+        LANTERN_RANGE = b.comment("How many blocks around it a Wisp Lantern reaches. A lantern works when it is in reach of the Core",
+                "or of another working lantern, so a chain of them carries the Core's reach across a base.").defineInRange("lanternRange", 12, 2, 48);
+        CORE_MOST_CONTAINERS = b.comment("The most chests and other storage one Rune Core joins (0 = no limit).").defineInRange("mostContainers", 256, 0, 4096);
+        CORE_EMPTIES_CONTAINERS = b.comment("Whether the Rune Core slowly moves items out of joined chests into its pylon gems, so that",
+                "in time it becomes your storage. Chests you mark to keep with the Artificer's Wrench are never emptied.").define("emptiesContainers", true);
+        CORE_HANDFUL = b.comment("How many items the Rune Core moves from a chest into its gems at a time.").defineInRange("handful", 16, 1, 64);
+        CORE_DRAIN_EVERY = b.comment("Ticks between those moves (20 ticks = 1 second).").defineInRange("drainEvery", 10, 1, 200);
+        GEM_ROUGH = b.comment("Items a Rough Gem holds (each gem holds up to 63 kinds of item).").defineInRange("roughGem", 8_000L, 64L, Long.MAX_VALUE / 8);
+        GEM_CUT = b.comment("Items a Cut Gem holds.").defineInRange("cutGem", 32_000L, 64L, Long.MAX_VALUE / 8);
+        GEM_POLISHED = b.comment("Items a Polished Gem holds.").defineInRange("polishedGem", 128_000L, 64L, Long.MAX_VALUE / 8);
+        GEM_RADIANT = b.comment("Items a Radiant Gem holds.").defineInRange("radiantGem", 512_000L, 64L, Long.MAX_VALUE / 8);
         b.pop();
         b.push("sorting_station");
         SORTER_PACE = b.comment("Ticks between the Sorting Station sending one lot (20 ticks = 1 second).")

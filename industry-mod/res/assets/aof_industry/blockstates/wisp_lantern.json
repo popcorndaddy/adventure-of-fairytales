@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "aof_industry:block/wisp_lantern"
+    },
+    "hanging=true": {
+      "model": "aof_industry:block/wisp_lantern_hanging"
+    }
+  }
+}

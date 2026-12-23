@@ -1,0 +1,88 @@
+package com.aof.industry.tests;
+
+import com.aof.industry.Registry;
+import com.aof.industry.runecore.CorePylonBlockEntity;
+import com.aof.industry.runecore.CoreRules;
+import com.aof.industry.runecore.GemItem;
+import com.aof.industry.runecore.RuneCoreBlockEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestAssertException;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+
+/** Chapter 12: the Core wakes only when whole; its pylon gems store items, 63 kinds each; it empties a chest into its gems unless
+ *  the chest is kept; a gem upgraded on the Rune Table keeps what it holds. */
+public final class CoreTests {
+    private CoreTests() {}
+    private static void is(boolean ok, String what) { if (!ok) throw new GameTestAssertException(what); }
+    static final BlockPos CORE = new BlockPos(3, 2, 3);
+
+    /** Lays the floor and the pylons (each with a Rough Gem), then the Core; returns it. */
+    static RuneCoreBlockEntity build(GameTestHelper h, boolean pylons) {
+        for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) h.setBlock(CORE.offset(x, -1, z), Registry.CORE_FLAGSTONE.get());
+        if (pylons) for (BlockPos o : RuneCoreBlockEntity.PYLONS) {
+            h.setBlock(CORE.offset(o), Registry.CORE_PYLON.get());
+            ((CorePylonBlockEntity) h.getBlockEntity(CORE.offset(o))).setGem(new ItemStack(Registry.ROUGH_GEM.get()));
+        }
+        h.setBlock(CORE, Registry.RUNE_CORE.get());
+        return (RuneCoreBlockEntity) h.getBlockEntity(CORE);
+    }
+
+    @InGame(ticks = 20)
+    public static void itWakesOnlyWhenWhole(GameTestHelper h) {
+        var e = build(h, false);
+        is("no_pylons".equals(e.missingPart()), "no pylons yet: " + e.missingPart());
+        h.setBlock(CORE.offset(1, -1, 0), Blocks.STONE);
+        is("no_floor".equals(e.missingPart()), "a gap in the floor");
+        h.setBlock(CORE.offset(1, -1, 0), Registry.CORE_FLAGSTONE.get());
+        for (BlockPos o : RuneCoreBlockEntity.PYLONS) h.setBlock(CORE.offset(o), Registry.CORE_PYLON.get());
+        is(e.missingPart() == null, "whole");
+        e.awaken();
+        is(e.awake(), "it woke");
+        h.succeed();
+    }
+
+    @InGame(ticks = 40)
+    public static void gemsStoreItemsSixtyThreeKindsEach(GameTestHelper h) {
+        var e = build(h, true); e.awaken();
+        var store = e.store();
+        is(store.insert(new ItemStack(Items.IRON_INGOT, 64), false).isEmpty(), "64 iron went in");
+        is(store.extract(new ItemStack(Items.IRON_INGOT), 10, false).getCount() == 10, "10 came out");
+        long[] t = store.gemTotals();
+        is(t[0] == 54 && t[1] == 4 * CoreRules.Grade.ROUGH.defaultCapacity && t[3] == 4 * CoreRules.KINDS, "totals: " + java.util.Arrays.toString(t));
+        var gem = ((CorePylonBlockEntity) h.getBlockEntity(CORE.offset(RuneCoreBlockEntity.PYLONS[0]))).gem();
+        is(GemItem.total(gem) == 54, "the first gem holds it: " + GemItem.total(gem));
+        h.succeed();
+    }
+
+    @InGame(ticks = 280)
+    public static void itEmptiesAChestUnlessKept(GameTestHelper h) {
+        var e = build(h, true); e.awaken();
+        BlockPos a = CORE.offset(4, 0, 0), b = CORE.offset(-4, 0, 1);
+        h.setBlock(a, Blocks.CHEST); h.setBlock(b, Blocks.CHEST);
+        ((ChestBlockEntity) h.getBlockEntity(a)).setItem(0, new ItemStack(Items.COBBLESTONE, 32));
+        ((ChestBlockEntity) h.getBlockEntity(b)).setItem(0, new ItemStack(Items.OAK_LOG, 32));
+        is(e.toggleKeep(h.absolutePos(b)), "the second chest is kept");
+        h.runAfterDelay(270, () -> {
+            is(((ChestBlockEntity) h.getBlockEntity(a)).getItem(0).isEmpty(), "the joined chest was emptied into the gems");
+            is(((ChestBlockEntity) h.getBlockEntity(b)).getItem(0).getCount() == 32, "the kept chest still has its logs");
+            var kinds = e.store().kinds();
+            is(kinds.stream().anyMatch(k -> k.key().is(Items.COBBLESTONE) && k.count() == 32), "the Core lists the cobblestone");
+            is(kinds.stream().anyMatch(k -> k.key().is(Items.OAK_LOG) && k.count() == 32), "and the kept chest's logs");
+            h.succeed();
+        });
+    }
+
+    @InGame(ticks = 20)
+    public static void anUpgradedGemKeepsWhatItHolds(GameTestHelper h) {
+        ItemStack rough = new ItemStack(Registry.ROUGH_GEM.get());
+        var l = GemItem.ledger(rough); l.insert(new ItemStack(Items.DIAMOND), 500, false); GemItem.save(rough, l);
+        ItemStack cut = new ItemStack(Registry.CUT_GEM.get()); cut.setTag(rough.getTag().copy());       // what the Rune Table does
+        is(GemItem.total(cut) == 500 && GemItem.kinds(cut) == 1, "the Cut Gem holds the 500 diamonds");
+        is(GemItem.ledger(cut).room(new ItemStack(Items.DIAMOND), Long.MAX_VALUE) == ((GemItem) cut.getItem()).capacity() - 500, "with the Cut Gem's room");
+        h.succeed();
+    }
+}

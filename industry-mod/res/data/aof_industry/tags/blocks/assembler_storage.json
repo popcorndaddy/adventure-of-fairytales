@@ -127,6 +127,7 @@
     {
       "id": "enderstorage:ender_chest",
       "required": false
-    }
+    },
+    "aof_industry:rune_core"
   ]
 }

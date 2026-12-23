@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "DND",
+    "DDD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:polished_deepslate"
+    },
+    "N": {
+      "item": "aof_industry:moonsilver_nugget"
+    }
+  },
+  "result": {
+    "item": "aof_industry:core_flagstone",
+    "count": 6
+  }
+}

@@ -39,6 +39,10 @@
     "aof_industry:resonance_attuner_column",
     "aof_industry:resonance_attuner_crown",
     "aof_industry:rune_table",
-    "aof_industry:rune_pedestal"
+    "aof_industry:rune_pedestal",
+    "aof_industry:core_flagstone",
+    "aof_industry:rune_core",
+    "aof_industry:core_pylon",
+    "aof_industry:wisp_lantern"
   ]
 }
