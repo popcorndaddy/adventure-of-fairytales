@@ -9,6 +9,7 @@ import net.minecraft.world.phys.Vec3;
 public final class CoreClient {
     private CoreClient() {}
     public static void tick(RuneCoreBlockEntity e) {
+        MultiblockGhost.seen(e);
         var me = Minecraft.getInstance().player;
         boolean near = e.state() == RuneCoreBlockEntity.State.AWAKE && me != null && me.distanceToSqr(Vec3.atCenterOf(e.getBlockPos())) < CoreRules.NOTICE * CoreRules.NOTICE;
         if (near) { if (e.noticeSince < 0) { e.noticeSince = 0; e.noticeGone = -1; } else e.noticeSince++; }

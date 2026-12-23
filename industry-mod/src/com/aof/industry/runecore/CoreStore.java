@@ -9,13 +9,20 @@ import java.util.List;
 /**
  * Everything the Core holds and reaches, as one store (owner, 22 Dec: "it is ALL your inventory in one single location ... just like
  * AE2 except without storage drives"): the gems on its four pylons, and the containers in range that haven't emptied into it yet.
- * Putting away goes into the gems; if they're full, into a container in range that already holds that kind. Taking out takes from
- * the containers first (they're emptying into the Core anyway), then the gems.
+ * Putting away goes first into a chest in range whose Item Filter names it (walkthrough, 23 Dec: the Core sorts into labelled chests),
+ * then the gems; if they're full, into a container in range that already holds that kind (never one labelled for other things).
+ * Taking out takes from the containers first (they're emptying into the Core anyway), then the gems.
  */
 public final class CoreStore {
     public record Kind(ItemStack key, long count) {}
     private final List<CorePylonBlockEntity> pylons; private final List<IItemHandler> joined;
-    public CoreStore(List<CorePylonBlockEntity> pylons, List<IItemHandler> joined) { this.pylons = pylons; this.joined = joined; }
+    /** The Item Filter on each joined container, or null (same order as joined). */
+    private final List<com.aof.industry.filter.ItemFilter> labels;
+    public CoreStore(List<CorePylonBlockEntity> pylons, List<IItemHandler> joined) { this(pylons, joined, null); }
+    public CoreStore(List<CorePylonBlockEntity> pylons, List<IItemHandler> joined, List<com.aof.industry.filter.ItemFilter> labels) {
+        this.pylons = pylons; this.joined = joined; this.labels = labels;
+    }
+    private com.aof.industry.filter.ItemFilter label(int i) { return labels == null || i >= labels.size() ? null : labels.get(i); }
 
     private List<CoreRules.Ledger<ItemStack>> ledgers(List<CorePylonBlockEntity> withGems) {
         List<CoreRules.Ledger<ItemStack>> out = new ArrayList<>();
@@ -34,13 +41,19 @@ public final class CoreStore {
     /** Puts a stack away; returns what didn't fit anywhere. */
     public ItemStack insert(ItemStack s, boolean simulate) {
         if (s.isEmpty()) return s;
+        if (!simulate) kinds = null;
+        for (int k = 0; k < joined.size() && !s.isEmpty(); k++) {                 // a chest labelled for it comes first
+            var f = label(k);
+            if (f != null && f.names(s)) s = net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(joined.get(k), s, simulate);
+        }
+        if (s.isEmpty()) return s;
         List<CorePylonBlockEntity> ps = new ArrayList<>(); var ls = ledgers(ps);
         long in = CoreRules.insertAll(ls, s.copyWithCount(1), s.getCount(), simulate);
         if (!simulate && in > 0) save(ps, ls);
-        if (!simulate) kinds = null;
         ItemStack rest = s.copyWithCount((int) (s.getCount() - in));
-        for (IItemHandler h : joined) {
-            if (rest.isEmpty()) break;
+        for (int k = 0; k < joined.size() && !rest.isEmpty(); k++) {
+            var f = label(k); if (f != null && !f.allows(rest)) continue;
+            IItemHandler h = joined.get(k);
             for (int i = 0; i < h.getSlots() && !rest.isEmpty(); i++) if (ItemStack.isSameItemSameTags(h.getStackInSlot(i), rest)) rest = h.insertItem(i, rest, simulate);
         }
         return rest;

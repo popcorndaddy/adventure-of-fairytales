@@ -46,7 +46,9 @@ import java.util.Set;
  * your storage: the gems on its pylons, plus every container in its range, which empty into it a little at a time as floating
  * items (owner: "the core itself should eventually or just naturally BECOME your storage, so all things flow to and from it").
  * Our machines in range hand it their finished results the same way. A container marked "keep to itself" with the Artificer's
- * Wrench (sneak-use) is left alone.
+ * Wrench (sneak-use) is left out entirely: the Core can't see it (walkthrough, 23 Dec). A chest with an Item Filter keeps what its
+ * filter names: the Core sorts those items into it, and only takes out what the filter doesn't name; its contents still show in the
+ * Core's screen. While awake, the Core keeps the chunks across its range loaded, so it works when you're away.
  */
 public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
     public enum State { ASLEEP, AWAKENING, AWAKE }
@@ -115,6 +117,13 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
 
     // ---- the build ----
     /** What's missing from the build, as a lang key suffix ("no_floor", "no_pylons"), or null when it's whole. */
+    /** Every block the Core needs around it, as offsets from the Core: the 5x5 flagstone floor under it and the four pylons. */
+    public static List<java.util.Map.Entry<BlockPos, net.minecraft.world.level.block.Block>> parts() {
+        List<java.util.Map.Entry<BlockPos, net.minecraft.world.level.block.Block>> out = new ArrayList<>();
+        for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) out.add(java.util.Map.entry(new BlockPos(x, -1, z), Registry.CORE_FLAGSTONE.get()));
+        for (BlockPos o : PYLONS) out.add(java.util.Map.entry(o, Registry.CORE_PYLON.get()));
+        return out;
+    }
     @Nullable public String missingPart() {
         if (level == null) return "no_floor";
         for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++)
@@ -135,7 +144,7 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         setLit(true); scanIn = 0; sync();
     }
     private void sleep() {
-        state = State.ASLEEP; start = -1;
+        state = State.ASLEEP; start = -1; release();
         if (level != null) level.playSound(null, worldPosition, SoundEvents.BEACON_DEACTIVATE, SoundSource.BLOCKS, 1f, 0.8f);
         landAll(); setLit(false); sync();
     }
@@ -150,7 +159,32 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         }
     }
     /** The Core block itself was broken: what's in the air lands, the pylons go dark (their gems keep everything). */
-    public void broken() { landAll(); setLitPylonsOff(); }
+    public void broken() { landAll(); setLitPylonsOff(); release(); }
+
+    // ---- keeping its range loaded (walkthrough, 23 Dec) ----
+    private final Set<Long> forced = new HashSet<>();
+    /** Loads the Core's own chunk and those holding its storage and machines, nearest first, up to the config's limit. */
+    private void keepLoaded() {
+        if (!(level instanceof net.minecraft.server.level.ServerLevel sl)) return;
+        int most = ServerConfig.CORE_MOST_CHUNKS.get();
+        List<Long> want = new ArrayList<>(); want.add(net.minecraft.world.level.ChunkPos.asLong(worldPosition.getX() >> 4, worldPosition.getZ() >> 4));
+        List<BlockPos> spots = new ArrayList<>(joined); for (var m : machines) spots.add(m.pos()); spots.addAll(lanterns);
+        spots.sort(java.util.Comparator.comparingDouble(p -> p.distSqr(worldPosition)));
+        for (BlockPos p : spots) { long c = net.minecraft.world.level.ChunkPos.asLong(p.getX() >> 4, p.getZ() >> 4); if (!want.contains(c)) want.add(c); }
+        Set<Long> now = new HashSet<>(want.subList(0, Math.min(want.size(), most)));
+        for (long c : new ArrayList<>(forced)) if (!now.contains(c)) force(sl, c, false);
+        for (long c : now) if (!forced.contains(c)) force(sl, c, true);
+    }
+    private void force(net.minecraft.server.level.ServerLevel sl, long c, boolean on) {
+        net.minecraftforge.common.world.ForgeChunkManager.forceChunk(sl, com.aof.industry.Industry.MODID, worldPosition, net.minecraft.world.level.ChunkPos.getX(c), net.minecraft.world.level.ChunkPos.getZ(c), on, true);
+        if (on) forced.add(c); else forced.remove(c);
+        setChanged();
+    }
+    /** Lets every chunk it loaded go (asleep or broken). */
+    private void release() {
+        if (level instanceof net.minecraft.server.level.ServerLevel sl) for (long c : new ArrayList<>(forced)) force(sl, c, false);
+        forced.clear();
+    }
     private void setLitPylonsOff() {
         if (level == null) return;
         for (BlockPos o : PYLONS) {
@@ -162,9 +196,12 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
 
     // ---- storage ----
     public CoreStore store() {
-        List<IItemHandler> hs = new ArrayList<>();
-        if (level != null) for (BlockPos p : joined) { IItemHandler h = handlerAt(level, p, true); if (h != null) hs.add(h); }
-        return new CoreStore(pylons(), hs);
+        List<IItemHandler> hs = new ArrayList<>(); List<com.aof.industry.filter.ItemFilter> ls = new ArrayList<>();
+        if (level != null) for (BlockPos p : joined) {
+            IItemHandler h = handlerAt(level, p, true);
+            if (h != null) { hs.add(h); ls.add(com.aof.industry.filter.ChestFilter.of(level, p)); }
+        }
+        return new CoreStore(pylons(), hs, ls);
     }
     /** A container's items, or one of our machines' finished results only; null for anything else. */
     @Nullable static IItemHandler handlerAt(Level level, BlockPos p, boolean resultsOnly) {
@@ -205,7 +242,7 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         joined.clear();
         for (BlockEntity be : all) {
             BlockPos p = be.getBlockPos();
-            if (be == this || be instanceof CorePylonBlockEntity) continue;      // kept ones join too; they just aren't emptied
+            if (be == this || be instanceof CorePylonBlockEntity || keep.contains(be.getBlockPos())) continue;   // kept ones: the Core can't see them
             if (handlerAt(level, p, true) == null) continue;
             if (!CoreRules.inRange(new int[]{p.getX(), p.getY(), p.getZ()}, c, core, reaching, lantern)) continue;
             if (ServerConfig.CORE_MOST_CONTAINERS.get() > 0 && joined.size() >= ServerConfig.CORE_MOST_CONTAINERS.get()) continue;
@@ -229,12 +266,33 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
             BlockPos p = joined.get(next++ % joined.size());
             if (keep.contains(p) || com.aof.industry.assembler.AssemblerBlockEntity.claimed(level, p)) continue;
             IItemHandler h = handlerAt(level, p, true); if (h == null) continue;
+            var label = level.getBlockEntity(p) instanceof MachineBlockEntity ? null : com.aof.industry.filter.ChestFilter.of(level, p);
             for (int i = 0; i < h.getSlots(); i++) {
-                ItemStack s = h.getStackInSlot(i); if (s.isEmpty()) continue;
+                ItemStack s = h.getStackInSlot(i); if (s.isEmpty() || label != null && label.names(s)) continue;   // what its label names stays
                 int want = (int) Math.min(gems.gemRoom(s.copyWithCount(Math.min(s.getCount(), ServerConfig.CORE_HANDFUL.get()))), Integer.MAX_VALUE);
                 want -= inAir(s); if (want <= 0) continue;
                 ItemStack got = h.extractItem(i, want, false); if (got.isEmpty()) continue;
                 flights.add(new CoreFlight(got, Vec3.atCenterOf(p).add(0, .5, 0), crystal(), level.getGameTime()));
+                setChanged(); sync(); return;
+            }
+        }
+    }
+    /** Sends a handful of what the gems hold out to a labelled chest in range whose filter names it (one chest a turn). */
+    private void sortOut() {
+        if (joined.isEmpty()) return;
+        CoreStore gems = new CoreStore(pylons(), List.of());
+        for (int tries = 0; tries < joined.size(); tries++) {
+            BlockPos p = joined.get(nextOut++ % joined.size());
+            if (level.getBlockEntity(p) instanceof MachineBlockEntity) continue;
+            var label = com.aof.industry.filter.ChestFilter.of(level, p); if (label == null || label.isEmpty()) continue;
+            IItemHandler h = handlerAt(level, p, true); if (h == null) continue;
+            for (var k : gems.kinds()) {
+                if (!label.names(k.key())) continue;
+                int n = (int) Math.min(Math.min(k.count(), ServerConfig.CORE_HANDFUL.get()), k.key().getMaxStackSize());
+                ItemStack fits = net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(h, k.key().copyWithCount(n), true);
+                n -= fits.getCount(); if (n <= 0) continue;
+                ItemStack got = gems.extract(k.key(), n, false); if (got.isEmpty()) continue;
+                flights.add(new CoreFlight(got, crystal(), Vec3.atCenterOf(p).add(0, .5, 0), level.getGameTime(), p.immutable()));
                 setChanged(); sync(); return;
             }
         }
@@ -249,11 +307,17 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         long now = level.getGameTime(); boolean any = false;
         for (var it = flights.iterator(); it.hasNext(); ) {
             CoreFlight f = it.next(); if (now < f.lands()) continue;
-            it.remove(); any = true; store(f.stack());
+            it.remove(); any = true;
+            if (f.into() != null) {                                            // out to a labelled chest; what no longer fits comes back
+                IItemHandler h = handlerAt(level, f.into(), true);
+                ItemStack rest = h == null ? f.stack() : net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(h, f.stack(), false);
+                if (!rest.isEmpty()) store(rest);
+            } else store(f.stack());
         }
         if (any) { setChanged(); sync(); }
     }
     private void landAll() { for (CoreFlight f : flights) store(f.stack()); flights.clear(); }
+    private int nextOut;
     /** Puts a stack in the Core's storage; whatever can't go anywhere drops beside the Core. */
     private void store(ItemStack s) {
         if (level == null || level.isClientSide) return;
@@ -270,9 +334,9 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         if (!e.awake()) return;
         if (e.state == State.AWAKENING && level.getGameTime() - e.start >= CoreRules.AWAKEN) { e.state = State.AWAKE; e.setChanged(); e.sync(); }
         if (e.state != State.AWAKE) return;
-        if (--e.scanIn <= 0) { e.scanIn = 100; e.scan(); }
+        if (--e.scanIn <= 0) { e.scanIn = 100; e.scan(); e.keepLoaded(); }
         if (!e.flights.isEmpty()) e.land();
-        if (--e.drainIn <= 0) { e.drainIn = ServerConfig.CORE_DRAIN_EVERY.get(); e.drain(); }
+        if (--e.drainIn <= 0) { e.drainIn = ServerConfig.CORE_DRAIN_EVERY.get(); e.drain(); e.sortOut(); }
     }
     public static void clientTick(Level level, BlockPos pos, BlockState s, RuneCoreBlockEntity e) { com.aof.industry.client.CoreClient.tick(e); }
 
@@ -326,21 +390,29 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         super.saveAdditional(t);
         t.putByte("State", (byte) state.ordinal()); t.putLong("Start", start);
         ListTag k = new ListTag(); for (BlockPos p : keep) k.add(LongTag.valueOf(p.asLong())); t.put("Keep", k);
+        ListTag fc = new ListTag(); for (long c : forced) fc.add(LongTag.valueOf(c)); t.put("Forced", fc);
         ListTag f = new ListTag();
-        for (CoreFlight x : flights) { CompoundTag c = x.stack().save(new CompoundTag()); c.putDouble("FX", x.from().x); c.putDouble("FY", x.from().y); c.putDouble("FZ", x.from().z); c.putLong("Start", x.start()); f.add(c); }
+        for (CoreFlight x : flights) {
+            CompoundTag c = x.stack().save(new CompoundTag()); c.putDouble("FX", x.from().x); c.putDouble("FY", x.from().y); c.putDouble("FZ", x.from().z); c.putLong("Start", x.start());
+            if (x.into() != null) c.putLong("Into", x.into().asLong());
+            f.add(c);
+        }
         t.put("Flights", f);
     }
     @Override public void load(CompoundTag t) {
         super.load(t);
         state = State.values()[Math.min(2, t.getByte("State"))]; start = t.getLong("Start");
         keep.clear(); for (Tag x : t.getList("Keep", Tag.TAG_LONG)) keep.add(BlockPos.of(((LongTag) x).getAsLong()));
+        forced.clear(); for (Tag x : t.getList("Forced", Tag.TAG_LONG)) forced.add(((LongTag) x).getAsLong());
         flights.clear();
         for (Tag x : t.getList("Flights", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) x;
-            flights.add(new CoreFlight(ItemStack.of(c), new Vec3(c.getDouble("FX"), c.getDouble("FY"), c.getDouble("FZ")), crystal(), c.getLong("Start")));
+            Vec3 from = new Vec3(c.getDouble("FX"), c.getDouble("FY"), c.getDouble("FZ"));
+            if (c.contains("Into")) { BlockPos into = BlockPos.of(c.getLong("Into")); flights.add(new CoreFlight(ItemStack.of(c), from, Vec3.atCenterOf(into).add(0, .5, 0), c.getLong("Start"), into)); }
+            else flights.add(new CoreFlight(ItemStack.of(c), from, crystal(), c.getLong("Start")));
         }
     }
-    @Override public CompoundTag getUpdateTag() { CompoundTag t = new CompoundTag(); saveAdditional(t); t.remove("Keep"); return t; }
+    @Override public CompoundTag getUpdateTag() { CompoundTag t = new CompoundTag(); saveAdditional(t); t.remove("Keep"); t.remove("Forced"); return t; }
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
     private void sync() { setChanged(); if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3); }
     @Override public net.minecraft.world.phys.AABB getRenderBoundingBox() { return new net.minecraft.world.phys.AABB(worldPosition).inflate(4, 5, 4); }

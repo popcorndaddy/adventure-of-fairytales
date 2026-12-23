@@ -29,6 +29,8 @@ public final class Industry {
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.filter.ChestFilter::clip);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.resonance.Spectacles::tick);
         MinecraftForge.EVENT_BUS.addListener(com.aof.industry.runecore.CoreEvents::onUse);
+        // Rune Cores keep their range loaded while awake (walkthrough, 23 Dec); each Core checks its own chunks when it next runs
+        net.minecraftforge.common.world.ForgeChunkManager.setForcedChunkLoadingCallback(MODID, (level, helper) -> {});
         if (net.minecraftforge.fml.ModList.get().isLoaded("curios")) {               // the spectacles in Curios's head slot
             bus.addListener((net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent e) -> com.aof.industry.compat.CuriosCompat.init());
             if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)

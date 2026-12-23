@@ -1,0 +1,85 @@
+package com.aof.industry.client;
+
+import com.aof.industry.Registry;
+import com.aof.industry.runecore.RuneCoreBlockEntity;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.client.model.data.ModelData;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.WeakHashMap;
+
+/**
+ * The Rune Core's build outline (owner, 23 Dec: "holding the core block should show the outline and when placed it stays until
+ * those blocks are placed, similar to the mystical agg alter"). While you hold a Rune Core, see-through copies of the floor and
+ * pylons show where they'd go around the spot you're looking at. Once a Core is placed, the copies stay on every part still
+ * missing, and turn red where something else is in the way. The Core never places them for you.
+ */
+public final class MultiblockGhost {
+    private MultiblockGhost() {}
+    private static final Set<RuneCoreBlockEntity> CORES = Collections.newSetFromMap(new WeakHashMap<>());
+    private static final float ALPHA = 0.45f;
+
+    /** Called each client tick by every Core near you. */
+    public static void seen(RuneCoreBlockEntity e) { CORES.add(e); }
+
+    public static void render(RenderLevelStageEvent e) {
+        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) return;
+        Minecraft mc = Minecraft.getInstance(); var p = mc.player; Level level = mc.level;
+        if (p == null || level == null) return;
+        PoseStack ps = e.getPoseStack(); Vec3 cam = e.getCamera().getPosition();
+        MultiBufferSource.BufferSource buf = mc.renderBuffers().bufferSource();
+        boolean any = false;
+        CORES.removeIf(c -> c.isRemoved() || c.getLevel() != level);
+        for (RuneCoreBlockEntity c : CORES) if (c.missingPart() != null) { draw(level, c.getBlockPos(), RuneCoreBlockEntity.parts(), ps, cam, buf); any = true; }
+        if ((p.getMainHandItem().is(Registry.RUNE_CORE.get().asItem()) || p.getOffhandItem().is(Registry.RUNE_CORE.get().asItem()))
+                && mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK) {
+            BlockPos at = level.getBlockState(hit.getBlockPos()).canBeReplaced() ? hit.getBlockPos() : hit.getBlockPos().relative(hit.getDirection());
+            draw(level, at, RuneCoreBlockEntity.parts(), ps, cam, buf); any = true;
+        }
+        if (any) buf.endBatch(RenderType.translucent());
+    }
+
+    private static void draw(Level level, BlockPos core, List<Map.Entry<BlockPos, Block>> parts, PoseStack ps, Vec3 cam, MultiBufferSource buf) {
+        var blocks = Minecraft.getInstance().getBlockRenderer();
+        for (var part : parts) {
+            BlockPos at = core.offset(part.getKey()); BlockState here = level.getBlockState(at);
+            if (here.is(part.getValue())) continue;                                  // already built
+            boolean blocked = !here.canBeReplaced();
+            BlockState want = part.getValue().defaultBlockState();
+            ps.pushPose(); ps.translate(at.getX() - cam.x, at.getY() - cam.y, at.getZ() - cam.z);
+            ps.translate(0.5, 0.5, 0.5); ps.scale(0.98f, 0.98f, 0.98f); ps.translate(-0.5, -0.5, -0.5);   // just inside the block, so it doesn't flicker
+            VertexConsumer vc = new Faded(buf.getBuffer(RenderType.translucent()), blocked ? 1f : 0.75f, blocked ? 0.35f : 0.85f, blocked ? 0.35f : 1f);
+            blocks.getModelRenderer().renderModel(ps.last(), vc, want, blocks.getBlockModel(want), 1f, 1f, 1f, 0xF000F0, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, RenderType.translucent());
+            ps.popPose();
+        }
+    }
+
+    /** Passes vertices on, tinted and see-through. */
+    private record Faded(VertexConsumer in, float r, float g, float b) implements VertexConsumer {
+        @Override public VertexConsumer vertex(double x, double y, double z) { in.vertex(x, y, z); return this; }
+        @Override public VertexConsumer color(int cr, int cg, int cb, int ca) { in.color((int) (cr * r), (int) (cg * g), (int) (cb * b), (int) (ca * ALPHA)); return this; }
+        @Override public VertexConsumer uv(float u, float v) { in.uv(u, v); return this; }
+        @Override public VertexConsumer overlayCoords(int u, int v) { in.overlayCoords(u, v); return this; }
+        @Override public VertexConsumer uv2(int u, int v) { in.uv2(u, v); return this; }
+        @Override public VertexConsumer normal(float x, float y, float z) { in.normal(x, y, z); return this; }
+        @Override public void endVertex() { in.endVertex(); }
+        @Override public void defaultColor(int cr, int cg, int cb, int ca) { in.defaultColor(cr, cg, cb, ca); }
+        @Override public void unsetDefaultColor() { in.unsetDefaultColor(); }
+    }
+}
