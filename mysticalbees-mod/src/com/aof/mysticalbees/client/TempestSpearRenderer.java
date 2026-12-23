@@ -23,7 +23,7 @@ public class TempestSpearRenderer extends EntityRenderer<ThrownTempestSpear> {
     @Override public void render(ThrownTempestSpear e, float yaw, float partial, PoseStack ps, MultiBufferSource buf, int light) {
         ps.pushPose();
         ps.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partial, e.yRotO, e.getYRot()) - 90.0f));
-        ps.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partial, e.xRotO, e.getXRot()) - 45.0f));   // the model's blade points up-right
+        ps.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partial, e.xRotO, e.getXRot()) - 90.0f));   // the model stands upright: turn its tip to the flight direction
         ps.scale(1.6f, 1.6f, 1.6f);
         ItemStack st = e.spear().isEmpty() ? new ItemStack(MysticalBees.TEMPEST_SPEAR.get()) : e.spear();
         items.renderStatic(st, ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, ps, buf, e.level(), e.getId());

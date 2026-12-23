@@ -57,6 +57,10 @@ public class GravecallerStaff extends Item implements SetWeapon {
         return InteractionResultHolder.consume(st);
     }
 
+    @Override public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> c) {
+        c.accept(com.aof.mysticalbees.client.StaffRenderer.gravecaller());
+    }
+
     @Override public void appendHoverText(ItemStack st, Level l, List<Component> t, TooltipFlag f) {
         t.add(Component.translatable("tooltip.mysticalbees.gravecaller_staff").withStyle(ChatFormatting.LIGHT_PURPLE));
     }

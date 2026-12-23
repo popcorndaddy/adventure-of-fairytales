@@ -10,7 +10,7 @@ public final class ClientSetup {
     public static void layers(net.minecraftforge.client.event.EntityRenderersEvent.AddLayers e) {
         for (String skin : e.getSkins()) {
             net.minecraft.client.renderer.entity.player.PlayerRenderer r = e.getSkin(skin);
-            if (r != null) r.addLayer(new StormGlowLayer(r, e.getEntityModels()));
+            if (r != null) r.addLayer(new SetGlowLayer(r, e.getEntityModels()));
         }
     }
 
@@ -28,6 +28,7 @@ public final class ClientSetup {
     /** The Mister's spray arms, drawn turning by MisterRenderer. */
     public static void extraModels(net.minecraftforge.client.event.ModelEvent.RegisterAdditional e) {
         e.register(MisterRenderer.ARMS);
+        for (var m : StaffRenderer.MODELS) e.register(m);   // the staffs' body, floating head and icon
     }
 
     public static void layerDefinitions(net.minecraftforge.client.event.EntityRenderersEvent.RegisterLayerDefinitions e) {
