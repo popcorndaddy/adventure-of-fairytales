@@ -30,10 +30,23 @@ class Painter(CM.Painter):
         return k + ('4' if n < .04 else '2' if n > .96 else '3')
     def m_copper(self, r, i, j, W, H, key): return self.metal(r, i, j, W, H, key, 'k')
     def m_moon(self, r, i, j, W, H, key): return self.metal(r, i, j, W, H, key, 'm')
+    def plate(self, r, i, j, W, H, key, k, accent):
+        """A thin plate seen from above: the metal, with a square inset two in from the edge in the accent colour."""
+        if i in (0, W - 1) or j in (0, H - 1): return k + '2'
+        if i in (2, W - 3) and 2 <= j <= H - 3 or j in (2, H - 3) and 2 <= i <= W - 3: return accent
+        if i == 1 or j == 1: return k + '4'
+        return k + '3'
+    def m_plate_copper(self, r, i, j, W, H, key): return self.plate(r, i, j, W, H, key, 'k', 'I')
+    def m_plate_brass(self, r, i, j, W, H, key): return self.plate(r, i, j, W, H, key, 'k', 'k4') if False else self.plate_b(r, i, j, W, H, key)
+    def plate_b(self, r, i, j, W, H, key):
+        if i in (0, W - 1) or j in (0, H - 1): return 'H'
+        if i in (2, W - 3) and 2 <= j <= H - 3 or j in (2, H - 3) and 2 <= i <= W - 3: return 'k3'
+        return 'I'
+    def m_plate_moon(self, r, i, j, W, H, key): return self.plate(r, i, j, W, H, key, 'm', 'v3')
     def m_clear(self, r, i, j, W, H, key):
         """Clear glass: nearly invisible, a pale edge, and two light streaks running down from the top-left."""
         if i in (0, W - 1) or j in (0, H - 1): return 'q3'
-        if (i - j) in (2, 3) or (i - j) == 6: return 'q2'
+        if (i - j) in (2, 3) and j < H * .6: return 'q2'
         return 'q1'
 P = Painter(PAL)
 PARTS = {}
@@ -42,19 +55,21 @@ T = {"a": "aof_industry:block/tanks", "particle": "aof_industry:block/tanks"}
 def box(part, lo, hi, mat, glow=False, faces=None):
     PARTS.setdefault(part, []).append(dict(lo=list(lo), hi=list(hi), mat=mat, rot=None, glow=glow, faces=faces or {}))
 
-def tank(name, metal, hoops, studs):
-    box(name, (0, 0, 0), (16, 2, 16), metal)                                         # base cap
-    box(name, (0, 14, 0), (16, 16, 16), metal)                                       # top cap
-    for x, z in ((0, 0), (14, 0), (0, 14), (14, 14)): box(name, (x, 2, z), (x + 2, 14, z + 2), metal)   # corner posts
-    box(name, (1, 2, 1), (15, 14, 15), 'clear', faces={'up': 'clear', 'down': 'clear'})                  # the glass
-    box(name, (5, 16, 5), (11, 16.5, 11), 'brass')                                   # the port's ring
-    box(name, (6, 16.5, 6), (10, 17, 10), metal)
-    for y in hoops: box(name, (-.3, y, -.3), (16.3, y + 1, 16.3), 'brass', faces={'up': 'brass', 'down': 'brass'})
+def tank(name, metal, accent, studs):
+    """Slim (owner, 23 Dec: "not so fat looking", after his picture of a thin-framed tank): a 1.5 px frame on every edge, thin top and
+    bottom plates with an inset square in the accent colour, gauge ticks up each corner post, and glass everywhere else."""
+    for y0, y1 in ((0, 1.5), (14.5, 16)):                                            # top and bottom plates
+        box(name, (0, y0, 0), (16, y1, 16), metal, faces={'up': 'plate_' + metal, 'down': 'plate_' + metal})
+    for x, z in ((0, 0), (14.5, 0), (0, 14.5), (14.5, 14.5)): box(name, (x, 1.5, z), (x + 1.5, 14.5, z + 1.5), metal)   # corner posts
+    box(name, (.5, 1.5, .5), (15.5, 14.5, 15.5), 'clear', faces={'up': 'clear', 'down': 'clear'})                      # the glass
+    for x, z in ((1.5, -.01), (13.5, -.01), (1.5, 15.51), (13.5, 15.51)):            # gauge ticks beside each post, on the glass
+        for y in (4, 7, 10):
+            box(name, (x, y, z), (x + 1, y + .5, z + .5 if z < 0 else z + .5), accent)
     if studs:
-        for x, z in ((0.5, 0.5), (14.5, 0.5), (0.5, 14.5), (14.5, 14.5)): box(name, (x, 16, z), (x + 1, 16.6, z + 1), 'crys', glow=True)
-tank('copper_tank', 'copper', (), False)
-tank('emberbrass_tank', 'brass', (7.5,), False)
-tank('moonsilver_tank', 'moon', (5, 10), True)
+        for x, z in ((.25, .25), (14.75, .25), (.25, 14.75), (14.75, 14.75)): box(name, (x, 16, z), (x + 1, 16.5, z + 1), 'crys', glow=True)
+tank('copper_tank', 'copper', 'brass', False)
+tank('emberbrass_tank', 'brass', 'copper', False)
+tank('moonsilver_tank', 'moon', 'crys', True)
 
 def element(part, i, e):
     out = {"from": [round(v, 3) for v in e['lo']], "to": [round(v, 3) for v in e['hi']], "faces": {}}

@@ -1,4 +1,4 @@
-"""One glowing pick mining one block of iron ore, planned beat by beat (docs/animation-directive.md), rendered from the real model
+"""One floating pickaxe (the real pickaxe the Quarry was given, here a diamond one) mining one block of iron ore, planned beat by beat (docs/animation-directive.md), rendered from the real model
 files with zview. 20 ticks a second; a strike is 16 ticks and it takes three:
   0-6    wind-up: the pick rises a little and swings back to -55 degrees (eased in and out): anticipation
   6-8    the strike: it whips forward to +65 degrees and drops 4 px (eased in, fast): action
@@ -14,8 +14,8 @@ import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H + '/../zview'); sys.path.insert(0, H)
 import zview as Z
 from PIL import Image
-from preview import scale, rot_x, MB
-from scene import Shot, cube, CUBES, pick
+from preview import Shot, PICK, scale
+from scene import cube, CUBES
 OUT = sys.argv[2]
 def clamp(k): return max(0.0, min(1.0, k))
 def smooth(k): k = clamp(k); return k * k * (3 - 2 * k)
@@ -30,9 +30,19 @@ def strike(t):
     if t < 10: k = ease_out((t - 8) / 2); return 65 - 15 * k, -4 + .5 * k, (1 if t < 8.6 else 0)
     k = smooth((t - 10) / 6); return 50 * (1 - k), -3.5 + 3.5 * k, 0
 
-def swing(S, at, tilt, k=1.0):
-    """The pick swung in its own plane about the grip, the right point leading (tilt + swings it forward and down)."""
-    S.model(f'{MB}/quarry_pick.json', MB, move=Z.chain(Z.rot_z(-tilt, 8, 2), scale(k), Z.rot_y(-30), Z.shift(at[0] - 8, at[1] - 8, at[2] - 8)))
+SIZE = 16.0
+def swing(sh, pivot, tilt, yaw=-30):
+    """The pickaxe swung in its own plane about the end of its handle (bottom left of the sprite); tilt + brings the head down
+    and forward. Returns where the head's point is."""
+    roll = -tilt
+    a, r = math.radians(yaw), math.radians(roll)
+    right = np.array([math.cos(a), 0, -math.sin(a)]); up = np.array([0, 1, 0.])
+    rr = right * math.cos(r) + up * math.sin(r); uu = -right * math.sin(r) + up * math.cos(r)
+    grip = rr * (-.31 * SIZE) + uu * (-.41 * SIZE)                    # handle end (bottom left of the sprite), from its centre
+    tip = rr * (.375 * SIZE) + uu * (-.16 * SIZE)                     # the head's right point
+    c = np.asarray(pivot, float) - grip
+    sh.item(c, SIZE, PICK, yaw=yaw, roll=roll); sh.halo(c, 6, peak=50)
+    return c + tip
 
 def frame(t):
     sh = Shot((420, 460), 10, (8, 24, 8), yaw=30, pitch=22); S = sh.S
@@ -45,14 +55,14 @@ def frame(t):
     else: S.model(cube('stone', 'minecraft:block/stone'), CUBES, move=Z.shift(0, -16, 0))
     if t < 48:
         tilt, rise, shake = strike(t % 16)
-        swing(S, (1 + shake, 29.6 + rise, 12.1), tilt)            # placed so the leading point lands on the block's middle
+        swing(sh, (0.85 + shake, 28.54 + rise, 3.87), tilt)              # placed so the point lands on the block's middle
         if 8 <= t % 16 < 11: sh.halo((8, 16.5, 8), 6 + 3 * (1 - (t % 16 - 8) / 3), (255, 236, 200), int(220 * (1 - (t % 16 - 8) / 3)))
     else:
         k = seg(t, 48, 64)
-        swing(S, (1 - 6 * smooth(k), 26 + 14 * smooth(k), 12.1 + 4 * smooth(k)), 50 * (1 - smooth(k)))
+        swing(sh, (0.85 + 6 * smooth(k), 25.04 + 14 * smooth(k), 3.87 - 4 * smooth(k)), 50 * (1 - smooth(k)))
         if t < 54: sh.halo((8, 8, 8), 12 * (1 - seg(t, 48, 54)) + 4, (226, 208, 255), int(230 * (1 - seg(t, 48, 54))))
         c = (8, 4 + 18 * ease_out(seg(t, 48, 56)) + 14 * smooth(seg(t, 56, 64)) + math.sin(t * .5) * .6, 8)
-        sh.sprite(c, 4.2, '/tmp/vanilla/tex/item/raw_iron.png'); sh.halo(c, 6, peak=90)
+        sh.item(c, 8.4, '/tmp/vanilla/tex/item/raw_iron.png', yaw=-30); sh.halo(c, 6, peak=90)
         if t >= 52: sh.beam((8, 2, 8), (8, 60, 8), 2.4 * smooth(seg(t, 52, 56)) + .01, peak=120)
     return sh.image()
 
