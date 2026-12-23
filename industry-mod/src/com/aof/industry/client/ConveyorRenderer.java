@@ -39,7 +39,8 @@ public final class ConveyorRenderer implements BlockEntityRenderer<ConveyorBlock
                 }
             }
         }
-        if (be.filter() != null) FilterRenderer.gate(ps, buf, be.getBlockState(), be.gateSide(), be.filter(), level.getGameTime(), light, overlay);
+        // a short chute down the side into each chest beside the belt that has a filter (walkthrough, 23 Dec)
+        if (BeltPath.flat(s)) for (int k = BeltPath.LEFT; k <= BeltPath.RIGHT; k++) if (be.label(k) != null) chute(ps, buf.getBuffer(RenderType.solid()), f, k == BeltPath.LEFT, light);
         if (be.rides().isEmpty()) return;
         var items = Minecraft.getInstance().getItemRenderer();
         ps.pushPose();
@@ -58,5 +59,38 @@ public final class ConveyorRenderer implements BlockEntityRenderer<ConveyorBlock
             }
         }
         ps.popPose();
+    }
+
+    /** The chute: a tilted plate from the belt's edge up into the chest's side, with two low cheeks, in the belt's own frame. Drawn in
+     *  the belt's frame of reference (running south; +x is its left). */
+    private static void chute(PoseStack ps, VertexConsumer vc, Direction f, boolean left, int light) {
+        TextureAtlasSprite t = ConveyorModel.sprite(ConveyorModel.FRAME);
+        double x0 = left ? 12.5 : 0, x1 = left ? 16 : 3.5;
+        box(ps, vc, t, f, x0, 6, 4.5, x1, 6.8, 11.5, light);                                 // the plate on the belt's rim
+        double wall = left ? 15 : 0;
+        box(ps, vc, t, f, wall, 6, 4.5, wall + 1, 10, 11.5, light);                          // the lip against the chest
+        box(ps, vc, t, f, x0, 6, 4, x1, 8, 4.5, light);                                      // cheeks either side
+        box(ps, vc, t, f, x0, 6, 11.5, x1, 8, 12, light);
+    }
+    /** An axis-aligned box in pixels, turned with the belt. */
+    private static void box(PoseStack ps, VertexConsumer vc, TextureAtlasSprite t, Direction f, double x0, double y0, double z0, double x1, double y1, double z1, int light) {
+        Matrix4f m = ps.last().pose(); Matrix3f nm = ps.last().normal();
+        double[][][] faces = {
+            {{x0, y1, z0}, {x0, y1, z1}, {x1, y1, z1}, {x1, y1, z0}, {0, 1, 0}},
+            {{x0, y0, z1}, {x0, y0, z0}, {x1, y0, z0}, {x1, y0, z1}, {0, -1, 0}},
+            {{x0, y0, z0}, {x0, y1, z0}, {x1, y1, z0}, {x1, y0, z0}, {0, 0, -1}},
+            {{x1, y0, z1}, {x1, y1, z1}, {x0, y1, z1}, {x0, y0, z1}, {0, 0, 1}},
+            {{x0, y0, z1}, {x0, y1, z1}, {x0, y1, z0}, {x0, y0, z0}, {-1, 0, 0}},
+            {{x1, y0, z0}, {x1, y1, z0}, {x1, y1, z1}, {x1, y0, z1}, {1, 0, 0}}};
+        for (double[][] q : faces) {
+            double[] n = ConveyorModel.turn(f, q[4][0], q[4][2]);
+            float k = q[4][1] > 0 ? 1f : q[4][1] < 0 ? .5f : q[4][0] != 0 ? .6f : .8f;
+            for (int i = 0; i < 4; i++) {
+                double[] p = ConveyorModel.turn(f, q[i][0] - 8, q[i][2] - 8);
+                // texture: the frame's own pixels, laid on by the face's two in-plane axes
+                double u = q[4][0] != 0 ? q[i][2] : q[i][0], v = q[4][1] != 0 ? q[i][2] : 16 - q[i][1];
+                vc.vertex(m, (float) (p[0] + 8) / 16, (float) q[i][1] / 16, (float) (p[1] + 8) / 16).color(k, k, k, 1f).uv(t.getU(u), t.getV(v)).uv2(light).normal(nm, (float) n[0], (float) q[4][1], (float) n[1]).endVertex();
+            }
+        }
     }
 }

@@ -2,16 +2,22 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "P P",
-    "P P",
-    "BPB"
+    "BRB",
+    "PGP",
+    "PPP"
   ],
   "key": {
-    "P": {
-      "item": "aof_industry:iron_plate"
-    },
     "B": {
       "item": "aof_industry:emberbrass_ingot"
+    },
+    "R": {
+      "item": "aof_industry:resonance_block"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "P": {
+      "item": "aof_industry:iron_plate"
     }
   },
   "result": {

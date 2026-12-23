@@ -25,14 +25,16 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Hearth Smelter: the base tier works exactly like a furnace (one input, one output, vanilla speed). Each tier adds
- * lanes that smelt side by side (1, 3, 5, 7: Hearth, Iron-bound, Emberbrass, Moonsilver); Speed makes every lane
- * faster, Efficiency stretches the fuel.
- * Slots: 0-6 inputs, 7-13 outputs (lane i uses i and 7+i), 14 fuel, 15-17 Speed, Efficiency, Auto-output.
+ * Hearth Smelter (walkthrough, 23 Dec): lanes that smelt side by side (2, 3, 5, 7: Hearth, Iron-bound, Emberbrass, Moonsilver), each
+ * tier a little faster than a furnace (1.1, 1.2, 1.3, 1.4 times); Speed makes every lane faster on top, Efficiency stretches the fuel.
+ * Its own fuel slot until an Ember Generator or rotation powers it. Its screen's output switch sends results into a touching pipe or
+ * container. Slots: 0-6 inputs, 7-13 outputs (lane i uses i and 7+i), 14 fuel, 15-16 Speed, Efficiency.
  */
 public final class HearthSmelterBlockEntity extends MachineBlockEntity {
-    public static final int IN = 0, OUT = 7, FUEL = 14, UPG = 15, SIZE = 18, MAX_LANES = 7, LAYOUT = 2;
-    public static final int[] TIER_LANES = {1, 3, 5, 7};
+    public static final int IN = 0, OUT = 7, FUEL = 14, UPG = 15, SIZE = 17, MAX_LANES = 7, LAYOUT = 3;
+    public static final int[] TIER_LANES = {2, 3, 5, 7};
+    /** How much faster than a furnace each tier smelts, before upgrades. */
+    public static final double[] TIER_SPEED = {1.1, 1.2, 1.3, 1.4};
     private static final int[] TOP = {0, 1, 2, 3, 4, 5, 6}, BOTTOM = {7, 8, 9, 10, 11, 12, 13, 14}, SIDES = {14};
 
     private final double[] progress = new double[MAX_LANES];
@@ -44,7 +46,13 @@ public final class HearthSmelterBlockEntity extends MachineBlockEntity {
         super(Registry.HEARTH_SMELTER_BE.get(), pos, state, SIZE);
     }
 
-    public int lanes() { return TIER_LANES[getBlockState().getBlock() instanceof MachineBlock b ? Math.min(3, b.tier()) : 0]; }
+    public int tier() { return getBlockState().getBlock() instanceof MachineBlock b ? Math.min(3, b.tier()) : 0; }
+    public int lanes() { return TIER_LANES[tier()]; }
+    @Override public double baseRate() { return super.baseRate() * TIER_SPEED[tier()]; }
+    @Override protected boolean pushesOutputs() { return true; }
+    @Override public boolean hasScreen() { return true; }
+    /** How far the lane's item has cooked, per mille (for the screen). */
+    public int lanePermille(int l) { return total[l] <= 0 ? 0 : (int) (1000 * progress[l] / total[l]); }
 
     private Optional<SmeltingRecipe> recipe(ItemStack in) {
         if (in.isEmpty() || level == null) return Optional.empty();
@@ -108,8 +116,6 @@ public final class HearthSmelterBlockEntity extends MachineBlockEntity {
 
     @Override protected int fuelSlot() { return FUEL; }
     @Override protected boolean tiered() { return true; }
-    /** A Reach sigil only brings what this smelter can cook. */
-    @Override protected boolean reachWants(ItemStack s) { return recipe(s).isPresent(); }
     private float lastXp;
     /** A tank with a Wisdom Sigil gets what a furnace would give for it. */
     @Override protected float xpEach() { return lastXp; }
@@ -121,7 +127,7 @@ public final class HearthSmelterBlockEntity extends MachineBlockEntity {
     @Override public boolean canPlaceItem(int i, ItemStack s) {
         if (i < OUT) return true;
         if (i == FUEL) return burnTime(s) > 0 || s.is(Items.BUCKET);
-        if (i >= UPG) return Upgrade.values()[i - UPG].is(s);
+        if (i >= UPG) return i - UPG < Upgrade.values().length && Upgrade.values()[i - UPG].is(s);
         return false;
     }
     @Override public boolean canPlaceItemThroughFace(int i, ItemStack s, Direction d) {
@@ -141,6 +147,7 @@ public final class HearthSmelterBlockEntity extends MachineBlockEntity {
     }
     @Override public void load(CompoundTag tag) {
         if (!tag.contains("Layout") && tag.contains("Items")) remapV1(tag);
+        else if (tag.getInt("Layout") == 2) dropSlot(tag, 17);            // the cut Output upgrade's slot
         super.load(tag);
         for (int l = 0; l < MAX_LANES; l++) { progress[l] = tag.getDouble("Progress" + l); total[l] = tag.getInt("Total" + l); }
     }
@@ -156,10 +163,16 @@ public final class HearthSmelterBlockEntity extends MachineBlockEntity {
             CompoundTag it = list.getCompound(i).copy();
             int s = it.getByte("Slot") & 255, to;
             if (s < 5) to = s; else if (s < 10) to = s + 2; else if (s == 10) to = FUEL;
-            else if (s == 11) to = UPG; else if (s == 13) to = UPG + 1; else if (s == 14) to = UPG + 2; else continue;
+            else if (s == 11) to = UPG; else if (s == 13) to = UPG + 1; else continue;
             it.putByte("Slot", (byte) to);
             out.add(it);
         }
+        tag.put("Items", out);
+    }
+
+    private static void dropSlot(CompoundTag tag, int slot) {
+        var list = tag.getList("Items", 10); var out = new net.minecraft.nbt.ListTag();
+        for (int i = 0; i < list.size(); i++) if ((list.getCompound(i).getByte("Slot") & 255) != slot) out.add(list.getCompound(i));
         tag.put("Items", out);
     }
 

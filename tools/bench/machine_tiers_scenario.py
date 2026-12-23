@@ -37,11 +37,11 @@ if "press" not in sys.argv:
     # ---- a 1.21.0 smelter (no Layout tag) loads into the new slots ----
     x = 15
     old = ('{Items:[{Slot:0b,id:"minecraft:raw_iron",Count:5b},{Slot:5b,id:"minecraft:iron_ingot",Count:3b},{Slot:10b,id:"minecraft:coal",Count:4b},'
-           '{Slot:11b,id:"aof_industry:speed_upgrade",Count:2b},{Slot:13b,id:"aof_industry:efficiency_upgrade",Count:1b},{Slot:14b,id:"aof_industry:output_upgrade",Count:1b}]}')
+           '{Slot:11b,id:"aof_industry:speed_upgrade",Count:2b},{Slot:13b,id:"aof_industry:efficiency_upgrade",Count:1b}]}')
     run([f"setblock {x} {B} {Z0} air", f"setblock {x} {B} {Z0} aof_industry:hearth_smelter{old}"])
     s = slots(x, B, Z0)
     want = {0: ("minecraft:raw_iron", 5), 7: ("minecraft:iron_ingot", 3), 14: ("minecraft:coal", 4), 15: ("aof_industry:speed_upgrade", 2),
-            16: ("aof_industry:efficiency_upgrade", 1), 17: ("aof_industry:output_upgrade", 1)}
+            16: ("aof_industry:efficiency_upgrade", 1)}
     check(all(s.get(k, (None, 0))[0] == v[0] for k, v in want.items()), f"an old-layout smelter keeps input, output, fuel and upgrades ({s})")
 if "smelter" not in sys.argv:
     # ---- press: items per stroke per tier; die wear per item; inputs limit the batch ----

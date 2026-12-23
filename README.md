@@ -11,6 +11,17 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.27.0
+**Storage & Industry 1.14.0: the walkthrough changes.**
+- Machines push finished items into a touching pipe or container by themselves (a hopper button on the screens turns this off), so the Output upgrade is gone. Only the Hearth Smelter and the Ember Generator (the old Ember Boiler) have screens now.
+- The Crusher, Sifter and Crucible take items you throw on top and no longer burn fuel: they run on a generator's heat or on rotation. The Hand Crank turns at 75% speed, and the Water Wheel powers any machine.
+- The Crusher has a 35% chance of a second crushed ore. Sifting gives more nuggets plus finds, and there are alloys for Create, Tinkers and Thermal metals when those mods are installed.
+- The Transfer Arm is gone. Belts drop items into labelled chests beside them and pick forks by label, and Assemblers find idle machines within 24 blocks by themselves.
+- The Spectacles show Resonance crystals through stone. Geodes are bigger, and budding Resonance never dies. The Attuner is one block. New Gathering, Plenty and Mending sigils replace the Reach Sigil.
+- The Rune Core sorts into labelled and filtered chests, leaves wrench-kept chests alone, keeps its area loaded while awake (up to 25 chunks), and shows a see-through build outline while you hold it.
+- The Arcane Quarry is placed controller-first, with typed sizes, a Down/Up/Ahead dig setting, an ignore list, and gentler pickaxe wear (1 durability per 6 blocks; Mending pickaxes mend from its experience).
+- The guide book is rewritten into 10 topic tabs, and JEI has pages for the magic chapters.
+
 ## New in 1.26.0
 **Storage & Industry 1.13.0: the magic side.** A Mixing Vat (a witch's cauldron that brews like a brewing stand and dyes in bulk, sitting on a campfire or hanging from chains), the Reclaimer (an anvil whose floating hammer takes worn gear apart), the Sorting Station, broad Item Filters and chest filters, and a smoother Assembler, Transfer Arm (now carries 16) and conveyor. Then the Resonance chapters: Resonance pockets underground, the Singing Stone, a Resonance Compass and the Inspector's Spectacles (a Curios slot if Curios is installed), the Extractor, Attuner and Resonance Cells. The Rune Table makes Runesteel and sigils (Kindling, Reach, Glean, Wisdom). The Rune Core is a built multiblock with pylon gems, Wisp Lanterns and Storage and Craft tabs; Assemblers in its range use its storage. The Arcane Quarry has a controller block with a simple screen and four pillars. Tanks hold any liquid, including liquid experience. The Scrying Orb links to a Core and opens it from anywhere.
 

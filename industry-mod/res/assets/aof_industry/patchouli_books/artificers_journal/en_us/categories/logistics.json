@@ -1,0 +1,6 @@
+{
+ "name": "Logistics",
+ "description": "Moving items between machines and storage.",
+ "icon": "aof_industry:conveyor",
+ "sortnum": 4
+}

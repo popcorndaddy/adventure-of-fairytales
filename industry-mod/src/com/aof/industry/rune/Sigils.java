@@ -15,34 +15,27 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-/** Helpers for the sigils: their items, and where a Reach sigil looks for things to bring. */
+/** Helpers for the sigils: their items, and paying Resonance for what they do. */
 public final class Sigils {
     private Sigils() {}
 
     public static Item item(SigilType t) {
-        return switch (t) { case KINDLING -> Registry.KINDLING_SIGIL.get(); case REACH -> Registry.REACH_SIGIL.get(); case WISDOM -> Registry.WISDOM_SIGIL.get(); };
+        return switch (t) {
+            case KINDLING -> Registry.KINDLING_SIGIL.get(); case WISDOM -> Registry.WISDOM_SIGIL.get(); case GATHERING -> Registry.GATHERING_SIGIL.get();
+            case PLENTY -> Registry.PLENTY_SIGIL.get(); case MENDING -> Registry.MENDING_SIGIL.get();
+        };
     }
 
-    /** Block entities with storage within reach of pos, nearest first. */
-    public static List<BlockEntity> storageNear(Level level, BlockPos pos, int reach) {
-        List<BlockEntity> out = new ArrayList<>();
-        int cr = (reach >> 4) + 1;
-        for (int cx = (pos.getX() >> 4) - cr; cx <= (pos.getX() >> 4) + cr; cx++)
-            for (int cz = (pos.getZ() >> 4) - cr; cz <= (pos.getZ() >> 4) + cr; cz++) {
-                var chunk = level.getChunkSource().getChunkNow(cx, cz);
-                if (chunk == null) continue;
-                for (BlockEntity be : chunk.getBlockEntities().values())
-                    if (be.getBlockPos().distSqr(pos) <= (double) reach * reach) out.add(be);
-            }
-        out.sort(Comparator.comparingDouble(b -> b.getBlockPos().distSqr(pos)));
-        return out;
+    /** Pay Resonance from the Cells within Kindling's reach of pos, or, in a Rune Core's range, from the Cells by the Core; false (and
+     *  nothing taken) when there isn't enough. */
+    public static boolean pay(Level level, BlockPos pos, long cost) {
+        if (com.aof.industry.resonance.CellBlockEntity.draw(level, pos, com.aof.industry.ServerConfig.KINDLING_REACH.get(), cost, true) >= cost) return true;
+        var core = com.aof.industry.runecore.RuneCoreBlockEntity.covering(level, pos);
+        return core != null && com.aof.industry.resonance.CellBlockEntity.draw(level, core.getBlockPos(), com.aof.industry.ServerConfig.CORE_RANGE.get(), cost, true) >= cost;
     }
-
-    /** What a Reach sigil may take from: another machine's finished results only, or any other storage (any slot). */
-    @Nullable public static IItemHandler source(BlockEntity be) {
-        if (be instanceof MachineBlockEntity m) return m.resultsOnly();
-        if (be instanceof RunePedestalBlockEntity || be instanceof RuneTableBlockEntity) return null;   // never raid a ritual
-        return be.getCapability(ForgeCapabilities.ITEM_HANDLER, null).orElse(null);
+    /** The Plenty Sigil's roll: true when this result should come out one larger (and its Resonance is paid). */
+    public static boolean plenty(Level level, BlockPos pos) {
+        return level.random.nextDouble() < com.aof.industry.ServerConfig.PLENTY_CHANCE.get() && pay(level, pos, com.aof.industry.ServerConfig.PLENTY_COST.get());
     }
 
     public static boolean isSigil(ItemStack s) { return s.getItem() instanceof SigilItem; }

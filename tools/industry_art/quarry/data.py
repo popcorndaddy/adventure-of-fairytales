@@ -1,4 +1,4 @@
-"""Chapter 14's game files: the Arcane Quarry's blocks (machine.py), the tanks (tanks/models.py), liquid experience (tanks/fluid.py),
+"""Chapter 14's game files: the Arcane Quarry's blocks (arcane.py), the tanks (tanks/models.py), liquid experience (tanks/fluid.py),
 their blockstates, item models, loot, recipes, tags and English text. Writes only Chapter 14's own files and merges into the shared
 tag and lang files, so it can be re-run safely.
     python3 data.py            (from anywhere; writes into industry-mod/res)"""
@@ -18,7 +18,7 @@ def tag(path, values):
     w(f, t)
 
 # ---- art
-subprocess.run([sys.executable, H + '/machine.py', A], check=True)
+subprocess.run([sys.executable, H + '/arcane.py', A], check=True)
 subprocess.run([sys.executable, H + '/../tanks/models.py', A], check=True)
 subprocess.run([sys.executable, H + '/../tanks/fluid.py', A], check=True)
 # the bucket: the Raw Resonance bucket's liquid turned to experience green (same pixels, new hue)

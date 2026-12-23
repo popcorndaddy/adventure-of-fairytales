@@ -1,0 +1,24 @@
+{
+ "name": "Rune Table",
+ "icon": "aof_industry:rune_table",
+ "category": "aof_industry:runes",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:rune_table",
+   "text": "The $(item)Rune Table$() performs rituals: it combines the item on it with the items on up to four $(item)Rune Pedestals$(), using Resonance from Cells within 6 blocks.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Place the pedestals on the diagonals, two blocks out from the table. Right-click the table and the pedestals with the ingredients, then strike the table with a hammer or give it a redstone pulse.$(br2)JEI shows every ritual with its Resonance cost.",
+   "title": "Rituals"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:rune_table",
+   "recipe2": "aof_industry:rune_pedestal"
+  }
+ ]
+}

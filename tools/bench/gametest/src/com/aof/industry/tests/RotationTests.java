@@ -82,12 +82,13 @@ public class RotationTests {
         });
     }
 
-    /** Owner, 20 Dec: a pond should turn it too, just more slowly (0.6 of running water: a plate in about 222 ticks, not 134). */
+    /** Owner, 20 Dec: a pond should turn it too, just more slowly (walkthrough, 23 Dec: 0.8 of running water, so 60% speed: a plate in
+     *  about 167 ticks, not 134). */
     @InGame(ticks = 340)
     public static void stillWaterTurnsItSlowly(GameTestHelper h) {
         channel(h, false); wheel(h); var p = press(h, Registry.MECHANICAL_PRESS.get(), FAR, 4); belt(h, WHEEL, Direction.UP, FAR, Direction.NORTH);
         h.runAfterDelay(60, () -> is(p.isTurning(), "still water should turn it" + scene(h)));
-        h.runAfterDelay(190, () -> is(plates(p) == 0, "slower than running water"));
+        h.runAfterDelay(150, () -> is(plates(p) == 0, "slower than running water"));
         h.runAfterDelay(320, () -> { is(plates(p) == 1, "a plate by now: " + plates(p)); h.succeed(); });
     }
 
@@ -282,9 +283,10 @@ public class RotationTests {
 
     @InGame(ticks = 300)
     public static void fuelWinsBecauseItIsFaster(GameTestHelper h) {
-        var c = crusher(h, 4); c.setItem(1, new ItemStack(Items.COAL));
+        // the Crusher has no fuel slot now (walkthrough, 23 Dec): a generator's heat is the faster way, so it wins over turning
+        var c = crusher(h, 4); OreTests.generator(h, PRESS.west());
         for (int t = 1; t < 120; t++) h.runAfterDelay(t, () -> c.turn(Direction.UP, 10));
-        h.runAfterDelay(110, () -> { is(c.isBurning(), "coal should burn"); is(crushed(c) == 1, "fuelled speed expected, got " + crushed(c)); h.succeed(); });
+        h.runAfterDelay(110, () -> { is(c.isHeated(), "the generator's heat should run it"); is(crushed(c) >= 1 && crushed(c) <= 2, "heated speed expected (one ore, maybe a second crushed ore), got " + crushed(c)); h.succeed(); });
     }
 
     @InGame(ticks = 100)
@@ -307,12 +309,12 @@ public class RotationTests {
         h.setBlock(PRESS.east(), Registry.HEAT_PIPE.get());
         b.setItem(EmberBoilerBlockEntity.FUEL, new ItemStack(Items.COAL, 2));
         h.runAfterDelay(60, () -> is(c.isHeated(), "the crusher should be heated"));
-        h.runAfterDelay(130, () -> is(crushed(c) == 1, "expected 1 crushed iron at full speed, got " + crushed(c)));
+        h.runAfterDelay(130, () -> is(crushed(c) >= 1 && crushed(c) <= 2, "expected 1 ore crushed at full speed (35% give a second crushed ore), got " + crushed(c)));
         h.runAfterDelay(220, () -> {
             is(!b.getBlockState().getValue(MachineBlock.LIT), "the boiler is still lit with nothing to do");
             is(!c.getBlockState().getValue(MachineBlock.LIT), "the crusher is still lit with nothing to do");
             double used = 1600 - burnLeft(b);
-            is(used > 75 && used < 95, "one ore should cost about 80 (100 less 20%), used " + used);
+            is(used > 82 && used < 98, "one ore should cost about 90 (100 less 10%), used " + used);
             is(b.getItem(EmberBoilerBlockEntity.FUEL).getCount() == 1, "only one coal should be lit");
             h.succeed();
         });

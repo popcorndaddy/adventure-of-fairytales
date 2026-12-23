@@ -11,11 +11,11 @@ public final class TestMod {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ServerTickEvent e) -> {
             if (e.phase == net.minecraftforge.event.TickEvent.Phase.END) net.minecraft.gametest.framework.GameTestTicker.SINGLETON.tick();
         });
-        for (Class<?> c : new Class<?>[]{RotationTests.class, PipeTests.class, CrucibleTests.class, OreTests.class, PressTests.class, ConveyorTests.class, CompatTests.class, FilterTests.class, ArmTests.class, AssemblerTests.class, SortingStationTests.class, ReclaimerTests.class, VatTests.class, ResonanceTests.class, HumTests.class, RuneTests.class, CoreTests.class, QuarryTests.class, OrbTests.class})
+        for (Class<?> c : new Class<?>[]{RotationTests.class, PipeTests.class, CrucibleTests.class, OreTests.class, PressTests.class, ConveyorTests.class, CompatTests.class, FilterTests.class, AssemblerTests.class, SortingStationTests.class, ReclaimerTests.class, VatTests.class, ResonanceTests.class, HumTests.class, RuneTests.class, CoreTests.class, QuarryTests.class, OrbTests.class})
             for (var m : c.getDeclaredMethods()) {
                 InGame t = m.getAnnotation(InGame.class);
                 if (t == null) continue;
-                // tests whose machines reach far (the Rune Core, Reach and Kindling sigils, the Quarry) each run alone
+                // tests whose machines reach far (the Rune Core, sigils, the Quarry, Assemblers finding machines 24 blocks off) each run alone
                 String batch = SOLO.contains(c) ? m.getName() : t.batch();
                 GameTestRegistry.getAllTestFunctions().add(new TestFunction(batch, m.getName().toLowerCase(java.util.Locale.ROOT),
                         "aof_industry_tests:empty", t.ticks(), 0L, true, h -> {
@@ -27,7 +27,7 @@ public final class TestMod {
             }
     }
 
-    private static final java.util.Set<Class<?>> SOLO = java.util.Set.of(CoreTests.class, RuneTests.class, QuarryTests.class);
+    private static final java.util.Set<Class<?>> SOLO = java.util.Set.of(CoreTests.class, RuneTests.class, QuarryTests.class, AssemblerTests.class);
     private static final java.util.Map<String, java.util.List<net.minecraft.gametest.framework.GameTestHelper>> RUNNING = new java.util.HashMap<>();
     private static final java.util.Map<String, Integer> ENDED = new java.util.HashMap<>();
     private static java.lang.reflect.Field info;

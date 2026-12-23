@@ -1,0 +1,23 @@
+{
+ "name": "Sifter",
+ "icon": "aof_industry:sifter",
+ "category": "aof_industry:ores",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:sifter",
+   "text": "The $(item)Sifter$() sifts Crushed Ore automatically, faster than brushing.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Each Crushed Ore gives a Sifted Ore and $(thing)3 nuggets$(). Finds turn up half as often as by hand, and never armor trim templates. It also sifts gravel, sand and soul sand for finds.$(br2)It runs on heat from an Ember Generator or on rotation.",
+   "title": "Use"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:sifter"
+  }
+ ]
+}

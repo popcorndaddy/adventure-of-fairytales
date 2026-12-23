@@ -19,6 +19,7 @@ public final class ClientSetup {
             MenuScreens.register(Registry.SORTING_STATION_MENU.get(), SortingStationScreen::new);
             MenuScreens.register(Registry.CORE_MENU.get(), CoreScreen::new);
             MenuScreens.register(Registry.QUARRY_MENU.get(), QuarryScreen::new);
+            MenuScreens.register(Registry.MACHINE_MENU.get(), MachineScreen::new);
             ResonanceClient.setup();
             net.minecraft.client.renderer.item.ItemProperties.register(Registry.SCRYING_ORB.get(), new net.minecraft.resources.ResourceLocation("aof_industry", "attuned"),
                     (s, l, who, seed) -> com.aof.industry.runecore.ScryingOrbItem.attuned(s) ? 1f : 0f);
@@ -33,17 +34,17 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(Registry.ITEM_PIPE_BE.get(), ItemPipeRenderer::new);
             e.registerBlockEntityRenderer(Registry.BELT_POST_BE.get(), BeltRenderer.Post::new);
             e.registerBlockEntityRenderer(Registry.CONVEYOR_BE.get(), ConveyorRenderer::new);
-            e.registerBlockEntityRenderer(Registry.TRANSFER_ARM_BE.get(), TransferArmRenderer::new);
             e.registerBlockEntityRenderer(Registry.ASSEMBLER_BE.get(), AssemblerRenderer::new);
             e.registerBlockEntityRenderer(Registry.SORTING_STATION_BE.get(), SortingStationRenderer::new);
             e.registerBlockEntityRenderer(Registry.RECLAIMER_BE.get(), ReclaimerRenderer::new);
             e.registerBlockEntityRenderer(Registry.MIXING_VAT_BE.get(), MixingVatRenderer::new);
             e.registerEntityRenderer(Registry.CHEST_FILTER.get(), ChestFilterRenderer::new);
+            e.registerEntityRenderer(Registry.SIGIL_MARK.get(), SigilMarkRenderer::new);
             e.registerBlockEntityRenderer(Registry.ALLOY_CRUCIBLE_BE.get(), CrucibleRenderer::new);
             e.registerBlockEntityRenderer(Registry.CRUSHER_BE.get(), OreRenderers.Crusher::new);
             e.registerBlockEntityRenderer(Registry.SIFTER_BE.get(), OreRenderers.Sifter::new);
             e.registerBlockEntityRenderer(Registry.SIFTING_TABLE_BE.get(), OreRenderers.Table::new);
-            e.registerBlockEntityRenderer(Registry.RESONANCE_ATTUNER_PART_BE.get(), AttunerRenderer::new);
+            e.registerBlockEntityRenderer(Registry.RESONANCE_ATTUNER_BE.get(), AttunerRenderer::new);
             e.registerBlockEntityRenderer(Registry.RUNE_TABLE_BE.get(), RuneRenderers.Table::new);
             e.registerBlockEntityRenderer(Registry.RUNE_PEDESTAL_BE.get(), RuneRenderers.Pedestal::new);
             e.registerBlockEntityRenderer(Registry.RUNE_CORE_BE.get(), CoreRenderers.Core::new);
@@ -67,14 +68,14 @@ public final class ClientSetup {
             for (var m : new net.minecraft.resources.ResourceLocation[]{BeltRenderer.BRACKET, BeltRenderer.FORK_BAR, BeltRenderer.FORK_ARM, BeltRenderer.FORK_ARM_TALL}) e.register(m);
             for (var m : OreRenderers.MODELS) e.register(m);
             e.register(MachineRenderers.SMELTER_GEAR);
-            e.register(FilterRenderer.GATE); e.register(FilterRenderer.GRATE);
-            for (var m : TransferArmRenderer.MODELS) e.register(m);
+            e.register(FilterRenderer.GRATE);
             e.register(AttunerRenderer.RING); e.register(AttunerRenderer.CRYSTAL);
             e.register(RuneRenderers.RING); e.register(RuneRenderers.RING_LIT);
             for (var m : CoreRenderers.RINGS) e.register(m);
             for (var m : CoreRenderers.RINGS_DIM) e.register(m);
             for (var m : CoreRenderers.GEMS) e.register(m);
             e.register(CoreRenderers.CRYSTAL); e.register(CoreRenderers.SHARD);
+            e.register(QuarryRenderer.GEM); e.register(QuarryRenderer.WISP);
         });
         modBus.addListener((net.minecraftforge.client.event.RegisterParticleProvidersEvent e) ->
                 { e.registerSpriteSet(Registry.ANVIL_SPARK.get(), AnvilSparkParticle.Provider::new); e.registerSpriteSet(Registry.RUNE_SMOKE.get(), RuneSmokeParticle.Provider::new);
@@ -88,8 +89,7 @@ public final class ClientSetup {
         MinecraftForge.EVENT_BUS.addListener(SpectaclesOverlay::tick);
         MinecraftForge.EVENT_BUS.addListener(SpectaclesOverlay::render);
         MinecraftForge.EVENT_BUS.addListener(SigilMarks::render);
-        modBus.addListener((net.minecraftforge.client.event.RegisterGuiOverlaysEvent e) ->
-                e.registerAbove(net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.CROSSHAIR.id(), "spectacles", SpectaclesOverlay::hud));
+        MinecraftForge.EVENT_BUS.addListener(MultiblockGhost::render);
         MinecraftForge.EVENT_BUS.addListener(FrameRecorder::register);
         MinecraftForge.EVENT_BUS.addListener(FrameRecorder::onRenderTick);
     }

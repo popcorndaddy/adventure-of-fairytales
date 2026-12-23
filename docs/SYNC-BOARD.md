@@ -65,8 +65,8 @@ A task can hold more than one (for example RELEASED + TESTED, not VERIFIED IN-GA
 still needed.
 
 ## PC
-Colten's PC: free. Installed 23 Dec: Buddies 1.33.0, Industry 1.13.0, Mystical Bees 1.5.0 (hashes checked).
-Recycle Bin backups: Buddies 1.32.0, Industry 1.11.0, Mystical Bees 1.4.0 (older ones purged on the owner's standing OK).
+Colten's PC: free. Installed 23 Dec: Buddies 1.33.0, Industry 1.14.0, Mystical Bees 1.5.0 (hashes checked).
+Recycle Bin backups: Buddies 1.32.0, Industry 1.13.0, Mystical Bees 1.4.0 (older ones purged on the owner's standing OK).
 
 popcorndaddy's PC: gets releases through the updater or the pack zip only.
 
@@ -77,7 +77,7 @@ New tasks continue from #214.
 | # | Task | Owner | Status | Missing evidence | Branch | Files owned | Updated |
 |---|---|---|---|---|---|---|---|
 | 188 | One-page Storage Ledger (approved mock-ups in `dev/storage_ledger/`) | Main | RELEASED (Buddies 1.31.0 and later), TESTED (StorageTest 48) | Owner's in-game check | `creature-mind-integration` | `buddies-mod/.../leafy/ledger/*`, `leafy/client/LedgerScreen.java`, `leafy/TravelerStaffItem.java`, `mind/storage/**` | 13 Dec |
-| 190 | Storage and Industry full redesign and rebuild (`docs/superpowers/specs/2026-12-13-storage-industry-redesign.md`, APPROVED 13 Dec) | Claude Duet builds from 21 Dec (owner, 21:05); Main (Industry chat) reviews, tests and installs | RELEASED up to Chapter 15 (Industry 1.13.0, pack 1.26.0, 23 Dec) after Main's review (`docs/handoff/2026-12-22-industry-review.md`, bench 144/144); waiting for the owner's in-game check. Duet keeps #207 (art) | In-game check of each released part; Duet's code needs Main's compile and bench run (no toolchain in Duet's cloud session) | `claude/project-thread-wiqmxr` (from `main-session/industry-ch1`) | all of `industry-mod/`, `tools/industry_*`, `tools/crate_art/`, Industry specs | 23 Dec |
+| 190 | Storage and Industry full redesign and rebuild (`docs/superpowers/specs/2026-12-13-storage-industry-redesign.md`, APPROVED 13 Dec) | Claude Duet builds from 21 Dec (owner, 21:05); Main (Industry chat) reviews, tests and installs | RELEASED up to the owner's walkthrough changes (Industry 1.14.0, pack 1.27.0, 23 Dec) after Main's second review (`docs/handoff/2026-12-23-release-1.27.0.md`, bench 143/143 twice); waiting for the owner's in-game check. Duet keeps #207 (art) | In-game check of each released part; Duet's code needs Main's compile and bench run (no toolchain in Duet's cloud session) | `claude/project-thread-wiqmxr` (from `main-session/industry-ch1`) | all of `industry-mod/`, `tools/industry_*`, `tools/crate_art/`, Industry specs | 23 Dec 17:30 |
 | 191 | Traveler's Staff: new crafting recipe (owner picked option B, 13 Dec) | Duet | RELEASED (pack 1.24.0, Buddies 1.32.0) | Bench load check (`/recipe give @p aof_buddies:traveler_staff`) and in-game check | merged | `buddies-mod/res/data/aof_buddies/recipes/traveler_staff.json` | 13 Dec |
 | 192 | Bramble's Courier Horn icon (owner approved the goat horn with copper bells, 13 Dec) | Duet | RELEASED (pack 1.24.0) | Owner's in-game look | merged | `courier_horn*.png`, `models/item/courier_horn.json` | 13 Dec |
 | 193a | Quality pass, Mystical Bees: rebuild (`2026-12-13-mystical-bees-rebuild-design.md`, APPROVED 13 Dec) | Duet | Phases 1 and 2 RELEASED (Mystical Bees 1.3.0); old-save check passed on the bench. Charm recipes are Duet's design and await the owner's OK. Pollen, resin, wax and cloth textures await the owner | Garden growth bench scenario; owner's in-game check; owner's OK on the charm recipes | merged | `mysticalbees-mod/`, `dev/quality/` | 14 Dec |
@@ -124,6 +124,8 @@ New tasks continue from #214.
   its selftest fails "Full Stormforged set gives full knockback resistance" (1.3.0 fails it too).
 
 ## Log (newest first; keep about the last ten lines)
+- 23 Dec 11:10, Main: pack 1.27.0 released and installed on Colten's word: Industry 1.14.0 (Duet's walkthrough build `abd071c`, reviewed on `main-session/industry-review-2`, one compile fix, bench 143/143 twice). See `docs/handoff/2026-12-23-release-1.27.0.md`.
+- 23 Dec 17:30, Duet: #190 walkthrough changes all built (machines, ore chain, belts, Resonance, sigils, Rune Core sorting, chunk loading and build outline, Quarry controller-first with typed sizes and ignore list, Scrying Orb, guide book and JEI text), not compiled; ready for Main.
 - 23 Dec 10:50, Main: pack 1.26.0 released on Colten's word ("push them to install"): Storage & Industry 1.13.0 (#190, review on `main-session/industry-review`, bench 144/144) and Mystical Bees 1.5.0 (#205-#214, fixes on `main-session/mb-install`, self-test 308 passed, 0 failed). Installed on Colten's PC; not yet VERIFIED IN-GAME. See `docs/handoff/2026-12-23-release-1.26.0.md`.
 - 22 Dec 21:50, Main: reviewed Duet's #190 Industry work (`claude/project-thread-wiqmxr`) on `main-session/industry-review`: builds, all unit tests and all 144 bench tests pass after 4 mod fixes (build errors, Core crash, Wisdom, Vat drip) and bench isolation; see `docs/handoff/2026-12-22-industry-review.md`. Not checked in the real game yet.
 - 23 Dec 04:20, Duet: #190 Chapter 15 built (Scrying Orb: link to the Core, its screens from anywhere, attuned on the Rune Table for every dimension, sends the main inventory, Curios charm and key; the Quarry's done notes), not compiled. All chapters written; ready for Main's compile, bench run and review.

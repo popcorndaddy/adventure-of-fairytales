@@ -26,10 +26,12 @@ import java.util.List;
 /**
  * The Alloy Crucible: melts up to three metals together, then waits with the metal ready. The mould holds one ingot (Colten,
  * 20 Dec): pull the lever to pour one, let it cool, right-click to pop it out, then pour the next, until the pot is empty.
- * A redstone pulse or the Auto-output upgrade can pull the lever too. A pour takes {@link CrucibleMotion#DONE} ticks. Slots: 0-2 ingredients, 3 fuel, 4 result, 5-7 Speed, Efficiency, Auto-output.
+ * A redstone pulse can pull the lever too (walkthrough, 23 Dec: no automatic pour). A pour takes {@link CrucibleMotion#DONE} ticks.
+ * It has no fire of its own: an Ember Generator's heat or rotation drives it. Slots: 0-2 ingredients, 3 (unused, was fuel), 4 result,
+ * 5-6 Speed, Efficiency.
  */
 public final class AlloyCrucibleBlockEntity extends MachineBlockEntity {
-    public static final int IN = 0, FUEL = 3, OUT = 4, UPG = 5, SIZE = 8;
+    public static final int IN = 0, FUEL = 3, OUT = 4, UPG = 5, SIZE = 7;
     private static final int[] TOP = {0, 1, 2}, BOTTOM = {4}, SIDES = {3};
 
     private PressingRecipe current;
@@ -123,7 +125,7 @@ public final class AlloyCrucibleBlockEntity extends MachineBlockEntity {
             pourTicks = 0; castShown = true;
             madeItems(1);
             syncToClients();
-        } else if (ready() && upgrades(Upgrade.OUTPUT) > 0) pour();
+        }
         if (castShown == items.get(OUT).isEmpty()) { castShown = !castShown; syncToClients(); }          // a hopper or pipe took it
         int step = !molten.isEmpty() ? 8 : time > 0 && current != null ? (int) (8 * progress / time) : 0;
         if (step != shownStep) { shownStep = step; syncToClients(); }
@@ -139,16 +141,16 @@ public final class AlloyCrucibleBlockEntity extends MachineBlockEntity {
         return false;
     }
 
-    @Override protected int fuelSlot() { return FUEL; }
+    @Override protected int fuelSlot() { return -1; }
+    @Override protected boolean catchesThrown() { return true; }
     @Override protected int[] outputSlots() { return new int[]{OUT}; }
     @Override protected int upgradeSlot(Upgrade u) { return UPG + u.ordinal(); }
     @Override public int[] getSlotsForFace(Direction d) { return d == Direction.UP ? TOP : d == Direction.DOWN ? BOTTOM : SIDES; }
     @Override public boolean canPlaceItem(int i, ItemStack s) {
-        return i < FUEL || i == FUEL && burnTime(s) > 0 || i >= UPG && Upgrade.values()[i - UPG].is(s);
+        return i < FUEL || i >= UPG && i - UPG < Upgrade.values().length && Upgrade.values()[i - UPG].is(s);
     }
     @Override public boolean canPlaceItemThroughFace(int i, ItemStack s, Direction d) {
-        if (i == FUEL) return burnTime(s) > 0;
-        if (i > FUEL || !goesWithInputs(s)) return false;
+        if (i >= FUEL || !goesWithInputs(s)) return false;
         for (int k = 0; k < FUEL; k++) if (k != i && ItemStack.isSameItemSameTags(items.get(k), s)) return false;     // one slot for each metal
         return items.get(i).isEmpty() || ItemStack.isSameItemSameTags(items.get(i), s);
     }

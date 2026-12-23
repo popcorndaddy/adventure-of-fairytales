@@ -81,7 +81,6 @@ public final class IndustryJei implements IModPlugin {
         info(r, Registry.BELT_POST.get(), "jei.aof_industry.info.belt_post");
         info(r, Registry.CONVEYOR.get(), "jei.aof_industry.info.conveyor");
         info(r, Registry.ITEM_FILTER.get(), "jei.aof_industry.info.item_filter");
-        info(r, Registry.TRANSFER_ARM.get(), "jei.aof_industry.info.transfer_arm");
         info(r, Registry.ASSEMBLER.get(), "jei.aof_industry.info.assembler");
         info(r, Registry.STORAGE_BRIDGE.get(), "jei.aof_industry.info.storage_bridge");
         info(r, Registry.SORTING_STATION.get(), "jei.aof_industry.info.sorting_station");
@@ -106,7 +105,19 @@ public final class IndustryJei implements IModPlugin {
         info(r, Registry.EMBER_ENGINE.get(), "jei.aof_industry.info.ember_engine");
         info(r, Registry.UPGRADE_FRAME.get(), "jei.aof_industry.info.upgrade_frame");
         info(r, Registry.EFFICIENCY_UPGRADE.get(), "jei.aof_industry.info.efficiency");
-        info(r, Registry.OUTPUT_UPGRADE.get(), "jei.aof_industry.info.output");
+        // the magic chapters: item id -> page (written with the journal by tools/industry_book/journal.py)
+        String[][] later = {{"budding_resonance", "budding_resonance"}, {"resonance_compass", "resonance_compass"}, {"resonance_extractor", "resonance_extractor"},
+                {"resonance_attuner", "resonance_attuner"}, {"resonance_cell", "resonance_cell"}, {"inspectors_spectacles", "inspectors_spectacles"},
+                {"rune_table", "rune_table"}, {"rune_pedestal", "rune_pedestal"}, {"kindling_sigil", "sigil"}, {"wisdom_sigil", "sigil"},
+                {"gathering_sigil", "sigil"}, {"plenty_sigil", "sigil"}, {"mending_sigil", "sigil"}, {"rune_core", "rune_core"}, {"core_pylon", "core_pylon"},
+                {"core_flagstone", "core_flagstone"}, {"rough_gem", "gem"}, {"cut_gem", "gem"}, {"polished_gem", "gem"}, {"radiant_gem", "gem"},
+                {"wisp_lantern", "wisp_lantern"}, {"scrying_orb", "scrying_orb"}, {"quarry_controller", "quarry_controller"},
+                {"quarry_pillar", "quarry_pillar"}, {"copper_tank", "tank"}, {"emberbrass_tank", "tank"}, {"moonsilver_tank", "tank"},
+                {"resonant_heart", "resonant_heart"}};
+        for (String[] e : later) {
+            var item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(com.aof.industry.Industry.MODID, e[0]));
+            if (item != null && item != net.minecraft.world.item.Items.AIR) info(r, item, "jei.aof_industry.info." + e[1]);
+        }
         for (ItemLike s : smelters()) info(r, s, "jei.aof_industry.info.smelter");
         for (ItemLike p : presses()) info(r, p, "jei.aof_industry.info.press");
         if (Molten.active()) for (Molten.Metal m : Molten.ALL) {
@@ -125,19 +136,23 @@ public final class IndustryJei implements IModPlugin {
         }
         return out;
     }
-    /** What brushing crushed ore on the Sifting Table can turn up besides nuggets, per crushed ore. */
+    /** What sifting crushed ore can turn up besides nuggets, per crushed ore: by hand on the Sifting Table, and in the Sifter. */
     static List<ChanceCategory.Roll> brushing() {
         var tags = net.minecraftforge.registries.ForgeRegistries.ITEMS.tags();
         if (tags == null) return List.of();
-        double each = com.aof.industry.ServerConfig.SPEC.isLoaded() ? com.aof.industry.ServerConfig.SIFT_FINDS.get() : 0.05;
-        List<ItemStack> common = new ArrayList<>(), rare = new ArrayList<>();
-        tags.getTag(com.aof.industry.ore.SiftingTableBlockEntity.FINDS).forEach(i -> common.add(new ItemStack(i)));
-        tags.getTag(com.aof.industry.ore.SiftingTableBlockEntity.RARE).forEach(i -> rare.add(new ItemStack(i)));
-        List<List<ItemStack>> items = new ArrayList<>(); List<Double> odds = new ArrayList<>();
-        if (!common.isEmpty()) { items.add(common); odds.add(rare.isEmpty() ? each : each * 0.75); }
-        if (!rare.isEmpty()) { items.add(rare); odds.add(each * 0.25); }
-        if (items.isEmpty()) return List.of();
-        return List.of(new ChanceCategory.Roll(Ingredient.of(Registry.CRUSHED_IRON.get(), Registry.CRUSHED_GOLD.get(), Registry.CRUSHED_COPPER.get(), Registry.CRUSHED_MOONSILVER.get()), items, odds, "jei.aof_industry.brushing_note"));
+        List<ChanceCategory.Roll> out = new ArrayList<>();
+        for (boolean hand : new boolean[]{true, false}) {
+            List<List<ItemStack>> items = new ArrayList<>(); List<Double> odds = new ArrayList<>();
+            for (var t : com.aof.industry.ore.OreFinds.Tier.values()) {
+                double share = com.aof.industry.ore.OreFinds.share(t, hand);
+                if (share <= 0) continue;
+                List<ItemStack> l = new ArrayList<>(); tags.getTag(t.tag).forEach(i -> l.add(new ItemStack(i)));
+                items.add(l); odds.add(com.aof.industry.ore.OreFinds.chance(hand) * share);
+            }
+            if (!items.isEmpty()) out.add(new ChanceCategory.Roll(Ingredient.of(Registry.CRUSHED_IRON.get(), Registry.CRUSHED_GOLD.get(), Registry.CRUSHED_COPPER.get(), Registry.CRUSHED_MOONSILVER.get()),
+                    items, odds, hand ? "jei.aof_industry.brushing_note" : "jei.aof_industry.sifter_note"));
+        }
+        return out;
     }
 
     private static void info(IRecipeRegistration r, ItemLike it, String key) { r.addIngredientInfo(it, Component.translatable(key)); }
@@ -256,7 +271,7 @@ public final class IndustryJei implements IModPlugin {
             b.addSlot(RecipeIngredientRole.INPUT, 5, 9).setStandardSlotBackground().addIngredients(r.ingredient());
             b.addSlot(RecipeIngredientRole.OUTPUT, 70, 9).setOutputSlotBackground().addItemStack(r.result());
             ItemStack n = r.nugget();
-            int each = com.aof.industry.ServerConfig.SPEC.isLoaded() ? com.aof.industry.ServerConfig.SIFT_NUGGETS.get() : 6;
+            int each = com.aof.industry.ServerConfig.SPEC.isLoaded() ? com.aof.industry.ServerConfig.SIFT_NUGGETS.get() : 4;
             if (!n.isEmpty() && each > 0) b.addSlot(RecipeIngredientRole.OUTPUT, 102, 9).setOutputSlotBackground().addItemStack(n.copyWithCount(each));
         }
         @Override public void draw(com.aof.industry.ore.SiftingRecipe r, IRecipeSlotsView v, GuiGraphics g, double mx, double my) {

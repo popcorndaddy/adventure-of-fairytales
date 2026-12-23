@@ -16,7 +16,7 @@ import java.util.function.Supplier;
 /** The mod's own messages between the game and the server. */
 public final class Net {
     private Net() {}
-    private static final String VERSION = "5";
+    private static final String VERSION = "6";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(new ResourceLocation(Industry.MODID, "main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
     static void init() {
@@ -27,14 +27,13 @@ public final class Net {
         CHANNEL.registerMessage(4, AssemblerState.class, AssemblerState::write, AssemblerState::new, AssemblerState::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(5, AssemblerSave.class, AssemblerSave::write, AssemblerSave::new, AssemblerSave::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(6, SpectaclesView.class, SpectaclesView::write, SpectaclesView::new, SpectaclesView::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-        CHANNEL.registerMessage(7, SpectaclesAsk.class, SpectaclesAsk::write, SpectaclesAsk::new, SpectaclesAsk::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
-        CHANNEL.registerMessage(8, SpectaclesSay.class, SpectaclesSay::write, SpectaclesSay::new, SpectaclesSay::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(9, CoreView.class, CoreView::write, CoreView::new, CoreView::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(10, CoreClick.class, CoreClick::write, CoreClick::new, CoreClick::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(11, CoreSize.class, CoreSize::write, CoreSize::new, CoreSize::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(12, CoreTab.class, CoreTab::write, CoreTab::new, CoreTab::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(13, OrbKey.class, OrbKey::write, OrbKey::new, OrbKey::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(14, Note.class, Note::write, Note::new, Note::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(15, QuarryIgnore.class, QuarryIgnore::write, QuarryIgnore::new, QuarryIgnore::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
     public static void toServer(Object m) { CHANNEL.sendToServer(m); }
     public static void to(ServerPlayer p, Object m) { CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), m); }
@@ -100,30 +99,20 @@ public final class Net {
         }
     }
 
-    /** Inspector's Spectacles: the storage blocks and machines joined to Assemblers near the wearer. */
-    public record SpectaclesView(java.util.List<net.minecraft.core.BlockPos> storage, java.util.List<net.minecraft.core.BlockPos> machines) {
-        SpectaclesView(FriendlyByteBuf b) { this(b.readList(FriendlyByteBuf::readBlockPos), b.readList(FriendlyByteBuf::readBlockPos)); }
-        void write(FriendlyByteBuf b) { b.writeCollection(storage, FriendlyByteBuf::writeBlockPos); b.writeCollection(machines, FriendlyByteBuf::writeBlockPos); }
-        void handle(Supplier<NetworkEvent.Context> c) {
-            c.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.aof.industry.client.SpectaclesOverlay.view(storage, machines)));
-            c.get().setPacketHandled(true);
+    /** Inspector's Spectacles: the storage blocks and machines joined to Assemblers near the wearer, and the Resonance crystals
+     *  around them with what each holds. */
+    public record SpectaclesView(java.util.List<net.minecraft.core.BlockPos> storage, java.util.List<net.minecraft.core.BlockPos> machines,
+                                 java.util.List<com.aof.industry.resonance.Spectacles.Crystal> crystals) {
+        SpectaclesView(FriendlyByteBuf b) {
+            this(b.readList(FriendlyByteBuf::readBlockPos), b.readList(FriendlyByteBuf::readBlockPos),
+                    b.readList(x -> new com.aof.industry.resonance.Spectacles.Crystal(x.readBlockPos(), x.readVarLong(), x.readBoolean())));
         }
-    }
-    /** Inspector's Spectacles: the wearer looks at a block and wants its readout. */
-    public record SpectaclesAsk(net.minecraft.core.BlockPos pos) {
-        SpectaclesAsk(FriendlyByteBuf b) { this(b.readBlockPos()); }
-        void write(FriendlyByteBuf b) { b.writeBlockPos(pos); }
-        void handle(Supplier<NetworkEvent.Context> c) {
-            c.get().enqueueWork(() -> { ServerPlayer p = c.get().getSender(); if (p != null) com.aof.industry.resonance.Spectacles.ask(p, pos); });
-            c.get().setPacketHandled(true);
+        void write(FriendlyByteBuf b) {
+            b.writeCollection(storage, FriendlyByteBuf::writeBlockPos); b.writeCollection(machines, FriendlyByteBuf::writeBlockPos);
+            b.writeCollection(crystals, (x, c) -> { x.writeBlockPos(c.pos()); x.writeVarLong(c.holds()); x.writeBoolean(c.budding()); });
         }
-    }
-    /** Inspector's Spectacles: the readout, a few plain lines. */
-    public record SpectaclesSay(net.minecraft.core.BlockPos pos, java.util.List<net.minecraft.network.chat.Component> lines) {
-        SpectaclesSay(FriendlyByteBuf b) { this(b.readBlockPos(), b.readList(FriendlyByteBuf::readComponent)); }
-        void write(FriendlyByteBuf b) { b.writeBlockPos(pos); b.writeCollection(lines, FriendlyByteBuf::writeComponent); }
-        void handle(Supplier<NetworkEvent.Context> c) {
-            c.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.aof.industry.client.SpectaclesOverlay.say(pos, lines)));
+        void handle(java.util.function.Supplier<NetworkEvent.Context> c) {
+            c.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.aof.industry.client.SpectaclesOverlay.view(storage, machines, crystals)));
             c.get().setPacketHandled(true);
         }
     }
@@ -177,6 +166,21 @@ public final class Net {
                     var core = far != null ? far : p.level().getBlockEntity(m.core) instanceof com.aof.industry.runecore.RuneCoreBlockEntity here ? here : null;
                     if (core != null && core.awake()) core.open(p);
                 }
+            });
+            c.get().setPacketHandled(true);
+        }
+    }
+
+    /** Quarry Controller: add an entry to its ignore list, or take one off. */
+    public record QuarryIgnore(int menu, String entry, boolean add) {
+        QuarryIgnore(FriendlyByteBuf b) { this(b.readVarInt(), b.readUtf(256), b.readBoolean()); }
+        void write(FriendlyByteBuf b) { b.writeVarInt(menu); b.writeUtf(entry, 256); b.writeBoolean(add); }
+        void handle(Supplier<NetworkEvent.Context> c) {
+            c.get().enqueueWork(() -> {
+                ServerPlayer p = c.get().getSender();
+                if (p == null || p.isSpectator() || !(p.containerMenu instanceof com.aof.industry.quarry.QuarryMenu m) || m.containerId != menu || !m.stillValid(p)) return;
+                if (p.level().getBlockEntity(m.pos) instanceof com.aof.industry.quarry.QuarryControllerBlockEntity e && !e.ignore(entry, add) && add)
+                    p.displayClientMessage(net.minecraft.network.chat.Component.translatable("screen.aof_industry.quarry.ignore.unknown", entry), true);
             });
             c.get().setPacketHandled(true);
         }

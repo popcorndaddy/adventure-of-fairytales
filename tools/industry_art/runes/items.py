@@ -1,6 +1,6 @@
 """Chapter 11 items, hand-placed grids: the Runesteel ingot (the approved ingot grid, tools/industry_art/v5/ingot_grid.py, in
 Runesteel's dark green-steel with a violet rune burning along its top face), the Blank Sigil (a Runesteel disc with a lit rim and an
-engraved ring) and the four sigils (the same disc with a glyph in the sigil's colour, glowing on the metal around it).
+engraved ring) and the sigils (the same disc with a glyph in the sigil's colour, glowing on the metal around it).
 Studied first: vanilla iron and netherite ingots, the nether star, Ars Nouveau's glyphs and Botania's runes (for how a symbol reads
 at 16 px), our Moonsilver and Emberbrass ingots. The glyphs are our own shapes.
     python3 items.py <assets/aof_industry>      (writes textures/item)"""
@@ -88,18 +88,30 @@ GLYPHS = {
                   ".##.#.",
                   "##..##",
                   ".####."], 'FFD36B', 'E8823A'),          # a flame
-    'reach':    ([".#.#..",
-                  "..#.#.",
-                  "...#.#",
-                  "...#.#",
-                  "..#.#.",
-                  ".#.#.."], 'D8F0FF', '6FB8F0'),          # two chevrons reaching forward
     'wisdom':   (["..##..",
                   ".#..#.",
                   "#.##.#",
                   "#.##.#",
                   ".#..#.",
                   "..##.."], 'E4FF8A', '7FD14A'),          # an experience orb: a ring with a bright heart
+    'gathering': (["#.##.#",
+                   ".#..#.",
+                   "..##..",
+                   ".####.",
+                   "######",
+                   ".####."], 'FFE29A', 'C98A3A'),        # a sack drawn shut, its cords out to the sides: it gathers what lies about
+    'plenty':   ([".#.#..",
+                  "..#.#.",
+                  ".#.#..",
+                  "..#.#.",
+                  "...#..",
+                  "...#.."], 'FFF2A8', 'D6B436'),          # an ear of wheat: a little more from each harvest
+    'mending':  (["..##..",
+                  "..##..",
+                  "######",
+                  "######",
+                  "..##..",
+                  "..##.."], 'FFC2D8', 'E0607E'),          # a cross: worn gear made whole again
 }
 def mix(a, b, t): return tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
 

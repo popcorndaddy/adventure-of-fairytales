@@ -1,0 +1,23 @@
+{
+ "name": "Water Wheel",
+ "icon": "aof_industry:water_wheel",
+ "category": "aof_industry:power",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:water_wheel",
+   "text": "The $(item)Water Wheel$() turns machines for free. Place it on water; it floats on the surface.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Connect machines to it with $(l:aof_industry:power/drive_belt)Drive Belts$(/l). One wheel turns up to 4 machines, each at full speed: 75% of fuel speed in flowing water, 60% in still water.",
+   "title": "Use"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:water_wheel"
+  }
+ ]
+}

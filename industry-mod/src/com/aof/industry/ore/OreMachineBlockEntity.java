@@ -20,12 +20,12 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * What the Crusher and the Sifter share: one ore in, one or two things out, a firebox and three upgrades. Slots: 0 ore,
- * 1 fuel, 2 (and 3) results, then Speed, Efficiency, Auto-output.
+ * What the Crusher and the Sifter share: one ore in, one or two things out, two upgrades. No fire of their own (walkthrough, 23 Dec):
+ * an Ember Generator's heat or rotation drives them. Slots: 0 ore, 1 (unused, was fuel), 2 (and 3) results, then Speed, Efficiency.
  */
 public abstract class OreMachineBlockEntity extends MachineBlockEntity {
     public static final int IN = 0, FUEL = 1, OUT = 2;
-    private static final int[] TOP = {IN}, SIDES = {FUEL};
+    private static final int[] TOP = {IN};
     /** One piece of work: what it takes the room of, and how long it takes. */
     protected record Job(ItemStack first, ItemStack second, int time) {}
 
@@ -47,7 +47,7 @@ public abstract class OreMachineBlockEntity extends MachineBlockEntity {
         super(type, pos, state, size(outs));
         this.outs = outs; bottom = outs == 1 ? new int[]{OUT} : new int[]{OUT, OUT + 1};
     }
-    public static int size(int outs) { return OUT + outs + 3; }
+    public static int size(int outs) { return OUT + outs + 2; }
     public static int upg(int outs) { return OUT + outs; }
 
     /** The work for this ore (the most it can make), or null when the machine can't use it. */
@@ -73,6 +73,10 @@ public abstract class OreMachineBlockEntity extends MachineBlockEntity {
         progress = 0;
         ItemStack[] made = finish(items.get(IN));
         items.get(IN).shrink(1);
+        // a Plenty Sigil: now and then one more of the first result, paid in Resonance (walkthrough, 23 Dec)
+        if (!made[0].isEmpty() && hasSigil(com.aof.industry.rune.SigilType.PLENTY)
+                && (items.get(OUT).isEmpty() ? made[0].getCount() : items.get(OUT).getCount() + made[0].getCount()) < made[0].getMaxStackSize()
+                && com.aof.industry.rune.Sigils.plenty(level, worldPosition)) made[0].grow(1);
         int n = 0;
         for (int i = 0; i < outs; i++) {
             if (made[i].isEmpty()) continue;
@@ -98,14 +102,15 @@ public abstract class OreMachineBlockEntity extends MachineBlockEntity {
 
     // ---- crates, hoppers and pipes ----
     @Override public boolean goesWithInputs(ItemStack s) { return !s.isEmpty() && find(s) != null; }
-    @Override protected int fuelSlot() { return FUEL; }
+    @Override protected int fuelSlot() { return -1; }
+    @Override protected boolean catchesThrown() { return true; }
     @Override protected int[] outputSlots() { return bottom; }
     @Override protected int upgradeSlot(Upgrade u) { return upg(outs) + u.ordinal(); }
-    @Override public int[] getSlotsForFace(Direction d) { return d == Direction.UP ? TOP : d == Direction.DOWN ? bottom : SIDES; }
+    @Override public int[] getSlotsForFace(Direction d) { return d == Direction.DOWN ? bottom : TOP; }
     @Override public boolean canPlaceItem(int i, ItemStack s) {
-        return i == IN ? goesWithInputs(s) : i == FUEL ? burnTime(s) > 0 : i >= upg(outs) && Upgrade.values()[i - upg(outs)].is(s);
+        return i == IN ? goesWithInputs(s) : i >= upg(outs) && i - upg(outs) < Upgrade.values().length && Upgrade.values()[i - upg(outs)].is(s);
     }
-    @Override public boolean canPlaceItemThroughFace(int i, ItemStack s, Direction d) { return i <= FUEL && canPlaceItem(i, s); }
+    @Override public boolean canPlaceItemThroughFace(int i, ItemStack s, Direction d) { return i == IN && canPlaceItem(i, s); }
     @Override public boolean canTakeItemThroughFace(int i, ItemStack s, Direction d) { return d == Direction.DOWN && isOutputSlot(i); }
     @Override protected Component getDefaultName() { return getBlockState().getBlock().getName(); }
 

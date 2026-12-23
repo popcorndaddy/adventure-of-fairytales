@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-/** Owner, 20 Dec: the Item Filter, a clip-on plate set by right-clicking, on belts and pipe ends. */
+/** The Item Filter: a clip-on plate set by right-clicking, on chests and other storage and on pipe ends (walkthrough, 23 Dec: not on belts). */
 public final class FilterTests {
     private FilterTests() {}
     private static void is(boolean ok, String what) { if (!ok) throw new GameTestAssertException(what); }
@@ -28,29 +28,50 @@ public final class FilterTests {
     private static int in(GameTestHelper h, BlockPos p, net.minecraft.world.item.Item i) { return ((Container) h.getBlockEntity(p)).countItem(i); }
     private static ItemFilter of(net.minecraft.world.item.Item... items) { ItemFilter f = new ItemFilter(); for (var i : items) f.add(new ItemStack(i)); return f; }
 
-    /** At a split, what the filter names goes its way and the rest the other way. */
+    /** A filter on a chest, set to {@code items}, as a player would clip it on and click it. */
+    static void label(GameTestHelper h, BlockPos chest, Direction face, net.minecraft.world.item.Item... items) {
+        var f = com.aof.industry.filter.ChestFilter.on(h.getLevel(), h.absolutePos(chest), face); h.getLevel().addFreshEntity(f);
+        var p = h.makeMockPlayer();
+        for (var i : items) { p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(i)); f.interact(p, InteractionHand.MAIN_HAND); }
+        p.discard();
+    }
+
+    /** Walkthrough, 23 Dec: at a split, an item takes the way to a chest labelled for it; the rest go the other way, never into a
+     *  chest labelled for something else. */
     @InGame(ticks = 600)
-    public static void aFilterSortsASplit(GameTestHelper h) {
+    public static void aLabelSortsASplit(GameTestHelper h) {
         belt(h, Direction.SOUTH, at(3, 1, 0), at(3, 1, 1)); belt(h, Direction.WEST, at(2, 1, 1)); belt(h, Direction.EAST, at(4, 1, 1));
         h.setBlock(at(1, 1, 1), Blocks.CHEST); h.setBlock(at(5, 1, 1), Blocks.CHEST);
         h.runAfterDelay(5, () -> {
-            be(h, at(2, 1, 1)).setFilter(of(Items.APPLE));
+            label(h, at(1, 1, 1), Direction.EAST, Items.APPLE);
             h.setBlock(at(3, 2, 0), Blocks.HOPPER); var hop = (Container) h.getBlockEntity(at(3, 2, 0));
             hop.setItem(0, new ItemStack(Items.APPLE, 6)); hop.setItem(1, new ItemStack(Items.COBBLESTONE, 6));
         });
         h.runAfterDelay(560, () -> {
-            is(in(h, at(1, 1, 1), Items.APPLE) == 6 && in(h, at(1, 1, 1), Items.COBBLESTONE) == 0, "filtered way: " + in(h, at(1, 1, 1), Items.APPLE) + " apples, " + in(h, at(1, 1, 1), Items.COBBLESTONE) + " cobblestone; east " + in(h, at(5, 1, 1), Items.APPLE) + " apples; hopper " + ((Container) h.getBlockEntity(at(3, 2, 0))).countItem(Items.APPLE) + "; split " + be(h, at(3, 1, 1)).rides().stream().map(r -> r.stack + ">" + r.to + "@" + r.pos).toList() + " west " + be(h, at(2, 1, 1)).rides().size() + " first " + be(h, at(3, 1, 0)).rides().size());
+            is(in(h, at(1, 1, 1), Items.APPLE) == 6 && in(h, at(1, 1, 1), Items.COBBLESTONE) == 0, "labelled way: " + in(h, at(1, 1, 1), Items.APPLE) + " apples, " + in(h, at(1, 1, 1), Items.COBBLESTONE) + " cobblestone");
             is(in(h, at(5, 1, 1), Items.COBBLESTONE) == 6 && in(h, at(5, 1, 1), Items.APPLE) == 0, "other way: " + in(h, at(5, 1, 1), Items.COBBLESTONE) + " cobblestone, " + in(h, at(5, 1, 1), Items.APPLE) + " apples");
             h.succeed();
         });
     }
 
-    /** On a straight belt it's a gate: anything else waits before it. */
-    @InGame(ticks = 200)
-    public static void aFilterGatesAStraightBelt(GameTestHelper h) {
-        belt(h, Direction.SOUTH, at(2, 1, 0), at(2, 1, 1), at(2, 1, 2)); h.setBlock(at(2, 1, 3), Blocks.CHEST);
-        h.runAfterDelay(2, () -> { be(h, at(2, 1, 1)).setFilter(of(Items.APPLE)); be(h, at(2, 1, 0)).put(new ItemStack(Items.COBBLESTONE), false); });
-        h.runAfterDelay(150, () -> { is(in(h, at(2, 1, 3), Items.COBBLESTONE) == 0 && be(h, at(2, 1, 0)).rides().size() == 1, "the cobblestone should wait before the gate"); h.succeed(); });
+    /** Walkthrough, 23 Dec: a labelled chest beside a belt takes what its label names as it goes by (a full one lets it ride on);
+     *  chests with no filter are passed by, and the rest goes into the chest at the end. */
+    @InGame(ticks = 300)
+    public static void beltsDropIntoLabelledChestsBesideThem(GameTestHelper h) {
+        belt(h, Direction.SOUTH, at(2, 1, 0), at(2, 1, 1), at(2, 1, 2), at(2, 1, 3)); h.setBlock(at(2, 1, 4), Blocks.CHEST);
+        h.setBlock(at(3, 1, 1), Blocks.CHEST); h.setBlock(at(1, 1, 2), Blocks.CHEST); h.setBlock(at(3, 1, 3), Blocks.CHEST);
+        h.runAfterDelay(2, () -> {
+            label(h, at(3, 1, 1), Direction.WEST, Items.APPLE); label(h, at(3, 1, 3), Direction.WEST, Items.APPLE);
+            var full = (Container) h.getBlockEntity(at(3, 1, 1)); for (int i = 0; i < 27; i++) full.setItem(i, new ItemStack(Items.APPLE, 64));
+            be(h, at(2, 1, 0)).put(new ItemStack(Items.APPLE, 3), false);
+        });
+        h.runAfterDelay(30, () -> be(h, at(2, 1, 0)).put(new ItemStack(Items.COBBLESTONE, 2), false));
+        h.runAfterDelay(260, () -> {
+            is(in(h, at(3, 1, 3), Items.APPLE) == 3, "the apples should ride past the full chest into the next one labelled for them: " + in(h, at(3, 1, 3), Items.APPLE));
+            is(in(h, at(1, 1, 2), Items.APPLE) + in(h, at(1, 1, 2), Items.COBBLESTONE) == 0, "a chest with no filter is passed by");
+            is(in(h, at(2, 1, 4), Items.COBBLESTONE) == 2 && in(h, at(2, 1, 4), Items.APPLE) == 0, "the rest goes to the end");
+            h.succeed();
+        });
     }
 
     /** Pipe ends: an Output end pulls only what its filter allows; an Import end takes only what its filter allows. */
@@ -72,25 +93,13 @@ public final class FilterTests {
         });
     }
 
-    /** By hand: clip on, add items, take them off, take the filter back; and breaking the belt drops it. */
-    @InGame(ticks = 60)
-    public static void byHand(GameTestHelper h) {
+    /** Walkthrough, 23 Dec: a filter no longer clips onto a belt; it stays in the hand. */
+    @InGame(ticks = 20)
+    public static void filtersDontGoOnBelts(GameTestHelper h) {
         belt(h, Direction.SOUTH, at(2, 1, 1), at(2, 1, 2)); var p = h.makeMockPlayer(); var l = h.getLevel(); BlockPos at = h.absolutePos(at(2, 1, 2));
-        Vec3 gate = Vec3.atBottomCenterOf(at).add(0, 0.8, -0.45);                                  // up among the posts, at the north edge
-        BlockHitResult hit = new BlockHitResult(gate, Direction.UP, at, false);
-        java.util.function.Consumer<ItemStack> click = s -> { p.setItemInHand(InteractionHand.MAIN_HAND, s); l.getBlockState(at).use(l, p, InteractionHand.MAIN_HAND, hit); };
-        click.accept(new ItemStack(Registry.ITEM_FILTER.get()));
-        var b = be(h, at(2, 1, 2)); is(b.filter() != null && p.getMainHandItem().isEmpty(), "the filter should clip on");
-        is(b.gateSide() == Direction.NORTH, "the gate should stand over the north edge, not " + b.gateSide());
-        click.accept(new ItemStack(Items.APPLE)); click.accept(new ItemStack(Items.BREAD)); click.accept(new ItemStack(Items.APPLE, 5));
-        is(b.filter().items().size() == 2 && p.getMainHandItem().getCount() == 5, "two items set, the apples kept: " + b.filter().items());
-        p.setShiftKeyDown(true); click.accept(ItemStack.EMPTY);
-        is(b.filter().items().size() == 1 && b.filter().items().get(0) == Items.APPLE, "sneaking should take off the bread");
-        click.accept(ItemStack.EMPTY); click.accept(ItemStack.EMPTY);
-        is(b.filter() == null && p.getInventory().countItem(Registry.ITEM_FILTER.get()) == 1, "an empty filter comes off whole");
-        p.setShiftKeyDown(false); click.accept(new ItemStack(Registry.ITEM_FILTER.get()));
-        l.destroyBlock(at, true);
-        h.runAfterDelay(5, () -> { is(!l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(at).inflate(2), e -> e.getItem().is(Registry.ITEM_FILTER.get())).isEmpty(), "breaking the belt should drop its filter"); h.succeed(); });
+        BlockHitResult hit = new BlockHitResult(Vec3.atBottomCenterOf(at).add(0, 0.4, 0), Direction.UP, at, false);
+        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Registry.ITEM_FILTER.get())); l.getBlockState(at).use(l, p, InteractionHand.MAIN_HAND, hit);
+        is(p.getMainHandItem().getCount() == 1 && be(h, at(2, 1, 2)).rides().isEmpty(), "the filter should stay in the hand"); p.discard(); h.succeed();
     }
 
     @InGame(ticks = 20)

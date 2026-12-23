@@ -1,0 +1,6 @@
+{
+ "name": "Ore Processing",
+ "description": "Crushing and sifting raw ore for more metal.",
+ "icon": "aof_industry:crusher",
+ "sortnum": 3
+}

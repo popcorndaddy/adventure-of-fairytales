@@ -1,0 +1,18 @@
+{
+ "name": "Parts Pouch",
+ "icon": "aof_industry:parts_pouch",
+ "category": "aof_industry:basics",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:parts_pouch",
+   "text": "The $(item)Parts Pouch$() holds 9 stacks of parts: plates, gears, wire, springs, shapes and upgrades, from any mod. Right-click to open it.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:parts_pouch"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:lapis_lazuli",
+    "minecraft:redstone",
+    "minecraft:amethyst_shard"
+  ]
+}

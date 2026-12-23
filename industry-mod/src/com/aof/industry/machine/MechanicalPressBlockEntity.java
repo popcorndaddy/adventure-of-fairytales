@@ -36,7 +36,7 @@ import java.util.List;
  * and the renderer interpolates between ticks, so the ram glides instead of stepping.
  */
 public final class MechanicalPressBlockEntity extends MachineBlockEntity {
-    public static final int IN = 0, SHAPE = 1, OUT = 2, SPEED = 3, AUTO = 4, SIZE = 5;
+    public static final int IN = 0, SHAPE = 1, OUT = 2, SPEED = 3, SIZE = 4;
     public static final TagKey<Item> SHAPES = ItemTags.create(new ResourceLocation("aof_industry", "shapes"));
     private static final int[] INPUT = {IN}, OUTPUT = {OUT};
     /** Parts per stroke for each tier. */
@@ -54,7 +54,6 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
     private final List<ItemStack> leftovers = new ArrayList<>();
 
     public MechanicalPressBlockEntity(BlockPos pos, BlockState state) { super(Registry.MECHANICAL_PRESS_BE.get(), pos, state, SIZE); }
-    @Override public boolean acceptsRotation() { return true; }
     @Override public boolean acceptsHeat() { return false; }
     /** The crank turns the screw, so it goes on top (owner, 20 Dec). A belt's pulley bolts to the solid back. */
     @Override public boolean takesCrank(Direction face) { return face == Direction.UP; }
@@ -68,15 +67,15 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
         boolean client = level == null || level.isClientSide;
         if (held.isEmpty()) {
             if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
-            for (int i : p.isShiftKeyDown() ? new int[]{SHAPE, AUTO, SPEED} : new int[]{OUT, IN}) {
+            for (int i : p.isShiftKeyDown() ? new int[]{SHAPE, SPEED} : new int[]{OUT, IN}) {
                 if (items.get(i).isEmpty()) continue;
                 if (!client) { give(p, i); sound(i == SHAPE ? SoundEvents.CHAIN_PLACE : SoundEvents.ITEM_PICKUP, i == SHAPE ? 0.9f : 0.5f); }
                 return InteractionResult.sidedSuccess(client);
             }
             return InteractionResult.PASS;
         }
-        for (int i : new int[]{SPEED, AUTO}) if (canPlaceItem(i, held)) {
-            int max = i == SPEED ? Upgrade.SPEED.max : Upgrade.OUTPUT.max;
+        for (int i : new int[]{SPEED}) if (canPlaceItem(i, held)) {
+            int max = Upgrade.SPEED.max;
             if (!client) {
                 if (items.get(i).getCount() < max) { put(p, held, i, 1); sound(SoundEvents.SMITHING_TABLE_USE, 0.5f); }
                 p.displayClientMessage(Component.translatable("message.aof_industry.press.upgrade", held.isEmpty() ? items.get(i).getHoverName() : held.getHoverName(), items.get(i).getCount(), max), true);
@@ -194,10 +193,10 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
     @Override protected int fuelSlot() { return -1; }
     @Override protected boolean tiered() { return true; }
     @Override protected int[] outputSlots() { return OUTPUT; }
-    @Override protected int upgradeSlot(Upgrade u) { return switch (u) { case SPEED -> SPEED; case OUTPUT -> AUTO; default -> -1; }; }
+    @Override protected int upgradeSlot(Upgrade u) { return switch (u) { case SPEED -> SPEED; default -> -1; }; }
     @Override public int[] getSlotsForFace(Direction d) { return d == Direction.DOWN ? OUTPUT : INPUT; }
     @Override public boolean canPlaceItem(int i, ItemStack s) {
-        return switch (i) { case IN -> goesWithInputs(s); case SHAPE -> s.is(SHAPES); case SPEED -> Upgrade.SPEED.is(s); case AUTO -> Upgrade.OUTPUT.is(s); default -> false; };
+        return switch (i) { case IN -> goesWithInputs(s); case SHAPE -> s.is(SHAPES); case SPEED -> Upgrade.SPEED.is(s); default -> false; };
     }
     @Override public boolean canPlaceItemThroughFace(int i, ItemStack s, Direction d) { return i == IN && goesWithInputs(s); }
     @Override public boolean canTakeItemThroughFace(int i, ItemStack s, Direction d) { return d == Direction.DOWN && i == OUT; }
@@ -276,7 +275,7 @@ public final class MechanicalPressBlockEntity extends MachineBlockEntity {
         // saved before 20 Dec: three inputs, a die, fuel, the result, then Speed, Efficiency and Auto-output
         items.clear(); burnLeft = burnTotal = 0; progress = 0;
         for (Tag x : tag.getList("Items", Tag.TAG_COMPOUND)) {
-            CompoundTag c = (CompoundTag) x; ItemStack s = ItemStack.of(c); int to = switch (c.getByte("Slot")) { case 5 -> OUT; case 6 -> SPEED; case 8 -> AUTO; default -> -1; };
+            CompoundTag c = (CompoundTag) x; ItemStack s = ItemStack.of(c); int to = switch (c.getByte("Slot")) { case 5 -> OUT; case 6 -> SPEED; default -> -1; };
             if (s.isEmpty()) continue;
             if (to >= 0) items.set(to, s); else leftovers.add(s);
         }

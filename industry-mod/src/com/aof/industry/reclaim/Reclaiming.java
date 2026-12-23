@@ -46,9 +46,11 @@ public final class Reclaiming {
     public static boolean worn(ItemStack s) { return health(s) < ServerConfig.RECLAIM_WORN.get(); }
     public static boolean hasGems(ItemStack s) { return !gems(s).isEmpty(); }
 
-    public static Result reclaim(ItemStack s, RecipeManager rm, RegistryAccess ra, RandomSource rnd) {
+    public static Result reclaim(ItemStack s, RecipeManager rm, RegistryAccess ra, RandomSource rnd) { return reclaim(s, rm, ra, rnd, false); }
+    /** {@code mended}: a Mending Sigil on the Reclaimer (walkthrough, 23 Dec): worn gear comes apart as if new, gems keep their rarity. */
+    public static Result reclaim(ItemStack s, RecipeManager rm, RegistryAccess ra, RandomSource rnd, boolean mended) {
         List<ItemStack> out = new ArrayList<>();
-        double share = ServerConfig.RECLAIM_SHARE.get() * health(s);
+        double share = ServerConfig.RECLAIM_SHARE.get() * (mended ? 1 : health(s));
         materials(s.getItem(), share, rm, ra, out, 0);
         int xp = 0;                                                        // enchantments: about half of what they cost, as raw experience
         for (Map.Entry<Enchantment, Integer> e : EnchantmentHelper.getEnchantments(s).entrySet())
@@ -62,7 +64,7 @@ public final class Reclaiming {
         }
         boolean worn = false;
         for (ItemStack g : gems(s)) {                                       // gems come back whole, a step down if it was badly worn
-            if (worn(s)) { stepDown(g); worn = true; }
+            if (!mended && worn(s)) { stepDown(g); worn = true; }
             out.add(g);
         }
         return new Result(merge(out), xp, worn);

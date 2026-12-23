@@ -2,7 +2,7 @@
 (tools/industry_art/assembler_medieval/body.py) on one sheet, resonance_machines.png:
   extractor  a stone plinth, an iron firebox with a glowing grate at the front, a glass belly of Raw Resonance in brass bands, and
              a brass tap driven into the block behind it (the Budding Resonance); an iron lid with a valve wheel
-  attuner    an iron and stone base with a brass ring, a glass dome over a small crystal that the liquid swirls round, a brass funnel
+  attuner    one block: an iron tub of Raw Resonance, a glass neck it clears in, a brass collar and prongs, a floating crystal
   cell       a jar of light: an iron lid and foot with brass rings and knob, iron corner posts, glass between; the light fills in 8 steps
              (resonance_cell_level_1..8, drawn over the jar by the blockstate)
 Moving and glowing parts (the swirl, the stream of light) are drawn by the renderers.
@@ -118,46 +118,40 @@ box(E, (12, 9.5, 5.2), (12.6, 12.5, 6.4), 'brass'); box(E, (12, 7.6, 5.2), (12.6
 for n in range(1, 9):                                                           # Raw Resonance in the belly, in eighths of the tank
     box(f'extractor_level_{n}', (4.6, 6, 4.6), (11.4, 6 + 6.6 * n / 8, 11.4), 'raw', glow=True)
 
-# -- the Attuner: three blocks stacked (owner, 22 Dec: it turns raw energy into a pure form for fuel and magic, and should look it)
-#    basin   an iron tub on a stone plinth: you pour Raw Resonance in and it churns, cloudy violet
-#    column  a glass column where the liquid rises and clears, violet to bright, through three brass rings that turn (attuner_ring)
-#    crown   brass prongs holding a floating crystal of pure light (attuner_crystal) that streams Resonance to the Cells
-B = 'attuner_basin'
-box(B, (0.5, 0, 0.5), (15.5, 2, 15.5), 'stone')
-box(B, (1.5, 2, 1.5), (14.5, 10, 3), 'iron'); box(B, (1.5, 2, 13), (14.5, 10, 14.5), 'iron')
-box(B, (1.5, 2, 3), (3, 10, 13), 'iron'); box(B, (13, 2, 3), (14.5, 10, 13), 'iron')
-box(B, (3, 2, 3), (13, 3, 13), 'under')
-box(B, (3, 3, 3), (13, 8.4, 13), 'raw', glow=True)                              # the churning Raw Resonance
-for y in (4, 7.5): box(B, (1.3, y, 1.3), (14.7, y + .7, 14.7), 'brass')        # bands round the tub
-box(B, (1, 10, 1), (15, 11, 2.5), 'brass'); box(B, (1, 10, 13.5), (15, 11, 15), 'brass')   # its brass rim
-box(B, (1, 10, 2.5), (2.5, 11, 13.5), 'brass'); box(B, (13.5, 10, 2.5), (15, 11, 13.5), 'brass')
-box(B, (6.5, 9.6, 0.2), (9.5, 10.6, 1.5), 'brass')                              # a pouring lip at the front
-box(B, (5.5, 8.4, 5.5), (10.5, 15, 10.5), 'glass')                              # a glass neck the liquid rises through
-box(B, (6.1, 8.4, 6.1), (9.9, 15, 9.9), 'raw', glow=True)
-box(B, (5, 8.4, 5), (11, 9.2, 11), 'iron'); box(B, (4.5, 15, 4.5), (11.5, 16, 11.5), 'brass')   # its iron foot and brass collar
-for x, z in ((0.8, 0.8), (14.2, 0.8), (0.8, 14.2), (14.2, 14.2)): box(B, (x, 2, z), (x + 1, 11, z + 1), 'iron')   # corner posts
-C = 'attuner_column'
-box(C, (3, 0, 3), (13, 1.5, 13), 'brass'); box(C, (3, 14.5, 3), (13, 16, 13), 'brass')
-octagon(C, 'y', (4, 1.5, 4), (12, 14.5, 12), 'glass')
-box(C, (5.2, 1.5, 5.2), (10.8, 14.5, 10.8), 'refine', glow=True)                # clearing as it rises
-for x, z in ((2.6, 2.6), (12.4, 2.6), (2.6, 12.4), (12.4, 12.4)): box(C, (x, 0, z), (x + 1, 16, z + 1), 'iron')   # posts
-R = 'attuner_ring'                                                              # one turning ring (the renderer draws three)
-box(R, (3.4, 7.7, 3.4), (12.6, 8.3, 4.2), 'brass'); box(R, (3.4, 7.7, 11.8), (12.6, 8.3, 12.6), 'brass')
-box(R, (3.4, 7.7, 4.2), (4.2, 8.3, 11.8), 'brass'); box(R, (11.8, 7.7, 4.2), (12.6, 8.3, 11.8), 'brass')
-for x, z in ((7.5, 3.0), (7.5, 12.6), (3.0, 7.5), (12.6, 7.5)): box(R, (x, 7.5, z), (x + 1, 8.5, z + .4) if z in (3.0, 12.6) else (x + .4, 8.5, z + 1), 'steel')   # studs
-K = 'attuner_crown'
-box(K, (2, 0, 2), (14, 1.5, 14), 'iron'); box(K, (2.5, 1.5, 2.5), (13.5, 2.5, 13.5), 'brass')
-box(K, (5, 2.5, 5), (11, 3, 11), 'glow', glow=True)                             # a pool of pure light the crystal hangs over
-for (lo, hi, ang, org) in (((7.25, 2.5, 2.6), (8.75, 10, 4.1), -22.5, (8, 2.5, 3.35)), ((7.25, 2.5, 11.9), (8.75, 10, 13.4), 22.5, (8, 2.5, 12.65))):
-    box(K, lo, hi, 'brass', rot={"origin": list(org), "axis": "x", "angle": ang})
-for (lo, hi, ang, org) in (((2.6, 2.5, 7.25), (4.1, 10, 8.75), 22.5, (3.35, 2.5, 8)), ((11.9, 2.5, 7.25), (13.4, 10, 8.75), -22.5, (12.65, 2.5, 8))):
-    box(K, lo, hi, 'brass', rot={"origin": list(org), "axis": "z", "angle": ang})
-for x, z in ((2.2, 2.2), (12.8, 2.2), (2.2, 12.8), (12.8, 12.8)): box(K, (x, 1.5, z), (x + 1, 4, z + 1), 'steel')   # corner studs
-X = 'attuner_crystal'                                                           # floats and turns above the crown
-box(X, (6.5, 7, 6.5), (9.5, 12, 9.5), 'crystal', glow=True)
-box(X, (6.5, 7.3, 6.5), (9.5, 11.7, 9.5), 'crystal', glow=True, rot={"origin": [8, 9.5, 8], "axis": "y", "angle": 45})
-box(X, (7.1, 12, 7.1), (8.9, 14, 8.9), 'crystal', glow=True); box(X, (7.1, 5.4, 7.1), (8.9, 7, 8.9), 'crystal', glow=True)
-box(X, (7.6, 14, 7.6), (8.4, 15, 8.4), 'crystal', glow=True)
+# -- the Attuner: one block (walkthrough, 23 Dec: "the attuner should only be one block, not three"). It turns raw energy into a
+#    pure form for fuel and magic, and should look it:
+#    an iron tub of churning Raw Resonance on a stone plinth, a short glass neck where the liquid clears as it rises, a brass collar
+#    with four prongs round a pool of pure light; the crystal (attuner_crystal) floats over it and a brass ring (attuner_ring) turns
+#    round the neck, both drawn by the renderer
+A = 'attuner'
+box(A, (0.5, 0, 0.5), (15.5, 1.5, 15.5), 'stone')
+box(A, (1.5, 1.5, 1.5), (14.5, 7, 3), 'iron'); box(A, (1.5, 1.5, 13), (14.5, 7, 14.5), 'iron')
+box(A, (1.5, 1.5, 3), (3, 7, 13), 'iron'); box(A, (13, 1.5, 3), (14.5, 7, 13), 'iron')
+box(A, (3, 1.5, 3), (13, 2.5, 13), 'under')
+box(A, (3, 2.5, 3), (13, 6.2, 13), 'raw', glow=True)                            # the churning Raw Resonance
+box(A, (1.3, 3.6, 1.3), (14.7, 4.3, 14.7), 'brass')                            # a band round the tub
+box(A, (1, 7, 1), (15, 8, 2.5), 'brass'); box(A, (1, 7, 13.5), (15, 8, 15), 'brass')   # its brass rim
+box(A, (1, 7, 2.5), (2.5, 8, 13.5), 'brass'); box(A, (13.5, 7, 2.5), (15, 8, 13.5), 'brass')
+box(A, (6.5, 6.6, 0.2), (9.5, 7.6, 1.5), 'brass')                              # a pouring lip at the front
+for x, z in ((0.8, 0.8), (14.2, 0.8), (0.8, 14.2), (14.2, 14.2)): box(A, (x, 1.5, z), (x + 1, 8, z + 1), 'iron')   # corner posts
+box(A, (4.5, 6.2, 4.5), (11.5, 7.4, 11.5), 'iron')                             # the neck's iron foot, in the liquid
+octagon(A, 'y', (5, 7.4, 5), (11, 13, 11), 'glass')                             # the glass neck
+box(A, (5.8, 7.4, 5.8), (10.2, 13, 10.2), 'refine', glow=True)                 # clearing as it rises
+box(A, (4.4, 13, 4.4), (11.6, 14, 11.6), 'brass')                              # the collar
+box(A, (6.2, 14, 6.2), (9.8, 14.3, 9.8), 'glow', glow=True)                    # a pool of pure light the crystal hangs over
+for (lo, hi, ang, org) in (((7.4, 14, 4.6), (8.6, 18.5, 5.6), -22.5, (8, 14, 5.1)), ((7.4, 14, 10.4), (8.6, 18.5, 11.4), 22.5, (8, 14, 10.9))):
+    box(A, lo, hi, 'brass', rot={"origin": list(org), "axis": "x", "angle": ang})
+for (lo, hi, ang, org) in (((4.6, 14, 7.4), (5.6, 18.5, 8.6), 22.5, (5.1, 14, 8)), ((10.4, 14, 7.4), (11.4, 18.5, 8.6), -22.5, (10.9, 14, 8))):
+    box(A, lo, hi, 'brass', rot={"origin": list(org), "axis": "z", "angle": ang})
+R = 'attuner_ring'                                                              # one ring round the neck, turning while it works
+box(R, (3.8, 9.9, 3.8), (12.2, 10.5, 4.6), 'brass'); box(R, (3.8, 9.9, 11.4), (12.2, 10.5, 12.2), 'brass')
+box(R, (3.8, 9.9, 4.6), (4.6, 10.5, 11.4), 'brass'); box(R, (11.4, 9.9, 4.6), (12.2, 10.5, 11.4), 'brass')
+for x, z in ((7.5, 3.4), (7.5, 12.2), (3.4, 7.5), (12.2, 7.5)): box(R, (x, 9.7, z), (x + 1, 10.7, z + .4) if z in (3.4, 12.2) else (x + .4, 10.7, z + 1), 'steel')   # studs
+X = 'attuner_crystal'                                                           # floats and turns over the collar
+box(X, (7, 15.6, 7), (9, 18.8, 9), 'crystal', glow=True)
+box(X, (7, 15.8, 7), (9, 18.6, 9), 'crystal', glow=True, rot={"origin": [8, 17.2, 8], "axis": "y", "angle": 45})
+box(X, (7.4, 18.8, 7.4), (8.6, 20, 8.6), 'crystal', glow=True); box(X, (7.4, 14.6, 7.4), (8.6, 15.6, 8.6), 'crystal', glow=True)
+box(X, (7.7, 20, 7.7), (8.3, 20.6, 8.3), 'crystal', glow=True)
 
 # -- the Cell (the jar; its light is cell_level_N). Iron and brass, to match the Extractor and Attuner (owner's pick of three,
 #    22 Dec, after the first Moonsilver jar's colours didn't land) ---------------------------------------------------------------

@@ -19,8 +19,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.fluids.FluidUtil;
 
-/** The Resonance Attuner's Basin, the bottom of the three-block stack (Basin, Column, Crown). No screen: pour Raw Resonance in
- *  with a bucket, or right-click with an empty hand to see what it holds. */
+/** The Resonance Attuner (one block). No screen: pour Raw Resonance in with a bucket, or right-click with an empty hand to see
+ *  what it holds. */
 public class AttunerBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPE = Block.box(0.5, 0, 0.5, 15.5, 16, 15.5);
     public AttunerBlock(Properties p) { super(p); }

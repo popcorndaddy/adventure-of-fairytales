@@ -1,0 +1,19 @@
+{
+ "name": "Resonance Pockets",
+ "icon": "aof_industry:budding_resonance",
+ "category": "aof_industry:resonance",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:budding_resonance",
+   "text": "$(item)Resonance pockets$() are geodes that generate in the Overworld between Y -50 and Y 20. Each holds 1 to 4 $(item)Budding Resonance$() blocks and 10 to 30 crystals.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Crystals grow through three stages: Sliver, Bloom and Cluster. Breaking a Cluster drops $(item)Resonance Shards$(). Budding Resonance never wears out; it slowly regrows its crystals.$(br2)A rare $(item)Echo Bloom$() drops a $(item)Resonant Heart$().",
+   "title": "Crystals"
+  }
+ ]
+}

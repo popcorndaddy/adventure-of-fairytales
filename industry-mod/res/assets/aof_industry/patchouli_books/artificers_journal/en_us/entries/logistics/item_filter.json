@@ -1,0 +1,23 @@
+{
+ "name": "Item Filter",
+ "icon": "aof_industry:item_filter",
+ "category": "aof_industry:logistics",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:item_filter",
+   "text": "The $(item)Item Filter$() clips onto a chest, barrel or other storage, or onto an Item Pipe end. It holds up to 9 items.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Right-click the filter with an item to add it. An item stands for its whole kind: one iron ingot allows any ingot. Right-click with the same item again to allow only that item.$(br2)On a chest, it decides what belts, pipes, the Sorting Station and the Rune Core put into it. On a pipe end, it limits what passes.$(br2)Sneak-right-click with an empty hand to remove the last item, or the filter when it's empty.",
+   "title": "Use"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:item_filter"
+  }
+ ]
+}

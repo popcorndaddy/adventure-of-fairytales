@@ -24,7 +24,8 @@ import net.minecraft.world.phys.BlockHitResult;
 
 import javax.annotation.Nullable;
 
-/** The Quarry Controller: place it against a Quarry Pillar and right-click it for its screen. Faces you when placed; LIT while digging. */
+/** The Quarry Controller: place it first, facing you, and the area lies out from its back; right-click it for its screen. LIT while
+ *  digging. Shaped like its carved stone lectern. */
 public class QuarryControllerBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty LIT = BooleanProperty.create("lit");
@@ -32,6 +33,8 @@ public class QuarryControllerBlock extends BaseEntityBlock {
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING, LIT); }
     @Override public BlockState getStateForPlacement(BlockPlaceContext c) { return defaultBlockState().setValue(FACING, c.getHorizontalDirection().getOpposite()); }
     @Override public RenderShape getRenderShape(BlockState s) { return RenderShape.MODEL; }
+    private static final net.minecraft.world.phys.shapes.VoxelShape SHAPE = Block.box(0.5, 0, 0.5, 15.5, 13.25, 15.5);
+    @Override public net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState s, net.minecraft.world.level.BlockGetter l, BlockPos p, net.minecraft.world.phys.shapes.CollisionContext c) { return SHAPE; }
     @Override public BlockEntity newBlockEntity(BlockPos p, BlockState s) { return new QuarryControllerBlockEntity(p, s); }
     @Nullable @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level l, BlockState s, BlockEntityType<T> t) {
         return l.isClientSide ? null : createTickerHelper(t, Registry.QUARRY_CONTROLLER_BE.get(), QuarryControllerBlockEntity::serverTick);

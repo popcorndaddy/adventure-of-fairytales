@@ -252,3 +252,53 @@ Owner approved the plan 23 Dec 03:13 ("Build it this way"); plan in the Ch 15 se
 - **Known small things:** the ritual can be run on an already attuned orb (wastes the inputs); for the walkthrough.
 - **Next:** Main compiles, runs the bench and gametests, reviews; then the start-to-end walkthrough with the owner (raise the Quarry's
   sci-fi look there, as the owner asked).
+
+## 23 Dec 17:30 (Duet): the owner's walkthrough changes, all built (not compiled)
+Everything in `docs/superpowers/specs/2026-12-23-industry-walkthrough-changes.md` is built on `claude/project-thread-wiqmxr`, commits
+3ab7df3 to c05c5ac, plus the owner's later additions (Core build outline, Quarry controller placement, guide wording rule). The owner
+said "Build now" (15:27) and "Please send this off so I can get it tested and installed": it goes to Main for the compile, the bench
+and gametests, review and one install. Parse check, `tools/ci/run_checks.py` (0 problems) and all 27 pure-Java bench suites pass here.
+- **Early machines (3ab7df3):** Output upgrade deleted; machines push into a touching pipe or container by default, with an on/off
+  hopper button on the screens. New `machine/MachineMenu` + `client/MachineScreen` for the Hearth Smelter and Ember Generator only
+  (fold-out upgrade tab; the smelter's fuel slot hides while a generator, wheel or shaft powers it). Crusher, Sifter, Crucible take
+  thrown items; Crusher/Sifter/Crucible lost their fuel slots (generator heat or rotation). Hand Crank 75%, Speed does nothing while
+  cranked. Smelter lanes 2/3/5/7 at 1.1-1.4x (old saves: slot 14 dropped by `remapV1`). Water Wheel: any machine, 4 each at full
+  speed, still water 0.8. Ember Boiler renamed **Ember Generator** (registry id `ember_boiler` kept), generator shares at 0.9.
+- **Ore chain (eb95bd1):** Crusher 35% second crushed ore; Sifting Table 4 nuggets, Sifter 3, finds via `ore/OreFinds` (tags
+  `aof_industry:sifting_finds/<tier>`, trim templates hand-only); conditional alloys for Create, Tinkers and Thermal metals.
+- **Belts (377c24d):** Transfer Arm deleted everywhere; filters off belts; belts drop into labelled chests beside them and choose
+  forks by label; Assembler finds idle machines within 24 blocks by itself.
+- **Resonance and runes (d6b42cc, 31d874d):** Spectacles show crystals through stone; geodes 1-4 budding, 10-30 crystals, budding
+  never dies; one-block Attuner; Reach Sigil deleted; new Gathering (entity `SigilMark` on non-machines), Plenty and Mending sigils.
+- **Rune Core (987e2ce):** wrench-kept chests are not joined at all; `CoreStore` puts items first into chests whose Item Filter
+  names them, never into chests labelled for other things; `drain()` leaves what a label names; `sortOut()` flies matching gem items
+  out to labelled chests (`CoreFlight.into`). Chunk loading while awake: `ForgeChunkManager.forceChunk` (ticking), own chunk then
+  storage/machine/lantern chunks nearest first, config `runeCore.mostLoadedChunks` 25, released on sleep or break; callback
+  registered in `Industry`. Build outline: new `client/MultiblockGhost` draws see-through flagstone and pylons while you hold a Core,
+  and stays on a placed Core's missing parts (red where something blocks); the Core never places blocks.
+- **Arcane Quarry (a2cba9e):** controller first: the area lies out from its back, centred, nearest pillars `offset` blocks away
+  (1-10, config `mostOffset`); new Dig setting Down/Up/Ahead; pillars count only on the outline's spots (pointing out of their
+  surface); `pillarA()` and Status NO_PILLAR removed. Screen rebuilt: typed number boxes (button id 10000*(n+1)+value) plus arrows,
+  upgrade slots on a fold-out tab, Mekanism-style Ignore List page (item id, #tag, @mod, or drop an item) via new packet
+  `Net.QuarryIgnore` (id 15). Wear: 1 durability per 6 blocks (`blocksPerDurability`), `pickaxeWears` option deleted; Mending
+  pickaxes mend from the Quarry's XP first. `resonancePerBlock` 16 -> 2. New art from `tools/industry_art/quarry/arcane.py` (old
+  `machine.py` deleted); the controller's gem and five orbs are models `quarry_gem`/`quarry_wisp` turned by `QuarryRenderer`;
+  missing pillars draw as ghosts. Blocks now stone-sounding.
+- **Scrying Orb (2407734):** sneak-use send and the orb's chunk ticket deleted (the Core loads its own area); Rune Table refuses to
+  attune an attuned orb, using nothing. Rune-style block textures regenerated with the deeper painter; old Core option preview
+  script trimmed to `core/shot.py`.
+- **Guide and JEI (c05c5ac):** `tools/industry_book/journal.py` rewritten: 10 topic tabs, 43 entries, spotlight + text + recipe
+  pages, Rune Core multiblock page, links checked; it also writes every `jei.aof_industry.info.*` page (new pages for the magic
+  chapters, listed in `IndustryJei`). Transfer Arm config removed.
+- **Net:** VERSION "6" (packets 7/8 removed earlier in this branch, 15 `QuarryIgnore` added).
+- **Configs to reset on the test install:** default changes don't reach an existing `aof_industry-server.toml`: `resonancePerBlock`
+  (now 2), `stillWater` (0.8), the removed `pickaxeWears`, `drainedGeodesRegrow`, `reachRange`, `transfer_arm.carry`. Deleting the
+  file is simplest.
+- **Check first in the compile:** `ForgeChunkManager.setForcedChunkLoadingCallback`/`forceChunk` signatures; `MultiblockGhost.Faded`
+  (every abstract `VertexConsumer` method) and `ModelBlockRenderer.renderModel(..., ModelData, RenderType)`; `EditBox` use in
+  `QuarryScreen` (setFilter, setEditable, tick, focus with keyPressed); `ForgeRegistries.ITEMS.tags().getTag(...)` in
+  `QuarryIgnore`; `MachineScreen`/`MachineMenu`; `SigilMark` entity registration and renderer.
+- **Gametests changed or added (not run here):** CoreTests (kept chest unseen; labelled chest keeps and gets its items), QuarryTests
+  (rewritten for controller-first, typed sizes, ignore list, wear), OrbTests (send test removed), plus the earlier groups' tests.
+- **Not done / for the owner:** in-game look of the new screens, the outline and the guide; the leftover Assembler atlas and arm
+  scripts and the stale `tools/industry_data/gen.py` still wait on the owner's word before deleting.

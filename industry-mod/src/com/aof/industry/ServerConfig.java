@@ -16,28 +16,26 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.ConfigValue<List<? extends Integer>> SEASONING_STEPS;
     public static final ForgeConfigSpec.DoubleValue SEASONING_BONUS;
     public static final ForgeConfigSpec.IntValue ANVIL_POINTS;
-    public static final ForgeConfigSpec.IntValue ARM_CARRY;
     public static final ForgeConfigSpec.BooleanValue POCKETS;
-    public static final ForgeConfigSpec.IntValue POCKET_RARITY, COMPASS_REACH, SPECTACLES_RANGE;
+    public static final ForgeConfigSpec.IntValue POCKET_RARITY, COMPASS_REACH, SPECTACLES_RANGE, SPECTACLES_CRYSTALS;
     public static final ForgeConfigSpec.DoubleValue ECHO_BLOOM_CHANCE, RESONANCE_GROWTH;
     public static final ForgeConfigSpec.DoubleValue EXTRACTOR_DRAW;
-    public static final ForgeConfigSpec.IntValue KINDLING_PER_TICK, KINDLING_REACH, REACH_RANGE, RITUAL_CELL_REACH;
-    public static final ForgeConfigSpec.IntValue CORE_RANGE, LANTERN_RANGE, CORE_MOST_CONTAINERS, CORE_HANDFUL, CORE_DRAIN_EVERY;
+    public static final ForgeConfigSpec.IntValue KINDLING_PER_TICK, KINDLING_REACH, RITUAL_CELL_REACH, GATHER_RANGE, PLENTY_COST;
+    public static final ForgeConfigSpec.DoubleValue PLENTY_CHANCE;
+    public static final ForgeConfigSpec.IntValue CORE_RANGE, LANTERN_RANGE, CORE_MOST_CONTAINERS, CORE_HANDFUL, CORE_DRAIN_EVERY, CORE_MOST_CHUNKS;
     public static final ForgeConfigSpec.BooleanValue CORE_EMPTIES_CONTAINERS;
     public static final ForgeConfigSpec.LongValue GEM_ROUGH, GEM_CUT, GEM_POLISHED, GEM_RADIANT;
     public static final ForgeConfigSpec.IntValue EXTRACTOR_REACH, EXTRACTOR_MOST, SLIVER_MB, BLOOM_MB, CLUSTER_MB, ATTUNE_RATE, RESONANCE_PER_MB, CELL_CAPACITY, STREAM_REACH;
-    public static final ForgeConfigSpec.BooleanValue GEODES_REGROW;
     public static final ForgeConfigSpec.BooleanValue ANVIL_BEAT;
-    public static final ForgeConfigSpec.IntValue QUARRY_MOST_SIZE, QUARRY_MOST_TUNNEL, QUARRY_RESONANCE, QUARRY_CELL_REACH, TANK_COPPER, TANK_EMBERBRASS, TANK_MOONSILVER, WISDOM_RANGE;
-    public static final ForgeConfigSpec.BooleanValue QUARRY_PICK_WEAR;
+    public static final ForgeConfigSpec.IntValue QUARRY_MOST_SIZE, QUARRY_MOST_TUNNEL, QUARRY_RESONANCE, QUARRY_CELL_REACH, QUARRY_MOST_OFFSET, QUARRY_WEAR_EVERY, TANK_COPPER, TANK_EMBERBRASS, TANK_MOONSILVER, WISDOM_RANGE;
 
     public static final ForgeConfigSpec.BooleanValue ROTATION;
     public static final ForgeConfigSpec.DoubleValue ROTATION_SPEED, ENGINE_SPEED;
     public static final ForgeConfigSpec.DoubleValue CREATE_STRESS;
     public static final ForgeConfigSpec.DoubleValue CREATE_MIN_SPEED;
 
-    public static final ForgeConfigSpec.IntValue SIFT_NUGGETS, SIFT_BED, SIFT_STROKES;
-    public static final ForgeConfigSpec.DoubleValue SIFT_FINDS;
+    public static final ForgeConfigSpec.IntValue SIFT_NUGGETS, SIFTER_NUGGETS, SIFT_BED, SIFT_STROKES;
+    public static final ForgeConfigSpec.DoubleValue SIFT_FINDS, CRUSH_BONUS;
 
     public static final ForgeConfigSpec.IntValue BELT_LENGTH;
     public static final ForgeConfigSpec.IntValue BELTS_PER_WHEEL;
@@ -47,7 +45,7 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.IntValue PIPE_LENGTH;
     public static final ForgeConfigSpec.BooleanValue CONVEYOR_RIDERS;
     public static final ForgeConfigSpec.DoubleValue STILL_WATER;
-    public static final ForgeConfigSpec.IntValue ASSEMBLER_RANGE, ASSEMBLER_SAVED;
+    public static final ForgeConfigSpec.IntValue ASSEMBLER_RANGE, ASSEMBLER_SAVED, ASSEMBLER_MACHINES;
     public static final ForgeConfigSpec.IntValue SORTER_PACE, SORTER_LOT, SORTER_REACH;
     public static final ForgeConfigSpec.DoubleValue RECLAIM_SHARE, RECLAIM_XP, RECLAIM_WORN;
     public static final ForgeConfigSpec.BooleanValue VAT_MIXING, VAT_COOKING, VAT_BREWING, VAT_DYEING, VAT_DROP_IN;
@@ -58,6 +56,8 @@ public final class ServerConfig {
         b.push("assembler");
         ASSEMBLER_RANGE = b.comment("How far (in blocks, each way) the Assembler's storage can reach through touching storage and Storage Bridges.")
                 .defineInRange("storageRange", 16, 1, 64);
+        ASSEMBLER_MACHINES = b.comment("How far (in blocks, each way) the Assembler finds machines to use by itself, ours and other mods'. It only uses a machine while it's idle.")
+                .defineInRange("machineRange", 24, 1, 64);
         ASSEMBLER_SAVED = b.comment("How many recipes each Assembler can save.")
                 .defineInRange("savedRecipes", 20, 0, 64);
         b.pop();
@@ -87,10 +87,6 @@ public final class ServerConfig {
         VAT_DYE_TICKS = b.comment("Ticks one lot of dyeing takes (all it can dye at once).")
                 .defineInRange("dyeTicks", 60, 10, 1200);
         b.pop();
-        b.push("transfer_arm");
-        ARM_CARRY = b.comment("How many of one item the Transfer Arm carries each swing (owner, 22 Dec: one at a time was slower than a hopper).")
-                .defineInRange("carry", 16, 1, 64);
-        b.pop();
         b.push("resonance");
         POCKETS = b.comment("Resonance pockets generate in new Overworld chunks (y -50 to 20; the height is in the data pack's placed feature).")
                 .define("pockets", true);
@@ -104,6 +100,8 @@ public final class ServerConfig {
                 .defineInRange("compassReach", 6, 1, 16);
         SPECTACLES_RANGE = b.comment("How many blocks away the Inspector's Spectacles outline what an Assembler reaches.")
                 .defineInRange("spectaclesRange", 16, 4, 64);
+        SPECTACLES_CRYSTALS = b.comment("How many blocks away the Inspector's Spectacles show Resonance crystals through stone, with what each holds.")
+                .defineInRange("spectaclesCrystalRange", 16, 4, 48);
         EXTRACTOR_REACH = b.comment("How many blocks away the Resonance Extractor draws from crystals.").defineInRange("extractorReach", 6, 2, 12);
         EXTRACTOR_DRAW = b.comment("mB of Raw Resonance the Extractor draws from each crystal every tick (20 ticks = 1 second).")
                 .defineInRange("extractorDraw", 0.5, 0.01, 100.0);
@@ -111,8 +109,6 @@ public final class ServerConfig {
         SLIVER_MB = b.comment("mB of Raw Resonance a Resonance Sliver holds.").defineInRange("sliverHolds", 250, 0, 100000);
         BLOOM_MB = b.comment("mB of Raw Resonance a Resonance Bloom holds.").defineInRange("bloomHolds", 600, 0, 100000);
         CLUSTER_MB = b.comment("mB of Raw Resonance a Resonance Cluster holds.").defineInRange("clusterHolds", 1500, 0, 100000);
-        GEODES_REGROW = b.comment("When a crystal is drained dark, its Budding Resonance keeps growing new crystals (false: the geode dies, so",
-                "players go looking for new ones; owner's choice, 22 Dec).").define("drainedGeodesRegrow", false);
         ATTUNE_RATE = b.comment("Resonance the Attuner makes each tick (20 ticks = 1 second).").defineInRange("attuneRate", 50, 1, 10000);
         RESONANCE_PER_MB = b.comment("Resonance made from each mB of Raw Resonance.").defineInRange("resonancePerMb", 25, 1, 1000);
         CELL_CAPACITY = b.comment("Resonance one Resonance Cell holds.").defineInRange("cellCapacity", 50000, 1000, 10_000_000);
@@ -122,7 +118,9 @@ public final class ServerConfig {
         KINDLING_PER_TICK = b.comment("Resonance a Kindling sigil takes from the Cells for each tick of fire (20 ticks = 1 second).",
                 "At 2, a Cell of 50,000 keeps one smelter burning about 20 minutes.").defineInRange("kindlingPerTick", 2, 0, 1000);
         KINDLING_REACH = b.comment("How many blocks away a Kindling sigil draws from Resonance Cells.").defineInRange("kindlingReach", 8, 2, 32);
-        REACH_RANGE = b.comment("How many blocks away a Reach sigil takes items from chests and other storage.").defineInRange("reachRange", 8, 2, 32);
+        GATHER_RANGE = b.comment("How many blocks away a Gathering Sigil pulls loose items into its storage.").defineInRange("gatheringRange", 8, 1, 32);
+        PLENTY_CHANCE = b.comment("Chance a Plenty Sigil gives one more of what a Crusher, Sifter or Mixing Vat makes.").defineInRange("plentyChance", 0.1, 0.0, 1.0);
+        PLENTY_COST = b.comment("Resonance each extra item from a Plenty Sigil costs, taken from Cells nearby.").defineInRange("plentyCost", 250, 0, 1000000);
         RITUAL_CELL_REACH = b.comment("How many blocks away the Rune Table draws Resonance for a ritual.").defineInRange("ritualCellReach", 6, 2, 32);
         b.pop();
         b.push("rune_core");
@@ -130,6 +128,8 @@ public final class ServerConfig {
         LANTERN_RANGE = b.comment("How many blocks around it a Wisp Lantern reaches. A lantern works when it is in reach of the Core",
                 "or of another working lantern, so a chain of them carries the Core's reach across a base.").defineInRange("lanternRange", 12, 2, 48);
         CORE_MOST_CONTAINERS = b.comment("The most chests and other storage one Rune Core joins (0 = no limit).").defineInRange("mostContainers", 256, 0, 4096);
+        CORE_MOST_CHUNKS = b.comment("The most chunks an awake Rune Core keeps loaded, so it works while you're away: its own, then those holding its storage and machines, nearest first (0 = none).")
+                .defineInRange("mostLoadedChunks", 25, 0, 256);
         CORE_EMPTIES_CONTAINERS = b.comment("Whether the Rune Core slowly moves items out of joined chests into its pylon gems, so that",
                 "in time it becomes your storage. Chests you mark to keep with the Artificer's Wrench are never emptied.").define("emptiesContainers", true);
         CORE_HANDFUL = b.comment("How many items the Rune Core moves from a chest into its gems at a time.").defineInRange("handful", 16, 1, 64);
@@ -172,11 +172,11 @@ public final class ServerConfig {
                 .defineInRange("createStress", 4.0, 0.0, 1024.0);
         CREATE_MIN_SPEED = b.comment("Create only: the slowest shaft that can turn a machine, in RPM. 4 lets every Create power source work, large water wheels included.")
                 .defineInRange("createMinimumSpeed", 4.0, 1.0, 256.0);
-        STILL_WATER = b.comment("How fast still water (a pond or lake) turns a Water Wheel, compared with running water.")
-                .defineInRange("stillWater", 0.6, 0.0, 1.0);
+        STILL_WATER = b.comment("How fast still water (a pond or lake) turns a Water Wheel, compared with running water. 0.8 makes a still wheel run machines at 60% speed.")
+                .defineInRange("stillWater", 0.8, 0.0, 1.0);
         BELT_LENGTH = b.comment("The longest a Drive Belt can stretch, in blocks. A longer run needs a Belt Post.")
                 .defineInRange("beltLength", 5, 1, 32);
-        BELTS_PER_WHEEL = b.comment("How many machines one Water Wheel can turn. They share its power: two turn at half speed each.")
+        BELTS_PER_WHEEL = b.comment("How many machines one Water Wheel can turn, each at full speed.")
                 .defineInRange("machinesPerWheel", 4, 1, 16);
         b.pop();
         b.push("conveyor");
@@ -197,9 +197,11 @@ public final class ServerConfig {
         QUARRY_MOST_SIZE = b.comment("The widest and longest the Arcane Quarry's area may be, in blocks.").defineInRange("mostSize", 64, 1, 256);
         QUARRY_MOST_TUNNEL = b.comment("The deepest it may be set to dig; also how far a Quarry on a wall tunnels when set to Bedrock.").defineInRange("mostDepth", 128, 1, 512);
         QUARRY_RESONANCE = b.comment("Resonance each block takes from the Cells (Efficiency Upgrades take 15% off each).",
-                "At 16, a Cell of 50,000 digs about 3,000 blocks.").defineInRange("resonancePerBlock", 16, 0, 10000);
+                "At 2, a Cell of 50,000 digs about 25,000 blocks.").defineInRange("resonancePerBlock", 2, 0, 10000);
         QUARRY_CELL_REACH = b.comment("How many blocks from the Quarry Controller it looks for Cells.").defineInRange("cellReach", 8, 2, 32);
-        QUARRY_PICK_WEAR = b.comment("Whether the pickaxe wears as it works (Unbreaking helps; it stops at 1 durability left, never breaking it).").define("pickaxeWears", true);
+        QUARRY_MOST_OFFSET = b.comment("The farthest the area may start from the Quarry Controller, in blocks.").defineInRange("mostOffset", 10, 1, 32);
+        QUARRY_WEAR_EVERY = b.comment("The pickaxe loses 1 durability for every this many blocks (Unbreaking stretches it; it stops at 1 durability left, never breaking).")
+                .defineInRange("blocksPerDurability", 6, 1, 1000);
         b.pop();
         b.push("tanks");
         TANK_COPPER = b.comment("Buckets a Copper Tank holds.").defineInRange("copperBuckets", 8, 1, 10000);
@@ -208,14 +210,18 @@ public final class ServerConfig {
         WISDOM_RANGE = b.comment("How many blocks a tank with a Wisdom Sigil reaches for experience: machines' work, the Quarry and loose orbs.").defineInRange("wisdomRange", 8, 2, 32);
         b.pop();
         b.push("sifting");
-        SIFT_NUGGETS = b.comment("Nuggets from each crushed ore, by hand or in a Sifter. The ore itself still smelts into 1 ingot (6 nuggets = about 1.7 ingots per ore).")
-                .defineInRange("nuggetsPerOre", 6, 0, 64);
+        CRUSH_BONUS = b.comment("Chance for each raw ore in a Crusher to give a second Crushed Ore.")
+                .defineInRange("crusherBonusChance", 0.35, 0.0, 1.0);
+        SIFT_NUGGETS = b.comment("Nuggets from each crushed ore brushed on a Sifting Table. The sifted ore itself still smelts into 1 ingot.")
+                .defineInRange("nuggetsByHand", 4, 0, 64);
+        SIFTER_NUGGETS = b.comment("Nuggets from each crushed ore in a Sifter.")
+                .defineInRange("nuggetsInSifter", 3, 0, 64);
         SIFT_BED = b.comment("The most crushed ore a Sifting Table holds at once.")
                 .defineInRange("tableHolds", 8, 1, 64);
         SIFT_STROKES = b.comment("Brush strokes to clear the table. A vanilla brush makes 2 a second; better brushes are faster.")
                 .defineInRange("strokes", 8, 1, 100);
-        SIFT_FINDS = b.comment("Chance for each ore brushed by hand to turn up something old (0.01 = 1%).")
-                .defineInRange("findChance", 0.01, 0.0, 1.0);
+        SIFT_FINDS = b.comment("Chance for each crushed ore brushed by hand to turn up a find (0.03 = 3%). A Sifter finds half as often, and never the very rare finds.")
+                .defineInRange("findChance", 0.03, 0.0, 1.0);
         b.pop();
         SPEC = b.build();
     }

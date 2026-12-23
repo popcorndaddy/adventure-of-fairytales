@@ -32,6 +32,11 @@ import net.minecraftforge.items.ItemHandlerHelper;
  * What rides on one piece of belt. Items move a step (a pixel) a tick and hand themselves on to the next piece. Both sides run the same
  * rules, so the server only speaks up when something a client can't know happens (an item put on, taken off or swallowed by a machine)
  * and now and then to put any difference right.
+ * Walkthrough, 23 Dec: Item Filters go on chests, not belts. A belt passing a chest (or other storage) with a filter on it drops in
+ * every item the filter names, through a short side chute; when that chest is full the item rides on to the next chest labelled for
+ * it. It never puts anything in a chest labelled for something else, and passes chests with no filter by. What nothing took goes into
+ * whatever stands at the belt's end (a chest with no filter there takes the rest). At a split, an item takes the way that leads to a
+ * chest labelled for it.
  */
 public final class ConveyorBlockEntity extends BlockEntity {
     /** The least room between two items, and the most a piece holds. */
@@ -45,14 +50,20 @@ public final class ConveyorBlockEntity extends BlockEntity {
     private int turn, lastIn = -1;
     private List<ConveyorRules.Exit> exits; private BlockState exitsFor; private long exitsAt;
     private LazyOptional<IItemHandler> handler = LazyOptional.of(Slots::new);
-    /** An Item Filter clipped on at the belt's start, or null. Only what it allows comes onto this belt from the one before. */
-    private com.aof.industry.filter.ItemFilter filter;
-    public com.aof.industry.filter.ItemFilter filter() { return filter; }
-    public void setFilter(com.aof.industry.filter.ItemFilter f) { filter = f; sync(); }
-    /** Where the filter's gate stands: the edge items come in over. */
-    public Direction gateSide() { return ConveyorRules.side(facing(), firstIn(shape())); }
-    /** The filter changed: tell the clients. */
-    public void filterChanged() { sync(); }
+    /** An Item Filter clipped on before the walkthrough (belts no longer take them): it drops off as an item. */
+    private boolean oldFilter;
+    /** The labels found down each way out of a split, looked up now and then (by exit side). */
+    private final java.util.Map<Integer, Ahead> ahead = new java.util.HashMap<>(); private long aheadAt = -1;
+    /** What lies down one way: the labels on chests beside it, and what stands at its ends (a null label: storage with no filter). */
+    record Ahead(List<com.aof.industry.filter.ItemFilter> labels, List<com.aof.industry.filter.ItemFilter> ends) {
+        boolean names(ItemStack s) { for (var f : labels) if (f.names(s)) return true; return false; }
+        /** Every end is a chest labelled for other things: an item sent this way would only wait at the end. */
+        boolean refuses(ItemStack s) {
+            if (ends.isEmpty()) return false;
+            for (var f : ends) if (f == null || f.allows(s)) return false;
+            return true;
+        }
+    }
 
     public ConveyorBlockEntity(BlockPos p, BlockState s) { super(Registry.CONVEYOR_BE.get(), p, s); }
     public List<Ride> rides() { return rides; }
@@ -67,7 +78,10 @@ public final class ConveyorBlockEntity extends BlockEntity {
     private void sync() { setChanged(); if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2); }
 
     // ---- moving ----
-    static void tick(Level level, BlockPos pos, BlockState state, ConveyorBlockEntity be) { be.run(level.getGameTime()); }
+    static void tick(Level level, BlockPos pos, BlockState state, ConveyorBlockEntity be) {
+        if (be.oldFilter && !level.isClientSide) { be.oldFilter = false; Block.popResource(level, pos, new ItemStack(Registry.ITEM_FILTER.get())); be.setChanged(); }
+        be.run(level.getGameTime());
+    }
     private void run(long now) {
         if (rides.isEmpty()) return;
         int s = shape(), end = length(s); boolean split = splits(s), changed = false;
@@ -89,20 +103,52 @@ public final class ConveyorBlockEntity extends BlockEntity {
         }
         if (changed || !level.isClientSide && (now + worldPosition.hashCode()) % 100 == 0) sync();
     }
-    /** A split takes turns; a way that's full, or has one waiting on it already, is passed over. */
+    /** A split takes turns; a way that's full, or has one waiting on it already, is passed over. An item first takes a way that leads
+     *  to a chest labelled for it (waiting for it if it's only busy); with none, any way. */
     private boolean choose(Ride r) {
         var out = exits();
-        for (int pass = 0; pass < 2; pass++) {                                 // first a way whose filter names it, then any way that lets it on
-            if (pass == 1) for (var e : out) { var next = at(e.pos()); if (next != null && next.filter != null && next.filter.names(r.stack) && next.rides.size() < MOST) return false; }   // its way is only busy, not full: wait for it
-            for (int k = 0; k < out.size(); k++) {
-                var e = out.get((turn + k) % out.size()); var next = at(e.pos());
-                if (next == null || next.full() || rides.stream().anyMatch(o -> o != r && o.to == e.side())) continue;
-                if (pass == 0 ? next.filter == null || !next.filter.names(r.stack) : next.filter != null && !next.filter.allows(r.stack)) continue;
-                r.to = e.side(); turn = (turn + k + 1) % out.size();
-                return true;
-            }
+        boolean labelled = false, open = false;
+        for (var e : out) { if (ahead(e).names(r.stack)) labelled = true; if (!ahead(e).refuses(r.stack)) open = true; }
+        for (int k = 0; k < out.size(); k++) {
+            var e = out.get((turn + k) % out.size()); var next = at(e.pos());
+            if (labelled ? !ahead(e).names(r.stack) : open && ahead(e).refuses(r.stack)) continue;
+            if (next == null || next.full() || rides.stream().anyMatch(o -> o != r && o.to == e.side())) continue;
+            r.to = e.side(); turn = (turn + k + 1) % out.size();
+            return true;
         }
         return false;
+    }
+    /** What lies down the way out {@code e} (up to 64 pieces of belt along), looked up again every two seconds. */
+    private Ahead ahead(ConveyorRules.Exit e) {
+        long now = level.getGameTime();
+        if (now - aheadAt > 40) { ahead.clear(); aheadAt = now; }
+        return ahead.computeIfAbsent(e.side(), k -> along(level, e.pos(), 64));
+    }
+    /** The chest labels beside the belts from {@code start} on, and what stands at their ends. */
+    static Ahead along(Level l, BlockPos start, int most) {
+        List<com.aof.industry.filter.ItemFilter> out = new ArrayList<>(), ends = new ArrayList<>(); java.util.Set<BlockPos> seen = new java.util.HashSet<>();
+        java.util.ArrayDeque<BlockPos> q = new java.util.ArrayDeque<>(); q.add(start);
+        while (!q.isEmpty() && seen.size() < most) {
+            BlockPos p = q.poll();
+            if (!l.isLoaded(p) || !ConveyorRules.belt(l, p) || !seen.add(p)) continue;
+            BlockState st = l.getBlockState(p);
+            if (flat(st.getValue(ConveyorBlock.SHAPE))) for (int k = LEFT; k <= RIGHT; k += RIGHT - LEFT) {
+                var f = com.aof.industry.filter.ChestFilter.of(l, p.relative(ConveyorRules.side(st.getValue(ConveyorBlock.FACING), k)));
+                if (f != null) out.add(f);
+            }
+            var ex = ConveyorRules.exits(l, p);
+            if (ex.isEmpty()) {
+                BlockPos end = ConveyorRules.endPos(l, p);
+                if (end != null) { var f = com.aof.industry.filter.ChestFilter.of(l, end); ends.add(f); if (f != null) out.add(f); }
+            }
+            for (var x : ex) q.add(x.pos());
+        }
+        return new Ahead(out, ends);
+    }
+    /** The labelled chest beside this belt on side {@code k} (LEFT or RIGHT), or null (clients use it to draw the chute). */
+    public com.aof.industry.filter.ItemFilter label(int k) {
+        if (level == null || !flat(shape())) return null;
+        return com.aof.industry.filter.ChestFilter.of(level, worldPosition.relative(ConveyorRules.side(facing(), k)));
     }
     /** 0 still here, 1 rode on to the next belt, 2 (some of it) went into what stands at the end. */
     private int leave(Ride r, long now) {
@@ -115,6 +161,8 @@ public final class ConveyorBlockEntity extends BlockEntity {
         if (!out.isEmpty()) { r.to = -1; return 0; }                        // the way it was sent has gone
         if (level.isClientSide || (now + worldPosition.asLong()) % 4 != 0) return 0;
         int was = r.stack.getCount(); BlockPos on = climb(shape()) < 0 ? worldPosition.below() : worldPosition.relative(facing());
+        BlockPos endAt = ConveyorRules.endPos(level, worldPosition);
+        if (endAt != null) { var lf = com.aof.industry.filter.ChestFilter.of(level, endAt); if (lf != null && !lf.allows(r.stack)) return 0; }   // a chest labelled for other things: it waits
         if (level.isLoaded(on) && level.getBlockEntity(on) instanceof com.aof.industry.pipe.ItemPipeBlockEntity pipe) r.stack = pipe.accept(r.stack, climb(shape()) < 0 ? Direction.UP : facing().getOpposite());
         else {
             IItemHandler h = ConveyorRules.end(level, worldPosition);
@@ -123,21 +171,26 @@ public final class ConveyorBlockEntity extends BlockEntity {
         }
         return r.stack.getCount() < was ? 2 : 0;
     }
-    /** Machines beside the belt help themselves to what they can use as it goes by. */
+    /** Machines beside the belt help themselves to what they can use as it goes by; chests beside it whose label names the item take
+     *  it through the side chute. */
     private boolean offer(Ride r) {
         boolean any = false; Direction f = facing();
         for (int k = LEFT; k <= RIGHT && !r.stack.isEmpty(); k++) {
-            Direction d = ConveyorRules.side(f, k);
-            if (!(level.getBlockEntity(worldPosition.relative(d)) instanceof MachineBlockEntity m)) continue;
-            int was = r.stack.getCount(); r.stack = ItemHandlerHelper.insertItemStacked(PipeAccess.of(m, d.getOpposite()), r.stack, false);
-            any |= r.stack.getCount() < was;
+            Direction d = ConveyorRules.side(f, k); BlockPos q = worldPosition.relative(d); BlockEntity be = level.getBlockEntity(q);
+            if (be == null || be instanceof ConveyorBlockEntity) continue;
+            IItemHandler h;
+            if (be instanceof MachineBlockEntity m) h = PipeAccess.of(m, d.getOpposite());
+            else { var lf = com.aof.industry.filter.ChestFilter.of(level, q); if (lf == null || !lf.names(r.stack)) continue; h = PipeAccess.of(be, d.getOpposite()); }
+            if (h == null) continue;
+            int was = r.stack.getCount(); r.stack = ItemHandlerHelper.insertItemStacked(h, r.stack, false);
+            if (r.stack.getCount() < was) { any = true; if (!(be instanceof MachineBlockEntity)) level.playSound(null, q, net.minecraft.sounds.SoundEvents.ITEM_FRAME_ADD_ITEM, net.minecraft.sounds.SoundSource.BLOCKS, 0.25f, 1.4f); }
         }
         return any;
     }
     private boolean full() { return rides.size() >= MOST || !rides.isEmpty() && rides.get(rides.size() - 1).pos < GAP; }
     private boolean enter(Ride r, Direction move, long now) {
         int s = shape(), from = move.getAxis().isVertical() || !flat(s) ? BACK : ConveyorRules.side(facing(), move.getOpposite());
-        if (full() || filter != null && !filter.allows(r.stack) || Integer.bitCount(in(s)) > 1 && !turnOf(from)) return false;
+        if (full() || Integer.bitCount(in(s)) > 1 && !turnOf(from)) return false;
         r.pos = 0; r.from = from; r.to = splits(s) ? -1 : firstOut(s); r.last = r.since = now; r.moved = true; lastIn = from;
         rides.add(r); setChanged();
         return true;
@@ -173,8 +226,8 @@ public final class ConveyorBlockEntity extends BlockEntity {
         return n;
     }
     void spill() {
-        if (level != null && !level.isClientSide) { for (Ride r : rides) Block.popResource(level, worldPosition, r.stack); if (filter != null) Block.popResource(level, worldPosition, new ItemStack(com.aof.industry.Registry.ITEM_FILTER.get())); }
-        rides.clear(); filter = null;
+        if (level != null && !level.isClientSide) { for (Ride r : rides) Block.popResource(level, worldPosition, r.stack); if (oldFilter) Block.popResource(level, worldPosition, new ItemStack(com.aof.industry.Registry.ITEM_FILTER.get())); }
+        rides.clear(); oldFilter = false;
     }
     public BeltPath path(Ride r) {
         int s = shape();
@@ -207,14 +260,14 @@ public final class ConveyorBlockEntity extends BlockEntity {
         ListTag l = new ListTag();
         for (Ride r : rides) { CompoundTag c = r.stack.save(new CompoundTag()); c.putInt("Ride", r.id); c.putByte("Pos", (byte) r.pos); c.putByte("From", (byte) r.from); c.putByte("To", (byte) r.to); l.add(c); }
         t.put("Rides", l); t.putByte("Turn", (byte) turn); t.putByte("LastIn", (byte) lastIn);
-        if (filter != null) t.put("Filter", filter.save());
+        if (oldFilter) t.putBoolean("OldFilter", true);
     }
     @Override public void load(CompoundTag t) {
         super.load(t);
         List<Ride> told = new ArrayList<>();
         for (Tag x : t.getList("Rides", Tag.TAG_COMPOUND)) { CompoundTag c = (CompoundTag) x; ItemStack s = ItemStack.of(c); if (!s.isEmpty()) told.add(new Ride(c.getInt("Ride"), s, c.getByte("Pos"), c.getByte("From"), c.getByte("To"))); }
         turn = t.getByte("Turn"); lastIn = t.contains("LastIn") ? t.getByte("LastIn") : -1;
-        filter = t.contains("Filter") ? com.aof.industry.filter.ItemFilter.load(t.getList("Filter", Tag.TAG_STRING)) : null;
+        oldFilter = t.contains("Filter") || t.getBoolean("OldFilter");
         if (level != null && level.isClientSide) told = agree(told);
         rides.clear(); rides.addAll(told);
     }

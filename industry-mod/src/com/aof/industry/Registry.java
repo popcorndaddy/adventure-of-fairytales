@@ -138,10 +138,6 @@ public final class Registry {
                     .sized(0.8f, 0.3f).fireImmune().clientTrackingRange(10).updateInterval(Integer.MAX_VALUE).build("chest_filter"));
     public static final RegistryObject<Item> ITEM_FILTER = ITEMS.register("item_filter", () -> new Item(new Item.Properties()));
     /** Owner, 20 Dec: takes from behind, gives in front, one item a swing, no power needed; look v4 approved. */
-    public static final RegistryObject<Block> TRANSFER_ARM = block("transfer_arm", () -> new com.aof.industry.arm.TransferArmBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0f, 6.0f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()));
-    public static final RegistryObject<BlockEntityType<com.aof.industry.arm.TransferArmBlockEntity>> TRANSFER_ARM_BE = BLOCK_ENTITIES.register("transfer_arm",
-            () -> BlockEntityType.Builder.of(com.aof.industry.arm.TransferArmBlockEntity::new, TRANSFER_ARM.get()).build(null));
     /** Owner, 20 Dec: 3 long, 2 tall, 1 deep, placed whole; its storage joins by touching (the Sophisticated Storage route). */
     public static final RegistryObject<Block> ASSEMBLER = block("assembler", () -> new com.aof.industry.assembler.AssemblerBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.5f, 8.0f).sound(SoundType.STONE).requiresCorrectToolForDrops().noOcclusion()));
@@ -230,20 +226,16 @@ public final class Registry {
     public static final RegistryObject<Block> RESONANCE_EXTRACTOR = block("resonance_extractor", () -> new com.aof.industry.resonance.ExtractorBlock(
             resonanceMachine(s -> s.getValue(com.aof.industry.resonance.ExtractorBlock.DRAWING) ? 10 : 5)));
     public static final RegistryObject<Block> RESONANCE_ATTUNER = block("resonance_attuner", () -> new com.aof.industry.resonance.AttunerBlock(resonanceMachine(s -> 9)));
-    public static final RegistryObject<Block> RESONANCE_ATTUNER_COLUMN = block("resonance_attuner_column", () -> new com.aof.industry.resonance.AttunerPartBlock(false, resonanceMachine(s -> 7)));
-    public static final RegistryObject<Block> RESONANCE_ATTUNER_CROWN = block("resonance_attuner_crown", () -> new com.aof.industry.resonance.AttunerPartBlock(true, resonanceMachine(s -> 12)));
     public static final RegistryObject<Block> RESONANCE_CELL = block("resonance_cell", () -> new com.aof.industry.resonance.CellBlock(
             resonanceMachine(s -> s.getValue(com.aof.industry.resonance.CellBlock.LEVEL) == 0 ? 0 : 4 + s.getValue(com.aof.industry.resonance.CellBlock.LEVEL))));
     public static final RegistryObject<BlockEntityType<com.aof.industry.resonance.ExtractorBlockEntity>> RESONANCE_EXTRACTOR_BE = BLOCK_ENTITIES.register("resonance_extractor",
             () -> BlockEntityType.Builder.of(com.aof.industry.resonance.ExtractorBlockEntity::new, RESONANCE_EXTRACTOR.get()).build(null));
     public static final RegistryObject<BlockEntityType<com.aof.industry.resonance.AttunerBlockEntity>> RESONANCE_ATTUNER_BE = BLOCK_ENTITIES.register("resonance_attuner",
             () -> BlockEntityType.Builder.of(com.aof.industry.resonance.AttunerBlockEntity::new, RESONANCE_ATTUNER.get()).build(null));
-    public static final RegistryObject<BlockEntityType<com.aof.industry.resonance.AttunerPartBlockEntity>> RESONANCE_ATTUNER_PART_BE = BLOCK_ENTITIES.register("resonance_attuner_part",
-            () -> BlockEntityType.Builder.of(com.aof.industry.resonance.AttunerPartBlockEntity::new, RESONANCE_ATTUNER_COLUMN.get(), RESONANCE_ATTUNER_CROWN.get()).build(null));
     public static final RegistryObject<BlockEntityType<com.aof.industry.resonance.CellBlockEntity>> RESONANCE_CELL_BE = BLOCK_ENTITIES.register("resonance_cell",
             () -> BlockEntityType.Builder.of(com.aof.industry.resonance.CellBlockEntity::new, RESONANCE_CELL.get()).build(null));
 
-    // ---- Stage III, Ch 11: runes and sigils (owner approved 22 Dec: Kindling, Reach and Glean; Glean became the Wisdom Sigil, for tanks, 23 Dec) ----
+    // ---- Stage III, Ch 11: runes and sigils (owner approved 22 Dec; walkthrough 23 Dec: Reach cut; Gathering, Plenty and Mending added) ----
     private static BlockBehaviour.Properties runeStone() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).strength(3.5f, 9.0f).sound(SoundType.DEEPSLATE_BRICKS).requiresCorrectToolForDrops().noOcclusion().lightLevel(s -> 4);
     }
@@ -257,10 +249,17 @@ public final class Registry {
     public static final RegistryObject<Item> BLANK_SIGIL = ITEMS.register("blank_sigil", () -> new Item(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> KINDLING_SIGIL = ITEMS.register("kindling_sigil",
             () -> new com.aof.industry.rune.SigilItem(com.aof.industry.rune.SigilType.KINDLING, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
-    public static final RegistryObject<Item> REACH_SIGIL = ITEMS.register("reach_sigil",
-            () -> new com.aof.industry.rune.SigilItem(com.aof.industry.rune.SigilType.REACH, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
     public static final RegistryObject<Item> WISDOM_SIGIL = ITEMS.register("wisdom_sigil",
             () -> new com.aof.industry.rune.SigilItem(com.aof.industry.rune.SigilType.WISDOM, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final RegistryObject<Item> GATHERING_SIGIL = ITEMS.register("gathering_sigil",
+            () -> new com.aof.industry.rune.SigilItem(com.aof.industry.rune.SigilType.GATHERING, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final RegistryObject<Item> PLENTY_SIGIL = ITEMS.register("plenty_sigil",
+            () -> new com.aof.industry.rune.SigilItem(com.aof.industry.rune.SigilType.PLENTY, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final RegistryObject<Item> MENDING_SIGIL = ITEMS.register("mending_sigil",
+            () -> new com.aof.industry.rune.SigilItem(com.aof.industry.rune.SigilType.MENDING, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final RegistryObject<net.minecraft.world.entity.EntityType<com.aof.industry.rune.SigilMark>> SIGIL_MARK = ENTITIES.register("sigil_mark",
+            () -> net.minecraft.world.entity.EntityType.Builder.<com.aof.industry.rune.SigilMark>of(com.aof.industry.rune.SigilMark::new, net.minecraft.world.entity.MobCategory.MISC)
+                    .sized(0.6f, 0.6f).fireImmune().clientTrackingRange(10).updateInterval(Integer.MAX_VALUE).build("sigil_mark"));
 
 
     // ---- Stage III, Ch 12: the Rune Core (owner approved 22 Dec: the Armillary; pylon gems like AE2 cells) ----
@@ -286,7 +285,7 @@ public final class Registry {
     }
     // ---- Stage III, Ch 14: the Arcane Quarry and tanks (owner approved 23 Dec) ----
     private static BlockBehaviour.Properties quarryMachine() {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 8.0f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion();
+        return BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).strength(3.5f, 8.0f).sound(SoundType.DEEPSLATE_BRICKS).requiresCorrectToolForDrops().noOcclusion();
     }
     public static final RegistryObject<Block> QUARRY_CONTROLLER = block("quarry_controller", () -> new com.aof.industry.quarry.QuarryControllerBlock(
             quarryMachine().lightLevel(s -> s.getValue(com.aof.industry.quarry.QuarryControllerBlock.LIT) ? 9 : 2)));
@@ -294,6 +293,8 @@ public final class Registry {
             quarryMachine().lightLevel(s -> s.getValue(com.aof.industry.quarry.QuarryPillarBlock.LIT) ? 10 : 2)));
     public static final RegistryObject<BlockEntityType<com.aof.industry.quarry.QuarryControllerBlockEntity>> QUARRY_CONTROLLER_BE = BLOCK_ENTITIES.register("quarry_controller",
             () -> BlockEntityType.Builder.of(com.aof.industry.quarry.QuarryControllerBlockEntity::new, QUARRY_CONTROLLER.get()).build(null));
+    public static final RegistryObject<MenuType<com.aof.industry.machine.MachineMenu>> MACHINE_MENU = MENUS.register("machine",
+            () -> IForgeMenuType.create(com.aof.industry.machine.MachineMenu::client));
     public static final RegistryObject<MenuType<com.aof.industry.quarry.QuarryMenu>> QUARRY_MENU = MENUS.register("quarry_controller",
             () -> IForgeMenuType.create(com.aof.industry.quarry.QuarryMenu::client));
     private static BlockBehaviour.Properties tankProps() {
@@ -342,7 +343,6 @@ public final class Registry {
     public static final RegistryObject<Item> UPGRADE_FRAME = item("upgrade_frame");
     public static final RegistryObject<Item> SPEED_UPGRADE = upgrade("speed_upgrade", 4);
     public static final RegistryObject<Item> EFFICIENCY_UPGRADE = upgrade("efficiency_upgrade", 4);
-    public static final RegistryObject<Item> OUTPUT_UPGRADE = upgrade("output_upgrade", 1);
     public static final RegistryObject<Item> ARTIFICERS_WRENCH = ITEMS.register("artificers_wrench", () -> new com.aof.industry.wrench.WrenchItem(new Item.Properties()));
     public static final RegistryObject<Item> PARTS_POUCH = ITEMS.register("parts_pouch", () -> new com.aof.industry.pouch.PartsPouchItem(new Item.Properties()));
     public static final RegistryObject<MenuType<com.aof.industry.pouch.PouchMenu>> POUCH_MENU = MENUS.register("parts_pouch",

@@ -1,0 +1,23 @@
+{
+ "name": "Crusher",
+ "icon": "aof_industry:crusher",
+ "category": "aof_industry:ores",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:crusher",
+   "text": "The $(item)Crusher$() crushes raw ore into Crushed Ore, and grinds some materials into more than crafting gives.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Throw items in or right-click it with them. Each raw ore gives 1 Crushed Ore, with a 35% chance of a second. Crushed Ore smelts into an ingot, or can be sifted for nuggets first.$(br2)The Crusher runs on heat from an Ember Generator or on rotation.",
+   "title": "Use"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:crusher"
+  }
+ ]
+}

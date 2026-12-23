@@ -1,0 +1,23 @@
+{
+ "name": "Artificer's Anvil",
+ "icon": "aof_industry:artificers_anvil",
+ "category": "aof_industry:basics",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:artificers_anvil",
+   "text": "The $(item)Artificer's Anvil$() hammers ingots into plates. Plates are used in almost every recipe in this mod.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Right-click the anvil with an ingot to place it on top, then strike it with a hammer. A plate takes $(thing)6 strikes$().$(br2)The coals in front glow every 0.8 seconds. A strike while they glow counts double.$(br2)Any ingot that has a plate works, including ingots from other mods. Raw Emberstone hammers into $(item)Ember Dust$().",
+   "title": "Hammering"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:artificers_anvil"
+  }
+ ]
+}

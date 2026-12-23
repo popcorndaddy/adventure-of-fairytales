@@ -1,0 +1,18 @@
+{
+ "name": "Resonance Compass",
+ "icon": "aof_industry:resonance_compass",
+ "category": "aof_industry:resonance",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:resonance_compass",
+   "text": "The $(item)Resonance Compass$() points to the nearest Budding Resonance within 6 chunks, and hums faster as you get closer.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:resonance_compass"
+  }
+ ]
+}

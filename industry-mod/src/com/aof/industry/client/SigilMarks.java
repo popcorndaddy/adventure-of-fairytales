@@ -17,8 +17,8 @@ import net.minecraftforge.client.event.RenderLevelStageEvent;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Sigils bound to machines (Ch 11): each one's mark glows on its face, breathing slowly; a Reach sigil's deliveries float in
- *  from storage the same way the Assembler's items do. Drawn for every machine near the camera, after the world's particles. */
+/** Sigils bound to machines (Ch 11): each one's mark glows on its face, breathing slowly. Drawn for every machine near the camera,
+ *  after the world's particles. (Sigils on other blocks are entities: SigilMarkRenderer.) */
 public final class SigilMarks {
     private SigilMarks() {}
     static final int RANGE = 48;
@@ -36,7 +36,6 @@ public final class SigilMarks {
             ps.pushPose();
             ps.translate(p.getX() - cam.x, p.getY() - cam.y, p.getZ() - cam.z);
             marks(m, ps, buf, now, p);
-            flights(m, ps, buf, now, p);
             ps.popPose();
         }
         buf.endBatch();
@@ -64,26 +63,6 @@ public final class SigilMarks {
                 RuneRenderers.quad(ps, vc, sprite, size, 1, alpha(now, p, i + d.ordinal() * 3));
                 ps.popPose();
             }
-        }
-    }
-
-    private static void flights(MachineBlockEntity m, PoseStack ps, net.minecraft.client.renderer.MultiBufferSource buf, double now, BlockPos p) {
-        if (m.flights().isEmpty()) return;
-        var level = m.getLevel(); var items = Minecraft.getInstance().getItemRenderer();
-        for (var f : m.flights()) {
-            double t = now - f.start();
-            var q = com.aof.industry.anim.TransitMotion.at(t, new double[]{f.from().x, f.from().y, f.from().z}, new double[]{f.to().x, f.to().y, f.to().z});
-            if (t < 0 || q.gone()) continue;
-            int light = LevelRenderer.getLightColor(level, BlockPos.containing(q.x(), q.y(), q.z()));
-            ps.pushPose();
-            ps.translate(q.x() - p.getX(), q.y() - p.getY(), q.z() - p.getZ());
-            ps.pushPose();
-            ps.mulPose(Axis.YP.rotationDegrees((float) q.yaw())); ps.mulPose(Axis.XP.rotationDegrees((float) q.pitch())); ps.mulPose(Axis.ZP.rotationDegrees((float) q.roll()));
-            float k = (float) q.scale(); ps.scale(k, k, k);
-            items.renderStatic(f.stack(), ItemDisplayContext.GROUND, light, OverlayTexture.NO_OVERLAY, ps, buf, level, 0);
-            ps.popPose();
-            ps.popPose();
-            RuneRenderers.halo(ps, buf, q.x() - p.getX(), q.y() - p.getY() + .1, q.z() - p.getZ(), (float) (.42 * q.scale()), (int) (150 * Math.min(1, q.glow())));
         }
     }
 }

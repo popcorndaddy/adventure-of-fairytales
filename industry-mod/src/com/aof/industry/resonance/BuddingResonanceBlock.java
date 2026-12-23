@@ -16,9 +16,9 @@ import net.minecraft.world.level.material.Fluids;
 /**
  * Budding Resonance, the heart of a Resonance geode (it replaced the Singing Stone, owner 22 Dec). Like budding amethyst it grows
  * crystals on its faces, sliver to bloom to cluster, and can't be picked up (it drops nothing, even with Silk Touch, and breaks if
- * pushed). Unlike amethyst it doesn't last for ever: once a crystal it grew is drained dark, it turns to a plain Resonance Block
- * and grows no more (unless the server config lets drained geodes regrow). It's a point of interest, which is how the Resonance
- * Compass finds a live geode.
+ * pushed). Walkthrough, 23 Dec: a pocket has only 1 to 4 of them and they never die; when a crystal it grew is drained dark, it
+ * crumbles away and the Budding Resonance slowly grows a new one. Crystals on plain Resonance Blocks go dark for good. It's a point
+ * of interest, which is how the Resonance Compass finds a live geode.
  */
 public class BuddingResonanceBlock extends Block {
     public BuddingResonanceBlock(Properties p) { super(p); }
@@ -39,24 +39,11 @@ public class BuddingResonanceBlock extends Block {
                 .setValue(AmethystClusterBlock.WATERLOGGED, there.getFluidState().getType() == Fluids.WATER));
     }
 
-    /** A crystal at pos has just gone dark: the Budding Resonance it grew from stops growing (turns to a Resonance Block). */
+    /** A crystal at pos has just gone dark: on a Budding Resonance it crumbles away so a new one can grow there; on a plain block it
+     *  stays dark for good. */
     public static void exhaust(Level level, BlockPos pos, BlockState crystal) {
-        if (ServerConfig.GEODES_REGROW.get() || !crystal.hasProperty(AmethystClusterBlock.FACING)) return;
+        if (!crystal.hasProperty(AmethystClusterBlock.FACING)) return;
         BlockPos root = pos.relative(crystal.getValue(AmethystClusterBlock.FACING).getOpposite());
-        if (level.getBlockState(root).is(Registry.BUDDING_RESONANCE.get())) level.setBlockAndUpdate(root, Registry.RESONANCE_BLOCK.get().defaultBlockState());
-    }
-
-    /** What grows on each face of the block at pos, for the Inspector's Spectacles. */
-    public static ResonanceRules.Stage[] faces(net.minecraft.world.level.BlockGetter level, BlockPos pos) {
-        ResonanceRules.Stage[] out = new ResonanceRules.Stage[6];
-        for (Direction d : Direction.values()) {
-            BlockState s = level.getBlockState(pos.relative(d));
-            boolean mine = s.hasProperty(AmethystClusterBlock.FACING) && s.getValue(AmethystClusterBlock.FACING) == d;
-            out[d.ordinal()] = !mine ? ResonanceRules.Stage.NONE
-                    : s.is(Registry.RESONANCE_CLUSTER.get()) ? ResonanceRules.Stage.CLUSTER
-                    : s.is(Registry.RESONANCE_BLOOM.get()) ? ResonanceRules.Stage.BLOOM
-                    : s.is(Registry.RESONANCE_SLIVER.get()) ? ResonanceRules.Stage.SLIVER : ResonanceRules.Stage.NONE;
-        }
-        return out;
+        if (level.getBlockState(root).is(Registry.BUDDING_RESONANCE.get())) level.destroyBlock(pos, false);
     }
 }

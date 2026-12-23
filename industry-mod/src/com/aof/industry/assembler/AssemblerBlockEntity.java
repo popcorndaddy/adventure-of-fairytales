@@ -321,7 +321,9 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
             if (!MachineBook.canRun(level, m, j)) continue;
             BlockEntity be = level.getBlockEntity(m.pos());
             if (be == null) continue;
-            any = true; claim(m.pos());
+            any = true;
+            if (!claimed(level, m.pos()) && !idle(be, m)) continue;          // walkthrough, 23 Dec: only a machine nobody else is using
+            claim(m.pos());
             net.minecraftforge.items.IItemHandler in = side(be, m.kind().input()), out = side(be, m.kind().output());
             if (out != null) for (int i = 0; i < out.getSlots() && got < need; i++) {
                 ItemStack s = out.getStackInSlot(i);
@@ -339,6 +341,12 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
         ItemStack now = still >= 1200 ? new ItemStack(level.getBlockState(storage().machines().stream().filter(m -> MachineBook.canRun(level, m, j)).findFirst().get().pos()).getBlock()) : ItemStack.EMPTY;
         if (!ItemStack.isSameItem(now, stuck)) { stuck = now; sync(); }
         setChanged();
+    }
+    /** A machine with nothing in it, so the Assembler doesn't take over one a player or a pipe is feeding. */
+    private static boolean idle(BlockEntity be, MachineBook.Machine m) {
+        for (var h : new net.minecraftforge.items.IItemHandler[]{side(be, m.kind().input()), side(be, m.kind().output())})
+            if (h != null) for (int i = 0; i < h.getSlots(); i++) if (!h.getStackInSlot(i).isEmpty()) return false;
+        return true;
     }
     private static net.minecraftforge.items.IItemHandler side(BlockEntity be, Direction d) {
         if (be instanceof com.aof.industry.machine.MachineBlockEntity) return com.aof.industry.pipe.PipeAccess.of(be, d == null ? Direction.UP : d);

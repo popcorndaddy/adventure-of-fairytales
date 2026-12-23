@@ -53,7 +53,7 @@ for j, (sp, ef) in enumerate([(0, 0), (0, 4), (4, 0), (4, 4)]):
 # ---------- 3. auto-output into a chest beside it; hoppers on top, side and bottom ----------
 x, z = 0, 12
 run(f"setblock {x} {B} {z} air", f"setblock {x + 1} {B} {z} air", f"setblock {x} {B} {z} aof_industry:hearth_smelter", f"setblock {x + 1} {B} {z} minecraft:chest")
-put(x, B, z, 17, "aof_industry:output_upgrade", 1); put(x, B, z, 15, "aof_industry:speed_upgrade", 4)
+put(x, B, z, 15, "aof_industry:speed_upgrade", 4)   # auto-output is on by default (walkthrough, 23 Dec)
 put(x, B, z, 14, "aof_industry:ember_charge", 2); put(x, B, z, 0, "minecraft:raw_iron", 32)
 x2, z2 = 6, 12   # hopper faces
 run(*[f"setblock {a} {b} {c} air" for a, b, c in [(x2, B, z2), (x2, B + 1, z2), (x2 - 1, B, z2), (x2, B - 1, z2), (x2, B - 2, z2)]])

@@ -146,7 +146,7 @@ def craft():
     tabs(d, 0, y0, 1); panel(d, 0, y0, W, H)
     text(d, 8, y0 + 8, 'Craft'); text(d, 8, y0 + 22, 'Saved'); text(d, 61, y0 + 22, '16/20', (112, 112, 112))
     saved = ['emberbrass_gear', 'iron_plate', 'moonsilver_wire', 'moonsilver_spring', 'emberbrass_plate', 'moonsilver_spool', 'drive_belt',
-             'item_filter', 'parts_pouch', 'artificers_hammer', 'gear_shape', 'output_upgrade', 'efficiency_upgrade', 'inspectors_spectacles', 'blank_sigil', 'runesteel_ingot']
+             'item_filter', 'parts_pouch', 'artificers_hammer', 'gear_shape', 'speed_upgrade', 'efficiency_upgrade', 'inspectors_spectacles', 'blank_sigil', 'runesteel_ingot']
     for i in range(20):
         sx, sy = 7 + (i % 4) * 18, y0 + 30 + (i // 4) * 18; slot(d, sx, sy)
         if i < len(saved):
@@ -212,7 +212,7 @@ ITEMS = [('cobblestone', 12400), ('iron_ingot', 1834), ('raw_iron', 642), ('coal
          ('golden_apple', 3), ('slime_ball', 58), ('glowstone_dust', 177), ('sugar', 96), ('paper', 240), ('clay_ball', 128), ('brick', 320),
          ('nether_brick', 64), ('magma_cream', 18), ('ghast_tear', 5), ('glow_ink_sac', 27), ('ink_sac', 63), ('iron_nugget', 290)]
 CRAFTABLE = [(n, 0) for n in ('emberbrass_gear', 'iron_plate', 'moonsilver_wire', 'moonsilver_spring', 'emberbrass_plate', 'moonsilver_spool',
-              'drive_belt', 'item_filter', 'parts_pouch', 'artificers_hammer', 'gear_shape', 'output_upgrade', 'efficiency_upgrade',
+              'drive_belt', 'item_filter', 'parts_pouch', 'artificers_hammer', 'gear_shape', 'speed_upgrade', 'efficiency_upgrade',
               'inspectors_spectacles', 'blank_sigil', 'runesteel_ingot', 'kindling_sigil', 'reach_sigil', 'wisdom_sigil', 'moonsilver_plate',
               'emberbrass_hammer', 'moonsilver_hammer', 'artificers_wrench', 'artificers_journal')]
 INV = {0: ('iron_pickaxe', 1), 1: ('iron_sword', 1), 2: ('bread', 23), 27: ('raw_iron', 40), 28: ('coal', 18)}

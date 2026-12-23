@@ -19,7 +19,7 @@ public class CrucibleTests {
     private static void is(boolean ok, String what) { if (!ok) throw new GameTestAssertException(what); }
     private static AlloyCrucibleBlockEntity crucible(GameTestHelper h, int batches) {
         h.setBlock(AT, Registry.ALLOY_CRUCIBLE.get()); var c = (AlloyCrucibleBlockEntity) h.getBlockEntity(AT);
-        c.setItem(0, new ItemStack(Items.IRON_INGOT, 3 * batches)); c.setItem(1, new ItemStack(Registry.EMBERBRASS_INGOT.get(), batches)); c.setItem(AlloyCrucibleBlockEntity.FUEL, new ItemStack(Items.COAL, 4));
+        c.setItem(0, new ItemStack(Items.IRON_INGOT, 3 * batches)); c.setItem(1, new ItemStack(Registry.EMBERBRASS_INGOT.get(), batches)); OreTests.generator(h, AT.north());      // no fire of its own (walkthrough, 23 Dec)
         return c;
     }
     private static int steel(Container c) { return c.countItem(Registry.STEEL_INGOT.get()); }
@@ -54,12 +54,6 @@ public class CrucibleTests {
         h.runAfterDelay(200, () -> { is(steel(c) == 1 && c.molten().getCount() == 3, "one pulse, one ingot: " + steel(c)); h.succeed(); });
     }
 
-    @InGame(ticks = 600)
-    public static void autoOutputEmptiesThePot(GameTestHelper h) {
-        var c = melted(h); c.setItem(AlloyCrucibleBlockEntity.UPG + 2, new ItemStack(Registry.OUTPUT_UPGRADE.get())); h.setBlock(AT.east(), Blocks.BARREL);
-        h.runAfterDelay(430, () -> { int n = steel((Container) h.getBlockEntity(AT.east())); is(n == 4 && c.molten().isEmpty(), "all 4 should pour themselves, one by one: " + n); h.succeed(); });
-    }
-
     @InGame(ticks = 100)
     public static void aPourHalfWayIsSaved(GameTestHelper h) {
         var c = melted(h); c.pour();
@@ -71,7 +65,16 @@ public class CrucibleTests {
     public static void aPipeLoadsItWithoutJamming(GameTestHelper h) {
         h.setBlock(AT, Registry.ALLOY_CRUCIBLE.get()); var c = (AlloyCrucibleBlockEntity) h.getBlockEntity(AT);
         h.setBlock(AT.west(2), Blocks.BARREL); var b = (Container) h.getBlockEntity(AT.west(2)); h.setBlock(AT.west(), Registry.ITEM_PIPE.get()); ((ItemPipeBlockEntity) h.getBlockEntity(AT.west())).setMode(Direction.WEST, SideMode.OUTPUT);
-        b.setItem(0, new ItemStack(Items.DIRT, 5)); b.setItem(1, new ItemStack(Items.COAL, 2)); b.setItem(2, new ItemStack(Registry.EMBERBRASS_INGOT.get())); b.setItem(3, new ItemStack(Items.IRON_INGOT, 3));
-        h.runAfterDelay(550, () -> { is(c.ready(), "it should have melted: " + c.getItem(0) + c.getItem(1) + c.getItem(2) + c.getItem(3)); is(b.countItem(Items.DIRT) == 5, "dirt went in"); h.succeed(); });
+        OreTests.generator(h, AT.north()); b.setItem(0, new ItemStack(Items.DIRT, 5)); b.setItem(1, new ItemStack(Items.COAL, 2)); b.setItem(2, new ItemStack(Registry.EMBERBRASS_INGOT.get())); b.setItem(3, new ItemStack(Items.IRON_INGOT, 3));
+        h.runAfterDelay(550, () -> { is(c.ready(), "it should have melted: " + c.getItem(0) + c.getItem(1) + c.getItem(2) + c.getItem(3)); is(b.countItem(Items.DIRT) == 5 && b.countItem(Items.COAL) == 2, "dirt or coal went in"); h.succeed(); });
+    }
+
+    /** Walkthrough, 23 Dec: small Tinkers-style alloys, each only when its metals are in the pack (the bench has Create, so brass). */
+    @InGame(ticks = 20)
+    public static void otherModsAlloysLoadWhenTheirMetalsExist(GameTestHelper h) {
+        var m = h.getLevel().getRecipeManager();
+        is(m.byKey(new net.minecraft.resources.ResourceLocation("aof_industry", "alloying/brass")).isPresent() == net.minecraftforge.fml.ModList.get().isLoaded("create"), "brass should load exactly when Create is here");
+        is(m.byKey(new net.minecraft.resources.ResourceLocation("aof_industry", "alloying/bronze")).isEmpty() || net.minecraftforge.fml.ModList.get().isLoaded("thermal"), "bronze loaded without Thermal");
+        h.succeed();
     }
 }

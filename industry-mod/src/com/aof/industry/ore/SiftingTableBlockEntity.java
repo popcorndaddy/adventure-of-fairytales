@@ -27,9 +27,6 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /** The ore on a Sifting Table and how far it has been brushed. */
 public final class SiftingTableBlockEntity extends BlockEntity {
-    /** What brushing can turn up: pottery sherds, and one time in four something from the rarer list (Better Archeology's shards). */
-    public static final TagKey<Item> FINDS = ItemTags.create(new ResourceLocation("aof_industry", "sifting_finds/common")),
-            RARE = ItemTags.create(new ResourceLocation("aof_industry", "sifting_finds/rare"));
     public static final int STAGES = 4;
 
     private ItemStack ore = ItemStack.EMPTY, nugget = ItemStack.EMPTY;
@@ -74,21 +71,14 @@ public final class SiftingTableBlockEntity extends BlockEntity {
         l.playSound(null, worldPosition, SoundEvents.BRUSH_GRAVEL_COMPLETED, SoundSource.BLOCKS, 1f, 1f);
         int n = ore.getCount();
         for (ItemStack s : r.sift(n, ServerConfig.SIFT_NUGGETS.get(), l.random)) hop(p, s);
-        for (int i = 0; i < n; i++) if (l.random.nextDouble() < ServerConfig.SIFT_FINDS.get()) {
-            ItemStack find = find(l.random);
+        for (int i = 0; i < n; i++) {
+            ItemStack find = OreFinds.roll(l.random, true, r.nugget());
             if (find.isEmpty()) continue;
             hop(p, find);
             l.playSound(null, worldPosition, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1f, 0.8f);
         }
         clear();
         brush.hurtAndBreak(1, (LivingEntity) p, e -> e.broadcastBreakEvent(e.getUsedItemHand()));
-    }
-    private static ItemStack find(RandomSource r) {
-        var tags = ForgeRegistries.ITEMS.tags();
-        if (tags == null) return ItemStack.EMPTY;
-        var rare = tags.getTag(RARE);
-        var from = !rare.isEmpty() && r.nextInt(4) == 0 ? rare : tags.getTag(FINDS);
-        return from.getRandomElement(r).map(ItemStack::new).orElse(ItemStack.EMPTY);
     }
     /** Everything hops up off the mesh towards whoever brushed it. */
     private void hop(Player p, ItemStack all) {

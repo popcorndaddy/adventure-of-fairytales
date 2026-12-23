@@ -12,12 +12,11 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** The Item Filter as it's clipped on: an iron gate over a belt's start, or a grate and tag on a pipe end, each showing its items.
+/** The Item Filter as it's clipped on a pipe end: a grate and tag showing its items.
  *  More items than fit take turns, a group every two seconds. */
 public final class FilterRenderer {
     private FilterRenderer() {}
-    public static final ResourceLocation GATE = new ResourceLocation("aof_industry", "block/item_filter_belt"),
-            GRATE = new ResourceLocation("aof_industry", "block/item_filter_pipe");
+    public static final ResourceLocation GRATE = new ResourceLocation("aof_industry", "block/item_filter_pipe");
 
     /** Turn the pose so the model's north side faces {@code d}. */
     private static void face(PoseStack ps, Direction d) {
@@ -28,12 +27,6 @@ public final class FilterRenderer {
         ps.translate(-0.5, -0.5, -0.5);
     }
 
-    public static void gate(PoseStack ps, MultiBufferSource buf, BlockState state, Direction in, ItemFilter f, long time, int light, int overlay) {
-        ps.pushPose(); face(ps, in);
-        MachineRenderers.model(ps, buf, GATE, state, light, overlay);
-        icons(ps, buf, f, time, 3, new double[]{4, 8, 12}, 16.5, 1.45, 2.55, 4, light);
-        ps.popPose();
-    }
     public static void grate(PoseStack ps, MultiBufferSource buf, BlockState state, Direction end, ItemFilter f, long time, int light, int overlay) {
         ps.pushPose(); face(ps, end);
         MachineRenderers.model(ps, buf, GRATE, state, light, overlay);

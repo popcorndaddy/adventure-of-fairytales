@@ -1,0 +1,32 @@
+{
+ "name": "Mechanical Press",
+ "icon": "aof_industry:mechanical_press",
+ "category": "aof_industry:machines",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:mechanical_press",
+   "text": "The $(item)Mechanical Press$() presses ingots into plates. With a shape on it, it makes gears or wire instead.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Right-click it with metal, or throw the metal on top. An empty hand takes the finished parts.$(br2)The press only runs when turned: a $(l:aof_industry:power/hand_crank)Hand Crank$(/l), a $(l:aof_industry:power/water_wheel)Water Wheel$(/l), an $(l:aof_industry:power/ember_engine)Ember Engine$(/l) or a Create shaft.$(br2)$(thing)Tiers$(): 1, 3, 5 and 7 parts per press.",
+   "title": "Use"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:mechanical_press"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:iron_mechanical_press",
+   "recipe2": "aof_industry:emberbrass_mechanical_press"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:moonsilver_mechanical_press"
+  }
+ ]
+}

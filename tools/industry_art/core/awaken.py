@@ -16,7 +16,7 @@ import numpy as np
 from PIL import Image
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import importlib.util
-sp = importlib.util.spec_from_file_location('opt', H + '/options.py'); O = importlib.util.module_from_spec(sp); sp.loader.exec_module(O)
+sp = importlib.util.spec_from_file_location('shot', H + '/shot.py'); O = importlib.util.module_from_spec(sp); sp.loader.exec_module(O)
 Z = O.Z
 from preview import floor_tex
 

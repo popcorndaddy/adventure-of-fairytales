@@ -1,0 +1,18 @@
+{
+ "name": "Wisp Lantern",
+ "icon": "aof_industry:wisp_lantern",
+ "category": "aof_industry:core",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:wisp_lantern",
+   "text": "A $(item)Wisp Lantern$() placed within the Core's range extends that range around itself. Lanterns chain from one to the next.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:wisp_lantern"
+  }
+ ]
+}

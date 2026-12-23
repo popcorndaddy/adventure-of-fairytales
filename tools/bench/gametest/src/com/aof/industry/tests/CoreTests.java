@@ -14,7 +14,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 
 /** Chapter 12: the Core wakes only when whole; its pylon gems store items, 63 kinds each; it empties a chest into its gems unless
- *  the chest is kept; a gem upgraded on the Rune Table keeps what it holds. */
+ *  the chest is kept (then it can't see it at all); a labelled chest keeps what its label names and is filled with it; a gem
+ *  upgraded on the Rune Table keeps what it holds. */
 public final class CoreTests {
     private CoreTests() {}
     private static void is(boolean ok, String what) { if (!ok) throw new GameTestAssertException(what); }
@@ -71,7 +72,30 @@ public final class CoreTests {
             is(((ChestBlockEntity) h.getBlockEntity(b)).getItem(0).getCount() == 32, "the kept chest still has its logs");
             var kinds = e.store().kinds();
             is(kinds.stream().anyMatch(k -> k.key().is(Items.COBBLESTONE) && k.count() == 32), "the Core lists the cobblestone");
-            is(kinds.stream().anyMatch(k -> k.key().is(Items.OAK_LOG) && k.count() == 32), "and the kept chest's logs");
+            is(kinds.stream().noneMatch(k -> k.key().is(Items.OAK_LOG)), "the kept chest is out of its sight (walkthrough, 23 Dec)");
+            h.succeed();
+        });
+    }
+
+    /** Walkthrough, 23 Dec: a chest labelled for iron keeps its iron, takes the iron the Core holds, and gives up everything else. */
+    @InGame(ticks = 400)
+    public static void aLabelledChestKeepsAndGetsItsItems(GameTestHelper h) {
+        var e = build(h, true); e.awaken();
+        BlockPos c = CORE.offset(4, 0, 0);
+        h.setBlock(c, Blocks.CHEST);
+        var chest = (ChestBlockEntity) h.getBlockEntity(c);
+        chest.setItem(0, new ItemStack(Items.IRON_INGOT, 10)); chest.setItem(1, new ItemStack(Items.COBBLESTONE, 16));
+        FilterTests.label(h, c, net.minecraft.core.Direction.EAST, Items.IRON_INGOT);
+        h.runAfterDelay(120, () -> e.store().insert(new ItemStack(Items.IRON_INGOT, 20), false));
+        h.runAfterDelay(390, () -> {
+            int iron = 0, cobble = 0;
+            for (int i = 0; i < chest.getContainerSize(); i++) {
+                if (chest.getItem(i).is(Items.IRON_INGOT)) iron += chest.getItem(i).getCount();
+                if (chest.getItem(i).is(Items.COBBLESTONE)) cobble += chest.getItem(i).getCount();
+            }
+            is(iron == 30, "the chest kept its 10 iron and got the 20 put away: " + iron);
+            is(cobble == 0, "the cobblestone went to the gems: " + cobble);
+            is(e.store().kinds().stream().anyMatch(k -> k.key().is(Items.IRON_INGOT) && k.count() == 30), "the Core still lists the iron");
             h.succeed();
         });
     }

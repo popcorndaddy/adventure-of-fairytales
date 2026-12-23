@@ -35,8 +35,8 @@ public class HeatTest {
         // machines don't pass heat on: heat goes through pipes only
         ok("heat doesn't travel through a machine", !HeatNet.find(0, line("BMPM"), 16, 6).machines().contains(3L), "");
         ok("the pipes it found are listed (for their glow)", HeatNet.find(0, line("BPPM"), 16, 6).pipes().size() == 2, "");
-        ok("shared heat burns 20% less fuel than each machine on its own",
-                Math.abs(HeatNet.cost(List.of(1.0, 1.0, 1.5)) - 3.5 * 0.8) < 1e-9, HeatNet.cost(List.of(1.0, 1.0, 1.5)));
+        ok("shared heat burns 10% less fuel than each machine on its own",
+                Math.abs(HeatNet.cost(List.of(1.0, 1.0, 1.5)) - 3.5 * 0.9) < 1e-9, HeatNet.cost(List.of(1.0, 1.0, 1.5)));
         ok("nothing to heat costs nothing", HeatNet.cost(List.of()) == 0, "");
         System.out.println(passes + " passed, " + fails + " failed");
         if (fails > 0) System.exit(1);

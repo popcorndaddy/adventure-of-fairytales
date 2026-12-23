@@ -86,6 +86,10 @@ public class RuneTableBlockEntity extends BlockEntity {
         if (found.resonance() > 0 && CellBlockEntity.draw(level, worldPosition, cellReach(), found.resonance(), true) < found.resonance()) {
             tell(who, "block.aof_industry.rune_table.resonance", found.resonance(), cellReach()); return;
         }
+        if (centre.getItem() instanceof com.aof.industry.runecore.ScryingOrbItem && com.aof.industry.runecore.ScryingOrbItem.attuned(centre)
+                && found.result().getItem() instanceof com.aof.industry.runecore.ScryingOrbItem) {        // nothing is used up (walkthrough, 23 Dec)
+            tell(who, "block.aof_industry.rune_table.already_attuned"); level.playSound(null, worldPosition, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.8f, 0.7f); return;
+        }
         taken.clear(); from.clear();
         for (RunePedestalBlockEntity p : peds) if (!p.item().isEmpty()) { from.add(p.getBlockPos().subtract(worldPosition)); taken.add(p.take()); }
         taken.add(centre); from.add(BlockPos.ZERO);                     // the centre item goes in last, from the table itself
