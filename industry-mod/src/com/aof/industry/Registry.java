@@ -226,16 +226,12 @@ public final class Registry {
     public static final RegistryObject<Block> RESONANCE_EXTRACTOR = block("resonance_extractor", () -> new com.aof.industry.resonance.ExtractorBlock(
             resonanceMachine(s -> s.getValue(com.aof.industry.resonance.ExtractorBlock.DRAWING) ? 10 : 5)));
     public static final RegistryObject<Block> RESONANCE_ATTUNER = block("resonance_attuner", () -> new com.aof.industry.resonance.AttunerBlock(resonanceMachine(s -> 9)));
-    public static final RegistryObject<Block> RESONANCE_ATTUNER_COLUMN = block("resonance_attuner_column", () -> new com.aof.industry.resonance.AttunerPartBlock(false, resonanceMachine(s -> 7)));
-    public static final RegistryObject<Block> RESONANCE_ATTUNER_CROWN = block("resonance_attuner_crown", () -> new com.aof.industry.resonance.AttunerPartBlock(true, resonanceMachine(s -> 12)));
     public static final RegistryObject<Block> RESONANCE_CELL = block("resonance_cell", () -> new com.aof.industry.resonance.CellBlock(
             resonanceMachine(s -> s.getValue(com.aof.industry.resonance.CellBlock.LEVEL) == 0 ? 0 : 4 + s.getValue(com.aof.industry.resonance.CellBlock.LEVEL))));
     public static final RegistryObject<BlockEntityType<com.aof.industry.resonance.ExtractorBlockEntity>> RESONANCE_EXTRACTOR_BE = BLOCK_ENTITIES.register("resonance_extractor",
             () -> BlockEntityType.Builder.of(com.aof.industry.resonance.ExtractorBlockEntity::new, RESONANCE_EXTRACTOR.get()).build(null));
     public static final RegistryObject<BlockEntityType<com.aof.industry.resonance.AttunerBlockEntity>> RESONANCE_ATTUNER_BE = BLOCK_ENTITIES.register("resonance_attuner",
             () -> BlockEntityType.Builder.of(com.aof.industry.resonance.AttunerBlockEntity::new, RESONANCE_ATTUNER.get()).build(null));
-    public static final RegistryObject<BlockEntityType<com.aof.industry.resonance.AttunerPartBlockEntity>> RESONANCE_ATTUNER_PART_BE = BLOCK_ENTITIES.register("resonance_attuner_part",
-            () -> BlockEntityType.Builder.of(com.aof.industry.resonance.AttunerPartBlockEntity::new, RESONANCE_ATTUNER_COLUMN.get(), RESONANCE_ATTUNER_CROWN.get()).build(null));
     public static final RegistryObject<BlockEntityType<com.aof.industry.resonance.CellBlockEntity>> RESONANCE_CELL_BE = BLOCK_ENTITIES.register("resonance_cell",
             () -> BlockEntityType.Builder.of(com.aof.industry.resonance.CellBlockEntity::new, RESONANCE_CELL.get()).build(null));
 

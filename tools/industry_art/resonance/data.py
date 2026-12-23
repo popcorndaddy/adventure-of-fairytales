@@ -143,9 +143,7 @@ FACE_Y = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
 w(f'{A}/blockstates/resonance_extractor.json', {"multipart":
     [{"when": {"facing": f}, "apply": dict({"model": f"{M}:block/resonance_extractor"}, **({"y": y} if y else {}))} for f, y in FACE_Y.items()] +
     [{"when": {"level": str(n)}, "apply": {"model": f"{M}:block/resonance_extractor_level_{n}"}} for n in range(1, 9)]})
-w(f'{A}/blockstates/resonance_attuner.json', {"variants": {"": {"model": f"{M}:block/resonance_attuner_basin"}}})
-w(f'{A}/blockstates/resonance_attuner_column.json', {"variants": {"": {"model": f"{M}:block/resonance_attuner_column"}}})
-w(f'{A}/blockstates/resonance_attuner_crown.json', {"variants": {"": {"model": f"{M}:block/resonance_attuner_crown"}}})
+w(f'{A}/blockstates/resonance_attuner.json', {"variants": {"": {"model": f"{M}:block/resonance_attuner"}}})   # one block (walkthrough, 23 Dec)
 w(f'{A}/blockstates/resonance_cell.json', {"multipart": [{"apply": {"model": f"{M}:block/resonance_cell"}}] +
                                            [{"when": {"level": str(n)}, "apply": {"model": f"{M}:block/resonance_cell_level_{n}"}} for n in range(1, 9)]})
 w(f'{A}/blockstates/raw_resonance.json', {"variants": {"": {"model": f"{M}:block/raw_resonance"}}})
@@ -156,9 +154,7 @@ def merged(item, parts):   # an item model made of block models' elements, so th
         m = json.load(open(f'{A}/models/block/{p}.json')); els += m["elements"]; tex.update(m["textures"])
     w(f'{A}/models/item/{item}.json', {"parent": "minecraft:block/block", "textures": tex, "elements": els, "display": BLOCK_DISPLAY})
 merged('resonance_extractor', ['resonance_extractor', 'resonance_extractor_level_3'])
-merged('resonance_attuner', ['resonance_attuner_basin'])
-merged('resonance_attuner_column', ['resonance_attuner_column', 'resonance_attuner_ring'])
-merged('resonance_attuner_crown', ['resonance_attuner_crown', 'resonance_attuner_crystal'])
+merged('resonance_attuner', ['resonance_attuner', 'resonance_attuner_ring', 'resonance_attuner_crystal'])
 w(f'{A}/models/item/resonance_cell.json', {"parent": f"{M}:block/resonance_cell", "display": BLOCK_DISPLAY})
 w(f'{A}/models/item/raw_resonance_bucket.json', {"parent": "minecraft:item/generated", "textures": {"layer0": f"{M}:item/raw_resonance_bucket"}})
 
@@ -167,7 +163,6 @@ def keep(name, ops):   # the block drops itself with what it held
             "entries": [{"type": "minecraft:item", "name": f"{M}:{name}", "functions": [{"function": "minecraft:copy_nbt", "source": "block_entity",
             "ops": [{"source": o, "target": f"BlockEntityTag.{o}", "op": "replace"} for o in ops]}]}]}]}
 w(f'{D}/{M}/loot_tables/blocks/resonance_extractor.json', keep('resonance_extractor', ["Tank"]))
-for n in ('resonance_attuner_column', 'resonance_attuner_crown'): w(f'{D}/{M}/loot_tables/blocks/{n}.json', table([{"type": "minecraft:item", "name": f"{M}:{n}"}]))
 w(f'{D}/{M}/loot_tables/blocks/resonance_attuner.json', keep('resonance_attuner', ["Tank", "Buffer"]))
 w(f'{D}/{M}/loot_tables/blocks/resonance_cell.json', keep('resonance_cell', ["Resonance"]))
 
@@ -176,18 +171,13 @@ I = lambda i: {"item": i}
 w(f'{D}/{M}/recipes/resonance_extractor.json', {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["B B", "GSG", "PPP"],
   "key": {"B": I(f"{M}:emberbrass_ingot"), "G": I("minecraft:glass"), "S": I(f"{M}:resonance_shard"), "P": I(f"{M}:iron_plate")},
   "result": {"item": f"{M}:resonance_extractor"}})                                   # the fork's tines, the glass belly, the iron drum
-w(f'{D}/{M}/recipes/resonance_attuner.json', {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["P P", "P P", "BPB"],
-  "key": {"P": I(f"{M}:iron_plate"), "B": I(f"{M}:emberbrass_ingot")}, "result": {"item": f"{M}:resonance_attuner"}})   # an iron tub on brass feet
-w(f'{D}/{M}/recipes/resonance_attuner_column.json', {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" G ", "BGB", " G "],
-  "key": {"G": I("minecraft:glass"), "B": I(f"{M}:emberbrass_ingot")}, "result": {"item": f"{M}:resonance_attuner_column"}})   # a glass column in a brass ring
-w(f'{D}/{M}/recipes/resonance_attuner_crown.json', {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["B B", " R ", "PBP"],
-  "key": {"B": I(f"{M}:emberbrass_ingot"), "R": I(f"{M}:resonance_block"), "P": I(f"{M}:iron_plate")},
-  "result": {"item": f"{M}:resonance_attuner_crown"}})                             # brass prongs round a crystal
+w(f'{D}/{M}/recipes/resonance_attuner.json', {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["BRB", "PGP", "PPP"],
+  "key": {"B": I(f"{M}:emberbrass_ingot"), "R": I(f"{M}:resonance_block"), "G": I("minecraft:glass"), "P": I(f"{M}:iron_plate")},
+  "result": {"item": f"{M}:resonance_attuner"}})                                   # brass prongs round a crystal, the glass neck, the iron tub
 w(f'{D}/{M}/recipes/resonance_cell.json', {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["PBP", "GSG", "PBP"],
   "key": {"P": I(f"{M}:iron_plate"), "B": I(f"{M}:emberbrass_ingot"), "G": I("minecraft:glass"), "S": I(f"{M}:resonance_shard")},
   "result": {"item": f"{M}:resonance_cell"}})
-tag('minecraft/tags/blocks/mineable/pickaxe', [f"{M}:resonance_extractor", f"{M}:resonance_attuner", f"{M}:resonance_attuner_column",
-                                                f"{M}:resonance_attuner_crown", f"{M}:resonance_cell"])
+tag('minecraft/tags/blocks/mineable/pickaxe', [f"{M}:resonance_extractor", f"{M}:resonance_attuner", f"{M}:resonance_cell"])
 w(f'{D}/forge/tags/fluids/raw_resonance.json', {"replace": False, "values": [f"{M}:raw_resonance", f"{M}:flowing_raw_resonance"]})
 
 LANG10 = {
@@ -199,11 +189,7 @@ LANG10 = {
   "block.aof_industry.resonance_extractor.no_crystals": "No crystals with energy left within reach: %2$s / %3$s mB",
   "block.aof_industry.resonance_extractor.full": "Full: %2$s / %3$s mB. Take it with a bucket, or break it to carry it home",
   "block.aof_industry.resonance_attuner": "Resonance Attuner",
-  "block.aof_industry.resonance_attuner_column": "Attuner Column",
-  "block.aof_industry.resonance_attuner_crown": "Attuner Crown",
   "block.aof_industry.resonance_attuner.status": "Raw Resonance %1$s / %2$s mB, %3$s Resonance waiting, %4$s",
-  "block.aof_industry.resonance_attuner.unbuilt": "Needs an Attuner Column on top and an Attuner Crown on that. Raw Resonance %1$s / %2$s mB",
-  "block.aof_industry.resonance_attuner.no_basin": "Stack this on a Resonance Attuner: Attuner, then Column, then Crown",
   "block.aof_industry.resonance_attuner.no_cell": "no Cell with room in reach",
   "block.aof_industry.resonance_attuner.to_cell": "sending to a Cell",
   "block.aof_industry.resonance_cell": "Resonance Cell",

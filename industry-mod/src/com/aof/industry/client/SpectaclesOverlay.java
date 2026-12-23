@@ -1,8 +1,6 @@
 package com.aof.industry.client;
 
 import com.aof.industry.Net;
-import com.aof.industry.arm.TransferArmBlock;
-import com.aof.industry.arm.TransferArmBlockEntity;
 import com.aof.industry.conveyor.ConveyorBlock;
 import com.aof.industry.conveyor.ConveyorBlockEntity;
 import com.aof.industry.resonance.SpectaclesItem;
@@ -32,22 +30,19 @@ import java.util.List;
 import java.util.OptionalDouble;
 
 /**
- * What the Inspector's Spectacles show while worn: a faint violet outline, through walls, on every storage block an Assembler
- * near you reaches (gold on the Assembler and the machines it uses); small arrows over belts and Transfer Arms showing which
- * way items go; and beside the crosshair, a few plain lines on the machine or Budding Resonance you look at. Fades in and out.
+ * What the Inspector's Spectacles show while worn (walkthrough, 23 Dec): the Resonance crystals around you glowing through stone, each
+ * with how much it holds (Budding Resonance in green); a faint violet outline on every storage block an Assembler near you reaches
+ * (gold on the Assembler and the machines it uses); and small arrows over belts showing which way items go. Fades in and out.
  */
 public final class SpectaclesOverlay {
     private SpectaclesOverlay() {}
 
-    private static final int VIOLET = 0xB58CFF, GOLD = 0xE8C060, ARROW = 0x9FE6F2, FADE = 10;
+    private static final int VIOLET = 0xB58CFF, GOLD = 0xE8C060, ARROW = 0x9FE6F2, CRYSTAL = 0xD7B4FF, BUDDING = 0x8CF0A0, DARK = 0x6E6480, FADE = 10;
     private static List<BlockPos> storage = List.of(), machines = List.of();
-    private static BlockPos looking, readFor;
-    private static List<Component> lines = List.of();
-    private static int askAge;
+    private static List<com.aof.industry.resonance.Spectacles.Crystal> crystals = List.of();
     private static float shown, shownPrev;
 
-    public static void view(List<BlockPos> s, List<BlockPos> m) { storage = s; machines = m; }
-    public static void say(BlockPos pos, List<Component> l) { if (pos.equals(looking)) { readFor = pos; lines = l; } }
+    public static void view(List<BlockPos> s, List<BlockPos> m, List<com.aof.industry.resonance.Spectacles.Crystal> c) { storage = s; machines = m; crystals = c; }
 
     public static void tick(TickEvent.ClientTickEvent e) {
         if (e.phase != TickEvent.Phase.END) return;
@@ -55,19 +50,7 @@ public final class SpectaclesOverlay {
         boolean on = mc.player != null && mc.level != null && SpectaclesItem.worn(mc.player);
         shownPrev = shown;
         shown = Math.max(0, Math.min(1, shown + (on ? 1f : -1f) / FADE));
-        if (!on) { storage = List.of(); machines = List.of(); looking = null; lines = List.of(); return; }
-        BlockPos now = mc.hitResult instanceof BlockHitResult bh && bh.getType() == HitResult.Type.BLOCK ? bh.getBlockPos().immutable() : null;
-        if (now == null) { looking = null; lines = List.of(); return; }
-        if (!now.equals(looking)) { looking = now; lines = List.of(); askAge = 99; }
-        if (++askAge >= 10) { askAge = 0; Net.toServer(new Net.SpectaclesAsk(now)); }   // twice a second, so readouts stay live
-    }
-
-    /** The readout, just right of the crosshair. */
-    public static void hud(ForgeGui gui, GuiGraphics g, float pt, int w, int h) {
-        Minecraft mc = Minecraft.getInstance();
-        if (shown <= 0 || lines.isEmpty() || looking == null || !looking.equals(readFor) || mc.options.hideGui) return;
-        int a = Math.round(255 * shown), y = h / 2 - lines.size() * 5;
-        for (Component c : lines) { g.drawString(mc.font, c, w / 2 + 12, y, (a << 24) | 0xE6EEFF, true); y += 10; }
+        if (!on) { storage = List.of(); machines = List.of(); crystals = List.of(); }
     }
 
     public static void render(RenderLevelStageEvent e) {
@@ -87,9 +70,26 @@ public final class SpectaclesOverlay {
         VertexConsumer xray = buf.getBuffer(Xray.LINES);
         for (BlockPos p : storage) box(xray, m, n, p, 0.03, VIOLET, alpha * breathe);
         for (BlockPos p : machines) box(xray, m, n, p, 0.05, GOLD, alpha * breathe);
+        // the crystals: a small outline round each, brighter the more it holds
+        for (var c : crystals) box(xray, m, n, c.pos(), -0.25, c.budding() ? BUDDING : c.holds() > 0 ? CRYSTAL : DARK, alpha * (0.6f + 0.4f * breathe));
         buf.endBatch(Xray.LINES);
+        // and what each holds, written over it, through walls (the nearest 24)
+        var font = mc.font; int shownLabels = 0;
+        for (var c : crystals) {
+            if (shownLabels++ >= 24) break;
+            Component label = c.budding() ? Component.translatable("spectacles.aof_industry.budding")
+                    : c.holds() > 0 ? Component.translatable("spectacles.aof_industry.holds", com.aof.industry.power.PowerReading.number(c.holds())) : Component.translatable("spectacles.aof_industry.drained");
+            ps.pushPose();
+            ps.translate(c.pos().getX() + .5, c.pos().getY() + 1.05, c.pos().getZ() + .5);
+            ps.mulPose(e.getCamera().rotation()); ps.scale(-0.02f, -0.02f, 0.02f);
+            int a = Math.round(220 * alpha);
+            font.drawInBatch(label, -font.width(label) / 2f, 0, (a << 24) | (c.budding() ? BUDDING : c.holds() > 0 ? 0xF0E6FF : DARK), false, ps.last().pose(), buf,
+                    net.minecraft.client.gui.Font.DisplayMode.SEE_THROUGH, 0, net.minecraft.client.renderer.LightTexture.FULL_BRIGHT);
+            ps.popPose();
+        }
+        buf.endBatch();
 
-        // which way items go, over belts and arms close by
+        // which way items go, over belts close by
         VertexConsumer vc = buf.getBuffer(RenderType.lines());
         BlockPos at = mc.player.blockPosition();
         for (int cx = (at.getX() >> 4) - 1; cx <= (at.getX() >> 4) + 1; cx++) for (int cz = (at.getZ() >> 4) - 1; cz <= (at.getZ() >> 4) + 1; cz++) {
@@ -99,7 +99,6 @@ public final class SpectaclesOverlay {
                 BlockPos p = be.getBlockPos();
                 if (!p.closerThan(at, 12)) continue;
                 if (be instanceof ConveyorBlockEntity) arrow(vc, m, n, p, 0.45, be.getBlockState().getValue(ConveyorBlock.FACING), alpha);
-                else if (be instanceof TransferArmBlockEntity) arrow(vc, m, n, p, 1.15, be.getBlockState().getValue(TransferArmBlock.FACING), alpha);
             }
         }
         ps.popPose();

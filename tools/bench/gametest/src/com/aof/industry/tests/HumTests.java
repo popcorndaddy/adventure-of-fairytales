@@ -19,42 +19,41 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 
-/** Chapter 10 (redesigned with the owner, 22 Dec): the Extractor drains crystals and the geode dies, the whole Attuner fills Cells, Cells stack and keep their charge. */
+/** Chapter 10 (redesigned with the owner, 22 Dec): the Extractor drains crystals (walkthrough, 23 Dec: Budding Resonance regrows them, the rest stay dark), the one-block Attuner fills Cells, Cells stack and keep their charge. */
 public final class HumTests {
     private HumTests() {}
     private static void is(boolean ok, String what) { if (!ok) throw new GameTestAssertException(what); }
 
     @InGame(ticks = 760)
-    public static void extractorDrawsCrystalsDarkAndTheGeodeDies(GameTestHelper h) {
-        BlockPos at = new BlockPos(2, 1, 2), budA = new BlockPos(4, 1, 2), budB = new BlockPos(2, 1, 4);
-        h.setBlock(budA, Registry.BUDDING_RESONANCE.get()); h.setBlock(budB, Registry.BUDDING_RESONANCE.get());
+    public static void extractorDrawsCrystalsDarkAndOnlyBuddingRegrows(GameTestHelper h) {
+        BlockPos at = new BlockPos(2, 1, 2), budA = new BlockPos(4, 1, 2), budB = new BlockPos(2, 1, 4), plain = new BlockPos(0, 1, 2);
+        h.setBlock(budA, Registry.BUDDING_RESONANCE.get()); h.setBlock(budB, Registry.BUDDING_RESONANCE.get()); h.setBlock(plain, Registry.RESONANCE_BLOCK.get());
+        h.setBlock(plain.above(), Registry.RESONANCE_SLIVER.get().defaultBlockState().setValue(AmethystClusterBlock.FACING, Direction.UP));
         h.setBlock(budA.above(), Registry.RESONANCE_SLIVER.get().defaultBlockState().setValue(AmethystClusterBlock.FACING, Direction.UP));    // holds 250
         h.setBlock(budB.above(), Registry.RESONANCE_CLUSTER.get().defaultBlockState().setValue(AmethystClusterBlock.FACING, Direction.UP));   // holds 1500
         h.setBlock(at, Registry.RESONANCE_EXTRACTOR.get().defaultBlockState().setValue(ExtractorBlock.FACING, Direction.NORTH));
         var e = (ExtractorBlockEntity) h.getBlockEntity(at);
-        h.runAfterDelay(20, () -> is(e.state() == ExtractorBlockEntity.State.DRAWING && e.drawing() == 2, "draws from both, no fuel: " + e.state() + " " + e.drawing()));
+        h.runAfterDelay(20, () -> is(e.state() == ExtractorBlockEntity.State.DRAWING && e.drawing() == 3, "draws from all three, no fuel: " + e.state() + " " + e.drawing()));
         h.runAfterDelay(300, () -> is(h.getBlockState(budA.above()).getValue(ResonanceCrystalBlock.Drainable.DRAIN) == 1, "the sliver dims at half"));
         h.runAfterDelay(740, () -> {
             int mb = e.tank().getFluidAmount();
-            is(h.getBlockState(budA.above()).getValue(ResonanceCrystalBlock.Drainable.DRAIN) == 2, "the sliver is dark");
-            is(h.getBlockState(budA).is(Registry.RESONANCE_BLOCK.get()), "its Budding Resonance stopped growing");
+            is(!(h.getBlockState(budA.above()).getBlock() instanceof ResonanceCrystalBlock.Drainable d && h.getBlockState(budA.above()).getValue(ResonanceCrystalBlock.Drainable.DRAIN) == 2), "a drained crystal on Budding Resonance crumbles, so a new one can grow");
+            is(h.getBlockState(budA).is(Registry.BUDDING_RESONANCE.get()), "Budding Resonance never dies (walkthrough, 23 Dec)");
+            is(h.getBlockState(plain.above()).getValue(ResonanceCrystalBlock.Drainable.DRAIN) == 2, "a crystal on a plain block stays dark for good");
             is(h.getBlockState(budB).is(Registry.BUDDING_RESONANCE.get()), "the cluster's root still grows");
             is(h.getBlockState(budB.above()).getValue(ResonanceCrystalBlock.Drainable.DRAIN) == 0, "the cluster isn't half gone yet");
-            is(mb >= 590 && mb <= 625, "250 from the sliver and ~370 from the cluster at 0.5 mB a tick: " + mb);
+            is(mb >= 840 && mb <= 875, "250 from each sliver and ~370 from the cluster at 0.5 mB a tick: " + mb);
             h.succeed();
         });
     }
 
     @InGame(ticks = 640)
-    public static void attunerWorksOnlyWholeAndFillsTheCellsBottomFirst(GameTestHelper h) {
+    public static void attunerFillsTheCellsBottomFirst(GameTestHelper h) {
         BlockPos at = new BlockPos(1, 1, 1), low = new BlockPos(4, 1, 1), high = new BlockPos(4, 2, 1);
         h.setBlock(at, Registry.RESONANCE_ATTUNER.get()); h.setBlock(low, Registry.RESONANCE_CELL.get()); h.setBlock(high, Registry.RESONANCE_CELL.get());
         var a = (AttunerBlockEntity) h.getBlockEntity(at);
         a.getCapability(ForgeCapabilities.FLUID_HANDLER).ifPresent(f -> f.fill(new FluidStack(RawResonance.STILL_FLUID.get(), 1000), IFluidHandler.FluidAction.EXECUTE));
-        h.runAfterDelay(30, () -> {
-            is(a.tank().getFluidAmount() == 1000 && a.buffer() == 0, "the Basin alone does nothing");
-            h.setBlock(at.above(), Registry.RESONANCE_ATTUNER_COLUMN.get()); h.setBlock(at.above(2), Registry.RESONANCE_ATTUNER_CROWN.get());
-        });
+        h.runAfterDelay(30, () -> is(a.tank().getFluidAmount() < 1000, "one block works by itself (walkthrough, 23 Dec)"));
         h.runAfterDelay(620, () -> {
             var b = (CellBlockEntity) h.getBlockEntity(low); var t = (CellBlockEntity) h.getBlockEntity(high);
             long total = b.stored() + t.stored() + a.buffer();

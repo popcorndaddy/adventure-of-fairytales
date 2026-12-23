@@ -18,7 +18,7 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.IntValue ANVIL_POINTS;
     public static final ForgeConfigSpec.IntValue ARM_CARRY;
     public static final ForgeConfigSpec.BooleanValue POCKETS;
-    public static final ForgeConfigSpec.IntValue POCKET_RARITY, COMPASS_REACH, SPECTACLES_RANGE;
+    public static final ForgeConfigSpec.IntValue POCKET_RARITY, COMPASS_REACH, SPECTACLES_RANGE, SPECTACLES_CRYSTALS;
     public static final ForgeConfigSpec.DoubleValue ECHO_BLOOM_CHANCE, RESONANCE_GROWTH;
     public static final ForgeConfigSpec.DoubleValue EXTRACTOR_DRAW;
     public static final ForgeConfigSpec.IntValue KINDLING_PER_TICK, KINDLING_REACH, REACH_RANGE, RITUAL_CELL_REACH;
@@ -26,7 +26,6 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.BooleanValue CORE_EMPTIES_CONTAINERS;
     public static final ForgeConfigSpec.LongValue GEM_ROUGH, GEM_CUT, GEM_POLISHED, GEM_RADIANT;
     public static final ForgeConfigSpec.IntValue EXTRACTOR_REACH, EXTRACTOR_MOST, SLIVER_MB, BLOOM_MB, CLUSTER_MB, ATTUNE_RATE, RESONANCE_PER_MB, CELL_CAPACITY, STREAM_REACH;
-    public static final ForgeConfigSpec.BooleanValue GEODES_REGROW;
     public static final ForgeConfigSpec.BooleanValue ANVIL_BEAT;
     public static final ForgeConfigSpec.IntValue QUARRY_MOST_SIZE, QUARRY_MOST_TUNNEL, QUARRY_RESONANCE, QUARRY_CELL_REACH, TANK_COPPER, TANK_EMBERBRASS, TANK_MOONSILVER, WISDOM_RANGE;
     public static final ForgeConfigSpec.BooleanValue QUARRY_PICK_WEAR;
@@ -106,6 +105,8 @@ public final class ServerConfig {
                 .defineInRange("compassReach", 6, 1, 16);
         SPECTACLES_RANGE = b.comment("How many blocks away the Inspector's Spectacles outline what an Assembler reaches.")
                 .defineInRange("spectaclesRange", 16, 4, 64);
+        SPECTACLES_CRYSTALS = b.comment("How many blocks away the Inspector's Spectacles show Resonance crystals through stone, with what each holds.")
+                .defineInRange("spectaclesCrystalRange", 16, 4, 48);
         EXTRACTOR_REACH = b.comment("How many blocks away the Resonance Extractor draws from crystals.").defineInRange("extractorReach", 6, 2, 12);
         EXTRACTOR_DRAW = b.comment("mB of Raw Resonance the Extractor draws from each crystal every tick (20 ticks = 1 second).")
                 .defineInRange("extractorDraw", 0.5, 0.01, 100.0);
@@ -113,8 +114,6 @@ public final class ServerConfig {
         SLIVER_MB = b.comment("mB of Raw Resonance a Resonance Sliver holds.").defineInRange("sliverHolds", 250, 0, 100000);
         BLOOM_MB = b.comment("mB of Raw Resonance a Resonance Bloom holds.").defineInRange("bloomHolds", 600, 0, 100000);
         CLUSTER_MB = b.comment("mB of Raw Resonance a Resonance Cluster holds.").defineInRange("clusterHolds", 1500, 0, 100000);
-        GEODES_REGROW = b.comment("When a crystal is drained dark, its Budding Resonance keeps growing new crystals (false: the geode dies, so",
-                "players go looking for new ones; owner's choice, 22 Dec).").define("drainedGeodesRegrow", false);
         ATTUNE_RATE = b.comment("Resonance the Attuner makes each tick (20 ticks = 1 second).").defineInRange("attuneRate", 50, 1, 10000);
         RESONANCE_PER_MB = b.comment("Resonance made from each mB of Raw Resonance.").defineInRange("resonancePerMb", 25, 1, 1000);
         CELL_CAPACITY = b.comment("Resonance one Resonance Cell holds.").defineInRange("cellCapacity", 50000, 1000, 10_000_000);
