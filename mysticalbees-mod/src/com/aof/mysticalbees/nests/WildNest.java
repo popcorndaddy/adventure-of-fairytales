@@ -73,6 +73,17 @@ public final class WildNest {
                     || s.is(Blocks.PACKED_ICE) || s.is(Blocks.GRAVEL) || s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.POWDER_SNOW), 2, 3, 3,
             () -> MBConfig.MOON_NEST_CHUNKS.get(), 3));
 
+    // phase 6 (approved 13 Dec, built 23 Dec): a storm-cloud nest on top of the Aether's aerclouds, only with the Aether
+    public static final Entry THUNDER = register(new NestKind("thunder_nest", "thunder_bee", "Thunder Bee",
+            NestKind.Placement.ON_GROUND, WildNest::aercloud, 2, 3, 3,
+            () -> MBConfig.THUNDER_NEST_CHUNKS.get(), 0));
+
+    /** The Aether's aerclouds (cold, blue and golden), when that mod is installed (ids checked in its 1.20.1 source). */
+    public static boolean aercloud(net.minecraft.world.level.block.state.BlockState s) {
+        var id = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(s.getBlock());
+        return id != null && id.getNamespace().equals("aether") && id.getPath().endsWith("_aercloud");
+    }
+
     /** Deeper and Darker's Otherside floor blocks, when that mod is installed (the Echo Bee lives there too). */
     public static boolean otherside(net.minecraft.world.level.block.state.BlockState s) {
         var id = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(s.getBlock());

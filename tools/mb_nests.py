@@ -50,6 +50,11 @@ NESTS = {
                   "A wild nest of Moon Bees, a little geode found high on mountain peaks and slopes, above y 120. Its "
                   "bees only come out at night. Catch its bees with a bee cage; once they're all gone, a new bee moves "
                   "in after a while."),
+    # phase 6 (approved 13 Dec): on top of the Aether's aerclouds, only with the Aether (ids from its 1.20.1 source)
+    "thunder_nest": ("thunder_bee", [{"id": f"aether:{b}", "required": False} for b in
+                                     ("skyroot_meadow", "skyroot_grove", "skyroot_woodland", "skyroot_forest")], False,
+                     "Thunder Nest", "A wild nest of Thunder Bees, built from packed storm cloud and found on top of the "
+                     "Aether's clouds. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while."),
 }
 FROST_BLOOM_BIOMES = ["minecraft:snowy_plains", "minecraft:snowy_slopes", "minecraft:ice_spikes", "minecraft:frozen_peaks",
                       "minecraft:snowy_taiga", "minecraft:grove"]
