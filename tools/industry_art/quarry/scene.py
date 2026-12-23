@@ -2,12 +2,12 @@
 from all four to a point over the middle, then down the shaft; the real pickaxes working at the bottom (one winding up, one striking,
 one carrying) and what they break riding the light up. Rendered from the real model files with zview, the ground cut away so the
 pit shows.
-    python3 scene.py <assets dir written by models.py> <out dir>"""
+    python3 scene.py <assets dir written by machine.py> <out dir>"""
 import math, os, sys, json, tempfile
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H + '/../zview'); sys.path.insert(0, H)
 import zview as Z
-from preview import Shot, corner, PICK, AXLE, scale
+from preview import Shot, corner, PICK, LENS, scale
 CUBES = tempfile.mkdtemp()
 def cube(name, tex, top=None):
     p = f'{CUBES}/{name}.json'
@@ -33,7 +33,7 @@ def scene(t=.8):
     # the four Corners, one just outside each corner of the square
     spots = [(PIT[0] - 1, 6, PIT[2] - 1), (PIT[1], 6, PIT[2] - 1), (PIT[0] - 1, 6, PIT[3]), (PIT[1], 6, PIT[3])]
     tips = [corner(sh, at=(x * 16, y * 16, z * 16), lit=True, t=t + i) for i, (x, y, z) in enumerate(spots)]
-    sh.model('quarry_controller_lit', Z.chain(Z.rot_y(90), Z.shift((PIT[0] - 2) * 16, 6 * 16, (PIT[2] - 1) * 16)))
+    sh.model('quarry_controller_lit', Z.chain(Z.shift((PIT[0] - 2) * 16, 6 * 16, (PIT[2] - 1) * 16)))
     mid = np.array([(PIT[0] + PIT[1]) / 2 * 16, 6 * 16 + 34, (PIT[2] + PIT[3]) / 2 * 16])
     order = [0, 1, 3, 2]
     for a, b in zip(order, order[1:] + order[:1]): sh.beam(tips[a], tips[b], .8, peak=170)
@@ -65,10 +65,8 @@ def wall_scene(t=.8):
     for i, (x, y) in enumerate(((HOLE[0] - 1, HOLE[2] - 1), (HOLE[1], HOLE[2] - 1), (HOLE[0] - 1, HOLE[3]), (HOLE[1], HOLE[3]))):
         at = (x * 16, y * 16, -16)                                     # on the wall's face, standing out toward you
         turn = Z.chain(rot_x(-90, 8, 8), Z.shift(0, 0, 8))             # the rig's foot against the wall, its head out
-        sh.model('quarry_corner_lit', Z.chain(turn, Z.shift(*at)))
-        hub = np.array([at[0] + 8, at[1] + 8, at[2] + 16 - AXLE + 8], float)
-        sh.model('quarry_wheel_lit', Z.chain(Z.rot_y(20 + i * 30), Z.rot_z(90, 8, 8), Z.shift(0, AXLE - 8, 0), turn, Z.shift(*at)))
-        sh.model('quarry_shard', Z.chain(scale(.38), Z.shift(hub[0] - 8, hub[1] - 8, hub[2] - 8))); sh.halo(hub, 4.5, peak=140)
+        sh.model('quarry_pillar_lit', Z.chain(turn, Z.shift(*at)))
+        hub = np.array([at[0] + 8, at[1] + 8, at[2] + 16 - LENS + 8], float); sh.halo(hub, 4, (150, 200, 255), 150)
         tips.append(hub)
     mid = np.array([(HOLE[0] + HOLE[1]) / 2 * 16, (HOLE[2] + HOLE[3]) / 2 * 16, -34.0])
     for a, b in zip([0, 1, 3, 2], [1, 3, 2, 0]): sh.beam(tips[a], tips[b], .8, peak=170)
@@ -100,7 +98,7 @@ def area_scene():
     top = G * 16
     spots = [(SQ[0] - 1, SQ[2] - 1), (SQ[1], SQ[2] - 1), (SQ[0] - 1, SQ[3]), (SQ[1], SQ[3])]
     for i, (x, z) in enumerate(spots): corner(sh, at=(x * 16, top, z * 16), lit=False, picks=0)
-    sh.model('quarry_controller', Z.chain(Z.rot_y(90), Z.shift((SQ[0] - 2) * 16, top, (SQ[2] - 1) * 16)))
+    sh.model('quarry_controller', Z.chain(Z.shift((SQ[0] - 2) * 16, top, (SQ[2] - 1) * 16)))
     x0, x1, z0, z1, y1, y0 = SQ[0] * 16, SQ[1] * 16, SQ[2] * 16, SQ[3] * 16, top, top - DEEP * 16
     import numpy as np
     from PIL import Image

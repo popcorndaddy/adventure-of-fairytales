@@ -10,7 +10,7 @@ files with zview. 20 ticks a second; a strike is 16 ticks and it takes three:
 How many strikes a block takes comes from its hardness and the pickaxe (QuarryRules.strikes): about 3 for stone with a diamond
 pickaxe, 4 for deepslate, 17 for obsidian; bedrock and other unbreakable blocks stop that column.
 The motion functions here are what the renderer uses (QuarryMotion in the mod).
-    python3 strike.py <assets dir written by models.py> <out dir>"""
+    python3 strike.py <assets dir written by machine.py> <out dir>"""
 import math, os, sys
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H + '/../zview'); sys.path.insert(0, H)
