@@ -1,0 +1,24 @@
+{
+  "type": "aof_industry:rune_ritual",
+  "centre": {
+    "item": "aof_industry:blank_sigil"
+  },
+  "pedestals": [
+    {
+      "item": "minecraft:hay_block"
+    },
+    {
+      "item": "minecraft:bone_block"
+    },
+    {
+      "item": "minecraft:golden_carrot"
+    },
+    {
+      "item": "minecraft:golden_carrot"
+    }
+  ],
+  "resonance": 8000,
+  "result": {
+    "item": "aof_industry:plenty_sigil"
+  }
+}

@@ -32,6 +32,8 @@ import net.minecraft.world.phys.Vec3;
  * offering it again within ten seconds goes ahead.
  */
 public class ReclaimerBlockEntity extends BlockEntity {
+    /** A Mending Sigil is bound to it. */
+    private boolean mended() { return level != null && com.aof.industry.rune.SigilMark.on(level, worldPosition, com.aof.industry.rune.SigilType.MENDING); }
     private ItemStack item = ItemStack.EMPTY;
     private long start = -1;
     private UUID warned; private long warnedAt;
@@ -49,7 +51,7 @@ public class ReclaimerBlockEntity extends BlockEntity {
         if (!Reclaiming.accepts(held) || Reclaiming.reclaim(held.copyWithCount(1), level.getRecipeManager(), level.registryAccess(), level.random).isEmpty()) {
             p.displayClientMessage(Component.translatable("message.aof_industry.reclaimer.nothing"), true); return;
         }
-        if (Reclaiming.worn(held) && Reclaiming.hasGems(held) && !(p.getUUID().equals(warned) && level.getGameTime() - warnedAt < 200)) {
+        if (!mended() && Reclaiming.worn(held) && Reclaiming.hasGems(held) && !(p.getUUID().equals(warned) && level.getGameTime() - warnedAt < 200)) {
             warned = p.getUUID(); warnedAt = level.getGameTime();
             p.displayClientMessage(Component.translatable("message.aof_industry.reclaimer.worn"), true);
             level.playSound(null, worldPosition, SoundEvents.NOTE_BLOCK_BASS.get(), SoundSource.BLOCKS, 0.6f, 0.7f);
@@ -83,7 +85,7 @@ public class ReclaimerBlockEntity extends BlockEntity {
         l.addParticle(ParticleTypes.WITCH, w.x + (l.random.nextDouble() - .5) * .15, w.y, w.z + (l.random.nextDouble() - .5) * .15, 0, 0.01, 0);
     }
     private void breakIt(ServerLevel sl, Vec3 on) {
-        Reclaiming.Result r = Reclaiming.reclaim(item, sl.getRecipeManager(), sl.registryAccess(), sl.random);
+        Reclaiming.Result r = Reclaiming.reclaim(item, sl.getRecipeManager(), sl.registryAccess(), sl.random, mended());
         sl.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, item), on.x, on.y, on.z, 18, 0.12, 0.05, 0.12, 0.12);
         sl.playSound(null, worldPosition, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.45f, 1.25f);
         sl.playSound(null, worldPosition, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.9f, 0.9f);

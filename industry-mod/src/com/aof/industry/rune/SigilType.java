@@ -2,15 +2,20 @@ package com.aof.industry.rune;
 
 import java.util.Locale;
 
-/** The sigils (owner, 22 Dec: each changes how a workshop runs, not just how fast; Ward and Quiet were cut). Kindling and Reach go
- *  on machines; the Wisdom Sigil (the Glean sigil, renamed and moved to tanks, owner 23 Dec) goes on a tank. */
+/** The sigils (owner, 22 Dec: each changes how a workshop runs, not just how fast). Walkthrough, 23 Dec: Reach was cut (the Rune Core
+ *  does its job a chapter later); Gathering, Plenty and Mending were added. Kindling goes on an Ember Generator or Hearth Smelter; Plenty
+ *  on a Crusher, Sifter or Mixing Vat; Wisdom on a tank; Gathering on a chest or other storage; Mending on a Reclaimer. */
 public enum SigilType {
-    /** Runs the machine on Resonance from Cells nearby instead of fuel; on an Ember Boiler, the whole heat network. */
+    /** Runs the machine on Resonance from Cells nearby instead of fuel; on an Ember Generator, the whole heat network. */
     KINDLING(0xFFC46B),
-    /** The machine fetches its own ingredients (and fuel) from storage within 8 blocks; they float across to it. */
-    REACH(0x9FD4F5),
     /** On a tank: draws the experience from machines' work, the Quarry and loose orbs nearby into the tank as liquid experience. */
-    WISDOM(0xB8F06A);
+    WISDOM(0xB8F06A),
+    /** On a chest or other storage: pulls loose items within 8 blocks into it. */
+    GATHERING(0xFFE29A),
+    /** On a Crusher, Sifter or Mixing Vat: a small chance of one more of what it makes, paid in Resonance each time. */
+    PLENTY(0xFFF2A8),
+    /** On a Reclaimer: worn gear comes apart as if it were new, and its gems keep their rarity. */
+    MENDING(0xFFC2D8);
 
     public final int colour;
     SigilType(int colour) { this.colour = colour; }

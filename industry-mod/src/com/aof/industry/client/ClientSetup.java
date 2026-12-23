@@ -39,6 +39,7 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(Registry.RECLAIMER_BE.get(), ReclaimerRenderer::new);
             e.registerBlockEntityRenderer(Registry.MIXING_VAT_BE.get(), MixingVatRenderer::new);
             e.registerEntityRenderer(Registry.CHEST_FILTER.get(), ChestFilterRenderer::new);
+            e.registerEntityRenderer(Registry.SIGIL_MARK.get(), SigilMarkRenderer::new);
             e.registerBlockEntityRenderer(Registry.ALLOY_CRUCIBLE_BE.get(), CrucibleRenderer::new);
             e.registerBlockEntityRenderer(Registry.CRUSHER_BE.get(), OreRenderers.Crusher::new);
             e.registerBlockEntityRenderer(Registry.SIFTER_BE.get(), OreRenderers.Sifter::new);

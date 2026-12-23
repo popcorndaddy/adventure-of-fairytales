@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 
 /** Chapter 11: the ritual makes Runesteel from Cells' Resonance; Kindling burns Resonance instead of coal; a tank with a Wisdom Sigil takes a machine's experience;
- *  Reach brings a smelter its ore from a chest; slots and the one-of-each rule hold. */
+ *  Gathering, Plenty and Mending (walkthrough, 23 Dec); slots and the one-of-each rule hold. */
 public final class RuneTests {
     private RuneTests() {}
     private static void is(boolean ok, String what) { if (!ok) throw new GameTestAssertException(what); }
@@ -55,7 +55,7 @@ public final class RuneTests {
         var c = (CellBlockEntity) h.getBlockEntity(cell); c.insert(10000, false);
         var m = (HearthSmelterBlockEntity) h.getBlockEntity(at);
         is(m.bindSigil(SigilType.KINDLING, Direction.NORTH) == null, "Kindling binds");
-        is(m.bindSigil(SigilType.REACH, Direction.EAST) != null, "a base smelter has room for one sigil");
+        is(m.bindSigil(SigilType.PLENTY, Direction.EAST) != null, "Plenty doesn't go on a smelter");
         is(m.bindSigil(SigilType.KINDLING, Direction.EAST) != null, "only one of each");
         m.unbindSigil(Direction.NORTH);
         is(m.sigils().isEmpty(), "it comes off");
@@ -87,19 +87,46 @@ public final class RuneTests {
         h.succeed();
     }
 
+    /** Walkthrough, 23 Dec: a Gathering Sigil on a chest pulls loose items nearby into it. */
+    @InGame(ticks = 60)
+    public static void gatheringPullsLooseItemsIntoAChest(GameTestHelper h) {
+        BlockPos chest = new BlockPos(1, 1, 1); h.setBlock(chest, Blocks.CHEST);
+        is(com.aof.industry.rune.SigilMark.bind(SigilType.GATHERING, h.getLevel(), h.absolutePos(chest), Direction.NORTH) == null, "Gathering binds on a chest");
+        is(com.aof.industry.rune.SigilMark.bind(SigilType.GATHERING, h.getLevel(), h.absolutePos(chest), Direction.EAST) != null, "only one");
+        var e = h.spawnItem(Items.APPLE, 5.5f, 2f, 4.5f); e.setNoPickUpDelay();
+        h.runAfterDelay(40, () -> { is(((ChestBlockEntity) h.getBlockEntity(chest)).countItem(Items.APPLE) == 1, "the apple should be pulled in"); h.succeed(); });
+    }
+
+    /** Walkthrough, 23 Dec: a Plenty Sigil on a Crusher gives one more now and then, paid in Resonance (here every time). */
     @InGame(ticks = 200)
-    public static void reachBringsTheSmelterItsOreAndFuel(GameTestHelper h) {
-        BlockPos at = new BlockPos(1, 1, 1), chest = new BlockPos(5, 1, 1);
-        h.setBlock(at, Registry.HEARTH_SMELTER.get()); h.setBlock(chest, Blocks.CHEST);
-        var box = (ChestBlockEntity) h.getBlockEntity(chest);
-        box.setItem(0, new ItemStack(Items.DIRT, 10)); box.setItem(1, new ItemStack(Items.RAW_GOLD, 20)); box.setItem(2, new ItemStack(Items.COAL, 4));
-        var s = (HearthSmelterBlockEntity) h.getBlockEntity(at);
-        is(s.bindSigil(SigilType.REACH, Direction.UP) == null, "Reach binds");
+    public static void plentyGivesOneMore(GameTestHelper h) {
+        BlockPos at = new BlockPos(1, 1, 1), cell = new BlockPos(4, 1, 1);
+        h.setBlock(at, Registry.CRUSHER.get()); h.setBlock(cell, Registry.RESONANCE_CELL.get()); OreTests.generator(h, at.south());
+        var c = (CellBlockEntity) h.getBlockEntity(cell); c.insert(10000, false);
+        var m = (MachineBlockEntity) h.getBlockEntity(at); m.setItem(0, new ItemStack(Items.BONE, 2));
+        is(m.bindSigil(SigilType.PLENTY, Direction.NORTH) == null, "Plenty binds on a Crusher");
+        double was = com.aof.industry.ServerConfig.PLENTY_CHANCE.get(); com.aof.industry.ServerConfig.PLENTY_CHANCE.set(1.0);
         h.runAfterDelay(180, () -> {
-            is(box.getItem(0).getCount() == 10, "it leaves the dirt alone (the smelter can't cook it)");
-            is(box.getItem(1).getCount() < 20, "it took raw gold: " + box.getItem(1));
-            is(box.getItem(2).getCount() < 4 || s.isBurning(), "it took coal for the fire");
+            com.aof.industry.ServerConfig.PLENTY_CHANCE.set(was);
+            int meal = 0; for (var e : h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(h.absolutePos(at)).inflate(3))) if (e.getItem().is(Items.BONE_MEAL)) meal += e.getItem().getCount();
+            meal += m.countItem(Items.BONE_MEAL);
+            is(meal == 12, "2 bones make 10 bone meal, and 1 more each with Plenty: " + meal);
+            is(c.stored() < 10000, "the Cell paid: " + c.stored());
             h.succeed();
         });
+    }
+
+    /** Walkthrough, 23 Dec: with a Mending Sigil on the Reclaimer, worn gear comes apart as if new. */
+    @InGame(ticks = 20)
+    public static void mendingTreatsWornGearAsNew(GameTestHelper h) {
+        ItemStack sword = new ItemStack(Items.IRON_SWORD); sword.setDamageValue(sword.getMaxDamage() - 5);
+        var rm = h.getLevel().getRecipeManager(); var ra = h.getLevel().registryAccess();
+        int worn = 0, mended = 0;
+        for (int i = 0; i < 40; i++) {
+            for (var s : com.aof.industry.reclaim.Reclaiming.reclaim(sword, rm, ra, h.getLevel().random, false).items()) if (s.is(Items.IRON_INGOT) || s.is(Items.IRON_NUGGET)) worn += s.getCount();
+            for (var s : com.aof.industry.reclaim.Reclaiming.reclaim(sword, rm, ra, h.getLevel().random, true).items()) if (s.is(Items.IRON_INGOT) || s.is(Items.IRON_NUGGET)) mended += s.getCount();
+        }
+        is(mended > worn, "mended gives back more: " + mended + " against " + worn);
+        h.succeed();
     }
 }

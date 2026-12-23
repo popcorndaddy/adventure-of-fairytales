@@ -514,6 +514,10 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
     @javax.annotation.Nullable public net.minecraft.network.chat.Component bindSigil(com.aof.industry.rune.SigilType t, Direction face) {
         if (hasSigil(t)) return net.minecraft.network.chat.Component.translatable("machine.aof_industry.sigil.already");
         if (t == com.aof.industry.rune.SigilType.WISDOM) return net.minecraft.network.chat.Component.translatable("machine.aof_industry.sigil.on_tank");
+        if (t == com.aof.industry.rune.SigilType.GATHERING || t == com.aof.industry.rune.SigilType.MENDING)
+            return net.minecraft.network.chat.Component.translatable("machine.aof_industry.sigil.wrong_block." + t.id());
+        if (t == com.aof.industry.rune.SigilType.PLENTY && !(this instanceof com.aof.industry.ore.OreMachineBlockEntity))
+            return net.minecraft.network.chat.Component.translatable("machine.aof_industry.sigil.wrong_block.plenty");
         if (sigils.size() >= sigilSlots()) return net.minecraft.network.chat.Component.translatable("machine.aof_industry.sigil.full", sigilSlots());
         if (t == com.aof.industry.rune.SigilType.KINDLING && fuelSlot() < 0)
             return net.minecraft.network.chat.Component.translatable("machine.aof_industry.sigil.no_fire");

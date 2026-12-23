@@ -361,6 +361,7 @@ public class MixingVatBlockEntity extends BlockEntity {
             if (o.chance() < 1 && level.random.nextFloat() >= o.chance()) continue;
             if (!j.container().isEmpty()) { if (servings == 0) { meal = o.stack().copyWithCount(1); mealContainer = j.container().copy(); } servings += o.stack().getCount(); continue; }
             ItemStack s = o.stack().copy();
+            if (com.aof.industry.rune.SigilMark.on(level, worldPosition, com.aof.industry.rune.SigilType.PLENTY) && com.aof.industry.rune.Sigils.plenty(level, worldPosition)) s.grow(1);   // a Plenty Sigil
             for (int i = 0; i < OUTPUTS && !s.isEmpty(); i++) s = outputs.insertItem(i, s, false);
         }
         if (!j.fluidOut().isEmpty()) tank.fill(new FluidStack(j.fluidOut(), j.fluidOut().getAmount() * runs), IFluidHandler.FluidAction.EXECUTE);

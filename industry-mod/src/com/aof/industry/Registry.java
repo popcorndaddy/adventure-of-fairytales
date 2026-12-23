@@ -235,7 +235,7 @@ public final class Registry {
     public static final RegistryObject<BlockEntityType<com.aof.industry.resonance.CellBlockEntity>> RESONANCE_CELL_BE = BLOCK_ENTITIES.register("resonance_cell",
             () -> BlockEntityType.Builder.of(com.aof.industry.resonance.CellBlockEntity::new, RESONANCE_CELL.get()).build(null));
 
-    // ---- Stage III, Ch 11: runes and sigils (owner approved 22 Dec: Kindling, Reach and Glean; Glean became the Wisdom Sigil, for tanks, 23 Dec) ----
+    // ---- Stage III, Ch 11: runes and sigils (owner approved 22 Dec; walkthrough 23 Dec: Reach cut; Gathering, Plenty and Mending added) ----
     private static BlockBehaviour.Properties runeStone() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).strength(3.5f, 9.0f).sound(SoundType.DEEPSLATE_BRICKS).requiresCorrectToolForDrops().noOcclusion().lightLevel(s -> 4);
     }
@@ -249,10 +249,17 @@ public final class Registry {
     public static final RegistryObject<Item> BLANK_SIGIL = ITEMS.register("blank_sigil", () -> new Item(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> KINDLING_SIGIL = ITEMS.register("kindling_sigil",
             () -> new com.aof.industry.rune.SigilItem(com.aof.industry.rune.SigilType.KINDLING, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
-    public static final RegistryObject<Item> REACH_SIGIL = ITEMS.register("reach_sigil",
-            () -> new com.aof.industry.rune.SigilItem(com.aof.industry.rune.SigilType.REACH, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
     public static final RegistryObject<Item> WISDOM_SIGIL = ITEMS.register("wisdom_sigil",
             () -> new com.aof.industry.rune.SigilItem(com.aof.industry.rune.SigilType.WISDOM, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final RegistryObject<Item> GATHERING_SIGIL = ITEMS.register("gathering_sigil",
+            () -> new com.aof.industry.rune.SigilItem(com.aof.industry.rune.SigilType.GATHERING, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final RegistryObject<Item> PLENTY_SIGIL = ITEMS.register("plenty_sigil",
+            () -> new com.aof.industry.rune.SigilItem(com.aof.industry.rune.SigilType.PLENTY, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final RegistryObject<Item> MENDING_SIGIL = ITEMS.register("mending_sigil",
+            () -> new com.aof.industry.rune.SigilItem(com.aof.industry.rune.SigilType.MENDING, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final RegistryObject<net.minecraft.world.entity.EntityType<com.aof.industry.rune.SigilMark>> SIGIL_MARK = ENTITIES.register("sigil_mark",
+            () -> net.minecraft.world.entity.EntityType.Builder.<com.aof.industry.rune.SigilMark>of(com.aof.industry.rune.SigilMark::new, net.minecraft.world.entity.MobCategory.MISC)
+                    .sized(0.6f, 0.6f).fireImmune().clientTrackingRange(10).updateInterval(Integer.MAX_VALUE).build("sigil_mark"));
 
 
     // ---- Stage III, Ch 12: the Rune Core (owner approved 22 Dec: the Armillary; pylon gems like AE2 cells) ----

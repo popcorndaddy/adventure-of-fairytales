@@ -73,6 +73,10 @@ public abstract class OreMachineBlockEntity extends MachineBlockEntity {
         progress = 0;
         ItemStack[] made = finish(items.get(IN));
         items.get(IN).shrink(1);
+        // a Plenty Sigil: now and then one more of the first result, paid in Resonance (walkthrough, 23 Dec)
+        if (!made[0].isEmpty() && hasSigil(com.aof.industry.rune.SigilType.PLENTY)
+                && (items.get(OUT).isEmpty() ? made[0].getCount() : items.get(OUT).getCount() + made[0].getCount()) < made[0].getMaxStackSize()
+                && com.aof.industry.rune.Sigils.plenty(level, worldPosition)) made[0].grow(1);
         int n = 0;
         for (int i = 0; i < outs; i++) {
             if (made[i].isEmpty()) continue;

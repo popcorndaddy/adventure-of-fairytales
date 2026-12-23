@@ -29,7 +29,7 @@ for p in ('rune_table', 'rune_table_ring'):
     m = json.load(open(f'{A}/models/block/{p}.json')); els += m["elements"]; tex.update(m["textures"])
 w(f'{A}/models/item/rune_table.json', {"parent": "minecraft:block/block", "textures": tex, "elements": els, "display": BLOCK_DISPLAY})
 w(f'{A}/models/item/rune_pedestal.json', {"parent": f"{M}:block/rune_pedestal", "display": BLOCK_DISPLAY})
-for n in ('runesteel_ingot', 'blank_sigil', 'kindling_sigil', 'reach_sigil', 'wisdom_sigil'):
+for n in ('runesteel_ingot', 'blank_sigil', 'kindling_sigil', 'wisdom_sigil', 'gathering_sigil', 'plenty_sigil', 'mending_sigil'):
     w(f'{A}/models/item/{n}.json', {"parent": "minecraft:item/generated", "textures": {"layer0": f"{M}:item/{n}"}})
 for n in ('rune_table', 'rune_pedestal'):
     w(f'{D}/{M}/loot_tables/blocks/{n}.json', {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0,
@@ -46,13 +46,17 @@ w(f'{D}/{M}/recipes/rune_pedestal.json', {"type": "minecraft:crafting_shaped", "
 
 # ---- rituals: the centre item on the table, the rest on the four pedestals, Resonance drawn from Cells nearby
 def ritual(name, centre, pedestals, resonance, result, count=1):
-    w(f'{D}/{M}/recipes/rune_ritual/{name}.json', {"type": f"{M}:rune_ritual", "centre": I(centre), "pedestals": [I(p) for p in pedestals],
+    w(f'{D}/{M}/recipes/rune_ritual/{name}.json', {"type": f"{M}:rune_ritual", "centre": I(centre), "pedestals": [p if isinstance(p, dict) else I(p) for p in pedestals],
       "resonance": resonance, "result": dict({"item": result}, **({"count": count} if count > 1 else {}))})
 ritual('runesteel_ingot', f"{M}:steel_ingot", [f"{M}:resonance_shard"] * 4, 2000, f"{M}:runesteel_ingot")
 ritual('blank_sigil', f"{M}:runesteel_ingot", [f"{M}:resonance_shard", f"{M}:resonance_shard"], 1000, f"{M}:blank_sigil", 2)
 ritual('kindling_sigil', f"{M}:blank_sigil", [f"{M}:ember_charge", f"{M}:ember_charge", "minecraft:blaze_rod", "minecraft:blaze_rod"], 5000, f"{M}:kindling_sigil")
-ritual('reach_sigil', f"{M}:blank_sigil", [f"{M}:moonsilver_wire", f"{M}:moonsilver_wire", "minecraft:ender_eye", "minecraft:ender_eye"], 5000, f"{M}:reach_sigil")
 ritual('wisdom_sigil', f"{M}:blank_sigil", ["minecraft:sculk_catalyst", "minecraft:experience_bottle", "minecraft:experience_bottle", "minecraft:lapis_block"], 5000, f"{M}:wisdom_sigil")
+# walkthrough, 23 Dec: Reach cut; Gathering, Plenty and Mending (the Mending Sigil takes an enchanted book with Mending)
+ritual('gathering_sigil', f"{M}:blank_sigil", ["minecraft:hopper", "minecraft:hopper", "minecraft:ender_pearl", "minecraft:ender_pearl"], 5000, f"{M}:gathering_sigil")
+ritual('plenty_sigil', f"{M}:blank_sigil", ["minecraft:hay_block", "minecraft:bone_block", "minecraft:golden_carrot", "minecraft:golden_carrot"], 8000, f"{M}:plenty_sigil")
+ritual('mending_sigil', f"{M}:blank_sigil", [{"type": "forge:partial_nbt", "item": "minecraft:enchanted_book", "nbt": '{StoredEnchantments:[{id:"minecraft:mending"}]}'},
+       "minecraft:diamond_block", "minecraft:echo_shard", "minecraft:echo_shard"], 20000, f"{M}:mending_sigil")
 
 LANG11 = {
   "block.aof_industry.rune_table": "Rune Table",
@@ -62,10 +66,8 @@ LANG11 = {
   "item.aof_industry.runesteel_ingot": "Runesteel Ingot",
   "item.aof_industry.blank_sigil": "Blank Sigil",
   "item.aof_industry.kindling_sigil": "Kindling Sigil",
-  "item.aof_industry.reach_sigil": "Reach Sigil",
   "item.aof_industry.wisdom_sigil": "Wisdom Sigil",
   "item.aof_industry.kindling_sigil.tip": "The machine burns Resonance from Cells within 8 blocks instead of fuel",
-  "item.aof_industry.reach_sigil.tip": "The machine takes what it can use from chests and other storage within 8 blocks",
   "item.aof_industry.wisdom_sigil.tip": "Goes on a tank: experience from machines, the Quarry and orbs nearby flows into it as liquid",
   "item.aof_industry.sigil.bind": "Sneak and use it on a machine's face to bind it; sneak and use an empty hand on that face to take it off",
   "machine.aof_industry.sigil.already": "This machine already has that sigil",

@@ -17,8 +17,8 @@ import net.minecraftforge.client.event.RenderLevelStageEvent;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Sigils bound to machines (Ch 11): each one's mark glows on its face, breathing slowly; a Reach sigil's deliveries float in
- *  from storage the same way the Assembler's items do. Drawn for every machine near the camera, after the world's particles. */
+/** Sigils bound to machines (Ch 11): each one's mark glows on its face, breathing slowly. Drawn for every machine near the camera,
+ *  after the world's particles. (Sigils on other blocks are entities: SigilMarkRenderer.) */
 public final class SigilMarks {
     private SigilMarks() {}
     static final int RANGE = 48;

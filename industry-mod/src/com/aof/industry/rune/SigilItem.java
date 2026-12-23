@@ -38,7 +38,17 @@ public class SigilItem extends Item {
             level.playSound(null, c.getClickedPos(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 0.6f, 1.1f);
             return InteractionResult.CONSUME;
         }
-        if (!(level.getBlockEntity(c.getClickedPos()) instanceof MachineBlockEntity m)) return InteractionResult.PASS;
+        if (!(level.getBlockEntity(c.getClickedPos()) instanceof MachineBlockEntity m)) {
+            // Gathering on storage, Plenty on a Mixing Vat, Mending on a Reclaimer (walkthrough, 23 Dec)
+            if (level.getBlockEntity(c.getClickedPos()) == null || type == SigilType.KINDLING || type == SigilType.WISDOM) return InteractionResult.PASS;
+            if (level.isClientSide) return InteractionResult.SUCCESS;
+            var why = SigilMark.bind(type, level, c.getClickedPos(), c.getClickedFace());
+            if (why != null) { c.getPlayer().displayClientMessage(why, true); return InteractionResult.FAIL; }
+            if (!c.getPlayer().getAbilities().instabuild) c.getItemInHand().shrink(1);
+            level.playSound(null, c.getClickedPos(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 0.9f, 1.3f);
+            level.playSound(null, c.getClickedPos(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 0.6f, 1.1f);
+            return InteractionResult.CONSUME;
+        }
         if (level.isClientSide) return InteractionResult.SUCCESS;
         var why = m.bindSigil(type, c.getClickedFace());
         if (why != null) { c.getPlayer().displayClientMessage(why, true); return InteractionResult.FAIL; }
