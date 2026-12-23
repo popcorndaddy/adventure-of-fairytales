@@ -1,0 +1,23 @@
+{
+ "name": "Scrying Orb",
+ "icon": "aof_industry:scrying_orb",
+ "category": "aof_industry:core",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:scrying_orb",
+   "text": "The $(item)Scrying Orb$() opens a Rune Core's screen from anywhere in the same dimension. Sneak-right-click a Core to link it, then right-click to look into it.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Attuned at the Rune Table with two Eyes of Ender, an Echo Shard and Crying Obsidian, it works from every dimension. In a Curios charm slot, a key opens it.",
+   "title": "Attuning"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:scrying_orb"
+  }
+ ]
+}

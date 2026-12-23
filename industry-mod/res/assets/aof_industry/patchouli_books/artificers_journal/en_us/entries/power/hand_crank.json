@@ -1,0 +1,22 @@
+{
+ "name": "Hand Crank",
+ "icon": "aof_industry:hand_crank",
+ "category": "aof_industry:power",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:hand_crank",
+   "text": "The $(item)Hand Crank$() turns a machine by hand. Place it on a machine and hold right-click.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "A cranked machine runs at 75% speed. Cranking costs a little hunger, and Speed Upgrades have no effect."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:hand_crank"
+  }
+ ]
+}

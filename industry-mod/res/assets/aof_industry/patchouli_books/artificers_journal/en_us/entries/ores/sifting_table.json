@@ -1,0 +1,23 @@
+{
+ "name": "Sifting Table",
+ "icon": "aof_industry:sifting_table",
+ "category": "aof_industry:ores",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:sifting_table",
+   "text": "The $(item)Sifting Table$() sifts Crushed Ore by hand with a brush.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Right-click it with Crushed Ore (up to 8), then brush it. Each Crushed Ore gives a Sifted Ore, which smelts into an ingot, and $(thing)4 nuggets$(). Better brushes work faster.$(br2)Each ore has a 3% chance to turn up a find: flint, clay or bones; lapis, redstone or amethyst; diamonds, emeralds or pottery sherds; and, rarely, an armor trim template.",
+   "title": "Use"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:sifting_table"
+  }
+ ]
+}

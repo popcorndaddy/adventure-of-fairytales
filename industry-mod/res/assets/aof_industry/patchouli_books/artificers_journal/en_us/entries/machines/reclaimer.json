@@ -1,0 +1,23 @@
+{
+ "name": "Reclaimer",
+ "icon": "aof_industry:reclaimer",
+ "category": "aof_industry:machines",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:reclaimer",
+   "text": "The $(item)Reclaimer$() takes tools, weapons and armor apart and gives back part of what they were made from.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Right-click it with an item to place it on the anvil; the hammer taps it apart and the parts drop in front.$(br2)It returns about three quarters of the materials, less the more worn the item is. Enchantments return as experience. Netherite gear returns its netherite ingot and the diamond gear beneath.$(br2)With Apotheosis, socketed gems return too; below a quarter durability they come back one rarity lower.",
+   "title": "Use"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:reclaimer"
+  }
+ ]
+}

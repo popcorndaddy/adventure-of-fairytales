@@ -1,0 +1,37 @@
+{
+ "name": "Hearth Smelter",
+ "icon": "aof_industry:hearth_smelter",
+ "category": "aof_industry:machines",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:hearth_smelter",
+   "text": "The $(item)Hearth Smelter$() is a furnace with several lanes. Each lane smelts one item at a time, side by side with the others.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Right-click it to open its screen: inputs along the top, outputs along the bottom, fuel on the left.$(br2)$(thing)Tiers$(): 2, 3, 5 and 7 lanes, at 1.1, 1.2, 1.3 and 1.4 times furnace speed. Each tier is crafted around the one before it.$(br2)The hopper button pushes results into a touching pipe or container. The tab on the right holds upgrades.",
+   "title": "Use"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "While an $(l:aof_industry:power/ember_generator)Ember Generator$(/l), a Water Wheel or a shaft powers it, the smelter needs no fuel and its fuel slot is hidden.",
+   "title": "Power"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:hearth_smelter"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:iron_hearth_smelter",
+   "recipe2": "aof_industry:emberbrass_hearth_smelter"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:moonsilver_hearth_smelter"
+  }
+ ]
+}

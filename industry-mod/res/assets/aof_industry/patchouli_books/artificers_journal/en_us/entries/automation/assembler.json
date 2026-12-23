@@ -1,0 +1,32 @@
+{
+ "name": "Assembler",
+ "icon": "aof_industry:assembler",
+ "category": "aof_industry:automation",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:assembler",
+   "text": "The $(item)Assembler$() crafts from the storage around it, including the parts the recipe needs.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "It uses any storage touching it, and storage touching that storage, up to 16 blocks away. A $(item)Storage Bridge$() carries the connection across a gap.$(br2)Choose a recipe with JEI's + button, set an amount and press Start. It plans the whole job, shows what's missing, and puts the results into your storage.",
+   "title": "Use"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "It also uses machines within 24 blocks while they're idle: furnaces, our machines, and Create's press, mixer and millstone. It loads them, fuels them from storage and collects their results.$(br2)It never uses enchanted, damaged or named items.",
+   "title": "Machines"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:assembler"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:storage_bridge"
+  }
+ ]
+}

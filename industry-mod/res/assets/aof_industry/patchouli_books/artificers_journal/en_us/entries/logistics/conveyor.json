@@ -1,0 +1,28 @@
+{
+ "name": "Conveyor Belt",
+ "icon": "aof_industry:conveyor",
+ "category": "aof_industry:logistics",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:conveyor",
+   "text": "The $(item)Conveyor Belt$() carries items, players and mobs. It needs no power.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Belts follow the line they're placed on. Place one higher or lower for a slope, on top of a belt to go up, or against the side of a belt to split or join.$(br2)Machines beside a belt take what they can use. The end of the belt feeds the block in front of it.",
+   "title": "Placing"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "When a belt passes a chest with an $(l:aof_industry:logistics/item_filter)Item Filter$(/l), a short branch drops every item the filter names into it. Items never go into a chest filtered for other things. At a split, items take the way that leads to a chest filtered for them.",
+   "title": "Filtered Chests"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:conveyor"
+  }
+ ]
+}

@@ -16,7 +16,6 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.ConfigValue<List<? extends Integer>> SEASONING_STEPS;
     public static final ForgeConfigSpec.DoubleValue SEASONING_BONUS;
     public static final ForgeConfigSpec.IntValue ANVIL_POINTS;
-    public static final ForgeConfigSpec.IntValue ARM_CARRY;
     public static final ForgeConfigSpec.BooleanValue POCKETS;
     public static final ForgeConfigSpec.IntValue POCKET_RARITY, COMPASS_REACH, SPECTACLES_RANGE, SPECTACLES_CRYSTALS;
     public static final ForgeConfigSpec.DoubleValue ECHO_BLOOM_CHANCE, RESONANCE_GROWTH;
@@ -87,10 +86,6 @@ public final class ServerConfig {
                 .defineInRange("brewTicks", 400, 20, 2400);
         VAT_DYE_TICKS = b.comment("Ticks one lot of dyeing takes (all it can dye at once).")
                 .defineInRange("dyeTicks", 60, 10, 1200);
-        b.pop();
-        b.push("transfer_arm");
-        ARM_CARRY = b.comment("How many of one item the Transfer Arm carries each swing (owner, 22 Dec: one at a time was slower than a hopper).")
-                .defineInRange("carry", 16, 1, 64);
         b.pop();
         b.push("resonance");
         POCKETS = b.comment("Resonance pockets generate in new Overworld chunks (y -50 to 20; the height is in the data pack's placed feature).")

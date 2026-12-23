@@ -1,0 +1,34 @@
+{
+ "name": "Arcane Quarry",
+ "icon": "aof_industry:quarry_controller",
+ "category": "aof_industry:quarry",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:quarry_controller",
+   "text": "The $(item)Arcane Quarry$() mines an area with your own pickaxe. It is a Quarry Controller and four Quarry Pillars.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Place the controller first. The area lies out from its back, centered on it. Right-click it to set the width, length, depth and offset, and whether it digs down, up or ahead into a wall. Show Area outlines the area and the four spots where the $(item)Quarry Pillars$() go. Pillars only count on those spots.",
+   "title": "Setting Up"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Put a pickaxe in the controller and press Start. The pickaxe's enchantments apply. It loses 1 durability every 6 blocks and stops at 1 durability; a Mending pickaxe repairs itself from the experience the Quarry collects.$(br2)Each block costs 2 Resonance from Cells within 8 blocks. Speed Upgrades add pickaxes; Efficiency Upgrades lower the cost.",
+   "title": "Running"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Mined items go to a Rune Core whose range covers a pillar, or else into a container touching the controller.$(br2)The Ignore List throws items away: type an item ID, a #tag or an @mod, or drop an item in its box. It starts with stone, cobblestone, dirt and tuff.",
+   "title": "Items"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:quarry_controller",
+   "recipe2": "aof_industry:quarry_pillar"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "name": "Shapes",
+ "icon": "aof_industry:gear_shape",
+ "category": "aof_industry:machines",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:gear_shape",
+   "text": "Place a shape on a Mechanical Press to change what it makes: the $(item)Gear Shape$() for gears, the $(item)Wire Shape$() for wire. Shapes never wear out. Sneak-right-click the press with an empty hand to take one off.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:gear_shape",
+   "recipe2": "aof_industry:wire_shape"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:moonsilver_spool",
+   "text": "Wire wound onto two sticks."
+  }
+ ]
+}

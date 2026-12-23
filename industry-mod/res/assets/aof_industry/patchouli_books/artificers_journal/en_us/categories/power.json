@@ -1,0 +1,6 @@
+{
+ "name": "Power",
+ "description": "Heat and rotation: running machines without feeding each one.",
+ "icon": "aof_industry:ember_boiler",
+ "sortnum": 2
+}

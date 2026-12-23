@@ -1,0 +1,23 @@
+{
+ "name": "Item Pipe",
+ "icon": "aof_industry:item_pipe",
+ "category": "aof_industry:logistics",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:item_pipe",
+   "text": "The $(item)Item Pipe$() moves items between containers.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Pipe ends start as Import (blue). Set an end to Output (orange) with the wrench to pull items out of the block it faces; items go to the nearest Import end with room. Machines push their results into touching pipes.",
+   "title": "Use"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:item_pipe"
+  }
+ ]
+}

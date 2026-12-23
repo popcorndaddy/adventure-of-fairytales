@@ -1,0 +1,6 @@
+{
+ "name": "Arcane Quarry",
+ "description": "Mining an area automatically, and storing experience.",
+ "icon": "aof_industry:quarry_controller",
+ "sortnum": 9
+}

@@ -1,0 +1,28 @@
+{
+ "name": "Upgrades",
+ "icon": "aof_industry:speed_upgrade",
+ "category": "aof_industry:machines",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:speed_upgrade",
+   "text": "Upgrades go in a machine's upgrade tab, or are right-clicked onto machines without a screen. All upgrades are made from an $(item)Upgrade Frame$().",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(item)Speed Upgrade$(): the machine works 1.5 times as fast per upgrade, using more fuel. Up to 4.$(li)$(item)Efficiency Upgrade$(): fuel lasts 25% longer per upgrade. Up to 4.$(br2)Speed Upgrades do nothing while a Hand Crank turns the machine.",
+   "title": "Types"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:upgrade_frame"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:speed_upgrade",
+   "recipe2": "aof_industry:efficiency_upgrade"
+  }
+ ]
+}

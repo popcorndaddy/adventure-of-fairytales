@@ -1,0 +1,22 @@
+{
+ "name": "Resonance Cell",
+ "icon": "aof_industry:resonance_cell",
+ "category": "aof_industry:resonance",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:resonance_cell",
+   "text": "The $(item)Resonance Cell$() stores 50,000 Resonance. Stacked Cells act as one store, filling from the bottom.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Rituals, sigils, the Arcane Quarry and the Rune Core draw Resonance from nearby Cells."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:resonance_cell"
+  }
+ ]
+}

@@ -105,6 +105,19 @@ public final class IndustryJei implements IModPlugin {
         info(r, Registry.EMBER_ENGINE.get(), "jei.aof_industry.info.ember_engine");
         info(r, Registry.UPGRADE_FRAME.get(), "jei.aof_industry.info.upgrade_frame");
         info(r, Registry.EFFICIENCY_UPGRADE.get(), "jei.aof_industry.info.efficiency");
+        // the magic chapters: item id -> page (written with the journal by tools/industry_book/journal.py)
+        String[][] later = {{"budding_resonance", "budding_resonance"}, {"resonance_compass", "resonance_compass"}, {"resonance_extractor", "resonance_extractor"},
+                {"resonance_attuner", "resonance_attuner"}, {"resonance_cell", "resonance_cell"}, {"inspectors_spectacles", "inspectors_spectacles"},
+                {"rune_table", "rune_table"}, {"rune_pedestal", "rune_pedestal"}, {"kindling_sigil", "sigil"}, {"wisdom_sigil", "sigil"},
+                {"gathering_sigil", "sigil"}, {"plenty_sigil", "sigil"}, {"mending_sigil", "sigil"}, {"rune_core", "rune_core"}, {"core_pylon", "core_pylon"},
+                {"core_flagstone", "core_flagstone"}, {"rough_gem", "gem"}, {"cut_gem", "gem"}, {"polished_gem", "gem"}, {"radiant_gem", "gem"},
+                {"wisp_lantern", "wisp_lantern"}, {"scrying_orb", "scrying_orb"}, {"quarry_controller", "quarry_controller"},
+                {"quarry_pillar", "quarry_pillar"}, {"copper_tank", "tank"}, {"emberbrass_tank", "tank"}, {"moonsilver_tank", "tank"},
+                {"resonant_heart", "resonant_heart"}};
+        for (String[] e : later) {
+            var item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(com.aof.industry.Industry.MODID, e[0]));
+            if (item != null && item != net.minecraft.world.item.Items.AIR) info(r, item, "jei.aof_industry.info." + e[1]);
+        }
         for (ItemLike s : smelters()) info(r, s, "jei.aof_industry.info.smelter");
         for (ItemLike p : presses()) info(r, p, "jei.aof_industry.info.press");
         if (Molten.active()) for (Molten.Metal m : Molten.ALL) {

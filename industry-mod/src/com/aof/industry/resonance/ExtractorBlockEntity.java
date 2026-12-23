@@ -34,8 +34,9 @@ import java.util.Map;
 
 /**
  * The Resonance Extractor at work. Every crystal within reach (6 blocks) still holding energy is drawn at the same pace, up to 8 at
- * once, nearest first. A crystal dims when half of it is gone and goes dark when it's empty; then the Budding Resonance it grew from
- * stops growing, so a geode gives only so much (owner, 22 Dec). The tank holds 8 buckets and stays with the block when it's broken.
+ * once, nearest first. A crystal dims when half of it is gone and goes dark when it's empty. A dark crystal on a plain Block of
+ * Resonance stays dark for good; one on a Budding Resonance breaks away, and the budding block slowly grows a new one, so a geode's
+ * budding blocks never run out (walkthrough, 23 Dec). The tank holds 8 buckets and stays with the block when it's broken.
  */
 public class ExtractorBlockEntity extends BlockEntity {
     public enum State { DRAWING, NO_CRYSTALS, FULL;

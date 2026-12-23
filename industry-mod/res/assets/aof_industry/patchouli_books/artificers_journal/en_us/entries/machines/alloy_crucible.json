@@ -1,0 +1,23 @@
+{
+ "name": "Alloy Crucible",
+ "icon": "aof_industry:alloy_crucible",
+ "category": "aof_industry:machines",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:alloy_crucible",
+   "text": "The $(item)Alloy Crucible$() melts metals together into alloys such as Emberbrass and Steel.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Right-click it with metals, or throw them in. The crucible is heated by an $(l:aof_industry:power/ember_generator)Ember Generator$(/l) or turned by rotation power.$(br2)When the alloy is ready, pull the lever (right-click) or send a redstone pulse to pour one ingot. Take the ingot once it cools.$(br2)With Create, Tinkers' Construct or Thermal Series installed, it also makes their alloys.",
+   "title": "Use"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:alloy_crucible"
+  }
+ ]
+}

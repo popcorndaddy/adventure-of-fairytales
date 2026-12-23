@@ -1,8 +1,8 @@
 {
  "name": "Artificer's Journal",
- "landing_text": "$(bold)Plates, fire and machines.$()$(br2)This journal follows Storage & Industry one stage at a time. Every page is open from the start, and JEI shows every recipe.$(br2)New here? Start with $(l:aof_industry:stage_1/ch1_intro)Chapter 1$(/l).",
- "subtitle": "Plates, fire and machines",
- "version": 1,
+ "landing_text": "$(bold)Welcome to the Artificer's Journal.$()$(br2)This journal covers everything in Storage & Industry, from your first iron plate to the Rune Core. Choose a tab to begin, or start with the $(l:aof_industry:basics/introduction)Introduction$(/l).",
+ "subtitle": "Storage & Industry",
+ "version": 2,
  "model": "aof_industry:artificers_journal",
  "book_texture": "patchouli:textures/gui/book_brown.png",
  "show_progress": false,

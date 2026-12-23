@@ -1,0 +1,25 @@
+{
+ "name": "Emberstone and Moonsilver",
+ "icon": "aof_industry:raw_emberstone",
+ "category": "aof_industry:basics",
+ "sortnum": 5,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:emberstone_ore",
+   "text": "$(item)Emberstone Ore$() generates in the Overworld between Y -48 and Y 16, most often around Y -16, in stone and deepslate. It requires an iron pickaxe and drops Raw Emberstone.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Raw Emberstone cannot be smelted. Hammer it on the anvil for 1 $(item)Ember Dust$(), or crush it in a Crusher for 2.$(br2)Ember Dust makes $(item)Ember Charge$() and $(item)Emberbrass$().",
+   "title": "Ember Dust"
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:moonsilver_ore",
+   "text": "$(item)Moonsilver Ore$() generates in the Overworld from Y 80 upward, in mountains and cliffs. It requires an iron pickaxe. Raw Moonsilver smelts into a Moonsilver Ingot.",
+   "link_recipe": true
+  }
+ ]
+}

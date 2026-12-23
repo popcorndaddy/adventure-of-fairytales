@@ -1,0 +1,18 @@
+{
+ "name": "Ember Engine",
+ "icon": "aof_industry:ember_engine",
+ "category": "aof_industry:power",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:ember_engine",
+   "text": "The $(item)Ember Engine$() burns fuel to turn every machine it touches at 1.5 times fuel speed. It burns only while a machine is working.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:ember_engine"
+  }
+ ]
+}

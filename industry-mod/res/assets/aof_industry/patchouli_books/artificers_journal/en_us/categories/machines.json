@@ -1,0 +1,6 @@
+{
+ "name": "Machines",
+ "description": "Smelting, pressing, alloying and the upgrades that speed them up.",
+ "icon": "aof_industry:hearth_smelter",
+ "sortnum": 1
+}

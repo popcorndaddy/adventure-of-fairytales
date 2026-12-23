@@ -1,0 +1,23 @@
+{
+ "name": "Resonance Extractor",
+ "icon": "aof_industry:resonance_extractor",
+ "category": "aof_industry:resonance",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:resonance_extractor",
+   "text": "The $(item)Resonance Extractor$() draws $(item)Raw Resonance$(), a liquid, from crystals within 6 blocks, up to 8 at once.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "A drained crystal goes dark. Crystals on Budding Resonance break away and regrow; crystals on a plain Block of Resonance stay dark for good.$(br2)The Extractor holds 8 buckets and keeps them when broken. Pipe or bucket the liquid into a Resonance Attuner.",
+   "title": "Use"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:resonance_extractor"
+  }
+ ]
+}

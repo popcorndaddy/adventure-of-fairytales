@@ -1,0 +1,24 @@
+{
+ "name": "Drive Belts",
+ "icon": "aof_industry:drive_belt",
+ "category": "aof_industry:power",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:drive_belt",
+   "text": "A $(item)Drive Belt$() carries rotation from a Water Wheel to a machine. Right-click the wheel, then the machine. Sneak-right-click to cancel.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "A belt uses one Drive Belt per block it spans, up to 5 blocks. A $(item)Belt Post$() supports longer runs and splits a belt; it holds up to 4 belts.",
+   "title": "Length"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:drive_belt",
+   "recipe2": "aof_industry:belt_post"
+  }
+ ]
+}

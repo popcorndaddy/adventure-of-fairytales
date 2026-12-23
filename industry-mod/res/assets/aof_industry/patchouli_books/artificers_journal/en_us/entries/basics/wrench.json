@@ -1,0 +1,23 @@
+{
+ "name": "Artificer's Wrench",
+ "icon": "aof_industry:artificers_wrench",
+ "category": "aof_industry:basics",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:artificers_wrench",
+   "text": "The $(item)Artificer's Wrench$() configures machines, pipes and belts.",
+   "link_recipe": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(thing)Machine face$(): right-click to cycle in and out, in only, out only, and closed. Hoppers, pipes and other mods follow these settings.$(li)$(thing)Item Pipe end$(): right-click to cycle Import, Output and Off.$(li)$(thing)Conveyor Belt$(): right-click to reverse the line.$(li)$(thing)Sneak-right-click$(): rotate a machine, or pick up a pipe or belt.$(li)$(thing)Rune Core storage$(): sneak-right-click a chest to hide it from the Core.",
+   "title": "Uses"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:artificers_wrench"
+  }
+ ]
+}
