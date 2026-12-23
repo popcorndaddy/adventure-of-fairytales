@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IRI",
+    "III",
+    " I "
+  ],
+  "key": {
+    "I": {
+      "item": "mysticalbees:soulforged_ingot"
+    },
+    "R": {
+      "item": "minecraft:bone"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:bone_ward"
+  }
+}

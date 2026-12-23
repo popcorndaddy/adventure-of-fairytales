@@ -34,6 +34,11 @@ public final class MBEntities {
             () -> EntityType.Builder.<com.aof.mysticalbees.storm.ThrownTempestSpear>of(com.aof.mysticalbees.storm.ThrownTempestSpear::new, MobCategory.MISC)
                     .sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20).build(MysticalBees.MODID + ":tempest_spear"));
 
+    /** The Wailing Bow's soul wisp (phase 5): a tiny seeker, drawn as particles only. */
+    public static final RegistryObject<EntityType<com.aof.mysticalbees.soul.SoulWisp>> SOUL_WISP = ENTITIES.register("soul_wisp",
+            () -> EntityType.Builder.<com.aof.mysticalbees.soul.SoulWisp>of(com.aof.mysticalbees.soul.SoulWisp::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F).clientTrackingRange(6).updateInterval(2).fireImmune().build(MysticalBees.MODID + ":soul_wisp"));
+
     /** Same size and tracking range as Productive Bees' hive bees. */
     public static RegistryObject<EntityType<MysticalBee>> bee(String path) {
         return bee(path, false);

@@ -47,6 +47,21 @@ public class GhostBee extends Bee {
         damage = stingDamage;
     }
 
+    /** Raise {@code n} ghost bees in a ring around {@code owner} that fight for it for {@code lifeTicks}. */
+    public static void summon(ServerLevel sl, LivingEntity owner, int n, float stingDamage, int lifeTicks) {
+        for (int i = 0; i < n; i++) {
+            GhostBee bee = com.aof.mysticalbees.species.MBEntities.GHOST_BEE.get().create(sl);
+            if (bee == null) continue;
+            double a = Math.PI * 2 * i / Math.max(1, n) + owner.getYRot() * Math.PI / 180;
+            bee.moveTo(owner.getX() + Math.cos(a) * 1.5, owner.getY() + 1.2 + sl.getRandom().nextDouble() * 0.6,
+                    owner.getZ() + Math.sin(a) * 1.5, owner.getYRot(), 0);
+            bee.setup(owner, stingDamage);
+            bee.life = lifeTicks;
+            sl.addFreshEntity(bee);
+            sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL, bee.getX(), bee.getY(), bee.getZ(), 5, 0.15, 0.15, 0.15, 0.03);
+        }
+    }
+
     public LivingEntity owner() {
         if (owner == null || !(level() instanceof ServerLevel sl)) return null;
         return sl.getEntity(owner) instanceof LivingEntity e ? e : null;

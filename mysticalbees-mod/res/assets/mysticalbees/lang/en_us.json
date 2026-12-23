@@ -309,5 +309,22 @@
   "tooltip.mysticalbees.stormcaller_staff": "Right-click: spend 50 Charge to throw chain lightning. Counts as a lightning staff for Iron's Spells.",
   "message.mysticalbees.not_enough_charge": "Not enough Charge",
   "message.mysticalbees.staff_no_target": "No hostile mob in reach",
-  "entity.mysticalbees.tempest_spear": "Tempest Spear"
+  "entity.mysticalbees.tempest_spear": "Tempest Spear",
+  "item.mysticalbees.soulforged_helmet": "Soulforged Helmet",
+  "item.mysticalbees.soulforged_chestplate": "Soulforged Chestplate",
+  "item.mysticalbees.soulforged_leggings": "Soulforged Leggings",
+  "item.mysticalbees.soulforged_boots": "Soulforged Boots",
+  "tooltip.mysticalbees.soulforged_armor": "Full set, Last Breath: once every 5 minutes, a killing blow leaves you at 4 hearts and lets out 3 ghost bees.",
+  "item.mysticalbees.soul_scythe": "Soul Scythe",
+  "tooltip.mysticalbees.soul_scythe": "Full swings cut every hostile in front of you and heal you 1 health a mob (at most 3). Kills give 2 Souls.",
+  "item.mysticalbees.gravecaller_staff": "Gravecaller Staff",
+  "tooltip.mysticalbees.gravecaller_staff": "Right-click: raise a ghost bee for every 5 Souls (up to 3). Counts as a blood staff for Iron's Spells.",
+  "item.mysticalbees.wailing_bow": "Wailing Bow",
+  "tooltip.mysticalbees.wailing_bow": "An arrow that hits leaves a soul wisp that hunts the nearest hostile mob within 12 blocks.",
+  "item.mysticalbees.bone_ward": "Bone Ward",
+  "tooltip.mysticalbees.bone_ward": "Each blocked hit gives a Soul.",
+  "message.mysticalbees.not_enough_souls": "You need at least 5 Souls",
+  "message.mysticalbees.last_breath": "Last Breath! It comes back in 5 minutes.",
+  "entity.mysticalbees.soul_wisp": "Soul Wisp",
+  "tooltip.mysticalbees.souls_info": "Souls: kills fill them. When they are full, 3 ghost bees fight beside you for 15 seconds."
 }

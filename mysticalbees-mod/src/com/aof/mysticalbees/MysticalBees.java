@@ -114,6 +114,15 @@ public class MysticalBees {
     public static final RegistryObject<Item> TEMPEST_SPEAR = ITEMS.register("tempest_spear", com.aof.mysticalbees.storm.TempestSpear::new);
     public static final RegistryObject<Item> STORMCALLER_STAFF = ITEMS.register("stormcaller_staff", com.aof.mysticalbees.storm.StormcallerStaff::new);
 
+    public static final RegistryObject<Item> SOULFORGED_HELMET = ITEMS.register("soulforged_helmet", com.aof.mysticalbees.soul.SoulArmor.Helmet::new);
+    public static final RegistryObject<Item> SOULFORGED_CHESTPLATE = ITEMS.register("soulforged_chestplate", com.aof.mysticalbees.soul.SoulArmor.Chestplate::new);
+    public static final RegistryObject<Item> SOULFORGED_LEGGINGS = ITEMS.register("soulforged_leggings", com.aof.mysticalbees.soul.SoulArmor.Leggings::new);
+    public static final RegistryObject<Item> SOULFORGED_BOOTS = ITEMS.register("soulforged_boots", com.aof.mysticalbees.soul.SoulArmor.Boots::new);
+    public static final RegistryObject<Item> SOUL_SCYTHE = ITEMS.register("soul_scythe", com.aof.mysticalbees.soul.SoulScythe::new);
+    public static final RegistryObject<Item> GRAVECALLER_STAFF = ITEMS.register("gravecaller_staff", com.aof.mysticalbees.soul.GravecallerStaff::new);
+    public static final RegistryObject<Item> WAILING_BOW = ITEMS.register("wailing_bow", com.aof.mysticalbees.soul.WailingBow::new);
+    public static final RegistryObject<Item> BONE_WARD = ITEMS.register("bone_ward", () -> new com.aof.mysticalbees.sets.SetShield(com.aof.mysticalbees.sets.SetRules.SetId.SOUL, "tooltip.mysticalbees.bone_ward"));
+
     public static final RegistryObject<Item> STORM_CHARGE = ITEMS.register("storm_charge",
             () -> new TipItem(new Item.Properties().rarity(Rarity.UNCOMMON), "tooltip.mysticalbees.storm_charge"));
     public static final RegistryObject<Item> STORMCHARGED_ARROW = ITEMS.register("stormcharged_arrow",
@@ -192,7 +201,8 @@ public class MysticalBees {
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.sets.Meters.class);             // sets: Charge and Souls           // sets: full-set school bonus
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormAbilities());
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormEffects());
-        MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormSet());           // full set: dash, lightning, bee guard
+        MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormSet());
+        MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.soul.SoulAbilities());       // Soulforged: Souls, sweep, wisps, Last Breath           // full set: dash, lightning, bee guard
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.breeding.LightningMutation());   // Thunder Bees from lightning
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.jobs.HiveMarks.class);    // Ember hearths, Echo quiet
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.combos.StormField.class);          // batch 3's rare combinations

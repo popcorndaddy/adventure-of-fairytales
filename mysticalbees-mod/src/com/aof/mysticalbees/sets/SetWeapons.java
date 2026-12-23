@@ -15,6 +15,17 @@ public final class SetWeapons {
     public static final float SPEAR_DAMAGE = 14, SPEAR_SPEED = 1.1f, SPEAR_THROWN_DAMAGE = 16;
     public static final float STAFF_DAMAGE = 7, STAFF_SPEED = 1.0f;
 
+    /** The weapons' tool tier: Awakened Supremium's uses and mining, enchantability 30. Damage comes from the numbers above. */
+    public static final net.minecraft.world.item.Tier TOOL = new net.minecraft.world.item.Tier() {
+        private final net.minecraft.world.item.Tier base = com.blakebr0.mysticalagriculture.lib.ModItemTier.AWAKENED_SUPREMIUM;
+        @Override public int getUses() { return base.getUses(); }
+        @Override public float getSpeed() { return base.getSpeed(); }
+        @Override public float getAttackDamageBonus() { return 0; }
+        @Override public int getLevel() { return base.getLevel(); }
+        @Override public int getEnchantmentValue() { return 30; }
+        @Override public net.minecraft.world.item.crafting.Ingredient getRepairIngredient() { return net.minecraft.world.item.crafting.Ingredient.EMPTY; }
+    };
+
     private static final UUID SCHOOL = UUID.fromString("4b8f2d1e-6a3c-4e7b-9f10-2c5d8e1a3b70"),
             POWER = UUID.fromString("4b8f2d1e-6a3c-4e7b-9f10-2c5d8e1a3b71"),
             MANA = UUID.fromString("4b8f2d1e-6a3c-4e7b-9f10-2c5d8e1a3b72");

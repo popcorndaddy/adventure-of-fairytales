@@ -5,7 +5,7 @@ import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
-/** Client only: the spear's throwing pose, the shields' blocking pose, the Storm glow layer, the Thrive Glint particle and the Garden Post charm. */
+/** Client only: the spear's throwing pose, the shields' blocking pose, the Wailing Bow's draw, the Storm glow layer, the Thrive Glint particle and the Garden Post charm. */
 public final class ClientSetup {
     public static void layers(net.minecraftforge.client.event.EntityRenderersEvent.AddLayers e) {
         for (String skin : e.getSkins()) {
@@ -21,6 +21,7 @@ public final class ClientSetup {
         for (var type : com.aof.mysticalbees.species.MBEntities.ALL) e.registerEntityRenderer(type.get(), MysticalBeeRenderer::new);
         e.registerEntityRenderer(com.aof.mysticalbees.species.MBEntities.GHOST_BEE.get(), GhostBeeRenderer::new);
         e.registerEntityRenderer(com.aof.mysticalbees.species.MBEntities.TEMPEST_SPEAR.get(), TempestSpearRenderer::new);
+        e.registerEntityRenderer(com.aof.mysticalbees.species.MBEntities.SOUL_WISP.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
     }
 
     /** The look-alike bees' accessory models (EggModel). */
@@ -62,7 +63,15 @@ public final class ClientSetup {
         e.enqueueWork(() -> {
             ItemProperties.register(MysticalBees.TEMPEST_SPEAR.get(), new ResourceLocation("throwing"),
                     (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
-            ItemProperties.register(MysticalBees.STORMFORGED_SHIELD.get(), new ResourceLocation("blocking"),
+            for (var shield : java.util.List.of(MysticalBees.STORMFORGED_SHIELD, MysticalBees.BONE_WARD))
+                ItemProperties.register(shield.get(), new ResourceLocation("blocking"),
+                        (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
+            ItemProperties.register(MysticalBees.WAILING_BOW.get(), new ResourceLocation("pull"), (stack, level, entity, seed) -> {
+                if (entity == null || entity.getUseItem() != stack) return 0.0f;
+                float speed = stack.getItem() instanceof com.blakebr0.mysticalagriculture.item.tool.EssenceBowItem b ? b.getDrawSpeedMulti(stack) : 1.0f;
+                return (stack.getUseDuration() - entity.getUseItemRemainingTicks()) * speed / 20.0f;
+            });
+            ItemProperties.register(MysticalBees.WAILING_BOW.get(), new ResourceLocation("pulling"),
                     (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
         });
     }

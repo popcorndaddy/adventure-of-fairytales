@@ -24,7 +24,7 @@ public class ThunderHammer extends EssenceSwordItem implements SetWeapon {
     static final Map<net.minecraft.world.item.enchantment.Enchantment, Integer> ENCHANTS = Map.of(
             net.minecraft.world.item.enchantment.Enchantments.SHARPNESS, 5, net.minecraft.world.item.enchantment.Enchantments.MOB_LOOTING, 3);
 
-    public ThunderHammer() { super(StormMaterials.TOOL, SetArmor.TIER, SetArmor.SLOTS); }
+    public ThunderHammer() { super(SetWeapons.TOOL, SetArmor.TIER, SetArmor.SLOTS); }
 
     @Override public SetRules.SetId setId() { return SetRules.SetId.STORM; }
     @Override public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot slot, ItemStack stack) {

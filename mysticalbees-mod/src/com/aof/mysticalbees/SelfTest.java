@@ -112,6 +112,7 @@ public final class SelfTest {
             step("Crossing in the field", () -> crossing(origin));
             step("Phase 4: set hybrids, flower behaviours and decorations", () -> botany(origin));
             step("Stormforged gear", () -> storm(origin));
+            step("Soulforged gear", () -> soul(origin));
         } finally {
             // take charms off first, or removing a post would drop its charm into the world
             for (com.aof.mysticalbees.garden.GardenPostBlockEntity pb : posts) pb.takeCharm();
@@ -1574,6 +1575,91 @@ public final class SelfTest {
             fp.getPersistentData().remove("mysticalbees_meters");
         } finally {
             for (EquipmentSlot sl : EquipmentSlot.values()) fp.setItemSlot(sl, saved[sl.ordinal()]);
+            reset(fp);
+        }
+    }
+
+    private void soul(BlockPos o) {
+        Vec3 base = Vec3.atBottomCenterOf(o.offset(6, 1, 10));
+        List<Husk> mobs = List.of(dummy(base), dummy(base.add(1.2, 0, 0.8)), dummy(base.add(1.2, 0, -0.8)));
+        Husk first = mobs.get(0);
+        FakePlayer fp = FakePlayerFactory.getMinecraft(level);
+        fp.moveTo(base.x - 1.5, base.y, base.z, -90, 0);
+        ItemStack[] saved = new ItemStack[EquipmentSlot.values().length];
+        for (EquipmentSlot sl : EquipmentSlot.values()) saved[sl.ordinal()] = fp.getItemBySlot(sl).copy();
+        java.util.function.IntSupplier souls = () -> com.aof.mysticalbees.sets.Meters.souls(fp);
+        try {
+            reset(fp);
+            fp.getPersistentData().remove("mysticalbees_meters");
+            // Soul Scythe: a full swing cuts the whole arc and heals
+            fp.setItemSlot(EquipmentSlot.MAINHAND, MysticalBees.SOUL_SCYTHE.get().getDefaultInstance());
+            fp.getPersistentData().putFloat("mysticalbees_soul_swing", 1.0f);
+            fp.setHealth(10);
+            heal(mobs);
+            first.hurt(level.damageSources().playerAttack(fp), 4);
+            check(hurtCount(mobs) == 3, "A full scythe swing cuts all 3 mobs in front", "cut " + hurtCount(mobs) + " of 3");
+            check(Math.abs(fp.getHealth() - 13) < 0.01, "The swing heals 1 health a mob, 3 here", "health " + fp.getHealth());
+
+            // kills give Souls: 2 with the scythe
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.LivingDeathEvent(mobs.get(1), level.damageSources().playerAttack(fp)));
+            check(souls.getAsInt() == 2, "A Soul Scythe kill gives 2 Souls", "Souls " + souls.getAsInt());
+
+            // Gravecaller Staff: 5 Souls a bee
+            com.aof.mysticalbees.sets.Meters.addSouls(fp, 9);   // 11
+            fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(MysticalBees.GRAVECALLER_STAFF.get()));
+            int before = level.getEntitiesOfClass(com.aof.mysticalbees.combos.GhostBee.class, fp.getBoundingBox().inflate(4)).size();
+            fp.getMainHandItem().use(level, fp, net.minecraft.world.InteractionHand.MAIN_HAND);
+            int raised = level.getEntitiesOfClass(com.aof.mysticalbees.combos.GhostBee.class, fp.getBoundingBox().inflate(4)).size() - before;
+            check(raised == 2 && souls.getAsInt() == 1, "The staff raises a ghost bee for every 5 Souls", "raised " + raised + ", Souls left " + souls.getAsInt());
+            for (var g : level.getEntitiesOfClass(com.aof.mysticalbees.combos.GhostBee.class, fp.getBoundingBox().inflate(6))) g.discard();
+
+            // full Souls let out 3 ghost bees and empty the meter
+            com.aof.mysticalbees.sets.Meters.addSouls(fp, 18);   // 19
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.LivingDeathEvent(mobs.get(2), level.damageSources().playerAttack(fp)));
+            int burst = level.getEntitiesOfClass(com.aof.mysticalbees.combos.GhostBee.class, fp.getBoundingBox().inflate(4)).size();
+            check(burst == 3 && souls.getAsInt() == 0, "Filling the Souls lets out 3 ghost bees", "bees " + burst + ", Souls " + souls.getAsInt());
+            for (var g : level.getEntitiesOfClass(com.aof.mysticalbees.combos.GhostBee.class, fp.getBoundingBox().inflate(6))) g.discard();
+
+            // Bone Ward: a block gives a Soul
+            fp.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+            fp.setItemSlot(EquipmentSlot.OFFHAND, MysticalBees.BONE_WARD.get().getDefaultInstance());
+            fp.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
+            check(souls.getAsInt() == 1, "A Bone Ward block gives a Soul", "Souls " + souls.getAsInt());
+            fp.stopUsingItem();
+            fp.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+
+            // soul wisp: finds the hostile, never the player
+            com.aof.mysticalbees.soul.SoulWisp.spawn(level, base.add(0, 2.5, 0), fp, null);
+            var wisp = level.getEntitiesOfClass(com.aof.mysticalbees.soul.SoulWisp.class, new net.minecraft.world.phys.AABB(base, base).inflate(4));
+            check(!wisp.isEmpty(), "A soul wisp can be let out", "none");
+            if (!wisp.isEmpty()) {
+                heal(mobs);
+                for (int i = 0; i < 40 && wisp.get(0).isAlive(); i++) wisp.get(0).tick();
+                check(!wisp.get(0).isAlive() && hurtCount(mobs) == 1, "The wisp hunts down a hostile mob and bites it", "hurt " + hurtCount(mobs));
+                spawned.addAll(wisp);
+            }
+
+            // Last Breath: a full set survives one killing blow every 5 minutes
+            fp.setItemSlot(EquipmentSlot.HEAD, new ItemStack(MysticalBees.SOULFORGED_HELMET.get()));
+            fp.setItemSlot(EquipmentSlot.CHEST, new ItemStack(MysticalBees.SOULFORGED_CHESTPLATE.get()));
+            fp.setItemSlot(EquipmentSlot.LEGS, new ItemStack(MysticalBees.SOULFORGED_LEGGINGS.get()));
+            fp.setItemSlot(EquipmentSlot.FEET, new ItemStack(MysticalBees.SOULFORGED_BOOTS.get()));
+            fp.getPersistentData().remove("mysticalbees_last_breath");
+            var death = new net.minecraftforge.event.entity.living.LivingDeathEvent(fp, level.damageSources().mobAttack(first));
+            MinecraftForge.EVENT_BUS.post(death);
+            check(death.isCanceled() && Math.abs(fp.getHealth() - 8) < 0.01, "Last Breath leaves the full set at 4 hearts", "health " + fp.getHealth());
+            var again = new net.minecraftforge.event.entity.living.LivingDeathEvent(fp, level.damageSources().mobAttack(first));
+            MinecraftForge.EVENT_BUS.post(again);
+            check(!again.isCanceled(), "Last Breath waits 5 minutes before it can save you again", "it saved you twice");
+            for (var g : level.getEntitiesOfClass(com.aof.mysticalbees.combos.GhostBee.class, fp.getBoundingBox().inflate(6))) g.discard();
+            double hp = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+            check(Math.abs(hp - 28) < 0.01, "The full Soulforged set gives +4 hearts", "max health " + hp);
+        } finally {
+            for (EquipmentSlot sl : EquipmentSlot.values()) fp.setItemSlot(sl, saved[sl.ordinal()]);
+            fp.getPersistentData().remove("mysticalbees_meters");
+            fp.getPersistentData().remove("mysticalbees_last_breath");
+            fp.setHealth(fp.getMaxHealth());
             reset(fp);
         }
     }
