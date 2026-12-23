@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#mysticalbees:has_glow_nest",
+  "features": "mysticalbees:glow_nest",
+  "step": "underground_decoration"
+}

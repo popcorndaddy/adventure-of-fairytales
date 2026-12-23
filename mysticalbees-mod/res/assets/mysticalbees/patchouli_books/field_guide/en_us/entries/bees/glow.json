@@ -1,0 +1,41 @@
+{
+ "name": "Glow Bee",
+ "icon": "mysticalbees:glow_bee_spawn_egg",
+ "category": "mysticalbees:bees",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:entity",
+   "entity": "mysticalbees:glow_bee",
+   "name": "Glow Bee",
+   "scale": 1.0,
+   "offset": 0.1,
+   "text": "A calm bee from lush caves. Its flowers are cave vines and azaleas. It works day and night, in any weather, and glows softly in the dark."
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:glow_nest",
+   "text": "Hangs from the ceilings of lush caves, with 2 or 3 bees inside, and gives off a soft light. Catch them with a $(item)Bee Cage$() and let them out near your hive.$(br2)Once all its bees are gone, a new bee moves in after about 20 minutes, as long as the nest is still in one of those biomes.",
+   "link_recipe": false,
+   "title": "Glow Nest"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Near its hive (up to 6 blocks away) a Glow Bee ripens cave vines, so they grow glow berries.",
+   "title": "Its Job"
+  },
+  {
+   "type": "mysticalbees:centrifuge",
+   "header": "Glow Comb",
+   "input": "mysticalbees:glow_comb",
+   "output": "mysticalbees:glow_wax",
+   "extra": "productivebees:wax",
+   "text": "1 or 2 glowstone dust, glow berries about 2 times in 5, a glow ink sac now and then, and Glow Wax, plus honey."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:candles_from_glow_wax",
+   "text": "Glow Wax counts as wax in any recipe that takes wax. With string it makes two candles."
+  }
+ ]
+}

@@ -56,8 +56,7 @@ public final class MBJeiData {
             tier = Charms.essenceTier(s);
             out.add(new CharmPage(s, Component.translatable("jei.mysticalbees.effect.essence", pct(tier * MBConfig.ESSENCE_PER_TIER.get()))));
         }
-        for (RegistryObject<net.minecraft.world.item.Item> p : List.of(MysticalBees.BLOOM_POLLEN, MysticalBees.WARDING_POLLEN,
-                MysticalBees.CHARGED_POLLEN, MysticalBees.SOVEREIGN_POLLEN)) {
+        for (RegistryObject<net.minecraft.world.item.Item> p : Charms.HYBRID_POLLENS.keySet()) {
             ItemStack s = new ItemStack(p.get());
             String hybrid = Charms.pollenHybrid(s);
             if (hybrid == null) continue;
@@ -94,9 +93,8 @@ public final class MBJeiData {
             List<ItemStack> a = seeds(h.parentA()), b = seeds(h.parentB());
             if (a.isEmpty() || b.isEmpty()) continue;
             ItemStack pollen = ItemStack.EMPTY;
-            for (RegistryObject<net.minecraft.world.item.Item> p : List.of(MysticalBees.BLOOM_POLLEN, MysticalBees.WARDING_POLLEN,
-                    MysticalBees.CHARGED_POLLEN, MysticalBees.SOVEREIGN_POLLEN))
-                if (h.result().equals(Charms.pollenHybrid(new ItemStack(p.get())))) pollen = new ItemStack(p.get());
+            for (var e : Charms.HYBRID_POLLENS.entrySet())
+                if (h.result().equals(e.getValue())) pollen = new ItemStack(e.getKey().get());
             out.add(new CrossPage(a, b, new ItemStack(result.getSeedsItem()), pollen));
         }
         return out;

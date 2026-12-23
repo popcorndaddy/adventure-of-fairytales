@@ -18,6 +18,16 @@
    "type": "patchouli:crafting",
    "recipe": "mysticalbees:wardlace_flower",
    "recipe2": "mysticalbees:crownflower_flower"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:cinderbloom_flower",
+   "recipe2": "mysticalbees:rimebloom_flower"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:mossbloom_flower",
+   "recipe2": "mysticalbees:duskshade_flower"
   }
  ]
 }

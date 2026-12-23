@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CMC",
+    "MBM",
+    "CMC"
+  ],
+  "key": {
+    "B": {
+      "item": "productivebees:upgrade_base"
+    },
+    "M": {
+      "item": "mysticalbees:mist_pollen"
+    },
+    "C": {
+      "tag": "forge:storage_blocks/honeycombs"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:calm_hive_upgrade"
+  }
+}

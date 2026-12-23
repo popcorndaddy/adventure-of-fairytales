@@ -6,7 +6,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
@@ -15,23 +14,22 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.ShieldBlockEvent;
-import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 /**
- * Small, physical touches for the Stormforged Battleaxe, Spade and Bulwark. Everything here is cosmetic: particles
+ * Small, physical touches for the Thunderstrike Hammer and the Bulwark. Everything here is cosmetic: particles
  * and sounds sent from the server so every nearby player sees them. Kept short-ranged and brief on purpose.
  */
 public class StormEffects {
 
-    // ---------------------------------------------------------------- Battleaxe
+    // ---------------------------------------------------------------- Thunderstrike Hammer
 
-    /** A heavy blow: a spray of sparks where the blade bites in, blood-red crit flecks, and a dull metal thunk. */
+    /** A heavy blow: a spray of sparks where the head lands in, blood-red crit flecks, and a dull metal thunk. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onAxeHit(LivingHurtEvent e) {
+    public void onHammerHit(LivingHurtEvent e) {
         if (e.isCanceled() || !(e.getSource().getDirectEntity() instanceof Player p)) return;
-        if (!(p.getMainHandItem().getItem() instanceof StormWeapons.Axe)) return;
+        if (!(p.getMainHandItem().getItem() instanceof ThunderHammer)) return;
         if (!(p.level() instanceof ServerLevel level)) return;
         LivingEntity t = e.getEntity();
         Vec3 at = impact(p, t);
@@ -46,76 +44,20 @@ public class StormEffects {
         level.playSound(null, t.getX(), t.getY(), t.getZ(), SoundEvents.TRIDENT_HIT, SoundSource.PLAYERS, 0.6f, 0.75f);
     }
 
-    // ---------------------------------------------------------------- Sword
-
-    /** A clean cut: a thin line of sparks along the edge where it lands and a bright ring of steel. */
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onSwordHit(LivingHurtEvent e) {
-        if (e.isCanceled() || !(e.getSource().getDirectEntity() instanceof Player p)) return;
-        if (!(p.getMainHandItem().getItem() instanceof StormWeapons.Sword)) return;
-        if (!(p.level() instanceof ServerLevel level)) return;
-        LivingEntity t = e.getEntity();
-        Vec3 at = impact(p, t);
-        Vec3 look = p.getLookAngle();
-        Vec3 side = new Vec3(-look.z, 0, look.x).normalize();
-        // a short diagonal cut of sparks across the target, the line the blade drew
-        for (int i = -3; i <= 3; i++) {
-            Vec3 q = at.add(side.scale(i * 0.09)).add(0, i * 0.07, 0);
-            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, q.x, q.y, q.z, 1, 0.01, 0.01, 0.01, 0.02);
-        }
-        level.sendParticles(ParticleTypes.CRIT, at.x, at.y, at.z, 4, 0.1, 0.12, 0.1, 0.2);
-        level.playSound(null, t.getX(), t.getY(), t.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.5f, 1.8f);
-    }
-
-    /** A fully charged swing: an arc of static follows the blade; a falling (critical) strike cracks like a small bolt. */
-    @SubscribeEvent
-    public void onSwordSwing(net.minecraftforge.event.entity.player.AttackEntityEvent e) {
-        Player p = e.getEntity();
-        if (!(p.level() instanceof ServerLevel level) || !(p.getMainHandItem().getItem() instanceof StormWeapons.Sword)) return;
-        if (p.getAttackStrengthScale(0.5f) < 0.9f) return;
-        float yaw = p.getYRot();
-        Vec3 c = p.position().add(0, p.getBbHeight() * 0.62, 0);
-        for (int i = 0; i <= 10; i++) {
-            double a = Math.toRadians(yaw - 60 + i * 12);
-            Vec3 q = c.add(-Math.sin(a) * 1.6, (i - 5) * -0.04, Math.cos(a) * 1.6);
-            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, q.x, q.y, q.z, 1, 0.02, 0.02, 0.02, 0.01);
-        }
-        boolean crit = p.fallDistance > 0 && !p.onGround() && !p.onClimbable() && !p.isInWater() && !p.isPassenger();
-        if (crit && e.getTarget() instanceof LivingEntity t) {
-            Vec3 m = t.position().add(0, t.getBbHeight() * 0.6, 0);
-            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, m.x, m.y, m.z, 18, 0.2, 0.35, 0.2, 0.45);
-            level.playSound(null, t.getX(), t.getY(), t.getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.35f, 1.6f);
-        }
-    }
-
-    // ---------------------------------------------------------------- Battleaxe on wood, Spade on earth
-
-    @SubscribeEvent
-    public void onBreak(BlockEvent.BreakEvent e) {
-        Player p = e.getPlayer();
-        if (p == null || !(e.getLevel() instanceof ServerLevel level)) return;
-        BlockState st = e.getState();
-        BlockPos pos = e.getPos();
-        Vec3 c = Vec3.atCenterOf(pos);
-        var held = p.getMainHandItem().getItem();
-        if (held instanceof StormWeapons.Axe && st.is(BlockTags.LOGS)) {
-            // wood chips fly off toward you, with a crackle of static where the edge bit
-            Vec3 back = p.getEyePosition().subtract(c).normalize();
-            for (int i = 0; i < 14; i++) {
-                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, st), c.x + back.x * 0.5, c.y + rnd(level, 0.4), c.z + back.z * 0.5,
-                        0, back.x + rnd(level, 0.5), 0.35 + level.random.nextDouble() * 0.4, back.z + rnd(level, 0.5), 0.35);
+    /** The hammer's ground slam: a ring of dust and sparks running out across the ground. */
+    static void shockwave(ServerLevel level, Vec3 c, double r) {
+        BlockState ground = level.getBlockState(BlockPos.containing(c).below());
+        for (int ring = 1; ring <= 3; ring++) {
+            double rr = r * ring / 3.0;
+            int n = 10 * ring;
+            for (int i = 0; i < n; i++) {
+                double a = i * Math.PI * 2 / n;
+                double x = c.x + Math.cos(a) * rr, z = c.z + Math.sin(a) * rr;
+                if (!ground.isAir()) level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, ground), x, c.y + 0.1, z, 2, 0.1, 0.05, 0.1, 0.15);
+                level.sendParticles(ParticleTypes.ELECTRIC_SPARK, x, c.y + 0.2, z, 1, 0.05, 0.1, 0.05, 0.1);
             }
-            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, c.x + back.x * 0.5, c.y, c.z + back.z * 0.5, 4, 0.15, 0.2, 0.15, 0.2);
-            level.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 0.9f, 0.7f);
-        } else if (held instanceof StormWeapons.Shovel && (st.is(BlockTags.MINEABLE_WITH_SHOVEL))) {
-            // a clod of earth thrown up and out, and a faint discharge into the ground
-            Vec3 back = p.getEyePosition().subtract(c).multiply(1, 0, 1).normalize();
-            for (int i = 0; i < 12; i++) {
-                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, st), c.x, c.y + 0.4, c.z,
-                        0, back.x * 0.4 + rnd(level, 0.35), 0.5 + level.random.nextDouble() * 0.35, back.z * 0.4 + rnd(level, 0.35), 0.4);
-            }
-            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, c.x, c.y - 0.3, c.z, 3, 0.3, 0.05, 0.3, 0.05);
         }
+        level.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y + 0.3, c.z, 1, 0, 0, 0, 0);
     }
 
     // ---------------------------------------------------------------- Bulwark
@@ -124,7 +66,7 @@ public class StormEffects {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onBlock(ShieldBlockEvent e) {
         if (e.isCanceled() || !(e.getEntity() instanceof Player p) || !(p.level() instanceof ServerLevel level)) return;
-        if (!(p.getUseItem().getItem() instanceof StormWeapons.Shield)) return;
+        if (!(p.getUseItem().getItem() instanceof com.aof.mysticalbees.sets.SetShield sh) || sh.setId() != com.aof.mysticalbees.sets.SetRules.SetId.STORM) return;
         Vec3 face = shieldFace(p, p.getUsedItemHand());
         Vec3 from = e.getDamageSource().getSourcePosition();
         Vec3 out = (from != null ? from.subtract(face) : p.getLookAngle()).normalize();

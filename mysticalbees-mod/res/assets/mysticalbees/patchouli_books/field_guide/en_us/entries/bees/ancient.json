@@ -1,0 +1,61 @@
+{
+ "name": "Ancient Bee",
+ "icon": "mysticalbees:ancient_bee_spawn_egg",
+ "category": "mysticalbees:bees",
+ "sortnum": 16,
+ "pages": [
+  {
+   "type": "patchouli:entity",
+   "entity": "mysticalbees:ancient_bee",
+   "name": "Ancient Bee",
+   "scale": 1.0,
+   "offset": 0.1,
+   "text": "A bee sealed in amber long ago, brought back to life. It never lives wild and no other bees breed into it. Its flowers are the Torchflower and the Pitcher Plant."
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:ancient_amber",
+   "text": "Brushing suspicious sand and gravel in desert temples, desert wells and trail ruins (and Better Archeology's digs) turns up Ancient Amber about 1 time in 12, in place of what you would have found.",
+   "link_recipe": true,
+   "title": "Ancient Amber"
+  },
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Bringing It Back",
+   "center": "mysticalbees:ancient_amber",
+   "output": "productivebees:bee_cage",
+   "text": "On the Infusion Altar (or the $(l:mysticalbees:cultivars/hive_altar)Hive Altar$(/l)), the amber gives a bee cage with an Ancient Bee inside.",
+   "i1": "minecraft:honeycomb",
+   "i2": "minecraft:bone_meal",
+   "i3": "minecraft:torchflower_seeds",
+   "i4": "minecraft:honeycomb",
+   "i5": "minecraft:bone_meal",
+   "i6": "minecraft:torchflower_seeds"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "It is slow: it stays in its hive twice as long as other bees. A $(l:mysticalbees:bees/moon)Moon Bee$(/l) hive within $(bold)8 blocks$() wakes it up, and it works at normal speed.",
+   "title": "Slow, Unless"
+  },
+  {
+   "type": "mysticalbees:centrifuge",
+   "header": "Ancient Comb",
+   "input": "mysticalbees:ancient_comb",
+   "output": "mysticalbees:ancient_nectar",
+   "extra": "productivebees:wax",
+   "text": "1 to 3 clay, Ancient Nectar about 1 time in 10, a pottery sherd about 1 time in 7, Torchflower seeds and Pitcher Pods now and then, and about 1 time in 100 each a Wayfinder, Raiser, Shaper or Host armor trim template or a Sniffer Egg, plus honey and wax. With Better Archeology, its artifact shards and now and then an unidentified artifact."
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:ancient_nectar",
+   "text": "One Ancient Nectar with any Mystical Agriculture seed on the Infusion Altar makes an $(l:mysticalbees:garden/heirloom)Heirloom Seed$(/l).",
+   "link_recipe": false,
+   "title": "Ancient Nectar"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "One old note tells of an Ancient Bee that came out of its amber still wrapped from head to tail.",
+   "title": "A Rumour"
+  }
+ ]
+}

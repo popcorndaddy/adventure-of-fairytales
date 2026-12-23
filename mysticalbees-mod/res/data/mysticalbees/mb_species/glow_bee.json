@@ -1,0 +1,14 @@
+{
+  "climate": "mild",
+  "flower": "mysticalbees:flowers/glow",
+  "primary_color": "#ffd34d",
+  "secondary_color": "#2f5d4a",
+  "genes": {
+    "behavior": 2,
+    "weather_tolerance": 2,
+    "temper": 0
+  },
+  "job": "ripen_vines",
+  "tend_radius": 6,
+  "comb": "mysticalbees:glow_comb"
+}

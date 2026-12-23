@@ -11,7 +11,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)$(bold)Honeybloom$(): Inferium + a flower crop (Nature, Dye or Mystical Flower)$(li)$(bold)Wardlace$(): Iron + Obsidian$(li)$(bold)Stormbloom$(): Air + Redstone$(li)$(bold)Crownflower$(): Stormbloom + Wardlace",
+   "text": "$(li)$(bold)Honeybloom$(): Inferium + a flower crop (Nature, Dye or Mystical Flower)$(li)$(bold)Wardlace$(): Iron + Obsidian$(li)$(bold)Stormbloom$(): Air + Redstone$(li)$(bold)Crownflower$(): Stormbloom + Wardlace$(li)$(bold)Cinderbloom$(): Fire + Nether$(li)$(bold)Rimebloom$(): Water + Ice$(li)$(bold)Mossbloom$(): Nature + Wood$(li)$(bold)Duskshade$(): Soulium + Zombie",
    "title": "The Hybrids"
   },
   {

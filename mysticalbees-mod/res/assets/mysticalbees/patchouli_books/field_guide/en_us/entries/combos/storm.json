@@ -1,0 +1,20 @@
+{
+ "name": "Storm-Fed Field",
+ "icon": "mysticalbees:charged_pollen",
+ "category": "mysticalbees:combos",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "In a thunderstorm, every Thriving crop within 8 blocks of a working Thunder Bee hive grows a stage every minute, and hybrid seeds turn up there three times as often.$(br2)About one minute in four, a harmless bolt (no fire, no damage) strikes one of those crops and leaves Charged Pollen.",
+   "title": "Storm-Fed Field"
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:charged_pollen",
+   "text": "Used on a Mystical Agriculture $(item)Growth Accelerator$(), it makes it work twice as fast for one in-game day. Using another starts the day over.",
+   "link_recipe": false,
+   "title": "Charged Accelerators"
+  }
+ ]
+}

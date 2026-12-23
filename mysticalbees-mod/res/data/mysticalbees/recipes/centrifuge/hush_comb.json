@@ -1,0 +1,38 @@
+{
+  "type": "productivebees:centrifuge",
+  "ingredient": {
+    "item": "mysticalbees:hush_comb"
+  },
+  "outputs": [
+    {
+      "item": {
+        "item": "minecraft:sculk"
+      },
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": {
+        "item": "mysticalbees:hush_pollen"
+      },
+      "chance": 35
+    },
+    {
+      "item": {
+        "item": "minecraft:echo_shard"
+      },
+      "chance": 15
+    },
+    {
+      "item": {
+        "tag": "forge:wax"
+      }
+    },
+    {
+      "fluid": {
+        "fluid": "productivebees:honey"
+      },
+      "amount": 100
+    }
+  ]
+}

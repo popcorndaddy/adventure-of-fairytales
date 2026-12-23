@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:wither_rose",
+    "minecraft:soul_fire",
+    "minecraft:soul_campfire",
+    "mysticalbees:duskshade_flower",
+    "mysticalbees:soul_wax_candle"
+  ]
+}

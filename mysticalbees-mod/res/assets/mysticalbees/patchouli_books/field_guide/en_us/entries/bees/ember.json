@@ -1,0 +1,48 @@
+{
+ "name": "Ember Bee",
+ "icon": "mysticalbees:ember_bee_spawn_egg",
+ "category": "mysticalbees:bees",
+ "sortnum": 13,
+ "pages": [
+  {
+   "type": "patchouli:entity",
+   "entity": "mysticalbees:ember_bee",
+   "name": "Ember Bee",
+   "scale": 1.0,
+   "offset": 0.1,
+   "text": "A fierce bee born from lava. Its flowers are the Emberbell, magma blocks and nether wart. It likes the heat."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Keep $(l:mysticalbees:bees/cinder)Cinder Bees$(/l) in a hive with lava within $(bold)4 blocks$(). Each time one comes out, it may become an Ember Bee: about 1 time in 20, and always by its tenth trip. It keeps its genes and its name.$(br2)This is the only way to get one.",
+   "title": "How to Get One"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Furnaces, smokers and blast furnaces within 4 blocks of an Ember Bee hive cook about a quarter faster while they're lit.",
+   "title": "Its Job"
+  },
+  {
+   "type": "mysticalbees:centrifuge",
+   "header": "Ember Comb",
+   "input": "mysticalbees:ember_comb",
+   "output": "mysticalbees:ember_essence",
+   "extra": "productivebees:wax",
+   "text": "1 or 2 blaze powder, Ember Essence about 1 time in 5, and Ember Honey now and then, plus honey and wax."
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:ember_essence",
+   "text": "With Iron's Spells it counts toward fire runes. The Ember set will be made from it.",
+   "link_recipe": false,
+   "title": "Ember Essence"
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:ember_honey",
+   "text": "Drink it for 30 seconds of Fire Resistance. It also thaws you out if you're freezing.",
+   "link_recipe": false,
+   "title": "Ember Honey"
+  }
+ ]
+}

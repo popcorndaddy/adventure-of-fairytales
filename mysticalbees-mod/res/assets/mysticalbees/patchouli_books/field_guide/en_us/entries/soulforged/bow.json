@@ -1,0 +1,19 @@
+{
+ "name": "Wailing Bow",
+ "icon": "mysticalbees:wailing_bow",
+ "category": "mysticalbees:soulforged",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:wailing_bow",
+   "text": "Draws fast and hits hard. An arrow that hits a mob leaves a $(bold)soul wisp$() that hunts the nearest hostile within 12 blocks and bites it for 4. Built in: Power V, Punch II.",
+   "link_recipe": true,
+   "title": "Soul Wisps"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/wailing_bow"
+  }
+ ]
+}

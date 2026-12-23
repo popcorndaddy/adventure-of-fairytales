@@ -1,0 +1,11 @@
+{
+  "type": "productivebees:advanced_beehive",
+  "ingredient": "mysticalbees:meadow_bee",
+  "results": [
+    {
+      "item": {
+        "item": "mysticalbees:meadow_comb"
+      }
+    }
+  ]
+}

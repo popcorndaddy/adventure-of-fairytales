@@ -1,0 +1,25 @@
+{
+ "name": "Soulforged Armor",
+ "icon": "mysticalbees:soulforged_helmet",
+ "category": "mysticalbees:soulforged",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:soulforged_helmet",
+   "text": "Same numbers as Stormforged: 36 armor in all, toughness 5 a piece, 1 heart, 10% knockback resistance and 10% less magic damage a piece. Never breaks.",
+   "link_recipe": true,
+   "title": "Stats"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "The same enchantments as Stormforged are built in.$(br2)With Iron's Spells: +125 mana and +5% blood spell power a piece, +25% blood spell power and +15% blood resistance for the full set. With Ars Nouveau: +50 mana a piece.",
+   "title": "Built In"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Once every $(bold)5 minutes$(), a hit that would kill you leaves you at $(bold)4 hearts$() instead, and 3 ghost bees burst out to fight for you.$(br2)A Totem of Undying in your hand is used first; Last Breath waits for the next time.",
+   "title": "Full Set: Last Breath"
+  }
+ ]
+}

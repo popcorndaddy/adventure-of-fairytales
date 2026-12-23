@@ -1,1 +1,16 @@
-{ "replace": false, "values": ["mysticalbees:garden_post"] }
+{
+  "replace": false,
+  "values": [
+    "mysticalbees:garden_post",
+    "mysticalbees:meadow_nest",
+    "mysticalbees:bloom_nest",
+    "mysticalbees:glow_nest",
+    "mysticalbees:gale_nest",
+    "mysticalbees:cinder_nest",
+    "mysticalbees:grave_nest",
+    "mysticalbees:echo_nest",
+    "mysticalbees:rime_nest",
+    "mysticalbees:moon_nest",
+    "mysticalbees:thunder_nest"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "candle",
+  "ingredients": [
+    {
+      "item": "mysticalbees:glow_wax"
+    },
+    {
+      "item": "minecraft:string"
+    }
+  ],
+  "result": {
+    "item": "minecraft:candle",
+    "count": 2
+  }
+}

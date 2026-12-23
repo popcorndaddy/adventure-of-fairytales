@@ -1,0 +1,33 @@
+{
+ "name": "Moonsilver Bee",
+ "icon": "mysticalbees:moonsilver_bee_spawn_egg",
+ "category": "mysticalbees:bees",
+ "sortnum": 11,
+ "pages": [
+  {
+   "type": "patchouli:entity",
+   "entity": "mysticalbees:moonsilver_bee",
+   "name": "Moonsilver Bee",
+   "scale": 1.0,
+   "offset": 0.1,
+   "text": "A night-blue bee with moonsilver stripes. Its only flower is $(item)Moonsilver Ore$() from Storage and Industry, the ore found high on mountain tops. It likes the cold."
+  },
+  {
+   "type": "mysticalbees:breeding",
+   "header": "Breeding",
+   "parent1": "mysticalbees:gale_bee_spawn_egg",
+   "parent2": "productivebees:spawn_egg_configurable_bee{EntityTag:{type:\"productivebees:iron\"}}",
+   "entity": "mysticalbees:moonsilver_bee",
+   "text": "Breed a $(l:mysticalbees:bees/gale)Gale Bee$(/l) with Productive Bees' Iron Bee. Keep Moonsilver Ore near the hive."
+  },
+  {
+   "type": "mysticalbees:centrifuge",
+   "header": "Moonsilver Comb",
+   "input": "mysticalbees:moonsilver_comb",
+   "output": "aof_industry:moonsilver_nugget",
+   "extra": "productivebees:wax",
+   "text": "1 to 3 Moonsilver nuggets, plus honey and wax."
+  }
+ ],
+ "flag": "mod:aof_industry"
+}

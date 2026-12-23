@@ -13,7 +13,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "On $(item)Honeybloom$() crops the chance goes up to $(bold)40%$().$(br2)Bloom Pollen goes into every cultivar seed and the Storm Core, so keep a hive of regular bees next to an Inferium farm for the whole game.",
+   "text": "On $(item)Honeybloom$() crops the chance goes up to $(bold)40%$().$(br2)Bloom Pollen goes into every cultivar seed, so keep a hive of regular bees next to an Inferium farm for the whole game.",
    "title": "Farming It"
   }
  ]

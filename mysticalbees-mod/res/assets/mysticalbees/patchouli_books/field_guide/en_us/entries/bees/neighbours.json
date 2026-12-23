@@ -1,0 +1,35 @@
+{
+ "name": "Neighbours",
+ "icon": "minecraft:beehive",
+ "category": "mysticalbees:bees",
+ "sortnum": 17,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Our bees care who lives next door. Some kinds $(bold)feud$() when their hives are within 5 blocks of each other:$(li)Hot bees (Cinder, Ember) with cold bees (Rime, Frost)$(li)The Grave Bee with any living bee$(br2)A bee with one problem (a feud, the wrong climate, or a crowd) is $(bold)uneasy$() and works at half speed. With two at once it is $(bold)Unhappy$() and works at a quarter speed.",
+   "title": "Feuds"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Feuding bees that meet in the air scuffle: they push apart, buzz angrily, and now and then one stings the other. A sting never takes a bee below 2 health.$(br2)An Echo Bee hive with 3 or more other hives within 8 blocks is crowded.$(br2)A bee left Unhappy for three in-game days leaves its hive for good, and forms a $(l:mysticalbees:bees/swarms)swarm$(/l) on a tree nearby if there is one.",
+   "title": "Trouble"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)A $(bold)steaming pot$() (a water cauldron on a lit campfire) within 5 blocks of a hot hive and a cold hive ends their feud, and gives $(l:mysticalbees:combos/steam)Mist Pollen$(/l).$(li)A Moonpetal within 3 blocks of a living bee's hive ends its feud with Grave Bees.$(li)A Moon Bee hive calms its neighbours at night.$(li)Look at a bee with Jade to see what is wrong.",
+   "title": "Making Peace"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Some neighbours help each other:$(li)A Gale Bee hive near a Thunder Bee hive gets its storm speed in any rain.$(li)Crops near both Meadow and Bloom Bees count every visit a little more, so they reach Thriving sooner.",
+   "title": "Good Neighbours"
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:calm_hive_upgrade",
+   "text": "A Productive Bees hive upgrade. Bees in a hive with one are never uneasy or Unhappy, whatever their climate or neighbours.",
+   "link_recipe": false,
+   "title": "Calm Hive Upgrade"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "name": "Steam Garden",
+ "icon": "mysticalbees:mist_pollen",
+ "category": "mysticalbees:combos",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "A hot bee (Cinder or Ember) and a cold bee (Rime or Frost) feud, unless a $(bold)steaming pot$() (a water cauldron on a lit campfire) stands within 5 blocks of both their hives. Then both visit the steam, and about 1 trip in 5 they bring home Mist Pollen.",
+   "title": "Steam Garden"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:mister",
+   "text": "Three copper ingots, glass on either side of a Mist Pollen, and a wooden slab for its foot."
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:mister",
+   "text": "Load it with Mist Pollen by hand or with a hopper (it holds 64). While it has pollen, every crop in the 5x5 around it, one block up or down, stays $(bold)Thriving$() with no bees needed. One pollen lasts 5 minutes. Right-click with an empty hand to take the pollen back out.",
+   "link_recipe": false,
+   "title": "The Mister"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:calm_hive_upgrade",
+   "text": "Four Mist Pollen round an Upgrade Base, with honeycomb blocks in the corners, like Productive Bees' own upgrades. See $(l:mysticalbees:bees/neighbours)Neighbours$(/l)."
+  }
+ ]
+}

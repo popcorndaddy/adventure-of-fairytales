@@ -10,7 +10,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 
 /** Raised 3D plates that sit on top of the worn Stormforged armour. */
 public final class StormAccents {
-    public final ModelPart head, body, rightArm, leftArm, rightLeg, leftLeg, rightBoot, leftBoot, rightKnee, leftKnee;
+    public final ModelPart head, body, rightArm, leftArm, rightBoot, leftBoot, rightKnee, leftKnee;
 
     public StormAccents() {
         MeshDefinition mesh = new MeshDefinition();
@@ -51,6 +51,5 @@ public final class StormAccents {
         rightArm = root.getChild("right_arm"); leftArm = root.getChild("left_arm");
         rightKnee = root.getChild("right_knee"); leftKnee = root.getChild("left_knee");
         rightBoot = root.getChild("right_boot"); leftBoot = root.getChild("left_boot");
-        rightLeg = rightKnee; leftLeg = leftKnee;
     }
 }

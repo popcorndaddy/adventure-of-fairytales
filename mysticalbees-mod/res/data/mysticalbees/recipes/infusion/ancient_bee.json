@@ -1,0 +1,30 @@
+{
+  "type": "mysticalagriculture:infusion",
+  "input": {
+    "item": "mysticalbees:ancient_amber"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:honeycomb"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "minecraft:torchflower_seeds"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "minecraft:torchflower_seeds"
+    }
+  ],
+  "result": {
+    "item": "productivebees:bee_cage",
+    "nbt": "{entity:\"mysticalbees:ancient_bee\",name:\"Ancient Bee\"}"
+  }
+}

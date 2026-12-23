@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " IS",
+    "R S",
+    " IS"
+  ],
+  "key": {
+    "I": {
+      "item": "mysticalbees:soulforged_ingot"
+    },
+    "R": {
+      "item": "minecraft:bone"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:wailing_bow"
+  }
+}

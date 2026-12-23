@@ -1,0 +1,14 @@
+{
+  "climate": "any",
+  "flower": "mysticalbees:flowers/grave",
+  "primary_color": "#6e5646",
+  "secondary_color": "#f2ecdc",
+  "genes": {
+    "temper": 2,
+    "endurance": 2,
+    "behavior": 2
+  },
+  "job": "ripen_wart",
+  "tend_radius": 6,
+  "comb": "mysticalbees:grave_comb"
+}

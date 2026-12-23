@@ -1,0 +1,19 @@
+{
+ "name": "Soul Scythe",
+ "icon": "mysticalbees:soul_scythe",
+ "category": "mysticalbees:soulforged",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:soul_scythe",
+   "text": "A full swing cuts every hostile in a wide arc in front of you and heals you $(bold)1 health$() for each mob it hits, up to 3. Its kills give 2 Souls. Built in: Sharpness V, Looting III.",
+   "link_recipe": true,
+   "title": "Wide Sweep"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/soul_scythe"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "name": "Thunderstrike Hammer",
+ "icon": "mysticalbees:thunderstrike_hammer",
+ "category": "mysticalbees:stormforged",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:thunderstrike_hammer",
+   "text": "Slow and heavy. A full swing chains lightning from the mob you hit to $(bold)3 more$() nearby. Built in: Sharpness V, Looting III.",
+   "link_recipe": true,
+   "title": "Heavy Hits"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "At full Charge, $(bold)crouch and strike the ground$(): a shockwave knocks back every hostile within 5 blocks and lightning strikes each one. It spends all your Charge.$(br2)Lightning only ever hits hostile mobs: never players, pets, villagers or golems.",
+   "title": "The Slam"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/thunderstrike_hammer"
+  }
+ ]
+}

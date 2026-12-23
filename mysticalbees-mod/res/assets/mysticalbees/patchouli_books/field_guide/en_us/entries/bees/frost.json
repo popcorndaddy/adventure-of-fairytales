@@ -1,0 +1,41 @@
+{
+ "name": "Frost Bee",
+ "icon": "mysticalbees:frost_bee_spawn_egg",
+ "category": "mysticalbees:bees",
+ "sortnum": 8,
+ "pages": [
+  {
+   "type": "patchouli:entity",
+   "entity": "mysticalbees:frost_bee",
+   "name": "Frost Bee",
+   "scale": 1.0,
+   "offset": 0.1,
+   "text": "Never found wild. A Rime Bee kept in a hive in the Twilight Forest's snowy forest or glacier, or in Aquamirae's Ice Maze, may come back as a Frost Bee, about 1 trip in 20 and always by its tenth. It keeps its genes and name. Its flowers are the Frost Bloom, packed ice and blue ice."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Hostile mobs that come within 6 blocks of a Frost Bee's hive are slowed (Slowness II) while they stay near. It never slows players, pets or villagers.",
+   "title": "Its Job"
+  },
+  {
+   "type": "mysticalbees:centrifuge",
+   "header": "Frost Comb",
+   "input": "mysticalbees:frost_comb",
+   "output": "mysticalbees:frost_essence",
+   "extra": "productivebees:wax",
+   "text": "A block of blue ice, Frost Essence about 1 time in 5, and with Iron's Spells a Permafrost Shard about 1 time in 10, plus honey and wax."
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:frost_essence",
+   "text": "With Iron's Spells it counts toward ice runes and ice upgrades.",
+   "link_recipe": false,
+   "title": "Frost Essence"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Some say a Rime Bee with a crown of ice becomes one in a red scarf when it turns, and that he leaves frost wherever he flies.",
+   "title": "A Rumour"
+  }
+ ]
+}

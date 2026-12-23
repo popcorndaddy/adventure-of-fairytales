@@ -1,0 +1,21 @@
+{
+  "type": "mysticalagriculture:infusion",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mysticalagriculture:pig_iron_seeds"
+    }
+  ],
+  "input": {
+    "item": "mysticalagriculture:pig_iron_seeds"
+  },
+  "ingredients": [
+    {
+      "item": "mysticalbees:ancient_nectar"
+    }
+  ],
+  "result": {
+    "item": "mysticalagriculture:pig_iron_seeds",
+    "nbt": "{MysticalBeesHeirloom:1b}"
+  }
+}

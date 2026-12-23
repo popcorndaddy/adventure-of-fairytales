@@ -1,0 +1,13 @@
+{
+  "climate": "hot",
+  "flower": "mysticalbees:flowers/ember",
+  "primary_color": "#8e7f77",
+  "secondary_color": "#f47c2c",
+  "genes": {
+    "temper": 1,
+    "weather_tolerance": 1
+  },
+  "job": "melt_snow",
+  "tend_radius": 5,
+  "comb": "mysticalbees:cinder_comb"
+}

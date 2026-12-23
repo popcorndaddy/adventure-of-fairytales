@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#mysticalbees:has_thunder_nest",
+  "features": "mysticalbees:thunder_nest",
+  "step": "vegetal_decoration"
+}

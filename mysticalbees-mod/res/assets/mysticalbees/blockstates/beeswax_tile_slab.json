@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "mysticalbees:block/beeswax_tile_slab"
+    },
+    "type=top": {
+      "model": "mysticalbees:block/beeswax_tile_slab_top"
+    },
+    "type=double": {
+      "model": "mysticalbees:block/beeswax_tiles"
+    }
+  }
+}

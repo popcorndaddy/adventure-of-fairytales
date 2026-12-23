@@ -1,0 +1,21 @@
+{
+  "type": "mysticalagriculture:infusion",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mysticalagriculture:ghast_seeds"
+    }
+  ],
+  "input": {
+    "item": "mysticalagriculture:ghast_seeds"
+  },
+  "ingredients": [
+    {
+      "item": "mysticalbees:ancient_nectar"
+    }
+  ],
+  "result": {
+    "item": "mysticalagriculture:ghast_seeds",
+    "nbt": "{MysticalBeesHeirloom:1b}"
+  }
+}

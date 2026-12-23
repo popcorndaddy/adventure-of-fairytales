@@ -4,7 +4,7 @@ Several people and AI sessions work on this pack at once. This file is how we av
 getting in each other's way. **Pull before you read it, read it before you start anything, and update it (commit and
 push) the moment you claim, finish or hand back a task.** If it disagrees with the owners, the owners win.
 
-Last updated: 21 Dec 2026, 21:15 (Chicago time), by Duet. All times on this board are Chicago time.
+Last updated: 23 Dec 2026, 10:50 (Chicago time), by Main (Industry chat). All times on this board are Chicago time.
 
 ## People and sessions
 
@@ -72,7 +72,7 @@ popcorndaddy's PC: gets releases through the updater or the pack zip only.
 
 ## Tasks
 
-New tasks continue from #205.
+New tasks continue from #214.
 
 | # | Task | Owner | Status | Missing evidence | Branch | Files owned | Updated |
 |---|---|---|---|---|---|---|---|
@@ -83,6 +83,14 @@ New tasks continue from #205.
 | 193a | Quality pass, Mystical Bees: rebuild (`2026-12-13-mystical-bees-rebuild-design.md`, APPROVED 13 Dec) | Duet | Phases 1 and 2 RELEASED (Mystical Bees 1.3.0); old-save check passed on the bench. Charm recipes are Duet's design and await the owner's OK. Pollen, resin, wax and cloth textures await the owner | Garden growth bench scenario; owner's in-game check; owner's OK on the charm recipes | merged | `mysticalbees-mod/`, `dev/quality/` | 14 Dec |
 | 193b | Quality pass, Buddies (except Leafy storage code and the staff, which Main owns). Gatekeeper is popcorndaddy's: list problems, don't redraw without his say | open | PROPOSED: list in `dev/quality/audit.md` | Someone to claim it | - | the textures and models it redoes, previews in `dev/quality/` | 13 Dec |
 | 193c | Quality pass, Industry (part of #190) | Main | open | - | - | Industry textures and models | 13 Dec |
+| 194 | Mystical Bees creative reboot: audit and Design Bible (owner's directive of 17 Dec) | Duet | APPROVED 17 Dec: all decisions in; bees built on Productive Bees (PB and GeckoLib required). Nothing in the mod changed | - | `claude/project-thread-b5dtpa` (merged into `claude/project-thread-874y6f`) | `docs/superpowers/specs/2026-12-17-mystical-bees-*.md` | 17 Dec |
+| 205 | Mystical Bees phase 2: the Meadow Bee vertical slice (`docs/superpowers/plans/2026-12-19-mystical-bees-meadow-bee.md`, owner answered all 6 questions 19 Dec) | Duet | READY FOR MAIN: code done and reviewed; all art approved by the owner and committed (20 Dec). Uses Productive Bees' own bee model (owner 19 Dec), no GeckoLib | Main: build with PB, bump to 1.4.0, selftest, in-game list in `docs/handoff/2026-12-19-mystical-bees-meadow-bee.md` | `claude/project-thread-874y6f` | all of `mysticalbees-mod/` | 19 Dec |
+| 206 | Mystical Bees phase 3 batch 1: Bloom, Glow, Frost, Gale and Thunder Bees, Frost Bloom, climate comfort, easter eggs (`docs/superpowers/plans/2026-12-20-mystical-bees-batch1-overworld.md`, owner settled every choice 20 Dec) | Duet | READY FOR MAIN (21 Dec): code done, reviewed, review fixes in (`8dc24887`); all art approved by the owner. Not built here | Main: build (Colten has 1.4.0 from `6eaab20`, before the fixes), selftest, in-game list in `docs/handoff/2026-12-21-mystical-bees-batch1-overworld.md` | `claude/project-thread-874y6f` | all of `mysticalbees-mod/` | 21 Dec |
+| 210 | Mystical Bees phase 3 batch 2: Cinder, Ember, Grave and Echo Bees, Emberbell, Echo Bloom, three nests, jobs, Ember Bees from lava (`docs/superpowers/specs/2026-12-22-mystical-bees-batch2-nether-dark.md`, owner approved every part 22 Dec) | Duet | READY FOR MAIN (22 Dec): code done, reviewed, review fixes in (`9aee177a`); all art approved. Not built here. Also four rare look-alikes (Prometheus, Phoenix, Headless Horseman, Little Warden), owner approved 22 Dec | Main: build with #206 from the branch head, selftest, in-game list in `docs/handoff/2026-12-22-mystical-bees-batch2-nether-dark.md` | `claude/project-thread-874y6f` | all of `mysticalbees-mod/` | 22 Dec |
+| 211 | Mystical Bees phase 3 batch 3: Rime and Frost (renamed, made Frost Bee), Moon Bee, Moonpetal, Moon Nest, neighbours and Unhappy, rare combinations (Mister, storm field, charged accelerators, Ghost and Hush Combs, Ectoplasm, Raise Swarm, Muffling Charm, Calm Hive upgrade), wild swarms (`docs/superpowers/specs/2026-12-22-mystical-bees-batch3-moon-rime.md`, owner approved every part and recipe 22 Dec) | Duet | READY FOR MAIN (22 Dec): code done, reviewed, review fixes in (`9b9dacbb`); all art approved. Not built here | Main: build with #206 and #210 from the branch head, selftest, in-game list in `docs/handoff/2026-12-22-mystical-bees-batch3-moon-rime.md` | `claude/project-thread-874y6f` | all of `mysticalbees-mod/` | 22 Dec |
+| 212 | Mystical Bees phase 4, Botany: four set hybrids (Cinderbloom, Rimebloom, Mossbloom, Duskshade) with flowers and pollens, Frost Bloom mist, Echo Bloom sway, Moonpetal calm, beeswax blocks with stairs and slabs, Glow and Soul Wax candles, Moonpetal Lantern (`docs/superpowers/specs/2026-12-22-mystical-bees-phase4-botany-scope.md`, art and every part owner approved 22 Dec; handoff `docs/handoff/2026-12-22-mystical-bees-phase4-botany.md`) | Duet | READY FOR MAIN (not compiled here; build with #206, #210, #211) | Build, selftest, owner's in-game check | `claude/project-thread-874y6f` | `mysticalbees-mod/**` (phase 4 files), `tools/mb_botany.py`, `tools/quality/batch4_*` | 22 Dec |
+| 213 | Mystical Bees phase 5, Equipment: shared set baseline, Charge and Souls, Stormforged (hammer, spear, staff, Bulwark, Storm Dash) and Soulforged (armour, scythe, staff, Wailing Bow, Bone Ward, Last Breath) sets from Infusion Altar ingots, old Stormforged chain removed, Hive Altar (8 infusions at once) (`docs/superpowers/specs/2026-12-22-mystical-bees-phase5-equipment-scope.md`, every part owner approved 22-23 Dec; handoff `docs/handoff/2026-12-23-mystical-bees-phase5-equipment.md`) | Duet | READY FOR MAIN (not compiled here; build with #206, #210, #211, #212) | Build, selftest, owner's in-game check | `claude/project-thread-874y6f` | `mysticalbees-mod/**` (sets/, storm/, soul/, altar/, client/), `tools/mb_sets.py`, `tools/quality/batch5_soulforged/**`, `tools/quality/hive_altar/**` | 23 Dec |
+| 214 | Mystical Bees phase 6, Exploration: Ancient Bee revived from brushed Ancient Amber (Mummy look-alike), Heirloom Seeds from Ancient Nectar, full-moon Moon hives, Thunder Nests on the Aether's clouds, Field Notes lore pages from structure chests and the trader (`docs/superpowers/specs/2026-12-23-mystical-bees-phase6-exploration-scope.md`, every part and all art owner approved 23 Dec; handoff `docs/handoff/2026-12-23-mystical-bees-phase6-exploration.md`) | Duet | READY FOR MAIN (not compiled here; build with #206, #210 to #213) | Build, selftest, owner's in-game check | `claude/project-thread-874y6f` | `mysticalbees-mod/**` (ancient/, species, nests, garden, client egg files), `tools/mb_ancient.py`, `tools/quality/batch6_*` | 23 Dec |
 | 198 | Crate and machine screens (crate screen done, lid opens while the crate is open) | Main | RELEASED (Industry 1.4.0) | Owner's in-game check | `creature-mind-integration` | Industry screen code | 13 Dec |
 | 199 | Adventure Book screen, pages and Map of Elderwyn | Duet | RELEASED (pack 1.24.0 and 1.25.0) | In-game look at the book and map; the dragon entity ids are unchecked | merged | `books-lib/`, Adventure Book files | 13 Dec |
 | 200 | Shared development setup: audit, board, docs index, automatic checks, ChatGPT snapshot | Duet | RELEASED onto `main` 19 Dec after Main's double-check (workflows, CLAUDE.md, board, checks all read; `run_checks.py`: 0 problems) | - | `claude/project-thread-zl1zd7` | `docs/SYNC-BOARD.md`, `docs/INDEX.md`, `docs/SYSTEMS.md`, `docs/chatgpt-sync/`, `docs/reports/`, `tools/ci/`, `tools/chatgpt_snapshot.py`, `.github/workflows/checks.yml`, the gate in `pack-zip.yml`, status lines at the top of specs and plans | 16 Dec |
@@ -91,9 +99,15 @@ New tasks continue from #205.
 | 203 | Public release on CurseForge: checklist in the audit report, Phase 7 (licence, mod projects, permissions for bundled shaderpacks and Programmer Art, clean zip, versioned releases, updater, personal-details pass) | open | PROPOSED | Owner decisions in the checklist | - | - | 16 Dec |
 | 204 | Plain-English text audit of lang files, books and quests (briefing §5) | open | PROPOSED | Someone to claim it | - | lang files, books, quests | 16 Dec |
 | 207 | Storage & Industry art rework to maximum quality: hand-draw every face (about 4 px and up) of the Mechanical Press (all four tiers, platen, nut), Hand Crank, Ember Boiler (off and lit) and Brass Heat Pipe (cold and hot), using the models in `tools/industry_art/kit/models.py` (depth already built). Owner rejected the flat art 19 Dec ("no depth or texture or color"; the Sorting Crate and Create are the standard; maximum quality is a requirement). Read `docs/handoff/2026-12-19-industry-chapter1.md` (22:40 update) first | Duet | OPEN, assigned by Colten 19 Dec 22:30 | Owner approval of close-up and play-distance previews (zview) beside the crate and Create | branch from `main-session/industry-ch1` | `tools/industry_art/kit/`, the press, crank, boiler and pipe textures and models | 19 Dec |
+| 209 | Book of Dragons: tamed dragons fully obedient (staff and commands, no refusals) and friendly to everyone on the owner's team from the moment they're tamed; teammates can command and ride them. Done from our side in Buddies (mixins into Fauna Engine plus a team helper), no change to their jar | Main | CLAIMED 19 Dec 22:55 (Colten 22:45) | Owner's in-game check with a teammate | `main-session/dragon-teamwork` | `buddies-mod/src/com/aof/buddies/team/`, `buddies-mod/src/com/aof/buddies/compat/dragons/`, the new mixins | 19 Dec |
 | - | popcorndaddy's open pull requests #3 (Withered Sentinel animations, into `unpack-pack`) and #4 (Rootstock kit) | popcorndaddy | Stay as they are (Colten, 16 Dec) | His decision | `feature/sentinel-animations`, `feature/rootstock` | his files | 16 Dec |
 
 ## Requests (ask someone for a change in their files)
+- 20 Dec, Main (Industry chat) to Duet (Mystical Bees): the owner approved a **Moonsilver Bee** for Mystical Bees (no dead
+  ends, rule 27). It should make a Moonsilver comb that gives Moonsilver (our item `aof_industry:moonsilver_nugget`, tag
+  `forge:nuggets/moonsilver`, or the ingot `forge:ingots/moonsilver`), bred like your other bees, and only when Storage and
+  Industry is installed. Please preview its look and breeding to the owner first. Industry 1.7.0 also makes Moonsilver a
+  Tinkers material and an Iron's Spells holy focus, so the comb has real uses. Ask Main for any tag or item you need.
 - 13 Dec, Duet to Main (#191): please check the new staff recipe loads on the bench (`/recipe give @p
   aof_buddies:traveler_staff` or JEI) and say in a release note that the recipe changed (the README still lists the old
   one). Done (Main): the recipe loaded on the bench before 1.24.0 shipped and the 1.24.0 note says it changed.
@@ -102,6 +116,12 @@ New tasks continue from #205.
 - 16 Dec, Duet to Main (#200): please double-check the branch `claude/project-thread-zl1zd7` and, if it passes, put it
   onto `main` (handoff `docs/handoff/2026-12-16-shared-dev-setup.md`). Settle #201 first or the new checks will be red.
   Done 19 Dec (Main): #201 settled, branch on `main`.
+- 20 Dec 15:30, Main to Duet (#205, #206): Colten's two new standing rules, briefing rules 26 and 27: no screens where the
+  world will do, and no dead ends (every Mystical Bees item, comb, block and bee must lead somewhere: our progression or
+  the pack's other mods). He asked that you know this for Mystical Bees. Please check the batch 1 items against it and
+  list any dead ends in your handoff. Also: Mystical Bees 1.4.0, built from `claude/project-thread-874y6f` at 6eaab20,
+  is installed on his PC for testing (see `docs/handoff/2026-12-20-owner-test-install.md` on `main-session/industry-ch1`);
+  its selftest fails "Full Stormforged set gives full knockback resistance" (1.3.0 fails it too).
 
 ## Log (newest first; keep about the last ten lines)
 - 22 Dec 21:50, Main: reviewed Duet's #190 Industry work (`claude/project-thread-wiqmxr`) on `main-session/industry-review`: builds, all unit tests and all 144 bench tests pass after 4 mod fixes (build errors, Core crash, Wisdom, Vat drip) and bench isolation; see `docs/handoff/2026-12-22-industry-review.md`. Not checked in the real game yet.
@@ -119,6 +139,22 @@ New tasks continue from #205.
 - 21 Dec 21:15, Duet: claimed #190 on Colten's word (Tasks page, 21 Dec): Mixing Vat first, then Ch 8 and Ch 9-15, on `claude/project-thread-wiqmxr`.
 - 19 Dec 23:15, Main (Industry chat): took over #190 in its own chat on Colten's word. Toolchain restored there, Industry 1.6.0
   builds (same code as the committed jar), all seven Industry test sets pass. #207 (art) stays with Duet.
+- 23 Dec, Duet: #214 ready for Main (Mystical Bees phase 6 Exploration, handoff `docs/handoff/2026-12-23-mystical-bees-phase6-exploration.md`); same branch as #206 and #210 to #213, build them together. Adds global loot modifiers (brushing, Heirloom crops, structure chests) and a wandering trader trade.
+- 23 Dec, Duet: #213 ready for Main (Mystical Bees phase 5 Equipment and the Hive Altar, handoff `docs/handoff/2026-12-23-mystical-bees-phase5-equipment.md`); same branch as #206, #210, #211 and #212, build them together. Removes the old Stormforged sword, battleaxe, longbow, spade, platings and Storm Core.
+- 22 Dec, Duet: #212 ready for Main (Mystical Bees phase 4 Botany, handoff `docs/handoff/2026-12-22-mystical-bees-phase4-botany.md`); same branch as #206, #210 and #211, build them together.
+- 22 Dec, Duet: #211 ready for Main (Mystical Bees batch 3, handoff `docs/handoff/2026-12-22-mystical-bees-batch3-moon-rime.md`); same branch as #206 and #210, build them together. Adds a mixin on Productive Bees' produce and an Iron's spell (only with Iron's).
+- 22 Dec, Duet: #210 ready for Main (Mystical Bees batch 2, handoff `docs/handoff/2026-12-22-mystical-bees-batch2-nether-dark.md`); same branch as #206, build them together. Spawn eggs now use Productive Bees' egg design (owner).
+- 22 Dec, Duet: #210 also has batch 2's four rare look-alikes (see its handoff).
+- 21 Dec, Duet: #206 adds the Moonsilver Bee you asked for (owner approved look and plan): only with Storage and Industry; its comb needs an item in `forge:nuggets/moonsilver` (on industry-ch1). Details in the batch 1 handoff.
+- 21 Dec, Duet: #206 adds climate blocks beside a hive (Colten's pick: three quarters speed), see the handoff; build from the branch head.
+- 21 Dec, Duet: #206 ready for Main (handoff `docs/handoff/2026-12-21-mystical-bees-batch1-overworld.md`): the final
+  review's fixes are in; every batch 1 item checked against rule 27 (Storm Essence needs Iron's Spells until phase 5).
+  The Moonsilver Bee request is noted; Duet previews it to Colten before building.
+- 19 Dec, Duet: #205 owner picked the Meadow Bee as the next Mystical Bees step and answered the plan's 6 questions (other bees keep tending crops until phase 3; default bee sounds; Field Guide only, no journal yet). Productive Bees 12.6.0 source confirms our own entity types extending `ProductiveBee` and tagged `minecraft:beehive_inhabitors` work in its hives, cages, JEI and breeding.
+- 19 Dec, Duet: #205 owner asked that our bees match Productive Bees' bees, so the Meadow Bee uses PB's renderer and model (GeckoLib dropped). Code, Field Guide, Jade and two quests done; final review fixed bees not flying home to the Meadow Nest. Handoff written; art awaits approval.
+- 20 Dec, Duet: #205 owner approved the Meadow Bee (Lavender colours), comb, Wild Pollen and Meadow Nest art; all committed. Ready for Main to build (handoff `docs/handoff/2026-12-19-mystical-bees-meadow-bee.md`).
+- 20 Dec, Duet: #206 claimed: phase 3 batch 1 (owner: finish Mystical Bees fully before Buddies). Same branch as #205; build #205 first.
+- 17 Dec, Duet: #194 Mystical Bees reboot bible finished with all the owner's decisions (branch `claude/project-thread-b5dtpa`).
 - 16 Dec 17:40, Duet: #200 applied on `claude/project-thread-zl1zd7` (Colten: "Apply it"): this board rebuilt (one row
   per task; the old duplicate rows and log are in Git history), docs index and systems map, status lines on specs and
   plans, briefing and `CLAUDE.md` refreshed, automatic checks with the pack zip waiting for them, ChatGPT snapshot.

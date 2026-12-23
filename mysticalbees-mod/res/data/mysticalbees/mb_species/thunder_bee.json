@@ -1,0 +1,15 @@
+{
+  "climate": "cold",
+  "flower": "mysticalbees:flowers/storm",
+  "primary_color": "#ffe066",
+  "secondary_color": "#33335e",
+  "genes": {
+    "weather_tolerance": 2,
+    "temper": 2,
+    "endurance": 2,
+    "productivity": 1
+  },
+  "job": "storm_guard",
+  "tend_radius": 8,
+  "comb": "mysticalbees:thunder_comb"
+}

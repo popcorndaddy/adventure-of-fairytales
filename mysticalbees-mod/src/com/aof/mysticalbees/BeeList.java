@@ -8,6 +8,7 @@ public final class BeeList {
             "air", "earth", "fire", "dirt", "deepslate", "nature", "nether", "honey", "pig", "chicken", "cow", "sheep",
             "squid", "fish", "turtle", "rabbit", "nether_quartz", "spider", "mystical_flower", "steeleaf", "ironwood",
             "knightmetal", "fiery_ingot", "honeybloom", "stormbloom", "wardlace", "crownflower");
-    public static final List<String> CULTIVARS = List.of("honeybloom", "stormbloom", "wardlace", "crownflower");
+    public static final List<String> CULTIVARS = List.of("honeybloom", "stormbloom", "wardlace", "crownflower",
+            "cinderbloom", "rimebloom", "mossbloom", "duskshade");
     private BeeList() {}
 }

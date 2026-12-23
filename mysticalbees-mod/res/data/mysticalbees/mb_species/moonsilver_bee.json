@@ -1,0 +1,14 @@
+{
+  "climate": "cold",
+  "flower": "mysticalbees:flowers/moonsilver",
+  "primary_color": "#464d8c",
+  "secondary_color": "#d8e0f5",
+  "genes": {
+    "endurance": 1,
+    "weather_tolerance": 1,
+    "temper": 1
+  },
+  "job": "none",
+  "tend_radius": 0,
+  "comb": "mysticalbees:moonsilver_comb"
+}

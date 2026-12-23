@@ -1,0 +1,24 @@
+{
+ "name": "Tempest Spear",
+ "icon": "mysticalbees:tempest_spear",
+ "category": "mysticalbees:stormforged",
+ "sortnum": 5,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:tempest_spear",
+   "text": "Hold right-click and let go to throw it, like a trident. It always flies back to you, and flies faster in the rain. If you are gone when it turns back, it drops where it is.",
+   "link_recipe": true,
+   "title": "Thrown"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "At full Charge, the spear calls down a $(bold)lightning bolt$() where it lands and spends the Charge. A full Stormforged set keeps you safe from your own bolt.",
+   "title": "Lightning"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/tempest_spear"
+  }
+ ]
+}

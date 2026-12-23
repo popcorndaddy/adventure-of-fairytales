@@ -1,0 +1,25 @@
+{
+ "name": "Gravecaller Staff",
+ "icon": "mysticalbees:gravecaller_staff",
+ "category": "mysticalbees:soulforged",
+ "sortnum": 5,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:gravecaller_staff",
+   "text": "Right-click to raise a $(bold)ghost bee for every 5 Souls$(), up to 3 at once. They fight for 15 seconds.",
+   "link_recipe": true,
+   "title": "Raise the Dead"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "In your main hand it counts as a blood staff: +25% blood spell power, +10% spell power and +200 mana. It pairs with the $(bold)Raise Swarm$() spell, which calls the same ghost bees.",
+   "title": "Iron's Spells",
+   "flag": "mod:irons_spellbooks"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/gravecaller_staff"
+  }
+ ]
+}

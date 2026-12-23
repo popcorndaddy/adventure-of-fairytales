@@ -1,0 +1,12 @@
+{
+  "type": "productivebees:bee_spawning",
+  "ingredient": {
+    "item": "mysticalbees:moon_nest"
+  },
+  "biomes": "#mysticalbees:has_moon_nest",
+  "results": [
+    {
+      "bee": "mysticalbees:moon_bee"
+    }
+  ]
+}

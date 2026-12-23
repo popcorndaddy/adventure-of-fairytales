@@ -1,0 +1,13 @@
+{
+  "climate": "mild",
+  "flower": "mysticalbees:flowers/echo",
+  "primary_color": "#1f3b48",
+  "secondary_color": "#4fe3d6",
+  "genes": {
+    "behavior": 2,
+    "temper": 0
+  },
+  "job": "quiet_sculk",
+  "tend_radius": 8,
+  "comb": "mysticalbees:echo_comb"
+}

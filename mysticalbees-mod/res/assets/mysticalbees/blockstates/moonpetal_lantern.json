@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "mysticalbees:block/moonpetal_lantern"
+    },
+    "hanging=true": {
+      "model": "mysticalbees:block/moonpetal_lantern_hanging"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
  "name": "Your Road Ahead",
- "icon": "mysticalbees:stormforged_sword",
+ "icon": "mysticalbees:thunderstrike_hammer",
  "category": "mysticalbees:start",
  "sortnum": 1,
  "pages": [
@@ -11,7 +11,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)$(bold)4.$() Breed the $(item)Storm$() and $(item)Ward Bees$().$(li)$(bold)5.$() Cross Thriving Stormbloom with Wardlace for $(item)Crownflower$().$(li)$(bold)6.$() Centrifuge cultivar combs for $(item)resins$().$(li)$(bold)7.$() Build the parts and upgrade Awakened Supremium gear."
+   "text": "$(li)$(bold)4.$() Breed the $(item)Storm$() and $(item)Ward Bees$().$(li)$(bold)5.$() Cross Thriving Stormbloom with Wardlace for $(item)Crownflower$().$(li)$(bold)6.$() Infuse a set's essence, hybrid essence and rare drop into its ingot on the Infusion Altar.$(li)$(bold)7.$() Craft the $(l:mysticalbees:stormforged/overview)Stormforged$(/l) or $(l:mysticalbees:soulforged/overview)Soulforged$(/l) gear."
   },
   {
    "type": "patchouli:spotlight",

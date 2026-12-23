@@ -1,0 +1,12 @@
+{
+  "type": "productivebees:bee_spawning",
+  "ingredient": {
+    "item": "mysticalbees:cinder_nest"
+  },
+  "biomes": "#mysticalbees:has_cinder_nest",
+  "results": [
+    {
+      "bee": "mysticalbees:cinder_bee"
+    }
+  ]
+}

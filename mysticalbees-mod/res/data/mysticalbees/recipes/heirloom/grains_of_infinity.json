@@ -1,0 +1,21 @@
+{
+  "type": "mysticalagriculture:infusion",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mysticalagriculture:grains_of_infinity_seeds"
+    }
+  ],
+  "input": {
+    "item": "mysticalagriculture:grains_of_infinity_seeds"
+  },
+  "ingredients": [
+    {
+      "item": "mysticalbees:ancient_nectar"
+    }
+  ],
+  "result": {
+    "item": "mysticalagriculture:grains_of_infinity_seeds",
+    "nbt": "{MysticalBeesHeirloom:1b}"
+  }
+}

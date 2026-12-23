@@ -11,7 +11,7 @@ import com.blakebr0.mysticalagriculture.api.lib.PluginConfig;
 import com.blakebr0.mysticalagriculture.api.registry.ICropRegistry;
 import net.minecraft.resources.ResourceLocation;
 
-/** Registers the four Mystical Bees cultivars as real Mystical Agriculture crops. */
+/** Registers the eight Mystical Bees cultivars (hybrids) as real Mystical Agriculture crops. */
 @MysticalAgriculturePlugin
 public class MBCropPlugin implements IMysticalAgriculturePlugin {
     @Override
@@ -28,6 +28,11 @@ public class MBCropPlugin implements IMysticalAgriculturePlugin {
         registry.register(crop("stormbloom", CropTier.FOUR, CropTextures.FLOWER_ROCK_BLANK, CropTextures.ESSENCE_GEM_BLANK, 0x4FB2FF));
         registry.register(crop("wardlace", CropTier.FOUR, CropTextures.FLOWER_ROCK_BLANK, CropTextures.ESSENCE_QUARTZ_BLANK, 0x9C6BE8));
         registry.register(crop("crownflower", CropTier.FIVE, CropTextures.FLOWER_INGOT_BLANK, CropTextures.ESSENCE_DIAMOND_BLANK, 0xFFD54A));
+        // phase 4's set hybrids: one tier above the higher parent, like the hybrids above
+        registry.register(crop("cinderbloom", CropTier.THREE, CropTextures.FLOWER_INGOT_BLANK, CropTextures.ESSENCE_FLAME_BLANK, 0xE8642C));
+        registry.register(crop("rimebloom", CropTier.TWO, CropTextures.FLOWER_ROCK_BLANK, CropTextures.ESSENCE_GEM_BLANK, 0x8CDDF5));
+        registry.register(crop("mossbloom", CropTier.THREE, CropTextures.FLOWER_DUST_BLANK, CropTextures.ESSENCE_DUST_BLANK, 0x7DB33A));
+        registry.register(crop("duskshade", CropTier.FIVE, CropTextures.FLOWER_FACE_BLANK, CropTextures.ESSENCE_QUARTZ_BLANK, 0x7A52A8));
     }
 
     private static Crop crop(String name, CropTier tier, ResourceLocation flower, ResourceLocation essence, int color) {

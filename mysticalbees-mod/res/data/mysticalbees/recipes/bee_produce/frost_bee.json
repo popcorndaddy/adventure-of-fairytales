@@ -1,0 +1,11 @@
+{
+  "type": "productivebees:advanced_beehive",
+  "ingredient": "mysticalbees:frost_bee",
+  "results": [
+    {
+      "item": {
+        "item": "mysticalbees:frost_comb"
+      }
+    }
+  ]
+}

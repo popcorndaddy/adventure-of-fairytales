@@ -1,0 +1,51 @@
+from sf import *
+LEGS=mirror([
+".........ooooooo",
+"........obbbe23h",
+".......oo55bd22i",
+".......ob66oo233",
+"......oo65o31o44",
+"......oo6o131o44",
+".......ooo332o34",
+"........o2331o33",
+"........o23222o1",
+"........o38322o.",
+"........o25721o.",
+"........o21564o.",
+".......oo22o44o.",
+".......o2bccb1o.",
+".......obcdecb..",
+"......ogbcgcb1o.",
+"......ohg2bb1o..",
+".......og2222o..",
+".......o33221o..",
+".......o2c688o..",
+".......od7666o..",
+"......odb7611o..",
+"......od861o2o..",
+"......oooooo....",
+])
+BOOTS=mirror([
+"........oooooo..",
+"......oo111oooo.",
+"......ob111b8oo.",
+"......o7bd866oo.",
+"......o56b6oooo.",
+"......oo66o11oo.",
+".......o1g122o..",
+".......o1hg12o..",
+".......o2ih12o..",
+".......o2hji2o..",
+".......o2ghg2o..",
+"......o44233boo.",
+".....1o4321b6oo.",
+"....ood332866oo.",
+"....odccb65622o.",
+"....o888665ooo..",
+"....oooooooo....",
+])
+PIECES['leggings']=pad(LEGS,4); PIECES['boots']=pad(BOOTS,7)
+if __name__=='__main__':
+    S='/home/user/aof/mysticalbees-mod/res/assets/mysticalbees/textures/item/'
+    V='/home/user/ref/mcassets/assets/minecraft/textures/item/'
+    sheet(['leggings','boots'],[V+'netherite_leggings.png',S+'stormforged_leggings.png',S+'stormforged_boots.png'])

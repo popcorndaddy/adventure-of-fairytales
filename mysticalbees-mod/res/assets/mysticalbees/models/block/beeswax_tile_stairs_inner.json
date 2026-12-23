@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "mysticalbees:block/beeswax_tiles",
+    "top": "mysticalbees:block/beeswax_tiles",
+    "side": "mysticalbees:block/beeswax_tiles"
+  }
+}

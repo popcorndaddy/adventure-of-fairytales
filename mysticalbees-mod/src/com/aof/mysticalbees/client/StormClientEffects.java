@@ -1,7 +1,6 @@
 package com.aof.mysticalbees.client;
 
 import com.aof.mysticalbees.storm.StormArmor;
-import com.aof.mysticalbees.storm.StormWeapons;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
@@ -49,14 +48,23 @@ public class StormClientEffects {
         if (p == mc.player && mc.options.getCameraType().isFirstPerson()) return;
         Vec3 look = p.getLookAngle();
         Vec3 right = new Vec3(-look.z, 0, look.x).normalize();
-        boolean sword = p.getMainHandItem().getItem() instanceof StormWeapons.Sword;
-        boolean bow = p.isUsingItem() && p.getUseItem().getItem() instanceof StormWeapons.Bow;
+        boolean sword = p.getMainHandItem().getItem() instanceof com.aof.mysticalbees.storm.ThunderHammer;
+        boolean bow = p.isUsingItem() && p.getUseItem().getItem() instanceof com.aof.mysticalbees.storm.TempestSpear;
         // only faint, tiny flashes right on the gear: no arcs reaching off it
         if (sword && p.tickCount % 40 == 0) {
             Vec3 hand = p.position().add(0, 1.05, 0).add(right.scale(0.42)).add(look.scale(0.35));
             Fx.flash(l, hand.add(0, 0.3 + r.nextDouble() * 0.5, 0).add(look.scale(0.2)), r);
         }
         if (bow && p.tickCount % 20 == 0) Fx.flash(l, p.position().add(0, 1.4, 0).add(look.scale(0.6)), r);
+        // the staffs' floating heads: soul flames circling the skull, sparks around the orb
+        var main = p.getMainHandItem().getItem();
+        boolean grave = main instanceof com.aof.mysticalbees.soul.GravecallerStaff, storm = main instanceof com.aof.mysticalbees.storm.StormcallerStaff;
+        if ((grave || storm) && p.tickCount % 3 == 0) {
+            Vec3 head = p.position().add(0, grave ? 2.15 : 1.95, 0).add(right.scale(0.38)).add(look.multiply(1, 0, 1).scale(0.25));
+            double a = p.tickCount * 0.25;
+            Vec3 at = head.add(Math.cos(a) * 0.2, 0.05 * Math.sin(a * 2), Math.sin(a) * 0.2);
+            l.addParticle(grave ? net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME : net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 0, 0.005, 0);
+        }
         if (StormArmor.fullSet(p) && p.tickCount % 80 == 0) {
             double a = r.nextDouble() * Math.PI * 2;
             Fx.flash(l, p.position().add(Math.cos(a) * 0.35, 0.5 + r.nextDouble() * 1.1, Math.sin(a) * 0.35), r);

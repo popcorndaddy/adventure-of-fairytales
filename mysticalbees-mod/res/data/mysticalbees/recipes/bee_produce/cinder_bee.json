@@ -1,0 +1,11 @@
+{
+  "type": "productivebees:advanced_beehive",
+  "ingredient": "mysticalbees:cinder_bee",
+  "results": [
+    {
+      "item": {
+        "item": "mysticalbees:cinder_comb"
+      }
+    }
+  ]
+}

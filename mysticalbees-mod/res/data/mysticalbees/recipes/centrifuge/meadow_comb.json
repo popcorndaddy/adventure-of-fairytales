@@ -1,0 +1,25 @@
+{
+  "type": "productivebees:centrifuge",
+  "ingredient": {
+    "item": "mysticalbees:meadow_comb"
+  },
+  "outputs": [
+    {
+      "item": {
+        "tag": "forge:wax"
+      }
+    },
+    {
+      "fluid": {
+        "fluid": "productivebees:honey"
+      },
+      "amount": 100
+    },
+    {
+      "item": {
+        "item": "mysticalbees:wild_pollen"
+      },
+      "chance": 25
+    }
+  ]
+}

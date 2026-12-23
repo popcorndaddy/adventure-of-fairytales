@@ -1,0 +1,21 @@
+{
+  "type": "mysticalagriculture:infusion",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mysticalagriculture:flux_infused_ingot_seeds"
+    }
+  ],
+  "input": {
+    "item": "mysticalagriculture:flux_infused_ingot_seeds"
+  },
+  "ingredients": [
+    {
+      "item": "mysticalbees:ancient_nectar"
+    }
+  ],
+  "result": {
+    "item": "mysticalagriculture:flux_infused_ingot_seeds",
+    "nbt": "{MysticalBeesHeirloom:1b}"
+  }
+}

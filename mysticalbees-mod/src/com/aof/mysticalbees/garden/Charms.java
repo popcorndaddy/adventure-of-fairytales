@@ -14,11 +14,27 @@ import java.util.Set;
  *   <li>Honeycomb Wreath: crops around the post sometimes grow an extra stage (config garden_post.wreathChance).</li>
  *   <li>Essence Charm (one per Mystical Agriculture tier): a chance of one extra essence at harvest, tier × essencePerTier.</li>
  *   <li>Bloom Bundle: Thriving lasts bloomMultiplier times as long.</li>
- *   <li>Hybrid Pollen (Bloom, Warding, Charged, Sovereign): crossing toward that pollen's hybrid is pollenMultiplier times as likely.</li>
+ *   <li>Hybrid Pollen (Bloom, Warding, Charged, Sovereign, and phase 4's Smoulder, Hoarfrost, Moss and Dusk): crossing toward that pollen's hybrid is pollenMultiplier times as likely.</li>
  * </ul>
  */
 public final class Charms {
     public enum Kind { WREATH, ESSENCE, BLOOM, POLLEN }
+
+    /** Each Hybrid Pollen and the hybrid crop it crosses toward, in the order JEI and the Field Guide show them. */
+    public static final java.util.Map<net.minecraftforge.registries.RegistryObject<Item>, String> HYBRID_POLLENS = orderedPollens();
+
+    private static java.util.Map<net.minecraftforge.registries.RegistryObject<Item>, String> orderedPollens() {
+        var m = new java.util.LinkedHashMap<net.minecraftforge.registries.RegistryObject<Item>, String>();
+        m.put(MysticalBees.BLOOM_POLLEN, "mysticalbees:honeybloom");
+        m.put(MysticalBees.WARDING_POLLEN, "mysticalbees:wardlace");
+        m.put(MysticalBees.CHARGED_POLLEN, "mysticalbees:stormbloom");
+        m.put(MysticalBees.SOVEREIGN_POLLEN, "mysticalbees:crownflower");
+        m.put(MysticalBees.SMOULDER_POLLEN, "mysticalbees:cinderbloom");
+        m.put(MysticalBees.HOARFROST_POLLEN, "mysticalbees:rimebloom");
+        m.put(MysticalBees.MOSS_POLLEN, "mysticalbees:mossbloom");
+        m.put(MysticalBees.DUSK_POLLEN, "mysticalbees:duskshade");
+        return java.util.Collections.unmodifiableMap(m);
+    }
 
     private Charms() {}
 
@@ -43,11 +59,7 @@ public final class Charms {
 
     /** The hybrid crop a Hybrid Pollen crosses toward (for example "mysticalbees:wardlace"), null for anything else. */
     public static String pollenHybrid(ItemStack s) {
-        Item i = s.getItem();
-        if (i == MysticalBees.BLOOM_POLLEN.get()) return "mysticalbees:honeybloom";
-        if (i == MysticalBees.WARDING_POLLEN.get()) return "mysticalbees:wardlace";
-        if (i == MysticalBees.CHARGED_POLLEN.get()) return "mysticalbees:stormbloom";
-        if (i == MysticalBees.SOVEREIGN_POLLEN.get()) return "mysticalbees:crownflower";
+        for (var e : HYBRID_POLLENS.entrySet()) if (s.is(e.getKey().get())) return e.getValue();
         return null;
     }
 

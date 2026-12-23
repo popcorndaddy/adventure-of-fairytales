@@ -1,0 +1,21 @@
+{
+  "type": "mysticalagriculture:infusion",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mysticalagriculture:fluorite_seeds"
+    }
+  ],
+  "input": {
+    "item": "mysticalagriculture:fluorite_seeds"
+  },
+  "ingredients": [
+    {
+      "item": "mysticalbees:ancient_nectar"
+    }
+  ],
+  "result": {
+    "item": "mysticalagriculture:fluorite_seeds",
+    "nbt": "{MysticalBeesHeirloom:1b}"
+  }
+}
