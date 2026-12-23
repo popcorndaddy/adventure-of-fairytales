@@ -11,7 +11,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.level.TicketType;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -22,11 +21,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 
 import javax.annotation.Nullable;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -36,8 +33,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * The Scrying Orb (Ch 15, owner approved 23 Dec: magic, "NOT SIFI"; "once its linked, it should work anywhere in the world, and have
  * a dimensional upgrade"). A crystal ball on a brass stand. Sneak-right-click a Rune Core to link it. Right-click to look into it:
  * the Core's Storage and Craft screens open, anywhere in the same dimension; attuned on the Rune Table, from every dimension.
- * Sneak-right-click the air: everything in your main inventory (not the hotbar, armour or offhand) goes to the Core. Worn in a Curios
- * charm slot, a key press opens it. While its screen is open the Core's area stays loaded, so far-off chests still answer.
+ * Worn in a Curios charm slot, a key press opens it. The orb loads nothing itself: an awake Core keeps its own range loaded
+ * (walkthrough, 23 Dec, which also cut the old sneak-use that sent your inventory).
  */
 public class ScryingOrbItem extends Item {
     public ScryingOrbItem(Properties p) { super(p); }
@@ -67,34 +64,17 @@ public class ScryingOrbItem extends Item {
     @Override public InteractionResultHolder<ItemStack> use(Level level, Player p, InteractionHand hand) {
         ItemStack s = p.getItemInHand(hand);
         if (level.isClientSide) return InteractionResultHolder.success(s);
-        if (p instanceof ServerPlayer sp) { if (p.isShiftKeyDown()) sendInventory(sp, s); else open(sp, s); }
+        if (p instanceof ServerPlayer sp) open(sp, s);
         return InteractionResultHolder.consume(s);
     }
 
     // ---- looking into it ------------------------------------------------------------------------------------------------------
-    /** Finds the linked Core (loading its chunk if it has to) and opens its Storage screen; says why not when it can't. */
+    /** Finds the linked Core and opens its Storage screen; says why not when it can't. */
     public static void open(ServerPlayer p, ItemStack orb) {
         RuneCoreBlockEntity core = reach(p, orb); if (core == null) return;
         watch(p, core);
         core.open(p);
         p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8f, 0.8f);
-    }
-    /** The everyday use away from home: your main inventory goes to the Core in one go. */
-    static void sendInventory(ServerPlayer p, ItemStack orb) {
-        RuneCoreBlockEntity core = reach(p, orb); if (core == null) return;
-        int sent = send(p.getInventory(), core);
-        p.displayClientMessage(sent > 0 ? Component.translatable("item.aof_industry.scrying_orb.sent", sent) : Component.translatable("item.aof_industry.scrying_orb.nothing_sent"), true);
-        if (sent > 0) p.level().playSound(null, p.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.4f, 1.6f);
-    }
-    /** Moves the main inventory (slots 9 to 35; never the hotbar, armour, offhand or an orb) into the Core; returns how many went. */
-    public static int send(net.minecraft.world.entity.player.Inventory inv, RuneCoreBlockEntity core) {
-        int sent = 0;
-        for (int i = 9; i < 36; i++) {
-            ItemStack s = inv.getItem(i); if (s.isEmpty() || s.getItem() instanceof ScryingOrbItem) continue;
-            ItemStack rest = core.store().insert(s, false);
-            sent += s.getCount() - rest.getCount(); inv.setItem(i, rest);
-        }
-        return sent;
     }
     @Nullable static RuneCoreBlockEntity reach(ServerPlayer p, ItemStack orb) {
         GlobalPos at = link(orb);
@@ -104,24 +84,19 @@ public class ScryingOrbItem extends Item {
         }
         ServerLevel level = p.server.getLevel(at.dimension());
         if (level == null) { p.displayClientMessage(Component.translatable("item.aof_industry.scrying_orb.lost"), true); return null; }
-        level.getChunk(at.pos().getX() >> 4, at.pos().getZ() >> 4);            // loads it if it isn't
+        if (!level.isLoaded(at.pos())) {                                        // an awake Core keeps itself loaded; this one isn't
+            p.displayClientMessage(Component.translatable("item.aof_industry.scrying_orb.asleep"), true); return null;
+        }
         if (!(level.getBlockEntity(at.pos()) instanceof RuneCoreBlockEntity core)) {
             p.displayClientMessage(Component.translatable("item.aof_industry.scrying_orb.lost"), true); return null;
         }
         if (!core.awake()) { p.displayClientMessage(Component.translatable("item.aof_industry.scrying_orb.asleep"), true); return null; }
-        keepLoaded(level, at.pos());
         return core;
     }
 
-    // ---- far away: the Core's area stays loaded while you look --------------------------------------------------------------
-    static final TicketType<ChunkPos> TICKET = TicketType.create("aof_industry_scrying", Comparator.comparingLong(ChunkPos::toLong), 100);
+    // ---- far away: which Core each player is looking at -------------------------------------------------------------------
     private record Watch(GlobalPos core, long until) {}
     private static final Map<UUID, Watch> WATCHING = new ConcurrentHashMap<>();
-    static void keepLoaded(ServerLevel level, BlockPos core) {
-        int r = Math.min(8, (ServerConfig.CORE_RANGE.get() + ServerConfig.LANTERN_RANGE.get() * 4) / 16 + 1);
-        ChunkPos c = new ChunkPos(core);
-        level.getChunkSource().addRegionTicket(TICKET, c, r, c);
-    }
     static void watch(ServerPlayer p, RuneCoreBlockEntity core) {
         WATCHING.put(p.getUUID(), new Watch(GlobalPos.of(core.getLevel().dimension(), core.getBlockPos()), p.server.getTickCount() + 60));
     }
@@ -131,8 +106,6 @@ public class ScryingOrbItem extends Item {
         Watch w = WATCHING.get(p.getUUID());
         if (w == null || !w.core().pos().equals(core) || w.until() < sp.server.getTickCount()) return false;
         WATCHING.put(p.getUUID(), new Watch(w.core(), sp.server.getTickCount() + 60));
-        ServerLevel level = sp.server.getLevel(w.core().dimension());
-        if (level != null && sp.server.getTickCount() % 20 == 0) keepLoaded(level, core);
         return true;
     }
     /** The Core this player is looking at through an orb, wherever it is; null if none. */

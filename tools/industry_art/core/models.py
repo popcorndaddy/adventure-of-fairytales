@@ -161,18 +161,6 @@ OCTA = ((2.0, -9, -7), (4.0, -7, -4.5), (5.6, -4.5, 2.5), (4.0, 2.5, 5.5), (2.0,
 gemcut('core_gem_cut', 'gem_cu', 0.62, OCTA)
 gemcut('core_gem_polished', 'gem_po', 0.66, ((1.2, -10, -8.5),) + OCTA + ((1.2, 8.5, 10),))                # finer: longer points
 gemcut('core_gem_radiant', 'gem_rd', 0.72, ((1.2, -10, -8.5),) + OCTA + ((1.2, 8.5, 10),))
-# a long obelisk crystal (option C): a tall hexagonal-ish column with pointed ends
-for (w, y0, y1) in ((1.6, -26, -22), (3.4, -22, -18), (5.2, -18, 16), (3.4, 16, 21), (1.6, 21, 25)):
-    box('core_obelisk', (8 - w / 2, 8 + y0, 8 - w / 2), (8 + w / 2, 8 + y1, 8 + w / 2), 'crys', glow=True, rot={"origin": [8, 8, 8], "axis": "y", "angle": 45})
-# a rune tablet (option C): a carved stone plate lit on both faces, Runesteel edges
-box('core_tablet', (5, 3.5, 7.5), (11, 12.5, 8.5), 'carved_lit', glow=True, faces={'up': 'rsteel', 'down': 'rsteel', 'east': 'rsteel', 'west': 'rsteel'})
-# a petal segment (option B): a brass strip with a lit rune channel on its inner face, hinged at its bottom (y 8)
-# a petal segment (option B): a broad brass leaf-plate with a lit rune channel down its inner face, hinged at its bottom (y 8);
-# three make a petal, the last one narrower so the petal tapers
-box('core_petal', (5, 8, 7.4), (11, 15, 8.2), 'brass')
-box('core_petal', (7.2, 8.6, 8.2), (8.8, 14.4, 8.5), 'carved_lit', glow=True)
-box('core_petal_tip', (6, 8, 7.4), (10, 13, 8.2), 'brass')
-box('core_petal_tip', (7.4, 8.6, 8.2), (8.6, 12, 8.5), 'carved_lit', glow=True)
 # -- the three glyph rings: 16 tiles each, tangent to the circle; radii 11, 17 and 23 px from the centre -------------------------
 def ring(part, R, lit, Wd=2.0, Ht=1.4):
     """16 tiles round a circle, each as long as the chord between its neighbours (plus a hair, so they meet), 2 px across and
@@ -226,7 +214,7 @@ if __name__ == "__main__":
               "faces": {"north": {"uv": [0, 0, 3, 3.5], "texture": "#chain"}, "south": {"uv": [0, 0, 3, 3.5], "texture": "#chain"}}},
              {"from": [8, 12.5, 6.5], "to": [8, 16, 9.5], "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45}, "shade": False,
               "faces": {"west": {"uv": [3, 0, 6, 3.5], "texture": "#chain"}, "east": {"uv": [3, 0, 6, 3.5], "texture": "#chain"}}}]
-    SKIP = {'core_obelisk', 'core_tablet', 'core_petal', 'core_petal_tip', 'core_crystal_small'} if '--game' in sys.argv else set()
+    SKIP = {'core_crystal_small', 'wisp'} if '--game' in sys.argv else set()        # preview-only parts
     for part, els in PARTS.items():
         if part in SKIP: continue
         extra = CHAIN if part == 'wisp_lantern_hanging' else []
