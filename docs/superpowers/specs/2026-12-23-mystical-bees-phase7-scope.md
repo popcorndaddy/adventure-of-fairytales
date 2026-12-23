@@ -1,6 +1,6 @@
 # Mystical Bees phase 7, The rest: scope proposal (23 Dec 2026)
 
-> **Status (23 Dec 2026):** PROPOSED, waiting on the owner.
+> **Status (23 Dec 2026):** APPROVED (owner: "yes please split it up if its easier"). The Grand Apiary is kept as the collection goal, and it houses every bee, not only ours (owner: "you can make it one multiblock that houses ALL bees, not just ours"). Set names are confirmed when each set's batch starts.
 
 Owner, 23 Dec: "Start phase 7". Bible section 28, phase 7: "the remaining sets, the Nectar Still, the Grand Apiary,
 integrations, the questbook chapter". Each remaining set is as big as phase 5 was, so phase 7 is split into batches,
@@ -36,3 +36,36 @@ covers the "late build" goal. A Grand Apiary that only holds more bees would rep
 build it if it does something no hive can, for example: one multiblock that houses one bee of every species we add and,
 when all are inside and Content, makes Crowned Essence for the final recipes (a collection goal that rewards finding
 every bee, Mummy included). Otherwise I suggest dropping it.
+
+## 7a in detail (proposed 23 Dec)
+
+### Nectar Still
+
+A copper still you work by hand or with hoppers, no screen: right-click honey bottles in (or pipe in Productive Bees'
+honey), then the essence; it bubbles and glows in the tonic's colour for about 20 seconds, and right-clicking with glass
+bottles takes the tonic out. One honey bottle and one essence make 3 tonics. A gunpowder on top makes them splash.
+
+| Tonic | Essence | Effect |
+| --- | --- | --- |
+| Growth | Inferium Essence | Splash: every crop within 2 blocks becomes Thriving at once |
+| Hive | Honeybloom Essence | Splash on a hive or nest: its bees work twice as fast for 10 minutes |
+| Calm | Moon Pollen | Splash on a hive: its bees are content for 10 minutes, whatever is wrong |
+| Storm | Storm Essence | 3 minutes of Speed II and Haste I |
+| Ember | Ember Essence | 3 minutes of Fire Resistance and Strength I |
+| Frost | Frost Essence | 3 minutes of Resistance I; no freezing in powder snow |
+| Verdant | Mossbloom Essence | 1 minute of Regeneration II |
+| Echo | Echo Pollen | 3 minutes of Night Vision; your steps don't set off sculk sensors |
+| Ancient | Ancient Nectar | 5 minutes of Luck II (better brushing and fishing finds) |
+| Mana (with Iron's Spells) | Arcane Essence | Restores 200 mana |
+
+### Other mods
+
+- **Create:** already works. Create's harvesters break crops through the same drop code our Thriving bonus uses, so
+  Thriving crops give their extra essence there too. Adds Mechanical Press recipes that squeeze our combs into honey
+  and their main product, like Productive Bees' centrifuge but slower.
+- **Serene Seasons:** the season feeds the climate check: in winter our mild and hot bees count as one step colder,
+  and in summer cold bees one step warmer, so they work slower but never stop.
+- **Farmer's Delight:** Ember Honey glazed ham and a honey cake slice.
+- **Hexerei:** our waxes as candle wax, and our flowers in its herb jars.
+- **Tinkers' Construct:** Storm Essence and Ectoplasm as tool modifiers (chain lightning chance; lifesteal on hit);
+  the later sets add theirs.
