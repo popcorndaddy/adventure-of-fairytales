@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "mysticalbees:item/stormforged_helmet_plating"
+    "layer0": "mysticalbees:item/soulforged_ingot"
   }
 }

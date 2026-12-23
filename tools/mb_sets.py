@@ -1,0 +1,82 @@
+"""Writes the phase 5 set data: the set ingots on the Infusion Altar, the gear recipes, ingot item models and lang.
+Owner approved (22-23 Dec): one ingot per set on Mystical Agriculture's Infusion Altar, armour and weapons crafted in
+normal shapes that look like the item, never filling the 3x3 by default.
+
+A gear recipe is written only once its item is registered in the mod's source, so later tasks pick theirs up by rerunning.
+
+    python3 tools/mb_sets.py
+"""
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1] / "mysticalbees-mod"
+DATA = ROOT / "res/data/mysticalbees"
+ASSETS = ROOT / "res/assets/mysticalbees"
+SRC = "\n".join(p.read_text() for p in (ROOT / "src").rglob("*.java"))
+
+
+def W(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, indent=2) + "\n")
+
+
+def registered(i):
+    return re.search(r'(register|simple|tip)\("%s"' % re.escape(i), SRC) is not None
+
+
+ADDITIONS = [{"type": "forge:mod_loaded", "modid": "mysticalagradditions"}]
+
+# set: (family essence, hybrid essence, rare item, handle item)
+SETS = {
+    "stormforged": ("mysticalbees:storm_essence", "mysticalagriculture:stormbloom_essence", "mysticalbees:charged_pollen", "minecraft:blaze_rod"),
+    "soulforged": ("mysticalagriculture:duskshade_essence", "mysticalbees:ectoplasm", "mysticalbees:soul_wax", "minecraft:bone"),
+}
+
+ARMOUR = {"helmet": ["III", "I I"], "chestplate": ["I I", "III", "III"], "leggings": ["III", "I I", "I I"], "boots": ["I I", "I I"]}
+
+# gear id: (set, pattern) ; R is the set's handle (blaze rod or bone), S is string
+WEAPONS = {
+    "thunderstrike_hammer": ("stormforged", ["III", " R ", " R "]),
+    "tempest_spear": ("stormforged", ["  I", " R ", "R  "]),
+    "stormcaller_staff": ("stormforged", [" I ", " R ", " R "]),
+    "stormforged_shield": ("stormforged", ["IRI", "III", " I "]),
+    "soul_scythe": ("soulforged", ["II ", "  R", " R "]),
+    "gravecaller_staff": ("soulforged", [" I ", " R ", " R "]),
+    "wailing_bow": ("soulforged", [" IS", "R S", " IS"]),
+    "bone_ward": ("soulforged", ["IRI", "III", " I "]),
+}
+
+written = []
+for s, (family, hybrid, rare, handle) in SETS.items():
+    ingot = f"mysticalbees:{s}_ingot"
+    W(DATA / f"recipes/infusion/{s}_ingot.json", {
+        "type": "mysticalagriculture:infusion", "input": {"item": "minecraft:netherite_ingot"},
+        "ingredients": [{"item": i} for i in ("mysticalagradditions:insanium_ingot", family, hybrid, rare) * 2],
+        "result": {"item": ingot}, "conditions": ADDITIONS})
+    W(ASSETS / f"models/item/{s}_ingot.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"mysticalbees:item/{s}_ingot"}})
+    written.append(f"{s}_ingot")
+    gear = {f"{s}_{p}": (s, pat) for p, pat in ARMOUR.items()}
+    gear.update({k: v for k, v in WEAPONS.items() if v[0] == s})
+    for gid, (_, pat) in gear.items():
+        out = DATA / f"recipes/sets/{gid}.json"
+        if not registered(gid):
+            out.unlink(missing_ok=True)
+            continue
+        key = {"I": {"item": ingot}}
+        if "R" in "".join(pat): key["R"] = {"item": handle}
+        if "S" in "".join(pat): key["S"] = {"item": "minecraft:string"}
+        W(out, {"type": "minecraft:crafting_shaped", "pattern": pat, "key": key, "result": {"item": f"mysticalbees:{gid}"}})
+        written.append(gid)
+
+# lang
+lp = ASSETS / "lang/en_us.json"
+lang = json.loads(lp.read_text())
+lang.update({
+    "item.mysticalbees.stormforged_ingot": "Stormforged Ingot",
+    "tooltip.mysticalbees.stormforged_ingot": "Made on the Infusion Altar. Crafts Stormforged armour and weapons.",
+    "item.mysticalbees.soulforged_ingot": "Soulforged Ingot",
+    "tooltip.mysticalbees.soulforged_ingot": "Made on the Infusion Altar. Crafts Soulforged armour and weapons.",
+})
+lp.write_text(json.dumps(lang, indent=2, ensure_ascii=False) + "\n")
+print("wrote:", ", ".join(written))

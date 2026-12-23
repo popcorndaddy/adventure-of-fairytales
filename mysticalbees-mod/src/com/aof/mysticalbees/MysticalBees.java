@@ -97,24 +97,13 @@ public class MysticalBees {
     public static final RegistryObject<Item> WARD_RESIN = simple("ward_resin", Rarity.UNCOMMON);
     public static final RegistryObject<Item> ROYAL_RESIN = simple("royal_resin", Rarity.RARE);
 
-    // Stormforged parts.
-    public static final RegistryObject<Item> STORMFORGED_PLATE = simple("stormforged_plate", Rarity.RARE);
+    // Stormforged parts (Wardweave and the Crown Sigil wait on the owner: their only use was the retired plating chain).
     public static final RegistryObject<Item> WARDWEAVE = simple("wardweave", Rarity.RARE);
     public static final RegistryObject<Item> ROYAL_SEAL = simple("royal_seal", Rarity.RARE);
     public static final RegistryObject<Item> CROWN_SIGIL = simple("crown_sigil", Rarity.EPIC);
-    public static final RegistryObject<Item> STORM_CORE = ITEMS.register("storm_core",
-            () -> new TipItem(new Item.Properties().rarity(Rarity.EPIC), "tooltip.mysticalbees.storm_core") {
-                @Override public boolean isFoil(ItemStack s) { return true; }
-            });
-    public static final RegistryObject<Item> HELMET_PLATING = plating("stormforged_helmet_plating");
-    public static final RegistryObject<Item> CHESTPLATE_PLATING = plating("stormforged_chestplate_plating");
-    public static final RegistryObject<Item> LEGGINGS_PLATING = plating("stormforged_leggings_plating");
-    public static final RegistryObject<Item> BOOTS_PLATING = plating("stormforged_boots_plating");
-    public static final RegistryObject<Item> SWORD_PLATING = plating("stormforged_sword_plating");
-    public static final RegistryObject<Item> BOW_PLATING = plating("stormforged_bow_plating");
-    public static final RegistryObject<Item> AXE_PLATING = plating("stormforged_axe_plating");
-    public static final RegistryObject<Item> SHOVEL_PLATING = plating("stormforged_shovel_plating");
-    public static final RegistryObject<Item> SHIELD_PLATING = plating("stormforged_shield_plating");
+    // Phase 5 set ingots (Mystical Agriculture Infusion Altar).
+    public static final RegistryObject<Item> STORMFORGED_INGOT = simple("stormforged_ingot", Rarity.EPIC);
+    public static final RegistryObject<Item> SOULFORGED_INGOT = simple("soulforged_ingot", Rarity.EPIC);
 
     public static final RegistryObject<Item> STORMFORGED_HELMET = ITEMS.register("stormforged_helmet", com.aof.mysticalbees.storm.StormArmor.Helmet::new);
     public static final RegistryObject<Item> STORMFORGED_CHESTPLATE = ITEMS.register("stormforged_chestplate", com.aof.mysticalbees.storm.StormArmor.Chestplate::new);
@@ -145,10 +134,6 @@ public class MysticalBees {
             out.add(ITEMS.register(tiers[t] + "_charm", () -> new TipItem(new Item.Properties().stacksTo(16).rarity(r), "tooltip.mysticalbees.essence_charm")));
         }
         return List.copyOf(out);
-    }
-
-    private static RegistryObject<Item> plating(String name) {
-        return ITEMS.register(name, () -> new TipItem(new Item.Properties().rarity(Rarity.RARE), "tooltip.mysticalbees.plating"));
     }
 
     private static RegistryObject<Block> flower(String name) {

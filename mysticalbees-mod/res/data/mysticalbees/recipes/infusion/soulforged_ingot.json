@@ -1,0 +1,41 @@
+{
+  "type": "mysticalagriculture:infusion",
+  "input": {
+    "item": "minecraft:netherite_ingot"
+  },
+  "ingredients": [
+    {
+      "item": "mysticalagradditions:insanium_ingot"
+    },
+    {
+      "item": "mysticalagriculture:duskshade_essence"
+    },
+    {
+      "item": "mysticalbees:ectoplasm"
+    },
+    {
+      "item": "mysticalbees:soul_wax"
+    },
+    {
+      "item": "mysticalagradditions:insanium_ingot"
+    },
+    {
+      "item": "mysticalagriculture:duskshade_essence"
+    },
+    {
+      "item": "mysticalbees:ectoplasm"
+    },
+    {
+      "item": "mysticalbees:soul_wax"
+    }
+  ],
+  "result": {
+    "item": "mysticalbees:soulforged_ingot"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mysticalagradditions"
+    }
+  ]
+}
