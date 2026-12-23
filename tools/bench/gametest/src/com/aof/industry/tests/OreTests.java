@@ -158,7 +158,7 @@ public class OreTests {
         h.setBlock(AT, Blocks.AIR); is(dropped(h, Registry.CRUSHED_IRON.get()) == 4, "breaking it should drop the ore"); p.discard(); h.succeed();
     }
 
-    @InGame(ticks = 100)
+    @InGame(ticks = 100, batch = "config_sift")   // changes a server setting: alone, so another test's setting change can't reload it mid-run
     public static void brushingTurnsUpFinds(GameTestHelper h) {
         h.setBlock(AT, Registry.SIFTING_TABLE.get()); var t = (SiftingTableBlockEntity) h.getBlockEntity(AT); Player p = player(h, ItemStack.EMPTY);
         var seen = new StringBuilder(); double was = ServerConfig.SIFT_FINDS.get(); ServerConfig.SIFT_FINDS.set(1.0);
