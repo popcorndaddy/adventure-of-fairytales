@@ -345,5 +345,18 @@
   "jade.mysticalbees.bee.ancient_bee": "Slow, unless a Moon Bee hive is within 8 blocks. Brings home relics. Flower: Torchflower or Pitcher Plant",
   "block.mysticalbees.thunder_nest": "Thunder Nest",
   "tooltip.mysticalbees.thunder_nest": "A wild nest of Thunder Bees, built from packed storm cloud and found on top of the Aether's clouds. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while.",
-  "entity.mysticalbees.egg.mummy": "Mummy"
+  "entity.mysticalbees.egg.mummy": "Mummy",
+  "item.mysticalbees.field_notes": "Field Notes",
+  "tooltip.mysticalbees.field_notes": "A page from an old beekeeper's notebook. Use it to add it to the Field Guide's Beekeeper's Notes. Found in dungeon and ruin chests, and sometimes sold by the wandering trader.",
+  "message.mysticalbees.field_notes.read": "Added to the Field Guide's Beekeeper's Notes: %s",
+  "message.mysticalbees.field_notes.all": "You've already read every Field Note.",
+  "note.mysticalbees.lightning": "Struck by lightning",
+  "note.mysticalbees.lava": "Too close to the lava",
+  "note.mysticalbees.cold": "The coldest place",
+  "note.mysticalbees.amber": "A bee in the amber",
+  "note.mysticalbees.clouds": "Nests in the clouds",
+  "note.mysticalbees.full_moon": "Under the full moon",
+  "note.mysticalbees.quiet": "A quiet corner",
+  "note.mysticalbees.steam": "Steam over the pot",
+  "note.mysticalbees.wrapped": "The wrapped one"
 }

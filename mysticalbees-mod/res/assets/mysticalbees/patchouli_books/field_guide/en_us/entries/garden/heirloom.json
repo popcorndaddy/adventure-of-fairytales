@@ -1,0 +1,18 @@
+{
+ "name": "Heirloom Seeds",
+ "icon": "mysticalbees:ancient_nectar",
+ "category": "mysticalbees:garden",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Put any Mystical Agriculture seed in the middle of the Infusion Altar and one $(l:mysticalbees:bees/ancient)Ancient Nectar$(/l) on a pedestal to make an $(bold)Heirloom$() version of that seed.$(br2)An Heirloom crop is planted already $(bold)Thriving$(), and every time it becomes Thriving it stays that way $(bold)twice as long$(). Bees still need to visit it to keep it Thriving.",
+   "title": "Heirloom Seeds"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Harvesting it in place keeps it an Heirloom crop. Breaking it gives one of its seeds back as an Heirloom Seed, so the Nectar is never lost.$(br2)The Hive Altar makes 8 at once.",
+   "title": "Keeping Them"
+  }
+ ]
+}

@@ -32,6 +32,11 @@
    "title": "Its Job"
   },
   {
+   "type": "patchouli:text",
+   "text": "On a full moon night a Moon Bee hive works $(bold)twice as fast$(), and now and then a new Moonpetal sprouts on the grass beside one growing near the hive.",
+   "title": "Full Moon"
+  },
+  {
    "type": "mysticalbees:centrifuge",
    "header": "Moon Comb",
    "input": "mysticalbees:moon_comb",

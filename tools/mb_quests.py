@@ -282,6 +282,31 @@ for k, (title, desc, item) in enumerate([
 out += item_quest("Eight at Once", "Ring a finished Infusion Altar with a Crown Sigil's worth of work: the Hive Altar Core turns it into a Hive Altar, "
                   "which runs up to 8 of any infusion at once.", MB + "hive_altar_core", MB + "hive_altar_core", 1,
                   MA + "supremium_essence", 16, 1000, 2.0 * (len(LIVE) - 1) - 6.0, 1.5, None)
+# phase 6 (owner, 23 Dec): the Ancient Bee, Heirloom Seeds, Field Notes, the Aether's Thunder Nests (new quests at the end,
+# so every earlier quest id stays the same)
+amber = item_quest("A Bee in the Amber", "Brush suspicious sand and gravel in desert temples, desert wells and trail ruins. Now and then "
+                   "the brush turns up Ancient Amber with a bee sealed inside.", MB + "ancient_amber", MB + "ancient_amber", 1,
+                   "minecraft:honeycomb", 6, 300, 2.0, 4.5)
+out += amber
+woke = item_quest("Woken Up", "Ancient Amber on the Infusion Altar with 2 honeycomb, 2 bone meal and 2 Torchflower seeds gives a bee "
+                  "cage with an Ancient Bee. Keep a Moon Bee hive within 8 blocks so it isn't slow, and collect an Ancient Comb.",
+                  MB + "ancient_comb", MB + "ancient_comb", 1, "minecraft:torchflower_seeds", 4, 400, 3.5, 4.5, qid_of(amber))
+out += woke
+out += item_quest("Heirloom", "Ancient Comb sometimes holds Ancient Nectar. One Nectar with any Mystical Agriculture seed on the "
+                  "Infusion Altar makes an Heirloom Seed: planted Thriving, and Thriving lasts twice as long.", MB + "ancient_nectar",
+                  MB + "ancient_nectar", 1, MA + "prosperity_shard", 8, 500, 5.0, 4.5, qid_of(woke))
+out += item_quest("Beekeeper's Notes", "Pages from an old beekeeper's notebook turn up in dungeon and ruin chests, and the wandering "
+                  "trader sometimes sells one. Use one to add it to the Field Guide.", MB + "field_notes", MB + "field_notes", 1,
+                  "minecraft:emerald", 3, 150, 0.5, 4.5)
+qid = nid()
+desc = "With the Aether installed, Thunder Bees also live wild in nests of storm cloud on top of the Aether's clouds. Look at one up close to finish this quest."
+out += ['\t\t{', f'\t\t\tdescription: ["{esc(desc)}"]', f'\t\t\ticon: "{MB}thunder_nest"', f'\t\t\tid: "{qid}"',
+        '\t\t\trewards: [',
+        '\t\t\t\t{', '\t\t\t\t\tcount: 2', f'\t\t\t\t\tid: "{nid()}"', '\t\t\t\t\titem: "productivebees:bee_cage"', '\t\t\t\t\ttype: "item"', '\t\t\t\t}',
+        '\t\t\t\t{', f'\t\t\t\t\tid: "{nid()}"', '\t\t\t\t\ttype: "xp"', '\t\t\t\t\txp: 120', '\t\t\t\t}', '\t\t\t]',
+        '\t\t\ttasks: [{', f'\t\t\t\tid: "{nid()}"', '\t\t\t\tobserve_type: 0', '\t\t\t\ttimer: 0L', '\t\t\t\ttitle: "Find a Thunder Nest"',
+        f'\t\t\t\tto_observe: "{MB}thunder_nest"', '\t\t\t\ttype: "observation"', '\t\t\t}]',
+        '\t\t\ttitle: "Nests in the Clouds"', '\t\t\tx: 6.5d', '\t\t\ty: 4.5d', '\t\t\tshape: "circle"', '\t\t}']
 out += ['\t]', '\tsubtitle: ["Mystical Bees, from the first pollen to the storm."]', '\ttitle: "Storm and Pollen"', '}']
 open(os.path.join(CH, FN + '.snbt'), 'w').write('\n'.join(out) + '\n')
-print(len(LIVE) + 30, 'quests ->', FN)
+print(len(LIVE) + 35, 'quests ->', FN)

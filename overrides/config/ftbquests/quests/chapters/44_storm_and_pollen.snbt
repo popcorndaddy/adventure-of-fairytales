@@ -1592,6 +1592,154 @@
 			y: 1.5d
 			shape: "circle"
 		}
+		{
+			description: ["Brush suspicious sand and gravel in desert temples, desert wells and trail ruins. Now and then the brush turns up Ancient Amber with a bee sealed inside."]
+			icon: "mysticalbees:ancient_amber"
+			id: "7DCF583F5AFB82A0"
+			rewards: [
+				{
+					count: 6
+					id: "27574C745EDBC34D"
+					item: "minecraft:honeycomb"
+					type: "item"
+				}
+				{
+					id: "14FC42F3ED33971A"
+					type: "xp"
+					xp: 300
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "4CE7A753C98B9514"
+				item: "mysticalbees:ancient_amber"
+				type: "item"
+			}]
+			title: "A Bee in the Amber"
+			x: 2.0d
+			y: 4.5d
+			shape: "circle"
+		}
+		{
+			dependencies: ["7DCF583F5AFB82A0"]
+			description: ["Ancient Amber on the Infusion Altar with 2 honeycomb, 2 bone meal and 2 Torchflower seeds gives a bee cage with an Ancient Bee. Keep a Moon Bee hive within 8 blocks so it isn't slow, and collect an Ancient Comb."]
+			icon: "mysticalbees:ancient_comb"
+			id: "18D539CDAC576E33"
+			rewards: [
+				{
+					count: 4
+					id: "7D9475F0A618C810"
+					item: "minecraft:torchflower_seeds"
+					type: "item"
+				}
+				{
+					id: "15B44A742DA57F20"
+					type: "xp"
+					xp: 400
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "4701ABCDF69BFD5C"
+				item: "mysticalbees:ancient_comb"
+				type: "item"
+			}]
+			title: "Woken Up"
+			x: 3.5d
+			y: 4.5d
+			shape: "circle"
+		}
+		{
+			dependencies: ["18D539CDAC576E33"]
+			description: ["Ancient Comb sometimes holds Ancient Nectar. One Nectar with any Mystical Agriculture seed on the Infusion Altar makes an Heirloom Seed: planted Thriving, and Thriving lasts twice as long."]
+			icon: "mysticalbees:ancient_nectar"
+			id: "1B395DEDE46DDFE0"
+			rewards: [
+				{
+					count: 8
+					id: "45C3735522D0C533"
+					item: "mysticalagriculture:prosperity_shard"
+					type: "item"
+				}
+				{
+					id: "2CA7CBEDEA85DA1F"
+					type: "xp"
+					xp: 500
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "7A2D999D036E2461"
+				item: "mysticalbees:ancient_nectar"
+				type: "item"
+			}]
+			title: "Heirloom"
+			x: 5.0d
+			y: 4.5d
+			shape: "circle"
+		}
+		{
+			description: ["Pages from an old beekeeper's notebook turn up in dungeon and ruin chests, and the wandering trader sometimes sells one. Use one to add it to the Field Guide."]
+			icon: "mysticalbees:field_notes"
+			id: "2318375FFA7B21AF"
+			rewards: [
+				{
+					count: 3
+					id: "45BC7AC15D1420B7"
+					item: "minecraft:emerald"
+					type: "item"
+				}
+				{
+					id: "481F5481D6417478"
+					type: "xp"
+					xp: 150
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "33D3725DCF4B9E02"
+				item: "mysticalbees:field_notes"
+				type: "item"
+			}]
+			title: "Beekeeper's Notes"
+			x: 0.5d
+			y: 4.5d
+			shape: "circle"
+		}
+		{
+			description: ["With the Aether installed, Thunder Bees also live wild in nests of storm cloud on top of the Aether's clouds. Look at one up close to finish this quest."]
+			icon: "mysticalbees:thunder_nest"
+			id: "24F6E2426CF104FC"
+			rewards: [
+				{
+					count: 2
+					id: "1512A2000C70E208"
+					item: "productivebees:bee_cage"
+					type: "item"
+				}
+				{
+					id: "6145B0EFF7E7FDC0"
+					type: "xp"
+					xp: 120
+				}
+			]
+			tasks: [{
+				id: "22A2735E698B7370"
+				observe_type: 0
+				timer: 0L
+				title: "Find a Thunder Nest"
+				to_observe: "mysticalbees:thunder_nest"
+				type: "observation"
+			}]
+			title: "Nests in the Clouds"
+			x: 6.5d
+			y: 4.5d
+			shape: "circle"
+		}
 	]
 	subtitle: ["Mystical Bees, from the first pollen to the storm."]
 	title: "Storm and Pollen"

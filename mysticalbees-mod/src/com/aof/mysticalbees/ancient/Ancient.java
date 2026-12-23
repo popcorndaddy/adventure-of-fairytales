@@ -23,8 +23,12 @@ public final class Ancient {
     public static final RegistryObject<Item> NECTAR = MysticalBees.ITEMS.register("ancient_nectar",
             () -> new MysticalBees.TipItem(new Item.Properties().rarity(Rarity.UNCOMMON), "tooltip.mysticalbees.ancient_nectar"));
 
+    public static final RegistryObject<Item> NOTES = MysticalBees.ITEMS.register("field_notes",
+            () -> new FieldNotes(new Item.Properties().stacksTo(16)));
+
     public static final RegistryObject<Codec<AmberLoot>> AMBER_LOOT = LOOT.register("ancient_amber", () -> AmberLoot.CODEC);
     public static final RegistryObject<Codec<HeirloomLoot>> HEIRLOOM_LOOT = LOOT.register("heirloom_seed", () -> HeirloomLoot.CODEC);
+    public static final RegistryObject<Codec<NotesLoot>> NOTES_LOOT = LOOT.register("field_notes", () -> NotesLoot.CODEC);
 
     /** The tag an Heirloom Seed carries (set by its infusion recipe's result). */
     public static final String HEIRLOOM = "MysticalBeesHeirloom";

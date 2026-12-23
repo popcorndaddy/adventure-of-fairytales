@@ -114,6 +114,7 @@ public final class SelfTest {
             step("Stormforged gear", () -> storm(origin));
             step("Soulforged gear", () -> soul(origin));
             step("Hive Altar", () -> hiveAltar(origin));
+            step("Phase 6: the Ancient Bee, Heirloom Seeds, Field Notes, Thunder Nests", () -> ancient(origin));
         } finally {
             // take charms off first, or removing a post would drop its charm into the world
             for (com.aof.mysticalbees.garden.GardenPostBlockEntity pb : posts) pb.takeCharm();
@@ -1688,6 +1689,48 @@ public final class SelfTest {
         check(altar.output().is(MysticalBees.STORMFORGED_INGOT.get()) && altar.output().getCount() == 3 && altar.stack().getCount() == 2,
                 "The Hive Altar makes 3 Stormforged Ingots in one activation", "output " + altar.output() + ", centre " + altar.stack());
         altar.setStack(ItemStack.EMPTY); altar.setOutput(ItemStack.EMPTY);   // nothing spills when the test area is cleared
+    }
+
+    /** Phase 6 (owner, 23 Dec): the Ancient Bee, Heirloom Seeds, Field Notes and the Aether's Thunder Nests. */
+    private void ancient(BlockPos o) {
+        var data = com.aof.mysticalbees.species.SpeciesLoader.get("mysticalbees:ancient_bee");
+        check(data != null && data.job().equals("relics"), "The Ancient Bee's species file loaded: slow, finds relics", "species: " + data);
+        var recipes = level.getRecipeManager();
+        check(recipes.byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "infusion/ancient_bee")).isPresent(),
+                "Ancient Amber can be woken on the Infusion Altar", "no recipe");
+        check(recipes.byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "heirloom/inferium")).isPresent(),
+                "Inferium Seeds can be made Heirloom with Ancient Nectar", "no recipe");
+        check(com.aof.mysticalbees.nests.WildNest.ALL.containsKey("thunder_nest"), "The Thunder Nest is a registered wild nest", "missing");
+        boolean notes = true;
+        for (String n : com.aof.mysticalbees.ancient.FieldNotes.NOTES)
+            notes &= level.getServer().getAdvancements().getAdvancement(com.aof.mysticalbees.ancient.FieldNotes.advancement(n)) != null;
+        check(notes, "Every Field Note has its Field Guide page lock", "an advancement is missing");
+
+        // an Heirloom crop: planted Thriving for twice the base time, and its seed comes back as Heirloom when broken
+        var seedItem = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("mysticalagriculture", "inferium_seeds"));
+        if (!(seedItem instanceof net.minecraft.world.item.BlockItem bi)) { line(ChatFormatting.GRAY, "SKIP", "Heirloom crop (no Inferium Seeds)"); return; }
+        BlockPos soil = o.offset(24, 0, 12), crop = soil.above();
+        set(soil, Blocks.FARMLAND.defaultBlockState());
+        set(crop, bi.getBlock().defaultBlockState());
+        FakePlayer fp = FakePlayerFactory.getMinecraft(level);
+        ItemStack seed = new ItemStack(seedItem);
+        seed.getOrCreateTag().putBoolean(com.aof.mysticalbees.ancient.Ancient.HEIRLOOM, true);
+        fp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, seed);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.level.BlockEvent.EntityPlaceEvent(
+                net.minecraftforge.common.util.BlockSnapshot.create(level.dimension(), level, crop), level.getBlockState(soil), fp));
+        fp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        var garden = com.aof.mysticalbees.garden.GardenData.get(level);
+        long left = garden.ticksLeft(crop, level.getGameTime());
+        long want = com.aof.mysticalbees.garden.GardenRules.heirloomDuration(MBConfig.THRIVE_TICKS.get(), true);
+        check(garden.heirloom(crop) && left > want - 5 && left <= want, "An Heirloom Seed is planted Thriving, for twice the usual time",
+                "heirloom " + garden.heirloom(crop) + ", " + left + " ticks left");
+        var state = level.getBlockState(crop);
+        level.setBlock(crop, Blocks.AIR.defaultBlockState(), 2 | 16);   // broken, as its drops are worked out
+        var drops = state.getDrops(new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, crop.getCenter())
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.TOOL, ItemStack.EMPTY));
+        check(drops.stream().anyMatch(com.aof.mysticalbees.ancient.Ancient::heirloom) && !garden.heirloom(crop),
+                "Breaking an Heirloom crop gives an Heirloom Seed back", "drops " + drops);
     }
 
     private static void reset(FakePlayer fp) {

@@ -139,6 +139,15 @@ entry("garden", "variety", "Mixing Crops", MA + "inferium_seeds", 2, [
          "of it (counting itself, one block up or down included), its Thriving lasts $(bold)twice as long$(): 20 minutes instead of 10.$(br2)"
          "Different Mystical Agriculture crops count as different kinds, and so do wheat, carrots and the other vanilla crops.", "Variety"),
 ])
+entry("garden", "heirloom", "Heirloom Seeds", MB + "ancient_nectar", 4, [
+    text("Put any Mystical Agriculture seed in the middle of the Infusion Altar and one " + L("bees/ancient", "Ancient Nectar")
+         + " on a pedestal to make an $(bold)Heirloom$() version of that seed.$(br2)An Heirloom crop is planted already "
+         "$(bold)Thriving$(), and every time it becomes Thriving it stays that way $(bold)twice as long$(). Bees still need to "
+         "visit it to keep it Thriving.", "Heirloom Seeds"),
+    text("Harvesting it in place keeps it an Heirloom crop. Breaking it gives one of its seeds back as an Heirloom Seed, so the "
+         "Nectar is never lost.$(br2)The Hive Altar makes 8 at once.", "Keeping Them"),
+])
+
 entry("garden", "vanilla", "Vanilla Crops", "minecraft:carrot", 3, [
     text("Bees also tend $(item)wheat, carrots, potatoes, beetroot$(), and $(item)melon and pumpkin stems$().$(br2)"
          "Two visits make one grow faster for 10 minutes, like a Thriving Mystical Agriculture crop. "
@@ -512,6 +521,8 @@ entry("bees", "thunder", "Thunder Bee", MB + "thunder_bee_spawn_egg", 10, [
     text("When lightning strikes within $(bold)8 blocks$() of a hive or nest with " + L("bees/gale", "Gale Bees") + " inside, "
          "one of them may become a Thunder Bee. It happens about 1 time in 4, and by the fifth strike near the same hive it "
          "always does. The bee keeps its genes and its name.$(br2)A $(item)Lightning Rod$() near the hive helps.", "How to Get One"),
+    spot(MB + "thunder_nest", "With the Aether installed, Thunder Bees also live wild in nests of packed storm cloud on top of the "
+         "Aether's clouds, with 2 or 3 bees inside. " + NEST_NOTE, "Thunder Nest", link=False),
     text("In a thunderstorm, a hive of Thunder Bees guards itself: lightning hits the nearest hostile mob within 8 blocks of the hive, "
          "about once every 5 seconds.$(br2)The bolt starts no fires, and players, pets and villagers are never hit.", "Storm Guard"),
     centrifuge("Thunder Comb", MB + "thunder_comb", MB + "storm_essence", "1 to 3 redstone and Storm Essence about 1 time in 5, plus "
@@ -595,12 +606,34 @@ entry("bees", "moon", "Moon Bee", MB + "moon_bee_spawn_egg", 16, [
          "calcite, snow and gravel, fits in a flower pot and crafts into purple dye.", "Moonpetal", link=False),
     text("At night, a Moon Bee hive calms the hives within 6 blocks of it: an uneasy hive becomes content, and an Unhappy one "
          "only uneasy.$(br2)Budding amethyst within 4 blocks of the hive also grows faster at night.", "Its Job"),
+    text("On a full moon night a Moon Bee hive works $(bold)twice as fast$(), and now and then a new Moonpetal sprouts on the "
+         "grass beside one growing near the hive.", "Full Moon"),
     centrifuge("Moon Comb", MB + "moon_comb", MB + "moon_pollen", "1 or 2 amethyst shards and Moon Pollen about 1 time in 4, "
                "and with Iron's Spells Arcane Essence about 1 time in 10, plus honey and wax."),
     spot(MB + "moon_pollen", "With Ars Nouveau it makes Abjuration Essence; with Iron's Spells it counts toward holy runes.",
          "Moon Pollen", link=False),
     text("Some say a Moon Bee is sometimes found asleep in a nightcap.", "A Rumour"),
 ])
+entry("bees", "ancient", "Ancient Bee", MB + "ancient_bee_spawn_egg", 16, [
+    bee_page("ancient_bee", "Ancient Bee", "A bee sealed in amber long ago, brought back to life. It never lives wild and no other "
+             "bees breed into it. Its flowers are the Torchflower and the Pitcher Plant."),
+    spot(MB + "ancient_amber", "Brushing suspicious sand and gravel in desert temples, desert wells and trail ruins (and Better "
+         "Archeology's digs) turns up Ancient Amber about 1 time in 12, in place of what you would have found.", "Ancient Amber"),
+    infusion("Bringing It Back", MB + "ancient_amber", ["minecraft:honeycomb", "minecraft:bone_meal", "minecraft:torchflower_seeds",
+             "minecraft:honeycomb", "minecraft:bone_meal", "minecraft:torchflower_seeds"], "productivebees:bee_cage",
+             "On the Infusion Altar (or the " + L("cultivars/hive_altar", "Hive Altar") + "), the amber gives a bee cage with an "
+             "Ancient Bee inside."),
+    text("It is slow: it stays in its hive twice as long as other bees. A " + L("bees/moon", "Moon Bee") + " hive within "
+         "$(bold)8 blocks$() wakes it up, and it works at normal speed.", "Slow, Unless"),
+    centrifuge("Ancient Comb", MB + "ancient_comb", MB + "ancient_nectar", "1 to 3 clay, Ancient Nectar about 1 time in 10, a "
+               "pottery sherd about 1 time in 7, Torchflower seeds and Pitcher Pods now and then, and about 1 time in 100 each a "
+               "Wayfinder, Raiser, Shaper or Host armor trim template or a Sniffer Egg, plus honey and wax. With Better Archeology, "
+               "its artifact shards and now and then an unidentified artifact."),
+    spot(MB + "ancient_nectar", "One Ancient Nectar with any Mystical Agriculture seed on the Infusion Altar makes an "
+         + L("garden/heirloom", "Heirloom Seed") + ".", "Ancient Nectar", link=False),
+    text("One old note tells of an Ancient Bee that came out of its amber still wrapped from head to tail.", "A Rumour"),
+])
+
 entry("bees", "neighbours", "Neighbours", "minecraft:beehive", 17, [
     text("Our bees care who lives next door. Some kinds $(bold)feud$() when their hives are within 5 blocks of each other:"
          "$(li)Hot bees (Cinder, Ember) with cold bees (Rime, Frost)$(li)The Grave Bee with any living bee"
@@ -835,6 +868,31 @@ entry("reference", "numbers", "All the Numbers", "minecraft:clock", 0, [
          "lightning: 25%, sure by the 5th strike, 8 blocks$(li)Storm guard: 8 blocks, 6 damage, 5 s$(li)Uneasy bees: half speed", "Wild Bees"),
     text("Every number here can be changed in $(item)config/mysticalbees-common.toml$(). The book keeps the default values.", "Changing Them"),
 ])
+NOTES = [
+    ("lightning", "Struck by lightning", "A storm came through and lightning hit right beside my Gale Bee hive. That evening two "
+     "bees came home yellow and crackling. I've kept a lightning rod by the hives ever since."),
+    ("lava", "Too close to the lava", "I moved my Cinder Bees next to a lava pool to keep them warm. A few trips later one came back "
+     "glowing like a coal. Ember Bees, the miners call them."),
+    ("cold", "The coldest place", "Snowy bees never change in my yard. Take them somewhere truly frozen, like the glaciers past the "
+     "Twilight portal, and they come back bluer and harder. The cold does something to them."),
+    ("amber", "A bee in the amber", "I was brushing sand at an old desert temple and found a lump of amber with a bee inside it. "
+     "Put it on the altar with honeycomb, bone meal and torchflower seeds, and it woke up."),
+    ("clouds", "Nests in the clouds", "Up in the floating lands I found a nest sitting right on top of a cloud, humming with static. "
+     "Thunder Bees, wild, nowhere near a storm."),
+    ("full_moon", "Under the full moon", "Under a full moon my Grave Bee hive and my Moon Bee hive both went out together, and came "
+     "back with a pale comb I'd never seen. It only happens when the moon is full."),
+    ("quiet", "A quiet corner", "My Echo Bees hate company. When I left them alone with only a Moon Bee hive nearby, they started "
+     "bringing home a strange grey comb."),
+    ("steam", "Steam over the pot", "I set a pot of water over a campfire between two hives to see what the bees would do. They "
+     "loved the steam, and brought home a fine grey pollen."),
+    ("wrapped", "The wrapped one", "Most bees I've woken from amber come out red as clay. One came out wrapped from head to tail, "
+     "like something out of a tomb. I've never seen another."),
+]
+entry("reference", "notes", "Beekeeper's Notes", MB + "field_notes", 2, [
+    text("Pages from an old beekeeper's notebook turn up in dungeon and ruin chests, and the wandering trader sometimes sells "
+         "one. Use a page to add it here.", "Beekeeper's Notes")] + [
+    {**text(body, title), "advancement": f"mysticalbees:notes/{nid}"} for nid, title, body in NOTES])
+
 entry("reference", "selftest", "Testing Everything", "minecraft:command_block", 1, [
     text("Operators can type $(bold)/mysticalbees selftest$() in a world with cheats on.$(br2)"
          "It builds a small test setup in the air above you and checks every item, recipe, bee, crop, charm, cross and set ability."),

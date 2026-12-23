@@ -121,10 +121,35 @@ NECTAR = [
 ]
 
 
+# Field Notes: vanilla's paper sheet (so it reads as a page) aged to old parchment, two slanted lines of brown ink
+# along the page, a tiny bee sketched above them and a torn notch at the bottom
+NOTES_PAL = {"a": "#a8885a", "b": "#efdcb2", "c": "#dcc495", "d": "#f6e8c4", "e": "#7d6240", "f": "#c4a978",
+             "i": "#7a5634", "k": "#4e331d", "y": "#d9a23a"}
+NOTES = [
+    "................",
+    "................",
+    ".........aa.....",
+    "........abca....",
+    "......aacddba...",
+    ".....abkyiddce..",
+    "...aacdiiddddae.",
+    "..acbiidddiidcae",
+    ".acbddddiidddbe.",
+    "..ecbdiidddbce..",
+    "...ecbddddbee...",
+    "....ecbdfee.....",
+    ".....ecfee......",
+    "......ee........",
+    "................",
+    "................",
+]
+
+
 def items(out: Path):
     out.mkdir(parents=True, exist_ok=True)
     draw(AMBER, AMBER_PAL).save(out / "ancient_amber.png")
     draw(NECTAR, NECTAR_PAL).save(out / "ancient_nectar.png")
+    draw(NOTES, NOTES_PAL).save(out / "field_notes.png")
     return out
 
 

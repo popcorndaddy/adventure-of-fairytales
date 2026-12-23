@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "../mysticalbees-mod/res/data")
 CULTIVARS = ["honeybloom", "stormbloom", "wardlace", "crownflower", "cinderbloom", "rimebloom", "mossbloom", "duskshade"]
 HEIRLOOM_NBT = "{MysticalBeesHeirloom:1b}"
+NOTES = ["lightning", "lava", "cold", "amber", "clouds", "full_moon", "quiet", "steam", "wrapped"]   # ancient/FieldNotes.NOTES
 
 
 def W(path, obj):
@@ -45,11 +46,13 @@ def main():
             "input": {"item": seed},
             "ingredients": [{"item": "mysticalbees:ancient_nectar"}],
             "result": {"item": seed, "nbt": HEIRLOOM_NBT}})
-    for name in ("ancient_amber", "heirloom_seed"):
+    for note in NOTES:   # Field Notes: one hidden advancement a page of the Field Guide's Beekeeper's Notes
+        W(f"mysticalbees/advancements/notes/{note}.json", {"criteria": {"read": {"trigger": "minecraft:impossible"}}})
+    for name in ("ancient_amber", "heirloom_seed", "field_notes"):
         W(f"mysticalbees/loot_modifiers/{name}.json", {"type": f"mysticalbees:{name}", "conditions": []})
     glm = os.path.join(DATA, "forge/loot_modifiers/global_loot_modifiers.json")
     entries = json.load(open(glm))["entries"] if os.path.exists(glm) else []
-    for name in ("ancient_amber", "heirloom_seed"):
+    for name in ("ancient_amber", "heirloom_seed", "field_notes"):
         if f"mysticalbees:{name}" not in entries: entries.append(f"mysticalbees:{name}")
     W("forge/loot_modifiers/global_loot_modifiers.json", {"replace": False, "entries": entries})
     print("ok:", len(crops), "heirloom recipes")

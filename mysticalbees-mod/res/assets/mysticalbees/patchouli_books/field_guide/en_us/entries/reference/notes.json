@@ -1,0 +1,67 @@
+{
+ "name": "Beekeeper's Notes",
+ "icon": "mysticalbees:field_notes",
+ "category": "mysticalbees:reference",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Pages from an old beekeeper's notebook turn up in dungeon and ruin chests, and the wandering trader sometimes sells one. Use a page to add it here.",
+   "title": "Beekeeper's Notes"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "A storm came through and lightning hit right beside my Gale Bee hive. That evening two bees came home yellow and crackling. I've kept a lightning rod by the hives ever since.",
+   "title": "Struck by lightning",
+   "advancement": "mysticalbees:notes/lightning"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "I moved my Cinder Bees next to a lava pool to keep them warm. A few trips later one came back glowing like a coal. Ember Bees, the miners call them.",
+   "title": "Too close to the lava",
+   "advancement": "mysticalbees:notes/lava"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Snowy bees never change in my yard. Take them somewhere truly frozen, like the glaciers past the Twilight portal, and they come back bluer and harder. The cold does something to them.",
+   "title": "The coldest place",
+   "advancement": "mysticalbees:notes/cold"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "I was brushing sand at an old desert temple and found a lump of amber with a bee inside it. Put it on the altar with honeycomb, bone meal and torchflower seeds, and it woke up.",
+   "title": "A bee in the amber",
+   "advancement": "mysticalbees:notes/amber"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Up in the floating lands I found a nest sitting right on top of a cloud, humming with static. Thunder Bees, wild, nowhere near a storm.",
+   "title": "Nests in the clouds",
+   "advancement": "mysticalbees:notes/clouds"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Under a full moon my Grave Bee hive and my Moon Bee hive both went out together, and came back with a pale comb I'd never seen. It only happens when the moon is full.",
+   "title": "Under the full moon",
+   "advancement": "mysticalbees:notes/full_moon"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "My Echo Bees hate company. When I left them alone with only a Moon Bee hive nearby, they started bringing home a strange grey comb.",
+   "title": "A quiet corner",
+   "advancement": "mysticalbees:notes/quiet"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "I set a pot of water over a campfire between two hives to see what the bees would do. They loved the steam, and brought home a fine grey pollen.",
+   "title": "Steam over the pot",
+   "advancement": "mysticalbees:notes/steam"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Most bees I've woken from amber come out red as clay. One came out wrapped from head to tail, like something out of a tomb. I've never seen another.",
+   "title": "The wrapped one",
+   "advancement": "mysticalbees:notes/wrapped"
+  }
+ ]
+}
