@@ -68,9 +68,15 @@ range joins it. Settings exist only to opt something out.
 - **Wisdom Sigil** (the Glean sigil, renamed): binds on tanks only. The tank draws experience from our machines' work and the Quarry
   within 8 blocks, and loose orbs drift to it. Machines no longer bank experience themselves.
 
-## Chapter 15: the finished workshop
-- Standing orders and the Orders tab are cut (owner, 22 Dec). What's left for Ch 15 is to be planned with the owner.
-- **Done notes:** a small pop-up slides in when a craft finishes.
+## Chapter 15: the finished workshop (owner picked done notes and a Core Key, 23 Dec 03:02; plan below waits for approval)
+- Standing orders and the Orders tab are cut (owner, 22 Dec).
+- **Core Key:** a brass key with a Resonance crystal in its bow (preview ch15_core_key_and_notes.png). Sneak-right-click a Rune Core
+  to tie it to that Core. Right-click to open the Core's Storage and Craft screens from anywhere in the Core's range (Wisp Lanterns
+  stretch it); config can let it reach the whole world. Sneak-right-click the air: everything in your main inventory (not the
+  hotbar, armour or offhand) floats off to the Core. Worn in a Curios charm slot, a key press opens it. Made on the Rune Table.
+- **Done notes:** the Assembler already shows one when a job finishes (Ch 7). New: the Quarry sends one to whoever started it, wherever
+  they are, when it finishes ("7 x 6 dug out, 312 items") or stops (full, pickaxe needs mending, out of Resonance). Vanilla's light
+  pop-up, as the Assembler's.
 
 ## Decisions since (owner, 22 Dec)
 - **Look:** the Armillary (three rings round a great crystal, pylon beams, shards circling); when you come close the rings swing round
