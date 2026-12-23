@@ -8,21 +8,8 @@ import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
 
-/** Stormforged stats: a step above Awakened Supremium. */
+/** Stormforged weapon tiers (armour moved onto the shared set baseline in sets/). */
 public final class StormMaterials {
-    public static final ArmorMaterial ARMOR = new ArmorMaterial() {
-        @Override public int getDurabilityForType(ArmorItem.Type t) { return 0; }
-        @Override public int getDefenseForType(ArmorItem.Type t) {
-            return switch (t) { case HELMET -> 8; case CHESTPLATE -> 15; case LEGGINGS -> 12; case BOOTS -> 9; };
-        }
-        @Override public int getEnchantmentValue() { return 30; }
-        @Override public SoundEvent getEquipSound() { return SoundEvents.ARMOR_EQUIP_NETHERITE; }
-        @Override public Ingredient getRepairIngredient() { return Ingredient.EMPTY; }
-        @Override public String getName() { return "mysticalbees:stormforged"; }
-        @Override public float getToughness() { return 6.0f; }
-        @Override public float getKnockbackResistance() { return 0.0f; }   // given per piece in StormArmor instead
-    };
-
     /** Sword total = 1 (hand) + 3 (sword) + 30 = 34, like the design. */
     public static final Tier TOOL = new Tier() {
         private final Tier base = ModItemTier.AWAKENED_SUPREMIUM;

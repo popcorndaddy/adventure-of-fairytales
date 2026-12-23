@@ -1,5 +1,7 @@
 # Mystical Bees Phase 5 (Equipment) Implementation Plan
 
+> **Status (23 Dec 2026):** APPROVED (owner approved every part of phase 5 on 22 and 23 Dec); IN PROGRESS.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Build the approved Soulforged and Stormforged sets on the shared baseline: ingots, normal-shape recipes, Charge and Souls, the new weapons with their 3D models, worn armour art, book, quests and self-test. The Hive Altar waits for the owner's answers and is not in this plan.

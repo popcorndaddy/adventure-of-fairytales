@@ -204,6 +204,7 @@ public class MysticalBees {
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.HiveSurvey.class);   // 1.4.0 test worlds: Frost to Rime
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.GardenEvents.class);
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.GardenFx.class);
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.sets.SetMagic.class);           // sets: full-set school bonus
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormAbilities());
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormEffects());
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.breeding.LightningMutation());   // Thunder Bees from lightning

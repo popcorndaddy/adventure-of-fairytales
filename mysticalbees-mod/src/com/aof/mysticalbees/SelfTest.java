@@ -408,7 +408,8 @@ public final class SelfTest {
                 "A Snow Queen made into a Frost Bee becomes Jack Frost and keeps her name",
                 frost.isEmpty() ? "no Frost Bee" : "egg " + frost.get(0).egg());
         // an old wild frost_bee from a 1.4.0 test world (saved without the batch 3 mark) loads as a Rime Bee
-        var made = frostType.create(level), old = frostType.create(level);
+        var made = frostType.create(level);
+        var old = frostType.create(level);
         if (made == null || old == null) { bad("A Frost Bee can be made"); return; }
         net.minecraft.nbt.CompoundTag save = made.saveWithoutId(new net.minecraft.nbt.CompoundTag());
         old.load(save);
@@ -1503,8 +1504,8 @@ public final class SelfTest {
             // built-in enchantments and armour resistances
             ItemStack helm = MysticalBees.STORMFORGED_HELMET.get().getDefaultInstance();
             check(helm.getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.ALL_DAMAGE_PROTECTION) == 5
-                    && helm.getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.BLAST_PROTECTION) == 5,
-                    "Stormforged armor has Protection V and Blast Protection V built in", null);
+                    && helm.getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.RESPIRATION) == 3,
+                    "Set helmet has Protection V and Respiration III built in", null);
             check(MysticalBees.STORMFORGED_AXE.get().getDefaultInstance().getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS) == 5,
                     "Stormforged Battleaxe has Sharpness V built in", null);
             check(MysticalBees.STORMFORGED_SHOVEL.get().getDefaultInstance().getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.BLOCK_FORTUNE) == 3,
@@ -1518,7 +1519,11 @@ public final class SelfTest {
             fp.setItemSlot(EquipmentSlot.LEGS, MysticalBees.STORMFORGED_LEGGINGS.get().getDefaultInstance());
             fp.setItemSlot(EquipmentSlot.FEET, MysticalBees.STORMFORGED_BOOTS.get().getDefaultInstance());
             double kb = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);
-            check(kb >= 0.99, "Full Stormforged set gives full knockback resistance", "got " + kb);
+            check(Math.abs(kb - 0.40) < 0.01, "Full set gives 40% knockback resistance", "got " + kb);
+            double armour = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
+            check(Math.abs(armour - 36) < 0.01, "Full set gives 36 armour", "got " + armour);
+            double hp = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+            check(Math.abs(hp - 28) < 0.01, "Full set gives +4 hearts", "max health " + hp);
         } finally {
             for (EquipmentSlot sl : EquipmentSlot.values()) fp.setItemSlot(sl, saved[sl.ordinal()]);
             reset(fp);

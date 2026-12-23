@@ -1,4 +1,4 @@
-package com.aof.mysticalbees.storm;
+package com.aof.mysticalbees.sets;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
@@ -11,16 +11,20 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Built-in enchantments for Stormforged gear. They are written onto the stack when it is crafted, shown in JEI and the
+ * Built-in enchantments for the elemental sets (design bible section 13: the same on every set). They are written onto the stack when it is crafted, shown in JEI and the
  * creative tab, and topped back up while the item sits in an inventory (so older pieces get them too). They sit
  * alongside anything else the player adds; incompatible pairs like Protection + Blast Protection are allowed here.
  */
-public final class StormEnchants {
-    public static final Map<Enchantment, Integer> ARMOR = of(Enchantments.ALL_DAMAGE_PROTECTION, 5, Enchantments.BLAST_PROTECTION, 5);
-    public static final Map<Enchantment, Integer> BOW = of(Enchantments.POWER_ARROWS, 5, Enchantments.PUNCH_ARROWS, 2, Enchantments.FLAMING_ARROWS, 1);
-    public static final Map<Enchantment, Integer> AXE = of(Enchantments.SHARPNESS, 5, Enchantments.BLOCK_EFFICIENCY, 5, Enchantments.MOB_LOOTING, 3);
-    public static final Map<Enchantment, Integer> SHOVEL = of(Enchantments.BLOCK_EFFICIENCY, 5, Enchantments.BLOCK_FORTUNE, 3);
+public final class SetEnchants {
+    public static final Map<Enchantment, Integer> HELMET = of(Enchantments.ALL_DAMAGE_PROTECTION, 5, Enchantments.RESPIRATION, 3, Enchantments.AQUA_AFFINITY, 1);
+    public static final Map<Enchantment, Integer> CHESTPLATE = of(Enchantments.ALL_DAMAGE_PROTECTION, 5);
+    public static final Map<Enchantment, Integer> LEGGINGS = of(Enchantments.ALL_DAMAGE_PROTECTION, 5, Enchantments.SWIFT_SNEAK, 3);
+    public static final Map<Enchantment, Integer> BOOTS = of(Enchantments.ALL_DAMAGE_PROTECTION, 5, Enchantments.FALL_PROTECTION, 4, Enchantments.DEPTH_STRIDER, 3);
     public static final Map<Enchantment, Integer> SHIELD = of(Enchantments.THORNS, 3);
+
+    public static Map<Enchantment, Integer> forSlot(net.minecraft.world.entity.EquipmentSlot slot) {
+        return switch (slot) { case HEAD -> HELMET; case CHEST -> CHESTPLATE; case LEGS -> LEGGINGS; default -> BOOTS; };
+    }
 
     private static Map<Enchantment, Integer> of(Object... kv) {
         Map<Enchantment, Integer> m = new LinkedHashMap<>();
@@ -44,5 +48,5 @@ public final class StormEnchants {
         if (!level.isClientSide && level.getGameTime() % 20 == 0) apply(stack, wanted);
     }
 
-    private StormEnchants() {}
+    private SetEnchants() {}
 }

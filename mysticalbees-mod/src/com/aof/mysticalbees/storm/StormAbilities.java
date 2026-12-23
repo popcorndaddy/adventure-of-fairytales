@@ -135,13 +135,13 @@ public class StormAbilities {
         }
     }
 
-    /** Stormforged armour: 15% less magic damage per piece worn (spells, potions, wither, dragon breath...). */
+    /** Set armour (any set): 10% less magic damage per piece worn (spells, potions, wither, dragon breath...). */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void onMagicHurt(LivingHurtEvent e) {
         if (!(e.getEntity() instanceof Player p)) return;
-        int n = StormArmor.pieces(p);
+        int n = com.aof.mysticalbees.sets.SetArmor.pieces(p, null);
         if (n == 0 || !isMagic(e.getSource())) return;
-        e.setAmount(e.getAmount() * (float) Math.max(0, 1 - StormArmor.MAGIC_RESIST * n));
+        e.setAmount(e.getAmount() * (float) (1 - com.aof.mysticalbees.sets.SetRules.magicResist(n)));
     }
 
     public static boolean isMagicPublic(net.minecraft.world.damagesource.DamageSource s) { return isMagic(s); }
