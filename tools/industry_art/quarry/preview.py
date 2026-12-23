@@ -49,13 +49,13 @@ class Shot:
                 self.S.face(cs, T, (0, 0, 16, 16), 0, 1.0)
         return self.S.image(bg)
 
-AXLE = 24.5
+AXLE = 23.25
 def corner(sh, at=(0, 0, 0), lit=False, t=0.0, picks=0):
     """A Corner: the rig, its pulley wheel stood upright on the axle (turning while it digs), the crystal in the wheel's hub."""
     sh.model('quarry_corner' + ('_lit' if lit else ''), Z.shift(*at))
     turn = t * 90 if lit else 15
     sh.model('quarry_wheel' + ('_lit' if lit else ''), Z.chain(Z.rot_y(turn), Z.rot_z(90, 8, 8), Z.shift(at[0], at[1] + AXLE - 8, at[2])))
-    sh.model('quarry_shard', Z.chain(scale(.55), Z.rot_y(t * 30), Z.shift(at[0], at[1] + AXLE - 8, at[2])))
+    sh.model('quarry_shard', Z.chain(scale(.38), Z.rot_y(t * 30), Z.shift(at[0], at[1] + AXLE - 8, at[2])))
     hub = np.array([at[0] + 8, at[1] + AXLE, at[2] + 8], float)
     if lit: sh.halo(hub, 4.5, peak=140)
     for k in range(picks):                                         # the pickaxes circling the Corner, slow, bobbing out of step
@@ -72,3 +72,12 @@ if __name__ == "__main__":
         sh = Shot((450, 470), 13, (8, 15, 8)); corner(sh, lit=lit, t=.6, picks=picks)
         sheet.paste(sh.image(), (i * 450, 0)); d.text((i * 450 + 16, 485), label, fill=(255, 255, 255), font=f)
     sheet.save(out + '/ch14_quarry_corner.png')
+    # the Quarry Controller: idle, at work (glyph lit), and from behind
+    sheet = Image.new('RGB', (900, 470), (139, 139, 139)); d = ImageDraw.Draw(sheet)
+    for i, (yaw, lit, label) in enumerate(((35, False, 'Controller, idle'), (35, True, 'While the Quarry digs'), (215, True, 'From behind'))):
+        sh = Shot((300, 420), 11, (8, 9, 8), yaw=yaw)
+        sh.model('quarry_controller' + ('_lit' if lit else ''))
+        sh.model('quarry_shard', Z.chain(scale(.5), Z.shift(0, 12.5, 0)))
+        if lit: sh.halo((8, 20.5, 8), 4.5, peak=120)
+        sheet.paste(sh.image(), (i * 300, 0)); d.text((i * 300 + 16, 435), label, fill=(255, 255, 255), font=f)
+    sheet.save(out + '/ch14_quarry_controller.png')

@@ -1,5 +1,5 @@
 """Chapter 14's Arcane Quarry, redrawn to the owner's notes (23 Dec: "it should be multiple blocks, one on each corner that work
-together"; "use a real pickaxe"): four Quarry Corners, one at each corner of the square to mine. Painted face by face by the Rune
+together"; "use a real pickaxe"): four Quarry Corners, one at each corner of the square to mine, and a Quarry Controller (a block with a simple screen) placed against any Corner. Painted face by face by the Rune
 Core's painter (core/models.py) on quarry.png, in the rune side's colours. Our own shapes. Studied first: BuildCraft's landmarks
 (corner markers that join into a frame), vanilla's end rod and lightning rod (a clean single post), our Core Pylon (the family look,
 but the Corner is a plainer obelisk so it never reads as cluttered).
@@ -22,32 +22,46 @@ def box(part, lo, hi, mat, rot=None, glow=False, faces=None):
     PARTS.setdefault(part, []).append(dict(lo=list(lo), hi=list(hi), mat=mat, rot=rot, glow=glow, faces=faces or {}))
 
 def corner(c, lit):
-    """A quarry rig, not an altar (owner, 23 Dec): a dressed-stone footing with a bolted Runesteel plate, an open truss post of four
-    Runesteel rods held by brass rings and a brace up each face, a Runesteel head, and two brass cheeks holding the pulley wheel
-    (quarry_wheel, turned by the renderer while it digs). Glyph plates on the footing light while it works."""
-    box(c, (1, 0, 1), (15, 2.5, 15), 'rstone')                                        # footing
-    box(c, (2.5, .5, .8), (13.5, 2, 1), 'carved_lit' if lit else 'carved', glow=lit)   # glyph plates let into the footing's sides
-    box(c, (2.5, .5, 15), (13.5, 2, 15.2), 'carved_lit' if lit else 'carved', glow=lit)
-    box(c, (.8, .5, 2.5), (1, 2, 13.5), 'carved_lit' if lit else 'carved', glow=lit)
-    box(c, (15, .5, 2.5), (15.2, 2, 13.5), 'carved_lit' if lit else 'carved', glow=lit)
-    box(c, (3, 2.5, 3), (13, 3.5, 13), 'rsteel')                                      # bolted plate
-    for x, z in ((4, 4), (10.5, 4), (4, 10.5), (10.5, 10.5)): box(c, (x, 3.5, z), (x + 1.5, 18, z + 1.5), 'rsteel')   # truss rods
-    for y in (8, 13):                                                                 # brass rings round the rods
-        box(c, (3.5, y, 3.5), (12.5, y + 1, 4.5), 'brass'); box(c, (3.5, y, 11.5), (12.5, y + 1, 12.5), 'brass')
-        box(c, (3.5, y, 4.5), (4.5, y + 1, 11.5), 'brass'); box(c, (11.5, y, 4.5), (12.5, y + 1, 11.5), 'brass')
-    for axis, lo, hi, o in (('z', (4.5, 10.2, 4.1), (11.5, 10.8, 4.6), (8, 10.5, 4.35)), ('z', (4.5, 10.2, 11.4), (11.5, 10.8, 11.9), (8, 10.5, 11.65)),
-                            ('x', (4.1, 10.2, 4.5), (4.6, 10.8, 11.5), (4.35, 10.5, 8)), ('x', (11.4, 10.2, 4.5), (11.9, 10.8, 11.5), (11.65, 10.5, 8))):
-        box(c, lo, hi, 'brass', rot={"origin": list(o), "axis": axis, "angle": 45 if axis == 'z' else -45})          # a brace across each face
-    box(c, (3.5, 18, 3.5), (12.5, 20, 12.5), 'rsteel')                                # head
-    box(c, (5, 20, 7.25), (6, 27, 8.75), 'brass'); box(c, (10, 20, 7.25), (11, 27, 8.75), 'brass')                    # cheeks for the wheel
-    box(c, (6, 24, 7.5), (10, 25, 8.5), 'rsteel')                              # axle
+    """A quarry rig, not an altar, with clean edges (owner, 23 Dec: "headed in the right direction though, they just look a little
+    rough around the edges"): a bevelled stone footing with a brass trim, a slim truss post of four Runesteel rods held by two brass
+    collars, a carved head whose glyph lights while it digs, and two slim brass cheeks holding the pulley wheel (quarry_wheel,
+    turned by the renderer)."""
+    carved = 'carved_lit' if lit else 'carved'
+    box(c, (2, 0, 2), (14, 2, 14), 'rstone')                                          # footing
+    box(c, (3, 2, 3), (13, 2.5, 13), 'brass')                                         # its trim
+    box(c, (4, 2.5, 4), (12, 3.5, 12), 'rstone')
+    for x, z in ((4.5, 4.5), (10.5, 4.5), (4.5, 10.5), (10.5, 10.5)): box(c, (x, 3.5, z), (x + 1, 16, z + 1), 'rsteel')   # truss rods
+    for y in (7.5, 12):                                                               # brass collars
+        box(c, (4, y, 4), (12, y + .75, 5), 'brass'); box(c, (4, y, 11), (12, y + .75, 12), 'brass')
+        box(c, (4, y, 5), (5, y + .75, 11), 'brass'); box(c, (11, y, 5), (12, y + .75, 11), 'brass')
+    box(c, (4, 16, 4), (12, 20, 12), carved, glow=lit, faces={'up': 'rstone', 'down': 'rstone'})   # the head, glyph on each side
+    box(c, (3.5, 19.5, 3.5), (12.5, 20.5, 12.5), 'rsteel')                            # its cap
+    box(c, (5.5, 20.5, 7.5), (6.5, 26, 8.5), 'brass'); box(c, (9.5, 20.5, 7.5), (10.5, 26, 8.5), 'brass')   # cheeks
+    box(c, (6.5, 23, 7.75), (9.5, 23.5, 8.25), 'rsteel')                              # axle
 corner('quarry_corner', False); corner('quarry_corner_lit', True)
+
+def controller(c, lit):
+    """The Quarry Controller (owner, 23 Dec: "there needs to be a separate quarry controller block that has an actual UI that you can
+    right click"): placed against any Corner. A plain workshop block in the Corners' family so it reads at a glance: a stone plinth with
+    a brass trim, a stone body held by four Runesteel corner posts, a Runesteel front plate with the glyph (lit while the Quarry digs)
+    set in a brass frame, and a top slab with a small Runesteel survey plate the Quarry's crystal hovers over (drawn by the renderer)."""
+    carved = 'carved_lit' if lit else 'carved'
+    box(c, (0, 0, 0), (16, 3, 16), 'rstone'); box(c, (1, 3, 1), (15, 3.5, 15), 'brass')
+    box(c, (1.5, 3.5, 1.5), (14.5, 12.5, 14.5), 'rstone')
+    for x, z in ((1, 1), (13, 1), (1, 13), (13, 13)): box(c, (x, 3.5, z), (x + 2, 12.5, z + 2), 'rsteel')
+    box(c, (0, 12.5, 0), (16, 15, 16), 'rstone')
+    for lo, hi in (((1, 15, 1), (15, 15.5, 2)), ((1, 15, 14), (15, 15.5, 15)), ((1, 15, 2), (2, 15.5, 14)), ((14, 15, 2), (15, 15.5, 14))):
+        box(c, lo, hi, 'brass')                                                       # a brass rim round the top
+    box(c, (4, 15, 4), (12, 16, 12), 'rsteel')
+    box(c, (4, 4.5, 1), (12, 11.5, 1.5), 'brass')                                     # front frame
+    box(c, (5, 5.5, .6), (11, 10.5, 1), carved, glow=lit)                             # the glyph plate, facing north
+controller('quarry_controller', False); controller('quarry_controller_lit', True)
 # the pulley wheel, upright, in the y-z plane, centred on 8,8,8 (the renderer puts its centre on the axle and turns it): a rim of
 # glyph stones and Runesteel links, four spokes, and the crystal hub
-CM.ring('quarry_wheel_rim', 3.6, False, 1.2, 1.0); CM.ring('quarry_wheel_rim_lit', 3.6, True, 1.2, 1.0)
+CM.ring('quarry_wheel_rim', 2.6, False, 1.0, 1.0); CM.ring('quarry_wheel_rim_lit', 2.6, True, 1.0, 1.0)
 for part, src in (('quarry_wheel', 'quarry_wheel_rim'), ('quarry_wheel_lit', 'quarry_wheel_rim_lit')):
     PARTS[part] = [dict(e) for e in CM.PARTS[src]]
-    box(part, (7.5, 7.5, 4.8), (8.5, 8.5, 11.2), 'brass'); box(part, (4.8, 7.5, 7.5), (11.2, 8.5, 8.5), 'brass')   # spokes (laid flat; the renderer stands it up)
+    box(part, (7.6, 7.6, 5.8), (8.4, 8.4, 10.2), 'brass'); box(part, (5.8, 7.6, 7.6), (10.2, 8.4, 8.4), 'brass')   # spokes (laid flat; the renderer stands it up)
 for (w, y0, y1) in ((1.2, -6, -4), (2.6, -4, -1.5), (3.6, -1.5, 2), (2.6, 2, 4.5), (1.2, 4.5, 6.5)):
     box('quarry_shard', (8 - w / 2, 8 + y0 * .7, 8 - w / 2), (8 + w / 2, 8 + y1 * .7, 8 + w / 2), 'crys', glow=True, rot={"origin": [8, 8, 8], "axis": "y", "angle": 45})
 
