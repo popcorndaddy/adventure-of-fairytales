@@ -1,0 +1,13 @@
+{
+  "climate": "mild",
+  "flower": "mysticalbees:flowers/ancient",
+  "primary_color": "#d9a441",
+  "secondary_color": "#6b3f1d",
+  "genes": {
+    "temper": 0,
+    "endurance": 1
+  },
+  "job": "relics",
+  "tend_radius": 0,
+  "comb": "mysticalbees:ancient_comb"
+}

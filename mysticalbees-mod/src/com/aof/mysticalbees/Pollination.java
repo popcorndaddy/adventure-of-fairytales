@@ -179,6 +179,7 @@ public final class Pollination {
                 MBConfig.VARIETY_KINDS.get(), MBConfig.VARIETY_MULTIPLIER.get());
         if (Charms.has(PostIndex.charmsReaching(level, pos), Charms.Kind.BLOOM))
             duration = Math.round(duration * MBConfig.BLOOM_MULTIPLIER.get());
+        duration = GardenRules.heirloomDuration(duration, garden.heirloom(pos));   // Heirloom crops (phase 6)
         GardenRules.Plot p = garden.visit(pos, add, now, duration);
         if (!was && p.thriving(now)) level.sendParticles(MysticalBees.THRIVE_GLINT.get(), x, y, z, 8, 0.3, 0.25, 0.3, 0.0);
         else level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 6, 0.3, 0.25, 0.3, 0.0);

@@ -89,6 +89,19 @@ public class JobRulesTest {
         check("one in four tries changes a bee", JobRules.lightningChanges(0, true, 0.24) && !JobRules.lightningChanges(0, true, 0.25));
         check("the fifth strike near the same hive always changes a bee", JobRules.lightningChanges(4, true, 0.99)
                 && !JobRules.lightningChanges(3, true, 0.99));
+        // phase 6: full moon, the Ancient Bee and its Moon pair
+        check("a Moon hive works twice as fast on a full moon night",
+                JobRules.timeInHive(2400, "moon_calm", false, Comfort.CONTENT, true, false) == 1200
+                        && JobRules.timeInHive(2400, "moon_calm", false, Comfort.CONTENT, false, false) == 2400
+                        && JobRules.timeInHive(2400, "spread_bloom", false, Comfort.CONTENT, true, false) == 2400);
+        check("the Ancient Bee is slow, twice the stay, unless a Moon hive is near",
+                JobRules.timeInHive(2400, "relics", false, Comfort.CONTENT, false, false) == 4800
+                        && JobRules.timeInHive(2400, "relics", false, Comfort.CONTENT, false, true) == 2400);
+        check("the old overload still matches", JobRules.timeInHive(2400, "relics", false, Comfort.CONTENT) == 4800);
+        check("a full moon is moon phase 0 at night", JobRules.fullMoonNight(0, 18000) && !JobRules.fullMoonNight(4, 18000)
+                && !JobRules.fullMoonNight(0, 6000));
+        check("Moonpetals spread only on a full moon night, now and then",
+                JobRules.moonpetalSpreads(true, 0.05) && !JobRules.moonpetalSpreads(true, 0.5) && !JobRules.moonpetalSpreads(false, 0.0));
         System.out.println(pass + "/" + (pass + fail) + " passed");
         if (fail > 0) System.exit(1);
     }

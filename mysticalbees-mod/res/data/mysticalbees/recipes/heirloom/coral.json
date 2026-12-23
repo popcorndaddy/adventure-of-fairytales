@@ -1,0 +1,21 @@
+{
+  "type": "mysticalagriculture:infusion",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mysticalagriculture:coral_seeds"
+    }
+  ],
+  "input": {
+    "item": "mysticalagriculture:coral_seeds"
+  },
+  "ingredients": [
+    {
+      "item": "mysticalbees:ancient_nectar"
+    }
+  ],
+  "result": {
+    "item": "mysticalagriculture:coral_seeds",
+    "nbt": "{MysticalBeesHeirloom:1b}"
+  }
+}

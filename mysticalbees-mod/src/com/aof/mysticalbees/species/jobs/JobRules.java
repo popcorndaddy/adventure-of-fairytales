@@ -49,7 +49,31 @@ public final class JobRules {
             case UNHAPPY -> base * 4;
         };
         if ("storm_hive".equals(job) && thundering) t /= 2;
+        if ("relics".equals(job)) t *= 2;   // the Ancient Bee is slow (phase 6)
         return t;
+    }
+
+    /**
+     * Phase 6 (owner, 23 Dec): a Moon hive works twice as fast on a full moon night, and an Ancient Bee near a working
+     * Moon hive loses its slowness (the Ancient Bee's pair).
+     */
+    public static int timeInHive(int base, String job, boolean thundering, Comfort comfort, boolean fullMoonNight, boolean moonHiveNear) {
+        int t = timeInHive(base, job, thundering, comfort);
+        if ("moon_calm".equals(job) && fullMoonNight) t /= 2;
+        if ("relics".equals(job) && moonHiveNear) t /= 2;
+        return t;
+    }
+
+    /** Moon phase 0 is the full moon. */
+    public static boolean fullMoonNight(int moonPhase, long dayTime) {
+        return moonPhase == 0 && night(dayTime);
+    }
+
+    /** The chance a Moon Bee's work spreads one Moonpetal onto grass near a Moonpetal, on full moon nights only. */
+    public static final double MOONPETAL_SPREAD_CHANCE = 0.1;
+
+    public static boolean moonpetalSpreads(boolean fullMoonNight, double roll) {
+        return fullMoonNight && roll < MOONPETAL_SPREAD_CHANCE;
     }
 
     // ---------------------------------------------------------------- storm_guard (Thunder Bee)

@@ -182,6 +182,7 @@ public class MysticalBees {
         com.aof.mysticalbees.altar.HiveAltar.init();        // the Hive Altar (phase 5), likewise
         com.aof.mysticalbees.decor.Decor.init();            // phase 4's beeswax blocks, candles and lantern, likewise
         com.aof.mysticalbees.nests.WildNest.register(bus);   // lists the nests' entries before the shared registers go on the bus
+        com.aof.mysticalbees.ancient.Ancient.register(bus);   // phase 6: lists its items before the shared registers go on the bus
         BLOCKS.register(bus);
         ITEMS.register(bus);
         com.aof.mysticalbees.species.MBEntities.register(bus);
@@ -197,6 +198,7 @@ public class MysticalBees {
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.Migration.class);
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.HiveSurvey.class);   // 1.4.0 test worlds: Frost to Rime
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.GardenEvents.class);
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.ancient.HeirloomEvents.class);   // phase 6: Heirloom Seeds
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.GardenFx.class);
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.sets.SetMagic.class);
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.sets.Meters.class);             // sets: Charge and Souls           // sets: full-set school bonus

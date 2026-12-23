@@ -192,7 +192,10 @@ public class MysticalBee extends ProductiveBee {
         if (d == null) return base;
         mood = workOutMood();   // fresh as it goes in
         boolean storm = Relations.galeStormSpeed(level().isThundering(), level().isRaining(), mood.thunderNear());
-        return JobRules.timeInHive(base, d.job(), storm, mood.comfort());
+        boolean fullMoon = JobRules.fullMoonNight(level().getMoonPhase(), level().getDayTime());
+        boolean moonNear = "relics".equals(d.job()) && level() instanceof net.minecraft.server.level.ServerLevel sl && getHivePos() != null
+                && com.aof.mysticalbees.species.jobs.HiveMarks.moonHiveWithin(sl, getHivePos(), Relations.GOOD_RANGE);
+        return JobRules.timeInHive(base, d.job(), storm, mood.comfort(), fullMoon, moonNear);
     }
 
     /** An uneasy bee shows it now and then with the angry puff vanilla villagers use; an Unhappy one more often. */

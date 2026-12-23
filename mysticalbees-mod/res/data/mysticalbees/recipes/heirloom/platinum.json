@@ -1,0 +1,21 @@
+{
+  "type": "mysticalagriculture:infusion",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mysticalagriculture:platinum_seeds"
+    }
+  ],
+  "input": {
+    "item": "mysticalagriculture:platinum_seeds"
+  },
+  "ingredients": [
+    {
+      "item": "mysticalbees:ancient_nectar"
+    }
+  ],
+  "result": {
+    "item": "mysticalagriculture:platinum_seeds",
+    "nbt": "{MysticalBeesHeirloom:1b}"
+  }
+}

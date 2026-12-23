@@ -85,6 +85,19 @@ SPECIES = {
                            comb="moonsilver_comb", tint=("#c8d2f0", "#5a62a8"),
                            outputs=[("#forge:nuggets/moonsilver", None, 1, 3)],
                            requires="aof_industry", parents=("mysticalbees:gale_bee", "productivebees:iron")),
+    # phase 6 (owner, 23 Dec): revived from Ancient Amber on the Infusion Altar, never wild or bred from other bees;
+    # slow unless a Moon hive is near (its pair); its comb holds relics: sherds, lost plants, rare trims, a Sniffer Egg
+    "ancient_bee": dict(climate="mild", flower="mysticalbees:flowers/ancient", blocks=[], colors=("#d9a441", "#6b3f1d"),
+                        genes={"temper": 0, "endurance": 1}, job="relics", reach=0,
+                        comb="ancient_comb", tint=("#e0a83a", "#7a4a1c"),
+                        outputs=[("minecraft:clay_ball", None, 1, 3), ("mysticalbees:ancient_nectar", 10, 1, 1),
+                                 ("#minecraft:decorated_pot_sherds", 15, 1, 1), ("minecraft:torchflower_seeds", 10, 1, 1),
+                                 ("minecraft:pitcher_pod", 8, 1, 1), ("minecraft:wayfinder_armor_trim_smithing_template", 1, 1, 1),
+                                 ("minecraft:raiser_armor_trim_smithing_template", 1, 1, 1),
+                                 ("minecraft:shaper_armor_trim_smithing_template", 1, 1, 1),
+                                 ("minecraft:host_armor_trim_smithing_template", 1, 1, 1), ("minecraft:sniffer_egg", 1, 1, 1)],
+                        optional=("betterarcheology", [("betterarcheology:artifact_shards", 10, 1, 1),
+                                                       ("betterarcheology:unidentified_artifact", 2, 1, 1)])),
 }
 # flower tags our species use (block tags); Stormbloom Flower is crafted from Stormbloom essence (owner: Stormbloom only)
 FLOWER_TAGS = {
@@ -98,9 +111,10 @@ FLOWER_TAGS = {
               "mysticalbees:soul_wax_candle"],   # phase 4: the set hybrids' flowers are home to their bees
     "echo": ["mysticalbees:echo_bloom", "minecraft:sculk", "minecraft:sculk_catalyst"],
     "moon": ["mysticalbees:moonpetal"],
+    "ancient": ["minecraft:torchflower", "minecraft:pitcher_plant"],
 }
 # our own items that are plain generated sprites (the combs use Productive Bees' comb model instead)
-SPRITES = ["verdant_pollen", "glow_wax", "rime_pollen", "frost_essence", "moon_pollen", "calm_hive_upgrade", "storm_pollen", "storm_essence",
+SPRITES = ["ancient_amber", "ancient_nectar", "verdant_pollen", "glow_wax", "rime_pollen", "frost_essence", "moon_pollen", "calm_hive_upgrade", "storm_pollen", "storm_essence",
            "ember_pollen", "ember_essence", "ember_honey", "soul_wax", "echo_pollen",
            "mist_pollen", "hush_pollen", "ectoplasm", "muffling_charm"]   # batch 3's rare combinations
 
@@ -132,8 +146,8 @@ def output(item, chance, lo, hi):
     return o
 
 
-def centrifuge(comb, s, extra=None):
-    outs = [output(*o) for o in s["outputs"]]
+def centrifuge(comb, s, extra=None, more=()):
+    outs = [output(*o) for o in s["outputs"]] + [output(*o) for o in more]
     if extra: outs.append(output(extra[0], extra[1], 1, 1))
     outs.append({"item": {"item": s["wax"]}} if "wax" in s else {"item": {"tag": "forge:wax"}})
     outs.append({"fluid": {"fluid": "productivebees:honey"}, "amount": 100})
@@ -163,6 +177,14 @@ def main():
             only = centrifuge(comb, s)
             only["conditions"] = needs
             W(f"{DATA}/mysticalbees/recipes/centrifuge/{comb}.json", only)
+        elif "optional" in s:   # extra outputs only when that mod is in the pack
+            mod, more = s["optional"]
+            withmod = centrifuge(comb, s, more=more)
+            withmod["conditions"] = [{"type": "forge:mod_loaded", "modid": mod}]
+            W(f"{DATA}/mysticalbees/recipes/centrifuge/{comb}.json", withmod)
+            without = centrifuge(comb, s)
+            without["conditions"] = [{"type": "forge:not", "value": {"type": "forge:mod_loaded", "modid": mod}}]
+            W(f"{DATA}/mysticalbees/recipes/centrifuge/{comb}_without_{mod}.json", without)
         elif "irons" in s:   # Iron's Spells is in the pack; without it the comb gives everything else
             with_irons = centrifuge(comb, s, s["irons"])
             with_irons["conditions"] = [{"type": "forge:mod_loaded", "modid": "irons_spellbooks"}]

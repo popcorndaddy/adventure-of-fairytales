@@ -1,0 +1,21 @@
+{
+  "type": "mysticalagriculture:infusion",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mysticalagriculture:draconium_seeds"
+    }
+  ],
+  "input": {
+    "item": "mysticalagriculture:draconium_seeds"
+  },
+  "ingredients": [
+    {
+      "item": "mysticalbees:ancient_nectar"
+    }
+  ],
+  "result": {
+    "item": "mysticalagriculture:draconium_seeds",
+    "nbt": "{MysticalBeesHeirloom:1b}"
+  }
+}

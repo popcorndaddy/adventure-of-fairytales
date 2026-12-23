@@ -37,6 +37,8 @@ public final class SpeciesItems {
     public static final RegistryObject<EntityType<MysticalBee>> MOON_BEE = MBEntities.bee("moon_bee");
     /** Bred from a Gale Bee and Productive Bees' Iron Bee; only with Storage and Industry (Main's request, owner 21 Dec). */
     public static final RegistryObject<EntityType<MysticalBee>> MOONSILVER_BEE = MBEntities.bee("moonsilver_bee");
+    /** Phase 6 (owner, 23 Dec): only revived from Ancient Amber on the Infusion Altar; slow unless a Moon hive is near. */
+    public static final RegistryObject<EntityType<MysticalBee>> ANCIENT_BEE = MBEntities.bee("ancient_bee");
     /** The mod the Moonsilver Bee needs: its flower is that mod's Moonsilver Ore and its comb gives that mod's nuggets. */
     public static final String INDUSTRY = "aof_industry";
 
@@ -65,6 +67,7 @@ public final class SpeciesItems {
     public static final RegistryObject<Item> GRAVE_COMB = comb("grave_comb", 0x8a6f5c, 0x6fe9f2);
     public static final RegistryObject<Item> ECHO_COMB = comb("echo_comb", 0x1f3b48, 0x4fe3d6);
     public static final RegistryObject<Item> MOONSILVER_COMB = comb("moonsilver_comb", 0xc8d2f0, 0x5a62a8);
+    public static final RegistryObject<Item> ANCIENT_COMB = comb("ancient_comb", 0xe0a83a, 0x7a4a1c);
 
     public static final RegistryObject<Item> VERDANT_POLLEN = MysticalBees.ITEMS.register("verdant_pollen",
             () -> new VerdantPollenItem(new Item.Properties()));
@@ -182,6 +185,7 @@ public final class SpeciesItems {
         egg("grave_bee", GRAVE_BEE, 0x6e5646, 0x6fe9f2);
         egg("echo_bee", ECHO_BEE, 0x1f3b48, 0x4fe3d6);
         egg("moon_bee", MOON_BEE, 0xe1d9f1, 0x7b4cbf);
+        egg("ancient_bee", ANCIENT_BEE, 0xd9a441, 0x6b3f1d);
         INDUSTRY_ONLY.add(egg("moonsilver_bee", MOONSILVER_BEE, 0x464d8c, 0xd8e0f5));
         INDUSTRY_ONLY.add(MOONSILVER_COMB);
     }

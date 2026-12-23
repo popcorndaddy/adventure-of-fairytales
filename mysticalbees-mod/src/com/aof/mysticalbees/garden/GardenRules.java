@@ -34,6 +34,18 @@ public final class GardenRules {
         return distinctKinds >= kindsNeeded ? Math.round(base * multiplier) : base;
     }
 
+    /** Heirloom Seeds (phase 6, owner 23 Dec): an Heirloom crop's Thriving lasts this many times as long. */
+    public static final int HEIRLOOM_MULTIPLIER = 2;
+
+    public static long heirloomDuration(long duration, boolean heirloom) {
+        return heirloom ? duration * HEIRLOOM_MULTIPLIER : duration;
+    }
+
+    /** A crop planted from an Heirloom Seed starts Thriving for twice the base time; after that it needs bees like any crop. */
+    public static Plot plantedHeirloom(long now, long base, int points) {
+        return new Plot(points, now + heirloomDuration(base, true), now);
+    }
+
     /** Whether a bee should bother visiting: no record, not Thriving, or under half its time left. */
     public static boolean wantsVisit(Plot p, long now, long duration) {
         return p == null || !p.thriving(now) || p.until() - now < duration / 2;

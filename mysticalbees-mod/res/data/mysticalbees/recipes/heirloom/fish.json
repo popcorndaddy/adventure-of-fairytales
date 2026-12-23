@@ -1,0 +1,21 @@
+{
+  "type": "mysticalagriculture:infusion",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mysticalagriculture:fish_seeds"
+    }
+  ],
+  "input": {
+    "item": "mysticalagriculture:fish_seeds"
+  },
+  "ingredients": [
+    {
+      "item": "mysticalbees:ancient_nectar"
+    }
+  ],
+  "result": {
+    "item": "mysticalagriculture:fish_seeds",
+    "nbt": "{MysticalBeesHeirloom:1b}"
+  }
+}

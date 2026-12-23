@@ -1,0 +1,98 @@
+{
+  "type": "productivebees:centrifuge",
+  "ingredient": {
+    "item": "mysticalbees:ancient_comb"
+  },
+  "outputs": [
+    {
+      "item": {
+        "item": "minecraft:clay_ball"
+      },
+      "min": 1,
+      "max": 3
+    },
+    {
+      "item": {
+        "item": "mysticalbees:ancient_nectar"
+      },
+      "chance": 10
+    },
+    {
+      "item": {
+        "tag": "minecraft:decorated_pot_sherds"
+      },
+      "chance": 15
+    },
+    {
+      "item": {
+        "item": "minecraft:torchflower_seeds"
+      },
+      "chance": 10
+    },
+    {
+      "item": {
+        "item": "minecraft:pitcher_pod"
+      },
+      "chance": 8
+    },
+    {
+      "item": {
+        "item": "minecraft:wayfinder_armor_trim_smithing_template"
+      },
+      "chance": 1
+    },
+    {
+      "item": {
+        "item": "minecraft:raiser_armor_trim_smithing_template"
+      },
+      "chance": 1
+    },
+    {
+      "item": {
+        "item": "minecraft:shaper_armor_trim_smithing_template"
+      },
+      "chance": 1
+    },
+    {
+      "item": {
+        "item": "minecraft:host_armor_trim_smithing_template"
+      },
+      "chance": 1
+    },
+    {
+      "item": {
+        "item": "minecraft:sniffer_egg"
+      },
+      "chance": 1
+    },
+    {
+      "item": {
+        "item": "betterarcheology:artifact_shards"
+      },
+      "chance": 10
+    },
+    {
+      "item": {
+        "item": "betterarcheology:unidentified_artifact"
+      },
+      "chance": 2
+    },
+    {
+      "item": {
+        "tag": "forge:wax"
+      }
+    },
+    {
+      "fluid": {
+        "fluid": "productivebees:honey"
+      },
+      "amount": 100
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "betterarcheology"
+    }
+  ]
+}

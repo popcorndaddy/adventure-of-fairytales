@@ -110,12 +110,32 @@ public class BeeJobGoal extends Goal {
         HiveMarks.markMoon(level, hive);
         boolean night = JobRules.night(level.getDayTime());
         if (!night) return;
+        if (JobRules.moonpetalSpreads(JobRules.fullMoonNight(level.getMoonPhase(), level.getDayTime()), bee.getRandom().nextDouble()))
+            spreadMoonpetal(level, hive);
         int r = JobRules.MOON_AMETHYST_RANGE;
         for (BlockPos p : BlockPos.betweenClosed(hive.offset(-r, -r, -r), hive.offset(r, r, r))) {
             if (!JobRules.moonAmethyst(night, p.distSqr(hive)) || !active(level, p)) continue;
             BlockState st = level.getBlockState(p);
             if (st.is(Blocks.BUDDING_AMETHYST) && bee.getRandom().nextFloat() < AMETHYST_CHANCE)
                 st.randomTick(level, p.immutable(), bee.getRandom());
+        }
+    }
+
+    /** Full moon (phase 6): one new Moonpetal on a grass block beside a Moonpetal within 4 blocks of the hive. */
+    private void spreadMoonpetal(ServerLevel level, BlockPos hive) {
+        BlockState petal = com.aof.mysticalbees.species.SpeciesItems.MOONPETAL.get().defaultBlockState();
+        for (int tries = 0; tries < 16; tries++) {
+            BlockPos p = hive.offset(bee.getRandom().nextInt(9) - 4, bee.getRandom().nextInt(5) - 2, bee.getRandom().nextInt(9) - 4);
+            if (!active(level, p) || !level.getBlockState(p).is(petal.getBlock())) continue;
+            BlockPos q = p.offset(bee.getRandom().nextInt(3) - 1, 0, bee.getRandom().nextInt(3) - 1);
+            for (int dy = 1; dy >= -1; dy--) {
+                BlockPos at = q.above(dy);
+                if (level.isEmptyBlock(at) && level.getBlockState(at.below()).is(Blocks.GRASS_BLOCK) && petal.canSurvive(level, at)) {
+                    level.setBlock(at, petal, 3);
+                    level.levelEvent(2005, at, 0);   // the bone meal sparkle
+                    return;
+                }
+            }
         }
     }
 

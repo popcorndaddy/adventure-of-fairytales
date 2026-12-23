@@ -331,5 +331,16 @@
   "tooltip.mysticalbees.hive_altar_core": "Right-click a finished Infusion Altar (all 8 pedestals in place) to make it a Hive Altar: up to 8 infusions at once.",
   "block.mysticalbees.hive_altar": "Hive Altar",
   "block.mysticalbees.hive_pedestal": "Hive Pedestal",
-  "message.mysticalbees.altar_needs_pedestals": "All 8 Infusion Pedestals must be in place"
+  "message.mysticalbees.altar_needs_pedestals": "All 8 Infusion Pedestals must be in place",
+  "entity.mysticalbees.ancient_bee": "Ancient Bee",
+  "item.mysticalbees.ancient_bee_spawn_egg": "Ancient Bee Spawn Egg",
+  "item.mysticalbees.ancient_comb": "Ancient Comb",
+  "tooltip.mysticalbees.ancient_comb": "Made by Ancient Bees. A centrifuge turns it into clay and honey, and sometimes Ancient Nectar, a pottery sherd, Torchflower seeds or a Pitcher Pod. Very rarely it holds an armor trim template or a Sniffer Egg.",
+  "item.mysticalbees.ancient_amber": "Ancient Amber",
+  "tooltip.mysticalbees.ancient_amber": "Found now and then by brushing suspicious sand and gravel in desert temples, desert wells and trail ruins. A bee is sealed inside: the Infusion Altar can bring it back.",
+  "item.mysticalbees.ancient_nectar": "Ancient Nectar",
+  "tooltip.mysticalbees.ancient_nectar": "From Ancient Comb. On the Infusion Altar with any Mystical Agriculture seed, it makes an Heirloom Seed.",
+  "tooltip.mysticalbees.heirloom": "Heirloom",
+  "tooltip.mysticalbees.heirloom.what": "Planted Thriving, and stays Thriving twice as long. Bees still need to visit it.",
+  "jade.mysticalbees.bee.ancient_bee": "Slow, unless a Moon Bee hive is within 8 blocks. Brings home relics. Flower: Torchflower or Pitcher Plant"
 }

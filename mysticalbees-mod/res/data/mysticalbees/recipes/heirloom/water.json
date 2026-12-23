@@ -1,0 +1,21 @@
+{
+  "type": "mysticalagriculture:infusion",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mysticalagriculture:water_seeds"
+    }
+  ],
+  "input": {
+    "item": "mysticalagriculture:water_seeds"
+  },
+  "ingredients": [
+    {
+      "item": "mysticalbees:ancient_nectar"
+    }
+  ],
+  "result": {
+    "item": "mysticalagriculture:water_seeds",
+    "nbt": "{MysticalBeesHeirloom:1b}"
+  }
+}
