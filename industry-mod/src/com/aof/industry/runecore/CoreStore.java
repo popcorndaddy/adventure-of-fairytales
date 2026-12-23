@@ -37,6 +37,7 @@ public final class CoreStore {
         List<CorePylonBlockEntity> ps = new ArrayList<>(); var ls = ledgers(ps);
         long in = CoreRules.insertAll(ls, s.copyWithCount(1), s.getCount(), simulate);
         if (!simulate && in > 0) save(ps, ls);
+        if (!simulate) kinds = null;
         ItemStack rest = s.copyWithCount((int) (s.getCount() - in));
         for (IItemHandler h : joined) {
             if (rest.isEmpty()) break;
@@ -56,10 +57,16 @@ public final class CoreStore {
             if (!simulate && out > 0) save(ps, ls);
             got += (int) out;
         }
+        if (!simulate && got > 0) kinds = null;
         return got == 0 ? ItemStack.EMPTY : key.copyWithCount(got);
     }
     /** Every kind, with its full count, gems and containers together (for the screen and for pipes). */
+    private List<Kind> kinds;                                    // worked out once until something goes in or out
     public List<Kind> kinds() {
+        if (kinds == null) kinds = count();
+        return kinds;
+    }
+    private List<Kind> count() {
         List<ItemStack> keys = new ArrayList<>(); List<Long> counts = new ArrayList<>();
         java.util.function.BiConsumer<ItemStack, Long> add = (k, c) -> {
             for (int i = 0; i < keys.size(); i++) if (ItemStack.isSameItemSameTags(keys.get(i), k)) { counts.set(i, counts.get(i) + c); return; }

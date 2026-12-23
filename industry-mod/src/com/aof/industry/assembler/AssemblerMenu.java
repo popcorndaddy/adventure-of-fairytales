@@ -33,7 +33,7 @@ import java.util.Optional;
  */
 public class AssemblerMenu extends AbstractContainerMenu {
     public static final int MINUS = 0, PLUS = 1, SAVE = 2, MAKE = 3, CANCEL = 4, MINUS8 = 5, PLUS8 = 6, PICK_SAVED = 100, FORGET_SAVED = 200;
-    public static final int MOST = 64 * 27;
+    public static final int MOST = 100;                    // owner: a 1 to 100 amount on up and down arrows
     public final BlockPos pos;
     private final AssemblerBlockEntity be;           // server only
     private final Player player;
@@ -71,21 +71,29 @@ public class AssemblerMenu extends AbstractContainerMenu {
         }
     }
 
-    public AssemblerMenu(int id, Inventory inv, AssemblerBlockEntity be) {
+    /** Opened as the Rune Core's Craft tab (Ch 13): the Core it was opened from, or null when opened at the Assembler. */
+    @javax.annotation.Nullable public final BlockPos core;
+    public AssemblerMenu(int id, Inventory inv, AssemblerBlockEntity be) { this(id, inv, be, null); }
+    public AssemblerMenu(int id, Inventory inv, AssemblerBlockEntity be, @javax.annotation.Nullable BlockPos core) {
         super(Registry.ASSEMBLER_MENU.get(), id);
-        this.be = be; this.pos = be.getBlockPos(); this.player = inv.player;
+        this.be = be; this.pos = be.getBlockPos(); this.player = inv.player; this.core = core;
         java.util.Arrays.fill(ghost, ItemStack.EMPTY);
     }
-    public static AssemblerMenu client(int id, Inventory inv, FriendlyByteBuf buf) { return new AssemblerMenu(id, inv, buf.readBlockPos()); }
-    private AssemblerMenu(int id, Inventory inv, BlockPos pos) {
+    public static AssemblerMenu client(int id, Inventory inv, FriendlyByteBuf buf) {
+        BlockPos p = buf.readBlockPos(); BlockPos c = buf.isReadable() && buf.readBoolean() ? buf.readBlockPos() : null;
+        return new AssemblerMenu(id, inv, p, c);
+    }
+    private AssemblerMenu(int id, Inventory inv, BlockPos pos, BlockPos core) {
         super(Registry.ASSEMBLER_MENU.get(), id);
-        this.be = null; this.pos = pos; this.player = inv.player;
+        this.be = null; this.pos = pos; this.player = inv.player; this.core = core;
         java.util.Arrays.fill(ghost, ItemStack.EMPTY);
     }
 
     @Override public ItemStack quickMoveStack(Player p, int i) { return ItemStack.EMPTY; }
     @Override public boolean stillValid(Player p) {
-        return be != null ? !be.isRemoved() && p.distanceToSqr(pos.getX() + .5, pos.getY() + .5, pos.getZ() + .5) <= 64 : true;
+        if (be == null) return true;
+        BlockPos at = core != null ? core : pos;                         // from the Core's screen you stand at the Core, not the Assembler
+        return !be.isRemoved() && p.distanceToSqr(at.getX() + .5, at.getY() + .5, at.getZ() + .5) <= 64;
     }
 
     // what the screen asks for
@@ -94,8 +102,8 @@ public class AssemblerMenu extends AbstractContainerMenu {
         switch (id) {
             case MINUS -> amount = Math.max(1, amount - 1);
             case PLUS -> amount = Math.min(MOST, amount + 1);
-            case MINUS8 -> amount = Math.max(1, amount - 8);
-            case PLUS8 -> amount = Math.min(MOST, amount == 1 ? 8 : amount + 8);
+            case MINUS8 -> amount = Math.max(1, amount - 10);
+            case PLUS8 -> amount = Math.min(MOST, amount == 1 ? 10 : amount + 10);
             case SAVE -> { if (recipe != null) be.toggleSaved(recipe); }
             case MAKE -> make();
             case CANCEL -> be.cancel();

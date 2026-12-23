@@ -45,12 +45,18 @@ public final class StorageNet {
     private final List<BlockPos> blocks;
     private final List<IItemHandler> stores;
     private final List<MachineBook.Machine> machines;
-    private StorageNet(List<BlockPos> blocks, List<IItemHandler> stores, List<MachineBook.Machine> machines) { this.blocks = blocks; this.stores = stores; this.machines = machines; }
+    /** Ch 13: an awake Rune Core whose range reaches the Assembler; its storage (gems and every container it joins) comes first. */
+    @javax.annotation.Nullable private final com.aof.industry.runecore.RuneCoreBlockEntity core;
+    private StorageNet(List<BlockPos> blocks, List<IItemHandler> stores, List<MachineBook.Machine> machines, com.aof.industry.runecore.RuneCoreBlockEntity core) {
+        this.blocks = blocks; this.stores = stores; this.machines = machines; this.core = core;
+    }
+    @javax.annotation.Nullable public com.aof.industry.runecore.RuneCoreBlockEntity core() { return core != null && !core.isRemoved() && core.awake() ? core : null; }
+    private com.aof.industry.runecore.CoreStore coreStore() { var c = core(); return c == null ? null : c.storeNow(); }
 
     public List<BlockPos> blocks() { return Collections.unmodifiableList(blocks); }
     /** Machines touching the Assembler, its storage or a bridge (they join, but the connection doesn't pass through them). */
     public List<MachineBook.Machine> machines() { return Collections.unmodifiableList(machines); }
-    public int size() { return stores.size(); }
+    public int size() { return stores.size() + (core() == null ? 0 : core().joined().size() + 1); }
 
     /** Walks out from every face of the Assembler's six blocks. */
     public static StorageNet find(Level level, BlockPos controller, Direction front) {
@@ -79,7 +85,18 @@ public final class StorageNet {
                 if (had.add(h)) { blocks.add(n); stores.add(h); }
             }
         }
-        return new StorageNet(blocks, stores, machines);
+        // in a Rune Core's range the Assembler reaches everything the Core does: its gems, every container it joins and every
+        // machine in its range (touching storage the Core already joins is read through the Core, so nothing counts twice)
+        var core = com.aof.industry.runecore.RuneCoreBlockEntity.covering(level, controller);
+        if (core != null) {
+            Set<BlockPos> theirs = new HashSet<>(core.joined());
+            List<BlockPos> b2 = new ArrayList<>(); List<IItemHandler> s2 = new ArrayList<>();
+            for (int i = 0; i < blocks.size(); i++) if (!theirs.contains(blocks.get(i))) { b2.add(blocks.get(i)); s2.add(stores.get(i)); }
+            Set<BlockPos> have = new HashSet<>(); for (var m : machines) have.add(m.pos());
+            for (var m : core.machines()) if (machines.size() < 128 && have.add(m.pos())) machines.add(m);
+            return new StorageNet(b2, s2, machines, core);
+        }
+        return new StorageNet(blocks, stores, machines, null);
     }
     private static boolean near(BlockPos a, BlockPos b, int r) {
         return Math.abs(a.getX() - b.getX()) <= r && Math.abs(a.getY() - b.getY()) <= r && Math.abs(a.getZ() - b.getZ()) <= r;
@@ -95,12 +112,21 @@ public final class StorageNet {
     /** How many of the matching items the storage holds. */
     public long count(Predicate<ItemStack> match) {
         long n = 0;
+        var cs = coreStore(); if (cs != null) for (var k : cs.kinds()) if (match.test(k.key())) n += k.count();
         for (IItemHandler h : stores) for (int i = 0; i < h.getSlots(); i++) { ItemStack s = h.getStackInSlot(i); if (!s.isEmpty() && match.test(s)) n += s.getCount(); }
         return n;
     }
     /** Takes up to {@code n} matching items, all the same kind as the first found; returns them (empty if none). */
     public ItemStack take(Predicate<ItemStack> match, int n, boolean simulate) {
         ItemStack got = ItemStack.EMPTY;
+        var cs = coreStore();
+        if (cs != null) for (var k : cs.kinds()) {
+            if (got.getCount() >= n) break;
+            if (!match.test(k.key()) || (!got.isEmpty() && !ItemStack.isSameItemSameTags(got, k.key()))) continue;
+            ItemStack out = cs.extract(k.key(), n - got.getCount(), simulate);
+            if (out.isEmpty()) continue;
+            if (got.isEmpty()) got = out.copy(); else got.grow(out.getCount());
+        }
         for (IItemHandler h : stores) for (int i = 0; i < h.getSlots() && got.getCount() < n; i++) {
             ItemStack s = h.getStackInSlot(i);
             if (s.isEmpty() || !match.test(s) || (!got.isEmpty() && !ItemStack.isSameItemSameTags(got, s))) continue;
@@ -112,11 +138,13 @@ public final class StorageNet {
     }
     /** The storage block holding a matching item (the first found), or null: where a floating item lifts off from. */
     public BlockPos holding(Predicate<ItemStack> match) {
+        var cs = coreStore(); if (cs != null) for (var k : cs.kinds()) if (match.test(k.key())) return core.getBlockPos().above();   // floats from the Core
         for (int k = 0; k < stores.size(); k++) { IItemHandler h = stores.get(k); for (int i = 0; i < h.getSlots(); i++) { ItemStack s = h.getStackInSlot(i); if (!s.isEmpty() && match.test(s)) return blocks.get(k); } }
         return null;
     }
     /** Puts a stack away, filling matching stacks first; returns what didn't fit. */
     public ItemStack put(ItemStack stack, boolean simulate) {
+        var cs = coreStore(); if (cs != null) stack = cs.insert(stack, simulate);
         for (IItemHandler h : stores) {
             if (stack.isEmpty()) break;
             for (int i = 0; i < h.getSlots() && !stack.isEmpty(); i++)
@@ -128,6 +156,8 @@ public final class StorageNet {
     /** Everything held, one stack per kind with the full count (for the screen and the planner). */
     public List<ItemStack> contents() {
         List<ItemStack> out = new ArrayList<>();
+        var cs = coreStore();
+        if (cs != null) for (var k : cs.kinds()) out.add(k.key().copyWithCount((int) Math.min(Integer.MAX_VALUE, k.count())));
         for (IItemHandler h : stores) for (int i = 0; i < h.getSlots(); i++) {
             ItemStack s = h.getStackInSlot(i);
             if (s.isEmpty()) continue;

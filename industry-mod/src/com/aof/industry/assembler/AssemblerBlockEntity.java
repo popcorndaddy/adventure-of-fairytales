@@ -72,6 +72,18 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
 
     public AssemblerBlockEntity(BlockPos p, BlockState s) { super(Registry.ASSEMBLER_BE.get(), p, s); }
 
+    // Machines an Assembler is using for a part right now, so a Rune Core doesn't take the part away first (Ch 13).
+    private static final Map<net.minecraft.core.GlobalPos, Long> CLAIMED = new java.util.concurrent.ConcurrentHashMap<>();
+    public static boolean claimed(Level level, BlockPos machine) {
+        Long until = CLAIMED.get(net.minecraft.core.GlobalPos.of(level.dimension(), machine));
+        return until != null && until > level.getGameTime();
+    }
+    private void claim(BlockPos machine) {
+        long now = level.getGameTime();
+        if (CLAIMED.size() > 4096) CLAIMED.values().removeIf(t -> t < now);
+        CLAIMED.put(net.minecraft.core.GlobalPos.of(level.dimension(), machine), now + 40);
+    }
+
     public Direction front() { return getBlockState().getValue(AssemblerBlock.FACING); }
     /** What this Assembler reaches, for the Inspector's Spectacles: the last walk if it's recent, else a fresh one. */
     public StorageNet reach() {
@@ -309,7 +321,7 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
             if (!MachineBook.canRun(level, m, j)) continue;
             BlockEntity be = level.getBlockEntity(m.pos());
             if (be == null) continue;
-            any = true;
+            any = true; claim(m.pos());
             net.minecraftforge.items.IItemHandler in = side(be, m.kind().input()), out = side(be, m.kind().output());
             if (out != null) for (int i = 0; i < out.getSlots() && got < need; i++) {
                 ItemStack s = out.getStackInSlot(i);
@@ -574,5 +586,12 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
         return box;
     }
 
-    public void open(ServerPlayer p) { net.minecraftforge.network.NetworkHooks.openScreen(p, this, worldPosition); }
+    public void open(ServerPlayer p) { net.minecraftforge.network.NetworkHooks.openScreen(p, this, b -> { b.writeBlockPos(worldPosition); b.writeBoolean(false); }); }
+    /** Opens this Assembler as a Rune Core's Craft tab (Ch 13), with a recipe already picked if one is given. */
+    public void openFromCore(ServerPlayer p, BlockPos core, @javax.annotation.Nullable ResourceLocation recipe) {
+        net.minecraftforge.network.NetworkHooks.openScreen(p, new net.minecraft.world.SimpleMenuProvider(
+                (id, inv, who) -> { var m = new AssemblerMenu(id, inv, this, core); if (recipe != null) m.pick(recipe); return m; },
+                net.minecraft.network.chat.Component.translatable("gui.aof_industry.core.craft")),
+                b -> { b.writeBlockPos(worldPosition); b.writeBoolean(true); b.writeBlockPos(core); });
+    }
 }

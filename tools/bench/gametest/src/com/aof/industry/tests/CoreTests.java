@@ -85,4 +85,25 @@ public final class CoreTests {
         is(GemItem.ledger(cut).room(new ItemStack(Items.DIAMOND), Long.MAX_VALUE) == ((GemItem) cut.getItem()).capacity() - 500, "with the Cut Gem's room");
         h.succeed();
     }
+
+    @InGame(ticks = 460)
+    public static void anAssemblerInRangeCraftsFromTheCoreAndPutsItBack(GameTestHelper h) {
+        var e = build(h, true); e.awaken();
+        e.store().insert(new ItemStack(Items.COAL, 1), false); e.store().insert(new ItemStack(Items.STICK, 1), false);
+        BlockPos c = CORE.offset(0, 0, 4);                                         // an Assembler just off the floor, touching nothing
+        var st = Registry.ASSEMBLER.get().defaultBlockState().setValue(com.aof.industry.assembler.AssemblerBlock.FACING, net.minecraft.core.Direction.NORTH);
+        h.setBlock(c, st);
+        Registry.ASSEMBLER.get().setPlacedBy(h.getLevel(), h.absolutePos(c), st, null, new ItemStack(Registry.ASSEMBLER.get()));
+        var a = (com.aof.industry.assembler.AssemblerBlockEntity) h.getBlockEntity(c);
+        h.runAfterDelay(CoreRules.AWAKEN + 25, () -> {
+            is(a.storage().core() != null, "the Assembler reaches the Core");
+            is(a.request(Items.TORCH, 4, h.makeMockPlayer()), "torches can be made from the gems");
+        });
+        h.runAfterDelay(450, () -> {
+            var k = e.store().kinds();
+            is(k.stream().anyMatch(x -> x.key().is(Items.TORCH) && x.count() == 4), "four torches went into the Core: " + k);
+            is(k.stream().noneMatch(x -> x.key().is(Items.COAL)), "the coal was used");
+            h.succeed();
+        });
+    }
 }

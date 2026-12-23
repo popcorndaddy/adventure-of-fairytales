@@ -42,7 +42,15 @@ public final class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu
     // drawing
     @Override protected void renderBg(GuiGraphics g, float pt, int mx, int my) {
         int x = leftPos, y = topPos; View v = v();
+        if (menu.core != null) {                                       // the Rune Core's Craft tab: Storage behind, Craft open
+            g.fill(x + 4, y - 14, x + 63, y + 1, 0xFF000000); g.fill(x + 5, y - 13, x + 62, y, 0xFFA0A0A0);
+            g.drawString(font, Component.translatable("gui.aof_industry.core.storage"), x + 10, y - 9, 0x404040, false);
+        }
         Gui.panel(g, x, y, W, H);
+        if (menu.core != null) {
+            g.fill(x + 64, y - 16, x + 123, y + 1, 0xFF000000); g.fill(x + 65, y - 15, x + 122, y + 1, Gui.PANEL); g.fill(x + 65, y - 15, x + 122, y - 14, 0xFFFFFFFF);
+            g.drawString(font, Component.translatable("gui.aof_industry.core.craft"), x + 70, y - 11, 0x404040, false);
+        }
         // saved recipes
         int most = Math.min(20, v.savedMost());
         for (int i = 0; i < most; i++) {
@@ -72,11 +80,12 @@ public final class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu
         }
         // how many
         int qx = x + GX, qy = y + GY + 58;
-        button(g, qx + 26, qy, 16, "-", false, true, hit(mx, my, qx + 26, qy, 16, 20));
-        inset(g, qx + 44, qy + 2, 28, 16, 0xFF000000);
+        // how many, 1 to 100, on up and down arrows (owner, 22 Dec); shift moves by 10, the wheel by 1
+        inset(g, qx + 30, qy + 2, 34, 16, 0xFF000000);
         String n = String.valueOf(v.amount());
-        g.drawString(font, n, qx + 44 + 14 - font.width(n) / 2, qy + 6, 0xFFFFFF, false);
-        button(g, qx + 74, qy, 16, "+", false, true, hit(mx, my, qx + 74, qy, 16, 20));
+        g.drawString(font, n, qx + 30 + 17 - font.width(n) / 2, qy + 6, 0xFFFFFF, false);
+        arrow(g, qx + 66, qy + 1, true, v.amount() < AssemblerMenu.MOST, hit(mx, my, qx + 66, qy + 1, 11, 9));
+        arrow(g, qx + 66, qy + 10, false, v.amount() > 1, hit(mx, my, qx + 66, qy + 10, 11, 9));
         boolean any = v.recipe() != null;
         button(g, qx + 96, qy, 56, I18n("save" + (v.isSaved() ? "d" : "")), v.isSaved(), any && (v.isSaved() || v.saved().size() < v.savedMost()), hit(mx, my, qx + 96, qy, 56, 20));
         // the machines it uses, grouped by kind, arrows when there are more kinds than fit
@@ -173,8 +182,9 @@ public final class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu
             Net.toServer(new Net.AssemblerGhost(menu.containerId, i, hand)); click(); return true;
         }
         int qx = x + GX, qy = y + GY + 58, by = y + H - 26;
-        if (hit(mx, my, qx + 26, qy, 16, 20)) { press(hasShiftDown() ? AssemblerMenu.MINUS8 : AssemblerMenu.MINUS); return true; }
-        if (hit(mx, my, qx + 74, qy, 16, 20)) { press(hasShiftDown() ? AssemblerMenu.PLUS8 : AssemblerMenu.PLUS); return true; }
+        if (hit(mx, my, qx + 66, qy + 1, 11, 9)) { press(hasShiftDown() ? AssemblerMenu.PLUS8 : AssemblerMenu.PLUS); return true; }
+        if (hit(mx, my, qx + 66, qy + 10, 11, 9)) { press(hasShiftDown() ? AssemblerMenu.MINUS8 : AssemblerMenu.MINUS); return true; }
+        if (menu.core != null && hit(mx, my, x + 4, y - 14, 59, 15)) { Net.toServer(new Net.CoreTab(menu.containerId, true, java.util.Optional.empty())); click(); return true; }
         if (v.recipe() != null && hit(mx, my, qx + 96, qy, 56, 20)) { press(AssemblerMenu.SAVE); return true; }
         if (v.machines().size() > SHOWN && hit(mx, my, x + W - 7 - 32, y + MY - 1, 15, 20)) { machineScroll = Math.max(0, machineScroll - 1); click(); return true; }
         if (v.machines().size() > SHOWN && hit(mx, my, x + W - 7 - 16, y + MY - 1, 15, 20)) { machineScroll++; click(); return true; }
@@ -183,6 +193,8 @@ public final class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu
         return super.mouseClicked(mx, my, b);
     }
     @Override public boolean mouseScrolled(double mx, double my, double d) {
+        int qx = leftPos + GX, qy = topPos + GY + 58;
+        if (hit(mx, my, qx + 30, qy, 48, 20)) { press(d > 0 ? AssemblerMenu.PLUS : AssemblerMenu.MINUS); return true; }
         int more = Math.max(0, rows() - ROWS);
         scroll = Math.max(0, Math.min(more, scroll - (int) Math.signum(d)));
         return true;
@@ -219,6 +231,14 @@ public final class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu
         g.fill(x + 1, y + 1, x + w - 1, y + 19, fill);
         if (live) { g.fill(x + 1, y + 1, x + w - 1, y + 2, on ? 0xFFD6DCFF : 0xFFC8C8C8); g.fill(x + 1, y + 18, x + w - 1, y + 19, 0xFF555555); }
         g.drawString(font, label, x + (w - font.width(label)) / 2, y + 6, live ? 0xFFFFFF : 0xA0A0A0, live);
+    }
+    /** One half of the up/down control: a small raised button with a solid triangle. */
+    private static void arrow(GuiGraphics g, int x, int y, boolean up, boolean live, boolean hover) {
+        g.fill(x, y, x + 11, y + 9, 0xFF000000);
+        g.fill(x + 1, y + 1, x + 10, y + 8, !live ? 0xFF6F6F6F : hover ? 0xFFA8A8A8 : 0xFF8F8F8F);
+        if (live) { g.fill(x + 1, y + 1, x + 10, y + 2, 0xFFC8C8C8); g.fill(x + 1, y + 7, x + 10, y + 8, 0xFF555555); }
+        int c = live ? 0xFF202020 : 0xFF505050;
+        for (int i = 0; i < 3; i++) { int yy = up ? y + 3 + i : y + 5 - i; g.fill(x + 5 - i, yy, x + 6 + i, yy + 1, c); }
     }
     private static String I18n(String key) { return Component.translatable("gui.aof_industry.assembler." + key).getString(); }
     static String shortCount(long n) {

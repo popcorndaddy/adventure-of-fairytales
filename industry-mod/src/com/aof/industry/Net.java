@@ -32,6 +32,7 @@ public final class Net {
         CHANNEL.registerMessage(9, CoreView.class, CoreView::write, CoreView::new, CoreView::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(10, CoreClick.class, CoreClick::write, CoreClick::new, CoreClick::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(11, CoreSize.class, CoreSize::write, CoreSize::new, CoreSize::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(12, CoreTab.class, CoreTab::write, CoreTab::new, CoreTab::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
     public static void toServer(Object m) { CHANNEL.sendToServer(m); }
     public static void to(ServerPlayer p, Object m) { CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), m); }
@@ -130,11 +131,15 @@ public final class Net {
         return p != null && p.containerMenu instanceof com.aof.industry.runecore.CoreMenu m && m.containerId == id && m.stillValid(p) && !p.isSpectator() ? m : null;
     }
     /** Rune Core: everything it holds, one entry per kind with the full count, and the gems' totals. */
-    public record CoreView(int menu, java.util.List<com.aof.industry.runecore.CoreStore.Kind> kinds, long[] totals) {
-        CoreView(FriendlyByteBuf b) { this(b.readVarInt(), b.readList(x -> new com.aof.industry.runecore.CoreStore.Kind(x.readItem(), x.readVarLong())), b.readLongArray()); }
-        void write(FriendlyByteBuf b) { b.writeVarInt(menu); b.writeCollection(kinds, (x, k) -> { x.writeItem(k.key()); x.writeVarLong(k.count()); }); b.writeLongArray(totals); }
+    public record CoreView(int menu, java.util.List<com.aof.industry.runecore.CoreStore.Kind> kinds, long[] totals, java.util.List<com.aof.industry.runecore.CoreMenu.Craft> crafts) {
+        CoreView(FriendlyByteBuf b) { this(b.readVarInt(), b.readList(x -> new com.aof.industry.runecore.CoreStore.Kind(x.readItem(), x.readVarLong())), b.readLongArray(),
+                b.readList(x -> new com.aof.industry.runecore.CoreMenu.Craft(x.readItem(), x.readResourceLocation()))); }
+        void write(FriendlyByteBuf b) {
+            b.writeVarInt(menu); b.writeCollection(kinds, (x, k) -> { x.writeItem(k.key()); x.writeVarLong(k.count()); }); b.writeLongArray(totals);
+            b.writeCollection(crafts, (x, k) -> { x.writeItem(k.result()); x.writeResourceLocation(k.recipe()); });
+        }
         void handle(Supplier<NetworkEvent.Context> c) {
-            c.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.aof.industry.client.CoreScreen.view(menu, kinds, totals)));
+            c.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.aof.industry.client.CoreScreen.view(menu, kinds, totals, crafts)));
             c.get().setPacketHandled(true);
         }
     }
@@ -153,6 +158,21 @@ public final class Net {
         void write(FriendlyByteBuf b) { b.writeVarInt(menu); b.writeByte(size); }
         void handle(Supplier<NetworkEvent.Context> c) {
             c.get().enqueueWork(() -> { var m = Net.core(c, menu); if (m != null) m.resize(c.get().getSender(), size); });
+            c.get().setPacketHandled(true);
+        }
+    }
+    /** Rune Core: switch tabs. From the Storage tab, open the Craft tab (an Assembler in range), with a recipe picked if one is
+     *  given; from the Craft tab ({@code toStorage}), back to the Core's Storage tab. */
+    public record CoreTab(int menu, boolean toStorage, Optional<ResourceLocation> recipe) {
+        CoreTab(FriendlyByteBuf b) { this(b.readVarInt(), b.readBoolean(), b.readOptional(FriendlyByteBuf::readResourceLocation)); }
+        void write(FriendlyByteBuf b) { b.writeVarInt(menu); b.writeBoolean(toStorage); b.writeOptional(recipe, FriendlyByteBuf::writeResourceLocation); }
+        void handle(Supplier<NetworkEvent.Context> c) {
+            c.get().enqueueWork(() -> {
+                ServerPlayer p = c.get().getSender(); if (p == null || p.isSpectator()) return;
+                if (!toStorage) { var m = Net.core(c, menu); if (m != null && m.core() != null) m.core().openCraft(p, recipe.orElse(null)); return; }
+                if (p.containerMenu instanceof com.aof.industry.assembler.AssemblerMenu m && m.containerId == menu && m.core != null && m.stillValid(p)
+                        && p.level().getBlockEntity(m.core) instanceof com.aof.industry.runecore.RuneCoreBlockEntity core && core.awake()) core.open(p);
+            });
             c.get().setPacketHandled(true);
         }
     }

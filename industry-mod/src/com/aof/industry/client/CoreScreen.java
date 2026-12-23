@@ -33,15 +33,17 @@ public final class CoreScreen extends AbstractContainerScreen<CoreMenu> {
     private static final int SIDE = 22;
     private EditBox search; private int scroll;
     private List<CoreStore.Kind> shown = List.of();
+    private List<CoreMenu.Craft> craftable = List.of();                 // "Craft" tiles after what's stored (tall size, Ch 13)
 
     public CoreScreen(CoreMenu m, Inventory inv, Component title) {
         super(m, inv, title);
         imageWidth = CoreMenu.W; imageHeight = CoreMenu.height(m.size); inventoryLabelY = 10000; titleLabelY = 10000;
     }
     /** New contents from the server. */
-    public static void view(int menu, List<CoreStore.Kind> kinds, long[] totals) {
-        if (Minecraft.getInstance().screen instanceof CoreScreen s && s.menu.containerId == menu) { s.menu.kinds = kinds; s.menu.totals = totals; s.refilter(); }
+    public static void view(int menu, List<CoreStore.Kind> kinds, long[] totals, List<CoreMenu.Craft> crafts) {
+        if (Minecraft.getInstance().screen instanceof CoreScreen s && s.menu.containerId == menu) { s.menu.kinds = kinds; s.menu.totals = totals; s.menu.crafts = crafts; s.refilter(); }
     }
+    private int tiles() { return shown.size() + craftable.size(); }
 
     @Override protected void init() {
         super.init();
@@ -52,7 +54,7 @@ public final class CoreScreen extends AbstractContainerScreen<CoreMenu> {
         refilter();
     }
     private int rows() { return CoreMenu.ROWS[menu.size]; }
-    private int moreRows() { return Math.max(0, (shown.size() + 8) / 9 - rows()); }
+    private int moreRows() { return Math.max(0, (tiles() + 8) / 9 - rows()); }
 
     private void refilter() {
         String q = search == null ? "" : search.getValue().trim().toLowerCase(Locale.ROOT);
@@ -73,7 +75,15 @@ public final class CoreScreen extends AbstractContainerScreen<CoreMenu> {
         };
         if (descending == (sortBy == 0)) c = c.reversed();            // most first by count; A to Z first by name and mod
         out.sort(c);
-        shown = out; scroll = Math.min(scroll, moreRows());
+        shown = out;
+        List<CoreMenu.Craft> cr = new ArrayList<>();
+        for (var k : menu.crafts) {
+            ItemStack s = k.result();
+            if (view == 1 && !(s.getItem() instanceof BlockItem) || view == 2 && s.getItem() instanceof BlockItem) continue;
+            if (!q.isEmpty() && !q.startsWith("@") && !s.getHoverName().getString().toLowerCase(Locale.ROOT).contains(q)) continue;
+            cr.add(k);
+        }
+        craftable = cr; scroll = Math.min(scroll, moreRows());
     }
 
     // ---- drawing ----
@@ -90,6 +100,11 @@ public final class CoreScreen extends AbstractContainerScreen<CoreMenu> {
             if (k < shown.size()) {
                 ItemStack s = shown.get(k).key(); g.renderItem(s, sx + 1, sy + 1);
                 count(g, sx, sy, shown.get(k).count());
+                if (hit(mx, my, sx, sy, 18, 18)) g.fill(sx + 1, sy + 1, sx + 17, sy + 17, 0x80FFFFFF);
+            } else if (k - shown.size() < craftable.size()) {                                       // something the Craft tab can make
+                g.renderItem(craftable.get(k - shown.size()).result(), sx + 1, sy + 1);
+                g.pose().pushPose(); g.pose().translate(0, 0, 250); g.fill(sx + 1, sy + 1, sx + 17, sy + 17, 0x60303030); g.pose().popPose();
+                label(g, sx, sy, Component.translatable("gui.aof_industry.core.craft").getString());
                 if (hit(mx, my, sx, sy, 18, 18)) g.fill(sx + 1, sy + 1, sx + 17, sy + 17, 0x80FFFFFF);
             }
         }
@@ -116,8 +131,17 @@ public final class CoreScreen extends AbstractContainerScreen<CoreMenu> {
         g.drawString(font, playerInventoryTitle, 8, CoreMenu.invY(menu.size) - 10, 0x404040, false);
     }
     private void tab(GuiGraphics g, int x, int y) {
+        // Storage, the open tab, joins the panel; Craft sits behind it, darker
+        g.fill(x + 64, y - 14, x + 123, y + 1, 0xFF000000); g.fill(x + 65, y - 13, x + 122, y, 0xFFA0A0A0);
+        g.drawString(font, Component.translatable("gui.aof_industry.core.craft"), x + 70, y - 9, 0x404040, false);
         g.fill(x + 4, y - 16, x + 63, y + 1, 0xFF000000); g.fill(x + 5, y - 15, x + 62, y + 1, Gui.PANEL); g.fill(x + 5, y - 15, x + 62, y - 14, 0xFFFFFFFF);
         g.drawString(font, Component.translatable("gui.aof_industry.core.storage"), x + 10, y - 11, 0x404040, false);
+    }
+    /** The small "Craft" word on a tile, where a count would be. */
+    private void label(GuiGraphics g, int x, int y, String s) {
+        g.pose().pushPose(); g.pose().translate(x + 17, y + 13, 300); g.pose().scale(0.5f, 0.5f, 1);
+        g.drawString(font, s, -font.width(s), 0, 0xD6C4FF, true);
+        g.pose().popPose();
     }
     /** AE2-style counts: small, white, bottom right, shortened (1.2k, 34k, 5.6M). */
     private void count(GuiGraphics g, int x, int y, long n) {
@@ -153,6 +177,11 @@ public final class CoreScreen extends AbstractContainerScreen<CoreMenu> {
                 lines.add(Component.translatable("gui.aof_industry.core.stored", String.format("%,d", shown.get(k).count())).withStyle(net.minecraft.ChatFormatting.GRAY));
                 g.renderComponentTooltip(font, lines, mx, my); return;
             }
+            if (k >= shown.size() && k - shown.size() < craftable.size()) {
+                List<Component> lines = new ArrayList<>(getTooltipFromContainerItem(craftable.get(k - shown.size()).result()));
+                lines.add(Component.translatable("gui.aof_industry.core.craft_tip").withStyle(net.minecraft.ChatFormatting.GRAY));
+                g.renderComponentTooltip(font, lines, mx, my); return;
+            }
         }
         String[] tips = {"sort." + SORTS[sortBy], descending ? "down" : "up", "view." + VIEWS[view], "size." + menu.size};
         for (int i = 0; i < 4; i++) if (hit(mx, my, x - SIDE, y + 4 + i * 22, 20, 20)) {
@@ -185,9 +214,14 @@ public final class CoreScreen extends AbstractContainerScreen<CoreMenu> {
             }
             click(); refilter(); return true;
         }
+        if (hit(mx, my, x + 64, y - 14, 59, 15)) { Net.toServer(new Net.CoreTab(menu.containerId, false, java.util.Optional.empty())); click(); return true; }
         if (onGrid(mx, my)) {
             boolean carrying = !menu.getCarried().isEmpty();
-            int k = cellAt(mx, my); ItemStack key = k >= 0 && k < shown.size() ? shown.get(k).key() : ItemStack.EMPTY;
+            int k = cellAt(mx, my);
+            if (!carrying && k >= shown.size() && k - shown.size() < craftable.size()) {
+                Net.toServer(new Net.CoreTab(menu.containerId, false, java.util.Optional.of(craftable.get(k - shown.size()).recipe()))); click(); return true;
+            }
+            ItemStack key = k >= 0 && k < shown.size() ? shown.get(k).key() : ItemStack.EMPTY;
             int action;
             if (carrying) action = b == 1 ? CoreMenu.PUT_ONE : CoreMenu.PUT;
             else if (key.isEmpty()) return true;

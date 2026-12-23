@@ -404,5 +404,8 @@
   "gui.aof_industry.core.view.items": "Show items only",
   "gui.aof_industry.core.size.0": "Size: small",
   "gui.aof_industry.core.size.1": "Size: medium, with a crafting grid",
-  "gui.aof_industry.core.size.2": "Size: tall"
+  "gui.aof_industry.core.size.2": "Size: tall",
+  "gui.aof_industry.core.craft": "Craft",
+  "gui.aof_industry.core.craft_tip": "Click to open it in the Craft tab",
+  "block.aof_industry.rune_core.no_assembler": "Place an Assembler in the Rune Core's range to craft from here"
 }

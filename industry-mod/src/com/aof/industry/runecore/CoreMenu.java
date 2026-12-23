@@ -35,6 +35,7 @@ public class CoreMenu extends AbstractContainerMenu {
 
     public final BlockPos pos; public final int size;
     private final RuneCoreBlockEntity core;            // server only
+    @javax.annotation.Nullable public RuneCoreBlockEntity core() { return core; }
     private final Player player;
     private final CraftingContainer grid; private final ResultContainer result = new ResultContainer();
     public final int invStart, invEnd;
@@ -114,11 +115,25 @@ public class CoreMenu extends AbstractContainerMenu {
     @Override public void broadcastChanges() {
         super.broadcastChanges();
         if (core == null || !(player instanceof ServerPlayer sp) || (++age % 10 != 0 && lastHash != 0)) return;
-        List<CoreStore.Kind> ks = core.store().kinds(); long[] t = core.store().gemTotals();
-        int h = java.util.Arrays.hashCode(t);
+        CoreStore st = core.storeNow(); List<CoreStore.Kind> ks = st.kinds(); long[] t = st.gemTotals();
+        List<Craft> cs = crafts(sp);
+        int h = java.util.Arrays.hashCode(t) * 31 + cs.size();
         for (var k : ks) h = h * 31 + (int) (k.count() ^ (k.count() >>> 32)) * 17 + k.key().getItem().hashCode();
+        for (var c : cs) h = h * 31 + c.recipe().hashCode();
         if (h == lastHash) return;
-        lastHash = h; Net.to(sp, new Net.CoreView(containerId, ks, t));
+        lastHash = h; Net.to(sp, new Net.CoreView(containerId, ks, t, cs));
+    }
+    /** What the Craft tab can make, shown as "Craft" tiles in the tall size: your saved Assembler recipes, when an Assembler is in
+     *  range (Ch 13; the owner's approved screen, 22 Dec). */
+    public record Craft(ItemStack result, net.minecraft.resources.ResourceLocation recipe) {}
+    public List<Craft> crafts = new ArrayList<>();                                     // on the client
+    private List<Craft> crafts(ServerPlayer sp) {
+        List<Craft> out = new ArrayList<>();
+        if (size != TALL || core.assemblers().isEmpty() || sp.getServer() == null) return out;
+        var rm = sp.level().getRecipeManager();
+        for (var id : com.aof.industry.assembler.AssemblerRecords.of(sp.getServer()).saved(sp.getUUID()))
+            rm.byKey(id).ifPresent(r -> { ItemStack res = r.getResultItem(sp.level().registryAccess()); if (!res.isEmpty()) out.add(new Craft(res.copy(), id)); });
+        return out;
     }
     /** A click on the grid, from the client: take some of a kind, or put the carried stack (or one of it) away. */
     public void click(ItemStack key, int action) {

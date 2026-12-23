@@ -38,6 +38,7 @@ range joins it. Settings exist only to opt something out.
   the Core never takes from it or sorts into it (a chest of keepsakes, a farm's own output chest).
 
 ## Chapter 13: the Assembler asks the Core
+> IMPLEMENTED 23 Dec (not compiled). Owner, 23 Dec: the Craft tab uses an Assembler in range ("Assembler does it").
 - Pick a recipe in the Assembler (or the Core's screen) and the Core gathers the ingredients from anywhere in range; they float to the
   Assembler.
 - **Missing parts get made:** if a recipe needs plates, gears, wire or ingots you don't have, the Core sends the raw material to the

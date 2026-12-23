@@ -198,3 +198,19 @@ Owner approved the Armillary look, the awakening, the AE2-style Storage tab in t
 - **Tests:** `tools/bench/javatest/run_core.sh` 18/18 pass here; gametests `CoreTests` added to `TestMod` (not run).
 - **Check first when compiling:** JOML calls in `CoreRenderers` (`rotationTo`, `slerp`), `EditBox` focus handling in `CoreScreen`,
   and that the Core's item handler works with the Assembler (tagged `assembler_storage`).
+
+## 23 Dec 02:00 (Duet): Chapter 13 built: the Assembler asks the Core (not compiled)
+
+Owner, 23 Dec: the Craft tab needs an Assembler in the Core's range ("Assembler does it"), so the Assembler stays useful.
+
+- `StorageNet.find`: inside an awake Core's range (`RuneCoreBlockEntity.covering`, cached 5 s), the Assembler's storage is the
+  Core's (gems and every joined container, read through `storeNow()`, one `CoreStore` a tick with its kinds cached), plus touching
+  storage the Core doesn't join, and its machines are the touching ones plus every machine in the Core's range (`scan` lists them).
+  Items float from the Core; results go back into it.
+- Machines an Assembler is using are claimed for 2 s (`AssemblerBlockEntity.claimed`) so the Core doesn't empty their results first.
+- Kindling machines fall back to Cells within the Core's range around the Core.
+- Craft tab: `Net.CoreTab` (packet 12). From the Core it opens the best Assembler in range (yours, then idle, then shortest queue)
+  as `AssemblerMenu` with `core` set: tabs drawn on top, kept valid while you stand at the Core. Storage tab goes back.
+- Amount is now 1 to 100 on up and down arrows (shift 10, mouse wheel), in the Assembler's own screen too (owner's ask).
+- Tall size: your saved recipes show as "Craft" tiles after what's stored; clicking one opens the Craft tab with it picked.
+- Test: gametest `anAssemblerInRangeCraftsFromTheCoreAndPutsItBack` (not run). Rule tests: core 18, planner 11, storage 48 pass.

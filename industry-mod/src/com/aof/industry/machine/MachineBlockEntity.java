@@ -493,7 +493,11 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         if (!hasSigil(com.aof.industry.rune.SigilType.KINDLING) || level == null) return false;
         int ticks = 100;
         long cost = com.aof.industry.rune.RuneRules.kindleCost(ticks, com.aof.industry.ServerConfig.KINDLING_PER_TICK.get());
-        if (com.aof.industry.resonance.CellBlockEntity.draw(level, worldPosition, com.aof.industry.ServerConfig.KINDLING_REACH.get(), cost, true) < cost) return false;
+        if (com.aof.industry.resonance.CellBlockEntity.draw(level, worldPosition, com.aof.industry.ServerConfig.KINDLING_REACH.get(), cost, true) < cost) {
+            // Ch 13: in a Rune Core's range, the Cells near the Core feed it too
+            var core = com.aof.industry.runecore.RuneCoreBlockEntity.covering(level, worldPosition);
+            if (core == null || com.aof.industry.resonance.CellBlockEntity.draw(level, core.getBlockPos(), com.aof.industry.ServerConfig.CORE_RANGE.get(), cost, true) < cost) return false;
+        }
         burnLeft = burnTotal = ticks;
         return true;
     }

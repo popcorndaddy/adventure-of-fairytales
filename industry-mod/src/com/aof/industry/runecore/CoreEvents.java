@@ -21,18 +21,5 @@ public final class CoreEvents {
         p.displayClientMessage(Component.translatable(kept ? "block.aof_industry.rune_core.kept" : "block.aof_industry.rune_core.joined"), true);
         e.setCanceled(true); e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
     }
-    /** The awake Core whose range reaches this block, nearest first. */
-    static RuneCoreBlockEntity nearest(Level level, BlockPos at) {
-        int reach = com.aof.industry.ServerConfig.CORE_RANGE.get() + com.aof.industry.ServerConfig.LANTERN_RANGE.get() * 4;
-        RuneCoreBlockEntity best = null; double bd = Double.MAX_VALUE; int cr = (reach >> 4) + 1;
-        for (int cx = (at.getX() >> 4) - cr; cx <= (at.getX() >> 4) + cr; cx++)
-            for (int cz = (at.getZ() >> 4) - cr; cz <= (at.getZ() >> 4) + cr; cz++) {
-                var chunk = level.getChunkSource().getChunkNow(cx, cz); if (chunk == null) continue;
-                for (var be : chunk.getBlockEntities().values())
-                    if (be instanceof RuneCoreBlockEntity c && c.awake() && c.inRange(at)) {
-                        double d = be.getBlockPos().distSqr(at); if (d < bd) { bd = d; best = c; }
-                    }
-            }
-        return best;
-    }
+    static RuneCoreBlockEntity nearest(Level level, BlockPos at) { return RuneCoreBlockEntity.covering(level, at); }
 }

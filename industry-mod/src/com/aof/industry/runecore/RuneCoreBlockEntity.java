@@ -57,6 +57,10 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
     private final Set<BlockPos> keep = new HashSet<>();        // containers marked "keep to itself"
     private final List<CoreFlight> flights = new ArrayList<>();
     private final List<BlockPos> joined = new ArrayList<>();   // containers and machines in range (refreshed every few seconds)
+    // Ch 13: machines the Assemblers in range may use, and those Assemblers (owner, 23 Dec: "Assembler does it")
+    private final List<com.aof.industry.assembler.MachineBook.Machine> machines = new ArrayList<>();
+    private final List<BlockPos> assemblers = new ArrayList<>();
+    private CoreStore cached; private long cachedAt = Long.MIN_VALUE;
     private final List<BlockPos> lanterns = new ArrayList<>();
     private int scanIn, drainIn, checkIn, next;
 
@@ -71,6 +75,41 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
     public List<CoreFlight> flights() { return flights; }
     public Set<BlockPos> keep() { return keep; }
     public List<BlockPos> lanterns() { return lanterns; }
+    public List<BlockPos> joined() { return joined; }
+    public List<com.aof.industry.assembler.MachineBook.Machine> machines() { return machines; }
+    public List<BlockPos> assemblers() { return assemblers; }
+    /** The Core's storage as it is this tick (built once a tick, so the Assembler can ask it often). */
+    public CoreStore storeNow() {
+        long now = level == null ? 0 : level.getGameTime();
+        if (cached == null || cachedAt != now) { cached = store(); cachedAt = now; }
+        return cached;
+    }
+    /** The awake Core whose range reaches this block, nearest first (null if none). */
+    private record Covered(RuneCoreBlockEntity core, long until) {}
+    private static final java.util.Map<net.minecraft.core.GlobalPos, Covered> COVERED = new java.util.concurrent.ConcurrentHashMap<>();
+    /** The answer is kept for 5 seconds, since machines and Assemblers ask often. */
+    @Nullable public static RuneCoreBlockEntity covering(Level level, BlockPos at) {
+        var key = net.minecraft.core.GlobalPos.of(level.dimension(), at.immutable()); long now = level.getGameTime();
+        Covered c = COVERED.get(key);
+        if (c != null && c.until() > now && (c.core() == null || (!c.core().isRemoved() && c.core().state == State.AWAKE))) return c.core();
+        if (COVERED.size() > 8192) COVERED.values().removeIf(x -> x.until() <= now);
+        RuneCoreBlockEntity found = look(level, at);
+        COVERED.put(key, new Covered(found, now + (found == null ? 20 : 100)));
+        return found;
+    }
+    @Nullable private static RuneCoreBlockEntity look(Level level, BlockPos at) {
+        int reach = ServerConfig.CORE_RANGE.get() + ServerConfig.LANTERN_RANGE.get() * 4;
+        RuneCoreBlockEntity best = null; double bd = Double.MAX_VALUE; int cr = (reach >> 4) + 1;
+        for (int cx = (at.getX() >> 4) - cr; cx <= (at.getX() >> 4) + cr; cx++)
+            for (int cz = (at.getZ() >> 4) - cr; cz <= (at.getZ() >> 4) + cr; cz++) {
+                var chunk = level.getChunkSource().getChunkNow(cx, cz); if (chunk == null) continue;
+                for (var be : chunk.getBlockEntities().values())
+                    if (be instanceof RuneCoreBlockEntity c && c.state == State.AWAKE && c.inRange(at)) {
+                        double d = be.getBlockPos().distSqr(at); if (d < bd) { bd = d; best = c; }
+                    }
+            }
+        return best;
+    }
     /** Where the great crystal floats (the beams and floating items aim there). */
     public Vec3 crystal() { return Vec3.atBottomCenterOf(worldPosition).add(0, 1 + 30 / 16.0, 0); }
 
@@ -169,8 +208,16 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
             if (be == this || be instanceof CorePylonBlockEntity) continue;      // kept ones join too; they just aren't emptied
             if (handlerAt(level, p, true) == null) continue;
             if (!CoreRules.inRange(new int[]{p.getX(), p.getY(), p.getZ()}, c, core, reaching, lantern)) continue;
+            if (ServerConfig.CORE_MOST_CONTAINERS.get() > 0 && joined.size() >= ServerConfig.CORE_MOST_CONTAINERS.get()) continue;
             joined.add(p.immutable());
-            if (ServerConfig.CORE_MOST_CONTAINERS.get() > 0 && joined.size() >= ServerConfig.CORE_MOST_CONTAINERS.get()) break;
+        }
+        machines.clear(); assemblers.clear();
+        for (BlockEntity be : all) {
+            BlockPos p = be.getBlockPos();
+            if (!CoreRules.inRange(new int[]{p.getX(), p.getY(), p.getZ()}, c, core, reaching, lantern)) continue;
+            if (be instanceof com.aof.industry.assembler.AssemblerBlockEntity) { assemblers.add(p.immutable()); continue; }
+            var k = com.aof.industry.assembler.MachineKinds.of(level, p, be.getBlockState());
+            if (k != null && machines.size() < 128) machines.add(new com.aof.industry.assembler.MachineBook.Machine(p.immutable(), k));
         }
     }
 
@@ -180,7 +227,7 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         CoreStore gems = new CoreStore(pylons(), List.of());
         for (int tries = 0; tries < joined.size(); tries++) {
             BlockPos p = joined.get(next++ % joined.size());
-            if (keep.contains(p)) continue;
+            if (keep.contains(p) || com.aof.industry.assembler.AssemblerBlockEntity.claimed(level, p)) continue;
             IItemHandler h = handlerAt(level, p, true); if (h == null) continue;
             for (int i = 0; i < h.getSlots(); i++) {
                 ItemStack s = h.getStackInSlot(i); if (s.isEmpty()) continue;
@@ -225,6 +272,23 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
     public static void clientTick(Level level, BlockPos pos, BlockState s, RuneCoreBlockEntity e) { com.aof.industry.client.CoreClient.tick(e); }
 
     // ---- the screen ----
+    /** The Assembler the Craft tab uses (Ch 13, owner: "Assembler does it"): your own first, then one with nothing to do, then the
+     *  shortest queue. Null when there's none in range. */
+    @Nullable public com.aof.industry.assembler.AssemblerBlockEntity assemblerFor(Player p) {
+        com.aof.industry.assembler.AssemblerBlockEntity best = null; int bestScore = Integer.MAX_VALUE;
+        for (BlockPos at : assemblers) {
+            if (!(level.getBlockEntity(at) instanceof com.aof.industry.assembler.AssemblerBlockEntity a) || a.isRemoved()) continue;
+            int score = a.queue().size() * 2 + (a.job() != null ? 1 : 0) + (p.getUUID().equals(a.owner()) ? 0 : 1000);
+            if (score < bestScore) { bestScore = score; best = a; }
+        }
+        return best;
+    }
+    /** The Craft tab: opens an Assembler in range, as the Core's own screen. */
+    public void openCraft(ServerPlayer p, @Nullable net.minecraft.resources.ResourceLocation recipe) {
+        var a = assemblerFor(p);
+        if (a == null) { p.displayClientMessage(Component.translatable("block.aof_industry.rune_core.no_assembler"), true); return; }
+        a.openFromCore(p, worldPosition, recipe);
+    }
     public void open(ServerPlayer p) {
         int size = p.getPersistentData().getInt(CoreMenu.SIZE_KEY);
         net.minecraftforge.network.NetworkHooks.openScreen(p, this, b -> { b.writeBlockPos(worldPosition); b.writeByte(size); });
