@@ -1,0 +1,68 @@
+"""One glowing pick mining one block of iron ore, planned beat by beat (docs/animation-directive.md), rendered from the real model
+files with zview. 20 ticks a second; a strike is 16 ticks and it takes three:
+  0-6    wind-up: the pick rises a little and swings back to -55 degrees (eased in and out): anticipation
+  6-8    the strike: it whips forward to +65 degrees and drops 4 px (eased in, fast): action
+  8      impact: a pale flash where it lands, the crack in the block grows, a one-pixel shake
+  8-10   recoil: it bounces back to +50 (eased out): follow-through
+  10-16  recovery: it settles back to upright and rises to where it began (eased in and out)
+  48     on the third strike the block breaks: a burst of light, the drop (raw iron) pops up
+  48-64  the drop rises into the column of light while the pick lifts away toward the next block
+The motion functions here are what the renderer uses (QuarryMotion in the mod).
+    python3 strike.py <assets dir written by models.py> <out dir>"""
+import math, os, sys
+import numpy as np
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H + '/../zview'); sys.path.insert(0, H)
+import zview as Z
+from PIL import Image
+from preview import scale, rot_x, MB
+from scene import Shot, cube, CUBES, pick
+OUT = sys.argv[2]
+def clamp(k): return max(0.0, min(1.0, k))
+def smooth(k): k = clamp(k); return k * k * (3 - 2 * k)
+def ease_in(k): k = clamp(k); return k * k * k
+def ease_out(k): k = clamp(k); return 1 - (1 - k) ** 3
+def seg(t, a, b): return clamp((t - a) / (b - a))
+
+def strike(t):
+    """Within one 16-tick strike: (tilt degrees, rise px, shake px)."""
+    if t < 6: k = smooth(t / 6); return -55 * k, 2 * k, 0
+    if t < 8: k = ease_in((t - 6) / 2); return -55 + 120 * k, 2 - 6 * k, 0
+    if t < 10: k = ease_out((t - 8) / 2); return 65 - 15 * k, -4 + .5 * k, (1 if t < 8.6 else 0)
+    k = smooth((t - 10) / 6); return 50 * (1 - k), -3.5 + 3.5 * k, 0
+
+def swing(S, at, tilt, k=1.0):
+    """The pick swung in its own plane about the grip, the right point leading (tilt + swings it forward and down)."""
+    S.model(f'{MB}/quarry_pick.json', MB, move=Z.chain(Z.rot_z(-tilt, 8, 2), scale(k), Z.rot_y(-30), Z.shift(at[0] - 8, at[1] - 8, at[2] - 8)))
+
+def frame(t):
+    sh = Shot((420, 460), 10, (8, 24, 8), yaw=30, pitch=22); S = sh.S
+    broken = t >= 48
+    S.model(cube('stone', 'minecraft:block/stone'), CUBES, move=Z.shift(-16, 0, 0)); S.model(cube('stone', 'minecraft:block/stone'), CUBES, move=Z.shift(0, 0, 16))
+    if not broken:
+        S.model(cube('iron_ore', 'minecraft:block/iron_ore'), CUBES)
+        hits = min(3, int(t // 16) + (1 if t % 16 >= 8 else 0))
+        if hits: S.model(cube(f'crack{hits}', f'minecraft:block/destroy_stage_{ {1: 2, 2: 6, 3: 9}[hits] }'), CUBES, move=scale(1.004))
+    else: S.model(cube('stone', 'minecraft:block/stone'), CUBES, move=Z.shift(0, -16, 0))
+    if t < 48:
+        tilt, rise, shake = strike(t % 16)
+        swing(S, (1 + shake, 29.6 + rise, 12.1), tilt)            # placed so the leading point lands on the block's middle
+        if 8 <= t % 16 < 11: sh.halo((8, 16.5, 8), 6 + 3 * (1 - (t % 16 - 8) / 3), (255, 236, 200), int(220 * (1 - (t % 16 - 8) / 3)))
+    else:
+        k = seg(t, 48, 64)
+        swing(S, (1 - 6 * smooth(k), 26 + 14 * smooth(k), 12.1 + 4 * smooth(k)), 50 * (1 - smooth(k)))
+        if t < 54: sh.halo((8, 8, 8), 12 * (1 - seg(t, 48, 54)) + 4, (226, 208, 255), int(230 * (1 - seg(t, 48, 54))))
+        c = (8, 4 + 18 * ease_out(seg(t, 48, 56)) + 14 * smooth(seg(t, 56, 64)) + math.sin(t * .5) * .6, 8)
+        sh.sprite(c, 4.2, '/tmp/vanilla/tex/item/raw_iron.png'); sh.halo(c, 6, peak=90)
+        if t >= 52: sh.beam((8, 2, 8), (8, 60, 8), 2.4 * smooth(seg(t, 52, 56)) + .01, peak=120)
+    return sh.image()
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    frames = [frame(t) for t in np.arange(0, 66, 1.0)]
+    frames[0].save(OUT + '/ch14_pick_strike.gif', save_all=True, append_images=frames[1:], duration=50, loop=0)
+    beats = [(5, 'Wind-up'), (7.6, 'Strike'), (8.2, 'Impact'), (12, 'Recover'), (49, 'Breaks'), (58, 'Drop rises')]
+    strip = Image.new('RGB', (len(beats) * 300, 330), (139, 139, 139))
+    from PIL import ImageDraw, ImageFont; d = ImageDraw.Draw(strip); f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 18)
+    for i, (t, name) in enumerate(beats):
+        strip.paste(frame(t).resize((300, 300)), (i * 300, 0)); d.text((i * 300 + 12, 303), f'{name} (tick {t:g})', fill=(255, 255, 255), font=f)
+    strip.save(OUT + '/ch14_pick_strike_beats.png')
