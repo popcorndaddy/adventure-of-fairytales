@@ -22,17 +22,32 @@ def box(part, lo, hi, mat, rot=None, glow=False, faces=None):
     PARTS.setdefault(part, []).append(dict(lo=list(lo), hi=list(hi), mat=mat, rot=rot, glow=glow, faces=faces or {}))
 
 def corner(c, lit):
-    carved = 'carved_lit' if lit else 'carved'
-    box(c, (1, 0, 1), (15, 2, 15), 'rstone')                                          # base slab
-    box(c, (2, 2, 2), (14, 3, 14), 'brass')                                           # brass step
-    box(c, (3.5, 3, 3.5), (12.5, 8, 12.5), carved, glow=lit, faces={'up': 'rstone', 'down': 'rstone'})   # the shaft, lower
-    box(c, (3, 7.5, 3), (13, 8.5, 13), 'rsteel')                                      # a Runesteel band where it narrows
-    box(c, (4.5, 8.5, 4.5), (11.5, 13, 11.5), carved, glow=lit, faces={'up': 'rstone', 'down': 'rstone'})  # the shaft, upper
-    box(c, (4, 13, 4), (12, 14, 12), 'rstone')                                        # stepped cap
-    box(c, (5, 14, 5), (11, 15, 11), 'brass')
-    box(c, (6.5, 15, 6.5), (9.5, 16.5, 9.5), 'rsteel')                                # the point
-    box(c, (7.25, 16.5, 7.25), (8.75, 17.5, 8.75), 'rsteel')
+    """A quarry rig, not an altar (owner, 23 Dec): a dressed-stone footing with a bolted Runesteel plate, an open truss post of four
+    Runesteel rods held by brass rings and a brace up each face, a Runesteel head, and two brass cheeks holding the pulley wheel
+    (quarry_wheel, turned by the renderer while it digs). Glyph plates on the footing light while it works."""
+    box(c, (1, 0, 1), (15, 2.5, 15), 'rstone')                                        # footing
+    box(c, (2.5, .5, .8), (13.5, 2, 1), 'carved_lit' if lit else 'carved', glow=lit)   # glyph plates let into the footing's sides
+    box(c, (2.5, .5, 15), (13.5, 2, 15.2), 'carved_lit' if lit else 'carved', glow=lit)
+    box(c, (.8, .5, 2.5), (1, 2, 13.5), 'carved_lit' if lit else 'carved', glow=lit)
+    box(c, (15, .5, 2.5), (15.2, 2, 13.5), 'carved_lit' if lit else 'carved', glow=lit)
+    box(c, (3, 2.5, 3), (13, 3.5, 13), 'rsteel')                                      # bolted plate
+    for x, z in ((4, 4), (10.5, 4), (4, 10.5), (10.5, 10.5)): box(c, (x, 3.5, z), (x + 1.5, 18, z + 1.5), 'rsteel')   # truss rods
+    for y in (8, 13):                                                                 # brass rings round the rods
+        box(c, (3.5, y, 3.5), (12.5, y + 1, 4.5), 'brass'); box(c, (3.5, y, 11.5), (12.5, y + 1, 12.5), 'brass')
+        box(c, (3.5, y, 4.5), (4.5, y + 1, 11.5), 'brass'); box(c, (11.5, y, 4.5), (12.5, y + 1, 11.5), 'brass')
+    for axis, lo, hi, o in (('z', (4.5, 10.2, 4.1), (11.5, 10.8, 4.6), (8, 10.5, 4.35)), ('z', (4.5, 10.2, 11.4), (11.5, 10.8, 11.9), (8, 10.5, 11.65)),
+                            ('x', (4.1, 10.2, 4.5), (4.6, 10.8, 11.5), (4.35, 10.5, 8)), ('x', (11.4, 10.2, 4.5), (11.9, 10.8, 11.5), (11.65, 10.5, 8))):
+        box(c, lo, hi, 'brass', rot={"origin": list(o), "axis": axis, "angle": 45 if axis == 'z' else -45})          # a brace across each face
+    box(c, (3.5, 18, 3.5), (12.5, 20, 12.5), 'rsteel')                                # head
+    box(c, (5, 20, 7.25), (6, 27, 8.75), 'brass'); box(c, (10, 20, 7.25), (11, 27, 8.75), 'brass')                    # cheeks for the wheel
+    box(c, (6, 24, 7.5), (10, 25, 8.5), 'rsteel')                              # axle
 corner('quarry_corner', False); corner('quarry_corner_lit', True)
+# the pulley wheel, upright, in the y-z plane, centred on 8,8,8 (the renderer puts its centre on the axle and turns it): a rim of
+# glyph stones and Runesteel links, four spokes, and the crystal hub
+CM.ring('quarry_wheel_rim', 3.6, False, 1.2, 1.0); CM.ring('quarry_wheel_rim_lit', 3.6, True, 1.2, 1.0)
+for part, src in (('quarry_wheel', 'quarry_wheel_rim'), ('quarry_wheel_lit', 'quarry_wheel_rim_lit')):
+    PARTS[part] = [dict(e) for e in CM.PARTS[src]]
+    box(part, (7.5, 7.5, 4.8), (8.5, 8.5, 11.2), 'brass'); box(part, (4.8, 7.5, 7.5), (11.2, 8.5, 8.5), 'brass')   # spokes (laid flat; the renderer stands it up)
 for (w, y0, y1) in ((1.2, -6, -4), (2.6, -4, -1.5), (3.6, -1.5, 2), (2.6, 2, 4.5), (1.2, 4.5, 6.5)):
     box('quarry_shard', (8 - w / 2, 8 + y0 * .7, 8 - w / 2), (8 + w / 2, 8 + y1 * .7, 8 + w / 2), 'crys', glow=True, rot={"origin": [8, 8, 8], "axis": "y", "angle": 45})
 

@@ -49,23 +49,26 @@ class Shot:
                 self.S.face(cs, T, (0, 0, 16, 16), 0, 1.0)
         return self.S.image(bg)
 
-SHARD_Y = 21.5
+AXLE = 24.5
 def corner(sh, at=(0, 0, 0), lit=False, t=0.0, picks=0):
+    """A Corner: the rig, its pulley wheel stood upright on the axle (turning while it digs), the crystal in the wheel's hub."""
     sh.model('quarry_corner' + ('_lit' if lit else ''), Z.shift(*at))
-    sy = SHARD_Y + (math.sin(t * 1.3) * .5 if lit else -1.0)
-    sh.model('quarry_shard', Z.chain(Z.rot_y(t * 30), Z.shift(at[0], at[1] + sy - 8, at[2])))
-    if lit: sh.halo((at[0] + 8, at[1] + sy, at[2] + 8), 4.5, peak=140)
+    turn = t * 90 if lit else 15
+    sh.model('quarry_wheel' + ('_lit' if lit else ''), Z.chain(Z.rot_y(turn), Z.rot_z(90, 8, 8), Z.shift(at[0], at[1] + AXLE - 8, at[2])))
+    sh.model('quarry_shard', Z.chain(scale(.55), Z.rot_y(t * 30), Z.shift(at[0], at[1] + AXLE - 8, at[2])))
+    hub = np.array([at[0] + 8, at[1] + AXLE, at[2] + 8], float)
+    if lit: sh.halo(hub, 4.5, peak=140)
     for k in range(picks):                                         # the pickaxes circling the Corner, slow, bobbing out of step
         a = math.radians(k * 360 / picks + t * 20)
-        c = (at[0] + 8 + 10 * math.cos(a), at[1] + 15 + math.sin(t * 2 + k * 1.7), at[2] + 8 - 10 * math.sin(a))
+        c = (at[0] + 8 + 11 * math.cos(a), at[1] + 17 + math.sin(t * 2 + k * 1.7), at[2] + 8 - 11 * math.sin(a))
         sh.item(c, 9, PICK, yaw=-30 + 25 * math.sin(t + k), roll=45); sh.halo(c, 4, peak=60)
-    return np.array([at[0] + 8, at[1] + sy, at[2] + 8], float)
+    return hub
 
 if __name__ == "__main__":
     out = sys.argv[2]; os.makedirs(out, exist_ok=True)
     f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 19)
     sheet = Image.new('RGB', (900, 520), (139, 139, 139)); d = ImageDraw.Draw(sheet)
     for i, (lit, picks, label) in enumerate(((False, 3, 'Idle: your pickaxe circles it (here 3)'), (True, 0, 'At work: glyphs lit'))):
-        sh = Shot((450, 470), 15, (8, 13, 8)); corner(sh, lit=lit, t=.6, picks=picks)
+        sh = Shot((450, 470), 13, (8, 15, 8)); corner(sh, lit=lit, t=.6, picks=picks)
         sheet.paste(sh.image(), (i * 450, 0)); d.text((i * 450 + 16, 485), label, fill=(255, 255, 255), font=f)
     sheet.save(out + '/ch14_quarry_corner.png')

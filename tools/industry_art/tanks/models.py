@@ -33,7 +33,7 @@ class Painter(CM.Painter):
     def plate(self, r, i, j, W, H, key, k, accent):
         """A thin plate seen from above: the metal, with a square inset two in from the edge in the accent colour."""
         if i in (0, W - 1) or j in (0, H - 1): return k + '2'
-        if i in (2, W - 3) and 2 <= j <= H - 3 or j in (2, H - 3) and 2 <= i <= W - 3: return accent
+        if W >= 7 and (i in (2, W - 3) and 2 <= j <= H - 3 or j in (2, H - 3) and 2 <= i <= W - 3): return accent
         if i == 1 or j == 1: return k + '4'
         return k + '3'
     def m_plate_copper(self, r, i, j, W, H, key): return self.plate(r, i, j, W, H, key, 'k', 'I')
@@ -55,21 +55,23 @@ T = {"a": "aof_industry:block/tanks", "particle": "aof_industry:block/tanks"}
 def box(part, lo, hi, mat, glow=False, faces=None):
     PARTS.setdefault(part, []).append(dict(lo=list(lo), hi=list(hi), mat=mat, rot=None, glow=glow, faces=faces or {}))
 
-def tank(name, metal, accent, studs):
-    """Slim (owner, 23 Dec: "not so fat looking", after his picture of a thin-framed tank): a 1.5 px frame on every edge, thin top and
-    bottom plates with an inset square in the accent colour, gauge ticks up each corner post, and glass everywhere else."""
+def tank(name, metal, accent, studs, w):
+    """Slim (owner, 23 Dec: "not so fat looking", "they take up the width of an entire block, they dont need to"): narrower than a
+    block, a size step per tier (Copper 8 px wide, Emberbrass 10, Moonsilver 12), full height so they stack into columns. A 1 px
+    frame on every edge, thin top and bottom plates with an inset square in the accent colour, gauge ticks beside two posts, and
+    glass everywhere else."""
+    lo, hi = 8 - w / 2, 8 + w / 2
     for y0, y1 in ((0, 1.5), (14.5, 16)):                                            # top and bottom plates
-        box(name, (0, y0, 0), (16, y1, 16), metal, faces={'up': 'plate_' + metal, 'down': 'plate_' + metal})
-    for x, z in ((0, 0), (14.5, 0), (0, 14.5), (14.5, 14.5)): box(name, (x, 1.5, z), (x + 1.5, 14.5, z + 1.5), metal)   # corner posts
-    box(name, (.5, 1.5, .5), (15.5, 14.5, 15.5), 'clear', faces={'up': 'clear', 'down': 'clear'})                      # the glass
-    for x, z in ((1.5, -.01), (13.5, -.01), (1.5, 15.51), (13.5, 15.51)):            # gauge ticks beside each post, on the glass
-        for y in (4, 7, 10):
-            box(name, (x, y, z), (x + 1, y + .5, z + .5 if z < 0 else z + .5), accent)
+        box(name, (lo, y0, lo), (hi, y1, hi), metal, faces={'up': 'plate_' + metal, 'down': 'plate_' + metal})
+    for x, z in ((lo, lo), (hi - 1, lo), (lo, hi - 1), (hi - 1, hi - 1)): box(name, (x, 1.5, z), (x + 1, 14.5, z + 1), metal)   # corner posts
+    box(name, (lo + .4, 1.5, lo + .4), (hi - .4, 14.5, hi - .4), 'clear', faces={'up': 'clear', 'down': 'clear'})                  # the glass
+    for y in (4, 7, 10):                                                               # gauge ticks beside the two front posts
+        box(name, (lo + 1, y, lo + .39), (lo + 2, y + .5, lo + .4), accent); box(name, (hi - .4, y, lo + 1), (hi - .39, y + .5, lo + 2), accent)
     if studs:
-        for x, z in ((.25, .25), (14.75, .25), (.25, 14.75), (14.75, 14.75)): box(name, (x, 16, z), (x + 1, 16.5, z + 1), 'crys', glow=True)
-tank('copper_tank', 'copper', 'brass', False)
-tank('emberbrass_tank', 'brass', 'copper', False)
-tank('moonsilver_tank', 'moon', 'crys', True)
+        for x, z in ((lo, lo), (hi - 1, lo), (lo, hi - 1), (hi - 1, hi - 1)): box(name, (x, 16, z), (x + 1, 16.5, z + 1), 'crys', glow=True)
+tank('copper_tank', 'copper', 'brass', False, 8)
+tank('emberbrass_tank', 'brass', 'copper', False, 10)
+tank('moonsilver_tank', 'moon', 'crys', True, 12)
 
 def element(part, i, e):
     out = {"from": [round(v, 3) for v in e['lo']], "to": [round(v, 3) for v in e['hi']], "faces": {}}

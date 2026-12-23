@@ -42,11 +42,42 @@ def scene(t=.8):
     x0, z0 = PIT[0] * 16, PIT[2] * 16
     sh.item((x0 + 20, floor + 14, z0 + 12), 11, PICK, yaw=-30, roll=-10); sh.halo((x0 + 20, floor + 14, z0 + 12), 5, peak=60)        # winding up
     sh.item((x0 + 58, floor + 8, z0 + 10), 11, PICK, yaw=-30, roll=-95); sh.halo((x0 + 53, floor + 1, z0 + 10), 8, (255, 236, 200), 210)   # striking
-    for k, h in enumerate((16, 32, 50, 68)):
-        c = (mid[0] + 2.5 * math.sin(k * 2.1), floor + h, mid[2] + 2.5 * math.cos(k * 2.1))
-        sh.item(c, 8, '/tmp/vanilla/tex/item/' + ('raw_iron', 'coal', 'raw_copper', 'diamond')[k] + '.png', yaw=-30); sh.halo(c, 5, peak=80)
+    for k, h in enumerate((16, 32, 50, 68)):                                          # what they broke twirls up in a purple mist
+        c = (mid[0] + 3 * math.sin(k * 2.1), floor + h, mid[2] + 3 * math.cos(k * 2.1))
+        sh.item(c, 10, '/tmp/vanilla/tex/item/' + ('raw_iron', 'coal', 'raw_copper', 'diamond')[k] + '.png', yaw=-30 + (k % 2 * 2 - 1) * 25, roll=k * 35)
+        sh.halo(c, 9, (176, 120, 255), 150)
+        for m in range(5):                                                             # the mist trailing under it
+            sh.halo((c[0] + 2.5 * math.sin(k + m), c[1] - 3 - m * 2.4, c[2] + 2.5 * math.cos(k * 3 + m)), 3.6 + m * .4, (170, 120, 250), 170 - m * 28)
     sh.item((mid[0] + 14, floor + 46, mid[2] + 6), 11, PICK, yaw=-30, roll=-45); sh.halo((mid[0] + 14, floor + 46, mid[2] + 6), 5, peak=60)
     return sh.image()
+def wall_scene(t=.8):
+    """Any direction (owner, 23 Dec): the same four Corners set on a wall, standing out from it, tunnel straight in."""
+    from preview import rot_x
+    sh = Shot((1100, 900), 6.4, (64, 44, 8), yaw=30, pitch=14); S = sh.S
+    HOLE = (2, 6, 1, 5); DEEP = 3                                      # x 2..5, y 1..4, dug 3 blocks into the wall (+z)
+    for x in range(8):
+        for y in range(6):
+            for z in range(4):
+                if HOLE[0] <= x < HOLE[1] and HOLE[2] <= y < HOLE[3] and z < DEEP: continue
+                S.model(cube('stone', 'minecraft:block/stone') if (x * 7 + y * 3 + z) % 11 else cube('coal_ore', 'minecraft:block/coal_ore'), CUBES, move=Z.shift(x * 16, y * 16, z * 16))
+    tips = []
+    for i, (x, y) in enumerate(((HOLE[0] - 1, HOLE[2] - 1), (HOLE[1], HOLE[2] - 1), (HOLE[0] - 1, HOLE[3]), (HOLE[1], HOLE[3]))):
+        at = (x * 16, y * 16, -16)                                     # on the wall's face, standing out toward you
+        turn = Z.chain(rot_x(-90, 8, 8), Z.shift(0, 0, 8))             # the rig's foot against the wall, its head out
+        sh.model('quarry_corner_lit', Z.chain(turn, Z.shift(*at)))
+        hub = np.array([at[0] + 8, at[1] + 8, at[2] + 16 - 24.5 + 8], float)
+        sh.model('quarry_shard', Z.chain(Z.shift(0, 0, 0), Z.shift(hub[0] - 8, hub[1] - 8, hub[2] - 8))); sh.halo(hub, 4.5, peak=140)
+        tips.append(hub)
+    mid = np.array([(HOLE[0] + HOLE[1]) / 2 * 16, (HOLE[2] + HOLE[3]) / 2 * 16, -34.0])
+    for a, b in zip([0, 1, 3, 2], [1, 3, 2, 0]): sh.beam(tips[a], tips[b], .8, peak=170)
+    for p in tips: sh.beam(p, mid, .9, peak=130)
+    sh.beam(mid, (mid[0], mid[1], DEEP * 16 - 4), 2.6, peak=120); sh.halo(mid, 6, peak=170)
+    for k, zz in enumerate((30, 14, -4)):
+        c = (mid[0] + 3 * math.sin(k * 2), mid[1] + 3 * math.cos(k * 2), zz)
+        sh.item(c, 10, '/tmp/vanilla/tex/item/' + ('coal', 'raw_iron', 'coal')[k] + '.png', yaw=-30, roll=k * 40); sh.halo(c, 8, (176, 120, 255), 140)
+    return sh.image()
+
 if __name__ == "__main__":
     out = sys.argv[2]; os.makedirs(out, exist_ok=True)
     scene().save(out + '/ch14_quarry_at_work.png')
+    wall_scene().save(out + '/ch14_quarry_in_a_wall.png')
