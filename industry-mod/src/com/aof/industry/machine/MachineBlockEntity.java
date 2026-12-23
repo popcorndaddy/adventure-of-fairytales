@@ -97,6 +97,10 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
     public net.minecraft.world.InteractionResult handUse(net.minecraft.world.entity.player.Player p, net.minecraft.world.InteractionHand hand) {
         ItemStack held = p.getItemInHand(hand); boolean client = level == null || level.isClientSide;
         var done = net.minecraft.world.InteractionResult.sidedSuccess(client);
+        if (hasScreen()) {                                                  // like a furnace: right-click opens it
+            if (!client && p instanceof net.minecraft.server.level.ServerPlayer sp) net.minecraftforge.network.NetworkHooks.openScreen(sp, this, buf -> MachineMenu.write(this, buf));
+            return done;
+        }
         if (held.isEmpty()) {
             if (hand != net.minecraft.world.InteractionHand.MAIN_HAND) return net.minecraft.world.InteractionResult.PASS;
             java.util.List<Integer> order = new java.util.ArrayList<>();
@@ -167,7 +171,14 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         if (s.getCount() != items.get(slot).getCount() || s.isEmpty()) { items.set(slot, s); setChanged(); syncToClients(); }
     }
     /** No screens on our machines. */
-    @Override protected final net.minecraft.world.inventory.AbstractContainerMenu createMenu(int id, net.minecraft.world.entity.player.Inventory inv) { return null; }
+    /** Only the Hearth Smelter and the Ember Generator have a screen (walkthrough, 23 Dec); the others are used by hand in the world. */
+    public boolean hasScreen() { return false; }
+    @Override protected net.minecraft.world.inventory.AbstractContainerMenu createMenu(int id, net.minecraft.world.entity.player.Inventory inv) { return hasScreen() ? new MachineMenu(id, inv, this) : null; }
+    /** Whether a generator or rotation powers it now (server side). */
+    public boolean isDrivenElsewhere() { return heatTicks > 0 || turnTicks > 0 || linkTicks > 0; }
+    private int linkTicks;
+    /** An Ember Generator with fuel counts this machine as one of its own, even while neither of them works. */
+    public void linked(int ticks) { linkTicks = Math.max(linkTicks, ticks); }
 
     public int upgrades(Upgrade u) {
         int s = upgradeSlot(u);
@@ -189,8 +200,9 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
     // ---- rotation (redesign v2 §3): a Hand Crank, our Water Wheel, or a Create shaft running into a face ----
     private int turnTicks;
     private double turnSpeed;
-    /** Machines that can be turned instead of fuelled override this (the press and Crusher now; Vat and Assembler later). */
-    public boolean acceptsRotation() { return false; }
+    /** Every machine can be turned (walkthrough, 23 Dec: a Water Wheel powers any machine that needs it); the generator can't. */
+    public boolean acceptsRotation() { return true; }
+    private boolean turnByHand;
     /** True while it's being turned. */
     public boolean isTurning() { return turnTicks > 0; }
     /** Whether rotation can come in through {@code face}: the machine takes it, its wrench setting lets things in, and
@@ -200,11 +212,18 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
     }
     /** Something turns this machine through face {@code face} (whose wrench setting must let things in). */
     public boolean turn(Direction face, int ticks) { return turn(face, ticks, com.aof.industry.ServerConfig.ROTATION_SPEED.get()); }
+    /** A Hand Crank: always the plain rotation speed, and Speed upgrades do nothing while it's cranked (walkthrough, 23 Dec). */
+    public boolean turnByHand(Direction face, int ticks) {
+        if (!canTurnFrom(face)) return false;
+        if (turnTicks > 0 && !turnByHand) return true;                     // something faster already turns it
+        turnByHand = true; turnSpeed = com.aof.industry.ServerConfig.ROTATION_SPEED.get(); turnTicks = Math.max(turnTicks, ticks);
+        return true;
+    }
     /** The same at {@code speed} (1 = as fast as burning fuel). Two things turning it don't add up: the faster one counts. */
     public boolean turn(Direction face, int ticks, double speed) {
         if (!canTurnFrom(face)) return false;
-        if (turnTicks > 0 && speed < turnSpeed) return true;
-        turnSpeed = speed;
+        if (turnTicks > 0 && speed < turnSpeed && !turnByHand) return true;
+        turnSpeed = speed; turnByHand = false;
         turnTicks = Math.max(turnTicks, ticks);
         return true;
     }
@@ -257,6 +276,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         boolean turning = turnTicks > 0, heated = heatTicks > 0, turnFirst = turning && turningIsFastest();
         if (turning) turnTicks--;
         if (heated) heatTicks--;
+        if (linkTicks > 0) linkTicks--;
         if (!isBurning() && work && !turnFirst && !heated && fuelSlot() >= 0 && kindle()) { /* a Kindling sigil lit it from the Cells */ }
         else if (!isBurning() && work && !turnFirst && !heated && fuelSlot() >= 0) {
             ItemStack fuel = items.get(fuelSlot());
@@ -277,14 +297,38 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
             work(workRate());                                          // the boiler pays for the fuel
         } else if (turning && work) {
             drive = Drive.TURN;
-            work(workRate() * turnSpeed);                              // turned: no fuel of its own
+            work((turnByHand ? baseRate() : workRate()) * turnSpeed);  // turned: no fuel of its own; a crank ignores Speed upgrades
         }
-        if (upgrades(Upgrade.OUTPUT) > 0 && --pushCooldown <= 0) { pushCooldown = 8; pushOutputs(); }
+        if (autoOutput && pushesOutputs() && --pushCooldown <= 0) { pushCooldown = 8; pushOutputs(); }
+        if (catchesThrown() && level.getGameTime() % 5 == 0) catchThrown();
         sigilTick();
         boolean hot = isBurning() || heated;
         if (wasHot != hot) level.setBlock(worldPosition, getBlockState().setValue(MachineBlock.LIT, hot), 3);
         updateAnimState(wasHot, hot, work, turning);
         setChanged();
+    }
+
+    /** Machines you can throw ingredients into (the Crusher, Sifter and Alloy Crucible; walkthrough, 23 Dec). Fuel still goes in by hand. */
+    protected boolean catchesThrown() { return false; }
+    /** Items lying on top of the machine go into its input slots, as far as they fit. */
+    private void catchThrown() {
+        var box = new net.minecraft.world.phys.AABB(worldPosition.getX(), worldPosition.getY() + .5, worldPosition.getZ(), worldPosition.getX() + 1, worldPosition.getY() + 1.6, worldPosition.getZ() + 1);
+        boolean took = false;
+        for (var e : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, box)) {
+            ItemStack st = e.getItem(); int before = st.getCount();
+            if (!goesWithInputs(st)) continue;
+            for (int i : inputSlots()) {
+                if (st.isEmpty()) break;
+                if (!canPlaceItem(i, st) || !canPlaceItemThroughFace(i, st, Direction.UP)) continue;
+                ItemStack in = items.get(i); int cap = Math.min(st.getMaxStackSize(), getMaxStackSize());
+                if (in.isEmpty()) { int n = Math.min(cap, st.getCount()); items.set(i, st.copyWithCount(n)); st.shrink(n); }
+                else if (ItemStack.isSameItemSameTags(in, st) && in.getCount() < cap) { int n = Math.min(cap - in.getCount(), st.getCount()); in.grow(n); st.shrink(n); }
+            }
+            if (st.getCount() == before) continue;
+            took = true;
+            if (st.isEmpty()) e.discard(); else e.setItem(st.copy());
+        }
+        if (took) { setChanged(); syncToClients(); pling(0.9f); }
     }
 
     /** Works out the animation state from the tick that just ran; syncs only when it changes. */
@@ -324,11 +368,11 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
     protected long made;
     public long made() { return made; }
     public int seasoning() { return com.aof.industry.ServerConfig.seasoning(made); }
-    /** Work speed: Speed upgrades times the seasoning bonus (+5% a step, +15% at most). */
-    public double workRate() {
-        double r = Upgrade.workRate(upgrades(Upgrade.SPEED));
-        if (com.aof.industry.ServerConfig.SEASONING.get()) r *= 1 + seasoning() * com.aof.industry.ServerConfig.SEASONING_BONUS.get();
-        return r;
+    /** Work speed: Speed upgrades times the machine's own speed (seasoning, and the smelter's tier). */
+    public double workRate() { return Upgrade.workRate(upgrades(Upgrade.SPEED)) * baseRate(); }
+    /** The machine's own speed without upgrades: the seasoning bonus (+5% a step, +15% at most); tiers may add to it. */
+    public double baseRate() {
+        return com.aof.industry.ServerConfig.SEASONING.get() ? 1 + seasoning() * com.aof.industry.ServerConfig.SEASONING_BONUS.get() : 1;
     }
     /** Called when the machine finishes items. */
     public void madeItems(int n) { made += n; wisdom(n * xpEach()); }
@@ -338,7 +382,14 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
     /** Whether any input slot holds something (so fuel is only taken when there's work to burn it on). */
     protected abstract boolean hasInputs();
 
-    /** Auto-output: move results into any neighbouring container that accepts them. */
+    /** Machines that keep their results until taken (the smelter) push them into a touching pipe or container while the switch on
+     *  their screen is on (walkthrough, 23 Dec: the Output upgrade is cut); the others always send what they make on (eject). */
+    protected boolean pushesOutputs() { return false; }
+    /** The screen's output switch (on by default). */
+    protected boolean autoOutput = true;
+    public boolean autoOutput() { return autoOutput; }
+    public void setAutoOutput(boolean on) { autoOutput = on; setChanged(); syncToClients(); }
+    /** Move results into any neighbouring container or pipe that accepts them. */
     private void pushOutputs() {
         for (int slot : outputSlots()) {
             ItemStack st = items.get(slot);
@@ -346,6 +397,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
             for (Direction d : Direction.values()) {
                 if (d == Direction.UP || !face(d).out()) continue;
                 BlockEntity be = level.getBlockEntity(worldPosition.relative(d));
+                if (be instanceof com.aof.industry.pipe.ItemPipeBlockEntity pipe) { st = pipe.accept(st, d.getOpposite(), true); items.set(slot, st); if (st.isEmpty()) break; continue; }
                 if (be == null || be instanceof MachineBlockEntity) continue;
                 IItemHandler h = be.getCapability(ForgeCapabilities.ITEM_HANDLER, d.getOpposite()).orElse(null);
                 if (h == null) continue;
@@ -381,6 +433,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         tag.putDouble("BurnLeft", burnLeft);
         tag.putDouble("BurnTotal", burnTotal);
         if (made > 0) tag.putLong("Made", made);       // only when used, so unused machines still stack as items
+        if (!autoOutput) tag.putBoolean("NoAutoOut", true);
         saveSigils(tag);
     }
 
@@ -393,6 +446,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         burnLeft = tag.getDouble("BurnLeft");
         burnTotal = tag.getDouble("BurnTotal");
         made = tag.getLong("Made");
+        autoOutput = !tag.getBoolean("NoAutoOut");
         loadSigils(tag);
     }
 
@@ -428,30 +482,27 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         t.putDouble("BurnLeft", burnLeft); t.putDouble("BurnTotal", burnTotal);
         t.putInt("Faces", faces.pack());
         t.putByte("Anim", (byte) animState.id()); t.putLong("AnimStart", stateStart);
+        t.putBoolean("AutoOut", autoOutput);
         saveSigils(t);
     }
     protected void readClientData(CompoundTag t) {
         burnLeft = t.getDouble("BurnLeft"); burnTotal = t.getDouble("BurnTotal");
         faces = com.aof.industry.wrench.Faces.unpack(t.getInt("Faces"));
+        autoOutput = !t.contains("AutoOut") || t.getBoolean("AutoOut");
         if (t.contains("Anim")) {
             animState = com.aof.industry.anim.AnimState.byId(t.getByte("Anim")); stateStart = t.getLong("AnimStart");
             motion.onState(animState, stateStart);
         }
         loadSigils(t);
-        if (sigils.isEmpty() && flights.isEmpty()) com.aof.industry.rune.SigilBound.CLIENT.remove(this); else com.aof.industry.rune.SigilBound.CLIENT.add(this);
+        if (sigils.isEmpty()) com.aof.industry.rune.SigilBound.CLIENT.remove(this); else com.aof.industry.rune.SigilBound.CLIENT.add(this);
     }
 
-    // ---- sigils (Ch 11, owner 22 Dec): bound to a face, glowing there; Kindling and Reach (the Wisdom Sigil goes on tanks, Ch 14) ----
+    // ---- sigils (Ch 11; walkthrough 23 Dec): bound to a face, glowing there. Kindling, Plenty and Mending go on machines; the Wisdom
+    // and Gathering sigils go on tanks and chests ----
     public record Sigil(com.aof.industry.rune.SigilType type, Direction face) {}
-    /** A Reach sigil's delivery floating in from storage: it goes into the machine when it lands. */
-    public record Flight(ItemStack stack, net.minecraft.world.phys.Vec3 from, net.minecraft.world.phys.Vec3 to, long start, int slot) {
-        public long lands() { return start + (long) com.aof.industry.anim.TransitMotion.duration(from.distanceTo(to)); }
-    }
     private final java.util.List<Sigil> sigils = new java.util.ArrayList<>();
-    private final java.util.List<Flight> flights = new java.util.ArrayList<>();
     private float xpOwed;
     public java.util.List<Sigil> sigils() { return sigils; }
-    public java.util.List<Flight> flights() { return flights; }
     public boolean hasSigil(com.aof.industry.rune.SigilType t) { for (Sigil s : sigils) if (s.type() == t) return true; return false; }
     /** Smelters and presses come in tiers (one more slot each); the other machines get 2. */
     protected boolean tiered() { return false; }
@@ -464,7 +515,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         if (hasSigil(t)) return net.minecraft.network.chat.Component.translatable("machine.aof_industry.sigil.already");
         if (t == com.aof.industry.rune.SigilType.WISDOM) return net.minecraft.network.chat.Component.translatable("machine.aof_industry.sigil.on_tank");
         if (sigils.size() >= sigilSlots()) return net.minecraft.network.chat.Component.translatable("machine.aof_industry.sigil.full", sigilSlots());
-        if (t == com.aof.industry.rune.SigilType.KINDLING && fuelSlot() < 0 && !(this instanceof com.aof.industry.heat.EmberBoilerBlockEntity))
+        if (t == com.aof.industry.rune.SigilType.KINDLING && fuelSlot() < 0)
             return net.minecraft.network.chat.Component.translatable("machine.aof_industry.sigil.no_fire");
         sigils.add(new Sigil(t, face)); setChanged(); syncToClients();
         return null;
@@ -477,13 +528,12 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         }
         return ItemStack.EMPTY;
     }
-    /** Broken: its sigils drop whole, and anything still floating in lands at once. */
+    /** Broken: its sigils drop whole. */
     public void dropSigils() {
         if (level == null || level.isClientSide) return;
         for (Sigil s : sigils) net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + .5, worldPosition.getY() + .5, worldPosition.getZ() + .5,
                 new ItemStack(com.aof.industry.rune.Sigils.item(s.type())));
-        for (Flight f : flights) net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + .5, worldPosition.getY() + .5, worldPosition.getZ() + .5, f.stack());
-        sigils.clear(); flights.clear();
+        sigils.clear();
     }
 
     /** Kindling: light the fire from the Cells within reach, a stretch at a time; false with no sigil or not enough Resonance. */
@@ -511,62 +561,10 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         }
     }
 
-    private int reachLook;
-    /** Whether a Reach sigil should bring this item for the inputs (machines that take anything narrow it to what they can use). */
-    protected boolean reachWants(ItemStack s) { return goesWithInputs(s); }
-    /** Every tick: Reach deliveries land; now and then Reach looks for something the machine could use. */
-    protected void sigilTick() {
-        if (!flights.isEmpty()) {
-            long now = level.getGameTime(); boolean landed = false;
-            for (var it = flights.iterator(); it.hasNext(); ) {
-                Flight f = it.next();
-                if (now < f.lands()) continue;
-                it.remove(); landed = true;
-                ItemStack in = items.get(f.slot()), rest = f.stack();
-                if (canPlaceItem(f.slot(), rest) && (in.isEmpty() || ItemStack.isSameItemSameTags(in, rest))) {
-                    int room = Math.min(rest.getMaxStackSize(), getMaxStackSize()) - in.getCount(), n = Math.min(room, rest.getCount());
-                    if (n > 0) { items.set(f.slot(), rest.copyWithCount(in.getCount() + n)); rest = rest.copyWithCount(rest.getCount() - n); }
-                }
-                if (!rest.isEmpty()) net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + .5, worldPosition.getY() + 1.1, worldPosition.getZ() + .5, rest);
-            }
-            if (landed) { setChanged(); syncToClients(); }
-        }
-        if (hasSigil(com.aof.industry.rune.SigilType.REACH) && --reachLook <= 0) { reachLook = 20; reach(); }
-    }
+    /** Every tick: what the machine's sigils do on their own (Plenty and Mending act when an item is made; Kindling when it lights). */
+    protected void sigilTick() {}
 
-    /** Reach: one item stack (up to 16) this machine can take, from storage within 8 blocks, floats over to the slot it fits. */
-    private void reach() {
-        java.util.List<Integer> slots = new java.util.ArrayList<>(inputSlots());
-        if (fuelSlot() >= 0 && !hasSigil(com.aof.industry.rune.SigilType.KINDLING)) slots.add(fuelSlot());
-        int reach = com.aof.industry.ServerConfig.REACH_RANGE.get();
-        for (var be : com.aof.industry.rune.Sigils.storageNear(level, worldPosition, reach)) {
-            if (be == this) continue;
-            var src = com.aof.industry.rune.Sigils.source(be);
-            if (src == null) continue;
-            for (int k = 0; k < src.getSlots(); k++) {
-                ItemStack s = src.getStackInSlot(k);
-                if (s.isEmpty()) continue;
-                for (int i : slots) {
-                    ItemStack in = items.get(i);
-                    int coming = 0; for (Flight f : flights) if (f.slot() == i) coming += f.stack().getCount();
-                    boolean fuel = i == fuelSlot();
-                    if (fuel ? burnTime(s) <= 0 : !reachWants(s)) continue;
-                    if (!canPlaceItem(i, s) || !in.isEmpty() && !ItemStack.isSameItemSameTags(in, s)) continue;
-                    if (in.isEmpty() && coming > 0) continue;   // one kind on its way at a time
-                    int room = Math.min(s.getMaxStackSize(), getMaxStackSize()) - in.getCount() - coming, n = Math.min(Math.min(16, room), s.getCount());
-                    if (n <= 0) continue;
-                    ItemStack got = src.extractItem(k, n, false);
-                    if (got.isEmpty()) continue;
-                    var from = net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()).add(0, .5, 0);
-                    flights.add(new Flight(got, from, net.minecraft.world.phys.Vec3.atCenterOf(worldPosition).add(0, .5, 0), level.getGameTime(), i));
-                    setChanged(); syncToClients();
-                    return;
-                }
-            }
-        }
-    }
-
-    /** Only this machine's finished results, for another machine's Reach sigil to take from. */
+    /** Only this machine's finished results, for the Rune Core to take from. */
     public IItemHandler resultsOnly() {
         return new IItemHandler() {
             @Override public int getSlots() { return outputSlots().length; }
@@ -590,27 +588,12 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
             for (Sigil s : sigils) { CompoundTag c = new CompoundTag(); c.putString("Type", s.type().id()); c.putByte("Face", (byte) s.face().get3DDataValue()); l.add(c); }
             t.put("Sigils", l);
         }
-        if (!flights.isEmpty()) {
-            net.minecraft.nbt.ListTag l = new net.minecraft.nbt.ListTag();
-            for (Flight f : flights) {
-                CompoundTag c = f.stack().save(new CompoundTag());
-                c.putDouble("FX", f.from().x); c.putDouble("FY", f.from().y); c.putDouble("FZ", f.from().z);
-                c.putDouble("TX", f.to().x); c.putDouble("TY", f.to().y); c.putDouble("TZ", f.to().z);
-                c.putLong("Start", f.start()); c.putInt("Slot", f.slot()); l.add(c);
-            }
-            t.put("Flights", l);
-        }
     }
     private void loadSigils(CompoundTag t) {
-        sigils.clear(); flights.clear();
+        sigils.clear();
         for (var x : t.getList("Sigils", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) x; var ty = com.aof.industry.rune.SigilType.byId(c.getString("Type"));
             if (ty != null) sigils.add(new Sigil(ty, Direction.from3DDataValue(c.getByte("Face"))));
-        }
-        for (var x : t.getList("Flights", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
-            CompoundTag c = (CompoundTag) x;
-            flights.add(new Flight(ItemStack.of(c), new net.minecraft.world.phys.Vec3(c.getDouble("FX"), c.getDouble("FY"), c.getDouble("FZ")),
-                    new net.minecraft.world.phys.Vec3(c.getDouble("TX"), c.getDouble("TY"), c.getDouble("TZ")), c.getLong("Start"), c.getInt("Slot")));
         }
     }
     protected void syncToClients() { if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2); }

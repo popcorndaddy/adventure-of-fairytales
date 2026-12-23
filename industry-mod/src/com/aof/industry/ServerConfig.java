@@ -172,11 +172,11 @@ public final class ServerConfig {
                 .defineInRange("createStress", 4.0, 0.0, 1024.0);
         CREATE_MIN_SPEED = b.comment("Create only: the slowest shaft that can turn a machine, in RPM. 4 lets every Create power source work, large water wheels included.")
                 .defineInRange("createMinimumSpeed", 4.0, 1.0, 256.0);
-        STILL_WATER = b.comment("How fast still water (a pond or lake) turns a Water Wheel, compared with running water.")
-                .defineInRange("stillWater", 0.6, 0.0, 1.0);
+        STILL_WATER = b.comment("How fast still water (a pond or lake) turns a Water Wheel, compared with running water. 0.8 makes a still wheel run machines at 60% speed.")
+                .defineInRange("stillWater", 0.8, 0.0, 1.0);
         BELT_LENGTH = b.comment("The longest a Drive Belt can stretch, in blocks. A longer run needs a Belt Post.")
                 .defineInRange("beltLength", 5, 1, 32);
-        BELTS_PER_WHEEL = b.comment("How many machines one Water Wheel can turn. They share its power: two turn at half speed each.")
+        BELTS_PER_WHEEL = b.comment("How many machines one Water Wheel can turn, each at full speed.")
                 .defineInRange("machinesPerWheel", 4, 1, 16);
         b.pop();
         b.push("conveyor");

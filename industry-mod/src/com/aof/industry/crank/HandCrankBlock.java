@@ -85,7 +85,7 @@ public class HandCrankBlock extends BaseEntityBlock {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         if (!level.isClientSide) {
             Direction out = state.getValue(FACING);
-            boolean drives = level.getBlockEntity(pos.relative(out.getOpposite())) instanceof MachineBlockEntity m && m.turn(out, CrankMotion.POWER_TICKS);
+            boolean drives = level.getBlockEntity(pos.relative(out.getOpposite())) instanceof MachineBlockEntity m && m.turnByHand(out, CrankMotion.POWER_TICKS);
             player.causeFoodExhaustion(drives ? 0.04f : 0.01f);
             level.blockEvent(pos, this, 1, drives ? 1 : 0);
             level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.35f, drives ? 0.7f : 1.0f);

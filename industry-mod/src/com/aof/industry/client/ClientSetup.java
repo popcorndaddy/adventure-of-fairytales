@@ -19,6 +19,7 @@ public final class ClientSetup {
             MenuScreens.register(Registry.SORTING_STATION_MENU.get(), SortingStationScreen::new);
             MenuScreens.register(Registry.CORE_MENU.get(), CoreScreen::new);
             MenuScreens.register(Registry.QUARRY_MENU.get(), QuarryScreen::new);
+            MenuScreens.register(Registry.MACHINE_MENU.get(), MachineScreen::new);
             ResonanceClient.setup();
             net.minecraft.client.renderer.item.ItemProperties.register(Registry.SCRYING_ORB.get(), new net.minecraft.resources.ResourceLocation("aof_industry", "attuned"),
                     (s, l, e, seed) -> com.aof.industry.runecore.ScryingOrbItem.attuned(s) ? 1f : 0f);

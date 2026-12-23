@@ -3,7 +3,7 @@
   "category": "misc",
   "pattern": [
     "NPN",
-    "PMP",
+    "PCP",
     "NPN"
   ],
   "key": {
@@ -13,8 +13,8 @@
     "P": {
       "tag": "forge:plates/iron"
     },
-    "M": {
-      "tag": "forge:plates/moonsilver"
+    "C": {
+      "item": "minecraft:copper_ingot"
     }
   },
   "result": {

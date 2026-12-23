@@ -10,7 +10,7 @@
       "tag": "forge:plates/iron"
     },
     "E": {
-      "tag": "forge:plates/emberbrass"
+      "item": "aof_industry:ember_dust"
     },
     "F": {
       "item": "minecraft:furnace"

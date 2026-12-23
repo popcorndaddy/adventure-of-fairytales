@@ -294,6 +294,8 @@ public final class Registry {
             quarryMachine().lightLevel(s -> s.getValue(com.aof.industry.quarry.QuarryPillarBlock.LIT) ? 10 : 2)));
     public static final RegistryObject<BlockEntityType<com.aof.industry.quarry.QuarryControllerBlockEntity>> QUARRY_CONTROLLER_BE = BLOCK_ENTITIES.register("quarry_controller",
             () -> BlockEntityType.Builder.of(com.aof.industry.quarry.QuarryControllerBlockEntity::new, QUARRY_CONTROLLER.get()).build(null));
+    public static final RegistryObject<MenuType<com.aof.industry.machine.MachineMenu>> MACHINE_MENU = MENUS.register("machine",
+            () -> IForgeMenuType.create(com.aof.industry.machine.MachineMenu::client));
     public static final RegistryObject<MenuType<com.aof.industry.quarry.QuarryMenu>> QUARRY_MENU = MENUS.register("quarry_controller",
             () -> IForgeMenuType.create(com.aof.industry.quarry.QuarryMenu::client));
     private static BlockBehaviour.Properties tankProps() {
@@ -342,7 +344,6 @@ public final class Registry {
     public static final RegistryObject<Item> UPGRADE_FRAME = item("upgrade_frame");
     public static final RegistryObject<Item> SPEED_UPGRADE = upgrade("speed_upgrade", 4);
     public static final RegistryObject<Item> EFFICIENCY_UPGRADE = upgrade("efficiency_upgrade", 4);
-    public static final RegistryObject<Item> OUTPUT_UPGRADE = upgrade("output_upgrade", 1);
     public static final RegistryObject<Item> ARTIFICERS_WRENCH = ITEMS.register("artificers_wrench", () -> new com.aof.industry.wrench.WrenchItem(new Item.Properties()));
     public static final RegistryObject<Item> PARTS_POUCH = ITEMS.register("parts_pouch", () -> new com.aof.industry.pouch.PartsPouchItem(new Item.Properties()));
     public static final RegistryObject<MenuType<com.aof.industry.pouch.PouchMenu>> POUCH_MENU = MENUS.register("parts_pouch",

@@ -2,19 +2,19 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "III",
-    "PCP",
+    " P ",
+    "IAI",
     "SSS"
   ],
   "key": {
-    "I": {
-      "tag": "forge:plates/iron"
-    },
     "P": {
       "item": "minecraft:piston"
     },
-    "C": {
-      "item": "minecraft:crafting_table"
+    "I": {
+      "tag": "forge:plates/iron"
+    },
+    "A": {
+      "item": "aof_industry:artificers_anvil"
     },
     "S": {
       "item": "minecraft:smooth_stone"

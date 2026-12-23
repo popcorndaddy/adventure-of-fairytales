@@ -54,12 +54,6 @@ public class CrucibleTests {
         h.runAfterDelay(200, () -> { is(steel(c) == 1 && c.molten().getCount() == 3, "one pulse, one ingot: " + steel(c)); h.succeed(); });
     }
 
-    @InGame(ticks = 600)
-    public static void autoOutputEmptiesThePot(GameTestHelper h) {
-        var c = melted(h); c.setItem(AlloyCrucibleBlockEntity.UPG + 2, new ItemStack(Registry.OUTPUT_UPGRADE.get())); h.setBlock(AT.east(), Blocks.BARREL);
-        h.runAfterDelay(430, () -> { int n = steel((Container) h.getBlockEntity(AT.east())); is(n == 4 && c.molten().isEmpty(), "all 4 should pour themselves, one by one: " + n); h.succeed(); });
-    }
-
     @InGame(ticks = 100)
     public static void aPourHalfWayIsSaved(GameTestHelper h) {
         var c = melted(h); c.pour();

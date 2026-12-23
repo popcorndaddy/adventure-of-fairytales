@@ -20,7 +20,7 @@ public final class HeatNet {
     public record Found(List<Long> machines, List<Long> pipes) {}
 
     /** Shared heat burns this much of what the machines would burn on their own. */
-    public static final double SHARED = 0.8;
+    public static final double SHARED = 0.9;
 
     public static Found find(long boiler, World w, int maxPipes, int maxMachines) {
         List<Long> machines = new ArrayList<>(), pipes = new ArrayList<>();

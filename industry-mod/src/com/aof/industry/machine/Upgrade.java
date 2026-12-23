@@ -4,9 +4,10 @@ import com.aof.industry.Registry;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-/** The machine upgrades, their caps and their effects (design goal 4). More lanes come from tiers, not upgrades. */
+/** The machine upgrades, their caps and their effects (design goal 4). More lanes come from tiers, not upgrades. The Output upgrade
+ *  was cut in the owner's walkthrough (23 Dec): machines push what they make into a touching pipe or container on their own. */
 public enum Upgrade {
-    SPEED(4), EFFICIENCY(4), OUTPUT(1);
+    SPEED(4), EFFICIENCY(4);
 
     public final int max;
     Upgrade(int max) { this.max = max; }
@@ -15,7 +16,6 @@ public enum Upgrade {
         return switch (this) {
             case SPEED -> Registry.SPEED_UPGRADE.get();
             case EFFICIENCY -> Registry.EFFICIENCY_UPGRADE.get();
-            case OUTPUT -> Registry.OUTPUT_UPGRADE.get();
         };
     }
 

@@ -17,7 +17,6 @@ import java.util.List;
  *  can be turned by a crank, a Water Wheel or a shaft. */
 public final class CrusherBlockEntity extends OreMachineBlockEntity {
     public CrusherBlockEntity(BlockPos pos, BlockState state) { super(Registry.CRUSHER_BE.get(), pos, state, 1); }
-    @Override public boolean acceptsRotation() { return true; }
     /** Its iron side and back plates; the front is open and the top is the hopper. */
     @Override public boolean takesCrank(Direction face) { return face.getAxis().isHorizontal() && face != getBlockState().getValue(com.aof.industry.machine.MachineBlock.FACING); }
     @Override public boolean takesBelt(Direction face) { return takesCrank(face); }

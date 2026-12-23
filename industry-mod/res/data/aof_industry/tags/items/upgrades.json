@@ -2,7 +2,6 @@
   "replace": false,
   "values": [
     "aof_industry:speed_upgrade",
-    "aof_industry:efficiency_upgrade",
-    "aof_industry:output_upgrade"
+    "aof_industry:efficiency_upgrade"
   ]
 }

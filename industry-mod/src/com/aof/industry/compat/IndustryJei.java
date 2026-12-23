@@ -106,7 +106,6 @@ public final class IndustryJei implements IModPlugin {
         info(r, Registry.EMBER_ENGINE.get(), "jei.aof_industry.info.ember_engine");
         info(r, Registry.UPGRADE_FRAME.get(), "jei.aof_industry.info.upgrade_frame");
         info(r, Registry.EFFICIENCY_UPGRADE.get(), "jei.aof_industry.info.efficiency");
-        info(r, Registry.OUTPUT_UPGRADE.get(), "jei.aof_industry.info.output");
         for (ItemLike s : smelters()) info(r, s, "jei.aof_industry.info.smelter");
         for (ItemLike p : presses()) info(r, p, "jei.aof_industry.info.press");
         if (Molten.active()) for (Molten.Metal m : Molten.ALL) {

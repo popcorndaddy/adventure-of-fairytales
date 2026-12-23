@@ -39,7 +39,11 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
     public EmberBoilerBlockEntity(BlockPos pos, BlockState state) { super(Registry.EMBER_BOILER_BE.get(), pos, state, SIZE); }
 
     @Override public boolean acceptsHeat() { return false; }
+    @Override public boolean acceptsRotation() { return false; }
     @Override protected int fuelSlot() { return FUEL; }
+    @Override public boolean hasScreen() { return true; }
+    /** How many machines it heats now (for the screen). */
+    public int heatedCount() { return heating; }
     @Override protected int upgradeSlot(Upgrade u) { return u == Upgrade.EFFICIENCY ? UPG : -1; }
     @Override protected int[] outputSlots() { return new int[0]; }
     @Override protected boolean hasWork() { return heating > 0; }
@@ -81,7 +85,11 @@ public final class EmberBoilerBlockEntity extends MachineBlockEntity {
 
     @Override
     public void serverTick() {
-        if (--rescan <= 0) { rescan = 20; scan(); }
+        if (--rescan <= 0) {
+            rescan = 20; scan();
+            boolean fuelled = burnLeft > 0 || burnTime(items.get(FUEL)) > 0;
+            if (fuelled) for (BlockPos p : machines) if (level.getBlockEntity(p) instanceof MachineBlockEntity m) m.linked(25);
+        }
         List<MachineBlockEntity> want = new ArrayList<>();
         List<Double> demand = new ArrayList<>();
         long now = level.getGameTime();
