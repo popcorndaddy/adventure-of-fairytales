@@ -110,3 +110,6 @@ magic resistance. Soulforged's play is Souls; Stormforged gets its own: **Charge
   the air to dash forward on a lightning trail, 30 Charge, short cooldown), immunity to lightning, and Thunder Bees
   within 16 blocks defend you as their storm-guard job.
 - **Recipe:** the Stormforged Ingot on the Infusion Altar, then normal shapes with blaze rods as handles, like Soulforged.
+
+Owner, 22 Dec: Stormforged redesign "Build it"; the 3D hammer, spear and staff "Looks right".
+Owner, 23 Dec, Hive Altar: "8 at once, every recipe".
