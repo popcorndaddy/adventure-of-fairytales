@@ -52,11 +52,12 @@ public class HiveAltarBlock extends BaseEntityBlock {
     /** Breaking it gives back both stacks, the Core and the Mystical Agriculture altar it was made from. */
     @Override public void onRemove(BlockState s, Level level, BlockPos pos, BlockState ns, boolean moving) {
         if (!s.is(ns.getBlock()) && !HiveAltarCoreItem.SWAPPING) {
+            boolean upgraded = level.getBlockEntity(pos) instanceof HiveAltarBlockEntity u && u.upgraded;
             if (level.getBlockEntity(pos) instanceof HiveAltarBlockEntity be) {
                 Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, be.stack());
                 Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, be.output());
             }
-            if (!moving) {
+            if (!moving && upgraded) {
                 Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, new ItemStack(HiveAltar.CORE.get()));
                 Block ma = HiveAltar.maBlock("infusion_altar");
                 if (ma != null) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, new ItemStack(ma));

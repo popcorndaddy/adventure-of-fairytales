@@ -113,6 +113,7 @@ public final class SelfTest {
             step("Phase 4: set hybrids, flower behaviours and decorations", () -> botany(origin));
             step("Stormforged gear", () -> storm(origin));
             step("Soulforged gear", () -> soul(origin));
+            step("Hive Altar", () -> hiveAltar(origin));
         } finally {
             // take charms off first, or removing a post would drop its charm into the world
             for (com.aof.mysticalbees.garden.GardenPostBlockEntity pb : posts) pb.takeCharm();
@@ -1662,6 +1663,31 @@ public final class SelfTest {
             fp.setHealth(fp.getMaxHealth());
             reset(fp);
         }
+    }
+
+    /** Three Stormforged Ingots in one go: the ingot recipe, every pedestal stacked 3 deep, one activation. */
+    private void hiveAltar(BlockPos o) {
+        check(com.aof.mysticalbees.altar.HiveAltarRules.batch(64, new int[]{3, 64, 64, 64, 64, 64, 64, 64}, new int[]{1, 1, 1, 1, 1, 1, 1, 1}) == 3,
+                "The Hive Altar runs as many crafts as its smallest stack allows", null);
+        var additions = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("mysticalagradditions", "insanium_ingot"));
+        if (additions == null || additions == net.minecraft.world.item.Items.AIR) { line(ChatFormatting.GRAY, "SKIP", "Hive Altar craft (needs Mystical Agradditions)"); return; }
+        BlockPos c = o.offset(20, 1, 0);
+        set(c, com.aof.mysticalbees.altar.HiveAltar.ALTAR.get().defaultBlockState());
+        String[] ring = {"mysticalagradditions:insanium_ingot", "mysticalbees:storm_essence", "mysticalagriculture:stormbloom_essence", "mysticalbees:charged_pollen"};
+        int i = 0;
+        for (var p : ((com.aof.mysticalbees.altar.HiveAltarBlockEntity) level.getBlockEntity(c)).pedestalPositions()) {
+            set(p, com.aof.mysticalbees.altar.HiveAltar.PEDESTAL.get().defaultBlockState());
+            var item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(ring[i++ % 4]));
+            ((com.aof.mysticalbees.altar.HivePedestalBlockEntity) level.getBlockEntity(p)).setStack(new ItemStack(item, 3));
+        }
+        var altar = (com.aof.mysticalbees.altar.HiveAltarBlockEntity) level.getBlockEntity(c);
+        altar.setStack(new ItemStack(net.minecraft.world.item.Items.NETHERITE_INGOT, 5));
+        altar.activate();
+        for (int t = 0; t < com.aof.mysticalbees.altar.HiveAltarRules.CRAFT_TICKS + 2; t++)
+            com.aof.mysticalbees.altar.HiveAltarBlockEntity.tick(level, c, level.getBlockState(c), altar);
+        check(altar.output().is(MysticalBees.STORMFORGED_INGOT.get()) && altar.output().getCount() == 3 && altar.stack().getCount() == 2,
+                "The Hive Altar makes 3 Stormforged Ingots in one activation", "output " + altar.output() + ", centre " + altar.stack());
+        altar.setStack(ItemStack.EMPTY); altar.setOutput(ItemStack.EMPTY);   // nothing spills when the test area is cleared
     }
 
     private static void reset(FakePlayer fp) {

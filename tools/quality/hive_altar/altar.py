@@ -126,7 +126,7 @@ def scene(altar_tex, ped_tex):
     return alt, ped
 
 if __name__ == '__main__':
-    out = sys.argv[1] if len(sys.argv) > 1 else '/tmp/altar'
+    out = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else '/tmp/altar'
     ma = {n: Image.open(MA + f'textures/block/infusion_{n}.png').convert('RGBA') for n in ('altar_side', 'altar_bottom', 'pedestal_top')}
     hv = {n: hive('infusion_' + n) for n in ('altar_side', 'altar_bottom')}
     hv['pedestal_top'] = pedestal()
@@ -142,3 +142,25 @@ if __name__ == '__main__':
     W.paste(ci.resize((160, 160), Image.NEAREST), (40, 620 - 30), ci.resize((160, 160), Image.NEAREST))
     W.paste(ci.resize((32, 32), Image.NEAREST), (240, 680), ci.resize((32, 32), Image.NEAREST))
     W.save(f'{out}/hive_altar_preview.png'); print('ok')
+
+def install():
+    """Writes the approved textures, block models (on Mystical Agriculture's own shapes, as parents), blockstates and
+    item models into the mod, and the Core's icon."""
+    import core
+    res = '/home/user/aof/mysticalbees-mod/res/assets/mysticalbees/'
+    tex = {'hive_altar_side': hive('infusion_altar_side'), 'hive_altar_bottom': hive('infusion_altar_bottom'), 'hive_pedestal_top': pedestal()}
+    for n, im in tex.items(): im.save(res + f'textures/block/{n}.png')
+    core.img(core.CORE).save(res + 'textures/item/hive_altar_core.png')
+    def w(path, obj): open(res + path, 'w').write(json.dumps(obj, indent=1) + '\n')
+    w('models/block/hive_altar.json', {"parent": "mysticalagriculture:block/infusion_altar", "textures": {
+        "1": "mysticalbees:block/hive_altar_side", "2": "mysticalbees:block/hive_altar_bottom", "3": "mysticalbees:block/hive_pedestal_top",
+        "particle": "mysticalbees:block/hive_altar_side"}})
+    w('models/block/hive_pedestal.json', {"parent": "mysticalagriculture:block/infusion_pedestal", "textures": {
+        "1": "mysticalbees:block/hive_pedestal_top", "particle": "mysticalbees:block/hive_pedestal_top"}})
+    for b in ('hive_altar', 'hive_pedestal'):
+        w(f'blockstates/{b}.json', {"variants": {"": {"model": f"mysticalbees:block/{b}"}}})
+        w(f'models/item/{b}.json', {"parent": f"mysticalbees:block/{b}"})
+    w('models/item/hive_altar_core.json', {"parent": "minecraft:item/generated", "textures": {"layer0": "mysticalbees:item/hive_altar_core"}})
+
+if __name__ == '__main__' and '--install' in sys.argv:
+    install(); print('installed')

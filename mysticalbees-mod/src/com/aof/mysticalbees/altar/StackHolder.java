@@ -14,6 +14,8 @@ import net.minecraft.world.level.block.state.BlockState;
 /** A block entity that holds one whole stack (a pedestal, the altar's centre) and keeps the client's copy current. */
 public abstract class StackHolder extends BlockEntity {
     protected ItemStack stack = ItemStack.EMPTY;
+    /** Made by the Core from Mystical Agriculture's block, so breaking it gives that block back (a creative-placed one doesn't). */
+    public boolean upgraded;
 
     protected StackHolder(BlockEntityType<?> t, BlockPos p, BlockState s) { super(t, p, s); }
 
@@ -25,8 +27,8 @@ public abstract class StackHolder extends BlockEntity {
         if (level instanceof ServerLevel sl) sl.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }
 
-    @Override public void load(CompoundTag t) { super.load(t); stack = ItemStack.of(t.getCompound("Stack")); }
-    @Override protected void saveAdditional(CompoundTag t) { super.saveAdditional(t); t.put("Stack", stack.save(new CompoundTag())); }
+    @Override public void load(CompoundTag t) { super.load(t); stack = ItemStack.of(t.getCompound("Stack")); upgraded = t.getBoolean("Upgraded"); }
+    @Override protected void saveAdditional(CompoundTag t) { super.saveAdditional(t); t.put("Stack", stack.save(new CompoundTag())); t.putBoolean("Upgraded", upgraded); }
     @Override public CompoundTag getUpdateTag() { return saveWithoutMetadata(); }
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
 }

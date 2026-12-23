@@ -10,6 +10,8 @@ import net.minecraftforge.registries.RegistryObject;
 public final class HiveAltar {
     public static final RegistryObject<Block> ALTAR = MysticalBees.BLOCKS.register("hive_altar", HiveAltarBlock::new);
     public static final RegistryObject<Block> PEDESTAL = MysticalBees.BLOCKS.register("hive_pedestal", HivePedestalBlock::new);
+    public static final RegistryObject<Item> ALTAR_ITEM = MysticalBees.ITEMS.register("hive_altar", () -> new net.minecraft.world.item.BlockItem(ALTAR.get(), new Item.Properties()));
+    public static final RegistryObject<Item> PEDESTAL_ITEM = MysticalBees.ITEMS.register("hive_pedestal", () -> new net.minecraft.world.item.BlockItem(PEDESTAL.get(), new Item.Properties()));
     public static final RegistryObject<Item> CORE = MysticalBees.ITEMS.register("hive_altar_core", HiveAltarCoreItem::new);
     public static final RegistryObject<BlockEntityType<HiveAltarBlockEntity>> ALTAR_BE = MysticalBees.BLOCK_ENTITIES.register("hive_altar",
             () -> BlockEntityType.Builder.of(HiveAltarBlockEntity::new, ALTAR.get()).build(null));

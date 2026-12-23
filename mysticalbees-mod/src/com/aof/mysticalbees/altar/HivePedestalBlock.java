@@ -57,7 +57,7 @@ public class HivePedestalBlock extends BaseEntityBlock {
         if (!s.is(ns.getBlock())) {
             if (level.getBlockEntity(pos) instanceof HivePedestalBlockEntity be && !HiveAltarCoreItem.SWAPPING)
                 Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, be.stack());
-            if (!HiveAltarCoreItem.SWAPPING && !moving) {
+            if (!HiveAltarCoreItem.SWAPPING && !moving && level.getBlockEntity(pos) instanceof HivePedestalBlockEntity u && u.upgraded) {
                 Block ma = HiveAltar.maBlock("infusion_pedestal");
                 if (ma != null) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, new ItemStack(ma));
             }

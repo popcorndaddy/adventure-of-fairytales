@@ -50,8 +50,8 @@ public class HiveAltarCoreItem extends Item {
         } finally {
             SWAPPING = false;
         }
-        if (level.getBlockEntity(pos) instanceof HiveAltarBlockEntity be) { be.setStack(centre); be.setOutput(done); }
-        for (int i = 0; i < 8; i++) if (level.getBlockEntity(peds.get(i)) instanceof HivePedestalBlockEntity pe) pe.setStack(onPeds[i]);
+        if (level.getBlockEntity(pos) instanceof HiveAltarBlockEntity be) { be.upgraded = true; be.setStack(centre); be.setOutput(done); }
+        for (int i = 0; i < 8; i++) if (level.getBlockEntity(peds.get(i)) instanceof HivePedestalBlockEntity pe) { pe.upgraded = true; pe.setStack(onPeds[i]); }
         sl.sendParticles(net.minecraft.core.particles.ParticleTypes.WAX_ON, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, 30, 1.5, 0.4, 1.5, 0.1);
         level.playSound(null, pos, SoundEvents.BEEHIVE_ENTER, SoundSource.BLOCKS, 1.2f, 0.8f);
         if (c.getPlayer() == null || !c.getPlayer().getAbilities().instabuild) c.getItemInHand().shrink(1);
