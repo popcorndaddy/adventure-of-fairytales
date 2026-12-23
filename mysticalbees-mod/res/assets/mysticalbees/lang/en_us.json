@@ -69,7 +69,7 @@
   "item.mysticalbees.stormforged_chestplate": "Stormforged Chestplate",
   "item.mysticalbees.stormforged_leggings": "Stormforged Leggings",
   "item.mysticalbees.stormforged_boots": "Stormforged Boots",
-  "tooltip.mysticalbees.stormforged_armor": "Full set: lightning hits nearby hostile mobs when one hurts you.",
+  "tooltip.mysticalbees.stormforged_armor": "Full set: double-tap jump in the air for Storm Dash (30 Charge). Lightning does you no harm, and Thunder Bees within 16 blocks strike whatever hurts you.",
   "item.mysticalbees.storm_charge": "Storm Charge",
   "tooltip.mysticalbees.storm_charge": "Used to make Stormcharged Arrows.",
   "item.mysticalbees.stormcharged_arrow": "Stormcharged Arrow",

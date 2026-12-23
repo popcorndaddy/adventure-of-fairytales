@@ -17,5 +17,12 @@ public final class StormRules {
     /** The Bulwark's thunderclap goes off when a hit is blocked at full Charge. */
     public static boolean bulwarkClap(int charge) { return charge >= 100; }
 
+    /** Storm Dash (full set): in the air, 30 Charge, once every 60 ticks. */
+    public static boolean dashAllowed(int charge, long now, long lastDash, boolean onGround) {
+        return !onGround && charge >= DASH_COST && now - lastDash >= DASH_COOLDOWN_TICKS;
+    }
+    public static final double DASH_SPEED = 1.6;
+    public static final int GUARD_RANGE = 16;
+
     private StormRules() {}
 }

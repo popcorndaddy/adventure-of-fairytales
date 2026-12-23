@@ -58,6 +58,7 @@ public final class ClientSetup {
 
     public static void init(FMLClientSetupEvent e) {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new StormClientEffects());
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new StormDashInput());
         e.enqueueWork(() -> {
             ItemProperties.register(MysticalBees.TEMPEST_SPEAR.get(), new ResourceLocation("throwing"),
                     (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);

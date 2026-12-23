@@ -1513,6 +1513,37 @@ public final class SelfTest {
             fp.setItemSlot(EquipmentSlot.FEET, new ItemStack(MysticalBees.STORMFORGED_BOOTS.get()));
             check(StormArmor.fullSet(fp), "Full Stormforged set is recognised", "not recognised");
 
+            // full set: lightning does no harm
+            var hitByBolt = new net.minecraftforge.event.entity.living.LivingAttackEvent(fp, level.damageSources().lightningBolt(), 5);
+            MinecraftForge.EVENT_BUS.post(hitByBolt);
+            check(hitByBolt.isCanceled(), "Lightning does the full Stormforged set no harm", "it would hurt");
+
+            // Storm Dash: 30 Charge in the air, then a 3-second cooldown
+            setCharge.accept(60);
+            fp.getPersistentData().remove("mysticalbees_dash");
+            fp.setOnGround(false); fp.setDeltaMovement(Vec3.ZERO); fp.setYRot(-90);
+            com.aof.mysticalbees.storm.StormSet.dash(fp);
+            check(charge.getAsInt() == 30 && fp.getDeltaMovement().horizontalDistance() > 1.0, "Storm Dash throws you forward for 30 Charge",
+                    "Charge " + charge.getAsInt() + ", speed " + fp.getDeltaMovement().horizontalDistance());
+            com.aof.mysticalbees.storm.StormSet.dash(fp);
+            check(charge.getAsInt() == 30, "Storm Dash waits out its cooldown", "dashed again");
+            fp.setDeltaMovement(Vec3.ZERO); fp.setOnGround(true);
+            setCharge.accept(0);
+
+            // storm guard: a Thunder Bee nearby strikes what hurts you
+            var guard = com.aof.mysticalbees.species.SpeciesItems.THUNDER_BEE.get().create(level);
+            if (guard != null) {
+                guard.moveTo(base.x - 1.5, base.y + 2, base.z + 2, 0, 0);
+                guard.setNoAi(true);
+                level.addFreshEntity(guard);
+                spawned.add(guard);
+                fp.getPersistentData().remove("mysticalbees_bee_guard");
+                heal(mobs);
+                MinecraftForge.EVENT_BUS.post(new LivingHurtEvent(fp, level.damageSources().mobAttack(first), 1));
+                check(first.getHealth() < 500, "A Thunder Bee nearby strikes the mob that hurt a full-set wearer", "the mob was not struck");
+                guard.discard();
+            } else bad("A Thunder Bee can be made for the storm guard test");
+
             // built-in enchantments and armour resistances
             ItemStack helm = MysticalBees.STORMFORGED_HELMET.get().getDefaultInstance();
             check(helm.getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.ALL_DAMAGE_PROTECTION) == 5
@@ -1551,6 +1582,8 @@ public final class SelfTest {
         fp.getPersistentData().remove("mysticalbees_weapon_cd");
         fp.getPersistentData().remove("mysticalbees_armor_cd");
         fp.getPersistentData().remove("mysticalbees_slam_cd");
+        fp.getPersistentData().remove("mysticalbees_dash");
+        fp.getPersistentData().remove("mysticalbees_bee_guard");
     }
 
     /** Productive Bees calls, kept apart so this class loads without it. */
