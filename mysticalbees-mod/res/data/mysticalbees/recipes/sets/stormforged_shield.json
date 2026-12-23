@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "IRI",
+    "IWI",
     "III",
     " I "
   ],
@@ -9,8 +9,8 @@
     "I": {
       "item": "mysticalbees:stormforged_ingot"
     },
-    "R": {
-      "item": "minecraft:blaze_rod"
+    "W": {
+      "item": "mysticalbees:wardweave"
     }
   },
   "result": {

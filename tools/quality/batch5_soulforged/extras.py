@@ -17,7 +17,7 @@ def bow_frame(name):
 
 def bow_pull(i):
     """The pulled string sits further back; recolour Stormforged's pulling frame and turn its string to soul light."""
-    im = Image.open(T + 'stormforged_bow_pulling_%d.png' % i).convert('RGBA').crop((0, 0, 32, 32)); px = im.load()
+    im = Image.open(conv.src('stormforged_bow_pulling_%d.png' % i)).convert('RGBA').crop((0, 0, 32, 32)); px = im.load()
     rows = []
     for y in range(32):
         r = ''

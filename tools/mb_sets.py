@@ -35,16 +35,16 @@ SETS = {
 
 ARMOUR = {"helmet": ["III", "I I"], "chestplate": ["I I", "III", "III"], "leggings": ["III", "I I", "I I"], "boots": ["I I", "I I"]}
 
-# gear id: (set, pattern) ; R is the set's handle (blaze rod or bone), S is string
+# gear id: (set, pattern) ; R is the set's handle (blaze rod or bone), S is string, W is Wardweave (owner, 23 Dec: "Use them both")
 WEAPONS = {
     "thunderstrike_hammer": ("stormforged", ["III", " R ", " R "]),
     "tempest_spear": ("stormforged", ["  I", " R ", "R  "]),
     "stormcaller_staff": ("stormforged", [" I ", " R ", " R "]),
-    "stormforged_shield": ("stormforged", ["IRI", "III", " I "]),
+    "stormforged_shield": ("stormforged", ["IWI", "III", " I "]),
     "soul_scythe": ("soulforged", ["II ", "  R", " R "]),
     "gravecaller_staff": ("soulforged", [" I ", " R ", " R "]),
     "wailing_bow": ("soulforged", [" IS", "R S", " IS"]),
-    "bone_ward": ("soulforged", ["IRI", "III", " I "]),
+    "bone_ward": ("soulforged", ["IWI", "III", " I "]),
 }
 
 written = []
@@ -66,6 +66,7 @@ for s, (family, hybrid, rare, handle) in SETS.items():
         key = {"I": {"item": ingot}}
         if "R" in "".join(pat): key["R"] = {"item": handle}
         if "S" in "".join(pat): key["S"] = {"item": "minecraft:string"}
+        if "W" in "".join(pat): key["W"] = {"item": "mysticalbees:wardweave"}
         W(out, {"type": "minecraft:crafting_shaped", "pattern": pat, "key": key, "result": {"item": f"mysticalbees:{gid}"}})
         written.append(gid)
 
@@ -76,6 +77,8 @@ lang.update({
     "item.mysticalbees.stormforged_ingot": "Stormforged Ingot",
     "tooltip.mysticalbees.stormforged_ingot": "Made on the Infusion Altar. Crafts Stormforged armour and weapons.",
     "item.mysticalbees.soulforged_ingot": "Soulforged Ingot",
+    "tooltip.mysticalbees.wardweave": "Used in the Stormforged Bulwark and the Soulforged Bone Ward.",
+    "tooltip.mysticalbees.crown_sigil": "The middle item of the Hive Altar core.",
     "tooltip.mysticalbees.soulforged_ingot": "Made on the Infusion Altar. Crafts Soulforged armour and weapons.",
 })
 lp.write_text(json.dumps(lang, indent=2, ensure_ascii=False) + "\n")

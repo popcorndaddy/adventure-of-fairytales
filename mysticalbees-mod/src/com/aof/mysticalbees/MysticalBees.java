@@ -97,7 +97,7 @@ public class MysticalBees {
     public static final RegistryObject<Item> WARD_RESIN = simple("ward_resin", Rarity.UNCOMMON);
     public static final RegistryObject<Item> ROYAL_RESIN = simple("royal_resin", Rarity.RARE);
 
-    // Stormforged parts (Wardweave and the Crown Sigil wait on the owner: their only use was the retired plating chain).
+    // Stormforged parts (Wardweave goes into both set shields, the Crown Sigil into the Hive Altar core: owner, 23 Dec).
     public static final RegistryObject<Item> WARDWEAVE = simple("wardweave", Rarity.RARE);
     public static final RegistryObject<Item> ROYAL_SEAL = simple("royal_seal", Rarity.RARE);
     public static final RegistryObject<Item> CROWN_SIGIL = simple("crown_sigil", Rarity.EPIC);
