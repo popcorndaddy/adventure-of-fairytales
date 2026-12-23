@@ -138,10 +138,6 @@ public final class Registry {
                     .sized(0.8f, 0.3f).fireImmune().clientTrackingRange(10).updateInterval(Integer.MAX_VALUE).build("chest_filter"));
     public static final RegistryObject<Item> ITEM_FILTER = ITEMS.register("item_filter", () -> new Item(new Item.Properties()));
     /** Owner, 20 Dec: takes from behind, gives in front, one item a swing, no power needed; look v4 approved. */
-    public static final RegistryObject<Block> TRANSFER_ARM = block("transfer_arm", () -> new com.aof.industry.arm.TransferArmBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0f, 6.0f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion()));
-    public static final RegistryObject<BlockEntityType<com.aof.industry.arm.TransferArmBlockEntity>> TRANSFER_ARM_BE = BLOCK_ENTITIES.register("transfer_arm",
-            () -> BlockEntityType.Builder.of(com.aof.industry.arm.TransferArmBlockEntity::new, TRANSFER_ARM.get()).build(null));
     /** Owner, 20 Dec: 3 long, 2 tall, 1 deep, placed whole; its storage joins by touching (the Sophisticated Storage route). */
     public static final RegistryObject<Block> ASSEMBLER = block("assembler", () -> new com.aof.industry.assembler.AssemblerBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3.5f, 8.0f).sound(SoundType.STONE).requiresCorrectToolForDrops().noOcclusion()));

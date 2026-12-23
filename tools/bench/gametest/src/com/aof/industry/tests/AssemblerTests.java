@@ -128,13 +128,21 @@ public final class AssemblerTests {
         });
     }
 
+    /** Walkthrough, 23 Dec: a machine nowhere near the Assembler's storage joins by itself when it's within 24 blocks. */
+    @InGame(ticks = 20, batch = "machines")
+    public static void aMachineNearbyJoinsByItself(GameTestHelper h) {
+        var a = place(h); BlockPos far = new BlockPos(6, 1, 6);
+        h.setBlock(far, Blocks.FURNACE);
+        h.runAfterDelay(2, () -> { is(a.storage().machines().stream().anyMatch(m -> m.pos().equals(h.absolutePos(far))), "the furnace 4 blocks off should join: " + a.storage().machines()); h.succeed(); });
+    }
+
     @InGame(ticks = 640, batch = "machines")
     public static void aTouchingFurnaceSmeltsForTheChain(GameTestHelper h) {
         var a = place(h);
         var c = chest(h, FRONT, new ItemStack(Items.RAW_IRON, 1), new ItemStack(Items.COAL, 1));
         h.setBlock(new BlockPos(1, 1, 1), Blocks.FURNACE);                   // touching the chest, not the Assembler
         h.runAfterDelay(2, () -> {
-            is(a.storage().machines().size() == 1, "the furnace joins: " + a.storage().machines());
+            is(a.storage().machines().stream().anyMatch(m -> m.pos().equals(h.absolutePos(new BlockPos(1, 1, 1)))), "the furnace joins: " + a.storage().machines());
             is(a.request(Items.IRON_NUGGET, 9, h.makeMockPlayer()), "nuggets can be planned through the furnace");
         });
         h.runAfterDelay(30, () -> is(a.state() == AssemblerBlockEntity.State.MACHINE, "smelting first: " + a.state() + " " + a.missing()));

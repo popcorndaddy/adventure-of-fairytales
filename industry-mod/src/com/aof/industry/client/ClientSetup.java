@@ -34,7 +34,6 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(Registry.ITEM_PIPE_BE.get(), ItemPipeRenderer::new);
             e.registerBlockEntityRenderer(Registry.BELT_POST_BE.get(), BeltRenderer.Post::new);
             e.registerBlockEntityRenderer(Registry.CONVEYOR_BE.get(), ConveyorRenderer::new);
-            e.registerBlockEntityRenderer(Registry.TRANSFER_ARM_BE.get(), TransferArmRenderer::new);
             e.registerBlockEntityRenderer(Registry.ASSEMBLER_BE.get(), AssemblerRenderer::new);
             e.registerBlockEntityRenderer(Registry.SORTING_STATION_BE.get(), SortingStationRenderer::new);
             e.registerBlockEntityRenderer(Registry.RECLAIMER_BE.get(), ReclaimerRenderer::new);
@@ -68,8 +67,7 @@ public final class ClientSetup {
             for (var m : new net.minecraft.resources.ResourceLocation[]{BeltRenderer.BRACKET, BeltRenderer.FORK_BAR, BeltRenderer.FORK_ARM, BeltRenderer.FORK_ARM_TALL}) e.register(m);
             for (var m : OreRenderers.MODELS) e.register(m);
             e.register(MachineRenderers.SMELTER_GEAR);
-            e.register(FilterRenderer.GATE); e.register(FilterRenderer.GRATE);
-            for (var m : TransferArmRenderer.MODELS) e.register(m);
+            e.register(FilterRenderer.GRATE);
             e.register(AttunerRenderer.RING); e.register(AttunerRenderer.CRYSTAL);
             e.register(RuneRenderers.RING); e.register(RuneRenderers.RING_LIT);
             for (var m : CoreRenderers.RINGS) e.register(m);

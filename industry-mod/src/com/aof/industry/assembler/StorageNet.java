@@ -34,7 +34,7 @@ import java.util.function.Predicate;
  * the Assembler joins, and the connection spreads block to block through touching storage and Storage Bridges, within
  * {@link ServerConfig#ASSEMBLER_RANGE} blocks of it. What counts as storage is the block tag {@code aof_industry:assembler_storage}
  * (chests, barrels, shulker boxes, our crates, other mods' storage), so pack makers can add or take away blocks; machines are
- * never read as storage; the ones the Assembler knows ({@link MachineKinds}) are noted as machines.
+ * never read as storage. Machines the Assembler knows ({@link MachineKinds}) join by themselves within 24 blocks (walkthrough, 23 Dec).
  */
 public final class StorageNet {
     public static final TagKey<Block> STORAGE = TagKey.create(Registries.BLOCK, new ResourceLocation(Industry.MODID, "assembler_storage"));
@@ -54,7 +54,7 @@ public final class StorageNet {
     private com.aof.industry.runecore.CoreStore coreStore() { var c = core(); return c == null ? null : c.storeNow(); }
 
     public List<BlockPos> blocks() { return Collections.unmodifiableList(blocks); }
-    /** Machines touching the Assembler, its storage or a bridge (they join, but the connection doesn't pass through them). */
+    /** Machines the Assembler can use: touching it, its storage or a bridge, and any within range. */
     public List<MachineBook.Machine> machines() { return Collections.unmodifiableList(machines); }
     public int size() { return stores.size() + (core() == null ? 0 : core().joined().size() + 1); }
 
@@ -94,9 +94,30 @@ public final class StorageNet {
             for (int i = 0; i < blocks.size(); i++) if (!theirs.contains(blocks.get(i))) { b2.add(blocks.get(i)); s2.add(stores.get(i)); }
             Set<BlockPos> have = new HashSet<>(); for (var m : machines) have.add(m.pos());
             for (var m : core.machines()) if (machines.size() < 128 && have.add(m.pos())) machines.add(m);
+            nearby(level, controller, machines);
             return new StorageNet(b2, s2, machines, core);
         }
+        nearby(level, controller, machines);
         return new StorageNet(blocks, stores, machines, null);
+    }
+    /** Walkthrough, 23 Dec: every machine the Assembler can work with within {@link ServerConfig#ASSEMBLER_MACHINES} blocks each way
+     *  joins by itself, ours and other mods' alike (no wrench linking). Read from the loaded chunks' block entities, nearest first. */
+    private static void nearby(Level level, BlockPos at, List<MachineBook.Machine> machines) {
+        int r = ServerConfig.ASSEMBLER_MACHINES.get();
+        Set<BlockPos> have = new HashSet<>(); for (var m : machines) have.add(m.pos());
+        List<MachineBook.Machine> found = new ArrayList<>();
+        for (int cx = (at.getX() - r) >> 4; cx <= (at.getX() + r) >> 4; cx++)
+            for (int cz = (at.getZ() - r) >> 4; cz <= (at.getZ() + r) >> 4; cz++) {
+                if (!level.hasChunk(cx, cz)) continue;
+                for (BlockEntity be : level.getChunk(cx, cz).getBlockEntities().values()) {
+                    BlockPos p = be.getBlockPos();
+                    if (!near(p, at, r) || have.contains(p)) continue;
+                    MachineKinds.Kind k = MachineKinds.of(level, p, be.getBlockState());
+                    if (k != null) { found.add(new MachineBook.Machine(p.immutable(), k)); have.add(p); }
+                }
+            }
+        found.sort(java.util.Comparator.comparingDouble(m -> m.pos().distSqr(at)));
+        for (var m : found) { if (machines.size() >= 128) break; machines.add(m); }
     }
     private static boolean near(BlockPos a, BlockPos b, int r) {
         return Math.abs(a.getX() - b.getX()) <= r && Math.abs(a.getY() - b.getY()) <= r && Math.abs(a.getZ() - b.getZ()) <= r;

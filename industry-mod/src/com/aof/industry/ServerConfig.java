@@ -47,7 +47,7 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.IntValue PIPE_LENGTH;
     public static final ForgeConfigSpec.BooleanValue CONVEYOR_RIDERS;
     public static final ForgeConfigSpec.DoubleValue STILL_WATER;
-    public static final ForgeConfigSpec.IntValue ASSEMBLER_RANGE, ASSEMBLER_SAVED;
+    public static final ForgeConfigSpec.IntValue ASSEMBLER_RANGE, ASSEMBLER_SAVED, ASSEMBLER_MACHINES;
     public static final ForgeConfigSpec.IntValue SORTER_PACE, SORTER_LOT, SORTER_REACH;
     public static final ForgeConfigSpec.DoubleValue RECLAIM_SHARE, RECLAIM_XP, RECLAIM_WORN;
     public static final ForgeConfigSpec.BooleanValue VAT_MIXING, VAT_COOKING, VAT_BREWING, VAT_DYEING, VAT_DROP_IN;
@@ -58,6 +58,8 @@ public final class ServerConfig {
         b.push("assembler");
         ASSEMBLER_RANGE = b.comment("How far (in blocks, each way) the Assembler's storage can reach through touching storage and Storage Bridges.")
                 .defineInRange("storageRange", 16, 1, 64);
+        ASSEMBLER_MACHINES = b.comment("How far (in blocks, each way) the Assembler finds machines to use by itself, ours and other mods'. It only uses a machine while it's idle.")
+                .defineInRange("machineRange", 24, 1, 64);
         ASSEMBLER_SAVED = b.comment("How many recipes each Assembler can save.")
                 .defineInRange("savedRecipes", 20, 0, 64);
         b.pop();

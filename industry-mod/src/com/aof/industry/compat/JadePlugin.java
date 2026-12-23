@@ -11,7 +11,7 @@ import snownee.jade.api.IWailaPlugin;
 import snownee.jade.api.WailaPlugin;
 import snownee.jade.api.config.IPluginConfig;
 
-/** Jade (only loaded when Jade is): the fuel reading on machines, and the filters on belts, pipes and arms. */
+/** Jade (only loaded when Jade is): the fuel reading on machines, and the filters on pipes and chests. */
 @WailaPlugin
 public final class JadePlugin implements IWailaPlugin {
     @Override public void register(snownee.jade.api.IWailaCommonRegistration r) {
@@ -21,10 +21,8 @@ public final class JadePlugin implements IWailaPlugin {
         r.registerBlockDataProvider(Quarry.INSTANCE, com.aof.industry.quarry.QuarryControllerBlockEntity.class);
     }
     @Override public void registerClient(IWailaClientRegistration r) {
-        r.registerBlockComponent(Filters.INSTANCE, com.aof.industry.conveyor.ConveyorBlock.class);
         r.registerEntityComponent(ChestFilters.INSTANCE, com.aof.industry.filter.ChestFilter.class);
         r.registerBlockComponent(Filters.INSTANCE, com.aof.industry.pipe.ItemPipeBlock.class);
-        r.registerBlockComponent(Filters.INSTANCE, com.aof.industry.arm.TransferArmBlock.class);
         r.registerBlockComponent(Power.INSTANCE, com.aof.industry.machine.MachineBlock.class);
         r.registerBlockComponent(Power.INSTANCE, com.aof.industry.engine.EmberEngineBlock.class);
         r.registerBlockComponent(Tanks.INSTANCE, com.aof.industry.tank.TankBlock.class);
@@ -97,9 +95,7 @@ public final class JadePlugin implements IWailaPlugin {
         INSTANCE;
         @Override public void appendTooltip(ITooltip t, BlockAccessor a, IPluginConfig c) {
             com.aof.industry.filter.ItemFilter f = null;
-            if (a.getBlockEntity() instanceof com.aof.industry.conveyor.ConveyorBlockEntity b) f = b.filter();
-            else if (a.getBlockEntity() instanceof com.aof.industry.arm.TransferArmBlockEntity arm) f = arm.filter();
-            else if (a.getBlockEntity() instanceof com.aof.industry.pipe.ItemPipeBlockEntity p) {
+            if (a.getBlockEntity() instanceof com.aof.industry.pipe.ItemPipeBlockEntity p) {
                 var d = com.aof.industry.pipe.ItemPipeBlock.nearestEnd(a.getBlockState(), a.getPosition(), a.getHitResult().getLocation());
                 if (d != null) f = p.filter(d);
             }
