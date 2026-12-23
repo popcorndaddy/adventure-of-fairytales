@@ -1,5 +1,5 @@
 {
-	"name": "Stormforged",
+	"name": "Stormforged and Soulforged",
 	"icon": "mysticalbees:stormforged_chestplate",
 	"category": "patchouli:gear",
 	"sortnum": 5,
@@ -7,33 +7,44 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "The strongest gear in the pack, made with Mystical Bees materials: Stormforged armor, sword and longbow."
+			"text": "The strongest gear in the pack, made with Mystical Bees materials. Each set starts with its own ingot from the Infusion Altar, then everything is crafted like normal armor and tools."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Each piece is an upgrade to Awakened Supremium, made at a Smithing Table with a $(l:gear/stormforged#storm_core)Storm Core$(/l) and its own $(l:gear/stormforged#stormforged_helmet_plating)Plating$(/l). Enchantments and augments carry over.$(br2)$(li)Wear the full set and any hostile mob that hurts you is struck by lightning, which jumps to others nearby."
-		},
-		{
-			"type": "patchouli:text",
-			"text": "$(li)The sword's hits chain lightning to nearby hostiles. So do $(l:gear/stormforged#stormcharged_arrow)Stormcharged Arrows$(/l) fired from the longbow.$(li)The lightning never touches players, pets or villagers."
+			"text": "$(li)$(bold)Stormforged$(): hits, blocks and rain fill your Charge. Spend it on the hammer's slam, the spear's lightning, the staff's chain lightning and Storm Dash.$(li)$(bold)Soulforged$(): kills fill your Souls. They come back as ghost bees, and the full set survives one killing blow every 5 minutes.$(li)The lightning, wisps and ghost bees never touch players, pets or villagers."
 		},
 		{
 			"type": "patchouli:spotlight",
-			"item": "mysticalbees:storm_core",
-			"text": "Made on the Infusion Altar. One for each piece you upgrade.",
+			"item": "mysticalbees:stormforged_ingot",
+			"text": "Netherite, Insanium, Storm Essence, Stormbloom Essence and Charged Pollen on the Infusion Altar.",
 			"link_recipe": true,
-			"anchor": "storm_core"
+			"anchor": "stormforged_ingot"
 		},
 		{
 			"type": "patchouli:spotlight",
-			"item": "mysticalbees:stormforged_helmet_plating,mysticalbees:stormforged_chestplate_plating,mysticalbees:stormforged_leggings_plating,mysticalbees:stormforged_boots_plating,mysticalbees:stormforged_sword_plating,mysticalbees:stormforged_bow_plating",
-			"text": "Plates and Wardweave, shaped to each piece.",
+			"item": "mysticalbees:soulforged_ingot",
+			"text": "Netherite, Insanium, Duskshade Essence, Ectoplasm and Soul Wax on the Infusion Altar.",
 			"link_recipe": true,
-			"anchor": "stormforged_helmet_plating"
+			"anchor": "soulforged_ingot"
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "mysticalbees:thunderstrike_hammer,mysticalbees:tempest_spear,mysticalbees:stormcaller_staff,mysticalbees:stormforged_shield",
+			"text": "The Stormforged weapons: Thunderstrike Hammer, Tempest Spear, Stormcaller Staff and the Bulwark.",
+			"link_recipe": true,
+			"anchor": "storm_weapons"
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "mysticalbees:soul_scythe,mysticalbees:gravecaller_staff,mysticalbees:wailing_bow,mysticalbees:bone_ward",
+			"text": "The Soulforged weapons: Soul Scythe, Gravecaller Staff, Wailing Bow and Bone Ward.",
+			"link_recipe": true,
+			"anchor": "soul_weapons"
 		},
 		{
 			"type": "patchouli:crafting",
 			"recipe": "mysticalbees:stormcharged_arrow",
+			"text": "Fired from any bow, its lightning jumps to 2 more hostile mobs.",
 			"anchor": "stormcharged_arrow"
 		},
 		{
@@ -45,12 +56,23 @@
 		}
 	],
 	"extra_recipe_mappings": {
-		"mysticalbees:storm_core": 0,
+		"mysticalbees:stormforged_ingot": 0,
+		"mysticalbees:soulforged_ingot": 0,
 		"mysticalbees:stormforged_helmet": 0,
 		"mysticalbees:stormforged_chestplate": 0,
 		"mysticalbees:stormforged_leggings": 0,
 		"mysticalbees:stormforged_boots": 0,
-		"mysticalbees:stormforged_sword": 0,
-		"mysticalbees:stormforged_bow": 0
+		"mysticalbees:soulforged_helmet": 0,
+		"mysticalbees:soulforged_chestplate": 0,
+		"mysticalbees:soulforged_leggings": 0,
+		"mysticalbees:soulforged_boots": 0,
+		"mysticalbees:thunderstrike_hammer": 0,
+		"mysticalbees:tempest_spear": 0,
+		"mysticalbees:stormcaller_staff": 0,
+		"mysticalbees:stormforged_shield": 0,
+		"mysticalbees:soul_scythe": 0,
+		"mysticalbees:gravecaller_staff": 0,
+		"mysticalbees:wailing_bow": 0,
+		"mysticalbees:bone_ward": 0
 	}
 }

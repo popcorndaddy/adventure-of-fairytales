@@ -1,0 +1,38 @@
+{
+ "name": "The Soulforged Ingot",
+ "icon": "mysticalbees:soulforged_ingot",
+ "category": "mysticalbees:soulforged",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Soulforged Ingot",
+   "center": "minecraft:netherite_ingot",
+   "output": "mysticalbees:soulforged_ingot",
+   "text": "Made on the $(item)Infusion Altar$(). A full set of armor takes $(bold)24$().",
+   "i1": "mysticalagradditions:insanium_ingot",
+   "i2": "mysticalagriculture:duskshade_essence",
+   "i3": "mysticalbees:ectoplasm",
+   "i4": "mysticalbees:soul_wax",
+   "i5": "mysticalagradditions:insanium_ingot",
+   "i6": "mysticalagriculture:duskshade_essence",
+   "i7": "mysticalbees:ectoplasm",
+   "i8": "mysticalbees:soul_wax"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Every Soulforged piece is crafted from these ingots like normal armor and tools. The weapons use $(item)Bones$() for handles.$(br2)Duskshade Essence comes from the Duskshade cultivar, Ectoplasm from a haunted hive and Soul Wax from the Soul Bee's combs.",
+   "title": "Then Craft"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/soulforged_helmet",
+   "recipe2": "mysticalbees:sets/soulforged_chestplate"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/soulforged_leggings",
+   "recipe2": "mysticalbees:sets/soulforged_boots"
+  }
+ ]
+}

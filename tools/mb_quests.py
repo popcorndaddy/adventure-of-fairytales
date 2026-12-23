@@ -52,29 +52,29 @@ QUESTS = [
   "Plant Stormbloom and Wardlace side by side and keep both Thriving. A bee that visits one, then the other, can drop a Crownflower seed between them.",
   ("minecraft:gold_block", 2), 400),
  ("Sovereign Pollen", MB+"sovereign_pollen", [(MB+"sovereign_pollen", 1)],
-  "Thriving Crownflower crops can drop Sovereign Pollen at harvest. You need it for the Storm Core.",
+  "Thriving Crownflower crops can drop Sovereign Pollen at harvest. It goes into Crownflower Seeds and helps cross more Crownflower.",
   (MA+"tertium_essence", 16), 500),
  ("The Crown Bee", MB+"royal_resin", [(MB+"royal_resin", 2)],
   "Breed a Storm Bee with a Ward Bee and give it a Crownflower Flower. Its combs spin into Royal Resin.",
   ("minecraft:diamond", 4), 500),
- ("Plate and Weave", MB+"stormforged_plate", [(MB+"stormforged_plate", 2), (MB+"wardweave", 2)],
-  "Plates from Storm Resin and Insanium, Wardweave from Ward Resin and Nursery Wax. Every Plating needs both.",
+ ("Storm Ingredients", MB+"charged_pollen", [(MB+"storm_essence", 2), (MB+"charged_pollen", 2)],
+  "Storm Essence comes from Thunder Bees' combs, Charged Pollen from Thriving Stormbloom crops. With Stormbloom Essence and Insanium Ingots they make the Stormforged Ingot.",
   (MA+"imperium_essence", 8), 600),
  ("Seal and Sigil", MB+"crown_sigil", [(MB+"royal_seal", 1), (MB+"crown_sigil", 1)],
-  "Press Royal Resin into a Royal Seal, then bind two seals into a Crown Sigil.",
+  "Press Royal Resin into a Royal Seal, then bind two seals into a Crown Sigil, the middle of the Hive Altar core.",
   ("minecraft:emerald_block", 2), 700),
- ("The Storm Core", MB+"storm_core", [(MB+"storm_core", 1)],
-  "The Crown Sigil on the Infusion Altar, ringed by a Nether Star, an Echo Shard, Dragon's Breath and more. One for each piece you upgrade.",
-  ("minecraft:nether_star", 1), 800),
+ ("The Stormforged Ingot", MB+"stormforged_ingot", [(MB+"stormforged_ingot", 1)],
+  "A Netherite Ingot on the Infusion Altar, ringed by 2 Insanium Ingots, 2 Storm Essence, 2 Stormbloom Essence and 2 Charged Pollen. A full set of armor takes 24.",
+  ("minecraft:netherite_scrap", 2), 800),
  ("Stormcharged Arrows", MB+"stormcharged_arrow", [(MB+"stormcharged_arrow", 16)],
-  "An arrow and a Storm Charge make one. Fired from the Stormforged Longbow, they chain lightning between enemies.",
+  "An arrow and a Storm Charge make one. Fired from any bow, their lightning jumps to 2 more hostile mobs.",
   ("minecraft:spectral_arrow", 16), 800),
  ("Stormforged", MB+"stormforged_chestplate", [(MB+"stormforged_chestplate", 1)],
-  "A Storm Core, a piece of Awakened Supremium gear and its Plating, at a Smithing Table. It keeps its enchantments and augments. Wear the full set and lightning answers every hostile that hurts you.",
-  (MB+"storm_core", 1), 1500),
+  "Eight Stormforged Ingots make the chestplate, crafted like any chestplate. Hits, blocks and rain fill your Charge; wear the full set to Storm Dash through the air and shrug off lightning.",
+  (MB+"stormforged_ingot", 2), 1500),
 ]
 out = ['{', '\tdefault_hide_dependency_lines: false', '\tdefault_quest_shape: ""', f'\tfilename: "{FN}"',
-       '\tgroup: "0367FDC07E543102"', f'\ticon: "{MB}stormforged_sword"', f'\tid: "{nid()}"', '\torder_index: 9',
+       '\tgroup: "0367FDC07E543102"', f'\ticon: "{MB}thunderstrike_hammer"', f'\tid: "{nid()}"', '\torder_index: 9',
        '\tquest_links: [ ]', '\tquests: [']
 prev = None
 first = None
@@ -253,6 +253,32 @@ out += item_quest("Beeswax", "Four Productive Bees wax make a block of Smooth Be
 out += item_quest("Light Without Fire", "String on a lump of Glow Wax makes a candle that comes lit, never burns and keeps glowing "
                   "underwater. A bare hand turns it off and on.", MB + "glow_wax_candle", MB + "glow_wax_candle", 1,
                   "productivebees:honey_treat", 4, 100, 10.5, -7.5)
+# Phase 5 (23 Dec 2026), drawn after phase 4's ids: the Stormforged weapons below the end of the main line, and the
+# Soulforged line beneath them.
+def qid_of(lines): return next(l.split('"')[1] for l in lines if l.startswith('\t\t\tid: '))
+storm_end = prev
+xe = 2.0 * (len(LIVE) - 1)
+for k, (title, desc, item, xp) in enumerate([
+        ("Thunderstrike Hammer", "Three Stormforged Ingots on two Blaze Rods. A full swing chains lightning to 3 more mobs; at full Charge, crouch and strike the ground to slam everything within 5 blocks.", "thunderstrike_hammer", 600),
+        ("Tempest Spear", "Throw it like a trident and it always comes back. At full Charge it calls lightning where it lands.", "tempest_spear", 600),
+        ("Stormcaller Staff", "Right-click to spend 50 Charge on chain lightning. With Iron's Spells it counts as a lightning staff.", "stormcaller_staff", 600),
+        ("The Bulwark", "Five Stormforged Ingots around a Wardweave. Every block adds Charge, and a block at full Charge throws attackers back.", "stormforged_shield", 500)]):
+    out += item_quest(title, desc, MB + item, MB + item, 1, MB + "storm_essence", 4, xp, xe - 3.0 + 1.5 * k, 1.5, storm_end)
+ing = item_quest("The Soulforged Ingot", "A Netherite Ingot on the Infusion Altar, ringed by 2 Insanium Ingots, 2 Duskshade Essence, 2 Ectoplasm and 2 Soul Wax.",
+                 MB + "soulforged_ingot", MB + "soulforged_ingot", 1, MA + "soulium_dust", 16, 800, xe - 4.5, 3.0)
+out += ing
+soul_ing = qid_of(ing)
+chest = item_quest("Soulforged", "Kills fill your Souls; when they are full, ghost bees fight beside you. Wear the full set and once every 5 minutes "
+                   "a killing blow leaves you at 4 hearts instead.", MB + "soulforged_chestplate", MB + "soulforged_chestplate", 1,
+                   MB + "soulforged_ingot", 2, 1500, xe - 3.0, 3.0, soul_ing)
+out += chest
+soul_set = qid_of(chest)
+for k, (title, desc, item) in enumerate([
+        ("Soul Scythe", "A full swing cuts every hostile in front of you and heals you for each one. Its kills give 2 Souls.", "soul_scythe"),
+        ("Gravecaller Staff", "Right-click to turn every 5 Souls into a ghost bee, up to 3. With Iron's Spells it counts as a blood staff.", "gravecaller_staff"),
+        ("Wailing Bow", "Arrows that hit leave a soul wisp that hunts the nearest hostile mob.", "wailing_bow"),
+        ("Bone Ward", "Five Soulforged Ingots around a Wardweave. Each blocked hit gives a Soul.", "bone_ward")]):
+    out += item_quest(title, desc, MB + item, MB + item, 1, MB + "ectoplasm", 4, 600, xe - 1.5 + 1.5 * k, 3.0, soul_set)
 out += ['\t]', '\tsubtitle: ["Mystical Bees, from the first pollen to the storm."]', '\ttitle: "Storm and Pollen"', '}']
 open(os.path.join(CH, FN + '.snbt'), 'w').write('\n'.join(out) + '\n')
-print(len(LIVE) + 19, 'quests ->', FN)
+print(len(LIVE) + 29, 'quests ->', FN)

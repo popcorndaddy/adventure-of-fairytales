@@ -29,10 +29,6 @@ def craft(r, t=None, r2=None, title=None):
     if t: p["text"] = t
     if title: p["title"] = title
     return p
-def smith(r, t=None):
-    p = {"type": "patchouli:smithing", "recipe": "mysticalbees:smithing/" + r}
-    if t: p["text"] = t
-    return p
 def infusion(header, center, ring, output, t=""):
     p = {"type": "mysticalbees:infusion", "header": header, "center": center, "output": output, "text": t}
     for i, it in enumerate(ring): p[f"i{i+1}"] = it
@@ -64,9 +60,10 @@ cat("cross", "Garden Posts and Crossing", "Charms that help the crops around the
 cat("cultivars", "Cultivars", "New crops, their bees, and what their combs give.", MA + "stormbloom_seeds", 4)
 cat("bees", "New Bees", "Every bee this mod adds and how to breed it.", 'productivebees:spawn_egg_configurable_bee{EntityTag:{type:"mysticalbees:stormbloom"}}', 5)
 cat("combos", "Rare Combinations", "Bees kept together in the right way bring home things no bee makes alone.", MB + "mister", 6)
-cat("stormforged", "Stormforged", "The end goal: building and using the Stormforged gear.", MB + "stormforged_chestplate", 7)
-cat("decor", "Beeswax and Lights", "Building blocks made from wax, wax candles and the Moonpetal Lantern.", MB + "carved_beeswax", 8)
-cat("reference", "Reference", "Numbers, settings and the self-test command.", "minecraft:writable_book", 9)
+cat("stormforged", "Stormforged", "Lightning gear built around Charge: armor, hammer, spear, staff and shield.", MB + "stormforged_chestplate", 7)
+cat("soulforged", "Soulforged", "Necromancy gear built around Souls: armor, scythe, staff, bow and shield.", MB + "soulforged_chestplate", 8)
+cat("decor", "Beeswax and Lights", "Building blocks made from wax, wax candles and the Moonpetal Lantern.", MB + "carved_beeswax", 9)
+cat("reference", "Reference", "Numbers, settings and the self-test command.", "minecraft:writable_book", 10)
 
 # ---------------------------------------------------------------- Getting Started
 entry("start", "welcome", "Welcome", MB + "bloom_pollen", 0, [
@@ -74,19 +71,19 @@ entry("start", "welcome", "Welcome", MB + "bloom_pollen", 0, [
          "Bees now fly out to your Mystical Agriculture crops and pollinate them. A pollinated crop gives a little "
          "extra when you harvest it, and some combinations give brand new materials.", "Bees + Crops"),
     text("Those materials unlock four new crops, called $(item)cultivars$(), each with its own bee.$(br2)"
-         "The cultivar bees make resins, and the resins build the strongest gear in the pack: the "
-         "$(item)Stormforged$() armor, sword and longbow.$(br2)The next entry shows the whole path on one page."),
+         "Their essences, pollens and waxes go into the strongest gear in the pack: the "
+         "$(item)Stormforged$() and $(item)Soulforged$() sets.$(br2)The next entry shows the whole path on one page."),
 ], priority=True)
 
-entry("start", "roadmap", "Your Road Ahead", MB + "stormforged_sword", 1, [
+entry("start", "roadmap", "Your Road Ahead", MB + "thunderstrike_hammer", 1, [
     text("$(li)$(bold)1.$() Let regular bees work $(item)Inferium$() crops to get $(item)Bloom Pollen$()."
          "$(li)$(bold)2.$() Infuse Bloom Pollen into $(item)Honeybloom Seeds$()."
          "$(li)$(bold)3.$() Plant Thriving Iron next to Obsidian, and Air next to Redstone, to " + L("cross/crossing", "cross") + " them into "
          "$(item)Wardlace$() and $(item)Stormbloom$().", "The Short Version"),
     text("$(li)$(bold)4.$() Breed the $(item)Storm$() and $(item)Ward Bees$()."
          "$(li)$(bold)5.$() Cross Thriving Stormbloom with Wardlace for $(item)Crownflower$()."
-         "$(li)$(bold)6.$() Centrifuge cultivar combs for $(item)resins$()."
-         "$(li)$(bold)7.$() Build the parts and upgrade Awakened Supremium gear."),
+         "$(li)$(bold)6.$() Infuse a set's essence, hybrid essence and rare drop into its ingot on the Infusion Altar."
+         "$(li)$(bold)7.$() Craft the " + L("stormforged/overview", "Stormforged") + " or " + L("soulforged/overview", "Soulforged") + " gear."),
     spot(MA + "inferium_seeds", "Every step has its own entry in this book. Click any $(item)highlighted$() link to jump there, "
          "and look up any item in JEI (press $(k:show_recipe) or R) to see its recipes.", "Where to Start"),
 ])
@@ -155,7 +152,7 @@ entry("pollination", "bloom", "Bloom Pollen", MB + "bloom_pollen", 1, [
     spot(MB + "bloom_pollen", "The first thing you need. A $(item)regular bee$() (the vanilla kind from a nest or hive) "
          "that pollinates $(item)Inferium$() gives a $(bold)25%$() chance of Bloom Pollen at harvest.", "Your First Pollen"),
     text("On $(item)Honeybloom$() crops the chance goes up to $(bold)40%$().$(br2)"
-         "Bloom Pollen goes into every cultivar seed and the Storm Core, so keep a hive of regular bees next to an "
+         "Bloom Pollen goes into every cultivar seed, so keep a hive of regular bees next to an "
          "Inferium farm for the whole game.", "Farming It"),
 ])
 
@@ -255,7 +252,7 @@ entry("cross", "set_pollens", "Smoulder, Hoarfrost, Moss and Dusk Pollen", MB + 
 ])
 entry("cross", "sovereign", "Sovereign Pollen", MB + "sovereign_pollen", 5, [
     spot(MB + "sovereign_pollen", "Thriving $(item)Crownflower$() crops can drop it at harvest. It goes into the "
-         "Storm Core and Crownflower Seeds, and on a Garden Post it makes crossing into Crownflower 5 times as likely.", "How to Get It"),
+         "Crownflower Seeds, and on a Garden Post it makes crossing into Crownflower 5 times as likely.", "How to Get It"),
 ])
 
 # ---------------------------------------------------------------- Cultivars
@@ -667,92 +664,130 @@ entry("combos", "grove", "Silent Grove", MB + "hush_comb", 4, [
     spot(MB + "hush_pollen", "With Iron's Spells it counts toward eldritch runes.", "Hush Pollen", link=False),
 ])
 
-# ---------------------------------------------------------------- Stormforged
+# ---------------------------------------------------------------- Stormforged (phase 5)
+def ingot(set_id, name, family, hybrid, rare):
+    return infusion(name + " Ingot", "minecraft:netherite_ingot",
+                    [AG + "insanium_ingot", family, hybrid, rare, AG + "insanium_ingot", family, hybrid, rare],
+                    MB + set_id + "_ingot", "Made on the $(item)Infusion Altar$(). A full set of armor takes $(bold)24$().")
+
 entry("stormforged", "overview", "Stormforged Set", MB + "stormforged_chestplate", 0, [
-    spot(MB + "stormforged_chestplate", "The strongest gear in the pack: four armor pieces, a sword and a longbow, "
-         "all charged with lightning.", "The End Goal"),
-    text("Stormforged gear is an $(bold)upgrade$() to your $(item)Awakened Supremium$() gear, done on a "
-         "$(item)Smithing Table$().$(br2)Each upgrade takes three things:"
-         "$(li)a " + L("stormforged/core", "Storm Core") +
-         "$(li)the Awakened Supremium piece" +
-         "$(li)that piece's " + L("stormforged/platings", "Plating"), "How You Get It"),
-    text("$(li)" + L("stormforged/resins", "Resins and Wax") + " from cultivar combs"
-         "$(li)" + L("stormforged/plate", "Plate & Wardweave") +
-         "$(li)" + L("stormforged/seal", "Royal Seal & Sigil") +
-         "$(li)" + L("stormforged/core", "Storm Core") +
-         "$(li)" + L("stormforged/platings", "Platings") +
-         "$(li)" + L("stormforged/upgrade", "The Upgrade"), "Steps in Order"),
+    spot(MB + "stormforged_chestplate", "Armor and weapons built around $(bold)Charge$(): hit, block and stand in the rain to fill it, "
+         "then spend it on lightning.", "Storm Gear"),
+    text("$(li)" + L("stormforged/ingot", "The Stormforged Ingot") + "$(li)" + L("stormforged/charge", "Charge") +
+         "$(li)" + L("stormforged/armor", "The Armor") + "$(li)" + L("stormforged/hammer", "Thunderstrike Hammer") +
+         "$(li)" + L("stormforged/spear", "Tempest Spear") + "$(li)" + L("stormforged/staff", "Stormcaller Staff") +
+         "$(li)" + L("stormforged/bulwark", "The Bulwark") + "$(li)" + L("stormforged/arrows", "Charges and Arrows"), "In This Section"),
 ])
-entry("stormforged", "resins", "Resins and Wax", MB + "storm_resin", 1, [
-    text("Every Stormforged part starts with a material from a cultivar bee's combs. Put the combs in a "
-         "$(item)Centrifuge$().$(br2)Each comb gives 1 or 2 of its material, plus wax.", "From the Combs"),
-    centrifuge("Nursery Wax", comb("mysticalbees:honeybloom"), MB + "nursery_wax", "From the Honeybloom Bee. Used in Wardweave."),
-    centrifuge("Storm Resin", comb("mysticalbees:stormbloom"), MB + "storm_resin", "From the Storm Bee. Used in Plates, Storm Charges and the Storm Core."),
-    centrifuge("Ward Resin", comb("mysticalbees:wardlace"), MB + "ward_resin", "From the Ward Bee. Used in Wardweave and Crownflower Seeds."),
-    centrifuge("Royal Resin", comb("mysticalbees:crownflower"), MB + "royal_resin", "From the Crown Bee. Used in the Royal Seal."),
+entry("stormforged", "ingot", "The Stormforged Ingot", MB + "stormforged_ingot", 1, [
+    ingot("stormforged", "Stormforged", MB + "storm_essence", MA + "stormbloom_essence", MB + "charged_pollen"),
+    text("Every Stormforged piece is crafted from these ingots like normal armor and tools: helmet 5, chestplate 8, leggings 7, "
+         "boots 4. The weapons use $(item)Blaze Rods$() for handles.$(br2)Storm Essence comes from Thunder Bees, Charged Pollen "
+         "from Thriving Stormbloom crops.", "Then Craft"),
+    craft("sets/stormforged_helmet", None, "sets/stormforged_chestplate"),
+    craft("sets/stormforged_leggings", None, "sets/stormforged_boots"),
 ])
-entry("stormforged", "plate", "Plate & Wardweave", MB + "stormforged_plate", 2, [
-    craft("stormforged_plate", "The metal of the set. Needs an $(item)Insanium Ingot$() from Mystical Agradditions."),
-    craft("wardweave", "The cloth lining. Every Plating uses Plates and Wardweave together."),
+entry("stormforged", "charge", "Charge", "minecraft:lightning_rod", 2, [
+    text("Charge goes from $(bold)0 to 100$() and shows as a thin cyan bar above your hotbar while you hold a Stormforged weapon "
+         "or wear two pieces.$(li)Hit a mob: +5 (+8 with the hammer)$(li)Block with the Bulwark: +5$(li)In the rain: double"
+         "$(li)Under a thunderstorm, or struck by lightning: full at once", "Filling It"),
+    text("Each weapon spends it differently: the hammer's slam takes all 100, the spear's lightning all 100, the staff 50 a cast, "
+         "the Bulwark's thunderclap all 100 and Storm Dash 30.$(br2)Charge stays when you log out and is lost when you die.", "Spending It"),
 ])
-entry("stormforged", "seal", "Royal Seal & Sigil", MB + "crown_sigil", 3, [
-    craft("royal_seal", "Pressed from Royal Resin and Crownflower Essence."),
-    craft("crown_sigil", "Two Royal Seals bound with Crownflower and Insanium Essence. It is the main ingredient of the Storm Core."),
+entry("stormforged", "armor", "Stormforged Armor", MB + "stormforged_helmet", 3, [
+    spot(MB + "stormforged_helmet", "Helmet 7, Chestplate 12, Leggings 10, Boots 7 armor, toughness 5 a piece. Never breaks. Each piece "
+         "adds $(bold)1 heart$(), 10% knockback resistance and 10% less magic damage.", "Stats"),
+    text("$(li)Every piece: Protection V$(li)Helmet: Respiration III, Aqua Affinity$(li)Leggings: Swift Sneak III"
+         "$(li)Boots: Feather Falling IV, Depth Strider III$(br2)With Iron's Spells: +125 mana and +5% lightning spell power a piece. "
+         "With Ars Nouveau: +50 mana a piece.", "Built In"),
+    text("$(li)$(bold)Storm Dash$(): jump, then press jump again in the air to dash forward on a lightning trail (30 Charge, every 3 seconds)."
+         "$(li)Lightning does you no harm."
+         "$(li)Thunder Bees within 16 blocks strike whatever hurts you."
+         "$(li)+25% lightning spell power and +15% lightning resistance with Iron's Spells.", "Full Set"),
 ])
-entry("stormforged", "core", "Storm Core", MB + "storm_core", 4, [
-    infusion("Storm Core", MB + "crown_sigil",
-             [AG + "insanium_gemstone", MB + "sovereign_pollen", MB + "bloom_pollen", "minecraft:nether_star",
-              "minecraft:echo_shard", "minecraft:dragon_breath", MB + "storm_resin", AG + "insanium_essence"],
-             MB + "storm_core", "Made on the Infusion Altar. You need $(bold)one per piece$() you upgrade."),
-    text("The Storm Core works as a $(item)smithing template$(). It goes in the first slot of the Smithing Table and is "
-         "used up.$(br2)All nine pieces need $(bold)nine Storm Cores$(), so plan your Nether Stars and Dragon's Breath.", "Using It"),
+entry("stormforged", "hammer", "Thunderstrike Hammer", MB + "thunderstrike_hammer", 4, [
+    spot(MB + "thunderstrike_hammer", "Slow and heavy. A full swing chains lightning from the mob you hit to $(bold)3 more$() nearby. "
+         "Built in: Sharpness V, Looting III.", "Heavy Hits"),
+    text("At full Charge, $(bold)crouch and strike the ground$(): a shockwave knocks back every hostile within 5 blocks and lightning "
+         "strikes each one. It spends all your Charge.$(br2)Lightning only ever hits hostile mobs: never players, pets, villagers or golems.", "The Slam"),
+    craft("sets/thunderstrike_hammer"),
 ])
-plat = ["helmet", "chestplate", "leggings", "boots", "sword", "bow", "axe", "shovel", "shield"]
-entry("stormforged", "platings", "Platings", MB + "stormforged_chestplate_plating", 5, [
-    text("Each piece has its own $(item)Plating$(), crafted from Plates and Wardweave. Plates / Wardweave:"
-         "$(li)Helmet, Boots: 2 / 2$(li)Longbow: 2 / 3"
-         "$(li)Spade: 2 / 1$(li)Battleaxe: 3 / 2$(li)Sword: 4 / 2$(li)Leggings: 4 / 3"
-         "$(li)Bulwark: 5 / 2$(li)Chestplate: 5 / 4", "One for Each Piece"),
-    craft("stormforged_helmet_plating", None, "stormforged_chestplate_plating"),
-    craft("stormforged_leggings_plating", None, "stormforged_boots_plating"),
-    craft("stormforged_sword_plating", None, "stormforged_bow_plating"),
-    craft("stormforged_axe_plating", None, "stormforged_shovel_plating"),
-    craft("stormforged_shield_plating"),
+entry("stormforged", "spear", "Tempest Spear", MB + "tempest_spear", 5, [
+    spot(MB + "tempest_spear", "Hold right-click and let go to throw it, like a trident. It always flies back to you, and flies faster "
+         "in the rain. If you are gone when it turns back, it drops where it is.", "Thrown"),
+    text("At full Charge, the spear calls down a $(bold)lightning bolt$() where it lands and spends the Charge. A full Stormforged set "
+         "keeps you safe from your own bolt.", "Lightning"),
+    craft("sets/tempest_spear"),
 ])
-entry("stormforged", "upgrade", "The Upgrade", "minecraft:smithing_table", 6,
-      [text("Put these in a $(item)Smithing Table$(), in order:$(li)the $(bold)Storm Core$()"
-            "$(li)the $(bold)Awakened Supremium$() piece (a plain $(item)Shield$() for the Bulwark)$(li)its $(bold)Plating$()$(br2)"
-            "Enchantments, affixes and augments carry over, plus one extra augment slot.", "At the Smithing Table")]
-      + [smith("stormforged_" + p) for p in plat])
-entry("stormforged", "armor", "Stormforged Armor", MB + "stormforged_helmet", 7, [
-    spot(MB + "stormforged_helmet", "Helmet 8, Chestplate 15, Leggings 12, Boots 9 armor. Each piece adds $(bold)2 hearts$() of health. "
-         "None of it ever breaks.", "Stats"),
-    text("Every piece comes with $(bold)Protection V$() and $(bold)Blast Protection V$() built in, together.$(br2)"
-         "Each piece also blocks $(bold)15%$() of magic damage and $(bold)25%$() of knockback. A full set blocks 60% of "
-         "spells and potions and can't be knocked back.", "Built In"),
-    text("Wear all four pieces. When a hostile mob hurts you, lightning jumps from you to $(bold)every hostile within 5 blocks$(), "
-         "hopping from one to the next.$(br2)Each strike deals 12 damage. It can happen once every $(bold)6 seconds$().", "Full Set: Storm Shell"),
-    text("The lightning only hits $(bold)hostile mobs$(). Players, pets, villagers and golems are always safe.$(br2)"
-         "Take off any one piece and the effect stops.", "Safe Around Friends"),
+entry("stormforged", "staff", "Stormcaller Staff", MB + "stormcaller_staff", 6, [
+    spot(MB + "stormcaller_staff", "Right-click to spend $(bold)50 Charge$() and throw chain lightning at the mob you look at, or the "
+         "nearest hostile within 12 blocks. It needs no mana.", "Chain Lightning"),
+    dict(text("In your main hand it counts as a lightning staff: +25% lightning spell power, +10% spell power and +200 mana.",
+              "Iron's Spells"), flag="mod:irons_spellbooks"),
+    craft("sets/stormcaller_staff"),
 ])
-entry("stormforged", "weapons", "Sword and Longbow", MB + "stormforged_sword", 8, [
-    spot(MB + "stormforged_sword", "34 attack damage and never breaks. When you hit a hostile mob, lightning jumps "
-         "to $(bold)every hostile within 4 blocks$() of it, dealing 12 extra damage each.", "Stormforged Sword"),
-    spot(MB + "stormforged_bow", "Built in: Power V, Punch II, Flame. Every arrow gets $(bold)+8 base damage$() and pierces two mobs. "
-         "Hits chain lightning on the cooldown; " + L("stormforged/arrows", "Stormcharged Arrows") + " chain on $(bold)every$() hit.", "Stormforged Longbow"),
-    text("The sword, battleaxe and longbow share one $(bold)3 second$() cooldown. Hits during the cooldown still deal normal damage, "
-         "just without lightning.$(br2)Like the armor, the lightning never hurts players, pets, villagers or golems.", "Cooldown"),
+entry("stormforged", "bulwark", "The Bulwark", MB + "stormforged_shield", 7, [
+    spot(MB + "stormforged_shield", "A shield that never breaks. Every blocked hit adds Charge. Block at $(bold)full Charge$() and a "
+         "thunderclap throws every attacker within 4 blocks back. Built in: Thorns III.", "Stormforged Bulwark"),
+    craft("sets/stormforged_shield", "Its handle is woven with Wardweave."),
+    craft("wardweave", "Woven from Wardlace Essence, Ward Resin and Nursery Wax. Both set shields use it."),
 ])
-entry("stormforged", "tools", "Stormforged Tools", MB + "stormforged_axe", 9, [
-    spot(MB + "stormforged_axe", "Chains lightning like the sword. Built in: $(bold)Sharpness V, Efficiency V, Looting III$().", "Stormforged Battleaxe"),
-    spot(MB + "stormforged_shovel", "Digs at Supremium speed and never breaks. Built in: $(bold)Efficiency V, Fortune III$().", "Stormforged Spade"),
-    spot(MB + "stormforged_shield", "A shield that never breaks. Block a hostile's hit and lightning strikes it for $(bold)10$(), "
-         "chaining to its neighbours. Built in: $(bold)Thorns III$().", "Stormforged Bulwark"),
+entry("stormforged", "arrows", "Charges and Arrows", MB + "stormcharged_arrow", 8, [
+    craft("storm_charge", "Makes 4. Storm Resin comes from the Storm Bee's combs."),
+    craft("stormcharged_arrow", "One arrow and one Storm Charge make one. Fired from any bow, its lightning jumps to 2 more hostile mobs."),
 ])
-entry("stormforged", "arrows", "Charges & Arrows", MB + "stormcharged_arrow", 10, [
-    craft("storm_charge", "Makes 4. Used to make Stormcharged Arrows."),
-    craft("stormcharged_arrow", "One arrow and one Storm Charge make one. From the $(item)Stormforged Longbow$() it chains lightning on every hit."),
+
+# ---------------------------------------------------------------- Soulforged (phase 5)
+entry("soulforged", "overview", "Soulforged Set", MB + "soulforged_chestplate", 0, [
+    spot(MB + "soulforged_chestplate", "Purple bone armor built around $(bold)Souls$(): kills fill them, and they come back as ghost bees "
+         "that fight beside you.", "Necromancy"),
+    text("$(li)" + L("soulforged/ingot", "The Soulforged Ingot") + "$(li)" + L("soulforged/souls", "Souls") +
+         "$(li)" + L("soulforged/armor", "The Armor") + "$(li)" + L("soulforged/scythe", "Soul Scythe") +
+         "$(li)" + L("soulforged/staff", "Gravecaller Staff") + "$(li)" + L("soulforged/bow", "Wailing Bow") +
+         "$(li)" + L("soulforged/ward", "Bone Ward"), "In This Section"),
 ])
+entry("soulforged", "ingot", "The Soulforged Ingot", MB + "soulforged_ingot", 1, [
+    ingot("soulforged", "Soulforged", MA + "duskshade_essence", MB + "ectoplasm", MB + "soul_wax"),
+    text("Every Soulforged piece is crafted from these ingots like normal armor and tools. The weapons use $(item)Bones$() for "
+         "handles.$(br2)Duskshade Essence comes from the Duskshade cultivar, Ectoplasm from a haunted hive and Soul Wax from the Soul Bee's combs.", "Then Craft"),
+    craft("sets/soulforged_helmet", None, "sets/soulforged_chestplate"),
+    craft("sets/soulforged_leggings", None, "sets/soulforged_boots"),
+])
+entry("soulforged", "souls", "Souls", "minecraft:soul_lantern", 2, [
+    text("Souls go from $(bold)0 to 20$() and show as a pale blue bar above your hotbar while you hold a Soulforged weapon "
+         "or wear two pieces.$(li)Kill a hostile mob: +1 (+2 with the Soul Scythe)$(li)Block with the Bone Ward: +1", "Filling Them"),
+    text("When the bar fills, the souls rise as $(bold)3 ghost bees$() that fight beside you for 15 seconds, and the bar empties.$(br2)"
+         "The Gravecaller Staff spends Souls before that, 5 a bee. Souls stay when you log out and are lost when you die.", "Letting Them Out"),
+])
+entry("soulforged", "armor", "Soulforged Armor", MB + "soulforged_helmet", 3, [
+    spot(MB + "soulforged_helmet", "Same numbers as Stormforged: 36 armor in all, toughness 5 a piece, 1 heart, 10% knockback "
+         "resistance and 10% less magic damage a piece. Never breaks.", "Stats"),
+    text("The same enchantments as Stormforged are built in.$(br2)With Iron's Spells: +125 mana and +5% blood spell power a piece, "
+         "+25% blood spell power and +15% blood resistance for the full set. With Ars Nouveau: +50 mana a piece.", "Built In"),
+    text("Once every $(bold)5 minutes$(), a hit that would kill you leaves you at $(bold)4 hearts$() instead, and 3 ghost bees burst out "
+         "to fight for you.$(br2)A Totem of Undying in your hand is used first; Last Breath waits for the next time.", "Full Set: Last Breath"),
+])
+entry("soulforged", "scythe", "Soul Scythe", MB + "soul_scythe", 4, [
+    spot(MB + "soul_scythe", "A full swing cuts every hostile in a wide arc in front of you and heals you $(bold)1 health$() for each "
+         "mob it hits, up to 3. Its kills give 2 Souls. Built in: Sharpness V, Looting III.", "Wide Sweep"),
+    craft("sets/soul_scythe"),
+])
+entry("soulforged", "staff", "Gravecaller Staff", MB + "gravecaller_staff", 5, [
+    spot(MB + "gravecaller_staff", "Right-click to raise a $(bold)ghost bee for every 5 Souls$(), up to 3 at once. They fight for "
+         "15 seconds.", "Raise the Dead"),
+    dict(text("In your main hand it counts as a blood staff: +25% blood spell power, +10% spell power and +200 mana. It pairs with "
+              "the $(bold)Raise Swarm$() spell, which calls the same ghost bees.", "Iron's Spells"), flag="mod:irons_spellbooks"),
+    craft("sets/gravecaller_staff"),
+])
+entry("soulforged", "bow", "Wailing Bow", MB + "wailing_bow", 6, [
+    spot(MB + "wailing_bow", "Draws fast and hits hard. An arrow that hits a mob leaves a $(bold)soul wisp$() that hunts the nearest "
+         "hostile within 12 blocks and bites it for 4. Built in: Power V, Punch II.", "Soul Wisps"),
+    craft("sets/wailing_bow"),
+])
+entry("soulforged", "ward", "Bone Ward", MB + "bone_ward", 7, [
+    spot(MB + "bone_ward", "A shield that never breaks. Each blocked hit gives a Soul. Built in: Thorns III.", "Bone Ward"),
+    craft("sets/bone_ward", "Its handle is woven with Wardweave."),
+])
+
 # ---------------------------------------------------------------- Beeswax and Lights (phase 4)
 entry("decor", "beeswax", "Beeswax Blocks", MB + "smooth_beeswax", 0, [
     text("Productive Bees' $(item)wax$() makes a family of building blocks, paler and smoother than a honeycomb block."
@@ -777,7 +812,8 @@ entry("reference", "numbers", "All the Numbers", "minecraft:clock", 0, [
          "$(li)Variety: 3 kinds within 4 blocks, lasts 2x as long$(li)Extra growth stage: 50%$(li)Extra essence: 10%", "Thriving Crops"),
     text("$(li)Garden Post reach: 3 blocks (7x7), 1 up or down$(li)Wreath: 25%$(li)Bloom Bundle: 1.5x$(li)Essence Charm: 5% per tier"
          "$(li)Crossing: 5% a visit, 1 block gap, 1 min$(li)Hybrid Pollen: 15% drop, 5x crossing", "Garden Posts and Crossing"),
-    text("$(li)Armor: 12 dmg, 5 blocks, 6 s$(li)Sword/bow: 12 dmg, 4 blocks, 3 s", "Stormforged"),
+    text("$(li)Chain lightning: 10 a mob, 4 blocks between hops$(li)Hammer slam: 16 within 5 blocks$(li)Staff: 15 a mob"
+         "$(li)Hammer 20 damage, scythe 16, spear 14 (16 thrown)$(li)Soul wisp: 4, ghost bee sting: 5", "Sets"),
     text("$(li)Tending reach: 6 blocks each side, 4 down, 2 up$(li)Nest: 2 or 3 bees, room for 3$(li)Nests: 1 try per 12 chunks$(li)New bee in an emptied nest: 20 min (24000 ticks)"
          "$(li)Wild Pollen from a Meadow Comb: 25%", "Meadow Bee"),
     text("$(li)Bloom, Gale and Rime nests: 1 try per 16, 12 and 12 chunks$(li)Glow nests: 1 try per 8 chunks$(li)Thunder Bee from "
@@ -786,7 +822,7 @@ entry("reference", "numbers", "All the Numbers", "minecraft:clock", 0, [
 ])
 entry("reference", "selftest", "Testing Everything", "minecraft:command_block", 1, [
     text("Operators can type $(bold)/mysticalbees selftest$() in a world with cheats on.$(br2)"
-         "It builds a small test setup in the air above you and checks every item, recipe, bee, crop, charm, cross and Stormforged ability."),
+         "It builds a small test setup in the air above you and checks every item, recipe, bee, crop, charm, cross and set ability."),
     text("Each check prints a $(#2a8a2a)PASS$(), $(#b8860b)WARN$() or $(#b02020)FAIL$() line in chat. When it's done it removes everything it placed.$(br2)A WARN usually means an optional mod isn't installed.", "Self-Test Command"),
 ])
 print("ok")

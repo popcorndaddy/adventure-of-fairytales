@@ -1,0 +1,38 @@
+{
+ "name": "The Stormforged Ingot",
+ "icon": "mysticalbees:stormforged_ingot",
+ "category": "mysticalbees:stormforged",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Stormforged Ingot",
+   "center": "minecraft:netherite_ingot",
+   "output": "mysticalbees:stormforged_ingot",
+   "text": "Made on the $(item)Infusion Altar$(). A full set of armor takes $(bold)24$().",
+   "i1": "mysticalagradditions:insanium_ingot",
+   "i2": "mysticalbees:storm_essence",
+   "i3": "mysticalagriculture:stormbloom_essence",
+   "i4": "mysticalbees:charged_pollen",
+   "i5": "mysticalagradditions:insanium_ingot",
+   "i6": "mysticalbees:storm_essence",
+   "i7": "mysticalagriculture:stormbloom_essence",
+   "i8": "mysticalbees:charged_pollen"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Every Stormforged piece is crafted from these ingots like normal armor and tools: helmet 5, chestplate 8, leggings 7, boots 4. The weapons use $(item)Blaze Rods$() for handles.$(br2)Storm Essence comes from Thunder Bees, Charged Pollen from Thriving Stormbloom crops.",
+   "title": "Then Craft"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/stormforged_helmet",
+   "recipe2": "mysticalbees:sets/stormforged_chestplate"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/stormforged_leggings",
+   "recipe2": "mysticalbees:sets/stormforged_boots"
+  }
+ ]
+}

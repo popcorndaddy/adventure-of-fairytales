@@ -3,7 +3,7 @@
 	default_quest_shape: ""
 	filename: "44_storm_and_pollen"
 	group: "0367FDC07E543102"
-	icon: "mysticalbees:stormforged_sword"
+	icon: "mysticalbees:thunderstrike_hammer"
 	id: "1D951C95602F417C"
 	order_index: 9
 	quest_links: [ ]
@@ -334,7 +334,7 @@
 		}
 		{
 			dependencies: ["72C503CB28B229AA"]
-			description: ["Thriving Crownflower crops can drop Sovereign Pollen at harvest. You need it for the Storm Core."]
+			description: ["Thriving Crownflower crops can drop Sovereign Pollen at harvest. It goes into Crownflower Seeds and helps cross more Crownflower."]
 			icon: "mysticalbees:sovereign_pollen"
 			id: "2F3D57A91383156B"
 			rewards: [
@@ -393,8 +393,8 @@
 		}
 		{
 			dependencies: ["6E8D49D4BC0C156E"]
-			description: ["Plates from Storm Resin and Insanium, Wardweave from Ward Resin and Nursery Wax. Every Plating needs both."]
-			icon: "mysticalbees:stormforged_plate"
+			description: ["Storm Essence comes from Thunder Bees' combs, Charged Pollen from Thriving Stormbloom crops. With Stormbloom Essence and Insanium Ingots they make the Stormforged Ingot."]
+			icon: "mysticalbees:charged_pollen"
 			id: "41365A1667B4E8BB"
 			rewards: [
 				{
@@ -414,25 +414,25 @@
 					consume_items: false
 					count: 2L
 					id: "69EBB85DF49B4884"
-					item: "mysticalbees:stormforged_plate"
+					item: "mysticalbees:storm_essence"
 					type: "item"
 				}
 				{
 					consume_items: false
 					count: 2L
 					id: "275EED1A9EC30201"
-					item: "mysticalbees:wardweave"
+					item: "mysticalbees:charged_pollen"
 					type: "item"
 				}
 			]
-			title: "Plate and Weave"
+			title: "Storm Ingredients"
 			x: 26.0d
 			y: 0.0d
 			shape: "circle"
 		}
 		{
 			dependencies: ["41365A1667B4E8BB"]
-			description: ["Press Royal Resin into a Royal Seal, then bind two seals into a Crown Sigil."]
+			description: ["Press Royal Resin into a Royal Seal, then bind two seals into a Crown Sigil, the middle of the Hive Altar core."]
 			icon: "mysticalbees:crown_sigil"
 			id: "1936FED2C9AF2964"
 			rewards: [
@@ -469,14 +469,14 @@
 		}
 		{
 			dependencies: ["1936FED2C9AF2964"]
-			description: ["The Crown Sigil on the Infusion Altar, ringed by a Nether Star, an Echo Shard, Dragon's Breath and more. One for each piece you upgrade."]
-			icon: "mysticalbees:storm_core"
+			description: ["A Netherite Ingot on the Infusion Altar, ringed by 2 Insanium Ingots, 2 Storm Essence, 2 Stormbloom Essence and 2 Charged Pollen. A full set of armor takes 24."]
+			icon: "mysticalbees:stormforged_ingot"
 			id: "5DBE5D3BBB77BAB7"
 			rewards: [
 				{
-					count: 1
+					count: 2
 					id: "3233FA7EEDABEDE1"
-					item: "minecraft:nether_star"
+					item: "minecraft:netherite_scrap"
 					type: "item"
 				}
 				{
@@ -488,17 +488,17 @@
 			tasks: [{
 				consume_items: false
 				id: "5C3E87D862A551D6"
-				item: "mysticalbees:storm_core"
+				item: "mysticalbees:stormforged_ingot"
 				type: "item"
 			}]
-			title: "The Storm Core"
+			title: "The Stormforged Ingot"
 			x: 30.0d
 			y: 0.0d
 			shape: "circle"
 		}
 		{
 			dependencies: ["5DBE5D3BBB77BAB7"]
-			description: ["An arrow and a Storm Charge make one. Fired from the Stormforged Longbow, they chain lightning between enemies."]
+			description: ["An arrow and a Storm Charge make one. Fired from any bow, their lightning jumps to 2 more hostile mobs."]
 			icon: "mysticalbees:stormcharged_arrow"
 			id: "79633BE675F7E47F"
 			rewards: [
@@ -528,14 +528,14 @@
 		}
 		{
 			dependencies: ["79633BE675F7E47F"]
-			description: ["A Storm Core, a piece of Awakened Supremium gear and its Plating, at a Smithing Table. It keeps its enchantments and augments. Wear the full set and lightning answers every hostile that hurts you."]
+			description: ["Eight Stormforged Ingots make the chestplate, crafted like any chestplate. Hits, blocks and rain fill your Charge; wear the full set to Storm Dash through the air and shrug off lightning."]
 			icon: "mysticalbees:stormforged_chestplate"
 			id: "5626B4905956D8E4"
 			rewards: [
 				{
-					count: 1
+					count: 2
 					id: "695D6DFFC0D627CD"
-					item: "mysticalbees:storm_core"
+					item: "mysticalbees:stormforged_ingot"
 					type: "item"
 				}
 				{
@@ -1262,6 +1262,305 @@
 			title: "Light Without Fire"
 			x: 10.5d
 			y: -7.5d
+			shape: "circle"
+		}
+		{
+			dependencies: ["5626B4905956D8E4"]
+			description: ["Three Stormforged Ingots on two Blaze Rods. A full swing chains lightning to 3 more mobs; at full Charge, crouch and strike the ground to slam everything within 5 blocks."]
+			icon: "mysticalbees:thunderstrike_hammer"
+			id: "34955F52FEFB0556"
+			rewards: [
+				{
+					count: 4
+					id: "65B1BFEB7AC13B68"
+					item: "mysticalbees:storm_essence"
+					type: "item"
+				}
+				{
+					id: "61D99EEDB7C7482E"
+					type: "xp"
+					xp: 600
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "7BD0DEC9CEC8B1E3"
+				item: "mysticalbees:thunderstrike_hammer"
+				type: "item"
+			}]
+			title: "Thunderstrike Hammer"
+			x: 31.0d
+			y: 1.5d
+			shape: "circle"
+		}
+		{
+			dependencies: ["5626B4905956D8E4"]
+			description: ["Throw it like a trident and it always comes back. At full Charge it calls lightning where it lands."]
+			icon: "mysticalbees:tempest_spear"
+			id: "49BB5B440318D19F"
+			rewards: [
+				{
+					count: 4
+					id: "61849CEA9E886E70"
+					item: "mysticalbees:storm_essence"
+					type: "item"
+				}
+				{
+					id: "7811241F5FE3D8A8"
+					type: "xp"
+					xp: 600
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "20881CECCA7B6EC8"
+				item: "mysticalbees:tempest_spear"
+				type: "item"
+			}]
+			title: "Tempest Spear"
+			x: 32.5d
+			y: 1.5d
+			shape: "circle"
+		}
+		{
+			dependencies: ["5626B4905956D8E4"]
+			description: ["Right-click to spend 50 Charge on chain lightning. With Iron's Spells it counts as a lightning staff."]
+			icon: "mysticalbees:stormcaller_staff"
+			id: "41FE3B4BB06D6F17"
+			rewards: [
+				{
+					count: 4
+					id: "5ECF08676D5175CA"
+					item: "mysticalbees:storm_essence"
+					type: "item"
+				}
+				{
+					id: "7495A29F7986812B"
+					type: "xp"
+					xp: 600
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "135D9FE524832540"
+				item: "mysticalbees:stormcaller_staff"
+				type: "item"
+			}]
+			title: "Stormcaller Staff"
+			x: 34.0d
+			y: 1.5d
+			shape: "circle"
+		}
+		{
+			dependencies: ["5626B4905956D8E4"]
+			description: ["Five Stormforged Ingots around a Wardweave. Every block adds Charge, and a block at full Charge throws attackers back."]
+			icon: "mysticalbees:stormforged_shield"
+			id: "5D5745EF22CC3F59"
+			rewards: [
+				{
+					count: 4
+					id: "3A75A80FA67FA4FF"
+					item: "mysticalbees:storm_essence"
+					type: "item"
+				}
+				{
+					id: "4550E24D805D1ECA"
+					type: "xp"
+					xp: 500
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "64B3107DA31E0301"
+				item: "mysticalbees:stormforged_shield"
+				type: "item"
+			}]
+			title: "The Bulwark"
+			x: 35.5d
+			y: 1.5d
+			shape: "circle"
+		}
+		{
+			description: ["A Netherite Ingot on the Infusion Altar, ringed by 2 Insanium Ingots, 2 Duskshade Essence, 2 Ectoplasm and 2 Soul Wax."]
+			icon: "mysticalbees:soulforged_ingot"
+			id: "43DC742E1A016717"
+			rewards: [
+				{
+					count: 16
+					id: "696973C3F4E170BD"
+					item: "mysticalagriculture:soulium_dust"
+					type: "item"
+				}
+				{
+					id: "45D3FF5CBA657B89"
+					type: "xp"
+					xp: 800
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "10430524F9DFF376"
+				item: "mysticalbees:soulforged_ingot"
+				type: "item"
+			}]
+			title: "The Soulforged Ingot"
+			x: 29.5d
+			y: 3.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["43DC742E1A016717"]
+			description: ["Kills fill your Souls; when they are full, ghost bees fight beside you. Wear the full set and once every 5 minutes a killing blow leaves you at 4 hearts instead."]
+			icon: "mysticalbees:soulforged_chestplate"
+			id: "2204A20D9EF76F76"
+			rewards: [
+				{
+					count: 2
+					id: "477359558EF115D3"
+					item: "mysticalbees:soulforged_ingot"
+					type: "item"
+				}
+				{
+					id: "2A3AA0089B0DD853"
+					type: "xp"
+					xp: 1500
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "794BE546DDB212D4"
+				item: "mysticalbees:soulforged_chestplate"
+				type: "item"
+			}]
+			title: "Soulforged"
+			x: 31.0d
+			y: 3.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["2204A20D9EF76F76"]
+			description: ["A full swing cuts every hostile in front of you and heals you for each one. Its kills give 2 Souls."]
+			icon: "mysticalbees:soul_scythe"
+			id: "7A7D70373D6607BB"
+			rewards: [
+				{
+					count: 4
+					id: "74729605081B1616"
+					item: "mysticalbees:ectoplasm"
+					type: "item"
+				}
+				{
+					id: "6204114C03F60F89"
+					type: "xp"
+					xp: 600
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "41AD0EF42F907729"
+				item: "mysticalbees:soul_scythe"
+				type: "item"
+			}]
+			title: "Soul Scythe"
+			x: 32.5d
+			y: 3.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["2204A20D9EF76F76"]
+			description: ["Right-click to turn every 5 Souls into a ghost bee, up to 3. With Iron's Spells it counts as a blood staff."]
+			icon: "mysticalbees:gravecaller_staff"
+			id: "36A7D14C15DB8A2C"
+			rewards: [
+				{
+					count: 4
+					id: "43628AB6C6F117F2"
+					item: "mysticalbees:ectoplasm"
+					type: "item"
+				}
+				{
+					id: "14FA4795AA22139A"
+					type: "xp"
+					xp: 600
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "3668CCDAC6144456"
+				item: "mysticalbees:gravecaller_staff"
+				type: "item"
+			}]
+			title: "Gravecaller Staff"
+			x: 34.0d
+			y: 3.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["2204A20D9EF76F76"]
+			description: ["Arrows that hit leave a soul wisp that hunts the nearest hostile mob."]
+			icon: "mysticalbees:wailing_bow"
+			id: "3BD145C42B977613"
+			rewards: [
+				{
+					count: 4
+					id: "4E599F38B496AF24"
+					item: "mysticalbees:ectoplasm"
+					type: "item"
+				}
+				{
+					id: "191A96D049D4A720"
+					type: "xp"
+					xp: 600
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "6D7F14845B6DA326"
+				item: "mysticalbees:wailing_bow"
+				type: "item"
+			}]
+			title: "Wailing Bow"
+			x: 35.5d
+			y: 3.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["2204A20D9EF76F76"]
+			description: ["Five Soulforged Ingots around a Wardweave. Each blocked hit gives a Soul."]
+			icon: "mysticalbees:bone_ward"
+			id: "4D923F063D85F8BF"
+			rewards: [
+				{
+					count: 4
+					id: "288FCF004950014C"
+					item: "mysticalbees:ectoplasm"
+					type: "item"
+				}
+				{
+					id: "51103107C6DE6572"
+					type: "xp"
+					xp: 600
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "2C389950266E2C55"
+				item: "mysticalbees:bone_ward"
+				type: "item"
+			}]
+			title: "Bone Ward"
+			x: 37.0d
+			y: 3.0d
 			shape: "circle"
 		}
 	]

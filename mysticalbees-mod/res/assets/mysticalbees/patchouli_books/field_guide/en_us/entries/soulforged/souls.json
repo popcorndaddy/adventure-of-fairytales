@@ -1,0 +1,18 @@
+{
+ "name": "Souls",
+ "icon": "minecraft:soul_lantern",
+ "category": "mysticalbees:soulforged",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Souls go from $(bold)0 to 20$() and show as a pale blue bar above your hotbar while you hold a Soulforged weapon or wear two pieces.$(li)Kill a hostile mob: +1 (+2 with the Soul Scythe)$(li)Block with the Bone Ward: +1",
+   "title": "Filling Them"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "When the bar fills, the souls rise as $(bold)3 ghost bees$() that fight beside you for 15 seconds, and the bar empties.$(br2)The Gravecaller Staff spends Souls before that, 5 a bee. Souls stay when you log out and are lost when you die.",
+   "title": "Letting Them Out"
+  }
+ ]
+}

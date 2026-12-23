@@ -7,7 +7,7 @@
   {
    "type": "patchouli:spotlight",
    "item": "mysticalbees:sovereign_pollen",
-   "text": "Thriving $(item)Crownflower$() crops can drop it at harvest. It goes into the Storm Core and Crownflower Seeds, and on a Garden Post it makes crossing into Crownflower 5 times as likely.",
+   "text": "Thriving $(item)Crownflower$() crops can drop it at harvest. It goes into the Crownflower Seeds, and on a Garden Post it makes crossing into Crownflower 5 times as likely.",
    "link_recipe": true,
    "title": "How to Get It"
   }

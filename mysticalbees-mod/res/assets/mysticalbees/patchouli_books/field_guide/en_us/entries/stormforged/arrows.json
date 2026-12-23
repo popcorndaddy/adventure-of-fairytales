@@ -1,18 +1,18 @@
 {
- "name": "Charges & Arrows",
+ "name": "Charges and Arrows",
  "icon": "mysticalbees:stormcharged_arrow",
  "category": "mysticalbees:stormforged",
- "sortnum": 10,
+ "sortnum": 8,
  "pages": [
   {
    "type": "patchouli:crafting",
    "recipe": "mysticalbees:storm_charge",
-   "text": "Makes 4. Used to make Stormcharged Arrows."
+   "text": "Makes 4. Storm Resin comes from the Storm Bee's combs."
   },
   {
    "type": "patchouli:crafting",
    "recipe": "mysticalbees:stormcharged_arrow",
-   "text": "One arrow and one Storm Charge make one. From the $(item)Stormforged Longbow$() it chains lightning on every hit."
+   "text": "One arrow and one Storm Charge make one. Fired from any bow, its lightning jumps to 2 more hostile mobs."
   }
  ]
 }

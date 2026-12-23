@@ -21,8 +21,8 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)Armor: 12 dmg, 5 blocks, 6 s$(li)Sword/bow: 12 dmg, 4 blocks, 3 s",
-   "title": "Stormforged"
+   "text": "$(li)Chain lightning: 10 a mob, 4 blocks between hops$(li)Hammer slam: 16 within 5 blocks$(li)Staff: 15 a mob$(li)Hammer 20 damage, scythe 16, spear 14 (16 thrown)$(li)Soul wisp: 4, ghost bee sting: 5",
+   "title": "Sets"
   },
   {
    "type": "patchouli:text",
