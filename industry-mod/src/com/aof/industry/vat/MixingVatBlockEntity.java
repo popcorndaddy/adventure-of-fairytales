@@ -380,7 +380,10 @@ public class MixingVatBlockEntity extends BlockEntity {
         take(s -> ItemStack.isSameItemSameTags(s, with), need);
         take(s -> s.is(Items.BLAZE_POWDER), powders);
         blaze += powders * VatRules.BREWS_PER_BLAZE - need;
-        if (fromWater) tank.drain(n * VatRules.BOTTLE, IFluidHandler.FluidAction.EXECUTE);
+        if (fromWater) {   // the last drop under a bottle goes too (a bucket of 1000 mB is three bottles of 333, not three and a drip)
+            int left = tank.getFluidAmount() - n * VatRules.BOTTLE;
+            tank.drain(left < VatRules.BOTTLE ? tank.getFluidAmount() : n * VatRules.BOTTLE, IFluidHandler.FluidAction.EXECUTE);
+        }
         brew = out.copyWithCount(1); bottles = n;
         level.playSound(null, worldPosition, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.8f, 1f);
         done(2); clearJob(); brewChanged();

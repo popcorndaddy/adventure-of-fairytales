@@ -21,7 +21,7 @@ public final class ClientSetup {
             MenuScreens.register(Registry.QUARRY_MENU.get(), QuarryScreen::new);
             ResonanceClient.setup();
             net.minecraft.client.renderer.item.ItemProperties.register(Registry.SCRYING_ORB.get(), new net.minecraft.resources.ResourceLocation("aof_industry", "attuned"),
-                    (s, l, e, seed) -> com.aof.industry.runecore.ScryingOrbItem.attuned(s) ? 1f : 0f);
+                    (s, l, who, seed) -> com.aof.industry.runecore.ScryingOrbItem.attuned(s) ? 1f : 0f);
         }));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
             e.registerBlockEntityRenderer(Registry.MECHANICAL_PRESS_BE.get(), PressRenderer::new);

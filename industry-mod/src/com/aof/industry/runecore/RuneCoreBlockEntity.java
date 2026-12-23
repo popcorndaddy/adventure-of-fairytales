@@ -169,6 +169,7 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
     /** A container's items, or one of our machines' finished results only; null for anything else. */
     @Nullable static IItemHandler handlerAt(Level level, BlockPos p, boolean resultsOnly) {
         BlockEntity be = level.getBlockEntity(p); if (be == null) return null;
+        if (be instanceof RuneCoreBlockEntity) return null;                    // a Core never stores into a Core (it would ask itself forever)
         if (be instanceof MachineBlockEntity m) return resultsOnly ? m.resultsOnly() : null;
         BlockState s = be.getBlockState();
         if (!s.is(StorageNet.STORAGE)) return null;

@@ -104,6 +104,7 @@ New tasks continue from #205.
   Done 19 Dec (Main): #201 settled, branch on `main`.
 
 ## Log (newest first; keep about the last ten lines)
+- 22 Dec 21:50, Main: reviewed Duet's #190 Industry work (`claude/project-thread-wiqmxr`) on `main-session/industry-review`: builds, all unit tests and all 144 bench tests pass after 4 mod fixes (build errors, Core crash, Wisdom, Vat drip) and bench isolation; see `docs/handoff/2026-12-22-industry-review.md`. Not checked in the real game yet.
 - 23 Dec 04:20, Duet: #190 Chapter 15 built (Scrying Orb: link to the Core, its screens from anywhere, attuned on the Rune Table for every dimension, sends the main inventory, Curios charm and key; the Quarry's done notes), not compiled. All chapters written; ready for Main's compile, bench run and review.
 - 23 Dec 03:30, Duet: #190 Chapter 14 built (Arcane Quarry: controller with a screen and four pillars, any direction; tanks for any liquid with liquid experience; Wisdom Sigil on tanks), not compiled; see the handoff.
 - 23 Dec 02:00, Duet: #190 Chapter 13 built (Assemblers in a Core's range use its gems, containers and machines; the Core's Craft tab opens one), not compiled; see the handoff.

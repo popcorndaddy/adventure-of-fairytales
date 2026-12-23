@@ -96,7 +96,7 @@ public final class RuneTests {
         var s = (HearthSmelterBlockEntity) h.getBlockEntity(at);
         is(s.bindSigil(SigilType.REACH, Direction.UP) == null, "Reach binds");
         h.runAfterDelay(180, () -> {
-            is(box.getItem(0).getCount() == 10, "it leaves the dirt alone (the smelter can't cook it)");
+            is(box.getItem(0).getCount() == 10, "it leaves the dirt alone (the smelter can't cook it): " + box.getItem(0) + " " + box.getItem(1) + " " + box.getItem(2) + " smelter " + s.getItem(0) + "," + s.getItem(1) + "," + s.getItem(2) + "," + s.getItem(3));
             is(box.getItem(1).getCount() < 20, "it took raw gold: " + box.getItem(1));
             is(box.getItem(2).getCount() < 4 || s.isBurning(), "it took coal for the fire");
             h.succeed();
