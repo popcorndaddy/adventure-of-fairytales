@@ -866,6 +866,9 @@ entry("reference", "numbers", "All the Numbers", "minecraft:clock", 0, [
          "$(li)Wild Pollen from a Meadow Comb: 25%", "Meadow Bee"),
     text("$(li)Bloom, Gale and Rime nests: 1 try per 16, 12 and 12 chunks$(li)Glow nests: 1 try per 8 chunks$(li)Thunder Bee from "
          "lightning: 25%, sure by the 5th strike, 8 blocks$(li)Storm guard: 8 blocks, 6 damage, 5 s$(li)Uneasy bees: half speed", "Wild Bees"),
+    text("$(li)Ancient Amber: about 1 brush in 12$(li)Ancient Bee: twice as slow, normal with a Moon hive within 8$(li)Ancient Nectar: 1 comb in 10"
+         "$(li)Heirloom crops: Thriving lasts 2x$(li)Field Notes: about 1 chest in 7, or 3 emeralds$(li)Full moon: Moon hives 2x, "
+         "Moonpetal spreads 1 time in 10$(li)Thunder nests: 1 try per 8 chunks", "Discoveries"),
     text("Every number here can be changed in $(item)config/mysticalbees-common.toml$(). The book keeps the default values.", "Changing Them"),
 ])
 NOTES = [

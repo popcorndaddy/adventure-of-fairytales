@@ -1,6 +1,6 @@
 # Mystical Bees phase 6, Exploration and dimensions: scope proposal (23 Dec 2026)
 
-> **Status (23 Dec 2026):** PROPOSED, waiting on the owner.
+> **Status (23 Dec 2026):** APPROVED and built on `claude/project-thread-874y6f` (board #214). Owner's changes: relic drops and the milder Heirloom Seeds ("Yes, build that"); Field Notes are open lore, nothing locked ("keep the field notes open"); terracotta look with a rare Mummy look-alike; all art approved ("Put them in").
 
 Owner, 23 Dec: "Start phase 6" (phases 3 to 5 tested on his PC later).
 

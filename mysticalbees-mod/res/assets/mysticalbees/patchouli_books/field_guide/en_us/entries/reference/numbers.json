@@ -36,6 +36,11 @@
   },
   {
    "type": "patchouli:text",
+   "text": "$(li)Ancient Amber: about 1 brush in 12$(li)Ancient Bee: twice as slow, normal with a Moon hive within 8$(li)Ancient Nectar: 1 comb in 10$(li)Heirloom crops: Thriving lasts 2x$(li)Field Notes: about 1 chest in 7, or 3 emeralds$(li)Full moon: Moon hives 2x, Moonpetal spreads 1 time in 10$(li)Thunder nests: 1 try per 8 chunks",
+   "title": "Discoveries"
+  },
+  {
+   "type": "patchouli:text",
    "text": "Every number here can be changed in $(item)config/mysticalbees-common.toml$(). The book keeps the default values.",
    "title": "Changing Them"
   }
