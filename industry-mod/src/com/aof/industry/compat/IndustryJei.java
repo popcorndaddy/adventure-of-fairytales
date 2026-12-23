@@ -124,19 +124,23 @@ public final class IndustryJei implements IModPlugin {
         }
         return out;
     }
-    /** What brushing crushed ore on the Sifting Table can turn up besides nuggets, per crushed ore. */
+    /** What sifting crushed ore can turn up besides nuggets, per crushed ore: by hand on the Sifting Table, and in the Sifter. */
     static List<ChanceCategory.Roll> brushing() {
         var tags = net.minecraftforge.registries.ForgeRegistries.ITEMS.tags();
         if (tags == null) return List.of();
-        double each = com.aof.industry.ServerConfig.SPEC.isLoaded() ? com.aof.industry.ServerConfig.SIFT_FINDS.get() : 0.05;
-        List<ItemStack> common = new ArrayList<>(), rare = new ArrayList<>();
-        tags.getTag(com.aof.industry.ore.SiftingTableBlockEntity.FINDS).forEach(i -> common.add(new ItemStack(i)));
-        tags.getTag(com.aof.industry.ore.SiftingTableBlockEntity.RARE).forEach(i -> rare.add(new ItemStack(i)));
-        List<List<ItemStack>> items = new ArrayList<>(); List<Double> odds = new ArrayList<>();
-        if (!common.isEmpty()) { items.add(common); odds.add(rare.isEmpty() ? each : each * 0.75); }
-        if (!rare.isEmpty()) { items.add(rare); odds.add(each * 0.25); }
-        if (items.isEmpty()) return List.of();
-        return List.of(new ChanceCategory.Roll(Ingredient.of(Registry.CRUSHED_IRON.get(), Registry.CRUSHED_GOLD.get(), Registry.CRUSHED_COPPER.get(), Registry.CRUSHED_MOONSILVER.get()), items, odds, "jei.aof_industry.brushing_note"));
+        List<ChanceCategory.Roll> out = new ArrayList<>();
+        for (boolean hand : new boolean[]{true, false}) {
+            List<List<ItemStack>> items = new ArrayList<>(); List<Double> odds = new ArrayList<>();
+            for (var t : com.aof.industry.ore.OreFinds.Tier.values()) {
+                double share = com.aof.industry.ore.OreFinds.share(t, hand);
+                if (share <= 0) continue;
+                List<ItemStack> l = new ArrayList<>(); tags.getTag(t.tag).forEach(i -> l.add(new ItemStack(i)));
+                items.add(l); odds.add(com.aof.industry.ore.OreFinds.chance(hand) * share);
+            }
+            if (!items.isEmpty()) out.add(new ChanceCategory.Roll(Ingredient.of(Registry.CRUSHED_IRON.get(), Registry.CRUSHED_GOLD.get(), Registry.CRUSHED_COPPER.get(), Registry.CRUSHED_MOONSILVER.get()),
+                    items, odds, hand ? "jei.aof_industry.brushing_note" : "jei.aof_industry.sifter_note"));
+        }
+        return out;
     }
 
     private static void info(IRecipeRegistration r, ItemLike it, String key) { r.addIngredientInfo(it, Component.translatable(key)); }
@@ -255,7 +259,7 @@ public final class IndustryJei implements IModPlugin {
             b.addSlot(RecipeIngredientRole.INPUT, 5, 9).setStandardSlotBackground().addIngredients(r.ingredient());
             b.addSlot(RecipeIngredientRole.OUTPUT, 70, 9).setOutputSlotBackground().addItemStack(r.result());
             ItemStack n = r.nugget();
-            int each = com.aof.industry.ServerConfig.SPEC.isLoaded() ? com.aof.industry.ServerConfig.SIFT_NUGGETS.get() : 6;
+            int each = com.aof.industry.ServerConfig.SPEC.isLoaded() ? com.aof.industry.ServerConfig.SIFT_NUGGETS.get() : 4;
             if (!n.isEmpty() && each > 0) b.addSlot(RecipeIngredientRole.OUTPUT, 102, 9).setOutputSlotBackground().addItemStack(n.copyWithCount(each));
         }
         @Override public void draw(com.aof.industry.ore.SiftingRecipe r, IRecipeSlotsView v, GuiGraphics g, double mx, double my) {

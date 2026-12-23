@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "#minecraft:decorated_pot_sherds"
+    "minecraft:flint",
+    "minecraft:clay_ball",
+    "minecraft:bone"
   ]
 }

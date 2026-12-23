@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
+    "minecraft:diamond",
+    "minecraft:emerald",
+    "#minecraft:decorated_pot_sherds",
     {
       "id": "betterarcheology:artifact_shards",
       "required": false

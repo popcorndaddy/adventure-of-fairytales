@@ -487,5 +487,6 @@
   "screen.aof_industry.machine.auto_output.on": "Auto-Output: On",
   "screen.aof_industry.machine.auto_output.off": "Auto-Output: Off",
   "screen.aof_industry.machine.auto_output.desc": "Pushes results into a touching pipe or container",
-  "screen.aof_industry.machine.powered": "Powered by an Ember Generator or rotation"
+  "screen.aof_industry.machine.powered": "Powered by an Ember Generator or rotation",
+  "jei.aof_industry.sifter_note": "Per crushed ore in a Sifter"
 }

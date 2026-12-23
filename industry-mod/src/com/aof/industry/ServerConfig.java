@@ -36,8 +36,8 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.DoubleValue CREATE_STRESS;
     public static final ForgeConfigSpec.DoubleValue CREATE_MIN_SPEED;
 
-    public static final ForgeConfigSpec.IntValue SIFT_NUGGETS, SIFT_BED, SIFT_STROKES;
-    public static final ForgeConfigSpec.DoubleValue SIFT_FINDS;
+    public static final ForgeConfigSpec.IntValue SIFT_NUGGETS, SIFTER_NUGGETS, SIFT_BED, SIFT_STROKES;
+    public static final ForgeConfigSpec.DoubleValue SIFT_FINDS, CRUSH_BONUS;
 
     public static final ForgeConfigSpec.IntValue BELT_LENGTH;
     public static final ForgeConfigSpec.IntValue BELTS_PER_WHEEL;
@@ -208,14 +208,18 @@ public final class ServerConfig {
         WISDOM_RANGE = b.comment("How many blocks a tank with a Wisdom Sigil reaches for experience: machines' work, the Quarry and loose orbs.").defineInRange("wisdomRange", 8, 2, 32);
         b.pop();
         b.push("sifting");
-        SIFT_NUGGETS = b.comment("Nuggets from each crushed ore, by hand or in a Sifter. The ore itself still smelts into 1 ingot (6 nuggets = about 1.7 ingots per ore).")
-                .defineInRange("nuggetsPerOre", 6, 0, 64);
+        CRUSH_BONUS = b.comment("Chance for each raw ore in a Crusher to give a second Crushed Ore.")
+                .defineInRange("crusherBonusChance", 0.35, 0.0, 1.0);
+        SIFT_NUGGETS = b.comment("Nuggets from each crushed ore brushed on a Sifting Table. The sifted ore itself still smelts into 1 ingot.")
+                .defineInRange("nuggetsByHand", 4, 0, 64);
+        SIFTER_NUGGETS = b.comment("Nuggets from each crushed ore in a Sifter.")
+                .defineInRange("nuggetsInSifter", 3, 0, 64);
         SIFT_BED = b.comment("The most crushed ore a Sifting Table holds at once.")
                 .defineInRange("tableHolds", 8, 1, 64);
         SIFT_STROKES = b.comment("Brush strokes to clear the table. A vanilla brush makes 2 a second; better brushes are faster.")
                 .defineInRange("strokes", 8, 1, 100);
-        SIFT_FINDS = b.comment("Chance for each ore brushed by hand to turn up something old (0.01 = 1%).")
-                .defineInRange("findChance", 0.01, 0.0, 1.0);
+        SIFT_FINDS = b.comment("Chance for each crushed ore brushed by hand to turn up a find (0.03 = 3%). A Sifter finds half as often, and never the very rare finds.")
+                .defineInRange("findChance", 0.03, 0.0, 1.0);
         b.pop();
         SPEC = b.build();
     }
