@@ -1560,6 +1560,8 @@ public final class SelfTest {
             fp.setItemSlot(EquipmentSlot.CHEST, MysticalBees.STORMFORGED_CHESTPLATE.get().getDefaultInstance());
             fp.setItemSlot(EquipmentSlot.LEGS, MysticalBees.STORMFORGED_LEGGINGS.get().getDefaultInstance());
             fp.setItemSlot(EquipmentSlot.FEET, MysticalBees.STORMFORGED_BOOTS.get().getDefaultInstance());
+            for (EquipmentSlot es : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET})
+                fp.getAttributes().addTransientAttributeModifiers(fp.getItemBySlot(es).getAttributeModifiers(es));   // as the next tick would
             double kb = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);
             check(Math.abs(kb - 0.40) < 0.01, "Full set gives 40% knockback resistance", "got " + kb);
             double armour = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
