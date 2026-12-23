@@ -204,7 +204,8 @@ public class MysticalBees {
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.HiveSurvey.class);   // 1.4.0 test worlds: Frost to Rime
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.GardenEvents.class);
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.GardenFx.class);
-        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.sets.SetMagic.class);           // sets: full-set school bonus
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.sets.SetMagic.class);
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.sets.Meters.class);             // sets: Charge and Souls           // sets: full-set school bonus
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormAbilities());
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormEffects());
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.breeding.LightningMutation());   // Thunder Bees from lightning
@@ -220,6 +221,7 @@ public class MysticalBees {
                     bus.addListener(com.aof.mysticalbees.client.ClientSetup::particles); bus.addListener(com.aof.mysticalbees.client.ClientSetup::renderers);
                     bus.addListener(com.aof.mysticalbees.client.ClientSetup::itemColors);
                     bus.addListener(com.aof.mysticalbees.client.ClientSetup::extraModels);
+                    bus.addListener(com.aof.mysticalbees.client.MeterHud::register);
                     bus.addListener(com.aof.mysticalbees.client.FieldGuideClient::setup); });
         // the Field Guide opens in the shared AOF book screen (Patchouli's own stays as the classic option)
         com.aof.mysticalbees.books.BookOpener.intercept(new net.minecraft.resources.ResourceLocation("mysticalbees", "field_guide"));

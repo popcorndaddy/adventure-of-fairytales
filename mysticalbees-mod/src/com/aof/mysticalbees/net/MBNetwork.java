@@ -20,7 +20,7 @@ import java.util.function.Supplier;
 
 /** Tiny request/answer channel so Jade can show a crop's pollination and garden health on the client. */
 public final class MBNetwork {
-    private static final String VERSION = "4";
+    private static final String VERSION = "5";
     public static SimpleChannel CHANNEL;
 
     public static void init() {
@@ -29,6 +29,7 @@ public final class MBNetwork {
         CHANNEL.registerMessage(0, Query.class, Query::write, Query::read, Query::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(1, Info.class, Info::write, Info::read, Info::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(2, Bolts.class, Bolts::write, Bolts::read, Bolts::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(3, MeterSync.class, MeterSync::write, MeterSync::read, MeterSync::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     public record Query(BlockPos pos) {

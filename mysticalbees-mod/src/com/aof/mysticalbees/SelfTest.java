@@ -1524,6 +1524,15 @@ public final class SelfTest {
             check(Math.abs(armour - 36) < 0.01, "Full set gives 36 armour", "got " + armour);
             double hp = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
             check(Math.abs(hp - 28) < 0.01, "Full set gives +4 hearts", "max health " + hp);
+            // Charge and Souls
+            fp.getPersistentData().remove("mysticalbees_meters");
+            com.aof.mysticalbees.sets.Meters.addCharge(fp, 95); com.aof.mysticalbees.sets.Meters.addCharge(fp, 20);
+            check(com.aof.mysticalbees.sets.Meters.charge(fp) == 100, "Charge stops at 100", "got " + com.aof.mysticalbees.sets.Meters.charge(fp));
+            check(com.aof.mysticalbees.sets.Meters.spendCharge(fp, 50) && com.aof.mysticalbees.sets.Meters.charge(fp) == 50
+                    && !com.aof.mysticalbees.sets.Meters.spendCharge(fp, 60), "Charge spends only when there is enough", null);
+            com.aof.mysticalbees.sets.Meters.addSouls(fp, 25);
+            check(com.aof.mysticalbees.sets.Meters.souls(fp) == 20, "Souls stop at 20", "got " + com.aof.mysticalbees.sets.Meters.souls(fp));
+            fp.getPersistentData().remove("mysticalbees_meters");
         } finally {
             for (EquipmentSlot sl : EquipmentSlot.values()) fp.setItemSlot(sl, saved[sl.ordinal()]);
             reset(fp);
