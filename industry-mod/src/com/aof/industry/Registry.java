@@ -285,7 +285,7 @@ public final class Registry {
     }
     // ---- Stage III, Ch 14: the Arcane Quarry and tanks (owner approved 23 Dec) ----
     private static BlockBehaviour.Properties quarryMachine() {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 8.0f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion();
+        return BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).strength(3.5f, 8.0f).sound(SoundType.DEEPSLATE_BRICKS).requiresCorrectToolForDrops().noOcclusion();
     }
     public static final RegistryObject<Block> QUARRY_CONTROLLER = block("quarry_controller", () -> new com.aof.industry.quarry.QuarryControllerBlock(
             quarryMachine().lightLevel(s -> s.getValue(com.aof.industry.quarry.QuarryControllerBlock.LIT) ? 9 : 2)));

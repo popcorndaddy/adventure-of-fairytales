@@ -28,8 +28,7 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.LongValue GEM_ROUGH, GEM_CUT, GEM_POLISHED, GEM_RADIANT;
     public static final ForgeConfigSpec.IntValue EXTRACTOR_REACH, EXTRACTOR_MOST, SLIVER_MB, BLOOM_MB, CLUSTER_MB, ATTUNE_RATE, RESONANCE_PER_MB, CELL_CAPACITY, STREAM_REACH;
     public static final ForgeConfigSpec.BooleanValue ANVIL_BEAT;
-    public static final ForgeConfigSpec.IntValue QUARRY_MOST_SIZE, QUARRY_MOST_TUNNEL, QUARRY_RESONANCE, QUARRY_CELL_REACH, TANK_COPPER, TANK_EMBERBRASS, TANK_MOONSILVER, WISDOM_RANGE;
-    public static final ForgeConfigSpec.BooleanValue QUARRY_PICK_WEAR;
+    public static final ForgeConfigSpec.IntValue QUARRY_MOST_SIZE, QUARRY_MOST_TUNNEL, QUARRY_RESONANCE, QUARRY_CELL_REACH, QUARRY_MOST_OFFSET, QUARRY_WEAR_EVERY, TANK_COPPER, TANK_EMBERBRASS, TANK_MOONSILVER, WISDOM_RANGE;
 
     public static final ForgeConfigSpec.BooleanValue ROTATION;
     public static final ForgeConfigSpec.DoubleValue ROTATION_SPEED, ENGINE_SPEED;
@@ -203,9 +202,11 @@ public final class ServerConfig {
         QUARRY_MOST_SIZE = b.comment("The widest and longest the Arcane Quarry's area may be, in blocks.").defineInRange("mostSize", 64, 1, 256);
         QUARRY_MOST_TUNNEL = b.comment("The deepest it may be set to dig; also how far a Quarry on a wall tunnels when set to Bedrock.").defineInRange("mostDepth", 128, 1, 512);
         QUARRY_RESONANCE = b.comment("Resonance each block takes from the Cells (Efficiency Upgrades take 15% off each).",
-                "At 16, a Cell of 50,000 digs about 3,000 blocks.").defineInRange("resonancePerBlock", 16, 0, 10000);
+                "At 2, a Cell of 50,000 digs about 25,000 blocks.").defineInRange("resonancePerBlock", 2, 0, 10000);
         QUARRY_CELL_REACH = b.comment("How many blocks from the Quarry Controller it looks for Cells.").defineInRange("cellReach", 8, 2, 32);
-        QUARRY_PICK_WEAR = b.comment("Whether the pickaxe wears as it works (Unbreaking helps; it stops at 1 durability left, never breaking it).").define("pickaxeWears", true);
+        QUARRY_MOST_OFFSET = b.comment("The farthest the area may start from the Quarry Controller, in blocks.").defineInRange("mostOffset", 10, 1, 32);
+        QUARRY_WEAR_EVERY = b.comment("The pickaxe loses 1 durability for every this many blocks (Unbreaking stretches it; it stops at 1 durability left, never breaking).")
+                .defineInRange("blocksPerDurability", 6, 1, 1000);
         b.pop();
         b.push("tanks");
         TANK_COPPER = b.comment("Buckets a Copper Tank holds.").defineInRange("copperBuckets", 8, 1, 10000);

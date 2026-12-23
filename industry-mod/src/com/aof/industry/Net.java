@@ -33,6 +33,7 @@ public final class Net {
         CHANNEL.registerMessage(12, CoreTab.class, CoreTab::write, CoreTab::new, CoreTab::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(13, OrbKey.class, OrbKey::write, OrbKey::new, OrbKey::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(14, Note.class, Note::write, Note::new, Note::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(15, QuarryIgnore.class, QuarryIgnore::write, QuarryIgnore::new, QuarryIgnore::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
     public static void toServer(Object m) { CHANNEL.sendToServer(m); }
     public static void to(ServerPlayer p, Object m) { CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), m); }
@@ -165,6 +166,21 @@ public final class Net {
                     var core = far != null ? far : p.level().getBlockEntity(m.core) instanceof com.aof.industry.runecore.RuneCoreBlockEntity c ? c : null;
                     if (core != null && core.awake()) core.open(p);
                 }
+            });
+            c.get().setPacketHandled(true);
+        }
+    }
+
+    /** Quarry Controller: add an entry to its ignore list, or take one off. */
+    public record QuarryIgnore(int menu, String entry, boolean add) {
+        QuarryIgnore(FriendlyByteBuf b) { this(b.readVarInt(), b.readUtf(256), b.readBoolean()); }
+        void write(FriendlyByteBuf b) { b.writeVarInt(menu); b.writeUtf(entry, 256); b.writeBoolean(add); }
+        void handle(Supplier<NetworkEvent.Context> c) {
+            c.get().enqueueWork(() -> {
+                ServerPlayer p = c.get().getSender();
+                if (p == null || p.isSpectator() || !(p.containerMenu instanceof com.aof.industry.quarry.QuarryMenu m) || m.containerId != menu || !m.stillValid(p)) return;
+                if (p.level().getBlockEntity(m.pos) instanceof com.aof.industry.quarry.QuarryControllerBlockEntity e && !e.ignore(entry, add) && add)
+                    p.displayClientMessage(net.minecraft.network.chat.Component.translatable("screen.aof_industry.quarry.ignore.unknown", entry), true);
             });
             c.get().setPacketHandled(true);
         }

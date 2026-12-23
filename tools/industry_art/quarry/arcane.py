@@ -3,8 +3,8 @@ redraw). Same family as the Rune Table and the Rune Core: deep green-black dress
 Painted face by face by the rune painter (runes/models.py through core/models.py) on quarry_machine.png.
   quarry_controller(_lit)  a carved stone lectern: a stepped plinth, a block carved with a pickaxe glyph on the front, Runesteel
                            posts at the corners, and a sloped Runesteel reading slate rimmed in brass with the scrying circle you set
-                           the dig on; a tiny gem floats over the slate's
-                           centre with small orbs circling it, like the Core (the orbs turn in the renderer). Lit: the glyph and circle glow.
+                           the dig on; a tiny gem floats over the slate's centre with five small orbs circling it, like the Core
+                           (quarry_gem and quarry_wisp, turned by QuarryRenderer). Lit: the glyph and circle glow.
   quarry_pillar(_lit)      a carved obelisk for each corner: a dressed base, a carved shaft bound in brass that narrows to a stepped
                            point, and a floating crystal the light leaves from. Lit: the shaft's glyph glows.
     python3 arcane.py <assets/aof_industry>"""
@@ -64,10 +64,7 @@ def controller(c, lit):
     box(c, (1.5, 11, 1.5), (14.5, 12.5, 14.5), 'rstone')                                       # the cap stone
     box(c, (2.5, 12.5, 2.5), (13.5, 13, 13.5), 'brass')                                         # the brass rim
     box(c, (3.5, 13, 3.5), (12.5, 13.25, 12.5), 'slate' + L, glow=lit)                           # the scrying slate set in it
-    crystal(c, 8, 17.6, 8, .27)                                                                 # the tiny gem over the slate
-    for k in range(5):                                                                          # orbs circling it (renderer)
-        an = math.radians(k * 72 + 15); x, z, y = 8 + 3.4 * math.cos(an), 8 + 3.4 * math.sin(an), 16.6 + .9 * math.sin(k * 1.9)
-        box(c, (x - .45, y - .45, z - .45), (x + .45, y + .45, z + .45), 'wisp', glow=True)
+    # the tiny gem over the slate and the orbs circling it are their own models (quarry_gem, quarry_wisp): QuarryRenderer turns them
 
 def pillar(p, lit):
     """A slim obelisk that narrows as it rises, so it never reads as one of the Core's pylons."""
@@ -84,6 +81,8 @@ def pillar(p, lit):
 
 for lit in (False, True):
     controller('quarry_controller' + ('_lit' if lit else ''), lit); pillar('quarry_pillar' + ('_lit' if lit else ''), lit)
+crystal('quarry_gem', 8, 8, 8, .27)                                                             # drawn at y 17.6 over the slate
+box('quarry_wisp', (7.55, 7.55, 7.55), (8.45, 8.45, 8.45), 'wisp', glow=True)                   # one of the five orbs
 
 def element(part, i, e):
     out = {"from": [round(v, 3) for v in e['lo']], "to": [round(v, 3) for v in e['hi']], "faces": {}}

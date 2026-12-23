@@ -56,18 +56,25 @@ public final class MultiblockGhost {
     }
 
     private static void draw(Level level, BlockPos core, List<Map.Entry<BlockPos, Block>> parts, PoseStack ps, Vec3 cam, MultiBufferSource buf) {
-        var blocks = Minecraft.getInstance().getBlockRenderer();
         for (var part : parts) {
-            BlockPos at = core.offset(part.getKey()); BlockState here = level.getBlockState(at);
-            if (here.is(part.getValue())) continue;                                  // already built
-            boolean blocked = !here.canBeReplaced();
-            BlockState want = part.getValue().defaultBlockState();
-            ps.pushPose(); ps.translate(at.getX() - cam.x, at.getY() - cam.y, at.getZ() - cam.z);
-            ps.translate(0.5, 0.5, 0.5); ps.scale(0.98f, 0.98f, 0.98f); ps.translate(-0.5, -0.5, -0.5);   // just inside the block, so it doesn't flicker
-            VertexConsumer vc = new Faded(buf.getBuffer(RenderType.translucent()), blocked ? 1f : 0.75f, blocked ? 0.35f : 0.85f, blocked ? 0.35f : 1f);
-            blocks.getModelRenderer().renderModel(ps.last(), vc, want, blocks.getBlockModel(want), 1f, 1f, 1f, 0xF000F0, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, RenderType.translucent());
-            ps.popPose();
+            BlockPos at = core.offset(part.getKey());
+            if (level.getBlockState(at).is(part.getValue())) continue;               // already built
+            ghost(level, at, part.getValue().defaultBlockState(), ps, at.getX() - cam.x, at.getY() - cam.y, at.getZ() - cam.z, buf);
         }
+    }
+    /** One see-through block (the Quarry's missing pillars use it too), drawn from a block entity renderer at {@code origin}. */
+    public static void one(Level level, BlockPos at, BlockState want, PoseStack ps, BlockPos origin, MultiBufferSource buf) {
+        if (level == null || level.getBlockState(at).is(want.getBlock())) return;
+        ghost(level, at, want, ps, at.getX() - origin.getX(), at.getY() - origin.getY(), at.getZ() - origin.getZ(), buf);
+    }
+    private static void ghost(Level level, BlockPos at, BlockState want, PoseStack ps, double x, double y, double z, MultiBufferSource buf) {
+        var blocks = Minecraft.getInstance().getBlockRenderer();
+        boolean blocked = !level.getBlockState(at).canBeReplaced();                 // something else is in the way: red
+        ps.pushPose(); ps.translate(x, y, z);
+        ps.translate(0.5, 0.5, 0.5); ps.scale(0.98f, 0.98f, 0.98f); ps.translate(-0.5, -0.5, -0.5);   // just inside the block, so it doesn't flicker
+        VertexConsumer vc = new Faded(buf.getBuffer(RenderType.translucent()), blocked ? 1f : 0.75f, blocked ? 0.35f : 0.85f, blocked ? 0.35f : 1f);
+        blocks.getModelRenderer().renderModel(ps.last(), vc, want, blocks.getBlockModel(want), 1f, 1f, 1f, 0xF000F0, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, RenderType.translucent());
+        ps.popPose();
     }
 
     /** Passes vertices on, tinted and see-through. */

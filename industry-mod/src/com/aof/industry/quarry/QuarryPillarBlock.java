@@ -20,7 +20,7 @@ import java.util.Map;
 /**
  * A Quarry Pillar: one stands one block outside each corner of the area the Quarry Controller sets. It points out of the surface
  * it's placed on (FACING), so four on a floor dig down, four on a wall tunnel in, four on a ceiling dig up. LIT while the Quarry
- * runs (green lamps, blue vents, the emitter on top lit). No block entity: the controller draws the light, the pickaxes and the
+ * runs (the glyph on its shaft glows). No block entity: the controller draws the light, the pickaxes and the
  * flying items for all four.
  */
 public class QuarryPillarBlock extends Block {
@@ -28,8 +28,8 @@ public class QuarryPillarBlock extends Block {
     public static final BooleanProperty LIT = BooleanProperty.create("lit");
     private static final Map<Direction, VoxelShape> SHAPES = new EnumMap<>(Direction.class);
     static {
-        // base 1..15 x 0..5, column 4..12 to 16 (the head and emitter above the block are only drawn)
-        double[][] boxes = {{1, 0, 1, 15, 5, 15}, {4, 5, 4, 12, 16, 12}};
+        // the dressed base, then the carved shaft (the narrower top, the point and the crystal above the block are only drawn)
+        double[][] boxes = {{2.5, 0, 2.5, 13.5, 3.5, 13.5}, {5, 3.5, 5, 11, 16, 11}};
         for (Direction d : Direction.values()) {
             VoxelShape s = Shapes.empty();
             for (double[] b : boxes) s = Shapes.or(s, turned(b, d));

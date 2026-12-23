@@ -1,7 +1,7 @@
 """Previews of the Arcane Quarry's four Corners, rendered from the real model files with zview: one Corner close up (idle with its
 pickaxes circling, and at work), and the four set round a square with light running between them. The pickaxes are a real
 diamond pickaxe's item texture, drawn flat with a soft glow as the renderer will draw the item.
-    python3 preview.py <assets dir written by machine.py> <out dir>"""
+    python3 preview.py <assets dir written by arcane.py> <out dir>"""
 import math, os, sys
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H + '/../zview')
@@ -51,7 +51,7 @@ class Shot:
 
 LENS = 24.5
 def corner(sh, at=(0, 0, 0), lit=False, t=0.0, picks=0):
-    """A Quarry Pillar (quarry/machine.py): the light leaves from the emitter lens on top; your pickaxe circles it while idle."""
+    """A Quarry Pillar (quarry/arcane.py): the light leaves from the emitter lens on top; your pickaxe circles it while idle."""
     sh.model('quarry_pillar' + ('_lit' if lit else ''), Z.shift(*at))
     hub = np.array([at[0] + 8, at[1] + LENS, at[2] + 8], float)
     if lit: sh.halo(hub, 4, (150, 200, 255), 150)

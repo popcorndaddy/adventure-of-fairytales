@@ -40,7 +40,9 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryControllerBlock
     @Override public boolean shouldRenderOffScreen(QuarryControllerBlockEntity be) { return true; }
     @Override public int getViewDistance() { return 128; }
     static final int VIOLET = 0xC4A0FF, CENTRE = 0xFFECC8;
-    static final double LENS = 24.5 / 16;
+    static final double LENS = 25.0 / 16;                                   // the pillar's floating crystal
+    public static final net.minecraft.resources.ResourceLocation GEM = new net.minecraft.resources.ResourceLocation("aof_industry", "block/quarry_gem"),
+            WISP = new net.minecraft.resources.ResourceLocation("aof_industry", "block/quarry_wisp");
 
     @Override public void render(QuarryControllerBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
         var level = be.getLevel(); if (level == null) return;
@@ -48,7 +50,7 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryControllerBlock
         BlockPos o = be.getBlockPos();
         QuarryRules.Area ar = be.area();
         ItemStack pick = be.pickaxe();
-        if (ar == null) return;
+        gem(be, ps, buf, now);
         int[][] pil = ar.pillars(); int[] d = ar.dig();
         Vec3 up = new Vec3(-d[0], -d[1], -d[2]);
         Vec3[] lens = new Vec3[4];
@@ -97,6 +99,19 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryControllerBlock
             for (int m = 1; m <= 4; m++)                                            // the mist trailing under it
                 RuneRenderers.halo(ps, buf, x + .12 * Math.sin(ft * .2 + m), y - .14 * m, z + .12 * Math.cos(ft * .17 + m * 2), (float) (.22 + .03 * m), (int) (130 * Math.min(1, q.glow()) * (1 - m * .2)));
         }
+    }
+
+    /** The tiny gem over the slate, turning slowly and bobbing, with five orbs circling it like the Core's; faster while digging. */
+    static void gem(QuarryControllerBlockEntity be, PoseStack ps, MultiBufferSource buf, double now) {
+        boolean on = be.running(); double spin = now * (on ? 3.0 : 1.2);
+        Vec3 c = new Vec3(.5, 17.6 / 16 + .03 * Math.sin(now * .08), .5);
+        CoreRenderers.model(ps, buf, GEM, c, new org.joml.Quaternionf().rotateY((float) Math.toRadians(spin)), 1f, LightTexture.FULL_BRIGHT, true);
+        for (int k = 0; k < 5; k++) {
+            double a = Math.toRadians(k * 72 + spin * 1.6), y = c.y - 1 / 16.0 + .06 * Math.sin(now * .1 + k * 1.9);
+            Vec3 w = new Vec3(.5 + 3.4 / 16 * Math.cos(a), y, .5 + 3.4 / 16 * Math.sin(a));
+            CoreRenderers.model(ps, buf, WISP, w, new org.joml.Quaternionf(), 1f, LightTexture.FULL_BRIGHT, true);
+        }
+        if (on) RuneRenderers.halo(ps, buf, c.x, c.y, c.z, .25f, 120);
     }
 
     /** A point on a circle of radius r round the axis {@code up}, at angle a. */
@@ -165,12 +180,15 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryControllerBlock
         line(lines, ps, cc.subtract(side1), cc.add(side1), CENTRE, 255); line(lines, ps, cc.subtract(side2), cc.add(side2), CENTRE, 255);
         line(lines, ps, cc, cc.add(upv.scale(2.5)), CENTRE, 230);
         RuneRenderers.halo(ps, buf, cc.x + upv.x * 2.5, cc.y + upv.y * 2.5, cc.z + upv.z * 2.5, .3f, 200);
-        // where each missing pillar goes
+        // where each missing pillar goes: a see-through pillar standing there, pointing the way it must, and a pulsing frame
         boolean[] there = be.pillarsThere(ar); int[][] pil = ar.pillars();
+        var ghost = com.aof.industry.Registry.QUARRY_PILLAR.get().defaultBlockState().setValue(com.aof.industry.quarry.QuarryPillarBlock.FACING, be.pillarFacing());
         for (int i = 0; i < 4; i++) if (!there[i]) {
             double pulse = .5 + .5 * Math.sin(now * .15);
-            double[] plo = {pil[i][0] - o.getX() + .15, pil[i][1] - o.getY() + .15, pil[i][2] - o.getZ() + .15}, phi = {plo[0] + .7, plo[1] + .7, plo[2] + .7};
+            double[] plo = {pil[i][0] - o.getX() + .05, pil[i][1] - o.getY() + .05, pil[i][2] - o.getZ() + .05}, phi = {plo[0] + .9, plo[1] + .9, plo[2] + .9};
             edges(lines, ps, plo, phi, CENTRE, (int) (120 + 120 * pulse));
+            BlockPos at = new BlockPos(pil[i][0], pil[i][1], pil[i][2]);
+            MultiblockGhost.one(be.getLevel(), at, ghost, ps, o, buf);
         }
         // labels
         label(ps, buf, cc.add(upv.scale(3.1)), Component.translatable("screen.aof_industry.quarry.label.centre"));

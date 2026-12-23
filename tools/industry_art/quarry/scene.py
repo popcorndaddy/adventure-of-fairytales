@@ -2,7 +2,7 @@
 from all four to a point over the middle, then down the shaft; the real pickaxes working at the bottom (one winding up, one striking,
 one carrying) and what they break riding the light up. Rendered from the real model files with zview, the ground cut away so the
 pit shows.
-    python3 scene.py <assets dir written by machine.py> <out dir>"""
+    python3 scene.py <assets dir written by arcane.py> <out dir>"""
 import math, os, sys, json, tempfile
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H + '/../zview'); sys.path.insert(0, H)
