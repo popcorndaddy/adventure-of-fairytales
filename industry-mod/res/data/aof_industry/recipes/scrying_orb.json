@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "GRG",
+    "BBB"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:purple_stained_glass"
+    },
+    "R": {
+      "item": "aof_industry:resonance_block"
+    },
+    "B": {
+      "item": "aof_industry:emberbrass_ingot"
+    }
+  },
+  "result": {
+    "item": "aof_industry:scrying_orb"
+  }
+}

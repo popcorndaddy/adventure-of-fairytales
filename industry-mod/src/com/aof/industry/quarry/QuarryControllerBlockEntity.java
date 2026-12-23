@@ -68,6 +68,8 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
     private final List<Pick> picks = new ArrayList<>();
     private final List<Flight> flights = new ArrayList<>();
     private float xp;
+    /** Who pressed Start (they get the done notes), what it has mined this run, and the last status they were told of. */
+    @Nullable private java.util.UUID starter; private int mined; private Status told = Status.READY, lastNote; private long lastNoteAt = -100000;
     /** 0 the pickaxe, 1 to 4 the upgrades. */
     final ItemStackHandler tools = new ItemStackHandler(5) {
         @Override public boolean isItemValid(int slot, ItemStack s) {
@@ -159,7 +161,9 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         refresh();
         if (status == Status.NO_PILLAR || status == Status.PILLARS || status == Status.NO_PICK || status == Status.PICK_WORN) return;
         if (status == Status.DONE) restart();
-        running = true; show = false; status = Status.DIGGING; lights(true); changed();
+        if (who != null) starter = who.getUUID();
+        if (ci == QuarryRules.first(0, width)[0] && cj == 1 && ck == 0) mined = 0;
+        running = true; show = false; status = Status.DIGGING; told = Status.DIGGING; lights(true); changed();
         level.playSound(null, worldPosition, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 0.6f, 0.7f);
     }
     void stop() {
@@ -190,12 +194,30 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
     }
     static boolean worn(ItemStack pick) { return ServerConfig.QUARRY_PICK_WEAR.get() && pick.isDamageableItem() && pick.getDamageValue() >= pick.getMaxDamage() - 1; }
 
+    // ---- done notes (Ch 15): to whoever started it, wherever they are ----
+    private void tell() {
+        if (status == told) return;
+        told = status;
+        if (status == Status.DIGGING || status == Status.READY || level == null || level.getServer() == null || starter == null) return;
+        if (status != Status.DONE && status != Status.FULL && status != Status.PICK_WORN && status != Status.NO_POWER) return;
+        long now = level.getGameTime();
+        if (status == lastNote && now - lastNoteAt < 1200) return;          // the same warning at most once a minute
+        lastNote = status; lastNoteAt = now;
+        var p = level.getServer().getPlayerList().getPlayer(starter); if (p == null) return;
+        boolean warn = status != Status.DONE;
+        Component title = Component.translatable(warn ? "toast.aof_industry.quarry.stopped" : "toast.aof_industry.quarry.done");
+        Component line = status == Status.DONE ? Component.translatable("toast.aof_industry.quarry.dug", width, length, mined) : Component.translatable(status.key());
+        ItemStack icon = pickaxe().isEmpty() ? new ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE) : pickaxe().copyWithCount(1);
+        com.aof.industry.Net.to(p, new com.aof.industry.Net.Note(icon, title, line, warn));
+    }
+
     // ---- digging --------------------------------------------------------------------------------------------------------------
     public static void serverTick(Level level, BlockPos pos, BlockState s, QuarryControllerBlockEntity e) { e.tick(); }
     private void tick() {
         long now = level.getGameTime();
         land(now);
         if (now % 20 == 0) refresh();
+        tell();
         if (!running) return;
         QuarryRules.Area ar = area();
         if (ar == null || pillarsPlaced < 4) { status = ar == null ? Status.NO_PILLAR : Status.PILLARS; stop(); return; }
@@ -255,7 +277,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         Vec3 from = Vec3.atCenterOf(b);
         boolean core = core(ar) != null;
         Vec3 to = core ? meet(ar) : Vec3.atCenterOf(worldPosition).add(0, .6, 0);
-        for (ItemStack d : drops) if (!d.isEmpty() && !thrownAway(d)) flights.add(new Flight(d, from, to, level.getGameTime(), core));
+        for (ItemStack d : drops) if (!d.isEmpty() && !thrownAway(d)) { flights.add(new Flight(d, from, to, level.getGameTime(), core)); mined += d.getCount(); }
         if (xp >= 1) { int whole = (int) xp; xp -= whole; experience(whole); }
     }
     /** Where the light from the four pillars meets, over the middle of the area. */
@@ -357,6 +379,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         super.saveAdditional(t); settings(t);
         t.put("Tools", tools.serializeNBT()); t.put("Ghosts", ghosts.serializeNBT()); t.put("Store", store.serializeNBT());
         t.putInt("I", ci); t.putInt("J", cj); t.putInt("K", ck); t.putFloat("Xp", xp); t.putString("Status", status.name());
+        if (starter != null) t.putUUID("Starter", starter); t.putInt("Mined", mined);
         motion(t);
     }
     private void settings(CompoundTag t) {
@@ -385,7 +408,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         if (t.contains("Ghosts")) ghosts.deserializeNBT(t.getCompound("Ghosts"));
         if (t.contains("Store")) store.deserializeNBT(t.getCompound("Store"));
         if (t.contains("I")) { ci = t.getInt("I"); cj = t.getInt("J"); ck = t.getInt("K"); }
-        xp = t.getFloat("Xp");
+        xp = t.getFloat("Xp"); starter = t.hasUUID("Starter") ? t.getUUID("Starter") : null; mined = t.getInt("Mined");
         if (t.contains("Status")) try { status = Status.valueOf(t.getString("Status")); } catch (IllegalArgumentException ignored) {}
         picks.clear();
         for (Tag x : t.getList("Picks", Tag.TAG_COMPOUND)) { CompoundTag c = (CompoundTag) x; picks.add(new Pick(BlockPos.of(c.getLong("At")), c.getLong("Start"), c.getInt("Strikes"))); }

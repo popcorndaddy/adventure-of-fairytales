@@ -80,6 +80,9 @@ range joins it. Settings exist only to opt something out.
 - **Done notes:** the Assembler already shows one when a job finishes (Ch 7). New: the Quarry sends one to whoever started it, wherever
   they are, when it finishes ("7 x 6 dug out, 312 items") or stops (full, pickaxe needs mending, out of Resonance). Vanilla's light
   pop-up, as the Assembler's (look approved 23 Dec 03:07).
+- **Built 23 Dec** (owner "Build it this way", 03:13), not compiled. Orb recipe: purple stained glass round a Resonance block over
+  three emberbrass ingots. Attuning ritual: the orb on the table, two ender eyes, an echo shard and a crying obsidian on pedestals,
+  12,000 Resonance. Key: Y by default ("Look into the Scrying Orb", category Storage and Industry).
 
 ## Decisions since (owner, 22 Dec)
 - **Look:** the Armillary (three rings round a great crystal, pylon beams, shards circling); when you come close the rings swing round

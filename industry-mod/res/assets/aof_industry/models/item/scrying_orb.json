@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "aof_industry:item/scrying_orb"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "aof_industry:attuned": 1
+      },
+      "model": "aof_industry:item/scrying_orb_dimensional"
+    }
+  ]
+}

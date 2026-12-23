@@ -232,3 +232,23 @@ scene.py, strike.py, data.py) and `tools/industry_art/tanks/`. Run `python3 tool
 - **Check first in the compile:** QuarryRenderer.Types uses RenderType.create (public through Forge's access transformer) and
   RenderStateShard fields; ExperienceOrb merged count is read through saveWithoutId ("Count"); Direction.getClockWise(Axis).
 - **Next:** Chapter 15 is to be planned with the owner; then Main's compile and bench run, then the start-to-end walkthrough.
+
+## 23 Dec 04:20 (Duet): Chapter 15 built: the Scrying Orb and the Quarry's done notes (not compiled). Every chapter is now written.
+Owner approved the plan 23 Dec 03:13 ("Build it this way"); plan in the Ch 15 section of the proposal. Data: `python3 tools/industry_art/core/orb_data.py`
+(icons from scrying_orb.py, item model with an `aof_industry:attuned` override, recipes, the ritual, Curios charm slot, lang).
+- **New code:** `runecore/ScryingOrbItem` (link in NBT "Core" {Dim, Pos}, "Dimensional" flag; `open` loads the Core's chunk, adds a
+  region ticket and records a 3-second watch that each `stillValid` call renews; `send` moves inventory slots 9 to 35; `pressed` for
+  the key, looks in the inventory, offhand, then Curios), `client/OrbKeys` (KeyMapping Y), `client/NoteToast` (vanilla toast row 32,
+  icon, title, line, red title for warnings). Net VERSION 5, packets 13 `OrbKey` (to server) and 14 `Note` (to client).
+- **Changed:** CoreMenu.stillValid and AssemblerMenu.stillValid accept a player who is watching through an orb; Net's Assembler
+  back-to-Storage handler finds a far Core through `ScryingOrbItem.viewed`. RuneTableBlockEntity copies the orb's tag and sets
+  Dimensional when the ritual makes an orb from an orb. CuriosCompat finds the orb in a charm slot. ClientSetup registers the
+  `attuned` item property and the key. QuarryControllerBlockEntity saves the starter's UUID and items mined; `tell()` sends a note
+  on DONE, FULL, PICK_WORN or NO_POWER (the same warning at most once a minute).
+- **Tests:** gametest OrbTests (attuning keeps the link; sneak-use sends the main inventory and leaves the hotbar and the orb) in
+  TestMod. Not run here.
+- **Check first in the compile:** TicketType.create with a ChunkPos comparator and addRegionTicket; Curios SlotResult.stack();
+  GuiGraphics.renderFakeItem in NoteToast; reading a far Core's chunk from a menu tick in another dimension.
+- **Known small things:** the ritual can be run on an already attuned orb (wastes the inputs); for the walkthrough.
+- **Next:** Main compiles, runs the bench and gametests, reviews; then the start-to-end walkthrough with the owner (raise the Quarry's
+  sci-fi look there, as the owner asked).

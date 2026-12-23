@@ -97,6 +97,7 @@ public class CoreMenu extends AbstractContainerMenu {
     @Override public boolean canTakeItemForPickAll(ItemStack s, Slot slot) { return slot.container != result && super.canTakeItemForPickAll(s, slot); }
 
     @Override public boolean stillValid(Player p) {
+        if (core != null && ScryingOrbItem.viewing(p, pos)) return !core.isRemoved() && core.awake();   // Ch 15: looking through a Scrying Orb
         return p.level().getBlockEntity(pos) instanceof RuneCoreBlockEntity c && c.awake() && p.distanceToSqr(pos.getX() + .5, pos.getY() + .5, pos.getZ() + .5) < 64;
     }
     /** The crafting grid's leftovers go back into the Core, or your inventory if it's full. */

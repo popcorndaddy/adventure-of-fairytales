@@ -92,6 +92,7 @@ public class AssemblerMenu extends AbstractContainerMenu {
     @Override public ItemStack quickMoveStack(Player p, int i) { return ItemStack.EMPTY; }
     @Override public boolean stillValid(Player p) {
         if (be == null) return true;
+        if (core != null && com.aof.industry.runecore.ScryingOrbItem.viewing(p, core)) return !be.isRemoved();   // through a Scrying Orb (Ch 15)
         BlockPos at = core != null ? core : pos;                         // from the Core's screen you stand at the Core, not the Assembler
         return !be.isRemoved() && p.distanceToSqr(at.getX() + .5, at.getY() + .5, at.getZ() + .5) <= 64;
     }

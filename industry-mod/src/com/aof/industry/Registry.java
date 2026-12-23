@@ -309,6 +309,10 @@ public final class Registry {
     public static final RegistryObject<BlockEntityType<com.aof.industry.tank.TankBlockEntity>> TANK_BE = BLOCK_ENTITIES.register("tank",
             () -> BlockEntityType.Builder.of(com.aof.industry.tank.TankBlockEntity::new, COPPER_TANK.get(), EMBERBRASS_TANK.get(), MOONSILVER_TANK.get()).build(null));
 
+    // ---- Stage III, Ch 15: the Scrying Orb (owner approved 23 Dec) ----
+    public static final RegistryObject<Item> SCRYING_ORB = ITEMS.register("scrying_orb", () -> new com.aof.industry.runecore.ScryingOrbItem(
+            new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
+
     // ---- materials ----
     public static final RegistryObject<Item> RAW_EMBERSTONE = item("raw_emberstone");
     public static final RegistryObject<Item> RAW_MOONSILVER = item("raw_moonsilver");

@@ -16,7 +16,7 @@ import java.util.function.Supplier;
 /** The mod's own messages between the game and the server. */
 public final class Net {
     private Net() {}
-    private static final String VERSION = "4";
+    private static final String VERSION = "5";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(new ResourceLocation(Industry.MODID, "main"), () -> VERSION, VERSION::equals, VERSION::equals);
 
     static void init() {
@@ -33,6 +33,8 @@ public final class Net {
         CHANNEL.registerMessage(10, CoreClick.class, CoreClick::write, CoreClick::new, CoreClick::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(11, CoreSize.class, CoreSize::write, CoreSize::new, CoreSize::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(12, CoreTab.class, CoreTab::write, CoreTab::new, CoreTab::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(13, OrbKey.class, OrbKey::write, OrbKey::new, OrbKey::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(14, Note.class, Note::write, Note::new, Note::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
     public static void toServer(Object m) { CHANNEL.sendToServer(m); }
     public static void to(ServerPlayer p, Object m) { CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), m); }
@@ -170,9 +172,31 @@ public final class Net {
             c.get().enqueueWork(() -> {
                 ServerPlayer p = c.get().getSender(); if (p == null || p.isSpectator()) return;
                 if (!toStorage) { var m = Net.core(c, menu); if (m != null && m.core() != null) m.core().openCraft(p, recipe.orElse(null)); return; }
-                if (p.containerMenu instanceof com.aof.industry.assembler.AssemblerMenu m && m.containerId == menu && m.core != null && m.stillValid(p)
-                        && p.level().getBlockEntity(m.core) instanceof com.aof.industry.runecore.RuneCoreBlockEntity core && core.awake()) core.open(p);
+                if (p.containerMenu instanceof com.aof.industry.assembler.AssemblerMenu m && m.containerId == menu && m.core != null && m.stillValid(p)) {
+                    var far = com.aof.industry.runecore.ScryingOrbItem.viewed(p, m.core);       // through a Scrying Orb, the Core may be far off
+                    var core = far != null ? far : p.level().getBlockEntity(m.core) instanceof com.aof.industry.runecore.RuneCoreBlockEntity c ? c : null;
+                    if (core != null && core.awake()) core.open(p);
+                }
             });
+            c.get().setPacketHandled(true);
+        }
+    }
+
+    /** Scrying Orb (Ch 15): the key press, to look into the orb you carry or wear. */
+    public record OrbKey() {
+        OrbKey(FriendlyByteBuf b) { this(); }
+        void write(FriendlyByteBuf b) {}
+        void handle(Supplier<NetworkEvent.Context> c) {
+            c.get().enqueueWork(() -> { ServerPlayer p = c.get().getSender(); if (p != null && !p.isSpectator()) com.aof.industry.runecore.ScryingOrbItem.pressed(p); });
+            c.get().setPacketHandled(true);
+        }
+    }
+    /** A done note (Ch 15): the Quarry finished or stopped. An icon, a title, a line; {@code warn} titles it in red. */
+    public record Note(ItemStack icon, net.minecraft.network.chat.Component title, net.minecraft.network.chat.Component line, boolean warn) {
+        Note(FriendlyByteBuf b) { this(b.readItem(), b.readComponent(), b.readComponent(), b.readBoolean()); }
+        void write(FriendlyByteBuf b) { b.writeItem(icon); b.writeComponent(title); b.writeComponent(line); b.writeBoolean(warn); }
+        void handle(Supplier<NetworkEvent.Context> c) {
+            c.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.aof.industry.client.NoteToast.show(icon, title, line, warn)));
             c.get().setPacketHandled(true);
         }
     }

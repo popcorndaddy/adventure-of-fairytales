@@ -20,6 +20,8 @@ public final class ClientSetup {
             MenuScreens.register(Registry.CORE_MENU.get(), CoreScreen::new);
             MenuScreens.register(Registry.QUARRY_MENU.get(), QuarryScreen::new);
             ResonanceClient.setup();
+            net.minecraft.client.renderer.item.ItemProperties.register(Registry.SCRYING_ORB.get(), new net.minecraft.resources.ResourceLocation("aof_industry", "attuned"),
+                    (s, l, e, seed) -> com.aof.industry.runecore.ScryingOrbItem.attuned(s) ? 1f : 0f);
         }));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
             e.registerBlockEntityRenderer(Registry.MECHANICAL_PRESS_BE.get(), PressRenderer::new);
@@ -77,6 +79,8 @@ public final class ClientSetup {
         modBus.addListener((net.minecraftforge.client.event.RegisterParticleProvidersEvent e) ->
                 { e.registerSpriteSet(Registry.ANVIL_SPARK.get(), AnvilSparkParticle.Provider::new); e.registerSpriteSet(Registry.RUNE_SMOKE.get(), RuneSmokeParticle.Provider::new);
                   e.registerSpriteSet(Registry.VAT_SMOKE.get(), VatSmokeParticle.Provider::new); });
+        modBus.addListener(OrbKeys::register);
+        MinecraftForge.EVENT_BUS.addListener(OrbKeys::tick);
         MinecraftForge.EVENT_BUS.addListener(BeltPreview::render);
         MinecraftForge.EVENT_BUS.addListener(WrenchOverlay::tick);
         MinecraftForge.EVENT_BUS.addListener(WrenchOverlay::render);

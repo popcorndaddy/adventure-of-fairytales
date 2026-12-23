@@ -95,6 +95,11 @@ public class RuneTableBlockEntity extends BlockEntity {
         ItemStack old = taken.get(taken.size() - 1);
         if (old.getItem() instanceof com.aof.industry.runecore.GemItem && making.getItem() instanceof com.aof.industry.runecore.GemItem && old.hasTag())
             making.setTag(old.getTag().copy());
+        // a Scrying Orb attuned on the table keeps its link and works from every dimension (Ch 15)
+        if (old.getItem() instanceof com.aof.industry.runecore.ScryingOrbItem && making.getItem() instanceof com.aof.industry.runecore.ScryingOrbItem) {
+            if (old.hasTag()) making.setTag(old.getTag().copy());
+            com.aof.industry.runecore.ScryingOrbItem.attune(making);
+        }
         start = level.getGameTime();
         level.playSound(null, worldPosition, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 0.35f, 1.6f);   // the strike
         sync();
