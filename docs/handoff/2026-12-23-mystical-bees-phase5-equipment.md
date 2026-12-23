@@ -28,7 +28,8 @@ Build it together with #206, #210, #211 and #212 from the branch head.
 - **Hive Altar** (`altar/`, owner: "8 at once, every recipe"): the Core (Crown Sigil in the middle, seven other hybrid
   essences and a Nether Star) turns a complete Infusion Altar into a Hive Altar, items kept. Altar and pedestals hold a
   whole stack; one activation (redstone or Mystical Agriculture's wand) runs up to 8 of any infusion recipe. Bees circle
-  while it works. Breaking it gives back the Core and the Infusion Altar (a pedestal gives back its Infusion Pedestal).
+  while it works. A steady redstone signal keeps it running batch after batch; it waits when the output slot is full
+  (self-review fix, `HiveAltarRulesTest` 13/13). Breaking it gives back the Core and the Infusion Altar (a pedestal gives back its Infusion Pedestal).
   Models use Mystical Agriculture's own altar and pedestal models as parents with our textures.
 - **Removed:** sword, battleaxe, longbow, spade, plate, every plating, the Storm Core and the smithing recipes. Old
   Stormforged armour and the Bulwark keep their ids.

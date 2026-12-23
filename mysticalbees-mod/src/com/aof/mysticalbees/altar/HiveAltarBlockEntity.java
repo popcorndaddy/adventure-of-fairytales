@@ -78,6 +78,7 @@ public class HiveAltarBlockEntity extends StackHolder {
         if (r.isEmpty()) { be.reset(); return; }
         ItemStack result = r.get().assemble(one, level.registryAccess());
         if (!be.output.isEmpty() && !ItemStack.isSameItemSameTags(be.output, result)) { be.reset(); return; }   // take the last result out first
+        if (HiveAltarRules.fit(1, be.output.getCount(), result.getCount(), result.getMaxStackSize()) == 0) { be.reset(); return; }   // output full
         be.progress++;
         if (level instanceof ServerLevel sl && be.progress % 4 == 0)
             for (HivePedestalBlockEntity p : peds) {
@@ -95,7 +96,7 @@ public class HiveAltarBlockEntity extends StackHolder {
         int[] counts = new int[8], needed = new int[8];
         for (int i = 0; i < peds.size() && i < 8; i++) { counts[i] = peds.get(i).stack().getCount(); needed[i] = peds.get(i).stack().isEmpty() ? 0 : 1; }
         int n = HiveAltarRules.batch(stack.getCount(), counts, needed);
-        if (result.getCount() > 0) n = Math.min(n, Math.max(1, (result.getMaxStackSize() - output.getCount()) / result.getCount()));
+        n = HiveAltarRules.fit(n, output.getCount(), result.getCount(), result.getMaxStackSize());
         if (n <= 0) { reset(); return; }
         var remaining = recipe.getRemainingItems(one);   // buckets and the like, once per craft
         List<ItemStack> spill = new ArrayList<>();

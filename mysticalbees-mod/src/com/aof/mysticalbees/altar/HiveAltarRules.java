@@ -16,5 +16,11 @@ public final class HiveAltarRules {
         return n;
     }
 
+    /** The batch cut down to what fits in the output slot; 0 when the slot is full, so the altar waits for it to be emptied. */
+    public static int fit(int n, int outputCount, int resultCount, int maxStack) {
+        if (resultCount <= 0) return n;
+        return Math.max(0, Math.min(n, (maxStack - outputCount) / resultCount));
+    }
+
     private HiveAltarRules() {}
 }
