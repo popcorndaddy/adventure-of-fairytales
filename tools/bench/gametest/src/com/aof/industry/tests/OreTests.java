@@ -83,7 +83,7 @@ public class OreTests {
     public static void crankTurnsTheCrusherWithNoFuel(GameTestHelper h) {
         var c = crusher(h, new ItemStack(Items.RAW_GOLD), false);
         h.runAfterDelay(50, () -> { is(got(h, c, Registry.CRUSHED_GOLD.get()) == 0 && !c.isBurning(), "it ran on nothing"); is(c.turn(Direction.EAST, 200), "it should take turning"); });
-        h.runAfterDelay(210, () -> { is(got(h, c, Registry.CRUSHED_GOLD.get()) == 1, "turning should crush it"); is(!c.isBurning(), "no fire needed"); h.succeed(); });
+        h.runAfterDelay(210, () -> { is(got(h, c, Registry.CRUSHED_GOLD.get()) >= 1, "turning should crush it (a second crushed ore 35% of the time): "); is(!c.isBurning(), "no fire needed"); h.succeed(); });
     }
 
     @InGame(ticks = 700)

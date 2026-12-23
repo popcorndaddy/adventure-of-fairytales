@@ -51,7 +51,7 @@ public class ResonancePocketFeature extends GeodeFeature {
         }
         if (budding.isEmpty() && wall.isEmpty()) return;
         int wantBudding = FEWEST_BUDDING + r.nextInt(MOST_BUDDING - FEWEST_BUDDING + 1);
-        net.minecraft.Util.shuffle(budding, r); net.minecraft.Util.shuffle(wall, r);
+        shuffle(budding, r); shuffle(wall, r);
         while (budding.size() > wantBudding) { BlockPos p = budding.remove(budding.size() - 1); level.setBlock(p, Registry.RESONANCE_BLOCK.get().defaultBlockState(), 2); wall.add(p); }
         for (int i = 0; i < wall.size() && budding.size() < wantBudding; i++) {
             BlockPos p = wall.get(i);
@@ -59,9 +59,9 @@ public class ResonancePocketFeature extends GeodeFeature {
             level.setBlock(p, Registry.BUDDING_RESONANCE.get().defaultBlockState(), 2); budding.add(p); wall.remove(i--);
         }
         int wantCrystals = FEWEST_CRYSTALS + r.nextInt(MOST_CRYSTALS - FEWEST_CRYSTALS + 1);
-        net.minecraft.Util.shuffle(crystals, r);
+        shuffle(crystals, r);
         while (crystals.size() > wantCrystals) level.setBlock(crystals.remove(crystals.size() - 1), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
-        java.util.List<BlockPos> roots = new java.util.ArrayList<>(budding); roots.addAll(wall); net.minecraft.Util.shuffle(roots, r);
+        java.util.List<BlockPos> roots = new java.util.ArrayList<>(budding); roots.addAll(wall); shuffle(roots, r);
         for (int i = 0; i < roots.size() && crystals.size() < wantCrystals; i++) {
             Direction d = openFace(level, roots.get(i));
             if (d == null) continue;
@@ -90,5 +90,10 @@ public class ResonancePocketFeature extends GeodeFeature {
         }
         if (best != null)
             level.setBlock(best, Registry.ECHO_BLOOM.get().defaultBlockState().setValue(AmethystClusterBlock.FACING, Direction.UP), 2);
+    }
+
+    /** Fisher-Yates with the world's random (1.20.1's Util.shuffle only takes an ObjectArrayList). */
+    private static <T> void shuffle(java.util.List<T> list, net.minecraft.util.RandomSource r) {
+        for (int i = list.size() - 1; i > 0; i--) java.util.Collections.swap(list, i, r.nextInt(i + 1));
     }
 }
