@@ -79,17 +79,17 @@ SK[-1]['faces']['north'] = R_SKULL_BACK
 SK.append(cube((6.9, 23.4, 7.1), (9.1, 24.5, 9.35), R_JAW_SIDE, R_JAW_TOP, R_JAW_TOP, R_JAW_FRONT, 'skull'))
 
 # ---- Minecraft JSON ----
-def uv(reg):
+def uv(reg, k=4):
     x0, y0, x1, y1 = reg
-    return [x0 / 4, y0 / 4, x1 / 4, y1 / 4]
-def mc(elements, tex):
+    return [x0 / k, y0 / k, x1 / k, y1 / k]
+def mc(elements, tex, size=64):
     out = []
     for e in elements:
         el = {'from': e['from'], 'to': e['to'],
-              'faces': {k: {'uv': uv(v), 'texture': '#0'} for k, v in e['faces'].items()}}
+              'faces': {k: {'uv': uv(v, size // 16), 'texture': '#0'} for k, v in e['faces'].items()}}
         if e.get('rot'): el['rotation'] = {'angle': e['rot'], 'axis': 'y', 'origin': [8, 8, 8]}
         out.append(el)
-    return {'credit': 'Mystical Bees, hand-built', 'texture_size': [64, 64],
+    return {'credit': 'Mystical Bees, hand-built', 'texture_size': [size, size],
             'textures': {'0': tex, 'particle': tex}, 'elements': out}
 
 # ---- preview renderer (orthographic, z-buffer, Minecraft-style face shading) ----
@@ -105,10 +105,11 @@ def face_quads(e):
         'up': ((x0, y1, z0), (x1, y1, z0), (x0, y1, z1)),
         'down': ((x0, y0, z1), (x1, y0, z1), (x0, y0, z0)),
     }
-def render(elems_with_rot, yaw, pitch, size=420, scale=9.0, centre=(8, 8, 8), bg=(139, 139, 139, 255), sprites=()):
+GLOWSET = {(3,150,154),(42,201,207),(116,241,245),(214,254,255)}
+def render(elems_with_rot, yaw, pitch, size=420, scale=9.0, centre=(8, 8, 8), bg=(139, 139, 139, 255), sprites=(), tex_img=None, glowset=None):
     img = Image.new('RGBA', (size, size), bg); px = img.load()
     zb = [[-1e9] * size for _ in range(size)]
-    tex = TEX.load()
+    tex = (tex_img or TEX).load(); glowset = glowset or GLOWSET
     cy, sy, cp, sp = math.cos(yaw), math.sin(yaw), math.cos(pitch), math.sin(pitch)
     def view(p):
         x, y, z = p[0] - centre[0], p[1] - centre[1], p[2] - centre[2]
@@ -140,7 +141,7 @@ def render(elems_with_rot, yaw, pitch, size=420, scale=9.0, centre=(8, 8, 8), bg
                     ty = ry0 + min(int(b * (ry1 - ry0)), ry1 - ry0 - 1)
                     c = tex[tx, ty]
                     if c[3] < 128: continue
-                    s = 1.0 if c[:3] in ((3,150,154),(42,201,207),(116,241,245),(214,254,255)) else SHADE[name]
+                    s = 1.0 if c[:3] in glowset else SHADE[name]
                     zb[yy][xx] = z; px[xx, yy] = (int(c[0] * s), int(c[1] * s), int(c[2] * s), 255)
     for (p, reg, h) in sprites:
         X, Y, Z = view(p); rx0, ry0, rx1, ry1 = reg; w = (rx1 - rx0) * h / (ry1 - ry0)
