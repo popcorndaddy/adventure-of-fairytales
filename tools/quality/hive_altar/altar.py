@@ -1,6 +1,6 @@
 """Hive Altar and Hive Pedestal textures and a 3D preview beside Mystical Agriculture's own altar.
 The Hive versions keep Mystical Agriculture's shapes and layout, so they read as the same altar, upgraded: the stone
-becomes dark hive-wood bricks, the red cloth runner becomes a honeycomb runner (hand-drawn cells, below), the gold trim stays."""
+becomes black stone bricks, the red cloth runner becomes a honeycomb runner (hand-drawn cells, below), the gold trim stays."""
 import json, sys, os
 from PIL import Image
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../batch5_soulforged'))
@@ -9,7 +9,7 @@ import staff3d
 MA = '/home/user/ref/ma/src/main/resources/assets/mysticalagriculture/'
 MB = '/home/user/aof/mysticalbees-mod/res/assets/mysticalbees/'
 # dark hive-wood bricks for the frame (Mystical Agriculture's grey stone), so the honey runner and gold trim stand out
-WOOD = {'1': (44, 26, 14), '2': (64, 40, 22), '3': (84, 56, 32), '4': (106, 72, 42), '5': (128, 92, 56)}
+WOOD = {'1': (12, 10, 12), '2': (22, 19, 22), '3': (34, 30, 33), '4': (48, 43, 46), '5': (64, 58, 60)}   # black stone (owner, 23 Dec: "make it black")
 BRICK = ["1111111111111111",
          "4433333124433331",
          "4333332124333321",
@@ -26,25 +26,24 @@ BRICK = ["1111111111111111",
          "3312443333331244",
          "3212433333321243",
          "2212333222221233"]
-AMBER = {'1': (112, 52, 8), '2': (150, 76, 12), '3': (194, 108, 20), '4': (226, 146, 36), '5': (246, 190, 80), '6': (255, 226, 150)}
-# one honeycomb cell, drawn by hand: lit upper left, honey pooling low
-CELL = [".4554.",
-        "445544",
-        "444443",
-        "444433",
-        "433332",
-        ".3322."]
+AMBER = {'1': (60, 34, 6), '2': (104, 62, 8), '3': (182, 118, 10), '4': (232, 176, 28), '5': (255, 220, 76), '6': (255, 246, 182)}   # yellow comb, dark walls
+# one honeycomb cell, drawn by hand: 7 wide, 3 tall, lit upper left; rows of cells offset by half a cell,
+# with 1 px walls so the yellow comb reads first (owner, 23 Dec: "the honeycomb yellow")
+CELL = [".45554.",
+        "4565543",
+        ".43332."]
 def comb():
     g = [['2'] * 16 for _ in range(16)]
-    for ox, oy in ((1, 1), (9, 1), (5, 9), (13, 9), (-3, 9)):
-        for j, r in enumerate(CELL):
-            for i, c in enumerate(r):
-                if c != '.': g[(oy + j) % 16][(ox + i) % 16] = c
-    # the wall right under each cell is in shadow
-    for ox, oy in ((1, 1), (9, 1), (5, 9), (13, 9), (-3, 9)):
-        for i in range(1, 5):
-            y = (oy + 6) % 16; x = (ox + i) % 16
-            if g[y][x] == '2': g[y][x] = '1'
+    for row in range(4):
+        oy = row * 4; shift = 4 if row % 2 else 0
+        for col in range(3):
+            ox = col * 8 + shift - 8
+            for j, r in enumerate(CELL):
+                for i, c in enumerate(r):
+                    x = ox + i
+                    if c != '.' and 0 <= x < 16 + 8: g[(oy + j) % 16][x % 16] = c
+    for y in range(16):          # the wall under each row of cells sits in shadow
+        if y % 4 == 3: g[y] = ['1' if c == '2' else c for c in g[y]]
     return g
 
 def kind(c):
@@ -54,11 +53,40 @@ def kind(c):
     if r > g + 40: return 'cloth'
     return 'stone'
 
+# the pedestal's own layout (owner, 23 Dec: "slightly too much yellow on the pilons"): a slim honeycomb cross,
+# a 4 px band across and a 2 px stripe up, framed in gold, with more black stone round it. S stone, G gold trim, C comb.
+PEDESTAL = ["SSSSSSGCCGSSSSSS",
+            "SSSSSSGCCGSSSSSS",
+            "SSSSSSGCCGSSSSSS",
+            "SSSSSSGCCGSSSSSS",
+            "SSSSSSGCCGSSSSSS",
+            "GGGGGGGCCGGGGGGG",
+            "CCCCCCCCCCCCCCCC",
+            "CCCCCCCCCCCCCCCC",
+            "CCCCCCCCCCCCCCCC",
+            "CCCCCCCCCCCCCCCC",
+            "GGGGGGGCCGGGGGGG",
+            "SSSSSSGCCGSSSSSS",
+            "SSSSSSGCCGSSSSSS",
+            "SSSSSSGCCGSSSSSS",
+            "SSSSSSGCCGSSSSSS",
+            "SSSSSSGCCGSSSSSS"]
+
+def pedestal():
+    g = comb(); out = Image.new('RGBA', (16, 16))
+    for y, r in enumerate(PEDESTAL):
+        for x, k in enumerate(r):
+            if k == 'S': c = WOOD[BRICK[y][x]]
+            elif k == 'C': c = AMBER[g[y][x]]
+            else: c = (176, 104, 16) if (x > 8 or y > 8) else (234, 170, 52)   # trim: lit toward the top left
+            out.putpixel((x, y), c + (255,))
+    return out
+
 def hive(name):
     src = Image.open(MA + f'textures/block/{name}.png').convert('RGBA')
     g = comb(); out = Image.new('RGBA', (16, 16))
     golds = sorted({src.getpixel((x, y)) for x in range(16) for y in range(16) if kind(src.getpixel((x, y))) == 'gold'}, key=sum)
-    ramp = [(196, 136, 20), (236, 184, 40), (255, 222, 90), (255, 244, 170)]
+    ramp = [(132, 72, 10), (176, 104, 16), (212, 138, 28), (234, 170, 52)]   # orange-gold trim, apart from the yellow comb
     for y in range(16):
         for x in range(16):
             c = src.getpixel((x, y)); k = kind(c)
@@ -99,7 +127,8 @@ def scene(altar_tex, ped_tex):
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else '/tmp/altar'
     ma = {n: Image.open(MA + f'textures/block/infusion_{n}.png').convert('RGBA') for n in ('altar_side', 'altar_bottom', 'pedestal_top')}
-    hv = {n: hive('infusion_' + n) for n in ('altar_side', 'altar_bottom', 'pedestal_top')}
+    hv = {n: hive('infusion_' + n) for n in ('altar_side', 'altar_bottom')}
+    hv['pedestal_top'] = pedestal()
     for n, im in hv.items(): im.save(f'{out}/hive_{n}.png')
     import core
     W = Image.new('RGBA', (1240, 760), (139, 139, 139, 255))
