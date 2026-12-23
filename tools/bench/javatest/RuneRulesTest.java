@@ -1,6 +1,6 @@
 import com.aof.industry.rune.RuneRules;
 
-/** Chapter 11: the ritual moves without pops and comes to rest where it began; sigil slots, Glean's cap and Kindling's cost. */
+/** Chapter 11: the ritual moves without pops and comes to rest where it began; sigil slots, the experience curve and Kindling's cost. */
 public class RuneRulesTest {
     static int pass, fail;
     static void check(String what, boolean ok) { if (ok) pass++; else { fail++; System.out.println("FAIL " + what); } }
@@ -35,7 +35,7 @@ public class RuneRulesTest {
         check("flash fades out", RuneRules.flashAlpha(RuneRules.FLASH + 6) <= 0);
         check("result shown full size once settled", Math.abs(RuneRules.resultScale(RuneRules.END) - 1) < 1e-6);
         check("slots: base smelter 1, Moonsilver 4, others 2", RuneRules.slots(true, 0) == 1 && RuneRules.slots(true, 3) == 4 && RuneRules.slots(false, 0) == 2);
-        check("experience curve matches vanilla (16: 352, 17: 394, 30: 1395)", RuneRules.pointsToLevel(16) == 352 && RuneRules.pointsToLevel(17) == 394 && RuneRules.gleanCap() == 1395);
+        check("experience curve matches vanilla (16: 352, 17: 394, 30: 1395)", RuneRules.pointsToLevel(16) == 352 && RuneRules.pointsToLevel(17) == 394 && RuneRules.pointsToLevel(30) == 1395);
         check("Kindling: 100 ticks at 2 cost 200", RuneRules.kindleCost(100, 2) == 200);
         System.out.println(pass + "/" + (pass + fail) + " passed");
         if (fail > 0) System.exit(1);

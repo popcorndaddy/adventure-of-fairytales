@@ -1,0 +1,21 @@
+{
+  "type": "aof_industry:tier_upgrade",
+  "category": "misc",
+  "pattern": [
+    " E ",
+    "ETE",
+    " E "
+  ],
+  "key": {
+    "E": {
+      "item": "aof_industry:emberbrass_ingot"
+    },
+    "T": {
+      "item": "aof_industry:copper_tank"
+    }
+  },
+  "result": {
+    "item": "aof_industry:emberbrass_tank",
+    "count": 1
+  }
+}

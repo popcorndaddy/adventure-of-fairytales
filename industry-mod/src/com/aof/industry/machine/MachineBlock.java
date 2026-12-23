@@ -85,8 +85,8 @@ public class MachineBlock extends BaseEntityBlock {
         return r != null ? r : be.handUse(player, hand);
     }
 
-    /** Sigils by hand (Ch 11): sneak-right-click a marked face with an empty hand to take the sigil off; a glass bottle or an empty
-     *  hand takes a Glean sigil's banked experience. Null when it isn't about sigils, so the machine's own handling goes on. */
+    /** Sigils by hand (Ch 11): sneak-right-click a marked face with an empty hand to take the sigil off. Null when it isn't about
+     *  sigils, so the machine's own handling goes on. */
     @javax.annotation.Nullable
     public static InteractionResult sigilUse(MachineBlockEntity be, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         var held = player.getItemInHand(hand);
@@ -100,11 +100,6 @@ public class MachineBlock extends BaseEntityBlock {
                 }
             } else if (be.sigils().stream().anyMatch(s -> s.face() == hit.getDirection())) return InteractionResult.SUCCESS;
         }
-        if (held.is(net.minecraft.world.item.Items.GLASS_BOTTLE) && be.hasSigil(com.aof.industry.rune.SigilType.GLEAN) && be.gleaned() >= com.aof.industry.rune.RuneRules.BOTTLE_POINTS) {
-            if (!level.isClientSide) be.takeGleaned(player, held);
-            return InteractionResult.sidedSuccess(level.isClientSide);
-        }
-        if (held.isEmpty() && !player.isShiftKeyDown() && !level.isClientSide) be.takeGleaned(player, held);   // the experience comes with the results
         return null;
     }
 

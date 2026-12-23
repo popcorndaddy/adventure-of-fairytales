@@ -46,9 +46,27 @@ range joins it. Settings exist only to opt something out.
 - The Core's screen gets the Assembler's crafting tab, so you can order from it directly.
 - Kindling machines in range run on the Core's Resonance (the Core draws from Cells in range).
 
-## Chapter 14: the Arcane Quarry
-- As in the v2 spec: mine a region you choose; floating pickaxes fly out, strike and bring the ore home. Home is the Core: the ore
-  floats in and sorts itself (or waits in the Quarry when there's no Core).
+## Chapter 14: the Arcane Quarry, tanks and the Wisdom Sigil (owner approved 23 Dec; built 23 Dec, not compiled)
+- **Blocks:** a Quarry Controller (a machine with a simple screen, owner: "a separate quarry controller block that has an actual UI")
+  placed against one of four Quarry Pillars that stand one block outside the area's corners. Look: grey stone and dark iron machines
+  from the owner's reference picture (the owner finds them "super si-fi" but fine for now; restyle later, raise it in the walkthrough).
+- **Any direction:** pillars point out of what they stand on, so the Quarry digs down from a floor, into a wall, or up from a ceiling.
+- **Screen:** width, length and depth with up and down arrows (sneak-click for 8), Bedrock, a pickaxe slot, four upgrade slots
+  (Speed adds a pickaxe, up to 5; Efficiency takes 15% off the Resonance), Show area, Start or Stop, a status line. A Filter page:
+  tick common blocks to throw away (stone, deepslate, dirt, andesite and tuff ticked by default) and nine slots for anything else.
+- **Before it starts:** with Show area on, a see-through box shows through the ground down to the depth, with a cross and a light on
+  the centre, size and depth labels, and an outline where each missing pillar goes.
+- **Digging:** your real pickaxe floats and swings (the approved strike: wind-up, strike, recoil, recovery); stone takes 3 swings with
+  diamond, deepslate 4, obsidian about 17; bedrock and blocks the pickaxe can't harvest are left. The pickaxe's enchantments count
+  (Efficiency, Fortune, Silk Touch, Unbreaking); it wears and stops at 1 durability. Light runs pillar to pillar, to a point over the
+  middle and down to the layer; what breaks twirls up in purple mist and floats to the Core if any pillar is in its range (only the
+  pillars need to be), else into a container touching the controller or its own store (it stops when full). Resonance from Cells.
+- **Tanks:** Copper (8 buckets), Emberbrass (32) and Moonsilver (128), any one liquid, keep it when broken, upgrade in the crafting grid
+  keeping it. Liquid experience at 20 mB a point, tagged forge:experience (Sophisticated Backpacks' pump fills and drains it). Empty
+  hand: one level at a time (hold right-click); glass bottle: a Bottle o' Enchanting; a Bottle o' Enchanting pours back in; orbs
+  landing on top go in. Jade shows the liquid, amount and levels.
+- **Wisdom Sigil** (the Glean sigil, renamed): binds on tanks only. The tank draws experience from our machines' work and the Quarry
+  within 8 blocks, and loose orbs drift to it. Machines no longer bank experience themselves.
 
 ## Chapter 15: the finished workshop
 - Standing orders and the Orders tab are cut (owner, 22 Dec). What's left for Ch 15 is to be planned with the owner.

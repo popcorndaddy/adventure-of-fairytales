@@ -20,7 +20,7 @@ public final class Sigils {
     private Sigils() {}
 
     public static Item item(SigilType t) {
-        return switch (t) { case KINDLING -> Registry.KINDLING_SIGIL.get(); case REACH -> Registry.REACH_SIGIL.get(); case GLEAN -> Registry.GLEAN_SIGIL.get(); };
+        return switch (t) { case KINDLING -> Registry.KINDLING_SIGIL.get(); case REACH -> Registry.REACH_SIGIL.get(); case WISDOM -> Registry.WISDOM_SIGIL.get(); };
     }
 
     /** Block entities with storage within reach of pos, nearest first. */

@@ -111,7 +111,7 @@ public final class HearthSmelterBlockEntity extends MachineBlockEntity {
     /** A Reach sigil only brings what this smelter can cook. */
     @Override protected boolean reachWants(ItemStack s) { return recipe(s).isPresent(); }
     private float lastXp;
-    /** A Glean sigil banks what a furnace would give for it. */
+    /** A tank with a Wisdom Sigil gets what a furnace would give for it. */
     @Override protected float xpEach() { return lastXp; }
     @Override protected int[] outputSlots() { return new int[]{7, 8, 9, 10, 11, 12, 13}; }
     @Override protected int upgradeSlot(Upgrade u) { return UPG + u.ordinal(); }

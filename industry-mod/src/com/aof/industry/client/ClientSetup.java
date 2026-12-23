@@ -18,6 +18,7 @@ public final class ClientSetup {
             MenuScreens.register(Registry.ASSEMBLER_MENU.get(), AssemblerScreen::new);
             MenuScreens.register(Registry.SORTING_STATION_MENU.get(), SortingStationScreen::new);
             MenuScreens.register(Registry.CORE_MENU.get(), CoreScreen::new);
+            MenuScreens.register(Registry.QUARRY_MENU.get(), QuarryScreen::new);
             ResonanceClient.setup();
         }));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
@@ -45,6 +46,8 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(Registry.RUNE_PEDESTAL_BE.get(), RuneRenderers.Pedestal::new);
             e.registerBlockEntityRenderer(Registry.RUNE_CORE_BE.get(), CoreRenderers.Core::new);
             e.registerBlockEntityRenderer(Registry.CORE_PYLON_BE.get(), CoreRenderers.Pylon::new);
+            e.registerBlockEntityRenderer(Registry.QUARRY_CONTROLLER_BE.get(), QuarryRenderer::new);
+            e.registerBlockEntityRenderer(Registry.TANK_BE.get(), TankRenderer::new);
         });
         modBus.addListener((ModelEvent.ModifyBakingResult e) -> {                        // the conveyor's mesh is worked out, not drawn in a file
             var id = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(Registry.CONVEYOR.get());

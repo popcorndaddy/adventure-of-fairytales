@@ -239,6 +239,11 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
             }
         }
     }
+    /** Something sent to the Core from elsewhere (the Arcane Quarry): it floats from {@code from} to the crystal and is stored. */
+    public void receive(ItemStack s, Vec3 from) {
+        if (level == null || level.isClientSide || s.isEmpty()) return;
+        flights.add(new CoreFlight(s.copy(), from, crystal(), level.getGameTime())); setChanged(); sync();
+    }
     private int inAir(ItemStack s) { int n = 0; for (CoreFlight f : flights) if (ItemStack.isSameItemSameTags(f.stack(), s)) n += f.stack().getCount(); return n; }
     private void land() {
         long now = level.getGameTime(); boolean any = false;

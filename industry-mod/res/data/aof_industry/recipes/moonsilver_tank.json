@@ -1,0 +1,21 @@
+{
+  "type": "aof_industry:tier_upgrade",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "MTM",
+    " M "
+  ],
+  "key": {
+    "M": {
+      "item": "aof_industry:moonsilver_ingot"
+    },
+    "T": {
+      "item": "aof_industry:emberbrass_tank"
+    }
+  },
+  "result": {
+    "item": "aof_industry:moonsilver_tank",
+    "count": 1
+  }
+}

@@ -87,8 +87,6 @@ public final class RuneRules {
     /** Sigil slots: tiered machines get one more for each tier (base 1 to Moonsilver 4); the rest get 2. */
     public static int slots(boolean tiered, int tier) { return tiered ? Math.max(1, tier + 1) : 2; }
 
-    /** Experience a Glean sigil banks at most: what it takes to reach level 30 from nothing (vanilla's formula). */
-    public static int gleanCap() { return pointsToLevel(30); }
     /** Points it takes to reach a level from 0 (vanilla's experience curve). */
     public static int pointsToLevel(int level) {
         if (level <= 16) return level * level + 6 * level;

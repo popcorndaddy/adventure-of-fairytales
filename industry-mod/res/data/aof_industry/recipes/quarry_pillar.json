@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "PSP",
+    "BBB"
+  ],
+  "key": {
+    "R": {
+      "item": "aof_industry:resonance_shard"
+    },
+    "P": {
+      "item": "aof_industry:steel_plate"
+    },
+    "S": {
+      "item": "aof_industry:steel_ingot"
+    },
+    "B": {
+      "item": "minecraft:smooth_stone"
+    }
+  },
+  "result": {
+    "item": "aof_industry:quarry_pillar",
+    "count": 2
+  }
+}

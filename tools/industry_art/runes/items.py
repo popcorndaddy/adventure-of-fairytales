@@ -94,7 +94,7 @@ GLYPHS = {
                   "...#.#",
                   "..#.#.",
                   ".#.#.."], 'D8F0FF', '6FB8F0'),          # two chevrons reaching forward
-    'glean':    (["..##..",
+    'wisdom':   (["..##..",
                   ".#..#.",
                   "#.##.#",
                   "#.##.#",

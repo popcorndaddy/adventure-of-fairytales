@@ -43,6 +43,11 @@
     "aof_industry:core_flagstone",
     "aof_industry:rune_core",
     "aof_industry:core_pylon",
-    "aof_industry:wisp_lantern"
+    "aof_industry:wisp_lantern",
+    "aof_industry:quarry_controller",
+    "aof_industry:quarry_pillar",
+    "aof_industry:copper_tank",
+    "aof_industry:emberbrass_tank",
+    "aof_industry:moonsilver_tank"
   ]
 }

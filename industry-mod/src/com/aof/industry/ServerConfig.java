@@ -28,6 +28,8 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.IntValue EXTRACTOR_REACH, EXTRACTOR_MOST, SLIVER_MB, BLOOM_MB, CLUSTER_MB, ATTUNE_RATE, RESONANCE_PER_MB, CELL_CAPACITY, STREAM_REACH;
     public static final ForgeConfigSpec.BooleanValue GEODES_REGROW;
     public static final ForgeConfigSpec.BooleanValue ANVIL_BEAT;
+    public static final ForgeConfigSpec.IntValue QUARRY_MOST_SIZE, QUARRY_MOST_TUNNEL, QUARRY_RESONANCE, QUARRY_CELL_REACH, TANK_COPPER, TANK_EMBERBRASS, TANK_MOONSILVER, WISDOM_RANGE;
+    public static final ForgeConfigSpec.BooleanValue QUARRY_PICK_WEAR;
 
     public static final ForgeConfigSpec.BooleanValue ROTATION;
     public static final ForgeConfigSpec.DoubleValue ROTATION_SPEED, ENGINE_SPEED;
@@ -190,6 +192,20 @@ public final class ServerConfig {
                 .defineInRange("ticksPerPipe", 5, 1, 40);
         PIPE_LENGTH = b.comment("The most pipes an Output end looks through for somewhere to put its items.")
                 .defineInRange("maxPipes", 256, 8, 4096);
+        b.pop();
+        b.push("quarry");
+        QUARRY_MOST_SIZE = b.comment("The widest and longest the Arcane Quarry's area may be, in blocks.").defineInRange("mostSize", 64, 1, 256);
+        QUARRY_MOST_TUNNEL = b.comment("The deepest it may be set to dig; also how far a Quarry on a wall tunnels when set to Bedrock.").defineInRange("mostDepth", 128, 1, 512);
+        QUARRY_RESONANCE = b.comment("Resonance each block takes from the Cells (Efficiency Upgrades take 15% off each).",
+                "At 16, a Cell of 50,000 digs about 3,000 blocks.").defineInRange("resonancePerBlock", 16, 0, 10000);
+        QUARRY_CELL_REACH = b.comment("How many blocks from the Quarry Controller it looks for Cells.").defineInRange("cellReach", 8, 2, 32);
+        QUARRY_PICK_WEAR = b.comment("Whether the pickaxe wears as it works (Unbreaking helps; it stops at 1 durability left, never breaking it).").define("pickaxeWears", true);
+        b.pop();
+        b.push("tanks");
+        TANK_COPPER = b.comment("Buckets a Copper Tank holds.").defineInRange("copperBuckets", 8, 1, 10000);
+        TANK_EMBERBRASS = b.comment("Buckets an Emberbrass Tank holds.").defineInRange("emberbrassBuckets", 32, 1, 10000);
+        TANK_MOONSILVER = b.comment("Buckets a Moonsilver Tank holds.").defineInRange("moonsilverBuckets", 128, 1, 10000);
+        WISDOM_RANGE = b.comment("How many blocks a tank with a Wisdom Sigil reaches for experience: machines' work, the Quarry and loose orbs.").defineInRange("wisdomRange", 8, 2, 32);
         b.pop();
         b.push("sifting");
         SIFT_NUGGETS = b.comment("Nuggets from each crushed ore, by hand or in a Sifter. The ore itself still smelts into 1 ingot (6 nuggets = about 1.7 ingots per ore).")

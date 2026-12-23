@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "GFG",
+    "SRS"
+  ],
+  "key": {
+    "S": {
+      "item": "aof_industry:steel_plate"
+    },
+    "P": {
+      "item": "minecraft:diamond_pickaxe"
+    },
+    "G": {
+      "item": "aof_industry:emberbrass_gear"
+    },
+    "F": {
+      "item": "minecraft:blast_furnace"
+    },
+    "R": {
+      "item": "aof_industry:resonance_shard"
+    }
+  },
+  "result": {
+    "item": "aof_industry:quarry_controller",
+    "count": 1
+  }
+}

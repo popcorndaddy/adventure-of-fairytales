@@ -12,11 +12,12 @@ import net.minecraft.world.item.crafting.ShapedRecipe;
 
 /**
  * Mekanism-style tier crafting: a shaped recipe whose result keeps the settings of the machine in the grid (its
- * upgrades, press die and wear-in), never its contents.
+ * upgrades, press die and wear-in), never its contents; a tank keeps its liquid.
  */
 public class TierUpgradeRecipe extends ShapedRecipe {
-    /** Block-entity data that carries over to the next tier. Contents ({@code Items}) never do. */
-    static final String[] CARRIED = {"Upgrades", "Die", "Made"};
+    /** Block-entity data that carries over to the next tier. Contents ({@code Items}) never do; a tank's liquid and its Wisdom
+     *  Sigil do (owner, 23 Dec: tanks upgrade in the crafting grid keeping what they hold). */
+    static final String[] CARRIED = {"Upgrades", "Die", "Made", "TankFluid", "Wisdom"};
 
     public TierUpgradeRecipe(ShapedRecipe base) {
         super(base.getId(), base.getGroup(), base.category(), base.getWidth(), base.getHeight(), base.getIngredients(),

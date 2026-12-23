@@ -17,6 +17,8 @@ public final class JadePlugin implements IWailaPlugin {
     @Override public void register(snownee.jade.api.IWailaCommonRegistration r) {
         r.registerBlockDataProvider(Power.INSTANCE, com.aof.industry.machine.MachineBlockEntity.class);
         r.registerBlockDataProvider(Power.INSTANCE, com.aof.industry.engine.EmberEngineBlockEntity.class);
+        r.registerBlockDataProvider(Tanks.INSTANCE, com.aof.industry.tank.TankBlockEntity.class);
+        r.registerBlockDataProvider(Quarry.INSTANCE, com.aof.industry.quarry.QuarryControllerBlockEntity.class);
     }
     @Override public void registerClient(IWailaClientRegistration r) {
         r.registerBlockComponent(Filters.INSTANCE, com.aof.industry.conveyor.ConveyorBlock.class);
@@ -25,6 +27,45 @@ public final class JadePlugin implements IWailaPlugin {
         r.registerBlockComponent(Filters.INSTANCE, com.aof.industry.arm.TransferArmBlock.class);
         r.registerBlockComponent(Power.INSTANCE, com.aof.industry.machine.MachineBlock.class);
         r.registerBlockComponent(Power.INSTANCE, com.aof.industry.engine.EmberEngineBlock.class);
+        r.registerBlockComponent(Tanks.INSTANCE, com.aof.industry.tank.TankBlock.class);
+        r.registerBlockComponent(Quarry.INSTANCE, com.aof.industry.quarry.QuarryControllerBlock.class);
+    }
+
+    /** A tank (Ch 14): Jade lists the liquid and amount itself; this adds the levels of experience it holds and its Wisdom Sigil. */
+    enum Tanks implements IBlockComponentProvider, snownee.jade.api.IServerDataProvider<BlockAccessor> {
+        INSTANCE;
+        @Override public void appendServerData(net.minecraft.nbt.CompoundTag t, BlockAccessor a) {
+            if (!(a.getBlockEntity() instanceof com.aof.industry.tank.TankBlockEntity tank)) return;
+            t.putInt("AofXp", tank.experience()); t.putBoolean("AofWisdom", tank.wisdom());
+        }
+        @Override public void appendTooltip(ITooltip t, BlockAccessor a, IPluginConfig c) {
+            var d = a.getServerData();
+            if (d.getInt("AofXp") > 0) t.add(Component.translatable("tooltip.aof_industry.tank.jade_levels",
+                    com.aof.industry.tank.TankRules.levelsIn(d.getInt("AofXp")), String.format("%,d", d.getInt("AofXp"))).withStyle(ChatFormatting.GREEN));
+            if (d.getBoolean("AofWisdom")) t.add(Component.translatable("tooltip.aof_industry.tank.wisdom").withStyle(ChatFormatting.DARK_GREEN));
+        }
+        @Override public ResourceLocation getUid() { return new ResourceLocation("aof_industry", "tank"); }
+    }
+    /** The Quarry Controller (Ch 14): what it's doing and the layer it's on. */
+    enum Quarry implements IBlockComponentProvider, snownee.jade.api.IServerDataProvider<BlockAccessor> {
+        INSTANCE;
+        @Override public void appendServerData(net.minecraft.nbt.CompoundTag t, BlockAccessor a) {
+            if (!(a.getBlockEntity() instanceof com.aof.industry.quarry.QuarryControllerBlockEntity q)) return;
+            t.putInt("AofQStatus", q.status().ordinal()); t.putInt("AofQLayer", q.layer() + 1);
+            var ar = q.area(); t.putInt("AofQLayers", ar == null ? q.depth() : q.layers(ar)); t.putInt("AofQPillars", q.pillarsPlaced());
+        }
+        @Override public void appendTooltip(ITooltip t, BlockAccessor a, IPluginConfig c) {
+            var d = a.getServerData(); if (!d.contains("AofQStatus")) return;
+            var all = com.aof.industry.quarry.QuarryControllerBlockEntity.Status.values();
+            var st = all[Math.min(all.length - 1, d.getInt("AofQStatus"))];
+            if (st == com.aof.industry.quarry.QuarryControllerBlockEntity.Status.DIGGING)
+                t.add(Component.translatable(st.key(), d.getInt("AofQLayer"), d.getInt("AofQLayers")).withStyle(ChatFormatting.GOLD));
+            else if (st == com.aof.industry.quarry.QuarryControllerBlockEntity.Status.PILLARS)
+                t.add(Component.translatable(st.key(), d.getInt("AofQPillars")).withStyle(ChatFormatting.RED));
+            else if (st != com.aof.industry.quarry.QuarryControllerBlockEntity.Status.READY)
+                t.add(Component.translatable(st.key()).withStyle(ChatFormatting.GRAY));
+        }
+        @Override public ResourceLocation getUid() { return new ResourceLocation("aof_industry", "quarry"); }
     }
 
     /** Fuel left, what it's burning and what each item takes. A press has no fuel of its own, so it says what an engine would use. */

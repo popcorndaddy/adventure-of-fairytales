@@ -1,0 +1,411 @@
+package com.aof.industry.quarry;
+
+import com.aof.industry.Registry;
+import com.aof.industry.ServerConfig;
+import com.aof.industry.runecore.RuneCoreBlockEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.items.IItemHandler;
+import net.minecraftforge.items.ItemHandlerHelper;
+import net.minecraftforge.items.ItemStackHandler;
+
+import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * The Quarry Controller (Chapter 14, owner approved 23 Dec): the block you right-click to run the Arcane Quarry. Its screen sets
+ * the width, length and depth (or down to bedrock), holds the pickaxe and up to four upgrades, has Show area, Start and Stop, and a
+ * Filter screen of things to throw away. It finds the four pillars from pillar A (the one it touches), and while the area shows it
+ * draws the box, the centre and where any missing pillar goes. Running, its pickaxe (more with Speed Upgrades) swings at each block,
+ * the blocks' drops twirl up through the light, and they float on to the Rune Core when a pillar is in its range. With no Core they
+ * go into a container touching the controller, or its own small store, and the Quarry stops when that's full. Each block takes
+ * Resonance from Cells near the controller (or the Core's Cells).
+ */
+public class QuarryControllerBlockEntity extends BlockEntity implements MenuProvider {
+    public enum Status { READY, NO_PILLAR, PILLARS, NO_PICK, PICK_WORN, NO_POWER, FULL, DIGGING, DONE;
+        public String key() { return "screen.aof_industry.quarry.status." + name().toLowerCase(java.util.Locale.ROOT); } }
+    /** The eight common blocks the Filter can throw away, in the screen's order; ticked by default: stone, deepslate, dirt, andesite, tuff. */
+    public static final String[][] COMMON = {{"stone", "cobblestone"}, {"cobbled_deepslate", "deepslate"}, {"dirt", "coarse_dirt", "rooted_dirt"},
+            {"gravel"}, {"andesite", "diorite", "granite"}, {"tuff"}, {"netherrack"}, {"sand", "red_sand"}};
+    public static final int DEFAULT_FILTER = 0b00110111;
+    public record Pick(BlockPos target, long start, int strikes) {}
+    public record Flight(ItemStack stack, Vec3 from, Vec3 to, long start, boolean toCore) {
+        public long lands() { return start + (long) com.aof.industry.anim.TransitMotion.duration(from.distanceTo(to)); }
+    }
+
+    int width = 7, length = 6, depth = 8, filter = DEFAULT_FILTER;
+    boolean bedrock, show = true, running;
+    int ci = 1, cj = 1, ck = 0;
+    Status status = Status.READY;
+    private int pillarsPlaced; private boolean placeOk;
+    private final List<Pick> picks = new ArrayList<>();
+    private final List<Flight> flights = new ArrayList<>();
+    private float xp;
+    /** 0 the pickaxe, 1 to 4 the upgrades. */
+    final ItemStackHandler tools = new ItemStackHandler(5) {
+        @Override public boolean isItemValid(int slot, ItemStack s) {
+            if (slot == 0) return s.getItem() instanceof net.minecraft.world.item.PickaxeItem;
+            return s.is(Registry.SPEED_UPGRADE.get()) || s.is(Registry.EFFICIENCY_UPGRADE.get());
+        }
+        @Override public int getSlotLimit(int slot) { return slot == 0 ? 1 : 4; }
+        @Override protected void onContentsChanged(int slot) { setChanged(); if (slot == 0) sync(); }
+    };
+    /** The Filter's slots for anything else to throw away (ghosts: they hold a copy, nothing is taken from you). */
+    final ItemStackHandler ghosts = new ItemStackHandler(9) {
+        @Override protected void onContentsChanged(int slot) { setChanged(); }
+    };
+    /** Where the mined items wait when there's no Core and no container touching the controller. */
+    final ItemStackHandler store = new ItemStackHandler(18) { @Override protected void onContentsChanged(int s) { setChanged(); } };
+
+    public QuarryControllerBlockEntity(BlockPos p, BlockState s) { super(Registry.QUARRY_CONTROLLER_BE.get(), p, s); }
+
+    public int width() { return width; } public int length() { return length; } public int depth() { return depth; }
+    public boolean bedrock() { return bedrock; } public boolean showing() { return show; } public boolean running() { return running; }
+    public List<Pick> picks() { return picks; } public List<Flight> flights() { return flights; }
+    public ItemStack pickaxe() { return tools.getStackInSlot(0); }
+    public void setPickaxe(ItemStack s) { tools.setStackInSlot(0, s); }
+    public Status status() { return status; } public int layer() { return ck; }
+    public int pillarsPlaced() { return pillarsPlaced; }
+    public int speedUpgrades() { return count(Registry.SPEED_UPGRADE.get()); }
+
+    // ---- the area -------------------------------------------------------------------------------------------------------------
+    /** Pillar A: the pillar this controller touches. */
+    @Nullable public BlockPos pillarA() {
+        if (level == null) return null;
+        for (Direction d : Direction.values()) if (level.getBlockState(worldPosition.relative(d)).getBlock() instanceof QuarryPillarBlock) return worldPosition.relative(d);
+        return null;
+    }
+    /** The area from pillar A: the dig runs the way A points, reversed; the length runs away from the controller; the width runs
+     *  clockwise from that. Null when there's no pillar A, or the controller sits on its top or bottom end. */
+    @Nullable public QuarryRules.Area area() {
+        BlockPos a = pillarA(); if (a == null) return null;
+        Direction dig = level.getBlockState(a).getValue(QuarryPillarBlock.FACING).getOpposite();
+        Direction away = Direction.fromDelta(a.getX() - worldPosition.getX(), a.getY() - worldPosition.getY(), a.getZ() - worldPosition.getZ());
+        if (away == null || away.getAxis() == dig.getAxis()) return null;
+        Direction side = away.getClockWise(dig.getAxis());
+        return new QuarryRules.Area(v(a), v(side), v(away), v(dig), width, length);
+    }
+    static int[] v(BlockPos p) { return new int[]{p.getX(), p.getY(), p.getZ()}; }
+    static int[] v(Direction d) { return new int[]{d.getStepX(), d.getStepY(), d.getStepZ()}; }
+    public static BlockPos pos(int[] p) { return new BlockPos(p[0], p[1], p[2]); }
+    /** How many layers it digs: the depth set, or to the bottom (top) of the world going down (up), or the config's longest tunnel sideways. */
+    public int layers(QuarryRules.Area ar) {
+        if (!bedrock) return depth;
+        if (ar.dig()[1] < 0) return Math.max(1, ar.a()[1] - 1 - level.getMinBuildHeight() + 1);
+        if (ar.dig()[1] > 0) return Math.max(1, level.getMaxBuildHeight() - 1 - (ar.a()[1] + 1) + 1);
+        return ServerConfig.QUARRY_MOST_TUNNEL.get();
+    }
+    /** Which pillars stand where they belong (pointing the same way as A). */
+    public boolean[] pillarsThere(QuarryRules.Area ar) {
+        boolean[] out = new boolean[4]; int[][] p = ar.pillars();
+        Direction f = level.getBlockState(pos(ar.a())).getBlock() instanceof QuarryPillarBlock ? level.getBlockState(pos(ar.a())).getValue(QuarryPillarBlock.FACING) : null;
+        for (int i = 0; i < 4; i++) {
+            BlockState s = level.getBlockState(pos(p[i]));
+            out[i] = s.getBlock() instanceof QuarryPillarBlock && s.getValue(QuarryPillarBlock.FACING) == f;
+        }
+        return out;
+    }
+
+    // ---- the screen's buttons -------------------------------------------------------------------------------------------------
+    /** Buttons: 0-5 width, length, depth down and up by 1; 10-15 the same by 8; 6 bedrock; 7 show area; 8 start or stop; 20-27 the filter's ticks. */
+    public void press(int id, Player who) {
+        int most = ServerConfig.QUARRY_MOST_SIZE.get(), mostDepth = ServerConfig.QUARRY_MOST_TUNNEL.get();
+        if (id == 8) { if (running) stop(); else start(who); return; }
+        if (id == 7) { show = !show; changed(); return; }
+        if (id >= 20 && id < 28) { filter ^= 1 << (id - 20); changed(); return; }
+        if (running) return;                                                     // the size is set before it starts
+        int step = id >= 10 && id < 16 ? 8 : 1, k = id >= 10 ? id - 10 : id;
+        switch (k) {
+            case 0 -> width = QuarryRules.clampSize(width - step, most);
+            case 1 -> width = QuarryRules.clampSize(width + step, most);
+            case 2 -> length = QuarryRules.clampSize(length - step, most);
+            case 3 -> length = QuarryRules.clampSize(length + step, most);
+            case 4 -> { depth = QuarryRules.clampSize(depth - step, mostDepth); bedrock = false; }
+            case 5 -> { depth = QuarryRules.clampSize(depth + step, mostDepth); bedrock = false; }
+            case 6 -> bedrock = !bedrock;
+            default -> { return; }
+        }
+        restart(); changed();
+    }
+    private void restart() { int[] f = QuarryRules.first(0, width); ci = f[0]; cj = f[1]; ck = 0; if (status == Status.DONE) status = Status.READY; }
+    void start(@Nullable Player who) {
+        refresh();
+        if (status == Status.NO_PILLAR || status == Status.PILLARS || status == Status.NO_PICK || status == Status.PICK_WORN) return;
+        if (status == Status.DONE) restart();
+        running = true; show = false; status = Status.DIGGING; lights(true); changed();
+        level.playSound(null, worldPosition, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 0.6f, 0.7f);
+    }
+    void stop() {
+        running = false; for (Pick p : picks) level.destroyBlockProgress(crackId(p), p.target(), -1);
+        picks.clear(); lights(false); refresh(); changed();
+        level.playSound(null, worldPosition, SoundEvents.PISTON_CONTRACT, SoundSource.BLOCKS, 0.6f, 0.7f);
+    }
+    private int crackId(Pick p) { return (worldPosition.hashCode() * 31 + p.target().hashCode()) & 0x7FFFFFFF; }
+    private void lights(boolean on) {
+        if (level.getBlockState(worldPosition).hasProperty(QuarryControllerBlock.LIT)) level.setBlock(worldPosition, level.getBlockState(worldPosition).setValue(QuarryControllerBlock.LIT, on), 3);
+        QuarryRules.Area ar = area(); if (ar == null) return;
+        for (int[] p : ar.pillars()) {
+            BlockState s = level.getBlockState(pos(p));
+            if (s.getBlock() instanceof QuarryPillarBlock && s.getValue(QuarryPillarBlock.LIT) != on) level.setBlock(pos(p), s.setValue(QuarryPillarBlock.LIT, on), 3);
+        }
+    }
+    /** Works out the status when not digging: pillars, pickaxe. */
+    void refresh() {
+        QuarryRules.Area ar = area(); placeOk = ar != null;
+        if (ar == null) { pillarsPlaced = 0; if (!running) status = Status.NO_PILLAR; return; }
+        int n = 0; for (boolean b : pillarsThere(ar)) if (b) n++; pillarsPlaced = n;
+        if (running) return;
+        if (status == Status.DONE) return;
+        if (n < 4) status = Status.PILLARS;
+        else if (pickaxe().isEmpty()) status = Status.NO_PICK;
+        else if (worn(pickaxe())) status = Status.PICK_WORN;
+        else status = Status.READY;
+    }
+    static boolean worn(ItemStack pick) { return ServerConfig.QUARRY_PICK_WEAR.get() && pick.isDamageableItem() && pick.getDamageValue() >= pick.getMaxDamage() - 1; }
+
+    // ---- digging --------------------------------------------------------------------------------------------------------------
+    public static void serverTick(Level level, BlockPos pos, BlockState s, QuarryControllerBlockEntity e) { e.tick(); }
+    private void tick() {
+        long now = level.getGameTime();
+        land(now);
+        if (now % 20 == 0) refresh();
+        if (!running) return;
+        QuarryRules.Area ar = area();
+        if (ar == null || pillarsPlaced < 4) { status = ar == null ? Status.NO_PILLAR : Status.PILLARS; stop(); return; }
+        ItemStack pick = pickaxe();
+        if (pick.isEmpty()) { status = Status.NO_PICK; stop(); return; }
+        // swings land, blocks break
+        boolean any = false;
+        for (var it = picks.iterator(); it.hasNext(); ) {
+            Pick p = it.next(); long t = now - p.start();
+            if (t >= QuarryRules.IMPACT && (t - QuarryRules.IMPACT) % QuarryRules.SWING == 0) {
+                int done = (int) ((t - QuarryRules.IMPACT) / QuarryRules.SWING) + 1;
+                BlockState st = level.getBlockState(p.target());
+                if (st.isAir()) { it.remove(); any = true; continue; }
+                level.playSound(null, p.target(), st.getSoundType(level, p.target(), null).getHitSound(), SoundSource.BLOCKS, 0.7f, 0.9f);
+                if (done >= p.strikes()) {
+                    level.destroyBlockProgress(crackId(p), p.target(), -1);
+                    breakBlock(ar, p.target(), st, pick); it.remove(); any = true;
+                    if (worn(pick)) { status = Status.PICK_WORN; stop(); return; }
+                } else level.destroyBlockProgress(crackId(p), p.target(), QuarryRules.crack(done, p.strikes()));
+            }
+        }
+        if (!roomForMore()) { status = Status.FULL; if (any) sync(); return; }
+        // free pickaxes take the next blocks
+        int want = QuarryRules.picks(count(Registry.SPEED_UPGRADE.get())), looks = 0, total = layers(ar);
+        while (picks.size() < want && looks < 256) {
+            if (ck >= total) { if (picks.isEmpty()) { status = Status.DONE; running = false; lights(false); changed(); } break; }
+            BlockPos b = pos(ar.block(ci, cj, ck)); looks++;
+            int strikes = level.isLoaded(b) && level.isInWorldBounds(b) ? strikes(level.getBlockState(b), b, pick) : -1;
+            if (strikes > 0) {
+                long cost = QuarryRules.cost(ServerConfig.QUARRY_RESONANCE.get(), count(Registry.EFFICIENCY_UPGRADE.get()));
+                if (!power(cost)) { status = Status.NO_POWER; break; }       // the cursor stays, so this block is tried again
+                status = Status.DIGGING;
+                picks.add(new Pick(b, now, strikes)); any = true;
+            }
+            int[] n = QuarryRules.next(ci, cj, ck, width, length); ci = n[0]; cj = n[1]; ck = n[2];
+        }
+        if (any) { setChanged(); sync(); }
+    }
+    /** Swings this block takes with this pickaxe; -1 to leave it: air, liquids, unbreakable blocks, blocks with contents, and blocks
+     *  the pickaxe can't harvest (an iron pickaxe leaves obsidian; give it a better one). */
+    int strikes(BlockState st, BlockPos b, ItemStack pick) {
+        if (st.isAir() || !st.getFluidState().isEmpty() && st.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock) return -1;
+        if (st.hasBlockEntity() || st.getBlock() instanceof QuarryPillarBlock || st.getBlock() instanceof QuarryControllerBlock) return -1;
+        float h = st.getDestroySpeed(level, b); if (h < 0) return -1;
+        if (st.requiresCorrectToolForDrops() && !pick.isCorrectToolForDrops(st)) return -1;
+        double speed = QuarryRules.speed(Math.max(1, pick.getDestroySpeed(st)), EnchantmentHelper.getItemEnchantmentLevel(Enchantments.BLOCK_EFFICIENCY, pick));
+        return QuarryRules.strikes(h, speed);
+    }
+    private void breakBlock(QuarryRules.Area ar, BlockPos b, BlockState st, ItemStack pick) {
+        ServerLevel sl = (ServerLevel) level;
+        List<ItemStack> drops = Block.getDrops(st, sl, b, null, null, pick);
+        int fortune = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.BLOCK_FORTUNE, pick), silk = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SILK_TOUCH, pick);
+        xp += st.getExpDrop(sl, sl.random, b, fortune, silk);
+        level.levelEvent(2001, b, Block.getId(st));
+        level.removeBlock(b, false);
+        if (ServerConfig.QUARRY_PICK_WEAR.get() && pick.isDamageableItem()) { pick.hurt(1, sl.random, null); tools.setStackInSlot(0, pick); }
+        Vec3 from = Vec3.atCenterOf(b);
+        boolean core = core(ar) != null;
+        Vec3 to = core ? meet(ar) : Vec3.atCenterOf(worldPosition).add(0, .6, 0);
+        for (ItemStack d : drops) if (!d.isEmpty() && !thrownAway(d)) flights.add(new Flight(d, from, to, level.getGameTime(), core));
+        if (xp >= 1) { int whole = (int) xp; xp -= whole; experience(whole); }
+    }
+    /** Where the light from the four pillars meets, over the middle of the area. */
+    public Vec3 meet(QuarryRules.Area ar) {
+        double[] c = ar.centre(); int[] d = ar.dig();
+        return new Vec3(c[0] - d[0] * 2.2, c[1] - d[1] * 2.2 + (d[1] == 0 ? 1.0 : 0), c[2] - d[2] * 2.2);
+    }
+    @Nullable private RuneCoreBlockEntity core(QuarryRules.Area ar) {
+        for (int[] p : ar.pillars()) { RuneCoreBlockEntity c = RuneCoreBlockEntity.covering(level, pos(p)); if (c != null) return c; }
+        return null;
+    }
+    /** Experience from what it mines: into a tank with a Wisdom Sigil in reach, or as orbs by the controller. */
+    private void experience(int points) {
+        if (com.aof.industry.tank.TankBlockEntity.giveWisdom(level, worldPosition, points)) return;
+        net.minecraft.world.entity.ExperienceOrb.award((ServerLevel) level, Vec3.atCenterOf(worldPosition).add(0, 1, 0), points);
+    }
+    boolean thrownAway(ItemStack s) {
+        var id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(s.getItem());
+        if (id != null && id.getNamespace().equals("minecraft"))
+            for (int i = 0; i < COMMON.length; i++) if ((filter >> i & 1) == 1) for (String n : COMMON[i]) if (id.getPath().equals(n)) return true;
+        for (int i = 0; i < ghosts.getSlots(); i++) if (!ghosts.getStackInSlot(i).isEmpty() && ItemStack.isSameItem(ghosts.getStackInSlot(i), s)) return true;
+        return false;
+    }
+    private int count(net.minecraft.world.item.Item it) { int n = 0; for (int i = 1; i < 5; i++) if (tools.getStackInSlot(i).is(it)) n += tools.getStackInSlot(i).getCount(); return n; }
+    private boolean power(long cost) {
+        if (cost <= 0) return true;
+        if (com.aof.industry.resonance.CellBlockEntity.draw(level, worldPosition, ServerConfig.QUARRY_CELL_REACH.get(), cost, true) >= cost) return true;
+        QuarryRules.Area ar = area(); RuneCoreBlockEntity c = ar == null ? null : core(ar);
+        return c != null && com.aof.industry.resonance.CellBlockEntity.draw(level, c.getBlockPos(), ServerConfig.CORE_RANGE.get(), cost, true) >= cost;
+    }
+
+    // ---- where the items go ---------------------------------------------------------------------------------------------------
+    private void land(long now) {
+        boolean any = false;
+        for (var it = flights.iterator(); it.hasNext(); ) {
+            Flight f = it.next(); if (now < f.lands()) continue;
+            it.remove(); any = true;
+            QuarryRules.Area ar = f.toCore() ? area() : null;
+            RuneCoreBlockEntity c = ar == null ? null : core(ar);
+            if (c != null) c.receive(f.stack(), f.to());
+            else keep(f.stack());
+        }
+        if (any) { setChanged(); sync(); }
+    }
+    /** Into a container touching the controller, else its own store; whatever's left drops beside it. */
+    private void keep(ItemStack s) {
+        for (Direction d : Direction.values()) {
+            BlockEntity be = level.getBlockEntity(worldPosition.relative(d)); if (be == null || be instanceof QuarryControllerBlockEntity) continue;
+            IItemHandler h = be.getCapability(ForgeCapabilities.ITEM_HANDLER, d.getOpposite()).orElse(null);
+            if (h != null) { s = ItemHandlerHelper.insertItemStacked(h, s, false); if (s.isEmpty()) return; }
+        }
+        s = ItemHandlerHelper.insertItemStacked(store, s, false);
+        if (!s.isEmpty()) net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + .5, worldPosition.getY() + 1.1, worldPosition.getZ() + .5, s);
+    }
+    /** With no Core, it stops when its own store is full and nothing touching it takes more. */
+    private boolean roomForMore() {
+        QuarryRules.Area ar = area(); if (ar != null && core(ar) != null) return true;
+        for (Direction d : Direction.values()) {
+            BlockEntity be = level.getBlockEntity(worldPosition.relative(d));
+            if (be != null && !(be instanceof QuarryControllerBlockEntity) && be.getCapability(ForgeCapabilities.ITEM_HANDLER, d.getOpposite()).isPresent()) return true;
+        }
+        for (int i = 0; i < store.getSlots(); i++) if (store.getStackInSlot(i).getCount() < store.getStackInSlot(i).getMaxStackSize() || store.getStackInSlot(i).isEmpty()) return true;
+        return false;
+    }
+    /** Broken: its pickaxe, upgrades and store drop; anything in the air drops where it is. */
+    public void dropAll() {
+        if (level == null || level.isClientSide) return;
+        for (Pick p : picks) level.destroyBlockProgress(crackId(p), p.target(), -1);
+        for (ItemStackHandler h : new ItemStackHandler[]{tools, store}) for (int i = 0; i < h.getSlots(); i++)
+            net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + .5, worldPosition.getY() + .5, worldPosition.getZ() + .5, h.getStackInSlot(i));
+        for (Flight f : flights) net.minecraft.world.Containers.dropItemStack(level, f.to().x, f.to().y, f.to().z, f.stack());
+        flights.clear(); picks.clear();
+        if (running) lights(false);
+    }
+
+    // ---- the menu -------------------------------------------------------------------------------------------------------------
+    /** What the screen reads: 0 width, 1 length, 2 depth, 3 flags (1 bedrock, 2 show, 4 running), 4 filter, 5 status, 6 layer, 7 pillars placed, 8 layers. */
+    public final ContainerData data = new ContainerData() {
+        @Override public int get(int i) {
+            return switch (i) {
+                case 0 -> width; case 1 -> length; case 2 -> depth;
+                case 3 -> (bedrock ? 1 : 0) | (show ? 2 : 0) | (running ? 4 : 0);
+                case 4 -> filter; case 5 -> status.ordinal(); case 6 -> ck; case 7 -> pillarsPlaced;
+                case 8 -> { QuarryRules.Area ar = level == null ? null : area(); yield ar == null ? depth : Math.min(Short.MAX_VALUE, layers(ar)); }
+                default -> 0;
+            };
+        }
+        @Override public void set(int i, int v) {}
+        @Override public int getCount() { return 9; }
+    };
+    @Override public Component getDisplayName() { return Component.translatable("block.aof_industry.quarry_controller"); }
+    @Nullable @Override public AbstractContainerMenu createMenu(int id, Inventory inv, Player p) { refresh(); return new QuarryMenu(id, inv, this); }
+    public void open(ServerPlayer p) { net.minecraftforge.network.NetworkHooks.openScreen(p, this, buf -> buf.writeBlockPos(worldPosition)); }
+
+    // ---- saving and syncing ---------------------------------------------------------------------------------------------------
+    private void changed() { setChanged(); sync(); }
+    private void sync() { if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3); }
+    @Override protected void saveAdditional(CompoundTag t) {
+        super.saveAdditional(t); settings(t);
+        t.put("Tools", tools.serializeNBT()); t.put("Ghosts", ghosts.serializeNBT()); t.put("Store", store.serializeNBT());
+        t.putInt("I", ci); t.putInt("J", cj); t.putInt("K", ck); t.putFloat("Xp", xp); t.putString("Status", status.name());
+        motion(t);
+    }
+    private void settings(CompoundTag t) {
+        t.putInt("Width", width); t.putInt("Length", length); t.putInt("Depth", depth); t.putInt("Filter", filter);
+        t.putBoolean("Bedrock", bedrock); t.putBoolean("Show", show); t.putBoolean("Running", running);
+    }
+    private void motion(CompoundTag t) {
+        ListTag ps = new ListTag();
+        for (Pick p : picks) { CompoundTag c = new CompoundTag(); c.putLong("At", p.target().asLong()); c.putLong("Start", p.start()); c.putInt("Strikes", p.strikes()); ps.add(c); }
+        t.put("Picks", ps);
+        ListTag fs = new ListTag();
+        for (Flight f : flights) {
+            CompoundTag c = new CompoundTag(); c.put("Item", f.stack().save(new CompoundTag()));
+            c.putDouble("Fx", f.from().x); c.putDouble("Fy", f.from().y); c.putDouble("Fz", f.from().z);
+            c.putDouble("Tx", f.to().x); c.putDouble("Ty", f.to().y); c.putDouble("Tz", f.to().z); c.putLong("Start", f.start()); c.putBoolean("Core", f.toCore());
+            fs.add(c);
+        }
+        t.put("Flights", fs);
+    }
+    @Override public void load(CompoundTag t) {
+        super.load(t);
+        width = t.contains("Width") ? t.getInt("Width") : 7; length = t.contains("Length") ? t.getInt("Length") : 6; depth = t.contains("Depth") ? t.getInt("Depth") : 8;
+        filter = t.contains("Filter") ? t.getInt("Filter") : DEFAULT_FILTER;
+        bedrock = t.getBoolean("Bedrock"); show = !t.contains("Show") || t.getBoolean("Show"); running = t.getBoolean("Running");
+        if (t.contains("Tools")) tools.deserializeNBT(t.getCompound("Tools"));
+        if (t.contains("Ghosts")) ghosts.deserializeNBT(t.getCompound("Ghosts"));
+        if (t.contains("Store")) store.deserializeNBT(t.getCompound("Store"));
+        if (t.contains("I")) { ci = t.getInt("I"); cj = t.getInt("J"); ck = t.getInt("K"); }
+        xp = t.getFloat("Xp");
+        if (t.contains("Status")) try { status = Status.valueOf(t.getString("Status")); } catch (IllegalArgumentException ignored) {}
+        picks.clear();
+        for (Tag x : t.getList("Picks", Tag.TAG_COMPOUND)) { CompoundTag c = (CompoundTag) x; picks.add(new Pick(BlockPos.of(c.getLong("At")), c.getLong("Start"), c.getInt("Strikes"))); }
+        flights.clear();
+        for (Tag x : t.getList("Flights", Tag.TAG_COMPOUND)) {
+            CompoundTag c = (CompoundTag) x;
+            flights.add(new Flight(ItemStack.of(c.getCompound("Item")), new Vec3(c.getDouble("Fx"), c.getDouble("Fy"), c.getDouble("Fz")),
+                    new Vec3(c.getDouble("Tx"), c.getDouble("Ty"), c.getDouble("Tz")), c.getLong("Start"), c.getBoolean("Core")));
+        }
+    }
+    /** The client gets the settings, the pickaxe (to draw it), the swings and the flights; not the store or the filter's slots. */
+    @Override public CompoundTag getUpdateTag() {
+        CompoundTag t = new CompoundTag(); settings(t); motion(t); t.putInt("K", ck); t.putString("Status", status.name());
+        t.put("Tools", tools.serializeNBT());
+        return t;
+    }
+    @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
+    @Override public AABB getRenderBoundingBox() {
+        int r = Math.max(width, length) + 3 + (bedrock ? 64 : depth);
+        return new AABB(worldPosition).inflate(r);
+    }
+    public static ItemStack ghost(ItemStack s) { return s.isEmpty() ? ItemStack.EMPTY : s.copyWithCount(1); }
+}

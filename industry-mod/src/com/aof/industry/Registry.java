@@ -243,7 +243,7 @@ public final class Registry {
     public static final RegistryObject<BlockEntityType<com.aof.industry.resonance.CellBlockEntity>> RESONANCE_CELL_BE = BLOCK_ENTITIES.register("resonance_cell",
             () -> BlockEntityType.Builder.of(com.aof.industry.resonance.CellBlockEntity::new, RESONANCE_CELL.get()).build(null));
 
-    // ---- Stage III, Ch 11: runes and sigils (owner approved 22 Dec: Kindling, Reach and Glean) ----
+    // ---- Stage III, Ch 11: runes and sigils (owner approved 22 Dec: Kindling, Reach and Glean; Glean became the Wisdom Sigil, for tanks, 23 Dec) ----
     private static BlockBehaviour.Properties runeStone() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).strength(3.5f, 9.0f).sound(SoundType.DEEPSLATE_BRICKS).requiresCorrectToolForDrops().noOcclusion().lightLevel(s -> 4);
     }
@@ -259,8 +259,8 @@ public final class Registry {
             () -> new com.aof.industry.rune.SigilItem(com.aof.industry.rune.SigilType.KINDLING, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
     public static final RegistryObject<Item> REACH_SIGIL = ITEMS.register("reach_sigil",
             () -> new com.aof.industry.rune.SigilItem(com.aof.industry.rune.SigilType.REACH, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
-    public static final RegistryObject<Item> GLEAN_SIGIL = ITEMS.register("glean_sigil",
-            () -> new com.aof.industry.rune.SigilItem(com.aof.industry.rune.SigilType.GLEAN, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final RegistryObject<Item> WISDOM_SIGIL = ITEMS.register("wisdom_sigil",
+            () -> new com.aof.industry.rune.SigilItem(com.aof.industry.rune.SigilType.WISDOM, new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
 
 
     // ---- Stage III, Ch 12: the Rune Core (owner approved 22 Dec: the Armillary; pylon gems like AE2 cells) ----
@@ -284,6 +284,31 @@ public final class Registry {
     private static RegistryObject<Item> gem(com.aof.industry.runecore.CoreRules.Grade g, net.minecraft.world.item.Rarity r) {
         return ITEMS.register(g.id(), () -> new com.aof.industry.runecore.GemItem(g, new Item.Properties().rarity(r).fireResistant()));
     }
+    // ---- Stage III, Ch 14: the Arcane Quarry and tanks (owner approved 23 Dec) ----
+    private static BlockBehaviour.Properties quarryMachine() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 8.0f).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion();
+    }
+    public static final RegistryObject<Block> QUARRY_CONTROLLER = block("quarry_controller", () -> new com.aof.industry.quarry.QuarryControllerBlock(
+            quarryMachine().lightLevel(s -> s.getValue(com.aof.industry.quarry.QuarryControllerBlock.LIT) ? 9 : 2)));
+    public static final RegistryObject<Block> QUARRY_PILLAR = block("quarry_pillar", () -> new com.aof.industry.quarry.QuarryPillarBlock(
+            quarryMachine().lightLevel(s -> s.getValue(com.aof.industry.quarry.QuarryPillarBlock.LIT) ? 10 : 2)));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.quarry.QuarryControllerBlockEntity>> QUARRY_CONTROLLER_BE = BLOCK_ENTITIES.register("quarry_controller",
+            () -> BlockEntityType.Builder.of(com.aof.industry.quarry.QuarryControllerBlockEntity::new, QUARRY_CONTROLLER.get()).build(null));
+    public static final RegistryObject<MenuType<com.aof.industry.quarry.QuarryMenu>> QUARRY_MENU = MENUS.register("quarry_controller",
+            () -> IForgeMenuType.create(com.aof.industry.quarry.QuarryMenu::client));
+    private static BlockBehaviour.Properties tankProps() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5f, 6.0f).sound(SoundType.COPPER).noOcclusion()
+                .isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false).isRedstoneConductor((s, l, p) -> false);
+    }
+    public static final RegistryObject<Block> COPPER_TANK = tank("copper_tank", 0), EMBERBRASS_TANK = tank("emberbrass_tank", 1), MOONSILVER_TANK = tank("moonsilver_tank", 2);
+    private static RegistryObject<Block> tank(String name, int tier) {
+        RegistryObject<Block> b = BLOCKS.register(name, () -> new com.aof.industry.tank.TankBlock(tier, tankProps()));
+        ITEMS.register(name, () -> new com.aof.industry.tank.TankItem(b.get(), new Item.Properties()));
+        return b;
+    }
+    public static final RegistryObject<BlockEntityType<com.aof.industry.tank.TankBlockEntity>> TANK_BE = BLOCK_ENTITIES.register("tank",
+            () -> BlockEntityType.Builder.of(com.aof.industry.tank.TankBlockEntity::new, COPPER_TANK.get(), EMBERBRASS_TANK.get(), MOONSILVER_TANK.get()).build(null));
+
     // ---- materials ----
     public static final RegistryObject<Item> RAW_EMBERSTONE = item("raw_emberstone");
     public static final RegistryObject<Item> RAW_MOONSILVER = item("raw_moonsilver");
@@ -369,6 +394,7 @@ public final class Registry {
     public static void init(IEventBus bus) {
         com.aof.industry.compat.Molten.register(bus);     // before BLOCKS and ITEMS, which carry its blocks and buckets
         com.aof.industry.resonance.RawResonance.register(bus);   // the same for Raw Resonance
+        com.aof.industry.tank.LiquidExperience.register(bus);   // and liquid experience
         BLOCKS.register(bus);
         ITEMS.register(bus);
         BLOCK_ENTITIES.register(bus);

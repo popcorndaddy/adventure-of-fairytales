@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "aof_industry:item/glean_sigil"
+    "layer0": "aof_industry:item/liquid_experience_bucket"
   }
 }

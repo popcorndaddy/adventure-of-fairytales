@@ -213,7 +213,7 @@ ITEMS = [('cobblestone', 12400), ('iron_ingot', 1834), ('raw_iron', 642), ('coal
          ('nether_brick', 64), ('magma_cream', 18), ('ghast_tear', 5), ('glow_ink_sac', 27), ('ink_sac', 63), ('iron_nugget', 290)]
 CRAFTABLE = [(n, 0) for n in ('emberbrass_gear', 'iron_plate', 'moonsilver_wire', 'moonsilver_spring', 'emberbrass_plate', 'moonsilver_spool',
               'drive_belt', 'item_filter', 'parts_pouch', 'artificers_hammer', 'gear_shape', 'output_upgrade', 'efficiency_upgrade',
-              'inspectors_spectacles', 'blank_sigil', 'runesteel_ingot', 'kindling_sigil', 'reach_sigil', 'glean_sigil', 'moonsilver_plate',
+              'inspectors_spectacles', 'blank_sigil', 'runesteel_ingot', 'kindling_sigil', 'reach_sigil', 'wisdom_sigil', 'moonsilver_plate',
               'emberbrass_hammer', 'moonsilver_hammer', 'artificers_wrench', 'artificers_journal')]
 INV = {0: ('iron_pickaxe', 1), 1: ('iron_sword', 1), 2: ('bread', 23), 27: ('raw_iron', 40), 28: ('coal', 18)}
 

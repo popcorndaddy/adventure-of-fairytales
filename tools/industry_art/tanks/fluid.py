@@ -1,7 +1,7 @@
 """Liquid experience (Ch 14 tanks, owner 23 Dec): its still texture, hand-placed, four frames that drift slowly (an .mcmeta
 animation). Studied first: vanilla water and lava still textures (soft rolling bands, no hard edges) and the experience orb's
 green-to-yellow glow. Tone letters: a darkest .. e brightest, s a sparkle.
-    python3 fluid.py <assets/aof_industry>      (writes textures/block/experience_still.png and .mcmeta)"""
+    python3 fluid.py <assets/aof_industry>      (writes textures/block/liquid_experience_still.png, _flow.png and their .mcmeta)"""
 import os, sys, json
 from PIL import Image
 PAL = {'a': '2E6B12', 'b': '4E9E1C', 'c': '7ACC28', 'd': 'B6F03A', 'e': 'E8FF7A', 's': 'FFFFD2'}
@@ -35,6 +35,6 @@ if __name__ == "__main__":
     out = sys.argv[1] + '/textures/block'; os.makedirs(out, exist_ok=True)
     sheet = Image.new('RGBA', (16, 64))
     for k in range(4): sheet.paste(frame(k * 4, SPARKS[k]), (0, k * 16))
-    sheet.save(f'{out}/experience_still.png')
-    json.dump({"animation": {"frametime": 6, "interpolate": True}}, open(f'{out}/experience_still.png.mcmeta', 'w'))
-    frame(0, SPARKS[0]).save(f'{out}/experience_preview.png')
+    for n in ('liquid_experience_still', 'liquid_experience_flow'):        # the flowing liquid uses the same drifting frames
+        sheet.save(f'{out}/{n}.png')
+        json.dump({"animation": {"frametime": 6, "interpolate": True}}, open(f'{out}/{n}.png.mcmeta', 'w'))

@@ -214,3 +214,21 @@ Owner, 23 Dec: the Craft tab needs an Assembler in the Core's range ("Assembler 
 - Amount is now 1 to 100 on up and down arrows (shift 10, mouse wheel), in the Assembler's own screen too (owner's ask).
 - Tall size: your saved recipes show as "Craft" tiles after what's stored; clicking one opens the Craft tab with it picked.
 - Test: gametest `anAssemblerInRangeCraftsFromTheCoreAndPutsItBack` (not run). Rule tests: core 18, planner 11, storage 48 pass.
+
+## 23 Dec 03:30 (Duet): Chapter 14 built: the Arcane Quarry, tanks and the Wisdom Sigil (not compiled)
+Owner approved the look and controls 23 Dec 02:42 ("Build it this way"). Plan: the Ch 14 section of
+`docs/superpowers/specs/2026-12-22-industry-ch12-proposal.md`. Art scripts: `tools/industry_art/quarry/` (machine.py, screen.py,
+scene.py, strike.py, data.py) and `tools/industry_art/tanks/`. Run `python3 tools/industry_art/quarry/data.py` to rewrite the game files.
+- **New code:** `quarry/` (QuarryRules pure, QuarryPillarBlock, QuarryControllerBlock and BlockEntity, QuarryMenu), `tank/` (TankRules
+  pure, TankBlock, TankBlockEntity, TankItem, LiquidExperience fluid), `client/QuarryScreen`, `client/QuarryRenderer` (custom
+  see-through render types for the area box), `client/TankRenderer`. Jade providers for tanks and the controller. Config sections
+  [quarry] and [tanks]. RuneCoreBlockEntity.receive(stack, from) lets the Quarry send items to the Core.
+- **Changed:** the Glean sigil is now the Wisdom Sigil (`wisdom_sigil`, SigilType.WISDOM), tanks only; MachineBlockEntity no longer
+  banks experience (madeItems sends it to a Wisdom tank in reach); MachineBlock lost the bottle and hand collection; RuneRules.gleanCap
+  removed; TierUpgradeRecipe carries TankFluid and Wisdom.
+- **Tests:** `tools/bench/javatest/run_quarry.sh` 20/20 (swings, timing, picks, cost, the area and pillars, plough order, tank
+  numbers); RuneRulesTest updated (18/18). Game tests: QuarryTests (pillars found, a 2 x 2 dig with the stone thrown away and the
+  coal in the chest, tank experience) added to TestMod; RuneTests' Glean test replaced by a Wisdom tank test. Not run here.
+- **Check first in the compile:** QuarryRenderer.Types uses RenderType.create (public through Forge's access transformer) and
+  RenderStateShard fields; ExperienceOrb merged count is read through saveWithoutId ("Count"); Direction.getClockWise(Axis).
+- **Next:** Chapter 15 is to be planned with the owner; then Main's compile and bench run, then the start-to-end walkthrough.

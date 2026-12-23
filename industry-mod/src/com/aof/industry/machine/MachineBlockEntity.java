@@ -331,8 +331,8 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         return r;
     }
     /** Called when the machine finishes items. */
-    public void madeItems(int n) { made += n; if (hasSigil(com.aof.industry.rune.SigilType.GLEAN)) glean(n * xpEach()); }
-    /** Experience one finished item is worth, for a Glean sigil (the smelter gives the recipe's own, like a furnace). */
+    public void madeItems(int n) { made += n; wisdom(n * xpEach()); }
+    /** Experience one finished item is worth, for a tank with a Wisdom Sigil nearby (the smelter gives the recipe's own, like a furnace). */
     protected float xpEach() { return 0.1f; }
 
     /** Whether any input slot holds something (so fuel is only taken when there's work to burn it on). */
@@ -441,7 +441,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         if (sigils.isEmpty() && flights.isEmpty()) com.aof.industry.rune.SigilBound.CLIENT.remove(this); else com.aof.industry.rune.SigilBound.CLIENT.add(this);
     }
 
-    // ---- sigils (Ch 11, owner 22 Dec): bound to a face, glowing there; Kindling, Reach and Glean ----
+    // ---- sigils (Ch 11, owner 22 Dec): bound to a face, glowing there; Kindling and Reach (the Wisdom Sigil goes on tanks, Ch 14) ----
     public record Sigil(com.aof.industry.rune.SigilType type, Direction face) {}
     /** A Reach sigil's delivery floating in from storage: it goes into the machine when it lands. */
     public record Flight(ItemStack stack, net.minecraft.world.phys.Vec3 from, net.minecraft.world.phys.Vec3 to, long start, int slot) {
@@ -449,10 +449,9 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
     }
     private final java.util.List<Sigil> sigils = new java.util.ArrayList<>();
     private final java.util.List<Flight> flights = new java.util.ArrayList<>();
-    private float gleaned;
+    private float xpOwed;
     public java.util.List<Sigil> sigils() { return sigils; }
     public java.util.List<Flight> flights() { return flights; }
-    public float gleaned() { return gleaned; }
     public boolean hasSigil(com.aof.industry.rune.SigilType t) { for (Sigil s : sigils) if (s.type() == t) return true; return false; }
     /** Smelters and presses come in tiers (one more slot each); the other machines get 2. */
     protected boolean tiered() { return false; }
@@ -463,6 +462,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
     /** Binds a sigil to a face; returns why not, or null when it's bound. */
     @javax.annotation.Nullable public net.minecraft.network.chat.Component bindSigil(com.aof.industry.rune.SigilType t, Direction face) {
         if (hasSigil(t)) return net.minecraft.network.chat.Component.translatable("machine.aof_industry.sigil.already");
+        if (t == com.aof.industry.rune.SigilType.WISDOM) return net.minecraft.network.chat.Component.translatable("machine.aof_industry.sigil.on_tank");
         if (sigils.size() >= sigilSlots()) return net.minecraft.network.chat.Component.translatable("machine.aof_industry.sigil.full", sigilSlots());
         if (t == com.aof.industry.rune.SigilType.KINDLING && fuelSlot() < 0 && !(this instanceof com.aof.industry.heat.EmberBoilerBlockEntity))
             return net.minecraft.network.chat.Component.translatable("machine.aof_industry.sigil.no_fire");
@@ -477,15 +477,13 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         }
         return ItemStack.EMPTY;
     }
-    /** Broken: its sigils drop whole, its banked experience as orbs, and anything still floating in lands at once. */
+    /** Broken: its sigils drop whole, and anything still floating in lands at once. */
     public void dropSigils() {
         if (level == null || level.isClientSide) return;
         for (Sigil s : sigils) net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + .5, worldPosition.getY() + .5, worldPosition.getZ() + .5,
                 new ItemStack(com.aof.industry.rune.Sigils.item(s.type())));
         for (Flight f : flights) net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + .5, worldPosition.getY() + .5, worldPosition.getZ() + .5, f.stack());
-        if (gleaned >= 1 && level instanceof net.minecraft.server.level.ServerLevel sl)
-            net.minecraft.world.entity.ExperienceOrb.award(sl, net.minecraft.world.phys.Vec3.atCenterOf(worldPosition), (int) gleaned);
-        sigils.clear(); flights.clear(); gleaned = 0;
+        sigils.clear(); flights.clear();
     }
 
     /** Kindling: light the fire from the Cells within reach, a stretch at a time; false with no sigil or not enough Resonance. */
@@ -502,29 +500,15 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         return true;
     }
 
-    /** Glean: banks experience, up to what level 30 takes. */
-    protected void glean(float xp) {
-        float was = gleaned;
-        gleaned = Math.min(com.aof.industry.rune.RuneRules.gleanCap(), gleaned + xp);
-        if ((int) was != (int) gleaned) setChanged();
-    }
-    /** A player takes the banked experience (an empty hand) or bottles it (a glass bottle: 8 points a bottle). */
-    public boolean takeGleaned(net.minecraft.world.entity.player.Player p, ItemStack held) {
-        if (!hasSigil(com.aof.industry.rune.SigilType.GLEAN) || gleaned < 1) return false;
-        if (held.is(net.minecraft.world.item.Items.GLASS_BOTTLE)) {
-            int n = Math.min(held.getCount(), (int) (gleaned / com.aof.industry.rune.RuneRules.BOTTLE_POINTS));
-            if (n <= 0) return false;
-            gleaned -= n * com.aof.industry.rune.RuneRules.BOTTLE_POINTS;
-            if (!p.getAbilities().instabuild) held.shrink(n);
-            p.getInventory().placeItemBackInInventory(new ItemStack(net.minecraft.world.item.Items.EXPERIENCE_BOTTLE, n));
-            level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.BOTTLE_FILL, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.2f);
-        } else if (held.isEmpty()) {
-            p.giveExperiencePoints((int) gleaned);
-            gleaned -= (int) gleaned;
-            level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.EXPERIENCE_ORB_PICKUP, net.minecraft.sounds.SoundSource.PLAYERS, 0.6f, 1.1f);
-        } else return false;
-        setChanged();
-        return true;
+    /** Ch 14: the experience its work makes goes to a tank with a Wisdom Sigil within reach (whole points; the rest waits). */
+    protected void wisdom(float xp) {
+        if (level == null || level.isClientSide || xp <= 0) return;
+        xpOwed += xp;
+        if (xpOwed >= 1) {
+            int whole = (int) xpOwed;
+            if (com.aof.industry.tank.TankBlockEntity.giveWisdom(level, worldPosition, whole)) xpOwed -= whole;
+            else xpOwed = Math.min(xpOwed, 1);                                 // no tank in reach: it's lost, as a machine never kept it before
+        }
     }
 
     private int reachLook;
@@ -616,7 +600,6 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
             }
             t.put("Flights", l);
         }
-        if (gleaned > 0) t.putFloat("Gleaned", gleaned);
     }
     private void loadSigils(CompoundTag t) {
         sigils.clear(); flights.clear();
@@ -629,7 +612,6 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
             flights.add(new Flight(ItemStack.of(c), new net.minecraft.world.phys.Vec3(c.getDouble("FX"), c.getDouble("FY"), c.getDouble("FZ")),
                     new net.minecraft.world.phys.Vec3(c.getDouble("TX"), c.getDouble("TY"), c.getDouble("TZ")), c.getLong("Start"), c.getInt("Slot")));
         }
-        gleaned = t.getFloat("Gleaned");
     }
     protected void syncToClients() { if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2); }
 }
