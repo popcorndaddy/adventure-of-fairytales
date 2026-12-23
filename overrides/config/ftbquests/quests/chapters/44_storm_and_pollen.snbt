@@ -1563,6 +1563,35 @@
 			y: 3.0d
 			shape: "circle"
 		}
+		{
+			description: ["Ring a finished Infusion Altar with a Crown Sigil's worth of work: the Hive Altar Core turns it into a Hive Altar, which runs up to 8 of any infusion at once."]
+			icon: "mysticalbees:hive_altar_core"
+			id: "4A6CB6BD62D4C4D0"
+			rewards: [
+				{
+					count: 16
+					id: "7056ECB38D56E0DC"
+					item: "mysticalagriculture:supremium_essence"
+					type: "item"
+				}
+				{
+					id: "77CE48C50E9C2694"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "41C983E77BDF5B3D"
+				item: "mysticalbees:hive_altar_core"
+				type: "item"
+			}]
+			title: "Eight at Once"
+			x: 28.0d
+			y: 1.5d
+			shape: "circle"
+		}
 	]
 	subtitle: ["Mystical Bees, from the first pollen to the storm."]
 	title: "Storm and Pollen"

@@ -70,6 +70,20 @@ for s, (family, hybrid, rare, handle) in SETS.items():
         W(out, {"type": "minecraft:crafting_shaped", "pattern": pat, "key": key, "result": {"item": f"mysticalbees:{gid}"}})
         written.append(gid)
 
+# The Hive Altar Core (owner, 23 Dec: "8 at once, every recipe"; the Crown Sigil in the middle: "Use them both").
+# Around it the seven other hybrid essences and a Nether Star.
+MA_ = "mysticalagriculture:"
+W(DATA / "recipes/infusion/hive_altar_core.json", {
+    "type": "mysticalagriculture:infusion", "input": {"item": "mysticalbees:crown_sigil"},
+    "ingredients": [{"item": MA_ + e + "_essence"} for e in ("honeybloom", "stormbloom", "wardlace", "cinderbloom", "rimebloom", "mossbloom", "duskshade")]
+                   + [{"item": "minecraft:nether_star"}],
+    "result": {"item": "mysticalbees:hive_altar_core"}, "conditions": ADDITIONS})
+tag = ROOT / "res/data/minecraft/tags/blocks/mineable/pickaxe.json"
+t = json.loads(tag.read_text())
+for b in ("mysticalbees:hive_altar", "mysticalbees:hive_pedestal"):
+    if b not in t["values"]: t["values"].append(b)
+tag.write_text(json.dumps(t, indent=2) + "\n")
+
 # lang
 lp = ASSETS / "lang/en_us.json"
 lang = json.loads(lp.read_text())
@@ -79,6 +93,11 @@ lang.update({
     "item.mysticalbees.soulforged_ingot": "Soulforged Ingot",
     "tooltip.mysticalbees.wardweave": "Used in the Stormforged Bulwark and the Soulforged Bone Ward.",
     "tooltip.mysticalbees.crown_sigil": "The middle item of the Hive Altar core.",
+    "item.mysticalbees.hive_altar_core": "Hive Altar Core",
+    "tooltip.mysticalbees.hive_altar_core": "Right-click a finished Infusion Altar (all 8 pedestals in place) to make it a Hive Altar: up to 8 infusions at once.",
+    "block.mysticalbees.hive_altar": "Hive Altar",
+    "block.mysticalbees.hive_pedestal": "Hive Pedestal",
+    "message.mysticalbees.altar_needs_pedestals": "All 8 Infusion Pedestals must be in place",
     "tooltip.mysticalbees.soulforged_ingot": "Made on the Infusion Altar. Crafts Soulforged armour and weapons.",
 })
 lp.write_text(json.dumps(lang, indent=2, ensure_ascii=False) + "\n")

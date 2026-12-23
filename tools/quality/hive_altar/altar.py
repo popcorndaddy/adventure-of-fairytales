@@ -26,24 +26,25 @@ BRICK = ["1111111111111111",
          "3312443333331244",
          "3212433333321243",
          "2212333222221233"]
-AMBER = {'1': (60, 34, 6), '2': (104, 62, 8), '3': (182, 118, 10), '4': (232, 176, 28), '5': (255, 220, 76), '6': (255, 246, 182)}   # yellow comb, dark walls
-# one honeycomb cell, drawn by hand: 7 wide, 3 tall, lit upper left; rows of cells offset by half a cell,
-# with 1 px walls so the yellow comb reads first (owner, 23 Dec: "the honeycomb yellow")
-CELL = [".45554.",
-        "4565543",
-        ".43332."]
+AMBER = {'1': (52, 32, 10), '2': (84, 54, 14), '3': (156, 106, 22), '4': (198, 148, 38), '5': (222, 180, 64), '6': (240, 210, 116)}   # honey, toned down (owner, 23 Dec)
+# one honeycomb cell, drawn by hand: 6 wide, 4 tall, one highlight pixel, honey pooling low. Rows of cells sit 5 px
+# apart and half a cell over, with 2 px walls, so the comb reads calmly (owner, 23 Dec: "slightly crowded ... tone it down")
+CELL = [".4554.",
+        "445644",
+        "344443",
+        ".3333."]
 def comb():
     g = [['2'] * 16 for _ in range(16)]
     for row in range(4):
-        oy = row * 4; shift = 4 if row % 2 else 0
-        for col in range(3):
-            ox = col * 8 + shift - 8
+        oy = row * 5; shift = 4 if row % 2 else 0
+        for col in range(-1, 3):
+            ox = col * 8 + shift
             for j, r in enumerate(CELL):
                 for i, c in enumerate(r):
-                    x = ox + i
-                    if c != '.' and 0 <= x < 16 + 8: g[(oy + j) % 16][x % 16] = c
-    for y in range(16):          # the wall under each row of cells sits in shadow
-        if y % 4 == 3: g[y] = ['1' if c == '2' else c for c in g[y]]
+                    x, y = ox + i, oy + j
+                    if c != '.' and 0 <= x < 16 and 0 <= y < 16: g[y][x] = c
+    for y in range(16):          # the wall right under each row of cells is in shadow
+        if y % 5 == 4: g[y] = ['1' if c == '2' else c for c in g[y]]
     return g
 
 def kind(c):

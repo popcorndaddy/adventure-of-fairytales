@@ -326,5 +326,10 @@
   "message.mysticalbees.not_enough_souls": "You need at least 5 Souls",
   "message.mysticalbees.last_breath": "Last Breath! It comes back in 5 minutes.",
   "entity.mysticalbees.soul_wisp": "Soul Wisp",
-  "tooltip.mysticalbees.souls_info": "Souls: kills fill them. When they are full, 3 ghost bees fight beside you for 15 seconds."
+  "tooltip.mysticalbees.souls_info": "Souls: kills fill them. When they are full, 3 ghost bees fight beside you for 15 seconds.",
+  "item.mysticalbees.hive_altar_core": "Hive Altar Core",
+  "tooltip.mysticalbees.hive_altar_core": "Right-click a finished Infusion Altar (all 8 pedestals in place) to make it a Hive Altar: up to 8 infusions at once.",
+  "block.mysticalbees.hive_altar": "Hive Altar",
+  "block.mysticalbees.hive_pedestal": "Hive Pedestal",
+  "message.mysticalbees.altar_needs_pedestals": "All 8 Infusion Pedestals must be in place"
 }

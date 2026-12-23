@@ -279,6 +279,9 @@ for k, (title, desc, item) in enumerate([
         ("Wailing Bow", "Arrows that hit leave a soul wisp that hunts the nearest hostile mob.", "wailing_bow"),
         ("Bone Ward", "Five Soulforged Ingots around a Wardweave. Each blocked hit gives a Soul.", "bone_ward")]):
     out += item_quest(title, desc, MB + item, MB + item, 1, MB + "ectoplasm", 4, 600, xe - 1.5 + 1.5 * k, 3.0, soul_set)
+out += item_quest("Eight at Once", "Ring a finished Infusion Altar with a Crown Sigil's worth of work: the Hive Altar Core turns it into a Hive Altar, "
+                  "which runs up to 8 of any infusion at once.", MB + "hive_altar_core", MB + "hive_altar_core", 1,
+                  MA + "supremium_essence", 16, 1000, 2.0 * (len(LIVE) - 1) - 6.0, 1.5, None)
 out += ['\t]', '\tsubtitle: ["Mystical Bees, from the first pollen to the storm."]', '\ttitle: "Storm and Pollen"', '}']
 open(os.path.join(CH, FN + '.snbt'), 'w').write('\n'.join(out) + '\n')
-print(len(LIVE) + 29, 'quests ->', FN)
+print(len(LIVE) + 30, 'quests ->', FN)

@@ -324,6 +324,21 @@ entry("cultivars", "set_hybrids", "Set Hybrids", MA + "cinderbloom_seeds", 6, [
     craft("essence/duskshade_soul_soil", None, "essence/duskshade_bone"),
 ])
 
+entry("cultivars", "hive_altar", "The Hive Altar", MB + "hive_altar_core", 7, [
+    spot(MB + "hive_altar_core", "Right-click a finished $(item)Infusion Altar$() (all 8 pedestals in place) with the Core and it "
+         "becomes a $(bold)Hive Altar$(). Anything on it stays.", "Upgrade Your Altar"),
+    text("The altar and each pedestal now hold a $(bold)whole stack$(). Activate it as before (a redstone signal or the "
+         "$(item)Wand$()) and it runs $(bold)up to 8$() of any infusion recipe at once, as many as the smallest stack allows.$(br2)"
+         "It takes as long as one craft. Bees circle it while it works.", "8 at Once"),
+    text("Right-click the altar or a pedestal with a stack to set it down, with more of the same to add to it, and with an empty "
+         "hand to take it back. Take the results from the altar the same way.$(br2)Breaking the Hive Altar gives back the Core and "
+         "the Infusion Altar; a Hive Pedestal gives back its Infusion Pedestal.", "Using It"),
+    infusion("Hive Altar Core", MB + "crown_sigil",
+             [MA + "honeybloom_essence", MA + "stormbloom_essence", MA + "wardlace_essence", MA + "cinderbloom_essence",
+              MA + "rimebloom_essence", MA + "mossbloom_essence", MA + "duskshade_essence", "minecraft:nether_star"],
+             MB + "hive_altar_core", "The Crown Sigil, ringed by the seven other hybrid essences and a Nether Star."),
+    craft("royal_seal", "Pressed from Royal Resin and Crownflower Essence.", "crown_sigil"),
+])
 entry("cultivars", "flowers", "Cultivar Flowers", MB + "stormbloom_flower", 5, [
     text("Each cultivar bee needs its $(bold)own flower$() near its hive to breed and to work.$(br2)"
          "Craft a flower from one of the crop's essence and a $(item)dandelion$(), then plant it like any flower.", "Bee Flowers"),
