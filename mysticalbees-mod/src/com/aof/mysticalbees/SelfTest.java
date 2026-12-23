@@ -1441,38 +1441,46 @@ public final class SelfTest {
         ItemStack[] saved = new ItemStack[EquipmentSlot.values().length];
         for (EquipmentSlot sl : EquipmentSlot.values()) saved[sl.ordinal()] = fp.getItemBySlot(sl).copy();
         try {
-            // sword
-            reset(fp);
-            fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(MysticalBees.STORMFORGED_SWORD.get()));
+            java.util.function.IntConsumer setCharge = v -> { fp.getPersistentData().remove("mysticalbees_meters"); com.aof.mysticalbees.sets.Meters.addCharge(fp, v); };
+            java.util.function.IntSupplier charge = () -> com.aof.mysticalbees.sets.Meters.charge(fp);
+
+            // Thunderstrike Hammer: a full swing chains, a weak one does not; every hit adds Charge
+            reset(fp); setCharge.accept(0);
+            fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(MysticalBees.THUNDERSTRIKE_HAMMER.get()));
+            fp.getPersistentData().putFloat("mysticalbees_swing", 1.0f);
             heal(mobs);
             first.hurt(level.damageSources().playerAttack(fp), 1);
-            check(hurtCount(others) == 2, "Sword hit chains lightning to the 2 nearby mobs", "chained to " + hurtCount(others) + " of 2");
-
-            // shared cooldown
+            check(hurtCount(others) == 2, "A full hammer swing chains lightning to the 2 nearby mobs", "chained to " + hurtCount(others) + " of 2");
+            check(charge.getAsInt() == 8 || charge.getAsInt() == 16, "A hammer hit adds 8 Charge (16 in rain)", "Charge " + charge.getAsInt());
+            fp.getPersistentData().putFloat("mysticalbees_swing", 0.3f);
             heal(mobs);
             first.hurt(level.damageSources().playerAttack(fp), 1);
-            check(hurtCount(others) == 0, "Sword/bow cooldown blocks an instant second chain", "chained again");
+            check(hurtCount(others) == 0, "A weak hammer swing does not chain", "it chained");
 
-            // bow + stormcharged arrow
-            reset(fp);
-            fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(MysticalBees.STORMFORGED_BOW.get()));
-            ItemStack ammo = new ItemStack(MysticalBees.STORMCHARGED_ARROW.get());
-            AbstractArrow arrow = ((StormchargedArrowItem) ammo.getItem()).createArrow(level, ammo, fp);
-            arrow.moveTo(base.x - 1, base.y + 1, base.z);
-            arrow.setDeltaMovement(1, 0, 0);
-            arrow.setNoGravity(true);
-            level.addFreshEntity(arrow);
-            spawned.add(arrow);
-            check(arrow.getPersistentData().getBoolean(StormchargedArrowItem.TAG), "Stormcharged Arrow is marked as storm ammo", "tag missing");
-            check(arrow.getPersistentData().getBoolean("mysticalbees_bow"), "Arrow fired while holding the Stormforged Longbow is armed", "not armed");
+            // the slam: full Charge, everything within 5 blocks, Charge back to 0
+            setCharge.accept(100);
             heal(mobs);
-            first.hurt(level.damageSources().arrow(arrow, fp), 2);
-            check(hurtCount(others) == 2, "Arrow hit chains lightning to the 2 nearby mobs", "chained to " + hurtCount(others) + " of 2");
-            arrow.discard();
+            check(com.aof.mysticalbees.storm.StormAbilities.slam(level, fp) && hurtCount(mobs) == 3 && charge.getAsInt() == 0,
+                    "The hammer's slam strikes all 3 mobs and spends the Charge", "struck " + hurtCount(mobs) + ", Charge " + charge.getAsInt());
+            reset(fp); setCharge.accept(99);
+            check(!com.aof.mysticalbees.storm.StormRules.slamReady(charge.getAsInt(), true, true), "No slam below full Charge", null);
 
-            // plain bow shot of the same arrow without the longbow: must not chain
+            // Stormcaller Staff: 50 Charge for a chain burst, refused below that
+            reset(fp); setCharge.accept(60);
+            fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(MysticalBees.STORMCALLER_STAFF.get()));
+            fp.setYRot(-90); fp.setXRot(0);
+            heal(mobs);
+            fp.getMainHandItem().use(level, fp, net.minecraft.world.InteractionHand.MAIN_HAND);
+            check(hurtCount(mobs) == 3 && charge.getAsInt() == 10, "The staff spends 50 Charge and chains through all 3 mobs", "struck " + hurtCount(mobs) + ", Charge " + charge.getAsInt());
+            fp.getCooldowns().removeCooldown(MysticalBees.STORMCALLER_STAFF.get());
+            heal(mobs);
+            fp.getMainHandItem().use(level, fp, net.minecraft.world.InteractionHand.MAIN_HAND);
+            check(hurtCount(mobs) == 0 && charge.getAsInt() == 10, "The staff does nothing without 50 Charge", "it cast");
+
+            // Stormcharged Arrow from any bow chains to 2 more
             reset(fp);
             fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(net.minecraft.world.item.Items.BOW));
+            ItemStack ammo = new ItemStack(MysticalBees.STORMCHARGED_ARROW.get());
             AbstractArrow plain = ((StormchargedArrowItem) ammo.getItem()).createArrow(level, ammo, fp);
             plain.moveTo(base.x - 1, base.y + 1, base.z);
             plain.setNoGravity(true);
@@ -1480,38 +1488,38 @@ public final class SelfTest {
             spawned.add(plain);
             heal(mobs);
             first.hurt(level.damageSources().arrow(plain, fp), 2);
-            check(hurtCount(others) == 0, "Stormcharged Arrow from a normal bow does not chain", "it chained");
+            check(hurtCount(others) == 2, "A Stormcharged Arrow chains lightning to the 2 nearby mobs", "chained to " + hurtCount(others) + " of 2");
             plain.discard();
 
-            // full armour set (fake players ignore damage, so the hurt event is fired directly)
-            reset(fp);
+            // Bulwark: a block adds Charge; a block at full Charge throws the attackers back and spends it
+            reset(fp); setCharge.accept(0);
             fp.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+            fp.setItemSlot(EquipmentSlot.OFFHAND, MysticalBees.STORMFORGED_SHIELD.get().getDefaultInstance());
+            fp.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
+            check(charge.getAsInt() == 5 || charge.getAsInt() == 10, "A Bulwark block adds 5 Charge (10 in rain)", "Charge " + charge.getAsInt());
+            setCharge.accept(100);
+            heal(mobs);
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
+            check(charge.getAsInt() == 0 && first.getDeltaMovement().lengthSqr() > 0.5, "A full-Charge block throws the attackers back", "Charge " + charge.getAsInt());
+            fp.stopUsingItem();
+            fp.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+            setCharge.accept(0);
+
+            // the set
             fp.setItemSlot(EquipmentSlot.HEAD, new ItemStack(MysticalBees.STORMFORGED_HELMET.get()));
             fp.setItemSlot(EquipmentSlot.CHEST, new ItemStack(MysticalBees.STORMFORGED_CHESTPLATE.get()));
             fp.setItemSlot(EquipmentSlot.LEGS, new ItemStack(MysticalBees.STORMFORGED_LEGGINGS.get()));
             fp.setItemSlot(EquipmentSlot.FEET, new ItemStack(MysticalBees.STORMFORGED_BOOTS.get()));
             check(StormArmor.fullSet(fp), "Full Stormforged set is recognised", "not recognised");
-            heal(mobs);
-            MinecraftForge.EVENT_BUS.post(new LivingHurtEvent(fp, level.damageSources().mobAttack(first), 1));
-            check(hurtCount(mobs) == 3, "Being hit in the full set strikes the 3 nearby mobs", "struck " + hurtCount(mobs) + " of 3");
-
-            fp.setItemSlot(EquipmentSlot.FEET, ItemStack.EMPTY);
-            reset(fp);
-            heal(mobs);
-            MinecraftForge.EVENT_BUS.post(new LivingHurtEvent(fp, level.damageSources().mobAttack(first), 1));
-            check(hurtCount(mobs) == 0, "Missing one armour piece turns the armour lightning off", "it still struck");
 
             // built-in enchantments and armour resistances
             ItemStack helm = MysticalBees.STORMFORGED_HELMET.get().getDefaultInstance();
             check(helm.getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.ALL_DAMAGE_PROTECTION) == 5
                     && helm.getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.RESPIRATION) == 3,
                     "Set helmet has Protection V and Respiration III built in", null);
-            check(MysticalBees.STORMFORGED_AXE.get().getDefaultInstance().getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS) == 5,
-                    "Stormforged Battleaxe has Sharpness V built in", null);
-            check(MysticalBees.STORMFORGED_SHOVEL.get().getDefaultInstance().getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.BLOCK_FORTUNE) == 3,
-                    "Stormforged Spade has Fortune III built in", null);
-            check(MysticalBees.STORMFORGED_BOW.get().getDefaultInstance().getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.POWER_ARROWS) == 5,
-                    "Stormforged Longbow has Power V built in", null);
+            check(MysticalBees.THUNDERSTRIKE_HAMMER.get().getDefaultInstance().getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS) == 5,
+                    "Thunderstrike Hammer has Sharpness V built in", null);
             check(com.aof.mysticalbees.storm.StormAbilities.isMagicPublic(level.damageSources().magic()),
                     "Magic damage counts for the armor's magic resistance", null);
             fp.setItemSlot(EquipmentSlot.HEAD, helm);
@@ -1542,6 +1550,7 @@ public final class SelfTest {
     private static void reset(FakePlayer fp) {
         fp.getPersistentData().remove("mysticalbees_weapon_cd");
         fp.getPersistentData().remove("mysticalbees_armor_cd");
+        fp.getPersistentData().remove("mysticalbees_slam_cd");
     }
 
     /** Productive Bees calls, kept apart so this class loads without it. */

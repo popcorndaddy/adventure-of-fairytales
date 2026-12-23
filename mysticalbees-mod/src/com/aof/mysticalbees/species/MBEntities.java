@@ -29,6 +29,11 @@ public final class MBEntities {
             () -> EntityType.Builder.<com.aof.mysticalbees.combos.GhostBee>of(com.aof.mysticalbees.combos.GhostBee::new, MobCategory.MISC)
                     .sized(0.5F, 0.45F).setTrackingRange(8).fireImmune().build(MysticalBees.MODID + ":ghost_bee"));
 
+    /** The thrown Tempest Spear (phase 5): a trident's size and tracking. */
+    public static final RegistryObject<EntityType<com.aof.mysticalbees.storm.ThrownTempestSpear>> TEMPEST_SPEAR = ENTITIES.register("tempest_spear",
+            () -> EntityType.Builder.<com.aof.mysticalbees.storm.ThrownTempestSpear>of(com.aof.mysticalbees.storm.ThrownTempestSpear::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20).build(MysticalBees.MODID + ":tempest_spear"));
+
     /** Same size and tracking range as Productive Bees' hive bees. */
     public static RegistryObject<EntityType<MysticalBee>> bee(String path) {
         return bee(path, false);

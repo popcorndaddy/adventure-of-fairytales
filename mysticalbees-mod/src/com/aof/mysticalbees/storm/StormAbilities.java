@@ -1,7 +1,15 @@
 package com.aof.mysticalbees.storm;
 
 import com.aof.mysticalbees.MBConfig;
+import com.aof.mysticalbees.sets.MeterRules;
+import com.aof.mysticalbees.sets.Meters;
+import com.aof.mysticalbees.sets.SetArmor;
+import com.aof.mysticalbees.sets.SetRules;
+import com.aof.mysticalbees.sets.SetShield;
+import com.aof.mysticalbees.sets.SetWeapon;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
@@ -9,18 +17,26 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.EntityStruckByLightningEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.living.ShieldBlockEvent;
+import net.minecraftforge.event.entity.player.AttackEntityEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
-/** The three Stormforged lightning abilities. Server-side only. */
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+
+/** Stormforged on the server: Charge, chain lightning, the hammer's slam, the Bulwark's thunderclap, and set magic resistance. */
 public class StormAbilities {
-    private static final String ARMOR_CD = "mysticalbees_armor_cd", WEAPON_CD = "mysticalbees_weapon_cd", FROM_BOW = "mysticalbees_bow", BUFFED = "mysticalbees_bow_buffed",
-            SHIELD_CD = "mysticalbees_shield_cd";
+    private static final String SWING = "mysticalbees_swing", SLAM_CD = "mysticalbees_slam_cd";
     private static boolean chaining;
 
     /** Hostile mobs only: never players, pets, villagers or golems. */
@@ -30,118 +46,166 @@ public class StormAbilities {
         return e instanceof Enemy;
     }
 
-    private static boolean ready(Player p, String key, int cd) {
-        long now = p.level().getGameTime();
-        if (now < p.getPersistentData().getLong(key)) return false;
-        p.getPersistentData().putLong(key, now + cd);
-        return true;
+    public static float chainDamage() { return MBConfig.CHAIN_DAMAGE.get().floatValue(); }
+
+    static Vec3 mid(LivingEntity e) { return e.position().add(0, e.getBbHeight() * 0.55, 0); }
+
+    /** Holding a Stormforged weapon or shield, or wearing any Stormforged piece. */
+    static boolean stormGear(Player p) {
+        for (var st : List.of(p.getMainHandItem(), p.getOffhandItem()))
+            if (st.getItem() instanceof SetWeapon w && w.setId() == SetRules.SetId.STORM) return true;
+        return SetArmor.pieces(p, SetRules.SetId.STORM) > 0;
     }
 
-
-    private static Vec3 mid(LivingEntity e) { return e.position().add(0, e.getBbHeight() * 0.55, 0); }
+    static void gain(ServerPlayer p, MeterRules.Source s) { Meters.addCharge(p, MeterRules.chargeGain(s, p.level().isRainingAt(p.blockPosition()))); }
 
     /**
-     * Chain lightning: hops from the source to the nearest hostile, then on to the next nearest,
-     * so the bolts visibly travel through the crowd. Every hostile hit takes dmg, crediting the player.
+     * Chain lightning: a bolt from {@code from} into {@code first}, then hops to the nearest hostile not yet hit, up to
+     * {@code hops} more times, so the bolts visibly travel through the crowd. Every hostile it hops to takes {@code dmg}.
      */
-    private static void chain(Player p, ServerLevel level, Vec3 centre, double radius, float dmg, Entity skip) {
-        java.util.List<LivingEntity> left = new java.util.ArrayList<>(level.getEntitiesOfClass(LivingEntity.class,
-                new net.minecraft.world.phys.AABB(centre, centre).inflate(radius), StormAbilities::validTarget));
-        left.removeIf(e -> e == skip || e.distanceToSqr(centre) > radius * radius);
-        java.util.List<Vec3[]> segs = new java.util.ArrayList<>();
-        Vec3 from = skip instanceof LivingEntity le ? mid(le) : centre.add(0, 1.1, 0);
+    public static void chain(ServerLevel level, Player p, Vec3 from, LivingEntity first, int hops, float dmg, boolean hitFirst) {
+        double r = MBConfig.CHAIN_RADIUS.get();
+        List<Vec3[]> segs = new ArrayList<>();
+        segs.add(new Vec3[]{from, mid(first)});
+        List<LivingEntity> left = new ArrayList<>(level.getEntitiesOfClass(LivingEntity.class, first.getBoundingBox().inflate(r * (hops + 1)), StormAbilities::validTarget));
+        left.remove(first);
         chaining = true;
         try {
-            while (!left.isEmpty() && segs.size() < 24) {
-                final Vec3 f = from;
-                LivingEntity next = java.util.Collections.min(left, java.util.Comparator.comparingDouble(e -> mid(e).distanceToSqr(f)));
+            if (hitFirst) { first.invulnerableTime = 0; first.hurt(level.damageSources().playerAttack(p), dmg); }
+            Vec3 at = mid(first);
+            for (int i = 0; i < hops && !left.isEmpty(); i++) {
+                final Vec3 f = at;
+                LivingEntity next = Collections.min(left, Comparator.comparingDouble(e -> mid(e).distanceToSqr(f)));
+                if (mid(next).distanceToSqr(f) > r * r) break;
                 left.remove(next);
-                Vec3 to = mid(next);
-                segs.add(new Vec3[]{from, to});
+                segs.add(new Vec3[]{at, mid(next)});
                 next.invulnerableTime = 0;
                 next.hurt(level.damageSources().playerAttack(p), dmg);
-                from = to;
+                at = mid(next);
             }
         } finally {
             chaining = false;
         }
-        // a couple of stray arcs scattering off the last target for extra crackle
-        if (!segs.isEmpty()) {
-            Vec3 end = segs.get(segs.size() - 1)[1];
-            for (int i = 0; i < 2; i++)
-                segs.add(new Vec3[]{end, end.add((level.random.nextDouble() - 0.5) * 2.4, (level.random.nextDouble() - 0.3) * 1.4, (level.random.nextDouble() - 0.5) * 2.4)});
-        }
-        com.aof.mysticalbees.net.MBNetwork.sendBolts(level, centre, segs);
-        if (!segs.isEmpty()) level.playSound(null, centre.x, centre.y, centre.z, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.7f, 1.7f);
+        Vec3 end = segs.get(segs.size() - 1)[1];
+        for (int i = 0; i < 2; i++)   // a couple of stray arcs off the last target for extra crackle
+            segs.add(new Vec3[]{end, end.add((level.random.nextDouble() - 0.5) * 2.4, (level.random.nextDouble() - 0.3) * 1.4, (level.random.nextDouble() - 0.5) * 2.4)});
+        com.aof.mysticalbees.net.MBNetwork.sendBolts(level, first.position(), segs);
+        level.playSound(null, first.getX(), first.getY(), first.getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.7f, 1.7f);
     }
 
-    @SubscribeEvent
-    public void onArrowSpawn(EntityJoinLevelEvent e) {
-        if (e.getLevel().isClientSide() || !(e.getEntity() instanceof AbstractArrow a)) return;
-        if (a.getPersistentData().getBoolean(BUFFED)) return;          // rejoining after a chunk reload
-        // any arrow fired from the Stormforged Longbow hits much harder and pierces
-        if (a.getOwner() instanceof Player p
-                && (p.getMainHandItem().getItem() instanceof StormWeapons.Bow || p.getOffhandItem().getItem() instanceof StormWeapons.Bow)
-                && a.tickCount == 0) {
-            a.getPersistentData().putBoolean(BUFFED, true);
-            a.setBaseDamage(a.getBaseDamage() + MBConfig.BOW_BONUS.get());
-            a.setPierceLevel((byte) Math.max(a.getPierceLevel(), 2));
-            a.getPersistentData().putBoolean(FROM_BOW, true);
+    /** The hammer's ground slam: every hostile within 5 blocks is struck from the sky and thrown back. Spends all Charge. */
+    public static boolean slam(ServerLevel level, ServerPlayer p) {
+        long now = level.getGameTime();
+        if (now < p.getPersistentData().getLong(SLAM_CD) || !Meters.spendCharge(p, StormRules.SLAM_COST)) return false;
+        p.getPersistentData().putLong(SLAM_CD, now + 10);
+        Vec3 c = p.position();
+        double r = StormRules.SLAM_RADIUS;
+        List<Vec3[]> segs = new ArrayList<>();
+        chaining = true;
+        try {
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(r), StormAbilities::validTarget)) {
+                if (e.distanceToSqr(c) > r * r) continue;
+                segs.add(new Vec3[]{mid(e).add(0.4, 7, -0.3), mid(e)});
+                e.invulnerableTime = 0;
+                e.hurt(level.damageSources().playerAttack(p), MBConfig.SLAM_DAMAGE.get().floatValue());
+                Vec3 d = e.position().subtract(c).multiply(1, 0, 1);
+                d = d.lengthSqr() > 1e-4 ? d.normalize() : new Vec3(1, 0, 0);
+                e.setDeltaMovement(d.x * 1.3, 0.5, d.z * 1.3);
+                e.hurtMarked = true;
+            }
+        } finally {
+            chaining = false;
         }
+        com.aof.mysticalbees.net.MBNetwork.sendBolts(level, c, segs);
+        StormEffects.shockwave(level, c, r);
+        level.playSound(null, c.x, c.y, c.z, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 1.2f, 1.1f);
+        level.playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.9f, 0.7f);
+        return true;
+    }
+
+    /** Remember how charged each swing was: only full swings chain or slam. */
+    @SubscribeEvent public void onSwing(AttackEntityEvent e) {
+        Player p = e.getEntity();
+        p.getPersistentData().putFloat(SWING, p.getAttackStrengthScale(0.5f));
+    }
+
+    /** Crouch and strike the ground with the hammer at full Charge. */
+    @SubscribeEvent public void onGroundStrike(PlayerInteractEvent.LeftClickBlock e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;   // the slam cooldown stops a start and stop of the same click both slamming
+        if (!(p.getMainHandItem().getItem() instanceof ThunderHammer) || !StormRules.slamReady(Meters.charge(p), p.isCrouching(), p.onGround())) return;
+        if (slam(p.serverLevel(), p)) e.setCanceled(true);
     }
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public void onHurt(LivingHurtEvent e) {
         if (chaining) return;
         LivingEntity target = e.getEntity();
-        if (!(target.level() instanceof ServerLevel level)) return;
+        if (!(target.level() instanceof ServerLevel level) || !validTarget(target)) return;
+        if (!(e.getSource().getEntity() instanceof ServerPlayer p)) return;
+        Entity direct = e.getSource().getDirectEntity();
 
-        // 1) Armour: a hostile (or its projectile) hurts a full-set wearer.
-        if (target instanceof Player wearer && StormArmor.fullSet(wearer)) {
-            Entity src = e.getSource().getEntity();
-            if (src instanceof LivingEntity le && validTarget(le) && ready(wearer, ARMOR_CD, MBConfig.ARMOR_COOLDOWN.get())) {
-                chain(wearer, level, wearer.position(), MBConfig.ARMOR_RADIUS.get(), MBConfig.ARMOR_DAMAGE.get().floatValue(), null);
-
+        if (direct == p) {
+            var held = p.getMainHandItem().getItem();
+            boolean full = p.getPersistentData().getFloat(SWING) > 0.9f;
+            if (held instanceof ThunderHammer) {
+                if (StormRules.slamReady(Meters.charge(p), p.isCrouching(), p.onGround()) && slam(level, p)) return;
+                gain(p, MeterRules.Source.HAMMER_HIT);
+                if (full) chain(level, p, p.getEyePosition().add(p.getLookAngle().scale(0.8)), target, StormRules.HAMMER_CHAIN, chainDamage(), false);
+            } else if (held instanceof SetWeapon w && w.setId() == SetRules.SetId.STORM) {
+                gain(p, MeterRules.Source.HIT);
             }
             return;
         }
-
-        if (!validTarget(target) || !(e.getSource().getEntity() instanceof Player p)) return;
-        Entity direct = e.getSource().getDirectEntity();
-        float dmg = MBConfig.SWORD_DAMAGE.get().floatValue();
-        double r = MBConfig.CHAIN_RADIUS.get();
-
-        // 2) Sword melee hit.
-        boolean melee = direct == p && p.getMainHandItem().getItem() instanceof StormWeapons.Sword;
-        // 3) Stormcharged Arrow fired from the Stormforged Longbow.
-        melee |= direct == p && p.getMainHandItem().getItem() instanceof StormWeapons.Axe;
-        boolean arrow = direct instanceof Projectile pr && pr.getPersistentData().getBoolean(FROM_BOW);
-        // Stormcharged Arrows from the Longbow chain on every hit; other arrows and melee share the weapon cooldown
-        boolean charged = arrow && direct.getPersistentData().getBoolean(StormchargedArrowItem.TAG);
-        if ((melee || arrow) && (charged || ready(p, WEAPON_CD, MBConfig.WEAPON_COOLDOWN.get()))) {
-            e.setAmount(e.getAmount() + dmg);
-            // first bolt jumps from the weapon/arrow into the target, then chains on
-            java.util.List<Vec3[]> first = new java.util.ArrayList<>();
-            if (melee) first.add(new Vec3[]{p.position().add(0, 1.2, 0).add(p.getLookAngle().scale(0.6)), mid(target)});
-            else {
-                // the arrow is already at the target when it hits: draw the bolt along its last stretch of flight,
-                // plus a short strike down onto the target so a single hit always shows
-                Vec3 dir = direct.getDeltaMovement().lengthSqr() > 1e-4 ? direct.getDeltaMovement().normalize() : p.getLookAngle();
-                first.add(new Vec3[]{mid(target).subtract(dir.scale(2.5)), mid(target)});
-                first.add(new Vec3[]{mid(target).add(0.3, target.getBbHeight() + 1.6, -0.2), mid(target)});
-            }
-            com.aof.mysticalbees.net.MBNetwork.sendBolts(level, target.position(), first);
-            chain(p, level, target.position(), r, dmg, target);
+        // Stormcharged Arrows (any bow): the arrow's lightning jumps to 2 more hostiles
+        if (direct instanceof Projectile pr && pr.getPersistentData().getBoolean(StormchargedArrowItem.TAG)) {
+            Vec3 dir = direct.getDeltaMovement().lengthSqr() > 1e-4 ? direct.getDeltaMovement().normalize() : p.getLookAngle();
+            chain(level, p, mid(target).subtract(dir.scale(2.5)), target, 2, chainDamage(), false);
         }
+    }
+
+    /** Bulwark: a blocked hit adds Charge; blocking at full Charge lets out a thunderclap that throws attackers back. */
+    @SubscribeEvent
+    public void onShieldBlock(ShieldBlockEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !(p.getUseItem().getItem() instanceof SetShield s) || s.setId() != SetRules.SetId.STORM) return;
+        ServerLevel level = p.serverLevel();
+        if (!StormRules.bulwarkClap(Meters.charge(p))) { gain(p, MeterRules.Source.BLOCK); return; }
+        Meters.spendCharge(p, MeterRules.CHARGE_MAX);
+        Vec3 c = p.position();
+        double r = StormRules.CLAP_RADIUS;
+        List<Vec3[]> segs = new ArrayList<>();
+        for (LivingEntity m : level.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(r), StormAbilities::validTarget)) {
+            if (m.distanceToSqr(c) > r * r) continue;
+            segs.add(new Vec3[]{p.position().add(0, 1.1, 0).add(p.getLookAngle().scale(0.5)), mid(m)});
+            Vec3 d = m.position().subtract(c).multiply(1, 0, 1);
+            d = d.lengthSqr() > 1e-4 ? d.normalize() : p.getLookAngle().multiply(1, 0, 1).normalize();
+            m.setDeltaMovement(d.x * 1.6, 0.45, d.z * 1.6);
+            m.hurtMarked = true;
+        }
+        com.aof.mysticalbees.net.MBNetwork.sendBolts(level, c, segs);
+        level.sendParticles(ParticleTypes.SONIC_BOOM, c.x, c.y + 1.1, c.z, 1, 0, 0, 0, 0);
+        level.playSound(null, c.x, c.y, c.z, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 0.9f, 1.4f);
+    }
+
+    /** A thunderstorm overhead, or a lightning strike, fills Charge at once for anyone carrying Stormforged gear. */
+    @SubscribeEvent
+    public void onTick(TickEvent.PlayerTickEvent e) {
+        if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayer p) || p.tickCount % 20 != 0) return;
+        if (p.level().isThundering() && p.level().isRainingAt(p.blockPosition().above()) && Meters.charge(p) < MeterRules.CHARGE_MAX && stormGear(p))
+            Meters.addCharge(p, MeterRules.THUNDER);
+    }
+
+    @SubscribeEvent
+    public void onStruck(EntityStruckByLightningEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && stormGear(p)) Meters.addCharge(p, MeterRules.THUNDER);
     }
 
     /** Set armour (any set): 10% less magic damage per piece worn (spells, potions, wither, dragon breath...). */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void onMagicHurt(LivingHurtEvent e) {
         if (!(e.getEntity() instanceof Player p)) return;
-        int n = com.aof.mysticalbees.sets.SetArmor.pieces(p, null);
+        int n = SetArmor.pieces(p, null);
         if (n == 0 || !isMagic(e.getSource())) return;
-        e.setAmount(e.getAmount() * (float) (1 - com.aof.mysticalbees.sets.SetRules.magicResist(n)));
+        e.setAmount(e.getAmount() * (float) (1 - SetRules.magicResist(n)));
     }
 
     public static boolean isMagicPublic(net.minecraft.world.damagesource.DamageSource s) { return isMagic(s); }
@@ -153,25 +217,5 @@ public class StormAbilities {
             String ns = k.location().getNamespace(), path = k.location().getPath();
             return ns.equals("irons_spellbooks") || ns.equals("ars_nouveau") || path.contains("magic") || path.contains("spell");
         }).orElse(false);
-    }
-
-    /** Stormforged Bulwark: blocking a hostile's melee hit strikes it (and its neighbours) with lightning. */
-    @SubscribeEvent
-    public void onShieldBlock(net.minecraftforge.event.entity.living.ShieldBlockEvent e) {
-        if (!(e.getEntity() instanceof Player p) || !(p.level() instanceof ServerLevel level)) return;
-        if (!(p.getUseItem().getItem() instanceof StormWeapons.Shield)) return;
-        Entity src = e.getDamageSource().getEntity();
-        if (!(src instanceof LivingEntity attacker) || !validTarget(attacker)) return;
-        if (!ready(p, SHIELD_CD, MBConfig.SHIELD_COOLDOWN.get())) return;
-        java.util.List<Vec3[]> first = new java.util.ArrayList<>();
-        first.add(new Vec3[]{p.position().add(0, 1.1, 0).add(p.getLookAngle().scale(0.5)), mid(attacker)});
-        com.aof.mysticalbees.net.MBNetwork.sendBolts(level, attacker.position(), first);
-        attacker.invulnerableTime = 0;
-        chaining = true;
-        try { attacker.hurt(level.damageSources().playerAttack(p), MBConfig.SHIELD_DAMAGE.get().floatValue()); }
-        finally { chaining = false; }
-        chain(p, level, attacker.position(), MBConfig.CHAIN_RADIUS.get(), MBConfig.SHIELD_DAMAGE.get().floatValue(), attacker);
-        Vec3 d = attacker.position().subtract(p.position()).multiply(1, 0, 1);
-        if (d.lengthSqr() > 1e-4) { d = d.normalize(); attacker.setDeltaMovement(d.x * 0.9, 0.35, d.z * 0.9); attacker.hurtMarked = true; }
     }
 }

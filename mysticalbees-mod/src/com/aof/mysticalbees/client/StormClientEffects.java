@@ -1,7 +1,6 @@
 package com.aof.mysticalbees.client;
 
 import com.aof.mysticalbees.storm.StormArmor;
-import com.aof.mysticalbees.storm.StormWeapons;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
@@ -49,8 +48,8 @@ public class StormClientEffects {
         if (p == mc.player && mc.options.getCameraType().isFirstPerson()) return;
         Vec3 look = p.getLookAngle();
         Vec3 right = new Vec3(-look.z, 0, look.x).normalize();
-        boolean sword = p.getMainHandItem().getItem() instanceof StormWeapons.Sword;
-        boolean bow = p.isUsingItem() && p.getUseItem().getItem() instanceof StormWeapons.Bow;
+        boolean sword = p.getMainHandItem().getItem() instanceof com.aof.mysticalbees.storm.ThunderHammer;
+        boolean bow = p.isUsingItem() && p.getUseItem().getItem() instanceof com.aof.mysticalbees.storm.TempestSpear;
         // only faint, tiny flashes right on the gear: no arcs reaching off it
         if (sword && p.tickCount % 40 == 0) {
             Vec3 hand = p.position().add(0, 1.05, 0).add(right.scale(0.42)).add(look.scale(0.35));

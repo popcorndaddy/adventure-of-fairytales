@@ -109,11 +109,10 @@ public class MysticalBees {
     public static final RegistryObject<Item> STORMFORGED_CHESTPLATE = ITEMS.register("stormforged_chestplate", com.aof.mysticalbees.storm.StormArmor.Chestplate::new);
     public static final RegistryObject<Item> STORMFORGED_LEGGINGS = ITEMS.register("stormforged_leggings", com.aof.mysticalbees.storm.StormArmor.Leggings::new);
     public static final RegistryObject<Item> STORMFORGED_BOOTS = ITEMS.register("stormforged_boots", com.aof.mysticalbees.storm.StormArmor.Boots::new);
-    public static final RegistryObject<Item> STORMFORGED_SWORD = ITEMS.register("stormforged_sword", com.aof.mysticalbees.storm.StormWeapons.Sword::new);
-    public static final RegistryObject<Item> STORMFORGED_BOW = ITEMS.register("stormforged_bow", com.aof.mysticalbees.storm.StormWeapons.Bow::new);
-    public static final RegistryObject<Item> STORMFORGED_AXE = ITEMS.register("stormforged_axe", com.aof.mysticalbees.storm.StormWeapons.Axe::new);
-    public static final RegistryObject<Item> STORMFORGED_SHOVEL = ITEMS.register("stormforged_shovel", com.aof.mysticalbees.storm.StormWeapons.Shovel::new);
-    public static final RegistryObject<Item> STORMFORGED_SHIELD = ITEMS.register("stormforged_shield", com.aof.mysticalbees.storm.StormWeapons.Shield::new);
+    public static final RegistryObject<Item> STORMFORGED_SHIELD = ITEMS.register("stormforged_shield", () -> new com.aof.mysticalbees.sets.SetShield(com.aof.mysticalbees.sets.SetRules.SetId.STORM, "tooltip.mysticalbees.stormforged_shield"));
+    public static final RegistryObject<Item> THUNDERSTRIKE_HAMMER = ITEMS.register("thunderstrike_hammer", com.aof.mysticalbees.storm.ThunderHammer::new);
+    public static final RegistryObject<Item> TEMPEST_SPEAR = ITEMS.register("tempest_spear", com.aof.mysticalbees.storm.TempestSpear::new);
+    public static final RegistryObject<Item> STORMCALLER_STAFF = ITEMS.register("stormcaller_staff", com.aof.mysticalbees.storm.StormcallerStaff::new);
 
     public static final RegistryObject<Item> STORM_CHARGE = ITEMS.register("storm_charge",
             () -> new TipItem(new Item.Properties().rarity(Rarity.UNCOMMON), "tooltip.mysticalbees.storm_charge"));
