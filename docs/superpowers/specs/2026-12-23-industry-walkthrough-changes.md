@@ -1,7 +1,10 @@
 # Storage and Industry: changes from the owner's walkthrough (23 Dec 2026)
 
 > **Status:** AGREED with the owner chapter by chapter, 23 Dec 03:25 to 15:13 UTC (Duet thread, branch `claude/project-thread-wiqmxr`).
-> NOT BUILT YET. Order: previews of everything visual first (owner approval), then code, then back to Main for the final check and push.
+> BUILT 23 Dec 17:30 (commits 3ab7df3 to c05c5ac), not compiled; with Main for the compile, tests and install. Later additions, also
+> built: the Rune Core shows its build outline while held and on missing parts after placing (never places blocks); the Quarry
+> Controller is placed first and its area starts up to 10 blocks from it; the guide book, tooltips and JEI pages follow vanilla and
+> big-mod wording and layout.
 > These replace anything in the v2 spec or the Ch 12 proposal that disagrees.
 
 ## Chapter 1
