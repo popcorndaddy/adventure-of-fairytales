@@ -3,7 +3,8 @@ redraw). Same family as the Rune Table and the Rune Core: deep green-black dress
 Painted face by face by the rune painter (runes/models.py through core/models.py) on quarry_machine.png.
   quarry_controller(_lit)  a carved stone lectern: a stepped plinth, a block carved with a pickaxe glyph on the front, Runesteel
                            posts at the corners, and a sloped Runesteel reading slate rimmed in brass with the scrying circle you set
-                           the dig on; a small focus crystal floats on a brass prong at the back. Lit: the glyph and circle glow.
+                           the dig on; a tiny gem floats over the slate's
+                           centre with small orbs circling it, like the Core (the orbs turn in the renderer). Lit: the glyph and circle glow.
   quarry_pillar(_lit)      a carved obelisk for each corner: a dressed base, a carved shaft bound in brass that narrows to a stepped
                            point, and a floating crystal the light leaves from. Lit: the shaft's glyph glows.
     python3 arcane.py <assets/aof_industry>"""
@@ -19,18 +20,11 @@ PICK = ["..#####..",
         "....#...."]
 
 class Painter(CM.Painter):
-    def _pick(self, i, j, W, H, on):
+    def _pickcut(self, W, H):
         gx, gy = (W - 9) // 2, 1 + (H - 2 - 6) // 2
-        if 0 <= i - gx < 9 and 0 <= j - gy < 6 and PICK[j - gy][i - gx] == '#': return on
-        return None
-    def m_pickface(self, r, i, j, W, H, key):
-        if i in (0, W - 1) or j in (0, H - 1): return 's5' if (j == 0 or i == 0) else 's1'
-        return self._pick(i, j, W, H, 'v1') or ('s4' if self.h('pc', i, j, key) < .1 else 's3')
-    def m_pickface_lit(self, r, i, j, W, H, key):
-        if i in (0, W - 1) or j in (0, H - 1): return 's5' if (j == 0 or i == 0) else 's1'
-        g = self._pick(i, j, W, H, 'v3')
-        if g: return 'v4' if (i + j) % 3 == 0 else 'v3'
-        return 's3'
+        return lambda i, j: 0 <= i - gx < 9 and 0 <= j - gy < 6 and PICK[j - gy][i - gx] == '#'
+    def m_pickface(self, r, i, j, W, H, key): return self._engrave(i, j, W, H, self._pickcut(W, H), False, key)
+    def m_pickface_lit(self, r, i, j, W, H, key): return self._engrave(i, j, W, H, self._pickcut(W, H), True, key)
     def _slate(self, i, j, W, H, lit):
         if i == 0 or j == 0: return 'b5' if 'b5' in self.pal else 'r4'
         if i == W - 1 or j == H - 1: return 'b2' if 'b2' in self.pal else 'r1'
@@ -70,9 +64,10 @@ def controller(c, lit):
     box(c, (1.5, 11, 1.5), (14.5, 12.5, 14.5), 'rstone')                                       # the cap stone
     box(c, (2.5, 12.5, 2.5), (13.5, 13, 13.5), 'brass')                                         # the brass rim
     box(c, (3.5, 13, 3.5), (12.5, 13.25, 12.5), 'slate' + L, glow=lit)                           # the scrying slate set in it
-    box(c, (12.6, 12.5, 12.6), (13.4, 16.5, 13.4), 'brass')                                    # the prong at the back
-    box(c, (12, 16.5, 12), (14, 17, 14), 'brass')
-    crystal(c, 13, 19.6, 13, .34)
+    crystal(c, 8, 17.6, 8, .27)                                                                 # the tiny gem over the slate
+    for k in range(5):                                                                          # orbs circling it (renderer)
+        an = math.radians(k * 72 + 15); x, z, y = 8 + 3.4 * math.cos(an), 8 + 3.4 * math.sin(an), 16.6 + .9 * math.sin(k * 1.9)
+        box(c, (x - .45, y - .45, z - .45), (x + .45, y + .45, z + .45), 'wisp', glow=True)
 
 def pillar(p, lit):
     """A slim obelisk that narrows as it rises, so it never reads as one of the Core's pylons."""

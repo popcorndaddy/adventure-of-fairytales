@@ -31,48 +31,64 @@ class Painter(body.Painter):
         return im
 
     def m_rstone(self, r, i, j, W, H, key):
-        """Dressed dark stone: courses 4 high, a lit top edge and a dark lower one on each block, fine pale veins."""
+        """Dressed dark stone, studied from vanilla's deepslate bricks and tiles (owner, 23 Dec: more depth and texture): bricks 8
+        long and 4 high in offset courses (slabs 8 x 8 on top), a dark mortar line, a lit top and left edge, a shadowed right end,
+        mottled faces in two-pixel clusters, now and then a chip or a crack."""
         u, v = self.world(r, i, j); top = r['face'] in ('up', 'down')
-        a, b = (u, v) if not top else (u, v)
-        course = math.floor(b / 4); cu = (a + (course % 2) * 3) % 6; cv = b % 4
-        n = self.h('rs', u, v, key)
-        if not top:
-            if cv < 1 or cu < 1: return 's1'
-            if cv >= 3: return 's5' if n < .6 else 's4'
+        if top:
+            row = math.floor(v / 8); off = (row % 2) * 4; cu = (u + off) % 8; cv = v % 8
+            brick = (row, math.floor((u + off) / 8)); hi_edge = cu < 2 or cv < 2; lo_edge = cu >= 7 or cv >= 7
+            if cu < 1 or cv < 1: return 's1'
         else:
-            if (u % 8) < 1 or (v % 8) < 1: return 's1'
-        if n < .05: return 's5'
-        if n > .93: return 's2'
-        return 's3' if self.h('blk', course, math.floor((a + (course % 2) * 3) / 6)) < .5 else 's4'
+            course = math.floor(v / 4); off = (course % 2) * 4; cu = (u + off) % 8; cv = v % 4
+            brick = (course, math.floor((u + off) / 8)); hi_edge = cv >= 3 or cu < 2; lo_edge = cu >= 7 or cv < 2 and cu >= 6
+            if cv < 1 or cu < 1: return 's1'
+        n = self.h('rs', math.floor(u), math.floor(v), key); m = self.h('rm', math.floor(u / 2), math.floor(v), brick)
+        if self.h('chip', brick) < .35 and self.h('cp', math.floor(u), math.floor(v), brick) < .07: return 's1'   # a chip or crack
+        base = 's3' if self.h('blk', brick) < .5 else 's4'
+        if hi_edge: return 's5' if n < .7 else 's4'
+        if lo_edge: return 's2'
+        if m < .22: return 's2' if base == 's3' else 's3'
+        if m > .84: return 's4' if base == 's3' else 's5'
+        return base
+
+    def _engrave(self, i, j, W, H, cut, lit, key):
+        """A smooth dressed slab with a two-pixel bevel and fine mottling, and a mark cut into it: the cut is dark (violet when
+        lit), with a pale lip just below and right of each stroke where the light catches the edge."""
+        if min(W, H) >= 3 and (i in (0, W - 1) or j in (0, H - 1)): return 's5' if (j == 0 or i == 0) else 's1'
+        if cut(i, j): return ('v4' if (i + j) % 3 == 0 else 'v3') if lit else 'v1'
+        if cut(i - 1, j) or cut(i, j - 1): return 'v1' if lit else 's4'
+        if min(W, H) >= 7 and (i in (1, W - 2) or j in (1, H - 2)): return 's4' if (j == 1 or i == 1) else 's2'
+        n = self.h('cv', i // 2, j, key); m = self.h('cs', i, j, key)        # grain in two-pixel streaks, like polished deepslate
+        if m < .05: return 's5' if self.h('sp', i, j, key) < .5 else 's1'    # specks and pits
+        return 's2' if n < .24 else ('s3' if n < .62 else ('s4' if n < .93 else 's5'))
+
+    def _rune(self, W, H):
+        if W < 5 or H < 5:
+            mid_i, mid_j = (W - 1) / 2, (H - 1) / 2; along = W >= H
+            return lambda i, j: (along and abs(j - mid_j) < .6 and 1 < i < W - 2) or (not along and abs(i - mid_i) < .6 and 1 < j < H - 2)
+        gx, gy = (W - 5) // 2, (H - 5) // 2
+        return lambda i, j: 0 <= i - gx < 5 and 0 <= j - gy < 5 and GLYPH[j - gy][i - gx] == '#'
 
     def _glyph(self, i, j, W, H, on, off):
-        if W < 5 or H < 5:                                                          # too small for the rune: a cut line along it
-            mid_i, mid_j = (W - 1) / 2, (H - 1) / 2
-            along = W >= H
-            if (along and abs(j - mid_j) < .6 and 0 < i < W - 1) or (not along and abs(i - mid_i) < .6 and 0 < j < H - 1): return on
-            return off
-        gx, gy = (W - 5) // 2, (H - 5) // 2
-        if 0 <= i - gx < 5 and 0 <= j - gy < 5 and GLYPH[j - gy][i - gx] == '#': return on
-        return off
+        return on if self._rune(W, H)(i, j) else off
 
     def m_carved(self, r, i, j, W, H, key):
-        """Smooth dark stone with the glyph cut into it (dim violet), a raised frame."""
-        if (i in (0, W - 1) or j in (0, H - 1)) and min(W, H) >= 3: return 's5' if (j == 0 or i == 0) else 's1'
-        g = self._glyph(i, j, W, H, 'v1', None)
-        return g or ('s4' if self.h('c', i, j, key) < .1 else 's3')
+        """Smooth dark stone with the glyph cut into it (dim violet), a raised bevelled frame."""
+        return self._engrave(i, j, W, H, self._rune(W, H), False, key)
 
     def m_carved_lit(self, r, i, j, W, H, key):
-        if (i in (0, W - 1) or j in (0, H - 1)) and min(W, H) >= 3: return 's5' if (j == 0 or i == 0) else 's1'
-        g = self._glyph(i, j, W, H, 'v3', None)
-        if g: return 'v4' if (i + j) % 3 == 0 else 'v3'
-        return 's3'
+        return self._engrave(i, j, W, H, self._rune(W, H), True, key)
 
     def m_rsteel(self, r, i, j, W, H, key):
-        """The Runesteel plate: a lit bevel, an engraved ring, a dim violet centre mark."""
+        """Runesteel: a lit bevel and a dark one, a soft sheen running across in diagonal bands, fine dark flecks; on a plate big
+        enough, the dim violet mark the centre item lies on."""
         if j == 0 or i == 0: return 'r4'
         if j == H - 1 or i == W - 1: return 'r1'
-        if abs(i - (W - 1) / 2) < 1 and abs(j - (H - 1) / 2) < 1: return 'v3'     # the violet mark the centre item lies on
-        return 'r3' if (i + j) < (W + H) / 2 else 'r2'
+        if W >= 4 and H >= 4 and abs(i - (W - 1) / 2) < 1 and abs(j - (H - 1) / 2) < 1 and r['face'] == 'up': return 'v3'
+        if self.h('rf', i, j, key) < .08: return 'r1'
+        band = ((i + j) // 2) % 4
+        return 'r4' if band == 0 and self.h('rb', i, j, key) < .5 else ('r3' if band in (0, 1) else 'r2')
 
 P = Painter(PAL)
 PARTS = {}
