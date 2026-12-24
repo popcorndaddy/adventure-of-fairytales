@@ -28,7 +28,8 @@ import java.util.WeakHashMap;
  * The Rune Core's build outline (owner, 23 Dec: "holding the core block should show the outline and when placed it stays until
  * those blocks are placed, similar to the mystical agg alter"). While you hold a Rune Core, see-through copies of the floor and
  * pylons show where they'd go, the floor on the ground you're looking at and the Core on top of it. Once a Core is placed, the copies stay on every part still
- * missing, and turn red where something else is in the way. The Core never places them for you.
+ * missing, and turn red where something else is in the way. The Core never places them for you. Holding a Rune Table shows its four
+ * pedestals the same way (a placed table draws its own, in RuneRenderers.Table).
  */
 public final class MultiblockGhost {
     private MultiblockGhost() {}
@@ -54,6 +55,14 @@ public final class MultiblockGhost {
             // Core goes on top of it
             if (!level.getBlockState(at.below()).is(Registry.CORE_FLAGSTONE.get())) at = at.above();
             draw(level, at, RuneCoreBlockEntity.parts(), ps, cam, buf); any = true;
+        }
+        // the Rune Table too: holding one shows the table and its four pedestals on the diagonals (owner, 24 Dec)
+        if ((p.getMainHandItem().is(Registry.RUNE_TABLE.get().asItem()) || p.getOffhandItem().is(Registry.RUNE_TABLE.get().asItem()))
+                && mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK) {
+            BlockPos at = level.getBlockState(hit.getBlockPos()).canBeReplaced() ? hit.getBlockPos() : hit.getBlockPos().relative(hit.getDirection());
+            List<Map.Entry<BlockPos, Block>> table = new java.util.ArrayList<>();
+            for (BlockPos o : com.aof.industry.rune.RuneTableBlockEntity.PEDESTALS) table.add(Map.entry(o, Registry.RUNE_PEDESTAL.get()));
+            draw(level, at, table, ps, cam, buf); any = true;
         }
         if (any) buf.endBatch(RenderType.translucent());
     }

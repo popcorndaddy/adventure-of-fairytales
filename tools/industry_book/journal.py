@@ -373,7 +373,8 @@ CATEGORIES["runes"] = ("Runes", "Rituals at the Rune Table, and the sigils that 
     ("rune_table", "Rune Table", "rune_table", [
         spot("rune_table", f"The {I('Rune Table')} performs rituals: it combines the item on it with the items on up to four "
                            f"{I('Rune Pedestals')}, using Resonance from Cells within 6 blocks."),
-        text(f"Place the pedestals on the diagonals, two blocks out from the table. Right-click the table and the pedestals with "
+        text(f"Place the pedestals on the diagonals, two blocks out from the table; the table shows where they go until all four "
+             f"stand. Right-click the table and the pedestals with "
              f"the ingredients, then strike the table with a hammer or give it a redstone pulse.$(br2)JEI shows every ritual with "
              f"its Resonance cost.", "Rituals"),
         craft("rune_table", "rune_pedestal"),

@@ -54,18 +54,23 @@ about 11 x 11 and none past 21 across), and each must work: a door you can walk 
 lit inside so nothing spawns, floors and stairs you can use, and room for what it's named for (the Smithy's forge corner, the
 Barn's chests, the Mill House's wheel spot). Each building's size and material cost goes in its preview.
 
+Owner, 24 Dec 03:35: no Rune Core, Arcane Quarry or Rune Table Blueprints (each already shows its own build outline; the Rune
+Table gets one like the Core's), and no Wall and Gatehouse ("doesnt seem like an actual building"). In their place:
+
 Crafted at the table (Write) from a Blank Blueprint, from Chapter 8:
-1. **Rune Core** (the floor, pylons and Core)
-2. **Arcane Quarry** (controller and four pillars, 9 x 9)
-3. **Rune Table** (table and four pedestals)
-4. **Settler's Cottage** (one room, oak and cobblestone)
-5. **Artificer's Workshop** (stone and timber, room for the Ch 1-6 machines)
-6. **Storage Barn** (spruce barn with a loft)
-7. **Watchtower** (stone, three floors, lantern on top)
-8. **Smithy** (open forge front, chimney)
-9. **Mill House** (waterside, with the Water Wheel's spot marked)
-10. **Wall and Gatehouse** (a straight wall piece with a gate)
-11. **Stone Bridge** (one arch, 12 long)
+1. **Settler's Cottage** (one room, oak and cobblestone)
+2. **Family House** (at least three rooms: a bedroom, a kitchen and a proper storage room)
+3. **Artificer's Workshop** (stone and timber, room for the Ch 1-6 machines)
+4. **Storage Barn** (spruce barn with a loft)
+5. **Watchtower** (stone, three floors, lantern on top)
+6. **Smithy** (open forge front, chimney)
+7. **Mill House** (waterside, with the Water Wheel's spot marked)
+8. **Stone Bridge** (one arch, 12 long)
+9. **Greenhouse** (glass, for bees and plants: room for hives and flower beds)
+10. **Farm Plot** (four 9 x 9 plots, each with one water block in the middle so every block of the plot is watered, paths
+    between them, a fence round it all with lanterns; 21 x 21)
+11. **Dock** (a wooden dock over water with 3 boats moored at it; the boats count as part of the build: by hand you set them at
+    the marked spots, and the Core sets them from boat items in storage)
 
 Found only, rarely, in chests (never crafted; copy them at the table once you have one):
 12. **Wizard's Tower** (village, ruined portal and stronghold library chests)
@@ -73,6 +78,9 @@ Found only, rarely, in chests (never crafted; copy them at the table once you ha
 14. **Castle Keep** (stronghold and ancient city chests)
 15. **Hilltop Chapel** (village and pillager outpost chests)
 Chance about 4% per chest (config), added by a loot modifier, one Blueprint per chest at most.
+
+Ready-made Blueprints are written by hand, so they also hold what makes them work (farmland and water in the Farm Plot, water
+under the Dock); like captured ones they leave out beds, chests and decorations, but keep the spaces for them.
 
 Each ready-made Blueprint is a data file (`data/aof_industry/blueprints/<name>.json`: size, palette, layers), so pack makers can
 add their own; JEI lists them with their materials.

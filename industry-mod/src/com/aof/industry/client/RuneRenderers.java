@@ -65,6 +65,9 @@ public final class RuneRenderers {
         public Table(BlockEntityRendererProvider.Context c) {}
         @Override public void render(RuneTableBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
             var level = be.getLevel(); if (level == null) return;
+            // owner, 24 Dec: like the Rune Core, the table shows where its pedestals go until all four stand
+            for (BlockPos o : com.aof.industry.rune.RuneTableBlockEntity.PEDESTALS)
+                MultiblockGhost.one(level, be.getBlockPos().offset(o), com.aof.industry.Registry.RUNE_PEDESTAL.get().defaultBlockState(), ps, be.getBlockPos(), buf);
             double now = level.getGameTime() + pt, t = be.busy() ? now - be.start() : RuneRules.END;
             int lit = 0; for (int i = 0; i < 8; i++) if (RuneRules.glyph(i, t) > 0.5) lit++;
             ps.pushPose();
