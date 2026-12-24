@@ -517,21 +517,23 @@ OGO..ODO..OGO
 ....OOOOO....
 """,{"O":(80,50,16),"G":(220,170,64),"W":(250,236,255),"H":(214,170,255),"P":(156,92,232),"D":(92,44,150)})
 
+# Arcane Quarry: vanilla's iron pickaxe, pixel for pixel (owner, 24 Dec: use the vanilla design when one exists).
 PICK = ("""
 ....OOOOO....
-..OOHHHHHOO..
-.OHHFFFFFFSO.
-OHFOOOOWOFFSO
-OFO...WLDOFSO
-.O...WLDWOFSO
-....WLDW.OFSO
-...WLDW...OSO
-..WLDW.....O.
-.WLDW........
-WLDW.........
-WDW..........
-.W...........
-""",{**J_IRON, **J_WOOD})
+...OBHFFHOKW.
+....ODDDFFLX.
+........KHFD.
+.......KWXFHD
+......KLX.DFD
+.....KWX..DFD
+....KLX...DHD
+...KWX....DBD
+..KLX......D.
+.KWX.........
+KLX..........
+XX...........
+""", {"O": (68, 68, 68), "B": (255, 255, 255), "H": (216, 216, 216), "F": (193, 193, 193), "K": (73, 54, 21),
+      "W": (104, 78, 30), "D": (24, 24, 24), "L": (137, 103, 39), "X": (40, 30, 11)})
 
 JOURNAL = {   # one icon per tab, keyed by the journal's category ids (tools/industry_book/journal.py)
     "basics": HAMMER, "machines": COG, "power": FLAME, "ores": ORE, "logistics": CHEST, "automation": GRID,

@@ -347,4 +347,4 @@ The owner tested a build in game and sent a list. Fixed on `claude/project-threa
   to Resonance, Create shafts folded into Drive Belts (plus how to take a belt down), Blank Sigil and each sigil get their own entry
   with a ritual page (new `aof_industry:ritual` template, read from the ritual recipes). Book engine fix in `books-lib` (synced to all
   three copies): an entry whose first page spotlights an item with the entry's own name no longer prints the name twice. Hammer and
-  pickaxe icons were redrawn once on the owner's note; check their final OK in the thread.
+  pickaxe icons were redrawn on the owner's notes: the hammer is approved, and the pickaxe is now vanilla's iron pickaxe, pixel for pixel.
