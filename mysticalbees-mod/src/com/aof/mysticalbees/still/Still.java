@@ -31,6 +31,7 @@ public final class Still {
 
     /** Lists the entries in the shared registers (call before they go on the bus) and puts the effects on it. */
     public static void register(IEventBus bus) {
+        Foods.init();
         EFFECTS.register(bus);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(TonicEffects.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(TonicMarks.class);

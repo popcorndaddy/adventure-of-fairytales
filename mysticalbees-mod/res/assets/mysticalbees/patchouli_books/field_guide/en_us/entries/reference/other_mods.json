@@ -1,0 +1,23 @@
+{
+ "name": "Other Mods",
+ "icon": "minecraft:crafting_table",
+ "category": "mysticalbees:reference",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Create$(): a Mechanical Press opens this mod's combs, giving what a centrifuge gives except the honey. Create's harvesters keep a Thriving crop's extra essence.$(br2)$(bold)Serene Seasons$(): winter makes every place a step colder for bees, and summer a step warmer. See $(l:mysticalbees:bees/climate)Climate$(/l).",
+   "title": "Create and Serene Seasons"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Farmer's Delight$(): the Cooking Pot makes $(item)Ember-Glazed Ham$() from Smoked Ham, Ember Honey and an Emberbell, and $(item)Honey Cake Slices$() from wheat, an egg, a Honey Bottle and Bloom Pollen.$(br2)$(bold)Hexerei$(): this mod's flowers go in Herb Jars, and Nursery, Glow and Soul Wax melt into candle wax in the Mixing Cauldron.",
+   "title": "Kitchens and Candles"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Tinkers' Construct$(): two weapon modifiers.$(li)$(bold)Stormcharged$() (4 Storm Essence and a Lightning Rod): melee hits can call lightning down on the target while it rains, more often in a thunderstorm.$(li)$(bold)Soul Siphon$() (Ectoplasm, a Ghast Tear and Soul Sand, up to level 3): critical hits on undead heal you.",
+   "title": "Tinkers' Construct"
+  }
+ ]
+}

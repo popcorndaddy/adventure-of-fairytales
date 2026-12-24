@@ -933,6 +933,18 @@ entry("still", "tonics", "Tonics", MB + "nectar_still", 1, [
          "the effect lasts.", "Tonics")] + [
     text(f"$(bold){ess}$(br2)$()" + desc, f"Tonic of {name}") for ess, name, desc in TONIC_PAGES])
 
+entry("reference", "other_mods", "Other Mods", "minecraft:crafting_table", 3, [
+    text("$(bold)Create$(): a Mechanical Press opens this mod's combs, giving what a centrifuge gives except the honey. Create's "
+         "harvesters keep a Thriving crop's extra essence.$(br2)$(bold)Serene Seasons$(): winter makes every place a step colder for "
+         "bees, and summer a step warmer. See " + L("bees/climate", "Climate") + ".", "Create and Serene Seasons"),
+    text("$(bold)Farmer's Delight$(): the Cooking Pot makes $(item)Ember-Glazed Ham$() from Smoked Ham, Ember Honey and an "
+         "Emberbell, and $(item)Honey Cake Slices$() from wheat, an egg, a Honey Bottle and Bloom Pollen.$(br2)$(bold)Hexerei$(): this "
+         "mod's flowers go in Herb Jars, and Nursery, Glow and Soul Wax melt into candle wax in the Mixing Cauldron.", "Kitchens and Candles"),
+    text("$(bold)Tinkers' Construct$(): two weapon modifiers.$(li)$(bold)Stormcharged$() (4 Storm Essence and a Lightning Rod): "
+         "melee hits can call lightning down on the target while it rains, more often in a thunderstorm."
+         "$(li)$(bold)Soul Siphon$() (Ectoplasm, a Ghast Tear and Soul Sand, up to level 3): critical hits on undead heal you.", "Tinkers' Construct"),
+])
+
 entry("reference", "selftest", "Testing Everything", "minecraft:command_block", 1, [
     text("Operators can type $(bold)/mysticalbees selftest$() in a world with cheats on.$(br2)"
          "It builds a small test setup in the air above you and checks every item, recipe, bee, crop, charm, cross and set ability."),

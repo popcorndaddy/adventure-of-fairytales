@@ -1,0 +1,18 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:lifesteal",
+      "durability_usage": {
+        "each_level": 1
+      },
+      "percentage": {
+        "each_level": 0.1
+      },
+      "target": {
+        "type": "mantle:mob_type",
+        "mobs": "minecraft:undead"
+      }
+    }
+  ]
+}

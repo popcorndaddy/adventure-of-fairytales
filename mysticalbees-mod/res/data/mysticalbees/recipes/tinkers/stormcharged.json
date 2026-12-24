@@ -1,0 +1,37 @@
+{
+  "type": "tconstruct:modifier",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "inputs": [
+    {
+      "item": "mysticalbees:storm_essence"
+    },
+    {
+      "item": "minecraft:lightning_rod"
+    },
+    {
+      "item": "mysticalbees:storm_essence"
+    },
+    {
+      "item": "mysticalbees:storm_essence"
+    },
+    {
+      "item": "mysticalbees:storm_essence"
+    }
+  ],
+  "level": 1,
+  "result": "mysticalbees:stormcharged",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": [
+    {
+      "tag": "tconstruct:modifiable/melee/weapon"
+    }
+  ],
+  "allow_crystal": true
+}

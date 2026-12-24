@@ -1,0 +1,33 @@
+{
+  "type": "tconstruct:modifier",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "tconstruct"
+    }
+  ],
+  "inputs": [
+    {
+      "item": "mysticalbees:ectoplasm"
+    },
+    {
+      "item": "minecraft:ghast_tear"
+    },
+    {
+      "item": "minecraft:soul_sand"
+    }
+  ],
+  "level": {
+    "max": 3
+  },
+  "result": "mysticalbees:soul_siphon",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": [
+    {
+      "tag": "tconstruct:modifiable/melee/weapon"
+    }
+  ],
+  "allow_crystal": true
+}

@@ -388,5 +388,13 @@
   "tooltip.mysticalbees.tonic.mana": "+200 Mana",
   "effect.mysticalbees.frost_ward": "Frost Ward",
   "effect.mysticalbees.hush": "Hush",
-  "entity.mysticalbees.splash_tonic": "Splash Tonic"
+  "entity.mysticalbees.splash_tonic": "Splash Tonic",
+  "modifier.mysticalbees.stormcharged": "Stormcharged",
+  "modifier.mysticalbees.stormcharged.flavor": "Bring the storm with you!",
+  "modifier.mysticalbees.stormcharged.description": "Melee hits can call lightning down on the target while it rains, more often in a thunderstorm.",
+  "modifier.mysticalbees.soul_siphon": "Soul Siphon",
+  "modifier.mysticalbees.soul_siphon.flavor": "The dead have life to spare.",
+  "modifier.mysticalbees.soul_siphon.description": "Critical hits on undead drain their life to heal you",
+  "item.mysticalbees.ember_glazed_ham": "Ember-Glazed Ham",
+  "item.mysticalbees.honey_cake_slice": "Honey Cake Slice"
 }

@@ -1,0 +1,53 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mysticalbees:frost_bloom",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:emberbell",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:echo_bloom",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:moonpetal",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:honeybloom_flower",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:stormbloom_flower",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:wardlace_flower",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:crownflower_flower",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:cinderbloom_flower",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:rimebloom_flower",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:mossbloom_flower",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:duskshade_flower",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "level_display": "tconstruct:no_levels",
+  "modules": [
+    {
+      "type": "tconstruct:channeling",
+      "allow_melee": true,
+      "chance_clear": 0.0,
+      "chance_rain": 0.15,
+      "chance_thunder": 0.35
+    }
+  ]
+}

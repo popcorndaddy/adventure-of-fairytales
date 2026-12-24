@@ -83,11 +83,65 @@ def lang():
     d["effect.mysticalbees.frost_ward"] = "Frost Ward"
     d["effect.mysticalbees.hush"] = "Hush"
     d["entity.mysticalbees.splash_tonic"] = "Splash Tonic"
+    d["item.mysticalbees.ember_glazed_ham"] = "Ember-Glazed Ham"
+    d["item.mysticalbees.honey_cake_slice"] = "Honey Cake Slice"
+    d["modifier.mysticalbees.stormcharged"] = "Stormcharged"
+    d["modifier.mysticalbees.stormcharged.flavor"] = "Bring the storm with you!"
+    d["modifier.mysticalbees.stormcharged.description"] = "Melee hits can call lightning down on the target while it rains, more often in a thunderstorm."
+    d["modifier.mysticalbees.soul_siphon"] = "Soul Siphon"
+    d["modifier.mysticalbees.soul_siphon.flavor"] = "The dead have life to spare."
+    d["modifier.mysticalbees.soul_siphon.description"] = "Critical hits on undead drain their life to heal you"
     with open(path, "w") as f:
         json.dump(d, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
 
+def hexerei():
+    """Hexerei: our flowers go in its herb jars, and our waxes melt into candle wax (tallow) in its mixing cauldron."""
+    flowers = ["frost_bloom", "emberbell", "echo_bloom", "moonpetal", "honeybloom_flower", "stormbloom_flower", "wardlace_flower",
+               "crownflower_flower", "cinderbloom_flower", "rimebloom_flower", "mossbloom_flower", "duskshade_flower"]
+    W(os.path.join(DATA, "hexerei/tags/items/herbs.json"), {"replace": False, "values": [
+        {"id": f"mysticalbees:{f}", "required": False} for f in flowers]})
+    W(os.path.join(DATA, "hexerei/tags/items/tallow_meltable.json"), {"replace": False, "values": [
+        {"id": f"mysticalbees:{w}", "required": False} for w in ("nursery_wax", "glow_wax", "soul_wax")]})
+
+
+def tinkers():
+    """Tinkers' Construct: one modifier per set family, data-driven (no code). Storm Essence: Stormcharged, melee hits can
+    call lightning in a storm. Ectoplasm: Soul Siphon, critical hits on undead heal you (Tinkers' own Necrotic works on
+    everything at a smaller rate, so this one is the undead hunter's)."""
+    mods = os.path.join(DATA, "mysticalbees/tinkering/modifiers")
+    W(os.path.join(mods, "stormcharged.json"), {"level_display": "tconstruct:no_levels", "modules": [
+        {"type": "tconstruct:channeling", "allow_melee": True, "chance_clear": 0.0, "chance_rain": 0.15, "chance_thunder": 0.35}]})
+    W(os.path.join(mods, "soul_siphon.json"), {"level_display": "tconstruct:default", "modules": [
+        {"type": "tconstruct:lifesteal", "durability_usage": {"each_level": 1}, "percentage": {"each_level": 0.1},
+         "target": {"type": "mantle:mob_type", "mobs": "minecraft:undead"}}]})
+    cond = [{"type": "forge:mod_loaded", "modid": "tconstruct"}]
+    melee = [{"tag": "tconstruct:modifiable/melee/weapon"}]
+    W(os.path.join(DATA, "mysticalbees/recipes/tinkers/stormcharged.json"), {"type": "tconstruct:modifier", "conditions": cond,
+        "inputs": [{"item": "mysticalbees:storm_essence"}, {"item": "minecraft:lightning_rod"}, {"item": "mysticalbees:storm_essence"},
+                   {"item": "mysticalbees:storm_essence"}, {"item": "mysticalbees:storm_essence"}],
+        "level": 1, "result": "mysticalbees:stormcharged", "slots": {"upgrades": 1}, "tools": melee, "allow_crystal": True})
+    W(os.path.join(DATA, "mysticalbees/recipes/tinkers/soul_siphon.json"), {"type": "tconstruct:modifier", "conditions": cond,
+        "inputs": [{"item": "mysticalbees:ectoplasm"}, {"item": "minecraft:ghast_tear"}, {"item": "minecraft:soul_sand"}],
+        "level": {"max": 3}, "result": "mysticalbees:soul_siphon", "slots": {"upgrades": 1}, "tools": melee, "allow_crystal": True})
+
+
+def farmers_delight():
+    """Farmer's Delight: Ember-Glazed Ham (a plated meal, like its Honey Glazed Ham) and Honey Cake Slices, both from its
+    Cooking Pot, only when it is installed."""
+    cond = [{"type": "forge:mod_loaded", "modid": "farmersdelight"}]
+    W(os.path.join(DATA, "mysticalbees/recipes/farmersdelight/ember_glazed_ham.json"), {
+        "type": "farmersdelight:cooking", "conditions": cond, "cookingtime": 200, "experience": 1.0, "recipe_book_tab": "meals",
+        "ingredients": [{"item": "farmersdelight:smoked_ham"}, {"item": "mysticalbees:ember_honey"}, {"item": "mysticalbees:emberbell"}],
+        "container": {"item": "minecraft:bowl"}, "result": {"item": "mysticalbees:ember_glazed_ham"}})
+    W(os.path.join(DATA, "mysticalbees/recipes/farmersdelight/honey_cake_slice.json"), {
+        "type": "farmersdelight:cooking", "conditions": cond, "cookingtime": 200, "experience": 0.35, "recipe_book_tab": "misc",
+        "ingredients": [{"tag": "forge:crops/wheat"}, {"tag": "forge:crops/wheat"}, {"tag": "forge:eggs"},
+                        {"item": "minecraft:honey_bottle"}, {"item": "mysticalbees:bloom_pollen"}],
+        "result": {"item": "mysticalbees:honey_cake_slice", "count": 4}})
+
+
 if __name__ == "__main__":
-    recipes(); models(); lang()
+    recipes(); models(); lang(); hexerei(); tinkers(); farmers_delight()
     print("pressing recipes:", pressing())
