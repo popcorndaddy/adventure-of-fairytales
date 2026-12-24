@@ -24,7 +24,9 @@ public abstract class InferiumCropBlockMixin {
             Vec3 origin = builder.getOptionalParameter(LootContextParams.ORIGIN);
             ServerLevel level = builder.getLevel();
             if (origin == null || level == null) return;
-            cir.setReturnValue(Pollination.harvest(level, BlockPos.containing(origin), state, cir.getReturnValue()));
+            BlockPos pos = BlockPos.containing(origin);
+            List<ItemStack> drops = Pollination.harvest(level, pos, state, cir.getReturnValue());
+            cir.setReturnValue(com.aof.mysticalbees.ancient.HeirloomLoot.keep(level, pos, state, drops));   // MA builds its drops in code, so the loot modifier never sees them
         } catch (Throwable t) {
             com.aof.mysticalbees.MysticalBees.LOG.error("Pollination harvest failed", t);
         }

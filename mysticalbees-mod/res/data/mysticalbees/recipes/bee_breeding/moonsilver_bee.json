@@ -12,14 +12,6 @@
     },
     {
       "type": "productivebees:bee_exists",
-      "bee": "mysticalbees:moonsilver_bee"
-    },
-    {
-      "type": "productivebees:bee_exists",
-      "bee": "mysticalbees:gale_bee"
-    },
-    {
-      "type": "productivebees:bee_exists",
       "bee": "productivebees:iron"
     }
   ]

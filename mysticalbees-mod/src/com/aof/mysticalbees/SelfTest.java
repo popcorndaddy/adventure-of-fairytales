@@ -188,6 +188,13 @@ public final class SelfTest {
         }
     }
 
+    /** A comb's centrifuge recipe, in either form: some combs have one recipe with Iron's Spellbooks and another without it. */
+    private boolean canSpin(String comb) {
+        var rm = level.getRecipeManager();
+        return rm.byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "centrifuge/" + comb)).isPresent()
+                || rm.byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "centrifuge/" + comb + "_without_irons")).isPresent();
+    }
+
     /** With Storage and Industry it is bred and its comb gives nuggets; without it nothing leads to it. */
     private void moonsilverBee() {
         var data = com.aof.mysticalbees.species.SpeciesLoader.get("mysticalbees:moonsilver_bee");
@@ -393,8 +400,7 @@ public final class SelfTest {
         check(!com.aof.mysticalbees.nests.WildNest.ALL.containsKey("frost_nest") && com.aof.mysticalbees.nests.WildNest.ALL.containsKey("rime_nest"),
                 "Only the Rime Bee has a wild nest (Frost Bees are made only)", "nests: " + com.aof.mysticalbees.nests.WildNest.ALL.keySet());
         for (String comb : new String[]{"rime_comb", "frost_comb"})
-            check(level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "centrifuge/" + comb)).isPresent(),
-                    "A centrifuge can open the " + comb, "no recipe");
+            check(canSpin(comb), "A centrifuge can open the " + comb, "no recipe");
         // a Snow Queen Rime Bee made into a Frost Bee becomes Jack Frost, keeping her name
         BlockPos at = origin.above(30);
         var rime = com.aof.mysticalbees.species.SpeciesItems.RIME_BEE.get().create(level);
@@ -440,8 +446,7 @@ public final class SelfTest {
         check(data != null && data.job().equals("moon_calm") && Integer.valueOf(1).equals(data.startingGenes().get("behavior")),
                 "The Moon Bee's species file loaded: moon calm, out only at night", "species: " + data);
         check(com.aof.mysticalbees.nests.WildNest.ALL.containsKey("moon_nest"), "The Moon Nest is a registered wild nest", "missing");
-        check(level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "centrifuge/moon_comb")).isPresent(),
-                "A centrifuge can open the Moon Comb", "no recipe");
+        check(canSpin("moon_comb"), "A centrifuge can open the Moon Comb", "no recipe");
         BlockPos f = origin.above(34);
         set(f.below(), Blocks.CALCITE.defaultBlockState());
         var petal = com.aof.mysticalbees.species.SpeciesItems.MOONPETAL.get().defaultBlockState();
@@ -611,7 +616,7 @@ public final class SelfTest {
                 .setValue(net.minecraft.world.level.block.LeavesBlock.DISTANCE, 1));
         BlockPos spot = com.aof.mysticalbees.swarm.Swarms.spotUnderCanopy(level, leaf.getX(), leaf.getZ());
         check(leaf.below().equals(spot), "A swarm hangs just under natural leaves with open sky", "spot was " + spot);
-        set(leaf.above(), Blocks.OAK_LEAVES.defaultBlockState());   // player-placed leaves on top: not a wild tree any more
+        set(leaf.above(), Blocks.OAK_LEAVES.defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true));   // player-placed leaves on top (placing sets persistent; the default state doesn't): not a wild tree any more
         check(com.aof.mysticalbees.swarm.Swarms.spotUnderCanopy(level, leaf.getX(), leaf.getZ()) == null,
                 "No swarm under placed leaves", "it found a spot");
         set(leaf.above(), Blocks.AIR.defaultBlockState());
@@ -1396,7 +1401,7 @@ public final class SelfTest {
 
         int charmPages = com.aof.mysticalbees.compat.MBJeiData.charms().size();
         int crossPages = com.aof.mysticalbees.compat.MBJeiData.crossings().size();
-        int wantCharms = 2 + MysticalBees.ESSENCE_CHARMS.size() + 4;
+        int wantCharms = 2 + MysticalBees.ESSENCE_CHARMS.size() + com.aof.mysticalbees.garden.Charms.HYBRID_POLLENS.size();   // every hybrid pollen (four more came with Botany)
         check(charmPages == wantCharms, "JEI shows a page for every charm", charmPages + " pages, expected " + wantCharms);
         check(crossPages == com.aof.mysticalbees.garden.Hybrids.TABLE.size(), "JEI shows a page for every hybrid",
                 crossPages + " pages, expected " + com.aof.mysticalbees.garden.Hybrids.TABLE.size());
@@ -1436,6 +1441,8 @@ public final class SelfTest {
 
     private void storm(BlockPos o) {
         Vec3 base = Vec3.atBottomCenterOf(o.offset(6, 1, 4));
+        for (BlockPos p : BlockPos.betweenClosed(o.offset(3, 1, 2), o.offset(11, 4, 6)))   // an earlier step's farmland stood here and blocked the staff's line of sight
+            set(p.immutable(), Blocks.AIR.defaultBlockState());
         List<Husk> mobs = List.of(dummy(base), dummy(base.add(1.5, 0, 0)), dummy(base.add(3, 0, 0)));
         Husk first = mobs.get(0);
         List<Husk> others = mobs.subList(1, 3);
@@ -1561,10 +1568,14 @@ public final class SelfTest {
             fp.setItemSlot(EquipmentSlot.CHEST, MysticalBees.STORMFORGED_CHESTPLATE.get().getDefaultInstance());
             fp.setItemSlot(EquipmentSlot.LEGS, MysticalBees.STORMFORGED_LEGGINGS.get().getDefaultInstance());
             fp.setItemSlot(EquipmentSlot.FEET, MysticalBees.STORMFORGED_BOOTS.get().getDefaultInstance());
+            for (EquipmentSlot es : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET})
+                fp.getAttributes().addTransientAttributeModifiers(fp.getItemBySlot(es).getAttributeModifiers(es));   // as the next tick would
             double kb = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);
             check(Math.abs(kb - 0.40) < 0.01, "Full set gives 40% knockback resistance", "got " + kb);
             double armour = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
-            check(Math.abs(armour - 36) < 0.01, "Full set gives 36 armour", "got " + armour);
+            double cap = ((net.minecraft.world.entity.ai.attributes.RangedAttribute) net.minecraft.world.entity.ai.attributes.Attributes.ARMOR).getMaxValue();
+            double want = Math.min(36, cap);   // vanilla caps armour at 30; packs with an attribute fix let all 36 count
+            check(Math.abs(armour - want) < 0.01, "Full set gives 36 armour (" + want + " under this pack's cap)", "got " + armour);
             double hp = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
             check(Math.abs(hp - 28) < 0.01, "Full set gives +4 hearts", "max health " + hp);
             // Charge and Souls
