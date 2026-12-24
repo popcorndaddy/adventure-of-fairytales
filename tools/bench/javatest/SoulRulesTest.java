@@ -17,6 +17,18 @@ public class SoulRulesTest {
         check(!SoulRules.lastBreath(true, 10000, 0, true), "not when a totem already saved you");
         check(!SoulRules.lastBreath(true, 6000, 1, false) && SoulRules.lastBreath(true, 6001, 1, false), "5-minute cooldown");
         check(SoulRules.lastBreath(true, 100, -1, false), "never used before");
+        // ghost bees look for a target on the AI's full ticks, which come every other tick, (tick + id) even;
+        // the old check (tick % 10 == 0) never lined up for an odd id, so about half the swarm never attacked (owner, 24 Dec)
+        for (int id : new int[]{0, 1, 7, 12}) {
+            int wait = 0, looks = 0;
+            for (int tick = 0; tick < 200; tick++) {
+                if ((tick + id) % 2 != 0) continue;      // the game only asks on full ticks
+                if (wait > 0) { wait--; continue; }
+                wait = SoulRules.GHOST_RETARGET_WAIT; looks++;
+            }
+            check(looks >= 15 && looks <= 40, "ghost bee id " + id + " looks for a target about every 10 ticks (" + looks + ")");
+        }
+        check(SoulRules.GHOST_RETARGET_WAIT == 4, "retarget wait counts full ticks: 4 of them is 10 game ticks");
         System.out.println(passed + " passed, " + failed + " failed");
         if (failed > 0) System.exit(1);
     }

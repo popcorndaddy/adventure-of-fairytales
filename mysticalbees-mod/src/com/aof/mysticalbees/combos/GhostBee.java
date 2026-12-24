@@ -158,11 +158,15 @@ public class GhostBee extends Bee {
 
     /** Targets what the caster just hit, then whatever hurt the caster, then the nearest hostile mob near them. */
     class OwnersFight extends Goal {
+        private int wait;
+
         OwnersFight() { setFlags(EnumSet.of(Flag.TARGET)); }
 
+        /** Counts its own calls: canUse only runs on full AI ticks ((tick + id) even), so a tickCount check skipped odd ids. */
         @Override
         public boolean canUse() {
-            if (tickCount % 10 != 0) return false;
+            if (wait > 0) { wait--; return false; }
+            wait = com.aof.mysticalbees.soul.SoulRules.GHOST_RETARGET_WAIT;
             LivingEntity t = getTarget();
             return t == null || !t.isAlive() || friendly(t);
         }
