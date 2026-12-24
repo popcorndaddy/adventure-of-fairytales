@@ -165,7 +165,7 @@ public final class Net {
                 if (!toStorage) { var m = Net.core(c, menu); if (m != null && m.core() != null) m.core().openCraft(p, recipe.orElse(null)); return; }
                 if (p.containerMenu instanceof com.aof.industry.assembler.AssemblerMenu m && m.containerId == menu && m.core != null && m.stillValid(p)) {
                     var far = com.aof.industry.runecore.ScryingOrbItem.viewed(p, m.core);       // through a Scrying Orb, the Core may be far off
-                    var core = far != null ? far : p.level().getBlockEntity(m.core) instanceof com.aof.industry.runecore.RuneCoreBlockEntity c ? c : null;
+                    var core = far != null ? far : p.level().getBlockEntity(m.core) instanceof com.aof.industry.runecore.RuneCoreBlockEntity here ? here : null;
                     if (core != null && core.awake()) core.open(p);
                 }
             });
