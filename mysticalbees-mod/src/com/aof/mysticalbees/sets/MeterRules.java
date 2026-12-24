@@ -24,4 +24,14 @@ public final class MeterRules {
     public static boolean canSpend(int now, int cost) { return now >= cost; }
 
     private MeterRules() {}
+
+    /** Meter places: a hotbar slot 0-8, the offhand slot, or none. */
+    public static final int OFFHAND = 9, NO_SLOT = -1;
+
+    /** The meter runs up the side of the set weapon's slot (owner, 24 Dec): the held one, else the first on the hotbar, else the offhand. */
+    public static int meterSlot(int selected, boolean[] hotbarWeapon, boolean offhandWeapon) {
+        if (selected >= 0 && selected < hotbarWeapon.length && hotbarWeapon[selected]) return selected;
+        for (int i = 0; i < hotbarWeapon.length; i++) if (hotbarWeapon[i]) return i;
+        return offhandWeapon ? OFFHAND : NO_SLOT;
+    }
 }
