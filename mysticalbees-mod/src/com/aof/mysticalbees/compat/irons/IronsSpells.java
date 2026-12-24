@@ -25,6 +25,6 @@ public final class IronsSpells {
         var data = io.redspace.ironsspellbooks.api.magic.MagicData.getPlayerMagicData(p);
         float max = (float) p.getAttributeValue(io.redspace.ironsspellbooks.api.registry.AttributeRegistry.MAX_MANA.get());
         data.setMana(Math.min(max, data.getMana() + amount));
-        io.redspace.ironsspellbooks.setup.Messages.sendToPlayer(new io.redspace.ironsspellbooks.network.ClientboundSyncMana(data), p);
+        io.redspace.ironsspellbooks.setup.Messages.sendToPlayer(new io.redspace.ironsspellbooks.network.SyncManaPacket(data), p);
     }
 }

@@ -77,7 +77,7 @@ public class RaiseSwarmSpell extends AbstractSpell {
 
     @Override
     public void playSound(Optional<SoundEvent> sound, Entity entity) {
-        sound.ifPresent(s -> entity.playSound(s, SOUND_VOLUME, 0.9F + entity.getRandom().nextFloat() * 0.2F));
+        sound.ifPresent(s -> entity.playSound(s, SOUND_VOLUME, 0.9F + entity.level().random.nextFloat() * 0.2F));
     }
 
     @Override
