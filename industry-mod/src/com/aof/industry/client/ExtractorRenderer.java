@@ -29,19 +29,19 @@ public class ExtractorRenderer implements BlockEntityRenderer<ExtractorBlockEnti
             Vec3 last = rel(ResonanceFlow.stream(from, fork, 0), o);
             for (int k = 1; k <= STEPS; k++) {                                 // the thread
                 Vec3 next = rel(ResonanceFlow.stream(from, fork, k / (double) STEPS), o);
-                CoreRenderers.beam(ps, buf, o, last, next, 0.045f, VIOLET, 150);
+                CoreRenderers.beam(ps, buf, o, last, next, 0.05f, VIOLET, 190);
                 last = next;
             }
             for (int b = 0; b < 3; b++) {                                      // beads running to the fork
                 double u = ((t * 0.035 + b / 3.0 + i * 0.17) % 1.0);
                 Vec3 p = rel(ResonanceFlow.stream(from, fork, u), o);
-                RuneRenderers.halo(ps, buf, p.x, p.y, p.z, 0.16f, (int) (200 * Math.sin(Math.PI * u)));
+                RuneRenderers.halo(ps, buf, p.x, p.y, p.z, 0.22f, (int) (240 * Math.sin(Math.PI * u)), BEAD);
             }
             Vec3 start = rel(from, o);
-            RuneRenderers.halo(ps, buf, start.x, start.y, start.z, 0.4f, 90);
+            RuneRenderers.halo(ps, buf, start.x, start.y, start.z, 0.6f, 160, VIOLET);
             i++;
         }
-        RuneRenderers.halo(ps, buf, 0.5, 1.45, 0.5, 0.35f, 140);
+        RuneRenderers.halo(ps, buf, 0.5, 1.45, 0.5, 0.55f, 190, VIOLET);
     }
     private static Vec3 rel(double[] p, BlockPos o) { return new Vec3(p[0] - o.getX(), p[1] - o.getY(), p[2] - o.getZ()); }
     @Override public boolean shouldRenderOffScreen(ExtractorBlockEntity be) { return true; }

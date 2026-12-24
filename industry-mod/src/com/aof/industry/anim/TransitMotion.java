@@ -10,12 +10,13 @@ package com.aof.industry.anim;
  *    14-14+T  drifts on a low arc (higher for longer trips), easing out and in, slowly tumbling on all three axes
  *    +0-5     arrives: settles upright over the block it's going into, dipping past and back
  *    +5-13    sinks in, shrinking, the glow fading, and is taken
- * The turn never stops (one slow turn in four seconds); the tumble swells in on the way and dies out before it lands.
+ * The turn never stops (one turn in two seconds; owner, 24 Dec: they looked stagnant, "twirl" more); the tumble swells in on the
+ * way and dies out before it lands.
  * Positions are in blocks; the start and end points are the tops of the two blocks.
  */
 public final class TransitMotion {
     private TransitMotion() {}
-    public static final double LIFT = 8, AIM = 6, ARRIVE = 5, SINK = 8, RISE = 0.55, TURN = 4.5, TUMBLE_PITCH = 24, TUMBLE_ROLL = 16, LEAN = 8;
+    public static final double LIFT = 8, AIM = 6, ARRIVE = 5, SINK = 8, RISE = 0.55, TURN = 9, TUMBLE_PITCH = 38, TUMBLE_ROLL = 26, LEAN = 8;
 
     /** Where it is; its yaw, pitch and roll (degrees); its size; how strong its glow is (0 to 1); and whether it's gone. */
     public record Pose(double x, double y, double z, double yaw, double pitch, double roll, double scale, double glow, boolean gone) {}

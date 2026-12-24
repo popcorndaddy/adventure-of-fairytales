@@ -32,7 +32,6 @@ public final class RuneRenderers {
     private RuneRenderers() {}
     public static final ResourceLocation RING = new ResourceLocation("aof_industry", "block/rune_table_ring"),
             RING_LIT = new ResourceLocation("aof_industry", "block/rune_table_ring_lit");
-    private static final ResourceLocation GLOW = new ResourceLocation("aof_industry", "block/assembler_glow");
 
     static TextureAtlasSprite sprite(ResourceLocation id) { return Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(id); }
 
@@ -53,10 +52,12 @@ public final class RuneRenderers {
         Minecraft.getInstance().getItemRenderer().renderStatic(s, ItemDisplayContext.GROUND, light, OverlayTexture.NO_OVERLAY, ps, buf, Minecraft.getInstance().level, (int) at.asLong());
         ps.popPose();
     }
-    static void halo(PoseStack ps, MultiBufferSource buf, double x, double y, double z, float size, int alpha) {
+    static void halo(PoseStack ps, MultiBufferSource buf, double x, double y, double z, float size, int alpha) { halo(ps, buf, x, y, z, size, alpha, Glow.VIOLET); }
+    /** A soft glowing dot facing the camera, that adds light (Glow), tinted. */
+    static void halo(PoseStack ps, MultiBufferSource buf, double x, double y, double z, float size, int alpha, int rgb) {
         if (alpha <= 2) return;
         ps.pushPose(); ps.translate(x, y, z); ps.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
-        quad(ps, buf.getBuffer(RenderType.translucent()), sprite(GLOW), size, 1, alpha);
+        CoreRenderers.quad(ps, buf.getBuffer(Glow.ADD), sprite(Glow.SPRITE), size, rgb, Math.min(255, alpha));
         ps.popPose();
     }
 

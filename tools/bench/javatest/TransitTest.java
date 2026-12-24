@@ -23,7 +23,7 @@ public class TransitTest {
             ok(n + "lifts off and lands upright", Math.abs(a0.pitch()) < 1 && Math.abs(a0.roll()) < 1 && Math.abs(aE.pitch()) < 1 && Math.abs(aE.roll()) < 1, a0 + " / " + aE);
             ok(n + "glows on the way, the glow fading as it sinks in", TransitMotion.at(D / 2, f, to).glow() > 0.99 && aE.glow() < 0.5 && a0.glow() < 0.3, aE.glow());
             ok(n + "arcs above both ends", top > Math.max(f[1], to[1]) + 0.5, top);
-            ok(n + "tumbles gently (under 30 degrees)", maxLean <= 30, maxLean);
+            ok(n + "tumbles, but not wildly (under 45 degrees)", maxLean <= 45, maxLean);
             ok(n + "takes its time (2 to 5 seconds)", D >= 40 && D <= 100, D);
         }
         System.out.println(passes + " passed, " + fails + " failed");

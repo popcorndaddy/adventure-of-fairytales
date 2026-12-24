@@ -332,3 +332,11 @@ The owner tested a build in game and sent a list. Fixed on `claude/project-threa
   Potion):** `findBrew` now plans the order (`firstStep`/`search`: every order of the different ingredients, most brews first, then
   not ending on Mundane/Thick/Water, then keeping Blaze Powder as fuel; Blaze Powder is only an ingredient when more is there than
   the fire needs). Dropping things into a dry pot knocks on the iron instead of splashing. Gametest `itWorksOutTheOrder`.
+- **24 Dec 02:40, Rune Core outline and brighter magic (owner's second test notes):** the held Core's outline now puts the floor on
+  the ground you look at (Core one above; on a laid floor it stays on top), and the outline is fainter (alpha 0.22) to build through.
+  New `client/Glow` render type (eyes shader, block atlas, lightning blending: adds light) and `textures/block/magic_glow.png`
+  (from `tools/industry_art/transit/glow.py`, replaces `assembler_glow.png`): every halo, beam and trail now uses it. Beams are a wide
+  coloured glow round a pale core; pylon beams carry sparks into the crystal; pylon gems glow in their grade's colour. New
+  `client/Flights` draws every TransitMotion flight (Core, Assembler, Quarry): a puff over the block it leaves, a fading violet trail
+  with sparks, the item full bright, a violet glow. TransitMotion twirls more (TURN 9, tumble 38/26; TransitTest limit 45 degrees).
+  Main: check in game that the glows read in daylight without washing items out, and that Fabulous graphics draws them.

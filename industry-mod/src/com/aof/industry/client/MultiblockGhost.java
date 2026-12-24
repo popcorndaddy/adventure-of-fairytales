@@ -27,13 +27,13 @@ import java.util.WeakHashMap;
 /**
  * The Rune Core's build outline (owner, 23 Dec: "holding the core block should show the outline and when placed it stays until
  * those blocks are placed, similar to the mystical agg alter"). While you hold a Rune Core, see-through copies of the floor and
- * pylons show where they'd go around the spot you're looking at. Once a Core is placed, the copies stay on every part still
+ * pylons show where they'd go, the floor on the ground you're looking at and the Core on top of it. Once a Core is placed, the copies stay on every part still
  * missing, and turn red where something else is in the way. The Core never places them for you.
  */
 public final class MultiblockGhost {
     private MultiblockGhost() {}
     private static final Set<RuneCoreBlockEntity> CORES = Collections.newSetFromMap(new WeakHashMap<>());
-    private static final float ALPHA = 0.45f;
+    private static final float ALPHA = 0.22f;   // owner, 24 Dec: see-through enough to place blocks by
 
     /** Called each client tick by every Core near you. */
     public static void seen(RuneCoreBlockEntity e) { CORES.add(e); }
@@ -50,6 +50,9 @@ public final class MultiblockGhost {
         if ((p.getMainHandItem().is(Registry.RUNE_CORE.get().asItem()) || p.getOffhandItem().is(Registry.RUNE_CORE.get().asItem()))
                 && mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK) {
             BlockPos at = level.getBlockState(hit.getBlockPos()).canBeReplaced() ? hit.getBlockPos() : hit.getBlockPos().relative(hit.getDirection());
+            // owner, 24 Dec: the floor sits on the ground you're looking at, not sunk a block into it; on a floor already laid, the
+            // Core goes on top of it
+            if (!level.getBlockState(at.below()).is(Registry.CORE_FLAGSTONE.get())) at = at.above();
             draw(level, at, RuneCoreBlockEntity.parts(), ps, cam, buf); any = true;
         }
         if (any) buf.endBatch(RenderType.translucent());

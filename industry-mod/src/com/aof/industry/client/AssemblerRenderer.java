@@ -35,7 +35,6 @@ import java.util.List;
 public final class AssemblerRenderer implements BlockEntityRenderer<AssemblerBlockEntity> {
     private static final ResourceLocation ATLAS_TEX = new ResourceLocation("aof_industry", "block/assembler_medieval");
     private static final ResourceLocation SPARK_TEX = new ResourceLocation("aof_industry", "block/assembler_spark");
-    private static final ResourceLocation GLOW_TEX = new ResourceLocation("aof_industry", "block/assembler_glow");
     // regions of assembler_medieval.png in 0..16 units (tools/industry_art/assembler_medieval/textures.py uv())
     private static final float[] AMETHYST = {8, 8, 11, 12}, BRASS = {11, 11, 16, 12}, IRON = {12, 0, 16, 2}, ALTAR = {0, 12, 8, 15};
     private final Font font;
@@ -51,7 +50,7 @@ public final class AssemblerRenderer implements BlockEntityRenderer<AssemblerBlo
         double a = be.prevRing + (be.ring - be.prevRing) * pt;
         var atlas = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS);
         TextureAtlasSprite tex = atlas.apply(ATLAS_TEX), spark = atlas.apply(SPARK_TEX);
-        flights(be, pt, ps, buf, atlas.apply(GLOW_TEX));
+        flights(be, pt, ps, buf);
 
         ps.pushPose();
         int turn = switch (be.getBlockState().getValue(AssemblerBlock.FACING)) { case EAST -> 90; case SOUTH -> 180; case WEST -> 270; default -> 0; };
@@ -114,30 +113,11 @@ public final class AssemblerRenderer implements BlockEntityRenderer<AssemblerBlo
     }
 
     /** Items floating to and from the machines ({@link com.aof.industry.anim.TransitMotion}): the game's own item model (a block
-     *  item as a 3D block), turning slowly through the air, in a faint violet glow facing the camera. */
-    private static void flights(AssemblerBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, TextureAtlasSprite glow) {
+     *  item as a 3D block), twirling through the air in a violet glow with a trail of light ({@link Flights}). */
+    private static void flights(AssemblerBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf) {
         var level = be.getLevel(); if (level == null || be.flights().isEmpty()) return;
         var base = be.getBlockPos(); long now = level.getGameTime();
-        var items = Minecraft.getInstance().getItemRenderer(); var cam = Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation();
-        for (var f : be.flights()) {
-            double t = now - f.start() + pt;
-            var q = com.aof.industry.anim.TransitMotion.at(t, new double[]{f.from().x, f.from().y, f.from().z}, new double[]{f.to().x, f.to().y, f.to().z});
-            if (t < 0 || q.gone()) continue;
-            int light = net.minecraft.client.renderer.LevelRenderer.getLightColor(level, net.minecraft.core.BlockPos.containing(q.x(), q.y(), q.z()));
-            ps.pushPose();
-            ps.translate(q.x() - base.getX(), q.y() - base.getY(), q.z() - base.getZ());
-            ps.pushPose();
-            ps.mulPose(Axis.YP.rotationDegrees((float) q.yaw())); ps.mulPose(Axis.XP.rotationDegrees((float) q.pitch())); ps.mulPose(Axis.ZP.rotationDegrees((float) q.roll()));
-            float k = (float) q.scale(); ps.scale(k, k, k);
-            items.renderStatic(f.stack(), ItemDisplayContext.GROUND, light, OverlayTexture.NO_OVERLAY, ps, buf, level, 0);
-            ps.popPose();
-            if (q.glow() > 0.02) {
-                ps.mulPose(cam); float g = (float) (.42 * (.6 + .4 * q.glow()) * q.scale());
-                quad(ps.last().pose(), ps.last().normal(), buf.getBuffer(RenderType.translucent()), -g, -g, g, g, glow.getU0(), glow.getV0(), glow.getU1(), glow.getV1(),
-                        LightTexture.FULL_BRIGHT, (int) (255 * Math.min(1, q.glow())));
-            }
-            ps.popPose();
-        }
+        for (var f : be.flights()) Flights.draw(ps, buf, level, base, f.stack(), now - f.start() + pt, f.from(), f.to());
     }
 
     /** Three spiral arms of seven sparks, facing the camera; {@code wind} 1 = wound tight. */

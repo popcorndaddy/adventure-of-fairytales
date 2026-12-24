@@ -34,7 +34,7 @@ import importlib.util as _iu
 _g = _iu.spec_from_file_location('glow', H + '/glow.py'); GL = _iu.module_from_spec(_g); _g.loader.exec_module(GL)
 HALO = None
 def halo_tex():
-    """The game's own glow texture (glow.py writes textures/block/assembler_glow.png)."""
+    """The game's own glow texture (glow.py writes textures/block/magic_glow.png)."""
     global HALO
     if HALO is None: HALO = GL.glow().astype(np.float32)
     return HALO
