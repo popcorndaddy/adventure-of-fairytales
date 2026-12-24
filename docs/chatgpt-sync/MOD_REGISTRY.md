@@ -25,5 +25,5 @@ The pack lists 342 CurseForge mods in `manifest.json`; our own jars are in `over
 | Book library | `books-lib/` | The shared book screen code used by our books. |
 
 Build without Gradle: `tools/build_mod.sh <mod-dir> <out.jar>` (toolchain in `gk_tc`; Buddies needs `EXTRA_CP` with
-Resourceful Lib and Platform). Bench server: `tools/bench/` (`deploy.sh`, RCON scenarios). Data JSON for Industry comes
-from `tools/industry_data/gen.py`.
+Resourceful Lib and Platform). Bench server: `tools/bench/` (`deploy.sh`, RCON scenarios). Data JSON for Industry is
+written by the scripts under `tools/industry_art/` and `tools/industry_data/` (the old all-in-one `gen.py` is gone).

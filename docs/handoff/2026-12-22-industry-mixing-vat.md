@@ -348,3 +348,9 @@ The owner tested a build in game and sent a list. Fixed on `claude/project-threa
   with a ritual page (new `aof_industry:ritual` template, read from the ritual recipes). Book engine fix in `books-lib` (synced to all
   three copies): an entry whose first page spotlights an item with the entry's own name no longer prints the name twice. Hammer and
   pickaxe icons were redrawn on the owner's notes: the hammer is approved, and the pickaxe is now vanilla's iron pickaxe, pixel for pixel.
+- **24 Dec 03:35, cleanup and Sorting Station trails (owner: "clear out the old files and give the sorting station the new
+  trails"):** deleted the unused Assembler atlases (`assembler.png`, `assembler_frame.png`, `assembler_arcane.png`), the scripts that
+  drew them and the old preview scripts that needed the cut Transfer Arm (`assembler/{textures,frame_textures,concepts,concept3,
+  anim,sequence}.py`, `assembler_magic/`), and the stale `tools/industry_data/gen.py` (briefing and MOD_REGISTRY updated). Kept
+  `assembler/{models,motion,screen}.py` (live models, the beat sheet, the approved screen mock-up). The Sorting Station's items now
+  get the violet glow and trail too (drawn in block space after its turned pose).

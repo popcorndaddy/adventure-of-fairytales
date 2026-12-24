@@ -1,5 +1,7 @@
 package com.aof.industry.client;
 
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.core.BlockPos;
 import com.aof.industry.Registry;
 import com.aof.industry.sorting.SortMotion;
 import com.aof.industry.sorting.SortingStationBlock;
@@ -37,6 +39,11 @@ public class SortingStationRenderer implements BlockEntityRenderer<SortingStatio
             ORB_T = {8, 10, 10, 12}, ORB_L = {10, 10, 12, 12}, ORB_R = {12, 10, 14, 12}, RING = {8, 12, 13.5f, 12.5f}, PACK = {5, 8, 8, 11.5f};
 
     public SortingStationRenderer(BlockEntityRendererProvider.Context c) {}
+    /** A point of the station's model (pixels, front at z = 0, before the station is turned to face its way) in block units. */
+    private static Vec3 local(double x, double y, double z, int turn) {
+        double lx = x / 16 - .5, lz = z / 16 - .5, a = Math.toRadians(-turn), c = Math.cos(a), sn = Math.sin(a);
+        return new Vec3(lx * c + lz * sn + .5, y / 16, -lx * sn + lz * c + .5);
+    }
     @Override public boolean shouldRenderOffScreen(SortingStationBlockEntity be) { return true; }
 
     @Override public void render(SortingStationBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
@@ -118,6 +125,25 @@ public class SortingStationRenderer implements BlockEntityRenderer<SortingStatio
             spark(ps, buf, spark, 12.5 + 7 * ((i * .37) % 1), 5 + 21 * k, 4 + 8 * ((i * .61) % 1), .75 * Math.sin(Math.PI * k));
         }
         ps.popPose();
+
+        // owner, 24 Dec: the same violet trail and glow as items floating to the Rune Core, Assembler and Quarry (Flights)
+        BlockPos o = be.getBlockPos();
+        for (SortingStationBlockEntity.Flight f : be.flights()) {
+            double t = now - f.start;
+            SortMotion.Pose p = SortMotion.item(t, f.side, f.face);
+            if (!p.shown()) continue;
+            Vec3 last = local(p.x(), p.y(), p.z(), turn);
+            RuneRenderers.halo(ps, buf, last.x, last.y, last.z, (float) (.55 * p.scale()), 180, Glow.VIOLET);
+            for (int k = 1; k <= 8; k++) {
+                SortMotion.Pose q = SortMotion.item(t - k * 1.2, f.side, f.face);
+                if (!q.shown()) break;
+                Vec3 at = local(q.x(), q.y(), q.z(), turn);
+                float fade = 1 - (k - 1) / 8f;
+                CoreRenderers.beam(ps, buf, o, last, at, .035f * fade + .008f, Glow.VIOLET, (int) (190 * fade));
+                if (k % 3 == 0) RuneRenderers.halo(ps, buf, at.x, at.y, at.z, .07f + .05f * fade, (int) (200 * fade), Glow.PALE);
+                last = at;
+            }
+        }
     }
 
     private static int a(double level) { return (int) Math.round(255 * Math.max(0, Math.min(1, level / 2.0))); }

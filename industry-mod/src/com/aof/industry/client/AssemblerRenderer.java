@@ -27,8 +27,7 @@ import org.joml.Matrix4f;
 import java.util.List;
 
 /**
- * The Assembler's moving parts, drawn the way the approved preview draws them (tools/industry_art/assembler/anim.py and
- * sequence.py, motion from {@link AssemblerMotion}): the rune plate brightening, the crystal bobbing and flaring in its two
+ * The Assembler's moving parts, as in the approved preview (owner, 20 Dec), motion from {@link AssemblerMotion}: the rune plate brightening, the crystal bobbing and flaring in its two
  * turning rings, the ingredients spiralling in, the purple swirls taking the item from the plate to the dome, and the dome's
  * pile with its count. Everything is in the model's pixels (x 0..48 from the boiler end, y up, z 0 at the glass).
  */
