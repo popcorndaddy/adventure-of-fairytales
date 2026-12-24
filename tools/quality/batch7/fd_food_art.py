@@ -40,32 +40,36 @@ HAM = [
     ".....sAAAAAA....",
     "................",
 ]
-# Honey Cake Slice, second try (owner, 24 Dec: "i cant really even tell what the second one is"): Farmer's Delight's
-# cake slice read (a wedge, frosting on top running down the front, sponge below, one topping), in our colours: white
-# frosting with honey poured over it, golden sponge with a cream layer, and a little honeycomb on top for the cherry.
-CAKE_PAL = {"W": "#fffaf0", "w": "#efe2c8", "v": "#cbb894", "h": "#f6a81f", "H": "#ffd45c", "d": "#c2700f",
-            "c": "#e0a44c", "C": "#bf7d2e", "s": "#8c4f1a", "o": "#5a2d0c", "y": "#f6e3b0", "k": "#ffcf3f", "K": "#d98a12"}
-CAKE = [
-    "................",
-    "................",
-    "..........kK....",
-    ".........kKKk...",
-    "........WWkkWv..",
-    ".......WWHhWWwv.",
-    "......WWhHhWwvc.",
-    ".....WWWWhWwvcCo",
-    "....WhWWWwwvcCCo",
-    "...whHdwhvccCCso",
-    "...chdcchcCCCsso",
-    "...yyhyyyyyyysso",
-    "...cCcCCCCCCsso.",
-    "...cCCCCCCCsso..",
-    "...sssssssso....",
-    "...oooooooo.....",
-]
+# Honey Cake Slice, third try (owner, 24 Dec: start from the existing asset, never a new shape): Farmer's Delight's own
+# Cake Slice, recoloured. Chocolate sponge becomes golden honey sponge, the cherry becomes a honey drop, and honey runs over
+# the frosting. Read from Farmer's Delight 1.20's source (github.com/vectorwing/FarmersDelight, branch 1.20, ~/ref/fd).
+FD = Path("/home/user/ref/fd")
+CAKE_MAP = {
+    "#97491a": "#d58b2c", "#7f3a1d": "#b06a1f", "#af5823": "#e9a23d", "#592510": "#7a4512", "#c7825b": "#f2bd5a",
+    "#d5c8ac": "#f1d48a", "#f0735a": "#ffd25e", "#e83535": "#f6a81f", "#b02132": "#c2700f",
+}
+
+
+def fd_texture(name):
+    import io, subprocess
+    data = subprocess.run(["git", "-C", str(FD), "show", f"HEAD:src/main/resources/assets/farmersdelight/textures/item/{name}.png"],
+                          capture_output=True, check=True).stdout
+    from PIL import Image
+    return Image.open(io.BytesIO(data)).convert("RGBA")
+
+
+def honey_cake():
+    im = fd_texture("cake_slice"); px = im.load()
+    m = {tuple(int(k[i:i + 2], 16) for i in (1, 3, 5)): tuple(int(v[i:i + 2], 16) for i in (1, 3, 5)) for k, v in CAKE_MAP.items()}
+    for y in range(16):
+        for x in range(16):
+            p = px[x, y]
+            if p[3] and p[:3] in m: px[x, y] = m[p[:3]] + (p[3],)
+    return im
+
 
 if __name__ == "__main__":
-    ham, cake = draw(HAM, HAM_PAL), draw(CAKE, CAKE_PAL)
+    ham, cake = draw(HAM, HAM_PAL), honey_cake()
     if "--write" in sys.argv:
         ham.save(TEX / "ember_glazed_ham.png"); cake.save(TEX / "honey_cake_slice.png"); print("written")
     else:
