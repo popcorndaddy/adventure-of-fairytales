@@ -48,7 +48,16 @@ public class TonicItem extends Item {
 
     @Override public void appendHoverText(ItemStack stack, Level level, List<Component> tip, TooltipFlag flag) {
         Tonic t = tonic(stack);
-        if (t != null) tip.add(Component.translatable("tooltip.mysticalbees.tonic." + t.id).withStyle(ChatFormatting.GRAY));
+        if (t == null) return;
+        // laid out like a vanilla potion: each effect in blue with its level and time; world tonics say what they do
+        var effects = TonicEffects.effects(t, t.seconds * 20);
+        for (var e : effects) {
+            net.minecraft.network.chat.MutableComponent line = Component.translatable(e.getDescriptionId());
+            if (e.getAmplifier() > 0) line = Component.translatable("potion.withAmplifier", line, Component.translatable("potion.potency." + e.getAmplifier()));
+            line = Component.translatable("potion.withDuration", line, net.minecraft.world.effect.MobEffectUtil.formatDuration(e, splash ? 0.75F : 1.0F));
+            tip.add(line.withStyle(ChatFormatting.BLUE));
+        }
+        if (effects.isEmpty()) tip.add(Component.translatable("tooltip.mysticalbees.tonic." + t.id).withStyle(t.world ? ChatFormatting.GRAY : ChatFormatting.BLUE));
     }
 
     @Override public UseAnim getUseAnimation(ItemStack stack) { return splash ? UseAnim.NONE : UseAnim.DRINK; }

@@ -1,0 +1,23 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "mysticalbees:meadow_comb"
+    }
+  ],
+  "results": [
+    {
+      "item": "productivebees:wax"
+    },
+    {
+      "item": "mysticalbees:wild_pollen",
+      "chance": 0.25
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

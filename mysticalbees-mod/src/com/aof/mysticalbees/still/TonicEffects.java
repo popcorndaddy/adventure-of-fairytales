@@ -23,25 +23,28 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 /** What each tonic does, drunk or thrown, and the two effects only tonics give. */
 public final class TonicEffects {
+    /** The effects a player tonic gives for {@code ticks} (none for world tonics or Mana). */
+    public static java.util.List<MobEffectInstance> effects(Tonic t, int ticks) {
+        java.util.List<MobEffectInstance> l = new java.util.ArrayList<>();
+        switch (t) {
+            case STORM -> { l.add(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, ticks, 1)); l.add(new MobEffectInstance(MobEffects.DIG_SPEED, ticks, 0)); }
+            case EMBER -> { l.add(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, ticks, 0)); l.add(new MobEffectInstance(MobEffects.DAMAGE_BOOST, ticks, 0)); }
+            case FROST -> { l.add(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, ticks, 0)); l.add(new MobEffectInstance(Still.FROST_WARD.get(), ticks, 0)); }
+            case VERDANT -> l.add(new MobEffectInstance(MobEffects.REGENERATION, ticks, 1));
+            case ECHO -> { l.add(new MobEffectInstance(MobEffects.NIGHT_VISION, ticks, 0)); l.add(new MobEffectInstance(Still.HUSH.get(), ticks, 0)); }
+            case ANCIENT -> l.add(new MobEffectInstance(MobEffects.LUCK, ticks, 1));
+            default -> {}
+        }
+        return l;
+    }
+
     /** Drunk (or splashed on someone, for {@code ticks} scaled by distance). */
     public static void drink(Tonic t, LivingEntity who, int ticks) {
         if (ticks <= 0) return;
-        switch (t) {
-            case STORM -> { give(who, MobEffects.MOVEMENT_SPEED, ticks, 1); give(who, MobEffects.DIG_SPEED, ticks, 0); }
-            case EMBER -> { give(who, MobEffects.FIRE_RESISTANCE, ticks, 0); give(who, MobEffects.DAMAGE_BOOST, ticks, 0); }
-            case FROST -> { give(who, MobEffects.DAMAGE_RESISTANCE, ticks, 0); give(who, Still.FROST_WARD.get(), ticks, 0); }
-            case VERDANT -> give(who, MobEffects.REGENERATION, ticks, 1);
-            case ECHO -> { give(who, MobEffects.NIGHT_VISION, ticks, 0); give(who, Still.HUSH.get(), ticks, 0); }
-            case ANCIENT -> give(who, MobEffects.LUCK, ticks, 1);
-            case MANA -> {
-                if (who instanceof ServerPlayer sp && net.minecraftforge.fml.ModList.get().isLoaded("irons_spellbooks"))
-                    com.aof.mysticalbees.compat.irons.IronsSpells.addMana(sp, TonicRules.MANA);
-            }
-            default -> {}
-        }
+        for (MobEffectInstance e : effects(t, ticks)) who.addEffect(e);
+        if (t == Tonic.MANA && who instanceof ServerPlayer sp && net.minecraftforge.fml.ModList.get().isLoaded("irons_spellbooks"))
+            com.aof.mysticalbees.compat.irons.IronsSpells.addMana(sp, TonicRules.MANA);
     }
-
-    private static void give(LivingEntity who, MobEffect e, int ticks, int amp) { who.addEffect(new MobEffectInstance(e, ticks, amp)); }
 
     /** A thrown tonic breaking at {@code at}: world tonics act on crops or the hive it hit, the rest on everyone nearby. */
     public static void splash(ServerLevel level, Tonic t, Vec3 where, BlockPos at, Entity thrower) {

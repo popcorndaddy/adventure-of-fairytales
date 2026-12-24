@@ -1,0 +1,34 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "mysticalbees:ember_comb"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "minecraft:blaze_powder",
+      "chance": 0.5
+    },
+    {
+      "item": "mysticalbees:ember_essence",
+      "chance": 0.2
+    },
+    {
+      "item": "mysticalbees:ember_honey",
+      "chance": 0.15
+    },
+    {
+      "item": "productivebees:wax"
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

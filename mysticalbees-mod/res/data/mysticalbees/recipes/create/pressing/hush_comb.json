@@ -1,0 +1,34 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "mysticalbees:hush_comb"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:sculk"
+    },
+    {
+      "item": "minecraft:sculk",
+      "chance": 0.5
+    },
+    {
+      "item": "mysticalbees:hush_pollen",
+      "chance": 0.35
+    },
+    {
+      "item": "minecraft:echo_shard",
+      "chance": 0.15
+    },
+    {
+      "item": "productivebees:wax"
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

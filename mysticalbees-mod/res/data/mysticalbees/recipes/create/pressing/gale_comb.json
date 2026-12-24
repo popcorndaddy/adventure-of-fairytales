@@ -1,0 +1,35 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "mysticalbees:gale_comb"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:feather",
+      "chance": 0.6
+    },
+    {
+      "item": "minecraft:feather",
+      "chance": 0.5
+    },
+    {
+      "item": "minecraft:phantom_membrane",
+      "chance": 0.05
+    },
+    {
+      "item": "mysticalbees:storm_pollen",
+      "chance": 0.25
+    },
+    {
+      "item": "productivebees:wax"
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

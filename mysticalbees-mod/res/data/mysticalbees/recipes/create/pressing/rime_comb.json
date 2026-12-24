@@ -1,0 +1,35 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "mysticalbees:rime_comb"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:snowball",
+      "count": 2
+    },
+    {
+      "item": "minecraft:snowball",
+      "chance": 0.5
+    },
+    {
+      "item": "minecraft:packed_ice",
+      "chance": 0.3
+    },
+    {
+      "item": "mysticalbees:rime_pollen",
+      "chance": 0.25
+    },
+    {
+      "item": "productivebees:wax"
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

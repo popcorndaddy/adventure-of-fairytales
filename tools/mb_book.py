@@ -62,6 +62,7 @@ cat("bees", "New Bees", "Every bee this mod adds and how to breed it.", 'product
 cat("combos", "Rare Combinations", "Bees kept together in the right way bring home things no bee makes alone.", MB + "mister", 6)
 cat("stormforged", "Stormforged", "Lightning gear built around Charge: armor, hammer, spear, staff and shield.", MB + "stormforged_chestplate", 7)
 cat("soulforged", "Soulforged", "Necromancy gear built around Souls: armor, scythe, staff, bow and shield.", MB + "soulforged_chestplate", 8)
+cat("still", "Nectar Still", "Brewing honey and essences into tonics for your crops, your hives and yourself.", MB + "nectar_still", 7)
 cat("decor", "Beeswax and Lights", "Building blocks made from wax, wax candles and the Moonpetal Lantern.", MB + "carved_beeswax", 9)
 cat("reference", "Reference", "Numbers, settings and the self-test command.", "minecraft:writable_book", 10)
 
@@ -895,6 +896,39 @@ entry("reference", "notes", "Beekeeper's Notes", MB + "field_notes", 2, [
     text("Pages from an old beekeeper's notebook turn up in dungeon and ruin chests, and the wandering trader sometimes sells "
          "one. Use a page to add it here.", "Beekeeper's Notes")] + [
     {**text(body, title), "advancement": f"mysticalbees:notes/{nid}"} for nid, title, body in NOTES])
+
+# ---- phase 7a: the Nectar Still and its tonics
+entry("still", "still", "Nectar Still", MB + "nectar_still", 0, [
+    spot(MB + "nectar_still", "The $(bold)Nectar Still$() brews honey and an essence into $(bold)tonics$(). It has no screen: you work "
+         "it by hand, or with hoppers and pipes.", "Nectar Still"),
+    craft("nectar_still"),
+    text("Right-click it with a $(item)Honey Bottle$() to pour the honey in; it holds four bottles' worth. Honey Buckets and piped "
+         "honey work too.$(br2)Then right-click it with an essence. With a bottle's worth of honey and one essence inside, it starts "
+         "to brew: the honey in the glass turns the tonic's colour and bubbles for about 20 seconds.", "Brewing"),
+    text("Each batch makes $(bold)3 tonics$(). Right-click with a $(item)Glass Bottle$() to take one out. The next batch starts once "
+         "all three are bottled.$(br2)Right-click with $(item)Gunpowder$() first to make the batch $(bold)Splash Tonics$(), which you "
+         "throw. Each batch uses one.$(br2)Sneak and right-click with an empty hand to take back the essence, gunpowder and "
+         "spare bottles.", "Bottling"),
+    text("A hopper or pipe can feed it from any side: honey bottles, essences, gunpowder and glass bottles all go where they belong. "
+         "Honey bottles leave their empty bottle inside.$(br2)A hopper underneath takes bottled tonics out, using the glass bottles "
+         "inside it.", "Hoppers"),
+])
+TONIC_PAGES = [
+    ("Inferium Essence", "Growth", "Thrown on crops: every crop within 2 blocks becomes $(bold)Thriving$() at once. Always a Splash Tonic."),
+    ("Honeybloom Essence", "the Hive", "Thrown on a Productive Bees hive: its bees work $(bold)twice as fast$() for 10 minutes. Always a Splash Tonic."),
+    ("Moon Pollen", "Calm", "Thrown on a hive: its bees are $(bold)content$() for 10 minutes, whatever is wrong, like a Calm Hive Upgrade. Always a Splash Tonic."),
+    ("Storm Essence", "the Storm", "Speed II and Haste for 3:00."),
+    ("Ember Essence", "Embers", "Fire Resistance and Strength for 3:00."),
+    ("Frost Essence", "Frost", "Resistance and $(bold)Frost Ward$() for 3:00. Frost Ward stops you freezing, even in powder snow."),
+    ("Mossbloom Essence", "Verdance", "Regeneration II for 1:00."),
+    ("Echo Pollen", "Echoes", "Night Vision and $(bold)Hush$() for 3:00. With Hush, your steps make no vibration, so sculk sensors and the Warden don't hear you walk."),
+    ("Ancient Nectar", "the Ancients", "Luck II for 5:00: better finds when fishing and brushing."),
+    ("Arcane Essence", "Mana", "Restores 200 mana. Needs Iron's Spells 'n Spellbooks."),
+]
+entry("still", "tonics", "Tonics", MB + "nectar_still", 1, [
+    text("What goes in decides the tonic. Splash Tonics thrown at players and mobs work like splash potions: the closer, the longer "
+         "the effect lasts.", "Tonics")] + [
+    text(f"$(bold){ess}$(br2)$()" + desc, f"Tonic of {name}") for ess, name, desc in TONIC_PAGES])
 
 entry("reference", "selftest", "Testing Everything", "minecraft:command_block", 1, [
     text("Operators can type $(bold)/mysticalbees selftest$() in a world with cheats on.$(br2)"

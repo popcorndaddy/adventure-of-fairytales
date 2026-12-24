@@ -1,0 +1,34 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "mysticalbees:cinder_comb"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:charcoal"
+    },
+    {
+      "item": "minecraft:charcoal",
+      "chance": 0.5
+    },
+    {
+      "item": "minecraft:magma_cream",
+      "chance": 0.2
+    },
+    {
+      "item": "mysticalbees:ember_pollen",
+      "chance": 0.25
+    },
+    {
+      "item": "productivebees:wax"
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}
