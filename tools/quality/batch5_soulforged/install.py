@@ -43,7 +43,14 @@ def with_display(m, **changes):
 # ---- Soulforged icons: 6-frame glow pulse, like Stormforged's
 for piece in ('helmet', 'chestplate', 'leggings', 'boots'):
     strip(extras.pulse(sf.PIECES[piece]), f'soulforged_{piece}', 3); flat(f'soulforged_{piece}')
-strip(extras.pulse(sf.PIECES['scythe3']), 'soul_scythe', 3); flat('soul_scythe', 'minecraft:item/handheld')
+strip(extras.pulse(sf.PIECES['scythe3']), 'soul_scythe', 3)
+# Held about as big as the Tempest Spear (owner, 24 Dec): handheld angles scaled up, the grip kept in the hand
+# (tools/quality/hud/held_view.py checks the first-person view)
+model('soul_scythe', {"parent": "minecraft:item/handheld", "textures": {"layer0": "mysticalbees:item/soul_scythe"}, "display": {
+    "thirdperson_righthand": {"rotation": [0, -90, 55], "translation": [0, 2.32, -11.8], "scale": [2.2, 2.2, 2.2]},
+    "thirdperson_lefthand": {"rotation": [0, 90, -55], "translation": [0, 2.32, -11.8], "scale": [2.2, 2.2, 2.2]},
+    "firstperson_righthand": {"rotation": [0, -90, 25], "translation": [-1.5, 5.5, 1.13], "scale": [1.15, 1.15, 1.15]},
+    "firstperson_lefthand": {"rotation": [0, 90, -25], "translation": [-1.5, 5.5, 1.13], "scale": [1.15, 1.15, 1.15]}}})
 # Wailing Bow: resting frame and three pulling frames, the vanilla bow's model setup
 sf.img(extras.bow_frame('bow')).save(TEX / 'wailing_bow.png')
 for i in range(3): sf.img(extras.bow_pull(i)).save(TEX / f'wailing_bow_pulling_{i}.png')
@@ -88,7 +95,10 @@ model('thunderstrike_hammer', with_display(staff3d.mc(storm3d.H, W, 128),
       gui={"rotation": [-13, 128, 65], "translation": [0.5, 0.5, 0], "scale": [0.62, 0.62, 0.62]}))
 model('tempest_spear', with_display(staff3d.mc(storm3d.SPEAR, W, 128),
       gui={"rotation": [-13, 128, 65], "translation": [0.5, -1.5, 0], "scale": [0.48, 0.48, 0.48]},
-      fixed={"translation": [0, 1.75, -0.75], "scale": [0.42, 0.42, 0.42]}))
+      fixed={"translation": [0, 1.75, -0.75], "scale": [0.42, 0.42, 0.42]},
+      # first person tilted and half size like a trident, so it no longer blocks the view (owner, 24 Dec)
+      firstperson_righthand={"rotation": [0, -90, 25], "translation": [1.13, 3.2, 1.13], "scale": [0.5, 0.5, 0.5]},
+      firstperson_lefthand={"rotation": [0, 90, -25], "translation": [1.13, 3.2, 1.13], "scale": [0.5, 0.5, 0.5]}))
 model('stormcaller_staff_body', staff3d.mc(storm3d.T, W, 128))
 model('stormcaller_staff_orb', staff3d.mc(storm3d.ORB, W, 128))
 model('stormcaller_staff', with_display({"parent": "minecraft:builtin/entity", "textures": {"particle": W}}))
