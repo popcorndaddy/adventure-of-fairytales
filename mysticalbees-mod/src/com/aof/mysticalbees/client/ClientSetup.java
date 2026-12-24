@@ -23,6 +23,8 @@ public final class ClientSetup {
         e.registerEntityRenderer(com.aof.mysticalbees.species.MBEntities.GHOST_BEE.get(), GhostBeeRenderer::new);
         e.registerEntityRenderer(com.aof.mysticalbees.species.MBEntities.TEMPEST_SPEAR.get(), TempestSpearRenderer::new);
         e.registerEntityRenderer(com.aof.mysticalbees.species.MBEntities.SOUL_WISP.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        e.registerEntityRenderer(com.aof.mysticalbees.still.Still.THROWN_TONIC.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+        e.registerBlockEntityRenderer(com.aof.mysticalbees.still.Still.STILL_BE.get(), NectarStillRenderer::new);
     }
 
     /** The look-alike bees' accessory models (EggModel). */
@@ -58,6 +60,11 @@ public final class ClientSetup {
         // layer 0 is the comb, layer 1 its flecks; layer 2 (the Thunder and Glow Combs' animated effect) keeps its own colours
         com.aof.mysticalbees.species.SpeciesItems.COMB_TINTS.forEach((item, c) ->
                 e.register((stack, tint) -> tint == 0 ? c[0] : tint == 1 ? c[1] : -1, item.get()));
+        // tonics: layer 1 is the liquid, in the tonic's colour, as vanilla tints potions
+        e.register((stack, tint) -> {
+            var t = com.aof.mysticalbees.still.TonicItem.tonic(stack);
+            return tint == 1 && t != null ? t.colour : -1;
+        }, com.aof.mysticalbees.still.Still.TONIC.get(), com.aof.mysticalbees.still.Still.SPLASH_TONIC.get());
     }
 
     public static void init(FMLClientSetupEvent e) {

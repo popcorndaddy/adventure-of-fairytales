@@ -73,7 +73,7 @@ public final class HiveSurvey {
         }
         return new Look(near, blockNear(level, hive, Relations.MOONPETAL_RANGE, SpeciesItems.MOONPETAL.get()),
                 JobRules.night(level.getDayTime()) && HiveMarks.moonHiveWithin(level, hive, JobRules.MOON_CALM_RANGE),
-                thunder, calmUpgrade(level, hive), now);
+                thunder, calmUpgrade(level, hive) || com.aof.mysticalbees.still.TonicMarks.calm(level, hive), now);
     }
 
     /**
