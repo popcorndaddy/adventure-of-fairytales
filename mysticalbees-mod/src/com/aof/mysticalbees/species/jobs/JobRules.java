@@ -103,6 +103,11 @@ public final class JobRules {
     /** From this biome temperature on it is hot (deserts, badlands, savannas, the Nether). */
     public static final float HOT_FROM = 1.5F;
 
+    /** Serene Seasons (phase 7a): winter ({@code shift} -1) makes a place a step colder, summer (+1) a step warmer. */
+    public static Band seasonal(Band b, int shift) {
+        return Band.values()[Math.max(0, Math.min(Band.values().length - 1, b.ordinal() + shift))];
+    }
+
     public static Band band(float temperature, int y) {
         if (y >= MOUNTAIN_Y || temperature < COLD_BELOW) return Band.COLD;
         if (temperature >= HOT_FROM) return Band.HOT;

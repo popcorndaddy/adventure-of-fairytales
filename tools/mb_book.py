@@ -454,6 +454,9 @@ entry("bees", "climate", "Climate", "minecraft:snowball", 5, [
     text("Look at a bee with Jade to see whether it's comfortable and, if not, why."
          "$(li)Cold: Rime, Frost, Gale, Thunder and Moon Bees$(li)Mild: Meadow, Bloom, Glow and Echo Bees"
          "$(li)Hot: Cinder and Ember Bees$(li)Anywhere: Grave Bees, which are undead", "Which Bee Likes What"),
+    text("With $(bold)Serene Seasons$() installed, the season changes the climate too. In winter every place counts as one step "
+         "colder, and in summer one step warmer.$(br2)So in winter mild bees in a mild biome are uneasy, while cold bees there "
+         "are at home. Bees out of their climate only slow down; they never stop.", "Seasons"),
 ])
 entry("bees", "bloom", "Bloom Bee", MB + "bloom_bee_spawn_egg", 6, [
     bee_page("bloom_bee", "Bloom Bee", "A calm wild bee from flower forests. Any flower is its flower. It works during the day."),
