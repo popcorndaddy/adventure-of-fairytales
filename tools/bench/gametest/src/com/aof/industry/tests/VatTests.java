@@ -78,6 +78,18 @@ public class VatTests {
         });
     }
 
+    /** Owner, 24 Dec: throw in everything a potion needs at once and it works out the order (wart before the carrot). */
+    @InGame(ticks = 900, batch = "vat3b")
+    public static void itWorksOutTheOrder(GameTestHelper h) {
+        use(h, new ItemStack(Items.WATER_BUCKET));
+        use(h, new ItemStack(Items.GOLDEN_CARROT)); use(h, new ItemStack(Items.BLAZE_POWDER)); use(h, new ItemStack(Items.NETHER_WART));
+        h.runAfterDelay(860, () -> {
+            ItemStack got = use(h, new ItemStack(Items.GLASS_BOTTLE)).getMainHandItem();
+            is(got.is(Items.POTION) && PotionUtils.getPotion(got) == Potions.NIGHT_VISION, "night vision, not mundane: " + PotionUtils.getPotion(got));
+            h.succeed();
+        });
+    }
+
     @InGame(ticks = 460, batch = "vat4")
     public static void moreBottlesNeedMoreIngredients(GameTestHelper h) {
         for (int i = 0; i < 3; i++) use(h, new ItemStack(Items.WATER_BUCKET));      // nine bottles: three brews

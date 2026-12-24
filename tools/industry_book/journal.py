@@ -172,7 +172,8 @@ CATEGORIES["machines"] = ("Machines", "Smelting, pressing, alloying and the upgr
              f"potions, meals or liquid.$(br2)Recipes that need heat need a heat source under it, such as a lit campfire.",
              "Use"),
         text(f"$(li)Create's mixing recipes$(li)Farmer's Delight's cooking pot recipes$(li)Potions: a bucket of water makes 3 "
-             f"bottles; one blaze powder lasts 20 brews$(li)Dyeing, in water", "Recipes"),
+             f"bottles; one blaze powder lasts 20 brews. Put in every ingredient at once and the vat brews them in the right "
+             f"order.$(li)Dyeing, in water", "Recipes"),
         craft("mixing_vat"),
     ]),
     ("reclaimer", "Reclaimer", "reclaimer", [
@@ -477,7 +478,7 @@ JEI = {
     "assembler": "Crafts from the storage touching it, up to 16 blocks away, making the parts it needs. Choose a recipe with JEI's + button.\n\nAlso uses idle machines within 24 blocks. Never uses enchanted, damaged or named items.",
     "storage_bridge": "Carries an Assembler's storage connection across a gap. Holds nothing itself.",
     "reclaimer": "Takes tools, weapons and armor apart, returning about three quarters of their materials, less when worn. Enchantments return as experience.",
-    "mixing_vat": "Mixes, cooks, brews and dyes at the cost of the machine each recipe comes from: Create mixing, Farmer's Delight cooking, potions and dyeing. Recipes that need heat need a heat source under it.",
+    "mixing_vat": "Mixes, cooks, brews and dyes at the cost of the machine each recipe comes from: Create mixing, Farmer's Delight cooking, potions and dyeing. Put in every ingredient of a potion at once and it brews them in the right order. Recipes that need heat need a heat source under it.",
     "molten": "Made by melting in a Tinkers' Construct smeltery. Casts into ingots, plates and tool parts.",
     "budding_resonance": "Found in Resonance pockets underground, 1 to 4 per pocket. Grows Resonance crystals and never wears out.",
     "resonance_compass": "Points to the nearest Budding Resonance within 6 chunks.",

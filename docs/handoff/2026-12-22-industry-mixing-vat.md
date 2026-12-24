@@ -328,3 +328,7 @@ The owner tested a build in game and sent a list. Fixed on `claude/project-threa
   showing crystals through stone, the Quarry's hidden store.
 - **Not reproduced:** the Assembler's craft animation (code shows 4 s first craft, 1 s repeats; check on the new build). Mixing Vat
   potions: waiting for the owner to say how he pictured them. Mystical Bees items went to the Bees task.
+- **24 Dec 01:55, Mixing Vat potions (owner: throwing blaze powder, nether wart and a golden carrot in at once gave a Mundane
+  Potion):** `findBrew` now plans the order (`firstStep`/`search`: every order of the different ingredients, most brews first, then
+  not ending on Mundane/Thick/Water, then keeping Blaze Powder as fuel; Blaze Powder is only an ingredient when more is there than
+  the fire needs). Dropping things into a dry pot knocks on the iron instead of splashing. Gametest `itWorksOutTheOrder`.
