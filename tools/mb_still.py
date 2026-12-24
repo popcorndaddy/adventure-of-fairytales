@@ -71,6 +71,8 @@ def lang():
     names = {"growth": "Growth", "hive": "the Hive", "calm": "Calm", "storm": "the Storm", "ember": "Embers", "frost": "Frost",
              "verdant": "Verdance", "echo": "Echoes", "ancient": "the Ancients", "mana": "Mana"}
     d["block.mysticalbees.nectar_still"] = "Nectar Still"
+    d["item.mysticalbees.tonic"] = "Tonic"
+    d["item.mysticalbees.splash_tonic"] = "Splash Tonic"
     d["item.mysticalbees.tonic.empty"] = "Tonic"
     d["item.mysticalbees.splash_tonic.empty"] = "Splash Tonic"
     for t in TONICS:

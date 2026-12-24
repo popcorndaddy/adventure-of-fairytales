@@ -23,7 +23,7 @@ Branch `claude/project-thread-874y6f`. Scope: `docs/superpowers/specs/2026-12-23
 - Field Guide: new Nectar Still category (still, tonics) and Reference > Other Mods; climate page has Seasons.
 - Self-test: step "Phase 7a: the Nectar Still and its tonics".
 
-## Art (waiting on Colten's approval when written)
+## Art (approved by Colten 24 Dec, written)
 `tools/quality/batch7/`: `still_art.py --write` (textures, model, blockstate, item model), `tonic_art.py --write`,
 `effect_art.py --write`, `fd_food_art.py --write`; then `python3 tools/mb_still.py` writes the tonic item models. FD food
 item models: plain `item/generated`.
