@@ -45,13 +45,14 @@ for piece in ('helmet', 'chestplate', 'leggings', 'boots'):
     strip(extras.pulse(sf.PIECES[piece]), f'soulforged_{piece}', 3); flat(f'soulforged_{piece}')
 strip(extras.pulse(sf.PIECES['scythe3']), 'soul_scythe', 3)
 # Held about as big as the Tempest Spear (owner, 24 Dec): handheld angles scaled up, the grip kept in the hand;
-# in first person the shaft stands up and the blade points left in front of you (owner, 24 Dec)
+# in first person held big and nearly upright on the right, blade across the top pointing left, leaning very
+# slightly forward, matching the owner's reference picture (24 Dec)
 # (tools/quality/hud/held_view.py checks the first-person view)
 model('soul_scythe', {"parent": "minecraft:item/handheld", "textures": {"layer0": "mysticalbees:item/soul_scythe"}, "display": {
     "thirdperson_righthand": {"rotation": [0, -90, 55], "translation": [0, 2.32, -11.8], "scale": [2.2, 2.2, 2.2]},
     "thirdperson_lefthand": {"rotation": [0, 90, -55], "translation": [0, 2.32, -11.8], "scale": [2.2, 2.2, 2.2]},
-    "firstperson_righthand": {"rotation": [0, -20, -30], "translation": [0, 1, -2], "scale": [1.15, 1.15, 1.15]},
-    "firstperson_lefthand": {"rotation": [0, 20, 30], "translation": [0, 1, -2], "scale": [1.15, 1.15, 1.15]}}})
+    "firstperson_righthand": {"rotation": [5, -15, -28], "translation": [2, 8, -2], "scale": [1.6, 1.6, 1.6]},
+    "firstperson_lefthand": {"rotation": [5, 15, 28], "translation": [2, 8, -2], "scale": [1.6, 1.6, 1.6]}}})
 # Wailing Bow: resting frame and three pulling frames, the vanilla bow's model setup
 sf.img(extras.bow_frame('bow')).save(TEX / 'wailing_bow.png')
 for i in range(3): sf.img(extras.bow_pull(i)).save(TEX / f'wailing_bow_pulling_{i}.png')
