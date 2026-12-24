@@ -40,25 +40,28 @@ HAM = [
     ".....sAAAAAA....",
     "................",
 ]
-CAKE_PAL = {"o": "#5a3008", "h": "#f4a71e", "H": "#ffd35a", "d": "#c2700f", "a": "#fff1c9", "A": "#e8cf98",
-            "c": "#e9b45a", "C": "#c98d38", "s": "#9a6022", "W": "#ffe9a0", "w": "#d6a03a"}
+# Honey Cake Slice, second try (owner, 24 Dec: "i cant really even tell what the second one is"): Farmer's Delight's
+# cake slice read (a wedge, frosting on top running down the front, sponge below, one topping), in our colours: white
+# frosting with honey poured over it, golden sponge with a cream layer, and a little honeycomb on top for the cherry.
+CAKE_PAL = {"W": "#fffaf0", "w": "#efe2c8", "v": "#cbb894", "h": "#f6a81f", "H": "#ffd45c", "d": "#c2700f",
+            "c": "#e0a44c", "C": "#bf7d2e", "s": "#8c4f1a", "o": "#5a2d0c", "y": "#f6e3b0", "k": "#ffcf3f", "K": "#d98a12"}
 CAKE = [
     "................",
     "................",
-    "...........ww...",
-    "..........wWWw..",
-    ".........ohwwho.",
-    "........ohHhhhdo",
-    ".......ohHhhhhdo",
-    "......ohhhhhdhdo",
-    ".....oaahaaaadao",
-    "....occcccccdcco",
-    "...oaAaaaAaaaaAo",
-    "...occcCccccCcco",
-    "...oCCCsCCCCsCo.",
-    "...osssssssso...",
-    "....ooooooo.....",
-    "................",
+    "..........kK....",
+    ".........kKKk...",
+    "........WWkkWv..",
+    ".......WWHhWWwv.",
+    "......WWhHhWwvc.",
+    ".....WWWWhWwvcCo",
+    "....WhWWWwwvcCCo",
+    "...whHdwhvccCCso",
+    "...chdcchcCCCsso",
+    "...yyhyyyyyyysso",
+    "...cCcCCCCCCsso.",
+    "...cCCCCCCCsso..",
+    "...sssssssso....",
+    "...oooooooo.....",
 ]
 
 if __name__ == "__main__":

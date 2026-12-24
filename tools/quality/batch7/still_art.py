@@ -1,12 +1,15 @@
-"""The Nectar Still block (phase 7a): a copper pot on a little brick hearth, a glass head on top where the brew shows
-(drawn by NectarStillRenderer), and a copper swan neck out to a spout at the front. Magic-workshop, not machinery.
+"""The Nectar Still block (phase 7a), second design (owner, 24 Dec: the glass wasn't framed all the way round and the
+first design was bland). Redrawn from scratch.
 
-Research: vanilla copper block and cut copper (palette and the way plates are shaded), bricks, glass, the brewing stand
-and the cauldron (an open pot read at a glance). Each texture is painted in block space: the model uses automatic UVs,
-so a face shows the part of its texture under where it sits in the block.
+A brick hearth with an arched fire mouth (Farmer's Delight's stove and the vanilla furnace for how a lit opening reads),
+a riveted copper pot with a brass bee plate, a glass head framed on every edge and corner in copper (the brew shows
+inside, drawn by NectarStillRenderer), a copper cap, and a swan neck that runs out over the front and down into a small
+receiving flask on the hearth. Copper as vanilla shades it with a little verdigris; honey wax dripped down the pot.
 
-    python3 tools/quality/batch7/still_art.py            # preview (textures and a 3D view)
-    python3 tools/quality/batch7/still_art.py --write    # textures, model and blockstate into the mod, after approval
+Painted in block space: the model uses automatic UVs, so a face shows the part of its texture under where it sits.
+
+    python3 tools/quality/batch7/still_art.py            # preview textures (then still_view.py for 3D)
+    python3 tools/quality/batch7/still_art.py --write    # textures, model, blockstate, item model, after approval
 """
 from __future__ import annotations
 
@@ -15,57 +18,73 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from pix import draw  # noqa: E402
+from pix import draw, strip  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 RES = ROOT / "mysticalbees-mod/res/assets/mysticalbees"
 
-# copper as vanilla shades it, a touch of verdigris where it has aged, honey wax where the brew has dripped
-COP = {"k": "#5a2c20", "D": "#7f3f2b", "d": "#9a5038", "m": "#b26247", "M": "#c87456", "l": "#d67b5b", "L": "#e3826c",
-       "H": "#f3a789", "p": "#3f8a74", "P": "#69bba0", "y": "#f7c94a", "Y": "#d9952a", "r": "#8a3a24"}
-BRICK = {"g": "#4a3a36", "G": "#5c4943", "b": "#7a3f30", "B": "#8f4c3a", "c": "#a45a45", "C": "#b86c54", "e": "#c97b60",
-         "f": "#ffb347", "F": "#ffe08a", "o": "#e2611b", "O": "#9c2f12", "x": "#2a1d1a"}
-GLASS = {"k": "#5a2c20", "d": "#9a5038", "M": "#c87456", "L": "#e3826c", "H": "#f3a789",
-         "w": "#e9f7f6", "a": "#b9dde2", "s": "#8bc1cd", "t": "#6e9ea8"}
+COP = {"k": "#4f261b", "D": "#7a3b28", "d": "#99503a", "m": "#b26247", "M": "#c87456", "l": "#d67b5b", "L": "#e88b70",
+       "H": "#f6b096", "p": "#3d8670", "P": "#6bbfa3", "y": "#f7c94a", "Y": "#d9952a", "u": "#a6621c",
+       "b": "#e8c050", "B": "#b98a2a", "n": "#7a5414", "w": "#fff0b8", "x": "#2b1a10"}
+BRICK = {"g": "#3b2c28", "G": "#4c3a34", "b": "#6e382b", "B": "#844434", "c": "#9c5440", "C": "#b0644d", "e": "#c4765c",
+         "s": "#5a5552", "S": "#77716d", "T": "#938c87", "x": "#1c1210", "r": "#5a1d0c", "o": "#c2410f", "O": "#ef7a1d",
+         "f": "#ffb43c", "F": "#ffe48a"}
+GLASS = {"w": "#f0fbfa", "a": "#c6e6e9", "s": "#93c4cf", "t": "#6f9fa9"}
 
-# the pot: riveted copper plates, a seam down the middle, aged at the rivets, honey dripped down from the rim
 POT = [
-    "LLLLLLLHLLLLLLLL",
-    "lMMMMMMlMMMMMMMl",
-    "lMMMlMMlMMMMlMMd",
-    "dmmmmmmdmmmmmmmd",
-    "kDkDkDkDkDkDkDkk",
-    "HLyLLLLHLLLLLLLl",
-    "lMyMMMMlMMHMMMMd",
-    "lMYMlMMlMMMMMMMd",
-    "LHMMMMMlMLMMMMMd",
-    "lMMMMMMlMMMMMMmd",
-    "lMMMMlMlMMMMMmmd",
-    "lMMMMMMdMMMMmmmd",
-    "dHkDmPmdmmmkPDmd",
-    "dmpmmmmdmmmmpmmD",
-    "DmmmmmmDmmmmmmmD",
-    "kDDDDDDkDDDDDDDk",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "kLLLHLLLLLLHLLLk",
+    "kdddLdddddLddddk",
+    "lMyMMMlMMMMMlMMd",
+    "lMyMMlMMMMHMMMmd",
+    "LMYMMMMMlMMMMmmd",
+    "kdpdLdddddLddpdk",
+    "kDDDDDDDDDDDDDDk",
+    "................",
+    "................",
+    "................",
+    "................",
+]
+POT_FRONT = [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "kLLLHLLLLLLHLLLk",
+    "kdddLdddddLddddk",
+    "lMyMMMnBbBnMMMmd",
+    "lMyMMnbwbbBnMMmd",
+    "LMYMMMnBBBnMMmmd",
+    "kdpdLdddddLddpdk",
+    "kDDDDDDDDDDDDDDk",
+    "................",
+    "................",
+    "................",
+    "................",
 ]
 POT_TOP = [
-    "kDDDDDDDDDDDDDDk",
-    "DLLLLLLLLLLLLLLD",
-    "DLMMMMMMMMMMMMlD",
-    "DLMddddddddddmlD",
-    "DLMdkkkkkkkkdmlD",
-    "DLMdk......kdmlD",
-    "DLMdk......kdmlD",
-    "DLMdk......kdmlD",
-    "DLMdk......kdmlD",
-    "DLMdk......kdmlD",
-    "DLMdk......kdmlD",
-    "DLMdkkkkkkkkdmlD",
-    "DLMddddddddddmlD",
-    "DlmmmmmmmmmmmmmD",
-    "DmmmmmmmmmmmmmmD",
-    "kDDDDDDDDDDDDDDk",
+    "................",
+    "................",
+    "................",
+    "...kDDDDDDDDDk..",
+    "...DLLLLLLLLLD..",
+    "...DLMMMMMMMlD..",
+    "...DLMdddddmlD..",
+    "...DLMdkkkdmlD..",
+    "...DLMdkkkdmlD..",
+    "...DLMdkkkdmlD..",
+    "...DLMdddddmlD..",
+    "...DlmmmmmmmmD..",
+    "...kDDDDDDDDDk..",
+    "................",
+    "................",
+    "................",
 ]
-# the hearth: small dark-fired bricks, and on the front a fire mouth with embers
 HEARTH = [
     "gGGGGGGgGGGGGGGg",
     "GeCCCcBGeCCCCcBG",
@@ -79,67 +98,54 @@ HEARTH = [
     "GeCCCcBGeCCCCcBG",
     "GCccccbGCcccccbG",
     "gbbbbbbgbbbbbbbg",
-    "GGGgGGGGGGGgGGGG",
+    "STTTTTTSTTTTTTTS",
     "cBGeCCCCcBGeCCCC",
     "cbGCccccbbGCcccc",
-    "bbgbbbbbbbgbbbbb",
-]
-HEARTH_FRONT = [
-    "gGGGGGGgGGGGGGGg",
-    "GeCCCcBGeCCCCcBG",
-    "GCccccbGCcccccbG",
-    "gbbbbbbgbbbbbbbg",
-    "GGGgGGGGGGGgGGGG",
-    "cBGeCCCCcBGeCCCC",
-    "cbGCccccbbGCcccc",
-    "bbgbbbbbbbgbbbbb",
-    "GGGGGGGgGGGGGGGg",
-    "GeCCCcBGeCCCCcBG",
-    "GCccccbGCcccccbG",
-    "gbbbbbbgbbbbbbbg",
-    "GGGGGGGgGGGGGGGG",
-    "cBGeCxxxxxxeCCCC",
-    "cbGCxOoOOoxCcccc",
-    "bbgbxofFFoxbbbbb",
+    "gsssssssssssssss",
 ]
 HEARTH_TOP = [
-    "gGGGGGGgGGGGGGGg",
-    "GeCCCcBGeCCCCcBG",
-    "GCccccbGCcccccbG",
-    "gbbbbbbgbbbbbbbg",
-    "GGGgGGGGGGGgGGGG",
-    "cBGeCCCCcBGeCCCC",
-    "cbGCccccbbGCcccc",
-    "bbgbbbbbbbgbbbbb",
-    "GGGGGGGgGGGGGGGg",
-    "GeCCCcBGeCCCCcBG",
-    "GCccccbGCcccccbG",
-    "gbbbbbbgbbbbbbbg",
-    "GGGgGGGGGGGgGGGG",
-    "cBGeCCCCcBGeCCCC",
-    "cbGCccccbbGCcccc",
-    "bbgbbbbbbbgbbbbb",
+    "STTTTTTTTTTTTTTS",
+    "TSSSSSSSSSSSSSST",
+    "TSsssssssssssSST",
+    "TSsGGGGGGGGGGsST",
+    "TSsGGGGGGGGGGsST",
+    "TSsGGGGGGGGGGsST",
+    "TSsGGGGGGGGGGsST",
+    "TSsGGGGGGGGGGsST",
+    "TSsGGGGGGGGGGsST",
+    "TSsGGGGGGGGGGsST",
+    "TSsGGGGGGGGGGsST",
+    "TSsGGGGGGGGGGsST",
+    "TSsGGGGGGGGGGsST",
+    "TSsssssssssssSST",
+    "TSSSSSSSSSSSSSST",
+    "STTTTTTTTTTTTTTS",
 ]
-# the glass head: clear glass with a pale glint, held in a copper frame (bands top and bottom, posts at the corners)
-GLASS_HEAD = [
-    "................",
-    "kddkddddddddkddk",
-    "dL.dLw......d.Md",
-    "dL.dwa......d.Md",
-    "dL.dL......sd.Md",
-    "dL.dL.....std.Md",
-    "kddkddddddddkddk",
-    "................",
-    "................",
-    "................",
-    "................",
-    "................",
-    "................",
-    "................",
-    "................",
-    "................",
+# the fire mouth, four frames for a soft flicker (an arch of stone, embers at the back, flames licking up)
+FIRE = [
+    ["STTTTSSSSSSTTTTS", "cBGeSxxxxxxSCCCC", "cbGSxrOfOorxSccc", "gsssxoFfFfoxssss"],
+    ["STTTTSSSSSSTTTTS", "cBGeSxxxrxxSCCCC", "cbGSxrofOOrxSccc", "gsssxoffFFoxssss"],
+    ["STTTTSSSSSSTTTTS", "cBGeSxxxxxxSCCCC", "cbGSxroOfOrxSccc", "gsssxOfFfFoxssss"],
+    ["STTTTSSSSSSTTTTS", "cBGeSxrxxxxSCCCC", "cbGSxrOOforxSccc", "gsssxoFFffOxssss"],
 ]
-# plain worn copper for the lid, the swan neck and the spout
+GLASS_TEX = [
+    "................",
+    "a...............",
+    ".....w..........",
+    "....wa..........",
+    "....a.........s.",
+    ".............st.",
+    "................",
+    "..........a.....",
+    "................",
+    "...s............",
+    "................",
+    "................",
+    "........w.......",
+    ".......wa.......",
+    "................",
+    "............t...",
+]
 COPPER = [
     "HLLLLLLHLLLLLLLl",
     "LMMMMlMMMMMMlMMd",
@@ -158,10 +164,38 @@ COPPER = [
     "dmmmmmmmmmmmmmmD",
     "DDDDDDDDDDDDDDDk",
 ]
+# the receiving flask: vanilla's glass shades, half full of honey
+FLASK_PAL = {"H": "#d4e5f7", "L": "#b3cfec", "M": "#8badd0", "D": "#5d8fc2", "h": "#ffd32d", "o": "#ff9116", "r": "#d76f18", "R": "#ba5f1b"}
+FLASK = [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    ".......LM.......",
+    "......HLMD......",
+    "......LhoD......",
+    "......Lhor......",
+    "......MorR......",
+    "......DDDD......",
+    "................",
+    "................",
+]
 
-TEXTURES = {"nectar_still_pot": (POT, COP), "nectar_still_pot_top": (POT_TOP, COP), "nectar_still_hearth": (HEARTH, BRICK),
-            "nectar_still_hearth_front": (HEARTH_FRONT, BRICK), "nectar_still_hearth_top": (HEARTH_TOP, BRICK),
-            "nectar_still_glass": (GLASS_HEAD, GLASS), "nectar_still_copper": (COPPER, COP)}
+TEXTURES = {"nectar_still_pot": (POT, COP), "nectar_still_pot_front": (POT_FRONT, COP), "nectar_still_pot_top": (POT_TOP, COP),
+            "nectar_still_hearth": (HEARTH, BRICK), "nectar_still_hearth_top": (HEARTH_TOP, BRICK),
+            "nectar_still_glass": (GLASS_TEX, GLASS), "nectar_still_copper": (COPPER, COP), "nectar_still_flask": (FLASK, FLASK_PAL)}
+
+
+def fire_frames():
+    frames = []
+    for f in FIRE:
+        rows = HEARTH[:12] + f
+        frames.append(draw(rows, BRICK))
+    return frames
 
 
 def el(frm, to, faces, name=None):
@@ -171,21 +205,33 @@ def el(frm, to, faces, name=None):
 
 
 def model():
-    side4 = lambda t: {"north": t, "south": t, "east": t, "west": t}
-    hearth = el([2, 0, 2], [14, 3, 14], {**side4("hearth"), "north": "hearth_front", "up": "hearth_top", "down": "hearth_top"}, "hearth")
-    pot = el([3, 3, 3], [13, 10, 13], {**side4("pot"), "up": "pot_top"}, "pot")
-    band = el([2.5, 7, 2.5], [13.5, 8, 13.5], {**side4("copper"), "up": "copper", "down": "copper"}, "band")
-    glass = el([4, 10, 4], [12, 15, 12], {**side4("glass")}, "glass head")
-    lid = el([5, 15, 5], [11, 16, 11], {**side4("copper"), "up": "copper", "down": "copper"}, "lid")
-    knob = el([7, 16, 7], [9, 16.5, 9], {**side4("copper"), "up": "copper"}, "knob")
-    neck = el([7, 13, 1.5], [9, 14.5, 4], {"east": "copper", "west": "copper", "up": "copper", "down": "copper", "north": "copper"}, "swan neck")
-    spout = el([7, 10.5, 1.5], [9, 13, 3], {"east": "copper", "west": "copper", "north": "copper", "south": "copper", "down": "copper"}, "spout")
-    lip = el([6.5, 10, 1], [9.5, 10.5, 3.5], {"east": "copper", "west": "copper", "north": "copper", "south": "copper", "down": "copper", "up": "copper"}, "spout lip")
+    all6 = lambda t: {k: t for k in ("north", "south", "east", "west", "up", "down")}
+    side4 = lambda t: {k: t for k in ("north", "south", "east", "west")}
+    els = [
+        el([0.5, 0, 0.5], [15.5, 4, 15.5], {**side4("hearth"), "north": "hearth_front", "up": "hearth_top", "down": "hearth_top"}, "hearth"),
+        el([4, 4, 4], [12, 5, 12], side4("pot"), "pot foot"),
+        el([3, 5, 3], [13, 10, 13], {**side4("pot"), "north": "pot_front", "up": "pot_top", "down": "pot_top"}, "pot"),
+        el([4, 10, 4], [12, 11, 12], {**side4("pot"), "up": "pot_top"}, "pot shoulder"),
+        el([4.5, 11, 4.5], [11.5, 11.75, 11.5], all6("copper"), "glass collar"),
+        el([4.75, 11.75, 4.75], [11.25, 15, 11.25], {**side4("glass"), "up": "glass"}, "glass head"),
+    ]
+    for x, z in ((4.25, 4.25), (10.75, 4.25), (4.25, 10.75), (10.75, 10.75)):
+        els.append(el([x, 11.75, z], [x + 1, 15, z + 1], all6("copper"), "glass rib"))
+    els += [
+        el([4.25, 15, 4.25], [11.75, 15.5, 5.25], all6("copper"), "top frame north"),
+        el([4.25, 15, 10.75], [11.75, 15.5, 11.75], all6("copper"), "top frame south"),
+        el([4.25, 15, 5.25], [5.25, 15.5, 10.75], all6("copper"), "top frame west"),
+        el([10.75, 15, 5.25], [11.75, 15.5, 10.75], all6("copper"), "top frame east"),
+        el([6, 15.5, 6], [10, 16, 10], all6("copper"), "cap"),
+        el([7.25, 14, 1.5], [8.75, 15.25, 4.25], all6("copper"), "swan neck"),
+        el([7.25, 8, 1.5], [8.75, 14, 2.75], all6("copper"), "down pipe"),
+        el([6.5, 4, 0.75], [9.5, 7, 3.75], {**side4("flask"), "up": "flask"}, "flask"),
+        el([7.5, 7, 1.75], [8.5, 8, 2.75], side4("flask"), "flask neck"),
+    ]
     tex = {"particle": "mysticalbees:block/nectar_still_pot"}
-    for k in ("pot", "pot_top", "hearth", "hearth_front", "hearth_top", "glass", "copper"):
+    for k in ("pot", "pot_front", "pot_top", "hearth", "hearth_front", "hearth_top", "glass", "copper", "flask"):
         tex[k] = f"mysticalbees:block/nectar_still_{k}"
-    return {"parent": "minecraft:block/block", "render_type": "minecraft:translucent", "textures": tex,
-            "elements": [hearth, pot, band, glass, lid, knob, neck, spout, lip]}
+    return {"parent": "minecraft:block/block", "render_type": "minecraft:translucent", "textures": tex, "elements": els}
 
 
 def blockstate():
@@ -195,15 +241,20 @@ def blockstate():
 
 if __name__ == "__main__":
     imgs = {n: draw(g, p) for n, (g, p) in TEXTURES.items()}
+    frames = fire_frames()
     if "--write" in sys.argv:
-        for n, im in imgs.items(): im.save(RES / "textures/block" / f"{n}.png")
+        out = RES / "textures/block"
+        for n, im in imgs.items(): im.save(out / f"{n}.png")
+        strip(frames).save(out / "nectar_still_hearth_front.png")
+        (out / "nectar_still_hearth_front.png.mcmeta").write_text(json.dumps({"animation": {"frametime": 4, "interpolate": False}}) + "\n")
         (RES / "models/block/nectar_still.json").write_text(json.dumps(model(), indent=1) + "\n")
         (RES / "blockstates/nectar_still.json").write_text(json.dumps(blockstate(), indent=1) + "\n")
         (RES / "models/item/nectar_still.json").write_text(json.dumps({"parent": "mysticalbees:block/nectar_still"}, indent=1) + "\n")
         print("written")
     else:
-        from PIL import Image
         Path("/tmp/still_tex").mkdir(exist_ok=True)
+        for f in Path("/tmp/still_tex").glob("*.png"): f.unlink()
         for n, im in imgs.items(): im.save(f"/tmp/still_tex/{n}.png")
+        frames[0].save("/tmp/still_tex/nectar_still_hearth_front.png")
         Path("/tmp/still_tex/model.json").write_text(json.dumps(model()))
         print("/tmp/still_tex")

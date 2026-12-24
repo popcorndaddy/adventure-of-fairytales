@@ -14,7 +14,7 @@ def parts(model, texdir, liquid):
     for e in model["elements"]:
         (x0, y0, z0), (x1, y1, z1) = e["from"], e["to"]
         f = {}
-        for face, key in (("front", "north"), ("side", "east"), ("up", "up"), ("down", "down")):
+        for face, key in (("front", "north"), ("side", "east"), ("up", "up")):
             if key not in e["faces"]: continue
             t = texs[e["faces"][key]["texture"][1:]]
             uv = {"north": (16 - x1, 16 - y1, 16 - x0, 16 - y0), "east": (16 - z1, 16 - y1, 16 - z0, 16 - y0),
@@ -23,8 +23,8 @@ def parts(model, texdir, liquid):
         out.append(((x0, y0, 16 - z1), (x1, y1, 16 - z0), {k: (t, tuple(int(round(u * K)) for u in uv)) for k, (t, uv) in f.items()}, None))
     if liquid:
         col = Image.new("RGBA", (64, 64), liquid + (220,))
-        top = 10.2 + 4.4 * 0.7
-        out.insert(0, ((4.5, 10.2, 4.5), (11.5, top, 11.5), {k: (col, (0, 0, 28, 16)) for k in ("front", "side", "up")}, None))
+        top = 11.75 + 3.2 * 0.7
+        out.insert(0, ((4.9, 11.75, 4.9), (11.1, top, 11.1), {k: (col, (0, 0, 28, 16)) for k in ("front", "side", "up")}, None))
     return out
 
 if __name__ == "__main__":
