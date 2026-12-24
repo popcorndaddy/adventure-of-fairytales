@@ -22,7 +22,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Mined items go to a Rune Core whose range covers a pillar, or else into a container touching the controller.$(br2)The Ignore List throws items away: type an item ID, a #tag or an @mod, or drop an item in its box. It starts with stone, cobblestone, dirt and tuff.",
+   "text": "Mined items go to a Rune Core whose range covers a pillar, or else into a container touching the controller. With neither, the Quarry won't start.$(br2)The Ignore List throws items away: type an item ID, a #tag or an @mod, or drop an item in its box. It starts with stone, cobblestone, dirt and tuff.",
    "title": "Items"
   },
   {

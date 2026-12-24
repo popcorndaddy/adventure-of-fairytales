@@ -421,7 +421,8 @@ CATEGORIES["quarry"] = ("Arcane Quarry", "Mining an area automatically, and stor
              f"blocks and stops at 1 durability; a Mending pickaxe repairs itself from the experience the Quarry collects."
              f"$(br2)Each block costs 2 Resonance from Cells within 8 blocks. Speed Upgrades add pickaxes; Efficiency Upgrades "
              f"lower the cost.", "Running"),
-        text(f"Mined items go to a Rune Core whose range covers a pillar, or else into a container touching the controller.$(br2)"
+        text(f"Mined items go to a Rune Core whose range covers a pillar, or else into a container touching the controller. With "
+             f"neither, the Quarry won't start.$(br2)"
              f"The Ignore List throws items away: type an item ID, a #tag or an @mod, or drop an item in its box. It starts with "
              f"stone, cobblestone, dirt and tuff.", "Items"),
         craft("quarry_controller", "quarry_pillar"),
@@ -493,7 +494,7 @@ JEI = {
     "gem": "Stores items in a Core Pylon, up to 63 kinds. Upgrade it at the Rune Table; it keeps its contents.",
     "wisp_lantern": "Extends a Rune Core's range around itself when placed within that range.",
     "scrying_orb": "Opens a linked Rune Core's screen from anywhere in the same dimension. Sneak-right-click a Core to link it. Attune it at the Rune Table to reach every dimension.",
-    "quarry_controller": "Sets up and runs an Arcane Quarry. Place it first: the area lies out from its back, with a Quarry Pillar on each corner. Runs on a pickaxe and 2 Resonance per block.",
+    "quarry_controller": "Sets up and runs an Arcane Quarry. Place it first: the area lies out from its back, with a Quarry Pillar on each corner. Runs on a pickaxe and 2 Resonance per block. Mined items go to a Rune Core covering a pillar, or to a chest touching the controller.",
     "quarry_pillar": "Marks a corner of an Arcane Quarry. Place it where the Quarry Controller's outline shows.",
     "tank": "Holds one liquid. Takes experience orbs that land on top as Liquid Experience; with a Wisdom Sigil, draws in experience nearby.",
     "resonant_heart": "Dropped by an Echo Bloom, which grows in rare Resonance pockets.",

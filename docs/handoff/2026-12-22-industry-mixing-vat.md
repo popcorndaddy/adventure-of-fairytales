@@ -302,3 +302,7 @@ and gametests, review and one install. Parse check, `tools/ci/run_checks.py` (0 
   (rewritten for controller-first, typed sizes, ignore list, wear), OrbTests (send test removed), plus the earlier groups' tests.
 - **Not done / for the owner:** in-game look of the new screens, the outline and the guide; the leftover Assembler atlas and arm
   scripts and the stale `tools/industry_data/gen.py` still wait on the owner's word before deleting.
+- **23 Dec 18:40 addition (owner: "Remove it"):** the Quarry's hidden 18-slot store is deleted. Mined items go to a Rune Core
+  covering a pillar or a container touching the controller; with neither, new status NO_STORAGE ("Place a chest against the
+  controller") and it won't start or keeps stopping; overflow drops on top of the controller. Gametest
+  `itWontStartWithNowhereToPutItems` added; guide and JEI text updated.

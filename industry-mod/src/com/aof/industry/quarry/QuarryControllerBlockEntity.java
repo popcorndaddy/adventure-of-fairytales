@@ -42,14 +42,15 @@ import java.util.List;
 /**
  * The Quarry Controller (Chapter 14, owner approved 23 Dec): the block you right-click to run the Arcane Quarry. Its screen sets
  * the width, length and depth (or down to bedrock), holds the pickaxe and up to four upgrades, has Show area, Start and Stop, and a
- * Filter screen of things to throw away. It finds the four pillars from pillar A (the one it touches), and while the area shows it
- * draws the box, the centre and where any missing pillar goes. Running, its pickaxe (more with Speed Upgrades) swings at each block,
+ * Ignore List of things to throw away. The area lies out from its back, and while the area shows it draws the box, the centre
+ * and where any missing pillar goes. Running, its pickaxe (more with Speed Upgrades) swings at each block,
  * the blocks' drops twirl up through the light, and they float on to the Rune Core when a pillar is in its range. With no Core they
- * go into a container touching the controller, or its own small store, and the Quarry stops when that's full. Each block takes
+ * go into a container touching the controller. With neither it won't start, and it stops when that container is full (owner,
+ * 23 Dec: its old hidden store made items look as if they vanished, so it was removed). Each block takes
  * Resonance from Cells near the controller (or the Core's Cells).
  */
 public class QuarryControllerBlockEntity extends BlockEntity implements MenuProvider {
-    public enum Status { READY, PILLARS, NO_PICK, PICK_WORN, NO_POWER, FULL, DIGGING, DONE;
+    public enum Status { READY, PILLARS, NO_PICK, PICK_WORN, NO_STORAGE, NO_POWER, FULL, DIGGING, DONE;
         public String key() { return "screen.aof_industry.quarry.status." + name().toLowerCase(java.util.Locale.ROOT); } }
     /** The eight common blocks the Filter can throw away, in the screen's order; ticked by default: stone, deepslate, dirt, andesite, tuff. */
     /** Which way it digs: down from a floor, up from a ceiling, or ahead into a wall. */
@@ -85,8 +86,6 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         @Override public int getSlotLimit(int slot) { return slot == 0 ? 1 : 4; }
         @Override protected void onContentsChanged(int slot) { setChanged(); if (slot == 0) sync(); }
     };
-    /** Where the mined items wait when there's no Core and no container touching the controller. */
-    final ItemStackHandler store = new ItemStackHandler(18) { @Override protected void onContentsChanged(int s) { setChanged(); } };
 
     public QuarryControllerBlockEntity(BlockPos p, BlockState s) { super(Registry.QUARRY_CONTROLLER_BE.get(), p, s); }
 
@@ -178,7 +177,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
     private void restart() { int[] f = QuarryRules.first(0, width); ci = f[0]; cj = f[1]; ck = 0; if (status == Status.DONE) status = Status.READY; }
     void start(@Nullable Player who) {
         refresh();
-        if (status == Status.PILLARS || status == Status.NO_PICK || status == Status.PICK_WORN) return;
+        if (status == Status.PILLARS || status == Status.NO_PICK || status == Status.PICK_WORN || status == Status.NO_STORAGE) return;
         if (status == Status.DONE) restart();
         if (who != null) starter = who.getUUID();
         if (ci == QuarryRules.first(0, width)[0] && cj == 1 && ck == 0) mined = 0;
@@ -208,6 +207,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         if (n < 4) status = Status.PILLARS;
         else if (pickaxe().isEmpty()) status = Status.NO_PICK;
         else if (worn(pickaxe())) status = Status.PICK_WORN;
+        else if (!hasOutlet()) status = Status.NO_STORAGE;
         else status = Status.READY;
     }
     static boolean worn(ItemStack pick) { return pick.isDamageableItem() && pick.getDamageValue() >= pick.getMaxDamage() - 1; }
@@ -217,7 +217,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         if (status == told) return;
         told = status;
         if (status == Status.DIGGING || status == Status.READY || level == null || level.getServer() == null || starter == null) return;
-        if (status != Status.DONE && status != Status.FULL && status != Status.PICK_WORN && status != Status.NO_POWER) return;
+        if (status != Status.DONE && status != Status.FULL && status != Status.PICK_WORN && status != Status.NO_POWER && status != Status.NO_STORAGE) return;
         long now = level.getGameTime();
         if (status == lastNote && now - lastNoteAt < 1200) return;          // the same warning at most once a minute
         lastNote = status; lastNoteAt = now;
@@ -239,6 +239,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         if (!running) return;
         QuarryRules.Area ar = area();
         if (pillarsPlaced < 4) { status = Status.PILLARS; stop(); return; }
+        if (!hasOutlet()) { status = Status.NO_STORAGE; stop(); return; }
         ItemStack pick = pickaxe();
         if (pick.isEmpty()) { status = Status.NO_PICK; stop(); return; }
         // swings land, blocks break
@@ -347,31 +348,39 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         }
         if (any) { setChanged(); sync(); }
     }
-    /** Into a container touching the controller, else its own store; whatever's left drops beside it. */
+    /** Into a container touching the controller; whatever doesn't fit drops on top of the controller, where you can see it. */
     private void keep(ItemStack s) {
         for (Direction d : Direction.values()) {
             BlockEntity be = level.getBlockEntity(worldPosition.relative(d)); if (be == null || be instanceof QuarryControllerBlockEntity) continue;
             IItemHandler h = be.getCapability(ForgeCapabilities.ITEM_HANDLER, d.getOpposite()).orElse(null);
             if (h != null) { s = ItemHandlerHelper.insertItemStacked(h, s, false); if (s.isEmpty()) return; }
         }
-        s = ItemHandlerHelper.insertItemStacked(store, s, false);
         if (!s.isEmpty()) net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + .5, worldPosition.getY() + 1.1, worldPosition.getZ() + .5, s);
     }
-    /** With no Core, it stops when its own store is full and nothing touching it takes more. */
-    private boolean roomForMore() {
+    /** A Rune Core covering a pillar, or a container touching the controller. */
+    boolean hasOutlet() {
         if (core(area()) != null) return true;
         for (Direction d : Direction.values()) {
             BlockEntity be = level.getBlockEntity(worldPosition.relative(d));
             if (be != null && !(be instanceof QuarryControllerBlockEntity) && be.getCapability(ForgeCapabilities.ITEM_HANDLER, d.getOpposite()).isPresent()) return true;
         }
-        for (int i = 0; i < store.getSlots(); i++) if (store.getStackInSlot(i).getCount() < store.getStackInSlot(i).getMaxStackSize() || store.getStackInSlot(i).isEmpty()) return true;
         return false;
     }
-    /** Broken: its pickaxe, upgrades and store drop; anything in the air drops where it is. */
+    /** With no Core, it stops when nothing touching it has an empty or part-full slot. */
+    private boolean roomForMore() {
+        if (core(area()) != null) return true;
+        for (Direction d : Direction.values()) {
+            BlockEntity be = level.getBlockEntity(worldPosition.relative(d)); if (be == null || be instanceof QuarryControllerBlockEntity) continue;
+            IItemHandler h = be.getCapability(ForgeCapabilities.ITEM_HANDLER, d.getOpposite()).orElse(null); if (h == null) continue;
+            for (int i = 0; i < h.getSlots(); i++) { ItemStack x = h.getStackInSlot(i); if (x.isEmpty() || x.getCount() < Math.min(x.getMaxStackSize(), h.getSlotLimit(i))) return true; }
+        }
+        return false;
+    }
+    /** Broken: its pickaxe and upgrades drop; anything in the air drops where it is. */
     public void dropAll() {
         if (level == null || level.isClientSide) return;
         for (Pick p : picks) level.destroyBlockProgress(crackId(p), p.target(), -1);
-        for (ItemStackHandler h : new ItemStackHandler[]{tools, store}) for (int i = 0; i < h.getSlots(); i++)
+        for (ItemStackHandler h : new ItemStackHandler[]{tools}) for (int i = 0; i < h.getSlots(); i++)
             net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + .5, worldPosition.getY() + .5, worldPosition.getZ() + .5, h.getStackInSlot(i));
         for (Flight f : flights) net.minecraft.world.Containers.dropItemStack(level, f.to().x, f.to().y, f.to().z, f.stack());
         flights.clear(); picks.clear();
@@ -404,7 +413,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
     private void sync() { if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3); }
     @Override protected void saveAdditional(CompoundTag t) {
         super.saveAdditional(t); settings(t);
-        t.put("Tools", tools.serializeNBT()); t.put("Store", store.serializeNBT()); t.putInt("Wear", wearCount);
+        t.put("Tools", tools.serializeNBT()); t.putInt("Wear", wearCount);
         t.putInt("I", ci); t.putInt("J", cj); t.putInt("K", ck); t.putFloat("Xp", xp); t.putString("Status", status.name());
         if (starter != null) t.putUUID("Starter", starter); t.putInt("Mined", mined);
         motion(t);
@@ -436,7 +445,6 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         wearCount = t.getInt("Wear");
         bedrock = t.getBoolean("Bedrock"); show = !t.contains("Show") || t.getBoolean("Show"); running = t.getBoolean("Running");
         if (t.contains("Tools")) tools.deserializeNBT(t.getCompound("Tools"));
-        if (t.contains("Store")) store.deserializeNBT(t.getCompound("Store"));
         if (t.contains("I")) { ci = t.getInt("I"); cj = t.getInt("J"); ck = t.getInt("K"); }
         xp = t.getFloat("Xp"); starter = t.hasUUID("Starter") ? t.getUUID("Starter") : null; mined = t.getInt("Mined");
         if (t.contains("Status")) try { status = Status.valueOf(t.getString("Status")); } catch (IllegalArgumentException ignored) {}
@@ -449,8 +457,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
                     new Vec3(c.getDouble("Tx"), c.getDouble("Ty"), c.getDouble("Tz")), c.getLong("Start"), c.getBoolean("Core")));
         }
     }
-    /** The client gets the settings (the ignore list too, for the screen), the pickaxe (to draw it), the swings and the flights;
-     *  not the store. */
+    /** The client gets the settings (the ignore list too, for the screen), the pickaxe (to draw it), the swings and the flights. */
     @Override public CompoundTag getUpdateTag() {
         CompoundTag t = new CompoundTag(); settings(t); motion(t); t.putInt("K", ck); t.putString("Status", status.name());
         t.put("Tools", tools.serializeNBT());
