@@ -14,7 +14,22 @@ public final class PipeAccess {
     /** The items behind {@code side} of {@code be}, or null. Our own machines don't care which side a pipe is on. */
     public static IItemHandler of(BlockEntity be, Direction side) {
         if (be instanceof MachineBlockEntity m) return new Machine(m, side);
+        // a double chest is one store from either half (owner, 24 Dec: pipes only worked on one side)
+        var st = be.getBlockState();
+        if (be instanceof net.minecraft.world.level.block.entity.ChestBlockEntity && be.getLevel() != null && st.getBlock() instanceof net.minecraft.world.level.block.ChestBlock cb
+                && st.getValue(net.minecraft.world.level.block.ChestBlock.TYPE) != net.minecraft.world.level.block.state.properties.ChestType.SINGLE) {
+            net.minecraft.world.Container both = net.minecraft.world.level.block.ChestBlock.getContainer(cb, st, be.getLevel(), be.getBlockPos(), true);
+            if (both != null) return new net.minecraftforge.items.wrapper.InvWrapper(both);
+        }
         return be.getCapability(ForgeCapabilities.ITEM_HANDLER, side).orElse(null);
+    }
+
+    /** Whether two positions are the same store: the same block, or the two halves of one double chest. */
+    public static boolean sameStore(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos a, net.minecraft.core.BlockPos b) {
+        if (a.equals(b)) return true;
+        var st = level.getBlockState(a);
+        return st.getBlock() instanceof net.minecraft.world.level.block.ChestBlock && st.getValue(net.minecraft.world.level.block.ChestBlock.TYPE) != net.minecraft.world.level.block.state.properties.ChestType.SINGLE
+                && a.relative(net.minecraft.world.level.block.ChestBlock.getConnectedDirection(st)).equals(b);
     }
 
     /** One of our machines: coal-strength fuel goes to the firebox, ingredients to the inputs, and only finished items

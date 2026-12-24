@@ -56,8 +56,9 @@ public class MixingVatBlock extends BaseEntityBlock {
 
     static Mount mount(BlockGetter l, BlockPos pos) {
         BlockState below = l.getBlockState(pos.below()), above = l.getBlockState(pos.above());
-        if (below.is(BlockTags.CAMPFIRES)) return below.hasProperty(CampfireBlock.LIT) && below.getValue(CampfireBlock.LIT) ? Mount.CAMPFIRE_LIT : Mount.CAMPFIRE;
+        // a chain above wins: the pot stays hung, even over a campfire, which still heats it (owner, 24 Dec)
         if (above.is(Blocks.CHAIN) && above.getValue(ChainBlock.AXIS) == Direction.Axis.Y) return Mount.HANG;
+        if (below.is(BlockTags.CAMPFIRES)) return below.hasProperty(CampfireBlock.LIT) && below.getValue(CampfireBlock.LIT) ? Mount.CAMPFIRE_LIT : Mount.CAMPFIRE;
         return Mount.STAND;
     }
     @Override public BlockState getStateForPlacement(BlockPlaceContext c) { return defaultBlockState().setValue(MOUNT, mount(c.getLevel(), c.getClickedPos())); }

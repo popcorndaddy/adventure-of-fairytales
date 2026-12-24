@@ -12,7 +12,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Place the pedestals on the diagonals, two blocks out from the table. Right-click the table and the pedestals with the ingredients, then strike the table with a hammer or give it a redstone pulse.$(br2)JEI shows every ritual with its Resonance cost.",
+   "text": "Place the pedestals on the diagonals, two blocks out from the table; the table shows where they go until all four stand. Right-click the table and the pedestals with the ingredients, then strike the table with a hammer or give it a redstone pulse.$(br2)JEI shows every ritual with its Resonance cost.",
    "title": "Rituals"
   },
   {

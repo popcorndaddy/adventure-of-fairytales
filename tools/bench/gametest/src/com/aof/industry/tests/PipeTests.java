@@ -41,6 +41,28 @@ public class PipeTests {
         h.runAfterDelay(200, () -> { is(count(b, Items.IRON_INGOT) == 20, "arrived: " + count(b, Items.IRON_INGOT)); h.succeed(); });
     }
 
+    /** Owner, 24 Dec: a pipe on either half of a double chest reaches the whole chest. */
+    @InGame(ticks = 300)
+    public static void eitherHalfOfADoubleChestWorks(GameTestHelper h) {
+        var chest = Blocks.CHEST.defaultBlockState().setValue(net.minecraft.world.level.block.ChestBlock.FACING, Direction.EAST);
+        h.setBlock(A, chest.setValue(net.minecraft.world.level.block.ChestBlock.TYPE, net.minecraft.world.level.block.state.properties.ChestType.RIGHT));
+        h.setBlock(A.north(), chest.setValue(net.minecraft.world.level.block.ChestBlock.TYPE, net.minecraft.world.level.block.state.properties.ChestType.LEFT));
+        Container far = (Container) h.getBlockEntity(A.north()), b = box(h, B); run(h);
+        far.setItem(3, new ItemStack(Items.IRON_INGOT, 12));                      // in the half the pipe doesn't touch
+        h.runAfterDelay(250, () -> { is(count(b, Items.IRON_INGOT) == 12, "the far half's iron arrived: " + count(b, Items.IRON_INGOT)); h.succeed(); });
+    }
+
+    /** Owner, 24 Dec: a chest full of things with nowhere to go doesn't hide the one thing that has somewhere. */
+    @InGame(ticks = 300)
+    public static void itFindsWhatHasSomewhereToGo(GameTestHelper h) {
+        Container a = box(h, A), b = box(h, B); run(h);
+        Item[] stuck = {Items.DIRT, Items.SAND, Items.GRAVEL, Items.CLAY_BALL, Items.FLINT, Items.BONE, Items.STRING, Items.FEATHER, Items.LEATHER, Items.PAPER, Items.SUGAR};
+        for (int i = 0; i < stuck.length; i++) a.setItem(i, new ItemStack(stuck[i], 4));
+        a.setItem(20, new ItemStack(Items.IRON_INGOT, 8));
+        FilterTests.label(h, B, Direction.WEST, Items.IRON_INGOT);
+        h.runAfterDelay(250, () -> { is(count(b, Items.IRON_INGOT) == 8 && count(b, Items.DIRT) == 0, "only the iron went: " + count(b, Items.IRON_INGOT)); h.succeed(); });
+    }
+
     @InGame(ticks = 200)
     public static void nothingMovesUntilAnEndIsOutput(GameTestHelper h) {
         Container a = box(h, A); box(h, B); run(h); pipe(h, 1).setMode(Direction.WEST, SideMode.IMPORT); a.setItem(0, new ItemStack(Items.IRON_INGOT, 20));

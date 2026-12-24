@@ -65,7 +65,7 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryControllerBlock
                             .add(orbit(up, a, .75)).add(up.scale(.05 * Math.sin(now * .1 + k * 1.7)));
                     ps.pushPose(); ps.translate(c.x, c.y, c.z);
                     ps.mulPose(Axis.YP.rotationDegrees((float) (-Math.toDegrees(a) + 25 * Math.sin(now * .05 + k))));
-                    ps.mulPose(Axis.ZP.rotationDegrees(45)); ps.scale(.55f, .55f, .55f);
+                    ps.mulPose(Axis.ZP.rotationDegrees(-45)); ps.scale(.55f, .55f, .55f);   // upright: handle down, head up (owner, 24 Dec)
                     Minecraft.getInstance().getItemRenderer().renderStatic(pick, ItemDisplayContext.FIXED, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, ps, buf, level, k);
                     ps.popPose();
                     RuneRenderers.halo(ps, buf, c.x, c.y, c.z, .35f, 60);
@@ -87,17 +87,12 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryControllerBlock
         // what it mined, twirling up in the mist
         for (var f : be.flights()) {
             double ft = now - f.start();
+            Flights.draw(ps, buf, level, o, f.stack(), ft, f.from(), f.to());
             var q = com.aof.industry.anim.TransitMotion.at(ft, new double[]{f.from().x, f.from().y, f.from().z}, new double[]{f.to().x, f.to().y, f.to().z});
             if (ft < 0 || q.gone()) continue;
             double x = q.x() - o.getX(), y = q.y() - o.getY(), z = q.z() - o.getZ();
-            ps.pushPose(); ps.translate(x, y, z);
-            ps.mulPose(Axis.YP.rotationDegrees((float) q.yaw())); ps.mulPose(Axis.XP.rotationDegrees((float) q.pitch())); ps.mulPose(Axis.ZP.rotationDegrees((float) q.roll()));
-            float sc = (float) q.scale(); ps.scale(sc, sc, sc);
-            Minecraft.getInstance().getItemRenderer().renderStatic(f.stack(), ItemDisplayContext.GROUND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, ps, buf, level, 0);
-            ps.popPose();
-            RuneRenderers.halo(ps, buf, x, y + .1, z, (float) (.45 * q.scale()), (int) (160 * Math.min(1, q.glow())));
             for (int m = 1; m <= 4; m++)                                            // the mist trailing under it
-                RuneRenderers.halo(ps, buf, x + .12 * Math.sin(ft * .2 + m), y - .14 * m, z + .12 * Math.cos(ft * .17 + m * 2), (float) (.22 + .03 * m), (int) (130 * Math.min(1, q.glow()) * (1 - m * .2)));
+                RuneRenderers.halo(ps, buf, x + .12 * Math.sin(ft * .2 + m), y - .14 * m, z + .12 * Math.cos(ft * .17 + m * 2), (float) (.22 + .03 * m), (int) (110 * Math.min(1, q.glow()) * (1 - m * .2)));
         }
     }
 

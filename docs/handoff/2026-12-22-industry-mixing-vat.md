@@ -302,3 +302,55 @@ and gametests, review and one install. Parse check, `tools/ci/run_checks.py` (0 
   (rewritten for controller-first, typed sizes, ignore list, wear), OrbTests (send test removed), plus the earlier groups' tests.
 - **Not done / for the owner:** in-game look of the new screens, the outline and the guide; the leftover Assembler atlas and arm
   scripts and the stale `tools/industry_data/gen.py` still wait on the owner's word before deleting.
+- **23 Dec 18:40 addition (owner: "Remove it"):** the Quarry's hidden 18-slot store is deleted. Mined items go to a Rune Core
+  covering a pillar or a container touching the controller; with neither, new status NO_STORAGE ("Place a chest against the
+  controller") and it won't start or keeps stopping; overflow drops on top of the controller. Gametest
+  `itWontStartWithNowhereToPutItems` added; guide and JEI text updated.
+
+## 24 Dec 01:40 (Duet): fixes from the owner's first test list (not compiled)
+The owner tested a build in game and sent a list. Fixed on `claude/project-thread-wiqmxr`:
+- **Sorting by kind:** families broadened (owner: "it needs to take ALL of it and sort it where it goes"): `wood` = logs, planks,
+  wooden slabs/stairs/fences/gates/doors/trapdoors/buttons/plates, signs, sticks, plus kind `wooden` (wood sound); `stone` adds walls
+  and kind `stony` (stone sounds, no block entity); new `farm` (seeds, crops, vegetables, kind `crop`: crop, stem and bush blocks).
+  `planks.json` and `seeds.json` deleted. FilterTests updated.
+- **Pipes:** an Output end now walks the source's slots from where it stopped last time, so items with nowhere to go no longer hide
+  the rest; a double chest is one store from either half (`PipeAccess`), and never sends into its own other half. Gametests
+  `eitherHalfOfADoubleChestWorks`, `itFindsWhatHasSomewhereToGo`.
+- **Belts:** items thrown onto a Conveyor Belt go onto it (pickup delay ignored, age 4+). Hitting a Drive Belt breaks it:
+  `client/BeltPick` checks the attack key against belts nearer than the block in view, packet `Net.BeltCut` (id 16) unties it and
+  gives the belts back.
+- **Item Filter on a chest:** one plate under the latch, cycling its items every 1.5 s (hitbox shrunk to match).
+- **Water Wheel:** aimed through water at the bed or a bank, it still goes on the surface (`WaterWheelItem.useOn`).
+- **Extractor:** new `client/ExtractorRenderer`: a steady violet thread from each crystal to the fork with beads running along it.
+- **Quarry:** 3 pickaxes to start, 2 more per Speed Upgrade (max 11; QuarryRulesTest updated); idle pickaxes turned upright.
+- **Mixing Vat:** a chain above wins over a campfire below, so a hung pot stays hung (it's still heated by the fire).
+- **Already done in the walkthrough build** (the owner's test build predates it): belts branching into labelled chests, Spectacles
+  showing crystals through stone, the Quarry's hidden store.
+- **Not reproduced:** the Assembler's craft animation (code shows 4 s first craft, 1 s repeats; check on the new build). Mixing Vat
+  potions: waiting for the owner to say how he pictured them. Mystical Bees items went to the Bees task.
+- **24 Dec 01:55, Mixing Vat potions (owner: throwing blaze powder, nether wart and a golden carrot in at once gave a Mundane
+  Potion):** `findBrew` now plans the order (`firstStep`/`search`: every order of the different ingredients, most brews first, then
+  not ending on Mundane/Thick/Water, then keeping Blaze Powder as fuel; Blaze Powder is only an ingredient when more is there than
+  the fire needs). Dropping things into a dry pot knocks on the iron instead of splashing. Gametest `itWorksOutTheOrder`.
+- **24 Dec 02:40, Rune Core outline and brighter magic (owner's second test notes):** the held Core's outline now puts the floor on
+  the ground you look at (Core one above; on a laid floor it stays on top), and the outline is fainter (alpha 0.22) to build through.
+  New `client/Glow` render type (eyes shader, block atlas, lightning blending: adds light) and `textures/block/magic_glow.png`
+  (from `tools/industry_art/transit/glow.py`, replaces `assembler_glow.png`): every halo, beam and trail now uses it. Beams are a wide
+  coloured glow round a pale core; pylon beams carry sparks into the crystal; pylon gems glow in their grade's colour. New
+  `client/Flights` draws every TransitMotion flight (Core, Assembler, Quarry): a puff over the block it leaves, a fading violet trail
+  with sparks, the item full bright, a violet glow. TransitMotion twirls more (TURN 9, tumble 38/26; TransitTest limit 45 degrees).
+  Main: check in game that the glows read in daylight without washing items out, and that Fabulous graphics draws them.
+- **24 Dec 03:30, journal tab icons and tidy-up (owner: icons missing, journal messy; approved the icons and the plan):** the
+  journal's 10 tabs had no icons (`tab_icons.JOURNAL` only had `stage_1`). Ten hand-drawn icons added to
+  `tools/book_style/tab_icons.py` (hammer from the Artificer's Hammer, shared cog, flame, raw ore, chest, crafting grid, crystal, rune
+  stone, Core ring, pickaxe) and exported; the journal now spreads its tabs five a side (`tab_spread`). `journal.py`: Spectacles moved
+  to Resonance, Create shafts folded into Drive Belts (plus how to take a belt down), Blank Sigil and each sigil get their own entry
+  with a ritual page (new `aof_industry:ritual` template, read from the ritual recipes). Book engine fix in `books-lib` (synced to all
+  three copies): an entry whose first page spotlights an item with the entry's own name no longer prints the name twice. Hammer and
+  pickaxe icons were redrawn on the owner's notes: the hammer is approved, and the pickaxe is now vanilla's iron pickaxe, pixel for pixel.
+- **24 Dec 03:35, cleanup and Sorting Station trails (owner: "clear out the old files and give the sorting station the new
+  trails"):** deleted the unused Assembler atlases (`assembler.png`, `assembler_frame.png`, `assembler_arcane.png`), the scripts that
+  drew them and the old preview scripts that needed the cut Transfer Arm (`assembler/{textures,frame_textures,concepts,concept3,
+  anim,sequence}.py`, `assembler_magic/`), and the stale `tools/industry_data/gen.py` (briefing and MOD_REGISTRY updated). Kept
+  `assembler/{models,motion,screen}.py` (live models, the beat sheet, the approved screen mock-up). The Sorting Station's items now
+  get the violet glow and trail too (drawn in block space after its turned pose).

@@ -1,0 +1,25 @@
+{
+ "name": "Kindling Sigil",
+ "icon": "aof_industry:kindling_sigil",
+ "category": "aof_industry:runes",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:kindling_sigil",
+   "text": "On an Ember Generator or Hearth Smelter, the $(item)Kindling Sigil$() burns Resonance from Cells within 8 blocks instead of fuel.",
+   "link_recipe": true
+  },
+  {
+   "type": "aof_industry:ritual",
+   "centre": "aof_industry:blank_sigil",
+   "p1": "aof_industry:ember_charge",
+   "p2": "aof_industry:ember_charge",
+   "p3": "minecraft:blaze_rod",
+   "p4": "minecraft:blaze_rod",
+   "result": "aof_industry:kindling_sigil",
+   "title": "Ritual",
+   "text": "Costs 5,000 Resonance."
+  }
+ ]
+}

@@ -48,6 +48,34 @@ def craft(r, r2=None, t=None, title=None):
     return p
 
 
+RITUALS = REPO / "industry-mod/res/data/aof_industry/recipes/rune_ritual"
+
+
+def ritual(name, t=None, title=None):
+    """A ritual as the Rune Table lays it out: the centre item on the table, the four pedestals on the diagonals and the
+    result, read from the ritual recipe; the cost goes under it."""
+    r = json.loads((RITUALS / f"{name}.json").read_text())
+    ped = [x["item"] + x.get("nbt", "") for x in r["pedestals"]] + ["minecraft:air"] * (4 - len(r["pedestals"]))
+    p = {"type": f"{NS}:ritual", "centre": r["centre"]["item"], "p1": ped[0], "p2": ped[1], "p3": ped[2], "p4": ped[3],
+         "result": r["result"]["item"], "title": title or "Ritual",
+         "text": (t + "$(br2)" if t else "") + f"Costs {r['resonance']:,} Resonance."}
+    return p
+
+
+# The ritual page: the four pedestals on the diagonals round the table's item, the result framed to its right (Patchouli
+# template syntax, so Patchouli and our own book screen both draw it).
+RITUAL_TEMPLATE = {"components": [
+    {"type": "patchouli:header", "text": "#title", "x": -1, "y": -1},
+    {"type": "patchouli:item", "item": "#p1", "x": 12, "y": 16},
+    {"type": "patchouli:item", "item": "#p2", "x": 52, "y": 16},
+    {"type": "patchouli:item", "item": "#p3", "x": 12, "y": 56},
+    {"type": "patchouli:item", "item": "#p4", "x": 52, "y": 56},
+    {"type": "patchouli:item", "item": "#centre", "x": 32, "y": 36, "framed": True},
+    {"type": "patchouli:item", "item": "#result", "x": 88, "y": 36, "framed": True},
+    {"type": "patchouli:text", "text": "#text", "x": 0, "y": 80},
+]}
+
+
 def multiblock(name, pattern, mapping, t):
     return {"type": "patchouli:multiblock", "name": name, "multiblock": {"pattern": pattern, "mapping": mapping}, "text": t}
 
@@ -172,7 +200,8 @@ CATEGORIES["machines"] = ("Machines", "Smelting, pressing, alloying and the upgr
              f"potions, meals or liquid.$(br2)Recipes that need heat need a heat source under it, such as a lit campfire.",
              "Use"),
         text(f"$(li)Create's mixing recipes$(li)Farmer's Delight's cooking pot recipes$(li)Potions: a bucket of water makes 3 "
-             f"bottles; one blaze powder lasts 20 brews$(li)Dyeing, in water", "Recipes"),
+             f"bottles; one blaze powder lasts 20 brews. Put in every ingredient at once and the vat brews them in the right "
+             f"order.$(li)Dyeing, in water", "Recipes"),
         craft("mixing_vat"),
     ]),
     ("reclaimer", "Reclaimer", "reclaimer", [
@@ -211,17 +240,15 @@ CATEGORIES["power"] = ("Power", "Heat and rotation: running machines without fee
         spot("drive_belt", f"A {I('Drive Belt')} carries rotation from a Water Wheel to a machine. Right-click the wheel, then the "
                            f"machine. Sneak-right-click to cancel."),
         text(f"A belt uses one Drive Belt per block it spans, up to 5 blocks. A {I('Belt Post')} supports longer runs and splits "
-             f"a belt; it holds up to 4 belts.", "Length"),
+             f"a belt; it holds up to 4 belts.$(br2)Hit a belt to take it down and get its Drive Belts back.", "Length"),
         craft("drive_belt", "belt_post"),
+        text(f"With Create installed, a turning shaft or cog can power our machines directly. Each machine puts 4 stress units "
+             f"per RPM on the network and needs at least 4 RPM.", "With Create"),
     ]),
     ("ember_engine", "Ember Engine", "ember_engine", [
         spot("ember_engine", f"The {I('Ember Engine')} burns fuel to turn every machine it touches at 1.5 times fuel speed. It "
                              f"burns only while a machine is working."),
         craft("ember_engine"),
-    ]),
-    ("create", "Create Shafts", "minecraft:redstone", [
-        text(f"With Create installed, a turning shaft or cog can power our machines directly. Each machine puts 4 stress units "
-             f"per RPM on the network and needs at least 4 RPM.", "Create"),
     ]),
 ])
 
@@ -299,11 +326,6 @@ CATEGORIES["automation"] = ("Automation", "Crafting from your storage.", "assemb
         craft("assembler"),
         craft("storage_bridge"),
     ]),
-    ("spectacles", "Inspector's Spectacles", "inspectors_spectacles", [
-        spot("inspectors_spectacles", f"{SPECS} show what an Assembler reaches, and "
-                                      f"show Resonance crystals through stone within 16 blocks, with how much each holds."),
-        craft("inspectors_spectacles"),
-    ]),
 ])
 
 CATEGORIES["resonance"] = ("Resonance", "The magic energy found in underground pockets, and how to collect it.", "resonance_cluster", [
@@ -318,6 +340,11 @@ CATEGORIES["resonance"] = ("Resonance", "The magic energy found in underground p
         spot("resonance_compass", f"The {I('Resonance Compass')} points to the nearest Budding Resonance within 6 chunks, and "
                                   f"hums faster as you get closer."),
         craft("resonance_compass"),
+    ]),
+    ("spectacles", "Inspector's Spectacles", "inspectors_spectacles", [
+        spot("inspectors_spectacles", f"Worn on the head, {SPECS} show Resonance crystals through stone within 16 blocks, "
+                                      f"with how much each holds. They also show what an Assembler reaches."),
+        craft("inspectors_spectacles"),
     ]),
     ("extractor", "Resonance Extractor", "resonance_extractor", [
         spot("resonance_extractor", f"The {I('Resonance Extractor')} draws {I('Raw Resonance')}, a liquid, from crystals within "
@@ -346,30 +373,46 @@ CATEGORIES["runes"] = ("Runes", "Rituals at the Rune Table, and the sigils that 
     ("rune_table", "Rune Table", "rune_table", [
         spot("rune_table", f"The {I('Rune Table')} performs rituals: it combines the item on it with the items on up to four "
                            f"{I('Rune Pedestals')}, using Resonance from Cells within 6 blocks."),
-        text(f"Place the pedestals on the diagonals, two blocks out from the table. Right-click the table and the pedestals with "
+        text(f"Place the pedestals on the diagonals, two blocks out from the table; the table shows where they go until all four "
+             f"stand. Right-click the table and the pedestals with "
              f"the ingredients, then strike the table with a hammer or give it a redstone pulse.$(br2)JEI shows every ritual with "
              f"its Resonance cost.", "Rituals"),
         craft("rune_table", "rune_pedestal"),
     ]),
     ("runesteel", "Runesteel", "runesteel_ingot", [
-        spot("runesteel_ingot", f"{I('Runesteel Ingots')} are made by a ritual: a Steel Ingot on the table with four Resonance "
-                                f"Shards on the pedestals, for 2,000 Resonance."),
-        spot("blank_sigil", f"A {I('Blank Sigil')} is made by a ritual from a Runesteel Ingot and two Resonance Shards, for 1,000 "
-                            f"Resonance. Every sigil starts from one."),
+        spot("runesteel_ingot", f"{I('Runesteel Ingots')} are made at the Rune Table, from Steel Ingots and Resonance Shards."),
+        ritual("runesteel_ingot"),
     ]),
-    ("sigils", "Sigils", "kindling_sigil", [
-        text(f"Sigils are bound to a face of a block. Sneak-right-click the face with the sigil to bind it; sneak-right-click with "
-             f"an empty hand to take it back.$(br2)Tiered machines hold one sigil per tier; other machines hold two.", "Binding"),
+    ("blank_sigil", "Blank Sigil", "blank_sigil", [
+        spot("blank_sigil", f"Every sigil starts as a {I('Blank Sigil')}. Sigils are bound to a face of a block: sneak-right-click "
+                            f"the face with the sigil to bind it, and sneak-right-click with an empty hand to take it back.$(br2)"
+                            f"Tiered machines hold one sigil per tier; other machines hold two."),
+        ritual("blank_sigil"),
+    ]),
+    ("kindling_sigil", "Kindling Sigil", "kindling_sigil", [
         spot("kindling_sigil", f"On an Ember Generator or Hearth Smelter, the {I('Kindling Sigil')} burns Resonance from Cells "
                                f"within 8 blocks instead of fuel."),
+        ritual("kindling_sigil"),
+    ]),
+    ("wisdom_sigil", "Wisdom Sigil", "wisdom_sigil", [
         spot("wisdom_sigil", f"On a tank, the {I('Wisdom Sigil')} draws in experience as Liquid Experience: from machines' work, "
                              f"the Arcane Quarry and orbs within 8 blocks."),
+        ritual("wisdom_sigil"),
+    ]),
+    ("gathering_sigil", "Gathering Sigil", "gathering_sigil", [
         spot("gathering_sigil", f"On a chest or other storage, the {I('Gathering Sigil')} pulls dropped items within 8 blocks into "
                                 f"it. A filtered chest only pulls what its filter takes."),
+        ritual("gathering_sigil"),
+    ]),
+    ("plenty_sigil", "Plenty Sigil", "plenty_sigil", [
         spot("plenty_sigil", f"On a Crusher, Sifter or Mixing Vat, the {I('Plenty Sigil')} gives a 10% chance of one extra "
                              f"result, for 250 Resonance each time."),
+        ritual("plenty_sigil"),
+    ]),
+    ("mending_sigil", "Mending Sigil", "mending_sigil", [
         spot("mending_sigil", f"On a Reclaimer, the {I('Mending Sigil')} takes damaged gear apart as if it were new, and gems "
-                              f"keep their rarity. Its ritual needs a Mending enchanted book."),
+                              f"keep their rarity."),
+        ritual("mending_sigil"),
     ]),
 ])
 
@@ -419,9 +462,10 @@ CATEGORIES["quarry"] = ("Arcane Quarry", "Mining an area automatically, and stor
              f"four spots where the {I('Quarry Pillars')} go. Pillars only count on those spots.", "Setting Up"),
         text(f"Put a pickaxe in the controller and press Start. The pickaxe's enchantments apply. It loses 1 durability every 6 "
              f"blocks and stops at 1 durability; a Mending pickaxe repairs itself from the experience the Quarry collects."
-             f"$(br2)Each block costs 2 Resonance from Cells within 8 blocks. Speed Upgrades add pickaxes; Efficiency Upgrades "
+             f"$(br2)Each block costs 2 Resonance from Cells within 8 blocks. It starts with 3 pickaxes, and each Speed Upgrade adds 2; Efficiency Upgrades "
              f"lower the cost.", "Running"),
-        text(f"Mined items go to a Rune Core whose range covers a pillar, or else into a container touching the controller.$(br2)"
+        text(f"Mined items go to a Rune Core whose range covers a pillar, or else into a container touching the controller. With "
+             f"neither, the Quarry won't start.$(br2)"
              f"The Ignore List throws items away: type an item ID, a #tag or an @mod, or drop an item in its box. It starts with "
              f"stone, cobblestone, dirt and tuff.", "Items"),
         craft("quarry_controller", "quarry_pillar"),
@@ -429,7 +473,7 @@ CATEGORIES["quarry"] = ("Arcane Quarry", "Mining an area automatically, and stor
     ("tanks", "Tanks", "copper_tank", [
         spot("copper_tank", f"Tanks hold one liquid: the {I('Copper Tank')} 8 buckets, the {I('Emberbrass Tank')} 32 and the "
                             f"{I('Moonsilver Tank')} 128. A tank takes experience orbs that land on it as Liquid Experience."),
-        text(f"With a {L('runes/sigils', 'Wisdom Sigil')}, a tank draws in experience from nearby machines, the Quarry and loose "
+        text(f"With a {L('runes/wisdom_sigil', 'Wisdom Sigil')}, a tank draws in experience from nearby machines, the Quarry and loose "
              f"orbs. Liquid Experience is 20 mB per point, as in Mekanism and EnderIO.", "Experience"),
         craft("copper_tank"),
         craft("emberbrass_tank", "moonsilver_tank"),
@@ -476,7 +520,7 @@ JEI = {
     "assembler": "Crafts from the storage touching it, up to 16 blocks away, making the parts it needs. Choose a recipe with JEI's + button.\n\nAlso uses idle machines within 24 blocks. Never uses enchanted, damaged or named items.",
     "storage_bridge": "Carries an Assembler's storage connection across a gap. Holds nothing itself.",
     "reclaimer": "Takes tools, weapons and armor apart, returning about three quarters of their materials, less when worn. Enchantments return as experience.",
-    "mixing_vat": "Mixes, cooks, brews and dyes at the cost of the machine each recipe comes from: Create mixing, Farmer's Delight cooking, potions and dyeing. Recipes that need heat need a heat source under it.",
+    "mixing_vat": "Mixes, cooks, brews and dyes at the cost of the machine each recipe comes from: Create mixing, Farmer's Delight cooking, potions and dyeing. Put in every ingredient of a potion at once and it brews them in the right order. Recipes that need heat need a heat source under it.",
     "molten": "Made by melting in a Tinkers' Construct smeltery. Casts into ingots, plates and tool parts.",
     "budding_resonance": "Found in Resonance pockets underground, 1 to 4 per pocket. Grows Resonance crystals and never wears out.",
     "resonance_compass": "Points to the nearest Budding Resonance within 6 chunks.",
@@ -493,7 +537,7 @@ JEI = {
     "gem": "Stores items in a Core Pylon, up to 63 kinds. Upgrade it at the Rune Table; it keeps its contents.",
     "wisp_lantern": "Extends a Rune Core's range around itself when placed within that range.",
     "scrying_orb": "Opens a linked Rune Core's screen from anywhere in the same dimension. Sneak-right-click a Core to link it. Attune it at the Rune Table to reach every dimension.",
-    "quarry_controller": "Sets up and runs an Arcane Quarry. Place it first: the area lies out from its back, with a Quarry Pillar on each corner. Runs on a pickaxe and 2 Resonance per block.",
+    "quarry_controller": "Sets up and runs an Arcane Quarry. Place it first: the area lies out from its back, with a Quarry Pillar on each corner. Runs on a pickaxe and 2 Resonance per block. Mined items go to a Rune Core covering a pillar, or to a chest touching the controller.",
     "quarry_pillar": "Marks a corner of an Arcane Quarry. Place it where the Quarry Controller's outline shows.",
     "tank": "Holds one liquid. Takes experience orbs that land on top as Liquid Experience; with a Wisdom Sigil, draws in experience nearby.",
     "resonant_heart": "Dropped by an Echo Bloom, which grows in rare Resonance pockets.",
@@ -530,6 +574,8 @@ def main():
         "pause_game": False,
         "i18n": False,
     }, indent=1) + "\n")
+    (BOOK / "templates").mkdir(parents=True, exist_ok=True)
+    (BOOK / "templates/ritual.json").write_text(json.dumps(RITUAL_TEMPLATE, indent=1) + "\n")
     n_entries = 0
     for sort, (cat, (name, desc, icon, entries)) in enumerate(CATEGORIES.items()):
         (BOOK / "categories").mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,25 @@
+{
+ "name": "Plenty Sigil",
+ "icon": "aof_industry:plenty_sigil",
+ "category": "aof_industry:runes",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:plenty_sigil",
+   "text": "On a Crusher, Sifter or Mixing Vat, the $(item)Plenty Sigil$() gives a 10% chance of one extra result, for 250 Resonance each time.",
+   "link_recipe": true
+  },
+  {
+   "type": "aof_industry:ritual",
+   "centre": "aof_industry:blank_sigil",
+   "p1": "minecraft:hay_block",
+   "p2": "minecraft:bone_block",
+   "p3": "minecraft:golden_carrot",
+   "p4": "minecraft:golden_carrot",
+   "result": "aof_industry:plenty_sigil",
+   "title": "Ritual",
+   "text": "Costs 8,000 Resonance."
+  }
+ ]
+}

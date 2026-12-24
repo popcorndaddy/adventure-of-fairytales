@@ -2,7 +2,7 @@
  "name": "Resonance Extractor",
  "icon": "aof_industry:resonance_extractor",
  "category": "aof_industry:resonance",
- "sortnum": 2,
+ "sortnum": 3,
  "pages": [
   {
    "type": "patchouli:spotlight",

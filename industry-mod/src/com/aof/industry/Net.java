@@ -1,5 +1,6 @@
 package com.aof.industry;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -34,6 +35,7 @@ public final class Net {
         CHANNEL.registerMessage(13, OrbKey.class, OrbKey::write, OrbKey::new, OrbKey::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(14, Note.class, Note::write, Note::new, Note::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(15, QuarryIgnore.class, QuarryIgnore::write, QuarryIgnore::new, QuarryIgnore::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(16, BeltCut.class, BeltCut::write, BeltCut::new, BeltCut::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
     public static void toServer(Object m) { CHANNEL.sendToServer(m); }
     public static void to(ServerPlayer p, Object m) { CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), m); }
@@ -165,6 +167,29 @@ public final class Net {
                     var far = com.aof.industry.runecore.ScryingOrbItem.viewed(p, m.core);       // through a Scrying Orb, the Core may be far off
                     var core = far != null ? far : p.level().getBlockEntity(m.core) instanceof com.aof.industry.runecore.RuneCoreBlockEntity here ? here : null;
                     if (core != null && core.awake()) core.open(p);
+                }
+            });
+            c.get().setPacketHandled(true);
+        }
+    }
+
+    /** Hitting a Drive Belt: the wheel or post that looks after it, and the block at its other end. */
+    public record BeltCut(BlockPos node, BlockPos to) {
+        BeltCut(FriendlyByteBuf b) { this(b.readBlockPos(), b.readBlockPos()); }
+        void write(FriendlyByteBuf b) { b.writeBlockPos(node); b.writeBlockPos(to); }
+        void handle(Supplier<NetworkEvent.Context> c) {
+            c.get().enqueueWork(() -> {
+                ServerPlayer p = c.get().getSender();
+                if (p == null || p.isSpectator() || !p.mayBuild() || p.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(node)) > 12 * 12) return;
+                if (!(p.level().getBlockEntity(node) instanceof com.aof.industry.belt.BeltNode n)) return;
+                for (var l : new java.util.ArrayList<>(n.links())) if (l.mine() && l.pos().equals(to)) {
+                    int got = n.untie(l);
+                    p.level().playSound(null, to, net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 0.8f);
+                    if (got > 0 && !p.getAbilities().instabuild) {
+                        var s = new net.minecraft.world.item.ItemStack(com.aof.industry.Registry.DRIVE_BELT.get(), got);
+                        if (!p.getInventory().add(s)) net.minecraft.world.level.block.Block.popResource(p.level(), to, s);
+                    }
+                    return;
                 }
             });
             c.get().setPacketHandled(true);

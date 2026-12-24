@@ -390,7 +390,155 @@ BEES_BOOK = {
 
 CREATURES = {"creatures": PAW, "companions": HEART, "bosses": SKULL}
 
-JOURNAL = {"stage_1": COG}   # Storage & Industry: one tab per stage, Stage I so far
+# ------------------------------------------------------------------ Artificer's Journal (Storage & Industry), owner's OK 24 Dec
+J_IRON = {"O": (52, 54, 64), "S": (118, 120, 130), "F": (168, 170, 178), "H": (222, 224, 230), "K": (84, 86, 96)}
+J_WOOD = {"W": (66, 42, 20), "D": (128, 88, 46), "L": (184, 138, 80)}
+# Getting Started is the mod's own Artificer's Hammer, made smaller.
+HAMMER = ("""
+......aaa....
+.....abca....
+....abcbda...
+...abcdbbda..
+...eccddbbdee
+...eeccdddcde
+.....efcdccce
+....ghefccfe.
+...ghijeffe..
+..ghij.eee...
+.ghij........
+ghij.........
+jjj..........
+""",{"a":(92,95,106),"b":(236,237,240),"c":(160,162,168),"d":(200,202,206),"e":(54,56,66),"f":(128,130,138),"g":(92,66,34),"h":(170,130,76),"i":(134,98,54),"j":(62,42,20)})
+
+FLAME = ("""
+......O......
+.....OFO.....
+.....ORFO....
+....ORFYO....
+...ORRFYFO...
+..ORRFYYFO...
+..ORFYYWYFO..
+.ORRFYWWYFO..
+.ORFYWWWYRO..
+.ORFYWWWYRO..
+..ORFYWYFRO..
+...OORRRRO...
+.....OOOO....
+""",{"O":(110,30,14),"R":(196,60,22),"F":(238,120,30),"Y":(252,196,70),"W":(255,244,190)})
+
+ORE = ("""
+....OOO......
+..OOHHSO.OO..
+.OHHAHSSOHSO.
+.OHAASSDOSSO.
+OHHASSSDDSSO.
+OHSSSDSSDDSO.
+OSSDDSSAASDO.
+.OSDSSAHASDO.
+.OSSDSSAASO..
+..OSDDSSSDO..
+..OOSDDDOO...
+....OOOO.....
+""",{"O":(82,58,44),"D":(138,98,72),"S":(186,146,110),"H":(222,190,154),"A":(244,224,198)})
+
+CHEST = ("""
+.OOOOOOOOOOO.
+OHHHHHHHHHHFO
+OHFFFFFFFFFSO
+OFFFFFFFFFFSO
+OOOOOAAOOOOOO
+OSDDDAKADDDSO
+OHFFFFAFFFFSO
+OFFFFFFFFFFSO
+OFFFFFFFFFFSO
+OFSSSSSSSSSSO
+OOOOOOOOOOOOO
+""",{"O":(70,44,22),"S":(112,74,38),"D":(150,104,56),"F":(176,128,70),"H":(214,172,110),"A":(200,200,206),"K":(70,70,78)})
+
+GRID = ("""
+OOOOOOOOOOOOO
+OHHHFOHHFOHFO
+OHFFSOHFSOFSO
+OFFSSOFSSOSSO
+OOOOOOOOOOOOO
+OHHFOVVPOHFFO
+OHFSOVPPOFFSO
+OFSSOPPDOFSSO
+OOOOOOOOOOOOO
+OHFFOHFFOHFSO
+OFFSOFFSOFSSO
+OFSSOFSSOSSSO
+OOOOOOOOOOOOO
+""",{"O":(74,48,26),"S":(128,88,46),"F":(170,124,70),"H":(212,170,110),"V":(232,206,255),"P":(178,120,240),"D":(110,64,170)})
+
+CRYSTAL = ("""
+.....O.......
+....OWO..O...
+....OHPO.OO..
+.O..OHPO.OHO.
+.OO.OHPOOHPO.
+.OHOOHPPOHPO.
+.OHPOHPPOHDO.
+..OHOHPDOPO..
+..OHPOPDOPO..
+...OHPPDDO...
+..OOOOOOOOO..
+.ODDSSSSDDDO.
+..OOOOOOOOO..
+""",{"O":(54,22,92),"D":(96,46,150),"P":(150,90,214),"H":(206,160,250),"W":(250,236,255),"S":(98,90,96)})
+
+RUNESTONE = ("""
+...OOOOOOO...
+..OHHHHSSSO..
+.OHSSSSSSSDO.
+.OHSVSVSVSDO.
+.OHSPSPSPSDO.
+.OHSSPPPSSDO.
+.OHSSSPSSSDO.
+.OHSSSPSSSDO.
+.OHSSSPSSSDO.
+.OHSSSSSSSDO.
+.OSDDDDDDDDO.
+..OOOOOOOOO..
+""",{"O":(56,52,58),"D":(92,88,96),"S":(132,128,136),"H":(176,172,180),"V":(226,200,255),"P":(160,96,240)})
+
+CORE = ("""
+....OOOOO....
+..OOGGGGGOO..
+.OGGO...OGGO.
+.OGO..W..OGO.
+OGO..OHO..OGO
+OGO.OHPDO.OGO
+OGO.OPPDO.OGO
+OGO..ODO..OGO
+.OGO..O..OGO.
+.OGGO...OGGO.
+..OOGGGGGOO..
+....OOOOO....
+""",{"O":(80,50,16),"G":(220,170,64),"W":(250,236,255),"H":(214,170,255),"P":(156,92,232),"D":(92,44,150)})
+
+# Arcane Quarry: vanilla's iron pickaxe, pixel for pixel (owner, 24 Dec: use the vanilla design when one exists).
+PICK = ("""
+....OOOOO....
+...OBHFFHOKW.
+....ODDDFFLX.
+........KHFD.
+.......KWXFHD
+......KLX.DFD
+.....KWX..DFD
+....KLX...DHD
+...KWX....DBD
+..KLX......D.
+.KWX.........
+KLX..........
+XX...........
+""", {"O": (68, 68, 68), "B": (255, 255, 255), "H": (216, 216, 216), "F": (193, 193, 193), "K": (73, 54, 21),
+      "W": (104, 78, 30), "D": (24, 24, 24), "L": (137, 103, 39), "X": (40, 30, 11)})
+
+JOURNAL = {   # one icon per tab, keyed by the journal's category ids (tools/industry_book/journal.py)
+    "basics": HAMMER, "machines": COG, "power": FLAME, "ores": ORE, "logistics": CHEST, "automation": GRID,
+    "resonance": CRYSTAL, "runes": RUNESTONE, "core": CORE, "quarry": PICK,
+}
 
 BOOKS = {"adventure_book": ADVENTURE, "field_guide": BEES_BOOK, "book_of_creatures": CREATURES, "artificers_journal": JOURNAL}
 

@@ -161,7 +161,7 @@ public class MixingVatBlockEntity extends BlockEntity {
         ItemStack one = held.copy(); ItemStack left = ItemHandlerHelper.insertItemStacked(inputs, one, false);
         if (left.getCount() == one.getCount()) { tell(p, "full"); return true; }
         if (!p.getAbilities().instabuild) held.setCount(left.getCount());
-        level.playSound(null, worldPosition, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.25f, 1.4f);
+        landed(0.25f, 1.4f);
         return true;
     }
     private boolean takeBack(Player p) {
@@ -246,6 +246,11 @@ public class MixingVatBlockEntity extends BlockEntity {
         }
         return true;
     }
+    /** Something goes in: a splash if there's liquid or a brew in it, a dull knock on the iron if it's dry (owner, 24 Dec). */
+    private void landed(float volume, float pitch) {
+        boolean wet = !tank.isEmpty() || bottles > 0;
+        level.playSound(null, worldPosition, wet ? SoundEvents.GENERIC_SPLASH : SoundEvents.METAL_HIT, SoundSource.BLOCKS, wet ? volume : 0.5f, wet ? pitch : 1.1f);
+    }
     private void catchDropped() {
         double rim = worldPosition.getY() + (16 + mount().dy()) / 16.0;
         AABB box = new AABB(worldPosition.getX() + .15, rim - .3, worldPosition.getZ() + .15, worldPosition.getX() + .85, rim + .6, worldPosition.getZ() + .85);
@@ -253,7 +258,7 @@ public class MixingVatBlockEntity extends BlockEntity {
             ItemStack st = e.getItem(), left = ItemHandlerHelper.insertItemStacked(inputs, st.copy(), false);
             if (left.getCount() == st.getCount()) continue;
             if (left.isEmpty()) e.discard(); else e.setItem(left);
-            level.playSound(null, worldPosition, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 0.3f, 1.3f);
+            landed(0.3f, 1.3f);
         }
     }
 
@@ -325,9 +330,9 @@ public class MixingVatBlockEntity extends BlockEntity {
         else if (tank.getFluid().getFluid().isSame(Fluids.WATER) && VatRules.bottles(tank.getFluidAmount()) > 0) {
             base = PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.WATER); n = VatRules.bottles(tank.getFluidAmount());
         } else return false;
-        for (int i = 0; i < INPUTS; i++) {
-            ItemStack in = inputs.getStackInSlot(i);
-            if (in.isEmpty() || BrewingRecipeRegistry.getOutput(base, in.copyWithCount(1)).isEmpty()) continue;
+        ItemStack first = firstStep(base);
+        if (!first.isEmpty()) {
+            ItemStack in = first;
             int need = VatRules.brews(n), have = count(s -> ItemStack.isSameItemSameTags(s, in));
             if (have < need) { status = "more"; return true; }
             int powders = (int) Math.ceil(Math.max(0, need - blaze) / (double) VatRules.BREWS_PER_BLAZE);
@@ -340,6 +345,41 @@ public class MixingVatBlockEntity extends BlockEntity {
             return true;
         }
         return false;
+    }
+
+    /**
+     * Which ingredient to brew next (owner, 24 Dec: throw in everything a potion needs at once and it should know which potion you
+     * mean). It tries every order of the different ingredients in the vat and takes the one that brews through the most of them,
+     * so Nether Wart goes before a Golden Carrot (Night Vision, not a Mundane Potion); between equal ones it keeps Blaze Powder for
+     * fuel and avoids ending on a Mundane or Thick Potion.
+     */
+    private ItemStack firstStep(ItemStack base) {
+        List<ItemStack> kinds = new ArrayList<>();
+        int fuelLeft = count(s -> s.is(Items.BLAZE_POWDER)) - (blaze > 0 ? 0 : 1);   // Blaze Powder the fire still needs stays fuel
+        for (int i = 0; i < INPUTS; i++) {
+            ItemStack in = inputs.getStackInSlot(i);
+            if (in.is(Items.BLAZE_POWDER) && fuelLeft <= 0) continue;
+            if (!in.isEmpty() && kinds.stream().noneMatch(k -> ItemStack.isSameItemSameTags(k, in)) && kinds.size() < 6) kinds.add(in.copyWithCount(1));
+        }
+        ItemStack[] best = {ItemStack.EMPTY}; int[] bestScore = {Integer.MIN_VALUE};
+        search(base, kinds, new boolean[kinds.size()], 0, false, ItemStack.EMPTY, best, bestScore);
+        return best[0];
+    }
+    private void search(ItemStack now, List<ItemStack> kinds, boolean[] used, int steps, boolean ateBlaze, ItemStack first, ItemStack[] best, int[] bestScore) {
+        if (steps > 0) {
+            var pot = PotionUtils.getPotion(now);
+            boolean dull = pot == Potions.MUNDANE || pot == Potions.THICK || pot == Potions.WATER;
+            int score = steps * 100 + (dull ? 0 : 50) + (ateBlaze ? 0 : 10);
+            if (score > bestScore[0]) { bestScore[0] = score; best[0] = first; }
+        }
+        for (int k = 0; k < kinds.size(); k++) {
+            if (used[k]) continue;
+            ItemStack out = BrewingRecipeRegistry.getOutput(now, kinds.get(k));
+            if (out.isEmpty()) continue;
+            used[k] = true;
+            search(out, kinds, used, steps + 1, ateBlaze || kinds.get(k).is(Items.BLAZE_POWDER), steps == 0 ? kinds.get(k) : first, best, bestScore);
+            used[k] = false;
+        }
     }
 
     private void finish() {

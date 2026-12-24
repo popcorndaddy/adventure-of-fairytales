@@ -38,8 +38,7 @@ public final class CoreRenderers {
     public static final ResourceLocation CRYSTAL = new ResourceLocation(NS, "block/core_crystal"), SHARD = new ResourceLocation(NS, "block/core_shard");
     public static final ResourceLocation[] GEMS = {new ResourceLocation(NS, "block/core_gem_rough"), new ResourceLocation(NS, "block/core_gem_cut"),
             new ResourceLocation(NS, "block/core_gem_polished"), new ResourceLocation(NS, "block/core_gem_radiant")};
-    static final ResourceLocation FLOOR = new ResourceLocation(NS, "block/core_floor"), FLOOR_LIT = new ResourceLocation(NS, "block/core_floor_lit"),
-            GLOW = new ResourceLocation(NS, "block/assembler_glow");
+    static final ResourceLocation FLOOR = new ResourceLocation(NS, "block/core_floor"), FLOOR_LIT = new ResourceLocation(NS, "block/core_floor_lit");
     /** Each ring: the axis it tilts about, its tilt, its turning speed (degrees a tick) and where it starts. */
     static final float[][] RING = {{1, 0, 0, 64, 2.2f, 0}, {0, 0, 1, -48, -1.4f, 30}, {1, 0, 0, 12, 0.6f, 60}};
     static final double CRYSTAL_Y = 1 + 30 / 16.0, REST_Y = 1 + 8 / 16.0;
@@ -60,7 +59,7 @@ public final class CoreRenderers {
             if (awake && CoreRules.wave(t) > 0 && CoreRules.wave(t) < 1) {
                 float w = (float) (CoreRules.wave(t) * 5.2), al = (float) (1 - CoreRules.wave(t));
                 ps.pushPose(); ps.translate(.5, .02, .5); ps.mulPose(Axis.XP.rotationDegrees(-90));
-                quad(ps, buf.getBuffer(RenderType.translucent()), sprite(GLOW), w, 0xF0E6FF, (int) (200 * al)); ps.popPose();
+                quad(ps, buf.getBuffer(Glow.ADD), sprite(Glow.SPRITE), w, 0xD9B8FF, (int) (230 * al)); ps.popPose();
             }
             // the great crystal: rests in the crown asleep; rises as it wakes; points at you when you're close
             double lift = awake ? CoreRules.crystalLift(t) : 0, bob = awake ? 1.2 / 16 * Math.sin(now * 0.06) * CoreRules.settle(t) : 0;
@@ -69,7 +68,8 @@ public final class CoreRenderers {
             Quaternionf point = new Quaternionf().rotationTo(new Vector3f(0, 1, 0), new Vector3f(0, 1, 0).lerp(you, (float) Math.min(1, a)).normalize());
             float spin = (float) Math.toRadians(45 + (awake ? 300 * CoreRules.smoother((t - 48) / 52) + Math.max(0, t - 100) * 1.5 : 0));
             model(ps, buf, CRYSTAL, c, point.mul(new Quaternionf().rotationY(spin)), 1, light, awake);
-            if (awake) RuneRenderers.halo(ps, buf, c.x, c.y, c.z, (float) (0.6 + 0.8 * CoreRules.crystalLift(t) + 0.5 * CoreRules.flash(t) + 0.3 * a), (int) (110 + 90 * CoreRules.flash(t) + 40 * a));
+            if (awake) RuneRenderers.halo(ps, buf, c.x, c.y, c.z, (float) (0.9 + 1.1 * CoreRules.crystalLift(t) + 0.6 * CoreRules.flash(t) + 0.3 * a), (int) (150 + 100 * CoreRules.flash(t) + 40 * a));
+            if (awake) RuneRenderers.halo(ps, buf, c.x, c.y, c.z, (float) (0.45 + 0.25 * Math.sin(now * 0.08)), (int) (170 * CoreRules.crystalLift(t)), Glow.PALE);
             // the rings: on the floor asleep; they lift and tilt as it wakes; they turn to face you, nested like an eye
             Quaternionf face = new Quaternionf().rotationTo(new Vector3f(0, 1, 0), you);
             for (int n = 0; n < 3; n++) {
@@ -89,7 +89,7 @@ public final class CoreRenderers {
                 double ang = Math.toRadians((t - 80) * 3.2 * sh + k * 90), rr = (8.5 + 2 * a) / 16;
                 Vec3 p = c.add(rr * Math.cos(ang), 3 / 16.0 * Math.sin(ang * 2 + k), rr * Math.sin(ang));
                 model(ps, buf, SHARD, p, new Quaternionf().rotationY((float) -ang), (float) sh, light, true);
-                RuneRenderers.halo(ps, buf, p.x, p.y, p.z, (float) (.25 * sh), 90);
+                RuneRenderers.halo(ps, buf, p.x, p.y, p.z, (float) (.4 * sh), 170);
             }
             // beams from each pylon's gem into the crystal, coloured by the gem's grade, reaching out as it wakes
             BlockPos o = be.getBlockPos();
@@ -98,21 +98,16 @@ public final class CoreRenderers {
                 if (!(level.getBlockEntity(pp) instanceof CorePylonBlockEntity pyl) || !(pyl.gem().getItem() instanceof GemItem g)) continue;
                 double k = CoreRules.beamReach(i, t); if (k <= 0) continue;
                 Vec3 from = new Vec3(pp.getX() - o.getX() + .5, gemY(i, t, now), pp.getZ() - o.getZ() + .5);
-                beam(ps, buf, o, from, from.add(c.subtract(from).scale(k)), (float) (.06 + .03 * a), g.grade.colour, (int) (150 + 70 * a));
+                Vec3 end = from.add(c.subtract(from).scale(k));
+                beam(ps, buf, o, from, end, (float) (.07 + .03 * a), g.grade.colour, (int) (190 + 50 * a));
+                for (int m = 0; m < 3; m++) {                                       // sparks running along it into the crystal
+                    double u = (now * 0.04 + m / 3.0 + i * 0.21) % 1.0;
+                    Vec3 sp = from.add(end.subtract(from).scale(u));
+                    RuneRenderers.halo(ps, buf, sp.x, sp.y, sp.z, .2f, (int) (230 * Math.sin(Math.PI * u)), Glow.PALE);
+                }
             }
             // what's floating in to be stored
-            for (var f : be.flights()) {
-                double ft = now - f.start();
-                var q = com.aof.industry.anim.TransitMotion.at(ft, new double[]{f.from().x, f.from().y, f.from().z}, new double[]{f.to().x, f.to().y, f.to().z});
-                if (ft < 0 || q.gone()) continue;
-                ps.pushPose(); ps.translate(q.x() - o.getX(), q.y() - o.getY(), q.z() - o.getZ());
-                ps.pushPose();
-                ps.mulPose(Axis.YP.rotationDegrees((float) q.yaw())); ps.mulPose(Axis.XP.rotationDegrees((float) q.pitch())); ps.mulPose(Axis.ZP.rotationDegrees((float) q.roll()));
-                float sc = (float) q.scale(); ps.scale(sc, sc, sc);
-                Minecraft.getInstance().getItemRenderer().renderStatic(f.stack(), ItemDisplayContext.GROUND, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, ps, buf, level, 0);
-                ps.popPose(); ps.popPose();
-                RuneRenderers.halo(ps, buf, q.x() - o.getX(), q.y() - o.getY() + .1, q.z() - o.getZ(), (float) (.42 * q.scale()), (int) (150 * Math.min(1, q.glow())));
-            }
+            for (var f : be.flights()) Flights.draw(ps, buf, level, o, f.stack(), now - f.start(), f.from(), f.to());
         }
         /** The height a pylon's gem floats at, from the Core's block (it rides 22 px over the pylon's base once lifted). */
         static double gemY(int i, double t, double now) {
@@ -151,7 +146,7 @@ public final class CoreRenderers {
             Vec3 at = new Vec3(.5, y, .5);
             float spin = (float) Math.toRadians(lit ? now * 2.5 + i * 40 : 45);
             model(ps, buf, GEMS[g.grade.ordinal()], at, new Quaternionf().rotationY(spin), 1, light, lit);
-            if (lit) RuneRenderers.halo(ps, buf, at.x, at.y, at.z, (float) (.3 + .25 * GemItem.fill(be.gem())), (int) (70 + 120 * GemItem.fill(be.gem())));
+            if (lit) RuneRenderers.halo(ps, buf, at.x, at.y, at.z, (float) (.5 + .35 * GemItem.fill(be.gem())), (int) (130 + 110 * GemItem.fill(be.gem())), g.grade.colour);
         }
         static final double AWAKE_T = CoreRules.AWAKEN;
     }
@@ -171,13 +166,19 @@ public final class CoreRenderers {
         float[][] c = {{-h, -h}, {-h, h}, {h, h}, {h, -h}}; float[] us = {t.getU0(), t.getU0(), t.getU1(), t.getU1()}, vs = {t.getV1(), t.getV0(), t.getV0(), t.getV1()};
         for (int i = 0; i < 4; i++) vc.vertex(m, c[i][0], c[i][1], 0).color(r, g, b, alpha).uv(us[i], vs[i]).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LightTexture.FULL_BRIGHT).normal(n, 0, 0, 1).endVertex();
     }
-    /** A beam of light from a to b (blocks, from block o's corner), a strip turned to face the camera. */
+    /** A beam of light from a to b (blocks, from block o's corner): strips turned to face the camera, adding light. */
     static void beam(PoseStack ps, MultiBufferSource buf, BlockPos o, Vec3 a, Vec3 b, float w, int rgb, int alpha) {
+        // owner, 24 Dec: brighter and easier to see: a wide soft glow in the colour round a near-white core, both adding light
+        int pale = (((rgb >> 16 & 255) + 2 * 255) / 3) << 16 | (((rgb >> 8 & 255) + 2 * 255) / 3) << 8 | ((rgb & 255) + 2 * 255) / 3;
+        strip(ps, buf, o, a, b, w * 2.4f, rgb, Math.min(255, (int) (alpha * 0.9)));
+        strip(ps, buf, o, a, b, w * 0.55f, pale, Math.min(255, alpha + 60));
+    }
+    private static void strip(PoseStack ps, MultiBufferSource buf, BlockPos o, Vec3 a, Vec3 b, float w, int rgb, int alpha) {
         Vec3 cam = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
         Vec3 along = b.subtract(a); if (along.lengthSqr() < 1e-6) return;
         Vec3 view = a.add(o.getX(), o.getY(), o.getZ()).subtract(cam);
         Vec3 side = along.cross(view); if (side.lengthSqr() < 1e-8) return; side = side.normalize().scale(w);
-        TextureAtlasSprite t = sprite(GLOW); VertexConsumer vc = buf.getBuffer(RenderType.translucent());
+        TextureAtlasSprite t = sprite(Glow.SPRITE); VertexConsumer vc = buf.getBuffer(Glow.ADD);
         Matrix4f pose = ps.last().pose(); Matrix3f n = ps.last().normal();
         int r = rgb >> 16 & 255, g = rgb >> 8 & 255, bl = rgb & 255; float vm = (t.getV0() + t.getV1()) / 2;
         Vec3[] p = {a.subtract(side), a.add(side), b.add(side), b.subtract(side)};

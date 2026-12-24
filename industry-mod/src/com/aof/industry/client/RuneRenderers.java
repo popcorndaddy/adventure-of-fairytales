@@ -32,7 +32,6 @@ public final class RuneRenderers {
     private RuneRenderers() {}
     public static final ResourceLocation RING = new ResourceLocation("aof_industry", "block/rune_table_ring"),
             RING_LIT = new ResourceLocation("aof_industry", "block/rune_table_ring_lit");
-    private static final ResourceLocation GLOW = new ResourceLocation("aof_industry", "block/assembler_glow");
 
     static TextureAtlasSprite sprite(ResourceLocation id) { return Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(id); }
 
@@ -53,10 +52,12 @@ public final class RuneRenderers {
         Minecraft.getInstance().getItemRenderer().renderStatic(s, ItemDisplayContext.GROUND, light, OverlayTexture.NO_OVERLAY, ps, buf, Minecraft.getInstance().level, (int) at.asLong());
         ps.popPose();
     }
-    static void halo(PoseStack ps, MultiBufferSource buf, double x, double y, double z, float size, int alpha) {
+    static void halo(PoseStack ps, MultiBufferSource buf, double x, double y, double z, float size, int alpha) { halo(ps, buf, x, y, z, size, alpha, Glow.VIOLET); }
+    /** A soft glowing dot facing the camera, that adds light (Glow), tinted. */
+    static void halo(PoseStack ps, MultiBufferSource buf, double x, double y, double z, float size, int alpha, int rgb) {
         if (alpha <= 2) return;
         ps.pushPose(); ps.translate(x, y, z); ps.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
-        quad(ps, buf.getBuffer(RenderType.translucent()), sprite(GLOW), size, 1, alpha);
+        CoreRenderers.quad(ps, buf.getBuffer(Glow.ADD), sprite(Glow.SPRITE), size, rgb, Math.min(255, alpha));
         ps.popPose();
     }
 
@@ -64,6 +65,9 @@ public final class RuneRenderers {
         public Table(BlockEntityRendererProvider.Context c) {}
         @Override public void render(RuneTableBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
             var level = be.getLevel(); if (level == null) return;
+            // owner, 24 Dec: like the Rune Core, the table shows where its pedestals go until all four stand
+            for (BlockPos o : com.aof.industry.rune.RuneTableBlockEntity.PEDESTALS)
+                MultiblockGhost.one(level, be.getBlockPos().offset(o), com.aof.industry.Registry.RUNE_PEDESTAL.get().defaultBlockState(), ps, be.getBlockPos(), buf);
             double now = level.getGameTime() + pt, t = be.busy() ? now - be.start() : RuneRules.END;
             int lit = 0; for (int i = 0; i < 8; i++) if (RuneRules.glyph(i, t) > 0.5) lit++;
             ps.pushPose();

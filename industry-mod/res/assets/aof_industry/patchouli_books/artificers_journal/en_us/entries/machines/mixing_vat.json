@@ -17,7 +17,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)Create's mixing recipes$(li)Farmer's Delight's cooking pot recipes$(li)Potions: a bucket of water makes 3 bottles; one blaze powder lasts 20 brews$(li)Dyeing, in water",
+   "text": "$(li)Create's mixing recipes$(li)Farmer's Delight's cooking pot recipes$(li)Potions: a bucket of water makes 3 bottles; one blaze powder lasts 20 brews. Put in every ingredient at once and the vat brews them in the right order.$(li)Dyeing, in water",
    "title": "Recipes"
   },
   {

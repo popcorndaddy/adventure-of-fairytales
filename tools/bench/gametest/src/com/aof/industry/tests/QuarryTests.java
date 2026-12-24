@@ -81,6 +81,20 @@ public final class QuarryTests {
         });
     }
 
+    /** Owner, 23 Dec: no hidden store. With no Rune Core and no chest against the controller, it says so and won't start. */
+    @InGame(ticks = 20)
+    public static void itWontStartWithNowhereToPutItems(GameTestHelper h) {
+        var q = build(h, 4);
+        q.setPickaxe(new ItemStack(Items.DIAMOND_PICKAXE));
+        q.press(QuarryControllerBlockEntity.START, h.makeMockPlayer());
+        is(!q.running() && q.status() == QuarryControllerBlockEntity.Status.NO_STORAGE, "it asks for a chest: " + q.status());
+        h.setBlock(new BlockPos(1, 3, 2), Blocks.CHEST);
+        q.press(QuarryControllerBlockEntity.START, h.makeMockPlayer());
+        is(q.running(), "with a chest on it, it starts: " + q.status());
+        q.press(QuarryControllerBlockEntity.START, h.makeMockPlayer());
+        h.succeed();
+    }
+
     @InGame(ticks = 20)
     public static void theIgnoreListTakesItemsTagsAndMods(GameTestHelper h) {
         var q = build(h, 0);

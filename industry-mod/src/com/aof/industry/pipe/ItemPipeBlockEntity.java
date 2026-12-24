@@ -156,6 +156,7 @@ public class ItemPipeBlockEntity extends BlockEntity {
         return s;
     }
 
+    private int nextSlot;
     /** Take one lot from the container on side {@code d} and send it off. */
     private boolean take(Level level, Direction d) {
         if (com.aof.industry.conveyor.ConveyorRules.runsInto(level, worldPosition.relative(d), worldPosition)) return false;       // it brings things here itself
@@ -163,7 +164,11 @@ public class ItemPipeBlockEntity extends BlockEntity {
         if (from == null || trips.size() >= MAX_TRIPS) return false;
         List<Routes.Route> routes = null;
         List<ItemStack> tried = new ArrayList<>();
-        for (int i = 0; i < from.getSlots() && tried.size() < KINDS; i++) {
+        // it looks at up to KINDS kinds a lot, carrying on from where it stopped last time, so a chest full of things with nowhere to
+        // go never hides the ones that have somewhere (owner, 24 Dec: "It took none of it")
+        int slots = from.getSlots(), last = nextSlot - 1;
+        for (int k = 0; k < slots && tried.size() < KINDS; k++) {
+            int i = (nextSlot + k) % slots; last = i;
             ItemStack can = from.extractItem(i, ServerConfig.PIPE_ITEMS.get(), true);
             if (can.isEmpty() || !lets(d, can) || tried.stream().anyMatch(t -> ItemStack.isSameItemSameTags(t, can))) continue;
             tried.add(can);
@@ -174,16 +179,18 @@ public class ItemPipeBlockEntity extends BlockEntity {
                 ItemStack got = from.extractItem(i, n, false);
                 if (got.isEmpty()) break;
                 trips.add(new Trip(got, worldPosition, d.get3DDataValue(), r.turns(), level.getGameTime()));
+                nextSlot = i;
                 return true;
             }
         }
+        if (slots > 0) nextSlot = (last + 1) % slots;
         return false;
     }
 
     /** How many of {@code s} fit at the end of {@code r}, counting what this pipe already has on the way there. */
     private int room(Level level, Routes.Route r, ItemStack s, BlockPos source) {
         BlockPos pipe = BlockPos.of(r.pipe()); Direction side = Direction.from3DDataValue(r.side());
-        if (pipe.relative(side).equals(source)) return 0;                        // never back into the same container
+        if (PipeAccess.sameStore(level, pipe.relative(side), source)) return 0;  // never back into the same container (either half)
         IItemHandler to = container(level, pipe, side);
         if (to == null) return 0;
         if (level.getBlockEntity(pipe) instanceof ItemPipeBlockEntity end && !end.lets(side, s)) return 0;   // that end's filter turns it away

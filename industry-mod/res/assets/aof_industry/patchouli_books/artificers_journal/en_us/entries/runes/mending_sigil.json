@@ -1,0 +1,25 @@
+{
+ "name": "Mending Sigil",
+ "icon": "aof_industry:mending_sigil",
+ "category": "aof_industry:runes",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:mending_sigil",
+   "text": "On a Reclaimer, the $(item)Mending Sigil$() takes damaged gear apart as if it were new, and gems keep their rarity.",
+   "link_recipe": true
+  },
+  {
+   "type": "aof_industry:ritual",
+   "centre": "aof_industry:blank_sigil",
+   "p1": "minecraft:enchanted_book{StoredEnchantments:[{id:\"minecraft:mending\"}]}",
+   "p2": "minecraft:diamond_block",
+   "p3": "minecraft:echo_shard",
+   "p4": "minecraft:echo_shard",
+   "result": "aof_industry:mending_sigil",
+   "title": "Ritual",
+   "text": "Costs 20,000 Resonance."
+  }
+ ]
+}
