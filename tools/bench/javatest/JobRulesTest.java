@@ -102,6 +102,11 @@ public class JobRulesTest {
                 && !JobRules.fullMoonNight(0, 6000));
         check("Moonpetals spread only on a full moon night, now and then",
                 JobRules.moonpetalSpreads(true, 0.05) && !JobRules.moonpetalSpreads(true, 0.5) && !JobRules.moonpetalSpreads(false, 0.0));
+        // Serene Seasons: winter makes everywhere one step colder, summer one step warmer, never past the ends
+        check("winter is a step colder", JobRules.seasonal(JobRules.Band.MILD, -1) == JobRules.Band.COLD && JobRules.seasonal(JobRules.Band.HOT, -1) == JobRules.Band.MILD);
+        check("cold stays cold in winter", JobRules.seasonal(JobRules.Band.COLD, -1) == JobRules.Band.COLD);
+        check("summer is a step warmer, hot stays hot", JobRules.seasonal(JobRules.Band.COLD, 1) == JobRules.Band.MILD && JobRules.seasonal(JobRules.Band.HOT, 1) == JobRules.Band.HOT);
+        check("spring and autumn change nothing", JobRules.seasonal(JobRules.Band.MILD, 0) == JobRules.Band.MILD);
         System.out.println(pass + "/" + (pass + fail) + " passed");
         if (fail > 0) System.exit(1);
     }

@@ -115,6 +115,7 @@ public final class SelfTest {
             step("Soulforged gear", () -> soul(origin));
             step("Hive Altar", () -> hiveAltar(origin));
             step("Phase 6: the Ancient Bee, Heirloom Seeds, Field Notes, Thunder Nests", () -> ancient(origin));
+            step("Phase 7a: the Nectar Still and its tonics", () -> still(origin));
         } finally {
             // take charms off first, or removing a post would drop its charm into the world
             for (com.aof.mysticalbees.garden.GardenPostBlockEntity pb : posts) pb.takeCharm();
@@ -1700,6 +1701,49 @@ public final class SelfTest {
         check(altar.output().is(MysticalBees.STORMFORGED_INGOT.get()) && altar.output().getCount() == 3 && altar.stack().getCount() == 2,
                 "The Hive Altar makes 3 Stormforged Ingots in one activation", "output " + altar.output() + ", centre " + altar.stack());
         altar.setStack(ItemStack.EMPTY); altar.setOutput(ItemStack.EMPTY);   // nothing spills when the test area is cleared
+    }
+
+    /** Phase 7a (approved 23 Dec): the Nectar Still brews, hoppers can run it, tonics do what they say. */
+    private void still(BlockPos o) {
+        BlockPos at = o.offset(26, 1, 14);
+        set(at, com.aof.mysticalbees.still.Still.STILL.get().defaultBlockState());
+        if (!(level.getBlockEntity(at) instanceof com.aof.mysticalbees.still.NectarStillBlockEntity be)) { bad("The Nectar Still has its block entity"); return; }
+        var items = be.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER).orElse(null);
+        check(items != null, "Hoppers can reach the Nectar Still", "no item handler");
+        if (items == null) return;
+        items.insertItem(0, new ItemStack(net.minecraft.world.item.Items.HONEY_BOTTLE), false);
+        items.insertItem(0, new ItemStack(com.aof.mysticalbees.species.SpeciesItems.STORM_ESSENCE.get()), false);
+        items.insertItem(0, new ItemStack(net.minecraft.world.item.Items.GUNPOWDER), false);
+        items.insertItem(0, new ItemStack(net.minecraft.world.item.Items.GLASS_BOTTLE, 2), false);
+        check(be.honey() == com.aof.mysticalbees.still.TonicRules.HONEY_BOTTLE, "A hopper pours a honey bottle in", "honey " + be.honey());
+        for (int i = 0; i <= com.aof.mysticalbees.still.TonicRules.BREW_TICKS + 1; i++)
+            com.aof.mysticalbees.still.NectarStillBlockEntity.tick(level, at, level.getBlockState(at), be);
+        check(be.waiting() == 3 && be.ready() == com.aof.mysticalbees.still.TonicRules.Tonic.STORM,
+                "Honey and Storm Essence brew three Storm tonics", "waiting " + be.waiting() + ", ready " + be.ready());
+        ItemStack out = items.extractItem(1, 1, false);
+        check(out.getItem() == com.aof.mysticalbees.still.Still.SPLASH_TONIC.get()
+                        && com.aof.mysticalbees.still.TonicItem.tonic(out) == com.aof.mysticalbees.still.TonicRules.Tonic.STORM,
+                "With gunpowder in, a hopper below takes out a Splash Tonic of the Storm", "got " + out);
+
+        FakePlayer fp = FakePlayerFactory.getMinecraft(level);
+        com.aof.mysticalbees.still.TonicEffects.drink(com.aof.mysticalbees.still.TonicRules.Tonic.STORM, fp, 200);
+        check(fp.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED) && fp.hasEffect(net.minecraft.world.effect.MobEffects.DIG_SPEED),
+                "A Storm tonic gives Speed and Haste", "effects " + fp.getActiveEffects());
+        fp.setTicksFrozen(100);
+        new com.aof.mysticalbees.still.TonicEffects.FrostWard().applyEffectTick(fp, 0);
+        check(fp.getTicksFrozen() == 0, "Frost Ward stops freezing", "frozen " + fp.getTicksFrozen());
+        fp.removeAllEffects();
+
+        BlockPos soil = o.offset(28, 0, 14), crop = soil.above();
+        set(soil, Blocks.FARMLAND.defaultBlockState());
+        set(crop, Blocks.WHEAT.defaultBlockState());
+        com.aof.mysticalbees.still.TonicEffects.splash(level, com.aof.mysticalbees.still.TonicRules.Tonic.GROWTH,
+                net.minecraft.world.phys.Vec3.atCenterOf(crop), crop, fp);
+        check(com.aof.mysticalbees.garden.GardenData.get(level).thriving(crop, level.getGameTime()),
+                "A Splash Tonic of Growth makes the crops around it Thriving", "the wheat isn't Thriving");
+        if (net.minecraftforge.fml.ModList.get().isLoaded("create"))
+            check(level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "create/pressing/ember_comb")).isPresent(),
+                    "Create's Mechanical Press opens Ember Combs", "recipe missing");
     }
 
     /** Phase 6 (owner, 23 Dec): the Ancient Bee, Heirloom Seeds, Field Notes and the Aether's Thunder Nests. */

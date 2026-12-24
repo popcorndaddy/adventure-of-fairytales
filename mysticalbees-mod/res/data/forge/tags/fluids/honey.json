@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "productivebees:honey",
+      "required": false
+    },
+    {
+      "id": "create:honey",
+      "required": false
+    }
+  ]
+}

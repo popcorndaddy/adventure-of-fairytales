@@ -2,5 +2,75 @@
  "parent": "minecraft:item/handheld",
  "textures": {
   "layer0": "mysticalbees:item/soul_scythe"
+ },
+ "display": {
+  "thirdperson_righthand": {
+   "rotation": [
+    0,
+    -90,
+    55
+   ],
+   "translation": [
+    0,
+    2.32,
+    -11.8
+   ],
+   "scale": [
+    2.2,
+    2.2,
+    2.2
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    0,
+    90,
+    -55
+   ],
+   "translation": [
+    0,
+    2.32,
+    -11.8
+   ],
+   "scale": [
+    2.2,
+    2.2,
+    2.2
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    5,
+    -15,
+    -28
+   ],
+   "translation": [
+    2,
+    8,
+    -2
+   ],
+   "scale": [
+    1.6,
+    1.6,
+    1.6
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    5,
+    15,
+    28
+   ],
+   "translation": [
+    2,
+    8,
+    -2
+   ],
+   "scale": [
+    1.6,
+    1.6,
+    1.6
+   ]
+  }
  }
 }

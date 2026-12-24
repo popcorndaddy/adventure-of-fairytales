@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mysticalbees:nursery_wax",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:glow_wax",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:soul_wax",
+      "required": false
+    }
+  ]
+}

@@ -68,7 +68,8 @@ public class MysticalBee extends ProductiveBee {
     /** The climate band where the bee is now: biome temperature, and every biome counts as cold high up. */
     public JobRules.Band climateHere() {
         BlockPos pos = blockPosition();
-        return JobRules.band(level().getBiome(pos).value().getBaseTemperature(), pos.getY());
+        return JobRules.seasonal(JobRules.band(level().getBiome(pos).value().getBaseTemperature(), pos.getY()),
+                com.aof.mysticalbees.compat.Seasons.shift(level()));
     }
 
     /** The climate band its species likes, or null before it is known (on a client, until the server syncs it). */

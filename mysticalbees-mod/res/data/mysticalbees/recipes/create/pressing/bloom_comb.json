@@ -1,0 +1,30 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "mysticalbees:bloom_comb"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "minecraft:bone_meal",
+      "chance": 0.5
+    },
+    {
+      "item": "mysticalbees:verdant_pollen",
+      "chance": 0.25
+    },
+    {
+      "item": "productivebees:wax"
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

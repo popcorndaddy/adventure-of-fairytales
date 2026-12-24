@@ -1,0 +1,38 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "mysticalbees:glow_comb"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:glowstone_dust"
+    },
+    {
+      "item": "minecraft:glowstone_dust",
+      "chance": 0.5
+    },
+    {
+      "item": "minecraft:glow_berries",
+      "chance": 0.4
+    },
+    {
+      "item": "minecraft:glow_berries",
+      "chance": 0.5
+    },
+    {
+      "item": "minecraft:glow_ink_sac",
+      "chance": 0.1
+    },
+    {
+      "item": "mysticalbees:glow_wax"
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

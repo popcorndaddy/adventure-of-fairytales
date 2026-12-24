@@ -1,0 +1,63 @@
+{
+ "name": "Tonics",
+ "icon": "mysticalbees:nectar_still",
+ "category": "mysticalbees:still",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "What goes in decides the tonic. Splash Tonics thrown at players and mobs work like splash potions: the closer, the longer the effect lasts.",
+   "title": "Tonics"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Inferium Essence$(br2)$()Thrown on crops: every crop within 2 blocks becomes $(bold)Thriving$() at once. Always a Splash Tonic.",
+   "title": "Tonic of Growth"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Honeybloom Essence$(br2)$()Thrown on a Productive Bees hive: its bees work $(bold)twice as fast$() for 10 minutes. Always a Splash Tonic.",
+   "title": "Tonic of the Hive"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Moon Pollen$(br2)$()Thrown on a hive: its bees are $(bold)content$() for 10 minutes, whatever is wrong, like a Calm Hive Upgrade. Always a Splash Tonic.",
+   "title": "Tonic of Calm"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Storm Essence$(br2)$()Speed II and Haste for 3:00.",
+   "title": "Tonic of the Storm"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Ember Essence$(br2)$()Fire Resistance and Strength for 3:00.",
+   "title": "Tonic of Embers"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Frost Essence$(br2)$()Resistance and $(bold)Frost Ward$() for 3:00. Frost Ward stops you freezing, even in powder snow.",
+   "title": "Tonic of Frost"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Mossbloom Essence$(br2)$()Regeneration II for 1:00.",
+   "title": "Tonic of Verdance"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Echo Pollen$(br2)$()Night Vision and $(bold)Hush$() for 3:00. With Hush, your steps make no vibration, so sculk sensors and the Warden don't hear you walk.",
+   "title": "Tonic of Echoes"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Ancient Nectar$(br2)$()Luck II for 5:00: better finds when fishing and brushing.",
+   "title": "Tonic of the Ancients"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Arcane Essence$(br2)$()Restores 200 mana. Needs Iron's Spells 'n Spellbooks.",
+   "title": "Tonic of Mana"
+  }
+ ]
+}

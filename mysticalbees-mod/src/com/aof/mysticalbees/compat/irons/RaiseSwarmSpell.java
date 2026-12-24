@@ -17,6 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 
@@ -70,6 +71,14 @@ public class RaiseSwarmSpell extends AbstractSpell {
 
     @Override
     public Optional<SoundEvent> getCastFinishSound() { return Optional.of(SoundEvents.SOUL_ESCAPE); }
+
+    /** Iron's plays spell sounds at volume 2; the angry buzz is loud at that level (owner, 24 Dec), so this spell plays softer. */
+    public static final float SOUND_VOLUME = 0.5F;
+
+    @Override
+    public void playSound(Optional<SoundEvent> sound, Entity entity) {
+        sound.ifPresent(s -> entity.playSound(s, SOUND_VOLUME, 0.9F + entity.level().random.nextFloat() * 0.2F));
+    }
 
     @Override
     public void onCast(Level level, int spellLevel, LivingEntity caster, CastSource source, MagicData data) {

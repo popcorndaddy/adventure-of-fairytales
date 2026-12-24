@@ -19,4 +19,12 @@ public final class IronsSpells {
     }
 
     private IronsSpells() {}
+
+    /** The Mana tonic: tops up Iron's mana, capped at the player's maximum, and tells their screen. */
+    public static void addMana(net.minecraft.server.level.ServerPlayer p, float amount) {
+        var data = io.redspace.ironsspellbooks.api.magic.MagicData.getPlayerMagicData(p);
+        float max = (float) p.getAttributeValue(io.redspace.ironsspellbooks.api.registry.AttributeRegistry.MAX_MANA.get());
+        data.setMana(Math.min(max, data.getMana() + amount));
+        io.redspace.ironsspellbooks.setup.Messages.sendToPlayer(new io.redspace.ironsspellbooks.network.SyncManaPacket(data), p);
+    }
 }

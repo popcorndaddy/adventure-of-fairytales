@@ -1,0 +1,34 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "mysticalbees:ghost_comb"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:soul_sand"
+    },
+    {
+      "item": "minecraft:soul_sand",
+      "chance": 0.5
+    },
+    {
+      "item": "mysticalagriculture:soulium_dust",
+      "chance": 0.4
+    },
+    {
+      "item": "mysticalbees:ectoplasm",
+      "chance": 0.35
+    },
+    {
+      "item": "mysticalbees:soul_wax"
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

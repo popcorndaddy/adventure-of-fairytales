@@ -1,0 +1,33 @@
+{
+  "type": "farmersdelight:cooking",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "cookingtime": 200,
+  "experience": 0.35,
+  "recipe_book_tab": "misc",
+  "ingredients": [
+    {
+      "tag": "forge:crops/wheat"
+    },
+    {
+      "tag": "forge:crops/wheat"
+    },
+    {
+      "tag": "forge:eggs"
+    },
+    {
+      "item": "minecraft:honey_bottle"
+    },
+    {
+      "item": "mysticalbees:bloom_pollen"
+    }
+  ],
+  "result": {
+    "item": "mysticalbees:honey_cake_slice",
+    "count": 4
+  }
+}

@@ -1,0 +1,624 @@
+{
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:translucent",
+ "textures": {
+  "particle": "mysticalbees:block/nectar_still_pot",
+  "pot": "mysticalbees:block/nectar_still_pot",
+  "pot_front": "mysticalbees:block/nectar_still_pot_front",
+  "pot_top": "mysticalbees:block/nectar_still_pot_top",
+  "hearth": "mysticalbees:block/nectar_still_hearth",
+  "hearth_front": "mysticalbees:block/nectar_still_hearth_front",
+  "hearth_top": "mysticalbees:block/nectar_still_hearth_top",
+  "glass": "mysticalbees:block/nectar_still_glass",
+  "copper": "mysticalbees:block/nectar_still_copper",
+  "flask": "mysticalbees:block/nectar_still_flask"
+ },
+ "elements": [
+  {
+   "from": [
+    0.5,
+    0,
+    0.5
+   ],
+   "to": [
+    15.5,
+    4,
+    15.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#hearth_front"
+    },
+    "south": {
+     "texture": "#hearth"
+    },
+    "east": {
+     "texture": "#hearth"
+    },
+    "west": {
+     "texture": "#hearth"
+    },
+    "up": {
+     "texture": "#hearth_top"
+    },
+    "down": {
+     "texture": "#hearth_top"
+    }
+   },
+   "name": "hearth"
+  },
+  {
+   "from": [
+    4,
+    4,
+    4
+   ],
+   "to": [
+    12,
+    5,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pot"
+    },
+    "south": {
+     "texture": "#pot"
+    },
+    "east": {
+     "texture": "#pot"
+    },
+    "west": {
+     "texture": "#pot"
+    }
+   },
+   "name": "pot foot"
+  },
+  {
+   "from": [
+    3,
+    5,
+    3
+   ],
+   "to": [
+    13,
+    10,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pot_front"
+    },
+    "south": {
+     "texture": "#pot"
+    },
+    "east": {
+     "texture": "#pot"
+    },
+    "west": {
+     "texture": "#pot"
+    },
+    "up": {
+     "texture": "#pot_top"
+    },
+    "down": {
+     "texture": "#pot_top"
+    }
+   },
+   "name": "pot"
+  },
+  {
+   "from": [
+    4,
+    10,
+    4
+   ],
+   "to": [
+    12,
+    11,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pot"
+    },
+    "south": {
+     "texture": "#pot"
+    },
+    "east": {
+     "texture": "#pot"
+    },
+    "west": {
+     "texture": "#pot"
+    },
+    "up": {
+     "texture": "#pot_top"
+    }
+   },
+   "name": "pot shoulder"
+  },
+  {
+   "from": [
+    4.5,
+    11,
+    4.5
+   ],
+   "to": [
+    11.5,
+    11.75,
+    11.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#copper"
+    },
+    "south": {
+     "texture": "#copper"
+    },
+    "east": {
+     "texture": "#copper"
+    },
+    "west": {
+     "texture": "#copper"
+    },
+    "up": {
+     "texture": "#copper"
+    },
+    "down": {
+     "texture": "#copper"
+    }
+   },
+   "name": "glass collar"
+  },
+  {
+   "from": [
+    4.75,
+    11.75,
+    4.75
+   ],
+   "to": [
+    11.25,
+    15,
+    11.25
+   ],
+   "faces": {
+    "north": {
+     "texture": "#glass"
+    },
+    "south": {
+     "texture": "#glass"
+    },
+    "east": {
+     "texture": "#glass"
+    },
+    "west": {
+     "texture": "#glass"
+    },
+    "up": {
+     "texture": "#glass"
+    }
+   },
+   "name": "glass head"
+  },
+  {
+   "from": [
+    4.25,
+    11.75,
+    4.25
+   ],
+   "to": [
+    5.25,
+    15,
+    5.25
+   ],
+   "faces": {
+    "north": {
+     "texture": "#copper"
+    },
+    "south": {
+     "texture": "#copper"
+    },
+    "east": {
+     "texture": "#copper"
+    },
+    "west": {
+     "texture": "#copper"
+    },
+    "up": {
+     "texture": "#copper"
+    },
+    "down": {
+     "texture": "#copper"
+    }
+   },
+   "name": "glass rib"
+  },
+  {
+   "from": [
+    10.75,
+    11.75,
+    4.25
+   ],
+   "to": [
+    11.75,
+    15,
+    5.25
+   ],
+   "faces": {
+    "north": {
+     "texture": "#copper"
+    },
+    "south": {
+     "texture": "#copper"
+    },
+    "east": {
+     "texture": "#copper"
+    },
+    "west": {
+     "texture": "#copper"
+    },
+    "up": {
+     "texture": "#copper"
+    },
+    "down": {
+     "texture": "#copper"
+    }
+   },
+   "name": "glass rib"
+  },
+  {
+   "from": [
+    4.25,
+    11.75,
+    10.75
+   ],
+   "to": [
+    5.25,
+    15,
+    11.75
+   ],
+   "faces": {
+    "north": {
+     "texture": "#copper"
+    },
+    "south": {
+     "texture": "#copper"
+    },
+    "east": {
+     "texture": "#copper"
+    },
+    "west": {
+     "texture": "#copper"
+    },
+    "up": {
+     "texture": "#copper"
+    },
+    "down": {
+     "texture": "#copper"
+    }
+   },
+   "name": "glass rib"
+  },
+  {
+   "from": [
+    10.75,
+    11.75,
+    10.75
+   ],
+   "to": [
+    11.75,
+    15,
+    11.75
+   ],
+   "faces": {
+    "north": {
+     "texture": "#copper"
+    },
+    "south": {
+     "texture": "#copper"
+    },
+    "east": {
+     "texture": "#copper"
+    },
+    "west": {
+     "texture": "#copper"
+    },
+    "up": {
+     "texture": "#copper"
+    },
+    "down": {
+     "texture": "#copper"
+    }
+   },
+   "name": "glass rib"
+  },
+  {
+   "from": [
+    4.25,
+    15,
+    4.25
+   ],
+   "to": [
+    11.75,
+    15.5,
+    5.25
+   ],
+   "faces": {
+    "north": {
+     "texture": "#copper"
+    },
+    "south": {
+     "texture": "#copper"
+    },
+    "east": {
+     "texture": "#copper"
+    },
+    "west": {
+     "texture": "#copper"
+    },
+    "up": {
+     "texture": "#copper"
+    },
+    "down": {
+     "texture": "#copper"
+    }
+   },
+   "name": "top frame north"
+  },
+  {
+   "from": [
+    4.25,
+    15,
+    10.75
+   ],
+   "to": [
+    11.75,
+    15.5,
+    11.75
+   ],
+   "faces": {
+    "north": {
+     "texture": "#copper"
+    },
+    "south": {
+     "texture": "#copper"
+    },
+    "east": {
+     "texture": "#copper"
+    },
+    "west": {
+     "texture": "#copper"
+    },
+    "up": {
+     "texture": "#copper"
+    },
+    "down": {
+     "texture": "#copper"
+    }
+   },
+   "name": "top frame south"
+  },
+  {
+   "from": [
+    4.25,
+    15,
+    5.25
+   ],
+   "to": [
+    5.25,
+    15.5,
+    10.75
+   ],
+   "faces": {
+    "north": {
+     "texture": "#copper"
+    },
+    "south": {
+     "texture": "#copper"
+    },
+    "east": {
+     "texture": "#copper"
+    },
+    "west": {
+     "texture": "#copper"
+    },
+    "up": {
+     "texture": "#copper"
+    },
+    "down": {
+     "texture": "#copper"
+    }
+   },
+   "name": "top frame west"
+  },
+  {
+   "from": [
+    10.75,
+    15,
+    5.25
+   ],
+   "to": [
+    11.75,
+    15.5,
+    10.75
+   ],
+   "faces": {
+    "north": {
+     "texture": "#copper"
+    },
+    "south": {
+     "texture": "#copper"
+    },
+    "east": {
+     "texture": "#copper"
+    },
+    "west": {
+     "texture": "#copper"
+    },
+    "up": {
+     "texture": "#copper"
+    },
+    "down": {
+     "texture": "#copper"
+    }
+   },
+   "name": "top frame east"
+  },
+  {
+   "from": [
+    6,
+    15.5,
+    6
+   ],
+   "to": [
+    10,
+    16,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#copper"
+    },
+    "south": {
+     "texture": "#copper"
+    },
+    "east": {
+     "texture": "#copper"
+    },
+    "west": {
+     "texture": "#copper"
+    },
+    "up": {
+     "texture": "#copper"
+    },
+    "down": {
+     "texture": "#copper"
+    }
+   },
+   "name": "cap"
+  },
+  {
+   "from": [
+    7.25,
+    14,
+    1.5
+   ],
+   "to": [
+    8.75,
+    15.25,
+    4.25
+   ],
+   "faces": {
+    "north": {
+     "texture": "#copper"
+    },
+    "south": {
+     "texture": "#copper"
+    },
+    "east": {
+     "texture": "#copper"
+    },
+    "west": {
+     "texture": "#copper"
+    },
+    "up": {
+     "texture": "#copper"
+    },
+    "down": {
+     "texture": "#copper"
+    }
+   },
+   "name": "swan neck"
+  },
+  {
+   "from": [
+    7.25,
+    8,
+    1.5
+   ],
+   "to": [
+    8.75,
+    14,
+    2.75
+   ],
+   "faces": {
+    "north": {
+     "texture": "#copper"
+    },
+    "south": {
+     "texture": "#copper"
+    },
+    "east": {
+     "texture": "#copper"
+    },
+    "west": {
+     "texture": "#copper"
+    },
+    "up": {
+     "texture": "#copper"
+    },
+    "down": {
+     "texture": "#copper"
+    }
+   },
+   "name": "down pipe"
+  },
+  {
+   "from": [
+    6.5,
+    4,
+    0.75
+   ],
+   "to": [
+    9.5,
+    7,
+    3.75
+   ],
+   "faces": {
+    "north": {
+     "texture": "#flask"
+    },
+    "south": {
+     "texture": "#flask"
+    },
+    "east": {
+     "texture": "#flask"
+    },
+    "west": {
+     "texture": "#flask"
+    },
+    "up": {
+     "texture": "#flask"
+    }
+   },
+   "name": "flask"
+  },
+  {
+   "from": [
+    7.5,
+    7,
+    1.75
+   ],
+   "to": [
+    8.5,
+    8,
+    2.75
+   ],
+   "faces": {
+    "north": {
+     "texture": "#flask"
+    },
+    "south": {
+     "texture": "#flask"
+    },
+    "east": {
+     "texture": "#flask"
+    },
+    "west": {
+     "texture": "#flask"
+    }
+   },
+   "name": "flask neck"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "name": "Nectar Still",
+ "icon": "mysticalbees:nectar_still",
+ "category": "mysticalbees:still",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:nectar_still",
+   "text": "The $(bold)Nectar Still$() brews honey and an essence into $(bold)tonics$(). It has no screen: you work it by hand, or with hoppers and pipes.",
+   "link_recipe": true,
+   "title": "Nectar Still"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:nectar_still"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Right-click it with a $(item)Honey Bottle$() to pour the honey in; it holds four bottles' worth. Honey Buckets and piped honey work too.$(br2)Then right-click it with an essence. With a bottle's worth of honey and one essence inside, it starts to brew: the honey in the glass turns the tonic's colour and bubbles for about 20 seconds.",
+   "title": "Brewing"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Each batch makes $(bold)3 tonics$(). Right-click with a $(item)Glass Bottle$() to take one out. The next batch starts once all three are bottled.$(br2)Right-click with $(item)Gunpowder$() first to make the batch $(bold)Splash Tonics$(), which you throw. Each batch uses one.$(br2)Sneak and right-click with an empty hand to take back the essence, gunpowder and spare bottles.",
+   "title": "Bottling"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "A hopper or pipe can feed it from any side: honey bottles, essences, gunpowder and glass bottles all go where they belong. Honey bottles leave their empty bottle inside.$(br2)A hopper underneath takes bottled tonics out, using the glass bottles inside it.",
+   "title": "Hoppers"
+  }
+ ]
+}

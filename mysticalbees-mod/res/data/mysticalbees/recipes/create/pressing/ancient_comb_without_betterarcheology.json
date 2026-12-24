@@ -1,0 +1,65 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "mysticalbees:ancient_comb"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:clay_ball",
+      "chance": 0.5
+    },
+    {
+      "item": "mysticalbees:ancient_nectar",
+      "chance": 0.1
+    },
+    {
+      "item": "minecraft:torchflower_seeds",
+      "chance": 0.1
+    },
+    {
+      "item": "minecraft:pitcher_pod",
+      "chance": 0.08
+    },
+    {
+      "item": "minecraft:wayfinder_armor_trim_smithing_template",
+      "chance": 0.01
+    },
+    {
+      "item": "minecraft:raiser_armor_trim_smithing_template",
+      "chance": 0.01
+    },
+    {
+      "item": "minecraft:shaper_armor_trim_smithing_template",
+      "chance": 0.01
+    },
+    {
+      "item": "minecraft:host_armor_trim_smithing_template",
+      "chance": 0.01
+    },
+    {
+      "item": "minecraft:sniffer_egg",
+      "chance": 0.01
+    },
+    {
+      "item": "productivebees:wax"
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:mod_loaded",
+        "modid": "betterarcheology"
+      }
+    }
+  ]
+}

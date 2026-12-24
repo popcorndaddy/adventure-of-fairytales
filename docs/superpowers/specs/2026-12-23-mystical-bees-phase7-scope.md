@@ -69,3 +69,36 @@ bottles takes the tonic out. One honey bottle and one essence make 3 tonics. A g
 - **Hexerei:** our waxes as candle wax, and our flowers in its herb jars.
 - **Tinkers' Construct:** Storm Essence and Ectoplasm as tool modifiers (chain lightning chance; lifesteal on hit);
   the later sets add theirs.
+
+## 7b in detail (proposed 24 Dec)
+
+### Emberforged: aggression, built around Heat
+
+Same shared baseline as Stormforged and Soulforged: an Emberforged Ingot from the Infusion Altar (or 8 at once on the
+Hive Altar) from Ember Essence, Cinderbloom Essence, Ember Honey and Netherite Scrap; 24 ingots a set; each piece +1 heart
+and 10% magic resistance; the full set adds Iron's Spells' fire school power, as the others add lightning and blood.
+
+**Heat** (orange, on the same upright bar in the weapon's slot as Charge and Souls, 0 to 100):
+- Hitting a burning enemy +6; setting one alight +4; blocking with the Hearth Shield +5.
+- Standing in fire or lava, or beside a lit campfire or magma, slowly adds Heat.
+- Heat cools by 1 a second when you're out of combat.
+- **Flashpoint** (full Heat): your next melee hit erupts: a ring of fire around the target, 6 damage to every enemy within
+  3 blocks, all set alight. It empties the bar.
+
+**Full set, Smoulder:** permanent Fire Resistance; anything that hits you in melee catches fire; magma blocks never hurt.
+
+**Weapons** (one tier with the other sets' weapons):
+- **Ember Axe** (the bible's): a heavy axe; every hit sets the target alight. Right-click to swing a sweeping arc of fire
+  3 blocks in front of you (costs 30 Heat).
+- **Brazier Staff** (Iron's fire school): throws a slow ember that bursts into a short-lived patch of fire, and gives
+  Heat for each enemy it sets alight.
+- **Firebombs** (throwable, 4 from Ember Honey and Gunpowder): splash burning honey that sets enemies alight and slows them.
+  Ties the set back to the bees.
+- **Hearth Shield:** blocking gives Heat and burns the attacker.
+
+**Other mods:** Tinkers' modifier **Searing** (Ember Essence and Blaze Powder): extra damage to burning targets. The Tonic of
+Embers from the Nectar Still already exists.
+
+**Art:** armour, axe, staff and shield start from the Stormforged and Soulforged textures (and vanilla's where there is one,
+like the shield and the firebomb's splash potion shape), recoloured to ember red, char black and brass, with small flame trims
+so the sets look like one family.

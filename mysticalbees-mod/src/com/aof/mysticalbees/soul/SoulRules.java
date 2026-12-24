@@ -23,4 +23,7 @@ public final class SoulRules {
     }
 
     private SoulRules() {}
+
+    /** Full AI ticks a ghost bee skips between looks for a target: the game asks every other tick, so this is every 10 ticks. */
+    public static final int GHOST_RETARGET_WAIT = 4;
 }

@@ -1,0 +1,38 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "mysticalbees:echo_comb"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:sculk"
+    },
+    {
+      "item": "minecraft:sculk",
+      "chance": 0.5
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "chance": 0.1
+    },
+    {
+      "item": "minecraft:echo_shard",
+      "chance": 0.02
+    },
+    {
+      "item": "mysticalbees:echo_pollen",
+      "chance": 0.25
+    },
+    {
+      "item": "productivebees:wax"
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

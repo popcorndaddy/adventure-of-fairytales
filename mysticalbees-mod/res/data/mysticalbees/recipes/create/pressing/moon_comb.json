@@ -1,0 +1,38 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "mysticalbees:moon_comb"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "chance": 0.5
+    },
+    {
+      "item": "mysticalbees:moon_pollen",
+      "chance": 0.25
+    },
+    {
+      "item": "irons_spellbooks:arcane_essence",
+      "chance": 0.1
+    },
+    {
+      "item": "productivebees:wax"
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ]
+}
