@@ -11,6 +11,22 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.28.0
+**Storage & Industry 1.15.0: fixes from the first play test.**
+- Sorting by kind now takes everything of a kind: all wooden blocks and sticks, all stone blocks, and a new farm group for seeds and crops.
+- Pipes no longer get stuck behind an item with nowhere to go, and a double chest works as one chest from either half.
+- Items thrown onto a Conveyor Belt ride it, and hitting a Drive Belt takes it down. A chest's Item Filter is one plate under the latch.
+- The Water Wheel goes on the water's surface. The Extractor shows a violet thread to each crystal. The Quarry starts with 3 pickaxes and gets 2 more per Speed Upgrade.
+- The Mixing Vat works out the brewing order from everything thrown in, and a pot hung on chains stays hung over a campfire.
+- Brighter magic glows, beams and item trails. The Rune Core's outline sits on the ground and is easier to build through, and the Rune Table shows where its pedestals go.
+- The journal has icons on all 10 tabs, and each sigil has its own entry.
+
+**Mystical Bees 1.6.0: the Nectar Still.**
+- The Nectar Still turns honey and essence into 10 tonics, which you can make splash with gunpowder. It works with hoppers and piped honey.
+- New Frost Ward and Hush effects.
+- Optional extras with other mods: Create pressing for our combs, Serene Seasons shifting the bees' climate, Farmer's Delight foods (Ember-Glazed Ham, Honey Cake Slice), Hexerei herbs and wax, and Tinkers' Stormcharged and Soul Siphon traits.
+- Fixes from the play test: Charge and Souls show as a bar in the set weapon's hotbar slot, better first-person sizes for the Tempest Spear and Soul Scythe, a quieter Raise Swarm, and ghost bees that always find a target.
+
 ## New in 1.27.0
 **Storage & Industry 1.14.0: the walkthrough changes.**
 - Machines push finished items into a touching pipe or container by themselves (a hopper button on the screens turns this off), so the Output upgrade is gone. Only the Hearth Smelter and the Ember Generator (the old Ember Boiler) have screens now.
