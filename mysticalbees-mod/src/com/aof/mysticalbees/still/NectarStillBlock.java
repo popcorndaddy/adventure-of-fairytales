@@ -40,7 +40,7 @@ import org.joml.Vector3f;
  */
 public class NectarStillBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
-    static final VoxelShape SHAPE = Shapes.or(Block.box(2, 0, 2, 14, 10, 14), Block.box(5, 10, 5, 11, 15, 11));
+    static final VoxelShape SHAPE = Shapes.or(Block.box(0.5, 0, 0.5, 15.5, 4, 15.5), Block.box(3, 4, 3, 13, 11, 13), Block.box(4.25, 11, 4.25, 11.75, 16, 11.75));
 
     public NectarStillBlock() {
         super(Properties.of().strength(2.0f, 6f).requiresCorrectToolForDrops().sound(SoundType.COPPER).noOcclusion()
@@ -97,7 +97,7 @@ public class NectarStillBlock extends BaseEntityBlock {
         int c = be.liquidColour();
         Vector3f col = new Vector3f(((c >> 16) & 255) / 255f, ((c >> 8) & 255) / 255f, (c & 255) / 255f);
         if (r.nextInt(2) == 0) level.addParticle(new DustParticleOptions(col, 0.8f), x + (r.nextDouble() - 0.5) * 0.2, y + 1.0, z + (r.nextDouble() - 0.5) * 0.2, 0, 0.04, 0);
-        if (r.nextInt(5) == 0) level.addParticle(ParticleTypes.BUBBLE_POP, x + (r.nextDouble() - 0.5) * 0.4, y + 0.66, z + (r.nextDouble() - 0.5) * 0.4, 0, 0.02, 0);
+        if (r.nextInt(5) == 0) level.addParticle(ParticleTypes.BUBBLE_POP, x + (r.nextDouble() - 0.5) * 0.3, y + 0.85, z + (r.nextDouble() - 0.5) * 0.3, 0, 0.02, 0);
         if (r.nextInt(30) == 0) level.playLocalSound(x, y + 0.5, z, SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, SoundSource.BLOCKS, 0.3f, 0.9f + r.nextFloat() * 0.3f, false);
     }
 

@@ -21,8 +21,8 @@ import org.joml.Matrix4f;
  */
 public class NectarStillRenderer implements BlockEntityRenderer<NectarStillBlockEntity> {
     static final ResourceLocation LIQUID = new ResourceLocation("minecraft", "block/water_still");
-    /** The inside of the glass head, in pixels (the model's head is 4..12 wide, 10..15 high). */
-    static final float X0 = 4.5f / 16, X1 = 11.5f / 16, Y0 = 10.2f / 16, Y1 = 14.6f / 16;
+    /** The inside of the glass head, in pixels (the model's glass head is 4.75..11.25 wide, 11.75..15 high). */
+    static final float X0 = 4.9f / 16, X1 = 11.1f / 16, Y0 = 11.8f / 16, Y1 = 14.85f / 16;
 
     public NectarStillRenderer(BlockEntityRendererProvider.Context c) {}
 
