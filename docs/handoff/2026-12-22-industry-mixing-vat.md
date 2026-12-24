@@ -306,3 +306,25 @@ and gametests, review and one install. Parse check, `tools/ci/run_checks.py` (0 
   covering a pillar or a container touching the controller; with neither, new status NO_STORAGE ("Place a chest against the
   controller") and it won't start or keeps stopping; overflow drops on top of the controller. Gametest
   `itWontStartWithNowhereToPutItems` added; guide and JEI text updated.
+
+## 24 Dec 01:40 (Duet): fixes from the owner's first test list (not compiled)
+The owner tested a build in game and sent a list. Fixed on `claude/project-thread-wiqmxr`:
+- **Sorting by kind:** families broadened (owner: "it needs to take ALL of it and sort it where it goes"): `wood` = logs, planks,
+  wooden slabs/stairs/fences/gates/doors/trapdoors/buttons/plates, signs, sticks, plus kind `wooden` (wood sound); `stone` adds walls
+  and kind `stony` (stone sounds, no block entity); new `farm` (seeds, crops, vegetables, kind `crop`: crop, stem and bush blocks).
+  `planks.json` and `seeds.json` deleted. FilterTests updated.
+- **Pipes:** an Output end now walks the source's slots from where it stopped last time, so items with nowhere to go no longer hide
+  the rest; a double chest is one store from either half (`PipeAccess`), and never sends into its own other half. Gametests
+  `eitherHalfOfADoubleChestWorks`, `itFindsWhatHasSomewhereToGo`.
+- **Belts:** items thrown onto a Conveyor Belt go onto it (pickup delay ignored, age 4+). Hitting a Drive Belt breaks it:
+  `client/BeltPick` checks the attack key against belts nearer than the block in view, packet `Net.BeltCut` (id 16) unties it and
+  gives the belts back.
+- **Item Filter on a chest:** one plate under the latch, cycling its items every 1.5 s (hitbox shrunk to match).
+- **Water Wheel:** aimed through water at the bed or a bank, it still goes on the surface (`WaterWheelItem.useOn`).
+- **Extractor:** new `client/ExtractorRenderer`: a steady violet thread from each crystal to the fork with beads running along it.
+- **Quarry:** 3 pickaxes to start, 2 more per Speed Upgrade (max 11; QuarryRulesTest updated); idle pickaxes turned upright.
+- **Mixing Vat:** a chain above wins over a campfire below, so a hung pot stays hung (it's still heated by the fire).
+- **Already done in the walkthrough build** (the owner's test build predates it): belts branching into labelled chests, Spectacles
+  showing crystals through stone, the Quarry's hidden store.
+- **Not reproduced:** the Assembler's craft animation (code shows 4 s first craft, 1 s repeats; check on the new build). Mixing Vat
+  potions: waiting for the owner to say how he pictured them. Mystical Bees items went to the Bees task.

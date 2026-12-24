@@ -419,7 +419,7 @@ CATEGORIES["quarry"] = ("Arcane Quarry", "Mining an area automatically, and stor
              f"four spots where the {I('Quarry Pillars')} go. Pillars only count on those spots.", "Setting Up"),
         text(f"Put a pickaxe in the controller and press Start. The pickaxe's enchantments apply. It loses 1 durability every 6 "
              f"blocks and stops at 1 durability; a Mending pickaxe repairs itself from the experience the Quarry collects."
-             f"$(br2)Each block costs 2 Resonance from Cells within 8 blocks. Speed Upgrades add pickaxes; Efficiency Upgrades "
+             f"$(br2)Each block costs 2 Resonance from Cells within 8 blocks. It starts with 3 pickaxes, and each Speed Upgrade adds 2; Efficiency Upgrades "
              f"lower the cost.", "Running"),
         text(f"Mined items go to a Rune Core whose range covers a pillar, or else into a container touching the controller. With "
              f"neither, the Quarry won't start.$(br2)"

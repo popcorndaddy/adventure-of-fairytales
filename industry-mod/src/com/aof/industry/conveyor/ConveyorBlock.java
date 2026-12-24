@@ -143,9 +143,12 @@ public class ConveyorBlock extends BaseEntityBlock {
     // ---- riding ----
     /** A pixel a tick, like the items. The ground slows a rider to 0.546 of its speed right after each push. */
     private static final double PUSH = 1 / 16.0 * (1 - 0.546) / 0.546;
-    @Override public void stepOn(Level l, BlockPos p, BlockState s, Entity e) { carry(p, s, e); super.stepOn(l, p, s, e); }
-    @Override public void entityInside(BlockState s, Level l, BlockPos p, Entity e) {
-        if (!l.isClientSide && e instanceof ItemEntity item && item.isAlive() && !item.hasPickUpDelay() && l.getBlockEntity(p) instanceof ConveyorBlockEntity be && be.put(item.getItem().copy(), false)) item.discard();
+    @Override public void stepOn(Level l, BlockPos p, BlockState s, Entity e) { board(l, p, e); carry(p, s, e); super.stepOn(l, p, s, e); }
+    @Override public void entityInside(BlockState s, Level l, BlockPos p, Entity e) { board(l, p, e); }
+    /** Items that land on the belt go onto it, thrown ones too, the way a hopper takes them (owner, 24 Dec). */
+    private static void board(Level l, BlockPos p, Entity e) {
+        if (!l.isClientSide && e instanceof ItemEntity item && item.isAlive() && item.getAge() >= 4 && l.getBlockEntity(p) instanceof ConveyorBlockEntity be
+                && be.put(item.getItem().copy(), false)) item.discard();
     }
     /** Push whoever stands on it along. An upright belt is a wall: nobody rides up or down it. */
     private static void carry(BlockPos p, BlockState s, Entity e) {

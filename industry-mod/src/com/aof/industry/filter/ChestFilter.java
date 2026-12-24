@@ -59,13 +59,13 @@ public class ChestFilter extends Entity implements net.minecraftforge.entity.IEn
     }
     private void setFace(Direction d) { entityData.set(FACE, (byte) d.get3DDataValue()); place(); }
     private void changed() { CompoundTag t = new CompoundTag(); t.put("I", filter.save()); entityData.set(ITEMS, t); }
-    /** Stand flat on the face, the size of the two plates. */
+    /** Stand flat on the face, the size of its plate under the latch. */
     private void place() {
         Direction d = face(); Vec3 c = Vec3.atCenterOf(at).relative(d, 0.5 + 0.02);
         setPos(c.x, c.y, c.z);
-        double w = 0.4, h = 0.16, t = 0.04;
+        double w = 3.2 / 16, t = 0.04;
         double dx = d.getAxis() == Direction.Axis.X ? t : w, dz = d.getAxis() == Direction.Axis.Z ? t : w;
-        setBoundingBox(new AABB(c.x - dx, at.getY() + 5 / 16.0, c.z - dz, c.x + dx, at.getY() + 5 / 16.0 + 2 * h, c.z + dz));
+        setBoundingBox(new AABB(c.x - dx, at.getY() + 2 / 16.0, c.z - dz, c.x + dx, at.getY() + 6.6 / 16.0, c.z + dz));
     }
     @Override protected AABB makeBoundingBox() { return getBoundingBox(); }
     @Override public void onSyncedDataUpdated(EntityDataAccessor<?> k) { if (k == FACE && at != null) place(); }

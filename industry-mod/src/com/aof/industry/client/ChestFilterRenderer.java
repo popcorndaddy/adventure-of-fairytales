@@ -19,14 +19,14 @@ import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 /**
- * Two label plates beside the chest's latch (owner, 21 Dec 18:46), the same plate the filter shows on a pipe end. With more than
- * two items set they take turns, two at a time, every two seconds. Drawn in face pixels: x across the face, y up from the
- * block's bottom, z out of the face.
+ * One label plate under the chest's latch (owner, 24 Dec: "it should be one single icon that slides through all the items it has
+ * in it"), the same plate the filter shows on a pipe end. With more than one item it shows each in turn, about every 1.5 seconds,
+ * the next one growing in as the last shrinks away. Drawn in face pixels: x across the face, y up from the block's bottom, z out
+ * of the face.
  */
 public class ChestFilterRenderer extends EntityRenderer<ChestFilter> {
     private static final ResourceLocation TEX = new ResourceLocation("aof_industry", "block/item_filter");
-    private static final float[][] PLATES = {{-6, -1.5f}, {1.5f, 6}};     // left and right of the latch, as you face the chest
-    private static final float Y0 = 5.2f, Y1 = 9, OUT = 1.2f;
+    private static final float X0 = -3, X1 = 3, Y0 = 2.2f, Y1 = 6.4f, OUT = 1.2f, EACH = 30;   // under the latch, centred
 
     public ChestFilterRenderer(EntityRendererProvider.Context c) { super(c); shadowRadius = 0; }
     @Override public ResourceLocation getTextureLocation(ChestFilter e) { return InventoryMenu.BLOCK_ATLAS; }
@@ -40,16 +40,18 @@ public class ChestFilterRenderer extends EntityRenderer<ChestFilter> {
         TextureAtlasSprite t = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(TEX);
         VertexConsumer vc = buf.getBuffer(RenderType.cutout());
         var items = e.filter().items();
-        int n = items.size(); long turnNo = (e.level().getGameTime() + (long) pt) / 40;
-        for (int k = 0; k < 2; k++) {
-            float x0 = PLATES[k][0], x1 = PLATES[k][1];
-            plate(ps, vc, t, x0, x1, light);
-            if (n == 0 || (n == 1 && k == 1)) continue;
-            int shown = n <= 2 ? k : (int) ((k + 2 * turnNo) % n);
+        int n = items.size();
+        plate(ps, vc, t, X0, X1, light);
+        if (n > 0) {
+            double time = e.level().getGameTime() + pt;
+            int shown = n == 1 ? 0 : (int) ((long) (time / EACH) % n);
+            double into = n == 1 ? EACH / 2 : time % EACH;                    // grows in over 4 ticks, shrinks away over the last 4
+            float grow = (float) Math.min(1, Math.min(into / 4, (EACH - into) / 4));
             ps.pushPose();
-            ps.translate((x0 + x1) / 2, (Y0 + Y1) / 2, -OUT - 0.05f);
+            ps.translate((X0 + X1) / 2, (Y0 + Y1) / 2, -OUT - 0.05f);
             ps.mulPose(Axis.YP.rotationDegrees(180));
-            ps.scale(2.8f, 2.8f, 2.8f);
+            float sc = 2.9f * (n == 1 ? 1 : grow);
+            ps.scale(sc, sc, sc);
             Minecraft.getInstance().getItemRenderer().renderStatic(new ItemStack(items.get(shown)), ItemDisplayContext.FIXED, light, OverlayTexture.NO_OVERLAY, ps, buf, e.level(), 0);
             ps.popPose();
         }

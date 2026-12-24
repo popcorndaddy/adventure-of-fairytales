@@ -112,7 +112,13 @@ public final class FilterTests {
         f.toggle(Items.IRON_INGOT); is(!f.allows(new ItemStack(Items.GOLD_INGOT)) && f.allows(new ItemStack(Items.IRON_INGOT)), "switched to only iron");
         var back = com.aof.industry.filter.ItemFilter.load(f.save()); is(!back.allows(new ItemStack(Items.GOLD_INGOT)) && back.allows(new ItemStack(Items.NETHERITE_SWORD)), "kept when saved");
         f = new com.aof.industry.filter.ItemFilter(); f.add(new ItemStack(Items.OAK_LOG));
-        is(f.allows(new ItemStack(Items.WARPED_STEM)) && !f.allows(new ItemStack(Items.TWISTING_VINES)) && !f.allows(new ItemStack(Items.OAK_PLANKS)), "wood is wood (stems too), planks are planks, vines aren't");
+        is(f.allows(new ItemStack(Items.WARPED_STEM)) && !f.allows(new ItemStack(Items.TWISTING_VINES)) && f.allows(new ItemStack(Items.OAK_PLANKS))
+                && f.allows(new ItemStack(Items.OAK_FENCE)) && f.allows(new ItemStack(Items.SPRUCE_STAIRS)), "anything made of wood is wood (stems, planks, fences, stairs), vines aren't");
+        var stone = new com.aof.industry.filter.ItemFilter(); stone.add(new ItemStack(Items.STONE));
+        is(stone.allows(new ItemStack(Items.SANDSTONE)) && stone.allows(new ItemStack(Items.STONE_BRICK_STAIRS)) && stone.allows(new ItemStack(Items.COBBLESTONE_SLAB))
+                && !stone.allows(new ItemStack(Items.FURNACE)), "anything made of stone is stone; a furnace isn't");
+        var farm = new com.aof.industry.filter.ItemFilter(); farm.add(new ItemStack(Items.WHEAT_SEEDS));
+        is(farm.allows(new ItemStack(Items.CARROT)) && farm.allows(new ItemStack(Items.BEETROOT_SEEDS)) && !farm.allows(new ItemStack(Items.COOKED_BEEF)), "seeds and crops go together");
         f = new com.aof.industry.filter.ItemFilter(); f.add(new ItemStack(Items.IRON_ORE));
         is(f.allows(new ItemStack(Items.DEEPSLATE_DIAMOND_ORE)) && !f.allows(new ItemStack(Items.STONE)), "ores, not stone");
         for (var o : new net.minecraft.world.item.Item[]{Items.RAW_IRON, Registry.CRUSHED_IRON.get(), Items.GOLD_NUGGET, Items.DIAMOND, Items.EMERALD, Items.AMETHYST_SHARD})

@@ -18,8 +18,8 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.*;
 
 /**
- * Item families (owner, 21 Dec 15:55-16:01): "a chestplate should mean ANY chestplate", ores with ores, wood with wood, planks
- * with planks. Only the item counts, never its data (enchantments, durability, affixes, stats). Data files in
+ * Item families (owner, 21 Dec 15:55-16:01): "a chestplate should mean ANY chestplate", ores with ores. Owner, 24 Dec: everything
+ * made of wood is one family (logs, planks, fences, stairs...), everything made of stone another, and seeds and crops a third. Only the item counts, never its data (enchantments, durability, affixes, stats). Data files in
  * {@code data/<namespace>/sorting_families/}: {"priority": 10, "tags": ["minecraft:logs"], "items": [...], "kinds": ["sword"]}.
  * An item belongs to the first family (lowest priority) that names it. Kinds are things no tag covers well: armour slots,
  * swords and each tool, bows, crossbows, shields, enchanted books, potions, food. Used by the Sorting Station for items that
@@ -49,6 +49,16 @@ public final class Families extends SimpleJsonResourceReloadListener {
     }
     public static List<Family> all() { return all; }
 
+    private static final java.util.Set<net.minecraft.world.level.block.SoundType> WOODEN = java.util.Set.of(
+            net.minecraft.world.level.block.SoundType.WOOD, net.minecraft.world.level.block.SoundType.NETHER_WOOD,
+            net.minecraft.world.level.block.SoundType.CHERRY_WOOD, net.minecraft.world.level.block.SoundType.BAMBOO_WOOD);
+    private static final java.util.Set<net.minecraft.world.level.block.SoundType> STONY = java.util.Set.of(
+            net.minecraft.world.level.block.SoundType.STONE, net.minecraft.world.level.block.SoundType.DEEPSLATE,
+            net.minecraft.world.level.block.SoundType.DEEPSLATE_BRICKS, net.minecraft.world.level.block.SoundType.DEEPSLATE_TILES,
+            net.minecraft.world.level.block.SoundType.POLISHED_DEEPSLATE, net.minecraft.world.level.block.SoundType.TUFF,
+            net.minecraft.world.level.block.SoundType.CALCITE, net.minecraft.world.level.block.SoundType.DRIPSTONE_BLOCK,
+            net.minecraft.world.level.block.SoundType.NETHER_BRICKS, net.minecraft.world.level.block.SoundType.MUD_BRICKS,
+            net.minecraft.world.level.block.SoundType.BASALT);
     static boolean kind(Item i, String k) {
         return switch (k) {
             case "helmet" -> i instanceof ArmorItem a && a.getType() == ArmorItem.Type.HELMET;
@@ -68,6 +78,13 @@ public final class Families extends SimpleJsonResourceReloadListener {
             case "food" -> i.isEdible();
             case "spawn_egg" -> i instanceof SpawnEggItem;
             case "music_disc" -> i instanceof RecordItem;
+            // owner, 24 Dec: "You should even know which ones belong where": anything made of wood with wood, of stone with stone,
+            // and seeds and crops together, so a filter or a chest of one kind takes the whole kind
+            case "wooden" -> i instanceof BlockItem b && WOODEN.contains(b.getBlock().defaultBlockState().getSoundType());
+            case "stony" -> i instanceof BlockItem b && !(b.getBlock() instanceof net.minecraft.world.level.block.EntityBlock)
+                    && STONY.contains(b.getBlock().defaultBlockState().getSoundType());
+            case "crop" -> i instanceof BlockItem b && (b.getBlock() instanceof net.minecraft.world.level.block.CropBlock
+                    || b.getBlock() instanceof net.minecraft.world.level.block.StemBlock || b.getBlock() instanceof net.minecraft.world.level.block.BushBlock);
             default -> false;
         };
     }

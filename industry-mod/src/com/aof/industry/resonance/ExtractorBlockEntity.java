@@ -56,6 +56,8 @@ public class ExtractorBlockEntity extends BlockEntity {
 
     public State state() { return state; }
     public int drawing() { return targets.size(); }
+    public List<BlockPos> targets() { return targets; }
+    @Override public net.minecraft.world.phys.AABB getRenderBoundingBox() { return new net.minecraft.world.phys.AABB(worldPosition).inflate(13); }               // the most reach the config allows, plus one
     public FluidTank tank() { return tank; }
 
     public static void serverTick(Level level, BlockPos pos, BlockState s, ExtractorBlockEntity e) { e.work(); }

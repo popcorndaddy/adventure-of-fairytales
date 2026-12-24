@@ -22,7 +22,7 @@ public class QuarryRulesTest {
         check("Efficiency V speeds it", QuarryRules.strikes(50, QuarryRules.speed(8, 5)) < obs);
         check("breaks on the last impact", QuarryRules.ticksToBreak(3) == 40 && QuarryRules.ticksToBreak(1) == 8);
         check("cracks grow", QuarryRules.crack(1, 3) == 3 && QuarryRules.crack(2, 3) == 6 && QuarryRules.crack(0, 3) == 0);
-        check("one pick, plus one per Speed Upgrade, at most 5", QuarryRules.picks(0) == 1 && QuarryRules.picks(2) == 3 && QuarryRules.picks(9) == 5);
+        check("three picks, plus two per Speed Upgrade, at most 11", QuarryRules.picks(0) == 3 && QuarryRules.picks(2) == 7 && QuarryRules.picks(9) == 11);
         check("Efficiency lowers the cost", QuarryRules.cost(16, 0) == 16 && QuarryRules.cost(16, 4) == 6 && QuarryRules.cost(16, 9) == 6);
         // a 7 x 6 area dug down from a floor: A at the origin, width along +x, length along +z
         Area a = new Area(new int[]{0, 64, 0}, new int[]{1, 0, 0}, new int[]{0, 0, 1}, new int[]{0, -1, 0}, 7, 6);

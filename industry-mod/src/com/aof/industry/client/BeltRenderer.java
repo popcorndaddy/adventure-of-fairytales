@@ -36,6 +36,7 @@ final class BeltRenderer {
     /** Draws the belts {@code node} looks after. {@code wheel} turns them; null when nothing does. */
     static void render(BeltNode node, com.aof.industry.wheel.WaterWheelBlockEntity wheel, float pt, PoseStack ps, MultiBufferSource buf, int overlay) {
         Level level = node.getLevel(); BlockPos o = node.getBlockPos(); double time = level.getGameTime() + pt;
+        BeltPick.seen(node);
         double angle = wheel == null ? 0 : wheel.prevAngle + (wheel.angle - wheel.prevAngle) * pt, speed = wheel == null ? 0 : wheel.speed;
         Vec3 facing = wheel == null ? new Vec3(0, 0, 1) : Vec3.atLowerCornerOf(wheel.front().getNormal());
         for (BeltNode.Link l : node.links())

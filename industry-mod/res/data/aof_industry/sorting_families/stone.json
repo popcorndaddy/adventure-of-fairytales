@@ -5,12 +5,16 @@
     "forge:cobblestone",
     "minecraft:stone_bricks",
     "minecraft:stone_crafting_materials",
-    "forge:sandstone"
+    "forge:sandstone",
+    "minecraft:walls"
   ],
   "items": [
     "minecraft:deepslate",
     "minecraft:cobbled_deepslate",
     "minecraft:tuff",
     "minecraft:calcite"
+  ],
+  "kinds": [
+    "stony"
   ]
 }

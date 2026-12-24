@@ -1,0 +1,12 @@
+{
+  "priority": 56,
+  "tags": [
+    "forge:seeds",
+    "forge:crops",
+    "forge:vegetables",
+    "minecraft:villager_plantable_seeds"
+  ],
+  "kinds": [
+    "crop"
+  ]
+}

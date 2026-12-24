@@ -45,6 +45,7 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(Registry.SIFTER_BE.get(), OreRenderers.Sifter::new);
             e.registerBlockEntityRenderer(Registry.SIFTING_TABLE_BE.get(), OreRenderers.Table::new);
             e.registerBlockEntityRenderer(Registry.RESONANCE_ATTUNER_BE.get(), AttunerRenderer::new);
+            e.registerBlockEntityRenderer(Registry.RESONANCE_EXTRACTOR_BE.get(), ExtractorRenderer::new);
             e.registerBlockEntityRenderer(Registry.RUNE_TABLE_BE.get(), RuneRenderers.Table::new);
             e.registerBlockEntityRenderer(Registry.RUNE_PEDESTAL_BE.get(), RuneRenderers.Pedestal::new);
             e.registerBlockEntityRenderer(Registry.RUNE_CORE_BE.get(), CoreRenderers.Core::new);
@@ -90,6 +91,7 @@ public final class ClientSetup {
         MinecraftForge.EVENT_BUS.addListener(SpectaclesOverlay::render);
         MinecraftForge.EVENT_BUS.addListener(SigilMarks::render);
         MinecraftForge.EVENT_BUS.addListener(MultiblockGhost::render);
+        MinecraftForge.EVENT_BUS.addListener(BeltPick::attack);
         MinecraftForge.EVENT_BUS.addListener(FrameRecorder::register);
         MinecraftForge.EVENT_BUS.addListener(FrameRecorder::onRenderTick);
     }

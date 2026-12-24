@@ -65,7 +65,7 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryControllerBlock
                             .add(orbit(up, a, .75)).add(up.scale(.05 * Math.sin(now * .1 + k * 1.7)));
                     ps.pushPose(); ps.translate(c.x, c.y, c.z);
                     ps.mulPose(Axis.YP.rotationDegrees((float) (-Math.toDegrees(a) + 25 * Math.sin(now * .05 + k))));
-                    ps.mulPose(Axis.ZP.rotationDegrees(45)); ps.scale(.55f, .55f, .55f);
+                    ps.mulPose(Axis.ZP.rotationDegrees(-45)); ps.scale(.55f, .55f, .55f);   // upright: handle down, head up (owner, 24 Dec)
                     Minecraft.getInstance().getItemRenderer().renderStatic(pick, ItemDisplayContext.FIXED, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, ps, buf, level, k);
                     ps.popPose();
                     RuneRenderers.halo(ps, buf, c.x, c.y, c.z, .35f, 60);
