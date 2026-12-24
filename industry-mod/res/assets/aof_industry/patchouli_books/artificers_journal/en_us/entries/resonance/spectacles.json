@@ -1,13 +1,13 @@
 {
  "name": "Inspector's Spectacles",
  "icon": "aof_industry:inspectors_spectacles",
- "category": "aof_industry:automation",
- "sortnum": 1,
+ "category": "aof_industry:resonance",
+ "sortnum": 2,
  "pages": [
   {
    "type": "patchouli:spotlight",
    "item": "aof_industry:inspectors_spectacles",
-   "text": "$(item)Inspector's Spectacles$() show what an Assembler reaches, and show Resonance crystals through stone within 16 blocks, with how much each holds.",
+   "text": "Worn on the head, $(item)Inspector's Spectacles$() show Resonance crystals through stone within 16 blocks, with how much each holds. They also show what an Assembler reaches.",
    "link_recipe": true
   },
   {

@@ -2,7 +2,7 @@
  "name": "Resonance Cell",
  "icon": "aof_industry:resonance_cell",
  "category": "aof_industry:resonance",
- "sortnum": 4,
+ "sortnum": 5,
  "pages": [
   {
    "type": "patchouli:spotlight",

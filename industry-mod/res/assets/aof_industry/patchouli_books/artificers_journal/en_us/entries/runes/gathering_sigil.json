@@ -1,0 +1,25 @@
+{
+ "name": "Gathering Sigil",
+ "icon": "aof_industry:gathering_sigil",
+ "category": "aof_industry:runes",
+ "sortnum": 5,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:gathering_sigil",
+   "text": "On a chest or other storage, the $(item)Gathering Sigil$() pulls dropped items within 8 blocks into it. A filtered chest only pulls what its filter takes.",
+   "link_recipe": true
+  },
+  {
+   "type": "aof_industry:ritual",
+   "centre": "aof_industry:blank_sigil",
+   "p1": "minecraft:hopper",
+   "p2": "minecraft:hopper",
+   "p3": "minecraft:ender_pearl",
+   "p4": "minecraft:ender_pearl",
+   "result": "aof_industry:gathering_sigil",
+   "title": "Ritual",
+   "text": "Costs 5,000 Resonance."
+  }
+ ]
+}

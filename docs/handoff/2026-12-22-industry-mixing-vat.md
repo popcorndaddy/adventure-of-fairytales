@@ -340,3 +340,11 @@ The owner tested a build in game and sent a list. Fixed on `claude/project-threa
   `client/Flights` draws every TransitMotion flight (Core, Assembler, Quarry): a puff over the block it leaves, a fading violet trail
   with sparks, the item full bright, a violet glow. TransitMotion twirls more (TURN 9, tumble 38/26; TransitTest limit 45 degrees).
   Main: check in game that the glows read in daylight without washing items out, and that Fabulous graphics draws them.
+- **24 Dec 03:30, journal tab icons and tidy-up (owner: icons missing, journal messy; approved the icons and the plan):** the
+  journal's 10 tabs had no icons (`tab_icons.JOURNAL` only had `stage_1`). Ten hand-drawn icons added to
+  `tools/book_style/tab_icons.py` (hammer from the Artificer's Hammer, shared cog, flame, raw ore, chest, crafting grid, crystal, rune
+  stone, Core ring, pickaxe) and exported; the journal now spreads its tabs five a side (`tab_spread`). `journal.py`: Spectacles moved
+  to Resonance, Create shafts folded into Drive Belts (plus how to take a belt down), Blank Sigil and each sigil get their own entry
+  with a ritual page (new `aof_industry:ritual` template, read from the ritual recipes). Book engine fix in `books-lib` (synced to all
+  three copies): an entry whose first page spotlights an item with the entry's own name no longer prints the name twice. Hammer and
+  pickaxe icons were redrawn once on the owner's note; check their final OK in the thread.

@@ -112,6 +112,7 @@ def theme_json(book, spots, icons):
         "sprites": spots,
         "tab_icons": icons,
         **({"tab_spread": True, "contents_row": 15} if book == "adventure_book" else {}),
+        **({"tab_spread": True} if book == "artificers_journal" else {}),   # 10 tabs: five down each side
     }
 
 

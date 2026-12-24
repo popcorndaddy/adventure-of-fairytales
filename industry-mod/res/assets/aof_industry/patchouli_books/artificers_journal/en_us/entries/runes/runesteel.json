@@ -7,14 +7,19 @@
   {
    "type": "patchouli:spotlight",
    "item": "aof_industry:runesteel_ingot",
-   "text": "$(item)Runesteel Ingots$() are made by a ritual: a Steel Ingot on the table with four Resonance Shards on the pedestals, for 2,000 Resonance.",
+   "text": "$(item)Runesteel Ingots$() are made at the Rune Table, from Steel Ingots and Resonance Shards.",
    "link_recipe": true
   },
   {
-   "type": "patchouli:spotlight",
-   "item": "aof_industry:blank_sigil",
-   "text": "A $(item)Blank Sigil$() is made by a ritual from a Runesteel Ingot and two Resonance Shards, for 1,000 Resonance. Every sigil starts from one.",
-   "link_recipe": true
+   "type": "aof_industry:ritual",
+   "centre": "aof_industry:steel_ingot",
+   "p1": "aof_industry:resonance_shard",
+   "p2": "aof_industry:resonance_shard",
+   "p3": "aof_industry:resonance_shard",
+   "p4": "aof_industry:resonance_shard",
+   "result": "aof_industry:runesteel_ingot",
+   "title": "Ritual",
+   "text": "Costs 2,000 Resonance."
   }
  ]
 }

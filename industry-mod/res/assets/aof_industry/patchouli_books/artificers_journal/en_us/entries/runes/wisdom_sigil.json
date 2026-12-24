@@ -1,0 +1,25 @@
+{
+ "name": "Wisdom Sigil",
+ "icon": "aof_industry:wisdom_sigil",
+ "category": "aof_industry:runes",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:wisdom_sigil",
+   "text": "On a tank, the $(item)Wisdom Sigil$() draws in experience as Liquid Experience: from machines' work, the Arcane Quarry and orbs within 8 blocks.",
+   "link_recipe": true
+  },
+  {
+   "type": "aof_industry:ritual",
+   "centre": "aof_industry:blank_sigil",
+   "p1": "minecraft:sculk_catalyst",
+   "p2": "minecraft:experience_bottle",
+   "p3": "minecraft:experience_bottle",
+   "p4": "minecraft:lapis_block",
+   "result": "aof_industry:wisdom_sigil",
+   "title": "Ritual",
+   "text": "Costs 5,000 Resonance."
+  }
+ ]
+}

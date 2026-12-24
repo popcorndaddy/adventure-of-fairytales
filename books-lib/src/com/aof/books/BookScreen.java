@@ -599,7 +599,8 @@ public class BookScreen extends Screen {
             case "patchouli:spotlight" -> {
                 List<ItemStack> items = Stacks.list(itemString(p.get("item")));
                 if (items.isEmpty()) break;
-                out.add(new Title(title != null && !title.isEmpty() ? title : items.get(0).getHoverName().getString()));
+                String name = title != null && !title.isEmpty() ? title : items.get(0).getHoverName().getString();
+                if (index != 0 || !name.equals(e.name())) out.add(new Title(name));   // the entry's header already names it
                 out.add(new Spotlight(items));
             }
             case "patchouli:crafting" -> {

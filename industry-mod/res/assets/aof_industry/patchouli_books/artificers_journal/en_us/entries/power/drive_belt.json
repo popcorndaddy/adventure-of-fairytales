@@ -12,13 +12,18 @@
   },
   {
    "type": "patchouli:text",
-   "text": "A belt uses one Drive Belt per block it spans, up to 5 blocks. A $(item)Belt Post$() supports longer runs and splits a belt; it holds up to 4 belts.",
+   "text": "A belt uses one Drive Belt per block it spans, up to 5 blocks. A $(item)Belt Post$() supports longer runs and splits a belt; it holds up to 4 belts.$(br2)Hit a belt to take it down and get its Drive Belts back.",
    "title": "Length"
   },
   {
    "type": "patchouli:crafting",
    "recipe": "aof_industry:drive_belt",
    "recipe2": "aof_industry:belt_post"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "With Create installed, a turning shaft or cog can power our machines directly. Each machine puts 4 stress units per RPM on the network and needs at least 4 RPM.",
+   "title": "With Create"
   }
  ]
 }

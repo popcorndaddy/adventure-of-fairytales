@@ -12,7 +12,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "With a $(l:aof_industry:runes/sigils)Wisdom Sigil$(/l), a tank draws in experience from nearby machines, the Quarry and loose orbs. Liquid Experience is 20 mB per point, as in Mekanism and EnderIO.",
+   "text": "With a $(l:aof_industry:runes/wisdom_sigil)Wisdom Sigil$(/l), a tank draws in experience from nearby machines, the Quarry and loose orbs. Liquid Experience is 20 mB per point, as in Mekanism and EnderIO.",
    "title": "Experience"
   },
   {

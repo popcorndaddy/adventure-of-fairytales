@@ -1,0 +1,54 @@
+{
+ "components": [
+  {
+   "type": "patchouli:header",
+   "text": "#title",
+   "x": -1,
+   "y": -1
+  },
+  {
+   "type": "patchouli:item",
+   "item": "#p1",
+   "x": 12,
+   "y": 16
+  },
+  {
+   "type": "patchouli:item",
+   "item": "#p2",
+   "x": 52,
+   "y": 16
+  },
+  {
+   "type": "patchouli:item",
+   "item": "#p3",
+   "x": 12,
+   "y": 56
+  },
+  {
+   "type": "patchouli:item",
+   "item": "#p4",
+   "x": 52,
+   "y": 56
+  },
+  {
+   "type": "patchouli:item",
+   "item": "#centre",
+   "x": 32,
+   "y": 36,
+   "framed": true
+  },
+  {
+   "type": "patchouli:item",
+   "item": "#result",
+   "x": 88,
+   "y": 36,
+   "framed": true
+  },
+  {
+   "type": "patchouli:text",
+   "text": "#text",
+   "x": 0,
+   "y": 80
+  }
+ ]
+}
