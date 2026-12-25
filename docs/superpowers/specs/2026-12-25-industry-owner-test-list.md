@@ -1,6 +1,6 @@
 # Storage & Industry: owner's test list (25 Dec 2026)
 
-> **Status:** IN PROGRESS (Duet, `claude/project-thread-wiqmxr`). From Colten's phone note "Modpack stuff", 24 Dec 21:49 his time:
+> **Status:** DONE, merged into `main` 25 Dec 05:40 (Duet, `claude/project-thread-wiqmxr`); not compiled, Main compiles and installs. From Colten's phone note "Modpack stuff", 24 Dec 21:49 his time:
 > "Go through this list and fix this one thing at a time. DO NOT touch the ones with a yellow check next to it, only the
 > unchecked ones." Checked items are left alone. Each line gets DONE (commit) when fixed.
 
