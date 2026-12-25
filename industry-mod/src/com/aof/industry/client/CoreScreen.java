@@ -45,8 +45,16 @@ public final class CoreScreen extends AbstractContainerScreen<CoreMenu> {
     }
     private int tiles() { return shown.size() + craftable.size(); }
 
+    /** Owner, 25 Dec: "too small and hard to read; make it bigger". The whole screen is drawn larger, as large as fits (up to 1.75x),
+     *  in whole screen pixels so it stays crisp. Mouse positions are scaled back before anything reads them. */
+    private float zoom = 1;
+    private double sx(double mx) { return mx / zoom; }
     @Override protected void init() {
         super.init();
+        double gui = minecraft.getWindow().getGuiScale();
+        double fit = Math.min(1.75, Math.min(0.94 * height / (imageHeight + 18.0), 0.94 * width / (imageWidth + 2.0 * SIDE + 4)));
+        zoom = (float) Math.max(1, Math.floor(gui * fit) / gui);
+        leftPos = (int) ((width / zoom - imageWidth) / 2); topPos = (int) ((height / zoom - imageHeight) / 2 + 8);
         search = new EditBox(font, leftPos + 72, topPos + 5, imageWidth - 82, 9, Component.translatable("gui.aof_industry.core.search"));
         search.setBordered(false); search.setMaxLength(50); search.setTextColor(0xFFFFFF); search.setValue(lastSearch);
         search.setResponder(t -> { lastSearch = t; scroll = 0; refilter(); });
@@ -164,32 +172,38 @@ public final class CoreScreen extends AbstractContainerScreen<CoreMenu> {
     }
     @Override public void render(GuiGraphics g, int mx, int my, float pt) {
         renderBackground(g);
-        super.render(g, mx, my, pt);
-        tooltips(g, mx, my);
+        int smx = (int) sx(mx), smy = (int) sx(my);
+        g.pose().pushPose(); g.pose().scale(zoom, zoom, 1);
+        super.render(g, smx, smy, pt);
+        g.pose().popPose();
+        tooltips(g, smx, smy, mx, my);                                     // tooltips at normal size, where the mouse really is
         renderTooltip(g, mx, my);
     }
-    private void tooltips(GuiGraphics g, int mx, int my) {
+    @Override public boolean mouseReleased(double mx, double my, int b) { return super.mouseReleased(sx(mx), sx(my), b); }
+    @Override public boolean mouseDragged(double mx, double my, int b, double dx, double dy) { return super.mouseDragged(sx(mx), sx(my), b, dx / zoom, dy / zoom); }
+    @Override public void mouseMoved(double mx, double my) { super.mouseMoved(sx(mx), sx(my)); }
+    private void tooltips(GuiGraphics g, int mx, int my, int rx, int ry) {
         int x = leftPos, y = topPos;
         if (menu.getCarried().isEmpty()) {
             int k = cellAt(mx, my);
             if (k >= 0 && k < shown.size()) {
                 List<Component> lines = new ArrayList<>(getTooltipFromContainerItem(shown.get(k).key()));
                 lines.add(Component.translatable("gui.aof_industry.core.stored", String.format("%,d", shown.get(k).count())).withStyle(net.minecraft.ChatFormatting.GRAY));
-                g.renderComponentTooltip(font, lines, mx, my); return;
+                g.renderComponentTooltip(font, lines, rx, ry); return;
             }
             if (k >= shown.size() && k - shown.size() < craftable.size()) {
                 List<Component> lines = new ArrayList<>(getTooltipFromContainerItem(craftable.get(k - shown.size()).result()));
                 lines.add(Component.translatable("gui.aof_industry.core.craft_tip").withStyle(net.minecraft.ChatFormatting.GRAY));
-                g.renderComponentTooltip(font, lines, mx, my); return;
+                g.renderComponentTooltip(font, lines, rx, ry); return;
             }
         }
         String[] tips = {"sort." + SORTS[sortBy], descending ? "down" : "up", "view." + VIEWS[view], "size." + menu.size};
         for (int i = 0; i < 4; i++) if (hit(mx, my, x - SIDE, y + 4 + i * 22, 20, 20)) {
-            g.renderComponentTooltip(font, List.of(Component.translatable("gui.aof_industry.core." + tips[i])), mx, my); return;
+            g.renderComponentTooltip(font, List.of(Component.translatable("gui.aof_industry.core." + tips[i])), rx, ry); return;
         }
         if (hit(mx, my, x + 7, y + 4, 60, 10)) {
             long[] t = menu.totals;
-            g.renderComponentTooltip(font, List.of(Component.translatable("gui.aof_industry.core.gems", String.format("%,d", t[0]), String.format("%,d", t[1]), t[2], t[3])), mx, my);
+            g.renderComponentTooltip(font, List.of(Component.translatable("gui.aof_industry.core.gems", String.format("%,d", t[0]), String.format("%,d", t[1]), t[2], t[3])), rx, ry);
         }
     }
 
@@ -203,7 +217,8 @@ public final class CoreScreen extends AbstractContainerScreen<CoreMenu> {
         int gx = leftPos + 8, gy = topPos + CoreMenu.gridY(menu.size);
         return mx >= gx && my >= gy && mx < gx + 9 * 18 && my < gy + rows() * 18;
     }
-    @Override public boolean mouseClicked(double mx, double my, int b) {
+    @Override public boolean mouseClicked(double rmx, double rmy, int b) {
+        double mx = sx(rmx), my = sx(rmy);
         int x = leftPos, y = topPos;
         for (int i = 0; i < 4; i++) if (hit(mx, my, x - SIDE, y + 4 + i * 22, 20, 20)) {
             switch (i) {
