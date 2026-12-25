@@ -380,5 +380,5 @@ look in game.
 - **Art:** `tools/industry_art/blueprints/items.py` (approved item grids), `textures/block/drafting_board.png` and the table model
   (approved 24 Dec), Builder's Stake model (stripped oak post with the Blueprint pinned on, drawn from vanilla textures; no preview,
   per the owner).
-- **Not done / to check:** the spec says the Core's screen lists what Stakes still need; for now only the Stake's right-click does.
-  Watch the outline's frame rate on the biggest buildings (it draws at most 3000 see-through blocks).
+- **To check:** owner, 25 Dec: keep the Stake; the Core's screen doesn't list what Stakes need (the Stake and the table do),
+  the Core just builds. Watch the outline's frame rate on the biggest buildings (it draws at most 3000 see-through blocks).

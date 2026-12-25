@@ -36,7 +36,7 @@ Create can't: **the Rune Core builds a Blueprint for you, from your own storage.
      (the Core's whole storage once it's awake), green when you have enough;
    - three buttons: **Write** (a ready-made Blueprint onto a Blank, from the list of ones you can craft), **Copy** (any Blueprint
      you hold onto a Blank, found ones included), **Name** (rename it).
-4. **Builder's Stake** (block, placed by using a Blueprint on the ground). Holding a Blueprint shows the outline where you look;
+4. **Builder's Stake** (block, placed by using a Blueprint on the ground; owner kept it, 25 Dec). Holding a Blueprint shows the outline where you look;
    sneak-right-click turns it 90 degrees; right-click places a Stake at its corner holding the Blueprint. The outline stays on
    every block still missing (red where something else is in the way), like the Rune Core's. Break the Stake to get the
    Blueprint back and clear the outline. Right-click the Stake to see what's still missing.
@@ -47,8 +47,8 @@ Create can't: **the Rune Core builds a Blueprint for you, from your own storage.
    let pack makers change it; config switch to keep storage blocks too.
 6. **The Core builds it (Ch 13).** An awake Core with a Stake inside its range takes each missing block from storage and floats
    it out (the Flights trail) into its place, bottom layer first, 4 blocks a second (config). It only uses blocks it has, never
-   breaks anything in the way, pauses when it runs out and goes on when they come in. The Stake's list and the Core's screen show
-   what's missing. Nothing is ever made from nothing.
+   breaks anything in the way, pauses when it runs out and goes on when they come in. The Stake and the Blueprint Table show
+   what's missing; the Core's screen doesn't (owner, 25 Dec: "the core should just pull blocks out and build it for you"). Nothing is ever made from nothing.
 
 ## Ready-made Blueprints (15)
 Owner, 24 Dec 03:27: "they dont have to be enormous structures, but they needs to be actual structures that work and are decent,
