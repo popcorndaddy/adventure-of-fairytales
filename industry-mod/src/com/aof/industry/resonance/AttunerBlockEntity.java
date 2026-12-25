@@ -28,7 +28,7 @@ import javax.annotation.Nullable;
  * The Resonance Attuner, one block (walkthrough, 23 Dec; it turns raw energy into a pure form and should look it): an iron tub, a glass
  * neck, a brass collar and a floating crystal. Pour Raw Resonance in (bucket or any pipe) and it turns it into Resonance (25 for each
  * mB, 1,000 a second, no fuel); the liquid clears as it rises up the neck, and the crystal sends it as a ribbon of light to the nearest
- * Cell stack with room within 12 blocks.
+ * Cell stack with room within 12 blocks. Its glass tub shows how full it is (owner, 25 Dec).
  */
 public class AttunerBlockEntity extends BlockEntity {
     private static final DustParticleOptions LIGHT = new DustParticleOptions(new Vector3f(0.62f, 0.9f, 0.95f), 0.7f),
@@ -79,6 +79,9 @@ public class AttunerBlockEntity extends BlockEntity {
             }
         }
         if (nowAttuning != attuning || nowSending != sending) { attuning = nowAttuning; sending = nowSending; sync(); }
+        int lv = tank.isEmpty() ? 0 : Math.max(1, (int) Math.ceil(tank.getFluidAmount() * 8.0 / tank.getCapacity()));   // the glass tub shows it
+        BlockState b = getBlockState();
+        if (b.hasProperty(AttunerBlock.LEVEL) && b.getValue(AttunerBlock.LEVEL) != lv) level.setBlock(worldPosition, b.setValue(AttunerBlock.LEVEL, lv), 3);
     }
 
     /** Motes spiralling up the column while it attunes, and the ribbon of light from the Crown's crystal while it sends. */

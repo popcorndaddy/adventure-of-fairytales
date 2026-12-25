@@ -2,7 +2,7 @@
 (tools/industry_art/assembler_medieval/body.py) on one sheet, resonance_machines.png:
   extractor  a stone plinth, an iron firebox with a glowing grate at the front, a glass belly of Raw Resonance in brass bands, and
              a brass tap driven into the block behind it (the Budding Resonance); an iron lid with a valve wheel
-  attuner    one block: an iron tub of Raw Resonance, a glass neck it clears in, a brass collar and prongs, a floating crystal
+  attuner    one block: a glass tub that shows its Raw Resonance (attuner_level_1..8), a glass neck it clears in, a brass collar and prongs, a floating crystal
   cell       a jar of light: an iron lid and foot with brass rings and knob, iron corner posts, glass between; the light fills in 8 steps
              (resonance_cell_level_1..8, drawn over the jar by the blockstate)
 Moving and glowing parts (the swirl, the stream of light) are drawn by the renderers.
@@ -125,11 +125,13 @@ for n in range(1, 9):                                                           
 #    round the neck, both drawn by the renderer
 A = 'attuner'
 box(A, (0.5, 0, 0.5), (15.5, 1.5, 15.5), 'stone')
-box(A, (1.5, 1.5, 1.5), (14.5, 7, 3), 'iron'); box(A, (1.5, 1.5, 13), (14.5, 7, 14.5), 'iron')
-box(A, (1.5, 1.5, 3), (3, 7, 13), 'iron'); box(A, (13, 1.5, 3), (14.5, 7, 13), 'iron')
-box(A, (3, 1.5, 3), (13, 2.5, 13), 'under')
-box(A, (3, 2.5, 3), (13, 6.2, 13), 'raw', glow=True)                            # the churning Raw Resonance
-box(A, (1.3, 3.6, 1.3), (14.7, 4.3, 14.7), 'brass')                            # a band round the tub
+box(A, (1.6, 1.5, 1.6), (14.4, 2.5, 14.4), 'iron')                            # the tub's iron floor
+box(A, (1.8, 2.5, 1.8), (14.2, 7, 14.2), 'glass')                              # its glass sides (owner, 25 Dec: you should see it
+#   should be filled with Raw Resonance, and see it fill up): the liquid inside is attuner_level_N, eighths of the tank
+box(A, (6, 2.5, 6), (10, 6.2, 10), 'iron')                                     # the stand the neck rises from
+box(A, (1.3, 1.5, 1.3), (14.7, 2.2, 14.7), 'brass')                            # a band round the foot of the glass
+for n in range(1, 9):                                                           # Raw Resonance in the glass tub, in eighths of the tank
+    box(f'attuner_level_{n}', (2.3, 2.5, 2.3), (13.7, 2.5 + 4.3 * n / 8, 13.7), 'raw', glow=True)
 box(A, (1, 7, 1), (15, 8, 2.5), 'brass'); box(A, (1, 7, 13.5), (15, 8, 15), 'brass')   # its brass rim
 box(A, (1, 7, 2.5), (2.5, 8, 13.5), 'brass'); box(A, (13.5, 7, 2.5), (15, 8, 13.5), 'brass')
 box(A, (6.5, 6.6, 0.2), (9.5, 7.6, 1.5), 'brass')                              # a pouring lip at the front

@@ -143,7 +143,8 @@ FACE_Y = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
 w(f'{A}/blockstates/resonance_extractor.json', {"multipart":
     [{"when": {"facing": f}, "apply": dict({"model": f"{M}:block/resonance_extractor"}, **({"y": y} if y else {}))} for f, y in FACE_Y.items()] +
     [{"when": {"level": str(n)}, "apply": {"model": f"{M}:block/resonance_extractor_level_{n}"}} for n in range(1, 9)]})
-w(f'{A}/blockstates/resonance_attuner.json', {"variants": {"": {"model": f"{M}:block/resonance_attuner"}}})   # one block (walkthrough, 23 Dec)
+w(f'{A}/blockstates/resonance_attuner.json', {"multipart": [{"apply": {"model": f"{M}:block/resonance_attuner"}}] +   # one block (walkthrough, 23 Dec)
+    [{"when": {"level": str(n)}, "apply": {"model": f"{M}:block/resonance_attuner_level_{n}"}} for n in range(1, 9)]})   # its glass tub fills (25 Dec)
 w(f'{A}/blockstates/resonance_cell.json', {"multipart": [{"apply": {"model": f"{M}:block/resonance_cell"}}] +
                                            [{"when": {"level": str(n)}, "apply": {"model": f"{M}:block/resonance_cell_level_{n}"}} for n in range(1, 9)]})
 w(f'{A}/blockstates/raw_resonance.json', {"variants": {"": {"model": f"{M}:block/raw_resonance"}}})
@@ -154,7 +155,7 @@ def merged(item, parts):   # an item model made of block models' elements, so th
         m = json.load(open(f'{A}/models/block/{p}.json')); els += m["elements"]; tex.update(m["textures"])
     w(f'{A}/models/item/{item}.json', {"parent": "minecraft:block/block", "textures": tex, "elements": els, "display": BLOCK_DISPLAY})
 merged('resonance_extractor', ['resonance_extractor', 'resonance_extractor_level_3'])
-merged('resonance_attuner', ['resonance_attuner', 'resonance_attuner_ring', 'resonance_attuner_crystal'])
+merged('resonance_attuner', ['resonance_attuner', 'resonance_attuner_level_5', 'resonance_attuner_ring', 'resonance_attuner_crystal'])
 w(f'{A}/models/item/resonance_cell.json', {"parent": f"{M}:block/resonance_cell", "display": BLOCK_DISPLAY})
 w(f'{A}/models/item/raw_resonance_bucket.json', {"parent": "minecraft:item/generated", "textures": {"layer0": f"{M}:item/raw_resonance_bucket"}})
 
