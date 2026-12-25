@@ -33,14 +33,7 @@ public final class JadePlugin implements IWailaPlugin {
         r.registerBlockComponent(CoreFill.INSTANCE, com.aof.industry.runecore.RuneCoreBlock.class);
         // owner, 25 Dec: Jade shows a Drive Belt when you look at it, not the block behind it. A belt isn't a block, so the aim is
         // checked here (the same test as hitting a belt) and Jade is shown the belt's wheel or post dressed as the belt
-        r.addRayTraceCallback((hit, accessor, original) -> {
-            var aim = com.aof.industry.client.BeltPick.aimed();
-            if (aim == null || !(accessor instanceof BlockAccessor || accessor == null)) return accessor;
-            var node = aim.node(); var mc = net.minecraft.client.Minecraft.getInstance();
-            return r.blockAccessor().level(mc.level).player(mc.player).blockState(node.getBlockState()).blockEntity(node)
-                    .hit(new net.minecraft.world.phys.BlockHitResult(aim.at(), net.minecraft.core.Direction.UP, node.getBlockPos(), false))
-                    .fakeBlock(new net.minecraft.world.item.ItemStack(com.aof.industry.Registry.DRIVE_BELT.get())).build();
-        });
+        r.addRayTraceCallback((hit, accessor, original) -> com.aof.industry.client.JadeBeltAim.aim(r, accessor));   // client classes live there, so a server can load this plugin
         r.registerBlockComponent(Belt.INSTANCE, com.aof.industry.belt.BeltPostBlock.class);
         r.registerBlockComponent(Belt.INSTANCE, com.aof.industry.wheel.WaterWheelBlock.class);
     }

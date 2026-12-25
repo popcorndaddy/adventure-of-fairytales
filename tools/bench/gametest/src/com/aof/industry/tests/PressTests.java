@@ -211,7 +211,7 @@ public class PressTests {
      *  screen instead (a mock player gets no screen, so nothing goes in). */
     @InGame(ticks = 300)
     public static void machinesByHand(GameTestHelper h) {
-        Player who = h.makeMockPlayer(); BlockPos c = new BlockPos(1, 2, 1), s = new BlockPos(5, 2, 1), u = new BlockPos(1, 2, 5), g = c.north();
+        Player who = h.makeMockPlayer(); BlockPos c = new BlockPos(1, 2, 1), s = new BlockPos(5, 2, 1), u = new BlockPos(1, 2, 5), g = c.west();   // beside the Crusher, not in front, so the crushed iron pops out into the open
         h.setBlock(c, Registry.CRUSHER.get()); h.setBlock(s, Registry.HEARTH_SMELTER.get()); h.setBlock(u, Registry.ALLOY_CRUCIBLE.get()); h.setBlock(g, Registry.EMBER_BOILER.get());
         ((com.aof.industry.machine.MachineBlockEntity) h.getBlockEntity(g)).setItem(com.aof.industry.heat.EmberBoilerBlockEntity.FUEL, new ItemStack(Items.COAL, 4));
         var cr = (com.aof.industry.machine.MachineBlockEntity) h.getBlockEntity(c);
@@ -226,7 +226,7 @@ public class PressTests {
         int metal = 0; for (int i = 0; i < 3; i++) metal += al.getItem(i).getCount(); is(metal == 4, "four metals in the crucible: " + metal);
         who.getInventory().clearContent();
         h.runAfterDelay(250, () -> {
-            is(count(h, c, Registry.CRUSHED_IRON.get()) >= 1 && cr.getItem(2).isEmpty(), "the crushed iron should pop out (it can bounce off the generator in front): " + count(h, c, Registry.CRUSHED_IRON.get()) + " in " + cr.getItem(0) + "/" + cr.getItem(1) + "/" + cr.getItem(2) + "/" + cr.getItem(3));
+            is(count(h, c, Registry.CRUSHED_IRON.get()) >= 1 && cr.getItem(2).isEmpty(), "the crushed iron should pop out: " + count(h, c, Registry.CRUSHED_IRON.get()) + " in " + cr.getItem(0) + "/" + cr.getItem(1) + "/" + cr.getItem(2) + "/" + cr.getItem(3));
             who.discard(); h.succeed();
         });
     }

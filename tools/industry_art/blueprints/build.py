@@ -85,7 +85,7 @@ class B(World):
         """What the game works out by itself: joins and stair corners."""
         for (x, y, z), s in list(self.b.items()):
             name, p = parse(s)
-            if any(c in name for c in CONNECT):
+            if any(c in name for c in CONNECT) and not name.endswith('_fence_gate'):   # a gate has no side joins (facing, open, in_wall)
                 for side, (dx, dy, dz) in SIDES.items():
                     n = self.get(x + dx, y, z + dz)
                     j = bool(n) and (any(c in parse(n)[0] for c in CONNECT) and (('_wall' in name) == ('_wall' in parse(n)[0]) or True)

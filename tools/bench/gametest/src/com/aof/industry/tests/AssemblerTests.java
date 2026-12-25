@@ -64,12 +64,13 @@ public final class AssemblerTests {
         });
     }
 
-    @InGame(ticks = 260)
+    @InGame(ticks = 360)
     public static void craftsAChainFromStorage(GameTestHelper h) {
         var a = place(h);
         var c = chest(h, FRONT, new ItemStack(Items.OAK_LOG, 3), new ItemStack(Items.COAL, 1));
         h.runAfterDelay(2, () -> is(a.request(Items.TORCH, 4, h.makeMockPlayer()), "torches can be made"));
-        h.runAfterDelay(240, () -> {
+        h.runAfterDelay(340,   // ingredients float in before each part now (owner, 25 Dec), so a job takes longer
+                () -> {
             is(a.state() == AssemblerBlockEntity.State.IDLE, "done by now: " + a.state() + " " + a.missing());
             is(c.countItem(Items.TORCH) == 4, "4 torches in the chest: " + c.countItem(Items.TORCH));
             is(c.countItem(Items.OAK_LOG) == 2 && c.countItem(Items.COAL) == 0, "one log and the coal used");
@@ -101,7 +102,7 @@ public final class AssemblerTests {
         });
     }
 
-    @InGame(ticks = 240)
+    @InGame(ticks = 340)
     public static void theScreenPlansSavesAndStarts(GameTestHelper h) {
         var a = place(h);
         var c = chest(h, FRONT, new ItemStack(Items.OAK_LOG, 1));
@@ -121,7 +122,7 @@ public final class AssemblerTests {
             is(m.view().canMake(), "with coal it can start: " + m.view().plan());
             m.clickMenuButton(player, com.aof.industry.assembler.AssemblerMenu.MAKE);
         });
-        h.runAfterDelay(220, () -> {
+        h.runAfterDelay(320, () -> {   // the gathering show before each part adds time
             is(c.countItem(Items.TORCH) == 4, "Start made 4 torches: " + c.countItem(Items.TORCH));
             is(a.saveWithoutMetadata().getList("Saved", 8).size() == 1, "the saved recipe is kept");
             h.succeed();

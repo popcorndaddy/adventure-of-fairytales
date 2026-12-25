@@ -162,7 +162,7 @@ public class OreTests {
     public static void brushingTurnsUpFinds(GameTestHelper h) {
         h.setBlock(AT, Registry.SIFTING_TABLE.get()); var t = (SiftingTableBlockEntity) h.getBlockEntity(AT); Player p = player(h, ItemStack.EMPTY);
         var seen = new StringBuilder(); double was = ServerConfig.SIFT_FINDS.get(); ServerConfig.SIFT_FINDS.set(1.0);
-        try { t.lay(new ItemStack(Registry.CRUSHED_IRON.get(), 8), false); ItemStack b = new ItemStack(Items.BRUSH); for (int i = 0; i < 8; i++) { t.stroke(p, b); seen.append(ServerConfig.SIFT_FINDS.get()).append(" "); } } finally { ServerConfig.SIFT_FINDS.set(was); }
+        try { t.lay(new ItemStack(Registry.CRUSHED_IRON.get(), 8), false); ItemStack b = new ItemStack(Items.BRUSH); for (int i = 0; i < 8; i++) { ServerConfig.SIFT_FINDS.set(1.0); t.stroke(p, b);   /* set again each stroke: Forge reloads the file on its own thread after a save */ seen.append(ServerConfig.SIFT_FINDS.get()).append(" "); } } finally { ServerConfig.SIFT_FINDS.set(was); }
         int finds = -32; for (ItemEntity e : h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(AT)).inflate(3))) if (!e.getItem().is(Registry.SIFTED_IRON.get())) finds += e.getItem().getCount();   // all but the 32 nuggets
         is(finds == 8, "a find for every ore at 100%: " + finds + "; chance seen " + seen + "; around " + h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(h.absolutePos(AT)).inflate(3)).stream().map(x -> x.getItem().toString()).toList()); p.discard(); h.succeed();
     }
