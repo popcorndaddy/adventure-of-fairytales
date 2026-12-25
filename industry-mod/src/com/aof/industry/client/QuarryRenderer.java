@@ -8,7 +8,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -16,7 +15,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
@@ -39,7 +37,7 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryControllerBlock
     public QuarryRenderer(BlockEntityRendererProvider.Context c) {}
     @Override public boolean shouldRenderOffScreen(QuarryControllerBlockEntity be) { return true; }
     @Override public int getViewDistance() { return 128; }
-    static final int VIOLET = 0xC4A0FF, CENTRE = 0xFFECC8;
+    static final int VIOLET = 0xC4A0FF, WHITE = 0xFFFFFF;
     static final double LENS = 25.0 / 16;                                   // the pillar's floating crystal
     public static final net.minecraft.resources.ResourceLocation GEM = new net.minecraft.resources.ResourceLocation("aof_industry", "block/quarry_gem"),
             WISP = new net.minecraft.resources.ResourceLocation("aof_industry", "block/quarry_wisp");
@@ -55,8 +53,8 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryControllerBlock
         Vec3 up = new Vec3(-d[0], -d[1], -d[2]);
         Vec3[] lens = new Vec3[4];
         for (int i = 0; i < 4; i++) lens[i] = new Vec3(pil[i][0] + .5, pil[i][1] + .5, pil[i][2] + .5).add(up.scale(LENS - .5)).subtract(o.getX(), o.getY(), o.getZ());
+        if (be.showing()) outline(be, ar, ps, buf, o, now);                         // owner, 25 Dec: the toggle works running or not
         if (!be.running()) {
-            if (be.showing()) outline(be, ar, ps, buf, o, now);
             if (!pick.isEmpty()) {                                                  // your pickaxe circles pillar A while idle
                 int n = QuarryRules.picks(be.speedUpgrades());
                 for (int k = 0; k < n; k++) {
@@ -158,48 +156,23 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryControllerBlock
     void outline(QuarryControllerBlockEntity be, QuarryRules.Area ar, PoseStack ps, MultiBufferSource buf, BlockPos o, double now) {
         int layers = Math.min(be.layers(ar), 384);
         int[] op = {o.getX(), o.getY(), o.getZ()};
-        int[] a = ar.a(), u = ar.u(), v = ar.v(), d = ar.dig();
         // the box: from the surface between the pillars to the depth set (corners of the blocks at the area's edges)
         double[] lo = new double[3], hi = new double[3];
         int[] b0 = ar.block(1, 1, 0), b1 = ar.block(ar.width(), ar.length(), layers - 1);
         for (int n = 0; n < 3; n++) { lo[n] = Math.min(b0[n], b1[n]) - op[n]; hi[n] = Math.max(b0[n], b1[n]) + 1 - op[n]; }
-        VertexConsumer fill = buf.getBuffer(Types.SEE_FILL);
-        Matrix4f m = ps.last().pose();
-        box(fill, m, lo, hi, VIOLET, 42);
+        // owner, 25 Dec: a thin white line only, with no colour fill or numbers
         VertexConsumer lines = buf.getBuffer(Types.SEE_LINES);
-        edges(lines, ps, lo, hi, VIOLET, 220);
-        // the centre: a cross on the surface and a light standing over it
-        double[] c = ar.centre();
-        Vec3 cc = new Vec3(c[0] - o.getX(), c[1] - o.getY(), c[2] - o.getZ()).add(new Vec3(d[0], d[1], d[2]).scale(.5));
-        Vec3 side1 = new Vec3(u[0], u[1], u[2]).scale(.6), side2 = new Vec3(v[0], v[1], v[2]).scale(.6), upv = new Vec3(-d[0], -d[1], -d[2]);
-        line(lines, ps, cc.subtract(side1), cc.add(side1), CENTRE, 255); line(lines, ps, cc.subtract(side2), cc.add(side2), CENTRE, 255);
-        line(lines, ps, cc, cc.add(upv.scale(2.5)), CENTRE, 230);
-        RuneRenderers.halo(ps, buf, cc.x + upv.x * 2.5, cc.y + upv.y * 2.5, cc.z + upv.z * 2.5, .3f, 200);
+        edges(lines, ps, lo, hi, WHITE, 230);
         // where each missing pillar goes: a see-through pillar standing there, pointing the way it must, and a pulsing frame
         boolean[] there = be.pillarsThere(ar); int[][] pil = ar.pillars();
         var ghost = com.aof.industry.Registry.QUARRY_PILLAR.get().defaultBlockState().setValue(com.aof.industry.quarry.QuarryPillarBlock.FACING, be.pillarFacing());
         for (int i = 0; i < 4; i++) if (!there[i]) {
             double pulse = .5 + .5 * Math.sin(now * .15);
             double[] plo = {pil[i][0] - o.getX() + .05, pil[i][1] - o.getY() + .05, pil[i][2] - o.getZ() + .05}, phi = {plo[0] + .9, plo[1] + .9, plo[2] + .9};
-            edges(lines, ps, plo, phi, CENTRE, (int) (120 + 120 * pulse));
+            edges(lines, ps, plo, phi, WHITE, (int) (120 + 120 * pulse));
             BlockPos at = new BlockPos(pil[i][0], pil[i][1], pil[i][2]);
             MultiblockGhost.one(be.getLevel(), at, ghost, ps, o, buf);
         }
-        // labels
-        label(ps, buf, cc.add(upv.scale(3.1)), Component.translatable("screen.aof_industry.quarry.label.centre"));
-        Vec3 corner = new Vec3(b0[0] - o.getX() + .5, b0[1] - o.getY() + .5, b0[2] - o.getZ() + .5).add(upv.scale(.5));
-        label(ps, buf, corner.add(upv.scale(.6)), Component.translatable("screen.aof_industry.quarry.label.size", ar.width(), ar.length()));
-        Vec3 deep = corner.add(new Vec3(d[0], d[1], d[2]).scale(layers / 2.0));
-        label(ps, buf, deep, be.bedrock() ? Component.translatable("screen.aof_industry.quarry.label.bedrock") : Component.translatable("screen.aof_industry.quarry.label.deep", layers));
-    }
-    static void box(VertexConsumer vc, Matrix4f m, double[] lo, double[] hi, int rgb, int alpha) {
-        float x0 = (float) lo[0], y0 = (float) lo[1], z0 = (float) lo[2], x1 = (float) hi[0], y1 = (float) hi[1], z1 = (float) hi[2];
-        float[][][] faces = {
-                {{x0, y0, z0}, {x1, y0, z0}, {x1, y1, z0}, {x0, y1, z0}}, {{x0, y0, z1}, {x0, y1, z1}, {x1, y1, z1}, {x1, y0, z1}},
-                {{x0, y0, z0}, {x0, y1, z0}, {x0, y1, z1}, {x0, y0, z1}}, {{x1, y0, z0}, {x1, y0, z1}, {x1, y1, z1}, {x1, y1, z0}},
-                {{x0, y0, z0}, {x0, y0, z1}, {x1, y0, z1}, {x1, y0, z0}}, {{x0, y1, z0}, {x1, y1, z0}, {x1, y1, z1}, {x0, y1, z1}}};
-        int r = rgb >> 16 & 255, g = rgb >> 8 & 255, b = rgb & 255;
-        for (float[][] f : faces) for (float[] p : f) vc.vertex(m, p[0], p[1], p[2]).color(r, g, b, alpha).endVertex();
     }
     static void edges(VertexConsumer vc, PoseStack ps, double[] lo, double[] hi, int rgb, int alpha) {
         for (int ax = 0; ax < 3; ax++) for (int s1 = 0; s1 < 2; s1++) for (int s2 = 0; s2 < 2; s2++) {
@@ -215,24 +188,11 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryControllerBlock
         vc.vertex(m, (float) a.x, (float) a.y, (float) a.z).color(r, g, bl, alpha).normal(n, (float) dir.x, (float) dir.y, (float) dir.z).endVertex();
         vc.vertex(m, (float) b.x, (float) b.y, (float) b.z).color(r, g, bl, alpha).normal(n, (float) dir.x, (float) dir.y, (float) dir.z).endVertex();
     }
-    static void label(PoseStack ps, MultiBufferSource buf, Vec3 at, Component text) {
-        Font font = Minecraft.getInstance().font;
-        ps.pushPose(); ps.translate(at.x, at.y, at.z);
-        ps.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
-        ps.scale(-0.03f, -0.03f, 0.03f);
-        float w = -font.width(text) / 2f;
-        font.drawInBatch(text, w, 0, 0xFFFFFFFF, false, ps.last().pose(), buf, Font.DisplayMode.SEE_THROUGH, 0x90100010, LightTexture.FULL_BRIGHT);
-        ps.popPose();
-    }
-
     /** Render types that draw through blocks, for the area's box and lines (they show through the ground, as approved). */
     static final class Types extends RenderType {
         private Types(String n, VertexFormat f, VertexFormat.Mode m, int s, boolean c, boolean so, Runnable a, Runnable b) { super(n, f, m, s, c, so, a, b); }
-        static final RenderType SEE_FILL = create("aof_quarry_fill", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 256, false, true,
-                CompositeState.builder().setShaderState(POSITION_COLOR_SHADER).setTransparencyState(TRANSLUCENT_TRANSPARENCY)
-                        .setCullState(NO_CULL).setDepthTestState(NO_DEPTH_TEST).setWriteMaskState(COLOR_WRITE).createCompositeState(false));
         static final RenderType SEE_LINES = create("aof_quarry_lines", DefaultVertexFormat.POSITION_COLOR_NORMAL, VertexFormat.Mode.LINES, 256, false, false,
-                CompositeState.builder().setShaderState(RENDERTYPE_LINES_SHADER).setLineState(new LineStateShard(OptionalDouble.of(2.5)))
+                CompositeState.builder().setShaderState(RENDERTYPE_LINES_SHADER).setLineState(new LineStateShard(OptionalDouble.of(1.5)))
                         .setLayeringState(VIEW_OFFSET_Z_LAYERING).setTransparencyState(TRANSLUCENT_TRANSPARENCY).setCullState(NO_CULL)
                         .setDepthTestState(NO_DEPTH_TEST).setWriteMaskState(COLOR_WRITE).createCompositeState(false));
     }

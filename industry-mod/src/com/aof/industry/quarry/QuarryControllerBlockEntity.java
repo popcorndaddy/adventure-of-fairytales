@@ -182,13 +182,13 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         if (status == Status.DONE) restart();
         if (who != null) starter = who.getUUID();
         if (ci == QuarryRules.first(0, width)[0] && cj == 1 && ck == 0) mined = 0;
-        running = true; show = false; status = Status.DIGGING; told = Status.DIGGING; lights(true); changed();
-        level.playSound(null, worldPosition, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 0.6f, 0.7f);
+        running = true; status = Status.DIGGING; told = Status.DIGGING; lights(true); changed();
+        level.playSound(null, worldPosition, Registry.QUARRY_START.get(), SoundSource.BLOCKS, 1f, 1f);   // owner, 25 Dec: its own sound, not a piston
     }
     void stop() {
         running = false; for (Pick p : picks) level.destroyBlockProgress(crackId(p), p.target(), -1);
         rewind(); picks.clear(); lights(false); refresh(); changed();
-        level.playSound(null, worldPosition, SoundEvents.PISTON_CONTRACT, SoundSource.BLOCKS, 0.6f, 0.7f);
+        level.playSound(null, worldPosition, Registry.QUARRY_STOP.get(), SoundSource.BLOCKS, 1f, 1f);
     }
     /** Back to the earliest block a pickaxe was still on, so stopping (or running out of room or a pickaxe) never leaves blocks
      *  behind: the cursor runs ahead of the pickaxes at work (owner, 25 Dec: "it will skip blocks in rows and keep moving forward"). */

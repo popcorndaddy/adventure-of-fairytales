@@ -44,7 +44,8 @@ public final class Registry {
     public static final RegistryObject<net.minecraft.sounds.SoundEvent> PRESS_STAMP = sound("machine.press.stamp"),
             PRESS_LIFT = sound("machine.press.lift"),
             ANVIL_STRIKE = sound("anvil.strike"), ANVIL_STRIKE_BEAT = sound("anvil.strike_beat"), ANVIL_BEAT = sound("anvil.beat"),
-            ANVIL_DONE = sound("anvil.done");
+            ANVIL_DONE = sound("anvil.done"),
+            QUARRY_START = sound("quarry.start"), QUARRY_STOP = sound("quarry.stop");
     private static RegistryObject<net.minecraft.sounds.SoundEvent> sound(String name) {
         return SOUNDS.register(name, () -> net.minecraft.sounds.SoundEvent.createVariableRangeEvent(new net.minecraft.resources.ResourceLocation(Industry.MODID, name)));
     }
