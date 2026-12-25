@@ -19,6 +19,8 @@ public final class JadePlugin implements IWailaPlugin {
         r.registerBlockDataProvider(Power.INSTANCE, com.aof.industry.engine.EmberEngineBlockEntity.class);
         r.registerBlockDataProvider(Tanks.INSTANCE, com.aof.industry.tank.TankBlockEntity.class);
         r.registerBlockDataProvider(Quarry.INSTANCE, com.aof.industry.quarry.QuarryControllerBlockEntity.class);
+        r.registerBlockDataProvider(CoreFill.INSTANCE, com.aof.industry.runecore.CorePylonBlockEntity.class);
+        r.registerBlockDataProvider(CoreFill.INSTANCE, com.aof.industry.runecore.RuneCoreBlockEntity.class);
     }
     @Override public void registerClient(IWailaClientRegistration r) {
         r.registerEntityComponent(ChestFilters.INSTANCE, com.aof.industry.filter.ChestFilter.class);
@@ -27,6 +29,8 @@ public final class JadePlugin implements IWailaPlugin {
         r.registerBlockComponent(Power.INSTANCE, com.aof.industry.engine.EmberEngineBlock.class);
         r.registerBlockComponent(Tanks.INSTANCE, com.aof.industry.tank.TankBlock.class);
         r.registerBlockComponent(Quarry.INSTANCE, com.aof.industry.quarry.QuarryControllerBlock.class);
+        r.registerBlockComponent(CoreFill.INSTANCE, com.aof.industry.runecore.CorePylonBlock.class);
+        r.registerBlockComponent(CoreFill.INSTANCE, com.aof.industry.runecore.RuneCoreBlock.class);
     }
 
     /** A tank (Ch 14): Jade lists the liquid and amount itself; this adds the levels of experience it holds and its Wisdom Sigil. */
@@ -43,6 +47,33 @@ public final class JadePlugin implements IWailaPlugin {
             if (d.getBoolean("AofWisdom")) t.add(Component.translatable("tooltip.aof_industry.tank.wisdom").withStyle(ChatFormatting.DARK_GREEN));
         }
         @Override public ResourceLocation getUid() { return new ResourceLocation("aof_industry", "tank"); }
+    }
+    /** A Core Pylon or the Rune Core (owner, 25 Dec): how full the Core's storage is, and the room this pylon's gem adds. */
+    enum CoreFill implements IBlockComponentProvider, snownee.jade.api.IServerDataProvider<BlockAccessor> {
+        INSTANCE;
+        @Override public void appendServerData(net.minecraft.nbt.CompoundTag t, BlockAccessor a) {
+            com.aof.industry.runecore.RuneCoreBlockEntity core = null;
+            if (a.getBlockEntity() instanceof com.aof.industry.runecore.RuneCoreBlockEntity c) core = c;
+            if (a.getBlockEntity() instanceof com.aof.industry.runecore.CorePylonBlockEntity p) {
+                if (p.gem().getItem() instanceof com.aof.industry.runecore.GemItem g) t.putLong("AofGemRoom", g.capacity());
+                if (p.core() != null && a.getLevel().getBlockEntity(p.core()) instanceof com.aof.industry.runecore.RuneCoreBlockEntity c) core = c;
+            }
+            if (core == null || !core.awake()) return;
+            var l = core.ledger();
+            t.putLong("AofHeld", l.total()); t.putLong("AofRoom", l.capacity()); t.putInt("AofKinds", l.kinds()); t.putInt("AofMaxKinds", l.maxKinds());
+        }
+        @Override public void appendTooltip(ITooltip t, BlockAccessor a, IPluginConfig c) {
+            var d = a.getServerData();
+            if (d.contains("AofRoom")) {
+                long held = d.getLong("AofHeld"), room = d.getLong("AofRoom");
+                int pct = room <= 0 ? 100 : (int) Math.min(100, held * 100 / room);
+                t.add(Component.translatable("tooltip.aof_industry.core.jade_fill", String.format("%,d", held), String.format("%,d", room), pct)
+                        .withStyle(pct >= 90 ? ChatFormatting.RED : pct >= 60 ? ChatFormatting.GOLD : ChatFormatting.GREEN));
+                t.add(Component.translatable("tooltip.aof_industry.core.jade_kinds", d.getInt("AofKinds"), d.getInt("AofMaxKinds")).withStyle(ChatFormatting.GRAY));
+            }
+            if (d.contains("AofGemRoom")) t.add(Component.translatable("tooltip.aof_industry.core.jade_gem", String.format("%,d", d.getLong("AofGemRoom"))).withStyle(ChatFormatting.GRAY));
+        }
+        @Override public ResourceLocation getUid() { return new ResourceLocation("aof_industry", "core_fill"); }
     }
     /** The Quarry Controller (Ch 14): what it's doing and the layer it's on. */
     enum Quarry implements IBlockComponentProvider, snownee.jade.api.IServerDataProvider<BlockAccessor> {

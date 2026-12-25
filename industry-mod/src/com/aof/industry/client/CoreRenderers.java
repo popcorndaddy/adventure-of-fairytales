@@ -146,9 +146,16 @@ public final class CoreRenderers {
             Vec3 at = new Vec3(.5, y, .5);
             float spin = (float) Math.toRadians(lit ? now * 2.5 + i * 40 : 45);
             model(ps, buf, GEMS[g.grade.ordinal()], at, new Quaternionf().rotationY(spin), 1, light, lit);
-            if (lit) RuneRenderers.halo(ps, buf, at.x, at.y, at.z, (float) (.5 + .35 * GemItem.fill(be.gem())), (int) (130 + 110 * GemItem.fill(be.gem())), g.grade.colour);
+            float f = be.fill();                                               // owner, 25 Dec: the light turns red as the Core fills
+            if (lit) RuneRenderers.halo(ps, buf, at.x, at.y, at.z, (float) (.5 + .35 * f), (int) (130 + 110 * f), towardRed(g.grade.colour, f));
         }
         static final double AWAKE_T = CoreRules.AWAKEN;
+        /** The gem's colour while the Core has room, turning red over the last half as it fills (fully red when full). */
+        static int towardRed(int rgb, float fill) {
+            float t = Math.max(0, Math.min(1, (fill - 0.5f) / 0.5f)); t = t * t * (3 - 2 * t);
+            int r = (rgb >> 16) & 255, g = (rgb >> 8) & 255, b = rgb & 255;
+            return Math.round(r + (0xF0 - r) * t) << 16 | Math.round(g + (0x30 - g) * t) << 8 | Math.round(b + (0x30 - b) * t);
+        }
     }
 
     // ---- pieces ----

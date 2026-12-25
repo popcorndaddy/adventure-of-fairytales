@@ -136,6 +136,30 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         if (level != null) for (BlockPos o : PYLONS) if (level.getBlockEntity(worldPosition.offset(o)) instanceof CorePylonBlockEntity p) out.add(p);
         return out;
     }
+    // ---- what the Core holds (owner, 25 Dec: the Core holds the items; each gem on a pylon adds its room) ----
+    private CoreRules.Ledger<ItemStack> held = new CoreRules.Ledger<>(Long.MAX_VALUE, Integer.MAX_VALUE, ItemStack::isSameItemSameTags);
+    /** The room the gems on its pylons give, and the kinds they allow (63 each). */
+    public long capacity() { long c = 0; for (CorePylonBlockEntity p : pylons()) if (p.gem().getItem() instanceof GemItem g) c += g.capacity(); return c; }
+    private int kindSlots() { int k = 0; for (CorePylonBlockEntity p : pylons()) if (p.gem().getItem() instanceof GemItem) k += CoreRules.KINDS; return k; }
+    /** Everything the Core holds, with the room it has now. Taking a gem off keeps every item: the Core just can't take more until
+     *  there's room again. */
+    public CoreRules.Ledger<ItemStack> ledger() {
+        long cap = capacity(); int kinds = kindSlots();
+        if (held.capacity() != cap || held.maxKinds() != kinds) {
+            CoreRules.Ledger<ItemStack> l = new CoreRules.Ledger<>(cap, kinds, ItemStack::isSameItemSameTags);
+            for (var e : held.entries()) l.load(e.key(), e.count());
+            held = l;
+        }
+        return held;
+    }
+    /** How full it is, 0 to 1: the gems' light turns red as it fills. */
+    public float fill() { long cap = held.capacity(); return cap <= 0 || cap == Long.MAX_VALUE ? 0 : (float) Math.min(1, held.total() / (double) cap); }
+    /** Something went in or came out: save, and tell the pylons how full it is now. */
+    public void heldChanged() {
+        setChanged();
+        float f = fill(); for (CorePylonBlockEntity p : pylons()) p.setFill(f);
+    }
+
     public void awaken() {
         if (level == null || awake()) return;
         state = State.AWAKENING; start = level.getGameTime();
@@ -157,8 +181,10 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
             if (ps.hasProperty(CorePylonBlock.LIT) && ps.getValue(CorePylonBlock.LIT) != on) level.setBlock(p, ps.setValue(CorePylonBlock.LIT, on), 3);
             if (level.getBlockEntity(p) instanceof CorePylonBlockEntity pe) pe.setCore(on ? worldPosition : null);
         }
+        if (on) heldChanged();
     }
-    /** The Core block itself was broken: what's in the air lands, the pylons go dark (their gems keep everything). */
+    /** The Core block itself was broken: what's in the air lands, the pylons go dark. Everything it holds goes with the Core's item
+     *  (its loot table copies it), and comes back when it's set down again. */
     public void broken() { landAll(); setLitPylonsOff(); release(); }
 
     // ---- keeping its range loaded (walkthrough, 23 Dec) ----
@@ -201,7 +227,7 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
             IItemHandler h = handlerAt(level, p, true);
             if (h != null) { hs.add(h); ls.add(com.aof.industry.filter.ChestFilter.of(level, p)); }
         }
-        return new CoreStore(pylons(), hs, ls);
+        return new CoreStore(this, hs, ls);
     }
     /** A container's items, or one of our machines' finished results only; null for anything else. */
     @Nullable public static IItemHandler handlerAt(Level level, BlockPos p, boolean resultsOnly) {
@@ -261,7 +287,7 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
     /** Lifts one handful out of the next container in range and sends it floating to the Core, if the gems have room for it. */
     private void drain() {
         if (joined.isEmpty() || !ServerConfig.CORE_EMPTIES_CONTAINERS.get()) return;
-        CoreStore gems = new CoreStore(pylons(), List.of());
+        CoreStore gems = new CoreStore(this, List.of());
         for (int tries = 0; tries < joined.size(); tries++) {
             BlockPos p = joined.get(next++ % joined.size());
             if (keep.contains(p) || com.aof.industry.assembler.AssemblerBlockEntity.claimed(level, p)) continue;
@@ -280,7 +306,7 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
     /** Sends a handful of what the gems hold out to a labelled chest in range whose filter names it (one chest a turn). */
     private void sortOut() {
         if (joined.isEmpty()) return;
-        CoreStore gems = new CoreStore(pylons(), List.of());
+        CoreStore gems = new CoreStore(this, List.of());
         for (int tries = 0; tries < joined.size(); tries++) {
             BlockPos p = joined.get(nextOut++ % joined.size());
             if (level.getBlockEntity(p) instanceof MachineBlockEntity) continue;
@@ -402,6 +428,11 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         t.putByte("State", (byte) state.ordinal()); t.putLong("Start", start);
         ListTag k = new ListTag(); for (BlockPos p : keep) k.add(LongTag.valueOf(p.asLong())); t.put("Keep", k);
         ListTag fc = new ListTag(); for (long c : forced) fc.add(LongTag.valueOf(c)); t.put("Forced", fc);
+        if (!forClient) {                                                      // what it holds (the client never needs it)
+            ListTag h = new ListTag();
+            for (var e : held.entries()) { CompoundTag c = new CompoundTag(); c.put("Item", e.key().save(new CompoundTag())); c.putLong("Count", e.count()); h.add(c); }
+            t.put("Held", h);
+        }
         ListTag f = new ListTag();
         for (CoreFlight x : flights) {
             CompoundTag c = x.stack().save(new CompoundTag()); c.putDouble("FX", x.from().x); c.putDouble("FY", x.from().y); c.putDouble("FZ", x.from().z); c.putLong("Start", x.start());
@@ -420,6 +451,11 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         state = State.values()[Math.min(2, t.getByte("State"))]; start = t.getLong("Start");
         keep.clear(); for (Tag x : t.getList("Keep", Tag.TAG_LONG)) keep.add(BlockPos.of(((LongTag) x).getAsLong()));
         forced.clear(); for (Tag x : t.getList("Forced", Tag.TAG_LONG)) forced.add(((LongTag) x).getAsLong());
+        held = new CoreRules.Ledger<>(Long.MAX_VALUE, Integer.MAX_VALUE, ItemStack::isSameItemSameTags);
+        for (Tag x : t.getList("Held", Tag.TAG_COMPOUND)) {
+            CompoundTag c = (CompoundTag) x; ItemStack key = ItemStack.of(c.getCompound("Item"));
+            if (!key.isEmpty()) held.load(key.copyWithCount(1), c.getLong("Count"));
+        }
         flights.clear();
         for (Tag x : t.getList("Flights", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) x;
@@ -433,7 +469,12 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
             else flights.add(new CoreFlight(ItemStack.of(c), from, crystal(), c.getLong("Start")));
         }
     }
-    @Override public CompoundTag getUpdateTag() { CompoundTag t = new CompoundTag(); saveAdditional(t); t.remove("Keep"); t.remove("Forced"); return t; }
+    private boolean forClient;
+    @Override public CompoundTag getUpdateTag() {
+        CompoundTag t = new CompoundTag(); forClient = true;
+        try { saveAdditional(t); } finally { forClient = false; }
+        t.remove("Keep"); t.remove("Forced"); return t;
+    }
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
     private void sync() { setChanged(); if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3); }
     @Override public net.minecraft.world.phys.AABB getRenderBoundingBox() { return new net.minecraft.world.phys.AABB(worldPosition).inflate(4, 5, 4); }

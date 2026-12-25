@@ -21,13 +21,6 @@ public class CoreRulesTest {
         Ledger<String> k = gem(1_000_000);
         for (int i = 0; i < CoreRules.KINDS; i++) k.insert("k" + i, 1, false);
         check("63 kinds, then no new kind", k.kinds() == 63 && k.insert("new", 1, false) == 0 && k.insert("k5", 9, false) == 9);
-        // several gems
-        Ledger<String> a1 = gem(50), a2 = gem(50), a3 = gem(50); a2.insert("iron", 10, false);
-        List<Ledger<String>> gems = List.of(a1, a2, a3);
-        check("joins the gem that has the kind first", CoreRules.insertAll(gems, "iron", 30, false) == 30 && a2.count("iron") == 40 && a1.count("iron") == 0);
-        check("then spills to the others", CoreRules.insertAll(gems, "iron", 30, false) == 30 && a2.count("iron") == 50 && a1.count("iron") == 20);
-        check("over capacity is refused", CoreRules.insertAll(gems, "iron", 200, false) == 80);
-        check("extract takes the smallest first", CoreRules.extractAll(gems, "iron", 50, false) == 50 && a1.count("iron") == 0 && a2.count("iron") == 50 && a3.count("iron") == 50);
         // grades grow by four
         check("grades x4", CoreRules.Grade.CUT.defaultCapacity == 4 * CoreRules.Grade.ROUGH.defaultCapacity
                 && CoreRules.Grade.RADIANT.defaultCapacity == 512_000 && CoreRules.Grade.POLISHED.id().equals("polished_gem"));

@@ -7,12 +7,12 @@
   {
    "type": "patchouli:spotlight",
    "item": "aof_industry:rough_gem",
-   "text": "Gems set in the Core Pylons store items, up to 63 kinds each. Right-click a pylon with a gem to set it; sneak-right-click with an empty hand to take it out with its contents.",
+   "text": "Each gem set in a Core Pylon adds room to the Rune Core's storage: items, and 63 more kinds. The Core itself holds everything, and its gems glow redder as it fills. Right-click a pylon with a gem to set it; sneak-right-click with an empty hand to take it out.",
    "link_recipe": true
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)$(item)Rough Gem$(): 8,000 items$(li)$(item)Cut Gem$(): 32,000$(li)$(item)Polished Gem$(): 128,000$(li)$(item)Radiant Gem$(): 512,000$(br2)Each grade is made by a ritual from the one before. Upgrading a gem keeps its contents.",
+   "text": "$(li)$(item)Rough Gem$(): 8,000 items$(li)$(item)Cut Gem$(): 32,000$(li)$(item)Polished Gem$(): 128,000$(li)$(item)Radiant Gem$(): 512,000$(br2)Each grade is made by a ritual from the one before. Taking a gem out never loses items: the Core just can't take more until there's room. Break the Core and its item keeps everything.",
    "title": "Grades"
   }
  ]

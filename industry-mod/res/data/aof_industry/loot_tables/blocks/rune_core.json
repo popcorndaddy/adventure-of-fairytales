@@ -4,15 +4,23 @@
     {
       "rolls": 1,
       "bonus_rolls": 0,
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ],
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "aof_industry:rune_core"
+          "name": "aof_industry:rune_core",
+          "functions": [
+            {
+              "function": "minecraft:copy_nbt",
+              "source": "block_entity",
+              "ops": [
+                {
+                  "source": "Held",
+                  "target": "BlockEntityTag.Held",
+                  "op": "replace"
+                }
+              ]
+            }
+          ]
         }
       ]
     }

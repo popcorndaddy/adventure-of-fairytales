@@ -45,7 +45,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Right-click the awake Core to open its screen: everything it can reach, searchable. The Craft tab crafts through an Assembler in range.$(br2)Joined chests slowly empty into the pylon gems. A chest with an Item Filter keeps what its filter names, and the Core sorts those items into it. A chest marked with the wrench (sneak-right-click) is hidden from the Core.$(br2)While awake, the Core keeps its area loaded.",
+   "text": "Right-click the awake Core to open its screen: everything it can reach, searchable. The Craft tab crafts through an Assembler in range.$(br2)Joined chests slowly empty into the Core. A chest with an Item Filter keeps what its filter names, and the Core sorts those items into it. A chest marked with the wrench (sneak-right-click) is hidden from the Core.$(br2)While awake, the Core keeps its area loaded.",
    "title": "Storage"
   },
   {

@@ -3,7 +3,6 @@ package com.aof.industry.tests;
 import com.aof.industry.Registry;
 import com.aof.industry.runecore.CorePylonBlockEntity;
 import com.aof.industry.runecore.CoreRules;
-import com.aof.industry.runecore.GemItem;
 import com.aof.industry.runecore.RuneCoreBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestAssertException;
@@ -47,15 +46,20 @@ public final class CoreTests {
     }
 
     @InGame(ticks = 40)
-    public static void gemsStoreItemsSixtyThreeKindsEach(GameTestHelper h) {
+    public static void theCoreHoldsTheItemsAndGemsAddRoom(GameTestHelper h) {
         var e = build(h, true); e.awaken();
         var store = e.store();
         is(store.insert(new ItemStack(Items.IRON_INGOT, 64), false).isEmpty(), "64 iron went in");
         is(store.extract(new ItemStack(Items.IRON_INGOT), 10, false).getCount() == 10, "10 came out");
         long[] t = store.gemTotals();
         is(t[0] == 54 && t[1] == 4 * CoreRules.Grade.ROUGH.defaultCapacity && t[3] == 4 * CoreRules.KINDS, "totals: " + java.util.Arrays.toString(t));
-        var gem = ((CorePylonBlockEntity) h.getBlockEntity(CORE.offset(RuneCoreBlockEntity.PYLONS[0]))).gem();
-        is(GemItem.total(gem) == 54, "the first gem holds it: " + GemItem.total(gem));
+        var pylon = (CorePylonBlockEntity) h.getBlockEntity(CORE.offset(RuneCoreBlockEntity.PYLONS[0]));
+        is(!pylon.gem().hasTag(), "the gem holds nothing itself (owner, 25 Dec)");
+        is(e.ledger().count(new ItemStack(Items.IRON_INGOT)) == 54, "the Core holds the 54 iron");
+        ItemStack gem = pylon.gem().copy(); pylon.setGem(ItemStack.EMPTY);
+        is(e.ledger().count(new ItemStack(Items.IRON_INGOT)) == 54 && e.ledger().capacity() == 3 * CoreRules.Grade.ROUGH.defaultCapacity,
+                "taking a gem off keeps every item and takes its room away");
+        pylon.setGem(gem);
         h.succeed();
     }
 
@@ -100,13 +104,15 @@ public final class CoreTests {
         });
     }
 
+    /** Owner, 25 Dec: the Core holds the items, so breaking it keeps them in its item (its loot table copies them). */
     @InGame(ticks = 20)
-    public static void anUpgradedGemKeepsWhatItHolds(GameTestHelper h) {
-        ItemStack rough = new ItemStack(Registry.ROUGH_GEM.get());
-        var l = GemItem.ledger(rough); l.insert(new ItemStack(Items.DIAMOND), 500, false); GemItem.save(rough, l);
-        ItemStack cut = new ItemStack(Registry.CUT_GEM.get()); cut.setTag(rough.getTag().copy());       // what the Rune Table does
-        is(GemItem.total(cut) == 500 && GemItem.kinds(cut) == 1, "the Cut Gem holds the 500 diamonds");
-        is(GemItem.ledger(cut).room(new ItemStack(Items.DIAMOND), Long.MAX_VALUE) == ((GemItem) cut.getItem()).capacity() - 500, "with the Cut Gem's room");
+    public static void aBrokenCoreKeepsWhatItHolds(GameTestHelper h) {
+        var e = build(h, true); e.awaken();
+        e.store().insert(new ItemStack(Items.DIAMOND, 40), false);
+        var drops = net.minecraft.world.level.block.Block.getDrops(h.getBlockState(CORE), h.getLevel(), h.absolutePos(CORE), e);
+        is(drops.size() == 1 && drops.get(0).is(Registry.RUNE_CORE.get().asItem()), "the Core drops itself");
+        var tag = drops.get(0).getTagElement("BlockEntityTag");
+        is(tag != null && tag.getList("Held", 10).size() == 1, "with the 40 diamonds in it: " + tag);
         h.succeed();
     }
 

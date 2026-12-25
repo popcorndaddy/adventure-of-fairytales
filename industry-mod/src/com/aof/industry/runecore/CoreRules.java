@@ -71,21 +71,6 @@ public final class CoreRules {
         }
     }
 
-    /** Puts items into several gems: first the gems that already hold that kind, then the others in order; returns how many went in. */
-    public static <K> long insertAll(List<Ledger<K>> gems, K key, long amount, boolean simulate) {
-        long left = amount;
-        for (Ledger<K> g : gems) if (left > 0 && g.count(key) > 0) left -= g.insert(key, left, simulate);
-        for (Ledger<K> g : gems) if (left > 0) left -= g.insert(key, left, simulate);
-        return amount - left;
-    }
-    /** Takes items out of several gems, the fullest of that kind last (so small leftovers go first and free their slots). */
-    public static <K> long extractAll(List<Ledger<K>> gems, K key, long amount, boolean simulate) {
-        List<Ledger<K>> order = new ArrayList<>(gems); order.sort(java.util.Comparator.comparingLong(g -> g.count(key)));
-        long left = amount;
-        for (Ledger<K> g : order) if (left > 0) left -= g.extract(key, left, simulate);
-        return amount - left;
-    }
-
     // ---- range: the Core's own reach, stretched by Wisp Lanterns ----
     /** Whether a point is in range: within {@code core} blocks of the Core, or within {@code lantern} of a lantern that is itself in
      *  range (lanterns chain: one placed inside the range pushes it out around itself). Points are {x, y, z}. */
