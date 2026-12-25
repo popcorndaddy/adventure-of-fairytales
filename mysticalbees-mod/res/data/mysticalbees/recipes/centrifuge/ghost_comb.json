@@ -1,0 +1,38 @@
+{
+  "type": "productivebees:centrifuge",
+  "ingredient": {
+    "item": "mysticalbees:ghost_comb"
+  },
+  "outputs": [
+    {
+      "item": {
+        "item": "minecraft:soul_sand"
+      },
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": {
+        "item": "mysticalagriculture:soulium_dust"
+      },
+      "chance": 40
+    },
+    {
+      "item": {
+        "item": "mysticalbees:ectoplasm"
+      },
+      "chance": 35
+    },
+    {
+      "item": {
+        "item": "mysticalbees:soul_wax"
+      }
+    },
+    {
+      "fluid": {
+        "fluid": "productivebees:honey"
+      },
+      "amount": 100
+    }
+  ]
+}

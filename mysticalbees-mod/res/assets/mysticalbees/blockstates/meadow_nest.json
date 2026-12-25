@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mysticalbees:block/meadow_nest"
+    },
+    "facing=south": {
+      "model": "mysticalbees:block/meadow_nest",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mysticalbees:block/meadow_nest",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "mysticalbees:block/meadow_nest",
+      "y": 90
+    },
+    "facing=up": {
+      "model": "mysticalbees:block/meadow_nest_upright"
+    },
+    "facing=down": {
+      "model": "mysticalbees:block/meadow_nest_hanging"
+    }
+  }
+}

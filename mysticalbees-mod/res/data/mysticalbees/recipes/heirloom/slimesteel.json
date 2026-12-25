@@ -1,0 +1,21 @@
+{
+  "type": "mysticalagriculture:infusion",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mysticalagriculture:slimesteel_seeds"
+    }
+  ],
+  "input": {
+    "item": "mysticalagriculture:slimesteel_seeds"
+  },
+  "ingredients": [
+    {
+      "item": "mysticalbees:ancient_nectar"
+    }
+  ],
+  "result": {
+    "item": "mysticalagriculture:slimesteel_seeds",
+    "nbt": "{MysticalBeesHeirloom:1b}"
+  }
+}

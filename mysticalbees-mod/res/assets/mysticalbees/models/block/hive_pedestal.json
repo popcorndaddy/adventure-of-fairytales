@@ -1,0 +1,7 @@
+{
+ "parent": "mysticalagriculture:block/infusion_pedestal",
+ "textures": {
+  "1": "mysticalbees:block/hive_pedestal_top",
+  "particle": "mysticalbees:block/hive_pedestal_top"
+ }
+}

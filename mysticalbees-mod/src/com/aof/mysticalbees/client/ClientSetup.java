@@ -5,34 +5,83 @@ import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
-/** Client only: bow draw-stage predicates, the Storm glow layer, the Thrive Glint particle and the Garden Post charm. */
+/** Client only: the spear's throwing pose, the shields' blocking pose, the Wailing Bow's draw, the Storm glow layer, the Thrive Glint particle and the Garden Post charm. */
 public final class ClientSetup {
     public static void layers(net.minecraftforge.client.event.EntityRenderersEvent.AddLayers e) {
         for (String skin : e.getSkins()) {
             net.minecraft.client.renderer.entity.player.PlayerRenderer r = e.getSkin(skin);
-            if (r != null) r.addLayer(new StormGlowLayer(r, e.getEntityModels()));
+            if (r != null) r.addLayer(new SetGlowLayer(r, e.getEntityModels()));
         }
     }
 
     public static void renderers(net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers e) {
         e.registerBlockEntityRenderer(MysticalBees.GARDEN_POST_BE.get(), GardenPostRenderer::new);
+        e.registerBlockEntityRenderer(com.aof.mysticalbees.species.SpeciesItems.MISTER_BE.get(), MisterRenderer::new);
+        e.registerBlockEntityRenderer(com.aof.mysticalbees.swarm.Swarms.SWARM_BE.get(), SwarmRenderer::new);
+        HiveAltarRenderer.register(e);
+        for (var type : com.aof.mysticalbees.species.MBEntities.ALL) e.registerEntityRenderer(type.get(), MysticalBeeRenderer::new);
+        e.registerEntityRenderer(com.aof.mysticalbees.species.MBEntities.GHOST_BEE.get(), GhostBeeRenderer::new);
+        e.registerEntityRenderer(com.aof.mysticalbees.species.MBEntities.TEMPEST_SPEAR.get(), TempestSpearRenderer::new);
+        e.registerEntityRenderer(com.aof.mysticalbees.species.MBEntities.SOUL_WISP.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        e.registerEntityRenderer(com.aof.mysticalbees.still.Still.THROWN_TONIC.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+        e.registerBlockEntityRenderer(com.aof.mysticalbees.still.Still.STILL_BE.get(), NectarStillRenderer::new);
+    }
+
+    /** The look-alike bees' accessory models (EggModel). */
+    /** The Mister's spray arms, drawn turning by MisterRenderer. */
+    public static void extraModels(net.minecraftforge.client.event.ModelEvent.RegisterAdditional e) {
+        e.register(MisterRenderer.ARMS);
+        for (var m : StaffRenderer.MODELS) e.register(m);   // the staffs' body, floating head and icon
+    }
+
+    public static void layerDefinitions(net.minecraftforge.client.event.EntityRenderersEvent.RegisterLayerDefinitions e) {
+        e.registerLayerDefinition(EggModel.THOR, EggModel::thor);
+        e.registerLayerDefinition(EggModel.JACK_FROST, EggModel::jackFrost);
+        e.registerLayerDefinition(EggModel.MAY_QUEEN, EggModel::mayQueen);
+        e.registerLayerDefinition(EggModel.PROMETHEUS, EggModel::prometheus);
+        e.registerLayerDefinition(EggModel.PHOENIX, EggModel::phoenix);
+        e.registerLayerDefinition(EggModel.HEADLESS_HORSEMAN, EggModel::headlessHorseman);
+        e.registerLayerDefinition(EggModel.LITTLE_WARDEN, EggModel::littleWarden);
+        e.registerLayerDefinition(EggModel.SLEEPYHEAD, EggModel::sleepyhead);
+        e.registerLayerDefinition(EggModel.MUMMY, EggModel::mummy);
+        e.registerLayerDefinition(EggModel.SNOW_QUEEN, EggModel::snowQueen);
     }
 
     public static void particles(net.minecraftforge.client.event.RegisterParticleProvidersEvent e) {
         e.registerSpriteSet(MysticalBees.THRIVE_GLINT.get(), ThriveGlintParticle.Provider::new);
+        e.registerSpriteSet(MysticalBees.SLEEP_Z.get(), SleepZParticle.Provider::new);
+    }
+
+    /** The Meadow Comb is Productive Bees' own comb texture in the Meadow Bee's colours, tinted the way its combs are. */
+    public static final int MEADOW_COMB = 0xfbe39a, MEADOW_COMB_FLECKS = 0xd7b8ee;
+
+    public static void itemColors(net.minecraftforge.client.event.RegisterColorHandlersEvent.Item e) {
+        e.register((stack, tint) -> tint == 0 ? MEADOW_COMB : MEADOW_COMB_FLECKS, MysticalBees.MEADOW_COMB.get());
+        // layer 0 is the comb, layer 1 its flecks; layer 2 (the Thunder and Glow Combs' animated effect) keeps its own colours
+        com.aof.mysticalbees.species.SpeciesItems.COMB_TINTS.forEach((item, c) ->
+                e.register((stack, tint) -> tint == 0 ? c[0] : tint == 1 ? c[1] : -1, item.get()));
+        // tonics: layer 1 is the liquid, in the tonic's colour, as vanilla tints potions
+        e.register((stack, tint) -> {
+            var t = com.aof.mysticalbees.still.TonicItem.tonic(stack);
+            return tint == 1 && t != null ? t.colour : -1;
+        }, com.aof.mysticalbees.still.Still.TONIC.get(), com.aof.mysticalbees.still.Still.SPLASH_TONIC.get());
     }
 
     public static void init(FMLClientSetupEvent e) {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new StormClientEffects());
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new StormDashInput());
         e.enqueueWork(() -> {
-            ItemProperties.register(MysticalBees.STORMFORGED_BOW.get(), new ResourceLocation("pull"), (stack, level, entity, seed) -> {
+            ItemProperties.register(MysticalBees.TEMPEST_SPEAR.get(), new ResourceLocation("throwing"),
+                    (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
+            for (var shield : java.util.List.of(MysticalBees.STORMFORGED_SHIELD, MysticalBees.BONE_WARD))
+                ItemProperties.register(shield.get(), new ResourceLocation("blocking"),
+                        (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
+            ItemProperties.register(MysticalBees.WAILING_BOW.get(), new ResourceLocation("pull"), (stack, level, entity, seed) -> {
                 if (entity == null || entity.getUseItem() != stack) return 0.0f;
                 float speed = stack.getItem() instanceof com.blakebr0.mysticalagriculture.item.tool.EssenceBowItem b ? b.getDrawSpeedMulti(stack) : 1.0f;
                 return (stack.getUseDuration() - entity.getUseItemRemainingTicks()) * speed / 20.0f;
             });
-            ItemProperties.register(MysticalBees.STORMFORGED_BOW.get(), new ResourceLocation("pulling"),
-                    (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
-            ItemProperties.register(MysticalBees.STORMFORGED_SHIELD.get(), new ResourceLocation("blocking"),
+            ItemProperties.register(MysticalBees.WAILING_BOW.get(), new ResourceLocation("pulling"),
                     (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
         });
     }

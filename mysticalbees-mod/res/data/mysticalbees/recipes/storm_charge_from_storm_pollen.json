@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "mysticalbees:storm_pollen"
+    },
+    {
+      "item": "mysticalbees:storm_pollen"
+    },
+    {
+      "tag": "forge:dusts/redstone"
+    },
+    {
+      "tag": "forge:gunpowder"
+    }
+  ],
+  "result": {
+    "item": "mysticalbees:storm_charge",
+    "count": 4
+  }
+}

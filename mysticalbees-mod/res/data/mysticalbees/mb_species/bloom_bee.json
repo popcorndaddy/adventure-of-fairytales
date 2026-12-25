@@ -1,0 +1,13 @@
+{
+  "climate": "mild",
+  "flower": "minecraft:flowers",
+  "primary_color": "#f59ac6",
+  "secondary_color": "#4f8a3a",
+  "genes": {
+    "productivity": 1,
+    "temper": 0
+  },
+  "job": "spread_bloom",
+  "tend_radius": 5,
+  "comb": "mysticalbees:bloom_comb"
+}

@@ -1,0 +1,53 @@
+{
+ "name": "Meadow Bee",
+ "icon": "mysticalbees:meadow_bee_spawn_egg",
+ "category": "mysticalbees:bees",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:entity",
+   "entity": "mysticalbees:meadow_bee",
+   "name": "Meadow Bee",
+   "scale": 1.0,
+   "offset": 0.1,
+   "text": "A calm wild bee from plains, sunflower plains, meadows and flower forests. It won't attack when you take its nest or open its hive, only if you hit it. It works during the day and stays home when it rains."
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:meadow_nest",
+   "text": "Hangs under oak and birch leaves in those biomes, with 2 or 3 bees inside. Catch them with a $(item)Bee Cage$() and let them out near your hive.$(br2)Once all its bees are gone, a new Meadow Bee moves in after about 20 minutes, as long as the nest is still in one of those biomes.",
+   "link_recipe": false,
+   "title": "Meadow Nest"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "A hive of Meadow Bees looks after the crops around it: every crop up to 6 blocks away on each side, from 4 blocks below the hive to 2 above.$(br2)The bees visit those crops in turn, so none get missed. Each visit counts toward $(l:mysticalbees:garden/thriving)Thriving$(/l) like any other bee's.$(br2)Other bees still pick a crop near them at random.",
+   "title": "Tending Crops"
+  },
+  {
+   "type": "mysticalbees:centrifuge",
+   "header": "Meadow Comb",
+   "input": "mysticalbees:meadow_comb",
+   "output": "mysticalbees:wild_pollen",
+   "extra": "productivebees:wax",
+   "text": "Honey and wax, plus Wild Pollen about 1 time in 4."
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:wild_pollen",
+   "text": "Use it on a small flower and the flower drops a copy of itself. On grass, ferns and tall flowers it works like bone meal. It does nothing to crops.",
+   "link_recipe": false,
+   "title": "Wild Pollen"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:bloom_bundle_from_wild_pollen",
+   "text": "Wild Pollen can take the place of Inferium Essence in a $(l:mysticalbees:cross/charms)Bloom Bundle$(/l)."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:organic_compost_from_wild_pollen",
+   "text": "Four Wild Pollen take the place of the rotten flesh or tree bark in Farmer's Delight's Organic Compost."
+  }
+ ]
+}

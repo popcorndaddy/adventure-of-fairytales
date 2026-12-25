@@ -1,0 +1,38 @@
+{
+  "type": "productivebees:centrifuge",
+  "ingredient": {
+    "item": "mysticalbees:cinder_comb"
+  },
+  "outputs": [
+    {
+      "item": {
+        "item": "minecraft:charcoal"
+      },
+      "min": 1,
+      "max": 3
+    },
+    {
+      "item": {
+        "item": "minecraft:magma_cream"
+      },
+      "chance": 20
+    },
+    {
+      "item": {
+        "item": "mysticalbees:ember_pollen"
+      },
+      "chance": 25
+    },
+    {
+      "item": {
+        "tag": "forge:wax"
+      }
+    },
+    {
+      "fluid": {
+        "fluid": "productivebees:honey"
+      },
+      "amount": 100
+    }
+  ]
+}

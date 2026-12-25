@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalbees:emberbell",
+    "minecraft:magma_block",
+    "minecraft:nether_wart",
+    "mysticalbees:cinderbloom_flower"
+  ]
+}

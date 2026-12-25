@@ -1,0 +1,20 @@
+{
+ "name": "Soulforged Set",
+ "icon": "mysticalbees:soulforged_chestplate",
+ "category": "mysticalbees:soulforged",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:soulforged_chestplate",
+   "text": "Purple bone armor built around $(bold)Souls$(): kills fill them, and they come back as ghost bees that fight beside you.",
+   "link_recipe": true,
+   "title": "Necromancy"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(l:mysticalbees:soulforged/ingot)The Soulforged Ingot$(/l)$(li)$(l:mysticalbees:soulforged/souls)Souls$(/l)$(li)$(l:mysticalbees:soulforged/armor)The Armor$(/l)$(li)$(l:mysticalbees:soulforged/scythe)Soul Scythe$(/l)$(li)$(l:mysticalbees:soulforged/staff)Gravecaller Staff$(/l)$(li)$(l:mysticalbees:soulforged/bow)Wailing Bow$(/l)$(li)$(l:mysticalbees:soulforged/ward)Bone Ward$(/l)",
+   "title": "In This Section"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mysticalbees:meadow_nest",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:bloom_nest",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:glow_nest",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:gale_nest",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:cinder_nest",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:grave_nest",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:echo_nest",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:rime_nest",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:moon_nest",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:thunder_nest",
+      "required": false
+    }
+  ]
+}

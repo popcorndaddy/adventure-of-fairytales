@@ -11,7 +11,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Those materials unlock four new crops, called $(item)cultivars$(), each with its own bee.$(br2)The cultivar bees make resins, and the resins build the strongest gear in the pack: the $(item)Stormforged$() armor, sword and longbow.$(br2)The next entry shows the whole path on one page."
+   "text": "Those materials unlock four new crops, called $(item)cultivars$(), each with its own bee.$(br2)Their essences, pollens and waxes go into the strongest gear in the pack: the $(item)Stormforged$() and $(item)Soulforged$() sets.$(br2)The next entry shows the whole path on one page."
   }
  ],
  "priority": true

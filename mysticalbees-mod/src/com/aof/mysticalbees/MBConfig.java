@@ -9,10 +9,7 @@ public final class MBConfig {
     public static final ForgeConfigSpec.IntValue HOVER_TICKS;
     public static final ForgeConfigSpec.IntValue MARK_EXPIRY;
     public static final ForgeConfigSpec.DoubleValue BLOOM_CHANCE, BLOOM_CHANCE_HONEYBLOOM;
-    public static final ForgeConfigSpec.DoubleValue ARMOR_DAMAGE, SWORD_DAMAGE;
-    public static final ForgeConfigSpec.IntValue ARMOR_COOLDOWN, WEAPON_COOLDOWN, SHIELD_COOLDOWN;
-    public static final ForgeConfigSpec.DoubleValue BOW_BONUS, SHIELD_DAMAGE;
-    public static final ForgeConfigSpec.DoubleValue ARMOR_RADIUS, CHAIN_RADIUS;
+    public static final ForgeConfigSpec.DoubleValue CHAIN_DAMAGE, CHAIN_RADIUS, SLAM_DAMAGE;
     public static final ForgeConfigSpec.DoubleValue TIER12, TIER3, TIER4, TIER5, TIER6;
     public static final ForgeConfigSpec.IntValue THRIVE_TICKS, VARIETY_RADIUS, VARIETY_KINDS, THRIVE_POINTS;
     public static final ForgeConfigSpec.DoubleValue VARIETY_MULTIPLIER, EXTRA_GROWTH_CHANCE, THRIVING_ESSENCE_CHANCE;
@@ -20,6 +17,23 @@ public final class MBConfig {
     public static final ForgeConfigSpec.DoubleValue WREATH_CHANCE, ESSENCE_PER_TIER, BLOOM_MULTIPLIER;
     public static final ForgeConfigSpec.IntValue CROSS_GAP, CROSS_WINDOW;
     public static final ForgeConfigSpec.DoubleValue CROSS_CHANCE, POLLEN_MULTIPLIER, POLLEN_DROP;
+    public static final ForgeConfigSpec.IntValue MEADOW_NEST_CHUNKS;
+    public static final ForgeConfigSpec.IntValue BLOOM_NEST_CHUNKS;
+    public static final ForgeConfigSpec.IntValue GLOW_NEST_CHUNKS;
+    public static final ForgeConfigSpec.IntValue RIME_NEST_CHUNKS;
+    public static final ForgeConfigSpec.IntValue GALE_NEST_CHUNKS;
+    public static final ForgeConfigSpec.IntValue CINDER_NEST_CHUNKS, GRAVE_NEST_CHUNKS, ECHO_NEST_CHUNKS, MOON_NEST_CHUNKS, THUNDER_NEST_CHUNKS;
+    public static final ForgeConfigSpec.IntValue THOR_ODDS;
+    public static final ForgeConfigSpec.IntValue JACK_FROST_ODDS;
+    public static final ForgeConfigSpec.IntValue MAY_QUEEN_ODDS;
+    public static final ForgeConfigSpec.IntValue PROMETHEUS_ODDS;
+    public static final ForgeConfigSpec.IntValue PHOENIX_ODDS;
+    public static final ForgeConfigSpec.IntValue HORSEMAN_ODDS;
+    public static final ForgeConfigSpec.IntValue HORSEMAN_OCTOBER_ODDS;
+    public static final ForgeConfigSpec.IntValue LITTLE_WARDEN_ODDS;
+    public static final ForgeConfigSpec.IntValue SNOW_QUEEN_ODDS, SLEEPYHEAD_ODDS, MUMMY_ODDS;
+    public static final ForgeConfigSpec.DoubleValue SWARM_CHANCE;
+    public static final ForgeConfigSpec.IntValue CLIMATE_BLOCK_RANGE;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -39,15 +53,9 @@ public final class MBConfig {
         TIER6 = b.defineInRange("matchChanceTier6", 0.25, 0, 1);
         b.pop();
         b.push("stormforged");
-        ARMOR_DAMAGE = b.comment("Damage the full armour set's lightning deals to each nearby hostile").defineInRange("armorLightningDamage", 12.0, 0, 1000);
-        ARMOR_RADIUS = b.defineInRange("armorLightningRadius", 5.0, 1, 16);
-        ARMOR_COOLDOWN = b.comment("Ticks between armour lightning strikes").defineInRange("armorCooldownTicks", 120, 0, 12000);
-        SWORD_DAMAGE = b.comment("Bonus lightning damage from the sword and Stormcharged Arrows, to the target and each chained hostile").defineInRange("chainDamage", 12.0, 0, 1000);
-        CHAIN_RADIUS = b.defineInRange("chainRadius", 4.0, 1, 16);
-        WEAPON_COOLDOWN = b.comment("Ticks between sword/bow chains (shared)").defineInRange("weaponCooldownTicks", 60, 0, 12000);
-        BOW_BONUS = b.comment("Extra base damage on every arrow the Stormforged Longbow fires (x3 at full draw).").defineInRange("longbowBonusDamage", 8.0, 0, 100);
-        SHIELD_DAMAGE = b.comment("Lightning damage when the Stormforged Bulwark blocks a hostile's hit (also chains).").defineInRange("bulwarkLightningDamage", 10.0, 0, 1000);
-        SHIELD_COOLDOWN = b.comment("Ticks between Bulwark lightning strikes").defineInRange("bulwarkCooldownTicks", 30, 0, 12000);
+        CHAIN_DAMAGE = b.comment("Lightning damage to each mob a chain jumps to (Thunderstrike Hammer, Stormcaller Staff x1.5, Stormcharged Arrows)").defineInRange("chainDamage", 10.0, 0, 1000);
+        CHAIN_RADIUS = b.comment("How far a chain can jump from one mob to the next").defineInRange("chainRadius", 4.0, 1, 16);
+        SLAM_DAMAGE = b.comment("Damage the hammer's full-Charge ground slam deals to each hostile within 5 blocks").defineInRange("slamDamage", 16.0, 0, 1000);
         b.pop();
         b.push("garden");
         THRIVE_TICKS = b.comment("Ticks a crop stays Thriving after the visit that made it Thriving (12000 = 10 minutes)").defineInRange("thrivingTicks", 12000, 200, 1000000);
@@ -70,6 +78,67 @@ public final class MBConfig {
         CROSS_CHANCE = b.comment("Chance a qualifying visit drops a hybrid seed").defineInRange("crossChance", 0.05, 0, 1);
         POLLEN_MULTIPLIER = b.comment("How much more likely crossing is with the matching Hybrid Pollen hanging on a Garden Post in range").defineInRange("pollenMultiplier", 5.0, 1.0, 100.0);
         POLLEN_DROP = b.comment("Chance a Thriving hybrid crop drops its Hybrid Pollen at harvest").defineInRange("pollenDrop", 0.15, 0, 1);
+        b.pop();
+        // Every species found in the wild gets its own line here (owner, 20 Dec: "all bees should have a rarity config").
+        // Bees that are only bred never spawn in the world, so they have none.
+        b.comment("How rare each wild bee's nest is. Each number is: one try in about every this many chunks of that bee's biomes.",
+                "Lower numbers mean more nests. Changes apply to newly made chunks.").push("wild_bees");
+        MEADOW_NEST_CHUNKS = b.comment("Meadow Bee nests (plains, sunflower plains, meadows, flower forests; a try needs oak or birch leaves)")
+                .defineInRange("meadowBeeNestChunks", 12, 1, 1000);
+        BLOOM_NEST_CHUNKS = b.comment("Bloom Bee nests (flower forests; a try needs a grass block with room above)")
+                .defineInRange("bloomBeeNestChunks", 16, 1, 1000);
+        GLOW_NEST_CHUNKS = b.comment("Glow Bee nests (lush caves; hang from the cave ceiling)")
+                .defineInRange("glowBeeNestChunks", 8, 1, 1000);
+        RIME_NEST_CHUNKS = b.comment("Rime Bee nests (snowy slopes, ice spikes, frozen peaks; sit on snow or ice)")
+                .defineInRange("rimeBeeNestChunks", 12, 1, 1000);
+        GALE_NEST_CHUNKS = b.comment("Gale Bee nests (windswept hills, stony peaks; sit on bare stone)")
+                .defineInRange("galeBeeNestChunks", 12, 1, 1000);
+        CINDER_NEST_CHUNKS = b.comment("Cinder Bee nests (nether wastes, basalt deltas; sit on netherrack, basalt or blackstone)")
+                .defineInRange("cinderBeeNestChunks", 10, 1, 1000);
+        GRAVE_NEST_CHUNKS = b.comment("Grave Bee nests (soul sand valleys; sit on soul soil or soul sand)")
+                .defineInRange("graveBeeNestChunks", 10, 1, 1000);
+        ECHO_NEST_CHUNKS = b.comment("Echo Bee nests (the deep dark; sit on sculk or deepslate)")
+                .defineInRange("echoBeeNestChunks", 6, 1, 1000);
+        MOON_NEST_CHUNKS = b.comment("Moon Bee nests (mountain peaks and slopes, only from y 120 up; sit on stone, calcite, snow or ice)")
+                .defineInRange("moonBeeNestChunks", 6, 1, 1000);
+        THUNDER_NEST_CHUNKS = b.comment("Thunder Bee nests (the Aether only, when it is installed; sit on top of its aerclouds)")
+                .defineInRange("thunderBeeNestChunks", 8, 1, 1000);
+        // the rare look-alikes (owner, 20 Dec): random only, never passed on to young
+        THOR_ODDS = b.comment("Thor: one new Thunder Bee in about this many is Thor (0 turns him off)")
+                .defineInRange("thorOdds", 1000, 0, 1000000);
+        JACK_FROST_ODDS = b.comment("Jack Frost: one new Frost Bee (bred, or made from a Rime Bee) in about this many is Jack Frost (0 turns him off).",
+                        "A Snow Queen made into a Frost Bee always becomes Jack Frost.")
+                .defineInRange("jackFrostOdds", 500, 0, 1000000);
+        MAY_QUEEN_ODDS = b.comment("May Queen: one new Bloom Bee in about this many is the May Queen (0 turns her off)")
+                .defineInRange("mayQueenOdds", 500, 0, 1000000);
+        // batch 2's look-alikes (owner, 22 Dec)
+        PROMETHEUS_ODDS = b.comment("Prometheus: one new Cinder Bee in about this many is Prometheus (0 turns him off)")
+                .defineInRange("prometheusOdds", 1000, 0, 1000000);
+        PHOENIX_ODDS = b.comment("Phoenix: one new Ember Bee in about this many is the Phoenix (0 turns it off).",
+                        "A Prometheus that lava turns into an Ember Bee always becomes the Phoenix.")
+                .defineInRange("phoenixOdds", 1000, 0, 1000000);
+        HORSEMAN_ODDS = b.comment("Headless Horseman: one new Grave Bee in about this many is the Headless Horseman (0 turns him off)")
+                .defineInRange("headlessHorsemanOdds", 1000, 0, 1000000);
+        HORSEMAN_OCTOBER_ODDS = b.comment("The same during October, when he turns up more often (0 turns him off in October)")
+                .defineInRange("headlessHorsemanOctoberOdds", 100, 0, 1000000);
+        LITTLE_WARDEN_ODDS = b.comment("Little Warden: one new Echo Bee in about this many is Little Warden (0 turns him off)")
+                .defineInRange("littleWardenOdds", 1000, 0, 1000000);
+        // batch 3's look-alikes (owner, 22 Dec)
+        SNOW_QUEEN_ODDS = b.comment("Snow Queen: one new Rime Bee in about this many is the Snow Queen (0 turns her off)")
+                .defineInRange("snowQueenOdds", 1000, 0, 1000000);
+        SLEEPYHEAD_ODDS = b.comment("Sleepyhead: one new Moon Bee in about this many is Sleepyhead (0 turns it off)")
+                .defineInRange("sleepyheadOdds", 1000, 0, 1000000);
+        MUMMY_ODDS = b.comment("Mummy: one revived Ancient Bee in about this many is a Mummy (0 turns it off)")
+                .defineInRange("mummyOdds", 25, 0, 1000000);
+        // wild swarms (batch 3; owner, 22 Dec: "Keep, deeper form")
+        SWARM_CHANCE = b.comment("Wild swarms: the chance each minute that a swarm turns up near each player (0 turns swarms off).",
+                        "A swarm still needs a good tree nearby, and each 64 by 64 block area gets one at most every 1 to 2 in-game days.")
+                .defineInRange("swarmChance", 0.05, 0.0, 1.0);
+        b.pop();
+        b.push("comfort");
+        CLIMATE_BLOCK_RANGE = b.comment("How far (blocks) from a hive an ice, snow, lit campfire, magma or moss block helps bees that are",
+                        "out of their climate: they work at three quarters speed instead of half. 0 turns this off.")
+                .defineInRange("climateBlockRange", 3, 0, 8);
         b.pop();
         SPEC = b.build();
     }

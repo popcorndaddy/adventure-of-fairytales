@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "candles=1,lit=false": {
+      "model": "mysticalbees:block/soul_wax_candle_one_candle"
+    },
+    "candles=1,lit=true": {
+      "model": "mysticalbees:block/soul_wax_candle_one_candle_lit"
+    },
+    "candles=2,lit=false": {
+      "model": "mysticalbees:block/soul_wax_candle_two_candle"
+    },
+    "candles=2,lit=true": {
+      "model": "mysticalbees:block/soul_wax_candle_two_candle_lit"
+    },
+    "candles=3,lit=false": {
+      "model": "mysticalbees:block/soul_wax_candle_three_candle"
+    },
+    "candles=3,lit=true": {
+      "model": "mysticalbees:block/soul_wax_candle_three_candle_lit"
+    },
+    "candles=4,lit=false": {
+      "model": "mysticalbees:block/soul_wax_candle_four_candle"
+    },
+    "candles=4,lit=true": {
+      "model": "mysticalbees:block/soul_wax_candle_four_candle_lit"
+    }
+  }
+}

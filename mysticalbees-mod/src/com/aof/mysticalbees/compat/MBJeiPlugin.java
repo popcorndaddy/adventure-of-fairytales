@@ -45,6 +45,14 @@ public final class MBJeiPlugin implements IModPlugin {
         r.addIngredientInfo(MysticalBees.GARDEN_POST_ITEM.get(), Component.translatable("tooltip.mysticalbees.garden_post"));
     }
 
+    /** Without Storage and Industry the Moonsilver Bee's egg and comb lead nowhere, so JEI doesn't list them. */
+    @Override public void onRuntimeAvailable(mezz.jei.api.runtime.IJeiRuntime rt) {
+        java.util.List<ItemStack> hide = new java.util.ArrayList<>();
+        for (var o : com.aof.mysticalbees.species.SpeciesItems.INDUSTRY_ONLY)
+            if (!com.aof.mysticalbees.species.SpeciesItems.shown(o.get())) hide.add(new ItemStack(o.get()));
+        if (!hide.isEmpty()) rt.getIngredientManager().removeIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, hide);
+    }
+
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration r) {
         r.addRecipeCatalyst(new ItemStack(MysticalBees.GARDEN_POST_ITEM.get()), CHARMS);   // crossing needs no post
     }

@@ -1,0 +1,32 @@
+from sf import *
+HELM=mirror([
+"....oo..........",
+"...oeo..........",
+"..odco.......ooo",
+".odco......oo245",
+".odbo.....o24356",
+".ocbao...o33456d",
+".obdbaoooo3353de",
+"..obaao56b12334c",
+"...ooo558o22334h",
+".....oo58bd132hj",
+"......o58bbdd24g",
+"......o53obdde32",
+"......o22ooooeeb",
+".......o31ooood7",
+".......o3ghiooc6",
+".......o23gjiooo",
+".......o2213hooo",
+".......o7222booo",
+".......o7b22booo",
+".......ooo72booo",
+".........oobbooo",
+"...........oco..",
+"...........ooo..",
+"............oo..",
+])
+PIECES['helmet']=pad(HELM,3)
+if __name__=='__main__':
+  S='/home/user/aof/mysticalbees-mod/res/assets/mysticalbees/textures/item/'
+  V='/home/user/ref/mcassets/assets/minecraft/textures/item/'
+  sheet(['helmet'],[V+'netherite_helmet.png',S+'stormforged_helmet.png'])

@@ -1,0 +1,41 @@
+{
+  "type": "mysticalagriculture:infusion",
+  "input": {
+    "item": "mysticalbees:crown_sigil"
+  },
+  "ingredients": [
+    {
+      "item": "mysticalagriculture:honeybloom_essence"
+    },
+    {
+      "item": "mysticalagriculture:stormbloom_essence"
+    },
+    {
+      "item": "mysticalagriculture:wardlace_essence"
+    },
+    {
+      "item": "mysticalagriculture:cinderbloom_essence"
+    },
+    {
+      "item": "mysticalagriculture:rimebloom_essence"
+    },
+    {
+      "item": "mysticalagriculture:mossbloom_essence"
+    },
+    {
+      "item": "mysticalagriculture:duskshade_essence"
+    },
+    {
+      "item": "minecraft:nether_star"
+    }
+  ],
+  "result": {
+    "item": "mysticalbees:hive_altar_core"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mysticalagradditions"
+    }
+  ]
+}

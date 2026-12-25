@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#mysticalbees:has_grave_nest",
+  "features": "mysticalbees:grave_nest",
+  "step": "underground_decoration"
+}

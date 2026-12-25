@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "WW",
+    "WW"
+  ],
+  "key": {
+    "W": {
+      "tag": "forge:wax"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:smooth_beeswax",
+    "count": 1
+  }
+}

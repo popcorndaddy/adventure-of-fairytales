@@ -561,7 +561,7 @@ public abstract class MachineBlockEntity extends BaseContainerBlockEntity implem
         if (xpOwed >= 1) {
             int whole = (int) xpOwed;
             if (com.aof.industry.tank.TankBlockEntity.giveWisdom(level, worldPosition, whole)) xpOwed -= whole;
-            else xpOwed = Math.min(xpOwed, 1);                                 // no tank in reach: it's lost, as a machine never kept it before
+            else xpOwed = 0;                                                   // no tank in reach: it's lost, as a machine never kept it before
         }
     }
 

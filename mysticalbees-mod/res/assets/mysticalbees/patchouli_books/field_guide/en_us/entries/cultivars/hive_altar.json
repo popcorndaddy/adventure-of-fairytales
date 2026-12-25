@@ -1,0 +1,46 @@
+{
+ "name": "The Hive Altar",
+ "icon": "mysticalbees:hive_altar_core",
+ "category": "mysticalbees:cultivars",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:hive_altar_core",
+   "text": "Right-click a finished $(item)Infusion Altar$() (all 8 pedestals in place) with the Core and it becomes a $(bold)Hive Altar$(). Anything on it stays.",
+   "link_recipe": true,
+   "title": "Upgrade Your Altar"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "The altar and each pedestal now hold a $(bold)whole stack$(). Activate it as before (a redstone signal or the $(item)Wand$()) and it runs $(bold)up to 8$() of any infusion recipe at once, as many as the smallest stack allows.$(br2)It takes as long as one craft. Bees circle it while it works.",
+   "title": "8 at Once"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Right-click the altar or a pedestal with a stack to set it down, with more of the same to add to it, and with an empty hand to take it back. Take the results from the altar the same way.$(br2)Breaking the Hive Altar gives back the Core and the Infusion Altar; a Hive Pedestal gives back its Infusion Pedestal.",
+   "title": "Using It"
+  },
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Hive Altar Core",
+   "center": "mysticalbees:crown_sigil",
+   "output": "mysticalbees:hive_altar_core",
+   "text": "The Crown Sigil, ringed by the seven other hybrid essences and a Nether Star.",
+   "i1": "mysticalagriculture:honeybloom_essence",
+   "i2": "mysticalagriculture:stormbloom_essence",
+   "i3": "mysticalagriculture:wardlace_essence",
+   "i4": "mysticalagriculture:cinderbloom_essence",
+   "i5": "mysticalagriculture:rimebloom_essence",
+   "i6": "mysticalagriculture:mossbloom_essence",
+   "i7": "mysticalagriculture:duskshade_essence",
+   "i8": "minecraft:nether_star"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:royal_seal",
+   "recipe2": "mysticalbees:crown_sigil",
+   "text": "Pressed from Royal Resin and Crownflower Essence."
+  }
+ ]
+}

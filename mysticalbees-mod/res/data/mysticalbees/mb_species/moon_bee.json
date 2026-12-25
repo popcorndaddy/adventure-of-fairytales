@@ -1,0 +1,17 @@
+{
+  "climate": "cold",
+  "flower": "mysticalbees:flowers/moon",
+  "primary_color": "#e1d9f1",
+  "secondary_color": "#7b4cbf",
+  "genes": {
+    "behavior": 1,
+    "temper": 0,
+    "weather_tolerance": 1
+  },
+  "job": "moon_calm",
+  "tend_radius": 6,
+  "comb": "mysticalbees:moon_comb",
+  "flower_blocks": [
+    "minecraft:amethyst_cluster"
+  ]
+}

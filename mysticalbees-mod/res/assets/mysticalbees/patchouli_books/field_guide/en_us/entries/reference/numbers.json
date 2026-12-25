@@ -21,8 +21,23 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)Armor: 12 dmg, 5 blocks, 6 s$(li)Sword/bow: 12 dmg, 4 blocks, 3 s",
-   "title": "Stormforged"
+   "text": "$(li)Chain lightning: 10 a mob, 4 blocks between hops$(li)Hammer slam: 16 within 5 blocks$(li)Staff: 15 a mob$(li)Hammer 20 damage, scythe 16, spear 14 (16 thrown)$(li)Soul wisp: 4, ghost bee sting: 5",
+   "title": "Sets"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)Tending reach: 6 blocks each side, 4 down, 2 up$(li)Nest: 2 or 3 bees, room for 3$(li)Nests: 1 try per 12 chunks$(li)New bee in an emptied nest: 20 min (24000 ticks)$(li)Wild Pollen from a Meadow Comb: 25%",
+   "title": "Meadow Bee"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)Bloom, Gale and Rime nests: 1 try per 16, 12 and 12 chunks$(li)Glow nests: 1 try per 8 chunks$(li)Thunder Bee from lightning: 25%, sure by the 5th strike, 8 blocks$(li)Storm guard: 8 blocks, 6 damage, 5 s$(li)Uneasy bees: half speed",
+   "title": "Wild Bees"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)Ancient Amber: about 1 brush in 12$(li)Ancient Bee: twice as slow, normal with a Moon hive within 8$(li)Ancient Nectar: 1 comb in 10$(li)Heirloom crops: Thriving lasts 2x$(li)Field Notes: about 1 chest in 7, or 3 emeralds$(li)Full moon: Moon hives 2x, Moonpetal spreads 1 time in 10$(li)Thunder nests: 1 try per 8 chunks",
+   "title": "Discoveries"
   },
   {
    "type": "patchouli:text",

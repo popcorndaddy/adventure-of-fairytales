@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": {
+      "item": "mysticalbees:smooth_beeswax_slab"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:carved_beeswax",
+    "count": 1
+  }
+}

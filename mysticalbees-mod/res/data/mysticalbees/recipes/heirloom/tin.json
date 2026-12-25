@@ -1,0 +1,21 @@
+{
+  "type": "mysticalagriculture:infusion",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mysticalagriculture:tin_seeds"
+    }
+  ],
+  "input": {
+    "item": "mysticalagriculture:tin_seeds"
+  },
+  "ingredients": [
+    {
+      "item": "mysticalbees:ancient_nectar"
+    }
+  ],
+  "result": {
+    "item": "mysticalagriculture:tin_seeds",
+    "nbt": "{MysticalBeesHeirloom:1b}"
+  }
+}

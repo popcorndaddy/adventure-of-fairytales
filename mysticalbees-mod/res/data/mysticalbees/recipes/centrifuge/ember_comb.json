@@ -1,0 +1,38 @@
+{
+  "type": "productivebees:centrifuge",
+  "ingredient": {
+    "item": "mysticalbees:ember_comb"
+  },
+  "outputs": [
+    {
+      "item": {
+        "item": "minecraft:blaze_powder"
+      },
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": {
+        "item": "mysticalbees:ember_essence"
+      },
+      "chance": 20
+    },
+    {
+      "item": {
+        "item": "mysticalbees:ember_honey"
+      },
+      "chance": 15
+    },
+    {
+      "item": {
+        "tag": "forge:wax"
+      }
+    },
+    {
+      "fluid": {
+        "fluid": "productivebees:honey"
+      },
+      "amount": 100
+    }
+  ]
+}

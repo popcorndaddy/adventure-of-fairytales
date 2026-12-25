@@ -83,7 +83,7 @@ public class OreTests {
     public static void crankTurnsTheCrusherWithNoFuel(GameTestHelper h) {
         var c = crusher(h, new ItemStack(Items.RAW_GOLD), false);
         h.runAfterDelay(50, () -> { is(got(h, c, Registry.CRUSHED_GOLD.get()) == 0 && !c.isBurning(), "it ran on nothing"); is(c.turn(Direction.EAST, 200), "it should take turning"); });
-        h.runAfterDelay(210, () -> { is(got(h, c, Registry.CRUSHED_GOLD.get()) == 1, "turning should crush it"); is(!c.isBurning(), "no fire needed"); h.succeed(); });
+        h.runAfterDelay(210, () -> { is(got(h, c, Registry.CRUSHED_GOLD.get()) >= 1, "turning should crush it (a second crushed ore 35% of the time): "); is(!c.isBurning(), "no fire needed"); h.succeed(); });
     }
 
     @InGame(ticks = 700)
@@ -158,7 +158,7 @@ public class OreTests {
         h.setBlock(AT, Blocks.AIR); is(dropped(h, Registry.CRUSHED_IRON.get()) == 4, "breaking it should drop the ore"); p.discard(); h.succeed();
     }
 
-    @InGame(ticks = 100)
+    @InGame(ticks = 100, batch = "config_sift")   // changes a server setting: alone, so another test's setting change can't reload it mid-run
     public static void brushingTurnsUpFinds(GameTestHelper h) {
         h.setBlock(AT, Registry.SIFTING_TABLE.get()); var t = (SiftingTableBlockEntity) h.getBlockEntity(AT); Player p = player(h, ItemStack.EMPTY);
         var seen = new StringBuilder(); double was = ServerConfig.SIFT_FINDS.get(); ServerConfig.SIFT_FINDS.set(1.0);

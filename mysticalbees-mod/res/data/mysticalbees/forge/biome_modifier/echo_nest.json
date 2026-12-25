@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#mysticalbees:has_echo_nest",
+  "features": "mysticalbees:echo_nest",
+  "step": "underground_decoration"
+}

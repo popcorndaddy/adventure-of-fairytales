@@ -1,0 +1,11 @@
+{
+  "type": "productivebees:advanced_beehive",
+  "ingredient": "mysticalbees:glow_bee",
+  "results": [
+    {
+      "item": {
+        "item": "mysticalbees:glow_comb"
+      }
+    }
+  ]
+}

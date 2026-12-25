@@ -7,19 +7,14 @@
   {
    "type": "patchouli:spotlight",
    "item": "mysticalbees:stormforged_chestplate",
-   "text": "The strongest gear in the pack: four armor pieces, a sword and a longbow, all charged with lightning.",
+   "text": "Armor and weapons built around $(bold)Charge$(): hit, block and stand in the rain to fill it, then spend it on lightning.",
    "link_recipe": true,
-   "title": "The End Goal"
+   "title": "Storm Gear"
   },
   {
    "type": "patchouli:text",
-   "text": "Stormforged gear is an $(bold)upgrade$() to your $(item)Awakened Supremium$() gear, done on a $(item)Smithing Table$().$(br2)Each upgrade takes three things:$(li)a $(l:mysticalbees:stormforged/core)Storm Core$(/l)$(li)the Awakened Supremium piece$(li)that piece's $(l:mysticalbees:stormforged/platings)Plating$(/l)",
-   "title": "How You Get It"
-  },
-  {
-   "type": "patchouli:text",
-   "text": "$(li)$(l:mysticalbees:stormforged/resins)Resins and Wax$(/l) from cultivar combs$(li)$(l:mysticalbees:stormforged/plate)Plate & Wardweave$(/l)$(li)$(l:mysticalbees:stormforged/seal)Royal Seal & Sigil$(/l)$(li)$(l:mysticalbees:stormforged/core)Storm Core$(/l)$(li)$(l:mysticalbees:stormforged/platings)Platings$(/l)$(li)$(l:mysticalbees:stormforged/upgrade)The Upgrade$(/l)",
-   "title": "Steps in Order"
+   "text": "$(li)$(l:mysticalbees:stormforged/ingot)The Stormforged Ingot$(/l)$(li)$(l:mysticalbees:stormforged/charge)Charge$(/l)$(li)$(l:mysticalbees:stormforged/armor)The Armor$(/l)$(li)$(l:mysticalbees:stormforged/hammer)Thunderstrike Hammer$(/l)$(li)$(l:mysticalbees:stormforged/spear)Tempest Spear$(/l)$(li)$(l:mysticalbees:stormforged/staff)Stormcaller Staff$(/l)$(li)$(l:mysticalbees:stormforged/bulwark)The Bulwark$(/l)$(li)$(l:mysticalbees:stormforged/arrows)Charges and Arrows$(/l)",
+   "title": "In This Section"
   }
  ]
 }

@@ -226,7 +226,7 @@ public class PressTests {
         int metal = 0; for (int i = 0; i < 3; i++) metal += al.getItem(i).getCount(); is(metal == 4, "four metals in the crucible: " + metal);
         who.getInventory().clearContent();
         h.runAfterDelay(250, () -> {
-            is(count(h, c, Registry.CRUSHED_IRON.get()) >= 1 && cr.getItem(2).isEmpty(), "the crushed iron should pop out: " + count(h, c, Registry.CRUSHED_IRON.get()));
+            is(count(h, c, Registry.CRUSHED_IRON.get()) >= 1 && cr.getItem(2).isEmpty(), "the crushed iron should pop out (it can bounce off the generator in front): " + count(h, c, Registry.CRUSHED_IRON.get()) + " in " + cr.getItem(0) + "/" + cr.getItem(1) + "/" + cr.getItem(2) + "/" + cr.getItem(3));
             who.discard(); h.succeed();
         });
     }
@@ -239,6 +239,6 @@ public class PressTests {
         h.runAfterDelay(40, () -> { is(cr.getItem(0).is(Items.RAW_COPPER), "the raw copper should be caught: " + cr.getItem(0)); h.assertItemEntityPresent(Items.COAL, c.above(), 1.5); h.succeed(); });
     }
     static int count(GameTestHelper h, BlockPos at, net.minecraft.world.item.Item item) {
-        int n = 0; for (var e : h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(h.absolutePos(at)).inflate(2))) if (e.getItem().is(item)) n += e.getItem().getCount(); return n;
+        int n = 0; for (var e : h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(h.absolutePos(at)).inflate(4))) if (e.getItem().is(item)) n += e.getItem().getCount(); return n;
     }
 }

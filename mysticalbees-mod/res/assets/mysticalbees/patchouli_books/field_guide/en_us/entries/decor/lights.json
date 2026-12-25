@@ -1,0 +1,23 @@
+{
+ "name": "Wax Candles and the Moonpetal Lantern",
+ "icon": "mysticalbees:glow_wax_candle",
+ "category": "mysticalbees:decor",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:glow_wax_candle",
+   "text": "Light without fire. It comes lit, a bare hand turns it off and on again, and it keeps glowing underwater."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:soul_wax_candle",
+   "text": "Lit like any candle, with a soul-blue flame. Grave Bees take it as their flower."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:moonpetal_lantern",
+   "text": "A Moonpetal in an iron lantern gives a soft lavender light. It stands or hangs like any lantern."
+  }
+ ]
+}

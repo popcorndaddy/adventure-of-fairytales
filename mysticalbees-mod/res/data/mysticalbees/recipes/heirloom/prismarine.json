@@ -1,0 +1,21 @@
+{
+  "type": "mysticalagriculture:infusion",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mysticalagriculture:prismarine_seeds"
+    }
+  ],
+  "input": {
+    "item": "mysticalagriculture:prismarine_seeds"
+  },
+  "ingredients": [
+    {
+      "item": "mysticalbees:ancient_nectar"
+    }
+  ],
+  "result": {
+    "item": "mysticalagriculture:prismarine_seeds",
+    "nbt": "{MysticalBeesHeirloom:1b}"
+  }
+}

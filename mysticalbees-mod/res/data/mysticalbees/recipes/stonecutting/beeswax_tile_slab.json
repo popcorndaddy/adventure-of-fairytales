@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "mysticalbees:beeswax_tiles"
+  },
+  "result": "mysticalbees:beeswax_tile_slab",
+  "count": 2
+}

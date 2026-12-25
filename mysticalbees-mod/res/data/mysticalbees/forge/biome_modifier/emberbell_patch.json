@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#mysticalbees:has_emberbell",
+  "features": "mysticalbees:emberbell_patch",
+  "step": "vegetal_decoration"
+}

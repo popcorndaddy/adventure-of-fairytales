@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I I",
+    "III",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "mysticalbees:soulforged_ingot"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:soulforged_chestplate"
+  }
+}

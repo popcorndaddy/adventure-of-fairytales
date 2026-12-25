@@ -1,0 +1,12 @@
+{
+  "type": "productivebees:bee_spawning",
+  "ingredient": {
+    "item": "mysticalbees:thunder_nest"
+  },
+  "biomes": "#mysticalbees:has_thunder_nest",
+  "results": [
+    {
+      "bee": "mysticalbees:thunder_bee"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+ "name": "Stormcaller Staff",
+ "icon": "mysticalbees:stormcaller_staff",
+ "category": "mysticalbees:stormforged",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:stormcaller_staff",
+   "text": "Right-click to spend $(bold)50 Charge$() and throw chain lightning at the mob you look at, or the nearest hostile within 12 blocks. It needs no mana.",
+   "link_recipe": true,
+   "title": "Chain Lightning"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "In your main hand it counts as a lightning staff: +25% lightning spell power, +10% spell power and +200 mana.",
+   "title": "Iron's Spells",
+   "flag": "mod:irons_spellbooks"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/stormcaller_staff"
+  }
+ ]
+}

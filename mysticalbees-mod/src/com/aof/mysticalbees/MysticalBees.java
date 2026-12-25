@@ -38,7 +38,10 @@ public class MysticalBees {
     public static final DeferredRegister<net.minecraft.core.particles.ParticleType<?>> PARTICLES = DeferredRegister.create(Registries.PARTICLE_TYPE, MODID);
     /** The sparkle a Thriving crop gives off (garden/GardenFx, client/ThriveGlintParticle). */
     public static final RegistryObject<net.minecraft.core.particles.SimpleParticleType> THRIVE_GLINT =
-            PARTICLES.register("thrive_glint", () -> new net.minecraft.core.particles.SimpleParticleType(false) {});   // {}: the constructor is protected without Forge's access transformer
+            PARTICLES.register("thrive_glint", () -> new net.minecraft.core.particles.SimpleParticleType(false) {});
+    /** Sleepyhead's drifting "Z" (batch 3; client/SleepZParticle). */
+    public static final RegistryObject<net.minecraft.core.particles.SimpleParticleType> SLEEP_Z =
+            PARTICLES.register("sleep_z", () -> new net.minecraft.core.particles.SimpleParticleType(false) {});   // {}: the constructor is protected without Forge's access transformer
 
     public static final DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, MODID);
@@ -64,12 +67,29 @@ public class MysticalBees {
             () -> new TipItem(new Item.Properties().rarity(Rarity.UNCOMMON), "tooltip.mysticalbees.warding_pollen"));
     public static final RegistryObject<Item> SOVEREIGN_POLLEN = ITEMS.register("sovereign_pollen",
             () -> new TipItem(new Item.Properties().rarity(Rarity.RARE), "tooltip.mysticalbees.sovereign_pollen"));
+    // phase 4's set hybrids: each drops its pollen at a Thriving harvest, a Garden Post charm for crossing toward it
+    public static final RegistryObject<Item> SMOULDER_POLLEN = simple("smoulder_pollen", Rarity.UNCOMMON);
+    public static final RegistryObject<Item> HOARFROST_POLLEN = simple("hoarfrost_pollen", Rarity.UNCOMMON);
+    public static final RegistryObject<Item> MOSS_POLLEN = simple("moss_pollen", Rarity.UNCOMMON);
+    public static final RegistryObject<Item> DUSK_POLLEN = simple("dusk_pollen", Rarity.RARE);
+
+    // The Meadow Bee (phase 2 of the 17 Dec reboot): its comb, its pollen and its spawn egg
+    public static final RegistryObject<Item> MEADOW_COMB = ITEMS.register("meadow_comb",
+            () -> new TipItem(new Item.Properties(), "tooltip.mysticalbees.meadow_comb"));
+    public static final RegistryObject<Item> WILD_POLLEN = ITEMS.register("wild_pollen",
+            () -> new com.aof.mysticalbees.species.WildPollenItem(new Item.Properties()));
+    public static final RegistryObject<Item> MEADOW_BEE_SPAWN_EGG = ITEMS.register("meadow_bee_spawn_egg",
+            () -> new net.minecraftforge.common.ForgeSpawnEggItem(com.aof.mysticalbees.species.MBEntities.MEADOW_BEE, 0xf2d677, 0x7c5d9e, new Item.Properties()));
 
     // Cultivar flowers: what the new bees breed on and visit. Crafted from 1 crop essence + 1 dandelion.
     public static final RegistryObject<Block> HONEYBLOOM_FLOWER = flower("honeybloom_flower");
     public static final RegistryObject<Block> STORMBLOOM_FLOWER = flower("stormbloom_flower");
     public static final RegistryObject<Block> WARDLACE_FLOWER = flower("wardlace_flower");
     public static final RegistryObject<Block> CROWNFLOWER_FLOWER = flower("crownflower_flower");
+    public static final RegistryObject<Block> CINDERBLOOM_FLOWER = flower("cinderbloom_flower");
+    public static final RegistryObject<Block> RIMEBLOOM_FLOWER = flower("rimebloom_flower");
+    public static final RegistryObject<Block> MOSSBLOOM_FLOWER = flower("mossbloom_flower");
+    public static final RegistryObject<Block> DUSKSHADE_FLOWER = flower("duskshade_flower");
 
     // Comb products (Centrifuge).
     public static final RegistryObject<Item> NURSERY_WAX = simple("nursery_wax", Rarity.COMMON);
@@ -77,34 +97,31 @@ public class MysticalBees {
     public static final RegistryObject<Item> WARD_RESIN = simple("ward_resin", Rarity.UNCOMMON);
     public static final RegistryObject<Item> ROYAL_RESIN = simple("royal_resin", Rarity.RARE);
 
-    // Stormforged parts.
-    public static final RegistryObject<Item> STORMFORGED_PLATE = simple("stormforged_plate", Rarity.RARE);
+    // Stormforged parts (Wardweave goes into both set shields, the Crown Sigil into the Hive Altar core: owner, 23 Dec).
     public static final RegistryObject<Item> WARDWEAVE = simple("wardweave", Rarity.RARE);
     public static final RegistryObject<Item> ROYAL_SEAL = simple("royal_seal", Rarity.RARE);
     public static final RegistryObject<Item> CROWN_SIGIL = simple("crown_sigil", Rarity.EPIC);
-    public static final RegistryObject<Item> STORM_CORE = ITEMS.register("storm_core",
-            () -> new TipItem(new Item.Properties().rarity(Rarity.EPIC), "tooltip.mysticalbees.storm_core") {
-                @Override public boolean isFoil(ItemStack s) { return true; }
-            });
-    public static final RegistryObject<Item> HELMET_PLATING = plating("stormforged_helmet_plating");
-    public static final RegistryObject<Item> CHESTPLATE_PLATING = plating("stormforged_chestplate_plating");
-    public static final RegistryObject<Item> LEGGINGS_PLATING = plating("stormforged_leggings_plating");
-    public static final RegistryObject<Item> BOOTS_PLATING = plating("stormforged_boots_plating");
-    public static final RegistryObject<Item> SWORD_PLATING = plating("stormforged_sword_plating");
-    public static final RegistryObject<Item> BOW_PLATING = plating("stormforged_bow_plating");
-    public static final RegistryObject<Item> AXE_PLATING = plating("stormforged_axe_plating");
-    public static final RegistryObject<Item> SHOVEL_PLATING = plating("stormforged_shovel_plating");
-    public static final RegistryObject<Item> SHIELD_PLATING = plating("stormforged_shield_plating");
+    // Phase 5 set ingots (Mystical Agriculture Infusion Altar).
+    public static final RegistryObject<Item> STORMFORGED_INGOT = simple("stormforged_ingot", Rarity.EPIC);
+    public static final RegistryObject<Item> SOULFORGED_INGOT = simple("soulforged_ingot", Rarity.EPIC);
 
     public static final RegistryObject<Item> STORMFORGED_HELMET = ITEMS.register("stormforged_helmet", com.aof.mysticalbees.storm.StormArmor.Helmet::new);
     public static final RegistryObject<Item> STORMFORGED_CHESTPLATE = ITEMS.register("stormforged_chestplate", com.aof.mysticalbees.storm.StormArmor.Chestplate::new);
     public static final RegistryObject<Item> STORMFORGED_LEGGINGS = ITEMS.register("stormforged_leggings", com.aof.mysticalbees.storm.StormArmor.Leggings::new);
     public static final RegistryObject<Item> STORMFORGED_BOOTS = ITEMS.register("stormforged_boots", com.aof.mysticalbees.storm.StormArmor.Boots::new);
-    public static final RegistryObject<Item> STORMFORGED_SWORD = ITEMS.register("stormforged_sword", com.aof.mysticalbees.storm.StormWeapons.Sword::new);
-    public static final RegistryObject<Item> STORMFORGED_BOW = ITEMS.register("stormforged_bow", com.aof.mysticalbees.storm.StormWeapons.Bow::new);
-    public static final RegistryObject<Item> STORMFORGED_AXE = ITEMS.register("stormforged_axe", com.aof.mysticalbees.storm.StormWeapons.Axe::new);
-    public static final RegistryObject<Item> STORMFORGED_SHOVEL = ITEMS.register("stormforged_shovel", com.aof.mysticalbees.storm.StormWeapons.Shovel::new);
-    public static final RegistryObject<Item> STORMFORGED_SHIELD = ITEMS.register("stormforged_shield", com.aof.mysticalbees.storm.StormWeapons.Shield::new);
+    public static final RegistryObject<Item> STORMFORGED_SHIELD = ITEMS.register("stormforged_shield", () -> new com.aof.mysticalbees.sets.SetShield(com.aof.mysticalbees.sets.SetRules.SetId.STORM, "tooltip.mysticalbees.stormforged_shield"));
+    public static final RegistryObject<Item> THUNDERSTRIKE_HAMMER = ITEMS.register("thunderstrike_hammer", com.aof.mysticalbees.storm.ThunderHammer::new);
+    public static final RegistryObject<Item> TEMPEST_SPEAR = ITEMS.register("tempest_spear", com.aof.mysticalbees.storm.TempestSpear::new);
+    public static final RegistryObject<Item> STORMCALLER_STAFF = ITEMS.register("stormcaller_staff", com.aof.mysticalbees.storm.StormcallerStaff::new);
+
+    public static final RegistryObject<Item> SOULFORGED_HELMET = ITEMS.register("soulforged_helmet", com.aof.mysticalbees.soul.SoulArmor.Helmet::new);
+    public static final RegistryObject<Item> SOULFORGED_CHESTPLATE = ITEMS.register("soulforged_chestplate", com.aof.mysticalbees.soul.SoulArmor.Chestplate::new);
+    public static final RegistryObject<Item> SOULFORGED_LEGGINGS = ITEMS.register("soulforged_leggings", com.aof.mysticalbees.soul.SoulArmor.Leggings::new);
+    public static final RegistryObject<Item> SOULFORGED_BOOTS = ITEMS.register("soulforged_boots", com.aof.mysticalbees.soul.SoulArmor.Boots::new);
+    public static final RegistryObject<Item> SOUL_SCYTHE = ITEMS.register("soul_scythe", com.aof.mysticalbees.soul.SoulScythe::new);
+    public static final RegistryObject<Item> GRAVECALLER_STAFF = ITEMS.register("gravecaller_staff", com.aof.mysticalbees.soul.GravecallerStaff::new);
+    public static final RegistryObject<Item> WAILING_BOW = ITEMS.register("wailing_bow", com.aof.mysticalbees.soul.WailingBow::new);
+    public static final RegistryObject<Item> BONE_WARD = ITEMS.register("bone_ward", () -> new com.aof.mysticalbees.sets.SetShield(com.aof.mysticalbees.sets.SetRules.SetId.SOUL, "tooltip.mysticalbees.bone_ward"));
 
     public static final RegistryObject<Item> STORM_CHARGE = ITEMS.register("storm_charge",
             () -> new TipItem(new Item.Properties().rarity(Rarity.UNCOMMON), "tooltip.mysticalbees.storm_charge"));
@@ -127,10 +144,6 @@ public class MysticalBees {
         return List.copyOf(out);
     }
 
-    private static RegistryObject<Item> plating(String name) {
-        return ITEMS.register(name, () -> new TipItem(new Item.Properties().rarity(Rarity.RARE), "tooltip.mysticalbees.plating"));
-    }
-
     private static RegistryObject<Block> flower(String name) {
         RegistryObject<Block> b = BLOCKS.register(name, () -> new net.minecraft.world.level.block.FlowerBlock(
                 () -> net.minecraft.world.effect.MobEffects.GLOWING, 5,
@@ -143,8 +156,8 @@ public class MysticalBees {
             .title(Component.translatable("itemGroup.mysticalbees"))
             .icon(() -> new ItemStack(BLOOM_POLLEN.get()))
             .displayItems((params, out) -> {
-                ITEMS.getEntries().forEach(i -> out.accept(i.get().getDefaultInstance()));
-                // the four cultivars' seeds and essences (registered by Mystical Agriculture)
+                ITEMS.getEntries().forEach(i -> { if (com.aof.mysticalbees.species.SpeciesItems.shown(i.get())) out.accept(i.get().getDefaultInstance()); });
+                // the cultivars' seeds and essences (registered by Mystical Agriculture)
                 for (String c : BeeList.CULTIVARS)
                     for (String suffix : new String[]{"_seeds", "_essence"}) {
                         Item it = ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("mysticalagriculture", c + suffix));
@@ -164,21 +177,51 @@ public class MysticalBees {
 
     public MysticalBees() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+        com.aof.mysticalbees.species.SpeciesItems.init();   // batch 1 bees and items, listed before the registers go on the bus
+        com.aof.mysticalbees.swarm.Swarms.init();           // the swarm block, likewise
+        com.aof.mysticalbees.altar.HiveAltar.init();        // the Hive Altar (phase 5), likewise
+        com.aof.mysticalbees.decor.Decor.init();            // phase 4's beeswax blocks, candles and lantern, likewise
+        com.aof.mysticalbees.nests.WildNest.register(bus);   // lists the nests' entries before the shared registers go on the bus
+        com.aof.mysticalbees.ancient.Ancient.register(bus);   // phase 6: lists its items before the shared registers go on the bus
+        com.aof.mysticalbees.still.Still.register(bus);       // phase 7a: the Nectar Still and its tonics, likewise
         BLOCKS.register(bus);
         ITEMS.register(bus);
+        com.aof.mysticalbees.species.MBEntities.register(bus);
+        if (net.minecraftforge.fml.ModList.get().isLoaded("irons_spellbooks"))
+            com.aof.mysticalbees.compat.irons.IronsSpells.register(bus);   // Raise Swarm (batch 3)
         TABS.register(bus);
         BLOCK_ENTITIES.register(bus);
         PARTICLES.register(bus);
         bus.addListener(this::setup);
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, MBConfig.SPEC);
         MinecraftForge.EVENT_BUS.register(new ForgeEvents());
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.HiveCrops.class);
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.Migration.class);
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.HiveSurvey.class);   // 1.4.0 test worlds: Frost to Rime
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.GardenEvents.class);
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.ancient.HeirloomEvents.class);   // phase 6: Heirloom Seeds
+        MinecraftForge.EVENT_BUS.addListener(com.aof.mysticalbees.ancient.FieldNotes::wanderer);   // phase 6: Field Notes from the trader
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.GardenFx.class);
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.sets.SetMagic.class);
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.sets.Meters.class);             // sets: Charge and Souls           // sets: full-set school bonus
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormAbilities());
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormEffects());
+        MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormSet());
+        MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.soul.SoulAbilities());       // Soulforged: Souls, sweep, wisps, Last Breath           // full set: dash, lightning, bee guard
+        MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.breeding.LightningMutation());   // Thunder Bees from lightning
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.jobs.HiveMarks.class);    // Ember hearths, Echo quiet
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.combos.StormField.class);          // batch 3's rare combinations
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.combos.ChargedAccelerators.class);
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.combos.MufflingCharm.class);
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.swarm.Swarms.class);               // wild swarms
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.flowers.EchoBloomBlock.class);     // phase 4: Echo Blooms sway
         net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
                 () -> () -> { bus.addListener(com.aof.mysticalbees.client.ClientSetup::init); bus.addListener(com.aof.mysticalbees.client.ClientSetup::layers);
+                    bus.addListener(com.aof.mysticalbees.client.ClientSetup::layerDefinitions);
                     bus.addListener(com.aof.mysticalbees.client.ClientSetup::particles); bus.addListener(com.aof.mysticalbees.client.ClientSetup::renderers);
+                    bus.addListener(com.aof.mysticalbees.client.ClientSetup::itemColors);
+                    bus.addListener(com.aof.mysticalbees.client.ClientSetup::extraModels);
+                    bus.addListener(com.aof.mysticalbees.client.MeterHud::register);
                     bus.addListener(com.aof.mysticalbees.client.FieldGuideClient::setup); });
         // the Field Guide opens in the shared AOF book screen (Patchouli's own stays as the classic option)
         com.aof.mysticalbees.books.BookOpener.intercept(new net.minecraft.resources.ResourceLocation("mysticalbees", "field_guide"));
@@ -186,6 +229,7 @@ public class MysticalBees {
 
     private void setup(FMLCommonSetupEvent e) {
         e.enqueueWork(MBNetwork::init);
+        e.enqueueWork(com.aof.mysticalbees.species.SpeciesItems::addPottedPlants);
     }
 
     static void tip(List<Component> list, String key) {

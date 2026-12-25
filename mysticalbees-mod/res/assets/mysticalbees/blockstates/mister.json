@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "misting=false": {
+   "model": "mysticalbees:block/mister"
+  },
+  "misting=true": {
+   "model": "mysticalbees:block/mister_full"
+  }
+ }
+}

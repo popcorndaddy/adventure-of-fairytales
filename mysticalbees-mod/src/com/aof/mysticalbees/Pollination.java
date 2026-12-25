@@ -173,10 +173,13 @@ public final class Pollination {
         GardenData garden = GardenData.get(level);
         boolean was = garden.thriving(pos, now);
         int add = crop == null ? 1 : GardenRules.points(BeeMatches.matches(species, crop.getId()));
+        add = com.aof.mysticalbees.species.Relations.visitPoints(add,
+                com.aof.mysticalbees.species.HiveSurvey.meadowAndBloomNear(level, pos));   // good neighbours (bible section 6)
         long duration = GardenRules.duration(MBConfig.THRIVE_TICKS.get(), distinctKinds(level, pos),
                 MBConfig.VARIETY_KINDS.get(), MBConfig.VARIETY_MULTIPLIER.get());
         if (Charms.has(PostIndex.charmsReaching(level, pos), Charms.Kind.BLOOM))
             duration = Math.round(duration * MBConfig.BLOOM_MULTIPLIER.get());
+        duration = GardenRules.heirloomDuration(duration, garden.heirloom(pos));   // Heirloom crops (phase 6)
         GardenRules.Plot p = garden.visit(pos, add, now, duration);
         if (!was && p.thriving(now)) level.sendParticles(MysticalBees.THRIVE_GLINT.get(), x, y, z, 8, 0.3, 0.25, 0.3, 0.0);
         else level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 6, 0.3, 0.25, 0.3, 0.0);

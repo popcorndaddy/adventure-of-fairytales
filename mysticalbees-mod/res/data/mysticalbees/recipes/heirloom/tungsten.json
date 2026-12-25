@@ -1,0 +1,21 @@
+{
+  "type": "mysticalagriculture:infusion",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mysticalagriculture:tungsten_seeds"
+    }
+  ],
+  "input": {
+    "item": "mysticalagriculture:tungsten_seeds"
+  },
+  "ingredients": [
+    {
+      "item": "mysticalbees:ancient_nectar"
+    }
+  ],
+  "result": {
+    "item": "mysticalagriculture:tungsten_seeds",
+    "nbt": "{MysticalBeesHeirloom:1b}"
+  }
+}

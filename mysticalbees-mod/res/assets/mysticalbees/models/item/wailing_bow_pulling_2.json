@@ -1,0 +1,6 @@
+{
+ "parent": "mysticalbees:item/wailing_bow",
+ "textures": {
+  "layer0": "mysticalbees:item/wailing_bow_pulling_2"
+ }
+}

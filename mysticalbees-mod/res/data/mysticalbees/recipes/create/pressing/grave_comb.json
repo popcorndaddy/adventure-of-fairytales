@@ -1,0 +1,30 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "mysticalbees:grave_comb"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:bone",
+      "chance": 0.5
+    },
+    {
+      "item": "minecraft:soul_sand",
+      "chance": 0.2
+    },
+    {
+      "item": "mysticalbees:soul_wax"
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

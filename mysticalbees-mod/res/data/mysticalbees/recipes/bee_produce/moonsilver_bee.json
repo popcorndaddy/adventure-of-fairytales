@@ -1,0 +1,17 @@
+{
+  "type": "productivebees:advanced_beehive",
+  "ingredient": "mysticalbees:moonsilver_bee",
+  "results": [
+    {
+      "item": {
+        "item": "mysticalbees:moonsilver_comb"
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "aof_industry"
+    }
+  ]
+}

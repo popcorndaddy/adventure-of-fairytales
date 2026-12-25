@@ -36,6 +36,12 @@ public class GardenRulesTest {
         ok("a Thriving crop with under half its time left wants a visit", GardenRules.wantsVisit(two, 6200, 12000), two);
         ok("a crop that stopped Thriving wants a visit", GardenRules.wantsVisit(two, 12100, 12000), two);
 
+        // Heirloom Seeds (phase 6, owner 23 Dec): planted Thriving, Thriving lasts twice as long, still needs bees
+        ok("an Heirloom crop's Thriving lasts twice as long", GardenRules.heirloomDuration(12000, true) == 24000
+                && GardenRules.heirloomDuration(12000, false) == 12000, GardenRules.heirloomDuration(12000, true));
+        GardenRules.Plot planted = GardenRules.plantedHeirloom(1000, 12000, 2);
+        ok("an Heirloom crop is planted Thriving, for twice the base time", planted.thriving(1000) && planted.until() == 25000, planted);
+        ok("and stops Thriving after it with no bee visits", !planted.thriving(25001), planted);
         System.out.println(passes + " passed, " + fails + " failed");
         System.exit(fails == 0 ? 0 : 1);
     }

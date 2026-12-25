@@ -1,0 +1,33 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "mysticalbees:frost_comb"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:blue_ice"
+    },
+    {
+      "item": "mysticalbees:frost_essence",
+      "chance": 0.2
+    },
+    {
+      "item": "productivebees:wax"
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:mod_loaded",
+        "modid": "irons_spellbooks"
+      }
+    }
+  ]
+}

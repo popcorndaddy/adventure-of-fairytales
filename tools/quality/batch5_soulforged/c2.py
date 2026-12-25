@@ -1,0 +1,31 @@
+from sf import *
+CHEST=mirror([
+"......oo........",
+".....oodo.oo....",
+".....ooddo13oooo",
+"....o431cb24oo11",
+"...o55322do25coo",
+"..o446dc67c128bd",
+"..o44coooob3228c",
+"..occo1o2bcccdde",
+"..oco23ob1gghhgd",
+"...oo33o12bccddd",
+"....o4312b1gghgc",
+".....ooo221bccdc",
+"........o22b1ggb",
+"........o221o566",
+"........o1221o66",
+"........o81222o6",
+".......oo8b1222o",
+".......o21b11222",
+".......o22bbo222",
+"........oo1oo523",
+"..........ocoo55",
+"..........ooo.o6",
+"..............oo",
+])
+PIECES['chestplate']=pad(CHEST,4)
+if __name__=='__main__':
+    S='/home/user/aof/mysticalbees-mod/res/assets/mysticalbees/textures/item/'
+    V='/home/user/ref/mcassets/assets/minecraft/textures/item/'
+    sheet(['chestplate'],[V+'netherite_chestplate.png',S+'stormforged_chestplate.png'])

@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalbees:meadow_bee",
+    "mysticalbees:bloom_bee",
+    "mysticalbees:glow_bee",
+    "mysticalbees:rime_bee",
+    "mysticalbees:frost_bee",
+    "mysticalbees:gale_bee",
+    "mysticalbees:thunder_bee",
+    "mysticalbees:cinder_bee",
+    "mysticalbees:ember_bee",
+    "mysticalbees:grave_bee",
+    "mysticalbees:echo_bee",
+    "mysticalbees:moon_bee",
+    "mysticalbees:moonsilver_bee",
+    "mysticalbees:ancient_bee"
+  ]
+}

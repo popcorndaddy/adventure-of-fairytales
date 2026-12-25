@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#mysticalbees:has_moon_nest",
+  "features": "mysticalbees:moon_nest",
+  "step": "vegetal_decoration"
+}

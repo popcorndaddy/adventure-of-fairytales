@@ -1,0 +1,21 @@
+{
+  "type": "mysticalagriculture:infusion",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mysticalagriculture:diamond_seeds"
+    }
+  ],
+  "input": {
+    "item": "mysticalagriculture:diamond_seeds"
+  },
+  "ingredients": [
+    {
+      "item": "mysticalbees:ancient_nectar"
+    }
+  ],
+  "result": {
+    "item": "mysticalagriculture:diamond_seeds",
+    "nbt": "{MysticalBeesHeirloom:1b}"
+  }
+}

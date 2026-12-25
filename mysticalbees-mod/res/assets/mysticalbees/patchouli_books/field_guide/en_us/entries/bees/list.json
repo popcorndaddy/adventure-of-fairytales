@@ -6,13 +6,19 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Productive Bees has bees for most resources, but some Mystical Agriculture crops had none. This mod adds $(bold)27 bees$(): one for each of those crops, plus the four cultivar bees.$(br2)Each new bee $(bold)matches$() the crop it's named after.",
-   "title": "27 New Bees"
+   "text": "Productive Bees has bees for most resources, but some Mystical Agriculture crops had none. This mod adds $(bold)39 bees$(): one for each of those crops, the four cultivar bees, nine wild bees ($(l:mysticalbees:bees/meadow)Meadow$(/l), $(l:mysticalbees:bees/bloom)Bloom$(/l), $(l:mysticalbees:bees/glow)Glow$(/l), $(l:mysticalbees:bees/rime)Rime$(/l), $(l:mysticalbees:bees/gale)Gale$(/l), $(l:mysticalbees:bees/cinder)Cinder$(/l), $(l:mysticalbees:bees/grave)Grave$(/l), $(l:mysticalbees:bees/echo)Echo$(/l) and $(l:mysticalbees:bees/moon)Moon$(/l)), and three bees made from others: the $(l:mysticalbees:bees/thunder)Thunder Bee$(/l), the $(l:mysticalbees:bees/ember)Ember Bee$(/l) and the $(l:mysticalbees:bees/frost)Frost Bee$(/l).$(br2)Each crop bee $(bold)matches$() the crop it's named after.",
+   "title": "39 New Bees"
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)They are only made by $(bold)breeding$(), never found in the wild.$(li)Each uses its own crop as its flower, so keep one planted near the hive.$(li)Their combs centrifuge into that crop's $(bold)essence$().",
+   "text": "$(li)The nine wild bees live in nests in the world, and some turn up as $(l:mysticalbees:bees/swarms)swarms$(/l). The Thunder Bee comes from lightning, the Ember Bee from lava and the Frost Bee from bitter cold. The rest are made by $(bold)breeding$().$(li)Each crop bee uses its own crop as its flower, so keep one planted near the hive.$(li)Their combs centrifuge into that crop's $(bold)essence$().$(li)Wild bees like a climate; see $(l:mysticalbees:bees/climate)Climate$(/l).",
    "title": "Good to Know"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "With Storage and Industry installed there is one more: the $(l:mysticalbees:bees/moonsilver)Moonsilver Bee$(/l), bred from a Gale Bee and an Iron Bee, which turns Moonsilver Ore into nuggets.",
+   "title": "With Storage and Industry",
+   "flag": "mod:aof_industry"
   }
  ]
 }

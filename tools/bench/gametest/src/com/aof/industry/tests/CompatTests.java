@@ -49,7 +49,7 @@ public final class CompatTests {
     public static void theSifterSiftsGravel(GameTestHelper h) {
         h.setBlock(AT, Registry.SIFTER.get()); var s = (SifterBlockEntity) h.getBlockEntity(AT);
         h.setBlock(AT.below(), Blocks.CHEST); var chest = (net.minecraft.world.Container) h.getBlockEntity(AT.below());
-        s.setItem(0, new ItemStack(Items.GRAVEL, 3)); s.setItem(OreMachineBlockEntity.FUEL, new ItemStack(Items.COAL));
+        s.setItem(0, new ItemStack(Items.GRAVEL, 3)); OreTests.generator(h, AT.east());   // no fuel slot now: a generator heats it
         is(s.goesWithInputs(new ItemStack(Items.SOUL_SAND)), "soul sand should go in");
         h.runAfterDelay(450, () -> { is(s.getItem(0).isEmpty(), "gravel left: " + s.getItem(0)); h.succeed(); });
     }

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mysticalbees:item/splash_tonic",
+    "layer1": "mysticalbees:item/splash_tonic_overlay"
+  }
+}

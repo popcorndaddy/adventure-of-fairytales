@@ -1,0 +1,44 @@
+{
+  "type": "productivebees:centrifuge",
+  "ingredient": {
+    "item": "mysticalbees:thunder_comb"
+  },
+  "outputs": [
+    {
+      "item": {
+        "item": "minecraft:redstone"
+      },
+      "min": 1,
+      "max": 3
+    },
+    {
+      "item": {
+        "item": "mysticalbees:storm_essence"
+      },
+      "chance": 20
+    },
+    {
+      "item": {
+        "item": "irons_spellbooks:lightning_bottle"
+      },
+      "chance": 5
+    },
+    {
+      "item": {
+        "tag": "forge:wax"
+      }
+    },
+    {
+      "fluid": {
+        "fluid": "productivebees:honey"
+      },
+      "amount": 100
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ]
+}

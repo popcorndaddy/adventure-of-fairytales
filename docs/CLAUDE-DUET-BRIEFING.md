@@ -85,6 +85,14 @@ this file and the owners disagree, the owners win; where it and a newer handoff 
     built after they pass. Checks can't play the game, so in-game checks still go on the board.
 25. **popcorndaddy's work stays** (Colten, 16 Dec): "anything he has made will stay there, we work together from two
     separate accounts and computers. We're trying to combine everything so we are all on the same page."
+26. **No screens where the world will do** (Colten, 20 Dec): "i dont like always having a UI system. its nice being able to
+    interact with things naturally in the world", and "that rule applies to most things as well". Machines and blocks are
+    worked by right-clicking in the world; only real storage (crates, pouches, backpacks) keeps a screen. Information goes in
+    Jade lines or a hover, not a screen.
+27. **No dead ends** (Colten, 20 Dec): "no true dead ends unless it actually makes sense. things absolutely need to tie into
+    other mods or self progression." Every item and block of ours needs a real use further on: in our own progression or in
+    the pack's other mods (recipes, fuels, essences, ritual parts, quest steps). Check this for each new item before it ships,
+    and fix existing ones. Owner, 20 Dec, for Mystical Bees too: "make sure claude duet knows this".
 
 ## 3. Our mods
 | Mod | Folder | Notes |

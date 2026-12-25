@@ -1,0 +1,38 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "mysticalbees:thunder_comb"
+    }
+  ],
+  "results": [
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:redstone",
+      "chance": 0.5
+    },
+    {
+      "item": "mysticalbees:storm_essence",
+      "chance": 0.2
+    },
+    {
+      "item": "irons_spellbooks:lightning_bottle",
+      "chance": 0.05
+    },
+    {
+      "item": "productivebees:wax"
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ]
+}

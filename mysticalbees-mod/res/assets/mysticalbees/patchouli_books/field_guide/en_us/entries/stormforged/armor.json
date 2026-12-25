@@ -2,29 +2,24 @@
  "name": "Stormforged Armor",
  "icon": "mysticalbees:stormforged_helmet",
  "category": "mysticalbees:stormforged",
- "sortnum": 7,
+ "sortnum": 3,
  "pages": [
   {
    "type": "patchouli:spotlight",
    "item": "mysticalbees:stormforged_helmet",
-   "text": "Helmet 8, Chestplate 15, Leggings 12, Boots 9 armor. Each piece adds $(bold)2 hearts$() of health. None of it ever breaks.",
+   "text": "Helmet 7, Chestplate 12, Leggings 10, Boots 7 armor, toughness 5 a piece. Never breaks. Each piece adds $(bold)1 heart$(), 10% knockback resistance and 10% less magic damage.",
    "link_recipe": true,
    "title": "Stats"
   },
   {
    "type": "patchouli:text",
-   "text": "Every piece comes with $(bold)Protection V$() and $(bold)Blast Protection V$() built in, together.$(br2)Each piece also blocks $(bold)15%$() of magic damage and $(bold)25%$() of knockback. A full set blocks 60% of spells and potions and can't be knocked back.",
+   "text": "$(li)Every piece: Protection V$(li)Helmet: Respiration III, Aqua Affinity$(li)Leggings: Swift Sneak III$(li)Boots: Feather Falling IV, Depth Strider III$(br2)With Iron's Spells: +125 mana and +5% lightning spell power a piece. With Ars Nouveau: +50 mana a piece.",
    "title": "Built In"
   },
   {
    "type": "patchouli:text",
-   "text": "Wear all four pieces. When a hostile mob hurts you, lightning jumps from you to $(bold)every hostile within 5 blocks$(), hopping from one to the next.$(br2)Each strike deals 12 damage. It can happen once every $(bold)6 seconds$().",
-   "title": "Full Set: Storm Shell"
-  },
-  {
-   "type": "patchouli:text",
-   "text": "The lightning only hits $(bold)hostile mobs$(). Players, pets, villagers and golems are always safe.$(br2)Take off any one piece and the effect stops.",
-   "title": "Safe Around Friends"
+   "text": "$(li)$(bold)Storm Dash$(): jump, then press jump again in the air to dash forward on a lightning trail (30 Charge, every 3 seconds).$(li)Lightning does you no harm.$(li)Thunder Bees within 16 blocks strike whatever hurts you.$(li)+25% lightning spell power and +15% lightning resistance with Iron's Spells.",
+   "title": "Full Set"
   }
  ]
 }

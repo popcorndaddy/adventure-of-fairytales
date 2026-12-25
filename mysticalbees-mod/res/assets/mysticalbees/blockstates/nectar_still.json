@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "mysticalbees:block/nectar_still"
+  },
+  "facing=east": {
+   "model": "mysticalbees:block/nectar_still",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "mysticalbees:block/nectar_still",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "mysticalbees:block/nectar_still",
+   "y": 270
+  }
+ }
+}

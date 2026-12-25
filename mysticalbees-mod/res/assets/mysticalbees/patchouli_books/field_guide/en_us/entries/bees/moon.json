@@ -1,0 +1,60 @@
+{
+ "name": "Moon Bee",
+ "icon": "mysticalbees:moon_bee_spawn_egg",
+ "category": "mysticalbees:bees",
+ "sortnum": 16,
+ "pages": [
+  {
+   "type": "patchouli:entity",
+   "entity": "mysticalbees:moon_bee",
+   "name": "Moon Bee",
+   "scale": 1.0,
+   "offset": 0.1,
+   "text": "A calm wild bee from high mountain peaks. Its flowers are the Moonpetal and amethyst clusters. It only comes out at night, and likes the cold."
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:moon_nest",
+   "text": "A geode turned into a nest, sitting on stone, calcite, snow or ice on peaks and slopes, and only from y 120 up, with 2 or 3 bees inside. It glows a little. Catch them with a $(item)Bee Cage$() and let them out near your hive.$(br2)Once all its bees are gone, a new bee moves in after about 20 minutes, as long as the nest is still in one of those biomes.",
+   "link_recipe": false,
+   "title": "Moon Nest"
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:moonpetal",
+   "text": "Grows wild only high on mountains (from y 120). It opens at dusk and closes at dawn, in two steps, and glows softly while open. Within 3 blocks of a hive it calms the bees one step, day or night. It takes root on stone, calcite, snow and gravel, fits in a flower pot and crafts into purple dye.",
+   "link_recipe": false,
+   "title": "Moonpetal"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "At night, a Moon Bee hive calms the hives within 6 blocks of it: an uneasy hive becomes content, and an Unhappy one only uneasy.$(br2)Budding amethyst within 4 blocks of the hive also grows faster at night.",
+   "title": "Its Job"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "On a full moon night a Moon Bee hive works $(bold)twice as fast$(), and now and then a new Moonpetal sprouts on the grass beside one growing near the hive.",
+   "title": "Full Moon"
+  },
+  {
+   "type": "mysticalbees:centrifuge",
+   "header": "Moon Comb",
+   "input": "mysticalbees:moon_comb",
+   "output": "mysticalbees:moon_pollen",
+   "extra": "productivebees:wax",
+   "text": "1 or 2 amethyst shards and Moon Pollen about 1 time in 4, and with Iron's Spells Arcane Essence about 1 time in 10, plus honey and wax."
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:moon_pollen",
+   "text": "With Ars Nouveau it makes Abjuration Essence; with Iron's Spells it counts toward holy runes.",
+   "link_recipe": false,
+   "title": "Moon Pollen"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Some say a Moon Bee is sometimes found asleep in a nightcap.",
+   "title": "A Rumour"
+  }
+ ]
+}
