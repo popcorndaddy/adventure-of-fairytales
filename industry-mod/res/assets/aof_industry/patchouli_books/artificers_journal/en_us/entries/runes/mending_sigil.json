@@ -7,7 +7,7 @@
   {
    "type": "patchouli:spotlight",
    "item": "aof_industry:mending_sigil",
-   "text": "On a Reclaimer, the $(item)Mending Sigil$() takes damaged gear apart as if it were new, and gems keep their rarity.",
+   "text": "On a Reclaimer, the $(item)Mending Sigil$() takes damaged gear apart as if it were new, and gems keep their rarity.$(br2)On a $(item)Quarry Controller$(), the experience from what it mines repairs its pickaxe, as if the pickaxe had Mending.",
    "link_recipe": true
   },
   {

@@ -122,7 +122,7 @@ public final class ServerConfig {
                 "At 2, a Cell of 50,000 keeps one smelter burning about 20 minutes.").defineInRange("kindlingPerTick", 2, 0, 1000);
         KINDLING_REACH = b.comment("How many blocks away a Kindling sigil draws from Resonance Cells.").defineInRange("kindlingReach", 8, 2, 32);
         GATHER_RANGE = b.comment("How many blocks away a Gathering Sigil pulls loose items into its storage.").defineInRange("gatheringRange", 8, 1, 32);
-        PLENTY_CHANCE = b.comment("Chance a Plenty Sigil gives one more of what a Crusher, Sifter or Mixing Vat makes.").defineInRange("plentyChance", 0.1, 0.0, 1.0);
+        PLENTY_CHANCE = b.comment("Chance a Plenty Sigil gives one more of what a Crusher, Sifter, Mixing Vat or Quarry makes.").defineInRange("plentyChance", 0.1, 0.0, 1.0);
         PLENTY_COST = b.comment("Resonance each extra item from a Plenty Sigil costs, taken from Cells nearby.").defineInRange("plentyCost", 250, 0, 1000000);
         RITUAL_CELL_REACH = b.comment("How many blocks away the Rune Table draws Resonance for a ritual.").defineInRange("ritualCellReach", 6, 2, 32);
         b.pop();

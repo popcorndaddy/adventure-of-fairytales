@@ -7,7 +7,7 @@
   {
    "type": "patchouli:spotlight",
    "item": "aof_industry:plenty_sigil",
-   "text": "On a Crusher, Sifter or Mixing Vat, the $(item)Plenty Sigil$() gives a 10% chance of one extra result, for 250 Resonance each time.",
+   "text": "On a Crusher, Sifter, Mixing Vat or $(item)Quarry Controller$(), the $(item)Plenty Sigil$() gives a 10% chance of one extra result, for 250 Resonance each time.",
    "link_recipe": true
   },
   {

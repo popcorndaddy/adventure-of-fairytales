@@ -316,6 +316,9 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         if (pick.isDamageableItem() && ++wearCount >= ServerConfig.QUARRY_WEAR_EVERY.get()) {      // 1 durability per 6 blocks; Unbreaking may skip it
             wearCount = 0; pick.hurt(1, sl.random, null); tools.setStackInSlot(0, pick);
         }
+        // a Plenty Sigil: now and then one more of the first thing the block drops, paid in Resonance (owner, 25 Dec)
+        if (!drops.isEmpty() && !drops.get(0).isEmpty() && com.aof.industry.rune.SigilMark.on(level, worldPosition, com.aof.industry.rune.SigilType.PLENTY)
+                && com.aof.industry.rune.Sigils.plenty(level, worldPosition)) drops.get(0).grow(1);
         Vec3 from = Vec3.atCenterOf(b);
         boolean core = core(ar) != null;
         Vec3 to = core ? meet(ar) : Vec3.atCenterOf(worldPosition).add(0, .6, 0);
@@ -331,11 +334,14 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         for (int[] p : ar.pillars()) { RuneCoreBlockEntity c = RuneCoreBlockEntity.covering(level, pos(p)); if (c != null) return c; }
         return null;
     }
-    /** Experience from what it mines: first it mends a Mending pickaxe (2 durability a point, as vanilla does), then into a tank
-     *  with a Wisdom Sigil in reach, or as orbs by the controller. */
+    /** Experience from what it mines: first it mends the pickaxe (2 durability a point, as vanilla does) if the pickaxe has Mending
+     *  or a Mending Sigil is on the controller (owner, 25 Dec: "it would use the EXP from blocks to heal itself"), then into a
+     *  tank with a Wisdom Sigil in reach, or as orbs by the controller. */
     private void experience(int points) {
         ItemStack pick = pickaxe();
-        if (pick.isDamaged() && EnchantmentHelper.getItemEnchantmentLevel(Enchantments.MENDING, pick) > 0) {
+        boolean mends = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.MENDING, pick) > 0
+                || com.aof.industry.rune.SigilMark.on(level, worldPosition, com.aof.industry.rune.SigilType.MENDING);
+        if (pick.isDamaged() && mends) {
             int mend = Math.min(points * 2, pick.getDamageValue());
             pick.setDamageValue(pick.getDamageValue() - mend); tools.setStackInSlot(0, pick);
             points -= (mend + 1) / 2;

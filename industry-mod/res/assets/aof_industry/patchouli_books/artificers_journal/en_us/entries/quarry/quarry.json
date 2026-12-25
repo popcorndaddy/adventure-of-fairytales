@@ -17,7 +17,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Put a pickaxe in the controller and press Start. The pickaxe's enchantments apply. It loses 1 durability every 6 blocks and stops at 1 durability; a Mending pickaxe repairs itself from the experience the Quarry collects.$(br2)Each block costs 2 Resonance from Cells within 8 blocks. It starts with 3 pickaxes. Upgrades go in the tab on the controller's screen, up to 4 of each: a $(item)Pickaxe Upgrade$() adds 2 pickaxes, a $(item)Speed Upgrade$() makes them break blocks half again as fast, and an $(item)Efficiency Upgrade$() lowers the cost by 15%.",
+   "text": "Put a pickaxe in the controller and press Start. The pickaxe's enchantments apply. It loses 1 durability every 6 blocks and stops at 1 durability; a Mending pickaxe repairs itself from the experience the Quarry collects.$(br2)Each block costs 2 Resonance from Cells within 8 blocks. It starts with 3 pickaxes. Upgrades go in the tab on the controller's screen, up to 4 of each: a $(item)Pickaxe Upgrade$() adds 2 pickaxes, a $(item)Speed Upgrade$() makes them break blocks half again as fast, and an $(item)Efficiency Upgrade$() lowers the cost by 15%. Sneak-right-click a $(item)Plenty Sigil$() or $(item)Mending Sigil$() onto the controller for extra blocks, or to have the experience it collects repair any pickaxe.",
    "title": "Running"
   },
   {

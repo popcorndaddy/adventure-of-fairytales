@@ -58,8 +58,9 @@ public class SigilMark extends Entity implements net.minecraftforge.entity.IEnti
         return switch (t) {
             case GATHERING -> !"aof_industry".equals(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(l.getBlockState(p).getBlock()).getNamespace())
                     && (be.getCapability(ForgeCapabilities.ITEM_HANDLER, face).isPresent() || be.getCapability(ForgeCapabilities.ITEM_HANDLER, null).isPresent());
-            case PLENTY -> be instanceof com.aof.industry.vat.MixingVatBlockEntity;
-            case MENDING -> be instanceof com.aof.industry.reclaim.ReclaimerBlockEntity;
+            // owner, 25 Dec: Plenty and Mending go on the Quarry Controller too
+            case PLENTY -> be instanceof com.aof.industry.vat.MixingVatBlockEntity || be instanceof com.aof.industry.quarry.QuarryControllerBlockEntity;
+            case MENDING -> be instanceof com.aof.industry.reclaim.ReclaimerBlockEntity || be instanceof com.aof.industry.quarry.QuarryControllerBlockEntity;
             default -> false;
         };
     }
