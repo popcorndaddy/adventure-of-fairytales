@@ -43,6 +43,7 @@ public final class IndustryJei implements IModPlugin {
     public static final RecipeType<ChanceCategory.Roll> LOOSE = RecipeType.create("aof_industry", "sifter_finds", ChanceCategory.Roll.class);
     public static final RecipeType<ChanceCategory.Roll> BRUSHING = RecipeType.create("aof_industry", "brushing_finds", ChanceCategory.Roll.class);
     public static final RecipeType<com.aof.industry.rune.RuneRitualRecipe> RUNE_RITUAL = RecipeType.create("aof_industry", "rune_ritual", com.aof.industry.rune.RuneRitualRecipe.class);
+    public static final RecipeType<com.aof.industry.blueprint.BlueprintRecipe> BLUEPRINTS = RecipeType.create("aof_industry", "blueprint", com.aof.industry.blueprint.BlueprintRecipe.class);
     public static final RecipeType<com.aof.industry.anvil.HammeringRecipe> HAMMERING = RecipeType.create("aof_industry", "hammering", com.aof.industry.anvil.HammeringRecipe.class);
 
     @Override public ResourceLocation getPluginUid() { return new ResourceLocation("aof_industry", "jei"); }
@@ -54,6 +55,7 @@ public final class IndustryJei implements IModPlugin {
                 new SiftCategory(r.getJeiHelpers().getGuiHelper()));
         r.addRecipeCategories(new HammerCategory(r.getJeiHelpers().getGuiHelper()));
         r.addRecipeCategories(new RitualCategory(r.getJeiHelpers().getGuiHelper()));
+        r.addRecipeCategories(new BlueprintCategory(r.getJeiHelpers().getGuiHelper()));
         r.addRecipeCategories(new ChanceCategory(r.getJeiHelpers().getGuiHelper(), LOOSE, new ItemStack(Registry.SIFTER.get()), "jei.aof_industry.sifter_finds"),
                 new ChanceCategory(r.getJeiHelpers().getGuiHelper(), BRUSHING, new ItemStack(Registry.SIFTING_TABLE.get()), "jei.aof_industry.brushing_finds"));
     }
@@ -68,6 +70,8 @@ public final class IndustryJei implements IModPlugin {
         if (level != null) r.addRecipes(RUNE_RITUAL, level.getRecipeManager().getAllRecipesFor(Registry.RUNE_RITUAL.get()));
         if (level != null) r.addRecipes(LOOSE, loose(level));
         r.addRecipes(BRUSHING, brushing());
+        if (level != null) r.addRecipes(BLUEPRINTS, level.getRecipeManager().getAllRecipesFor(Registry.BLUEPRINT_TYPE.get()).stream()
+                .sorted(java.util.Comparator.comparing((com.aof.industry.blueprint.BlueprintRecipe b) -> b.found()).thenComparing(b -> com.aof.industry.blueprint.BlueprintItem.buildingName(b.getId()).getString())).toList());
         info(r, Registry.ARTIFICERS_ANVIL.get(), "jei.aof_industry.info.anvil");
         info(r, Registry.ARTIFICERS_WRENCH.get(), "jei.aof_industry.info.wrench");
         info(r, Registry.PARTS_POUCH.get(), "jei.aof_industry.info.pouch");
@@ -210,6 +214,7 @@ public final class IndustryJei implements IModPlugin {
         r.addRecipeCatalyst(new ItemStack(Registry.SIFTER.get()), SIFTING);
         r.addRecipeCatalyst(new ItemStack(Registry.ARTIFICERS_ANVIL.get()), HAMMERING);
         r.addRecipeCatalyst(new ItemStack(Registry.RUNE_TABLE.get()), RUNE_RITUAL);
+        r.addRecipeCatalyst(new ItemStack(Registry.BLUEPRINT_TABLE.get()), BLUEPRINTS);
         r.addRecipeCatalyst(new ItemStack(Registry.RUNE_PEDESTAL.get()), RUNE_RITUAL);
         r.addRecipeCatalyst(new ItemStack(Registry.SIFTER.get()), LOOSE);
         r.addRecipeCatalyst(new ItemStack(Registry.SIFTING_TABLE.get()), BRUSHING);
@@ -341,6 +346,32 @@ public final class IndustryJei implements IModPlugin {
         @Override public void draw(com.aof.industry.rune.RuneRitualRecipe r, IRecipeSlotsView v, GuiGraphics g, double mx, double my) {
             arrow.draw(g, 70, 21);
             if (r.resonance() > 0) g.drawString(Minecraft.getInstance().font, Component.translatable("jei.aof_industry.rune_ritual.resonance", r.resonance()), 62, 46, 0xFF8A5FC8, false);
+        }
+    }
+
+    /** A ready-made Blueprint: the Blueprint itself, its name and size (or that it's found only in chests), and every material. */
+    static final class BlueprintCategory implements IRecipeCategory<com.aof.industry.blueprint.BlueprintRecipe> {
+        private final IDrawable icon;
+        BlueprintCategory(IGuiHelper g) { icon = g.createDrawableItemStack(new ItemStack(Registry.BLUEPRINT_TABLE.get())); }
+        @Override public RecipeType<com.aof.industry.blueprint.BlueprintRecipe> getRecipeType() { return BLUEPRINTS; }
+        @Override public Component getTitle() { return Component.translatable("jei.aof_industry.blueprints"); }
+        @Override public IDrawable getIcon() { return icon; }
+        @Override public int getWidth() { return 162; }
+        @Override public int getHeight() { return 96; }
+        @Override public void setRecipe(IRecipeLayoutBuilder b, com.aof.industry.blueprint.BlueprintRecipe r, IFocusGroup f) {
+            b.addSlot(RecipeIngredientRole.OUTPUT, 1, 1).setOutputSlotBackground().addItemStack(r.getResultItem(null));
+            if (!r.found()) b.addSlot(RecipeIngredientRole.CATALYST, 145, 1).addItemStack(new ItemStack(Registry.BLANK_BLUEPRINT.get()));
+            int i = 0;
+            for (var e : r.plan().materials().entrySet()) {
+                if (i == 36) break;
+                b.addSlot(RecipeIngredientRole.INPUT, 1 + (i % 9) * 18, 24 + (i / 9) * 18).setStandardSlotBackground().addItemStack(new ItemStack(e.getKey(), e.getValue()));
+                i++;
+            }
+        }
+        @Override public void draw(com.aof.industry.blueprint.BlueprintRecipe r, IRecipeSlotsView v, GuiGraphics g, double mx, double my) {
+            var font = Minecraft.getInstance().font; var p = r.plan();
+            g.drawString(font, com.aof.industry.blueprint.BlueprintItem.buildingName(r.getId()), 22, 2, 0xFF404040, false);
+            g.drawString(font, Component.translatable(r.found() ? "jei.aof_industry.blueprints.found" : "jei.aof_industry.blueprints.size", p.sx, p.sy, p.sz, p.blocks()), 22, 12, 0xFF808080, false);
         }
     }
 }

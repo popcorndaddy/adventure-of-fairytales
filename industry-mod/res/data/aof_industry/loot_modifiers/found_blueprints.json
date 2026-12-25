@@ -1,0 +1,68 @@
+{
+  "type": "aof_industry:found_blueprints",
+  "conditions": [],
+  "tables": {
+    "minecraft:chests/village/village_plains_house": [
+      "aof_industry:blueprints/wizards_tower",
+      "aof_industry:blueprints/hilltop_chapel"
+    ],
+    "minecraft:chests/village/village_desert_house": [
+      "aof_industry:blueprints/wizards_tower",
+      "aof_industry:blueprints/hilltop_chapel"
+    ],
+    "minecraft:chests/village/village_savanna_house": [
+      "aof_industry:blueprints/wizards_tower",
+      "aof_industry:blueprints/hilltop_chapel"
+    ],
+    "minecraft:chests/village/village_snowy_house": [
+      "aof_industry:blueprints/wizards_tower",
+      "aof_industry:blueprints/hilltop_chapel"
+    ],
+    "minecraft:chests/village/village_taiga_house": [
+      "aof_industry:blueprints/wizards_tower",
+      "aof_industry:blueprints/hilltop_chapel"
+    ],
+    "minecraft:chests/village/village_cartographer": [
+      "aof_industry:blueprints/wizards_tower",
+      "aof_industry:blueprints/hilltop_chapel"
+    ],
+    "minecraft:chests/village/village_temple": [
+      "aof_industry:blueprints/wizards_tower",
+      "aof_industry:blueprints/hilltop_chapel"
+    ],
+    "minecraft:chests/ruined_portal": [
+      "aof_industry:blueprints/wizards_tower"
+    ],
+    "minecraft:chests/stronghold_library": [
+      "aof_industry:blueprints/wizards_tower",
+      "aof_industry:blueprints/castle_keep"
+    ],
+    "minecraft:chests/stronghold_corridor": [
+      "aof_industry:blueprints/castle_keep"
+    ],
+    "minecraft:chests/stronghold_crossing": [
+      "aof_industry:blueprints/castle_keep"
+    ],
+    "minecraft:chests/ancient_city": [
+      "aof_industry:blueprints/castle_keep"
+    ],
+    "minecraft:chests/woodland_mansion": [
+      "aof_industry:blueprints/great_hall"
+    ],
+    "minecraft:chests/bastion_treasure": [
+      "aof_industry:blueprints/great_hall"
+    ],
+    "minecraft:chests/bastion_other": [
+      "aof_industry:blueprints/great_hall"
+    ],
+    "minecraft:chests/bastion_bridge": [
+      "aof_industry:blueprints/great_hall"
+    ],
+    "minecraft:chests/bastion_hoglin_stable": [
+      "aof_industry:blueprints/great_hall"
+    ],
+    "minecraft:chests/pillager_outpost": [
+      "aof_industry:blueprints/hilltop_chapel"
+    ]
+  }
+}

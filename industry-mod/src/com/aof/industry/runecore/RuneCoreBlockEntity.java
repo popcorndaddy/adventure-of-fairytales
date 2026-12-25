@@ -64,7 +64,7 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
     private final List<BlockPos> assemblers = new ArrayList<>();
     private CoreStore cached; private long cachedAt = Long.MIN_VALUE;
     private final List<BlockPos> lanterns = new ArrayList<>();
-    private int scanIn, drainIn, checkIn, next;
+    private int scanIn, drainIn, checkIn, next, buildIn;
 
     // client only: how far it has turned to you
     public double noticeSince = -1, noticeGone = -1, noticeHeld;
@@ -204,7 +204,7 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         return new CoreStore(pylons(), hs, ls);
     }
     /** A container's items, or one of our machines' finished results only; null for anything else. */
-    @Nullable static IItemHandler handlerAt(Level level, BlockPos p, boolean resultsOnly) {
+    @Nullable public static IItemHandler handlerAt(Level level, BlockPos p, boolean resultsOnly) {
         BlockEntity be = level.getBlockEntity(p); if (be == null) return null;
         if (be instanceof MachineBlockEntity m) return resultsOnly ? m.resultsOnly() : null;
         BlockState s = be.getBlockState();
@@ -308,7 +308,10 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         for (var it = flights.iterator(); it.hasNext(); ) {
             CoreFlight f = it.next(); if (now < f.lands()) continue;
             it.remove(); any = true;
-            if (f.into() != null) {                                            // out to a labelled chest; what no longer fits comes back
+            if (f.build() != null && f.into() != null) {                       // out to a Blueprint's building
+                ItemStack rest = com.aof.industry.blueprint.BlueprintBuilder.land(level, f);
+                if (!rest.isEmpty()) store(rest);
+            } else if (f.into() != null) {                                            // out to a labelled chest; what no longer fits comes back
                 IItemHandler h = handlerAt(level, f.into(), true);
                 ItemStack rest = h == null ? f.stack() : net.minecraftforge.items.ItemHandlerHelper.insertItemStacked(h, f.stack(), false);
                 if (!rest.isEmpty()) store(rest);
@@ -317,6 +320,10 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         if (any) { setChanged(); sync(); }
     }
     private void landAll() { for (CoreFlight f : flights) store(f.stack()); flights.clear(); }
+    /** Sends a block out to its place in a Blueprint's building (BlueprintBuilder picks it and takes it from storage). */
+    public void sendOut(ItemStack s, BlockPos to, CoreFlight.Build build) {
+        flights.add(new CoreFlight(s, crystal(), Vec3.atCenterOf(to), level.getGameTime(), to.immutable(), build)); setChanged(); sync();
+    }
     private int nextOut;
     /** Puts a stack in the Core's storage; whatever can't go anywhere drops beside the Core. */
     private void store(ItemStack s) {
@@ -337,6 +344,10 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         if (--e.scanIn <= 0) { e.scanIn = 100; e.scan(); e.keepLoaded(); }
         if (!e.flights.isEmpty()) e.land();
         if (--e.drainIn <= 0) { e.drainIn = ServerConfig.CORE_DRAIN_EVERY.get(); e.drain(); e.sortOut(); }
+        if (ServerConfig.BLUEPRINT_CORE_BUILDS.get() && --e.buildIn <= 0) {   // Ch 13: Builder's Stakes in range are built from storage
+            e.buildIn = Math.max(1, 20 / ServerConfig.BLUEPRINT_BUILDS_PER_SECOND.get());
+            com.aof.industry.blueprint.BlueprintBuilder.tick(e);
+        }
     }
     public static void clientTick(Level level, BlockPos pos, BlockState s, RuneCoreBlockEntity e) { com.aof.industry.client.CoreClient.tick(e); }
 
@@ -395,6 +406,11 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         for (CoreFlight x : flights) {
             CompoundTag c = x.stack().save(new CompoundTag()); c.putDouble("FX", x.from().x); c.putDouble("FY", x.from().y); c.putDouble("FZ", x.from().z); c.putLong("Start", x.start());
             if (x.into() != null) c.putLong("Into", x.into().asLong());
+            if (x.build() != null) {
+                CompoundTag b = new CompoundTag(); b.putFloat("Yaw", x.build().yaw());
+                if (x.build().state() != null) b.put("State", net.minecraft.nbt.NbtUtils.writeBlockState(x.build().state()));
+                c.put("Build", b);
+            }
             f.add(c);
         }
         t.put("Flights", f);
@@ -408,7 +424,12 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         for (Tag x : t.getList("Flights", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) x;
             Vec3 from = new Vec3(c.getDouble("FX"), c.getDouble("FY"), c.getDouble("FZ"));
-            if (c.contains("Into")) { BlockPos into = BlockPos.of(c.getLong("Into")); flights.add(new CoreFlight(ItemStack.of(c), from, Vec3.atCenterOf(into).add(0, .5, 0), c.getLong("Start"), into)); }
+            if (c.contains("Into") && c.contains("Build")) {
+                BlockPos into = BlockPos.of(c.getLong("Into")); CompoundTag b = c.getCompound("Build");
+                var st = b.contains("State") ? net.minecraft.nbt.NbtUtils.readBlockState(net.minecraft.core.registries.BuiltInRegistries.BLOCK.asLookup(), b.getCompound("State")) : null;
+                flights.add(new CoreFlight(ItemStack.of(c), from, Vec3.atCenterOf(into), c.getLong("Start"), into, new CoreFlight.Build(st, b.getFloat("Yaw"))));
+            }
+            else if (c.contains("Into")) { BlockPos into = BlockPos.of(c.getLong("Into")); flights.add(new CoreFlight(ItemStack.of(c), from, Vec3.atCenterOf(into).add(0, .5, 0), c.getLong("Start"), into)); }
             else flights.add(new CoreFlight(ItemStack.of(c), from, crystal(), c.getLong("Start")));
         }
     }

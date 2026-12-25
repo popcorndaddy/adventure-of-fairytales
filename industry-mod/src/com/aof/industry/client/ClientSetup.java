@@ -20,6 +20,7 @@ public final class ClientSetup {
             MenuScreens.register(Registry.CORE_MENU.get(), CoreScreen::new);
             MenuScreens.register(Registry.QUARRY_MENU.get(), QuarryScreen::new);
             MenuScreens.register(Registry.MACHINE_MENU.get(), MachineScreen::new);
+            MenuScreens.register(Registry.BLUEPRINT_TABLE_MENU.get(), BlueprintTableScreen::new);
             ResonanceClient.setup();
             net.minecraft.client.renderer.item.ItemProperties.register(Registry.SCRYING_ORB.get(), new net.minecraft.resources.ResourceLocation("aof_industry", "attuned"),
                     (s, l, e, seed) -> com.aof.industry.runecore.ScryingOrbItem.attuned(s) ? 1f : 0f);
@@ -52,6 +53,8 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(Registry.CORE_PYLON_BE.get(), CoreRenderers.Pylon::new);
             e.registerBlockEntityRenderer(Registry.QUARRY_CONTROLLER_BE.get(), QuarryRenderer::new);
             e.registerBlockEntityRenderer(Registry.TANK_BE.get(), TankRenderer::new);
+            e.registerBlockEntityRenderer(Registry.BUILDERS_STAKE_BE.get(), BlueprintRenderers.Stake::new);
+            e.registerBlockEntityRenderer(Registry.BLUEPRINT_TABLE_BE.get(), BlueprintRenderers.Table::new);
         });
         modBus.addListener((ModelEvent.ModifyBakingResult e) -> {                        // the conveyor's mesh is worked out, not drawn in a file
             var id = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(Registry.CONVEYOR.get());
@@ -91,6 +94,7 @@ public final class ClientSetup {
         MinecraftForge.EVENT_BUS.addListener(SpectaclesOverlay::render);
         MinecraftForge.EVENT_BUS.addListener(SigilMarks::render);
         MinecraftForge.EVENT_BUS.addListener(MultiblockGhost::render);
+        MinecraftForge.EVENT_BUS.addListener(BlueprintClient::render);
         MinecraftForge.EVENT_BUS.addListener(BeltPick::attack);
         MinecraftForge.EVENT_BUS.addListener(FrameRecorder::register);
         MinecraftForge.EVENT_BUS.addListener(FrameRecorder::onRenderTick);

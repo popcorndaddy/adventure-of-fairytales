@@ -354,3 +354,31 @@ The owner tested a build in game and sent a list. Fixed on `claude/project-threa
   anim,sequence}.py`, `assembler_magic/`), and the stale `tools/industry_data/gen.py` (briefing and MOD_REGISTRY updated). Kept
   `assembler/{models,motion,screen}.py` (live models, the beat sheet, the approved screen mock-up). The Sorting Station's items now
   get the violet glow and trail too (drawn in block space after its turned pose).
+
+## 25 Dec, Blueprints (Duet, `claude/project-thread-wiqmxr`; spec `docs/superpowers/specs/2026-12-24-industry-blueprints.md`)
+Owner approved the art (24 Dec) and all 15 buildings (25 Dec, then: "Don't send any more previews. Just fix it and move on").
+Not compiled: parse check, `tools/bench/javatest/run_blueprint.sh` and `run_checks.py` pass. Needs Main's compile, gametests and a
+look in game.
+- **Package `com.aof.industry.blueprint`:** `BlueprintRules` (no Minecraft: run-length cells, quarter turns, Stake placement, Quill
+  box; bench test), `Blueprint` (palette + cells, building order bottom first and full blocks before what hangs on them, costs:
+  water bucket for water, dirt for farmland/paths, two slabs for a double, door tops free; what the Quill keeps: tags
+  `aof_industry:blueprint_keep`/`blueprint_skip`, config `keepStorageBlocks`), `BlueprintRecipe` (the ready-made ones are recipes
+  of type `aof_industry:blueprint` so they sync to clients), `BlueprintItem` (NBT `Recipe` or `Plan`, `Turn`; sneak-use turns;
+  use on the ground sets a Stake one block in front, centred, `ground` layers below), `BlueprintQuillItem`, `BlueprintTableBlock`
+  (+BE, Menu: Write/Copy/Name through `Net.BlueprintAct`, materials list every second through `Net.BlueprintView`, counting
+  storage within `storageRange` or the covering Core's store), `BuildersStakeBlock` (+BE: no item, drops the Blueprint;
+  right-click lists what's missing), `BlueprintBuilder` (Ch 13: the awake Core sends the next missing block it has, as a
+  `CoreFlight` with `Build`, which lands as the block; boats last), `FoundBlueprints` (loot modifier, `foundChance`).
+- **Data:** `recipes/blueprints/*.json` from `tools/industry_art/blueprints/export.py` (format in its header); loot modifier
+  `loot_modifiers/found_blueprints.json` (which chests hold which); recipes for Blank Blueprint, Quill, Table; loot tables; axe tag.
+- **Client:** `BlueprintClient` (held Blueprint shows the building where a Stake would put it, Quill shows its box),
+  `BlueprintRenderers.Stake` (missing blocks, line round the building) and `.Table` (small turning model, outer blocks only),
+  `BlueprintTableScreen`; `MultiblockGhost.ghost` is public now (liquids show as tinted glass). JEI category Blueprints.
+- **Other edits:** `RuneCoreBlockEntity` (build tick, `sendOut`, Build flights saved, `handlerAt` public), `CoreFlight` (+`build`),
+  `ServerConfig` `[blueprints]`, `Registry`, `Net` (17, 18), `ClientSetup`, lang, journal entries `automation/blueprints` and
+  `core/building`, gametests `BlueprintTests`.
+- **Art:** `tools/industry_art/blueprints/items.py` (approved item grids), `textures/block/drafting_board.png` and the table model
+  (approved 24 Dec), Builder's Stake model (stripped oak post with the Blueprint pinned on, drawn from vanilla textures; no preview,
+  per the owner).
+- **Not done / to check:** the spec says the Core's screen lists what Stakes still need; for now only the Stake's right-click does.
+  Watch the outline's frame rate on the biggest buildings (it draws at most 3000 see-through blocks).

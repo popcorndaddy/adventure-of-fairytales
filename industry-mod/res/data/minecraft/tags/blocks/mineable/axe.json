@@ -5,6 +5,8 @@
     "aof_industry:water_wheel",
     "aof_industry:belt_post",
     "aof_industry:sifting_table",
-    "aof_industry:storage_bridge"
+    "aof_industry:storage_bridge",
+    "aof_industry:blueprint_table",
+    "aof_industry:builders_stake"
   ]
 }

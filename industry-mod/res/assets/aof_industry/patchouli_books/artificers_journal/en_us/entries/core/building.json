@@ -1,0 +1,17 @@
+{
+ "name": "Building from Blueprints",
+ "icon": "aof_industry:blueprint",
+ "category": "aof_industry:core",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "An awake $(item)Rune Core$() builds every $(item)Builder's Stake$() in its range, using the blocks in its storage.$(br2)Each block floats out from the crystal and lands in its place, bottom layer first, 4 blocks a second. The Dock's boats go out last, from boat items in storage."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "What it won't do",
+   "text": "It never breaks anything in the way, and it never makes a block from nothing. When it runs out of a block it skips those spots and carries on when more comes into storage.$(br2)A water block uses a water bucket and sends the empty bucket back. Farmland and paths are built from dirt."
+  }
+ ]
+}

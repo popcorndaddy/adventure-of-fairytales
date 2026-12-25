@@ -314,6 +314,27 @@ public final class Registry {
     public static final RegistryObject<Item> SCRYING_ORB = ITEMS.register("scrying_orb", () -> new com.aof.industry.runecore.ScryingOrbItem(
             new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
 
+    // ---- Ch 8 and 13: Blueprints (spec docs/superpowers/specs/2026-12-24-industry-blueprints.md) ----
+    public static final RegistryObject<Item> BLANK_BLUEPRINT = item("blank_blueprint");
+    public static final RegistryObject<Item> BLUEPRINT = ITEMS.register("blueprint", () -> new com.aof.industry.blueprint.BlueprintItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> BLUEPRINT_QUILL = ITEMS.register("blueprint_quill", () -> new com.aof.industry.blueprint.BlueprintQuillItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Block> BLUEPRINT_TABLE = block("blueprint_table", () -> new com.aof.industry.blueprint.BlueprintTableBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(2.5f).sound(SoundType.WOOD).noOcclusion().ignitedByLava()));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.blueprint.BlueprintTableBlockEntity>> BLUEPRINT_TABLE_BE = BLOCK_ENTITIES.register("blueprint_table",
+            () -> BlockEntityType.Builder.of(com.aof.industry.blueprint.BlueprintTableBlockEntity::new, BLUEPRINT_TABLE.get()).build(null));
+    public static final RegistryObject<MenuType<com.aof.industry.blueprint.BlueprintTableMenu>> BLUEPRINT_TABLE_MENU = MENUS.register("blueprint_table",
+            () -> IForgeMenuType.create(com.aof.industry.blueprint.BlueprintTableMenu::client));
+    /** No item of its own: a Blueprint used on the ground sets it. */
+    public static final RegistryObject<Block> BUILDERS_STAKE = BLOCKS.register("builders_stake", () -> new com.aof.industry.blueprint.BuildersStakeBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.5f).sound(SoundType.WOOD).noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+    public static final RegistryObject<BlockEntityType<com.aof.industry.blueprint.BuildersStakeBlockEntity>> BUILDERS_STAKE_BE = BLOCK_ENTITIES.register("builders_stake",
+            () -> BlockEntityType.Builder.of(com.aof.industry.blueprint.BuildersStakeBlockEntity::new, BUILDERS_STAKE.get()).build(null));
+    public static final DeferredRegister<com.mojang.serialization.Codec<? extends net.minecraftforge.common.loot.IGlobalLootModifier>> LOOT_MODIFIERS =
+            DeferredRegister.create(ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, Industry.MODID);
+    public static final RegistryObject<com.mojang.serialization.Codec<com.aof.industry.blueprint.FoundBlueprints>> FOUND_BLUEPRINTS =
+            LOOT_MODIFIERS.register("found_blueprints", com.aof.industry.blueprint.FoundBlueprints.CODEC);
+
     // ---- materials ----
     public static final RegistryObject<Item> RAW_EMBERSTONE = item("raw_emberstone");
     public static final RegistryObject<Item> RAW_MOONSILVER = item("raw_moonsilver");
@@ -378,10 +399,15 @@ public final class Registry {
             () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "vat_mixing")));
     public static final RegistryObject<RecipeSerializer<com.aof.industry.vat.VatRecipe>> VAT_MIXING_SERIALIZER = SERIALIZERS.register("vat_mixing", com.aof.industry.vat.VatRecipe.Serializer::new);
 
+    public static final RegistryObject<RecipeType<com.aof.industry.blueprint.BlueprintRecipe>> BLUEPRINT_TYPE = RECIPE_TYPES.register("blueprint",
+            () -> RecipeType.simple(new ResourceLocation(Industry.MODID, "blueprint")));
+    public static final RegistryObject<RecipeSerializer<com.aof.industry.blueprint.BlueprintRecipe>> BLUEPRINT_SERIALIZER =
+            SERIALIZERS.register("blueprint", com.aof.industry.blueprint.BlueprintRecipe.Serializer::new);
+
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.aof_industry"))
             .icon(() -> new ItemStack(MOONSILVER_INGOT.get()))
-            .displayItems((params, out) -> ITEMS.getEntries().forEach(e -> out.accept(e.get())))
+            .displayItems((params, out) -> ITEMS.getEntries().forEach(e -> { if (e != BLUEPRINT) out.accept(e.get()); }))   // a Blueprint needs a building on it
             .build());
 
     private static RegistryObject<Block> block(String name, Supplier<Block> sup) {
@@ -407,6 +433,7 @@ public final class Registry {
         TABS.register(bus);
         RECIPE_TYPES.register(bus);
         SERIALIZERS.register(bus);
+        LOOT_MODIFIERS.register(bus);
         SOUNDS.register(bus);
         PARTICLES.register(bus);
         FEATURES.register(bus);

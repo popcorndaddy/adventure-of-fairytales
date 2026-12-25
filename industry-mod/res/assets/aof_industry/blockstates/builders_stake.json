@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "aof_industry:block/builders_stake"
+    },
+    "facing=west": {
+      "model": "aof_industry:block/builders_stake",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "aof_industry:block/builders_stake",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "aof_industry:block/builders_stake",
+      "y": 270
+    }
+  }
+}

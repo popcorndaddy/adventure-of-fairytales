@@ -79,7 +79,12 @@ public final class MultiblockGhost {
         if (level == null || level.getBlockState(at).is(want.getBlock())) return;
         ghost(level, at, want, ps, at.getX() - origin.getX(), at.getY() - origin.getY(), at.getZ() - origin.getZ(), buf);
     }
-    private static void ghost(Level level, BlockPos at, BlockState want, PoseStack ps, double x, double y, double z, MultiBufferSource buf) {
+    /** One see-through block at (x, y, z) from where {@code ps} stands (the Blueprints' outlines use it); water and lava show as
+     *  tinted glass, since a liquid has no block model. */
+    public static void ghost(Level level, BlockPos at, BlockState want, PoseStack ps, double x, double y, double z, MultiBufferSource buf) {
+        if (want.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock)
+            want = (want.getFluidState().is(net.minecraft.world.level.material.Fluids.LAVA) ? net.minecraft.world.level.block.Blocks.ORANGE_STAINED_GLASS
+                    : net.minecraft.world.level.block.Blocks.LIGHT_BLUE_STAINED_GLASS).defaultBlockState();
         var blocks = Minecraft.getInstance().getBlockRenderer();
         boolean blocked = !level.getBlockState(at).canBeReplaced();                 // something else is in the way: red
         ps.pushPose(); ps.translate(x, y, z);

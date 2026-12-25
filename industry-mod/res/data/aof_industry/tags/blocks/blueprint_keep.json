@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:campfires",
+    "aof_industry:wisp_lantern"
+  ]
+}

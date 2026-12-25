@@ -1,7 +1,10 @@
 # Storage & Industry: Blueprints (spec, 24 Dec 2026)
 
-Status: PLAN APPROVED by the owner (24 Dec 03:26: "that is exactly what i wanted"); the list of ready-made blueprints and the
-art are waiting on previews. Brought back after the 19 Dec cut ("Create's schematics already do it"), because ours does what
+> **Status:** IMPLEMENTED 25 Dec (not compiled; Duet, `claude/project-thread-wiqmxr`, package `com.aof.industry.blueprint`).
+> PLAN APPROVED by the owner (24 Dec 03:26: "that is exactly what i wanted"); art and all 15 buildings approved 24-25 Dec
+> (owner, 25 Dec: "Don't send any more previews. Just fix it and move on").
+
+Brought back after the 19 Dec cut ("Create's schematics already do it"), because ours does what
 Create can't: **the Rune Core builds a Blueprint for you, from your own storage.**
 
 ## Owner's words
@@ -89,8 +92,10 @@ Chance about 4% per chest (config), added by a loot modifier, one Blueprint per 
 Ready-made Blueprints are written by hand, so they also hold what makes them work (farmland and water in the Farm Plot, water
 under the Dock); like captured ones they leave out beds, chests and decorations, but keep the spaces for them.
 
-Each ready-made Blueprint is a data file (`data/aof_industry/blueprints/<name>.json`: size, palette, layers), so pack makers can
-add their own; JEI lists them with their materials.
+Each ready-made Blueprint is a data file (`data/aof_industry/recipes/blueprints/<name>.json`, recipe type
+`aof_industry:blueprint`: size, palette, run-length cells, boats; written by `tools/industry_art/blueprints/export.py`, whose
+header gives the format), so pack makers can add their own. They are recipes only so they reach every client: the table's Write
+list and JEI's Blueprints category read them there.
 
 ## Config (`aof_industry-server.toml`, new `[blueprints]`)
 `largestBox` 32, `storageRange` 16, `coreBuildsPerSecond` 4, `foundChance` 0.04, `keepStorageBlocks` false, `coreBuilds` true.

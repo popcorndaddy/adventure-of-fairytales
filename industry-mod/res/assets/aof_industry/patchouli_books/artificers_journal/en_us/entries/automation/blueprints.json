@@ -1,0 +1,43 @@
+{
+ "name": "Blueprints",
+ "icon": "aof_industry:blueprint_table",
+ "category": "aof_industry:automation",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "aof_industry:blueprint_table",
+   "link_recipe": true,
+   "text": "A $(item)Blueprint$() holds a whole building: every block and where it goes. Write ready-made ones at the $(item)Blueprint Table$(), or draw your own builds with the $(item)Blueprint Quill$()."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Writing",
+   "text": "Put a $(item)Blank Blueprint$() in the table and choose a building from the list, then press Write.$(br2)With a Blueprint in the table, its building floats over it and the screen lists every material, with how many your storage nearby holds. Copy puts it on a Blank Blueprint from your inventory; Name renames it."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Ready-made buildings",
+   "text": "Eleven can be written: the Settler's Cottage, Family House, Storage Barn, Greenhouse, Artificer's Workshop, Watchtower, Blacksmith's Workshop, Mill House, Stone Bridge, Farm Plot and Dock.$(br2)Four are only found in chests: the Wizard's Tower, Great Hall, Castle Keep and Hilltop Chapel. Once you have one, the table can copy it."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Drawing your own",
+   "text": "Right-click a block with the $(item)Blueprint Quill$() for the first corner and another for the second. The box can be up to 32 blocks on each side. Then right-click a table holding a Blank Blueprint.$(br2)It keeps building blocks and lights. It leaves out beds, chests, machines and decorations. Sneak and right-click to clear the box."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Building",
+   "text": "Hold a Blueprint to see its building where you're looking. Sneak and right-click to turn it. Right-click the ground to set a $(item)Builder's Stake$() there.$(br2)The outline stays on every block still missing, red where something is in the way. Right-click the Stake to see what's left. Break it to get the Blueprint back."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:blank_blueprint",
+   "recipe2": "aof_industry:blueprint_quill"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "aof_industry:blueprint_table"
+  }
+ ]
+}

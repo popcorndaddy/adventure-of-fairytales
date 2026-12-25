@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "SCS",
+    "S S"
+  ],
+  "key": {
+    "B": {
+      "item": "aof_industry:blank_blueprint"
+    },
+    "C": {
+      "item": "minecraft:cartography_table"
+    },
+    "S": {
+      "item": "minecraft:stripped_dark_oak_log"
+    }
+  },
+  "result": {
+    "item": "aof_industry:blueprint_table"
+  }
+}

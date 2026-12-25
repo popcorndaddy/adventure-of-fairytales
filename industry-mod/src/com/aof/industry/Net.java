@@ -36,6 +36,8 @@ public final class Net {
         CHANNEL.registerMessage(14, Note.class, Note::write, Note::new, Note::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(15, QuarryIgnore.class, QuarryIgnore::write, QuarryIgnore::new, QuarryIgnore::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(16, BeltCut.class, BeltCut::write, BeltCut::new, BeltCut::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(17, BlueprintView.class, BlueprintView::write, BlueprintView::new, BlueprintView::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(18, BlueprintAct.class, BlueprintAct::write, BlueprintAct::new, BlueprintAct::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
     public static void toServer(Object m) { CHANNEL.sendToServer(m); }
     public static void to(ServerPlayer p, Object m) { CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), m); }
@@ -97,6 +99,28 @@ public final class Net {
         void write(FriendlyByteBuf b) { b.writeResourceLocation(recipe); }
         void handle(Supplier<NetworkEvent.Context> c) {
             c.get().enqueueWork(() -> { ServerPlayer p = c.get().getSender(); if (p != null && !p.isSpectator()) com.aof.industry.assembler.AssemblerSync.toggle(p, recipe); });
+            c.get().setPacketHandled(true);
+        }
+    }
+
+    /** Blueprint Table: the materials list and what your storage holds of each. */
+    public record BlueprintView(int menu, com.aof.industry.blueprint.BlueprintTableMenu.View view) {
+        BlueprintView(FriendlyByteBuf b) { this(b.readVarInt(), com.aof.industry.blueprint.BlueprintTableMenu.View.read(b)); }
+        void write(FriendlyByteBuf b) { b.writeVarInt(menu); view.write(b); }
+        void handle(Supplier<NetworkEvent.Context> c) {
+            c.get().enqueueWork(() -> net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.aof.industry.client.BlueprintTableScreen.view(menu, view)));
+            c.get().setPacketHandled(true);
+        }
+    }
+    /** Blueprint Table: Write (a ready-made Blueprint's id), Copy or Name (the new name). */
+    public record BlueprintAct(int menu, int what, String arg) {
+        BlueprintAct(FriendlyByteBuf b) { this(b.readVarInt(), b.readVarInt(), b.readUtf(256)); }
+        void write(FriendlyByteBuf b) { b.writeVarInt(menu); b.writeVarInt(what); b.writeUtf(arg, 256); }
+        void handle(Supplier<NetworkEvent.Context> c) {
+            c.get().enqueueWork(() -> {
+                ServerPlayer p = c.get().getSender();
+                if (p != null && !p.isSpectator() && p.containerMenu instanceof com.aof.industry.blueprint.BlueprintTableMenu m && m.containerId == menu && m.stillValid(p)) m.act(p, what, arg);
+            });
             c.get().setPacketHandled(true);
         }
     }

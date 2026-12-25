@@ -50,6 +50,9 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.DoubleValue RECLAIM_SHARE, RECLAIM_XP, RECLAIM_WORN;
     public static final ForgeConfigSpec.BooleanValue VAT_MIXING, VAT_COOKING, VAT_BREWING, VAT_DYEING, VAT_DROP_IN;
     public static final ForgeConfigSpec.IntValue VAT_TANK, VAT_BREW_TICKS, VAT_DYE_TICKS;
+    public static final ForgeConfigSpec.IntValue BLUEPRINT_LARGEST, BLUEPRINT_STORAGE_RANGE, BLUEPRINT_BUILDS_PER_SECOND;
+    public static final ForgeConfigSpec.DoubleValue BLUEPRINT_FOUND_CHANCE;
+    public static final ForgeConfigSpec.BooleanValue BLUEPRINT_KEEP_STORAGE, BLUEPRINT_CORE_BUILDS;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -222,6 +225,16 @@ public final class ServerConfig {
                 .defineInRange("strokes", 8, 1, 100);
         SIFT_FINDS = b.comment("Chance for each crushed ore brushed by hand to turn up a find (0.03 = 3%). A Sifter finds half as often, and never the very rare finds.")
                 .defineInRange("findChance", 0.03, 0.0, 1.0);
+        b.pop();
+        b.push("blueprints");
+        BLUEPRINT_LARGEST = b.comment("The longest side of a box the Blueprint Quill can draw, in blocks.").defineInRange("largestBox", 32, 4, 64);
+        BLUEPRINT_STORAGE_RANGE = b.comment("How far (in blocks, each way) the Blueprint Table counts your storage for its materials list. In a Rune Core's range it counts the Core's whole storage instead.")
+                .defineInRange("storageRange", 16, 1, 64);
+        BLUEPRINT_BUILDS_PER_SECOND = b.comment("Blocks an awake Rune Core sends out to a Builder's Stake each second.").defineInRange("coreBuildsPerSecond", 4, 1, 20);
+        BLUEPRINT_FOUND_CHANCE = b.comment("Chance for each chest that can hold one of the found-only Blueprints (Wizard's Tower, Great Hall, Castle Keep, Hilltop Chapel) to have one (0.04 = 4%).")
+                .defineInRange("foundChance", 0.04, 0.0, 1.0);
+        BLUEPRINT_KEEP_STORAGE = b.comment("Blueprints drawn with the Quill keep chests and barrels too (never what's in them).").define("keepStorageBlocks", false);
+        BLUEPRINT_CORE_BUILDS = b.comment("An awake Rune Core builds the Builder's Stakes in its range from its storage.").define("coreBuilds", true);
         b.pop();
         SPEC = b.build();
     }

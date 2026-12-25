@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "aof_industry:block/blueprint_table"
+    },
+    "facing=west": {
+      "model": "aof_industry:block/blueprint_table",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "aof_industry:block/blueprint_table",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "aof_industry:block/blueprint_table",
+      "y": 270
+    }
+  }
+}

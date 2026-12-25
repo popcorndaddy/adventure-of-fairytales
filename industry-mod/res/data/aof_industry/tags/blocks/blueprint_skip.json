@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:flower_pots",
+    "#minecraft:wool_carpets",
+    "minecraft:moss_carpet",
+    "#minecraft:candle_cakes",
+    "minecraft:cake",
+    "minecraft:bamboo",
+    "minecraft:cactus",
+    "minecraft:scaffolding",
+    "minecraft:snow",
+    "minecraft:sea_pickle",
+    "#minecraft:cave_vines",
+    "minecraft:glow_lichen",
+    "minecraft:turtle_egg",
+    "minecraft:sniffer_egg",
+    "minecraft:frogspawn",
+    "minecraft:pointed_dripstone",
+    "minecraft:big_dripleaf",
+    "minecraft:big_dripleaf_stem",
+    "#minecraft:beds",
+    "#minecraft:banners"
+  ]
+}
