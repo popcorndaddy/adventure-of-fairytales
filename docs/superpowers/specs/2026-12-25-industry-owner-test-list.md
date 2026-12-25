@@ -4,6 +4,8 @@
 > "Go through this list and fix this one thing at a time. DO NOT touch the ones with a yellow check next to it, only the
 > unchecked ones." Checked items are left alone. Each line gets DONE (commit) when fixed.
 
+DONE: 1 (1990b951), 2 (aba9b346), 3 (6fd308a5), 4 (the cursor ran ahead of the pickaxes at work, so a stop dropped their blocks; it now goes back to the earliest unfinished one, and waits for an unloaded chunk instead of passing its blocks).
+
 Storage and Industry, unchecked, in the note's order:
 1. Resonance Attuner: a visible glass container that shows it can and should be filled with Raw Resonance, filling up as it does.
 2. Resonance going into Cells should flow like the other streams (crystals to the Extractor).
@@ -28,5 +30,4 @@ Storage and Industry, unchecked, in the note's order:
 
 Outside this mod (after the list):
 - A "Rift Blade" that opens a rift portal you walk into to go straight home (an idea; design first).
-- Books: "...automatically brings you to their book so it simplifies and declutters it up a LOT. And keeps the base of it for
-  storytelling and stuff, and adds a notes section you can put notes in" (start of the line cut off; asked).
+- (The books note is checked: left alone, owner 25 Dec.)

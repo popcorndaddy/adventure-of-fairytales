@@ -80,6 +80,12 @@ public final class QuarryRules {
         if (j < length) return new int[]{i, j + 1, k};
         return first(k + 1, width);
     }
+    /** Where a cell comes in the digging order (layer by layer, row by row, each row the way {@link #next} runs it), so a stopped
+     *  Quarry can go back to the earliest block a pickaxe hadn't finished (owner, 25 Dec: it skipped blocks in rows). */
+    public static long order(int i, int j, int k, int width, int length) {
+        boolean forward = (j % 2 == 1) == (k % 2 == 0);
+        return ((long) k * length + (j - 1)) * width + (forward ? i - 1 : width - i);
+    }
     /** The first block of a layer. */
     public static int[] first(int k, int width) { return new int[]{k % 2 == 0 ? 1 : width, 1, k}; }
 

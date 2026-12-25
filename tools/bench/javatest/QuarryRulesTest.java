@@ -42,6 +42,13 @@ public class QuarryRulesTest {
         check("the next level from scratch is 7 points", TankRules.toNextLevel(0, 0) == 7 && TankRules.toNextLevel(0, 0.5f) == 4);
         check("1,395 points are 30 levels", TankRules.levelsIn(1395) == 30 && TankRules.levelsIn(1394) == 29);
         check("a bucket is 50 points", 1000 / TankRules.MB_PER_POINT == 50);
+        // the digging order counts up by one along next(), through every layer, so a stopped Quarry can go back to its earliest
+        // unfinished block (owner, 25 Dec: it skipped blocks in rows)
+        for (int[] wl : new int[][]{{5, 4}, {4, 5}, {1, 3}, {3, 1}}) {
+            int ww = wl[0], ll = wl[1]; int[] cc = QuarryRules.first(0, ww); boolean ok = QuarryRules.order(cc[0], cc[1], cc[2], ww, ll) == 0;
+            for (long m = 1; m < (long) ww * ll * 3; m++) { cc = QuarryRules.next(cc[0], cc[1], cc[2], ww, ll); ok &= QuarryRules.order(cc[0], cc[1], cc[2], ww, ll) == m; }
+            check("digging order " + ww + "x" + ll + " counts up along next()", ok);
+        }
         System.out.println(pass + " passed, " + fail + " failed");
         if (fail > 0) System.exit(1);
     }

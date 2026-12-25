@@ -59,7 +59,8 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
      *  ({@code #forge:stone}) or a mod ({@code @create}). */
     public static final List<String> DEFAULT_IGNORE = List.of("#forge:cobblestone", "#forge:stone", "#minecraft:dirt", "minecraft:tuff");
     public static final int MOST_IGNORED = 32;
-    public record Pick(BlockPos target, long start, int strikes) {}
+    /** A pickaxe at work on {@code target}, the cell (i, j, k) of the area. */
+    public record Pick(BlockPos target, long start, int strikes, int i, int j, int k) {}
     public record Flight(ItemStack stack, Vec3 from, Vec3 to, long start, boolean toCore) {
         public long lands() { return start + (long) com.aof.industry.anim.TransitMotion.duration(from.distanceTo(to)); }
     }
@@ -186,8 +187,18 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
     }
     void stop() {
         running = false; for (Pick p : picks) level.destroyBlockProgress(crackId(p), p.target(), -1);
-        picks.clear(); lights(false); refresh(); changed();
+        rewind(); picks.clear(); lights(false); refresh(); changed();
         level.playSound(null, worldPosition, SoundEvents.PISTON_CONTRACT, SoundSource.BLOCKS, 0.6f, 0.7f);
+    }
+    /** Back to the earliest block a pickaxe was still on, so stopping (or running out of room or a pickaxe) never leaves blocks
+     *  behind: the cursor runs ahead of the pickaxes at work (owner, 25 Dec: "it will skip blocks in rows and keep moving forward"). */
+    private void rewind() {
+        Pick first = null;
+        for (Pick p : picks)
+            if (first == null || QuarryRules.order(p.i(), p.j(), p.k(), width, length) < QuarryRules.order(first.i(), first.j(), first.k(), width, length)) first = p;
+        if (first != null && QuarryRules.order(first.i(), first.j(), first.k(), width, length) < QuarryRules.order(ci, cj, ck, width, length)) {
+            ci = first.i(); cj = first.j(); ck = first.k();
+        }
     }
     private int crackId(Pick p) { return (worldPosition.hashCode() * 31 + p.target().hashCode()) & 0x7FFFFFFF; }
     private void lights(boolean on) {
@@ -264,12 +275,13 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         while (picks.size() < want && looks < 256) {
             if (ck >= total) { if (picks.isEmpty()) { status = Status.DONE; running = false; lights(false); changed(); } break; }
             BlockPos b = pos(ar.block(ci, cj, ck)); looks++;
-            int strikes = level.isLoaded(b) && level.isInWorldBounds(b) ? strikes(level.getBlockState(b), b, pick) : -1;
+            if (level.isInWorldBounds(b) && !level.isLoaded(b)) break;              // wait for the chunk rather than pass its blocks by
+            int strikes = level.isInWorldBounds(b) ? strikes(level.getBlockState(b), b, pick) : -1;
             if (strikes > 0) {
                 long cost = QuarryRules.cost(ServerConfig.QUARRY_RESONANCE.get(), count(Registry.EFFICIENCY_UPGRADE.get()));
                 if (!power(cost)) { status = Status.NO_POWER; break; }       // the cursor stays, so this block is tried again
                 status = Status.DIGGING;
-                picks.add(new Pick(b, now, strikes)); any = true;
+                picks.add(new Pick(b, now, strikes, ci, cj, ck)); any = true;
             }
             int[] n = QuarryRules.next(ci, cj, ck, width, length); ci = n[0]; cj = n[1]; ck = n[2];
         }
@@ -425,7 +437,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
     }
     private void motion(CompoundTag t) {
         ListTag ps = new ListTag();
-        for (Pick p : picks) { CompoundTag c = new CompoundTag(); c.putLong("At", p.target().asLong()); c.putLong("Start", p.start()); c.putInt("Strikes", p.strikes()); ps.add(c); }
+        for (Pick p : picks) { CompoundTag c = new CompoundTag(); c.putLong("At", p.target().asLong()); c.putLong("Start", p.start()); c.putInt("Strikes", p.strikes()); c.putIntArray("Cell", new int[]{p.i(), p.j(), p.k()}); ps.add(c); }
         t.put("Picks", ps);
         ListTag fs = new ListTag();
         for (Flight f : flights) {
@@ -449,7 +461,8 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         xp = t.getFloat("Xp"); starter = t.hasUUID("Starter") ? t.getUUID("Starter") : null; mined = t.getInt("Mined");
         if (t.contains("Status")) try { status = Status.valueOf(t.getString("Status")); } catch (IllegalArgumentException ignored) {}
         picks.clear();
-        for (Tag x : t.getList("Picks", Tag.TAG_COMPOUND)) { CompoundTag c = (CompoundTag) x; picks.add(new Pick(BlockPos.of(c.getLong("At")), c.getLong("Start"), c.getInt("Strikes"))); }
+        for (Tag x : t.getList("Picks", Tag.TAG_COMPOUND)) { CompoundTag c = (CompoundTag) x; int[] cell = c.getIntArray("Cell"); if (cell.length != 3) cell = new int[]{ci, cj, ck};
+            picks.add(new Pick(BlockPos.of(c.getLong("At")), c.getLong("Start"), c.getInt("Strikes"), cell[0], cell[1], cell[2])); }
         flights.clear();
         for (Tag x : t.getList("Flights", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) x;
