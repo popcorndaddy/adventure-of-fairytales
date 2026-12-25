@@ -6,7 +6,7 @@ Fronts face north (z = 0), so the preview, seen from the north-east, shows the f
 Every building: a door you can use, windows, a roof that keeps rain out, lit inside so nothing spawns, and room for its job.
 Interiors keep only building blocks and lights; beds, chests and decorations are left for the player.
 """
-from build import B, st, ridge, window, planter, eaves, chimney, lamp_post, gable_trim, gable_frame
+from build import B, st, ridge, hip, ladder, window, planter, eaves, chimney, lamp_post, gable_trim, gable_frame
 
 STONE = [('minecraft:cobblestone', 5), ('minecraft:mossy_cobblestone', 2), ('minecraft:andesite', 2), ('minecraft:stone', 1)]
 BRICKS = [('minecraft:stone_bricks', 6), ('minecraft:mossy_stone_bricks', 2), ('minecraft:cracked_stone_bricks', 1)]
@@ -317,7 +317,192 @@ def greenhouse():
     return b
 
 
-BUILDINGS = {'settlers_cottage': cottage, 'family_house': family_house, 'storage_barn': storage_barn, 'greenhouse': greenhouse}
+WORK = [('minecraft:stone_bricks', 5), ('minecraft:andesite', 2), ('minecraft:cracked_stone_bricks', 1), ('minecraft:mossy_stone_bricks', 1)]
+PAVING = [('minecraft:stone_bricks', 3), ('minecraft:polished_andesite', 2), ('minecraft:cracked_stone_bricks', 1)]
+
+def bracket_lantern(b, x, y, z, face, fence='spruce_fence'):
+    """A lantern on a fence bracket sticking out of a wall: the fence at (x, y + 1) beside the wall, the lantern under it."""
+    from build import OUT
+    ox, oz = OUT[face]
+    b.put(x + ox, y + 1, z + oz, st(fence)); b.put(x + ox, y, z + oz, st('lantern', hanging='true'))
+
+
+def workshop():
+    """Artificer's Workshop, 14 x 11: one tall open workroom with room for the first machines (belts, the Water Wheel's
+    drive, the Assembler), wide double doors, stone walls under half-timbered gables, a deepslate tile roof that won't
+    catch fire, tie beams with lanterns, and a forge chimney on the east gable."""
+    b = B(seed=21); X, Z = 13, 10; W = 'spruce'
+    b.fill(0, 0, 0, X, 0, Z, STONE); b.fill(1, 0, 1, X - 1, 0, Z - 1, PAVING)
+    b.box(0, 1, 0, X, 5, Z, WORK)
+    posts(b, (0, 4, 9, X), (0, Z), 1, 5, 'stripped_spruce'); posts(b, (0, X), (5,), 1, 5, 'stripped_spruce')
+    plates(b, 0, X, 0, Z, 6, 'dark_oak')
+    # double doors under a beam, a lantern either side
+    door(b, 6, 1, 0, W, 'south', 'left'); door(b, 7, 1, 0, W, 'south', 'right')
+    b.fill(5, 3, 0, 8, 3, 0, LOGX('dark_oak'))
+    # a timber canopy over the doors on two posts, lanterns hanging from its beam
+    b.fill(4, 0, -3, 9, 0, -1, PAVING)
+    for x in range(5, 9): b.put(x, 0, -4, st('stone_brick_stairs', facing='south'))   # a step up to the doors
+    for x in (5, 8): b.put(x, 1, -3, st('cobblestone_wall')); b.fill(x, 2, -3, x, 3, -3, LOGY('stripped_spruce'))
+    b.fill(5, 4, -3, 8, 4, -3, LOGX('stripped_spruce'))
+    for z in range(-4, 0):                     # a solid little gable roof: stairs on top, boards under them
+        for x, y, f in ((4, 4, 'east'), (9, 4, 'west'), (5, 5, 'east'), (8, 5, 'west'), (6, 6, 'east'), (7, 6, 'west')):
+            b.put(x, y, z, st('deepslate_tile_stairs', facing=f))
+        b.fill(5, 4, z, 8, 4, z, 'minecraft:spruce_planks'); b.fill(6, 5, z, 7, 5, z, 'minecraft:spruce_planks')
+    b.fill(5, 4, -3, 8, 4, -3, LOGX('stripped_spruce'))
+    for x in (6, 7): b.put(x, 3, -3, st('lantern', hanging='true'))
+    # windows: two on the front, three on the back, two on each gable end (the east ones either side of the chimney)
+    for x in (2, 10): window(b, x, 2, 0, 'north', W, w=2, h=3)
+    for x in (2, 6, 10): window(b, x, 2, Z, 'south', W, w=2, h=3)
+    for z in (1, Z - 2): window(b, 0, 2, z, 'west', W, w=2, h=3); window(b, X, 2, z, 'east', W, w=2, h=3)
+    # tie beams across the workroom, lanterns hanging from them
+    for x in (4, 9):
+        b.fill(x, 6, 1, x, 6, Z - 1, LOGZ('dark_oak'))
+        for z in (3, Z - 3): b.put(x, 5, z, st('lantern', hanging='true'))
+    # roof: deepslate tiles, spruce eaves, half-timbered gables with a window either side of the king post
+    top = b.gable(0, X, 0, Z, 7, 'deepslate_tile_stairs', 'deepslate_tile_slab', along='x', over=1, gable_fill='minecraft:spruce_planks')
+    eaves(b, 0, X, 0, Z, 7, 'spruce_stairs', along='x', over=1)
+    gable_trim(b, 0, X, 0, Z, 7, 'deepslate_tile_stairs', along='x', over=1)
+    for x in (0, X): gable_frame(b, 'x', x, 0, Z, 7, top, PLASTER, 'stripped_spruce', window=False)
+    chimney(b, X, Z // 2, 'east', ridge(b) + 1, WORK, base=STONE)
+    b.finish()
+    return b
+
+
+def watchtower():
+    """Watchtower, 7 x 7 (9 x 9 at the top), three floors: a stone tower with a sloped plinth, ladders up through each floor,
+    narrow windows on every side, a timber lookout that overhangs on carved brackets, a pyramid roof, and a lantern on a
+    post at the very top that can be seen from far off."""
+    b = B(seed=31); X = Z = 6; W = 'dark_oak'
+    b.fill(-1, 0, -1, X + 1, 0, Z + 1, STONE)
+    b.fill(1, 0, 1, X - 1, 0, Z - 1, 'minecraft:cobblestone')
+    for y in range(1, 15): b.box(0, y, 0, X, y, Z, STONE)
+    for x in (0, X):                                                    # stone brick corners and floor bands
+        for z in (0, Z): b.fill(x, 1, z, x, 14, z, 'minecraft:stone_bricks')
+    for y in (5, 10): b.box(0, y, 0, X, y, Z, 'minecraft:stone_bricks')
+    for x in range(-1, X + 2):                                          # a sloped stone skirt round the foot
+        b.put(x, 1, -1, st('stone_brick_stairs', facing='south')); b.put(x, 1, Z + 1, st('stone_brick_stairs', facing='north'))
+    for z in range(0, Z + 1):
+        b.put(-1, 1, z, st('stone_brick_stairs', facing='east')); b.put(X + 1, 1, z, st('stone_brick_stairs', facing='west'))
+    # door, with the skirt stepped down in front of it
+    door(b, 3, 1, 0, 'spruce', 'south'); b.put(3, 1, -1, 'minecraft:air'); b.put(3, 0, -2, st('stone_brick_stairs', facing='south'))
+    b.put(3, 3, 0, 'minecraft:stone_bricks')
+    # floors with a hole for the ladder, which runs up the back corner
+    for y in (5, 10): b.fill(1, y, 1, X - 1, y, Z - 1, 'minecraft:spruce_planks'); b.put(X - 1, y, Z - 1, 'minecraft:air')
+    ladder(b, X - 1, Z - 1, 1, 15, 'north')
+    # narrow windows: every side on the two upper floors, the sides and back on the ground floor
+    for y in (2, 7, 12):
+        for (x, z, f) in ((3, Z, 'south'), (0, 3, 'west'), (X, 3, 'east')) + (((3, 0, 'north'),) if y > 2 else ()):
+            window(b, x, y, z, f, W, shutters=False)
+    # the lookout: a 9 x 9 floor on brackets, posts, a rail and a pyramid roof
+    b.fill(-1, 15, -1, X + 1, 15, Z + 1, 'minecraft:spruce_planks'); b.put(X - 1, 15, Z - 1, 'minecraft:air')
+    eaves(b, -1 + 1, X + 1 - 1, -1 + 1, Z + 1 - 1, 15, 'dark_oak_stairs', along='x', over=1)
+    eaves(b, -1 + 1, X + 1 - 1, -1 + 1, Z + 1 - 1, 15, 'dark_oak_stairs', along='z', over=1)
+    for x in (-1, 3, X + 1):
+        for z in (-1, 3, Z + 1):
+            if (x, z) != (3, 3): b.fill(x, 16, z, x, 18, z, LOGY('stripped_dark_oak'))
+    for x in range(-1, X + 2):
+        for z in (-1, Z + 1):
+            if (x, 16, z) not in b.b: b.put(x, 16, z, st('dark_oak_fence'))
+    for z in range(0, Z + 1):
+        for x in (-1, X + 1):
+            if (x, 16, z) not in b.b: b.put(x, 16, z, st('dark_oak_fence'))
+    b.box(-1, 19, -1, X + 1, 19, Z + 1, LOGX('dark_oak'))
+    for z in range(0, Z + 1): b.put(-1, 19, z, LOGZ('dark_oak')); b.put(X + 1, 19, z, LOGZ('dark_oak'))
+    b.fill(0, 19, 0, X, 19, Z, 'minecraft:spruce_planks')
+    apex = hip(b, -2, X + 2, -2, Z + 2, 19, 'dark_oak_stairs', 'minecraft:dark_oak_planks', under='minecraft:dark_oak_planks')
+    b.put(3, apex + 1, 3, st('dark_oak_fence')); b.put(3, apex + 2, 3, st('lantern'))
+    # light on every floor
+    for y in (4, 9, 14, 18): b.put(2, y, 2, st('lantern', hanging='true'))
+    b.finish()
+    return b
+
+
+def blacksmiths_workshop():
+    """Blacksmith's Workshop, 11 x 9: an open front under the roof so the heat can get out, the forge on the back wall with its own
+    chimney and a stone hood, room for an anvil and a grindstone, a stone quenching trough outside, and a store window
+    either side of the chimney."""
+    b = B(seed=41); X, Z = 10, 8; W = 'spruce'
+    b.fill(0, 0, 0, X, 0, Z, STONE); b.fill(1, 0, 1, X - 1, 0, Z - 1, PAVING)
+    for y in range(1, 5):                                               # back and sides of stone, the front open
+        b.fill(0, y, 1, 0, y, Z, WORK); b.fill(X, y, 1, X, y, Z, WORK); b.fill(1, y, Z, X - 1, y, Z, WORK)
+    posts(b, (0, 3, 7, X), (0,), 1, 4, 'stripped_spruce'); posts(b, (0, X), (Z,), 1, 4, 'stripped_spruce')
+    for x in (1, 2, 8, 9): b.put(x, 1, 0, WORK)                         # a low wall each side of the way in
+    for x in (1, 2, 8, 9): b.put(x, 2, 0, st('spruce_slab', type='bottom'))
+    for x in (4, 5, 6): b.put(x, 0, -1, st('stone_brick_stairs', facing='south'))   # a step up into the open front
+    plates(b, 0, X, 0, Z, 5, 'dark_oak')
+    for x in (3, 7): b.fill(x, 5, 1, x, 5, Z - 1, LOGZ('dark_oak'))     # tie beams
+    # the forge: a fireplace in the back wall (the chimney makes it), stone cheeks and a hood of upside-down stairs
+    for x in (4, 6): b.fill(x, 1, Z - 1, x, 2, Z - 1, WORK)
+    for x in (4, 5, 6): b.put(x, 3, Z - 1, st('stone_brick_stairs', facing='south', half='top'))
+    # windows on the sides and either side of the chimney
+    for x in (0, X): window(b, x, 2, Z // 2, 'west' if x == 0 else 'east', W)
+    for x in (2, X - 2): window(b, x, 2, Z, 'south', W)
+    # quenching trough outside the east wall: 2 x 2 water, so it fills itself again when a bucket is taken
+    b.fill(X + 1, 0, 1, X + 4, 0, 4, STONE)
+    b.box(X + 1, 1, 1, X + 4, 1, 4, 'minecraft:stone_bricks'); b.fill(X + 2, 1, 2, X + 3, 1, 3, 'minecraft:water')
+    # roof: spruce with dark oak trim, deep over the open front
+    top = b.gable(0, X, 0, Z, 6, 'spruce_stairs', 'spruce_slab', along='x', over=1, gable_fill='minecraft:spruce_planks')
+    eaves(b, 0, X, 0, Z, 6, 'dark_oak_stairs', along='x', over=1)
+    gable_trim(b, 0, X, 0, Z, 6, 'spruce_stairs', along='x', over=1)
+    for x in (0, X): gable_frame(b, 'x', x, 0, Z, 6, top, PLASTER, 'stripped_spruce', window=False)
+    chimney(b, Z, X // 2, 'south', ridge(b) + 1, WORK, base=STONE)
+    # light: under the tie beams and over the way in
+    for x in (3, 7): b.put(x, 4, 3, st('lantern', hanging='true')); b.put(x, 4, Z - 2, st('lantern', hanging='true'))
+    b.put(5, 4, 0, st('lantern', hanging='true'))
+    b.finish()
+    return b
+
+
+def mill_house():
+    """Mill House, 11 x 13, two floors: a stone ground floor for the millstones and a half-timbered upper floor for the
+    sacks, a ladder between them, and a stone mill race along the east wall. The race is fed by one water source at its
+    upper end, so the water runs past the Water Wheel's spot; two stone piers mark the spot and the axle comes through
+    the wall between them."""
+    b = B(seed=51); X, Z = 10, 12; W = 'spruce'
+    b.fill(0, 0, 0, X, 0, Z, STONE); b.fill(1, 0, 1, X - 1, 0, Z - 1, 'minecraft:spruce_planks')
+    b.box(0, 1, 0, X, 4, Z, WORK)
+    posts(b, (0, X), (0, Z), 1, 4, 'stripped_spruce')
+    plates(b, 0, X, 0, Z, 5, 'dark_oak')
+    b.fill(1, 5, 1, X - 1, 5, Z - 1, 'minecraft:spruce_planks'); b.put(1, 5, Z - 1, 'minecraft:air')
+    ladder(b, 1, Z - 1, 1, 5, 'north')
+    b.box(0, 6, 0, X, 8, Z, PLASTER)                                    # upper floor: plaster in a spruce frame
+    posts(b, (0, 5, X), (0, Z), 6, 8, W); posts(b, (0, X), (4, 8), 6, 8, W)
+    b.box(0, 9, 0, X, 9, Z, LOGX('dark_oak'))
+    for z in range(1, Z): b.put(0, 9, z, LOGZ('dark_oak')); b.put(X, 9, z, LOGZ('dark_oak'))
+    # front door with lanterns either side, windows on both floors
+    door(b, 5, 1, 0, W, 'south'); b.put(5, 0, -1, st('stone_brick_stairs', facing='south'))
+    for x in (4, 6): bracket_lantern(b, x, 3, 0, 'north')
+    for x in (2, X - 2): window(b, x, 2, 0, 'north', W); window(b, x, 2, Z, 'south', W)
+    for x in (2, 7): window(b, x, 7, 0, 'north', W, w=2, h=1); window(b, x, 7, Z, 'south', W, w=2, h=1)
+    for z in (2, Z - 2): window(b, 0, 2, z, 'west', W); window(b, 0, 7, z, 'west', W, h=1); window(b, X, 7, z, 'east', W, h=1)
+    # roof along z, the gables facing front and back
+    top = b.gable(0, X, 0, Z, 10, 'dark_oak_stairs', 'dark_oak_slab', along='z', over=1, gable_fill='minecraft:spruce_planks')
+    eaves(b, 0, X, 0, Z, 10, 'spruce_stairs', along='z', over=1)
+    gable_trim(b, 0, X, 0, Z, 10, 'dark_oak_stairs', along='z', over=1)
+    for z in (0, Z): gable_frame(b, 'z', z, 0, X, 10, top, PLASTER, 'stripped_dark_oak', window=False)
+    # the mill race: a stone channel along the east wall, its bed one below the floor, one source at the upper (south) end
+    R = X + 1
+    b.fill(R, -1, 2, R + 1, -1, Z, STONE)
+    for z in range(2, Z + 1): b.put(R + 1, 0, z, 'minecraft:stone_bricks')
+    b.put(R, 0, 2, 'minecraft:stone_bricks'); b.put(R, 0, Z, 'minecraft:stone_bricks')
+    b.put(R, 0, Z - 1, 'minecraft:water')
+    for i, z in enumerate(range(Z - 2, 2, -1)):                          # what the game makes of it: running water
+        if i < 7: b.put(R, 0, z, f'minecraft:water[level={i + 1}]')
+    for z in range(3, Z - 1):
+        if (R, 0, z) not in b.b: b.put(R, 0, z, 'minecraft:air')
+    # the Water Wheel's spot, marked by two piers, with its axle coming through the wall
+    wz = 6                                     # the wheel sits on the water at (R, 1, wz), its axle through the wall
+    for z in (wz - 1, wz + 1): b.fill(R + 1, 1, z, R + 1, 2, z, st('stone_brick_wall'))
+    b.put(X, 1, wz, st('stripped_oak_log', axis='x'))
+    # light on both floors
+    for (x, z) in ((3, 3), (7, 3), (3, Z - 3), (7, Z - 3)): b.put(x, 4, z, st('lantern', hanging='true'))
+    for (x, z) in ((3, 6), (7, 6)): b.put(x, 6, z, st('lantern'))
+    b.finish()
+    return b
+
+
+BUILDINGS = {'settlers_cottage': cottage, 'family_house': family_house, 'storage_barn': storage_barn, 'greenhouse': greenhouse,
+             'artificers_workshop': workshop, 'watchtower': watchtower, 'blacksmiths_workshop': blacksmiths_workshop, 'mill_house': mill_house}
 
 def preview(name, b, out):
     """Two views (front-east and back-west), each as large as fits, with the size and the main materials."""

@@ -250,3 +250,32 @@ def chimney(b, wall, c, out, top, mix, base=None):
 def ridge(b):
     """The height of the highest roof block (stairs or slab), for a chimney to clear by one."""
     return max(y for (x, y, z), s in b.b.items() if s and ('_stairs' in s or '_slab' in s))
+
+
+def hip(b, x0, x1, z0, z1, y, stairs, cap, under=None):
+    """A hipped (pyramid) roof over x0..x1, z0..z1 (already including any overhang), eaves at height y: each layer a ring of
+    stairs one block in from the one below, all facing up the slope, corners worked out by finish(). cap tops it off."""
+    k = 0
+    while x0 + k <= x1 - k and z0 + k <= z1 - k:
+        a0, a1, c0, c1, yy = x0 + k, x1 - k, z0 + k, z1 - k, y + k
+        if k and under:                                # boards under each ring, so the roof is solid like a player's
+            for x in range(a0, a1 + 1):
+                for z in range(c0, c1 + 1):
+                    if (x in (a0, a1) or z in (c0, c1)) and b.get(x, yy - 1, z) in (None, 'minecraft:air'): b.put(x, yy - 1, z, under)
+        if a0 == a1 and c0 == c1:
+            b.put(a0, yy, c0, cap); return yy
+        if a0 == a1 or c0 == c1:                       # a short ridge on an oblong roof
+            for x in range(a0, a1 + 1):
+                for z in range(c0, c1 + 1): b.put(x, yy, z, cap)
+            return yy
+        for x in range(a0, a1 + 1):
+            b.put(x, yy, c0, st(stairs, facing='south')); b.put(x, yy, c1, st(stairs, facing='north'))
+        for z in range(c0 + 1, c1):
+            b.put(a0, yy, z, st(stairs, facing='east')); b.put(a1, yy, z, st(stairs, facing='west'))
+        k += 1
+    return y + k
+
+
+def ladder(b, x, z, y0, y1, facing):
+    """A ladder from y0 to y1 on the wall behind it ('facing' is the way it faces, out from that wall)."""
+    for y in range(y0, y1 + 1): b.put(x, y, z, st('ladder', facing=facing))

@@ -51,8 +51,11 @@ Create can't: **the Rune Core builds a Blueprint for you, from your own storage.
 Owner, 24 Dec 03:27: "they dont have to be enormous structures, but they needs to be actual structures that work and are decent,
 i mean people will be sending real material on them so they should at least do their job." So each one is modest (most fit in
 about 11 x 11 and none past 21 across), and each must work: a door you can walk through, windows, a roof that keeps rain out,
-lit inside so nothing spawns, floors and stairs you can use, and room for what it's named for (the Smithy's forge corner, the
+lit inside so nothing spawns, floors and stairs you can use, and room for what it's named for (the Blacksmith's Workshop's forge corner, the
 Barn's chests, the Mill House's wheel spot). Each building's size and material cost goes in its preview.
+Owner, 25 Dec: every block must be placeable the way a player places it, nothing floating or unattached, full chimneys tied
+into the roof, matching windows, no doors to nowhere, lanterns for light, and a stair step up to every entrance.
+tools/industry_art/blueprints/check.py checks all of this and every building must pass it before a preview goes out.
 Owner, 24 Dec 03:36: "these should actually looks nice, use more than one or two blocks per building color, make some beautiful
 structures that have color and texture and depth, look up a bunch of our mods structures for heavy referencing." So each is
 designed from the pack's structure mods first (studied side by side), with a full palette: stone mixes, timber frames, trims,
@@ -67,7 +70,7 @@ Crafted at the table (Write) from a Blank Blueprint, from Chapter 8:
 3. **Artificer's Workshop** (stone and timber, room for the Ch 1-6 machines)
 4. **Storage Barn** (spruce barn with a loft)
 5. **Watchtower** (stone, three floors, lantern on top)
-6. **Smithy** (open forge front, chimney)
+6. **Blacksmith's Workshop** (open forge front, chimney, a 2 x 2 water trough that refills itself; Colten renamed it from Smithy, 25 Dec)
 7. **Mill House** (waterside, with the Water Wheel's spot marked)
 8. **Stone Bridge** (one arch, 12 long)
 9. **Greenhouse** (glass, for bees and plants: room for hives and flower beds)

@@ -5,8 +5,10 @@
     something, water stays put instead of spilling);
   - attached: open trapdoors (shutters, window boxes) lie against a solid block, nothing floats: every block joins the
     ground through other blocks;
-  - usable: every door has standing room on both sides, so it leads somewhere;
+  - usable: every door has standing room on both sides, so it leads somewhere, and every outside door has a stair or
+    slab step up to it, so nobody has to jump;
   - lighting: lanterns only (no torches), so the light is the same everywhere.
+Water with a level above 0 is flowing water the game makes by itself from a source; it is drawn in previews only.
 
 python3 check.py [name ...]   prints each problem with its position; no output after the name means it passes.
 """
@@ -79,7 +81,7 @@ def check(b):
                     out.append(f'usable: {here} opens onto a drop on its {"front" if side == 1 else "back"}')
         if short in ('sand', 'red_sand', 'gravel') or short.endswith('concrete_powder'):
             if empty(g(x, y - 1, z)): out.append(f'placeable: {here} would fall')
-        if short == 'water':
+        if short == 'water' and p.get('level', '0') == '0':
             for d in ('north', 'south', 'east', 'west', 'down'):
                 dx, dy, dz = DIRS[d]
                 if empty(g(x + dx, y + dy, z + dz)): out.append(f'placeable: {here} spills {d}')
@@ -88,6 +90,25 @@ def check(b):
             nb = g(x + dx, y, z + dz)
             if empty(nb) or not (face_full(nb, p['facing']) or 'rooted_dirt' in nb or 'trapdoor' in nb):
                 out.append(f'attached: {here} (open, facing {p["facing"]}) is not against a solid block')
+    # entrances: from every outside door, walk out over the raised floor; the first block that isn't a full block must be
+    # a stair or a bottom slab, so you step up instead of jumping (the ground is one below the building's floor)
+    for (x, y, z), s in cells.items():
+        n, p = parse(s)
+        if not (n.endswith('_door') and p.get('half') == 'lower'): continue
+        dx, _, dz = DIRS[p['facing']]
+        for side in (1, -1):
+            cx, cz, ok = x, z, None
+            for step in range(1, 9):
+                cx, cz = x + dx * side * step, z + dz * side * step
+                if not empty(g(cx, y, cz)): ok = 'inside'; break        # met a wall: an inside door
+                under = g(cx, y - 1, cz)
+                if face_full(under, 'up'): continue
+                un, up_ = parse(under) if not empty(under) else ('', {})
+                if un.endswith('_stairs') or (un.endswith('_slab') and up_.get('type', 'bottom') == 'bottom'): ok = 'step'
+                else: ok = 'jump'
+                break
+            if ok == 'jump':
+                out.append(f'entrance: {parse(s)[0][10:]} at {x},{y},{z} needs a stair step at {cx},{y - 1},{cz}')
     # floating: everything must reach the ground (lowest layer) through touching blocks
     y0 = min(y for _, y, _ in cells)
     seen = {k for k in cells if k[1] == y0}; todo = list(seen)

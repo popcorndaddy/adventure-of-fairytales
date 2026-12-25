@@ -14,6 +14,7 @@ from zview import Scene, corners, default_uv, SHADE
 
 V = os.environ.get('VANILLA', '/tmp/mca/assets/minecraft')
 GRASS, FOLIAGE = (0.57, 0.74, 0.35), (0.47, 0.67, 0.27)
+WATER = (0.25, 0.46, 0.89)
 
 def parse(state):
     name, props = state, {}
@@ -124,7 +125,22 @@ class World:
         s.bg = np.array(bg, np.float32)
         return s.image(bg)
 
+    def _water(self, s, bx, by, bz, st):
+        """Water, drawn the way the game shows it: a tinted surface a little below the top (lower for flowing water), and
+        sides only where it meets air."""
+        lvl = int(parse(st)[1].get('level', 0)); h = 14.2 - (lvl * 1.6 if lvl < 8 else 0)
+        if (self.get(bx, by + 1, bz) or '').startswith('minecraft:water'): h = 16
+        tex = s.tex('block/water_still').copy(); tex[..., :3] *= WATER; tex[..., 3] = np.maximum(tex[..., 3], 200)
+        for name in ('up', 'north', 'south', 'east', 'west'):
+            if name != 'up':
+                dx, dy, dz = FACE_DIR[name]; n = self.get(bx + dx, by + dy, bz + dz)
+                if n and not n.startswith('minecraft:air'): continue
+            cs = [(p[0] + bx * 16, p[1] + by * 16, p[2] + bz * 16) for p in corners(name, [0, 0, 0], [16, h, 16])]
+            shade = {'up': 1.0, 'north': 0.8, 'south': 0.8, 'east': 0.6, 'west': 0.6}[name]
+            s.face(cs, tex, default_uv(name, [0, 0, 0], [16, h, 16]), 0, shade)
+
     def _block(self, s, bx, by, bz, st):
+        if st.startswith('minecraft:water'): return self._water(s, bx, by, bz, st)
         for ref, rx, ry in models_for(st):
             els, res = model(ref)
             for e in els:
