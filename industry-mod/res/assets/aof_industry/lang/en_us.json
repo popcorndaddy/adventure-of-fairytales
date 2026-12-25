@@ -501,7 +501,7 @@
   "jei.aof_industry.info.rune_pedestal": "Holds one ritual ingredient. Place up to four on the diagonals, two blocks from a Rune Table.",
   "jei.aof_industry.info.sigil": "Sneak-right-click a block's face to bind the sigil there; sneak-right-click with an empty hand to take it back.",
   "jei.aof_industry.info.rune_core": "Joins all storage within 24 blocks into one inventory. Needs a 5x5 Core Flagstone floor and a Core Pylon on each corner; strike it with a hammer to wake it.",
-  "jei.aof_industry.info.core_pylon": "Holds a gem that adds room to the Rune Core's storage. One stands on each corner of the Core's floor.",
+  "jei.aof_industry.info.core_pylon": "Holds a gem that adds room to the Rune Core's storage. One stands on each corner of the Core's floor, and up to 8 more can stand anywhere in the Core's range.",
   "jei.aof_industry.info.core_flagstone": "The Rune Core's floor: 25 blocks under and around it.",
   "jei.aof_industry.info.gem": "Set on a Core Pylon, it adds room to the Rune Core's storage: items, and 63 more kinds. Better gems come from the Rune Table.",
   "jei.aof_industry.info.wisp_lantern": "Extends a Rune Core's range around itself when placed within that range.",

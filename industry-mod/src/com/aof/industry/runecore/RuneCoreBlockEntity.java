@@ -133,8 +133,26 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
     }
     public List<CorePylonBlockEntity> pylons() {
         List<CorePylonBlockEntity> out = new ArrayList<>();
-        if (level != null) for (BlockPos o : PYLONS) if (level.getBlockEntity(worldPosition.offset(o)) instanceof CorePylonBlockEntity p) out.add(p);
+        if (level == null) return out;
+        for (BlockPos o : PYLONS) if (level.getBlockEntity(worldPosition.offset(o)) instanceof CorePylonBlockEntity p) out.add(p);
+        for (BlockPos b : extra) if (level.getBlockEntity(b) instanceof CorePylonBlockEntity p) out.add(p);
         return out;
+    }
+    /** Owner, 25 Dec ("More pylons"): once the four big gems are full, more Core Pylons placed anywhere in the Core's range join it
+     *  (up to the config's extraPylons, 8 by default), each adding its gem's room. Found by the scan; not saved. */
+    private final List<BlockPos> extra = new ArrayList<>();
+    public List<BlockPos> extraPylons() { return List.copyOf(extra); }
+    private void joinExtra(List<BlockPos> found) {
+        if (found.equals(extra)) return;
+        for (BlockPos b : extra) if (!found.contains(b)) light(b, false);
+        extra.clear(); extra.addAll(found);
+        for (BlockPos b : extra) light(b, true);
+        heldChanged();
+    }
+    private void light(BlockPos p, boolean on) {
+        BlockState ps = level.getBlockState(p);
+        if (ps.hasProperty(CorePylonBlock.LIT) && ps.getValue(CorePylonBlock.LIT) != on) level.setBlock(p, ps.setValue(CorePylonBlock.LIT, on), 3);
+        if (level.getBlockEntity(p) instanceof CorePylonBlockEntity pe) pe.setCore(on ? worldPosition : null);
     }
     // ---- what the Core holds (owner, 25 Dec: the Core holds the items; each gem on a pylon adds its room) ----
     private CoreRules.Ledger<ItemStack> held = new CoreRules.Ledger<>(Long.MAX_VALUE, Integer.MAX_VALUE, ItemStack::isSameItemSameTags);
@@ -176,11 +194,8 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
         if (level == null) return;
         BlockState s = getBlockState();
         if (s.hasProperty(RuneCoreBlock.AWAKE) && s.getValue(RuneCoreBlock.AWAKE) != on) level.setBlock(worldPosition, s.setValue(RuneCoreBlock.AWAKE, on), 3);
-        for (BlockPos o : PYLONS) {
-            BlockPos p = worldPosition.offset(o); BlockState ps = level.getBlockState(p);
-            if (ps.hasProperty(CorePylonBlock.LIT) && ps.getValue(CorePylonBlock.LIT) != on) level.setBlock(p, ps.setValue(CorePylonBlock.LIT, on), 3);
-            if (level.getBlockEntity(p) instanceof CorePylonBlockEntity pe) pe.setCore(on ? worldPosition : null);
-        }
+        for (BlockPos o : PYLONS) light(worldPosition.offset(o), on);
+        if (!on) { for (BlockPos b : extra) light(b, false); extra.clear(); }
         if (on) heldChanged();
     }
     /** The Core block itself was broken: what's in the air lands, the pylons go dark. Everything it holds goes with the Core's item
@@ -213,11 +228,9 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
     }
     private void setLitPylonsOff() {
         if (level == null) return;
-        for (BlockPos o : PYLONS) {
-            BlockPos p = worldPosition.offset(o); BlockState ps = level.getBlockState(p);
-            if (ps.hasProperty(CorePylonBlock.LIT) && ps.getValue(CorePylonBlock.LIT)) level.setBlock(p, ps.setValue(CorePylonBlock.LIT, false), 3);
-            if (level.getBlockEntity(p) instanceof CorePylonBlockEntity pe) pe.setCore(null);
-        }
+        for (BlockPos o : PYLONS) light(worldPosition.offset(o), false);
+        for (BlockPos b : extra) light(b, false);
+        extra.clear();
     }
 
     // ---- storage ----
@@ -274,6 +287,16 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
             if (ServerConfig.CORE_MOST_CONTAINERS.get() > 0 && joined.size() >= ServerConfig.CORE_MOST_CONTAINERS.get()) continue;
             joined.add(p.immutable());
         }
+        List<BlockPos> more = new ArrayList<>(); int most = ServerConfig.CORE_EXTRA_PYLONS.get();
+        java.util.Set<BlockPos> own = new java.util.HashSet<>(); for (BlockPos o : PYLONS) own.add(worldPosition.offset(o));
+        for (BlockEntity be : all) {
+            BlockPos p = be.getBlockPos();
+            if (!(be instanceof CorePylonBlockEntity pe) || own.contains(p)) continue;
+            if (pe.core() != null && !pe.core().equals(worldPosition) && level.getBlockEntity(pe.core()) instanceof RuneCoreBlockEntity other && other.awake()) continue;
+            if (CoreRules.inRange(new int[]{p.getX(), p.getY(), p.getZ()}, c, core, reaching, lantern)) more.add(p.immutable());
+        }
+        more.sort(java.util.Comparator.comparingDouble(p -> p.distSqr(worldPosition)));   // nearest first, so the same ones keep joining
+        joinExtra(more.size() > most ? new ArrayList<>(more.subList(0, most)) : more);
         machines.clear(); assemblers.clear();
         for (BlockEntity be : all) {
             BlockPos p = be.getBlockPos();

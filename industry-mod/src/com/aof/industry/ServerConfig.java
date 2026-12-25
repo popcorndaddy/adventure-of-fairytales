@@ -22,7 +22,7 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.DoubleValue EXTRACTOR_DRAW;
     public static final ForgeConfigSpec.IntValue KINDLING_PER_TICK, KINDLING_REACH, RITUAL_CELL_REACH, GATHER_RANGE, PLENTY_COST;
     public static final ForgeConfigSpec.DoubleValue PLENTY_CHANCE;
-    public static final ForgeConfigSpec.IntValue CORE_RANGE, LANTERN_RANGE, CORE_MOST_CONTAINERS, CORE_HANDFUL, CORE_DRAIN_EVERY, CORE_MOST_CHUNKS;
+    public static final ForgeConfigSpec.IntValue CORE_RANGE, LANTERN_RANGE, CORE_MOST_CONTAINERS, CORE_EXTRA_PYLONS, CORE_HANDFUL, CORE_DRAIN_EVERY, CORE_MOST_CHUNKS;
     public static final ForgeConfigSpec.BooleanValue CORE_EMPTIES_CONTAINERS;
     public static final ForgeConfigSpec.LongValue GEM_ROUGH, GEM_CUT, GEM_POLISHED, GEM_RADIANT;
     public static final ForgeConfigSpec.IntValue EXTRACTOR_REACH, EXTRACTOR_MOST, SLIVER_MB, BLOOM_MB, CLUSTER_MB, ATTUNE_RATE, RESONANCE_PER_MB, CELL_CAPACITY, STREAM_REACH;
@@ -131,6 +131,7 @@ public final class ServerConfig {
         LANTERN_RANGE = b.comment("How many blocks around it a Wisp Lantern reaches. A lantern works when it is in reach of the Core",
                 "or of another working lantern, so a chain of them carries the Core's reach across a base.").defineInRange("lanternRange", 12, 2, 48);
         CORE_MOST_CONTAINERS = b.comment("The most chests and other storage one Rune Core joins (0 = no limit).").defineInRange("mostContainers", 256, 0, 4096);
+        CORE_EXTRA_PYLONS = b.comment("Extra Core Pylons one Rune Core takes, placed anywhere in its range, besides the four of its floor; each one's gem adds room (0 = none).").defineInRange("extraPylons", 8, 0, 64);
         CORE_MOST_CHUNKS = b.comment("The most chunks an awake Rune Core keeps loaded, so it works while you're away: its own, then those holding its storage and machines, nearest first (0 = none).")
                 .defineInRange("mostLoadedChunks", 25, 0, 256);
         CORE_EMPTIES_CONTAINERS = b.comment("Whether the Rune Core slowly moves items out of joined chests into its pylon gems, so that",

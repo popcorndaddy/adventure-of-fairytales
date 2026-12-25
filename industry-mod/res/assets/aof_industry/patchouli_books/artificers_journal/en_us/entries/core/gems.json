@@ -7,7 +7,7 @@
   {
    "type": "patchouli:spotlight",
    "item": "aof_industry:rough_gem",
-   "text": "Each gem set in a Core Pylon adds room to the Rune Core's storage: items, and 63 more kinds. The Core itself holds everything, and its gems glow redder as it fills. Right-click a pylon with a gem to set it; sneak-right-click with an empty hand to take it out.",
+   "text": "Each gem set in a Core Pylon adds room to the Rune Core's storage: items, and 63 more kinds. The Core itself holds everything, and its gems glow redder as it fills. Right-click a pylon with a gem to set it; sneak-right-click with an empty hand to take it out.$(br2)Need more room? Place up to 8 more Core Pylons anywhere in the Core's range. They light up as they join, and their gems add room too.",
    "link_recipe": true
   },
   {

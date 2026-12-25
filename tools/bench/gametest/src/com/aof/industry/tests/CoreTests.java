@@ -104,6 +104,22 @@ public final class CoreTests {
         });
     }
 
+    /** Owner, 25 Dec ("More pylons"): an extra Core Pylon in range joins the Core and its gem adds room. */
+    @InGame(ticks = 300)
+    public static void anExtraPylonInRangeAddsRoom(GameTestHelper h) {
+        var e = build(h, true); e.awaken();
+        long before = e.capacity();
+        BlockPos at = CORE.offset(4, 0, 0);
+        h.setBlock(at, Registry.CORE_PYLON.get());
+        ((CorePylonBlockEntity) h.getBlockEntity(at)).setGem(new ItemStack(Registry.CUT_GEM.get()));
+        h.runAfterDelay(280, () -> {
+            is(e.extraPylons().size() == 1, "the extra pylon joined: " + e.extraPylons());
+            is(e.capacity() == before + CoreRules.Grade.CUT.defaultCapacity, "its gem adds room: " + e.capacity());
+            is(h.getBlockState(at).getValue(com.aof.industry.runecore.CorePylonBlock.LIT), "and it lights up");
+            h.succeed();
+        });
+    }
+
     /** Owner, 25 Dec: the Core holds the items, so breaking it keeps them in its item (its loot table copies them). */
     @InGame(ticks = 20)
     public static void aBrokenCoreKeepsWhatItHolds(GameTestHelper h) {

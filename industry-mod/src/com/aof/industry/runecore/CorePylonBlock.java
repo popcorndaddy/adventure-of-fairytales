@@ -56,6 +56,8 @@ public class CorePylonBlock extends BaseEntityBlock {
     @Override public void onRemove(BlockState s, Level l, BlockPos p, BlockState n, boolean moving) {
         if (!s.is(n.getBlock()) && l.getBlockEntity(p) instanceof CorePylonBlockEntity e && !e.gem().isEmpty())
             Containers.dropItemStack(l, p.getX() + .5, p.getY() + 1, p.getZ() + .5, e.gem());
+        BlockPos core = !s.is(n.getBlock()) && l.getBlockEntity(p) instanceof CorePylonBlockEntity e2 ? e2.core() : null;
         super.onRemove(s, l, p, n, moving);
+        if (core != null && l.getBlockEntity(core) instanceof RuneCoreBlockEntity c) c.heldChanged();   // its room went with it
     }
 }
