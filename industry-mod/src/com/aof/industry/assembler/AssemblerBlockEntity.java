@@ -46,7 +46,7 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
     public static final int FIRST = 80, REPEAT = 20, SEND = 30, QUEUE = 8;
     /** When in a craft the items actually combine (the crystal's flash, motion.py 30-34). */
     public static final float FLASH = 30f / 80f;
-    public enum State { IDLE, CRAFTING, MACHINE, WAITING, SENDING }
+    public enum State { IDLE, GATHERING, CRAFTING, MACHINE, WAITING, SENDING }
     public record Request(Item item, int amount, ResourceLocation recipe, UUID who) {}
 
     private UUID owner;
@@ -264,6 +264,7 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
                 if (tick >= length) next();
             }
             case SENDING -> { if (++tick >= SEND) finish(); }
+            case GATHERING -> { if (--wait <= 0) { state = State.CRAFTING; tick = 0; sync(); } }
         }
     }
 
@@ -296,6 +297,20 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
         List<ItemStack> in = new ArrayList<>();
         for (Item k : st.picks()) if (k != null && in.size() < 4 && in.stream().noneMatch(x -> x.is(k))) in.add(new ItemStack(k));
         ingredients = in;
+        // owner, 25 Dec: you should see the ingredients float in from the Core or the chests before each new part is crafted. Only a
+        // show: they're really taken at the craft, as before. The craft starts once the last one lands.
+        if (timesDone == 0) {
+            double[] w = world(24, 8, 8); Vec3 plate = new Vec3(w[0], w[1], w[2]); int longest = 0;
+            for (ItemStack k : in) {
+                boolean inside = false; for (ItemStack h : held) if (h.is(k.getItem())) { inside = true; break; }
+                if (inside) continue;
+                BlockPos from = storage().holding(x -> plain(x) && x.is(k.getItem()));
+                if (from == null) continue;
+                Flight f = new Flight(k.copy(), top(from), plate, level.getGameTime() + shows.size() * 3L, BlockPos.ZERO, false, 0);
+                shows.add(f); longest = Math.max(longest, (int) Math.ceil(f.length()) + shows.size() * 3);
+            }
+            if (longest > 0) { state = State.GATHERING; wait = longest; }
+        }
         sync();
     }
     private void next() {
@@ -385,6 +400,8 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
         public double length() { return TransitMotion.duration(from.distanceTo(to)); }
     }
     private final List<Flight> flights = new ArrayList<>();
+    /** Ingredients floating in only to be seen (begin()); they put nothing anywhere when they land. */
+    private final List<Flight> shows = new ArrayList<>();
     public List<Flight> flights() { return flights; }
     private static Vec3 top(BlockPos p) { return new Vec3(p.getX() + .5, p.getY() + 1, p.getZ() + .5); }
     /** The top of the output dome's lid (model 40 across, 21 up, 8 back). */
@@ -395,6 +412,7 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
     }
     /** Every tick: what has landed goes in (or, home, to the job); a send that no longer fits waits inside to go again. */
     private void land() {
+        if (!shows.isEmpty()) shows.removeIf(f -> level.getGameTime() - f.start() >= f.length());
         if (flights.isEmpty()) return;
         long now = level.getGameTime(); boolean any = false;
         for (var it = flights.iterator(); it.hasNext(); ) {
@@ -557,7 +575,7 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
         ListTag in = new ListTag(); for (ItemStack i : ingredients) in.add(i.save(new CompoundTag())); t.put("In", in);
         t.putString("Dome", BuiltInRegistries.ITEM.getKey(domeItem).toString()); t.putInt("DomeCount", domeCount);
         ListTag fl = new ListTag();
-        for (Flight f : flights) {
+        for (Flight f : concat(flights, shows)) {
             CompoundTag c = new CompoundTag(); c.put("Item", f.stack().save(new CompoundTag())); c.putLong("Start", f.start());
             c.putDouble("FX", f.from().x); c.putDouble("FY", f.from().y); c.putDouble("FZ", f.from().z);
             c.putDouble("TX", f.to().x); c.putDouble("TY", f.to().y); c.putDouble("TZ", f.to().z); fl.add(c);
@@ -565,6 +583,7 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
         t.put("Flights", fl);
         return t;
     }
+    private static List<Flight> concat(List<Flight> a, List<Flight> b) { List<Flight> o = new ArrayList<>(a); o.addAll(b); return o; }
     private void readSync(CompoundTag t) {
         if (!t.contains("State")) return;                                   // the server's own save has no animation state
         State s = State.valueOf(t.getString("State"));
@@ -584,6 +603,11 @@ public class AssemblerBlockEntity extends BlockEntity implements net.minecraft.w
     }
     @Override public CompoundTag getUpdateTag() { return syncTag(); }
     @Override public void handleUpdateTag(CompoundTag t) { readSync(t); }
+    /** Owner, 25 Dec: the craft's items and the middle case never showed anything. Updates sent while you watch came in through
+     *  load(), which reads the saved job and resets the animation to idle; they now go to readSync like the first update does. */
+    @Override public void onDataPacket(net.minecraft.network.Connection net, net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket pkt) {
+        if (pkt.getTag() != null) readSync(pkt.getTag());
+    }
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this, be -> ((AssemblerBlockEntity) be).syncTag()); }
     private void sync() { if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3); }
 
