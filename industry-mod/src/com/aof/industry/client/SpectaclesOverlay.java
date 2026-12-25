@@ -54,7 +54,9 @@ public final class SpectaclesOverlay {
     }
 
     public static void render(RenderLevelStageEvent e) {
-        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) return;
+        // owner, 25 Dec: they must show through any block. Drawn last (after the weather), so nothing drawn later covers them: with
+        // Fabulous graphics or a shader pack the translucent pass is merged with depth, which hid them behind some blocks
+        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_WEATHER) return;
         float alpha = shownPrev + (shown - shownPrev) * e.getPartialTick();
         Minecraft mc = Minecraft.getInstance();
         if (alpha <= 0 || mc.level == null || mc.player == null) return;

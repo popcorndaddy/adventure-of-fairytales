@@ -39,8 +39,10 @@ public final class RuneRenderers {
     static void quad(PoseStack ps, VertexConsumer vc, TextureAtlasSprite t, float s, float reveal, int alpha) {
         Matrix4f m = ps.last().pose(); Matrix3f n = ps.last().normal();
         float h = s / 2, top = -h + s * reveal, v1 = t.getV1(), v0 = v1 + (t.getV0() - v1) * reveal;   // drawn from the bottom up
-        float[][] c = {{-h, -h}, {-h, top}, {h, top}, {h, -h}};
-        float[] us = {t.getU0(), t.getU0(), t.getU1(), t.getU1()}, vs = {v1, v0, v0, v1};
+        // owner, 25 Dec ("the sigils are backwards"): wound so it faces +z (out of the block's face) and reads the right way round
+        // from there; it used to face into the block, mirrored
+        float[][] c = {{-h, -h}, {h, -h}, {h, top}, {-h, top}};
+        float[] us = {t.getU0(), t.getU1(), t.getU1(), t.getU0()}, vs = {v1, v1, v0, v0};
         for (int i = 0; i < 4; i++)
             vc.vertex(m, c[i][0], c[i][1], 0).color(255, 255, 255, alpha).uv(us[i], vs[i]).overlayCoords(OverlayTexture.NO_OVERLAY)
                     .uv2(LightTexture.FULL_BRIGHT).normal(n, 0, 0, 1).endVertex();
@@ -107,6 +109,7 @@ public final class RuneRenderers {
                 ItemStack making = be.making().isEmpty() ? be.result() : be.making();
                 String mark = making.getItem() instanceof SigilItem s ? s.type().id() : "rune";
                 ps.pushPose(); ps.translate(.5, my + .1, .5); ps.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
+                ps.mulPose(Axis.YP.rotationDegrees(180));                       // the camera looks down +z: turn the glyph to face it
                 quad(ps, buf.getBuffer(RenderType.translucent()), sprite(new ResourceLocation("aof_industry", "block/sigil_mark_" + mark)), 1.1f,
                         (float) RuneRules.glyphDrawn(t), (int) (255 * a));
                 ps.popPose();
