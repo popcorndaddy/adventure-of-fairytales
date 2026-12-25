@@ -53,6 +53,10 @@ i mean people will be sending real material on them so they should at least do t
 about 11 x 11 and none past 21 across), and each must work: a door you can walk through, windows, a roof that keeps rain out,
 lit inside so nothing spawns, floors and stairs you can use, and room for what it's named for (the Smithy's forge corner, the
 Barn's chests, the Mill House's wheel spot). Each building's size and material cost goes in its preview.
+Owner, 24 Dec 03:36: "these should actually looks nice, use more than one or two blocks per building color, make some beautiful
+structures that have color and texture and depth, look up a bunch of our mods structures for heavy referencing." So each is
+designed from the pack's structure mods first (studied side by side), with a full palette: stone mixes, timber frames, trims,
+stairs, slabs and walls for depth, roofs with overhangs, and a lit, finished look.
 
 Owner, 24 Dec 03:35: no Rune Core, Arcane Quarry or Rune Table Blueprints (each already shows its own build outline; the Rune
 Table gets one like the Core's), and no Wall and Gatehouse ("doesnt seem like an actual building"). In their place:
