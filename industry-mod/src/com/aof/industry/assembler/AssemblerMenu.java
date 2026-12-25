@@ -10,13 +10,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 
 import java.util.ArrayList;
@@ -32,7 +30,7 @@ import java.util.Optional;
  * put into the Assembler by hand, it all comes from storage.
  */
 public class AssemblerMenu extends AbstractContainerMenu {
-    public static final int MINUS = 0, PLUS = 1, SAVE = 2, MAKE = 3, CANCEL = 4, MINUS8 = 5, PLUS8 = 6, PICK_SAVED = 100, FORGET_SAVED = 200;
+    public static final int MINUS = 0, PLUS = 1, SAVE = 2, MAKE = 3, CANCEL = 4, MINUS8 = 5, PLUS8 = 6, PICK_SAVED = 100, FORGET_SAVED = 200, SET_AMOUNT = 1000;
     public static final int MOST = 100;                    // owner: a 1 to 100 amount on up and down arrows
     public final BlockPos pos;
     private final AssemblerBlockEntity be;           // server only
@@ -109,7 +107,8 @@ public class AssemblerMenu extends AbstractContainerMenu {
             case MAKE -> make();
             case CANCEL -> be.cancel();
             default -> {
-                if (id >= FORGET_SAVED && id < FORGET_SAVED + 64) be.forgetSaved(id - FORGET_SAVED);
+                if (id > SET_AMOUNT && id <= SET_AMOUNT + MOST) amount = id - SET_AMOUNT;          // typed in the amount box
+                else if (id >= FORGET_SAVED && id < FORGET_SAVED + 64) be.forgetSaved(id - FORGET_SAVED);
                 else if (id >= PICK_SAVED && id < PICK_SAVED + 64) { var s = be.saved(); if (id - PICK_SAVED < s.size()) pick(s.get(id - PICK_SAVED)); }
                 else return false;
             }
@@ -131,15 +130,6 @@ public class AssemblerMenu extends AbstractContainerMenu {
             ItemStack[] opts = in.get(i).getItems();
             if (opts.length > 0) ghost[(i / w) * 3 + i % w] = opts[0].copyWithCount(1);
         }
-        dirty = true;
-    }
-    /** From the ghost grid: an item dragged in (or empty to clear); finds the recipe it now matches. */
-    public void setGhost(int i, ItemStack s) {
-        if (i < 0 || i >= 9) return;
-        ghost[i] = s.isEmpty() ? ItemStack.EMPTY : s.copyWithCount(1);
-        CraftingContainer g = CraftBook.grid();
-        for (int k = 0; k < 9; k++) g.setItem(k, ghost[k].copy());
-        recipe = be.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, g, be.getLevel()).map(Recipe::getId).orElse(null);
         dirty = true;
     }
     private void make() {

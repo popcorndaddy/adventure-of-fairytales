@@ -37,6 +37,35 @@ public final class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu
     }
 
     private View v() { return menu.view; }
+
+    /** Owner, 25 Dec: the amount can be typed as well as stepped with the arrows (1 to 100). */
+    private net.minecraft.client.gui.components.EditBox amountBox;
+    @Override protected void init() {
+        super.init();
+        amountBox = new net.minecraft.client.gui.components.EditBox(font, leftPos + GX + 30 + 5, topPos + GY + 58 + 6, 28, 9, Component.translatable("gui.aof_industry.assembler.amount"));
+        amountBox.setBordered(false); amountBox.setMaxLength(3); amountBox.setTextColor(0xFFFFFF);
+        amountBox.setFilter(t -> t.isEmpty() || t.chars().allMatch(Character::isDigit));
+        amountBox.setValue(String.valueOf(menu.view == null ? 1 : menu.view.amount()));
+        amountBox.setResponder(t -> {
+            if (t.isEmpty()) return;
+            int n = Math.max(1, Math.min(AssemblerMenu.MOST, Integer.parseInt(t)));
+            if (!String.valueOf(n).equals(t)) { amountBox.setValue(String.valueOf(n)); return; }
+            if (menu.view == null || n != menu.view.amount()) Minecraft.getInstance().gameMode.handleInventoryButtonClick(menu.containerId, AssemblerMenu.SET_AMOUNT + n);
+        });
+        addRenderableWidget(amountBox);
+    }
+    @Override public void containerTick() {
+        super.containerTick();
+        if (amountBox != null && !amountBox.isFocused() && menu.view != null && !amountBox.getValue().equals(String.valueOf(menu.view.amount())))
+            amountBox.setValue(String.valueOf(menu.view.amount()));   // the arrows, or a finished request, changed it
+    }
+    @Override public boolean keyPressed(int key, int scan, int mods) {
+        if (amountBox != null && amountBox.isFocused() && key != 256) {
+            if (key == 257 || key == 335) { amountBox.setFocused(false); return true; }   // Enter
+            amountBox.keyPressed(key, scan, mods); return true;                            // typing doesn't close the screen
+        }
+        return super.keyPressed(key, scan, mods);
+    }
     private int rows() { return (v().plan().size() + COLS - 1) / COLS; }
 
     // drawing
@@ -82,8 +111,6 @@ public final class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu
         int qx = x + GX, qy = y + GY + 58;
         // how many, 1 to 100, on up and down arrows (owner, 22 Dec); shift moves by 10, the wheel by 1
         inset(g, qx + 30, qy + 2, 34, 16, 0xFF000000);
-        String n = String.valueOf(v.amount());
-        g.drawString(font, n, qx + 30 + 17 - font.width(n) / 2, qy + 6, 0xFFFFFF, false);
         arrow(g, qx + 66, qy + 1, true, v.amount() < AssemblerMenu.MOST, hit(mx, my, qx + 66, qy + 1, 11, 9));
         arrow(g, qx + 66, qy + 10, false, v.amount() > 1, hit(mx, my, qx + 66, qy + 10, 11, 9));
         boolean any = v.recipe() != null;
@@ -158,7 +185,7 @@ public final class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu
         for (int i = 0; i < 9; i++) if (hit(mx, my, x + GX + (i % 3) * 18, y + GY + (i / 3) * 18, 18, 18)) {
             ItemStack s = i < v.ghost().size() ? v.ghost().get(i) : ItemStack.EMPTY;
             if (!s.isEmpty()) g.renderTooltip(font, s, mx, my);
-            else g.renderComponentTooltip(font, List.of(Component.translatable("gui.aof_industry.assembler.ghost_hint")), mx, my);
+            else if (v.recipe() == null) g.renderComponentTooltip(font, List.of(Component.translatable("gui.aof_industry.assembler.ghost_hint")), mx, my);
             return;
         }
         if (!v.result().isEmpty() && hit(mx, my, x + GX + 84, y + GY + 15, 26, 26)) { g.renderTooltip(font, v.result(), mx, my); return; }
@@ -177,10 +204,8 @@ public final class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu
             if (hit(mx, my, x + 7 + (i % 4) * 18, y + 30 + (i / 4) * 18, 18, 18)) {
                 press(b == 1 || hasShiftDown() ? AssemblerMenu.FORGET_SAVED + i : AssemblerMenu.PICK_SAVED + i); return true;
             }
-        for (int i = 0; i < 9; i++) if (hit(mx, my, x + GX + (i % 3) * 18, y + GY + (i / 3) * 18, 18, 18)) {
-            ItemStack hand = b == 1 ? ItemStack.EMPTY : Minecraft.getInstance().player.getMainHandItem();
-            Net.toServer(new Net.AssemblerGhost(menu.containerId, i, hand)); click(); return true;
-        }
+        // owner, 25 Dec: the recipe grid only shows the recipe; clicking it changes nothing (pick a recipe with JEI or a saved one)
+        for (int i = 0; i < 9; i++) if (hit(mx, my, x + GX + (i % 3) * 18, y + GY + (i / 3) * 18, 18, 18)) return true;
         int qx = x + GX, qy = y + GY + 58, by = y + H - 26;
         if (hit(mx, my, qx + 66, qy + 1, 11, 9)) { press(hasShiftDown() ? AssemblerMenu.PLUS8 : AssemblerMenu.PLUS); return true; }
         if (hit(mx, my, qx + 66, qy + 10, 11, 9)) { press(hasShiftDown() ? AssemblerMenu.MINUS8 : AssemblerMenu.MINUS); return true; }
@@ -207,13 +232,6 @@ public final class AssemblerScreen extends AbstractContainerScreen<AssemblerMenu
         Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1f));
     }
 
-    /** Where JEI's drag-and-drop may drop an item: the ghost grid's cells, in screen coordinates. */
-    public List<net.minecraft.client.renderer.Rect2i> ghostCells() {
-        List<net.minecraft.client.renderer.Rect2i> out = new java.util.ArrayList<>();
-        for (int i = 0; i < 9; i++) out.add(new net.minecraft.client.renderer.Rect2i(leftPos + GX + (i % 3) * 18 + 1, topPos + GY + (i / 3) * 18 + 1, 16, 16));
-        return out;
-    }
-    public void dropGhost(int cell, ItemStack s) { Net.toServer(new Net.AssemblerGhost(menu.containerId, cell, s)); }
 
     // pieces
     private static boolean hit(double mx, double my, int x, int y, int w, int h) { return mx >= x && mx < x + w && my >= y && my < y + h; }

@@ -12,7 +12,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "It uses any storage touching it, and storage touching that storage, up to 16 blocks away. A $(item)Storage Bridge$() carries the connection across a gap.$(br2)Choose a recipe with JEI's + button, set an amount and press Start. It plans the whole job, shows what's missing, and puts the results into your storage.",
+   "text": "It uses any storage touching it, and storage touching that storage, up to 16 blocks away. A $(item)Storage Bridge$() carries the connection across a gap.$(br2)Choose a recipe with JEI's + button, type or step the amount (1 to 100) and press Start. It plans the whole job, shows what's missing, and puts the results into your storage.",
    "title": "Use"
   },
   {

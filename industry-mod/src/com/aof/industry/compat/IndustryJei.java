@@ -189,22 +189,6 @@ public final class IndustryJei implements IModPlugin {
 
     @Override public void registerGuiHandlers(mezz.jei.api.registration.IGuiHandlerRegistration r) {
         r.addRecipeClickArea(com.aof.industry.client.AssemblerScreen.class, 88 + 58, 30 + 20, 22, 14, RecipeTypes.CRAFTING);
-        r.addGhostIngredientHandler(com.aof.industry.client.AssemblerScreen.class, new mezz.jei.api.gui.handlers.IGhostIngredientHandler<com.aof.industry.client.AssemblerScreen>() {
-            @Override public <I> List<Target<I>> getTargetsTyped(com.aof.industry.client.AssemblerScreen screen, mezz.jei.api.ingredients.ITypedIngredient<I> ing, boolean doStart) {
-                if (!(ing.getIngredient() instanceof ItemStack)) return List.of();
-                List<Target<I>> out = new ArrayList<>();
-                var cells = screen.ghostCells();
-                for (int i = 0; i < cells.size(); i++) {
-                    int cell = i; var area = cells.get(i);
-                    out.add(new Target<I>() {
-                        @Override public net.minecraft.client.renderer.Rect2i getArea() { return area; }
-                        @Override public void accept(I item) { screen.dropGhost(cell, (ItemStack) item); }
-                    });
-                }
-                return out;
-            }
-            @Override public void onComplete() {}
-        });
     }
 
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration r) {

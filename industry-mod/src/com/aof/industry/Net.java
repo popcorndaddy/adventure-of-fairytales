@@ -23,7 +23,6 @@ public final class Net {
     static void init() {
         CHANNEL.registerMessage(0, AssemblerView.class, AssemblerView::write, AssemblerView::new, AssemblerView::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(1, AssemblerPick.class, AssemblerPick::write, AssemblerPick::new, AssemblerPick::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
-        CHANNEL.registerMessage(2, AssemblerGhost.class, AssemblerGhost::write, AssemblerGhost::new, AssemblerGhost::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(3, AssemblerDone.class, AssemblerDone::write, AssemblerDone::new, AssemblerDone::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(4, AssemblerState.class, AssemblerState::write, AssemblerState::new, AssemblerState::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(5, AssemblerSave.class, AssemblerSave::write, AssemblerSave::new, AssemblerSave::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
@@ -62,15 +61,6 @@ public final class Net {
         void write(FriendlyByteBuf b) { b.writeVarInt(menu); b.writeResourceLocation(recipe); }
         void handle(Supplier<NetworkEvent.Context> c) {
             c.get().enqueueWork(() -> { var m = Net.assembler(c, menu); if (m != null) m.pick(recipe); });
-            c.get().setPacketHandled(true);
-        }
-    }
-    /** Assembler: an item put in (or taken out of, when empty) a cell of the ghost grid. */
-    public record AssemblerGhost(int menu, int cell, ItemStack item) {
-        AssemblerGhost(FriendlyByteBuf b) { this(b.readVarInt(), b.readByte(), b.readItem()); }
-        void write(FriendlyByteBuf b) { b.writeVarInt(menu); b.writeByte(cell); b.writeItem(item); }
-        void handle(Supplier<NetworkEvent.Context> c) {
-            c.get().enqueueWork(() -> { var m = Net.assembler(c, menu); if (m != null) m.setGhost(cell, item); });
             c.get().setPacketHandled(true);
         }
     }
