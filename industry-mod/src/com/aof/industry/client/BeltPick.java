@@ -27,10 +27,11 @@ public final class BeltPick {
     /** Called by the belt renderer for every wheel and post it draws. */
     static void seen(BeltNode n) { SEEN.add(n); }
 
-    public static void attack(InputEvent.InteractionKeyMappingTriggered e) {
-        if (!e.isAttack()) return;
+    /** The belt you're aiming at, nearer than the block you're aiming at: its node, its other end and where the aim meets it. */
+    public record Aim(BeltNode node, BlockPos to, Vec3 at) {}
+    @org.jetbrains.annotations.Nullable public static Aim aimed() {
         Minecraft mc = Minecraft.getInstance(); var p = mc.player; var level = mc.level;
-        if (p == null || level == null || p.isSpectator()) return;
+        if (p == null || level == null || p.isSpectator()) return null;
         Vec3 eye = p.getEyePosition(), look = p.getViewVector(1f);
         double reach = mc.gameMode == null ? 4.5 : mc.gameMode.getPickRange();
         double limit = mc.hitResult != null && mc.hitResult.getType() != HitResult.Type.MISS ? eye.distanceTo(mc.hitResult.getLocation()) : reach;
@@ -42,9 +43,13 @@ public final class BeltPick {
             double t = along(eye, look, path.from(), path.to());
             if (t > 0 && t < near) { near = t; best = n; bestTo = l.pos(); }
         }
-        if (best == null) return;
+        return best == null ? null : new Aim(best, bestTo, eye.add(look.scale(near)));
+    }
+    public static void attack(InputEvent.InteractionKeyMappingTriggered e) {
+        if (!e.isAttack()) return;
+        Aim a = aimed(); if (a == null) return;
         e.setCanceled(true); e.setSwingHand(true);
-        Net.toServer(new Net.BeltCut(best.getBlockPos(), bestTo));
+        Net.toServer(new Net.BeltCut(a.node().getBlockPos(), a.to()));
     }
     /** How far along the aim it passes within THICK of the segment a-b; -1 if it doesn't. */
     static double along(Vec3 o, Vec3 d, Vec3 a, Vec3 b) {

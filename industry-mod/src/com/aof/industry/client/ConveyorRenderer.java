@@ -40,7 +40,10 @@ public final class ConveyorRenderer implements BlockEntityRenderer<ConveyorBlock
             }
         }
         // a short chute down the side into each chest beside the belt that has a filter (walkthrough, 23 Dec)
-        if (BeltPath.flat(s)) for (int k = BeltPath.LEFT; k <= BeltPath.RIGHT; k++) if (be.label(k) != null) chute(ps, buf.getBuffer(RenderType.solid()), f, k == BeltPath.LEFT, light);
+        if (BeltPath.flat(s)) for (int k = BeltPath.LEFT; k <= BeltPath.RIGHT; k++) if (be.label(k) != null) {
+            double dz = chuteShift(be, f, k);
+            if (!Double.isNaN(dz)) chute(ps, buf.getBuffer(RenderType.solid()), f, k == BeltPath.LEFT, light, dz);
+        }
         if (be.rides().isEmpty()) return;
         var items = Minecraft.getInstance().getItemRenderer();
         ps.pushPose();
@@ -63,14 +66,29 @@ public final class ConveyorRenderer implements BlockEntityRenderer<ConveyorBlock
 
     /** The chute: a tilted plate from the belt's edge up into the chest's side, with two low cheeks, in the belt's own frame. Drawn in
      *  the belt's frame of reference (running south; +x is its left). */
-    private static void chute(PoseStack ps, VertexConsumer vc, Direction f, boolean left, int light) {
+    private static void chute(PoseStack ps, VertexConsumer vc, Direction f, boolean left, int light, double dz) {
         TextureAtlasSprite t = ConveyorModel.sprite(ConveyorModel.FRAME);
         double x0 = left ? 12.5 : 0, x1 = left ? 16 : 3.5;
-        box(ps, vc, t, f, x0, 6, 4.5, x1, 6.8, 11.5, light);                                 // the plate on the belt's rim
+        box(ps, vc, t, f, x0, 6, 4.5 + dz, x1, 6.8, 11.5 + dz, light);                       // the plate on the belt's rim
         double wall = left ? 15 : 0;
-        box(ps, vc, t, f, wall, 6, 4.5, wall + 1, 10, 11.5, light);                          // the lip against the chest
-        box(ps, vc, t, f, x0, 6, 4, x1, 8, 4.5, light);                                      // cheeks either side
-        box(ps, vc, t, f, x0, 6, 11.5, x1, 8, 12, light);
+        box(ps, vc, t, f, wall, 6, 4.5 + dz, wall + 1, 10, 11.5 + dz, light);                // the lip against the chest
+        box(ps, vc, t, f, x0, 6, 4 + dz, x1, 8, 4.5 + dz, light);                            // cheeks either side
+        box(ps, vc, t, f, x0, 6, 11.5 + dz, x1, 8, 12 + dz, light);
+    }
+    /** Owner, 25 Dec: one chute per double chest, in its middle. When the chest beside this belt is half of a double chest lying
+     *  along the belt, and the other half is beside the next belt too, only the back half's belt draws it, half a block forward
+     *  (on the seam between the halves); the other draws none (NaN). Otherwise 0: the chute where it always was. */
+    private static double chuteShift(ConveyorBlockEntity be, Direction f, int k) {
+        var level = be.getLevel(); if (level == null) return 0;
+        Direction side = com.aof.industry.conveyor.ConveyorRules.side(f, k);
+        net.minecraft.core.BlockPos q = be.getBlockPos().relative(side);
+        var st = level.getBlockState(q);
+        if (!(st.getBlock() instanceof net.minecraft.world.level.block.ChestBlock) || st.getValue(net.minecraft.world.level.block.ChestBlock.TYPE) == net.minecraft.world.level.block.state.properties.ChestType.SINGLE) return 0;
+        Direction cd = net.minecraft.world.level.block.ChestBlock.getConnectedDirection(st);
+        if (cd.getAxis() != f.getAxis()) return 0;
+        var next = level.getBlockEntity(be.getBlockPos().relative(cd));
+        if (!(next instanceof ConveyorBlockEntity nb) || nb.facing() != f || nb.label(k) == null) return 0;   // the other half has no belt beside it
+        return cd == f ? 8 : Double.NaN;
     }
     /** An axis-aligned box in pixels, turned with the belt. */
     private static void box(PoseStack ps, VertexConsumer vc, TextureAtlasSprite t, Direction f, double x0, double y0, double z0, double x1, double y1, double z1, int light) {

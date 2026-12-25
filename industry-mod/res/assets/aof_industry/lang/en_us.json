@@ -333,6 +333,8 @@
   "item.aof_industry.cut_gem": "Cut Gem",
   "item.aof_industry.polished_gem": "Polished Gem",
   "item.aof_industry.radiant_gem": "Radiant Gem",
+  "tooltip.aof_industry.belt.joins": "Joins the %s and the %s",
+  "config.jade.plugin_aof_industry.drive_belt": "Drive Belts",
   "tooltip.aof_industry.core.jade_fill": "Rune Core storage: %1$s of %2$s (%3$s%%)",
   "tooltip.aof_industry.core.jade_kinds": "%1$s of %2$s kinds",
   "tooltip.aof_industry.core.jade_gem": "This gem adds room for %s items",

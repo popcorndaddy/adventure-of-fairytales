@@ -15,11 +15,19 @@ public final class NoteToast implements Toast {
     public static void show(ItemStack icon, Component title, Component line, boolean warn) { Minecraft.getInstance().getToasts().addToast(new NoteToast(icon, title, line, warn)); }
 
     @Override public Visibility render(GuiGraphics g, ToastComponent tc, long time) {
-        g.blit(TEXTURE, 0, 0, 0, 32, width(), height());
+        place(g, width());
+        g.blit(TEXTURE, 0, 0, 0, 0, width(), height());                       // the dark achievement look (owner, 25 Dec)
         var font = tc.getMinecraft().font;
-        g.drawString(font, title, 30, 7, warn ? 0xFF961414 : 0xFF500050, false);
-        g.drawString(font, line, 30, 18, 0xFF000000, false);
+        g.drawString(font, title, 30, 7, warn ? 0xFFFF5555 : 0xFFFFFF00, false);
+        g.drawString(font, line, 30, 18, 0xFFFFFFFF, false);
         g.renderFakeItem(icon, 8, 8);
+        g.pose().popPose();
         return time >= 6000L ? Visibility.HIDE : Visibility.SHOW;
+    }
+    /** Owner, 25 Dec: our pop-ups look like the achievement and quest ones, a little bigger and lower than the top corner. Pushes a
+     *  pose the caller pops: down by {@link #DROP}, scaled by {@link #SCALE} with the right edge kept at the screen's edge. */
+    static final int DROP = 26; static final float SCALE = 1.15f;
+    static void place(GuiGraphics g, int width) {
+        g.pose().pushPose(); g.pose().translate(-width * (SCALE - 1), DROP, 0); g.pose().scale(SCALE, SCALE, 1);
     }
 }

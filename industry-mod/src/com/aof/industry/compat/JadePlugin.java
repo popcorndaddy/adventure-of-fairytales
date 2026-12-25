@@ -31,6 +31,18 @@ public final class JadePlugin implements IWailaPlugin {
         r.registerBlockComponent(Quarry.INSTANCE, com.aof.industry.quarry.QuarryControllerBlock.class);
         r.registerBlockComponent(CoreFill.INSTANCE, com.aof.industry.runecore.CorePylonBlock.class);
         r.registerBlockComponent(CoreFill.INSTANCE, com.aof.industry.runecore.RuneCoreBlock.class);
+        // owner, 25 Dec: Jade shows a Drive Belt when you look at it, not the block behind it. A belt isn't a block, so the aim is
+        // checked here (the same test as hitting a belt) and Jade is shown the belt's wheel or post dressed as the belt
+        r.addRayTraceCallback((hit, accessor, original) -> {
+            var aim = com.aof.industry.client.BeltPick.aimed();
+            if (aim == null || !(accessor instanceof BlockAccessor || accessor == null)) return accessor;
+            var node = aim.node(); var mc = net.minecraft.client.Minecraft.getInstance();
+            return r.blockAccessor().level(mc.level).player(mc.player).blockState(node.getBlockState()).blockEntity(node)
+                    .hit(new net.minecraft.world.phys.BlockHitResult(aim.at(), net.minecraft.core.Direction.UP, node.getBlockPos(), false))
+                    .fakeBlock(new net.minecraft.world.item.ItemStack(com.aof.industry.Registry.DRIVE_BELT.get())).build();
+        });
+        r.registerBlockComponent(Belt.INSTANCE, com.aof.industry.belt.BeltPostBlock.class);
+        r.registerBlockComponent(Belt.INSTANCE, com.aof.industry.wheel.WaterWheelBlock.class);
     }
 
     /** A tank (Ch 14): Jade lists the liquid and amount itself; this adds the levels of experience it holds and its Wisdom Sigil. */
@@ -74,6 +86,18 @@ public final class JadePlugin implements IWailaPlugin {
             if (d.contains("AofGemRoom")) t.add(Component.translatable("tooltip.aof_industry.core.jade_gem", String.format("%,d", d.getLong("AofGemRoom"))).withStyle(ChatFormatting.GRAY));
         }
         @Override public ResourceLocation getUid() { return new ResourceLocation("aof_industry", "core_fill"); }
+    }
+    /** A Drive Belt you're looking at (dressed as one by the ray trace callback): what it joins. */
+    enum Belt implements IBlockComponentProvider {
+        INSTANCE;
+        @Override public void appendTooltip(ITooltip t, BlockAccessor a, IPluginConfig c) {
+            if (!a.isFakeBlock() || !a.getFakeBlock().is(com.aof.industry.Registry.DRIVE_BELT.get())) return;
+            var aim = com.aof.industry.client.BeltPick.aimed(); if (aim == null) return;
+            var level = a.getLevel();
+            t.add(Component.translatable("tooltip.aof_industry.belt.joins", level.getBlockState(aim.node().getBlockPos()).getBlock().getName(),
+                    level.getBlockState(aim.to()).getBlock().getName()).withStyle(ChatFormatting.GRAY));
+        }
+        @Override public ResourceLocation getUid() { return new ResourceLocation("aof_industry", "drive_belt"); }
     }
     /** The Quarry Controller (Ch 14): what it's doing and the layer it's on. */
     enum Quarry implements IBlockComponentProvider, snownee.jade.api.IServerDataProvider<BlockAccessor> {
