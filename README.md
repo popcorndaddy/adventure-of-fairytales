@@ -11,6 +11,15 @@ To play together, use World Host (included) or a LAN world.
 
 > The zip is meant to be imported. It can't be published publicly on CurseForge as-is, because CurseForge only allows mods hosted on CurseForge inside public packs.
 
+## New in 1.29.0
+**Storage & Industry 1.16.0: Blueprints and the second test list.**
+- **Blueprints:** a Blueprint Table, a Blueprint Quill and a Builder's Stake. A Rune Core builds a blueprinted building block by block from its own storage, and 15 ready-made buildings can be found or made, from a Settler's Cottage to a Castle Keep.
+- **Rune Core:** the Core holds the items itself and its gems only add room. A broken Core keeps everything in its item, and gems redden as it fills. Up to 8 extra Core Pylons anywhere in range join it. The screen is drawn larger, and the build outline is more see-through and places where it shows.
+- **Arcane Quarry:** no more skipped blocks (a stop goes back to the first unfinished block, and it waits for unloaded chunks). A thin white outline, Show Area while it runs, start and stop sounds, idle pickaxes spread over the pillars, and a new Pickaxe Upgrade. Plenty and Mending Sigils bind to the Quarry Controller.
+- **Resonance:** the Attuner's glass tub shows its Raw Resonance filling, the Attuner sends a stream of light to its Cell, and crystals fade in six steps as they're drawn. The Spectacles show through any block.
+- **Assembler:** ingredients float in from the Core or chests before each part. Type the amount (1 to 100). The recipe grid only shows the recipe. Its animation no longer resets.
+- Also: every block breaks into proper material particles, pop-ups in a dark achievement style, one chute in the middle of a double chest, Jade shows a Drive Belt you look at, and upgrade icons sit centred on their badges.
+
 ## New in 1.28.0
 **Storage & Industry 1.15.0: fixes from the first play test.**
 - Sorting by kind now takes everything of a kind: all wooden blocks and sticks, all stone blocks, and a new farm group for seeds and crops.
