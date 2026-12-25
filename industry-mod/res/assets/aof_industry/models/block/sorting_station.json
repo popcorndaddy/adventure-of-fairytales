@@ -4,7 +4,7 @@
  "render_type": "minecraft:translucent",
  "textures": {
   "s": "aof_industry:block/sorting_station",
-  "particle": "aof_industry:block/sorting_station"
+  "particle": "aof_industry:block/sorting_station_particle"
  },
  "elements": [
   {

@@ -2,7 +2,7 @@
   "parent": "minecraft:block/block",
   "textures": {
     "s": "aof_industry:block/hand_crank",
-    "particle": "aof_industry:block/hand_crank"
+    "particle": "minecraft:block/spruce_planks"
   },
   "elements": [
     {

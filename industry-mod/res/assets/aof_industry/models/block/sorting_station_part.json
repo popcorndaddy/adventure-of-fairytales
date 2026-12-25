@@ -1,5 +1,5 @@
 {
  "textures": {
-  "particle": "aof_industry:block/sorting_station"
+  "particle": "aof_industry:block/sorting_station_particle"
  }
 }

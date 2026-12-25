@@ -1,7 +1,7 @@
 {
  "textures": {
   "a": "aof_industry:block/reclaimer",
-  "particle": "aof_industry:block/reclaimer"
+  "particle": "minecraft:block/polished_deepslate"
  },
  "elements": [
   {

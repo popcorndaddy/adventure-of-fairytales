@@ -4,7 +4,7 @@
 > "Go through this list and fix this one thing at a time. DO NOT touch the ones with a yellow check next to it, only the
 > unchecked ones." Checked items are left alone. Each line gets DONE (commit) when fixed.
 
-DONE: 1 (1990b951), 2 (aba9b346), 3 (6fd308a5), 4 (the cursor ran ahead of the pickaxes at work, so a stop dropped their blocks; it now goes back to the earliest unfinished one, and waits for an unloaded chunk instead of passing its blocks).
+DONE: 1 (1990b951), 2 (aba9b346), 3 (6fd308a5), 4 (the cursor ran ahead of the pickaxes at work, so a stop dropped their blocks; it now goes back to the earliest unfinished one, and waits for an unloaded chunk instead of passing its blocks). 7 (particles.py: every block model breaks into a whole material texture).
 
 Storage and Industry, unchecked, in the note's order:
 1. Resonance Attuner: a visible glass container that shows it can and should be filled with Raw Resonance, filling up as it does.

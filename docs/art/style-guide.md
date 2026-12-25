@@ -107,3 +107,8 @@ Forest's fiery ingot is dark metal with a glowing rim; Soulsweapons' moonstone o
 - Lospec, pixel art outlines (selective outlining): https://lospec.com/articles/pixel-art-outlines-part-2-using-color
 - MCreator forum note on vanilla colour counts: https://mcreator.net/node/119390
 - Measurements: vanilla 1.20.1 assets, Create 6.0.8, Sophisticated Core 1.5.37.
+
+## Breaking particles (owner, 25 Dec)
+A block breaks into pieces of its model's `particle` texture. A packed sheet makes those pieces look like garbage, so every
+Industry block model's particle is a whole texture of its main material: a 16 x 16 piece cut from its own sheet, or the vanilla
+block it's made of. `tools/industry_art/particles.py` sets them; run it after any model generator.

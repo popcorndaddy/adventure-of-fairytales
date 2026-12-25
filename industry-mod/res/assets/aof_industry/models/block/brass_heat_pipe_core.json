@@ -2,7 +2,7 @@
   "parent": "minecraft:block/block",
   "textures": {
     "s": "aof_industry:block/brass_heat_pipe_core",
-    "particle": "aof_industry:block/brass_heat_pipe_core"
+    "particle": "minecraft:block/gold_block"
   },
   "elements": [
     {

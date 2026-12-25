@@ -79,7 +79,7 @@ class Painter(body.Painter):
 P = Painter(PAL)
 PARTS = {}
 FACES = ('north', 'south', 'east', 'west', 'up', 'down')
-T = {"a": "aof_industry:block/resonance_machines", "particle": "aof_industry:block/resonance_machines"}
+T = {"a": "aof_industry:block/resonance_machines", "particle": "minecraft:block/polished_deepslate"}   # breaking particles: a whole material texture, not a scrap of the sheet (particles.py)
 
 def box(part, lo, hi, mat, rot=None, glow=False, faces=None):
     PARTS.setdefault(part, []).append(dict(lo=list(lo), hi=list(hi), mat=mat, rot=rot, glow=glow, faces=faces or {}))

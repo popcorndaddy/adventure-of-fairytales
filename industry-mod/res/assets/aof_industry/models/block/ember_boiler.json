@@ -2,7 +2,7 @@
   "parent": "minecraft:block/block",
   "textures": {
     "s": "aof_industry:block/ember_boiler",
-    "particle": "aof_industry:block/ember_boiler"
+    "particle": "aof_industry:block/ember_boiler_particle"
   },
   "elements": [
     {

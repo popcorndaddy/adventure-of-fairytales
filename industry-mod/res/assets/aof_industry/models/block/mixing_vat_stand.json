@@ -2,7 +2,7 @@
  "render_type": "minecraft:cutout",
  "textures": {
   "a": "aof_industry:block/mixing_vat",
-  "particle": "aof_industry:block/mixing_vat"
+  "particle": "minecraft:block/polished_deepslate"
  },
  "elements": [
   {
