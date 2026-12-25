@@ -55,11 +55,16 @@ public class QuarryRenderer implements BlockEntityRenderer<QuarryControllerBlock
         for (int i = 0; i < 4; i++) lens[i] = new Vec3(pil[i][0] + .5, pil[i][1] + .5, pil[i][2] + .5).add(up.scale(LENS - .5)).subtract(o.getX(), o.getY(), o.getZ());
         if (be.showing()) outline(be, ar, ps, buf, o, now);                         // owner, 25 Dec: the toggle works running or not
         if (!be.running()) {
-            if (!pick.isEmpty()) {                                                  // your pickaxe circles pillar A while idle
-                int n = QuarryRules.picks(be.speedUpgrades());
+            // your pickaxes circle the pillars while idle, shared out among the ones standing (owner, 25 Dec: not all on one, and
+            // none left hanging where a pillar was broken)
+            boolean[] there = be.pillarsThere(ar); int[] standing = new int[4]; int ns = 0;
+            for (int i = 0; i < 4; i++) if (there[i]) standing[ns++] = i;
+            if (!pick.isEmpty() && ns > 0) {
+                int n = QuarryRules.picks(be.pickaxeUpgrades());
                 for (int k = 0; k < n; k++) {
-                    double a = Math.toRadians(k * 360.0 / n + now * 1.2);
-                    Vec3 c = new Vec3(pil[0][0] + .5, pil[0][1] + .5, pil[0][2] + .5).add(up.scale(.5)).subtract(o.getX(), o.getY(), o.getZ())
+                    int pi = standing[k % ns], round = (n - k % ns + ns - 1) / ns, slot = k / ns;   // pickaxes on this pillar, and which one
+                    double a = Math.toRadians(slot * 360.0 / round + now * 1.2 + pi * 40);
+                    Vec3 c = new Vec3(pil[pi][0] + .5, pil[pi][1] + .5, pil[pi][2] + .5).add(up.scale(.5)).subtract(o.getX(), o.getY(), o.getZ())
                             .add(orbit(up, a, .75)).add(up.scale(.05 * Math.sin(now * .1 + k * 1.7)));
                     ps.pushPose(); ps.translate(c.x, c.y, c.z);
                     ps.mulPose(Axis.YP.rotationDegrees((float) (-Math.toDegrees(a) + 25 * Math.sin(now * .05 + k))));

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "PFP",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "aof_industry:moonsilver_spring"
+    },
+    "P": {
+      "item": "minecraft:iron_pickaxe"
+    },
+    "F": {
+      "item": "aof_industry:upgrade_frame"
+    }
+  },
+  "result": {
+    "item": "aof_industry:pickaxe_upgrade"
+  }
+}

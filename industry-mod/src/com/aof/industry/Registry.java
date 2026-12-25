@@ -366,6 +366,8 @@ public final class Registry {
     public static final RegistryObject<Item> UPGRADE_FRAME = item("upgrade_frame");
     public static final RegistryObject<Item> SPEED_UPGRADE = upgrade("speed_upgrade", 4);
     public static final RegistryObject<Item> EFFICIENCY_UPGRADE = upgrade("efficiency_upgrade", 4);
+    /** The Quarry's "more pickaxes" upgrade (owner, 25 Dec). */
+    public static final RegistryObject<Item> PICKAXE_UPGRADE = upgrade("pickaxe_upgrade", 4);
     public static final RegistryObject<Item> ARTIFICERS_WRENCH = ITEMS.register("artificers_wrench", () -> new com.aof.industry.wrench.WrenchItem(new Item.Properties()));
     public static final RegistryObject<Item> PARTS_POUCH = ITEMS.register("parts_pouch", () -> new com.aof.industry.pouch.PartsPouchItem(new Item.Properties()));
     public static final RegistryObject<MenuType<com.aof.industry.pouch.PouchMenu>> POUCH_MENU = MENUS.register("parts_pouch",

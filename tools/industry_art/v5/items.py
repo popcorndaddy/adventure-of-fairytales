@@ -202,7 +202,11 @@ ICONS = {
     "parallel": ("ebrass", ["7.7.7", "7.7.7", "6.6.6", "6.6.6", "5.5.5", "4.4.4"]),
     "efficiency": ("leaf", ["...87", "..876", ".8765", ".765.", "75...", "4...."]),
     "output": ("ember", ["..6..", "..76.", "88876", "77765", "..65.", "..5.."]),
+    # owner, 25 Dec: the Quarry's "more pickaxes" upgrade, a little pickaxe like vanilla's (moonsilver head, letters are the
+    # wooden handle)
+    "pickaxe": ("moon", [".888.", "87f76", "6.f.5", "..e..", "..d..", "..c.."]),
 }
+HANDLE = "wood"
 def upgrade(kind):
     """A brass octagonal badge (13 px) with a dark recessed face and the upgrade's icon."""
     g = {}
@@ -221,6 +225,7 @@ def upgrade(kind):
         for j, row in enumerate(rows):
             for i, ch in enumerate(row):
                 if ch in "12345678": g[(5 + i, 5 + j)] = (ramp, int(ch))
+                elif ch in "abcdefgh": g[(5 + i, 5 + j)] = (HANDLE, "abcdefgh".index(ch) + 1)
     return add_outline(grid_image(g, "brass"), "brass")
 
 def all_items():
@@ -235,4 +240,5 @@ def all_items():
         "crushing_die": die("crushing"), "plate_die": die("plate"), "gear_die": die("gear"), "wire_die": die("wire"),
         "upgrade_frame": upgrade("frame"), "speed_upgrade": upgrade("speed"), "parallel_upgrade": upgrade("parallel"),
         "efficiency_upgrade": upgrade("efficiency"), "output_upgrade": upgrade("output"),
+        "pickaxe_upgrade": upgrade("pickaxe"),
     }

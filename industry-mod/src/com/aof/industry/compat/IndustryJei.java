@@ -109,6 +109,7 @@ public final class IndustryJei implements IModPlugin {
         info(r, Registry.EMBER_ENGINE.get(), "jei.aof_industry.info.ember_engine");
         info(r, Registry.UPGRADE_FRAME.get(), "jei.aof_industry.info.upgrade_frame");
         info(r, Registry.EFFICIENCY_UPGRADE.get(), "jei.aof_industry.info.efficiency");
+        info(r, Registry.PICKAXE_UPGRADE.get(), "jei.aof_industry.info.pickaxe_upgrade");
         // the magic chapters: item id -> page (written with the journal by tools/industry_book/journal.py)
         String[][] later = {{"budding_resonance", "budding_resonance"}, {"resonance_compass", "resonance_compass"}, {"resonance_extractor", "resonance_extractor"},
                 {"resonance_attuner", "resonance_attuner"}, {"resonance_cell", "resonance_cell"}, {"inspectors_spectacles", "inspectors_spectacles"},

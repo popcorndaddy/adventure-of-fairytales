@@ -43,7 +43,7 @@ import java.util.List;
  * The Quarry Controller (Chapter 14, owner approved 23 Dec): the block you right-click to run the Arcane Quarry. Its screen sets
  * the width, length and depth (or down to bedrock), holds the pickaxe and up to four upgrades, has Show area, Start and Stop, and a
  * Ignore List of things to throw away. The area lies out from its back, and while the area shows it draws the box, the centre
- * and where any missing pillar goes. Running, its pickaxe (more with Speed Upgrades) swings at each block,
+ * and where any missing pillar goes. Running, its pickaxes (more with Pickaxe Upgrades, faster with Speed Upgrades) swing at each block,
  * the blocks' drops twirl up through the light, and they float on to the Rune Core when a pillar is in its range. With no Core they
  * go into a container touching the controller. With neither it won't start, and it stops when that container is full (owner,
  * 23 Dec: its old hidden store made items look as if they vanished, so it was removed). Each block takes
@@ -82,10 +82,19 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
     final ItemStackHandler tools = new ItemStackHandler(5) {
         @Override public boolean isItemValid(int slot, ItemStack s) {
             if (slot == 0) return s.getItem() instanceof net.minecraft.world.item.PickaxeItem;
-            return s.is(Registry.SPEED_UPGRADE.get()) || s.is(Registry.EFFICIENCY_UPGRADE.get());
+            return s.is(Registry.SPEED_UPGRADE.get()) || s.is(Registry.PICKAXE_UPGRADE.get()) || s.is(Registry.EFFICIENCY_UPGRADE.get());
         }
-        @Override public int getSlotLimit(int slot) { return slot == 0 ? 1 : 4; }
-        @Override protected void onContentsChanged(int slot) { setChanged(); if (slot == 0) sync(); }
+        @Override public int getSlotLimit(int slot) { return slot == 0 ? 1 : QuarryRules.MOST_EACH; }
+        /** Owner, 25 Dec: up to four of each upgrade, and no more once there are four (in any of the slots). */
+        @Override public ItemStack insertItem(int slot, ItemStack s, boolean simulate) {
+            if (slot == 0 || s.isEmpty()) return super.insertItem(slot, s, simulate);
+            int room = QuarryRules.MOST_EACH - count(s.getItem());
+            if (room <= 0) return s;
+            if (s.getCount() <= room) return super.insertItem(slot, s, simulate);
+            ItemStack left = super.insertItem(slot, s.copyWithCount(room), simulate);
+            return s.copyWithCount(s.getCount() - room + left.getCount());
+        }
+        @Override protected void onContentsChanged(int slot) { setChanged(); sync(); }
     };
 
     public QuarryControllerBlockEntity(BlockPos p, BlockState s) { super(Registry.QUARRY_CONTROLLER_BE.get(), p, s); }
@@ -98,7 +107,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
     public void setPickaxe(ItemStack s) { tools.setStackInSlot(0, s); }
     public Status status() { return status; } public int layer() { return ck; }
     public int pillarsPlaced() { return pillarsPlaced; }
-    public int speedUpgrades() { return count(Registry.SPEED_UPGRADE.get()); }
+    public int pickaxeUpgrades() { return count(Registry.PICKAXE_UPGRADE.get()); }
 
     // ---- the area -------------------------------------------------------------------------------------------------------------
     /** The way the area lies from the controller: straight out from its back (away from whoever placed it). */
@@ -271,7 +280,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         }
         if (!roomForMore()) { status = Status.FULL; if (any) sync(); return; }
         // free pickaxes take the next blocks
-        int want = QuarryRules.picks(count(Registry.SPEED_UPGRADE.get())), looks = 0, total = layers(ar);
+        int want = QuarryRules.picks(pickaxeUpgrades()), looks = 0, total = layers(ar);
         while (picks.size() < want && looks < 256) {
             if (ck >= total) { if (picks.isEmpty()) { status = Status.DONE; running = false; lights(false); changed(); } break; }
             BlockPos b = pos(ar.block(ci, cj, ck)); looks++;
@@ -295,7 +304,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         float h = st.getDestroySpeed(level, b); if (h < 0) return -1;
         if (st.requiresCorrectToolForDrops() && !pick.isCorrectToolForDrops(st)) return -1;
         double speed = QuarryRules.speed(Math.max(1, pick.getDestroySpeed(st)), EnchantmentHelper.getItemEnchantmentLevel(Enchantments.BLOCK_EFFICIENCY, pick));
-        return QuarryRules.strikes(h, speed);
+        return QuarryRules.strikes(h, speed * QuarryRules.speedFactor(count(Registry.SPEED_UPGRADE.get())));
     }
     private void breakBlock(QuarryRules.Area ar, BlockPos b, BlockState st, ItemStack pick) {
         ServerLevel sl = (ServerLevel) level;
