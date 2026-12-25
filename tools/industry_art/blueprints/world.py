@@ -73,12 +73,12 @@ def models_for(state):
                 if best is None or len(want) > best[0]: best = (len(want), v)
         if best is None: best = (0, next(iter(bs['variants'].values())))
         v = best[1]; v = v[0] if isinstance(v, list) else v
-        out.append((v['model'], v.get('x', 0), v.get('y', 0)))
+        out.append((v['model'], v.get('x', 0), v.get('y', 0), v.get('uvlock', False)))
     else:
         for part in bs['multipart']:
             if 'when' not in part or matches(part['when'], props):
                 for v in (part['apply'] if isinstance(part['apply'], list) else [part['apply']]):
-                    out.append((v['model'], v.get('x', 0), v.get('y', 0)))
+                    out.append((v['model'], v.get('x', 0), v.get('y', 0), v.get('uvlock', False)))
     return out
 
 _full = {}
@@ -141,7 +141,7 @@ class World:
 
     def _block(self, s, bx, by, bz, st):
         if st.startswith('minecraft:water'): return self._water(s, bx, by, bz, st)
-        for ref, rx, ry in models_for(st):
+        for ref, rx, ry, lock in models_for(st):
             els, res = model(ref)
             for e in els:
                 lo, hi = e['from'], e['to']
@@ -155,6 +155,16 @@ class World:
                         if n and n == st and any(w in st for w in ('glass', 'water', 'leaves')): continue
                     t = res(f['texture'])
                     if not t: continue
+                    uv = f.get('uv', default_uv(name, lo, hi)); uvrot = f.get('rotation', 0)
+                    if lock and not er and (rx or ry):      # uvlock: the texture stays lined up with the world, as in game
+                        pa, pb = rot(tuple(lo), rx, ry), rot(tuple(hi), rx, ry)
+                        rlo = [min(a, b) for a, b in zip(pa, pb)]; rhi = [max(a, b) for a, b in zip(pa, pb)]
+                        fname = {v: k for k, v in FACE_DIR.items()}[turned_dir(name, rx, ry)]
+                        cs = [(p[0] + bx * 16, p[1] + by * 16, p[2] + bz * 16) for p in corners(fname, rlo, rhi)]
+                        tex = s.tex(t.split(':')[-1] if ':' in t else t)
+                        fd = FACE_DIR[fname]
+                        shade = {(0, 1, 0): 1.0, (0, -1, 0): 0.5, (0, 0, -1): 0.8, (0, 0, 1): 0.8, (1, 0, 0): 0.6, (-1, 0, 0): 0.6}[fd]
+                        s.face(cs, tex, default_uv(fname, rlo, rhi), 0, shade); continue
                     cs = corners(name, lo, hi)
                     if er:
                         o = er['origin']; a = math.radians(er['angle']); co, sn = math.cos(a), math.sin(a)
@@ -173,4 +183,4 @@ class World:
                         tex = tex.copy(); tex[..., :3] *= tint
                     fd = turned_dir(name, rx, ry)
                     shade = {(0, 1, 0): 1.0, (0, -1, 0): 0.5, (0, 0, -1): 0.8, (0, 0, 1): 0.8, (1, 0, 0): 0.6, (-1, 0, 0): 0.6}[fd]
-                    s.face(cs, tex, f.get('uv', default_uv(name, lo, hi)), f.get('rotation', 0), shade)
+                    s.face(cs, tex, uv, uvrot, shade)

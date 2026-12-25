@@ -501,8 +501,292 @@ def mill_house():
     return b
 
 
+BRIDGE = [('minecraft:stone_bricks', 6), ('minecraft:mossy_stone_bricks', 3), ('minecraft:cracked_stone_bricks', 1)]
+
+def stone_bridge():
+    """Stone Bridge, 14 long and 5 wide (12 between the first steps): one stone arch over a stream, a humped deck you walk up by stairs from either
+    bank, stone brick parapets, a keystone over the arch, and a lantern on each corner of the parapets."""
+    b = B(seed=61); L, W = 11, 4                                         # x 0..11 along the bridge, z 0..4 across
+    # deck height (top block) along the bridge: stairs up from the banks, flat over the arch
+    h = {0: 1, 1: 2, 2: 3, 3: 4, 4: 4, 5: 4, 6: 4, 7: 4, 8: 4, 9: 3, 10: 2, 11: 1}
+    stair = {0: 'east', 1: 'east', 2: 'east', 9: 'west', 10: 'west', 11: 'west'}
+    # the arch: open from the stream (y 0) up to these heights, the ring of stone just above
+    opening = {2: 1, 3: 2, 4: 2, 5: 2, 6: 2, 7: 2, 8: 2, 9: 1}
+    for x in range(0, L + 1):
+        for z in range(0, W + 1):
+            top = h[x]
+            for y in range(0, top):                                     # the body of the bridge under the deck
+                if x in opening and y <= opening[x]: continue
+                b.put(x, y, z, BRIDGE)
+            if x in stair: b.put(x, top, z, st('stone_brick_stairs', facing=stair[x]))
+            else: b.put(x, top, z, PAVING if 0 < z < W else 'minecraft:stone_bricks')
+    for z in range(0, W + 1):                                           # the arch ring, a keystone at the crown
+        b.put(2, 2, z, st('stone_brick_stairs', facing='west', half='top'))
+        b.put(9, 2, z, st('stone_brick_stairs', facing='east', half='top'))
+        b.put(3, 3, z, st('stone_brick_stairs', facing='west', half='top'))
+        b.put(8, 3, z, st('stone_brick_stairs', facing='east', half='top'))
+        for x in (4, 7): b.put(x, 3, z, 'minecraft:stone_bricks')
+        for x in (5, 6): b.put(x, 3, z, 'minecraft:chiseled_stone_bricks')
+    # parapets on both sides: stone brick walls on the deck's edge, a lantern on each corner post
+    for x in range(0, L + 1):
+        for z in (0, W):
+            b.put(x, h[x] + 1, z, st('stone_brick_wall'))
+    for x in (0, L):
+        for z in (0, W): b.put(x, h[x] + 2, z, st('lantern'))
+    # the banks: the abutments go one block into the ground so the bridge sits firm, and a first step at each end
+    for x in (0, 1, 10, 11): b.fill(x, -1, 0, x, -1, W, 'minecraft:stone_bricks')
+    for z in range(0, W + 1):
+        b.put(-1, 0, z, st('stone_brick_stairs', facing='east')); b.put(L + 1, 0, z, st('stone_brick_stairs', facing='west'))
+        b.put(-1, -1, z, 'minecraft:stone_bricks'); b.put(L + 1, -1, z, 'minecraft:stone_bricks')
+    b.finish()
+    return b
+
+
+def farm_plot():
+    """Farm Plot, 21 x 21: four 9 x 9 fields of farmland, each with one water block in the middle so every block of the
+    field is watered, a path cross between them with a lamp post where the paths meet, a fence all round on a stone
+    curb with log corner posts and lanterns, and a gate in the middle of every side."""
+    b = B(seed=71); N = 20
+    b.fill(0, 0, 0, N, 0, N, STONE)                                     # the curb under the fence
+    b.fill(1, 0, 1, N - 1, 0, N - 1, st('farmland', moisture='7'))
+    b.fill(10, 0, 1, 10, 0, N - 1, 'minecraft:dirt_path'); b.fill(1, 0, 10, N - 1, 0, 10, 'minecraft:dirt_path')
+    for x, z in ((5, 5), (15, 5), (5, 15), (15, 15)):
+        b.put(x, 0, z, 'minecraft:water'); b.put(x, -1, z, 'minecraft:dirt')
+    for x in range(0, N + 1):                                           # fence on the curb, a gate on each side's path
+        for z in (0, N): b.put(x, 1, z, st('spruce_fence'))
+    for z in range(1, N):
+        for x in (0, N): b.put(x, 1, z, st('spruce_fence'))
+    b.put(10, 1, 0, st('spruce_fence_gate', facing='north')); b.put(10, 1, N, st('spruce_fence_gate', facing='south'))
+    b.put(0, 1, 10, st('spruce_fence_gate', facing='west')); b.put(N, 1, 10, st('spruce_fence_gate', facing='east'))
+    for x, z in ((0, 0), (N, 0), (0, N), (N, N)):                       # log corner posts with lanterns on top
+        b.fill(x, 1, z, x, 2, z, LOGY('stripped_spruce')); b.put(x, 3, z, st('lantern'))
+    for x, z in ((9, 0), (11, 0), (9, N), (11, N), (0, 9), (0, 11), (N, 9), (N, 11)):   # lanterns either side of each gate
+        b.put(x, 2, z, st('lantern'))
+    lamp_post(b, 10, 1, 10, fence='spruce_fence', h=3)                  # where the paths meet
+    b.put(10, 0, 10, 'minecraft:stone_bricks')
+    b.finish()
+    return b
+
+
+def dock():
+    """Dock, 13 x 17: a stone-edged harbour of water two deep, a spruce pier down the middle on log piles, a mooring post
+    with a lantern at each of the three boat spots (the boats are part of the build: the Rune Core sets them on the water
+    from boat items, or you place them by hand at the marked spots), lanterns along the pier, and a landing at the shore
+    with steps up. The far end wall keeps the water in wherever it's built; on a lake or the sea you can open it."""
+    b = B(seed=81); X, Z0, Z1 = 10, -14, -1                              # the water: x 0..10, z -14..-1
+    b.fill(-1, -2, Z0 - 1, X + 1, -2, Z1, 'minecraft:stone')            # bed
+    for z in range(Z0 - 1, Z1 + 1):                                     # quay walls, their tops level with the shore
+        for x in (-1, X + 1): b.fill(x, -1, z, x, 0, z, BRIDGE)
+    b.fill(-1, -1, Z0 - 1, X + 1, 0, Z0 - 1, BRIDGE)
+    b.fill(0, -1, Z0, X, 0, Z1, 'minecraft:water')
+    # the landing on the shore, with stone steps up to it and lanterns on posts
+    b.fill(-1, -1, 0, X + 1, -1, 0, BRIDGE); b.fill(-1, 0, 0, X + 1, 0, 3, STONE); b.fill(2, 1, 0, 8, 1, 2, 'minecraft:spruce_planks')
+    for x in (2, 8): b.fill(x, 1, 0, x, 1, 2, LOGZ('stripped_spruce'))
+    for x in range(3, 8): b.put(x, 1, 3, st('spruce_stairs', facing='north'))
+    for x in range(3, 8): b.put(x, 0, 4, st('stone_brick_stairs', facing='north'))   # a step up from the shore
+    for x in (1, 9): lamp_post(b, x, 1, 1, fence='spruce_fence', h=2)
+    # the pier: spruce planks over the water, log edges, on log piles down to the bed
+    for z in range(Z0 + 1, 0):
+        b.put(4, 1, z, LOGZ('stripped_spruce')); b.put(6, 1, z, LOGZ('stripped_spruce')); b.put(5, 1, z, 'minecraft:spruce_planks')
+    for z in range(Z0 + 1, 0, 3):
+        for x in (4, 6): b.fill(x, -1, z, x, 0, z, LOGY('spruce'))
+    b.fill(3, 1, Z0 + 1, 7, 1, Z0 + 2, 'minecraft:spruce_planks')        # a wider end to turn round on
+    for x in (3, 7): b.fill(x, -1, Z0 + 1, x, 0, Z0 + 1, LOGY('spruce'))
+    for x in (3, 7): lamp_post(b, x, 2, Z0 + 1, fence='spruce_fence', h=1, base='spruce_fence')
+    # mooring posts at the three boat spots, each with a lantern (two on the east side, one on the west)
+    b.boats = []
+    for x, z, side in ((6, -4, 1), (6, -10, 1), (4, -7, -1)):
+        b.put(x, 2, z, st('spruce_fence')); b.put(x, 3, z, st('lantern'))
+        b.boats.append((x + 2 * side, 0, z, 'minecraft:oak_boat', 90 if side > 0 else 270))
+    b.finish()
+    return b
+
+
+DEEPWALL = [('minecraft:deepslate_bricks', 5), ('minecraft:cobbled_deepslate', 2), ('minecraft:cracked_deepslate_bricks', 1),
+            ('minecraft:deepslate_tiles', 1)]
+CASTLE = [('minecraft:stone_bricks', 6), ('minecraft:cobblestone', 2), ('minecraft:andesite', 1), ('minecraft:mossy_stone_bricks', 2),
+          ('minecraft:cracked_stone_bricks', 1)]
+
+def wizards_tower():
+    """Wizard's Tower (found only), 9 x 9 and 24 high: an eight-sided deepslate tower on a stone plinth, four floors joined by
+    a ladder, windows on every side, a little balcony off the top floor, and a tall deepslate tile spire with an amethyst
+    point. Polished deepslate bands mark each floor."""
+    from build import octagon, ring, cone
+    b = B(seed=91); C = 4
+    for (x, z) in octagon(C, C, 5): b.put(x, 0, z, STONE)               # plinth
+    inner = octagon(C, C, 3); wall = ring(octagon(C, C, 4))
+    for (x, z) in octagon(C, C, 4):
+        if (x, z) not in wall: b.put(x, 0, z, 'minecraft:polished_deepslate')
+    for y in range(1, 20):
+        for (x, z) in wall: b.put(x, y, z, 'minecraft:polished_deepslate' if y in (5, 10, 15) else DEEPWALL)
+    for y in (5, 10, 15):                                               # floors, a hole for the ladder at the back
+        for (x, z) in octagon(C, C, 4):
+            if (x, z) not in wall: b.put(x, y, z, 'minecraft:dark_oak_planks')
+        b.put(C - 1, y, C + 3, 'minecraft:air')
+    ladder(b, C - 1, C + 3, 1, 15, 'north')
+    door(b, C, 1, 0, 'dark_oak', 'south'); b.put(C, 0, -2, st('deepslate_brick_stairs', facing='south'))
+    # windows: every side on every floor (the front door takes the ground floor's), tall ones on the top floor
+    for y, h in ((2, 2), (7, 2), (12, 2), (16, 3)):
+        for (x, z, f) in ((C, 8, 'south'), (0, C, 'west'), (8, C, 'east')) + (((C, 0, 'north'),) if y in (7, 12) else ()):
+            window(b, x, y, z, f, 'dark_oak', h=h, shutters=False, sill='deepslate_brick_stairs', glass='purple_stained_glass_pane')
+    # the balcony off the top floor, on brackets, with a rail and lanterns at its corners
+    door(b, C, 16, 0, 'dark_oak', 'south')
+    for x in range(C - 1, C + 2):
+        for z in (-2, -1):
+            b.put(x, 15, z, 'minecraft:dark_oak_planks'); b.put(x, 14, z, st('deepslate_brick_stairs', facing='south', half='top'))
+    for x in range(C - 2, C + 3): b.put(x, 16, -3, st('dark_oak_fence'))
+    for z in (-2, -1): b.put(C - 2, 16, z, st('dark_oak_fence')); b.put(C + 2, 16, z, st('dark_oak_fence'))
+    for x in (C - 2, C + 2): b.put(x, 17, -3, st('lantern'))
+    # the spire
+    for (x, z) in ring(octagon(C, C, 5)): b.put(x, 19, z, st('deepslate_brick_stairs', facing='south', half='top')) if False else None
+    cone(b, C, C, 5, 20, 'deepslate_tile_stairs', 'minecraft:deepslate_tiles', 'minecraft:amethyst_block', steep=True)
+    b.put(C, ridge(b) + 2, C, st('lightning_rod', facing='up')) if False else None
+    for y in (4, 9, 14): b.put(C, y, C - 1, st('lantern', hanging='true'))
+    b.put(C - 1, 16, C, st('lantern'))
+    b.finish()
+    return b
+
+
+def great_hall():
+    """Great Hall (found only), 12 x 19: one long, tall feasting hall. Stone walls below, half-timber above with a row of
+    tall windows down each side, a steep dark oak roof, big double doors under a stone porch at the front, a hearth and
+    chimney halfway along the east wall, and lanterns hanging from the tie beams."""
+    b = B(seed=101); X, Z = 11, 18; W = 'dark_oak'
+    b.fill(0, 0, 0, X, 0, Z, STONE); b.fill(1, 0, 1, X - 1, 0, Z - 1, PAVING)
+    b.box(0, 1, 0, X, 3, Z, BRICKS)
+    b.box(0, 4, 0, X, 7, Z, PLASTER)
+    for z in range(0, Z + 1, 3): posts(b, (0, X), (z,), 1, 7, W)
+    for x in (0, 3, 8, X): posts(b, (x,), (0, Z), 1, 7, W)
+    b.box(0, 4, 0, X, 4, Z, LOGX(W))
+    for z in range(1, Z): b.put(0, 4, z, LOGZ(W)); b.put(X, 4, z, LOGZ(W))
+    plates(b, 0, X, 0, Z, 8, W)
+    # tall windows in every bay along both sides, the east middle bay left for the hearth
+    for z in range(1, Z, 3):
+        window(b, 0, 5, z, 'west', W, w=2, h=2, shutters=False)
+        if z not in (7,): window(b, X, 5, z, 'east', W, w=2, h=2, shutters=False)
+    for x in (1, 9): window(b, x, 5, Z, 'south', W, w=2, h=2, shutters=False)
+    # double doors under a stone porch with a step
+    door(b, 5, 1, 0, W, 'south', 'left'); door(b, 6, 1, 0, W, 'south', 'right')
+    b.fill(3, 0, -3, 8, 0, -1, PAVING)
+    for x in (5, 6): b.put(x, 0, -4, st('stone_brick_stairs', facing='south'))
+    for x in (3, 8): b.fill(x, 1, -3, x, 3, -3, 'minecraft:stone_bricks')
+    b.fill(3, 4, -3, 8, 4, -3, LOGX(W))
+    for z in range(-4, 0):
+        for x, y, f in ((2, 4, 'east'), (9, 4, 'west'), (3, 5, 'east'), (8, 5, 'west'), (4, 6, 'east'), (7, 6, 'west')):
+            b.put(x, y, z, st('dark_oak_stairs', facing=f))
+        b.fill(3, 4, z, 8, 4, z, 'minecraft:dark_oak_planks'); b.fill(4, 5, z, 7, 5, z, 'minecraft:dark_oak_planks')
+        b.fill(5, 6, z, 6, 6, z, st('dark_oak_slab', type='bottom'))
+    b.fill(3, 4, -3, 8, 4, -3, LOGX(W))
+    for x in (4, 7): b.put(x, 3, -3, st('lantern', hanging='true'))
+    # tie beams, lanterns hanging from them on chains
+    for z in (3, 9, 15):
+        b.fill(1, 8, z, X - 1, 8, z, LOGX(W))
+        for x in (3, 8): b.put(x, 7, z, st('chain', axis='y')); b.put(x, 6, z, st('lantern', hanging='true'))
+    top = b.gable(0, X, 0, Z, 9, 'dark_oak_stairs', 'dark_oak_slab', along='z', over=1, gable_fill='minecraft:spruce_planks')
+    eaves(b, 0, X, 0, Z, 9, 'spruce_stairs', along='z', over=1)
+    gable_trim(b, 0, X, 0, Z, 9, 'dark_oak_stairs', along='z', over=1)
+    for z in (0, Z): gable_frame(b, 'z', z, 0, X, 9, top, PLASTER, 'dark_oak', window=False)
+    chimney(b, X, 7, 'east', ridge(b) + 1, BRICKS, base=STONE)
+    b.finish()
+    return b
+
+
+def castle_keep():
+    """Castle Keep (found only), 15 x 15 and 22 high: a square stone keep with a round of battlements on its roof, a solid
+    turret at each corner rising above them, three floors joined by a ladder up to a hatch onto the roof, arrow-slit
+    windows, and a door under a carved stone arch with steps and lanterns."""
+    b = B(seed=111); N = 12
+    b.fill(-2, 0, -2, N + 2, 0, N + 2, STONE); b.fill(1, 0, 1, N - 1, 0, N - 1, PAVING)
+    for y in range(1, 18): b.box(0, y, 0, N, y, N, CASTLE)
+    for cx in (0, N):                                                   # corner turrets, 3 x 3, up past the battlements
+        for cz in (0, N):
+            b.fill(cx - 1, 1, cz - 1, cx + 1, 19, cz - 1 + 2, CASTLE)
+            for dx, dz in ((-1, -1), (1, -1), (-1, 1), (1, 1), (0, -1), (0, 1), (-1, 0), (1, 0)):
+                if (dx + dz) % 2 == 0: b.put(cx + dx, 20, cz + dz, 'minecraft:stone_bricks')
+            b.put(cx, 20, cz, 'minecraft:stone_bricks'); b.put(cx, 21, cz, st('lantern'))
+    for y in (6, 12, 17):                                               # floors and the roof
+        b.fill(1, y, 1, N - 1, y, N - 1, 'minecraft:spruce_planks' if y < 17 else 'minecraft:stone_bricks')
+        b.put(N - 2, y, N - 2, 'minecraft:air')
+    ladder(b, N - 2, N - 2, 1, 17, 'west') if False else None
+    for y in range(1, 18): b.put(N - 2, y, N - 2, st('ladder', facing='north'))
+    for y in range(1, 18): b.put(N - 2, y, N - 1, CASTLE)               # the wall the ladder hangs on
+    b.put(N - 2, 18, N - 2, st('spruce_trapdoor', facing='north', half='bottom', open='false')) if False else None
+    b.put(N - 2, 17, N - 2, st('spruce_trapdoor', facing='north', half='top', open='false'))
+    b.put(N - 2, 17, N - 2, st('ladder', facing='north')); b.put(N - 2, 18, N - 2, 'minecraft:air')
+    for x in range(1, N):                                               # battlements round the roof
+        for z in (0, N):
+            if x % 2 == 0: b.put(x, 18, z, 'minecraft:stone_bricks')
+    for z in range(1, N):
+        for x in (0, N):
+            if z % 2 == 0: b.put(x, 18, z, 'minecraft:stone_bricks')
+    # arrow slits
+    for y in (3, 8, 14):
+        for p in (3, N - 3):
+            for (x, z, f) in ((p, N, 'south'), (0, p, 'west'), (N, p, 'east'), (p, 0, 'north')):
+                b.put(x, y, z, st('glass_pane')); b.put(x, y + 1, z, st('glass_pane'))
+    # the door: a stone arch, steps and lanterns on brackets
+    door(b, 6, 1, 0, 'spruce', 'south')
+    b.put(5, 3, 0, st('stone_brick_stairs', facing='east', half='top')); b.put(7, 3, 0, st('stone_brick_stairs', facing='west', half='top'))
+    b.put(6, 3, 0, 'minecraft:chiseled_stone_bricks')
+    for x in (5, 6, 7): b.put(x, 0, -1, PAVING); b.put(x, 0, -2, PAVING); b.put(x, 0, -3, st('stone_brick_stairs', facing='south'))
+    for x in (4, 8): bracket_lantern(b, x, 3, 0, 'north', fence='dark_oak_fence')
+    for y in (5, 11, 16):
+        for (x, z) in ((3, 3), (9, 3), (3, 9), (6, 6)): b.put(x, y, z, st('lantern', hanging='true'))
+    b.finish()
+    return b
+
+
+def hilltop_chapel():
+    """Hilltop Chapel (found only), 9 x 20: a stone chapel with a bell tower at the front. Tall windows down both sides
+    between stone buttresses, a steep deepslate tile roof, a round window in the back gable, a raised altar step inside,
+    and a bell in the belfry under a pointed spire, reached by a ladder."""
+    b = B(seed=121); X, Z = 8, 14
+    b.fill(-1, 0, -5, X + 1, 0, Z + 1, STONE); b.fill(1, 0, 1, X - 1, 0, Z - 1, PAVING)
+    b.box(0, 1, 0, X, 6, Z, BRICKS)
+    plates(b, 0, X, 0, Z, 7, 'dark_oak')
+    for z in range(3, Z, 3):                                            # buttresses between the windows
+        for x, f in ((-1, 'east'), (X + 1, 'west')):
+            b.fill(x, 1, z, x, 3, z, 'minecraft:stone_bricks'); b.put(x, 4, z, st('stone_brick_stairs', facing=f))
+    for z in (1, 4, 7, 10, 13):                                         # tall windows
+        if z == 13: continue
+        for x, f in ((0, 'west'), (X, 'east')):
+            window(b, x, 2, z + 1, f, 'dark_oak', h=3, shutters=False)
+    # inside: the altar step at the back, lanterns hanging from the tie beams
+    b.fill(1, 1, Z - 3, X - 1, 1, Z - 1, st('stone_brick_slab', type='bottom'))
+    b.put(4, 2, Z - 2, 'minecraft:chiseled_stone_bricks') if False else None
+    b.put(4, 1, Z - 2, 'minecraft:chiseled_stone_bricks')
+    for z in (3, 7, 11):
+        b.fill(1, 7, z, X - 1, 7, z, LOGX('dark_oak'))
+        for x in (2, 6): b.put(x, 6, z, st('lantern', hanging='true'))
+    # roof, and a round window in the back gable
+    top = b.gable(0, X, 0, Z, 8, 'deepslate_tile_stairs', 'deepslate_tile_slab', along='z', over=1, gable_fill='minecraft:stone_bricks')
+    eaves(b, 0, X, 0, Z, 8, 'stone_brick_stairs', along='z', over=1)
+    gable_trim(b, 0, X, 0, Z, 8, 'deepslate_tile_stairs', along='z', over=1)
+    for x, y in ((3, 10), (4, 10), (5, 10), (4, 9), (4, 11)): b.put(x, y, Z, st('glass_pane'))
+    # the bell tower at the front: door into it, open into the nave, a ladder up to the belfry
+    T0, T1 = 2, 6
+    for y in range(1, 18): b.box(T0, y, -4, T1, y, 0, BRICKS)
+    b.fill(T0 + 1, 1, 0, T1 - 1, 3, 0, 'minecraft:air')                    # open into the nave
+    door(b, 4, 1, -4, 'dark_oak', 'south'); b.put(4, 0, -6, st('stone_brick_stairs', facing='south')); b.put(4, 0, -5, PAVING)
+    b.put(4, 3, -4, 'minecraft:chiseled_stone_bricks')
+    for y in range(1, 14): b.put(T1 - 1, y, -3, st('ladder', facing='west'))
+    b.fill(T0 + 1, 13, -3, T1 - 1, 13, -1, 'minecraft:spruce_planks'); b.put(T1 - 1, 13, -3, st('ladder', facing='west'))
+    for (x, z) in ((4, -4), (4, 0), (T0, -2), (T1, -2)):                  # belfry openings on all four sides
+        b.fill(x, 14, z, x, 15, z, 'minecraft:air')
+    b.fill(T0 + 1, 17, -3, T1 - 1, 17, -1, 'minecraft:spruce_planks')
+    b.put(4, 16, -2, st('bell', attachment='ceiling', facing='north'))
+    hip(b, T0 - 1, T1 + 1, -5, 1, 18, 'deepslate_tile_stairs', 'minecraft:deepslate_tiles', under='minecraft:deepslate_tiles', steep=True)
+    b.put(4, 4, -2, st('lantern', hanging='true')) if False else None
+    b.put(4, 12, -2, st('lantern', hanging='true')); b.put(3, 14, -2, st('lantern'))
+    b.put(4, 3, -2, st('lantern', hanging='true')) if False else None
+    b.finish()
+    return b
+
+
 BUILDINGS = {'settlers_cottage': cottage, 'family_house': family_house, 'storage_barn': storage_barn, 'greenhouse': greenhouse,
-             'artificers_workshop': workshop, 'watchtower': watchtower, 'blacksmiths_workshop': blacksmiths_workshop, 'mill_house': mill_house}
+             'artificers_workshop': workshop, 'watchtower': watchtower, 'blacksmiths_workshop': blacksmiths_workshop, 'mill_house': mill_house,
+             'stone_bridge': stone_bridge, 'farm_plot': farm_plot, 'dock': dock,
+             'wizards_tower': wizards_tower, 'great_hall': great_hall, 'castle_keep': castle_keep, 'hilltop_chapel': hilltop_chapel}
 
 def preview(name, b, out):
     """Two views (front-east and back-west), each as large as fits, with the size and the main materials."""

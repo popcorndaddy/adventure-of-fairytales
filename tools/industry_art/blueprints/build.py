@@ -252,12 +252,16 @@ def ridge(b):
     return max(y for (x, y, z), s in b.b.items() if s and ('_stairs' in s or '_slab' in s))
 
 
-def hip(b, x0, x1, z0, z1, y, stairs, cap, under=None):
+def hip(b, x0, x1, z0, z1, y, stairs, cap, under=None, steep=False):
     """A hipped (pyramid) roof over x0..x1, z0..z1 (already including any overhang), eaves at height y: each layer a ring of
     stairs one block in from the one below, all facing up the slope, corners worked out by finish(). cap tops it off."""
     k = 0
     while x0 + k <= x1 - k and z0 + k <= z1 - k:
-        a0, a1, c0, c1, yy = x0 + k, x1 - k, z0 + k, z1 - k, y + k
+        a0, a1, c0, c1, yy = x0 + k, x1 - k, z0 + k, z1 - k, y + (2 * k if steep else k)
+        if steep and k:                                # a course of blocks under each ring: twice as steep
+            for x in range(a0, a1 + 1):
+                for z in range(c0, c1 + 1):
+                    if x in (a0, a1) or z in (c0, c1): b.put(x, yy - 1, z, under); b.put(x, yy - 2, z, under)
         if k and under:                                # boards under each ring, so the roof is solid like a player's
             for x in range(a0, a1 + 1):
                 for z in range(c0, c1 + 1):
@@ -279,3 +283,36 @@ def hip(b, x0, x1, z0, z1, y, stairs, cap, under=None):
 def ladder(b, x, z, y0, y1, facing):
     """A ladder from y0 to y1 on the wall behind it ('facing' is the way it faces, out from that wall)."""
     for y in range(y0, y1 + 1): b.put(x, y, z, st('ladder', facing=facing))
+
+
+def octagon(cx, cz, r, cut=None):
+    """The cells of an octagon of radius r round (cx, cz): a square with its corners cut off."""
+    cut = (r + 1) // 2 if cut is None else cut
+    return {(cx + dx, cz + dz) for dx in range(-r, r + 1) for dz in range(-r, r + 1) if abs(dx) + abs(dz) <= 2 * r - cut}
+
+
+def ring(cells):
+    """The edge cells of a set of cells (those with a side open to the outside)."""
+    return {(x, z) for (x, z) in cells if any((x + dx, z + dz) not in cells for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
+
+
+def cone(b, cx, cz, r, y, stairs, under, cap, steep=False):
+    """A pointed roof over an octagon: rings of stairs, each one in and one up, every stair facing the middle, boards
+    under each ring so it is solid; cap on the point. Returns the height of the point."""
+    k = 0
+    while r - k >= 1:
+        cells = octagon(cx, cz, r - k, cut=max(0, (r - k + 1) // 2))
+        yy = y + (2 * k if steep else k)
+        for (x, z) in ring(cells):
+            dx, dz = cx - x, cz - z
+            f = ('east' if dx > 0 else 'west') if abs(dx) >= abs(dz) else ('south' if dz > 0 else 'north')
+            if steep and k:
+                b.put(x, yy - 2, z, under); b.put(x, yy - 1, z, under); b.put(x, yy, z, st(stairs, facing=f))
+            else:
+                b.put(x, yy, z, st(stairs, facing=f))
+                if k and b.get(x, yy - 1, z) in (None, 'minecraft:air'): b.put(x, yy - 1, z, under)
+        k += 1
+    yy = y + (2 * k if steep else k)
+    if steep: b.put(cx, yy - 2, cz, under); b.put(cx, yy - 1, cz, under); b.put(cx, yy, cz, cap); return yy
+    b.put(cx, yy - 1, cz, under); b.put(cx, yy, cz, cap)
+    return yy
