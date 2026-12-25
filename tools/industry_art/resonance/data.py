@@ -23,7 +23,7 @@ BLOCK_DISPLAY = {  # vanilla block.json's
 for n in CUBES:
     w(f'{A}/blockstates/{n}.json', {"variants": {"": [dict({"model": f"{M}:block/{n}"}, **({"y": y} if y else {})) for y in (0, 90, 180, 270)]}})
     w(f'{A}/models/item/{n}.json', {"parent": f"{M}:block/{n}"})
-DRAIN = {0: '', 1: '_dim', 2: '_dark'}   # how far an Extractor has drawn a crystal (owner, 22 Dec)
+DRAIN = {k: '' if k == 0 else '_dark' if k == 6 else f'_drain{k}' for k in range(7)}   # how far an Extractor has drawn a crystal, in six steps (owner, 22 and 25 Dec)
 for n in CRYSTALS[:3]:
     w(f'{A}/blockstates/{n}.json', {"variants": {f"drain={d},facing={f}": dict({"model": f"{M}:block/{n}{k}"}, **r)
                                                  for f, r in FACING.items() for d, k in DRAIN.items()}})

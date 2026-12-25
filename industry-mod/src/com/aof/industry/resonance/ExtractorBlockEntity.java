@@ -71,7 +71,7 @@ public class ExtractorBlockEntity extends BlockEntity {
             for (var it = targets.iterator(); it.hasNext(); ) {
                 BlockPos p = it.next();
                 BlockState c = level.getBlockState(p);
-                if (!(c.getBlock() instanceof ResonanceCrystalBlock.Drainable d) || c.getValue(ResonanceCrystalBlock.Drainable.DRAIN) == 2) {
+                if (!(c.getBlock() instanceof ResonanceCrystalBlock.Drainable d) || c.getValue(ResonanceCrystalBlock.Drainable.DRAIN) == ResonanceCrystalBlock.Drainable.EMPTY) {
                     it.remove(); drawn.remove(p); changed = true; continue;
                 }
                 double holds = d.holds(), was = drawn.getOrDefault(p, ResonanceFlow.startingDrawn(c.getValue(ResonanceCrystalBlock.Drainable.DRAIN), holds));
@@ -81,8 +81,8 @@ public class ExtractorBlockEntity extends BlockEntity {
                 int step = ResonanceFlow.drainStep(was + take, holds);
                 if (step != c.getValue(ResonanceCrystalBlock.Drainable.DRAIN)) {
                     level.setBlockAndUpdate(p, c.setValue(ResonanceCrystalBlock.Drainable.DRAIN, step));
-                    level.playSound(null, p, SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.BLOCKS, step == 2 ? 0.7f : 0.4f, step == 2 ? 0.6f : 1.0f);
-                    if (step == 2) { BuddingResonanceBlock.exhaust(level, p, c); it.remove(); drawn.remove(p); changed = true; }
+                    level.playSound(null, p, SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.BLOCKS, step == ResonanceCrystalBlock.Drainable.EMPTY ? 0.7f : 0.25f, step == ResonanceCrystalBlock.Drainable.EMPTY ? 0.6f : 1.0f + step * 0.05f);
+                    if (step == ResonanceCrystalBlock.Drainable.EMPTY) { BuddingResonanceBlock.exhaust(level, p, c); it.remove(); drawn.remove(p); changed = true; }
                 }
             }
             int whole = (int) (owed + 1e-9);
@@ -103,7 +103,7 @@ public class ExtractorBlockEntity extends BlockEntity {
         List<BlockPos> found = new ArrayList<>();
         for (BlockPos p : BlockPos.betweenClosed(worldPosition.offset(-r, -r, -r), worldPosition.offset(r, r, r))) {
             BlockState c = level.getBlockState(p);
-            if (c.getBlock() instanceof ResonanceCrystalBlock.Drainable && c.getValue(ResonanceCrystalBlock.Drainable.DRAIN) < 2
+            if (c.getBlock() instanceof ResonanceCrystalBlock.Drainable && c.getValue(ResonanceCrystalBlock.Drainable.DRAIN) < ResonanceCrystalBlock.Drainable.EMPTY
                     && p.closerThan(worldPosition, r + 0.5)) found.add(p.immutable());
         }
         found.sort(Comparator.comparingDouble(p -> p.distSqr(worldPosition)));

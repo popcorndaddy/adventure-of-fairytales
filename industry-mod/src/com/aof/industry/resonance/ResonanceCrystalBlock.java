@@ -33,10 +33,12 @@ public class ResonanceCrystalBlock extends AmethystClusterBlock {
 
     /**
      * A sliver, bloom or cluster: it holds Raw Resonance that a Resonance Extractor can draw out (owner, 22 Dec). DRAIN is how far
-     * it has been drawn: 0 full, 1 dim (half gone), 2 dark (empty for good). A dimmer crystal gives less light and fewer motes.
+     * it has been drawn, in six steps: 0 full, 3 dim (half gone), 6 dark (empty for good). It fades a step at a time, giving less
+     * light and fewer motes (owner, 25 Dec: "slowly fade the less resonance it has in it, right now it's on or off").
      */
     public static class Drainable extends ResonanceCrystalBlock {
-        public static final IntegerProperty DRAIN = IntegerProperty.create("drain", 0, 2);
+        public static final int EMPTY = 6;
+        public static final IntegerProperty DRAIN = IntegerProperty.create("drain", 0, EMPTY);
         private final ResonanceRules.Stage stage;
 
         public Drainable(ResonanceRules.Stage stage, int height, int offset, int motes, Properties p) { super(height, offset, motes, p); this.stage = stage; }
@@ -49,9 +51,9 @@ public class ResonanceCrystalBlock extends AmethystClusterBlock {
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { super.createBlockStateDefinition(b); b.add(DRAIN); }
         @Override protected int motes(BlockState state) {
             int d = state.getValue(DRAIN), m = super.motes(state);
-            return d == 2 || m <= 0 ? 0 : m * (1 + d * 2);
+            return d == EMPTY || m <= 0 ? 0 : m * (1 + d);
         }
-        /** Light for the Registry: full crystals glow at light, dim at half, dark not at all. */
-        public static int light(BlockState s, int light) { return s.hasProperty(DRAIN) ? light * (2 - s.getValue(DRAIN)) / 2 : light; }
+        /** Light for the Registry: full crystals glow at light, fading a step at a time to nothing when dark. */
+        public static int light(BlockState s, int light) { return s.hasProperty(DRAIN) ? Math.round(light * (EMPTY - s.getValue(DRAIN)) / (float) EMPTY) : light; }
     }
 }

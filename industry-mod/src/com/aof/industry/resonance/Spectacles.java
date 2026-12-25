@@ -69,7 +69,7 @@ public final class Spectacles {
                     if (!p.closerThan(at, r)) continue;
                     if (s.is(Registry.BUDDING_RESONANCE.get())) { out.add(new Crystal(p, 0, true)); continue; }
                     var d = (ResonanceCrystalBlock.Drainable) s.getBlock(); int step = s.getValue(ResonanceCrystalBlock.Drainable.DRAIN);
-                    out.add(new Crystal(p, step == 2 ? 0 : (long) (d.holds() - ResonanceFlow.startingDrawn(step, d.holds())), false));
+                    out.add(new Crystal(p, step == ResonanceCrystalBlock.Drainable.EMPTY ? 0 : (long) (d.holds() - ResonanceFlow.startingDrawn(step, d.holds())), false));
                 }
             }
         }

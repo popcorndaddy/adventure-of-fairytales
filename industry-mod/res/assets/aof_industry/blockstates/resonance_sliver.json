@@ -5,10 +5,26 @@
       "x": 180
     },
     "drain=1,facing=down": {
-      "model": "aof_industry:block/resonance_sliver_dim",
+      "model": "aof_industry:block/resonance_sliver_drain1",
       "x": 180
     },
     "drain=2,facing=down": {
+      "model": "aof_industry:block/resonance_sliver_drain2",
+      "x": 180
+    },
+    "drain=3,facing=down": {
+      "model": "aof_industry:block/resonance_sliver_drain3",
+      "x": 180
+    },
+    "drain=4,facing=down": {
+      "model": "aof_industry:block/resonance_sliver_drain4",
+      "x": 180
+    },
+    "drain=5,facing=down": {
+      "model": "aof_industry:block/resonance_sliver_drain5",
+      "x": 180
+    },
+    "drain=6,facing=down": {
       "model": "aof_industry:block/resonance_sliver_dark",
       "x": 180
     },
@@ -18,11 +34,31 @@
       "y": 90
     },
     "drain=1,facing=east": {
-      "model": "aof_industry:block/resonance_sliver_dim",
+      "model": "aof_industry:block/resonance_sliver_drain1",
       "x": 90,
       "y": 90
     },
     "drain=2,facing=east": {
+      "model": "aof_industry:block/resonance_sliver_drain2",
+      "x": 90,
+      "y": 90
+    },
+    "drain=3,facing=east": {
+      "model": "aof_industry:block/resonance_sliver_drain3",
+      "x": 90,
+      "y": 90
+    },
+    "drain=4,facing=east": {
+      "model": "aof_industry:block/resonance_sliver_drain4",
+      "x": 90,
+      "y": 90
+    },
+    "drain=5,facing=east": {
+      "model": "aof_industry:block/resonance_sliver_drain5",
+      "x": 90,
+      "y": 90
+    },
+    "drain=6,facing=east": {
       "model": "aof_industry:block/resonance_sliver_dark",
       "x": 90,
       "y": 90
@@ -32,10 +68,26 @@
       "x": 90
     },
     "drain=1,facing=north": {
-      "model": "aof_industry:block/resonance_sliver_dim",
+      "model": "aof_industry:block/resonance_sliver_drain1",
       "x": 90
     },
     "drain=2,facing=north": {
+      "model": "aof_industry:block/resonance_sliver_drain2",
+      "x": 90
+    },
+    "drain=3,facing=north": {
+      "model": "aof_industry:block/resonance_sliver_drain3",
+      "x": 90
+    },
+    "drain=4,facing=north": {
+      "model": "aof_industry:block/resonance_sliver_drain4",
+      "x": 90
+    },
+    "drain=5,facing=north": {
+      "model": "aof_industry:block/resonance_sliver_drain5",
+      "x": 90
+    },
+    "drain=6,facing=north": {
       "model": "aof_industry:block/resonance_sliver_dark",
       "x": 90
     },
@@ -45,11 +97,31 @@
       "y": 180
     },
     "drain=1,facing=south": {
-      "model": "aof_industry:block/resonance_sliver_dim",
+      "model": "aof_industry:block/resonance_sliver_drain1",
       "x": 90,
       "y": 180
     },
     "drain=2,facing=south": {
+      "model": "aof_industry:block/resonance_sliver_drain2",
+      "x": 90,
+      "y": 180
+    },
+    "drain=3,facing=south": {
+      "model": "aof_industry:block/resonance_sliver_drain3",
+      "x": 90,
+      "y": 180
+    },
+    "drain=4,facing=south": {
+      "model": "aof_industry:block/resonance_sliver_drain4",
+      "x": 90,
+      "y": 180
+    },
+    "drain=5,facing=south": {
+      "model": "aof_industry:block/resonance_sliver_drain5",
+      "x": 90,
+      "y": 180
+    },
+    "drain=6,facing=south": {
       "model": "aof_industry:block/resonance_sliver_dark",
       "x": 90,
       "y": 180
@@ -58,9 +130,21 @@
       "model": "aof_industry:block/resonance_sliver"
     },
     "drain=1,facing=up": {
-      "model": "aof_industry:block/resonance_sliver_dim"
+      "model": "aof_industry:block/resonance_sliver_drain1"
     },
     "drain=2,facing=up": {
+      "model": "aof_industry:block/resonance_sliver_drain2"
+    },
+    "drain=3,facing=up": {
+      "model": "aof_industry:block/resonance_sliver_drain3"
+    },
+    "drain=4,facing=up": {
+      "model": "aof_industry:block/resonance_sliver_drain4"
+    },
+    "drain=5,facing=up": {
+      "model": "aof_industry:block/resonance_sliver_drain5"
+    },
+    "drain=6,facing=up": {
       "model": "aof_industry:block/resonance_sliver_dark"
     },
     "drain=0,facing=west": {
@@ -69,11 +153,31 @@
       "y": 270
     },
     "drain=1,facing=west": {
-      "model": "aof_industry:block/resonance_sliver_dim",
+      "model": "aof_industry:block/resonance_sliver_drain1",
       "x": 90,
       "y": 270
     },
     "drain=2,facing=west": {
+      "model": "aof_industry:block/resonance_sliver_drain2",
+      "x": 90,
+      "y": 270
+    },
+    "drain=3,facing=west": {
+      "model": "aof_industry:block/resonance_sliver_drain3",
+      "x": 90,
+      "y": 270
+    },
+    "drain=4,facing=west": {
+      "model": "aof_industry:block/resonance_sliver_drain4",
+      "x": 90,
+      "y": 270
+    },
+    "drain=5,facing=west": {
+      "model": "aof_industry:block/resonance_sliver_drain5",
+      "x": 90,
+      "y": 270
+    },
+    "drain=6,facing=west": {
       "model": "aof_industry:block/resonance_sliver_dark",
       "x": 90,
       "y": 270

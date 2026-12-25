@@ -34,14 +34,14 @@ public final class HumTests {
         h.setBlock(at, Registry.RESONANCE_EXTRACTOR.get().defaultBlockState().setValue(ExtractorBlock.FACING, Direction.NORTH));
         var e = (ExtractorBlockEntity) h.getBlockEntity(at);
         h.runAfterDelay(20, () -> is(e.state() == ExtractorBlockEntity.State.DRAWING && e.drawing() == 3, "draws from all three, no fuel: " + e.state() + " " + e.drawing()));
-        h.runAfterDelay(300, () -> is(h.getBlockState(budA.above()).getValue(ResonanceCrystalBlock.Drainable.DRAIN) == 1, "the sliver dims at half"));
+        h.runAfterDelay(300, () -> is(h.getBlockState(budA.above()).getValue(ResonanceCrystalBlock.Drainable.DRAIN) >= 3, "the sliver is at least half faded"));
         h.runAfterDelay(740, () -> {
             int mb = e.tank().getFluidAmount();
-            is(!(h.getBlockState(budA.above()).getBlock() instanceof ResonanceCrystalBlock.Drainable d && h.getBlockState(budA.above()).getValue(ResonanceCrystalBlock.Drainable.DRAIN) == 2), "a drained crystal on Budding Resonance crumbles, so a new one can grow");
+            is(!(h.getBlockState(budA.above()).getBlock() instanceof ResonanceCrystalBlock.Drainable d && h.getBlockState(budA.above()).getValue(ResonanceCrystalBlock.Drainable.DRAIN) == ResonanceCrystalBlock.Drainable.EMPTY), "a drained crystal on Budding Resonance crumbles, so a new one can grow");
             is(h.getBlockState(budA).is(Registry.BUDDING_RESONANCE.get()), "Budding Resonance never dies (walkthrough, 23 Dec)");
-            is(h.getBlockState(plain.above()).getValue(ResonanceCrystalBlock.Drainable.DRAIN) == 2, "a crystal on a plain block stays dark for good");
+            is(h.getBlockState(plain.above()).getValue(ResonanceCrystalBlock.Drainable.DRAIN) == ResonanceCrystalBlock.Drainable.EMPTY, "a crystal on a plain block stays dark for good");
             is(h.getBlockState(budB).is(Registry.BUDDING_RESONANCE.get()), "the cluster's root still grows");
-            is(h.getBlockState(budB.above()).getValue(ResonanceCrystalBlock.Drainable.DRAIN) == 0, "the cluster isn't half gone yet");
+            is(h.getBlockState(budB.above()).getValue(ResonanceCrystalBlock.Drainable.DRAIN) < 3, "the cluster isn't half gone yet");
             is(mb >= 840 && mb <= 875, "250 from each sliver and ~370 from the cluster at 0.5 mB a tick: " + mb);
             h.succeed();
         });

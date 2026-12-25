@@ -6,11 +6,12 @@ public class ResonanceFlowTest {
     static void check(String what, boolean ok) { run++; if (!ok) { failed++; System.out.println("FAIL " + what); } }
 
     public static void main(String[] a) {
-        check("a full crystal is step 0", ResonanceFlow.drainStep(0, 1500) == 0 && ResonanceFlow.drainStep(749, 1500) == 0);
-        check("half drawn: dim", ResonanceFlow.drainStep(750, 1500) == 1 && ResonanceFlow.drainStep(1499, 1500) == 1);
-        check("all drawn: dark", ResonanceFlow.drainStep(1500, 1500) == 2);
-        check("a crystal that holds nothing is dark", ResonanceFlow.drainStep(0, 0) == 2);
-        check("a dim crystal starts half drawn", ResonanceFlow.startingDrawn(1, 600) == 300 && ResonanceFlow.startingDrawn(0, 600) == 0);
+        check("a full crystal is step 0", ResonanceFlow.drainStep(0, 1500) == 0 && ResonanceFlow.drainStep(249, 1500) == 0);
+        check("it fades a step each sixth", ResonanceFlow.drainStep(250, 1500) == 1 && ResonanceFlow.drainStep(750, 1500) == 3 && ResonanceFlow.drainStep(1499, 1500) == 5);
+        check("all drawn: dark", ResonanceFlow.drainStep(1500, 1500) == 6);
+        check("a crystal that holds nothing is dark", ResonanceFlow.drainStep(0, 0) == 6);
+        check("a half-faded crystal starts half drawn", ResonanceFlow.startingDrawn(3, 600) == 300 && ResonanceFlow.startingDrawn(0, 600) == 0 && ResonanceFlow.startingDrawn(6, 600) == 600);
+        for (int k = 0; k <= 6; k++) check("step " + k + " round trip", ResonanceFlow.drainStep(ResonanceFlow.startingDrawn(k, 1500), 1500) == k);
         check("8 crystals at 0.5 mB a tick fill 8 buckets in under 2 minutes", 8000 / (8 * 0.5) / 20 < 120);
         check("the belly shows like a Cell", ResonanceFlow.bellyLevel(0, 8000) == 0 && ResonanceFlow.bellyLevel(8000, 8000) == 8 && ResonanceFlow.bellyLevel(4000, 8000) == 4);
         check("empty jar shows nothing", ResonanceFlow.cellLevel(0, 50000) == 0);

@@ -7,14 +7,16 @@ package com.aof.industry.resonance;
 public final class ResonanceFlow {
     private ResonanceFlow() {}
 
-    /** How dim a crystal is once drawn mB of its holds mB have been taken: 0 full, 1 dim (half or more gone), 2 dark (empty). */
+    /** The steps a crystal fades through as an Extractor draws it (owner, 25 Dec: it fades slowly, not on or off). */
+    public static final int STEPS = 6;
+    /** How dim a crystal is once drawn mB of its holds mB have been taken: 0 full, a step darker for each sixth taken, 6 dark (empty). */
     public static int drainStep(double drawn, double holds) {
-        if (holds <= 0 || drawn >= holds - 1e-9) return 2;
-        return drawn >= holds / 2 - 1e-9 ? 1 : 0;
+        if (holds <= 0 || drawn >= holds - 1e-9) return STEPS;
+        return (int) Math.max(0, Math.min(STEPS - 1, Math.floor(STEPS * drawn / holds + 1e-9)));
     }
 
-    /** Where to start counting on a crystal that is already dim (a dim one has half its energy left). */
-    public static double startingDrawn(int step, double holds) { return step <= 0 ? 0 : step == 1 ? holds / 2 : holds; }
+    /** Where to start counting on a crystal that is already partly drawn (step k of 6 has had k sixths taken). */
+    public static double startingDrawn(int step, double holds) { return step <= 0 ? 0 : step >= STEPS ? holds : holds * step / STEPS; }
 
     /** The Extractor's belly, 0 (empty) to 8 (full), the same way a Cell shows. */
     public static int bellyLevel(long stored, long cap) { return steps(stored, cap, 8); }
