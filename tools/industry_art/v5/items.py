@@ -198,13 +198,11 @@ def die(kind):
 
 def octa(dx, dy, R, cut): return max(abs(dx), abs(dy)) <= R and abs(dx) + abs(dy) <= cut
 ICONS = {
-    "speed": ("moon", ["..8..", ".878.", "87.78", "..8..", ".878.", "87.78"]),
-    "parallel": ("ebrass", ["7.7.7", "7.7.7", "6.6.6", "6.6.6", "5.5.5", "4.4.4"]),
-    "efficiency": ("leaf", ["...87", "..876", ".8765", ".765.", "75...", "4...."]),
-    "output": ("ember", ["..6..", "..76.", "88876", "77765", "..65.", "..5.."]),
+    "speed": ("moon", ["..88..", ".8778.", "87..78", "..88..", ".8778.", "87..78"]),
+    "efficiency": ("leaf", ["....87", "...876", "..8765", ".8765.", ".765..", "4....."]),
     # owner, 25 Dec: the Quarry's "more pickaxes" upgrade, a little pickaxe like vanilla's (moonsilver head, letters are the
     # wooden handle)
-    "pickaxe": ("moon", [".888.", "87f76", "6.f.5", "..e..", "..d..", "..c.."]),
+    "pickaxe": ("moon", ["..8887", "....f7", "...f.6", "..f..6", ".e....", "d....."]),
 }
 HANDLE = "wood"
 def upgrade(kind):
@@ -222,6 +220,8 @@ def upgrade(kind):
                 if octa(dx, dy, 4.6, 7.0): g[(x, y)] = 3 if lit > 0 else 6         # inner bevel, reversed
     if kind != "frame":
         ramp, rows = ICONS[kind]
+        # owner, 25 Dec: centred on the face. Icons are 6 wide and 6 tall, so they sit exactly in the middle (7.5, 7.5)
+        assert all(len(r) == 6 for r in rows) and len(rows) == 6, kind
         for j, row in enumerate(rows):
             for i, ch in enumerate(row):
                 if ch in "12345678": g[(5 + i, 5 + j)] = (ramp, int(ch))
@@ -238,7 +238,7 @@ def all_items():
         "iron_plate": sheet("iron"), "emberbrass_plate": sheet("ebrass"), "moonsilver_plate": sheet("moon"),
         "emberbrass_gear": gear("ebrass"), "moonsilver_spring": spring("moon"), "moonsilver_wire": sprite(SPOOL, "wood", "moon"),
         "crushing_die": die("crushing"), "plate_die": die("plate"), "gear_die": die("gear"), "wire_die": die("wire"),
-        "upgrade_frame": upgrade("frame"), "speed_upgrade": upgrade("speed"), "parallel_upgrade": upgrade("parallel"),
-        "efficiency_upgrade": upgrade("efficiency"), "output_upgrade": upgrade("output"),
+        "upgrade_frame": upgrade("frame"), "speed_upgrade": upgrade("speed"),
+        "efficiency_upgrade": upgrade("efficiency"),
         "pickaxe_upgrade": upgrade("pickaxe"),
     }
