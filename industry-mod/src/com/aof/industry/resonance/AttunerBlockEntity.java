@@ -31,8 +31,7 @@ import javax.annotation.Nullable;
  * Cell stack with room within 12 blocks. Its glass tub shows how full it is (owner, 25 Dec).
  */
 public class AttunerBlockEntity extends BlockEntity {
-    private static final DustParticleOptions LIGHT = new DustParticleOptions(new Vector3f(0.62f, 0.9f, 0.95f), 0.7f),
-            DEEP = new DustParticleOptions(new Vector3f(0.42f, 0.5f, 0.84f), 0.6f);
+    private static final DustParticleOptions DEEP = new DustParticleOptions(new Vector3f(0.42f, 0.5f, 0.84f), 0.6f);
     public static final long BUFFER = 2000;
 
     final FluidTank tank = new FluidTank(4000, f -> f.getFluid() == RawResonance.STILL_FLUID.get()) {
@@ -50,6 +49,9 @@ public class AttunerBlockEntity extends BlockEntity {
     public FluidTank tank() { return tank; }
 
     public boolean attuning() { return attuning; }
+    /** Whether it's streaming Resonance to a Cell, and which (AttunerRenderer draws the stream). */
+    public boolean sending() { return sending; }
+    @Nullable public BlockPos target() { return target; }
     // client: the ring's turn and the crystal's bob (AttunerRenderer)
     public float angle, prevAngle; public int age;
 
@@ -84,7 +86,7 @@ public class AttunerBlockEntity extends BlockEntity {
         if (b.hasProperty(AttunerBlock.LEVEL) && b.getValue(AttunerBlock.LEVEL) != lv) level.setBlock(worldPosition, b.setValue(AttunerBlock.LEVEL, lv), 3);
     }
 
-    /** Motes spiralling up the column while it attunes, and the ribbon of light from the Crown's crystal while it sends. */
+    /** Motes spiralling up the column while it attunes (the stream to the Cell is drawn by AttunerRenderer). */
     public static void clientTick(Level level, BlockPos pos, BlockState s, AttunerBlockEntity a) {
         var r = level.random;
         long t = level.getGameTime();
@@ -92,14 +94,6 @@ public class AttunerBlockEntity extends BlockEntity {
         if (a.attuning && r.nextInt(2) == 0) {
             double ang = t * 0.35 + r.nextDouble(), rad = 0.22 + r.nextDouble() * 0.06, y = 0.45 + (t % 30) / 30.0 * 0.4;
             level.addParticle(DEEP, pos.getX() + 0.5 + Math.cos(ang) * rad, pos.getY() + y, pos.getZ() + 0.5 + Math.sin(ang) * rad, 0, 0.01, 0);
-        }
-        if (a.sending && a.target != null) {
-            double[] from = {pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5}, to = {a.target.getX() + 0.5, a.target.getY() + 0.85, a.target.getZ() + 0.5};
-            for (int k = 0; k < 4; k++) {                                   // four motes spaced along the arc, moving along it over time
-                double u = ((t % 40) / 40.0 + k / 4.0) % 1.0;
-                double[] p = ResonanceFlow.stream(from, to, u);
-                level.addParticle(k % 2 == 0 ? LIGHT : DEEP, p[0] + (r.nextDouble() - .5) * .06, p[1] + (r.nextDouble() - .5) * .06, p[2] + (r.nextDouble() - .5) * .06, 0, 0, 0);
-            }
         }
     }
 
