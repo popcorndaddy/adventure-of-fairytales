@@ -264,7 +264,8 @@ public final class Registry {
 
     // ---- Stage III, Ch 12: the Rune Core (owner approved 22 Dec: the Armillary; pylon gems like AE2 cells) ----
         public static final RegistryObject<Block> CORE_FLAGSTONE = block("core_flagstone", () -> new Block(runeStone().lightLevel(s -> 0)));
-    public static final RegistryObject<Block> RUNE_CORE = block("rune_core", () -> new com.aof.industry.runecore.RuneCoreBlock(runeStone().lightLevel(s -> s.getValue(com.aof.industry.runecore.RuneCoreBlock.AWAKE) ? 15 : 4)));
+    public static final RegistryObject<Block> RUNE_CORE = block("rune_core", () -> new com.aof.industry.runecore.RuneCoreBlock(runeStone().lightLevel(s -> s.getValue(com.aof.industry.runecore.RuneCoreBlock.AWAKE) ? 15 : 4)),
+            b -> new com.aof.industry.runecore.RuneCoreItem(b, new Item.Properties()));
     public static final RegistryObject<Block> CORE_PYLON = block("core_pylon", () -> new com.aof.industry.runecore.CorePylonBlock(runeStone().lightLevel(s -> s.getValue(com.aof.industry.runecore.CorePylonBlock.LIT) ? 10 : 2)));
     public static final RegistryObject<Block> WISP_LANTERN = block("wisp_lantern", () -> new com.aof.industry.runecore.WispLanternBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f).sound(SoundType.LANTERN).lightLevel(s -> 12).noOcclusion().requiresCorrectToolForDrops()));
@@ -410,9 +411,10 @@ public final class Registry {
             .displayItems((params, out) -> ITEMS.getEntries().forEach(e -> { if (e != BLUEPRINT) out.accept(e.get()); }))   // a Blueprint needs a building on it
             .build());
 
-    private static RegistryObject<Block> block(String name, Supplier<Block> sup) {
+    private static RegistryObject<Block> block(String name, Supplier<Block> sup) { return block(name, sup, b -> new BlockItem(b, new Item.Properties())); }
+    private static RegistryObject<Block> block(String name, Supplier<Block> sup, java.util.function.Function<Block, ? extends Item> item) {
         RegistryObject<Block> b = BLOCKS.register(name, sup);
-        ITEMS.register(name, () -> new BlockItem(b.get(), new Item.Properties()));
+        ITEMS.register(name, () -> item.apply(b.get()));
         return b;
     }
     private static RegistryObject<Item> item(String name) { return ITEMS.register(name, () -> new Item(new Item.Properties())); }

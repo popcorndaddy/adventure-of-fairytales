@@ -34,7 +34,9 @@ import java.util.WeakHashMap;
 public final class MultiblockGhost {
     private MultiblockGhost() {}
     private static final Set<RuneCoreBlockEntity> CORES = Collections.newSetFromMap(new WeakHashMap<>());
-    private static final float ALPHA = 0.22f;   // owner, 24 Dec: see-through enough to place blocks by
+    // owner, 25 Dec: "at least 75% see-through". Faces between two outline blocks aren't drawn, so looking through a wall of the
+    // outline you see two faces, not one per block.
+    private static final float ALPHA = 0.18f;
 
     /** Called each client tick by every Core near you. */
     public static void seen(RuneCoreBlockEntity e) { CORES.add(e); }
@@ -52,8 +54,8 @@ public final class MultiblockGhost {
                 && mc.hitResult instanceof BlockHitResult hit && hit.getType() == HitResult.Type.BLOCK) {
             BlockPos at = level.getBlockState(hit.getBlockPos()).canBeReplaced() ? hit.getBlockPos() : hit.getBlockPos().relative(hit.getDirection());
             // owner, 24 Dec: the floor sits on the ground you're looking at, not sunk a block into it; on a floor already laid, the
-            // Core goes on top of it
-            if (!level.getBlockState(at.below()).is(Registry.CORE_FLAGSTONE.get())) at = at.above();
+            // Core goes on top of it. The Core's item places it at this same spot, so the outline doesn't move once it's down.
+            at = com.aof.industry.runecore.RuneCoreItem.raised(level, at);
             draw(level, at, RuneCoreBlockEntity.parts(), ps, cam, buf); any = true;
         }
         // the Rune Table too: holding one shows the table and its four pedestals on the diagonals (owner, 24 Dec)
@@ -68,10 +70,12 @@ public final class MultiblockGhost {
     }
 
     private static void draw(Level level, BlockPos core, List<Map.Entry<BlockPos, Block>> parts, PoseStack ps, Vec3 cam, MultiBufferSource buf) {
+        Set<BlockPos> shown = new java.util.HashSet<>();
+        for (var part : parts) { BlockPos at = core.offset(part.getKey()); if (!level.getBlockState(at).is(part.getValue())) shown.add(at); }
         for (var part : parts) {
             BlockPos at = core.offset(part.getKey());
-            if (level.getBlockState(at).is(part.getValue())) continue;               // already built
-            ghost(level, at, part.getValue().defaultBlockState(), ps, at.getX() - cam.x, at.getY() - cam.y, at.getZ() - cam.z, buf);
+            if (!shown.contains(at)) continue;                                        // already built
+            ghost(level, at, part.getValue().defaultBlockState(), ps, at.getX() - cam.x, at.getY() - cam.y, at.getZ() - cam.z, buf, shown);
         }
     }
     /** One see-through block (the Quarry's missing pillars use it too), drawn from a block entity renderer at {@code origin}. */
@@ -82,6 +86,10 @@ public final class MultiblockGhost {
     /** One see-through block at (x, y, z) from where {@code ps} stands (the Blueprints' outlines use it); water and lava show as
      *  tinted glass, since a liquid has no block model. */
     public static void ghost(Level level, BlockPos at, BlockState want, PoseStack ps, double x, double y, double z, MultiBufferSource buf) {
+        ghost(level, at, want, ps, x, y, z, buf, Set.of());
+    }
+    /** As above, leaving out the faces that touch another outline block in {@code others} (they'd only stack up and look solid). */
+    public static void ghost(Level level, BlockPos at, BlockState want, PoseStack ps, double x, double y, double z, MultiBufferSource buf, Set<BlockPos> others) {
         if (want.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock)
             want = (want.getFluidState().is(net.minecraft.world.level.material.Fluids.LAVA) ? net.minecraft.world.level.block.Blocks.ORANGE_STAINED_GLASS
                     : net.minecraft.world.level.block.Blocks.LIGHT_BLUE_STAINED_GLASS).defaultBlockState();
@@ -90,7 +98,12 @@ public final class MultiblockGhost {
         ps.pushPose(); ps.translate(x, y, z);
         ps.translate(0.5, 0.5, 0.5); ps.scale(0.98f, 0.98f, 0.98f); ps.translate(-0.5, -0.5, -0.5);   // just inside the block, so it doesn't flicker
         VertexConsumer vc = new Faded(buf.getBuffer(RenderType.translucent()), blocked ? 1f : 0.75f, blocked ? 0.35f : 0.85f, blocked ? 0.35f : 1f);
-        blocks.getModelRenderer().renderModel(ps.last(), vc, want, blocks.getBlockModel(want), 1f, 1f, 1f, 0xF000F0, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, RenderType.translucent());
+        var model = blocks.getBlockModel(want); var rand = net.minecraft.util.RandomSource.create(42);
+        for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values()) {
+            if (others.contains(at.relative(d))) continue;
+            rand.setSeed(42); for (var q : model.getQuads(want, d, rand, ModelData.EMPTY, null)) vc.putBulkData(ps.last(), q, 1f, 1f, 1f, 0xF000F0, OverlayTexture.NO_OVERLAY);
+        }
+        rand.setSeed(42); for (var q : model.getQuads(want, null, rand, ModelData.EMPTY, null)) vc.putBulkData(ps.last(), q, 1f, 1f, 1f, 0xF000F0, OverlayTexture.NO_OVERLAY);
         ps.popPose();
     }
 
