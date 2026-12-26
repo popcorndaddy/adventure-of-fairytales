@@ -87,8 +87,10 @@ public final class FrostRules {
         return 1 - (1 - u) * (1 - u) * (1 - u);
     }
 
-    // ---- Rimeshot Crossbow and Glacier Ward ----
-    public static final int BOLT_CHILL = 2, WARD_CHILL = 1;
+    // ---- Rimeshot Longbow and Glacier Ward ----
+    public static final int ARROW_CHILL = 2, WARD_CHILL = 1;
+    /** The longbow draws slowly (vanilla's bow is 1) and adds damage to each arrow (the Wailing Bow has 2.4 and 6). */
+    public static final float LONGBOW_DRAW = 0.75f, LONGBOW_DAMAGE = 8f;
     public static final double WARD_RADIUS = 3;
     public static boolean wardBurst(int frost) { return frost >= FROST_MAX; }
 

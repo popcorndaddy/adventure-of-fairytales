@@ -435,8 +435,6 @@
   "tooltip.mysticalbees.frost_chakram": "Fast hits that add Chill. Right-click: throw it through every mob in its path and back. Sneak and right-click: bounce it between up to 4 mobs, for 40 Frost.",
   "item.mysticalbees.glacier_staff": "Glacier Staff",
   "tooltip.mysticalbees.glacier_staff": "Right-click: raise a wall of ice that stops mobs and arrows for 6 seconds, for 30 Frost. Counts as an ice staff for Iron's Spells.",
-  "item.mysticalbees.rimeshot_crossbow": "Rimeshot Crossbow",
-  "tooltip.mysticalbees.rimeshot_crossbow": "Bolts pass through one mob and add 2 Chill to each mob they hit.",
   "item.mysticalbees.glacier_ward": "Glacier Ward",
   "tooltip.mysticalbees.glacier_ward": "Each blocked hit adds Frost and chills the attacker. A block at full Frost freezes every mob within 3 blocks.",
   "message.mysticalbees.not_enough_frost_ricochet": "You need at least 40 Frost",
@@ -445,5 +443,7 @@
   "entity.mysticalbees.ice_wall": "Ice Wall",
   "modifier.mysticalbees.frostbite": "Frostbite",
   "modifier.mysticalbees.frostbite.flavor": "Cold to the touch!",
-  "modifier.mysticalbees.frostbite.description": "Melee hits add Chill to hostile mobs. Three Chill freezes a mob for 1.5 seconds."
+  "modifier.mysticalbees.frostbite.description": "Melee hits add Chill to hostile mobs. Three Chill freezes a mob for 1.5 seconds.",
+  "item.mysticalbees.rimeshot_longbow": "Rimeshot Longbow",
+  "tooltip.mysticalbees.rimeshot_longbow": "Draws slowly but hits hard. Every arrow it fires adds 2 Chill to the mob it hits."
 }

@@ -1707,7 +1707,7 @@ public final class SelfTest {
 
     /** Phase 7a (approved 23 Dec): the Nectar Still brews, hoppers can run it, tonics do what they say. */
     /** Emberforged: Heat from burning hits and fire, Flashpoint, the greataxe's spin, the Hearth Shield, Firebombs, the fire patch, Smoulder. */
-    /** Frostforged: Chill and freezing, Frost, the chakram's throws, the Glacier Staff's wall, the crossbow's bolts, the Glacier Ward, Frost Shell. */
+    /** Frostforged: Chill and freezing, Frost, the chakram's throws, the Glacier Staff's wall, the longbow's arrows, the Glacier Ward, Frost Shell. */
     private void frost(BlockPos o) {
         Vec3 base = Vec3.atBottomCenterOf(o.offset(6, 1, 22));
         List<Husk> mobs = List.of(dummy(base), dummy(base.add(1.2, 0, 0.8)), dummy(base.add(1.2, 0, -0.8)));
@@ -1785,17 +1785,16 @@ public final class SelfTest {
             com.aof.mysticalbees.sets.Meters.setFrost(fp, 20);
             check(!fp.getMainHandItem().use(level, fp, net.minecraft.world.InteractionHand.MAIN_HAND).getResult().consumesAction(), "No wall without 30 Frost", "it cast");
 
-            // Rimeshot Crossbow: its bolts are marked as they are shot and add 2 Chill
+            // Rimeshot Longbow: its arrows are marked as they are shot and add 2 Chill
             thaw.run();
-            fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(com.aof.mysticalbees.frost.Frost.CROSSBOW.get()));
-            var bolt = new net.minecraft.world.entity.projectile.Arrow(level, fp);
-            bolt.setShotFromCrossbow(true);
-            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.EntityJoinLevelEvent(bolt, level));
-            check(bolt.getPersistentData().getBoolean("mysticalbees_rimeshot"), "A Rimeshot bolt is marked as it is shot", "not marked");
-            first.hurt(level.damageSources().arrow(bolt, fp), 4);
-            check(chill.applyAsInt(first) == 2, "A Rimeshot bolt adds 2 Chill", "Chill " + chill.applyAsInt(first));
-            check(net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.PIERCING, fp.getMainHandItem().getItem().getDefaultInstance()) == 1,
-                    "The Rimeshot Crossbow has Piercing built in", "no Piercing");
+            fp.setItemSlot(EquipmentSlot.MAINHAND, com.aof.mysticalbees.frost.Frost.LONGBOW.get().getDefaultInstance());
+            var arrow = new net.minecraft.world.entity.projectile.Arrow(level, fp);
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.EntityJoinLevelEvent(arrow, level));
+            check(arrow.getPersistentData().getBoolean("mysticalbees_rimeshot"), "A Rimeshot Longbow arrow is marked as it is shot", "not marked");
+            first.hurt(level.damageSources().arrow(arrow, fp), 4);
+            check(chill.applyAsInt(first) == 2, "A Rimeshot Longbow arrow adds 2 Chill", "Chill " + chill.applyAsInt(first));
+            check(net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.POWER_ARROWS, fp.getMainHandItem()) == 5,
+                    "The Rimeshot Longbow has Power V built in", "no Power");
 
             // Glacier Ward: a block gives 8 Frost and chills the attacker; at full Frost it freezes everything near
             thaw.run();

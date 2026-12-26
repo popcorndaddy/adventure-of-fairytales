@@ -28,8 +28,8 @@ LANG = {
     "tooltip.mysticalbees.frost_chakram": "Fast hits that add Chill. Right-click: throw it through every mob in its path and back. Sneak and right-click: bounce it between up to 4 mobs, for 40 Frost.",
     "item.mysticalbees.glacier_staff": "Glacier Staff",
     "tooltip.mysticalbees.glacier_staff": "Right-click: raise a wall of ice that stops mobs and arrows for 6 seconds, for 30 Frost. Counts as an ice staff for Iron's Spells.",
-    "item.mysticalbees.rimeshot_crossbow": "Rimeshot Crossbow",
-    "tooltip.mysticalbees.rimeshot_crossbow": "Bolts pass through one mob and add 2 Chill to each mob they hit.",
+    "item.mysticalbees.rimeshot_longbow": "Rimeshot Longbow",
+    "tooltip.mysticalbees.rimeshot_longbow": "Draws slowly but hits hard. Every arrow it fires adds 2 Chill to the mob it hits.",
     "item.mysticalbees.glacier_ward": "Glacier Ward",
     "tooltip.mysticalbees.glacier_ward": "Each blocked hit adds Frost and chills the attacker. A block at full Frost freezes every mob within 3 blocks.",
     "message.mysticalbees.not_enough_frost_ricochet": "You need at least 40 Frost",
@@ -46,7 +46,7 @@ lang.update(LANG)
 lp.write_text(json.dumps(lang, indent=2, ensure_ascii=False) + "\n")
 
 # ---- Field Guide ----
-W(GUIDE / "categories/frostforged.json", {"name": "Frostforged", "description": "Ice gear built around Chill and Frost: armor, chakram, staff, crossbow and shield.",
+W(GUIDE / "categories/frostforged.json", {"name": "Frostforged", "description": "Ice gear built around Chill and Frost: armor, chakram, staff, longbow and shield.",
                                           "icon": "mysticalbees:frostforged_chestplate", "sortnum": 12})
 C = "mysticalbees:frostforged"
 
@@ -66,7 +66,7 @@ entry("overview", "Frostforged Set", "mysticalbees:frostforged_chestplate", 0, [
      "text": "Ice-blue and silver armor built around $(bold)Chill$(): stack it on mobs until they freeze solid, and spend the $(bold)Frost$() you build on walls of ice and bouncing throws."},
     {"type": "patchouli:text", "title": "In This Section",
      "text": "$(li)$(l:mysticalbees:frostforged/ingot)The Frostforged Ingot$(/l)$(li)$(l:mysticalbees:frostforged/chill)Chill and Frost$(/l)$(li)$(l:mysticalbees:frostforged/armor)The Armor$(/l)"
-             "$(li)$(l:mysticalbees:frostforged/chakram)Frost Chakram$(/l)$(li)$(l:mysticalbees:frostforged/staff)Glacier Staff$(/l)$(li)$(l:mysticalbees:frostforged/crossbow)Rimeshot Crossbow$(/l)$(li)$(l:mysticalbees:frostforged/shield)Glacier Ward$(/l)"}])
+             "$(li)$(l:mysticalbees:frostforged/chakram)Frost Chakram$(/l)$(li)$(l:mysticalbees:frostforged/staff)Glacier Staff$(/l)$(li)$(l:mysticalbees:frostforged/longbow)Rimeshot Longbow$(/l)$(li)$(l:mysticalbees:frostforged/shield)Glacier Ward$(/l)"}])
 entry("ingot", "The Frostforged Ingot", "mysticalbees:frostforged_ingot", 1, [
     {"type": "mysticalbees:infusion", "header": "Frostforged Ingot", "center": "minecraft:netherite_ingot", "output": "mysticalbees:frostforged_ingot",
      "text": "Made on the $(item)Infusion Altar$(). A full set of armor takes $(bold)24$().",
@@ -97,10 +97,10 @@ entry("staff", "Glacier Staff", "mysticalbees:glacier_staff", 5, [
      "text": "Right-click, for $(bold)30 Frost$(), to raise a wall of ice $(bold)3 blocks wide and 2 high$() where you look, up to 8 blocks away. Mobs can't walk through it and arrows stop in it. It cracks after 4 seconds and shatters after 6, and never leaves blocks behind."},
     {"type": "patchouli:text", "title": "Iron's Spells", "text": "In your main hand it counts as an ice staff: +25% ice spell power, +10% spell power and +200 mana."},
     craft("glacier_staff")])
-entry("crossbow", "Rimeshot Crossbow", "mysticalbees:rimeshot_crossbow", 6, [
-    {"type": "patchouli:spotlight", "item": "mysticalbees:rimeshot_crossbow", "title": "Frozen Bolts",
-     "text": "A crossbow that never breaks. Its bolts pass through one mob, and every mob they hit gets $(bold)2 Chill$(), so two hits freeze it. Built in: Piercing I, Quick Charge I."},
-    craft("rimeshot_crossbow", "Shaped like a vanilla crossbow.")])
+entry("longbow", "Rimeshot Longbow", "mysticalbees:rimeshot_longbow", 6, [
+    {"type": "patchouli:spotlight", "item": "mysticalbees:rimeshot_longbow", "title": "Frozen Arrows",
+     "text": "A bow that never breaks. It draws slowly but each arrow hits hard, and every mob an arrow hits gets $(bold)2 Chill$(), so two hits freeze it. Built in: Power V, Punch I."},
+    craft("rimeshot_longbow")])
 entry("shield", "Glacier Ward", "mysticalbees:glacier_ward", 7, [
     {"type": "patchouli:spotlight", "item": "mysticalbees:glacier_ward", "title": "Glacier Ward",
      "text": "A shield that never breaks. Each blocked hit adds 8 Frost and 1 Chill to the attacker. A block at $(bold)full Frost$() freezes every hostile mob within 3 blocks and empties the bar. Built in: Thorns III."},

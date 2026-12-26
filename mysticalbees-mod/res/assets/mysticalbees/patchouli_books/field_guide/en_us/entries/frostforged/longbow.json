@@ -1,0 +1,18 @@
+{
+ "name": "Rimeshot Longbow",
+ "icon": "mysticalbees:rimeshot_longbow",
+ "category": "mysticalbees:frostforged",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:rimeshot_longbow",
+   "title": "Frozen Arrows",
+   "text": "A bow that never breaks. It draws slowly but each arrow hits hard, and every mob an arrow hits gets $(bold)2 Chill$(), so two hits freeze it. Built in: Power V, Punch I."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/rimeshot_longbow"
+  }
+ ]
+}

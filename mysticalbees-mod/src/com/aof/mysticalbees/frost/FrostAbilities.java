@@ -44,7 +44,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.WeakHashMap;
 
-/** Frostforged on the server: Chill and freezing on mobs, Frost, Frost Shell, the chakram's and crossbow's chilling hits and the Glacier Ward. */
+/** Frostforged on the server: Chill and freezing on mobs, Frost, Frost Shell, the chakram's and longbow's chilling hits and the Glacier Ward. */
 public class FrostAbilities {
     static final String FIGHT = "mysticalbees_frost_fight", SHELL_AT = "mysticalbees_frost_shell", RIMESHOT = "mysticalbees_rimeshot";
     static final String CHILL = "mysticalbees_chill", CHILL_AT = "mysticalbees_chill_at", FROZEN_UNTIL = "mysticalbees_frozen_until";
@@ -181,7 +181,7 @@ public class FrostAbilities {
         ItemStack main = p.getMainHandItem();
         if (melee && main.getItem() instanceof FrostChakram) { fought(p); chill(p, hurt, 1); }
         if (melee && frostbite(main)) chill(p, hurt, FrostRules.FROSTBITE_CHILL);
-        if (src.getDirectEntity() instanceof AbstractArrow a && a.getPersistentData().getBoolean(RIMESHOT)) { fought(p); chill(p, hurt, FrostRules.BOLT_CHILL); }
+        if (src.getDirectEntity() instanceof AbstractArrow a && a.getPersistentData().getBoolean(RIMESHOT)) { fought(p); chill(p, hurt, FrostRules.ARROW_CHILL); }
     }
 
     /** Frost Shell: a ring of ice shards round the wearer and a deep crack. */
@@ -197,11 +197,11 @@ public class FrostAbilities {
         level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.0f, 1.2f);
     }
 
-    /** Rimeshot Crossbow bolts are marked when they are shot, so their hits add Chill wherever they land. */
+    /** Rimeshot Longbow arrows are marked when they are shot, so their hits add Chill wherever they land. */
     @SubscribeEvent
     public void onJoin(EntityJoinLevelEvent e) {
-        if (e.getLevel().isClientSide || !(e.getEntity() instanceof AbstractArrow a) || !a.shotFromCrossbow() || !(a.getOwner() instanceof Player p)) return;
-        if (p.getMainHandItem().getItem() instanceof RimeshotCrossbow || p.getOffhandItem().getItem() instanceof RimeshotCrossbow)
+        if (e.getLevel().isClientSide || e.loadedFromDisk() || !(e.getEntity() instanceof AbstractArrow a) || !(a.getOwner() instanceof Player p)) return;
+        if (p.getMainHandItem().getItem() instanceof RimeshotLongbow || p.getOffhandItem().getItem() instanceof RimeshotLongbow)
             a.getPersistentData().putBoolean(RIMESHOT, true);
     }
 

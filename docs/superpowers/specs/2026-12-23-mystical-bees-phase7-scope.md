@@ -130,15 +130,14 @@ you walk on powder snow and never freeze.
   to ricochet between up to 4 mobs, adding 2 Chill to each, before it comes back.
 - **Glacier Staff** (Iron's ice staff): right-click (30 Frost) raises a wall of ice 3 wide and 2 high where you look, that
   stops mobs and arrows for 6 seconds and then cracks and melts. Never left behind as blocks.
-- **Rimeshot Crossbow:** a crossbow whose bolts pierce one mob and add 2 Chill to each.
+- **Rimeshot Longbow** (owner, 26 Dec: "swap the crossbow for a longbow, slow draw but decent damage to balance out the chakrams"): draw speed 0.75, +8 damage, Power V and Punch I built in; every arrow adds 2 Chill.
 - **Glacier Ward:** blocking gives Frost and chills the attacker; a block at full Frost freezes every attacker within 3
   blocks and empties the bar.
 
 **Other mods:** a Tinkers' modifier, **Frostbite** (Frost Essence and Blue Ice): melee hits add Chill. The Tonic of Frost
 from the Nectar Still already exists.
 
-**Art:** armour, chakram, staff and shield start from the existing set textures and models (Stormforged armour, the Stormcaller for the staff, the Bulwark for the shield), the crossbow from vanilla's crossbow,
-recoloured to ice blue, white and silver, with small frost trims.
+**Art:** armour, staff and shield start from the existing set textures and models, the longbow from vanilla's bow, recoloured to frosted silver and ice blue. Owner, 26 Dec: each set must look like its own design, "unique but close": Frostforged gets its own raised pieces (icicle crown, shoulder shards, chest snowflake, fur boot cuffs), the ingot reads as ice, the chakram is slimmer, and every staff gets its own top (Glacier: ice crystal cluster; Brazier, redone: an open fire bowl; Stormcaller keeps its cage, Gravecaller its skull).
 
 ## 7d note (owner, 26 Dec)
 "for the verdant set you can make dual daggers": the Verdant set's main weapon is a pair of daggers. Owner, 26 Dec: "With the dual daggers you can hold anything in your off hand but you attack really fast but you have to be closer then everything else" (very fast attacks, shorter reach than every other weapon; short reach). Owner, 26 Dec: "The off-hand has to be empty if you're holding the daggers. If you try to put something in that slot it will tell you that you can't since the dagger is a two handed weapon".

@@ -84,22 +84,15 @@ public final class ClientSetup {
             for (var shield : java.util.List.of(MysticalBees.STORMFORGED_SHIELD, MysticalBees.BONE_WARD, com.aof.mysticalbees.ember.Ember.SHIELD, com.aof.mysticalbees.frost.Frost.SHIELD))
                 ItemProperties.register(shield.get(), new ResourceLocation("blocking"),
                         (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
-            ItemProperties.register(MysticalBees.WAILING_BOW.get(), new ResourceLocation("pull"), (stack, level, entity, seed) -> {
+            for (var bow : java.util.List.of(MysticalBees.WAILING_BOW, com.aof.mysticalbees.frost.Frost.LONGBOW)) {
+            ItemProperties.register(bow.get(), new ResourceLocation("pull"), (stack, level, entity, seed) -> {
                 if (entity == null || entity.getUseItem() != stack) return 0.0f;
                 float speed = stack.getItem() instanceof com.blakebr0.mysticalagriculture.item.tool.EssenceBowItem b ? b.getDrawSpeedMulti(stack) : 1.0f;
                 return (stack.getUseDuration() - entity.getUseItemRemainingTicks()) * speed / 20.0f;
             });
-            // the Rimeshot Crossbow draws like vanilla's crossbow: pull, pulling, charged, firework
-            var rime = com.aof.mysticalbees.frost.Frost.CROSSBOW.get();
-            ItemProperties.register(rime, new ResourceLocation("pull"), (stack, level, entity, seed) -> entity == null || net.minecraft.world.item.CrossbowItem.isCharged(stack) ? 0.0f
-                    : (float) (stack.getUseDuration() - entity.getUseItemRemainingTicks()) / net.minecraft.world.item.CrossbowItem.getChargeDuration(stack));
-            ItemProperties.register(rime, new ResourceLocation("pulling"), (stack, level, entity, seed) ->
-                    entity != null && entity.isUsingItem() && entity.getUseItem() == stack && !net.minecraft.world.item.CrossbowItem.isCharged(stack) ? 1.0f : 0.0f);
-            ItemProperties.register(rime, new ResourceLocation("charged"), (stack, level, entity, seed) -> net.minecraft.world.item.CrossbowItem.isCharged(stack) ? 1.0f : 0.0f);
-            ItemProperties.register(rime, new ResourceLocation("firework"), (stack, level, entity, seed) ->
-                    net.minecraft.world.item.CrossbowItem.isCharged(stack) && net.minecraft.world.item.CrossbowItem.containsChargedProjectile(stack, net.minecraft.world.item.Items.FIREWORK_ROCKET) ? 1.0f : 0.0f);
-            ItemProperties.register(MysticalBees.WAILING_BOW.get(), new ResourceLocation("pulling"),
+            ItemProperties.register(bow.get(), new ResourceLocation("pulling"),
                     (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
+            }
         });
     }
     private ClientSetup() {}

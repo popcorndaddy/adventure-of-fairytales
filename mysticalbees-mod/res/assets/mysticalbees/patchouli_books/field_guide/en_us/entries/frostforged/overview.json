@@ -14,7 +14,7 @@
   {
    "type": "patchouli:text",
    "title": "In This Section",
-   "text": "$(li)$(l:mysticalbees:frostforged/ingot)The Frostforged Ingot$(/l)$(li)$(l:mysticalbees:frostforged/chill)Chill and Frost$(/l)$(li)$(l:mysticalbees:frostforged/armor)The Armor$(/l)$(li)$(l:mysticalbees:frostforged/chakram)Frost Chakram$(/l)$(li)$(l:mysticalbees:frostforged/staff)Glacier Staff$(/l)$(li)$(l:mysticalbees:frostforged/crossbow)Rimeshot Crossbow$(/l)$(li)$(l:mysticalbees:frostforged/shield)Glacier Ward$(/l)"
+   "text": "$(li)$(l:mysticalbees:frostforged/ingot)The Frostforged Ingot$(/l)$(li)$(l:mysticalbees:frostforged/chill)Chill and Frost$(/l)$(li)$(l:mysticalbees:frostforged/armor)The Armor$(/l)$(li)$(l:mysticalbees:frostforged/chakram)Frost Chakram$(/l)$(li)$(l:mysticalbees:frostforged/staff)Glacier Staff$(/l)$(li)$(l:mysticalbees:frostforged/longbow)Rimeshot Longbow$(/l)$(li)$(l:mysticalbees:frostforged/shield)Glacier Ward$(/l)"
   }
  ]
 }

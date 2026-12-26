@@ -54,7 +54,7 @@ WEAPONS = {
     "hearth_shield": ("emberforged", ["IWI", "III", " I "]),
     "frost_chakram": ("frostforged", [" I ", "I I", " I "]),   # a ring
     "glacier_staff": ("frostforged", [" I ", " R ", " R "]),
-    "rimeshot_crossbow": ("frostforged", ["RIR", "STS", " R "]),   # vanilla's crossbow shape, ingot for iron
+    "rimeshot_longbow": ("frostforged", [" IS", "R S", " IS"]),   # a bow's shape, like the Wailing Bow
     "glacier_ward": ("frostforged", ["IWI", "III", " I "]),
 }
 
@@ -78,7 +78,6 @@ for s, (family, hybrid, rare, handle) in SETS.items():
         if "R" in "".join(pat): key["R"] = {"item": handle}
         if "S" in "".join(pat): key["S"] = {"item": "minecraft:string"}
         if "W" in "".join(pat): key["W"] = {"item": "mysticalbees:wardweave"}
-        if "T" in "".join(pat): key["T"] = {"item": "minecraft:tripwire_hook"}
         W(out, {"type": "minecraft:crafting_shaped", "pattern": pat, "key": key, "result": {"item": f"mysticalbees:{gid}"}})
         written.append(gid)
 

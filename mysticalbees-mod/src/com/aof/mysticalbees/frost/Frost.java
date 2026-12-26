@@ -21,7 +21,7 @@ public final class Frost {
     public static final RegistryObject<Item> BOOTS = MysticalBees.ITEMS.register("frostforged_boots", FrostArmor.Boots::new);
     public static final RegistryObject<Item> CHAKRAM = MysticalBees.ITEMS.register("frost_chakram", FrostChakram::new);
     public static final RegistryObject<Item> STAFF = MysticalBees.ITEMS.register("glacier_staff", GlacierStaff::new);
-    public static final RegistryObject<Item> CROSSBOW = MysticalBees.ITEMS.register("rimeshot_crossbow", RimeshotCrossbow::new);
+    public static final RegistryObject<Item> LONGBOW = MysticalBees.ITEMS.register("rimeshot_longbow", RimeshotLongbow::new);
     public static final RegistryObject<Item> SHIELD = MysticalBees.ITEMS.register("glacier_ward", () -> new SetShield(SetRules.SetId.FROST, "tooltip.mysticalbees.glacier_ward"));
 
     public static final RegistryObject<EntityType<ThrownChakram>> THROWN_CHAKRAM = MBEntities.ENTITIES.register("frost_chakram",
