@@ -124,8 +124,10 @@ for 1.5 seconds: it can't move or attack, and ice crystals form around it. Bosse
 you walk on powder snow and never freeze.
 
 **Weapons** (one tier with the other sets):
-- **Frost Glaive** (the bible's): a long polearm with 1.5 blocks more reach; every hit adds Chill. Right-click (40 Frost)
-  sends a wave of ice along the ground 6 blocks ahead that adds 2 Chill to everything it crosses.
+- **Frost Chakram** (owner, 26 Dec: "make chakrams the main weapon", in place of the bible's glaive): a bladed ice ring.
+  Fast melee hits (14 damage, 1.6 speed), each adding Chill. Right-click throws it: it spins out 12 blocks, cuts through
+  every mob in its path (10 damage, +1 Chill each) and flies back to your hand. Crouch and right-click (40 Frost) throws it
+  to ricochet between up to 4 mobs, adding 2 Chill to each, before it comes back.
 - **Glacier Staff** (Iron's ice staff): right-click (30 Frost) raises a wall of ice 3 wide and 2 high where you look, that
   stops mobs and arrows for 6 seconds and then cracks and melts. Never left behind as blocks.
 - **Rimeshot Crossbow:** a crossbow whose bolts pierce one mob and add 2 Chill to each.
@@ -135,6 +137,8 @@ you walk on powder snow and never freeze.
 **Other mods:** a Tinkers' modifier, **Frostbite** (Frost Essence and Blue Ice): melee hits add Chill. The Tonic of Frost
 from the Nectar Still already exists.
 
-**Art:** armour, glaive, staff and shield start from the existing set textures and models (Stormforged armour, the Tempest
-Spear for the glaive, the Stormcaller for the staff, the Bulwark for the shield), the crossbow from vanilla's crossbow,
+**Art:** armour, chakram, staff and shield start from the existing set textures and models (Stormforged armour, the Stormcaller for the staff, the Bulwark for the shield), the crossbow from vanilla's crossbow,
 recoloured to ice blue, white and silver, with small frost trims.
+
+## 7d note (owner, 26 Dec)
+"for the verdant set you can make dual daggers": the Verdant set's main weapon is a pair of daggers.
