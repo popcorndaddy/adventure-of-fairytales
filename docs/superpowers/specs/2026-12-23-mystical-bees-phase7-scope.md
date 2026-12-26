@@ -150,7 +150,7 @@ Same shared baseline: a Verdantforged Ingot from the Infusion Altar (Netherite I
 Pollen, Mossbloom Essence and Mist Pollen twice around it), 24 ingots a set, +1 heart and 10% magic resistance a piece, the
 full set adds Iron's Spells' nature school power. Palette leaf green and gold (bible). Ability look: drifting petals and leaves.
 
-**Rooted** (on mobs): vines hold the mob in place for 1.5 seconds. It can still swing at anything right beside it. Bosses are
+**Rooted** (on mobs): vines hold the mob in place for 2 seconds (owner, 26 Dec: "at least"). It can still swing at anything right beside it. Bosses are
 only slowed. A mob that was just rooted can't be rooted again for 3 seconds.
 
 **Bloom** (leaf green, on the shared bar, 0 to 100):
