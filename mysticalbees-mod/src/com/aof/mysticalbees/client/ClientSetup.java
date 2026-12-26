@@ -24,6 +24,9 @@ public final class ClientSetup {
         e.registerEntityRenderer(com.aof.mysticalbees.species.MBEntities.TEMPEST_SPEAR.get(), TempestSpearRenderer::new);
         e.registerEntityRenderer(com.aof.mysticalbees.species.MBEntities.SOUL_WISP.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         e.registerEntityRenderer(com.aof.mysticalbees.still.Still.THROWN_TONIC.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+        e.registerEntityRenderer(com.aof.mysticalbees.ember.Ember.BRAZIER_EMBER.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);   // drawn as flame particles
+        e.registerEntityRenderer(com.aof.mysticalbees.ember.Ember.FIRE_PATCH.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        e.registerEntityRenderer(com.aof.mysticalbees.ember.Ember.THROWN_FIREBOMB.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         e.registerBlockEntityRenderer(com.aof.mysticalbees.still.Still.STILL_BE.get(), NectarStillRenderer::new);
     }
 
@@ -73,7 +76,7 @@ public final class ClientSetup {
         e.enqueueWork(() -> {
             ItemProperties.register(MysticalBees.TEMPEST_SPEAR.get(), new ResourceLocation("throwing"),
                     (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
-            for (var shield : java.util.List.of(MysticalBees.STORMFORGED_SHIELD, MysticalBees.BONE_WARD))
+            for (var shield : java.util.List.of(MysticalBees.STORMFORGED_SHIELD, MysticalBees.BONE_WARD, com.aof.mysticalbees.ember.Ember.SHIELD))
                 ItemProperties.register(shield.get(), new ResourceLocation("blocking"),
                         (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
             ItemProperties.register(MysticalBees.WAILING_BOW.get(), new ResourceLocation("pull"), (stack, level, entity, seed) -> {

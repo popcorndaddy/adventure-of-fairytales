@@ -9,7 +9,7 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.network.PacketDistributor;
 
-/** Charge and Souls on the player: kept through logout and dimension changes, cleared on death, synced to the owner. */
+/** Charge, Souls and Heat on the player: kept through logout and dimension changes, cleared on death, synced to the owner. */
 public final class Meters {
     private static final String KEY = "mysticalbees_meters";
 
@@ -20,6 +20,7 @@ public final class Meters {
 
     public static int charge(Player p) { return tag(p).getInt("charge"); }
     public static int souls(Player p) { return tag(p).getInt("souls"); }
+    public static int heat(Player p) { return tag(p).getInt("heat"); }
 
     public static void addCharge(ServerPlayer p, int gain) {
         int now = charge(p), next = MeterRules.add(now, gain, MeterRules.CHARGE_MAX);
@@ -40,8 +41,22 @@ public final class Meters {
         put(p, "souls", now - cost); return true;
     }
 
+    public static void addHeat(ServerPlayer p, int gain) {
+        int now = heat(p), next = com.aof.mysticalbees.ember.EmberRules.add(now, gain);
+        if (next != now) put(p, "heat", next);
+    }
+    public static void setHeat(ServerPlayer p, int v) {
+        int next = com.aof.mysticalbees.ember.EmberRules.add(0, v);
+        if (next != heat(p)) put(p, "heat", next);
+    }
+    public static boolean spendHeat(ServerPlayer p, int cost) {
+        int now = heat(p);
+        if (!MeterRules.canSpend(now, cost)) return false;
+        put(p, "heat", now - cost); return true;
+    }
+
     public static void sync(ServerPlayer p) {
-        if (MBNetwork.CHANNEL != null) MBNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new MeterSync(charge(p), souls(p)));
+        if (MBNetwork.CHANNEL != null) MBNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new MeterSync(charge(p), souls(p), heat(p)));
     }
 
     /** Leaving the End makes a new player object without a death: carry the meters over. A death starts them at zero. */
