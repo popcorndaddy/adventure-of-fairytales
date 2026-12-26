@@ -102,3 +102,39 @@ Embers from the Nectar Still already exists.
 **Art:** armour, axe, staff and shield start from the Stormforged and Soulforged textures (and vanilla's where there is one,
 like the shield and the firebomb's splash potion shape), recoloured to ember red, char black and brass, with small flame trims
 so the sets look like one family.
+
+## 7c in detail (proposed 26 Dec)
+
+### Frostforged: control and defence, built around Frost and Chill
+
+Same shared baseline as the other sets: a Frostforged Ingot from the Infusion Altar (or 8 at once on the Hive Altar), from a
+Netherite Ingot in the middle and insanium ingot, Frost Essence, Rimebloom Essence and Hoarfrost Pollen twice around it;
+24 ingots a set; each piece +1 heart and 10% magic resistance; the full set adds Iron's Spells' ice school power.
+
+**Chill** (on mobs, from the bible): Frostforged hits add a Chill stack (frost forms on the mob). Three stacks freeze it
+for 1.5 seconds: it can't move or attack, and ice crystals form around it. Bosses are only slowed. Stacks fade after
+4 seconds without a new one.
+
+**Frost** (pale ice-blue, on the same upright bar in the weapon's slot as Charge, Souls and Heat, 0 to 100):
+- +5 for a hit that adds Chill, +10 when a mob freezes, +8 for a block with the shield, +6 when something hits you.
+- Melts by 1 a second out of a fight, faster beside fire.
+- Weapons spend it (below).
+
+**Full set, Frost Shell:** once every 20 seconds, a hit worth more than 4 hearts is cut in half and freezes the attacker;
+you walk on powder snow and never freeze.
+
+**Weapons** (one tier with the other sets):
+- **Frost Glaive** (the bible's): a long polearm with 1.5 blocks more reach; every hit adds Chill. Right-click (40 Frost)
+  sends a wave of ice along the ground 6 blocks ahead that adds 2 Chill to everything it crosses.
+- **Glacier Staff** (Iron's ice staff): right-click (30 Frost) raises a wall of ice 3 wide and 2 high where you look, that
+  stops mobs and arrows for 6 seconds and then cracks and melts. Never left behind as blocks.
+- **Rimeshot Crossbow:** a crossbow whose bolts pierce one mob and add 2 Chill to each.
+- **Glacier Ward:** blocking gives Frost and chills the attacker; a block at full Frost freezes every attacker within 3
+  blocks and empties the bar.
+
+**Other mods:** a Tinkers' modifier, **Frostbite** (Frost Essence and Blue Ice): melee hits add Chill. The Tonic of Frost
+from the Nectar Still already exists.
+
+**Art:** armour, glaive, staff and shield start from the existing set textures and models (Stormforged armour, the Tempest
+Spear for the glaive, the Stormcaller for the staff, the Bulwark for the shield), the crossbow from vanilla's crossbow,
+recoloured to ice blue, white and silver, with small frost trims.
