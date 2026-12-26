@@ -31,6 +31,7 @@ public final class MBNetwork {
         CHANNEL.registerMessage(2, Bolts.class, Bolts::write, Bolts::read, Bolts::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, MeterSync.class, MeterSync::write, MeterSync::read, MeterSync::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(4, StormDash.class, StormDash::write, StormDash::read, StormDash::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(5, EmberSpin.class, EmberSpin::write, EmberSpin::read, EmberSpin::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     public record Query(BlockPos pos) {

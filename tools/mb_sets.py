@@ -47,7 +47,7 @@ WEAPONS = {
     "gravecaller_staff": ("soulforged", [" I ", " R ", " R "]),
     "wailing_bow": ("soulforged", [" IS", "R S", " IS"]),
     "bone_ward": ("soulforged", ["IWI", "III", " I "]),
-    "ember_axe": ("emberforged", ["II ", "IR ", " R "]),
+    "ember_axe": ("emberforged", ["III", "IRI", " R "]),   # a double-sided head on a haft (owner, 26 Dec: a greataxe)
     "brazier_staff": ("emberforged", [" I ", " R ", " R "]),
     "hearth_shield": ("emberforged", ["IWI", "III", " I "]),
 }

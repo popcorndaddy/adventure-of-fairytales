@@ -1705,7 +1705,7 @@ public final class SelfTest {
     }
 
     /** Phase 7a (approved 23 Dec): the Nectar Still brews, hoppers can run it, tonics do what they say. */
-    /** Emberforged: Heat from burning hits and fire, Flashpoint, the axe's arc, the Hearth Shield, Firebombs, the fire patch, Smoulder. */
+    /** Emberforged: Heat from burning hits and fire, Flashpoint, the greataxe's spin, the Hearth Shield, Firebombs, the fire patch, Smoulder. */
     private void ember(BlockPos o) {
         Vec3 base = Vec3.atBottomCenterOf(o.offset(6, 1, 16));
         List<Husk> mobs = List.of(dummy(base), dummy(base.add(1.2, 0, 0.8)), dummy(base.add(1.2, 0, -0.8)));
@@ -1719,11 +1719,11 @@ public final class SelfTest {
         try {
             reset(fp);
             fp.getPersistentData().remove("mysticalbees_meters");
-            // Ember Axe: a hit sets the mob alight (+4), a hit on a burning mob gives +6
+            // Ember Greataxe: a hit sets the mob alight (+4), a hit on a burning mob gives +6
             fp.setItemSlot(EquipmentSlot.MAINHAND, com.aof.mysticalbees.ember.Ember.AXE.get().getDefaultInstance());
             cool.run();
             first.hurt(level.damageSources().playerAttack(fp), 4);
-            check(first.isOnFire() && heat.getAsInt() == 4, "An Ember Axe hit sets the mob alight and gives 4 Heat", "on fire " + first.isOnFire() + ", Heat " + heat.getAsInt());
+            check(first.isOnFire() && heat.getAsInt() == 4, "An Ember Greataxe hit sets the mob alight and gives 4 Heat", "on fire " + first.isOnFire() + ", Heat " + heat.getAsInt());
             first.invulnerableTime = 0;
             first.hurt(level.damageSources().playerAttack(fp), 4);
             check(heat.getAsInt() == 10, "Hitting a burning mob gives 6 Heat", "Heat " + heat.getAsInt());
@@ -1736,16 +1736,22 @@ public final class SelfTest {
                     "Flashpoint burns every mob around the target and empties the bar", "hurt " + hurtCount(mobs) + ", Heat " + heat.getAsInt());
             check(first.getHealth() <= 500 - 4 - com.aof.mysticalbees.ember.EmberRules.FLASH_DAMAGE + 0.01, "Flashpoint adds 6 damage to the hit", "health " + first.getHealth());
 
-            // the axe's arc: 30 Heat, every mob in front, and each one set alight gives Heat back
+            // the greataxe's spin: a short wind-up is cancelled, a full one spends 30 Heat and the spin burns every mob around
             com.aof.mysticalbees.sets.Meters.setHeat(fp, 40);
             cool.run();
-            fp.getMainHandItem().use(level, fp, net.minecraft.world.InteractionHand.MAIN_HAND);
-            check(hurtCount(mobs) == 3 && heat.getAsInt() == 40 - 30 + 3 * 4, "The arc spends 30 Heat and burns all 3 mobs in front", "hurt " + hurtCount(mobs) + ", Heat " + heat.getAsInt());
+            ItemStack axe = fp.getMainHandItem();
+            fp.getPersistentData().remove("mysticalbees_spin_at");
+            axe.releaseUsing(level, fp, 72000 - 3);
+            check(heat.getAsInt() == 40 && !fp.getPersistentData().contains("mysticalbees_spin_at"), "Letting go too soon cancels the spin and costs nothing", "Heat " + heat.getAsInt());
+            axe.releaseUsing(level, fp, 72000 - 12);
+            check(heat.getAsInt() == 10 && fp.getPersistentData().contains("mysticalbees_spin_at"), "A full wind-up spends 30 Heat and starts the spin", "Heat " + heat.getAsInt());
+            fp.getPersistentData().remove("mysticalbees_spin_at");
+            int spun = com.aof.mysticalbees.ember.EmberAbilities.spin(fp);
+            check(spun == 3 && hurtCount(mobs) == 3 && heat.getAsInt() == 10 + 3 * 4, "The spin burns all 3 mobs around you, and each one set alight gives Heat", "hit " + spun + ", Heat " + heat.getAsInt());
+            fp.getCooldowns().removeCooldown(axe.getItem());
             com.aof.mysticalbees.sets.Meters.setHeat(fp, 10);
-            cool.run();
-            fp.getCooldowns().removeCooldown(fp.getMainHandItem().getItem());
-            fp.getMainHandItem().use(level, fp, net.minecraft.world.InteractionHand.MAIN_HAND);
-            check(hurtCount(mobs) == 0 && heat.getAsInt() == 10, "No arc without 30 Heat", "it swung");
+            check(axe.use(level, fp, net.minecraft.world.InteractionHand.MAIN_HAND).getResult() == net.minecraft.world.InteractionResult.FAIL && !fp.isUsingItem(),
+                    "No wind-up without 30 Heat", "it started");
 
             // Hearth Shield: a block gives 5 Heat and burns the attacker
             fp.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);

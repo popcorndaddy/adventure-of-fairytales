@@ -43,20 +43,13 @@ public final class EmberRules {
     /** Seconds a weapon hit or the Smoulder set sets a mob alight for. */
     public static final int AXE_FIRE_SECONDS = 4, SMOULDER_FIRE_SECONDS = 4, SHIELD_FIRE_SECONDS = 4;
 
-    /** Ember Axe right-click: a sweeping arc of fire in front of you. */
-    public static final int ARC_COST = 30, ARC_COOLDOWN_TICKS = 20, ARC_FIRE_SECONDS = 5;
-    public static final double ARC_REACH = 3;
-    public static final float ARC_DAMAGE = 8f;
-    /** Cosine of the arc's half angle: 0.3 is a little over 70 degrees either side of where you look. */
-    public static final double ARC_COS = 0.3;
-    public static boolean arcAllowed(int heat) { return heat >= ARC_COST; }
-    /** A mob at this flat offset (dx, dz) from the player, who looks along (lx, lz), is caught by the arc. */
-    public static boolean inArc(double dx, double dz, double lx, double lz) {
-        double d = Math.sqrt(dx * dx + dz * dz), l = Math.sqrt(lx * lx + lz * lz);
-        if (d > ARC_REACH || l < 1e-6) return false;
-        if (d < 1e-4) return true;
-        return (dx * lx + dz * lz) / (d * l) >= ARC_COS;
-    }
+    /** Ember Greataxe: hold right-click to wind up, let go to spin all the way round (owner, 26 Dec). */
+    public static final int SPIN_COST = 30, SPIN_COOLDOWN_TICKS = 30, SPIN_FIRE_SECONDS = 5;
+    public static final double SPIN_REACH = 3.5;
+    public static final float SPIN_DAMAGE = 10f;
+    public static boolean spinAllowed(int heat) { return heat >= SPIN_COST; }
+    /** A mob at this flat offset (dx, dz) from the player is caught by the spin: anywhere around, within reach. */
+    public static boolean inSpin(double dx, double dz) { return dx * dx + dz * dz <= SPIN_REACH * SPIN_REACH; }
 
     /** Brazier Staff: a slow ember that bursts into a patch of fire where it lands. */
     public static final int STAFF_COOLDOWN_TICKS = 30, PATCH_TICKS = 60, PATCH_FIRE_SECONDS = 4;

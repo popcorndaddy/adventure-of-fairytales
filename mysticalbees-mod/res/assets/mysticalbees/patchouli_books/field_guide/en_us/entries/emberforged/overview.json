@@ -14,7 +14,7 @@
   {
    "type": "patchouli:text",
    "title": "In This Section",
-   "text": "$(li)$(l:mysticalbees:emberforged/ingot)The Emberforged Ingot$(/l)$(li)$(l:mysticalbees:emberforged/heat)Heat and Flashpoint$(/l)$(li)$(l:mysticalbees:emberforged/armor)The Armor$(/l)$(li)$(l:mysticalbees:emberforged/axe)Ember Axe$(/l)$(li)$(l:mysticalbees:emberforged/staff)Brazier Staff$(/l)$(li)$(l:mysticalbees:emberforged/shield)Hearth Shield$(/l)$(li)$(l:mysticalbees:emberforged/firebomb)Firebombs$(/l)"
+   "text": "$(li)$(l:mysticalbees:emberforged/ingot)The Emberforged Ingot$(/l)$(li)$(l:mysticalbees:emberforged/heat)Heat and Flashpoint$(/l)$(li)$(l:mysticalbees:emberforged/armor)The Armor$(/l)$(li)$(l:mysticalbees:emberforged/axe)Ember Greataxe$(/l)$(li)$(l:mysticalbees:emberforged/staff)Brazier Staff$(/l)$(li)$(l:mysticalbees:emberforged/shield)Hearth Shield$(/l)$(li)$(l:mysticalbees:emberforged/firebomb)Firebombs$(/l)"
   }
  ]
 }

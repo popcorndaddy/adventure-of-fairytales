@@ -29,14 +29,11 @@ public class EmberRulesTest {
         // how many burning hits to fill from empty: 17 (17 x 6 = 102)
         int heat = 0, hits = 0; while (!EmberRules.flashpoint(heat, true)) { heat = EmberRules.add(heat, EmberRules.heatGain(HeatSource.HIT_BURNING)); hits++; }
         check(hits == 17, "17 hits on burning mobs fill the bar");
-        // Ember Axe arc
-        check(!EmberRules.arcAllowed(29) && EmberRules.arcAllowed(30), "the arc costs 30 Heat");
-        check(EmberRules.inArc(2, 0, 1, 0), "a mob 2 blocks ahead is caught");
-        check(EmberRules.inArc(1.5, 1.5, 1, 0), "a mob ahead and to the side is caught");
-        check(!EmberRules.inArc(-2, 0, 1, 0), "a mob behind is not");
-        check(!EmberRules.inArc(0, 2, 1, 0), "a mob straight to the side is not");
-        check(!EmberRules.inArc(3.5, 0, 1, 0), "a mob past 3 blocks is not");
-        check(EmberRules.inArc(0, 0, 1, 0), "a mob inside you is caught");
+        // Ember Greataxe spin
+        check(!EmberRules.spinAllowed(29) && EmberRules.spinAllowed(30), "the spin costs 30 Heat");
+        check(EmberRules.inSpin(2, 0) && EmberRules.inSpin(-2, 0) && EmberRules.inSpin(0, -3.4), "the spin catches mobs on every side");
+        check(EmberRules.inSpin(2.4, 2.4) && !EmberRules.inSpin(2.5, 2.5), "within 3.5 blocks, not past it");
+        check(!EmberRules.inSpin(3.6, 0), "a mob past 3.5 blocks is not caught");
         // Searing
         check(EmberRules.searing(2, true) == 4f && EmberRules.searing(2, false) == 0f, "Searing: +2 a level, only on burning targets");
         System.out.println(passed + " passed, " + failed + " failed");

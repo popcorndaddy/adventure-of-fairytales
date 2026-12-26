@@ -35,10 +35,10 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 import java.util.List;
 
-/** Emberforged on the server: Heat, Flashpoint, the axe's burning hits and arc, the Hearth Shield and the Smoulder set. */
+/** Emberforged on the server: Heat, Flashpoint, the greataxe's burning hits and spin, the Hearth Shield and the Smoulder set. */
 public class EmberAbilities {
     static final String FIGHT = "mysticalbees_ember_fight";
-    /** Set while this class deals its own damage (the arc, the Flashpoint ring), so those hits don't count as melee hits. */
+    /** Set while this class deals its own damage (the greataxe's spin, the Flashpoint ring), so those hits don't count as melee hits. */
     private static boolean quiet;
     /** Set during a Flashpoint, so the mobs its ring sets alight don't refill the bar it just emptied. */
     private static boolean erupting;
@@ -120,22 +120,34 @@ public class EmberAbilities {
         level.playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, 0.5f, 1.4f);
     }
 
-    /** The Ember Axe's arc: 8 damage to every hostile within 3 blocks in front of you, and 5 seconds of fire. */
-    public static int arc(ServerPlayer p) {
+    static final String SPIN_AT = "mysticalbees_spin_at";
+
+    /** The release: the animation starts for everyone in sight, and the hit lands a few ticks later, mid-turn. */
+    static void startSpin(ServerPlayer p) {
+        p.getPersistentData().putLong(SPIN_AT, p.level().getGameTime() + AxeMotion.HIT_TICK);
+        fought(p);
+        if (com.aof.mysticalbees.net.MBNetwork.CHANNEL != null)
+            com.aof.mysticalbees.net.MBNetwork.CHANNEL.send(net.minecraftforge.network.PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> p),
+                    new com.aof.mysticalbees.net.EmberSpin(p.getId()));
+        p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0f, 0.5f);
+    }
+
+    /** The Ember Greataxe's spin: 10 damage to every hostile within 3.5 blocks, all the way round, and 5 seconds of fire.
+     *  Each mob it sets alight gives back 4 Heat. */
+    public static int spin(ServerPlayer p) {
         ServerLevel level = p.serverLevel();
-        Vec3 look = p.getLookAngle().multiply(1, 0, 1);
-        if (look.lengthSqr() < 1e-4) look = Vec3.directionFromRotation(0, p.getYRot());
-        look = look.normalize();
         int hit = 0;
         quiet = true;
         try {
-            for (LivingEntity m : level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(EmberRules.ARC_REACH, 1, EmberRules.ARC_REACH), StormAbilities::validTarget)) {
+            double r = EmberRules.SPIN_REACH;
+            for (LivingEntity m : level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(r, 1, r), StormAbilities::validTarget)) {
                 Vec3 to = m.position().subtract(p.position());
-                if (!EmberRules.inArc(to.x, to.z, look.x, look.z)) continue;
+                if (!EmberRules.inSpin(to.x, to.z)) continue;
                 boolean burning = m.isOnFire();
                 m.invulnerableTime = 0;
-                m.hurt(level.damageSources().playerAttack(p), EmberRules.ARC_DAMAGE);
-                m.setSecondsOnFire(EmberRules.ARC_FIRE_SECONDS);
+                m.hurt(level.damageSources().playerAttack(p), EmberRules.SPIN_DAMAGE);
+                m.setSecondsOnFire(EmberRules.SPIN_FIRE_SECONDS);
+                m.knockback(0.5, p.getX() - m.getX(), p.getZ() - m.getZ());
                 if (!burning) ignited(p);
                 hit++;
             }
@@ -143,16 +155,16 @@ public class EmberAbilities {
             quiet = false;
         }
         fought(p);
-        // the arc itself: a fan of flame from your left to your right
-        double yaw = Math.atan2(look.z, look.x), half = Math.acos(EmberRules.ARC_COS);
-        for (int i = 0; i <= 14; i++) {
-            double a = yaw - half + 2 * half * i / 14;
-            for (double r = 1.2; r <= EmberRules.ARC_REACH; r += 0.9)
-                level.sendParticles(ParticleTypes.FLAME, p.getX() + Math.cos(a) * r, p.getY(0.55), p.getZ() + Math.sin(a) * r, 1, 0.05, 0.05, 0.05, 0.01);
+        // a ring of fire at the axe's reach, the full way round
+        for (int i = 0; i < 40; i++) {
+            double a = Math.PI * 2 * i / 40;
+            double rr = EmberRules.SPIN_REACH - 0.6;
+            level.sendParticles(ParticleTypes.FLAME, p.getX() + Math.cos(a) * rr, p.getY(0.5), p.getZ() + Math.sin(a) * rr, 1, 0.05, 0.08, 0.05, 0.01);
+            if (i % 4 == 0) level.sendParticles(ParticleTypes.SWEEP_ATTACK, p.getX() + Math.cos(a) * 1.8, p.getY(0.6), p.getZ() + Math.sin(a) * 1.8, 1, 0, 0, 0, 0);
         }
-        level.sendParticles(ParticleTypes.SWEEP_ATTACK, p.getX() + look.x * 1.5, p.getY(0.6), p.getZ() + look.z * 1.5, 1, 0, 0, 0, 0);
-        level.playSound(null, p.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0f, 0.6f);
-        level.playSound(null, p.blockPosition(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 0.8f, 0.7f);
+        level.sendParticles(ParticleTypes.LAVA, p.getX(), p.getY(0.4), p.getZ(), 6, 1.5, 0.2, 1.5, 0.1);
+        level.playSound(null, p.blockPosition(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 0.9f, 0.6f);
+        level.playSound(null, p.blockPosition(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.7f, 0.8f);
         return hit;
     }
 
@@ -174,7 +186,12 @@ public class EmberAbilities {
     /** Once a second: Heat warms from fire nearby and cools out of a fight; the full set keeps Fire Resistance up. */
     @SubscribeEvent
     public void onTick(TickEvent.PlayerTickEvent e) {
-        if (e.phase == TickEvent.Phase.END && e.player instanceof ServerPlayer p && (p.tickCount + p.getId()) % 20 == 0) second(p);
+        if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayer p)) return;
+        if (p.getPersistentData().contains(SPIN_AT) && p.level().getGameTime() >= p.getPersistentData().getLong(SPIN_AT)) {
+            p.getPersistentData().remove(SPIN_AT);
+            if (p.isAlive()) spin(p);
+        }
+        if ((p.tickCount + p.getId()) % 20 == 0) second(p);
     }
 
     /** One second of Heat and Smoulder for this player (public for the self-test). */

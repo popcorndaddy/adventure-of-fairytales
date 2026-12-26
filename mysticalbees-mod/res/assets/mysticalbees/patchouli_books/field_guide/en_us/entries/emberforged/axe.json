@@ -1,5 +1,5 @@
 {
- "name": "Ember Axe",
+ "name": "Ember Greataxe",
  "icon": "mysticalbees:ember_axe",
  "category": "mysticalbees:emberforged",
  "sortnum": 4,
@@ -9,12 +9,12 @@
    "item": "mysticalbees:ember_axe",
    "title": "Burning Hits",
    "link_recipe": true,
-   "text": "A heavy axe. Every hit sets the target alight for 4 seconds. It still strips logs and chops wood like any axe. Built in: Sharpness V, Looting III."
+   "text": "A giant double-sided axe. Every hit sets the target alight for 4 seconds. It still strips logs and chops wood like any axe. Built in: Sharpness V, Looting III."
   },
   {
    "type": "patchouli:text",
-   "title": "Arc of Fire",
-   "text": "Right-click in the air to spend $(bold)30 Heat$() and swing an arc of fire: every hostile mob within 3 blocks in front of you takes 8 damage and burns for 5 seconds."
+   "title": "Spin",
+   "text": "Hold right-click to wind up, then let go after at least half a second to spin all the way round. Every hostile mob within $(bold)3.5 blocks$() on any side takes 10 damage, is knocked back and burns for 5 seconds. It costs $(bold)30 Heat$(), and each mob it sets alight gives 4 back.$(br2)Let go too soon and nothing happens."
   },
   {
    "type": "patchouli:crafting",

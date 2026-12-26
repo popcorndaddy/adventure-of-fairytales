@@ -35,6 +35,7 @@ public final class ClientSetup {
     public static void extraModels(net.minecraftforge.client.event.ModelEvent.RegisterAdditional e) {
         e.register(MisterRenderer.ARMS);
         for (var m : StaffRenderer.MODELS) e.register(m);   // the staffs' body, floating head and icon
+        e.register(AxeRenderer.MODEL);                       // the Ember Greataxe's 3D model
     }
 
     public static void layerDefinitions(net.minecraftforge.client.event.EntityRenderersEvent.RegisterLayerDefinitions e) {
@@ -73,6 +74,8 @@ public final class ClientSetup {
     public static void init(FMLClientSetupEvent e) {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new StormClientEffects());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new StormDashInput());
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(AxeRenderer.class);   // the greataxe: which player is being drawn
+        if (AxeRenderer.ANIMATED) com.aof.mysticalbees.client.compat.AxeAnimLayer.register();   // its body animation, with playerAnimator
         e.enqueueWork(() -> {
             ItemProperties.register(MysticalBees.TEMPEST_SPEAR.get(), new ResourceLocation("throwing"),
                     (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
