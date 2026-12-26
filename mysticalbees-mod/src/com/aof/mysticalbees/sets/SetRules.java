@@ -16,7 +16,7 @@ public final class SetRules {
 
     /** Each set and the Iron's Spells school its magic belongs to. */
     public enum SetId {
-        STORM("lightning"), SOUL("blood"), EMBER("fire"), FROST("ice");
+        STORM("lightning"), SOUL("blood"), EMBER("fire"), FROST("ice"), VERDANT("nature");
         private final String school;
         SetId(String school) { this.school = school; }
         public String school() { return school; }

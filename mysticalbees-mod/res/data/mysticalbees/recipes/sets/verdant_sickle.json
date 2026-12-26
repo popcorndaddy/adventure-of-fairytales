@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "II ",
+    "  I",
+    " R "
+  ],
+  "key": {
+    "I": {
+      "item": "mysticalbees:verdantforged_ingot"
+    },
+    "R": {
+      "item": "minecraft:blaze_rod"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:verdant_sickle"
+  }
+}

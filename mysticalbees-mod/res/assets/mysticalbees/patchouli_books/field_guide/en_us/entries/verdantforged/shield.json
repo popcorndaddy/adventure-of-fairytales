@@ -1,0 +1,19 @@
+{
+ "name": "Bramble Ward",
+ "icon": "mysticalbees:bramble_ward",
+ "category": "mysticalbees:verdantforged",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:bramble_ward",
+   "title": "Bramble Ward",
+   "text": "A shield that never breaks. Each blocked hit adds 5 Bloom and roots the attacker. A block at $(bold)full Bloom$() heals you 4 hearts and empties the bar. Built in: Thorns III."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/bramble_ward",
+   "text": "Its handle is woven with Wardweave."
+  }
+ ]
+}

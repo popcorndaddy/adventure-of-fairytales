@@ -38,6 +38,7 @@ public class SetGlowLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<
         SoulAccents o = new SoulAccents();
         StormAccents e = new StormAccents();   // its own parts, so the two sets never share a pose
         FrostAccents f = new FrostAccents();   // Frostforged has its own raised pieces (owner, 26 Dec)
+        VerdantAccents v = new VerdantAccents();
         looks = new Look[]{
                 new Look(SetId.STORM, Look.tex("stormforged_glow_1"), Look.tex("stormforged_glow_2"), Look.tex("stormforged_accents"), Look.tex("stormforged_accents_glow"),
                         s.head, s.body, s.rightArm, s.leftArm, s.rightKnee, s.leftKnee, s.rightBoot, s.leftBoot),
@@ -48,7 +49,10 @@ public class SetGlowLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<
                         e.head, e.body, e.rightArm, e.leftArm, e.rightKnee, e.leftKnee, e.rightBoot, e.leftBoot),
                 // Frostforged: frosted silver with its own icicle crown, shoulder shards, chest snowflake and fur cuffs
                 new Look(SetId.FROST, Look.tex("frostforged_glow_1"), Look.tex("frostforged_glow_2"), Look.tex("frostforged_accents"), Look.tex("frostforged_accents_glow"),
-                        f.head, f.body, f.rightArm, f.leftArm, f.rightKnee, f.leftKnee, f.rightBoot, f.leftBoot)};
+                        f.head, f.body, f.rightArm, f.leftArm, f.rightKnee, f.leftKnee, f.rightBoot, f.leftBoot),
+                // Verdantforged: bark and leaf, its own design from the start
+                new Look(SetId.VERDANT, Look.tex("verdantforged_glow_1"), Look.tex("verdantforged_glow_2"), Look.tex("verdantforged_accents"), Look.tex("verdantforged_accents_glow"),
+                        v.head, v.body, v.rightArm, v.leftArm, v.rightKnee, v.leftKnee, v.rightBoot, v.leftBoot)};
     }
 
     private static boolean is(AbstractClientPlayer p, EquipmentSlot s, SetId set) {

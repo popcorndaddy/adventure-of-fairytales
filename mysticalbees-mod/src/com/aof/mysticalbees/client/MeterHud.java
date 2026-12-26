@@ -13,15 +13,15 @@ import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 
 /**
- * Charge (storm cyan), Souls (pale soul blue), Heat (ember orange) or Frost (pale ice blue) as a short upright bar inside the left edge of the set weapon's hotbar
+ * Charge (storm cyan), Souls (pale soul blue), Heat (ember orange), Frost (pale ice blue) or Bloom (leaf green) as a short upright bar inside the left edge of the set weapon's hotbar
  * slot, like a durability bar standing up (owner, 24 Dec): the line in the hotbar gap was too thin to see, and the space
  * above the food row already holds the toughness row and the mana bar in this pack.
  */
 public final class MeterHud implements IGuiOverlay {
-    private static int charge, souls, heat, frost;
-    private static float shownCharge, shownSouls, shownHeat, shownFrost;   // eased toward the real value so the bar slides
+    private static int charge, souls, heat, frost, bloom;
+    private static float shownCharge, shownSouls, shownHeat, shownFrost, shownBloom;   // eased toward the real value so the bar slides
 
-    public static void receive(int c, int s, int h, int f) { charge = c; souls = s; heat = h; frost = f; }
+    public static void receive(int c, int s, int h, int f, int b) { charge = c; souls = s; heat = h; frost = f; bloom = b; }
 
     public static void register(RegisterGuiOverlaysEvent e) { e.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "set_meter", new MeterHud()); }
 
@@ -33,6 +33,7 @@ public final class MeterHud implements IGuiOverlay {
         shownSouls += (souls - shownSouls) * 0.25f;
         shownHeat += (heat - shownHeat) * 0.25f;
         shownFrost += (frost - shownFrost) * 0.25f;
+        shownBloom += (bloom - shownBloom) * 0.25f;
         boolean[] hotbar = new boolean[9];
         for (int i = 0; i < 9; i++) hotbar[i] = p.getInventory().getItem(i).getItem() instanceof SetWeapon;
         boolean off = p.getOffhandItem().getItem() instanceof SetWeapon;
@@ -49,6 +50,8 @@ public final class MeterHud implements IGuiOverlay {
                 rim = 0xFF201230; empty = 0xFF120A1C; fill = 0xFFB8F4F6; lit = 0xFFE9FFFF; }
             case FROST -> { frac = shownFrost / com.aof.mysticalbees.frost.FrostRules.FROST_MAX; full = frost >= com.aof.mysticalbees.frost.FrostRules.FROST_MAX;
                 rim = 0xFF1C2A3C; empty = 0xFF0D1520; fill = 0xFF9CC8F2; lit = 0xFFEEF6FF; }
+            case VERDANT -> { frac = shownBloom / com.aof.mysticalbees.verdant.VerdantRules.BLOOM_MAX; full = bloom >= com.aof.mysticalbees.verdant.VerdantRules.BLOOM_MAX;
+                rim = 0xFF1E3313; empty = 0xFF0E1A09; fill = 0xFF7FCF4A; lit = 0xFFDDF7A6; }
             default -> { frac = shownHeat / com.aof.mysticalbees.ember.EmberRules.HEAT_MAX; full = heat >= com.aof.mysticalbees.ember.EmberRules.HEAT_MAX;
                 rim = 0xFF3A1608; empty = 0xFF1E0B05; fill = 0xFFFF8A2A; lit = 0xFFFFD27A; }
         }

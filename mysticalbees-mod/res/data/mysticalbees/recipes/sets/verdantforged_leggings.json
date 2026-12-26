@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "I I",
+    "I I"
+  ],
+  "key": {
+    "I": {
+      "item": "mysticalbees:verdantforged_ingot"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:verdantforged_leggings"
+  }
+}

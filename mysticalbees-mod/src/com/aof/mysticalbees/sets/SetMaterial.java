@@ -12,6 +12,7 @@ public final class SetMaterial implements ArmorMaterial {
     public static final SetMaterial SOUL = new SetMaterial("mysticalbees:soulforged");
     public static final SetMaterial EMBER = new SetMaterial("mysticalbees:emberforged");
     public static final SetMaterial FROST = new SetMaterial("mysticalbees:frostforged");
+    public static final SetMaterial VERDANT = new SetMaterial("mysticalbees:verdantforged");
     private final String name;
     private SetMaterial(String name) { this.name = name; }
 

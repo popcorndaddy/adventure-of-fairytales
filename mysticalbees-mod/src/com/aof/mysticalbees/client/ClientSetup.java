@@ -10,7 +10,7 @@ public final class ClientSetup {
     public static void layers(net.minecraftforge.client.event.EntityRenderersEvent.AddLayers e) {
         for (String skin : e.getSkins()) {
             net.minecraft.client.renderer.entity.player.PlayerRenderer r = e.getSkin(skin);
-            if (r != null) r.addLayer(new SetGlowLayer(r, e.getEntityModels()));
+            if (r != null) { r.addLayer(new SetGlowLayer(r, e.getEntityModels())); r.addLayer(new DaggerRenderer.Layer(r)); }
         }
     }
 
@@ -29,6 +29,7 @@ public final class ClientSetup {
         e.registerEntityRenderer(com.aof.mysticalbees.ember.Ember.THROWN_FIREBOMB.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         e.registerEntityRenderer(com.aof.mysticalbees.frost.Frost.THROWN_CHAKRAM.get(), ChakramRenderer::new);
         e.registerEntityRenderer(com.aof.mysticalbees.frost.Frost.ICE_WALL.get(), IceWallRenderer::new);
+        e.registerEntityRenderer(com.aof.mysticalbees.verdant.Verdant.GROVE.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);   // drawn as petals
         e.registerBlockEntityRenderer(com.aof.mysticalbees.still.Still.STILL_BE.get(), NectarStillRenderer::new);
     }
 
@@ -76,12 +77,13 @@ public final class ClientSetup {
     public static void init(FMLClientSetupEvent e) {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new StormClientEffects());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new StormDashInput());
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(AxeRenderer.class);   // the greataxe: which player is being drawn
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(AxeRenderer.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(DaggerRenderer.class);   // the daggers' second blade and alternating swings   // the greataxe: which player is being drawn
         if (AxeRenderer.ANIMATED) com.aof.mysticalbees.client.compat.AxeAnimLayer.register();   // its body animation, with playerAnimator
         e.enqueueWork(() -> {
             ItemProperties.register(MysticalBees.TEMPEST_SPEAR.get(), new ResourceLocation("throwing"),
                     (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
-            for (var shield : java.util.List.of(MysticalBees.STORMFORGED_SHIELD, MysticalBees.BONE_WARD, com.aof.mysticalbees.ember.Ember.SHIELD, com.aof.mysticalbees.frost.Frost.SHIELD))
+            for (var shield : java.util.List.of(MysticalBees.STORMFORGED_SHIELD, MysticalBees.BONE_WARD, com.aof.mysticalbees.ember.Ember.SHIELD, com.aof.mysticalbees.frost.Frost.SHIELD, com.aof.mysticalbees.verdant.Verdant.SHIELD))
                 ItemProperties.register(shield.get(), new ResourceLocation("blocking"),
                         (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
             for (var bow : java.util.List.of(MysticalBees.WAILING_BOW, com.aof.mysticalbees.frost.Frost.LONGBOW)) {

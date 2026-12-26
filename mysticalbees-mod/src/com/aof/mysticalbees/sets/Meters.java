@@ -9,7 +9,7 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.network.PacketDistributor;
 
-/** Charge, Souls, Heat and Frost on the player: kept through logout and dimension changes, cleared on death, synced to the owner. */
+/** Charge, Souls, Heat, Frost and Bloom on the player: kept through logout and dimension changes, cleared on death, synced to the owner. */
 public final class Meters {
     private static final String KEY = "mysticalbees_meters";
 
@@ -22,6 +22,7 @@ public final class Meters {
     public static int souls(Player p) { return tag(p).getInt("souls"); }
     public static int heat(Player p) { return tag(p).getInt("heat"); }
     public static int frost(Player p) { return tag(p).getInt("frost"); }
+    public static int bloom(Player p) { return tag(p).getInt("bloom"); }
 
     public static void addCharge(ServerPlayer p, int gain) {
         int now = charge(p), next = MeterRules.add(now, gain, MeterRules.CHARGE_MAX);
@@ -70,8 +71,22 @@ public final class Meters {
         put(p, "frost", now - cost); return true;
     }
 
+    public static void addBloom(ServerPlayer p, int gain) {
+        int now = bloom(p), next = com.aof.mysticalbees.verdant.VerdantRules.add(now, gain);
+        if (next != now) put(p, "bloom", next);
+    }
+    public static void setBloom(ServerPlayer p, int v) {
+        int next = com.aof.mysticalbees.verdant.VerdantRules.add(0, v);
+        if (next != bloom(p)) put(p, "bloom", next);
+    }
+    public static boolean spendBloom(ServerPlayer p, int cost) {
+        int now = bloom(p);
+        if (!MeterRules.canSpend(now, cost)) return false;
+        put(p, "bloom", now - cost); return true;
+    }
+
     public static void sync(ServerPlayer p) {
-        if (MBNetwork.CHANNEL != null) MBNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new MeterSync(charge(p), souls(p), heat(p), frost(p)));
+        if (MBNetwork.CHANNEL != null) MBNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new MeterSync(charge(p), souls(p), heat(p), frost(p), bloom(p)));
     }
 
     /** Leaving the End makes a new player object without a death: carry the meters over. A death starts them at zero. */

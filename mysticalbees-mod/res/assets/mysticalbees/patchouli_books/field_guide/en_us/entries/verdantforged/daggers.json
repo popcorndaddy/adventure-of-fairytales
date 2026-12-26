@@ -1,0 +1,23 @@
+{
+ "name": "Thornfang Daggers",
+ "icon": "mysticalbees:thornfang_daggers",
+ "category": "mysticalbees:verdantforged",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:thornfang_daggers",
+   "title": "Two Blades",
+   "text": "A pair of curved daggers, one in each hand, so your off hand must stay empty. They strike faster than any other weapon but reach 1 block less. Swings alternate hands, and every $(bold)fourth hit$() roots the target."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Vine Lunge",
+   "text": "Right-click, for $(bold)30 Bloom$(), to dash a few blocks forward. Every hostile mob you pass is cut for 6 damage and rooted."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/thornfang_daggers"
+  }
+ ]
+}

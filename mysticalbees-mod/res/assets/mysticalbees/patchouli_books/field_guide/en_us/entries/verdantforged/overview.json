@@ -1,0 +1,20 @@
+{
+ "name": "Verdantforged Set",
+ "icon": "mysticalbees:verdantforged_chestplate",
+ "category": "mysticalbees:verdantforged",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:verdantforged_chestplate",
+   "title": "Nature",
+   "link_recipe": true,
+   "text": "Bark-and-leaf armor built around $(bold)Bloom$(): fight outdoors and among flowers, hold mobs in place with roots, and keep yourself and your friends on their feet."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "In This Section",
+   "text": "$(li)$(l:mysticalbees:verdantforged/ingot)The Verdantforged Ingot$(/l)$(li)$(l:mysticalbees:verdantforged/bloom)Bloom and Roots$(/l)$(li)$(l:mysticalbees:verdantforged/armor)The Armor$(/l)$(li)$(l:mysticalbees:verdantforged/daggers)Thornfang Daggers$(/l)$(li)$(l:mysticalbees:verdantforged/staff)Rootwood Staff$(/l)$(li)$(l:mysticalbees:verdantforged/sickle)Verdant Sickle$(/l)$(li)$(l:mysticalbees:verdantforged/shield)Bramble Ward$(/l)"
+  }
+ ]
+}

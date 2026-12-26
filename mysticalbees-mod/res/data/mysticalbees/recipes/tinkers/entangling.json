@@ -1,0 +1,37 @@
+{
+ "type": "tconstruct:modifier",
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "tconstruct"
+  }
+ ],
+ "inputs": [
+  {
+   "item": "mysticalbees:verdant_pollen"
+  },
+  {
+   "item": "minecraft:vine"
+  },
+  {
+   "item": "mysticalbees:verdant_pollen"
+  },
+  {
+   "item": "mysticalbees:verdant_pollen"
+  },
+  {
+   "item": "minecraft:vine"
+  }
+ ],
+ "result": "mysticalbees:entangling",
+ "slots": {
+  "upgrades": 1
+ },
+ "tools": [
+  {
+   "tag": "tconstruct:modifiable/melee/weapon"
+  }
+ ],
+ "allow_crystal": true,
+ "max_level": 2
+}

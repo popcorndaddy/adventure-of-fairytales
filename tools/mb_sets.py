@@ -35,6 +35,8 @@ SETS = {
     "emberforged": ("mysticalbees:ember_essence", "mysticalagriculture:cinderbloom_essence", "mysticalbees:ember_honey", "minecraft:blaze_rod"),
     # phase 7c (owner, 26 Dec "Yes build it")
     "frostforged": ("mysticalbees:frost_essence", "mysticalagriculture:rimebloom_essence", "mysticalbees:hoarfrost_pollen", "minecraft:blaze_rod"),
+    # phase 7d (owner, 26 Dec): Mist Pollen is the bible's rare pollen "for the Verdant set"
+    "verdantforged": ("mysticalbees:verdant_pollen", "mysticalagriculture:mossbloom_essence", "mysticalbees:mist_pollen", "minecraft:blaze_rod"),
 }
 
 ARMOUR = {"helmet": ["III", "I I"], "chestplate": ["I I", "III", "III"], "leggings": ["III", "I I", "I I"], "boots": ["I I", "I I"]}
@@ -56,6 +58,10 @@ WEAPONS = {
     "glacier_staff": ("frostforged", [" I ", " R ", " R "]),
     "rimeshot_longbow": ("frostforged", [" IS", "R S", " IS"]),   # a bow's shape, like the Wailing Bow
     "glacier_ward": ("frostforged", ["IWI", "III", " I "]),
+    "thornfang_daggers": ("verdantforged", ["I I", "R R"]),   # two short blades on two grips
+    "rootwood_staff": ("verdantforged", [" I ", " R ", " R "]),
+    "verdant_sickle": ("verdantforged", ["II ", "  I", " R "]),   # a curved blade over a grip
+    "bramble_ward": ("verdantforged", ["IWI", "III", " I "]),
 }
 
 written = []
@@ -114,6 +120,8 @@ lang.update({
     "tooltip.mysticalbees.emberforged_ingot": "Made on the Infusion Altar. Crafts Emberforged armour and weapons.",
     "item.mysticalbees.frostforged_ingot": "Frostforged Ingot",
     "tooltip.mysticalbees.frostforged_ingot": "Made on the Infusion Altar. Crafts Frostforged armour and weapons.",
+    "item.mysticalbees.verdantforged_ingot": "Verdantforged Ingot",
+    "tooltip.mysticalbees.verdantforged_ingot": "Made on the Infusion Altar. Crafts Verdantforged armour and weapons.",
 })
 
 # Firebombs (phase 7b): 4 from Ember Honey and Gunpowder, shaped like a bottle with a fuse on top

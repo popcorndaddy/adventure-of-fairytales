@@ -1,0 +1,24 @@
+{
+ "name": "Verdantforged Armor",
+ "icon": "mysticalbees:verdantforged_helmet",
+ "category": "mysticalbees:verdantforged",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:verdantforged_helmet",
+   "title": "Stats",
+   "text": "Same numbers as the other sets: 36 armor in all, toughness 5 a piece, 1 heart, 10% knockback resistance and 10% less magic damage a piece. Never breaks."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Built In",
+   "text": "The same enchantments as the other sets are built in.$(br2)With Iron's Spells: +125 mana and +5% nature spell power a piece, +25% nature spell power and +15% nature resistance for the full set. With Ars Nouveau: +50 mana a piece."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Full Set: Verdant Grace",
+   "text": "Every 4 seconds:$(li)You and every player within 6 blocks get Regeneration$(li)Crops within 4 blocks of you may get an extra growth tick, Mystical Agriculture crops too: on average they grow about four times as fast while you stand among them"
+  }
+ ]
+}

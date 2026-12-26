@@ -176,7 +176,9 @@ crops within 4 blocks of you get an extra growth tick (Mystical Agriculture crop
 **Other mods:** a Tinkers' modifier, **Entangling** (Verdant Pollen and Vines, up to level 2): melee hits have a 15% chance a
 level to root the target.
 
-**Art:** its own design from the start, like Soulforged: bark-and-leaf armour with its own raised pieces (a branch and flower
-crown, leaf pauldrons, vine wraps, moss-trimmed boots). Daggers from vanilla's sword shortened and recoloured; sickle from
-vanilla's hoe reshaped into a curve; staff on the shared shaft with its own top; shield from the Bulwark with a leaf emblem.
+**Art:** its own design from the start, like Soulforged: bark-and-leaf armour with its own raised pieces (curved bark
+horns wound with a vine and tipped green, like the helmet icon; leaf pauldrons, vine wraps, moss-trimmed boots). Owner, 26 Dec
+(second round): the karambit idea is dropped; the daggers and sickle are redrawn from his references (a green dagger with a gold
+guard and gems; a hooked crescent sickle); the ingot is plain metal with a gold vein, no sprout; the staff has four evenly
+spaced branches, a vine winding down the handle and a cup-shaped blossom. Shield from the Bulwark with a leaf emblem.
 The daggers' dual swing follows the animation directive with a preview, like the greataxe.

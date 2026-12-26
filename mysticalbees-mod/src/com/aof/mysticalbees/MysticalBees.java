@@ -186,6 +186,7 @@ public class MysticalBees {
         com.aof.mysticalbees.still.Still.register(bus);       // phase 7a: the Nectar Still and its tonics, likewise
         com.aof.mysticalbees.ember.Ember.register(bus);       // phase 7b: the Emberforged set and the Firebomb, likewise
         com.aof.mysticalbees.frost.Frost.register(bus);       // phase 7c: the Frostforged set, likewise
+        com.aof.mysticalbees.verdant.Verdant.register(bus);   // phase 7d: the Verdantforged set, likewise
         BLOCKS.register(bus);
         ITEMS.register(bus);
         com.aof.mysticalbees.species.MBEntities.register(bus);

@@ -16,13 +16,13 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(bold)Tinkers' Construct$(): four weapon modifiers (the last two are on the next page).$(li)$(bold)Stormcharged$() (4 Storm Essence and a Lightning Rod): melee hits can call lightning down on the target while it rains, more often in a thunderstorm.$(li)$(bold)Soul Siphon$() (Ectoplasm, a Ghast Tear and Soul Sand, up to level 3): critical hits on undead heal you.",
+   "text": "$(bold)Tinkers' Construct$(): five weapon modifiers (the last three are on the next page).$(li)$(bold)Stormcharged$() (4 Storm Essence and a Lightning Rod): melee hits can call lightning down on the target while it rains, more often in a thunderstorm.$(li)$(bold)Soul Siphon$() (Ectoplasm, a Ghast Tear and Soul Sand, up to level 3): critical hits on undead heal you.",
    "title": "Tinkers' Construct"
   },
   {
    "type": "patchouli:text",
    "title": "Tinkers' Construct",
-   "text": "$(li)$(bold)Searing$() (3 Ember Essence and 2 Blaze Powder, up to level 3): +2 damage a level to burning targets.$(li)$(bold)Frostbite$() (3 Frost Essence and 2 Blue Ice): melee hits add Chill."
+   "text": "$(li)$(bold)Searing$() (3 Ember Essence and 2 Blaze Powder, up to level 3): +2 damage a level to burning targets.$(li)$(bold)Frostbite$() (3 Frost Essence and 2 Blue Ice): melee hits add Chill.$(li)$(bold)Entangling$() (3 Verdant Pollen and 2 Vines, up to level 2): melee hits can root the target."
   }
  ]
 }

@@ -118,6 +118,7 @@ public final class SelfTest {
             step("Phase 7a: the Nectar Still and its tonics", () -> still(origin));
             step("Phase 7b: Emberforged gear", () -> ember(origin));
             step("Phase 7c: Frostforged gear", () -> frost(origin));
+            step("Phase 7d: Verdantforged gear", () -> verdant(origin));
         } finally {
             // take charms off first, or removing a post would drop its charm into the world
             for (com.aof.mysticalbees.garden.GardenPostBlockEntity pb : posts) pb.takeCharm();
@@ -1707,6 +1708,102 @@ public final class SelfTest {
 
     /** Phase 7a (approved 23 Dec): the Nectar Still brews, hoppers can run it, tonics do what they say. */
     /** Emberforged: Heat from burning hits and fire, Flashpoint, the greataxe's spin, the Hearth Shield, Firebombs, the fire patch, Smoulder. */
+    /** Verdantforged: Bloom, roots, the daggers' fourth hit, two hands and Vine Lunge, the Grove, the sickle, the Bramble Ward, Verdant Grace. */
+    private void verdant(BlockPos o) {
+        Vec3 base = Vec3.atBottomCenterOf(o.offset(6, 1, 28));
+        List<Husk> mobs = List.of(dummy(base), dummy(base.add(1.2, 0, 0.8)), dummy(base.add(1.2, 0, -0.8)));
+        Husk first = mobs.get(0);
+        FakePlayer fp = FakePlayerFactory.getMinecraft(level);
+        fp.moveTo(base.x - 1.5, base.y, base.z, -90, 0);
+        ItemStack[] saved = new ItemStack[EquipmentSlot.values().length];
+        for (EquipmentSlot sl : EquipmentSlot.values()) saved[sl.ordinal()] = fp.getItemBySlot(sl).copy();
+        java.util.function.IntSupplier bloom = () -> com.aof.mysticalbees.sets.Meters.bloom(fp);
+        Runnable free = () -> { heal(mobs); for (Husk h : mobs) {
+            com.aof.mysticalbees.verdant.VerdantAbilities.release(h);
+            h.getPersistentData().remove("mysticalbees_rooted_until"); h.removeAllEffects(); } };
+        try {
+            reset(fp);
+            fp.getPersistentData().remove("mysticalbees_meters");
+            fp.getPersistentData().remove("mysticalbees_dagger_hits");
+            fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(com.aof.mysticalbees.verdant.Verdant.DAGGERS.get()));
+            free.run();
+            for (int i = 0; i < 3; i++) { first.invulnerableTime = 0; first.hurt(level.damageSources().playerAttack(fp), 2); }
+            check(!com.aof.mysticalbees.verdant.VerdantAbilities.rooted(first) && bloom.getAsInt() >= 9, "Three dagger hits give Bloom and don't root yet", "Bloom " + bloom.getAsInt());
+            first.invulnerableTime = 0; first.hurt(level.damageSources().playerAttack(fp), 2);
+            check(com.aof.mysticalbees.verdant.VerdantAbilities.rooted(first), "The fourth dagger hit roots the mob", "not rooted");
+            check(!com.aof.mysticalbees.verdant.VerdantAbilities.root(first), "A rooted mob can't be rooted again", "rooted twice");
+
+            // two hands: anything in the off hand goes back to the inventory
+            fp.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(net.minecraft.world.item.Items.TORCH));
+            check(com.aof.mysticalbees.verdant.VerdantAbilities.twoHanded(fp) && fp.getOffhandItem().isEmpty(), "The daggers clear the off hand", "off hand " + fp.getOffhandItem());
+            fp.getInventory().clearOrCountMatchingItems(st -> st.is(net.minecraft.world.item.Items.TORCH), 64, fp.inventoryMenu.getCraftSlots());
+
+            // Vine Lunge: 30 Bloom, cuts and roots the mobs it passes
+            free.run();
+            com.aof.mysticalbees.sets.Meters.setBloom(fp, 20);
+            check(!com.aof.mysticalbees.verdant.VerdantAbilities.lunge(fp), "No Vine Lunge without 30 Bloom", "it lunged");
+            com.aof.mysticalbees.sets.Meters.setBloom(fp, 30);
+            fp.moveTo(base.x - 0.8, base.y, base.z, -90, 0);
+            check(com.aof.mysticalbees.verdant.VerdantAbilities.lunge(fp) && com.aof.mysticalbees.verdant.VerdantAbilities.rooted(first) && first.getHealth() < 500,
+                    "Vine Lunge spends 30 Bloom and cuts and roots the mob it reaches", "Bloom " + bloom.getAsInt() + ", health " + first.getHealth());
+            fp.getPersistentData().remove("mysticalbees_lunge_until");
+            fp.moveTo(base.x - 1.5, base.y, base.z, -90, 0);
+
+            // the Grove roots hostiles inside it
+            free.run();
+            var grove = com.aof.mysticalbees.verdant.BloomGrove.plant(level, base, fp);
+            check(grove != null && grove.pulse() >= 3 && mobs.stream().allMatch(com.aof.mysticalbees.verdant.VerdantAbilities::rooted), "The Grove roots every mob inside it", "not all rooted");
+            if (grove != null) grove.discard();
+
+            // Verdant Sickle: harvests and replants a 3x3 patch of grown wheat
+            BlockPos farm = o.offset(10, 0, 28);
+            for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
+                set(farm.offset(dx, 0, dz), Blocks.FARMLAND.defaultBlockState());
+                set(farm.offset(dx, 1, dz), ((net.minecraft.world.level.block.CropBlock) Blocks.WHEAT).getStateForAge(7));
+            }
+            int cut = com.aof.mysticalbees.verdant.VerdantSickle.harvest(level, farm.above(), fp);
+            check(cut == 9 && level.getBlockState(farm.above()).getValue(net.minecraft.world.level.block.CropBlock.AGE) == 0, "The sickle harvests and replants all 9 crops", "harvested " + cut);
+            level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(farm).inflate(3)).forEach(net.minecraft.world.entity.Entity::discard);
+
+            // Bramble Ward: a block gives 5 Bloom and roots; at full Bloom it heals
+            free.run();
+            fp.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+            fp.setItemSlot(EquipmentSlot.OFFHAND, com.aof.mysticalbees.verdant.Verdant.SHIELD.get().getDefaultInstance());
+            fp.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
+            com.aof.mysticalbees.sets.Meters.setBloom(fp, 0);
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
+            check(bloom.getAsInt() == 5 && com.aof.mysticalbees.verdant.VerdantAbilities.rooted(first), "A Bramble Ward block gives 5 Bloom and roots the attacker", "Bloom " + bloom.getAsInt());
+            fp.setHealth(10);
+            com.aof.mysticalbees.sets.Meters.setBloom(fp, 100);
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
+            check(fp.getHealth() >= 17.9 && bloom.getAsInt() == 0, "A block at full Bloom heals 4 hearts and empties the bar", "health " + fp.getHealth() + ", Bloom " + bloom.getAsInt());
+            fp.stopUsingItem();
+            fp.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+
+            // Verdant Grace: the full set gives Regeneration
+            fp.setItemSlot(EquipmentSlot.HEAD, new ItemStack(com.aof.mysticalbees.verdant.Verdant.HELMET.get()));
+            fp.setItemSlot(EquipmentSlot.CHEST, new ItemStack(com.aof.mysticalbees.verdant.Verdant.CHESTPLATE.get()));
+            fp.setItemSlot(EquipmentSlot.LEGS, new ItemStack(com.aof.mysticalbees.verdant.Verdant.LEGGINGS.get()));
+            fp.setItemSlot(EquipmentSlot.FEET, new ItemStack(com.aof.mysticalbees.verdant.Verdant.BOOTS.get()));
+            fp.removeEffect(net.minecraft.world.effect.MobEffects.REGENERATION);
+            com.aof.mysticalbees.verdant.VerdantAbilities.grace(fp);
+            check(fp.hasEffect(net.minecraft.world.effect.MobEffects.REGENERATION), "Verdant Grace gives the wearer Regeneration", "no Regeneration");
+            double hp = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+            check(Math.abs(hp - 28) < 0.01, "The full Verdantforged set gives +4 hearts", "max health " + hp);
+        } finally {
+            for (EquipmentSlot sl : EquipmentSlot.values()) fp.setItemSlot(sl, saved[sl.ordinal()]);
+            for (String k : List.of("mysticalbees_meters", "mysticalbees_verdant_fight", "mysticalbees_dagger_hits", "mysticalbees_lunge_until", "mysticalbees_lunge_hit", "mysticalbees_grace_seconds"))
+                fp.getPersistentData().remove(k);
+            fp.removeEffect(net.minecraft.world.effect.MobEffects.REGENERATION);
+            fp.stopUsingItem();
+            fp.setDeltaMovement(Vec3.ZERO);
+            fp.setHealth(fp.getMaxHealth());
+            reset(fp);
+            free.run();
+            level.getEntitiesOfClass(com.aof.mysticalbees.verdant.BloomGrove.class, fp.getBoundingBox().inflate(20)).forEach(net.minecraft.world.entity.Entity::discard);
+        }
+    }
+
     /** Frostforged: Chill and freezing, Frost, the chakram's throws, the Glacier Staff's wall, the longbow's arrows, the Glacier Ward, Frost Shell. */
     private void frost(BlockPos o) {
         Vec3 base = Vec3.atBottomCenterOf(o.offset(6, 1, 22));

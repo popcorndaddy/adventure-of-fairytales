@@ -1,0 +1,18 @@
+{
+ "name": "Bloom and Roots",
+ "icon": "minecraft:flowering_azalea",
+ "category": "mysticalbees:verdantforged",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "title": "Bloom",
+   "text": "Bloom goes from $(bold)0 to 100$() and shows as a small green bar beside a Verdantforged weapon in your hotbar or offhand.$(li)Melee hit: +3 (+5 under open sky or near flowers)$(li)Kill: +8$(li)Block with the Bramble Ward: +5$(li)Stand among flowers: +1 a second$(br)Out of a fight it fades by 1 a second."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Rooted",
+   "text": "Verdantforged gear can $(bold)root$() hostile mobs: vines hold them in place for $(bold)2 seconds$(). A rooted mob can still swing at anything right beside it. The same mob can't be rooted again for 3 seconds after the roots let go. Bosses are only slowed."
+  }
+ ]
+}

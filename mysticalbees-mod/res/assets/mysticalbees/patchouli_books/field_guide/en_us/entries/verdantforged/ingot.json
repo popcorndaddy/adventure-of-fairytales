@@ -1,0 +1,36 @@
+{
+ "name": "The Verdantforged Ingot",
+ "icon": "mysticalbees:verdantforged_ingot",
+ "category": "mysticalbees:verdantforged",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Verdantforged Ingot",
+   "center": "minecraft:netherite_ingot",
+   "output": "mysticalbees:verdantforged_ingot",
+   "text": "Made on the $(item)Infusion Altar$(). A full set of armor takes $(bold)24$().",
+   "i1": "mysticalagradditions:insanium_ingot",
+   "i2": "mysticalbees:verdant_pollen",
+   "i3": "mysticalagriculture:mossbloom_essence",
+   "i4": "mysticalbees:mist_pollen",
+   "i5": "mysticalagradditions:insanium_ingot",
+   "i6": "mysticalbees:verdant_pollen",
+   "i7": "mysticalagriculture:mossbloom_essence",
+   "i8": "mysticalbees:mist_pollen"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Then Craft",
+   "text": "Every Verdantforged piece is crafted from these ingots like normal armor and tools. The weapons use $(item)Blaze Rods$() for handles.$(br2)Verdant Pollen comes from Bloom Combs, Mossbloom Essence from the Mossbloom cultivar, and Mist Pollen from hot and cold hives that share a steaming pot."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/verdantforged_helmet"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/verdantforged_leggings"
+  }
+ ]
+}

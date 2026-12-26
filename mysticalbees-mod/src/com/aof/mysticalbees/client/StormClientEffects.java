@@ -65,6 +65,10 @@ public class StormClientEffects {
             l.addParticle(net.minecraft.core.particles.ParticleTypes.SMALL_FLAME, head.x + (r.nextDouble() - 0.5) * 0.12, head.y + 0.05, head.z + (r.nextDouble() - 0.5) * 0.12, 0, 0.01, 0);
             if (r.nextInt(3) == 0) l.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, head.x, head.y + 0.2, head.z, 0, 0.02, 0);
         }
+        if (main instanceof com.aof.mysticalbees.verdant.RootwoodStaff && p.tickCount % 8 == 0) {   // the blossom: a petal drifting off it
+            Vec3 head = p.position().add(0, 2.2, 0).add(right.scale(0.38)).add(look.multiply(1, 0, 1).scale(0.25));
+            l.addParticle(net.minecraft.core.particles.ParticleTypes.CHERRY_LEAVES, head.x, head.y, head.z, 0, -0.01, 0);
+        }
         if (main instanceof com.aof.mysticalbees.frost.GlacierStaff && p.tickCount % 6 == 0) {   // the Glacier's shard: frost drifting down off it
             Vec3 head = p.position().add(0, 2.35, 0).add(right.scale(0.38)).add(look.multiply(1, 0, 1).scale(0.25));
             l.addParticle(net.minecraft.core.particles.ParticleTypes.SNOWFLAKE, head.x + (r.nextDouble() - 0.5) * 0.2, head.y, head.z + (r.nextDouble() - 0.5) * 0.2, 0, -0.01, 0);
