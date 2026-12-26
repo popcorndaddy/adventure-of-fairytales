@@ -231,10 +231,7 @@ def install():
     for v in ('', '_blocking'):
         s = (MOD / f'stormforged_shield{v}.json').read_text().replace('stormforged_shield_model', 'hearth_shield_model').replace('stormforged_shield_blocking', 'hearth_shield_blocking')
         (MOD / f'hearth_shield{v}.json').write_text(s)
-    axe().save(TEX / 'ember_axe.png')
-    (TEX / 'ember_axe.png.mcmeta').write_text(json.dumps({"animation": {"frametime": 3}}))
-    m = json.loads((MOD / 'soul_scythe.json').read_text()) if False else None
-    (MOD / 'ember_axe.json').write_text(json.dumps({"parent": "minecraft:item/handheld", "textures": {"layer0": "mysticalbees:item/ember_axe"}}, indent=1) + '\n')
+    # the Ember Axe is being redrawn as a 3D greataxe (owner, 26 Dec), so the flat draft above is not installed
     firebomb().save(TEX / 'firebomb.png')
     (MOD / 'firebomb.json').write_text(json.dumps({"parent": "minecraft:item/generated", "textures": {"layer0": "mysticalbees:item/firebomb"}}, indent=1) + '\n')
     print('installed')

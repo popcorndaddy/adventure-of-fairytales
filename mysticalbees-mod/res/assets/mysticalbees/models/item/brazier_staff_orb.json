@@ -1,0 +1,81 @@
+{
+ "credit": "Mystical Bees, hand-built",
+ "texture_size": [
+  128,
+  128
+ ],
+ "textures": {
+  "0": "mysticalbees:item/emberforged_weapons",
+  "particle": "mysticalbees:item/emberforged_weapons"
+ },
+ "elements": [
+  {
+   "from": [
+    6.4,
+    20.6,
+    6.4
+   ],
+   "to": [
+    9.6,
+    23.8,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      10.25,
+      2.0,
+      11.25,
+      3.0
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      10.25,
+      2.0,
+      11.25,
+      3.0
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      10.25,
+      2.0,
+      11.25,
+      3.0
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      10.25,
+      2.0,
+      11.25,
+      3.0
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      10.25,
+      2.0,
+      11.25,
+      3.0
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      10.25,
+      2.0,
+      11.25,
+      3.0
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ]
+}
