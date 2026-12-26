@@ -116,6 +116,7 @@ public final class SelfTest {
             step("Hive Altar", () -> hiveAltar(origin));
             step("Phase 6: the Ancient Bee, Heirloom Seeds, Field Notes, Thunder Nests", () -> ancient(origin));
             step("Phase 7a: the Nectar Still and its tonics", () -> still(origin));
+            step("Phase 7b: Emberforged gear", () -> ember(origin));
         } finally {
             // take charms off first, or removing a post would drop its charm into the world
             for (com.aof.mysticalbees.garden.GardenPostBlockEntity pb : posts) pb.takeCharm();
@@ -1704,6 +1705,107 @@ public final class SelfTest {
     }
 
     /** Phase 7a (approved 23 Dec): the Nectar Still brews, hoppers can run it, tonics do what they say. */
+    /** Emberforged: Heat from burning hits and fire, Flashpoint, the axe's arc, the Hearth Shield, Firebombs, the fire patch, Smoulder. */
+    private void ember(BlockPos o) {
+        Vec3 base = Vec3.atBottomCenterOf(o.offset(6, 1, 16));
+        List<Husk> mobs = List.of(dummy(base), dummy(base.add(1.2, 0, 0.8)), dummy(base.add(1.2, 0, -0.8)));
+        Husk first = mobs.get(0);
+        FakePlayer fp = FakePlayerFactory.getMinecraft(level);
+        fp.moveTo(base.x - 1.5, base.y, base.z, -90, 0);
+        ItemStack[] saved = new ItemStack[EquipmentSlot.values().length];
+        for (EquipmentSlot sl : EquipmentSlot.values()) saved[sl.ordinal()] = fp.getItemBySlot(sl).copy();
+        java.util.function.IntSupplier heat = () -> com.aof.mysticalbees.sets.Meters.heat(fp);
+        Runnable cool = () -> { heal(mobs); for (Husk h : mobs) { h.clearFire(); h.removeAllEffects(); } };
+        try {
+            reset(fp);
+            fp.getPersistentData().remove("mysticalbees_meters");
+            // Ember Axe: a hit sets the mob alight (+4), a hit on a burning mob gives +6
+            fp.setItemSlot(EquipmentSlot.MAINHAND, com.aof.mysticalbees.ember.Ember.AXE.get().getDefaultInstance());
+            cool.run();
+            first.hurt(level.damageSources().playerAttack(fp), 4);
+            check(first.isOnFire() && heat.getAsInt() == 4, "An Ember Axe hit sets the mob alight and gives 4 Heat", "on fire " + first.isOnFire() + ", Heat " + heat.getAsInt());
+            first.invulnerableTime = 0;
+            first.hurt(level.damageSources().playerAttack(fp), 4);
+            check(heat.getAsInt() == 10, "Hitting a burning mob gives 6 Heat", "Heat " + heat.getAsInt());
+
+            // Flashpoint: a full bar makes the next melee hit erupt and empties it
+            com.aof.mysticalbees.sets.Meters.setHeat(fp, 100);
+            cool.run();
+            first.hurt(level.damageSources().playerAttack(fp), 4);
+            check(hurtCount(mobs) == 3 && mobs.get(1).isOnFire() && mobs.get(2).isOnFire() && heat.getAsInt() == 0,
+                    "Flashpoint burns every mob around the target and empties the bar", "hurt " + hurtCount(mobs) + ", Heat " + heat.getAsInt());
+            check(first.getHealth() <= 500 - 4 - com.aof.mysticalbees.ember.EmberRules.FLASH_DAMAGE + 0.01, "Flashpoint adds 6 damage to the hit", "health " + first.getHealth());
+
+            // the axe's arc: 30 Heat, every mob in front, and each one set alight gives Heat back
+            com.aof.mysticalbees.sets.Meters.setHeat(fp, 40);
+            cool.run();
+            fp.getMainHandItem().use(level, fp, net.minecraft.world.InteractionHand.MAIN_HAND);
+            check(hurtCount(mobs) == 3 && heat.getAsInt() == 40 - 30 + 3 * 4, "The arc spends 30 Heat and burns all 3 mobs in front", "hurt " + hurtCount(mobs) + ", Heat " + heat.getAsInt());
+            com.aof.mysticalbees.sets.Meters.setHeat(fp, 10);
+            cool.run();
+            fp.getCooldowns().removeCooldown(fp.getMainHandItem().getItem());
+            fp.getMainHandItem().use(level, fp, net.minecraft.world.InteractionHand.MAIN_HAND);
+            check(hurtCount(mobs) == 0 && heat.getAsInt() == 10, "No arc without 30 Heat", "it swung");
+
+            // Hearth Shield: a block gives 5 Heat and burns the attacker
+            fp.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+            fp.setItemSlot(EquipmentSlot.OFFHAND, com.aof.mysticalbees.ember.Ember.SHIELD.get().getDefaultInstance());
+            fp.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
+            cool.run();
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
+            check(heat.getAsInt() == 15 && first.isOnFire(), "A Hearth Shield block gives 5 Heat and sets the attacker alight", "Heat " + heat.getAsInt() + ", on fire " + first.isOnFire());
+            fp.stopUsingItem();
+
+            // Firebomb: every hostile in the splash burns and slows (the shield in hand counts as Emberforged gear, so +4 each)
+            cool.run();
+            int caught = com.aof.mysticalbees.ember.ThrownFirebomb.splash(level, base.add(0.6, 0.5, 0), fp);
+            check(caught == 3 && mobs.get(2).isOnFire() && mobs.get(2).hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN),
+                    "A Firebomb sets all 3 mobs alight and slows them", "caught " + caught);
+            check(heat.getAsInt() == 27, "Each mob a Firebomb sets alight gives 4 Heat", "Heat " + heat.getAsInt());
+            fp.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+
+            // the Brazier Staff's fire patch burns mobs standing in it
+            cool.run();
+            com.aof.mysticalbees.ember.FirePatch.spawn(level, base, fp);
+            var patch = level.getEntitiesOfClass(com.aof.mysticalbees.ember.FirePatch.class, new net.minecraft.world.phys.AABB(base, base).inflate(2));
+            check(!patch.isEmpty(), "A fire patch can be made", "none");
+            if (!patch.isEmpty()) {
+                patch.get(0).tick();
+                check(first.isOnFire() && first.getHealth() < 500, "The fire patch burns the mob standing in it", "health " + first.getHealth());
+                patch.forEach(net.minecraft.world.entity.Entity::discard);
+            }
+
+            // Heat cools out of a fight
+            fp.getPersistentData().remove("mysticalbees_ember_fight");
+            com.aof.mysticalbees.sets.Meters.setHeat(fp, 50);
+            fp.setItemSlot(EquipmentSlot.MAINHAND, com.aof.mysticalbees.ember.Ember.AXE.get().getDefaultInstance());
+            com.aof.mysticalbees.ember.EmberAbilities.second(fp);
+            check(heat.getAsInt() == 49 || heat.getAsInt() == 51 || heat.getAsInt() == 53, "Heat cools by 1 a second out of a fight (or warms by fire)", "Heat " + heat.getAsInt());
+
+            // Smoulder: the full set keeps Fire Resistance and burns melee attackers
+            fp.setItemSlot(EquipmentSlot.HEAD, new ItemStack(com.aof.mysticalbees.ember.Ember.HELMET.get()));
+            fp.setItemSlot(EquipmentSlot.CHEST, new ItemStack(com.aof.mysticalbees.ember.Ember.CHESTPLATE.get()));
+            fp.setItemSlot(EquipmentSlot.LEGS, new ItemStack(com.aof.mysticalbees.ember.Ember.LEGGINGS.get()));
+            fp.setItemSlot(EquipmentSlot.FEET, new ItemStack(com.aof.mysticalbees.ember.Ember.BOOTS.get()));
+            com.aof.mysticalbees.ember.EmberAbilities.second(fp);
+            check(fp.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE), "The full Emberforged set keeps Fire Resistance up", "no Fire Resistance");
+            cool.run();
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.LivingHurtEvent(fp, level.damageSources().mobAttack(first), 1));
+            check(first.isOnFire(), "Smoulder sets a melee attacker alight", "not on fire");
+            double hp = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+            check(Math.abs(hp - 28) < 0.01, "The full Emberforged set gives +4 hearts", "max health " + hp);
+        } finally {
+            for (EquipmentSlot sl : EquipmentSlot.values()) fp.setItemSlot(sl, saved[sl.ordinal()]);
+            fp.getPersistentData().remove("mysticalbees_meters");
+            fp.getPersistentData().remove("mysticalbees_ember_fight");
+            fp.removeEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE);
+            fp.stopUsingItem();
+            fp.setHealth(fp.getMaxHealth());
+            reset(fp);
+            for (Husk h : mobs) h.clearFire();
+        }
+    }
+
     private void still(BlockPos o) {
         BlockPos at = o.offset(26, 1, 14);
         set(at, com.aof.mysticalbees.still.Still.STILL.get().defaultBlockState());

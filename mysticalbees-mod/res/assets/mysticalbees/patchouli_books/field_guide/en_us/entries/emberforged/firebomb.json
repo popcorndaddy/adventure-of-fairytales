@@ -1,0 +1,20 @@
+{
+ "name": "Firebombs",
+ "icon": "mysticalbees:firebomb",
+ "category": "mysticalbees:emberforged",
+ "sortnum": 7,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:firebomb",
+   "title": "Burning Honey",
+   "link_recipe": true,
+   "text": "Throw it like a splash potion. It bursts into burning Ember Honey: hostile mobs within 2.5 blocks take 4 damage, burn for 5 seconds and get Slowness II for 4. Dispensers throw them too. They never light fire blocks or hurt players, pets or villagers."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/firebomb",
+   "text": "Four from one Ember Honey and four Gunpowder. Anyone can use them, but with Emberforged gear every mob they set alight gives Heat."
+  }
+ ]
+}

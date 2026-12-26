@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "II ",
+    "IR ",
+    " R "
+  ],
+  "key": {
+    "I": {
+      "item": "mysticalbees:emberforged_ingot"
+    },
+    "R": {
+      "item": "minecraft:blaze_rod"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:ember_axe"
+  }
+}

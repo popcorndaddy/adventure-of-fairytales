@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IWI",
+    "III",
+    " I "
+  ],
+  "key": {
+    "I": {
+      "item": "mysticalbees:emberforged_ingot"
+    },
+    "W": {
+      "item": "mysticalbees:wardweave"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:hearth_shield"
+  }
+}

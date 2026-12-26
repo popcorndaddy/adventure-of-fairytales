@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Charge goes from $(bold)0 to 100$() and shows as a thin cyan bar above your hotbar while you hold a Stormforged weapon or wear two pieces.$(li)Hit a mob: +5 (+8 with the hammer)$(li)Block with the Bulwark: +5$(li)In the rain: double$(li)Under a thunderstorm, or struck by lightning: full at once",
+   "text": "Charge goes from $(bold)0 to 100$() and shows as a small cyan bar standing up beside a Stormforged weapon in your hotbar or offhand.$(li)Hit a mob: +5 (+8 with the hammer)$(li)Block with the Bulwark: +5$(li)In the rain: double$(li)Under a thunderstorm, or struck by lightning: full at once",
    "title": "Filling It"
   },
   {

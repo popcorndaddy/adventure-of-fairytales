@@ -1,0 +1,25 @@
+{
+ "name": "Emberforged Armor",
+ "icon": "mysticalbees:emberforged_helmet",
+ "category": "mysticalbees:emberforged",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:emberforged_helmet",
+   "title": "Stats",
+   "link_recipe": true,
+   "text": "Same numbers as the other sets: 36 armor in all, toughness 5 a piece, 1 heart, 10% knockback resistance and 10% less magic damage a piece. Never breaks."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Built In",
+   "text": "The same enchantments as the other sets are built in.$(br2)With Iron's Spells: +125 mana and +5% fire spell power a piece, +25% fire spell power and +15% fire resistance for the full set. With Ars Nouveau: +50 mana a piece."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Full Set: Smoulder",
+   "text": "$(li)Permanent Fire Resistance$(li)Magma blocks never hurt you$(li)Anything that hits you in melee catches fire for 4 seconds"
+  }
+ ]
+}

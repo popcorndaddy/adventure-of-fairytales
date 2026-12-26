@@ -35,7 +35,7 @@ public class ThrownFirebomb extends ThrowableItemProjectile {
     }
 
     /** The burst: every hostile mob within 2.5 blocks takes 4 damage, burns for 5 seconds and gets Slowness II for 4. */
-    static int splash(ServerLevel sl, Vec3 at, Entity owner) {
+    public static int splash(ServerLevel sl, Vec3 at, Entity owner) {
         double r = EmberRules.BOMB_RADIUS;
         int caught = 0;
         for (LivingEntity m : sl.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(r, r * 0.8, r), StormAbilities::validTarget)) {

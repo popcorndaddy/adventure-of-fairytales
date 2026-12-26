@@ -1,0 +1,20 @@
+{
+ "name": "Hearth Shield",
+ "icon": "mysticalbees:hearth_shield",
+ "category": "mysticalbees:emberforged",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:hearth_shield",
+   "title": "Hearth Shield",
+   "link_recipe": true,
+   "text": "A shield that never breaks. Each blocked hit adds 5 Heat and sets the attacker alight. Built in: Thorns III."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/hearth_shield",
+   "text": "Its handle is woven with Wardweave."
+  }
+ ]
+}

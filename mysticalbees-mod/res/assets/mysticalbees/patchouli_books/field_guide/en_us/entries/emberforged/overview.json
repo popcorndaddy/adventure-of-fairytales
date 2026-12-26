@@ -1,0 +1,20 @@
+{
+ "name": "Emberforged Set",
+ "icon": "mysticalbees:emberforged_chestplate",
+ "category": "mysticalbees:emberforged",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:emberforged_chestplate",
+   "title": "Fire",
+   "link_recipe": true,
+   "text": "Red and brass armor built around $(bold)Heat$(): set mobs alight and keep hitting them while they burn, and the Heat you build sets off a $(bold)Flashpoint$()."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "In This Section",
+   "text": "$(li)$(l:mysticalbees:emberforged/ingot)The Emberforged Ingot$(/l)$(li)$(l:mysticalbees:emberforged/heat)Heat and Flashpoint$(/l)$(li)$(l:mysticalbees:emberforged/armor)The Armor$(/l)$(li)$(l:mysticalbees:emberforged/axe)Ember Axe$(/l)$(li)$(l:mysticalbees:emberforged/staff)Brazier Staff$(/l)$(li)$(l:mysticalbees:emberforged/shield)Hearth Shield$(/l)$(li)$(l:mysticalbees:emberforged/firebomb)Firebombs$(/l)"
+  }
+ ]
+}

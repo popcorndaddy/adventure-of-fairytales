@@ -1,0 +1,18 @@
+{
+ "name": "Heat and Flashpoint",
+ "icon": "minecraft:campfire",
+ "category": "mysticalbees:emberforged",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "title": "Filling It",
+   "text": "Heat goes from $(bold)0 to 100$() and shows as a small orange bar standing up beside an Emberforged weapon in your hotbar or offhand.$(li)Hit a burning mob: +6$(li)Set a mob alight: +4$(li)Block with the Hearth Shield: +5$(li)Stand within 2 blocks of fire, lava, magma or a lit campfire: +1 a second (+3 standing in fire or lava)"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Flashpoint",
+   "text": "When the bar is full, your next melee hit sets off a $(bold)Flashpoint$(): a ring of fire that deals 6 extra damage to the target and 6 to every hostile mob within 3 blocks, and sets them all alight. The bar empties.$(br2)Out of a fight Heat cools by 1 a second. It stays when you log out and is lost when you die."
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "name": "The Emberforged Ingot",
+ "icon": "mysticalbees:emberforged_ingot",
+ "category": "mysticalbees:emberforged",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Emberforged Ingot",
+   "center": "minecraft:netherite_ingot",
+   "output": "mysticalbees:emberforged_ingot",
+   "text": "Made on the $(item)Infusion Altar$(). A full set of armor takes $(bold)24$().",
+   "i1": "mysticalagradditions:insanium_ingot",
+   "i2": "mysticalbees:ember_essence",
+   "i3": "mysticalagriculture:cinderbloom_essence",
+   "i4": "mysticalbees:ember_honey",
+   "i5": "mysticalagradditions:insanium_ingot",
+   "i6": "mysticalbees:ember_essence",
+   "i7": "mysticalagriculture:cinderbloom_essence",
+   "i8": "mysticalbees:ember_honey"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Then Craft",
+   "text": "Every Emberforged piece is crafted from these ingots like normal armor and tools. The weapons use $(item)Blaze Rods$() for handles.$(br2)Ember Essence and Ember Honey come from spinning Ember Combs in a centrifuge, and Cinderbloom Essence from the Cinderbloom cultivar."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/emberforged_helmet",
+   "recipe2": "mysticalbees:sets/emberforged_chestplate"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/emberforged_leggings",
+   "recipe2": "mysticalbees:sets/emberforged_boots"
+  }
+ ]
+}

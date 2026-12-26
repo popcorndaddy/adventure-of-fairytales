@@ -31,6 +31,8 @@ ADDITIONS = [{"type": "forge:mod_loaded", "modid": "mysticalagradditions"}]
 SETS = {
     "stormforged": ("mysticalbees:storm_essence", "mysticalagriculture:stormbloom_essence", "mysticalbees:charged_pollen", "minecraft:blaze_rod"),
     "soulforged": ("mysticalagriculture:duskshade_essence", "mysticalbees:ectoplasm", "mysticalbees:soul_wax", "minecraft:bone"),
+    # phase 7b (owner, 24 Dec "Build it"): the netherite comes in as the altar's middle Netherite Ingot, as for the other sets
+    "emberforged": ("mysticalbees:ember_essence", "mysticalagriculture:cinderbloom_essence", "mysticalbees:ember_honey", "minecraft:blaze_rod"),
 }
 
 ARMOUR = {"helmet": ["III", "I I"], "chestplate": ["I I", "III", "III"], "leggings": ["III", "I I", "I I"], "boots": ["I I", "I I"]}
@@ -45,6 +47,9 @@ WEAPONS = {
     "gravecaller_staff": ("soulforged", [" I ", " R ", " R "]),
     "wailing_bow": ("soulforged", [" IS", "R S", " IS"]),
     "bone_ward": ("soulforged", ["IWI", "III", " I "]),
+    "ember_axe": ("emberforged", ["II ", "IR ", " R "]),
+    "brazier_staff": ("emberforged", [" I ", " R ", " R "]),
+    "hearth_shield": ("emberforged", ["IWI", "III", " I "]),
 }
 
 written = []
@@ -99,6 +104,13 @@ lang.update({
     "block.mysticalbees.hive_pedestal": "Hive Pedestal",
     "message.mysticalbees.altar_needs_pedestals": "All 8 Infusion Pedestals must be in place",
     "tooltip.mysticalbees.soulforged_ingot": "Made on the Infusion Altar. Crafts Soulforged armour and weapons.",
+    "item.mysticalbees.emberforged_ingot": "Emberforged Ingot",
+    "tooltip.mysticalbees.emberforged_ingot": "Made on the Infusion Altar. Crafts Emberforged armour and weapons.",
 })
+
+# Firebombs (phase 7b): 4 from Ember Honey and Gunpowder, shaped like a bottle with a fuse on top
+W(DATA / "recipes/sets/firebomb.json", {"type": "minecraft:crafting_shaped", "pattern": [" G ", "GHG", " G "],
+   "key": {"G": {"item": "minecraft:gunpowder"}, "H": {"item": "mysticalbees:ember_honey"}},
+   "result": {"item": "mysticalbees:firebomb", "count": 4}})
 lp.write_text(json.dumps(lang, indent=2, ensure_ascii=False) + "\n")
 print("wrote:", ", ".join(written))

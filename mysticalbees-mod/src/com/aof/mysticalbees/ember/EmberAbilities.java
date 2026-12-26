@@ -68,9 +68,9 @@ public class EmberAbilities {
         DamageSource src = e.getSource();
         LivingEntity hurt = e.getEntity();
         // the wearer: Smoulder sets melee attackers alight; any hit keeps the fight going
-        if (hurt instanceof ServerPlayer p && emberGear(p)) {
-            fought(p);
-            if (full(p) && src.getDirectEntity() instanceof LivingEntity attacker && attacker != p && !(attacker instanceof Player))
+        if (hurt instanceof ServerPlayer wearer && emberGear(wearer)) {
+            fought(wearer);
+            if (full(wearer) && src.getDirectEntity() instanceof LivingEntity attacker && attacker != wearer && !(attacker instanceof Player))
                 attacker.setSecondsOnFire(EmberRules.SMOULDER_FIRE_SECONDS);
         }
         if (quiet || !(src.getEntity() instanceof ServerPlayer p) || !StormAbilities.validTarget(hurt) || !emberGear(p)) return;
@@ -121,7 +121,7 @@ public class EmberAbilities {
     }
 
     /** The Ember Axe's arc: 8 damage to every hostile within 3 blocks in front of you, and 5 seconds of fire. */
-    static int arc(ServerPlayer p) {
+    public static int arc(ServerPlayer p) {
         ServerLevel level = p.serverLevel();
         Vec3 look = p.getLookAngle().multiply(1, 0, 1);
         if (look.lengthSqr() < 1e-4) look = Vec3.directionFromRotation(0, p.getYRot());
@@ -174,7 +174,11 @@ public class EmberAbilities {
     /** Once a second: Heat warms from fire nearby and cools out of a fight; the full set keeps Fire Resistance up. */
     @SubscribeEvent
     public void onTick(TickEvent.PlayerTickEvent e) {
-        if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayer p) || (p.tickCount + p.getId()) % 20 != 0) return;
+        if (e.phase == TickEvent.Phase.END && e.player instanceof ServerPlayer p && (p.tickCount + p.getId()) % 20 == 0) second(p);
+    }
+
+    /** One second of Heat and Smoulder for this player (public for the self-test). */
+    public static void second(ServerPlayer p) {
         boolean gear = emberGear(p);
         int heat = Meters.heat(p);
         if (gear || heat > 0) {

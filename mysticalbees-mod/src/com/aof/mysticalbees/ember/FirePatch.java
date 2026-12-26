@@ -20,10 +20,11 @@ import java.util.UUID;
  *  Only particles, no fire blocks. Never hurts players, pets or villagers. */
 public class FirePatch extends Entity {
     private UUID owner;
+    private int age;   // its own count, so a tick called by hand (the self-test) counts too
 
     public FirePatch(EntityType<? extends FirePatch> type, Level level) { super(type, level); }
 
-    static void spawn(ServerLevel level, Vec3 at, Entity owner) {
+    public static void spawn(ServerLevel level, Vec3 at, Entity owner) {
         FirePatch f = Ember.FIRE_PATCH.get().create(level);
         if (f == null) return;
         f.moveTo(at.x, Math.floor(at.y + 0.01), at.z);
@@ -36,14 +37,14 @@ public class FirePatch extends Entity {
     @Override public void tick() {
         super.tick();
         if (!(level() instanceof ServerLevel sl)) return;
-        if (tickCount > EmberRules.PATCH_TICKS) { discard(); return; }
+        if (++age > EmberRules.PATCH_TICKS) { discard(); return; }
         double r = EmberRules.PATCH_RADIUS;
-        if (tickCount % 2 == 0) {
+        if (age % 2 == 0) {
             sl.sendParticles(ParticleTypes.FLAME, getX(), getY() + 0.1, getZ(), 4, r * 0.45, 0.05, r * 0.45, 0.01);
             sl.sendParticles(ParticleTypes.SMALL_FLAME, getX(), getY() + 0.1, getZ(), 2, r * 0.5, 0.05, r * 0.5, 0.01);
         }
-        if (tickCount % 10 == 0) sl.sendParticles(ParticleTypes.SMOKE, getX(), getY() + 0.3, getZ(), 3, r * 0.4, 0.1, r * 0.4, 0.01);
-        if (tickCount % 10 != 1) return;
+        if (age % 10 == 0) sl.sendParticles(ParticleTypes.SMOKE, getX(), getY() + 0.3, getZ(), 3, r * 0.4, 0.1, r * 0.4, 0.01);
+        if (age % 10 != 1) return;
         Entity who = owner == null ? null : sl.getEntity(owner);
         DamageSource fire = new DamageSource(sl.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.IN_FIRE), this, who);
         for (LivingEntity m : sl.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(r, 1, r), StormAbilities::validTarget)) {
