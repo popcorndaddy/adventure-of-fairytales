@@ -27,6 +27,8 @@ public final class ClientSetup {
         e.registerEntityRenderer(com.aof.mysticalbees.ember.Ember.BRAZIER_EMBER.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);   // drawn as flame particles
         e.registerEntityRenderer(com.aof.mysticalbees.ember.Ember.FIRE_PATCH.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         e.registerEntityRenderer(com.aof.mysticalbees.ember.Ember.THROWN_FIREBOMB.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+        e.registerEntityRenderer(com.aof.mysticalbees.frost.Frost.THROWN_CHAKRAM.get(), ChakramRenderer::new);
+        e.registerEntityRenderer(com.aof.mysticalbees.frost.Frost.ICE_WALL.get(), IceWallRenderer::new);
         e.registerBlockEntityRenderer(com.aof.mysticalbees.still.Still.STILL_BE.get(), NectarStillRenderer::new);
     }
 
@@ -79,7 +81,7 @@ public final class ClientSetup {
         e.enqueueWork(() -> {
             ItemProperties.register(MysticalBees.TEMPEST_SPEAR.get(), new ResourceLocation("throwing"),
                     (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
-            for (var shield : java.util.List.of(MysticalBees.STORMFORGED_SHIELD, MysticalBees.BONE_WARD, com.aof.mysticalbees.ember.Ember.SHIELD))
+            for (var shield : java.util.List.of(MysticalBees.STORMFORGED_SHIELD, MysticalBees.BONE_WARD, com.aof.mysticalbees.ember.Ember.SHIELD, com.aof.mysticalbees.frost.Frost.SHIELD))
                 ItemProperties.register(shield.get(), new ResourceLocation("blocking"),
                         (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
             ItemProperties.register(MysticalBees.WAILING_BOW.get(), new ResourceLocation("pull"), (stack, level, entity, seed) -> {
@@ -87,6 +89,15 @@ public final class ClientSetup {
                 float speed = stack.getItem() instanceof com.blakebr0.mysticalagriculture.item.tool.EssenceBowItem b ? b.getDrawSpeedMulti(stack) : 1.0f;
                 return (stack.getUseDuration() - entity.getUseItemRemainingTicks()) * speed / 20.0f;
             });
+            // the Rimeshot Crossbow draws like vanilla's crossbow: pull, pulling, charged, firework
+            var rime = com.aof.mysticalbees.frost.Frost.CROSSBOW.get();
+            ItemProperties.register(rime, new ResourceLocation("pull"), (stack, level, entity, seed) -> entity == null || net.minecraft.world.item.CrossbowItem.isCharged(stack) ? 0.0f
+                    : (float) (stack.getUseDuration() - entity.getUseItemRemainingTicks()) / net.minecraft.world.item.CrossbowItem.getChargeDuration(stack));
+            ItemProperties.register(rime, new ResourceLocation("pulling"), (stack, level, entity, seed) ->
+                    entity != null && entity.isUsingItem() && entity.getUseItem() == stack && !net.minecraft.world.item.CrossbowItem.isCharged(stack) ? 1.0f : 0.0f);
+            ItemProperties.register(rime, new ResourceLocation("charged"), (stack, level, entity, seed) -> net.minecraft.world.item.CrossbowItem.isCharged(stack) ? 1.0f : 0.0f);
+            ItemProperties.register(rime, new ResourceLocation("firework"), (stack, level, entity, seed) ->
+                    net.minecraft.world.item.CrossbowItem.isCharged(stack) && net.minecraft.world.item.CrossbowItem.containsChargedProjectile(stack, net.minecraft.world.item.Items.FIREWORK_ROCKET) ? 1.0f : 0.0f);
             ItemProperties.register(MysticalBees.WAILING_BOW.get(), new ResourceLocation("pulling"),
                     (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0f : 0.0f);
         });

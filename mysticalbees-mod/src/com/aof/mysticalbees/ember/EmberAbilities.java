@@ -212,7 +212,7 @@ public class EmberAbilities {
     }
 
     /** In fire or lava, beside fire (lit campfires, fire, lava, magma within 2 blocks), or neither. */
-    static EmberRules.Surroundings surroundings(ServerPlayer p) {
+    public static EmberRules.Surroundings surroundings(ServerPlayer p) {
         if (p.isInLava() || p.level().getBlockState(p.blockPosition()).is(BlockTags.FIRE)) return EmberRules.Surroundings.IN_FIRE;
         BlockPos at = p.blockPosition();
         for (BlockPos q : BlockPos.betweenClosed(at.offset(-2, -1, -2), at.offset(2, 1, 2))) {

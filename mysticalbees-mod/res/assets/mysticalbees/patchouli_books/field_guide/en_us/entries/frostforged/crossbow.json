@@ -1,0 +1,19 @@
+{
+ "name": "Rimeshot Crossbow",
+ "icon": "mysticalbees:rimeshot_crossbow",
+ "category": "mysticalbees:frostforged",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:rimeshot_crossbow",
+   "title": "Frozen Bolts",
+   "text": "A crossbow that never breaks. Its bolts pass through one mob, and every mob they hit gets $(bold)2 Chill$(), so two hits freeze it. Built in: Piercing I, Quick Charge I."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/rimeshot_crossbow",
+   "text": "Shaped like a vanilla crossbow."
+  }
+ ]
+}

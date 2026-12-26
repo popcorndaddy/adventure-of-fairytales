@@ -33,6 +33,8 @@ SETS = {
     "soulforged": ("mysticalagriculture:duskshade_essence", "mysticalbees:ectoplasm", "mysticalbees:soul_wax", "minecraft:bone"),
     # phase 7b (owner, 24 Dec "Build it"): the netherite comes in as the altar's middle Netherite Ingot, as for the other sets
     "emberforged": ("mysticalbees:ember_essence", "mysticalagriculture:cinderbloom_essence", "mysticalbees:ember_honey", "minecraft:blaze_rod"),
+    # phase 7c (owner, 26 Dec "Yes build it")
+    "frostforged": ("mysticalbees:frost_essence", "mysticalagriculture:rimebloom_essence", "mysticalbees:hoarfrost_pollen", "minecraft:blaze_rod"),
 }
 
 ARMOUR = {"helmet": ["III", "I I"], "chestplate": ["I I", "III", "III"], "leggings": ["III", "I I", "I I"], "boots": ["I I", "I I"]}
@@ -50,6 +52,10 @@ WEAPONS = {
     "ember_axe": ("emberforged", ["III", "IRI", " R "]),   # a double-sided head on a haft (owner, 26 Dec: a greataxe)
     "brazier_staff": ("emberforged", [" I ", " R ", " R "]),
     "hearth_shield": ("emberforged", ["IWI", "III", " I "]),
+    "frost_chakram": ("frostforged", [" I ", "I I", " I "]),   # a ring
+    "glacier_staff": ("frostforged", [" I ", " R ", " R "]),
+    "rimeshot_crossbow": ("frostforged", ["RIR", "STS", " R "]),   # vanilla's crossbow shape, ingot for iron
+    "glacier_ward": ("frostforged", ["IWI", "III", " I "]),
 }
 
 written = []
@@ -72,6 +78,7 @@ for s, (family, hybrid, rare, handle) in SETS.items():
         if "R" in "".join(pat): key["R"] = {"item": handle}
         if "S" in "".join(pat): key["S"] = {"item": "minecraft:string"}
         if "W" in "".join(pat): key["W"] = {"item": "mysticalbees:wardweave"}
+        if "T" in "".join(pat): key["T"] = {"item": "minecraft:tripwire_hook"}
         W(out, {"type": "minecraft:crafting_shaped", "pattern": pat, "key": key, "result": {"item": f"mysticalbees:{gid}"}})
         written.append(gid)
 
@@ -106,6 +113,8 @@ lang.update({
     "tooltip.mysticalbees.soulforged_ingot": "Made on the Infusion Altar. Crafts Soulforged armour and weapons.",
     "item.mysticalbees.emberforged_ingot": "Emberforged Ingot",
     "tooltip.mysticalbees.emberforged_ingot": "Made on the Infusion Altar. Crafts Emberforged armour and weapons.",
+    "item.mysticalbees.frostforged_ingot": "Frostforged Ingot",
+    "tooltip.mysticalbees.frostforged_ingot": "Made on the Infusion Altar. Crafts Frostforged armour and weapons.",
 })
 
 # Firebombs (phase 7b): 4 from Ember Honey and Gunpowder, shaped like a bottle with a fuse on top

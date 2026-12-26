@@ -1,0 +1,20 @@
+{
+ "name": "Frostforged Set",
+ "icon": "mysticalbees:frostforged_chestplate",
+ "category": "mysticalbees:frostforged",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:frostforged_chestplate",
+   "title": "Ice",
+   "link_recipe": true,
+   "text": "Ice-blue and silver armor built around $(bold)Chill$(): stack it on mobs until they freeze solid, and spend the $(bold)Frost$() you build on walls of ice and bouncing throws."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "In This Section",
+   "text": "$(li)$(l:mysticalbees:frostforged/ingot)The Frostforged Ingot$(/l)$(li)$(l:mysticalbees:frostforged/chill)Chill and Frost$(/l)$(li)$(l:mysticalbees:frostforged/armor)The Armor$(/l)$(li)$(l:mysticalbees:frostforged/chakram)Frost Chakram$(/l)$(li)$(l:mysticalbees:frostforged/staff)Glacier Staff$(/l)$(li)$(l:mysticalbees:frostforged/crossbow)Rimeshot Crossbow$(/l)$(li)$(l:mysticalbees:frostforged/shield)Glacier Ward$(/l)"
+  }
+ ]
+}

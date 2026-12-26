@@ -12,7 +12,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-/** A set shield (Stormforged Bulwark, Soulforged Bone Ward, Emberforged Hearth Shield): never breaks, built-in Thorns III, fills its set's meter when it blocks. */
+/** A set shield (Stormforged Bulwark, Soulforged Bone Ward, Emberforged Hearth Shield, Frostforged Glacier Ward): never breaks, built-in Thorns III, fills its set's meter when it blocks. */
 public class SetShield extends ShieldItem implements SetWeapon {
     private final SetRules.SetId set;
     private final String tooltip;
@@ -24,7 +24,7 @@ public class SetShield extends ShieldItem implements SetWeapon {
 
     @Override public SetRules.SetId setId() { return set; }
     @Override public void appendHoverText(ItemStack st, Level l, List<Component> t, TooltipFlag f) {
-        t.add(Component.translatable(tooltip).withStyle(switch (set) { case STORM -> ChatFormatting.AQUA; case SOUL -> ChatFormatting.LIGHT_PURPLE; case EMBER -> ChatFormatting.GOLD; }));
+        t.add(Component.translatable(tooltip).withStyle(switch (set) { case STORM -> ChatFormatting.AQUA; case SOUL -> ChatFormatting.LIGHT_PURPLE; case EMBER -> ChatFormatting.GOLD; case FROST -> ChatFormatting.AQUA; }));
         super.appendHoverText(st, l, t, f);
     }
     @Override public Rarity getRarity(ItemStack st) { return Rarity.EPIC; }

@@ -37,6 +37,7 @@ public class SetGlowLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<
         StormAccents s = new StormAccents();
         SoulAccents o = new SoulAccents();
         StormAccents e = new StormAccents();   // its own parts, so the two sets never share a pose
+        StormAccents f = new StormAccents();
         looks = new Look[]{
                 new Look(SetId.STORM, Look.tex("stormforged_glow_1"), Look.tex("stormforged_glow_2"), Look.tex("stormforged_accents"), Look.tex("stormforged_accents_glow"),
                         s.head, s.body, s.rightArm, s.leftArm, s.rightKnee, s.leftKnee, s.rightBoot, s.leftBoot),
@@ -44,7 +45,10 @@ public class SetGlowLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<
                         o.head, o.body, o.rightArm, o.leftArm, o.rightKnee, o.leftKnee, o.rightBoot, o.leftBoot),
                 // Emberforged wears the Stormforged pieces' shapes (owner, 24 Dec: close to the other sets), recoloured to char and brass
                 new Look(SetId.EMBER, Look.tex("emberforged_glow_1"), Look.tex("emberforged_glow_2"), Look.tex("emberforged_accents"), Look.tex("emberforged_accents_glow"),
-                        e.head, e.body, e.rightArm, e.leftArm, e.rightKnee, e.leftKnee, e.rightBoot, e.leftBoot)};
+                        e.head, e.body, e.rightArm, e.leftArm, e.rightKnee, e.leftKnee, e.rightBoot, e.leftBoot),
+                // Frostforged too, recoloured to ice blue, white and silver
+                new Look(SetId.FROST, Look.tex("frostforged_glow_1"), Look.tex("frostforged_glow_2"), Look.tex("frostforged_accents"), Look.tex("frostforged_accents_glow"),
+                        f.head, f.body, f.rightArm, f.leftArm, f.rightKnee, f.leftKnee, f.rightBoot, f.leftBoot)};
     }
 
     private static boolean is(AbstractClientPlayer p, EquipmentSlot s, SetId set) {

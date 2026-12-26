@@ -117,6 +117,7 @@ public final class SelfTest {
             step("Phase 6: the Ancient Bee, Heirloom Seeds, Field Notes, Thunder Nests", () -> ancient(origin));
             step("Phase 7a: the Nectar Still and its tonics", () -> still(origin));
             step("Phase 7b: Emberforged gear", () -> ember(origin));
+            step("Phase 7c: Frostforged gear", () -> frost(origin));
         } finally {
             // take charms off first, or removing a post would drop its charm into the world
             for (com.aof.mysticalbees.garden.GardenPostBlockEntity pb : posts) pb.takeCharm();
@@ -1706,6 +1707,163 @@ public final class SelfTest {
 
     /** Phase 7a (approved 23 Dec): the Nectar Still brews, hoppers can run it, tonics do what they say. */
     /** Emberforged: Heat from burning hits and fire, Flashpoint, the greataxe's spin, the Hearth Shield, Firebombs, the fire patch, Smoulder. */
+    /** Frostforged: Chill and freezing, Frost, the chakram's throws, the Glacier Staff's wall, the crossbow's bolts, the Glacier Ward, Frost Shell. */
+    private void frost(BlockPos o) {
+        Vec3 base = Vec3.atBottomCenterOf(o.offset(6, 1, 22));
+        List<Husk> mobs = List.of(dummy(base), dummy(base.add(1.2, 0, 0.8)), dummy(base.add(1.2, 0, -0.8)));
+        Husk first = mobs.get(0);
+        FakePlayer fp = FakePlayerFactory.getMinecraft(level);
+        fp.moveTo(base.x - 1.5, base.y, base.z, -90, 0);
+        ItemStack[] saved = new ItemStack[EquipmentSlot.values().length];
+        for (EquipmentSlot sl : EquipmentSlot.values()) saved[sl.ordinal()] = fp.getItemBySlot(sl).copy();
+        java.util.function.IntSupplier frost = () -> com.aof.mysticalbees.sets.Meters.frost(fp);
+        java.util.function.ToIntFunction<Husk> chill = h -> h.getPersistentData().getInt("mysticalbees_chill");
+        Runnable thaw = () -> { heal(mobs); for (Husk h : mobs) {
+            com.aof.mysticalbees.frost.FrostAbilities.thaw(h);
+            h.getPersistentData().remove("mysticalbees_chill"); h.getPersistentData().remove("mysticalbees_chill_at"); h.getPersistentData().remove("mysticalbees_frozen_until");
+            h.removeAllEffects(); h.setTicksFrozen(0); } };
+        try {
+            reset(fp);
+            fp.getPersistentData().remove("mysticalbees_meters");
+            // Frost Chakram: each melee hit adds Chill (+5 Frost); the third freezes the mob (+10)
+            fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(com.aof.mysticalbees.frost.Frost.CHAKRAM.get()));
+            thaw.run();
+            for (int i = 0; i < 2; i++) { first.invulnerableTime = 0; first.hurt(level.damageSources().playerAttack(fp), 4); }
+            check(chill.applyAsInt(first) == 2 && frost.getAsInt() == 10, "Two chakram hits put 2 Chill on the mob and give 10 Frost", "Chill " + chill.applyAsInt(first) + ", Frost " + frost.getAsInt());
+            first.invulnerableTime = 0;
+            first.hurt(level.damageSources().playerAttack(fp), 4);
+            check(com.aof.mysticalbees.frost.FrostAbilities.frozen(first) && frost.getAsInt() == 25, "The third Chill freezes the mob and gives 10 more Frost", "frozen " + com.aof.mysticalbees.frost.FrostAbilities.frozen(first) + ", Frost " + frost.getAsInt());
+            var attack = new net.minecraftforge.event.entity.living.LivingAttackEvent(fp, level.damageSources().mobAttack(first), 2);
+            MinecraftForge.EVENT_BUS.post(attack);
+            check(attack.isCanceled(), "A frozen mob can't hurt anyone", "its attack went through");
+            first.invulnerableTime = 0;
+            first.hurt(level.damageSources().playerAttack(fp), 4);
+            check(chill.applyAsInt(first) == 0, "A frozen mob gains no Chill", "Chill " + chill.applyAsInt(first));
+
+            // the plain throw: out through the mob in its path and back to the hand
+            thaw.run();
+            fp.getPersistentData().remove("mysticalbees_meters");
+            ItemStack chakram = fp.getMainHandItem();
+            chakram.use(level, fp, net.minecraft.world.InteractionHand.MAIN_HAND);
+            var thrown = level.getEntitiesOfClass(com.aof.mysticalbees.frost.ThrownChakram.class, fp.getBoundingBox().inflate(3));
+            check(thrown.size() == 1 && fp.getMainHandItem().isEmpty(), "Right-click throws the chakram out of the hand", thrown.size() + " thrown");
+            if (!thrown.isEmpty()) {
+                thrown.get(0).flyFor(80);
+                check(first.getHealth() < 500 && chill.applyAsInt(first) == 1, "The thrown chakram cuts the mob in its path and adds 1 Chill", "health " + first.getHealth() + ", Chill " + chill.applyAsInt(first));
+                check(thrown.get(0).isRemoved() && fp.getMainHandItem().getItem() instanceof com.aof.mysticalbees.frost.FrostChakram, "The chakram comes back to the hand", "hand " + fp.getMainHandItem());
+            }
+            // the ricochet: 40 Frost, bounces between all 3 mobs, 2 Chill each
+            thaw.run();
+            fp.setShiftKeyDown(true);
+            com.aof.mysticalbees.sets.Meters.setFrost(fp, 30);
+            check(!fp.getMainHandItem().use(level, fp, net.minecraft.world.InteractionHand.MAIN_HAND).getResult().consumesAction(), "No ricochet without 40 Frost", "it threw");
+            com.aof.mysticalbees.sets.Meters.setFrost(fp, 40);
+            fp.getMainHandItem().use(level, fp, net.minecraft.world.InteractionHand.MAIN_HAND);
+            thrown = level.getEntitiesOfClass(com.aof.mysticalbees.frost.ThrownChakram.class, fp.getBoundingBox().inflate(3));
+            if (!thrown.isEmpty()) thrown.get(0).flyFor(120);
+            fp.setShiftKeyDown(false);
+            check(hurtCount(mobs) == 3 && chill.applyAsInt(mobs.get(1)) == 2 && chill.applyAsInt(mobs.get(2)) == 2,
+                    "A ricochet bounces between all 3 mobs and adds 2 Chill to each", "hit " + hurtCount(mobs) + ", Chill " + chill.applyAsInt(mobs.get(1)) + "/" + chill.applyAsInt(mobs.get(2)));
+            check(frost.getAsInt() == 15 && fp.getMainHandItem().getItem() instanceof com.aof.mysticalbees.frost.FrostChakram,
+                    "It spends 40 Frost (3 Chill hits give 15 back) and comes back", "Frost " + frost.getAsInt() + ", hand " + fp.getMainHandItem());
+
+            // Glacier Staff: 30 Frost raises a 3 by 2 wall that stops creatures
+            thaw.run();
+            fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(com.aof.mysticalbees.frost.Frost.STAFF.get()));
+            com.aof.mysticalbees.sets.Meters.setFrost(fp, 30);
+            fp.getMainHandItem().use(level, fp, net.minecraft.world.InteractionHand.MAIN_HAND);
+            var walls = level.getEntitiesOfClass(com.aof.mysticalbees.frost.IceWall.class, fp.getBoundingBox().inflate(10));
+            check(walls.size() == 1 && frost.getAsInt() == 0, "The Glacier Staff spends 30 Frost and raises a wall", walls.size() + " walls, Frost " + frost.getAsInt());
+            if (!walls.isEmpty()) {
+                var box = walls.get(0).getBoundingBox();
+                double wide = Math.max(box.getXsize(), box.getZsize()), deep = Math.min(box.getXsize(), box.getZsize());
+                check(Math.abs(wide - 3) < 0.01 && Math.abs(box.getYsize() - 2) < 0.01 && deep < 1 && walls.get(0).canBeCollidedWith(),
+                        "The wall is 3 wide, 2 high and solid", "size " + box.getXsize() + " x " + box.getYsize() + " x " + box.getZsize());
+                walls.forEach(net.minecraft.world.entity.Entity::discard);
+            }
+            fp.getCooldowns().removeCooldown(com.aof.mysticalbees.frost.Frost.STAFF.get());
+            com.aof.mysticalbees.sets.Meters.setFrost(fp, 20);
+            check(!fp.getMainHandItem().use(level, fp, net.minecraft.world.InteractionHand.MAIN_HAND).getResult().consumesAction(), "No wall without 30 Frost", "it cast");
+
+            // Rimeshot Crossbow: its bolts are marked as they are shot and add 2 Chill
+            thaw.run();
+            fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(com.aof.mysticalbees.frost.Frost.CROSSBOW.get()));
+            var bolt = new net.minecraft.world.entity.projectile.Arrow(level, fp);
+            bolt.setShotFromCrossbow(true);
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.EntityJoinLevelEvent(bolt, level));
+            check(bolt.getPersistentData().getBoolean("mysticalbees_rimeshot"), "A Rimeshot bolt is marked as it is shot", "not marked");
+            first.hurt(level.damageSources().arrow(bolt, fp), 4);
+            check(chill.applyAsInt(first) == 2, "A Rimeshot bolt adds 2 Chill", "Chill " + chill.applyAsInt(first));
+            check(net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.PIERCING, fp.getMainHandItem().getItem().getDefaultInstance()) == 1,
+                    "The Rimeshot Crossbow has Piercing built in", "no Piercing");
+
+            // Glacier Ward: a block gives 8 Frost and chills the attacker; at full Frost it freezes everything near
+            thaw.run();
+            fp.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+            fp.setItemSlot(EquipmentSlot.OFFHAND, com.aof.mysticalbees.frost.Frost.SHIELD.get().getDefaultInstance());
+            fp.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
+            com.aof.mysticalbees.sets.Meters.setFrost(fp, 0);
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
+            check(frost.getAsInt() == 13 && chill.applyAsInt(first) == 1, "A Glacier Ward block gives 8 Frost and chills the attacker", "Frost " + frost.getAsInt() + ", Chill " + chill.applyAsInt(first));
+            thaw.run();
+            com.aof.mysticalbees.sets.Meters.setFrost(fp, 100);
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
+            boolean all = mobs.stream().allMatch(com.aof.mysticalbees.frost.FrostAbilities::frozen);
+            check(all && frost.getAsInt() == 0, "A block at full Frost freezes all 3 mobs and empties the bar", "all frozen " + all + ", Frost " + frost.getAsInt());
+            fp.stopUsingItem();
+            fp.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+
+            // Tinkers' Frostbite, read from the tool's modifier list
+            thaw.run();
+            ItemStack tic = new ItemStack(net.minecraft.world.item.Items.IRON_SWORD);
+            var mod = new net.minecraft.nbt.CompoundTag(); mod.putString("name", "mysticalbees:frostbite"); mod.putInt("level", 1);
+            var list = new net.minecraft.nbt.ListTag(); list.add(mod);
+            tic.getOrCreateTag().put("tic_modifiers", list);
+            fp.setItemSlot(EquipmentSlot.MAINHAND, tic);
+            first.hurt(level.damageSources().playerAttack(fp), 4);
+            check(chill.applyAsInt(first) == 1, "A tool with Tinkers' Frostbite adds Chill", "Chill " + chill.applyAsInt(first));
+
+            // Frost melts out of a fight
+            fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(com.aof.mysticalbees.frost.Frost.CHAKRAM.get()));
+            fp.getPersistentData().remove("mysticalbees_frost_fight");
+            com.aof.mysticalbees.sets.Meters.setFrost(fp, 50);
+            com.aof.mysticalbees.frost.FrostAbilities.second(fp);
+            check(frost.getAsInt() == 49 || frost.getAsInt() == 47, "Frost melts by 1 a second out of a fight (3 beside fire)", "Frost " + frost.getAsInt());
+
+            // Frost Shell: the full set halves a big hit and freezes the attacker, then waits 20 seconds
+            thaw.run();
+            fp.setItemSlot(EquipmentSlot.HEAD, new ItemStack(com.aof.mysticalbees.frost.Frost.HELMET.get()));
+            fp.setItemSlot(EquipmentSlot.CHEST, new ItemStack(com.aof.mysticalbees.frost.Frost.CHESTPLATE.get()));
+            fp.setItemSlot(EquipmentSlot.LEGS, new ItemStack(com.aof.mysticalbees.frost.Frost.LEGGINGS.get()));
+            fp.setItemSlot(EquipmentSlot.FEET, new ItemStack(com.aof.mysticalbees.frost.Frost.BOOTS.get()));
+            fp.getPersistentData().remove("mysticalbees_frost_shell");
+            var big = new net.minecraftforge.event.entity.living.LivingHurtEvent(fp, level.damageSources().mobAttack(first), 12);
+            MinecraftForge.EVENT_BUS.post(big);
+            check(Math.abs(big.getAmount() - 6) < 0.01 && com.aof.mysticalbees.frost.FrostAbilities.frozen(first), "Frost Shell halves a 6-heart hit and freezes the attacker", "amount " + big.getAmount());
+            var again = new net.minecraftforge.event.entity.living.LivingHurtEvent(fp, level.damageSources().mobAttack(first), 12);
+            MinecraftForge.EVENT_BUS.post(again);
+            check(Math.abs(again.getAmount() - 12) < 0.01, "Frost Shell waits 20 seconds before the next one", "amount " + again.getAmount());
+            check(fp.getItemBySlot(EquipmentSlot.FEET).canWalkOnPowderedSnow(fp), "The full set walks on powder snow", "it sinks");
+            var freeze = new net.minecraftforge.event.entity.living.LivingAttackEvent(fp, level.damageSources().freeze(), 1);
+            MinecraftForge.EVENT_BUS.post(freeze);
+            check(freeze.isCanceled(), "The full set never takes freezing damage", "it froze");
+            double hp = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+            check(Math.abs(hp - 28) < 0.01, "The full Frostforged set gives +4 hearts", "max health " + hp);
+        } finally {
+            for (EquipmentSlot sl : EquipmentSlot.values()) fp.setItemSlot(sl, saved[sl.ordinal()]);
+            fp.getPersistentData().remove("mysticalbees_meters");
+            fp.getPersistentData().remove("mysticalbees_frost_fight");
+            fp.getPersistentData().remove("mysticalbees_frost_shell");
+            fp.setShiftKeyDown(false);
+            fp.stopUsingItem();
+            fp.setHealth(fp.getMaxHealth());
+            reset(fp);
+            thaw.run();
+            level.getEntitiesOfClass(com.aof.mysticalbees.frost.ThrownChakram.class, fp.getBoundingBox().inflate(20)).forEach(net.minecraft.world.entity.Entity::discard);
+            level.getEntitiesOfClass(com.aof.mysticalbees.frost.IceWall.class, fp.getBoundingBox().inflate(20)).forEach(net.minecraft.world.entity.Entity::discard);
+        }
+    }
+
     private void ember(BlockPos o) {
         Vec3 base = Vec3.atBottomCenterOf(o.offset(6, 1, 16));
         List<Husk> mobs = List.of(dummy(base), dummy(base.add(1.2, 0, 0.8)), dummy(base.add(1.2, 0, -0.8)));

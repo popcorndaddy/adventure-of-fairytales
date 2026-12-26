@@ -13,6 +13,7 @@ public final class SetWeapons {
     public static final float HAMMER_DAMAGE = 20, HAMMER_SPEED = 0.9f;
     public static final float SCYTHE_DAMAGE = 16, SCYTHE_SPEED = 1.1f;
     public static final float AXE_DAMAGE = 19, AXE_SPEED = 0.95f;   // between the hammer and the scythe: heavy, and every hit burns
+    public static final float CHAKRAM_DAMAGE = 11, CHAKRAM_SPEED = 1.6f;   // light and fast: control, not raw damage
     public static final float SPEAR_DAMAGE = 14, SPEAR_SPEED = 1.1f, SPEAR_THROWN_DAMAGE = 16;
     public static final float STAFF_DAMAGE = 7, STAFF_SPEED = 1.0f;
 

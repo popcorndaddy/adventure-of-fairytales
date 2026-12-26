@@ -20,8 +20,9 @@ public class StaffRenderer extends BlockEntityWithoutLevelRenderer {
     static ResourceLocation m(String n) { return new ResourceLocation("mysticalbees", "item/" + n); }
     public static final ResourceLocation GRAVE_BODY = m("gravecaller_staff_body"), GRAVE_SKULL = m("gravecaller_staff_skull"),
             GRAVE_ICON = m("gravecaller_staff_icon"), STORM_BODY = m("stormcaller_staff_body"), STORM_ORB = m("stormcaller_staff_orb"),
-            BRAZIER_BODY = m("brazier_staff_body"), BRAZIER_COAL = m("brazier_staff_orb");
-    public static final ResourceLocation[] MODELS = {GRAVE_BODY, GRAVE_SKULL, GRAVE_ICON, STORM_BODY, STORM_ORB, BRAZIER_BODY, BRAZIER_COAL};
+            BRAZIER_BODY = m("brazier_staff_body"), BRAZIER_COAL = m("brazier_staff_orb"),
+            GLACIER_BODY = m("glacier_staff_body"), GLACIER_SHARD = m("glacier_staff_orb");
+    public static final ResourceLocation[] MODELS = {GRAVE_BODY, GRAVE_SKULL, GRAVE_ICON, STORM_BODY, STORM_ORB, BRAZIER_BODY, BRAZIER_COAL, GLACIER_BODY, GLACIER_SHARD};
 
     private final ResourceLocation body, head, icon;
     /** Where the floating head turns, in model pixels. */
@@ -36,6 +37,9 @@ public class StaffRenderer extends BlockEntityWithoutLevelRenderer {
     public static IClientItemExtensions stormcaller() { return ext(() -> new StaffRenderer(STORM_BODY, STORM_ORB, null, 22f)); }
     /** The Brazier Staff: the Stormcaller's body in brass and char, its floating head a glowing coal. */
     public static IClientItemExtensions brazier() { return ext(() -> new StaffRenderer(BRAZIER_BODY, BRAZIER_COAL, null, 22f)); }
+
+    /** The Glacier Staff: the Stormcaller's body in silver and ice, its floating head an ice crystal. */
+    public static IClientItemExtensions glacier() { return ext(() -> new StaffRenderer(GLACIER_BODY, GLACIER_SHARD, null, 22f)); }
 
     /** Made on first use: the game's renderers don't exist yet when items register. */
     private static IClientItemExtensions ext(java.util.function.Supplier<StaffRenderer> make) {

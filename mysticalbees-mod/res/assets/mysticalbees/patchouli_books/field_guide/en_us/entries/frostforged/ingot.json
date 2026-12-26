@@ -1,0 +1,36 @@
+{
+ "name": "The Frostforged Ingot",
+ "icon": "mysticalbees:frostforged_ingot",
+ "category": "mysticalbees:frostforged",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Frostforged Ingot",
+   "center": "minecraft:netherite_ingot",
+   "output": "mysticalbees:frostforged_ingot",
+   "text": "Made on the $(item)Infusion Altar$(). A full set of armor takes $(bold)24$().",
+   "i1": "mysticalagradditions:insanium_ingot",
+   "i2": "mysticalbees:frost_essence",
+   "i3": "mysticalagriculture:rimebloom_essence",
+   "i4": "mysticalbees:hoarfrost_pollen",
+   "i5": "mysticalagradditions:insanium_ingot",
+   "i6": "mysticalbees:frost_essence",
+   "i7": "mysticalagriculture:rimebloom_essence",
+   "i8": "mysticalbees:hoarfrost_pollen"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Then Craft",
+   "text": "Every Frostforged piece is crafted from these ingots like normal armor and tools. The weapons use $(item)Blaze Rods$() for handles.$(br2)Frost Essence comes from spinning Frost Combs in a centrifuge, Thriving Rimebloom crops sometimes drop Hoarfrost Pollen at harvest, and Rimebloom Essence from the Rimebloom cultivar."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/frostforged_helmet"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/frostforged_leggings"
+  }
+ ]
+}

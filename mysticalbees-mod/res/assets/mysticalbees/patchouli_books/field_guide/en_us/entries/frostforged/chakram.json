@@ -1,0 +1,23 @@
+{
+ "name": "Frost Chakram",
+ "icon": "mysticalbees:frost_chakram",
+ "category": "mysticalbees:frostforged",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:frost_chakram",
+   "title": "A Ring of Ice",
+   "text": "A bladed ring that strikes fast. Every melee hit adds 1 Chill."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Throwing It",
+   "text": "Right-click to throw it. It flies out $(bold)12 blocks$(), cuts every hostile mob in its path for 10 damage and 1 Chill, then comes back to your hand. A wall stops it early.$(br2)Sneak and right-click, for $(bold)40 Frost$(), to throw it at the mob you are looking at: it bounces between up to $(bold)4 mobs$(), adding 2 Chill to each, then comes back."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/frost_chakram"
+  }
+ ]
+}

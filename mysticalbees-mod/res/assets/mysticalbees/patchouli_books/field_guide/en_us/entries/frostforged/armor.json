@@ -1,0 +1,24 @@
+{
+ "name": "Frostforged Armor",
+ "icon": "mysticalbees:frostforged_helmet",
+ "category": "mysticalbees:frostforged",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:frostforged_helmet",
+   "title": "Stats",
+   "text": "Same numbers as the other sets: 36 armor in all, toughness 5 a piece, 1 heart, 10% knockback resistance and 10% less magic damage a piece. Never breaks."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Built In",
+   "text": "The same enchantments as the other sets are built in.$(br2)With Iron's Spells: +125 mana and +5% ice spell power a piece, +25% ice spell power and +15% ice resistance for the full set. With Ars Nouveau: +50 mana a piece."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Full Set: Frost Shell",
+   "text": "$(li)Once every 20 seconds, a hit of more than 4 hearts is cut in half and whatever dealt it freezes$(li)You walk on powder snow without sinking$(li)You never freeze"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "name": "Chill and Frost",
+ "icon": "minecraft:blue_ice",
+ "category": "mysticalbees:frostforged",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "title": "Chill",
+   "text": "Frostforged weapons add $(bold)Chill$() to hostile mobs, and frost forms on them. At $(bold)3 Chill$() a mob freezes for 1.5 seconds: it can't move or attack.$(br2)Chill fades 4 seconds after the last stack. A mob that has just thawed can't be chilled for 2 seconds. Bosses are only slowed."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Frost",
+   "text": "Frost goes from $(bold)0 to 100$() and shows as a small ice-blue bar beside a Frostforged weapon in your hotbar or offhand.$(li)Chill a mob: +5$(li)Freeze a mob: +10$(li)Block with the Glacier Ward: +8$(li)Get hit: +6$(br)Out of a fight it melts by 1 a second, and by 3 beside fire."
+  }
+ ]
+}
