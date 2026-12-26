@@ -141,3 +141,42 @@ from the Nectar Still already exists.
 
 ## 7d note (owner, 26 Dec)
 "for the verdant set you can make dual daggers": the Verdant set's main weapon is a pair of daggers. Owner, 26 Dec: "With the dual daggers you can hold anything in your off hand but you attack really fast but you have to be closer then everything else" (very fast attacks, shorter reach than every other weapon; short reach). Owner, 26 Dec: "The off-hand has to be empty if you're holding the daggers. If you try to put something in that slot it will tell you that you can't since the dagger is a two handed weapon".
+
+## 7d in detail (proposed 26 Dec)
+
+### Verdantforged: support and sustain, built around Bloom
+
+Same shared baseline: a Verdantforged Ingot from the Infusion Altar (Netherite Ingot in the middle; insanium ingot, Verdant
+Pollen, Mossbloom Essence and Mist Pollen twice around it), 24 ingots a set, +1 heart and 10% magic resistance a piece, the
+full set adds Iron's Spells' nature school power. Palette leaf green and gold (bible). Ability look: drifting petals and leaves.
+
+**Rooted** (on mobs): vines hold the mob in place for 1.5 seconds. It can still swing at anything right beside it. Bosses are
+only slowed. A mob that was just rooted can't be rooted again for 3 seconds.
+
+**Bloom** (leaf green, on the shared bar, 0 to 100):
+- +3 for a melee hit, +2 more under open sky or within 4 blocks of flowers (the bible: fighting outdoors or near flowers).
+- +8 for a kill, +5 for a Bramble Ward block, +1 a second standing among flowers.
+- Fades by 1 a second out of a fight. Weapons spend it.
+
+**Full set, Verdant Grace:** a healing aura: every 4 seconds you and every player within 6 blocks get Regeneration I, and
+crops within 4 blocks of you get an extra growth tick (Mystical Agriculture crops included).
+
+**Weapons** (one tier with the other sets):
+- **Thornfang Daggers** (owner: dual daggers, two-handed, "you attack really fast but you have to be closer then everything
+  else"): one item that shows a dagger in each hand. 7 damage at 2.6 attack speed (as much damage a second as the other main
+  weapons), 1 block less reach than anything else. Swings alternate hands. The off hand must stay empty: anything put there is
+  moved back to the inventory with the message "Thornfang Daggers need both hands". Every fourth hit roots the target. Right-click
+  (30 Bloom): Vine Lunge, a short dash forward that cuts and roots every mob in its path.
+- **Rootwood Staff** (Iron's nature staff): its own top, living wood branches holding a floating, glowing blossom. Right-click
+  (40 Bloom): plants a Grove for 8 seconds that heals players inside it (Regeneration II) and roots hostiles that walk in.
+- **Verdant Sickle** (the bible's): a farming weapon that ties into Mystical Agriculture. Right-click on crops harvests and
+  replants a 3x3 patch (MA essence crops too); its hits have a 1 in 3 chance to root.
+- **Bramble Ward:** a block adds 5 Bloom and roots the attacker; a block at full Bloom heals you 4 hearts and empties the bar.
+
+**Other mods:** a Tinkers' modifier, **Entangling** (Verdant Pollen and Vines, up to level 2): melee hits have a 15% chance a
+level to root the target.
+
+**Art:** its own design from the start, like Soulforged: bark-and-leaf armour with its own raised pieces (a branch and flower
+crown, leaf pauldrons, vine wraps, moss-trimmed boots). Daggers from vanilla's sword shortened and recoloured; sickle from
+vanilla's hoe reshaped into a curve; staff on the shared shaft with its own top; shield from the Bulwark with a leaf emblem.
+The daggers' dual swing follows the animation directive with a preview, like the greataxe.
