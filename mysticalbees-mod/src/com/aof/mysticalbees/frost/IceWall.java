@@ -94,4 +94,7 @@ public class IceWall extends Entity {
     @Override protected void readAdditionalSaveData(CompoundTag t) {}
     @Override protected void addAdditionalSaveData(CompoundTag t) {}
     @Override public boolean canCollideWith(Entity e) { return false; }
+    @Override public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getAddEntityPacket() {
+        return net.minecraftforge.network.NetworkHooks.getEntitySpawningPacket(this);
+    }
 }

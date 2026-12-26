@@ -80,7 +80,7 @@ public final class FrostRules {
         if (left >= 40) return 0;
         return Math.min(3, 1 + (39 - left) / 13);
     }
-    /** How far the wall has risen out of the ground, 0 to 1, over its first 5 ticks (fast, then easing in). */
+    /** How far the wall has pushed up out of the ground, 0 to 1, over its first 5 ticks (fast, then easing to a stop). */
     public static final int WALL_RISE_TICKS = 5;
     public static double wallRise(double age) {
         double u = Math.max(0, Math.min(1, age / WALL_RISE_TICKS));

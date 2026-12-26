@@ -87,6 +87,7 @@ public class ThrownChakram extends Projectile {
         if (!(owner instanceof Player p) || !p.isAlive() || p.level() != level()) { dropHere(); return; }
         if (tickCount > ChakramMotion.MAX_AWAY * 2) { giveBack(p); return; }
         if (tickCount > ChakramMotion.MAX_AWAY && mode != Mode.BACK) turnBack();
+        boolean caught = false;
         Vec3 next = switch (mode) {
             case OUT -> {
                 phase++;
@@ -99,7 +100,7 @@ public class ThrownChakram extends Projectile {
                 phase++;
                 Vec3 to = chest(p).subtract(position());
                 double v = ChakramMotion.returnSpeed(phase);
-                if (to.length() <= Math.max(ChakramMotion.CATCH, v)) { giveBack(p); return; }
+                if (to.length() <= Math.max(ChakramMotion.CATCH, v)) { caught = true; yield position(); }
                 yield position().add(to.normalize().scale(v));
             }
             case RICOCHET -> {
@@ -114,7 +115,7 @@ public class ThrownChakram extends Projectile {
                 yield position().add(to.normalize().scale(v));
             }
         };
-        if (isRemoved()) return;
+        if (caught) { giveBack(p); return; }
         // blocks stop it on the way out and between bounces; on the way back it passes through, like a loyal trident
         if (mode != Mode.BACK) {
             BlockHitResult b = level().clip(new ClipContext(position(), next, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));

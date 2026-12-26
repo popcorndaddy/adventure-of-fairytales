@@ -14,7 +14,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FrostedIceBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** The ice wall: six blocks of vanilla frosted ice, risen out of the ground over 5 ticks and cracking as it ages, as frosted ice does. */
+/** The ice wall: six blocks of vanilla frosted ice. It pushes up out of the ground over 5 ticks (the ground hides the part still
+ *  below it, so the ice is never squashed), then cracks as it ages, as frosted ice does. */
 public class IceWallRenderer extends EntityRenderer<IceWall> {
     public IceWallRenderer(EntityRendererProvider.Context ctx) { super(ctx); shadowRadius = 0; }
 
@@ -24,7 +25,7 @@ public class IceWallRenderer extends EntityRenderer<IceWall> {
         var blocks = Minecraft.getInstance().getBlockRenderer();
         float rise = (float) FrostRules.wallRise(age);
         ps.pushPose();
-        ps.scale(1, rise, 1);                         // grows up from the ground
+        ps.translate(0, -(1 - rise) * 2, 0);          // pushes up out of the ground
         for (int i = -1; i <= 1; i++)
             for (int y = 0; y < 2; y++) {
                 ps.pushPose();
