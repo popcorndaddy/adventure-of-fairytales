@@ -228,11 +228,7 @@ def install():
         (MOD / f'frostforged_{n}.json').write_text(json.dumps(m, indent=1) + '\n')
     ingot().save(TEX / 'frostforged_ingot.png')
     for n, im in armour_layers().items(): im.save(ARM / f'frostforged_{n}.png')
-    weapons_atlas().save(TEX / 'frostforged_weapons.png')
-    for part in ('body', 'orb'):
-        s = (MOD / f'stormcaller_staff_{part}.json').read_text().replace('mysticalbees:item/stormforged_weapons', 'mysticalbees:item/frostforged_weapons')
-        (MOD / f'glacier_staff_{part}.json').write_text(s)
-    (MOD / 'glacier_staff.json').write_text((MOD / 'stormcaller_staff.json').read_text().replace('stormforged_weapons', 'frostforged_weapons'))
+    # the Glacier Staff has its own model and texture now (staffs.py, owner 26 Dec: every staff unique)
     shield().save(TEX / 'glacier_ward_model.png')
     shutil.copy(TEX / 'stormforged_shield_model.png.mcmeta', TEX / 'glacier_ward_model.png.mcmeta')
     for v in ('', '_blocking'):

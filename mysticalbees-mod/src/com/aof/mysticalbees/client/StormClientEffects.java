@@ -65,6 +65,10 @@ public class StormClientEffects {
             l.addParticle(net.minecraft.core.particles.ParticleTypes.SMALL_FLAME, head.x + (r.nextDouble() - 0.5) * 0.12, head.y + 0.05, head.z + (r.nextDouble() - 0.5) * 0.12, 0, 0.01, 0);
             if (r.nextInt(3) == 0) l.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, head.x, head.y + 0.2, head.z, 0, 0.02, 0);
         }
+        if (main instanceof com.aof.mysticalbees.frost.GlacierStaff && p.tickCount % 6 == 0) {   // the Glacier's shard: frost drifting down off it
+            Vec3 head = p.position().add(0, 2.35, 0).add(right.scale(0.38)).add(look.multiply(1, 0, 1).scale(0.25));
+            l.addParticle(net.minecraft.core.particles.ParticleTypes.SNOWFLAKE, head.x + (r.nextDouble() - 0.5) * 0.2, head.y, head.z + (r.nextDouble() - 0.5) * 0.2, 0, -0.01, 0);
+        }
         if ((grave || storm) && p.tickCount % 3 == 0) {
             Vec3 head = p.position().add(0, grave ? 2.15 : 1.95, 0).add(right.scale(0.38)).add(look.multiply(1, 0, 1).scale(0.25));
             double a = p.tickCount * 0.25;

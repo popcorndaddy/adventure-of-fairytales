@@ -1,0 +1,90 @@
+{
+ "credit": "Mystical Bees, hand-built",
+ "texture_size": [
+  128,
+  128
+ ],
+ "textures": {
+  "0": "mysticalbees:item/glacier_staff",
+  "particle": "mysticalbees:item/glacier_staff"
+ },
+ "elements": [
+  {
+   "from": [
+    7.4,
+    28.4,
+    7.4
+   ],
+   "to": [
+    8.6,
+    31.6,
+    8.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.0,
+      10.0,
+      1.5,
+      11.0
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      1.0,
+      10.0,
+      1.5,
+      11.0
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      1.0,
+      10.0,
+      1.5,
+      11.0
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      1.0,
+      10.0,
+      1.5,
+      11.0
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      1.5,
+      10.0,
+      1.75,
+      10.25
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      1.5,
+      10.0,
+      1.75,
+      10.25
+     ],
+     "texture": "#0"
+    }
+   },
+   "rotation": {
+    "axis": "y",
+    "angle": 45,
+    "origin": [
+     8,
+     30,
+     8
+    ]
+   }
+  }
+ ]
+}

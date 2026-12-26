@@ -220,12 +220,7 @@ def install():
         (MOD / f'emberforged_{n}.json').write_text(json.dumps(m, indent=1) + '\n')
     ingot().save(TEX / 'emberforged_ingot.png')
     for n, im in armour_layers().items(): im.save(ARM / f'emberforged_{n}.png')
-    weapons_atlas().save(TEX / 'emberforged_weapons.png')
-    for part in ('body', 'orb'):
-        s = (MOD / f'stormcaller_staff_{part}.json').read_text().replace('mysticalbees:item/stormforged_weapons', 'mysticalbees:item/emberforged_weapons')
-        (MOD / f'brazier_staff_{part}.json').write_text(s)
-    s = (MOD / 'stormcaller_staff.json').read_text().replace('stormforged_weapons', 'emberforged_weapons')
-    (MOD / 'brazier_staff.json').write_text(s)
+    # the Brazier Staff was redone as an open fire bowl with its own model and texture (tools/quality/batch7c/staffs.py, owner 26 Dec)
     shield().save(TEX / 'hearth_shield_model.png')
     shutil.copy(TEX / 'stormforged_shield_model.png.mcmeta', TEX / 'hearth_shield_model.png.mcmeta')
     for v in ('', '_blocking'):

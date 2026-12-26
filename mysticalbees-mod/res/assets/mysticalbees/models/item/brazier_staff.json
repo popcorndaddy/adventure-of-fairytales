@@ -1,7 +1,7 @@
 {
  "parent": "minecraft:builtin/entity",
  "textures": {
-  "particle": "mysticalbees:item/emberforged_weapons"
+  "particle": "mysticalbees:item/brazier_staff"
  },
  "display": {
   "thirdperson_righthand": {

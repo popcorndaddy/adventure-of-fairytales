@@ -88,7 +88,7 @@ def glacier():
 
 # ============================================================ Brazier Staff
 def brazier():
-    tex = Image.open(TEX / 'emberforged_weapons.png').convert('RGBA')
+    tex = ember_art.weapons_atlas()
     wall = paint(tex, EP, 0, 80, ['4445444', '3343433', '3c33c33', '2232322'])          # char iron with a brass rivet line
     wall_in = paint(tex, EP, 8, 80, ['3333333', '3232323', 'g2g3g2g', 'hghghgh'])        # the inside, lit by the fire below
     base = paint(tex, EP, 16, 80, ['233332', '344443', '345543', '345543', '344443', '233332'])
