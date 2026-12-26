@@ -125,7 +125,7 @@ you walk on powder snow and never freeze.
 
 **Weapons** (one tier with the other sets):
 - **Frost Chakram** (owner, 26 Dec: "make chakrams the main weapon", in place of the bible's glaive): a bladed ice ring.
-  Fast melee hits (14 damage, 1.6 speed), each adding Chill. Right-click throws it: it spins out 12 blocks, cuts through
+  Fast melee hits (11 damage, 1.6 speed: as much damage a second as the other main weapons), each adding Chill. Right-click throws it: it spins out 12 blocks, cuts through
   every mob in its path (10 damage, +1 Chill each) and flies back to your hand. Crouch and right-click (40 Frost) throws it
   to ricochet between up to 4 mobs, adding 2 Chill to each, before it comes back.
 - **Glacier Staff** (Iron's ice staff): right-click (30 Frost) raises a wall of ice 3 wide and 2 high where you look, that
