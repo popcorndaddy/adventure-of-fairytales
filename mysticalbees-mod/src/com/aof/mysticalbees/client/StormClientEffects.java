@@ -59,6 +59,12 @@ public class StormClientEffects {
         // the staffs' floating heads: soul flames circling the skull, sparks around the orb
         var main = p.getMainHandItem().getItem();
         boolean grave = main instanceof com.aof.mysticalbees.soul.GravecallerStaff, storm = main instanceof com.aof.mysticalbees.storm.StormcallerStaff;
+        boolean brazier = main instanceof com.aof.mysticalbees.ember.BrazierStaff;
+        if (brazier && p.tickCount % 4 == 0) {   // the Brazier's coal: a small flame and a rising wisp of smoke
+            Vec3 head = p.position().add(0, 1.95, 0).add(right.scale(0.38)).add(look.multiply(1, 0, 1).scale(0.25));
+            l.addParticle(net.minecraft.core.particles.ParticleTypes.SMALL_FLAME, head.x + (r.nextDouble() - 0.5) * 0.12, head.y + 0.05, head.z + (r.nextDouble() - 0.5) * 0.12, 0, 0.01, 0);
+            if (r.nextInt(3) == 0) l.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, head.x, head.y + 0.2, head.z, 0, 0.02, 0);
+        }
         if ((grave || storm) && p.tickCount % 3 == 0) {
             Vec3 head = p.position().add(0, grave ? 2.15 : 1.95, 0).add(right.scale(0.38)).add(look.multiply(1, 0, 1).scale(0.25));
             double a = p.tickCount * 0.25;

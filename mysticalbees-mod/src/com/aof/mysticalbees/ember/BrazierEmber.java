@@ -18,7 +18,7 @@ import net.minecraft.world.phys.Vec3;
 /** The Brazier Staff's ember: flies slowly and straight, drawn as flame particles. It burns the mob it hits, then bursts
  *  into a patch of fire where it lands. It never places fire blocks, so it can't burn down a base. */
 public class BrazierEmber extends Projectile {
-    private static final int LIFE = 80;   // about 48 blocks at its speed, then it bursts in the air
+    private static final int LIFE = 80;   // about 48 blocks at its speed, then it fizzles out
 
     public BrazierEmber(EntityType<? extends BrazierEmber> type, Level level) { super(type, level); setNoGravity(true); }
 
@@ -45,7 +45,7 @@ public class BrazierEmber extends Projectile {
         if (hit.getType() != HitResult.Type.MISS && !net.minecraftforge.event.ForgeEventFactory.onProjectileImpact(this, hit)) onHit(hit);
         if (isRemoved()) return;
         setPos(position().add(getDeltaMovement()));
-        if (!level().isClientSide && (tickCount > LIFE || isInWater())) burst(position());
+        if (!level().isClientSide && (tickCount > LIFE || isInWater())) burst(position(), false);   // out of range or in water: it fizzles
     }
 
     @Override protected boolean canHitEntity(Entity e) {
@@ -63,12 +63,12 @@ public class BrazierEmber extends Projectile {
 
     @Override protected void onHit(HitResult r) {
         super.onHit(r);
-        if (!level().isClientSide) burst(r.getLocation());
+        if (!level().isClientSide) burst(r.getLocation(), true);
     }
 
-    private void burst(Vec3 at) {
+    private void burst(Vec3 at, boolean landed) {
         if (level() instanceof ServerLevel sl) {
-            if (!isInWater()) FirePatch.spawn(sl, at, getOwner());
+            if (landed && !isInWater()) FirePatch.spawn(sl, at, getOwner());
             sl.sendParticles(ParticleTypes.LAVA, at.x, at.y, at.z, 8, 0.3, 0.2, 0.3, 0.1);
             sl.sendParticles(ParticleTypes.FLAME, at.x, at.y, at.z, 20, 0.4, 0.2, 0.4, 0.06);
             playSound(isInWater() ? SoundEvents.FIRE_EXTINGUISH : SoundEvents.FIRECHARGE_USE, 0.8f, 0.9f);

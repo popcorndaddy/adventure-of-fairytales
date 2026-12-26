@@ -36,11 +36,15 @@ public class SetGlowLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<
         outer = new HumanoidModel<>(models.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR));
         StormAccents s = new StormAccents();
         SoulAccents o = new SoulAccents();
+        StormAccents e = new StormAccents();   // its own parts, so the two sets never share a pose
         looks = new Look[]{
                 new Look(SetId.STORM, Look.tex("stormforged_glow_1"), Look.tex("stormforged_glow_2"), Look.tex("stormforged_accents"), Look.tex("stormforged_accents_glow"),
                         s.head, s.body, s.rightArm, s.leftArm, s.rightKnee, s.leftKnee, s.rightBoot, s.leftBoot),
                 new Look(SetId.SOUL, Look.tex("soulforged_glow_1"), Look.tex("soulforged_glow_2"), Look.tex("soulforged_accents"), Look.tex("soulforged_accents_glow"),
-                        o.head, o.body, o.rightArm, o.leftArm, o.rightKnee, o.leftKnee, o.rightBoot, o.leftBoot)};
+                        o.head, o.body, o.rightArm, o.leftArm, o.rightKnee, o.leftKnee, o.rightBoot, o.leftBoot),
+                // Emberforged wears the Stormforged pieces' shapes (owner, 24 Dec: close to the other sets), recoloured to char and brass
+                new Look(SetId.EMBER, Look.tex("emberforged_glow_1"), Look.tex("emberforged_glow_2"), Look.tex("emberforged_accents"), Look.tex("emberforged_accents_glow"),
+                        e.head, e.body, e.rightArm, e.leftArm, e.rightKnee, e.leftKnee, e.rightBoot, e.leftBoot)};
     }
 
     private static boolean is(AbstractClientPlayer p, EquipmentSlot s, SetId set) {

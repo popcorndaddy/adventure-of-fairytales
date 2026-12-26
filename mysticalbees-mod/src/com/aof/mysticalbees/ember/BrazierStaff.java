@@ -50,6 +50,10 @@ public class BrazierStaff extends Item implements SetWeapon {
         return InteractionResultHolder.sidedSuccess(st, level.isClientSide);
     }
 
+    @Override public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> c) {
+        c.accept(com.aof.mysticalbees.client.StaffRenderer.brazier());
+    }
+
     @Override public void appendHoverText(ItemStack st, Level l, List<Component> t, TooltipFlag f) {
         t.add(Component.translatable("tooltip.mysticalbees.brazier_staff").withStyle(ChatFormatting.GOLD));
     }
