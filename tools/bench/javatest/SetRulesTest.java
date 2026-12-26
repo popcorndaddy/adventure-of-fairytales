@@ -20,7 +20,8 @@ public class SetRulesTest {
         check(near(SetRules.magicResist(2 + 2), 0.40) && !SetRules.fullSet(2), "mixed sets: resist from all four, no set bonus");
         check(near(SetRules.MANA_PER_PIECE, 125) && near(SetRules.ARS_MANA_PER_PIECE, 50), "mana per piece");
         check(near(SetRules.SCHOOL_POWER_PER_PIECE, 0.05) && near(SetRules.SCHOOL_POWER_FULL_SET, 0.25) && near(SetRules.SCHOOL_RESIST_FULL_SET, 0.15), "school numbers");
-        check(SetRules.SetId.STORM.school().equals("lightning") && SetRules.SetId.SOUL.school().equals("blood"), "schools");
+        check(SetRules.SetId.STORM.school().equals("lightning") && SetRules.SetId.SOUL.school().equals("blood")
+                && SetRules.SetId.EMBER.school().equals("fire"), "schools");
         System.out.println(passed + " passed, " + failed + " failed");
         if (failed > 0) System.exit(1);
     }
