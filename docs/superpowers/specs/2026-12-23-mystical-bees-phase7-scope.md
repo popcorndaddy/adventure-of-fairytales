@@ -141,4 +141,4 @@ from the Nectar Still already exists.
 recoloured to ice blue, white and silver, with small frost trims.
 
 ## 7d note (owner, 26 Dec)
-"for the verdant set you can make dual daggers": the Verdant set's main weapon is a pair of daggers. Owner, 26 Dec: "With the dual daggers you can hold anything in your off hand but you attack really fast but you have to be closer then everything else" (very fast attacks, shorter reach than every other weapon; the off-hand part is being confirmed: "can" or "can't").
+"for the verdant set you can make dual daggers": the Verdant set's main weapon is a pair of daggers. Owner, 26 Dec: "With the dual daggers you can hold anything in your off hand but you attack really fast but you have to be closer then everything else" (very fast attacks, shorter reach than every other weapon; short reach). Owner, 26 Dec: "The off-hand has to be empty if you're holding the daggers. If you try to put something in that slot it will tell you that you can't since the dagger is a two handed weapon".
