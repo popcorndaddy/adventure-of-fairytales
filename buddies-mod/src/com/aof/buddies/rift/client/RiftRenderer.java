@@ -31,14 +31,15 @@ public class RiftRenderer extends EntityRenderer<RiftEntity> {
         ps.pushPose();
         ps.mulPose(Axis.YP.rotationDegrees(-e.getYRot()));
         Matrix4f m = ps.last().pose();
-        // the void
-        VertexConsumer v = buf.getBuffer(RenderType.endPortal());
+        // the void: our own starfield (the End portal shader breaks under shader packs)
+        org.joml.Matrix3f nm = ps.last().normal();
         for (int r = 0; r < ROWS - 1; r++) {
             float rx0 = o[r * 2], ry0 = o[r * 2 + 1], rx1 = o[(r + 1) * 2], ry1 = o[(r + 1) * 2 + 1];
             int l0 = 2 * ROWS - 1 - r, l1 = 2 * ROWS - 2 - r;
             float lx0 = o[l0 * 2], ly0 = o[l0 * 2 + 1], lx1 = o[l1 * 2], ly1 = o[l1 * 2 + 1];
-            quad(v, m, rx0, ry0, rx1, ry1, lx1, ly1, lx0, ly0);
-            quad(v, m, lx0, ly0, lx1, ly1, rx1, ry1, rx0, ry0);
+            float[][] pts = {{rx0, ry0, 0}, {rx1, ry1, 0}, {lx1, ly1, 0}, {lx0, ly0, 0}};
+            float[][] st = {{rx0, ry0}, {rx1, ry1}, {lx1, ly1}, {lx0, ly0}};
+            RiftSky.quad(buf, m, nm, pts, st, t, 1f);
         }
         // the glowing edge
         VertexConsumer g = buf.getBuffer(RenderType.lightning());
@@ -65,9 +66,6 @@ public class RiftRenderer extends EntityRenderer<RiftEntity> {
         nx /= len; ny /= len;
         if (nx * o[i * 2] + ny * (o[i * 2 + 1] - cy) < 0) { nx = -nx; ny = -ny; }
         return new float[]{nx, ny};
-    }
-    private static void quad(VertexConsumer v, Matrix4f m, float x0, float y0, float x1, float y1, float x2, float y2, float x3, float y3) {
-        v.vertex(m, x0, y0, 0).endVertex(); v.vertex(m, x1, y1, 0).endVertex(); v.vertex(m, x2, y2, 0).endVertex(); v.vertex(m, x3, y3, 0).endVertex();
     }
     /** A strip along one edge segment from offset {@code in} to {@code out}, its alpha fading from aIn to aOut; both faces. */
     private static void band(VertexConsumer g, Matrix4f m, float ax, float ay, float bx, float by, float[] na, float[] nb,

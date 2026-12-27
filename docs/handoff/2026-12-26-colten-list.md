@@ -117,3 +117,15 @@ Colten asked Main to do his whole list except "finish Mystical Bees", one by one
   registered as `iceandfire:dune_dragon` (`NewDragons.NS`), names in `res/assets/iceandfire/lang/en_us.json`, plus a
   Dune Dragon Spawn Egg (`iceandfire:spawn_egg_dune_dragon`) in Ice and Fire's Items tab for testing. Server-checked.
   Legal note given to Colten: Ice and Fire is LGPL-3.0; files adapted from it stay LGPL (credited, source public).
+- 27 Dec 09:31, Colten's first in-game test (main pack, test Buddies; 1.33.0 kept in `Claude outputs\buddies-backup`):
+  tame and ride work. Fixed from his notes: Rift Blade and rift used the End portal/gateway shaders, which shader packs
+  draw see-through or as a missing texture: now our own scrolling starfield (`rift/client/RiftSky`,
+  `tools/rift_art/sky.py`), and inventory slots show the hand-drawn icon (`rift_blade_icon.json`). Dune: armour wears
+  only on hits that land (netherite was shredded); Blindness replaced by our Sand-Blind effect, a sandy haze to
+  `newDragons.sandBlindView` (40) blocks; corpses keep their colour (Ice and Fire's sleeping-texture rule) then become
+  their body's skeleton; model extras in game (`dragon_extras/dunedragon.json`, per-colour textures from
+  `tools/dragon_art/new_type_extras.py`). Bug found on the way: extras texture paths with {colour} aren't valid
+  ResourceLocations, so per-colour horn extras failed to load for Ice and Fire's own dragons too; paths are now kept
+  as text and resolved per colour. Riding camera: Ice and Fire already has views 0-3 (F7); mounting now starts on
+  `newDragons.ridingCameraView` (3, the farthest). Thunderstrike Hammer: first-person turned to the standard tool
+  angle. Damage checked: identical to Ice and Fire's fire dragon. Targeting: Ice and Fire's own goals, unchanged.

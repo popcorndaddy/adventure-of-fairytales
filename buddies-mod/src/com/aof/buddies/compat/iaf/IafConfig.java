@@ -6,7 +6,8 @@ import net.minecraftforge.fml.loading.FMLLoader;
 /** config/aof_buddies-iceandfire.toml: the rare dragon skins (owner, 26 Dec 2026). */
 public final class IafConfig {
     public static final ForgeConfigSpec SPEC;
-    static final ForgeConfigSpec.DoubleValue RARE, INHERIT, BREATH;
+    static final ForgeConfigSpec.DoubleValue RARE, INHERIT, BREATH, SANDVIEW;
+    static final ForgeConfigSpec.IntValue RIDE_VIEW;
     static final ForgeConfigSpec.BooleanValue ON;
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -18,6 +19,8 @@ public final class IafConfig {
         b.pop();
         b.comment("Our own dragon types on Ice and Fire's dragon: Dune, Astral, Thorn and Umbral.").push("newDragons");
         BREATH = b.comment("Breath damage, as a share of Ice and Fire's own fire breath damage (1.0 = the same).").defineInRange("breathDamage", 1.0, 0, 10);
+        RIDE_VIEW = b.comment("Ice and Fire's dragon riding camera to start on when you mount a dragon: 0 normal, 1 near, 2 middle (Ice and Fire's own choice), 3 far and cinematic. F7 still changes it while riding.").defineInRange("ridingCameraView", 3, 0, 3);
+        SANDVIEW = b.comment("How far you can see, in blocks, while Sand-Blind from a Dune dragon's breath.").defineInRange("sandBlindView", 40.0, 4, 256);
         b.pop();
         SPEC = b.build();
     }
@@ -29,5 +32,7 @@ public final class IafConfig {
     }
     static double get(ForgeConfigSpec.DoubleValue v) { try { return v.get(); } catch (IllegalStateException e) { return v.getDefault(); } }
     public static double newDragonBreathDamage() { return get(BREATH); }
+    public static double sandBlindView() { return get(SANDVIEW); }
+    public static int ridingCameraView() { return SPEC.isLoaded() ? RIDE_VIEW.get() : 3; }
     static boolean on() { try { return present() && ON.get(); } catch (IllegalStateException e) { return present(); } }
 }

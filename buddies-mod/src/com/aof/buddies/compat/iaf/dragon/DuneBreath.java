@@ -50,8 +50,10 @@ public final class DuneBreath {
         float damage = stage * scale;
         for (LivingEntity t : level.getEntitiesOfClass(LivingEntity.class, new AABB(center).inflate(radius))) {
             if (DragonUtils.onSameTeam(d, t) || d.is(t) || !d.hasLineOfSight(t)) continue;
-            t.hurt(d.damageSources().mobAttack(d), damage);
-            t.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, status, 0));
+            // the stream reaches the same target many times a second; like Ice and Fire's breath, only hits that land (not
+            // blocked by the hurt cooldown) count, and only those wear armour (owner's test, 27 Dec: netherite was shredded)
+            if (!t.hurt(d.damageSources().mobAttack(d), damage)) continue;
+            t.addEffect(new MobEffectInstance(NewDragons.SAND_BLIND.get(), status, 0, false, true, true));
             t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, status, stage >= 4 ? 1 : 0));
             for (EquipmentSlot s : EquipmentSlot.values()) {                     // the sand wears armour down faster
                 if (s.getType() != EquipmentSlot.Type.ARMOR) continue;

@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class IafTextureMixin {
     @Inject(method = "getTextureFromDragon", at = @At("RETURN"), cancellable = true, remap = false, require = 0)
     private static void aofbuddies$body(EntityDragonBase d, CallbackInfoReturnable<ResourceLocation> cir) {
-        if (d instanceof com.aof.buddies.compat.iaf.dragon.NewDragon && !d.isModelDead()) { cir.setReturnValue(com.aof.buddies.compat.iaf.dragon.client.NewDragonsClient.body(d)); return; }
+        if (d instanceof com.aof.buddies.compat.iaf.dragon.NewDragon) { cir.setReturnValue(com.aof.buddies.compat.iaf.dragon.client.NewDragonsClient.body(d)); return; }
         DragonSkins.Skin s = DragonSkins.byId(IafSkins.skin(d));
         if (s == null || d.isModelDead()) return;
         cir.setReturnValue(s.body(Math.max(1, Math.min(5, d.getDragonStage())), d.isSleeping() || d.isBlinking()));

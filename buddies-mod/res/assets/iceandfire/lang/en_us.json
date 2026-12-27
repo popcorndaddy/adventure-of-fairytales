@@ -1,4 +1,5 @@
 {
   "entity.iceandfire.dune_dragon": "Dune Dragon",
-  "item.iceandfire.spawn_egg_dune_dragon": "Dune Dragon Spawn Egg"
+  "item.iceandfire.spawn_egg_dune_dragon": "Dune Dragon Spawn Egg",
+  "effect.iceandfire.sand_blind": "Sand-Blind"
 }

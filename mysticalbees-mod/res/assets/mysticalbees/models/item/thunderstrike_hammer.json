@@ -774,17 +774,37 @@
    ]
   },
   "firstperson_righthand": {
-   "translation": [
-    1.5,
+   "rotation": [
     0,
-    -2.75
+    -90,
+    12
+   ],
+   "translation": [
+    1.13,
+    1.2,
+    1.13
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
    ]
   },
   "firstperson_lefthand": {
-   "translation": [
-    1.5,
+   "rotation": [
     0,
-    -2.75
+    90,
+    -12
+   ],
+   "translation": [
+    1.13,
+    1.2,
+    1.13
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
    ]
   },
   "ground": {

@@ -1,0 +1,261 @@
+{
+ "_about": "Dune dragon model extras (approved concepts, tools/dragon_art/new_type_extras.py); textures at 4x their layout size.",
+ "textures": {
+  "horn": {
+   "path": "aof_buddies:textures/dragon/extras/dunedragon/horn_{colour}.png",
+   "size": [
+    64,
+    64
+   ]
+  },
+  "frill": {
+   "path": "aof_buddies:textures/dragon/extras/dunedragon/frill_{colour}.png",
+   "size": [
+    64,
+    64
+   ]
+  }
+ },
+ "parts": [
+  {
+   "parent": "BodyUpper",
+   "name": "frill_BodyUpper",
+   "dims": [
+    1,
+    4,
+    6
+   ],
+   "pos": [
+    0,
+    -1.8000000000000003,
+    -1.5
+   ],
+   "offset": [
+    -0.5,
+    -4,
+    -3.0
+   ],
+   "rot": [
+    -22,
+    0,
+    0
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "tex": "frill",
+   "scale": [
+    0.22,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": "Neck1",
+   "name": "frill_Neck1",
+   "dims": [
+    1,
+    4,
+    5
+   ],
+   "pos": [
+    0,
+    -1.5,
+    -3.0
+   ],
+   "offset": [
+    -0.5,
+    -4,
+    -2.5
+   ],
+   "rot": [
+    -22,
+    0,
+    0
+   ],
+   "uv": [
+    14,
+    0
+   ],
+   "tex": "frill",
+   "scale": [
+    0.22,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": "Neck2",
+   "name": "frill_Neck2",
+   "dims": [
+    1,
+    3,
+    6
+   ],
+   "pos": [
+    0,
+    -2.2,
+    -2.0
+   ],
+   "offset": [
+    -0.5,
+    -3,
+    -3.0
+   ],
+   "rot": [
+    -22,
+    0,
+    0
+   ],
+   "uv": [
+    26,
+    0
+   ],
+   "tex": "frill",
+   "scale": [
+    0.22,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": "Neck3",
+   "name": "frill_Neck3",
+   "dims": [
+    1,
+    2,
+    6
+   ],
+   "pos": [
+    0,
+    -1.1,
+    -2.8
+   ],
+   "offset": [
+    -0.5,
+    -2,
+    -3.0
+   ],
+   "rot": [
+    -22,
+    0,
+    0
+   ],
+   "uv": [
+    40,
+    0
+   ],
+   "tex": "frill",
+   "scale": [
+    0.22,
+    1,
+    1
+   ]
+  },
+  {
+   "parent": "HeadFront",
+   "name": "nose1",
+   "dims": [
+    1,
+    2,
+    1
+   ],
+   "pos": [
+    0,
+    -1.3,
+    -4.3
+   ],
+   "offset": [
+    -0.5,
+    -2,
+    -0.5
+   ],
+   "rot": [
+    10,
+    0,
+    0
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "tex": "horn",
+   "scale": [
+    1.1,
+    1,
+    1.1
+   ],
+   "grows": true
+  },
+  {
+   "parent": "nose1",
+   "name": "nose2",
+   "dims": [
+    1,
+    2,
+    1
+   ],
+   "pos": [
+    0,
+    -1.8,
+    0
+   ],
+   "offset": [
+    -0.5,
+    -2,
+    -0.5
+   ],
+   "rot": [
+    -32,
+    0,
+    0
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "tex": "horn",
+   "scale": [
+    0.8,
+    1,
+    0.8
+   ]
+  },
+  {
+   "parent": "nose2",
+   "name": "nose3",
+   "dims": [
+    1,
+    2,
+    1
+   ],
+   "pos": [
+    0,
+    -1.8,
+    0
+   ],
+   "offset": [
+    -0.5,
+    -2,
+    -0.5
+   ],
+   "rot": [
+    -32,
+    0,
+    0
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "tex": "horn",
+   "scale": [
+    0.6,
+    1,
+    0.6
+   ],
+   "minStage": 4
+  }
+ ]
+}

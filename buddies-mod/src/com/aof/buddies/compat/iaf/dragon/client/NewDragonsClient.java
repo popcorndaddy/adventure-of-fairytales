@@ -17,6 +17,41 @@ import net.minecraftforge.eventbus.api.IEventBus;
 public final class NewDragonsClient {
     public static void init(IEventBus mod) {
         mod.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(NewDragons.DUNE_DRAGON.get(), ctx -> renderer(ctx, 0)));
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(NewDragonsClient::sandFog);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(NewDragonsClient::sandFogColour);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOW, NewDragonsClient::mountCamera);
+    }
+
+    /** Mounting a dragon starts on a farther, more cinematic riding camera (owner, 27 Dec); runs after Ice and Fire's own
+     *  choice (view 2) and only for the rider's own dragon, like Ice and Fire's. */
+    static void mountCamera(net.minecraftforge.event.entity.EntityMountEvent e) {
+        var mc = net.minecraft.client.Minecraft.getInstance();
+        if (!e.isMounting() || !e.getLevel().isClientSide() || e.getEntityMounting() != mc.player) return;
+        if (e.getEntityBeingMounted() instanceof EntityDragonBase d && d.isTame() && d.isOwnedBy(mc.player))
+            com.github.alexthe666.iceandfire.IceAndFire.PROXY.setDragon3rdPersonView(com.aof.buddies.compat.iaf.IafConfig.ridingCameraView());
+    }
+
+    /** How strongly Sand-Blind shows: fades in over half a second and out over its last second. */
+    static float sand(net.minecraft.world.entity.Entity e) {
+        if (!(e instanceof net.minecraft.world.entity.LivingEntity l)) return 0;
+        var fx = l.getEffect(NewDragons.SAND_BLIND.get());
+        if (fx == null) return 0;
+        return Math.min(1, Math.min(fx.getDuration() / 20f, 1));
+    }
+    /** Sand in the eyes: the view closes in to sandBlindView blocks in a sandy haze (a quarter of Blindness, owner 27 Dec). */
+    static void sandFog(net.minecraftforge.client.event.ViewportEvent.RenderFog e) {
+        float k = sand(e.getCamera().getEntity());
+        if (k <= 0) return;
+        float far = (float) com.aof.buddies.compat.iaf.IafConfig.sandBlindView();
+        float f = net.minecraft.util.Mth.lerp(k, e.getFarPlaneDistance(), Math.min(e.getFarPlaneDistance(), far));
+        e.setFarPlaneDistance(f);
+        e.setNearPlaneDistance(Math.min(e.getNearPlaneDistance(), f * .15f));
+        e.setCanceled(true);
+    }
+    static void sandFogColour(net.minecraftforge.client.event.ViewportEvent.ComputeFogColor e) {
+        float k = sand(e.getCamera().getEntity()) * .55f;
+        if (k <= 0) return;
+        e.setRed(net.minecraft.util.Mth.lerp(k, e.getRed(), .84f)); e.setGreen(net.minecraft.util.Mth.lerp(k, e.getGreen(), .72f)); e.setBlue(net.minecraft.util.Mth.lerp(k, e.getBlue(), .5f));
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
@@ -30,8 +65,16 @@ public final class NewDragonsClient {
 
     /** Body texture: ours by colour, stage and sleep; a dead dragon's bones are Ice and Fire's skeleton of the same body. */
     public static ResourceLocation body(EntityDragonBase d) {
-        if (!(d instanceof NewDragon n) || d.isModelDead()) return EnumDragonTextures.getTextureFromDragon(d);
+        if (!(d instanceof NewDragon n)) return EnumDragonTextures.getTextureFromDragon(d);
         int stage = Math.max(1, Math.min(5, d.getDragonStage()));
+        if (d.isModelDead()) {
+            // as Ice and Fire does: a fresh corpse keeps its colour with its eyes shut; once decayed, the bones of its body
+            if (d.getDeathStage() >= d.getAgeInDays() / 5 / 2) {
+                String[] body = {"fire", "ice", "lightning"}; String b = body[Math.max(0, Math.min(2, n.body()))];
+                return new ResourceLocation("iceandfire", "textures/models/" + b + "dragon/" + b + "_skeleton_" + stage + ".png");
+            }
+            return new ResourceLocation("aof_buddies", "textures/dragon/" + n.textureFolder() + "/" + d.getVariantName(d.getVariant()) + stage + "_sleeping.png");
+        }
         return new ResourceLocation("aof_buddies", "textures/dragon/" + n.textureFolder() + "/" + d.getVariantName(d.getVariant()) + stage + (d.isSleeping() || d.isBlinking() ? "_sleeping" : "") + ".png");
     }
 

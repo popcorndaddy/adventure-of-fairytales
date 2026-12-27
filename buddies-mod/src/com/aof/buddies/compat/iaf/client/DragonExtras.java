@@ -40,24 +40,26 @@ import java.util.Map;
  */
 public final class DragonExtras {
     record Part(String parent, String name, float[] dims, float[] pos, float[] offset, float[] rot, float[] uv, String tex, float[] scale, boolean grows, int minStage) {}
-    record Spec(List<Part> parts, Map<String, ResourceLocation> textures, Map<String, float[]> sizes) {}
+    /** textures: the JSON's paths as written; a path with {colour} in it means one texture per dragon colour. */
+    record Spec(List<Part> parts, Map<String, String> textures, Map<String, float[]> sizes) {}
     private static final Map<String, Spec> SPECS = new HashMap<>();
     private static Field parentField;
 
     static String folder(EntityDragonBase d) {
+        if (d instanceof com.aof.buddies.compat.iaf.dragon.NewDragon n) return n.textureFolder();        // our types: dragon_extras/dunedragon.json etc.
         return d instanceof EntityFireDragon ? "firedragon" : d instanceof EntityIceDragon ? "icedragon" : d instanceof EntityLightningDragon ? "lightningdragon" : null;
     }
 
     static Spec spec(String folder) {
         return SPECS.computeIfAbsent(folder, f -> {
-            List<Part> parts = new ArrayList<>(); Map<String, ResourceLocation> tex = new HashMap<>(); Map<String, float[]> size = new HashMap<>();
+            List<Part> parts = new ArrayList<>(); Map<String, String> tex = new HashMap<>(); Map<String, float[]> size = new HashMap<>();
             var res = Minecraft.getInstance().getResourceManager().getResource(new ResourceLocation("aof_buddies", "dragon_extras/" + f + ".json"));
             if (res.isEmpty()) return new Spec(parts, tex, size);
             try (var in = new InputStreamReader(res.get().open())) {
                 JsonObject o = JsonParser.parseReader(in).getAsJsonObject();
                 if (o.has("textures")) for (var e : o.getAsJsonObject("textures").entrySet()) {
                     JsonObject t = e.getValue().getAsJsonObject();
-                    tex.put(e.getKey(), new ResourceLocation(t.get("path").getAsString())); size.put(e.getKey(), arr(t.getAsJsonArray("size")));
+                    tex.put(e.getKey(), t.get("path").getAsString());   // kept as text: "{colour}" is not allowed in a ResourceLocation size.put(e.getKey(), arr(t.getAsJsonArray("size")));
                 }
                 for (var el : o.getAsJsonArray("parts")) {
                     JsonObject p = el.getAsJsonObject();
@@ -132,7 +134,7 @@ public final class DragonExtras {
                 ps.scale(c.scale()[0] * g, c.scale()[1] * g, c.scale()[2] * g);
             }
             boolean own = !"dragon".equals(p.tex());
-            ResourceLocation tex = "horn".equals(p.tex()) ? horn(s, dragonTex) : own ? s.textures().get(p.tex()) : dragonTex;
+            ResourceLocation tex = own ? texture(s, p.tex(), dragonTex) : dragonTex;
             float[] size = own ? s.sizes().get(p.tex()) : new float[]{256, 128};
             if (tex != null && size != null && p.dims()[0] * p.dims()[1] * p.dims()[2] > 0) {   // zero-size parts only carry a transform
                 boolean clear = "crystal".equals(p.tex());                                // only crystals are see-through; horn, bone and the rest are solid
@@ -143,16 +145,22 @@ public final class DragonExtras {
         }
     }
 
-    private static final Map<ResourceLocation, ResourceLocation> HORNS = new HashMap<>();
-    /** The solid horn texture painted from this dragon colour's own horns (tools/dragon_art/horns.py); null if there's none. */
-    static ResourceLocation horn(Spec s, ResourceLocation dragonTex) {
-        ResourceLocation pattern = s.textures().get("horn");
-        if (pattern == null || dragonTex == null) return null;
-        return HORNS.computeIfAbsent(dragonTex, t -> {
-            String file = t.getPath().substring(t.getPath().lastIndexOf('/') + 1).replace(".png", "");
-            String colour = file.replaceAll("_\\d+(_sleeping)?$", "");
-            ResourceLocation r = new ResourceLocation(pattern.getNamespace(), pattern.getPath().replace("{colour}", colour));
-            return Minecraft.getInstance().getResourceManager().getResource(r).isPresent() ? r : null;
+    private static final Map<String, ResourceLocation> TEX = new HashMap<>();
+    /** One of the spec's own textures. A path with {colour} picks the one painted for this dragon's colour (its texture
+     *  file name without the stage, e.g. "red" or "sandstone"; tools/dragon_art); null if that file doesn't exist. */
+    static ResourceLocation texture(Spec s, String key, ResourceLocation dragonTex) {
+        String path = s.textures().get(key);
+        if (path == null) return null;
+        String colour = "";
+        if (path.contains("{colour}")) {
+            if (dragonTex == null) return null;
+            String file = dragonTex.getPath().substring(dragonTex.getPath().lastIndexOf('/') + 1).replace(".png", "");
+            colour = file.replaceAll("_\\d+(_sleeping)?$", "");
+        }
+        String full = path.replace("{colour}", colour);
+        return TEX.computeIfAbsent(full, f -> {
+            ResourceLocation r = ResourceLocation.tryParse(f);
+            return r != null && Minecraft.getInstance().getResourceManager().getResource(r).isPresent() ? r : null;
         });
     }
 

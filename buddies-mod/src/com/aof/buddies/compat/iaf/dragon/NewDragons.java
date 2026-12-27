@@ -20,6 +20,11 @@ public final class NewDragons {
     static final String NS = "iceandfire";
     private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, NS);
     private static final DeferredRegister<net.minecraft.world.item.Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, NS);
+    private static final DeferredRegister<net.minecraft.world.effect.MobEffect> EFFECTS = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, NS);
+    /** The Dune dragon's breath: sand in the eyes, a sandy haze that shortens your view (owner, 27 Dec: Blindness was far
+     *  too strong, about a quarter of it). The haze itself is drawn by NewDragonsClient. */
+    public static final RegistryObject<net.minecraft.world.effect.MobEffect> SAND_BLIND = EFFECTS.register("sand_blind",
+            () -> new net.minecraft.world.effect.MobEffect(net.minecraft.world.effect.MobEffectCategory.HARMFUL, 0xD8C08A) {});
     // the same size, tracking and update rate Ice and Fire gives its own dragons
     public static final RegistryObject<EntityType<EntityDuneDragon>> DUNE_DRAGON = ENTITIES.register("dune_dragon",
             () -> EntityType.Builder.<EntityDuneDragon>of(EntityDuneDragon::new, MobCategory.CREATURE).sized(.78f, 1.2f).setTrackingRange(256).updateInterval(10).build(NS + ":dune_dragon"));
@@ -31,6 +36,7 @@ public final class NewDragons {
     public static void init(IEventBus mod) {
         ENTITIES.register(mod);
         ITEMS.register(mod);
+        EFFECTS.register(mod);
         mod.addListener((net.minecraftforge.event.BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey().location().equals(new net.minecraft.resources.ResourceLocation(NS, "items"))) e.accept(DUNE_DRAGON_EGG);
         });

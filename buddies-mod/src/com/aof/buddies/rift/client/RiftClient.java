@@ -9,7 +9,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 public final class RiftClient {
     private RiftClient() {}
     public static void init(IEventBus mod) {
-        mod.addListener((ModelEvent.RegisterAdditional e) -> { e.register(RiftBladeRenderer.FRAME); e.register(RiftBladeRenderer.VOID); });
+        mod.addListener((ModelEvent.RegisterAdditional e) -> { e.register(RiftBladeRenderer.FRAME); e.register(RiftBladeRenderer.VOID); e.register(RiftBladeRenderer.ICON); });
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent e) -> { if (e.phase == TickEvent.Phase.END) RiftBladeFx.tick(); });
     }
 }
