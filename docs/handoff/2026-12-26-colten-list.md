@@ -62,5 +62,12 @@ Colten asked Main to do his whole list except "finish Mystical Bees", one by one
   half-painted horn pixels); they now use solid textures painted from each colour's own horns
   (`tools/dragon_art/horns.py`, `textures/dragon/extras/horn/`), and the swept-back horns appear from stage 4, when
   the base horns are complete. Not yet seen in game: needs Colten's pass. New dragon types (21:15) wait for a design round.
+- New dragon types (22:26, Colten's picks): all four of Dune, Astral, Thorn and Umbral, built on Ice and Fire's
+  dragon body (same AI, riding, taming, growth), each with the full Ice and Fire set (eggs, scales and armor, blood,
+  heart, dragonsteel tools and weapons, a forge multiblock, nests, a book page). Rare skins and Bramble letters were
+  not picked. Technical finding: `DragonType` is a plain class and `EntityDragonBase` can be subclassed, but 33 Ice
+  and Fire classes check the type, and an unknown type falls back to fire (`getIntFromType`, `getEntity`), so each
+  of those places needs checking or a mixin. Plan: technical test with one dragon, concept sheets for all four,
+  then build one type at a time.
 - Still to do from the list: dragon skins and model extras, art redo of every Industry and bee block, quests,
   welcome screen, class screen and Tome of Rebirth, Adventure Book, then release 1.30.0.
