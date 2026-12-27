@@ -42,27 +42,22 @@ function ftActionbar(player, text) {
   player.server.runCommandSilent(`title ${player.username} actionbar ${JSON.stringify(text)}`)
 }
 
-// ---- welcome: the pack's own "Dawn of Adventure" sound (3.85 s). The title fades in with the
-// build-up (fully in at the big hit, 2.4 s), holds while it rings, and fades out as the sound dies away.
-const FT_WELCOME_TUNE = [[0, 'kubejs:title_dawn_of_adventure', 1.0, 1.0]]
+// ---- welcome: the title card and the fanfare are drawn and played by the player's own game (AOF Buddies,
+// /aof_welcomecard): a full-screen card over a darkened world, about seven seconds, with the music at the listener
+// so it moves with them. The fanfare lands at 2.2 s; the sparkles around the player follow that timing.
 global.fairytaleWelcome = player => {
-  ftTune(player, FT_WELCOME_TUNE)
-  // titles draw at 4x: kept under 120 GUI px so they fit a 1080p screen at auto GUI scale
-  ftTitle(player, 46, 18, 34,
-    [{ text: 'Welcome to ', color: '#E8C77A' }, { text: 'Fairytale', color: '#FFD978', bold: true }],
-    [{ text: '✦ ', color: '#B57BE8' }, { text: 'an old book, a lost road, a crown', color: '#D9C9F0', italic: true },
-     { text: ' ✦', color: '#B57BE8' }])
+  player.server.runCommandSilent(`aof_welcomecard ${player.username}`)
   // during the build-up: a few soft white motes rising around you
   ftAt(player, 'particle minecraft:end_rod ~ ~0.6 ~ 1.4 0.4 1.4 0.01 12 force @s')
-  ftLater(player, 23, p => ftAt(p, 'particle minecraft:end_rod ~ ~0.6 ~ 1.4 0.4 1.4 0.01 16 force @s'))
-  ftLater(player, 46, p => {
+  ftLater(player, 22, p => ftAt(p, 'particle minecraft:end_rod ~ ~0.6 ~ 1.4 0.4 1.4 0.01 16 force @s'))
+  ftLater(player, 44, p => {
     // on the big hit: a purple and gold burst
     ftAt(p, 'particle minecraft:dragon_breath ~ ~1.2 ~ 1.2 0.7 1.2 0.03 70 force @s')
     ftAt(p, 'particle minecraft:wax_on ~ ~1.4 ~ 1.4 0.9 1.4 1 45 force @s')
     ftAt(p, 'particle minecraft:firework ~ ~1.8 ~ 1.0 0.6 1.0 0.12 70 force @s')
     ftAt(p, 'particle minecraft:end_rod ~ ~1.2 ~ 0.9 0.9 0.9 0.04 30 force @s')
   })
-  ftLater(player, 100, p => ftActionbar(p, [{ text: 'Your ', color: 'gray' }, { text: 'Adventure Book', color: '#C062F0' },
+  ftLater(player, 150, p => ftActionbar(p, [{ text: 'Your ', color: 'gray' }, { text: 'Adventure Book', color: '#C062F0' },
     { text: ' is in your inventory. Start with the first page.', color: 'gray' }]))
 }
 

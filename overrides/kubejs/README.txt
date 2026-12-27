@@ -96,7 +96,7 @@ ASSETS AND DATA
 assets/kubejs/textures/item/        crown pieces, King's Crown, Dragon's Heart (+ .mcmeta = beating animation)
 assets/kubejs/textures/models/armor the crown as it looks when worn
 assets/kubejs/textures/gui/         the Adventure Book's custom cover and crafting frame
-assets/kubejs/sounds/               title_dawn_of_adventure.ogg (welcome), letter_secret_found.ogg (pages)
+assets/kubejs/sounds/               letter_secret_found.ogg (pages)
 assets/kubejs/sounds.json           sound definitions
 assets/kubejs/lang/en_us.json       sound subtitles
 assets/patchouli/lang/en_us.json    "A torn-out page" label on locked book entries

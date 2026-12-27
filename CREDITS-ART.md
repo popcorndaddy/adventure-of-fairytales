@@ -19,3 +19,8 @@ screen, eggs and armour (`buddies-mod/res/assets/iceandfire/textures/`) is Ice a
 recoloured by `tools/dragon_art/type_items.py`, and the models, blockstates, recipes, loot tables and tags are its own
 files for that set, renamed by `tools/dragon_art/type_data.py`; they are LGPL like the files they come from.
 Made by `tools/dragon_art/skins.py`.
+
+## Welcome title card
+The logo on the first-join card (`buddies-mod/res/assets/aof_buddies/textures/gui/welcome/logo.png`) is cut out of the
+pack's own title art (`overrides/config/fancymenu/assets/create_world_background.png`, the owners'). The crown, gold
+rule and vignette are our own, drawn by `tools/art/welcome_card.py`.

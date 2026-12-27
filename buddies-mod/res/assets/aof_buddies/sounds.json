@@ -132,5 +132,13 @@
         "volume": 0.45
       }
     ]
+  },
+  "welcome.fanfare": {
+    "sounds": [
+      {
+        "name": "aof_buddies:welcome/fanfare",
+        "stream": false
+      }
+    ]
   }
 }
