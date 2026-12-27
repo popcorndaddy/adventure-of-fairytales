@@ -87,5 +87,20 @@
   "message.aof_buddies.book.befriended": "The %s's page is complete",
   "message.aof_buddies.storage.marked": "Chest marked as storage",
   "message.aof_buddies.storage.unmarked": "Chest unmarked",
-  "message.aof_buddies.leafy.no_place": "Leafy couldn't find a place for %s items. They're waiting in the crate"
+  "message.aof_buddies.leafy.no_place": "Leafy couldn't find a place for %s items. They're waiting in the crate",
+  "item.aof_buddies.rift_blade": "Rift Blade",
+  "item.aof_buddies.rift_blade.bound": "Home bound here",
+  "item.aof_buddies.rift_blade.how_to_bind": "Sneak and use the Rift Blade on a block to bind your home there",
+  "item.aof_buddies.rift_blade.no_home": "The Rift Blade has no home yet. Sneak and use it on a block to bind one",
+  "item.aof_buddies.rift_blade.lost": "The rift can't reach that dimension",
+  "item.aof_buddies.rift_blade.blocked": "Your home is blocked. Clear a two-block space there",
+  "item.aof_buddies.rift_blade.already_home": "You're already home",
+  "item.aof_buddies.rift_blade.tip_unbound": "No home bound",
+  "item.aof_buddies.rift_blade.tip_home": "Home: %s, %s, %s (%s)",
+  "item.aof_buddies.rift_blade.tip_use": "Use to open a rift home. Your team can follow you through",
+  "item.aof_buddies.rift_blade.dim.overworld": "Overworld",
+  "item.aof_buddies.rift_blade.dim.the_nether": "The Nether",
+  "item.aof_buddies.rift_blade.dim.the_end": "The End",
+  "entity.aof_buddies.rift": "Rift",
+  "jei.aof_buddies.info.rift_blade": "A dagger that cuts a rift home. Sneak and use it on a block to bind your home there. Use it anywhere else to open a rift in front of you, then walk in. Players on your team can follow you through for a few seconds before it closes. It works from any dimension, and there's no cooldown."
 }

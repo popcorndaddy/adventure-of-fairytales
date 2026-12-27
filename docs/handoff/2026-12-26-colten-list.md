@@ -43,5 +43,10 @@ Colten asked Main to do his whole list except "finish Mystical Bees", one by one
   side (particles, fog, frost, sounds, lanterns, banners, tumbleweed look, Xaero season line) has NOT been seen yet: it
   needs Colten's in-game pass. Season line colours: spring pink, summer green, autumn amber, winter ice blue; tropics
   wet teal, dry sand. Sounds are made from filtered noise by tools/weather_art/sounds.py.
-- Still to do from the list: Rift Blade, dragon skins and model extras, art redo of every Industry and bee block, quests,
+- AOF Weather: storms fade in over 30 to 60 s and last 2 to 3 minutes (owner, 20:38).
+- Rift Blade (Buddies, `rift/`): rift animation approved ("SICK and exactly what i had in mind"); icon redrawn as a
+  dagger at his request, handle fixed (tools/rift_art/rift_dagger.py; motion core RiftMotion with run_rift.sh and
+  tools/rift_art/preview.py). 8 damage, 1.6 speed, 1561 uses, repaired with amethyst. Recipe: eye of ender, iron
+  sword, 2 amethyst shards, crying obsidian, laid out like the dagger. Server starts with it; not tried in game yet.
+- Still to do from the list: dragon skins and model extras, art redo of every Industry and bee block, quests,
   welcome screen, class screen and Tome of Rebirth, Adventure Book, then release 1.30.0.

@@ -10,6 +10,7 @@ public final class ClientSetup {
 
     public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
         e.registerEntityRenderer(BuddiesMod.BUNNY_COURIER.get(), BunnyCourierRenderer::new);
+        e.registerEntityRenderer(com.aof.buddies.rift.Rifts.RIFT.get(), com.aof.buddies.rift.client.RiftRenderer::new);
         e.registerEntityRenderer(BuddiesMod.LEAFY_TRAVELER.get(), LeafyTravelerRenderer::new);
         e.registerEntityRenderer(BuddiesMod.GATE_KNIGHT.get(), GateKnightRenderer::new);
         e.registerEntityRenderer(BuddiesMod.ERRANT_KNIGHT.get(), com.aof.buddies.knights.client.KnightRenderer::new);

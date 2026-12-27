@@ -50,6 +50,7 @@ public final class BuddiesJei implements IModPlugin {
         }
         r.addRecipes(RecipeTypes.CRAFTING, out);
         r.addIngredientInfo(Stamps.STAMP.get(), Component.translatable("jei.aof_buddies.info.stamp"));
+        r.addIngredientInfo(new net.minecraft.world.item.ItemStack(com.aof.buddies.rift.Rifts.RIFT_BLADE.get()), mezz.jei.api.constants.VanillaTypes.ITEM_STACK, Component.translatable("jei.aof_buddies.info.rift_blade"));
         r.addIngredientInfo(Stamps.INK.get(), Component.translatable("jei.aof_buddies.info.ink"));
     }
 
