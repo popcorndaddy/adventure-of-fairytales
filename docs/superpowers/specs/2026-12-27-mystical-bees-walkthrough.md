@@ -88,3 +88,6 @@ the walk-through is planned.
    breeding flowers on the ground is a horrible and confusing idea, we have the alter we should use it. and if it needs to
    specifically be the hive alter to make it make more sense im fine with that, i know it would change progression a little
    but if it makes more sense its ok" (asked whether "on the ground" means all field crossing).
+7. Every hybrid seed (Honeybloom, the five set crops, Crownflower) is made on the Infusion Altar from its two parent seeds,
+   Bloom Pollen and a few essences; field crossing and its 5% chance go away. Colten: "1" (every hybrid on the altar).
+   Crownflower stays on the plain Infusion Altar, because the Hive Altar is built from it.
