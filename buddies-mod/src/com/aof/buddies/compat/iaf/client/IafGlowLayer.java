@@ -29,6 +29,20 @@ public class IafGlowLayer<T extends LivingEntity, M extends EntityModel<T>> exte
 
     @Override public void render(PoseStack ps, MultiBufferSource buf, int light, T e, float limb, float limbAmount, float partial, float age, float head, float pitch) {
         if (!(e instanceof EntityDragonBase d) || d.isModelDead() || e.isInvisible()) return;
+        Object model = getParentModel();
+        if (model instanceof com.github.alexthe666.citadel.client.model.TabulaModel tm) {       // model extras (owner, 26 Dec)
+            DragonExtras.parts(d, tm, ps, buf, light, getTextureLocation(e));
+            DragonExtras.sparks(d, tm, ps, buf, partial);
+        }
+        String folder = DragonExtras.folder(d);
+        float br = DragonExtras.breath(d, partial);
+        if (br > .01f && ("firedragon".equals(folder) || "lightningdragon".equals(folder))) {        // the throat glows as it breathes
+            double tx = ((e.level().getGameTime() % 1_000_000L) + partial) / 4.0;
+            int a0 = (int) Math.floor(tx) % 8;
+            float ft = (float) (tx - Math.floor(tx));
+            draw(ps, buf, new ResourceLocation("aof_buddies", "textures/dragon/extras/" + folder + "_throat_" + a0 + ".png"), br * (1 - ft));
+            draw(ps, buf, new ResourceLocation("aof_buddies", "textures/dragon/extras/" + folder + "_throat_" + ((a0 + 1) % 8) + ".png"), br * ft);
+        }
         DragonSkins.Skin s = DragonSkins.byId(IafSkins.skin(d));
         if (s == null || s.frames() == 0) return;
         int stage = Math.max(1, Math.min(5, d.getDragonStage()));

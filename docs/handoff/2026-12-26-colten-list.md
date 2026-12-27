@@ -53,5 +53,10 @@ Colten asked Main to do his whole list except "finish Mystical Bees", one by one
   rare-skinned parent hatches that skin half the time. Model extras on every dragon of the type: fire bigger swept-back
   horns and a glowing throat when breathing; ice crystals along the spine; lightning sparks arcing between the horns,
   crackling along the spine, glowing throat when breathing. Rift Blade galaxy look approved ("this is perfect").
+- Dragon skins (row 217, Buddies `compat/iaf/`): Obsidian reworked to flowing lava weighted to the wings (21:25);
+  Aurora and Glacier as slow light flowing through the body (21:30, approved 21:38: "smooth and consistent flow";
+  32 frames, blended every render frame). Server checked: wild dragons get skins at about 1 in 10, matching type.
+  Model extras (fire horns, throat glow, ice crystals, lightning arcs) built from `dragon_extras/*.json`; previews
+  sent. Not yet seen in game: needs Colten's pass. New dragon types (21:15) wait for a design round.
 - Still to do from the list: dragon skins and model extras, art redo of every Industry and bee block, quests,
   welcome screen, class screen and Tome of Rebirth, Adventure Book, then release 1.30.0.
