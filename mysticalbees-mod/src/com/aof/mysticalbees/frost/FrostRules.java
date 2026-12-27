@@ -1,29 +1,10 @@
 package com.aof.mysticalbees.frost;
 
-/** Frostforged numbers and checks: Chill on mobs, how Frost fills and melts, Frost Shell and the weapons' costs. Pure, tested on its own. */
+/** Frostforged numbers and checks: Chill on mobs, Frost Shell and the weapons' costs. Pure, tested on its own. */
 public final class FrostRules {
     public static final int FROST_MAX = 100;
 
-    /** Frost from one fight event. */
-    public enum FrostSource { CHILL_HIT, FREEZE, BLOCK, HIT_TAKEN }
-
-    public static int frostGain(FrostSource s) {
-        return switch (s) { case CHILL_HIT -> 5; case FREEZE -> 10; case BLOCK -> 8; case HIT_TAKEN -> 6; };
-    }
-
     public static int add(int now, int gain) { return Math.max(0, Math.min(FROST_MAX, now + gain)); }
-
-    /** Ticks after the last hit given or taken before Frost starts to melt. */
-    public static final int COMBAT_TICKS = 100;       // 5 seconds
-    public static final int MELT_PER_SECOND = 1, MELT_NEAR_FIRE = 3;
-
-    public static boolean inCombat(long now, long lastFight) { return lastFight >= 0 && now - lastFight < COMBAT_TICKS; }
-
-    /** Frost after one second: beside fire it melts by 3 even in a fight; otherwise it melts by 1 out of a fight. */
-    public static int secondTick(int frost, boolean inCombat, boolean nearFire) {
-        if (nearFire) return add(frost, -MELT_NEAR_FIRE);
-        return inCombat ? frost : add(frost, -MELT_PER_SECOND);
-    }
 
     // ---- Chill (on mobs) ----
     public static final int CHILL_TO_FREEZE = 3;

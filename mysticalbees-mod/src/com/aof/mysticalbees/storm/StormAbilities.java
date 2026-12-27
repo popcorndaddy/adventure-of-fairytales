@@ -20,8 +20,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.EntityStruckByLightningEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.ShieldBlockEvent;
 import net.minecraftforge.event.entity.player.AttackEntityEvent;
@@ -56,8 +54,6 @@ public class StormAbilities {
             if (st.getItem() instanceof SetWeapon w && w.setId() == SetRules.SetId.STORM) return true;
         return SetArmor.pieces(p, SetRules.SetId.STORM) > 0;
     }
-
-    static void gain(ServerPlayer p, MeterRules.Source s) { Meters.addCharge(p, MeterRules.chargeGain(s, p.level().isRainingAt(p.blockPosition()))); }
 
     /**
      * Chain lightning: a bolt from {@code from} into {@code first}, then hops to the nearest hostile not yet hit, up to
@@ -149,10 +145,7 @@ public class StormAbilities {
             boolean full = p.getPersistentData().getFloat(SWING) > 0.9f;
             if (held instanceof ThunderHammer) {
                 if (StormRules.slamReady(Meters.charge(p), p.isCrouching(), p.onGround()) && slam(level, p)) return;
-                gain(p, MeterRules.Source.HAMMER_HIT);
                 if (full) chain(level, p, p.getEyePosition().add(p.getLookAngle().scale(0.8)), target, StormRules.HAMMER_CHAIN, chainDamage(), false);
-            } else if (held instanceof SetWeapon w && w.setId() == SetRules.SetId.STORM) {
-                gain(p, MeterRules.Source.HIT);
             }
             return;
         }
@@ -163,12 +156,12 @@ public class StormAbilities {
         }
     }
 
-    /** Bulwark: a blocked hit adds Charge; blocking at full Charge lets out a thunderclap that throws attackers back. */
+    /** Bulwark: blocking at full Charge lets out a thunderclap that throws attackers back (Charge comes from kills, SetGauges). */
     @SubscribeEvent
     public void onShieldBlock(ShieldBlockEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !(p.getUseItem().getItem() instanceof SetShield s) || s.setId() != SetRules.SetId.STORM) return;
         ServerLevel level = p.serverLevel();
-        if (!StormRules.bulwarkClap(Meters.charge(p))) { gain(p, MeterRules.Source.BLOCK); return; }
+        if (!StormRules.bulwarkClap(Meters.charge(p))) return;
         Meters.spendCharge(p, MeterRules.CHARGE_MAX);
         Vec3 c = p.position();
         double r = StormRules.CLAP_RADIUS;
@@ -186,18 +179,7 @@ public class StormAbilities {
         level.playSound(null, c.x, c.y, c.z, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 0.9f, 1.4f);
     }
 
-    /** A thunderstorm overhead, or a lightning strike, fills Charge at once for anyone carrying Stormforged gear. */
-    @SubscribeEvent
-    public void onTick(TickEvent.PlayerTickEvent e) {
-        if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayer p) || p.tickCount % 20 != 0) return;
-        if (p.level().isThundering() && p.level().isRainingAt(p.blockPosition().above()) && Meters.charge(p) < MeterRules.CHARGE_MAX && stormGear(p))
-            Meters.addCharge(p, MeterRules.THUNDER);
-    }
 
-    @SubscribeEvent
-    public void onStruck(EntityStruckByLightningEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p && stormGear(p)) Meters.addCharge(p, MeterRules.THUNDER);
-    }
 
     /** Set armour (any set): 10% less magic damage per piece worn (spells, potions, wither, dragon breath...). */
     @SubscribeEvent(priority = EventPriority.HIGH)

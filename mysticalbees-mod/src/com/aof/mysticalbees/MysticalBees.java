@@ -203,7 +203,8 @@ public class MysticalBees {
         MinecraftForge.EVENT_BUS.addListener(com.aof.mysticalbees.ancient.FieldNotes::wanderer);   // phase 6: Field Notes from the trader
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.GardenFx.class);
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.sets.SetMagic.class);
-        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.sets.Meters.class);             // sets: Charge and Souls           // sets: full-set school bonus
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.sets.Meters.class);             // sets: the five gauges
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.sets.SetGauges.class);           // sets: gauges fill from kills
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormAbilities());
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormEffects());
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormSet());

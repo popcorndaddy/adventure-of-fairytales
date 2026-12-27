@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:armor_electric_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_amythest_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_copper_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_black_chestplate",
+      "required": false
+    }
+  ]
+}

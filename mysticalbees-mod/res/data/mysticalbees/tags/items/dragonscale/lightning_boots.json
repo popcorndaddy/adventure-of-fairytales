@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:armor_electric_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_amythest_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_copper_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_black_boots",
+      "required": false
+    }
+  ]
+}

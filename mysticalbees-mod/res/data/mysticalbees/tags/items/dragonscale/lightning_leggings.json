@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:armor_electric_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_amythest_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_copper_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_black_leggings",
+      "required": false
+    }
+  ]
+}

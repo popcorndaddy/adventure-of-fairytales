@@ -46,7 +46,7 @@ import java.util.WeakHashMap;
 /** Verdantforged on the server: Bloom, Rooted, Verdant Grace, the daggers' fourth-hit roots and Vine Lunge, the sickle's and
  *  Tinkers' Entangling's chance to root, the Bramble Ward, and the daggers' empty off hand. */
 public class VerdantAbilities {
-    static final String FIGHT = "mysticalbees_verdant_fight", HITS = "mysticalbees_dagger_hits", LUNGE_UNTIL = "mysticalbees_lunge_until",
+    static final String HITS = "mysticalbees_dagger_hits", LUNGE_UNTIL = "mysticalbees_lunge_until",
             LUNGE_HIT = "mysticalbees_lunge_hit", ROOTED_UNTIL = "mysticalbees_rooted_until", GRACE = "mysticalbees_grace_seconds";
     /** Mobs held by roots right now, held weakly so an unloaded mob is simply forgotten. */
     static final Set<LivingEntity> ROOTED = Collections.newSetFromMap(new WeakHashMap<>());
@@ -60,25 +60,8 @@ public class VerdantAbilities {
         return SetArmor.pieces(p, SetRules.SetId.VERDANT) > 0;
     }
 
-    static void fought(Player p) { p.getPersistentData().putLong(FIGHT, p.level().getGameTime()); }
 
-    /** Under open sky, or within 4 blocks of a flower. */
-    static boolean outdoors(Player p) {
-        if (p.level().canSeeSky(p.blockPosition().above())) return true;
-        return flowersWithin(p, 4);
-    }
-    static boolean flowersWithin(Player p, int r) {
-        BlockPos at = p.blockPosition();
-        for (BlockPos q : BlockPos.betweenClosed(at.offset(-r, -1, -r), at.offset(r, 1, r)))
-            if (p.level().getBlockState(q).is(BlockTags.FLOWERS)) return true;
-        return false;
-    }
 
-    static void gain(ServerPlayer p, VerdantRules.BloomSource s) {
-        if (!verdantGear(p)) return;
-        Meters.addBloom(p, VerdantRules.bloomGain(s, s == VerdantRules.BloomSource.HIT && outdoors(p)));
-        fought(p);
-    }
 
     public static boolean rooted(LivingEntity m) { return ROOTED.contains(m); }
 
@@ -139,12 +122,10 @@ public class VerdantAbilities {
     public void onHurt(LivingHurtEvent e) {
         DamageSource src = e.getSource();
         LivingEntity hurt = e.getEntity();
-        if (hurt instanceof ServerPlayer wearer && verdantGear(wearer)) fought(wearer);
         if (quiet || !(src.getEntity() instanceof ServerPlayer p) || !StormAbilities.validTarget(hurt)) return;
         boolean melee = src.getDirectEntity() == p && src.is(DamageTypes.PLAYER_ATTACK);
         if (!melee) return;
         ItemStack main = p.getMainHandItem();
-        if (verdantGear(p)) gain(p, VerdantRules.BloomSource.HIT);
         if (main.getItem() instanceof ThornfangDaggers) {
             int n = p.getPersistentData().getInt(HITS) + 1;
             p.getPersistentData().putInt(HITS, n % 1000);
@@ -154,10 +135,6 @@ public class VerdantAbilities {
         if (ent > 0 && p.getRandom().nextDouble() < VerdantRules.entangleChance(ent)) root(hurt);
     }
 
-    @SubscribeEvent
-    public void onDeath(LivingDeathEvent e) {
-        if (e.getSource().getEntity() instanceof ServerPlayer p && StormAbilities.validTarget(e.getEntity())) gain(p, VerdantRules.BloomSource.KILL);
-    }
 
     /** Bramble Ward: a block gives Bloom and roots the attacker; a block at full Bloom heals 4 hearts and empties the bar. */
     @SubscribeEvent
@@ -169,10 +146,8 @@ public class VerdantAbilities {
             p.serverLevel().sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getY(0.6), p.getZ(), 16, 0.4, 0.5, 0.4, 0.02);
             p.serverLevel().sendParticles(ParticleTypes.CHERRY_LEAVES, p.getX(), p.getY(0.8), p.getZ(), 20, 0.6, 0.5, 0.6, 0.02);
             p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0f, 1.2f);
-            fought(p);
             return;
         }
-        gain(p, VerdantRules.BloomSource.BLOCK);
         Entity by = e.getDamageSource().getDirectEntity() instanceof LivingEntity le ? le : e.getDamageSource().getEntity();
         if (by instanceof LivingEntity le) root(le);
     }
@@ -187,7 +162,6 @@ public class VerdantAbilities {
         p.hurtMarked = true;
         p.getPersistentData().putLong(LUNGE_UNTIL, p.level().getGameTime() + VerdantRules.LUNGE_TICKS);
         p.getPersistentData().put(LUNGE_HIT, new ListTag());
-        fought(p);
         p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0f, 1.4f);
         p.level().playSound(null, p.blockPosition(), SoundEvents.AZALEA_LEAVES_BREAK, SoundSource.PLAYERS, 1.0f, 1.2f);
         lungeTick(p);
@@ -243,13 +217,6 @@ public class VerdantAbilities {
 
     /** One second of Bloom and Verdant Grace for this player (public for the self-test). */
     public static void second(ServerPlayer p) {
-        boolean gear = verdantGear(p);
-        int bloom = Meters.bloom(p);
-        if (gear || bloom > 0) {
-            long now = p.level().getGameTime();
-            long last = p.getPersistentData().contains(FIGHT) ? p.getPersistentData().getLong(FIGHT) : -1;
-            Meters.setBloom(p, VerdantRules.secondTick(bloom, VerdantRules.inCombat(now, last), gear && flowersWithin(p, 2)));
-        }
         if (!full(p)) { p.getPersistentData().remove(GRACE); return; }
         long worn = p.getPersistentData().getLong(GRACE);
         p.getPersistentData().putLong(GRACE, worn + 1);

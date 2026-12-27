@@ -75,8 +75,6 @@ public class ThrownTempestSpear extends AbstractArrow {
         }
         setDeltaMovement(getDeltaMovement().multiply(-0.01, -0.1, -0.01));
         strike(target.position());
-        if (owner instanceof ServerPlayer sp && target instanceof LivingEntity le && StormAbilities.validTarget(le))
-            Meters.addCharge(sp, MeterRules.chargeGain(MeterRules.Source.HIT, level().isRainingAt(sp.blockPosition())));
         playSound(SoundEvents.TRIDENT_HIT, 1.0f, 1.0f);
     }
 

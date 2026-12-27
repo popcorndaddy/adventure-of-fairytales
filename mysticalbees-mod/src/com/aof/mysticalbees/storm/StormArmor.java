@@ -39,9 +39,6 @@ public final class StormArmor {
         @Override public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot s, ItemStack st) { return SetArmor.modifiers(super.getAttributeModifiers(s, st), s, EquipmentSlot.HEAD, SET); }
         @Override public void appendHoverText(ItemStack st, Level l, List<Component> t, TooltipFlag f) { tips(t); super.appendHoverText(st, l, t, f); }
         @Override public Rarity getRarity(ItemStack st) { return Rarity.EPIC; }
-        @Override public void inventoryTick(ItemStack st, Level l, Entity e, int slot, boolean sel) { SetArmor.tick(st, l, EquipmentSlot.HEAD); super.inventoryTick(st, l, e, slot, sel); }
-        @Override public void onCraftedBy(ItemStack st, Level l, Player p) { SetArmor.enchant(st, EquipmentSlot.HEAD); super.onCraftedBy(st, l, p); }
-        @Override public ItemStack getDefaultInstance() { return SetArmor.enchant(super.getDefaultInstance(), EquipmentSlot.HEAD); }
         @Override public boolean isDamageable(ItemStack st) { return false; }
     }
     public static class Chestplate extends EssenceChestplateItem implements SetArmor.Piece {
@@ -50,9 +47,6 @@ public final class StormArmor {
         @Override public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot s, ItemStack st) { return SetArmor.modifiers(super.getAttributeModifiers(s, st), s, EquipmentSlot.CHEST, SET); }
         @Override public void appendHoverText(ItemStack st, Level l, List<Component> t, TooltipFlag f) { tips(t); super.appendHoverText(st, l, t, f); }
         @Override public Rarity getRarity(ItemStack st) { return Rarity.EPIC; }
-        @Override public void inventoryTick(ItemStack st, Level l, Entity e, int slot, boolean sel) { SetArmor.tick(st, l, EquipmentSlot.CHEST); super.inventoryTick(st, l, e, slot, sel); }
-        @Override public void onCraftedBy(ItemStack st, Level l, Player p) { SetArmor.enchant(st, EquipmentSlot.CHEST); super.onCraftedBy(st, l, p); }
-        @Override public ItemStack getDefaultInstance() { return SetArmor.enchant(super.getDefaultInstance(), EquipmentSlot.CHEST); }
         @Override public boolean isDamageable(ItemStack st) { return false; }
     }
     public static class Leggings extends EssenceLeggingsItem implements SetArmor.Piece {
@@ -61,9 +55,6 @@ public final class StormArmor {
         @Override public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot s, ItemStack st) { return SetArmor.modifiers(super.getAttributeModifiers(s, st), s, EquipmentSlot.LEGS, SET); }
         @Override public void appendHoverText(ItemStack st, Level l, List<Component> t, TooltipFlag f) { tips(t); super.appendHoverText(st, l, t, f); }
         @Override public Rarity getRarity(ItemStack st) { return Rarity.EPIC; }
-        @Override public void inventoryTick(ItemStack st, Level l, Entity e, int slot, boolean sel) { SetArmor.tick(st, l, EquipmentSlot.LEGS); super.inventoryTick(st, l, e, slot, sel); }
-        @Override public void onCraftedBy(ItemStack st, Level l, Player p) { SetArmor.enchant(st, EquipmentSlot.LEGS); super.onCraftedBy(st, l, p); }
-        @Override public ItemStack getDefaultInstance() { return SetArmor.enchant(super.getDefaultInstance(), EquipmentSlot.LEGS); }
         @Override public boolean isDamageable(ItemStack st) { return false; }
     }
     public static class Boots extends EssenceBootsItem implements SetArmor.Piece {
@@ -72,9 +63,6 @@ public final class StormArmor {
         @Override public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot s, ItemStack st) { return SetArmor.modifiers(super.getAttributeModifiers(s, st), s, EquipmentSlot.FEET, SET); }
         @Override public void appendHoverText(ItemStack st, Level l, List<Component> t, TooltipFlag f) { tips(t); super.appendHoverText(st, l, t, f); }
         @Override public Rarity getRarity(ItemStack st) { return Rarity.EPIC; }
-        @Override public void inventoryTick(ItemStack st, Level l, Entity e, int slot, boolean sel) { SetArmor.tick(st, l, EquipmentSlot.FEET); super.inventoryTick(st, l, e, slot, sel); }
-        @Override public void onCraftedBy(ItemStack st, Level l, Player p) { SetArmor.enchant(st, EquipmentSlot.FEET); super.onCraftedBy(st, l, p); }
-        @Override public ItemStack getDefaultInstance() { return SetArmor.enchant(super.getDefaultInstance(), EquipmentSlot.FEET); }
         @Override public boolean isDamageable(ItemStack st) { return false; }
     }
 

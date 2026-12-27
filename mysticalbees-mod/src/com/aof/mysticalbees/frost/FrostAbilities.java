@@ -46,7 +46,7 @@ import java.util.WeakHashMap;
 
 /** Frostforged on the server: Chill and freezing on mobs, Frost, Frost Shell, the chakram's and longbow's chilling hits and the Glacier Ward. */
 public class FrostAbilities {
-    static final String FIGHT = "mysticalbees_frost_fight", SHELL_AT = "mysticalbees_frost_shell", RIMESHOT = "mysticalbees_rimeshot";
+    static final String SHELL_AT = "mysticalbees_frost_shell", RIMESHOT = "mysticalbees_rimeshot";
     static final String CHILL = "mysticalbees_chill", CHILL_AT = "mysticalbees_chill_at", FROZEN_UNTIL = "mysticalbees_frozen_until";
     /** Mobs frozen right now, held weakly so an unloaded mob is simply forgotten. */
     static final Set<LivingEntity> FROZEN = Collections.newSetFromMap(new WeakHashMap<>());
@@ -60,13 +60,7 @@ public class FrostAbilities {
         return SetArmor.pieces(p, SetRules.SetId.FROST) > 0;
     }
 
-    static void fought(Player p) { p.getPersistentData().putLong(FIGHT, p.level().getGameTime()); }
 
-    static void gain(ServerPlayer p, FrostRules.FrostSource s) {
-        if (!frostGear(p)) return;
-        Meters.addFrost(p, FrostRules.frostGain(s));
-        fought(p);
-    }
 
     static boolean boss(LivingEntity m) { return m.getType().is(Tags.EntityTypes.BOSSES); }
 
@@ -82,10 +76,9 @@ public class FrostAbilities {
         if (frozen(m) || d.contains(FROZEN_UNTIL) && now < d.getLong(FROZEN_UNTIL) + FrostRules.THAW_GRACE_TICKS) return;   // frozen, or just thawed
         d.putInt(CHILL, c.stacks());
         d.putLong(CHILL_AT, now);
-        gain(p, FrostRules.FrostSource.CHILL_HIT);
         if (m.level() instanceof ServerLevel sl)
             sl.sendParticles(ParticleTypes.SNOWFLAKE, m.getX(), m.getY(m.getBbHeight() > 1 ? 0.6 : 0.5), m.getZ(), 4 + 3 * c.stacks(), m.getBbWidth() * 0.4, m.getBbHeight() * 0.3, m.getBbWidth() * 0.4, 0.02);
-        if (c.freezes()) { freeze(m); gain(p, FrostRules.FrostSource.FREEZE); }
+        if (c.freezes()) freeze(m);
     }
 
     /** Freezes a mob for 1.5 seconds: it can't move or attack while ice forms round it. Bosses are only slowed. */
@@ -163,10 +156,9 @@ public class FrostAbilities {
     public void onHurt(LivingHurtEvent e) {
         DamageSource src = e.getSource();
         LivingEntity hurt = e.getEntity();
-        // the wearer: being hit gives Frost; Frost Shell halves a big hit and freezes the attacker
+        // the wearer: Frost Shell halves a big hit and freezes the attacker
         if (hurt instanceof ServerPlayer wearer && frostGear(wearer)) {
             Entity by = src.getEntity();
-            if (by instanceof LivingEntity && by != wearer) gain(wearer, FrostRules.FrostSource.HIT_TAKEN);
             long now = wearer.level().getGameTime();
             long last = wearer.getPersistentData().contains(SHELL_AT) ? wearer.getPersistentData().getLong(SHELL_AT) : -1;
             if (full(wearer) && FrostRules.shell(e.getAmount(), now, last)) {
@@ -179,9 +171,9 @@ public class FrostAbilities {
         if (!(src.getEntity() instanceof ServerPlayer p) || !StormAbilities.validTarget(hurt)) return;
         boolean melee = src.getDirectEntity() == p && src.is(DamageTypes.PLAYER_ATTACK);
         ItemStack main = p.getMainHandItem();
-        if (melee && main.getItem() instanceof FrostChakram) { fought(p); chill(p, hurt, 1); }
+        if (melee && main.getItem() instanceof FrostChakram) chill(p, hurt, 1);
         if (melee && frostbite(main)) chill(p, hurt, FrostRules.FROSTBITE_CHILL);
-        if (src.getDirectEntity() instanceof AbstractArrow a && a.getPersistentData().getBoolean(RIMESHOT)) { fought(p); chill(p, hurt, FrostRules.ARROW_CHILL); }
+        if (src.getDirectEntity() instanceof AbstractArrow a && a.getPersistentData().getBoolean(RIMESHOT)) chill(p, hurt, FrostRules.ARROW_CHILL);
     }
 
     /** Frost Shell: a ring of ice shards round the wearer and a deep crack. */
@@ -205,13 +197,12 @@ public class FrostAbilities {
             a.getPersistentData().putBoolean(RIMESHOT, true);
     }
 
-    /** Glacier Ward: a block gives Frost and chills the attacker; a block at full Frost freezes every attacker within 3 blocks. */
+    /** Glacier Ward: a block chills the attacker; a block at full Frost freezes every attacker within 3 blocks. */
     @SubscribeEvent
     public void onShieldBlock(ShieldBlockEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !(p.getUseItem().getItem() instanceof SetShield s) || s.setId() != SetRules.SetId.FROST) return;
         Entity by = e.getDamageSource().getDirectEntity() instanceof LivingEntity le ? le : e.getDamageSource().getEntity();
         if (FrostRules.wardBurst(Meters.frost(p))) { wardBurst(p); return; }
-        gain(p, FrostRules.FrostSource.BLOCK);
         if (by instanceof LivingEntity le && StormAbilities.validTarget(le)) chill(p, le, FrostRules.WARD_CHILL);
     }
 
@@ -219,7 +210,6 @@ public class FrostAbilities {
     public static int wardBurst(ServerPlayer p) {
         ServerLevel level = p.serverLevel();
         Meters.setFrost(p, 0);
-        fought(p);
         int n = 0;
         double r = FrostRules.WARD_RADIUS;
         for (LivingEntity m : level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(r), StormAbilities::validTarget)) {
@@ -244,14 +234,6 @@ public class FrostAbilities {
 
     /** One second of Frost for this player (public for the self-test). */
     public static void second(ServerPlayer p) {
-        boolean gear = frostGear(p);
-        int frost = Meters.frost(p);
-        if (gear || frost > 0) {
-            long now = p.level().getGameTime();
-            long last = p.getPersistentData().contains(FIGHT) ? p.getPersistentData().getLong(FIGHT) : -1;
-            boolean fire = gear && EmberAbilities.surroundings(p) != EmberRules.Surroundings.NONE;
-            Meters.setFrost(p, FrostRules.secondTick(frost, FrostRules.inCombat(now, last), fire));
-        }
         if (full(p) && p.getTicksFrozen() > 0) p.setTicksFrozen(0);
     }
 

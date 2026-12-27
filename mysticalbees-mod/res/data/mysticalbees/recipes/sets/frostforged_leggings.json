@@ -2,12 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "III",
-    "I I",
-    "I I"
+    "IDI",
+    "III"
   ],
   "key": {
     "I": {
       "item": "mysticalbees:frostforged_ingot"
+    },
+    "D": {
+      "tag": "mysticalbees:dragonscale/ice_leggings"
     }
   },
   "result": {

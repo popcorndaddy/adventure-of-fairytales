@@ -44,7 +44,7 @@ public class SoulAbilities {
     }
 
     /** Add Souls; the gain that fills the meter lets the souls out as 3 ghost bees for 15 seconds and empties it. */
-    static void gainSouls(ServerPlayer p, int n) {
+    public static void gainSouls(ServerPlayer p, int n) {
         Meters.addSouls(p, n);
         if (Meters.souls(p) >= MeterRules.SOULS_MAX) {
             Meters.spendSouls(p, MeterRules.SOULS_MAX);
@@ -86,19 +86,12 @@ public class SoulAbilities {
         p.heal(SoulRules.swingHeal(hit));
     }
 
-    /** Kills give Souls: 1 for anyone with Soulforged gear, 2 for a Soul Scythe kill. */
-    @SubscribeEvent
-    public void onKill(LivingDeathEvent e) {
-        if (!(e.getSource().getEntity() instanceof ServerPlayer p) || !(e.getEntity() instanceof net.minecraft.world.entity.monster.Enemy) || !soulGear(p)) return;
-        boolean scythe = e.getSource().getDirectEntity() == p && p.getMainHandItem().getItem() instanceof SoulScythe;
-        gainSouls(p, MeterRules.soulGain(scythe ? MeterRules.SoulSource.SCYTHE_KILL : MeterRules.SoulSource.KILL));
-    }
 
-    /** Bone Ward: a blocked hit gives a Soul. */
+    /** Bone Ward: each blocked hit heals 1 health (Souls now come from kills alone). */
     @SubscribeEvent
     public void onShieldBlock(ShieldBlockEvent e) {
         if (e.getEntity() instanceof ServerPlayer p && p.getUseItem().getItem() instanceof SetShield s && s.setId() == SetRules.SetId.SOUL)
-            gainSouls(p, MeterRules.soulGain(MeterRules.SoulSource.BLOCK));
+            p.heal(SoulRules.BONE_WARD_HEAL);
     }
 
     /** Arrows fired from the Wailing Bow are marked when they leave it. */

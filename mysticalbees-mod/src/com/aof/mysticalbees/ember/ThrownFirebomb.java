@@ -44,7 +44,6 @@ public class ThrownFirebomb extends ThrowableItemProjectile {
             m.hurt(sl.damageSources().thrown(null, owner), EmberRules.BOMB_DAMAGE);
             m.setSecondsOnFire(EmberRules.BOMB_FIRE_SECONDS);
             m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, EmberRules.BOMB_SLOW_TICKS, EmberRules.BOMB_SLOW_LEVEL), owner);
-            if (!wasBurning && owner instanceof ServerPlayer sp) EmberAbilities.ignited(sp);
             caught++;
         }
         sl.levelEvent(2002, net.minecraft.core.BlockPos.containing(at), 0xF08A1E);   // the splash potion's glass break and burst, in honey orange

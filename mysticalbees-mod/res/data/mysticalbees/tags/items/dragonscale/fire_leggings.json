@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:armor_red_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_bronze_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_green_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_gray_leggings",
+      "required": false
+    }
+  ]
+}

@@ -58,7 +58,6 @@ public class BrazierEmber extends Projectile {
         boolean wasBurning = t.isOnFire();
         t.hurt(damageSources().indirectMagic(this, owner == null ? this : owner), EmberRules.EMBER_DAMAGE);
         t.setSecondsOnFire(EmberRules.PATCH_FIRE_SECONDS);
-        if (!wasBurning && owner instanceof net.minecraft.server.level.ServerPlayer sp) EmberAbilities.ignited(sp);
     }
 
     @Override protected void onHit(HitResult r) {

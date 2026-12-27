@@ -160,7 +160,7 @@ public class ThrownChakram extends Projectile {
         Entity owner = getOwner();
         m.invulnerableTime = 0;
         m.hurt(damageSources().thrown(this, owner == null ? this : owner), FrostRules.THROW_DAMAGE);
-        if (owner instanceof ServerPlayer sp) { FrostAbilities.fought(sp); FrostAbilities.chill(sp, m, chill); }
+        if (owner instanceof ServerPlayer sp) { FrostAbilities.chill(sp, m, chill); }
         if (level() instanceof ServerLevel sl)
             sl.sendParticles(ParticleTypes.SNOWFLAKE, m.getX(), m.getY(0.6), m.getZ(), 6, 0.2, 0.2, 0.2, 0.05);
         level().playSound(null, m.getX(), m.getY(), m.getZ(), SoundEvents.TRIDENT_HIT, SoundSource.PLAYERS, 0.7f, 1.5f);

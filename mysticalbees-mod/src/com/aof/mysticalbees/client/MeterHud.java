@@ -60,9 +60,10 @@ public final class MeterHud implements IGuiOverlay {
         else x = p.getMainArm() == HumanoidArm.LEFT ? cx + 91 + 9 : cx - 91 - 27;   // the offhand slot, either side
         int top = height - 21, h = 18;
         if (full && (p.tickCount / 4) % 2 == 0) fill = lit;   // a gentle flicker when ready
-        g.fill(x, top - 1, x + 4, top + h + 1, rim);
-        g.fill(x + 1, top, x + 3, top + h, empty);
+        // 3 pixels wide (owner, 27 Dec: thinner than the old 4): a 1-pixel rim each side of a 1-pixel bar, its top pixel lit
+        g.fill(x, top - 1, x + 3, top + h + 1, rim);
+        g.fill(x + 1, top, x + 2, top + h, empty);
         int filled = Math.round(h * Math.max(0, Math.min(1, frac)));
-        if (filled > 0) { g.fill(x + 1, top + h - filled, x + 3, top + h, fill); g.fill(x + 1, top + h - filled, x + 2, top + h, lit); }
+        if (filled > 0) { g.fill(x + 1, top + h - filled, x + 2, top + h, fill); g.fill(x + 1, top + h - filled, x + 2, top + h - filled + 1, lit); }
     }
 }

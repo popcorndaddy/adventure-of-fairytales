@@ -52,7 +52,6 @@ public class FirePatch extends Entity {
             boolean wasBurning = m.isOnFire();
             m.hurt(fire, EmberRules.PATCH_DAMAGE);
             m.setSecondsOnFire(EmberRules.PATCH_FIRE_SECONDS);
-            if (!wasBurning && who instanceof ServerPlayer sp) EmberAbilities.ignited(sp);
         }
     }
 

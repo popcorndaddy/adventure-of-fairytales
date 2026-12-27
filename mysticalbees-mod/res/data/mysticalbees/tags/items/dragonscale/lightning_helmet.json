@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:armor_electric_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_amythest_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_copper_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_black_helmet",
+      "required": false
+    }
+  ]
+}

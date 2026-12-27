@@ -1,36 +1,8 @@
 package com.aof.mysticalbees.ember;
 
-/** Emberforged numbers and checks: how Heat fills and cools, Flashpoint, and the weapons' costs. Pure, tested on its own. */
+/** Emberforged numbers and checks: Flashpoint, and the weapons' costs. Pure, tested on its own. */
 public final class EmberRules {
     public static final int HEAT_MAX = 100;
-
-    /** Heat from one fight event. */
-    public enum HeatSource { HIT_BURNING, IGNITE, BLOCK }
-
-    public static int heatGain(HeatSource s) {
-        return switch (s) { case HIT_BURNING -> 6; case IGNITE -> 4; case BLOCK -> 5; };
-    }
-
-    /** Where the player stands, checked once a second. */
-    public enum Surroundings { NONE, NEAR_FIRE, IN_FIRE }
-
-    /** Heat a second from the surroundings: standing in fire or lava, or within 2 blocks of a lit campfire, fire, lava or magma. */
-    public static int surroundingsHeat(Surroundings s) {
-        return switch (s) { case NONE -> 0; case NEAR_FIRE -> 1; case IN_FIRE -> 3; };
-    }
-
-    /** Ticks after the last hit given or taken before Heat starts to cool. */
-    public static final int COMBAT_TICKS = 100;       // 5 seconds
-    public static final int COOL_PER_SECOND = 1;
-
-    public static boolean inCombat(long now, long lastFight) { return lastFight >= 0 && now - lastFight < COMBAT_TICKS; }
-
-    /** Heat after one second: the surroundings add to it, and out of a fight it cools by 1 (warm surroundings stop the cooling). */
-    public static int secondTick(int heat, boolean inCombat, Surroundings s) {
-        int warm = surroundingsHeat(s);
-        if (warm > 0) return add(heat, warm);
-        return inCombat ? heat : add(heat, -COOL_PER_SECOND);
-    }
 
     public static int add(int now, int gain) { return Math.max(0, Math.min(HEAT_MAX, now + gain)); }
 

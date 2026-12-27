@@ -1345,7 +1345,10 @@ public final class SelfTest {
             heal(mobs);
             first.hurt(level.damageSources().playerAttack(fp), 1);
             check(hurtCount(others) == 2, "A full hammer swing chains lightning to the 2 nearby mobs", "chained to " + hurtCount(others) + " of 2");
-            check(charge.getAsInt() == 8 || charge.getAsInt() == 16, "A hammer hit adds 8 Charge (16 in rain)", "Charge " + charge.getAsInt());
+            check(charge.getAsInt() == 0, "A hammer hit adds no Charge (only kills fill it)", "Charge " + charge.getAsInt());
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.LivingDeathEvent(others.get(0), level.damageSources().playerAttack(fp)));
+            check(charge.getAsInt() == 10 || charge.getAsInt() == 15, "A kill adds 10 Charge (15 in rain), so 10 kills fill it", "Charge " + charge.getAsInt());
+            setCharge.accept(0);
             fp.getPersistentData().putFloat("mysticalbees_swing", 0.3f);
             heal(mobs);
             first.hurt(level.damageSources().playerAttack(fp), 1);
@@ -1385,13 +1388,13 @@ public final class SelfTest {
             check(hurtCount(others) == 2, "A Stormcharged Arrow chains lightning to the 2 nearby mobs", "chained to " + hurtCount(others) + " of 2");
             plain.discard();
 
-            // Bulwark: a block adds Charge; a block at full Charge throws the attackers back and spends it
+            // Bulwark: a block adds nothing; a block at full Charge throws the attackers back and spends it
             reset(fp); setCharge.accept(0);
             fp.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
             fp.setItemSlot(EquipmentSlot.OFFHAND, MysticalBees.STORMFORGED_SHIELD.get().getDefaultInstance());
             fp.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
             MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
-            check(charge.getAsInt() == 5 || charge.getAsInt() == 10, "A Bulwark block adds 5 Charge (10 in rain)", "Charge " + charge.getAsInt());
+            check(charge.getAsInt() == 0, "A Bulwark block adds no Charge", "Charge " + charge.getAsInt());
             setCharge.accept(100);
             heal(mobs);
             MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
@@ -1454,11 +1457,13 @@ public final class SelfTest {
             for (EquipmentSlot es : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET})
                 fp.getAttributes().addTransientAttributeModifiers(fp.getItemBySlot(es).getAttributeModifiers(es));   // as the next tick would
             double kb = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);
-            check(Math.abs(kb - 0.40) < 0.01, "Full set gives 40% knockback resistance", "got " + kb);
+            check(Math.abs(kb - 0.60) < 0.01, "Full set gives 60% knockback resistance", "got " + kb);
             double armour = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
             double cap = ((net.minecraft.world.entity.ai.attributes.RangedAttribute) net.minecraft.world.entity.ai.attributes.Attributes.ARMOR).getMaxValue();
-            double want = Math.min(36, cap);   // vanilla caps armour at 30; packs with an attribute fix let all 36 count
-            check(Math.abs(armour - want) < 0.01, "Full set gives 36 armour (" + want + " under this pack's cap)", "got " + armour);
+            double want = Math.min(40, cap);   // vanilla caps armour at 30; AttributeFix in the pack lets all 40 count
+            check(Math.abs(armour - want) < 0.01, "Full set gives 40 armour (" + want + " under this pack's cap)", "got " + armour);
+            double tough = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS);
+            check(Math.abs(tough - Math.min(28, ((net.minecraft.world.entity.ai.attributes.RangedAttribute) net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS).getMaxValue())) < 0.01, "Full set gives 28 toughness", "got " + tough);
             double hp = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
             check(Math.abs(hp - 28) < 0.01, "Full set gives +4 hearts", "max health " + hp);
             // Charge and Souls
@@ -1497,12 +1502,12 @@ public final class SelfTest {
             check(hurtCount(mobs) == 3, "A full scythe swing cuts all 3 mobs in front", "cut " + hurtCount(mobs) + " of 3");
             check(Math.abs(fp.getHealth() - 13) < 0.01, "The swing heals 1 health a mob, 3 here", "health " + fp.getHealth());
 
-            // kills give Souls: 2 with the scythe
+            // kills give Souls: 2 each (3 at night), so 10 kills fill them
             MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.LivingDeathEvent(mobs.get(1), level.damageSources().playerAttack(fp)));
-            check(souls.getAsInt() == 2, "A Soul Scythe kill gives 2 Souls", "Souls " + souls.getAsInt());
+            check(souls.getAsInt() == 2 || souls.getAsInt() == 3, "A kill with Soulforged gear gives 2 Souls (3 at night)", "Souls " + souls.getAsInt());
 
             // Gravecaller Staff: 5 Souls a bee
-            com.aof.mysticalbees.sets.Meters.addSouls(fp, 9);   // 11
+            fp.getPersistentData().remove("mysticalbees_meters"); com.aof.mysticalbees.sets.Meters.addSouls(fp, 11);
             fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(MysticalBees.GRAVECALLER_STAFF.get()));
             int before = level.getEntitiesOfClass(com.aof.mysticalbees.combos.GhostBee.class, fp.getBoundingBox().inflate(4)).size();
             fp.getMainHandItem().use(level, fp, net.minecraft.world.InteractionHand.MAIN_HAND);
@@ -1517,12 +1522,13 @@ public final class SelfTest {
             check(burst == 3 && souls.getAsInt() == 0, "Filling the Souls lets out 3 ghost bees", "bees " + burst + ", Souls " + souls.getAsInt());
             for (var g : level.getEntitiesOfClass(com.aof.mysticalbees.combos.GhostBee.class, fp.getBoundingBox().inflate(6))) g.discard();
 
-            // Bone Ward: a block gives a Soul
+            // Bone Ward: a block heals 1 health
             fp.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
             fp.setItemSlot(EquipmentSlot.OFFHAND, MysticalBees.BONE_WARD.get().getDefaultInstance());
             fp.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
+            fp.setHealth(10);
             MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
-            check(souls.getAsInt() == 1, "A Bone Ward block gives a Soul", "Souls " + souls.getAsInt());
+            check(Math.abs(fp.getHealth() - 11) < 0.01, "A Bone Ward block heals 1 health", "health " + fp.getHealth());
             fp.stopUsingItem();
             fp.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
 
@@ -1608,7 +1614,7 @@ public final class SelfTest {
             fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(com.aof.mysticalbees.verdant.Verdant.DAGGERS.get()));
             free.run();
             for (int i = 0; i < 3; i++) { first.invulnerableTime = 0; first.hurt(level.damageSources().playerAttack(fp), 2); }
-            check(!com.aof.mysticalbees.verdant.VerdantAbilities.rooted(first) && bloom.getAsInt() >= 9, "Three dagger hits give Bloom and don't root yet", "Bloom " + bloom.getAsInt());
+            check(!com.aof.mysticalbees.verdant.VerdantAbilities.rooted(first) && bloom.getAsInt() == 0, "Three dagger hits don't root yet, and hits give no Bloom", "Bloom " + bloom.getAsInt());
             first.invulnerableTime = 0; first.hurt(level.damageSources().playerAttack(fp), 2);
             check(com.aof.mysticalbees.verdant.VerdantAbilities.rooted(first), "The fourth dagger hit roots the mob", "not rooted");
             check(!com.aof.mysticalbees.verdant.VerdantAbilities.root(first), "A rooted mob can't be rooted again", "rooted twice");
@@ -1645,14 +1651,14 @@ public final class SelfTest {
             check(cut == 9 && level.getBlockState(farm.above()).getValue(net.minecraft.world.level.block.CropBlock.AGE) == 0, "The sickle harvests and replants all 9 crops", "harvested " + cut);
             level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(farm).inflate(3)).forEach(net.minecraft.world.entity.Entity::discard);
 
-            // Bramble Ward: a block gives 5 Bloom and roots; at full Bloom it heals
+            // Bramble Ward: a block roots; at full Bloom it heals
             free.run();
             fp.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
             fp.setItemSlot(EquipmentSlot.OFFHAND, com.aof.mysticalbees.verdant.Verdant.SHIELD.get().getDefaultInstance());
             fp.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
             com.aof.mysticalbees.sets.Meters.setBloom(fp, 0);
             MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
-            check(bloom.getAsInt() == 5 && com.aof.mysticalbees.verdant.VerdantAbilities.rooted(first), "A Bramble Ward block gives 5 Bloom and roots the attacker", "Bloom " + bloom.getAsInt());
+            check(bloom.getAsInt() == 0 && com.aof.mysticalbees.verdant.VerdantAbilities.rooted(first), "A Bramble Ward block roots the attacker and adds no Bloom", "Bloom " + bloom.getAsInt());
             fp.setHealth(10);
             com.aof.mysticalbees.sets.Meters.setBloom(fp, 100);
             MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
@@ -1669,7 +1675,7 @@ public final class SelfTest {
             com.aof.mysticalbees.verdant.VerdantAbilities.grace(fp);
             check(fp.hasEffect(net.minecraft.world.effect.MobEffects.REGENERATION), "Verdant Grace gives the wearer Regeneration", "no Regeneration");
             double hp = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
-            check(Math.abs(hp - 28) < 0.01, "The full Verdantforged set gives +4 hearts", "max health " + hp);
+            check(Math.abs(hp - 32) < 0.01, "The full Verdantforged set gives +6 hearts (4, and 2 more for its lean)", "max health " + hp);
         } finally {
             for (EquipmentSlot sl : EquipmentSlot.values()) fp.setItemSlot(sl, saved[sl.ordinal()]);
             for (String k : List.of("mysticalbees_meters", "mysticalbees_verdant_fight", "mysticalbees_dagger_hits", "mysticalbees_lunge_until", "mysticalbees_lunge_hit", "mysticalbees_grace_seconds"))
@@ -1702,14 +1708,14 @@ public final class SelfTest {
         try {
             reset(fp);
             fp.getPersistentData().remove("mysticalbees_meters");
-            // Frost Chakram: each melee hit adds Chill (+5 Frost); the third freezes the mob (+10)
+            // Frost Chakram: each melee hit adds Chill; the third freezes the mob (Frost comes from kills alone)
             fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(com.aof.mysticalbees.frost.Frost.CHAKRAM.get()));
             thaw.run();
             for (int i = 0; i < 2; i++) { first.invulnerableTime = 0; first.hurt(level.damageSources().playerAttack(fp), 4); }
-            check(chill.applyAsInt(first) == 2 && frost.getAsInt() == 10, "Two chakram hits put 2 Chill on the mob and give 10 Frost", "Chill " + chill.applyAsInt(first) + ", Frost " + frost.getAsInt());
+            check(chill.applyAsInt(first) == 2 && frost.getAsInt() == 0, "Two chakram hits put 2 Chill on the mob and give no Frost", "Chill " + chill.applyAsInt(first) + ", Frost " + frost.getAsInt());
             first.invulnerableTime = 0;
             first.hurt(level.damageSources().playerAttack(fp), 4);
-            check(com.aof.mysticalbees.frost.FrostAbilities.frozen(first) && frost.getAsInt() == 25, "The third Chill freezes the mob and gives 10 more Frost", "frozen " + com.aof.mysticalbees.frost.FrostAbilities.frozen(first) + ", Frost " + frost.getAsInt());
+            check(com.aof.mysticalbees.frost.FrostAbilities.frozen(first) && frost.getAsInt() == 0, "The third Chill freezes the mob", "frozen " + com.aof.mysticalbees.frost.FrostAbilities.frozen(first) + ", Frost " + frost.getAsInt());
             var attack = new net.minecraftforge.event.entity.living.LivingAttackEvent(fp, level.damageSources().mobAttack(first), 2);
             MinecraftForge.EVENT_BUS.post(attack);
             check(attack.isCanceled(), "A frozen mob can't hurt anyone", "its attack went through");
@@ -1741,8 +1747,8 @@ public final class SelfTest {
             fp.setShiftKeyDown(false);
             check(hurtCount(mobs) == 3 && chill.applyAsInt(mobs.get(1)) == 2 && chill.applyAsInt(mobs.get(2)) == 2,
                     "A ricochet bounces between all 3 mobs and adds 2 Chill to each", "hit " + hurtCount(mobs) + ", Chill " + chill.applyAsInt(mobs.get(1)) + "/" + chill.applyAsInt(mobs.get(2)));
-            check(frost.getAsInt() == 15 && fp.getMainHandItem().getItem() instanceof com.aof.mysticalbees.frost.FrostChakram,
-                    "It spends 40 Frost (3 Chill hits give 15 back) and comes back", "Frost " + frost.getAsInt() + ", hand " + fp.getMainHandItem());
+            check(frost.getAsInt() == 0 && fp.getMainHandItem().getItem() instanceof com.aof.mysticalbees.frost.FrostChakram,
+                    "It spends 40 Frost and comes back", "Frost " + frost.getAsInt() + ", hand " + fp.getMainHandItem());
 
             // Glacier Staff: 30 Frost raises a 3 by 2 wall that stops creatures
             thaw.run();
@@ -1773,14 +1779,14 @@ public final class SelfTest {
             check(net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.POWER_ARROWS, fp.getMainHandItem()) == 5,
                     "The Rimeshot Longbow has Power V built in", "no Power");
 
-            // Glacier Ward: a block gives 8 Frost and chills the attacker; at full Frost it freezes everything near
+            // Glacier Ward: a block chills the attacker; at full Frost it freezes everything near
             thaw.run();
             fp.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
             fp.setItemSlot(EquipmentSlot.OFFHAND, com.aof.mysticalbees.frost.Frost.SHIELD.get().getDefaultInstance());
             fp.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
             com.aof.mysticalbees.sets.Meters.setFrost(fp, 0);
             MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
-            check(frost.getAsInt() == 13 && chill.applyAsInt(first) == 1, "A Glacier Ward block gives 8 Frost and chills the attacker", "Frost " + frost.getAsInt() + ", Chill " + chill.applyAsInt(first));
+            check(frost.getAsInt() == 0 && chill.applyAsInt(first) == 1, "A Glacier Ward block chills the attacker and adds no Frost", "Frost " + frost.getAsInt() + ", Chill " + chill.applyAsInt(first));
             thaw.run();
             com.aof.mysticalbees.sets.Meters.setFrost(fp, 100);
             MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
@@ -1799,12 +1805,12 @@ public final class SelfTest {
             first.hurt(level.damageSources().playerAttack(fp), 4);
             check(chill.applyAsInt(first) == 1, "A tool with Tinkers' Frostbite adds Chill", "Chill " + chill.applyAsInt(first));
 
-            // Frost melts out of a fight
+            // Frost never melts (owner, 27 Dec)
             fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(com.aof.mysticalbees.frost.Frost.CHAKRAM.get()));
             fp.getPersistentData().remove("mysticalbees_frost_fight");
             com.aof.mysticalbees.sets.Meters.setFrost(fp, 50);
             com.aof.mysticalbees.frost.FrostAbilities.second(fp);
-            check(frost.getAsInt() == 49 || frost.getAsInt() == 47, "Frost melts by 1 a second out of a fight (3 beside fire)", "Frost " + frost.getAsInt());
+            check(frost.getAsInt() == 50, "Frost never melts", "Frost " + frost.getAsInt());
 
             // Frost Shell: the full set halves a big hit and freezes the attacker, then waits 20 seconds
             thaw.run();
@@ -1853,14 +1859,15 @@ public final class SelfTest {
         try {
             reset(fp);
             fp.getPersistentData().remove("mysticalbees_meters");
-            // Ember Greataxe: a hit sets the mob alight (+4), a hit on a burning mob gives +6
+            // Ember Greataxe: a hit sets the mob alight; Heat comes from kills alone
             fp.setItemSlot(EquipmentSlot.MAINHAND, com.aof.mysticalbees.ember.Ember.AXE.get().getDefaultInstance());
             cool.run();
             first.hurt(level.damageSources().playerAttack(fp), 4);
-            check(first.isOnFire() && heat.getAsInt() == 4, "An Ember Greataxe hit sets the mob alight and gives 4 Heat", "on fire " + first.isOnFire() + ", Heat " + heat.getAsInt());
+            check(first.isOnFire() && heat.getAsInt() == 0, "An Ember Greataxe hit sets the mob alight and gives no Heat", "on fire " + first.isOnFire() + ", Heat " + heat.getAsInt());
             first.invulnerableTime = 0;
             first.hurt(level.damageSources().playerAttack(fp), 4);
-            check(heat.getAsInt() == 10, "Hitting a burning mob gives 6 Heat", "Heat " + heat.getAsInt());
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.LivingDeathEvent(mobs.get(1), level.damageSources().playerAttack(fp)));
+            check(heat.getAsInt() == 10 || heat.getAsInt() == 15, "A kill gives 10 Heat (15 in the Nether)", "Heat " + heat.getAsInt());
 
             // Flashpoint: a full bar makes the next melee hit erupt and empties it
             com.aof.mysticalbees.sets.Meters.setHeat(fp, 100);
@@ -1881,27 +1888,26 @@ public final class SelfTest {
             check(heat.getAsInt() == 10 && fp.getPersistentData().contains("mysticalbees_spin_at"), "A full wind-up spends 30 Heat and starts the spin", "Heat " + heat.getAsInt());
             fp.getPersistentData().remove("mysticalbees_spin_at");
             int spun = com.aof.mysticalbees.ember.EmberAbilities.spin(fp);
-            check(spun == 3 && hurtCount(mobs) == 3 && heat.getAsInt() == 10 + 3 * 4, "The spin burns all 3 mobs around you, and each one set alight gives Heat", "hit " + spun + ", Heat " + heat.getAsInt());
+            check(spun == 3 && hurtCount(mobs) == 3 && heat.getAsInt() == 10, "The spin burns all 3 mobs around you", "hit " + spun + ", Heat " + heat.getAsInt());
             fp.getCooldowns().removeCooldown(axe.getItem());
             com.aof.mysticalbees.sets.Meters.setHeat(fp, 10);
             check(axe.use(level, fp, net.minecraft.world.InteractionHand.MAIN_HAND).getResult() == net.minecraft.world.InteractionResult.FAIL && !fp.isUsingItem(),
                     "No wind-up without 30 Heat", "it started");
 
-            // Hearth Shield: a block gives 5 Heat and burns the attacker
+            // Hearth Shield: a block burns the attacker
             fp.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
             fp.setItemSlot(EquipmentSlot.OFFHAND, com.aof.mysticalbees.ember.Ember.SHIELD.get().getDefaultInstance());
             fp.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
             cool.run();
             MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
-            check(heat.getAsInt() == 15 && first.isOnFire(), "A Hearth Shield block gives 5 Heat and sets the attacker alight", "Heat " + heat.getAsInt() + ", on fire " + first.isOnFire());
+            check(heat.getAsInt() == 10 && first.isOnFire(), "A Hearth Shield block sets the attacker alight", "Heat " + heat.getAsInt() + ", on fire " + first.isOnFire());
             fp.stopUsingItem();
 
-            // Firebomb: every hostile in the splash burns and slows (the shield in hand counts as Emberforged gear, so +4 each)
+            // Firebomb: every hostile in the splash burns and slows
             cool.run();
             int caught = com.aof.mysticalbees.ember.ThrownFirebomb.splash(level, base.add(0.6, 0.5, 0), fp);
             check(caught == 3 && mobs.get(2).isOnFire() && mobs.get(2).hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN),
                     "A Firebomb sets all 3 mobs alight and slows them", "caught " + caught);
-            check(heat.getAsInt() == 27, "Each mob a Firebomb sets alight gives 4 Heat", "Heat " + heat.getAsInt());
             fp.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
 
             // the Brazier Staff's fire patch burns mobs standing in it
@@ -1915,12 +1921,12 @@ public final class SelfTest {
                 patch.forEach(net.minecraft.world.entity.Entity::discard);
             }
 
-            // Heat cools out of a fight
+            // Heat never cools (owner, 27 Dec)
             fp.getPersistentData().remove("mysticalbees_ember_fight");
             com.aof.mysticalbees.sets.Meters.setHeat(fp, 50);
             fp.setItemSlot(EquipmentSlot.MAINHAND, com.aof.mysticalbees.ember.Ember.AXE.get().getDefaultInstance());
             com.aof.mysticalbees.ember.EmberAbilities.second(fp);
-            check(heat.getAsInt() == 49 || heat.getAsInt() == 51 || heat.getAsInt() == 53, "Heat cools by 1 a second out of a fight (or warms by fire)", "Heat " + heat.getAsInt());
+            check(heat.getAsInt() == 50, "Heat never cools", "Heat " + heat.getAsInt());
 
             // Smoulder: the full set keeps Fire Resistance and burns melee attackers
             fp.setItemSlot(EquipmentSlot.HEAD, new ItemStack(com.aof.mysticalbees.ember.Ember.HELMET.get()));

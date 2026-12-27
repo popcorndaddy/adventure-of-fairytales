@@ -37,11 +37,8 @@ import java.util.List;
 
 /** Emberforged on the server: Heat, Flashpoint, the greataxe's burning hits and spin, the Hearth Shield and the Smoulder set. */
 public class EmberAbilities {
-    static final String FIGHT = "mysticalbees_ember_fight";
     /** Set while this class deals its own damage (the greataxe's spin, the Flashpoint ring), so those hits don't count as melee hits. */
     private static boolean quiet;
-    /** Set during a Flashpoint, so the mobs its ring sets alight don't refill the bar it just emptied. */
-    private static boolean erupting;
 
     static boolean full(Player p) { return SetArmor.fullSet(p, SetRules.SetId.EMBER); }
 
@@ -52,31 +49,18 @@ public class EmberAbilities {
         return SetArmor.pieces(p, SetRules.SetId.EMBER) > 0;
     }
 
-    static void fought(Player p) { p.getPersistentData().putLong(FIGHT, p.level().getGameTime()); }
 
-    static void gain(ServerPlayer p, EmberRules.HeatSource s) {
-        if (erupting || !emberGear(p)) return;
-        Meters.addHeat(p, EmberRules.heatGain(s));
-        fought(p);
-    }
-
-    /** Something of the player's set a mob alight that wasn't burning: +4 Heat. */
-    public static void ignited(ServerPlayer p) { gain(p, EmberRules.HeatSource.IGNITE); }
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public void onHurt(LivingHurtEvent e) {
         DamageSource src = e.getSource();
         LivingEntity hurt = e.getEntity();
-        // the wearer: Smoulder sets melee attackers alight; any hit keeps the fight going
-        if (hurt instanceof ServerPlayer wearer && emberGear(wearer)) {
-            fought(wearer);
-            if (full(wearer) && src.getDirectEntity() instanceof LivingEntity attacker && attacker != wearer && !(attacker instanceof Player))
-                attacker.setSecondsOnFire(EmberRules.SMOULDER_FIRE_SECONDS);
-        }
+        // the wearer: Smoulder sets melee attackers alight
+        if (hurt instanceof ServerPlayer wearer && full(wearer) && src.getDirectEntity() instanceof LivingEntity attacker && attacker != wearer && !(attacker instanceof Player))
+            attacker.setSecondsOnFire(EmberRules.SMOULDER_FIRE_SECONDS);
         if (quiet || !(src.getEntity() instanceof ServerPlayer p) || !StormAbilities.validTarget(hurt) || !emberGear(p)) return;
         boolean melee = src.getDirectEntity() == p && src.is(DamageTypes.PLAYER_ATTACK);
         boolean burning = hurt.isOnFire();
-        fought(p);
         // Flashpoint: a full bar makes this melee hit erupt, and empties the bar
         if (EmberRules.flashpoint(Meters.heat(p), melee)) {
             Meters.setHeat(p, 0);
@@ -85,10 +69,8 @@ public class EmberAbilities {
             flashpoint(p, hurt);
             return;
         }
-        if (burning && (melee || src.getDirectEntity() instanceof AbstractArrow)) gain(p, EmberRules.HeatSource.HIT_BURNING);
         if (melee && p.getMainHandItem().getItem() instanceof EmberAxe) {
             hurt.setSecondsOnFire(EmberRules.AXE_FIRE_SECONDS);
-            if (!burning) ignited(p);
         }
     }
 
@@ -96,7 +78,7 @@ public class EmberAbilities {
     static void flashpoint(ServerPlayer p, LivingEntity target) {
         ServerLevel level = p.serverLevel();
         Vec3 c = target.position();
-        quiet = true; erupting = true;
+        quiet = true;
         try {
             for (LivingEntity m : level.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(EmberRules.FLASH_RADIUS), StormAbilities::validTarget)) {
                 if (m == target || m.position().distanceToSqr(c) > EmberRules.FLASH_RADIUS * EmberRules.FLASH_RADIUS) continue;
@@ -105,7 +87,7 @@ public class EmberAbilities {
                 m.setSecondsOnFire(EmberRules.FLASH_FIRE_SECONDS);
             }
         } finally {
-            quiet = false; erupting = false;
+            quiet = false;
         }
         // a ring of fire that reads as one burst: a bright core, then three rings out to the edge, then smoke
         level.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y + 0.6, c.z, 1, 0, 0, 0, 0);
@@ -125,7 +107,6 @@ public class EmberAbilities {
     /** The release: the animation starts for everyone in sight, and the hit lands a few ticks later, mid-turn. */
     static void startSpin(ServerPlayer p) {
         p.getPersistentData().putLong(SPIN_AT, p.level().getGameTime() + AxeMotion.HIT_TICK);
-        fought(p);
         if (com.aof.mysticalbees.net.MBNetwork.CHANNEL != null)
             com.aof.mysticalbees.net.MBNetwork.CHANNEL.send(net.minecraftforge.network.PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> p),
                     new com.aof.mysticalbees.net.EmberSpin(p.getId()));
@@ -148,13 +129,11 @@ public class EmberAbilities {
                 m.hurt(level.damageSources().playerAttack(p), EmberRules.SPIN_DAMAGE);
                 m.setSecondsOnFire(EmberRules.SPIN_FIRE_SECONDS);
                 m.knockback(0.5, p.getX() - m.getX(), p.getZ() - m.getZ());
-                if (!burning) ignited(p);
                 hit++;
             }
         } finally {
             quiet = false;
         }
-        fought(p);
         // a ring of fire at the axe's reach, the full way round
         for (int i = 0; i < 40; i++) {
             double a = Math.PI * 2 * i / 40;
@@ -168,11 +147,10 @@ public class EmberAbilities {
         return hit;
     }
 
-    /** Hearth Shield: a blocked hit gives Heat and sets the attacker alight. */
+    /** Hearth Shield: a blocked hit sets the attacker alight. */
     @SubscribeEvent
     public void onShieldBlock(ShieldBlockEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !(p.getUseItem().getItem() instanceof SetShield s) || s.setId() != SetRules.SetId.EMBER) return;
-        gain(p, EmberRules.HeatSource.BLOCK);
         Entity by = e.getDamageSource().getDirectEntity() instanceof LivingEntity le ? le : e.getDamageSource().getEntity();
         if (by instanceof LivingEntity le && le != p && !(le instanceof Player)) le.setSecondsOnFire(EmberRules.SHIELD_FIRE_SECONDS);
     }
@@ -196,14 +174,6 @@ public class EmberAbilities {
 
     /** One second of Heat and Smoulder for this player (public for the self-test). */
     public static void second(ServerPlayer p) {
-        boolean gear = emberGear(p);
-        int heat = Meters.heat(p);
-        if (gear || heat > 0) {
-            long now = p.level().getGameTime();
-            long last = p.getPersistentData().contains(FIGHT) ? p.getPersistentData().getLong(FIGHT) : -1;
-            EmberRules.Surroundings s = gear ? surroundings(p) : EmberRules.Surroundings.NONE;
-            Meters.setHeat(p, EmberRules.secondTick(heat, EmberRules.inCombat(now, last), s));
-        }
         if (full(p)) {
             MobEffectInstance had = p.getEffect(MobEffects.FIRE_RESISTANCE);
             if (had == null || had.getDuration() < 220)
@@ -211,15 +181,4 @@ public class EmberAbilities {
         }
     }
 
-    /** In fire or lava, beside fire (lit campfires, fire, lava, magma within 2 blocks), or neither. */
-    public static EmberRules.Surroundings surroundings(ServerPlayer p) {
-        if (p.isInLava() || p.level().getBlockState(p.blockPosition()).is(BlockTags.FIRE)) return EmberRules.Surroundings.IN_FIRE;
-        BlockPos at = p.blockPosition();
-        for (BlockPos q : BlockPos.betweenClosed(at.offset(-2, -1, -2), at.offset(2, 1, 2))) {
-            BlockState st = p.level().getBlockState(q);
-            if (st.is(BlockTags.FIRE) || CampfireBlock.isLitCampfire(st) || st.is(Blocks.MAGMA_BLOCK) || st.getFluidState().is(FluidTags.LAVA))
-                return EmberRules.Surroundings.NEAR_FIRE;
-        }
-        return EmberRules.Surroundings.NONE;
-    }
 }

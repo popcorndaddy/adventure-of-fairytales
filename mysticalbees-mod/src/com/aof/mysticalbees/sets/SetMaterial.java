@@ -20,7 +20,7 @@ public final class SetMaterial implements ArmorMaterial {
     @Override public int getDefenseForType(ArmorItem.Type t) {
         return switch (t) { case HELMET -> SetRules.DEFENCE[0]; case CHESTPLATE -> SetRules.DEFENCE[1]; case LEGGINGS -> SetRules.DEFENCE[2]; case BOOTS -> SetRules.DEFENCE[3]; };
     }
-    @Override public int getEnchantmentValue() { return 30; }
+    @Override public int getEnchantmentValue() { return SetRules.ENCHANTABILITY; }
     @Override public SoundEvent getEquipSound() { return SoundEvents.ARMOR_EQUIP_NETHERITE; }
     @Override public Ingredient getRepairIngredient() { return Ingredient.EMPTY; }
     @Override public String getName() { return name; }

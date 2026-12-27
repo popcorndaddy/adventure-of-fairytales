@@ -89,9 +89,8 @@ public final class Meters {
         if (MBNetwork.CHANNEL != null) MBNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new MeterSync(charge(p), souls(p), heat(p), frost(p), bloom(p)));
     }
 
-    /** Leaving the End makes a new player object without a death: carry the meters over. A death starts them at zero. */
+    /** A new player object (a death, or leaving the End): carry the meters over. Owner, 27 Dec: gauges stay on death. */
     @SubscribeEvent public static void onClone(PlayerEvent.Clone e) {
-        if (e.isWasDeath()) return;
         e.getOriginal().reviveCaps();
         e.getEntity().getPersistentData().put(KEY, tag(e.getOriginal()).copy());
         e.getOriginal().invalidateCaps();

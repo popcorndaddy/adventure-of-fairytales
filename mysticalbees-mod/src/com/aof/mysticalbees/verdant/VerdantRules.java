@@ -4,23 +4,7 @@ package com.aof.mysticalbees.verdant;
 public final class VerdantRules {
     public static final int BLOOM_MAX = 100;
 
-    public enum BloomSource { HIT, KILL, BLOCK }
-
-    /** Bloom from one fight event; a melee hit gives 2 more under open sky or near flowers (the bible: fighting outdoors). */
-    public static int bloomGain(BloomSource s, boolean outdoors) {
-        return switch (s) { case HIT -> 3 + (outdoors ? 2 : 0); case KILL -> 8; case BLOCK -> 5; };
-    }
-
     public static int add(int now, int gain) { return Math.max(0, Math.min(BLOOM_MAX, now + gain)); }
-
-    public static final int COMBAT_TICKS = 100;
-    public static boolean inCombat(long now, long lastFight) { return lastFight >= 0 && now - lastFight < COMBAT_TICKS; }
-
-    /** Bloom after one second: among flowers it grows by 1; otherwise it fades by 1 out of a fight. */
-    public static int secondTick(int bloom, boolean inCombat, boolean amongFlowers) {
-        if (amongFlowers) return add(bloom, 1);
-        return inCombat ? bloom : add(bloom, -1);
-    }
 
     // ---- Rooted (on mobs) ----
     /** Owner, 26 Dec: rooted "should last 2 seconds at least". */

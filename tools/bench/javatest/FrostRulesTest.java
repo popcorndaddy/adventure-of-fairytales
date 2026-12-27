@@ -1,18 +1,12 @@
 import com.aof.mysticalbees.frost.ChakramMotion;
 import com.aof.mysticalbees.frost.FrostRules;
-import com.aof.mysticalbees.frost.FrostRules.FrostSource;
 
 public class FrostRulesTest {
     static int failed = 0, passed = 0;
     static void check(boolean ok, String what) { if (ok) passed++; else { failed++; System.out.println("FAIL " + what); } }
     public static void main(String[] a) {
         check(FrostRules.FROST_MAX == 100, "Frost runs 0 to 100");
-        check(FrostRules.frostGain(FrostSource.CHILL_HIT) == 5 && FrostRules.frostGain(FrostSource.FREEZE) == 10
-                && FrostRules.frostGain(FrostSource.BLOCK) == 8 && FrostRules.frostGain(FrostSource.HIT_TAKEN) == 6, "fight gains");
         check(FrostRules.add(97, 5) == 100 && FrostRules.add(2, -3) == 0, "Frost stays between 0 and 100");
-        check(FrostRules.secondTick(50, false, false) == 49 && FrostRules.secondTick(50, true, false) == 50, "melts by 1 out of a fight, holds in one");
-        check(FrostRules.secondTick(50, true, true) == 47, "beside fire it melts by 3, even in a fight");
-        check(FrostRules.secondTick(1, false, true) == 0, "never below 0");
         // Chill
         FrostRules.Chill c = FrostRules.chill(0, -1, 100, -1, 1);
         check(c.stacks() == 1 && !c.freezes(), "first hit: 1 stack");

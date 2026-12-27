@@ -2,6 +2,8 @@ package com.aof.mysticalbees.soul;
 
 /** Soulforged numbers and checks. Pure, tested on its own. */
 public final class SoulRules {
+    /** Bone Ward: health back for each blocked hit. */
+    public static final float BONE_WARD_HEAL = 1f;
     public static final float SCYTHE_HEAL_PER_HIT = 1.0f, SCYTHE_MAX_HEAL_PER_SWING = 3.0f;
     public static final int STAFF_COST_PER_BEE = 5, STAFF_MAX_BEES = 3;
     public static final int FULL_BURST_BEES = 3, BURST_TICKS = 300;        // 15 seconds
