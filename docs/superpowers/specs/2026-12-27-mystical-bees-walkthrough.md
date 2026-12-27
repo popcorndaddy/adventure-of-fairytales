@@ -240,3 +240,5 @@ the walk-through is planned.
 - So: dragon bone handles on the Thunderstrike Hammer, Tempest Spear, Ember Greataxe, Soul Scythe and the five staffs. Bars
   fill from kills (10 kills to fill), never drain over time, stay on death; the set's own weather or place gives a small bonus.
   Template: explained vanilla (found in structures, copied with 7 diamonds and the matching block); proposal asked.
+- Colten: "the bars also need to be a little thinner, not much but they take up some space." Today (client/MeterHud) the bar
+  is 4 px wide with a 2 px fill; planned 3 px wide with a 1 px fill, height unchanged.
