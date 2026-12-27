@@ -140,8 +140,10 @@ public class BuddiesMod {
             com.aof.buddies.stamp.client.StampClient.init(bus);
             com.aof.buddies.rift.client.RiftClient.init(bus);
             if (com.aof.buddies.compat.iaf.IafConfig.present()) com.aof.buddies.compat.iaf.client.IafGlowLayer.init(bus);
+            if (com.aof.buddies.compat.iaf.IafConfig.present()) com.aof.buddies.compat.iaf.dragon.client.NewDragonsClient.init(bus);   // our dragon types
             com.aof.buddies.leafy.client.StoreroomClient.init();   // outlines while holding the staff
         }
+        if (com.aof.buddies.compat.iaf.IafConfig.present()) com.aof.buddies.compat.iaf.dragon.NewDragons.init(bus);   // Dune (and later Astral, Thorn, Umbral) on Ice and Fire's dragon
         ENTITIES.register(bus);
         STRUCTURE_TYPES.register(bus);
         STRUCTURE_PIECES.register(bus);

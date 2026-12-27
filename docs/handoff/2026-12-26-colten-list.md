@@ -95,3 +95,21 @@ Colten asked Main to do his whole list except "finish Mystical Bees", one by one
   (client) right after Ice and Fire draws the skull's Head. Builds and the server starts; not yet seen in game.
 - Still to do from the list: dragon skins and model extras, art redo of every Industry and bee block, quests,
   welcome screen, class screen and Tome of Rebirth, Adventure Book, then release 1.30.0.
+
+## 27 Dec 00:00-01:00: new dragon types, technical test (row 217)
+
+- Audit of Ice and Fire's type checks: `docs/dragons/iaf-type-audit.md`. Nothing blocks a new type; eggs, forges,
+  scale armour and breath effects are ours anyway; eyes (Astral/Thorn/Umbral), the Astral rider seat and dragon armour
+  textures need small mixins in the full build.
+- Built a bare Dune dragon in Buddies (`compat/iaf/dragon/`): `NewDragons` (type, entity, attributes), `EntityDuneDragon`
+  (Ice and Fire's fire body and AI, attack logic adapted from `EntityFireDragon`, LGPL, credited), `DuneBreath` (stream
+  hits and bursts: stage-scaled damage, blindness, slowness, armour wear, sand to sandstone, plants scoured, soil coarse,
+  mob griefing respected, never fire), `client/NewDragonsClient` (Ice and Fire's renderer on the fire body, our
+  textures), textures for the four everyday colours (`tools/dragon_art/new_types.py`), config `newDragons.breathDamage`.
+  Items (scales, eggs, blood, heart, skull) are placeholders for now.
+- Server test passed for: register, summon, save, death/corpse, flying on its own, attacking (a fire dragon), breath and
+  burst effects on an armoured zombie and on blocks. Riding, rendering, textures, eyes and particles need Colten's game.
+- Compiling against Ice and Fire needs Mojang-named copies: `tools/iaf_compile_jars.sh` (build with EXTRA_CP using them).
+- TEMPORARY: `/aof_dragontest` (`DragonTestCommand`, ops only) for server tests. Remove before release.
+- Test-server lessons: the pack overrides flat worlds, so y=-60 is underground; build tests on a forceloaded two-block
+  platform high up; dragons sleep at night; Ice and Fire dragons leave corpses that persist in the test world.
