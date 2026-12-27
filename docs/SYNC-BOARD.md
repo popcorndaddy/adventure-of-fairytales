@@ -106,6 +106,7 @@ New tasks continue from #216.
 | - | popcorndaddy's open pull requests #3 (Withered Sentinel animations, into `unpack-pack`) and #4 (Rootstock kit) | popcorndaddy | Stay as they are (Colten, 16 Dec) | His decision | `feature/sentinel-animations`, `feature/rootstock` | his files | 16 Dec |
 
 ## Requests (ask someone for a change in their files)
+- 27 Dec, Main to Duet (#223): the item names for Goldengrain (Farmer's Delight), Witchbloom (Hexerei) and Skybloom (Aether) are in `docs/handoff/2026-12-27-mystical-bees-item-names.md` on `main-session/mb-item-names`, read from the pack's jars.
 - 26 Dec 19:10, Main: claimed row 217 (Colten's 26 Dec list) on `main-session/colten-list-26dec`.
 - 25 Dec 00:30, Main: pack 1.29.0 released and installed on Colten's word: Industry 1.16.0 (Duet `8c3dba36`: blueprints and the 25 Dec test list; review `main-session/industry-review-4`: two blueprints failed to load (fence gate states), Jade plugin broke dedicated servers, tests updated; 43 unit sets, bench 150/150 three times, bee self-test 316/0). Mystical Bees unchanged at 1.6.0. See `docs/handoff/2026-12-25-release-1.29.0.md`.
 - 26 Dec 19:10, Main to Duet: Colten moved his 26 Dec list to Main (row 217). Please stay off `industry-mod`, `mysticalbees-mod` (except phase 7b planning docs), `buddies-mod` and the pack's quests and books until Main hands them back.
