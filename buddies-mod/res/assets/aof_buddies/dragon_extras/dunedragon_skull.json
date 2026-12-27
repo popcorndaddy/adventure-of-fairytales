@@ -1,0 +1,118 @@
+{
+ "_about": "Ice and Fire's dune dragon skull with our head extras in bone (tools/dragon_art/iaf_skulls.py).",
+ "parts": [
+  {
+   "parent": "HeadFront",
+   "name": "nose1",
+   "dims": [
+    1,
+    2,
+    1
+   ],
+   "pos": [
+    0,
+    -1.3,
+    -4.3
+   ],
+   "offset": [
+    -0.5,
+    -2,
+    -0.5
+   ],
+   "rot": [
+    10,
+    0,
+    0
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "tex": "bone",
+   "scale": [
+    1.1,
+    1,
+    1.1
+   ],
+   "grows": true
+  },
+  {
+   "parent": "nose1",
+   "name": "nose2",
+   "dims": [
+    1,
+    2,
+    1
+   ],
+   "pos": [
+    0,
+    -1.8,
+    0
+   ],
+   "offset": [
+    -0.5,
+    -2,
+    -0.5
+   ],
+   "rot": [
+    -32,
+    0,
+    0
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "tex": "bone",
+   "scale": [
+    0.8,
+    1,
+    0.8
+   ]
+  },
+  {
+   "parent": "nose2",
+   "name": "nose3",
+   "dims": [
+    1,
+    2,
+    1
+   ],
+   "pos": [
+    0,
+    -1.8,
+    0
+   ],
+   "offset": [
+    -0.5,
+    -2,
+    -0.5
+   ],
+   "rot": [
+    -32,
+    0,
+    0
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "tex": "bone",
+   "scale": [
+    0.6,
+    1,
+    0.6
+   ],
+   "minStage": 4
+  }
+ ],
+ "textures": {
+  "bone": {
+   "path": "aof_buddies:textures/dragon/extras/skull/dunedragon.png",
+   "size": [
+    64,
+    64
+   ]
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+	"name": "The Dune Dragon",
+	"icon": "iceandfire:dragonscales_saffron",
+	"category": "patchouli:creatures",
+	"sortnum": 104,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "A desert dragon, built like a fire dragon, that breathes scouring sand instead of flame. Its breath throws sand in your eyes, slows you and wears down armor, and it packs loose sand into sandstone. It roosts in deserts and badlands."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Everything else works like Ice and Fire's own dragons: scales in four colors (Sandstone, Red Sand, Saffron and Ashen), blood, a heart, a skull, its own $(l:dragons/forge#dragonforge_fire_brick)Dragonforge$(/l) and Dune Dragonsteel. Weapons made from it blind and slow what they hit."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Its eggs don't need fire. Set one on sand under open sky and the daytime sun hatches it. Breed grown Dune dragons with Dune Stew."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "iceandfire:dragonegg_saffron",
+			"text": "Hatches on sand, in the open desert sun.",
+			"link_recipe": true,
+			"anchor": "dragonegg_saffron"
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "iceandfire:dragonsteel_dune_ingot",
+			"text": "Made in a Dune Dragonforge with Dune dragon blood.",
+			"link_recipe": true,
+			"anchor": "dragonsteel_dune_ingot"
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "iceandfire:dune_stew",
+			"anchor": "dune_stew"
+		}
+	],
+	"extra_recipe_mappings": {
+		"iceandfire:dragonegg_sandstone": 0,
+		"iceandfire:dragonegg_red_sand": 0,
+		"iceandfire:dragonegg_saffron": 0,
+		"iceandfire:dragonegg_ashen": 0,
+		"iceandfire:dragonsteel_dune_ingot": 0,
+		"iceandfire:dune_stew": 0,
+		"iceandfire:dragonforge_dune_brick": 0
+	}
+}

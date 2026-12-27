@@ -39,20 +39,24 @@ public final class DuneBreath {
         double radius = 3.5;
         boolean grief = ForgeEventFactory.getMobGriefingEvent(level, d) && DragonUtils.canGrief(d);
         if (stage <= 3) {
-            for (BlockPos p : BlockPos.betweenClosed(center.offset(-1, -1, -1), center.offset(1, 1, 1)))
+            for (BlockPos p : BlockPos.betweenClosed(center.offset(-1, -1, -1), center.offset(1, 1, 1))) {
+                if (forge(level, p)) continue;
                 if (grief && d.getRandom().nextBoolean()) scour(level, p);
+            }
         } else {
             int r = stage == 4 ? 2 : 3; float f = r + .5f, ff = f * f;
             radius = 2.5f + f * 1.2f;
-            for (BlockPos p : BlockPos.betweenClosed(center.offset(-r, -r, -r), center.offset(r, r, r)))
+            for (BlockPos p : BlockPos.betweenClosed(center.offset(-r, -r, -r), center.offset(r, r, r))) {
+                if (forge(level, p)) continue;
                 if (grief && center.distSqr(p) <= ff && level.random.nextFloat() > center.distSqr(p) / ff) scour(level, p);
+            }
         }
         float damage = stage * scale;
         for (LivingEntity t : level.getEntitiesOfClass(LivingEntity.class, new AABB(center).inflate(radius))) {
             if (DragonUtils.onSameTeam(d, t) || d.is(t) || !d.hasLineOfSight(t)) continue;
             // the stream reaches the same target many times a second; like Ice and Fire's breath, only hits that land (not
             // blocked by the hurt cooldown) count, and only those wear armour (owner's test, 27 Dec: netherite was shredded)
-            if (!t.hurt(d.damageSources().mobAttack(d), damage)) continue;
+            if (!t.hurt(DragonBreathArmour.sand(d), damage)) continue;
             t.addEffect(new MobEffectInstance(NewDragons.SAND_BLIND.get(), status, 0, false, true, true));
             t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, status, stage >= 4 ? 1 : 0));
             for (EquipmentSlot s : EquipmentSlot.values()) {                     // the sand wears armour down faster
@@ -61,6 +65,12 @@ public final class DuneBreath {
                 if (!a.isEmpty() && a.isDamageableItem()) a.hurtAndBreak(1 + stage / 2, t, e -> e.broadcastBreakEvent(s));
             }
         }
+    }
+
+    /** A forge aperture in the breath is powered by it, as Ice and Fire's breath powers its forges. */
+    static boolean forge(Level level, BlockPos p) {
+        if (level.getBlockEntity(p) instanceof com.github.alexthe666.iceandfire.entity.tile.TileEntityDragonforgeInput in) { in.onHitWithFlame(); return true; }
+        return false;
     }
 
     /** The scouring: plants are stripped away, soil turns coarse, loose sand packs into sandstone. Nothing burns. */

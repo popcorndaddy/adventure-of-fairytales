@@ -597,6 +597,16 @@ Grown females, stage 4 or 5, carry eggs. Bottle their blood and the eggs are los
 The hatchling is yours alone. Feed it, raise it, saddle it when it's big enough, and keep a $(item)Dragon Horn$() for when you need to carry it.
 """, [craft('iceandfire:dragon_horn'), spot('iceandfire:dragon_meal', 'Makes young dragons grow.')],
       maps=['iceandfire:dragon_horn', 'iceandfire:dragon_meal', 'iceandfire:dragonegg_red'], sort=3)
+entry('dragons', 'dune', 'The Dune Dragon', 'iceandfire:dragonscales_saffron', """
+A desert dragon, built like a fire dragon, that breathes scouring sand instead of flame. Its breath throws sand in your eyes, slows you and wears down armor, and it packs loose sand into sandstone. It roosts in deserts and badlands.
+
+Everything else works like Ice and Fire's own dragons: scales in four colors (Sandstone, Red Sand, Saffron and Ashen), blood, a heart, a skull, its own $(item)Dragonforge$() and Dune Dragonsteel. Weapons made from it blind and slow what they hit.
+
+Its eggs don't need fire. Set one on sand under open sky and the daytime sun hatches it. Breed grown Dune dragons with Dune Stew.
+""", [spot('iceandfire:dragonegg_saffron', 'Hatches on sand, in the open desert sun.'), spot('iceandfire:dragonsteel_dune_ingot', 'Made in a Dune Dragonforge with Dune dragon blood.'),
+       craft('iceandfire:dune_stew')],
+      maps=['iceandfire:dragonegg_sandstone', 'iceandfire:dragonegg_red_sand', 'iceandfire:dragonegg_saffron', 'iceandfire:dragonegg_ashen',
+            'iceandfire:dragonsteel_dune_ingot', 'iceandfire:dune_stew', 'iceandfire:dragonforge_dune_brick'], sort=4)
 # ---- Book of Dragons (MrMagister, 1.4.2). Facts from the mod's guide wiki (minecraft-guides.com), Dec 13 2026.
 #      Only item ids that source states are used: book_of_dragons, viking_anvil, cliff_roost_map, rattlestaff.
 entry('dragons', 'bod', 'Tamable Dragons', 'bookofdragons:book_of_dragons', """

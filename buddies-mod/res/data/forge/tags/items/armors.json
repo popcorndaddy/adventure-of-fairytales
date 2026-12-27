@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "iceandfire:armor_ashen_boots",
+    "iceandfire:armor_ashen_chestplate",
+    "iceandfire:armor_ashen_helmet",
+    "iceandfire:armor_ashen_leggings",
+    "iceandfire:armor_red_sand_boots",
+    "iceandfire:armor_red_sand_chestplate",
+    "iceandfire:armor_red_sand_helmet",
+    "iceandfire:armor_red_sand_leggings",
+    "iceandfire:armor_saffron_boots",
+    "iceandfire:armor_saffron_chestplate",
+    "iceandfire:armor_saffron_helmet",
+    "iceandfire:armor_saffron_leggings",
+    "iceandfire:armor_sandstone_boots",
+    "iceandfire:armor_sandstone_chestplate",
+    "iceandfire:armor_sandstone_helmet",
+    "iceandfire:armor_sandstone_leggings",
+    "iceandfire:dragonsteel_dune_boots",
+    "iceandfire:dragonsteel_dune_chestplate",
+    "iceandfire:dragonsteel_dune_helmet",
+    "iceandfire:dragonsteel_dune_leggings"
+  ]
+}

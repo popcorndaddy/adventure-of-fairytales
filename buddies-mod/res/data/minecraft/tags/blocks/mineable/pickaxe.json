@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "iceandfire:dragonforge_dune_brick",
+    "iceandfire:dragonforge_dune_core",
+    "iceandfire:dragonforge_dune_input",
+    "iceandfire:dragonscale_ashen",
+    "iceandfire:dragonscale_red_sand",
+    "iceandfire:dragonscale_saffron",
+    "iceandfire:dragonscale_sandstone",
+    "iceandfire:dragonsteel_dune_block"
+  ]
+}

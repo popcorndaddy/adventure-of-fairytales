@@ -34,6 +34,7 @@ public final class IafSkins {
     }
 
     public static String folder(Entity e) {
+        if (e instanceof com.aof.buddies.compat.iaf.dragon.NewDragon n) return n.textureFolder();
         return e instanceof EntityFireDragon ? "firedragon" : e instanceof EntityIceDragon ? "icedragon" : e instanceof EntityLightningDragon ? "lightningdragon" : null;
     }
     public static String skin(Entity e) { String s = e.getPersistentData().getString(DragonSkins.TAG); return s.isEmpty() ? null : s; }

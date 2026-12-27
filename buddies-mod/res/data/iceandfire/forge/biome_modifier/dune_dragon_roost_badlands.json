@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_badlands",
+  "features": "iceandfire:dune_dragon_roost",
+  "step": "surface_structures"
+}

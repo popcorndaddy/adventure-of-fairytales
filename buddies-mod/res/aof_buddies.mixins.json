@@ -12,12 +12,19 @@
     "IafEggMixin",
     "IafEggItemMixin",
     "IafBreedMixin",
-    "IafTextureMixin"
+    "IafTextureMixin",
+    "IafNewDragonForgeMixin",
+    "IafNewDragonForgeBlocksMixin",
+    "IafNewDragonInputMixin",
+    "IafNewDragonTypeMixin",
+    "IafNewDragonSkullMixin"
   ],
   "injectors": {
     "defaultRequire": 0
   },
   "client": [
-    "IafSkullRenderMixin"
+    "IafSkullRenderMixin",
+    "IafNewDragonForgeScreenMixin",
+    "IafNewDragonArmorLayerMixin"
   ]
 }

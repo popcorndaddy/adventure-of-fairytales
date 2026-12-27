@@ -25,8 +25,10 @@ public abstract class IafSkullRenderMixin {
     private void aof$skullExtras(EntityDragonSkull skull, float yaw, float partial, PoseStack ps, MultiBufferSource buf, int light, CallbackInfo ci) {
         try {
             int type = skull.getDragonType();
-            TabulaModel m = type == 2 ? lightningDragonModel : type == 1 ? iceDragonModel : fireDragonModel;
-            String folder = type == 2 ? "lightningdragon" : type == 1 ? "icedragon" : "firedragon";
+            com.aof.buddies.compat.iaf.dragon.DragonKind k = com.aof.buddies.compat.iaf.dragon.DragonKind.byCode(type);
+            int body = k != null ? k.body.iafInt() : type;          // our types: the skull of the body they borrow
+            TabulaModel m = body == 2 ? lightningDragonModel : body == 1 ? iceDragonModel : fireDragonModel;
+            String folder = k != null ? k.folder() : type == 2 ? "lightningdragon" : type == 1 ? "icedragon" : "firedragon";
             com.aof.buddies.compat.iaf.client.DragonExtras.skullHook(folder, m, ps, buf, light, skull.getDragonStage());
         } catch (Throwable t) { /* a skull must never fail to draw because of our extras */ }
     }

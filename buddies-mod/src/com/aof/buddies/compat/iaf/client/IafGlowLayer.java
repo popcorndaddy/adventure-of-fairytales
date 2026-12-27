@@ -60,7 +60,9 @@ public class IafGlowLayer<T extends LivingEntity, M extends EntityModel<T>> exte
     @SuppressWarnings({"unchecked", "rawtypes"})
     public static void init(IEventBus mod) {
         mod.addListener((EntityRenderersEvent.AddLayers e) -> {
-            for (String id : new String[]{"fire_dragon", "ice_dragon", "lightning_dragon"}) {
+            java.util.List<String> ids = new java.util.ArrayList<>(java.util.List.of("fire_dragon", "ice_dragon", "lightning_dragon"));
+            for (com.aof.buddies.compat.iaf.dragon.DragonKind k : com.aof.buddies.compat.iaf.dragon.DragonKind.ALL) ids.add(k.id + "_dragon");   // ours too
+            for (String id : ids) {
                 EntityType<?> t = BuiltInRegistries.ENTITY_TYPE.get(new ResourceLocation("iceandfire", id));
                 Object r = e.getRenderer((EntityType) t);
                 if (r instanceof LivingEntityRenderer lr) lr.addLayer(new IafGlowLayer(lr));

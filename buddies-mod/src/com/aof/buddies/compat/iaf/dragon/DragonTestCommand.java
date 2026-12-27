@@ -15,7 +15,7 @@ import net.minecraftforge.event.TickEvent;
 final class DragonTestCommand {
     static void register(RegisterCommandsEvent e) {
         e.getDispatcher().register(Commands.literal("aof_dragontest").requires(s -> s.hasPermission(2))
-                .then(Commands.literal("breathe").then(Commands.argument("ticks", IntegerArgumentType.integer(1, 400)).executes(c -> run(c.getSource(), false, IntegerArgumentType.getInteger(c, "ticks")))))
+                .then(Commands.literal("breathe").then(Commands.argument("ticks", IntegerArgumentType.integer(1, 2400)).executes(c -> run(c.getSource(), false, IntegerArgumentType.getInteger(c, "ticks")))))
                 .then(Commands.literal("burst").executes(c -> run(c.getSource(), true, 1))));
     }
 

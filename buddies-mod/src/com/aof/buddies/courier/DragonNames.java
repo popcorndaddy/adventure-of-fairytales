@@ -19,6 +19,9 @@ public final class DragonNames {
             "the Pale Tide", "the Shiverscale", "the Icebound", "the Snowtyrant", "the Whitemaw"};
     private static final String[] LIGHTNING = {"the Stormcrusher", "the Thunderwing", "the Skysplitter", "the Boltmaw", "the Tempest",
             "the Cloudreaver", "the Sparkfang", "the Galeborn", "the Stormcaller", "the Thunderhoard"};
+    // our own types (docs/dragons/build-plan.md)
+    private static final String[] DUNE = {"the Sandscourer", "the Dunewalker", "the Sunscorched", "the Dustmaw", "the Duneborn",
+            "the Glassmaker", "the Sandstorm", "the Desert Crown", "the Dryheart", "the Mirage"};
 
     @SubscribeEvent
     public void onJoin(EntityJoinLevelEvent e) {
@@ -30,6 +33,7 @@ public final class DragonNames {
             case "iceandfire:fire_dragon" -> FIRE;
             case "iceandfire:ice_dragon" -> ICE;
             case "iceandfire:lightning_dragon" -> LIGHTNING;
+            case "iceandfire:dune_dragon" -> DUNE;
             default -> null;
         };
         if (titles == null) return;

@@ -16,7 +16,16 @@ import net.minecraftforge.eventbus.api.IEventBus;
 /** Our dragons drawn by Ice and Fire's own dragon renderer on the body they borrow, with our textures. */
 public final class NewDragonsClient {
     public static void init(IEventBus mod) {
-        mod.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(NewDragons.DUNE_DRAGON.get(), ctx -> renderer(ctx, 0)));
+        mod.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
+            e.registerEntityRenderer(NewDragons.DUNE_DRAGON.get(), ctx -> renderer(ctx, 0));
+            e.registerEntityRenderer(NewDragons.EGG.get(), EggRenderer::new);
+        });
+        // the summoning crystal glows once a dragon is bound to it, as Ice and Fire's own crystals do
+        mod.addListener((net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent e) -> e.enqueueWork(() -> {
+            for (var k : com.aof.buddies.compat.iaf.dragon.DragonKind.ALL)
+                net.minecraft.client.renderer.item.ItemProperties.register(com.aof.buddies.compat.iaf.dragon.DragonItems.of(k).crystal.get(),
+                        new ResourceLocation("has_dragon"), (stack, level, holder, seed) -> com.github.alexthe666.iceandfire.item.ItemSummoningCrystal.hasDragon(stack) ? 1 : 0);
+        }));
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(NewDragonsClient::sandFog);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(NewDragonsClient::sandFogColour);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOW, NewDragonsClient::mountCamera);
@@ -75,13 +84,26 @@ public final class NewDragonsClient {
             }
             return new ResourceLocation("aof_buddies", "textures/dragon/" + n.textureFolder() + "/" + d.getVariantName(d.getVariant()) + stage + "_sleeping.png");
         }
+        com.aof.buddies.compat.iaf.DragonSkins.Skin skin = com.aof.buddies.compat.iaf.DragonSkins.byId(com.aof.buddies.compat.iaf.IafSkins.skin(d));
+        if (skin != null) return skin.body(stage, d.isSleeping() || d.isBlinking());      // a rare skin
         return new ResourceLocation("aof_buddies", "textures/dragon/" + n.textureFolder() + "/" + d.getVariantName(d.getVariant()) + stage + (d.isSleeping() || d.isBlinking() ? "_sleeping" : "") + ".png");
     }
 
     public static ResourceLocation eyes(EntityDragonBase d) {
         NewDragon n = (NewDragon) d;
         int stage = Math.max(1, Math.min(5, d.getDragonStage()));
+        com.aof.buddies.compat.iaf.DragonSkins.Skin skin = com.aof.buddies.compat.iaf.DragonSkins.byId(com.aof.buddies.compat.iaf.IafSkins.skin(d));
+        if (skin != null) return skin.eyes(stage);
         return new ResourceLocation("aof_buddies", "textures/dragon/" + n.textureFolder() + "/" + d.getVariantName(d.getVariant()) + stage + "_eyes.png");
+    }
+    /** Our eggs: Ice and Fire's egg model and renderer, with our colours. */
+    static final class EggRenderer extends com.github.alexthe666.iceandfire.client.render.entity.RenderDragonEgg {
+        EggRenderer(EntityRendererProvider.Context c) { super(c); }
+        @Override public ResourceLocation getTextureLocation(com.github.alexthe666.iceandfire.entity.EntityDragonEgg e) {
+            if (e instanceof com.aof.buddies.compat.iaf.dragon.EntityNewDragonEgg n)
+                return new ResourceLocation("iceandfire", "textures/models/" + n.kind().folder() + "/egg_" + n.kind().colours.get(n.colour()) + ".png");
+            return super.getTextureLocation(e);
+        }
     }
     private NewDragonsClient() {}
 }

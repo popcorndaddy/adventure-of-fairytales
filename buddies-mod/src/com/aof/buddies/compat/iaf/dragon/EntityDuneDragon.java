@@ -37,11 +37,11 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.MinecraftForge;
 
 /** The Dune dragon: deserts and badlands, a blast of scouring sand instead of fire (owner-approved concept, 26 Dec 2026).
- *  Ice and Fire's fire dragon body, animations and AI; its own type, breath, textures and (later) items. */
+ *  Ice and Fire's fire dragon body, animations and AI; its own type, breath, textures and items. */
 public class EntityDuneDragon extends EntityDragonBase implements NewDragon {
-    public static final ResourceLocation FEMALE_LOOT = new ResourceLocation("aof_buddies", "entities/dragon/dune_dragon_female");
-    public static final ResourceLocation MALE_LOOT = new ResourceLocation("aof_buddies", "entities/dragon/dune_dragon_male");
-    public static final ResourceLocation SKELETON_LOOT = new ResourceLocation("aof_buddies", "entities/dragon/dune_dragon_skeleton");
+    public static final ResourceLocation FEMALE_LOOT = new ResourceLocation("iceandfire", "entities/dragon/dune_dragon_female");
+    public static final ResourceLocation MALE_LOOT = new ResourceLocation("iceandfire", "entities/dragon/dune_dragon_male");
+    public static final ResourceLocation SKELETON_LOOT = new ResourceLocation("iceandfire", "entities/dragon/dune_dragon_skeleton");
     static final String[] VARIANTS = {"sandstone_", "red_sand_", "saffron_", "ashen_"};
 
     public EntityDuneDragon(EntityType<? extends EntityDuneDragon> t, Level level) {
@@ -70,15 +70,24 @@ public class EntityDuneDragon extends EntityDragonBase implements NewDragon {
     }
 
     @Override public String getVariantName(int v) { return VARIANTS[Math.floorMod(v, VARIANTS.length)]; }
-    // placeholders until the Dune items exist (full build): the technical test only needs these not to be empty
-    @Override public Item getVariantScale(int v) { return Items.SANDSTONE; }
-    @Override public Item getVariantEgg(int v) { return Items.SANDSTONE; }
-    @Override public Item getSummoningCrystal() { return Items.AMETHYST_SHARD; }
-    @Override public Item getBloodItem() { return Items.HONEY_BOTTLE; }
-    @Override public Item getFleshItem() { return Items.BEEF; }
-    @Override public ItemLike getHeartItem() { return Items.SANDSTONE; }
-    @Override public ItemStack getSkull() { return ItemStack.EMPTY; }
-    @Override public boolean isFood(ItemStack s) { return false; }
+    // its own drops and breeding, like each of Ice and Fire's types (DragonItems)
+    private static DragonItems.Set set() { return DragonItems.of(DragonKind.DUNE); }
+    @Override public Item getVariantScale(int v) { return set().scales.get(Math.floorMod(v, 4)).get(); }
+    @Override public Item getVariantEgg(int v) { return set().eggs.get(Math.floorMod(v, 4)).get(); }
+    @Override public Item getSummoningCrystal() { return set().crystal.get(); }
+    @Override public Item getBloodItem() { return set().blood.get(); }
+    @Override public Item getFleshItem() { return set().flesh.get(); }
+    @Override public ItemLike getHeartItem() { return set().heart.get(); }
+    @Override public ItemStack getSkull() { return new ItemStack(set().skull.get()); }
+    @Override public boolean isFood(ItemStack s) { return !s.isEmpty() && s.getItem() == set().stew.get(); }
+    /** Bred eggs are our egg, of one of the four colours, carrying a skinned parent's skin like Ice and Fire's own. */
+    @Override public com.github.alexthe666.iceandfire.entity.EntityDragonEgg createEgg(EntityDragonBase partner) {
+        EntityNewDragonEgg egg = new EntityNewDragonEgg(NewDragons.EGG.get(), this.level());
+        egg.setKind(DragonKind.DUNE, this.getRandom().nextInt(4));
+        egg.setPos(net.minecraft.util.Mth.floor(this.getX()) + .5, net.minecraft.util.Mth.floor(this.getY()) + 1, net.minecraft.util.Mth.floor(this.getZ()) + .5);
+        com.aof.buddies.compat.iaf.IafSkins.eggLaid(egg, this, partner);
+        return egg;
+    }
     /** Dragons breed through eggs (Ice and Fire's own returns null here too; ours has to say so under the vanilla name). */
     @Override public net.minecraft.world.entity.AgeableMob getBreedOffspring(net.minecraft.server.level.ServerLevel l, net.minecraft.world.entity.AgeableMob other) { return null; }
 
