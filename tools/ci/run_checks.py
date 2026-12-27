@@ -233,6 +233,7 @@ def check_unused():
         corpus = "\n".join(corpus)
         for png in glob.glob(f"{base}/textures/**/*.png", recursive=True):
             rel = os.path.relpath(png, f"{base}/textures")[:-4].replace(os.sep, "/")
+            if rel.startswith("dragon/"): continue          # rare dragon skins: DragonSkins builds every name (skin, stage, frame)
             name = os.path.basename(rel)
             if rel not in corpus and name not in corpus:
                 warn("unused", f"{png}: nothing mentions it (check before deleting; code may build the name)")
