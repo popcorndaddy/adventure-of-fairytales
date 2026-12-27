@@ -34,3 +34,44 @@ the walk-through is planned.
    dead. the twilight forest bees should NOT work only in the twilight forest, but since that mod itself is so bland and
    lacking content, maybe these bees can add to it in a major way, EXAMPLE ONLY: one of the bees helps guide where the next
    needed boss location is. but the twilight forest itself needs more content anyways, we can revisit that mod alone"
+3. The 19 jobs (Cow, Pig, Chicken, Sheep, Rabbit, Turtle, Squid, Fish, Earth, Dirt, Nature, Mystical Flower, Honey, Air,
+   Fire, Deepslate, Nether, Nether Quartz, Spider; see the thread, 27 Dec 02:10): "the jobs look great". Air (Paragliders
+   updraft): "seems interesting to me im not sure how often that would be used". Concern: "slightly nervous having this many
+   bees with this many effects will become too strong for that area, but i like them i want to keep it, its just a concern
+   since they are just passive abilities." Combs: honey, wax and a 1 in 5 chance of the crop's essence ("i think they should
+   have a 1 in 5 like you said").
+4. Balance limits for every hive job, ours and the crop bees' (approved, "i like all of these limits"): no stacking (two
+   hives with the same job in one spot count as one), content bees only, and working hours only. Air Bee: items dropped near
+   its hive drift to it and fall into a hopper or chest under it, in place of the Paragliders updraft ("the air bee is much
+   better that way").
+
+## Stop 3: the garden
+1. "they should tend every farm crop out the box." (every farm mod's crops tended without datapacks)
+2. Mister: "should work as an addition, almost like a fertilizer, the bees and plants are still needed, it just helps or adds
+   bonuses."
+3. Thriving's look: "if its subtle, a bunch of glowing and particles and textures clumped together in a massive field would be
+   overhwelming and eat computers alive especially with shades."
+4. Charms: "i think more and stronger charms would be a fun idea to play with, its a good idea and needs a lot more
+   versatility with farming in general, not just bees and mystical agg"
+5. Garden Post holds up to 3 charms, one of each kind (growth, Thriving, harvest), and all seven new charm ideas (Season,
+   Orchard, Reed, Shepherd's, Herbalist's, Rich Soil, stronger Wreath and Bundle tiers): owner's answer "yes" to both (27 Dec
+   02:23). Mister: fertiliser that still needs bees (Thriving twice as long, a little faster growth). Thriving look: keep the
+   small shimmer only.
+
+## Stop 4: crossing
+- On the cultivars: "i dont like the bees being called cultivars, idk what that means, i think that they should just be bees,
+  and there are whichever ones you need for progression to the hybrid stuff, they feel confusing and it doesnt seem like a
+  straight path, they also have weird names that dont at least in my mind fit what they are made for. i imagines you would
+  just have bees, a select few will cross breed hybrid seed or whatever to make hybrid plants to make hybrid bees to make the
+  end gear, does this make sense? it shouldnt be overly confusing but there should be layers and it should feel like
+  progression that makes sense, any changes to this idea are welcome."
+1. Crossing other farm mods' crops: "i like this idea if its done right"
+2. More hybrids leading into other mods: "it wouldnt be a bad idea, but they should also need their own mystical agg plants
+   too so it blends"
+3. Uses: "whatever we do there needs to be more uses for this kind of thing, this is the start of really really high tier
+   gear and there should be more than one use for it, like other recipes from other mods and such so theres a reason to go
+   down the path. honestly this goes FAR beyond just the mystical bees mod, ALL mods should have intertwined recipes somewhere
+   and to some capacity, you need to feel like you should progress at least partly through another mod in order to explore
+   others. tale Integrated Boogaloo modpack for example." (pack-wide: pass to the main chat as its own item)
+4. Crossing chance: "5% is ok only if the other bonuses and additions can add to that slightly, you dont want something like
+   80% chance you know, but being able to have ways to increase it helps, making sure they dont stack too high"
