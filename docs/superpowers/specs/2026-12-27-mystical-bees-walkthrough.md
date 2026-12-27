@@ -138,7 +138,7 @@ the walk-through is planned.
   5 rooms though, make it to where youre forced to fight one to get them. 3) yes, i think the dragon stuff really needs more
   usage in all directions. 3) they can be an exception, staying mostly true to the base design with little horns and stuff
   to make them feel a little unique"
-- So: Fire, Ice and Lightning Drake Bees give dragon essence only; found wild only where stage 5 dragons live (you fight one
+- So: Fire, Ice and Lightning Dragon Bees give dragon essence only; found wild only where stage 5 dragons live (you fight one
   to get them) and also made in a ritual; dragon plant seeds need a dragon item; Productive Bees model with small horns
   allowed for these three. More Ice and Fire uses in every direction: stop 10.
 
@@ -153,7 +153,7 @@ the walk-through is planned.
 - So: Ancient Amber is an extra find (not a replacement) and also turns up in Alex's Caves' Primordial Caves. The Ancient
   Bee's produce builds the ritual shrine. Heirloom Seeds to be replaced (asked). Field Notes rewritten as hints and traded
   to villagers or the wandering trader for bee items (asked which). Easter eggs approved: Green Knight (Grove), Banshee
-  (Wraith), Elder Wyrm (each Drake Bee).
+  (Wraith), Elder Wyrm (each Dragon Bee).
 - Colten: "you could make it SUPER rare that a wandering trader sells bee spawn eggs, the field notes can also tell you very
   slightly and hint at the easter egg bees so people will know they are there. and yes to the rest"
 - So: Ancient Bee makes Ancient Wax, which builds the shrine core and pillars; Heirloom Seeds and Ancient Nectar cut (trim
@@ -168,7 +168,7 @@ the walk-through is planned.
   stacking. 5) i think there should be a good amount of decor blocks, not just honey and wax colored either, i think multiple
   blocks just for appeal would be nice, even if it isn't fully in theme."
 - So: tonics also brew in Storage and Industry's Mixing Vat at the Still's cost and yield. Luck tonic gets a new ingredient.
-  Every tonic is a potion with an extra effect of its own. Grove, Wraith and Drake tonics added. Hive tonic: 6 minutes, no
+  Every tonic is a potion with an extra effect of its own. Grove, Wraith and Dragon tonics added. Hive tonic: 6 minutes, no
   stacking. A large decor set, not only honey and wax colours (list proposed for approval).
 - Colten: "mossbloom should work for allies as well, not just pets. i also said that the decor doesn't need to be just this
   kind of thing, an example is in supplementaries there's a globe you can spin, a sink faucet that turns and makes noises and
@@ -246,3 +246,15 @@ the walk-through is planned.
   and i imagine you can only have one on at a time. the rest is a yes"
 - So: template found in a stage 5 dragon's hoard (one per dragon type), copied with 7 diamonds, the template and one scale of
   that dragon type; one dragon upgrade per piece. Weather bonuses approved (rain, Nether, snow, daylight outdoors, night).
+
+## Stop 10: crossovers
+### Ice and Fire
+- Colten: "1) dont call them drake bees, they are Dragon Bees. i have 4 new dragons total, and yes. 2) that works. but my 4
+  dragons are dune (desert) Astral (midnight/ space) Thorn (vines and jungle) and Umbral ( Deep dark, underground) 3) yes 4)
+  no to the fueling the forge, you should require a pet dragon. and the dragon scale charm is nice, but it would be better to
+  have something that can help you find stage 5 dragons, specifically one of that type, like fire dragon (item) helps find
+  stage 5 fire dragons and so forth."
+- So: "Dragon Bees" everywhere (never Drake). Seven types: fire, ice, lightning, dune, astral, thorn, umbral (the four new
+  dragons are Colten's, in progress). Ritual: set bee base plus that dragon's blood, dragon bone blocks on the pillars (base
+  bees for the four new types asked). Dragon plants approved. Dragon meal from dragon essence approved; no forge fuelling (a pet
+  dragon stays required). New: a finder item per dragon type that leads you to a stage 5 dragon of that type (design asked).
