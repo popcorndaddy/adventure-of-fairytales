@@ -105,3 +105,14 @@ the walk-through is planned.
   change through a ritual instead of a place (details asked). Grove Bee (Verdant) and Wraith Bee (Soulforged) approved as
   names. Storm-fed field loses the hybrid bonus. Ghost Comb any night, more on full moons. Silent grove allows nearby hives
   that are muffled (details asked).
+- Follow-up answers: "1)they are technically 5 separate rituals already, one nice multi block with really cool animations
+  and  stuff like pastel will do wonderful! this should be a visual thing and take a few seconds, each one should feel unique
+  in its own way even with the same base structure, spit ideas if you have any 2) if it make sense yes, and maybe some other
+  type of ingredients  or essence from mystical agg. since they are the start of the hardest armor in the game they should
+  require a medium level essence. and scale from their once you get further into the armor crafting and such. question. how
+  are the ingots and armors even made currently? 3)yes, if each one has a rare home as well. 4) b 5) yes, as long as it doesnt
+  anger the bees or interfere with any other type of item or progression or something in any way"
+- So: one shrine multiblock, five rituals, each a few seconds with its own animation (Pastel-like). Rituals take a
+  medium Mystical Agriculture essence, scaling up later; other-mod items where they make sense. Every set bee gets a rare wild
+  home. Ember Bee job: hive guard (sets hostile mobs near its hive on fire, never players or pets). Muffled hives allowed near a
+  silent grove, without angering bees or blocking anything (Productive Bees' expansion box sits on top of a hive).
