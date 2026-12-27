@@ -7,12 +7,12 @@ package com.aof.mysticalbees.still;
 public final class TonicRules {
     public enum Tonic {
         GROWTH("growth", "mysticalagriculture:inferium_essence", 0x7CC243, true, 0),
-        HIVE("hive", "mysticalbees:honeybloom_essence", 0xF5B02E, true, 0),
+        HIVE("hive", "mysticalagriculture:honeybloom_essence", 0xF5B02E, true, 0),
         CALM("calm", "mysticalbees:moon_pollen", 0xC9D6FF, true, 0),
         STORM("storm", "mysticalbees:storm_essence", 0x5FCBFF, false, 180),
         EMBER("ember", "mysticalbees:ember_essence", 0xE8642C, false, 180),
         FROST("frost", "mysticalbees:frost_essence", 0x9FE3F5, false, 180),
-        VERDANT("verdant", "mysticalbees:mossbloom_essence", 0x5DA132, false, 60),
+        VERDANT("verdant", "mysticalagriculture:mossbloom_essence", 0x5DA132, false, 60),
         ECHO("echo", "mysticalbees:echo_pollen", 0x2A6F78, false, 180),
         ANCIENT("ancient", "mysticalbees:ancient_nectar", 0xD9A441, false, 300),
         MANA("mana", "irons_spellbooks:arcane_essence", 0x8F6BFF, false, 0);

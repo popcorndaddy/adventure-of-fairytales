@@ -1,6 +1,6 @@
 # Mystical Bees phase 7, The rest: scope proposal (23 Dec 2026)
 
-> **Status (23 Dec 2026):** APPROVED (owner: "yes please split it up if its easier"). The Grand Apiary is kept as the collection goal, and it houses every bee, not only ours (owner: "you can make it one multiblock that houses ALL bees, not just ours"). Set names are confirmed when each set's batch starts.
+> **Status (23 Dec 2026):** APPROVED (owner: "yes please split it up if its easier"). The Grand Apiary was later cut (owner, 27 Dec; see "7e in detail"). Set names are confirmed when each set's batch starts.
 
 Owner, 23 Dec: "Start phase 7". Bible section 28, phase 7: "the remaining sets, the Nectar Still, the Grand Apiary,
 integrations, the questbook chapter". Each remaining set is as big as phase 5 was, so phase 7 is split into batches,
@@ -23,7 +23,7 @@ each scoped in detail (with previews) when it starts, built and handed to Main o
    designed fresh in its own scope, as creative as Soulforged (owner, 22 Dec: "so should each set").
 3. **7c, Frost set** (control and defence): Chill.
 4. **7d, Verdant set** (support and sustain): Bloom.
-5. **7e, Grand Apiary and the questbook finish.**
+5. **7e, the questbook finish** (the Grand Apiary was cut on 27 Dec).
 
 ## Names to confirm
 
@@ -183,45 +183,15 @@ guard and gems; a hooked crescent sickle); the ingot is plain metal with a gold 
 spaced branches, a vine winding down the handle and a cup-shaped blossom. Shield from the Bulwark with a leaf emblem.
 The daggers' dual swing follows the animation directive with a preview, like the greataxe.
 
-## 7e in detail (proposed 27 Dec)
+## 7e in detail (27 Dec)
 
-Owner, 23 Dec: the Grand Apiary is kept as the collection goal, "one multiblock that houses ALL bees, not just ours".
-Owner, 26 Dec: "Start planning". The aim: the one place in the pack that rewards finding many different bees, rather than
-another way to hold more of the same bee.
+**The Grand Apiary is cut** (owner, 27 Dec, after seeing the previews: "cut it, i dont think many people are going to pursue
+something like this, they are there to play the game and beat it, explore and learn along the way but also beat it, so
+something like this feels pointless"). Nothing of it was installed; its code and art were deleted. Crowned Essence, Royal
+Jelly, the Crowned Hive upgrade and the Crown of the Hive went with it.
 
-### The Grand Apiary
-- **The build:** a real multiblock (owner rule: hold the core to see the outline, the outline stays until every block is in,
-  the core never places blocks; shown with the Field Guide's 3D hologram). About 7 wide, 7 deep and 6 high: a floor of
-  honeycomb blocks, 12 **Brood Cells** in a ring (our own block: a wax-and-glass chamber), wax pillars, a glass dome, and the
-  **Queen's Throne** in the middle as the core.
-- **Housing:** right-click a Brood Cell with any bee in a Productive Bees bee cage, or a vanilla bee, to move it in. Any
-  species works: ours, Productive Bees' and vanilla. The bee lives in the cell and is drawn flying a small loop inside it,
-  with Productive Bees' own model and look (owner rule). It works like a hive bee that never has to leave: it makes its
-  normal combs at hive speed, and a hopper under the cell takes them out. Its genes and traits are kept.
-- **The Royal Ledger:** the Throne records every species that has ever lived in the Apiary. Right-click it for a short line
-  ("31 species recorded, 12 housed now"); the Field Guide gets a page listing which of ours you still haven't housed.
-- **Crowned Essence:** made only by variety. While at least 8 different species are housed and content, the Throne makes
-  Crowned Essence; more different species make it faster (12 different species is the full rate, about one every 10 minutes).
-  Twelve of the same bee make none.
-- **Milestones** on the Ledger: 25 species recorded gives a Royal Jelly; every one of Mystical Bees' own species (Thor,
-  Jack Frost and the other rare ones don't count, they're easter eggs) gives the Crown of the Hive trophy block and the
-  chapter's last quest.
-
-### What Crowned Essence is for
-- **Royal Jelly** (Crowned Essence and honey on the Hive Altar): feed it to a bee to raise all its Productive Bees genes
-  (productivity, endurance, temper, behaviour, weather tolerance) to the best. It saves hours of gene work, once you've
-  earned it.
-- **Crowned Hive upgrade** (Crowned Essence, a Productive Bees productivity upgrade and Royal Resin): a hive upgrade that
-  doubles combs and keeps the hive's bees content whatever the climate.
-- **Crown of the Hive**: a trophy block for finishing the collection, with bees circling it.
-
-### The questbook finish
-- New quests in "Storm and Pollen" for everything since the chapter was last done: the Nectar Still and its tonics, the
-  Emberforged, Frostforged and Verdantforged sets and their weapons, and the Grand Apiary (build it, house 8 species,
-  first Crowned Essence, Royal Jelly, the Crown of the Hive).
+### The questbook finish (what 7e is now)
+- New quests in "Storm and Pollen" for everything since the chapter was last done: the Nectar Still and its tonics, and the
+  Emberforged, Frostforged and Verdantforged sets and their weapons.
 - Every existing quest checked against the mod as it is now, so none points to an item or step that changed; every
   existing quest id kept.
-
-### Art and animation
-- Brood Cell, Queen's Throne and Crown of the Hive: block art with full detail (owner rules), previewed and approved first;
-  the housed bees' loop and the Throne's glow follow the animation directive, previewed before install.
