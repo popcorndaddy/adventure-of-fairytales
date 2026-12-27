@@ -200,3 +200,5 @@ the walk-through is planned.
   efficient) to be detailed. Timing stays late. Look: wood and stone with small wax touches, shaped after Pastel's altars and
   studied like the Storage and Industry structure reference sheet (refsheet.py renders vanilla structures to study); preview
   first.
+- Colten: "for the recipes you also dont need to use the whole crafting grid, if it doesnt make sense to. DONT" (same rule as
+  Dec 22: shape each recipe like its item; leave slots empty where they don't make sense).
