@@ -75,6 +75,9 @@ Colten asked Main to do his whole list except "finish Mystical Bees", one by one
   2 s, as previewed; the other six loop slowly, 12-16 s ("as long as these animations arent so fast").
   Model extras concepts (`tools/dragon_art/new_extras.py`, previews by `extras_preview.py`, textures painted at 4x
   their layout size): Dune neck sail and flat snout horn; Astral glowing crystal points on horns and spine; Thorn
-  leaf frills and mossy curved thorns; Umbral long ragged ash-grey horns and torn wing edges. Sent for approval.
+  leaf frills and mossy curved thorns; Umbral long ragged ash-grey horns and torn wing edges. Approved 23:00.
+  Forge, dragonsteel and drop concepts (`tools/dragon_art/forge_concepts.py`): Ice and Fire's own textures
+  recoloured by brightness. Astral and Umbral palettes moved away from Ice and Fire's lightning (purple) and ice
+  (cyan) forges so nothing can be mixed up. Sent for approval.
 - Still to do from the list: dragon skins and model extras, art redo of every Industry and bee block, quests,
   welcome screen, class screen and Tome of Rebirth, Adventure Book, then release 1.30.0.
