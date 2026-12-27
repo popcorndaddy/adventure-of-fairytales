@@ -242,3 +242,7 @@ the walk-through is planned.
   Template: explained vanilla (found in structures, copied with 7 diamonds and the matching block); proposal asked.
 - Colten: "the bars also need to be a little thinner, not much but they take up some space." Today (client/MeterHud) the bar
   is 4 px wide with a 2 px fill; planned 3 px wide with a 1 px fill, height unchanged.
+- Colten: "instead of a block of the dragons scales, how about just a single scale from that dragon type. a block is expensive
+  and i imagine you can only have one on at a time. the rest is a yes"
+- So: template found in a stage 5 dragon's hoard (one per dragon type), copied with 7 diamonds, the template and one scale of
+  that dragon type; one dragon upgrade per piece. Weather bonuses approved (rain, Nether, snow, daylight outdoors, night).
