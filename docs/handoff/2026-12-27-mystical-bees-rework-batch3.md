@@ -29,6 +29,5 @@
   end, calm screen at both ends, shake peaks at the change); every other bench test passes.
 
 ## Still open
-- The shrine recipes (my proposal, waiting for the owner): core, pillar, crystal, honey bowl, flagstone and slab in
-  `data/mysticalbees/recipes/shrine/`.
+- (The shrine recipes in `data/mysticalbees/recipes/shrine/` were approved by the owner on 27 Dec: "Keep them".)
 - Batches 4 to 10 of the rework plan; the Field Guide and quests still mention cut items (batch 10).
