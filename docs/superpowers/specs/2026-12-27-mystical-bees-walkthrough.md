@@ -229,3 +229,8 @@ the walk-through is planned.
   in the pack (compare every armour in the pack before setting numbers). Each armour piece crafted around an Ice and Fire
   dragonscale piece with our ingots; dragon bone handles on some weapons; a dragonsteel smithing upgrade. Gauges: kills fill
   them, they never drain over time and weather does not matter (details asked).
+- Colten: "1) im in the process of making a new dragon type called "thorn" we will use his for the verdant and the "umbral" for
+  the soul they fit well, when that is done we can use those 2) would it not be 8? since a 3x3 is 9, so the armor in the
+  middle surrounded by ingots makes our set. thats what i wanted 3)" (message ended there)
+- So: Verdant uses the Thorn dragon and Soul the Umbral dragon (both in progress); Storm lightning, Ember fire, Frost ice.
+  Every piece: its dragonscale piece in the centre, ringed by 8 ingots (32 ingots a set).
