@@ -261,3 +261,11 @@ the walk-through is planned.
 - Approved ("perfect"): ritual bases Fire Ember, Ice Frost, Lightning Thunder, Dune Ancient, Astral Moon, Thorn Grove, Umbral
   Echo. Seeker Bee: crafted from that dragon type's essence, thrown like an Eye of Ender, flies a short way toward the nearest
   stage 5 dragon of that type with a trail of its colour, sometimes breaks.
+
+### Magic mods
+- Colten: "1) the royal command is super situational, but the other three are cool. 2) this is fine, its makes ars have more
+  usage, it feels like a background mod currently. 3) this is fine. 4) i like this idea, makes it to where the mod is needed
+  for forbidden and arcanus 5) i dont know what you mean by this, please explain"
+- So: Iron's Spells gets Honey Trap, Pollen Burst and Stinger Volley (Royal Command cut). Thriving crops count double for Ars
+  Nouveau's crop source block. Hexerei: our waxes in its candles, bees tend its herbs. Forbidden and Arcanus: Ectoplasm and
+  Soul Wax feed the Hephaestus Forge's souls; Golden Orchids are a Moon Bee flower. Enchantability explained (asked).
