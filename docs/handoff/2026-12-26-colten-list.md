@@ -157,3 +157,22 @@ Built on a per-type table (`DragonKind`) so Astral, Thorn and Umbral reuse it; p
   Ice and Fire's own types). Reproduced and fixed on the bench with Spartan Fire, Spartan Weaponry and Spartan Toolkit
   added (set `sp`); forge test passes there. Reinstalled as aof_buddies-1.33.0-dunetest2.jar (hash 3db1089b...).
   Lesson: test new Ice and Fire mixins with Ice and Fire add-ons in the bench, not Ice and Fire alone.
+
+## 27 Dec 14:50, all four new dragon types built (commit 76e3ba25), installed as aof_buddies-1.33.0-dragontest.jar
+- Astral (lightning body), Thorn and Umbral (ice body) added with the same full set as Dune, on a shared
+  `EntityNewDragon` (adapted from Ice and Fire's three dragon classes) and `DragonBreath` (one per type, Ice and Fire's
+  breath rules). Eyes and rider seat follow the borrowed body (`IafNewDragonEyesMixin`, `IafNewDragonRiderMixin`).
+- Astral and Umbral wake at night (as Ice and Fire's lightning dragons do). Hatching: Astral under open night sky;
+  Thorn on soil with leaves within 8 blocks above; Umbral in complete darkness. Roosts: Astral on peaks (half as often),
+  Thorn in jungles and dark forests; Umbral in Ice and Fire-style caves underground (a third as often as one of its cave
+  types). Config `newDragons.umbralSnuffsLights` (default on).
+- Colten's 14:09 notes fixed: no horn (a comment had swallowed the line reading extras texture sizes, so every textured
+  extra, including Ice and Fire dragons' new horns, was skipped; hatchlings at stage 1 still have no nose horn by
+  design); eggs keep warming once started, through rain and night; eggs rock while warming like Ice and Fire's.
+  14:36: Constellation and Eclipse loop over 8 s.
+- TESTED on the server with Spartan Fire: all four summon; equal breath damage; effects (Dune slowness and Sand-Blind,
+  Astral Glowing, Thorn slowness and poison, Umbral Darkness and Wither); Umbral breath put a torch out; the three new
+  forges each made their ingot; eggs of all three hatch where they should and not beside; a started Dune egg kept
+  counting through night and rain (200, 521, 721); roosts and caves place, wild ones named. NOT seen in game: every
+  look (bodies, extras, skins, items, forge screens, eggs, skulls), weapons, crystals, breeding, JEI.
+- Before release: remove `/aof_dragontest`.
