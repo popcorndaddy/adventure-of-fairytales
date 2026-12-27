@@ -176,3 +176,6 @@ the walk-through is planned.
   the world around it and are fun"
 - So: Mossbloom heals nearby allies (other players and tamed pets). Decor also gets working, interactive pieces like
   Supplementaries' globe and faucet (list proposed).
+- Working decor approved: "all but 10 and 11" = Honey Tap, Bee Smoker, Observation Hive, Honey Pot, Candle Rack, Mead Keg,
+  Hand Honey Spinner, Comb Wind Chime, Bee Weathervane. Cut: Pressed Flower Frame, Straw Skep (also off the block list).
+  Building-block families (beeswax, coloured wax, hive stone, comb panels, glass, lights) kept, no objection raised.
