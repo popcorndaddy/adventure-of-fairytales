@@ -154,3 +154,9 @@ the walk-through is planned.
   Bee's produce builds the ritual shrine. Heirloom Seeds to be replaced (asked). Field Notes rewritten as hints and traded
   to villagers or the wandering trader for bee items (asked which). Easter eggs approved: Green Knight (Grove), Banshee
   (Wraith), Elder Wyrm (each Drake Bee).
+- Colten: "you could make it SUPER rare that a wandering trader sells bee spawn eggs, the field notes can also tell you very
+  slightly and hint at the easter egg bees so people will know they are there. and yes to the rest"
+- So: Ancient Bee makes Ancient Wax, which builds the shrine core and pillars; Heirloom Seeds and Ancient Nectar cut (trim
+  templates and Sniffer Egg dropped from its produce). Field Notes trade to Beekeeper villagers for bee items and to the
+  wandering trader, who very rarely sells a bee spawn egg (wild bees only; no set, bred or look-alike bees). Notes hint at
+  the easter egg bees.
