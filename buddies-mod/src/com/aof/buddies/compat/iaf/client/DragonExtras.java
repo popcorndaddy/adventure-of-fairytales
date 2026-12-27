@@ -38,7 +38,7 @@ import java.util.Map;
  * ice: crystals along the spine that grow with age), a glowing throat while fire and lightning dragons breathe, and
  * lightning dragons' sparks between the horns and along the spine. The same JSON drives tools/dragon_art previews.
  */
-final class DragonExtras {
+public final class DragonExtras {
     record Part(String parent, String name, float[] dims, float[] pos, float[] offset, float[] rot, float[] uv, String tex, float[] scale, boolean grows, int minStage) {}
     record Spec(List<Part> parts, Map<String, ResourceLocation> textures, Map<String, float[]> sizes) {}
     private static final Map<String, Spec> SPECS = new HashMap<>();
@@ -80,11 +80,17 @@ final class DragonExtras {
         } catch (Exception e) { return null; }
     }
     /** Applies a bone's whole chain of transforms, root first, so what's drawn next moves with that bone. */
-    static boolean toBone(PoseStack ps, TabulaModel m, String name) {
+    static boolean toBone(PoseStack ps, TabulaModel m, String name) { return toBone(ps, m, name, null); }
+    /** As above, but starting at the part named root (included) instead of the model's root. */
+    static boolean toBone(PoseStack ps, TabulaModel m, String name, String root) {
         AdvancedModelBox b = m.getCube(name);
         if (b == null) return false;
         List<AdvancedModelBox> chain = new ArrayList<>();
-        for (AdvancedModelBox x = b; x != null; x = parentOf(x)) chain.add(0, x);
+        for (AdvancedModelBox x = b; x != null; x = parentOf(x)) {
+            chain.add(0, x);
+            if (root != null && root.equals(x.boxName)) break;
+        }
+        if (root != null && !root.equals(chain.get(0).boxName)) return false;
         for (AdvancedModelBox x : chain) x.translateAndRotate(ps);
         return true;
     }
@@ -92,13 +98,23 @@ final class DragonExtras {
     // ---- extra parts ----
     static void parts(EntityDragonBase d, TabulaModel m, PoseStack ps, MultiBufferSource buf, int light, ResourceLocation dragonTex) {
         String f = folder(d);
-        if (f == null) return;
-        Spec s = spec(f);
+        if (f != null) draw(spec(f), m, ps, buf, light, dragonTex, d.getDragonStage(), null);
+    }
+
+    /** Called from IafSkullRenderMixin. */
+    public static void skullHook(String folder, TabulaModel m, PoseStack ps, MultiBufferSource buf, int light, int stage) { skull(folder, m, ps, buf, light, stage); }
+
+    /** A placed skull (Ice and Fire's RenderDragonSkull draws the model's Head): our head extras, in bone. */
+    static void skull(String folder, TabulaModel m, PoseStack ps, MultiBufferSource buf, int light, int stage) {
+        draw(spec(folder + "_skull"), m, ps, buf, light, null, stage, "Head");
+    }
+
+    private static void draw(Spec s, TabulaModel m, PoseStack ps, MultiBufferSource buf, int light, ResourceLocation dragonTex, int dragonStage, String root) {
         if (s.parts().isEmpty()) return;
         Map<String, Part> ours = new HashMap<>();
         for (Part p : s.parts()) ours.put(p.name(), p);
-        int stage = Math.max(1, Math.min(5, d.getDragonStage()));
-        float growth = switch (Math.max(1, Math.min(5, d.getDragonStage()))) { case 1 -> 0; case 2 -> .45f; case 3 -> .7f; case 4 -> .9f; default -> 1; };
+        int stage = Math.max(1, Math.min(5, dragonStage));
+        float growth = switch (stage) { case 1 -> 0; case 2 -> .45f; case 3 -> .7f; case 4 -> .9f; default -> 1; };
         for (Part p : s.parts()) {
             if (p.grows() && growth <= 0) continue;
             boolean below = false;
@@ -108,7 +124,7 @@ final class DragonExtras {
             Part x = p;
             while (x != null) { chain.add(0, x); x = ours.get(x.parent()); }
             ps.pushPose();
-            if (!toBone(ps, m, chain.get(0).parent())) { ps.popPose(); continue; }
+            if (!toBone(ps, m, chain.get(0).parent(), root)) { ps.popPose(); continue; }
             for (Part c : chain) {
                 ps.translate(c.pos()[0] / 16f, c.pos()[1] / 16f, c.pos()[2] / 16f);
                 ps.mulPose(Axis.ZP.rotationDegrees(c.rot()[2])); ps.mulPose(Axis.YP.rotationDegrees(c.rot()[1])); ps.mulPose(Axis.XP.rotationDegrees(c.rot()[0]));
@@ -119,7 +135,7 @@ final class DragonExtras {
             ResourceLocation tex = "horn".equals(p.tex()) ? horn(s, dragonTex) : own ? s.textures().get(p.tex()) : dragonTex;
             float[] size = own ? s.sizes().get(p.tex()) : new float[]{256, 128};
             if (tex != null && size != null && p.dims()[0] * p.dims()[1] * p.dims()[2] > 0) {   // zero-size parts only carry a transform
-                boolean clear = own && !"horn".equals(p.tex());                         // crystals are see-through; horns are solid
+                boolean clear = "crystal".equals(p.tex());                                // only crystals are see-through; horn, bone and the rest are solid
                 VertexConsumer vc = buf.getBuffer(clear ? RenderType.entityTranslucent(tex) : RenderType.entityCutoutNoCull(tex));
                 box(ps, vc, p, size[0], size[1], light, clear ? .92f : 1);
             }

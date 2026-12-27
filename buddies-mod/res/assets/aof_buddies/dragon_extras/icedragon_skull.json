@@ -1,0 +1,107 @@
+{
+ "_about": "Ice and Fire's ice dragon skull with our head extras in bone (tools/dragon_art/iaf_skulls.py).",
+ "parts": [
+  {
+   "parent": "HeadFront",
+   "name": "iceSnout",
+   "dims": [
+    0,
+    0,
+    0
+   ],
+   "pos": [
+    0.0,
+    -0.9,
+    -5.6
+   ],
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    41.7,
+    0,
+    0
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "tex": "bone"
+  },
+  {
+   "parent": "iceSnout",
+   "name": "iceSnout2",
+   "dims": [
+    0,
+    0,
+    0
+   ],
+   "pos": [
+    0.0,
+    0.8,
+    2.5
+   ],
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    -18.3,
+    0,
+    0
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "tex": "bone"
+  },
+  {
+   "parent": "iceSnout2",
+   "name": "iceSnout3",
+   "dims": [
+    1,
+    1,
+    2
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    1.8
+   ],
+   "offset": [
+    -0.5,
+    -0.8,
+    0.0
+   ],
+   "rot": [
+    -24,
+    0,
+    0
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "tex": "bone",
+   "scale": [
+    0.75,
+    0.75,
+    1
+   ],
+   "minStage": 4
+  }
+ ],
+ "textures": {
+  "bone": {
+   "path": "aof_buddies:textures/dragon/extras/skull/icedragon.png",
+   "size": [
+    64,
+    64
+   ]
+  }
+ }
+}

@@ -88,6 +88,10 @@ Colten asked Main to do his whole list except "finish Mystical Bees", one by one
   (`tools/dragon_art/skulls.py`); icons are Ice and Fire's skull icon with hand-placed pixels from its own palette
   (`skull_icons.py`). Fixed on the way: Astral crystals on the shortest horns floated; Dune's snout horn now
   juts forward like a spade (living dragon too). Sent for approval. 23:18: Colten didn't like the spade; Dune's nose
-  horn is now a thin horn rising from the snout tip and curling back toward the eyes (dragon, skull and icon).
+  horn is now a thin horn rising from the snout tip and curling back toward the eyes (dragon, skull and icon);
+  23:40 its icon horn moved to the end of the face, above the mouth. Concepts approved (23:19 "YES").
+  Ice and Fire's own placed skulls now show our horn extras in bone: `dragon_extras/<type>_skull.json` and
+  `textures/dragon/extras/skull/` (made by `tools/dragon_art/iaf_skulls.py`), drawn by `IafSkullRenderMixin`
+  (client) right after Ice and Fire draws the skull's Head. Builds and the server starts; not yet seen in game.
 - Still to do from the list: dragon skins and model extras, art redo of every Industry and bee block, quests,
   welcome screen, class screen and Tome of Rebirth, Adventure Book, then release 1.30.0.
