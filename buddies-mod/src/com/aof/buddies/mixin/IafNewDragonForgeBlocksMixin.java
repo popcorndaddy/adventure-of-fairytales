@@ -22,6 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class IafNewDragonForgeBlocksMixin {
     @Inject(method = "setState", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private static void aof$swap(int dragonType, boolean active, Level level, BlockPos pos, CallbackInfo ci) {
+        if (dragonType < 10) return;
         DragonKind k = DragonKind.byCode(dragonType);
         if (k == null) return;
         BlockEntity be = level.getBlockEntity(pos);

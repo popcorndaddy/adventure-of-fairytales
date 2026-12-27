@@ -13,11 +13,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class IafNewDragonTypeMixin {
     @Inject(method = "getIntFromType", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private void aof$int(CallbackInfoReturnable<Integer> cir) {
+        String n = ((DragonType) (Object) this).getName();
+        if ("fire".equals(n) || "ice".equals(n) || "lightning".equals(n)) return;   // Ice and Fire's own: never touch our classes
         DragonKind k = DragonKind.byType((DragonType) (Object) this);
         if (k != null) cir.setReturnValue(k.code);
     }
     @Inject(method = "getNameFromInt", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private static void aof$name(int type, CallbackInfoReturnable<String> cir) {
+        if (type < 10) return;                     // Ice and Fire's own numbers (called while its registries are built)
         DragonKind k = DragonKind.byCode(type);
         if (k != null) cir.setReturnValue(k.id);
     }

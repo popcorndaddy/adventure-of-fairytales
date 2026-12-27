@@ -17,6 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class IafNewDragonInputMixin {
     private DragonKind aof$kind() {
         Block b = ((net.minecraft.world.level.block.entity.BlockEntity) (Object) this).getBlockState().getBlock();
+        if (!(b instanceof DragonItems.ForgeInput)) return null;
         for (DragonKind k : DragonKind.ALL) { DragonItems.Set s = DragonItems.of(k); if (s != null && b == s.input.get()) return k; }
         return null;
     }

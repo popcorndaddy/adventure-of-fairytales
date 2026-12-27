@@ -21,6 +21,7 @@ public abstract class IafNewDragonForgeMixin {
     @Shadow public int fireType;
 
     private static DragonKind aof$kind(Block b) {
+        if (!(b instanceof DragonItems.ForgeCore)) return null;
         for (DragonKind k : DragonKind.ALL) {
             DragonItems.Set s = DragonItems.of(k);
             if (s != null && (b == s.core.get() || b == s.coreOff.get())) return k;
@@ -41,22 +42,25 @@ public abstract class IafNewDragonForgeMixin {
     }
     @Inject(method = "getBrick", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private void aof$brick(CallbackInfoReturnable<Block> cir) {
+        if (fireType < 10) return;
         DragonKind k = DragonKind.byCode(fireType);
         if (k != null) cir.setReturnValue(DragonItems.of(k).bricks.get());
     }
     @Inject(method = "getGrillBlock", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private void aof$grill(CallbackInfoReturnable<Block> cir) {
+        if (fireType < 10) return;
         DragonKind k = DragonKind.byCode(fireType);
         if (k != null) cir.setReturnValue(DragonItems.of(k).bricks.get());
     }
     @Inject(method = "grillMatches", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private void aof$grillMatches(Block block, CallbackInfoReturnable<Boolean> cir) {
+        if (fireType < 10) return;
         DragonKind k = DragonKind.byCode(fireType);
         if (k != null) cir.setReturnValue(block == DragonItems.of(k).bricks.get());
     }
     /** What an item with no recipe turns into: ash, as in Ice and Fire's fire and lightning forges. */
     @Inject(method = "getDefaultOutput", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private void aof$ash(CallbackInfoReturnable<Block> cir) {
-        if (DragonKind.byCode(fireType) != null) cir.setReturnValue(IafBlockRegistry.ASH.get());
+        if (fireType >= 10 && DragonKind.byCode(fireType) != null) cir.setReturnValue(IafBlockRegistry.ASH.get());
     }
 }

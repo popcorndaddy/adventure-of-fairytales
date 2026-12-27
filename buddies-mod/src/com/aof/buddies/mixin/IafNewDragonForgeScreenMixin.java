@@ -17,6 +17,7 @@ public abstract class IafNewDragonForgeScreenMixin {
     // renderBg (m_7286_) draws the panel and the progress bar with GuiGraphics.blit (m_280218_)
     @ModifyArg(method = "m_7286_", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;m_280218_(Lnet/minecraft/resources/ResourceLocation;IIIIII)V"), index = 0, remap = false, require = 0)
     private ResourceLocation aof$texture(ResourceLocation tex) {
+        if (dragonType < 10) return tex;
         DragonKind k = DragonKind.byCode(dragonType);
         return k == null ? tex : new ResourceLocation("iceandfire", "textures/gui/dragonforge_" + k.id + ".png");
     }

@@ -8,6 +8,8 @@ import java.util.List;
 /**
  * One of our dragon types and everything that goes with it, the way Ice and Fire sets up each of its own: colours,
  * the Ice and Fire body it is built on, how its eggs hatch, what its weapons do. Registration loops over {@link #ALL}.
+ * This class must stay free of our registrations: Ice and Fire can reach it (through the type-number mixins) while
+ * its own registries are still being built, before our mod has started (owner's crash, 27 Dec, with Spartan Fire).
  * Number codes start at 10 so they never meet Ice and Fire's 0 (fire), 1 (ice) and 2 (lightning).
  */
 public final class DragonKind {
@@ -28,7 +30,7 @@ public final class DragonKind {
         this.chatColour = chat; this.eggColour1 = egg1; this.eggColour2 = egg2;
     }
 
-    public static final DragonKind DUNE = new DragonKind("dune", 10, NewDragons.DUNE, Body.FIRE,
+    public static final DragonKind DUNE = new DragonKind("dune", 10, new DragonType("dune"), Body.FIRE,
             List.of("sandstone", "red_sand", "saffron", "ashen"), 0xD8B070, 0xD8C08A, 0x8E6A3A);
     public static final List<DragonKind> ALL = List.of(DUNE);
 

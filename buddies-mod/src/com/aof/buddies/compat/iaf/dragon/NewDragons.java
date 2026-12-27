@@ -42,7 +42,7 @@ import java.util.function.Supplier;
  */
 public final class NewDragons {
     /** Its own type, so none of Ice and Fire's fire, ice or lightning checks apply to it (see docs/dragons/iaf-type-audit.md). */
-    public static final DragonType DUNE = new DragonType("dune");
+    public static final DragonType DUNE = DragonKind.DUNE.type;
 
     /** Registered under Ice and Fire's name (owner, 27 Dec: Jade and JEI should say Ice and Fire, like its own dragons).
      *  Forge logs one "alternative prefix" warning per registry for this; that's expected. */
@@ -64,8 +64,10 @@ public final class NewDragons {
             () -> EntityType.Builder.<EntityNewDragonEgg>of(EntityNewDragonEgg::new, MobCategory.MISC).sized(.45f, .55f).fireImmune().build(NS + ":new_dragon_egg"));
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> DUNE_ROOST = FEATURES.register("dune_dragon_roost", () -> new WorldGenDuneDragonRoosts(NoneFeatureConfiguration.CODEC));
 
-    private static final Map<DragonKind, Supplier<? extends EntityType<? extends EntityDragonBase>>> ENTITY = Map.of(DragonKind.DUNE, DUNE_DRAGON);
-    public static EntityType<? extends EntityDragonBase> entity(DragonKind k) { return ENTITY.get(k).get(); }
+    public static EntityType<? extends EntityDragonBase> entity(DragonKind k) {
+        if (k == DragonKind.DUNE) return DUNE_DRAGON.get();
+        throw new IllegalArgumentException("no dragon registered for " + k.id);
+    }
     private static final List<RegistryObject<Item>> TAB = new java.util.ArrayList<>();
     private static final Map<DragonKind, List<Runnable>> REPAIR = new HashMap<>();
 

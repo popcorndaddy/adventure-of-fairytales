@@ -14,7 +14,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class IafNewDragonSkullMixin {
     @Inject(method = "getDragonSkullItem", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
     private void aof$item(CallbackInfoReturnable<Item> cir) {
-        DragonKind k = DragonKind.byCode(((EntityDragonSkull) (Object) this).getDragonType());
+        int type = ((EntityDragonSkull) (Object) this).getDragonType();
+        if (type < 10) return;
+        DragonKind k = DragonKind.byCode(type);
         if (k != null) cir.setReturnValue(DragonItems.of(k).skull.get());
     }
 }
