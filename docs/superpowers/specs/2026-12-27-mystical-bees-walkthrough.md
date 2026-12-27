@@ -322,3 +322,9 @@ the walk-through is planned.
   Crystals, Pollen Puffs, Honey Cocoons (loot), the Sempiternal Sanctum's Essence Arena (Essence of Knowledge, Life,
   Continuity and others), Beehemoths, the Stinger Spear, Buzzing Briefcase and the bee armour. Sources: modrinth.com changelog
   for the-bumblezone 1.20.1 and the pack config.
+- Colten: "1) this is fine 2) yes 3)yes 4)yes 5) no 6)no 7) sure"
+- So: Bumblezone brood blocks sometimes hatch our and Productive Bees' wild bees (common about 1 in 20 hatches, rare 1 in
+  200, super-rare 1 in 2,000; bred bees never). Productive Bees' and our comb blocks appear in its walls like ore. Royal Jelly
+  goes on the shrine for set rituals. The Bee Queen also takes our combs and sometimes offers Ancient Amber, Field Notes or a
+  caged rare bee. An Essence from the Sempiternal Sanctum is part of the Awakened Hive Altar cost. No Pollen Puff visits, no
+  Bumblezone-only bees.
