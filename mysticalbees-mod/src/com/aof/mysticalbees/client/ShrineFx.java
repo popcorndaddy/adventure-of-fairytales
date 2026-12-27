@@ -114,7 +114,7 @@ public final class ShrineFx {
             if (c.count(0.2 + 0.4 * c.e(0, 20)) > 0) c.add(ParticleTypes.SMALL_FLAME, c.jitter(c.crystal(i), 0.3), 0, 0.01, 0);
         if (t >= 20 && t < 76) {                                                  // embers lift and spiral inward and up into a ring
             double turn = t * 0.12 + 0.35 * t * c.e(20, 76), radius = 4.2 - 3.0 * c.e(20, 72), up = 1.2 + 1.4 * c.e(20, 60);
-            int n = c.count(3 + 5 * c.e(20, 70));
+            int n = c.count(6 + 8 * c.e(20, 70));
             for (int k = 0; k < n; k++) {
                 double a = turn + k * (Math.PI * 2 / Math.max(1, n)) + c.rnd().nextDouble() * 0.3;
                 c.add(k % 3 == 0 ? ParticleTypes.SMALL_FLAME : ParticleTypes.FLAME,
@@ -180,8 +180,8 @@ public final class ShrineFx {
         if (t >= 16 && t < 64) for (int i = 0; i < 4; i++) {                      // roots creep along the ground to the core
             double reach = c.e(16, 60);
             Vec3 foot = c.pillarFoot(i), tip = foot.lerp(new Vec3(core.x, c.floor(), core.z), reach);
-            for (int k = c.count(1.4); k > 0; k--) c.add(dirt, c.jitter(tip, 0.3).add(0, 0.05, 0), 0, 0.02, 0);
-            if (c.count(0.6) > 0) c.add(moss, c.jitter(foot.lerp(tip, c.rnd().nextDouble()), 0.2), 0, 0, 0);
+            for (int k = c.count(2.5); k > 0; k--) c.add(dirt, c.jitter(tip, 0.3).add(0, 0.05, 0), 0, 0.04, 0);   // the root's tip pushing up soil
+            for (int k = c.count(1.5); k > 0; k--) c.add(moss, c.jitter(foot.lerp(tip, c.rnd().nextDouble()), 0.15).add(0, 0.05, 0), 0, 0, 0);   // its track
         }
         if (t >= 40 && t < 76) for (int k = c.count(1 + 2 * c.e(40, 70)); k > 0; k--) {   // moss and soil spread over the plinth
             double a = c.rnd().nextDouble() * Math.PI * 2, r = 0.5 + 0.5 * c.rnd().nextDouble();
@@ -193,7 +193,13 @@ public final class ShrineFx {
             ParticleOptions p = k % 4 == 0 ? new BlockParticleOption(ParticleTypes.BLOCK, Blocks.OAK_LEAVES.defaultBlockState()) : k % 2 == 0 ? soil : dirt;
             c.add(p, core.add(0, 0.6, 0), Math.cos(a) * s, 0.35 + c.rnd().nextDouble() * 0.3, Math.sin(a) * s);
         }
-        if (t == ShrineRules.CHANGE_AT) c.add(ParticleTypes.EXPLOSION, core.add(0, 0.3, 0), 0, 0, 0);
+        if (t == ShrineRules.CHANGE_AT) {                                         // and the ground heaves: a ring of soil runs outward
+            c.add(ParticleTypes.EXPLOSION, core.add(0, 0.3, 0), 0, 0, 0);
+            for (int k = 0; k < 48; k++) {
+                double a = k * Math.PI * 2 / 48;
+                c.add(k % 3 == 0 ? moss : dirt, core.add(Math.cos(a) * 0.8, 0.1, Math.sin(a) * 0.8), Math.cos(a) * 0.32, 0.12, Math.sin(a) * 0.32);
+            }
+        }
     }
 
     // ---------------------------------------------------------------- Wraith (haunted): lights gutter, souls circle, a shriek
@@ -202,7 +208,14 @@ public final class ShrineFx {
     private static void wraith(Ctx c) {
         int t = c.t();
         Vec3 core = Vec3.atLowerCornerOf(c.core()).add(0.5, 0, 0.5);
-        if (t < 70 && t % 5 == 0)                                                 // nearby torches and lanterns gutter with soul flame
+        if (t < 70) for (int i = 0; i < 4; i++)                                  // the pillars' own lanterns gutter first,
+            if (c.rnd().nextDouble() < 0.15 + 0.35 * c.e(0, 30)) {                // then every torch and lantern near the shrine
+                int[] k = ShrineRules.CORNERS[i];
+                Vec3 lamp = Vec3.atLowerCornerOf(c.core()).add(k[0] + 0.5, 1.45, k[1] + 0.5);
+                c.add(ParticleTypes.SOUL_FIRE_FLAME, c.jitter(lamp, 0.35), 0, 0.01, 0);
+                c.add(ParticleTypes.SMOKE, c.jitter(lamp, 0.3), 0, 0.02, 0);
+            }
+        if (t < 70 && t % 5 == 0)
             for (BlockPos q : BlockPos.betweenClosed(c.core().offset(-8, -2, -8), c.core().offset(8, 4, 8))) {
                 var s = c.level().getBlockState(q);
                 if (!(s.is(Blocks.TORCH) || s.is(Blocks.WALL_TORCH) || s.is(Blocks.LANTERN) || s.is(Blocks.SOUL_LANTERN)

@@ -54,8 +54,12 @@ public final class ShrineRenderers {
             if (level == null) return;
             double t = be.ritual().isEmpty() ? -1 : time(be.started(), partial);
             double glow = t < 0 ? 0 : ShrineRules.glow(t);
-            String key = be.ritual().isEmpty() ? "rest" : be.ritual();
-            if (be.formed()) circle(ps, buf, key, t < 0 ? 0.7f : (float) (0.7 + 0.3 * glow));
+            if (be.formed()) {   // the resting gold circle blends into the set's colour and back (ShrineRules.tint)
+                double b = t < 0 ? 0 : ShrineRules.tint(t);
+                float bright = (float) (0.7 + 0.3 * glow);
+                if (b < 1) circle(ps, buf, "rest", (float) (bright * (1 - b)));
+                if (b > 0) circle(ps, buf, be.ritual(), (float) (bright * b));
+            }
             if (!be.beeType().isEmpty()) jarBee(be, ps, buf, light, level.getGameTime() + partial, t);
             if (t >= ShrineRules.ANTICIPATION_END && t < ShrineRules.PEAK_END) beams(be, ps, buf, t, glow);
         }
@@ -132,10 +136,32 @@ public final class ShrineRenderers {
             ps.pushPose();
             if (t >= 0 && t < ShrineRules.LENGTH) ps.translate(0, ShrineRules.crystalLift(t), 0);
             var blocks = Minecraft.getInstance().getBlockRenderer();   // the model itself: renderSingleBlock would send an animated block to the item renderer
-            blocks.getModelRenderer().renderModel(ps.last(), buf.getBuffer(RenderType.cutout()), state, blocks.getBlockModel(state), 1f, 1f, 1f,
-                    lit ? FULL : light, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, RenderType.cutout());
+            double b = lit && t >= 0 ? ShrineRules.tint(t) : 0;
+            if (b <= 0 || b >= 1) {
+                blocks.getModelRenderer().renderModel(ps.last(), buf.getBuffer(RenderType.cutout()), state, blocks.getBlockModel(state), 1f, 1f, 1f,
+                        lit ? FULL : light, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, RenderType.cutout());
+            } else {   // blending from the resting gold to the set's colour (or back): both, see-through by turns
+                var rest = state.setValue(ShrineCrystalBlock.GLOW, ShrineCrystalBlock.Glow.REST);
+                blocks.getModelRenderer().renderModel(ps.last(), new Alpha(buf.getBuffer(RenderType.translucent()), (float) (1 - b)), rest,
+                        blocks.getBlockModel(rest), 1f, 1f, 1f, FULL, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, RenderType.translucent());
+                blocks.getModelRenderer().renderModel(ps.last(), new Alpha(buf.getBuffer(RenderType.translucent()), (float) b), state,
+                        blocks.getBlockModel(state), 1f, 1f, 1f, FULL, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, RenderType.translucent());
+            }
             ps.popPose();
         }
+    }
+
+    /** Passes vertices on with their alpha scaled. */
+    private record Alpha(VertexConsumer in, float a) implements VertexConsumer {
+        @Override public VertexConsumer vertex(double x, double y, double z) { in.vertex(x, y, z); return this; }
+        @Override public VertexConsumer color(int r, int g, int b, int al) { in.color(r, g, b, (int) (al * a)); return this; }
+        @Override public VertexConsumer uv(float u, float v) { in.uv(u, v); return this; }
+        @Override public VertexConsumer overlayCoords(int u, int v) { in.overlayCoords(u, v); return this; }
+        @Override public VertexConsumer uv2(int u, int v) { in.uv2(u, v); return this; }
+        @Override public VertexConsumer normal(float x, float y, float z) { in.normal(x, y, z); return this; }
+        @Override public void endVertex() { in.endVertex(); }
+        @Override public void defaultColor(int r, int g, int b, int al) { in.defaultColor(r, g, b, al); }
+        @Override public void unsetDefaultColor() { in.unsetDefaultColor(); }
     }
 
     // ---------------------------------------------------------------- the bowls

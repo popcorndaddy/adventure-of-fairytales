@@ -55,7 +55,7 @@ public final class ShrineRules {
     }
 
     public static final List<Ritual> RITUALS = List.of(
-            new Ritual("thunder", "mysticalbees:gale_bee", "mysticalbees:thunder_bee", "mysticalagriculture:stormbloom_essence", 0xFFE14A),
+            new Ritual("thunder", "mysticalbees:gale_bee", "mysticalbees:thunder_bee", "mysticalagriculture:stormbloom_essence", 0x9AD2FF),
             new Ritual("ember", "mysticalbees:cinder_bee", "mysticalbees:ember_bee", "mysticalagriculture:cinderbloom_essence", 0xFF7A1E),
             new Ritual("frost", "mysticalbees:rime_bee", "mysticalbees:frost_bee", "mysticalagriculture:rimebloom_essence", 0x8FE4FF),
             new Ritual("grove", "mysticalbees:bloom_bee", "mysticalbees:grove_bee", "mysticalagriculture:mossbloom_essence", 0x8FCF55),
@@ -128,6 +128,13 @@ public final class ShrineRules {
         double settle = 1 - ease(t, PEAK_END, LENGTH);
         double overshoot = t > PEAK_END ? -0.05 * Math.sin(Math.PI * ease(t, PEAK_END + 6, LENGTH)) : 0;
         return (dip + rise) * settle + peak + overshoot;
+    }
+
+    /** How far the crystals and circle have turned from their resting gold to the set's colour, 0 to 1: they blend over the
+     *  first half second and back over the last, so the colour never snaps. */
+    public static double tint(double t) {
+        if (t <= 0 || t >= LENGTH) return 0;
+        return ease(t, 0, 10) * (1 - ease(t, LENGTH - 10, LENGTH));
     }
 
     /** How bright the crystals and circle are, 0 (at rest) to 1 (the peak). */
