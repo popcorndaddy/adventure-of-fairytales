@@ -179,6 +179,7 @@ public class MysticalBees {
         com.aof.mysticalbees.shrine.Shrine.init();          // the bee shrine (rework batch 3), likewise
         com.aof.mysticalbees.decor.Decor.init();            // phase 4's beeswax blocks, candles and lantern, likewise
         com.aof.mysticalbees.nests.WildNest.register(bus);   // lists the nests' entries before the shared registers go on the bus
+        com.aof.mysticalbees.dragon.Dragon.register(bus);     // rework batch 5: dragon templates; lists its items and loot before Ancient registers LOOT
         com.aof.mysticalbees.ancient.Ancient.register(bus);   // phase 6: lists its items before the shared registers go on the bus
         com.aof.mysticalbees.still.Still.register(bus);       // phase 7a: the Nectar Still and its tonics, likewise
         com.aof.mysticalbees.ember.Ember.register(bus);       // phase 7b: the Emberforged set and the Firebomb, likewise
@@ -205,6 +206,7 @@ public class MysticalBees {
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.sets.SetMagic.class);
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.sets.Meters.class);             // sets: the five gauges
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.sets.SetGauges.class);           // sets: gauges fill from kills
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.dragon.Dragon.class);              // sets: dragon upgrades take breath damage off
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormAbilities());
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormEffects());
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormSet());

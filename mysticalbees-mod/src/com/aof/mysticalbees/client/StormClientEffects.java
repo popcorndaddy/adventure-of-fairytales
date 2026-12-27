@@ -22,6 +22,10 @@ public class StormClientEffects {
         net.minecraft.world.item.ItemStack st = e.getItemStack();
         net.minecraft.resources.ResourceLocation id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(st.getItem());
         if (id == null) return;
+        String dragon = com.aof.mysticalbees.sets.SetArmor.dragon(st);
+        if (!dragon.isEmpty() && st.getItem() instanceof com.aof.mysticalbees.sets.SetArmor.Piece)
+            e.getToolTip().add(1, net.minecraft.network.chat.Component.translatable("tooltip.mysticalbees.dragon_upgraded." + dragon)
+                    .withStyle(net.minecraft.ChatFormatting.GOLD));
         boolean ours = id.getNamespace().equals("mysticalbees");
         if (!ours && id.getNamespace().equals("mysticalagriculture"))
             for (String c : com.aof.mysticalbees.BeeList.HYBRIDS) if (id.getPath().startsWith(c + "_")) ours = true;

@@ -1,0 +1,55 @@
+"""Dragon Upgrade Templates: vanilla's Netherite Upgrade template recoloured, one per Ice and Fire dragon type.
+
+Same tablet, same carved inlay; only the stone and the inlay change colour, so it reads as a sibling of the vanilla
+template. Fire: soot-dark stone with an ember inlay. Ice: frosted steel-blue stone with an ice inlay. Lightning:
+storm-indigo stone with a violet spark inlay.
+
+  python3 tools/quality/rework_b5/dragon_template_art.py VANILLA_ITEM_DIR [--write] [--preview out.png]
+"""
+import sys, os
+from PIL import Image
+
+STONE = [(52, 14, 14), (81, 21, 21), (101, 40, 40), (114, 50, 50), (133, 66, 66)]   # vanilla, dark to light
+INLAY = [(32, 154, 184), (75, 201, 201), (96, 232, 232)]
+
+KINDS = {
+    "fire": ([(30, 19, 16), (48, 29, 22), (64, 39, 28), (77, 48, 34), (96, 62, 43)],
+             [(196, 78, 22), (238, 138, 40), (255, 208, 92)]),
+    "ice": ([(38, 56, 76), (56, 78, 102), (74, 100, 126), (88, 116, 144), (110, 140, 168)],
+            [(140, 204, 232), (196, 234, 250), (238, 251, 255)]),
+    "lightning": ([(30, 22, 48), (44, 32, 70), (58, 44, 90), (70, 54, 106), (88, 70, 128)],
+                  [(142, 86, 226), (186, 136, 255), (232, 212, 255)]),
+}
+
+def recolour(src, kind):
+    stone, inlay = KINDS[kind]
+    table = {a + (255,): b + (255,) for a, b in zip(STONE + INLAY, stone + inlay)}
+    out = src.copy()
+    px = out.load()
+    for y in range(out.height):
+        for x in range(out.width):
+            p = px[x, y]
+            if p[3] == 0: continue
+            if p not in table: raise SystemExit(f"unexpected colour {p} at {x},{y}")
+            px[x, y] = table[p]
+    return out
+
+def main():
+    van = sys.argv[1]
+    src = Image.open(os.path.join(van, "netherite_upgrade_smithing_template.png")).convert("RGBA")
+    made = {k: recolour(src, k) for k in KINDS}
+    root = os.path.join(os.path.dirname(__file__), "../../../mysticalbees-mod/res/assets/mysticalbees")
+    if "--write" in sys.argv:
+        for k, im in made.items():
+            im.save(os.path.join(root, "textures/item", f"{k}_dragon_upgrade_smithing_template.png"))
+            with open(os.path.join(root, "models/item", f"{k}_dragon_upgrade_smithing_template.json"), "w") as f:
+                f.write('{\n  "parent": "minecraft:item/generated",\n  "textures": {\n    "layer0": "mysticalbees:item/%s_dragon_upgrade_smithing_template"\n  }\n}\n' % k)
+    if "--preview" in sys.argv:
+        out = sys.argv[sys.argv.index("--preview") + 1]
+        s = 16
+        sheet = Image.new("RGBA", (4 * (16 * s + 32) + 32, 16 * s + 64), (198, 198, 198, 255))
+        for i, im in enumerate([src] + list(made.values())):
+            sheet.alpha_composite(im.resize((16 * s, 16 * s), Image.NEAREST), (32 + i * (16 * s + 32), 32))
+        sheet.save(out)
+
+main()

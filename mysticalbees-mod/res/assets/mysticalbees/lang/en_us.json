@@ -522,5 +522,20 @@
   "message.mysticalbees.awakening_needs_essence": "Put a Sempiternal Sanctum Essence on the Awakening Altar first",
   "message.mysticalbees.awakening_needs_pedestals": "All 8 Hive Pedestals have to be in place",
   "message.mysticalbees.awakening_needs_offering": "The pedestals need the ingredients of the Awakening Altar's own recipe, one on each",
-  "message.mysticalbees.awakening_recipe_missing": "The Awakening Altar's recipe couldn't be found"
+  "message.mysticalbees.awakening_recipe_missing": "The Awakening Altar's recipe couldn't be found",
+  "item.mysticalbees.dragon_upgrade.applies_to": "Set armour of the same dragon",
+  "item.mysticalbees.dragon_upgrade.base_slot": "Add a set armour piece",
+  "item.mysticalbees.dragon_upgrade.additions_slot": "Add dragonsteel",
+  "item.mysticalbees.fire_dragon_upgrade_smithing_template": "Smithing Template",
+  "upgrade.mysticalbees.fire_dragon": "Fire Dragon Upgrade",
+  "item.mysticalbees.dragon_upgrade.fire.ingredients": "Fire Dragonsteel Ingot",
+  "tooltip.mysticalbees.dragon_upgraded.fire": "Fire Dragon Upgrade: 25% less fire dragon breath damage, and kills fill the gauge 5% faster",
+  "item.mysticalbees.ice_dragon_upgrade_smithing_template": "Smithing Template",
+  "upgrade.mysticalbees.ice_dragon": "Ice Dragon Upgrade",
+  "item.mysticalbees.dragon_upgrade.ice.ingredients": "Ice Dragonsteel Ingot",
+  "tooltip.mysticalbees.dragon_upgraded.ice": "Ice Dragon Upgrade: 25% less ice dragon breath damage, and kills fill the gauge 5% faster",
+  "item.mysticalbees.lightning_dragon_upgrade_smithing_template": "Smithing Template",
+  "upgrade.mysticalbees.lightning_dragon": "Lightning Dragon Upgrade",
+  "item.mysticalbees.dragon_upgrade.lightning.ingredients": "Lightning Dragonsteel Ingot",
+  "tooltip.mysticalbees.dragon_upgraded.lightning": "Lightning Dragon Upgrade: 25% less lightning dragon breath damage, and kills fill the gauge 5% faster"
 }

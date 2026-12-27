@@ -1940,6 +1940,23 @@ public final class SelfTest {
             check(first.isOnFire(), "Smoulder sets a melee attacker alight", "not on fire");
             double hp = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
             check(Math.abs(hp - 28) < 0.01, "The full Emberforged set gives +4 hearts", "max health " + hp);
+
+            // the Fire Dragon Upgrade (rework batch 5): two upgraded pieces halve fire dragon breath
+            if (net.minecraftforge.fml.ModList.get().isLoaded("iceandfire")) {
+                check(level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "sets/dragon/fire_dragon_upgrade")).isPresent(),
+                        "The Fire Dragon Upgrade smithing recipe loads", "missing");
+                var breath = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
+                        .getHolder(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, new net.minecraft.resources.ResourceLocation("iceandfire", "dragon_fire")));
+                if (breath.isPresent()) {
+                    fp.getItemBySlot(EquipmentSlot.HEAD).getOrCreateTag().putString(com.aof.mysticalbees.sets.SetArmor.DRAGON_TAG, "fire");
+                    fp.getItemBySlot(EquipmentSlot.CHEST).getOrCreateTag().putString(com.aof.mysticalbees.sets.SetArmor.DRAGON_TAG, "fire");
+                    var burnt = new net.minecraftforge.event.entity.living.LivingHurtEvent(fp, new net.minecraft.world.damagesource.DamageSource(breath.get()), 20);
+                    MinecraftForge.EVENT_BUS.post(burnt);
+                    check(Math.abs(burnt.getAmount() - 10) < 0.01, "Two Fire Dragon Upgrade pieces halve fire dragon breath", "took " + burnt.getAmount() + " of 20");
+                    fp.getItemBySlot(EquipmentSlot.HEAD).removeTagKey(com.aof.mysticalbees.sets.SetArmor.DRAGON_TAG);
+                    fp.getItemBySlot(EquipmentSlot.CHEST).removeTagKey(com.aof.mysticalbees.sets.SetArmor.DRAGON_TAG);
+                } else warn("Ice and Fire's dragon_fire damage type is missing; breath check skipped");
+            }
         } finally {
             for (EquipmentSlot sl : EquipmentSlot.values()) fp.setItemSlot(sl, saved[sl.ordinal()]);
             fp.getPersistentData().remove("mysticalbees_meters");
