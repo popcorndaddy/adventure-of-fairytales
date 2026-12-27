@@ -133,3 +133,11 @@ the walk-through is planned.
   forge blocks, one for each dragon type. the rest is a yes" (Thunder aercloud, Grove root blocks approved.)
 - Dragon bees and plants (fire, ice, lightning) for Ice and Fire: details asked (what they give, how you get them, the plants,
   the look, given the Productive Bees model rule).
+- Dragon bees: "1)yeah you really need to keep it essence only, dragons are a major part of this mod so the forge should still
+  be hard to make, and honestly needs way more uses. 2) both made in a ritual and found naturally, it should only bee in stage
+  5 rooms though, make it to where youre forced to fight one to get them. 3) yes, i think the dragon stuff really needs more
+  usage in all directions. 3) they can be an exception, staying mostly true to the base design with little horns and stuff
+  to make them feel a little unique"
+- So: Fire, Ice and Lightning Drake Bees give dragon essence only; found wild only where stage 5 dragons live (you fight one
+  to get them) and also made in a ritual; dragon plant seeds need a dragon item; Productive Bees model with small horns
+  allowed for these three. More Ice and Fire uses in every direction: stop 10.
