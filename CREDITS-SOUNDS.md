@@ -13,3 +13,6 @@ Every sound in our mods, where it comes from and its licence. Our sounds are bui
 
 ## Sources
 - **Kenney**, Impact Sounds and RPG Audio, https://kenney.nl, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+
+## AOF Weather
+Wind, gust, blizzard, sandstorm and tornado sounds are our own, made from filtered noise by `tools/weather_art/sounds.py`.

@@ -139,6 +139,7 @@ public class BuddiesMod {
         {
             com.aof.buddies.stamp.client.StampClient.init(bus);
             com.aof.buddies.rift.client.RiftClient.init(bus);
+            if (com.aof.buddies.compat.iaf.IafConfig.present()) com.aof.buddies.compat.iaf.client.IafGlowLayer.init(bus);
             com.aof.buddies.leafy.client.StoreroomClient.init();   // outlines while holding the staff
         }
         ENTITIES.register(bus);
@@ -171,6 +172,9 @@ public class BuddiesMod {
         // Book of Dragons: tamed dragons obey fully and are friendly to the owner's whole team (owner, 19 Dec 22:45)
         net.minecraftforge.fml.ModLoadingContext.get().registerConfig(net.minecraftforge.fml.config.ModConfig.Type.COMMON,
                 com.aof.buddies.compat.dragons.DragonConfig.SPEC, "aof_buddies-dragons.toml");
+        net.minecraftforge.fml.ModLoadingContext.get().registerConfig(net.minecraftforge.fml.config.ModConfig.Type.COMMON,
+                com.aof.buddies.compat.iaf.IafConfig.SPEC, "aof_buddies-iceandfire.toml");
+        if (com.aof.buddies.compat.iaf.IafConfig.present()) com.aof.buddies.compat.iaf.IafSkins.init();
         if (com.aof.buddies.compat.dragons.DragonConfig.present())
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.compat.dragons.DragonTeamwork());
         // classes: Choose Your Path

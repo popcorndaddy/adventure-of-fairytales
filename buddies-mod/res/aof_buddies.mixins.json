@@ -8,7 +8,11 @@
     "ResourcefulPacketMixin",
     "FaunaFriendlyMixin",
     "DragonCommandMixin",
-    "RattlestaffTeamMixin"
+    "RattlestaffTeamMixin",
+    "IafEggMixin",
+    "IafEggItemMixin",
+    "IafBreedMixin",
+    "IafTextureMixin"
   ],
   "injectors": {
     "defaultRequire": 0

@@ -209,7 +209,7 @@ def eyes(src, colour):
     return out
 
 FLOWS = 8
-SLOW = 16          # the ice skins' slow flow: 16 frames, blended, about 8 seconds a loop in game
+SLOW = 32          # the ice skins' slow flow: 32 frames, blended every render frame, a 12-second loop in game
 # glows that move (owner, 21:25: "does it flow and move"): a slow wave of heat runs through the lava; the aurora drifts
 FLOW = {'lava': ((150, 28, 6), (255, 205, 80)), 'veins': ((40, 90, 200), (190, 240, 255)),
         'edges': ((110, 70, 190), (245, 225, 255)), 'bolts': ((200, 150, 60), (255, 255, 245))}
