@@ -129,3 +129,25 @@ Colten asked Main to do his whole list except "finish Mystical Bees", one by one
   as text and resolved per colour. Riding camera: Ice and Fire already has views 0-3 (F7); mounting now starts on
   `newDragons.ridingCameraView` (3, the farthest). Thunderstrike Hammer: first-person turned to the standard tool
   angle. Damage checked: identical to Ice and Fire's fire dragon. Targeting: Ice and Fire's own goals, unchanged.
+
+## 27 Dec, Dune dragon complete (commit efb1d7bc), installed for Colten's test as aof_buddies-1.33.0-dunetest2.jar
+Built on a per-type table (`DragonKind`) so Astral, Thorn and Umbral reuse it; plan in `docs/dragons/build-plan.md`.
+- Items and blocks extend Ice and Fire's own classes (scales, flesh, skull, crystal, dragonsteel tools and armour, scale
+  armour, bone sword, forge bricks/core/aperture), so stats, attributes, loot scaling and breath protection are Ice and
+  Fire's. Textures: `tools/dragon_art/type_items.py`; models, recipes, loot, tags: `tools/dragon_art/type_data.py`.
+- Forge: mixins on Ice and Fire's forge tile, core, aperture and type numbers (ours start at 10); recipe type
+  `iceandfire:dragonforge` with `"dragon_type": "dune"`; own JEI page.
+- Eggs: `EntityNewDragonEgg` (subclass of Ice and Fire's egg) hatches on sand under open sky in daylight, not in rain.
+- Breath damage type `iceandfire:dragon_sand`; scale/dragonsteel armour cuts it by Ice and Fire's 10/30/20/10 rule.
+- Roosts: subclass of Ice and Fire's roost generator, deserts and badlands, Ice and Fire's chance and spacing.
+- Rare skins Glassed and Mirage (16 frames, 14 s loop). Found and fixed: our renderer never got the glow layer, so the
+  Dune nose horn and skins weren't drawn in Colten's first test.
+- TESTED on the server (no player): forge makes a Dune Dragonsteel Ingot from Dune breath; Ice and Fire's fire forge
+  core stays unlit after assembly exactly like ours (Ice and Fire's own behaviour); egg on sand hatched with the right
+  colour, egg on stone didn't; hit egg and skull drop our items; our scale armour took the same breath damage as Ice and
+  Fire's (19.52) and less than diamond (18.4); roost: coarse dirt, sandstone boulders, sand mounds, gold, chest, dragon;
+  loot tables load. NOT seen in game yet: every icon, block, egg, armour and forge screen render; crystal binding,
+  weapon hit effects, breeding with Dune Stew, JEI page.
+- Book: `tools/fairy_book.py` gained the Dune page; only `entries/dragons/dune.json` was copied in, because the
+  generator's Stormforged page is older than the hand-edited one in the repo (fix in the book rebuild).
+- Still to do before release: remove `/aof_dragontest`. Next: Astral, Thorn, Umbral (body fixes for ice/lightning).
