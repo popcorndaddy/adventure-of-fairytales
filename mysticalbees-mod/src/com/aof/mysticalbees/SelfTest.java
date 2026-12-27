@@ -1278,17 +1278,14 @@ public final class SelfTest {
     private void hybrids(BlockPos o) {
         com.aof.mysticalbees.garden.GardenData g = com.aof.mysticalbees.garden.GardenData.get(level);
         Crop stormbloom = crop(new ResourceLocation(MysticalBees.MODID, "stormbloom"));
-        // rework batch 2 (owner, 27 Dec): every hybrid seed is made on the Infusion Altar, with either parent in the middle
+        // rework batch 2 (owner, 27 Dec): every hybrid seed is made on the Infusion Altar the way Mystical Agriculture makes its own
         var recipes = level.getRecipeManager();
-        for (String h : List.of("honeybloom", "stormbloom", "cinderbloom", "rimebloom", "mossbloom", "duskshade")) {
-            if (crop(new ResourceLocation(MysticalBees.MODID, h)) == null) { warn(h + " is disabled in this pack, its seed recipes skipped"); continue; }
-            boolean both = recipes.byKey(new ResourceLocation(MysticalBees.MODID, "infusion/" + h + "_seeds")).isPresent()
-                    && recipes.byKey(new ResourceLocation(MysticalBees.MODID, "infusion/" + h + "_seeds_other_way")).isPresent();
-            check(both, h + " seeds can be infused with either parent in the middle", "a recipe is missing");
+        for (String h : List.of("honeybloom", "stormbloom", "cinderbloom", "rimebloom", "mossbloom", "duskshade", "crownflower")) {
+            if (crop(new ResourceLocation(MysticalBees.MODID, h)) == null) { warn(h + " is disabled in this pack, its seed recipe skipped"); continue; }
+            var r = recipes.byKey(new ResourceLocation(MysticalBees.MODID, "infusion/" + h + "_seeds"));
+            boolean ok = r.isPresent() && r.get().getResultItem(level.registryAccess()).is(crop(new ResourceLocation(MysticalBees.MODID, h)).getSeedsItem());
+            check(ok, h + " seeds have their Infusion Altar recipe", "recipe missing or makes something else");
         }
-        check(recipes.byKey(new ResourceLocation(MysticalBees.MODID, "infusion/honeybloom_seeds")).isPresent()
-                        && recipes.byKey(new ResourceLocation(MysticalBees.MODID, "infusion/crownflower_seeds")).isPresent(),
-                "Honeybloom and Crownflower seeds have their infusion recipes", "a recipe is missing");
         check(ForgeRegistries.ITEMS.getValue(new ResourceLocation(MysticalBees.MODID, "wardweave")) == net.minecraft.world.item.Items.AIR
                         && crop(new ResourceLocation(MysticalBees.MODID, "wardlace")) == null,
                 "Wardlace and Wardweave are gone", "a cut item is still registered");

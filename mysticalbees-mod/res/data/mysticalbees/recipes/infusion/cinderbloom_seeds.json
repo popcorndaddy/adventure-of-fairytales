@@ -1,32 +1,32 @@
 {
   "type": "mysticalagriculture:infusion",
   "input": {
-    "item": "mysticalagriculture:fire_seeds"
+    "item": "mysticalagriculture:prosperity_seed_base"
   },
   "ingredients": [
     {
-      "item": "mysticalagriculture:nether_seeds"
+      "item": "mysticalagriculture:imperium_essence"
     },
     {
-      "item": "mysticalbees:bloom_pollen"
-    },
-    {
-      "item": "mysticalagriculture:honeybloom_essence"
+      "item": "mysticalagriculture:fire_essence"
     },
     {
       "item": "mysticalagriculture:imperium_essence"
     },
     {
-      "item": "mysticalagriculture:nether_seeds"
-    },
-    {
-      "item": "mysticalbees:bloom_pollen"
-    },
-    {
-      "item": "mysticalagriculture:honeybloom_essence"
+      "item": "mysticalagriculture:nether_essence"
     },
     {
       "item": "mysticalagriculture:imperium_essence"
+    },
+    {
+      "item": "mysticalagriculture:fire_essence"
+    },
+    {
+      "item": "mysticalagriculture:imperium_essence"
+    },
+    {
+      "item": "mysticalagriculture:nether_essence"
     }
   ],
   "result": {

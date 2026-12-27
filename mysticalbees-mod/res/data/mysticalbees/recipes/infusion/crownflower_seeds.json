@@ -1,32 +1,32 @@
 {
   "type": "mysticalagriculture:infusion",
   "input": {
-    "item": "mysticalagriculture:honeybloom_seeds"
+    "item": "mysticalagriculture:prosperity_seed_base"
   },
   "ingredients": [
     {
-      "tag": "mysticalbees:set_hybrid_seeds"
+      "item": "mysticalagriculture:supremium_essence"
     },
     {
-      "item": "mysticalbees:bloom_pollen"
+      "item": "mysticalagriculture:honeybloom_essence"
     },
     {
       "item": "mysticalagriculture:supremium_essence"
     },
     {
-      "item": "mysticalagriculture:gold_essence"
-    },
-    {
-      "tag": "mysticalbees:set_hybrid_seeds"
-    },
-    {
-      "item": "mysticalbees:bloom_pollen"
+      "tag": "mysticalbees:set_hybrid_essences"
     },
     {
       "item": "mysticalagriculture:supremium_essence"
     },
     {
-      "item": "mysticalagriculture:gold_essence"
+      "item": "mysticalagriculture:honeybloom_essence"
+    },
+    {
+      "item": "mysticalagriculture:supremium_essence"
+    },
+    {
+      "tag": "mysticalbees:set_hybrid_essences"
     }
   ],
   "result": {

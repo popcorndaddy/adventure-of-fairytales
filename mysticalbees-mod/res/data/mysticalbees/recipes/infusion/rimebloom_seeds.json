@@ -1,32 +1,32 @@
 {
   "type": "mysticalagriculture:infusion",
   "input": {
-    "item": "mysticalagriculture:ice_seeds"
+    "item": "mysticalagriculture:prosperity_seed_base"
   },
   "ingredients": [
     {
-      "item": "mysticalagriculture:water_seeds"
+      "item": "mysticalagriculture:imperium_essence"
     },
     {
-      "item": "mysticalbees:bloom_pollen"
-    },
-    {
-      "item": "mysticalagriculture:honeybloom_essence"
+      "item": "mysticalagriculture:ice_essence"
     },
     {
       "item": "mysticalagriculture:imperium_essence"
     },
     {
-      "item": "mysticalagriculture:water_seeds"
-    },
-    {
-      "item": "mysticalbees:bloom_pollen"
-    },
-    {
-      "item": "mysticalagriculture:honeybloom_essence"
+      "item": "mysticalagriculture:water_essence"
     },
     {
       "item": "mysticalagriculture:imperium_essence"
+    },
+    {
+      "item": "mysticalagriculture:ice_essence"
+    },
+    {
+      "item": "mysticalagriculture:imperium_essence"
+    },
+    {
+      "item": "mysticalagriculture:water_essence"
     }
   ],
   "result": {

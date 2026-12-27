@@ -8,11 +8,12 @@ Plan section C of `docs/superpowers/specs/2026-12-27-mystical-bees-rework-plan.m
 - **Field crossing is gone** (Hybrids.afterVisit, CrossRules.match/sideBySide/inWindow/crossChance, the crossing config
   section, the storm field's x3 hybrid bonus, JEI's Crossing page). `Hybrids` now only maps each hybrid to the pollen a
   Thriving harvest drops. Hybrid Pollens are no longer Garden Post charms.
-- **Hybrid seeds on the Infusion Altar, either parent in the middle** (`infusion/<hybrid>_seeds.json` and
-  `<hybrid>_seeds_other_way.json`): middle = one parent's seeds; ring = 2 of the other parent's seeds, 2 Bloom Pollen,
-  2 Honeybloom Essence, 2 Imperium. Honeybloom: Inferium Seeds and any flower crop seeds (`#mysticalbees:flower_crop_seeds`),
-  with 2 Bloom Pollen, 2 Honeycomb and 2 Prudentium. Crownflower: Honeybloom Seeds in the middle, 2 seeds of any set hybrid
-  (`#mysticalbees:set_hybrid_seeds`), 2 Bloom Pollen, 2 Supremium, 2 Gold Essence.
+- **Hybrid seeds on the Infusion Altar, made the way Mystical Agriculture makes its own** (owner, 27 Dec 15:07 and 15:10:
+  "for linear purposes they should all be the same"): a Prosperity Seed Base in the middle; around it 4 of the tier's
+  essence and 2 of each parent's essence. Honeybloom: Prudentium, Inferium Essence and Bloom Pollen. Set hybrids: Imperium
+  and their two parents (Air and Redstone, Fire and Nether, Ice and Water, Nature and Wood, Soulium and Zombie).
+  Crownflower: Supremium, Honeybloom Essence and any set hybrid's essence (`#mysticalbees:set_hybrid_essences`).
+- **Charged Pollen** also makes 4 Storm Charges (with redstone and gunpowder) for Stormcharged Arrows, which fire from any bow.
 - **Crown Essence:** the crop `mysticalbees:crownflower` is named "Crown" (lang `crop.mysticalbees.crownflower`), so its
   items read Crown Essence and Crown Seeds. Ids unchanged. Bloom Bees working within 6 of Crownflower add 10% to its
   Thriving extra-essence chance (`GardenRules.crownEssenceChance`, Bloom hives mark "bloom").
@@ -32,7 +33,7 @@ Plan section C of `docs/superpowers/specs/2026-12-27-mystical-bees-rework-plan.m
   drops, the Hive Altar test uses the new ingot ring).
 
 ## Left for later
-- Waiting on the owner: Charged Pollen's third use (Storm Charges in place of Storm Resin was proposed), and the list of
-  extra hybrids for other mods' crops.
+- Other-mod hybrids approved (27 Dec): Goldengrain (Farmer's Delight), Witchbloom (Hexerei), Skybloom (Aether), seeds made
+  like Mystical Agriculture's at Tertium. They wait for the exact item names from the pack's jars (Main has them).
 - Batch 10: the Field Guide (cultivars category, Wardlace, Crownflower and Hive Altar entries) and quest chapter 44 still
   name cut items; the generator scripts `tools/mb_book.py`, `mb_quests.py`, `mb_sets.py` and the art scripts too.
