@@ -119,10 +119,11 @@ public final class Director {
             x = at.getX() + Math.cos(a) * dist; z = at.getZ() + Math.sin(a) * dist; speed = .05;
             if (!fits(l, t, BlockPos.containing(x, at.getY(), z))) return null;
         } else if (t == StormType.TORNADO) {
-            double dist = 130 + r.nextDouble() * 90, side = (r.nextDouble() - .5) * 120;
+            double dist = 90 + r.nextDouble() * 70, side = (r.nextDouble() - .5) * 100;   // close enough to see in its few minutes
             x = at.getX() - w.dx() * dist - w.dz() * side; z = at.getZ() - w.dz() * dist + w.dx() * side; speed = .12;
         } else {
-            double dist = radius + 30 + r.nextDouble() * 120;                      // upwind, so it rolls in toward you
+            // it lasts only a few minutes, so it forms around you, a little upwind, and drifts over while it grows in
+            double dist = radius * (.2 + r.nextDouble() * .3);
             x = at.getX() - w.dx() * dist; z = at.getZ() - w.dz() * dist; speed = .03 + r.nextDouble() * .03;
         }
         return new Storm(d.nextId++, t, x, z, w.dx() * speed, w.dz() * speed, radius, life, 0, r.nextLong());

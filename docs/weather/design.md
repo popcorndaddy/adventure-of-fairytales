@@ -15,8 +15,9 @@ while staying light. Owner's words: "this should feel like real weather but in m
 ## How it works
 - **Wind** (every dimension with weather): a direction and a strength that drift slowly, with gusts. Always on, gentle by
   default: leaves drift from trees, banners and lanterns move. Seasons set how windy it gets (autumn windiest).
-- **Storms** are regional, not world-wide: each has a type, a centre, a radius, and drifts with the wind. It grows in,
-  holds and fades out. They're saved with the world. Only a few exist at once, near players.
+- **Storms** are regional, not world-wide: each has a type, a centre, a radius, and drifts with the wind. It grows in
+  slowly over 30 to 60 seconds so you can get ready, holds, and fades out; a whole storm lasts 2 to 3 minutes
+  (owner, 26 Dec 20:38). Short storms form around you, a little upwind, and drift over. They're saved with the world. Only a few exist at once, near players.
   | Storm | Where | Season | What you notice | What it does |
   |---|---|---|---|---|
   | Blizzard | where it snows | winter (rare in late autumn / early spring) | white-out snow streaks, white fog, frost on the screen edges, cold breath, howling wind | slowly freezes you outside unless you wear leather/fur, stand near heat or get under cover |

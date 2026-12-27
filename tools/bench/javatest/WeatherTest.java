@@ -10,14 +10,18 @@ public class WeatherTest {
     static int fails;
     static void is(boolean ok, String what) { if (!ok) { fails++; System.out.println("FAIL " + what); } }
     public static void main(String[] a) {
-        Storm s = new Storm(1, StormType.BLIZZARD, 0, 0, 0, 0, 200, 12000, 0, 1);
+        Storm s = new Storm(1, StormType.BLIZZARD, 0, 0, 0, 0, 200, 3600, 0, 1);
         is(s.strength(0) == 0, "a new storm starts at nothing");
-        s.age = Storm.RAMP / 2; float half = s.strength(0);
+        is(s.ramp() >= 600 && s.ramp() <= 1200, "it fades in over 30 to 60 seconds: " + s.ramp() / 20 + " s");
+        s.age = s.ramp() / 2; float half = s.strength(0);
         is(half > .4f && half < .6f, "half way in, about half strength: " + half);
-        s.age = 6000; is(s.strength(0) == 1, "full in the middle of its life");
+        s.age = 1800; is(s.strength(0) == 1, "full in the middle of its life");
         is(s.at(0, 0, 0) == 1 && s.at(199, 0, 0) < .1f && s.at(250, 0, 0) == 0, "full inside, fading at the edge, nothing outside");
         is(s.at(100, 0, 0) == 1 && s.at(150, 0, 0) == 1 && s.at(175, 0, 0) < 1, "the fade is only the outer 48 blocks");
-        s.age = 600; float before = s.strength(0); s.endSoon();
+        for (StormType ty : StormType.values()) is(ty.maxLife <= 3600, ty + " lasts 3 minutes at most");
+        for (long seed = 0; seed < 50; seed++) { Storm q = new Storm(9, StormType.RAINSTORM, 0, 0, 0, 0, 150, 2400, 0, seed * 7919);
+            is(q.ramp() >= 600 && q.ramp() <= 800, "a 2-minute storm still fades in over 30 s or more: " + q.ramp()); }
+        s.age = 300; float before = s.strength(0); s.endSoon();
         float after = s.strength(0); s.age++; float next = s.strength(0);
         is(Math.abs(after - before) < 1e-4 && next <= after, "stopping fades from where it is, never jumping up: " + before + " -> " + after + " -> " + next);
         is(s.ending(), "a stopped storm is ending");
@@ -33,7 +37,7 @@ public class WeatherTest {
         is(turn < 1, "it turns slowly, under a degree a second: " + turn);
         is(Wind.seasonBase(7) > Wind.seasonBase(4), "autumn is windier than summer");
 
-        Storm t = new Storm(2, StormType.TORNADO, 0, 0, 0, 0, 8, 6000, 3000, 2);
+        Storm t = new Storm(2, StormType.TORNADO, 0, 0, 0, 0, 8, 3600, 1800, 2);
         Vec3 v = Whirl.push(t, 10, 0, 0, Vec3.ZERO, 1, 1);
         is(v != null && v.z > 0 && v.x < 0, "a tornado carries you round and draws you in: " + v);
         Vec3 up = Whirl.push(t, 4, 2, 0, Vec3.ZERO, 1, 1);

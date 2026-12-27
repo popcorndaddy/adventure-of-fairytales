@@ -1,17 +1,17 @@
 package com.aof.weather.storm;
 
 /**
- * The kinds of storm. Radius and life are ranges; {@code weight[sub]} is how likely the storm is in each of the twelve
+ * The kinds of storm. Radius and life are ranges (owner, 26 Dec 20:38: a storm lasts 2 to 3 minutes at most, fades in included); {@code weight[sub]} is how likely the storm is in each of the twelve
  * sub-seasons (early spring .. late winter), 0 for never. {@code wind} is the wind strength the storm brings.
  */
 public enum StormType {
     //               min r, max r, min life, max life (ticks), wind,  early spring .. late winter
-    BLIZZARD   (150, 240, 9600, 21600, .75f, w(.25f, 0, 0,  0, 0, 0,  0, 0, .3f,  .8f, 1, .8f)),
-    RAINSTORM  (130, 220, 7200, 18000, .55f, w(.6f, .8f, .9f, 1, 1, .9f, .6f, .4f, .3f, .1f, .1f, .2f)),
-    HIGH_WIND  (200, 300, 6000, 14400, .9f,  w(.6f, .5f, .4f, .2f, .2f, .3f, .8f, 1, 1, .5f, .4f, .5f)),
-    SANDSTORM  (140, 220, 6000, 14400, .8f,  w(.4f, .5f, .7f, .9f, 1, 1, .8f, .5f, .4f, .2f, .2f, .3f)),
-    DUST_DEVIL (3, 5, 600, 2400, .4f,       w(.2f, .4f, .6f, .8f, 1, 1, .7f, .4f, .2f, 0, 0, 0)),
-    TORNADO    (7, 11, 2400, 6000, 1f,      w(0, .3f, .7f, 1, 1, .6f, .1f, 0, 0, 0, 0, 0));
+    BLIZZARD   (150, 240, 2400, 3600, .75f, w(.25f, 0, 0,  0, 0, 0,  0, 0, .3f,  .8f, 1, .8f)),
+    RAINSTORM  (130, 220, 2400, 3600, .55f, w(.6f, .8f, .9f, 1, 1, .9f, .6f, .4f, .3f, .1f, .1f, .2f)),
+    HIGH_WIND  (200, 300, 2400, 3600, .9f,  w(.6f, .5f, .4f, .2f, .2f, .3f, .8f, 1, 1, .5f, .4f, .5f)),
+    SANDSTORM  (140, 220, 2400, 3600, .8f,  w(.4f, .5f, .7f, .9f, 1, 1, .8f, .5f, .4f, .2f, .2f, .3f)),
+    DUST_DEVIL (3, 5, 1800, 3000, .4f,       w(.2f, .4f, .6f, .8f, 1, 1, .7f, .4f, .2f, 0, 0, 0)),
+    TORNADO    (7, 11, 2400, 3600, 1f,      w(0, .3f, .7f, 1, 1, .6f, .1f, 0, 0, 0, 0, 0));
 
     public final int minRadius, maxRadius, minLife, maxLife;
     public final float wind;
