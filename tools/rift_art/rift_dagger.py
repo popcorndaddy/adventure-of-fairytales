@@ -45,11 +45,30 @@ def build(out):
         for x, ch in enumerate(row):
             if ch in PAL: im.putpixel((x, y), PAL[ch] + (255,))
     im.save(os.path.join(out, 'rift_blade.png'))
+    # galaxy version (owner, 26 Dec 20:53: "a mystical magic galaxy rift blade"): the blade's face is cut out of the
+    # base and drawn as the End portal's moving starfield through this mask, behind the tear
+    base = im.copy(); mask = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    for y, row in enumerate(GRID):
+        for x, ch in enumerate(row):
+            if ch in 'de' and y <= 10:                  # the violet stays as a see-through haze over the stars
+                base.putpixel((x, y), PAL[ch] + (120,)); mask.putpixel((x, y), (255, 255, 255, 255))
+    base.save(os.path.join(out, 'rift_blade_frame.png')); mask.save(os.path.join(out, 'rift_blade_void.png'))
+    # the tear (on the plain icon) / a glint of light that runs down the blade over the stars (galaxy version)
     frames = Image.new('RGBA', (16, 64), (0, 0, 0, 0))
     for f in range(4):
         for i, (x, y, b) in enumerate(TEAR):
             lift = 1 if (i - f) % 4 == 0 else 0
             frames.putpixel((x, y + f * 16), GLOW[min(2, b + lift)] + (255,))
+    glint = Image.new('RGBA', (16, 16 * 8), (0, 0, 0, 0))
+    for f in range(8):
+        k = f - 1                                   # one frame of rest, then the glint runs tip to guard
+        for i, (x, y, b) in enumerate(TEAR):
+            if i == k: glint.putpixel((x, y + f * 16), GLOW[2] + (255,))
+            elif i == k - 1: glint.putpixel((x, y + f * 16), GLOW[1] + (170,))
+            elif i == k - 2: glint.putpixel((x, y + f * 16), GLOW[0] + (90,))
+    glint.save(os.path.join(out, 'rift_blade_glint.png'))
+    with open(os.path.join(out, 'rift_blade_glint.png.mcmeta'), 'w') as fh:
+        json.dump({"animation": {"frametime": 3, "frames": [0, {"index": 0, "time": 30}, 1, 2, 3, 4, 5, 6, 7]}}, fh)
     frames.save(os.path.join(out, 'rift_blade_tear.png'))
     with open(os.path.join(out, 'rift_blade_tear.png.mcmeta'), 'w') as fh:
         json.dump({"animation": {"frametime": 4, "interpolate": True}}, fh)

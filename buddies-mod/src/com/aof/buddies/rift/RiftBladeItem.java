@@ -105,6 +105,33 @@ public class RiftBladeItem extends SwordItem {
         return b.toString();
     }
 
+    /** Hits burst into starlight with a chime. */
+    @Override public boolean hurtEnemy(ItemStack s, net.minecraft.world.entity.LivingEntity target, net.minecraft.world.entity.LivingEntity by) {
+        if (target.level() instanceof ServerLevel l) {
+            double y = target.getY() + target.getBbHeight() * .6;
+            l.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, target.getX(), y, target.getZ(), 8, .2, .25, .2, .06);
+            l.sendParticles(net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL, target.getX(), y, target.getZ(), 14, .25, .3, .25, .2);
+            l.playSound(null, target.getX(), y, target.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1, .8f + l.random.nextFloat() * .4f);
+        }
+        return super.hurtEnemy(s, target, by);
+    }
+
+    @Override public boolean onEntitySwing(ItemStack s, net.minecraft.world.entity.LivingEntity e) {
+        if (e.level().isClientSide) net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
+                () -> () -> com.aof.buddies.rift.client.RiftBladeFx.swing(e, e.swingingArm == null ? InteractionHand.MAIN_HAND : e.swingingArm));
+        return false;
+    }
+
+    @Override public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> c) {
+        c.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+            private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer r;
+            @Override public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                if (r == null) r = new com.aof.buddies.rift.client.RiftBladeRenderer();
+                return r;
+            }
+        });
+    }
+
     @Override public void appendHoverText(ItemStack s, @Nullable Level l, List<Component> tip, TooltipFlag f) {
         Home h = home(s);
         if (h == null) tip.add(Component.translatable("item.aof_buddies.rift_blade.tip_unbound").withStyle(ChatFormatting.GRAY));

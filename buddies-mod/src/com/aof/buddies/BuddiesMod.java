@@ -138,6 +138,7 @@ public class BuddiesMod {
         if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
         {
             com.aof.buddies.stamp.client.StampClient.init(bus);
+            com.aof.buddies.rift.client.RiftClient.init(bus);
             com.aof.buddies.leafy.client.StoreroomClient.init();   // outlines while holding the staff
         }
         ENTITIES.register(bus);
