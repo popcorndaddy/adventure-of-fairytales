@@ -91,3 +91,17 @@ the walk-through is planned.
 7. Every hybrid seed (Honeybloom, the five set crops, Crownflower) is made on the Infusion Altar from its two parent seeds,
    Bloom Pollen and a few essences; field crossing and its 5% chance go away. Colten: "1" (every hybrid on the altar).
    Crownflower stays on the plain Infusion Altar, because the Hive Altar is built from it.
+
+## Stop 5: set bees and rare combinations
+- Colten: "we can make it just rain as well so it isnt so limited, and make it to where a thunderstorm and lightning rod next
+  to it or ontop increases your chances at a "thor' variant. i dont like the ember bees ability, i think the idea of bees
+  being forced into a location to change is a little hard for some people to grasp and might be overwhelming to find if its
+  hard, i think some cool way to make them work is a better idea, maybe a "ritual" of sorts, unique to each one, or
+  something similar to the dragon forge but more.... bee related and playing out a different way. i like the name of the
+  two new bees though. 5) you can drop that part. 6) sure, i dont want it to set it back to where youre just waiting 90% of
+  the time. 7) other hives can sit nearby, but maybe you should muffle them with wool or find some way to make that work
+  better. im just shooting examples"
+- So: Thunder guard works in any rain; storm plus a lightning rod raises the Thor chance. Ember's furnace job goes. Set bees
+  change through a ritual instead of a place (details asked). Grove Bee (Verdant) and Wraith Bee (Soulforged) approved as
+  names. Storm-fed field loses the hybrid bonus. Ghost Comb any night, more on full moons. Silent grove allows nearby hives
+  that are muffled (details asked).
