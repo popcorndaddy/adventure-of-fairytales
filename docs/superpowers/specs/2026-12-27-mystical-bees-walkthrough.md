@@ -234,3 +234,9 @@ the walk-through is planned.
   middle surrounded by ingots makes our set. thats what i wanted 3)" (message ended there)
 - So: Verdant uses the Thorn dragon and Soul the Umbral dragon (both in progress); Storm lightning, Ember fire, Frost ice.
   Every piece: its dragonscale piece in the centre, ringed by 8 ingots (32 ingots a set).
+- Colten: "3) this is fine. the long weapons make sense 4) what do templates normally take to craft? im sure they very but im
+  curious. 5) yeah i meant the draining over time. and the weather would add a small boost its a cool easter egg type
+  feature. 6) 10 is fine. and stay."
+- So: dragon bone handles on the Thunderstrike Hammer, Tempest Spear, Ember Greataxe, Soul Scythe and the five staffs. Bars
+  fill from kills (10 kills to fill), never drain over time, stay on death; the set's own weather or place gives a small bonus.
+  Template: explained vanilla (found in structures, copied with 7 diamonds and the matching block); proposal asked.
