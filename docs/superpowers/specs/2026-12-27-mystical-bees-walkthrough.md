@@ -288,3 +288,8 @@ the walk-through is planned.
 - So: about 10 new Farmer's Delight dishes with our honey and pollens (list proposed). Bees tend every Delight mod's crops.
   Bait idea kept, but not honey (Waxworms proposed). Naturalist butterfly visits count very slightly toward Thriving. Mead
   works as a Farmer's Delight drink with its comfort bonus.
+- Colten: "8) the echo stuff should have a different use, its the same for everything. 9) maybe this can just give you
+  nourishment for a while. and the porridge needs to be made in the pot with a bowl. the rest is great"
+- So: Waxworm bait (Tide and Aquaculture) and dishes 1-7 and 10 approved. Ancient Honey Bread gives Farmer's Delight
+  Nourishment. Echo Pollen Porridge is cooked in the pot with a bowl and needs a new effect (proposed: immune to the Darkness
+  effect for a while).
