@@ -50,6 +50,19 @@ public final class EasterEggs {
     }
 
     /** The egg a new bee of this species turns out to be, or "" for an ordinary one. */
+    /**
+     * Like {@link #roll(String, RandomSource)}, with the odds raised for the Thor look-alike when a Gale Bee turns in a
+     * thunderstorm with a lightning rod by or on its hive (owner, 27 Dec; JobRules.thorChance).
+     */
+    public static String roll(String speciesPath, RandomSource random, boolean thundering, boolean rodNear) {
+        var e = BY_SPECIES.get(speciesPath);
+        if (e == null || !THOR.equals(e.getKey())) return roll(speciesPath, random);
+        int odds = e.getValue().getAsInt();
+        if (odds <= 0) return "";
+        double chance = com.aof.mysticalbees.species.jobs.JobRules.thorChance(1.0 / odds, thundering, rodNear);
+        return random.nextDouble() < chance ? THOR : "";
+    }
+
     public static String roll(String speciesPath, RandomSource random) {
         var e = BY_SPECIES.get(speciesPath);
         if (e == null) return "";

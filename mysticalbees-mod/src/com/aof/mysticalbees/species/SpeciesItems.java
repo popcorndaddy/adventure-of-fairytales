@@ -85,6 +85,8 @@ public final class SpeciesItems {
     public static final RegistryObject<Item> MUFFLING_CHARM = MysticalBees.ITEMS.register("muffling_charm",
             () -> new MysticalBees.TipItem(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON), "tooltip.mysticalbees.muffling_charm"));
     /** The Mister (steam garden): keeps a 5 by 5 patch of crops Thriving while it has Mist Pollen. */
+    /** The Spider Bee's web (rework batch 1, owner 27 Dec): holds only hostile mobs, never kept, never in a tab. */
+    public static final RegistryObject<Block> BEE_SILK = MysticalBees.BLOCKS.register("bee_silk", com.aof.mysticalbees.species.jobs.BeeSilkBlock::new);
     public static final RegistryObject<Block> MISTER = MysticalBees.BLOCKS.register("mister", com.aof.mysticalbees.combos.MisterBlock::new);
     public static final RegistryObject<Item> MISTER_ITEM = MysticalBees.ITEMS.register("mister",
             () -> new MysticalBees.TipBlockItem(MISTER.get(), new Item.Properties(), "tooltip.mysticalbees.mister"));

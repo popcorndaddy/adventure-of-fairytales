@@ -46,6 +46,15 @@ public final class GardenRules {
         return new Plot(points, now + heirloomDuration(base, true), now);
     }
 
+    /** The Mister (owner, 27 Dec): Thriving lasts this many times as long in its patch... */
+    public static final int MISTER_MULTIPLIER = 2;
+    /** ...and a Thriving crop there gets this extra chance of one more stage each time it grows. */
+    public static final double MISTER_GROWTH_CHANCE = 0.15;
+
+    public static long mistedDuration(long duration, boolean misted) {
+        return misted ? duration * MISTER_MULTIPLIER : duration;
+    }
+
     /** Whether a bee should bother visiting: no record, not Thriving, or under half its time left. */
     public static boolean wantsVisit(Plot p, long now, long duration) {
         return p == null || !p.thriving(now) || p.until() - now < duration / 2;

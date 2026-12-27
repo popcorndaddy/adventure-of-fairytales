@@ -80,9 +80,91 @@ public final class JobRules {
     /** Ticks between two strikes from the same hive. */
     public static final int GUARD_COOLDOWN = 100;
 
-    /** Only in a thunderstorm, only hostile mobs, never protected ones (players, pets, villagers), once a cooldown. */
-    public static boolean mayStrike(boolean thundering, boolean hostile, boolean protectedMob, long ticksSinceLast) {
-        return thundering && hostile && !protectedMob && ticksSinceLast >= GUARD_COOLDOWN;
+    /**
+     * Only in rain (owner, 27 Dec: "we can make it just rain as well so it isnt so limited"; a thunderstorm counts as
+     * rain), only hostile mobs, never protected ones (players, pets, villagers), once a cooldown.
+     */
+    public static boolean mayStrike(boolean raining, boolean hostile, boolean protectedMob, long ticksSinceLast) {
+        return raining && hostile && !protectedMob && ticksSinceLast >= GUARD_COOLDOWN;
+    }
+
+    /**
+     * The Thor look-alike's chance when a Gale Bee turns into a Thunder Bee (owner, 27 Dec: "a thunderstorm and lightning
+     * rod next to it or ontop increases your chances at a thor variant"): four times the usual chance in a thunderstorm
+     * with a lightning rod by or on the hive, never more than 1 in 25.
+     */
+    public static double thorChance(double base, boolean thundering, boolean rodNear) {
+        return thundering && rodNear ? Math.min(base * 4, 0.04) : base;
+    }
+
+    // ---------------------------------------------------------------- the three limits on every hive job (owner, 27 Dec)
+    /**
+     * "i like all of these limits": a job runs only while its bees are content (a bee that is uneasy or Unhappy does no
+     * job; a bee eased by a climate block counts as content), only while bees are out working (a hive's mark lasts a
+     * little after its bees go in: HiveMarks), and two hives with the same job in one spot count as one (HiveMarks.claim).
+     */
+    public static boolean works(Comfort c) {
+        return c == Comfort.CONTENT || c == Comfort.EASED;
+    }
+
+    /** A spot's job may run again once this many ticks have passed since any hive with that job last worked near it. */
+    public static final int CLAIM_TICKS = 160;
+
+    public static boolean claimFree(long lastWorkNearby, long now) {
+        return now - lastWorkNearby >= CLAIM_TICKS;
+    }
+
+    // ---------------------------------------------------------------- rime (Rime Bee; owner, 27 Dec)
+    public enum Still { WATER_SOURCE, ICE, OTHER }
+
+    /** What the Rime Bee leaves: still water becomes ice, ice becomes packed ice, nothing else changes. */
+    public enum Frozen2 { ICE, PACKED_ICE, NONE }
+
+    /**
+     * Still water freezes to ice and ice to packed ice, only where the block above is open (so a pond, not a pipe) and
+     * never next to farmland, so a farm's water is never frozen away.
+     */
+    public static Frozen2 freeze(Still s, boolean openAbove, boolean farmlandBeside) {
+        if (!openAbove || farmlandBeside) return Frozen2.NONE;
+        return switch (s) { case WATER_SOURCE -> Frozen2.ICE; case ICE -> Frozen2.PACKED_ICE; case OTHER -> Frozen2.NONE; };
+    }
+
+    // ---------------------------------------------------------------- glow, grave and cinder (owner, 27 Dec)
+    /** No hostile mob spawns naturally within this many blocks of a working Glow Bee hive. */
+    public static final int GLOW_RANGE = 6;
+
+    public static boolean glowStopsSpawn(boolean hostile, boolean natural, double distSq) {
+        return hostile && natural && distSq <= GLOW_RANGE * GLOW_RANGE;
+    }
+
+    /** Undead killed within this many blocks of a working Grave Bee hive drop Soul Wax this often. */
+    public static final int GRAVE_RANGE = 6;
+    public static final double SOUL_WAX_CHANCE = 0.25;
+
+    public static boolean graveDropsWax(boolean undead, double distSq, double roll) {
+        return undead && distSq <= GRAVE_RANGE * GRAVE_RANGE && roll < SOUL_WAX_CHANCE;
+    }
+
+    /** A working Cinder Bee hive warms hives within this many blocks: their hot bees count as being in their climate. */
+    public static final int CINDER_WARM_RANGE = 5;
+    /** Raw food on the ground within this many blocks cooks after lying there this long (10 seconds). */
+    public static final int CINDER_COOK_RANGE = 4, CINDER_COOK_TICKS = 200;
+
+    public static boolean cinderWarms(Band beeBand, double distSq) {
+        return beeBand == Band.HOT && distSq <= CINDER_WARM_RANGE * CINDER_WARM_RANGE;
+    }
+
+    public static boolean cooked(long lyingTicks) {
+        return lyingTicks >= CINDER_COOK_TICKS;
+    }
+
+    // ---------------------------------------------------------------- ember_guard (Ember Bee; owner, 27 Dec: "b")
+    /** Hostile mobs within this many blocks of a working Ember Bee hive catch fire for 4 seconds, every 2 seconds. */
+    public static final int EMBER_GUARD_RANGE = 6, EMBER_FIRE_SECONDS = 4, EMBER_GUARD_EVERY = 40;
+
+    /** Only hostile mobs that can burn, never protected ones (players, pets, villagers), and only within range. */
+    public static boolean emberGuardBurns(boolean hostile, boolean protectedMob, boolean fireImmune, double distSq) {
+        return hostile && !protectedMob && !fireImmune && distSq <= EMBER_GUARD_RANGE * EMBER_GUARD_RANGE;
     }
 
     // ---------------------------------------------------------------- climate comfort
@@ -138,15 +220,6 @@ public final class JobRules {
     /** Ice melting where water can't stay (the Nether) leaves nothing, as vanilla's ice does. */
     public static Melt meltedIce(boolean ultraWarm) {
         return ultraWarm ? Melt.CLEAR : Melt.WATER;
-    }
-
-    /** hearth (Ember Bee): a lit furnace near the hive gets one extra tick every this many ticks (about 25% faster). */
-    public static final int HEARTH_EVERY = 4;
-    /** How far from an Ember hive a furnace, smoker or blast furnace counts. */
-    public static final int HEARTH_RANGE = 4;
-
-    public static boolean hearthTick(long gameTime) {
-        return gameTime % HEARTH_EVERY == 0;
     }
 
     /** quiet_sculk (Echo Bee): sculk near the hive hears nothing within this many blocks. */

@@ -50,6 +50,14 @@ public final class MBJeiData {
                 Component.translatable("jei.mysticalbees.effect.wreath", pct(MBConfig.WREATH_CHANCE.get()))));
         out.add(new CharmPage(new ItemStack(MysticalBees.BLOOM_BUNDLE.get()),
                 Component.translatable("jei.mysticalbees.effect.bloom", times(MBConfig.BLOOM_MULTIPLIER.get()))));
+        out.add(new CharmPage(new ItemStack(MysticalBees.GREATER_HONEYCOMB_WREATH.get()),
+                Component.translatable("jei.mysticalbees.effect.wreath", pct(MBConfig.GREATER_WREATH_CHANCE.get()))));
+        out.add(new CharmPage(new ItemStack(MysticalBees.GREATER_BLOOM_BUNDLE.get()),
+                Component.translatable("jei.mysticalbees.effect.bloom", times(MBConfig.GREATER_BLOOM_MULTIPLIER.get()))));
+        // rework batch 1: farming charms (their numbers live in CharmRules)
+        for (RegistryObject<net.minecraft.world.item.Item> c : List.of(MysticalBees.SEASON_CHARM, MysticalBees.ORCHARD_CHARM,
+                MysticalBees.REED_CHARM, MysticalBees.HERBALISTS_CHARM, MysticalBees.SHEPHERDS_CHARM, MysticalBees.RICH_SOIL_CHARM))
+            out.add(new CharmPage(new ItemStack(c.get()), Component.translatable("jei.mysticalbees.effect." + c.getId().getPath())));
         int tier = 0;
         for (RegistryObject<net.minecraft.world.item.Item> c : MysticalBees.ESSENCE_CHARMS) {
             ItemStack s = new ItemStack(c.get());

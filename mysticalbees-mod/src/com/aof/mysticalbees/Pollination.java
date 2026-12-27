@@ -56,10 +56,18 @@ public final class Pollination {
         return state.getBlock() instanceof MysticalCropBlock b ? b.getCrop() : null;
     }
 
-    /** A crop bees tend: any Mystical Agriculture crop, or (config vanillaCrops) one in the bee_tended_crops tag. */
+    /**
+     * A crop bees tend: any Mystical Agriculture crop, or (config vanillaCrops) any farm crop out of the box (owner,
+     * 27 Dec: "they should tend every farm crop out the box"): every crop block and stem, and anything in the
+     * minecraft:crops tag (Farmer's Delight and its add-ons, Hexerei and other farm mods), plus the bee_tended_crops tag
+     * for anything else a pack wants. Only blocks with a growth stage to read count.
+     */
     public static boolean tendable(BlockState state) {
         if (state.getBlock() instanceof MysticalCropBlock) return true;
-        return MBConfig.VANILLA_CROPS.get() && state.is(BEE_TENDED) && stage(state) != null;
+        if (!MBConfig.VANILLA_CROPS.get()) return false;
+        Block b = state.getBlock();
+        boolean farmCrop = b instanceof CropBlock || b instanceof StemBlock || state.is(net.minecraft.tags.BlockTags.CROPS) || state.is(BEE_TENDED);
+        return farmCrop && stage(state) != null;
     }
 
     /** {age, max age} of a growing crop, or null when the block has no age to read. */
@@ -177,9 +185,11 @@ public final class Pollination {
                 com.aof.mysticalbees.species.HiveSurvey.meadowAndBloomNear(level, pos));   // good neighbours (bible section 6)
         long duration = GardenRules.duration(MBConfig.THRIVE_TICKS.get(), distinctKinds(level, pos),
                 MBConfig.VARIETY_KINDS.get(), MBConfig.VARIETY_MULTIPLIER.get());
-        if (Charms.has(PostIndex.charmsReaching(level, pos), Charms.Kind.BLOOM))
-            duration = Math.round(duration * MBConfig.BLOOM_MULTIPLIER.get());
+        var charms = PostIndex.charmsReaching(level, pos);
+        if (Charms.has(charms, Charms.Kind.GREATER_BLOOM)) duration = Math.round(duration * MBConfig.GREATER_BLOOM_MULTIPLIER.get());
+        else if (Charms.has(charms, Charms.Kind.BLOOM)) duration = Math.round(duration * MBConfig.BLOOM_MULTIPLIER.get());
         duration = GardenRules.heirloomDuration(duration, garden.heirloom(pos));   // Heirloom crops (phase 6)
+        duration = GardenRules.mistedDuration(duration, garden.misted(pos, now));   // a working Mister (owner, 27 Dec)
         GardenRules.Plot p = garden.visit(pos, add, now, duration);
         if (!was && p.thriving(now)) level.sendParticles(MysticalBees.THRIVE_GLINT.get(), x, y, z, 8, 0.3, 0.25, 0.3, 0.0);
         else level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 6, 0.3, 0.25, 0.3, 0.0);

@@ -121,7 +121,7 @@ public final class SelfTest {
             step("Phase 7d: Verdantforged gear", () -> verdant(origin));
         } finally {
             // take charms off first, or removing a post would drop its charm into the world
-            for (com.aof.mysticalbees.garden.GardenPostBlockEntity pb : posts) pb.takeCharm();
+            for (com.aof.mysticalbees.garden.GardenPostBlockEntity pb : posts) while (pb.hasCharm()) pb.takeCharm();
             com.aof.mysticalbees.garden.GardenEvents.wreathChanceOverride = null;
             Pollination.essenceCharmOverride = null;
             Pollination.pollenDropOverride = null;
@@ -570,8 +570,9 @@ public final class SelfTest {
                 check(level.getBlockState(misterPos).getValue(com.aof.mysticalbees.combos.MisterBlock.MISTING) && m.stored() == 63,
                         "A loaded Mister starts misting and uses one pollen", "stored " + m.stored());
                 m.renew(level, misterPos);
-                check(com.aof.mysticalbees.garden.GardenData.get(level).thriving(ground.above(), level.getGameTime()),
-                        "A crop next to a misting Mister is Thriving with no bees", "it isn't");
+                var gd = com.aof.mysticalbees.garden.GardenData.get(level);
+                check(gd.misted(ground.above(), level.getGameTime()) && !gd.thriving(ground.above(), level.getGameTime()),
+                        "A misting Mister helps the crop beside it but bees are still needed to make it Thriving", "it didn't");
                 check(m.takeAll() == 63 && m.stored() == 0, "An empty hand takes the stored pollen back out", "it didn't");
             } else bad("The Mister has its block entity");
             // Ectoplasm on a Soul Jar
@@ -1111,17 +1112,27 @@ public final class SelfTest {
 
         FakePlayer fp = FakePlayerFactory.getMinecraft(level);
         fp.setShiftKeyDown(false);
-        fp.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(MysticalBees.BLOOM_BUNDLE.get(), 2));
+        fp.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(MysticalBees.GREATER_HONEYCOMB_WREATH.get(), 2));
         var r1 = level.getBlockState(p.above()).use(level, fp, InteractionHand.MAIN_HAND, hit(p.above()));
-        check(post.charm().is(wreath) && fp.getMainHandItem().getCount() == 2,
-                "A second charm doesn't replace the first", "result " + r1 + ", post holds " + post.charm());
+        check(post.charm(com.aof.mysticalbees.garden.Charms.Slot.GROWTH).is(wreath) && fp.getMainHandItem().getCount() == 2,
+                "A second growth charm doesn't replace the first", "result " + r1 + ", post holds " + post.charms());
+        fp.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(MysticalBees.BLOOM_BUNDLE.get(), 2));
+        level.getBlockState(p.above()).use(level, fp, InteractionHand.MAIN_HAND, hit(p.above()));
+        fp.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(MysticalBees.ESSENCE_CHARMS.get(0).get(), 1));
+        level.getBlockState(p.above()).use(level, fp, InteractionHand.MAIN_HAND, hit(p.above()));
+        check(post.charms().size() == 3 && reaches(p.offset(2, 0, 0), MysticalBees.BLOOM_BUNDLE.get()) && reaches(p.offset(2, 0, 0), wreath),
+                "A post holds one charm of each slot, three in all, and every one reaches its crops", "the post holds " + post.charms());
         fp.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         fp.getInventory().clearContent();
         fp.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(net.minecraft.world.item.Items.SHIELD));   // a shield must not get in the way
         level.getBlockState(p.above(2)).use(level, fp, InteractionHand.MAIN_HAND, hit(p.above(2)));
+        boolean newest = fp.getInventory().countItem(MysticalBees.ESSENCE_CHARMS.get(0).get()) == 1 && post.charms().size() == 2;
+        check(newest, "Right-click with an empty hand takes the newest charm back first", "post holds " + post.charms());
+        level.getBlockState(p.above(2)).use(level, fp, InteractionHand.MAIN_HAND, hit(p.above(2)));
+        level.getBlockState(p.above(2)).use(level, fp, InteractionHand.MAIN_HAND, hit(p.above(2)));
         boolean back = fp.getInventory().countItem(wreath) == 1;
-        check(!post.hasCharm() && back, "Right-click with an empty hand takes the charm back, even holding a shield",
-                "post holds " + post.charm() + ", player got it: " + back);
+        check(!post.hasCharm() && back, "Right-click with an empty hand takes the charms back, even holding a shield",
+                "post holds " + post.charms() + ", player got it: " + back);
         fp.getInventory().clearContent();
         fp.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
         CompoundTag sync = post.getUpdateTag();
@@ -1183,6 +1194,7 @@ public final class SelfTest {
             com.aof.mysticalbees.garden.GardenEvents.essenceChanceOverride = 0.0;
             Pollination.essenceCharmOverride = 1.0;
             int without = count(Pollination.harvest(level, e, ripe, new ArrayList<>()), essence);
+            while (postA.hasCharm()) postA.takeCharm();
             postA.setCharm(stack(MysticalBees.ESSENCE_CHARMS.get(0)));
             int with = count(Pollination.harvest(level, e, ripe, new ArrayList<>()), essence);
             check(without == 0 && with == 1, "An Essence Charm adds essence at harvest", "without " + without + ", with " + with);
@@ -1206,6 +1218,7 @@ public final class SelfTest {
 
         BlockPos b = o.offset(8, 7, 2);
         planted(b, ib, 1);
+        while (postA.hasCharm()) postA.takeCharm();
         postA.setCharm(stack(MysticalBees.BLOOM_BUNDLE));
         g.remove(b);
         long now = level.getGameTime();
@@ -1404,8 +1417,18 @@ public final class SelfTest {
 
         int charmPages = com.aof.mysticalbees.compat.MBJeiData.charms().size();
         int crossPages = com.aof.mysticalbees.compat.MBJeiData.crossings().size();
-        int wantCharms = 2 + MysticalBees.ESSENCE_CHARMS.size() + com.aof.mysticalbees.garden.Charms.HYBRID_POLLENS.size();   // every hybrid pollen (four more came with Botany)
+        int wantCharms = 10 + MysticalBees.ESSENCE_CHARMS.size() + com.aof.mysticalbees.garden.Charms.HYBRID_POLLENS.size();   // every hybrid pollen (four more came with Botany); 8 more charms came with rework batch 1
         check(charmPages == wantCharms, "JEI shows a page for every charm", charmPages + " pages, expected " + wantCharms);
+        // rework batch 1: which plants the farming charms speed up, and which hook each charm takes
+        check(com.aof.mysticalbees.garden.CharmEvents.plant(Blocks.OAK_SAPLING.defaultBlockState()) == com.aof.mysticalbees.garden.CharmRules.Plant.ORCHARD
+                        && com.aof.mysticalbees.garden.CharmEvents.plant(Blocks.SUGAR_CANE.defaultBlockState()) == com.aof.mysticalbees.garden.CharmRules.Plant.REED
+                        && com.aof.mysticalbees.garden.CharmEvents.plant(Blocks.KELP.defaultBlockState()) == com.aof.mysticalbees.garden.CharmRules.Plant.REED
+                        && com.aof.mysticalbees.garden.CharmEvents.plant(Blocks.WHEAT.defaultBlockState()) == com.aof.mysticalbees.garden.CharmRules.Plant.NONE,
+                "The Orchard Charm speeds saplings, the Reed Charm sugar cane and kelp, and neither touches wheat", "a plant is sorted wrongly");
+        check(com.aof.mysticalbees.garden.Charms.slot(stack(MysticalBees.SHEPHERDS_CHARM)) == com.aof.mysticalbees.garden.Charms.Slot.GROWTH
+                        && com.aof.mysticalbees.garden.Charms.slot(stack(MysticalBees.GREATER_BLOOM_BUNDLE)) == com.aof.mysticalbees.garden.Charms.Slot.THRIVING
+                        && com.aof.mysticalbees.garden.Charms.slot(stack(MysticalBees.RICH_SOIL_CHARM)) == com.aof.mysticalbees.garden.Charms.Slot.HARVEST,
+                "Each new charm takes its own hook", "a charm is on the wrong hook");
         check(crossPages == com.aof.mysticalbees.garden.Hybrids.TABLE.size(), "JEI shows a page for every hybrid",
                 crossPages + " pages, expected " + com.aof.mysticalbees.garden.Hybrids.TABLE.size());
         if (ModList.get().isLoaded("jei")) {

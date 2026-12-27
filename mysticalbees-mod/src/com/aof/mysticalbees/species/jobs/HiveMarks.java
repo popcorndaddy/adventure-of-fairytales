@@ -16,9 +16,10 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * The jobs that work from the hive itself rather than from one bee's visit: an Ember Bee hive warms the furnaces near it
- * (hearth), an Echo Bee hive quiets the sculk near it (quiet_sculk), and a Frost Bee hive slows hostile mobs near it
- * (frost_guard, batch 3; owner, 22 Dec: "the option for slowing hostiles is awesome"). A bee working near its hive
+ * The jobs that work from the hive itself rather than from one bee's visit: an Ember Bee hive sets hostile mobs near it
+ * alight (ember_guard; owner, 27 Dec: "b"), an Echo Bee hive quiets the sculk near it (quiet_sculk), a Frost Bee hive
+ * slows hostile mobs near it (frost_guard, batch 3; owner, 22 Dec: "the option for slowing hostiles is awesome"), and
+ * any other job a hive's bees mark it with (the crop bees' jobs, the Glow, Grave and Cinder Bees; {@link #mark}). A bee working near its hive
  * marks it (BeeJobGoal); a mark lasts a while after the bees go inside and is dropped when the hive is gone. Nothing
  * here is saved: marks come back as soon as the bees fly again after a restart.
  */
@@ -26,14 +27,18 @@ public final class HiveMarks {
     /** How long a mark lasts after the last bee of that hive worked (5 minutes): bees stay in the hive for minutes. */
     static final long LASTS = 6000;
 
-    private static final Map<ResourceKey<Level>, Map<Long, Long>> HEARTH = new HashMap<>();
+    private static final Map<ResourceKey<Level>, Map<Long, Long>> EMBER = new HashMap<>();
+    /** Every other job's marks, by job name. */
+    private static final Map<String, Map<ResourceKey<Level>, Map<Long, Long>>> JOBS = new HashMap<>();
+    /** When each spot (job, dimension, a 4 block cell) last saw that job worked, for {@link #claim}. */
+    private static final Map<String, Long> WORKED = new HashMap<>();
     private static final Map<ResourceKey<Level>, Map<Long, Long>> QUIET = new HashMap<>();
     private static final Map<ResourceKey<Level>, Map<Long, Long>> FROST = new HashMap<>();
     private static final Map<ResourceKey<Level>, Map<Long, Long>> MOON = new HashMap<>();
     private static final Map<ResourceKey<Level>, Map<Long, Long>> THUNDER = new HashMap<>();
 
-    static void markHearth(ServerLevel level, BlockPos hive) {
-        HEARTH.computeIfAbsent(level.dimension(), k -> new HashMap<>()).put(hive.asLong(), level.getGameTime() + LASTS);
+    static void markEmber(ServerLevel level, BlockPos hive) {
+        EMBER.computeIfAbsent(level.dimension(), k -> new HashMap<>()).put(hive.asLong(), level.getGameTime() + LASTS);
     }
 
     static void markQuiet(ServerLevel level, BlockPos hive) {
@@ -50,6 +55,61 @@ public final class HiveMarks {
 
     static void markThunder(ServerLevel level, BlockPos hive) {
         THUNDER.computeIfAbsent(level.dimension(), k -> new HashMap<>()).put(hive.asLong(), level.getGameTime() + LASTS);
+    }
+
+    /** Marks a hive as working at {@code job} for a while (its bees are out and content). */
+    public static void mark(ServerLevel level, BlockPos hive, String job) {
+        mark(level, hive, job, LASTS);
+    }
+
+    /**
+     * A guard's mark lasts through the night that follows the bees' last work (half a day), so the Glow Bee's spawn guard
+     * and the Deepslate Bee's blast guard keep a hive safe while its bees sleep, as long as they worked that day.
+     */
+    public static final long GUARD_LASTS = 13000;
+
+    public static void mark(ServerLevel level, BlockPos hive, String job, long lasts) {
+        JOBS.computeIfAbsent(job, j -> new HashMap<>()).computeIfAbsent(level.dimension(), k -> new HashMap<>())
+                .put(hive.asLong(), level.getGameTime() + lasts);
+    }
+
+    /** Working hives with {@code job}. */
+    public static Set<BlockPos> hives(ServerLevel level, String job) {
+        Map<ResourceKey<Level>, Map<Long, Long>> m = JOBS.get(job);
+        return m == null ? new HashSet<>() : live(level, m);
+    }
+
+    /** Is a hive working at {@code job} within {@code range} blocks of {@code pos}? Two such hives count as one. */
+    public static boolean near(ServerLevel level, BlockPos pos, String job, int range) {
+        Map<ResourceKey<Level>, Map<Long, Long>> m = JOBS.get(job);
+        if (m == null || !m.containsKey(level.dimension())) return false;
+        double r2 = (double) range * range;
+        for (BlockPos hive : live(level, m)) if (hive.getCenter().distanceToSqr(pos.getCenter()) <= r2) return true;
+        return false;
+    }
+
+    /** Like {@link #near}, but a hive never counts for itself (a Cinder Bee hive warms its neighbours, not itself). */
+    public static boolean nearOther(ServerLevel level, BlockPos pos, String job, int range) {
+        Map<ResourceKey<Level>, Map<Long, Long>> m = JOBS.get(job);
+        if (m == null || !m.containsKey(level.dimension())) return false;
+        double r2 = (double) range * range;
+        for (BlockPos hive : live(level, m))
+            if (!hive.equals(pos) && hive.getCenter().distanceToSqr(pos.getCenter()) <= r2) return true;
+        return false;
+    }
+
+    /**
+     * One hive's turn at a block job: true when no hive with the same job worked near this hive lately, so two hives with
+     * one job in one spot, or many bees of one hive, still do that job only once (owner, 27 Dec: no stacking).
+     */
+    public static boolean claim(ServerLevel level, BlockPos hive, String job) {
+        String key = job + "@" + level.dimension().location() + "@" + BlockPos.asLong(hive.getX() >> 3, hive.getY() >> 3, hive.getZ() >> 3);
+        long now = level.getGameTime();
+        Long last = WORKED.get(key);
+        if (last != null && !JobRules.claimFree(last, now)) return false;
+        if (WORKED.size() > 8192) WORKED.clear();
+        WORKED.put(key, now);
+        return true;
     }
 
     /** Working Thunder Bee hives (the storm-fed field, combos/StormField). */
@@ -85,7 +145,9 @@ public final class HiveMarks {
     /** Marks belong to one world; a new world in the same game starts with none. */
     @SubscribeEvent
     public static void onServerStopped(net.minecraftforge.event.server.ServerStoppedEvent e) {
-        HEARTH.clear();
+        EMBER.clear();
+        JOBS.clear();
+        WORKED.clear();
         QUIET.clear();
         FROST.clear();
         MOON.clear();
@@ -112,23 +174,24 @@ public final class HiveMarks {
         }
     }
 
-    /** hearth: each lit furnace, smoker or blast furnace near an Ember hive gets an extra tick now and then. */
+    /** ember_guard: hostile mobs within 6 blocks of an Ember hive catch fire for 4 seconds, every 2 seconds. */
     @SubscribeEvent
-    public static void onLevelTick(TickEvent.LevelTickEvent e) {
-        if (e.phase != TickEvent.Phase.END || !(e.level instanceof ServerLevel level) || !JobRules.hearthTick(level.getGameTime())) return;
-        if (!HEARTH.containsKey(level.dimension())) return;
-        Set<BlockPos> done = new HashSet<>();   // two hives near one furnace still give it one extra tick
-        int r = JobRules.HEARTH_RANGE;
-        for (BlockPos hive : live(level, HEARTH)) {
-            for (BlockPos p : BlockPos.betweenClosed(hive.offset(-r, -r, -r), hive.offset(r, r, r))) {
-                if (done.contains(p) || !BeeJobGoal.active(level, p)) continue;
-                var state = level.getBlockState(p);
-                if (!state.hasProperty(net.minecraft.world.level.block.AbstractFurnaceBlock.LIT) || !state.getValue(net.minecraft.world.level.block.AbstractFurnaceBlock.LIT)) continue;
-                if (level.getBlockEntity(p) instanceof net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity furnace) {
-                    BlockPos at = p.immutable();
-                    done.add(at);
-                    net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.serverTick(level, at, state, furnace);
-                }
+    public static void onEmberTick(TickEvent.LevelTickEvent e) {
+        if (e.phase != TickEvent.Phase.END || !(e.level instanceof ServerLevel level)
+                || level.getGameTime() % JobRules.EMBER_GUARD_EVERY != 0 || !EMBER.containsKey(level.dimension())) return;
+        int r = JobRules.EMBER_GUARD_RANGE;
+        Set<Integer> done = new HashSet<>();   // two Ember hives by one mob still light it once
+        for (BlockPos hive : live(level, EMBER)) {
+            var box = new net.minecraft.world.phys.AABB(hive).inflate(r);
+            if (!level.hasChunksAt(BlockPos.containing(box.minX, box.minY, box.minZ), BlockPos.containing(box.maxX, box.maxY, box.maxZ))) continue;
+            for (var m : level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, box)) {
+                double d = m.distanceToSqr(hive.getX() + 0.5, hive.getY() + 0.5, hive.getZ() + 0.5);
+                if (!m.isAlive() || done.contains(m.getId()) || m.isInWaterRainOrBubble()
+                        || !JobRules.emberGuardBurns(m instanceof net.minecraft.world.entity.monster.Enemy, BeeJobGoal.protectedMob(m), m.fireImmune(), d)) continue;
+                done.add(m.getId());
+                m.setSecondsOnFire(JobRules.EMBER_FIRE_SECONDS);
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, m.getX(), m.getY() + m.getBbHeight() * 0.5, m.getZ(),
+                        4, 0.25, 0.3, 0.25, 0.01);
             }
         }
     }

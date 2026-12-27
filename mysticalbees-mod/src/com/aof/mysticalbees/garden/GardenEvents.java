@@ -14,7 +14,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 /**
  * Thriving crops grow faster: each time one grows a stage on its own, it has a chance to grow one more.
- * A Honeycomb Wreath on a Garden Post in range gives its own separate chance of one more stage, on any tended crop.
+ * A Honeycomb Wreath (or the Greater one) on a Garden Post in range gives its own separate chance of one more stage, on
+ * any tended crop. A working Mister adds a little more for Thriving crops in its patch.
  * Mystical Agriculture's crops call CropBlock.randomTick, which fires Forge's CropGrowEvent.Post, so no mixin is needed.
  */
 public final class GardenEvents {
@@ -35,15 +36,25 @@ public final class GardenEvents {
         BlockPos pos = e.getPos();
         BlockState state = level.getBlockState(pos);
         if (!Pollination.tendable(state)) return;
-        if (GardenData.get(level).thriving(pos, level.getGameTime())) {
+        GardenData garden = GardenData.get(level);
+        long now = level.getGameTime();
+        if (garden.thriving(pos, now)) {
             double chance = chanceOverride != null ? chanceOverride : MBConfig.EXTRA_GROWTH_CHANCE.get();
             if (level.getRandom().nextDouble() < chance) {
                 extraStage(level, pos, state);
                 state = level.getBlockState(pos);
             }
+            // a working Mister: a little faster again (owner, 27 Dec)
+            if (garden.misted(pos, now) && level.getRandom().nextDouble() < GardenRules.MISTER_GROWTH_CHANCE) {
+                extraStage(level, pos, state);
+                state = level.getBlockState(pos);
+            }
         }
-        if (Charms.has(PostIndex.charmsReaching(level, pos), Charms.Kind.WREATH)) {
-            double wreath = wreathChanceOverride != null ? wreathChanceOverride : MBConfig.WREATH_CHANCE.get();
+        var charms = PostIndex.charmsReaching(level, pos);
+        boolean greater = Charms.has(charms, Charms.Kind.GREATER_WREATH);
+        if (greater || Charms.has(charms, Charms.Kind.WREATH)) {
+            double wreath = wreathChanceOverride != null ? wreathChanceOverride
+                    : greater ? MBConfig.GREATER_WREATH_CHANCE.get() : MBConfig.WREATH_CHANCE.get();
             if (level.getRandom().nextDouble() < wreath) extraStage(level, pos, state);
         }
     }

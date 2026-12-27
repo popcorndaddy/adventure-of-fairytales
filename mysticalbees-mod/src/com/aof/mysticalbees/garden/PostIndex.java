@@ -57,8 +57,8 @@ public final class PostIndex {
                 for (BlockPos p : List.copyOf(posts)) {   // a copy: reading a block entity can add to the index
                     if (!CrossRules.reaches(p.getX(), p.getY(), p.getZ(), crop.getX(), crop.getY(), crop.getZ())) continue;
                     if (!level.isLoaded(p) || !(level.getBlockEntity(p) instanceof GardenPostBlockEntity post) || !post.hasCharm()) continue;
-                    ItemStack c = post.charm();
-                    if (out.stream().noneMatch(o -> ItemStack.isSameItem(o, c))) out.add(c);
+                    for (ItemStack c : post.charms())
+                        if (out.stream().noneMatch(o -> ItemStack.isSameItem(o, c))) out.add(c);
                 }
             }
         return out;

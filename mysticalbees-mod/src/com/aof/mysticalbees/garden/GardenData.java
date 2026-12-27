@@ -61,6 +61,21 @@ public class GardenData extends SavedData {
         setDirty();
     }
 
+    /** Crops in a working Mister's patch, until when (kept in memory only: a Mister renews its patch every few seconds). */
+    private final Map<Long, Long> misted = new java.util.HashMap<>();
+
+    /** The Mister (owner, 27 Dec: a fertiliser that still needs bees) marks a crop in its patch until {@code until}. */
+    public void mist(BlockPos pos, long until) { misted.merge(pos.asLong(), until, Math::max); }
+
+    /** Whether a working Mister covers this crop now. */
+    public boolean misted(BlockPos pos, long now) {
+        Long until = misted.get(pos.asLong());
+        if (until == null) return false;
+        if (until > now) return true;
+        misted.remove(pos.asLong());
+        return false;
+    }
+
     public boolean thriving(BlockPos pos, long now) {
         Plot p = plots.get(pos.asLong());
         return p != null && p.thriving(now);

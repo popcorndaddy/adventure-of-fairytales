@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "PBP",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "item": "mysticalbees:hoarfrost_pollen"
+    },
+    "B": {
+      "item": "mysticalbees:bloom_bundle"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:greater_bloom_bundle"
+  }
+}

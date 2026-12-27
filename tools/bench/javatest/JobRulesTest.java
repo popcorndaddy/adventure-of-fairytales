@@ -42,8 +42,6 @@ public class JobRulesTest {
                         && JobRules.melt(JobRules.Frozen.OTHER) == JobRules.Melt.NONE);
         check("melted ice gives water, but no water in the Nether (it boils away, as vanilla's ice does)",
                 JobRules.meltedIce(false) == JobRules.Melt.WATER && JobRules.meltedIce(true) == JobRules.Melt.CLEAR);
-        check("an Ember hive runs a furnace one extra tick every fourth tick (about a quarter faster)",
-                JobRules.HEARTH_EVERY == 4 && JobRules.hearthTick(8) && !JobRules.hearthTick(9));
         check("a Cinder Bee near lava turns about 1 time in 20, and always by its tenth trip home",
                 JobRules.lavaChanges(1, 0.04) && !JobRules.lavaChanges(1, 0.06)
                         && JobRules.lavaChanges(JobRules.LAVA_SURE_AT, 0.99) && !JobRules.lavaChanges(9, 0.99));
@@ -107,6 +105,34 @@ public class JobRulesTest {
         check("cold stays cold in winter", JobRules.seasonal(JobRules.Band.COLD, -1) == JobRules.Band.COLD);
         check("summer is a step warmer, hot stays hot", JobRules.seasonal(JobRules.Band.COLD, 1) == JobRules.Band.MILD && JobRules.seasonal(JobRules.Band.HOT, 1) == JobRules.Band.HOT);
         check("spring and autumn change nothing", JobRules.seasonal(JobRules.Band.MILD, 0) == JobRules.Band.MILD);
+        // rework batch 1 (owner, 27 Dec)
+        check("the Thunder guard strikes in plain rain too", JobRules.mayStrike(true, true, false, JobRules.GUARD_COOLDOWN));
+        check("Thor is four times as likely in a storm with a rod, capped at 1 in 25",
+                Math.abs(JobRules.thorChance(0.001, true, true) - 0.004) < 1e-9 && JobRules.thorChance(0.001, true, false) == 0.001
+                        && JobRules.thorChance(0.001, false, true) == 0.001 && JobRules.thorChance(0.05, true, true) == 0.04);
+        check("only content or eased bees do their job",
+                JobRules.works(Comfort.CONTENT) && JobRules.works(Comfort.EASED) && !JobRules.works(Comfort.UNEASY) && !JobRules.works(Comfort.UNHAPPY));
+        check("a spot's job waits its turn", !JobRules.claimFree(100, 100 + JobRules.CLAIM_TICKS - 1) && JobRules.claimFree(100, 100 + JobRules.CLAIM_TICKS));
+        check("Rime freezes open still water to ice, ice to packed ice",
+                JobRules.freeze(JobRules.Still.WATER_SOURCE, true, false) == JobRules.Frozen2.ICE
+                        && JobRules.freeze(JobRules.Still.ICE, true, false) == JobRules.Frozen2.PACKED_ICE
+                        && JobRules.freeze(JobRules.Still.OTHER, true, false) == JobRules.Frozen2.NONE);
+        check("Rime never freezes covered water or water beside farmland",
+                JobRules.freeze(JobRules.Still.WATER_SOURCE, false, false) == JobRules.Frozen2.NONE
+                        && JobRules.freeze(JobRules.Still.WATER_SOURCE, true, true) == JobRules.Frozen2.NONE);
+        check("Glow stops natural hostile spawns within 6 only",
+                JobRules.glowStopsSpawn(true, true, 36) && !JobRules.glowStopsSpawn(true, true, 37)
+                        && !JobRules.glowStopsSpawn(false, true, 1) && !JobRules.glowStopsSpawn(true, false, 1));
+        check("Grave: undead near the hive drop Soul Wax 1 time in 4",
+                JobRules.graveDropsWax(true, 36, 0.2) && !JobRules.graveDropsWax(true, 36, 0.3)
+                        && !JobRules.graveDropsWax(false, 1, 0.0) && !JobRules.graveDropsWax(true, 37, 0.0));
+        check("Cinder warms only hot bees within 5", JobRules.cinderWarms(Band.HOT, 25) && !JobRules.cinderWarms(Band.HOT, 26)
+                && !JobRules.cinderWarms(Band.COLD, 1) && !JobRules.cinderWarms(Band.MILD, 1));
+        check("Cinder cooks dropped food after 10 seconds", JobRules.cooked(200) && !JobRules.cooked(199));
+        check("Ember guard burns hostile mobs within 6 that can burn",
+                JobRules.emberGuardBurns(true, false, false, 36) && !JobRules.emberGuardBurns(true, false, false, 37)
+                        && !JobRules.emberGuardBurns(true, true, false, 1) && !JobRules.emberGuardBurns(true, false, true, 1)
+                        && !JobRules.emberGuardBurns(false, false, false, 1));
         System.out.println(pass + "/" + (pass + fail) + " passed");
         if (fail > 0) System.exit(1);
     }

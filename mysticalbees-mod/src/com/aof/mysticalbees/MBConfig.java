@@ -14,7 +14,7 @@ public final class MBConfig {
     public static final ForgeConfigSpec.IntValue THRIVE_TICKS, VARIETY_RADIUS, VARIETY_KINDS, THRIVE_POINTS;
     public static final ForgeConfigSpec.DoubleValue VARIETY_MULTIPLIER, EXTRA_GROWTH_CHANCE, THRIVING_ESSENCE_CHANCE;
     public static final ForgeConfigSpec.BooleanValue VANILLA_CROPS;
-    public static final ForgeConfigSpec.DoubleValue WREATH_CHANCE, ESSENCE_PER_TIER, BLOOM_MULTIPLIER;
+    public static final ForgeConfigSpec.DoubleValue WREATH_CHANCE, ESSENCE_PER_TIER, BLOOM_MULTIPLIER, GREATER_WREATH_CHANCE, GREATER_BLOOM_MULTIPLIER;
     public static final ForgeConfigSpec.IntValue CROSS_GAP, CROSS_WINDOW;
     public static final ForgeConfigSpec.DoubleValue CROSS_CHANCE, POLLEN_MULTIPLIER, POLLEN_DROP;
     public static final ForgeConfigSpec.IntValue MEADOW_NEST_CHUNKS;
@@ -71,6 +71,8 @@ public final class MBConfig {
         WREATH_CHANCE = b.comment("Honeycomb Wreath: chance a crop within 7x7 of the post grows one extra stage each time it grows").defineInRange("wreathChance", 0.25, 0, 1);
         ESSENCE_PER_TIER = b.comment("Essence Charm: chance of 1 extra essence at harvest, per Mystical Agriculture tier of the charm (Inferium 1 to Insanium 6)").defineInRange("essencePerTier", 0.05, 0, 1);
         BLOOM_MULTIPLIER = b.comment("Bloom Bundle: how much longer Thriving lasts for crops within 7x7 of the post").defineInRange("bloomMultiplier", 1.5, 1.0, 10.0);
+        GREATER_WREATH_CHANCE = b.comment("Greater Honeycomb Wreath: chance a crop within 7x7 of the post grows one extra stage each time it grows").defineInRange("greaterWreathChance", 0.4, 0, 1);
+        GREATER_BLOOM_MULTIPLIER = b.comment("Greater Bloom Bundle: how much longer Thriving lasts for crops within 7x7 of the post").defineInRange("greaterBloomMultiplier", 2.0, 1.0, 10.0);
         b.pop();
         b.push("crossing");
         CROSS_GAP = b.comment("Most blocks that may lie between two Thriving crops for them to cross (1 = next to each other or one block apart)").defineInRange("crossGap", 1, 0, 4);

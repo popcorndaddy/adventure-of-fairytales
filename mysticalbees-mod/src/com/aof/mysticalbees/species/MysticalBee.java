@@ -146,8 +146,12 @@ public class MysticalBee extends ProductiveBee {
     private Mood workOutMood() {
         JobRules.Band likes = likedClimate();
         boolean climateOff = likes != null && likes != climateHere();
-        boolean eased = climateOff && climateBlockNearHive(likes);
         BlockPos hive = getHivePos();
+        // a working Cinder Bee hive nearby warms this hive: its hot bees count as in their climate (owner, 27 Dec)
+        if (climateOff && likes == JobRules.Band.HOT && hive != null && level() instanceof net.minecraft.server.level.ServerLevel warm
+                && warm.isLoaded(hive) && com.aof.mysticalbees.species.jobs.HiveMarks.nearOther(warm, hive, "cinder_warm", JobRules.CINDER_WARM_RANGE))
+            climateOff = false;
+        boolean eased = climateOff && climateBlockNearHive(likes);
         HiveSurvey.Look look = hive != null && level() instanceof net.minecraft.server.level.ServerLevel sl && sl.isLoaded(hive)
                 ? HiveSurvey.around(sl, hive) : null;
         String path = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();

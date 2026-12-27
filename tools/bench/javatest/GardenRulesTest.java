@@ -42,6 +42,9 @@ public class GardenRulesTest {
         GardenRules.Plot planted = GardenRules.plantedHeirloom(1000, 12000, 2);
         ok("an Heirloom crop is planted Thriving, for twice the base time", planted.thriving(1000) && planted.until() == 25000, planted);
         ok("and stops Thriving after it with no bee visits", !planted.thriving(25001), planted);
+        // the Mister (owner, 27 Dec): a fertiliser that still needs bees
+        ok("a working Mister doubles Thriving time", GardenRules.mistedDuration(12000, true) == 24000 && GardenRules.mistedDuration(12000, false) == 12000, null);
+        ok("and adds a modest growth chance", GardenRules.MISTER_GROWTH_CHANCE > 0 && GardenRules.MISTER_GROWTH_CHANCE <= 0.25, null);
         System.out.println(passes + " passed, " + fails + " failed");
         System.exit(fails == 0 ? 0 : 1);
     }

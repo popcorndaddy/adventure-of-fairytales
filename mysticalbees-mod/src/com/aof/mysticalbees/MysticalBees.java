@@ -57,6 +57,15 @@ public class MysticalBees {
             () -> new TipItem(new Item.Properties().stacksTo(16), "tooltip.mysticalbees.honeycomb_wreath"));
     public static final RegistryObject<Item> BLOOM_BUNDLE = ITEMS.register("bloom_bundle",
             () -> new TipItem(new Item.Properties().stacksTo(16), "tooltip.mysticalbees.bloom_bundle"));
+    // rework batch 1 (owner, 27 Dec): stronger tiers made with set pollens, and charms for farming in general
+    public static final RegistryObject<Item> GREATER_HONEYCOMB_WREATH = charm("greater_honeycomb_wreath", Rarity.UNCOMMON);
+    public static final RegistryObject<Item> GREATER_BLOOM_BUNDLE = charm("greater_bloom_bundle", Rarity.UNCOMMON);
+    public static final RegistryObject<Item> SEASON_CHARM = charm("season_charm", Rarity.COMMON);
+    public static final RegistryObject<Item> ORCHARD_CHARM = charm("orchard_charm", Rarity.COMMON);
+    public static final RegistryObject<Item> REED_CHARM = charm("reed_charm", Rarity.COMMON);
+    public static final RegistryObject<Item> SHEPHERDS_CHARM = charm("shepherds_charm", Rarity.COMMON);
+    public static final RegistryObject<Item> HERBALISTS_CHARM = charm("herbalists_charm", Rarity.COMMON);
+    public static final RegistryObject<Item> RICH_SOIL_CHARM = charm("rich_soil_charm", Rarity.COMMON);
     /** Essence Charms, Inferium (tier 1) to Insanium (tier 6); Insanium only with Mystical Agradditions. */
     public static final List<RegistryObject<Item>> ESSENCE_CHARMS = essenceCharms();
     public static final RegistryObject<Item> BLOOM_POLLEN = ITEMS.register("bloom_pollen",
@@ -202,6 +211,7 @@ public class MysticalBees {
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.Migration.class);
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.HiveSurvey.class);   // 1.4.0 test worlds: Frost to Rime
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.GardenEvents.class);
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.CharmEvents.class);   // batch 1: farming charms
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.ancient.HeirloomEvents.class);   // phase 6: Heirloom Seeds
         MinecraftForge.EVENT_BUS.addListener(com.aof.mysticalbees.ancient.FieldNotes::wanderer);   // phase 6: Field Notes from the trader
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.GardenFx.class);
@@ -212,7 +222,8 @@ public class MysticalBees {
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormSet());
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.soul.SoulAbilities());       // Soulforged: Souls, sweep, wisps, Last Breath           // full set: dash, lightning, bee guard
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.breeding.LightningMutation());   // Thunder Bees from lightning
-        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.jobs.HiveMarks.class);    // Ember hearths, Echo quiet
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.jobs.HiveMarks.class);    // Ember guard, Echo quiet, Frost guard
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.jobs.JobEvents.class);    // the crop bees' jobs, Glow, Grave, Cinder
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.combos.StormField.class);          // batch 3's rare combinations
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.combos.ChargedAccelerators.class);
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.combos.MufflingCharm.class);
@@ -233,6 +244,11 @@ public class MysticalBees {
     private void setup(FMLCommonSetupEvent e) {
         e.enqueueWork(MBNetwork::init);
         e.enqueueWork(com.aof.mysticalbees.species.SpeciesItems::addPottedPlants);
+    }
+
+    /** A Garden Post charm: stacks to 16 and says what it does in its tooltip. */
+    private static RegistryObject<Item> charm(String name, Rarity rarity) {
+        return ITEMS.register(name, () -> new TipItem(new Item.Properties().stacksTo(16).rarity(rarity), "tooltip.mysticalbees." + name));
     }
 
     static void tip(List<Component> list, String key) {

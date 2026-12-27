@@ -42,6 +42,13 @@ public class LightningMutation {
         strike(level, bolt.blockPosition());
     }
 
+    /** A lightning rod on top of the hive or right beside it (owner, 27 Dec: "next to it or ontop"). */
+    static boolean rodNear(ServerLevel level, BlockPos hive) {
+        for (BlockPos p : BlockPos.betweenClosed(hive.offset(-1, 0, -1), hive.offset(1, 1, 1)))
+            if (level.isLoaded(p) && level.getBlockState(p).is(net.minecraft.world.level.block.Blocks.LIGHTNING_ROD)) return true;
+        return false;
+    }
+
     static void strike(ServerLevel level, BlockPos at) {
         List<BlockPos> hives = level.getPoiManager()
                 .findAll(h -> h.is(PoiTypeTags.BEE_HOME) || WildNest.isWildNest(h), p -> true, at, JobRules.LIGHTNING_RANGE,
@@ -60,7 +67,8 @@ public class LightningMutation {
                 int i = gale.get(level.getRandom().nextInt(gale.size()));
                 Inhabitant old = bees.get(i);
                 old.nbt.putString("id", THUNDER);   // genes, name and everything else stay as they were
-                String egg = com.aof.mysticalbees.species.EasterEggs.roll("thunder_bee", level.getRandom());
+                String egg = com.aof.mysticalbees.species.EasterEggs.roll("thunder_bee", level.getRandom(),
+                        level.isThundering(), rodNear(level, hive));
                 if (egg.isEmpty()) old.nbt.remove("MBEgg"); else old.nbt.putString("MBEgg", egg);
                 if (!egg.isEmpty()) {   // Thor is slightly stronger, as when he appears any other way
                     old.nbt.putInt("bee_productivity", Math.min(3, old.nbt.getInt("bee_productivity") + 1));

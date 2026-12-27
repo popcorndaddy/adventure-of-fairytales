@@ -65,12 +65,13 @@ public class BeeJobGoal extends Goal {
         if (com.aof.mysticalbees.species.EasterEggs.MAY_QUEEN.equals(bee.egg())) wait /= 2;   // the May Queen spreads flowers faster
         SpeciesData d = bee.species();
         BlockPos hive = bee.getHivePos();
+        // owner, 27 Dec: jobs run only while the bees are content and out working (JobRules.works)
         return d != null && hive != null && WORKS.contains(d.job()) && active((ServerLevel) bee.level(), hive)
-                && hive.closerToCenterThan(bee.position(), NEAR_HIVE);
+                && hive.closerToCenterThan(bee.position(), NEAR_HIVE) && JobRules.works(bee.comfort());
     }
 
     static final List<String> WORKS = List.of("spread_bloom", "ripen_vines", "powder_snow", "storm_guard",
-            "melt_snow", "hearth", "ripen_wart", "quiet_sculk", "frost_guard", "moon_calm");
+            "melt_snow", "ember_guard", "ripen_wart", "quiet_sculk", "frost_guard", "moon_calm");
 
     @Override
     public void start() {
@@ -78,14 +79,22 @@ public class BeeJobGoal extends Goal {
         SpeciesData d = bee.species();
         BlockPos hive = bee.getHivePos();
         int reach = Math.max(1, d.tendRadius());
+        // the hive-wide parts (marks) every time; the block work only on the hive's turn (HiveMarks.claim: no stacking)
         switch (d.job()) {
-            case "spread_bloom" -> spreadBloom(level, hive, reach);
-            case "ripen_vines" -> ripenVines(level, hive, reach);
-            case "powder_snow" -> powderSnow(level, hive);
+            case "ripen_vines" -> HiveMarks.mark(level, hive, "glow", HiveMarks.GUARD_LASTS);   // no hostile spawns near (JobEvents)
+            case "ripen_wart" -> HiveMarks.mark(level, hive, "grave_wax");      // undead killed near drop Soul Wax
+            case "melt_snow" -> HiveMarks.mark(level, hive, "cinder_warm");     // warms hives near it, cooks dropped food
+            default -> { }
+        }
+        boolean turn = HiveMarks.claim(level, hive, d.job());
+        switch (d.job()) {
+            case "spread_bloom" -> { if (turn) spreadBloom(level, hive, reach); }
+            case "ripen_vines" -> { if (turn) ripenVines(level, hive, reach); }
+            case "powder_snow" -> { if (turn) { powderSnow(level, hive); rimeFreeze(level, hive, reach); } }
             case "storm_guard" -> stormGuard(level, hive, reach);
-            case "melt_snow" -> meltSnow(level, hive, reach);
-            case "hearth" -> HiveMarks.markHearth(level, hive);
-            case "ripen_wart" -> ripenWart(level, hive, reach);
+            case "melt_snow" -> { if (turn) meltSnow(level, hive, reach); }
+            case "ember_guard" -> HiveMarks.markEmber(level, hive);
+            case "ripen_wart" -> { if (turn) ripenWart(level, hive, reach); }
             case "quiet_sculk" -> HiveMarks.markQuiet(level, hive);
             case "frost_guard" -> HiveMarks.markFrost(level, hive);
             case "moon_calm" -> moonCalm(level, hive);
@@ -180,11 +189,58 @@ public class BeeJobGoal extends Goal {
         if (JobRules.bloomResult(dirt) == JobRules.Bloom.GRASS) {
             level.setBlockAndUpdate(p, Blocks.GRASS_BLOCK.defaultBlockState());
         } else {
-            BlockState flower = randomFlower(level);
-            if (flower == null || !flower.canSurvive(level, p.above())) return;
-            level.setBlockAndUpdate(p.above(), flower);
+            // the biome's own flowers, other mods' included (owner, 27 Dec); vanilla's small flowers where it has none
+            if (!plantBiomeFlower(level, p.above())) {
+                BlockState flower = randomFlower(level);
+                if (flower == null || !flower.canSurvive(level, p.above())) return;
+                level.setBlockAndUpdate(p.above(), flower);
+            }
         }
         level.levelEvent(1505, p, 0);
+    }
+
+    /**
+     * Plants one of the biome's own flowers at {@code at}, the way bone meal on grass picks them (the biome's flower
+     * features), so a Biomes O' Plenty or Oh The Biomes We've Gone biome gets its own flowers. False when it has none.
+     */
+    private boolean plantBiomeFlower(ServerLevel level, BlockPos at) {
+        var flowers = level.getBiome(at).value().getGenerationSettings().getFlowerFeatures();
+        if (flowers.isEmpty() || !level.isEmptyBlock(at)) return false;
+        var cf = flowers.get(bee.getRandom().nextInt(flowers.size()));
+        if (!(cf.config() instanceof net.minecraft.world.level.levelgen.feature.configurations.RandomPatchConfiguration rp)) return false;
+        var placed = rp.feature().value();
+        if (placed.feature().value().config() instanceof net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration sb) {
+            BlockState flower = sb.toPlace().getState(bee.getRandom(), at);
+            if (!flower.canSurvive(level, at)) return false;
+            level.setBlockAndUpdate(at, flower);
+            return true;
+        }
+        return placed.place(level, level.getChunkSource().getGenerator(), bee.getRandom(), at);
+    }
+
+    /**
+     * Rime Bee (owner, 27 Dec): still water near the hive freezes to ice, and ice to packed ice, a spot a turn. Only
+     * open water (nothing on top) and never water beside farmland, so a farm's water is left alone.
+     */
+    private void rimeFreeze(ServerLevel level, BlockPos hive, int reach) {
+        BlockPos p = around(hive, reach, 2, 3);
+        if (!active(level, p) || !active(level, p.above())) return;
+        BlockState s = level.getBlockState(p);
+        JobRules.Still kind = s.is(Blocks.WATER) && s.getFluidState().isSource() ? JobRules.Still.WATER_SOURCE
+                : s.is(Blocks.ICE) ? JobRules.Still.ICE : JobRules.Still.OTHER;
+        if (kind == JobRules.Still.OTHER) return;
+        boolean farm = false;
+        for (Direction dir : Direction.Plane.HORIZONTAL)
+            for (int dy = -1; dy <= 1 && !farm; dy++) {
+                BlockPos q = p.relative(dir).above(dy);
+                farm = active(level, q) && level.getBlockState(q).is(Blocks.FARMLAND);
+            }
+        switch (JobRules.freeze(kind, level.getBlockState(p.above()).isAir(), farm)) {
+            case ICE -> level.setBlockAndUpdate(p, Blocks.ICE.defaultBlockState());
+            case PACKED_ICE -> level.setBlockAndUpdate(p, Blocks.PACKED_ICE.defaultBlockState());
+            case NONE -> { return; }
+        }
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.SNOWFLAKE, p.getX() + 0.5, p.getY() + 1.0, p.getZ() + 0.5, 6, 0.3, 0.1, 0.3, 0.01);
     }
 
     private BlockState randomFlower(ServerLevel level) {
@@ -268,7 +324,7 @@ public class BeeJobGoal extends Goal {
     }
 
     /**
-     * In a thunderstorm, the nearest hostile mob within reach of the hive is struck: a bolt that is only for show
+     * In rain or a thunderstorm (owner, 27 Dec: "make it just rain as well"), the nearest hostile mob within reach of the hive is struck: a bolt that is only for show
      * (it starts no fire and hurts nothing) plus set damage to that one mob. Players, pets and villagers are never
      * targets; hostile mobs only. Owner, 20 Dec: chosen over a lightning rod so nothing catches fire.
      */
@@ -277,7 +333,7 @@ public class BeeJobGoal extends Goal {
         String key = level.dimension().location() + "@" + hive.asLong();
         long now = level.getGameTime();
         long since = now - LAST_STRIKE.getOrDefault(key, Long.MIN_VALUE / 2);
-        if (!level.isThundering() || since < JobRules.GUARD_COOLDOWN) return;
+        if (!level.isRaining() || since < JobRules.GUARD_COOLDOWN) return;   // a thunderstorm counts as rain
         Mob target = null;
         double best = Double.MAX_VALUE;
         for (Mob m : level.getEntitiesOfClass(Mob.class, new AABB(hive).inflate(reach))) {
