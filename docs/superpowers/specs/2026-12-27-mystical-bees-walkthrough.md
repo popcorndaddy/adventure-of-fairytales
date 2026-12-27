@@ -295,3 +295,8 @@ the walk-through is planned.
   effect for a while).
 - Approved ("yes"): Muffling Charm keeps the silence; Echo tonic = Night Vision plus a short ping that outlines nearby caves
   and tunnels through walls; Echo Pollen Porridge stops the Darkness effect for a while.
+
+### Boss and dungeon mods
+- Colten: "1) no 2)yes 3)sure" — no boss drops in set weapons; dungeon and structure chests across the pack's dungeon mods
+  sometimes hold Field Notes, Bee Cages with a rare wild bee, Ancient Amber or Waxworms; Born in Chaos undead count for the
+  Grave Bee's job and the Headless Horseman turns up more often near its pumpkin creatures.
