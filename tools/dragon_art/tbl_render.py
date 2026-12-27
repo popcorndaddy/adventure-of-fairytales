@@ -12,7 +12,7 @@ def rot(axis, deg):
     if axis == 'y': return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
     return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
 
-def faces_of(cube, M, T, tw, th, out, scale_uv):
+def faces_of(cube, M, T, tw, th, out, scale_uv, key='dragon'):
     w, h, d = cube['dimensions']; ox, oy, oz = cube['offset']; u, v = cube['txOffset']
     x0, y0, z0, x1, y1, z1 = ox, oy, oz, ox + w, oy + h, oz + d
     P = lambda x, y, z: M @ np.array([x, y, z]) + T
@@ -27,7 +27,7 @@ def faces_of(cube, M, T, tw, th, out, scale_uv):
     ]
     for corners, (fu, fv, fw, fh) in F:
         if fw <= 0 or fh <= 0: continue
-        out.append((corners, (fu * scale_uv, fv * scale_uv, fw * scale_uv, fh * scale_uv), cube.get('txMirror', False)))
+        out.append((corners, (fu * scale_uv, fv * scale_uv, fw * scale_uv, fh * scale_uv), cube.get('txMirror', False), key))
 
 def walk(cubes, M, T, tw, th, out, scale_uv):
     for c in cubes:
@@ -35,22 +35,50 @@ def walk(cubes, M, T, tw, th, out, scale_uv):
         px, py, pz = c['position']; rx, ry, rz = c['rotation']
         T2 = M @ np.array([px, py, pz]) + T
         M2 = M @ rot('z', rz) @ rot('y', ry) @ rot('x', rx)
-        faces_of(c, M2, T2, tw, th, out, scale_uv)
+        if 'scale3' in c: M2 = M2 @ np.diag(c['scale3'])
+        k = c.get('tex', 'dragon')
+        faces_of(c, M2, T2, tw, th, out, scale_uv if k == 'dragon' else 1, k)
         walk(c.get('children', []), M2, T2, tw, th, out, scale_uv)
 
-def load(tbl):
+def load(tbl, extras=None):
     z = zipfile.ZipFile(tbl); d = json.loads(z.read('model.json'))
     cubes = list(d['cubes'])
     for g in d.get('cubeGroups', []): cubes += g.get('cubes', [])
+    if extras:                                            # our extra parts (assets/aof_buddies/dragon_extras/*.json), hung on their parents
+        index = {}
+        def walk(cs):
+            for c in cs: index[c['name']] = c; walk(c.get('children', []))
+        walk(cubes)
+        for p in json.load(open(extras))['parts']:
+            par = index.get(p['parent'])
+            if par is None: raise SystemExit('no parent ' + p['parent'])
+            sx, sy, sz = p.get('scale', [1, 1, 1])
+            c = {'grows': p.get('grows', False), 'name': p['name'], 'dimensions': p['dims'], 'position': p['pos'], 'offset': p['offset'], 'rotation': p['rot'],
+                 'txOffset': p['uv'], 'tex': p.get('tex', 'dragon'), 'scale3': [sx, sy, sz], 'children': []}
+            par.setdefault('children', []).append(c); index[c['name']] = c
     return d, cubes
 
-def render(tbl, tex_path, yaw=210, pitch=18, size=(900, 620), extras=None, glow_path=None):
-    d, cubes = load(tbl)
-    tex = np.asarray(Image.open(tex_path).convert('RGBA')).astype(np.float32)
+def subtree(cubes, name, M=None, T=None):
+    """The named part with its children, plus the transform its ancestors give it, for close-ups."""
+    M = np.eye(3) if M is None else M; T = np.zeros(3) if T is None else T
+    for c in cubes:
+        px, py, pz = c['position']; rx, ry, rz = c['rotation']
+        T2 = M @ np.array([px, py, pz]) + T; M2 = M @ rot('z', rz) @ rot('y', ry) @ rot('x', rx)
+        if c['name'] == name: return c, M, T
+        r = subtree(c.get('children', []), name, M2, T2)
+        if r: return r
+    return None
+
+def render(tbl, tex_path, yaw=210, pitch=18, size=(900, 620), extras=None, glow_path=None, parts=None, only=None, extra_tex=None):
+    d, cubes = load(tbl, parts)
+    tex = texd = np.asarray(Image.open(tex_path).convert('RGBA')).astype(np.float32)
+    texs = {k: np.asarray(Image.open(v).convert('RGBA')).astype(np.float32) for k, v in (extra_tex or {}).items()}
     glow = np.asarray(Image.open(glow_path).convert('RGBA')).astype(np.float32) if glow_path else None
     scale_uv = tex.shape[1] / d['textureWidth']
     faces = []
-    walk(cubes, np.eye(3), np.zeros(3), d['textureWidth'], d['textureHeight'], faces, scale_uv)
+    if only:
+        c, M0, T0 = subtree(cubes, only); walk([c], M0, T0, d['textureWidth'], d['textureHeight'], faces, scale_uv)
+    else: walk(cubes, np.eye(3), np.zeros(3), d['textureWidth'], d['textureHeight'], faces, scale_uv)
     if extras: faces += extras(scale_uv)
     V = rot('x', pitch) @ rot('y', yaw) @ np.diag([1, -1, 1])           # model y is down
     pts = np.array([[V @ p for p in f[0]] for f in faces])               # (n, 4, 3)
@@ -58,7 +86,8 @@ def render(tbl, tex_path, yaw=210, pitch=18, size=(900, 620), extras=None, glow_
     W, H = size; s = min((W - 40) / (hi[0] - lo[0]), (H - 40) / (hi[1] - lo[1]))
     img = np.zeros((H, W, 4), np.float32); zb = np.full((H, W), -1e9)
     light = np.array([.4, .8, -.45]); light /= np.linalg.norm(light)
-    for (corners, (fu, fv, fw, fh), mirror), q in zip(faces, pts):
+    for (corners, (fu, fv, fw, fh), mirror, key), q in zip(faces, pts):
+        tex = texs.get(key, texd)
         sx = (q[:, 0] - lo[0]) * s + 20; sy = H - ((q[:, 1] - lo[1]) * s + 20); sz = q[:, 2]
         n = np.cross(q[1] - q[0], q[3] - q[0]); ln = np.linalg.norm(n)
         if ln < 1e-9: continue
@@ -84,7 +113,7 @@ def render(tbl, tex_path, yaw=210, pitch=18, size=(900, 620), extras=None, glow_
             tu = np.clip((fu + uv[..., 0] * fw).astype(int), 0, tex.shape[1] - 1)
             tv = np.clip((fv + uv[..., 1] * fh).astype(int), 0, tex.shape[0] - 1)
             col = tex[tv, tu]
-            if glow is not None:
+            if glow is not None and key == 'dragon':
                 gl = glow[tv, tu]; a = gl[..., 3:4] / 255
                 lit = col[..., :3] * shade * (1 - a) + gl[..., :3] * a
             else: lit = col[..., :3] * shade
