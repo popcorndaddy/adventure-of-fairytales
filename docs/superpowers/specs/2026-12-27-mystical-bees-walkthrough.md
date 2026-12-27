@@ -300,3 +300,10 @@ the walk-through is planned.
 - Colten: "1) no 2)yes 3)sure" — no boss drops in set weapons; dungeon and structure chests across the pack's dungeon mods
   sometimes hold Field Notes, Bee Cages with a rare wild bee, Ancient Amber or Waxworms; Born in Chaos undead count for the
   Grave Bee's job and the Headless Horseman turns up more often near its pumpkin creatures.
+
+### Twilight Forest
+- Proposed: Wayfinder Bee (leads to the next unbeaten boss in Twilight order), a native bee per locked area (caught after
+  its gate boss, makes that area's material, eases its curse a little near the hive), boss trophies beside a hive give a small
+  boost, fireflies count very slightly toward Thriving.
+- Colten: "i think i want to have it as a separate idea once this is done" — Twilight Forest work (bees and wider content) is
+  its own piece of work after Mystical Bees. The four Twilight crop bees keep their stop 2 jobs, which work everywhere.
