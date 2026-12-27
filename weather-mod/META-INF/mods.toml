@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="aof_weather"
+version="1.0.0"
+displayName="AOF Weather"
+authors="Adventures of Fairytale"
+description='''Weather that follows the seasons. A living wind moves leaves, banners and lanterns; rare regional storms roll across the land: blizzards, rainstorms, high winds, desert sandstorms with dust devils and tumbleweeds, and very rare tornadoes. Built around Serene Seasons, light on the computer.'''
+
+[[dependencies.aof_weather]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.aof_weather]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.aof_weather]]
+    modId="sereneseasons"
+    mandatory=false
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"

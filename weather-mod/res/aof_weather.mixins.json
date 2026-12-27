@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.aof.weather.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": ["LevelRainMixin"],
+  "client": ["BannerWindMixin", "ClientLevelMixin"],
+  "injectors": {"defaultRequire": 1}
+}

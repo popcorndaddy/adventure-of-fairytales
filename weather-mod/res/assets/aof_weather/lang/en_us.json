@@ -1,0 +1,8 @@
+{
+  "entity.aof_weather.tumbleweed": "Tumbleweed",
+  "subtitles.aof_weather.wind": "Wind blows",
+  "subtitles.aof_weather.gust": "A gust of wind",
+  "subtitles.aof_weather.blizzard": "Blizzard howls",
+  "subtitles.aof_weather.sandstorm": "Sand hisses past",
+  "subtitles.aof_weather.tornado": "Tornado roars"
+}
