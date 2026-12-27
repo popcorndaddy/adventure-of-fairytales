@@ -1,6 +1,5 @@
 package com.aof.buddies.compat.iaf.dragon;
 
-import com.aof.buddies.BuddiesMod;
 import com.github.alexthe666.iceandfire.entity.DragonType;
 import com.github.alexthe666.iceandfire.entity.EntityDragonBase;
 import net.minecraft.world.entity.EntityType;
@@ -16,13 +15,25 @@ public final class NewDragons {
     /** Its own type, so none of Ice and Fire's fire, ice or lightning checks apply to it (see docs/dragons/iaf-type-audit.md). */
     public static final DragonType DUNE = new DragonType("dune");
 
-    private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, BuddiesMod.MODID);
+    /** Registered under Ice and Fire's name (owner, 27 Dec: Jade and JEI should say Ice and Fire, like its own dragons).
+     *  Forge logs one "alternative prefix" warning for this; that's expected. */
+    static final String NS = "iceandfire";
+    private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, NS);
+    private static final DeferredRegister<net.minecraft.world.item.Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, NS);
     // the same size, tracking and update rate Ice and Fire gives its own dragons
     public static final RegistryObject<EntityType<EntityDuneDragon>> DUNE_DRAGON = ENTITIES.register("dune_dragon",
-            () -> EntityType.Builder.<EntityDuneDragon>of(EntityDuneDragon::new, MobCategory.CREATURE).sized(.78f, 1.2f).setTrackingRange(256).updateInterval(10).build("dune_dragon"));
+            () -> EntityType.Builder.<EntityDuneDragon>of(EntityDuneDragon::new, MobCategory.CREATURE).sized(.78f, 1.2f).setTrackingRange(256).updateInterval(10).build(NS + ":dune_dragon"));
+
+    /** For testing and creative play, in Ice and Fire's Items tab (Ice and Fire's own dragons have no spawn eggs). */
+    public static final RegistryObject<net.minecraft.world.item.Item> DUNE_DRAGON_EGG = ITEMS.register("spawn_egg_dune_dragon",
+            () -> new net.minecraftforge.common.ForgeSpawnEggItem(DUNE_DRAGON, 0xD8C08A, 0x8E6A3A, new net.minecraft.world.item.Item.Properties()));
 
     public static void init(IEventBus mod) {
         ENTITIES.register(mod);
+        ITEMS.register(mod);
+        mod.addListener((net.minecraftforge.event.BuildCreativeModeTabContentsEvent e) -> {
+            if (e.getTabKey().location().equals(new net.minecraft.resources.ResourceLocation(NS, "items"))) e.accept(DUNE_DRAGON_EGG);
+        });
         mod.addListener((EntityAttributeCreationEvent e) -> e.put(DUNE_DRAGON.get(), EntityDragonBase.bakeAttributes().build()));
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(DragonTestCommand::register);
     }

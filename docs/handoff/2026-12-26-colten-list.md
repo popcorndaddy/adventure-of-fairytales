@@ -113,3 +113,7 @@ Colten asked Main to do his whole list except "finish Mystical Bees", one by one
 - TEMPORARY: `/aof_dragontest` (`DragonTestCommand`, ops only) for server tests. Remove before release.
 - Test-server lessons: the pack overrides flat worlds, so y=-60 is underground; build tests on a forceloaded two-block
   platform high up; dragons sleep at night; Ice and Fire dragons leave corpses that persist in the test world.
+- 27 Dec 08:43: Colten wants the new dragons labelled as Ice and Fire in Jade and JEI. The Dune dragon is now
+  registered as `iceandfire:dune_dragon` (`NewDragons.NS`), names in `res/assets/iceandfire/lang/en_us.json`, plus a
+  Dune Dragon Spawn Egg (`iceandfire:spawn_egg_dune_dragon`) in Ice and Fire's Items tab for testing. Server-checked.
+  Legal note given to Colten: Ice and Fire is LGPL-3.0; files adapted from it stay LGPL (credited, source public).
