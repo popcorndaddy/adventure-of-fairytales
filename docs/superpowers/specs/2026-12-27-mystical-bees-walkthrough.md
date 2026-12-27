@@ -125,3 +125,6 @@ the walk-through is planned.
   feel."
 - So: every ritual takes an Iron's Spells rune (Frost: ice rune, Wraith: blood rune, to check against the jar); Wraith
   ritual more haunted; Grove ritual earthy, not flowery. Rare homes approved.
+- Colten: "if  the other two need blocks for the rituals, wouldnt it be fair and even for the others to require a block as
+  well?" Proposed pillar-top blocks for the other three: Thunder, Aether blue aercloud; Ember, Ice and Fire dragonforge fire
+  bricks; Grove, Twilight Forest root blocks. Every block name to be checked against the pack's jars before building.
