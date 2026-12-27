@@ -202,3 +202,12 @@ the walk-through is planned.
   first.
 - Colten: "for the recipes you also dont need to use the whole crafting grid, if it doesnt make sense to. DONT" (same rule as
   Dec 22: shape each recipe like its item; leave slots empty where they don't make sense).
+- Colten: "i dont like the animation design, it sounds really weird, like why wax? and not the only for looks bees is perfectly
+  fine. 1) this is good. 2) A 3) the cost should be similar to what it would cost for the awakened alter, but mixed with
+  ingredients from ours and obviously using the alter. it needs to be even incase someone makes the awakened alter first,
+  then tries to make ours it will make the awakened hive alter, not the normal one so they arent wasting materials or have to
+  start over, it will balance out and feel even either way you make it."
+- So: circling bees stay, for looks only. Pedestals: 4 Ancient Wax and 4 honeycomb blocks (Imperium placement to settle). The
+  Awakened Hive Altar is a second tier (up to 16 at once, half the time). Its cost is like Mystical Agriculture's Awakening
+  Altar plus our ingredients, made on the altar. Using the Core on an Awakening Altar makes the Awakened Hive Altar directly,
+  and both routes cost the same in total. Upgrade animation to be redesigned (no wax burst).
