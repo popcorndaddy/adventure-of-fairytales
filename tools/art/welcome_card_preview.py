@@ -60,7 +60,7 @@ def frame(t):
     vv = VIG.copy()
     a = vv.getchannel('A').point(lambda p: round(p * v)); vv.putalpha(a); f.alpha_composite(vv)
     lw = min(300, W - 60); lh = round(lw * logo.height / logo.width); o = 2 if W >= 400 else 1
-    block = crown.height + 8 + 9 + 4 + lh + 6 + divider.height * o + 6 + 9
+    block = crown.height + 8 + 9 + 4 + lh + 6 + divider.height * o
     cx = W // 2; top = (H - block) // 2 - 6
     rise = round((1 - ein(t, .2, 2.2)) * 6)
     def put(img, x, y, alpha=1.0):
@@ -95,13 +95,6 @@ def frame(t):
         d = d.crop(((dw // 2 - half) * GUI, 0, (dw // 2 + half) * GUI, dh * GUI))
         put(d, cx - half, dy, ad)
     tw, s = lw, 1; cy = ly + lh // 2
-    # subtitle
-    sa = vis(t, 2.6, 3.3)
-    if sa > .02:
-        sub = 'an old book, a lost road, a crown'
-        x0 = cx - width(sub) / 2; y0 = dy + dh + 6
-        f.alpha_composite(text_layer(sub, 1, 0x1C1030, sa * .8, True), (round((x0 + 1) * GUI), round((y0 + 1) * GUI)))
-        f.alpha_composite(text_layer(sub, 1, 0xDCCDF2, sa, True), (round(x0 * GUI), round(y0 * GUI)))
     # motes
     r = random.Random(7)
     for i in range(46):

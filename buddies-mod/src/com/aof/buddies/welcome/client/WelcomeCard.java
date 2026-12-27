@@ -8,7 +8,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -79,7 +78,7 @@ public final class WelcomeCard {
         // sizes: the logo as wide as fits (up to 300 GUI px); the pixel ornaments at whole scales
         int lw = Math.min(300, w - 60), lh = Math.round(lw * (float) LOGO_H / LOGO_W);
         int o = w >= 400 ? 2 : 1;
-        int block = CROWN_H + 8 + 9 + 4 + lh + 6 + DIV_H * o + 6 + 9;
+        int block = CROWN_H + 8 + 9 + 4 + lh + 6 + DIV_H * o;
         int cx = w / 2, top = (h - block) / 2 - 6;
         int rise = Math.round((1 - in(t, 0.2f, 2.2f)) * 6);   // everything settles a few pixels upward as it arrives
 
@@ -128,11 +127,7 @@ public final class WelcomeCard {
             g.disableScissor();
         }
 
-        // the line under it
-        float as = vis(t, 2.6f, 3.3f);
-        Component sub = Component.literal("an old book, a lost road, a crown").withStyle(Style.EMPTY.withItalic(true));
-        drawScaled(g, font, sub, cx, dy + dh + 6, 1f, argb(as, 0xDCCDF2), argb(as * .8f, 0x1C1030));
-
+        // (a line under the rule comes back once the new story is written: owner, 27 Dec)
         motes(g, cx, ly + lh / 2, lw, t);
         RenderSystem.disableBlend();
     }
