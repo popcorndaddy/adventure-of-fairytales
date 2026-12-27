@@ -17,9 +17,13 @@ public final class WeatherParticles {
     /** How many of ours are alive, so the effects stay under their budget. */
     public static int alive;
 
+    private static final java.util.Map<String, TextureAtlasSprite> SPRITES = new java.util.HashMap<>();
+    private static TextureAtlas atlas;
+    /** A sprite from the particle atlas (it belongs to the particle engine, registered with the texture manager). */
     static TextureAtlasSprite sprite(String name) {
-        TextureAtlas a = Minecraft.getInstance().getModelManager().getAtlas(TextureAtlas.LOCATION_PARTICLES);
-        return a.getSprite(new ResourceLocation(name));
+        TextureAtlas a = (TextureAtlas) Minecraft.getInstance().getTextureManager().getTexture(TextureAtlas.LOCATION_PARTICLES);
+        if (a != atlas) { atlas = a; SPRITES.clear(); }                         // resource reloads make a new atlas
+        return SPRITES.computeIfAbsent(name, n -> a.getSprite(new ResourceLocation(n)));
     }
 
     abstract static class Counted extends TextureSheetParticle {

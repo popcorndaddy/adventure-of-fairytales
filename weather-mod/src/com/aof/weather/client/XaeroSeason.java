@@ -43,7 +43,7 @@ public final class XaeroSeason {
             Object onCompile = Proxy.newProxyInstance(compileC.getClassLoader(), new Class<?>[]{compileC}, (proxy, m, args) -> {
                 if (!"onCompile".equals(m.getName())) return m.getName().equals("hashCode") ? 0 : m.getName().equals("equals") ? proxy == args[0] : "aof_season";
                 Object display = args[0];
-                if (!Boolean.TRUE.equals(display.getClass().getMethod("getEffectiveState").invoke(display)) || !ClientConfig.SEASON_LINE.get()) return null;
+                if (Boolean.FALSE.equals(display.getClass().getMethod("getEffectiveState").invoke(display)) || !ClientConfig.SEASON_LINE.get()) return null;   // on unless switched off
                 var mc = Minecraft.getInstance();
                 if (mc.level == null || mc.player == null) return null;
                 Seasons.Line line = Seasons.line(mc.level, BlockPos.containing(mc.player.position()));

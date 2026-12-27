@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /** Tells the swaying lanterns when a block changes, so a lantern placed or broken anywhere shows up or goes at once. */
 @Mixin(value = ClientLevel.class, remap = false)
 public abstract class ClientLevelMixin {
-    @Inject(method = "m_7260_", at = @At("HEAD"), remap = false)
+    @Inject(method = "m_7260_", at = @At("HEAD"), remap = false, require = 0)
     private void aofweather$changed(BlockPos pos, BlockState old, BlockState now, int flags, CallbackInfo ci) {
         if (old != now && (Lanterns.swayable(old) || Lanterns.swayable(now))) Lanterns.changed(pos, now);
     }

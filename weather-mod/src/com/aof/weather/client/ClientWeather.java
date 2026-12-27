@@ -36,7 +36,7 @@ public final class ClientWeather {
         storms.clear(); storms.addAll(s.storms());
     }
     /** A new world or dimension: forget everything and grow in again. */
-    public static void reset() { storms.clear(); active = false; since = 0; blizzard = rain = sand = highWind = windFelt = exposure = tornadoNear = thunderDark = 0; strength = gust = 0; }
+    public static void reset() { WeatherParticles.alive = 0; storms.clear(); active = false; since = 0; blizzard = rain = sand = highWind = windFelt = exposure = tornadoNear = thunderDark = 0; strength = gust = 0; }
 
     public static boolean active() { return active; }
     public static List<Storm> storms() { return storms; }
