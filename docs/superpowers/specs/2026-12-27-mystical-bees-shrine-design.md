@@ -20,7 +20,7 @@ Built from plan section D (`2026-12-27-mystical-bees-rework-plan.md`) and the ow
 2. Right-click the core with a Bee Cage holding the base bee, and with 2 Nursery Wax (they go into the jar).
 3. Put one ingredient in each bowl: 4 of the set's hybrid essence, 4 Tertium Essence, the rune, 1 Royal Jelly.
 4. Right-click the core with an empty hand. About 5 seconds (100 ticks) later the cage holds the set bee. The ingredients
-   are used up; the pillar blocks and crystals stay (proposed).
+   are used up; the pillar blocks and crystals stay (approved 27 Dec: "Keep them").
 
 | Set bee | Base bee | Rune (Iron's Spells) | Pillar block |
 |---|---|---|---|
