@@ -71,7 +71,7 @@ public class BeeJobGoal extends Goal {
     }
 
     static final List<String> WORKS = List.of("spread_bloom", "ripen_vines", "powder_snow", "storm_guard",
-            "melt_snow", "ember_guard", "ripen_wart", "quiet_sculk", "frost_guard", "moon_calm");
+            "melt_snow", "ember_guard", "ripen_wart", "quiet_sculk", "frost_guard", "moon_calm", "thorn_guard", "soul_guard");
 
     @Override
     public void start() {
@@ -98,6 +98,8 @@ public class BeeJobGoal extends Goal {
             case "ripen_wart" -> { if (turn) ripenWart(level, hive, reach); }
             case "quiet_sculk" -> HiveMarks.markQuiet(level, hive);
             case "frost_guard" -> HiveMarks.markFrost(level, hive);
+            case "thorn_guard" -> HiveMarks.markGuard(level, hive, HiveMarks.THORN);
+            case "soul_guard" -> HiveMarks.markGuard(level, hive, HiveMarks.SOUL);
             case "moon_calm" -> moonCalm(level, hive);
             default -> { }
         }
@@ -347,7 +349,6 @@ public class BeeJobGoal extends Goal {
         if (bolt != null) {
             bolt.moveTo(target.position());
             bolt.setVisualOnly(true);
-            bolt.getPersistentData().putBoolean(com.aof.mysticalbees.breeding.LightningMutation.SHOW_ONLY, true);
             level.addFreshEntity(bolt);
         }
         target.hurt(level.damageSources().lightningBolt(), GUARD_DAMAGE);

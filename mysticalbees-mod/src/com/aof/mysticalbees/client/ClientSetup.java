@@ -19,6 +19,7 @@ public final class ClientSetup {
         e.registerBlockEntityRenderer(com.aof.mysticalbees.species.SpeciesItems.MISTER_BE.get(), MisterRenderer::new);
         e.registerBlockEntityRenderer(com.aof.mysticalbees.swarm.Swarms.SWARM_BE.get(), SwarmRenderer::new);
         HiveAltarRenderer.register(e);
+        ShrineRenderers.register(e);
         for (var type : com.aof.mysticalbees.species.MBEntities.ALL) e.registerEntityRenderer(type.get(), MysticalBeeRenderer::new);
         e.registerEntityRenderer(com.aof.mysticalbees.species.MBEntities.GHOST_BEE.get(), GhostBeeRenderer::new);
         e.registerEntityRenderer(com.aof.mysticalbees.species.MBEntities.TEMPEST_SPEAR.get(), TempestSpearRenderer::new);
@@ -51,6 +52,8 @@ public final class ClientSetup {
         e.registerLayerDefinition(EggModel.LITTLE_WARDEN, EggModel::littleWarden);
         e.registerLayerDefinition(EggModel.SLEEPYHEAD, EggModel::sleepyhead);
         e.registerLayerDefinition(EggModel.MUMMY, EggModel::mummy);
+        e.registerLayerDefinition(EggModel.GREEN_KNIGHT, EggModel::greenKnight);
+        e.registerLayerDefinition(EggModel.BANSHEE, EggModel::banshee);
         e.registerLayerDefinition(EggModel.SNOW_QUEEN, EggModel::snowQueen);
     }
 
@@ -78,6 +81,7 @@ public final class ClientSetup {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new StormClientEffects());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new StormDashInput());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(AxeRenderer.class);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(ShrineGhost.class);   // the shrine's build outline
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(DaggerRenderer.class);   // the daggers' second blade and alternating swings   // the greataxe: which player is being drawn
         if (AxeRenderer.ANIMATED) com.aof.mysticalbees.client.compat.AxeAnimLayer.register();   // its body animation, with playerAnimator
         e.enqueueWork(() -> {

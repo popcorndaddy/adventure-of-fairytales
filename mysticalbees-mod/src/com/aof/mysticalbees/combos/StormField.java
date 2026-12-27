@@ -78,7 +78,6 @@ public final class StormField {
         if (bolt != null) {
             bolt.moveTo(crop.getX() + 0.5, crop.getY(), crop.getZ() + 0.5);
             bolt.setVisualOnly(true);
-            bolt.getPersistentData().putBoolean(com.aof.mysticalbees.breeding.LightningMutation.SHOW_ONLY, true);
             level.addFreshEntity(bolt);
         }
         ItemEntity pollen = new ItemEntity(level, crop.getX() + 0.5, crop.getY() + 0.6, crop.getZ() + 0.5,

@@ -176,6 +176,7 @@ public class MysticalBees {
         com.aof.mysticalbees.species.SpeciesItems.init();   // batch 1 bees and items, listed before the registers go on the bus
         com.aof.mysticalbees.swarm.Swarms.init();           // the swarm block, likewise
         com.aof.mysticalbees.altar.HiveAltar.init();        // the Hive Altar (phase 5), likewise
+        com.aof.mysticalbees.shrine.Shrine.init();          // the bee shrine (rework batch 3), likewise
         com.aof.mysticalbees.decor.Decor.init();            // phase 4's beeswax blocks, candles and lantern, likewise
         com.aof.mysticalbees.nests.WildNest.register(bus);   // lists the nests' entries before the shared registers go on the bus
         com.aof.mysticalbees.ancient.Ancient.register(bus);   // phase 6: lists its items before the shared registers go on the bus
@@ -207,7 +208,6 @@ public class MysticalBees {
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormEffects());
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormSet());
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.soul.SoulAbilities());       // Soulforged: Souls, sweep, wisps, Last Breath           // full set: dash, lightning, bee guard
-        MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.breeding.LightningMutation());   // Thunder Bees from lightning
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.jobs.HiveMarks.class);    // Ember guard, Echo quiet, Frost guard
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.jobs.JobEvents.class);    // the crop bees' jobs, Glow, Grave, Cinder
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.combos.StormField.class);          // batch 3's rare combinations
@@ -237,7 +237,7 @@ public class MysticalBees {
         return ITEMS.register(name, () -> new TipItem(new Item.Properties().stacksTo(16).rarity(rarity), "tooltip.mysticalbees." + name));
     }
 
-    static void tip(List<Component> list, String key) {
+    public static void tip(List<Component> list, String key) {
         list.add(Component.translatable(key).withStyle(ChatFormatting.GRAY));
     }
 

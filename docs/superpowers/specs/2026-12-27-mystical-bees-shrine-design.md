@@ -1,6 +1,7 @@
-Status: PROPOSED, second design (27 Dec 2026, after the owner found the first "boring" and "low effort"). Board row #224.
-
 # Mystical Bees: the ritual shrine and the five set rituals (rework batch 3)
+
+> **Status: APPROVED** (owner: "Looks right", 27 Dec 15:54 UTC), second design, after the owner found the first "boring"
+> and "low effort". Built on board row #224; the animations wait for their previews.
 
 Built from plan section D (`2026-12-27-mystical-bees-rework-plan.md`) and the owner's answers in the walk-through
 (stop 5 and stop 6). Preview: `tools/q## The shrine

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " S ",
+    "NSN",
+    " A "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "N": {
+      "item": "minecraft:gold_nugget"
+    },
+    "A": {
+      "item": "mysticalbees:ancient_wax"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:shrine_crystal",
+    "count": 1
+  }
+}

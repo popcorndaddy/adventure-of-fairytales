@@ -1,0 +1,15 @@
+{
+  "climate": "any",
+  "flower": "mysticalbees:flowers/grave",
+  "primary_color": "#b2a8ca",
+  "secondary_color": "#6b42a6",
+  "genes": {
+    "temper": 2,
+    "endurance": 2,
+    "behavior": 2,
+    "productivity": 1
+  },
+  "job": "soul_guard",
+  "tend_radius": 8,
+  "comb": "mysticalbees:wraith_comb"
+}

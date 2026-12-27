@@ -53,6 +53,13 @@ public final class HiveMarks {
         MOON.computeIfAbsent(level.dimension(), k -> new HashMap<>()).put(hive.asLong(), level.getGameTime() + LASTS);
     }
 
+    /** The Grove and Wraith Bees' guards (rework batch 3), kept like the others: hive -> when the mark runs out. */
+    static final Map<ResourceKey<Level>, Map<Long, Long>> THORN = new HashMap<>(), SOUL = new HashMap<>();
+
+    static void markGuard(ServerLevel level, BlockPos hive, Map<ResourceKey<Level>, Map<Long, Long>> marks) {
+        marks.computeIfAbsent(level.dimension(), k -> new HashMap<>()).put(hive.asLong(), level.getGameTime() + LASTS);
+    }
+
     static void markThunder(ServerLevel level, BlockPos hive) {
         THUNDER.computeIfAbsent(level.dimension(), k -> new HashMap<>()).put(hive.asLong(), level.getGameTime() + LASTS);
     }
@@ -152,6 +159,8 @@ public final class HiveMarks {
         FROST.clear();
         MOON.clear();
         THUNDER.clear();
+        THORN.clear();
+        SOUL.clear();
     }
 
     /** frost_guard: Slowness II for 3 seconds on hostile mobs within 6 blocks of a Frost hive, renewed every 2 seconds. */
@@ -172,6 +181,50 @@ public final class HiveMarks {
                         3, 0.25, 0.3, 0.25, 0.01);
             }
         }
+    }
+
+    /** thorn_guard: hostile mobs within 6 blocks of a Grove hive are held by roots for a second and take 1 point of
+     *  thorn damage, every 3 seconds. */
+    @SubscribeEvent
+    public static void onThornTick(TickEvent.LevelTickEvent e) {
+        if (e.phase != TickEvent.Phase.END || !(e.level instanceof ServerLevel level)
+                || level.getGameTime() % JobRules.THORN_GUARD_EVERY != 0 || !THORN.containsKey(level.dimension())) return;
+        Set<Integer> done = new HashSet<>();
+        for (BlockPos hive : live(level, THORN))
+            for (var m : guarded(level, hive, JobRules.THORN_GUARD_RANGE)) {
+                if (!done.add(m.getId())) continue;
+                m.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,
+                        JobRules.THORN_HOLD_TICKS, JobRules.THORN_HOLD_AMPLIFIER, false, true));
+                m.hurt(level.damageSources().sweetBerryBush(), JobRules.THORN_DAMAGE);
+                level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
+                                net.minecraft.world.level.block.Blocks.ROOTED_DIRT.defaultBlockState()),
+                        m.getX(), m.getY() + 0.1, m.getZ(), 10, 0.3, 0.05, 0.3, 0.05);
+            }
+    }
+
+    /** soul_guard: hostile mobs within 8 blocks of a Wraith hive glow and are weakened for 10 seconds, renewed every 3. */
+    @SubscribeEvent
+    public static void onSoulTick(TickEvent.LevelTickEvent e) {
+        if (e.phase != TickEvent.Phase.END || !(e.level instanceof ServerLevel level)
+                || level.getGameTime() % JobRules.SOUL_GUARD_EVERY != 0 || !SOUL.containsKey(level.dimension())) return;
+        for (BlockPos hive : live(level, SOUL))
+            for (var m : guarded(level, hive, JobRules.SOUL_GUARD_RANGE)) {
+                boolean fresh = !m.hasEffect(net.minecraft.world.effect.MobEffects.GLOWING);
+                m.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, JobRules.SOUL_GUARD_TICKS, 0, false, false));
+                m.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, JobRules.SOUL_GUARD_TICKS, 0, false, true));
+                if (fresh) level.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL, m.getX(), m.getY() + m.getBbHeight() * 0.7, m.getZ(),
+                        3, 0.25, 0.3, 0.25, 0.02);
+            }
+    }
+
+    /** The hostile, unprotected mobs in range of a hive, when its area is loaded. */
+    private static java.util.List<net.minecraft.world.entity.Mob> guarded(ServerLevel level, BlockPos hive, int r) {
+        var box = new net.minecraft.world.phys.AABB(hive).inflate(r);
+        if (!level.hasChunksAt(BlockPos.containing(box.minX, box.minY, box.minZ), BlockPos.containing(box.maxX, box.maxY, box.maxZ)))
+            return java.util.List.of();
+        return level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, box, m -> m.isAlive()
+                && JobRules.guards(m instanceof net.minecraft.world.entity.monster.Enemy, BeeJobGoal.protectedMob(m),
+                        m.distanceToSqr(hive.getX() + 0.5, hive.getY() + 0.5, hive.getZ() + 0.5), r));
     }
 
     /** ember_guard: hostile mobs within 6 blocks of an Ember hive catch fire for 4 seconds, every 2 seconds. */

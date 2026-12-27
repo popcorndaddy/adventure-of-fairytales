@@ -30,7 +30,7 @@ public final class MBConfig {
     public static final ForgeConfigSpec.IntValue HORSEMAN_ODDS;
     public static final ForgeConfigSpec.IntValue HORSEMAN_OCTOBER_ODDS;
     public static final ForgeConfigSpec.IntValue LITTLE_WARDEN_ODDS;
-    public static final ForgeConfigSpec.IntValue SNOW_QUEEN_ODDS, SLEEPYHEAD_ODDS, MUMMY_ODDS;
+    public static final ForgeConfigSpec.IntValue SNOW_QUEEN_ODDS, SLEEPYHEAD_ODDS, MUMMY_ODDS, GREEN_KNIGHT_ODDS, BANSHEE_ODDS;
     public static final ForgeConfigSpec.DoubleValue SWARM_CHANCE;
     public static final ForgeConfigSpec.IntValue CLIMATE_BLOCK_RANGE;
 
@@ -101,7 +101,7 @@ public final class MBConfig {
         // the rare look-alikes (owner, 20 Dec): random only, never passed on to young
         THOR_ODDS = b.comment("Thor: one new Thunder Bee in about this many is Thor (0 turns him off)")
                 .defineInRange("thorOdds", 1000, 0, 1000000);
-        JACK_FROST_ODDS = b.comment("Jack Frost: one new Frost Bee (bred, or made from a Rime Bee) in about this many is Jack Frost (0 turns him off).",
+        JACK_FROST_ODDS = b.comment("Jack Frost: one new Frost Bee (made in the shrine from a Rime Bee) in about this many is Jack Frost (0 turns him off).",
                         "A Snow Queen made into a Frost Bee always becomes Jack Frost.")
                 .defineInRange("jackFrostOdds", 500, 0, 1000000);
         MAY_QUEEN_ODDS = b.comment("May Queen: one new Bloom Bee in about this many is the May Queen (0 turns her off)")
@@ -110,7 +110,7 @@ public final class MBConfig {
         PROMETHEUS_ODDS = b.comment("Prometheus: one new Cinder Bee in about this many is Prometheus (0 turns him off)")
                 .defineInRange("prometheusOdds", 1000, 0, 1000000);
         PHOENIX_ODDS = b.comment("Phoenix: one new Ember Bee in about this many is the Phoenix (0 turns it off).",
-                        "A Prometheus that lava turns into an Ember Bee always becomes the Phoenix.")
+                        "A Prometheus made into an Ember Bee in the shrine always becomes the Phoenix.")
                 .defineInRange("phoenixOdds", 1000, 0, 1000000);
         HORSEMAN_ODDS = b.comment("Headless Horseman: one new Grave Bee in about this many is the Headless Horseman (0 turns him off)")
                 .defineInRange("headlessHorsemanOdds", 1000, 0, 1000000);
@@ -125,6 +125,11 @@ public final class MBConfig {
                 .defineInRange("sleepyheadOdds", 1000, 0, 1000000);
         MUMMY_ODDS = b.comment("Mummy: one revived Ancient Bee in about this many is a Mummy (0 turns it off)")
                 .defineInRange("mummyOdds", 25, 0, 1000000);
+        // the rework's look-alikes (owner, 27 Dec): each four times as likely when its ritual is done its special way
+        GREEN_KNIGHT_ODDS = b.comment("Green Knight: one new Grove Bee in about this many is the Green Knight (0 turns him off)")
+                .defineInRange("greenKnightOdds", 500, 0, 1000000);
+        BANSHEE_ODDS = b.comment("Banshee: one new Wraith Bee in about this many is the Banshee (0 turns her off)")
+                .defineInRange("bansheeOdds", 500, 0, 1000000);
         // wild swarms (batch 3; owner, 22 Dec: "Keep, deeper form")
         SWARM_CHANCE = b.comment("Wild swarms: the chance each minute that a swarm turns up near each player (0 turns swarms off).",
                         "A swarm still needs a good tree nearby, and each 64 by 64 block area gets one at most every 1 to 2 in-game days.")

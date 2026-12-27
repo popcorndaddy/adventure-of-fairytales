@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "twilightforest:root",
+      "required": false
+    },
+    {
+      "id": "twilightforest:liveroot_block",
+      "required": false
+    }
+  ]
+}

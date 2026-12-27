@@ -233,7 +233,6 @@ public class MysticalBee extends ProductiveBee {
             }
             if (oldWildFrost) { oldWildFrost = false; Migration.migrate(this); return; }
             if (EasterEggs.JACK_FROST.equals(egg())) jackFrost();
-            if (!checkedTrip) { checkedTrip = true; madeTrip(); }
         }
     }
 
@@ -289,75 +288,27 @@ public class MysticalBee extends ProductiveBee {
     }
 
     // ---------------------------------------------------------------- bees made from others
-    // Ember Bees from Cinder Bees near lava (owner, 22 Dec: "Lava only"); Frost Bees from Rime Bees kept somewhere
-    // bitterly cold (owner, 22 Dec). Only from a hive the player keeps, never a wild nest; the new bee keeps the old
-    // one's genes, name and home.
-    static final String LAVA_TRIPS = "MBLavaTrips", FROST_TRIPS = "MBFrostTrips";
-    /** Where a Rime Bee's hive can turn it into a Frost Bee: the Twilight Forest's snowy forest and glacier, Aquamirae's
-     *  Ice Maze (data/mysticalbees/tags/worldgen/biome/makes_frost_bees.json). */
-    public static final TagKey<net.minecraft.world.level.biome.Biome> MAKES_FROST = TagKey.create(Registries.BIOME,
-            new ResourceLocation("mysticalbees", "makes_frost_bees"));
-    /** Checked once per entity: a bee that has just come out of its hive starts right at the hive. */
-    private boolean checkedTrip;
-
-    /** A bee that has just come out of a player's hive counts a trip toward turning into another kind. */
-    private void madeTrip() {
-        if (!(level() instanceof net.minecraft.server.level.ServerLevel level) || tickCount > 2) return;
-        boolean cinder = getType().equals(SpeciesItems.CINDER_BEE.get()), rime = getType().equals(SpeciesItems.RIME_BEE.get());
-        if (!cinder && !rime) return;
-        BlockPos hive = getHivePos();
-        if (hive == null || hive.getCenter().distanceToSqr(position()) > 4.0 || !level.isLoaded(hive)) return;
-        boolean wild = level.getBlockEntity(hive) instanceof com.aof.mysticalbees.nests.WildNestBlockEntity;
-        if (cinder) {
-            if (wild || !lavaNear(level, hive)) return;
-            int trip = getPersistentData().getInt(LAVA_TRIPS) + 1;
-            getPersistentData().putInt(LAVA_TRIPS, trip);
-            if (JobRules.lavaChanges(trip, getRandom().nextDouble())) become(level, SpeciesItems.EMBER_BEE.get());
-        } else {
-            boolean cold = level.getBiome(hive).is(MAKES_FROST);
-            if (wild || !cold) return;
-            int trip = getPersistentData().getInt(FROST_TRIPS) + 1;
-            getPersistentData().putInt(FROST_TRIPS, trip);
-            if (JobRules.frostChanges(trip, cold, wild, getRandom().nextDouble())) become(level, SpeciesItems.FROST_BEE.get());
-        }
-    }
-
-    public static boolean lavaNear(net.minecraft.server.level.ServerLevel level, BlockPos hive) {
-        int r = JobRules.LAVA_RANGE;
-        BlockPos from = hive.offset(-r, -r, -r), to = hive.offset(r, r, r);
-        if (!level.hasChunksAt(from, to)) return false;
-        for (BlockPos p : BlockPos.betweenClosed(from, to))
-            if (level.getFluidState(p).is(net.minecraft.tags.FluidTags.LAVA)) return true;
-        return false;
-    }
-
     /**
-     * Swaps this bee for one of {@code type} in the same place, with the same genes, name and home. Its look-alike
-     * carries over (Prometheus becomes the Phoenix, a Snow Queen becomes Jack Frost). A Rime Bee with none rolls for
-     * Jack Frost as it turns, since Frost Bees are only made (owner, 22 Dec: Jack Frost "should be for the frost bee");
-     * an Ember Bee made from lava keeps the Cinder Bee's look-alike or none, as approved for batch 2.
+     * A new bee of {@code type} with this bee's genes and name, for the shrine to put back in the cage (rework batch 3:
+     * every set bee is made in a shrine ritual). Its look-alike carries over (Prometheus becomes the Phoenix, a Snow
+     * Queen becomes Jack Frost, any other stays as it is); with none, it rolls for the new kind's own, {@code boosted} making that four times as
+     * likely (owner, 27 Dec: each ritual has a way to raise its look-alike's odds). Not added to the world.
      */
-    public void become(net.minecraft.server.level.ServerLevel level, EntityType<MysticalBee> type) {
+    public MysticalBee changedInto(net.minecraft.server.level.ServerLevel level, EntityType<MysticalBee> type, boolean boosted) {
         MysticalBee made = type.create(level);
-        if (made == null) return;
+        if (made == null) return null;
         net.minecraft.nbt.CompoundTag t = this.saveWithoutId(new net.minecraft.nbt.CompoundTag());
         t.remove("UUID");
-        t.remove("Leash");   // a lead stays with the old bee's knot; the new bee starts free
+        t.remove("Leash");
+        t.remove("HivePos");   // a new kind looks for a new home
         made.load(t);
         String path = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath();
         String egg = EasterEggs.afterChange(path, egg());
-        if (egg.isEmpty() && type == SpeciesItems.FROST_BEE.get()) egg = EasterEggs.roll(path, getRandom());
-        made.setEgg(egg);
-        made.getPersistentData().remove(LAVA_TRIPS);
-        made.getPersistentData().remove(FROST_TRIPS);
-        made.checkedTrip = true;
-        level.addFreshEntity(made);
-        boolean frost = type == SpeciesItems.FROST_BEE.get();
-        level.sendParticles(frost ? net.minecraft.core.particles.ParticleTypes.SNOWFLAKE : net.minecraft.core.particles.ParticleTypes.FLAME,
-                getX(), getY() + 0.3, getZ(), 12, 0.25, 0.2, 0.25, 0.02);
-        level.playSound(null, blockPosition(), frost ? net.minecraft.sounds.SoundEvents.GLASS_BREAK : net.minecraft.sounds.SoundEvents.BLAZE_SHOOT,
-                net.minecraft.sounds.SoundSource.NEUTRAL, 0.4F, 1.6F);
-        this.discard();
+        if (egg.isEmpty()) {
+            egg = EasterEggs.roll(path, getRandom(), boosted);
+            if (!egg.isEmpty()) EasterEggs.apply(made, egg);
+        } else made.setEgg(egg);
+        return made;
     }
 
     /** Now and then a small flame off Prometheus's torch or the Phoenix's tail, a soul off Little Warden's heart or a

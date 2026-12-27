@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "FFF"
+  ],
+  "key": {
+    "F": {
+      "item": "mysticalbees:shrine_flagstone"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:shrine_flagstone_slab",
+    "count": 6
+  }
+}

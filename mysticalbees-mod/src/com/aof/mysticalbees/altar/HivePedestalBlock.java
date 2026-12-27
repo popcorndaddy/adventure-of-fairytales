@@ -30,7 +30,7 @@ public class HivePedestalBlock extends BaseEntityBlock {
     @Override public VoxelShape getShape(BlockState s, BlockGetter g, BlockPos p, CollisionContext c) { return SHAPE; }
 
     /** Put a held stack down, add to a matching one, or take the stack back with an empty hand. */
-    static InteractionResult swap(Level level, BlockPos pos, Player p, InteractionHand hand, StackHolder be) {
+    public static InteractionResult swap(Level level, BlockPos pos, Player p, InteractionHand hand, StackHolder be) {
         ItemStack held = p.getItemInHand(hand), on = be.stack();
         if (held.isEmpty() && !on.isEmpty()) {
             if (!p.getInventory().add(on.copy())) p.drop(on.copy(), false);

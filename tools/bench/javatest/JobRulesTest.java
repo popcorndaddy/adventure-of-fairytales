@@ -42,9 +42,6 @@ public class JobRulesTest {
                         && JobRules.melt(JobRules.Frozen.OTHER) == JobRules.Melt.NONE);
         check("melted ice gives water, but no water in the Nether (it boils away, as vanilla's ice does)",
                 JobRules.meltedIce(false) == JobRules.Melt.WATER && JobRules.meltedIce(true) == JobRules.Melt.CLEAR);
-        check("a Cinder Bee near lava turns about 1 time in 20, and always by its tenth trip home",
-                JobRules.lavaChanges(1, 0.04) && !JobRules.lavaChanges(1, 0.06)
-                        && JobRules.lavaChanges(JobRules.LAVA_SURE_AT, 0.99) && !JobRules.lavaChanges(9, 0.99));
         // storm_guard
         check("storm guard only strikes hostile mobs, only in a thunderstorm, at most once a cooldown per hive",
                 JobRules.mayStrike(true, true, false, JobRules.GUARD_COOLDOWN)
@@ -58,11 +55,6 @@ public class JobRulesTest {
         check("high mountains count as cold whatever the biome", JobRules.band(1.0f, JobRules.MOUNTAIN_Y) == Band.COLD
                 && JobRules.band(1.0f, JobRules.MOUNTAIN_Y - 1) == Band.MILD);
         // batch 3: Frost Bees made from Rime Bees, and the Frost Bee's frost guard (owner, 22 Dec)
-        check("a Rime Bee in the right biome turns about 1 time in 20, and always by its tenth trip home",
-                JobRules.frostChanges(1, true, false, 0.04) && !JobRules.frostChanges(1, true, false, 0.06)
-                        && JobRules.frostChanges(JobRules.FROST_SURE_AT, true, false, 0.99) && !JobRules.frostChanges(9, true, false, 0.99));
-        check("a Rime Bee outside the listed biomes, or in a wild nest, never turns",
-                !JobRules.frostChanges(JobRules.FROST_SURE_AT, false, false, 0.0) && !JobRules.frostChanges(JobRules.FROST_SURE_AT, true, true, 0.0));
         check("frost guard slows only hostile mobs within 6 blocks of the hive, never protected ones",
                 JobRules.frostGuardSlows(true, false, 6 * 6) && !JobRules.frostGuardSlows(true, false, 6 * 6 + 1)
                         && !JobRules.frostGuardSlows(false, false, 1) && !JobRules.frostGuardSlows(true, true, 1));
@@ -82,11 +74,6 @@ public class JobRulesTest {
         check("the Moonpetal glows faintly only when open or half open",
                 JobRules.moonpetalLight(JobRules.Bloom3.OPEN) == 5 && JobRules.moonpetalLight(JobRules.Bloom3.HALF) == 2
                         && JobRules.moonpetalLight(JobRules.Bloom3.CLOSED) == 0);
-        // lightning
-        check("a strike with no Gale hive in 8 blocks changes nothing", !JobRules.lightningChanges(0, false, 0.0));
-        check("one in four tries changes a bee", JobRules.lightningChanges(0, true, 0.24) && !JobRules.lightningChanges(0, true, 0.25));
-        check("the fifth strike near the same hive always changes a bee", JobRules.lightningChanges(4, true, 0.99)
-                && !JobRules.lightningChanges(3, true, 0.99));
         // phase 6: full moon, the Ancient Bee and its Moon pair
         check("a Moon hive works twice as fast on a full moon night",
                 JobRules.timeInHive(2400, "moon_calm", false, Comfort.CONTENT, true, false) == 1200
@@ -107,9 +94,11 @@ public class JobRulesTest {
         check("spring and autumn change nothing", JobRules.seasonal(JobRules.Band.MILD, 0) == JobRules.Band.MILD);
         // rework batch 1 (owner, 27 Dec)
         check("the Thunder guard strikes in plain rain too", JobRules.mayStrike(true, true, false, JobRules.GUARD_COOLDOWN));
-        check("Thor is four times as likely in a storm with a rod, capped at 1 in 25",
-                Math.abs(JobRules.thorChance(0.001, true, true) - 0.004) < 1e-9 && JobRules.thorChance(0.001, true, false) == 0.001
-                        && JobRules.thorChance(0.001, false, true) == 0.001 && JobRules.thorChance(0.05, true, true) == 0.04);
+        // rework batch 3: the Grove and Wraith Bees' guards
+        check("thorn and soul guard touch only hostile, unprotected mobs in range",
+                JobRules.guards(true, false, 36, JobRules.THORN_GUARD_RANGE) && !JobRules.guards(true, false, 37, JobRules.THORN_GUARD_RANGE)
+                        && !JobRules.guards(false, false, 1, 8) && !JobRules.guards(true, true, 1, 8)
+                        && JobRules.guards(true, false, 64, JobRules.SOUL_GUARD_RANGE));
         check("only content or eased bees do their job",
                 JobRules.works(Comfort.CONTENT) && JobRules.works(Comfort.EASED) && !JobRules.works(Comfort.UNEASY) && !JobRules.works(Comfort.UNHAPPY));
         check("a spot's job waits its turn", !JobRules.claimFree(100, 100 + JobRules.CLAIM_TICKS - 1) && JobRules.claimFree(100, 100 + JobRules.CLAIM_TICKS));

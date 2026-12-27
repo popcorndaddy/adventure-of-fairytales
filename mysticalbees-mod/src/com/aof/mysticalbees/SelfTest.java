@@ -271,24 +271,14 @@ public final class SelfTest {
         // nests are registered as Productive Bees nests with their bees
         for (String n : new String[]{"cinder_nest", "grave_nest", "echo_nest"})
             check(com.aof.mysticalbees.nests.WildNest.ALL.containsKey(n), n + " is a registered wild nest", "missing");
-        // a Cinder Bee near lava can become an Ember Bee, keeping its name
-        BlockPos hive = origin.above(24);
-        check(!com.aof.mysticalbees.species.MysticalBee.lavaNear(level, hive), "No lava near an open-air spot", "found lava");
-        set(hive.east(3), Blocks.LAVA.defaultBlockState());
-        check(com.aof.mysticalbees.species.MysticalBee.lavaNear(level, hive), "Lava 3 blocks away counts", "it didn't");
-        set(hive.east(3), Blocks.AIR.defaultBlockState());
+        // the shrine makes a Cinder Bee into an Ember Bee, keeping its name (rework batch 3)
         var cinder = com.aof.mysticalbees.species.SpeciesItems.CINDER_BEE.get().create(level);
         if (cinder == null) { bad("A Cinder Bee can be made"); return; }
-        cinder.moveTo(hive.getX() + 0.5, hive.getY() + 1, hive.getZ() + 0.5, 0, 0);
         cinder.setCustomName(net.minecraft.network.chat.Component.literal("Sparky"));
-        level.addFreshEntity(cinder);
-        cinder.become(level, com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get());
-        var embers = level.getEntitiesOfClass(com.aof.mysticalbees.species.MysticalBee.class, new net.minecraft.world.phys.AABB(hive).inflate(3),
-                b -> b.getType() == com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get());
-        spawned.addAll(embers);
-        check(cinder.isRemoved() && embers.size() == 1 && embers.get(0).hasCustomName()
-                        && embers.get(0).getCustomName().getString().equals("Sparky"),
-                "A Cinder Bee becomes an Ember Bee and keeps its name", "removed " + cinder.isRemoved() + ", embers " + embers.size());
+        var ember = cinder.changedInto(level, com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get(), false);
+        check(ember != null && ember.getType() == com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get()
+                        && ember.hasCustomName() && ember.getCustomName().getString().equals("Sparky"),
+                "A Cinder Bee changed into an Ember Bee keeps its name", "made " + ember);
     }
 
     private void climateBlocks(BlockPos origin) {
@@ -379,16 +369,10 @@ public final class SelfTest {
         // lava makes a Prometheus into the Phoenix
         var cinder = com.aof.mysticalbees.species.SpeciesItems.CINDER_BEE.get().create(level);
         if (cinder == null) { bad("A Cinder Bee can be made"); return; }
-        cinder.moveTo(origin.getX() + x, origin.getY() + 2, origin.getZ() + 0.5, 0, 0);
-        level.addFreshEntity(cinder);
         com.aof.mysticalbees.species.EasterEggs.apply(cinder, com.aof.mysticalbees.species.EasterEggs.PROMETHEUS);
-        cinder.become(level, com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get());
-        var ember = level.getEntitiesOfClass(com.aof.mysticalbees.species.MysticalBee.class,
-                new net.minecraft.world.phys.AABB(cinder.blockPosition()).inflate(2),
-                b -> b.getType().equals(com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get()));
-        spawned.addAll(ember);
-        check(ember.size() == 1 && com.aof.mysticalbees.species.EasterEggs.PHOENIX.equals(ember.get(0).egg()),
-                "Lava makes Prometheus into the Phoenix", ember.isEmpty() ? "no Ember Bee" : "egg " + ember.get(0).egg());
+        var ember = cinder.changedInto(level, com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get(), false);
+        check(ember != null && com.aof.mysticalbees.species.EasterEggs.PHOENIX.equals(ember.egg()),
+                "The shrine makes Prometheus into the Phoenix", ember == null ? "no Ember Bee" : "egg " + ember.egg());
     }
 
     /** Batch 3 (owner, 22 Dec): the wild Rime Bee, the made Frost Bee, their look-alikes, and old test worlds. */
@@ -399,26 +383,19 @@ public final class SelfTest {
         var rimeData = com.aof.mysticalbees.species.SpeciesLoader.get("mysticalbees:rime_bee");
         check(rimeData != null && rimeData.job().equals("powder_snow"), "The Rime Bee keeps the powder snow job", "species: " + rimeData);
         check(frostType.is(net.minecraft.tags.EntityTypeTags.BEEHIVE_INHABITORS), "The Frost Bee lives in hives", "missing from the tag");
-        check(!com.aof.mysticalbees.nests.WildNest.ALL.containsKey("frost_nest") && com.aof.mysticalbees.nests.WildNest.ALL.containsKey("rime_nest"),
-                "Only the Rime Bee has a wild nest (Frost Bees are made only)", "nests: " + com.aof.mysticalbees.nests.WildNest.ALL.keySet());
         for (String comb : new String[]{"rime_comb", "frost_comb"})
             check(canSpin(comb), "A centrifuge can open the " + comb, "no recipe");
         // a Snow Queen Rime Bee made into a Frost Bee becomes Jack Frost, keeping her name
         BlockPos at = origin.above(30);
         var rime = com.aof.mysticalbees.species.SpeciesItems.RIME_BEE.get().create(level);
         if (rime == null) { bad("A Rime Bee can be made"); return; }
-        rime.moveTo(at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, 0, 0);
         rime.setCustomName(net.minecraft.network.chat.Component.literal("Elsa"));
-        level.addFreshEntity(rime);
         com.aof.mysticalbees.species.EasterEggs.apply(rime, com.aof.mysticalbees.species.EasterEggs.SNOW_QUEEN);
-        rime.become(level, frostType);
-        var frost = level.getEntitiesOfClass(com.aof.mysticalbees.species.MysticalBee.class, new net.minecraft.world.phys.AABB(at).inflate(3),
-                b -> b.getType() == frostType);
-        spawned.addAll(frost);
-        check(rime.isRemoved() && frost.size() == 1 && com.aof.mysticalbees.species.EasterEggs.JACK_FROST.equals(frost.get(0).egg())
-                        && frost.get(0).getCustomName() != null && frost.get(0).getCustomName().getString().equals("Elsa"),
+        var frost = rime.changedInto(level, frostType, false);
+        check(frost != null && com.aof.mysticalbees.species.EasterEggs.JACK_FROST.equals(frost.egg())
+                        && frost.getCustomName() != null && frost.getCustomName().getString().equals("Elsa"),
                 "A Snow Queen made into a Frost Bee becomes Jack Frost and keeps her name",
-                frost.isEmpty() ? "no Frost Bee" : "egg " + frost.get(0).egg());
+                frost == null ? "no Frost Bee" : "egg " + frost.egg());
         // an old wild frost_bee from a 1.4.0 test world (saved without the batch 3 mark) loads as a Rime Bee
         var made = frostType.create(level);
         var old = frostType.create(level);

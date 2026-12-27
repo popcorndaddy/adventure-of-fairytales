@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "twilightforest:aurora_block",
+      "required": false
+    }
+  ]
+}

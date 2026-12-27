@@ -88,15 +88,6 @@ public final class JobRules {
         return raining && hostile && !protectedMob && ticksSinceLast >= GUARD_COOLDOWN;
     }
 
-    /**
-     * The Thor look-alike's chance when a Gale Bee turns into a Thunder Bee (owner, 27 Dec: "a thunderstorm and lightning
-     * rod next to it or ontop increases your chances at a thor variant"): four times the usual chance in a thunderstorm
-     * with a lightning rod by or on the hive, never more than 1 in 25.
-     */
-    public static double thorChance(double base, boolean thundering, boolean rodNear) {
-        return thundering && rodNear ? Math.min(base * 4, 0.04) : base;
-    }
-
     // ---------------------------------------------------------------- the three limits on every hive job (owner, 27 Dec)
     /**
      * "i like all of these limits": a job runs only while its bees are content (a bee that is uneasy or Unhappy does no
@@ -225,33 +216,6 @@ public final class JobRules {
     /** quiet_sculk (Echo Bee): sculk near the hive hears nothing within this many blocks. */
     public static final int QUIET_RANGE = 8;
 
-    // ---------------------------------------------------------------- Ember Bees from lava (owner, 22 Dec: "Lava only")
-    /** How far from a Cinder Bee's hive lava counts. */
-    public static final int LAVA_RANGE = 4;
-    public static final double LAVA_CHANCE = 1.0 / 20;
-    /** On this trip home near lava (counting from 1), a Cinder Bee always turns. */
-    public static final int LAVA_SURE_AT = 10;
-
-    /** Whether this trip home turns the Cinder Bee into an Ember Bee; trip counts from 1, roll is 0 to 1. */
-    public static boolean lavaChanges(int trip, double roll) {
-        return trip >= LAVA_SURE_AT || roll < LAVA_CHANCE;
-    }
-
-    // ---------------------------------------------------------------- Frost Bees from Rime Bees (owner, 22 Dec)
-    public static final double FROST_CHANCE = 1.0 / 20;
-    /** On this trip home in a cold enough place (counting from 1), a Rime Bee always turns. */
-    public static final int FROST_SURE_AT = 10;
-
-    /**
-     * Whether this trip home turns a Rime Bee into a Frost Bee: only from a hive the player keeps (not a wild nest), only
-     * in the Twilight Forest's snowy forest or glacier or Aquamirae's Ice Maze ({@code coldEnough}); about 1 trip in 20,
-     * and the tenth always.
-     */
-    public static boolean frostChanges(int trip, boolean coldEnough, boolean wildNest, double roll) {
-        if (!coldEnough || wildNest) return false;
-        return trip >= FROST_SURE_AT || roll < FROST_CHANCE;
-    }
-
     // ---------------------------------------------------------------- frost_guard (Frost Bee; owner, 22 Dec)
     /** How far from a Frost Bee's hive hostile mobs are slowed. */
     public static final int FROST_GUARD_RANGE = 6;
@@ -298,19 +262,17 @@ public final class JobRules {
     /** Moon Bee nests sit only this high up (owner: "high on mountains"). */
     public static final int MOON_NEST_Y = 120;
 
-    // ---------------------------------------------------------------- Thunder Bees from lightning
-    /** How far from a strike a Gale Bee hive can be. */
-    public static final int LIGHTNING_RANGE = 8;
-    public static final double LIGHTNING_CHANCE = 0.25;
-    /** Strikes before the next one near the same hive is sure to change a bee. */
-    public static final int LIGHTNING_SURE_AFTER = 4;
+    // ---------------------------------------------------------------- the set bees made in the shrine (rework batch 3)
+    /** thorn_guard (Grove Bee; owner, 27 Dec: "they look good"): hostile mobs within 6 blocks of its hive are held by
+     *  roots for a second (Slowness VII, too slow to walk) and take 1 point of thorn damage, every 3 seconds. */
+    public static final int THORN_GUARD_RANGE = 6, THORN_GUARD_EVERY = 60, THORN_HOLD_TICKS = 20, THORN_HOLD_AMPLIFIER = 6;
+    public static final float THORN_DAMAGE = 1.0f;
+    /** soul_guard (Wraith Bee): hostile mobs within 8 blocks of its hive glow (seen through walls) and are weakened
+     *  (Weakness I) for 10 seconds, renewed every 3 seconds. */
+    public static final int SOUL_GUARD_RANGE = 8, SOUL_GUARD_EVERY = 60, SOUL_GUARD_TICKS = 200;
 
-    /**
-     * Whether this strike changes one Gale Bee in a hive into a Thunder Bee. {@code earlierMisses} counts the hive's
-     * strikes that changed nothing; {@code roll} is a random number from 0 to 1.
-     */
-    public static boolean lightningChanges(int earlierMisses, boolean hiveHasGale, double roll) {
-        if (!hiveHasGale) return false;
-        return earlierMisses >= LIGHTNING_SURE_AFTER || roll < LIGHTNING_CHANCE;
+    /** Both guards touch only hostile mobs, never protected ones (players, pets, villagers, bees), within range. */
+    public static boolean guards(boolean hostile, boolean protectedMob, double distSq, int range) {
+        return hostile && !protectedMob && distSq <= range * range;
     }
 }

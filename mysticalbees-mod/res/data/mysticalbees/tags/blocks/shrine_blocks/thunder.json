@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "aether:blue_aercloud",
+      "required": false
+    }
+  ]
+}

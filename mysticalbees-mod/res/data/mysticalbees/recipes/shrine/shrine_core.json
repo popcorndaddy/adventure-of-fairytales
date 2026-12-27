@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " G ",
+    "AHA",
+    "PIP"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "A": {
+      "item": "mysticalbees:ancient_wax"
+    },
+    "H": {
+      "item": "minecraft:honey_block"
+    },
+    "P": {
+      "item": "minecraft:polished_deepslate"
+    },
+    "I": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:shrine_core",
+    "count": 1
+  }
+}

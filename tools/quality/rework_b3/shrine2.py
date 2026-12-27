@@ -226,3 +226,61 @@ if __name__ == "__main__":
         big.paste(t, (sw + i * 80, sy + 28)); d.text((sw + i * 80, sy + 96), k, fill=(200, 200, 200), font=font)
     d.text((sw, sy + 140), "The blue ice block on each pillar stands in for the set's own block.", fill=(200, 200, 200), font=font)
     big.save(os.path.join(OUT, "shrine2.png")); print("ok")
+
+
+# ---------------------------------------------------------------- into the mod (owner, 27 Dec: "Looks right")
+def write_mod(root):
+    """Copies the approved textures and models into the mod, with blockstates, item models and loot tables."""
+    import shutil
+    res = os.path.join(root, "mysticalbees-mod", "res")
+    tex, mod, bs = (os.path.join(res, "assets/mysticalbees", p) for p in ("textures/block", "models/block", "blockstates"))
+    item, loot = os.path.join(res, "assets/mysticalbees/models/item"), os.path.join(res, "data/mysticalbees/loot_tables/blocks")
+    for d in (tex, mod, bs, item, loot): os.makedirs(d, exist_ok=True)
+    for n in ["shrine_brass", "shrine_honey_glass", "shrine_dark"] + ["shrine_crystal_" + k for k in SETS] + ["shrine_circle_" + k for k in SETS]:
+        shutil.copy(os.path.join(T, n + ".png"), os.path.join(tex, n + ".png"))
+    def put(src, name, cutout=False, drop=0):
+        m = json.load(open(os.path.join(MB, src + ".json")))
+        if drop: m["elements"] = m["elements"][:-drop]
+        used = {f["texture"][1:] for e in m["elements"] for f in e["faces"].values()}
+        m["textures"] = {k: v.replace("mb:block/", "mysticalbees:block/") for k, v in m["textures"].items() if k in used}
+        m["textures"]["particle"] = "minecraft:block/deepslate_tiles"
+        out = {"parent": "minecraft:block/block"}
+        if cutout: out["render_type"] = "minecraft:cutout"
+        out.update(m)
+        json.dump(out, open(os.path.join(mod, name + ".json"), "w"), indent=1)
+    put("flagstone", "shrine_flagstone"); put("step", "shrine_flagstone_slab")
+    top = json.load(open(os.path.join(mod, "shrine_flagstone_slab.json")))
+    for e in top["elements"]: e["from"][1] += 8; e["to"][1] += 8
+    json.dump(top, open(os.path.join(mod, "shrine_flagstone_slab_top.json"), "w"), indent=1)
+    put("shrine_core", "shrine_core_lower", True); put("shrine_core_jar", "shrine_core_upper", True, drop=3)   # the caged bee is drawn live
+    put("shrine_pillar_bottom", "shrine_pillar_lower"); put("shrine_pillar_top", "shrine_pillar_upper")
+    for k in SETS: put("shrine_crystal_" + k, "shrine_crystal_" + k, True)
+    put("shrine_bowl", "honey_bowl")
+    J = lambda p, o: json.dump(o, open(p, "w"), indent=2)
+    J(os.path.join(bs, "shrine_flagstone.json"), {"variants": {"": {"model": "mysticalbees:block/shrine_flagstone"}}})
+    J(os.path.join(bs, "shrine_flagstone_slab.json"), {"variants": {"type=bottom": {"model": "mysticalbees:block/shrine_flagstone_slab"},
+                                                                   "type=top": {"model": "mysticalbees:block/shrine_flagstone_slab_top"},
+                                                                   "type=double": {"model": "mysticalbees:block/shrine_flagstone"}}})
+    for n in ("shrine_core", "shrine_pillar"):
+        J(os.path.join(bs, n + ".json"), {"variants": {"half=lower": {"model": f"mysticalbees:block/{n}_lower"},
+                                                       "half=upper": {"model": f"mysticalbees:block/{n}_upper"}}})
+    J(os.path.join(bs, "shrine_crystal.json"), {"variants": {f"glow={k}": {"model": f"mysticalbees:block/shrine_crystal_{k}"} for k in SETS}})
+    J(os.path.join(bs, "honey_bowl.json"), {"variants": {"": {"model": "mysticalbees:block/honey_bowl"}}})
+    for n, m in (("shrine_flagstone", "shrine_flagstone"), ("shrine_flagstone_slab", "shrine_flagstone_slab"), ("shrine_core", "shrine_core_lower"),
+                 ("shrine_pillar", "shrine_pillar_lower"), ("shrine_crystal", "shrine_crystal_rest"), ("honey_bowl", "honey_bowl")):
+        J(os.path.join(item, n + ".json"), {"parent": f"mysticalbees:block/{m}"})
+    def drops(n, cond=None, count=None):
+        entry = {"type": "minecraft:item", "name": f"mysticalbees:{n}"}
+        if count: entry["functions"] = [count]
+        pool = {"rolls": 1, "entries": [entry], "conditions": [{"condition": "minecraft:survives_explosion"}]}
+        if cond: pool["conditions"].append(cond)
+        J(os.path.join(loot, n + ".json"), {"type": "minecraft:block", "pools": [pool]})
+    half = lambda n: {"condition": "minecraft:block_state_property", "block": f"mysticalbees:{n}", "properties": {"half": "lower"}}
+    for n in ("shrine_flagstone", "shrine_crystal", "honey_bowl"): drops(n)
+    for n in ("shrine_core", "shrine_pillar"): drops(n, half(n))
+    drops("shrine_flagstone_slab", count={"function": "minecraft:set_count", "count": 2, "add": False,
+                                          "conditions": [{"condition": "minecraft:block_state_property", "block": "mysticalbees:shrine_flagstone_slab",
+                                                          "properties": {"type": "double"}}]})
+
+
+if "--write" in sys.argv: write_mod(os.path.join(HERE, "..", "..", ".."))

@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "glow=rest": {
+      "model": "mysticalbees:block/shrine_crystal_rest"
+    },
+    "glow=thunder": {
+      "model": "mysticalbees:block/shrine_crystal_thunder"
+    },
+    "glow=ember": {
+      "model": "mysticalbees:block/shrine_crystal_ember"
+    },
+    "glow=frost": {
+      "model": "mysticalbees:block/shrine_crystal_frost"
+    },
+    "glow=grove": {
+      "model": "mysticalbees:block/shrine_crystal_grove"
+    },
+    "glow=wraith": {
+      "model": "mysticalbees:block/shrine_crystal_wraith"
+    }
+  }
+}

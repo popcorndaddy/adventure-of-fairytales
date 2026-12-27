@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " C ",
+    "ILI",
+    " A "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:chiseled_deepslate"
+    },
+    "I": {
+      "item": "minecraft:gold_ingot"
+    },
+    "L": {
+      "item": "minecraft:lantern"
+    },
+    "A": {
+      "item": "mysticalbees:ancient_wax"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:shrine_pillar",
+    "count": 1
+  }
+}
