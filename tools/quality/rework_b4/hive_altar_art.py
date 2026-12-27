@@ -107,15 +107,18 @@ def hex_texture():
     return im
 
 def write_mod():
-    """The approved Hive Altar and Hive Pedestal (owner, 27 Dec: "Looks right") into the mod, with the hex cell texture."""
+    """The approved Hive Altar, Hive Pedestal and their Awakened tier (owner, 27 Dec: "Looks right") into the mod, with the
+    hex cell texture."""
     res = os.path.join(ROOT, "mysticalbees-mod/res/assets/mysticalbees")
-    for name in ("hive_altar", "hive_pedestal"):
-        m = json.load(open(os.path.join(MB, name + ".json")))
+    for src, name in (("hive_altar", "hive_altar"), ("hive_pedestal", "hive_pedestal"),
+                      ("awakened_altar", "awakened_hive_altar"), ("awakened_pedestal", "awakened_hive_pedestal")):
+        m = json.load(open(os.path.join(MB, src + ".json")))
         m["textures"]["particle"] = m["textures"]["wood"]
         out = {"parent": "minecraft:block/block", "render_type": "minecraft:cutout"}; out.update(m)
         json.dump(out, open(os.path.join(res, "models/block", name + ".json"), "w"), indent=1)
         json.dump({"variants": {f"forming={v}": {"model": f"mysticalbees:block/{name}"} for v in ("false", "true")}},
                   open(os.path.join(res, "blockstates", name + ".json"), "w"), indent=2)
+        json.dump({"parent": f"mysticalbees:block/{name}"}, open(os.path.join(res, "models/item", name + ".json"), "w"), indent=1)
     hex_texture().save(os.path.join(res, "textures/block/hive_altar_hex.png"))
 
 if "--write" in sys.argv: write_mod(); print("written")

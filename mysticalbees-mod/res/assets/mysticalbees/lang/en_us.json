@@ -322,7 +322,7 @@
   "entity.mysticalbees.soul_wisp": "Soul Wisp",
   "tooltip.mysticalbees.souls_info": "Souls: kills fill them. When they are full, 3 ghost bees fight beside you for 15 seconds.",
   "item.mysticalbees.hive_altar_core": "Hive Altar Core",
-  "tooltip.mysticalbees.hive_altar_core": "Right-click a finished Infusion Altar to make it a Hive Altar, which runs up to 8 infusions at once. Put Imperium Essence on the four side pedestals, with Ancient Wax and honeycomb blocks between them, alternating.",
+  "tooltip.mysticalbees.hive_altar_core": "Right-click a finished Infusion Altar to make it a Hive Altar, which runs up to 8 infusions at once. Put Imperium Essence on the four side pedestals, with Ancient Wax and honeycomb blocks between them, alternating. On an Awakening Altar with a Sempiternal Sanctum Essence on it, it makes the Awakened Hive Altar instead.",
   "block.mysticalbees.hive_altar": "Hive Altar",
   "block.mysticalbees.hive_pedestal": "Hive Pedestal",
   "message.mysticalbees.altar_needs_pedestals": "All 8 Infusion Pedestals must be in place",
@@ -515,5 +515,12 @@
   "tooltip.mysticalbees.grove_nest": "A rare wild nest of Grove Bees, found hanging among the roots on lush cave ceilings. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while.",
   "block.mysticalbees.wraith_nest": "Wraith Nest",
   "tooltip.mysticalbees.wraith_nest": "A rare wild nest of Wraith Bees, found on soul soil in soul sand valleys. Its cells glow with soul light. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while.",
-  "message.mysticalbees.altar_needs_offering": "The offering isn't right: Imperium Essence on the four side pedestals, with Ancient Wax and honeycomb blocks between them, alternating"
+  "message.mysticalbees.altar_needs_offering": "The offering isn't right: Imperium Essence on the four side pedestals, with Ancient Wax and honeycomb blocks between them, alternating",
+  "block.mysticalbees.awakened_hive_altar": "Awakened Hive Altar",
+  "block.mysticalbees.awakened_hive_pedestal": "Awakened Hive Pedestal",
+  "message.mysticalbees.awakening_needs_ring": "All 8 places round the Awakening Altar need its pedestals or essence vessels",
+  "message.mysticalbees.awakening_needs_essence": "Put a Sempiternal Sanctum Essence on the Awakening Altar first",
+  "message.mysticalbees.awakening_needs_pedestals": "All 8 Hive Pedestals have to be in place",
+  "message.mysticalbees.awakening_needs_offering": "The pedestals need the ingredients of the Awakening Altar's own recipe, one on each",
+  "message.mysticalbees.awakening_recipe_missing": "The Awakening Altar's recipe couldn't be found"
 }

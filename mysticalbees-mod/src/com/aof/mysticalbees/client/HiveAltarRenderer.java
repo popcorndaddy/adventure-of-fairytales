@@ -49,7 +49,7 @@ public class HiveAltarRenderer<T extends StackHolder> implements BlockEntityRend
         item(be.stack(), ps, buf, light, t, altar ? 1.15 : 1.3, be);
         if (be instanceof HiveAltarBlockEntity a) {
             if (!a.output().isEmpty()) item(a.output(), ps, buf, light, t * 1.5f, 1.55, be);
-            if (a.progress() > 0) bees(ps, buf, light, t, a.progress());
+            if (a.progress() > 0) bees(ps, buf, light, t, a.progress() / (float) com.aof.mysticalbees.altar.HiveAltarRules.craftTicks(a.awakened()));
         }
     }
 
@@ -63,8 +63,8 @@ public class HiveAltarRenderer<T extends StackHolder> implements BlockEntityRend
         ps.popPose();
     }
 
-    private void bees(PoseStack ps, MultiBufferSource buf, int light, float t, int progress) {
-        float speed = 2.5f + 4f * Math.min(1f, progress / 100f);
+    private void bees(PoseStack ps, MultiBufferSource buf, int light, float t, float done) {
+        float speed = 2.5f + 4f * Math.min(1f, done);
         var vc = buf.getBuffer(RenderType.entityCutoutNoCull(BEE));
         ModelPart body = bee.getChild("bone");
         float flap = (float) Math.sin(t * 2.2f) * 0.6f;
@@ -94,16 +94,18 @@ public class HiveAltarRenderer<T extends StackHolder> implements BlockEntityRend
         ps.popPose();
     }
 
-    private static BlockState shapeState(HiveAltarForming.Shape s, String maPath, BlockState ours) {
-        if (s.hive()) return ours;
-        var ma = com.aof.mysticalbees.altar.HiveAltar.maBlock(maPath);
-        return ma == null ? ours : ma.defaultBlockState();
+    /** Before it reshapes, the block it was made from (Mystical Agriculture's, or the Hive Altar's for the Awakened tier); after,
+     *  its own block. */
+    private static BlockState shapeState(HiveAltarForming.Shape s, String from, BlockState ours) {
+        if (s.hive() || from.isEmpty()) return ours;
+        var b = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new ResourceLocation(from));
+        return b == null || b == net.minecraft.world.level.block.Blocks.AIR ? ours : b.defaultBlockState();
     }
 
     private void formingPedestal(HivePedestalBlockEntity be, PoseStack ps, MultiBufferSource buf, int light, int overlay, double ft, float t) {
         var f = HiveAltarForming.frame(ft);
         HiveAltarForming.Shape s = f.pedestals().get(Math.max(0, Math.min(7, be.ring)));
-        block(shapeState(s, "infusion_pedestal", HiveAltar.PEDESTAL.get().defaultBlockState().setValue(HivePedestalBlock.FORMING, false)), s.height(), ps, buf, light, overlay);
+        block(shapeState(s, be.formingFrom, be.getBlockState().setValue(HivePedestalBlock.FORMING, false)), s.height(), ps, buf, light, overlay);
         HiveAltarForming.Item it = f.items().get(Math.max(0, Math.min(7, be.ring)));
         if (it.scale() > 0.01 && !be.offering.isEmpty()) {
             ps.pushPose();
@@ -117,7 +119,7 @@ public class HiveAltarRenderer<T extends StackHolder> implements BlockEntityRend
 
     private void formingAltar(HiveAltarBlockEntity be, PoseStack ps, MultiBufferSource buf, int light, int overlay, double ft) {
         var f = HiveAltarForming.frame(ft);
-        block(shapeState(f.altar(), "infusion_altar", HiveAltar.ALTAR.get().defaultBlockState().setValue(HiveAltarBlock.FORMING, false)), f.altar().height(), ps, buf, light, overlay);
+        block(shapeState(f.altar(), be.formingFrom, be.getBlockState().setValue(HiveAltarBlock.FORMING, false)), f.altar().height(), ps, buf, light, overlay);
         var core = f.core();
         if (core.scale() > 0.01) {
             ps.pushPose();
@@ -142,14 +144,16 @@ public class HiveAltarRenderer<T extends StackHolder> implements BlockEntityRend
         VertexConsumer glow = buf.getBuffer(RenderType.lightning());
         var cam = Minecraft.getInstance().gameRenderer.getMainCamera();
         org.joml.Vector3f left = cam.getLeftVector(), up = cam.getUpVector();
+        // the Awakened tier's upgrade burns paler and brighter, like its glowing honey and gold
+        int mr = 255, mg = be.awakened() ? 238 : 214, mb = be.awakened() ? 160 : 80;
         for (var mo : f.motes()) {
             float s = (float) mo.size();
             float x = (float) mo.x(), y = (float) mo.y(), z = (float) mo.z();
             float lx = left.x() * s, ly = left.y() * s, lz = left.z() * s, ux = up.x() * s, uy = up.y() * s, uz = up.z() * s;
-            glow.vertex(m, x - lx - ux, y - ly - uy, z - lz - uz).color(255, 214, 80, 220).endVertex();
-            glow.vertex(m, x - lx + ux, y - ly + uy, z - lz + uz).color(255, 214, 80, 220).endVertex();
-            glow.vertex(m, x + lx + ux, y + ly + uy, z + lz + uz).color(255, 214, 80, 220).endVertex();
-            glow.vertex(m, x + lx - ux, y + ly - uy, z + lz - uz).color(255, 214, 80, 220).endVertex();
+            glow.vertex(m, x - lx - ux, y - ly - uy, z - lz - uz).color(mr, mg, mb, 220).endVertex();
+            glow.vertex(m, x - lx + ux, y - ly + uy, z - lz + uz).color(mr, mg, mb, 220).endVertex();
+            glow.vertex(m, x + lx + ux, y + ly + uy, z + lz + uz).color(mr, mg, mb, 220).endVertex();
+            glow.vertex(m, x + lx - ux, y + ly - uy, z + lz - uz).color(mr, mg, mb, 220).endVertex();
         }
         if (f.pulseAlpha() > 0) {
             int a = (int) (f.pulseAlpha() * 230);
@@ -157,10 +161,10 @@ public class HiveAltarRenderer<T extends StackHolder> implements BlockEntityRend
             for (int k = 0; k < 48; k++) {
                 double a0 = Math.PI * 2 * k / 48, a1 = Math.PI * 2 * (k + 1) / 48;
                 float c0 = (float) Math.cos(a0), s0 = (float) Math.sin(a0), c1 = (float) Math.cos(a1), s1 = (float) Math.sin(a1);
-                glow.vertex(m, 0.5f + c0 * r0, y, 0.5f + s0 * r0).color(255, 232, 150, a).endVertex();
-                glow.vertex(m, 0.5f + c0 * r1, y, 0.5f + s0 * r1).color(255, 232, 150, a).endVertex();
-                glow.vertex(m, 0.5f + c1 * r1, y, 0.5f + s1 * r1).color(255, 232, 150, a).endVertex();
-                glow.vertex(m, 0.5f + c1 * r0, y, 0.5f + s1 * r0).color(255, 232, 150, a).endVertex();
+                glow.vertex(m, 0.5f + c0 * r0, y, 0.5f + s0 * r0).color(255, be.awakened() ? 246 : 232, be.awakened() ? 210 : 150, a).endVertex();
+                glow.vertex(m, 0.5f + c0 * r1, y, 0.5f + s0 * r1).color(255, be.awakened() ? 246 : 232, be.awakened() ? 210 : 150, a).endVertex();
+                glow.vertex(m, 0.5f + c1 * r1, y, 0.5f + s1 * r1).color(255, be.awakened() ? 246 : 232, be.awakened() ? 210 : 150, a).endVertex();
+                glow.vertex(m, 0.5f + c1 * r0, y, 0.5f + s1 * r0).color(255, be.awakened() ? 246 : 232, be.awakened() ? 210 : 150, a).endVertex();
             }
         }
         // the bees: vanilla's bee model, as the working altar's circling bees are drawn

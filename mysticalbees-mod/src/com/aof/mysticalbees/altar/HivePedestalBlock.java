@@ -28,8 +28,11 @@ public class HivePedestalBlock extends BaseEntityBlock {
     /** True while the upgrade plays: the block entity's renderer draws the block (the old one, then this one) as it reshapes. */
     public static final BooleanProperty FORMING = BooleanProperty.create("forming");
 
-    public HivePedestalBlock() {
+    public final boolean awakened;
+
+    public HivePedestalBlock(boolean awakened) {
         super(Properties.of().strength(1.5f, 10f).requiresCorrectToolForDrops().noOcclusion());
+        this.awakened = awakened;
         registerDefaultState(stateDefinition.any().setValue(FORMING, false));
     }
 
@@ -68,10 +71,7 @@ public class HivePedestalBlock extends BaseEntityBlock {
         if (!s.is(ns.getBlock())) {
             if (level.getBlockEntity(pos) instanceof HivePedestalBlockEntity be && !HiveAltarCoreItem.SWAPPING)
                 Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, be.stack());
-            if (!HiveAltarCoreItem.SWAPPING && !moving && level.getBlockEntity(pos) instanceof HivePedestalBlockEntity u && u.upgraded) {
-                Block ma = HiveAltar.maBlock("infusion_pedestal");
-                if (ma != null) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, new ItemStack(ma));
-            }
+            if (!HiveAltarCoreItem.SWAPPING && !moving && level.getBlockEntity(pos) instanceof HivePedestalBlockEntity u) u.dropRefund(level, "infusion_pedestal", false);
         }
         super.onRemove(s, level, pos, ns, moving);
     }

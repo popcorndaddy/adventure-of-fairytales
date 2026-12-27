@@ -39,6 +39,12 @@ public class HiveAltarFormingTest {
         check("all eight bees gather", most == HiveAltarForming.BEES);
         var high = HiveAltarForming.frame(80);
         check("the Core is high and turning by the time the lines etch", high.core().y() > 1.9 && HiveAltarForming.coreYaw(80) > HiveAltarForming.coreYaw(60) + 100);
+        // the Awakened tier (approved 27 Dec): twice as many at once, in half the time
+        check("the Awakened Hive Altar runs 16 at once in half the time",
+                com.aof.mysticalbees.altar.HiveAltarRules.maxBatch(true) == 16 && com.aof.mysticalbees.altar.HiveAltarRules.craftTicks(true) * 2 == com.aof.mysticalbees.altar.HiveAltarRules.craftTicks(false));
+        int[] lots = {64, 64, 64, 64, 64, 64, 64, 64}, one = {1, 1, 1, 1, 1, 1, 1, 1};
+        check("a batch stops at 8 on the Hive Altar and 16 on the Awakened one",
+                com.aof.mysticalbees.altar.HiveAltarRules.batch(64, lots, one) == 8 && com.aof.mysticalbees.altar.HiveAltarRules.batch(64, lots, one, 16) == 16);
         System.out.println(pass + " passed, " + fail + " failed");
         if (fail > 0) System.exit(1);
     }

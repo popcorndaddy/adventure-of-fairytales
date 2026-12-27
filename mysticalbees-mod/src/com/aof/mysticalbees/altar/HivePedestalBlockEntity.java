@@ -15,7 +15,7 @@ public class HivePedestalBlockEntity extends StackHolder {
     public HivePedestalBlockEntity(BlockPos p, BlockState s) { super(HiveAltar.PEDESTAL_BE.get(), p, s); }
 
     void beginForming(long start, int ring, ItemStack offering) { formingStart = start; this.ring = ring; this.offering = offering; changed(); }
-    void endForming() { formingStart = -1; offering = ItemStack.EMPTY; changed(); }
+    void endForming() { formingStart = -1; offering = ItemStack.EMPTY; formingFrom = ""; changed(); }
 
     @Override public void load(CompoundTag t) {
         super.load(t);

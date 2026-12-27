@@ -21,7 +21,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Right-click a complete Mystical Agriculture Infusion Altar (all 8 pedestals in place, the offering on them) to turn it into a
- *  Hive Altar, played out by HiveAltarForming. The offering is used; anything else on the altar and pedestals is kept. */
+ *  Hive Altar, or its Awakening Altar (with a Sanctum Essence on it) into the Awakened Hive Altar, played out by
+ *  HiveAltarForming (AwakenedUpgrade.begin). The offering is used; anything else on the altar and pedestals is kept. */
 public class HiveAltarCoreItem extends Item {
     /** Set while blocks are swapped, so the old and new blocks don't drop their contents. */
     static boolean SWAPPING;
@@ -32,42 +33,42 @@ public class HiveAltarCoreItem extends Item {
 
     @Override public InteractionResult useOn(UseOnContext c) {
         Level level = c.getLevel(); BlockPos pos = c.getClickedPos();
-        Block altar = HiveAltar.maBlock("infusion_altar"), pedestal = HiveAltar.maBlock("infusion_pedestal");
-        if (altar == null || pedestal == null || !level.getBlockState(pos).is(altar)) return InteractionResult.PASS;
-        List<BlockPos> peds = new ArrayList<>();
-        for (int[] o : HiveAltarBlockEntity.PEDESTALS) peds.add(pos.offset(o[0], 0, o[1]));
-        for (BlockPos p : peds) if (!level.getBlockState(p).is(pedestal)) {
-            if (c.getPlayer() != null && !level.isClientSide) c.getPlayer().displayClientMessage(Component.translatable("message.mysticalbees.altar_needs_pedestals"), true);
-            return InteractionResult.FAIL;
+        boolean infusion = AwakenedUpgrade.isMa(level.getBlockState(pos), "infusion_altar"), awakening = AwakenedUpgrade.isMa(level.getBlockState(pos), "awakening_altar");
+        if (!infusion && !awakening) return InteractionResult.PASS;
+        // the ring: Mystical Agriculture's pedestals for the Hive Altar; its awakening pedestals or essence vessels for route 2
+        for (int i = 0; i < 8; i++) {
+            BlockState s = level.getBlockState(AwakenedUpgrade.at(pos, i));
+            boolean ok = infusion ? AwakenedUpgrade.isMa(s, "infusion_pedestal") : AwakenedUpgrade.isMa(s, "awakening_pedestal") || AwakenedUpgrade.isMa(s, "essence_vessel");
+            if (!ok) {
+                if (!level.isClientSide) AwakenedUpgrade.say(c.getPlayer(), infusion ? "altar_needs_pedestals" : "awakening_needs_ring");
+                return InteractionResult.FAIL;
+            }
         }
         // the offering (approved 27 Dec): Imperium Essence on the four sides, Ancient Wax and honeycomb blocks between, alternating
         ItemStack[] ring = new ItemStack[8];
-        for (int i = 0; i < 8; i++) ring[i] = peek(level, pos.offset(HiveAltarForming.RING[i][0], 0, HiveAltarForming.RING[i][1]));
+        for (int i = 0; i < 8; i++) ring[i] = peek(level, AwakenedUpgrade.at(pos, i));
         if (!offering(ring)) {
-            if (c.getPlayer() != null && !level.isClientSide) c.getPlayer().displayClientMessage(Component.translatable("message.mysticalbees.altar_needs_offering"), true);
+            if (!level.isClientSide) AwakenedUpgrade.say(c.getPlayer(), "altar_needs_offering");
             return InteractionResult.FAIL;
         }
-        if (!(level instanceof ServerLevel sl)) return InteractionResult.SUCCESS;
-        ItemStack[] onRing = new ItemStack[8];
-        for (int i = 0; i < 8; i++) onRing[i] = take(level, pos.offset(HiveAltarForming.RING[i][0], 0, HiveAltarForming.RING[i][1]), 0);
-        ItemStack centre = take(level, pos, 0), done = take(level, pos, 1);
-        long start = level.getGameTime();
-        SWAPPING = true;
-        try {   // our blocks from now on, drawn by their renderer as the old ones until each reshapes (HiveAltarForming)
-            level.setBlock(pos, HiveAltar.ALTAR.get().defaultBlockState().setValue(HiveAltarBlock.FORMING, true), 3);
-            for (int[] o : HiveAltarForming.RING) level.setBlock(pos.offset(o[0], 0, o[1]), HiveAltar.PEDESTAL.get().defaultBlockState().setValue(HivePedestalBlock.FORMING, true), 3);
-        } finally {
-            SWAPPING = false;
+        if (awakening && !peek(level, pos).is(AwakenedUpgrade.SANCTUM_ESSENCE)) {   // route 2 also takes the Sanctum Essence, as route 1 does
+            if (!level.isClientSide) AwakenedUpgrade.say(c.getPlayer(), "awakening_needs_essence");
+            return InteractionResult.FAIL;
         }
-        if (level.getBlockEntity(pos) instanceof HiveAltarBlockEntity be) { be.upgraded = true; be.setStack(centre); be.setOutput(done); be.beginForming(start); }
-        for (int i = 0; i < 8; i++)
-            if (level.getBlockEntity(pos.offset(HiveAltarForming.RING[i][0], 0, HiveAltarForming.RING[i][1])) instanceof HivePedestalBlockEntity pe) {
-                pe.upgraded = true;
-                ItemStack left = onRing[i].copy(); left.shrink(1);   // one of each is the offering; the rest stays on the pedestal
-                pe.setStack(left);
-                pe.beginForming(start, i, onRing[i].copyWithCount(1));
-            }
-        level.playSound(null, pos, SoundEvents.BEEHIVE_ENTER, SoundSource.BLOCKS, 1.0f, 1.2f);
+        if (!(level instanceof ServerLevel)) return InteractionResult.SUCCESS;
+        ItemStack[] left = new ItemStack[8], offering = new ItemStack[8];
+        List<java.util.List<ItemStack>> pedRefund = new ArrayList<>();
+        for (int i = 0; i < 8; i++) {
+            BlockPos at = AwakenedUpgrade.at(pos, i);
+            pedRefund.add(List.of(new ItemStack(level.getBlockState(at).getBlock())));
+            ItemStack all = take(level, at, 0);
+            offering[i] = all.copyWithCount(1); all.shrink(1); left[i] = all;   // one of each is the offering; the rest stays
+        }
+        ItemStack centre = take(level, pos, 0), done = take(level, pos, 1);
+        if (awakening) centre.shrink(1);   // the Sanctum Essence
+        List<ItemStack> altarRefund = List.of(new ItemStack(HiveAltar.CORE.get()), new ItemStack(level.getBlockState(pos).getBlock()));
+        AwakenedUpgrade.begin(level, pos, awakening ? HiveAltar.AWAKENED_ALTAR.get() : HiveAltar.ALTAR.get(),
+                awakening ? HiveAltar.AWAKENED_PEDESTAL.get() : HiveAltar.PEDESTAL.get(), centre, done, left, offering, altarRefund, pedRefund);
         if (c.getPlayer() == null || !c.getPlayer().getAbilities().instabuild) c.getItemInHand().shrink(1);
         return InteractionResult.CONSUME;
     }

@@ -10,6 +10,8 @@
     "mysticalbees:shrine_core",
     "mysticalbees:shrine_pillar",
     "mysticalbees:shrine_crystal",
-    "mysticalbees:honey_bowl"
+    "mysticalbees:honey_bowl",
+    "mysticalbees:awakened_hive_altar",
+    "mysticalbees:awakened_hive_pedestal"
   ]
 }

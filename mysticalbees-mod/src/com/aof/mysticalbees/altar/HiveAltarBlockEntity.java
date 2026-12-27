@@ -41,6 +41,8 @@ public class HiveAltarBlockEntity extends StackHolder {
 
     void beginForming(long start) { formingStart = start; changed(); }
 
+    public boolean awakened() { return getBlockState().getBlock() instanceof HiveAltarBlock b && b.awakened; }
+
     /** The upgrade's sounds and particles at its beats, then the end: the blocks drawn by the renderer go back to their models. */
     private static void forming(Level level, BlockPos pos, HiveAltarBlockEntity be) {
         long t = level.getGameTime() - be.formingStart;
@@ -66,7 +68,7 @@ public class HiveAltarBlockEntity extends StackHolder {
             if (t == 144) sl.playSound(null, pos, SoundEvents.BEEHIVE_ENTER, SoundSource.BLOCKS, 0.8f, 1.1f);
         }
         if (t < HiveAltarForming.LENGTH) return;
-        be.formingStart = -1;
+        be.formingStart = -1; be.formingFrom = "";
         for (BlockPos p : be.pedestalPositions()) {
             BlockState s = level.getBlockState(p);
             if (s.hasProperty(HivePedestalBlock.FORMING)) level.setBlock(p, s.setValue(HivePedestalBlock.FORMING, false), 3);
@@ -136,14 +138,14 @@ public class HiveAltarBlockEntity extends StackHolder {
                         pos.getX() - pp.getX(), 0.25, pos.getZ() - pp.getZ(), 0.18);
             }
         if (be.progress % 2 == 0) be.changed();   // the client draws the circling bees from progress
-        if (be.progress < HiveAltarRules.CRAFT_TICKS) return;
+        if (be.progress < HiveAltarRules.craftTicks(be.awakened())) return;
         be.craft(level, r.get(), one, peds, result);
     }
 
     private void craft(Level level, Recipe<Container> recipe, SimpleContainer one, List<HivePedestalBlockEntity> peds, ItemStack result) {
         int[] counts = new int[8], needed = new int[8];
         for (int i = 0; i < peds.size() && i < 8; i++) { counts[i] = peds.get(i).stack().getCount(); needed[i] = peds.get(i).stack().isEmpty() ? 0 : 1; }
-        int n = HiveAltarRules.batch(stack.getCount(), counts, needed);
+        int n = HiveAltarRules.batch(stack.getCount(), counts, needed, HiveAltarRules.maxBatch(awakened()));
         n = HiveAltarRules.fit(n, output.getCount(), result.getCount(), result.getMaxStackSize());
         if (n <= 0) { reset(); return; }
         var remaining = recipe.getRemainingItems(one);   // buckets and the like, once per craft

@@ -28,8 +28,11 @@ public class HiveAltarBlock extends BaseEntityBlock {
     /** True while the upgrade plays: the block entity's renderer draws the block (the old one, then this one) as it reshapes. */
     public static final BooleanProperty FORMING = BooleanProperty.create("forming");
 
-    public HiveAltarBlock() {
+    public final boolean awakened;
+
+    public HiveAltarBlock(boolean awakened) {
         super(Properties.of().strength(1.5f, 10f).requiresCorrectToolForDrops().noOcclusion());
+        this.awakened = awakened;
         registerDefaultState(stateDefinition.any().setValue(FORMING, false));
     }
 
@@ -49,6 +52,7 @@ public class HiveAltarBlock extends BaseEntityBlock {
         if (s.getValue(FORMING)) return InteractionResult.CONSUME;   // nothing to take or put while the upgrade plays
         if (!(level.getBlockEntity(pos) instanceof HiveAltarBlockEntity be)) return InteractionResult.PASS;
         ItemStack held = p.getItemInHand(hand);
+        if (!awakened && AwakenedUpgrade.tryFromHiveAltar(level, pos, p, held)) return InteractionResult.CONSUME;   // a Sanctum Essence and the offering
         // Mystical Agriculture's wand starts it, as on their altar
         var id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(held.getItem());
         if (id != null && id.getNamespace().equals("mysticalagriculture") && id.getPath().endsWith("wand")) { be.activate(); return InteractionResult.SUCCESS; }
@@ -68,11 +72,7 @@ public class HiveAltarBlock extends BaseEntityBlock {
                 Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, be.stack());
                 Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, be.output());
             }
-            if (!moving && upgraded) {
-                Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, new ItemStack(HiveAltar.CORE.get()));
-                Block ma = HiveAltar.maBlock("infusion_altar");
-                if (ma != null) Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, new ItemStack(ma));
-            }
+            if (!moving && upgraded && level.getBlockEntity(pos) instanceof HiveAltarBlockEntity be) be.dropRefund(level, "infusion_altar", true);
         }
         super.onRemove(s, level, pos, ns, moving);
     }

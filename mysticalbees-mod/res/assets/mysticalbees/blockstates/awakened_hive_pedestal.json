@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "forming=false": {
+      "model": "mysticalbees:block/awakened_hive_pedestal"
+    },
+    "forming=true": {
+      "model": "mysticalbees:block/awakened_hive_pedestal"
+    }
+  }
+}
