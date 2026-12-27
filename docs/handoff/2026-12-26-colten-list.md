@@ -48,5 +48,10 @@ Colten asked Main to do his whole list except "finish Mystical Bees", one by one
   dagger at his request, handle fixed (tools/rift_art/rift_dagger.py; motion core RiftMotion with run_rift.sh and
   tools/rift_art/preview.py). 8 damage, 1.6 speed, 1561 uses, repaired with amethyst. Recipe: eye of ender, iron
   sword, 2 amethyst shards, crying obsidian, laid out like the dagger. Server starts with it; not tried in game yet.
+- Ice and Fire dragons (answers, 21:10-21:15): new skins Fire Obsidian and Sunforged gold, Ice Aurora and Glacier,
+  Lightning Stormcloud, Tempest violet and Thunder gold. About 1 wild dragon in 10 has a rare skin; an egg from a
+  rare-skinned parent hatches that skin half the time. Model extras on every dragon of the type: fire bigger swept-back
+  horns and a glowing throat when breathing; ice crystals along the spine; lightning sparks arcing between the horns,
+  crackling along the spine, glowing throat when breathing. Rift Blade galaxy look approved ("this is perfect").
 - Still to do from the list: dragon skins and model extras, art redo of every Industry and bee block, quests,
   welcome screen, class screen and Tome of Rebirth, Adventure Book, then release 1.30.0.
