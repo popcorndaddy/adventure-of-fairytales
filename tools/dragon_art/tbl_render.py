@@ -40,10 +40,11 @@ def walk(cubes, M, T, tw, th, out, scale_uv):
         M2 = M @ rot('z', rz) @ rot('y', ry) @ rot('x', rx)
         if 'scale3' in c: M2 = M2 @ np.diag(c['scale3'])
         k = c.get('tex', 'dragon')
-        faces_of(c, M2, T2, tw, th, out, scale_uv if k == 'dragon' else 1, k)
+        faces_of(c, M2, T2, tw, th, out, scale_uv if k == 'dragon' else EXTRA_SCALE.get(k, 1), k)
         walk(c.get('children', []), M2, T2, tw, th, out, scale_uv)
 
 STAGE = [5]
+EXTRA_SCALE = {}          # an extra texture drawn at N times its layout size (the game divides by the JSON size)
 GROWTH = {1: 0, 2: .45, 3: .7, 4: .9, 5: 1}
 
 def load(tbl, extras=None):

@@ -69,5 +69,12 @@ Colten asked Main to do his whole list except "finish Mystical Bees", one by one
   and Fire classes check the type, and an unknown type falls back to fire (`getIntFromType`, `getEntity`), so each
   of those places needs checking or a mixin. Plan: technical test with one dragon, concept sheets for all four,
   then build one type at a time.
+  22:32-22:53: Colten approved the concepts (rare skins and Bramble letters now wanted too). Umbral and Thorn share
+  the ice dragon body. Rare skins redone without lightning-like lines (`tools/dragon_art/rares.py`): Glassed,
+  Mirage, Constellation, Eclipse, Bloom, Blight, Soulfire, Wraith. Speed: Constellation and Eclipse loop in about
+  2 s, as previewed; the other six loop slowly, 12-16 s ("as long as these animations arent so fast").
+  Model extras concepts (`tools/dragon_art/new_extras.py`, previews by `extras_preview.py`, textures painted at 4x
+  their layout size): Dune neck sail and flat snout horn; Astral glowing crystal points on horns and spine; Thorn
+  leaf frills and mossy curved thorns; Umbral long ragged ash-grey horns and torn wing edges. Sent for approval.
 - Still to do from the list: dragon skins and model extras, art redo of every Industry and bee block, quests,
   welcome screen, class screen and Tome of Rebirth, Adventure Book, then release 1.30.0.
