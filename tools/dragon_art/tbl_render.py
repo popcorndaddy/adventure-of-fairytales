@@ -32,7 +32,7 @@ def faces_of(cube, M, T, tw, th, out, scale_uv, key='dragon'):
 def walk(cubes, M, T, tw, th, out, scale_uv):
     for c in cubes:
         if c.get('hidden'): continue
-        if 0 in c['dimensions']:                           # an invisible helper part: only its transform matters
+        if all(v == 0 for v in c['dimensions']):          # an invisible helper part: only its transform matters
             px, py, pz = c['position']; rx, ry, rz = c['rotation']
             walk(c.get('children', []), M @ rot('z', rz) @ rot('y', ry) @ rot('x', rx), M @ np.array([px, py, pz]) + T, tw, th, out, scale_uv); continue
         px, py, pz = c['position']; rx, ry, rz = c['rotation']
