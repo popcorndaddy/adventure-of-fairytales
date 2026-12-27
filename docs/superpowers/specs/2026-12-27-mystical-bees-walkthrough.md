@@ -215,3 +215,17 @@ the walk-through is planned.
   turns as bees gather; honeycomb hex lines etch out from the centre, reshaping each pedestal in turn; the Core sinks in, one
   pulse, and the bees settle into circling. Pedestals: 4 Imperium, 2 Ancient Wax, 2 honeycomb blocks, alternating. Core recipe:
   Nether Star with Crown Essence in a plus shape, corners empty.
+
+## Stop 9: the five sets and weapons
+- Colten: "1) i think the extra buffs would push each one in its own direction, ill say yes. 2) make them bare as long as base
+  stats stay the same without them. 3) never break. its the best and hard as hell to get, make it worth it, some modded
+  bosses are EXTREMELY difficult. 4) it needs to be the BEST armor PERIOD. nothing is better than this. dont render highly
+  sought after armor useless, but this should be the goal for extremely hard to earn armor. 5) i think the dragon stuff can
+  honestly be used in the crafting recipe of the armor and maybe some weapons, like using a dragon scale set as the base
+  surrounded by our ingots, and maybe dragon bones as the handle for some weapons. and the smithing upgrade is a good idea.
+  6) i think the abilities are fine, i dont think their gauge should drop naturally or if in the wrong conditions, i think it
+  should stay constant and simple, kills fill up bar, plain and simple."
+- So: each set leans its own way (even totals). Built-in enchantments removed, base stats unchanged. Never breaks. Best armour
+  in the pack (compare every armour in the pack before setting numbers). Each armour piece crafted around an Ice and Fire
+  dragonscale piece with our ingots; dragon bone handles on some weapons; a dragonsteel smithing upgrade. Gauges: kills fill
+  them, they never drain over time and weather does not matter (details asked).
