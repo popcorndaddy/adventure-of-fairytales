@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "iceandfire:dragonsteel_dune_shovel"
+    "iceandfire:dragonsteel_astral_shovel",
+    "iceandfire:dragonsteel_dune_shovel",
+    "iceandfire:dragonsteel_thorn_shovel",
+    "iceandfire:dragonsteel_umbral_shovel"
   ]
 }

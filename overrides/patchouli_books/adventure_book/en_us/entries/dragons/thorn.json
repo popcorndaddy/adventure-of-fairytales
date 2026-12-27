@@ -1,0 +1,45 @@
+{
+	"name": "The Thorn Dragon",
+	"icon": "iceandfire:dragonscales_moss",
+	"category": "patchouli:creatures",
+	"sortnum": 106,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "A forest dragon, built like an ice dragon, that roosts in jungles and dark forests. Its breath is a cloud of thorns and spores that roots you in place and poisons you, and wherever it passes, plants grow, soil greens and stone gathers moss."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Its scales come in Moss, Fern, Bark and Lichen, with its own blood, heart, skull, Dragonforge and Thorn Dragonsteel. Thorn weapons root and poison what they hit.$(br2)Its eggs need shade: set one on soil with leaves above it. Breed grown Thorn dragons with Thorn Stew."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "iceandfire:dragonegg_moss",
+			"text": "Hatches on soil, under leaves.",
+			"link_recipe": true,
+			"anchor": "dragonegg_moss"
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "iceandfire:dragonsteel_thorn_ingot",
+			"text": "Made in a Thorn Dragonforge with Thorn dragon blood.",
+			"link_recipe": true,
+			"anchor": "dragonsteel_thorn_ingot"
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "iceandfire:thorn_stew",
+			"anchor": "thorn_stew"
+		}
+	],
+	"extra_recipe_mappings": {
+		"iceandfire:dragonegg_moss": 0,
+		"iceandfire:dragonegg_fern": 0,
+		"iceandfire:dragonegg_bark": 0,
+		"iceandfire:dragonegg_lichen": 0,
+		"iceandfire:dragonsteel_thorn_ingot": 0,
+		"iceandfire:thorn_stew": 0,
+		"iceandfire:dragonforge_thorn_brick": 0
+	}
+}

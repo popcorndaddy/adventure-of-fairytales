@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "iceandfire:dragonscale_abyss",
+    "iceandfire:dragonscale_gloam",
+    "iceandfire:dragonscale_slate",
+    "iceandfire:dragonscale_void"
+  ]
+}

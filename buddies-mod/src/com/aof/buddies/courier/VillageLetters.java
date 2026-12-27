@@ -58,7 +58,7 @@ public final class VillageLetters {
             "iceandfire:sea_serpent", "minecraft:wither", "minecraft:warden", "aof_buddies:gate_knight", "gatekeeper:gatekeeper");
 
     static final java.util.Set<String> DRAGONS = java.util.Set.of("iceandfire:fire_dragon", "iceandfire:ice_dragon", "iceandfire:lightning_dragon",
-            "iceandfire:dune_dragon");   // and our own types
+            "iceandfire:dune_dragon", "iceandfire:astral_dragon", "iceandfire:thorn_dragon", "iceandfire:umbral_dragon");   // and our own types
     static boolean isDragon(String id) { return DRAGONS.contains(id); }
 
     public static boolean counts(LivingEntity e) {

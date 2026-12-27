@@ -1,11 +1,29 @@
 {
   "replace": false,
   "values": [
+    "iceandfire:dragonbone_sword_astral",
     "iceandfire:dragonbone_sword_dune",
+    "iceandfire:dragonbone_sword_thorn",
+    "iceandfire:dragonbone_sword_umbral",
+    "iceandfire:dragonsteel_astral_axe",
+    "iceandfire:dragonsteel_astral_hoe",
+    "iceandfire:dragonsteel_astral_pickaxe",
+    "iceandfire:dragonsteel_astral_shovel",
+    "iceandfire:dragonsteel_astral_sword",
     "iceandfire:dragonsteel_dune_axe",
     "iceandfire:dragonsteel_dune_hoe",
     "iceandfire:dragonsteel_dune_pickaxe",
     "iceandfire:dragonsteel_dune_shovel",
-    "iceandfire:dragonsteel_dune_sword"
+    "iceandfire:dragonsteel_dune_sword",
+    "iceandfire:dragonsteel_thorn_axe",
+    "iceandfire:dragonsteel_thorn_hoe",
+    "iceandfire:dragonsteel_thorn_pickaxe",
+    "iceandfire:dragonsteel_thorn_shovel",
+    "iceandfire:dragonsteel_thorn_sword",
+    "iceandfire:dragonsteel_umbral_axe",
+    "iceandfire:dragonsteel_umbral_hoe",
+    "iceandfire:dragonsteel_umbral_pickaxe",
+    "iceandfire:dragonsteel_umbral_shovel",
+    "iceandfire:dragonsteel_umbral_sword"
   ]
 }

@@ -17,19 +17,23 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 /**
- * Our breaths' damage types (iceandfire:dragon_sand) and the armour that shields from them, by Ice and Fire's own rule
+ * Our breaths' damage types (iceandfire:dragon_sand, dragon_starfire, dragon_thorn, dragon_shadow) and the armour that shields from them, by Ice and Fire's own rule
  * for its breaths: any dragon scale or dragonsteel armour, ours included, takes 10 % off for the helmet, 30 % for the
  * chestplate, 20 % for the leggings and 10 % for the boots.
  */
 public final class DragonBreathArmour {
-    public static final ResourceKey<DamageType> SAND = ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("iceandfire", "dragon_sand"));
+    static ResourceKey<DamageType> key(String n) { return ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("iceandfire", n)); }
+    public static final ResourceKey<DamageType> SAND = key("dragon_sand"), STARFIRE = key("dragon_starfire"), THORN = key("dragon_thorn"), SHADOW = key("dragon_shadow");
+    static final java.util.List<ResourceKey<DamageType>> ALL = java.util.List.of(SAND, STARFIRE, THORN, SHADOW);
 
-    public static DamageSource sand(LivingEntity dragon) {
-        return new DamageSource(dragon.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(SAND), dragon);
+    /** Our breath damage: one damage type per type, like Ice and Fire's dragon_fire, dragon_ice and dragon_lightning. */
+    public static DamageSource source(DragonKind k, LivingEntity dragon) {
+        ResourceKey<DamageType> t = k == DragonKind.ASTRAL ? STARFIRE : k == DragonKind.THORN ? THORN : k == DragonKind.UMBRAL ? SHADOW : SAND;
+        return new DamageSource(dragon.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(t), dragon);
     }
 
     static void onHurt(LivingHurtEvent e) {
-        if (!e.getSource().is(SAND)) return;
+        if (ALL.stream().noneMatch(e.getSource()::is)) return;
         LivingEntity t = e.getEntity();
         float multi = 1f;
         if (shields(t, EquipmentSlot.HEAD)) multi -= .1f;

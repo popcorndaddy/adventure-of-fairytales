@@ -21,15 +21,15 @@ final class DragonTestCommand {
 
     static int run(CommandSourceStack src, boolean burst, int ticks) {
         ServerLevel level = src.getLevel(); Vec3 at = src.getPosition();
-        EntityDuneDragon d = null; double best = Double.MAX_VALUE;
+        EntityNewDragon d = null; double best = Double.MAX_VALUE;
         for (var e : level.getAllEntities()) {
-            if (e instanceof EntityDuneDragon dd && !dd.isModelDead() && dd.distanceToSqr(at) < best) { d = dd; best = dd.distanceToSqr(at); }   // skips corpses (Ice and Fire dragons leave one)
+            if (e instanceof EntityNewDragon dd && !dd.isModelDead() && dd.distanceToSqr(at) < best) { d = dd; best = dd.distanceToSqr(at); }   // skips corpses (Ice and Fire dragons leave one)
         }
-        if (d == null) { src.sendFailure(Component.literal("no Dune dragon loaded")); return 0; }
-        final EntityDuneDragon dragon = d;
+        if (d == null) { src.sendFailure(Component.literal("none of our dragons loaded")); return 0; }
+        final EntityNewDragon dragon = d;
         Vec3 look = Vec3.directionFromRotation(0, dragon.getYRot()).scale(8);
         Vec3 target = dragon.position().add(look).add(0, .5, 0);
-        if (burst) { DuneBreath.burst(level, target, dragon); src.sendSuccess(() -> Component.literal("burst at " + fmt(target)), false); return 1; }
+        if (burst) { dragon.breath().burst(level, target, dragon); src.sendSuccess(() -> Component.literal("burst at " + fmt(target)), false); return 1; }
         int[] left = {ticks};
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(new java.util.function.Consumer<TickEvent.ServerTickEvent>() {
             public void accept(TickEvent.ServerTickEvent t) {

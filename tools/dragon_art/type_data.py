@@ -8,10 +8,23 @@ sys.path.insert(0, os.path.dirname(__file__))
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'buddies-mod', 'res')
 KINDS = {  # id: (Ice and Fire set it is cloned from, that set's scale colour, our colours)
     'dune': ('fire', 'red', ['sandstone', 'red_sand', 'saffron', 'ashen']),
+    'astral': ('lightning', 'electric', ['midnight', 'dusk', 'nebula', 'moonlit']),
+    'thorn': ('ice', 'blue', ['moss', 'fern', 'bark', 'lichen']),
+    'umbral': ('ice', 'blue', ['void', 'slate', 'abyss', 'gloam']),
 }
+# the breeding stew of each type: its own plants, as Ice and Fire's stews use the fire, frost and lightning lilies
+STEWS = {'dune': ['minecraft:cactus', 'minecraft:dead_bush', 'minecraft:blaze_powder'],
+         'astral': ['minecraft:chorus_fruit', 'minecraft:glowstone_dust', 'minecraft:amethyst_shard'],
+         'thorn': ['minecraft:sweet_berries', 'minecraft:moss_block', 'minecraft:spider_eye'],
+         'umbral': ['minecraft:sculk', 'minecraft:ink_sac', 'minecraft:phantom_membrane']}
 SET_BASES = {'fire': ('fire', 'firedragon', 'fire_dragon', 'fire_stew'), 'ice': ('ice', 'icedragon', 'ice_dragon', 'frost_stew'),
              'lightning': ('lightning', 'lightningdragon', 'lightning_dragon', 'lightning_stew')}
 SKIP = re.compile(r'banner_pattern|serpent|deathworm|tide|myrmex|chared|lily|banner|pixie|charge|horn|tempt|spawn_egg')
+
+def SET_FILE(b, stew):
+    """The set Ice and Fire gives each of its dragon types, by name; nothing else of its (dragon_ice, crackled stone ...)."""
+    return re.compile(rf'^(dragonsteel_{b}(_|\.)|dragonforge_{b}_|{b}_dragon_(blood|heart|flesh|female|male|skeleton)|{stew}|summoning_crystal_{b}'
+                      rf'|dragon_skull_{b}(\.|$)|dragonbone_sword_{b}(\.|$)|dragonarmor_dragonsteel_{b}_)')
 
 def swap_set(s, base, k):
     b, folder, ent, stew = SET_BASES[base]
@@ -43,8 +56,8 @@ def build(jar, k):
     for sub, f in files:
         if SKIP.search(f): continue
         text = open(os.path.join(jar, sub, f)).read()
-        is_set = re.search(rf'(^|_){b}(_|\.|dragon)|{b}_dragon|{SET_BASES[base][3]}', f)
-        is_colour = re.search(rf'_{sc}(_|\.)', f) and not re.search(r'sea_serpent', f)
+        is_set = SET_FILE(b, SET_BASES[base][3]).search(f)
+        is_colour = re.search(rf'^(armor_|dragonscales_|dragonscale_|dragonegg_){sc}(_|\.)', f)
         if is_colour:
             for c in colours:
                 write(f'{sub}/{swap_colour(swap_set(f, base, k), sc, c)}', swap_colour(swap_set(text, base, k), sc, c)); n += 1
@@ -52,7 +65,7 @@ def build(jar, k):
             out = swap_set(text, base, k)
             if f.endswith('_stew.json') and sub.endswith('recipes'):   # our type's own breeding stew: desert plants, not a fire lily
                 out = json.dumps({"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [
-                    {"item": "minecraft:bowl"}, {"item": "minecraft:cactus"}, {"item": "minecraft:dead_bush"}, {"item": "minecraft:blaze_powder"}],
+                    {"item": "minecraft:bowl"}] + [{"item": i} for i in STEWS[k]],
                     "result": {"item": f"iceandfire:{k}_stew"}}, indent=2)
             write(f'{sub}/{swap_set(f, base, k)}', out); n += 1
     # tags: Ice and Fire's own tag files list each item; ours add the new type's items to the same tags
@@ -66,9 +79,9 @@ def build(jar, k):
                 v = v if isinstance(v, str) else v.get('id', '')
                 if not v.startswith('iceandfire:') or SKIP.search(v): continue
                 name = v.split(':', 1)[1]
-                if re.search(rf'_{sc}(_|$)', name):
+                if re.search(rf'^(armor_|dragonscales_|dragonscale_|dragonegg_){sc}(_|$)', name):
                     for c in colours: tags.setdefault(rel, []).append('iceandfire:' + swap_colour(swap_set(name, base, k), sc, c))
-                elif re.search(rf'(^|_){b}(_|$)|{b}_dragon|{SET_BASES[base][3]}', name):
+                elif SET_FILE(b, SET_BASES[base][3]).search(name):
                     tags.setdefault(rel, []).append('iceandfire:' + swap_set(name, base, k))
     for rel, vals in tags.items():
         rel = swap_set(rel, base, k)

@@ -1,0 +1,53 @@
+{
+	"name": "The Astral Dragon",
+	"icon": "iceandfire:dragonscales_nebula",
+	"category": "patchouli:creatures",
+	"sortnum": 105,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "The rarest of the dragons, built like a lightning dragon. It roosts on the highest peaks, sleeps through the day and flies at night."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Its violet starfire drags what it hits towards the blast and leaves it glowing, and its charged blasts bring down falling stars. It leaves blocks alone."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Its scales come in Midnight, Dusk, Nebula and Moonlit, with its own blood, heart, skull, Dragonforge and Astral Dragonsteel. Astral weapons drag targets in, and its bone sword hits harder at night."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Its eggs warm under the open night sky. Breed grown Astral dragons with Astral Stew."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "iceandfire:dragonegg_nebula",
+			"text": "Hatches under the open night sky.",
+			"link_recipe": true,
+			"anchor": "dragonegg_nebula"
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "iceandfire:dragonsteel_astral_ingot",
+			"text": "Made in an Astral Dragonforge with Astral dragon blood.",
+			"link_recipe": true,
+			"anchor": "dragonsteel_astral_ingot"
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "iceandfire:astral_stew",
+			"anchor": "astral_stew"
+		}
+	],
+	"extra_recipe_mappings": {
+		"iceandfire:dragonegg_midnight": 0,
+		"iceandfire:dragonegg_dusk": 0,
+		"iceandfire:dragonegg_nebula": 0,
+		"iceandfire:dragonegg_moonlit": 0,
+		"iceandfire:dragonsteel_astral_ingot": 0,
+		"iceandfire:astral_stew": 0,
+		"iceandfire:dragonforge_astral_brick": 0
+	}
+}

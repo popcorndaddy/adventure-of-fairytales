@@ -1,0 +1,49 @@
+{
+	"name": "The Umbral Dragon",
+	"icon": "iceandfire:dragonscales_void",
+	"category": "patchouli:creatures",
+	"sortnum": 107,
+	"read_by_default": true,
+	"pages": [
+		{
+			"type": "patchouli:text",
+			"text": "A dragon of the deep dark, built like an ice dragon. It sleeps in caves far underground and only comes up at night. Its shadow mist darkens your sight and withers you, and it puts out torches, lanterns, candles and campfires."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Its scales come in Void, Slate, Abyss and Gloam, with its own blood, heart, skull, Dragonforge and Umbral Dragonsteel. Umbral weapons darken and drain what they hit, and its bone sword withers."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Its eggs warm only in complete darkness. Breed grown Umbral dragons with Umbral Stew."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "iceandfire:dragonegg_void",
+			"text": "Hatches in complete darkness.",
+			"link_recipe": true,
+			"anchor": "dragonegg_void"
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "iceandfire:dragonsteel_umbral_ingot",
+			"text": "Made in an Umbral Dragonforge with Umbral dragon blood.",
+			"link_recipe": true,
+			"anchor": "dragonsteel_umbral_ingot"
+		},
+		{
+			"type": "patchouli:crafting",
+			"recipe": "iceandfire:umbral_stew",
+			"anchor": "umbral_stew"
+		}
+	],
+	"extra_recipe_mappings": {
+		"iceandfire:dragonegg_void": 0,
+		"iceandfire:dragonegg_slate": 0,
+		"iceandfire:dragonegg_abyss": 0,
+		"iceandfire:dragonegg_gloam": 0,
+		"iceandfire:dragonsteel_umbral_ingot": 0,
+		"iceandfire:umbral_stew": 0,
+		"iceandfire:dragonforge_umbral_brick": 0
+	}
+}

@@ -1,7 +1,13 @@
 {
   "replace": false,
   "values": [
+    "iceandfire:dragonbone_sword_astral",
     "iceandfire:dragonbone_sword_dune",
-    "iceandfire:dragonsteel_dune_sword"
+    "iceandfire:dragonbone_sword_thorn",
+    "iceandfire:dragonbone_sword_umbral",
+    "iceandfire:dragonsteel_astral_sword",
+    "iceandfire:dragonsteel_dune_sword",
+    "iceandfire:dragonsteel_thorn_sword",
+    "iceandfire:dragonsteel_umbral_sword"
   ]
 }

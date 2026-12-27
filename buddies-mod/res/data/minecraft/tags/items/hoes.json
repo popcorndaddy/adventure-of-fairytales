@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "iceandfire:dragonsteel_dune_hoe"
+    "iceandfire:dragonsteel_astral_hoe",
+    "iceandfire:dragonsteel_dune_hoe",
+    "iceandfire:dragonsteel_thorn_hoe",
+    "iceandfire:dragonsteel_umbral_hoe"
   ]
 }

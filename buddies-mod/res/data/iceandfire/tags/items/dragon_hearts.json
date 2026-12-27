@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "iceandfire:dune_dragon_heart"
+    "iceandfire:astral_dragon_heart",
+    "iceandfire:dune_dragon_heart",
+    "iceandfire:thorn_dragon_heart",
+    "iceandfire:umbral_dragon_heart"
   ]
 }

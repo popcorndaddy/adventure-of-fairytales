@@ -602,11 +602,38 @@ A desert dragon, built like a fire dragon, that breathes scouring sand instead o
 
 Everything else works like Ice and Fire's own dragons: scales in four colors (Sandstone, Red Sand, Saffron and Ashen), blood, a heart, a skull, its own $(item)Dragonforge$() and Dune Dragonsteel. Weapons made from it blind and slow what they hit.
 
-Its eggs don't need fire. Set one on sand under open sky and the daytime sun hatches it. Breed grown Dune dragons with Dune Stew.
+Its eggs don't need fire. Set one on sand under open sky and the daytime sun starts it warming; once it starts, it keeps going until it hatches. Breed grown Dune dragons with Dune Stew.
 """, [spot('iceandfire:dragonegg_saffron', 'Hatches on sand, in the open desert sun.'), spot('iceandfire:dragonsteel_dune_ingot', 'Made in a Dune Dragonforge with Dune dragon blood.'),
        craft('iceandfire:dune_stew')],
       maps=['iceandfire:dragonegg_sandstone', 'iceandfire:dragonegg_red_sand', 'iceandfire:dragonegg_saffron', 'iceandfire:dragonegg_ashen',
             'iceandfire:dragonsteel_dune_ingot', 'iceandfire:dune_stew', 'iceandfire:dragonforge_dune_brick'], sort=4)
+entry('dragons', 'astral', 'The Astral Dragon', 'iceandfire:dragonscales_nebula', """
+The rarest of the dragons, built like a lightning dragon. It roosts on the highest peaks, sleeps through the day and flies at night. Its violet starfire drags what it hits towards the blast and leaves it glowing, and its charged blasts bring down falling stars. It leaves blocks alone.
+
+Its scales come in Midnight, Dusk, Nebula and Moonlit, with its own blood, heart, skull, Dragonforge and Astral Dragonsteel. Astral weapons drag targets in, and its bone sword hits harder at night.
+
+Its eggs warm under the open night sky. Breed grown Astral dragons with Astral Stew.
+""", [spot('iceandfire:dragonegg_nebula', 'Hatches under the open night sky.'), spot('iceandfire:dragonsteel_astral_ingot', 'Made in an Astral Dragonforge with Astral dragon blood.'), craft('iceandfire:astral_stew')],
+      maps=['iceandfire:dragonegg_midnight', 'iceandfire:dragonegg_dusk', 'iceandfire:dragonegg_nebula', 'iceandfire:dragonegg_moonlit',
+            'iceandfire:dragonsteel_astral_ingot', 'iceandfire:astral_stew', 'iceandfire:dragonforge_astral_brick'], sort=5)
+entry('dragons', 'thorn', 'The Thorn Dragon', 'iceandfire:dragonscales_moss', """
+A forest dragon, built like an ice dragon, that roosts in jungles and dark forests. Its breath is a cloud of thorns and spores that roots you in place and poisons you, and wherever it passes, plants grow, soil greens and stone gathers moss.
+
+Its scales come in Moss, Fern, Bark and Lichen, with its own blood, heart, skull, Dragonforge and Thorn Dragonsteel. Thorn weapons root and poison what they hit.
+
+Its eggs need shade: set one on soil with leaves above it. Breed grown Thorn dragons with Thorn Stew.
+""", [spot('iceandfire:dragonegg_moss', 'Hatches on soil, under leaves.'), spot('iceandfire:dragonsteel_thorn_ingot', 'Made in a Thorn Dragonforge with Thorn dragon blood.'), craft('iceandfire:thorn_stew')],
+      maps=['iceandfire:dragonegg_moss', 'iceandfire:dragonegg_fern', 'iceandfire:dragonegg_bark', 'iceandfire:dragonegg_lichen',
+            'iceandfire:dragonsteel_thorn_ingot', 'iceandfire:thorn_stew', 'iceandfire:dragonforge_thorn_brick'], sort=6)
+entry('dragons', 'umbral', 'The Umbral Dragon', 'iceandfire:dragonscales_void', """
+A dragon of the deep dark, built like an ice dragon. It sleeps in caves far underground and only comes up at night. Its shadow mist darkens your sight and withers you, and it puts out torches, lanterns, candles and campfires.
+
+Its scales come in Void, Slate, Abyss and Gloam, with its own blood, heart, skull, Dragonforge and Umbral Dragonsteel. Umbral weapons darken and drain what they hit, and its bone sword withers.
+
+Its eggs warm only in complete darkness. Breed grown Umbral dragons with Umbral Stew.
+""", [spot('iceandfire:dragonegg_void', 'Hatches in complete darkness.'), spot('iceandfire:dragonsteel_umbral_ingot', 'Made in an Umbral Dragonforge with Umbral dragon blood.'), craft('iceandfire:umbral_stew')],
+      maps=['iceandfire:dragonegg_void', 'iceandfire:dragonegg_slate', 'iceandfire:dragonegg_abyss', 'iceandfire:dragonegg_gloam',
+            'iceandfire:dragonsteel_umbral_ingot', 'iceandfire:umbral_stew', 'iceandfire:dragonforge_umbral_brick'], sort=7)
 # ---- Book of Dragons (MrMagister, 1.4.2). Facts from the mod's guide wiki (minecraft-guides.com), Dec 13 2026.
 #      Only item ids that source states are used: book_of_dragons, viking_anvil, cliff_roost_map, rattlestaff.
 entry('dragons', 'bod', 'Tamable Dragons', 'bookofdragons:book_of_dragons', """

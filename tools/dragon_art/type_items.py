@@ -91,6 +91,13 @@ def build(src, tname):
             p = os.path.join(src, rel)
             if not os.path.exists(p): print('  missing', rel); continue
             save(recolour_all(p, cramp), out); n += 1
+    # egg models (the placed egg) and the skull icon
+    from skull_icons import EDITS, make
+    make(os.path.join(src, 'item'), EDITS[k][0], EDITS[k][1]).save(os.path.join(OUT, f'item/dragon_skull_{k}.png')); n += 1
+    for cname, cramp, rare in LOOKS[tname][3]:
+        if 'rare' in cname: continue
+        c = cname.lower().replace(' ', '_')
+        save(recolour_all(os.path.join(src, f'models/{b}dragon/egg_{sc}.png'), cramp), f'models/{k}dragon/egg_{c}.png'); n += 1
     print(tname, n, 'textures')
 
 if __name__ == '__main__':

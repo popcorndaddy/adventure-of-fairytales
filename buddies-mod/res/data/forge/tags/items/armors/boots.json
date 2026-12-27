@@ -1,10 +1,25 @@
 {
   "replace": false,
   "values": [
+    "iceandfire:armor_abyss_boots",
     "iceandfire:armor_ashen_boots",
+    "iceandfire:armor_bark_boots",
+    "iceandfire:armor_dusk_boots",
+    "iceandfire:armor_fern_boots",
+    "iceandfire:armor_gloam_boots",
+    "iceandfire:armor_lichen_boots",
+    "iceandfire:armor_midnight_boots",
+    "iceandfire:armor_moonlit_boots",
+    "iceandfire:armor_moss_boots",
+    "iceandfire:armor_nebula_boots",
     "iceandfire:armor_red_sand_boots",
     "iceandfire:armor_saffron_boots",
     "iceandfire:armor_sandstone_boots",
-    "iceandfire:dragonsteel_dune_boots"
+    "iceandfire:armor_slate_boots",
+    "iceandfire:armor_void_boots",
+    "iceandfire:dragonsteel_astral_boots",
+    "iceandfire:dragonsteel_dune_boots",
+    "iceandfire:dragonsteel_thorn_boots",
+    "iceandfire:dragonsteel_umbral_boots"
   ]
 }

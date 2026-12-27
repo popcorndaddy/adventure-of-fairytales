@@ -1,13 +1,37 @@
 {
   "replace": false,
   "values": [
+    "iceandfire:dragonforge_astral_brick",
+    "iceandfire:dragonforge_astral_core",
+    "iceandfire:dragonforge_astral_input",
     "iceandfire:dragonforge_dune_brick",
     "iceandfire:dragonforge_dune_core",
     "iceandfire:dragonforge_dune_input",
+    "iceandfire:dragonforge_thorn_brick",
+    "iceandfire:dragonforge_thorn_core",
+    "iceandfire:dragonforge_thorn_input",
+    "iceandfire:dragonforge_umbral_brick",
+    "iceandfire:dragonforge_umbral_core",
+    "iceandfire:dragonforge_umbral_input",
+    "iceandfire:dragonscale_abyss",
     "iceandfire:dragonscale_ashen",
+    "iceandfire:dragonscale_bark",
+    "iceandfire:dragonscale_dusk",
+    "iceandfire:dragonscale_fern",
+    "iceandfire:dragonscale_gloam",
+    "iceandfire:dragonscale_lichen",
+    "iceandfire:dragonscale_midnight",
+    "iceandfire:dragonscale_moonlit",
+    "iceandfire:dragonscale_moss",
+    "iceandfire:dragonscale_nebula",
     "iceandfire:dragonscale_red_sand",
     "iceandfire:dragonscale_saffron",
     "iceandfire:dragonscale_sandstone",
-    "iceandfire:dragonsteel_dune_block"
+    "iceandfire:dragonscale_slate",
+    "iceandfire:dragonscale_void",
+    "iceandfire:dragonsteel_astral_block",
+    "iceandfire:dragonsteel_dune_block",
+    "iceandfire:dragonsteel_thorn_block",
+    "iceandfire:dragonsteel_umbral_block"
   ]
 }

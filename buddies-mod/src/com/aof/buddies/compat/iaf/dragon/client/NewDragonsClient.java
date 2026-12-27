@@ -17,7 +17,10 @@ import net.minecraftforge.eventbus.api.IEventBus;
 public final class NewDragonsClient {
     public static void init(IEventBus mod) {
         mod.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
-            e.registerEntityRenderer(NewDragons.DUNE_DRAGON.get(), ctx -> renderer(ctx, 0));
+            for (var k : com.aof.buddies.compat.iaf.dragon.DragonKind.ALL) {
+                int body = k.body.iafInt();
+                e.registerEntityRenderer(NewDragons.entity(k), ctx -> renderer(ctx, body));
+            }
             e.registerEntityRenderer(NewDragons.EGG.get(), EggRenderer::new);
         });
         // the summoning crystal glows once a dragon is bound to it, as Ice and Fire's own crystals do

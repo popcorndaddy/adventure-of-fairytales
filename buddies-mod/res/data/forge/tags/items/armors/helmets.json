@@ -1,10 +1,25 @@
 {
   "replace": false,
   "values": [
+    "iceandfire:armor_abyss_helmet",
     "iceandfire:armor_ashen_helmet",
+    "iceandfire:armor_bark_helmet",
+    "iceandfire:armor_dusk_helmet",
+    "iceandfire:armor_fern_helmet",
+    "iceandfire:armor_gloam_helmet",
+    "iceandfire:armor_lichen_helmet",
+    "iceandfire:armor_midnight_helmet",
+    "iceandfire:armor_moonlit_helmet",
+    "iceandfire:armor_moss_helmet",
+    "iceandfire:armor_nebula_helmet",
     "iceandfire:armor_red_sand_helmet",
     "iceandfire:armor_saffron_helmet",
     "iceandfire:armor_sandstone_helmet",
-    "iceandfire:dragonsteel_dune_helmet"
+    "iceandfire:armor_slate_helmet",
+    "iceandfire:armor_void_helmet",
+    "iceandfire:dragonsteel_astral_helmet",
+    "iceandfire:dragonsteel_dune_helmet",
+    "iceandfire:dragonsteel_thorn_helmet",
+    "iceandfire:dragonsteel_umbral_helmet"
   ]
 }

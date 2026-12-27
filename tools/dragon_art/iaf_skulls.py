@@ -11,7 +11,7 @@ ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'buddies-mod', 'res',
 SKEL = {'firedragon': 'fire_skeleton', 'icedragon': 'ice_skeleton', 'lightningdragon': 'lightning_skeleton'}
 
 # our types too (DragonKind): their skull is the skull of the body they borrow, with their own head extras in bone
-for folder, body in (('firedragon', 'firedragon'), ('icedragon', 'icedragon'), ('lightningdragon', 'lightningdragon'), ('dunedragon', 'firedragon')):
+for folder, body in (('firedragon', 'firedragon'), ('icedragon', 'icedragon'), ('lightningdragon', 'lightningdragon'), ('dunedragon', 'firedragon'), ('astraldragon', 'lightningdragon'), ('thorndragon', 'icedragon'), ('umbraldragon', 'icedragon')):
     if not os.path.exists(os.path.join(ROOT, 'dragon_extras', folder + '.json')): continue
     spec = json.load(open(os.path.join(ROOT, 'dragon_extras', folder + '.json')))
     tbl = f'{SRC}/models/tabula/{body}/{body}_base_male.tbl'; heads = head_names(tbl)
@@ -19,7 +19,7 @@ for folder, body in (('firedragon', 'firedragon'), ('icedragon', 'icedragon'), (
     def root(p):
         while p['parent'] in byname: p = byname[p['parent']]
         return p['parent']
-    parts = [dict(p) for p in spec['parts'] if root(p) in heads and p.get('tex') in ('horn', 'dragon', 'frill')]
+    parts = [dict(p) for p in spec['parts'] if root(p) in heads and p.get('tex') in ('horn', 'dragon', 'frill', 'star', 'leaf')]
     if not parts: continue
     for p in parts: p['tex'] = 'bone'; p.pop('sampleUv', None)
     texs = tex_for(parts, {'bone': bone_tones(f'{SRC}/textures/models/{body}/{SKEL[body]}_5.png', tbl)})

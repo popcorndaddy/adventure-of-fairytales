@@ -92,14 +92,18 @@ public final class DragonItems {
             tip.add(Component.translatable("dragon." + colour).withStyle(colour(kind)));
         }
     }
-    /** Dragon flesh: Ice and Fire's dragon meat (8 hunger). Eating fire dragon flesh sets you alight for 5 seconds;
-     *  Dune flesh leaves you Sand-Blind for the same time. */
+    /** Dragon flesh: Ice and Fire's dragon meat (8 hunger). Eating fire dragon flesh sets you alight for 5 seconds and
+     *  ice flesh freezes you; ours: Dune leaves you Sand-Blind, Astral lifts you off your feet for a moment, Thorn
+     *  poisons you, Umbral brings a short Darkness (5 seconds each). */
     public static class Flesh extends ItemDragonFlesh {
         final DragonKind kind;
         public Flesh(DragonKind k) { super(k.body.iafInt()); this.kind = k; }
         @Override public void onFoodEaten(ItemStack stack, Level level, LivingEntity e) {
             if (level.isClientSide) return;
             if (kind == DragonKind.DUNE) e.addEffect(new MobEffectInstance(NewDragons.SAND_BLIND.get(), 100, 0));
+            else if (kind == DragonKind.ASTRAL) e.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.LEVITATION, 30, 0));
+            else if (kind == DragonKind.THORN) e.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 100, 0));
+            else if (kind == DragonKind.UMBRAL) e.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.DARKNESS, 100, 0));
         }
     }
 
@@ -244,7 +248,7 @@ public final class DragonItems {
         @Override public boolean hurtEnemy(ItemStack s, LivingEntity t, LivingEntity a) { kind.weaponHit(t, a, false); return super.hurtEnemy(s, t, a); }
         @Override public void appendHoverText(ItemStack s, @Nullable Level l, List<Component> tip, TooltipFlag f) {
             tip.add(Component.translatable("item.iceandfire.legendary_weapon.desc").withStyle(ChatFormatting.GRAY));
-            DragonWeapons.tooltip(kind, tip);
+            DragonWeapons.boneTooltip(kind, tip);
         }
     }
 

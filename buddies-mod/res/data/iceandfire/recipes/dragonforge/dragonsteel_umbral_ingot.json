@@ -1,0 +1,14 @@
+{
+  "type": "iceandfire:dragonforge",
+  "dragon_type": "umbral",
+  "cook_time": 1000,
+  "input": {
+    "tag": "forge:ingots/iron"
+  },
+  "blood": {
+    "item": "iceandfire:umbral_dragon_blood"
+  },
+  "result": {
+    "item": "iceandfire:dragonsteel_umbral_ingot"
+  }
+}

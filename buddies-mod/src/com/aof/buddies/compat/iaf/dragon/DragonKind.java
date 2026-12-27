@@ -32,15 +32,23 @@ public final class DragonKind {
 
     public static final DragonKind DUNE = new DragonKind("dune", 10, new DragonType("dune"), Body.FIRE,
             List.of("sandstone", "red_sand", "saffron", "ashen"), 0xD8B070, 0xD8C08A, 0x8E6A3A);
-    public static final List<DragonKind> ALL = List.of(DUNE);
+    public static final DragonKind ASTRAL = new DragonKind("astral", 11, new DragonType("astral"), Body.LIGHTNING,
+            List.of("midnight", "dusk", "nebula", "moonlit"), 0x9AA8FF, 0x0E1A4E, 0xE8E0C0);
+    public static final DragonKind THORN = new DragonKind("thorn", 12, new DragonType("thorn"), Body.ICE,
+            List.of("moss", "fern", "bark", "lichen"), 0x7CC04A, 0x3E6B26, 0x8A6A3E);
+    public static final DragonKind UMBRAL = new DragonKind("umbral", 13, new DragonType("umbral"), Body.ICE,
+            List.of("void", "slate", "abyss", "gloam"), 0x8C84A8, 0x101014, 0x5A4E78);
+    public static final List<DragonKind> ALL = List.of(DUNE, ASTRAL, THORN, UMBRAL);
 
     public String folder() { return id + "dragon"; }
+    /** Ice and Fire's variant name for colour n ("sandstone_"): its texture files are <variant><stage>.png. */
+    public String variant(int n) { return colours.get(Math.floorMod(n, colours.size())) + "_"; }
     public static DragonKind byCode(int code) { for (DragonKind k : ALL) if (k.code == code) return k; return null; }
     public static DragonKind byType(DragonType t) { for (DragonKind k : ALL) if (k.type == t) return k; return null; }
     public static DragonKind byId(String id) { for (DragonKind k : ALL) if (k.id.equals(id)) return k; return null; }
 
     /** The dragonsteel and bone sword hit effects, matching how Ice and Fire's fire, ice and lightning weapons work. */
     public void weaponHit(LivingEntity target, LivingEntity attacker, boolean dragonsteel) {
-        if (this == DUNE) DragonWeapons.duneHit(target, attacker, dragonsteel);
+        DragonWeapons.hit(this, target, attacker, dragonsteel);
     }
 }

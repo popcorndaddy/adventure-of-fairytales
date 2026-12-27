@@ -57,16 +57,26 @@ public final class NewDragons {
      *  too strong, about a quarter of it). The haze itself is drawn by NewDragonsClient. */
     public static final RegistryObject<MobEffect> SAND_BLIND = EFFECTS.register("sand_blind", () -> new MobEffect(MobEffectCategory.HARMFUL, 0xD8C08A) {});
     // the same size, tracking and update rate Ice and Fire gives its own dragons
-    public static final RegistryObject<EntityType<EntityDuneDragon>> DUNE_DRAGON = ENTITIES.register("dune_dragon",
-            () -> EntityType.Builder.<EntityDuneDragon>of(EntityDuneDragon::new, MobCategory.CREATURE).sized(.78f, 1.2f).setTrackingRange(256).updateInterval(10).build(NS + ":dune_dragon"));
+    public static final RegistryObject<EntityType<EntityNewDragon.Dune>> DUNE_DRAGON = dragon("dune", EntityNewDragon.Dune::new);
+    public static final RegistryObject<EntityType<EntityNewDragon.Astral>> ASTRAL_DRAGON = dragon("astral", EntityNewDragon.Astral::new);
+    public static final RegistryObject<EntityType<EntityNewDragon.Thorn>> THORN_DRAGON = dragon("thorn", EntityNewDragon.Thorn::new);
+    public static final RegistryObject<EntityType<EntityNewDragon.Umbral>> UMBRAL_DRAGON = dragon("umbral", EntityNewDragon.Umbral::new);
+    private static <T extends EntityNewDragon> RegistryObject<EntityType<T>> dragon(String id, EntityType.EntityFactory<T> f) {
+        return ENTITIES.register(id + "_dragon", () -> EntityType.Builder.of(f, MobCategory.CREATURE).sized(.78f, 1.2f).setTrackingRange(256).updateInterval(10).build(NS + ":" + id + "_dragon"));
+    }
     /** Our eggs, one entity for every type and colour (like Ice and Fire's dragon_egg), the same size as Ice and Fire's. */
     public static final RegistryObject<EntityType<EntityNewDragonEgg>> EGG = ENTITIES.register("new_dragon_egg",
             () -> EntityType.Builder.<EntityNewDragonEgg>of(EntityNewDragonEgg::new, MobCategory.MISC).sized(.45f, .55f).fireImmune().build(NS + ":new_dragon_egg"));
-    public static final RegistryObject<Feature<NoneFeatureConfiguration>> DUNE_ROOST = FEATURES.register("dune_dragon_roost", () -> new WorldGenDuneDragonRoosts(NoneFeatureConfiguration.CODEC));
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> DUNE_ROOST = FEATURES.register("dune_dragon_roost", () -> new WorldGenNewDragonRoosts(NoneFeatureConfiguration.CODEC, DragonKind.DUNE));
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> ASTRAL_ROOST = FEATURES.register("astral_dragon_roost", () -> new WorldGenNewDragonRoosts(NoneFeatureConfiguration.CODEC, DragonKind.ASTRAL));
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> THORN_ROOST = FEATURES.register("thorn_dragon_roost", () -> new WorldGenNewDragonRoosts(NoneFeatureConfiguration.CODEC, DragonKind.THORN));
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> UMBRAL_CAVE = FEATURES.register("umbral_dragon_cave", () -> new WorldGenUmbralDragonCave(NoneFeatureConfiguration.CODEC));
 
     public static EntityType<? extends EntityDragonBase> entity(DragonKind k) {
-        if (k == DragonKind.DUNE) return DUNE_DRAGON.get();
-        throw new IllegalArgumentException("no dragon registered for " + k.id);
+        if (k == DragonKind.ASTRAL) return ASTRAL_DRAGON.get();
+        if (k == DragonKind.THORN) return THORN_DRAGON.get();
+        if (k == DragonKind.UMBRAL) return UMBRAL_DRAGON.get();
+        return DUNE_DRAGON.get();
     }
     private static final List<RegistryObject<Item>> TAB = new java.util.ArrayList<>();
     private static final Map<DragonKind, List<Runnable>> REPAIR = new HashMap<>();
@@ -150,7 +160,7 @@ public final class NewDragons {
             if (e.getTabKey().location().equals(new ResourceLocation(NS, "items"))) for (RegistryObject<Item> i : TAB) e.accept(i);
         });
         mod.addListener((EntityAttributeCreationEvent e) -> {
-            e.put(DUNE_DRAGON.get(), EntityDragonBase.bakeAttributes().build());
+            for (DragonKind k : DragonKind.ALL) e.put(entity(k), EntityDragonBase.bakeAttributes().build());
             e.put(EGG.get(), EntityDragonEgg.bakeAttributes().build());
         });
         mod.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(NewDragons::setup));

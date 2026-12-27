@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "iceandfire:dragonsteel_dune_axe"
+    "iceandfire:dragonsteel_astral_axe",
+    "iceandfire:dragonsteel_dune_axe",
+    "iceandfire:dragonsteel_thorn_axe",
+    "iceandfire:dragonsteel_umbral_axe"
   ]
 }

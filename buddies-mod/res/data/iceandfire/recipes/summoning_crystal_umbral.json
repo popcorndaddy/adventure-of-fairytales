@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "iceandfire:umbral_dragon_blood"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    },
+    {
+      "tag": "forge:gems/diamond"
+    },
+    {
+      "tag": "forge:gems/sapphire"
+    }
+  ],
+  "result": {
+    "item": "iceandfire:summoning_crystal_umbral",
+    "count": 1
+  }
+}

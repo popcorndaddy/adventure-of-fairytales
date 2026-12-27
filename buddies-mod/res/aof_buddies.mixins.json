@@ -25,6 +25,9 @@
   "client": [
     "IafSkullRenderMixin",
     "IafNewDragonForgeScreenMixin",
-    "IafNewDragonArmorLayerMixin"
+    "IafNewDragonArmorLayerMixin",
+    "IafNewDragonEggModelMixin",
+    "IafNewDragonEyesMixin",
+    "IafNewDragonRiderMixin"
   ]
 }

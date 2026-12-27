@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "iceandfire:dragon_skull_dune"
+    "iceandfire:dragon_skull_astral",
+    "iceandfire:dragon_skull_dune",
+    "iceandfire:dragon_skull_thorn",
+    "iceandfire:dragon_skull_umbral"
   ]
 }

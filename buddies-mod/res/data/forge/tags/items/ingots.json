@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "iceandfire:dragonsteel_dune_ingot"
+    "iceandfire:dragonsteel_astral_ingot",
+    "iceandfire:dragonsteel_dune_ingot",
+    "iceandfire:dragonsteel_thorn_ingot",
+    "iceandfire:dragonsteel_umbral_ingot"
   ]
 }

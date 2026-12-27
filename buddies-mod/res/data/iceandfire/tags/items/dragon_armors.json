@@ -1,9 +1,21 @@
 {
   "replace": false,
   "values": [
+    "iceandfire:dragonarmor_dragonsteel_astral_body",
+    "iceandfire:dragonarmor_dragonsteel_astral_head",
+    "iceandfire:dragonarmor_dragonsteel_astral_neck",
+    "iceandfire:dragonarmor_dragonsteel_astral_tail",
     "iceandfire:dragonarmor_dragonsteel_dune_body",
     "iceandfire:dragonarmor_dragonsteel_dune_head",
     "iceandfire:dragonarmor_dragonsteel_dune_neck",
-    "iceandfire:dragonarmor_dragonsteel_dune_tail"
+    "iceandfire:dragonarmor_dragonsteel_dune_tail",
+    "iceandfire:dragonarmor_dragonsteel_thorn_body",
+    "iceandfire:dragonarmor_dragonsteel_thorn_head",
+    "iceandfire:dragonarmor_dragonsteel_thorn_neck",
+    "iceandfire:dragonarmor_dragonsteel_thorn_tail",
+    "iceandfire:dragonarmor_dragonsteel_umbral_body",
+    "iceandfire:dragonarmor_dragonsteel_umbral_head",
+    "iceandfire:dragonarmor_dragonsteel_umbral_neck",
+    "iceandfire:dragonarmor_dragonsteel_umbral_tail"
   ]
 }

@@ -1,10 +1,25 @@
 {
   "replace": false,
   "values": [
+    "iceandfire:armor_abyss_chestplate",
     "iceandfire:armor_ashen_chestplate",
+    "iceandfire:armor_bark_chestplate",
+    "iceandfire:armor_dusk_chestplate",
+    "iceandfire:armor_fern_chestplate",
+    "iceandfire:armor_gloam_chestplate",
+    "iceandfire:armor_lichen_chestplate",
+    "iceandfire:armor_midnight_chestplate",
+    "iceandfire:armor_moonlit_chestplate",
+    "iceandfire:armor_moss_chestplate",
+    "iceandfire:armor_nebula_chestplate",
     "iceandfire:armor_red_sand_chestplate",
     "iceandfire:armor_saffron_chestplate",
     "iceandfire:armor_sandstone_chestplate",
-    "iceandfire:dragonsteel_dune_chestplate"
+    "iceandfire:armor_slate_chestplate",
+    "iceandfire:armor_void_chestplate",
+    "iceandfire:dragonsteel_astral_chestplate",
+    "iceandfire:dragonsteel_dune_chestplate",
+    "iceandfire:dragonsteel_thorn_chestplate",
+    "iceandfire:dragonsteel_umbral_chestplate"
   ]
 }

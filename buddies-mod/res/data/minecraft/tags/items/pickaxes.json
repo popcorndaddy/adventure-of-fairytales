@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "iceandfire:dragonsteel_dune_pickaxe"
+    "iceandfire:dragonsteel_astral_pickaxe",
+    "iceandfire:dragonsteel_dune_pickaxe",
+    "iceandfire:dragonsteel_thorn_pickaxe",
+    "iceandfire:dragonsteel_umbral_pickaxe"
   ]
 }

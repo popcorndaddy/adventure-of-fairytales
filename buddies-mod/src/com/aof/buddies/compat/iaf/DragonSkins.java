@@ -23,7 +23,11 @@ public final class DragonSkins {
             new Skin("aurora", "icedragon", 32, 7.5f), new Skin("glacier", "icedragon", 32, 7.5f),       // slow flow: a 12 s loop
             new Skin("stormcloud", "lightningdragon", 8, 6), new Skin("tempest", "lightningdragon", 8, 6), new Skin("thunder", "lightningdragon", 8, 6),
             // our types (tools/dragon_art/rares.py): slow loops of 16 frames over 14 s (owner, 26 Dec: not so fast)
-            new Skin("glassed", "dunedragon", 16, 17.5f), new Skin("mirage", "dunedragon", 16, 17.5f));
+            new Skin("glassed", "dunedragon", 16, 17.5f), new Skin("mirage", "dunedragon", 16, 17.5f),
+            // Constellation and Eclipse loop over 8 seconds (owner, 27 Dec: the preview was faster than it looked)
+            new Skin("constellation", "astraldragon", 16, 10f), new Skin("eclipse", "astraldragon", 16, 10f),
+            new Skin("bloom", "thorndragon", 16, 17.5f), new Skin("blight", "thorndragon", 16, 17.5f),
+            new Skin("soulfire", "umbraldragon", 16, 17.5f), new Skin("wraith", "umbraldragon", 16, 17.5f));
     private static final Map<String, Skin> BY_ID = Map.copyOf(ALL.stream().collect(java.util.stream.Collectors.toMap(Skin::id, s -> s)));
     public static Skin byId(String id) { return id == null ? null : BY_ID.get(id); }
     public static List<Skin> forFolder(String folder) { return ALL.stream().filter(s -> s.folder().equals(folder)).toList(); }

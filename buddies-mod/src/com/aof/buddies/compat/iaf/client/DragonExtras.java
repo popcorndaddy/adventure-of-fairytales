@@ -59,7 +59,8 @@ public final class DragonExtras {
                 JsonObject o = JsonParser.parseReader(in).getAsJsonObject();
                 if (o.has("textures")) for (var e : o.getAsJsonObject("textures").entrySet()) {
                     JsonObject t = e.getValue().getAsJsonObject();
-                    tex.put(e.getKey(), t.get("path").getAsString());   // kept as text: "{colour}" is not allowed in a ResourceLocation size.put(e.getKey(), arr(t.getAsJsonArray("size")));
+                    tex.put(e.getKey(), t.get("path").getAsString());   // kept as text: "{colour}" is not allowed in a ResourceLocation
+                    size.put(e.getKey(), arr(t.getAsJsonArray("size")));
                 }
                 for (var el : o.getAsJsonArray("parts")) {
                     JsonObject p = el.getAsJsonObject();

@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "iceandfire:dragonsteel_dune_block"
+    "iceandfire:dragonsteel_astral_block",
+    "iceandfire:dragonsteel_dune_block",
+    "iceandfire:dragonsteel_thorn_block",
+    "iceandfire:dragonsteel_umbral_block"
   ]
 }
