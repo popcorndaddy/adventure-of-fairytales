@@ -1,6 +1,6 @@
 # Mystical Bees: the Hive Altar upgrade (beat sheet, rework batch 4)
 
-> **Status: PROPOSED** (27 Dec 2026), waiting for the owner's approval of the preview. Board row #225.
+> **Status: APPROVED** (owner, 27 Dec 2026: "Build it"). Board row #225.
 
 The owner approved the story on 27 Dec: "pedestal items dissolve into golden pollen streams into the Core; the Core lifts and
 turns as bees gather; honeycomb hex lines etch out from the centre, reshaping each pedestal in turn; the Core sinks in, one

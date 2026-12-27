@@ -15,27 +15,38 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** The Hive Altar. No screen: right-click to set down or take back the centre stack, take the result, or use the wand. */
+/** The Hive Altar (look approved 27 Dec: "Looks right"). No screen: right-click to set down or take back the centre stack, take the result, or use the wand. */
 public class HiveAltarBlock extends BaseEntityBlock {
-    static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 15, 16);
+    static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 16, 16);
 
-    public HiveAltarBlock() { super(Properties.of().strength(1.5f, 10f).requiresCorrectToolForDrops().noOcclusion()); }
+    /** True while the upgrade plays: the block entity's renderer draws the block (the old one, then this one) as it reshapes. */
+    public static final BooleanProperty FORMING = BooleanProperty.create("forming");
+
+    public HiveAltarBlock() {
+        super(Properties.of().strength(1.5f, 10f).requiresCorrectToolForDrops().noOcclusion());
+        registerDefaultState(stateDefinition.any().setValue(FORMING, false));
+    }
+
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FORMING); }
 
     @Override public BlockEntity newBlockEntity(BlockPos p, BlockState s) { return new HiveAltarBlockEntity(p, s); }
-    @Override public RenderShape getRenderShape(BlockState s) { return RenderShape.MODEL; }
+    @Override public RenderShape getRenderShape(BlockState s) { return s.getValue(FORMING) ? RenderShape.ENTITYBLOCK_ANIMATED : RenderShape.MODEL; }
     @Override public VoxelShape getShape(BlockState s, BlockGetter g, BlockPos p, CollisionContext c) { return SHAPE; }
 
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState s, BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, HiveAltar.ALTAR_BE.get(), HiveAltarBlockEntity::tick);
+        return createTickerHelper(type, HiveAltar.ALTAR_BE.get(), level.isClientSide ? HiveAltarBlockEntity::clientTick : HiveAltarBlockEntity::tick);
     }
 
     @Override public InteractionResult use(BlockState s, Level level, BlockPos pos, Player p, InteractionHand hand, BlockHitResult hit) {
         if (level.isClientSide) return InteractionResult.SUCCESS;
+        if (s.getValue(FORMING)) return InteractionResult.CONSUME;   // nothing to take or put while the upgrade plays
         if (!(level.getBlockEntity(pos) instanceof HiveAltarBlockEntity be)) return InteractionResult.PASS;
         ItemStack held = p.getItemInHand(hand);
         // Mystical Agriculture's wand starts it, as on their altar

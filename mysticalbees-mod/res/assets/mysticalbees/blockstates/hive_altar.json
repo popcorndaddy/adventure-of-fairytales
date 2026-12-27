@@ -1,7 +1,10 @@
 {
- "variants": {
-  "": {
-   "model": "mysticalbees:block/hive_altar"
+  "variants": {
+    "forming=false": {
+      "model": "mysticalbees:block/hive_altar"
+    },
+    "forming=true": {
+      "model": "mysticalbees:block/hive_altar"
+    }
   }
- }
 }

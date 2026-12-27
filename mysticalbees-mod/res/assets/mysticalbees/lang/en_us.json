@@ -322,7 +322,7 @@
   "entity.mysticalbees.soul_wisp": "Soul Wisp",
   "tooltip.mysticalbees.souls_info": "Souls: kills fill them. When they are full, 3 ghost bees fight beside you for 15 seconds.",
   "item.mysticalbees.hive_altar_core": "Hive Altar Core",
-  "tooltip.mysticalbees.hive_altar_core": "Right-click a finished Infusion Altar (all 8 pedestals in place) to make it a Hive Altar: up to 8 infusions at once.",
+  "tooltip.mysticalbees.hive_altar_core": "Right-click a finished Infusion Altar to make it a Hive Altar, which runs up to 8 infusions at once. Put Imperium Essence on the four side pedestals, with Ancient Wax and honeycomb blocks between them, alternating.",
   "block.mysticalbees.hive_altar": "Hive Altar",
   "block.mysticalbees.hive_pedestal": "Hive Pedestal",
   "message.mysticalbees.altar_needs_pedestals": "All 8 Infusion Pedestals must be in place",
@@ -514,5 +514,6 @@
   "block.mysticalbees.grove_nest": "Grove Nest",
   "tooltip.mysticalbees.grove_nest": "A rare wild nest of Grove Bees, found hanging among the roots on lush cave ceilings. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while.",
   "block.mysticalbees.wraith_nest": "Wraith Nest",
-  "tooltip.mysticalbees.wraith_nest": "A rare wild nest of Wraith Bees, found on soul soil in soul sand valleys. Its cells glow with soul light. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while."
+  "tooltip.mysticalbees.wraith_nest": "A rare wild nest of Wraith Bees, found on soul soil in soul sand valleys. Its cells glow with soul light. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while.",
+  "message.mysticalbees.altar_needs_offering": "The offering isn't right: Imperium Essence on the four side pedestals, with Ancient Wax and honeycomb blocks between them, alternating"
 }

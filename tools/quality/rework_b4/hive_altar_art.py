@@ -96,3 +96,26 @@ if __name__ == "__main__":
         for j, im in enumerate(closeup(tier)): sheet.paste(im, (i * 820 + 60 + j * 360, 640))
         d.text((i * 820 + 12, 8), ("Hive Altar with its 8 Hive Pedestals" if tier == "hive" else "Awakened Hive Altar with its 8 pedestals"), fill=(235, 235, 235))
     sheet.save(os.path.join(OUT, "hive_altar_look.png")); print("ok")
+
+def hex_texture():
+    """The hex cell the upgrade etches over the ground: a soft honey-gold hexagon outline with a faint fill, 32 by 32."""
+    W = 32; im = Image.new("RGBA", (W, W), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    pts = [(W / 2 + (W / 2 - 1) * math.cos(math.radians(60 * k)), W / 2 + (W / 2 - 1) * math.sin(math.radians(60 * k))) for k in range(6)]
+    d.polygon(pts, fill=(255, 190, 60, 46))
+    inner = [(W / 2 + (W / 2 - 3) * math.cos(math.radians(60 * k)), W / 2 + (W / 2 - 3) * math.sin(math.radians(60 * k))) for k in range(6)]
+    d.line(pts + [pts[0]], fill=(255, 214, 96, 255), width=2); d.line(inner + [inner[0]], fill=(255, 170, 40, 120), width=1)
+    return im
+
+def write_mod():
+    """The approved Hive Altar and Hive Pedestal (owner, 27 Dec: "Looks right") into the mod, with the hex cell texture."""
+    res = os.path.join(ROOT, "mysticalbees-mod/res/assets/mysticalbees")
+    for name in ("hive_altar", "hive_pedestal"):
+        m = json.load(open(os.path.join(MB, name + ".json")))
+        m["textures"]["particle"] = m["textures"]["wood"]
+        out = {"parent": "minecraft:block/block", "render_type": "minecraft:cutout"}; out.update(m)
+        json.dump(out, open(os.path.join(res, "models/block", name + ".json"), "w"), indent=1)
+        json.dump({"variants": {f"forming={v}": {"model": f"mysticalbees:block/{name}"} for v in ("false", "true")}},
+                  open(os.path.join(res, "blockstates", name + ".json"), "w"), indent=2)
+    hex_texture().save(os.path.join(res, "textures/block/hive_altar_hex.png"))
+
+if "--write" in sys.argv: write_mod(); print("written")
