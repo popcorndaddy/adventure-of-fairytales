@@ -182,3 +182,21 @@ the walk-through is planned.
 - Decor recipes (Colten): "these are decorations, recipes should be cheap, make sense and use mostly vanilla ingredients. they
   can dip into mod stuff if needed but its a decoration. the recipes also need to look right, make sense with requires items
   and crafting layout"
+
+## Stop 8: Hive Altar
+- Colten: "i think the infusion alter should be used to make the hive alter, like a super cool animation, you have to put the
+  core in the middle and some other stuff on the pedestals and it will do the animations and change the blocks one by one or
+  however the animations works best. and the awakened version should be the awakened hive alter and work even faster and more
+  efficiently. 1) it should be cheaper, supremium is a lot for that, and so is 4 nether stars. maybe 4 crown essence (its new
+  name) surrounding a star, and 4 imperium in the corners. 2) it is basically just a super upgraded infusion alter so it will
+  be fine how it is. people will use it for more than just the ingots. though once you get the armor its kind of pointless but
+  i mean its end game at that point. 3)the circling bees? please explain. 4) see paragraph 5)im fine with this, i will
+  approve, look at my storage and industry mod structure reference sheet for help, it was told to study how structures are
+  built and designed, use inspiration from pastel as well, though theirs are only one color they have good shape and designs
+  for an alter"
+- So: Crownflower Essence is renamed Crown Essence. The Core is crafted from 4 Crown Essence around a Nether Star with 4
+  Imperium Essence in the corners. The Core goes in the middle of a built Infusion Altar, with items on the pedestals, and an
+  animated infusion turns the altar and pedestals into the Hive Altar block by block. An Awakened Hive Altar (faster, more
+  efficient) to be detailed. Timing stays late. Look: wood and stone with small wax touches, shaped after Pastel's altars and
+  studied like the Storage and Industry structure reference sheet (refsheet.py renders vanilla structures to study); preview
+  first.
