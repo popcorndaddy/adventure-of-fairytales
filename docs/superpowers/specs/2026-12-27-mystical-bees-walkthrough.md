@@ -307,3 +307,18 @@ the walk-through is planned.
   boost, fireflies count very slightly toward Thriving.
 - Colten: "i think i want to have it as a separate idea once this is done" — Twilight Forest work (bees and wider content) is
   its own piece of work after Mystical Bees. The four Twilight crop bees keep their stop 2 jobs, which work everywhere.
+
+### Everything else
+- Colten: "1) yes 2) yes 3) yes 4) yes 5) no 6)do they naturally? if so then sure, or make a scarecrow for them 7) ok"
+- So: Chipped variants for our decor; Supplementaries containers show our bees and honeys (check what its jars hold);
+  Pufferfish's Skills farming XP for beekeeping; Artifacts Beekeeper's Veil (dungeon loot, charm slot, bees never anger you);
+  no Goblin Traders; a Scarecrow working-decor piece that keeps Alex's Mobs crows off crops (check whether crows eat crops by
+  default); no ties for Quark, Corpse, Critters and Companions or Animalia.
+
+## Stop 11: The Bumblezone and other worlds (research 27 Dec)
+- The pack's Bumblezone config (overrides/config/the_bumblezone/mod_compatibility.toml) has spawn hooks for Resourceful Bees,
+  Pokecube and Tropicraft, but none for Productive Bees, so our own code must add PB and Mystical Bees spawns.
+- Bumblezone features to tie into: Honeycomb Brood Blocks (bee spawning), the Bee Queen and her trades, Royal Jelly, Honey
+  Crystals, Pollen Puffs, Honey Cocoons (loot), the Sempiternal Sanctum's Essence Arena (Essence of Knowledge, Life,
+  Continuity and others), Beehemoths, the Stinger Spear, Buzzing Briefcase and the bee armour. Sources: modrinth.com changelog
+  for the-bumblezone 1.20.1 and the pack config.
