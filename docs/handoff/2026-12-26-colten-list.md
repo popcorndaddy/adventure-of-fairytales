@@ -57,6 +57,10 @@ Colten asked Main to do his whole list except "finish Mystical Bees", one by one
   Aurora and Glacier as slow light flowing through the body (21:30, approved 21:38: "smooth and consistent flow";
   32 frames, blended every render frame). Server checked: wild dragons get skins at about 1 in 10, matching type.
   Model extras (fire horns, throat glow, ice crystals, lightning arcs) built from `dragon_extras/*.json`; previews
-  sent. Not yet seen in game: needs Colten's pass. New dragon types (21:15) wait for a design round.
+  sent. 22:05: snout horns on fire and lightning dragons (like the ice dragon's), growing with age, plus a curved
+  tip on every dragon type from stage 4. 22:06: the extra horns had empty undersides (they borrowed Ice and Fire's
+  half-painted horn pixels); they now use solid textures painted from each colour's own horns
+  (`tools/dragon_art/horns.py`, `textures/dragon/extras/horn/`), and the swept-back horns appear from stage 4, when
+  the base horns are complete. Not yet seen in game: needs Colten's pass. New dragon types (21:15) wait for a design round.
 - Still to do from the list: dragon skins and model extras, art redo of every Industry and bee block, quests,
   welcome screen, class screen and Tome of Rebirth, Adventure Book, then release 1.30.0.

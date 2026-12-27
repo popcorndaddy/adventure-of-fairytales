@@ -1,209 +1,354 @@
 {
-  "_about": "Extra parts for Ice and Fire's fire dragon (owner, 26 Dec: bigger swept-back horns). Each part hangs off one of the dragon's own parts, in Tabula units, so it moves with every animation. tex 'dragon' uses the dragon's own texture at uv. Each piece keeps the texture footprint of the horn segment it copies (stretched with scale), so no transparent texture shows.",
-  "parts": [
-    {
-      "parent": "HornL3",
-      "name": "HornL3x",
-      "dims": [
-        1,
-        1,
-        2
-      ],
-      "pos": [
-        0.0,
-        0.0,
-        1.7
-      ],
-      "offset": [
-        -0.5,
-        -0.8,
-        0.0
-      ],
-      "rot": [
-        -20,
-        6,
-        0
-      ],
-      "uv": [
-        55,
-        30
-      ],
-      "tex": "dragon",
-      "scale": [
-        1,
-        1,
-        1.5
-      ]
-    },
-    {
-      "parent": "HornL3x",
-      "name": "HornL3y",
-      "dims": [
-        1,
-        1,
-        2
-      ],
-      "pos": [
-        0.0,
-        0.0,
-        1.8
-      ],
-      "offset": [
-        -0.5,
-        -0.8,
-        0.0
-      ],
-      "rot": [
-        -26,
-        6,
-        0
-      ],
-      "uv": [
-        55,
-        30
-      ],
-      "tex": "dragon",
-      "scale": [
-        0.8,
-        0.8,
-        1
-      ]
-    },
-    {
-      "parent": "HornR3",
-      "name": "HornR3x",
-      "dims": [
-        1,
-        1,
-        2
-      ],
-      "pos": [
-        0.0,
-        0.0,
-        1.7
-      ],
-      "offset": [
-        -0.5,
-        -0.8,
-        0.0
-      ],
-      "rot": [
-        -20,
-        -6,
-        0
-      ],
-      "uv": [
-        55,
-        30
-      ],
-      "tex": "dragon",
-      "scale": [
-        1,
-        1,
-        1.5
-      ]
-    },
-    {
-      "parent": "HornR3x",
-      "name": "HornR3y",
-      "dims": [
-        1,
-        1,
-        2
-      ],
-      "pos": [
-        0.0,
-        0.0,
-        1.8
-      ],
-      "offset": [
-        -0.5,
-        -0.8,
-        0.0
-      ],
-      "rot": [
-        -26,
-        -6,
-        0
-      ],
-      "uv": [
-        55,
-        30
-      ],
-      "tex": "dragon",
-      "scale": [
-        0.8,
-        0.8,
-        1
-      ]
-    },
-    {
-      "parent": "HornL5",
-      "name": "HornL5x",
-      "dims": [
-        1,
-        1,
-        2
-      ],
-      "pos": [
-        0.0,
-        0.0,
-        1.7
-      ],
-      "offset": [
-        -0.5,
-        -0.8,
-        0.0
-      ],
-      "rot": [
-        -14,
-        4,
-        0
-      ],
-      "uv": [
-        47,
-        30
-      ],
-      "tex": "dragon",
-      "scale": [
-        0.85,
-        0.85,
-        1
-      ]
-    },
-    {
-      "parent": "HornR5",
-      "name": "HornR5x",
-      "dims": [
-        1,
-        1,
-        2
-      ],
-      "pos": [
-        0.0,
-        0.0,
-        1.7
-      ],
-      "offset": [
-        -0.5,
-        -0.8,
-        0.0
-      ],
-      "rot": [
-        -14,
-        -4,
-        0
-      ],
-      "uv": [
-        47,
-        30
-      ],
-      "tex": "dragon",
-      "scale": [
-        0.85,
-        0.85,
-        1
-      ]
-    }
-  ]
+ "_about": "Extra parts for Ice and Fire's fire dragon (owner, 26 Dec: bigger swept-back horns). Each part hangs off one of the dragon's own parts, in Tabula units, so it moves with every animation. tex 'dragon' uses the dragon's own texture at uv. Each piece keeps the texture footprint of the horn segment it copies (stretched with scale), so no transparent texture shows. Snout horn like the ice dragon's (owner, 22:05): grows with age, and gains a curved tip once nearly grown (stage 4).",
+ "parts": [
+  {
+   "parent": "HornL3",
+   "name": "HornL3x",
+   "dims": [
+    1,
+    1,
+    2
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    1.7
+   ],
+   "offset": [
+    -0.5,
+    -0.8,
+    0.0
+   ],
+   "rot": [
+    -20,
+    6,
+    0
+   ],
+   "uv": [
+    6,
+    0
+   ],
+   "tex": "horn",
+   "scale": [
+    1,
+    1,
+    1.5
+   ],
+   "sampleUv": [
+    55,
+    30
+   ],
+   "minStage": 4
+  },
+  {
+   "parent": "HornL3x",
+   "name": "HornL3y",
+   "dims": [
+    1,
+    1,
+    2
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    1.8
+   ],
+   "offset": [
+    -0.5,
+    -0.8,
+    0.0
+   ],
+   "rot": [
+    -26,
+    6,
+    0
+   ],
+   "uv": [
+    12,
+    0
+   ],
+   "tex": "horn",
+   "scale": [
+    0.8,
+    0.8,
+    1
+   ],
+   "sampleUv": [
+    55,
+    30
+   ],
+   "minStage": 4
+  },
+  {
+   "parent": "HornR3",
+   "name": "HornR3x",
+   "dims": [
+    1,
+    1,
+    2
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    1.7
+   ],
+   "offset": [
+    -0.5,
+    -0.8,
+    0.0
+   ],
+   "rot": [
+    -20,
+    -6,
+    0
+   ],
+   "uv": [
+    18,
+    0
+   ],
+   "tex": "horn",
+   "scale": [
+    1,
+    1,
+    1.5
+   ],
+   "sampleUv": [
+    55,
+    30
+   ],
+   "minStage": 4
+  },
+  {
+   "parent": "HornR3x",
+   "name": "HornR3y",
+   "dims": [
+    1,
+    1,
+    2
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    1.8
+   ],
+   "offset": [
+    -0.5,
+    -0.8,
+    0.0
+   ],
+   "rot": [
+    -26,
+    -6,
+    0
+   ],
+   "uv": [
+    24,
+    0
+   ],
+   "tex": "horn",
+   "scale": [
+    0.8,
+    0.8,
+    1
+   ],
+   "sampleUv": [
+    55,
+    30
+   ],
+   "minStage": 4
+  },
+  {
+   "parent": "HornL5",
+   "name": "HornL5x",
+   "dims": [
+    1,
+    1,
+    2
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    1.7
+   ],
+   "offset": [
+    -0.5,
+    -0.8,
+    0.0
+   ],
+   "rot": [
+    -14,
+    4,
+    0
+   ],
+   "uv": [
+    0,
+    4
+   ],
+   "tex": "horn",
+   "scale": [
+    0.85,
+    0.85,
+    1
+   ],
+   "sampleUv": [
+    47,
+    30
+   ],
+   "minStage": 4
+  },
+  {
+   "parent": "HornR5",
+   "name": "HornR5x",
+   "dims": [
+    1,
+    1,
+    2
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    1.7
+   ],
+   "offset": [
+    -0.5,
+    -0.8,
+    0.0
+   ],
+   "rot": [
+    -14,
+    -4,
+    0
+   ],
+   "uv": [
+    6,
+    4
+   ],
+   "tex": "horn",
+   "scale": [
+    0.85,
+    0.85,
+    1
+   ],
+   "sampleUv": [
+    47,
+    30
+   ],
+   "minStage": 4
+  },
+  {
+   "parent": "HeadFront",
+   "name": "fireSnout",
+   "dims": [
+    1,
+    2,
+    2
+   ],
+   "pos": [
+    0.0,
+    -0.9,
+    -5.6
+   ],
+   "offset": [
+    -0.5,
+    0.0,
+    1.0
+   ],
+   "rot": [
+    41.7,
+    0,
+    0
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "tex": "horn",
+   "grows": true,
+   "sampleUv": [
+    36,
+    28
+   ]
+  },
+  {
+   "parent": "fireSnout",
+   "name": "fireSnout2",
+   "dims": [
+    1,
+    1,
+    2
+   ],
+   "pos": [
+    0.0,
+    0.8,
+    2.5
+   ],
+   "offset": [
+    -0.5,
+    -0.8,
+    0.0
+   ],
+   "rot": [
+    -18.3,
+    0,
+    0
+   ],
+   "uv": [
+    12,
+    4
+   ],
+   "tex": "horn",
+   "sampleUv": [
+    47,
+    30
+   ]
+  },
+  {
+   "parent": "fireSnout2",
+   "name": "fireSnout3",
+   "dims": [
+    1,
+    1,
+    2
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    1.8
+   ],
+   "offset": [
+    -0.5,
+    -0.8,
+    0.0
+   ],
+   "rot": [
+    -24,
+    0,
+    0
+   ],
+   "uv": [
+    18,
+    4
+   ],
+   "tex": "horn",
+   "scale": [
+    0.75,
+    0.75,
+    1
+   ],
+   "minStage": 4,
+   "sampleUv": [
+    47,
+    30
+   ]
+  }
+ ],
+ "textures": {
+  "horn": {
+   "path": "aof_buddies:textures/dragon/extras/horn/firedragon_{colour}.png",
+   "size": [
+    32,
+    32
+   ]
+  }
+ }
 }

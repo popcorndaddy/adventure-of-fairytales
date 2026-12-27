@@ -39,7 +39,7 @@ import java.util.Map;
  * lightning dragons' sparks between the horns and along the spine. The same JSON drives tools/dragon_art previews.
  */
 final class DragonExtras {
-    record Part(String parent, String name, float[] dims, float[] pos, float[] offset, float[] rot, float[] uv, String tex, float[] scale, boolean grows) {}
+    record Part(String parent, String name, float[] dims, float[] pos, float[] offset, float[] rot, float[] uv, String tex, float[] scale, boolean grows, int minStage) {}
     record Spec(List<Part> parts, Map<String, ResourceLocation> textures, Map<String, float[]> sizes) {}
     private static final Map<String, Spec> SPECS = new HashMap<>();
     private static Field parentField;
@@ -64,7 +64,7 @@ final class DragonExtras {
                     parts.add(new Part(p.get("parent").getAsString(), p.get("name").getAsString(), arr(p.getAsJsonArray("dims")), arr(p.getAsJsonArray("pos")),
                             arr(p.getAsJsonArray("offset")), arr(p.getAsJsonArray("rot")), arr(p.getAsJsonArray("uv")),
                             p.has("tex") ? p.get("tex").getAsString() : "dragon", p.has("scale") ? arr(p.getAsJsonArray("scale")) : new float[]{1, 1, 1},
-                            p.has("grows") && p.get("grows").getAsBoolean()));
+                            p.has("grows") && p.get("grows").getAsBoolean(), p.has("minStage") ? p.get("minStage").getAsInt() : 1));
                 }
             } catch (Exception ex) { com.aof.buddies.BuddiesMod.LOG.warn("AOF dragon extras: couldn't read {}", f, ex); }
             return new Spec(parts, tex, size);
@@ -97,9 +97,13 @@ final class DragonExtras {
         if (s.parts().isEmpty()) return;
         Map<String, Part> ours = new HashMap<>();
         for (Part p : s.parts()) ours.put(p.name(), p);
+        int stage = Math.max(1, Math.min(5, d.getDragonStage()));
         float growth = switch (Math.max(1, Math.min(5, d.getDragonStage()))) { case 1 -> 0; case 2 -> .45f; case 3 -> .7f; case 4 -> .9f; default -> 1; };
         for (Part p : s.parts()) {
             if (p.grows() && growth <= 0) continue;
+            boolean below = false;
+            for (Part x2 = p; x2 != null; x2 = ours.get(x2.parent())) if (x2.minStage() > stage) below = true;
+            if (below) continue;
             List<Part> chain = new ArrayList<>();
             Part x = p;
             while (x != null) { chain.add(0, x); x = ours.get(x.parent()); }
@@ -112,14 +116,28 @@ final class DragonExtras {
                 ps.scale(c.scale()[0] * g, c.scale()[1] * g, c.scale()[2] * g);
             }
             boolean own = !"dragon".equals(p.tex());
-            ResourceLocation tex = own ? s.textures().get(p.tex()) : dragonTex;
+            ResourceLocation tex = "horn".equals(p.tex()) ? horn(s, dragonTex) : own ? s.textures().get(p.tex()) : dragonTex;
             float[] size = own ? s.sizes().get(p.tex()) : new float[]{256, 128};
-            if (tex != null && size != null) {
-                VertexConsumer vc = buf.getBuffer(own ? RenderType.entityTranslucent(tex) : RenderType.entityCutoutNoCull(tex));
-                box(ps, vc, p, size[0], size[1], light, own ? .92f : 1);
+            if (tex != null && size != null && p.dims()[0] * p.dims()[1] * p.dims()[2] > 0) {   // zero-size parts only carry a transform
+                boolean clear = own && !"horn".equals(p.tex());                         // crystals are see-through; horns are solid
+                VertexConsumer vc = buf.getBuffer(clear ? RenderType.entityTranslucent(tex) : RenderType.entityCutoutNoCull(tex));
+                box(ps, vc, p, size[0], size[1], light, clear ? .92f : 1);
             }
             ps.popPose();
         }
+    }
+
+    private static final Map<ResourceLocation, ResourceLocation> HORNS = new HashMap<>();
+    /** The solid horn texture painted from this dragon colour's own horns (tools/dragon_art/horns.py); null if there's none. */
+    static ResourceLocation horn(Spec s, ResourceLocation dragonTex) {
+        ResourceLocation pattern = s.textures().get("horn");
+        if (pattern == null || dragonTex == null) return null;
+        return HORNS.computeIfAbsent(dragonTex, t -> {
+            String file = t.getPath().substring(t.getPath().lastIndexOf('/') + 1).replace(".png", "");
+            String colour = file.replaceAll("_\\d+(_sleeping)?$", "");
+            ResourceLocation r = new ResourceLocation(pattern.getNamespace(), pattern.getPath().replace("{colour}", colour));
+            return Minecraft.getInstance().getResourceManager().getResource(r).isPresent() ? r : null;
+        });
     }
 
     /** A box with Minecraft's box texture layout (like ModelPart.Cube), in Tabula units. */

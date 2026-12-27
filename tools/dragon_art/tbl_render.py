@@ -32,6 +32,9 @@ def faces_of(cube, M, T, tw, th, out, scale_uv, key='dragon'):
 def walk(cubes, M, T, tw, th, out, scale_uv):
     for c in cubes:
         if c.get('hidden'): continue
+        if 0 in c['dimensions']:                           # an invisible helper part: only its transform matters
+            px, py, pz = c['position']; rx, ry, rz = c['rotation']
+            walk(c.get('children', []), M @ rot('z', rz) @ rot('y', ry) @ rot('x', rx), M @ np.array([px, py, pz]) + T, tw, th, out, scale_uv); continue
         px, py, pz = c['position']; rx, ry, rz = c['rotation']
         T2 = M @ np.array([px, py, pz]) + T
         M2 = M @ rot('z', rz) @ rot('y', ry) @ rot('x', rx)
@@ -39,6 +42,9 @@ def walk(cubes, M, T, tw, th, out, scale_uv):
         k = c.get('tex', 'dragon')
         faces_of(c, M2, T2, tw, th, out, scale_uv if k == 'dragon' else 1, k)
         walk(c.get('children', []), M2, T2, tw, th, out, scale_uv)
+
+STAGE = [5]
+GROWTH = {1: 0, 2: .45, 3: .7, 4: .9, 5: 1}
 
 def load(tbl, extras=None):
     z = zipfile.ZipFile(tbl); d = json.loads(z.read('model.json'))
@@ -53,8 +59,10 @@ def load(tbl, extras=None):
             par = index.get(p['parent'])
             if par is None: raise SystemExit('no parent ' + p['parent'])
             sx, sy, sz = p.get('scale', [1, 1, 1])
-            c = {'grows': p.get('grows', False), 'name': p['name'], 'dimensions': p['dims'], 'position': p['pos'], 'offset': p['offset'], 'rotation': p['rot'],
+            c = {'minStage': p.get('minStage', 1), 'grows': p.get('grows', False), 'name': p['name'], 'dimensions': p['dims'], 'position': p['pos'], 'offset': p['offset'], 'rotation': p['rot'],
                  'txOffset': p['uv'], 'tex': p.get('tex', 'dragon'), 'scale3': [sx, sy, sz], 'children': []}
+            if p.get('minStage', 1) > STAGE[0] or (p.get('grows') and GROWTH[STAGE[0]] <= 0): c['hidden'] = True
+            if p.get('grows'): c['scale3'] = [v * GROWTH[STAGE[0]] for v in c['scale3']]
             par.setdefault('children', []).append(c); index[c['name']] = c
     return d, cubes
 

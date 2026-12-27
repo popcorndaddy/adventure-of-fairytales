@@ -1,11 +1,18 @@
 {
- "_about": "Ice crystals along the ice dragon's spine (owner, 26 Dec). One per spike, alternating sides, each a little different; 'grows' parts scale with the dragon's growth stage (none on hatchlings, full on adults). tex 'crystal' is textures/dragon/extras/ice_crystal.png (16x16). Each crystal has a smaller tip turned 45 degrees, so it comes to a point.",
+ "_about": "Ice crystals along the ice dragon's spine (owner, 26 Dec). One per spike, alternating sides, each a little different; 'grows' parts scale with the dragon's growth stage (none on hatchlings, full on adults). tex 'crystal' is textures/dragon/extras/ice_crystal.png (16x16). Each crystal has a smaller tip turned 45 degrees, so it comes to a point. Its own snout horn gains a curved tip at stage 4 (owner, 22:05); the two invisible parts only follow its horn to find the tip.",
  "textures": {
   "crystal": {
    "path": "aof_buddies:textures/dragon/extras/ice_crystal.png",
    "size": [
     16,
     16
+   ]
+  },
+  "horn": {
+   "path": "aof_buddies:textures/dragon/extras/horn/icedragon_{colour}.png",
+   "size": [
+    32,
+    32
    ]
   }
  },
@@ -2009,6 +2016,103 @@
     0.62,
     0.9,
     0.62
+   ]
+  },
+  {
+   "parent": "HeadFront",
+   "name": "iceSnout",
+   "dims": [
+    0,
+    0,
+    0
+   ],
+   "pos": [
+    0.0,
+    -0.9,
+    -5.6
+   ],
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    41.7,
+    0,
+    0
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "tex": "dragon"
+  },
+  {
+   "parent": "iceSnout",
+   "name": "iceSnout2",
+   "dims": [
+    0,
+    0,
+    0
+   ],
+   "pos": [
+    0.0,
+    0.8,
+    2.5
+   ],
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    -18.3,
+    0,
+    0
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "tex": "dragon"
+  },
+  {
+   "parent": "iceSnout2",
+   "name": "iceSnout3",
+   "dims": [
+    1,
+    1,
+    2
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    1.8
+   ],
+   "offset": [
+    -0.5,
+    -0.8,
+    0.0
+   ],
+   "rot": [
+    -24,
+    0,
+    0
+   ],
+   "uv": [
+    0,
+    0
+   ],
+   "tex": "horn",
+   "scale": [
+    0.75,
+    0.75,
+    1
+   ],
+   "minStage": 4,
+   "sampleUv": [
+    62,
+    30
    ]
   }
  ]
