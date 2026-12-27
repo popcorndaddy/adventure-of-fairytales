@@ -38,3 +38,10 @@ Colten asked Main to do his whole list except "finish Mystical Bees", one by one
   and 43 unit sets pass. Not yet seen in game.
 - Mystical Bees 1.7.0 weapons (built, bee self-test 316 passed); mobs configured in overrides/config and kubejs/data.
 - Row 209 (Buddies 1.33.0, dragon teamwork) merged in to ship with this release.
+- AOF Weather 1.0.0 (`weather-mod/`, design in docs/weather/design.md): built; server side checked on a pack server with
+  Serene Seasons (storms start, drift, save, fade; `/aofweather` works); maths unit-tested (run_weather.sh). The client
+  side (particles, fog, frost, sounds, lanterns, banners, tumbleweed look, Xaero season line) has NOT been seen yet: it
+  needs Colten's in-game pass. Season line colours: spring pink, summer green, autumn amber, winter ice blue; tropics
+  wet teal, dry sand. Sounds are made from filtered noise by tools/weather_art/sounds.py.
+- Still to do from the list: Rift Blade, dragon skins and model extras, art redo of every Industry and bee block, quests,
+  welcome screen, class screen and Tome of Rebirth, Adventure Book, then release 1.30.0.
