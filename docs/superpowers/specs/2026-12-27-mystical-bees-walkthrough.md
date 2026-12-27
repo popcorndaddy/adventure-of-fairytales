@@ -160,3 +160,13 @@ the walk-through is planned.
   templates and Sniffer Egg dropped from its produce). Field Notes trade to Beekeeper villagers for bee items and to the
   wandering trader, who very rarely sells a bee spawn egg (wild bees only; no set, bred or look-alike bees). Notes hint at
   the easter egg bees.
+
+## Stop 7: Nectar Still, tonics, decor
+- Colten: "the no screen is fine, this should also work with the mixing vat from my industrial mod. and work similarly. 1)
+  yeah it should needs a new ingredient 2) i believe they should be more unique like you said, it separates them from potions
+  and makes them more useful, like a potion with extra buffs. 3) yes i like these a lot. 4) lets make it 6 minutes and no
+  stacking. 5) i think there should be a good amount of decor blocks, not just honey and wax colored either, i think multiple
+  blocks just for appeal would be nice, even if it isn't fully in theme."
+- So: tonics also brew in Storage and Industry's Mixing Vat at the Still's cost and yield. Luck tonic gets a new ingredient.
+  Every tonic is a potion with an extra effect of its own. Grove, Wraith and Drake tonics added. Hive tonic: 6 minutes, no
+  stacking. A large decor set, not only honey and wax colours (list proposed for approval).
