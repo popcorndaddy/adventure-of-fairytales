@@ -274,3 +274,10 @@ the walk-through is planned.
 - So: sets get enchantability 20; enchanting stays optional (never needed to finish a set). Summon Swarm Ars glyph approved.
   Source Bee approved unless Productive Bees or Mystical Agriculture already has a Source Gem bee or crop (check their files
   first; if one exists, tie into it instead of duplicating). Our mod has none today.
+
+### Create and Storage and Industry
+- Colten: "1-3) yes 4) i think the mixing some recipes that make sense is a good idea. the quarry idea and other machines is a
+  no. it can be basic"
+- So: Ember Honey briefly superheats Create's Blaze Burner (weaker than a Blaze Cake); the Still and Mixing Vat take Create's
+  honey fluid like Productive Bees' honey; combs press in the Storage and Industry Press with Create's yields; bee materials
+  go into a few Storage and Industry recipes where they make sense. No quarry or machine bees; keep it basic.
