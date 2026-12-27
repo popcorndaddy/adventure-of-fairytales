@@ -335,3 +335,7 @@ the walk-through is planned.
   Cavity), Radon Bee (Toxic Caves; produce to rethink without the hive job), Galena Bee (Magnetic Caves), Gloom Bee (the
   Otherside), Chorus Bee (End; chorus feeds Ender's Delight cooking). Moving Productive Bees' nests into matching modded
   biomes asked again.
+- Approved ("yes"): Productive Bees' nests also spawn in matching biomes from Biomes O' Plenty, Oh The Biomes We've Gone, End
+  Remastered and the Nether biome mods. Filler produce: Skyroot Bee Ambrosium shards; Gloom Bee soul dust and sculk (no
+  gloomslate); Chorus Bee chorus fruit for Ender's Delight; Radon Bee sulfur; Candy Bee sugar and candy; Galena Bee galena and
+  magnet pieces.
