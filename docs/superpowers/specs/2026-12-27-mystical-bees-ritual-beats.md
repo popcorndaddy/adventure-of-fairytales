@@ -1,6 +1,6 @@
 # Mystical Bees: the shrine rituals as set pieces (beat sheet)
 
-> **Status: PROPOSED** (previews sent 27 Dec; waiting for the owner's approval)
+> **Status: APPROVED** (owner, 27 Dec 2026: "looks good")
 
 The owner turned down the first rituals on 27 Dec ("they just look like particles ... these rituals should feel SO flashy
 and cool and like a movie scene for a few seconds") and said "go" to set pieces. Each ritual now lasts 160 ticks (8
