@@ -75,3 +75,16 @@ the walk-through is planned.
    others. tale Integrated Boogaloo modpack for example." (pack-wide: pass to the main chat as its own item)
 4. Crossing chance: "5% is ok only if the other bonuses and additions can add to that slightly, you dont want something like
    80% chance you know, but being able to have ways to increase it helps, making sure they dont stack too high"
+5. The ladder (Nursery Bee in place of the Honeybloom Bee, Nursery Wax to raise special bees, one hybrid crop + one set bee
+   per set, Storm Bee, Ward Bee, Wardlace, Storm and Ward Resin cut, new set bees for Verdant and Soulforged): "im fine with
+   all of this except the crown flower ... i think maybe making it in the infusion alter or something would be a better path
+   for it, or make the bloom bee help out with it. its basically the main ingredient for all of the armor and weapons. so it
+   really needs to be universally achievable while still being kind of hard to get. the royal resin is still confusing to me
+   idk what that even is. please explain before we make changes"
+   Fact check (27 Dec): today Crownflower and Royal Resin only lead to the Hive Altar Core (Royal Seal, Crown Sigil); no set
+   ingot uses them. Crownflower comes from crossing Stormbloom with Wardlace, or from infusing Wardlace seeds.
+6. Crownflower as the shared top ingredient in every set's ingot, made on the altar, Bloom Bees helping its essence; Crown
+   Bee, Royal Resin, Royal Seal and Crown Sigil cut: "i like this better, this makes a lot more sense to me. the hybrid
+   breeding flowers on the ground is a horrible and confusing idea, we have the alter we should use it. and if it needs to
+   specifically be the hive alter to make it make more sense im fine with that, i know it would change progression a little
+   but if it makes more sense its ok" (asked whether "on the ground" means all field crossing).
