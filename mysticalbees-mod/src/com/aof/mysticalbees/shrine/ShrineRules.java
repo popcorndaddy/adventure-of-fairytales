@@ -162,19 +162,19 @@ public final class ShrineRules {
     // ---------------------------------------------------------------- the look-alikes (owner, 27 Dec)
     /**
      * Each ritual has one way to make its look-alike four times as likely (owner, 27 Dec: "each bee would need to have a
-     * way of increasing odds"), never past 1 in 25. Proposed: Thor, a thunderstorm and a lightning rod beside the core;
-     * the Phoenix, done in the Nether; Jack Frost, while snow falls on the shrine; the Green Knight, in December; the
-     * Banshee, at night with a soul campfire or soul lantern beside the core.
+     * way of increasing odds"), never past 1 in 25: Thor, a thunderstorm and a lightning rod beside the core; the Phoenix,
+     * done in the Nether; Jack Frost, in December, and the Green Knight in spring (owner, 27 Dec: "that should be for jack
+     * frost, and the grove can be in spring"); the Banshee, at night with a soul campfire or soul lantern beside the core.
      */
-    public record Conditions(boolean thundering, boolean rodNear, boolean nether, boolean snowing, boolean december,
+    public record Conditions(boolean thundering, boolean rodNear, boolean nether, boolean december, boolean spring,
                              boolean night, boolean soulFireNear) {}
 
     public static boolean boosted(String key, Conditions c) {
         return switch (key) {
             case "thunder" -> c.thundering() && c.rodNear();
             case "ember" -> c.nether();
-            case "frost" -> c.snowing();
-            case "grove" -> c.december();
+            case "frost" -> c.december();
+            case "grove" -> c.spring();
             case "wraith" -> c.night() && c.soulFireNear();
             default -> false;
         };

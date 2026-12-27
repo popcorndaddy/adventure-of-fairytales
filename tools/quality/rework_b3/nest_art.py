@@ -136,7 +136,7 @@ if __name__ == "__main__":
                   "wraith": ("soul_soil", "below")}
     sets = {k: nest(*v) for k, v in SETS.items()}
     if "--write" in sys.argv:
-        for k, imgs in sets.items(): n1.write(k + "_set", imgs)
+        for k, imgs in sets.items(): n1.write(k, imgs)
     out = n1.preview(sets, "rework_b3_tmp")
     target = Path("/tmp/set_nests") / f"set_nests_{tag}.png"
     target.parent.mkdir(exist_ok=True)

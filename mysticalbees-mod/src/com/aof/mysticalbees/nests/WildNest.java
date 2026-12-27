@@ -78,6 +78,22 @@ public final class WildNest {
             NestKind.Placement.ON_GROUND, WildNest::aercloud, 2, 3, 3,
             () -> MBConfig.THUNDER_NEST_CHUNKS.get(), 0));
 
+    // rework batch 3 (owner, 27 Dec: "the nests look good"): a rare nest of its own for each set bee made in the shrine
+    public static final Entry EMBER = register(new NestKind("ember_nest", "ember_bee", "Ember Bee",
+            NestKind.Placement.NETHER_FLOOR, s -> s.is(Blocks.BASALT) || s.is(Blocks.POLISHED_BASALT) || s.is(Blocks.BLACKSTONE), 1, 2, 3,
+            () -> MBConfig.EMBER_NEST_CHUNKS.get(), 8));
+    public static final Entry FROST = register(new NestKind("frost_nest", "frost_bee", "Frost Bee",
+            NestKind.Placement.ON_GROUND, s -> s.is(Blocks.SNOW_BLOCK) || s.is(Blocks.PACKED_ICE) || s.is(Blocks.ICE)
+                    || s.is(Blocks.BLUE_ICE) || s.is(Blocks.POWDER_SNOW), 1, 2, 3,
+            () -> MBConfig.FROST_NEST_CHUNKS.get(), 0));
+    public static final Entry GROVE = register(new NestKind("grove_nest", "grove_bee", "Grove Bee",
+            NestKind.Placement.CAVE_CEILING, s -> s.is(Blocks.MOSS_BLOCK) || s.is(Blocks.ROOTED_DIRT) || s.is(Blocks.CLAY)
+                    || s.is(Blocks.STONE) || s.is(Blocks.DEEPSLATE), 1, 2, 3,
+            () -> MBConfig.GROVE_NEST_CHUNKS.get(), 0));
+    public static final Entry WRAITH = register(new NestKind("wraith_nest", "wraith_bee", "Wraith Bee",
+            NestKind.Placement.NETHER_FLOOR, s -> s.is(Blocks.SOUL_SOIL) || s.is(Blocks.SOUL_SAND), 1, 2, 3,
+            () -> MBConfig.WRAITH_NEST_CHUNKS.get(), 5));
+
     /** The Aether's aerclouds (cold, blue and golden), when that mod is installed (ids checked in its 1.20.1 source). */
     public static boolean aercloud(net.minecraft.world.level.block.state.BlockState s) {
         var id = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(s.getBlock());

@@ -21,7 +21,8 @@ public final class MBConfig {
     public static final ForgeConfigSpec.IntValue GLOW_NEST_CHUNKS;
     public static final ForgeConfigSpec.IntValue RIME_NEST_CHUNKS;
     public static final ForgeConfigSpec.IntValue GALE_NEST_CHUNKS;
-    public static final ForgeConfigSpec.IntValue CINDER_NEST_CHUNKS, GRAVE_NEST_CHUNKS, ECHO_NEST_CHUNKS, MOON_NEST_CHUNKS, THUNDER_NEST_CHUNKS;
+    public static final ForgeConfigSpec.IntValue CINDER_NEST_CHUNKS, GRAVE_NEST_CHUNKS, ECHO_NEST_CHUNKS, MOON_NEST_CHUNKS, THUNDER_NEST_CHUNKS,
+            EMBER_NEST_CHUNKS, FROST_NEST_CHUNKS, GROVE_NEST_CHUNKS, WRAITH_NEST_CHUNKS;
     public static final ForgeConfigSpec.IntValue THOR_ODDS;
     public static final ForgeConfigSpec.IntValue JACK_FROST_ODDS;
     public static final ForgeConfigSpec.IntValue MAY_QUEEN_ODDS;
@@ -98,6 +99,15 @@ public final class MBConfig {
                 .defineInRange("moonBeeNestChunks", 6, 1, 1000);
         THUNDER_NEST_CHUNKS = b.comment("Thunder Bee nests (the Aether only, when it is installed; sit on top of its aerclouds)")
                 .defineInRange("thunderBeeNestChunks", 8, 1, 1000);
+        // rework batch 3: the set bees' rare nests (they are mostly made in the shrine)
+        EMBER_NEST_CHUNKS = b.comment("Ember Bee nests (rare, on basalt in basalt deltas)")
+                .defineInRange("emberBeeNestChunks", 40, 1, 1000);
+        FROST_NEST_CHUNKS = b.comment("Frost Bee nests (rare; the Twilight Forest's snowy forest and glacier, Aquamirae's Ice Maze)")
+                .defineInRange("frostBeeNestChunks", 40, 1, 1000);
+        GROVE_NEST_CHUNKS = b.comment("Grove Bee nests (rare, hanging from lush cave ceilings)")
+                .defineInRange("groveBeeNestChunks", 40, 1, 1000);
+        WRAITH_NEST_CHUNKS = b.comment("Wraith Bee nests (rare, on soul soil in soul sand valleys)")
+                .defineInRange("wraithBeeNestChunks", 40, 1, 1000);
         // the rare look-alikes (owner, 20 Dec): random only, never passed on to young
         THOR_ODDS = b.comment("Thor: one new Thunder Bee in about this many is Thor (0 turns him off)")
                 .defineInRange("thorOdds", 1000, 0, 1000000);

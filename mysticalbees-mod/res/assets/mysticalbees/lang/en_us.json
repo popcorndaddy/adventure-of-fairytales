@@ -506,5 +506,13 @@
   "message.mysticalbees.shrine.need.essence": "4 of the %s ritual's hybrid essence",
   "message.mysticalbees.shrine.need.tertium": "4 Tertium Essence",
   "message.mysticalbees.shrine.need.rune": "the %s ritual's rune",
-  "message.mysticalbees.shrine.need.jelly": "a Royal Jelly Bottle"
+  "message.mysticalbees.shrine.need.jelly": "a Royal Jelly Bottle",
+  "block.mysticalbees.ember_nest": "Ember Nest",
+  "tooltip.mysticalbees.ember_nest": "A rare wild nest of Ember Bees, found on basalt in the basalt deltas. Glowing cracks run through its basalt. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while.",
+  "block.mysticalbees.frost_nest": "Frost Nest",
+  "tooltip.mysticalbees.frost_nest": "A rare wild nest of Frost Bees, found on snow and ice in the Twilight Forest's snowy forest and glacier, and in Aquamirae's Ice Maze. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while.",
+  "block.mysticalbees.grove_nest": "Grove Nest",
+  "tooltip.mysticalbees.grove_nest": "A rare wild nest of Grove Bees, found hanging among the roots on lush cave ceilings. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while.",
+  "block.mysticalbees.wraith_nest": "Wraith Nest",
+  "tooltip.mysticalbees.wraith_nest": "A rare wild nest of Wraith Bees, found on soul soil in soul sand valleys. Its cells glow with soul light. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while."
 }

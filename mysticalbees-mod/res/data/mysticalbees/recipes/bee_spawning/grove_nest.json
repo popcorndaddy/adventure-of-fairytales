@@ -1,0 +1,12 @@
+{
+  "type": "productivebees:bee_spawning",
+  "ingredient": {
+    "item": "mysticalbees:grove_nest"
+  },
+  "biomes": "#mysticalbees:has_grove_nest",
+  "results": [
+    {
+      "bee": "mysticalbees:grove_bee"
+    }
+  ]
+}

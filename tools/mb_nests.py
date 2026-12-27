@@ -56,6 +56,9 @@ NESTS = {
                      "Thunder Nest", "A wild nest of Thunder Bees, built from packed storm cloud and found on top of the "
                      "Aether's clouds. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while."),
 }
+# rework batch 3 (owner, 27 Dec: "the nests look good"): each set bee's rare nest; written by hand into NESTS_B3 so the
+# Frost Nest's optional biomes stay optional
+NESTS.update({n: v for n, v in __import__("json").loads(r'''{"ember_nest": ["ember_bee", ["minecraft:basalt_deltas"], true, "Ember Nest", "A rare wild nest of Ember Bees, found on basalt in the basalt deltas. Glowing cracks run through its basalt. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while."], "frost_nest": ["frost_bee", [{"id": "twilightforest:snowy_forest", "required": false}, {"id": "twilightforest:glacier", "required": false}, {"id": "aquamirae:ice_maze", "required": false}], false, "Frost Nest", "A rare wild nest of Frost Bees, found on snow and ice in the Twilight Forest's snowy forest and glacier, and in Aquamirae's Ice Maze. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while."], "grove_nest": ["grove_bee", ["minecraft:lush_caves"], true, "Grove Nest", "A rare wild nest of Grove Bees, found hanging among the roots on lush cave ceilings. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while."], "wraith_nest": ["wraith_bee", ["minecraft:soul_sand_valley"], true, "Wraith Nest", "A rare wild nest of Wraith Bees, found on soul soil in soul sand valleys. Its cells glow with soul light. Catch its bees with a bee cage; once they're all gone, a new bee moves in after a while."]}''').items()})
 FROST_BLOOM_BIOMES = ["minecraft:snowy_plains", "minecraft:snowy_slopes", "minecraft:ice_spikes", "minecraft:frozen_peaks",
                       "minecraft:snowy_taiga", "minecraft:grove"]
 

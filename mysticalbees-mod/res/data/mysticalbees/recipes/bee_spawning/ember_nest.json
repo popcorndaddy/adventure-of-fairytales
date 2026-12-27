@@ -1,0 +1,12 @@
+{
+  "type": "productivebees:bee_spawning",
+  "ingredient": {
+    "item": "mysticalbees:ember_nest"
+  },
+  "biomes": "#mysticalbees:has_ember_nest",
+  "results": [
+    {
+      "bee": "mysticalbees:ember_bee"
+    }
+  ]
+}

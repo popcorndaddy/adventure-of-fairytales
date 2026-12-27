@@ -174,11 +174,9 @@ public class ShrineCoreBlockEntity extends BlockEntity {
             rod |= s.is(Blocks.LIGHTNING_ROD);
             soul |= s.is(Blocks.SOUL_CAMPFIRE) || s.is(Blocks.SOUL_LANTERN) || s.is(Blocks.SOUL_TORCH) || s.is(Blocks.SOUL_WALL_TORCH) || s.is(Blocks.SOUL_FIRE);
         }
-        BlockPos above = worldPosition.above(2);
-        boolean snowing = level.isRaining() && level.canSeeSky(above)
-                && level.getBiome(above).value().getPrecipitationAt(above) == net.minecraft.world.level.biome.Biome.Precipitation.SNOW;
-        return new ShrineRules.Conditions(level.isThundering(), rod, level.dimension() == Level.NETHER, snowing,
-                java.time.LocalDate.now().getMonth() == java.time.Month.DECEMBER, level.isNight(), soul);
+        return new ShrineRules.Conditions(level.isThundering(), rod, level.dimension() == Level.NETHER,
+                java.time.LocalDate.now().getMonth() == java.time.Month.DECEMBER, com.aof.mysticalbees.compat.Seasons.spring(level),
+                level.isNight(), soul);
     }
 
     // ---------------------------------------------------------------- the ritual

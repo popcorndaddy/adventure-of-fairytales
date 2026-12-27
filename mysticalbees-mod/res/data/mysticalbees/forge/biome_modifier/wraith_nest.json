@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#mysticalbees:has_wraith_nest",
+  "features": "mysticalbees:wraith_nest",
+  "step": "underground_decoration"
+}

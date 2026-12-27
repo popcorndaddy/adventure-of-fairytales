@@ -40,6 +40,22 @@
     {
       "id": "mysticalbees:thunder_nest",
       "required": false
+    },
+    {
+      "id": "mysticalbees:ember_nest",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:frost_nest",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:grove_nest",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:wraith_nest",
+      "required": false
     }
   ]
 }

@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#mysticalbees:has_ember_nest",
+  "features": "mysticalbees:ember_nest",
+  "step": "underground_decoration"
+}
