@@ -141,3 +141,16 @@ the walk-through is planned.
 - So: Fire, Ice and Lightning Drake Bees give dragon essence only; found wild only where stage 5 dragons live (you fight one
   to get them) and also made in a ritual; dragon plant seeds need a dragon item; Productive Bees model with small horns
   allowed for these three. More Ice and Fire uses in every direction: stop 10.
+
+## Stop 6: Ancient Bee, Heirloom Seeds, Field Notes, easter eggs
+- Colten: "1) yes to both. 2) they could be used to create the ritual structure, maybe the pillar blocks or something could be
+  made through them since they are ancient and such, feels fitting. 3) im not even sure what this does, is this a new mystical
+  agg seed? if so, maybe we should go a different route with this, maybe a different item entirely. 4) the field notes are
+  cool, they add some story and stuff, and i like that they are just hints, even though the mystical bees book will tell you
+  how to do it for real, maybe they can do something else or a little more. maybe you can trade them with villagers for some
+  bee items, or wandering traders since they have no use at all it would give them more purpose. 5) i like this idea, the
+  easter eggs are cool!"
+- So: Ancient Amber is an extra find (not a replacement) and also turns up in Alex's Caves' Primordial Caves. The Ancient
+  Bee's produce builds the ritual shrine. Heirloom Seeds to be replaced (asked). Field Notes rewritten as hints and traded
+  to villagers or the wandering trader for bee items (asked which). Easter eggs approved: Green Knight (Grove), Banshee
+  (Wraith), Elder Wyrm (each Drake Bee).
