@@ -8,12 +8,12 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 
 import java.util.UUID;
 
-/** Shared weapon numbers and attribute helpers. Damage values are provisional until the owner's PC comparison. */
+/** Shared weapon numbers and attribute helpers. Base damage set by the owner, 26 Dec: 50 to 85 before abilities, enchantments and other stats. */
 public final class SetWeapons {
-    public static final float HAMMER_DAMAGE = 20, HAMMER_SPEED = 0.9f;
-    public static final float SCYTHE_DAMAGE = 16, SCYTHE_SPEED = 1.1f;
-    public static final float SPEAR_DAMAGE = 14, SPEAR_SPEED = 1.1f, SPEAR_THROWN_DAMAGE = 16;
-    public static final float STAFF_DAMAGE = 7, STAFF_SPEED = 1.0f;
+    public static final float HAMMER_DAMAGE = 85, HAMMER_SPEED = 0.9f;
+    public static final float SCYTHE_DAMAGE = 72, SCYTHE_SPEED = 1.1f;
+    public static final float SPEAR_DAMAGE = 62, SPEAR_SPEED = 1.1f, SPEAR_THROWN_DAMAGE = 68;
+    public static final float STAFF_DAMAGE = 50, STAFF_SPEED = 1.0f;
 
     /** The weapons' tool tier: Awakened Supremium's uses and mining, enchantability 30. Damage comes from the numbers above. */
     public static final net.minecraft.world.item.Tier TOOL = new net.minecraft.world.item.Tier() {

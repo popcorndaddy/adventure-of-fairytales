@@ -865,7 +865,7 @@ entry("reference", "numbers", "All the Numbers", "minecraft:clock", 0, [
     text("$(li)Garden Post reach: 3 blocks (7x7), 1 up or down$(li)Wreath: 25%$(li)Bloom Bundle: 1.5x$(li)Essence Charm: 5% per tier"
          "$(li)Crossing: 5% a visit, 1 block gap, 1 min$(li)Hybrid Pollen: 15% drop, 5x crossing", "Garden Posts and Crossing"),
     text("$(li)Chain lightning: 10 a mob, 4 blocks between hops$(li)Hammer slam: 16 within 5 blocks$(li)Staff: 15 a mob"
-         "$(li)Hammer 20 damage, scythe 16, spear 14 (16 thrown)$(li)Soul wisp: 4, ghost bee sting: 5", "Sets"),
+         "$(li)Hammer 85 damage, scythe 72, spear 62 (68 thrown), staffs 50$(li)Soul wisp: 4, ghost bee sting: 5", "Sets"),
     text("$(li)Tending reach: 6 blocks each side, 4 down, 2 up$(li)Nest: 2 or 3 bees, room for 3$(li)Nests: 1 try per 12 chunks$(li)New bee in an emptied nest: 20 min (24000 ticks)"
          "$(li)Wild Pollen from a Meadow Comb: 25%", "Meadow Bee"),
     text("$(li)Bloom, Gale and Rime nests: 1 try per 16, 12 and 12 chunks$(li)Glow nests: 1 try per 8 chunks$(li)Thunder Bee from "

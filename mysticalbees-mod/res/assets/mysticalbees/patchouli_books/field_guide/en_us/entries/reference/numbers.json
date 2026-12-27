@@ -21,7 +21,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)Chain lightning: 10 a mob, 4 blocks between hops$(li)Hammer slam: 16 within 5 blocks$(li)Staff: 15 a mob$(li)Hammer 20 damage, scythe 16, spear 14 (16 thrown)$(li)Soul wisp: 4, ghost bee sting: 5",
+   "text": "$(li)Chain lightning: 10 a mob, 4 blocks between hops$(li)Hammer slam: 16 within 5 blocks$(li)Staff: 15 a mob$(li)Hammer 85 damage, scythe 72, spear 62 (68 thrown), staffs 50$(li)Soul wisp: 4, ghost bee sting: 5",
    "title": "Sets"
   },
   {

@@ -933,7 +933,7 @@
 			#Range: 1 ~ 999999
 			DAYS_TILL_LIFESTEALER = 10
 			#Whether Lifestealer can spawn
-			LIFESTEALER_SPAWNING_ENABLED = true
+			LIFESTEALER_SPAWNING_ENABLED = false
 			#Born in Chaos default: 100
 			#-1 keeps Born in Chaos's value
 			#Range: -1.0 ~ 1000000.0
@@ -1319,11 +1319,11 @@
 			#Born in Chaos default: 70
 			#-1 keeps Born in Chaos's value
 			#Range: -1.0 ~ 1000000.0
-			MAX_HEALTH = 20.0
+			MAX_HEALTH = 40.0
 			#Born in Chaos default: 4
 			#-1 keeps Born in Chaos's value
 			#Range: -1.0 ~ 1000000.0
-			ARMOR = 2.5
+			ARMOR = 3.0
 			#Born in Chaos default: 0
 			#-1 keeps Born in Chaos's value
 			#Range: -1.0 ~ 1000000.0
@@ -1331,7 +1331,7 @@
 			#Born in Chaos default: 7
 			#-1 keeps Born in Chaos's value
 			#Range: -1.0 ~ 1000000.0
-			ATTACK_DAMAGE = 4
+			ATTACK_DAMAGE = 5.5
 			#Born in Chaos default: 1.7
 			#-1 keeps Born in Chaos's value
 			#Range: -1.0 ~ 1000000.0
@@ -1343,7 +1343,7 @@
 			#Born in Chaos default: 0.28
 			#-1 keeps Born in Chaos's value
 			#Range: -1.0 ~ 1000000.0
-			MOVEMENT_SPEED = 0.22
+			MOVEMENT_SPEED = 0.253
 			#Born in Chaos default: 80
 			#-1 keeps Born in Chaos's value
 			#Range: -1.0 ~ 1000000.0
@@ -1648,7 +1648,7 @@
 			#Born in Chaos default: 0.6
 			#-1 keeps Born in Chaos's value
 			#Range: -1.0 ~ 1000000.0
-			FLYING_SPEED = -1.0
+			FLYING_SPEED = 0.3
 
 		#Applies to: born_in_chaos_v1:seared_spirit, born_in_chaos_v1:seared_spirit_not_despawn
 		[Weapons.Mobs."Seared Spirit"]
