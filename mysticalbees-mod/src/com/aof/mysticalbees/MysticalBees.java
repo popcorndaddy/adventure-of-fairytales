@@ -199,7 +199,6 @@ public class MysticalBees {
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.species.HiveSurvey.class);   // 1.4.0 test worlds: Frost to Rime
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.GardenEvents.class);
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.CharmEvents.class);   // batch 1: farming charms
-        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.ancient.HeirloomEvents.class);   // phase 6: Heirloom Seeds
         MinecraftForge.EVENT_BUS.addListener(com.aof.mysticalbees.ancient.FieldNotes::wanderer);   // phase 6: Field Notes from the trader
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.GardenFx.class);
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.sets.SetMagic.class);

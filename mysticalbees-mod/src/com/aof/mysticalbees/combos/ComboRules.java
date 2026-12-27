@@ -19,9 +19,9 @@ import java.util.List;
  *     chance to strike one of those crops and leave Charged Pollen. Charged Pollen used on a Mystical Agriculture
  *     Growth Accelerator makes it work twice as fast for one in-game day.</li>
  * <li><b>Moonlit graveyard:</b> a Grave or Moon Bee whose hive has the other kind's hive within 8 brings back Ghost
- *     Comb on full-moon nights. Ectoplasm (from Ghost Comb) adds a soul to a Soul Jar that already holds souls.</li>
+ *     Comb at night, more often on full-moon nights (rework batch 3). Ectoplasm (from Ghost Comb) adds a soul to a Soul Jar that already holds souls.</li>
  * <li><b>Silent grove:</b> an Echo or Moon Bee whose hive has the other kind's hive within 8 and no other hive within 8
- *     brings back Hush Comb.</li>
+ *     brings back Hush Comb. Other hives may sit within 8 if they are muffled with wool or carpet (rework batch 3).</li>
  * </ul>
  */
 public final class ComboRules {
@@ -101,14 +101,16 @@ public final class ComboRules {
     }
 
     // ---------------------------------------------------------------- moonlit graveyard and Ectoplasm
-    /** The chance a moonlit graveyard trip brings back Ghost Comb. */
-    public static final double GHOST_CHANCE = 0.25;
+    /** The chance a moonlit graveyard trip brings back Ghost Comb: on a full moon, and on any other night. */
+    public static final double GHOST_CHANCE = 0.25, GHOST_CHANCE_DARK = 0.08;
+
+    public static double ghostChance(int moonPhase) { return moonPhase == 0 ? GHOST_CHANCE : GHOST_CHANCE_DARK; }
     /** Souls one Ectoplasm adds to a Soul Jar. */
     public static final double ECTOPLASM_SOULS = 1;
 
-    /** Minecraft's moon phase 0 is the full moon. */
+    /** Any night (the moon phase only changes the chance, ghostChance). */
     public static boolean ghostComb(String species, List<Relations.Neighbour> hives, int moonPhase, boolean night) {
-        if (moonPhase != 0 || !night) return false;
+        if (!night) return false;
         String partner = species.equals("grave_bee") ? "moon_bee" : species.equals("moon_bee") ? "grave_bee" : null;
         if (partner == null) return false;
         for (Relations.Neighbour n : hives) if (n.distance() <= Relations.CROWD_RANGE && n.species().contains(partner)) return true;
@@ -128,13 +130,14 @@ public final class ComboRules {
     /** The chance a silent grove trip brings back Hush Comb. */
     public static final double HUSH_CHANCE = 0.2;
 
-    /** Exactly one other hive within 8, and it is the partner's (Echo with Moon). */
+    /** Exactly one other unmuffled hive within 8, and it is the partner's (Echo with Moon). */
     public static boolean hushComb(String species, List<Relations.Neighbour> hives) {
         String partner = species.equals("echo_bee") ? "moon_bee" : species.equals("moon_bee") ? "echo_bee" : null;
         if (partner == null) return false;
         Relations.Neighbour only = null;
         for (Relations.Neighbour n : hives) {
             if (n.distance() > Relations.CROWD_RANGE) continue;
+            if (n.muffled() && !n.species().contains(partner)) continue;   // a muffled hive keeps the grove silent
             if (only != null) return false;
             only = n;
         }

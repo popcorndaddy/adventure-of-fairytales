@@ -37,9 +37,10 @@ public class ComboRulesTest {
                 ComboRules.acceleratorReach("mysticalagriculture:inferium_growth_accelerator") == 12
                         && ComboRules.acceleratorReach("mysticalagriculture:supremium_growth_accelerator") == 60
                         && ComboRules.acceleratorReach("minecraft:stone") == 0);
-        check("ghost comb only under a full moon at night with grave and moon hives within 8",
+        check("ghost comb any night with grave and moon hives within 8, more often on a full moon",
                 ComboRules.ghostComb("grave_bee", List.of(n("moon_bee", 8)), 0, true) && ComboRules.ghostComb("moon_bee", List.of(n("grave_bee", 2)), 0, true)
-                        && !ComboRules.ghostComb("grave_bee", List.of(n("moon_bee", 8)), 1, true)
+                        && ComboRules.ghostComb("grave_bee", List.of(n("moon_bee", 8)), 1, true)
+                        && ComboRules.ghostChance(0) > ComboRules.ghostChance(4)
                         && !ComboRules.ghostComb("grave_bee", List.of(n("moon_bee", 8)), 0, false)
                         && !ComboRules.ghostComb("grave_bee", List.of(n("moon_bee", 9)), 0, true)
                         && !ComboRules.ghostComb("meadow_bee", List.of(n("moon_bee", 2)), 0, true));
@@ -48,6 +49,9 @@ public class ComboRulesTest {
                         && !ComboRules.hushComb("echo_bee", List.of(n("moon_bee", 6), n("meadow_bee", 7)))
                         && !ComboRules.hushComb("echo_bee", List.of(n("meadow_bee", 6))) && !ComboRules.hushComb("echo_bee", List.of())
                         && !ComboRules.hushComb("grave_bee", List.of(n("moon_bee", 6))));
+        check("a muffled hive keeps the grove silent",
+                ComboRules.hushComb("echo_bee", List.of(n("moon_bee", 6), new Neighbour(Set.of("meadow_bee"), 4, false, true)))
+                        && !ComboRules.hushComb("echo_bee", List.of(n("moon_bee", 6), n("meadow_bee", 4))));
         check("ectoplasm adds one soul and never past the jar's cap, and nothing to an empty jar",
                 ComboRules.ectoplasmAdds(true, 2, 6) == 1 && ComboRules.ectoplasmAdds(true, 5.5, 6) == 0.5
                         && ComboRules.ectoplasmAdds(true, 6, 6) == 0 && ComboRules.ectoplasmAdds(false, 0, 6) == 0);

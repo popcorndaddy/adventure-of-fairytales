@@ -68,12 +68,25 @@ public final class HiveSurvey {
             boolean potBetween = false;
             for (BlockPos pot : pots)
                 if (pot.distSqr(other) <= (double) Relations.POT_RANGE * Relations.POT_RANGE) { potBetween = true; break; }
-            near.add(new Relations.Neighbour(e.getValue(), d, potBetween));
+            near.add(new Relations.Neighbour(e.getValue(), d, potBetween, muffled(level, other)));
             if (d <= Relations.GOOD_RANGE && e.getValue().contains("thunder_bee")) thunder = true;
         }
         return new Look(near, blockNear(level, hive, Relations.MOONPETAL_RANGE, SpeciesItems.MOONPETAL.get()),
                 JobRules.night(level.getDayTime()) && HiveMarks.moonHiveWithin(level, hive, JobRules.MOON_CALM_RANGE),
                 thunder, calmUpgrade(level, hive) || com.aof.mysticalbees.still.TonicMarks.calm(level, hive), now);
+    }
+
+    /** A hive muffled with wool or carpet against any side but its front (the side bees fly out of). */
+    public static boolean muffled(ServerLevel level, BlockPos hive) {
+        var state = level.getBlockState(hive);
+        net.minecraft.core.Direction front = state.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)
+                ? state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING) : null;
+        for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values()) {
+            if (d == front) continue;
+            var s = level.getBlockState(hive.relative(d));
+            if (s.is(net.minecraft.tags.BlockTags.WOOL) || s.is(net.minecraft.tags.BlockTags.WOOL_CARPETS)) return true;
+        }
+        return false;
     }
 
     /**

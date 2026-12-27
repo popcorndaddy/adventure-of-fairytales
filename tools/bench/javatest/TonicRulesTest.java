@@ -11,7 +11,7 @@ public class TonicRulesTest {
         check(TonicRules.byEssence("mysticalbees:moon_pollen") == Tonic.CALM, "Moon Pollen brews Calm");
         check(TonicRules.byEssence("mysticalbees:storm_essence") == Tonic.STORM && TonicRules.byEssence("mysticalbees:ember_essence") == Tonic.EMBER
                 && TonicRules.byEssence("mysticalbees:frost_essence") == Tonic.FROST && TonicRules.byEssence("mysticalagriculture:mossbloom_essence") == Tonic.VERDANT
-                && TonicRules.byEssence("mysticalbees:echo_pollen") == Tonic.ECHO && TonicRules.byEssence("mysticalbees:ancient_nectar") == Tonic.ANCIENT
+                && TonicRules.byEssence("mysticalbees:echo_pollen") == Tonic.ECHO && TonicRules.byEssence("mysticalbees:ancient_wax") == Tonic.ANCIENT
                 && TonicRules.byEssence("irons_spellbooks:arcane_essence") == Tonic.MANA, "every essence maps to its tonic");
         check(TonicRules.byEssence("minecraft:dirt") == null, "anything else brews nothing");
         // brewing: a honey bottle and an essence make three tonics in about 20 seconds

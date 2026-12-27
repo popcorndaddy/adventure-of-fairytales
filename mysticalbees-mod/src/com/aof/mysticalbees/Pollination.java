@@ -191,7 +191,6 @@ public final class Pollination {
         var charms = PostIndex.charmsReaching(level, pos);
         if (Charms.has(charms, Charms.Kind.GREATER_BLOOM)) duration = Math.round(duration * MBConfig.GREATER_BLOOM_MULTIPLIER.get());
         else if (Charms.has(charms, Charms.Kind.BLOOM)) duration = Math.round(duration * MBConfig.BLOOM_MULTIPLIER.get());
-        duration = GardenRules.heirloomDuration(duration, garden.heirloom(pos));   // Heirloom crops (phase 6)
         duration = GardenRules.mistedDuration(duration, garden.misted(pos, now));   // a working Mister (owner, 27 Dec)
         GardenRules.Plot p = garden.visit(pos, add, now, duration);
         if (!was && p.thriving(now)) level.sendParticles(MysticalBees.THRIVE_GLINT.get(), x, y, z, 8, 0.3, 0.25, 0.3, 0.0);

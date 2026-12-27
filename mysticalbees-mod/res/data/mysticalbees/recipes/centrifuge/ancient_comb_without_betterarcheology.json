@@ -13,9 +13,10 @@
     },
     {
       "item": {
-        "item": "mysticalbees:ancient_nectar"
+        "item": "mysticalbees:ancient_wax"
       },
-      "chance": 10
+      "min": 1,
+      "max": 1
     },
     {
       "item": {
@@ -34,36 +35,6 @@
         "item": "minecraft:pitcher_pod"
       },
       "chance": 8
-    },
-    {
-      "item": {
-        "item": "minecraft:wayfinder_armor_trim_smithing_template"
-      },
-      "chance": 1
-    },
-    {
-      "item": {
-        "item": "minecraft:raiser_armor_trim_smithing_template"
-      },
-      "chance": 1
-    },
-    {
-      "item": {
-        "item": "minecraft:shaper_armor_trim_smithing_template"
-      },
-      "chance": 1
-    },
-    {
-      "item": {
-        "item": "minecraft:host_armor_trim_smithing_template"
-      },
-      "chance": 1
-    },
-    {
-      "item": {
-        "item": "minecraft:sniffer_egg"
-      },
-      "chance": 1
     },
     {
       "item": {

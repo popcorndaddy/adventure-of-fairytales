@@ -26,7 +26,7 @@ public abstract class InferiumCropBlockMixin {
             if (origin == null || level == null) return;
             BlockPos pos = BlockPos.containing(origin);
             List<ItemStack> drops = Pollination.harvest(level, pos, state, cir.getReturnValue());
-            cir.setReturnValue(com.aof.mysticalbees.ancient.HeirloomLoot.keep(level, pos, state, drops));   // MA builds its drops in code, so the loot modifier never sees them
+            cir.setReturnValue(drops);   // MA builds its drops in code, so no loot modifier sees them
         } catch (Throwable t) {
             com.aof.mysticalbees.MysticalBees.LOG.error("Pollination harvest failed", t);
         }

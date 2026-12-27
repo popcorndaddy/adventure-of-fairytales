@@ -14,7 +14,7 @@ public final class TonicRules {
         FROST("frost", "mysticalbees:frost_essence", 0x9FE3F5, false, 180),
         VERDANT("verdant", "mysticalagriculture:mossbloom_essence", 0x5DA132, false, 60),
         ECHO("echo", "mysticalbees:echo_pollen", 0x2A6F78, false, 180),
-        ANCIENT("ancient", "mysticalbees:ancient_nectar", 0xD9A441, false, 300),
+        ANCIENT("ancient", "mysticalbees:ancient_wax", 0xD9A441, false, 300),
         MANA("mana", "irons_spellbooks:arcane_essence", 0x8F6BFF, false, 0);
 
         public final String id, essence;

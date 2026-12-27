@@ -34,18 +34,6 @@ public final class GardenRules {
         return distinctKinds >= kindsNeeded ? Math.round(base * multiplier) : base;
     }
 
-    /** Heirloom Seeds (phase 6, owner 23 Dec): an Heirloom crop's Thriving lasts this many times as long. */
-    public static final int HEIRLOOM_MULTIPLIER = 2;
-
-    public static long heirloomDuration(long duration, boolean heirloom) {
-        return heirloom ? duration * HEIRLOOM_MULTIPLIER : duration;
-    }
-
-    /** A crop planted from an Heirloom Seed starts Thriving for twice the base time; after that it needs bees like any crop. */
-    public static Plot plantedHeirloom(long now, long base, int points) {
-        return new Plot(points, now + heirloomDuration(base, true), now);
-    }
-
     /** The Mister (owner, 27 Dec): Thriving lasts this many times as long in its patch... */
     public static final int MISTER_MULTIPLIER = 2;
     /** ...and a Thriving crop there gets this extra chance of one more stage each time it grows. */

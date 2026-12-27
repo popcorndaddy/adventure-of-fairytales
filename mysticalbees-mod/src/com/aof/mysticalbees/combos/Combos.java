@@ -34,7 +34,7 @@ public final class Combos {
         if (ComboRules.steamGarden(species, hives) && (alwaysForTest || rand.nextDouble() < ComboRules.MIST_CHANCE))
             out.add(new ItemStack(SpeciesItems.MIST_POLLEN.get()));
         if (ComboRules.ghostComb(species, hives, level.getMoonPhase(), JobRules.night(level.getDayTime()))
-                && (alwaysForTest || rand.nextDouble() < ComboRules.GHOST_CHANCE))
+                && (alwaysForTest || rand.nextDouble() < ComboRules.ghostChance(level.getMoonPhase())))
             out.add(new ItemStack(SpeciesItems.GHOST_COMB.get()));
         if (ComboRules.hushComb(species, hives) && (alwaysForTest || rand.nextDouble() < ComboRules.HUSH_CHANCE))
             out.add(new ItemStack(SpeciesItems.HUSH_COMB.get()));
