@@ -293,3 +293,5 @@ the walk-through is planned.
 - So: Waxworm bait (Tide and Aquaculture) and dishes 1-7 and 10 approved. Ancient Honey Bread gives Farmer's Delight
   Nourishment. Echo Pollen Porridge is cooked in the pot with a bowl and needs a new effect (proposed: immune to the Darkness
   effect for a while).
+- Approved ("yes"): Muffling Charm keeps the silence; Echo tonic = Night Vision plus a short ping that outlines nearby caves
+  and tunnels through walls; Echo Pollen Porridge stops the Darkness effect for a while.
