@@ -17,7 +17,7 @@ public final class ClientConfig {
     public static final ForgeConfigSpec.EnumValue<Detail> DETAIL;
     public static final ForgeConfigSpec.IntValue EFFECT_DISTANCE;
     public static final ForgeConfigSpec.BooleanValue ANVIL_SPARKS, ANVIL_BEAT_TICK, COMPASS_HUM;
-    public static final ForgeConfigSpec.DoubleValue COMPASS_HUM_VOLUME;
+    public static final ForgeConfigSpec.DoubleValue COMPASS_HUM_VOLUME, CORE_SCREEN_SIZE;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -31,6 +31,9 @@ public final class ClientConfig {
         ANVIL_BEAT_TICK = b.comment("A soft tick on each beat while metal lies on the Artificer's Anvil.").define("anvilBeatTick", true);
         COMPASS_HUM = b.comment("The Resonance Compass hums faster as you near a pocket.").define("compassHum", true);
         COMPASS_HUM_VOLUME = b.comment("How loud the compass hums.").defineInRange("compassHumVolume", 0.35, 0.0, 1.0);
+        CORE_SCREEN_SIZE = b.comment("How large the Rune Core's screen is drawn, as a share of the most that fits on your screen.",
+                        "1.0 fills as much as it can; the default draws it a little smaller.")
+                .defineInRange("coreScreenSize", 0.82, 0.4, 1.0);
         SPEC = b.build();
     }
 

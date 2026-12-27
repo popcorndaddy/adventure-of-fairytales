@@ -87,7 +87,7 @@ public class SortingStationRenderer implements BlockEntityRenderer<SortingStatio
         orb(ps, solid, 16, oy, 8, tex, ORB_T, LightTexture.pack(Math.max(blockLight, 10), sky), 0);
 
         // rune light
-        VertexConsumer lit = buf.getBuffer(RenderType.translucent());
+        VertexConsumer lit = buf.getBuffer(Looks.GLOW);
         int full = LightTexture.FULL_BRIGHT;
         orb(ps, lit, 16, oy, 8, glow, ORB_T, full, a(orb));
         orb(ps, lit, 5.5f, 18, 8, glow, ORB_L, full, a(sideOrb[0]));
@@ -158,7 +158,7 @@ public class SortingStationRenderer implements BlockEntityRenderer<SortingStatio
     }
     private static void spark(PoseStack ps, MultiBufferSource buf, TextureAtlasSprite s, double x, double y, double z, double size) {
         if (size <= .05) return;
-        VertexConsumer vc = buf.getBuffer(RenderType.translucent());
+        VertexConsumer vc = buf.getBuffer(Looks.GLOW);
         ps.pushPose(); ps.translate(x, y, z); ps.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
         float k = (float) size; Matrix4f m = ps.last().pose(); Matrix3f n = ps.last().normal();
         float[][] c = {{-k, k}, {-k, -k}, {k, -k}, {k, k}}; float[] us = {s.getU0(), s.getU0(), s.getU1(), s.getU1()}, vs = {s.getV0(), s.getV1(), s.getV1(), s.getV0()};

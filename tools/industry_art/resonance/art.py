@@ -15,22 +15,36 @@ PAL = {  # resonant slate: cool, layered
     'p': '2A2D3A', 'q': '3A3F52', 'r': '4D5468', 's': '626A80', 't': '7B8399', 'u': '979FB2'}
 # As the Extractor draws a crystal down it dims (each tone a step darker), and once it is empty it goes dark for good
 # (owner, 22 Dec: a geode only gives so much; drained geodes stay dead). It fades in six steps, not two (owner, 25 Dec: "the
-# crystals should slowly fade the less resonance it has in it, right now it's on or off"): full to dim over steps 1-3, dim to dark
-# over 4-6, each pixel's colour mixed between the two hand-placed recolours.
+# crystals should slowly fade the less resonance it has in it, right now it's on or off"), each step the same drop in brightness.
 DIM = dict(zip('ghijklmn', 'gghhijjk'))
 DARK = dict(zip('ghijklmn', 'abpqrstu'))
 FADE = 6
 def recolour(rows, m): return [''.join(m.get(c, c) for c in r) for r in rows]
 def faded(rows, k):
-    """Step k of FADE: 0 full, FADE//2 the dim recolour, FADE the dark one; steps between mix the colours either side."""
-    half = FADE // 2
-    a, b, t = (rows, recolour(rows, DIM), k / half) if k <= half else (recolour(rows, DIM), recolour(rows, DARK), (k - half) / half)
-    ia, ib = grid_img(a), grid_img(b); out = Image.new('RGBA', ia.size)
-    for y in range(ia.size[1]):
-        for x in range(ia.size[0]):
-            p, q = ia.getpixel((x, y)), ib.getpixel((x, y))
-            out.putpixel((x, y), tuple(round(p[i] + (q[i] - p[i]) * t) for i in range(4)))
-    return out
+    """Step k of FADE: 0 full, FADE the dark recolour. The colours travel full, dim, dark (each pixel mixed between the
+    hand-placed recolours), paced so the crystal's brightness drops by the same amount every step. Mixing evenly in time made
+    it go dim in three steps and then hardly change (owner, 26 Dec: still "on or off")."""
+    full, dim, dark = grid_img(rows), grid_img(recolour(rows, DIM)), grid_img(recolour(rows, DARK))
+    def mix(u):   # u 0..2 along full -> dim -> dark
+        a, b, t = (full, dim, u) if u <= 1 else (dim, dark, u - 1)
+        out = Image.new('RGBA', a.size)
+        for y in range(a.size[1]):
+            for x in range(a.size[0]):
+                p, q = a.getpixel((x, y)), b.getpixel((x, y))
+                out.putpixel((x, y), tuple(round(p[i] + (q[i] - p[i]) * t) for i in range(4)))
+        return out
+    def lum(im):
+        px = [p for p in im.getdata() if p[3] > 0]
+        return sum(0.3 * p[0] + 0.59 * p[1] + 0.11 * p[2] for p in px) / max(1, len(px))
+    if k <= 0: return full
+    if k >= FADE: return dark
+    want = lum(full) + (lum(dark) - lum(full)) * k / FADE
+    lo, hi = 0.0, 2.0
+    for _ in range(30):   # brightness falls steadily along the path, so halve the interval down to the wanted step
+        mid = (lo + hi) / 2
+        if lum(mix(mid)) > want: lo = mid
+        else: hi = mid
+    return mix((lo + hi) / 2)
 def drain_suffix(k): return '' if k == 0 else '_dark' if k == FADE else f'_drain{k}'
 
 SLATE = ["cdddcccddcddcccd", "eddeedddeeddedde", "dddddcddddcdddcd", "ccdcccdccccdcccc", "bbcbbbbbcbbbbcbb", "deeeddeedeeedded",
@@ -109,8 +123,6 @@ def models(M):
         for k in range(1, FADE + 1):                                            # each fade step: the same planes, its own colours
             tk = t + drain_suffix(k)
             json.dump({"parent": t, "textures": {"particle": tk, "c": tk}}, open(f"{M}/{n}{drain_suffix(k)}.json", "w"))
-        for k in ('dim', 'dark'):          # drawn down by an Extractor: the same planes, dimmer pictures
-            json.dump({"parent": f"aof_industry:block/{n}", "textures": {"particle": f"{t}_{k}", "c": f"{t}_{k}"}}, open(f"{M}/{n}_{k}.json", "w"))
     t = "aof_industry:block/echo_bloom"; F = lambda uv: {k: {"uv": uv, "texture": "#e"} for k in ("north", "south", "east", "west")}
     def el(lo, hi, side_uv, rot, top_uv=(10, 0, 14, 4)):
         f = F(list(side_uv)); f["up"] = {"uv": list(top_uv), "texture": "#e"}; f["down"] = {"uv": [0, 15, 4, 16], "texture": "#e"}

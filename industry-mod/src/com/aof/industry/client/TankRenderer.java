@@ -30,7 +30,7 @@ public class TankRenderer implements BlockEntityRenderer<TankBlockEntity> {
             int tint = ext.getTintColor(f), glow = f.getFluid().getFluidType().getLightLevel(f);
             int lit = glow > 0 ? LightTexture.pack(Math.max(glow, LightTexture.block(light)), LightTexture.sky(light)) : light;
             float fill = Math.min(1f, (float) f.getAmount() / be.tank().getCapacity()), y0 = 1.5f / 16, y1 = y0 + (14.5f / 16 - y0) * Math.max(.02f, fill);
-            VertexConsumer vc = buf.getBuffer(RenderType.translucent());
+            VertexConsumer vc = buf.getBuffer(Looks.SEE_THROUGH);
             box(vc, ps, s, lo, y0, lo, hi, y1, hi, tint, lit);
         }
         if (be.wisdom()) RuneRenderers.halo(ps, buf, .5, 1.02, .5, .35f, 70);

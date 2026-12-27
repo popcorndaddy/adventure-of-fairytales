@@ -27,10 +27,9 @@ import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 import java.util.List;
-import java.util.OptionalDouble;
 
 /**
- * What the Inspector's Spectacles show while worn (walkthrough, 23 Dec): the Resonance crystals around you glowing through stone, each
+ * What the Inspector's Spectacles show while worn (walkthrough, 23 Dec): the Resonance crystals around you outlined through any block, each
  * with how much it holds (Budding Resonance in green); a faint violet outline on every storage block an Assembler near you reaches
  * (gold on the Assembler and the machines it uses); and small arrows over belts showing which way items go. Fades in and out.
  */
@@ -53,46 +52,39 @@ public final class SpectaclesOverlay {
         if (!on) { storage = List.of(); machines = List.of(); crystals = List.of(); }
     }
 
+    // owner, 26 Dec: "they don't work through stone ... fully broken". With a shader pack (Oculus, Complementary) lines drawn into the
+    // world, even with no depth test, end up under the shader's own passes and don't show. So the sight is worked out in the world
+    // each frame and drawn on the screen, over everything, the way a name tag over a far player is.
+    private record Seg(Vec3 a, Vec3 b, int rgb, float alpha) {}
+    private record Label(Vec3 at, Component text, int rgb, float alpha) {}
+    private static final List<Seg> segs = new java.util.ArrayList<>();
+    private static final List<Label> labels = new java.util.ArrayList<>();
+    private static final Matrix4f proj = new Matrix4f(), view = new Matrix4f();
+    private static Vec3 eye = Vec3.ZERO;
+
     public static void render(RenderLevelStageEvent e) {
-        // owner, 25 Dec: they must show through any block. Drawn last (after the weather), so nothing drawn later covers them: with
-        // Fabulous graphics or a shader pack the translucent pass is merged with depth, which hid them behind some blocks
-        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_WEATHER) return;
+        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL) return;
+        segs.clear(); labels.clear();
         float alpha = shownPrev + (shown - shownPrev) * e.getPartialTick();
         Minecraft mc = Minecraft.getInstance();
         if (alpha <= 0 || mc.level == null || mc.player == null) return;
-        Vec3 cam = e.getCamera().getPosition();
-        PoseStack ps = e.getPoseStack();
-        ps.pushPose();
-        ps.translate(-cam.x, -cam.y, -cam.z);
-        Matrix4f m = ps.last().pose(); Matrix3f n = ps.last().normal();
-        MultiBufferSource.BufferSource buf = mc.renderBuffers().bufferSource();
+        proj.set(e.getProjectionMatrix()); view.set(e.getPoseStack().last().pose()); eye = e.getCamera().getPosition();
 
         // what the Assemblers reach, through walls; breathing slowly so it reads as a sight, not a selection box
         float breathe = 0.55f + 0.15f * (float) Math.sin((mc.level.getGameTime() + e.getPartialTick()) * 0.08);
-        VertexConsumer xray = buf.getBuffer(Xray.LINES);
-        for (BlockPos p : storage) box(xray, m, n, p, 0.03, VIOLET, alpha * breathe);
-        for (BlockPos p : machines) box(xray, m, n, p, 0.05, GOLD, alpha * breathe);
-        // the crystals: a small outline round each, brighter the more it holds
-        for (var c : crystals) box(xray, m, n, c.pos(), -0.25, c.budding() ? BUDDING : c.holds() > 0 ? CRYSTAL : DARK, alpha * (0.6f + 0.4f * breathe));
-        buf.endBatch(Xray.LINES);
-        // and what each holds, written over it, through walls (the nearest 24)
-        var font = mc.font; int shownLabels = 0;
+        for (BlockPos p : storage) box(p, 0.03, VIOLET, alpha * breathe);
+        for (BlockPos p : machines) box(p, 0.05, GOLD, alpha * breathe);
+        // the crystals: a small outline round each, brighter the more it holds, and what each holds written over it (nearest 24)
+        int shownLabels = 0;
         for (var c : crystals) {
-            if (shownLabels++ >= 24) break;
+            int rgb = c.budding() ? BUDDING : c.holds() > 0 ? CRYSTAL : DARK;
+            box(c.pos(), -0.25, rgb, alpha * (0.6f + 0.4f * breathe));
+            if (shownLabels++ >= 24) continue;
             Component label = c.budding() ? Component.translatable("spectacles.aof_industry.budding")
                     : c.holds() > 0 ? Component.translatable("spectacles.aof_industry.holds", com.aof.industry.power.PowerReading.number(c.holds())) : Component.translatable("spectacles.aof_industry.drained");
-            ps.pushPose();
-            ps.translate(c.pos().getX() + .5, c.pos().getY() + 1.05, c.pos().getZ() + .5);
-            ps.mulPose(e.getCamera().rotation()); ps.scale(-0.02f, -0.02f, 0.02f);
-            int a = Math.round(220 * alpha);
-            font.drawInBatch(label, -font.width(label) / 2f, 0, (a << 24) | (c.budding() ? BUDDING : c.holds() > 0 ? 0xF0E6FF : DARK), false, ps.last().pose(), buf,
-                    net.minecraft.client.gui.Font.DisplayMode.SEE_THROUGH, 0, net.minecraft.client.renderer.LightTexture.FULL_BRIGHT);
-            ps.popPose();
+            labels.add(new Label(Vec3.atCenterOf(c.pos()).add(0, 0.6, 0), label, c.budding() ? BUDDING : c.holds() > 0 ? 0xF0E6FF : DARK, alpha * 0.86f));
         }
-        buf.endBatch();
-
         // which way items go, over belts close by
-        VertexConsumer vc = buf.getBuffer(RenderType.lines());
         BlockPos at = mc.player.blockPosition();
         for (int cx = (at.getX() >> 4) - 1; cx <= (at.getX() >> 4) + 1; cx++) for (int cz = (at.getZ() >> 4) - 1; cz <= (at.getZ() >> 4) + 1; cz++) {
             LevelChunk chunk = mc.level.getChunkSource().getChunk(cx, cz, false);
@@ -100,46 +92,71 @@ public final class SpectaclesOverlay {
             for (BlockEntity be : chunk.getBlockEntities().values()) {
                 BlockPos p = be.getBlockPos();
                 if (!p.closerThan(at, 12)) continue;
-                if (be instanceof ConveyorBlockEntity) arrow(vc, m, n, p, 0.45, be.getBlockState().getValue(ConveyorBlock.FACING), alpha);
+                if (be instanceof ConveyorBlockEntity) arrow(p, 0.45, be.getBlockState().getValue(ConveyorBlock.FACING), alpha);
             }
         }
-        ps.popPose();
-        buf.endBatch(RenderType.lines());
+    }
+
+    /** Draws the sight on the screen, after the world (and any shader pack) is done. */
+    public static void hud(net.minecraftforge.client.event.RenderGuiEvent.Post e) {
+        if (segs.isEmpty() && labels.isEmpty()) return;
+        GuiGraphics g = e.getGuiGraphics(); int w = g.guiWidth(), h = g.guiHeight();
+        Matrix4f m = g.pose().last().pose();
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend(); com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
+        com.mojang.blaze3d.systems.RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionColorShader);
+        var bb = com.mojang.blaze3d.vertex.Tesselator.getInstance().getBuilder();
+        bb.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+        float half = 0.6f;                                                            // lines 1.2 GUI pixels wide
+        for (Seg s : segs) {
+            org.joml.Vector4f a = toView(s.a()), b = toView(s.b());
+            if (a.z > -0.05f && b.z > -0.05f) continue;                               // behind you
+            if (a.z > -0.05f) a = cut(b, a); else if (b.z > -0.05f) b = cut(a, b);  // part behind you: cut it at your eye
+            float[] pa = screen(a, w, h), pb = screen(b, w, h);
+            float dx = pb[0] - pa[0], dy = pb[1] - pa[1], l = (float) Math.sqrt(dx * dx + dy * dy);
+            if (l < 0.01f) continue;
+            float nx = -dy / l * half, ny = dx / l * half;
+            int r = s.rgb() >> 16 & 255, gr = s.rgb() >> 8 & 255, bl = s.rgb() & 255, al = Math.round(Math.max(0, Math.min(1, s.alpha())) * 255);
+            bb.vertex(m, pa[0] + nx, pa[1] + ny, 0).color(r, gr, bl, al).endVertex();
+            bb.vertex(m, pa[0] - nx, pa[1] - ny, 0).color(r, gr, bl, al).endVertex();
+            bb.vertex(m, pb[0] - nx, pb[1] - ny, 0).color(r, gr, bl, al).endVertex();
+            bb.vertex(m, pb[0] + nx, pb[1] + ny, 0).color(r, gr, bl, al).endVertex();
+        }
+        com.mojang.blaze3d.vertex.BufferUploader.drawWithShader(bb.end());
+        var font = Minecraft.getInstance().font;
+        for (Label lb : labels) {
+            org.joml.Vector4f v = toView(lb.at());
+            if (v.z > -0.05f) continue;
+            float[] p = screen(v, w, h);
+            int a = Math.round(lb.alpha() * 255); if (a < 8) continue;
+            g.drawString(font, lb.text(), Math.round(p[0] - font.width(lb.text()) / 2f), Math.round(p[1] - 4), (a << 24) | lb.rgb(), true);
+        }
+        com.mojang.blaze3d.systems.RenderSystem.disableBlend();
+    }
+    private static org.joml.Vector4f toView(Vec3 p) { return view.transform(new org.joml.Vector4f((float) (p.x - eye.x), (float) (p.y - eye.y), (float) (p.z - eye.z), 1f)); }
+    /** The point on in-front→behind where it crosses just in front of your eye. */
+    private static org.joml.Vector4f cut(org.joml.Vector4f in, org.joml.Vector4f out) {
+        float t = (-0.05f - in.z) / (out.z - in.z);
+        return new org.joml.Vector4f(in.x + (out.x - in.x) * t, in.y + (out.y - in.y) * t, -0.05f, 1f);
+    }
+    private static float[] screen(org.joml.Vector4f v, int w, int h) {
+        org.joml.Vector4f c = proj.transform(new org.joml.Vector4f(v));
+        return new float[]{(c.x / c.w * 0.5f + 0.5f) * w, (0.5f - c.y / c.w * 0.5f) * h};
     }
 
     /** A chevron lying flat over the block, pointing where items go. */
-    private static void arrow(VertexConsumer vc, Matrix4f m, Matrix3f n, BlockPos p, double up, Direction d, float a) {
+    private static void arrow(BlockPos p, double up, Direction d, float a) {
         double cx = p.getX() + 0.5, cy = p.getY() + up, cz = p.getZ() + 0.5;
         double fx = d.getStepX(), fz = d.getStepZ(), sx = -fz, sz = fx;   // forward and sideways
-        double[] tip = {cx + fx * 0.22, cy, cz + fz * 0.22};
-        line(vc, m, n, tip, new double[]{cx - fx * 0.08 + sx * 0.2, cy, cz - fz * 0.08 + sz * 0.2}, ARROW, a * 0.9f);
-        line(vc, m, n, tip, new double[]{cx - fx * 0.08 - sx * 0.2, cy, cz - fz * 0.08 - sz * 0.2}, ARROW, a * 0.9f);
+        Vec3 tip = new Vec3(cx + fx * 0.22, cy, cz + fz * 0.22);
+        segs.add(new Seg(tip, new Vec3(cx - fx * 0.08 + sx * 0.2, cy, cz - fz * 0.08 + sz * 0.2), ARROW, a * 0.9f));
+        segs.add(new Seg(tip, new Vec3(cx - fx * 0.08 - sx * 0.2, cy, cz - fz * 0.08 - sz * 0.2), ARROW, a * 0.9f));
     }
 
     /** The twelve edges of a block, grown a little so the outline sits just outside it. */
-    private static void box(VertexConsumer vc, Matrix4f m, Matrix3f n, BlockPos p, double grow, int rgb, float a) {
+    private static void box(BlockPos p, double grow, int rgb, float a) {
         double x0 = p.getX() - grow, y0 = p.getY() - grow, z0 = p.getZ() - grow, x1 = p.getX() + 1 + grow, y1 = p.getY() + 1 + grow, z1 = p.getZ() + 1 + grow;
-        double[][] c = {{x0, y0, z0}, {x1, y0, z0}, {x1, y0, z1}, {x0, y0, z1}, {x0, y1, z0}, {x1, y1, z0}, {x1, y1, z1}, {x0, y1, z1}};
+        Vec3[] c = {new Vec3(x0, y0, z0), new Vec3(x1, y0, z0), new Vec3(x1, y0, z1), new Vec3(x0, y0, z1), new Vec3(x0, y1, z0), new Vec3(x1, y1, z0), new Vec3(x1, y1, z1), new Vec3(x0, y1, z1)};
         int[][] edges = {{0, 1}, {1, 2}, {2, 3}, {3, 0}, {4, 5}, {5, 6}, {6, 7}, {7, 4}, {0, 4}, {1, 5}, {2, 6}, {3, 7}};
-        for (int[] e : edges) line(vc, m, n, c[e[0]], c[e[1]], rgb, a);
-    }
-
-    private static void line(VertexConsumer vc, Matrix4f m, Matrix3f n, double[] s, double[] e, int rgb, float a) {
-        float dx = (float) (e[0] - s[0]), dy = (float) (e[1] - s[1]), dz = (float) (e[2] - s[2]);
-        float l = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
-        if (l < 1e-5f) return;
-        dx /= l; dy /= l; dz /= l;
-        int r = rgb >> 16 & 255, g = rgb >> 8 & 255, b = rgb & 255, al = Math.round(Math.max(0, Math.min(1, a)) * 255);
-        vc.vertex(m, (float) s[0], (float) s[1], (float) s[2]).color(r, g, b, al).normal(n, dx, dy, dz).endVertex();
-        vc.vertex(m, (float) e[0], (float) e[1], (float) e[2]).color(r, g, b, al).normal(n, dx, dy, dz).endVertex();
-    }
-
-    /** Lines drawn over everything: vanilla's line shader with no depth test. */
-    private static final class Xray extends RenderType {
-        private Xray() { super("aof_industry_xray", DefaultVertexFormat.POSITION_COLOR_NORMAL, VertexFormat.Mode.LINES, 256, false, false, () -> {}, () -> {}); }
-        static final RenderType LINES = create("aof_industry_xray_lines", DefaultVertexFormat.POSITION_COLOR_NORMAL, VertexFormat.Mode.LINES, 1024, false, false,
-                CompositeState.builder().setShaderState(RENDERTYPE_LINES_SHADER).setLineState(new LineStateShard(OptionalDouble.of(2.0)))
-                        .setLayeringState(VIEW_OFFSET_Z_LAYERING).setTransparencyState(TRANSLUCENT_TRANSPARENCY).setOutputState(ITEM_ENTITY_TARGET)
-                        .setWriteMaskState(COLOR_WRITE).setCullState(NO_CULL).setDepthTestState(NO_DEPTH_TEST).createCompositeState(false));
+        for (int[] e : edges) segs.add(new Seg(c[e[0]], c[e[1]], rgb, a));
     }
 }

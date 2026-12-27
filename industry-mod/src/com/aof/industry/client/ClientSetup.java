@@ -92,6 +92,7 @@ public final class ClientSetup {
         MinecraftForge.EVENT_BUS.addListener(ResonanceClient::tick);
         MinecraftForge.EVENT_BUS.addListener(SpectaclesOverlay::tick);
         MinecraftForge.EVENT_BUS.addListener(SpectaclesOverlay::render);
+        MinecraftForge.EVENT_BUS.addListener(SpectaclesOverlay::hud);
         MinecraftForge.EVENT_BUS.addListener(SigilMarks::render);
         MinecraftForge.EVENT_BUS.addListener(MultiblockGhost::render);
         MinecraftForge.EVENT_BUS.addListener(BlueprintClient::render);

@@ -50,7 +50,7 @@ public final class BlueprintClient {
                 BlockPos corner = BlueprintItem.corner(b, stake, p.getDirection(), q);
                 ghosts(level, b.placed(corner, q), ps, cam, buf, false);
                 MultiblockGhost.ghost(level, stake, Registry.BUILDERS_STAKE.get().defaultBlockState(), ps, stake.getX() - cam.x, stake.getY() - cam.y, stake.getZ() - cam.z, buf);
-                buf.endBatch(RenderType.translucent());
+                buf.endBatch(MultiblockGhost.SEE_THROUGH);
                 int[] s = b.size(q);
                 box(ps, cam, buf, new AABB(corner, corner.offset(s[0], s[1], s[2])), 0.45f, 0.65f, 1f);
             }

@@ -22,7 +22,7 @@ public class SigilMarkRenderer extends EntityRenderer<SigilMark> {
         ps.mulPose(d.getRotation()); ps.mulPose(Axis.XP.rotationDegrees(-90));         // the quad lies flat on the face, facing out
         var sprite = RuneRenderers.sprite(new ResourceLocation("aof_industry", "block/sigil_mark_" + e.type().id()));
         double now = e.tickCount + pt;
-        RuneRenderers.quad(ps, buf.getBuffer(RenderType.translucent()), sprite, .56f, 1, SigilMarks.alpha(now, e.at(), d.ordinal()));
+        RuneRenderers.quad(ps, buf.getBuffer(Looks.GLOW), sprite, .56f, 1, SigilMarks.alpha(now, e.at(), d.ordinal()));
         ps.popPose();
         super.render(e, yaw, pt, ps, buf, light);
     }

@@ -110,7 +110,7 @@ public final class RuneRenderers {
                 String mark = making.getItem() instanceof SigilItem s ? s.type().id() : "rune";
                 ps.pushPose(); ps.translate(.5, my + .1, .5); ps.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
                 ps.mulPose(Axis.YP.rotationDegrees(180));                       // the camera looks down +z: turn the glyph to face it
-                quad(ps, buf.getBuffer(RenderType.translucent()), sprite(new ResourceLocation("aof_industry", "block/sigil_mark_" + mark)), 1.1f,
+                quad(ps, buf.getBuffer(Looks.GLOW), sprite(new ResourceLocation("aof_industry", "block/sigil_mark_" + mark)), 1.1f,
                         (float) RuneRules.glyphDrawn(t), (int) (255 * a));
                 ps.popPose();
             }

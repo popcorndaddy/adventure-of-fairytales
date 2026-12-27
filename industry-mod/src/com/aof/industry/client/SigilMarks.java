@@ -48,7 +48,7 @@ public final class SigilMarks {
     }
 
     private static void marks(MachineBlockEntity m, PoseStack ps, net.minecraft.client.renderer.MultiBufferSource buf, double now, BlockPos p) {
-        var vc = buf.getBuffer(RenderType.translucent());
+        var vc = buf.getBuffer(Looks.GLOW);
         for (Direction d : Direction.values()) {
             List<MachineBlockEntity.Sigil> on = new ArrayList<>();
             for (var s : m.sigils()) if (s.face() == d) on.add(s);

@@ -123,7 +123,7 @@ public final class CoreRenderers {
         static void floor(PoseStack ps, MultiBufferSource buf, TextureAtlasSprite s, double reveal, int light) {
             // the 5x5 circle over the floor under the Core (the floor's top is this block's bottom), revealed from the centre out
             float h = (float) (2.5 * reveal); if (h <= 0) return;
-            VertexConsumer vc = buf.getBuffer(RenderType.translucent());
+            VertexConsumer vc = buf.getBuffer(Looks.GLOW);
             Matrix4f m = ps.last().pose(); Matrix3f n = ps.last().normal();
             float u0 = s.getU(8 - 8 * reveal), u1 = s.getU(8 + 8 * reveal), v0 = s.getV(8 - 8 * reveal), v1 = s.getV(8 + 8 * reveal), y = 0.01f;
             float[][] p = {{.5f - h, .5f - h}, {.5f - h, .5f + h}, {.5f + h, .5f + h}, {.5f + h, .5f - h}};

@@ -122,7 +122,7 @@ public final class AssemblerRenderer implements BlockEntityRenderer<AssemblerBlo
     /** Three spiral arms of seven sparks, facing the camera; {@code wind} 1 = wound tight. */
     private static void swirl(PoseStack ps, MultiBufferSource buf, TextureAtlasSprite spark, double cx, double cy, double cz, double strength, double wind, double phase) {
         if (strength <= 0) return;
-        VertexConsumer vc = buf.getBuffer(RenderType.translucent());
+        VertexConsumer vc = buf.getBuffer(Looks.GLOW);
         var cam = Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation();
         for (int arm = 0; arm < 3; arm++) for (int k = 0; k < 7; k++) {
             double f = k / 6.0, r = (1 - wind * .7) * (1.4 + 4.8 * f), ang = phase + arm * 2.094 + f * (2.6 + 2 * wind);

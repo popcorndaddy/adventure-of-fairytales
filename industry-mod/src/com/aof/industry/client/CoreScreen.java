@@ -45,15 +45,17 @@ public final class CoreScreen extends AbstractContainerScreen<CoreMenu> {
     }
     private int tiles() { return shown.size() + craftable.size(); }
 
-    /** Owner, 25 Dec: "too small and hard to read; make it bigger". The whole screen is drawn larger, as large as fits (up to 1.75x),
-     *  in whole screen pixels so it stays crisp. Mouse positions are scaled back before anything reads them. */
+    /** Owner, 25 Dec: "too small and hard to read; make it bigger"; 26 Dec: "about 15-20% smaller, it's too zoomed in now". The
+     *  screen is drawn at coreScreenSize (default 82%) of the most that fits (up to 1.75x), rounded to quarter screen pixels.
+     *  Mouse positions are scaled back before anything reads them. */
     private float zoom = 1;
     private double sx(double mx) { return mx / zoom; }
     @Override protected void init() {
         super.init();
         double gui = minecraft.getWindow().getGuiScale();
         double fit = Math.min(1.75, Math.min(0.94 * height / (imageHeight + 18.0), 0.94 * width / (imageWidth + 2.0 * SIDE + 4)));
-        zoom = (float) Math.max(1, Math.floor(gui * fit) / gui);
+        double want = Math.floor(gui * fit) / gui * ClientConfig.CORE_SCREEN_SIZE.get();
+        zoom = (float) Math.max(1, Math.round(gui * want * 4) / (gui * 4));
         leftPos = (int) ((width / zoom - imageWidth) / 2); topPos = (int) ((height / zoom - imageHeight) / 2 + 8);
         search = new EditBox(font, leftPos + 72, topPos + 5, imageWidth - 82, 9, Component.translatable("gui.aof_industry.core.search"));
         search.setBordered(false); search.setMaxLength(50); search.setTextColor(0xFFFFFF); search.setValue(lastSearch);

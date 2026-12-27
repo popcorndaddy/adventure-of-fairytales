@@ -35,8 +35,10 @@ public final class MultiblockGhost {
     private MultiblockGhost() {}
     private static final Set<RuneCoreBlockEntity> CORES = Collections.newSetFromMap(new WeakHashMap<>());
     // owner, 25 Dec: "at least 75% see-through". Faces between two outline blocks aren't drawn, so looking through a wall of the
-    // outline you see two faces, not one per block.
-    private static final float ALPHA = 0.18f;
+    // outline you see two faces, not one per block. 26 Dec: "I can't see through it". With shaders on (Oculus, Complementary) the
+    // chunk-layer translucent type drops vertex alpha, so the outline drew solid; the entity translucent type keeps it.
+    private static final float ALPHA = 0.2f;
+    public static final RenderType SEE_THROUGH = Looks.SEE_THROUGH;
 
     /** Called each client tick by every Core near you. */
     public static void seen(RuneCoreBlockEntity e) { CORES.add(e); }
@@ -66,7 +68,7 @@ public final class MultiblockGhost {
             for (BlockPos o : com.aof.industry.rune.RuneTableBlockEntity.PEDESTALS) table.add(Map.entry(o, Registry.RUNE_PEDESTAL.get()));
             draw(level, at, table, ps, cam, buf); any = true;
         }
-        if (any) buf.endBatch(RenderType.translucent());
+        if (any) buf.endBatch(SEE_THROUGH);
     }
 
     private static void draw(Level level, BlockPos core, List<Map.Entry<BlockPos, Block>> parts, PoseStack ps, Vec3 cam, MultiBufferSource buf) {
@@ -97,7 +99,7 @@ public final class MultiblockGhost {
         boolean blocked = !level.getBlockState(at).canBeReplaced();                 // something else is in the way: red
         ps.pushPose(); ps.translate(x, y, z);
         ps.translate(0.5, 0.5, 0.5); ps.scale(0.98f, 0.98f, 0.98f); ps.translate(-0.5, -0.5, -0.5);   // just inside the block, so it doesn't flicker
-        VertexConsumer vc = new Faded(buf.getBuffer(RenderType.translucent()), blocked ? 1f : 0.75f, blocked ? 0.35f : 0.85f, blocked ? 0.35f : 1f);
+        VertexConsumer vc = new Faded(buf.getBuffer(SEE_THROUGH), blocked ? 1f : 0.75f, blocked ? 0.35f : 0.85f, blocked ? 0.35f : 1f);
         var model = blocks.getBlockModel(want); var rand = net.minecraft.util.RandomSource.create(42);
         for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values()) {
             if (others.contains(at.relative(d))) continue;
