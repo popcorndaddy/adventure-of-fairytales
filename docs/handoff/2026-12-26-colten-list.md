@@ -83,5 +83,10 @@ Colten asked Main to do his whole list except "finish Mystical Bees", one by one
   Umbral ice); pixels Ice and Fire shares across its three types (grips, glass, cork, steel) are kept exactly;
   skulls are bone, untouched. `tools/dragon_art/clash_check.py` compares every type's dragonsteel, bricks, core,
   blood and heart by tone (all pairs pass). Sent again for approval.
+  23:10 skulls: placed skulls must match too. Ice and Fire draws a placed skull as the model's Head subtree with the
+  type's skeleton texture (RenderDragonSkull), so ours add the type's head extras in the skull's own horn bone
+  (`tools/dragon_art/skulls.py`); icons are Ice and Fire's skull icon with hand-placed pixels from its own palette
+  (`skull_icons.py`). Fixed on the way: Astral crystals on the shortest horns floated; Dune's snout horn now
+  juts forward like a spade (living dragon too). Sent for approval.
 - Still to do from the list: dragon skins and model extras, art redo of every Industry and bee block, quests,
   welcome screen, class screen and Tome of Rebirth, Adventure Book, then release 1.30.0.
