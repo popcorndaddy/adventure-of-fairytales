@@ -11,8 +11,8 @@ from PIL import Image
 SKINS = {
     'obsidian':  ('firedragon', 'gray', [(9, 7, 13), (20, 16, 26), (32, 27, 42), (50, 43, 64), (74, 66, 94), (104, 96, 128)], 'lava', (255, 150, 50)),
     'sunforged': ('firedragon', 'gray', [(58, 30, 8), (112, 66, 16), (168, 112, 30), (214, 162, 58), (240, 204, 108), (255, 238, 170)], None, (255, 236, 150)),
-    'aurora':    ('icedragon', 'white', [(140, 132, 170), (178, 172, 204), (206, 202, 226), (226, 224, 240), (240, 239, 249), (252, 252, 255)], 'aurora', (150, 255, 210)),
-    'glacier':   ('icedragon', 'white', [(14, 58, 70), (26, 96, 108), (52, 140, 148), (100, 186, 188), (168, 224, 222), (222, 248, 246)], 'frost', (190, 250, 255)),
+    'aurora':    ('icedragon', 'white', [(150, 156, 172), (188, 194, 206), (214, 219, 228), (232, 236, 242), (244, 246, 250), (253, 254, 255)], 'aurora', (150, 255, 210)),
+    'glacier':   ('icedragon', 'white', [(40, 98, 112), (70, 136, 148), (108, 174, 184), (152, 206, 212), (200, 232, 236), (236, 250, 250)], 'frost', (190, 250, 255)),
     'stormcloud':('lightningdragon', 'black', [(20, 23, 28), (34, 38, 46), (50, 56, 66), (70, 78, 90), (96, 104, 118), (132, 140, 154)], 'veins', (120, 210, 255)),
     'tempest':   ('lightningdragon', 'black', [(14, 8, 34), (26, 16, 58), (42, 28, 90), (64, 46, 126), (100, 82, 170), (168, 152, 224)], 'edges', (225, 190, 255)),
     'thunder':   ('lightningdragon', 'black', [(64, 44, 12), (110, 82, 26), (156, 124, 50), (196, 164, 82), (224, 198, 122), (244, 228, 172)], 'bolts', (255, 255, 230)),
@@ -57,6 +57,25 @@ def bolts(solid, r, count, kinks=.25):
 PART_WEIGHT = [('membrane', 1.0), ('finger', .8), ('arm', .7), ('Tail', .6), ('Thigh', .4), ('Leg', .4), ('BodyLower', .22),
                ('BodyUpper', .1), ('Neck', .1), ('Club', .5), ('Jaw', .05), ('HeadFront', .05), ('Head', .08)]
 
+def uv_to_body(tbl, shape):
+    """For every texture pixel, where it sits on the dragon in its resting pose (model units, z runs head to tail), so
+    light can flow along the body instead of jumping between the texture's separate pieces. NaN where unused."""
+    from tbl_render import load, walk
+    d, cubes = load(tbl); k = shape[1] / d['textureWidth']
+    faces = []; walk(cubes, np.eye(3), np.zeros(3), d['textureWidth'], d['textureHeight'], faces, k)
+    pos = np.full(shape + (3,), np.nan, np.float32)
+    for corners, (fu, fv, fw, fh), mirror in faces:
+        c = np.array(corners, np.float32)
+        x0, y0 = int(fu), int(fv); x1, y1 = int(np.ceil(fu + fw)), int(np.ceil(fv + fh))
+        if x1 <= x0 or y1 <= y0: continue
+        u = (np.arange(x0, x1) + .5 - fu) / fw; v = (np.arange(y0, y1) + .5 - fv) / fh
+        if mirror: u = 1 - u
+        U, V = np.meshgrid(u, v)
+        P = ((1 - U) * (1 - V))[..., None] * c[0] + (U * (1 - V))[..., None] * c[1] + (U * V)[..., None] * c[2] + ((1 - U) * V)[..., None] * c[3]
+        ys, xs = slice(max(0, y0), min(shape[0], y1)), slice(max(0, x0), min(shape[1], x1))
+        pos[ys, xs] = P[:pos[ys, xs].shape[0], :pos[ys, xs].shape[1]]
+    return pos
+
 def part_map(tbl, shape):
     """How much glow each texture pixel may carry, from which model part uses it."""
     import zipfile, json
@@ -71,6 +90,40 @@ def part_map(tbl, shape):
             walk(c.get('children', []))
     walk(d['cubes'])
     return wmap
+
+AURORA_COLS = [(40, 225, 140), (30, 195, 220), (140, 85, 250), (235, 85, 195)]   # green, teal, violet, rose
+MELT_COLS = [(30, 200, 255), (170, 245, 255), (35, 105, 235), (20, 175, 190)]      # glacier: cyan, white, deep blue, teal
+
+def flowing_light(alpha, lum, parts, t, cols, peak, body=None):
+    """Soft light flowing slowly through the scales like water (owner, 21:30): broad, smooth, never flashing; brightest on
+    the faces of the scales, fading into the seams; its colour drifts slowly through cols. t in 0..1 loops seamlessly."""
+    h, w = alpha.shape; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); T = 2 * np.pi * t
+    wgt = parts if parts is not None else np.full((h, w), .5, np.float32)
+    if body is not None:                                   # flow through the dragon itself: along the body, out along the wings
+        bx, by, bz = (np.nan_to_num(body[..., i]) for i in range(3))
+        along = bz * .11 + np.abs(bx) * .07                # head to tail, and from the spine out to the wing tips
+        f = (np.sin(along - T) + .7 * np.sin(along * 1.7 + by * .09 + np.sin(bx * .05 + T) * 1.5 - T) + .5 * np.sin(bx * .08 - bz * .05 + T)) / 2.2
+        i = np.clip((f + .25) / .9, 0, 1); i = i * i * (3 - 2 * i); i = .18 + .82 * i
+        i *= (.55 + .45 * lum) * np.clip(.65 + .35 * wgt, 0, 1)          # through the whole body, a little more on the wings
+        c = (np.sin(bz * .05 + np.abs(bx) * .035 - T) * .5 + .5) * (len(cols) - 1)
+        k = np.clip(c.astype(int), 0, len(cols) - 2); fr = (c - k)[..., None]
+        C = np.array(cols, np.float32); col = C[k] * (1 - fr) + C[k + 1] * fr
+        g = np.zeros((h, w, 4), np.float32); m = (i > .02) & (alpha > 8) & ~np.isnan(body[..., 0])
+        g[m, :3] = col[m]; g[m, 3] = peak * i[m]
+        return g
+    qx = xx * .055 + 1.6 * np.sin(yy * .045 + T) + .8 * np.sin(xx * .021 - T)          # a warped, slowly moving field,
+    qy = yy * .065 + 1.4 * np.sin(xx * .038 - T) + .7 * np.sin(yy * .052 + 2 * T)      # finer than a body part
+    f = (np.sin(qx + T) + np.sin(qy - T) + .6 * np.sin(qx * .7 + qy * .9 + T)) / 2.6     # -1..1
+    i = np.clip((f + .25) / .9, 0, 1); i = i * i * (3 - 2 * i)                          # soft streams of light
+    i = .18 + .82 * i                                                                     # always a faint glow underneath
+    i *= .55 + .45 * lum                                                                  # lit through the scales, darker in the seams
+    i *= np.clip(.3 + wgt, 0, 1)
+    c = (np.sin(xx * .022 + yy * .028 + T) * .5 + .5) * (len(cols) - 1)                  # colour drifts across and over time
+    k = np.clip(c.astype(int), 0, len(cols) - 2); fr = (c - k)[..., None]
+    C = np.array(cols, np.float32); col = C[k] * (1 - fr) + C[k + 1] * fr
+    g = np.zeros((h, w, 4), np.float32); m = (i > .02) & (alpha > 8)
+    g[m, :3] = col[m]; g[m, 3] = peak * i[m]
+    return g
 
 def aurora_frame(alpha, parts, t):
     """Northern-light ribbons, green into violet, that drift and waver over time t (0..1 loops); mostly on the wings and back."""
@@ -118,10 +171,10 @@ def glow_layer(kind, lum, alpha, seed, parts=None):
         for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)): near |= np.roll(np.roll(m, dy, 0), dx, 1)
         near &= ~m & (alpha > 8)
         g[near] = [190, 50, 10, 95]
-    elif kind == 'aurora':                               # soft green-violet bands drifting across the scales
-        g = aurora_frame(alpha, parts, 0)
-    elif kind == 'frost':                                # light rippling through the ice (frame 0 of the caustics)
-        g = caustic_frame(alpha, parts, 0)
+    elif kind == 'aurora':                               # soft aurora light flowing through the scales
+        g = flowing_light(alpha, lum, parts, 0, AURORA_COLS, 200)
+    elif kind == 'frost':                                # meltwater light flowing under the ice
+        g = flowing_light(alpha, lum, parts, 0, MELT_COLS, 185)
     elif kind in ('veins', 'edges', 'bolts'):            # forked lightning across the scales, never straight lines
         core, halo, per = {'veins': ((150, 220, 255, 235), (60, 140, 255, 90), 300),
                            'edges': ((236, 210, 255, 200), (170, 110, 240, 80), 380),
@@ -156,6 +209,7 @@ def eyes(src, colour):
     return out
 
 FLOWS = 8
+SLOW = 16          # the ice skins' slow flow: 16 frames, blended, about 8 seconds a loop in game
 # glows that move (owner, 21:25: "does it flow and move"): a slow wave of heat runs through the lava; the aurora drifts
 FLOW = {'lava': ((150, 28, 6), (255, 205, 80)), 'veins': ((40, 90, 200), (190, 240, 255)),
         'edges': ((110, 70, 190), (245, 225, 255)), 'bolts': ((200, 150, 60), (255, 255, 245))}
@@ -195,8 +249,10 @@ def build(src, out, names):
                 g = glow_layer(kind, lum, a, hash((name, stage)) & 0xffff, parts)
                 if g is not None and suffix == '':
                     Image.fromarray(g.astype(np.uint8)).save(os.path.join(d, f'{name}_{stage}_glow.png'))
-                    if kind == 'aurora' or kind == 'frost':                    # these move by being redrawn each frame
-                        frames = [(aurora_frame if kind == 'aurora' else caustic_frame)(a, parts, f / FLOWS) for f in range(FLOWS)]
+                    if kind in ('aurora', 'frost'):                            # flowing light, redrawn for every frame
+                        cols, peak = (AURORA_COLS, 200) if kind == 'aurora' else (MELT_COLS, 185)
+                        body = uv_to_body(tbl, lum.shape) if os.path.exists(tbl) else None
+                        frames = [flowing_light(a, lum, parts, f / SLOW, cols, peak, body) for f in range(SLOW)]
                         for f, fr in enumerate(frames):
                             Image.fromarray(np.clip(fr, 0, 255).astype(np.uint8)).save(os.path.join(d, f'{name}_{stage}_glow_{f}.png'))
                     elif kind in FLOW:
