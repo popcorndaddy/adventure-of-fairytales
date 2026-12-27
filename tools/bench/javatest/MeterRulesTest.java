@@ -13,10 +13,10 @@ public class MeterRulesTest {
         int g = 0, k = 0; while (g < 100) { g = MeterRules.add(g, MeterRules.killGain(100, false, 0), 100); k++; }
         check(k == MeterRules.KILLS_TO_FILL && k == 10, "exactly 10 kills from empty to full");
         check(MeterRules.killGain(100, true, 0) == 15 && MeterRules.killGain(20, true, 0) == 3, "a kill in the set's own place gives half as much again");
-        check(MeterRules.killGain(100, false, 4) == 12 && MeterRules.killGain(100, true, 4) == 18, "four dragon pieces add 20%");
-        check(MeterRules.killGain(100, false, 9) == 12, "no more than four pieces count");
+        check(MeterRules.killGain(100, false, 1) == 12 && MeterRules.killGain(100, false, 4) == 16 && MeterRules.killGain(100, true, 4) == 24, "each dragon piece adds 15% (owner)");
+        check(MeterRules.killGain(100, false, 9) == 16, "no more than four pieces count");
         g = 0; k = 0; while (g < 100) { g = MeterRules.add(g, MeterRules.killGain(100, true, 4), 100); k++; }
-        check(k == 6, "with every bonus, 6 kills fill it");
+        check(k == 5, "with every bonus, 5 kills fill it");
         check(MeterRules.add(19, 2, MeterRules.SOULS_MAX) == 20, "souls cap at 20");
         // where the meter sits: the held weapon's slot, else the first hotbar weapon, else the offhand, else nowhere
         boolean[] none = new boolean[9], at3 = new boolean[9], at3and6 = new boolean[9];

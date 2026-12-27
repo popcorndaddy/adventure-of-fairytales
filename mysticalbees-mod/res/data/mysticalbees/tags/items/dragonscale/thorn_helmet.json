@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:armor_moss_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_fern_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_bark_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_lichen_helmet",
+      "required": false
+    }
+  ]
+}

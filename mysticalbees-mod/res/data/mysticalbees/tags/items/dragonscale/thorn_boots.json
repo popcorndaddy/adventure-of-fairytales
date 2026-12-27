@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:armor_moss_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_fern_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_bark_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_lichen_boots",
+      "required": false
+    }
+  ]
+}

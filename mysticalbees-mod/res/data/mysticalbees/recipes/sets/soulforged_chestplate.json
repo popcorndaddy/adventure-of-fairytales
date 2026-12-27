@@ -1,13 +1,16 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "I I",
     "III",
+    "IDI",
     "III"
   ],
   "key": {
     "I": {
       "item": "mysticalbees:soulforged_ingot"
+    },
+    "D": {
+      "tag": "mysticalbees:dragonscale/umbral_chestplate"
     }
   },
   "result": {

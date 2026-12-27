@@ -2,7 +2,8 @@
 
 Same tablet, same carved inlay; only the stone and the inlay change colour, so it reads as a sibling of the vanilla
 template. Fire: soot-dark stone with an ember inlay. Ice: frosted steel-blue stone with an ice inlay. Lightning:
-storm-indigo stone with a violet spark inlay.
+storm-indigo stone with a violet spark inlay. Thorn: mossy bark-green stone with a leaf inlay. Umbral: void-black stone
+with a pale gloam inlay.
 
   python3 tools/quality/rework_b5/dragon_template_art.py VANILLA_ITEM_DIR [--write] [--preview out.png]
 """
@@ -19,6 +20,11 @@ KINDS = {
             [(140, 204, 232), (196, 234, 250), (238, 251, 255)]),
     "lightning": ([(30, 22, 48), (44, 32, 70), (58, 44, 90), (70, 54, 106), (88, 70, 128)],
                   [(142, 86, 226), (186, 136, 255), (232, 212, 255)]),
+    # the pack's own dragons (Buddies): Thorn's bark and moss, Umbral's void black and gloam lavender
+    "thorn": ([(30, 34, 18), (44, 52, 26), (58, 68, 34), (70, 82, 40), (88, 102, 50)],
+              [(78, 142, 46), (124, 192, 74), (196, 236, 128)]),
+    "umbral": ([(16, 16, 20), (26, 25, 32), (36, 34, 44), (46, 43, 56), (60, 56, 74)],
+               [(90, 78, 120), (140, 132, 168), (214, 208, 236)]),
 }
 
 def recolour(src, kind):
@@ -47,7 +53,7 @@ def main():
     if "--preview" in sys.argv:
         out = sys.argv[sys.argv.index("--preview") + 1]
         s = 16
-        sheet = Image.new("RGBA", (4 * (16 * s + 32) + 32, 16 * s + 64), (198, 198, 198, 255))
+        sheet = Image.new("RGBA", (6 * (16 * s + 32) + 32, 16 * s + 64), (198, 198, 198, 255))
         for i, im in enumerate([src] + list(made.values())):
             sheet.alpha_composite(im.resize((16 * s, 16 * s), Image.NEAREST), (32 + i * (16 * s + 32), 32))
         sheet.save(out)

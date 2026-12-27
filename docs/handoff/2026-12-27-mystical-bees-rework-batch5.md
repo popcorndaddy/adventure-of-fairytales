@@ -13,9 +13,10 @@ section I. Written by Duet, 27 Dec 2026.
 - **Weapon stats and weapon enchantments are untouched: Main is boosting the weapons.**
 
 **Recipes**
-- Storm, Ember and Frost armour: the matching Ice and Fire dragonscale piece in the centre, ringed by 8 set ingots (32 a
-  set). Tags `mysticalbees:dragonscale/<dragon>_<piece>` (optional entries). Verdant and Soul keep their old recipes until
-  the owner's Thorn and Umbral dragons exist.
+- Every set's armour: its dragon's scale armour piece in the centre, ringed by 8 set ingots (32 a set). Storm lightning,
+  Ember fire, Frost ice, Verdant Thorn (moss, fern, bark, lichen), Soul Umbral (void, slate, abyss, gloam). Tags
+  `mysticalbees:dragonscale/<dragon>_<piece>` (optional entries). Thorn and Umbral come from Main's new dragons on
+  `main-session/colten-list-26dec` (`iceandfire:armor_<colour>_<piece>`, `dragonscales_<colour>`, `dragonsteel_<dragon>_ingot`).
 - Dragon bone handles (`iceandfire:dragonbone`) on the Thunderstrike Hammer, Tempest Spear, Ember Greataxe, Soul Scythe
   and the five staffs; those 9 recipes need Ice and Fire loaded.
 
@@ -23,7 +24,7 @@ section I. Written by Duet, 27 Dec 2026.
 - Only kills of hostile mobs fill a gauge: 10 kills from empty to full, for anyone holding a set weapon or wearing a piece.
 - Half as much again in the set's own place: rain (Storm), the Nether (Ember), falling snow (Frost), daylight under open
   sky (Verdant), night (Soul).
-- Each armour piece with its own dragon's upgrade adds 5% to every kill.
+- Each armour piece with its own dragon's upgrade adds 15% to every kill (owner, 27 Dec: "make it 15% faster").
 - No more gains from hits, blocks, ignites, freezes, thunderstorms or lightning, and no cooling, melting or fading.
   Gauges now stay on death (`Meters.onClone`).
 - Bone Ward had only its Soul-on-block; it now heals 1 health a block instead (`SoulRules.BONE_WARD_HEAL`). **Duet's
@@ -33,15 +34,16 @@ section I. Written by Duet, 27 Dec 2026.
   `surroundings`, Verdant's `outdoors` and `flowersWithin`, and the Rules functions and tests that only served them.
 
 **Dragon Upgrade Templates (new package `dragon/`)**
-- Three items, `{fire,ice,lightning}_dragon_upgrade_smithing_template`, vanilla's Netherite Upgrade recoloured
-  (`tools/quality/rework_b5/dragon_template_art.py`). Preview sent to the owner.
-- Loot: half of Ice and Fire's dragon cave chests (`iceandfire:chest/<dragon>_dragon_{female,male}_cave`) hold their
-  dragon's template (`DragonLoot`, `dragon_templates` loot modifier).
+- Five items, `{fire,ice,lightning,thorn,umbral}_dragon_upgrade_smithing_template`, vanilla's Netherite Upgrade
+  recoloured (`tools/quality/rework_b5/dragon_template_art.py`). Previews sent to the owner.
+- Loot: half of the dragon hoard chests hold their dragon's template: the cave chests
+  (`iceandfire:chest/<dragon>_dragon_{female,male}_cave`, fire, ice, lightning and Umbral) and the Thorn roost
+  (`chest/thorn_dragon_roost`, Thorn has no cave). `DragonLoot`, `dragon_templates` loot modifier.
 - Copy: 7 diamonds, the template and one of that dragon's scales make 2 (`recipes/sets/dragon/*_copy.json`).
 - Smithing: template + a set armour piece of the same dragon + that dragon's dragonsteel ingot keeps the piece and its
   enchantments and adds NBT `mysticalbees_dragon` (`DragonUpgradeRecipe`, serializer `mysticalbees:dragon_upgrade`).
-- Each upgraded piece takes 25% off its dragon's breath (`iceandfire:dragon_fire|dragon_ice|dragon_lightning`); four
-  pieces take none. Tooltip line on upgraded pieces.
+- Each upgraded piece takes 25% off its dragon's breath (`iceandfire:dragon_fire|dragon_ice|dragon_lightning`, and
+  Main's `dragon_thorn` and `dragon_shadow` for Umbral); four pieces take none. Tooltip line on upgraded pieces.
 
 ## Checks run
 - `python3 tools/ci/run_checks.py`: 0 problems.
@@ -55,6 +57,10 @@ section I. Written by Duet, 27 Dec 2026.
   tables and the three breath damage types.
 - JEI: the custom smithing recipe may not show in JEI's smithing category; batch 10 handles JEI.
 
+## Needs Main's dragon branch
+- The Verdant and Soul recipes, their templates' loot and their breath cut need `main-session/colten-list-26dec` merged;
+  without it those tags are empty and the two sets can't be made (the other three are fine).
+
 ## Left for later batches
 - Field Guide pages on Heat, Frost, Bloom, Charge and Souls still describe the old gains: batch 10 rewrites the guide.
-- Verdant and Soul dragonscale recipes and templates wait for the owner's Thorn and Umbral dragons.
+- Dragon Bees for all seven dragons (batch 6) can now use Main's Dune, Astral, Thorn and Umbral dragons.

@@ -11,8 +11,8 @@ public final class MeterRules {
     public static final int KILLS_TO_FILL = 10;
     /** A kill in the set's own place (rain, the Nether, snow, daylight outdoors, night) gives half as much again. */
     public static final double PLACE_BONUS = 1.5;
-    /** Each armour piece with a dragon upgrade of the set's own dragon adds 5% to every kill. */
-    public static final double DRAGON_BONUS_PER_PIECE = 0.05;
+    /** Each armour piece with a dragon upgrade of the set's own dragon adds 15% to every kill (owner, 27 Dec: "make it 15%"). */
+    public static final double DRAGON_BONUS_PER_PIECE = 0.15;
 
     /** How much one kill adds to a gauge that holds max. */
     public static int killGain(int max, boolean inPlace, int dragonPieces) {

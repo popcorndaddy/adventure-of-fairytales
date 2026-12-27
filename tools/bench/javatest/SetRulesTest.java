@@ -13,7 +13,8 @@ public class SetRulesTest {
         check(SetRules.ENCHANTABILITY == 20, "enchantability 20");
         // dragon upgrade
         check("lightning".equals(SetRules.dragonOf(SetRules.SetId.STORM)) && "fire".equals(SetRules.dragonOf(SetRules.SetId.EMBER))
-                && "ice".equals(SetRules.dragonOf(SetRules.SetId.FROST)) && SetRules.dragonOf(SetRules.SetId.VERDANT) == null, "each set's dragon");
+                && "ice".equals(SetRules.dragonOf(SetRules.SetId.FROST)) && "thorn".equals(SetRules.dragonOf(SetRules.SetId.VERDANT))
+                && "umbral".equals(SetRules.dragonOf(SetRules.SetId.SOUL)), "each set's dragon");
         check(near(SetRules.dragonBreathTaken(20, 1), 15) && near(SetRules.dragonBreathTaken(20, 2), 10), "each upgraded piece takes 25% off its dragon's breath");
         check(near(SetRules.dragonBreathTaken(20, 4), 0) && near(SetRules.dragonBreathTaken(20, 6), 0), "four pieces: no breath damage at all");
         // every set's base beats the pack's best (Ice and Fire dragonsteel 34 and 24; Cataclysm Ignitium 32, 16 and 60%)

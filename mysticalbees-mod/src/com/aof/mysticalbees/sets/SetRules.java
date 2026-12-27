@@ -37,9 +37,9 @@ public final class SetRules {
     public static boolean fullSet(int piecesOfOneSet) { return piecesOfOneSet >= 4; }
 
     // ---- Dragon upgrade (Ice and Fire) ----
-    /** The dragon whose scales make each set: Storm lightning, Ember fire, Frost ice. Verdant and Soul have no dragon yet. */
+    /** The dragon whose scales make each set: Storm lightning, Ember fire, Frost ice, Verdant Thorn, Soul Umbral (the pack's own dragons). */
     public static String dragonOf(SetId set) {
-        return switch (set) { case STORM -> "lightning"; case EMBER -> "fire"; case FROST -> "ice"; default -> null; };
+        return switch (set) { case STORM -> "lightning"; case EMBER -> "fire"; case FROST -> "ice"; case VERDANT -> "thorn"; case SOUL -> "umbral"; };
     }
     /** Each upgraded piece takes this much less damage from its own dragon's breath (four pieces: all of it). */
     public static final double DRAGON_BREATH_CUT_PER_PIECE = 0.25;

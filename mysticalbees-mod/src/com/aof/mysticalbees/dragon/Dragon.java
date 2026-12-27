@@ -19,9 +19,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
- * Dragon Upgrade Templates (rework batch 5): found in Ice and Fire dragon caves, copied with diamonds and a scale, and used
+ * Dragon Upgrade Templates (rework batch 5): found in dragon hoards (Ice and Fire's caves, the Umbral cave, the Thorn roost), copied with diamonds and a scale, and used
  * at a smithing table with dragonsteel on a set armour piece of the same dragon. Each upgraded piece takes 25% off that
- * dragon's breath (four: none at all) and adds 5% to the set's gauge from every kill (SetGauges).
+ * dragon's breath (four: none at all) and adds 15% to the set's gauge from every kill (SetGauges).
  */
 public final class Dragon {
     public static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, MysticalBees.MODID);
@@ -29,12 +29,15 @@ public final class Dragon {
     public static final RegistryObject<Item> FIRE_TEMPLATE = MysticalBees.ITEMS.register("fire_dragon_upgrade_smithing_template", () -> new DragonUpgradeTemplate("fire"));
     public static final RegistryObject<Item> ICE_TEMPLATE = MysticalBees.ITEMS.register("ice_dragon_upgrade_smithing_template", () -> new DragonUpgradeTemplate("ice"));
     public static final RegistryObject<Item> LIGHTNING_TEMPLATE = MysticalBees.ITEMS.register("lightning_dragon_upgrade_smithing_template", () -> new DragonUpgradeTemplate("lightning"));
+    public static final RegistryObject<Item> THORN_TEMPLATE = MysticalBees.ITEMS.register("thorn_dragon_upgrade_smithing_template", () -> new DragonUpgradeTemplate("thorn"));
+    public static final RegistryObject<Item> UMBRAL_TEMPLATE = MysticalBees.ITEMS.register("umbral_dragon_upgrade_smithing_template", () -> new DragonUpgradeTemplate("umbral"));
 
     public static final RegistryObject<RecipeSerializer<DragonUpgradeRecipe>> UPGRADE_SERIALIZER = SERIALIZERS.register("dragon_upgrade", DragonUpgradeRecipe.Serializer::new);
     public static final RegistryObject<Codec<DragonLoot>> LOOT = Ancient.LOOT.register("dragon_templates", () -> DragonLoot.CODEC);
 
     public static Item template(String kind) {
-        return switch (kind) { case "fire" -> FIRE_TEMPLATE.get(); case "ice" -> ICE_TEMPLATE.get(); default -> LIGHTNING_TEMPLATE.get(); };
+        return switch (kind) { case "fire" -> FIRE_TEMPLATE.get(); case "ice" -> ICE_TEMPLATE.get(); case "thorn" -> THORN_TEMPLATE.get();
+            case "umbral" -> UMBRAL_TEMPLATE.get(); default -> LIGHTNING_TEMPLATE.get(); };
     }
 
     /** Pieces worn, of any set, that carry this dragon's upgrade. */

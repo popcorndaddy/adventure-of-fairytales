@@ -13,7 +13,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 /**
  * Owner, 27 Dec: the five gauges fill from kills alone. Ten kills fill any gauge from empty; a kill in the set's own
- * place gives half as much again, and each dragon-upgraded armour piece of the set adds 5%. Gauges never drain.
+ * place gives half as much again, and each dragon-upgraded armour piece of the set adds 15%. Gauges never drain.
  */
 public final class SetGauges {
     @SubscribeEvent
