@@ -328,3 +328,10 @@ the walk-through is planned.
   goes on the shrine for set rituals. The Bee Queen also takes our combs and sometimes offers Ancient Amber, Field Notes or a
   caged rare bee. An Essence from the Sempiternal Sanctum is part of the Awakened Hive Altar cost. No Pollen Puff visits, no
   Bumblezone-only bees.
+- Colten: "for the filler bees, no effects on the hive itself. 1) sure im not sure what those shards are for though. 2) sure 3)
+  sure 4)yes 6) im not sure what either of these are for but sure 7) ok but i see no use in chorus fruit naturally honestly ,
+  maybe if it was put in some cooking recipe or something"
+- So: filler bees have no hive effects (produce only). Skyroot Bee (Aether, Ambrosium shards), Candy Bee (Alex's Caves Candy
+  Cavity), Radon Bee (Toxic Caves; produce to rethink without the hive job), Galena Bee (Magnetic Caves), Gloom Bee (the
+  Otherside), Chorus Bee (End; chorus feeds Ender's Delight cooking). Moving Productive Bees' nests into matching modded
+  biomes asked again.
