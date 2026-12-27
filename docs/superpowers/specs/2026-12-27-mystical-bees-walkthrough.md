@@ -269,3 +269,8 @@ the walk-through is planned.
 - So: Iron's Spells gets Honey Trap, Pollen Burst and Stinger Volley (Royal Command cut). Thriving crops count double for Ars
   Nouveau's crop source block. Hexerei: our waxes in its candles, bees tend its herbs. Forbidden and Arcanus: Ectoplasm and
   Soul Wax feed the Hephaestus Forge's souls; Golden Orchids are a Moon Bee flower. Enchantability explained (asked).
+- Colten: "i like the apotheosis idea, as long as its not a requirement since you said "it becomes part of finishing your
+  gear." 1) dont we have something that already helps make source gems? if not this is a great idea. 2) i like this idea."
+- So: sets get enchantability 20; enchanting stays optional (never needed to finish a set). Summon Swarm Ars glyph approved.
+  Source Bee approved unless Productive Bees or Mystical Agriculture already has a Source Gem bee or crop (check their files
+  first; if one exists, tie into it instead of duplicating). Our mod has none today.
