@@ -179,3 +179,6 @@ the walk-through is planned.
 - Working decor approved: "all but 10 and 11" = Honey Tap, Bee Smoker, Observation Hive, Honey Pot, Candle Rack, Mead Keg,
   Hand Honey Spinner, Comb Wind Chime, Bee Weathervane. Cut: Pressed Flower Frame, Straw Skep (also off the block list).
   Building-block families (beeswax, coloured wax, hive stone, comb panels, glass, lights) kept, no objection raised.
+- Decor recipes (Colten): "these are decorations, recipes should be cheap, make sense and use mostly vanilla ingredients. they
+  can dip into mod stuff if needed but its a decoration. the recipes also need to look right, make sense with requires items
+  and crafting layout"
