@@ -151,3 +151,9 @@ Built on a per-type table (`DragonKind`) so Astral, Thorn and Umbral reuse it; p
 - Book: `tools/fairy_book.py` gained the Dune page; only `entries/dragons/dune.json` was copied in, because the
   generator's Stormforged page is older than the hand-edited one in the repo (fix in the book rebuild).
 - Still to do before release: remove `/aof_dragontest`. Next: Astral, Thorn, Umbral (body fixes for ice/lightning).
+- 27 Dec 13:45, Colten's crash at startup: with Spartan Fire, Ice and Fire builds its block registry before our mod
+  starts; `BlockDragonforgeBricks.name` called our type-number mixin, which loaded `DragonKind`, which loaded
+  `NewDragons` mid-setup (null in `Map.of`). Fixed (`DragonKind` owns its `DragonType`, every mixin returns early for
+  Ice and Fire's own types). Reproduced and fixed on the bench with Spartan Fire, Spartan Weaponry and Spartan Toolkit
+  added (set `sp`); forge test passes there. Reinstalled as aof_buddies-1.33.0-dunetest2.jar (hash 3db1089b...).
+  Lesson: test new Ice and Fire mixins with Ice and Fire add-ons in the bench, not Ice and Fire alone.
