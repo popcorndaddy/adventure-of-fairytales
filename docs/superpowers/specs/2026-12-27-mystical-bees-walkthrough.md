@@ -116,3 +116,12 @@ the walk-through is planned.
   medium Mystical Agriculture essence, scaling up later; other-mod items where they make sense. Every set bee gets a rare wild
   home. Ember Bee job: hive guard (sets hostile mobs near its hive on fire, never players or pets). Muffled hives allowed near a
   silent grove, without angering bees or blocking anything (Productive Bees' expansion box sits on top of a hive).
+- Essence steps proposed: ritual Tertium, hybrid seeds Imperium, Crownflower Supremium, ingots Insanium. Other-mod items:
+  Iron's Spells runes (lightning, fire, nature) plus Twilight aurora blocks (Frost) and a Deeper and Darker soul block
+  (Wraith). Rare homes: Aether clouds, basalt deltas, Twilight glacier and Ice Maze, lush caves, soul sand valleys.
+- Colten: "1) are there runs for the other two that dont have one yet? it would match up and feel even. 2) the rare homes are
+  great. Also, i think that the rituals sound great, it would be cool so see some more "haunted" our soul like stuff happen in
+  the wraith ritual. and the grove ritual feels cool but girly, it should feel like earthy, not flowery. do with that as you
+  feel."
+- So: every ritual takes an Iron's Spells rune (Frost: ice rune, Wraith: blood rune, to check against the jar); Wraith
+  ritual more haunted; Grove ritual earthy, not flowery. Rare homes approved.
