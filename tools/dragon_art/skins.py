@@ -36,7 +36,7 @@ def seams(lum, alpha):
     mean = sum(pad[1 + dy:1 + dy + lum.shape[0], 1 + dx:1 + dx + lum.shape[1]] for dy in (-1, 0, 1) for dx in (-1, 0, 1)) / 9
     return (lum < mean - .06) & (alpha > 8)
 
-def bolts(solid, r, count):
+def bolts(solid, r, count, kinks=.25):
     """Jagged, forking paths like lightning, kept inside solid parts of the texture."""
     h, w = solid.shape; m = np.zeros_like(solid); ys, xs = np.nonzero(solid)
     if len(ys) == 0: return m
@@ -44,7 +44,7 @@ def bolts(solid, r, count):
         for _ in range(steps):
             if not (0 <= y < h and 0 <= x < w) or not solid[int(y), int(x)]: return
             m[int(y), int(x)] = True
-            if r.random() < .25: ang += r.choice([-.8, .8])                 # sharp kinks
+            if r.random() < kinks: ang += r.choice([-.8, .8])                # sharp kinks
             ang += r.normal(0, .15)
             y += np.sin(ang); x += np.cos(ang)
             if depth < 2 and r.random() < .05: walk(y, x, ang + r.choice([-1, 1]) * r.uniform(.5, 1.1), steps // 3, depth + 1)
@@ -52,36 +52,76 @@ def bolts(solid, r, count):
         i = r.integers(len(ys)); walk(float(ys[i]), float(xs[i]), r.uniform(0, 6.283), int(r.integers(26, 70)), 0)
     return m
 
-def glow_layer(kind, lum, alpha, seed):
+# where each kind of glow belongs, by body part (owner, 21:25: Obsidian was "crowded in the chest and face, but not the
+# wings like it should"): wings and tail carry most of it, the head almost none, horns, teeth and claws none
+PART_WEIGHT = [('membrane', 1.0), ('finger', .8), ('arm', .7), ('Tail', .6), ('Thigh', .4), ('Leg', .4), ('BodyLower', .22),
+               ('BodyUpper', .1), ('Neck', .1), ('Club', .5), ('Jaw', .05), ('HeadFront', .05), ('Head', .08)]
+
+def part_map(tbl, shape):
+    """How much glow each texture pixel may carry, from which model part uses it."""
+    import zipfile, json
+    z = zipfile.ZipFile(tbl); d = json.loads(z.read('model.json'))
+    k = shape[1] / d['textureWidth']; wmap = np.zeros(shape, np.float32)
+    def walk(cs):
+        for c in cs:
+            wgt = next((v for key, v in PART_WEIGHT if c['name'].startswith(key)), 0)
+            w, h, dd = c['dimensions']; u, v = c['txOffset']
+            y0, y1, x0, x1 = int(v * k), int((v + dd + h) * k), int(u * k), int((u + 2 * dd + 2 * w) * k)
+            wmap[y0:y1, x0:x1] = np.maximum(wmap[y0:y1, x0:x1], wgt)
+            walk(c.get('children', []))
+    walk(d['cubes'])
+    return wmap
+
+def aurora_frame(alpha, parts, t):
+    """Northern-light ribbons, green into violet, that drift and waver over time t (0..1 loops); mostly on the wings and back."""
+    h, w = alpha.shape; yy, xx = np.mgrid[0:h, 0:w]; g = np.zeros((h, w, 4), np.float32)
+    wgt = parts if parts is not None else np.full((h, w), .5, np.float32)
+    a = np.zeros((h, w), np.float32); T = 2 * np.pi * t
+    for fx, fy, ph in ((.05, .9, 0), (.037, 1.4, 2.1), (.061, .7, 4.0), (.028, 1.8, 5.3)):
+        wave = np.sin(xx * fx - T + np.sin(yy * .045 + ph + T) * fy * 2 + ph)
+        a = np.maximum(a, np.clip(1 - np.abs(wave) / .26, 0, 1) ** 1.2)
+    a *= np.clip(.25 + wgt, 0, 1)
+    m = (a > .05) & (alpha > 8)
+    tt = (np.sin(xx * .012 + yy * .02 - T) * .5 + .5)[m]
+    g[m, 0] = 80 + 140 * tt; g[m, 1] = 250 - 120 * tt; g[m, 2] = 180 + 75 * tt; g[m, 3] = 225 * a[m]
+    return g
+
+def caustic_frame(alpha, parts, t):
+    """Bright ripples like sunlight through moving ice, drifting slowly over time t; stronger on the thin wing membranes."""
+    h, w = alpha.shape; yy, xx = np.mgrid[0:h, 0:w]; g = np.zeros((h, w, 4), np.float32)
+    wgt = parts if parts is not None else np.full((h, w), .5, np.float32)
+    T = 2 * np.pi * t
+    v = np.abs(np.sin(xx * .11 + np.sin(yy * .07 + T) * 1.6 + T) + np.sin(yy * .13 - np.sin(xx * .05 - T) * 1.4 + T * 2) + .7 * np.sin((xx + yy) * .09 - T))
+    lines = np.clip(1 - v / .35, 0, 1) ** 1.5                                  # the bright network where the waves meet
+    a = lines * np.clip(.2 + wgt, 0, 1)
+    m = (a > .05) & (alpha > 8)
+    g[m, 0] = 205; g[m, 1] = 248; g[m, 2] = 255; g[m, 3] = 170 * a[m]
+    return g
+
+def glow_layer(kind, lum, alpha, seed, parts=None):
     h, w = lum.shape; g = np.zeros((h, w, 4), np.float32); r = np.random.default_rng(seed)
     if kind is None: return None
     yy, xx = np.mgrid[0:h, 0:w]
     if kind == 'lava':                                   # whole runs of scale seams glow like cooling lava, in patches
-        patch = (np.sin(xx * .045 + yy * .021) + np.sin(xx * .017 - yy * .052) + .6 * np.sin(xx * .11 + yy * .09)) > -.35
+        wgt = parts if parts is not None else np.full((h, w), .5, np.float32)
+        patch = (np.sin(xx * .045 + yy * .021) + np.sin(xx * .017 - yy * .052) + .6 * np.sin(xx * .11 + yy * .09)) > (1.6 - 3.4 * wgt)
         solid = alpha > 8                                # not on thin parts (wing bones, toes): they'd read as neon tubes
         for _ in range(5):                               # the texture is drawn at twice Tabula's scale: 7 px is a thin part
             e = solid.copy()
             for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)): e &= np.roll(np.roll(solid, dy, 0), dx, 1)
             solid = e
-        m = seams(lum, alpha) & patch & solid
-        heat = np.sin(xx * .2 + yy * .13) * .5 + .5
-        g[m, 0] = 255; g[m, 1] = (110 + 90 * heat)[m]; g[m, 2] = (20 + 30 * heat)[m]; g[m, 3] = 235
+        m = seams(lum, alpha) & patch & solid & (wgt > .02) & (wgt < 1)
+        wing = (wgt >= 1) & (alpha > 8)                  # on the wing membranes: forking fissures, like a lava field from above
+        m |= bolts(wing, r, max(6, int(wing.sum() / 260)), kinks=.12)
+        g[m, 0] = 255; g[m, 1] = 150; g[m, 2] = 40; g[m, 3] = 235
         near = np.zeros_like(m)                          # a dull red glow just around each crack
         for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)): near |= np.roll(np.roll(m, dy, 0), dx, 1)
         near &= ~m & (alpha > 8)
         g[near] = [190, 50, 10, 95]
     elif kind == 'aurora':                               # soft green-violet bands drifting across the scales
-        a = np.zeros((h, w), np.float32)
-        for k, (fx, fy, ph) in enumerate(((.05, .9, 0), (.037, 1.4, 2.1), (.061, .7, 4.0))):   # three thin ribbons, each wavering
-            wave = np.sin(xx * fx + np.sin(yy * .045 + ph) * fy * 2 + ph)
-            a = np.maximum(a, np.clip(1 - np.abs(wave) / .24, 0, 1) ** 1.2)
-        m = (a > .05) & (alpha > 8)
-        t = (np.sin(xx * .012 + yy * .02) * .5 + .5)[m]        # green fading to violet along each ribbon
-        g[m, 0] = 80 + 130 * t; g[m, 1] = 250 - 110 * t; g[m, 2] = 180 + 75 * t
-        g[m, 3] = 210 * a[m]
-    elif kind == 'frost':                                # frost catching the light along the scale edges
-        m = seams(lum, alpha) & (r.random((h, w)) < .07)
-        g[m] = [225, 252, 255, 70]
+        g = aurora_frame(alpha, parts, 0)
+    elif kind == 'frost':                                # light rippling through the ice (frame 0 of the caustics)
+        g = caustic_frame(alpha, parts, 0)
     elif kind in ('veins', 'edges', 'bolts'):            # forked lightning across the scales, never straight lines
         core, halo, per = {'veins': ((150, 220, 255, 235), (60, 140, 255, 90), 300),
                            'edges': ((236, 210, 255, 200), (170, 110, 240, 80), 380),
@@ -115,6 +155,31 @@ def eyes(src, colour):
     out = px.copy(); out[..., :3] = np.array(colour, np.float32) * np.clip(lum[..., None] * 1.2, 0, 1)
     return out
 
+FLOWS = 8
+# glows that move (owner, 21:25: "does it flow and move"): a slow wave of heat runs through the lava; the aurora drifts
+FLOW = {'lava': ((150, 28, 6), (255, 205, 80)), 'veins': ((40, 90, 200), (190, 240, 255)),
+        'edges': ((110, 70, 190), (245, 225, 255)), 'bolts': ((200, 150, 60), (255, 255, 245))}
+
+def flow_frames(g, cols):
+    """FLOWS frames of a glow layer with brightness travelling through it; the game blends between them."""
+    h, w = g.shape[:2]; yy, xx = np.mgrid[0:h, 0:w]
+    phase = xx * .05 + yy * .03 + np.sin(xx * .013 + yy * .021) * 2.5           # waves that bend, never straight bands
+    lit = g[..., 3] > 0; core = g[..., 3] > 120
+    out = []
+    for f in range(FLOWS):
+        if cols is None:                                                         # aurora: the ribbons themselves shimmer
+            heat = .5 + .5 * np.sin(phase * 1.7 - 2 * np.pi * f / FLOWS)
+            fr = g.copy(); fr[..., 3] = g[..., 3] * (.45 + .55 * heat)
+        else:
+            heat = .5 + .5 * np.sin(phase - 2 * np.pi * f / FLOWS)
+            lo, hi = np.array(cols[0], np.float32), np.array(cols[1], np.float32)
+            fr = np.zeros_like(g)
+            fr[..., :3] = lo + (hi - lo) * heat[..., None]
+            fr[..., 3] = np.where(core, 120 + 135 * heat, g[..., 3] * (.5 + .7 * heat))
+        fr[~lit] = 0
+        out.append(np.clip(fr, 0, 255))
+    return out
+
 def build(src, out, names):
     for name in names:
         folder, base, stops, kind, eye = SKINS[name]
@@ -125,9 +190,18 @@ def build(src, out, names):
                 if not os.path.exists(p): continue
                 img, lum, a = recolour(p, stops)
                 Image.fromarray(img.astype(np.uint8)).save(os.path.join(d, f'{name}_{stage}{suffix}.png'))
-                g = glow_layer(kind, lum, a, hash((name, stage)) & 0xffff)
+                tbl = os.path.join(src, '..', '..', 'models', 'tabula', folder, f'{folder}_base_male.tbl')
+                parts = part_map(tbl, lum.shape) if os.path.exists(tbl) else None
+                g = glow_layer(kind, lum, a, hash((name, stage)) & 0xffff, parts)
                 if g is not None and suffix == '':
                     Image.fromarray(g.astype(np.uint8)).save(os.path.join(d, f'{name}_{stage}_glow.png'))
+                    if kind == 'aurora' or kind == 'frost':                    # these move by being redrawn each frame
+                        frames = [(aurora_frame if kind == 'aurora' else caustic_frame)(a, parts, f / FLOWS) for f in range(FLOWS)]
+                        for f, fr in enumerate(frames):
+                            Image.fromarray(np.clip(fr, 0, 255).astype(np.uint8)).save(os.path.join(d, f'{name}_{stage}_glow_{f}.png'))
+                    elif kind in FLOW:
+                        for f, fr in enumerate(flow_frames(g, FLOW[kind])):
+                            Image.fromarray(fr.astype(np.uint8)).save(os.path.join(d, f'{name}_{stage}_glow_{f}.png'))
             pe = os.path.join(src, folder, f'{base}_{stage}_eyes.png')
             if os.path.exists(pe): Image.fromarray(eyes(pe, eye).astype(np.uint8)).save(os.path.join(d, f'{name}_{stage}_eyes.png'))
 
