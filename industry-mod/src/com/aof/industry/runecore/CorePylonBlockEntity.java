@@ -50,5 +50,8 @@ public class CorePylonBlockEntity extends BlockEntity {
     }
     @Override public CompoundTag getUpdateTag() { CompoundTag t = new CompoundTag(); saveAdditional(t); return t; }
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
-    @Override public net.minecraft.world.phys.AABB getRenderBoundingBox() { return new net.minecraft.world.phys.AABB(worldPosition).inflate(3, 4, 3); }
+    @Override public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        var box = new net.minecraft.world.phys.AABB(worldPosition).inflate(3, 4, 3);
+        return core == null ? box : box.minmax(new net.minecraft.world.phys.AABB(core).inflate(1, 3, 1));   // an extra pylon's beam reaches the Core
+    }
 }

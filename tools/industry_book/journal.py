@@ -357,22 +357,22 @@ CATEGORIES["resonance"] = ("Resonance", "The magic energy found in underground p
     ("attuner", "Resonance Attuner", "resonance_attuner", [
         spot("resonance_attuner", f"The {I('Resonance Attuner')} turns Raw Resonance into Resonance, the energy used by runes, "
                                   f"the Rune Core and the Arcane Quarry."),
-        text(f"Pour Raw Resonance in by bucket or pipe. Each mB makes 25 Resonance, at 1,000 a second, with no fuel. The crystal "
-             f"on top sends it to the nearest Resonance Cell within 12 blocks.", "Use"),
+        text(f"Pour Raw Resonance in by bucket or pipe. Each mB of Raw Resonance makes 1 mB of Resonance (25 Resonance), at 1,000 Resonance a second, with no fuel. The crystal "
+             f"on top sends it to the nearest tank within 12 blocks that holds Resonance or nothing.", "Use"),
         craft("resonance_attuner"),
     ]),
-    ("cell", "Resonance Cell", "resonance_cell", [
-        spot("resonance_cell", f"The {I('Resonance Cell')} stores 50,000 Resonance. Stacked Cells act as one store, filling from "
-                               f"the bottom."),
-        text("Rituals, sigils, the Arcane Quarry and the Rune Core draw Resonance from nearby Cells."),
-        craft("resonance_cell"),
+    ("storing_resonance", "Storing Resonance", "resonance_bucket", [      # owner, 26 Dec: Resonance is a liquid in tanks, not Cells
+        spot("resonance_bucket", f"{I('Resonance')} is a liquid. Keep it in any tank, carry it in a bucket, or pipe it like water. Each "
+                                 f"mB holds 25 Resonance, so a bucket holds 25,000 and a Copper Tank 200,000."),
+        text("Rituals, sigils, the Arcane Quarry and the Rune Core draw Resonance from tanks nearby. Look at a tank with Jade to see "
+             "how much Resonance it holds."),
     ]),
 ])
 
 CATEGORIES["runes"] = ("Runes", "Rituals at the Rune Table, and the sigils that change how machines work.", "rune_table", [
     ("rune_table", "Rune Table", "rune_table", [
         spot("rune_table", f"The {I('Rune Table')} performs rituals: it combines the item on it with the items on up to four "
-                           f"{I('Rune Pedestals')}, using Resonance from Cells within 6 blocks."),
+                           f"{I('Rune Pedestals')}, using Resonance from tanks within 6 blocks."),
         text(f"Place the pedestals on the diagonals, two blocks out from the table; the table shows where they go until all four "
              f"stand. Right-click the table and the pedestals with "
              f"the ingredients, then strike the table with a hammer or give it a redstone pulse.$(br2)JEI shows every ritual with "
@@ -390,7 +390,7 @@ CATEGORIES["runes"] = ("Runes", "Rituals at the Rune Table, and the sigils that 
         ritual("blank_sigil"),
     ]),
     ("kindling_sigil", "Kindling Sigil", "kindling_sigil", [
-        spot("kindling_sigil", f"On an Ember Generator or Hearth Smelter, the {I('Kindling Sigil')} burns Resonance from Cells "
+        spot("kindling_sigil", f"On an Ember Generator or Hearth Smelter, the {I('Kindling Sigil')} burns Resonance from tanks "
                                f"within 8 blocks instead of fuel."),
         ritual("kindling_sigil"),
     ]),
@@ -462,7 +462,7 @@ CATEGORIES["quarry"] = ("Arcane Quarry", "Mining an area automatically, and stor
              f"four spots where the {I('Quarry Pillars')} go. Pillars only count on those spots.", "Setting Up"),
         text(f"Put a pickaxe in the controller and press Start. The pickaxe's enchantments apply. It loses 1 durability every 6 "
              f"blocks and stops at 1 durability; a Mending pickaxe repairs itself from the experience the Quarry collects."
-             f"$(br2)Each block costs 2 Resonance from Cells within 8 blocks. It starts with 3 pickaxes, and each Speed Upgrade adds 2; Efficiency Upgrades "
+             f"$(br2)Each block costs 2 Resonance from tanks within 8 blocks. It starts with 3 pickaxes, and each Speed Upgrade adds 2; Efficiency Upgrades "
              f"lower the cost.", "Running"),
         text(f"Mined items go to a Rune Core whose range covers a pillar, or else into a container touching the controller. With "
              f"neither, the Quarry won't start.$(br2)"
@@ -525,10 +525,10 @@ JEI = {
     "budding_resonance": "Found in Resonance pockets underground, 1 to 4 per pocket. Grows Resonance crystals and never wears out.",
     "resonance_compass": "Points to the nearest Budding Resonance within 6 chunks.",
     "resonance_extractor": "Draws Raw Resonance from crystals within 6 blocks, up to 8 at once. Holds 8 buckets.",
-    "resonance_attuner": "Turns Raw Resonance into Resonance (25 per mB) and sends it to the nearest Resonance Cell within 12 blocks.",
-    "resonance_cell": "Stores 50,000 Resonance. Stacked Cells act as one store.",
+    "resonance_attuner": "Turns Raw Resonance into Resonance and sends it to the nearest tank within 12 blocks that holds Resonance or nothing.",
+    "resonance_bucket": "Resonance as a liquid: 25 Resonance in each mB, so a bucket holds 25,000. Keep it in any tank; runes, sigils, the Arcane Quarry and the Rune Core draw it from tanks nearby.",
     "inspectors_spectacles": "Worn on the head. Shows what an Assembler reaches, and Resonance crystals through stone within 16 blocks.",
-    "rune_table": "Performs rituals with up to four Rune Pedestals, using Resonance from nearby Cells. Strike it with a hammer or send a redstone pulse to begin.",
+    "rune_table": "Performs rituals with up to four Rune Pedestals, using Resonance from nearby tanks. Strike it with a hammer or send a redstone pulse to begin.",
     "rune_pedestal": "Holds one ritual ingredient. Place up to four on the diagonals, two blocks from a Rune Table.",
     "sigil": "Sneak-right-click a block's face to bind the sigil there; sneak-right-click with an empty hand to take it back.",
     "rune_core": "Joins all storage within 24 blocks into one inventory. Needs a 5x5 Core Flagstone floor and a Core Pylon on each corner; strike it with a hammer to wake it.",

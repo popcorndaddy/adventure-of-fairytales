@@ -96,6 +96,8 @@ LANG12 = {
   "block.aof_industry.rune_core.no_floor": "The Rune Core needs a 5 by 5 floor of Core Flagstone under it",
   "block.aof_industry.rune_core.no_pylons": "The Rune Core needs a Core Pylon on the floor at each of the four corners",
   "block.aof_industry.rune_core.asleep": "The Rune Core is whole: strike it with a hammer to wake it",
+  "block.aof_industry.rune_core.unloaded": "Moved %s items into the Rune Core",
+  "block.aof_industry.rune_core.unloaded_some": "Moved %s items into the Rune Core; %s didn't fit",
   "block.aof_industry.rune_core.kept": "The Rune Core will use this storage but leave its items where they are",
   "block.aof_industry.rune_core.joined": "The Rune Core will move this storage's items into its gems over time",
   "item.aof_industry.rough_gem": "Rough Gem",

@@ -7,7 +7,7 @@
   {
    "type": "patchouli:spotlight",
    "item": "aof_industry:rune_table",
-   "text": "The $(item)Rune Table$() performs rituals: it combines the item on it with the items on up to four $(item)Rune Pedestals$(), using Resonance from Cells within 6 blocks.",
+   "text": "The $(item)Rune Table$() performs rituals: it combines the item on it with the items on up to four $(item)Rune Pedestals$(), using Resonance from tanks within 6 blocks.",
    "link_recipe": true
   },
   {

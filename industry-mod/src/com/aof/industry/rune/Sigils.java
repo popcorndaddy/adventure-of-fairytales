@@ -29,9 +29,9 @@ public final class Sigils {
     /** Pay Resonance from the Cells within Kindling's reach of pos, or, in a Rune Core's range, from the Cells by the Core; false (and
      *  nothing taken) when there isn't enough. */
     public static boolean pay(Level level, BlockPos pos, long cost) {
-        if (com.aof.industry.resonance.CellBlockEntity.draw(level, pos, com.aof.industry.ServerConfig.KINDLING_REACH.get(), cost, true) >= cost) return true;
+        if (com.aof.industry.resonance.ResonanceStore.draw(level, pos, com.aof.industry.ServerConfig.KINDLING_REACH.get(), cost, true) >= cost) return true;
         var core = com.aof.industry.runecore.RuneCoreBlockEntity.covering(level, pos);
-        return core != null && com.aof.industry.resonance.CellBlockEntity.draw(level, core.getBlockPos(), com.aof.industry.ServerConfig.CORE_RANGE.get(), cost, true) >= cost;
+        return core != null && com.aof.industry.resonance.ResonanceStore.draw(level, core.getBlockPos(), com.aof.industry.ServerConfig.CORE_RANGE.get(), cost, true) >= cost;
     }
     /** The Plenty Sigil's roll: true when this result should come out one larger (and its Resonance is paid). */
     public static boolean plenty(Level level, BlockPos pos) {

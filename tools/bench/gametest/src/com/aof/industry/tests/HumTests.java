@@ -2,7 +2,8 @@ package com.aof.industry.tests;
 
 import com.aof.industry.Registry;
 import com.aof.industry.resonance.AttunerBlockEntity;
-import com.aof.industry.resonance.CellBlockEntity;
+import com.aof.industry.resonance.ResonanceFluid;
+import com.aof.industry.tank.TankBlockEntity;
 import com.aof.industry.resonance.ExtractorBlock;
 import com.aof.industry.resonance.ExtractorBlockEntity;
 import com.aof.industry.resonance.RawResonance;
@@ -19,7 +20,7 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 
-/** Chapter 10 (redesigned with the owner, 22 Dec): the Extractor drains crystals (walkthrough, 23 Dec: Budding Resonance regrows them, the rest stay dark), the one-block Attuner fills Cells, Cells stack and keep their charge. */
+/** Chapter 10 (redesigned with the owner, 22 Dec): the Extractor drains crystals (walkthrough, 23 Dec: Budding Resonance regrows them, the rest stay dark), the one-block Attuner fills the nearest tank with Resonance (owner, 26 Dec: Cells replaced by tanks), and drawing it keeps the change under one mB. */
 public final class HumTests {
     private HumTests() {}
     private static void is(boolean ok, String what) { if (!ok) throw new GameTestAssertException(what); }
@@ -48,30 +49,37 @@ public final class HumTests {
     }
 
     @InGame(ticks = 640)
-    public static void attunerFillsTheCellsBottomFirst(GameTestHelper h) {
-        BlockPos at = new BlockPos(1, 1, 1), low = new BlockPos(4, 1, 1), high = new BlockPos(4, 2, 1);
-        h.setBlock(at, Registry.RESONANCE_ATTUNER.get()); h.setBlock(low, Registry.RESONANCE_CELL.get()); h.setBlock(high, Registry.RESONANCE_CELL.get());
+    public static void attunerFillsTheNearestTank(GameTestHelper h) {
+        // owner, 26 Dec: Resonance is a liquid kept in tanks; the stream goes to the nearest one that holds Resonance or nothing
+        BlockPos at = new BlockPos(1, 1, 1), near = new BlockPos(4, 1, 1), far = new BlockPos(5, 1, 4), water = new BlockPos(3, 1, 1);
+        h.setBlock(at, Registry.RESONANCE_ATTUNER.get()); h.setBlock(near, Registry.COPPER_TANK.get()); h.setBlock(far, Registry.COPPER_TANK.get());
+        h.setBlock(water, Registry.COPPER_TANK.get());
+        ((TankBlockEntity) h.getBlockEntity(water)).tank().fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 1000), IFluidHandler.FluidAction.EXECUTE);
         var a = (AttunerBlockEntity) h.getBlockEntity(at);
         a.getCapability(ForgeCapabilities.FLUID_HANDLER).ifPresent(f -> f.fill(new FluidStack(RawResonance.STILL_FLUID.get(), 1000), IFluidHandler.FluidAction.EXECUTE));
         h.runAfterDelay(30, () -> is(a.tank().getFluidAmount() < 1000, "one block works by itself (walkthrough, 23 Dec)"));
         h.runAfterDelay(620, () -> {
-            var b = (CellBlockEntity) h.getBlockEntity(low); var t = (CellBlockEntity) h.getBlockEntity(high);
-            long total = b.stored() + t.stored() + a.buffer();
-            is(total == 25000 && a.tank().getFluidAmount() == 0, "a bucket makes 25,000, all of it attuned by now: " + total);
-            is(b.stored() > 0 && t.stored() == 0, "the bottom Cell fills first: " + b.stored() + " / " + t.stored());
+            var n = (TankBlockEntity) h.getBlockEntity(near); var f = (TankBlockEntity) h.getBlockEntity(far); var w = (TankBlockEntity) h.getBlockEntity(water);
+            int mb = n.tank().getFluidAmount() + f.tank().getFluidAmount();
+            is(a.tank().getFluidAmount() == 0 && mb * 25L + a.buffer() == 25000, "a bucket of Raw makes a bucket of Resonance (25,000): " + mb + " mB + " + a.buffer());
+            is(n.tank().getFluid().getFluid().isSame(ResonanceFluid.STILL_FLUID.get()) && f.tank().isEmpty(), "the nearest tank takes it: " + n.tank().getFluidAmount() + " / " + f.tank().getFluidAmount());
+            is(w.tank().getFluidAmount() == 1000 && w.tank().getFluid().getFluid().isSame(net.minecraft.world.level.material.Fluids.WATER), "a tank of water is passed by");
             h.succeed();
         });
     }
 
     @InGame(ticks = 20)
-    public static void aCellKeepsItsChargeWhenBroken(GameTestHelper h) {
-        BlockPos at = new BlockPos(1, 1, 1);
-        h.setBlock(at, Registry.RESONANCE_CELL.get());
-        var c = (CellBlockEntity) h.getBlockEntity(at);
-        c.insert(12345, false);
-        var drops = Block.getDrops(h.getBlockState(at), h.getLevel(), h.absolutePos(at), c, null, new ItemStack(Items.IRON_PICKAXE));
-        is(drops.size() == 1 && drops.get(0).getTag() != null && drops.get(0).getTag().getCompound("BlockEntityTag").getLong("Resonance") == 12345,
-                "the dropped Cell carries its 12,345: " + drops);
+    public static void aDrawTakesWholeMbAndKeepsTheChange(GameTestHelper h) {
+        BlockPos at = new BlockPos(1, 1, 1), user = new BlockPos(3, 1, 1);
+        h.setBlock(at, Registry.COPPER_TANK.get());
+        var t = (TankBlockEntity) h.getBlockEntity(at);
+        t.tank().fill(new FluidStack(ResonanceFluid.STILL_FLUID.get(), 10), IFluidHandler.FluidAction.EXECUTE);
+        var lv = h.getLevel(); BlockPos u = h.absolutePos(user);
+        long got = com.aof.industry.resonance.ResonanceStore.draw(lv, u, 8, 2, true);
+        is(got == 2 && t.tank().getFluidAmount() == 9, "2 Resonance takes one mB (25), keeping 23 as change: " + t.tank().getFluidAmount());
+        for (int i = 0; i < 11; i++) com.aof.industry.resonance.ResonanceStore.draw(lv, u, 8, 2, true);
+        is(t.tank().getFluidAmount() == 9, "the change pays for the next 11: " + t.tank().getFluidAmount());
+        is(com.aof.industry.resonance.ResonanceStore.draw(lv, u, 8, 1000, true) == 0 && t.tank().getFluidAmount() == 9, "all or nothing: 225 isn't enough for 1,000");
         h.succeed();
     }
 }

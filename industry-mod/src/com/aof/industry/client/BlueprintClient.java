@@ -57,7 +57,9 @@ public final class BlueprintClient {
         }
         if (!quill.isEmpty()) {
             BlockPos a = BlueprintQuillItem.corner(quill, "A"), c = BlueprintQuillItem.corner(quill, "B");
-            if (a != null && c == null && hit != null) c = hit.getBlockPos();
+            BlockPos aim = hit != null ? hit.getBlockPos() : BlueprintQuillItem.inTheAir(p);   // looking at nothing: the corner goes in the air
+            if (c == null && hit == null) box(ps, cam, buf, new AABB(aim).deflate(0.1), 0.75f, 0.85f, 1f);
+            if (a != null && c == null) c = aim;
             if (a != null && c != null) {
                 boolean fits = BlueprintRules.box(new int[]{a.getX(), a.getY(), a.getZ()}, new int[]{c.getX(), c.getY(), c.getZ()}, ServerConfig.BLUEPRINT_LARGEST.get()) != null;
                 AABB box = new AABB(a).minmax(new AABB(c));

@@ -1,5 +1,5 @@
 """Chapter 10 items and liquid: Raw Resonance (still and flowing, a recolour of vanilla's lava so it moves and glows the same way),
-and its bucket (vanilla's lava bucket recoloured). (The Resonance Phial was cut, owner 22 Dec: a Cell already carries Resonance.)
+and its bucket (vanilla's lava bucket recoloured). (The Resonance Phial was cut, owner 22 Dec. Resonance itself, the liquid, is resonance_liquid.py.)
     python3 liquid.py <assets/aof_industry>      (writes textures/block and textures/item)"""
 import json, os, sys
 from PIL import Image

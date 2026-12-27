@@ -2,7 +2,7 @@ package com.aof.industry.rune;
 
 import com.aof.industry.Registry;
 import com.aof.industry.anvil.HammerItem;
-import com.aof.industry.resonance.CellBlockEntity;
+import com.aof.industry.resonance.ResonanceStore;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -34,7 +34,7 @@ import java.util.List;
 public class RuneTableBlockEntity extends BlockEntity {
     /** Where pedestals go: the four diagonals two blocks out, level with the table. */
     public static final BlockPos[] PEDESTALS = {new BlockPos(-2, 0, -2), new BlockPos(2, 0, -2), new BlockPos(-2, 0, 2), new BlockPos(2, 0, 2)};
-    private static int cellReach() { return com.aof.industry.ServerConfig.RITUAL_CELL_REACH.get(); }
+    private static int cellReach() { return com.aof.industry.ServerConfig.RITUAL_TANK_REACH.get(); }
 
     private ItemStack centre = ItemStack.EMPTY, result = ItemStack.EMPTY, making = ItemStack.EMPTY;
     private final List<ItemStack> taken = new ArrayList<>();       // what the ritual took, with...
@@ -83,7 +83,7 @@ public class RuneTableBlockEntity extends BlockEntity {
         RuneRitualRecipe found = null;
         for (RuneRitualRecipe r : level.getRecipeManager().getAllRecipesFor(Registry.RUNE_RITUAL.get())) if (r.matches(centre, on)) { found = r; break; }
         if (found == null) { tell(who, "block.aof_industry.rune_table.nothing"); level.playSound(null, worldPosition, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 0.8f, 0.7f); return; }
-        if (found.resonance() > 0 && CellBlockEntity.draw(level, worldPosition, cellReach(), found.resonance(), true) < found.resonance()) {
+        if (found.resonance() > 0 && ResonanceStore.draw(level, worldPosition, cellReach(), found.resonance(), true) < found.resonance()) {
             tell(who, "block.aof_industry.rune_table.resonance", found.resonance(), cellReach()); return;
         }
         if (centre.getItem() instanceof com.aof.industry.runecore.ScryingOrbItem && com.aof.industry.runecore.ScryingOrbItem.attuned(centre)

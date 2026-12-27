@@ -20,14 +20,14 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.IntValue POCKET_RARITY, COMPASS_REACH, SPECTACLES_RANGE, SPECTACLES_CRYSTALS;
     public static final ForgeConfigSpec.DoubleValue ECHO_BLOOM_CHANCE, RESONANCE_GROWTH;
     public static final ForgeConfigSpec.DoubleValue EXTRACTOR_DRAW;
-    public static final ForgeConfigSpec.IntValue KINDLING_PER_TICK, KINDLING_REACH, RITUAL_CELL_REACH, GATHER_RANGE, PLENTY_COST;
+    public static final ForgeConfigSpec.IntValue KINDLING_PER_TICK, KINDLING_REACH, RITUAL_TANK_REACH, GATHER_RANGE, PLENTY_COST;
     public static final ForgeConfigSpec.DoubleValue PLENTY_CHANCE;
     public static final ForgeConfigSpec.IntValue CORE_RANGE, LANTERN_RANGE, CORE_MOST_CONTAINERS, CORE_EXTRA_PYLONS, CORE_HANDFUL, CORE_DRAIN_EVERY, CORE_MOST_CHUNKS;
     public static final ForgeConfigSpec.BooleanValue CORE_EMPTIES_CONTAINERS;
     public static final ForgeConfigSpec.LongValue GEM_ROUGH, GEM_CUT, GEM_POLISHED, GEM_RADIANT;
-    public static final ForgeConfigSpec.IntValue EXTRACTOR_REACH, EXTRACTOR_MOST, SLIVER_MB, BLOOM_MB, CLUSTER_MB, ATTUNE_RATE, RESONANCE_PER_MB, CELL_CAPACITY, STREAM_REACH;
+    public static final ForgeConfigSpec.IntValue EXTRACTOR_REACH, EXTRACTOR_MOST, SLIVER_MB, BLOOM_MB, CLUSTER_MB, ATTUNE_RATE, RESONANCE_PER_MB, STREAM_REACH;
     public static final ForgeConfigSpec.BooleanValue ANVIL_BEAT;
-    public static final ForgeConfigSpec.IntValue QUARRY_MOST_SIZE, QUARRY_MOST_TUNNEL, QUARRY_RESONANCE, QUARRY_CELL_REACH, QUARRY_MOST_OFFSET, QUARRY_WEAR_EVERY, TANK_COPPER, TANK_EMBERBRASS, TANK_MOONSILVER, WISDOM_RANGE;
+    public static final ForgeConfigSpec.IntValue QUARRY_MOST_SIZE, QUARRY_MOST_TUNNEL, QUARRY_RESONANCE, QUARRY_TANK_REACH, QUARRY_MOST_OFFSET, QUARRY_WEAR_EVERY, TANK_COPPER, TANK_EMBERBRASS, TANK_MOONSILVER, WISDOM_RANGE;
 
     public static final ForgeConfigSpec.BooleanValue ROTATION;
     public static final ForgeConfigSpec.DoubleValue ROTATION_SPEED, ENGINE_SPEED;
@@ -114,17 +114,16 @@ public final class ServerConfig {
         CLUSTER_MB = b.comment("mB of Raw Resonance a Resonance Cluster holds.").defineInRange("clusterHolds", 1500, 0, 100000);
         ATTUNE_RATE = b.comment("Resonance the Attuner makes each tick (20 ticks = 1 second).").defineInRange("attuneRate", 50, 1, 10000);
         RESONANCE_PER_MB = b.comment("Resonance made from each mB of Raw Resonance.").defineInRange("resonancePerMb", 25, 1, 1000);
-        CELL_CAPACITY = b.comment("Resonance one Resonance Cell holds.").defineInRange("cellCapacity", 50000, 1000, 10_000_000);
-        STREAM_REACH = b.comment("How many blocks the Attuner's stream of light reaches to find a Cell.").defineInRange("streamReach", 12, 2, 32);
+        STREAM_REACH = b.comment("How many blocks the Attuner's stream of light reaches to find a tank for its Resonance.").defineInRange("streamReach", 12, 2, 32);
         b.pop();
         b.push("sigils");
-        KINDLING_PER_TICK = b.comment("Resonance a Kindling sigil takes from the Cells for each tick of fire (20 ticks = 1 second).",
-                "At 2, a Cell of 50,000 keeps one smelter burning about 20 minutes.").defineInRange("kindlingPerTick", 2, 0, 1000);
-        KINDLING_REACH = b.comment("How many blocks away a Kindling sigil draws from Resonance Cells.").defineInRange("kindlingReach", 8, 2, 32);
+        KINDLING_PER_TICK = b.comment("Resonance a Kindling sigil takes from tanks of Resonance nearby for each tick of fire (20 ticks = 1 second).",
+                "At 2, a full Copper Tank (8,000) keeps one smelter burning about 3 minutes.").defineInRange("kindlingPerTick", 2, 0, 1000);
+        KINDLING_REACH = b.comment("How many blocks away a Kindling sigil draws from tanks of Resonance.").defineInRange("kindlingReach", 8, 2, 32);
         GATHER_RANGE = b.comment("How many blocks away a Gathering Sigil pulls loose items into its storage.").defineInRange("gatheringRange", 8, 1, 32);
         PLENTY_CHANCE = b.comment("Chance a Plenty Sigil gives one more of what a Crusher, Sifter, Mixing Vat or Quarry makes.").defineInRange("plentyChance", 0.1, 0.0, 1.0);
-        PLENTY_COST = b.comment("Resonance each extra item from a Plenty Sigil costs, taken from Cells nearby.").defineInRange("plentyCost", 250, 0, 1000000);
-        RITUAL_CELL_REACH = b.comment("How many blocks away the Rune Table draws Resonance for a ritual.").defineInRange("ritualCellReach", 6, 2, 32);
+        PLENTY_COST = b.comment("Resonance each extra item from a Plenty Sigil costs, taken from tanks of Resonance nearby.").defineInRange("plentyCost", 250, 0, 1000000);
+        RITUAL_TANK_REACH = b.comment("How many blocks away the Rune Table draws Resonance for a ritual.").defineInRange("ritualTankReach", 6, 2, 32);
         b.pop();
         b.push("rune_core");
         CORE_RANGE = b.comment("How many blocks around it the Rune Core reaches chests and other storage.").defineInRange("range", 24, 4, 64);
@@ -200,9 +199,9 @@ public final class ServerConfig {
         b.push("quarry");
         QUARRY_MOST_SIZE = b.comment("The widest and longest the Arcane Quarry's area may be, in blocks.").defineInRange("mostSize", 64, 1, 256);
         QUARRY_MOST_TUNNEL = b.comment("The deepest it may be set to dig; also how far a Quarry on a wall tunnels when set to Bedrock.").defineInRange("mostDepth", 128, 1, 512);
-        QUARRY_RESONANCE = b.comment("Resonance each block takes from the Cells (Efficiency Upgrades take 15% off each).",
-                "At 2, a Cell of 50,000 digs about 25,000 blocks.").defineInRange("resonancePerBlock", 2, 0, 10000);
-        QUARRY_CELL_REACH = b.comment("How many blocks from the Quarry Controller it looks for Cells.").defineInRange("cellReach", 8, 2, 32);
+        QUARRY_RESONANCE = b.comment("Resonance each block takes from tanks of Resonance (Efficiency Upgrades take 15% off each).",
+                "At 2, a full Copper Tank (8,000) digs about 4,000 blocks.").defineInRange("resonancePerBlock", 2, 0, 10000);
+        QUARRY_TANK_REACH = b.comment("How many blocks from the Quarry Controller it looks for tanks of Resonance.").defineInRange("tankReach", 8, 2, 32);
         QUARRY_MOST_OFFSET = b.comment("The farthest the area may start from the Quarry Controller, in blocks.").defineInRange("mostOffset", 10, 1, 32);
         QUARRY_WEAR_EVERY = b.comment("The pickaxe loses 1 durability for every this many blocks (Unbreaking stretches it; it stops at 1 durability left, never breaking).")
                 .defineInRange("blocksPerDurability", 6, 1, 1000);
@@ -228,7 +227,7 @@ public final class ServerConfig {
                 .defineInRange("findChance", 0.03, 0.0, 1.0);
         b.pop();
         b.push("blueprints");
-        BLUEPRINT_LARGEST = b.comment("The longest side of a box the Blueprint Quill can draw, in blocks.").defineInRange("largestBox", 32, 4, 64);
+        BLUEPRINT_LARGEST = b.comment("The longest side of a box the Blueprint Quill can draw, in blocks.").defineInRange("largestBox", 100, 4, 100);
         BLUEPRINT_STORAGE_RANGE = b.comment("How far (in blocks, each way) the Blueprint Table counts your storage for its materials list. In a Rune Core's range it counts the Core's whole storage instead.")
                 .defineInRange("storageRange", 16, 1, 64);
         BLUEPRINT_BUILDS_PER_SECOND = b.comment("Blocks an awake Rune Core sends out to a Builder's Stake each second.").defineInRange("coreBuildsPerSecond", 4, 1, 20);

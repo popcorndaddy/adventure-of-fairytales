@@ -112,7 +112,7 @@ public final class IndustryJei implements IModPlugin {
         info(r, Registry.PICKAXE_UPGRADE.get(), "jei.aof_industry.info.pickaxe_upgrade");
         // the magic chapters: item id -> page (written with the journal by tools/industry_book/journal.py)
         String[][] later = {{"budding_resonance", "budding_resonance"}, {"resonance_compass", "resonance_compass"}, {"resonance_extractor", "resonance_extractor"},
-                {"resonance_attuner", "resonance_attuner"}, {"resonance_cell", "resonance_cell"}, {"inspectors_spectacles", "inspectors_spectacles"},
+                {"resonance_attuner", "resonance_attuner"}, {"resonance_bucket", "resonance_bucket"}, {"inspectors_spectacles", "inspectors_spectacles"},
                 {"rune_table", "rune_table"}, {"rune_pedestal", "rune_pedestal"}, {"kindling_sigil", "sigil"}, {"wisdom_sigil", "sigil"},
                 {"gathering_sigil", "sigil"}, {"plenty_sigil", "sigil"}, {"mending_sigil", "sigil"}, {"rune_core", "rune_core"}, {"core_pylon", "core_pylon"},
                 {"core_flagstone", "core_flagstone"}, {"rough_gem", "gem"}, {"cut_gem", "gem"}, {"polished_gem", "gem"}, {"radiant_gem", "gem"},
@@ -310,7 +310,7 @@ public final class IndustryJei implements IModPlugin {
     }
 
     /** The centre item in the middle, the four pedestals round it at the corners (as they stand round the table), the result to the
-     *  right, and the Resonance the ritual draws from Cells written underneath. */
+     *  right, and the Resonance the ritual draws from tanks written underneath. */
     static final class RitualCategory implements IRecipeCategory<com.aof.industry.rune.RuneRitualRecipe> {
         private final IDrawable icon, arrow;
         RitualCategory(IGuiHelper g) {

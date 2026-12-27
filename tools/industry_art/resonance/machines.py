@@ -3,8 +3,6 @@
   extractor  a stone plinth, an iron firebox with a glowing grate at the front, a glass belly of Raw Resonance in brass bands, and
              a brass tap driven into the block behind it (the Budding Resonance); an iron lid with a valve wheel
   attuner    one block: a glass tub that shows its Raw Resonance (attuner_level_1..8), a glass neck it clears in, a brass collar and prongs, a floating crystal
-  cell       a jar of light: an iron lid and foot with brass rings and knob, iron corner posts, glass between; the light fills in 8 steps
-             (resonance_cell_level_1..8, drawn over the jar by the blockstate)
 Moving and glowing parts (the swirl, the stream of light) are drawn by the renderers.
     python3 machines.py <assets/aof_industry>"""
 import json, math, os, sys, importlib.util
@@ -154,22 +152,6 @@ box(X, (7, 15.6, 7), (9, 18.8, 9), 'crystal', glow=True)
 box(X, (7, 15.8, 7), (9, 18.6, 9), 'crystal', glow=True, rot={"origin": [8, 17.2, 8], "axis": "y", "angle": 45})
 box(X, (7.4, 18.8, 7.4), (8.6, 20, 8.6), 'crystal', glow=True); box(X, (7.4, 14.6, 7.4), (8.6, 15.6, 8.6), 'crystal', glow=True)
 box(X, (7.7, 20, 7.7), (8.3, 20.6, 8.3), 'crystal', glow=True)
-
-# -- the Cell (the jar; its light is cell_level_N). Iron and brass, to match the Extractor and Attuner (owner's pick of three,
-#    22 Dec, after the first Moonsilver jar's colours didn't land) ---------------------------------------------------------------
-def cell(part, cap, trim, post):
-    box(part, (2, 0, 2), (14, 2, 14), cap)                                      # foot
-    box(part, (2.5, 2, 2.5), (13.5, 2.8, 13.5), trim)                           # ring the glass sits in
-    box(part, (2.5, 12.7, 2.5), (13.5, 13.5, 13.5), trim)                       # and under the lid
-    box(part, (2, 13.5, 2), (14, 15, 14), cap)                                  # lid
-    box(part, (4.5, 15, 4.5), (11.5, 15.6, 11.5), cap)                          # its raised top
-    box(part, (7, 15.6, 7), (9, 16.4, 9), trim)                                 # knob
-    for x, z in ((2.5, 2.5), (12.5, 2.5), (2.5, 12.5), (12.5, 12.5)): box(part, (x, 2.8, z), (x + 1, 12.7, z + 1), post)
-    box(part, (3, 2.8, 3), (13, 12.7, 13), 'glass')
-    for x, z in ((2.2, 2.2), (13.2, 2.2), (2.2, 13.2), (13.2, 13.2)): box(part, (x, 0.6, z), (x + .6, 1.4, z + .6), trim)   # foot bolts
-cell('cell', 'iron', 'brass', 'iron')
-for n in range(1, 9):
-    box(f'cell_level_{n}', (4, 2.8, 4), (12, 2.8 + 9.9 * n / 8 - 0.02, 12), 'glow', glow=True)
 
 def element(part, i, e):
     out = {"from": [round(v, 3) for v in e['lo']], "to": [round(v, 3) for v in e['hi']], "faces": {}}

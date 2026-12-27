@@ -50,10 +50,34 @@ public class RuneCoreBlock extends BaseEntityBlock {
             else e.awaken();
             return InteractionResult.CONSUME;
         }
+        if (e.awake() && unload(e, held, who)) return InteractionResult.CONSUME;
         if (e.awake() && who instanceof ServerPlayer sp) { e.open(sp); return InteractionResult.CONSUME; }
         String missing = e.missingPart();
         who.displayClientMessage(Component.translatable(missing != null ? "block.aof_industry.rune_core." + missing : "block.aof_industry.rune_core.asleep"), true);
         return InteractionResult.CONSUME;
+    }
+
+    /** Owner, 26 Dec: a fast way to empty a backpack into the Core. Using a backpack (or anything else that carries items inside
+     *  it) on an awake Core moves everything the Core has room for out of it; the backpack itself stays in your hand. */
+    static boolean unload(RuneCoreBlockEntity e, net.minecraft.world.item.ItemStack held, Player who) {
+        if (held.isEmpty() || held.getItem() instanceof GemItem) return false;
+        var inside = held.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER).resolve().orElse(null);
+        if (inside == null || inside.getSlots() == 0) return false;
+        int moved = 0, left = 0;
+        for (int i = 0; i < inside.getSlots(); i++) {
+            var in = inside.getStackInSlot(i); if (in.isEmpty()) continue;
+            var took = inside.extractItem(i, in.getCount(), true);
+            if (took.isEmpty()) continue;
+            var rest = e.store().insert(took.copy(), false);
+            int n = took.getCount() - rest.getCount();
+            if (n > 0) { inside.extractItem(i, n, false); moved += n; }
+            left += rest.getCount();
+        }
+        if (moved == 0 && left == 0) return false;                              // an empty backpack: open the Core as usual
+        who.displayClientMessage(Component.translatable(left > 0 ? "block.aof_industry.rune_core.unloaded_some" : "block.aof_industry.rune_core.unloaded",
+                moved, left), true);
+        e.getLevel().playSound(null, e.getBlockPos(), net.minecraft.sounds.SoundEvents.BUNDLE_DROP_CONTENTS, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.0f);
+        return true;
     }
 
     @Override public void onRemove(BlockState s, Level l, BlockPos p, BlockState n, boolean moving) {

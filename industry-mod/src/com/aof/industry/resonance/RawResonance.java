@@ -66,8 +66,8 @@ public final class RawResonance {
     public static void register(IEventBus bus) { TYPES.register(bus); FLUIDS.register(bus); }
 
     /** Whatever wades in glows for a few seconds. */
-    static final class Glowing extends LiquidBlock {
-        Glowing(java.util.function.Supplier<? extends FlowingFluid> f, BlockBehaviour.Properties p) { super(f, p); }
+    public static final class Glowing extends LiquidBlock {
+        public Glowing(java.util.function.Supplier<? extends FlowingFluid> f, BlockBehaviour.Properties p) { super(f, p); }
         @Override public void entityInside(BlockState state, Level level, BlockPos pos, Entity e) {
             if (!level.isClientSide && e instanceof LivingEntity l && level.getGameTime() % 20 == 0)
                 l.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0, true, false));

@@ -202,14 +202,17 @@ public final class Blueprint {
         CompoundTag t = new CompoundTag();
         t.putIntArray("Size", new int[]{sx, sy, sz}); if (ground > 0) t.putInt("Ground", ground);
         ListTag p = new ListTag(); for (BlockState s : palette) p.add(NbtUtils.writeBlockState(s)); t.put("Palette", p);
-        t.putIntArray("Blocks", BlueprintRules.encode(cells));
+        t.putByteArray("Packed", BlueprintRules.pack(BlueprintRules.encode(cells)));   // squeezed: a 100-block box still fits on an item
         return t;
     }
+    /** How many bytes this plan takes on an item. An item's data must stay under 2 MB or the game refuses to send it to you. */
+    public int savedBytes() { return BlueprintRules.pack(BlueprintRules.encode(cells)).length + 64 * palette.size() + 64; }
     public static Blueprint load(CompoundTag t) {
         int[] size = t.getIntArray("Size"); if (size.length != 3 || size[0] < 1 || size[1] < 1 || size[2] < 1 || (long) size[0] * size[1] * size[2] > 1 << 20) return null;
         List<BlockState> palette = new ArrayList<>();
         for (Tag e : t.getList("Palette", Tag.TAG_COMPOUND)) palette.add(NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), (CompoundTag) e));
-        int[] cells = BlueprintRules.decode(t.getIntArray("Blocks"), size[0] * size[1] * size[2]);
+        int[] runs = t.contains("Packed") ? BlueprintRules.unpack(t.getByteArray("Packed")) : t.getIntArray("Blocks");   // "Blocks": drawn before 26 Dec
+        int[] cells = BlueprintRules.decode(runs, size[0] * size[1] * size[2]);
         for (int i = 0; i < cells.length; i++) if (cells[i] < 0 || cells[i] > palette.size()) cells[i] = 0;
         return new Blueprint(size[0], size[1], size[2], t.getInt("Ground"), palette, cells, List.of());
     }

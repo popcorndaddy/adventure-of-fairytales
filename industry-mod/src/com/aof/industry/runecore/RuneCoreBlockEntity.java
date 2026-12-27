@@ -172,10 +172,18 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
     }
     /** How full it is, 0 to 1: the gems' light turns red as it fills. */
     public float fill() { long cap = held.capacity(); return cap <= 0 || cap == Long.MAX_VALUE ? 0 : (float) Math.min(1, held.total() / (double) cap); }
-    /** Something went in or came out: save, and tell the pylons how full it is now. */
+    /** Something went in or came out: save, and tell each pylon how full its own gem is. The gems fill one after another (the
+     *  four corners first, then the extra pylons), so each gem's beam shows its own share (owner, 26 Dec: "the lines from gems
+     *  going into the core are the thing that needs to change color with how full each gem is"). */
     public void heldChanged() {
         setChanged();
-        float f = fill(); for (CorePylonBlockEntity p : pylons()) p.setFill(f);
+        long left = held.total();
+        for (CorePylonBlockEntity p : pylons()) {
+            long cap = p.gem().getItem() instanceof GemItem g ? g.capacity() : 0;
+            if (cap <= 0) { p.setFill(0); continue; }
+            long in = Math.min(left, cap); left -= in;
+            p.setFill((float) (in / (double) cap));
+        }
     }
 
     public void awaken() {
@@ -323,7 +331,7 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
                 want -= inAir(s); if (want <= 0) continue;
                 ItemStack got = h.extractItem(i, want, false); if (got.isEmpty()) continue;
                 flights.add(new CoreFlight(got, Vec3.atCenterOf(p).add(0, .5, 0), crystal(), level.getGameTime()));
-                setChanged(); sync(); return;
+                syncLater(); return;
             }
         }
     }
@@ -343,14 +351,14 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
                 n -= fits.getCount(); if (n <= 0) continue;
                 ItemStack got = gems.extract(k.key(), n, false); if (got.isEmpty()) continue;
                 flights.add(new CoreFlight(got, crystal(), Vec3.atCenterOf(p).add(0, .5, 0), level.getGameTime(), p.immutable()));
-                setChanged(); sync(); return;
+                syncLater(); return;
             }
         }
     }
     /** Something sent to the Core from elsewhere (the Arcane Quarry): it floats from {@code from} to the crystal and is stored. */
     public void receive(ItemStack s, Vec3 from) {
         if (level == null || level.isClientSide || s.isEmpty()) return;
-        flights.add(new CoreFlight(s.copy(), from, crystal(), level.getGameTime())); setChanged(); sync();
+        flights.add(new CoreFlight(s.copy(), from, crystal(), level.getGameTime())); syncLater();
     }
     private int inAir(ItemStack s) { int n = 0; for (CoreFlight f : flights) if (ItemStack.isSameItemSameTags(f.stack(), s)) n += f.stack().getCount(); return n; }
     private void land() {
@@ -372,7 +380,7 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
     private void landAll() { for (CoreFlight f : flights) store(f.stack()); flights.clear(); }
     /** Sends a block out to its place in a Blueprint's building (BlueprintBuilder picks it and takes it from storage). */
     public void sendOut(ItemStack s, BlockPos to, CoreFlight.Build build) {
-        flights.add(new CoreFlight(s, crystal(), Vec3.atCenterOf(to), level.getGameTime(), to.immutable(), build)); setChanged(); sync();
+        flights.add(new CoreFlight(s, crystal(), Vec3.atCenterOf(to), level.getGameTime(), to.immutable(), build)); syncLater();
     }
     private int nextOut;
     /** Puts a stack in the Core's storage; whatever can't go anywhere drops beside the Core. */
@@ -384,6 +392,7 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
 
     // ---- ticking ----
     public static void serverTick(Level level, BlockPos pos, BlockState s, RuneCoreBlockEntity e) {
+        if (e.syncSoon) { e.syncSoon = false; e.sync(); }                      // last tick's new flights, sent together
         if (--e.checkIn <= 0) {
             e.checkIn = 20;
             if (e.awake() && e.missingPart() != null) e.sleep();
@@ -487,10 +496,10 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
             if (c.contains("Into") && c.contains("Build")) {
                 BlockPos into = BlockPos.of(c.getLong("Into")); CompoundTag b = c.getCompound("Build");
                 var st = b.contains("State") ? net.minecraft.nbt.NbtUtils.readBlockState(net.minecraft.core.registries.BuiltInRegistries.BLOCK.asLookup(), b.getCompound("State")) : null;
-                flights.add(new CoreFlight(ItemStack.of(c), from, Vec3.atCenterOf(into), c.getLong("Start"), into, new CoreFlight.Build(st, b.getFloat("Yaw"))));
+                flights.add(new CoreFlight(ItemStack.of(c), from, Vec3.atCenterOf(into), started(c.getLong("Start")), into, new CoreFlight.Build(st, b.getFloat("Yaw"))));
             }
-            else if (c.contains("Into")) { BlockPos into = BlockPos.of(c.getLong("Into")); flights.add(new CoreFlight(ItemStack.of(c), from, Vec3.atCenterOf(into).add(0, .5, 0), c.getLong("Start"), into)); }
-            else flights.add(new CoreFlight(ItemStack.of(c), from, crystal(), c.getLong("Start")));
+            else if (c.contains("Into")) { BlockPos into = BlockPos.of(c.getLong("Into")); flights.add(new CoreFlight(ItemStack.of(c), from, Vec3.atCenterOf(into).add(0, .5, 0), started(c.getLong("Start")), into)); }
+            else flights.add(new CoreFlight(ItemStack.of(c), from, crystal(), started(c.getLong("Start"))));
         }
     }
     private boolean forClient;
@@ -501,5 +510,12 @@ public class RuneCoreBlockEntity extends BlockEntity implements MenuProvider {
     }
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
     private void sync() { setChanged(); if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3); }
+    /** Owner, 26 Dec: with many items coming in, a full update for each one flooded the connection and the floating items stalled
+     *  and jumped. New flights are now sent together, once a tick at most. */
+    /** On the client, a flight that by the server's clock hasn't started yet starts now: a client a moment behind the server
+     *  would otherwise hold it still before it moved. */
+    private long started(long start) { return level != null && level.isClientSide ? Math.min(start, level.getGameTime()) : start; }
+    private boolean syncSoon;
+    private void syncLater() { setChanged(); syncSoon = true; }
     @Override public net.minecraft.world.phys.AABB getRenderBoundingBox() { return new net.minecraft.world.phys.AABB(worldPosition).inflate(4, 5, 4); }
 }

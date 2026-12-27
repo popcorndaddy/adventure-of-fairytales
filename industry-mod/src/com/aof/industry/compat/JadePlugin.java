@@ -38,18 +38,23 @@ public final class JadePlugin implements IWailaPlugin {
         r.registerBlockComponent(Belt.INSTANCE, com.aof.industry.wheel.WaterWheelBlock.class);
     }
 
-    /** A tank (Ch 14): Jade lists the liquid and amount itself; this adds the levels of experience it holds and its Wisdom Sigil. */
+    /** A tank (Ch 14): Jade lists the liquid and amount itself; this adds the levels of experience it holds, its Wisdom Sigil, and how
+     *  much Resonance its Resonance comes to. */
     enum Tanks implements IBlockComponentProvider, snownee.jade.api.IServerDataProvider<BlockAccessor> {
         INSTANCE;
         @Override public void appendServerData(net.minecraft.nbt.CompoundTag t, BlockAccessor a) {
             if (!(a.getBlockEntity() instanceof com.aof.industry.tank.TankBlockEntity tank)) return;
             t.putInt("AofXp", tank.experience()); t.putBoolean("AofWisdom", tank.wisdom());
+            if (tank.tank().getFluid().getFluid().isSame(com.aof.industry.resonance.ResonanceFluid.STILL_FLUID.get()))
+                t.putLong("AofResonance", (long) tank.tank().getFluidAmount() * com.aof.industry.resonance.ResonanceStore.PER_MB);
         }
         @Override public void appendTooltip(ITooltip t, BlockAccessor a, IPluginConfig c) {
             var d = a.getServerData();
             if (d.getInt("AofXp") > 0) t.add(Component.translatable("tooltip.aof_industry.tank.jade_levels",
                     com.aof.industry.tank.TankRules.levelsIn(d.getInt("AofXp")), String.format("%,d", d.getInt("AofXp"))).withStyle(ChatFormatting.GREEN));
             if (d.getBoolean("AofWisdom")) t.add(Component.translatable("tooltip.aof_industry.tank.wisdom").withStyle(ChatFormatting.DARK_GREEN));
+            // Jade lists the liquid and its mB itself; for Resonance it also says how much Resonance that is (25 to the mB)
+            if (d.contains("AofResonance")) t.add(Component.translatable("tooltip.aof_industry.tank.resonance", String.format("%,d", d.getLong("AofResonance"))).withStyle(ChatFormatting.AQUA));
         }
         @Override public ResourceLocation getUid() { return new ResourceLocation("aof_industry", "tank"); }
     }

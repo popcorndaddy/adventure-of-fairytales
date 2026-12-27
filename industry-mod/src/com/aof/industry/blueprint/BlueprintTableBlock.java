@@ -60,6 +60,7 @@ public class BlueprintTableBlock extends BaseEntityBlock {
             else {
                 Blueprint b = Blueprint.capture(level, new BlockPos(box[0], box[1], box[2]), box[3], box[4], box[5]);
                 if (b.blocks() == 0) { player.displayClientMessage(Component.translatable("block.aof_industry.blueprint_table.empty_box").withStyle(ChatFormatting.RED), true); return InteractionResult.CONSUME; }
+                if (b.savedBytes() > 1_500_000) { player.displayClientMessage(Component.translatable("block.aof_industry.blueprint_table.too_detailed").withStyle(ChatFormatting.RED), true); return InteractionResult.CONSUME; }
                 in.shrink(1); e.put(BlueprintItem.of(b));
                 BlueprintQuillItem.clear(held);
                 level.playSound(null, p, net.minecraft.sounds.SoundEvents.BOOK_PAGE_TURN, net.minecraft.sounds.SoundSource.BLOCKS, 1f, 1f);

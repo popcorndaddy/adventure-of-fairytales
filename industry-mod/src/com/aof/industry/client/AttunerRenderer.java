@@ -37,8 +37,8 @@ public class AttunerRenderer implements BlockEntityRenderer<AttunerBlockEntity> 
     }
 
     private static final int PALE = 0x9EE6F2, BEAD = 0xF4FFFF, STEPS = 10;
-    /** The stream to its Cell, drawn like the Extractor's (owner, 25 Dec: it should match the other flows): a steady pale thread from
-     *  the crystal to the Cell along the same curve, bright beads running toward the Cell, and a glow where it leaves the crystal. */
+    /** The stream to its tank, drawn like the Extractor's (owner, 25 Dec: it should match the other flows): a steady pale thread from
+     *  the crystal to the tank along the same curve, bright beads running toward the tank, and a glow where it leaves the crystal. */
     private static void stream(AttunerBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf) {
         net.minecraft.core.BlockPos o = be.getBlockPos(), c = be.target();
         if (!be.sending() || c == null) return;

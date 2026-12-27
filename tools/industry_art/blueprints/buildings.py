@@ -569,29 +569,25 @@ def farm_plot():
 
 
 def dock():
-    """Dock, 13 x 17: a stone-edged harbour of water two deep, a spruce pier down the middle on log piles, a mooring post
-    with a lantern at each of the three boat spots (the boats are part of the build: the Rune Core sets them on the water
-    from boat items, or you place them by hand at the marked spots), lanterns along the pier, and a landing at the shore
-    with steps up. The far end wall keeps the water in wherever it's built; on a lake or the sea you can open it."""
-    b = B(seed=81); X, Z0, Z1 = 10, -14, -1                              # the water: x 0..10, z -14..-1
-    b.fill(-1, -2, Z0 - 1, X + 1, -2, Z1, 'minecraft:stone')            # bed
-    for z in range(Z0 - 1, Z1 + 1):                                     # quay walls, their tops level with the shore
-        for x in (-1, X + 1): b.fill(x, -1, z, x, 0, z, BRIDGE)
-    b.fill(-1, -1, Z0 - 1, X + 1, 0, Z0 - 1, BRIDGE)
-    b.fill(0, -1, Z0, X, 0, Z1, 'minecraft:water')
+    """Dock, 13 x 18: built out over water you already have (owner, 26 Dec: "the dock shouldn't contain water, you're building it
+    over water"). A spruce pier on log piles going three blocks down, a mooring post with a lantern at each of the three boat
+    spots (the boats are part of the build: the Rune Core sets them on the water from boat items, or you place them by hand at
+    the marked spots), lanterns along the pier, and a landing at the shore with steps up. Set the Stake on the shore with the
+    water in front of you."""
+    b = B(seed=81); X, Z0 = 10, -14                                       # the pier reaches out over x 0..10, z -14..-1
     # the landing on the shore, with stone steps up to it and lanterns on posts
     b.fill(-1, -1, 0, X + 1, -1, 0, BRIDGE); b.fill(-1, 0, 0, X + 1, 0, 3, STONE); b.fill(2, 1, 0, 8, 1, 2, 'minecraft:spruce_planks')
     for x in (2, 8): b.fill(x, 1, 0, x, 1, 2, LOGZ('stripped_spruce'))
     for x in range(3, 8): b.put(x, 1, 3, st('spruce_stairs', facing='north'))
     for x in range(3, 8): b.put(x, 0, 4, st('stone_brick_stairs', facing='north'))   # a step up from the shore
     for x in (1, 9): lamp_post(b, x, 1, 1, fence='spruce_fence', h=2)
-    # the pier: spruce planks over the water, log edges, on log piles down to the bed
+    # the pier: spruce planks over the water, log edges, on log piles three blocks down
     for z in range(Z0 + 1, 0):
         b.put(4, 1, z, LOGZ('stripped_spruce')); b.put(6, 1, z, LOGZ('stripped_spruce')); b.put(5, 1, z, 'minecraft:spruce_planks')
     for z in range(Z0 + 1, 0, 3):
-        for x in (4, 6): b.fill(x, -1, z, x, 0, z, LOGY('spruce'))
+        for x in (4, 6): b.fill(x, -2, z, x, 0, z, LOGY('spruce'))
     b.fill(3, 1, Z0 + 1, 7, 1, Z0 + 2, 'minecraft:spruce_planks')        # a wider end to turn round on
-    for x in (3, 7): b.fill(x, -1, Z0 + 1, x, 0, Z0 + 1, LOGY('spruce'))
+    for x in (3, 7): b.fill(x, -2, Z0 + 1, x, 0, Z0 + 1, LOGY('spruce'))
     for x in (3, 7): lamp_post(b, x, 2, Z0 + 1, fence='spruce_fence', h=1, base='spruce_fence')
     # mooring posts at the three boat spots, each with a lantern (two on the east side, one on the west)
     b.boats = []

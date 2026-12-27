@@ -12,7 +12,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Pour Raw Resonance in by bucket or pipe. Each mB makes 25 Resonance, at 1,000 a second, with no fuel. The crystal on top sends it to the nearest Resonance Cell within 12 blocks.",
+   "text": "Pour Raw Resonance in by bucket or pipe. Each mB of Raw Resonance makes 1 mB of Resonance (25 Resonance), at 1,000 Resonance a second, with no fuel. The crystal on top sends it to the nearest tank within 12 blocks that holds Resonance or nothing.",
    "title": "Use"
   },
   {

@@ -21,6 +21,8 @@ import java.util.List;
 /**
  * The Blueprint Quill (spec, piece 2): right-click a block for the first corner and another for the second; the box shows as an
  * outline. Then right-click a Blueprint Table holding a Blank Blueprint to draw what's inside. Sneak-right-click clears it.
+ * Owner, 26 Dec: a corner can be set in the air too, so you don't need a block to look at; it goes where you'd place a block
+ * that far away (your reach), and the outline shows the spot before you click.
  */
 public class BlueprintQuillItem extends Item {
     public BlueprintQuillItem(Properties p) { super(p); }
@@ -35,16 +37,28 @@ public class BlueprintQuillItem extends Item {
     }
     public static void clear(ItemStack s) { CompoundTag t = s.getTag(); if (t != null) { t.remove("A"); t.remove("B"); } }
 
+    /** The air spot a corner goes to when you aren't looking at a block: the block at the end of your reach. */
+    public static BlockPos inTheAir(Player p) {
+        double reach = p.getAttributeValue(net.minecraftforge.common.ForgeMod.BLOCK_REACH.get());
+        return BlockPos.containing(p.getEyePosition().add(p.getLookAngle().scale(reach)));
+    }
     @Override public InteractionResultHolder<ItemStack> use(Level level, Player p, InteractionHand hand) {
         ItemStack s = p.getItemInHand(hand);
-        if (!p.isSecondaryUseActive()) return InteractionResultHolder.pass(s);
-        clear(s); p.displayClientMessage(Component.translatable("item.aof_industry.blueprint_quill.cleared"), true);
-        return InteractionResultHolder.sidedSuccess(s, level.isClientSide);
+        if (p.isSecondaryUseActive()) {
+            clear(s); p.displayClientMessage(Component.translatable("item.aof_industry.blueprint_quill.cleared"), true);
+            return InteractionResultHolder.sidedSuccess(s, level.isClientSide);
+        }
+        if (level.isClientSide) return InteractionResultHolder.success(s);
+        return set(s, p, inTheAir(p)) ? InteractionResultHolder.consume(s) : InteractionResultHolder.fail(s);
     }
     @Override public InteractionResult useOn(UseOnContext c) {
         Player p = c.getPlayer(); ItemStack s = c.getItemInHand(); if (p == null) return InteractionResult.PASS;
         if (p.isSecondaryUseActive()) { clear(s); p.displayClientMessage(Component.translatable("item.aof_industry.blueprint_quill.cleared"), true); return InteractionResult.sidedSuccess(c.getLevel().isClientSide); }
-        BlockPos at = c.getClickedPos();
+        if (c.getLevel().isClientSide) return InteractionResult.SUCCESS;
+        return set(s, p, c.getClickedPos()) ? InteractionResult.CONSUME : InteractionResult.FAIL;
+    }
+    /** Sets the next corner at {@code at}: the first, or the second if the first is set. */
+    private static boolean set(ItemStack s, Player p, BlockPos at) {
         BlockPos a = corner(s, "A"), b = corner(s, "B");
         if (a == null || b != null) {
             clear(s); s.getOrCreateTag().putLong("A", at.asLong());
@@ -53,13 +67,13 @@ public class BlueprintQuillItem extends Item {
             int most = ServerConfig.BLUEPRINT_LARGEST.get();
             if (BlueprintRules.box(new int[]{a.getX(), a.getY(), a.getZ()}, new int[]{at.getX(), at.getY(), at.getZ()}, most) == null) {
                 p.displayClientMessage(Component.translatable("item.aof_industry.blueprint_quill.too_big", most).withStyle(ChatFormatting.RED), true);
-                return InteractionResult.FAIL;
+                return false;
             }
             s.getOrCreateTag().putLong("B", at.asLong());
             int[] box = box(s);
             p.displayClientMessage(Component.translatable("item.aof_industry.blueprint_quill.second", box[3], box[4], box[5]), true);
         }
-        return InteractionResult.sidedSuccess(c.getLevel().isClientSide);
+        return true;
     }
     @Override public void appendHoverText(ItemStack s, @Nullable Level level, List<Component> tip, TooltipFlag flag) {
         int[] box = box(s);

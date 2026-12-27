@@ -28,7 +28,7 @@ import javax.annotation.Nullable;
  * The Resonance Attuner, one block (walkthrough, 23 Dec; it turns raw energy into a pure form and should look it): an iron tub, a glass
  * neck, a brass collar and a floating crystal. Pour Raw Resonance in (bucket or any pipe) and it turns it into Resonance (25 for each
  * mB, 1,000 a second, no fuel); the liquid clears as it rises up the neck, and the crystal sends it as a ribbon of light to the nearest
- * Cell stack with room within 12 blocks. Its glass tub shows how full it is (owner, 25 Dec).
+ * tank (one holding Resonance, or an empty one) with room within 12 blocks. Its glass tub shows how full it is (owner, 25 Dec).
  */
 public class AttunerBlockEntity extends BlockEntity {
     private static final DustParticleOptions DEEP = new DustParticleOptions(new Vector3f(0.42f, 0.5f, 0.84f), 0.6f);
@@ -49,7 +49,7 @@ public class AttunerBlockEntity extends BlockEntity {
     public FluidTank tank() { return tank; }
 
     public boolean attuning() { return attuning; }
-    /** Whether it's streaming Resonance to a Cell, and which (AttunerRenderer draws the stream). */
+    /** Whether it's streaming Resonance to a tank, and which (AttunerRenderer draws the stream). */
     public boolean sending() { return sending; }
     @Nullable public BlockPos target() { return target; }
     // client: the ring's turn and the crystal's bob (AttunerRenderer)
@@ -69,14 +69,14 @@ public class AttunerBlockEntity extends BlockEntity {
         }
         boolean nowSending = false;
         if (buffer > 0) {
-            if (--look <= 0 || target == null || !(level.getBlockEntity(target) instanceof CellBlockEntity)) {
+            if (--look <= 0 || target == null || !(level.getBlockEntity(target) instanceof com.aof.industry.tank.TankBlockEntity)) {
                 look = 20;
-                CellBlockEntity c = CellBlockEntity.nearestWithRoom(level, worldPosition, ServerConfig.STREAM_REACH.get());
+                var c = ResonanceStore.nearestWithRoom(level, worldPosition, ServerConfig.STREAM_REACH.get());
                 BlockPos t = c == null ? null : c.getBlockPos();
                 if (!java.util.Objects.equals(t, target)) { target = t; sync(); }
             }
-            if (target != null && level.getBlockEntity(target) instanceof CellBlockEntity c) {
-                long moved = c.insert(Math.min(buffer, rate * 2L), false);
+            if (target != null && level.getBlockEntity(target) instanceof com.aof.industry.tank.TankBlockEntity c) {
+                long moved = ResonanceStore.insert(c, Math.min(buffer, rate * 2L), false);
                 if (moved > 0) { buffer -= moved; nowSending = true; setChanged(); }
             }
         }
@@ -86,7 +86,7 @@ public class AttunerBlockEntity extends BlockEntity {
         if (b.hasProperty(AttunerBlock.LEVEL) && b.getValue(AttunerBlock.LEVEL) != lv) level.setBlock(worldPosition, b.setValue(AttunerBlock.LEVEL, lv), 3);
     }
 
-    /** Motes spiralling up the column while it attunes (the stream to the Cell is drawn by AttunerRenderer). */
+    /** Motes spiralling up the column while it attunes (the stream to the tank is drawn by AttunerRenderer). */
     public static void clientTick(Level level, BlockPos pos, BlockState s, AttunerBlockEntity a) {
         var r = level.random;
         long t = level.getGameTime();
@@ -99,7 +99,7 @@ public class AttunerBlockEntity extends BlockEntity {
 
     public Component status() {
         return Component.translatable("block.aof_industry.resonance_attuner.status", tank.getFluidAmount(), tank.getCapacity(), buffer,
-                Component.translatable(target == null ? "block.aof_industry.resonance_attuner.no_cell" : "block.aof_industry.resonance_attuner.to_cell"));
+                Component.translatable(target == null ? "block.aof_industry.resonance_attuner.no_tank" : "block.aof_industry.resonance_attuner.to_tank"));
     }
 
     // ---- Raw Resonance in

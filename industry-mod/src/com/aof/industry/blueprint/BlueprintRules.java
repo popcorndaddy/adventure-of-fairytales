@@ -26,6 +26,28 @@ public final class BlueprintRules {
         }
         return java.util.Arrays.copyOf(tmp, n);
     }
+    /** The runs as varints, deflated (owner, 26 Dec: boxes up to 100 blocks each way; a plain int list could grow past what an
+     *  item may carry). */
+    public static byte[] pack(int[] runs) {
+        var raw = new java.io.ByteArrayOutputStream();
+        for (int v : runs) { int x = v; while ((x & ~0x7F) != 0) { raw.write((x & 0x7F) | 0x80); x >>>= 7; } raw.write(x); }
+        var out = new java.io.ByteArrayOutputStream();
+        try (var z = new java.util.zip.DeflaterOutputStream(out, new java.util.zip.Deflater(java.util.zip.Deflater.BEST_COMPRESSION))) { raw.writeTo(z); }
+        catch (java.io.IOException e) { throw new IllegalStateException(e); }
+        return out.toByteArray();
+    }
+    public static int[] unpack(byte[] packed) {
+        byte[] raw;
+        try (var z = new java.util.zip.InflaterInputStream(new java.io.ByteArrayInputStream(packed))) { raw = z.readNBytes(64 << 20); }
+        catch (java.io.IOException e) { return new int[0]; }
+        int[] tmp = new int[raw.length]; int n = 0;
+        for (int i = 0; i < raw.length; ) {
+            int v = 0, shift = 0, b;
+            do { b = raw[i++] & 0xFF; v |= (b & 0x7F) << shift; shift += 7; } while ((b & 0x80) != 0 && i < raw.length && shift < 35);
+            tmp[n++] = v;
+        }
+        return java.util.Arrays.copyOf(tmp, n);
+    }
     public static int index(int x, int y, int z, int sx, int sz) { return x + sx * (z + sz * y); }
 
     /** The size after {@code q} quarter turns: x and z swap on odd turns. */

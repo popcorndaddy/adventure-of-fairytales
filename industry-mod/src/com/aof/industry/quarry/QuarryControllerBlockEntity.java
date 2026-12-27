@@ -47,7 +47,7 @@ import java.util.List;
  * the blocks' drops twirl up through the light, and they float on to the Rune Core when a pillar is in its range. With no Core they
  * go into a container touching the controller. With neither it won't start, and it stops when that container is full (owner,
  * 23 Dec: its old hidden store made items look as if they vanished, so it was removed). Each block takes
- * Resonance from Cells near the controller (or the Core's Cells).
+ * Resonance from tanks of it near the controller (or near the Core).
  */
 public class QuarryControllerBlockEntity extends BlockEntity implements MenuProvider {
     public enum Status { READY, PILLARS, NO_PICK, PICK_WORN, NO_STORAGE, NO_POWER, FULL, DIGGING, DONE;
@@ -320,9 +320,16 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
         if (!drops.isEmpty() && !drops.get(0).isEmpty() && com.aof.industry.rune.SigilMark.on(level, worldPosition, com.aof.industry.rune.SigilType.PLENTY)
                 && com.aof.industry.rune.Sigils.plenty(level, worldPosition)) drops.get(0).grow(1);
         Vec3 from = Vec3.atCenterOf(b);
-        boolean core = core(ar) != null;
-        Vec3 to = core ? meet(ar) : Vec3.atCenterOf(worldPosition).add(0, .6, 0);
-        for (ItemStack d : drops) if (!d.isEmpty() && !thrownAway(d)) { flights.add(new Flight(d, from, to, level.getGameTime(), core)); mined += d.getCount(); }
+        RuneCoreBlockEntity core = core(ar);
+        Vec3 to = Vec3.atCenterOf(worldPosition).add(0, .6, 0);
+        for (ItemStack d : drops) {
+            if (d.isEmpty() || thrownAway(d)) continue;
+            // owner, 26 Dec: items going to a Core hovered over the area, vanished and came back before flying on (a stop where the
+            // pillars' light meets, then a second flight). They now fly straight from the dug block to the Core in one go.
+            if (core != null) core.receive(d, from);
+            else flights.add(new Flight(d, from, to, level.getGameTime(), false));
+            mined += d.getCount();
+        }
         if (xp >= 1) { int whole = (int) xp; xp -= whole; experience(whole); }
     }
     /** Where the light from the four pillars meets, over the middle of the area. */
@@ -357,9 +364,9 @@ public class QuarryControllerBlockEntity extends BlockEntity implements MenuProv
     private int count(net.minecraft.world.item.Item it) { int n = 0; for (int i = 1; i < 5; i++) if (tools.getStackInSlot(i).is(it)) n += tools.getStackInSlot(i).getCount(); return n; }
     private boolean power(long cost) {
         if (cost <= 0) return true;
-        if (com.aof.industry.resonance.CellBlockEntity.draw(level, worldPosition, ServerConfig.QUARRY_CELL_REACH.get(), cost, true) >= cost) return true;
+        if (com.aof.industry.resonance.ResonanceStore.draw(level, worldPosition, ServerConfig.QUARRY_TANK_REACH.get(), cost, true) >= cost) return true;
         RuneCoreBlockEntity c = core(area());
-        return c != null && com.aof.industry.resonance.CellBlockEntity.draw(level, c.getBlockPos(), ServerConfig.CORE_RANGE.get(), cost, true) >= cost;
+        return c != null && com.aof.industry.resonance.ResonanceStore.draw(level, c.getBlockPos(), ServerConfig.CORE_RANGE.get(), cost, true) >= cost;
     }
 
     // ---- where the items go ---------------------------------------------------------------------------------------------------

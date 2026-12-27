@@ -3,7 +3,6 @@ package com.aof.industry.tests;
 import com.aof.industry.Registry;
 import com.aof.industry.quarry.QuarryControllerBlockEntity;
 import com.aof.industry.quarry.QuarryPillarBlock;
-import com.aof.industry.resonance.CellBlockEntity;
 import com.aof.industry.tank.TankBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -63,8 +62,8 @@ public final class QuarryTests {
         for (int x = 3; x <= 4; x++) for (int z = 2; z <= 3; z++) h.setBlock(new BlockPos(x, 1, z), x == 3 && z == 2 ? Blocks.COAL_ORE : Blocks.STONE);
         var q = build(h, 4);
         h.setBlock(new BlockPos(1, 3, 2), Blocks.CHEST);
-        h.setBlock(new BlockPos(0, 2, 4), Registry.RESONANCE_CELL.get());
-        ((CellBlockEntity) h.getBlockEntity(new BlockPos(0, 2, 4))).insert(10000, false);
+        h.setBlock(new BlockPos(0, 2, 4), Registry.COPPER_TANK.get());
+        RuneTests.resonance(h, new BlockPos(0, 2, 4), 10000);
         q.setPickaxe(new ItemStack(Items.DIAMOND_PICKAXE));
         q.press(QuarryControllerBlockEntity.START, h.makeMockPlayer());
         is(q.running(), "it starts: " + q.status());

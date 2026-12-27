@@ -28,7 +28,7 @@ import org.joml.Vector3f;
  * The Rune Core's moving parts (the Armillary, owner's pick 22 Dec; frames in tools/industry_art/core/options.py and awaken.py):
  * the circle lit into the floor, three glyph rings turning at their own tilts round the great crystal, four shards circling it,
  * beams from the pylon gems, soft halos, the awakening, and the turn toward you when you come close (CoreRules.attention).
- * Pylons draw their gem, floating and turning in the prongs, coloured by grade, brighter the fuller it is.
+ * Pylons draw their gem, floating and turning in the prongs, in its grade's colour; each beam shows how full its own gem is.
  */
 public final class CoreRenderers {
     private CoreRenderers() {}
@@ -99,7 +99,7 @@ public final class CoreRenderers {
                 double k = CoreRules.beamReach(i, t); if (k <= 0) continue;
                 Vec3 from = new Vec3(pp.getX() - o.getX() + .5, gemY(i, t, now), pp.getZ() - o.getZ() + .5);
                 Vec3 end = from.add(c.subtract(from).scale(k));
-                beam(ps, buf, o, from, end, (float) (.07 + .03 * a), g.grade.colour, (int) (190 + 50 * a));
+                beam(ps, buf, o, from, end, (float) (.07 + .03 * a), Pylon.byFill(g.grade.colour, pyl.fill()), (int) (190 + 50 * a));
                 for (int m = 0; m < 3; m++) {                                       // sparks running along it into the crystal
                     double u = (now * 0.04 + m / 3.0 + i * 0.21) % 1.0;
                     Vec3 sp = from.add(end.subtract(from).scale(u));
@@ -141,20 +141,34 @@ public final class CoreRenderers {
             boolean lit = be.core() != null;
             double t = AWAKE_T;
             if (lit && be.getLevel().getBlockEntity(be.core()) instanceof RuneCoreBlockEntity core && core.state() == RuneCoreBlockEntity.State.AWAKENING) t = now - core.start();
-            int i = 0; if (lit) { var d = be.getBlockPos().subtract(be.core()); for (int k = 0; k < 4; k++) if (RuneCoreBlockEntity.PYLONS[k].equals(d)) i = k; }
-            double y = lit ? Core.gemY(i, t, now) : 12.5 / 16;
+            int i = -1; if (lit) { var d = be.getBlockPos().subtract(be.core()); for (int k = 0; k < 4; k++) if (RuneCoreBlockEntity.PYLONS[k].equals(d)) i = k; }
+            double y = lit ? Core.gemY(Math.max(0, i), i < 0 ? AWAKE_T : t, now) : 12.5 / 16;
             Vec3 at = new Vec3(.5, y, .5);
-            float spin = (float) Math.toRadians(lit ? now * 2.5 + i * 40 : 45);
+            float spin = (float) Math.toRadians(lit ? now * 2.5 + Math.max(0, i) * 40 : 45);
             model(ps, buf, GEMS[g.grade.ordinal()], at, new Quaternionf().rotationY(spin), 1, light, lit);
-            float f = be.fill();                                               // owner, 25 Dec: the light turns red as the Core fills
-            if (lit) RuneRenderers.halo(ps, buf, at.x, at.y, at.z, (float) (.5 + .35 * f), (int) (130 + 110 * f), towardRed(g.grade.colour, f));
+            // owner, 26 Dec: the gem's own glow keeps its grade colour; the beam into the Core shows how full this gem is
+            if (lit) RuneRenderers.halo(ps, buf, at.x, at.y, at.z, .65f, 190, g.grade.colour);
+            if (lit && i < 0 && be.getLevel().getBlockEntity(be.core()) instanceof RuneCoreBlockEntity core && core.state() == RuneCoreBlockEntity.State.AWAKE) {
+                // an extra pylon (owner, 26 Dec): the same stream into the Core's crystal as the four corners
+                BlockPos o = be.getBlockPos();
+                Vec3 from = at, end = new Vec3(be.core().getX() - o.getX() + .5, CRYSTAL_Y, be.core().getZ() - o.getZ() + .5);
+                beam(ps, buf, o, from, end, .1f, byFill(g.grade.colour, be.fill()), 240);
+                for (int m = 0; m < 3; m++) {                                       // sparks running along it into the crystal
+                    double u = (now * 0.04 + m / 3.0 + (o.getX() * 7 + o.getZ() * 3) * 0.013) % 1.0;
+                    Vec3 sp = from.add(end.subtract(from).scale(u));
+                    RuneRenderers.halo(ps, buf, sp.x, sp.y, sp.z, .2f, (int) (230 * Math.sin(Math.PI * u)), Glow.PALE);
+                }
+            }
         }
         static final double AWAKE_T = CoreRules.AWAKEN;
-        /** The gem's colour while the Core has room, turning red over the last half as it fills (fully red when full). */
-        static int towardRed(int rgb, float fill) {
-            float t = Math.max(0, Math.min(1, (fill - 0.5f) / 0.5f)); t = t * t * (3 - 2 * t);
+        /** A gem's beam colour by how full that gem is: its grade colour when empty, through amber, to red when full. */
+        static int byFill(int rgb, float fill) {
+            float t = Math.max(0, Math.min(1, fill)); t = t * t * (3 - 2 * t);
             int r = (rgb >> 16) & 255, g = (rgb >> 8) & 255, b = rgb & 255;
-            return Math.round(r + (0xF0 - r) * t) << 16 | Math.round(g + (0x30 - g) * t) << 8 | Math.round(b + (0x30 - b) * t);
+            int[] mid = {0xF0, 0xB0, 0x40}, end = {0xF0, 0x30, 0x30};
+            float u = t < .5f ? t * 2 : (t - .5f) * 2;
+            int[] from = t < .5f ? new int[]{r, g, b} : mid, to = t < .5f ? mid : end;
+            return Math.round(from[0] + (to[0] - from[0]) * u) << 16 | Math.round(from[1] + (to[1] - from[1]) * u) << 8 | Math.round(from[2] + (to[2] - from[2]) * u);
         }
     }
 

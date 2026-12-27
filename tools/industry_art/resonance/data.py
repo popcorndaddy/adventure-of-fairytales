@@ -138,16 +138,13 @@ f = f'{A}/lang/en_us.json'; lang = json.load(open(f)); lang.update(LANG)
 open(f, 'w').write(json.dumps(lang, indent=2, ensure_ascii=False) + '\n')
 print('ok')
 
-# ======== Chapter 10: Raw Resonance, the Extractor, the three-block Attuner, Cells (redesigned with the owner, 22 Dec) ========
+# ======== Chapter 10: Raw Resonance, the Extractor, the three-block Attuner, Cells (redesigned with the owner, 22 Dec; Cells replaced by Resonance in tanks, 26 Dec) ========
 FACE_Y = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
 w(f'{A}/blockstates/resonance_extractor.json', {"multipart":
     [{"when": {"facing": f}, "apply": dict({"model": f"{M}:block/resonance_extractor"}, **({"y": y} if y else {}))} for f, y in FACE_Y.items()] +
     [{"when": {"level": str(n)}, "apply": {"model": f"{M}:block/resonance_extractor_level_{n}"}} for n in range(1, 9)]})
 w(f'{A}/blockstates/resonance_attuner.json', {"multipart": [{"apply": {"model": f"{M}:block/resonance_attuner"}}] +   # one block (walkthrough, 23 Dec)
     [{"when": {"level": str(n)}, "apply": {"model": f"{M}:block/resonance_attuner_level_{n}"}} for n in range(1, 9)]})   # its glass tub fills (25 Dec)
-w(f'{A}/blockstates/resonance_cell.json', {"multipart": [{"apply": {"model": f"{M}:block/resonance_cell"}}] +
-                                           [{"when": {"level": str(n)}, "apply": {"model": f"{M}:block/resonance_cell_level_{n}"}} for n in range(1, 9)]})
-w(f'{A}/blockstates/raw_resonance.json', {"variants": {"": {"model": f"{M}:block/raw_resonance"}}})
 w(f'{A}/models/block/raw_resonance.json', {"textures": {"particle": f"{M}:block/raw_resonance_still"}})
 def merged(item, parts):   # an item model made of block models' elements, so the inventory shows the moving parts too
     els, tex = [], {}
@@ -156,8 +153,11 @@ def merged(item, parts):   # an item model made of block models' elements, so th
     w(f'{A}/models/item/{item}.json', {"parent": "minecraft:block/block", "textures": tex, "elements": els, "display": BLOCK_DISPLAY})
 merged('resonance_extractor', ['resonance_extractor', 'resonance_extractor_level_3'])
 merged('resonance_attuner', ['resonance_attuner', 'resonance_attuner_level_5', 'resonance_attuner_ring', 'resonance_attuner_crystal'])
-w(f'{A}/models/item/resonance_cell.json', {"parent": f"{M}:block/resonance_cell", "display": BLOCK_DISPLAY})
 w(f'{A}/models/item/raw_resonance_bucket.json', {"parent": "minecraft:item/generated", "textures": {"layer0": f"{M}:item/raw_resonance_bucket"}})
+# Resonance itself, a liquid kept in tanks (owner, 26 Dec, replacing the Cell), in a bucket too
+w(f'{A}/blockstates/resonance.json', {"variants": {"": {"model": f"{M}:block/resonance"}}})
+w(f'{A}/models/block/resonance.json', {"textures": {"particle": f"{M}:block/resonance_still"}})
+w(f'{A}/models/item/resonance_bucket.json', {"parent": "minecraft:item/generated", "textures": {"layer0": f"{M}:item/resonance_bucket"}})
 
 def keep(name, ops):   # the block drops itself with what it held
     return {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0, "conditions": [{"condition": "minecraft:survives_explosion"}],
@@ -165,7 +165,6 @@ def keep(name, ops):   # the block drops itself with what it held
             "ops": [{"source": o, "target": f"BlockEntityTag.{o}", "op": "replace"} for o in ops]}]}]}]}
 w(f'{D}/{M}/loot_tables/blocks/resonance_extractor.json', keep('resonance_extractor', ["Tank"]))
 w(f'{D}/{M}/loot_tables/blocks/resonance_attuner.json', keep('resonance_attuner', ["Tank", "Buffer"]))
-w(f'{D}/{M}/loot_tables/blocks/resonance_cell.json', keep('resonance_cell', ["Resonance"]))
 
 # recipes shaped like what they make (owner, 22 Dec: "it should closely resemble the item it's making")
 I = lambda i: {"item": i}
@@ -175,11 +174,9 @@ w(f'{D}/{M}/recipes/resonance_extractor.json', {"type": "minecraft:crafting_shap
 w(f'{D}/{M}/recipes/resonance_attuner.json', {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["BRB", "PGP", "PPP"],
   "key": {"B": I(f"{M}:emberbrass_ingot"), "R": I(f"{M}:resonance_block"), "G": I("minecraft:glass"), "P": I(f"{M}:iron_plate")},
   "result": {"item": f"{M}:resonance_attuner"}})                                   # brass prongs round a crystal, the glass neck, the iron tub
-w(f'{D}/{M}/recipes/resonance_cell.json', {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["PBP", "GSG", "PBP"],
-  "key": {"P": I(f"{M}:iron_plate"), "B": I(f"{M}:emberbrass_ingot"), "G": I("minecraft:glass"), "S": I(f"{M}:resonance_shard")},
-  "result": {"item": f"{M}:resonance_cell"}})
-tag('minecraft/tags/blocks/mineable/pickaxe', [f"{M}:resonance_extractor", f"{M}:resonance_attuner", f"{M}:resonance_cell"])
+tag('minecraft/tags/blocks/mineable/pickaxe', [f"{M}:resonance_extractor", f"{M}:resonance_attuner"])
 w(f'{D}/forge/tags/fluids/raw_resonance.json', {"replace": False, "values": [f"{M}:raw_resonance", f"{M}:flowing_raw_resonance"]})
+w(f'{D}/forge/tags/fluids/resonance.json', {"replace": False, "values": [f"{M}:resonance", f"{M}:flowing_resonance"]})
 
 LANG10 = {
   "fluid.aof_industry.raw_resonance": "Raw Resonance",
@@ -191,12 +188,14 @@ LANG10 = {
   "block.aof_industry.resonance_extractor.full": "Full: %2$s / %3$s mB. Take it with a bucket, or break it to carry it home",
   "block.aof_industry.resonance_attuner": "Resonance Attuner",
   "block.aof_industry.resonance_attuner.status": "Raw Resonance %1$s / %2$s mB, %3$s Resonance waiting, %4$s",
-  "block.aof_industry.resonance_attuner.no_cell": "no Cell with room in reach",
-  "block.aof_industry.resonance_attuner.to_cell": "sending to a Cell",
-  "block.aof_industry.resonance_cell": "Resonance Cell",
-  "block.aof_industry.resonance_cell.holds": "%s / %s Resonance",
+  "block.aof_industry.resonance_attuner.no_tank": "no tank with room in reach",
+  "block.aof_industry.resonance_attuner.to_tank": "sending to a tank",
+  "fluid.aof_industry.resonance": "Resonance",
+  "block.aof_industry.resonance": "Resonance",
+  "item.aof_industry.resonance_bucket": "Bucket of Resonance",
 }
 f = f'{A}/lang/en_us.json'; lang = json.load(open(f)); lang.update(LANG10)
+for k in [k for k in lang if k.startswith('block.aof_industry.resonance_cell') or k in ('block.aof_industry.resonance_attuner.no_cell', 'block.aof_industry.resonance_attuner.to_cell')]: del lang[k]   # the Cell is gone (26 Dec)
 for k in [k for k in lang if k.startswith("block.aof_industry.resonance_extractor.") and k not in LANG10]: del lang[k]   # the fuel-and-tap Extractor's lines
 open(f, 'w').write(json.dumps(lang, indent=2, ensure_ascii=False) + '\n')
 print('ch10 ok')

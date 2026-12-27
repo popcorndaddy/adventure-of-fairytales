@@ -55,12 +55,14 @@ public final class BlueprintRenderers {
         public Table(BlockEntityRendererProvider.Context c) {}
         @Override public void render(BlueprintTableBlockEntity e, float pt, PoseStack ps, MultiBufferSource buf, int light, int overlay) {
             if (e.getLevel() == null) return;
+            sheet(e, ps, buf, light);
             Blueprint b = BlueprintItem.plan(e.held(), e.getLevel()); if (b == null) return;
             List<int[]> shown = SHOWN.computeIfAbsent(b, Table::outside);
             float most = Math.max(b.sx, Math.max(b.sy, b.sz)), scale = 0.85f / most;
             var blocks = Minecraft.getInstance().getBlockRenderer();
             ps.pushPose();
-            ps.translate(0.5, 1.25 + 0.04 * Math.sin((e.getLevel().getGameTime() + pt) / 20.0), 0.5);
+            // owner, 26 Dec: raised so it never dips into the board (it bobbed down into it)
+            ps.translate(0.5, 1.42 + 0.04 * Math.sin((e.getLevel().getGameTime() + pt) / 20.0), 0.5);
             ps.mulPose(Axis.YP.rotationDegrees((e.getLevel().getGameTime() + pt) * 0.75f));
             ps.scale(scale, scale, scale);
             ps.translate(-b.sx / 2.0, 0, -b.sz / 2.0);
@@ -72,6 +74,25 @@ public final class BlueprintRenderers {
                 blocks.renderSingleBlock(s, ps, buf, lit, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, null);
                 ps.popPose();
             }
+            ps.popPose();
+        }
+        /** Owner, 26 Dec: the board is bare wood; the blueprint sheet lies on it only while a Blueprint is in the table. It reads
+         *  from the side you stand at when you place the table. */
+        private static void sheet(BlueprintTableBlockEntity e, PoseStack ps, MultiBufferSource buf, int light) {
+            var held = e.held();
+            if (!held.is(com.aof.industry.Registry.BLUEPRINT.get()) && !held.is(com.aof.industry.Registry.BLANK_BLUEPRINT.get())) return;
+            var t = Minecraft.getInstance().getTextureAtlas(net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS)
+                    .apply(new net.minecraft.resources.ResourceLocation("aof_industry", "block/drafting_board"));
+            net.minecraft.core.Direction f = e.getBlockState().getValue(com.aof.industry.blueprint.BlueprintTableBlock.FACING);
+            int turn = switch (f) { case EAST -> 90; case SOUTH -> 180; case WEST -> 270; default -> 0; };   // as the block model turns
+            ps.pushPose();
+            ps.translate(0.5, 0, 0.5); ps.mulPose(Axis.YP.rotationDegrees(-turn)); ps.translate(-0.5, 0, -0.5);
+            var vc = buf.getBuffer(RenderType.entityCutout(net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS));
+            var m = ps.last().pose(); var n = ps.last().normal(); float y = 17.5f / 16 + 0.002f;
+            float[][] c = {{0, 0}, {0, 1}, {1, 1}, {1, 0}};
+            for (float[] p : c)
+                vc.vertex(m, p[0], y, p[1]).color(255, 255, 255, 255).uv(t.getU(p[0] * 16), t.getV(p[1] * 16))
+                        .overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, 0, 1, 0).endVertex();
             ps.popPose();
         }
         /** Cells with at least one empty neighbour (the rest can't be seen). */

@@ -3,7 +3,6 @@ package com.aof.industry.tests;
 import com.aof.industry.Registry;
 import com.aof.industry.machine.HearthSmelterBlockEntity;
 import com.aof.industry.machine.MachineBlockEntity;
-import com.aof.industry.resonance.CellBlockEntity;
 import com.aof.industry.rune.RunePedestalBlockEntity;
 import com.aof.industry.rune.RuneRules;
 import com.aof.industry.rune.RuneTableBlockEntity;
@@ -17,17 +16,17 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 
-/** Chapter 11: the ritual makes Runesteel from Cells' Resonance; Kindling burns Resonance instead of coal; a tank with a Wisdom Sigil takes a machine's experience;
+/** Chapter 11: the ritual makes Runesteel from Resonance in a tank; Kindling burns Resonance instead of coal; a tank with a Wisdom Sigil takes a machine's experience;
  *  Gathering, Plenty and Mending (walkthrough, 23 Dec); slots and the one-of-each rule hold. */
 public final class RuneTests {
     private RuneTests() {}
     private static void is(boolean ok, String what) { if (!ok) throw new GameTestAssertException(what); }
 
     @InGame(ticks = 120)
-    public static void aRitualMakesRunesteelFromTheCells(GameTestHelper h) {
+    public static void aRitualMakesRunesteelFromATank(GameTestHelper h) {
         BlockPos t = new BlockPos(3, 1, 3), cell = new BlockPos(3, 1, 6);
-        h.setBlock(t, Registry.RUNE_TABLE.get()); h.setBlock(cell, Registry.RESONANCE_CELL.get());
-        ((CellBlockEntity) h.getBlockEntity(cell)).insert(2500, false);
+        h.setBlock(t, Registry.RUNE_TABLE.get()); h.setBlock(cell, Registry.COPPER_TANK.get());
+        resonance(h, cell, 2500);
         for (BlockPos o : RuneTableBlockEntity.PEDESTALS) {
             h.setBlock(t.offset(o), Registry.RUNE_PEDESTAL.get());
             ((RunePedestalBlockEntity) h.getBlockEntity(t.offset(o))).set(new ItemStack(Registry.RESONANCE_SHARD.get()));
@@ -37,7 +36,7 @@ public final class RuneTests {
         table.redstone(true);
         h.runAfterDelay(2, () -> {
             is(table.busy(), "the ritual began");
-            is(((CellBlockEntity) h.getBlockEntity(cell)).stored() == 500, "2,000 Resonance came from the Cell");
+            is(held(h, cell) == 500, "2,000 Resonance came from the tank: " + held(h, cell));
             for (BlockPos o : RuneTableBlockEntity.PEDESTALS) is(((RunePedestalBlockEntity) h.getBlockEntity(t.offset(o))).item().isEmpty(), "the shards were taken");
         });
         h.runAfterDelay(RuneRules.END + 4, () -> {
@@ -51,8 +50,8 @@ public final class RuneTests {
     @InGame(ticks = 320)
     public static void kindlingSmeltsOnResonance(GameTestHelper h) {
         BlockPos at = new BlockPos(1, 1, 1), cell = new BlockPos(4, 1, 1);
-        h.setBlock(at, Registry.HEARTH_SMELTER.get()); h.setBlock(cell, Registry.RESONANCE_CELL.get());
-        var c = (CellBlockEntity) h.getBlockEntity(cell); c.insert(10000, false);
+        h.setBlock(at, Registry.HEARTH_SMELTER.get()); h.setBlock(cell, Registry.COPPER_TANK.get());
+        resonance(h, cell, 10000);
         var m = (HearthSmelterBlockEntity) h.getBlockEntity(at);
         is(m.bindSigil(SigilType.KINDLING, Direction.NORTH) == null, "Kindling binds");
         is(m.bindSigil(SigilType.PLENTY, Direction.EAST) != null, "Plenty doesn't go on a smelter");
@@ -65,7 +64,7 @@ public final class RuneTests {
         h.runAfterDelay(1, () -> is(s.bindSigil(SigilType.KINDLING, Direction.NORTH) == null, "Kindling binds on the fresh smelter"));
         h.runAfterDelay(300, () -> {
             is(s.getItem(HearthSmelterBlockEntity.OUT).is(Items.IRON_INGOT), "it smelted with no fuel in it: " + s.getItem(HearthSmelterBlockEntity.OUT));
-            is(c.stored() < 10000, "the Cell paid for the fire: " + c.stored());
+            is(held(h, cell) < 10000, "the tank paid for the fire: " + held(h, cell));
             h.succeed();
         });
     }
@@ -101,8 +100,8 @@ public final class RuneTests {
     @InGame(ticks = 200)
     public static void plentyGivesOneMore(GameTestHelper h) {
         BlockPos at = new BlockPos(1, 1, 1), cell = new BlockPos(4, 1, 1);
-        h.setBlock(at, Registry.CRUSHER.get()); h.setBlock(cell, Registry.RESONANCE_CELL.get()); OreTests.generator(h, at.south());
-        var c = (CellBlockEntity) h.getBlockEntity(cell); c.insert(10000, false);
+        h.setBlock(at, Registry.CRUSHER.get()); h.setBlock(cell, Registry.COPPER_TANK.get()); OreTests.generator(h, at.south());
+        resonance(h, cell, 10000);
         var m = (MachineBlockEntity) h.getBlockEntity(at); m.setItem(0, new ItemStack(Items.BONE, 2));
         is(m.bindSigil(SigilType.PLENTY, Direction.NORTH) == null, "Plenty binds on a Crusher");
         double was = com.aof.industry.ServerConfig.PLENTY_CHANCE.get(); com.aof.industry.ServerConfig.PLENTY_CHANCE.set(1.0);
@@ -111,7 +110,7 @@ public final class RuneTests {
             int meal = 0; for (var e : h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(h.absolutePos(at)).inflate(3))) if (e.getItem().is(Items.BONE_MEAL)) meal += e.getItem().getCount();
             meal += m.countItem(Items.BONE_MEAL);
             is(meal == 12, "2 bones make 10 bone meal, and 1 more each with Plenty: " + meal);
-            is(c.stored() < 10000, "the Cell paid: " + c.stored());
+            is(held(h, cell) < 10000, "the tank paid: " + held(h, cell));
             h.succeed();
         });
     }
@@ -129,4 +128,12 @@ public final class RuneTests {
         is(mended > worn, "mended gives back more: " + mended + " against " + worn);
         h.succeed();
     }
+
+    /** Fills the tank at {@code at} with that much Resonance (25 to the mB). */
+    static void resonance(GameTestHelper h, BlockPos at, long amount) {
+        ((com.aof.industry.tank.TankBlockEntity) h.getBlockEntity(at)).tank().fill(new net.minecraftforge.fluids.FluidStack(
+                com.aof.industry.resonance.ResonanceFluid.STILL_FLUID.get(), (int) (amount / 25)), net.minecraftforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+    }
+    /** The Resonance a tank holds. */
+    static long held(GameTestHelper h, BlockPos at) { return 25L * ((com.aof.industry.tank.TankBlockEntity) h.getBlockEntity(at)).tank().getFluidAmount(); }
 }

@@ -227,14 +227,10 @@ public final class Registry {
     public static final RegistryObject<Block> RESONANCE_EXTRACTOR = block("resonance_extractor", () -> new com.aof.industry.resonance.ExtractorBlock(
             resonanceMachine(s -> s.getValue(com.aof.industry.resonance.ExtractorBlock.DRAWING) ? 10 : 5)));
     public static final RegistryObject<Block> RESONANCE_ATTUNER = block("resonance_attuner", () -> new com.aof.industry.resonance.AttunerBlock(resonanceMachine(s -> 9)));
-    public static final RegistryObject<Block> RESONANCE_CELL = block("resonance_cell", () -> new com.aof.industry.resonance.CellBlock(
-            resonanceMachine(s -> s.getValue(com.aof.industry.resonance.CellBlock.LEVEL) == 0 ? 0 : 4 + s.getValue(com.aof.industry.resonance.CellBlock.LEVEL))));
     public static final RegistryObject<BlockEntityType<com.aof.industry.resonance.ExtractorBlockEntity>> RESONANCE_EXTRACTOR_BE = BLOCK_ENTITIES.register("resonance_extractor",
             () -> BlockEntityType.Builder.of(com.aof.industry.resonance.ExtractorBlockEntity::new, RESONANCE_EXTRACTOR.get()).build(null));
     public static final RegistryObject<BlockEntityType<com.aof.industry.resonance.AttunerBlockEntity>> RESONANCE_ATTUNER_BE = BLOCK_ENTITIES.register("resonance_attuner",
             () -> BlockEntityType.Builder.of(com.aof.industry.resonance.AttunerBlockEntity::new, RESONANCE_ATTUNER.get()).build(null));
-    public static final RegistryObject<BlockEntityType<com.aof.industry.resonance.CellBlockEntity>> RESONANCE_CELL_BE = BLOCK_ENTITIES.register("resonance_cell",
-            () -> BlockEntityType.Builder.of(com.aof.industry.resonance.CellBlockEntity::new, RESONANCE_CELL.get()).build(null));
 
     // ---- Stage III, Ch 11: runes and sigils (owner approved 22 Dec; walkthrough 23 Dec: Reach cut; Gathering, Plenty and Mending added) ----
     private static BlockBehaviour.Properties runeStone() {
@@ -428,6 +424,7 @@ public final class Registry {
 
     public static void init(IEventBus bus) {
         com.aof.industry.compat.Molten.register(bus);     // before BLOCKS and ITEMS, which carry its blocks and buckets
+        com.aof.industry.resonance.ResonanceFluid.init();          // Resonance itself, in the same registers
         com.aof.industry.resonance.RawResonance.register(bus);   // the same for Raw Resonance
         com.aof.industry.tank.LiquidExperience.register(bus);   // and liquid experience
         BLOCKS.register(bus);
