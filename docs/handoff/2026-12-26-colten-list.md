@@ -14,5 +14,27 @@ Colten asked Main to do his whole list except "finish Mystical Bees", one by one
 - Adventure Book: our own screen (story, every mod's guide opening straight to its book, typed notes).
 - Dragons: extra colour skins and small model extras. Art redo: previews one family at a time. Testing: batch, then ask for one in-game pass per group.
 
+## More answers (26 Dec, 19:10 to 20:00)
+- Bee weapons: Hammer 85, Scythe 72, Spear 62 (68 thrown), staffs 50.
+- Scarlet Persecutor: half flying speed (0.6 to 0.3).
+- Sorting Station: a backpack hangs on the glass while it empties; right-click again to take it back.
+- Belts: filtered chests beside the belt first, then plain chests, split either side; single, double, barrels and modded
+  chests alike; Ender Chests skipped. Resonance liquid: 1 mB = 25 Resonance, with a bucket.
+- Weather: no ready mod fits (he wants it tied to Serene Seasons, light on low-end PCs, rare but "semi feared", and no way
+  for a storm to crash-loop a save). So we build our own mod, **AOF Weather**, with its own config (presets, a switch
+  per effect, frequency per storm). What he asked for (19:55): blizzards frosting the screen edges and cold breath; heavy
+  rainstorms; very rare tornadoes; desert sandstorms with small dust devils and tumbleweeds; high winds with loose leaves
+  blowing across the world; a constant gentle wind, leaves drifting with it; lanterns and banners moving with the wind.
+  "This should feel like real weather but in minecraft, every single detail matters."
+  - Tornadoes and dust devils throw players, mobs and loose items; they never break blocks.
+  - Storm effects mild, leaning slightly toward looks over consequences, but they should matter if you aren't prepared.
+  - Lanterns sway within about 24 blocks, with a config switch (off on the Low preset). Banners turn to face the wind.
+
 ## Progress
-(updated as items finish)
+- Industry (row 217): Core screen 82%, outline 80% see-through, glows and Spectacles drawn so shaders can't break them,
+  crystal fade even, streams coloured by each gem's fill and from extra pillars, backpack unload into the Core, flights
+  synced so items don't stall, blueprints 100 per side with air corners and the table fixed, Dock without water,
+  Resonance Cells replaced by tanks, belts split into chests, backpack hangs on the Sorting Station glass. 153 bench tests
+  and 43 unit sets pass. Not yet seen in game.
+- Mystical Bees 1.7.0 weapons (built, bee self-test 316 passed); mobs configured in overrides/config and kubejs/data.
+- Row 209 (Buddies 1.33.0, dragon teamwork) merged in to ship with this release.
