@@ -211,3 +211,7 @@ the walk-through is planned.
   Awakened Hive Altar is a second tier (up to 16 at once, half the time). Its cost is like Mystical Agriculture's Awakening
   Altar plus our ingredients, made on the altar. Using the Core on an Awakening Altar makes the Awakened Hive Altar directly,
   and both routes cost the same in total. Upgrade animation to be redesigned (no wax burst).
+- Approved ("yes"): upgrade animation = pedestal items dissolve into golden pollen streams into the Core; the Core lifts and
+  turns as bees gather; honeycomb hex lines etch out from the centre, reshaping each pedestal in turn; the Core sinks in, one
+  pulse, and the bees settle into circling. Pedestals: 4 Imperium, 2 Ancient Wax, 2 honeycomb blocks, alternating. Core recipe:
+  Nether Star with Crown Essence in a plus shape, corners empty.
