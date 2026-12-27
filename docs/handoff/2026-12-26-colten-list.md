@@ -87,6 +87,7 @@ Colten asked Main to do his whole list except "finish Mystical Bees", one by one
   type's skeleton texture (RenderDragonSkull), so ours add the type's head extras in the skull's own horn bone
   (`tools/dragon_art/skulls.py`); icons are Ice and Fire's skull icon with hand-placed pixels from its own palette
   (`skull_icons.py`). Fixed on the way: Astral crystals on the shortest horns floated; Dune's snout horn now
-  juts forward like a spade (living dragon too). Sent for approval.
+  juts forward like a spade (living dragon too). Sent for approval. 23:18: Colten didn't like the spade; Dune's nose
+  horn is now a thin horn rising from the snout tip and curling back toward the eyes (dragon, skull and icon).
 - Still to do from the list: dragon skins and model extras, art redo of every Industry and bee block, quests,
   welcome screen, class screen and Tome of Rebirth, Adventure Book, then release 1.30.0.

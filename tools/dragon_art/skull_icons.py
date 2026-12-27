@@ -5,7 +5,7 @@ import os, sys
 from PIL import Image
 
 EDITS = {
-    'dune':   ('fire', [(13, 8, 11), (14, 8, 12), (15, 8, 2), (14, 7, 4), (15, 7, 4), (14, 9, 11), (15, 9, 2)]),          # a raised spade at the snout tip
+    'dune':   ('fire', [(14, 8, 11), (14, 7, 11), (14, 6, 12), (13, 5, 11), (15, 8, 4), (15, 7, 4), (15, 6, 4), (14, 5, 4), (12, 5, 4), (13, 4, 4)]),   # a thin horn rising from the snout tip, curling back
     'astral': ('lightning', [(1, 0, 12), (2, 0, 11), (6, 0, 12), (7, 0, 11), (0, 5, 11), (0, 7, 11), (0, 9, 11)]),          # pale crystal caps on the horn tips
     'thorn':  ('ice', [(1, 9, 5), (0, 10, 5), (2, 10, 5), (1, 10, 9), (3, 4, 5), (2, 4, 9)]),                              # bony frill ridges at the back of the head
     'umbral': ('ice', [(0, 0, 6), (0, 1, 10), (4, 0, 6), (5, 0, 10), (3, 1, 6), (0, 2, 6)]),                                # horns running further back, with a barb

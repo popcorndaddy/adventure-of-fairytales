@@ -12,13 +12,16 @@ def P(parent, name, dims, pos, rot, tex, offset=None, scale=None, **kw):
     if scale: p['scale'] = scale
     p.update(kw); return p
 
+CURL0, CURL = 10, -32          # rises from the snout tip, then curls back toward the eyes
 def dune():
     parts = []
     # a thin, ribbed sail down the neck, tallest at the shoulders, its top edge serrated (painted, see tex_for)
     for bone, top, z, h, ln in (('BodyUpper', -2.2, -1.5, 4, 6), ('Neck1', -1.9, -3.0, 4, 5), ('Neck2', -2.6, -2.0, 3, 6), ('Neck3', -1.5, -2.8, 2, 6)):
         parts.append(P(bone, f'frill_{bone}', [1, h, ln], [0, top + .4, z], [-22, 0, 0], 'frill', offset=[-.5, -h, -ln / 2], scale=[.22, 1, 1]))
-    parts.append(P('HeadFront', 'shovel', [3, 1, 4], [0, -1.2, -4.6], [-24, 0, 0], 'horn', offset=[-1.5, -.5, -3.6], scale=[1, .55, 1], grows=True))   # juts forward and up from the snout tip   # wide, flat snout horn
-    parts.append(P('shovel', 'shovel_tip', [2, 1, 2], [0, 0, -3.4], [-16, 0, 0], 'horn', offset=[-1, -.5, -1.8], scale=[.75, .5, 1], minStage=4))
+    # a thin horn rising from the snout tip and curling up and back (owner, 23:18: not thick, curled upwards)
+    parts.append(P('HeadFront', 'nose1', [1, 2, 1], [0, -1.3, -4.3], [CURL0, 0, 0], 'horn', offset=[-.5, -2, -.5], scale=[1.1, 1, 1.1], grows=True))
+    parts.append(P('nose1', 'nose2', [1, 2, 1], [0, -1.8, 0], [CURL, 0, 0], 'horn', offset=[-.5, -2, -.5], scale=[.8, 1, .8]))
+    parts.append(P('nose2', 'nose3', [1, 2, 1], [0, -1.8, 0], [CURL, 0, 0], 'horn', offset=[-.5, -2, -.5], scale=[.6, 1, .6], minStage=4))
     return parts
 
 def astral():
