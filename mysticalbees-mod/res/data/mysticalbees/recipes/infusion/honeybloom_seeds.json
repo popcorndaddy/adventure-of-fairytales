@@ -5,16 +5,7 @@
   },
   "ingredients": [
     {
-      "item": "mysticalbees:bloom_pollen"
-    },
-    {
-      "item": "minecraft:honeycomb"
-    },
-    {
-      "item": "mysticalagriculture:prudentium_essence"
-    },
-    {
-      "item": "minecraft:honeycomb"
+      "tag": "mysticalbees:flower_crop_seeds"
     },
     {
       "item": "mysticalbees:bloom_pollen"
@@ -26,7 +17,16 @@
       "item": "mysticalagriculture:prudentium_essence"
     },
     {
+      "tag": "mysticalbees:flower_crop_seeds"
+    },
+    {
+      "item": "mysticalbees:bloom_pollen"
+    },
+    {
       "item": "minecraft:honeycomb"
+    },
+    {
+      "item": "mysticalagriculture:prudentium_essence"
     }
   ],
   "result": {

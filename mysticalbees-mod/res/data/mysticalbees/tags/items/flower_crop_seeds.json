@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mysticalagriculture:nature_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:dye_seeds",
+      "required": false
+    },
+    {
+      "id": "mysticalagriculture:mystical_flower_seeds",
+      "required": false
+    }
+  ]
+}

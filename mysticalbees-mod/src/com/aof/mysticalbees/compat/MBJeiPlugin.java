@@ -2,7 +2,6 @@ package com.aof.mysticalbees.compat;
 
 import com.aof.mysticalbees.MysticalBees;
 import com.aof.mysticalbees.compat.MBJeiData.CharmPage;
-import com.aof.mysticalbees.compat.MBJeiData.CrossPage;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -30,18 +29,16 @@ import net.minecraft.world.item.ItemStack;
 @mezz.jei.api.JeiPlugin
 public final class MBJeiPlugin implements IModPlugin {
     public static final RecipeType<CharmPage> CHARMS = RecipeType.create(MysticalBees.MODID, "charms", CharmPage.class);
-    public static final RecipeType<CrossPage> CROSSING = RecipeType.create(MysticalBees.MODID, "crossing", CrossPage.class);
 
     @Override public ResourceLocation getPluginUid() { return new ResourceLocation(MysticalBees.MODID, "jei"); }
 
     @Override public void registerCategories(IRecipeCategoryRegistration r) {
         IGuiHelper g = r.getJeiHelpers().getGuiHelper();
-        r.addRecipeCategories(new CharmCategory(g), new CrossingCategory(g));
+        r.addRecipeCategories(new CharmCategory(g));
     }
 
     @Override public void registerRecipes(IRecipeRegistration r) {
         r.addRecipes(CHARMS, MBJeiData.charms());
-        r.addRecipes(CROSSING, MBJeiData.crossings());
         r.addIngredientInfo(MysticalBees.GARDEN_POST_ITEM.get(), Component.translatable("tooltip.mysticalbees.garden_post"));
     }
 
@@ -54,7 +51,7 @@ public final class MBJeiPlugin implements IModPlugin {
     }
 
     @Override public void registerRecipeCatalysts(IRecipeCatalystRegistration r) {
-        r.addRecipeCatalyst(new ItemStack(MysticalBees.GARDEN_POST_ITEM.get()), CHARMS);   // crossing needs no post
+        r.addRecipeCatalyst(new ItemStack(MysticalBees.GARDEN_POST_ITEM.get()), CHARMS);
     }
 
     /** Draws wrapped gray text and returns the y below it. */
@@ -84,34 +81,6 @@ public final class MBJeiPlugin implements IModPlugin {
         @Override public void draw(CharmPage p, IRecipeSlotsView v, GuiGraphics g, double mx, double my) {
             int y = text(g, p.effect(), 22, 1, 138);
             text(g, Component.translatable("jei.mysticalbees.reach"), 22, y + 2, 138);
-        }
-    }
-
-    /** Two parent seeds, a plus and an arrow, the hybrid seed; the rules and the chance under them. */
-    static final class CrossingCategory implements IRecipeCategory<CrossPage> {
-        private final IDrawable icon, arrow, plus;
-        CrossingCategory(IGuiHelper g) {
-            icon = g.createDrawableItemStack(new ItemStack(MysticalBees.BLOOM_POLLEN.get()));
-            arrow = g.getRecipeArrow();
-            plus = g.getRecipePlusSign();
-        }
-        @Override public RecipeType<CrossPage> getRecipeType() { return CROSSING; }
-        @Override public Component getTitle() { return Component.translatable("jei.mysticalbees.crossing"); }
-        @Override public IDrawable getIcon() { return icon; }
-        @Override public int getWidth() { return 160; }
-        @Override public int getHeight() { return 68; }
-
-        @Override public void setRecipe(IRecipeLayoutBuilder b, CrossPage p, IFocusGroup f) {
-            b.addSlot(RecipeIngredientRole.INPUT, 20, 1).setStandardSlotBackground().addItemStacks(p.parentA());
-            b.addSlot(RecipeIngredientRole.INPUT, 56, 1).setStandardSlotBackground().addItemStacks(p.parentB());
-            b.addSlot(RecipeIngredientRole.OUTPUT, 122, 1).setOutputSlotBackground().addItemStack(p.result());
-        }
-
-        @Override public void draw(CrossPage p, IRecipeSlotsView v, GuiGraphics g, double mx, double my) {
-            plus.draw(g, 40, 4);
-            arrow.draw(g, 84, 2);
-            int y = text(g, Component.translatable("jei.mysticalbees.cross_rule"), 1, 24, 158);
-            text(g, MBJeiData.chanceLine(p), 1, y + 1, 158);
         }
     }
 }

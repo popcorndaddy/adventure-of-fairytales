@@ -1,0 +1,35 @@
+{
+  "type": "mysticalagriculture:infusion",
+  "input": {
+    "item": "mysticalagriculture:wood_seeds"
+  },
+  "ingredients": [
+    {
+      "item": "mysticalagriculture:nature_seeds"
+    },
+    {
+      "item": "mysticalbees:bloom_pollen"
+    },
+    {
+      "item": "mysticalagriculture:honeybloom_essence"
+    },
+    {
+      "item": "mysticalagriculture:imperium_essence"
+    },
+    {
+      "item": "mysticalagriculture:nature_seeds"
+    },
+    {
+      "item": "mysticalbees:bloom_pollen"
+    },
+    {
+      "item": "mysticalagriculture:honeybloom_essence"
+    },
+    {
+      "item": "mysticalagriculture:imperium_essence"
+    }
+  ],
+  "result": {
+    "item": "mysticalagriculture:mossbloom_seeds"
+  }
+}

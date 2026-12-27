@@ -145,6 +145,10 @@ public final class Pollination {
         return crop.getId().getPath().equals("honeybloom");
     }
 
+    static boolean isCrownflower(Crop crop) {
+        return crop.getId().toString().equals("mysticalbees:crownflower");
+    }
+
     public static BlockPos findCrop(ServerLevel level, Bee bee, String species) {
         int r = MBConfig.VISIT_RADIUS.get();
         BlockPos origin = bee.blockPosition();
@@ -164,8 +168,7 @@ public final class Pollination {
     }
 
     /**
-     * A bee's visit: may leave a harvest-bonus mark, tends the crop toward Thriving, then (when a bee is given)
-     * rolls a cross with the bee's previous Thriving crop and remembers this one.
+     * A bee's visit: may leave a harvest-bonus mark and tends the crop toward Thriving.
      */
     public static void visit(ServerLevel level, BlockPos pos, String species, Bee bee) {
         long now = level.getGameTime();
@@ -193,7 +196,6 @@ public final class Pollination {
         GardenRules.Plot p = garden.visit(pos, add, now, duration);
         if (!was && p.thriving(now)) level.sendParticles(MysticalBees.THRIVE_GLINT.get(), x, y, z, 8, 0.3, 0.25, 0.3, 0.0);
         else level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 6, 0.3, 0.25, 0.3, 0.0);
-        if (bee != null) Hybrids.afterVisit(level, pos, level.getBlockState(pos), bee, now);
     }
 
     /** Test hooks for /mysticalbees selftest: the Essence Charm chance (used only when a charm is in range) and the hybrid pollen chance; null in play. */
@@ -213,7 +215,10 @@ public final class Pollination {
 
         if (b.isMaxAge(state)) {
             // Thriving bonus: on its own, whether or not a bee left a harvest mark
-            if (essence != null && thriving && rand.nextDouble() < GardenEvents.essenceChance()) {
+            // Bloom Bees working near Crownflower raise its chance (rework batch 2)
+            double tc = GardenRules.crownEssenceChance(GardenEvents.essenceChance(), isCrownflower(crop),
+                    com.aof.mysticalbees.species.jobs.HiveMarks.near(level, pos, "bloom", GardenRules.BLOOM_CROWN_RANGE));
+            if (essence != null && thriving && rand.nextDouble() < tc) {
                 drops = new ArrayList<>(drops);
                 drops.add(new ItemStack(essence));
             }

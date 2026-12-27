@@ -55,6 +55,15 @@ public final class GardenRules {
         return misted ? duration * MISTER_MULTIPLIER : duration;
     }
 
+    /** Rework batch 2 (owner, 27 Dec): Bloom Bees working within this range of Crownflower raise its extra-essence chance... */
+    public static final int BLOOM_CROWN_RANGE = 6;
+    /** ...by this much, at a Thriving harvest. */
+    public static final double BLOOM_CROWN_BONUS = 0.10;
+
+    public static double crownEssenceChance(double base, boolean crownflower, boolean bloomNear) {
+        return crownflower && bloomNear ? Math.min(1.0, base + BLOOM_CROWN_BONUS) : base;
+    }
+
     /** Whether a bee should bother visiting: no record, not Thriving, or under half its time left. */
     public static boolean wantsVisit(Plot p, long now, long duration) {
         return p == null || !p.thriving(now) || p.until() - now < duration / 2;

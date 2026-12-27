@@ -1,0 +1,35 @@
+{
+  "type": "mysticalagriculture:infusion",
+  "input": {
+    "item": "mysticalagriculture:ice_seeds"
+  },
+  "ingredients": [
+    {
+      "item": "mysticalagriculture:water_seeds"
+    },
+    {
+      "item": "mysticalbees:bloom_pollen"
+    },
+    {
+      "item": "mysticalagriculture:honeybloom_essence"
+    },
+    {
+      "item": "mysticalagriculture:imperium_essence"
+    },
+    {
+      "item": "mysticalagriculture:water_seeds"
+    },
+    {
+      "item": "mysticalbees:bloom_pollen"
+    },
+    {
+      "item": "mysticalagriculture:honeybloom_essence"
+    },
+    {
+      "item": "mysticalagriculture:imperium_essence"
+    }
+  ],
+  "result": {
+    "item": "mysticalagriculture:rimebloom_seeds"
+  }
+}

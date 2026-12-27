@@ -15,8 +15,7 @@ public final class MBConfig {
     public static final ForgeConfigSpec.DoubleValue VARIETY_MULTIPLIER, EXTRA_GROWTH_CHANCE, THRIVING_ESSENCE_CHANCE;
     public static final ForgeConfigSpec.BooleanValue VANILLA_CROPS;
     public static final ForgeConfigSpec.DoubleValue WREATH_CHANCE, ESSENCE_PER_TIER, BLOOM_MULTIPLIER, GREATER_WREATH_CHANCE, GREATER_BLOOM_MULTIPLIER;
-    public static final ForgeConfigSpec.IntValue CROSS_GAP, CROSS_WINDOW;
-    public static final ForgeConfigSpec.DoubleValue CROSS_CHANCE, POLLEN_MULTIPLIER, POLLEN_DROP;
+    public static final ForgeConfigSpec.DoubleValue POLLEN_DROP;
     public static final ForgeConfigSpec.IntValue MEADOW_NEST_CHUNKS;
     public static final ForgeConfigSpec.IntValue BLOOM_NEST_CHUNKS;
     public static final ForgeConfigSpec.IntValue GLOW_NEST_CHUNKS;
@@ -73,13 +72,7 @@ public final class MBConfig {
         BLOOM_MULTIPLIER = b.comment("Bloom Bundle: how much longer Thriving lasts for crops within 7x7 of the post").defineInRange("bloomMultiplier", 1.5, 1.0, 10.0);
         GREATER_WREATH_CHANCE = b.comment("Greater Honeycomb Wreath: chance a crop within 7x7 of the post grows one extra stage each time it grows").defineInRange("greaterWreathChance", 0.4, 0, 1);
         GREATER_BLOOM_MULTIPLIER = b.comment("Greater Bloom Bundle: how much longer Thriving lasts for crops within 7x7 of the post").defineInRange("greaterBloomMultiplier", 2.0, 1.0, 10.0);
-        b.pop();
-        b.push("crossing");
-        CROSS_GAP = b.comment("Most blocks that may lie between two Thriving crops for them to cross (1 = next to each other or one block apart)").defineInRange("crossGap", 1, 0, 4);
-        CROSS_WINDOW = b.comment("Ticks a bee remembers the last Thriving crop it pollinated (1200 = 60 seconds)").defineInRange("crossWindowTicks", 1200, 20, 24000);
-        CROSS_CHANCE = b.comment("Chance a qualifying visit drops a hybrid seed").defineInRange("crossChance", 0.05, 0, 1);
-        POLLEN_MULTIPLIER = b.comment("How much more likely crossing is with the matching Hybrid Pollen hanging on a Garden Post in range").defineInRange("pollenMultiplier", 5.0, 1.0, 100.0);
-        POLLEN_DROP = b.comment("Chance a Thriving hybrid crop drops its Hybrid Pollen at harvest").defineInRange("pollenDrop", 0.15, 0, 1);
+        POLLEN_DROP = b.comment("Chance a Thriving hybrid crop drops its pollen at harvest").defineInRange("pollenDrop", 0.15, 0, 1);
         b.pop();
         // Every species found in the wild gets its own line here (owner, 20 Dec: "all bees should have a rarity config").
         // Bees that are only bred never spawn in the world, so they have none.

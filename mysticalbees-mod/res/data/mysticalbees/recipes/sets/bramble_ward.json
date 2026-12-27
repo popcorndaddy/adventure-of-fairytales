@@ -1,16 +1,19 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "IWI",
-    "III",
+    "INI",
+    "IEI",
     " I "
   ],
   "key": {
     "I": {
       "item": "mysticalbees:verdantforged_ingot"
     },
-    "W": {
-      "item": "mysticalbees:wardweave"
+    "N": {
+      "item": "mysticalbees:nursery_wax"
+    },
+    "E": {
+      "item": "mysticalagriculture:mossbloom_essence"
     }
   },
   "result": {

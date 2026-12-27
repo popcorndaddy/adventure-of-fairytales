@@ -30,9 +30,6 @@ public class ComboRulesTest {
         check("storm field: one pass a minute, only in a thunderstorm, on crops within 8 of a Thunder hive",
                 ComboRules.stormPass(true, 2400) && !ComboRules.stormPass(true, 2401) && !ComboRules.stormPass(false, 2400)
                         && ComboRules.inStormField(8) && !ComboRules.inStormField(8.5));
-        check("storm field: hybrids three times as often, never above certain",
-                ComboRules.stormCrossChance(0.1, true) > 0.299 && ComboRules.stormCrossChance(0.1, true) < 0.301
-                        && ComboRules.stormCrossChance(0.1, false) == 0.1 && ComboRules.stormCrossChance(0.5, true) == 1.0);
         check("charged pollen doubles a growth accelerator for one day, and a second one starts the day over",
                 ComboRules.charged(ComboRules.chargeUntil(100), 24099) && !ComboRules.charged(ComboRules.chargeUntil(100), 24100)
                         && ComboRules.chargeUntil(5000) == 29000);

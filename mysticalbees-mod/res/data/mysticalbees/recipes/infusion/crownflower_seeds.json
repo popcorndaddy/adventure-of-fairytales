@@ -1,32 +1,32 @@
 {
   "type": "mysticalagriculture:infusion",
   "input": {
-    "item": "mysticalagriculture:wardlace_seeds"
+    "item": "mysticalagriculture:honeybloom_seeds"
   },
   "ingredients": [
     {
-      "item": "mysticalbees:sovereign_pollen"
+      "tag": "mysticalbees:set_hybrid_seeds"
     },
     {
       "item": "mysticalbees:bloom_pollen"
     },
     {
-      "item": "mysticalagriculture:stormbloom_essence"
-    },
-    {
-      "item": "mysticalbees:ward_resin"
-    },
-    {
       "item": "mysticalagriculture:supremium_essence"
+    },
+    {
+      "item": "mysticalagriculture:gold_essence"
+    },
+    {
+      "tag": "mysticalbees:set_hybrid_seeds"
     },
     {
       "item": "mysticalbees:bloom_pollen"
     },
     {
-      "item": "mysticalagriculture:stormbloom_essence"
+      "item": "mysticalagriculture:supremium_essence"
     },
     {
-      "item": "mysticalagriculture:supremium_essence"
+      "item": "mysticalagriculture:gold_essence"
     }
   ],
   "result": {

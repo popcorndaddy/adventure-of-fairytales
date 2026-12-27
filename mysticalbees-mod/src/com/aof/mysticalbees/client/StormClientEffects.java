@@ -24,7 +24,7 @@ public class StormClientEffects {
         if (id == null) return;
         boolean ours = id.getNamespace().equals("mysticalbees");
         if (!ours && id.getNamespace().equals("mysticalagriculture"))
-            for (String c : com.aof.mysticalbees.BeeList.CULTIVARS) if (id.getPath().startsWith(c + "_")) ours = true;
+            for (String c : com.aof.mysticalbees.BeeList.HYBRIDS) if (id.getPath().startsWith(c + "_")) ours = true;
         if (!ours && id.getNamespace().equals("productivebees") && st.getTag() != null) {
             String t = st.getTag().getCompound("EntityTag").getString("type");
             ours = t.startsWith("mysticalbees:");
@@ -82,22 +82,6 @@ public class StormClientEffects {
         if (StormArmor.fullSet(p) && p.tickCount % 80 == 0) {
             double a = r.nextDouble() * Math.PI * 2;
             Fx.flash(l, p.position().add(Math.cos(a) * 0.35, 0.5 + r.nextDouble() * 1.1, Math.sin(a) * 0.35), r);
-        }
-    }
-
-    /** Storm Bees crackle with little arcs while they fly. */
-    @SubscribeEvent
-    public void onLevelTick(TickEvent.ClientTickEvent e) {
-        if (e.phase != TickEvent.Phase.END) return;
-        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
-        if (mc.level == null || mc.player == null || mc.isPaused()) return;
-        long t = mc.level.getGameTime();
-        if (t % 3 != 0) return;
-        for (net.minecraft.world.entity.Entity ent : mc.level.entitiesForRendering()) {
-            if (!(ent instanceof net.minecraft.world.entity.animal.Bee bee) || ent.distanceToSqr(mc.player) > 48 * 48) continue;
-            if (!"mysticalbees:stormbloom".equals(StormBeeCheck.type(bee))) continue;
-            RandomSource r = bee.getRandom();
-            if (r.nextInt(12) == 0) Fx.flash(mc.level, bee.position().add((r.nextDouble() - 0.5) * 0.3, bee.getBbHeight() * 0.5, (r.nextDouble() - 0.5) * 0.3), r);
         }
     }
 }

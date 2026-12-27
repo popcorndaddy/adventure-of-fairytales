@@ -11,7 +11,7 @@ import com.blakebr0.mysticalagriculture.api.lib.PluginConfig;
 import com.blakebr0.mysticalagriculture.api.registry.ICropRegistry;
 import net.minecraft.resources.ResourceLocation;
 
-/** Registers the eight Mystical Bees cultivars (hybrids) as real Mystical Agriculture crops. */
+/** Registers the seven Mystical Bees hybrids as real Mystical Agriculture crops. */
 @MysticalAgriculturePlugin
 public class MBCropPlugin implements IMysticalAgriculturePlugin {
     @Override
@@ -26,7 +26,7 @@ public class MBCropPlugin implements IMysticalAgriculturePlugin {
     public void onRegisterCrops(ICropRegistry registry) {
         registry.register(crop("honeybloom", CropTier.TWO, CropTextures.FLOWER_DUST_BLANK, CropTextures.ESSENCE_DUST_BLANK, 0xF5B02E));
         registry.register(crop("stormbloom", CropTier.FOUR, CropTextures.FLOWER_ROCK_BLANK, CropTextures.ESSENCE_GEM_BLANK, 0x4FB2FF));
-        registry.register(crop("wardlace", CropTier.FOUR, CropTextures.FLOWER_ROCK_BLANK, CropTextures.ESSENCE_QUARTZ_BLANK, 0x9C6BE8));
+        // rework batch 2 (owner, 27 Dec): its essence is Crown Essence, the shared top ingredient in every set ingot (the id stays)
         registry.register(crop("crownflower", CropTier.FIVE, CropTextures.FLOWER_INGOT_BLANK, CropTextures.ESSENCE_DIAMOND_BLANK, 0xFFD54A));
         // phase 4's set hybrids: one tier above the higher parent, like the hybrids above
         registry.register(crop("cinderbloom", CropTier.THREE, CropTextures.FLOWER_INGOT_BLANK, CropTextures.ESSENCE_FLAME_BLANK, 0xE8642C));

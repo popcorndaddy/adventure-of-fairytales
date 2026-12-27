@@ -81,6 +81,7 @@ public class BeeJobGoal extends Goal {
         int reach = Math.max(1, d.tendRadius());
         // the hive-wide parts (marks) every time; the block work only on the hive's turn (HiveMarks.claim: no stacking)
         switch (d.job()) {
+            case "spread_bloom" -> HiveMarks.mark(level, hive, "bloom");         // Crownflower near it gives more Crown Essence (batch 2)
             case "ripen_vines" -> HiveMarks.mark(level, hive, "glow", HiveMarks.GUARD_LASTS);   // no hostile spawns near (JobEvents)
             case "ripen_wart" -> HiveMarks.mark(level, hive, "grave_wax");      // undead killed near drop Soul Wax
             case "melt_snow" -> HiveMarks.mark(level, hive, "cinder_warm");     // warms hives near it, cooks dropped food

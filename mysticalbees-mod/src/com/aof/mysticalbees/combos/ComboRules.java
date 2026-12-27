@@ -65,8 +65,6 @@ public final class ComboRules {
     public static final int STORM_PASS_EVERY = 1200;
     /** Each pass, one in this many strikes a crop with a harmless bolt that leaves Charged Pollen. */
     public static final int BOLT_ONE_IN = 4;
-    /** Hybrid seeds turn up this many times as often in a storm field. */
-    public static final double STORM_HYBRID_MULTIPLIER = 3;
     /** Charged Pollen makes a Growth Accelerator work twice as fast for this long (one in-game day). */
     public static final int CHARGED_TICKS = 24000;
 
@@ -78,11 +76,6 @@ public final class ComboRules {
     /** A crop this far from a working Thunder hive is in its storm field (only Thriving crops grow in it). */
     public static boolean inStormField(double distanceToThunderHive) {
         return distanceToThunderHive <= STORM_RANGE;
-    }
-
-    /** The cross chance on a crop in the storm field: three times as often, never above certain. */
-    public static double stormCrossChance(double chance, boolean inStormField) {
-        return inStormField ? Math.min(1.0, chance * STORM_HYBRID_MULTIPLIER) : chance;
     }
 
     /** Is a charged Growth Accelerator still charged? */

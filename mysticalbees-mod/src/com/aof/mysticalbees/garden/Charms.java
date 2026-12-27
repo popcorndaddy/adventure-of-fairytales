@@ -15,8 +15,7 @@ import java.util.Set;
  *   <li>Growth: Honeycomb Wreath and Greater Honeycomb Wreath (crops sometimes grow an extra stage), Season Charm (crops
  *       grow out of season with Serene Seasons), Orchard, Reed and Herbalist's Charms (those plants grow faster),
  *       Shepherd's Charm (animals grow up and breed again sooner).</li>
- *   <li>Thriving: Bloom Bundle and Greater Bloom Bundle (Thriving lasts longer), Hybrid Pollen (crossing toward that
- *       pollen's hybrid is pollenMultiplier times as likely).</li>
+ *   <li>Thriving: Bloom Bundle and Greater Bloom Bundle (Thriving lasts longer).</li>
  *   <li>Harvest: Essence Charm (one per Mystical Agriculture tier, a chance of one extra essence), Rich Soil Charm
  *       (Farmer's Delight crops can drop an extra harvest, and Rich Soil spreads to the farmland around it).</li>
  * </ul>
@@ -24,7 +23,7 @@ import java.util.Set;
  */
 public final class Charms {
     public enum Kind { WREATH, GREATER_WREATH, SEASON, ORCHARD, REED, HERBALIST, SHEPHERD,
-                       BLOOM, GREATER_BLOOM, POLLEN, ESSENCE, RICH_SOIL }
+                       BLOOM, GREATER_BLOOM, ESSENCE, RICH_SOIL }
 
     /** The three hooks on a post: one charm of each. */
     public enum Slot { GROWTH, THRIVING, HARVEST }
@@ -32,7 +31,7 @@ public final class Charms {
     public static Slot slot(Kind k) {
         return switch (k) {
             case WREATH, GREATER_WREATH, SEASON, ORCHARD, REED, HERBALIST, SHEPHERD -> Slot.GROWTH;
-            case BLOOM, GREATER_BLOOM, POLLEN -> Slot.THRIVING;
+            case BLOOM, GREATER_BLOOM -> Slot.THRIVING;
             case ESSENCE, RICH_SOIL -> Slot.HARVEST;
         };
     }
@@ -41,22 +40,6 @@ public final class Charms {
     public static Slot slot(ItemStack s) {
         Kind k = kind(s);
         return k == null ? null : slot(k);
-    }
-
-    /** Each Hybrid Pollen and the hybrid crop it crosses toward, in the order JEI and the Field Guide show them. */
-    public static final java.util.Map<net.minecraftforge.registries.RegistryObject<Item>, String> HYBRID_POLLENS = orderedPollens();
-
-    private static java.util.Map<net.minecraftforge.registries.RegistryObject<Item>, String> orderedPollens() {
-        var m = new java.util.LinkedHashMap<net.minecraftforge.registries.RegistryObject<Item>, String>();
-        m.put(MysticalBees.BLOOM_POLLEN, "mysticalbees:honeybloom");
-        m.put(MysticalBees.WARDING_POLLEN, "mysticalbees:wardlace");
-        m.put(MysticalBees.CHARGED_POLLEN, "mysticalbees:stormbloom");
-        m.put(MysticalBees.SOVEREIGN_POLLEN, "mysticalbees:crownflower");
-        m.put(MysticalBees.SMOULDER_POLLEN, "mysticalbees:cinderbloom");
-        m.put(MysticalBees.HOARFROST_POLLEN, "mysticalbees:rimebloom");
-        m.put(MysticalBees.MOSS_POLLEN, "mysticalbees:mossbloom");
-        m.put(MysticalBees.DUSK_POLLEN, "mysticalbees:duskshade");
-        return java.util.Collections.unmodifiableMap(m);
     }
 
     private Charms() {}
@@ -77,7 +60,6 @@ public final class Charms {
         if (i == MysticalBees.GREATER_BLOOM_BUNDLE.get()) return Kind.GREATER_BLOOM;
         if (i == MysticalBees.RICH_SOIL_CHARM.get()) return Kind.RICH_SOIL;
         if (essenceTier(s) > 0) return Kind.ESSENCE;
-        if (pollenHybrid(s) != null) return Kind.POLLEN;
         return null;
     }
 
@@ -88,12 +70,6 @@ public final class Charms {
         return 0;
     }
 
-    /** The hybrid crop a Hybrid Pollen crosses toward (for example "mysticalbees:wardlace"), null for anything else. */
-    public static String pollenHybrid(ItemStack s) {
-        for (var e : HYBRID_POLLENS.entrySet()) if (s.is(e.getKey().get())) return e.getValue();
-        return null;
-    }
-
     public static boolean has(List<ItemStack> charms, Kind kind) {
         for (ItemStack s : charms) if (kind(s) == kind) return true;
         return false;
@@ -102,12 +78,6 @@ public final class Charms {
     public static Set<Integer> essenceTiers(List<ItemStack> charms) {
         Set<Integer> out = new HashSet<>();
         for (ItemStack s : charms) { int t = essenceTier(s); if (t > 0) out.add(t); }
-        return out;
-    }
-
-    public static Set<String> pollenHybrids(List<ItemStack> charms) {
-        Set<String> out = new HashSet<>();
-        for (ItemStack s : charms) { String h = pollenHybrid(s); if (h != null) out.add(h); }
         return out;
     }
 }

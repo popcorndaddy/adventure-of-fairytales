@@ -23,8 +23,7 @@ import java.util.Set;
 /**
  * The storm-fed field (owner, 22 Dec: "would be cool to see a little more from"): in a thunderstorm, once a minute each
  * Thriving crop within 8 blocks of a working Thunder Bee hive grows a stage, and one time in four a harmless bolt (no
- * fire, no damage) strikes one of those crops and leaves Charged Pollen beside it. Hybrid seeds turn up three times
- * as often on those crops (garden/Hybrids asks {@link #inField}).
+ * fire, no damage) strikes one of those crops and leaves Charged Pollen beside it.
  */
 public final class StormField {
     /** Test hook for /mysticalbees selftest: when set, every pass strikes. */

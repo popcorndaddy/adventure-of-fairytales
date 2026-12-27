@@ -45,6 +45,10 @@ public class GardenRulesTest {
         // the Mister (owner, 27 Dec): a fertiliser that still needs bees
         ok("a working Mister doubles Thriving time", GardenRules.mistedDuration(12000, true) == 24000 && GardenRules.mistedDuration(12000, false) == 12000, null);
         ok("and adds a modest growth chance", GardenRules.MISTER_GROWTH_CHANCE > 0 && GardenRules.MISTER_GROWTH_CHANCE <= 0.25, null);
+        // Bloom Bees near Crownflower (rework batch 2)
+        ok("Bloom Bees near Crownflower add 10% to its extra essence", Math.abs(GardenRules.crownEssenceChance(0.1, true, true) - 0.2) < 1e-9
+                && GardenRules.crownEssenceChance(0.1, true, false) == 0.1 && GardenRules.crownEssenceChance(0.1, false, true) == 0.1
+                && GardenRules.crownEssenceChance(0.95, true, true) == 1.0, null);
         System.out.println(passes + " passed, " + fails + " failed");
         System.exit(fails == 0 ? 0 : 1);
     }

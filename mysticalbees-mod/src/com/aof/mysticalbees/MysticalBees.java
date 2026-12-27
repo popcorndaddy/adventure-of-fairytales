@@ -72,11 +72,7 @@ public class MysticalBees {
             () -> new TipItem(new Item.Properties(), "tooltip.mysticalbees.bloom_pollen"));
     public static final RegistryObject<Item> CHARGED_POLLEN = ITEMS.register("charged_pollen",
             () -> new TipItem(new Item.Properties().rarity(Rarity.UNCOMMON), "tooltip.mysticalbees.charged_pollen"));
-    public static final RegistryObject<Item> WARDING_POLLEN = ITEMS.register("warding_pollen",
-            () -> new TipItem(new Item.Properties().rarity(Rarity.UNCOMMON), "tooltip.mysticalbees.warding_pollen"));
-    public static final RegistryObject<Item> SOVEREIGN_POLLEN = ITEMS.register("sovereign_pollen",
-            () -> new TipItem(new Item.Properties().rarity(Rarity.RARE), "tooltip.mysticalbees.sovereign_pollen"));
-    // phase 4's set hybrids: each drops its pollen at a Thriving harvest, a Garden Post charm for crossing toward it
+    // phase 4's set hybrids: each drops its pollen at a Thriving harvest, an ingredient in that set's ingot (rework batch 2)
     public static final RegistryObject<Item> SMOULDER_POLLEN = simple("smoulder_pollen", Rarity.UNCOMMON);
     public static final RegistryObject<Item> HOARFROST_POLLEN = simple("hoarfrost_pollen", Rarity.UNCOMMON);
     public static final RegistryObject<Item> MOSS_POLLEN = simple("moss_pollen", Rarity.UNCOMMON);
@@ -90,11 +86,9 @@ public class MysticalBees {
     public static final RegistryObject<Item> MEADOW_BEE_SPAWN_EGG = ITEMS.register("meadow_bee_spawn_egg",
             () -> new net.minecraftforge.common.ForgeSpawnEggItem(com.aof.mysticalbees.species.MBEntities.MEADOW_BEE, 0xf2d677, 0x7c5d9e, new Item.Properties()));
 
-    // Cultivar flowers: what the new bees breed on and visit. Crafted from 1 crop essence + 1 dandelion.
+    // Hybrid flowers: the Nursery Bee breeds on Honeybloom; the set hybrids' flowers are decor and bee flowers. Crafted from 1 crop essence + 1 dandelion.
     public static final RegistryObject<Block> HONEYBLOOM_FLOWER = flower("honeybloom_flower");
     public static final RegistryObject<Block> STORMBLOOM_FLOWER = flower("stormbloom_flower");
-    public static final RegistryObject<Block> WARDLACE_FLOWER = flower("wardlace_flower");
-    public static final RegistryObject<Block> CROWNFLOWER_FLOWER = flower("crownflower_flower");
     public static final RegistryObject<Block> CINDERBLOOM_FLOWER = flower("cinderbloom_flower");
     public static final RegistryObject<Block> RIMEBLOOM_FLOWER = flower("rimebloom_flower");
     public static final RegistryObject<Block> MOSSBLOOM_FLOWER = flower("mossbloom_flower");
@@ -102,14 +96,7 @@ public class MysticalBees {
 
     // Comb products (Centrifuge).
     public static final RegistryObject<Item> NURSERY_WAX = simple("nursery_wax", Rarity.COMMON);
-    public static final RegistryObject<Item> STORM_RESIN = simple("storm_resin", Rarity.UNCOMMON);
-    public static final RegistryObject<Item> WARD_RESIN = simple("ward_resin", Rarity.UNCOMMON);
-    public static final RegistryObject<Item> ROYAL_RESIN = simple("royal_resin", Rarity.RARE);
 
-    // Stormforged parts (Wardweave goes into both set shields, the Crown Sigil into the Hive Altar core: owner, 23 Dec).
-    public static final RegistryObject<Item> WARDWEAVE = simple("wardweave", Rarity.RARE);
-    public static final RegistryObject<Item> ROYAL_SEAL = simple("royal_seal", Rarity.RARE);
-    public static final RegistryObject<Item> CROWN_SIGIL = simple("crown_sigil", Rarity.EPIC);
     // Phase 5 set ingots (Mystical Agriculture Infusion Altar).
     public static final RegistryObject<Item> STORMFORGED_INGOT = simple("stormforged_ingot", Rarity.EPIC);
     public static final RegistryObject<Item> SOULFORGED_INGOT = simple("soulforged_ingot", Rarity.EPIC);
@@ -157,7 +144,7 @@ public class MysticalBees {
         RegistryObject<Block> b = BLOCKS.register(name, () -> new net.minecraft.world.level.block.FlowerBlock(
                 () -> net.minecraft.world.effect.MobEffects.GLOWING, 5,
                 net.minecraft.world.level.block.state.BlockBehaviour.Properties.copy(net.minecraft.world.level.block.Blocks.DANDELION)));
-        ITEMS.register(name, () -> new TipBlockItem(b.get(), new Item.Properties(), "tooltip.mysticalbees.cultivar_flower"));
+        ITEMS.register(name, () -> new TipBlockItem(b.get(), new Item.Properties(), "tooltip.mysticalbees.hybrid_flower"));
         return b;
     }
 
@@ -166,8 +153,8 @@ public class MysticalBees {
             .icon(() -> new ItemStack(BLOOM_POLLEN.get()))
             .displayItems((params, out) -> {
                 ITEMS.getEntries().forEach(i -> { if (com.aof.mysticalbees.species.SpeciesItems.shown(i.get())) out.accept(i.get().getDefaultInstance()); });
-                // the cultivars' seeds and essences (registered by Mystical Agriculture)
-                for (String c : BeeList.CULTIVARS)
+                // the hybrids' seeds and essences (registered by Mystical Agriculture)
+                for (String c : BeeList.HYBRIDS)
                     for (String suffix : new String[]{"_seeds", "_essence"}) {
                         Item it = ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("mysticalagriculture", c + suffix));
                         if (it != null && it != net.minecraft.world.item.Items.AIR) out.accept(it);
