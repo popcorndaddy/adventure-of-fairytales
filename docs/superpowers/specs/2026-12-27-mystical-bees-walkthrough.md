@@ -170,3 +170,9 @@ the walk-through is planned.
 - So: tonics also brew in Storage and Industry's Mixing Vat at the Still's cost and yield. Luck tonic gets a new ingredient.
   Every tonic is a potion with an extra effect of its own. Grove, Wraith and Drake tonics added. Hive tonic: 6 minutes, no
   stacking. A large decor set, not only honey and wax colours (list proposed for approval).
+- Colten: "mossbloom should work for allies as well, not just pets. i also said that the decor doesn't need to be just this
+  kind of thing, an example is in supplementaries there's a globe you can spin, a sink faucet that turns and makes noises and
+  actually works. things like this that add to the mod and the environment that aren't necessarily building blocks but add to
+  the world around it and are fun"
+- So: Mossbloom heals nearby allies (other players and tamed pets). Decor also gets working, interactive pieces like
+  Supplementaries' globe and faucet (list proposed).
