@@ -78,6 +78,10 @@ Colten asked Main to do his whole list except "finish Mystical Bees", one by one
   leaf frills and mossy curved thorns; Umbral long ragged ash-grey horns and torn wing edges. Approved 23:00.
   Forge, dragonsteel and drop concepts (`tools/dragon_art/forge_concepts.py`): Ice and Fire's own textures
   recoloured by brightness. Astral and Umbral palettes moved away from Ice and Fire's lightning (purple) and ice
-  (cyan) forges so nothing can be mixed up. Sent for approval.
+  (cyan) forges so nothing can be mixed up. 23:04 (Colten: match Ice and Fire exactly, skulls one bone colour,
+  no clashes): each type now follows its body's own Ice and Fire set (Dune fire, Astral lightning, Thorn and
+  Umbral ice); pixels Ice and Fire shares across its three types (grips, glass, cork, steel) are kept exactly;
+  skulls are bone, untouched. `tools/dragon_art/clash_check.py` compares every type's dragonsteel, bricks, core,
+  blood and heart by tone (all pairs pass). Sent again for approval.
 - Still to do from the list: dragon skins and model extras, art redo of every Industry and bee block, quests,
   welcome screen, class screen and Tome of Rebirth, Adventure Book, then release 1.30.0.
