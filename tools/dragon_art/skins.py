@@ -64,7 +64,7 @@ def uv_to_body(tbl, shape):
     d, cubes = load(tbl); k = shape[1] / d['textureWidth']
     faces = []; walk(cubes, np.eye(3), np.zeros(3), d['textureWidth'], d['textureHeight'], faces, k)
     pos = np.full(shape + (3,), np.nan, np.float32)
-    for corners, (fu, fv, fw, fh), mirror in faces:
+    for corners, (fu, fv, fw, fh), mirror, *_ in faces:
         c = np.array(corners, np.float32)
         x0, y0 = int(fu), int(fv); x1, y1 = int(np.ceil(fu + fw)), int(np.ceil(fv + fh))
         if x1 <= x0 or y1 <= y0: continue
