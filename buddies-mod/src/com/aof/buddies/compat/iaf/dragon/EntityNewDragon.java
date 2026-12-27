@@ -73,6 +73,13 @@ public abstract class EntityNewDragon extends EntityDragonBase implements NewDra
         return (night ? !this.level().isDay() : this.level().isDay()) || this.getCommand() == 2;
     }
 
+    /** Umbral dragons never break blocks underground (owner, 27 Dec: no cave damage, no lag). Ice and Fire's dragons
+     *  break soft blocks they fly through and dig when stuck; an Umbral one does that only out under the open sky. */
+    @Override public boolean canDestroyBlock(BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
+        if (kind == DragonKind.UMBRAL && !this.level().canSeeSky(this.blockPosition().above((int) Math.ceil(this.getBbHeight())))) return false;
+        return super.canDestroyBlock(pos, state);
+    }
+
     @Override
     protected boolean shouldTarget(Entity e) {
         if (e instanceof EntityDragonBase other && !this.isTame())

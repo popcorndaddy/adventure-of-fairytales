@@ -16,7 +16,8 @@ final class DragonTestCommand {
     static void register(RegisterCommandsEvent e) {
         e.getDispatcher().register(Commands.literal("aof_dragontest").requires(s -> s.hasPermission(2))
                 .then(Commands.literal("breathe").then(Commands.argument("ticks", IntegerArgumentType.integer(1, 2400)).executes(c -> run(c.getSource(), false, IntegerArgumentType.getInteger(c, "ticks")))))
-                .then(Commands.literal("burst").executes(c -> run(c.getSource(), true, 1))));
+                .then(Commands.literal("burst").executes(c -> run(c.getSource(), true, 1)))
+                .then(Commands.literal("dig").executes(c -> dig(c.getSource()))));
     }
 
     static int run(CommandSourceStack src, boolean burst, int ticks) {
@@ -40,6 +41,15 @@ final class DragonTestCommand {
             }
         });
         src.sendSuccess(() -> Component.literal("breathing at " + fmt(target) + " for " + ticks + " ticks (stage " + dragon.getDragonStage() + ")"), false);
+        return 1;
+    }
+    /** Ice and Fire's stuck-dragon digging (breakBlocks(true)) on the nearest of ours, to test where it may dig. */
+    static int dig(CommandSourceStack src) {
+        EntityNewDragon d = null; double best = Double.MAX_VALUE;
+        for (var e : src.getLevel().getAllEntities()) if (e instanceof EntityNewDragon dd && !dd.isModelDead() && dd.distanceToSqr(src.getPosition()) < best) { d = dd; best = dd.distanceToSqr(src.getPosition()); }
+        if (d == null) return 0;
+        for (int i = 0; i < 20; i++) d.breakBlocks(true);
+        src.sendSuccess(() -> Component.literal("dug"), false);
         return 1;
     }
     static String fmt(Vec3 v) { return String.format("%.1f %.1f %.1f", v.x, v.y, v.z); }

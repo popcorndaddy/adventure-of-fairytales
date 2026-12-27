@@ -176,3 +176,8 @@ Built on a per-type table (`DragonKind`) so Astral, Thorn and Umbral reuse it; p
   counting through night and rain (200, 521, 721); roosts and caves place, wild ones named. NOT seen in game: every
   look (bodies, extras, skins, items, forge screens, eggs, skulls), weapons, crystals, breeding, JEI.
 - Before release: remove `/aof_dragontest`.
+- 27 Dec 15:15, Colten's 14:59 questions: Umbral dragons never break blocks while they can't see the sky (Ice and Fire's
+  fly-through and stuck digging still apply outdoors). TESTED: forced digging broke 0 of 602 stone blocks in a sealed
+  box, 81 dirt blocks under open sky. Umbral caves are a quarter wider per chamber with one more chamber. Poison and
+  Wither (breath, weapons, flesh) are level I, short, and not topped up while active; Thorn root is slowness III.
+  Held or worn lights are items, so the shadow mist never touches them (only placed blocks).

@@ -102,7 +102,7 @@ public final class DragonItems {
             if (level.isClientSide) return;
             if (kind == DragonKind.DUNE) e.addEffect(new MobEffectInstance(NewDragons.SAND_BLIND.get(), 100, 0));
             else if (kind == DragonKind.ASTRAL) e.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.LEVITATION, 30, 0));
-            else if (kind == DragonKind.THORN) e.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 100, 0));
+            else if (kind == DragonKind.THORN) e.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 60, 0));
             else if (kind == DragonKind.UMBRAL) e.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.DARKNESS, 100, 0));
         }
     }

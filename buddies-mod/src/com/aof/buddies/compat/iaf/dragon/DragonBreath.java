@@ -39,8 +39,10 @@ import org.joml.Vector3f;
  * effects and its own particles; none of them sets fires.
  *   Dune: scouring sand: Sand-Blind, slowness, armour wear; sand packs into sandstone, soil turns coarse, plants go.
  *   Astral: violet starfire: drags what it hits towards the blast, Glowing; leaves blocks alone; charges drop falling stars.
- *   Thorn: a cloud of thorns and spores: roots (heavy slowness), poison; plants grow, soil greens, stone grows moss.
- *   Umbral: shadow mist: a brief Darkness and Wither; lights in it go out (config umbralSnuffsLights).
+ *   Thorn: a cloud of thorns and spores: a short root (slowness III), a light poison; plants grow, soil greens, moss.
+ *   Umbral: shadow mist: a brief Darkness and a light Wither; placed lights in it go out (config umbralSnuffsLights),
+ *     never the ones a player holds or wears, which are items, not blocks.
+ * Poison and Wither are level I, short, and not topped up while they last, so they warn rather than wear you down.
  */
 public abstract class DragonBreath {
     public final DragonKind kind;
@@ -171,8 +173,9 @@ public abstract class DragonBreath {
                 g.performBonemeal(sl, level.random, p, s);                   // crops, saplings and flowers grow in it
         }
         @Override void creature(LivingEntity t, EntityDragonBase d, int stage, int ticks, Vec3 c) {
-            t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.max(20, ticks / 2), 3, false, true, true));   // rooted
-            t.addEffect(new MobEffectInstance(MobEffects.POISON, ticks, stage >= 4 ? 1 : 0));
+            // a deterrent, not a death sentence (owner, 27 Dec): a short root and a light poison, never stronger than level I
+            t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, Math.max(20, ticks / 3), 2, false, true, true));   // rooted
+            if (!t.hasEffect(MobEffects.POISON)) t.addEffect(new MobEffectInstance(MobEffects.POISON, 40 + stage * 8, 0));
         }
     };
 
@@ -188,7 +191,7 @@ public abstract class DragonBreath {
         }
         @Override void creature(LivingEntity t, EntityDragonBase d, int stage, int ticks, Vec3 c) {
             t.addEffect(new MobEffectInstance(MobEffects.DARKNESS, Math.max(40, ticks / 2), 0, false, true, true));   // lightly: a short Darkness, not Blindness
-            t.addEffect(new MobEffectInstance(MobEffects.WITHER, ticks / 2, stage >= 4 ? 1 : 0));
+            if (!t.hasEffect(MobEffects.WITHER)) t.addEffect(new MobEffectInstance(MobEffects.WITHER, 30 + stage * 6, 0));   // a light wither, level I only
         }
     };
 }

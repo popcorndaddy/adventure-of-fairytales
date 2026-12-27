@@ -18,7 +18,7 @@ import java.util.List;
  *   Dune: sand in the eyes (the Sand-Blind haze, not Blindness), slowness, knockback.
  *   Astral: drags the target in towards you through a trail of starlight and marks it Glowing; the bone sword strikes a
  *     second, starfire blow at night.
- *   Thorn: roots the target (heavy slowness, no jumping away) and poisons it.
+ *   Thorn: roots the target for a moment (slowness III, no jumping away) and lightly poisons it.
  *   Umbral: a brief Darkness and a drain that heals you a little; the bone sword withers.
  */
 public final class DragonWeapons {
@@ -40,13 +40,13 @@ public final class DragonWeapons {
             if (!dragonsteel && !target.level().isDay())                     // the bone sword is stronger under the stars
                 target.hurt(target.damageSources().indirectMagic(attacker, attacker), 4f);
         } else if (k == DragonKind.THORN) {
-            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, dragonsteel ? 60 : 40, 4));
-            target.addEffect(new MobEffectInstance(MobEffects.JUMP, dragonsteel ? 60 : 40, 128, false, false));   // can't jump free
-            target.addEffect(new MobEffectInstance(MobEffects.POISON, ticks / 2, dragonsteel ? 1 : 0));
+            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, dragonsteel ? 40 : 30, 2));
+            target.addEffect(new MobEffectInstance(MobEffects.JUMP, dragonsteel ? 40 : 30, 128, false, false));   // can't jump free
+            if (!target.hasEffect(MobEffects.POISON)) target.addEffect(new MobEffectInstance(MobEffects.POISON, dragonsteel ? 60 : 50, 0));
         } else if (k == DragonKind.UMBRAL) {
             target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, dragonsteel ? 60 : 40, 0));
             if (dragonsteel) attacker.heal(1.5f);
-            else target.addEffect(new MobEffectInstance(MobEffects.WITHER, ticks, 0));
+            else if (!target.hasEffect(MobEffects.WITHER)) target.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0));
         }
     }
 

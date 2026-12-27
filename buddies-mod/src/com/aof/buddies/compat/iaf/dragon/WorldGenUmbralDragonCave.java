@@ -38,5 +38,10 @@ public class WorldGenUmbralDragonCave extends WorldGenDragonCave {
     @Override public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         return IafConfig.roosts() && context.random().nextInt(3) == 0 && super.place(context);
     }
+    /** Roomier than Ice and Fire's caves (owner, 27 Dec: open enough for the dragon to fly about a little): each chamber
+     *  a quarter wider, and one more chamber joined on. */
+    @Override public void generateCave(net.minecraft.world.level.LevelAccessor level, int radius, int amount, net.minecraft.core.BlockPos center, net.minecraft.util.RandomSource rand) {
+        super.generateCave(level, Math.round(radius * 1.25f), amount + 1, center, rand);
+    }
     @Override public EntityType<? extends EntityDragonBase> getDragonType() { return NewDragons.UMBRAL_DRAGON.get(); }
 }
