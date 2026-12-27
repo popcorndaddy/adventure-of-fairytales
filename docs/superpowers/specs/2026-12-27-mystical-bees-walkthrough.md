@@ -258,3 +258,6 @@ the walk-through is planned.
   dragons are Colten's, in progress). Ritual: set bee base plus that dragon's blood, dragon bone blocks on the pillars (base
   bees for the four new types asked). Dragon plants approved. Dragon meal from dragon essence approved; no forge fuelling (a pet
   dragon stays required). New: a finder item per dragon type that leads you to a stage 5 dragon of that type (design asked).
+- Approved ("perfect"): ritual bases Fire Ember, Ice Frost, Lightning Thunder, Dune Ancient, Astral Moon, Thorn Grove, Umbral
+  Echo. Seeker Bee: crafted from that dragon type's essence, thrown like an Eye of Ender, flies a short way toward the nearest
+  stage 5 dragon of that type with a trail of its colour, sometimes breaks.
