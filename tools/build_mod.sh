@@ -15,6 +15,7 @@ javac -nowarn --release 17 -cp "$CP${EXTRA_CP:+:$EXTRA_CP}" -d $W/classes $(find
 cp -r $W/classes/. $W/pkg/; cp -r $MOD/res/. $W/pkg/; cp -r $MOD/META-INF $W/pkg/
 (cd $W/pkg && zip -qr $W/mod-moj.jar .)
 L=""; for j in $TC/moj/*.jar; do L="$L --lib $j"; done          # every moj jar as --lib, or inherited fields stay unmapped
+for j in $(echo "${EXTRA_CP:-}" | tr ':' ' '); do L="$L --lib $j"; done   # other mods we compile against (their class hierarchy)
 java -jar $(find $TC/lib -name 'ForgeAutoRenamingTool-*-all.jar' | head -1) --input $W/mod-moj.jar --output $OUT --map $TC/moj2srg.tsrg $L >/dev/null
 # Link check against the real SRG runtime; expected leftovers: Locale.ROOT, Dist.CLIENT
 LIBS=$(find $TC/lib -name '*.jar' | grep -E "forge-1.20.1-.*-(client|universal)|client-1.20.1-.*-srg|fmlloader|logging-1|fmlcore|javafmllanguage|forgespi|eventbus|datafixer|brigadier|authlib|netty|guava|slf4j|log4j-api|fastutil|joml|mixin|lwjgl" | tr '\n' ' ')

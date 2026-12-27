@@ -166,6 +166,11 @@ public class BuddiesMod {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.courier.VillageLetters());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.world.BossThreat());   // bosses fight hired knights like players
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.courier.DragonNames());
+        // Book of Dragons: tamed dragons obey fully and are friendly to the owner's whole team (owner, 19 Dec 22:45)
+        net.minecraftforge.fml.ModLoadingContext.get().registerConfig(net.minecraftforge.fml.config.ModConfig.Type.COMMON,
+                com.aof.buddies.compat.dragons.DragonConfig.SPEC, "aof_buddies-dragons.toml");
+        if (com.aof.buddies.compat.dragons.DragonConfig.present())
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.compat.dragons.DragonTeamwork());
         // classes: Choose Your Path
         com.aof.buddies.classes.ClassNetwork.register();
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.classes.ClassEvents());

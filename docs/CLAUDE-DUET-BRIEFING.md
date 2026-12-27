@@ -103,7 +103,7 @@ this file and the owners disagree, the owners win; where it and a newer handoff 
 | Book library | `books-lib/` | The shared book screen code used by our books. |
 
 Build without Gradle: `tools/build_mod.sh <mod-dir> <out.jar>` (toolchain in `gk_tc`; Buddies needs `EXTRA_CP` with
-Resourceful Lib and Platform). Bench server: `tools/bench/` (`deploy.sh`, RCON scenarios). Data JSON for Industry is
+Resourceful Lib, Platform, Book of Dragons and Fauna Engine, copied to a folder without spaces in its path). Bench server: `tools/bench/` (`deploy.sh`, RCON scenarios). Data JSON for Industry is
 written by the scripts under `tools/industry_art/` and `tools/industry_data/` (the old all-in-one `gen.py` is gone).
 
 ## 4. Current direction and decisions
