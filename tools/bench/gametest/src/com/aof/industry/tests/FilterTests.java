@@ -54,8 +54,9 @@ public final class FilterTests {
         });
     }
 
-    /** Walkthrough, 23 Dec: a labelled chest beside a belt takes what its label names as it goes by (a full one lets it ride on);
-     *  chests with no filter are passed by, and the rest goes into the chest at the end. */
+    /** Walkthrough, 23 Dec: a labelled chest beside a belt takes what its label names as it goes by (a full one lets it ride on).
+     *  Owner, 26 Dec: a chest with no filter takes what no labelled chest wants, but leaves an item that a chest further on is
+     *  labelled for. */
     @InGame(ticks = 300)
     public static void beltsDropIntoLabelledChestsBesideThem(GameTestHelper h) {
         belt(h, Direction.SOUTH, at(2, 1, 0), at(2, 1, 1), at(2, 1, 2), at(2, 1, 3)); h.setBlock(at(2, 1, 4), Blocks.CHEST);
@@ -68,8 +69,44 @@ public final class FilterTests {
         h.runAfterDelay(30, () -> be(h, at(2, 1, 0)).put(new ItemStack(Items.COBBLESTONE, 2), false));
         h.runAfterDelay(260, () -> {
             is(in(h, at(3, 1, 3), Items.APPLE) == 3, "the apples should ride past the full chest into the next one labelled for them: " + in(h, at(3, 1, 3), Items.APPLE));
-            is(in(h, at(1, 1, 2), Items.APPLE) + in(h, at(1, 1, 2), Items.COBBLESTONE) == 0, "a chest with no filter is passed by");
-            is(in(h, at(2, 1, 4), Items.COBBLESTONE) == 2 && in(h, at(2, 1, 4), Items.APPLE) == 0, "the rest goes to the end");
+            is(in(h, at(1, 1, 2), Items.APPLE) == 0, "a chest with no filter leaves the apples a chest further on is labelled for");
+            is(in(h, at(1, 1, 2), Items.COBBLESTONE) == 2, "and takes what no labelled chest wants: " + in(h, at(1, 1, 2), Items.COBBLESTONE));
+            is(in(h, at(2, 1, 4), Items.COBBLESTONE) + in(h, at(2, 1, 4), Items.APPLE) == 0, "so nothing is left for the end");
+            h.succeed();
+        });
+    }
+
+    /** Owner, 26 Dec: a belt between two chests with no filters splits into both, taking turns. */
+    @InGame(ticks = 300)
+    public static void aBeltSplitsIntoTheChestsEitherSide(GameTestHelper h) {
+        belt(h, Direction.SOUTH, at(2, 1, 0), at(2, 1, 1), at(2, 1, 2)); h.setBlock(at(1, 1, 1), Blocks.CHEST); h.setBlock(at(3, 1, 1), Blocks.CHEST);
+        for (int i = 0; i < 8; i++) h.runAfterDelay(2 + i * 12, () -> be(h, at(2, 1, 0)).put(new ItemStack(Items.APPLE), false));
+        h.runAfterDelay(280, () -> {
+            int l = in(h, at(3, 1, 1), Items.APPLE), r = in(h, at(1, 1, 1), Items.APPLE);
+            is(l + r == 8 && Math.abs(l - r) <= 1, "both sides fill in turn: " + l + " and " + r);
+            h.succeed();
+        });
+    }
+
+    /** Owner, 26 Dec: any storage beside a belt works, a double chest from either half and a barrel; a labelled double chest too. */
+    @InGame(ticks = 300)
+    public static void beltsFillDoubleChestsAndBarrels(GameTestHelper h) {
+        belt(h, Direction.SOUTH, at(2, 1, 0), at(2, 1, 1), at(2, 1, 2), at(2, 1, 3), at(2, 1, 4));
+        h.setBlock(at(3, 1, 1), Blocks.CHEST.defaultBlockState().setValue(net.minecraft.world.level.block.ChestBlock.FACING, Direction.WEST)
+                .setValue(net.minecraft.world.level.block.ChestBlock.TYPE, net.minecraft.world.level.block.state.properties.ChestType.RIGHT));
+        h.setBlock(at(3, 1, 2), Blocks.CHEST.defaultBlockState().setValue(net.minecraft.world.level.block.ChestBlock.FACING, Direction.WEST)
+                .setValue(net.minecraft.world.level.block.ChestBlock.TYPE, net.minecraft.world.level.block.state.properties.ChestType.LEFT));
+        h.setBlock(at(1, 1, 3), Blocks.BARREL);
+        h.runAfterDelay(2, () -> {
+            label(h, at(3, 1, 1), Direction.WEST, Items.APPLE);
+            be(h, at(2, 1, 0)).put(new ItemStack(Items.APPLE, 4), false);
+        });
+        h.runAfterDelay(30, () -> be(h, at(2, 1, 0)).put(new ItemStack(Items.COBBLESTONE, 3), false));
+        h.runAfterDelay(280, () -> {
+            int apples = in(h, at(3, 1, 1), Items.APPLE) + in(h, at(3, 1, 2), Items.APPLE);
+            is(apples == 4, "the labelled double chest takes the apples: " + apples);
+            is(((Container) h.getBlockEntity(at(1, 1, 3))).countItem(Items.COBBLESTONE) == 3, "the barrel takes the rest: "
+                    + ((Container) h.getBlockEntity(at(1, 1, 3))).countItem(Items.COBBLESTONE));
             h.succeed();
         });
     }

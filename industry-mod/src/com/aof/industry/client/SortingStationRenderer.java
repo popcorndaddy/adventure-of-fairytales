@@ -95,6 +95,14 @@ public class SortingStationRenderer implements BlockEntityRenderer<SortingStatio
         north(ps, lit, 4, 4, 7, 14, 1.88f, glow, RUNE_L, full, a(strip[0]));
         north(ps, lit, 25, 4, 28, 14, 1.88f, glow, RUNE_R, full, a(strip[1]));
         north(ps, lit, 13, 11, 19, 18, 2.93f, glow, PACK, full, a(packSign));
+        // owner, 26 Dec: a hung backpack sits on the glass over the sign while it empties
+        if (!be.pack().isEmpty()) {
+            ps.pushPose();
+            ps.translate(16, 14.5, 1.2); ps.mulPose(Axis.YP.rotationDegrees(180)); ps.scale(11, 11, 11);
+            Minecraft.getInstance().getItemRenderer().renderStatic(be.pack(), net.minecraft.world.item.ItemDisplayContext.FIXED,
+                    LightTexture.pack(Math.max(blockLight, 6), sky), net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, ps, buf, be.getLevel(), 0);
+            ps.popPose();
+        }
         side(ps, lit, -0.02f, 4, 4, 12, 12, glow, PORT_L, full, a(port[0]), -1);
         side(ps, lit, 32.02f, 4, 4, 12, 12, glow, PORT_R, full, a(port[1]), 1);
         south(ps, lit, 1.5f, 4, 9.5f, 12, 14.13f, glow, PORT_L, full, a(port[0]));

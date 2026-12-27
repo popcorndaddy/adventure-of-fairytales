@@ -96,17 +96,23 @@ public class SortingStationBlock extends BaseEntityBlock {
     @Override public void playerDestroy(Level l, Player p, BlockPos pos, BlockState s, BlockEntity be, ItemStack tool) { super.playerDestroy(l, p, pos, s, be, tool); broken.set(false); }
     @Override public boolean canSurvive(BlockState s, LevelReader l, BlockPos pos) { return true; }
 
-    /** A backpack in hand empties into it; anything else opens its screen. Your own inventory is never touched. */
+    /** A backpack in hand hangs on the front glass and empties into it bit by bit (owner, 26 Dec); right-clicking the glass with
+     *  an empty hand takes it back; anything else opens its screen. Your own inventory is never touched. */
     @Override public InteractionResult use(BlockState s, Level l, BlockPos pos, Player p, InteractionHand hand, BlockHitResult hit) {
         if (p.getItemInHand(hand).is(Registry.ARTIFICERS_WRENCH.get())) return InteractionResult.PASS;
         if (!(l.getBlockEntity(controller(pos, s)) instanceof SortingStationBlockEntity be)) return InteractionResult.PASS;
         ItemStack held = p.getItemInHand(hand);
         if (SortingStationBlockEntity.isBackpack(held)) {
             if (!l.isClientSide) {
-                int moved = be.emptyBackpack(held);
-                p.displayClientMessage(moved > 0 ? Component.translatable("message.aof_industry.sorting_station.emptied", moved)
-                        : Component.translatable(be.hasRoom() ? "message.aof_industry.sorting_station.backpack_empty" : "message.aof_industry.sorting_station.full"), true);
+                if (be.hang(held)) {
+                    l.playSound(null, pos, net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1f);
+                    p.displayClientMessage(Component.translatable("message.aof_industry.sorting_station.hung"), true);
+                } else p.displayClientMessage(Component.translatable("message.aof_industry.sorting_station.one_pack"), true);
             }
+            return InteractionResult.sidedSuccess(l.isClientSide);
+        }
+        if (held.isEmpty() && !be.pack().isEmpty() && hit.getDirection() == s.getValue(FACING)) {
+            if (!l.isClientSide) { p.setItemInHand(hand, be.unhang()); l.playSound(null, pos, net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.2f); }
             return InteractionResult.sidedSuccess(l.isClientSide);
         }
         if (!l.isClientSide && p instanceof ServerPlayer sp) be.open(sp);

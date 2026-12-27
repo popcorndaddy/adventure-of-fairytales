@@ -12,7 +12,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Fill it from a backpack, by placing a backpack against its glass, or through its screen.$(br2)Each item goes to a chest whose filter takes it; else the chest holding the most of it; else the chest it was last kept in; else the chest holding most of its kind. Items with nowhere to go wait inside.",
+   "text": "Fill it by hanging a backpack on its glass (right-click with the backpack; right-click the glass to take it back), by placing a backpack against its glass, or through its screen.$(br2)Each item goes to a chest whose filter takes it; else the chest holding the most of it; else the chest it was last kept in; else the chest holding most of its kind. Items with nowhere to go wait inside.",
    "title": "Use"
   },
   {

@@ -1,4 +1,11 @@
 package com.aof.industry.tests;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import com.aof.industry.Registry;
 import com.aof.industry.sorting.SortRules;
@@ -139,5 +146,27 @@ public class SortingStationTests {
         BlockPos p = new BlockPos(1, 1, 2); h.setBlock(p, Registry.ITEM_PIPE.get());
         var st = com.aof.industry.pipe.ItemPipeBlock.class; h.getLevel().neighborChanged(h.absolutePos(p), Blocks.AIR, h.absolutePos(C));
         return h.getBlockState(p);
+    }
+
+    @InGame(ticks = 300, batch = "sorting")
+    public static void aBackpackHungOnTheGlassEmptiesAndComesBack(GameTestHelper h) {
+        // owner, 26 Dec: "It sits on the glass while it empties", from either half of the glass; right-click again to take it back
+        var s = station(h); Container x = barrel(h, X, Items.IRON_INGOT, 1); pipes(h);
+        Item bp = BuiltInRegistries.ITEM.get(new ResourceLocation("sophisticatedbackpacks", "backpack"));
+        if (bp == Items.AIR) { h.succeed(); return; }      // needs Sophisticated Backpacks: run the bench with WITH="<its jars>"
+        ItemStack pack = new ItemStack(bp);
+        pack.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(i -> i.insertItem(0, new ItemStack(Items.IRON_INGOT, 12), false));
+        Player p = h.makeMockPlayer(); p.setItemInHand(InteractionHand.MAIN_HAND, pack);
+        BlockPos other = SortingStationBlock.partPos(C, Direction.NORTH, 2), abs = h.absolutePos(other);   // the other pillar's half
+        var hit = new BlockHitResult(Vec3.atCenterOf(abs), Direction.NORTH, abs, false);
+        is(pack.getCapability(ForgeCapabilities.ITEM_HANDLER).isPresent(), "the bench's backpack has an inventory");
+        var r = h.getLevel().getBlockState(abs).use(h.getLevel(), p, InteractionHand.MAIN_HAND, hit);
+        is(p.getMainHandItem().isEmpty() && !s.pack().isEmpty(), "the backpack hangs on the glass from the second half: " + r + ", hand " + p.getMainHandItem() + ", hung " + s.pack());
+        h.runAfterDelay(260, () -> {
+            is(x.countItem(Items.IRON_INGOT) == 13, "it emptied and the iron was sorted: " + x.countItem(Items.IRON_INGOT));
+            h.getLevel().getBlockState(abs).use(h.getLevel(), p, InteractionHand.MAIN_HAND, hit);
+            is(p.getMainHandItem().is(bp) && s.pack().isEmpty(), "an empty hand on the glass takes it back");
+            h.succeed();
+        });
     }
 }

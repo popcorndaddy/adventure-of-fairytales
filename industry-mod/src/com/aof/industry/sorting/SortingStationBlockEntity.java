@@ -44,7 +44,7 @@ import net.minecraftforge.items.ItemHandlerHelper;
 import net.minecraftforge.items.wrapper.InvWrapper;
 
 /**
- * The Sorting Station's brain. It holds up to 54 stacks waiting to be sorted, fed from a backpack in hand, a backpack placed
+ * The Sorting Station's brain. It holds up to 54 stacks waiting to be sorted, fed from a backpack hung on its glass, a backpack placed
  * against its front, or its screen. Every pace it picks one waiting stack and a place for it ({@link SortRules}), lifts it
  * through the glass column ({@link SortMotion}) and hands it to the pipe or belt on the pillar face that reaches that place.
  * It sends each item once and never pulls from chests. What can't go anywhere waits, and the screen says why.
@@ -74,6 +74,18 @@ public class SortingStationBlockEntity extends BaseContainerBlockEntity {
     /** Something that can't be sorted yet: the item, why (full, waiting, no way out), and the full chest if any. */
     public record Notice(Item item, SortRules.Why why, BlockPos at) {}
 
+    /** Owner, 26 Dec: a backpack hangs on the front glass while it empties (the glass spans both pillars, so a placed backpack
+     *  couldn't sit on it). Right-click with a backpack to hang it, right-click the glass again to take it back. */
+    private ItemStack pack = ItemStack.EMPTY;
+    public ItemStack pack() { return pack; }
+    /** Hangs this backpack (the stack is moved in); false if one already hangs there. */
+    boolean hang(ItemStack backpack) {
+        if (!pack.isEmpty() || !isBackpack(backpack)) return false;
+        pack = backpack.split(1); sync(); return true;
+    }
+    /** Takes the hanging backpack down (empty if none). */
+    ItemStack unhang() { ItemStack p = pack; pack = ItemStack.EMPTY; if (!p.isEmpty()) sync(); return p; }
+
     public SortingStationBlockEntity(BlockPos p, BlockState s) { super(Registry.SORTING_STATION_BE.get(), p, s); }
     public List<Flight> flights() { return flights; }
     public List<Notice> notices() { return notices; }
@@ -84,8 +96,6 @@ public class SortingStationBlockEntity extends BaseContainerBlockEntity {
         return !s.isEmpty() && "sophisticatedbackpacks".equals(BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace())
                 && s.getCapability(ForgeCapabilities.ITEM_HANDLER).isPresent();
     }
-    int emptyBackpack(ItemStack pack) { return pack.getCapability(ForgeCapabilities.ITEM_HANDLER).map(h -> drain(h, Integer.MAX_VALUE)).orElse(0); }
-    boolean hasRoom() { for (ItemStack s : items) if (s.isEmpty()) return true; return false; }
     private int drain(IItemHandler from, int most) {
         IItemHandler to = new InvWrapper(this); int moved = 0;
         for (int i = 0; i < from.getSlots() && moved < most; i++) {
@@ -162,7 +172,7 @@ public class SortingStationBlockEntity extends BaseContainerBlockEntity {
             if (!f.given && t >= SortMotion.OUT) { give(l, f); f.given = true; changed = true; }
             if (t >= SortMotion.LENGTH) { it.remove(); changed = true; }
         }
-        if (++clock % 10 == 0) pullFromBackpacks(l);
+        if (++clock % 10 == 0) { pullFromBackpacks(l); if (!pack.isEmpty()) pack.getCapability(ForgeCapabilities.ITEM_HANDLER).ifPresent(h -> drain(h, PULL)); }
         if (now - scanned >= RESCAN) { scan(l); scanned = now; sinceScan = true; }
         if (clock >= ServerConfig.SORTER_PACE.get()) { clock = 0; changed |= sendOne(l, now); }
         if (changed) sync();
@@ -236,6 +246,7 @@ public class SortingStationBlockEntity extends BaseContainerBlockEntity {
     void spill() {
         if (level == null || level.isClientSide) return;
         Containers.dropContents(level, worldPosition, this);
+        if (!pack.isEmpty()) { Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5, pack); pack = ItemStack.EMPTY; }
         for (Flight f : flights) if (!f.given) Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1, worldPosition.getZ() + 0.5, f.stack);
         flights.clear(); items.clear();
     }
@@ -264,10 +275,12 @@ public class SortingStationBlockEntity extends BaseContainerBlockEntity {
         ListTag fl = new ListTag();
         for (Flight f : flights) if (!f.given) fl.add(f.stack.save(new CompoundTag()));     // still in the column: kept, so nothing is lost
         t.put("Lifting", fl);
+        if (!pack.isEmpty()) t.put("Pack", pack.save(new CompoundTag()));
     }
     @Override public void load(CompoundTag t) {
         super.load(t);
         items = NonNullList.withSize(SIZE, ItemStack.EMPTY); ContainerHelper.loadAllItems(t, items);
+        pack = t.contains("Pack") ? ItemStack.of(t.getCompound("Pack")) : ItemStack.EMPTY;
         homes.clear();
         CompoundTag h = t.getCompound("Homes");
         for (String k : h.getAllKeys()) BuiltInRegistries.ITEM.getOptional(new ResourceLocation(k)).ifPresent(i -> homes.put(i, h.getLongArray(k)));
@@ -295,6 +308,7 @@ public class SortingStationBlockEntity extends BaseContainerBlockEntity {
             nl.add(c);
         }
         t.put("Notices", nl);
+        if (!pack.isEmpty()) t.put("Pack", pack.copyWithCount(1).save(new CompoundTag()));   // drawn on the glass (its contents stay on the server)
         return t;
     }
     @Override public void handleUpdateTag(CompoundTag t) {
@@ -311,6 +325,7 @@ public class SortingStationBlockEntity extends BaseContainerBlockEntity {
                     c.contains("At") ? BlockPos.of(c.getLong("At")) : null));
         }
         notices = nl;
+        pack = t.contains("Pack") ? ItemStack.of(t.getCompound("Pack")) : ItemStack.EMPTY;
     }
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
     @Override public void onDataPacket(net.minecraft.network.Connection net, ClientboundBlockEntityDataPacket pkt) { if (pkt.getTag() != null) handleUpdateTag(pkt.getTag()); }

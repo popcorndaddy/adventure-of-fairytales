@@ -39,8 +39,8 @@ public final class ConveyorRenderer implements BlockEntityRenderer<ConveyorBlock
                 }
             }
         }
-        // a short chute down the side into each chest beside the belt that has a filter (walkthrough, 23 Dec)
-        if (BeltPath.flat(s)) for (int k = BeltPath.LEFT; k <= BeltPath.RIGHT; k++) if (be.label(k) != null) {
+        // a short chute down the side into each chest beside the belt (walkthrough, 23 Dec; owner, 26 Dec: chests without a filter too)
+        if (BeltPath.flat(s)) for (int k = BeltPath.LEFT; k <= BeltPath.RIGHT; k++) if (be.feeds(k)) {
             double dz = chuteShift(be, f, k);
             if (!Double.isNaN(dz)) chute(ps, buf.getBuffer(RenderType.solid()), f, k == BeltPath.LEFT, light, dz);
         }
@@ -87,7 +87,7 @@ public final class ConveyorRenderer implements BlockEntityRenderer<ConveyorBlock
         Direction cd = net.minecraft.world.level.block.ChestBlock.getConnectedDirection(st);
         if (cd.getAxis() != f.getAxis()) return 0;
         var next = level.getBlockEntity(be.getBlockPos().relative(cd));
-        if (!(next instanceof ConveyorBlockEntity nb) || nb.facing() != f || nb.label(k) == null) return 0;   // the other half has no belt beside it
+        if (!(next instanceof ConveyorBlockEntity nb) || nb.facing() != f || !nb.feeds(k)) return 0;   // the other half has no belt beside it
         return cd == f ? 8 : Double.NaN;
     }
     /** An axis-aligned box in pixels, turned with the belt. */

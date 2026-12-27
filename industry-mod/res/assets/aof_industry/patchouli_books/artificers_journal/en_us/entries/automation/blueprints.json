@@ -23,7 +23,7 @@
   {
    "type": "patchouli:text",
    "title": "Drawing your own",
-   "text": "Right-click a block with the $(item)Blueprint Quill$() for the first corner and another for the second. The box can be up to 32 blocks on each side. Then right-click a table holding a Blank Blueprint.$(br2)It keeps building blocks and lights. It leaves out beds, chests, machines and decorations. Sneak and right-click to clear the box."
+   "text": "Right-click a block with the $(item)Blueprint Quill$() for the first corner and another for the second. Looking at nothing, right-click to set a corner in the air, where the small outline shows. The box can be up to 100 blocks on each side. Then right-click a table holding a Blank Blueprint.$(br2)It keeps building blocks and lights. It leaves out beds, chests, machines and decorations. Sneak and right-click to clear the box."
   },
   {
    "type": "patchouli:text",

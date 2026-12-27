@@ -34,9 +34,9 @@ import net.minecraftforge.items.ItemHandlerHelper;
  * and now and then to put any difference right.
  * Walkthrough, 23 Dec: Item Filters go on chests, not belts. A belt passing a chest (or other storage) with a filter on it drops in
  * every item the filter names, through a short side chute; when that chest is full the item rides on to the next chest labelled for
- * it. It never puts anything in a chest labelled for something else, and passes chests with no filter by. What nothing took goes into
- * whatever stands at the belt's end (a chest with no filter there takes the rest). At a split, an item takes the way that leads to a
- * chest labelled for it.
+ * it. It never puts anything in a chest labelled for something else. Owner, 26 Dec: chests with no filter beside it take what no
+ * labelled chest wants, the two sides in turn. What nothing took goes into whatever stands at the belt's end. At a split, an item takes
+ * the way that leads to a chest labelled for it.
  */
 public final class ConveyorBlockEntity extends BlockEntity {
     /** The least room between two items, and the most a piece holds. */
@@ -145,11 +145,6 @@ public final class ConveyorBlockEntity extends BlockEntity {
         }
         return new Ahead(out, ends);
     }
-    /** The labelled chest beside this belt on side {@code k} (LEFT or RIGHT), or null (clients use it to draw the chute). */
-    public com.aof.industry.filter.ItemFilter label(int k) {
-        if (level == null || !flat(shape())) return null;
-        return com.aof.industry.filter.ChestFilter.of(level, worldPosition.relative(ConveyorRules.side(facing(), k)));
-    }
     /** 0 still here, 1 rode on to the next belt, 2 (some of it) went into what stands at the end. */
     private int leave(Ride r, long now) {
         var out = exits(); int to = r.to < 0 ? out.isEmpty() ? AHEAD : out.get(0).side() : r.to;
@@ -172,20 +167,48 @@ public final class ConveyorBlockEntity extends BlockEntity {
         return r.stack.getCount() < was ? 2 : 0;
     }
     /** Machines beside the belt help themselves to what they can use as it goes by; chests beside it whose label names the item take
-     *  it through the side chute. */
+     *  it through the side chute. Owner, 26 Dec: chests with no filter beside it take items too, single, double or modded (Ender
+     *  Chests are passed by: whose inventory would it be?); the two sides take turns, so a belt between two chests splits into both.
+     *  A chest with no filter leaves an item alone when a chest further on is labelled for it, and a chest labelled for other things
+     *  never takes it. */
+    private int nextSide;
     private boolean offer(Ride r) {
         boolean any = false; Direction f = facing();
-        for (int k = LEFT; k <= RIGHT && !r.stack.isEmpty(); k++) {
+        int[] sides = {LEFT, RIGHT};
+        for (int k : sides) {                                                   // machines, and chests labelled for it
+            if (r.stack.isEmpty()) break;
             Direction d = ConveyorRules.side(f, k); BlockPos q = worldPosition.relative(d); BlockEntity be = level.getBlockEntity(q);
             if (be == null || be instanceof ConveyorBlockEntity) continue;
             IItemHandler h;
             if (be instanceof MachineBlockEntity m) h = PipeAccess.of(m, d.getOpposite());
             else { var lf = com.aof.industry.filter.ChestFilter.of(level, q); if (lf == null || !lf.names(r.stack)) continue; h = PipeAccess.of(be, d.getOpposite()); }
-            if (h == null) continue;
-            int was = r.stack.getCount(); r.stack = ItemHandlerHelper.insertItemStacked(h, r.stack, false);
-            if (r.stack.getCount() < was) { any = true; if (!(be instanceof MachineBlockEntity)) level.playSound(null, q, net.minecraft.sounds.SoundEvents.ITEM_FRAME_ADD_ITEM, net.minecraft.sounds.SoundSource.BLOCKS, 0.25f, 1.4f); }
+            if (put(r, h, q, be)) any = true;
+        }
+        if (r.stack.isEmpty() || labelledAhead(r.stack)) return any;
+        for (int n = 0; n < 2 && !r.stack.isEmpty(); n++) {                    // then chests with no filter, the sides taking turns
+            int k = sides[(nextSide + n) % 2];
+            Direction d = ConveyorRules.side(f, k); BlockPos q = worldPosition.relative(d); BlockEntity be = level.getBlockEntity(q);
+            if (be == null || be instanceof ConveyorBlockEntity || be instanceof MachineBlockEntity || com.aof.industry.filter.ChestFilter.of(level, q) != null) continue;
+            if (put(r, PipeAccess.of(be, d.getOpposite()), q, be)) { any = true; nextSide = (nextSide + n + 1) % 2; }
         }
         return any;
+    }
+    private boolean put(Ride r, IItemHandler h, BlockPos q, BlockEntity be) {
+        if (h == null) return false;
+        int was = r.stack.getCount(); r.stack = ItemHandlerHelper.insertItemStacked(h, r.stack, false);
+        if (r.stack.getCount() >= was) return false;
+        if (!(be instanceof MachineBlockEntity)) level.playSound(null, q, net.minecraft.sounds.SoundEvents.ITEM_FRAME_ADD_ITEM, net.minecraft.sounds.SoundSource.BLOCKS, 0.25f, 1.4f);
+        return true;
+    }
+    /** Whether a chest further along any way out of this belt is labelled for it. */
+    private boolean labelledAhead(ItemStack s) { for (var e : exits()) if (ahead(e).names(s)) return true; return false; }
+    /** Whether storage that takes items stands beside this belt on side {@code k} (LEFT or RIGHT): clients draw a chute into it. */
+    public boolean feeds(int k) {
+        if (level == null || !flat(shape())) return false;
+        Direction d = ConveyorRules.side(facing(), k); BlockEntity be = level.getBlockEntity(worldPosition.relative(d));
+        if (be == null || be instanceof ConveyorBlockEntity) return false;
+        if (be instanceof MachineBlockEntity) return false;                     // machines take their own share, with no chute
+        return PipeAccess.of(be, d.getOpposite()) != null;
     }
     private boolean full() { return rides.size() >= MOST || !rides.isEmpty() && rides.get(rides.size() - 1).pos < GAP; }
     private boolean enter(Ride r, Direction move, long now) {

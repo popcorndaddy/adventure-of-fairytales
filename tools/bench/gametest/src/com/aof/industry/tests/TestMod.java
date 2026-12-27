@@ -27,7 +27,8 @@ public final class TestMod {
             }
     }
 
-    private static final java.util.Set<Class<?>> SOLO = java.util.Set.of(CoreTests.class, RuneTests.class, QuarryTests.class, AssemblerTests.class);
+    // HumTests: the Attuner's stream reaches 12 blocks and would find a neighbouring test's tank
+    private static final java.util.Set<Class<?>> SOLO = java.util.Set.of(CoreTests.class, RuneTests.class, QuarryTests.class, AssemblerTests.class, HumTests.class);
     private static final java.util.Map<String, java.util.List<net.minecraft.gametest.framework.GameTestHelper>> RUNNING = new java.util.HashMap<>();
     private static final java.util.Map<String, Integer> ENDED = new java.util.HashMap<>();
     private static java.lang.reflect.Field info;

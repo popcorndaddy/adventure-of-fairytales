@@ -307,7 +307,7 @@ CATEGORIES["logistics"] = ("Logistics", "Moving items between machines and stora
     ("sorting_station", "Sorting Station", "sorting_station", [
         spot("sorting_station", f"The {I('Sorting Station')} sorts what you bring home into your chests, through the belts and "
                                 f"pipes touching its pillars."),
-        text(f"Fill it from a backpack, by placing a backpack against its glass, or through its screen.$(br2)Each item goes to a "
+        text(f"Fill it by hanging a backpack on its glass (right-click with the backpack; right-click the glass to take it back), by placing a backpack against its glass, or through its screen.$(br2)Each item goes to a "
              f"chest whose filter takes it; else the chest holding the most of it; else the chest it was last kept in; else the "
              f"chest holding most of its kind. Items with nowhere to go wait inside.", "Use"),
         craft("sorting_station"),
@@ -531,7 +531,7 @@ JEI = {
     "rune_table": "Performs rituals with up to four Rune Pedestals, using Resonance from nearby tanks. Strike it with a hammer or send a redstone pulse to begin.",
     "rune_pedestal": "Holds one ritual ingredient. Place up to four on the diagonals, two blocks from a Rune Table.",
     "sigil": "Sneak-right-click a block's face to bind the sigil there; sneak-right-click with an empty hand to take it back.",
-    "rune_core": "Joins all storage within 24 blocks into one inventory. Needs a 5x5 Core Flagstone floor and a Core Pylon on each corner; strike it with a hammer to wake it.",
+    "rune_core": "Joins all storage within 24 blocks into one inventory. Needs a 5x5 Core Flagstone floor and a Core Pylon on each corner; strike it with a hammer to wake it. Use a backpack on an awake Core to empty it in.",
     "core_pylon": "Holds a gem that stores items for the Rune Core. One stands on each corner of the Core's floor.",
     "core_flagstone": "The Rune Core's floor: 25 blocks under and around it.",
     "gem": "Stores items in a Core Pylon, up to 63 kinds. Upgrade it at the Rune Table; it keeps its contents.",
