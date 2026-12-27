@@ -128,3 +128,8 @@ the walk-through is planned.
 - Colten: "if  the other two need blocks for the rituals, wouldnt it be fair and even for the others to require a block as
   well?" Proposed pillar-top blocks for the other three: Thunder, Aether blue aercloud; Ember, Ice and Fire dragonforge fire
   bricks; Grove, Twilight Forest root blocks. Every block name to be checked against the pack's jars before building.
+- Colten: "are dragonforge fire brincks not expensive? if you think they are, some dragon bees and plants would be SO cool,
+  they look like little dragons/bee hybrids and they can help produce essences and stuff to make the ingots needed for the
+  forge blocks, one for each dragon type. the rest is a yes" (Thunder aercloud, Grove root blocks approved.)
+- Dragon bees and plants (fire, ice, lightning) for Ice and Fire: details asked (what they give, how you get them, the plants,
+  the look, given the Productive Bees model rule).
