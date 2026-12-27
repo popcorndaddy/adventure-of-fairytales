@@ -251,10 +251,10 @@ public class ClassSelectScreen extends Screen {
             g.fill(px, by, px + pw, by + bh2, 0xFF22232B);
             frame(g, px, by, pw, bh2, 0xFF3A3A40);
         }
-        String label = enabled ? "Walk the " + c.title + "'s Path" : current == c ? "Your Path" : "Read a Tome of Rebirth to change";
+        String label = enabled ? "Walk the " + c.title + "'s Path" : current == c ? "Your Path" : "Use an Effigy of Fate to change";
         int lw = font.width(label);
         g.drawString(font, label, px + pw / 2 - lw / 2, by + 5, enabled ? 0xFF15110A : MUTED, false);
-        String note = rebirth ? "Choosing a new path uses your Tome of Rebirth." : current == null ? "You can change paths later with a Tome of Rebirth." : "Your current path is " + current.title + ".";
+        String note = rebirth ? "Choosing a new path uses your Effigy of Fate." : current == null ? "You can change paths later with an Effigy of Fate." : "Your current path is " + current.title + ".";
         scaled(g, note, px + pw / 2 - (int) (font.width(note) * 0.6f / 2), by + bh2 + 4, 0.6f, FAINT, false);
     }
 

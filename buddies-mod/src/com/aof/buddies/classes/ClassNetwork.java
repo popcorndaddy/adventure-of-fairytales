@@ -20,14 +20,15 @@ import java.util.function.Supplier;
 
 /** Everyone's classes and "open the picker" (server to client); pick a class and use your ability (client to server). */
 public final class ClassNetwork {
-    private static final String V = "2";
+    private static final String V = "3";
     public static final SimpleChannel CH = NetworkRegistry.newSimpleChannel(new ResourceLocation(BuddiesMod.MODID, "classes"), () -> V, V::equals, V::equals);
 
     public static void register() {
         CH.registerMessage(0, Sync.class, Sync::write, Sync::read, Sync::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CH.registerMessage(1, Open.class, Open::write, Open::read, Open::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CH.registerMessage(2, Choose.class, Choose::write, Choose::read, Choose::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
-        CH.registerMessage(3, UseAbility.class, (m, b) -> {}, b -> new UseAbility(), UseAbility::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CH.registerMessage(3, UseAbility.class, (m, b) -> b.writeBoolean(m.second()), b -> new UseAbility(b.readBoolean()), UseAbility::handle, Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CH.registerMessage(4, Ranks.class, Ranks::write, Ranks::read, Ranks::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     /** Some players' classes (empty string = none yet). full=true replaces the client's whole list. */
@@ -44,7 +45,7 @@ public final class ClassNetwork {
         }
     }
 
-    /** Open the picker. rebirth = the player used a Tome of Rebirth; firstTime = the welcome after joining. */
+    /** Open the picker. rebirth = the player used an Effigy of Fate; firstTime = the welcome after joining. */
     public record Open(boolean firstTime, boolean rebirth) {
         void write(FriendlyByteBuf b) { b.writeBoolean(firstTime); b.writeBoolean(rebirth); }
         static Open read(FriendlyByteBuf b) { return new Open(b.readBoolean(), b.readBoolean()); }
@@ -64,11 +65,21 @@ public final class ClassNetwork {
         }
     }
 
-    /** The Path Ability key was pressed. */
-    public record UseAbility() {
+    /** The Path Ability key was pressed; second = while sneaking. */
+    public record UseAbility(boolean second) {
         void handle(Supplier<NetworkEvent.Context> ctx) {
             ServerPlayer p = ctx.get().getSender();
-            ctx.get().enqueueWork(() -> { if (p != null && p.isAlive() && !p.isSpectator()) ClassAbilities.use(p); });
+            ctx.get().enqueueWork(() -> { if (p != null && p.isAlive() && !p.isSpectator()) ClassAbilities.use(p, second); });
+            ctx.get().setPacketHandled(true);
+        }
+    }
+
+    /** Your own progress on every path (server to that player). */
+    public record Ranks(Map<String, Integer> xp) {
+        void write(FriendlyByteBuf b) { b.writeMap(xp, FriendlyByteBuf::writeUtf, FriendlyByteBuf::writeVarInt); }
+        static Ranks read(FriendlyByteBuf b) { return new Ranks(b.readMap(HashMap::new, FriendlyByteBuf::readUtf, FriendlyByteBuf::readVarInt)); }
+        void handle(Supplier<NetworkEvent.Context> ctx) {
+            ctx.get().enqueueWork(() -> { PathRanks.MINE.clear(); PathRanks.MINE.putAll(xp); });
             ctx.get().setPacketHandled(true);
         }
     }

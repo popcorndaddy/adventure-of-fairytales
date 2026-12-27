@@ -18,7 +18,7 @@ import java.util.UUID;
 public final class ClassClient {
     private static boolean pending, pendingFirst, pendingRebirth;
 
-    /** Uses your path's signature ability. Y by default; rebind under Controls, "AOF: Buddies and Bosses". */
+    /** Uses your path's signature ability, or its second ability while sneaking. Y by default; rebind under Controls, "AOF: Buddies and Bosses". */
     public static final KeyMapping ABILITY = new KeyMapping("key.aof_buddies.path_ability", KeyConflictContext.IN_GAME,
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_Y, "key.categories.aof_buddies");
 
@@ -45,7 +45,7 @@ public final class ClassClient {
         public void onTick(TickEvent.ClientTickEvent e) {
             if (e.phase != TickEvent.Phase.END) return;
             Minecraft mc = Minecraft.getInstance();
-            while (ABILITY.consumeClick()) if (mc.player != null && mc.screen == null) ClassNetwork.CH.sendToServer(new ClassNetwork.UseAbility());
+            while (ABILITY.consumeClick()) if (mc.player != null && mc.screen == null) ClassNetwork.CH.sendToServer(new ClassNetwork.UseAbility(mc.player.isShiftKeyDown()));
             if (!pending) return;
             if (mc.player == null) { pending = false; return; }
             if (mc.screen == null && mc.getOverlay() == null) { pending = false; mc.setScreen(new ClassSelectScreen(pendingFirst, pendingRebirth)); }

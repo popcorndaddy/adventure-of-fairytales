@@ -1,5 +1,5 @@
 aof_buddies:courier_horn
-aof_buddies:tome_of_rebirth
+aof_buddies:effigy_of_fate
 aquaculture:algae
 aquaculture:arapaima
 aquaculture:arapaima_bucket

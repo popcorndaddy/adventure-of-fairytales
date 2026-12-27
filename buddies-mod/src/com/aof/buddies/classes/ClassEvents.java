@@ -43,10 +43,10 @@ public class ClassEvents {
         PlayerClass now = ClassData.get(p);
         if (now == c) return;
         if (now != null) {
-            // changing paths costs a Tome of Rebirth
+            // changing paths costs an Effigy of Fate
             ItemStack tome = findTome(p);
             if (tome.isEmpty()) {
-                p.displayClientMessage(Component.literal("You need a Tome of Rebirth to change your path.").withStyle(ChatFormatting.RED), true);
+                p.displayClientMessage(Component.literal("You need an Effigy of Fate to change your path.").withStyle(ChatFormatting.RED), true);
                 return;
             }
             if (!p.isCreative()) tome.shrink(1);
@@ -67,13 +67,18 @@ public class ClassEvents {
                 .append(Component.literal(". Press ").withStyle(ChatFormatting.GRAY))
                 .append(Component.keybind("key.aof_buddies.path_ability").withStyle(ChatFormatting.WHITE))
                 .append(Component.literal(" to use it.").withStyle(ChatFormatting.GRAY)), false);
-        p.getPersistentData().remove(ClassAbilities.READY);      // a new path starts with its ability ready
+        p.getPersistentData().remove(ClassAbilities.READY);      // a new path starts with its abilities ready
+        p.getPersistentData().remove(ClassAbilities.READY2);
+        int r = PathRanks.rank(p);
+        p.displayClientMessage(Component.literal(c.title + " Rank " + PathRanks.NUMERAL[r - 1] + ". ").withStyle(Style.EMPTY.withColor(c.color))
+                .append(Component.literal(r >= 2 ? "Sneak and press the key for " + c.ability2 + "." : c.deeds).withStyle(ChatFormatting.GRAY)), false);
+        PathRanks.sync(p);
         BuddiesMod.LOG.info("{} chose the {} class", p.getGameProfile().getName(), c.id);
     }
 
     static ItemStack findTome(Player p) {
-        for (ItemStack s : p.getInventory().items) if (s.is(BuddiesMod.TOME_OF_REBIRTH.get())) return s;
-        if (p.getOffhandItem().is(BuddiesMod.TOME_OF_REBIRTH.get())) return p.getOffhandItem();
+        for (ItemStack s : p.getInventory().items) if (s.is(BuddiesMod.EFFIGY_OF_FATE.get())) return s;
+        if (p.getOffhandItem().is(BuddiesMod.EFFIGY_OF_FATE.get())) return p.getOffhandItem();
         return ItemStack.EMPTY;
     }
 
@@ -99,6 +104,7 @@ public class ClassEvents {
             all.put(o.getUUID(), c == null ? "" : c.id);
         }
         ClassNetwork.to(p, new ClassNetwork.Sync(true, all));
+        PathRanks.sync(p);
         PlayerClass mine = ClassData.get(p);
         Map<UUID, String> one = new HashMap<>();
         one.put(p.getUUID(), mine == null ? "" : mine.id);
@@ -115,6 +121,10 @@ public class ClassEvents {
         // persisted data normally survives death; copy it anyway in case another mod gets in the way
         String id = ClassData.persisted(e.getOriginal()).getString(ClassData.KEY);
         if (!id.isEmpty()) ClassData.persisted(e.getEntity()).putString(ClassData.KEY, id);
+        var ranks = ClassData.persisted(e.getOriginal()).getCompound(PathRanks.KEY);
+        if (!ranks.isEmpty()) ClassData.persisted(e.getEntity()).put(PathRanks.KEY, ranks.copy());
+        for (String k : new String[]{ClassAbilities.READY, ClassAbilities.READY2})
+            if (e.getOriginal().getPersistentData().contains(k)) e.getEntity().getPersistentData().putLong(k, e.getOriginal().getPersistentData().getLong(k));
     }
 
     @SubscribeEvent
@@ -174,6 +184,21 @@ public class ClassEvents {
                                             }
                                             return n;
                                         }))))
+                .then(Commands.literal("rank").requires(s -> s.hasPermission(2))      // operators: set someone's rank on their current path
+                        .then(Commands.argument("targets", EntityArgument.players())
+                                .then(Commands.argument("rank", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 5)).executes(ctx -> {
+                                    int r = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "rank"), n = 0;
+                                    for (ServerPlayer p : EntityArgument.getPlayers(ctx, "targets")) {
+                                        PlayerClass c = ClassData.get(p);
+                                        if (c == null) continue;
+                                        PathRanks.tag(p).putInt(c.id, PathRanks.AT[r - 1]);
+                                        PathRanks.sync(p);
+                                        n++;
+                                    }
+                                    int done = n;
+                                    ctx.getSource().sendSuccess(() -> Component.literal("Set " + done + " player(s) to Rank " + PathRanks.NUMERAL[r - 1]), true);
+                                    return n;
+                                }))))
                 .then(Commands.literal("reset").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("targets", EntityArgument.players()).executes(ctx -> {
                             int n = 0;

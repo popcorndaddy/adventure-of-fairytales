@@ -141,10 +141,11 @@ public class ClassEffects {
         float m = 1f;
         switch (c) {
             case KNIGHT -> { if (melee && isSword(p.getMainHandItem())) m *= 1.15f; if (ranged) m *= 0.90f; }
-            case RANGER -> { if (ranged) m *= 1.15f; if (melee) m *= 0.90f; }
+            case RANGER -> { if (ranged) m *= 1.15f; if (melee) m *= 0.90f;
+                if (ranged && PathRanks.rank(p) >= 4 && p.distanceToSqr(e.getEntity()) >= 900) m *= 1.30f; }   // Eagle Eye
             case MAGE -> { if (melee) m *= 0.90f; }
             case FARMER -> m *= 0.90f;
-            case ROGUE -> { if (melee && behind(p, e.getEntity())) m *= 1.20f; }
+            case ROGUE -> { if (melee && behind(p, e.getEntity())) m *= PathRanks.rank(p) >= 4 ? 1.35f : 1.20f; }   // Backstabber at IV
             default -> {}
         }
         if (m != 1f) e.setAmount(e.getAmount() * m);
@@ -210,9 +211,9 @@ public class ClassEffects {
         if (c == PlayerClass.MINER && st.is(Tags.Blocks.ORES)
                 && EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SILK_TOUCH, tool) == 0
                 && (!st.requiresCorrectToolForDrops() || tool.isCorrectToolForDrops(st))) {
-            extra = level.random.nextFloat() < 0.10f;
+            extra = level.random.nextFloat() < (PathRanks.rank(p) >= 4 ? 0.25f : 0.10f);   // Deep Vein at IV
         } else if (c == PlayerClass.FARMER && st.getBlock() instanceof CropBlock crop && crop.isMaxAge(st)) {
-            extra = level.random.nextFloat() < 0.25f;
+            extra = level.random.nextFloat() < (PathRanks.rank(p) >= 4 ? 0.50f : 0.25f);   // Green Thumb at IV
         }
         if (!extra) return;
         for (ItemStack drop : Block.getDrops(st, level, e.getPos(), level.getBlockEntity(e.getPos()), p, tool)) {
@@ -238,6 +239,28 @@ public class ClassEffects {
         FoodProperties f = it.getFoodProperties(p);
         if (f == null || f.getNutrition() < 2) return;
         p.getFoodData().eat(Math.max(1, Math.round(f.getNutrition() * 0.1f)), f.getSaturationModifier());
+    }
+
+    // ---------------------------------------------------------------- masteries with their own hooks
+
+    /** Knight, Bulwark: a hit blocked with a shield throws a quarter of its damage back. */
+    @SubscribeEvent
+    public void onShield(net.minecraftforge.event.entity.living.ShieldBlockEvent e) {
+        if (!(e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) || ClassData.get(p) != PlayerClass.KNIGHT || PathRanks.rank(p) < 4) return;
+        if (e.getDamageSource().getEntity() instanceof LivingEntity a && a != p && e.getBlockedDamage() > 0)
+            a.hurt(p.damageSources().thorns(p), e.getBlockedDamage() * 0.25f);
+    }
+
+    private final Map<UUID, Float> xpRest = new HashMap<>();
+    /** Human, Seasoned: 15% more experience. */
+    @SubscribeEvent
+    public void onXp(net.minecraftforge.event.entity.player.PlayerXpEvent.XpChange e) {
+        Player p = e.getEntity();
+        if (p.level().isClientSide || e.getAmount() <= 0 || ClassData.get(p) != PlayerClass.HUMAN || PathRanks.rank(p) < 4) return;
+        float more = e.getAmount() * 0.15f + xpRest.getOrDefault(p.getUUID(), 0f);
+        int whole = (int) more;
+        xpRest.put(p.getUUID(), more - whole);
+        e.setAmount(e.getAmount() + whole);
     }
 
     static {

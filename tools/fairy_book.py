@@ -143,8 +143,8 @@ Casting spells earns experience in four magic skill trees. Open them with the sk
 
 Resetting a tree is free.
 """, sort=3)
-entry('world', 'classes', 'Your Path', 'aof_buddies:tome_of_rebirth', """
-Soon after you first join, you choose a class (path). Each one makes you better at some things and worse at others. None of them gives starting gear.
+entry('world', 'classes', 'Your Path', 'aof_buddies:effigy_of_fate', """
+Soon after you first join, you choose a path. Each one makes you better at some things and worse at others. None of them gives starting gear.
 
 $(li)$(l)Human$(): no bonuses, no drawbacks.
 $(li)$(l)Knight$(): stronger, faster swords; slower with axes and heavy weapons, weaker with bows.
@@ -154,8 +154,19 @@ $(li)$(l)Farmer$(): bigger harvests, Mystical Agriculture included; quicker-grow
 $(li)$(l)Miner$(): faster mining, extra ore, sight in the deep dark; slower attacks.
 $(li)$(l)Rogue$(): stronger critical hits and strikes from behind, quicker feet; fewer hearts.
 
-Your path shows as a small badge by your name. Type $(l)/class$() to look at the choices again. A $(item)Tome of Rebirth$() lets you choose a different one.
-""", [craft('aof_buddies:tome_of_rebirth')], maps=['aof_buddies:tome_of_rebirth'], sort=4)
+Every path has two abilities. Press $(l)Y$() for its signature ability. Sneak and press $(l)Y$() for its second ability, which unlocks at Rank II.
+
+Paths grow from $(l)Rank I$() to $(l)Rank V$() as you do their work: Knights with melee kills, Rangers with bow kills, Mages with spells, Farmers with harvests and breeding, Miners with ore, Rogues with hits from behind, and Humans with a little of everything. Bosses count for a lot on any path.
+
+$(li)$(l)Rank II$(): the second ability.
+$(li)$(l)Rank III$(): a stronger signature ability.
+$(li)$(l)Rank IV$(): the path's mastery.
+$(li)$(l)Rank V$(): both abilities at their best.
+
+Each path keeps its own rank, so changing paths and coming back loses nothing. The choose-a-path screen shows your rank and what each one unlocks.
+
+Your path shows as a small badge by your name. Type $(l)/class$() to look at the choices again. An $(item)Effigy of Fate$() lets you choose a different one.
+""", [craft('aof_buddies:effigy_of_fate')], maps=['aof_buddies:effigy_of_fate'], sort=4)
 entry('world', 'death', 'When You Die', 'minecraft:skeleton_skull', """
 When you die, a $(l)corpse$() stays where you fell with everything you carried. Go back to it to collect your items.
 """, sort=5)
@@ -1246,7 +1257,7 @@ TERMS = {
     'Axe of a Thousand Metals': 'mowziesmobs:wrought_axe', 'Ice Crystal': 'mowziesmobs:ice_crystal',
     'Band of the Crown': 'kubejs:crown_band', 'Jewel of the Crown': 'kubejs:crown_jewel', 'Crest of the Crown': 'kubejs:crown_crest',
     'Setting of the Crown': 'kubejs:crown_setting', "Dragon's Heart": 'kubejs:dragons_heart', "The King's Crown": 'kubejs:kings_crown',
-    'Tome of Rebirth': 'aof_buddies:tome_of_rebirth', "Courier's Horn": 'aof_buddies:courier_horn',
+    'Effigy of Fate': 'aof_buddies:effigy_of_fate', "Courier's Horn": 'aof_buddies:courier_horn',
     'Infusion Altar': 'kubejs:mystical/infusion_altar', 'Pedestals': 'kubejs:mystical/infusion_pedestal', 'Wand': 'mysticalagriculture:wand',
     'Prosperity Seed Base': 'kubejs:mystical/prosperity_seed_base', 'Infusion Crystal': 'kubejs:mystical/infusion_crystal',
     'Prudentium': 'mysticalagriculture:prudentium_essence', 'Tertium': 'mysticalagriculture:tertium_essence', 'Imperium': 'mysticalagriculture:imperium_essence',

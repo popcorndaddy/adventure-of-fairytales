@@ -104,8 +104,9 @@ public class BuddiesMod {
     public static final RegistryObject<Item> COURIER_HORN_ITEM = ITEMS.register("courier_horn",
             com.aof.buddies.courier.CourierHornItem::new);
 
-    public static final RegistryObject<Item> TOME_OF_REBIRTH = ITEMS.register("tome_of_rebirth",
-            com.aof.buddies.classes.TomeOfRebirthItem::new);
+    /** Changes your path (formerly the Tome of Rebirth). */
+    public static final RegistryObject<Item> EFFIGY_OF_FATE = ITEMS.register("effigy_of_fate",
+            com.aof.buddies.classes.EffigyOfFateItem::new);
 
     /** One emblem per path, drawn in the class screen; not an item players are meant to hold. */
     public static final java.util.Map<String, RegistryObject<Item>> EMBLEMS = new java.util.LinkedHashMap<>();
@@ -133,7 +134,8 @@ public class BuddiesMod {
         com.aof.buddies.leafy.StoreroomNet.register();
         com.aof.buddies.leafy.ledger.LedgerNet.register();
         com.aof.buddies.book.Books.init(bus);                // the Book of Creatures (before ITEMS: it adds its item there)
-        com.aof.buddies.welcome.Welcome.init();               // the first-join title card and fanfare
+        com.aof.buddies.welcome.Welcome.init();
+        com.aof.buddies.classes.ClassTestCommand.init();      // TEMPORARY test command, remove before release               // the first-join title card and fanfare
         com.aof.buddies.rift.Rifts.init();                   // the Rift Blade and its rift (before ITEMS and ENTITIES go on the bus)
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.aof.buddies.mind.mc.MindSpecies::onAddReloadListeners);   // species files the book reads
         if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
@@ -186,6 +188,9 @@ public class BuddiesMod {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.classes.ClassEvents());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.classes.ClassEffects());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.classes.ClassAbilities());
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.classes.PathRanks.Deeds());   // path ranks I to V
+        if (net.minecraftforge.fml.ModList.get().isLoaded("irons_spellbooks"))
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.classes.PathRanks.IronsSpells());
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.knights.Bounties());
         if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT)
             net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new com.aof.buddies.classes.client.ClassClient.Ticker());
@@ -219,5 +224,8 @@ public class BuddiesMod {
             if (m.getKey().getPath().equals("gate_knight")) m.remap(GATE_KNIGHT.get());
         for (var m : e.getMappings(ForgeRegistries.Keys.ITEMS, "aof_gateknight"))
             if (m.getKey().getPath().equals("gate_knight_spawn_egg")) m.remap(GATE_KNIGHT_SPAWN_EGG.get());
+        // the Tome of Rebirth became the Effigy of Fate (owner, 27 Dec): old tomes turn into effigies
+        for (var m : e.getMappings(ForgeRegistries.Keys.ITEMS, MODID))
+            if (m.getKey().getPath().equals("tome_of_rebirth")) m.remap(EFFIGY_OF_FATE.get());
     }
 }

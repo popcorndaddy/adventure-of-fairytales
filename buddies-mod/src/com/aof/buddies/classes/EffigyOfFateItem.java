@@ -14,9 +14,9 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-/** Read it to choose a new path. It's used up only when you actually pick a different class. */
-public class TomeOfRebirthItem extends Item {
-    public TomeOfRebirthItem() { super(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)); }
+/** Hold it up to choose a new path. It's used up only when you actually pick a different one. */
+public class EffigyOfFateItem extends Item {
+    public EffigyOfFateItem() { super(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)); }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player p, InteractionHand hand) {
@@ -28,7 +28,7 @@ public class TomeOfRebirthItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack s, Level l, List<Component> tips, TooltipFlag f) {
-        tips.add(Component.literal("Read to choose a new path.").withStyle(ChatFormatting.GRAY));
-        tips.add(Component.literal("Used up only when you pick a different class.").withStyle(ChatFormatting.DARK_GRAY));
+        tips.add(Component.literal("Use to choose a new path.").withStyle(ChatFormatting.GRAY));
+        tips.add(Component.literal("Used up only when you pick a different path.").withStyle(ChatFormatting.DARK_GRAY));
     }
 }
