@@ -34,7 +34,7 @@ section I. Written by Duet, 27 Dec 2026.
   `surroundings`, Verdant's `outdoors` and `flowersWithin`, and the Rules functions and tests that only served them.
 
 **Dragon Upgrade Templates (new package `dragon/`)**
-- Five items, `{fire,ice,lightning,thorn,umbral}_dragon_upgrade_smithing_template`, vanilla's Netherite Upgrade
+- Seven items, `{fire,ice,lightning,thorn,umbral,dune,astral}_dragon_upgrade_smithing_template`, vanilla's Netherite Upgrade
   recoloured (`tools/quality/rework_b5/dragon_template_art.py`). Previews sent to the owner.
 - Loot: half of the dragon hoard chests hold their dragon's template: the cave chests
   (`iceandfire:chest/<dragon>_dragon_{female,male}_cave`, fire, ice, lightning and Umbral) and the Thorn roost
@@ -42,8 +42,11 @@ section I. Written by Duet, 27 Dec 2026.
 - Copy: 7 diamonds, the template and one of that dragon's scales make 2 (`recipes/sets/dragon/*_copy.json`).
 - Smithing: template + a set armour piece of the same dragon + that dragon's dragonsteel ingot keeps the piece and its
   enchantments and adds NBT `mysticalbees_dragon` (`DragonUpgradeRecipe`, serializer `mysticalbees:dragon_upgrade`).
+- Dune and Astral (owner, "Give them more", then "Both"): wild templates that fit a piece of any set. A set wearing one
+  counts a desert (Dune, `forge:is_desert`) or the night (Astral) as its own place for kills; no 15% bonus. They come
+  from their dragons' roost chests until Main adds caves (requested on the board), then from the caves.
 - Each upgraded piece takes 25% off its dragon's breath (`iceandfire:dragon_fire|dragon_ice|dragon_lightning`, and
-  Main's `dragon_thorn` and `dragon_shadow` for Umbral); four pieces take none. Tooltip line on upgraded pieces.
+  Main's `dragon_thorn`, `dragon_shadow` (Umbral), `dragon_sand` (Dune) and `dragon_starfire` (Astral)); four pieces take none. Tooltip line on upgraded pieces.
 
 ## Checks run
 - `python3 tools/ci/run_checks.py`: 0 problems.

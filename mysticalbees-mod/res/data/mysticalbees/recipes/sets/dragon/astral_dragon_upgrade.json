@@ -1,0 +1,78 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "iceandfire"
+    }
+  ],
+  "type": "mysticalbees:dragon_upgrade",
+  "dragon": "astral",
+  "template": {
+    "item": "mysticalbees:astral_dragon_upgrade_smithing_template"
+  },
+  "base": [
+    {
+      "item": "mysticalbees:stormforged_helmet"
+    },
+    {
+      "item": "mysticalbees:stormforged_chestplate"
+    },
+    {
+      "item": "mysticalbees:stormforged_leggings"
+    },
+    {
+      "item": "mysticalbees:stormforged_boots"
+    },
+    {
+      "item": "mysticalbees:emberforged_helmet"
+    },
+    {
+      "item": "mysticalbees:emberforged_chestplate"
+    },
+    {
+      "item": "mysticalbees:emberforged_leggings"
+    },
+    {
+      "item": "mysticalbees:emberforged_boots"
+    },
+    {
+      "item": "mysticalbees:frostforged_helmet"
+    },
+    {
+      "item": "mysticalbees:frostforged_chestplate"
+    },
+    {
+      "item": "mysticalbees:frostforged_leggings"
+    },
+    {
+      "item": "mysticalbees:frostforged_boots"
+    },
+    {
+      "item": "mysticalbees:verdantforged_helmet"
+    },
+    {
+      "item": "mysticalbees:verdantforged_chestplate"
+    },
+    {
+      "item": "mysticalbees:verdantforged_leggings"
+    },
+    {
+      "item": "mysticalbees:verdantforged_boots"
+    },
+    {
+      "item": "mysticalbees:soulforged_helmet"
+    },
+    {
+      "item": "mysticalbees:soulforged_chestplate"
+    },
+    {
+      "item": "mysticalbees:soulforged_leggings"
+    },
+    {
+      "item": "mysticalbees:soulforged_boots"
+    }
+  ],
+  "addition": {
+    "item": "iceandfire:dragonsteel_astral_ingot"
+  }
+}

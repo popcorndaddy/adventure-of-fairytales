@@ -545,5 +545,14 @@
   "item.mysticalbees.umbral_dragon_upgrade_smithing_template": "Smithing Template",
   "upgrade.mysticalbees.umbral_dragon": "Umbral Dragon Upgrade",
   "item.mysticalbees.dragon_upgrade.umbral.ingredients": "Umbral Dragonsteel Ingot",
-  "tooltip.mysticalbees.dragon_upgraded.umbral": "Umbral Dragon Upgrade: 25% less umbral dragon breath damage, and kills fill the gauge 15% faster"
+  "tooltip.mysticalbees.dragon_upgraded.umbral": "Umbral Dragon Upgrade: 25% less umbral dragon breath damage, and kills fill the gauge 15% faster",
+  "item.mysticalbees.dragon_upgrade.applies_to_any": "Any set armour",
+  "item.mysticalbees.dune_dragon_upgrade_smithing_template": "Smithing Template",
+  "upgrade.mysticalbees.dune_dragon": "Dune Dragon Upgrade",
+  "item.mysticalbees.dragon_upgrade.dune.ingredients": "Dune Dragonsteel Ingot",
+  "tooltip.mysticalbees.dragon_upgraded.dune": "Dune Dragon Upgrade: 25% less sand breath damage, and kills in a desert count as the set's own place",
+  "item.mysticalbees.astral_dragon_upgrade_smithing_template": "Smithing Template",
+  "upgrade.mysticalbees.astral_dragon": "Astral Dragon Upgrade",
+  "item.mysticalbees.dragon_upgrade.astral.ingredients": "Astral Dragonsteel Ingot",
+  "tooltip.mysticalbees.dragon_upgraded.astral": "Astral Dragon Upgrade: 25% less starfire breath damage, and kills at night count as the set's own place"
 }

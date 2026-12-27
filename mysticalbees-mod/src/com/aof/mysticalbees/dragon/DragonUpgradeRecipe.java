@@ -15,8 +15,9 @@ import net.minecraft.world.item.crafting.SmithingRecipe;
 import net.minecraft.world.level.Level;
 
 /**
- * Template + a set armour piece of the template's own dragon + that dragon's dragonsteel ingot: the same piece, marked
- * with the dragon (SetArmor.DRAGON_TAG). Everything else on the piece (enchantments, name, trims) is kept.
+ * Template + a set armour piece of the template's own dragon (any set for Dune and Astral) + that dragon's dragonsteel
+ * ingot: the same piece, marked with the dragon (SetArmor.DRAGON_TAG), replacing any other upgrade (one a piece).
+ * Everything else on the piece (enchantments, name, trims) is kept.
  */
 public class DragonUpgradeRecipe implements SmithingRecipe {
     private final ResourceLocation id;
@@ -28,8 +29,8 @@ public class DragonUpgradeRecipe implements SmithingRecipe {
     }
 
     private boolean baseFits(ItemStack st) {
-        return base.test(st) && st.getItem() instanceof SetArmor.Piece piece && kind.equals(SetRules.dragonOf(piece.setId()))
-                && !kind.equals(SetArmor.dragon(st));
+        return base.test(st) && st.getItem() instanceof SetArmor.Piece piece
+                && (kind.equals(SetRules.dragonOf(piece.setId())) || DragonRules.wild(kind)) && !kind.equals(SetArmor.dragon(st));
     }
 
     @Override public boolean matches(Container c, Level level) { return template.test(c.getItem(0)) && baseFits(c.getItem(1)) && addition.test(c.getItem(2)); }

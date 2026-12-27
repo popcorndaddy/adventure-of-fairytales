@@ -12,7 +12,7 @@ public class DragonUpgradeTemplate extends SmithingTemplateItem {
     private final String kind;
 
     public DragonUpgradeTemplate(String kind) {
-        super(Component.translatable("item.mysticalbees.dragon_upgrade.applies_to").withStyle(ChatFormatting.BLUE),
+        super(Component.translatable(DragonRules.wild(kind) ? "item.mysticalbees.dragon_upgrade.applies_to_any" : "item.mysticalbees.dragon_upgrade.applies_to").withStyle(ChatFormatting.BLUE),
                 Component.translatable("item.mysticalbees.dragon_upgrade." + kind + ".ingredients").withStyle(ChatFormatting.BLUE),
                 Component.translatable("upgrade.mysticalbees." + kind + "_dragon").withStyle(ChatFormatting.GRAY),
                 Component.translatable("item.mysticalbees.dragon_upgrade.base_slot"),

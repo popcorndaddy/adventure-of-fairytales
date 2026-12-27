@@ -10,7 +10,10 @@ public class DragonRulesTest {
         check(DragonRules.hoardDragon("iceandfire", "chest/fire_dragon_roost") == null, "roosts are not caves");
         check("umbral".equals(DragonRules.hoardDragon("iceandfire", "chest/umbral_dragon_male_cave")), "the Umbral cave gives an Umbral template");
         check("thorn".equals(DragonRules.hoardDragon("iceandfire", "chest/thorn_dragon_roost")), "the Thorn dragon has no cave, so its roost holds the template");
-        check(DragonRules.hoardDragon("iceandfire", "chest/astral_dragon_roost") == null, "Astral and Dune have no set, so no template");
+        check("astral".equals(DragonRules.hoardDragon("iceandfire", "chest/astral_dragon_roost")) && "dune".equals(DragonRules.hoardDragon("iceandfire", "chest/dune_dragon_male_cave")),
+                "Dune and Astral templates come from their roosts until their caves exist, then their caves");
+        check(DragonRules.wild("dune") && DragonRules.wild("astral") && !DragonRules.wild("fire") && !DragonRules.wild("thorn"), "only Dune and Astral fit any set");
+        check("dune".equals(DragonRules.breathDragon("iceandfire", "dragon_sand")) && "astral".equals(DragonRules.breathDragon("iceandfire", "dragon_starfire")), "sand and starfire breath");
         check(DragonRules.hoardDragon("minecraft", "chest/fire_dragon_female_cave") == null, "only Ice and Fire's own tables");
         check(DragonRules.hoardDragon("iceandfire", "chest/cyclops_cave") == null, "other caves give nothing");
         check("fire".equals(DragonRules.breathDragon("iceandfire", "dragon_fire")) && "ice".equals(DragonRules.breathDragon("iceandfire", "dragon_ice"))

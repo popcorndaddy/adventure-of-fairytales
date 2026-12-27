@@ -88,6 +88,15 @@ public final class SetArmor {
         return n;
     }
 
+    /** Whether any worn piece of this set carries this dragon's upgrade (the Dune and Astral templates fit any set). */
+    public static boolean hasDragon(Player p, SetRules.SetId set, String kind) {
+        for (EquipmentSlot s : ARMOUR) {
+            ItemStack st = p.getItemBySlot(s);
+            if (st.getItem() instanceof Piece piece && piece.setId() == set && kind.equals(dragon(st))) return true;
+        }
+        return false;
+    }
+
     public static boolean fullSet(Player p, SetRules.SetId set) { return SetRules.fullSet(pieces(p, set)); }
 
     private SetArmor() {}

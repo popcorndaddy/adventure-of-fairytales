@@ -40,10 +40,16 @@ public final class SetGauges {
         return SetArmor.pieces(p, set) > 0;
     }
 
-    /** Each set's own place: rain for Storm, the Nether for Ember, snow for Frost, daylight under open sky for Verdant, night for Soul. */
+    /**
+     * Each set's own place: rain for Storm, the Nether for Ember, snow for Frost, daylight under open sky for Verdant, night
+     * for Soul; and a desert or the night for a set wearing a Dune or Astral Dragon Upgrade.
+     */
     public static boolean inPlace(Player p, SetRules.SetId set) {
         Level level = p.level();
         BlockPos at = p.blockPosition();
+        // a Dune or Astral Dragon Upgrade on any piece of the set makes a desert or the night its place too
+        if (SetArmor.hasDragon(p, set, "dune") && level.getBiome(at).is(net.minecraftforge.common.Tags.Biomes.IS_DESERT)) return true;
+        if (SetArmor.hasDragon(p, set, "astral") && level.dimensionType().hasSkyLight() && level.isNight()) return true;
         return switch (set) {
             case STORM -> level.isRainingAt(at.above());
             case EMBER -> level.dimension() == Level.NETHER;

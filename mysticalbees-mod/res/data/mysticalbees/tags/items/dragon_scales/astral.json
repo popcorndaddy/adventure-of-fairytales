@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:dragonscales_midnight",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscales_dusk",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscales_nebula",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscales_moonlit",
+      "required": false
+    }
+  ]
+}

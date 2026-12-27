@@ -106,9 +106,14 @@ a handoff to Main, who compiles and tests. Standing rules apply throughout: plai
   scale; with that type's dragonsteel at a smithing table it adds breath immunity and a small ability boost. One per piece.
 - Gauges: 10 kills fill a bar, never drain, stay on death; small bonus in rain (Storm), the Nether (Ember), snow (Frost),
   daylight outdoors (Verdant), night (Soul). The bar becomes 3 px wide (from 4).
+- Built (27 Dec): each piece with its own dragon's upgrade fills the gauge 15% faster (owner: "make it 15% faster").
+  Dune and Astral (owner, "Give them more", then "Both"): wild templates for any set, 25% less of their breath a piece,
+  and a desert (Dune) or the night (Astral) counts as the set's own place instead of the 15% bonus.
 
 ## J. Ice and Fire
-- Seven Dragon Bees (Fire, Ice, Lightning, Dune, Astral, Thorn, Umbral) on the Productive Bees model with small horns. Wild only
+- Seven Dragon Bees (Fire, Ice, Lightning, Dune, Astral, Thorn, Umbral) on the Productive Bees model with small horns. Owner, 27 Dec
+  ("Both"): the Dune Dragon Bee comes from the Ancient Bee and its comb makes Ancient Amber; the Astral Dragon Bee comes
+  from the Moon Bee and its comb makes Moonsilver. Main's dragons (`main-session/colten-list-26dec`) are now in. Wild only
   where stage 5 dragons live, or made by ritual (dragon blood, dragon bone blocks on the pillars). Bases: Ember, Frost, Thunder,
   Ancient, Moon, Grove, Echo.
 - Dragon plants for each type (seeds need a dragon scale). Dragon essence makes dragonforge bricks cheaper (a couple of real
