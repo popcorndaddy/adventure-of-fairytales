@@ -1,184 +1,207 @@
-import re, os, math, glob
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
-SRC=open('/home/claude/aof_buddies/src/com/aof/buddies/classes/PlayerClass.java').read()
+"""Mock-up of the "Choose Your Path" screen (ranks, both abilities, mastery), drawn with the game's own font sheet at
+GUI scale 3 on a 1920x1080 screen, for previews before building the screen. The player in the middle is a stand-in
+(the game draws your own skin). Text comes from PlayerClass.java.
+
+Usage: python3 class_screen_mock.py <vanilla ascii.png> <background.png> <out dir> [path ids...] [--rebirth] [--rank N]"""
+import re, os, sys
+from PIL import Image, ImageDraw, ImageFilter
+
+ROOT = os.path.join(os.path.dirname(__file__), '..')
+SRC = open(os.path.join(ROOT, 'buddies-mod/src/com/aof/buddies/classes/PlayerClass.java'), encoding='utf-8').read()
+TEX = os.path.join(ROOT, 'buddies-mod/res/assets/aof_buddies/textures')
+W, H, S = 640, 360, 3
+
 def strs(s): return re.findall(r'"((?:[^"\\]|\\.)*)"', s)
-CL=[]
-_starts=[m for m in re.finditer(r'\n    ([A-Z]+)\("', SRC)]
-for _i,m in enumerate(_starts):
-    _end=_starts[_i+1].start() if _i+1<len(_starts) else SRC.index(';\n',m.start())
-    body=SRC[m.end()-1:_end].strip().rstrip(',').rstrip(')')
-    col=int(re.search(r'0x([0-9A-F]{6})',body).group(1),16)
-    st=strs(body)
-    lists=re.findall(r'List\.of\((.*?)\)',body,re.S)
-    ups=strs(lists[0]); downs=strs(lists[1]) if len(lists)>1 else []
-    cd=int(re.search(r',\s*(\d+)\s*$',body.strip()).group(1))
-    # order: id,title,role,motto,blurb,badge,plays, ...ups, ...downs, ability, abilityText
-    CL.append(dict(id=st[0],title=st[1],role=st[2],motto=st[3],blurb=st[4],plays=st[6].split('|'),ups=ups,downs=downs,ability=st[-2],text=st[-1],cd=cd,color=col))
-W,H=640,360; S=2
-FONT='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'; FONTB='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
-_fc={}
-def font(scale,bold=False):
-    k=(scale,bold)
-    if k not in _fc: _fc[k]=ImageFont.truetype(FONTB if bold else FONT, max(6,int(round(8.6*scale*S))))
-    return _fc[k]
-def rgb(h): return ((h>>16)&255,(h>>8)&255,h&255)
-def argb(h): return ((h>>16)&255,(h>>8)&255,h&255,(h>>24)&255)
-def tw(text,scale=1,bold=False): return font(scale,bold).getlength(text)/S
+CL = []
+starts = list(re.finditer(r'\n    ([A-Z]+)\("', SRC))
+for i, m in enumerate(starts):
+    end = starts[i + 1].start() if i + 1 < len(starts) else SRC.index(';\n', m.start())
+    body = SRC[m.end() - 1:end]
+    col = int(re.search(r'0x([0-9A-F]{6})', body).group(1), 16)
+    lists = re.findall(r'List\.of\(((?:"[^"]*"\s*,?\s*)*)\)', body)
+    ups = strs(lists[0]); downs = strs(lists[1]) if len(lists) > 1 else []
+    last = list(re.finditer(r'List\.of\(((?:"[^"]*"\s*,?\s*)*)\)', body))[-1]
+    rest = body[last.end():]
+    st = strs(body[:body.index('List.of(')])
+    rs = strs(rest)
+    nums = [int(n) for n in re.findall(r'",\s*(\d+),', rest)]
+    CL.append(dict(id=st[0], title=st[1], role=st[2], motto=st[3], blurb=st[4], color=col, ups=ups, downs=downs,
+                   a1=rs[0], t1=rs[1], a2=rs[2], t2=rs[3], m=rs[4], mt=rs[5], r3=rs[6], r5=rs[7], deeds=rs[8], cd1=nums[0], cd2=nums[1]))
+
+PANEL_H = {}
+AT = [0, 300, 1000, 2500, 5000]; NUM = ['I', 'II', 'III', 'IV', 'V']
+
+class Font:
+    def __init__(s, path):
+        s.sheet = Image.open(path).convert('RGBA'); s.cache = {}
+    def glyph(s, ch):
+        if ch in s.cache: return s.cache[ch]
+        c = ord(ch) if ord(ch) < 256 else ord('?')
+        g = s.sheet.crop(((c % 16) * 8, (c // 16) * 8, (c % 16) * 8 + 8, (c // 16) * 8 + 8))
+        cols = [x for x in range(8) if any(g.getpixel((x, y))[3] for y in range(8))]
+        adv = 4 if ch == ' ' else (max(cols) + 2 if cols else 4)
+        s.cache[ch] = (g.getchannel('A'), adv); return s.cache[ch]
+    def width(s, t, scale=1): return sum(s.glyph(c)[1] for c in t) * scale
+
 class G:
-    def __init__(s,base): s.im=base.convert('RGBA'); s.d=ImageDraw.Draw(s.im,'RGBA')
-    def fill(s,x0,y0,x1,y1,c):
-        c=argb(c) if isinstance(c,int) else c
-        if x1<=x0 or y1<=y0: return
-        s.d.rectangle([x0*S,y0*S,x1*S-1,y1*S-1],fill=c)
-    def grad(s,x0,y0,x1,y1,c0,c1):
-        a=argb(c0); b=argb(c1); h=max(1,y1-y0)
-        for i in range(h):
-            k=i/h; c=tuple(int(a[j]*(1-k)+b[j]*k) for j in range(4))
-            s.fill(x0,y0+i,x1,y0+i+1,c)
-    def frame(s,x,y,w,h,c):
-        s.fill(x,y,x+w,y+1,c); s.fill(x,y+h-1,x+w,y+h,c); s.fill(x,y,x+1,y+h,c); s.fill(x+w-1,y,x+w,y+h,c)
-    def text(s,t,x,y,c,scale=1,shadow=True,bold=False):
-        c=argb(c|0) if isinstance(c,int) else c
-        if c[3]==0: c=c[:3]+(255,)
-        f=font(scale,bold)
-        if shadow: s.d.text((x*S+scale*S,y*S+scale*S),t,font=f,fill=(c[0]//4,c[1]//4,c[2]//4,c[3]),fontmode='1')
-        s.d.text((x*S,y*S),t,font=f,fill=c,fontmode='1')
-    def paste(s,img,x,y,w,h,alpha=1.0):
-        im=img.convert('RGBA').resize((int(w*S),int(h*S)),Image.NEAREST)
-        if alpha<1:
-            a=im.split()[3].point(lambda v:int(v*alpha)); im.putalpha(a)
-        s.im.alpha_composite(im,(int(x*S),int(y*S)))
-def wrap(text,width,scale):
-    words=text.split(); lines=[]; cur=''
-    for w_ in words:
-        t=(cur+' '+w_).strip()
-        if tw(t,scale)<=width: cur=t
-        else: lines.append(cur); cur=w_
-    if cur: lines.append(cur)
-    return lines
-GOLD=0xFFD8B56A; GOLD_DIM=0xFF6B5A3C; INK=0xFFF1E3BF; TEXT=0xFFCFC6B4; MUTED=0xFFA39C8C; FAINT=0xFF7F7969
-TEX='/home/claude/aof_buddies/res/assets/aof_buddies/textures'
-GLOW=Image.open(f'{TEX}/gui/class_glow.png').convert('RGBA'); PED=Image.open(f'{TEX}/gui/class_pedestal.png').convert('RGBA')
-def tint(img,col,a):
-    r,g,b=rgb(col); px=img.copy(); d=px.load()
-    for y in range(px.height):
-        for x in range(px.width):
-            p=d[x,y]; d[x,y]=(p[0]*r//255,p[1]*g//255,p[2]*b//255,int(p[3]*a))
-    return px
-def emblem(i): return Image.open(f'{TEX}/item/emblem_{i}.png').convert('RGBA')
+    def __init__(s, bg, font): s.im = bg.copy(); s.f = font
+    def fill(s, x0, y0, x1, y1, argb):
+        a = (argb >> 24) & 255
+        lay = Image.new('RGBA', (int((x1 - x0) * S), int((y1 - y0) * S)), ((argb >> 16) & 255, (argb >> 8) & 255, argb & 255, a))
+        s.im.alpha_composite(lay, (int(x0 * S), int(y0 * S)))
+    def frame(s, x, y, w, h, c):
+        s.fill(x, y, x + w, y + 1, c); s.fill(x, y + h - 1, x + w, y + h, c); s.fill(x, y, x + 1, y + h, c); s.fill(x + w - 1, y, x + w, y + h, c)
+    def text(s, t, x, y, rgb, scale=1.0, shadow=True, alpha=255):
+        if shadow: s.text(t, x + scale, y + scale, ((rgb >> 2) & 0x3F3F3F), scale, False, alpha)
+        px = round(scale * S); cx = x
+        for ch in t:
+            m, adv = s.f.glyph(ch)
+            m = m.resize((8 * px, 8 * px), Image.NEAREST)
+            col = Image.new('RGBA', m.size, ((rgb >> 16) & 255, (rgb >> 8) & 255, rgb & 255, alpha))
+            col.putalpha(Image.eval(m, lambda v: v * alpha // 255))
+            s.im.alpha_composite(col, (int(cx * S), int(y * S)))
+            cx += adv * scale
+    def wrap(s, t, width, scale=1.0):
+        out, line = [], ''
+        for w in t.split(' '):
+            tt = (line + ' ' + w).strip()
+            if s.f.width(tt, scale) > width and line: out.append(line); line = w
+            else: line = tt
+        if line: out.append(line)
+        return out
+    def para(s, t, x, y, width, rgb, scale=1.0, lh=10):
+        for ln in s.wrap(t, width, scale): s.text(ln, x, y, rgb, scale); y += lh * scale
+        return y
+    def blit(s, img, x, y, w, h, alpha=1.0):
+        im = img.resize((int(w * S), int(h * S)), Image.NEAREST)
+        if alpha < 1: im.putalpha(Image.eval(im.getchannel('A'), lambda v: int(v * alpha)))
+        s.im.alpha_composite(im, (int(x * S), int(y * S)))
+
 def steve():
-    # stand-in figure in Steve's colours (front view, 16 x 32 skin pixels)
-    im=Image.new('RGBA',(16,32)); d=ImageDraw.Draw(im)
-    skin=(196,138,104); hair=(64,40,24); shirt=(0,168,168); pants=(52,58,140); shoe=(80,80,80)
-    d.rectangle([4,0,11,7],fill=skin); d.rectangle([4,0,11,1],fill=hair); d.rectangle([4,2,4,3],fill=hair); d.rectangle([11,2,11,3],fill=hair)
-    d.point([(5,4),(10,4)],fill=(255,255,255)); d.point([(6,4),(9,4)],fill=(80,60,160)); d.rectangle([6,6,9,6],fill=(120,70,50))
-    d.rectangle([4,8,11,19],fill=shirt); d.rectangle([0,8,3,19],fill=shirt); d.rectangle([12,8,15,19],fill=shirt)
-    d.rectangle([0,14,3,19],fill=skin); d.rectangle([12,14,15,19],fill=skin)
-    d.rectangle([4,20,11,31],fill=pants); d.rectangle([4,30,11,31],fill=shoe); d.line([(7.5,20),(7.5,31)],fill=(40,44,110))
+    im = Image.new('RGBA', (16, 32)); d = ImageDraw.Draw(im)
+    skin = (196, 138, 104); hair = (64, 40, 24); shirt = (0, 168, 168); pants = (52, 58, 140); shoe = (80, 80, 80)
+    d.rectangle([4, 0, 11, 7], fill=skin); d.rectangle([4, 0, 11, 1], fill=hair); d.rectangle([4, 2, 4, 3], fill=hair); d.rectangle([11, 2, 11, 3], fill=hair)
+    d.point([(5, 4), (10, 4)], fill=(255, 255, 255)); d.point([(6, 4), (9, 4)], fill=(80, 60, 160)); d.rectangle([6, 6, 9, 6], fill=(120, 70, 50))
+    d.rectangle([4, 8, 11, 19], fill=shirt); d.rectangle([0, 8, 3, 19], fill=shirt); d.rectangle([12, 8, 15, 19], fill=shirt)
+    d.rectangle([0, 14, 3, 19], fill=skin); d.rectangle([12, 14, 15, 19], fill=skin)
+    d.rectangle([4, 20, 11, 31], fill=pants); d.rectangle([4, 30, 11, 31], fill=shoe)
     return im
-STEVE=steve()
-BGS={}
-def background(cid):
-    f=sorted(glob.glob(f'/tmp/vid/clips/{"farmer"}/*.jpg'))[10]
-    im=Image.open(f).resize((W*S,H*S),Image.BILINEAR).filter(ImageFilter.GaussianBlur(3))
-    dark=Image.new('RGBA',im.size,(16,16,16,200)); im=im.convert('RGBA'); im.alpha_composite(dark); return im
-def render(ci, clipframe, prog):
-    c=CL[ci]; g=G(background(c['id']))
-    m=max(8,W//32); top=46; bottom=H-10; listX=m; listW=max(112,min(160,W*24//100)); gap=3
-    tileH=min(30,(bottom-top-gap*6)//7); panelW=max(176,min(240,W*36//100)); panelX=W-m-panelW; cX=(listX+listW+panelX)//2
-    g.grad(0,0,W,H//3,0xC0050608,0x00050608); g.grad(0,H*2//3,W,H,0x00050608,0xD0050608)
-    # header
-    t='A D V E N T U R E S   O F   F A I R Y T A L E'; g.text(t,W/2-tw(t,0.6)/2,6,0xFFA8916A,0.6)
-    t='C H O O S E   Y O U R   P A T H'; g.text(t,W/2-tw(t,1.5,True)/2,14,INK,1.5,bold=True)
-    g.fill(W//2-70,36,W//2-6,37,GOLD_DIM); g.fill(W//2+6,36,W//2+70,37,GOLD_DIM); g.fill(W//2-2,34,W//2+2,39,GOLD)
-    # list
-    for i,k in enumerate(CL):
-        x,y,w,h=listX,top+i*(tileH+gap),listW,tileH; on=i==ci; col=0xFF000000|k['color']
-        if on:
-            g.fill(x,y,x+w,y+h,0x800E1018); g.grad(x,y,x+w,y+h,(0x30<<24)|k['color'],0x00000000); g.frame(x,y,w,h,col); g.fill(x,y+2,x+2,y+h-2,col)
-        else:
-            g.fill(x,y,x+w,y+h,0xC00E1018); g.frame(x,y,w,h,0xFF2A2A2E)
-        s=min(20,h-6); ix=x+5; iy=y+(h-s)//2
-        g.fill(ix,iy,ix+s,iy+s,((0x48 if on else 0x1E)<<24)|k['color']); g.frame(ix,iy,s,s,((0xFF if on else 0x70)<<24)|k['color'])
-        g.paste(emblem(k['id']),ix+(s-16)/2,iy+(s-16)/2,16,16)
-        tx=ix+s+6; g.text(k['title'],tx,y+h/2-8,INK if on else 0xFFE0D6BE); g.text(k['role'],tx,y+h/2+2,MUTED,0.75,False)
-    # stage
-    floor=bottom-26; size=max(40,int((floor-top)*0.36)); hw=int(size*2.6); hh=int(size*2.8)
-    g.paste(tint(GLOW,c['color'],0.6),cX-hw/2,floor-hh+size/4,hw,hh)
-    g.paste(tint(PED,0xD8B56A,0.9),cX-size,floor-size/5,size*2,size*2/5)
-    es=int(size*1.7); g.paste(emblem(c['id']),cX-es/2,floor-size*1.15-es/2,es,es,0.5)
-    for i in range(18):
-        k=((prog*6+i*0.73)%(4+i%5))/(4+i%5); sx=math.sin(i*12.9898)*size*0.9
-        x=int(cX+sx); y=int(floor-k*size*2.4); a=int(200*math.sin(k*math.pi)); r=2 if i%3==0 else 1
-        cc=tuple(min(255,int(v*1.25)) for v in rgb(c['color']))
-        g.fill(x-r,y-r,x+r,y+r,cc+(max(0,a),))
-    fh=size*1.8; g.paste(STEVE,cX-fh/4,floor-fh,fh/2,fh)
-    t='Drag to turn  ·  Every path starts empty-handed'; g.text(t,cX-tw(t,0.65)/2,bottom-8,FAINT,0.65,False)
-    # panel
-    x,y,w,h=panelX,top,panelW,bottom-top; col=0xFF000000|c['color']
-    g.fill(x,y,x+w,y+h,0xE60E1018); g.frame(x,y,w,h,0xFF3A3122); g.frame(x+1,y+1,w-2,h-2,0x14D8B56A)
-    for (cx_,cy_) in [(x,y),(x+w-6,y),(x,y+h-6),(x+w-6,y+h-6)]: g.frame(cx_,cy_,6,6,GOLD)
-    px=x+10; pw=w-20; cy=y+10
-    g.fill(px,cy,px+24,cy+24,(0x30<<24)|c['color']); g.frame(px,cy,24,24,col); g.paste(emblem(c['id']),px+4,cy+4,16,16)
-    g.text(c['title'].upper(),px+30,cy+1,INK,1.4,bold=True); g.text(c['motto'],px+30,cy+15,0xFFB7AB92,0.72,False)
-    cy+=32
-    for l in wrap(c['blurb'],pw,0.75): g.text(l,px,cy,TEXT,0.75,False); cy+=7.5
-    cy+=6
-    def heading(t,cy):
-        g.text(t,px,cy,GOLD,0.6,False); g.fill(px+tw(t,0.6)+4,cy+3,px+pw,cy+4,0x40D8B56A); return cy+10
-    cy=heading('BEST FOR',cy); tx=px
-    for tag in c['plays']:
-        tww=int(tw(tag,0.75))+10
-        g.fill(tx,cy,tx+tww,cy+11,(0x26<<24)|c['color']); g.frame(tx,cy,tww,11,(0xA0<<24)|c['color']); g.text(tag,tx+5,cy+2,INK,0.75,False); tx+=tww+4
-    cy+=16
-    def perk(up,t,cy):
-        g.fill(px,cy,px+8,cy+8,0xFF22412A if up else 0xFF4A2522); g.text('+' if up else '-',px+2,cy-1,0xFF8FE09F if up else 0xFFFF9B8E,1,False)
-        for l in wrap(t,pw-12,0.75): g.text(l,px+12,cy+1,0xFFD9E6CF if up else 0xFFEBD2CC,0.75,False); cy+=7.5
-        return cy+3
-    if c['ups']:
-        cy=heading('STRENGTHS',cy)
-        for u in c['ups']: cy=perk(True,u,cy)
-        cy+=2
-    if c['downs']:
-        cy=heading('WEAKNESSES',cy)
-        for d_ in c['downs']: cy=perk(False,d_,cy)
-        cy+=2
-    by=y+h-32
-    cy=heading('SIGNATURE ABILITY',cy)
-    g.text(c['ability'],px,cy,col)
-    cd=c['cd']; ts=(f"{cd//60} min" if cd%60==0 else f"{cd//60}m {cd%60}s") if cd>=60 else f"{cd}s"
-    meta=f"{ts} cooldown  ·  [Y]"; g.text(meta,px+pw-tw(meta,0.6),cy+2,MUTED,0.6,False)
-    cy+=11
-    for l in wrap(c['text'],pw,0.72): g.text(l,px,cy,TEXT,0.72,False); cy+=7.2
-    cy+=5
-    ph=min(pw*9//16,int(by-6-cy))
-    if ph>=44:
-        bx0,by0,bw,bh=px,int(cy),pw,ph
-        g.fill(bx0,by0,bx0+bw,by0+bh,0xFF07080C)
-        if clipframe is not None:
-            fr=clipframe; r=bw/bh; fw,fh2=fr.size
-            if fw/fh2>r: nw=int(fh2*r); fr=fr.crop(((fw-nw)//2,0,(fw-nw)//2+nw,fh2))
-            g.paste(fr,bx0+1,by0+1,bw-2,bh-2)
-        else:
-            t='(drawn animation until a clip is recorded)'; g.text(t,bx0+bw/2-tw(t,0.6)/2,by0+bh/2-3,FAINT,0.6,False)
-        bar=by0+bh-6; g.fill(bx0+1,bar-5,bx0+bw-1,by0+bh-1,0x80000000)
-        g.text('▶',bx0+4,bar-4,0xC0FFFFFF,0.8,False); g.fill(bx0+14,bar,bx0+bw-6,bar+2,0x40FFFFFF); g.fill(bx0+14,bar,bx0+14+int((bw-20)*prog),bar+2,col)
-        g.frame(bx0,by0,bw,bh,0xFF3A3122); g.text('PREVIEW',bx0+bw-4-tw('PREVIEW',0.55),by0+3,0x90FFFFFF,0.55,False)
-    # button
-    bh2=18; g.grad(px,by,px+pw,by+bh2,col,0xFF000000|tuple_to(c['color'],0.6)); g.frame(px,by,pw,bh2,0xFF000000|bright(c['color']))
-    lab=f"Walk the {c['title']}'s Path"; g.text(lab,px+pw/2-tw(lab)/2,by+4,0xFF15110A,1,False)
-    note='You can change paths later with a Tome of Rebirth.'; g.text(note,px+pw/2-tw(note,0.6)/2,by+bh2+3,FAINT,0.6,False)
+
+GOLD, GOLD_DIM, INK, TEXT, MUTED, FAINT = 0xD8B56A, 0x6B5A3C, 0xF1E3BF, 0xCFC6B4, 0xA39C8C, 0x7F7969
+def dim(c, k): return (int(((c >> 16) & 255) * k) << 16) | (int(((c >> 8) & 255) * k) << 8) | int((c & 255) * k)
+
+def render(font, bg, sel, rank, xp, rebirth, current):
+    g = G(bg, font)
+    c = CL[sel]; col = c['color']
+    # header: the pack's gold rule, as on the welcome card
+    head = 'CHANGE YOUR FATE' if rebirth else 'CHOOSE YOUR PATH'
+    g.text(head, W / 2 - font.width(head, 1.25) / 2, 9, GOLD, 1.25)
+    div = Image.open(f'{TEX}/gui/welcome/divider.png')
+    g.blit(div, W / 2 - div.width / 2, 23, div.width, div.height)
+    if rebirth:
+        eff = Image.open(f'{TEX}/item/effigy_of_fate.png')
+        g.blit(eff, W / 2 - 124, 3, 24, 24); g.blit(eff.transpose(Image.FLIP_LEFT_RIGHT), W / 2 + 100, 3, 24, 24)
+    # ---- the paths, left
+    x, y, w, h = 12, 40, 122, 37
+    for i, k in enumerate(CL):
+        on = i == sel
+        g.fill(x, y, x + w, y + h - 3, 0xC00E1018 if not on else 0xD0171A24)
+        g.frame(x, y, w, h - 3, 0xFF000000 | (k['color'] if on else 0x2A2A2E))
+        if on: g.fill(x, y + 2, x + 2, y + h - 5, 0xFF000000 | k['color'])
+        g.blit(Image.open(f'{TEX}/item/emblem_{k["id"]}.png'), x + 6, y + 9, 16, 16, 1.0 if on else .7)
+        g.text(k['title'], x + 28, y + 6, INK if on else 0xE0D6BE)
+        g.text(k['role'], x + 28, y + 18, MUTED, .75, False)
+        r = 1 if k['id'] != c['id'] else rank
+        rk = NUM[r - 1]
+        g.text(rk, x + w - 6 - font.width(rk), y + 6, k['color'])
+        if current == i: g.text('current', x + w - 10 - font.width(rk) - font.width('current', .65), y + 7, FAINT, .65, False)
+        y += h
+    # ---- the player, middle, with the path's emblem behind
+    cx = 232
+    emb = Image.open(f'{TEX}/item/emblem_{c["id"]}.png')
+    g.blit(emb, cx - 56, 48, 112, 112, .45)
+    g.blit(steve(), cx - 24, 72, 48, 96)
+    g.text('(your own character)', cx - font.width('(your own character)', .6) / 2, 172, FAINT, .6, False)
+    # ability preview box under the player
+    bx, by, bw, bh = cx - 88, 186, 176, 99
+    g.fill(bx, by, bx + bw, by + bh, 0xE60E1018); g.frame(bx, by, bw, bh, 0xFF3A3122)
+    clipf = os.path.join(ROOT, f'buddies-mod/res/assets/aof_buddies/clips/{c["id"]}/030.jpg')
+    if os.path.exists(clipf):
+        g.blit(Image.open(clipf).convert('RGBA'), bx + 2, by + 2, bw - 4, bh - 4)
+    else:
+        g.text('ability preview', bx + bw / 2 - font.width('ability preview', .75) / 2, by + bh / 2 - 4, FAINT, .75, False)
+    g.text(c['a1'], bx + 4, by + bh + 4, col, .75)
+    # ---- the path's panel, right
+    px, py, pw = 342, 40, 286
+    ph = PANEL_H.get(c['id'], 288)
+    g.fill(px, py, px + pw, py + ph, 0xE60E1018); g.frame(px, py, pw, ph, 0xFF3A3122)
+    ix = px + 10; yy = py + 9
+    g.fill(ix, yy, ix + 24, yy + 24, 0x30000000 | col); g.blit(emb, ix + 4, yy + 4, 16, 16)
+    g.text(c['title'], ix + 30, yy + 1, col, 1.5)
+    g.text(c['motto'], ix + 30, yy + 16, 0xB7AB92, .72, False)
+    yy += 30
+    yy = g.para(c['blurb'], ix, yy, pw - 20, TEXT, .75, 10) + 5
+    # rank strip
+    nxt = AT[rank] if rank < 5 else AT[4]
+    label = f'Rank {NUM[rank - 1]}'
+    g.text(label, ix, yy, INK)
+    bar_x = ix + font.width(label) + 8; bar_w = pw - 20 - (bar_x - ix) - 46
+    g.fill(bar_x, yy + 1, bar_x + bar_w, yy + 7, 0xFF22232B)
+    frac = 1 if rank == 5 else (xp - AT[rank - 1]) / (nxt - AT[rank - 1])
+    g.fill(bar_x, yy + 1, bar_x + bar_w * frac, yy + 7, 0xFF000000 | col)
+    g.frame(bar_x - 1, yy, bar_w + 2, 8, 0xFF3A3A40)
+    g.text(f'{xp}/{nxt}' if rank < 5 else 'MAX', bar_x + bar_w + 5, yy + 1, MUTED, .75, False)
+    yy += 11
+    yy = g.para(c['deeds'], ix, yy, pw - 20, FAINT, .7, 10) + 5
+    # strengths and drawbacks in two columns
+    colw = (pw - 26) / 2
+    y1 = y2 = yy
+    for u in c['ups'] or ['No bonuses']:
+        g.fill(ix, y1, ix + 6, y1 + 6, 0xFF22412A); g.text('+', ix + 1, y1 - 1, 0x8FE09F, .75, False)
+        y1 = g.para(u, ix + 9, y1, colw - 10, 0xD9E6CF, .72, 10) + 1
+    for d in c['downs'] or ['No drawbacks']:
+        g.fill(ix + colw + 6, y2, ix + colw + 12, y2 + 6, 0xFF4A2522); g.text('-', ix + colw + 7, y2 - 1, 0xFF9B8E, .75, False)
+        y2 = g.para(d, ix + colw + 15, y2, colw - 10, 0xEBD2CC, .72, 10) + 1
+    yy = max(y1, y2) + 4
+    # the three ability cards
+    def card(name, key, need, text, cd, locked, y):
+        hcard = 13 + len(g.wrap(text, pw - 30, .72)) * 7.2 + 4
+        g.fill(ix, y, ix + pw - 20, y + hcard, 0x60000000 | (0x1A1C26 if locked else dim(col, .22)))
+        g.frame(ix, y, pw - 20, hcard, 0xFF000000 | (0x2A2A2E if locked else dim(col, .7)))
+        nc = FAINT if locked else col
+        g.text(name, ix + 5, y + 3, nc, .85)
+        right = (f'Rank {need}' if locked else key) + (f'  {cd}' if cd and not locked else '')
+        g.text(right, ix + pw - 25 - font.width(right, .65), y + 4, FAINT if locked else MUTED, .65, False)
+        g.para(text, ix + 5, y + 13, pw - 30, 0x7A7468 if locked else TEXT, .72, 10)
+        return y + hcard + 3
+    def secs(n): return f'{n}s' if n < 60 else (f'{n // 60} min' if n % 60 == 0 else f'{n // 60}m {n % 60}s')
+    yy = card(c['a1'], 'Y', 'I', c['t1'], secs(c['cd1']), False, yy)
+    yy = card(c['a2'], 'Sneak + Y', 'II', c['t2'], secs(c['cd2']), rank < 2, yy)
+    yy = card(c['m'] + ' (mastery)', 'passive', 'IV', c['mt'], None, rank < 4, yy)
+    yy = g.para('Rank III: ' + c['r3'], ix, yy + 2, pw - 20, MUTED if rank >= 3 else 0x6A655A, .68, 10)
+    yy = g.para('Rank V: ' + c['r5'], ix, yy + 1, pw - 20, MUTED if rank >= 5 else 0x6A655A, .68, 10)
+    PANEL_H[c['id']] = int(yy - py + 8)
+    # the button
+    btn = f"Walk the {c['title']}'s Path" if current != sel else 'Your Path'
+    bw2 = pw; by2 = py + ph + 6
+    g.fill(px, by2, px + bw2, by2 + 18, 0xFF000000 | (col if current != sel else 0x22232B))
+    g.text(btn, px + bw2 / 2 - font.width(btn) / 2, by2 + 5, 0x15110A if current != sel else MUTED, 1, False)
+    note = 'Changing your path uses your Effigy of Fate.' if rebirth else 'Your progress on each path is kept if you change paths later.'
+    g.text(note, px + pw / 2 - font.width(note, .6) / 2, by2 + 21, FAINT, .6, False)
     return g.im.convert('RGB')
-def tuple_to(h,k): r,gg,b=rgb(h); return (int(r*k)<<16)|(int(gg*k)<<8)|int(b*k)
-def bright(h): r,gg,b=rgb(h); return (min(255,int(r*1.25))<<16)|(min(255,int(gg*1.25))<<8)|min(255,int(b*1.25))
-if __name__=='__main__':
-    import sys
-    order=[c['id'] for c in CL]; print(order)
-    os.makedirs('/tmp/mock/frames',exist_ok=True); n=0
-    for ci,c in enumerate(CL):
-        fs=sorted(glob.glob(f'/tmp/vid/clips/{c["id"]}/*.jpg')) if c['id'] in ('human','ranger','farmer','miner','rogue') else []
-        steps=30
-        for k in range(steps):
-            fr=Image.open(fs[int(k/steps*len(fs))]) if fs else None
-            render(ci,fr,k/steps).save(f'/tmp/mock/frames/{n:04d}.png'); n+=1
-        if c['id']=='miner': render(ci,Image.open(fs[len(fs)//2]),0.5).save('/tmp/mock/still_miner.png')
+
+if __name__ == '__main__':
+    asc, bgp, out = sys.argv[1:4]
+    args = sys.argv[4:]
+    rebirth = '--rebirth' in args
+    rank = int(args[args.index('--rank') + 1]) if '--rank' in args else 2
+    ids = [a for a in args if not a.startswith('--') and not a.isdigit()] or [k['id'] for k in CL]
+    font = Font(asc)
+    bg = Image.open(bgp).convert('RGBA').resize((W * S, H * S)).filter(ImageFilter.GaussianBlur(4))
+    bg.alpha_composite(Image.new('RGBA', bg.size, (10, 10, 14, 150)))
+    os.makedirs(out, exist_ok=True)
+    xp = {1: 120, 2: 640, 3: 1700, 4: 3400, 5: 5000}[rank]
+    for i, k in enumerate(CL):
+        if k['id'] in ids:
+            render(font, bg, i, rank, xp, rebirth, 0 if rebirth else None)   # measures the panel
+            render(font, bg, i, rank, xp, rebirth, 0 if rebirth else None).save(os.path.join(out, f'class_{k["id"]}.png'))
