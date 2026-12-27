@@ -281,3 +281,10 @@ the walk-through is planned.
 - So: Ember Honey briefly superheats Create's Blaze Burner (weaker than a Blaze Cake); the Still and Mixing Vat take Create's
   honey fluid like Productive Bees' honey; combs press in the Storage and Industry Press with Create's yields; bee materials
   go into a few Storage and Industry recipes where they make sense. No quarry or machine bees; keep it basic.
+
+### Food and fishing
+- Colten: "1) yes, i like the idea of more dishes, around 10 is a good number. 2) agreed 3) honey bait makes no sense, but i
+  like the idea. 4) maybe VERY slightly,  just a small nod to nature working together 5)yes"
+- So: about 10 new Farmer's Delight dishes with our honey and pollens (list proposed). Bees tend every Delight mod's crops.
+  Bait idea kept, but not honey (Waxworms proposed). Naturalist butterfly visits count very slightly toward Thriving. Mead
+  works as a Farmer's Delight drink with its comfort bonus.
