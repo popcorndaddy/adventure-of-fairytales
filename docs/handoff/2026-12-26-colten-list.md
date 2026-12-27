@@ -181,3 +181,23 @@ Built on a per-type table (`DragonKind`) so Astral, Thorn and Umbral reuse it; p
   box, 81 dirt blocks under open sky. Umbral caves are a quarter wider per chamber with one more chamber. Poison and
   Wither (breath, weapons, flesh) are level I, short, and not topped up while active; Thorn root is slowness III.
   Held or worn lights are items, so the shadow mist never touches them (only placed blocks).
+
+## 27 Dec 15:20-16:10, the rest of the list
+His order (15:10 and 15:45): skip the block-art redo for now and do the quick items first. His notes on the rest:
+- Art redo (later): machines and magic blocks; "a good portion look flat and hardly textured, some way overdone, some
+  like crayon"; must match vanilla and the big mods and feel fully designed.
+- Quests: rewrite the text, fix the order, add our new content, better rewards.
+- Classes: screen looks, abilities feel weak, Tome of Rebirth, finish the clips.
+- Welcome: a real title card and a second of intro music, grand and memorable, blending with the pack (no cinematic).
+- Adventure Book: a FULL new story, beginning to end, rich history and lore, like a book series; research heavily and
+  write it together with him.
+
+Welcome card (commit d4ee5d9a, NOT installed, preview sent, awaiting approval):
+- `welcome/Welcome.java` + `welcome/client/WelcomeCard.java`: `/aof_welcomecard <player>` sends a packet; the client
+  draws a 7 s card (vignette, crown, "Welcome to", the pack logo cut from the twilight art, a light sweep on the
+  downbeat, the gold rule opening, the subtitle, motes) and plays `aof_buddies:welcome.fanfare` relative to the
+  listener (it follows the player; Sound Physics is off for it). KubeJS `global.fairytaleWelcome` now calls the
+  command and keeps the in-world sparkles.
+- Fanfare: `tools/sound/welcome_fanfare.py` (Fluid R3 GM samples, CC BY 3.0, credited). He asked for it quieter: peak
+  now -6 dB. Old "Dawn of Adventure" sound removed (he chose the new one).
+- Server check: command registered, no errors. Client drawing is untested until he sees it in game.
