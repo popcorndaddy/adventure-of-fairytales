@@ -145,7 +145,7 @@ public class ShrineCoreBlockEntity extends BlockEntity {
             if (level.getBlockEntity(c) instanceof ShrineCrystalBlockEntity ce) ce.begin(started);
         }
         for (BlockPos b : at(ShrineRules.Part.BOWL)) if (level.getBlockEntity(b) instanceof HoneyBowlBlockEntity be) be.begin(started);
-        sound(SoundEvents.AMETHYST_BLOCK_RESONATE, 0.7f);
+        sound(SoundEvents.AMETHYST_BLOCK_RESONATE, 0.7f, 1.0f);
         changed();
     }
 
@@ -202,35 +202,48 @@ public class ShrineCoreBlockEntity extends BlockEntity {
         if (t >= ShrineRules.LENGTH) be.end();
     }
 
-    /** The sounds at each ritual's beats (the particles are the clients', in ShrineFx). */
+    /** The sounds at each ritual's beats, in step with its set piece (ShrineScenes; the drawing is the clients'). */
     private void beats(ShrineRules.Ritual r, int t) {
+        int peak = ShrineRules.CHANGE_AT;
         switch (r.key()) {
             case "thunder" -> {
-                if (t == 20 || t == 44) sound(SoundEvents.TRIDENT_THUNDER, 0.25f);
-                if (t == ShrineRules.CHANGE_AT - 1 && level instanceof ServerLevel sl) {   // a harmless bolt (no fire, no damage) onto the jar
+                if (t == 10 || t == 50 || t == 80) sound(SoundEvents.LIGHTNING_BOLT_THUNDER, 0.6f, 0.35f);   // the storm gathering, far off
+                if (t == 32) sound(SoundEvents.WEATHER_RAIN_ABOVE, 0.9f, 0.7f);
+                for (int s : new int[]{100, 106, 112, 118}) if (t == s) sound(SoundEvents.LIGHTNING_BOLT_IMPACT, 1.2f, 0.8f);
+                if (t == peak - 1 && level instanceof ServerLevel sl) {   // a harmless bolt (no fire, no damage) onto the jar
                     var bolt = EntityType.LIGHTNING_BOLT.create(sl);
                     if (bolt != null) { bolt.moveTo(worldPosition.getX() + 0.5, worldPosition.getY() + 1, worldPosition.getZ() + 0.5); bolt.setVisualOnly(true); sl.addFreshEntity(bolt); }
                 }
             }
             case "ember" -> {
-                if (t == 20) sound(SoundEvents.FIRECHARGE_USE, 0.6f);
-                if (t == ShrineRules.CHANGE_AT) { sound(SoundEvents.BLAZE_SHOOT, 1.0f); sound(SoundEvents.FIRE_AMBIENT, 1.0f); }
+                if (t == 18) sound(SoundEvents.LAVA_AMBIENT, 0.8f, 1.0f);                                    // the floor cracking
+                for (int i = 0; i < 4; i++) if (t == 52 + i * 6) sound(SoundEvents.BASALT_BREAK, 0.7f, 1.0f);  // the columns bursting up
+                if (t == 34) sound(SoundEvents.FIRECHARGE_USE, 0.7f, 0.8f);
+                if (t == 62) sound(SoundEvents.BLAZE_BURN, 0.6f, 1.0f);                                      // the fire tornado
+                if (t == peak) { sound(SoundEvents.GENERIC_EXPLODE, 0.8f, 0.9f); sound(SoundEvents.BLAZE_SHOOT, 0.7f, 1.0f); }
             }
             case "frost" -> {
-                if (t == 20 || t == 40) sound(SoundEvents.POWDER_SNOW_STEP, 0.9f);
-                if (t == ShrineRules.CHANGE_AT) { sound(SoundEvents.GLASS_BREAK, 0.9f); sound(SoundEvents.POWDER_SNOW_BREAK, 1.0f); }
+                if (t == 8 || t == 40) sound(SoundEvents.POWDER_SNOW_STEP, 0.9f, 0.8f);
+                for (int i = 0; i < 8; i += 2) if (t == 50 + i * 3) sound(SoundEvents.GLASS_PLACE, 0.7f, 0.9f);   // the spikes
+                if (t == 70) sound(SoundEvents.ELYTRA_FLYING, 0.5f, 0.6f);                                   // the blizzard's wind
+                if (t == peak) { sound(SoundEvents.GLASS_BREAK, 0.8f, 1.2f); sound(SoundEvents.POWDER_SNOW_BREAK, 1.0f, 1.0f); }
             }
             case "grove" -> {
-                if (t == 4 || t == 12 || t == 26 || t == 42) sound(SoundEvents.ROOTED_DIRT_BREAK, 0.5f);   // the rumble
-                if (t == ShrineRules.CHANGE_AT) { sound(SoundEvents.WARDEN_DIG, 0.7f); sound(SoundEvents.ROOTED_DIRT_BREAK, 0.6f); }
+                if (t == 6 || t == 22 || t == 40 || t == 80) sound(SoundEvents.WARDEN_DIG, 0.9f, 0.4f);          // the earthquake's rumble
+                for (int i = 0; i < 4; i++) if (t == 52 + i * 6) sound(SoundEvents.STONE_BREAK, 0.6f, 0.9f);   // the rock pillars
+                if (t == 20) sound(SoundEvents.MOSS_PLACE, 0.8f, 1.0f);
+                if (t == 76) sound(SoundEvents.ROOTED_DIRT_BREAK, 0.7f, 1.0f);                               // the roots reaching out
+                if (t == peak) { sound(SoundEvents.WARDEN_DIG, 0.7f, 1.0f); sound(SoundEvents.ROOTED_DIRT_BREAK, 0.6f, 1.0f); }
             }
             case "wraith" -> {
-                if (t == 6 || t == 24 || t == 44 || t == 58) sound(SoundEvents.SOUL_ESCAPE, 0.6f);   // whispers
-                if (t == ShrineRules.CHANGE_AT) sound(SoundEvents.SCULK_SHRIEKER_SHRIEK, 1.0f);
+                if (t == 8 || t == 30 || t == 52 || t == 80) sound(SoundEvents.SOUL_ESCAPE, 0.6f, 1.0f);        // whispers
+                if (t == 18) sound(SoundEvents.AMBIENT_SOUL_SAND_VALLEY_MOOD.value(), 0.5f, 1.0f);
+                if (t == 66) sound(SoundEvents.CHAIN_PLACE, 0.6f, 1.0f);                                     // the chains
+                if (t == peak) sound(SoundEvents.SCULK_SHRIEKER_SHRIEK, 1.0f, 1.0f);
             }
             default -> { }
         }
-        if (t == ShrineRules.LENGTH - 2) sound(SoundEvents.AMETHYST_CLUSTER_PLACE, 1.0f);
+        if (t == ShrineRules.LENGTH - 2) sound(SoundEvents.AMETHYST_CLUSTER_PLACE, 1.0f, 1.0f);
     }
 
     /** Uses up the ingredients and wax and puts the new bee in the cage. */
@@ -272,8 +285,8 @@ public class ShrineCoreBlockEntity extends BlockEntity {
     // ---------------------------------------------------------------- helpers
     private void say(Player p, String what) { p.displayClientMessage(Component.translatable("message.mysticalbees.shrine." + what), true); }
 
-    private void sound(SoundEvent s, float pitch) {
-        level.playSound(null, worldPosition, s, SoundSource.BLOCKS, 1.0f, pitch);
+    private void sound(SoundEvent s, float pitch, float volume) {
+        level.playSound(null, worldPosition, s, SoundSource.BLOCKS, volume, pitch);
     }
 
     void dropContents() {
@@ -313,5 +326,5 @@ public class ShrineCoreBlockEntity extends BlockEntity {
 
     @Override public CompoundTag getUpdateTag() { return saveWithoutMetadata(); }
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
-    @Override public net.minecraft.world.phys.AABB getRenderBoundingBox() { return new net.minecraft.world.phys.AABB(worldPosition).inflate(4, 5, 4); }
+    @Override public net.minecraft.world.phys.AABB getRenderBoundingBox() { return new net.minecraft.world.phys.AABB(worldPosition).inflate(6, 9, 6); }   // the set pieces: the storm cloud at 7 blocks up, the shards and rings across the floor
 }

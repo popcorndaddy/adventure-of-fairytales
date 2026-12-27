@@ -14,6 +14,7 @@ public final class MBConfig {
     public static final ForgeConfigSpec.IntValue THRIVE_TICKS, VARIETY_RADIUS, VARIETY_KINDS, THRIVE_POINTS;
     public static final ForgeConfigSpec.DoubleValue VARIETY_MULTIPLIER, EXTRA_GROWTH_CHANCE, THRIVING_ESSENCE_CHANCE;
     public static final ForgeConfigSpec.BooleanValue VANILLA_CROPS;
+    public static final ForgeConfigSpec.BooleanValue RITUAL_SCREEN_EFFECTS;
     public static final ForgeConfigSpec.DoubleValue WREATH_CHANCE, ESSENCE_PER_TIER, BLOOM_MULTIPLIER, GREATER_WREATH_CHANCE, GREATER_BLOOM_MULTIPLIER;
     public static final ForgeConfigSpec.DoubleValue POLLEN_DROP;
     public static final ForgeConfigSpec.IntValue MEADOW_NEST_CHUNKS;
@@ -150,6 +151,8 @@ public final class MBConfig {
                         "out of their climate: they work at three quarters speed instead of half. 0 turns this off.")
                 .defineInRange("climateBlockRange", 3, 0, 8);
         b.pop();
+        RITUAL_SCREEN_EFFECTS = b.comment("Shake the camera and flash the screen for players standing near a shrine ritual (the set pieces are drawn either way)")
+                .define("ritualScreenEffects", true);
         SPEC = b.build();
     }
 

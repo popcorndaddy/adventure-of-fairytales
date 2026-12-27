@@ -44,20 +44,20 @@ public class ShrineRulesTest {
         check("a wrong item in a bowl doesn't count", ShrineRules.missing(List.of(b(Ingredient.OTHER, 64), b(Ingredient.ESSENCE, 4),
                 b(Ingredient.JELLY, 1), b(Ingredient.TERTIUM, 4))).equals(List.of(Ingredient.RUNE)));
         // timing and motion
-        check("about five seconds, and the cage changes at the peak", ShrineRules.LENGTH == 100
+        check("about eight seconds, and the cage changes at the peak", ShrineRules.LENGTH == 160
                 && ShrineRules.CHANGE_AT > ShrineRules.STREAM_END && ShrineRules.CHANGE_AT <= ShrineRules.PEAK_END);
-        check("the crystals rest before and after", ShrineRules.crystalLift(0) == 0 && ShrineRules.crystalLift(100) == 0);
-        check("they dip first (anticipation), then rise", ShrineRules.crystalLift(8) < 0 && ShrineRules.crystalLift(55) > 0.4);
-        check("they are highest at the peak", ShrineRules.crystalLift(80) > ShrineRules.crystalLift(60)
-                && ShrineRules.crystalLift(80) > ShrineRules.crystalLift(90));
+        check("the crystals rest before and after", ShrineRules.crystalLift(0) == 0 && ShrineRules.crystalLift(ShrineRules.LENGTH) == 0);
+        check("they dip first (anticipation), then rise", ShrineRules.crystalLift(10) < 0 && ShrineRules.crystalLift(ShrineRules.BUILD_END - 5) > 0.4);
+        check("they are highest at the peak", ShrineRules.crystalLift(ShrineRules.PEAK_END) > ShrineRules.crystalLift(ShrineRules.BUILD_END)
+                && ShrineRules.crystalLift(ShrineRules.PEAK_END) > ShrineRules.crystalLift(ShrineRules.PEAK_END + 10));
         double worst = 0;   // no pops: sampled every half tick, no step bigger than a twentieth of a block
-        for (double t = 0; t < 100; t += 0.5) worst = Math.max(worst, Math.abs(ShrineRules.crystalLift(t + 0.5) - ShrineRules.crystalLift(t)));
+        for (double t = 0; t < ShrineRules.LENGTH; t += 0.5) worst = Math.max(worst, Math.abs(ShrineRules.crystalLift(t + 0.5) - ShrineRules.crystalLift(t)));
         check("the lift never jumps (largest half-tick step " + String.format("%.3f", worst) + ")", worst < 0.05);
         double gworst = 0;
-        for (double t = 0; t < 100; t += 0.5) gworst = Math.max(gworst, Math.abs(ShrineRules.glow(t + 0.5) - ShrineRules.glow(t)));
-        check("the glow builds and fades smoothly", gworst < 0.08 && ShrineRules.glow(78) > ShrineRules.glow(40) && ShrineRules.glow(99) < 0.05);
-        check("the ingredients drift in and are gone by the peak", ShrineRules.drift(20) == 0 && ShrineRules.drift(40) < 0.15
-                && ShrineRules.drift(75) == 1 && ShrineRules.drift(68) > 0.3);
+        for (double t = 0; t < ShrineRules.LENGTH; t += 0.5) gworst = Math.max(gworst, Math.abs(ShrineRules.glow(t + 0.5) - ShrineRules.glow(t)));
+        check("the glow builds and fades smoothly", gworst < 0.08 && ShrineRules.glow(ShrineRules.CHANGE_AT) > ShrineRules.glow(60) && ShrineRules.glow(ShrineRules.LENGTH - 1) < 0.05);
+        check("the ingredients drift in and are gone by the peak", ShrineRules.drift(ShrineRules.ANTICIPATION_END) == 0 && ShrineRules.drift(60) < 0.15
+                && ShrineRules.drift(ShrineRules.STREAM_END) == 1 && ShrineRules.drift(112) > 0.3);
         // look-alikes
         check("each ritual has its own boost", ShrineRules.boosted("thunder", new Conditions(true, true, false, false, false, false, false))
                 && !ShrineRules.boosted("thunder", new Conditions(true, false, false, false, false, false, false))
@@ -70,6 +70,24 @@ public class ShrineRulesTest {
         check("a boost makes a look-alike four times as likely, never past 1 in 25",
                 Math.abs(ShrineRules.lookAlikeChance(0.002, true) - 0.008) < 1e-12 && ShrineRules.lookAlikeChance(0.002, false) == 0.002
                         && ShrineRules.lookAlikeChance(0.04, true) == 0.04);
+        // the set pieces (ShrineScenes): nothing before or after, everything cleared by the end, the screen calm at both ends
+        for (var r : ShrineRules.RITUALS) {
+            String k = r.key();
+            check(k + ": no set piece before it starts or after it ends", com.aof.mysticalbees.shrine.ShrineScenes.scene(k, -1).isEmpty()
+                    && com.aof.mysticalbees.shrine.ShrineScenes.scene(k, ShrineRules.LENGTH + 1).isEmpty());
+            boolean clear = true;
+            for (var p : com.aof.mysticalbees.shrine.ShrineScenes.scene(k, ShrineRules.LENGTH))
+                clear &= p instanceof com.aof.mysticalbees.shrine.ShrineScenes.Cube c ? c.alpha() < 0.01 || c.sy() < 0.01
+                        : p instanceof com.aof.mysticalbees.shrine.ShrineScenes.Plane q ? q.alpha() < 0.01 || q.h() < 0.02 : false;
+            check(k + ": everything it raised is gone by the end", clear);
+            double calm = 0;
+            for (double t : new double[]{0, ShrineRules.LENGTH})
+                calm += com.aof.mysticalbees.shrine.ShrineScenes.shake(k, t) + com.aof.mysticalbees.shrine.ShrineScenes.flash(k, t) + com.aof.mysticalbees.shrine.ShrineScenes.dark(k, t);
+            check(k + ": no shake, flash or darkness at the start or the end", calm < 1e-6);
+            double peak = 0;
+            for (double t = ShrineRules.CHANGE_AT; t < ShrineRules.CHANGE_AT + 3; t += 0.5) peak = Math.max(peak, com.aof.mysticalbees.shrine.ShrineScenes.shake(k, t));
+            check(k + ": the screen shakes hardest at the change", peak > 0.5);
+        }
         System.out.println(pass + " passed, " + fail + " failed");
         if (fail > 0) System.exit(1);
     }

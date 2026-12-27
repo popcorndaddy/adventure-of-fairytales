@@ -27,8 +27,8 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.model.data.ModelData;
 import org.joml.Matrix4f;
 
-/** The shrine's moving parts: the glowing floor circle, the caged bee in the jar, the beams, the lifting crystals and the
- *  ingredients drifting from the bowls to the jar (timing from ShrineRules). */
+/** The shrine's moving parts: the glowing floor circle, the caged bee in the jar, the beams, the lifting crystals, the
+ *  ingredients drifting from the bowls to the jar (timing from ShrineRules) and each ritual's set piece (ShrineSceneRenderer). */
 public final class ShrineRenderers {
     private ShrineRenderers() {}
     static final int FULL = 0xF000F0;
@@ -62,6 +62,7 @@ public final class ShrineRenderers {
             }
             if (!be.beeType().isEmpty()) jarBee(be, ps, buf, light, level.getGameTime() + partial, t);
             if (t >= ShrineRules.ANTICIPATION_END && t < ShrineRules.PEAK_END) beams(be, ps, buf, t, glow);
+            if (t >= 0) ShrineSceneRenderer.draw(be.ritual(), t, ps, buf, light, Vec3.atLowerCornerOf(be.getBlockPos()));
         }
 
         /** The honeycomb circle over the 7 by 7 floor, gold at rest and the set's colour in a ritual. */

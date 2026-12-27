@@ -100,12 +100,12 @@ public final class ShrineRules {
     }
 
     // ---------------------------------------------------------------- the ritual's timing (docs/animation-directive.md)
-    /** About 5 seconds. */
-    public static final int LENGTH = 100;
+    /** About 8 seconds (owner, 27 Dec: the rituals as short set pieces, "like a movie scene for a few seconds"). */
+    public static final int LENGTH = 160;
     /** The shared frame: anticipation, build-up, the ingredients stream in, the peak, then settle. */
-    public static final int ANTICIPATION_END = 20, BUILD_END = 60, STREAM_END = 75, PEAK_END = 80;
-    /** The tick the cage changes: the moment of the peak's flash. */
-    public static final int CHANGE_AT = 76;
+    public static final int ANTICIPATION_END = 30, BUILD_END = 100, STREAM_END = 122, PEAK_END = 130;
+    /** The tick the cage changes: the moment of the peak's climax. */
+    public static final int CHANGE_AT = 124;
 
     /** Smoothstep ease from 0 to 1 over [a, b]: slow start, slow finish, never constant speed. */
     public static double ease(double t, double a, double b) {
@@ -134,7 +134,7 @@ public final class ShrineRules {
      *  first half second and back over the last, so the colour never snaps. */
     public static double tint(double t) {
         if (t <= 0 || t >= LENGTH) return 0;
-        return ease(t, 0, 10) * (1 - ease(t, LENGTH - 10, LENGTH));
+        return ease(t, 0, 14) * (1 - ease(t, LENGTH - 14, LENGTH));
     }
 
     /** How bright the crystals and circle are, 0 (at rest) to 1 (the peak). */

@@ -1,208 +1,129 @@
-"""Previews of the five shrine rituals (rework batch 3), for the owner's approval under docs/animation-directive.md.
+"""Previews of the shrine's five rituals as set pieces, drawn from the game's own script.
 
-Mirrors the game's timing (shrine/ShrineRules.java) and particles (client/ShrineFx.java) one for one: the same eased
-curves, the same beats, the same spawn places, counts and speeds. The shrine is drawn from its real block models
-(shrine2.py, zview) at night; particles are drawn as coloured sprites with each kind's own life, fall and drift, as
-vanilla's are, so the picture is close to the game's but not exact. Writes, for each ritual, a GIF (every second tick,
-played at game speed), a contact sheet every 10 ticks, and one chart of the shared curves sampled every half tick.
+The shapes, screen shake, flash, darkness and particles come from ShrineScenes.java tick by tick (through
+tools/bench/javatest/scenes_dump.sh), so what is previewed is what the game draws. The shrine is drawn from its real
+models (shrine2.py), the set pieces from vanilla's own block textures (basalt, moss, packed ice, fire, chains, vines,
+mangrove roots) and our spirit textures (spirit_art.py). Rain and snow use stand-ins here: the game uses vanilla's own
+environment/rain.png and snow.png, which this cloud copy of the textures does not have.
 
-    python3 tools/quality/rework_b3/ritual_preview.py VANILLA_TEXTURES OUT_DIR
+Usage: python3 ritual_preview.py VANILLA_TEXTURES OUT_DIR [ritual ...]
 """
-import math, os, random, sys
+import json, math, os, random, subprocess, sys
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 V, OUT = sys.argv[1], sys.argv[2]
+ONLY = sys.argv[3:]
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, "..", "..", "..")
 sys.argv = [sys.argv[0], V, os.path.join(OUT, "shrine")]
 sys.path.insert(0, HERE)
 import shrine2 as S2   # noqa: E402  (writes its textures and models into OUT/shrine)
 Z = S2.Z
+MBTEX = os.path.join(ROOT, "mysticalbees-mod/res/assets/mysticalbees/textures")
 
-# ---------------------------------------------------------------- ShrineRules, line for line
-LENGTH, ANT, BUILD, STREAM, PEAK, CHANGE = 100, 20, 60, 75, 80, 76
-def ease(t, a, b):
-    if t <= a: return 0.0
-    if t >= b: return 1.0
-    u = (t - a) / (b - a); return u * u * (3 - 2 * u)
-def lift(t):
-    if t <= 0 or t >= LENGTH: return 0.0
-    dip = -0.06 * math.sin(math.pi * ease(t, 0, ANT)); rise = 0.5 * ease(t, ANT - 4, BUILD)
-    peak = 0.25 * ease(t, STREAM, PEAK) * (1 - ease(t, PEAK, PEAK + 6)); settle = 1 - ease(t, PEAK, LENGTH)
-    over = -0.05 * math.sin(math.pi * ease(t, PEAK + 6, LENGTH)) if t > PEAK else 0
-    return (dip + rise) * settle + peak + over
-def glow(t):
-    if t <= 0 or t >= LENGTH: return 0.0
-    return max(0.35 * ease(t, 0, ANT) + 0.45 * ease(t, ANT, BUILD) + 0.2 * ease(t, STREAM, PEAK), 0) * (1 - ease(t, PEAK, LENGTH))
-def tint(t):
-    if t <= 0 or t >= LENGTH: return 0.0
-    return ease(t, 0, 10) * (1 - ease(t, LENGTH - 10, LENGTH))
-def drift(t):
-    if t <= ANT: return 0.0
-    return 0.12 * ease(t, ANT, BUILD) + 0.88 * ease(t, BUILD, STREAM)
-def drift_h(t): return 0.35 * ease(t, ANT, BUILD) + 1.6 * math.sin(math.pi * min(1, drift(t)))
-
+LENGTH, CHANGE = 160, 124
+BEATS = [(30, "anticipation"), (100, "build-up"), (122, "the ingredients stream in"), (130, "the peak"), (160, "settle")]
 CORNERS = [(-3, -3), (3, -3), (-3, 3), (3, 3)]
 SIDES = [(0, -3), (0, 3), (-3, 0), (3, 0)]
-CORE = np.array([3, 1, 3], float)
 COLOURS = {"thunder": (154, 210, 255), "ember": (255, 122, 30), "frost": (143, 228, 255), "grove": (143, 207, 85), "wraith": (167, 123, 255)}
+BOWL_ITEM = (236, 170, 40)
+OFF = np.array([3, 1, 3], float)        # the scene's origin (the core's lower block) in preview blocks
+
+def beat(t):
+    for end, name in BEATS:
+        if t < end: return name
+    return "rest"
+
+def frames_of(key):
+    out = subprocess.run(["sh", os.path.join(ROOT, "tools/bench/javatest/scenes_dump.sh"), key], capture_output=True, text=True, check=True)
+    return [json.loads(l) for l in out.stdout.splitlines() if l.startswith("{")]
 
 # ---------------------------------------------------------------- particles, roughly as vanilla's behave
-KINDS = {  # life (ticks), colour, size (px at scale 1), gravity per tick, drag, rise per tick
-    "cloud": (16, (235, 238, 245), 5, 0, .96, .004), "large_smoke": (22, (70, 70, 78), 6, 0, .96, .01),
-    "smoke": (16, (120, 120, 126), 3, 0, .96, .012), "spark": (6, (210, 236, 255), 2, 0, .9, 0),
-    "flash": (3, (255, 255, 255), 26, 0, 1, 0), "small_flame": (10, (255, 196, 80), 2, 0, .96, .004),
-    "flame": (14, (255, 140, 40), 3, 0, .96, .004), "lava": (18, (255, 110, 20), 3, .04, .98, 0),
-    "snow": (22, (250, 252, 255), 2, .002, .97, 0), "ice": (18, (170, 210, 245), 2, .04, .98, 0),
-    "dirt": (18, (110, 78, 50), 2, .04, .98, 0), "moss": (18, (88, 120, 40), 2, .04, .98, 0),
-    "soil": (18, (80, 58, 38), 2, .04, .98, 0), "leaves": (20, (60, 110, 40), 2, .03, .98, 0),
-    "soul": (24, (120, 230, 255), 3, 0, .96, .002), "soul_flame": (10, (100, 220, 255), 2, 0, .96, .004),
-    "soul_mist": (10, (166, 122, 255), 2, 0, .96, 0), "earth_mote": (10, (132, 158, 69), 2, 0, .96, 0),
-    "explosion": (8, (180, 172, 160), 22, 0, 1, 0), "shriek": (14, (70, 210, 220), 0, 0, 1, 0),
+KINDS = {  # life, colour, size, gravity, drag, rise
+    "splash": (6, (150, 172, 222), 2, .04, .9, 0), "spark": (7, (215, 238, 255), 2, 0, .88, 0), "flash": (3, (255, 255, 255), 30, 0, 1, 0),
+    "lava": (18, (255, 110, 20), 3, .04, .98, 0), "smoke": (20, (90, 88, 92), 4, 0, .96, .012), "explosion": (8, (190, 180, 168), 26, 0, 1, 0),
+    "snow": (24, (250, 252, 255), 2, .003, .96, 0), "soul": (26, (120, 230, 255), 3, 0, .96, .003), "shriek": (16, (70, 210, 220), 0, 0, 1, 0),
 }
+BLOCK_COL = {}
+def kind_of(k):
+    if not k.startswith("block:"): return KINDS[k]
+    if k not in BLOCK_COL:
+        n = k.split(":")[2]; f = next(os.path.join(V, "block", n + s + ".png") for s in ("", "_side", "_top") if os.path.exists(os.path.join(V, "block", n + s + ".png")))
+        a = np.asarray(Image.open(f).convert("RGB").crop((0, 0, 16, 16)), np.float32)
+        BLOCK_COL[k] = (18, tuple(int(c) for c in a.reshape(-1, 3).mean(0)), 3, .045, .98, 0)
+    return BLOCK_COL[k]
 
 class Sim:
-    def __init__(self, key, seed=7):
-        self.key, self.p, self.rng = key, [], random.Random(seed)
-    def r(self): return self.rng.random()
-    def add(self, kind, at, v=(0, 0, 0)): self.p.append([kind, np.array(at, float), np.array(v, float), 0])
-    def count(self, n): w = int(n); return w + (1 if self.r() < n - w else 0)
-    def jit(self, v, s): return np.array(v, float) + np.array([(self.r() - .5) * s for _ in range(3)])
+    def __init__(self): self.p = []
+    def add(self, e): self.p.append([e[0], np.array(e[1:4], float), np.array(e[4:7], float), 0])
     def step(self):
         alive = []
         for q in self.p:
-            kind, pos, vel, age = q; life, _, _, g, drag, rise = KINDS[kind]
-            pos += vel; vel *= drag; vel[1] += rise - g; q[3] += 1
+            life, _, _, g, drag, rise = kind_of(q[0])
+            q[1] += q[2]; q[2] *= drag; q[2][1] += rise - g; q[3] += 1
+            if q[1][1] < 0 and g: q[1][1] = 0; q[2][:] = 0
             if q[3] < life: alive.append(q)
         self.p = alive
 
-def jar(): return CORE + (0.5, 1.35, 0.5)
-def crystal(i, t): k = CORNERS[i]; return CORE + (k[0] + .5, 3.55 + lift(t), k[1] + .5)
-def foot(i): k = CORNERS[i]; return np.array([CORE[0] + k[0] + .5, CORE[1] + .05, CORE[2] + k[1] + .5])
-def centre(): return CORE + (.5, 0, .5)
-def lerp(a, b, f): return np.asarray(a) + (np.asarray(b) - np.asarray(a)) * f
+# ---------------------------------------------------------------- the shrine and the set pieces
+def stand_ins(S):
+    """Rain and snow sheets (stand-ins for vanilla's environment textures) and tinted or faded copies of textures."""
+    rng = random.Random(3)
+    rain = np.zeros((16, 16, 4), np.float32)
+    for x in range(0, 16, 2):
+        y0 = rng.randrange(16)
+        for k in range(5): rain[(y0 + k) % 16, x + rng.randrange(2)] = (168, 188, 228, 200 - 25 * k)
+    snow = np.zeros((16, 16, 4), np.float32)
+    for k in range(14):
+        x, y = rng.randrange(15), rng.randrange(15); snow[y, x] = (250, 252, 255, 235)
+        if k % 3 == 0: snow[y, x + 1] = snow[y + 1, x] = (236, 240, 248, 200)
+    S.cache["env:rain"], S.cache["env:snow"] = rain, snow
 
-def along_beams(s, t, kind, n):
-    for i in range(4):
-        for _ in range(s.count(n)): s.add(kind, s.jit(lerp(crystal(i, t), jar(), s.r()), .15))
+def variant(S, ref, tint, alpha):
+    key = f"{ref}|{tint}|{alpha:.2f}"
+    if key not in S.cache:
+        a = S.tex(ref).copy()
+        if tint != 0xFFFFFF: a[..., :3] *= np.array([(tint >> 16) & 255, (tint >> 8) & 255, tint & 255], np.float32) / 255
+        if alpha < 0.999: a[..., 3] = np.minimum(a[..., 3], 249) * alpha
+        S.cache[key] = a
+    return S.cache[key]
 
-def thunder(s, t):
-    e = lambda a, b: ease(t, a, b); cloud = CORE + (.5, 4.2, .5)
-    if t < 20:
-        for i in range(4):
-            if s.count(.25 + .35 * e(0, 20)) > 0: s.add("cloud", s.jit(crystal(i, t) + (0, -.9, 0), .5), (0, .02, 0))
-    if 14 <= t < 82:
-        size, dense = 1.6 - .7 * e(20, 60), 1.5 + 4 * e(14, 60) - 5 * e(78, 82)
-        for _ in range(s.count(dense)):
-            a, r = s.r() * math.tau, size * math.sqrt(s.r())
-            s.add("large_smoke" if t % 3 == 0 else "cloud", cloud + (math.cos(a) * r, (s.r() - .5) * .4, math.sin(a) * r))
-    if 20 <= t < 76:
-        rate = .15 + .85 * e(20, 70)
-        for i in range(4):
-            if s.r() < rate:
-                for k in range(6):
-                    f = k / 5; s.add("spark", s.jit(lerp(crystal(i, t), cloud, f) + (0, math.sin(math.pi * f) * .6, 0), .25))
-    if 60 <= t < 76: along_beams(s, t, "spark", .8)
-    if t == CHANGE:
-        s.add("flash", jar())
-        for _ in range(40): s.add("spark", jar(), ((s.r() - .5) * .9, s.r() * .5, (s.r() - .5) * .9))
-    if t > 80:
-        for _ in range(s.count(1.2 * (1 - e(80, 100)))): s.add("cloud", s.jit(cloud, 1.6), (0, .03, 0))
+def P16(p): return (np.asarray(p, float) + OFF) * 16
 
-def ember(s, t):
-    e = lambda a, b: ease(t, a, b); c = centre()
-    if t < 20:
-        for i in range(4):
-            if s.count(.2 + .4 * e(0, 20)) > 0: s.add("small_flame", s.jit(crystal(i, t), .3), (0, .01, 0))
-    if 20 <= t < 76:
-        turn, radius, up = t * .12 + .35 * t * e(20, 76), 4.2 - 3.0 * e(20, 72), 1.2 + 1.4 * e(20, 60)
-        n = s.count(6 + 8 * e(20, 70))
-        for k in range(n):
-            a = turn + k * (math.tau / max(1, n)) + s.r() * .3
-            s.add("small_flame" if k % 3 == 0 else "flame", c + (math.cos(a) * radius, up + (s.r() - .5) * .3, math.sin(a) * radius), (0, .005, 0))
-        if s.count(.3 * e(30, 70)) > 0: s.add("smoke", s.jit(jar() + (0, .6, 0), .6), (0, .03, 0))
-    if 60 <= t < 76: along_beams(s, t, "flame", .6)
-    if CHANGE <= t < 84:
-        for _ in range(14): s.add("flame", s.jit(jar(), .4), (0, .25 + s.r() * .25, 0))
-        if t == CHANGE:
-            for _ in range(6): s.add("lava", jar(), ((s.r() - .5) * .2, .2 + s.r() * .2, (s.r() - .5) * .2))
-    if t > 84:
-        for _ in range(s.count(2 * (1 - e(84, 100)))): s.add("small_flame" if s.r() < .5 else "smoke", s.jit(c + (0, 3, 0), 3), (0, -.03, 0))
+def turn(yaw, cx, cz):
+    a = math.radians(yaw); c, s = math.cos(a), math.sin(a)
+    return lambda p: (cx + (p[0] - cx) * c - (p[2] - cz) * s, p[1], cz + (p[0] - cx) * s + (p[2] - cz) * c)
 
-def frost(s, t):
-    e = lambda a, b: ease(t, a, b); c = centre()
-    if t < 60:
-        for i in range(4):
-            reach, to = e(4, 56), np.array([c[0], CORE[1] + .05, c[2]])
-            for _ in range(s.count(1.5 + 1.5 * e(4, 40))): s.add("snow", s.jit(lerp(foot(i), to, reach * s.r()), .35) + (0, .05, 0), (0, .002, 0))
-            if s.count(.25 * e(10, 50)) > 0: s.add("ice", s.jit(crystal(i, t) + (0, -1.6, 0), .6))
-    if 24 <= t < 76:
-        radius, spin, height = 1.9 - .9 * e(40, 74), t * (.2 + .5 * e(24, 70)), .4 + 2.2 * e(24, 60)
-        for k in range(s.count(3 + 6 * e(24, 70))):
-            a = spin + k * 2.4; y = s.r() * height
-            s.add("snow", c + (math.cos(a) * radius, y + .2, math.sin(a) * radius), (-math.sin(a) * .08, .01, math.cos(a) * .08))
-    if 60 <= t < 76: along_beams(s, t, "snow", .6)
-    if t == CHANGE:
-        for _ in range(70):
-            a, sp = s.r() * math.tau, .25 + s.r() * .35
-            s.add("snow", jar(), (math.cos(a) * sp, (s.r() - .3) * .2, math.sin(a) * sp))
-    if t > 80:
-        for _ in range(s.count(3 * (1 - e(80, 100)))): s.add("snow", s.jit(c + (0, 4.5, 0), 6), (0, -.04, 0))
+def draw_cube(S, q):
+    _, front, side, top, x, y, z, sx, sy, sz, yaw, alpha, glow, tint = q
+    o = P16((x, y, z)); lo = (o[0] - sx * 8, o[1], o[2] - sz * 8); hi = (o[0] + sx * 8, o[1] + sy * 16, o[2] + sz * 8)
+    rot = turn(yaw, o[0], o[2])
+    for name in ("north", "south", "east", "west", "up", "down"):
+        ref = front if name == "north" else top if name in ("up", "down") else side
+        w = sx if name in ("north", "south", "up", "down") else sz
+        h = sz if name in ("up", "down") else sy
+        uv = (0, 0, min(16, w * 16), min(16, h * 16))
+        S.face([rot(c) for c in Z.corners(name, lo, hi)], variant(S, ref, tint, alpha), uv, 0, 1.0 if glow else Z.SHADE[name])
 
-def grove(s, t):
-    e = lambda a, b: ease(t, a, b); c = centre()
-    if t < 30:
-        for i in range(4):
-            for _ in range(s.count(1 + 2 * e(0, 20) - 1.5 * e(20, 30))): s.add("dirt", s.jit(foot(i), 1) + (0, .1, 0), (0, .06, 0))
-    if 16 <= t < 64:
-        for i in range(4):
-            tip = lerp(foot(i), [c[0], CORE[1] + .05, c[2]], e(16, 60))
-            for _ in range(s.count(2.5)): s.add("dirt", s.jit(tip, .3) + (0, .05, 0), (0, .04, 0))
-            for _ in range(s.count(1.5)): s.add("moss", s.jit(lerp(foot(i), tip, s.r()), .15) + (0, .05, 0))
-    if 40 <= t < 76:
-        for _ in range(s.count(1 + 2 * e(40, 70))):
-            a, r = s.r() * math.tau, .5 + .5 * s.r()
-            s.add("moss" if s.r() < .5 else "soil", c + (math.cos(a) * r, .3, math.sin(a) * r), (0, .01, 0))
-    if 60 <= t < 76: along_beams(s, t, "earth_mote", .6)
-    if t == CHANGE:
-        for k in range(60):
-            a, sp = s.r() * math.tau, .1 + s.r() * .25
-            s.add("leaves" if k % 4 == 0 else "soil" if k % 2 == 0 else "dirt", c + (0, .6, 0), (math.cos(a) * sp, .35 + s.r() * .3, math.sin(a) * sp))
-        s.add("explosion", c + (0, .3, 0))
-        for k in range(48):
-            a = k * math.tau / 48
-            s.add("moss" if k % 3 == 0 else "dirt", c + (math.cos(a) * .8, .1, math.sin(a) * .8), (math.cos(a) * .32, .12, math.sin(a) * .32))
+def draw_plane(S, q):
+    _, ref, x, y, z, w, h, yaw, alpha, glow, tint = q
+    o = P16((x, y, z)); a = math.radians(yaw); r = np.array([math.cos(a), 0, math.sin(a)]) * w * 8
+    up = np.array([0, h * 16, 0]); A, B, C, D = o - r + up, o + r + up, o - r, o + r
+    tex = variant(S, ref, tint, alpha)
+    S.face((A, B, C), tex, (0, 0, 16, 16), 0, 1.0 if glow else .9)
+    S.face((B, A, D), tex, (0, 0, 16, 16), 0, 1.0 if glow else .9)
 
-def wraith(s, t):
-    e = lambda a, b: ease(t, a, b); c = centre()
-    if t < 70:
-        for i in range(4):
-            if s.r() < .15 + .35 * e(0, 30):
-                k = CORNERS[i]; lamp = CORE + (k[0] + .5, 1.45, k[1] + .5)
-                s.add("soul_flame", s.jit(lamp, .35), (0, .01, 0)); s.add("smoke", s.jit(lamp, .3), (0, .02, 0))
-    if 10 <= t < 76:
-        for i in range(4):
-            spin = t * (.05 + .18 * e(20, 72)) + i * math.pi / 2
-            r, y = 4.2 - 2.8 * e(20, 72), 3.4 - 1.8 * e(30, 72)
-            at = c + (math.cos(spin) * r, y, math.sin(spin) * r)
-            if t < 24: at = lerp(crystal(i, t), at, e(10, 24))
-            s.add("soul", at, (0, .005, 0))
-            if s.count(.5) > 0: s.add("soul_mist", s.jit(at, .3))
-    if 60 <= t < 76: along_beams(s, t, "soul_mist", .6)
-    if t == CHANGE:
-        s.add("shriek", jar() + (0, .3, 0))
-        for _ in range(24):
-            a = s.r() * math.tau; fr = c + (math.cos(a) * 1.6, 1.8, math.sin(a) * 1.6)
-            s.add("soul", fr, (jar() - fr) * .25)
-    if t > 82:
-        for _ in range(s.count(.5 * (1 - e(82, 100)))): s.add("soul", s.jit(jar(), .8), (0, .04, 0))
+def glows(p): return (p[0] == "cube" and p[12]) or (p[0] == "plane" and p[9])
+def faded(p): return (p[0] == "cube" and p[11] < .999) or (p[0] == "plane" and (p[8] < .999 or p[1].startswith("env:")))
 
-FX = {"thunder": thunder, "ember": ember, "frost": frost, "grove": grove, "wraith": wraith}
-BOWL_ITEM = (210, 170, 60)
+# vanilla stand-ins for the set blocks on the pillars (the game uses the modded blocks: aercloud, dragonforge brick, aurora
+# block, Twilight Forest root, the Wraith's block)
+SET_STAND_IN = {"thunder": "blue_ice", "ember": "red_nether_bricks", "frost": "packed_ice", "grove": "dark_oak_log", "wraith": "sculk"}
 
-# ---------------------------------------------------------------- the shrine at night, crystals lifted as in game
-def render_shrine(key, t, size=(760, 600), scale=3.6):
-    S = Z.Scene({"mb": S2.A + "/textures", "minecraft": V}, scale=scale, size=size, centre=(56, 40, 56), yaw=18, pitch=30)
+def render(key, fr, size=(760, 640), scale=3.2):
+    S = Z.Scene({"mb": S2.A + "/textures", "mysticalbees": MBTEX, "minecraft": V}, scale=scale, size=size, centre=(56, 66 if key == "thunder" else 50, 56), yaw=18, pitch=30)
+    stand_ins(S)
     def put(name, bx, by, bz, move=None):
         mv = Z.shift(bx * 16, by * 16, bz * 16); S.model(os.path.join(S2.MB, name + ".json"), S2.MB, move=mv if move is None else Z.chain(move, mv))
     for x in range(-2, 10):
@@ -212,89 +133,91 @@ def render_shrine(key, t, size=(760, 600), scale=3.6):
             if x in (-1, 7) or z in (-1, 7): put("step", x, 0, z)
     for x in range(7):
         for z in range(7): put("flagstone", x, 0, z)
-    active, b = 0 < t < LENGTH, tint(t)
+    b = fr["tint"]
     def blend(kind):
         ref = f"blend:{kind}"; a, z = S.tex(f"mb:block/{kind}_rest"), S.tex(f"mb:block/{kind}_{key}")
         S.cache[ref] = a * (1 - b) + z * b; return ref
     S.face(((0, 16.02, 0), (112, 16.02, 0), (0, 16.02, 112)), S.tex(blend("shrine_circle")), (0, 0, 16, 16), 0, 1.0)
     crystal_ref = blend("shrine_crystal")
     put("shrine_core", 3, 1, 3); put("shrine_core_jar", 3, 2, 3)
-    L = lift(t) * 16
+    L = fr["lift"] * 16
     for (x, z) in ((0, 0), (6, 0), (0, 6), (6, 6)):
-        put("shrine_pillar_bottom", x, 1, z); put("shrine_pillar_top", x, 2, z); put("set_block_stand_in", x, 3, z)
+        put("shrine_pillar_bottom", x, 1, z); put("shrine_pillar_top", x, 2, z); S.model(os.path.join(S2.MB, "set_block_stand_in.json"), S2.MB, move=Z.shift(x * 16, 48, z * 16),
+                textures={"minecraft:block/blue_ice": "minecraft:block/" + SET_STAND_IN[key]})
         S.model(os.path.join(S2.MB, "shrine_crystal_rest.json"), S2.MB, move=Z.chain(Z.shift(0, L, 0), Z.shift(x * 16, 64, z * 16)),
                 textures={"mb:block/shrine_crystal_rest": crystal_ref})
     for (x, z) in ((3, 0), (3, 6), (0, 3), (6, 3)): put("shrine_bowl", x, 1, z)
-    img = S.img.copy()
-    mask = np.zeros(img.shape[:2], bool)                    # night: everything but what glows is dimmed
-    for ref in ["mb:block/shrine_honey_glass", "blend:shrine_crystal", "blend:shrine_circle"]:
-        for col in np.unique(S.tex(ref)[..., :3].reshape(-1, 3), axis=0):
-            if col.sum() < 60: continue
-            for sh in (1.0, .8, .6, .5): mask |= np.all(np.abs(img[..., :3] - col * sh) < 2.5, axis=-1)
-    dim = (img[..., 3] > 0) & ~mask; img[..., :3][dim] *= 0.28 + 0.12 * glow(t)
-    S.img = img
+    prims = fr["prims"]
+    solid = [p for p in prims if p[0] != "bolt" and not glows(p) and not faded(p)]
+    for p in solid: (draw_cube if p[0] == "cube" else draw_plane)(S, p)
+    if fr["dark"] > 0:                                    # the storm's sky or the dying light: all but what glows goes dim
+        img = S.img; mask = np.zeros(img.shape[:2], bool)
+        for ref in ["mb:block/shrine_honey_glass", "blend:shrine_crystal", "blend:shrine_circle"]:
+            for col in np.unique(S.tex(ref)[..., :3].reshape(-1, 3), axis=0):
+                if col.sum() < 60: continue
+                for sh in (1.0, .8, .6, .5): mask |= np.all(np.abs(img[..., :3] - col * sh) < 2.5, axis=-1)
+        dim = (img[..., 3] > 0) & ~mask; img[..., :3][dim] *= 1 - 0.8 * fr["dark"]
+    for p in [p for p in prims if p[0] != "bolt" and glows(p) and not faded(p)]: (draw_cube if p[0] == "cube" else draw_plane)(S, p)
+    for p in [p for p in prims if p[0] != "bolt" and faded(p)]: (draw_cube if p[0] == "cube" else draw_plane)(S, p)
     return S
 
-def draw_frame(key, t, sim, size=(760, 600)):
-    S = render_shrine(key, t, size)
-    im = S.image((18, 20, 30)).convert("RGBA")
+def draw_frame(key, fr, sim, size=(760, 640)):
+    t = fr["t"]; S = render(key, fr, size)
+    sky = np.array([150, 182, 220]) * (1 - 0.85 * fr["dark"])
+    im = S.image(tuple(int(c) for c in sky)).convert("RGBA")
     over = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(over)
-    P = lambda b: S.proj(np.asarray(b, float) * 16)
-    g, col = glow(t), COLOURS[key]
-    for i in range(4):                                       # crystal halos
-        x, y, _ = P(crystal(i, t)); r = 10 + 18 * g
-        hc = tuple(int(a * (1 - tint(t)) + z * tint(t)) for a, z in zip((248, 216, 120), col))
+    P = lambda p: S.proj(P16(p))
+    g, col = fr["glow"], COLOURS[key]
+    crystals = [(c[0] + .5, 3.55 + fr["lift"], c[1] + .5) for c in CORNERS]
+    jar = (0.5, 1.35, 0.5)
+    for c in crystals:                                    # crystal halos
+        x, y, _ = P(c); r = 10 + 18 * g
+        hc = tuple(int(a * (1 - fr["tint"]) + z * fr["tint"]) for a, z in zip((248, 216, 120), col))
         d.ellipse([x - r, y - r, x + r, y + r], fill=hc + (int(40 + 90 * g),))
-    if ANT <= t < PEAK:                                      # beams
-        a = g * (.35 + .65 * ease(t, BUILD, STREAM))
-        for i in range(4):
-            x0, y0, _ = P(crystal(i, t)); x1, y1, _ = P(jar())
+    if 30 <= t < 130:                                     # the beams from the crystals to the jar
+        a = g * (.35 + .65 * min(1, max(0, (t - 100) / 22)))
+        for c in crystals:
+            x0, y0, _ = P(c); x1, y1, _ = P(jar)
             d.line([x0, y0, x1, y1], fill=col + (int(255 * a),), width=max(1, int(2 + 3 * g)))
-    if 0 < t < STREAM:                                       # the bowls' ingredients drifting to the jar
+    if 0 < t < 122:                                       # the bowls' ingredients drifting to the jar
         for (sx, sz) in SIDES:
-            b = CORE + (sx + .5, .95, sz + .5); dd = drift(t)
-            at = lerp(b, jar(), dd) + (0, drift_h(t) if t > ANT else 0, 0)
-            x, y, _ = P(at); r = 5 * (1 - .6 * ease(t, BUILD + 8, STREAM))
+            b = np.array((sx + .5, .95, sz + .5)); dd = fr["drift"]
+            at = b + (np.array(jar) - b) * dd + (0, fr["driftH"] if t > 30 else 0, 0)
+            x, y, _ = P(at); r = 5 * (1 - .6 * min(1, max(0, (t - 108) / 14)))
             d.rectangle([x - r, y - r, x + r, y + r], fill=BOWL_ITEM + (255,))
-    for kind, pos, vel, age in sim.p:                        # particles
-        life, c, sz, *_ = KINDS[kind]; x, y, _ = P(pos); fade = 1 - age / life
+    for p in fr["prims"]:                                 # lightning: a white core inside a coloured edge
+        if p[0] != "bolt": continue
+        pts = [P(p[1][k:k + 3])[:2] for k in range(0, len(p[1]), 3)]; a = int(255 * p[4]); w = max(2, int(p[2] * 16 * 3.2 / 2))
+        c = ((p[3] >> 16) & 255, (p[3] >> 8) & 255, p[3] & 255)
+        d.line(pts, fill=c + (int(a * .55),), width=w * 3, joint="curve"); d.line(pts, fill=(255, 255, 255, a), width=max(1, w), joint="curve")
+    for kind, pos, vel, age in sim.p:                     # particles
+        life, c, sz, *_ = kind_of(kind); x, y, _ = P(pos); fade = 1 - age / life
         if kind == "shriek":
-            r = 6 + age * 4; d.ellipse([x - r, y - r * .5, x + r, y + r * .5], outline=c + (int(220 * fade),), width=2); continue
+            r = 8 + age * 6; d.ellipse([x - r, y - r * .5, x + r, y + r * .5], outline=c + (int(220 * fade),), width=3); continue
         r = max(1, sz * (1 - .4 * age / life))
         d.rectangle([x - r, y - r, x + r, y + r], fill=c + (int(255 * min(1, fade * 1.6)),))
     im.alpha_composite(over)
-    ImageDraw.Draw(im).text((10, 8), f"{key.title()} ritual   tick {t:3d}   " + beat(t), fill=(235, 235, 235, 255))
+    if fr["flash"] > 0: im.alpha_composite(Image.new("RGBA", im.size, (255, 255, 255, int(215 * fr["flash"]))))
+    sh = fr["shake"]
+    if sh > 0:                                            # the screen shake, seeded per tick as the game's is
+        rng = random.Random(t * 7919); dx, dy = (rng.random() - .5) * 14 * sh, (rng.random() - .5) * 10 * sh
+        im = Image.fromarray(np.roll(np.roll(np.asarray(im), int(round(dy)), 0), int(round(dx)), 1))
+    ImageDraw.Draw(im).text((10, 8), f"{key.title()} ritual   tick {t:3d}   {beat(t)}" + ("   (the cage changes)" if t == CHANGE else ""), fill=(235, 235, 235, 255))
     return im
-
-def beat(t):
-    return ("anticipation" if t < ANT else "build-up" if t < BUILD else "ingredients stream in" if t < STREAM
-            else "peak" if t < PEAK else "settle" if t <= LENGTH else "rest")
-
-def curves_chart(path):
-    W, H = 900, 360; im = Image.new("RGB", (W, H), (250, 248, 244)); d = ImageDraw.Draw(im)
-    x0, y0, x1, y1 = 50, 20, W - 20, H - 40
-    for k, tick in enumerate((0, ANT, BUILD, STREAM, PEAK, LENGTH)):
-        x = x0 + (x1 - x0) * tick / LENGTH; d.line([x, y0, x, y1], fill=(210, 205, 196)); d.text((x - 8, y1 + 6), str(tick), fill=(80, 80, 80))
-    for name, f, c, sc in (("crystal lift (blocks x2)", lift, (60, 110, 200), 2), ("glow", glow, (220, 140, 30), 1), ("ingredient drift", drift, (60, 150, 80), 1)):
-        pts = [(x0 + (x1 - x0) * t / LENGTH, y1 - (y1 - y0) * (0.1 + 0.85 * f(t) * sc / 1.0)) for t in np.arange(0, LENGTH + .5, .5)]
-        d.line(pts, fill=c, width=2); d.text((pts[len(pts) // 3][0] + 4, pts[len(pts) // 3][1] - 14), name, fill=c)
-    d.text((x0, 2), "Shared curves, sampled every half tick (ShrineRules): eased, no jumps; the crystals dip first, rise, peak at 80, settle", fill=(40, 40, 40))
-    im.save(path)
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    curves_chart(os.path.join(OUT, "curves.png"))
-    for key in FX:
-        sim = Sim(key); frames, sheet = [], []
-        for t in range(0, LENGTH + 11):
-            if t <= LENGTH: FX[key](sim, t)
+    for key in (ONLY or list(COLOURS)):
+        frs, sim, frames, sheet = frames_of(key), Sim(), [], []
+        for fr in frs:
+            for e in fr["emits"]: sim.add(e)
             sim.step()
-            if t % 2 == 0:
-                fr = draw_frame(key, t, sim)
-                frames.append(fr.convert("RGB").resize((570, 450), Image.LANCZOS))
-                if t % 10 == 0: sheet.append(fr)
+            if fr["t"] % 2 == 0:
+                im = draw_frame(key, fr, sim)
+                frames.append(im.convert("RGB").resize((570, 480), Image.LANCZOS))
+                if fr["t"] % 10 == 0: sheet.append(im)
         frames[0].save(os.path.join(OUT, f"{key}.gif"), save_all=True, append_images=frames[1:], duration=100, loop=0)
-        cols = 4; w, h = 380, 300
+        cols = 4; w, h = 380, 320
         cs = Image.new("RGB", (cols * w, math.ceil(len(sheet) / cols) * h), (18, 20, 30))
         for i, fr in enumerate(sheet): cs.paste(fr.convert("RGB").resize((w, h), Image.LANCZOS), ((i % cols) * w, (i // cols) * h))
-        cs.save(os.path.join(OUT, f"{key}_sheet.png")); print(key, "ok")
+        cs.save(os.path.join(OUT, f"{key}_sheet.png")); print(key, "ok", flush=True)
