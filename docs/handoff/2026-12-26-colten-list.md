@@ -225,3 +225,20 @@ a slide-in rank-up tab and a badge on the inventory tab.
   nothing is seen in game. The eye quests follow the current boss route in `boss_route_pages_and_loot.js`; if the new
   story changes which boss carries which eye, rebuild j4.
 - Not installed: goes in with everything else at the end.
+
+## 27 Dec, night: the Adventure Book redone (Main)
+- Owner: keep the book's look; group it like the questbook; remove the old story pages now; a button on entries
+  that opens that mod's own guide even if the player doesn't have it; a star in place of the old crown on the item.
+- `tools/fairy_book.py`: five chapters (The Pack, First Days, Into the Nether, Legends of the Deep, The End and
+  Beyond), entries ordered by `ORDER`; Apollo's Notes, the Chronicle and the Map of Elderwyn removed; the five old
+  Industry entries replaced by one "The Workshop" entry with the Artificer's Journal button. 123 entries, 35 guide
+  buttons, `book_check2.py` clean.
+- `books-lib/Guides.java` + page type `aof_guide` (button) in `BookScreen`; synced to all three mods. Kinds:
+  Patchouli (ours open in our screen), Tinkers' Mantle books, Create's Ponder index, Ice and Fire's Bestiary (all
+  pages), Alex's Mobs dictionary, Alex's Caves book, Book of Dragons, and our Book of Creatures (new serverbound
+  request in `BookNetwork`, channel version 2). Hexerei (a block) and Tide keep a recipe page.
+- Old story machinery removed: page delivery in the boss script (now `story/boss_route_and_loot.js`, eyes, Crown
+  pieces and loot sharing kept), the first-night page, `kubejs:fairytale/*` advancements, the page fanfare and its
+  sound, Bramble's story-letter hand-off, `fairy_lore.PAGES/CHRONICLE`, the Elderwyn map art and screen code. The
+  King's Crown stays until the new story replaces it.
+- Not seen in game: every guide button needs clicking once on the PC (they're reflection calls).

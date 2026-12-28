@@ -1,7 +1,7 @@
 {
 	"name": "Farmer's Delight",
 	"icon": "farmersdelight:cooking_pot",
-	"category": "patchouli:food",
+	"category": "patchouli:first_days",
 	"sortnum": 0,
 	"read_by_default": true,
 	"pages": [

@@ -1,8 +1,8 @@
 {
 	"name": "Nightmare",
 	"icon": "bookofdragons:monstrous_nightmare_egg",
-	"category": "patchouli:creatures",
-	"sortnum": 112,
+	"category": "patchouli:legends",
+	"sortnum": 512,
 	"read_by_default": true,
 	"pages": [
 		{

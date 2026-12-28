@@ -1,8 +1,8 @@
 {
 	"name": "Create",
 	"icon": "create:cogwheel",
-	"category": "patchouli:crafting",
-	"sortnum": 2,
+	"category": "patchouli:first_days",
+	"sortnum": 7,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -40,6 +40,16 @@
 			"recipe": "create:crafting/kinetics/encased_fan",
 			"recipe2": "create:crafting/kinetics/empty_blaze_burner",
 			"anchor": "crafting_kinetics_encased_fan"
+		},
+		{
+			"type": "patchouli:aof_guide",
+			"kind": "ponder",
+			"id": "",
+			"name": "Create's Ponder scenes",
+			"item": "create:wrench",
+			"title": "Further Reading",
+			"text": "Create's Ponder scenes has everything on this, in full. You don't need the book itself to open it here.",
+			"anchor": "wrench"
 		}
 	],
 	"extra_recipe_mappings": {

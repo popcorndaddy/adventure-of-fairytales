@@ -1,8 +1,8 @@
 {
 	"name": "Other Bosses",
 	"icon": "twilightforest:lich_tower_miniature_structure",
-	"category": "patchouli:bosses",
-	"sortnum": 6,
+	"category": "patchouli:legends",
+	"sortnum": 29,
 	"read_by_default": true,
 	"pages": [
 		{

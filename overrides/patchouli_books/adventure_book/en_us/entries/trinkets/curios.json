@@ -1,8 +1,8 @@
 {
 	"name": "Worn Items",
 	"icon": "minecraft:totem_of_undying",
-	"category": "patchouli:gear",
-	"sortnum": 100,
+	"category": "patchouli:nether",
+	"sortnum": 11,
 	"read_by_default": true,
 	"pages": [
 		{

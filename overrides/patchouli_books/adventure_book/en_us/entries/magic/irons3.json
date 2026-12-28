@@ -1,8 +1,8 @@
 {
 	"name": "Magic Add-ons",
 	"icon": "irons_spellbooks:blank_rune",
-	"category": "patchouli:magic",
-	"sortnum": 2,
+	"category": "patchouli:nether",
+	"sortnum": 3,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -14,11 +14,13 @@
 			"text": "Scrolls are most common in wizard towers and the Catacombs."
 		},
 		{
-			"type": "patchouli:crafting",
-			"recipe": "irons_spellbooks:patchouli_book",
+			"type": "patchouli:aof_guide",
+			"kind": "patchouli",
+			"id": "irons_spellbooks:iss_guide_book",
+			"name": "the Iron's Spells guide",
+			"item": "irons_spellbooks:iron_spell_book",
 			"title": "Further Reading",
-			"text": "The $(l)Iron's Spells Guide$() goes deeper.",
-			"anchor": "patchouli_book"
+			"text": "The Iron's Spells guide has everything on this, in full. You don't need the book itself to open it here."
 		}
 	]
 }

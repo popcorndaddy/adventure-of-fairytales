@@ -1,8 +1,8 @@
 {
 	"name": "Chaos Bosses",
 	"icon": "born_in_chaos_v1:bonescaller_staff",
-	"category": "patchouli:bosses",
-	"sortnum": 4,
+	"category": "patchouli:legends",
+	"sortnum": 25,
 	"read_by_default": true,
 	"pages": [
 		{

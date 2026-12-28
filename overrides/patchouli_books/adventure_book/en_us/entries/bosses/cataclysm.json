@@ -1,8 +1,8 @@
 {
 	"name": "Cataclysm",
 	"icon": "cataclysm:ignitium_ingot",
-	"category": "patchouli:bosses",
-	"sortnum": 0,
+	"category": "patchouli:legends",
+	"sortnum": 19,
 	"read_by_default": true,
 	"pages": [
 		{

@@ -414,79 +414,36 @@ public class BookScreen extends Screen {
         }
     }
 
-    // ---------------------------------------------------------------- a map across both pages (the Map of Elderwyn)
+    // ---------------------------------------------------------------- other mods' guides
 
     /**
-     * A picture across the whole spread that fills in as the reader beats bosses. The page names one texture: the
-     * map as it starts at the top left, and below it each place painted in and each red stretch of road, drawn over
-     * the map once their advancement is done. Pointing at a place names its boss; clicking it opens that boss's page.
+     * A button that opens another mod's own guide (Guides.open), whether or not the reader has its item.
+     * Page: {"type": "aof_guide", "kind": ..., "id": ..., "name": "Materials and You", "item": "tconstruct:..."}.
      */
-    private final class MapPage implements Elem {
-        record Piece(int x, int y, int u, int v, int w, int h, String adv) {}
-        record Spot(Piece art, int[] hit, String name, int number, String entry) {}
-        final ResourceLocation tex;
-        final int texW, texH, atX, atY, w, h;
-        final List<Piece> roads = new ArrayList<>();
-        final List<Spot> places = new ArrayList<>();
-
-        MapPage(JsonObject p) {
-            tex = ResourceLocation.tryParse(BookModel.str(p, "texture", ""));
-            JsonArray ts = p.getAsJsonArray("texture_size"), at = p.getAsJsonArray("at"), size = p.getAsJsonArray("size");
-            texW = ts.get(0).getAsInt(); texH = ts.get(1).getAsInt();
-            atX = at.get(0).getAsInt(); atY = at.get(1).getAsInt();
-            w = size.get(0).getAsInt(); h = size.get(1).getAsInt();
-            for (JsonElement el : p.getAsJsonArray("roads")) roads.add(piece(el.getAsJsonObject()));
-            for (JsonElement el : p.getAsJsonArray("places")) {
-                JsonObject o = el.getAsJsonObject();
-                JsonArray hit = o.getAsJsonArray("hit");
-                places.add(new Spot(piece(o), new int[]{hit.get(0).getAsInt(), hit.get(1).getAsInt(), hit.get(2).getAsInt(), hit.get(3).getAsInt()},
-                        BookModel.str(o, "name", ""), intOf(o, "number", 0), BookModel.str(o, "entry", "")));
-            }
+    private final class GuideButton implements Elem {
+        final String kind, id, name;
+        final List<ItemStack> icon;
+        boolean failed;
+        GuideButton(String kind, String id, String name, List<ItemStack> icon) {
+            this.kind = kind; this.id = id; this.name = name; this.icon = icon;
         }
-
-        private Piece piece(JsonObject o) {
-            return new Piece(intOf(o, "x", 0), intOf(o, "y", 0), intOf(o, "u", 0), intOf(o, "v", 0), intOf(o, "w", 0), intOf(o, "h", 0),
-                    BookModel.str(o, "advancement", ""));
-        }
-
-        public int h() { return BOX_H; }
-
-        private int[] hitRect(Spot s) {
-            return new int[]{bx + atX + s.hit()[0] - 1, by + atY + s.hit()[1] - 1, s.hit()[2] + 2, s.hit()[3] + 2};
-        }
-
+        public int h() { return 32; }
+        private int[] rect(int x, int y) { return new int[]{x + 4, y + 2, W - 8, 26}; }
         public void draw(GuiGraphics g, int x, int y, int mx, int my) {
-            if (tex == null) return;
-            int ox = bx + atX, oy = by + atY;
-            RenderSystem.enableBlend();
-            g.blit(tex, ox, oy, 0f, 0f, w, h, texW, texH);
-            for (Piece r : roads) if (Hooks.done(r.adv())) blitPiece(g, r, ox, oy);
-            for (Spot s : places) if (Hooks.done(s.art().adv())) blitPiece(g, s.art(), ox, oy);
-            for (Spot s : places) {
-                int[] r = hitRect(s);
-                if (!in(mx, my, r)) continue;
-                boolean beaten = Hooks.done(s.art().adv());
-                List<String> lines = new ArrayList<>(List.of(s.name(),
-                        "Story boss " + s.number() + " of " + places.size() + ", " + (beaten ? "beaten" : "not beaten yet")));
-                BookModel.Entry e = book.entries.get(book.full(s.entry()));
-                if (e != null && visible(e)) lines.add("Click to open its page");
-                int tw = 0;
-                for (String l : lines) tw = Math.max(tw, font.width(read(l)));
-                int tx = r[0] + r[2] + 3;
-                if (tx + tw + 8 > bx + th.sprite("book")[2]) tx = r[0] - tw - 11;     // keep it over the book
-                tooltip(tx, r[1] - 2, lines);
-                break;
-            }
+            int[] r = rect(x, y);
+            boolean hot = in(mx, my, r);
+            g.fill(r[0], r[1], r[0] + r[2], r[1] + r[3], th.p2);
+            g.fill(r[0] + 1, r[1] + 1, r[0] + r[2] - 1, r[1] + r[3] - 1, hot ? th.p1 : th.p0);
+            if (!icon.isEmpty()) item(g, Stacks.current(icon), r[0] + 5, r[1] + 5, -1, -1, 1f);
+            int tx = r[0] + (icon.isEmpty() ? 6 : 26);
+            g.drawString(font, read(failed ? "Not available" : "Open " + name), tx, r[1] + 5, hot ? th.i1 : th.i0, false);
+            g.drawString(font, read(failed ? "That mod's guide couldn't be opened" : "Its own guide, in full"), tx, r[1] + 15, th.i2, false);
         }
-
-        private void blitPiece(GuiGraphics g, Piece p, int ox, int oy) {
-            g.blit(tex, ox + p.x(), oy + p.y(), (float) p.u(), (float) p.v(), p.w(), p.h(), texW, texH);
-        }
-
         public boolean click(double mx, double my, int x, int y, int button) {
-            if (button != 0) return false;
-            for (Spot s : places) if (in(mx, my, hitRect(s))) return follow(s.entry());
-            return false;
+            if (button != 0 || !in(mx, my, rect(x, y))) return false;
+            clickSound();
+            failed = !Guides.open(kind, id);
+            return true;
         }
     }
 
@@ -589,7 +546,6 @@ public class BookScreen extends Screen {
         String type = BookModel.str(p, "type", "patchouli:text");
         if (!type.contains(":")) type = "patchouli:" + type;
         if (p.has("advancement") && !Hooks.done(p.get("advancement").getAsString())) return;
-        if (p.has("places") && p.has("roads") && p.has("texture")) { out.add(new MapPage(p)); return; }
         if (p.has("anchor")) out.add(new AnchorMark(p.get("anchor").getAsString()));
         String title = BookModel.str(p, "title", null);
         String text = BookModel.str(p, "text", null);
@@ -635,6 +591,11 @@ public class BookScreen extends Screen {
             case "patchouli:image" -> { /* pictures drawn for Patchouli's page size; the caption still shows */ }
             case "patchouli:header" -> { if (title != null) out.add(new Header(title)); }
             case "patchouli:empty", "patchouli:link", "patchouli:relations", "patchouli:quest" -> { }
+            case "patchouli:aof_guide" -> {
+                if (title != null && !title.isEmpty()) out.add(new Title(title));
+                out.add(new GuideButton(BookModel.str(p, "kind", ""), BookModel.str(p, "id", ""), BookModel.str(p, "name", "its guide"),
+                        Stacks.list(itemString(p.get("item")))));
+            }
             default -> {
                 JsonObject tpl = book.templates.get(type);
                 if (tpl == null) tpl = book.templates.get(book.namespace + ":" + type.substring(type.indexOf(':') + 1));
@@ -754,16 +715,6 @@ public class BookScreen extends Screen {
             }
             if (el instanceof AnchorMark a) {
                 anchorBox.put(a.name(), boxes.size() - 1 + (y > BOX_H - 30 ? 1 : 0));
-                continue;
-            }
-            if (el instanceof MapPage) {
-                if (!cur.isEmpty()) { cur = new ArrayList<>(); boxes.add(cur); }
-                if ((boxes.size() - 1) % 2 == 1) { cur = new ArrayList<>(); boxes.add(cur); }   // start on a left page
-                cur.add(el);
-                boxes.add(new ArrayList<>());                                                  // the right page is the map's too
-                cur = new ArrayList<>();
-                boxes.add(cur);
-                y = 0;
                 continue;
             }
             if (el instanceof Gap && cur.isEmpty()) continue;

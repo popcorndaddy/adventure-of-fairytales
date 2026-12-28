@@ -1,8 +1,8 @@
 {
 	"name": "Speed Stinger",
 	"icon": "bookofdragons:speed_stinger_scales",
-	"category": "patchouli:creatures",
-	"sortnum": 117,
+	"category": "patchouli:legends",
+	"sortnum": 517,
 	"read_by_default": true,
 	"pages": [
 		{

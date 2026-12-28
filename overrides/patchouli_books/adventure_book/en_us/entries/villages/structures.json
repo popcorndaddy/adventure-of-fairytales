@@ -1,8 +1,8 @@
 {
 	"name": "Structures",
 	"icon": "explorerscompass:explorerscompass",
-	"category": "patchouli:villages",
-	"sortnum": 4,
+	"category": "patchouli:pack",
+	"sortnum": 17,
 	"read_by_default": true,
 	"pages": [
 		{

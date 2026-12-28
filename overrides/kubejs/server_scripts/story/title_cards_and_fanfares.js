@@ -1,27 +1,9 @@
-// Title cards, little tunes and sparkles for the big moments:
+// Sparkles and messages for the big moments:
 //   global.fairytaleWelcome(player)          - first time in the world
-//   global.fairytalePage(player, pageTitle)  - a torn page returns to the Adventure Book
 // Sounds and particles are played at the player (not at the world origin).
-
-// note block pitch for a semitone step (0 = F#3 ... 24 = F#5)
-const FT_NOTE = n => Math.pow(2, (n - 12) / 12).toFixed(3)
 
 function ftAt(player, cmd) {
   player.server.runCommandSilent(`execute as ${player.username} at @s run ${cmd}`)
-}
-function ftSound(player, sound, volume, pitch) {
-  ftAt(player, `playsound ${sound} master @s ~ ~ ~ ${volume} ${pitch} 1`)
-}
-// tune: [[delayTicks, sound, volume, pitch], ...]
-function ftTune(player, tune) {
-  let server = player.server
-  let name = player.username
-  tune.forEach(n => {
-    server.scheduleInTicks(n[0], () => {
-      let p = server.getPlayer(name)
-      if (p) ftSound(p, n[1], n[2], n[3])
-    })
-  })
 }
 function ftLater(player, ticks, fn) {
   let server = player.server
@@ -58,25 +40,5 @@ global.fairytaleWelcome = player => {
     ftAt(p, 'particle minecraft:end_rod ~ ~1.2 ~ 0.9 0.9 0.9 0.04 30 force @s')
   })
   ftLater(player, 150, p => ftActionbar(p, [{ text: 'Your ', color: 'gray' }, { text: 'Adventure Book', color: '#C062F0' },
-    { text: ' is in your inventory. Start with the first page.', color: 'gray' }]))
-}
-
-// ---- a recovered page: the pack's own "Secret Found" sound (1.5 s). The title fades in with it
-// (fully in at its peak, 0.4 s), holds while it rings, and fades out with its tail.
-// The page's name goes in the subtitle, which has twice the room of the title.
-const FT_PAGE_TUNE = [[0, 'kubejs:letter_secret_found', 1.0, 1.0]]
-global.fairytalePage = (player, pageTitle) => {
-  ftTune(player, FT_PAGE_TUNE)
-  ftTitle(player, 8, 20, 28,
-    { text: 'Page Recovered', color: '#F2D58A', bold: true },
-    [{ text: '✦ ', color: '#9B5FD0' }, { text: pageTitle, color: '#E9DDF7' }, { text: ' ✦', color: '#9B5FD0' }])
-  ftAt(player, 'particle minecraft:enchant ~ ~1.2 ~ 1.5 1.2 1.5 1.5 160 force @s')
-  ftLater(player, 8, p => {
-    ftAt(p, 'particle minecraft:end_rod ~ ~1.4 ~ 0.6 0.8 0.6 0.04 30 force @s')
-    ftAt(p, 'particle minecraft:wax_on ~ ~1.4 ~ 0.8 0.6 0.8 1 20 force @s')
-    ftAt(p, 'particle minecraft:soul_fire_flame ~ ~0.2 ~ 0.9 0.1 0.9 0.01 25 force @s')
-  })
-  ftLater(player, 40, p => ftActionbar(p, { text: 'A torn page has returned to your Adventure Book', color: '#D9C9F0', italic: true }))
-  ftLater(player, 110, p => ftActionbar(p, [{ text: 'Open your ', color: 'gray' }, { text: 'Adventure Book', color: '#C062F0' },
-    { text: ': the new page is marked in Apollo\'s Notes.', color: 'gray' }]))
+    { text: ' is in your inventory: how everything in the pack works.', color: 'gray' }]))
 }

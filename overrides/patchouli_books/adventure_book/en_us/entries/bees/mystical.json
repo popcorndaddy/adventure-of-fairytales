@@ -1,8 +1,8 @@
 {
 	"name": "Bees on the Crops",
 	"icon": "mysticalbees:bloom_pollen",
-	"category": "patchouli:bees",
-	"sortnum": 2,
+	"category": "patchouli:nether",
+	"sortnum": 16,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -25,10 +25,13 @@
 			"anchor": "bloom_pollen"
 		},
 		{
-			"type": "patchouli:crafting",
-			"recipe": "mysticalbees:field_guide",
+			"type": "patchouli:aof_guide",
+			"kind": "patchouli",
+			"id": "mysticalbees:field_guide",
+			"name": "the Mystical Bees Field Guide",
+			"item": "mysticalbees:field_guide",
 			"title": "Further Reading",
-			"text": "The $(l)Mystical Bees Field Guide$() goes deeper.",
+			"text": "The Mystical Bees Field Guide has everything on this, in full. You don't need the book itself to open it here.",
 			"anchor": "field_guide"
 		}
 	],

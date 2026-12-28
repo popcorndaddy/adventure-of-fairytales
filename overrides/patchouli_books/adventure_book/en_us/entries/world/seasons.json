@@ -1,8 +1,8 @@
 {
 	"name": "Seasons",
 	"icon": "sereneseasons:calendar",
-	"category": "patchouli:world",
-	"sortnum": 1,
+	"category": "patchouli:pack",
+	"sortnum": 3,
 	"read_by_default": true,
 	"pages": [
 		{

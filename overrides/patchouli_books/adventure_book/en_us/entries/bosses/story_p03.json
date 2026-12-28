@@ -1,8 +1,8 @@
 {
 	"name": "Umvuthi",
 	"icon": "endrem:rogue_eye",
-	"category": "patchouli:bosses",
-	"sortnum": -47,
+	"category": "patchouli:end",
+	"sortnum": 5,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -13,7 +13,7 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Story boss 3 of 17.$(br2)$(l)Where$(): the Sunbird sits on a throne in the savanna.$(br2)$(l)Reward$(): everyone who fought it gets their own Rogue Eye. Everyone nearby gets its page of Apollo's Notes."
+			"text": "$(l)Where$(): the Sunbird sits on a throne in the savanna.$(br2)$(l)Reward$(): everyone who fought it gets their own Rogue Eye."
 		},
 		{
 			"type": "patchouli:spotlight",

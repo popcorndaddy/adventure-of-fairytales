@@ -1,8 +1,8 @@
 {
 	"name": "Skill Trees",
 	"icon": "irons_spellbooks:arcane_essence",
-	"category": "patchouli:world",
-	"sortnum": 3,
+	"category": "patchouli:pack",
+	"sortnum": 5,
 	"read_by_default": true,
 	"pages": [
 		{

@@ -1,8 +1,8 @@
 {
 	"name": "Create: Brass",
 	"icon": "create:brass_ingot",
-	"category": "patchouli:crafting",
-	"sortnum": 3,
+	"category": "patchouli:nether",
+	"sortnum": 0,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -31,6 +31,15 @@
 			"recipe": "create:crafting/kinetics/belt_connector",
 			"recipe2": "create:crafting/kinetics/depot",
 			"anchor": "crafting_kinetics_belt_connector"
+		},
+		{
+			"type": "patchouli:aof_guide",
+			"kind": "ponder",
+			"id": "",
+			"name": "Create's Ponder scenes",
+			"item": "create:wrench",
+			"title": "Further Reading",
+			"text": "Create's Ponder scenes has everything on this, in full. You don't need the book itself to open it here."
 		}
 	],
 	"extra_recipe_mappings": {

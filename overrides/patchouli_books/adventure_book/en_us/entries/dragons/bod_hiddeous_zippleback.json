@@ -1,8 +1,8 @@
 {
 	"name": "Hideous Zippleback",
 	"icon": "bookofdragons:hiddeous_zippleback_egg",
-	"category": "patchouli:creatures",
-	"sortnum": 113,
+	"category": "patchouli:legends",
+	"sortnum": 513,
 	"read_by_default": true,
 	"pages": [
 		{

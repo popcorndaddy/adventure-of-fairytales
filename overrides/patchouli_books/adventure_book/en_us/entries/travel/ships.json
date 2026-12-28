@@ -1,8 +1,8 @@
 {
 	"name": "Ships and Trains",
 	"icon": "smallships:oak_cog",
-	"category": "patchouli:travel",
-	"sortnum": 5,
+	"category": "patchouli:first_days",
+	"sortnum": 15,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -51,6 +51,15 @@
 			"text": "Fuel storage for Create trains.",
 			"link_recipe": true,
 			"anchor": "fuel_tank"
+		},
+		{
+			"type": "patchouli:aof_guide",
+			"kind": "ponder",
+			"id": "",
+			"name": "Create's Ponder scenes",
+			"item": "create:wrench",
+			"title": "Further Reading",
+			"text": "Create's Ponder scenes has everything on this, in full. You don't need the book itself to open it here."
 		}
 	],
 	"extra_recipe_mappings": {

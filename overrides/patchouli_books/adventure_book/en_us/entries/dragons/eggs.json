@@ -1,8 +1,8 @@
 {
 	"name": "Raising a Dragon",
 	"icon": "iceandfire:dragonegg_red",
-	"category": "patchouli:creatures",
-	"sortnum": 103,
+	"category": "patchouli:legends",
+	"sortnum": 9,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -26,11 +26,13 @@
 			"anchor": "dragon_meal"
 		},
 		{
-			"type": "patchouli:crafting",
-			"recipe": "iceandfire:bestiary",
+			"type": "patchouli:aof_guide",
+			"kind": "bestiary",
+			"id": "",
+			"name": "the Bestiary",
+			"item": "iceandfire:bestiary",
 			"title": "Further Reading",
-			"text": "The $(l)Bestiary$() goes deeper.",
-			"anchor": "bestiary"
+			"text": "The Bestiary has everything on this, in full. You don't need the book itself to open it here."
 		}
 	],
 	"extra_recipe_mappings": {

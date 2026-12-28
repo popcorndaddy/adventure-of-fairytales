@@ -71,34 +71,7 @@ OYYKKYYKKYEEO
 # ------------------------------------------------------------------ Adventure Book (Apollo's journal, oxblood leather)
 GOLD = {"O": (110, 62, 14), "S": (176, 112, 26), "F": (226, 168, 48), "H": (255, 226, 120)}
 
-# Apollo's Notes: a sealed letter (the chapter is his letters), cream paper with the flap folds and a red wax seal.
-LETTER = ("""
-.OOOOOOOOOOO.
-OWWWWWWWWWWPO
-OWLPPPPPPPLSO
-OPPLPPPPPLPSO
-OPPPLPPPLPPSO
-OPPPPDRDPPPSO
-OPPPDRHRDPPSO
-OPPPPDRDPPPSO
-OPPPPPPPPPPSO
-OSSSSSSSSSSSO
-.OOOOOOOOOOO.
-""", {"O": (122, 96, 62), "W": (252, 246, 226), "P": (236, 222, 190), "L": (190, 168, 128), "S": (204, 184, 146),
-      "R": (180, 44, 40), "D": (112, 24, 26), "H": (240, 120, 100)})
 
-CROWN = ("""
-.O....O....O.
-OHO..OHO..OHO
-OFO..OFO..OFO
-OFFO.OFO.OFFO
-OFFFOFFFOFFFO
-OHFFFFFFFFFSO
-OFRFFFGFFFRSO
-OFFFFFFFFFFSO
-OSSSSSSSSSSSO
-.OOOOOOOOOOO.
-""", {**GOLD, "R": (176, 42, 40), "G": (64, 150, 170)})
 
 SUN = ("""
 .....F.....
@@ -130,16 +103,6 @@ OSSSSSSSSSO
 """, {"O": (62, 36, 20), "S": (104, 62, 32), "L": (146, 92, 48), "H": (190, 132, 76), "B": (226, 184, 96),
       "D": (164, 118, 50)})
 
-FISH = ("""
-....OOOO...OO
-..OOHHFFO.OSO
-.OHFFFFFFOOSO
-OEFFFFFFFSSO.
-OFFFFFFFSSSO.
-.OOSSFFSSOOSO
-...OOSSSO.OSO
-.....OOO...OO
-""", {"O": (98, 44, 38), "S": (176, 84, 70), "F": (222, 124, 100), "H": (248, 190, 164), "E": (36, 22, 22)})
 
 # Tinkers and Create: a brass cogwheel with an andesite hub.
 COG = ("""
@@ -172,35 +135,7 @@ OFSSSSSSSSO
 OOOOOOOOOOO
 """, {"O": (70, 44, 22), "S": (112, 74, 38), "F": (158, 112, 62), "L": (196, 150, 92), "H": (214, 172, 110)})
 
-BELL = ("""
-....OOO....
-....O.O....
-...OOOOO...
-..OHHFFSO..
-..OHFFFSO..
-..OHFFFSO..
-.OHFFFFFSO.
-.OHFFFFFSO.
-OHFFFFFFFSO
-OOOOOOOOOOO
-....OKO....
-.....O.....
-""", {**GOLD, "K": (62, 36, 20)})
 
-SWORD = ("""
-.........OOO
-........OWWO
-.......OWWSO
-......OWWSO.
-.....OWWSO..
-.OO.OWWSO...
-.OGOWWSO....
-..OGGSO.....
-..OBOGO.....
-.OBO.OO.....
-OBO.........
-OO..........
-""", {"O": (60, 60, 64), "W": (236, 236, 236), "S": (160, 160, 166), "G": (226, 168, 48), "B": (122, 82, 44)})
 
 AMULET = ("""
 C.........C
@@ -283,10 +218,8 @@ OTGGLKLGGTO
 """, {"O": (10, 40, 34), "T": (24, 92, 74), "G": (58, 140, 74), "L": (140, 200, 70), "H": (214, 246, 160),
       "K": (12, 30, 12)})
 
-ADVENTURE = {   # 13 chapters (owner, Dec 13: merged so the tabs fit inside the cover with a gap)
-    "notes": LETTER, "chronicle": CROWN, "world": SUN, "travel": PACK, "food": FISH, "crafting": COG,
-    "bees": BEE, "villages": BELL, "gear": SWORD, "magic": POTION,
-    "creatures": DRAGON, "realms": PORTAL, "bosses": SKULL,
+ADVENTURE = {   # the questbook's chapters (owner, 27 Dec)
+    "pack": SUN, "first_days": PACK, "nether": POTION, "legends": DRAGON, "end": PORTAL,
 }
 
 # ------------------------------------------------------------------ Mystical Bees (slate leather, honey gilt, storm blue)

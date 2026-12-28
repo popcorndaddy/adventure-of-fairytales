@@ -1,8 +1,8 @@
 {
 	"name": "The Umbral Dragon",
 	"icon": "iceandfire:dragonscales_void",
-	"category": "patchouli:creatures",
-	"sortnum": 107,
+	"category": "patchouli:legends",
+	"sortnum": 13,
 	"read_by_default": true,
 	"pages": [
 		{

@@ -1,8 +1,8 @@
 {
 	"name": "Newer Features",
 	"icon": "minecraft:spyglass",
-	"category": "patchouli:world",
-	"sortnum": 6,
+	"category": "patchouli:pack",
+	"sortnum": 7,
 	"read_by_default": true,
 	"pages": [
 		{

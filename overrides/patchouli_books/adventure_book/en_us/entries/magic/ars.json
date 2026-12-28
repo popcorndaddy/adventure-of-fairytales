@@ -1,8 +1,8 @@
 {
 	"name": "Ars Nouveau",
 	"icon": "ars_nouveau:novice_spell_book",
-	"category": "patchouli:magic",
-	"sortnum": 4,
+	"category": "patchouli:nether",
+	"sortnum": 5,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -31,10 +31,13 @@
 			"anchor": "novice_spell_book"
 		},
 		{
-			"type": "patchouli:crafting",
-			"recipe": "ars_nouveau:worn_notebook",
+			"type": "patchouli:aof_guide",
+			"kind": "patchouli",
+			"id": "ars_nouveau:worn_notebook",
+			"name": "the Worn Notebook",
+			"item": "ars_nouveau:worn_notebook",
 			"title": "Further Reading",
-			"text": "The $(l)Worn Notebook$() goes deeper.",
+			"text": "The Worn Notebook has everything on this, in full. You don't need the book itself to open it here.",
 			"anchor": "worn_notebook"
 		}
 	],

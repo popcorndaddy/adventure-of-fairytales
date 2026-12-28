@@ -1,8 +1,8 @@
 {
 	"name": "Gronckle",
 	"icon": "bookofdragons:gronckle_egg",
-	"category": "patchouli:creatures",
-	"sortnum": 114,
+	"category": "patchouli:legends",
+	"sortnum": 514,
 	"read_by_default": true,
 	"pages": [
 		{

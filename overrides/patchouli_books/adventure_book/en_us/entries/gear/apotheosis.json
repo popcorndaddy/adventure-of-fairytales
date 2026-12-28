@@ -1,8 +1,8 @@
 {
 	"name": "Apotheosis",
 	"icon": "apotheosis:gem",
-	"category": "patchouli:gear",
-	"sortnum": 0,
+	"category": "patchouli:nether",
+	"sortnum": 10,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -35,10 +35,13 @@
 			"anchor": "augmenting_table"
 		},
 		{
-			"type": "patchouli:crafting",
-			"recipe": "apotheosis:book",
+			"type": "patchouli:aof_guide",
+			"kind": "patchouli",
+			"id": "apotheosis:apoth_chronicle",
+			"name": "the Chronicle of Shadows",
+			"item": "apotheosis:book",
 			"title": "Further Reading",
-			"text": "The $(l)Chronicle of Shadows$() goes deeper.",
+			"text": "The Chronicle of Shadows has everything on this, in full. You don't need the book itself to open it here.",
 			"anchor": "book"
 		}
 	],

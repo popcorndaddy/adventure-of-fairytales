@@ -1,8 +1,8 @@
 {
 	"name": "Bounties",
 	"icon": "minecraft:bell",
-	"category": "patchouli:villages",
-	"sortnum": 0,
+	"category": "patchouli:pack",
+	"sortnum": 13,
 	"read_by_default": true,
 	"pages": [
 		{

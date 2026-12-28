@@ -7,7 +7,7 @@ os.makedirs(ROOT + '/en_us/categories'); os.makedirs(ROOT + '/en_us/entries')
 
 json.dump({
     "name": "Adventure Book",
-    "landing_text": "How the mods in this pack work, and the route to the End.$(br2)$(l)Purple words$() lead somewhere. Hover an item for $(l)R$() and $(l)U$().",
+    "landing_text": "How the pack and its mods work, chapter by chapter in the same order as the questbook.$(br2)$(l)Purple words$() lead somewhere. Hover an item for $(l)R$() and $(l)U$(). Many entries end with a button that opens that mod's own guide.",
     "version": 2, "creative_tab": "minecraft:tools_and_utilities", "use_resource_pack": True,
     "show_progress": False, "use_blocky_font": True,
     "book_texture": "kubejs:textures/gui/adventure_book.png",
@@ -18,23 +18,38 @@ json.dump({
     "progress_bar_color": "C9A35A", "progress_bar_background": "4A2A40"
 }, open(ROOT + '/book.json', 'w'), indent=2)
 
-CATS = [   # 13 chapters (owner, Dec 13): four pairs merged so the side tabs fit inside the cover with a gap
-    ('notes', "Apollo's Notes", 'Story letters from Apollo, delivered by Bramble.', 'minecraft:writable_book'),
-    ('chronicle', 'Chronicle of Elderwyn', "The kingdom's history (story).", 'minecraft:book'),
-    ('world', 'How the World Works', 'Difficulty, seasons, food and skills.', 'sereneseasons:calendar'),
-    ('travel', 'Travel and Storage', 'Getting around and keeping your things.', 'waystones:waystone'),
-    ('food', 'Food and Fishing', "Farmer's Delight, its add-ons, Aquaculture and Tide.", 'farmersdelight:cooking_pot'),
-    ('crafting', 'Crafting and Machines', "Tinkers' tools, Create machines, and Storage and Industry.", 'tconstruct:pickaxe'),
-    ('bees', 'Bees', 'Productive Bees, Mystical Bees and the Bumblezone.', 'minecraft:honeycomb'),
-    ('villages', 'Villages and Exploring', 'Bounties, traders, dungeons, structures and archaeology.', 'minecraft:bell'),
-    ('gear', 'Gear and Trinkets', 'Weapons, armor, artifacts, relics and other worn items.', 'minecraft:iron_sword'),
-    ('magic', 'Magic', "Iron's Spells, Forbidden & Arcanus, Hexerei and Mystical Agriculture.", 'irons_spellbooks:arcane_essence'),
-    ('creatures', 'Creatures and Dragons', 'Mobs, animals and Ice and Fire dragons.', 'iceandfire:dragonscales_blue'),
-    ('realms', 'Other Realms and the End', "Twilight Forest, the Otherside, Alex's Caves, the Aether and the End.", 'twilightforest:magic_map'),
-    ('bosses', 'Bosses', 'Every major boss, where it lives and how to start the fight.', 'minecraft:wither_skeleton_skull'),
+CATS = [   # five chapters in the questbook's order (owner, 27 Dec): what the pack is, then the four questbook chapters
+    ('pack', 'The Pack', 'What makes this pack different: your path, a harder world, seasons, and our own helpers.', 'sereneseasons:calendar'),
+    ('first_days', 'First Days', 'Food, storage, travel, Tinkers, Create, Storage and Industry, weapons and bees.', 'minecraft:iron_pickaxe'),
+    ('nether', 'Into the Nether', 'Magic, brass and steam, enchanting, trinkets and the Mystic Harvest.', 'minecraft:netherrack'),
+    ('legends', 'Legends of the Deep', 'Other realms, the deep caves, dragons and the great bosses.', 'iceandfire:dragonbone'),
+    ('end', 'The End and Beyond', 'The twelve eyes, the bosses who carry them, the Gatekeeper and the End.', 'minecraft:ender_eye'),
 ]
-# Entries keep their folders (so links and saved progress stay put) but show in the merged chapter, after its own.
-MERGED_INTO = {'industry': ('crafting', 100), 'trinkets': ('gear', 100), 'dragons': ('creatures', 100), 'end': ('realms', 100)}
+# Entries keep their folders (so links stay put) but show in the chapter where a player meets them, in this order.
+ORDER = {
+    'pack': ['world/about', 'world/classes', 'world/difficulty', 'world/seasons', 'world/food_health', 'world/skills', 'world/death',
+             'world/backport', 'travel/chunks', 'villages/bramble', 'creatures/leafy', 'industry/crates', 'industry/stamp',
+             'villages/bounties', 'villages/knights', 'villages/traders', 'villages/loot', 'villages/structures'],
+    'first_days': ['food/delight', 'food/addons', 'travel/backpacks', 'travel/storage', 'industry/workshop', 'crafting/smeltery',
+                   'crafting/tools', 'crafting/create', 'gear/weapons', 'gear/armor', 'gear/quality', 'bees/productive', 'bees/bumblezone',
+                   'travel/waystones', 'travel/paragliders', 'travel/ships', 'food/fishing', 'food/tide', 'villages/archaeology',
+                   'creatures/mobs', 'creatures/cavedweller'],
+    'nether': ['crafting/create2', 'magic/irons', 'magic/irons2', 'magic/irons3', 'magic/catacombs', 'magic/ars', 'magic/ars2',
+               'magic/hexerei', 'magic/forbidden', 'magic/forbidden2', 'gear/apotheosis', 'trinkets/curios', 'trinkets/artifacts',
+               'trinkets/relics', 'magic/mystical', 'magic/mystical2', 'bees/mystical', 'bees/crossing', 'bees/cultivars',
+               'gear/stormforged', 'bosses/sentinel'],
+    'legends': ['creatures/bookofcreatures', 'realms/twilight', 'realms/aether', 'realms/aether2', 'realms/otherside', 'realms/alexscaves',
+                'dragons/dragons', 'dragons/drops', 'dragons/forge', 'dragons/eggs', 'dragons/dune', 'dragons/astral', 'dragons/thorn',
+                'dragons/umbral', 'dragons/bod', 'dragons/bodroosts', 'dragons/bodtaming', 'dragons/bodfood', 'dragons/bodriding',
+                'bosses/cataclysm', 'bosses/mowzie', 'bosses/bomd', 'bosses/bossesrise', 'bosses/aquamirae', 'creatures/chaos',
+                'bosses/chaosbosses', 'gear/souls', 'bosses/knightquest', 'bosses/gateknight', 'bosses/others'],
+    'end': ['end/eyes', 'end/eyes2', 'end/promax'] + [f'bosses/story_p{n:02d}' for n in range(1, 18)]
+           + ['bosses/gatekeeper', 'end/dragon', 'end/crown'],
+}
+HOME = {key: (cat, n) for cat, keys in ORDER.items() for n, key in enumerate(keys)}
+FOLDER_HOME = {'world': 'pack', 'villages': 'pack', 'travel': 'first_days', 'food': 'first_days', 'crafting': 'first_days',
+               'industry': 'first_days', 'bees': 'first_days', 'gear': 'first_days', 'trinkets': 'nether', 'magic': 'nether',
+               'creatures': 'legends', 'realms': 'legends', 'dragons': 'legends', 'bosses': 'legends', 'end': 'end'}
 for i, (cid, name, desc, icon) in enumerate(CATS):
     json.dump({"name": name, "description": desc, "icon": icon, "sortnum": i},
               open(f'{ROOT}/en_us/categories/{cid}.json', 'w'), indent=2)
@@ -75,11 +90,14 @@ def text_pages(text, first=12, rest=15):
     if cur: pages.append(cur)
     return [{"type": "patchouli:text", "text": p} for p in pages]
 
+
 ENTRIES = []
+
 def entry(cat, eid, name, icon, text, extra=(), maps=(), sort=0, lead=()):
     # lead: pages shown before the text (a creature at the top of its entry, like the Book of Creatures)
-    home, extra_sort = MERGED_INTO.get(cat, (cat, 0))
-    e = {"name": name, "icon": icon, "category": f"patchouli:{home}", "sortnum": sort + extra_sort, "read_by_default": True,
+    # entries made in a loop (the Book of Dragons species) follow their group, in their own order
+    home, sort = HOME.get(f'{cat}/{eid}') or (FOLDER_HOME[cat], 500 + sort)
+    e = {"name": name, "icon": icon, "category": f"patchouli:{home}", "sortnum": sort, "read_by_default": True,
          "pages": list(lead) + text_pages(text) + list(extra)}
     if maps: e["extra_recipe_mappings"] = {m: 0 for m in maps}
     ENTRIES.append((cat, eid, e))
@@ -163,7 +181,7 @@ $(li)$(l)Rank III$(): a stronger signature ability.
 $(li)$(l)Rank IV$(): the path's mastery.
 $(li)$(l)Rank V$(): both abilities at their best.
 
-Each path keeps its own rank, so changing paths and coming back loses nothing. The choose-a-path screen shows your rank and what each one unlocks.
+Each path keeps its own rank, so changing paths and coming back loses nothing. Press $(l)Alt+V$(), or use the tab on the side of your inventory, to see your rank and what each one unlocks.
 
 Your path shows as a small badge by your name. Type $(l)/class$() to look at the choices again. An $(item)Effigy of Fate$() lets you choose a different one.
 """, [craft('aof_buddies:effigy_of_fate')], maps=['aof_buddies:effigy_of_fate'], sort=4)
@@ -268,53 +286,20 @@ A Blaze Burner needs a blaze. Right-click one with an empty burner.
       maps=['create:brass_ingot', 'create:deployer', 'create:depot', 'create:blaze_burner'], sort=3)
 
 # ================================================================ STORAGE AND INDUSTRY (AOF: Storage and Industry)
-entry('industry', 'metals', 'New Metals', 'aof_industry:raw_emberstone', """
-This pack adds two new metals.
+entry('industry', 'workshop', 'The Workshop', 'aof_industry:artificers_anvil', """
+Storage and Industry is this pack's own workshop: machines that run on fire and heat, and later on magic. Most of it works by hand in the world, with no screens.
 
-$(l)Emberstone$() lies deep, mostly in deepslate between y -48 and 16, with orange specks. Crushed in a Mechanical Press it gives $(l)ember dust$(), which most recipes in this section use.
+$(li)It starts at the $(l)Artificer's Anvil$(): lay an ingot on it and strike it with a hammer for plates and parts. Strike in time with the coals and it takes fewer hits.
+$(li)The $(l)Hearth Smelter$() smelts faster than a furnace and burns $(l)Ember Charge$(), made from the dust of Emberstone ore.
+$(li)The $(l)Mechanical Press$() presses metal you lay on it into plates, gears or wire. Turn it with a Hand Crank, a Water Wheel and Drive Belts, or an Ember Engine.
 
-$(l)Moonsilver$() only turns up high in the mountains, above y 80: pale blue specks in the stone. Smelt it like iron.
+$(li)The $(l)Alloy Crucible$() melts metals together: Emberbrass first, then Steel.
+$(li)An $(l)Ember Boiler$() and Brass Heat Pipes run several machines from one fire.
+$(li)Crushers, Sifting Tables, conveyors, pipes and filters move and process your ore, and the $(l)Assembler$() crafts what you ask for from your storage.
+$(li)Later: Resonance, the Rune Table and sigils, the Rune Core and the Arcane Quarry.
 
-$(l)Emberbrass$() isn't mined at all. The press alloys it from two copper ingots, a gold ingot and a pinch of ember dust, two ingots at a time.
-""", [spot('aof_industry:raw_emberstone', 'Crush it in a press for ember dust.'), spot('aof_industry:raw_moonsilver', 'Smelt it into ingots.'),
-      spot('aof_industry:emberbrass_ingot', 'Pressed from copper, gold and ember dust.')], sort=0)
-entry('industry', 'press', 'Mechanical Press', 'aof_industry:mechanical_press', """
-The press takes up to three ingredients. What comes out depends on the $(l)die$() you give it, or on having none.
-
-$(li)$(l)Crushing die$(): raw emberstone into ember dust.
-$(li)$(l)Plate die$(): an iron, Emberbrass or Moonsilver ingot into a plate.
-$(li)$(l)Gear die$(): two Emberbrass ingots into a gear.
-$(li)$(l)Wire die$(): a Moonsilver ingot into two wires; two wires into a spring.
-$(li)$(l)No die$(): ember dust and coal into two Ember Charges, or copper, gold and ember dust into Emberbrass.
-
-Dies wear out, one use per item. It burns anything a furnace does; an Ember Charge lasts longest. Hoppers fill it from the top, fuel it from the sides and empty it from the bottom.
-
-Press $(l)U$() on any of these in your inventory to see the press recipes for it.
-""", [craft('aof_industry:mechanical_press'), craft('aof_industry:crushing_die', 'aof_industry:plate_die'),
-      craft('aof_industry:gear_die', 'aof_industry:wire_die')], sort=1)
-entry('industry', 'smelter', 'The Hearth Smelter', 'aof_industry:hearth_smelter', """
-A furnace you can upgrade. To start with it smelts exactly like a furnace, one item at a time.
-
-Each bigger tier smelts more side by side: three, five, then seven lanes at once. Every lane runs at the same speed, so a Moonsilver smelter does seven furnaces' work.
-
-Hoppers work the same as on the press: items in the top, fuel in the sides, results out of the bottom.
-""", [craft('aof_industry:hearth_smelter')], sort=2)
-entry('industry', 'tiers', 'Bigger Machines', 'aof_industry:moonsilver_hearth_smelter', """
-Smelters and presses both come in four tiers: the plain one, then $(l)Iron-bound$(), $(l)Emberbrass$() and $(l)Moonsilver$().
-
-You build each tier in a crafting table with the one before it in the middle, the old machine wrapped in the new metal. A machine keeps its press die and wear-in when you do, but drops its upgrades when you break it, so put them back afterwards.
-
-$(li)Smelters: 1, 3, 5, then 7 lanes.
-$(li)Presses: 1, 3, 5, then 7 items each stroke. Every item still wears the die and burns its own share of fuel.
-""", [craft('aof_industry:iron_hearth_smelter', 'aof_industry:emberbrass_hearth_smelter'), craft('aof_industry:moonsilver_hearth_smelter'),
-      craft('aof_industry:iron_mechanical_press', 'aof_industry:emberbrass_mechanical_press'), craft('aof_industry:moonsilver_mechanical_press')], sort=3)
-entry('industry', 'upgrades', 'Upgrades', 'aof_industry:speed_upgrade', """
-Every machine has a tab on the side of its screen. Click it to open the upgrade panel.
-
-$(li)$(l)Speed$(): 1.5 times faster each, up to four, but it eats fuel faster.
-$(li)$(l)Efficiency$(): makes fuel last longer, up to four.
-$(li)$(l)Auto-output$(): pushes finished items into the chest or machine beside it.
-""", [craft('aof_industry:upgrade_frame', 'aof_industry:speed_upgrade'), craft('aof_industry:efficiency_upgrade', 'aof_industry:output_upgrade')], sort=4)
+The $(l)Artificer's Journal$() covers every machine, step by step.
+""", sort=0)
 entry('industry', 'crates', "Leafy's Crate", 'aof_buddies:sorting_crate', """
 A Sorting Crate is your Leafy Traveler's inbox. Put things in the top or sides and Leafy carries each one to the chest it belongs in. Anything Leafy can't place waits in the green bottom row.
 
@@ -358,7 +343,7 @@ $(li)A bee that shares the crop's resource, an Iron Bee on Iron, may add an extr
 Bees only visit crops at least half grown, and rest about half a minute between visits. Look at a crop with Jade to see who's been at it.
 """, [spot('mysticalbees:bloom_pollen', 'Plain bees on Inferium leave it one harvest in four. Honeybloom does better.')],
       maps=['mysticalbees:bloom_pollen'], sort=2)
-entry('bees', 'crossing', 'Garden Posts and Crossing', 'mysticalbees:garden_post', """
+entry('bees', 'crossing', 'Garden Posts', 'mysticalbees:garden_post', """
 A $(item)Garden Post$() holds one charm. The charm helps every crop within 3 blocks of the post, and never wears out.
 $(li)A $(item)Honeycomb Wreath$() can push crops a growth stage further.
 $(li)A $(item)Bloom Bundle$() makes Thriving last longer.
@@ -403,10 +388,10 @@ Dungeons, towers and ruins are scattered everywhere, and most of them are worth 
 
 Some chests are mimics.
 
-Chests sometimes hold lore books with more of the story.
+Chests sometimes hold lore books, short pieces of the world's history written by the people who lived it.
 """, sort=2)
 entry('villages', 'bramble', "Bramble's Errands", 'aof_buddies:courier_horn', """
-Bramble, Apollo's courier, will run errands for you too. Blow a $(item)Courier's Horn$() and he comes running.
+Bramble, the bunny courier, runs errands for you. Blow a $(item)Courier's Horn$() and he comes running.
 
 $(li)Finished a villager's quest? He takes your report to them and comes back half a minute later with whatever they paid.
 $(li)Kill a dragon or a boss near a village and, a minute later, he brings you a letter from its people, often with a map to something worth exploring.
@@ -859,10 +844,9 @@ The Twilight Forest's bosses, the Dead King, the Soulslike lords, the Wither and
 """, sort=6)
 
 
-# ---------------------------------------------------------------- the story bosses, one page each, in route order
+# ---------------------------------------------------------------- the bosses who carry the eyes and Crown pieces, one page each
 # Facts: the pack's own pages above, plus each mod's guide on minecraft-guides.com (Dec 2026). The reward lines
-# follow fairy_lore.ROUTE and tools/fairy_bosses_js.py: every fighter gets their own eye or piece, everyone within
-# 64 blocks gets the boss's page of Apollo's Notes.
+# follow fairy_lore.ROUTE and tools/fairy_bosses_js.py: every fighter gets their own eye or piece.
 from fairy_lore import ROUTE as _ROUTE
 _REWARD_NAME = {'endrem:lost_eye': 'Lost Eye', 'endrem:cold_eye': 'Cold Eye', 'endrem:rogue_eye': 'Rogue Eye',
                 'endrem:witch_eye': 'Witch Eye', 'endrem:undead_eye': 'Undead Eye', 'endrem:black_eye': 'Black Eye',
@@ -957,27 +941,8 @@ for _n, (_pid, _name, _ents, _reward) in enumerate(_ROUTE, 1):
               f"$(l)Reward$(): everyone who fought it gets their own {_r}, one of the four pieces of the King's Crown." if 'crown' in _reward else
               f"$(l)Reward$(): everyone who fought it gets their own {_r}, which joins the four pieces into the King's Crown.")
     entry('bosses', f'story_{_pid}', _idx, _reward,
-          f"Story boss {_n} of {len(_ROUTE)}.\n" + _text + f"\n{_gives} Everyone nearby gets its page of Apollo's Notes.\n",
+          _text + f"\n{_gives}\n",
           [spot(_reward)], sort=-50 + _n, lead=[creature(_ents[0], _full)])
-
-# the Map of Elderwyn: the story bosses along one road, painted in as they're beaten (art: tools/book_style/elderwyn_map.py)
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'book_style'))
-from elderwyn_map import atlas as _map_atlas
-_map_page = _map_atlas()[1]
-_map_page['type'] = 'patchouli:aof_map'          # our book screen draws it from its "places"; Patchouli's own screen uses the template
-# Patchouli's own screen can't draw a map across two pages, so it shows the left half of the unbeaten map
-MAP_TEMPLATE = {"components": [{"type": "patchouli:image", "image": "#texture", "x": 0, "y": 0, "width": 108, "height": 128,
-                                "u": 0, "v": 0, "texture_width": 256, "texture_height": 256}]}
-entry('bosses', 'elderwyn_map', 'Map of Elderwyn', 'minecraft:filled_map', """
-The road joins the 17 story bosses in the order the story takes them, from the camp at the bottom left to the dragon at the top right.
-
-When you beat a boss, its place is painted in, a red flag goes up and the road to it turns red.
-
-Point at a place to see its boss. Click it to open that boss's page.
-
-The map shows the order, not where these places are in your world. Every world is different.
-""", sort=-60, lead=[_map_page])
-ENTRIES[-1][2]['pages'][1]['title'] = 'Map of Elderwyn'
 
 # ---------------------------------------------------------------- our own bosses (AOF: Buddies and Bosses)
 entry('bosses', 'gatekeeper', 'Ancient Gatekeeper', 'aof_buddies:gatekeeper_spawn_egg', """
@@ -1055,7 +1020,7 @@ $(li)$(item)Old Eye$(): the Ancient Remnant
 $(li)$(item)Guardian Eye$(): the Leviathan
 $(li)$(item)Nether Eye$(): the Netherite Monstrosity
 
-$(l:notes/start)Apollo's Notes$(/l) lead from one to the next.
+Each boss's own page later in this chapter says where it lives and how the fight goes.
 """, [spot('endrem:magical_eye', 'From the Twilight Lich.'), spot('endrem:evil_eye', 'From the Night Lich.'), spot('endrem:exotic_eye', 'From the Sandworm.'),
        spot('endrem:old_eye', 'From the Ancient Remnant.'), spot('endrem:guardian_eye', 'From the Leviathan.'), spot('endrem:nether_eye', 'From the Netherite Monstrosity.')],
       maps=['endrem:magical_eye', 'endrem:evil_eye', 'endrem:exotic_eye', 'endrem:old_eye', 'endrem:guardian_eye', 'endrem:nether_eye'], sort=1)
@@ -1198,20 +1163,6 @@ Every tier also makes an $(item)Essence Staff$(). Here they are spell staves: th
       {**craft('kubejs:mystical/staff/inferium_staff', 'kubejs:mystical/staff/prudentium_staff'), 'title': 'Essence Staffs'}],
       maps=['mysticalagriculture:inferium_essence', 'mysticalagriculture:prudentium_essence', 'mysticalagriculture:tertium_essence', 'mysticalagriculture:imperium_essence', 'mysticalagriculture:supremium_essence', 'mysticalagradditions:insanium_essence', 'mysticalagriculture:machine_frame', 'mysticalagradditions:insanium_ingot', 'mysticalagradditions:insanium_gemstone'], sort=8)
 
-import sys as _sys, os as _os
-_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
-from fairy_lore import PAGES as _PAGES, CHRONICLE as _CHRON
-for _i, (_cid, _title, _icon, _text) in enumerate(_CHRON):
-    entry('chronicle', _cid, _title, _icon, _text, sort=_i)
-    ENTRIES[-1][2]['read_by_default'] = False
-for _i, (_pid, _title, _text) in enumerate(_PAGES):
-    _extra = [craft('kubejs:kings_crown')] if _pid == 'p17' else []
-    entry('notes', _pid, _title, 'minecraft:paper' if _pid not in ('start', 'p17') else ('minecraft:writable_book' if _pid == 'start' else 'kubejs:kings_crown'), _text, _extra, sort=_i)
-    # recovered pages show Patchouli's "new" marker until they've been read
-    ENTRIES[-1][2]['read_by_default'] = False
-    if _pid != 'start':
-        ENTRIES[-1][2]['advancement'] = f'kubejs:fairytale/{_pid}'
-
 TERMS = {
     "Traveler's Staff": 'aof_buddies:traveler_staff',
     'Bloom Pollen': 'mysticalbees:bloom_pollen', 'Garden Post': 'mysticalbees:garden_post', 'Honeycomb Wreath': 'mysticalbees:honeycomb_wreath', 'Bloom Bundle': 'mysticalbees:bloom_bundle', 'Charged Pollen': 'mysticalbees:charged_pollen',
@@ -1279,38 +1230,73 @@ for _e in ['old', 'nether', 'cold', 'rogue', 'black', 'lost', 'corrupted', 'curs
 
 # ---- further reading: mod pages whose mod has its own guide book end with that book's crafting recipe
 #      (recipe ids from each mod's source; the two kubejs: ones are in kubejs/server_scripts/recipes/guide_book_recipes.js)
-GUIDES = {
-    'irons':      ("Iron's Spells Guide", 'irons_spellbooks:patchouli_book'),
-    'ars':        ('Worn Notebook', 'ars_nouveau:worn_notebook'),
-    'bees':       ('Big Book of Bees', 'productivebees:guide_book'),
-    'apotheosis': ('Chronicle of Shadows', 'apotheosis:book'),
-    'tinkers':    ('Materials and You', 'tconstruct:common/materials_and_you'),
-    'dragons':    ('Bestiary', 'iceandfire:bestiary'),
-    'animals':    ('Animal Dictionary', 'alexsmobs:animal_dictionary'),
-    'hexerei':    ('Book of Shadows', 'kubejs:guide_books/book_of_shadows'),
-    'tide':       ('Fishing Journal', 'kubejs:guide_books/fishing_journal'),
-    'mysticalbees': ('Mystical Bees Field Guide', 'mysticalbees:field_guide'),
+# ---- each mod's own guide: a button at the end of the entry opens it, whether or not the reader has the book
+# (owner, 27 Dec: "you just click the button and it opens theirs up right from our book"). Opened by
+# books-lib Guides.open; a guide we can't open gives its recipe instead (Hexerei's is a block, Tide's needs the item).
+TC = 'slimeknights.tconstruct.library.client.book.TinkerBook#'
+GUIDES = {   # key: (name, kind, id, icon)
+    'irons':      ("the Iron's Spells guide", 'patchouli', 'irons_spellbooks:iss_guide_book', 'irons_spellbooks:iron_spell_book'),
+    'ars':        ('the Worn Notebook', 'patchouli', 'ars_nouveau:worn_notebook', 'ars_nouveau:worn_notebook'),
+    'bees':       ('the Big Book of Bees', 'patchouli', 'productivebees:guide', 'productivebees:guide_book'),
+    'apotheosis': ('the Chronicle of Shadows', 'patchouli', 'apotheosis:apoth_chronicle', 'apotheosis:book'),
+    'mystical':   ('the Mystical Agriculture guide', 'patchouli', 'mysticalagriculture:guide', 'mysticalagriculture:guide_book'),
+    'mysticalbees': ('the Mystical Bees Field Guide', 'patchouli', 'mysticalbees:field_guide', 'mysticalbees:field_guide'),
+    'industry':   ("the Artificer's Journal", 'patchouli', 'aof_industry:artificers_journal', 'aof_industry:artificers_journal'),
+    'twilightdelight': ('the Twilight Delight guide', 'patchouli', 'twilightdelight:twilight_guide', 'twilightdelight:aurora_pie'),
+    'tinkers':    ('Materials and You', 'mantle', TC + 'MATERIALS_AND_YOU', 'tconstruct:materials_and_you'),
+    'smeltery':   ('Puny Smelting', 'mantle', TC + 'PUNY_SMELTING', 'tconstruct:puny_smelting'),
+    'smeltery2':  ('Mighty Smelting', 'mantle', TC + 'MIGHTY_SMELTING', 'tconstruct:mighty_smelting'),
+    'foundry':    ('Fantastic Foundry', 'mantle', TC + 'FANTASTIC_FOUNDRY', 'tconstruct:fantastic_foundry'),
+    'create':     ("Create's Ponder scenes", 'ponder', '', 'create:wrench'),
+    'dragons':    ('the Bestiary', 'bestiary', '', 'iceandfire:bestiary'),
+    'animals':    ('the Animal Dictionary', 'stack_screen', 'com.github.alexthe666.alexsmobs.client.gui.GUIAnimalDictionary|alexsmobs:animal_dictionary',
+                   'alexsmobs:animal_dictionary'),
+    'caves':      ('the Cave Book', 'screen', 'com.github.alexmodguy.alexscaves.client.gui.book.CaveBookScreen', 'alexscaves:cave_book'),
+    'bod':        ('the Book of Dragons', 'screen', 'net.magister.bookofdragons.client.gui.book.BookOfDragonsScreen', 'bookofdragons:book_of_dragons'),
+    'creatures':  ('the Book of Creatures', 'static', 'com.aof.buddies.book.BookNetwork#request', 'aof_buddies:book_of_creatures'),
 }
-GUIDE_NOTE = {'tinkers': ' The smeltery has books of its own.'}
+RECIPE_GUIDES = {   # guides we can only point to
+    'hexerei': ('Book of Shadows', 'kubejs:guide_books/book_of_shadows'),
+    'tide':    ('Fishing Journal', 'kubejs:guide_books/fishing_journal'),
+}
 GUIDE_FOR = {'magic/irons': 'irons', 'magic/irons2': 'irons', 'magic/irons3': 'irons', 'magic/catacombs': 'irons',
              'magic/ars': 'ars', 'magic/ars2': 'ars', 'bees/productive': 'bees', 'gear/apotheosis': 'apotheosis',
-             'crafting/smeltery': 'tinkers', 'crafting/tools': 'tinkers', 'dragons/dragons': 'dragons', 'dragons/drops': 'dragons',
-             'dragons/forge': 'dragons', 'dragons/eggs': 'dragons', 'creatures/mobs': 'animals', 'magic/hexerei': 'hexerei',
-             'food/tide': 'tide', 'bees/mystical': 'mysticalbees', 'bees/cultivars': 'mysticalbees', 'gear/stormforged': 'mysticalbees'}
+             'magic/mystical': 'mystical', 'magic/mystical2': 'mystical', 'industry/workshop': 'industry', 'food/addons': 'twilightdelight',
+             'crafting/smeltery': ['smeltery', 'smeltery2', 'foundry'], 'crafting/tools': 'tinkers',
+             'crafting/create': 'create', 'crafting/create2': 'create', 'travel/ships': 'create',
+             'dragons/dragons': 'dragons', 'dragons/drops': 'dragons', 'dragons/forge': 'dragons', 'dragons/eggs': 'dragons',
+             'dragons/bod': 'bod', 'dragons/bodroosts': 'bod', 'dragons/bodtaming': 'bod', 'dragons/bodfood': 'bod', 'dragons/bodriding': 'bod',
+             'creatures/mobs': 'animals', 'realms/alexscaves': 'caves', 'creatures/bookofcreatures': 'creatures',
+             'magic/hexerei': 'hexerei', 'food/tide': 'tide',
+             'bees/mystical': 'mysticalbees', 'bees/crossing': 'mysticalbees', 'bees/cultivars': 'mysticalbees', 'gear/stormforged': 'mysticalbees'}
+GUIDE_TEMPLATE = {"components": [   # how Patchouli's own screen shows the button page if a reader picks the classic book
+    {"type": "patchouli:item", "item": "#item", "x": 50, "y": 10, "framed": True},
+    {"type": "patchouli:text", "text": "#text", "x": 0, "y": 36, "max_width": 116}]}
 for cat, eid, data in ENTRIES:
-    k = GUIDE_FOR.get(f'{cat}/{eid}')
-    if not k: continue
-    name, recipe = GUIDES[k]
-    data['pages'].append({"type": "patchouli:crafting", "recipe": recipe, "title": "Further Reading",
-        "text": f"The $(l){name}$() goes deeper.{GUIDE_NOTE.get(k, '')}"})
+    ks = GUIDE_FOR.get(f'{cat}/{eid}')
+    if not ks: continue
+    for n, k in enumerate([ks] if isinstance(ks, str) else ks):
+        if k in RECIPE_GUIDES:
+            name, recipe = RECIPE_GUIDES[k]
+            data['pages'].append({"type": "patchouli:crafting", "recipe": recipe, "title": "Further Reading",
+                                  "text": f"The $(l){name}$() goes deeper."})
+            continue
+        name, kind, gid, icon = GUIDES[k]
+        data['pages'].append({"type": "patchouli:aof_guide", "kind": kind, "id": gid, "name": name,
+                              "item": icon, **({"title": "Further Reading"} if n == 0 else {}),
+                              "text": f"{name[0].upper() + name[1:]} has everything on this, in full. You don't need the book itself to open it here."})
 # ---- anchors + links: every purple word becomes a link to the page about it
 def _anchor(k): return re.sub(r'[^a-z0-9_]', '_', k.split(':', 1)[1]).strip('_')
 INDEX = {}
 # the story boss pages come last here, so a purple eye or Crown piece still links to the page that explains it
-for cat, eid, data in sorted(ENTRIES, key=lambda e: e[1].startswith('story_')):
-    used = set()
+for _guides in (False, True):   # real pages first; a guide button only answers for an item no page shows
+  for cat, eid, data in sorted(ENTRIES, key=lambda e: e[1].startswith('story_')):
+    used = {pg['anchor'] for pg in data['pages'] if 'anchor' in pg}
     for pg in data['pages']:
+        if (pg.get('type') == 'patchouli:aof_guide') != _guides or 'anchor' in pg: continue
         keys = [x for k in ('item', 'recipe', 'recipe2') if k in pg for x in (pg[k].split(',') if k == 'item' else [pg[k]])]
+        if not keys: continue
+        if _guides: keys = [k for k in keys if k not in INDEX]
         if not keys: continue
         a = _anchor(keys[0])
         while a in used: a += '_2'
@@ -1338,9 +1324,12 @@ for cat, eid, data in ENTRIES:
                 assert '$(item)' not in pg[fld]
 
 
+_made = {f'{c}/{e}' for c, e, _ in ENTRIES}
+for _k in HOME:
+    if _k not in _made: raise SystemExit(f'ORDER names {_k}, which no entry makes')
 os.makedirs(f'{ROOT}/en_us/templates', exist_ok=True)
 json.dump(MIXER_TEMPLATE, open(f'{ROOT}/en_us/templates/fairytale_mixer.json', 'w'), indent=2)
-json.dump(MAP_TEMPLATE, open(f'{ROOT}/en_us/templates/aof_map.json', 'w'), indent=2)
+json.dump(GUIDE_TEMPLATE, open(f'{ROOT}/en_us/templates/aof_guide.json', 'w'), indent=2)
 for cat, eid, data in ENTRIES:
     os.makedirs(f'{ROOT}/en_us/entries/{cat}', exist_ok=True)
     json.dump(data, open(f'{ROOT}/en_us/entries/{cat}/{eid}.json', 'w'), indent=2)

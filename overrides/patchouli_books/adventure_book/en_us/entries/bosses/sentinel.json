@@ -1,8 +1,8 @@
 {
 	"name": "Withered Sentinel",
 	"icon": "minecraft:obsidian",
-	"category": "patchouli:bosses",
-	"sortnum": 8,
+	"category": "patchouli:nether",
+	"sortnum": 20,
 	"read_by_default": true,
 	"pages": [
 		{

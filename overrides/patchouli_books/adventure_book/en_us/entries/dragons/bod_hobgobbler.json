@@ -1,8 +1,8 @@
 {
 	"name": "Hobgobbler",
 	"icon": "bookofdragons:hobgobbler_scales",
-	"category": "patchouli:creatures",
-	"sortnum": 118,
+	"category": "patchouli:legends",
+	"sortnum": 518,
 	"read_by_default": true,
 	"pages": [
 		{

@@ -1,8 +1,8 @@
 {
 	"name": "A Harder World",
 	"icon": "minecraft:netherite_sword",
-	"category": "patchouli:world",
-	"sortnum": 0,
+	"category": "patchouli:pack",
+	"sortnum": 2,
 	"read_by_default": true,
 	"pages": [
 		{

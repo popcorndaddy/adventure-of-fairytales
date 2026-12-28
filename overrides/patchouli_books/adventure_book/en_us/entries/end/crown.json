@@ -1,8 +1,8 @@
 {
 	"name": "The King's Crown",
 	"icon": "kubejs:kings_crown",
-	"category": "patchouli:realms",
-	"sortnum": 103,
+	"category": "patchouli:end",
+	"sortnum": 22,
 	"read_by_default": true,
 	"pages": [
 		{

@@ -1,8 +1,8 @@
 {
 	"name": "Artifacts",
 	"icon": "artifacts:cloud_in_a_bottle",
-	"category": "patchouli:gear",
-	"sortnum": 101,
+	"category": "patchouli:nether",
+	"sortnum": 12,
 	"read_by_default": true,
 	"pages": [
 		{

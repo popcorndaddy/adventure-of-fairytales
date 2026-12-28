@@ -1,8 +1,8 @@
 {
 	"name": "The Other Six",
 	"icon": "endrem:nether_eye",
-	"category": "patchouli:realms",
-	"sortnum": 101,
+	"category": "patchouli:end",
+	"sortnum": 1,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -11,7 +11,7 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l:end/eyes2#nether_eye)Nether Eye$(/l): the Netherite Monstrosity$(br2)$(l:notes/start)Apollo's Notes$(/l) lead from one to the next."
+			"text": "$(li)$(l:end/eyes2#nether_eye)Nether Eye$(/l): the Netherite Monstrosity$(br2)Each boss's own page later in this chapter says where it lives and how the fight goes."
 		},
 		{
 			"type": "patchouli:spotlight",

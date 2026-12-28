@@ -1,8 +1,8 @@
 {
 	"name": "Keeping Leafy Out",
 	"icon": "aof_buddies:stamp",
-	"category": "patchouli:crafting",
-	"sortnum": 107,
+	"category": "patchouli:pack",
+	"sortnum": 12,
 	"read_by_default": true,
 	"pages": [
 		{

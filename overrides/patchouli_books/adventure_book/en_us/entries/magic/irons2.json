@@ -1,8 +1,8 @@
 {
 	"name": "Spellcrafting",
 	"icon": "irons_spellbooks:scroll_forge",
-	"category": "patchouli:magic",
-	"sortnum": 1,
+	"category": "patchouli:nether",
+	"sortnum": 2,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -26,11 +26,13 @@
 			"anchor": "arcane_anvil"
 		},
 		{
-			"type": "patchouli:crafting",
-			"recipe": "irons_spellbooks:patchouli_book",
+			"type": "patchouli:aof_guide",
+			"kind": "patchouli",
+			"id": "irons_spellbooks:iss_guide_book",
+			"name": "the Iron's Spells guide",
+			"item": "irons_spellbooks:iron_spell_book",
 			"title": "Further Reading",
-			"text": "The $(l)Iron's Spells Guide$() goes deeper.",
-			"anchor": "patchouli_book"
+			"text": "The Iron's Spells guide has everything on this, in full. You don't need the book itself to open it here."
 		}
 	],
 	"extra_recipe_mappings": {

@@ -1,8 +1,8 @@
 {
 	"name": "Backpacks",
 	"icon": "sophisticatedbackpacks:backpack",
-	"category": "patchouli:travel",
-	"sortnum": 1,
+	"category": "patchouli:first_days",
+	"sortnum": 2,
 	"read_by_default": true,
 	"pages": [
 		{

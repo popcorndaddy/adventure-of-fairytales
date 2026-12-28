@@ -1,8 +1,8 @@
 {
 	"name": "Two Schools",
 	"icon": "irons_spellbooks:arcane_essence",
-	"category": "patchouli:magic",
-	"sortnum": 5,
+	"category": "patchouli:nether",
+	"sortnum": 6,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -33,11 +33,13 @@
 			"anchor": "apprentice_spell_book_upgrade"
 		},
 		{
-			"type": "patchouli:crafting",
-			"recipe": "ars_nouveau:worn_notebook",
+			"type": "patchouli:aof_guide",
+			"kind": "patchouli",
+			"id": "ars_nouveau:worn_notebook",
+			"name": "the Worn Notebook",
+			"item": "ars_nouveau:worn_notebook",
 			"title": "Further Reading",
-			"text": "The $(l)Worn Notebook$() goes deeper.",
-			"anchor": "worn_notebook"
+			"text": "The Worn Notebook has everything on this, in full. You don't need the book itself to open it here."
 		}
 	],
 	"extra_recipe_mappings": {

@@ -1,8 +1,8 @@
 {
 	"name": "Food and Treasure",
 	"icon": "minecraft:tropical_fish",
-	"category": "patchouli:creatures",
-	"sortnum": 107,
+	"category": "patchouli:legends",
+	"sortnum": 17,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -20,6 +20,15 @@
 		{
 			"type": "patchouli:text",
 			"text": "$(li)$(l)Monstrous Nightmare$(): coal, charcoal, blaze rods.$(li)$(l)Whispering Death$(): bones and flint.$(li)$(l)Skrill$(): iron and copper ingots, lightning rods.$(br2)Pet a Whispering Death with a brush. The Monstrous Nightmare and the Skrill hate being petted."
+		},
+		{
+			"type": "patchouli:aof_guide",
+			"kind": "screen",
+			"id": "net.magister.bookofdragons.client.gui.book.BookOfDragonsScreen",
+			"name": "the Book of Dragons",
+			"item": "bookofdragons:book_of_dragons",
+			"title": "Further Reading",
+			"text": "The Book of Dragons has everything on this, in full. You don't need the book itself to open it here."
 		}
 	]
 }

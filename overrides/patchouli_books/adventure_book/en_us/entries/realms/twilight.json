@@ -1,8 +1,8 @@
 {
 	"name": "The Twilight Forest",
 	"icon": "twilightforest:magic_map",
-	"category": "patchouli:realms",
-	"sortnum": 0,
+	"category": "patchouli:legends",
+	"sortnum": 1,
 	"read_by_default": true,
 	"pages": [
 		{

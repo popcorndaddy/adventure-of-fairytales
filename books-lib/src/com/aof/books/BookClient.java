@@ -23,6 +23,9 @@ public final class BookClient {
         SPECS.put(book, new Spec(themeFile, loader));
     }
 
+    /** Whether this copy of the engine has the book (each of our mods has its own copy). */
+    public static boolean has(ResourceLocation book) { return SPECS.containsKey(book); }
+
     /**
      * Opens a book on its contents. The pages are read fresh each time (a few dozen small files), so a changed book
      * or a resource pack shows at once. If anything goes wrong the reader still gets a book: Patchouli's own.

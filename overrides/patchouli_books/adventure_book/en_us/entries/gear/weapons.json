@@ -1,8 +1,8 @@
 {
 	"name": "Weapon Mods",
 	"icon": "minecraft:iron_axe",
-	"category": "patchouli:gear",
-	"sortnum": 2,
+	"category": "patchouli:first_days",
+	"sortnum": 8,
 	"read_by_default": true,
 	"pages": [
 		{

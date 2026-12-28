@@ -1,8 +1,8 @@
 {
 	"name": "The Otherside",
 	"icon": "deeperdarker:heart_of_the_deep",
-	"category": "patchouli:realms",
-	"sortnum": 1,
+	"category": "patchouli:legends",
+	"sortnum": 4,
 	"read_by_default": true,
 	"pages": [
 		{

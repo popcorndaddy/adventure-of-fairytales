@@ -1,8 +1,8 @@
 {
 	"name": "Mowzie's Mobs",
 	"icon": "mowziesmobs:wrought_axe",
-	"category": "patchouli:bosses",
-	"sortnum": 7,
+	"category": "patchouli:legends",
+	"sortnum": 20,
 	"read_by_default": true,
 	"pages": [
 		{

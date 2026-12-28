@@ -1,8 +1,8 @@
 {
 	"name": "Tinkers' Smeltery",
 	"icon": "tconstruct:grout",
-	"category": "patchouli:crafting",
-	"sortnum": 0,
+	"category": "patchouli:first_days",
+	"sortnum": 5,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -40,11 +40,32 @@
 			"anchor": "foundry_controller"
 		},
 		{
-			"type": "patchouli:crafting",
-			"recipe": "tconstruct:common/materials_and_you",
+			"type": "patchouli:aof_guide",
+			"kind": "mantle",
+			"id": "slimeknights.tconstruct.library.client.book.TinkerBook#PUNY_SMELTING",
+			"name": "Puny Smelting",
+			"item": "tconstruct:puny_smelting",
 			"title": "Further Reading",
-			"text": "The $(l)Materials and You$() goes deeper. The smeltery has books of its own.",
-			"anchor": "common_materials_and_you"
+			"text": "Puny Smelting has everything on this, in full. You don't need the book itself to open it here.",
+			"anchor": "puny_smelting"
+		},
+		{
+			"type": "patchouli:aof_guide",
+			"kind": "mantle",
+			"id": "slimeknights.tconstruct.library.client.book.TinkerBook#MIGHTY_SMELTING",
+			"name": "Mighty Smelting",
+			"item": "tconstruct:mighty_smelting",
+			"text": "Mighty Smelting has everything on this, in full. You don't need the book itself to open it here.",
+			"anchor": "mighty_smelting"
+		},
+		{
+			"type": "patchouli:aof_guide",
+			"kind": "mantle",
+			"id": "slimeknights.tconstruct.library.client.book.TinkerBook#FANTASTIC_FOUNDRY",
+			"name": "Fantastic Foundry",
+			"item": "tconstruct:fantastic_foundry",
+			"text": "Fantastic Foundry has everything on this, in full. You don't need the book itself to open it here.",
+			"anchor": "fantastic_foundry"
 		}
 	],
 	"extra_recipe_mappings": {

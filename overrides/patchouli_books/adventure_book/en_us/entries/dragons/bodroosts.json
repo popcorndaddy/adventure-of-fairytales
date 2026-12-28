@@ -1,8 +1,8 @@
 {
 	"name": "Finding Dragons",
 	"icon": "bookofdragons:cliff_roost_map",
-	"category": "patchouli:creatures",
-	"sortnum": 105,
+	"category": "patchouli:legends",
+	"sortnum": 15,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -23,6 +23,15 @@
 			"text": "Leads to the nearest Cliff roost.",
 			"link_recipe": true,
 			"anchor": "cliff_roost_map"
+		},
+		{
+			"type": "patchouli:aof_guide",
+			"kind": "screen",
+			"id": "net.magister.bookofdragons.client.gui.book.BookOfDragonsScreen",
+			"name": "the Book of Dragons",
+			"item": "bookofdragons:book_of_dragons",
+			"title": "Further Reading",
+			"text": "The Book of Dragons has everything on this, in full. You don't need the book itself to open it here."
 		}
 	],
 	"extra_recipe_mappings": {

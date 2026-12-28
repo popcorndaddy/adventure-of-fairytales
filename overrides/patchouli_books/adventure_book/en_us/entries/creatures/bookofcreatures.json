@@ -1,8 +1,8 @@
 {
 	"name": "Book of Creatures",
 	"icon": "aof_buddies:book_of_creatures",
-	"category": "patchouli:creatures",
-	"sortnum": -1,
+	"category": "patchouli:legends",
+	"sortnum": 0,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -19,6 +19,15 @@
 			"text": "",
 			"link_recipe": true,
 			"anchor": "book_of_creatures"
+		},
+		{
+			"type": "patchouli:aof_guide",
+			"kind": "static",
+			"id": "com.aof.buddies.book.BookNetwork#request",
+			"name": "the Book of Creatures",
+			"item": "aof_buddies:book_of_creatures",
+			"title": "Further Reading",
+			"text": "The Book of Creatures has everything on this, in full. You don't need the book itself to open it here."
 		}
 	],
 	"extra_recipe_mappings": {

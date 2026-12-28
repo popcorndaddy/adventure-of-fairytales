@@ -1,8 +1,8 @@
 {
 	"name": "Ancient Gatekeeper",
 	"icon": "aof_buddies:gatekeeper_spawn_egg",
-	"category": "patchouli:bosses",
-	"sortnum": 7,
+	"category": "patchouli:end",
+	"sortnum": 20,
 	"read_by_default": true,
 	"pages": [
 		{

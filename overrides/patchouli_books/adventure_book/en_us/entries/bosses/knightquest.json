@@ -1,8 +1,8 @@
 {
 	"name": "Knight Quest",
 	"icon": "minecraft:iron_chestplate",
-	"category": "patchouli:bosses",
-	"sortnum": 5,
+	"category": "patchouli:legends",
+	"sortnum": 27,
 	"read_by_default": true,
 	"pages": [
 		{

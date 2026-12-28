@@ -1,8 +1,8 @@
 {
 	"name": "Forbidden Rituals",
 	"icon": "forbidden_arcanus:arcane_crystal",
-	"category": "patchouli:magic",
-	"sortnum": 4,
+	"category": "patchouli:nether",
+	"sortnum": 8,
 	"read_by_default": true,
 	"pages": [
 		{

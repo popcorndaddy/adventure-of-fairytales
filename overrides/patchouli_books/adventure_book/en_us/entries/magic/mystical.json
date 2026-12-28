@@ -1,8 +1,8 @@
 {
 	"name": "Mystical Farming",
 	"icon": "mysticalagriculture:infusion_altar",
-	"category": "patchouli:magic",
-	"sortnum": 7,
+	"category": "patchouli:nether",
+	"sortnum": 14,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -31,6 +31,16 @@
 			"recipe": "kubejs:mystical/prosperity_seed_base",
 			"recipe2": "kubejs:mystical/infusion_crystal",
 			"anchor": "mystical_prosperity_seed_base"
+		},
+		{
+			"type": "patchouli:aof_guide",
+			"kind": "patchouli",
+			"id": "mysticalagriculture:guide",
+			"name": "the Mystical Agriculture guide",
+			"item": "mysticalagriculture:guide_book",
+			"title": "Further Reading",
+			"text": "The Mystical Agriculture guide has everything on this, in full. You don't need the book itself to open it here.",
+			"anchor": "guide_book"
 		}
 	],
 	"extra_recipe_mappings": {

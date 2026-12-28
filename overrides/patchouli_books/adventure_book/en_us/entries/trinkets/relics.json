@@ -1,8 +1,8 @@
 {
 	"name": "Relics",
 	"icon": "relics:magic_mirror",
-	"category": "patchouli:gear",
-	"sortnum": 102,
+	"category": "patchouli:nether",
+	"sortnum": 13,
 	"read_by_default": true,
 	"pages": [
 		{

@@ -1,8 +1,8 @@
 {
 	"name": "Aether Add-ons",
 	"icon": "deep_aether:skyjade",
-	"category": "patchouli:realms",
-	"sortnum": 4,
+	"category": "patchouli:legends",
+	"sortnum": 3,
 	"read_by_default": true,
 	"pages": [
 		{

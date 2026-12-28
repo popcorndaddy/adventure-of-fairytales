@@ -1,13 +1,13 @@
 {
 	"name": "Bramble's Errands",
 	"icon": "aof_buddies:courier_horn",
-	"category": "patchouli:villages",
-	"sortnum": 3,
+	"category": "patchouli:pack",
+	"sortnum": 9,
 	"read_by_default": true,
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "Bramble, Apollo's courier, will run errands for you too. Blow a $(l:villages/bramble#courier_horn)Courier's Horn$(/l) and he comes running.$(br2)$(li)Finished a villager's quest? He takes your report to them and comes back half a minute later with whatever they paid."
+			"text": "Bramble, the bunny courier, runs errands for you. Blow a $(l:villages/bramble#courier_horn)Courier's Horn$(/l) and he comes running.$(br2)$(li)Finished a villager's quest? He takes your report to them and comes back half a minute later with whatever they paid."
 		},
 		{
 			"type": "patchouli:text",

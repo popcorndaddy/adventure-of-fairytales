@@ -1,8 +1,8 @@
 {
 	"name": "The Thorn Dragon",
 	"icon": "iceandfire:dragonscales_moss",
-	"category": "patchouli:creatures",
-	"sortnum": 106,
+	"category": "patchouli:legends",
+	"sortnum": 12,
 	"read_by_default": true,
 	"pages": [
 		{

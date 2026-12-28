@@ -1,8 +1,8 @@
 {
 	"name": "Productive Bees",
 	"icon": "minecraft:beehive",
-	"category": "patchouli:bees",
-	"sortnum": 0,
+	"category": "patchouli:first_days",
+	"sortnum": 11,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -18,10 +18,13 @@
 			"text": "Productive bees live in an Advanced Beehive, and a Centrifuge spins their combs apart. Most come from breeding, and the Big Book of Bees knows every pairing. If a bee won't settle, check its flowers and the weather."
 		},
 		{
-			"type": "patchouli:crafting",
-			"recipe": "productivebees:guide_book",
+			"type": "patchouli:aof_guide",
+			"kind": "patchouli",
+			"id": "productivebees:guide",
+			"name": "the Big Book of Bees",
+			"item": "productivebees:guide_book",
 			"title": "Further Reading",
-			"text": "The $(l)Big Book of Bees$() goes deeper.",
+			"text": "The Big Book of Bees has everything on this, in full. You don't need the book itself to open it here.",
 			"anchor": "guide_book"
 		}
 	]

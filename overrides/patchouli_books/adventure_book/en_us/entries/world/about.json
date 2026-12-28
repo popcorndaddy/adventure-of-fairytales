@@ -1,8 +1,8 @@
 {
 	"name": "Using This Book",
 	"icon": "minecraft:book",
-	"category": "patchouli:world",
-	"sortnum": -1,
+	"category": "patchouli:pack",
+	"sortnum": 0,
 	"read_by_default": true,
 	"pages": [
 		{

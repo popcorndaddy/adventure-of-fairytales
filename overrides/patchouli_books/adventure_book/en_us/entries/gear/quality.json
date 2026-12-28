@@ -1,8 +1,8 @@
 {
 	"name": "Item Quality",
 	"icon": "minecraft:anvil",
-	"category": "patchouli:gear",
-	"sortnum": 1,
+	"category": "patchouli:first_days",
+	"sortnum": 10,
 	"read_by_default": true,
 	"pages": [
 		{

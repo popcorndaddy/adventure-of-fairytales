@@ -1,8 +1,8 @@
 {
 	"name": "Night Fury",
 	"icon": "bookofdragons:nightfury_egg",
-	"category": "patchouli:creatures",
-	"sortnum": 109,
+	"category": "patchouli:legends",
+	"sortnum": 509,
 	"read_by_default": true,
 	"pages": [
 		{

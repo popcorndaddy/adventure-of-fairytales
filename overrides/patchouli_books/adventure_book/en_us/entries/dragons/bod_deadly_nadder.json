@@ -1,8 +1,8 @@
 {
 	"name": "Deadly Nadder",
 	"icon": "bookofdragons:deadly_nadder_egg",
-	"category": "patchouli:creatures",
-	"sortnum": 111,
+	"category": "patchouli:legends",
+	"sortnum": 511,
 	"read_by_default": true,
 	"pages": [
 		{

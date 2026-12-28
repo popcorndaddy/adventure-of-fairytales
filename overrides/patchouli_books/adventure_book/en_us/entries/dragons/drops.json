@@ -1,8 +1,8 @@
 {
 	"name": "What Dragons Drop",
 	"icon": "iceandfire:dragonbone",
-	"category": "patchouli:creatures",
-	"sortnum": 101,
+	"category": "patchouli:legends",
+	"sortnum": 7,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -19,11 +19,13 @@
 			"anchor": "dragonbone_sword"
 		},
 		{
-			"type": "patchouli:crafting",
-			"recipe": "iceandfire:bestiary",
+			"type": "patchouli:aof_guide",
+			"kind": "bestiary",
+			"id": "",
+			"name": "the Bestiary",
+			"item": "iceandfire:bestiary",
 			"title": "Further Reading",
-			"text": "The $(l)Bestiary$() goes deeper.",
-			"anchor": "bestiary"
+			"text": "The Bestiary has everything on this, in full. You don't need the book itself to open it here."
 		}
 	],
 	"extra_recipe_mappings": {

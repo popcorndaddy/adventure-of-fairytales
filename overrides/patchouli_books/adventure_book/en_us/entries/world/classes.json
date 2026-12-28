@@ -1,13 +1,13 @@
 {
 	"name": "Your Path",
-	"icon": "aof_buddies:tome_of_rebirth",
-	"category": "patchouli:world",
-	"sortnum": 4,
+	"icon": "aof_buddies:effigy_of_fate",
+	"category": "patchouli:pack",
+	"sortnum": 1,
 	"read_by_default": true,
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "Soon after you first join, you choose a class (path). Each one makes you better at some things and worse at others. None of them gives starting gear.$(br2)$(li)$(l)Human$(): no bonuses, no drawbacks."
+			"text": "Soon after you first join, you choose a path. Each one makes you better at some things and worse at others. None of them gives starting gear.$(br2)$(li)$(l)Human$(): no bonuses, no drawbacks."
 		},
 		{
 			"type": "patchouli:text",
@@ -19,15 +19,31 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Your path shows as a small badge by your name. Type $(l)/class$() to look at the choices again. A $(l:world/classes#tome_of_rebirth)Tome of Rebirth$(/l) lets you choose a different one."
+			"text": "Every path has two abilities. Press $(l)Y$() for its signature ability. Sneak and press $(l)Y$() for its second ability, which unlocks at Rank II."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Paths grow from $(l)Rank I$() to $(l)Rank V$() as you do their work: Knights with melee kills, Rangers with bow kills, Mages with spells, Farmers with harvests and breeding, Miners with ore, Rogues with hits from behind, and Humans with a little of everything. Bosses count for a lot on any path."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "$(li)$(l)Rank II$(): the second ability.$(li)$(l)Rank III$(): a stronger signature ability.$(li)$(l)Rank IV$(): the path's mastery.$(li)$(l)Rank V$(): both abilities at their best."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Each path keeps its own rank, so changing paths and coming back loses nothing. Press $(l)Alt+V$(), or use the tab on the side of your inventory, to see your rank and what each one unlocks."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Your path shows as a small badge by your name. Type $(l)/class$() to look at the choices again. An $(l:world/classes#effigy_of_fate)Effigy of Fate$(/l) lets you choose a different one."
 		},
 		{
 			"type": "patchouli:crafting",
-			"recipe": "aof_buddies:tome_of_rebirth",
-			"anchor": "tome_of_rebirth"
+			"recipe": "aof_buddies:effigy_of_fate",
+			"anchor": "effigy_of_fate"
 		}
 	],
 	"extra_recipe_mappings": {
-		"aof_buddies:tome_of_rebirth": 0
+		"aof_buddies:effigy_of_fate": 0
 	}
 }

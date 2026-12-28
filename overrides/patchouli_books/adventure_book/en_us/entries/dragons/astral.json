@@ -1,8 +1,8 @@
 {
 	"name": "The Astral Dragon",
 	"icon": "iceandfire:dragonscales_nebula",
-	"category": "patchouli:creatures",
-	"sortnum": 105,
+	"category": "patchouli:legends",
+	"sortnum": 11,
 	"read_by_default": true,
 	"pages": [
 		{

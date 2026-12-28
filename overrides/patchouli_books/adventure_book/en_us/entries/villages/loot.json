@@ -1,8 +1,8 @@
 {
 	"name": "Dungeons and Loot",
 	"icon": "minecraft:chest",
-	"category": "patchouli:villages",
-	"sortnum": 2,
+	"category": "patchouli:pack",
+	"sortnum": 16,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -11,7 +11,7 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Chests sometimes hold lore books with more of the story."
+			"text": "Chests sometimes hold lore books, short pieces of the world's history written by the people who lived it."
 		}
 	]
 }

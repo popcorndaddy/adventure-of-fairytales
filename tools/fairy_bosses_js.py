@@ -1,27 +1,24 @@
-"""Writes kubejs/server_scripts/story/boss_route_pages_and_loot.js from fairy_lore.py. Usage: python3 fairy_bosses_js.py <overrides dir>"""
+"""Writes kubejs/server_scripts/story/boss_route_and_loot.js from fairy_lore.py. Usage: python3 fairy_bosses_js.py <overrides dir>"""
 import json, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fairy_lore import ROUTE, OTHER_BOSSES, PAGES
+from fairy_lore import ROUTE, OTHER_BOSSES
 
-OUT = sys.argv[1] + '/kubejs/server_scripts/story/boss_route_pages_and_loot.js'
+OUT = sys.argv[1] + '/kubejs/server_scripts/story/boss_route_and_loot.js'
 route = {}
 for pid, name, ents, reward in ROUTE:
     for e in ents:
-        route[e] = {'page': pid, 'name': name, 'reward': reward}
+        route[e] = {'id': pid, 'name': name, 'reward': reward}
 
-js = r'''// Adventures of Fairytale - bosses, eyes, Crown pieces and Apollo's pages
+js = r'''// Adventures of Fairytale - bosses, eyes, Crown pieces and shared loot
 // Generated from tools/fairy_lore.py.
 //
 // * Every player who deals at least 5% of a major boss's health counts as having fought it.
 // * Boss gear (anything that doesn't stack) is copied to every fighter. Everything that stacks is split evenly.
 // * Route bosses also give every fighter their own eye or Crown piece.
-// * Everyone within 64 blocks (and every fighter) gets that boss's page back in the Adventure Book.
 // * End Remastered eyes only exist when a boss gives them. Any other eye crumbles to dust.
 
 const ROUTE = __ROUTE__
 const OTHER_BOSSES = __OTHER__
-const PAGE_RANGE = 64
-const PAGE_TITLES = __TITLES__
 
 // A "major boss" for loot sharing: anything on the lists above, or any creature with 150+ max
 // health (so every boss from every mod counts, the Wither and Ender Dragon included), as long as
@@ -65,7 +62,7 @@ global.fairytaleIsMajor = isMajor
 global.fairytaleRouteGroup = type => routeGroup(String(type))
 
 // ---- who fought the boss
-// Anyone who took part gets a share of the loot, the eye or crown piece, and the page:
+// Anyone who took part gets a share of the loot and the eye or crown piece:
 //   swung at it or shot it (even if it blocked: startup_scripts/fighters/boss_fights.js),
 //   did it damage, or got hit by it ... and is still within FIGHT_RANGE when it dies;
 //   or simply stood within NEAR_RANGE when it died.
@@ -131,74 +128,7 @@ function rewardStack(boss, info) {
   return Item.of(info.reward)
 }
 
-// A lost page doesn't appear by itself any more: the Bunny Courier brings it (aof_buddies).
-// givePage() queues it for the player; the courier runs in, blows his horn and hands it over, and only then
-// does the page return to the Adventure Book, with its title card and tune (deliverPage below).
-function givePage(server, player, page) {
-  let pd = player.persistentData
-  let got = pd.getCompound('fairytale_pages')
-  if (got.getBoolean(page)) {                       // already delivered once: just make sure the book shows it
-    server.runCommandSilent(`advancement grant ${player.username} only kubejs:fairytale/root`)
-    server.runCommandSilent(`advancement grant ${player.username} only kubejs:fairytale/${page}`)
-    return
-  }
-  if (!FT_COURIERS) { deliverPage(server, player, page); return }
-  let q = pd.getCompound('fairytale_pending')
-  if (!q.contains(page)) { q.putDouble(page, Date.now()); pd.put('fairytale_pending', q) }
-}
-
-function deliverPage(server, player, page) {
-  let name = player.username
-  server.runCommandSilent(`advancement grant ${name} only kubejs:fairytale/root`)
-  server.runCommandSilent(`advancement grant ${name} only kubejs:fairytale/${page}`)
-  // the title card and tune only the first time this player gets this page
-  let pd = player.persistentData
-  let got = pd.getCompound('fairytale_pages')
-  if (got.getBoolean(page)) return
-  got.putBoolean(page, true)
-  pd.put('fairytale_pages', got)
-  try { global.fairytalePage(player, PAGE_TITLES[page] || 'A Torn Page') } catch (e) { console.error(`[Fairytale] page fanfare failed: ${e}`) }
-}
-
-// ---- the courier
-let FT_COURIERS = null
-try { FT_COURIERS = Java.loadClass('com.aof.buddies.courier.Couriers') } catch (e) { console.warn(`[Fairytale] Bunny Courier not available, pages arrive directly: ${e}`) }
-const COURIER_DELAY = 6000      // ms after a page is earned before he sets out
-const COURIER_RETRY = 20000     // ms before sending another if the last one never made it
-
-PlayerEvents.tick(event => {
-  let player = event.player
-  if (player.age % 20 !== 10) return
-  let pd = player.persistentData
-  let server = player.server
-  // letters he has handed over
-  let delivered = pd.getList('fairytale_delivered', 8)
-  if (delivered.size() > 0) {
-    let q = pd.getCompound('fairytale_pending')
-    for (let i = 0; i < delivered.size(); i++) {
-      let page = String(delivered.getString(i))
-      q.remove(page)
-      deliverPage(server, player, page)
-      console.info(`[Fairytale] the courier handed ${player.username} page ${page}`)
-    }
-    pd.put('fairytale_pending', q)
-    pd.remove('fairytale_delivered')
-  }
-  if (!FT_COURIERS) return
-  let q = pd.getCompound('fairytale_pending')
-  if (q.isEmpty()) return
-  if (player.isSpectator() || player.isSleeping()) return
-  // the oldest letter goes first, one courier at a time
-  let next = null, oldest = 0
-  q.getAllKeys().forEach(k => { let t = Number(q.getDouble(k)); if (next === null || t < oldest) { next = String(k); oldest = t } })
-  let now = Date.now()
-  if (now - oldest < COURIER_DELAY) return
-  if (FT_COURIERS.onTheWay(player)) return
-  if (now - Number(pd.getDouble('fairytale_courier_sent')) < COURIER_RETRY) return
-  if (FT_COURIERS.dispatch(player, next)) pd.putDouble('fairytale_courier_sent', now)
-})
-
-// ---- pages, eyes and Crown pieces
+// ---- eyes and Crown pieces
 EntityEvents.death(event => {
   let boss = event.entity
   if (boss.maxHealth >= 100) console.info(`[Fairytale] big death: ${boss.type} (killer: ${event.source.player ? event.source.player.username : 'none'})`)
@@ -229,24 +159,12 @@ EntityEvents.death(event => {
     let now = Date.now()
     fought.forEach(p => {
       let last = p.persistentData.getCompound('fairytale_rewarded')
-      if (last.contains(info.page) && now - Number(last.getDouble(info.page)) < 120000) return
-      last.putDouble(info.page, now)
+      if (last.contains(info.id) && now - Number(last.getDouble(info.id)) < 120000) return
+      last.putDouble(info.id, now)
       p.persistentData.put('fairytale_rewarded', last)
       try { hand(p, rewardStack(boss, info)) } catch (e) { console.error(`[Fairytale] reward failed for ${p.username}: ${e}`) }
     })
 
-    let told = {}
-    let tell = p => {
-      if (told[p.username]) return
-      told[p.username] = true
-      givePage(server, p, info.page)
-    }
-    try {
-      fought.forEach(tell)
-      server.players.forEach(p => {
-        if (String(p.level.dimension) === String(boss.level.dimension) && p.distanceToEntity(boss) <= PAGE_RANGE) tell(p)
-      })
-    } catch (e) { console.error(`[Fairytale] page unlock failed: ${e}`) }
   }
   if (!group) { finish(); return }
   boss.server.scheduleInTicks(20, () => {
@@ -452,30 +370,6 @@ EntityEvents.death(event => {
   server.scheduleInTicks(20, check)
 })
 
-// ---- the first night
-// Two steps: the player has to be here for some part of the night (or be asleep in a bed),
-// then the page comes the next morning. Sleeping straight through the night counts.
-PlayerEvents.tick(event => {
-  let player = event.player
-  if (player.age % 20 !== 0) return
-  let pd = player.persistentData
-  if (pd.getBoolean('fairytale_night_page')) return
-  let time = Number(player.level.getDayTime()) % 24000
-  if (!pd.getBoolean('fairytale_saw_night')) {
-    if ((time >= 13000 && time < 23500) || player.isSleeping()) pd.putBoolean('fairytale_saw_night', true)
-    return
-  }
-  if (time < 12000 && !player.isSleeping()) {
-    pd.putBoolean('fairytale_night_page', true)
-    givePage(player.server, player, 'night')
-    console.info(`[Fairytale] night page for ${player.username}`)
-  }
-})
-
-PlayerEvents.loggedIn(event => {
-  event.server.runCommandSilent(`advancement grant ${event.player.username} only kubejs:fairytale/root`)
-})
-
 // ---- eyes only come from bosses
 const EYE = /^endrem:[a-z_]+_eye$/
 PlayerEvents.inventoryChanged(event => {
@@ -513,6 +407,5 @@ ServerEvents.recipes(event => {
 })
 '''
 js = js.replace('__ROUTE__', json.dumps(route, indent=2)).replace('__OTHER__', json.dumps(OTHER_BOSSES))
-js = js.replace('__TITLES__', json.dumps({p: t for p, t, _ in PAGES}))
 open(OUT, 'w').write(js)
 print('written', len(route), 'route entities')

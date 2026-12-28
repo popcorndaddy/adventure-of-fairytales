@@ -1,8 +1,8 @@
 {
 	"name": "Wildlife",
 	"icon": "alexsmobs:animal_dictionary",
-	"category": "patchouli:creatures",
-	"sortnum": 0,
+	"category": "patchouli:first_days",
+	"sortnum": 19,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -17,11 +17,13 @@
 			"anchor": "animal_dictionary"
 		},
 		{
-			"type": "patchouli:crafting",
-			"recipe": "alexsmobs:animal_dictionary",
+			"type": "patchouli:aof_guide",
+			"kind": "stack_screen",
+			"id": "com.github.alexthe666.alexsmobs.client.gui.GUIAnimalDictionary|alexsmobs:animal_dictionary",
+			"name": "the Animal Dictionary",
+			"item": "alexsmobs:animal_dictionary",
 			"title": "Further Reading",
-			"text": "The $(l)Animal Dictionary$() goes deeper.",
-			"anchor": "animal_dictionary_2"
+			"text": "The Animal Dictionary has everything on this, in full. You don't need the book itself to open it here."
 		}
 	],
 	"extra_recipe_mappings": {

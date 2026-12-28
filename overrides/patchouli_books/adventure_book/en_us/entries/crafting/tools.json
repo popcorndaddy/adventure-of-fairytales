@@ -1,8 +1,8 @@
 {
 	"name": "Tinkers' Tools",
 	"icon": "tconstruct:pickaxe",
-	"category": "patchouli:crafting",
-	"sortnum": 1,
+	"category": "patchouli:first_days",
+	"sortnum": 6,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -46,11 +46,14 @@
 			"anchor": "hepatizon_ingot"
 		},
 		{
-			"type": "patchouli:crafting",
-			"recipe": "tconstruct:common/materials_and_you",
+			"type": "patchouli:aof_guide",
+			"kind": "mantle",
+			"id": "slimeknights.tconstruct.library.client.book.TinkerBook#MATERIALS_AND_YOU",
+			"name": "Materials and You",
+			"item": "tconstruct:materials_and_you",
 			"title": "Further Reading",
-			"text": "The $(l)Materials and You$() goes deeper. The smeltery has books of its own.",
-			"anchor": "common_materials_and_you"
+			"text": "Materials and You has everything on this, in full. You don't need the book itself to open it here.",
+			"anchor": "materials_and_you"
 		}
 	],
 	"extra_recipe_mappings": {

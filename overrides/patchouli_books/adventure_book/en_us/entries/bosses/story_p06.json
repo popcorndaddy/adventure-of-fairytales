@@ -1,8 +1,8 @@
 {
 	"name": "Captain Cornelia",
 	"icon": "endrem:black_eye",
-	"category": "patchouli:bosses",
-	"sortnum": -44,
+	"category": "patchouli:end",
+	"sortnum": 8,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -13,11 +13,11 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Story boss 6 of 17.$(br2)$(l)Where$(): the Ice Maze, a structure of frozen pirate ships over the deep frozen ocean.$(br2)$(l)The fight$(): take a Shell Horn from a pirate captain and blow it near open water to call her up."
+			"text": "$(l)Where$(): the Ice Maze, a structure of frozen pirate ships over the deep frozen ocean.$(br2)$(l)The fight$(): take a Shell Horn from a pirate captain and blow it near open water to call her up."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(l)Reward$(): everyone who fought it gets their own Black Eye. Everyone nearby gets its page of Apollo's Notes."
+			"text": "$(l)Reward$(): everyone who fought it gets their own Black Eye."
 		},
 		{
 			"type": "patchouli:spotlight",

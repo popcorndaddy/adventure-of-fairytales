@@ -1,8 +1,8 @@
 {
 	"name": "Bosses'Rise",
 	"icon": "block_factorys_bosses:knight_sword",
-	"category": "patchouli:bosses",
-	"sortnum": 2,
+	"category": "patchouli:legends",
+	"sortnum": 22,
 	"read_by_default": true,
 	"pages": [
 		{

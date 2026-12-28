@@ -1,8 +1,8 @@
 {
 	"name": "The Dead King",
 	"icon": "endrem:undead_eye",
-	"category": "patchouli:bosses",
-	"sortnum": -45,
+	"category": "patchouli:end",
+	"sortnum": 7,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -13,15 +13,11 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Story boss 5 of 17.$(br2)$(l)Where$(): on a throne in the middle of the Catacombs, a buried structure with no entrance on the surface. A Wayward Compass points to the nearest one."
+			"text": "$(l)Where$(): on a throne in the middle of the Catacombs, a buried structure with no entrance on the surface. A Wayward Compass points to the nearest one."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(l)The fight$(): clear the throne room first, then right-click or hit the corpse on the throne. He rises over about 15 seconds. At half health he collapses for a few seconds, then fights from the air."
-		},
-		{
-			"type": "patchouli:text",
-			"text": "$(l)Reward$(): everyone who fought it gets their own Undead Eye. Everyone nearby gets its page of Apollo's Notes."
+			"text": "$(l)The fight$(): clear the throne room first, then right-click or hit the corpse on the throne. He rises over about 15 seconds. At half health he collapses for a few seconds, then fights from the air.$(br2)$(l)Reward$(): everyone who fought it gets their own Undead Eye."
 		},
 		{
 			"type": "patchouli:spotlight",

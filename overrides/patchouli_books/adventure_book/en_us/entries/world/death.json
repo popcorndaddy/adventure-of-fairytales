@@ -1,8 +1,8 @@
 {
 	"name": "When You Die",
 	"icon": "minecraft:skeleton_skull",
-	"category": "patchouli:world",
-	"sortnum": 5,
+	"category": "patchouli:pack",
+	"sortnum": 6,
 	"read_by_default": true,
 	"pages": [
 		{

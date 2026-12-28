@@ -1,6 +1,6 @@
 {
 	"name": "Adventure Book",
-	"landing_text": "How the mods in this pack work, and the route to the End.$(br2)$(l)Purple words$() lead somewhere. Hover an item for $(l)R$() and $(l)U$().",
+	"landing_text": "How the pack and its mods work, chapter by chapter in the same order as the questbook.$(br2)$(l)Purple words$() lead somewhere. Hover an item for $(l)R$() and $(l)U$(). Many entries end with a button that opens that mod's own guide.",
 	"version": 2,
 	"creative_tab": "minecraft:tools_and_utilities",
 	"use_resource_pack": true,

@@ -1,8 +1,8 @@
 {
 	"name": "Paragliders",
 	"icon": "paraglider:paraglider",
-	"category": "patchouli:travel",
-	"sortnum": 4,
+	"category": "patchouli:first_days",
+	"sortnum": 14,
 	"read_by_default": true,
 	"pages": [
 		{

@@ -51,10 +51,10 @@ THEMES = {
         "gilt": {"0": (78, 50, 20), "1": (164, 118, 50), "2": (226, 184, 96)},
         "ribbon": {"X": (70, 18, 22), "Y": (160, 52, 50)},
         "R": (150, 122, 88),
-        # the Hearthcrown: three points over a band, a red stone in the middle
-        "mark": {(6, 4): "2", (8, 4): "2", (10, 4): "2", (6, 5): "1", (7, 5): "1", (8, 5): "3", (9, 5): "1",
-                 (10, 5): "1"},
-        "extra": {"3": (196, 70, 66)},
+        # a gilt five-pointed star (owner, 27 Dec: an open book with a star, in place of the old story's crown)
+        "mark": {(8, 3): "2", (7, 4): "2", (8, 4): "3", (9, 4): "2", (6, 5): "1", (7, 5): "2", (8, 5): "3", (9, 5): "2",
+                 (10, 5): "1", (7, 6): "2", (9, 6): "2", (6, 7): "1", (10, 7): "1"},
+        "extra": {"3": (255, 240, 190)},
     },
     "field_guide": {
         # Mystical Bees: the slate leather and honey gilt of its first guide, a gilt honeycomb cell holding a storm-blue spark

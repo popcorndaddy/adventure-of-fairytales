@@ -1,8 +1,8 @@
 {
 	"name": "Traders",
 	"icon": "minecraft:emerald",
-	"category": "patchouli:villages",
-	"sortnum": 1,
+	"category": "patchouli:pack",
+	"sortnum": 15,
 	"read_by_default": true,
 	"pages": [
 		{

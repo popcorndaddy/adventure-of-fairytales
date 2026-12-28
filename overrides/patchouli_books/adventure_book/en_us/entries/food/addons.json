@@ -1,7 +1,7 @@
 {
 	"name": "Delight Add-ons",
 	"icon": "farmersdelight:ratatouille",
-	"category": "patchouli:food",
+	"category": "patchouli:first_days",
 	"sortnum": 1,
 	"read_by_default": true,
 	"pages": [
@@ -15,6 +15,16 @@
 			"text": "A stove for Nether cooking.",
 			"link_recipe": true,
 			"anchor": "blackstone_stove"
+		},
+		{
+			"type": "patchouli:aof_guide",
+			"kind": "patchouli",
+			"id": "twilightdelight:twilight_guide",
+			"name": "the Twilight Delight guide",
+			"item": "twilightdelight:aurora_pie",
+			"title": "Further Reading",
+			"text": "The Twilight Delight guide has everything on this, in full. You don't need the book itself to open it here.",
+			"anchor": "aurora_pie"
 		}
 	]
 }

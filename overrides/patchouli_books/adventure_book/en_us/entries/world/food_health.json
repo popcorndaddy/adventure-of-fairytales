@@ -1,8 +1,8 @@
 {
 	"name": "A Varied Diet",
 	"icon": "farmersdelight:beef_stew",
-	"category": "patchouli:world",
-	"sortnum": 2,
+	"category": "patchouli:pack",
+	"sortnum": 4,
 	"read_by_default": true,
 	"pages": [
 		{

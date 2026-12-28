@@ -1,8 +1,8 @@
 {
 	"name": "Forbidden Tools",
 	"icon": "forbidden_arcanus:dark_rune",
-	"category": "patchouli:magic",
-	"sortnum": 5,
+	"category": "patchouli:nether",
+	"sortnum": 9,
 	"read_by_default": true,
 	"pages": [
 		{

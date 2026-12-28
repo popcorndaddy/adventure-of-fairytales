@@ -1,8 +1,8 @@
 {
 	"name": "The Aether",
 	"icon": "aether:ambrosium_shard",
-	"category": "patchouli:realms",
-	"sortnum": 3,
+	"category": "patchouli:legends",
+	"sortnum": 2,
 	"read_by_default": true,
 	"pages": [
 		{

@@ -1,8 +1,8 @@
 {
 	"name": "Aquamirae",
 	"icon": "aquamirae:frozen_key",
-	"category": "patchouli:bosses",
-	"sortnum": 3,
+	"category": "patchouli:legends",
+	"sortnum": 23,
 	"read_by_default": true,
 	"pages": [
 		{

@@ -1,8 +1,8 @@
 {
 	"name": "The Ender Dragon",
 	"icon": "kubejs:dragons_heart",
-	"category": "patchouli:bosses",
-	"sortnum": -33,
+	"category": "patchouli:end",
+	"sortnum": 19,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -13,11 +13,11 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Story boss 17 of 17.$(br2)$(l)Where$(): in the End. An Ancient Gatekeeper guards each End portal, and the portal needs twelve eyes from the bosses before it."
+			"text": "$(l)Where$(): in the End. An Ancient Gatekeeper guards each End portal, and the portal needs twelve eyes from the bosses before it."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(l)Reward$(): everyone who fought it gets their own Dragon's Heart, which joins the four pieces into the King's Crown. Everyone nearby gets its page of Apollo's Notes."
+			"text": "$(l)Reward$(): everyone who fought it gets their own Dragon's Heart, which joins the four pieces into the King's Crown."
 		},
 		{
 			"type": "patchouli:spotlight",

@@ -1,8 +1,8 @@
 {
 	"name": "Hexerei",
 	"icon": "hexerei:mixing_cauldron",
-	"category": "patchouli:magic",
-	"sortnum": 6,
+	"category": "patchouli:nether",
+	"sortnum": 7,
 	"read_by_default": true,
 	"pages": [
 		{

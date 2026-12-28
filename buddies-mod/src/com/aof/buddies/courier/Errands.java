@@ -23,7 +23,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Bramble's errands besides the story pages: quest reports for Realm RPG's villagers, and thank-you letters from
+ * Bramble's errands: quest reports for Realm RPG's villagers, and thank-you letters from
  * villages. Each player has a queue; the head of it is sent with a courier when it's due and nobody is already on
  * the way. On the hand-off the errand's items and message are given.
  */

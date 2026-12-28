@@ -1,8 +1,8 @@
 {
 	"name": "Taming a Dragon",
 	"icon": "minecraft:salmon",
-	"category": "patchouli:creatures",
-	"sortnum": 106,
+	"category": "patchouli:legends",
+	"sortnum": 16,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -20,6 +20,15 @@
 		{
 			"type": "patchouli:text",
 			"text": "The Terrible Terror, Speed Stinger and Hobgobbler can't be ridden. They're tamed as soon as they're familiar.$(br2)Any raw or cooked meat or fish counts as a meal. Food thrown on the ground counts for half."
+		},
+		{
+			"type": "patchouli:aof_guide",
+			"kind": "screen",
+			"id": "net.magister.bookofdragons.client.gui.book.BookOfDragonsScreen",
+			"name": "the Book of Dragons",
+			"item": "bookofdragons:book_of_dragons",
+			"title": "Further Reading",
+			"text": "The Book of Dragons has everything on this, in full. You don't need the book itself to open it here."
 		}
 	]
 }

@@ -1,8 +1,8 @@
 {
 	"name": "Alex's Caves",
 	"icon": "alexscaves:azure_neodymium_ingot",
-	"category": "patchouli:realms",
-	"sortnum": 2,
+	"category": "patchouli:legends",
+	"sortnum": 5,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -33,6 +33,16 @@
 			"text": "",
 			"link_recipe": true,
 			"anchor": "azure_neodymium_ingot"
+		},
+		{
+			"type": "patchouli:aof_guide",
+			"kind": "screen",
+			"id": "com.github.alexmodguy.alexscaves.client.gui.book.CaveBookScreen",
+			"name": "the Cave Book",
+			"item": "alexscaves:cave_book",
+			"title": "Further Reading",
+			"text": "The Cave Book has everything on this, in full. You don't need the book itself to open it here.",
+			"anchor": "cave_book"
 		}
 	]
 }

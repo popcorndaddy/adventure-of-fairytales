@@ -1,8 +1,8 @@
 {
 	"name": "Climbing the Tiers",
 	"icon": "mysticalagriculture:supremium_essence",
-	"category": "patchouli:magic",
-	"sortnum": 8,
+	"category": "patchouli:nether",
+	"sortnum": 15,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -115,6 +115,15 @@
 			"recipe2": "kubejs:mystical/staff/prudentium_staff",
 			"title": "Essence Staffs",
 			"anchor": "mystical_staff_inferium_staff"
+		},
+		{
+			"type": "patchouli:aof_guide",
+			"kind": "patchouli",
+			"id": "mysticalagriculture:guide",
+			"name": "the Mystical Agriculture guide",
+			"item": "mysticalagriculture:guide_book",
+			"title": "Further Reading",
+			"text": "The Mystical Agriculture guide has everything on this, in full. You don't need the book itself to open it here."
 		}
 	],
 	"extra_recipe_mappings": {

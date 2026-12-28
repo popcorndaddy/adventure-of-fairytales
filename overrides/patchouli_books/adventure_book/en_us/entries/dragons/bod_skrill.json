@@ -1,8 +1,8 @@
 {
 	"name": "Skrill",
 	"icon": "bookofdragons:skrill_egg",
-	"category": "patchouli:creatures",
-	"sortnum": 110,
+	"category": "patchouli:legends",
+	"sortnum": 510,
 	"read_by_default": true,
 	"pages": [
 		{

@@ -1,8 +1,8 @@
 {
 	"name": "Knights",
 	"icon": "minecraft:iron_sword",
-	"category": "patchouli:villages",
-	"sortnum": 4,
+	"category": "patchouli:pack",
+	"sortnum": 14,
 	"read_by_default": true,
 	"pages": [
 		{

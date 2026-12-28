@@ -1,8 +1,8 @@
 {
 	"name": "Claims and Mining",
 	"icon": "minecraft:filled_map",
-	"category": "patchouli:travel",
-	"sortnum": 3,
+	"category": "patchouli:pack",
+	"sortnum": 8,
 	"read_by_default": true,
 	"pages": [
 		{

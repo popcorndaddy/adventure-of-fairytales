@@ -1,8 +1,8 @@
 {
 	"name": "Aquaculture",
 	"icon": "minecraft:fishing_rod",
-	"category": "patchouli:food",
-	"sortnum": 2,
+	"category": "patchouli:first_days",
+	"sortnum": 16,
 	"read_by_default": true,
 	"pages": [
 		{

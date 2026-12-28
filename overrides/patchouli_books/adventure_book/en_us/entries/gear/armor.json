@@ -1,8 +1,8 @@
 {
 	"name": "Armor Mods",
 	"icon": "minecraft:netherite_chestplate",
-	"category": "patchouli:gear",
-	"sortnum": 3,
+	"category": "patchouli:first_days",
+	"sortnum": 9,
 	"read_by_default": true,
 	"pages": [
 		{

@@ -1,8 +1,8 @@
 {
-	"name": "Garden Posts and Crossing",
+	"name": "Garden Posts",
 	"icon": "mysticalbees:garden_post",
-	"category": "patchouli:bees",
-	"sortnum": 3,
+	"category": "patchouli:nether",
+	"sortnum": 17,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -38,6 +38,15 @@
 			"text": "From Thriving Stormbloom, Wardlace and Crownflower.",
 			"link_recipe": true,
 			"anchor": "charged_pollen"
+		},
+		{
+			"type": "patchouli:aof_guide",
+			"kind": "patchouli",
+			"id": "mysticalbees:field_guide",
+			"name": "the Mystical Bees Field Guide",
+			"item": "mysticalbees:field_guide",
+			"title": "Further Reading",
+			"text": "The Mystical Bees Field Guide has everything on this, in full. You don't need the book itself to open it here."
 		}
 	],
 	"extra_recipe_mappings": {

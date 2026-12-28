@@ -1,8 +1,8 @@
 {
 	"name": "Leafy's Crate",
 	"icon": "aof_buddies:sorting_crate",
-	"category": "patchouli:crafting",
-	"sortnum": 105,
+	"category": "patchouli:pack",
+	"sortnum": 11,
 	"read_by_default": true,
 	"pages": [
 		{

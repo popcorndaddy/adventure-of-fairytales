@@ -1,8 +1,8 @@
 {
 	"name": "The Gate Knight",
 	"icon": "aof_buddies:gate_knight_spawn_egg",
-	"category": "patchouli:bosses",
-	"sortnum": 9,
+	"category": "patchouli:legends",
+	"sortnum": 28,
 	"read_by_default": true,
 	"pages": [
 		{

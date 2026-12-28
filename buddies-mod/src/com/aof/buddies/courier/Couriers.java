@@ -12,40 +12,16 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * The Bunny Courier as the story's postman. The pack's story script calls {@link #dispatch} when a player has a lost
- * letter waiting; the courier runs in, blows his horn, hands it over and runs off. On the hand-off he writes the
- * letter's id into the player's persistent data ("fairytale_delivered"), which the script turns into the page.
+ * Sending the Bunny Courier: {@link Errands} calls {@link #dispatch} when a player has something waiting (a quest
+ * report, a village's letter); the courier runs in, blows his horn, hands it over and runs off.
  */
 public final class Couriers {
     private Couriers() {}
 
-    /**
-     * The letter changed hands. KubeJS keeps its own persistent data on every entity (saved apart from Forge's), and
-     * that is what the story script reads as player.persistentData, so the letter's id goes there.
-     */
+    /** The letter changed hands. */
     public static void handedOver(Player p, String letter) {
-        if (letter != null && letter.startsWith(Errands.PREFIX)) { Errands.handedOver(p, letter); return; }
-        net.minecraft.nbt.CompoundTag data = kubeData(p);
-        net.minecraft.nbt.ListTag got = data.getList("fairytale_delivered", net.minecraft.nbt.Tag.TAG_STRING);
-        got.add(net.minecraft.nbt.StringTag.valueOf(letter));
-        data.put("fairytale_delivered", got);
-        BuddiesMod.LOG.info("Bunny Courier handed {} letter {}", p.getGameProfile().getName(), letter);
-    }
-
-    private static java.lang.reflect.Method kjsData;
-    private static boolean kjsLooked;
-
-    private static net.minecraft.nbt.CompoundTag kubeData(Player p) {
-        if (!kjsLooked) {
-            kjsLooked = true;
-            try { kjsData = net.minecraft.world.entity.Entity.class.getMethod("kjs$getPersistentData"); }
-            catch (Throwable t) { BuddiesMod.LOG.warn("KubeJS persistent data not found, using Forge's: {}", t.toString()); }
-        }
-        if (kjsData != null) {
-            try { return (net.minecraft.nbt.CompoundTag) kjsData.invoke(p); }
-            catch (Throwable t) { BuddiesMod.LOG.warn("KubeJS persistent data failed: {}", t.toString()); }
-        }
-        return p.getPersistentData();
+        if (letter != null && letter.startsWith(Errands.PREFIX)) Errands.handedOver(p, letter);
+        else BuddiesMod.LOG.info("Bunny Courier handed {} an unknown letter {}", p.getGameProfile().getName(), letter);
     }
 
     /** True if a courier for this player is already on his way. */

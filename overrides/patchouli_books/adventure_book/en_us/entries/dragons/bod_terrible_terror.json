@@ -1,8 +1,8 @@
 {
 	"name": "Terrible Terror",
 	"icon": "bookofdragons:terrible_terror_scales",
-	"category": "patchouli:creatures",
-	"sortnum": 116,
+	"category": "patchouli:legends",
+	"sortnum": 516,
 	"read_by_default": true,
 	"pages": [
 		{
