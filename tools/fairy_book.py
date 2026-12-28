@@ -388,7 +388,7 @@ Dungeons, towers and ruins are scattered everywhere, and most of them are worth 
 
 Some chests are mimics.
 
-Chests sometimes hold lore books, short pieces of the world's history written by the people who lived it.
+Chests in our own cities sometimes hold the journals of the people who lived there.
 """, sort=2)
 entry('villages', 'bramble', "Bramble's Errands", 'aof_buddies:courier_horn', """
 Bramble, the bunny courier, runs errands for you. Blow a $(item)Courier's Horn$() and he comes running.

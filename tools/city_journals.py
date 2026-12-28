@@ -1,5 +1,5 @@
 """Journals that belong to one castle city each. They are baked into that city's own chests (loot tables
-chests/castle/<city>_journal), so a player only finds them by exploring that city. Same format as lore_books.py."""
+chests/castle/<city>_journal), so a player only finds them by exploring that city. Pages are filled by book_pages.py."""
 
 CITY_BOOKS = {
 'kingsreach': [

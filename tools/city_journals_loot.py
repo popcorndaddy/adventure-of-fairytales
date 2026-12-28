@@ -4,7 +4,7 @@ chest plus one of that city's journals. hilltown.py marks a few chests in each c
 import json, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from city_journals import CITY_BOOKS
-from lore_books_js import paginate
+from book_pages import paginate
 
 def snbt_str(s, q):
     return q + s.replace('\\', '\\\\').replace(q, '\\' + q) + q

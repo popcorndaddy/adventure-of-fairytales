@@ -163,4 +163,4 @@ release (#203).
 - Handoffs: `docs/handoff/` (newest first). Specs: `docs/superpowers/specs/`. Plans: `docs/superpowers/plans/`.
 - For ChatGPT: `docs/chatgpt-sync/MASTER_CONTEXT.md` (generated).
 - Art rules: `docs/art/style-guide.md`. Performance: `PERFORMANCE.md`.
-- Story sources: `tools/fairy_lore.py`, `tools/fairy_book.py`, `tools/lore_books.py`, `tools/city_journals.py`.
+- Story: the new story (on hold) is in `docs/story/`. Boss route: `tools/fairy_lore.py`; Adventure Book: `tools/fairy_book.py`; city journals: `tools/city_journals.py`.
