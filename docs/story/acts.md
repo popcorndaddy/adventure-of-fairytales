@@ -209,6 +209,16 @@ and not in another dimension. A small pop-up says he's on the way. If you're bus
 **5. People are in the world, not in your way.** Mentors and side-story characters live in villages, camps and ruins,
 the way villagers do. You meet them when you come across them. Each one is optional, and each one is worth finding.
 
+**5a. Characters appear in more than one place** (owner, 27 Dec). A story character can't be one person in one
+spot: world generation would put them somewhere unreachable or never at all. Instead:
+- Each mentor and side-story character can show up in villages, rarely: you'll come across any one of them about
+  once every 5 to 10 villages. A village has at most one of them.
+- They're travellers. Whichever copy you meet carries on the same conversation, because what they say comes from your
+  team's story so far, not from that copy. Meeting Granny Hazel in a second village is just Hazel passing through.
+- Different teams in one world each see their own story with the same characters.
+- When a character's story is over for your team (Sir Gareth's death, or a side story you finished), their copies
+  stop talking to your team about it: Gareth's copies become his old squire, who tells you what Gareth was like.
+
 **6. Choices come from what you did.** Nobody asks you to pick from a menu. If you found Finn and Granny Hazel and
 went to the Hollow before the End, you have the lullaby and the fight changes. If you didn't, you get the old fight.
 Both are real endings; neither is a failure.
