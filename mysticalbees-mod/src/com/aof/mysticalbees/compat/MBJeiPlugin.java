@@ -40,6 +40,11 @@ public final class MBJeiPlugin implements IModPlugin {
     @Override public void registerRecipes(IRecipeRegistration r) {
         r.addRecipes(CHARMS, MBJeiData.charms());
         r.addIngredientInfo(MysticalBees.GARDEN_POST_ITEM.get(), Component.translatable("tooltip.mysticalbees.garden_post"));
+        for (String[] g : MBJeiData.INFO) {
+            var stacks = MBJeiData.infoItems(g);
+            if (!stacks.isEmpty()) r.addIngredientInfo(stacks, mezz.jei.api.constants.VanillaTypes.ITEM_STACK,
+                    Component.translatable("jei.mysticalbees.info." + g[0]));
+        }
     }
 
     /** Without Storage and Industry the Moonsilver Bee's egg and comb lead nowhere, so JEI doesn't list them. */

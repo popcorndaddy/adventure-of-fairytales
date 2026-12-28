@@ -9,19 +9,19 @@
    "header": "Stormforged Ingot",
    "center": "minecraft:netherite_ingot",
    "output": "mysticalbees:stormforged_ingot",
-   "text": "Made on the $(item)Infusion Altar$(). A full set of armor takes $(bold)24$().",
+   "text": "A Netherite Ingot in the middle; Insanium Ingots, Crown Essence, the set bee's essence and the set pollen round it.",
    "i1": "mysticalagradditions:insanium_ingot",
    "i2": "mysticalbees:storm_essence",
-   "i3": "mysticalagriculture:stormbloom_essence",
+   "i3": "mysticalagriculture:crownflower_essence",
    "i4": "mysticalbees:charged_pollen",
    "i5": "mysticalagradditions:insanium_ingot",
    "i6": "mysticalbees:storm_essence",
-   "i7": "mysticalagriculture:stormbloom_essence",
+   "i7": "mysticalagriculture:crownflower_essence",
    "i8": "mysticalbees:charged_pollen"
   },
   {
    "type": "patchouli:text",
-   "text": "Every Stormforged piece is crafted from these ingots like normal armor and tools: helmet 5, chestplate 8, leggings 7, boots 4. The weapons use $(item)Blaze Rods$() for handles.$(br2)Storm Essence comes from Thunder Bees, Charged Pollen from Thriving Stormbloom crops.",
+   "text": "Each armour piece is the Lightning dragon's scale armour piece of that kind, ringed by 8 ingots: $(bold)32$() for a full set. The big weapons and the staff take a dragon bone for a handle.$(br2)The set bee's essence comes from Thunder Bees.",
    "title": "Then Craft"
   },
   {

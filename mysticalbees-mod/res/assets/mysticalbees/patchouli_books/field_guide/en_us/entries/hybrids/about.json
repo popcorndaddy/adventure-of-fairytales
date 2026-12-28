@@ -1,0 +1,18 @@
+{
+ "name": "Hybrid Crops",
+ "icon": "mysticalagriculture:honeybloom_seeds",
+ "category": "mysticalbees:hybrids",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Hybrid crops are $(bold)Mystical Agriculture crops$() that this mod adds. Their seeds are made on the $(item)Infusion Altar$() the way Mystical Agriculture makes its own: a $(item)Prosperity Seed Base$() in the middle, 4 of the tier's essence around it, and 2 of each parent's essence.",
+   "title": "Hybrid Crops"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(bold)Honeybloom$(): the first one, at Prudentium.$(li)$(bold)Set hybrids$(): one for each armour set, at Imperium.$(li)$(bold)Crown$(): the top one, at Supremium.$(li)$(bold)Side hybrids$(): Goldengrain, Witchbloom and Skybloom lead into other mods, at Tertium.$(br2)A Thriving hybrid harvest can drop its $(bold)pollen$(), which goes into that hybrid's next step.",
+   "title": "The Ladder"
+  }
+ ]
+}

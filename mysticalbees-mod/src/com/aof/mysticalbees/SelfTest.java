@@ -123,6 +123,7 @@ public final class SelfTest {
             step("Batch 7: tonics, dishes, decor blocks and the working pieces", () -> batchSeven(origin));
             step("Batch 8: other mods, trades, loot and the Elder Wyrm", this::batchEight);
             step("Batch 9: the worlds, filler bees and the side hybrids", this::batchNine);
+            step("Batch 10: JEI information pages", this::batchTen);
         } finally {
             // take charms off first, or removing a post would drop its charm into the world
             for (com.aof.mysticalbees.garden.GardenPostBlockEntity pb : posts) while (pb.hasCharm()) pb.takeCharm();
@@ -1680,6 +1681,12 @@ public final class SelfTest {
         if (loaded.test("hexerei")) check(has.apply("infusion/witchbloom_seeds"), "Witchbloom seeds load", "missing");
         if (loaded.test("aether")) check(has.apply("infusion/skybloom_seeds"), "Skybloom seeds load", "missing");
         check(com.aof.mysticalbees.worlds.WorldRules.hatch(0, 0) != null, "A Bumblezone brood can hatch a wild bee", "never hatches");
+    }
+
+    private void batchTen() {
+        for (String[] g : com.aof.mysticalbees.compat.MBJeiData.INFO)
+            check(com.aof.mysticalbees.compat.MBJeiData.infoItems(g).size() == g.length - 1,
+                    "JEI explains the " + g[0].replace('_', ' '), "one of its items is missing");
     }
 
     private void dragons() {

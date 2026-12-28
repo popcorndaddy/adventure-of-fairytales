@@ -51,4 +51,24 @@ public final class MBJeiData {
         }
         return out;
     }
+
+    /** Items whose use happens in the world, where JEI's recipe screens can't show it (rework batch 10): each gets an
+     *  information page, its text at jei.mysticalbees.info.<group>. A group covers every item named in it. */
+    public static final String[][] INFO = {
+            {"shrine", "shrine_core", "shrine_pillar", "shrine_crystal", "honey_bowl", "shrine_flagstone"},
+            {"dragon_nest", "fire_dragon_nest", "ice_dragon_nest", "lightning_dragon_nest", "dune_dragon_nest", "astral_dragon_nest", "thorn_dragon_nest", "umbral_dragon_nest"},
+            {"seeker_bee", "fire_seeker_bee", "ice_seeker_bee", "lightning_seeker_bee", "dune_seeker_bee", "astral_seeker_bee", "thorn_seeker_bee", "umbral_seeker_bee"},
+            {"ancient_amber", "ancient_amber"}, {"beekeepers_veil", "beekeepers_veil"}, {"honey_tap", "honey_tap"},
+            {"honey_pot", "honey_pot"}, {"mead_keg", "mead_keg"}, {"hand_honey_spinner", "hand_honey_spinner"},
+            {"candle_rack", "candle_rack"}, {"observation_hive", "observation_hive"}, {"bee_smoker", "bee_smoker"},
+            {"scarecrow", "scarecrow"}, {"hive_altar", "hive_altar_core"}, {"waxworm", "waxworm"}};
+
+    public static List<ItemStack> infoItems(String[] group) {
+        List<ItemStack> out = new ArrayList<>();
+        for (int i = 1; i < group.length; i++) {
+            var item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, group[i]));
+            if (item != null && item != net.minecraft.world.item.Items.AIR) out.add(new ItemStack(item));
+        }
+        return out;
+    }
 }

@@ -1,0 +1,18 @@
+{
+ "name": "The Dragon Rituals",
+ "icon": "iceandfire:dragon_bone_block",
+ "category": "mysticalbees:shrine",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Seven more rituals make the $(l:mysticalbees:dragons/bees)Dragon Bees$(/l). They work like the others, with three changes: one bowl holds $(bold)4 of that dragon$()'s blood instead of hybrid essence, the pillars carry Ice and Fire's $(bold)Dragon Bone Blocks$(), and the rune follows the dragon.",
+   "title": "Dragon Rituals"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)Fire: from a Ember Bee, Fire Rune$(li)Ice: from a Frost Bee, Ice Rune$(li)Lightning: from a Thunder Bee, Lightning Rune$(li)Dune: from a Ancient Bee, Protection Rune$(li)Astral: from a Moon Bee, Ender Rune$(li)Thorn: from a Grove Bee, Nature Rune$(li)Umbral: from a Echo Bee, Evocation Rune",
+   "title": "Which Bee, Which Rune"
+  }
+ ]
+}

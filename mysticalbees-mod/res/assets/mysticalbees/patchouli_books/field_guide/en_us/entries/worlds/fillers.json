@@ -1,0 +1,18 @@
+{
+ "name": "Bees of Other Worlds",
+ "icon": "productivebees:configurable_honeycomb",
+ "category": "mysticalbees:bees",
+ "sortnum": 41,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Six more Productive Bees, each made by feeding one of our bees the right item:$(li)$(bold)Skyroot Bee$(): a Gale Bee fed an Ambrosium Shard (Aether)$(li)$(bold)Candy Bee$(): a Meadow Bee fed Caramel (Alex's Caves)$(li)$(bold)Radon Bee$(): an Echo Bee fed Sulfur Dust (Alex's Caves)$(li)$(bold)Galena Bee$(): a Meadow Bee fed Raw Scarlet Neodymium (Alex's Caves)$(li)$(bold)Gloom Bee$(): an Echo Bee fed a Sculk Bone (Deeper and Darker)$(li)$(bold)Chorus Bee$(): a Moon Bee fed Chorus Fruit",
+   "title": "Six More Bees"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Their combs, spun in a centrifuge, give the item that made them, so a hive of them keeps you stocked.$(br2)Coarse Dirt nests also turn up in the Biomes O' Plenty and Oh The Biomes We've Gone redwood and badlands biomes.",
+   "title": "Their Combs"
+  }
+ ]
+}

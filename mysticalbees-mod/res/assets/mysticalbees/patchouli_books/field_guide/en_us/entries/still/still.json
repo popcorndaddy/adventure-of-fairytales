@@ -27,8 +27,8 @@
   },
   {
    "type": "patchouli:text",
-   "text": "A hopper or pipe can feed it from any side: honey bottles, essences, gunpowder and glass bottles all go where they belong. Honey bottles leave their empty bottle inside.$(br2)A hopper underneath takes bottled tonics out, using the glass bottles inside it.",
-   "title": "Hoppers"
+   "text": "A hopper or pipe can feed it from any side: honey bottles, essences, gunpowder and glass bottles all go where they belong. Honey bottles leave their empty bottle inside.$(br2)With Storage and Industry, the $(item)Mixing Vat$() brews every tonic too, from the same honey, bottles and essence.",
+   "title": "Hoppers and the Vat"
   }
  ]
 }

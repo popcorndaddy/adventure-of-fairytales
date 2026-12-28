@@ -1,0 +1,18 @@
+{
+ "name": "The Bumblezone",
+ "icon": "minecraft:honeycomb",
+ "category": "mysticalbees:bees",
+ "sortnum": 40,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "When a Honeycomb Brood block hatches a bee in the Bumblezone, it can be one of ours:$(li)$(bold)1 in 20$(): Meadow, Bloom, Glow or Gale, or a Productive Bees solitary bee$(li)$(bold)1 in 200$(): Rime, Frost, Thunder, Cinder, Ember, Grave, Echo or Moon$(li)$(bold)1 in 2000$(): Grove or Wraith",
+   "title": "Brood Bees"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "The Bee Queen trades for 14 kinds of wild comb from this mod, and can give Ancient Amber, Field Notes, Bloom Pollen or honeycomb back.$(br2)Honey, Honeybloom and Mystical Flower combs grow in veins through the Bumblezone's walls.",
+   "title": "The Queen and Combs"
+  }
+ ]
+}

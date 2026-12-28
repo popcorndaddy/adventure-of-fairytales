@@ -21,8 +21,8 @@
   },
   {
    "type": "patchouli:text",
-   "text": "A Gale Bee's hive works $(bold)twice as fast$() in a thunderstorm.$(br2)Lightning near a hive of Gale Bees can turn one into a $(l:mysticalbees:bees/thunder)Thunder Bee$(/l).",
-   "title": "Its Job"
+   "text": "A Gale Bee's hive works twice as fast in a thunderstorm.$(br2)A Gale Bee is the base of the $(l:mysticalbees:shrine/rituals)Thunder ritual$(/l), which makes a $(l:mysticalbees:bees/thunder)Thunder Bee$(/l).",
+   "title": "Storms"
   },
   {
    "type": "mysticalbees:centrifuge",

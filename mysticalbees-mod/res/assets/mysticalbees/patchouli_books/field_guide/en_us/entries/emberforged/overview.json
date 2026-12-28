@@ -9,7 +9,7 @@
    "item": "mysticalbees:emberforged_chestplate",
    "title": "Fire",
    "link_recipe": true,
-   "text": "Red and brass armor built around $(bold)Heat$(): set mobs alight and keep hitting them while they burn, and the Heat you build sets off a $(bold)Flashpoint$()."
+   "text": "Red and brass armor built around $(bold)Heat$(): kills fill it, and the set spends it."
   },
   {
    "type": "patchouli:text",

@@ -1,0 +1,28 @@
+{
+ "name": "Food and Mead",
+ "icon": "mysticalbees:ember_glazed_ham",
+ "category": "mysticalbees:still",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Most of these are cooked in Farmer's Delight's Cooking Pot; JEI shows each recipe.$(li)$(bold)Ember-Glazed Ham$(): Nourishment 5:00, Fire Resistance 1:00$(li)$(bold)Ember Honey Chili$(): Comfort 3:00, Fire Resistance 1:30$(li)$(bold)Storm-Glazed Wings$(): Nourishment 5:00, Speed 2:00$(li)$(bold)Bloom Pollen Salad$(): Regeneration 0:10$(li)$(bold)Rime Pollen Pudding$(): Frost Ward 3:00",
+   "title": "Dishes"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(bold)Moon Pollen Tea$(): Slow Falling 1:30$(li)$(bold)Echo Pollen Porridge$(): Lucid 5:00: the Warden's Darkness can't blind you$(li)$(bold)Dragon Honey-Glazed Roast$(): Nourishment 10:00, Strength 3:00$(li)$(bold)Honeycomb Toast$(): Haste 1:00$(li)$(bold)Ancient Honey Bread$(): Nourishment 3:00",
+   "title": "More Dishes"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "The $(bold)Mead Keg$() takes up to 4 honey bottles and as much water. After 5 minutes it holds that many Mead (Comfort 4:00 and a little healing). Crouch and use it to see how it's going.$(br2)The placed $(bold)Glow Honey Cake$() gives light; each bite gives Night Vision, and a knife cuts it into Honey Cake Slices.",
+   "title": "Mead and Cake"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Meadow and Bloom Combs sometimes give a $(bold)Waxworm$(), a fishing bait for Aquaculture and Tide.",
+   "title": "Waxworms"
+  }
+ ]
+}

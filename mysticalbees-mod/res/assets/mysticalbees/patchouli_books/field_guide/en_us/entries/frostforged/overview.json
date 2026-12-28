@@ -9,7 +9,7 @@
    "item": "mysticalbees:frostforged_chestplate",
    "title": "Ice",
    "link_recipe": true,
-   "text": "Ice-blue and silver armor built around $(bold)Chill$(): stack it on mobs until they freeze solid, and spend the $(bold)Frost$() you build on walls of ice and bouncing throws."
+   "text": "Ice-blue and silver armor built around $(bold)Chill$() and $(bold)Frost$(): its weapons chill and freeze mobs, kills fill Frost, and the set spends it."
   },
   {
    "type": "patchouli:text",

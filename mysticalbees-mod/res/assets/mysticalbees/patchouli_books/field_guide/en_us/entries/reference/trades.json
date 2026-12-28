@@ -1,0 +1,18 @@
+{
+ "name": "Trades and Loot",
+ "icon": "minecraft:emerald",
+ "category": "mysticalbees:reference",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Beekeeper villagers$() (Productive Bees) take Field Notes pages for Bee Cages, Bloom Pollen, honey treats, a bee spell scroll and, at master level, a caged wild bee.$(br2)The $(bold)wandering trader$() sometimes sells one wild bee's spawn egg.",
+   "title": "Trades"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Dungeon, mineshaft and structure chests can each hold, on their own roll:$(li)a caged wild bee (5%)$(li)Ancient Amber (8%)$(li)Waxworms (12%)$(li)the Beekeeper's Veil (3%)$(li)a bee spell scroll (5%)$(br2)Dragon hoards hold the $(l:mysticalbees:dragons/templates)Dragon Upgrade Templates$(/l).",
+   "title": "Loot"
+  }
+ ]
+}

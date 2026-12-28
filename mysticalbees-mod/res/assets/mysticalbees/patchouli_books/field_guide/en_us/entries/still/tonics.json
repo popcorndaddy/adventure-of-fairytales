@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "What goes in decides the tonic. Splash Tonics thrown at players and mobs work like splash potions: the closer, the longer the effect lasts.",
+   "text": "What goes in decides the tonic. Each one is a potion effect with an extra of its own. Splash Tonics thrown at players and mobs work like splash potions: the closer, the longer the effect lasts.",
    "title": "Tonics"
   },
   {
@@ -16,7 +16,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(bold)Honeybloom Essence$(br2)$()Thrown on a Productive Bees hive: its bees work $(bold)twice as fast$() for 10 minutes. Always a Splash Tonic.",
+   "text": "$(bold)Honeybloom Essence$(br2)$()Thrown on a Productive Bees hive: its bees work $(bold)twice as fast$() for 6 minutes. A second one doesn't add time. Always a Splash Tonic.",
    "title": "Tonic of the Hive"
   },
   {
@@ -26,12 +26,12 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(bold)Storm Essence$(br2)$()Speed II and Haste for 3:00.",
+   "text": "$(bold)Storm Essence$(br2)$()Speed II and $(bold)Gale$() for 3:00. With Paragliders, Gale gives back half the stamina you spend gliding.",
    "title": "Tonic of the Storm"
   },
   {
    "type": "patchouli:text",
-   "text": "$(bold)Ember Essence$(br2)$()Fire Resistance and Strength for 3:00.",
+   "text": "$(bold)Ember Essence$(br2)$()Fire Resistance and $(bold)Kindling$() for 3:00: your melee hits set mobs alight.",
    "title": "Tonic of Embers"
   },
   {
@@ -41,18 +41,33 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(bold)Mossbloom Essence$(br2)$()Regeneration II for 1:00.",
+   "text": "$(bold)Mossbloom Essence$(br2)$()Regeneration II and $(bold)Shared Bloom$() for 1:00: players and your tamed pets within 6 blocks heal too.",
    "title": "Tonic of Verdance"
   },
   {
    "type": "patchouli:text",
-   "text": "$(bold)Echo Pollen$(br2)$()Night Vision and $(bold)Hush$() for 3:00. With Hush, your steps make no vibration, so sculk sensors and the Warden don't hear you walk.",
+   "text": "$(bold)Echo Pollen$(br2)$()Night Vision and $(bold)Echo Sense$() for 3:00: every 10 seconds the cave walls within 16 blocks show through solid stone for a moment.",
    "title": "Tonic of Echoes"
   },
   {
    "type": "patchouli:text",
-   "text": "$(bold)Ancient Nectar$(br2)$()Luck II for 5:00: better finds when fishing and brushing.",
+   "text": "$(bold)Ancient Wax$(br2)$()Luck II for 5:00, and a 1 in 4 chance of a second catch when fishing.",
    "title": "Tonic of the Ancients"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Verdant Essence$(br2)$()Haste and $(bold)Steadfast$() for 3:00: nothing knocks you back.",
+   "title": "Tonic of the Grove"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Soul Essence$(br2)$()$(bold)Haunting$() for 3:00: your Iron's Spells summons last half as long again, and enemies near you glow.",
+   "title": "Tonic of the Wraith"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Seven more, one from each Dragon Bee's essence: for a minute that dragon's breath can't hurt you (fire, frost, lightning, sand and the rest). A dragon's bite and claws still do.",
+   "title": "Dragon Tonics"
   },
   {
    "type": "patchouli:text",

@@ -6,8 +6,8 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Productive Bees' $(item)wax$() makes a family of building blocks, paler and smoother than a honeycomb block.$(li)$(bold)Smooth Beeswax$(): four wax$(li)$(bold)Beeswax Tiles$(): four Smooth Beeswax make four$(li)$(bold)Carved Beeswax$(): two Smooth Beeswax Slabs, one on the other$(br)Smooth Beeswax and Beeswax Tiles also come as stairs and slabs, and a stonecutter makes all of them.",
-   "title": "Beeswax"
+   "text": "Wax from your bees makes $(bold)62$() building blocks: Beeswax Bricks; Soul, Glow, Ancient and Frost Wax, each smooth, as bricks and as tiles; Hive Stone, Hive Deepslate and Hive Blackstone; three Comb Panels; Honey Glass and Hex Glass with panes; and lanterns. Most have stairs, slabs and walls, and a stonecutter makes them too.",
+   "title": "Building Blocks"
   },
   {
    "type": "patchouli:crafting",

@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "In a thunderstorm, every Thriving crop within 8 blocks of a working Thunder Bee hive grows a stage every minute, and hybrid seeds turn up there three times as often.$(br2)About one minute in four, a harmless bolt (no fire, no damage) strikes one of those crops and leaves Charged Pollen.",
+   "text": "In a thunderstorm, every Thriving crop within 8 blocks of a working Thunder Bee hive grows a stage every minute.$(br2)About one minute in four, a harmless bolt (no fire, no damage) strikes one of those crops and leaves Charged Pollen.",
    "title": "Storm-Fed Field"
   },
   {

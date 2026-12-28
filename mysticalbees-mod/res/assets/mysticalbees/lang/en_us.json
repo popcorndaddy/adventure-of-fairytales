@@ -846,5 +846,20 @@
   "entity.productivebees.radon_bee": "Radon Bee",
   "entity.productivebees.galena_bee": "Galena Bee",
   "entity.productivebees.gloom_bee": "Gloom Bee",
-  "entity.productivebees.chorus_bee": "Chorus Bee"
+  "entity.productivebees.chorus_bee": "Chorus Bee",
+  "jei.mysticalbees.info.shrine": "The Bee Shrine changes a caged bee into a rarer one. Build it as the Shrine Core's outline shows: a 7 by 7 Shrine Flagstone floor, the Core in the middle, a Shrine Pillar on each corner with the ritual's block and a Shrine Crystal on top, and a Honey Bowl in the middle of each side. Right-click the Core with a caged bee and 2 Nursery Wax, fill the bowls, then right-click the Core with an empty hand. The Field Guide lists every ritual.",
+  "jei.mysticalbees.info.dragon_nest": "Found a few blocks from a sleeping stage 5 dragon of the same kind, and dropped by one when it is slain, with 1 or 2 Dragon Bees inside. Dragons can't break it. Coming within 6 blocks wakes the dragon.",
+  "jei.mysticalbees.info.seeker_bee": "Throw it and it flies toward the nearest stage 5 dragon of its kind that has been seen, or toward that dragon's kind of land, within 2000 blocks. It is lost one time in five.",
+  "jei.mysticalbees.info.ancient_amber": "Brushing Suspicious Sand and Gravel sometimes knocks a piece loose, and so does brushing Alex's Caves' amber. Also found in dungeon chests and traded by the Bumblezone's Bee Queen. On the Infusion Altar it gives a Bee Cage with an Ancient Bee.",
+  "jei.mysticalbees.info.beekeepers_veil": "Found in dungeon chests. Worn in a Curios slot, or carried without Curios, it stops every bee from turning on you.",
+  "jei.mysticalbees.info.honey_tap": "Place it on a hive, nest or honey block. Use a Glass Bottle on it to draw honey without angering the bees. Left open, it fills a Honey Pot under the spout.",
+  "jei.mysticalbees.info.honey_pot": "Holds 2000 mB of honey. Takes Honey Bottles and fills Glass Bottles, and works with pipes. Eat a spoonful from it to cure poison.",
+  "jei.mysticalbees.info.mead_keg": "Put in up to 4 Honey Bottles and as much water. After 5 minutes it holds that many Mead. Crouch and use it to see how it's going.",
+  "jei.mysticalbees.info.hand_honey_spinner": "Put a comb in and turn the crank. It gives what a Centrifuge gives. Honey runs into a Honey Pot below or in front, or into bottles.",
+  "jei.mysticalbees.info.candle_rack": "Hang String on it as wicks, then dip them twice in wax. After 30 seconds the candles are set: plain, Glow Wax or Soul Wax.",
+  "jei.mysticalbees.info.observation_hive": "Shows the bees at work. Next to a hive, it shows how many bees are home, and a comparator reads it.",
+  "jei.mysticalbees.info.bee_smoker": "Calms bees in its smoke. Used on a hive, it smokes it for a minute, so you can take its honey in peace.",
+  "jei.mysticalbees.info.scarecrow": "Two blocks tall. Crows and rabbits keep away from it.",
+  "jei.mysticalbees.info.hive_altar": "Turns an Infusion Altar into a Hive Altar, which makes 8 infusions at once. The Awakened Hive Altar makes 16.",
+  "jei.mysticalbees.info.waxworm": "Found now and then in Meadow and Bloom Combs. A fishing bait for Aquaculture and Tide."
 }

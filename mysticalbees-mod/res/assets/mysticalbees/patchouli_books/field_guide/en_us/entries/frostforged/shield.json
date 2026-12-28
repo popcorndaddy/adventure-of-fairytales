@@ -8,12 +8,12 @@
    "type": "patchouli:spotlight",
    "item": "mysticalbees:glacier_ward",
    "title": "Glacier Ward",
-   "text": "A shield that never breaks. Each blocked hit adds 8 Frost and 1 Chill to the attacker. A block at $(bold)full Frost$() freezes every hostile mob within 3 blocks and empties the bar. Built in: Thorns III."
+   "text": "A shield that never breaks. Each blocked hit adds 1 Chill to the attacker. A block at $(bold)full Frost$() freezes every hostile mob within 3 blocks and empties the bar. Built in: Thorns III."
   },
   {
    "type": "patchouli:crafting",
    "recipe": "mysticalbees:sets/glacier_ward",
-   "text": "Its handle is woven with Wardweave."
+   "text": "5 ingots, a Nursery Wax and the set hybrid's essence."
   }
  ]
 }

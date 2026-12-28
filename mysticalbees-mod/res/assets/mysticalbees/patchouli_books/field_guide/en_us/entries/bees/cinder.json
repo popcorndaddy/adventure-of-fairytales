@@ -28,7 +28,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Near its hive (up to 5 blocks away) a Cinder Bee clears snow layers and melts ice. Where it's cold enough to snow, including winter with Serene Seasons, it also helps crops there grow now and then.",
+   "text": "Near its hive (up to 5 blocks away) a Cinder Bee clears snow and melts ice, warms the hives of heat-loving bees within 5 blocks, and cooks raw food dropped within 4 blocks.",
    "title": "Its Job"
   },
   {

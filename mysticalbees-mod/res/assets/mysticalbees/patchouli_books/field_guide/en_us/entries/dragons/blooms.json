@@ -1,0 +1,18 @@
+{
+ "name": "Dragonblooms and Essence",
+ "icon": "mysticalbees:fire_dragonbloom_seeds",
+ "category": "mysticalbees:dragons",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Each Dragon Bee's flower is its Dragonbloom. 4 wheat seeds and one of that dragon's scales make 4 seeds. A grown one drops more seeds and, half the time, its essence.",
+   "title": "Dragonblooms"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)Dragonforge bricks from 2 scales and 4 essence instead of 5 scale blocks.$(li)Dragon Meal from any dragon essence, 2 bone meal and a bone.$(li)Seeker Bees.$(li)The Dragon tonics: that dragon's breath can't hurt you for a minute.",
+   "title": "Uses"
+  }
+ ]
+}

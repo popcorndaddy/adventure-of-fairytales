@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Bees also tend $(item)wheat, carrots, potatoes, beetroot$(), and $(item)melon and pumpkin stems$().$(br2)Two visits make one grow faster for 10 minutes, like a Thriving Mystical Agriculture crop. They don't give extra essence, since they have none, and Jade shows them as $(bold)Pollinated$().",
+   "text": "Bees tend $(bold)every farm crop$(): wheat, carrots, potatoes, beetroot, melon and pumpkin stems, and any other mod's crop that grows in stages. Two visits make one grow faster for 10 minutes, like a Thriving Mystical Agriculture crop. They give no extra essence, since they have none.",
    "title": "Everyday Crops"
   },
   {

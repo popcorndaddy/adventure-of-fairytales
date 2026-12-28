@@ -7,28 +7,28 @@
   {
    "type": "patchouli:spotlight",
    "item": "mysticalbees:smoulder_pollen",
-   "text": "Thriving $(item)Cinderbloom$() can drop it at harvest. On a Garden Post, it makes crossing into Cinderbloom 5 times as likely.",
+   "text": "Thriving $(item)Cinderbloom$() can drop it at harvest. Two go into the Emberforged Ingot.",
    "link_recipe": true,
    "title": "Smoulder Pollen"
   },
   {
    "type": "patchouli:spotlight",
    "item": "mysticalbees:hoarfrost_pollen",
-   "text": "Thriving $(item)Rimebloom$() can drop it at harvest. On a Garden Post, it makes crossing into Rimebloom 5 times as likely.",
+   "text": "Thriving $(item)Rimebloom$() can drop it at harvest. Two go into the Frostforged Ingot.",
    "link_recipe": true,
    "title": "Hoarfrost Pollen"
   },
   {
    "type": "patchouli:spotlight",
    "item": "mysticalbees:moss_pollen",
-   "text": "Thriving $(item)Mossbloom$() can drop it at harvest. On a Garden Post, it makes crossing into Mossbloom 5 times as likely.",
+   "text": "Thriving $(item)Mossbloom$() can drop it at harvest. Two go into the Verdantforged Ingot.",
    "link_recipe": true,
    "title": "Moss Pollen"
   },
   {
    "type": "patchouli:spotlight",
    "item": "mysticalbees:dusk_pollen",
-   "text": "Thriving $(item)Duskshade$() can drop it at harvest. On a Garden Post, it makes crossing into Duskshade 5 times as likely.",
+   "text": "Thriving $(item)Duskshade$() can drop it at harvest. Two go into the Soulforged Ingot.",
    "link_recipe": true,
    "title": "Dusk Pollen"
   }

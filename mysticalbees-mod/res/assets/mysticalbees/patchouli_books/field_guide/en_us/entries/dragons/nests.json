@@ -1,0 +1,18 @@
+{
+ "name": "Dragon Bee Nests",
+ "icon": "mysticalbees:fire_dragon_nest",
+ "category": "mysticalbees:dragons",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "A sleeping wild $(bold)stage 5$() dragon has one Dragon Bee Nest a few blocks from it. Come within 6 blocks and the dragon wakes. A stage 5 dragon you slay drops its nest with 1 or 2 bees inside.$(br2)Dragons can't break these nests.",
+   "title": "Finding One"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "A $(bold)Seeker Bee$() (that dragon's essence, honeycomb and an ender pearl) flies like an Eye of Ender toward the nearest stage 5 dragon of its kind that has been seen, or else toward that dragon's kind of land, within 2000 blocks. It is lost one time in five. If there's nowhere to go, it says so and isn't used.",
+   "title": "Seeker Bees"
+  }
+ ]
+}

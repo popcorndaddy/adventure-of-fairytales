@@ -1,0 +1,33 @@
+{
+ "name": "Honeybloom",
+ "icon": "mysticalagriculture:honeybloom_seeds",
+ "category": "mysticalbees:hybrids",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Honeybloom Seeds",
+   "center": "mysticalagriculture:prosperity_seed_base",
+   "output": "mysticalagriculture:honeybloom_seeds",
+   "text": "Inferium Essence and Bloom Pollen around Prudentium.",
+   "i1": "mysticalagriculture:prudentium_essence",
+   "i2": "mysticalagriculture:inferium_essence",
+   "i3": "mysticalagriculture:prudentium_essence",
+   "i4": "mysticalbees:bloom_pollen",
+   "i5": "mysticalagriculture:prudentium_essence",
+   "i6": "mysticalagriculture:inferium_essence",
+   "i7": "mysticalagriculture:prudentium_essence",
+   "i8": "mysticalbees:bloom_pollen"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Its essence feeds the Nursery Bee and goes into the $(l:mysticalbees:hybrids/crown)Crown seeds$(/l).$(br2)A Thriving Honeybloom harvest can drop $(bold)Bloom Pollen$(), and Bloom Pollen from $(l:mysticalbees:pollination/bloom)pollination$(/l) is most common on Honeybloom.",
+   "title": "Uses"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "The $(bold)Nursery Bee$() (made by breeding, see JEI) works Honeybloom crops. Its comb gives $(bold)Nursery Wax$(), which seals the shields and goes into the shrine's jar.",
+   "title": "The Nursery Bee"
+  }
+ ]
+}

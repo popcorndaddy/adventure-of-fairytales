@@ -1,0 +1,90 @@
+{
+ "name": "Building the Shrine",
+ "icon": "mysticalbees:shrine_core",
+ "category": "mysticalbees:shrine",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:multiblock",
+   "name": "The Shrine",
+   "multiblock": {
+    "mapping": {
+     "C": "mysticalbees:shrine_crystal[glow=rest]",
+     "S": "aether:blue_aercloud",
+     "P": "mysticalbees:shrine_pillar[half=upper]",
+     "p": "mysticalbees:shrine_pillar[half=lower]",
+     "K": "mysticalbees:shrine_core[half=upper]",
+     "0": "mysticalbees:shrine_core[half=lower]",
+     "B": "mysticalbees:honey_bowl",
+     "F": "mysticalbees:shrine_flagstone"
+    },
+    "pattern": [
+     [
+      "C     C",
+      "       ",
+      "       ",
+      "       ",
+      "       ",
+      "       ",
+      "C     C"
+     ],
+     [
+      "S     S",
+      "       ",
+      "       ",
+      "       ",
+      "       ",
+      "       ",
+      "S     S"
+     ],
+     [
+      "P     P",
+      "       ",
+      "       ",
+      "   K   ",
+      "       ",
+      "       ",
+      "P     P"
+     ],
+     [
+      "p  B  p",
+      "       ",
+      "       ",
+      "B  0  B",
+      "       ",
+      "       ",
+      "p  B  p"
+     ],
+     [
+      "FFFFFFF",
+      "FFFFFFF",
+      "FFFFFFF",
+      "FFFFFFF",
+      "FFFFFFF",
+      "FFFFFFF",
+      "FFFFFFF"
+     ]
+    ],
+    "symmetrical": false
+   },
+   "enable_visualize": true,
+   "text": "A 7 by 7 floor of Shrine Flagstone, the two-high Shrine Core in the middle, a Shrine Pillar on each corner with the ritual's block and a Shrine Crystal on top, and a Honey Bowl in the middle of each side."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Hold the Shrine Core to see the outline of the whole shrine; it stays until every block is placed. The core never places blocks for you.$(br2)The block on the pillars depends on the ritual (the picture shows the Thunder one).",
+   "title": "The Outline"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:shrine/shrine_core",
+   "recipe2": "mysticalbees:shrine/shrine_pillar",
+   "title": "Its Blocks"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:shrine/shrine_crystal",
+   "recipe2": "mysticalbees:shrine/honey_bowl"
+  }
+ ]
+}

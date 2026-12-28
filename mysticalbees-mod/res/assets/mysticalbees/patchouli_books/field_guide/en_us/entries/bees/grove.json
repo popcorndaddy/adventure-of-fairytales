@@ -1,0 +1,27 @@
+{
+ "name": "Grove Bee",
+ "icon": "mysticalbees:grove_comb",
+ "category": "mysticalbees:bees",
+ "sortnum": 30,
+ "pages": [
+  {
+   "type": "patchouli:entity",
+   "entity": "mysticalbees:grove_bee",
+   "name": "Grove Bee",
+   "scale": 1.0,
+   "text": "A quiet bee of old roots. Made from a Bloom Bee by the Grove ritual, and now and then found in nests on lush cave ceilings."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Hostile mobs within 6 blocks of its hive are held by roots for a moment and take a prick of thorn damage, every 3 seconds. Players and pets are left alone.",
+   "title": "Its Job"
+  },
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:verdant_essence",
+   "text": "Its comb gives Verdant Essence, which goes into the Verdantforged Ingot.",
+   "link_recipe": true,
+   "title": "Verdant Essence"
+  }
+ ]
+}

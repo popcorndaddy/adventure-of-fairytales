@@ -6,8 +6,8 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "title": "Bloom",
-   "text": "Bloom goes from $(bold)0 to 100$() and shows as a small green bar beside a Verdantforged weapon in your hotbar or offhand.$(li)Melee hit: +3 (+5 under open sky or near flowers)$(li)Kill: +8$(li)Block with the Bramble Ward: +5$(li)Stand among flowers: +1 a second$(br)Out of a fight it fades by 1 a second."
+   "text": "Bloom goes from 0 to 100 and shows as a thin bar beside a Verdantforged weapon in your hotbar or offhand. Only $(bold)killing hostile mobs$() fills it: 10 kills take it from empty to full, wearing a piece or holding a set weapon. Kills count $(bold)half again$() in daylight under open sky, and each armour piece with its $(l:mysticalbees:dragons/templates)dragon upgrade$(/l) adds 15%.$(br2)It never drains on its own and stays when you die.",
+   "title": "Bloom"
   },
   {
    "type": "patchouli:text",

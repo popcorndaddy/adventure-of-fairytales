@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "A Garden Post holds $(bold)one charm$(). The charm helps every crop around the post for as long as it hangs there. Charms never wear out.",
+   "text": "A Garden Post has $(bold)three hooks$(), one for each kind of charm: $(bold)growth$() (the front), $(bold)Thriving$() (the side to its right) and $(bold)harvest$() (the other side). Charms help every crop round the post and never wear out.",
    "title": "What It's For"
   },
   {
@@ -16,7 +16,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)$(bold)Right-click$() with a charm to hang it.$(li)$(bold)Right-click$() with an empty hand to take it back.$(li)A post that already has a charm won't take a second one.$(li)Breaking the post drops the charm too.",
+   "text": "$(li)Right-click with a charm to hang it on its hook.$(li)Right-click with an empty hand to take back the newest charm.$(li)A hook holds one charm.$(li)Breaking the post drops its charms.",
    "title": "Using It"
   },
   {
@@ -76,7 +76,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)$(l:mysticalbees:cross/charms)Honeycomb Wreath$(/l): crops grow faster$(li)$(l:mysticalbees:cross/charms)Bloom Bundle$(/l): Thriving lasts longer$(li)$(l:mysticalbees:cross/charms)Essence Charms$(/l): more essence$(li)$(l:mysticalbees:cross/crossing)Hybrid pollens$(/l): crossing is more likely$(br2)JEI's $(bold)Garden Post Charms$() page lists them all with their numbers.",
+   "text": "$(li)Growth: Honeycomb Wreath and Greater Wreath, Season, Orchard, Reed, Herbalist's and Shepherd's Charms.$(li)Thriving: Bloom Bundle and Greater Bloom Bundle.$(li)Harvest: the Essence Charms and the Rich Soil Charm.",
    "title": "The Charms"
   }
  ]

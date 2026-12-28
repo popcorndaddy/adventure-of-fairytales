@@ -1,0 +1,23 @@
+{
+ "name": "Working Pieces",
+ "icon": "mysticalbees:honey_tap",
+ "category": "mysticalbees:decor",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(bold)Honey Tap$(): on a hive, nest or honey block: a glass bottle draws the honey without angering the bees; left open, it fills a Honey Pot under the spout$(li)$(bold)Honey Pot$(): holds 2000 mb of honey, takes and gives bottles, works with pipes, and a spoonful cures poison$(li)$(bold)Hand Honey Spinner$(): crank a comb by hand (48 quarter turns) for what a centrifuge gives$(li)$(bold)Observation Hive$(): watch the bees crawl on the comb; beside a hive it shows and signals how many are home",
+   "title": "Working Pieces"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(bold)Candle Rack$(): string wicks and dip them twice in wax: plain, Glow or Soul Wax candles$(li)$(bold)Comb Wind Chime$(): swings and rings with the wind; gives a redstone signal outdoors$(li)$(bold)Bee Weathervane$(): turns with the wind and spins in a thunderstorm; it weathers like copper$(li)$(bold)Scarecrow$(): two blocks tall; crows and rabbits keep away from your crops$(li)$(bold)Hanging Hive Lamp$(): a bright lantern that hangs or stands",
+   "title": "More of Them"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "The $(bold)Bee Smoker$() (128 puffs, mended with leather) calms bees in its smoke and smokes a hive for a minute, so you can take from it in peace.$(br2)The $(bold)Beekeeper's Veil$(), found in dungeon chests, keeps every bee from turning on you while you wear it (or carry it, without Curios): break a hive or take its honey and none comes for you.",
+   "title": "Smoker and Veil"
+  }
+ ]
+}

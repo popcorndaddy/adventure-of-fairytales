@@ -1,0 +1,34 @@
+{
+ "name": "The Hive Altar",
+ "icon": "mysticalbees:hive_altar_core",
+ "category": "mysticalbees:hybrids",
+ "sortnum": 5,
+ "pages": [
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:hive_altar_core",
+   "text": "4 Crown Essence round a Nether Star, Imperium Essence in the corners.",
+   "title": "Hive Altar Core"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Put the offering on a finished $(item)Infusion Altar$()'s pedestals: $(bold)Imperium Essence$() on the four sides, $(bold)Ancient Wax$() and $(bold)honeycomb blocks$() between them. Right-click the altar with the Core. Over 8 seconds the altar and pedestals reshape into a Hive Altar. One of each offering is used.",
+   "title": "Upgrading"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "The altar and each pedestal hold a $(bold)whole stack$(). Start it as before (redstone or the $(item)Wand$()) and it runs $(bold)up to 8$() of one infusion at once, as many as the smallest stack allows, in the time of one.$(br2)Right-click with a stack to set it down or add to it, and with an empty hand to take it back.",
+   "title": "8 at Once"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "The $(bold)Awakened Hive Altar$() runs $(bold)16$() at once in half the time. Two ways to make it, the same cost:$(li)Right-click a Hive Altar holding a Sempiternal Sanctum Essence, with the ingredients of Mystical Agriculture's Awakening Altar on the pedestals, one each.$(li)Right-click an Awakening Altar with a Hive Altar Core, a Sanctum Essence on the altar and the Hive offering round the ring.",
+   "title": "Awakened"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Breaking an upgraded block gives back what it was made from.",
+   "title": "Taking It Apart"
+  }
+ ]
+}

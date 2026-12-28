@@ -9,20 +9,20 @@
    "header": "Frostforged Ingot",
    "center": "minecraft:netherite_ingot",
    "output": "mysticalbees:frostforged_ingot",
-   "text": "Made on the $(item)Infusion Altar$(). A full set of armor takes $(bold)24$().",
+   "text": "A Netherite Ingot in the middle; Insanium Ingots, Crown Essence, the set bee's essence and the set pollen round it.",
    "i1": "mysticalagradditions:insanium_ingot",
    "i2": "mysticalbees:frost_essence",
-   "i3": "mysticalagriculture:rimebloom_essence",
+   "i3": "mysticalagriculture:crownflower_essence",
    "i4": "mysticalbees:hoarfrost_pollen",
    "i5": "mysticalagradditions:insanium_ingot",
    "i6": "mysticalbees:frost_essence",
-   "i7": "mysticalagriculture:rimebloom_essence",
+   "i7": "mysticalagriculture:crownflower_essence",
    "i8": "mysticalbees:hoarfrost_pollen"
   },
   {
    "type": "patchouli:text",
-   "title": "Then Craft",
-   "text": "Every Frostforged piece is crafted from these ingots like normal armor and tools. The weapons use $(item)Blaze Rods$() for handles.$(br2)Frost Essence comes from spinning Frost Combs in a centrifuge, Thriving Rimebloom crops sometimes drop Hoarfrost Pollen at harvest, and Rimebloom Essence from the Rimebloom cultivar."
+   "text": "Each armour piece is the Ice dragon's scale armour piece of that kind, ringed by 8 ingots: $(bold)32$() for a full set. The big weapons and the staff take a dragon bone for a handle.$(br2)The set bee's essence comes from Frost Bees.",
+   "title": "Then Craft"
   },
   {
    "type": "patchouli:crafting",

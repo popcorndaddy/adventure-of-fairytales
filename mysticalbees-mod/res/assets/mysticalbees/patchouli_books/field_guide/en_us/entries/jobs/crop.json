@@ -1,0 +1,28 @@
+{
+ "name": "Crop Bee Jobs",
+ "icon": "mysticalagriculture:inferium_essence",
+ "category": "mysticalbees:jobs",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Our Mystical Agriculture bees work with your farm rather than replacing it. Each helps within $(bold)6 blocks$() of its hive, and its comb gives one essence about 1 time in 5.",
+   "title": "Crop Bees"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(bold)Cow, Pig, Chicken, Sheep, Rabbit, Turtle$(): animals near the hive grow up and breed again about twice as fast. Chickens lay twice as often, sheep regrow wool faster, turtle eggs hatch sooner.$(li)$(bold)Cow, Pig, Rabbit$(): kills near the hive often drop extra. Milking may fill a second bucket.",
+   "title": "Animals"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(bold)Squid$(): fishing nearby sometimes brings up extra treasure.$(li)$(bold)Fish$(): hooks nearby bite twice as fast.$(li)$(bold)Earth$(): farmland stays wet.$(li)$(bold)Dirt$(): composters fill faster.$(li)$(bold)Nature$(): saplings grow faster; leaves drop more saplings and apples.$(li)$(bold)Honey$(): beehives nearby fill with honey faster.",
+   "title": "Farm"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(bold)Mystical Flower$(): other hives nearby find flowers sooner.$(li)$(bold)Air$(): dropped items drift to the hive and fall into the container under it.$(li)$(bold)Fire$(): raw food dropped nearby comes out cooked.$(li)$(bold)Deepslate$(): explosions break no blocks near the hive.$(li)$(bold)Nether, Nether Quartz$(): fungi, Nether crops and budding amethyst grow faster.$(li)$(bold)Spider$(): webs Bee Silk round hostile mobs.",
+   "title": "Everything Else"
+  }
+ ]
+}
