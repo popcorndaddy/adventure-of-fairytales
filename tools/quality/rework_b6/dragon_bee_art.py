@@ -125,13 +125,14 @@ def parts(sp):
     T = chr(0xE300 + ord("4")) if tip else None
     out = []
     u = 0
-    for side, x in (("left", -4.0), ("right", 3.0)):
-        # the horn's root on the outer edge of the head, then its tip swept back: shorter than the antennae
-        out.append((x, -6, -4.0, 1, 1, 1, u, 28, shaded(1, 1, 1, L, M_, D))); u += 4
-        out.append((x, -7, -3.0, 1, 1, 1, u, 28, shaded(1, 1, 1, L, M_, D, T))); u += 4
+    for side, x in (("left", -3.5), ("right", 2.5)):
+        # the horn's root set half into the outer edge of the head (the body's top is at y -4, its sides at x -3.5 and 3.5), two long, with the tip
+        # standing on its back half, so the horn is one piece sweeping back; shorter than the antennae
+        out.append((x, -4.5, -4.0, 1, 1, 2, u, 28, shaded(1, 1, 2, L, M_, D))); u += 6
+        out.append((x, -5.5, -3.0, 1, 1, 1, u, 28, shaded(1, 1, 1, L, M_, D, T))); u += 4
     for i, z in enumerate((-0.5, 1.5, 3.5)):
         h = 1
-        out.append((-0.5, -6, z, 1, h, 1, u, 28, shaded(1, h, 1, L, M_, D))); u += 4
+        out.append((-0.5, -4.5, z, 1, h, 1, u, 28, shaded(1, h, 1, L, M_, D))); u += 4
     return out
 
 
