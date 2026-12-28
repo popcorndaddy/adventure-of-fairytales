@@ -1,6 +1,6 @@
 # Mystical Bees rework, batch 9: the worlds
 
-Status: IMPLEMENTED (28 Dec), preview for Colten's look. Board row 231. Branch `claude/project-thread-2p92gc`. Not built
+Status: READY FOR MAIN (28 Dec). Colten approved the preview ("Looks good.", 28 Dec 22:05 UTC). Board row 231. Branch `claude/project-thread-2p92gc`. Not built
 here: parse check, `tools/ci/run_checks.py` and the bench tests below only.
 
 Plan: `docs/superpowers/specs/2026-12-27-mystical-bees-rework-plan.md` section L and E's amber. Preview page: https://claude.ai/artifact/AWvVNqPVTtRDqb49F55djH Mod ids read from each mod's
