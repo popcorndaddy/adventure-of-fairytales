@@ -38,3 +38,31 @@ for name, item, amount in (("ectoplasm", f"{MB}:ectoplasm", 2), ("soul_wax", f"{
 # Golden Orchids (forbidden_arcanus:golden_orchid) are a Moon Bee flower
 tag(f"{MB}/tags/blocks/flowers/moon.json", ["forbidden_arcanus:golden_orchid"])
 print("mod ties written")
+
+# Supplementaries (MehVahdJukaar/Supplementaries master = 1.20.1): bees go in jars when their entity type is in
+# supplementaries:jar_catchable (vanilla's bee is, Productive Bees' configurable bee, which all our species are, is not)
+# so the list is ours (the same as vanilla's beehive_inhabitors list we keep) plus that configurable bee
+ours = [v for v in json.loads((D / "minecraft/tags/entity_types/beehive_inhabitors.json").read_text())["values"]
+        if isinstance(v, str) and v.startswith(MB + ":")]
+tag("supplementaries/tags/entity_types/jar_catchable.json", ours + ["productivebees:configurable_bee"])
+# and our honeys pour into jars as Moonlight soft fluids, laid out like Supplementaries' own mead.json
+for name, colour in (("ember_honey", "#e0702a"), ("mead", "#c9902a")):
+    dump(D / f"{MB}/moonlight/soft_fluids/{name}.json",
+         {"color": colour, "containers": [{"filled": [f"{MB}:{name}"], "empty": "minecraft:glass_bottle", "capacity": 1}],
+          "flowing_texture": "minecraft:block/water_flow", "food": {"divider": 1, "item": f"{MB}:{name}"},
+          "from_mod": MB, "still_texture": "minecraft:block/water_still", "translation_key": f"item.{MB}.{name}"})
+print("supplementaries written")
+
+# Born in Chaos (born_in_chaos_v1; ids from the pack's own configs): its walking dead count as undead for the Grave Bee's
+# Soul Wax, whatever mob type the mod gives them, and its pumpkin-headed mobs make the Headless Horseman turn up more
+# often among Grave Bees made near them
+BIC = "born_in_chaos_v1:"
+tag(f"{MB}/tags/entity_types/grave_undead.json", [BIC + n for n in (
+    "barrel_zombie", "zombie_fisherman", "bonescaller", "supreme_bonescaller", "door_knight", "fallen_chaos_knight",
+    "skeleton_demoman", "skeleton_thrasher", "siamese_skeletons", "bone_imp", "restless_spirit", "seared_spirit",
+    "lifestealer", "lifestealer_true_form", "sir_pumpkinhead", "sir_pumpkinhead_without_horse", "lord_pumpkinhead",
+    "lord_pumpkinhead_withouta_horse", "pumpkinhead")])
+tag(f"{MB}/tags/entity_types/pumpkin_mobs.json", [BIC + n for n in (
+    "pumpkinhead", "mr_pumpkin", "senor_pumpkin", "sir_pumpkinhead", "sir_pumpkinhead_without_horse", "lord_pumpkinhead",
+    "lord_pumpkinhead_withouta_horse", "sir_the_headless", "lord_the_headless")])
+print("born in chaos written")

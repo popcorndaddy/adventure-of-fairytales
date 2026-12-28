@@ -830,5 +830,12 @@
   "mysticalbees.glyph_desc.glyph_summon_swarm": "Summons golden spirit bees that sting your enemies for 30 seconds. Amplify adds more bees and makes their stings stronger; Extend Time keeps them longer. Leaves you with Summoning Sickness.",
   "entity.mysticalbees.honey_trap": "Honey Trap",
   "entity.mysticalbees.pollen_wave": "Pollen Wave",
-  "entity.mysticalbees.stinger": "Stinger"
+  "entity.mysticalbees.stinger": "Stinger",
+  "item.mysticalbees.beekeepers_veil": "Beekeeper's Veil",
+  "tooltip.mysticalbees.beekeepers_veil": "Bees never turn on you while you wear it in a charm slot or carry it, even when you break their hive or take their honey. Found in dungeon chests.",
+  "note.mysticalbees.pumpkin_rider": "The rider without a head",
+  "note.mysticalbees.green_knight": "A knight in green",
+  "note.mysticalbees.keening": "Crying in the dark",
+  "note.mysticalbees.crowned": "A crowned dragon",
+  "entity.mysticalbees.egg.elder_wyrm": "Elder Wyrm"
 }

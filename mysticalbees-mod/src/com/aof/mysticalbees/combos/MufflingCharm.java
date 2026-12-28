@@ -50,7 +50,7 @@ public final class MufflingCharm {
     private static boolean noCurios;
 
     /** Curios 5 (1.20.1): CuriosApi.getCuriosInventory(entity) gives a handler whose findFirstCurio(item) is filled. */
-    static boolean inCurios(LivingEntity entity, Item item) {
+    public static boolean inCurios(LivingEntity entity, Item item) {
         if (noCurios) return false;
         try {
             if (getInventory == null) {

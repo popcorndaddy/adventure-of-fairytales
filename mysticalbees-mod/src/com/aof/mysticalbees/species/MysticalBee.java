@@ -305,7 +305,7 @@ public class MysticalBee extends ProductiveBee {
         String path = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath();
         String egg = EasterEggs.afterChange(path, egg());
         if (egg.isEmpty()) {
-            egg = EasterEggs.roll(path, getRandom(), boosted);
+            egg = EasterEggs.roll(path, getRandom(), boosted || EasterEggs.boostedHere(path, this));
             if (!egg.isEmpty()) EasterEggs.apply(made, egg);
         } else made.setEgg(egg);
         return made;
@@ -385,7 +385,8 @@ public class MysticalBee extends ProductiveBee {
         super.setDefaultAttributes();
         if (fresh) {
             applyStartingGenes();
-            String egg = EasterEggs.roll(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath(), getRandom());
+            String path = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();
+            String egg = EasterEggs.roll(path, getRandom(), EasterEggs.boostedHere(path, this));
             if (!egg.isEmpty()) EasterEggs.apply(this, egg);
         }
     }

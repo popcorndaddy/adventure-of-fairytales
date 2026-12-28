@@ -41,6 +41,10 @@ public final class Work {
         @Override public void appendHoverText(net.minecraft.world.item.ItemStack s, net.minecraft.world.level.Level l, java.util.List<net.minecraft.network.chat.Component> t, net.minecraft.world.item.TooltipFlag f) { MysticalBees.tip(t, "tooltip.mysticalbees.bee_smoker"); }
     });
 
+    /** Rework batch 8: dungeon loot only, no recipe. */
+    public static final RegistryObject<Item> BEEKEEPERS_VEIL = MysticalBees.ITEMS.register("beekeepers_veil",
+            () -> new MysticalBees.TipItem(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON), "tooltip.mysticalbees.beekeepers_veil"));
+
     public static final RegistryObject<BlockEntityType<HoneyTapBlockEntity>> TAP_BE = be("honey_tap", HoneyTapBlockEntity::new, HONEY_TAP);
     public static final RegistryObject<BlockEntityType<HoneyPotBlockEntity>> POT_BE = be("honey_pot", HoneyPotBlockEntity::new, HONEY_POT);
     public static final RegistryObject<BlockEntityType<ObservationHiveBlockEntity>> OBSERVATION_BE = be("observation_hive", ObservationHiveBlockEntity::new, OBSERVATION_HIVE);
@@ -56,6 +60,7 @@ public final class Work {
         MinecraftForge.EVENT_BUS.register(Calm.class);
         MinecraftForge.EVENT_BUS.register(FleeScarecrowGoal.class);
         MinecraftForge.EVENT_BUS.register(SpinnerRecipes.class);
+        MinecraftForge.EVENT_BUS.register(BeekeepersVeil.class);
         if (net.minecraftforge.fml.ModList.get().isLoaded("create"))
             MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.compat.create.BlazeBurnerHoney.class);   // batch 8
     }

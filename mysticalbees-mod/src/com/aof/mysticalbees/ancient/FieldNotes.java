@@ -31,7 +31,9 @@ import java.util.List;
 public class FieldNotes extends Item {
     /** The notes in the order they are found; each is a page of the Field Guide's Beekeeper's Notes entry. */
     public static final List<String> NOTES = List.of("lightning", "lava", "cold", "amber", "clouds", "full_moon", "quiet",
-            "steam", "wrapped");
+            "steam", "wrapped",
+            // batch 8: hints at four of the rare look-alikes
+            "pumpkin_rider", "green_knight", "keening", "crowned");
 
     public FieldNotes(Properties p) {
         super(p);

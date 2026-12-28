@@ -21,7 +21,7 @@ public class EggModel extends ProductiveBeeModel<ProductiveBee> {
             PROMETHEUS = layer("prometheus"), PHOENIX = layer("phoenix"), HEADLESS_HORSEMAN = layer("headless_horseman"),
             LITTLE_WARDEN = layer("little_warden"), SLEEPYHEAD = layer("sleepyhead"), SNOW_QUEEN = layer("snow_queen"),
             MUMMY = layer("mummy"), GREEN_KNIGHT = layer("green_knight"), BANSHEE = layer("banshee"),
-            DRAGON = layer("dragon");
+            DRAGON = layer("dragon"), ELDER_WYRM = layer("elder_wyrm");
 
     public EggModel(ModelPart part) {
         super(part);
@@ -56,4 +56,5 @@ public class EggModel extends ProductiveBeeModel<ProductiveBee> {
     public static LayerDefinition greenKnight() { return create(EggParts.GREEN_KNIGHT); }
     public static LayerDefinition banshee() { return create(EggParts.BANSHEE); }
     public static LayerDefinition dragon() { return create(EggParts.DRAGON); }
+    public static LayerDefinition elderWyrm() { return create(EggParts.ELDER_WYRM); }
 }

@@ -32,7 +32,7 @@ public final class MBConfig {
     public static final ForgeConfigSpec.IntValue HORSEMAN_ODDS;
     public static final ForgeConfigSpec.IntValue HORSEMAN_OCTOBER_ODDS;
     public static final ForgeConfigSpec.IntValue LITTLE_WARDEN_ODDS;
-    public static final ForgeConfigSpec.IntValue SNOW_QUEEN_ODDS, SLEEPYHEAD_ODDS, MUMMY_ODDS, GREEN_KNIGHT_ODDS, BANSHEE_ODDS;
+    public static final ForgeConfigSpec.IntValue SNOW_QUEEN_ODDS, SLEEPYHEAD_ODDS, MUMMY_ODDS, GREEN_KNIGHT_ODDS, BANSHEE_ODDS, ELDER_WYRM_ODDS;
     public static final ForgeConfigSpec.DoubleValue SWARM_CHANCE;
     public static final ForgeConfigSpec.IntValue CLIMATE_BLOCK_RANGE;
 
@@ -141,6 +141,8 @@ public final class MBConfig {
                 .defineInRange("greenKnightOdds", 500, 0, 1000000);
         BANSHEE_ODDS = b.comment("Banshee: one new Wraith Bee in about this many is the Banshee (0 turns her off)")
                 .defineInRange("bansheeOdds", 500, 0, 1000000);
+        ELDER_WYRM_ODDS = b.comment("Elder Wyrm: one new Dragon Bee of any kind in about this many wears the Elder Wyrm's crown (0 turns it off)")
+                .defineInRange("elderWyrmOdds", 200, 0, 1000000);
         // wild swarms (batch 3; owner, 22 Dec: "Keep, deeper form")
         SWARM_CHANCE = b.comment("Wild swarms: the chance each minute that a swarm turns up near each player (0 turns swarms off).",
                         "A swarm still needs a good tree nearby, and each 64 by 64 block area gets one at most every 1 to 2 in-game days.")

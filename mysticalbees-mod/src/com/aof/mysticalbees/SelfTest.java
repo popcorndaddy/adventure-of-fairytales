@@ -121,6 +121,7 @@ public final class SelfTest {
             step("Phase 7d: Verdantforged gear", () -> verdant(origin));
             step("Batch 6: Dragon Bees, nests, Dragonblooms, Seeker Bees and the Dragon rituals", this::dragons);
             step("Batch 7: tonics, dishes, decor blocks and the working pieces", () -> batchSeven(origin));
+            step("Batch 8: other mods, trades, loot and the Elder Wyrm", this::batchEight);
         } finally {
             // take charms off first, or removing a post would drop its charm into the world
             for (com.aof.mysticalbees.garden.GardenPostBlockEntity pb : posts) while (pb.hasCharm()) pb.takeCharm();
@@ -1636,6 +1637,33 @@ public final class SelfTest {
                 "Crows fear the Scarecrow (alexsmobs:crow_fears)", "not in the tag");
         float w = com.aof.mysticalbees.decor.work.Wind.strength(level.getGameTime(), false, false);
         check(w >= 0 && w <= 1, "The wind blows between still and a gale", "strength " + w);
+    }
+
+    private void batchEight() {
+        var rm = level.getRecipeManager();
+        java.util.function.Function<String, Boolean> has = id -> rm.byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, id)).isPresent();
+        java.util.function.Predicate<String> loaded = net.minecraftforge.fml.ModList.get()::isLoaded;
+        if (loaded.test("irons_spellbooks"))
+            check(!com.aof.mysticalbees.compat.irons.IronsSpells.scroll(0, 1).isEmpty(), "A Honey Trap scroll can be made for trades and loot", "empty scroll");
+        if (loaded.test("ars_nouveau"))
+            check(has.apply("ars_nouveau/glyph_summon_swarm"), "The Summon Swarm glyph has its recipe", "missing");
+        if (loaded.test("aof_industry"))
+            check(has.apply("industry/pressing/ember_comb") && has.apply("vat/frost_tonic_create_honey") == loaded.test("create"),
+                    "Combs press in the Industry Press, and Create honey brews in the Vat when Create is in", "a press or vat recipe is missing");
+        check(level.getServer().getAdvancements().getAdvancement(com.aof.mysticalbees.ancient.FieldNotes.advancement("crowned")) != null,
+                "The four new Field Notes hints load", "missing");
+        if (loaded.test("productivebees")) {
+            var caged = com.aof.mysticalbees.ancient.NotesTrades.cagedWildBee(level, level.getRandom());
+            check(!caged.isEmpty() && cy.jdkdigital.productivebees.common.item.BeeCage.isFilled(caged), "A Bee Cage can hold a wild bee for trades and loot", "empty cage");
+        }
+        // a Dragon Bee can roll the Elder Wyrm, and it is one of the stronger look-alikes
+        check(com.aof.mysticalbees.species.EasterEggs.eggFor("astral_dragon_bee").equals(com.aof.mysticalbees.species.EasterEggs.ELDER_WYRM)
+                        && com.aof.mysticalbees.species.EggRules.STRONGER.contains(com.aof.mysticalbees.species.EggRules.ELDER_WYRM),
+                "Every Dragon Bee can be the Elder Wyrm", "not mapped");
+        var p = net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(level);
+        p.getInventory().add(new net.minecraft.world.item.ItemStack(com.aof.mysticalbees.decor.work.Work.BEEKEEPERS_VEIL.get()));
+        check(com.aof.mysticalbees.decor.work.BeekeepersVeil.wearing(p), "The Beekeeper's Veil counts when carried", "not seen");
+        p.getInventory().clearContent();
     }
 
     private void dragons() {

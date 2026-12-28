@@ -13,8 +13,8 @@ import java.util.function.IntSupplier;
  * (a Frost Bee, batch 1's wild snowy bee then) and the May Queen (a Bloom Bee); and from batch 2 (owner, 22 Dec: "i like them all"), Prometheus (a
  * Cinder Bee), the Phoenix (an Ember Bee), the Headless Horseman (a Grave Bee, more often in October) and Little Warden
  * (an Echo Bee); and from batch 3 (owner, 22 Dec), Sleepyhead (a Moon Bee) and the Snow Queen (a Rime Bee), Jack
- * Frost moving to the made Frost Bee; and from the rework (owner, 27 Dec), the Green Knight (a Grove Bee) and the
- * Banshee (a Wraith Bee). A new bee of that species rolls once when it first gets its genes;
+ * Frost moving to the made Frost Bee; and from the rework (owner, 27 Dec), the Green Knight (a Grove Bee), the
+ * Banshee (a Wraith Bee) and the Elder Wyrm (any Dragon Bee, batch 8). A new bee of that species rolls once when it first gets its genes;
  * it is never passed on to young, so it can't be bred on purpose. The look is drawn by the client (EggLayer).
  */
 public final class EasterEggs {
@@ -22,7 +22,7 @@ public final class EasterEggs {
     public static final String PROMETHEUS = EggRules.PROMETHEUS, PHOENIX = EggRules.PHOENIX,
             HEADLESS_HORSEMAN = EggRules.HEADLESS_HORSEMAN, LITTLE_WARDEN = EggRules.LITTLE_WARDEN;
     public static final String SLEEPYHEAD = EggRules.SLEEPYHEAD, SNOW_QUEEN = EggRules.SNOW_QUEEN, MUMMY = EggRules.MUMMY;
-    public static final String GREEN_KNIGHT = EggRules.GREEN_KNIGHT, BANSHEE = EggRules.BANSHEE;
+    public static final String GREEN_KNIGHT = EggRules.GREEN_KNIGHT, BANSHEE = EggRules.BANSHEE, ELDER_WYRM = EggRules.ELDER_WYRM;
     /** Species id path -> (egg, odds). */
     private static final Map<String, Map.Entry<String, IntSupplier>> BY_SPECIES = Map.ofEntries(
             Map.entry("thunder_bee", Map.<String, IntSupplier>entry(THOR, () -> MBConfig.THOR_ODDS.get())),
@@ -36,11 +36,30 @@ public final class EasterEggs {
             Map.entry("echo_bee", Map.<String, IntSupplier>entry(LITTLE_WARDEN, () -> MBConfig.LITTLE_WARDEN_ODDS.get())),
             Map.entry("ancient_bee", Map.<String, IntSupplier>entry(MUMMY, () -> MBConfig.MUMMY_ODDS.get())),
             Map.entry("grove_bee", Map.<String, IntSupplier>entry(GREEN_KNIGHT, () -> MBConfig.GREEN_KNIGHT_ODDS.get())),
-            Map.entry("wraith_bee", Map.<String, IntSupplier>entry(BANSHEE, () -> MBConfig.BANSHEE_ODDS.get())));
+            Map.entry("wraith_bee", Map.<String, IntSupplier>entry(BANSHEE, () -> MBConfig.BANSHEE_ODDS.get())),
+            wyrm("fire"), wyrm("ice"), wyrm("lightning"), wyrm("dune"), wyrm("astral"), wyrm("thorn"), wyrm("umbral"));
+
+    /** Every Dragon Bee can be the Elder Wyrm, at the same odds. */
+    private static Map.Entry<String, Map.Entry<String, IntSupplier>> wyrm(String dragon) {
+        return Map.entry(dragon + "_dragon_bee", Map.<String, IntSupplier>entry(ELDER_WYRM, () -> MBConfig.ELDER_WYRM_ODDS.get()));
+    }
 
     /** The Headless Horseman turns up more often in October, the month vanilla's mobs put on pumpkins. */
     public static int horsemanOdds(java.time.Month month) {
         return month == java.time.Month.OCTOBER ? MBConfig.HORSEMAN_OCTOBER_ODDS.get() : MBConfig.HORSEMAN_ODDS.get();
+    }
+
+    /** Born in Chaos's pumpkin-headed mobs (batch 8): a Grave Bee made within this many blocks of one rolls for the
+     *  Headless Horseman at four times the odds, as a boosted shrine ritual does. */
+    public static final double PUMPKIN_REACH = 32;
+    static final net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>> PUMPKIN_MOBS = net.minecraft.tags.TagKey.create(
+            net.minecraft.core.registries.Registries.ENTITY_TYPE, new net.minecraft.resources.ResourceLocation("mysticalbees", "pumpkin_mobs"));
+
+    /** True when a new bee of this species, here, rolls at the raised odds: a Grave Bee near a pumpkin-headed mob. */
+    public static boolean boostedHere(String speciesPath, net.minecraft.world.entity.Entity bee) {
+        if (!"grave_bee".equals(speciesPath) || bee.level().isClientSide) return false;
+        return !bee.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, bee.getBoundingBox().inflate(PUMPKIN_REACH),
+                e -> e.getType().is(PUMPKIN_MOBS)).isEmpty();
     }
 
     /** The look-alike a bee carries over when it turns into another kind (EggRules.afterChange). */

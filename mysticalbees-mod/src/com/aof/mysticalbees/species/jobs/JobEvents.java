@@ -84,10 +84,14 @@ public final class JobEvents {
                 if (!cooked.isEmpty() && drop.getItem().isEdible()) drop.setItem(cooked.copyWithCount(drop.getItem().getCount()));
             }
         }
-        if (dead.getMobType() == MobType.UNDEAD && JobRules.graveDropsWax(true, 0, level.random.nextDouble())
+        if ((dead.getMobType() == MobType.UNDEAD || dead.getType().is(GRAVE_UNDEAD)) && JobRules.graveDropsWax(true, 0, level.random.nextDouble())
                 && near(level, at, "grave_wax", JobRules.GRAVE_RANGE))
             e.getDrops().add(new ItemEntity(level, at.x, at.y, at.z, new ItemStack(SpeciesItems.SOUL_WAX.get())));
     }
+
+    /** Other mods' dead that count as undead for the Grave Bee whatever mob type they carry (Born in Chaos's, batch 8). */
+    static final net.minecraft.tags.TagKey<net.minecraft.world.entity.EntityType<?>> GRAVE_UNDEAD = net.minecraft.tags.TagKey.create(
+            net.minecraft.core.registries.Registries.ENTITY_TYPE, new net.minecraft.resources.ResourceLocation("mysticalbees", "grave_undead"));
 
     /** What a furnace makes of this stack, or empty. */
     static ItemStack smelted(ServerLevel level, ItemStack in) {

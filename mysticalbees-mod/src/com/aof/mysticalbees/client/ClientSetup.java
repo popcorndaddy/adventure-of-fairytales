@@ -70,6 +70,7 @@ public final class ClientSetup {
         e.registerLayerDefinition(EggModel.GREEN_KNIGHT, EggModel::greenKnight);
         e.registerLayerDefinition(EggModel.DRAGON, EggModel::dragon);   // every Dragon Bee's horns and spines
         e.registerLayerDefinition(EggModel.BANSHEE, EggModel::banshee);
+        e.registerLayerDefinition(EggModel.ELDER_WYRM, EggModel::elderWyrm);
         e.registerLayerDefinition(EggModel.SNOW_QUEEN, EggModel::snowQueen);
     }
 

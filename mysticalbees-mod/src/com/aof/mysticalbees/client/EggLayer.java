@@ -53,7 +53,9 @@ public class EggLayer extends RenderLayer<ProductiveBee, ProductiveBeeModel<Prod
                 Map.entry(EasterEggs.SNOW_QUEEN, new Look(new EggModel(models.bakeLayer(EggModel.SNOW_QUEEN)), tex("rime", "snow_queen"))),
                 Map.entry(EasterEggs.MUMMY, new Look(new EggModel(models.bakeLayer(EggModel.MUMMY)), tex("ancient", "mummy"))),
                 Map.entry(EasterEggs.GREEN_KNIGHT, new Look(new EggModel(models.bakeLayer(EggModel.GREEN_KNIGHT)), tex("grove", "green_knight"))),
-                Map.entry(EasterEggs.BANSHEE, new Look(new EggModel(models.bakeLayer(EggModel.BANSHEE)), tex("wraith", "banshee"))));
+                Map.entry(EasterEggs.BANSHEE, new Look(new EggModel(models.bakeLayer(EggModel.BANSHEE)), tex("wraith", "banshee"))),
+                Map.entry(EasterEggs.ELDER_WYRM, new Look(new EggModel(models.bakeLayer(EggModel.ELDER_WYRM)),
+                        new ResourceLocation(MysticalBees.MODID, "textures/entity/bee/elder_wyrm_crown.png"))));
     }
 
     private static Look glowing(EntityModelSet models, net.minecraft.client.model.geom.ModelLayerLocation layer, String bee, String egg) {

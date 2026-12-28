@@ -29,5 +29,13 @@ public final class AncientRules {
         return NOTE_MODS.contains(namespace) && path.contains("chest");
     }
 
+    /** Batch 8: vanilla chests where a beekeeper's leftovers can turn up, besides the structure mods' chests above. */
+    static final Set<String> BEE_LOOT_TABLES = Set.of("minecraft:chests/simple_dungeon", "minecraft:chests/abandoned_mineshaft");
+    public static boolean beeLootTable(String namespace, String path) {
+        return BEE_LOOT_TABLES.contains(namespace + ":" + path);
+    }
+    /** How often each leftover is in such a chest, each rolled on its own. */
+    public static final float CAGED_BEE = 0.05F, AMBER = 0.08F, WAXWORMS = 0.12F, VEIL = 0.03F, SCROLL = 0.05F;
+
     private AncientRules() {}
 }
