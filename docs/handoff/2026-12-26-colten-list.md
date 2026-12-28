@@ -255,3 +255,13 @@ a slide-in rank-up tab and a badge on the inventory tab.
 - Left on purpose: release history in README "New in" sections; the old 1.29.0 zip and the jars in `overrides/mods`
   (replaced at release); the welcome card's gold crown picture (only a crown now; the owner may want a new emblem).
 - `tools/book_art/tests`: two old failures fixed (15 passed).
+
+## 27 Dec 22:27: everything installed for the owner's test (waits for the game to close)
+- `Claude outputs\aof_install_test.ps1` (hidden waiter, log in `logs\aof_swap_done.txt`): checks hashes, sends the
+  old `aof_buddies-*.jar` to the Recycle Bin, installs `aof_buddies-1.33.0-alltest.jar`, recycles the 126 files the
+  branch removed since pack 1.29.0, writes the 374 new and changed override files. Industry, Mystical Bees and
+  Weather jars untouched (Duet's Mystical Bees post-checks are at 8 of 10).
+- Owner, 22:24: no new welcome emblem; no subtitle line; Mystical Bees comes to Main after its post-checks, then its
+  quests and book. Campfire title screen (#208): use his own picture/video as the scene, put the player's model in place
+  of the character, a better-looking dragon flying in the background, and the planned character animations; no
+  filmed in-game scene. Waiting for him to send the picture again (not in the repo).
