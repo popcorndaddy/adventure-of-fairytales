@@ -42,5 +42,29 @@ public final class DragonRules {
         };
     }
 
+    // ---- Dragon Bee Nests (rework batch 6, owner, 28 Dec)
+
+    /** The dragon kind of an entity id, e.g. iceandfire:fire_dragon gives "fire"; null for anything else. */
+    public static String dragonKind(String namespace, String path) {
+        if (!"iceandfire".equals(namespace) || !path.endsWith("_dragon")) return null;
+        String k = path.substring(0, path.length() - "_dragon".length());
+        for (String kind : KINDS) if (kind.equals(k)) return k;
+        return null;
+    }
+
+    /** Ice and Fire's stages from a dragon's age: a stage every 25 in-game days, stage 5 from day 100. */
+    public static int stageFromAgeTicks(int ageTicks) {
+        int days = ageTicks / 24000;
+        return days < 25 ? 1 : days < 50 ? 2 : days < 75 ? 3 : days < 100 ? 4 : 5;
+    }
+
+    public static final int NEST_STAGE = 5;
+    /** The nest beside a sleeping cave dragon sits this far from it, at most (owner: "closer to the center"). */
+    public static final int NEST_MIN_REACH = 3, NEST_MAX_REACH = 7;
+    /** Walk within this many blocks of that nest and its dragon wakes, sneaking or not (owner: "wakes up regardless"). */
+    public static final double WAKE_RADIUS = 6;
+
+    public static boolean wakes(double distanceToNest) { return distanceToNest <= WAKE_RADIUS; }
+
     private DragonRules() {}
 }

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "mysticalbees:block/umbral_dragon_nest_front",
+    "side": "mysticalbees:block/umbral_dragon_nest_side",
+    "top": "mysticalbees:block/umbral_dragon_nest_top",
+    "bottom": "mysticalbees:block/umbral_dragon_nest_bottom"
+  }
+}

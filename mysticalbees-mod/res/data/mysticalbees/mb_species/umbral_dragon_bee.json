@@ -1,0 +1,14 @@
+{
+  "climate": "cold",
+  "flower": "mysticalbees:flowers/umbral_dragon",
+  "primary_color": "#2b2a36",
+  "secondary_color": "#8c84a8",
+  "genes": {
+    "temper": 2,
+    "endurance": 2,
+    "productivity": 0
+  },
+  "job": "none",
+  "tend_radius": 0,
+  "comb": "mysticalbees:umbral_dragon_comb"
+}

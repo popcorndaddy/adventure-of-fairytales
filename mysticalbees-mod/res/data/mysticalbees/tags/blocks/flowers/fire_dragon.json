@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:dragonscale_red",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscale_bronze",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscale_green",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscale_gray",
+      "required": false
+    }
+  ]
+}

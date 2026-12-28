@@ -34,9 +34,13 @@ public class EggLayer extends RenderLayer<ProductiveBee, ProductiveBeeModel<Prod
             new ResourceLocation(MysticalBees.MODID, "textures/entity/bee/thunder/thor_spark_1.png")};
 
     private final Map<String, Look> looks;
+    /** Every Dragon Bee's horns and spines (rework batch 6), coloured by its own textures/entity/bee/<name>/dragon_parts.png. */
+    private final EggModel dragon;
+    private final Map<String, ResourceLocation> dragonTex = new java.util.HashMap<>();
 
     public EggLayer(RenderLayerParent<ProductiveBee, ProductiveBeeModel<ProductiveBee>> parent, EntityModelSet models) {
         super(parent);
+        dragon = new EggModel(models.bakeLayer(EggModel.DRAGON));
         looks = Map.ofEntries(
                 Map.entry(EasterEggs.THOR, new Look(new EggModel(models.bakeLayer(EggModel.THOR)), tex("thunder", "thor"))),
                 Map.entry(EasterEggs.JACK_FROST, new Look(new EggModel(models.bakeLayer(EggModel.JACK_FROST)), tex("frost", "jack_frost"))),
@@ -65,6 +69,14 @@ public class EggLayer extends RenderLayer<ProductiveBee, ProductiveBeeModel<Prod
     public void render(PoseStack pose, MultiBufferSource buffers, int light, ProductiveBee entity, float limbSwing,
                        float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
         if (!(entity instanceof MysticalBee bee) || bee.isInvisible()) return;
+        if (bee.getBeeName().endsWith("_dragon")) {
+            getParentModel().copyPropertiesTo(dragon);
+            dragon.prepareMobModel(entity, limbSwing, limbSwingAmount, partialTicks);
+            dragon.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+            ResourceLocation t = dragonTex.computeIfAbsent(bee.getBeeName(), n -> tex(n, "dragon_parts"));
+            dragon.renderToBuffer(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(t)), light,
+                    LivingEntityRenderer.getOverlayCoords(entity, 0.0F), 1.0F, 1.0F, 1.0F, 1.0F);
+        }
         Look look = looks.get(bee.egg());
         if (look == null) return;
         EggModel m = look.model();

@@ -12,6 +12,13 @@
     "mysticalbees:shrine_crystal",
     "mysticalbees:honey_bowl",
     "mysticalbees:awakened_hive_altar",
-    "mysticalbees:awakened_hive_pedestal"
+    "mysticalbees:awakened_hive_pedestal",
+    "mysticalbees:fire_dragon_nest",
+    "mysticalbees:ice_dragon_nest",
+    "mysticalbees:lightning_dragon_nest",
+    "mysticalbees:dune_dragon_nest",
+    "mysticalbees:astral_dragon_nest",
+    "mysticalbees:thorn_dragon_nest",
+    "mysticalbees:umbral_dragon_nest"
   ]
 }

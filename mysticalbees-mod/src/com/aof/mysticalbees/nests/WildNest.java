@@ -94,6 +94,17 @@ public final class WildNest {
             NestKind.Placement.NETHER_FLOOR, s -> s.is(Blocks.SOUL_SOIL) || s.is(Blocks.SOUL_SAND), 1, 2, 3,
             () -> MBConfig.WRAITH_NEST_CHUNKS.get(), 5));
 
+    // rework batch 6 (owner, 28 Dec): a Dragon Bee Nest for each dragon, only beside a sleeping stage 5 dragon in its cave or
+    // dropped by one when slain (dragon/DragonNests); one or two bees, and it never refills
+    public static final Entry FIRE_DRAGON = dragon("fire"), ICE_DRAGON = dragon("ice"), LIGHTNING_DRAGON = dragon("lightning"),
+            DUNE_DRAGON = dragon("dune"), ASTRAL_DRAGON = dragon("astral"), THORN_DRAGON = dragon("thorn"), UMBRAL_DRAGON = dragon("umbral");
+
+    private static Entry dragon(String kind) {
+        String name = Character.toUpperCase(kind.charAt(0)) + kind.substring(1) + " Dragon Bee";
+        return register(new NestKind(kind + "_dragon_nest", kind + "_dragon_bee", name, NestKind.Placement.DRAGON_HOARD,
+                s -> false, 1, 2, 3, () -> 0, kind.equals("astral") ? 4 : 0));
+    }
+
     /** The Aether's aerclouds (cold, blue and golden), when that mod is installed (ids checked in its 1.20.1 source). */
     public static boolean aercloud(net.minecraft.world.level.block.state.BlockState s) {
         var id = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(s.getBlock());

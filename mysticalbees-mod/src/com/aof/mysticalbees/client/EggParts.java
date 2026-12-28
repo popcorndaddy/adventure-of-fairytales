@@ -90,5 +90,18 @@ final class EggParts {
             {-1.5F, -4.6F, 6.5F, 3.0F, 7.0F, 0.0F, 20.0F, 38.0F}
     };
 
+    /** Every Dragon Bee (rework batch 6, owner: horns "connected"): two horns swept back from the edges of the head,
+     *  each a root set half into the head with its tip on the root's back half, and three low spines down the back.
+     *  From tools/quality/rework_b6/dragon_bee_art.py; each Dragon Bee colours them in its own dragon_parts.png. */
+    static final float[][] DRAGON = {
+            {-3.5F, -4.5F, -4.0F, 1.0F, 1.0F, 2.0F, 0.0F, 28.0F},
+            {-3.5F, -5.5F, -3.0F, 1.0F, 1.0F, 1.0F, 6.0F, 28.0F},
+            {2.5F, -4.5F, -4.0F, 1.0F, 1.0F, 2.0F, 10.0F, 28.0F},
+            {2.5F, -5.5F, -3.0F, 1.0F, 1.0F, 1.0F, 16.0F, 28.0F},
+            {-0.5F, -4.5F, -0.5F, 1.0F, 1.0F, 1.0F, 20.0F, 28.0F},
+            {-0.5F, -4.5F, 1.5F, 1.0F, 1.0F, 1.0F, 24.0F, 28.0F},
+            {-0.5F, -4.5F, 3.5F, 1.0F, 1.0F, 1.0F, 28.0F, 28.0F}
+    };
+
     private EggParts() {}
 }

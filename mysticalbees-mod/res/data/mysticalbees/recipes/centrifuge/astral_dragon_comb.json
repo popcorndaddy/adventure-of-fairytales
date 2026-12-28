@@ -1,0 +1,38 @@
+{
+  "type": "productivebees:centrifuge",
+  "ingredient": {
+    "item": "mysticalbees:astral_dragon_comb"
+  },
+  "outputs": [
+    {
+      "item": {
+        "item": "mysticalbees:astral_dragon_essence"
+      },
+      "chance": 60
+    },
+    {
+      "item": {
+        "tag": "forge:nuggets/moonsilver"
+      },
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": {
+        "tag": "forge:wax"
+      }
+    },
+    {
+      "fluid": {
+        "fluid": "productivebees:honey"
+      },
+      "amount": 100
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "aof_industry"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:dragonscale_electric",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscale_amythest",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscale_copper",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscale_black",
+      "required": false
+    }
+  ]
+}

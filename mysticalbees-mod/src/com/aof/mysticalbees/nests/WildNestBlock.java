@@ -18,10 +18,17 @@ public class WildNestBlock extends SolitaryNest {
     public final NestKind kind;
 
     public WildNestBlock(NestKind kind) {
-        super(BlockBehaviour.Properties.copy(Blocks.BEE_NEST).lightLevel(st -> kind.light()));
+        super(props(kind));
         this.kind = kind;
         registerDefaultState(defaultBlockState().setValue(BlockStateProperties.FACING,
                 (kind.placement() == NestKind.Placement.ON_GROUND || kind.placement() == NestKind.Placement.HIGH_GROUND) ? Direction.UP : Direction.DOWN));
+    }
+
+    /** A Dragon Bee Nest shrugs off a dragon's claws and breath (owner, 28 Dec: "needs to be invincible to dragons
+     *  breaking them"): Ice and Fire's dragons leave alone blocks as blast-proof as obsidian or better. */
+    private static BlockBehaviour.Properties props(NestKind kind) {
+        BlockBehaviour.Properties p = BlockBehaviour.Properties.copy(Blocks.BEE_NEST).lightLevel(st -> kind.light());
+        return kind.placement() == NestKind.Placement.DRAGON_HOARD ? p.strength(2.0F, 3600000.0F) : p;
     }
 
     @Override

@@ -1,0 +1,14 @@
+{
+  "climate": "mild",
+  "flower": "mysticalbees:flowers/thorn_dragon",
+  "primary_color": "#46752a",
+  "secondary_color": "#c9cf6a",
+  "genes": {
+    "temper": 2,
+    "endurance": 2,
+    "productivity": 0
+  },
+  "job": "none",
+  "tend_radius": 0,
+  "comb": "mysticalbees:thorn_dragon_comb"
+}

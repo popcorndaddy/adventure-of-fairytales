@@ -16,6 +16,13 @@
     "mysticalbees:moonsilver_bee",
     "mysticalbees:grove_bee",
     "mysticalbees:wraith_bee",
-    "mysticalbees:ancient_bee"
+    "mysticalbees:ancient_bee",
+    "mysticalbees:fire_dragon_bee",
+    "mysticalbees:ice_dragon_bee",
+    "mysticalbees:lightning_dragon_bee",
+    "mysticalbees:dune_dragon_bee",
+    "mysticalbees:astral_dragon_bee",
+    "mysticalbees:thorn_dragon_bee",
+    "mysticalbees:umbral_dragon_bee"
   ]
 }

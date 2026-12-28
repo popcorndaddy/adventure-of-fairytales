@@ -15,6 +15,13 @@
     "mysticalbees:ember_nest",
     "mysticalbees:frost_nest",
     "mysticalbees:grove_nest",
-    "mysticalbees:wraith_nest"
+    "mysticalbees:wraith_nest",
+    "mysticalbees:fire_dragon_nest",
+    "mysticalbees:ice_dragon_nest",
+    "mysticalbees:lightning_dragon_nest",
+    "mysticalbees:dune_dragon_nest",
+    "mysticalbees:astral_dragon_nest",
+    "mysticalbees:thorn_dragon_nest",
+    "mysticalbees:umbral_dragon_nest"
   ]
 }

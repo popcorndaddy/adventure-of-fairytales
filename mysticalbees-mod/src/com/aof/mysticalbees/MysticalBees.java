@@ -207,6 +207,7 @@ public class MysticalBees {
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.sets.Meters.class);             // sets: the five gauges
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.sets.SetGauges.class);           // sets: gauges fill from kills
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.dragon.Dragon.class);              // sets: dragon upgrades take breath damage off
+        MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.dragon.DragonNests.class);         // batch 6: Dragon Bee Nests by stage 5 dragons
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormAbilities());
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormEffects());
         MinecraftForge.EVENT_BUS.register(new com.aof.mysticalbees.storm.StormSet());

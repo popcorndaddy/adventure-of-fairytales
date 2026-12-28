@@ -170,3 +170,55 @@ if __name__ == "__main__":
             install(sp)
             s.write_species(sp, s.MOD_TEX)
             e.texture(parts(sp)).save(e.TEX / sp / "dragon_parts.png")
+
+
+# ---- the seven Dragon Essences: the Storm Essence orb (like every set essence) in each dragon's colours, with motes
+# of its breath drifting off it. "0".."5" orb dark to light, "a" "A" the two motes.
+ESSENCE_PALS = {
+    "fire_dragon_essence": {"0": "#3a0b08", "1": "#6e1a14", "2": "#a62b1f", "3": "#d9502e", "4": "#f6914a", "5": "#ffd98a", "a": "#ffe7a0", "A": "#ff9a3c"},
+    "ice_dragon_essence": {"0": "#0e2040", "1": "#1f3f72", "2": "#3a64a8", "3": "#6f9fe0", "4": "#b6d6f6", "5": "#f2fbff", "a": "#ffffff", "A": "#bff2ff"},
+    "lightning_dragon_essence": {"0": "#1e1036", "1": "#3b2266", "2": "#643f99", "3": "#9a6fd0", "4": "#cdb1f2", "5": "#f4ecff", "a": "#c8f4ff", "A": "#f0b27a"},
+    "dune_dragon_essence": {"0": "#4a3018", "1": "#7a5c30", "2": "#a07c44", "3": "#d2b070", "4": "#ecd6a0", "5": "#fff4d6", "a": "#f0c45a", "A": "#c0603a"},
+    "astral_dragon_essence": {"0": "#05081c", "1": "#111a40", "2": "#22316e", "3": "#4458a8", "4": "#8a8fe0", "5": "#e8e4ff", "a": "#fff6d6", "A": "#b49cf0"},
+    "thorn_dragon_essence": {"0": "#101e0a", "1": "#20381a", "2": "#355d20", "3": "#5c8f38", "4": "#a2c868", "5": "#e6f2b4", "a": "#d8f07a", "A": "#8a6a3e"},
+    "umbral_dragon_essence": {"0": "#050408", "1": "#121118", "2": "#24222e", "3": "#3e3b50", "4": "#6e6a8c", "5": "#c8bcf2", "a": "#e2dcff", "A": "#8c84a8"},
+}
+
+
+def dragon_eye(frame, pal):
+    """A dragon's eye in the orb, so it never reads as a set essence: a narrow slit pupil down the middle (darkest
+    orb shade), wider at its middle."""
+    f = frame.copy()
+    px = f.load()
+    dark = tuple(int(pal["0"][i:i + 2], 16) for i in (1, 3, 5)) + (255,)
+    for y in range(5, 11):
+        px[7, y] = dark
+    for y in (7, 8):   # wider at its middle, like a cat's or a dragon's slit
+        px[8, y] = dark
+    return f
+
+
+def essences(write=False):
+    sys.path.insert(0, str(HERE.parent / "rework_b3"))
+    import set_bee_art as sb
+    sb.ESSENCE_PALS.update(ESSENCE_PALS)
+    out = {}
+    for n in ESSENCE_PALS:
+        frames, timing = sb.essence(n)
+        frames = [dragon_eye(f, ESSENCE_PALS[n]) for f in frames]
+        out[n] = frames
+        if write:
+            import batch1_effects_art as fx
+            fx.write_anim(m.ROOT / "mysticalbees-mod/res/assets/mysticalbees/textures/item", n, frames, timing)
+    return out
+
+
+if __name__ == "__main__" and "--essences" in sys.argv:
+    got = essences("--write" in sys.argv)
+    W = 160
+    sheet = Image.new("RGBA", (W * len(got), 190), (139, 139, 139, 255)); dd = ImageDraw.Draw(sheet)
+    for i, (n, frames) in enumerate(got.items()):
+        sheet.alpha_composite(frames[0].resize((128, 128), Image.NEAREST), (i * W + 16, 40))
+        dd.text((i * W + 8, 10), n.replace("_", " ").title(), fill=(255, 255, 255, 255))
+    sheet.save("/tmp/dragon_bees/essences.png")
+    print("/tmp/dragon_bees/essences.png")
