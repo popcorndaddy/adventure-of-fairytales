@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "mysticalbees:block/smooth_soul_wax",
+    "top": "mysticalbees:block/smooth_soul_wax",
+    "side": "mysticalbees:block/smooth_soul_wax"
+  }
+}

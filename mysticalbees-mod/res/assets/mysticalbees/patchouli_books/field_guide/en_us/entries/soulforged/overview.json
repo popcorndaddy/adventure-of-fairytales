@@ -7,7 +7,7 @@
   {
    "type": "patchouli:spotlight",
    "item": "mysticalbees:soulforged_chestplate",
-   "text": "Purple bone armor built around $(bold)Souls$(): kills fill them, and they come back as ghost bees that fight beside you.",
+   "text": "Purple bone armor built around $(bold)Souls$(): kills fill it, and the set spends it.",
    "link_recipe": true,
    "title": "Necromancy"
   },

@@ -1,0 +1,22 @@
+{
+  "type": "aof_industry:pressing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "aof_industry"
+    }
+  ],
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "mysticalbees:ghost_comb"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "minecraft:soul_sand",
+    "count": 2
+  },
+  "time": 80
+}

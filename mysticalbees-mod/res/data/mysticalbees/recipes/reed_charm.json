@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "CBC",
+    " K "
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:string"
+    },
+    "C": {
+      "item": "minecraft:sugar_cane"
+    },
+    "B": {
+      "item": "minecraft:bamboo"
+    },
+    "K": {
+      "item": "minecraft:kelp"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:reed_charm"
+  }
+}

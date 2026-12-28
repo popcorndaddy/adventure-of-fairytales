@@ -2,6 +2,22 @@
   "replace": false,
   "values": [
     "mysticalbees:smooth_beeswax_stairs",
-    "mysticalbees:beeswax_tile_stairs"
+    "mysticalbees:beeswax_tile_stairs",
+    "mysticalbees:beeswax_brick_stairs",
+    "mysticalbees:smooth_soul_wax_stairs",
+    "mysticalbees:soul_wax_brick_stairs",
+    "mysticalbees:soul_wax_tile_stairs",
+    "mysticalbees:smooth_glow_wax_stairs",
+    "mysticalbees:glow_wax_brick_stairs",
+    "mysticalbees:glow_wax_tile_stairs",
+    "mysticalbees:smooth_ancient_wax_stairs",
+    "mysticalbees:ancient_wax_brick_stairs",
+    "mysticalbees:ancient_wax_tile_stairs",
+    "mysticalbees:smooth_frost_wax_stairs",
+    "mysticalbees:frost_wax_brick_stairs",
+    "mysticalbees:frost_wax_tile_stairs",
+    "mysticalbees:hive_stone_stairs",
+    "mysticalbees:hive_deepslate_stairs",
+    "mysticalbees:hive_blackstone_stairs"
   ]
 }

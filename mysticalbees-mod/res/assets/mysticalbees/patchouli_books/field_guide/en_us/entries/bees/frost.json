@@ -10,7 +10,7 @@
    "name": "Frost Bee",
    "scale": 1.0,
    "offset": 0.1,
-   "text": "Never found wild. A Rime Bee kept in a hive in the Twilight Forest's snowy forest or glacier, or in Aquamirae's Ice Maze, may come back as a Frost Bee, about 1 trip in 20 and always by its tenth. It keeps its genes and name. Its flowers are the Frost Bloom, packed ice and blue ice."
+   "text": "Never found wild except in its own rare nests (Twilight Forest snowy forests and glaciers, Aquamirae's Ice Maze). Otherwise it's made from a Rime Bee by the $(l:mysticalbees:shrine/rituals)Frost ritual$(/l). Its flowers are the Frost Bloom, packed ice and blue ice."
   },
   {
    "type": "patchouli:text",

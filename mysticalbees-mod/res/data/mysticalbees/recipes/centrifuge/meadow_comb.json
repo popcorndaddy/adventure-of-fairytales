@@ -20,6 +20,12 @@
         "item": "mysticalbees:wild_pollen"
       },
       "chance": 25
+    },
+    {
+      "item": {
+        "item": "mysticalbees:waxworm"
+      },
+      "chance": 4
     }
   ]
 }

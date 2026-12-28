@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "IDI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "mysticalbees:frostforged_ingot"
+    },
+    "D": {
+      "tag": "mysticalbees:dragonscale/ice_helmet"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:frostforged_helmet"
+  }
+}

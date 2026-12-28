@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalbees:mossbloom_flower",
+    "minecraft:moss_block",
+    "minecraft:azalea",
+    "minecraft:flowering_azalea"
+  ]
+}

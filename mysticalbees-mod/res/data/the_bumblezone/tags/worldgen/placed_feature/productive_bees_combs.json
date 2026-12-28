@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "mysticalbees:bumblezone/honey_comb_vein",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:bumblezone/honeybloom_comb_vein",
+      "required": false
+    },
+    {
+      "id": "mysticalbees:bumblezone/mystical_flower_comb_vein",
+      "required": false
+    }
+  ]
+}

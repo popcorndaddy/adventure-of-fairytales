@@ -34,16 +34,22 @@ public final class GardenRules {
         return distinctKinds >= kindsNeeded ? Math.round(base * multiplier) : base;
     }
 
-    /** Heirloom Seeds (phase 6, owner 23 Dec): an Heirloom crop's Thriving lasts this many times as long. */
-    public static final int HEIRLOOM_MULTIPLIER = 2;
+    /** The Mister (owner, 27 Dec): Thriving lasts this many times as long in its patch... */
+    public static final int MISTER_MULTIPLIER = 2;
+    /** ...and a Thriving crop there gets this extra chance of one more stage each time it grows. */
+    public static final double MISTER_GROWTH_CHANCE = 0.15;
 
-    public static long heirloomDuration(long duration, boolean heirloom) {
-        return heirloom ? duration * HEIRLOOM_MULTIPLIER : duration;
+    public static long mistedDuration(long duration, boolean misted) {
+        return misted ? duration * MISTER_MULTIPLIER : duration;
     }
 
-    /** A crop planted from an Heirloom Seed starts Thriving for twice the base time; after that it needs bees like any crop. */
-    public static Plot plantedHeirloom(long now, long base, int points) {
-        return new Plot(points, now + heirloomDuration(base, true), now);
+    /** Rework batch 2 (owner, 27 Dec): Bloom Bees working within this range of Crownflower raise its extra-essence chance... */
+    public static final int BLOOM_CROWN_RANGE = 6;
+    /** ...by this much, at a Thriving harvest. */
+    public static final double BLOOM_CROWN_BONUS = 0.10;
+
+    public static double crownEssenceChance(double base, boolean crownflower, boolean bloomNear) {
+        return crownflower && bloomNear ? Math.min(1.0, base + BLOOM_CROWN_BONUS) : base;
     }
 
     /** Whether a bee should bother visiting: no record, not Thriving, or under half its time left. */

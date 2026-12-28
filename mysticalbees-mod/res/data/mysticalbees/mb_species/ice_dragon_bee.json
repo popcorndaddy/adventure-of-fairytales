@@ -1,0 +1,14 @@
+{
+  "climate": "cold",
+  "flower": "mysticalbees:flowers/ice_dragon",
+  "primary_color": "#4f80c8",
+  "secondary_color": "#f4f8ff",
+  "genes": {
+    "temper": 2,
+    "endurance": 2,
+    "productivity": 0
+  },
+  "job": "none",
+  "tend_radius": 0,
+  "comb": "mysticalbees:ice_dragon_comb"
+}

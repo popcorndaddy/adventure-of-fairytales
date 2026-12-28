@@ -31,6 +31,8 @@ public class ForgeEvents {
         if (g == null) return;
         if (g.getAvailableGoals().stream().anyMatch(w -> w.getGoal() instanceof CropVisitGoal)) return;
         g.addGoal(4, new CropVisitGoal(bee));
+        String job = com.aof.mysticalbees.species.jobs.CropBeeJobGoal.jobFor(bee);   // our crop bees' jobs (owner, 27 Dec)
+        if (job != null) g.addGoal(5, new com.aof.mysticalbees.species.jobs.CropBeeJobGoal(bee, job));
     }
 
     @SubscribeEvent

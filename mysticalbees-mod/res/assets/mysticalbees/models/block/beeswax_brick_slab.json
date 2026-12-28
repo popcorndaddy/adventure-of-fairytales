@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "mysticalbees:block/beeswax_bricks",
+    "top": "mysticalbees:block/beeswax_bricks",
+    "side": "mysticalbees:block/beeswax_bricks"
+  }
+}

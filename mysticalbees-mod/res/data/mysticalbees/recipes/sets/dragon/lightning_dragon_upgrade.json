@@ -1,0 +1,30 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "iceandfire"
+    }
+  ],
+  "type": "mysticalbees:dragon_upgrade",
+  "dragon": "lightning",
+  "template": {
+    "item": "mysticalbees:lightning_dragon_upgrade_smithing_template"
+  },
+  "base": [
+    {
+      "item": "mysticalbees:stormforged_helmet"
+    },
+    {
+      "item": "mysticalbees:stormforged_chestplate"
+    },
+    {
+      "item": "mysticalbees:stormforged_leggings"
+    },
+    {
+      "item": "mysticalbees:stormforged_boots"
+    }
+  ],
+  "addition": {
+    "item": "iceandfire:dragonsteel_lightning_ingot"
+  }
+}

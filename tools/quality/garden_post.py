@@ -53,6 +53,42 @@ def sides(u0, v0, w, h, d=None):
     r = [u0, v0, u0 + w, v0 + h]
     return {"north": r, "south": r, "east": r, "west": r}
 
+# ---------- the top piece's three arms (owner, 27 Dec: a post holds three charms, one of each slot). The front arm
+# (north in the model) takes the growth charm, the east one (clockwise) the Thriving charm and the west one the harvest
+# charm (GardenPostBlock.armFor). Each reaches 2 pixels past the block, so the three charms never touch as they swing.
+ARM_NORTH = [
+    # the arm, with a stepped brace under it where it meets the post
+    box([7, 7, -2], [9, 9, 4], {"east": [10, 0, 16, 2], "west": [10, 0, 16, 2], "north": [10, 2, 12, 4],
+                                "up": [10, 4, 12, 10], "down": [10, 4, 12, 10]}),
+    box([7, 7, 4], [9, 9, 6], {"east": [14, 0, 16, 2], "west": [14, 0, 16, 2], "up": [10, 8, 12, 10], "down": [10, 8, 12, 10]}),
+    box([7, 6, 3], [9, 7, 6], {"east": [10, 0, 13, 1], "west": [10, 0, 13, 1], "north": [10, 2, 12, 3], "down": [10, 4, 12, 7]}),
+    box([7, 5, 4], [9, 6, 6], {"east": [10, 1, 12, 2], "west": [10, 1, 12, 2], "north": [10, 3, 12, 4], "down": [10, 5, 12, 7]}),
+    box([7, 4, 5], [9, 5, 6], {"east": [10, 1, 11, 2], "west": [10, 1, 11, 2], "north": [10, 3, 12, 4], "down": [10, 6, 12, 7]}),
+    # iron hook: down from the arm's end, then a J that the charm hangs in
+    box([7.5, 5, -1], [8.5, 7, 0], dict(sides(12, 2, 1, 2), down=[12, 4, 13, 5])),
+    box([7.5, 4, -1], [8.5, 5, 2], dict(sides(12, 4, 3, 1), up=[13, 2, 14, 5], down=[13, 2, 14, 5])),
+    box([7.5, 5, 1], [8.5, 6, 2], dict(sides(14, 3, 1, 1), up=[14, 2, 15, 3])),
+]
+
+def turned(elements, quarter):
+    """The elements turned about the block's centre, a quarter turn clockwise seen from above per step (north to east)."""
+    names = ["north", "east", "south", "west"]
+    out = []
+    for e in elements:
+        (x0, y0, z0), (x1, y1, z1) = e["from"], e["to"]
+        for _ in range(quarter):
+            x0, z0, x1, z1 = 16 - z1, x0, 16 - z0, x1
+        faces = {}
+        for k, f in e["faces"].items():
+            f = dict(f)
+            if k in names: k = names[(names.index(k) + quarter) % 4]
+            elif quarter % 2: f["rotation"] = 90 * quarter % 360
+            faces[k] = f
+        out.append({"from": [x0, y0, z0], "to": [x1, y1, z1], "faces": faces})
+    return out
+
+ARMS = ARM_NORTH + turned(ARM_NORTH, 1) + turned(ARM_NORTH, 3)
+
 POST = lambda y0, y1: box([6, y0, 6], [10, y1, 10], dict(sides(0, 16 - (y1 - y0), 4, y1 - y0), up=[4, 0, 8, 4], down=[4, 0, 8, 4]))
 MODELS = {
     "bottom": [POST(0, 16),
@@ -63,16 +99,7 @@ MODELS = {
     "top": [POST(0, 10),
             box([5, 10, 5], [11, 11, 11], dict(sides(4, 10, 6, 1), up=[4, 4, 10, 10], down=[4, 4, 10, 10])),
             box([7, 11, 7], [9, 13, 9], dict(sides(12, 6, 2, 2), up=[14, 6, 16, 8])),
-            # arm toward the post's facing (north in the model), with a stepped brace under it
-            box([7, 7, 0], [9, 9, 6], {"east": [10, 0, 16, 2], "west": [10, 0, 16, 2], "north": [10, 2, 12, 4],
-                                       "up": [10, 4, 12, 10], "down": [10, 4, 12, 10]}),
-            box([7, 6, 3], [9, 7, 6], {"east": [10, 0, 13, 1], "west": [10, 0, 13, 1], "north": [10, 2, 12, 3], "down": [10, 4, 12, 7]}),
-            box([7, 5, 4], [9, 6, 6], {"east": [10, 1, 12, 2], "west": [10, 1, 12, 2], "north": [10, 3, 12, 4], "down": [10, 5, 12, 7]}),
-            box([7, 4, 5], [9, 5, 6], {"east": [10, 1, 11, 2], "west": [10, 1, 11, 2], "north": [10, 3, 12, 4], "down": [10, 6, 12, 7]}),
-            # iron hook: down from the arm's end, then a J that the charm hangs in
-            box([7.5, 5, 1], [8.5, 7, 2], dict(sides(12, 2, 1, 2), down=[12, 4, 13, 5])),
-            box([7.5, 4, 1], [8.5, 5, 4], dict(sides(12, 4, 3, 1), up=[13, 2, 14, 5], down=[13, 2, 14, 5])),
-            box([7.5, 5, 3], [8.5, 6, 4], dict(sides(14, 3, 1, 1), up=[14, 2, 15, 3]))],
+            ] + ARMS,
 }
 
 def model_json(part):

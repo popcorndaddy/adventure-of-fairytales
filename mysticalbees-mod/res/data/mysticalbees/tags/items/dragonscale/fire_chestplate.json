@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:armor_red_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_bronze_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_green_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_gray_chestplate",
+      "required": false
+    }
+  ]
+}

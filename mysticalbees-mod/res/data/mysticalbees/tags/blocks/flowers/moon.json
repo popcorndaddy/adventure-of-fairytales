@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "mysticalbees:moonpetal"
+    "mysticalbees:moonpetal",
+    {
+      "id": "forbidden_arcanus:golden_orchid",
+      "required": false
+    }
   ]
 }

@@ -26,14 +26,6 @@
       "required": false
     },
     {
-      "id": "mysticalbees:wardlace_flower",
-      "required": false
-    },
-    {
-      "id": "mysticalbees:crownflower_flower",
-      "required": false
-    },
-    {
       "id": "mysticalbees:cinderbloom_flower",
       "required": false
     },

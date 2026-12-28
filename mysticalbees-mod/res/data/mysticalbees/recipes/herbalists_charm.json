@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "FHF",
+    " F "
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:string"
+    },
+    "F": {
+      "item": "minecraft:fern"
+    },
+    "H": {
+      "item": "minecraft:honeycomb"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:herbalists_charm"
+  }
+}

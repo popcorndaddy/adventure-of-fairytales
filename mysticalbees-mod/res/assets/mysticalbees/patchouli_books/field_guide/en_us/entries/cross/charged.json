@@ -7,7 +7,7 @@
   {
    "type": "patchouli:spotlight",
    "item": "mysticalbees:charged_pollen",
-   "text": "Thriving $(item)Stormbloom$() crops can drop it at harvest. On a Garden Post, it makes crossing into Stormbloom 5 times as likely.",
+   "text": "Thriving $(item)Stormbloom$() crops can drop it at harvest. It goes into the Stormforged Ingot, charges Growth Accelerators, and with redstone and gunpowder makes 4 Storm Charges for Stormcharged Arrows, which fire from any bow.",
    "link_recipe": true,
    "title": "How to Get It"
   }

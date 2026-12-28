@@ -1,13 +1,16 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "I I",
     "III",
+    "IDI",
     "III"
   ],
   "key": {
     "I": {
       "item": "mysticalbees:stormforged_ingot"
+    },
+    "D": {
+      "tag": "mysticalbees:dragonscale/lightning_chestplate"
     }
   },
   "result": {

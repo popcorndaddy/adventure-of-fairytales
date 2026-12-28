@@ -1,0 +1,39 @@
+{
+  "type": "aof_industry:vat_mixing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "aof_industry"
+    }
+  ],
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:honey_bottle"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:glass_bottle"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "mysticalbees:astral_dragon_essence"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "mysticalbees:tonic",
+    "count": 3,
+    "nbt": {
+      "Tonic": "astral_dragon"
+    }
+  },
+  "heat": true,
+  "time": 400,
+  "colour": "#C8B8FF"
+}

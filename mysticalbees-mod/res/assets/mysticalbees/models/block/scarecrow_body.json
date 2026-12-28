@@ -1,0 +1,305 @@
+{
+ "textures": {
+  "particle": "minecraft:block/hay_block_side",
+  "hay": "minecraft:block/hay_block_side",
+  "hayt": "minecraft:block/hay_block_top",
+  "cloth": "minecraft:block/brown_wool",
+  "post": "minecraft:block/spruce_log",
+  "end": "minecraft:block/spruce_log_top"
+ },
+ "render_type": "minecraft:cutout",
+ "elements": [
+  {
+   "from": [
+    7,
+    0,
+    7
+   ],
+   "to": [
+    9,
+    9,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#post"
+    },
+    "south": {
+     "texture": "#post"
+    },
+    "east": {
+     "texture": "#post"
+    },
+    "west": {
+     "texture": "#post"
+    },
+    "up": {
+     "texture": "#end"
+    },
+    "down": {
+     "texture": "#end"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    1,
+    6.5
+   ],
+   "to": [
+    11,
+    8,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cloth"
+    },
+    "south": {
+     "texture": "#cloth"
+    },
+    "east": {
+     "texture": "#cloth"
+    },
+    "west": {
+     "texture": "#cloth"
+    },
+    "up": {
+     "texture": "#cloth"
+    },
+    "down": {
+     "texture": "#cloth"
+    }
+   }
+  },
+  {
+   "from": [
+    5.5,
+    0,
+    7
+   ],
+   "to": [
+    10.5,
+    1,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#hay"
+    },
+    "south": {
+     "texture": "#hay"
+    },
+    "east": {
+     "texture": "#hay"
+    },
+    "west": {
+     "texture": "#hay"
+    },
+    "up": {
+     "texture": "#hay"
+    },
+    "down": {
+     "texture": "#hay"
+    }
+   }
+  },
+  {
+   "from": [
+    0.5,
+    6,
+    7.5
+   ],
+   "to": [
+    15.5,
+    7,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#post",
+     "rotation": 90
+    },
+    "south": {
+     "texture": "#post",
+     "rotation": 90
+    },
+    "east": {
+     "texture": "#end"
+    },
+    "west": {
+     "texture": "#end"
+    },
+    "up": {
+     "texture": "#post",
+     "rotation": 90
+    },
+    "down": {
+     "texture": "#post",
+     "rotation": 90
+    }
+   }
+  },
+  {
+   "from": [
+    1.5,
+    5.25,
+    7
+   ],
+   "to": [
+    5,
+    7.75,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cloth"
+    },
+    "south": {
+     "texture": "#cloth"
+    },
+    "east": {
+     "texture": "#cloth"
+    },
+    "west": {
+     "texture": "#cloth"
+    },
+    "up": {
+     "texture": "#cloth"
+    },
+    "down": {
+     "texture": "#cloth"
+    }
+   }
+  },
+  {
+   "from": [
+    11,
+    5.25,
+    7
+   ],
+   "to": [
+    14.5,
+    7.75,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cloth"
+    },
+    "south": {
+     "texture": "#cloth"
+    },
+    "east": {
+     "texture": "#cloth"
+    },
+    "west": {
+     "texture": "#cloth"
+    },
+    "up": {
+     "texture": "#cloth"
+    },
+    "down": {
+     "texture": "#cloth"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    4.5,
+    7.25
+   ],
+   "to": [
+    1.5,
+    7.5,
+    8.75
+   ],
+   "faces": {
+    "north": {
+     "texture": "#hay"
+    },
+    "south": {
+     "texture": "#hay"
+    },
+    "east": {
+     "texture": "#hay"
+    },
+    "west": {
+     "texture": "#hay"
+    },
+    "up": {
+     "texture": "#hay"
+    },
+    "down": {
+     "texture": "#hay"
+    }
+   }
+  },
+  {
+   "from": [
+    14.5,
+    4.5,
+    7.25
+   ],
+   "to": [
+    16,
+    7.5,
+    8.75
+   ],
+   "faces": {
+    "north": {
+     "texture": "#hay"
+    },
+    "south": {
+     "texture": "#hay"
+    },
+    "east": {
+     "texture": "#hay"
+    },
+    "west": {
+     "texture": "#hay"
+    },
+    "up": {
+     "texture": "#hay"
+    },
+    "down": {
+     "texture": "#hay"
+    }
+   }
+  },
+  {
+   "from": [
+    6.5,
+    7.75,
+    7
+   ],
+   "to": [
+    9.5,
+    8.5,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#hay"
+    },
+    "south": {
+     "texture": "#hay"
+    },
+    "east": {
+     "texture": "#hay"
+    },
+    "west": {
+     "texture": "#hay"
+    },
+    "up": {
+     "texture": "#hayt"
+    },
+    "down": {
+     "texture": "#hay"
+    }
+   }
+  }
+ ]
+}

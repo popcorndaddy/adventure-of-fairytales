@@ -1,0 +1,23 @@
+{
+ "name": "Rootwood Staff",
+ "icon": "mysticalbees:rootwood_staff",
+ "category": "mysticalbees:verdantforged",
+ "sortnum": 5,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:rootwood_staff",
+   "title": "The Grove",
+   "text": "Right-click, for $(bold)40 Bloom$(), to plant a Grove where you look, up to 10 blocks away. For 8 seconds, once a second, players within 4 blocks get Regeneration II and hostile mobs inside are rooted. It never places blocks."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Iron's Spells",
+   "text": "In your main hand it counts as a nature staff: +25% nature spell power, +10% spell power and +200 mana."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/rootwood_staff"
+  }
+ ]
+}

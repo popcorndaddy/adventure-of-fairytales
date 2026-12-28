@@ -1,4 +1,10 @@
 {
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "iceandfire"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "II ",
@@ -10,7 +16,7 @@
       "item": "mysticalbees:soulforged_ingot"
     },
     "R": {
-      "item": "minecraft:bone"
+      "item": "iceandfire:dragonbone"
     }
   },
   "result": {

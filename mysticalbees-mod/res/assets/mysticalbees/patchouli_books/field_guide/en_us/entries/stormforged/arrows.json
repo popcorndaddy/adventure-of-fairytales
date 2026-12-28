@@ -6,8 +6,8 @@
  "pages": [
   {
    "type": "patchouli:crafting",
-   "recipe": "mysticalbees:storm_charge",
-   "text": "Makes 4. Storm Resin comes from the Storm Bee's combs."
+   "recipe": "mysticalbees:storm_charge_from_charged_pollen",
+   "text": "Charged Pollen, redstone and gunpowder make 4."
   },
   {
    "type": "patchouli:crafting",

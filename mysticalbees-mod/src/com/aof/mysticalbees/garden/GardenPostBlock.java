@@ -33,8 +33,9 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * The Garden Post: three blocks tall, with a hook on its top piece. One charm hangs on the hook (held by the block
- * entity on the bottom piece) and helps every crop within 7x7 of the post (see CrossRules.reaches and Charms).
+ * The Garden Post: three blocks tall, with three arms on its top piece, each with a hook: the front one for a growth
+ * charm, the left one for a Thriving charm and the right one for a harvest charm (owner, 27 Dec). The charms are held
+ * by the block entity on the bottom piece and help everything within 7x7 of the post (see CrossRules.reaches and Charms).
  */
 public class GardenPostBlock extends Block implements EntityBlock {
     public enum Part implements StringRepresentable {
@@ -48,13 +49,24 @@ public class GardenPostBlock extends Block implements EntityBlock {
     private static final VoxelShape POST = Block.box(6, 0, 6, 10, 16, 10);
     private static final VoxelShape BOTTOM = Shapes.or(POST, Block.box(5, 0, 5, 11, 2, 11));
     private static final VoxelShape TOP_POST = Shapes.or(Block.box(6, 0, 6, 10, 10, 10), Block.box(5, 10, 5, 11, 11, 11), Block.box(7, 11, 7, 9, 13, 9));
-    /** The top piece per facing: the post, its cap and finial, and the arm with its hook reaching toward the facing side. */
+    /** The top piece per facing: the post, its cap and finial, and its three arms with their hooks (front, and the
+     *  two sides; the back is bare). */
     private static final java.util.Map<Direction, VoxelShape> TOP = new java.util.EnumMap<>(Direction.class);
+    private static final java.util.Map<Direction, VoxelShape> ARM = java.util.Map.of(
+            Direction.NORTH, Block.box(7, 4, 0, 9, 9, 6), Direction.SOUTH, Block.box(7, 4, 10, 9, 9, 16),
+            Direction.WEST, Block.box(0, 4, 7, 6, 9, 9), Direction.EAST, Block.box(10, 4, 7, 16, 9, 9));
     static {
-        TOP.put(Direction.NORTH, Shapes.or(TOP_POST, Block.box(7, 4, 0, 9, 9, 6)));
-        TOP.put(Direction.SOUTH, Shapes.or(TOP_POST, Block.box(7, 4, 10, 9, 9, 16)));
-        TOP.put(Direction.WEST, Shapes.or(TOP_POST, Block.box(0, 4, 7, 6, 9, 9)));
-        TOP.put(Direction.EAST, Shapes.or(TOP_POST, Block.box(10, 4, 7, 16, 9, 9)));
+        for (Direction d : Direction.Plane.HORIZONTAL)
+            TOP.put(d, Shapes.or(TOP_POST, ARM.get(d), ARM.get(d.getClockWise()), ARM.get(d.getCounterClockWise())));
+    }
+
+    /** Which way each slot's arm points: growth to the front, Thriving clockwise of it, harvest the other side. */
+    public static Direction armFor(Direction facing, com.aof.mysticalbees.garden.Charms.Slot slot) {
+        return switch (slot) {
+            case GROWTH -> facing;
+            case THRIVING -> facing.getClockWise();
+            case HARVEST -> facing.getCounterClockWise();
+        };
     }
 
     public GardenPostBlock() {
@@ -107,7 +119,7 @@ public class GardenPostBlock extends Block implements EntityBlock {
         return pos.below(state.getValue(PART).ordinal());
     }
 
-    /** Use with a charm hangs it on the hook (one at a time); use with an empty hand takes it back. Not sneak-only:
+    /** Use with a charm hangs it on its hook (one of each slot); use with an empty hand takes the newest back. Not sneak-only:
      *  vanilla skips a block's use when a sneaking player holds anything in either hand, a shield included. */
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
@@ -123,20 +135,20 @@ public class GardenPostBlock extends Block implements EntityBlock {
             level.playSound(null, pos, net.minecraft.sounds.SoundEvents.ITEM_FRAME_REMOVE_ITEM, net.minecraft.sounds.SoundSource.BLOCKS, 1.0f, 1.0f);
             return InteractionResult.CONSUME;
         }
-        if (post.hasCharm()) return InteractionResult.FAIL;   // one charm per post; take the old one off first
+        if (!post.canHang(held)) return InteractionResult.FAIL;   // one charm per hook; take the old one off first
         post.setCharm(held.copyWithCount(1));
         if (!player.getAbilities().instabuild) held.shrink(1);
         level.playSound(null, pos, net.minecraft.sounds.SoundEvents.ITEM_FRAME_ADD_ITEM, net.minecraft.sounds.SoundSource.BLOCKS, 1.0f, 1.0f);
         return InteractionResult.CONSUME;
     }
 
-    /** Breaking the post drops its charm too. */
+    /** Breaking the post drops its charms too. */
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
         if (!state.is(newState.getBlock()) && state.getValue(PART) == Part.BOTTOM
                 && level.getBlockEntity(pos) instanceof GardenPostBlockEntity post) {
-            ItemStack charm = post.takeCharm();
-            if (!charm.isEmpty()) Block.popResource(level, pos.above(2), charm);
+            for (ItemStack charm = post.takeCharm(); !charm.isEmpty(); charm = post.takeCharm())
+                Block.popResource(level, pos.above(2), charm);
         }
         super.onRemove(state, level, pos, newState, moving);
     }

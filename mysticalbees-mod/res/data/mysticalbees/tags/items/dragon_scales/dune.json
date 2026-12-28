@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:dragonscales_sandstone",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscales_red_sand",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscales_saffron",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscales_ashen",
+      "required": false
+    }
+  ]
+}

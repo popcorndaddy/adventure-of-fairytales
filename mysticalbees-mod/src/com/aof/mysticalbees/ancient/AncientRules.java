@@ -16,7 +16,13 @@ public final class AncientRules {
         return AMBER_TABLES.contains(namespace + ":" + path);
     }
 
-    /** Amber replaces what a brush would have found when the roll is under the config chance. */
+    /** Alex's Caves' amber block (Primordial Caves): mining one gives Ancient Amber this often, besides the block (batch 9). */
+    public static final float PRIMORDIAL_AMBER = 0.06F;
+    public static boolean primordialAmber(String namespace, String path) {
+        return "alexscaves".equals(namespace) && "blocks/amber".equals(path);
+    }
+
+    /** A brush knocks Ancient Amber loose, beside its find, when the roll is under the config chance. */
     public static boolean amberRoll(float roll, float chance) {
         return roll < chance;
     }
@@ -28,6 +34,14 @@ public final class AncientRules {
     public static boolean notesTable(String namespace, String path) {
         return NOTE_MODS.contains(namespace) && path.contains("chest");
     }
+
+    /** Batch 8: vanilla chests where a beekeeper's leftovers can turn up, besides the structure mods' chests above. */
+    static final Set<String> BEE_LOOT_TABLES = Set.of("minecraft:chests/simple_dungeon", "minecraft:chests/abandoned_mineshaft");
+    public static boolean beeLootTable(String namespace, String path) {
+        return BEE_LOOT_TABLES.contains(namespace + ":" + path);
+    }
+    /** How often each leftover is in such a chest, each rolled on its own. */
+    public static final float CAGED_BEE = 0.05F, AMBER = 0.08F, WAXWORMS = 0.12F, VEIL = 0.03F, SCROLL = 0.05F;
 
     private AncientRules() {}
 }

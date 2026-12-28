@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "mysticalbees:hive_deepslate"
+  },
+  "result": "mysticalbees:hive_deepslate_stairs",
+  "count": 1,
+  "category": "building"
+}

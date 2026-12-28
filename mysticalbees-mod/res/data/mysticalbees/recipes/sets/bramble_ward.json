@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "INI",
+    "IEI",
+    " I "
+  ],
+  "key": {
+    "I": {
+      "item": "mysticalbees:verdantforged_ingot"
+    },
+    "N": {
+      "item": "mysticalbees:nursery_wax"
+    },
+    "E": {
+      "item": "mysticalagriculture:mossbloom_essence"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:bramble_ward"
+  }
+}

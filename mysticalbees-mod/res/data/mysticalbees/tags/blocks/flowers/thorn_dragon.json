@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalbees:thorn_dragonbloom",
+    {
+      "id": "iceandfire:dragonscale_moss",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscale_fern",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscale_bark",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscale_lichen",
+      "required": false
+    }
+  ]
+}

@@ -12,6 +12,10 @@ import java.util.UUID;
 public final class SetWeapons {
     public static final float HAMMER_DAMAGE = 85, HAMMER_SPEED = 0.9f;
     public static final float SCYTHE_DAMAGE = 72, SCYTHE_SPEED = 1.1f;
+    public static final float AXE_DAMAGE = 80, AXE_SPEED = 0.95f;   // between the hammer and the scythe: heavy, and every hit burns
+    public static final float CHAKRAM_DAMAGE = 55, CHAKRAM_SPEED = 1.6f;   // light and fast: control, not raw damage
+    public static final float DAGGER_DAMAGE = 50, DAGGER_SPEED = 2.6f;   // very fast, short reach (owner, 26 Dec)
+    public static final float SICKLE_DAMAGE = 58, SICKLE_SPEED = 1.4f;
     public static final float SPEAR_DAMAGE = 62, SPEAR_SPEED = 1.1f, SPEAR_THROWN_DAMAGE = 68;
     public static final float STAFF_DAMAGE = 50, STAFF_SPEED = 1.0f;
 

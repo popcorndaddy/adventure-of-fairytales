@@ -6,12 +6,12 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "$(li)$(bold)1.$() Let regular bees work $(item)Inferium$() crops to get $(item)Bloom Pollen$().$(li)$(bold)2.$() Infuse Bloom Pollen into $(item)Honeybloom Seeds$().$(li)$(bold)3.$() Plant Thriving Iron next to Obsidian, and Air next to Redstone, to $(l:mysticalbees:cross/crossing)cross$(/l) them into $(item)Wardlace$() and $(item)Stormbloom$().",
+   "text": "$(li)$(bold)1.$() Let bees work $(item)Inferium$() crops for $(item)Bloom Pollen$().$(li)$(bold)2.$() Make $(l:mysticalbees:hybrids/honeybloom)Honeybloom Seeds$(/l) on the Infusion Altar.$(li)$(bold)3.$() Find the wild bees and their nests, and give them $(l:mysticalbees:jobs/rules)jobs$(/l).$(li)$(bold)4.$() Grow a $(l:mysticalbees:hybrids/sets)set hybrid$(/l) and the $(l:mysticalbees:hybrids/crown)Crown$(/l).",
    "title": "The Short Version"
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)$(bold)4.$() Breed the $(item)Storm$() and $(item)Ward Bees$().$(li)$(bold)5.$() Cross Thriving Stormbloom with Wardlace for $(item)Crownflower$().$(li)$(bold)6.$() Infuse a set's essence, hybrid essence and rare drop into its ingot on the Infusion Altar.$(li)$(bold)7.$() Craft the $(l:mysticalbees:stormforged/overview)Stormforged$(/l) or $(l:mysticalbees:soulforged/overview)Soulforged$(/l) gear."
+   "text": "$(li)$(bold)5.$() Build the $(l:mysticalbees:shrine/shrine)Bee Shrine$(/l) and change a base bee into a set bee.$(li)$(bold)6.$() Infuse the set's ingot.$(li)$(bold)7.$() Find a stage 5 dragon's nest for $(l:mysticalbees:dragons/nests)Dragon Bees$(/l) and its scale armour.$(li)$(bold)8.$() Craft the set armour, then upgrade it with the dragon's template."
   },
   {
    "type": "patchouli:spotlight",

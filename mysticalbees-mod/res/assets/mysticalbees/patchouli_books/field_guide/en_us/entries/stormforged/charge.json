@@ -6,12 +6,12 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Charge goes from $(bold)0 to 100$() and shows as a thin cyan bar above your hotbar while you hold a Stormforged weapon or wear two pieces.$(li)Hit a mob: +5 (+8 with the hammer)$(li)Block with the Bulwark: +5$(li)In the rain: double$(li)Under a thunderstorm, or struck by lightning: full at once",
-   "title": "Filling It"
+   "text": "Charge goes from 0 to 100 and shows as a thin bar beside a Stormforged weapon in your hotbar or offhand. Only $(bold)killing hostile mobs$() fills it: 10 kills take it from empty to full, wearing a piece or holding a set weapon. Kills count $(bold)half again$() in the rain, and each armour piece with its $(l:mysticalbees:dragons/templates)dragon upgrade$(/l) adds 15%.$(br2)It never drains on its own and stays when you die.",
+   "title": "Charge"
   },
   {
    "type": "patchouli:text",
-   "text": "Each weapon spends it differently: the hammer's slam takes all 100, the spear's lightning all 100, the staff 50 a cast, the Bulwark's thunderclap all 100 and Storm Dash 30.$(br2)Charge stays when you log out and is lost when you die.",
+   "text": "Each weapon spends it differently: the hammer's slam takes all 100, the spear's lightning all 100, the staff 50 a cast, the Bulwark's thunderclap all 100 and Storm Dash 30.",
    "title": "Spending It"
   }
  ]

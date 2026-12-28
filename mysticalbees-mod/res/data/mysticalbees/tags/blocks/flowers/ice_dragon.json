@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalbees:ice_dragonbloom",
+    {
+      "id": "iceandfire:dragonscale_blue",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscale_white",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscale_sapphire",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscale_silver",
+      "required": false
+    }
+  ]
+}

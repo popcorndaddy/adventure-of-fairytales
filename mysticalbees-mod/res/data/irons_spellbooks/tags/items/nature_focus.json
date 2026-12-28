@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "mysticalbees:verdant_pollen",
-    "mysticalagriculture:mossbloom_essence"
+    "mysticalagriculture:mossbloom_essence",
+    "mysticalbees:verdant_essence"
   ]
 }

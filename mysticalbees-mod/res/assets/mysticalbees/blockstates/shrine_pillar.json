@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "mysticalbees:block/shrine_pillar_lower"
+    },
+    "half=upper": {
+      "model": "mysticalbees:block/shrine_pillar_upper"
+    }
+  }
+}

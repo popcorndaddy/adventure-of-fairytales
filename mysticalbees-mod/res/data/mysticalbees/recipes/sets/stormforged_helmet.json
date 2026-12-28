@@ -2,11 +2,15 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "III",
-    "I I"
+    "IDI",
+    "III"
   ],
   "key": {
     "I": {
       "item": "mysticalbees:stormforged_ingot"
+    },
+    "D": {
+      "tag": "mysticalbees:dragonscale/lightning_helmet"
     }
   },
   "result": {

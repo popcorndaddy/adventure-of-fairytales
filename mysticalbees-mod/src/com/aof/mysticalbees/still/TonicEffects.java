@@ -15,25 +15,26 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.VanillaGameEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 
-/** What each tonic does, drunk or thrown, and the two effects only tonics give. */
+/** What each tonic does, drunk or thrown, and the effects only tonics give. */
 public final class TonicEffects {
-    /** The effects a player tonic gives for {@code ticks} (none for world tonics or Mana). */
+    /** The effects a player tonic gives for {@code ticks}: its potion and its extra (none for world tonics or Mana). */
     public static java.util.List<MobEffectInstance> effects(Tonic t, int ticks) {
         java.util.List<MobEffectInstance> l = new java.util.ArrayList<>();
         switch (t) {
-            case STORM -> { l.add(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, ticks, 1)); l.add(new MobEffectInstance(MobEffects.DIG_SPEED, ticks, 0)); }
-            case EMBER -> { l.add(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, ticks, 0)); l.add(new MobEffectInstance(MobEffects.DAMAGE_BOOST, ticks, 0)); }
+            case STORM -> { l.add(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, ticks, 1)); l.add(new MobEffectInstance(Still.GALE.get(), ticks, 0)); }
+            case EMBER -> { l.add(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, ticks, 0)); l.add(new MobEffectInstance(Still.KINDLING.get(), ticks, 0)); }
             case FROST -> { l.add(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, ticks, 0)); l.add(new MobEffectInstance(Still.FROST_WARD.get(), ticks, 0)); }
-            case VERDANT -> l.add(new MobEffectInstance(MobEffects.REGENERATION, ticks, 1));
-            case ECHO -> { l.add(new MobEffectInstance(MobEffects.NIGHT_VISION, ticks, 0)); l.add(new MobEffectInstance(Still.HUSH.get(), ticks, 0)); }
+            case VERDANT -> { l.add(new MobEffectInstance(MobEffects.REGENERATION, ticks, 1)); l.add(new MobEffectInstance(Still.SHARED_BLOOM.get(), ticks, 0)); }
+            case ECHO -> { l.add(new MobEffectInstance(MobEffects.NIGHT_VISION, ticks, 0)); l.add(new MobEffectInstance(Still.ECHO_SENSE.get(), ticks, 0)); }
             case ANCIENT -> l.add(new MobEffectInstance(MobEffects.LUCK, ticks, 1));
-            default -> {}
+            case GROVE -> { l.add(new MobEffectInstance(MobEffects.DIG_SPEED, ticks, 0)); l.add(new MobEffectInstance(Still.STEADFAST.get(), ticks, 0)); }
+            case WRAITH -> l.add(new MobEffectInstance(Still.HAUNTING.get(), ticks, 0));
+            default -> {
+                if (t.dragon() != null) l.add(new MobEffectInstance(Still.DRAGONWARDS.get(t.dragon()).get(), ticks, 0));
+            }
         }
         return l;
     }
@@ -85,17 +86,18 @@ public final class TonicEffects {
         @Override public boolean isDurationEffectTick(int duration, int amp) { return true; }
     }
 
-    /** Hush (Echo tonic): your steps and landings make no vibration, so sculk sensors and the Warden don't hear them. */
-    public static class Hush extends MobEffect {
-        public Hush() { super(MobEffectCategory.BENEFICIAL, 0x2A6F78); }
+    /** An effect whose work is done elsewhere (TonicExtras, or the client for Echo Sense). */
+    public static class Plain extends MobEffect {
+        public Plain(int colour) { super(MobEffectCategory.BENEFICIAL, colour); }
     }
 
-    @SubscribeEvent
-    public static void quietSteps(VanillaGameEvent e) {
-        if (e.getCause() instanceof LivingEntity le && le.hasEffect(Still.HUSH.get())
-                && (e.getVanillaEvent() == GameEvent.STEP || e.getVanillaEvent() == GameEvent.HIT_GROUND
-                || e.getVanillaEvent() == GameEvent.SWIM || e.getVanillaEvent() == GameEvent.SPLASH))
-            e.setCanceled(true);
+    /** Steadfast (Grove tonic): nothing knocks you back. */
+    public static class Steadfast extends MobEffect {
+        public Steadfast() {
+            super(MobEffectCategory.BENEFICIAL, 0x8FCF55);
+            addAttributeModifier(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, "5b0e8c2a-7d1f-4c39-9a2e-6f1b3c4d5e71", 1.0,
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADDITION);
+        }
     }
 
     private TonicEffects() {}

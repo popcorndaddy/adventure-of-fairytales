@@ -21,7 +21,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Near its hive (up to 5 blocks away) a Bloom Bee turns bare dirt into grass, grows small flowers on grass, and now and then helps a sapling grow a step.$(br2)It only plants ordinary flowers.",
+   "text": "Near its hive (up to 5 blocks away) a Bloom Bee plants the biome's own small flowers, turns bare dirt into grass and now and then helps a sapling grow a step.",
    "title": "Its Job"
   },
   {

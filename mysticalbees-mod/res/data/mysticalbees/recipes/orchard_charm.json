@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "ALA",
+    " H "
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:string"
+    },
+    "A": {
+      "item": "minecraft:apple"
+    },
+    "L": {
+      "tag": "minecraft:saplings"
+    },
+    "H": {
+      "item": "minecraft:honeycomb"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:orchard_charm"
+  }
+}

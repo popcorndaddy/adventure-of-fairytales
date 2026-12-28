@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "mysticalbees:shrine_flagstone"
+  },
+  "result": "mysticalbees:shrine_flagstone_slab",
+  "count": 2
+}

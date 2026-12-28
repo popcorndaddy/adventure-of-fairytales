@@ -1,0 +1,18 @@
+{
+ "name": "How Jobs Work",
+ "icon": "productivebees:advanced_oak_beehive",
+ "category": "mysticalbees:jobs",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Most of our bees have a $(bold)job$(): something they do around their hive while they're out working. A job only runs while the bees are $(bold)content or eased$() (see $(l:mysticalbees:bees/neighbours)Neighbours$(/l)), and only in their working hours.",
+   "title": "Jobs"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Hives never stack: two hives with the same job close together take turns, so a second hive of the same bee on the same spot does nothing extra. Spread your hives out instead.$(br2)Guard jobs (Glow, Deepslate) last through the night once the bees have worked that day.",
+   "title": "Taking Turns"
+  }
+ ]
+}

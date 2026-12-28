@@ -1,0 +1,28 @@
+{
+ "name": "Crown",
+ "icon": "mysticalagriculture:crownflower_seeds",
+ "category": "mysticalbees:hybrids",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Crown Seeds",
+   "center": "mysticalagriculture:prosperity_seed_base",
+   "output": "mysticalagriculture:crownflower_seeds",
+   "text": "Honeybloom Essence and any set hybrid's essence around Supremium.",
+   "i1": "mysticalagriculture:supremium_essence",
+   "i2": "mysticalagriculture:honeybloom_essence",
+   "i3": "mysticalagriculture:supremium_essence",
+   "i4": "#mysticalbees:set_hybrid_essences",
+   "i5": "mysticalagriculture:supremium_essence",
+   "i6": "mysticalagriculture:honeybloom_essence",
+   "i7": "mysticalagriculture:supremium_essence",
+   "i8": "#mysticalbees:set_hybrid_essences"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Crown Essence$() goes into every set ingot and the $(l:mysticalbees:hybrids/hive_altar)Hive Altar Core$(/l).$(br2)Bloom Bees working within 6 blocks of a Crown crop add 10% to its Thriving extra-essence chance.",
+   "title": "Crown Essence"
+  }
+ ]
+}

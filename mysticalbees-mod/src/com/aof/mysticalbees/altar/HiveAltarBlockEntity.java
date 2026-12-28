@@ -34,7 +34,56 @@ public class HiveAltarBlockEntity extends StackHolder {
     private int progress;
     private boolean active;
 
+    /** When the upgrade began (HiveAltarForming), or -1. */
+    public long formingStart = -1;
+
     public HiveAltarBlockEntity(BlockPos p, BlockState s) { super(HiveAltar.ALTAR_BE.get(), p, s); }
+
+    void beginForming(long start) { formingStart = start; changed(); }
+
+    public boolean awakened() { return getBlockState().getBlock() instanceof HiveAltarBlock b && b.awakened; }
+
+    /** The upgrade's sounds and particles at its beats, then the end: the blocks drawn by the renderer go back to their models. */
+    private static void forming(Level level, BlockPos pos, HiveAltarBlockEntity be) {
+        long t = level.getGameTime() - be.formingStart;
+        if (level instanceof ServerLevel sl) {
+            double x = pos.getX() + 0.5, y = pos.getY() + 1, z = pos.getZ() + 0.5;
+            if (t == 2) sl.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.0f, 0.8f);
+            for (int i = 0; i < 8; i++) if (t == HiveAltarForming.ANTICIPATION_END + i * 3)
+                sl.playSound(null, pos.offset(HiveAltarForming.RING[i][0], 0, HiveAltarForming.RING[i][1]), SoundEvents.HONEY_BLOCK_SLIDE, SoundSource.BLOCKS, 0.7f, 1.2f);
+            if (t == 30) sl.playSound(null, pos, SoundEvents.BEEHIVE_WORK, SoundSource.BLOCKS, 1.0f, 1.0f);
+            if (t == 46) sl.playSound(null, pos, SoundEvents.BEE_LOOP, SoundSource.BLOCKS, 0.8f, 1.1f);
+            if (t == HiveAltarForming.GATHER_END) sl.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0f, 1.0f);
+            for (int i = 0; i < 8; i++) if (t == (long) Math.ceil(HiveAltarForming.reshapeAt(i))) {
+                BlockPos p = pos.offset(HiveAltarForming.RING[i][0], 0, HiveAltarForming.RING[i][1]);
+                sl.playSound(null, p, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.9f, 0.9f);
+                sl.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.HONEYCOMB_BLOCK.defaultBlockState()),
+                        p.getX() + 0.5, p.getY() + 0.6, p.getZ() + 0.5, 14, 0.25, 0.3, 0.25, 0.05);
+            }
+            if (t == HiveAltarForming.PULSE_AT) {
+                sl.playSound(null, pos, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 1.0f, 1.2f);
+                sl.playSound(null, pos, SoundEvents.BEEHIVE_ENTER, SoundSource.BLOCKS, 1.2f, 0.8f);
+                sl.sendParticles(ParticleTypes.WAX_ON, x, y, z, 40, 2.0, 0.3, 2.0, 0.1);
+            }
+            if (t == 144) sl.playSound(null, pos, SoundEvents.BEEHIVE_ENTER, SoundSource.BLOCKS, 0.8f, 1.1f);
+        }
+        if (t < HiveAltarForming.LENGTH) return;
+        be.formingStart = -1; be.formingFrom = "";
+        for (BlockPos p : be.pedestalPositions()) {
+            BlockState s = level.getBlockState(p);
+            if (s.hasProperty(HivePedestalBlock.FORMING)) level.setBlock(p, s.setValue(HivePedestalBlock.FORMING, false), 3);
+            if (level.getBlockEntity(p) instanceof HivePedestalBlockEntity pe) pe.endForming();
+        }
+        BlockState s = level.getBlockState(pos);
+        if (s.hasProperty(HiveAltarBlock.FORMING)) level.setBlock(pos, s.setValue(HiveAltarBlock.FORMING, false), 3);
+        be.changed();
+    }
+
+    public static void clientTick(Level level, BlockPos pos, BlockState state, HiveAltarBlockEntity be) {
+        if (be.formingStart < 0) return;
+        long t = level.getGameTime() - be.formingStart;
+        if (t >= 0 && t < HiveAltarForming.LENGTH) com.aof.mysticalbees.client.HiveAltarFx.tick(level, pos, t);
+    }
 
     public ItemStack output() { return output; }
     public void setOutput(ItemStack s) { output = s; changed(); }
@@ -68,6 +117,7 @@ public class HiveAltarBlockEntity extends StackHolder {
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, HiveAltarBlockEntity be) {
+        if (be.formingStart >= 0) { forming(level, pos, be); return; }
         if (be.stack.isEmpty()) { be.reset(); return; }
         if (!be.active && level.hasNeighborSignal(pos)) be.active = true;
         if (!be.active) { be.progress = 0; return; }
@@ -88,14 +138,14 @@ public class HiveAltarBlockEntity extends StackHolder {
                         pos.getX() - pp.getX(), 0.25, pos.getZ() - pp.getZ(), 0.18);
             }
         if (be.progress % 2 == 0) be.changed();   // the client draws the circling bees from progress
-        if (be.progress < HiveAltarRules.CRAFT_TICKS) return;
+        if (be.progress < HiveAltarRules.craftTicks(be.awakened())) return;
         be.craft(level, r.get(), one, peds, result);
     }
 
     private void craft(Level level, Recipe<Container> recipe, SimpleContainer one, List<HivePedestalBlockEntity> peds, ItemStack result) {
         int[] counts = new int[8], needed = new int[8];
         for (int i = 0; i < peds.size() && i < 8; i++) { counts[i] = peds.get(i).stack().getCount(); needed[i] = peds.get(i).stack().isEmpty() ? 0 : 1; }
-        int n = HiveAltarRules.batch(stack.getCount(), counts, needed);
+        int n = HiveAltarRules.batch(stack.getCount(), counts, needed, HiveAltarRules.maxBatch(awakened()));
         n = HiveAltarRules.fit(n, output.getCount(), result.getCount(), result.getMaxStackSize());
         if (n <= 0) { reset(); return; }
         var remaining = recipe.getRemainingItems(one);   // buckets and the like, once per craft
@@ -134,12 +184,14 @@ public class HiveAltarBlockEntity extends StackHolder {
         output = ItemStack.of(t.getCompound("Output"));
         progress = t.getInt("Progress");
         active = t.getBoolean("Active");
+        formingStart = t.contains("FormingStart") ? t.getLong("FormingStart") : -1;
     }
     @Override protected void saveAdditional(CompoundTag t) {
         super.saveAdditional(t);
         t.put("Output", output.save(new CompoundTag()));
         t.putInt("Progress", progress);
         t.putBoolean("Active", active);
+        t.putLong("FormingStart", formingStart);
     }
-    @Override public AABB getRenderBoundingBox() { return new AABB(worldPosition).inflate(2); }
+    @Override public AABB getRenderBoundingBox() { return new AABB(worldPosition).inflate(formingStart >= 0 ? 8 : 2); }   // the bees fly in from far off
 }

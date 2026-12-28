@@ -69,10 +69,11 @@ class Scene:
         q = np.asarray(p, float) - self.c
         return (self.W / 2 + q @ self.r * self.s, self.H * 0.55 - q @ self.u * self.s, -(q @ self.d))
 
-    def face(self, cs, tex, uv, rot, shade):
+    def face(self, cs, tex, uv, rot, shade, tri=False, cull=True):
+        """A parallelogram from corner A along AB and AC (tri: only the triangle ABC; cull False: seen from both sides)."""
         A, B, C = [np.asarray(c, float) for c in cs]
         n = np.cross(B - A, C - A)
-        if n @ self.d <= 0: return                     # facing away (n points inwards for these corner orders)
+        if cull and n @ self.d <= 0: return             # facing away (n points inwards for these corner orders)
         pa, pb, pc = self.proj(A), self.proj(B), self.proj(C)
         P = np.array([pa, pb, pc, (pb[0] + pc[0] - pa[0], pb[1] + pc[1] - pa[1], 0)])
         x0, x1 = int(max(0, math.floor(P[:, 0].min()))), int(min(self.W - 1, math.ceil(P[:, 0].max())))
@@ -85,6 +86,7 @@ class Scene:
         dx, dy = X - pa[0], Y - pa[1]
         s = (dx * fy - dy * fx) / det; t = (ex * dy - ey * dx) / det
         inside = (s >= 0) & (s < 1) & (t >= 0) & (t < 1)
+        if tri: inside &= (s + t) < 1
         if not inside.any(): return
         depth = pa[2] + s * (pb[2] - pa[2]) + t * (pc[2] - pa[2])
         ss, tt = {0: (s, t), 90: (t, 1 - s), 180: (1 - s, 1 - t), 270: (1 - t, s)}[rot]

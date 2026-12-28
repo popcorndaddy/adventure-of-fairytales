@@ -1,0 +1,36 @@
+{
+ "name": "The Verdantforged Ingot",
+ "icon": "mysticalbees:verdantforged_ingot",
+ "category": "mysticalbees:verdantforged",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Verdantforged Ingot",
+   "center": "minecraft:netherite_ingot",
+   "output": "mysticalbees:verdantforged_ingot",
+   "text": "A Netherite Ingot in the middle; Insanium Ingots, Crown Essence, the set bee's essence and the set pollen round it.",
+   "i1": "mysticalagradditions:insanium_ingot",
+   "i2": "mysticalbees:verdant_essence",
+   "i3": "mysticalagriculture:crownflower_essence",
+   "i4": "mysticalbees:moss_pollen",
+   "i5": "mysticalagradditions:insanium_ingot",
+   "i6": "mysticalbees:verdant_essence",
+   "i7": "mysticalagriculture:crownflower_essence",
+   "i8": "mysticalbees:moss_pollen"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Each armour piece is the Thorn dragon's scale armour piece of that kind, ringed by 8 ingots: $(bold)32$() for a full set. The big weapons and the staff take a dragon bone for a handle.$(br2)The set bee's essence comes from Grove Bees.",
+   "title": "Then Craft"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/verdantforged_helmet"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/verdantforged_leggings"
+  }
+ ]
+}

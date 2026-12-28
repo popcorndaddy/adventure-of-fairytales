@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:armor_moss_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_fern_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_bark_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_lichen_leggings",
+      "required": false
+    }
+  ]
+}

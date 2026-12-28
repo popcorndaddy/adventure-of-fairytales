@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "the_bumblezone:essence_calming",
+      "required": false
+    },
+    {
+      "id": "the_bumblezone:essence_raging",
+      "required": false
+    },
+    {
+      "id": "the_bumblezone:essence_knowing",
+      "required": false
+    },
+    {
+      "id": "the_bumblezone:essence_radiance",
+      "required": false
+    },
+    {
+      "id": "the_bumblezone:essence_life",
+      "required": false
+    },
+    {
+      "id": "the_bumblezone:essence_continuity",
+      "required": false
+    }
+  ]
+}

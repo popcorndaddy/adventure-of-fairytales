@@ -34,7 +34,11 @@ public final class Relations {
     public static final int CROWD_COUNT = 3, CROWD_RANGE = 8;
 
     /** One nearby hive: what lives in it and how far it is; and whether a steaming pot sits within 5 of both. */
-    public record Neighbour(Set<String> species, double distance, boolean steamPotBetween) {}
+    /** A nearby hive: the kinds of our bees in it, how far it is, whether a steam pot sits by it, and whether it is muffled
+     *  (wool or carpet against any side but its front, rework batch 3), which keeps a silent grove silent. */
+    public record Neighbour(Set<String> species, double distance, boolean steamPotBetween, boolean muffled) {
+        public Neighbour(Set<String> species, double distance, boolean steamPotBetween) { this(species, distance, steamPotBetween, false); }
+    }
 
     static boolean hot(String s) { return s.equals("cinder_bee") || s.equals("ember_bee"); }
     static boolean cold(String s) { return s.equals("rime_bee") || s.equals("frost_bee"); }

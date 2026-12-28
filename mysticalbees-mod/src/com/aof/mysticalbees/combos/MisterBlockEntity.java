@@ -17,9 +17,11 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.items.IItemHandler;
 
 /**
- * The Mister's pollen: how many it holds and how long the one in use has left. Every 5 seconds while it works, every
- * crop in its patch is kept Thriving for 15 seconds more, so a patch stays Thriving as long as the pollen lasts and
- * fades within seconds after it runs out. Hoppers can put Mist Pollen in, never take it out.
+ * The Mister's pollen: how many it holds and how long the one in use has left. It works like a fertiliser (owner,
+ * 27 Dec): crops in its patch still need bee visits to become Thriving, but while it mists, a crop that becomes
+ * Thriving stays so twice as long and grows a little faster (GardenRules.MISTER_*). Every 5 seconds it marks its patch
+ * for 15 seconds more, so the help fades within seconds after the pollen runs out. Hoppers can put Mist Pollen in,
+ * never take it out.
  */
 public class MisterBlockEntity extends BlockEntity {
     /** How often the patch is renewed, and how long each renewal lasts. */
@@ -66,14 +68,14 @@ public class MisterBlockEntity extends BlockEntity {
         if (state.getValue(MisterBlock.MISTING) != misting) level.setBlock(pos, state.setValue(MisterBlock.MISTING, misting), 3);
     }
 
-    /** Keeps every tended crop in the patch Thriving a little longer. */
+    /** Marks every tended crop in the patch as misted for a little longer. */
     public void renew(ServerLevel level, BlockPos pos) {
         GardenData garden = GardenData.get(level);
         long now = level.getGameTime();
         int r = ComboRules.MISTER_REACH;
         for (BlockPos p : BlockPos.betweenClosed(pos.offset(-r, -1, -r), pos.offset(r, 1, r))) {
             if (p.equals(pos) || !ComboRules.misterCovers(p.getX() - pos.getX(), p.getY() - pos.getY(), p.getZ() - pos.getZ())) continue;
-            if (Pollination.tendable(level.getBlockState(p))) garden.keepThriving(p.immutable(), now, now + RENEW_FOR);
+            if (Pollination.tendable(level.getBlockState(p))) garden.mist(p.immutable(), now + RENEW_FOR);
         }
     }
 

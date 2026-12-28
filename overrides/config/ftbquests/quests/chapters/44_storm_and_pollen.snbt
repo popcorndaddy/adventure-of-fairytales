@@ -1445,7 +1445,7 @@
 		}
 		{
 			dependencies: ["2204A20D9EF76F76"]
-			description: ["A full swing cuts every hostile in front of you and heals you for each one. Its kills give 2 Souls."]
+			description: ["A full swing cuts every hostile in front of you and heals you 1 health for each one, up to 3. Its kills give 2 Souls."]
 			icon: "mysticalbees:soul_scythe"
 			id: "7A7D70373D6607BB"
 			rewards: [
@@ -1564,7 +1564,7 @@
 			shape: "circle"
 		}
 		{
-			description: ["Ring a finished Infusion Altar with a Crown Sigil's worth of work: the Hive Altar Core turns it into a Hive Altar, which runs up to 8 of any infusion at once."]
+			description: ["The Hive Altar Core is a Crown Sigil on the Infusion Altar, ringed by the seven hybrid essences and a Nether Star. Right-click a finished Infusion Altar (all 8 pedestals in place) with it to make a Hive Altar, which runs up to 8 of any infusion at once."]
 			icon: "mysticalbees:hive_altar_core"
 			id: "4A6CB6BD62D4C4D0"
 			rewards: [
@@ -1738,6 +1738,632 @@
 			title: "Nests in the Clouds"
 			x: 6.5d
 			y: 4.5d
+			shape: "circle"
+		}
+		{
+			description: ["Glass on top, a Brewing Stand between two Copper Ingots, and three Bricks underneath. Pour in a Honey Bottle, then add an essence: about 20 seconds later it has brewed 3 tonics. Take them out with Glass Bottles."]
+			icon: "mysticalbees:nectar_still"
+			id: "4EB7A63876B781D9"
+			rewards: [
+				{
+					count: 4
+					id: "34E8AD44F7CD4D92"
+					item: "minecraft:honey_bottle"
+					type: "item"
+				}
+				{
+					id: "7C8A49EA171EE47F"
+					type: "xp"
+					xp: 300
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "332B9E24A78982DD"
+				item: "mysticalbees:nectar_still"
+				type: "item"
+			}]
+			title: "The Nectar Still"
+			x: 0.5d
+			y: 6.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["4EB7A63876B781D9"]
+			description: ["The essence decides the tonic: Storm Essence for speed, Ember Essence for fire resistance, Frost Essence against freezing, Echo Pollen to walk without a sound, and more. The Field Guide lists them all."]
+			icon: "mysticalbees:tonic"
+			id: "71AC3BCE2A726F03"
+			rewards: [
+				{
+					count: 6
+					id: "5105DD5B9CA75986"
+					item: "minecraft:glass_bottle"
+					type: "item"
+				}
+				{
+					id: "69B7BFAF341CFC00"
+					type: "xp"
+					xp: 200
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "40A7730DA9421F64"
+				item: "mysticalbees:tonic"
+				type: "item"
+			}]
+			title: "A First Tonic"
+			x: 2.0d
+			y: 6.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["71AC3BCE2A726F03"]
+			description: ["Add Gunpowder before the essence and the batch comes out as Splash Tonics, which you throw. Inferium Essence makes crops Thriving, Honeybloom Essence makes a hive's bees work twice as fast, and Moon Pollen keeps a hive content."]
+			icon: "mysticalbees:splash_tonic"
+			id: "64277631F730E263"
+			rewards: [
+				{
+					count: 4
+					id: "466AAC27A65A3905"
+					item: "minecraft:gunpowder"
+					type: "item"
+				}
+				{
+					id: "69862DD2A64AAE12"
+					type: "xp"
+					xp: 250
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "51CA4EC6801F72B0"
+				item: "mysticalbees:splash_tonic"
+				type: "item"
+			}]
+			title: "Splash!"
+			x: 3.5d
+			y: 6.0d
+			shape: "circle"
+		}
+		{
+			description: ["A Netherite Ingot on the Infusion Altar, ringed by 2 Insanium Ingots, 2 Ember Essence, 2 Cinderbloom Essence and 2 Ember Honey. A full set of armor takes 24, so the Hive Altar's 8 at once helps here."]
+			icon: "mysticalbees:emberforged_ingot"
+			id: "702729FBC2F36B3C"
+			rewards: [
+				{
+					count: 2
+					id: "69DEF8249A74A5E8"
+					item: "minecraft:netherite_scrap"
+					type: "item"
+				}
+				{
+					id: "6A0CD223EDB8A2D8"
+					type: "xp"
+					xp: 800
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "672D60D6F80B712A"
+				item: "mysticalbees:emberforged_ingot"
+				type: "item"
+			}]
+			title: "The Emberforged Ingot"
+			x: 0.5d
+			y: 7.5d
+			shape: "circle"
+		}
+		{
+			dependencies: ["702729FBC2F36B3C"]
+			description: ["Eight Emberforged Ingots make the chestplate, crafted like any chestplate. Hits on burning mobs fill your Heat; when it is full, your next hit sets off a Flashpoint. Wear the full set for Fire Resistance that never runs out, and anything that hits you in melee catches fire."]
+			icon: "mysticalbees:emberforged_chestplate"
+			id: "3F24995DFFD10A4D"
+			rewards: [
+				{
+					count: 2
+					id: "3E4760A1604BC849"
+					item: "mysticalbees:emberforged_ingot"
+					type: "item"
+				}
+				{
+					id: "33E6B960FDF504E1"
+					type: "xp"
+					xp: 1500
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "672B3F5A18FA3FBE"
+				item: "mysticalbees:emberforged_chestplate"
+				type: "item"
+			}]
+			title: "Emberforged"
+			x: 2.0d
+			y: 7.5d
+			shape: "circle"
+		}
+		{
+			dependencies: ["3F24995DFFD10A4D"]
+			description: ["Every hit sets the target alight. Hold right-click to wind up, then let go to spin and burn everything within 3.5 blocks."]
+			icon: "mysticalbees:ember_axe"
+			id: "683B505DEBA37398"
+			rewards: [
+				{
+					count: 4
+					id: "301B95ABB4A1F23A"
+					item: "mysticalbees:ember_essence"
+					type: "item"
+				}
+				{
+					id: "7AA829011DF7E0B3"
+					type: "xp"
+					xp: 600
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "2E7A57B6EB5676A9"
+				item: "mysticalbees:ember_axe"
+				type: "item"
+			}]
+			title: "Ember Greataxe"
+			x: 3.5d
+			y: 7.5d
+			shape: "circle"
+		}
+		{
+			dependencies: ["3F24995DFFD10A4D"]
+			description: ["Right-click to throw an ember that bursts into a patch of fire. With Iron's Spells it counts as a fire staff."]
+			icon: "mysticalbees:brazier_staff"
+			id: "5FFAA29FE843CEA9"
+			rewards: [
+				{
+					count: 4
+					id: "29BD9EE176290501"
+					item: "mysticalbees:ember_essence"
+					type: "item"
+				}
+				{
+					id: "3ED58AB39360627A"
+					type: "xp"
+					xp: 600
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "14A2DA999459AE1C"
+				item: "mysticalbees:brazier_staff"
+				type: "item"
+			}]
+			title: "Brazier Staff"
+			x: 5.0d
+			y: 7.5d
+			shape: "circle"
+		}
+		{
+			dependencies: ["3F24995DFFD10A4D"]
+			description: ["Each blocked hit adds Heat and sets the attacker alight."]
+			icon: "mysticalbees:hearth_shield"
+			id: "384EAE2D34523BF6"
+			rewards: [
+				{
+					count: 4
+					id: "575B1010DA1BAA34"
+					item: "mysticalbees:ember_essence"
+					type: "item"
+				}
+				{
+					id: "6B2CA3BFD5163725"
+					type: "xp"
+					xp: 600
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "2FBBE29D9631DF55"
+				item: "mysticalbees:hearth_shield"
+				type: "item"
+			}]
+			title: "Hearth Shield"
+			x: 6.5d
+			y: 7.5d
+			shape: "circle"
+		}
+		{
+			dependencies: ["3F24995DFFD10A4D"]
+			description: ["Gunpowder round Ember Honey makes 4. Thrown, the burning honey sets hostile mobs alight and slows them."]
+			icon: "mysticalbees:firebomb"
+			id: "21864BB879269F29"
+			rewards: [
+				{
+					count: 4
+					id: "6416D7A341C83EC6"
+					item: "mysticalbees:ember_essence"
+					type: "item"
+				}
+				{
+					id: "39FFB5815632F24B"
+					type: "xp"
+					xp: 600
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "464C730D045CF6AF"
+				item: "mysticalbees:firebomb"
+				type: "item"
+			}]
+			title: "Firebomb"
+			x: 8.0d
+			y: 7.5d
+			shape: "circle"
+		}
+		{
+			description: ["A Netherite Ingot on the Infusion Altar, ringed by 2 Insanium Ingots, 2 Frost Essence, 2 Rimebloom Essence and 2 Hoarfrost Pollen. A full set of armor takes 24, so the Hive Altar's 8 at once helps here."]
+			icon: "mysticalbees:frostforged_ingot"
+			id: "51BAD1E7D70829C7"
+			rewards: [
+				{
+					count: 2
+					id: "6C764193C0098377"
+					item: "minecraft:netherite_scrap"
+					type: "item"
+				}
+				{
+					id: "2D9027D7076CFD6F"
+					type: "xp"
+					xp: 800
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "631F1C45A757CCD3"
+				item: "mysticalbees:frostforged_ingot"
+				type: "item"
+			}]
+			title: "The Frostforged Ingot"
+			x: 0.5d
+			y: 9.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["51BAD1E7D70829C7"]
+			description: ["Eight Frostforged Ingots make the chestplate, crafted like any chestplate. Chilling and freezing mobs fill your Frost; three Chill freezes a mob. Wear the full set and once every 20 seconds a hit of more than 4 hearts is halved and its attacker freezes. You walk on powder snow."]
+			icon: "mysticalbees:frostforged_chestplate"
+			id: "3509845A4BB5FE58"
+			rewards: [
+				{
+					count: 2
+					id: "7F86D81B00728EB1"
+					item: "mysticalbees:frostforged_ingot"
+					type: "item"
+				}
+				{
+					id: "1FEA0690A8A6DAAA"
+					type: "xp"
+					xp: 1500
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "74CDAAD43C2FF4D6"
+				item: "mysticalbees:frostforged_chestplate"
+				type: "item"
+			}]
+			title: "Frostforged"
+			x: 2.0d
+			y: 9.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["3509845A4BB5FE58"]
+			description: ["Right-click to throw it through every mob in its path and back. Sneak and right-click to bounce it between up to 4 mobs."]
+			icon: "mysticalbees:frost_chakram"
+			id: "37CBC7C54180D101"
+			rewards: [
+				{
+					count: 4
+					id: "59C50A7615F2F732"
+					item: "mysticalbees:frost_essence"
+					type: "item"
+				}
+				{
+					id: "2865A6973A26669C"
+					type: "xp"
+					xp: 600
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "42DC1BE361149085"
+				item: "mysticalbees:frost_chakram"
+				type: "item"
+			}]
+			title: "Frost Chakram"
+			x: 3.5d
+			y: 9.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["3509845A4BB5FE58"]
+			description: ["Right-click to raise a wall of ice that stops mobs and arrows for 6 seconds. With Iron's Spells it counts as an ice staff."]
+			icon: "mysticalbees:glacier_staff"
+			id: "27CDBFFD915F64DE"
+			rewards: [
+				{
+					count: 4
+					id: "64BA6DF20964AF58"
+					item: "mysticalbees:frost_essence"
+					type: "item"
+				}
+				{
+					id: "11DC11DE04FE6138"
+					type: "xp"
+					xp: 600
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "28F7BF8430A0FBEA"
+				item: "mysticalbees:glacier_staff"
+				type: "item"
+			}]
+			title: "Glacier Staff"
+			x: 5.0d
+			y: 9.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["3509845A4BB5FE58"]
+			description: ["Draws slowly but hits hard, and every arrow chills the mob it hits."]
+			icon: "mysticalbees:rimeshot_longbow"
+			id: "35A4B34FC8383959"
+			rewards: [
+				{
+					count: 4
+					id: "41DA11AFC595ED0D"
+					item: "mysticalbees:frost_essence"
+					type: "item"
+				}
+				{
+					id: "47E34AF6168ABABC"
+					type: "xp"
+					xp: 600
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "6D35C3DFC4E90DDA"
+				item: "mysticalbees:rimeshot_longbow"
+				type: "item"
+			}]
+			title: "Rimeshot Longbow"
+			x: 6.5d
+			y: 9.0d
+			shape: "circle"
+		}
+		{
+			dependencies: ["3509845A4BB5FE58"]
+			description: ["Each blocked hit adds Frost and chills the attacker. A block at full Frost freezes every mob within 3 blocks."]
+			icon: "mysticalbees:glacier_ward"
+			id: "104DBFAE75DBFE7A"
+			rewards: [
+				{
+					count: 4
+					id: "5D270CA053894D71"
+					item: "mysticalbees:frost_essence"
+					type: "item"
+				}
+				{
+					id: "38789FE00CAF57B1"
+					type: "xp"
+					xp: 600
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "4B4571B21E5DB9CF"
+				item: "mysticalbees:glacier_ward"
+				type: "item"
+			}]
+			title: "Glacier Ward"
+			x: 8.0d
+			y: 9.0d
+			shape: "circle"
+		}
+		{
+			description: ["A Netherite Ingot on the Infusion Altar, ringed by 2 Insanium Ingots, 2 Verdant Pollen, 2 Mossbloom Essence and 2 Mist Pollen. A full set of armor takes 24, so the Hive Altar's 8 at once helps here."]
+			icon: "mysticalbees:verdantforged_ingot"
+			id: "3BF19B56C96863FE"
+			rewards: [
+				{
+					count: 2
+					id: "2224AEA594BE373F"
+					item: "minecraft:netherite_scrap"
+					type: "item"
+				}
+				{
+					id: "56801AD4723F2E71"
+					type: "xp"
+					xp: 800
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "663D34DECC77E8A8"
+				item: "mysticalbees:verdantforged_ingot"
+				type: "item"
+			}]
+			title: "The Verdantforged Ingot"
+			x: 0.5d
+			y: 10.5d
+			shape: "circle"
+		}
+		{
+			dependencies: ["3BF19B56C96863FE"]
+			description: ["Eight Verdantforged Ingots make the chestplate, crafted like any chestplate. Melee hits fill your Bloom, faster outdoors and near flowers, and Rooted mobs can't move. Wear the full set and you and players near you regenerate, and crops near you grow faster."]
+			icon: "mysticalbees:verdantforged_chestplate"
+			id: "2F94A6D036261885"
+			rewards: [
+				{
+					count: 2
+					id: "484D15EB87E26E12"
+					item: "mysticalbees:verdantforged_ingot"
+					type: "item"
+				}
+				{
+					id: "14EDCB484F75B237"
+					type: "xp"
+					xp: 1500
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "1528C24DAD57010A"
+				item: "mysticalbees:verdantforged_chestplate"
+				type: "item"
+			}]
+			title: "Verdantforged"
+			x: 2.0d
+			y: 10.5d
+			shape: "circle"
+		}
+		{
+			dependencies: ["2F94A6D036261885"]
+			description: ["A dagger in each hand: very fast, short reach, and every fourth hit roots the target. Right-click to lunge."]
+			icon: "mysticalbees:thornfang_daggers"
+			id: "54D3D4DF829C387D"
+			rewards: [
+				{
+					count: 4
+					id: "32DBC9D3A6A420DB"
+					item: "mysticalbees:verdant_pollen"
+					type: "item"
+				}
+				{
+					id: "52032A4C7C8FC90F"
+					type: "xp"
+					xp: 600
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "609BAD3665967D41"
+				item: "mysticalbees:thornfang_daggers"
+				type: "item"
+			}]
+			title: "Thornfang Daggers"
+			x: 3.5d
+			y: 10.5d
+			shape: "circle"
+		}
+		{
+			dependencies: ["2F94A6D036261885"]
+			description: ["Right-click to plant a Grove that heals players and roots mobs. With Iron's Spells it counts as a nature staff."]
+			icon: "mysticalbees:rootwood_staff"
+			id: "368D71034A6A8D91"
+			rewards: [
+				{
+					count: 4
+					id: "72DCF2E524F54109"
+					item: "mysticalbees:verdant_pollen"
+					type: "item"
+				}
+				{
+					id: "3BCA7B4F1DEE518F"
+					type: "xp"
+					xp: 600
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "6E04180FE68D6DCC"
+				item: "mysticalbees:rootwood_staff"
+				type: "item"
+			}]
+			title: "Rootwood Staff"
+			x: 5.0d
+			y: 10.5d
+			shape: "circle"
+		}
+		{
+			dependencies: ["2F94A6D036261885"]
+			description: ["Right-click a crop to harvest and replant every grown crop around it."]
+			icon: "mysticalbees:verdant_sickle"
+			id: "467592C059AF105D"
+			rewards: [
+				{
+					count: 4
+					id: "4A55DDCB7CE8EDC4"
+					item: "mysticalbees:verdant_pollen"
+					type: "item"
+				}
+				{
+					id: "13A979B55F3BE466"
+					type: "xp"
+					xp: 600
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "7C04664EB2DBC811"
+				item: "mysticalbees:verdant_sickle"
+				type: "item"
+			}]
+			title: "Verdant Sickle"
+			x: 6.5d
+			y: 10.5d
+			shape: "circle"
+		}
+		{
+			dependencies: ["2F94A6D036261885"]
+			description: ["Each blocked hit adds Bloom and roots the attacker. A block at full Bloom heals you 4 hearts."]
+			icon: "mysticalbees:bramble_ward"
+			id: "6B065180D5538446"
+			rewards: [
+				{
+					count: 4
+					id: "109AD65D5304B1DE"
+					item: "mysticalbees:verdant_pollen"
+					type: "item"
+				}
+				{
+					id: "5272A2BD87E8A9A1"
+					type: "xp"
+					xp: 600
+				}
+			]
+			tasks: [{
+				consume_items: false
+				count: 1L
+				id: "674CCA805E67392A"
+				item: "mysticalbees:bramble_ward"
+				type: "item"
+			}]
+			title: "Bramble Ward"
+			x: 8.0d
+			y: 10.5d
 			shape: "circle"
 		}
 	]

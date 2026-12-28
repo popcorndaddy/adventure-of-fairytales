@@ -7,7 +7,7 @@
   {
    "type": "patchouli:spotlight",
    "item": "mysticalbees:stormforged_chestplate",
-   "text": "Armor and weapons built around $(bold)Charge$(): hit, block and stand in the rain to fill it, then spend it on lightning.",
+   "text": "Armor and weapons built around $(bold)Charge$(): kills fill it, and the set spends it.",
    "link_recipe": true,
    "title": "Storm Gear"
   },

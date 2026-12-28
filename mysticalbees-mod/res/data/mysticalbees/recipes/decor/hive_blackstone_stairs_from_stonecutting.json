@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "mysticalbees:hive_blackstone"
+  },
+  "result": "mysticalbees:hive_blackstone_stairs",
+  "count": 1,
+  "category": "building"
+}

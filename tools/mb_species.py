@@ -29,7 +29,7 @@ SPECIES = {
     # batch 1's wild snowy bee, renamed the Rime Bee in batch 3 (owner, 22 Dec: "swap the Rime bee with the frost bee")
     "rime_bee": dict(climate="cold", flower="mysticalbees:flowers/frost",
                       blocks=["minecraft:ice", "minecraft:packed_ice", "minecraft:snow_block"], colors=("#d6f1ff", "#3f6fa3"),
-                      genes={"weather_tolerance": 1, "endurance": 1, "temper": 1}, job="powder_snow", reach=2,
+                      genes={"weather_tolerance": 1, "endurance": 1, "temper": 1}, job="powder_snow", reach=4,
                       comb="rime_comb", tint=("#dff4ff", "#7fb6e8"),
                       outputs=[("minecraft:snowball", None, 2, 4), ("minecraft:packed_ice", 30, 1, 1),
                                ("mysticalbees:rime_pollen", 25, 1, 1)]),
@@ -58,7 +58,7 @@ SPECIES = {
                        outputs=[("minecraft:charcoal", None, 1, 3), ("minecraft:magma_cream", 20, 1, 1),
                                 ("mysticalbees:ember_pollen", 25, 1, 1)]),
     "ember_bee": dict(climate="hot", flower="mysticalbees:flowers/ember", blocks=[], colors=("#ffb53d", "#9e1a16"),
-                      genes={"temper": 2, "endurance": 1, "productivity": 1}, job="hearth", reach=4,
+                      genes={"temper": 2, "endurance": 1, "productivity": 1}, job="ember_guard", reach=4,
                       comb="ember_comb", tint=("#ffb53d", "#9e1a16"),
                       outputs=[("minecraft:blaze_powder", None, 1, 2), ("mysticalbees:ember_essence", 20, 1, 1),
                                ("mysticalbees:ember_honey", 15, 1, 1)]),
@@ -85,17 +85,26 @@ SPECIES = {
                            comb="moonsilver_comb", tint=("#c8d2f0", "#5a62a8"),
                            outputs=[("#forge:nuggets/moonsilver", None, 1, 3)],
                            requires="aof_industry", parents=("mysticalbees:gale_bee", "productivebees:iron")),
+    # rework batch 3 (owner, 27 Dec: "they look good"): the Verdant and Soulforged sets' bees, made only in the shrine;
+    # thorn guard (roots and a little thorn damage on hostile mobs near the hive) and soul guard (glowing, weakened)
+    "grove_bee": dict(climate="mild", flower="mysticalbees:flowers/grove", blocks=["minecraft:moss_block"],
+                      colors=("#839a46", "#5c3f25"), genes={"temper": 1, "endurance": 2, "productivity": 1},
+                      job="thorn_guard", reach=6, comb="grove_comb", tint=("#839a46", "#5c3f25"),
+                      outputs=[("minecraft:moss_block", None, 1, 2), ("minecraft:azalea", 15, 1, 1),
+                               ("mysticalbees:verdant_essence", 20, 1, 1)]),
+    "wraith_bee": dict(climate="any", flower="mysticalbees:flowers/grave", blocks=[], colors=("#b2a8ca", "#6b42a6"),
+                       genes={"temper": 2, "endurance": 2, "behavior": 2, "productivity": 1}, job="soul_guard", reach=8,
+                       comb="wraith_comb", tint=("#b2a8ca", "#6b42a6"), wax="mysticalbees:soul_wax",
+                       outputs=[("minecraft:phantom_membrane", None, 1, 1), ("mysticalbees:ectoplasm", 25, 1, 1),
+                                ("mysticalbees:soul_essence", 20, 1, 1)]),
     # phase 6 (owner, 23 Dec): revived from Ancient Amber on the Infusion Altar, never wild or bred from other bees;
     # slow unless a Moon hive is near (its pair); its comb holds relics: sherds, lost plants, rare trims, a Sniffer Egg
     "ancient_bee": dict(climate="mild", flower="mysticalbees:flowers/ancient", blocks=[], colors=("#d9a441", "#6b3f1d"),
                         genes={"temper": 0, "endurance": 1}, job="relics", reach=0,
                         comb="ancient_comb", tint=("#e0a83a", "#7a4a1c"),
-                        outputs=[("minecraft:clay_ball", None, 1, 3), ("mysticalbees:ancient_nectar", 10, 1, 1),
+                        outputs=[("minecraft:clay_ball", None, 1, 3), ("mysticalbees:ancient_wax", None, 1, 1),
                                  ("#minecraft:decorated_pot_sherds", 15, 1, 1), ("minecraft:torchflower_seeds", 10, 1, 1),
-                                 ("minecraft:pitcher_pod", 8, 1, 1), ("minecraft:wayfinder_armor_trim_smithing_template", 1, 1, 1),
-                                 ("minecraft:raiser_armor_trim_smithing_template", 1, 1, 1),
-                                 ("minecraft:shaper_armor_trim_smithing_template", 1, 1, 1),
-                                 ("minecraft:host_armor_trim_smithing_template", 1, 1, 1), ("minecraft:sniffer_egg", 1, 1, 1)],
+                                 ("minecraft:pitcher_pod", 8, 1, 1)],
                         optional=("betterarcheology", [("betterarcheology:artifact_shards", 10, 1, 1),
                                                        ("betterarcheology:unidentified_artifact", 2, 1, 1)])),
 }
@@ -112,9 +121,10 @@ FLOWER_TAGS = {
     "echo": ["mysticalbees:echo_bloom", "minecraft:sculk", "minecraft:sculk_catalyst"],
     "moon": ["mysticalbees:moonpetal"],
     "ancient": ["minecraft:torchflower", "minecraft:pitcher_plant"],
+    "grove": ["mysticalbees:mossbloom_flower", "minecraft:moss_block", "minecraft:azalea", "minecraft:flowering_azalea"],
 }
 # our own items that are plain generated sprites (the combs use Productive Bees' comb model instead)
-SPRITES = ["ancient_amber", "ancient_nectar", "verdant_pollen", "glow_wax", "rime_pollen", "frost_essence", "moon_pollen", "calm_hive_upgrade", "storm_pollen", "storm_essence",
+SPRITES = ["ancient_amber", "verdant_essence", "soul_essence", "verdant_pollen", "glow_wax", "rime_pollen", "frost_essence", "moon_pollen", "calm_hive_upgrade", "storm_pollen", "storm_essence",
            "ember_pollen", "ember_essence", "ember_honey", "soul_wax", "echo_pollen",
            "mist_pollen", "hush_pollen", "ectoplasm", "muffling_charm"]   # batch 3's rare combinations
 
@@ -172,7 +182,7 @@ def main():
             p1, p2 = s["parents"]
             W(f"{DATA}/mysticalbees/recipes/bee_breeding/{bee}.json", {"type": "productivebees:bee_breeding",
               "parent1": p1, "parent2": p2, "offspring": [f"mysticalbees:{bee}"],
-              "conditions": needs + [{"type": "productivebees:bee_exists", "bee": b} for b in (f"mysticalbees:{bee}", p1, p2)]})
+              "conditions": needs + [{"type": "productivebees:bee_exists", "bee": b} for b in (p1, p2) if not b.startswith("mysticalbees:")]})
         if needs:
             only = centrifuge(comb, s)
             only["conditions"] = needs

@@ -1,0 +1,90 @@
+{
+  "wants": [
+    {
+      "id": "mysticalbees:meadow_comb",
+      "required": true
+    },
+    {
+      "id": "mysticalbees:bloom_comb",
+      "required": true
+    },
+    {
+      "id": "mysticalbees:glow_comb",
+      "required": true
+    },
+    {
+      "id": "mysticalbees:rime_comb",
+      "required": true
+    },
+    {
+      "id": "mysticalbees:frost_comb",
+      "required": true
+    },
+    {
+      "id": "mysticalbees:gale_comb",
+      "required": true
+    },
+    {
+      "id": "mysticalbees:thunder_comb",
+      "required": true
+    },
+    {
+      "id": "mysticalbees:cinder_comb",
+      "required": true
+    },
+    {
+      "id": "mysticalbees:ember_comb",
+      "required": true
+    },
+    {
+      "id": "mysticalbees:grave_comb",
+      "required": true
+    },
+    {
+      "id": "mysticalbees:echo_comb",
+      "required": true
+    },
+    {
+      "id": "mysticalbees:moon_comb",
+      "required": true
+    },
+    {
+      "id": "mysticalbees:grove_comb",
+      "required": true
+    },
+    {
+      "id": "mysticalbees:wraith_comb",
+      "required": true
+    }
+  ],
+  "possible_rewards": [
+    {
+      "id": "mysticalbees:ancient_amber",
+      "count": 1,
+      "xp_reward": 4,
+      "weight": 3,
+      "required": true
+    },
+    {
+      "id": "mysticalbees:field_notes",
+      "count": 1,
+      "xp_reward": 2,
+      "weight": 5,
+      "required": true
+    },
+    {
+      "id": "mysticalbees:bloom_pollen",
+      "count": 4,
+      "xp_reward": 1,
+      "weight": 8,
+      "required": true
+    },
+    {
+      "id": "minecraft:honeycomb",
+      "count": 3,
+      "xp_reward": 1,
+      "weight": 8,
+      "required": true
+    }
+  ]
+}

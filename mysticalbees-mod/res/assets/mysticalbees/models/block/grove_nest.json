@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "mysticalbees:block/grove_nest_front",
+    "side": "mysticalbees:block/grove_nest_side",
+    "top": "mysticalbees:block/grove_nest_top",
+    "bottom": "mysticalbees:block/grove_nest_bottom"
+  }
+}

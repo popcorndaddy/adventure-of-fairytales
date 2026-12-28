@@ -30,9 +30,6 @@ public class ComboRulesTest {
         check("storm field: one pass a minute, only in a thunderstorm, on crops within 8 of a Thunder hive",
                 ComboRules.stormPass(true, 2400) && !ComboRules.stormPass(true, 2401) && !ComboRules.stormPass(false, 2400)
                         && ComboRules.inStormField(8) && !ComboRules.inStormField(8.5));
-        check("storm field: hybrids three times as often, never above certain",
-                ComboRules.stormCrossChance(0.1, true) > 0.299 && ComboRules.stormCrossChance(0.1, true) < 0.301
-                        && ComboRules.stormCrossChance(0.1, false) == 0.1 && ComboRules.stormCrossChance(0.5, true) == 1.0);
         check("charged pollen doubles a growth accelerator for one day, and a second one starts the day over",
                 ComboRules.charged(ComboRules.chargeUntil(100), 24099) && !ComboRules.charged(ComboRules.chargeUntil(100), 24100)
                         && ComboRules.chargeUntil(5000) == 29000);
@@ -40,9 +37,10 @@ public class ComboRulesTest {
                 ComboRules.acceleratorReach("mysticalagriculture:inferium_growth_accelerator") == 12
                         && ComboRules.acceleratorReach("mysticalagriculture:supremium_growth_accelerator") == 60
                         && ComboRules.acceleratorReach("minecraft:stone") == 0);
-        check("ghost comb only under a full moon at night with grave and moon hives within 8",
+        check("ghost comb any night with grave and moon hives within 8, more often on a full moon",
                 ComboRules.ghostComb("grave_bee", List.of(n("moon_bee", 8)), 0, true) && ComboRules.ghostComb("moon_bee", List.of(n("grave_bee", 2)), 0, true)
-                        && !ComboRules.ghostComb("grave_bee", List.of(n("moon_bee", 8)), 1, true)
+                        && ComboRules.ghostComb("grave_bee", List.of(n("moon_bee", 8)), 1, true)
+                        && ComboRules.ghostChance(0) > ComboRules.ghostChance(4)
                         && !ComboRules.ghostComb("grave_bee", List.of(n("moon_bee", 8)), 0, false)
                         && !ComboRules.ghostComb("grave_bee", List.of(n("moon_bee", 9)), 0, true)
                         && !ComboRules.ghostComb("meadow_bee", List.of(n("moon_bee", 2)), 0, true));
@@ -51,6 +49,9 @@ public class ComboRulesTest {
                         && !ComboRules.hushComb("echo_bee", List.of(n("moon_bee", 6), n("meadow_bee", 7)))
                         && !ComboRules.hushComb("echo_bee", List.of(n("meadow_bee", 6))) && !ComboRules.hushComb("echo_bee", List.of())
                         && !ComboRules.hushComb("grave_bee", List.of(n("moon_bee", 6))));
+        check("a muffled hive keeps the grove silent",
+                ComboRules.hushComb("echo_bee", List.of(n("moon_bee", 6), new Neighbour(Set.of("meadow_bee"), 4, false, true)))
+                        && !ComboRules.hushComb("echo_bee", List.of(n("moon_bee", 6), n("meadow_bee", 4))));
         check("ectoplasm adds one soul and never past the jar's cap, and nothing to an empty jar",
                 ComboRules.ectoplasmAdds(true, 2, 6) == 1 && ComboRules.ectoplasmAdds(true, 5.5, 6) == 0.5
                         && ComboRules.ectoplasmAdds(true, 6, 6) == 0 && ComboRules.ectoplasmAdds(false, 0, 6) == 0);

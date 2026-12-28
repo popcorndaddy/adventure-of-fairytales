@@ -6,12 +6,12 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "$(bold)Mystical Bees$() connects $(item)Productive Bees$() and $(item)Mystical Agriculture$().$(br2)Bees now fly out to your Mystical Agriculture crops and pollinate them. A pollinated crop gives a little extra when you harvest it, and some combinations give brand new materials.",
+   "text": "$(bold)Mystical Bees$() connects $(item)Productive Bees$() and $(item)Mystical Agriculture$().$(br2)Bees fly out to your Mystical Agriculture crops and pollinate them. A pollinated crop can become Thriving and give extra essence, and our bees each have a job around their hive.",
    "title": "Bees + Crops"
   },
   {
    "type": "patchouli:text",
-   "text": "Those materials unlock four new crops, called $(item)cultivars$(), each with its own bee.$(br2)Their essences, pollens and waxes go into the strongest gear in the pack: the $(item)Stormforged$() and $(item)Soulforged$() sets.$(br2)The next entry shows the whole path on one page."
+   "text": "Bees and crops lead to new $(l:mysticalbees:hybrids/about)hybrid crops$(/l), rare bees made at the $(l:mysticalbees:shrine/shrine)Bee Shrine$(/l), $(l:mysticalbees:dragons/bees)Dragon Bees$(/l), and five armour sets: Stormforged, Emberforged, Frostforged, Verdantforged and Soulforged.$(br2)The next entry shows the whole path."
   }
  ],
  "priority": true

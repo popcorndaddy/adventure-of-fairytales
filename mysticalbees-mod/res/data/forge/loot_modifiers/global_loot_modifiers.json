@@ -2,7 +2,8 @@
   "replace": false,
   "entries": [
     "mysticalbees:ancient_amber",
-    "mysticalbees:heirloom_seed",
-    "mysticalbees:field_notes"
+    "mysticalbees:field_notes",
+    "mysticalbees:garden_charms",
+    "mysticalbees:dragon_templates"
   ]
 }

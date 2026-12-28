@@ -1,0 +1,41 @@
+{
+  "type": "mysticalagriculture:infusion",
+  "input": {
+    "item": "minecraft:netherite_ingot"
+  },
+  "ingredients": [
+    {
+      "item": "mysticalagradditions:insanium_ingot"
+    },
+    {
+      "item": "mysticalbees:ember_essence"
+    },
+    {
+      "item": "mysticalagriculture:crownflower_essence"
+    },
+    {
+      "item": "mysticalbees:smoulder_pollen"
+    },
+    {
+      "item": "mysticalagradditions:insanium_ingot"
+    },
+    {
+      "item": "mysticalbees:ember_essence"
+    },
+    {
+      "item": "mysticalagriculture:crownflower_essence"
+    },
+    {
+      "item": "mysticalbees:smoulder_pollen"
+    }
+  ],
+  "result": {
+    "item": "mysticalbees:emberforged_ingot"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mysticalagradditions"
+    }
+  ]
+}

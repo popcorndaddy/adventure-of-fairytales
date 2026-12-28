@@ -1,0 +1,351 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "tiles": "minecraft:block/deepslate_tiles",
+  "pol": "minecraft:block/polished_deepslate",
+  "brass": "mysticalbees:block/shrine_brass",
+  "particle": "minecraft:block/deepslate_tiles"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    1
+   ],
+   "to": [
+    15,
+    2,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pol",
+     "uv": [
+      1,
+      14,
+      15,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#pol",
+     "uv": [
+      1,
+      0,
+      15,
+      2
+     ]
+    },
+    "east": {
+     "texture": "#pol",
+     "uv": [
+      1,
+      0,
+      15,
+      2
+     ]
+    },
+    "west": {
+     "texture": "#pol",
+     "uv": [
+      1,
+      0,
+      15,
+      2
+     ]
+    },
+    "up": {
+     "texture": "#pol",
+     "uv": [
+      1,
+      1,
+      15,
+      15
+     ]
+    },
+    "down": {
+     "texture": "#pol",
+     "uv": [
+      1,
+      1,
+      15,
+      15
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    2,
+    2
+   ],
+   "to": [
+    14,
+    3,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#brass",
+     "uv": [
+      2,
+      13,
+      14,
+      14
+     ]
+    },
+    "south": {
+     "texture": "#brass",
+     "uv": [
+      2,
+      0,
+      14,
+      1
+     ]
+    },
+    "east": {
+     "texture": "#brass",
+     "uv": [
+      2,
+      0,
+      14,
+      1
+     ]
+    },
+    "west": {
+     "texture": "#brass",
+     "uv": [
+      2,
+      0,
+      14,
+      1
+     ]
+    },
+    "up": {
+     "texture": "#brass",
+     "uv": [
+      2,
+      2,
+      14,
+      14
+     ]
+    },
+    "down": {
+     "texture": "#brass",
+     "uv": [
+      2,
+      2,
+      14,
+      14
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    3,
+    3
+   ],
+   "to": [
+    13,
+    5,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#tiles",
+     "uv": [
+      3,
+      11,
+      13,
+      13
+     ]
+    },
+    "south": {
+     "texture": "#tiles",
+     "uv": [
+      3,
+      0,
+      13,
+      2
+     ]
+    },
+    "east": {
+     "texture": "#tiles",
+     "uv": [
+      3,
+      0,
+      13,
+      2
+     ]
+    },
+    "west": {
+     "texture": "#tiles",
+     "uv": [
+      3,
+      0,
+      13,
+      2
+     ]
+    },
+    "up": {
+     "texture": "#pol",
+     "uv": [
+      3,
+      3,
+      13,
+      13
+     ]
+    },
+    "down": {
+     "texture": "#pol",
+     "uv": [
+      3,
+      3,
+      13,
+      13
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    5,
+    5
+   ],
+   "to": [
+    11,
+    16,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#tiles",
+     "uv": [
+      5,
+      0,
+      11,
+      11
+     ]
+    },
+    "south": {
+     "texture": "#tiles",
+     "uv": [
+      5,
+      0,
+      11,
+      11
+     ]
+    },
+    "east": {
+     "texture": "#tiles",
+     "uv": [
+      5,
+      0,
+      11,
+      11
+     ]
+    },
+    "west": {
+     "texture": "#tiles",
+     "uv": [
+      5,
+      0,
+      11,
+      11
+     ]
+    },
+    "up": {
+     "texture": "#tiles",
+     "uv": [
+      5,
+      5,
+      11,
+      11
+     ]
+    },
+    "down": {
+     "texture": "#tiles",
+     "uv": [
+      5,
+      5,
+      11,
+      11
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    13,
+    4
+   ],
+   "to": [
+    12,
+    14,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#brass",
+     "uv": [
+      4,
+      2,
+      12,
+      3
+     ]
+    },
+    "south": {
+     "texture": "#brass",
+     "uv": [
+      4,
+      0,
+      12,
+      1
+     ]
+    },
+    "east": {
+     "texture": "#brass",
+     "uv": [
+      4,
+      0,
+      12,
+      1
+     ]
+    },
+    "west": {
+     "texture": "#brass",
+     "uv": [
+      4,
+      0,
+      12,
+      1
+     ]
+    },
+    "up": {
+     "texture": "#brass",
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ]
+    },
+    "down": {
+     "texture": "#brass",
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ]
+    }
+   }
+  }
+ ]
+}

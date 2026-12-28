@@ -1,0 +1,88 @@
+{
+ "name": "Set Hybrids",
+ "icon": "mysticalagriculture:stormbloom_seeds",
+ "category": "mysticalbees:hybrids",
+ "sortnum": 2,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Each armour set has its own hybrid, made at $(bold)Imperium$() from two Mystical Agriculture parents. A Thriving harvest can drop the set's pollen. The essence goes into the set's shrine ritual and shield, and the pollen into its ingot.",
+   "title": "Set Hybrids"
+  },
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Stormbloom Seeds",
+   "center": "mysticalagriculture:prosperity_seed_base",
+   "output": "mysticalagriculture:stormbloom_seeds",
+   "text": "Air and Redstone Essence. Pollen: Charged. Set: Stormforged.",
+   "i1": "mysticalagriculture:imperium_essence",
+   "i2": "mysticalagriculture:air_essence",
+   "i3": "mysticalagriculture:imperium_essence",
+   "i4": "mysticalagriculture:redstone_essence",
+   "i5": "mysticalagriculture:imperium_essence",
+   "i6": "mysticalagriculture:air_essence",
+   "i7": "mysticalagriculture:imperium_essence",
+   "i8": "mysticalagriculture:redstone_essence"
+  },
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Cinderbloom Seeds",
+   "center": "mysticalagriculture:prosperity_seed_base",
+   "output": "mysticalagriculture:cinderbloom_seeds",
+   "text": "Fire and Nether Essence. Pollen: Smoulder. Set: Emberforged.",
+   "i1": "mysticalagriculture:imperium_essence",
+   "i2": "mysticalagriculture:fire_essence",
+   "i3": "mysticalagriculture:imperium_essence",
+   "i4": "mysticalagriculture:nether_essence",
+   "i5": "mysticalagriculture:imperium_essence",
+   "i6": "mysticalagriculture:fire_essence",
+   "i7": "mysticalagriculture:imperium_essence",
+   "i8": "mysticalagriculture:nether_essence"
+  },
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Rimebloom Seeds",
+   "center": "mysticalagriculture:prosperity_seed_base",
+   "output": "mysticalagriculture:rimebloom_seeds",
+   "text": "Ice and Water Essence. Pollen: Hoarfrost. Set: Frostforged.",
+   "i1": "mysticalagriculture:imperium_essence",
+   "i2": "mysticalagriculture:ice_essence",
+   "i3": "mysticalagriculture:imperium_essence",
+   "i4": "mysticalagriculture:water_essence",
+   "i5": "mysticalagriculture:imperium_essence",
+   "i6": "mysticalagriculture:ice_essence",
+   "i7": "mysticalagriculture:imperium_essence",
+   "i8": "mysticalagriculture:water_essence"
+  },
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Mossbloom Seeds",
+   "center": "mysticalagriculture:prosperity_seed_base",
+   "output": "mysticalagriculture:mossbloom_seeds",
+   "text": "Nature and Wood Essence. Pollen: Moss. Set: Verdantforged.",
+   "i1": "mysticalagriculture:imperium_essence",
+   "i2": "mysticalagriculture:nature_essence",
+   "i3": "mysticalagriculture:imperium_essence",
+   "i4": "mysticalagriculture:wood_essence",
+   "i5": "mysticalagriculture:imperium_essence",
+   "i6": "mysticalagriculture:nature_essence",
+   "i7": "mysticalagriculture:imperium_essence",
+   "i8": "mysticalagriculture:wood_essence"
+  },
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Duskshade Seeds",
+   "center": "mysticalagriculture:prosperity_seed_base",
+   "output": "mysticalagriculture:duskshade_seeds",
+   "text": "Soulium and Zombie Essence. Pollen: Dusk. Set: Soulforged.",
+   "i1": "mysticalagriculture:imperium_essence",
+   "i2": "mysticalagriculture:soulium_essence",
+   "i3": "mysticalagriculture:imperium_essence",
+   "i4": "mysticalagriculture:zombie_essence",
+   "i5": "mysticalagriculture:imperium_essence",
+   "i6": "mysticalagriculture:soulium_essence",
+   "i7": "mysticalagriculture:imperium_essence",
+   "i8": "mysticalagriculture:zombie_essence"
+  }
+ ]
+}

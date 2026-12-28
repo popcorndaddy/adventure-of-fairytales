@@ -274,13 +274,13 @@ chest = item_quest("Soulforged", "Kills fill your Souls; when they are full, gho
 out += chest
 soul_set = qid_of(chest)
 for k, (title, desc, item) in enumerate([
-        ("Soul Scythe", "A full swing cuts every hostile in front of you and heals you for each one. Its kills give 2 Souls.", "soul_scythe"),
+        ("Soul Scythe", "A full swing cuts every hostile in front of you and heals you 1 health for each one, up to 3. Its kills give 2 Souls.", "soul_scythe"),
         ("Gravecaller Staff", "Right-click to turn every 5 Souls into a ghost bee, up to 3. With Iron's Spells it counts as a blood staff.", "gravecaller_staff"),
         ("Wailing Bow", "Arrows that hit leave a soul wisp that hunts the nearest hostile mob.", "wailing_bow"),
         ("Bone Ward", "Five Soulforged Ingots around a Wardweave. Each blocked hit gives a Soul.", "bone_ward")]):
     out += item_quest(title, desc, MB + item, MB + item, 1, MB + "ectoplasm", 4, 600, xe - 1.5 + 1.5 * k, 3.0, soul_set)
-out += item_quest("Eight at Once", "Ring a finished Infusion Altar with a Crown Sigil's worth of work: the Hive Altar Core turns it into a Hive Altar, "
-                  "which runs up to 8 of any infusion at once.", MB + "hive_altar_core", MB + "hive_altar_core", 1,
+out += item_quest("Eight at Once", "The Hive Altar Core is a Crown Sigil on the Infusion Altar, ringed by the seven hybrid essences and a Nether Star. "
+                  "Right-click a finished Infusion Altar (all 8 pedestals in place) with it to make a Hive Altar, which runs up to 8 of any infusion at once.", MB + "hive_altar_core", MB + "hive_altar_core", 1,
                   MA + "supremium_essence", 16, 1000, 2.0 * (len(LIVE) - 1) - 6.0, 1.5, None)
 # phase 6 (owner, 23 Dec): the Ancient Bee, Heirloom Seeds, Field Notes, the Aether's Thunder Nests (new quests at the end,
 # so every earlier quest id stays the same)
@@ -307,6 +307,53 @@ out += ['\t\t{', f'\t\t\tdescription: ["{esc(desc)}"]', f'\t\t\ticon: "{MB}thund
         '\t\t\ttasks: [{', f'\t\t\t\tid: "{nid()}"', '\t\t\t\tobserve_type: 0', '\t\t\t\ttimer: 0L', '\t\t\t\ttitle: "Find a Thunder Nest"',
         f'\t\t\t\tto_observe: "{MB}thunder_nest"', '\t\t\t\ttype: "observation"', '\t\t\t}]',
         '\t\t\ttitle: "Nests in the Clouds"', '\t\t\tx: 6.5d', '\t\t\ty: 4.5d', '\t\t\tshape: "circle"', '\t\t}']
+# phase 7 (27 Dec 2026): the Nectar Still and its tonics, and the Emberforged, Frostforged and Verdantforged sets. New quests
+# at the end, so every earlier quest id stays the same. Each set is a row: the ingot, the set, then its weapons and shield.
+still = item_quest("The Nectar Still", "Glass on top, a Brewing Stand between two Copper Ingots, and three Bricks underneath. "
+                   "Pour in a Honey Bottle, then add an essence: about 20 seconds later it has brewed 3 tonics. Take them out with Glass Bottles.",
+                   MB + "nectar_still", MB + "nectar_still", 1, "minecraft:honey_bottle", 4, 300, 0.5, 6.0)
+out += still
+brew = item_quest("A First Tonic", "The essence decides the tonic: Storm Essence for speed, Ember Essence for fire resistance, Frost Essence "
+                  "against freezing, Echo Pollen to walk without a sound, and more. The Field Guide lists them all.",
+                  MB + "tonic", MB + "tonic", 1, "minecraft:glass_bottle", 6, 200, 2.0, 6.0, qid_of(still))
+out += brew
+out += item_quest("Splash!", "Add Gunpowder before the essence and the batch comes out as Splash Tonics, which you throw. "
+                  "Inferium Essence makes crops Thriving, Honeybloom Essence makes a hive's bees work twice as fast, and Moon Pollen keeps a hive content.",
+                  MB + "splash_tonic", MB + "splash_tonic", 1, "minecraft:gunpowder", 4, 250, 3.5, 6.0, qid_of(brew))
+SETS7 = [
+    ("ember", "Emberforged", "Ember Essence, 2 Cinderbloom Essence and 2 Ember Honey",
+     "Hits on burning mobs fill your Heat; when it is full, your next hit sets off a Flashpoint. Wear the full set for Fire Resistance that never runs out, and anything that hits you in melee catches fire.",
+     "ember_essence", [
+        ("Ember Greataxe", "Every hit sets the target alight. Hold right-click to wind up, then let go to spin and burn everything within 3.5 blocks.", "ember_axe"),
+        ("Brazier Staff", "Right-click to throw an ember that bursts into a patch of fire. With Iron's Spells it counts as a fire staff.", "brazier_staff"),
+        ("Hearth Shield", "Each blocked hit adds Heat and sets the attacker alight.", "hearth_shield"),
+        ("Firebomb", "Gunpowder round Ember Honey makes 4. Thrown, the burning honey sets hostile mobs alight and slows them.", "firebomb")]),
+    ("frost", "Frostforged", "Frost Essence, 2 Rimebloom Essence and 2 Hoarfrost Pollen",
+     "Chilling and freezing mobs fill your Frost; three Chill freezes a mob. Wear the full set and once every 20 seconds a hit of more than 4 hearts is halved and its attacker freezes. You walk on powder snow.",
+     "frost_essence", [
+        ("Frost Chakram", "Right-click to throw it through every mob in its path and back. Sneak and right-click to bounce it between up to 4 mobs.", "frost_chakram"),
+        ("Glacier Staff", "Right-click to raise a wall of ice that stops mobs and arrows for 6 seconds. With Iron's Spells it counts as an ice staff.", "glacier_staff"),
+        ("Rimeshot Longbow", "Draws slowly but hits hard, and every arrow chills the mob it hits.", "rimeshot_longbow"),
+        ("Glacier Ward", "Each blocked hit adds Frost and chills the attacker. A block at full Frost freezes every mob within 3 blocks.", "glacier_ward")]),
+    ("verdant", "Verdantforged", "Verdant Pollen, 2 Mossbloom Essence and 2 Mist Pollen",
+     "Melee hits fill your Bloom, faster outdoors and near flowers, and Rooted mobs can't move. Wear the full set and you and players near you regenerate, and crops near you grow faster.",
+     "verdant_pollen", [
+        ("Thornfang Daggers", "A dagger in each hand: very fast, short reach, and every fourth hit roots the target. Right-click to lunge.", "thornfang_daggers"),
+        ("Rootwood Staff", "Right-click to plant a Grove that heals players and roots mobs. With Iron's Spells it counts as a nature staff.", "rootwood_staff"),
+        ("Verdant Sickle", "Right-click a crop to harvest and replant every grown crop around it.", "verdant_sickle"),
+        ("Bramble Ward", "Each blocked hit adds Bloom and roots the attacker. A block at full Bloom heals you 4 hearts.", "bramble_ward")]),
+]
+for row, (key, name, ring, setdesc, essence, weapons) in enumerate(SETS7):
+    y = 7.5 + 1.5 * row
+    ing = item_quest(f"The {name} Ingot", f"A Netherite Ingot on the Infusion Altar, ringed by 2 Insanium Ingots, 2 {ring}. "
+                     "A full set of armor takes 24, so the Hive Altar's 8 at once helps here.",
+                     f"{MB}{key}forged_ingot", f"{MB}{key}forged_ingot", 1, "minecraft:netherite_scrap", 2, 800, 0.5, y)
+    out += ing
+    chest = item_quest(name, f"Eight {name} Ingots make the chestplate, crafted like any chestplate. {setdesc}",
+                       f"{MB}{key}forged_chestplate", f"{MB}{key}forged_chestplate", 1, f"{MB}{key}forged_ingot", 2, 1500, 2.0, y, qid_of(ing))
+    out += chest
+    for k, (title, desc, item) in enumerate(weapons):
+        out += item_quest(title, desc, MB + item, MB + item, 1, MB + essence, 4, 600, 3.5 + 1.5 * k, y, qid_of(chest))
 out += ['\t]', '\tsubtitle: ["Mystical Bees, from the first pollen to the storm."]', '\ttitle: "Storm and Pollen"', '}']
 open(os.path.join(CH, FN + '.snbt'), 'w').write('\n'.join(out) + '\n')
-print(len(LIVE) + 35, 'quests ->', FN)
+print(sum(1 for l in out if l.startswith('\t\t\ttitle:')), 'quests ->', FN)

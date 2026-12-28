@@ -26,8 +26,8 @@ public record SpeciesData(String id, Climate climate, String flowerTag, int prim
                           String job, List<String> flowerBlocks, String comb) {
 
     /** The jobs a species can have; each is a small goal or handler in species/jobs. "none" means no job. */
-    public static final Set<String> JOBS = Set.of("none", "tend_crops", "spread_bloom", "ripen_vines", "powder_snow", "melt_snow", "hearth", "ripen_wart", "quiet_sculk",
-            "storm_hive", "storm_guard", "frost_guard", "moon_calm", "relics");
+    public static final Set<String> JOBS = Set.of("none", "tend_crops", "spread_bloom", "ripen_vines", "powder_snow", "melt_snow", "ember_guard", "ripen_wart", "quiet_sculk",
+            "storm_hive", "storm_guard", "frost_guard", "moon_calm", "relics", "thorn_guard", "soul_guard");
 
     /** ANY: never uneasy anywhere (the undead Grave Bee; owner, 22 Dec: "Never uneasy"). */
     public enum Climate { COLD, MILD, HOT, ANY }

@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:armor_moss_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_fern_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_bark_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_lichen_chestplate",
+      "required": false
+    }
+  ]
+}

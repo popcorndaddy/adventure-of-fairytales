@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "IDI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "mysticalbees:emberforged_ingot"
+    },
+    "D": {
+      "tag": "mysticalbees:dragonscale/fire_leggings"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:emberforged_leggings"
+  }
+}

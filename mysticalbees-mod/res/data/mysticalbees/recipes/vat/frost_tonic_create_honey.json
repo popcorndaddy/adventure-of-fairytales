@@ -1,0 +1,41 @@
+{
+  "type": "aof_industry:vat_mixing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "aof_industry"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:glass_bottle"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "mysticalbees:frost_essence"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "mysticalbees:tonic",
+    "count": 3,
+    "nbt": {
+      "Tonic": "frost"
+    }
+  },
+  "heat": true,
+  "time": 400,
+  "colour": "#9FE3F5",
+  "fluid": {
+    "fluid": "create:honey",
+    "amount": 250
+  }
+}

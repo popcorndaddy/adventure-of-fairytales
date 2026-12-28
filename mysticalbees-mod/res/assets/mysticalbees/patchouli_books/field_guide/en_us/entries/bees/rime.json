@@ -28,7 +28,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Put a cauldron right beside or under a Rime Bee's hive and the bees fill it with powder snow, one level at a time. They leave a cauldron of water or lava alone.",
+   "text": "Put a cauldron beside or under a Rime Bee's hive and the bees fill it with powder snow, one level at a time. They also freeze open still water near the hive, but never water beside farmland.",
    "title": "Its Job"
   },
   {
@@ -48,7 +48,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Keep Rime Bees in a hive somewhere bitterly cold, and one may come back as a $(l:mysticalbees:bees/frost)Frost Bee$(/l).",
+   "text": "A Rime Bee is the base of the $(l:mysticalbees:shrine/rituals)Frost ritual$(/l) at the shrine, which makes a $(l:mysticalbees:bees/frost)Frost Bee$(/l).",
    "title": "Something Colder"
   },
   {

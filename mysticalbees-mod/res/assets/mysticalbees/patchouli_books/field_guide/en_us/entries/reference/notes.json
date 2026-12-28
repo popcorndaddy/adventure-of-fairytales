@@ -62,6 +62,30 @@
    "text": "Most bees I've woken from amber come out red as clay. One came out wrapped from head to tail, like something out of a tomb. I've never seen another.",
    "title": "The wrapped one",
    "advancement": "mysticalbees:notes/wrapped"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "I keep Grave Bees near the old pumpkin fields where those pumpkin-headed brutes walk at night. One of the new bees came out wearing a pumpkin of its own, with a little cloak. I'd swear it was looking for its head.",
+   "title": "The rider without a head",
+   "advancement": "mysticalbees:notes/pumpkin_rider"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Among my Grove Bees there was one in a tiny green helm, with a shield no bigger than a leaf. It never left the hive's side. I haven't seen another since.",
+   "title": "A knight in green",
+   "advancement": "mysticalbees:notes/green_knight"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Late one night my Wraith Bees' hive gave out a thin, sad wail. In the morning one bee wore a long grey veil. The others kept away from it, and so did I.",
+   "title": "Crying in the dark",
+   "advancement": "mysticalbees:notes/keening"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Most Dragon Bees I've raised wear only their horns. Once, just once, a new one came out with a small gold crown set between them, a red stone at the front. Any kind of Dragon Bee, I think, if you raise enough of them.",
+   "title": "A crowned dragon",
+   "advancement": "mysticalbees:notes/crowned"
   }
  ]
 }

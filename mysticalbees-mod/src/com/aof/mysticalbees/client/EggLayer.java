@@ -34,20 +34,28 @@ public class EggLayer extends RenderLayer<ProductiveBee, ProductiveBeeModel<Prod
             new ResourceLocation(MysticalBees.MODID, "textures/entity/bee/thunder/thor_spark_1.png")};
 
     private final Map<String, Look> looks;
+    /** Every Dragon Bee's horns and spines (rework batch 6), coloured by its own textures/entity/bee/<name>/dragon_parts.png. */
+    private final EggModel dragon;
+    private final Map<String, ResourceLocation> dragonTex = new java.util.HashMap<>();
 
     public EggLayer(RenderLayerParent<ProductiveBee, ProductiveBeeModel<ProductiveBee>> parent, EntityModelSet models) {
         super(parent);
-        looks = Map.of(
-                EasterEggs.THOR, new Look(new EggModel(models.bakeLayer(EggModel.THOR)), tex("thunder", "thor")),
-                EasterEggs.JACK_FROST, new Look(new EggModel(models.bakeLayer(EggModel.JACK_FROST)), tex("frost", "jack_frost")),
-                EasterEggs.MAY_QUEEN, new Look(new EggModel(models.bakeLayer(EggModel.MAY_QUEEN)), tex("bloom", "may_queen")),
-                EasterEggs.PROMETHEUS, glowing(models, EggModel.PROMETHEUS, "cinder", "prometheus"),
-                EasterEggs.PHOENIX, glowing(models, EggModel.PHOENIX, "ember", "phoenix"),
-                EasterEggs.HEADLESS_HORSEMAN, glowing(models, EggModel.HEADLESS_HORSEMAN, "grave", "headless_horseman"),
-                EasterEggs.LITTLE_WARDEN, glowing(models, EggModel.LITTLE_WARDEN, "echo", "little_warden"),
-                EasterEggs.SLEEPYHEAD, new Look(new EggModel(models.bakeLayer(EggModel.SLEEPYHEAD)), tex("moon", "sleepyhead")),
-                EasterEggs.SNOW_QUEEN, new Look(new EggModel(models.bakeLayer(EggModel.SNOW_QUEEN)), tex("rime", "snow_queen")),
-                EasterEggs.MUMMY, new Look(new EggModel(models.bakeLayer(EggModel.MUMMY)), tex("ancient", "mummy")));
+        dragon = new EggModel(models.bakeLayer(EggModel.DRAGON));
+        looks = Map.ofEntries(
+                Map.entry(EasterEggs.THOR, new Look(new EggModel(models.bakeLayer(EggModel.THOR)), tex("thunder", "thor"))),
+                Map.entry(EasterEggs.JACK_FROST, new Look(new EggModel(models.bakeLayer(EggModel.JACK_FROST)), tex("frost", "jack_frost"))),
+                Map.entry(EasterEggs.MAY_QUEEN, new Look(new EggModel(models.bakeLayer(EggModel.MAY_QUEEN)), tex("bloom", "may_queen"))),
+                Map.entry(EasterEggs.PROMETHEUS, glowing(models, EggModel.PROMETHEUS, "cinder", "prometheus")),
+                Map.entry(EasterEggs.PHOENIX, glowing(models, EggModel.PHOENIX, "ember", "phoenix")),
+                Map.entry(EasterEggs.HEADLESS_HORSEMAN, glowing(models, EggModel.HEADLESS_HORSEMAN, "grave", "headless_horseman")),
+                Map.entry(EasterEggs.LITTLE_WARDEN, glowing(models, EggModel.LITTLE_WARDEN, "echo", "little_warden")),
+                Map.entry(EasterEggs.SLEEPYHEAD, new Look(new EggModel(models.bakeLayer(EggModel.SLEEPYHEAD)), tex("moon", "sleepyhead"))),
+                Map.entry(EasterEggs.SNOW_QUEEN, new Look(new EggModel(models.bakeLayer(EggModel.SNOW_QUEEN)), tex("rime", "snow_queen"))),
+                Map.entry(EasterEggs.MUMMY, new Look(new EggModel(models.bakeLayer(EggModel.MUMMY)), tex("ancient", "mummy"))),
+                Map.entry(EasterEggs.GREEN_KNIGHT, new Look(new EggModel(models.bakeLayer(EggModel.GREEN_KNIGHT)), tex("grove", "green_knight"))),
+                Map.entry(EasterEggs.BANSHEE, new Look(new EggModel(models.bakeLayer(EggModel.BANSHEE)), tex("wraith", "banshee"))),
+                Map.entry(EasterEggs.ELDER_WYRM, new Look(new EggModel(models.bakeLayer(EggModel.ELDER_WYRM)),
+                        new ResourceLocation(MysticalBees.MODID, "textures/entity/bee/elder_wyrm_crown.png"))));
     }
 
     private static Look glowing(EntityModelSet models, net.minecraft.client.model.geom.ModelLayerLocation layer, String bee, String egg) {
@@ -63,6 +71,14 @@ public class EggLayer extends RenderLayer<ProductiveBee, ProductiveBeeModel<Prod
     public void render(PoseStack pose, MultiBufferSource buffers, int light, ProductiveBee entity, float limbSwing,
                        float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
         if (!(entity instanceof MysticalBee bee) || bee.isInvisible()) return;
+        if (bee.getBeeName().endsWith("_dragon")) {
+            getParentModel().copyPropertiesTo(dragon);
+            dragon.prepareMobModel(entity, limbSwing, limbSwingAmount, partialTicks);
+            dragon.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+            ResourceLocation t = dragonTex.computeIfAbsent(bee.getBeeName(), n -> tex(n, "dragon_parts"));
+            dragon.renderToBuffer(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(t)), light,
+                    LivingEntityRenderer.getOverlayCoords(entity, 0.0F), 1.0F, 1.0F, 1.0F, 1.0F);
+        }
         Look look = looks.get(bee.egg());
         if (look == null) return;
         EggModel m = look.model();

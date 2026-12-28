@@ -15,7 +15,7 @@
   {
    "type": "patchouli:spotlight",
    "item": "mysticalbees:ancient_amber",
-   "text": "Brushing suspicious sand and gravel in desert temples, desert wells and trail ruins (and Better Archeology's digs) turns up Ancient Amber about 1 time in 12, in place of what you would have found.",
+   "text": "Brushing suspicious sand and gravel in desert temples, desert wells and trail ruins (and Better Archeology's digs) now and then knocks a piece of Ancient Amber loose, beside the find. Mining amber in Alex's Caves' Primordial Caves sometimes gives a piece too.",
    "link_recipe": true,
    "title": "Ancient Amber"
   },
@@ -24,7 +24,7 @@
    "header": "Bringing It Back",
    "center": "mysticalbees:ancient_amber",
    "output": "productivebees:bee_cage",
-   "text": "On the Infusion Altar (or the $(l:mysticalbees:cultivars/hive_altar)Hive Altar$(/l)), the amber gives a bee cage with an Ancient Bee inside.",
+   "text": "On the Infusion Altar (or the $(l:mysticalbees:hybrids/hive_altar)Hive Altar$(/l)), the amber gives a Bee Cage with an Ancient Bee inside.",
    "i1": "minecraft:honeycomb",
    "i2": "minecraft:bone_meal",
    "i3": "minecraft:torchflower_seeds",
@@ -41,16 +41,16 @@
    "type": "mysticalbees:centrifuge",
    "header": "Ancient Comb",
    "input": "mysticalbees:ancient_comb",
-   "output": "mysticalbees:ancient_nectar",
-   "extra": "productivebees:wax",
-   "text": "1 to 3 clay, Ancient Nectar about 1 time in 10, a pottery sherd about 1 time in 7, Torchflower seeds and Pitcher Pods now and then, and about 1 time in 100 each a Wayfinder, Raiser, Shaper or Host armor trim template or a Sniffer Egg, plus honey and wax. With Better Archeology, its artifact shards and now and then an unidentified artifact."
+   "output": "mysticalbees:ancient_wax",
+   "extra": "minecraft:clay_ball",
+   "text": "1 to 3 clay, Ancient Wax, a pottery sherd about 1 time in 7, and Torchflower seeds and Pitcher Pods now and then, plus honey and wax. With Better Archeology, its artifact shards and now and then an unidentified artifact."
   },
   {
    "type": "patchouli:spotlight",
-   "item": "mysticalbees:ancient_nectar",
-   "text": "One Ancient Nectar with any Mystical Agriculture seed on the Infusion Altar makes an $(l:mysticalbees:garden/heirloom)Heirloom Seed$(/l).",
-   "link_recipe": false,
-   "title": "Ancient Nectar"
+   "item": "mysticalbees:ancient_wax",
+   "text": "Goes into the $(l:mysticalbees:shrine/shrine)shrine$(/l)'s core, pillars and crystals, the Hive Altar upgrade and the Ancient tonic.",
+   "link_recipe": true,
+   "title": "Ancient Wax"
   },
   {
    "type": "patchouli:text",

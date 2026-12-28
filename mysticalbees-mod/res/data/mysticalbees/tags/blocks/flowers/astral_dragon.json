@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalbees:astral_dragonbloom",
+    {
+      "id": "iceandfire:dragonscale_midnight",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscale_dusk",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscale_nebula",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscale_moonlit",
+      "required": false
+    }
+  ]
+}

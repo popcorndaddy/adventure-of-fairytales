@@ -1,7 +1,10 @@
 {
- "variants": {
-  "": {
-   "model": "mysticalbees:block/hive_pedestal"
+  "variants": {
+    "forming=false": {
+      "model": "mysticalbees:block/hive_pedestal"
+    },
+    "forming=true": {
+      "model": "mysticalbees:block/hive_pedestal"
+    }
   }
- }
 }

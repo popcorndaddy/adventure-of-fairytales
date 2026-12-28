@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": {
+      "item": "mysticalbees:glow_wax_bricks"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:glow_wax_tiles",
+    "count": 4
+  },
+  "category": "building"
+}

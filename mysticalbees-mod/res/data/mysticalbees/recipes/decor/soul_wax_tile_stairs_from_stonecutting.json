@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "mysticalbees:soul_wax_tiles"
+  },
+  "result": "mysticalbees:soul_wax_tile_stairs",
+  "count": 1,
+  "category": "building"
+}

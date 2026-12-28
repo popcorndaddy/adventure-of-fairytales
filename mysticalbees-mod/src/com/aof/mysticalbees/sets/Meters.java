@@ -9,7 +9,7 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.network.PacketDistributor;
 
-/** Charge and Souls on the player: kept through logout and dimension changes, cleared on death, synced to the owner. */
+/** Charge, Souls, Heat, Frost and Bloom on the player: kept through logout and dimension changes, cleared on death, synced to the owner. */
 public final class Meters {
     private static final String KEY = "mysticalbees_meters";
 
@@ -20,6 +20,9 @@ public final class Meters {
 
     public static int charge(Player p) { return tag(p).getInt("charge"); }
     public static int souls(Player p) { return tag(p).getInt("souls"); }
+    public static int heat(Player p) { return tag(p).getInt("heat"); }
+    public static int frost(Player p) { return tag(p).getInt("frost"); }
+    public static int bloom(Player p) { return tag(p).getInt("bloom"); }
 
     public static void addCharge(ServerPlayer p, int gain) {
         int now = charge(p), next = MeterRules.add(now, gain, MeterRules.CHARGE_MAX);
@@ -40,13 +43,54 @@ public final class Meters {
         put(p, "souls", now - cost); return true;
     }
 
-    public static void sync(ServerPlayer p) {
-        if (MBNetwork.CHANNEL != null) MBNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new MeterSync(charge(p), souls(p)));
+    public static void addHeat(ServerPlayer p, int gain) {
+        int now = heat(p), next = com.aof.mysticalbees.ember.EmberRules.add(now, gain);
+        if (next != now) put(p, "heat", next);
+    }
+    public static void setHeat(ServerPlayer p, int v) {
+        int next = com.aof.mysticalbees.ember.EmberRules.add(0, v);
+        if (next != heat(p)) put(p, "heat", next);
+    }
+    public static boolean spendHeat(ServerPlayer p, int cost) {
+        int now = heat(p);
+        if (!MeterRules.canSpend(now, cost)) return false;
+        put(p, "heat", now - cost); return true;
     }
 
-    /** Leaving the End makes a new player object without a death: carry the meters over. A death starts them at zero. */
+    public static void addFrost(ServerPlayer p, int gain) {
+        int now = frost(p), next = com.aof.mysticalbees.frost.FrostRules.add(now, gain);
+        if (next != now) put(p, "frost", next);
+    }
+    public static void setFrost(ServerPlayer p, int v) {
+        int next = com.aof.mysticalbees.frost.FrostRules.add(0, v);
+        if (next != frost(p)) put(p, "frost", next);
+    }
+    public static boolean spendFrost(ServerPlayer p, int cost) {
+        int now = frost(p);
+        if (!MeterRules.canSpend(now, cost)) return false;
+        put(p, "frost", now - cost); return true;
+    }
+
+    public static void addBloom(ServerPlayer p, int gain) {
+        int now = bloom(p), next = com.aof.mysticalbees.verdant.VerdantRules.add(now, gain);
+        if (next != now) put(p, "bloom", next);
+    }
+    public static void setBloom(ServerPlayer p, int v) {
+        int next = com.aof.mysticalbees.verdant.VerdantRules.add(0, v);
+        if (next != bloom(p)) put(p, "bloom", next);
+    }
+    public static boolean spendBloom(ServerPlayer p, int cost) {
+        int now = bloom(p);
+        if (!MeterRules.canSpend(now, cost)) return false;
+        put(p, "bloom", now - cost); return true;
+    }
+
+    public static void sync(ServerPlayer p) {
+        if (MBNetwork.CHANNEL != null) MBNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new MeterSync(charge(p), souls(p), heat(p), frost(p), bloom(p)));
+    }
+
+    /** A new player object (a death, or leaving the End): carry the meters over. Owner, 27 Dec: gauges stay on death. */
     @SubscribeEvent public static void onClone(PlayerEvent.Clone e) {
-        if (e.isWasDeath()) return;
         e.getOriginal().reviveCaps();
         e.getEntity().getPersistentData().put(KEY, tag(e.getOriginal()).copy());
         e.getOriginal().invalidateCaps();

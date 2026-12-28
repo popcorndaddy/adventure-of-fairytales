@@ -6,18 +6,33 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "$(bold)Create$(): a Mechanical Press opens this mod's combs, giving what a centrifuge gives except the honey. Create's harvesters keep a Thriving crop's extra essence.$(br2)$(bold)Serene Seasons$(): winter makes every place a step colder for bees, and summer a step warmer. See $(l:mysticalbees:bees/climate)Climate$(/l).",
+   "text": "$(bold)Create$(): a Mechanical Press opens this mod's combs, giving what a centrifuge gives except the honey. Ember Honey on a Blaze Burner superheats it for 40 seconds. Create's honey works in the Nectar Still.$(br2)$(bold)Serene Seasons$(): winter makes every place a step colder for bees, and summer a step warmer. See $(l:mysticalbees:bees/climate)Climate$(/l).",
    "title": "Create and Serene Seasons"
   },
   {
    "type": "patchouli:text",
-   "text": "$(bold)Farmer's Delight$(): the Cooking Pot makes $(item)Ember-Glazed Ham$() from Smoked Ham, Ember Honey and an Emberbell, and $(item)Honey Cake Slices$() from wheat, an egg, a Honey Bottle and Bloom Pollen.$(br2)$(bold)Hexerei$(): this mod's flowers go in Herb Jars, and Nursery, Glow and Soul Wax melt into candle wax in the Mixing Cauldron.",
-   "title": "Kitchens and Candles"
+   "text": "$(bold)Iron's Spells$(): three nature spells. $(bold)Honey Trap$() leaves a sticky pool that slows enemies and stops them jumping. $(bold)Pollen Burst$() heals you and nearby friends and cures poison. $(bold)Stinger Volley$() fires a fan of poison stingers.$(br2)$(bold)Ars Nouveau$(): the $(bold)Summon Swarm$() glyph calls 3 spirit bees for 30 seconds, and Thriving crops count double for the Agronomic Sourcelink.",
+   "title": "Magic"
   },
   {
    "type": "patchouli:text",
-   "text": "$(bold)Tinkers' Construct$(): two weapon modifiers.$(li)$(bold)Stormcharged$() (4 Storm Essence and a Lightning Rod): melee hits can call lightning down on the target while it rains, more often in a thunderstorm.$(li)$(bold)Soul Siphon$() (Ectoplasm, a Ghast Tear and Soul Sand, up to level 3): critical hits on undead heal you.",
-   "title": "Tinkers' Construct"
+   "text": "$(bold)Farmer's Delight$(): the dishes in $(l:mysticalbees:still/food)Food and Mead$(/l).$(br2)$(bold)Hexerei$(): our waxes and wax candles melt down as tallow, and bees tend Hexerei's herbs.$(br2)$(bold)Forbidden and Arcanus$(): Ectoplasm and Soul Wax feed the Hephaestus Forge souls. Golden Orchids are a Moon Bee flower.",
+   "title": "Kitchens and Rituals"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Supplementaries$(): our bees go in jars, and Ember Honey and Mead go in its jugs.$(br2)$(bold)Born in Chaos$(): its walking dead count for the Grave Bee's Soul Wax, and pumpkin-headed mobs nearby make the $(l:mysticalbees:bees/grave)Headless Horseman$(/l) four times as likely.$(br2)$(bold)Storage and Industry$(): its Press opens 18 kinds of comb, and its Mixing Vat brews tonics.",
+   "title": "More Mods"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Farmer's Delight$(): the dishes in $(l:mysticalbees:still/food)Food and Mead$(/l).$(br2)$(bold)Hexerei$(): our waxes and wax candles melt down as tallow, and bees tend Hexerei's herbs.$(br2)$(bold)Forbidden and Arcanus$(): Ectoplasm and Soul Wax feed the Hephaestus Forge souls. Golden Orchids are a Moon Bee flower.",
+   "title": "Kitchens and Rituals"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(bold)Supplementaries$(): our bees go in jars, and Ember Honey and Mead go in its jugs.$(br2)$(bold)Born in Chaos$(): its walking dead count for the Grave Bee's Soul Wax, and pumpkin-headed mobs nearby make the $(l:mysticalbees:bees/grave)Headless Horseman$(/l) four times as likely.$(br2)$(bold)Storage and Industry$(): its Press opens 18 kinds of comb, and its Mixing Vat brews tonics.",
+   "title": "More Mods"
   }
  ]
 }

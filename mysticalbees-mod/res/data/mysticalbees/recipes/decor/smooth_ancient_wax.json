@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WW",
+    "WW"
+  ],
+  "key": {
+    "W": {
+      "item": "mysticalbees:ancient_wax"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:smooth_ancient_wax",
+    "count": 1
+  },
+  "category": "building"
+}

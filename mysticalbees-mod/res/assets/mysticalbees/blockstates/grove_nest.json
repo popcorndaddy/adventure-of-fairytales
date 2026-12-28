@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mysticalbees:block/grove_nest"
+    },
+    "facing=south": {
+      "model": "mysticalbees:block/grove_nest",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mysticalbees:block/grove_nest",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "mysticalbees:block/grove_nest",
+      "y": 90
+    },
+    "facing=up": {
+      "model": "mysticalbees:block/grove_nest_upright"
+    },
+    "facing=down": {
+      "model": "mysticalbees:block/grove_nest_hanging"
+    }
+  }
+}

@@ -33,6 +33,7 @@ public class WildNestFeature extends Feature<NoneFeatureConfiguration> {
         RandomSource random = ctx.random();
         if (random.nextInt(Math.max(1, kind.chunks().getAsInt())) != 0) return false;
         BlockPos at = switch (kind.placement()) {
+            case DRAGON_HOARD -> null;   // placed beside a sleeping stage 5 dragon instead (dragon/DragonNests)
             case HANG_UNDER -> hangUnder(level, ctx.origin());
             case ON_GROUND -> onGroundTries(level, ctx.origin(), random, Integer.MIN_VALUE);
             case HIGH_GROUND -> onGroundTries(level, ctx.origin(), random, com.aof.mysticalbees.species.jobs.JobRules.MOON_NEST_Y);

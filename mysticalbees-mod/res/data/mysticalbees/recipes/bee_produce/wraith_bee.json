@@ -1,0 +1,11 @@
+{
+  "type": "productivebees:advanced_beehive",
+  "ingredient": "mysticalbees:wraith_bee",
+  "results": [
+    {
+      "item": {
+        "item": "mysticalbees:wraith_comb"
+      }
+    }
+  ]
+}

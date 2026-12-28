@@ -16,15 +16,8 @@ import java.util.Map;
  * alongside anything else the player adds; incompatible pairs like Protection + Blast Protection are allowed here.
  */
 public final class SetEnchants {
-    public static final Map<Enchantment, Integer> HELMET = of(Enchantments.ALL_DAMAGE_PROTECTION, 5, Enchantments.RESPIRATION, 3, Enchantments.AQUA_AFFINITY, 1);
-    public static final Map<Enchantment, Integer> CHESTPLATE = of(Enchantments.ALL_DAMAGE_PROTECTION, 5);
-    public static final Map<Enchantment, Integer> LEGGINGS = of(Enchantments.ALL_DAMAGE_PROTECTION, 5, Enchantments.SWIFT_SNEAK, 3);
-    public static final Map<Enchantment, Integer> BOOTS = of(Enchantments.ALL_DAMAGE_PROTECTION, 5, Enchantments.FALL_PROTECTION, 4, Enchantments.DEPTH_STRIDER, 3);
+    // rework batch 5 (owner, 27 Dec): the armour has no built-in enchantments any more; enchanting it is the player's choice
     public static final Map<Enchantment, Integer> SHIELD = of(Enchantments.THORNS, 3);
-
-    public static Map<Enchantment, Integer> forSlot(net.minecraft.world.entity.EquipmentSlot slot) {
-        return switch (slot) { case HEAD -> HELMET; case CHEST -> CHESTPLATE; case LEGS -> LEGGINGS; default -> BOOTS; };
-    }
 
     private static Map<Enchantment, Integer> of(Object... kv) {
         Map<Enchantment, Integer> m = new LinkedHashMap<>();

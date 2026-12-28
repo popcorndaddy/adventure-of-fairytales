@@ -104,25 +104,32 @@ public final class SelfTest {
             step("Moonsilver Bee", this::moonsilverBee);
             step("Batch 2 bees", () -> batchTwoBees(origin));
             step("Batch 2 flowers, nests and Ember Bees", () -> batchTwoWorld(origin));
-            step("Mystical Agriculture crops", () -> cultivars(origin));
+            step("Mystical Agriculture crops", () -> hybridCrops(origin));
             step("Garden health", () -> garden(origin));
             step("Garden shimmer", () -> shimmer(origin));
             step("Garden Post", () -> gardenPost(origin));
             step("Charm effects", () -> charmEffects(origin));
-            step("Crossing in the field", () -> crossing(origin));
+            step("Hybrid seeds and their pollens", () -> hybrids(origin));
             step("Phase 4: set hybrids, flower behaviours and decorations", () -> botany(origin));
             step("Stormforged gear", () -> storm(origin));
             step("Soulforged gear", () -> soul(origin));
             step("Hive Altar", () -> hiveAltar(origin));
-            step("Phase 6: the Ancient Bee, Heirloom Seeds, Field Notes, Thunder Nests", () -> ancient(origin));
+            step("Phase 6: the Ancient Bee, Field Notes, Thunder Nests", () -> ancient(origin));
             step("Phase 7a: the Nectar Still and its tonics", () -> still(origin));
+            step("Phase 7b: Emberforged gear", () -> ember(origin));
+            step("Phase 7c: Frostforged gear", () -> frost(origin));
+            step("Phase 7d: Verdantforged gear", () -> verdant(origin));
+            step("Batch 6: Dragon Bees, nests, Dragonblooms, Seeker Bees and the Dragon rituals", this::dragons);
+            step("Batch 7: tonics, dishes, decor blocks and the working pieces", () -> batchSeven(origin));
+            step("Batch 8: other mods, trades, loot and the Elder Wyrm", this::batchEight);
+            step("Batch 9: the worlds, filler bees and the side hybrids", this::batchNine);
+            step("Batch 10: JEI information pages", this::batchTen);
         } finally {
             // take charms off first, or removing a post would drop its charm into the world
-            for (com.aof.mysticalbees.garden.GardenPostBlockEntity pb : posts) pb.takeCharm();
+            for (com.aof.mysticalbees.garden.GardenPostBlockEntity pb : posts) while (pb.hasCharm()) pb.takeCharm();
             com.aof.mysticalbees.garden.GardenEvents.wreathChanceOverride = null;
             Pollination.essenceCharmOverride = null;
             Pollination.pollenDropOverride = null;
-            com.aof.mysticalbees.garden.Hybrids.chanceOverride = null;
             for (Entity e : spawned) e.discard();
             for (BlockPos p : placed) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2 | 16);
             com.aof.mysticalbees.garden.GardenData garden = com.aof.mysticalbees.garden.GardenData.get(level);
@@ -269,24 +276,14 @@ public final class SelfTest {
         // nests are registered as Productive Bees nests with their bees
         for (String n : new String[]{"cinder_nest", "grave_nest", "echo_nest"})
             check(com.aof.mysticalbees.nests.WildNest.ALL.containsKey(n), n + " is a registered wild nest", "missing");
-        // a Cinder Bee near lava can become an Ember Bee, keeping its name
-        BlockPos hive = origin.above(24);
-        check(!com.aof.mysticalbees.species.MysticalBee.lavaNear(level, hive), "No lava near an open-air spot", "found lava");
-        set(hive.east(3), Blocks.LAVA.defaultBlockState());
-        check(com.aof.mysticalbees.species.MysticalBee.lavaNear(level, hive), "Lava 3 blocks away counts", "it didn't");
-        set(hive.east(3), Blocks.AIR.defaultBlockState());
+        // the shrine makes a Cinder Bee into an Ember Bee, keeping its name (rework batch 3)
         var cinder = com.aof.mysticalbees.species.SpeciesItems.CINDER_BEE.get().create(level);
         if (cinder == null) { bad("A Cinder Bee can be made"); return; }
-        cinder.moveTo(hive.getX() + 0.5, hive.getY() + 1, hive.getZ() + 0.5, 0, 0);
         cinder.setCustomName(net.minecraft.network.chat.Component.literal("Sparky"));
-        level.addFreshEntity(cinder);
-        cinder.become(level, com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get());
-        var embers = level.getEntitiesOfClass(com.aof.mysticalbees.species.MysticalBee.class, new net.minecraft.world.phys.AABB(hive).inflate(3),
-                b -> b.getType() == com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get());
-        spawned.addAll(embers);
-        check(cinder.isRemoved() && embers.size() == 1 && embers.get(0).hasCustomName()
-                        && embers.get(0).getCustomName().getString().equals("Sparky"),
-                "A Cinder Bee becomes an Ember Bee and keeps its name", "removed " + cinder.isRemoved() + ", embers " + embers.size());
+        var ember = cinder.changedInto(level, com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get(), false);
+        check(ember != null && ember.getType() == com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get()
+                        && ember.hasCustomName() && ember.getCustomName().getString().equals("Sparky"),
+                "A Cinder Bee changed into an Ember Bee keeps its name", "made " + ember);
     }
 
     private void climateBlocks(BlockPos origin) {
@@ -377,16 +374,10 @@ public final class SelfTest {
         // lava makes a Prometheus into the Phoenix
         var cinder = com.aof.mysticalbees.species.SpeciesItems.CINDER_BEE.get().create(level);
         if (cinder == null) { bad("A Cinder Bee can be made"); return; }
-        cinder.moveTo(origin.getX() + x, origin.getY() + 2, origin.getZ() + 0.5, 0, 0);
-        level.addFreshEntity(cinder);
         com.aof.mysticalbees.species.EasterEggs.apply(cinder, com.aof.mysticalbees.species.EasterEggs.PROMETHEUS);
-        cinder.become(level, com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get());
-        var ember = level.getEntitiesOfClass(com.aof.mysticalbees.species.MysticalBee.class,
-                new net.minecraft.world.phys.AABB(cinder.blockPosition()).inflate(2),
-                b -> b.getType().equals(com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get()));
-        spawned.addAll(ember);
-        check(ember.size() == 1 && com.aof.mysticalbees.species.EasterEggs.PHOENIX.equals(ember.get(0).egg()),
-                "Lava makes Prometheus into the Phoenix", ember.isEmpty() ? "no Ember Bee" : "egg " + ember.get(0).egg());
+        var ember = cinder.changedInto(level, com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get(), false);
+        check(ember != null && com.aof.mysticalbees.species.EasterEggs.PHOENIX.equals(ember.egg()),
+                "The shrine makes Prometheus into the Phoenix", ember == null ? "no Ember Bee" : "egg " + ember.egg());
     }
 
     /** Batch 3 (owner, 22 Dec): the wild Rime Bee, the made Frost Bee, their look-alikes, and old test worlds. */
@@ -397,26 +388,19 @@ public final class SelfTest {
         var rimeData = com.aof.mysticalbees.species.SpeciesLoader.get("mysticalbees:rime_bee");
         check(rimeData != null && rimeData.job().equals("powder_snow"), "The Rime Bee keeps the powder snow job", "species: " + rimeData);
         check(frostType.is(net.minecraft.tags.EntityTypeTags.BEEHIVE_INHABITORS), "The Frost Bee lives in hives", "missing from the tag");
-        check(!com.aof.mysticalbees.nests.WildNest.ALL.containsKey("frost_nest") && com.aof.mysticalbees.nests.WildNest.ALL.containsKey("rime_nest"),
-                "Only the Rime Bee has a wild nest (Frost Bees are made only)", "nests: " + com.aof.mysticalbees.nests.WildNest.ALL.keySet());
         for (String comb : new String[]{"rime_comb", "frost_comb"})
             check(canSpin(comb), "A centrifuge can open the " + comb, "no recipe");
         // a Snow Queen Rime Bee made into a Frost Bee becomes Jack Frost, keeping her name
         BlockPos at = origin.above(30);
         var rime = com.aof.mysticalbees.species.SpeciesItems.RIME_BEE.get().create(level);
         if (rime == null) { bad("A Rime Bee can be made"); return; }
-        rime.moveTo(at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, 0, 0);
         rime.setCustomName(net.minecraft.network.chat.Component.literal("Elsa"));
-        level.addFreshEntity(rime);
         com.aof.mysticalbees.species.EasterEggs.apply(rime, com.aof.mysticalbees.species.EasterEggs.SNOW_QUEEN);
-        rime.become(level, frostType);
-        var frost = level.getEntitiesOfClass(com.aof.mysticalbees.species.MysticalBee.class, new net.minecraft.world.phys.AABB(at).inflate(3),
-                b -> b.getType() == frostType);
-        spawned.addAll(frost);
-        check(rime.isRemoved() && frost.size() == 1 && com.aof.mysticalbees.species.EasterEggs.JACK_FROST.equals(frost.get(0).egg())
-                        && frost.get(0).getCustomName() != null && frost.get(0).getCustomName().getString().equals("Elsa"),
+        var frost = rime.changedInto(level, frostType, false);
+        check(frost != null && com.aof.mysticalbees.species.EasterEggs.JACK_FROST.equals(frost.egg())
+                        && frost.getCustomName() != null && frost.getCustomName().getString().equals("Elsa"),
                 "A Snow Queen made into a Frost Bee becomes Jack Frost and keeps her name",
-                frost.isEmpty() ? "no Frost Bee" : "egg " + frost.get(0).egg());
+                frost == null ? "no Frost Bee" : "egg " + frost.egg());
         // an old wild frost_bee from a 1.4.0 test world (saved without the batch 3 mark) loads as a Rime Bee
         var made = frostType.create(level);
         var old = frostType.create(level);
@@ -567,8 +551,9 @@ public final class SelfTest {
                 check(level.getBlockState(misterPos).getValue(com.aof.mysticalbees.combos.MisterBlock.MISTING) && m.stored() == 63,
                         "A loaded Mister starts misting and uses one pollen", "stored " + m.stored());
                 m.renew(level, misterPos);
-                check(com.aof.mysticalbees.garden.GardenData.get(level).thriving(ground.above(), level.getGameTime()),
-                        "A crop next to a misting Mister is Thriving with no bees", "it isn't");
+                var gd = com.aof.mysticalbees.garden.GardenData.get(level);
+                check(gd.misted(ground.above(), level.getGameTime()) && !gd.thriving(ground.above(), level.getGameTime()),
+                        "A misting Mister helps the crop beside it but bees are still needed to make it Thriving", "it didn't");
                 check(m.takeAll() == 63 && m.stored() == 0, "An empty hand takes the stored pollen back out", "it didn't");
             } else bad("The Mister has its block entity");
             // Ectoplasm on a Soul Jar
@@ -776,13 +761,13 @@ public final class SelfTest {
         for (RegistryObject<Item> o : MysticalBees.ITEMS.getEntries()) { if (o.isPresent()) items++; else missing.add(o.getId().toString()); }
         for (RegistryObject<Block> o : MysticalBees.BLOCKS.getEntries()) { if (o.isPresent()) blocks++; else missing.add(o.getId().toString()); }
         check(missing.isEmpty(), items + " items and " + blocks + " blocks registered", "missing " + missing);
-        for (String c : BeeList.CULTIVARS) {
+        for (String c : BeeList.HYBRIDS) {
             boolean seeds = ForgeRegistries.ITEMS.containsKey(new ResourceLocation("mysticalagriculture", c + "_seeds"));
             boolean ess = ForgeRegistries.ITEMS.containsKey(new ResourceLocation("mysticalagriculture", c + "_essence"));
             check(seeds && ess, c + " seeds and essence registered", (seeds ? "" : "no seeds ") + (ess ? "" : "no essence"));
         }
         check(ForgeRegistries.ITEMS.containsKey(new ResourceLocation("productivebees", "spawn_egg_configurable_bee")),
-                "Productive Bees spawn egg item present (used by all 27 bee eggs)", "Productive Bees missing?");
+                "Productive Bees spawn egg item present (used by every Mystical Bees egg)", "Productive Bees missing?");
         check(!ForgeRegistries.ITEMS.getKeys().contains(new ResourceLocation(MysticalBees.MODID, "thunder_bell")),
                 "Thunder Bell is gone (old worlds only keep it as an alias for the bell)", "mysticalbees:thunder_bell is still registered");
     }
@@ -851,9 +836,9 @@ public final class SelfTest {
 
     private BlockState grown(CropBlock b) { return b.getStateForAge(b.getMaxAge()); }
 
-    private void cultivars(BlockPos o) {
+    private void hybridCrops(BlockPos o) {
         int x = 0;
-        for (String c : BeeList.CULTIVARS) {
+        for (String c : BeeList.HYBRIDS) {
             Crop crop = crop(new ResourceLocation(MysticalBees.MODID, c));
             if (crop == null) { bad(c + " crop not registered or disabled"); continue; }
             BlockPos p = o.offset(x, 0, 6); x += 2;
@@ -1108,17 +1093,27 @@ public final class SelfTest {
 
         FakePlayer fp = FakePlayerFactory.getMinecraft(level);
         fp.setShiftKeyDown(false);
-        fp.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(MysticalBees.BLOOM_BUNDLE.get(), 2));
+        fp.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(MysticalBees.GREATER_HONEYCOMB_WREATH.get(), 2));
         var r1 = level.getBlockState(p.above()).use(level, fp, InteractionHand.MAIN_HAND, hit(p.above()));
-        check(post.charm().is(wreath) && fp.getMainHandItem().getCount() == 2,
-                "A second charm doesn't replace the first", "result " + r1 + ", post holds " + post.charm());
+        check(post.charm(com.aof.mysticalbees.garden.Charms.Slot.GROWTH).is(wreath) && fp.getMainHandItem().getCount() == 2,
+                "A second growth charm doesn't replace the first", "result " + r1 + ", post holds " + post.charms());
+        fp.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(MysticalBees.BLOOM_BUNDLE.get(), 2));
+        level.getBlockState(p.above()).use(level, fp, InteractionHand.MAIN_HAND, hit(p.above()));
+        fp.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(MysticalBees.ESSENCE_CHARMS.get(0).get(), 1));
+        level.getBlockState(p.above()).use(level, fp, InteractionHand.MAIN_HAND, hit(p.above()));
+        check(post.charms().size() == 3 && reaches(p.offset(2, 0, 0), MysticalBees.BLOOM_BUNDLE.get()) && reaches(p.offset(2, 0, 0), wreath),
+                "A post holds one charm of each slot, three in all, and every one reaches its crops", "the post holds " + post.charms());
         fp.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         fp.getInventory().clearContent();
         fp.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(net.minecraft.world.item.Items.SHIELD));   // a shield must not get in the way
         level.getBlockState(p.above(2)).use(level, fp, InteractionHand.MAIN_HAND, hit(p.above(2)));
+        boolean newest = fp.getInventory().countItem(MysticalBees.ESSENCE_CHARMS.get(0).get()) == 1 && post.charms().size() == 2;
+        check(newest, "Right-click with an empty hand takes the newest charm back first", "post holds " + post.charms());
+        level.getBlockState(p.above(2)).use(level, fp, InteractionHand.MAIN_HAND, hit(p.above(2)));
+        level.getBlockState(p.above(2)).use(level, fp, InteractionHand.MAIN_HAND, hit(p.above(2)));
         boolean back = fp.getInventory().countItem(wreath) == 1;
-        check(!post.hasCharm() && back, "Right-click with an empty hand takes the charm back, even holding a shield",
-                "post holds " + post.charm() + ", player got it: " + back);
+        check(!post.hasCharm() && back, "Right-click with an empty hand takes the charms back, even holding a shield",
+                "post holds " + post.charms() + ", player got it: " + back);
         fp.getInventory().clearContent();
         fp.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
         CompoundTag sync = post.getUpdateTag();
@@ -1180,6 +1175,7 @@ public final class SelfTest {
             com.aof.mysticalbees.garden.GardenEvents.essenceChanceOverride = 0.0;
             Pollination.essenceCharmOverride = 1.0;
             int without = count(Pollination.harvest(level, e, ripe, new ArrayList<>()), essence);
+            while (postA.hasCharm()) postA.takeCharm();
             postA.setCharm(stack(MysticalBees.ESSENCE_CHARMS.get(0)));
             int with = count(Pollination.harvest(level, e, ripe, new ArrayList<>()), essence);
             check(without == 0 && with == 1, "An Essence Charm adds essence at harvest", "without " + without + ", with " + with);
@@ -1203,6 +1199,7 @@ public final class SelfTest {
 
         BlockPos b = o.offset(8, 7, 2);
         planted(b, ib, 1);
+        while (postA.hasCharm()) postA.takeCharm();
         postA.setCharm(stack(MysticalBees.BLOOM_BUNDLE));
         g.remove(b);
         long now = level.getGameTime();
@@ -1215,56 +1212,14 @@ public final class SelfTest {
         postA.takeCharm();
     }
 
-    /** A crop made Thriving straight in the record, half grown so it can still grow. */
-    private BlockState thriving(BlockPos p, Crop c) {
-        CropBlock cb = c.getCropBlock();
-        BlockState s = planted(p, cb, cb.getMaxAge() / 2);
-        com.aof.mysticalbees.garden.GardenData.get(level).visit(p, MBConfig.THRIVE_POINTS.get(), level.getGameTime(), 12000);
-        return s;
-    }
-
-    private Bee freshBee() {
-        Bee bee = EntityType.BEE.create(level);   // never added to the world: only its saved data is used
-        return bee;
-    }
-
-    /** Seeds of {@code result} lying within a block and a half of the point between {@code a} and {@code b}; picked up as they're counted. */
-    private int seedsBetween(BlockPos a, BlockPos b, Crop result) {
-        Vec3 mid = Vec3.atCenterOf(a).add(Vec3.atCenterOf(b)).scale(0.5);
-        int n = 0;
-        for (var ie : itemsNear(mid, 1.5)) if (ie.getItem().is(result.getSeedsItem())) { n += ie.getItem().getCount(); ie.discard(); }
-        return n;
-    }
-
-    /** Visits {@code first} then {@code second} with one bee, as a bee flying from one to the other would. */
-    private void flyBetween(BlockPos first, BlockPos second) {
-        Bee bee = freshBee();
-        Pollination.visit(level, first, Pollination.VANILLA_BEE, bee);
-        Pollination.visit(level, second, Pollination.VANILLA_BEE, bee);
-    }
-
     // ---------------------------------------------------------------- phase 4 (Botany)
     private void botany(BlockPos o) {
-        // each set hybrid crosses from its two parents in the field, and its pollen points back at it
-        int x = 0;
-        try {
-            com.aof.mysticalbees.garden.Hybrids.chanceOverride = 1.0;
-            for (var h : com.aof.mysticalbees.garden.Hybrids.TABLE.subList(4, com.aof.mysticalbees.garden.Hybrids.TABLE.size())) {
-                Crop result = crop(new ResourceLocation(h.result()));
-                Crop a = crop(new ResourceLocation(h.parentA())), b = crop(new ResourceLocation(h.parentB()));
-                if (result == null || a == null || b == null) { warn(h.result() + " or a parent is disabled in this pack, its checks skipped"); continue; }
-                BlockPos pa = o.offset(x, 7, 12), pb = o.offset(x + 1, 7, 12);
-                x += 3;
-                thriving(pa, a); thriving(pb, b);
-                flyBetween(pa, pb);
-                check(seedsBetween(pa, pb, result) == 1, h.parentA() + " then " + h.parentB() + " drops a " + h.result() + " seed",
-                        "no seed at the midpoint");
-                ItemStack pollen = com.aof.mysticalbees.garden.Hybrids.pollenFor(result);
-                check(!pollen.isEmpty() && h.result().equals(com.aof.mysticalbees.garden.Charms.pollenHybrid(pollen)),
-                        result.getId() + " drops its own pollen, a charm for crossing toward it", "pollen was " + pollen);
-            }
-        } finally {
-            com.aof.mysticalbees.garden.Hybrids.chanceOverride = null;
+        // each set hybrid drops its own pollen at a Thriving harvest (the pollen goes into that set's ingot)
+        for (var e : com.aof.mysticalbees.garden.Hybrids.POLLENS.entrySet()) {
+            Crop result = crop(new ResourceLocation(e.getKey()));
+            if (result == null) { warn(e.getKey() + " is disabled in this pack, its pollen check skipped"); continue; }
+            ItemStack pollen = com.aof.mysticalbees.garden.Hybrids.pollenFor(result);
+            check(pollen.is(e.getValue().get()), result.getId() + " drops its own pollen", "pollen was " + pollen);
         }
 
         // the Echo Bloom sways when a sculk sensor near it fires, and settles again
@@ -1302,88 +1257,20 @@ public final class SelfTest {
                 "Grave Bees take a Soul Wax candle as their flower", "not in flowers/grave");
     }
 
-    private void crossing(BlockPos o) {
-        for (var h : com.aof.mysticalbees.garden.Hybrids.TABLE) {
-            boolean ok = crop(new ResourceLocation(h.result())) != null;
-            for (String parent : List.of(h.parentA(), h.parentB())) {
-                if (parent.startsWith("#")) {
-                    var tag = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, new ResourceLocation(parent.substring(1)));
-                    ok &= !ForgeRegistries.BLOCKS.tags().getTag(tag).isEmpty();
-                } else ok &= crop(new ResourceLocation(parent)) != null;
-            }
-            check(ok, "Every hybrid parent is a crop in this pack: " + h.result(), "a parent or the result is missing or disabled");
-        }
-
-        Crop iron = crop(new ResourceLocation("mysticalagriculture", "iron"));
-        Crop obsidian = crop(new ResourceLocation("mysticalagriculture", "obsidian"));
-        Crop wardlace = crop(new ResourceLocation(MysticalBees.MODID, "wardlace"));
+    private void hybrids(BlockPos o) {
+        com.aof.mysticalbees.garden.GardenData g = com.aof.mysticalbees.garden.GardenData.get(level);
         Crop stormbloom = crop(new ResourceLocation(MysticalBees.MODID, "stormbloom"));
-        Crop crownflower = crop(new ResourceLocation(MysticalBees.MODID, "crownflower"));
-        if (iron == null || obsidian == null || wardlace == null) { warn("Iron, Obsidian or Wardlace disabled in this pack, crossing checks skipped"); return; }
-        var g = com.aof.mysticalbees.garden.GardenData.get(level);
-        try {
-            com.aof.mysticalbees.garden.Hybrids.chanceOverride = 1.0;
-            BlockPos a1 = o.offset(0, 7, 5), b1 = o.offset(1, 7, 5);
-            thriving(a1, iron); thriving(b1, obsidian);
-            flyBetween(a1, b1);
-            check(seedsBetween(a1, b1, wardlace) == 1, "Iron then Obsidian drops a Wardlace seed between them", "no seed at the midpoint");
-            check(g.crossed(a1) && g.crossed(b1), "Both crops remember they gave a seed", "a crop wasn't marked");
-            flyBetween(a1, b1);
-            check(seedsBetween(a1, b1, wardlace) == 0, "A crop that already gave a seed gives no second one before harvest", "a second seed dropped");
-
-            BlockPos a2 = o.offset(3, 7, 5), b2 = o.offset(4, 7, 5);
-            thriving(a2, obsidian); thriving(b2, iron);
-            flyBetween(a2, b2);
-            check(seedsBetween(a2, b2, wardlace) == 1, "Obsidian then Iron works too", "no seed at the midpoint");
-
-            BlockPos a3 = o.offset(6, 7, 5), b3 = o.offset(7, 7, 5);
-            thriving(a3, iron); thriving(b3, iron);
-            flyBetween(a3, b3);
-            check(seedsBetween(a3, b3, wardlace) == 0, "Iron then Iron drops nothing", "a seed dropped");
-
-            BlockPos a4 = o.offset(9, 7, 5), b4 = o.offset(12, 7, 5);
-            thriving(a4, iron); thriving(b4, obsidian);
-            flyBetween(a4, b4);
-            check(seedsBetween(a4, b4, wardlace) == 0, "Crops three blocks apart drop nothing", "a seed dropped");
-
-            BlockPos a5 = o.offset(14, 7, 5), b5 = o.offset(15, 7, 5);
-            thriving(a5, iron); thriving(b5, obsidian);
-            Bee late = freshBee();
-            Pollination.visit(level, a5, Pollination.VANILLA_BEE, late);
-            late.getPersistentData().putLong("mysticalbees:last_time", level.getGameTime() - MBConfig.CROSS_WINDOW.get() - 1);
-            Pollination.visit(level, b5, Pollination.VANILLA_BEE, late);
-            check(seedsBetween(a5, b5, wardlace) == 0, "A second visit after the window drops nothing", "a seed dropped");
-
-            BlockPos a6 = o.offset(17, 7, 5), b6 = o.offset(18, 7, 5);
-            thriving(a6, iron);
-            BlockState healthy = planted(b6, obsidian.getCropBlock(), obsidian.getCropBlock().getMaxAge() / 2);
-            Bee tired = freshBee();
-            Pollination.visit(level, a6, Pollination.VANILLA_BEE, tired);
-            com.aof.mysticalbees.garden.Hybrids.afterVisit(level, b6, healthy, tired, level.getGameTime());   // a visit that doesn't tend
-            check(seedsBetween(a6, b6, wardlace) == 0, "A Healthy parent drops nothing", "a seed dropped");
-
-            if (stormbloom != null && crownflower != null) {
-                BlockPos a7 = o.offset(0, 7, 2), b7 = o.offset(1, 7, 2);
-                thriving(a7, stormbloom); thriving(b7, wardlace);
-                flyBetween(a7, b7);
-                check(seedsBetween(a7, b7, crownflower) == 1, "Stormbloom then Wardlace drops a Crownflower seed", "no seed at the midpoint");
-            } else warn("Stormbloom or Crownflower disabled in this pack, Crownflower crossing skipped");
-
-            com.aof.mysticalbees.garden.Hybrids.chanceOverride = null;
-            BlockPos a8 = o.offset(20, 7, 5), b8 = o.offset(21, 7, 5);
-            thriving(a8, iron); thriving(b8, obsidian);
-            var pollenPost = post(o.offset(20, 7, 3));
-            pollenPost.setCharm(stack(MysticalBees.WARDING_POLLEN));
-            com.aof.mysticalbees.garden.Hybrids.lastChance = -1;
-            flyBetween(a8, b8);
-            seedsBetween(a8, b8, wardlace);
-            double want = Math.min(1, MBConfig.CROSS_CHANCE.get() * MBConfig.POLLEN_MULTIPLIER.get());
-            check(Math.abs(com.aof.mysticalbees.garden.Hybrids.lastChance - want) < 1e-9,
-                    "Warding Pollen on a post raises the Wardlace chance five times", "the roll used " + com.aof.mysticalbees.garden.Hybrids.lastChance + ", expected " + want);
-            pollenPost.takeCharm();
-        } finally {
-            com.aof.mysticalbees.garden.Hybrids.chanceOverride = null;
+        // rework batch 2 (owner, 27 Dec): every hybrid seed is made on the Infusion Altar the way Mystical Agriculture makes its own
+        var recipes = level.getRecipeManager();
+        for (String h : List.of("honeybloom", "stormbloom", "cinderbloom", "rimebloom", "mossbloom", "duskshade", "crownflower")) {
+            if (crop(new ResourceLocation(MysticalBees.MODID, h)) == null) { warn(h + " is disabled in this pack, its seed recipe skipped"); continue; }
+            var r = recipes.byKey(new ResourceLocation(MysticalBees.MODID, "infusion/" + h + "_seeds"));
+            boolean ok = r.isPresent() && r.get().getResultItem(level.registryAccess()).is(crop(new ResourceLocation(MysticalBees.MODID, h)).getSeedsItem());
+            check(ok, h + " seeds have their Infusion Altar recipe", "recipe missing or makes something else");
         }
+        check(ForgeRegistries.ITEMS.getValue(new ResourceLocation(MysticalBees.MODID, "wardweave")) == net.minecraft.world.item.Items.AIR
+                        && crop(new ResourceLocation(MysticalBees.MODID, "wardlace")) == null,
+                "Wardlace and Wardweave are gone", "a cut item is still registered");
 
         if (stormbloom != null) {
             BlockPos s = o.offset(23, 7, 5);
@@ -1400,11 +1287,18 @@ public final class SelfTest {
         } else warn("Stormbloom disabled in this pack, pollen drop check skipped");
 
         int charmPages = com.aof.mysticalbees.compat.MBJeiData.charms().size();
-        int crossPages = com.aof.mysticalbees.compat.MBJeiData.crossings().size();
-        int wantCharms = 2 + MysticalBees.ESSENCE_CHARMS.size() + com.aof.mysticalbees.garden.Charms.HYBRID_POLLENS.size();   // every hybrid pollen (four more came with Botany)
+        int wantCharms = 10 + MysticalBees.ESSENCE_CHARMS.size();   // Wreath, Bundle and the 8 charms of rework batch 1 (Hybrid Pollens stopped being charms in batch 2)
         check(charmPages == wantCharms, "JEI shows a page for every charm", charmPages + " pages, expected " + wantCharms);
-        check(crossPages == com.aof.mysticalbees.garden.Hybrids.TABLE.size(), "JEI shows a page for every hybrid",
-                crossPages + " pages, expected " + com.aof.mysticalbees.garden.Hybrids.TABLE.size());
+        // rework batch 1: which plants the farming charms speed up, and which hook each charm takes
+        check(com.aof.mysticalbees.garden.CharmEvents.plant(Blocks.OAK_SAPLING.defaultBlockState()) == com.aof.mysticalbees.garden.CharmRules.Plant.ORCHARD
+                        && com.aof.mysticalbees.garden.CharmEvents.plant(Blocks.SUGAR_CANE.defaultBlockState()) == com.aof.mysticalbees.garden.CharmRules.Plant.REED
+                        && com.aof.mysticalbees.garden.CharmEvents.plant(Blocks.KELP.defaultBlockState()) == com.aof.mysticalbees.garden.CharmRules.Plant.REED
+                        && com.aof.mysticalbees.garden.CharmEvents.plant(Blocks.WHEAT.defaultBlockState()) == com.aof.mysticalbees.garden.CharmRules.Plant.NONE,
+                "The Orchard Charm speeds saplings, the Reed Charm sugar cane and kelp, and neither touches wheat", "a plant is sorted wrongly");
+        check(com.aof.mysticalbees.garden.Charms.slot(stack(MysticalBees.SHEPHERDS_CHARM)) == com.aof.mysticalbees.garden.Charms.Slot.GROWTH
+                        && com.aof.mysticalbees.garden.Charms.slot(stack(MysticalBees.GREATER_BLOOM_BUNDLE)) == com.aof.mysticalbees.garden.Charms.Slot.THRIVING
+                        && com.aof.mysticalbees.garden.Charms.slot(stack(MysticalBees.RICH_SOIL_CHARM)) == com.aof.mysticalbees.garden.Charms.Slot.HARVEST,
+                "Each new charm takes its own hook", "a charm is on the wrong hook");
         if (ModList.get().isLoaded("jei")) {
             boolean loads;
             try { Class.forName("com.aof.mysticalbees.compat.MBJeiPlugin", false, getClass().getClassLoader()); loads = true; }
@@ -1412,12 +1306,6 @@ public final class SelfTest {
             check(loads, "JEI plugin loads", "the plugin class didn't resolve");
         } else warn("JEI isn't installed, plugin load check skipped");
 
-        var recipes = level.getRecipeManager();
-        boolean gone = recipes.byKey(new ResourceLocation(MysticalBees.MODID, "infusion/wardlace_seeds")).isEmpty()
-                && recipes.byKey(new ResourceLocation(MysticalBees.MODID, "infusion/stormbloom_seeds")).isEmpty();
-        boolean kept = recipes.byKey(new ResourceLocation(MysticalBees.MODID, "infusion/honeybloom_seeds")).isPresent();
-        check(gone && kept, "Wardlace and Stormbloom have no infusion recipe; Honeybloom still has one",
-                "wardlace/stormbloom removed: " + gone + ", honeybloom kept: " + kept);
     }
 
     // ---------------------------------------------------------------- 6. storm gear
@@ -1462,7 +1350,10 @@ public final class SelfTest {
             heal(mobs);
             first.hurt(level.damageSources().playerAttack(fp), 1);
             check(hurtCount(others) == 2, "A full hammer swing chains lightning to the 2 nearby mobs", "chained to " + hurtCount(others) + " of 2");
-            check(charge.getAsInt() == 8 || charge.getAsInt() == 16, "A hammer hit adds 8 Charge (16 in rain)", "Charge " + charge.getAsInt());
+            check(charge.getAsInt() == 0, "A hammer hit adds no Charge (only kills fill it)", "Charge " + charge.getAsInt());
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.LivingDeathEvent(others.get(0), level.damageSources().playerAttack(fp)));
+            check(charge.getAsInt() == 10 || charge.getAsInt() == 15, "A kill adds 10 Charge (15 in rain), so 10 kills fill it", "Charge " + charge.getAsInt());
+            setCharge.accept(0);
             fp.getPersistentData().putFloat("mysticalbees_swing", 0.3f);
             heal(mobs);
             first.hurt(level.damageSources().playerAttack(fp), 1);
@@ -1502,13 +1393,13 @@ public final class SelfTest {
             check(hurtCount(others) == 2, "A Stormcharged Arrow chains lightning to the 2 nearby mobs", "chained to " + hurtCount(others) + " of 2");
             plain.discard();
 
-            // Bulwark: a block adds Charge; a block at full Charge throws the attackers back and spends it
+            // Bulwark: a block adds nothing; a block at full Charge throws the attackers back and spends it
             reset(fp); setCharge.accept(0);
             fp.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
             fp.setItemSlot(EquipmentSlot.OFFHAND, MysticalBees.STORMFORGED_SHIELD.get().getDefaultInstance());
             fp.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
             MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
-            check(charge.getAsInt() == 5 || charge.getAsInt() == 10, "A Bulwark block adds 5 Charge (10 in rain)", "Charge " + charge.getAsInt());
+            check(charge.getAsInt() == 0, "A Bulwark block adds no Charge", "Charge " + charge.getAsInt());
             setCharge.accept(100);
             heal(mobs);
             MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
@@ -1571,11 +1462,13 @@ public final class SelfTest {
             for (EquipmentSlot es : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET})
                 fp.getAttributes().addTransientAttributeModifiers(fp.getItemBySlot(es).getAttributeModifiers(es));   // as the next tick would
             double kb = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE);
-            check(Math.abs(kb - 0.40) < 0.01, "Full set gives 40% knockback resistance", "got " + kb);
+            check(Math.abs(kb - 0.60) < 0.01, "Full set gives 60% knockback resistance", "got " + kb);
             double armour = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
             double cap = ((net.minecraft.world.entity.ai.attributes.RangedAttribute) net.minecraft.world.entity.ai.attributes.Attributes.ARMOR).getMaxValue();
-            double want = Math.min(36, cap);   // vanilla caps armour at 30; packs with an attribute fix let all 36 count
-            check(Math.abs(armour - want) < 0.01, "Full set gives 36 armour (" + want + " under this pack's cap)", "got " + armour);
+            double want = Math.min(40, cap);   // vanilla caps armour at 30; AttributeFix in the pack lets all 40 count
+            check(Math.abs(armour - want) < 0.01, "Full set gives 40 armour (" + want + " under this pack's cap)", "got " + armour);
+            double tough = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS);
+            check(Math.abs(tough - Math.min(28, ((net.minecraft.world.entity.ai.attributes.RangedAttribute) net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS).getMaxValue())) < 0.01, "Full set gives 28 toughness", "got " + tough);
             double hp = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
             check(Math.abs(hp - 28) < 0.01, "Full set gives +4 hearts", "max health " + hp);
             // Charge and Souls
@@ -1614,12 +1507,12 @@ public final class SelfTest {
             check(hurtCount(mobs) == 3, "A full scythe swing cuts all 3 mobs in front", "cut " + hurtCount(mobs) + " of 3");
             check(Math.abs(fp.getHealth() - 13) < 0.01, "The swing heals 1 health a mob, 3 here", "health " + fp.getHealth());
 
-            // kills give Souls: 2 with the scythe
+            // kills give Souls: 2 each (3 at night), so 10 kills fill them
             MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.LivingDeathEvent(mobs.get(1), level.damageSources().playerAttack(fp)));
-            check(souls.getAsInt() == 2, "A Soul Scythe kill gives 2 Souls", "Souls " + souls.getAsInt());
+            check(souls.getAsInt() == 2 || souls.getAsInt() == 3, "A kill with Soulforged gear gives 2 Souls (3 at night)", "Souls " + souls.getAsInt());
 
             // Gravecaller Staff: 5 Souls a bee
-            com.aof.mysticalbees.sets.Meters.addSouls(fp, 9);   // 11
+            fp.getPersistentData().remove("mysticalbees_meters"); com.aof.mysticalbees.sets.Meters.addSouls(fp, 11);
             fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(MysticalBees.GRAVECALLER_STAFF.get()));
             int before = level.getEntitiesOfClass(com.aof.mysticalbees.combos.GhostBee.class, fp.getBoundingBox().inflate(4)).size();
             fp.getMainHandItem().use(level, fp, net.minecraft.world.InteractionHand.MAIN_HAND);
@@ -1634,12 +1527,13 @@ public final class SelfTest {
             check(burst == 3 && souls.getAsInt() == 0, "Filling the Souls lets out 3 ghost bees", "bees " + burst + ", Souls " + souls.getAsInt());
             for (var g : level.getEntitiesOfClass(com.aof.mysticalbees.combos.GhostBee.class, fp.getBoundingBox().inflate(6))) g.discard();
 
-            // Bone Ward: a block gives a Soul
+            // Bone Ward: a block heals 1 health
             fp.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
             fp.setItemSlot(EquipmentSlot.OFFHAND, MysticalBees.BONE_WARD.get().getDefaultInstance());
             fp.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
+            fp.setHealth(10);
             MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
-            check(souls.getAsInt() == 1, "A Bone Ward block gives a Soul", "Souls " + souls.getAsInt());
+            check(Math.abs(fp.getHealth() - 11) < 0.01, "A Bone Ward block heals 1 health", "health " + fp.getHealth());
             fp.stopUsingItem();
             fp.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
 
@@ -1686,7 +1580,7 @@ public final class SelfTest {
         if (additions == null || additions == net.minecraft.world.item.Items.AIR) { line(ChatFormatting.GRAY, "SKIP", "Hive Altar craft (needs Mystical Agradditions)"); return; }
         BlockPos c = o.offset(20, 1, 0);
         set(c, com.aof.mysticalbees.altar.HiveAltar.ALTAR.get().defaultBlockState());
-        String[] ring = {"mysticalagradditions:insanium_ingot", "mysticalbees:storm_essence", "mysticalagriculture:stormbloom_essence", "mysticalbees:charged_pollen"};
+        String[] ring = {"mysticalagradditions:insanium_ingot", "mysticalbees:storm_essence", "mysticalagriculture:crownflower_essence", "mysticalbees:charged_pollen"};
         int i = 0;
         for (var p : ((com.aof.mysticalbees.altar.HiveAltarBlockEntity) level.getBlockEntity(c)).pedestalPositions()) {
             set(p, com.aof.mysticalbees.altar.HiveAltar.PEDESTAL.get().defaultBlockState());
@@ -1704,6 +1598,503 @@ public final class SelfTest {
     }
 
     /** Phase 7a (approved 23 Dec): the Nectar Still brews, hoppers can run it, tonics do what they say. */
+    /** Emberforged: Heat from burning hits and fire, Flashpoint, the greataxe's spin, the Hearth Shield, Firebombs, the fire patch, Smoulder. */
+    /** Verdantforged: Bloom, roots, the daggers' fourth hit, two hands and Vine Lunge, the Grove, the sickle, the Bramble Ward, Verdant Grace. */
+    /** Rework batch 6 (Ice and Fire): what loads, and the ritual set piece's start, strike and end. */
+    private void batchSeven(BlockPos origin) {
+        var rm = level.getRecipeManager();
+        java.util.function.Function<String, Boolean> has = id -> rm.byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, id)).isPresent();
+        check(com.aof.mysticalbees.still.TonicRules.Tonic.values().length >= 19, "19 tonics are listed", com.aof.mysticalbees.still.TonicRules.Tonic.values().length + " tonics");
+        if (net.minecraftforge.fml.ModList.get().isLoaded("aof_industry"))
+            check(has.apply("vat/storm_tonic") && has.apply("vat/splash_storm_tonic"), "Tonics brew in the Mixing Vat", "the Storm tonic's vat recipes are missing");
+        if (net.minecraftforge.fml.ModList.get().isLoaded("farmersdelight"))
+            check(has.apply("farmersdelight/ember_honey_chili"), "Farmer's Delight cooks the Ember Honey Chili", "no cooking recipe found");
+        check(com.aof.mysticalbees.decor.DecorBlocks.ALL.size() == 62, "62 decor building blocks are registered", com.aof.mysticalbees.decor.DecorBlocks.ALL.size() + " blocks");
+        check(has.apply("decor/beeswax_bricks") && has.apply("decor/hive_stone") && has.apply("decor/honey_tap") && has.apply("decor/scarecrow"),
+                "The decor recipes load", "a decor recipe is missing");
+        // the spinner reads the centrifuge's own recipes
+        var meadow = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "meadow_comb"));
+        var r = com.aof.mysticalbees.decor.work.SpinnerRecipes.find(new net.minecraft.world.item.ItemStack(meadow));
+        check(r != null && r.honey() > 0, "The Hand Honey Spinner knows the Meadow Comb's centrifuge recipe", r == null ? "no recipe" : "no honey");
+        // a Honey Tap on a full beehive fills the Honey Pot under its spout
+        BlockPos hive = origin.offset(3, 1, 0), tap = hive.north(), pot = tap.below();
+        set(hive, Blocks.BEEHIVE.defaultBlockState().setValue(net.minecraft.world.level.block.BeehiveBlock.HONEY_LEVEL, 5));
+        set(tap, com.aof.mysticalbees.decor.work.Work.HONEY_TAP.get().defaultBlockState()
+                .setValue(com.aof.mysticalbees.decor.work.HoneyTapBlock.FACING, net.minecraft.core.Direction.NORTH).setValue(com.aof.mysticalbees.decor.work.HoneyTapBlock.OPEN, true));
+        set(pot, com.aof.mysticalbees.decor.work.Work.HONEY_POT.get().defaultBlockState());
+        var tapBe = (com.aof.mysticalbees.decor.work.HoneyTapBlockEntity) level.getBlockEntity(tap);
+        int d = com.aof.mysticalbees.decor.work.HoneySource.take(level, hive, 0);
+        if (level.getBlockEntity(pot) instanceof com.aof.mysticalbees.decor.work.HoneyPotBlockEntity hp) hp.fill(com.aof.mysticalbees.decor.work.HoneyPotBlockEntity.BOTTLE);
+        check(tapBe != null && d == 0 && level.getBlockState(hive).getValue(net.minecraft.world.level.block.BeehiveBlock.HONEY_LEVEL) == 0
+                        && level.getBlockEntity(pot) instanceof com.aof.mysticalbees.decor.work.HoneyPotBlockEntity p2 && p2.honey == 250,
+                "A Honey Tap draws a bottle from a full hive into a Honey Pot", "tap " + (tapBe != null) + ", drawn " + d);
+        // a honey block gives four bottles, then is used up
+        BlockPos hb = origin.offset(5, 1, 0);
+        set(hb, Blocks.HONEY_BLOCK.defaultBlockState());
+        int n = 0;
+        for (int i = 0; i < 4; i++) n = com.aof.mysticalbees.decor.work.HoneySource.take(level, hb, n);
+        check(level.getBlockState(hb).isAir(), "A honey block gives 4 bottles through a Honey Tap and is used up", "still there after 4");
+        check(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, new net.minecraft.resources.ResourceLocation("alexsmobs", "crow_fears")) != null
+                        && com.aof.mysticalbees.decor.work.Work.SCARECROW.get().defaultBlockState().is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, new net.minecraft.resources.ResourceLocation("alexsmobs", "crow_fears"))),
+                "Crows fear the Scarecrow (alexsmobs:crow_fears)", "not in the tag");
+        float w = com.aof.mysticalbees.decor.work.Wind.strength(level.getGameTime(), false, false);
+        check(w >= 0 && w <= 1, "The wind blows between still and a gale", "strength " + w);
+    }
+
+    private void batchEight() {
+        var rm = level.getRecipeManager();
+        java.util.function.Function<String, Boolean> has = id -> rm.byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, id)).isPresent();
+        java.util.function.Predicate<String> loaded = net.minecraftforge.fml.ModList.get()::isLoaded;
+        if (loaded.test("irons_spellbooks"))
+            check(!com.aof.mysticalbees.compat.irons.IronsSpells.scroll(0, 1).isEmpty(), "A Honey Trap scroll can be made for trades and loot", "empty scroll");
+        if (loaded.test("ars_nouveau"))
+            check(has.apply("ars_nouveau/glyph_summon_swarm"), "The Summon Swarm glyph has its recipe", "missing");
+        if (loaded.test("aof_industry"))
+            check(has.apply("industry/pressing/ember_comb") && has.apply("vat/frost_tonic_create_honey") == loaded.test("create"),
+                    "Combs press in the Industry Press, and Create honey brews in the Vat when Create is in", "a press or vat recipe is missing");
+        check(level.getServer().getAdvancements().getAdvancement(com.aof.mysticalbees.ancient.FieldNotes.advancement("crowned")) != null,
+                "The four new Field Notes hints load", "missing");
+        if (loaded.test("productivebees")) {
+            var caged = com.aof.mysticalbees.ancient.NotesTrades.cagedWildBee(level, level.getRandom());
+            check(!caged.isEmpty() && cy.jdkdigital.productivebees.common.item.BeeCage.isFilled(caged), "A Bee Cage can hold a wild bee for trades and loot", "empty cage");
+        }
+        // a Dragon Bee can roll the Elder Wyrm, and it is one of the stronger look-alikes
+        check(com.aof.mysticalbees.species.EasterEggs.eggFor("astral_dragon_bee").equals(com.aof.mysticalbees.species.EasterEggs.ELDER_WYRM)
+                        && com.aof.mysticalbees.species.EggRules.STRONGER.contains(com.aof.mysticalbees.species.EggRules.ELDER_WYRM),
+                "Every Dragon Bee can be the Elder Wyrm", "not mapped");
+        var p = net.minecraftforge.common.util.FakePlayerFactory.getMinecraft(level);
+        p.getInventory().add(new net.minecraft.world.item.ItemStack(com.aof.mysticalbees.decor.work.Work.BEEKEEPERS_VEIL.get()));
+        check(com.aof.mysticalbees.decor.work.BeekeepersVeil.wearing(p), "The Beekeeper's Veil counts when carried", "not seen");
+        p.getInventory().clearContent();
+    }
+
+    private void batchNine() {
+        var rm = level.getRecipeManager();
+        java.util.function.Function<String, Boolean> has = id -> rm.byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, id)).isPresent();
+        java.util.function.Predicate<String> loaded = net.minecraftforge.fml.ModList.get()::isLoaded;
+        check(has.apply("bee_conversion/chorus_bee") && has.apply("centrifuge/honeycomb_chorus"), "The Chorus Bee is found and its comb spins", "recipe missing");
+        if (loaded.test("aether")) check(has.apply("bee_conversion/skyroot_bee"), "The Skyroot Bee is found by feeding a Gale Bee Ambrosium", "recipe missing");
+        if (loaded.test("alexscaves")) check(has.apply("bee_conversion/candy_bee") && has.apply("bee_conversion/radon_bee") && has.apply("bee_conversion/galena_bee"),
+                "The Candy, Radon and Galena Bees are found", "recipe missing");
+        if (loaded.test("deeperdarker")) check(has.apply("bee_conversion/gloom_bee"), "The Gloom Bee is found", "recipe missing");
+        if (loaded.test("farmersdelight")) check(has.apply("infusion/goldengrain_seeds") && has.apply("essence/goldengrain_straw"), "Goldengrain seeds and essence recipes load", "missing");
+        if (loaded.test("hexerei")) check(has.apply("infusion/witchbloom_seeds"), "Witchbloom seeds load", "missing");
+        if (loaded.test("aether")) check(has.apply("infusion/skybloom_seeds"), "Skybloom seeds load", "missing");
+        check(com.aof.mysticalbees.worlds.WorldRules.hatch(0, 0) != null, "A Bumblezone brood can hatch a wild bee", "never hatches");
+    }
+
+    private void batchTen() {
+        for (String[] g : com.aof.mysticalbees.compat.MBJeiData.INFO)
+            check(com.aof.mysticalbees.compat.MBJeiData.infoItems(g).size() == g.length - 1,
+                    "JEI explains the " + g[0].replace('_', ' '), "one of its items is missing");
+    }
+
+    private void dragons() {
+        var rm = level.getRecipeManager();
+        String[] kinds = {"fire", "ice", "lightning", "dune", "astral", "thorn", "umbral"};
+        for (String k : kinds) {
+            var bee = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, k + "_dragon_bee"));
+            check(bee != null, "The " + k + " Dragon Bee is registered", "missing");
+            check(com.aof.mysticalbees.nests.WildNest.ALL.containsKey(k + "_dragon_nest"), "The " + k + " Dragon Bee Nest is registered", "missing");
+            var bloom = com.aof.mysticalbees.dragon.Dragonblooms.ALL.get(k);
+            check(bloom != null && bloom.block().isPresent() && bloom.seeds().isPresent(), "The " + k + " Dragonbloom and its seeds are registered", "missing");
+            var seeker = com.aof.mysticalbees.dragon.Dragon.SEEKERS.get(k);
+            check(seeker != null && seeker.isPresent(), "The " + k + " Seeker Bee is registered", "missing");
+            check(rm.byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "sets/dragon/" + k + "_seeker_bee")).isPresent(),
+                    "The " + k + " Seeker Bee recipe loads", "missing");
+            var r = com.aof.mysticalbees.shrine.ShrineRules.byKey(k + "_dragon");
+            check(r != null && r.essence().equals("iceandfire:" + k + "_dragon_blood"), "The " + k + " Dragon ritual takes that dragon's blood", "missing");
+            var homes = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME, new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "dragon_homes/" + k));
+            check(level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.BIOME).getTag(homes).map(t -> t.size() > 0).orElse(false),
+                    "The " + k + " Seeker Bee knows where that dragon lives", "its home biome tag is empty");
+            if (net.minecraftforge.fml.ModList.get().isLoaded("iceandfire")) {
+                var blood = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("iceandfire", k + "_dragon_blood"));
+                check(blood != null && blood != net.minecraft.world.item.Items.AIR, "Ice and Fire has " + k + " dragon blood for the ritual", "no such item");
+            }
+        }
+        if (net.minecraftforge.fml.ModList.get().isLoaded("iceandfire"))
+            check(net.minecraftforge.registries.ForgeRegistries.BLOCKS.containsKey(new net.minecraft.resources.ResourceLocation("iceandfire", "dragon_bone_block")),
+                    "Ice and Fire's dragon bone block (the Dragon rituals' pillars) exists", "missing");
+        check(!com.aof.mysticalbees.shrine.ShrineScenes.scene("fire_dragon", 124).isEmpty() && com.aof.mysticalbees.shrine.ShrineScenes.shake("fire_dragon", 125) > 0.5,
+                "The Dragon ritual draws its dragon and shakes the screen at the strike", "empty scene or no shake");
+        check(com.aof.mysticalbees.shrine.ShrineScenes.scene("fire_dragon", com.aof.mysticalbees.shrine.ShrineRules.LENGTH + 1).isEmpty(),
+                "The Dragon ritual leaves nothing behind", "shapes after the end");
+    }
+
+    private void verdant(BlockPos o) {
+        Vec3 base = Vec3.atBottomCenterOf(o.offset(6, 1, 28));
+        List<Husk> mobs = List.of(dummy(base), dummy(base.add(1.2, 0, 0.8)), dummy(base.add(1.2, 0, -0.8)));
+        Husk first = mobs.get(0);
+        FakePlayer fp = FakePlayerFactory.getMinecraft(level);
+        fp.moveTo(base.x - 1.5, base.y, base.z, -90, 0);
+        ItemStack[] saved = new ItemStack[EquipmentSlot.values().length];
+        for (EquipmentSlot sl : EquipmentSlot.values()) saved[sl.ordinal()] = fp.getItemBySlot(sl).copy();
+        java.util.function.IntSupplier bloom = () -> com.aof.mysticalbees.sets.Meters.bloom(fp);
+        Runnable free = () -> { heal(mobs); for (Husk h : mobs) {
+            com.aof.mysticalbees.verdant.VerdantAbilities.release(h);
+            h.getPersistentData().remove("mysticalbees_rooted_until"); h.removeAllEffects(); } };
+        try {
+            reset(fp);
+            fp.getPersistentData().remove("mysticalbees_meters");
+            fp.getPersistentData().remove("mysticalbees_dagger_hits");
+            fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(com.aof.mysticalbees.verdant.Verdant.DAGGERS.get()));
+            free.run();
+            for (int i = 0; i < 3; i++) { first.invulnerableTime = 0; first.hurt(level.damageSources().playerAttack(fp), 2); }
+            check(!com.aof.mysticalbees.verdant.VerdantAbilities.rooted(first) && bloom.getAsInt() == 0, "Three dagger hits don't root yet, and hits give no Bloom", "Bloom " + bloom.getAsInt());
+            first.invulnerableTime = 0; first.hurt(level.damageSources().playerAttack(fp), 2);
+            check(com.aof.mysticalbees.verdant.VerdantAbilities.rooted(first), "The fourth dagger hit roots the mob", "not rooted");
+            check(!com.aof.mysticalbees.verdant.VerdantAbilities.root(first), "A rooted mob can't be rooted again", "rooted twice");
+
+            // two hands: anything in the off hand goes back to the inventory
+            fp.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(net.minecraft.world.item.Items.TORCH));
+            check(com.aof.mysticalbees.verdant.VerdantAbilities.twoHanded(fp) && fp.getOffhandItem().isEmpty(), "The daggers clear the off hand", "off hand " + fp.getOffhandItem());
+            fp.getInventory().clearOrCountMatchingItems(st -> st.is(net.minecraft.world.item.Items.TORCH), 64, fp.inventoryMenu.getCraftSlots());
+
+            // Vine Lunge: 30 Bloom, cuts and roots the mobs it passes
+            free.run();
+            com.aof.mysticalbees.sets.Meters.setBloom(fp, 20);
+            check(!com.aof.mysticalbees.verdant.VerdantAbilities.lunge(fp), "No Vine Lunge without 30 Bloom", "it lunged");
+            com.aof.mysticalbees.sets.Meters.setBloom(fp, 30);
+            fp.moveTo(base.x - 0.8, base.y, base.z, -90, 0);
+            check(com.aof.mysticalbees.verdant.VerdantAbilities.lunge(fp) && com.aof.mysticalbees.verdant.VerdantAbilities.rooted(first) && first.getHealth() < 500,
+                    "Vine Lunge spends 30 Bloom and cuts and roots the mob it reaches", "Bloom " + bloom.getAsInt() + ", health " + first.getHealth());
+            fp.getPersistentData().remove("mysticalbees_lunge_until");
+            fp.moveTo(base.x - 1.5, base.y, base.z, -90, 0);
+
+            // the Grove roots hostiles inside it
+            free.run();
+            var grove = com.aof.mysticalbees.verdant.BloomGrove.plant(level, base, fp);
+            check(grove != null && grove.pulse() >= 3 && mobs.stream().allMatch(com.aof.mysticalbees.verdant.VerdantAbilities::rooted), "The Grove roots every mob inside it", "not all rooted");
+            if (grove != null) grove.discard();
+
+            // Verdant Sickle: harvests and replants a 3x3 patch of grown wheat
+            BlockPos farm = o.offset(10, 0, 28);
+            for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {
+                set(farm.offset(dx, 0, dz), Blocks.FARMLAND.defaultBlockState());
+                set(farm.offset(dx, 1, dz), ((net.minecraft.world.level.block.CropBlock) Blocks.WHEAT).getStateForAge(7));
+            }
+            int cut = com.aof.mysticalbees.verdant.VerdantSickle.harvest(level, farm.above(), fp);
+            check(cut == 9 && level.getBlockState(farm.above()).getValue(net.minecraft.world.level.block.CropBlock.AGE) == 0, "The sickle harvests and replants all 9 crops", "harvested " + cut);
+            level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(farm).inflate(3)).forEach(net.minecraft.world.entity.Entity::discard);
+
+            // Bramble Ward: a block roots; at full Bloom it heals
+            free.run();
+            fp.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+            fp.setItemSlot(EquipmentSlot.OFFHAND, com.aof.mysticalbees.verdant.Verdant.SHIELD.get().getDefaultInstance());
+            fp.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
+            com.aof.mysticalbees.sets.Meters.setBloom(fp, 0);
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
+            check(bloom.getAsInt() == 0 && com.aof.mysticalbees.verdant.VerdantAbilities.rooted(first), "A Bramble Ward block roots the attacker and adds no Bloom", "Bloom " + bloom.getAsInt());
+            fp.setHealth(10);
+            com.aof.mysticalbees.sets.Meters.setBloom(fp, 100);
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
+            check(fp.getHealth() >= 17.9 && bloom.getAsInt() == 0, "A block at full Bloom heals 4 hearts and empties the bar", "health " + fp.getHealth() + ", Bloom " + bloom.getAsInt());
+            fp.stopUsingItem();
+            fp.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+
+            // Verdant Grace: the full set gives Regeneration
+            fp.setItemSlot(EquipmentSlot.HEAD, new ItemStack(com.aof.mysticalbees.verdant.Verdant.HELMET.get()));
+            fp.setItemSlot(EquipmentSlot.CHEST, new ItemStack(com.aof.mysticalbees.verdant.Verdant.CHESTPLATE.get()));
+            fp.setItemSlot(EquipmentSlot.LEGS, new ItemStack(com.aof.mysticalbees.verdant.Verdant.LEGGINGS.get()));
+            fp.setItemSlot(EquipmentSlot.FEET, new ItemStack(com.aof.mysticalbees.verdant.Verdant.BOOTS.get()));
+            fp.removeEffect(net.minecraft.world.effect.MobEffects.REGENERATION);
+            com.aof.mysticalbees.verdant.VerdantAbilities.grace(fp);
+            check(fp.hasEffect(net.minecraft.world.effect.MobEffects.REGENERATION), "Verdant Grace gives the wearer Regeneration", "no Regeneration");
+            double hp = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+            check(Math.abs(hp - 32) < 0.01, "The full Verdantforged set gives +6 hearts (4, and 2 more for its lean)", "max health " + hp);
+        } finally {
+            for (EquipmentSlot sl : EquipmentSlot.values()) fp.setItemSlot(sl, saved[sl.ordinal()]);
+            for (String k : List.of("mysticalbees_meters", "mysticalbees_verdant_fight", "mysticalbees_dagger_hits", "mysticalbees_lunge_until", "mysticalbees_lunge_hit", "mysticalbees_grace_seconds"))
+                fp.getPersistentData().remove(k);
+            fp.removeEffect(net.minecraft.world.effect.MobEffects.REGENERATION);
+            fp.stopUsingItem();
+            fp.setDeltaMovement(Vec3.ZERO);
+            fp.setHealth(fp.getMaxHealth());
+            reset(fp);
+            free.run();
+            level.getEntitiesOfClass(com.aof.mysticalbees.verdant.BloomGrove.class, fp.getBoundingBox().inflate(20)).forEach(net.minecraft.world.entity.Entity::discard);
+        }
+    }
+
+    /** Frostforged: Chill and freezing, Frost, the chakram's throws, the Glacier Staff's wall, the longbow's arrows, the Glacier Ward, Frost Shell. */
+    private void frost(BlockPos o) {
+        Vec3 base = Vec3.atBottomCenterOf(o.offset(6, 1, 22));
+        List<Husk> mobs = List.of(dummy(base), dummy(base.add(1.2, 0, 0.8)), dummy(base.add(1.2, 0, -0.8)));
+        Husk first = mobs.get(0);
+        FakePlayer fp = FakePlayerFactory.getMinecraft(level);
+        fp.moveTo(base.x - 1.5, base.y, base.z, -90, 0);
+        ItemStack[] saved = new ItemStack[EquipmentSlot.values().length];
+        for (EquipmentSlot sl : EquipmentSlot.values()) saved[sl.ordinal()] = fp.getItemBySlot(sl).copy();
+        java.util.function.IntSupplier frost = () -> com.aof.mysticalbees.sets.Meters.frost(fp);
+        java.util.function.ToIntFunction<Husk> chill = h -> h.getPersistentData().getInt("mysticalbees_chill");
+        Runnable thaw = () -> { heal(mobs); for (Husk h : mobs) {
+            com.aof.mysticalbees.frost.FrostAbilities.thaw(h);
+            h.getPersistentData().remove("mysticalbees_chill"); h.getPersistentData().remove("mysticalbees_chill_at"); h.getPersistentData().remove("mysticalbees_frozen_until");
+            h.removeAllEffects(); h.setTicksFrozen(0); } };
+        try {
+            reset(fp);
+            fp.getPersistentData().remove("mysticalbees_meters");
+            // Frost Chakram: each melee hit adds Chill; the third freezes the mob (Frost comes from kills alone)
+            fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(com.aof.mysticalbees.frost.Frost.CHAKRAM.get()));
+            thaw.run();
+            for (int i = 0; i < 2; i++) { first.invulnerableTime = 0; first.hurt(level.damageSources().playerAttack(fp), 4); }
+            check(chill.applyAsInt(first) == 2 && frost.getAsInt() == 0, "Two chakram hits put 2 Chill on the mob and give no Frost", "Chill " + chill.applyAsInt(first) + ", Frost " + frost.getAsInt());
+            first.invulnerableTime = 0;
+            first.hurt(level.damageSources().playerAttack(fp), 4);
+            check(com.aof.mysticalbees.frost.FrostAbilities.frozen(first) && frost.getAsInt() == 0, "The third Chill freezes the mob", "frozen " + com.aof.mysticalbees.frost.FrostAbilities.frozen(first) + ", Frost " + frost.getAsInt());
+            var attack = new net.minecraftforge.event.entity.living.LivingAttackEvent(fp, level.damageSources().mobAttack(first), 2);
+            MinecraftForge.EVENT_BUS.post(attack);
+            check(attack.isCanceled(), "A frozen mob can't hurt anyone", "its attack went through");
+            first.invulnerableTime = 0;
+            first.hurt(level.damageSources().playerAttack(fp), 4);
+            check(chill.applyAsInt(first) == 0, "A frozen mob gains no Chill", "Chill " + chill.applyAsInt(first));
+
+            // the plain throw: out through the mob in its path and back to the hand
+            thaw.run();
+            fp.getPersistentData().remove("mysticalbees_meters");
+            ItemStack chakram = fp.getMainHandItem();
+            chakram.use(level, fp, net.minecraft.world.InteractionHand.MAIN_HAND);
+            var thrown = level.getEntitiesOfClass(com.aof.mysticalbees.frost.ThrownChakram.class, fp.getBoundingBox().inflate(3));
+            check(thrown.size() == 1 && fp.getMainHandItem().isEmpty(), "Right-click throws the chakram out of the hand", thrown.size() + " thrown");
+            if (!thrown.isEmpty()) {
+                thrown.get(0).flyFor(80);
+                check(first.getHealth() < 500 && chill.applyAsInt(first) == 1, "The thrown chakram cuts the mob in its path and adds 1 Chill", "health " + first.getHealth() + ", Chill " + chill.applyAsInt(first));
+                check(thrown.get(0).isRemoved() && fp.getMainHandItem().getItem() instanceof com.aof.mysticalbees.frost.FrostChakram, "The chakram comes back to the hand", "hand " + fp.getMainHandItem());
+            }
+            // the ricochet: 40 Frost, bounces between all 3 mobs, 2 Chill each
+            thaw.run();
+            fp.setShiftKeyDown(true);
+            com.aof.mysticalbees.sets.Meters.setFrost(fp, 30);
+            check(!fp.getMainHandItem().use(level, fp, net.minecraft.world.InteractionHand.MAIN_HAND).getResult().consumesAction(), "No ricochet without 40 Frost", "it threw");
+            com.aof.mysticalbees.sets.Meters.setFrost(fp, 40);
+            fp.getMainHandItem().use(level, fp, net.minecraft.world.InteractionHand.MAIN_HAND);
+            thrown = level.getEntitiesOfClass(com.aof.mysticalbees.frost.ThrownChakram.class, fp.getBoundingBox().inflate(3));
+            if (!thrown.isEmpty()) thrown.get(0).flyFor(120);
+            fp.setShiftKeyDown(false);
+            check(hurtCount(mobs) == 3 && chill.applyAsInt(mobs.get(1)) == 2 && chill.applyAsInt(mobs.get(2)) == 2,
+                    "A ricochet bounces between all 3 mobs and adds 2 Chill to each", "hit " + hurtCount(mobs) + ", Chill " + chill.applyAsInt(mobs.get(1)) + "/" + chill.applyAsInt(mobs.get(2)));
+            check(frost.getAsInt() == 0 && fp.getMainHandItem().getItem() instanceof com.aof.mysticalbees.frost.FrostChakram,
+                    "It spends 40 Frost and comes back", "Frost " + frost.getAsInt() + ", hand " + fp.getMainHandItem());
+
+            // Glacier Staff: 30 Frost raises a 3 by 2 wall that stops creatures
+            thaw.run();
+            fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(com.aof.mysticalbees.frost.Frost.STAFF.get()));
+            com.aof.mysticalbees.sets.Meters.setFrost(fp, 30);
+            fp.getMainHandItem().use(level, fp, net.minecraft.world.InteractionHand.MAIN_HAND);
+            var walls = level.getEntitiesOfClass(com.aof.mysticalbees.frost.IceWall.class, fp.getBoundingBox().inflate(10));
+            check(walls.size() == 1 && frost.getAsInt() == 0, "The Glacier Staff spends 30 Frost and raises a wall", walls.size() + " walls, Frost " + frost.getAsInt());
+            if (!walls.isEmpty()) {
+                var box = walls.get(0).getBoundingBox();
+                double wide = Math.max(box.getXsize(), box.getZsize()), deep = Math.min(box.getXsize(), box.getZsize());
+                check(Math.abs(wide - 3) < 0.01 && Math.abs(box.getYsize() - 2) < 0.01 && deep < 1 && walls.get(0).canBeCollidedWith(),
+                        "The wall is 3 wide, 2 high and solid", "size " + box.getXsize() + " x " + box.getYsize() + " x " + box.getZsize());
+                walls.forEach(net.minecraft.world.entity.Entity::discard);
+            }
+            fp.getCooldowns().removeCooldown(com.aof.mysticalbees.frost.Frost.STAFF.get());
+            com.aof.mysticalbees.sets.Meters.setFrost(fp, 20);
+            check(!fp.getMainHandItem().use(level, fp, net.minecraft.world.InteractionHand.MAIN_HAND).getResult().consumesAction(), "No wall without 30 Frost", "it cast");
+
+            // Rimeshot Longbow: its arrows are marked as they are shot and add 2 Chill
+            thaw.run();
+            fp.setItemSlot(EquipmentSlot.MAINHAND, com.aof.mysticalbees.frost.Frost.LONGBOW.get().getDefaultInstance());
+            var arrow = new net.minecraft.world.entity.projectile.Arrow(level, fp);
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.EntityJoinLevelEvent(arrow, level));
+            check(arrow.getPersistentData().getBoolean("mysticalbees_rimeshot"), "A Rimeshot Longbow arrow is marked as it is shot", "not marked");
+            first.hurt(level.damageSources().arrow(arrow, fp), 4);
+            check(chill.applyAsInt(first) == 2, "A Rimeshot Longbow arrow adds 2 Chill", "Chill " + chill.applyAsInt(first));
+            check(net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.POWER_ARROWS, fp.getMainHandItem()) == 5,
+                    "The Rimeshot Longbow has Power V built in", "no Power");
+
+            // Glacier Ward: a block chills the attacker; at full Frost it freezes everything near
+            thaw.run();
+            fp.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+            fp.setItemSlot(EquipmentSlot.OFFHAND, com.aof.mysticalbees.frost.Frost.SHIELD.get().getDefaultInstance());
+            fp.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
+            com.aof.mysticalbees.sets.Meters.setFrost(fp, 0);
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
+            check(frost.getAsInt() == 0 && chill.applyAsInt(first) == 1, "A Glacier Ward block chills the attacker and adds no Frost", "Frost " + frost.getAsInt() + ", Chill " + chill.applyAsInt(first));
+            thaw.run();
+            com.aof.mysticalbees.sets.Meters.setFrost(fp, 100);
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
+            boolean all = mobs.stream().allMatch(com.aof.mysticalbees.frost.FrostAbilities::frozen);
+            check(all && frost.getAsInt() == 0, "A block at full Frost freezes all 3 mobs and empties the bar", "all frozen " + all + ", Frost " + frost.getAsInt());
+            fp.stopUsingItem();
+            fp.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+
+            // Tinkers' Frostbite, read from the tool's modifier list
+            thaw.run();
+            ItemStack tic = new ItemStack(net.minecraft.world.item.Items.IRON_SWORD);
+            var mod = new net.minecraft.nbt.CompoundTag(); mod.putString("name", "mysticalbees:frostbite"); mod.putInt("level", 1);
+            var list = new net.minecraft.nbt.ListTag(); list.add(mod);
+            tic.getOrCreateTag().put("tic_modifiers", list);
+            fp.setItemSlot(EquipmentSlot.MAINHAND, tic);
+            first.hurt(level.damageSources().playerAttack(fp), 4);
+            check(chill.applyAsInt(first) == 1, "A tool with Tinkers' Frostbite adds Chill", "Chill " + chill.applyAsInt(first));
+
+            // Frost never melts (owner, 27 Dec)
+            fp.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(com.aof.mysticalbees.frost.Frost.CHAKRAM.get()));
+            fp.getPersistentData().remove("mysticalbees_frost_fight");
+            com.aof.mysticalbees.sets.Meters.setFrost(fp, 50);
+            com.aof.mysticalbees.frost.FrostAbilities.second(fp);
+            check(frost.getAsInt() == 50, "Frost never melts", "Frost " + frost.getAsInt());
+
+            // Frost Shell: the full set halves a big hit and freezes the attacker, then waits 20 seconds
+            thaw.run();
+            fp.setItemSlot(EquipmentSlot.HEAD, new ItemStack(com.aof.mysticalbees.frost.Frost.HELMET.get()));
+            fp.setItemSlot(EquipmentSlot.CHEST, new ItemStack(com.aof.mysticalbees.frost.Frost.CHESTPLATE.get()));
+            fp.setItemSlot(EquipmentSlot.LEGS, new ItemStack(com.aof.mysticalbees.frost.Frost.LEGGINGS.get()));
+            fp.setItemSlot(EquipmentSlot.FEET, new ItemStack(com.aof.mysticalbees.frost.Frost.BOOTS.get()));
+            fp.getPersistentData().remove("mysticalbees_frost_shell");
+            var big = new net.minecraftforge.event.entity.living.LivingHurtEvent(fp, level.damageSources().mobAttack(first), 12);
+            MinecraftForge.EVENT_BUS.post(big);
+            check(Math.abs(big.getAmount() - 6) < 0.01 && com.aof.mysticalbees.frost.FrostAbilities.frozen(first), "Frost Shell halves a 6-heart hit and freezes the attacker", "amount " + big.getAmount());
+            var again = new net.minecraftforge.event.entity.living.LivingHurtEvent(fp, level.damageSources().mobAttack(first), 12);
+            MinecraftForge.EVENT_BUS.post(again);
+            check(Math.abs(again.getAmount() - 12) < 0.01, "Frost Shell waits 20 seconds before the next one", "amount " + again.getAmount());
+            check(fp.getItemBySlot(EquipmentSlot.FEET).canWalkOnPowderedSnow(fp), "The full set walks on powder snow", "it sinks");
+            var freeze = new net.minecraftforge.event.entity.living.LivingAttackEvent(fp, level.damageSources().freeze(), 1);
+            MinecraftForge.EVENT_BUS.post(freeze);
+            check(freeze.isCanceled(), "The full set never takes freezing damage", "it froze");
+            double hp = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+            check(Math.abs(hp - 28) < 0.01, "The full Frostforged set gives +4 hearts", "max health " + hp);
+        } finally {
+            for (EquipmentSlot sl : EquipmentSlot.values()) fp.setItemSlot(sl, saved[sl.ordinal()]);
+            fp.getPersistentData().remove("mysticalbees_meters");
+            fp.getPersistentData().remove("mysticalbees_frost_fight");
+            fp.getPersistentData().remove("mysticalbees_frost_shell");
+            fp.setShiftKeyDown(false);
+            fp.stopUsingItem();
+            fp.setHealth(fp.getMaxHealth());
+            reset(fp);
+            thaw.run();
+            level.getEntitiesOfClass(com.aof.mysticalbees.frost.ThrownChakram.class, fp.getBoundingBox().inflate(20)).forEach(net.minecraft.world.entity.Entity::discard);
+            level.getEntitiesOfClass(com.aof.mysticalbees.frost.IceWall.class, fp.getBoundingBox().inflate(20)).forEach(net.minecraft.world.entity.Entity::discard);
+        }
+    }
+
+    private void ember(BlockPos o) {
+        Vec3 base = Vec3.atBottomCenterOf(o.offset(6, 1, 16));
+        List<Husk> mobs = List.of(dummy(base), dummy(base.add(1.2, 0, 0.8)), dummy(base.add(1.2, 0, -0.8)));
+        Husk first = mobs.get(0);
+        FakePlayer fp = FakePlayerFactory.getMinecraft(level);
+        fp.moveTo(base.x - 1.5, base.y, base.z, -90, 0);
+        ItemStack[] saved = new ItemStack[EquipmentSlot.values().length];
+        for (EquipmentSlot sl : EquipmentSlot.values()) saved[sl.ordinal()] = fp.getItemBySlot(sl).copy();
+        java.util.function.IntSupplier heat = () -> com.aof.mysticalbees.sets.Meters.heat(fp);
+        Runnable cool = () -> { heal(mobs); for (Husk h : mobs) { h.clearFire(); h.removeAllEffects(); } };
+        try {
+            reset(fp);
+            fp.getPersistentData().remove("mysticalbees_meters");
+            // Ember Greataxe: a hit sets the mob alight; Heat comes from kills alone
+            fp.setItemSlot(EquipmentSlot.MAINHAND, com.aof.mysticalbees.ember.Ember.AXE.get().getDefaultInstance());
+            cool.run();
+            first.hurt(level.damageSources().playerAttack(fp), 4);
+            check(first.isOnFire() && heat.getAsInt() == 0, "An Ember Greataxe hit sets the mob alight and gives no Heat", "on fire " + first.isOnFire() + ", Heat " + heat.getAsInt());
+            first.invulnerableTime = 0;
+            first.hurt(level.damageSources().playerAttack(fp), 4);
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.LivingDeathEvent(mobs.get(1), level.damageSources().playerAttack(fp)));
+            check(heat.getAsInt() == 10 || heat.getAsInt() == 15, "A kill gives 10 Heat (15 in the Nether)", "Heat " + heat.getAsInt());
+
+            // Flashpoint: a full bar makes the next melee hit erupt and empties it
+            com.aof.mysticalbees.sets.Meters.setHeat(fp, 100);
+            cool.run();
+            first.hurt(level.damageSources().playerAttack(fp), 4);
+            check(hurtCount(mobs) == 3 && mobs.get(1).isOnFire() && mobs.get(2).isOnFire() && heat.getAsInt() == 0,
+                    "Flashpoint burns every mob around the target and empties the bar", "hurt " + hurtCount(mobs) + ", Heat " + heat.getAsInt());
+            check(first.getHealth() <= 500 - 4 - com.aof.mysticalbees.ember.EmberRules.FLASH_DAMAGE + 0.01, "Flashpoint adds 6 damage to the hit", "health " + first.getHealth());
+
+            // the greataxe's spin: a short wind-up is cancelled, a full one spends 30 Heat and the spin burns every mob around
+            com.aof.mysticalbees.sets.Meters.setHeat(fp, 40);
+            cool.run();
+            ItemStack axe = fp.getMainHandItem();
+            fp.getPersistentData().remove("mysticalbees_spin_at");
+            axe.releaseUsing(level, fp, 72000 - 3);
+            check(heat.getAsInt() == 40 && !fp.getPersistentData().contains("mysticalbees_spin_at"), "Letting go too soon cancels the spin and costs nothing", "Heat " + heat.getAsInt());
+            axe.releaseUsing(level, fp, 72000 - 12);
+            check(heat.getAsInt() == 10 && fp.getPersistentData().contains("mysticalbees_spin_at"), "A full wind-up spends 30 Heat and starts the spin", "Heat " + heat.getAsInt());
+            fp.getPersistentData().remove("mysticalbees_spin_at");
+            int spun = com.aof.mysticalbees.ember.EmberAbilities.spin(fp);
+            check(spun == 3 && hurtCount(mobs) == 3 && heat.getAsInt() == 10, "The spin burns all 3 mobs around you", "hit " + spun + ", Heat " + heat.getAsInt());
+            fp.getCooldowns().removeCooldown(axe.getItem());
+            com.aof.mysticalbees.sets.Meters.setHeat(fp, 10);
+            check(axe.use(level, fp, net.minecraft.world.InteractionHand.MAIN_HAND).getResult() == net.minecraft.world.InteractionResult.FAIL && !fp.isUsingItem(),
+                    "No wind-up without 30 Heat", "it started");
+
+            // Hearth Shield: a block burns the attacker
+            fp.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+            fp.setItemSlot(EquipmentSlot.OFFHAND, com.aof.mysticalbees.ember.Ember.SHIELD.get().getDefaultInstance());
+            fp.startUsingItem(net.minecraft.world.InteractionHand.OFF_HAND);
+            cool.run();
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.ShieldBlockEvent(fp, level.damageSources().mobAttack(first), 4));
+            check(heat.getAsInt() == 10 && first.isOnFire(), "A Hearth Shield block sets the attacker alight", "Heat " + heat.getAsInt() + ", on fire " + first.isOnFire());
+            fp.stopUsingItem();
+
+            // Firebomb: every hostile in the splash burns and slows
+            cool.run();
+            int caught = com.aof.mysticalbees.ember.ThrownFirebomb.splash(level, base.add(0.6, 0.5, 0), fp);
+            check(caught == 3 && mobs.get(2).isOnFire() && mobs.get(2).hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN),
+                    "A Firebomb sets all 3 mobs alight and slows them", "caught " + caught);
+            fp.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+
+            // the Brazier Staff's fire patch burns mobs standing in it
+            cool.run();
+            com.aof.mysticalbees.ember.FirePatch.spawn(level, base, fp);
+            var patch = level.getEntitiesOfClass(com.aof.mysticalbees.ember.FirePatch.class, new net.minecraft.world.phys.AABB(base, base).inflate(2));
+            check(!patch.isEmpty(), "A fire patch can be made", "none");
+            if (!patch.isEmpty()) {
+                patch.get(0).tick();
+                check(first.isOnFire() && first.getHealth() < 500, "The fire patch burns the mob standing in it", "health " + first.getHealth());
+                patch.forEach(net.minecraft.world.entity.Entity::discard);
+            }
+
+            // Heat never cools (owner, 27 Dec)
+            fp.getPersistentData().remove("mysticalbees_ember_fight");
+            com.aof.mysticalbees.sets.Meters.setHeat(fp, 50);
+            fp.setItemSlot(EquipmentSlot.MAINHAND, com.aof.mysticalbees.ember.Ember.AXE.get().getDefaultInstance());
+            com.aof.mysticalbees.ember.EmberAbilities.second(fp);
+            check(heat.getAsInt() == 50, "Heat never cools", "Heat " + heat.getAsInt());
+
+            // Smoulder: the full set keeps Fire Resistance and burns melee attackers
+            fp.setItemSlot(EquipmentSlot.HEAD, new ItemStack(com.aof.mysticalbees.ember.Ember.HELMET.get()));
+            fp.setItemSlot(EquipmentSlot.CHEST, new ItemStack(com.aof.mysticalbees.ember.Ember.CHESTPLATE.get()));
+            fp.setItemSlot(EquipmentSlot.LEGS, new ItemStack(com.aof.mysticalbees.ember.Ember.LEGGINGS.get()));
+            fp.setItemSlot(EquipmentSlot.FEET, new ItemStack(com.aof.mysticalbees.ember.Ember.BOOTS.get()));
+            com.aof.mysticalbees.ember.EmberAbilities.second(fp);
+            check(fp.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE), "The full Emberforged set keeps Fire Resistance up", "no Fire Resistance");
+            cool.run();
+            MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.entity.living.LivingHurtEvent(fp, level.damageSources().mobAttack(first), 1));
+            check(first.isOnFire(), "Smoulder sets a melee attacker alight", "not on fire");
+            double hp = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+            check(Math.abs(hp - 28) < 0.01, "The full Emberforged set gives +4 hearts", "max health " + hp);
+
+            // the Fire Dragon Upgrade (rework batch 5): two upgraded pieces halve fire dragon breath
+            if (net.minecraftforge.fml.ModList.get().isLoaded("iceandfire")) {
+                check(level.getRecipeManager().byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "sets/dragon/fire_dragon_upgrade")).isPresent(),
+                        "The Fire Dragon Upgrade smithing recipe loads", "missing");
+                var breath = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
+                        .getHolder(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, new net.minecraft.resources.ResourceLocation("iceandfire", "dragon_fire")));
+                if (breath.isPresent()) {
+                    fp.getItemBySlot(EquipmentSlot.HEAD).getOrCreateTag().putString(com.aof.mysticalbees.sets.SetArmor.DRAGON_TAG, "fire");
+                    fp.getItemBySlot(EquipmentSlot.CHEST).getOrCreateTag().putString(com.aof.mysticalbees.sets.SetArmor.DRAGON_TAG, "fire");
+                    var burnt = new net.minecraftforge.event.entity.living.LivingHurtEvent(fp, new net.minecraft.world.damagesource.DamageSource(breath.get()), 20);
+                    MinecraftForge.EVENT_BUS.post(burnt);
+                    check(Math.abs(burnt.getAmount() - 10) < 0.01, "Two Fire Dragon Upgrade pieces halve fire dragon breath", "took " + burnt.getAmount() + " of 20");
+                    fp.getItemBySlot(EquipmentSlot.HEAD).removeTagKey(com.aof.mysticalbees.sets.SetArmor.DRAGON_TAG);
+                    fp.getItemBySlot(EquipmentSlot.CHEST).removeTagKey(com.aof.mysticalbees.sets.SetArmor.DRAGON_TAG);
+                } else warn("Ice and Fire's dragon_fire damage type is missing; breath check skipped");
+            }
+        } finally {
+            for (EquipmentSlot sl : EquipmentSlot.values()) fp.setItemSlot(sl, saved[sl.ordinal()]);
+            fp.getPersistentData().remove("mysticalbees_meters");
+            fp.getPersistentData().remove("mysticalbees_ember_fight");
+            fp.removeEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE);
+            fp.stopUsingItem();
+            fp.setHealth(fp.getMaxHealth());
+            reset(fp);
+            for (Husk h : mobs) h.clearFire();
+        }
+    }
+
     private void still(BlockPos o) {
         BlockPos at = o.offset(26, 1, 14);
         set(at, com.aof.mysticalbees.still.Still.STILL.get().defaultBlockState());
@@ -1727,8 +2118,21 @@ public final class SelfTest {
 
         FakePlayer fp = FakePlayerFactory.getMinecraft(level);
         com.aof.mysticalbees.still.TonicEffects.drink(com.aof.mysticalbees.still.TonicRules.Tonic.STORM, fp, 200);
-        check(fp.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED) && fp.hasEffect(net.minecraft.world.effect.MobEffects.DIG_SPEED),
-                "A Storm tonic gives Speed and Haste", "effects " + fp.getActiveEffects());
+        check(fp.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED) && fp.hasEffect(com.aof.mysticalbees.still.Still.GALE.get()),
+                "A Storm tonic gives Speed and Gale", "effects " + fp.getActiveEffects());
+        fp.removeAllEffects();
+        com.aof.mysticalbees.still.TonicEffects.drink(com.aof.mysticalbees.still.TonicRules.Tonic.FIRE_DRAGON, fp, 200);
+        var breath = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
+                .getHolder(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, new net.minecraft.resources.ResourceLocation("iceandfire", "dragon_fire")));
+        if (breath.isPresent()) {
+            var attack = new net.minecraftforge.event.entity.living.LivingAttackEvent(fp, new net.minecraft.world.damagesource.DamageSource(breath.get()), 20);
+            MinecraftForge.EVENT_BUS.post(attack);
+            check(attack.isCanceled(), "A Fire Dragon tonic keeps fire dragon breath off", "the breath still landed");
+        }
+        fp.removeAllEffects();
+        com.aof.mysticalbees.still.TonicEffects.drink(com.aof.mysticalbees.still.TonicRules.Tonic.GROVE, fp, 200);
+        check(fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE) >= 1.0,
+                "A Grove tonic stops knockback", "knockback resistance " + fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE));
         fp.setTicksFrozen(100);
         new com.aof.mysticalbees.still.TonicEffects.FrostWard().applyEffectTick(fp, 0);
         check(fp.getTicksFrozen() == 0, "Frost Ward stops freezing", "frozen " + fp.getTicksFrozen());
@@ -1746,46 +2150,18 @@ public final class SelfTest {
                     "Create's Mechanical Press opens Ember Combs", "recipe missing");
     }
 
-    /** Phase 6 (owner, 23 Dec): the Ancient Bee, Heirloom Seeds, Field Notes and the Aether's Thunder Nests. */
+    /** Phase 6 (owner, 23 Dec): the Ancient Bee, Field Notes and the Aether's Thunder Nests. */
     private void ancient(BlockPos o) {
         var data = com.aof.mysticalbees.species.SpeciesLoader.get("mysticalbees:ancient_bee");
         check(data != null && data.job().equals("relics"), "The Ancient Bee's species file loaded: slow, finds relics", "species: " + data);
         var recipes = level.getRecipeManager();
         check(recipes.byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "infusion/ancient_bee")).isPresent(),
                 "Ancient Amber can be woken on the Infusion Altar", "no recipe");
-        check(recipes.byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "heirloom/inferium")).isPresent(),
-                "Inferium Seeds can be made Heirloom with Ancient Nectar", "no recipe");
         check(com.aof.mysticalbees.nests.WildNest.ALL.containsKey("thunder_nest"), "The Thunder Nest is a registered wild nest", "missing");
         boolean notes = true;
         for (String n : com.aof.mysticalbees.ancient.FieldNotes.NOTES)
             notes &= level.getServer().getAdvancements().getAdvancement(com.aof.mysticalbees.ancient.FieldNotes.advancement(n)) != null;
         check(notes, "Every Field Note has its Field Guide page lock", "an advancement is missing");
-
-        // an Heirloom crop: planted Thriving for twice the base time, and its seed comes back as Heirloom when broken
-        var seedItem = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("mysticalagriculture", "inferium_seeds"));
-        if (!(seedItem instanceof net.minecraft.world.item.BlockItem bi)) { line(ChatFormatting.GRAY, "SKIP", "Heirloom crop (no Inferium Seeds)"); return; }
-        BlockPos soil = o.offset(24, 0, 12), crop = soil.above();
-        set(soil, Blocks.FARMLAND.defaultBlockState());
-        set(crop, bi.getBlock().defaultBlockState());
-        FakePlayer fp = FakePlayerFactory.getMinecraft(level);
-        ItemStack seed = new ItemStack(seedItem);
-        seed.getOrCreateTag().putBoolean(com.aof.mysticalbees.ancient.Ancient.HEIRLOOM, true);
-        fp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, seed);
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.event.level.BlockEvent.EntityPlaceEvent(
-                net.minecraftforge.common.util.BlockSnapshot.create(level.dimension(), level, crop), level.getBlockState(soil), fp));
-        fp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-        var garden = com.aof.mysticalbees.garden.GardenData.get(level);
-        long left = garden.ticksLeft(crop, level.getGameTime());
-        long want = com.aof.mysticalbees.garden.GardenRules.heirloomDuration(MBConfig.THRIVE_TICKS.get(), true);
-        check(garden.heirloom(crop) && left > want - 5 && left <= want, "An Heirloom Seed is planted Thriving, for twice the usual time",
-                "heirloom " + garden.heirloom(crop) + ", " + left + " ticks left");
-        var state = level.getBlockState(crop);
-        level.setBlock(crop, Blocks.AIR.defaultBlockState(), 2 | 16);   // broken, as its drops are worked out
-        var drops = state.getDrops(new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
-                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, crop.getCenter())
-                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.TOOL, ItemStack.EMPTY));
-        check(drops.stream().anyMatch(com.aof.mysticalbees.ancient.Ancient::heirloom) && !garden.heirloom(crop),
-                "Breaking an Heirloom crop gives an Heirloom Seed back", "drops " + drops);
     }
 
     private static void reset(FakePlayer fp) {

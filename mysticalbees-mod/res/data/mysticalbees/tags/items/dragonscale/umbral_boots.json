@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:armor_void_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_slate_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_abyss_boots",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_gloam_boots",
+      "required": false
+    }
+  ]
+}

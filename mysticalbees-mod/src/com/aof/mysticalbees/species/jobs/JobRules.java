@@ -80,9 +80,82 @@ public final class JobRules {
     /** Ticks between two strikes from the same hive. */
     public static final int GUARD_COOLDOWN = 100;
 
-    /** Only in a thunderstorm, only hostile mobs, never protected ones (players, pets, villagers), once a cooldown. */
-    public static boolean mayStrike(boolean thundering, boolean hostile, boolean protectedMob, long ticksSinceLast) {
-        return thundering && hostile && !protectedMob && ticksSinceLast >= GUARD_COOLDOWN;
+    /**
+     * Only in rain (owner, 27 Dec: "we can make it just rain as well so it isnt so limited"; a thunderstorm counts as
+     * rain), only hostile mobs, never protected ones (players, pets, villagers), once a cooldown.
+     */
+    public static boolean mayStrike(boolean raining, boolean hostile, boolean protectedMob, long ticksSinceLast) {
+        return raining && hostile && !protectedMob && ticksSinceLast >= GUARD_COOLDOWN;
+    }
+
+    // ---------------------------------------------------------------- the three limits on every hive job (owner, 27 Dec)
+    /**
+     * "i like all of these limits": a job runs only while its bees are content (a bee that is uneasy or Unhappy does no
+     * job; a bee eased by a climate block counts as content), only while bees are out working (a hive's mark lasts a
+     * little after its bees go in: HiveMarks), and two hives with the same job in one spot count as one (HiveMarks.claim).
+     */
+    public static boolean works(Comfort c) {
+        return c == Comfort.CONTENT || c == Comfort.EASED;
+    }
+
+    /** A spot's job may run again once this many ticks have passed since any hive with that job last worked near it. */
+    public static final int CLAIM_TICKS = 160;
+
+    public static boolean claimFree(long lastWorkNearby, long now) {
+        return now - lastWorkNearby >= CLAIM_TICKS;
+    }
+
+    // ---------------------------------------------------------------- rime (Rime Bee; owner, 27 Dec)
+    public enum Still { WATER_SOURCE, ICE, OTHER }
+
+    /** What the Rime Bee leaves: still water becomes ice, ice becomes packed ice, nothing else changes. */
+    public enum Frozen2 { ICE, PACKED_ICE, NONE }
+
+    /**
+     * Still water freezes to ice and ice to packed ice, only where the block above is open (so a pond, not a pipe) and
+     * never next to farmland, so a farm's water is never frozen away.
+     */
+    public static Frozen2 freeze(Still s, boolean openAbove, boolean farmlandBeside) {
+        if (!openAbove || farmlandBeside) return Frozen2.NONE;
+        return switch (s) { case WATER_SOURCE -> Frozen2.ICE; case ICE -> Frozen2.PACKED_ICE; case OTHER -> Frozen2.NONE; };
+    }
+
+    // ---------------------------------------------------------------- glow, grave and cinder (owner, 27 Dec)
+    /** No hostile mob spawns naturally within this many blocks of a working Glow Bee hive. */
+    public static final int GLOW_RANGE = 6;
+
+    public static boolean glowStopsSpawn(boolean hostile, boolean natural, double distSq) {
+        return hostile && natural && distSq <= GLOW_RANGE * GLOW_RANGE;
+    }
+
+    /** Undead killed within this many blocks of a working Grave Bee hive drop Soul Wax this often. */
+    public static final int GRAVE_RANGE = 6;
+    public static final double SOUL_WAX_CHANCE = 0.25;
+
+    public static boolean graveDropsWax(boolean undead, double distSq, double roll) {
+        return undead && distSq <= GRAVE_RANGE * GRAVE_RANGE && roll < SOUL_WAX_CHANCE;
+    }
+
+    /** A working Cinder Bee hive warms hives within this many blocks: their hot bees count as being in their climate. */
+    public static final int CINDER_WARM_RANGE = 5;
+    /** Raw food on the ground within this many blocks cooks after lying there this long (10 seconds). */
+    public static final int CINDER_COOK_RANGE = 4, CINDER_COOK_TICKS = 200;
+
+    public static boolean cinderWarms(Band beeBand, double distSq) {
+        return beeBand == Band.HOT && distSq <= CINDER_WARM_RANGE * CINDER_WARM_RANGE;
+    }
+
+    public static boolean cooked(long lyingTicks) {
+        return lyingTicks >= CINDER_COOK_TICKS;
+    }
+
+    // ---------------------------------------------------------------- ember_guard (Ember Bee; owner, 27 Dec: "b")
+    /** Hostile mobs within this many blocks of a working Ember Bee hive catch fire for 4 seconds, every 2 seconds. */
+    public static final int EMBER_GUARD_RANGE = 6, EMBER_FIRE_SECONDS = 4, EMBER_GUARD_EVERY = 40;
+
+    /** Only hostile mobs that can burn, never protected ones (players, pets, villagers), and only within range. */
+    public static boolean emberGuardBurns(boolean hostile, boolean protectedMob, boolean fireImmune, double distSq) {
+        return hostile && !protectedMob && !fireImmune && distSq <= EMBER_GUARD_RANGE * EMBER_GUARD_RANGE;
     }
 
     // ---------------------------------------------------------------- climate comfort
@@ -140,44 +213,8 @@ public final class JobRules {
         return ultraWarm ? Melt.CLEAR : Melt.WATER;
     }
 
-    /** hearth (Ember Bee): a lit furnace near the hive gets one extra tick every this many ticks (about 25% faster). */
-    public static final int HEARTH_EVERY = 4;
-    /** How far from an Ember hive a furnace, smoker or blast furnace counts. */
-    public static final int HEARTH_RANGE = 4;
-
-    public static boolean hearthTick(long gameTime) {
-        return gameTime % HEARTH_EVERY == 0;
-    }
-
     /** quiet_sculk (Echo Bee): sculk near the hive hears nothing within this many blocks. */
     public static final int QUIET_RANGE = 8;
-
-    // ---------------------------------------------------------------- Ember Bees from lava (owner, 22 Dec: "Lava only")
-    /** How far from a Cinder Bee's hive lava counts. */
-    public static final int LAVA_RANGE = 4;
-    public static final double LAVA_CHANCE = 1.0 / 20;
-    /** On this trip home near lava (counting from 1), a Cinder Bee always turns. */
-    public static final int LAVA_SURE_AT = 10;
-
-    /** Whether this trip home turns the Cinder Bee into an Ember Bee; trip counts from 1, roll is 0 to 1. */
-    public static boolean lavaChanges(int trip, double roll) {
-        return trip >= LAVA_SURE_AT || roll < LAVA_CHANCE;
-    }
-
-    // ---------------------------------------------------------------- Frost Bees from Rime Bees (owner, 22 Dec)
-    public static final double FROST_CHANCE = 1.0 / 20;
-    /** On this trip home in a cold enough place (counting from 1), a Rime Bee always turns. */
-    public static final int FROST_SURE_AT = 10;
-
-    /**
-     * Whether this trip home turns a Rime Bee into a Frost Bee: only from a hive the player keeps (not a wild nest), only
-     * in the Twilight Forest's snowy forest or glacier or Aquamirae's Ice Maze ({@code coldEnough}); about 1 trip in 20,
-     * and the tenth always.
-     */
-    public static boolean frostChanges(int trip, boolean coldEnough, boolean wildNest, double roll) {
-        if (!coldEnough || wildNest) return false;
-        return trip >= FROST_SURE_AT || roll < FROST_CHANCE;
-    }
 
     // ---------------------------------------------------------------- frost_guard (Frost Bee; owner, 22 Dec)
     /** How far from a Frost Bee's hive hostile mobs are slowed. */
@@ -225,19 +262,17 @@ public final class JobRules {
     /** Moon Bee nests sit only this high up (owner: "high on mountains"). */
     public static final int MOON_NEST_Y = 120;
 
-    // ---------------------------------------------------------------- Thunder Bees from lightning
-    /** How far from a strike a Gale Bee hive can be. */
-    public static final int LIGHTNING_RANGE = 8;
-    public static final double LIGHTNING_CHANCE = 0.25;
-    /** Strikes before the next one near the same hive is sure to change a bee. */
-    public static final int LIGHTNING_SURE_AFTER = 4;
+    // ---------------------------------------------------------------- the set bees made in the shrine (rework batch 3)
+    /** thorn_guard (Grove Bee; owner, 27 Dec: "they look good"): hostile mobs within 6 blocks of its hive are held by
+     *  roots for a second (Slowness VII, too slow to walk) and take 1 point of thorn damage, every 3 seconds. */
+    public static final int THORN_GUARD_RANGE = 6, THORN_GUARD_EVERY = 60, THORN_HOLD_TICKS = 20, THORN_HOLD_AMPLIFIER = 6;
+    public static final float THORN_DAMAGE = 1.0f;
+    /** soul_guard (Wraith Bee): hostile mobs within 8 blocks of its hive glow (seen through walls) and are weakened
+     *  (Weakness I) for 10 seconds, renewed every 3 seconds. */
+    public static final int SOUL_GUARD_RANGE = 8, SOUL_GUARD_EVERY = 60, SOUL_GUARD_TICKS = 200;
 
-    /**
-     * Whether this strike changes one Gale Bee in a hive into a Thunder Bee. {@code earlierMisses} counts the hive's
-     * strikes that changed nothing; {@code roll} is a random number from 0 to 1.
-     */
-    public static boolean lightningChanges(int earlierMisses, boolean hiveHasGale, double roll) {
-        if (!hiveHasGale) return false;
-        return earlierMisses >= LIGHTNING_SURE_AFTER || roll < LIGHTNING_CHANCE;
+    /** Both guards touch only hostile mobs, never protected ones (players, pets, villagers, bees), within range. */
+    public static boolean guards(boolean hostile, boolean protectedMob, double distSq, int range) {
+        return hostile && !protectedMob && distSq <= range * range;
     }
 }

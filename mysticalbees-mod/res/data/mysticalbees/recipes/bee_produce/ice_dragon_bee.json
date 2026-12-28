@@ -1,0 +1,11 @@
+{
+  "type": "productivebees:advanced_beehive",
+  "ingredient": "mysticalbees:ice_dragon_bee",
+  "results": [
+    {
+      "item": {
+        "item": "mysticalbees:ice_dragon_comb"
+      }
+    }
+  ]
+}

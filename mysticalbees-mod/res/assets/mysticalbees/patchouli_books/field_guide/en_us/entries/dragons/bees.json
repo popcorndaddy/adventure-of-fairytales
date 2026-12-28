@@ -1,0 +1,25 @@
+{
+ "name": "The Dragon Bees",
+ "icon": "mysticalbees:fire_dragon_comb",
+ "category": "mysticalbees:dragons",
+ "sortnum": 0,
+ "pages": [
+  {
+   "type": "patchouli:entity",
+   "entity": "mysticalbees:fire_dragon_bee",
+   "name": "Fire Dragon Bee",
+   "scale": 1.0,
+   "text": "One for each dragon: Fire, Ice, Lightning, Dune, Astral, Thorn and Umbral. Little dragons with bone horns, made by a Dragon ritual or caught from a dragon's nest."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Each one's comb gives its $(bold)dragon essence$() about 3 times in 5. The Dune Bee's sometimes gives Ancient Amber, and the Astral Bee's Moonsilver nuggets with Storage and Industry. The Fire Dragon Bee can't burn.",
+   "title": "Combs"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "About one new Dragon Bee in 200, of any kind, wears a tiny gold crown.",
+   "title": "A Rumour"
+  }
+ ]
+}

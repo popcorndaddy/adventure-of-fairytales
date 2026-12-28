@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " I ",
+    "I I",
+    " I "
+  ],
+  "key": {
+    "I": {
+      "item": "mysticalbees:frostforged_ingot"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:frost_chakram"
+  }
+}

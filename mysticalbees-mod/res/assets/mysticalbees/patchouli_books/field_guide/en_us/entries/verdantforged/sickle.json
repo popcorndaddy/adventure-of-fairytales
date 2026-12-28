@@ -1,0 +1,18 @@
+{
+ "name": "Verdant Sickle",
+ "icon": "mysticalbees:verdant_sickle",
+ "category": "mysticalbees:verdantforged",
+ "sortnum": 6,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:verdant_sickle",
+   "title": "Harvest",
+   "text": "Right-click a crop to harvest every fully grown crop in the 3x3 patch around it and replant them, keeping one seed back for each. It works on Mystical Agriculture's essence crops too. In a fight its hits have a 1 in 3 chance to root."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/verdant_sickle"
+  }
+ ]
+}

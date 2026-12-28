@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "INI",
+    "IEI",
+    " I "
+  ],
+  "key": {
+    "I": {
+      "item": "mysticalbees:frostforged_ingot"
+    },
+    "N": {
+      "item": "mysticalbees:nursery_wax"
+    },
+    "E": {
+      "item": "mysticalagriculture:rimebloom_essence"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:glacier_ward"
+  }
+}

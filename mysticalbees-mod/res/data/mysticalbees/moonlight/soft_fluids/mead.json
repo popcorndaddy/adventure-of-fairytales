@@ -1,0 +1,20 @@
+{
+  "color": "#c9902a",
+  "containers": [
+    {
+      "filled": [
+        "mysticalbees:mead"
+      ],
+      "empty": "minecraft:glass_bottle",
+      "capacity": 1
+    }
+  ],
+  "flowing_texture": "minecraft:block/water_flow",
+  "food": {
+    "divider": 1,
+    "item": "mysticalbees:mead"
+  },
+  "from_mod": "mysticalbees",
+  "still_texture": "minecraft:block/water_still",
+  "translation_key": "item.mysticalbees.mead"
+}

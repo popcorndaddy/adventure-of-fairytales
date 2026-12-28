@@ -10,12 +10,12 @@
    "name": "Thunder Bee",
    "scale": 1.0,
    "offset": 0.1,
-   "text": "An angry bee born from lightning. Its only flower is the Stormbloom. It isn't the Storm Bee, which is bred from Stormbloom crops."
+   "text": "A bee that rides the storm. Its only flower is the Stormbloom. It's made from a Gale Bee by the $(l:mysticalbees:shrine/rituals)Thunder ritual$(/l)."
   },
   {
    "type": "patchouli:text",
-   "text": "When lightning strikes within $(bold)8 blocks$() of a hive or nest with $(l:mysticalbees:bees/gale)Gale Bees$(/l) inside, one of them may become a Thunder Bee. It happens about 1 time in 4, and by the fifth strike near the same hive it always does. The bee keeps its genes and its name.$(br2)A $(item)Lightning Rod$() near the hive helps.",
-   "title": "How to Get One"
+   "text": "A Gale Bee in a Bee Cage is the base of the $(l:mysticalbees:shrine/rituals)Thunder ritual$(/l) at the shrine. The finished cage holds a Thunder Bee with the Gale Bee's genes and name.",
+   "title": "Finding One"
   },
   {
    "type": "patchouli:spotlight",
@@ -26,8 +26,8 @@
   },
   {
    "type": "patchouli:text",
-   "text": "In a thunderstorm, a hive of Thunder Bees guards itself: lightning hits the nearest hostile mob within 8 blocks of the hive, about once every 5 seconds.$(br2)The bolt starts no fires, and players, pets and villagers are never hit.",
-   "title": "Storm Guard"
+   "text": "In any rain, a hive of Thunder Bees guards itself: lightning hits the nearest hostile mob within 8 blocks, about once every 5 seconds. The bolt starts no fires, and players, pets and villagers are never hit.",
+   "title": "Its Job"
   },
   {
    "type": "mysticalbees:centrifuge",

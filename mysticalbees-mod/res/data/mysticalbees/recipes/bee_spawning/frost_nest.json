@@ -1,0 +1,12 @@
+{
+  "type": "productivebees:bee_spawning",
+  "ingredient": {
+    "item": "mysticalbees:frost_nest"
+  },
+  "biomes": "#mysticalbees:has_frost_nest",
+  "results": [
+    {
+      "bee": "mysticalbees:frost_bee"
+    }
+  ]
+}

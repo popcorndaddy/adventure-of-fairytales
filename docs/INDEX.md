@@ -34,6 +34,7 @@ An idea from a conversation is never APPROVED unless the owner's words and the d
 | `animation-directive.md` | Professional animation standard for every animated thing |
 | `creative-directive.md` | Design like an experienced game developer (owner's directive) |
 | `art/style-guide.md` | How textures, items and screens are drawn |
+| `book-and-icon-guide.md` | How every book's pages and hand-drawn tab icons are built, previewed, exported and checked |
 | `industrial-fantasy-directive.md` | The owner's master directive for Storage and Industry (verbatim) |
 
 ## Designs (specs) and plans, by system

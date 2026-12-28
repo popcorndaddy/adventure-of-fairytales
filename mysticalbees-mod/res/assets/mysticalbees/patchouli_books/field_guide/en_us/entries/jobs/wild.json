@@ -1,0 +1,23 @@
+{
+ "name": "Wild Bee Jobs",
+ "icon": "mysticalbees:meadow_nest",
+ "category": "mysticalbees:jobs",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(bold)Meadow$(): tends crops toward Thriving.$(li)$(bold)Bloom$(): plants the biome's own flowers, greens dirt, helps saplings.$(li)$(bold)Glow$(): ripens cave vines and stops hostile mobs spawning within 6 blocks.$(li)$(bold)Rime$(): fills a cauldron with powder snow and freezes open still water (never water beside farmland).",
+   "title": "Wild Bees"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(bold)Cinder$(): melts snow and ice, warms hot-loving bees' hives within 5 and cooks dropped food within 4.$(li)$(bold)Grave$(): ripens nether wart; undead that die near the hive drop Soul Wax 1 time in 4.$(li)$(bold)Echo$(): sculk sensors, shriekers and wardens within 8 hear nothing.$(li)$(bold)Moon$(): calms nearby hives at night.",
+   "title": "Wild Bees"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(bold)Thunder$(): in any rain, lightning strikes the nearest hostile mob within 8.$(li)$(bold)Ember$(): hostile mobs near the hive catch fire.$(li)$(bold)Frost$(): slows hostile mobs within 6.$(li)$(bold)Grove$(): roots hold hostile mobs within 6 and thorns prick them.$(li)$(bold)Wraith$(): hostile mobs within 8 glow and are weakened.$(br2)Guards never touch players, pets or villagers.",
+   "title": "Guards"
+  }
+ ]
+}

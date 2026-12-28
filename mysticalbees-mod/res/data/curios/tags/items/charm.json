@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "mysticalbees:muffling_charm"
+    "mysticalbees:muffling_charm",
+    "mysticalbees:beekeepers_veil"
   ]
 }

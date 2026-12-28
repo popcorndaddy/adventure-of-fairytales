@@ -21,7 +21,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Near its hive (up to 6 blocks away) a Glow Bee ripens cave vines, so they grow glow berries.",
+   "text": "Near its hive (up to 6 blocks away) a Glow Bee ripens cave vines, so they grow glow berries, and no hostile mob spawns on its own within 6 blocks.",
    "title": "Its Job"
   },
   {

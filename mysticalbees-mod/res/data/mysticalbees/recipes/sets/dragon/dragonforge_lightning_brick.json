@@ -1,0 +1,30 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "iceandfire"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SBE",
+    "BEB",
+    "EBS"
+  ],
+  "key": {
+    "S": {
+      "tag": "mysticalbees:dragon_scales/lightning"
+    },
+    "E": {
+      "item": "mysticalbees:lightning_dragon_essence"
+    },
+    "B": {
+      "item": "minecraft:stone_bricks"
+    }
+  },
+  "result": {
+    "item": "iceandfire:dragonforge_lightning_brick",
+    "count": 4
+  }
+}

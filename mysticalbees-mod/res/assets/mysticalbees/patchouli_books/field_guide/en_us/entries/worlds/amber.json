@@ -1,0 +1,13 @@
+{
+ "name": "Ancient Amber",
+ "icon": "mysticalbees:ancient_amber",
+ "category": "mysticalbees:bees",
+ "sortnum": 42,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Ancient Amber holds the $(l:mysticalbees:bees/ancient)Ancient Bee$(/l). It turns up:$(li)brushing Suspicious Sand and Gravel (about 1 brush in 12)$(li)brushing Alex's Caves' amber blocks (about 1 in 17)$(li)in dungeon chests$(li)from the Bumblezone's Bee Queen$(li)now and then in a Dune Dragon Bee's comb",
+   "title": "Where to Find It"
+  }
+ ]
+}

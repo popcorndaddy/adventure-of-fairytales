@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:dragonscales_void",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscales_slate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscales_abyss",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscales_gloam",
+      "required": false
+    }
+  ]
+}

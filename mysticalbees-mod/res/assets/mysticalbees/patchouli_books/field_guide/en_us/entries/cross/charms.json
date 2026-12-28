@@ -32,6 +32,16 @@
   {
    "type": "patchouli:crafting",
    "recipe": "mysticalbees:supremium_charm"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(bold)Greater Honeycomb Wreath$(): 40% for an extra stage.$(li)$(bold)Greater Bloom Bundle$(): Thriving lasts twice as long.$(li)$(bold)Season Charm$(): crops grow out of season with Serene Seasons.$(li)$(bold)Orchard, Reed, Herbalist$()'s: fruit trees and bushes, reeds and canes, herbs grow faster.",
+   "title": "More Charms"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "$(li)$(bold)Shepherd$()'s: animals in range grow up and breed again sooner.$(li)$(bold)Rich Soil$(): Farmer's Delight crops can drop an extra harvest, and Rich Soil spreads to the farmland round it.$(br2)JEI lists each charm's hook and numbers.",
+   "title": "More Charms"
   }
  ]
 }

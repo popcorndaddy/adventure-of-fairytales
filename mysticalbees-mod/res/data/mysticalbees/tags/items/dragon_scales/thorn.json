@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:dragonscales_moss",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscales_fern",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscales_bark",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscales_lichen",
+      "required": false
+    }
+  ]
+}

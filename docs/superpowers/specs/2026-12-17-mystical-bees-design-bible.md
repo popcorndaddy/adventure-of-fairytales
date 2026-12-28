@@ -29,7 +29,7 @@ You settled all twelve on 17 Dec, and the same day chose to build our bees on Pr
 6. **Durability:** every set is unbreakable.
 7. **Breeding:** both. Productive Bees’ breeding and genes, plus our habitat rules for special crosses (section 8).
 8. **The 27 current bees:** each converts to a new species where it fits the new design, and is retired only where none fits. No shortcuts because something is easier.
-9. **Machines:** the Nectar Still at launch, plus the Garden Post and the optional Grand Apiary. The Grafting Press and the Honey Press are out; Productive Bees’ centrifuge opens combs (section 14).
+9. **Machines:** the Nectar Still at launch, plus the Garden Post and the optional Grand Apiary. The Grafting Press and the Honey Press are out; Productive Bees’ centrifuge opens combs (section 14). **(The Grand Apiary and Crowned Essence were cut, owner 27 Dec: "something like this feels pointless".)**
 10. **Bumblezone portal:** the wild nests of our species, found in nature in any dimension, open it the same way vanilla hives do today. Blocks players build for our bees do not.
 11. **Structures:** designed here first, built when you lift the pause.
 12. **Animation:** GeckoLib with the full professional pipeline: planned frame by frame, checked between keys, previewed for your approval and held to the Book of Dragons standard.
@@ -38,7 +38,7 @@ You settled all twelve on 17 Dec, and the same day chose to build our bees on Pr
 
 - **How our bees plug into Productive Bees:** I’ll read the installed Productive Bees jar on your PC before any code, to confirm our bees can have their own animated model and behaviour inside it (section 4).
 
-Two smaller confirmations: sounds come only from CC0 libraries or our own recordings (no Sonniss packs, whose licence is unclear for mod jars), and the Grand Apiary and Crowned Essence capstone from 13 Dec is kept as an optional late goal.
+Two smaller confirmations: sounds come only from CC0 libraries or our own recordings (no Sonniss packs, whose licence is unclear for mod jars), and the Grand Apiary and Crowned Essence capstone from 13 Dec is kept as an optional late goal. **(The Grand Apiary and Crowned Essence were cut, owner 27 Dec: "something like this feels pointless".)**
 
 ## 1. Creative identity
 
@@ -193,7 +193,7 @@ One pollen and one essence per element, plus a handful of shared materials, repl
 | Resource | Comes from | Used for |
 | --- | --- | --- |
 | Wild Honey | Any comb | Food, Farmer’s Delight cooking, anything that accepts honey |
-| Beeswax | Any comb | Candles, the Grand Apiary, decorations |
+| Beeswax | Any comb | Candles, the Grand Apiary, decorations | **(The Grand Apiary and Crowned Essence were cut, owner 27 Dec: "something like this feels pointless".)**
 | Wild Pollen | Meadow Bees | Garden Post charms, early recipes |
 | Family pollens (Verdant, Storm, Ember, Frost, Moon, Echo) | Each family’s combs | Charms, hybrid crossing, rare combinations |
 | Essences (Storm, Ember, Frost, Verdant, Arcane, Void) | The rare species of each family | Elemental armour, weapons and upgrades |
@@ -270,7 +270,7 @@ Productive Bees already has the hives, cages and centrifuge, so we add only what
 | --- | --- | --- | --- |
 | Nectar Still | New (from 13 Dec, kept 17 Dec) | Brews honey and an essence into tonics. Crop tonics splash onto crops and make them Thriving at once; player tonics give a short buff in the essence’s style (for example, Frost: fire resistance, Verdant: regeneration). Hoppers and pipes can feed and empty it. | Gives honey and essence a use beyond crafting, and it bubbles and glows in the tonic’s colour while it works. |
 | Garden Post | Exists, keep | Holds one charm and applies it to crops in a 7x7 area; charms never wear out. | Already the “area effect” tool for gardens, which is what the 13 Dec Pollen Mister was meant to do. |
-| Grand Apiary | Optional late build | A multiblock hive that holds more bees than a Productive Bees hive and takes its hive upgrades, shown with the book’s 3D hologram, giving Crowned Essence for the capstone recipes. | Gives late players a building goal; uses the hologram you liked. |
+| Grand Apiary | Optional late build | A multiblock hive that holds more bees than a Productive Bees hive and takes its hive upgrades, shown with the book’s 3D hologram, giving Crowned Essence for the capstone recipes. | Gives late players a building goal; uses the hologram you liked. | **(The Grand Apiary and Crowned Essence were cut, owner 27 Dec: "something like this feels pointless".)**
 | Honey Press | Dropped (17 Dec) | Was planned to open combs into honey, wax and pollen by hand or with Create. | Productive Bees’ centrifuge already opens combs, so players use the machine they know. |
 
 - **Removed:** the Grafting Press (your choice, 17 Dec). Hybrids already come from cross-pollination and Productive Bees breeding. A Dew Sprinkler only makes sense if testing shows watering is a real chore; in vanilla, one water block keeps a 9x9 farm wet, so I’d hold it back.
@@ -391,7 +391,7 @@ Four paths (bees, gardens, exploration, gear) that share materials but don’t l
 | Gardener | Plants a varied garden, sees Thriving, places a Garden Post | Charms, the first hybrid seed, Bloom Bees |
 | Explorer | Travels to cold, hot and dark places; sees a first mutation | Frost, Cinder, Gale, Moon and Echo species; the Nectar Still |
 | Specialist | Breeds or finds a family’s rare species | That family’s essence and its elemental set, in any order |
-| Master (optional) | Revives the Ancient Bee, builds the Grand Apiary, collects every species | Crowned Essence capstone, trophies, rare combinations |
+| Master (optional) | Revives the Ancient Bee, builds the Grand Apiary, collects every species | Crowned Essence capstone, trophies, rare combinations | **(The Grand Apiary and Crowned Essence were cut, owner 27 Dec: "something like this feels pointless".)**
 
 - **Player choice:** a builder can stop at gardens and decorations; a fighter can head for one set early by travelling to that family’s home; nobody needs every set.
 - **Questbook role:** quests mark the first step of each stage and explain the systems; they never list hidden species or combinations.
@@ -446,7 +446,7 @@ Eight phases, each built, tested in game and shown to you before the next one st
 4. **Botany:** new flowers, wild nests in world generation, the hybrid crops updated, decorations started.
 5. **Equipment:** the shared baseline numbers, Stormforged moved onto it with its loop, then a second set; damage tests against the pack’s bosses.
 6. **Exploration and dimensions:** rare species, Ancient Amber, dimensional content, and the structures once you lift the pause.
-7. **The rest:** the remaining sets, the Nectar Still, the Grand Apiary, integrations, the questbook chapter.
+7. **The rest:** the remaining sets, the Nectar Still, the Grand Apiary, integrations, the questbook chapter. **(The Grand Apiary and Crowned Essence were cut, owner 27 Dec: "something like this feels pointless".)**
 8. **Migration and release preparation:** old content converted and retired with your approval, final tests, a handoff to the main Claude to prepare the release.
 
 ## 29. Keep, improve, rebuild, retire, investigate

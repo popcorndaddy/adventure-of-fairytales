@@ -1,0 +1,24 @@
+{
+ "name": "Verdantforged Armor",
+ "icon": "mysticalbees:verdantforged_helmet",
+ "category": "mysticalbees:verdantforged",
+ "sortnum": 3,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:verdantforged_helmet",
+   "title": "Stats",
+   "text": "Helmet 8, chestplate 13, leggings 11, boots 8 armour (40), toughness 7 a piece (28) and 15% knockback resistance a piece (60%). Never breaks. Each piece adds $(bold)1 heart$() and 10% less magic damage. Enchant it as you like."
+  },
+  {
+   "type": "patchouli:text",
+   "text": "On top of the shared stats, a full set gives $(bold)+2 hearts$(), a quarter of it a piece.$(br2)With Iron's Spells: +125 mana and +5% to the set's school a piece. With Ars Nouveau: +50 mana a piece.",
+   "title": "Its Lean"
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Full Set: Verdant Grace",
+   "text": "Every 4 seconds:$(li)You and every player within 6 blocks get Regeneration$(li)Crops within 4 blocks of you may get an extra growth tick, Mystical Agriculture crops too: on average they grow about four times as fast while you stand among them"
+  }
+ ]
+}

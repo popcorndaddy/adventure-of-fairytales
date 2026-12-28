@@ -1,0 +1,28 @@
+{
+ "variants": {
+  "age=0,waxed=false": {
+   "model": "mysticalbees:block/bee_weathervane_0"
+  },
+  "age=0,waxed=true": {
+   "model": "mysticalbees:block/bee_weathervane_0"
+  },
+  "age=1,waxed=false": {
+   "model": "mysticalbees:block/bee_weathervane_1"
+  },
+  "age=1,waxed=true": {
+   "model": "mysticalbees:block/bee_weathervane_1"
+  },
+  "age=2,waxed=false": {
+   "model": "mysticalbees:block/bee_weathervane_2"
+  },
+  "age=2,waxed=true": {
+   "model": "mysticalbees:block/bee_weathervane_2"
+  },
+  "age=3,waxed=false": {
+   "model": "mysticalbees:block/bee_weathervane_3"
+  },
+  "age=3,waxed=true": {
+   "model": "mysticalbees:block/bee_weathervane_3"
+  }
+ }
+}

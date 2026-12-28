@@ -1,0 +1,76 @@
+{
+ "name": "Side Hybrids",
+ "icon": "mysticalagriculture:goldengrain_seeds",
+ "category": "mysticalbees:hybrids",
+ "sortnum": 4,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "Three hybrids lead into other mods. They are made at $(bold)Tertium$() and need their mod installed.",
+   "title": "Side Hybrids"
+  },
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Goldengrain Seeds",
+   "center": "mysticalagriculture:prosperity_seed_base",
+   "output": "mysticalagriculture:goldengrain_seeds",
+   "text": "Farmer's Delight: its essence makes Straw, Canvas, Rich Soil and Rice.",
+   "i1": "mysticalagriculture:tertium_essence",
+   "i2": "mysticalagriculture:nature_essence",
+   "i3": "mysticalagriculture:tertium_essence",
+   "i4": "farmersdelight:rice",
+   "i5": "mysticalagriculture:tertium_essence",
+   "i6": "mysticalagriculture:nature_essence",
+   "i7": "mysticalagriculture:tertium_essence",
+   "i8": "farmersdelight:rice"
+  },
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Witchbloom Seeds",
+   "center": "mysticalagriculture:prosperity_seed_base",
+   "output": "mysticalagriculture:witchbloom_seeds",
+   "text": "Hexerei: its essence makes its four herbs and Selenite Shards.",
+   "i1": "mysticalagriculture:tertium_essence",
+   "i2": "mysticalagriculture:nature_essence",
+   "i3": "mysticalagriculture:tertium_essence",
+   "i4": "hexerei:mandrake_root",
+   "i5": "mysticalagriculture:tertium_essence",
+   "i6": "mysticalagriculture:nature_essence",
+   "i7": "mysticalagriculture:tertium_essence",
+   "i8": "hexerei:mandrake_root"
+  },
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Skybloom Seeds",
+   "center": "mysticalagriculture:prosperity_seed_base",
+   "output": "mysticalagriculture:skybloom_seeds",
+   "text": "The Aether: its essence makes Zanite Gemstones and Golden Amber.",
+   "i1": "mysticalagriculture:tertium_essence",
+   "i2": "mysticalagriculture:air_essence",
+   "i3": "mysticalagriculture:tertium_essence",
+   "i4": "aether:blue_berry",
+   "i5": "mysticalagriculture:tertium_essence",
+   "i6": "mysticalagriculture:air_essence",
+   "i7": "mysticalagriculture:tertium_essence",
+   "i8": "aether:blue_berry"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:essence/goldengrain_straw",
+   "recipe2": "mysticalbees:essence/goldengrain_rich_soil",
+   "title": "Goldengrain Essence"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:essence/witchbloom_mandrake_flowers",
+   "recipe2": "mysticalbees:essence/witchbloom_selenite_shard",
+   "title": "Witchbloom Essence"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:essence/skybloom_zanite_gemstone",
+   "recipe2": "mysticalbees:essence/skybloom_golden_amber",
+   "title": "Skybloom Essence"
+  }
+ ]
+}

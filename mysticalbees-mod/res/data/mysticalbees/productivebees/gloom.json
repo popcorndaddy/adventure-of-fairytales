@@ -1,0 +1,17 @@
+{
+  "primaryColor": "#24505c",
+  "secondaryColor": "#2fd0c8",
+  "particleColor": "#3fe9e0",
+  "flowerBlock": "minecraft:sculk",
+  "size": 0.85,
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "productivebees"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "deeperdarker"
+    }
+  ]
+}

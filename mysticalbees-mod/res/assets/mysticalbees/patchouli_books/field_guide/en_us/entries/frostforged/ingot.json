@@ -1,0 +1,36 @@
+{
+ "name": "The Frostforged Ingot",
+ "icon": "mysticalbees:frostforged_ingot",
+ "category": "mysticalbees:frostforged",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Frostforged Ingot",
+   "center": "minecraft:netherite_ingot",
+   "output": "mysticalbees:frostforged_ingot",
+   "text": "A Netherite Ingot in the middle; Insanium Ingots, Crown Essence, the set bee's essence and the set pollen round it.",
+   "i1": "mysticalagradditions:insanium_ingot",
+   "i2": "mysticalbees:frost_essence",
+   "i3": "mysticalagriculture:crownflower_essence",
+   "i4": "mysticalbees:hoarfrost_pollen",
+   "i5": "mysticalagradditions:insanium_ingot",
+   "i6": "mysticalbees:frost_essence",
+   "i7": "mysticalagriculture:crownflower_essence",
+   "i8": "mysticalbees:hoarfrost_pollen"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Each armour piece is the Ice dragon's scale armour piece of that kind, ringed by 8 ingots: $(bold)32$() for a full set. The big weapons and the staff take a dragon bone for a handle.$(br2)The set bee's essence comes from Frost Bees.",
+   "title": "Then Craft"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/frostforged_helmet"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/frostforged_leggings"
+  }
+ ]
+}

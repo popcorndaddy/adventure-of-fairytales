@@ -26,12 +26,12 @@ public final class SpeciesItems {
     public static final RegistryObject<EntityType<MysticalBee>> THUNDER_BEE = MBEntities.bee("thunder_bee");
     // batch 2 (owner, 22 Dec): Nether and dark bees
     public static final RegistryObject<EntityType<MysticalBee>> CINDER_BEE = MBEntities.bee("cinder_bee", true);
-    /** Only from Cinder Bees whose hive is near lava (owner, 22 Dec: "Lava only"); see MysticalBee.madeTrip. */
+    /** Made from a Cinder Bee in the shrine (rework batch 3); rarely found in a nest of its own in basalt deltas. */
     public static final RegistryObject<EntityType<MysticalBee>> EMBER_BEE = MBEntities.bee("ember_bee", true);
     public static final RegistryObject<EntityType<MysticalBee>> GRAVE_BEE = MBEntities.bee("grave_bee", true);
     public static final RegistryObject<EntityType<MysticalBee>> ECHO_BEE = MBEntities.bee("echo_bee");
     // batch 3 (owner, 22 Dec)
-    /** Only from Rime Bees kept in a bitterly cold place (breeding/FrostMaking); gives the Frost set's Frost Essence. */
+    /** Made from a Rime Bee in the shrine (rework batch 3); gives the Frost set's Frost Essence. */
     public static final RegistryObject<EntityType<MysticalBee>> FROST_BEE = MBEntities.bee("frost_bee");
     /** Wild high on mountains, out only at night (its starting behavior gene is nocturnal, as Productive Bees' are). */
     public static final RegistryObject<EntityType<MysticalBee>> MOON_BEE = MBEntities.bee("moon_bee");
@@ -39,6 +39,19 @@ public final class SpeciesItems {
     public static final RegistryObject<EntityType<MysticalBee>> MOONSILVER_BEE = MBEntities.bee("moonsilver_bee");
     /** Phase 6 (owner, 23 Dec): only revived from Ancient Amber on the Infusion Altar; slow unless a Moon hive is near. */
     public static final RegistryObject<EntityType<MysticalBee>> ANCIENT_BEE = MBEntities.bee("ancient_bee");
+    /** Rework batch 3 (owner, 27 Dec: "they look good"): the Verdant and Soulforged sets' bees, made in the shrine from a
+     *  Bloom Bee and a Grave Bee; Verdant Essence and Soul Essence go into their set ingots. */
+    public static final RegistryObject<EntityType<MysticalBee>> GROVE_BEE = MBEntities.bee("grove_bee");
+    public static final RegistryObject<EntityType<MysticalBee>> WRAITH_BEE = MBEntities.bee("wraith_bee", true);
+    /** Rework batch 6 (owner, 28 Dec): the seven Dragon Bees, one for each dragon, made in the shrine from a set bee or
+     *  hatched from a Dragon Bee Nest that a stage 5 dragon guards; they give that dragon's essence. */
+    public static final RegistryObject<EntityType<MysticalBee>> FIRE_DRAGON_BEE = MBEntities.bee("fire_dragon_bee", true);
+    public static final RegistryObject<EntityType<MysticalBee>> ICE_DRAGON_BEE = MBEntities.bee("ice_dragon_bee");
+    public static final RegistryObject<EntityType<MysticalBee>> LIGHTNING_DRAGON_BEE = MBEntities.bee("lightning_dragon_bee");
+    public static final RegistryObject<EntityType<MysticalBee>> DUNE_DRAGON_BEE = MBEntities.bee("dune_dragon_bee");
+    public static final RegistryObject<EntityType<MysticalBee>> ASTRAL_DRAGON_BEE = MBEntities.bee("astral_dragon_bee");
+    public static final RegistryObject<EntityType<MysticalBee>> THORN_DRAGON_BEE = MBEntities.bee("thorn_dragon_bee");
+    public static final RegistryObject<EntityType<MysticalBee>> UMBRAL_DRAGON_BEE = MBEntities.bee("umbral_dragon_bee");
     /** The mod the Moonsilver Bee needs: its flower is that mod's Moonsilver Ore and its comb gives that mod's nuggets. */
     public static final String INDUSTRY = "aof_industry";
 
@@ -68,12 +81,30 @@ public final class SpeciesItems {
     public static final RegistryObject<Item> ECHO_COMB = comb("echo_comb", 0x1f3b48, 0x4fe3d6);
     public static final RegistryObject<Item> MOONSILVER_COMB = comb("moonsilver_comb", 0xc8d2f0, 0x5a62a8);
     public static final RegistryObject<Item> ANCIENT_COMB = comb("ancient_comb", 0xe0a83a, 0x7a4a1c);
+    public static final RegistryObject<Item> GROVE_COMB = comb("grove_comb", 0x839a46, 0x5c3f25);
+    public static final RegistryObject<Item> WRAITH_COMB = comb("wraith_comb", 0xb2a8ca, 0x6b42a6);
+    public static final RegistryObject<Item> FIRE_DRAGON_COMB = comb("fire_dragon_comb", 0xb83a31, 0xd9a256);
+    public static final RegistryObject<Item> ICE_DRAGON_COMB = comb("ice_dragon_comb", 0x4f80c8, 0xf4f8ff);
+    public static final RegistryObject<Item> LIGHTNING_DRAGON_COMB = comb("lightning_dragon_comb", 0x7d52b6, 0xe0965a);
+    public static final RegistryObject<Item> DUNE_DRAGON_COMB = comb("dune_dragon_comb", 0xd8b878, 0xc0603a);
+    public static final RegistryObject<Item> ASTRAL_DRAGON_COMB = comb("astral_dragon_comb", 0x22316e, 0x8a68d8);
+    public static final RegistryObject<Item> THORN_DRAGON_COMB = comb("thorn_dragon_comb", 0x46752a, 0xc9cf6a);
+    public static final RegistryObject<Item> UMBRAL_DRAGON_COMB = comb("umbral_dragon_comb", 0x2b2a36, 0x8c84a8);
+    public static final RegistryObject<Item> FIRE_DRAGON_ESSENCE = tip("fire_dragon_essence");
+    public static final RegistryObject<Item> ICE_DRAGON_ESSENCE = tip("ice_dragon_essence");
+    public static final RegistryObject<Item> LIGHTNING_DRAGON_ESSENCE = tip("lightning_dragon_essence");
+    public static final RegistryObject<Item> DUNE_DRAGON_ESSENCE = tip("dune_dragon_essence");
+    public static final RegistryObject<Item> ASTRAL_DRAGON_ESSENCE = tip("astral_dragon_essence");
+    public static final RegistryObject<Item> THORN_DRAGON_ESSENCE = tip("thorn_dragon_essence");
+    public static final RegistryObject<Item> UMBRAL_DRAGON_ESSENCE = tip("umbral_dragon_essence");
 
     public static final RegistryObject<Item> VERDANT_POLLEN = MysticalBees.ITEMS.register("verdant_pollen",
             () -> new VerdantPollenItem(new Item.Properties()));
     public static final RegistryObject<Item> GLOW_WAX = tip("glow_wax");
     public static final RegistryObject<Item> RIME_POLLEN = tip("rime_pollen");
     public static final RegistryObject<Item> FROST_ESSENCE = tip("frost_essence");
+    public static final RegistryObject<Item> VERDANT_ESSENCE = tip("verdant_essence");
+    public static final RegistryObject<Item> SOUL_ESSENCE = tip("soul_essence");
     public static final RegistryObject<Item> MOON_POLLEN = tip("moon_pollen");
     // batch 3's rare combinations (combos/ComboRules)
     public static final RegistryObject<Item> MIST_POLLEN = tip("mist_pollen");
@@ -85,6 +116,8 @@ public final class SpeciesItems {
     public static final RegistryObject<Item> MUFFLING_CHARM = MysticalBees.ITEMS.register("muffling_charm",
             () -> new MysticalBees.TipItem(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON), "tooltip.mysticalbees.muffling_charm"));
     /** The Mister (steam garden): keeps a 5 by 5 patch of crops Thriving while it has Mist Pollen. */
+    /** The Spider Bee's web (rework batch 1, owner 27 Dec): holds only hostile mobs, never kept, never in a tab. */
+    public static final RegistryObject<Block> BEE_SILK = MysticalBees.BLOCKS.register("bee_silk", com.aof.mysticalbees.species.jobs.BeeSilkBlock::new);
     public static final RegistryObject<Block> MISTER = MysticalBees.BLOCKS.register("mister", com.aof.mysticalbees.combos.MisterBlock::new);
     public static final RegistryObject<Item> MISTER_ITEM = MysticalBees.ITEMS.register("mister",
             () -> new MysticalBees.TipBlockItem(MISTER.get(), new Item.Properties(), "tooltip.mysticalbees.mister"));
@@ -186,6 +219,15 @@ public final class SpeciesItems {
         egg("echo_bee", ECHO_BEE, 0x1f3b48, 0x4fe3d6);
         egg("moon_bee", MOON_BEE, 0xe1d9f1, 0x7b4cbf);
         egg("ancient_bee", ANCIENT_BEE, 0xd9a441, 0x6b3f1d);
+        egg("grove_bee", GROVE_BEE, 0x839a46, 0x5c3f25);
+        egg("wraith_bee", WRAITH_BEE, 0xb2a8ca, 0x6b42a6);
+        egg("fire_dragon_bee", FIRE_DRAGON_BEE, 0xb83a31, 0xd9a256);
+        egg("ice_dragon_bee", ICE_DRAGON_BEE, 0x4f80c8, 0xf4f8ff);
+        egg("lightning_dragon_bee", LIGHTNING_DRAGON_BEE, 0x7d52b6, 0xe0965a);
+        egg("dune_dragon_bee", DUNE_DRAGON_BEE, 0xd8b878, 0xc0603a);
+        egg("astral_dragon_bee", ASTRAL_DRAGON_BEE, 0x22316e, 0x8a68d8);
+        egg("thorn_dragon_bee", THORN_DRAGON_BEE, 0x46752a, 0xc9cf6a);
+        egg("umbral_dragon_bee", UMBRAL_DRAGON_BEE, 0x2b2a36, 0x8c84a8);
         INDUSTRY_ONLY.add(egg("moonsilver_bee", MOONSILVER_BEE, 0x464d8c, 0xd8e0f5));
         INDUSTRY_ONLY.add(MOONSILVER_COMB);
     }

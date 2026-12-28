@@ -1,0 +1,30 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "iceandfire"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DTD",
+    "DSD",
+    "DDD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "T": {
+      "item": "mysticalbees:fire_dragon_upgrade_smithing_template"
+    },
+    "S": {
+      "tag": "mysticalbees:dragon_scales/fire"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:fire_dragon_upgrade_smithing_template",
+    "count": 2
+  }
+}

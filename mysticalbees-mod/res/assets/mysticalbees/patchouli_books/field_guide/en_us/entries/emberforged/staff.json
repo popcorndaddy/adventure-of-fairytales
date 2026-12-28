@@ -1,0 +1,25 @@
+{
+ "name": "Brazier Staff",
+ "icon": "mysticalbees:brazier_staff",
+ "category": "mysticalbees:emberforged",
+ "sortnum": 5,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:brazier_staff",
+   "title": "Thrown Embers",
+   "link_recipe": true,
+   "text": "Right-click to throw a slow ember. It burns the mob it hits, then bursts into a $(bold)patch of fire$() that burns hostile mobs standing in it for 3 seconds. It costs no Heat, and every mob it sets alight gives Heat. It never lights fire blocks."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Iron's Spells",
+   "flag": "mod:irons_spellbooks",
+   "text": "In your main hand it counts as a fire staff: +25% fire spell power, +10% spell power and +200 mana."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/brazier_staff"
+  }
+ ]
+}

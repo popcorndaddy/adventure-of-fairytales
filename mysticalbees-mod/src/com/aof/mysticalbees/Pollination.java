@@ -56,10 +56,18 @@ public final class Pollination {
         return state.getBlock() instanceof MysticalCropBlock b ? b.getCrop() : null;
     }
 
-    /** A crop bees tend: any Mystical Agriculture crop, or (config vanillaCrops) one in the bee_tended_crops tag. */
+    /**
+     * A crop bees tend: any Mystical Agriculture crop, or (config vanillaCrops) any farm crop out of the box (owner,
+     * 27 Dec: "they should tend every farm crop out the box"): every crop block and stem, and anything in the
+     * minecraft:crops tag (Farmer's Delight and its add-ons, Hexerei and other farm mods), plus the bee_tended_crops tag
+     * for anything else a pack wants. Only blocks with a growth stage to read count.
+     */
     public static boolean tendable(BlockState state) {
         if (state.getBlock() instanceof MysticalCropBlock) return true;
-        return MBConfig.VANILLA_CROPS.get() && state.is(BEE_TENDED) && stage(state) != null;
+        if (!MBConfig.VANILLA_CROPS.get()) return false;
+        Block b = state.getBlock();
+        boolean farmCrop = b instanceof CropBlock || b instanceof StemBlock || state.is(net.minecraft.tags.BlockTags.CROPS) || state.is(BEE_TENDED);
+        return farmCrop && stage(state) != null;
     }
 
     /** {age, max age} of a growing crop, or null when the block has no age to read. */
@@ -137,6 +145,10 @@ public final class Pollination {
         return crop.getId().getPath().equals("honeybloom");
     }
 
+    static boolean isCrownflower(Crop crop) {
+        return crop.getId().toString().equals("mysticalbees:crownflower");
+    }
+
     public static BlockPos findCrop(ServerLevel level, Bee bee, String species) {
         int r = MBConfig.VISIT_RADIUS.get();
         BlockPos origin = bee.blockPosition();
@@ -156,8 +168,7 @@ public final class Pollination {
     }
 
     /**
-     * A bee's visit: may leave a harvest-bonus mark, tends the crop toward Thriving, then (when a bee is given)
-     * rolls a cross with the bee's previous Thriving crop and remembers this one.
+     * A bee's visit: may leave a harvest-bonus mark and tends the crop toward Thriving.
      */
     public static void visit(ServerLevel level, BlockPos pos, String species, Bee bee) {
         long now = level.getGameTime();
@@ -177,13 +188,13 @@ public final class Pollination {
                 com.aof.mysticalbees.species.HiveSurvey.meadowAndBloomNear(level, pos));   // good neighbours (bible section 6)
         long duration = GardenRules.duration(MBConfig.THRIVE_TICKS.get(), distinctKinds(level, pos),
                 MBConfig.VARIETY_KINDS.get(), MBConfig.VARIETY_MULTIPLIER.get());
-        if (Charms.has(PostIndex.charmsReaching(level, pos), Charms.Kind.BLOOM))
-            duration = Math.round(duration * MBConfig.BLOOM_MULTIPLIER.get());
-        duration = GardenRules.heirloomDuration(duration, garden.heirloom(pos));   // Heirloom crops (phase 6)
+        var charms = PostIndex.charmsReaching(level, pos);
+        if (Charms.has(charms, Charms.Kind.GREATER_BLOOM)) duration = Math.round(duration * MBConfig.GREATER_BLOOM_MULTIPLIER.get());
+        else if (Charms.has(charms, Charms.Kind.BLOOM)) duration = Math.round(duration * MBConfig.BLOOM_MULTIPLIER.get());
+        duration = GardenRules.mistedDuration(duration, garden.misted(pos, now));   // a working Mister (owner, 27 Dec)
         GardenRules.Plot p = garden.visit(pos, add, now, duration);
         if (!was && p.thriving(now)) level.sendParticles(MysticalBees.THRIVE_GLINT.get(), x, y, z, 8, 0.3, 0.25, 0.3, 0.0);
         else level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 6, 0.3, 0.25, 0.3, 0.0);
-        if (bee != null) Hybrids.afterVisit(level, pos, level.getBlockState(pos), bee, now);
     }
 
     /** Test hooks for /mysticalbees selftest: the Essence Charm chance (used only when a charm is in range) and the hybrid pollen chance; null in play. */
@@ -203,7 +214,10 @@ public final class Pollination {
 
         if (b.isMaxAge(state)) {
             // Thriving bonus: on its own, whether or not a bee left a harvest mark
-            if (essence != null && thriving && rand.nextDouble() < GardenEvents.essenceChance()) {
+            // Bloom Bees working near Crownflower raise its chance (rework batch 2)
+            double tc = GardenRules.crownEssenceChance(GardenEvents.essenceChance(), isCrownflower(crop),
+                    com.aof.mysticalbees.species.jobs.HiveMarks.near(level, pos, "bloom", GardenRules.BLOOM_CROWN_RANGE));
+            if (essence != null && thriving && rand.nextDouble() < tc) {
                 drops = new ArrayList<>(drops);
                 drops.add(new ItemStack(essence));
             }

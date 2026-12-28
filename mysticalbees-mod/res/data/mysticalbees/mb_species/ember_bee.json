@@ -8,7 +8,7 @@
     "endurance": 1,
     "productivity": 1
   },
-  "job": "hearth",
+  "job": "ember_guard",
   "tend_radius": 4,
   "comb": "mysticalbees:ember_comb"
 }

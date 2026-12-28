@@ -6,6 +6,26 @@
     "minecraft:potatoes",
     "minecraft:beetroots",
     "minecraft:melon_stem",
-    "minecraft:pumpkin_stem"
+    "minecraft:pumpkin_stem",
+    {
+      "id": "hexerei:belladonna_plant",
+      "required": false
+    },
+    {
+      "id": "hexerei:mandrake_plant",
+      "required": false
+    },
+    {
+      "id": "hexerei:mugwort_bush",
+      "required": false
+    },
+    {
+      "id": "hexerei:yellow_dock_bush",
+      "required": false
+    },
+    {
+      "id": "hexerei:sage_crop",
+      "required": false
+    }
   ]
 }

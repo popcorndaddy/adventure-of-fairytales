@@ -317,7 +317,7 @@ OHPPPPPPPSO
 """, {"O": (120, 92, 60), "S": (196, 164, 118), "P": (240, 224, 188), "H": (252, 244, 222), "I": (98, 80, 64)})
 
 BEES_BOOK = {
-    "start": SPROUT, "pollination": BLOOM, "cross": STAKE, "cultivars": SACK, "bees": BEE,
+    "start": SPROUT, "pollination": BLOOM, "cross": STAKE, "hybrids": SACK, "bees": BEE,
     "stormforged": BOLT, "reference": SCROLL,
 }
 

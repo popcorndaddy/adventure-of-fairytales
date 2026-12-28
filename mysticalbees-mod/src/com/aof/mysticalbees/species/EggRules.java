@@ -14,10 +14,14 @@ public final class EggRules {
     public static final String SLEEPYHEAD = "sleepyhead", SNOW_QUEEN = "snow_queen";
     /** Phase 6 (owner, 23 Dec): the Mummy, the revived Ancient Bee's secret look. */
     public static final String MUMMY = "mummy";
+    /** Rework batch 3 (owner, 27 Dec: "they look good"): the Green Knight (Grove Bee) and the Banshee (Wraith Bee). */
+    public static final String GREEN_KNIGHT = "green_knight", BANSHEE = "banshee";
+    /** Rework batch 8 (owner, 27 Dec): the Elder Wyrm, a Dragon Bee of any kind with a tiny crown. */
+    public static final String ELDER_WYRM = "elder_wyrm";
 
-    /** The look-alikes that are a little stronger than their kind: Thor, batch 2's four and batch 3's two new ones. */
+    /** The look-alikes that are a little stronger than their kind: Thor, batch 2's four, batch 3's two, the Mummy and the rework's two. */
     public static final Set<String> STRONGER = Set.of(THOR, PROMETHEUS, PHOENIX, HEADLESS_HORSEMAN, LITTLE_WARDEN,
-            SLEEPYHEAD, SNOW_QUEEN, MUMMY);
+            SLEEPYHEAD, SNOW_QUEEN, MUMMY, GREEN_KNIGHT, BANSHEE, ELDER_WYRM);
 
     /**
      * The look-alike a bee keeps when it turns into {@code newSpecies} (an id path): lava makes Prometheus the Phoenix

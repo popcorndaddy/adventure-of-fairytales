@@ -1,8 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    {"id": "twilightforest:snowy_forest", "required": false},
-    {"id": "twilightforest:glacier", "required": false},
-    {"id": "aquamirae:ice_maze", "required": false}
-  ]
-}

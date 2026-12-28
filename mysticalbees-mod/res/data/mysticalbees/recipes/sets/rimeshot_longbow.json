@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " IS",
+    "R S",
+    " IS"
+  ],
+  "key": {
+    "I": {
+      "item": "mysticalbees:frostforged_ingot"
+    },
+    "R": {
+      "item": "minecraft:blaze_rod"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:rimeshot_longbow"
+  }
+}

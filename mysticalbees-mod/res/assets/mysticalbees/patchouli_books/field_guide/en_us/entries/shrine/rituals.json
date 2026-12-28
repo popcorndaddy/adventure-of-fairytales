@@ -1,0 +1,48 @@
+{
+ "name": "The Five Rituals",
+ "icon": "mysticalbees:honey_bowl",
+ "category": "mysticalbees:shrine",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "patchouli:text",
+   "text": "$(li)Right-click the core with a Bee Cage holding the base bee, then with $(bold)2 Nursery Wax$().$(li)Put one ingredient in each bowl: $(bold)4$() of the ritual's hybrid essence, $(bold)4 Tertium Essence$(), the $(bold)rune$() (Iron's Spells) and $(bold)1 Royal Jelly$().$(li)Right-click the core with an empty hand.",
+   "title": "A Ritual"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "The ritual plays for about 8 seconds. When it ends the cage holds the new bee, with the old bee's genes and name. The ingredients are used up; the pillar blocks and crystals stay.",
+   "title": "What Happens"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Base: Gale Bee. Bowls: 4 Stormbloom Essence, 4 Tertium, a Lightning Rune, Royal Jelly. Pillars: the Aether's Blue Aercloud.",
+   "title": "Thunder Bee"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Base: Cinder Bee. Bowls: 4 Cinderbloom Essence, 4 Tertium, a Fire Rune, Royal Jelly. Pillars: Ice and Fire's Dragonforge Fire Bricks.",
+   "title": "Ember Bee"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Base: Rime Bee. Bowls: 4 Rimebloom Essence, 4 Tertium, a Ice Rune, Royal Jelly. Pillars: the Twilight Forest's Aurora Block.",
+   "title": "Frost Bee"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Base: Bloom Bee. Bowls: 4 Mossbloom Essence, 4 Tertium, a Nature Rune, Royal Jelly. Pillars: the Twilight Forest's root blocks.",
+   "title": "Grove Bee"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Base: Grave Bee. Bowls: 4 Duskshade Essence, 4 Tertium, a Blood Rune, Royal Jelly. Pillars: Deeper and Darker's Sculk Stone.",
+   "title": "Wraith Bee"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Each ritual makes its bee's rare look-alike four times as likely when the moment is right: the Thunder ritual in a storm with a lightning rod by the shrine, Ember in the Nether, Frost in December, Grove in spring, Wraith at night with soul fire near.",
+   "title": "Good Timing"
+  }
+ ]
+}

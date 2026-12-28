@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:armor_red_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_bronze_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_green_helmet",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_gray_helmet",
+      "required": false
+    }
+  ]
+}

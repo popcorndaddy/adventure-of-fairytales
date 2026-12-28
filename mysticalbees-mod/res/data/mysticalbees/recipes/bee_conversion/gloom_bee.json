@@ -1,0 +1,14 @@
+{
+  "type": "productivebees:bee_conversion",
+  "source": "mysticalbees:echo_bee",
+  "result": "mysticalbees:gloom",
+  "item": {
+    "item": "deeperdarker:sculk_bone"
+  },
+  "conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "mysticalbees:gloom"
+    }
+  ]
+}

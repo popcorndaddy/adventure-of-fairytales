@@ -9,7 +9,7 @@
     "temper": 1
   },
   "job": "powder_snow",
-  "tend_radius": 2,
+  "tend_radius": 4,
   "comb": "mysticalbees:rime_comb",
   "flower_blocks": [
     "minecraft:ice",

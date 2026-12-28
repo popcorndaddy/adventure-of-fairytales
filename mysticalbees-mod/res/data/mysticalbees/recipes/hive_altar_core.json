@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ICI",
+    "CSC",
+    "ICI"
+  ],
+  "key": {
+    "I": {
+      "item": "mysticalagriculture:imperium_essence"
+    },
+    "C": {
+      "item": "mysticalagriculture:crownflower_essence"
+    },
+    "S": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:hive_altar_core"
+  }
+}

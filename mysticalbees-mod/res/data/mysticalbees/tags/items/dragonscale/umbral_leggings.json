@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:armor_void_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_slate_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_abyss_leggings",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_gloam_leggings",
+      "required": false
+    }
+  ]
+}

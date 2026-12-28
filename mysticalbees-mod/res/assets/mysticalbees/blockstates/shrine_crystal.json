@@ -1,0 +1,43 @@
+{
+  "variants": {
+    "glow=rest": {
+      "model": "mysticalbees:block/shrine_crystal_rest"
+    },
+    "glow=thunder": {
+      "model": "mysticalbees:block/shrine_crystal_thunder"
+    },
+    "glow=ember": {
+      "model": "mysticalbees:block/shrine_crystal_ember"
+    },
+    "glow=frost": {
+      "model": "mysticalbees:block/shrine_crystal_frost"
+    },
+    "glow=grove": {
+      "model": "mysticalbees:block/shrine_crystal_grove"
+    },
+    "glow=wraith": {
+      "model": "mysticalbees:block/shrine_crystal_wraith"
+    },
+    "glow=fire_dragon": {
+      "model": "mysticalbees:block/shrine_crystal_fire_dragon"
+    },
+    "glow=ice_dragon": {
+      "model": "mysticalbees:block/shrine_crystal_ice_dragon"
+    },
+    "glow=lightning_dragon": {
+      "model": "mysticalbees:block/shrine_crystal_lightning_dragon"
+    },
+    "glow=dune_dragon": {
+      "model": "mysticalbees:block/shrine_crystal_dune_dragon"
+    },
+    "glow=astral_dragon": {
+      "model": "mysticalbees:block/shrine_crystal_astral_dragon"
+    },
+    "glow=thorn_dragon": {
+      "model": "mysticalbees:block/shrine_crystal_thorn_dragon"
+    },
+    "glow=umbral_dragon": {
+      "model": "mysticalbees:block/shrine_crystal_umbral_dragon"
+    }
+  }
+}

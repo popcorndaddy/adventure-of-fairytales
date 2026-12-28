@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "mysticalbees:block/hand_honey_spinner"
+  },
+  "facing=east": {
+   "model": "mysticalbees:block/hand_honey_spinner",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "mysticalbees:block/hand_honey_spinner",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "mysticalbees:block/hand_honey_spinner",
+   "y": 270
+  }
+ }
+}

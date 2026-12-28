@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalbees:fire_dragonbloom",
+    "mysticalbees:ice_dragonbloom",
+    "mysticalbees:lightning_dragonbloom",
+    "mysticalbees:dune_dragonbloom",
+    "mysticalbees:astral_dragonbloom",
+    "mysticalbees:thorn_dragonbloom",
+    "mysticalbees:umbral_dragonbloom"
+  ]
+}

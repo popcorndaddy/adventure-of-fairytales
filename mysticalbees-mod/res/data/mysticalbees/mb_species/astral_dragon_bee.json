@@ -1,0 +1,14 @@
+{
+  "climate": "cold",
+  "flower": "mysticalbees:flowers/astral_dragon",
+  "primary_color": "#22316e",
+  "secondary_color": "#8a68d8",
+  "genes": {
+    "temper": 2,
+    "endurance": 2,
+    "productivity": 0
+  },
+  "job": "none",
+  "tend_radius": 0,
+  "comb": "mysticalbees:astral_dragon_comb"
+}

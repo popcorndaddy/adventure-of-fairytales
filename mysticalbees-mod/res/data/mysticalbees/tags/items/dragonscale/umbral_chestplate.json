@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:armor_void_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_slate_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_abyss_chestplate",
+      "required": false
+    },
+    {
+      "id": "iceandfire:armor_gloam_chestplate",
+      "required": false
+    }
+  ]
+}

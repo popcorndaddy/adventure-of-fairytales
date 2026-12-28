@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mysticalbees:item/dragon_honey_glazed_roast"
+  }
+}

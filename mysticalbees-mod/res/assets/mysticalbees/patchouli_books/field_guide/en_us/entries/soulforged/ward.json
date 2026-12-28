@@ -7,14 +7,14 @@
   {
    "type": "patchouli:spotlight",
    "item": "mysticalbees:bone_ward",
-   "text": "A shield that never breaks. Each blocked hit gives a Soul. Built in: Thorns III.",
+   "text": "A shield that never breaks. Each blocked hit heals you 1 health. Built in: Thorns III.",
    "link_recipe": true,
    "title": "Bone Ward"
   },
   {
    "type": "patchouli:crafting",
    "recipe": "mysticalbees:sets/bone_ward",
-   "text": "Its handle is woven with Wardweave."
+   "text": "5 ingots, a Nursery Wax and the set hybrid's essence."
   }
  ]
 }

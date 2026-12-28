@@ -7,19 +7,14 @@
   {
    "type": "patchouli:spotlight",
    "item": "mysticalbees:stormforged_shield",
-   "text": "A shield that never breaks. Every blocked hit adds Charge. Block at $(bold)full Charge$() and a thunderclap throws every attacker within 4 blocks back. Built in: Thorns III.",
+   "text": "A shield that never breaks. Block at $(bold)full Charge$() and a thunderclap throws every attacker within 4 blocks back. Built in: Thorns III.",
    "link_recipe": true,
    "title": "Stormforged Bulwark"
   },
   {
    "type": "patchouli:crafting",
    "recipe": "mysticalbees:sets/stormforged_shield",
-   "text": "Its handle is woven with Wardweave."
-  },
-  {
-   "type": "patchouli:crafting",
-   "recipe": "mysticalbees:wardweave",
-   "text": "Woven from Wardlace Essence, Ward Resin and Nursery Wax. Both set shields use it."
+   "text": "5 ingots, a Nursery Wax and the set hybrid's essence."
   }
  ]
 }

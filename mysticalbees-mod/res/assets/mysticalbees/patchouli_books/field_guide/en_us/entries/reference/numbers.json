@@ -16,8 +16,8 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)Garden Post reach: 3 blocks (7x7), 1 up or down$(li)Wreath: 25%$(li)Bloom Bundle: 1.5x$(li)Essence Charm: 5% per tier$(li)Crossing: 5% a visit, 1 block gap, 1 min$(li)Hybrid Pollen: 15% drop, 5x crossing",
-   "title": "Garden Posts and Crossing"
+   "text": "$(li)Garden Post reach: 3 blocks (7x7), 1 up or down$(li)Wreath: 25%$(li)Bloom Bundle: 1.5x$(li)Essence Charm: 5% per tier$(li)Crown crop: +10% with Bloom Bees near",
+   "title": "Garden Posts"
   },
   {
    "type": "patchouli:text",
@@ -36,7 +36,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)Ancient Amber: about 1 brush in 12$(li)Ancient Bee: twice as slow, normal with a Moon hive within 8$(li)Ancient Nectar: 1 comb in 10$(li)Heirloom crops: Thriving lasts 2x$(li)Field Notes: about 1 chest in 7, or 3 emeralds$(li)Full moon: Moon hives 2x, Moonpetal spreads 1 time in 10$(li)Thunder nests: 1 try per 8 chunks",
+   "text": "$(li)Ancient Amber: about 1 brush in 12$(li)Ancient Bee: twice as slow, normal with a Moon hive within 8$(li)Field Notes: about 1 chest in 7, or 3 emeralds$(li)Full moon: Moon hives 2x, Moonpetal spreads 1 time in 10$(li)Thunder nests: 1 try per 8 chunks",
    "title": "Discoveries"
   },
   {

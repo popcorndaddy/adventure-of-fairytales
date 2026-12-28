@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalagriculture:stormbloom_essence",
+    "mysticalagriculture:cinderbloom_essence",
+    "mysticalagriculture:rimebloom_essence",
+    "mysticalagriculture:mossbloom_essence",
+    "mysticalagriculture:duskshade_essence"
+  ]
+}

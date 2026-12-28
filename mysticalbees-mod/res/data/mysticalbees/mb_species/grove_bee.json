@@ -1,0 +1,17 @@
+{
+  "climate": "mild",
+  "flower": "mysticalbees:flowers/grove",
+  "primary_color": "#839a46",
+  "secondary_color": "#5c3f25",
+  "genes": {
+    "temper": 1,
+    "endurance": 2,
+    "productivity": 1
+  },
+  "job": "thorn_guard",
+  "tend_radius": 6,
+  "comb": "mysticalbees:grove_comb",
+  "flower_blocks": [
+    "minecraft:moss_block"
+  ]
+}

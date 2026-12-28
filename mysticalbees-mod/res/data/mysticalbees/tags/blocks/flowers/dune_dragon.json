@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalbees:dune_dragonbloom",
+    {
+      "id": "iceandfire:dragonscale_sandstone",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscale_red_sand",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscale_saffron",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscale_ashen",
+      "required": false
+    }
+  ]
+}

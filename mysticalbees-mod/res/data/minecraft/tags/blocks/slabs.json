@@ -2,6 +2,22 @@
   "replace": false,
   "values": [
     "mysticalbees:smooth_beeswax_slab",
-    "mysticalbees:beeswax_tile_slab"
+    "mysticalbees:beeswax_tile_slab",
+    "mysticalbees:beeswax_brick_slab",
+    "mysticalbees:smooth_soul_wax_slab",
+    "mysticalbees:soul_wax_brick_slab",
+    "mysticalbees:soul_wax_tile_slab",
+    "mysticalbees:smooth_glow_wax_slab",
+    "mysticalbees:glow_wax_brick_slab",
+    "mysticalbees:glow_wax_tile_slab",
+    "mysticalbees:smooth_ancient_wax_slab",
+    "mysticalbees:ancient_wax_brick_slab",
+    "mysticalbees:ancient_wax_tile_slab",
+    "mysticalbees:smooth_frost_wax_slab",
+    "mysticalbees:frost_wax_brick_slab",
+    "mysticalbees:frost_wax_tile_slab",
+    "mysticalbees:hive_stone_slab",
+    "mysticalbees:hive_deepslate_slab",
+    "mysticalbees:hive_blackstone_slab"
   ]
 }

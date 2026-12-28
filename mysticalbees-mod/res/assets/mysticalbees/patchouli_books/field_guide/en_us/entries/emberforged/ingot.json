@@ -1,0 +1,38 @@
+{
+ "name": "The Emberforged Ingot",
+ "icon": "mysticalbees:emberforged_ingot",
+ "category": "mysticalbees:emberforged",
+ "sortnum": 1,
+ "pages": [
+  {
+   "type": "mysticalbees:infusion",
+   "header": "Emberforged Ingot",
+   "center": "minecraft:netherite_ingot",
+   "output": "mysticalbees:emberforged_ingot",
+   "text": "A Netherite Ingot in the middle; Insanium Ingots, Crown Essence, the set bee's essence and the set pollen round it.",
+   "i1": "mysticalagradditions:insanium_ingot",
+   "i2": "mysticalbees:ember_essence",
+   "i3": "mysticalagriculture:crownflower_essence",
+   "i4": "mysticalbees:smoulder_pollen",
+   "i5": "mysticalagradditions:insanium_ingot",
+   "i6": "mysticalbees:ember_essence",
+   "i7": "mysticalagriculture:crownflower_essence",
+   "i8": "mysticalbees:smoulder_pollen"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Each armour piece is the Fire dragon's scale armour piece of that kind, ringed by 8 ingots: $(bold)32$() for a full set. The big weapons and the staff take a dragon bone for a handle.$(br2)The set bee's essence comes from Ember Bees.",
+   "title": "Then Craft"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/emberforged_helmet",
+   "recipe2": "mysticalbees:sets/emberforged_chestplate"
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/emberforged_leggings",
+   "recipe2": "mysticalbees:sets/emberforged_boots"
+  }
+ ]
+}

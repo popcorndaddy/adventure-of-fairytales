@@ -1,0 +1,29 @@
+{
+  "type": "aof_industry:pressing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "aof_industry"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:mod_loaded",
+        "modid": "betterarcheology"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "mysticalbees:ancient_comb"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "minecraft:clay_ball",
+    "count": 2
+  },
+  "time": 80
+}

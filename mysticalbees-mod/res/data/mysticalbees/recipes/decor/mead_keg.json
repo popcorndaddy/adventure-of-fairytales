@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BN",
+    "SS"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:barrel"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:mead_keg",
+    "count": 1
+  }
+}

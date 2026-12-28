@@ -10,16 +10,16 @@
    "name": "Ember Bee",
    "scale": 1.0,
    "offset": 0.1,
-   "text": "A fierce bee born from lava. Its flowers are the Emberbell, magma blocks and nether wart. It likes the heat."
+   "text": "A fierce bee of the Nether. Its flowers are the Emberbell, magma blocks and nether wart. It likes the heat."
   },
   {
    "type": "patchouli:text",
-   "text": "Keep $(l:mysticalbees:bees/cinder)Cinder Bees$(/l) in a hive with lava within $(bold)4 blocks$(). Each time one comes out, it may become an Ember Bee: about 1 time in 20, and always by its tenth trip. It keeps its genes and its name.$(br2)This is the only way to get one.",
-   "title": "How to Get One"
+   "text": "Ember Bees nest in basalt deltas. Otherwise one is made from a Cinder Bee by the $(l:mysticalbees:shrine/rituals)Ember ritual$(/l) at the shrine.",
+   "title": "Finding One"
   },
   {
    "type": "patchouli:text",
-   "text": "Furnaces, smokers and blast furnaces within 4 blocks of an Ember Bee hive cook about a quarter faster while they're lit.",
+   "text": "Hostile mobs that come near an Ember Bee's hive catch fire. Players and pets never do.",
    "title": "Its Job"
   },
   {

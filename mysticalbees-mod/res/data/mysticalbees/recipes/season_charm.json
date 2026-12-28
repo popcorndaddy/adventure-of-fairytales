@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "FCW",
+    " N "
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:string"
+    },
+    "F": {
+      "tag": "minecraft:small_flowers"
+    },
+    "C": {
+      "item": "minecraft:clock"
+    },
+    "W": {
+      "item": "minecraft:wheat"
+    },
+    "N": {
+      "item": "minecraft:snowball"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:season_charm"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "sereneseasons"
+    }
+  ]
+}

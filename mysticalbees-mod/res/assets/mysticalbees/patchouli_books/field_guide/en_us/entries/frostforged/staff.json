@@ -1,0 +1,23 @@
+{
+ "name": "Glacier Staff",
+ "icon": "mysticalbees:glacier_staff",
+ "category": "mysticalbees:frostforged",
+ "sortnum": 5,
+ "pages": [
+  {
+   "type": "patchouli:spotlight",
+   "item": "mysticalbees:glacier_staff",
+   "title": "Walls of Ice",
+   "text": "Right-click, for $(bold)30 Frost$(), to raise a wall of ice $(bold)3 blocks wide and 2 high$() where you look, up to 8 blocks away. Mobs can't walk through it and arrows stop in it. It cracks after 4 seconds and shatters after 6, and never leaves blocks behind."
+  },
+  {
+   "type": "patchouli:text",
+   "title": "Iron's Spells",
+   "text": "In your main hand it counts as an ice staff: +25% ice spell power, +10% spell power and +200 mana."
+  },
+  {
+   "type": "patchouli:crafting",
+   "recipe": "mysticalbees:sets/glacier_staff"
+  }
+ ]
+}

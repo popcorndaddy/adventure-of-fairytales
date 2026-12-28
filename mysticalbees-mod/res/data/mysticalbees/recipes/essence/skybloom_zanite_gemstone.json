@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "aether"
+    }
+  ],
+  "category": "misc",
+  "pattern": [
+    " E ",
+    "EEE",
+    " E "
+  ],
+  "key": {
+    "E": {
+      "item": "mysticalagriculture:skybloom_essence"
+    }
+  },
+  "result": {
+    "item": "aether:zanite_gemstone",
+    "count": 2
+  }
+}

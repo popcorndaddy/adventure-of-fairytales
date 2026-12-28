@@ -18,6 +18,11 @@
    "type": "patchouli:text",
    "text": "Look at a crop with $(item)Jade$() to see its state:$(li)$(bold)Thriving: 7 min left$() means it is Thriving for that long$(li)$(bold)Healthy$() means one more bee visit (or two) can make it Thriving",
    "title": "Checking a Crop"
+  },
+  {
+   "type": "patchouli:text",
+   "text": "Inside a $(bold)Mister$()'s patch, Thriving lasts $(bold)twice as long$() and a Thriving crop gets one more growth roll in 7. The crops still need bees to become Thriving.",
+   "title": "The Mister"
   }
  ]
 }

@@ -1,32 +1,32 @@
 {
   "type": "mysticalagriculture:infusion",
   "input": {
-    "item": "mysticalagriculture:inferium_seeds"
+    "item": "mysticalagriculture:prosperity_seed_base"
   },
   "ingredients": [
     {
-      "item": "mysticalbees:bloom_pollen"
+      "item": "mysticalagriculture:prudentium_essence"
     },
     {
-      "item": "minecraft:honeycomb"
+      "item": "mysticalagriculture:inferium_essence"
     },
     {
       "item": "mysticalagriculture:prudentium_essence"
     },
     {
-      "item": "minecraft:honeycomb"
-    },
-    {
       "item": "mysticalbees:bloom_pollen"
-    },
-    {
-      "item": "minecraft:honeycomb"
     },
     {
       "item": "mysticalagriculture:prudentium_essence"
     },
     {
-      "item": "minecraft:honeycomb"
+      "item": "mysticalagriculture:inferium_essence"
+    },
+    {
+      "item": "mysticalagriculture:prudentium_essence"
+    },
+    {
+      "item": "mysticalbees:bloom_pollen"
     }
   ],
   "result": {
