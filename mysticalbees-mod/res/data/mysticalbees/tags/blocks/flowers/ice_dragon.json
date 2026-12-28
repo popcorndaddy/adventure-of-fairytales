@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "mysticalbees:ice_dragonbloom",
     {
       "id": "iceandfire:dragonscale_blue",
       "required": false

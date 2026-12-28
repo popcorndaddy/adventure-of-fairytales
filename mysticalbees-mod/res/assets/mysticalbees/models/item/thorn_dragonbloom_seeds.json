@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mysticalbees:item/thorn_dragonbloom_seeds"
+  }
+}

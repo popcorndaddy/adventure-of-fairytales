@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mysticalbees:item/dune_dragonbloom_seeds"
+  }
+}

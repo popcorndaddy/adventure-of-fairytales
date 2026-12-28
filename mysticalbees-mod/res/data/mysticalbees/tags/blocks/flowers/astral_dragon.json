@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "mysticalbees:astral_dragonbloom",
     {
       "id": "iceandfire:dragonscale_midnight",
       "required": false
