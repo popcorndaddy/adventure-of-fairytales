@@ -12,6 +12,10 @@ How the story reaches the player:
 - **People:** the seven mentors and the side-story characters.
 - **Lore books** in chests, and what villagers say.
 
+**Open world first.** The acts are not levels. Nothing in the story ever locks the player out of anything or tells them
+where to go. Each story moment is set off by something the player does anyway, in whatever order they do it. The
+full rules are in "How the story plays in game" at the end of this file.
+
 ---
 
 ## Act I: First Days
@@ -25,9 +29,10 @@ first letter.
    family's fault. "Get a roof over your head before dark. Everything else can wait until morning."
 2. *(after the first night)* *"You're still alive. Good."* The twelve eyes, what they lock, and why every beast that
    carries one is suddenly so angry: someone is hunting them.
-3. *(after the first eye)* *"Now you know what they're like."* She admits the someone is her little brother.
+3. *(after your first eye, from any beast)* *"Now you know what they're like."* She admits the someone is her little brother.
 
-**The beasts and their pages**
+**The beasts and their pages** (listed by act because that's roughly when most players meet them; any beast can be
+fought at any time, and every page makes sense on its own)
 - **The Ferrous Wroughtnaut, "The Last Guard":** an iron giant King Alden built for the war. When the war ended,
   nobody told him. He's been guarding an empty armoury ever since.
 - **The Frostmaw, "The Winter Mother":** her cubs were taken during the war. She has kept the north frozen so
@@ -43,7 +48,7 @@ first letter.
 - **The Leafy Travelers** turn up. One follows you and won't leave. (The lore later explains why: they can feel
   where the Hollow is wearing thin, and they stay near people who might stop it.)
 
-**End of Act I: Ash's first letter.** Polite, tired and sincere. He tells you to stop, because you don't understand
+**Ash's first letter** (when you have three eyes). Polite, tired and sincere. He tells you to stop, because you don't understand
 what you're helping. "Ask my sister what our family did. Ask her why the dragons are wild."
 
 ---
@@ -52,7 +57,8 @@ what you're helping. "Ask my sister what our family did. Ask her why the dragons
 
 **Mira's letters**
 4. *"About my brother."* Ash as a boy: funny, kind, terrible at fishing. Ash as a father, and Lily.
-5. *(after the Dead King)* *"So now you know."* The truth about Rose and the Dragon Mother, and how ashamed Mira was
+5. *(the first time you learn the truth about Rose, from the Dead King's page, Rose's diary or the right lore book)*
+   *"So now you know."* The truth about Rose and the Dragon Mother, and how ashamed Mira was
    when she found out.
 
 **The beasts and their pages**
@@ -70,7 +76,7 @@ what you're helping. "Ask my sister what our family did. Ask her why the dragons
   Mabel's own great-great-grandmother.
 - **Finn** turns up, wanting to sell you a page from Queen Rose's diary. His side story starts here.
 
-**End of Act II: Ash's letter about Lily.** No anger in it. Just what happened: the morning, the smoke, what he
+**Ash's letter about Lily** (when you have six eyes). No anger in it. Just what happened: the morning, the smoke, what he
 found. "If you had the chance to make sure it never happened to anyone else, wouldn't you take it?" It's the letter
 that should make the player put the controller down for a second.
 
@@ -79,8 +85,8 @@ that should make the player put the controller down for a second.
 ## Act III: Legends of the Deep
 
 **Mira's letters** (shorter now, the handwriting worse, written from somewhere strange)
-6. *"Something is wrong down here."* She's found Ash's stronghold, and something under it.
-7. *"Don't trust the quiet."* Barely a page. She thinks something has been talking to Ash.
+6. *(nine eyes)* *"Something is wrong down here."* She's found Ash's stronghold, and something under it.
+7. *(the first grey patch you see)* *"Don't trust the quiet."* Barely a page. She thinks something has been talking to Ash.
 8. *(after Sir Gareth)* *"I'm sorry about Gareth."* She knew him. One line about what he was like when he was young.
 
 **The beasts and their pages**
@@ -92,10 +98,12 @@ that should make the player put the controller down for a second.
 - **The Ancient Remnant, "The First Tomb":** where Rose was buried. The Remnant guards her, and her last diary entry.
 - **The Leviathan, "The Drowned City":** a city that sank during the war. The Leviathan was its guardian, and still is.
 
-**Sir Gareth's death.** The grey patches break through near a village. Gareth holds the gate while you get the
+**Sir Gareth's death** (after ten eyes, at the next village you visit, so it happens where you are). The grey patches
+break through near a village. Gareth holds the gate while you get the
 villagers out. He asks you to tell Robin something. *(Robin's side story ends with you delivering it.)*
 
-**Into the edge of the Hollow.** Big Tom shows you the way down, below the bedrock. Colour drains away; the ghost
+**Into the edge of the Hollow** (whenever you get there). Big Tom shows you the way down, below the bedrock, or a
+player who digs through a grey patch finds it alone. Colour drains away; the ghost
 scenes start. Ash's stronghold is empty. Past it, you find Mira.
 
 **Meeting Mira.** She has been holding the Hollow's darkness back by herself for months, and it has nearly used her
@@ -111,7 +119,7 @@ up. You can see through her. She has a few minutes:
 
 ## Act IV: The End
 
-**Ash's last letter before the End.** He knows you have the eyes. He's not angry. He asks you to let him come with you.
+**Ash's last letter** (twelve eyes). He knows you have the eyes. He's not angry. He asks you to let him come with you.
 You can't answer, so he comes anyway.
 
 **The Gatekeeper.** Rose's guard at the portal: "Let no one through." He tells you, as he fights, that he has been
@@ -175,6 +183,40 @@ Grouped by what they cover:
 - **The Hollow (5):** a miner who went too deep; a scholar who mapped the grey patches; a page in Ash's handwriting.
 - **Everyday life (7):** a tavern menu with a story on the back; a lullaby book; a farmer's almanac with notes in the
   margins; a love letter; a recipe for dragon-safe bread.
+
+## How the story plays in game
+
+The story has to fit how people really play Minecraft: wandering off, fighting what they find, coming back weeks later.
+
+**1. Nothing is locked by the story.** You can go to the Nether on day two, fight the Leviathan before the
+Wroughtnaut, or ignore the story for a month. The story never stops you, never sends you anywhere, and never takes
+control of your character. There are no cutscenes.
+
+**2. The story follows what you do, not a list.** Story moments are set off by things you do anyway:
+- **Eye count**, not which beast. Mira's and Ash's letters come at 1, 3, 6, 9 and 12 eyes, whichever beasts they came
+  from, so the letters always match how far along you are.
+- **Firsts:** your first night, first trip to the Nether, first grey patch, first visit to the Hollow.
+- **What you've learned.** The big truth (Queen Rose and the Dragon Mother) can be found in three places: the Dead
+  King's page, Rose's diary pages or a lore book. Whichever you find first sets off Mira's letter about it.
+
+**3. Every piece makes sense alone.** Each beast's page is a complete small story. Each lore book is complete. Read
+them in any order and they still work; read more and the picture fills in. Like Dark Souls or Hollow Knight, the
+story is something you put together, not something you're walked through.
+
+**4. Letters wait for a quiet moment.** Bramble only runs up with a letter when you're not fighting, not in a cave
+and not in another dimension. A small pop-up says he's on the way. If you're busy, he waits.
+
+**5. People are in the world, not in your way.** Mentors and side-story characters live in villages, camps and ruins,
+the way villagers do. You meet them when you come across them. Each one is optional, and each one is worth finding.
+
+**6. Choices come from what you did.** Nobody asks you to pick from a menu. If you found Finn and Granny Hazel and
+went to the Hollow before the End, you have the lullaby and the fight changes. If you didn't, you get the old fight.
+Both are real endings; neither is a failure.
+
+**7. Teams share the story.** In multiplayer, everyone on a team gets the letters and pages together.
+
+**8. The questbook keeps track, quietly.** A story chapter lists the moments you've reached, like a journal, with
+nothing locked and nothing you have to do in order.
 
 ## Questions for Colten
 
