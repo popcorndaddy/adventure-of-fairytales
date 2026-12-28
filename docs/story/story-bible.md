@@ -1,6 +1,7 @@
 # The Dragon Mother: story outline (DRAFT 3, for Colten)
 
-Status: DRAFT, waiting for the owner. Draft 2 (27 Dec): the owner found draft 1 confusing ("storytellers",
+Status: APPROVED by the owner (27 Dec, "this is a great story i like this so much better"). The detailed outline is
+`docs/story/acts.md`. Draft 2 (27 Dec): the owner found draft 1 confusing ("storytellers",
 "unwriting", hard names). This version keeps the feelings and drops the confusing parts: no word magic, easy names,
 one clear plot. Draft 3 (27 Dec): owner liked draft 2; the Hollow becomes "the end after the end" with the real
 villain, a visit there before the End brings a major choice that changes the dragon fight and the ending, and NPCs
