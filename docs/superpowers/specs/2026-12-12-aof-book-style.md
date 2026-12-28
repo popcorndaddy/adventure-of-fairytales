@@ -44,7 +44,7 @@ one writer's shelf.
 
 | Book | Leather | Gilt | Accent ink | Emblem | Item mark |
 |---|---|---|---|---|---|
-| Adventure Book | oxblood red | brass | red | the broken King's Crown | gilt crown, red stone |
+| Adventure Book | oxblood red | brass | red | (none; the old crown went with the old story) | gilt star (owner, 27 Dec: "i like it so keep it") |
 | Book of Creatures | field green | brass | red | gilt paw | gilt paw |
 | Mystical Bees Field Guide | storm slate | honey | storm blue | honeycomb cell struck by a bolt | honeycomb with a cyan spark |
 | Storage and Industry | to design with the mod | | | | |
