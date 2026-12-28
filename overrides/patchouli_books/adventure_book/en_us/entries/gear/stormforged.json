@@ -7,34 +7,11 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "The strongest gear in the pack, made with Mystical Bees materials: Stormforged armor, sword and longbow."
+			"text": "Stormforged is the strongest gear in the pack, and the end of Mystical Bees: storm-charged armour, weapons and tools made from what the storm bees and their crops produce."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Each piece is an upgrade to Awakened Supremium, made at a Smithing Table with a $(l:gear/stormforged#storm_core)Storm Core$(/l) and its own $(l:gear/stormforged#stormforged_helmet_plating)Plating$(/l). Enchantments and augments carry over.$(br2)$(li)Wear the full set and any hostile mob that hurts you is struck by lightning, which jumps to others nearby."
-		},
-		{
-			"type": "patchouli:text",
-			"text": "$(li)The sword's hits chain lightning to nearby hostiles. So do $(l:gear/stormforged#stormcharged_arrow)Stormcharged Arrows$(/l) fired from the longbow.$(li)The lightning never touches players, pets or villagers."
-		},
-		{
-			"type": "patchouli:spotlight",
-			"item": "mysticalbees:storm_core",
-			"text": "Made on the Infusion Altar. One for each piece you upgrade.",
-			"link_recipe": true,
-			"anchor": "storm_core"
-		},
-		{
-			"type": "patchouli:spotlight",
-			"item": "mysticalbees:stormforged_helmet_plating,mysticalbees:stormforged_chestplate_plating,mysticalbees:stormforged_leggings_plating,mysticalbees:stormforged_boots_plating,mysticalbees:stormforged_sword_plating,mysticalbees:stormforged_bow_plating",
-			"text": "Plates and Wardweave, shaped to each piece.",
-			"link_recipe": true,
-			"anchor": "stormforged_helmet_plating"
-		},
-		{
-			"type": "patchouli:crafting",
-			"recipe": "mysticalbees:stormcharged_arrow",
-			"anchor": "stormcharged_arrow"
+			"text": "Its recipes and powers are still growing with the mod, so the Mystical Bees Field Guide is the place to read about it: the button below opens it."
 		},
 		{
 			"type": "patchouli:aof_guide",
@@ -47,12 +24,6 @@
 		}
 	],
 	"extra_recipe_mappings": {
-		"mysticalbees:storm_core": 0,
-		"mysticalbees:stormforged_helmet": 0,
-		"mysticalbees:stormforged_chestplate": 0,
-		"mysticalbees:stormforged_leggings": 0,
-		"mysticalbees:stormforged_boots": 0,
-		"mysticalbees:stormforged_sword": 0,
-		"mysticalbees:stormforged_bow": 0
+		"mysticalbees:stormforged_chestplate": 0
 	}
 }

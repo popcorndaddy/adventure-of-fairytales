@@ -439,18 +439,10 @@ JEI will tell you which boss each weapon needs.
 """, [spot('soulsweapons:leviathan_axe'), spot('soulsweapons:mjolnir')], sort=4)
 
 entry('gear', 'stormforged', 'Stormforged', 'mysticalbees:stormforged_chestplate', """
-The strongest gear in the pack, made with Mystical Bees materials: Stormforged armor, sword and longbow.
+Stormforged is the strongest gear in the pack, and the end of Mystical Bees: storm-charged armour, weapons and tools made from what the storm bees and their crops produce.
 
-Each piece is an upgrade to Awakened Supremium, made at a Smithing Table with a $(item)Storm Core$() and its own $(item)Plating$(). Enchantments and augments carry over.
-
-$(li)Wear the full set and any hostile mob that hurts you is struck by lightning, which jumps to others nearby.
-$(li)The sword's hits chain lightning to nearby hostiles. So do $(item)Stormcharged Arrows$() fired from the longbow.
-$(li)The lightning never touches players, pets or villagers.
-""", [spot('mysticalbees:storm_core', 'Made on the Infusion Altar. One for each piece you upgrade.'),
-      spot('mysticalbees:stormforged_helmet_plating,mysticalbees:stormforged_chestplate_plating,mysticalbees:stormforged_leggings_plating,mysticalbees:stormforged_boots_plating,mysticalbees:stormforged_sword_plating,mysticalbees:stormforged_bow_plating', 'Plates and Wardweave, shaped to each piece.'),
-      craft('mysticalbees:stormcharged_arrow')],
-      maps=['mysticalbees:storm_core', 'mysticalbees:stormforged_helmet', 'mysticalbees:stormforged_chestplate', 'mysticalbees:stormforged_leggings',
-            'mysticalbees:stormforged_boots', 'mysticalbees:stormforged_sword', 'mysticalbees:stormforged_bow'], sort=5)
+Its recipes and powers are still growing with the mod, so the Mystical Bees Field Guide is the place to read about it: the button below opens it.
+""", maps=['mysticalbees:stormforged_chestplate'], sort=5)
 
 # ================================================================ TRINKETS
 entry('trinkets', 'curios', 'Worn Items', 'minecraft:totem_of_undying', """
