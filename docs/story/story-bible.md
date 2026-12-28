@@ -99,7 +99,7 @@ You go there **twice**:
 1. **Before the End (Act III):** to the edge, where you find Mira and make the big choice.
 2. **After the End (Act V):** all the way down, to face the Hollow King. The end after the end.
 
-## 6. The story, act by act (the same four acts as the questbook)
+## 6. The story, act by act (Acts I to IV follow the questbook chapters; Act V is the Hollow)
 
 **Act I: First Days.** You wake on a road with Mira's journal. Bramble brings her first letter. You fight your first
 beasts (the Ferrous Wroughtnaut, the Frostmaw, Umvuthi, Sir Pumpkinhead) and each one gives you an eye and a new page
