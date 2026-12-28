@@ -60,6 +60,6 @@ scales, wing skin, starfire, shadow fire, the spirit): `rework_b6/dragon_ritual_
 - Rune picks for the rituals, put to the owner and not yet answered: Fire, Ice and Lightning their own runes, Astral the
   Ender rune, Thorn the Nature rune, **Dune the Protection rune and Umbral the Evocation rune** (Iron's has no sand or
   shadow rune). Tags `mysticalbees:shrine_runes/<k>_dragon`, easy to change.
-- Main's request (board, 27 Dec): caves for the Dune, Astral and Thorn dragons, so their stage 5 dragons sleep in a den
+- Duet's request to Main (board, 27 Dec 15:15): caves for the Dune, Astral and Thorn dragons, so their stage 5 dragons sleep in a den
   with a nest beside them like Umbral's.
 - Batches 7 to 10 of the rework plan are next.
