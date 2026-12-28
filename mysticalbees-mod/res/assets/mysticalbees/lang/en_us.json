@@ -837,5 +837,8 @@
   "note.mysticalbees.green_knight": "A knight in green",
   "note.mysticalbees.keening": "Crying in the dark",
   "note.mysticalbees.crowned": "A crowned dragon",
-  "entity.mysticalbees.egg.elder_wyrm": "Elder Wyrm"
+  "entity.mysticalbees.egg.elder_wyrm": "Elder Wyrm",
+  "crop.mysticalbees.goldengrain": "Goldengrain",
+  "crop.mysticalbees.witchbloom": "Witchbloom",
+  "crop.mysticalbees.skybloom": "Skybloom"
 }

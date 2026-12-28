@@ -11,7 +11,7 @@ import com.blakebr0.mysticalagriculture.api.lib.PluginConfig;
 import com.blakebr0.mysticalagriculture.api.registry.ICropRegistry;
 import net.minecraft.resources.ResourceLocation;
 
-/** Registers the seven Mystical Bees hybrids as real Mystical Agriculture crops. */
+/** Registers the ten Mystical Bees hybrids as real Mystical Agriculture crops. */
 @MysticalAgriculturePlugin
 public class MBCropPlugin implements IMysticalAgriculturePlugin {
     @Override
@@ -33,6 +33,10 @@ public class MBCropPlugin implements IMysticalAgriculturePlugin {
         registry.register(crop("rimebloom", CropTier.TWO, CropTextures.FLOWER_ROCK_BLANK, CropTextures.ESSENCE_GEM_BLANK, 0x8CDDF5));
         registry.register(crop("mossbloom", CropTier.THREE, CropTextures.FLOWER_DUST_BLANK, CropTextures.ESSENCE_DUST_BLANK, 0x7DB33A));
         registry.register(crop("duskshade", CropTier.FIVE, CropTextures.FLOWER_FACE_BLANK, CropTextures.ESSENCE_QUARTZ_BLANK, 0x7A52A8));
+        // batch 2's side hybrids into other mods (owner, 27 Dec), at Tertium: their recipes need their mod loaded
+        registry.register(crop("goldengrain", CropTier.THREE, CropTextures.FLOWER_DUST_BLANK, CropTextures.ESSENCE_DUST_BLANK, 0xE0B84A));
+        registry.register(crop("witchbloom", CropTier.THREE, CropTextures.FLOWER_FACE_BLANK, CropTextures.ESSENCE_FLAME_BLANK, 0xB0508A));
+        registry.register(crop("skybloom", CropTier.THREE, CropTextures.FLOWER_ROCK_BLANK, CropTextures.ESSENCE_GEM_BLANK, 0xF2E38A));
     }
 
     private static Crop crop(String name, CropTier tier, ResourceLocation flower, ResourceLocation essence, int color) {

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hexerei"
+    }
+  ],
+  "category": "misc",
+  "pattern": [
+    " EE",
+    "EE "
+  ],
+  "key": {
+    "E": {
+      "item": "mysticalagriculture:witchbloom_essence"
+    }
+  },
+  "result": {
+    "item": "hexerei:yellow_dock_leaves",
+    "count": 6
+  }
+}

@@ -10,6 +10,6 @@ public final class BeeList {
             "knightmetal", "fiery_ingot", "honeybloom");
     /** The hybrid crops (registered as Mystical Agriculture crops by MBCropPlugin). The "honeybloom" bee is the Nursery Bee. */
     public static final List<String> HYBRIDS = List.of("honeybloom", "stormbloom", "crownflower",
-            "cinderbloom", "rimebloom", "mossbloom", "duskshade");
+            "cinderbloom", "rimebloom", "mossbloom", "duskshade", "goldengrain", "witchbloom", "skybloom");
     private BeeList() {}
 }

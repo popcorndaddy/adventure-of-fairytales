@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "category": "misc",
+  "pattern": [
+    "E E",
+    " E "
+  ],
+  "key": {
+    "E": {
+      "item": "mysticalagriculture:goldengrain_essence"
+    }
+  },
+  "result": {
+    "item": "farmersdelight:rice",
+    "count": 6
+  }
+}
