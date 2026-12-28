@@ -18,8 +18,8 @@ SYM = {
     'ranger': shield(["..www", "...sw", "..w.w", ".w...", "s.."]),
     'mage':   shield(["..w..", "..w..", "wwwws", "..s..", ".s."]),
     'farmer': shield(["..w..", ".wws.", "..w..", ".wws.", ".s."]),
-    'miner':  shield([".www.", "w..ws", "..s.s", ".s...", "s.."]),
-    'rogue':  shield([".ww..", "w....", "w..w.", "w....", ".ww"]),
+    'miner':  shield([".www.", "w.s.w", "..s..", "..s..", ".s."]),
+    'rogue':  shield(["..ww.", ".ws..", ".w..w", ".ws..", ".ww"]),
 }
 def rgb(h): return ((h >> 16) & 255, (h >> 8) & 255, h & 255)
 def mix(a, b, t): return tuple(int(a[i] * (1 - t) + b[i] * t) for i in range(3))
