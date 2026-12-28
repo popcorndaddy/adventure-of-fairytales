@@ -1,0 +1,22 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+[[mods]]
+modId="aof_title"
+version="1.0.0"
+displayName="AOF: Title Screen"
+authors="Colten and popcorndaddy"
+description='''The Adventures of Fairytale title screen: a living campfire scene with your own character beside the fire.'''
+displayTest="IGNORE_ALL_VERSION"
+[[dependencies.aof_title]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.aof_title]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
