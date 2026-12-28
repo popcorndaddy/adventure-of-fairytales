@@ -56,7 +56,28 @@ How it runs:
 - [ ] Performance mods' settings checked; default video and JVM settings chosen for the pack.
 - [ ] No mod or script running heavy work every tick for no reason (spark and code review of our mods).
 
-## 6. Release
+## 6. Wording and layout, the last pass (owner, 28 Dec 2026)
+Runs after sections 1 to 5, once no more text is changing. The owner's ask: every quest, JEI page, book, explanation,
+menu and interface reads as simply and clearly as vanilla and the major mods and modpacks (`docs/writing-standard.md`),
+with no overlapping text, strange characters or text running off a page.
+
+Already redone, so proofread rather than rewrite: the four new quest chapters (226 quests) and the Adventure Book
+(121 entries) on 27 Dec, the Artificer's Journal and Industry JEI pages on 23 Dec. Duet is rewriting the Field Guide,
+Mystical Bees JEI notes and its 74 quests (board row 232, on Duet's branch); check them once that row is done.
+
+- [ ] Quests: every title and description proofread. Known: about 20 British spellings ("armour"); the pack's text
+      uses vanilla's US English ("armor").
+- [ ] Adventure Book, Artificer's Journal, Field Guide and Book of Creatures proofread.
+- [ ] Full wording pass where no earlier one was found: Buddies and Bosses, the four new dragons, AOF Weather, the
+      class screen, and item tooltips and JEI pages across our mods.
+- [ ] Every book page fits: text, titles, recipes, pictures and buttons. `tools/book_check2.py` covers the Adventure
+      Book only; the other books need the same check.
+- [ ] Every quest page and every screen of ours (Industry machines, Assembler, Blueprint Table, Core, Quarry, Sorting
+      Station, Pouch, Ledger, class screen) checked at several GUI scales and window sizes.
+- [ ] No raw translation keys, stray format codes or missing characters.
+- [ ] The owner looks over a short list of screens in game (ask ahead of time).
+
+## 7. Release
 - [ ] Version numbers bumped everywhere (manifest, our mods, README "New in").
 - [ ] Release zip built from `git ls-files overrides` + manifest + modlist; installed fresh through the CurseForge
       app and played from a new world through the first hour.
