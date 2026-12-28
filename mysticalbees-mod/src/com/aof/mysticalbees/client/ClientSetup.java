@@ -85,6 +85,7 @@ public final class ClientSetup {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(AxeRenderer.class);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(ShrineGhost.class);   // the shrine's build outline
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(ShrineScreen.class);  // the rituals' shake, flash and darkness
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(EchoSense.class);     // the Echo tonic's cave ping (batch 7)
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(DaggerRenderer.class);   // the daggers' second blade and alternating swings   // the greataxe: which player is being drawn
         if (AxeRenderer.ANIMATED) com.aof.mysticalbees.client.compat.AxeAnimLayer.register();   // its body animation, with playerAnimator
         e.enqueueWork(() -> {

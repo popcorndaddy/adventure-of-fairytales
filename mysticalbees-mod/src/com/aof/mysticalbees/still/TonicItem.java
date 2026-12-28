@@ -58,6 +58,8 @@ public class TonicItem extends Item {
             tip.add(line.withStyle(ChatFormatting.BLUE));
         }
         if (effects.isEmpty()) tip.add(Component.translatable("tooltip.mysticalbees.tonic." + t.id).withStyle(t.world ? ChatFormatting.GRAY : ChatFormatting.BLUE));
+        String extra = "tooltip.mysticalbees.tonic." + t.id + ".extra";   // what its own effect does, in plain words
+        if (net.minecraft.locale.Language.getInstance().has(extra)) tip.add(Component.translatable(extra).withStyle(ChatFormatting.GRAY));
     }
 
     @Override public UseAnim getUseAnimation(ItemStack stack) { return splash ? UseAnim.NONE : UseAnim.DRINK; }

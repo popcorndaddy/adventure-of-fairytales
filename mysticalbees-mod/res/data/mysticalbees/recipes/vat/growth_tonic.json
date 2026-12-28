@@ -1,0 +1,43 @@
+{
+  "type": "aof_industry:vat_mixing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "aof_industry"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "mysticalagriculture"
+    }
+  ],
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:honey_bottle"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:glass_bottle"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "mysticalagriculture:inferium_essence"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "mysticalbees:splash_tonic",
+    "count": 3,
+    "nbt": {
+      "Tonic": "growth"
+    }
+  },
+  "heat": true,
+  "time": 400,
+  "colour": "#7CC243"
+}

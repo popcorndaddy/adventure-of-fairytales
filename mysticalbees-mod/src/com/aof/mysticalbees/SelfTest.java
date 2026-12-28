@@ -2026,8 +2026,21 @@ public final class SelfTest {
 
         FakePlayer fp = FakePlayerFactory.getMinecraft(level);
         com.aof.mysticalbees.still.TonicEffects.drink(com.aof.mysticalbees.still.TonicRules.Tonic.STORM, fp, 200);
-        check(fp.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED) && fp.hasEffect(net.minecraft.world.effect.MobEffects.DIG_SPEED),
-                "A Storm tonic gives Speed and Haste", "effects " + fp.getActiveEffects());
+        check(fp.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED) && fp.hasEffect(com.aof.mysticalbees.still.Still.GALE.get()),
+                "A Storm tonic gives Speed and Gale", "effects " + fp.getActiveEffects());
+        fp.removeAllEffects();
+        com.aof.mysticalbees.still.TonicEffects.drink(com.aof.mysticalbees.still.TonicRules.Tonic.FIRE_DRAGON, fp, 200);
+        var breath = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE)
+                .getHolder(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, new net.minecraft.resources.ResourceLocation("iceandfire", "dragon_fire")));
+        if (breath.isPresent()) {
+            var attack = new net.minecraftforge.event.entity.living.LivingAttackEvent(fp, new net.minecraft.world.damagesource.DamageSource(breath.get()), 20);
+            MinecraftForge.EVENT_BUS.post(attack);
+            check(attack.isCanceled(), "A Fire Dragon tonic keeps fire dragon breath off", "the breath still landed");
+        }
+        fp.removeAllEffects();
+        com.aof.mysticalbees.still.TonicEffects.drink(com.aof.mysticalbees.still.TonicRules.Tonic.GROVE, fp, 200);
+        check(fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE) >= 1.0,
+                "A Grove tonic stops knockback", "knockback resistance " + fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE));
         fp.setTicksFrozen(100);
         new com.aof.mysticalbees.still.TonicEffects.FrostWard().applyEffectTick(fp, 0);
         check(fp.getTicksFrozen() == 0, "Frost Ward stops freezing", "frozen " + fp.getTicksFrozen());
