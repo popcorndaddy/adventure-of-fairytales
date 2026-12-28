@@ -1,6 +1,6 @@
 # The Dragon Mother: the story act by act (DRAFT 1, for Colten)
 
-Status: DRAFT, waiting for the owner. Built on the approved outline, `docs/story/story-bible.md`. This is still an
+Status: ON HOLD (owner, 27 Dec: "lets put this to the side for now ... this is good though, save it"). Liked by the owner; not yet built. Built on the approved outline, `docs/story/story-bible.md`. This is still an
 outline: who says what and when, not the final text. Once it's approved, the real book pages, letters, lore books and
 NPC lines get written from it, plain and clear (`docs/writing-standard.md`).
 
