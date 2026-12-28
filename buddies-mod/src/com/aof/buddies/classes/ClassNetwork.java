@@ -79,7 +79,10 @@ public final class ClassNetwork {
         void write(FriendlyByteBuf b) { b.writeMap(xp, FriendlyByteBuf::writeUtf, FriendlyByteBuf::writeVarInt); }
         static Ranks read(FriendlyByteBuf b) { return new Ranks(b.readMap(HashMap::new, FriendlyByteBuf::readUtf, FriendlyByteBuf::readVarInt)); }
         void handle(Supplier<NetworkEvent.Context> ctx) {
-            ctx.get().enqueueWork(() -> { PathRanks.MINE.clear(); PathRanks.MINE.putAll(xp); });
+            ctx.get().enqueueWork(() -> {
+                PathRanks.MINE.clear(); PathRanks.MINE.putAll(xp);
+                net.minecraftforge.fml.DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT, () -> () -> com.aof.buddies.classes.client.RankUi.received(xp));
+            });
             ctx.get().setPacketHandled(true);
         }
     }

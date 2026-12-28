@@ -69,13 +69,9 @@ public final class PathRanks {
             case 4 -> "Mastery: " + c.mastery;
             default -> "Both abilities reach their peak";
         };
-        var s = p.server;
-        String n = p.getGameProfile().getName();
-        s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "title " + n + " times 10 60 25");
-        s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(),
-                "title " + n + " subtitle " + Component.Serializer.toJson(Component.literal(what).withStyle(st -> st.withColor(0xE9DDF7))));
-        s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(),
-                "title " + n + " title " + Component.Serializer.toJson(Component.literal(c.title + " Rank " + NUMERAL[r - 1]).withStyle(st -> st.withColor(c.color).withBold(true))));
+        // the player's own game shows a tab sliding in at the side (RankUi); the chat keeps a record
+        p.sendSystemMessage(Component.literal(c.title + " Rank " + NUMERAL[r - 1] + ": ").withStyle(st -> st.withColor(c.color))
+                .append(Component.literal(what).withStyle(st -> st.withColor(0xBDB4A2))));
         p.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.9f, 0.8f);
         p.playNotifySound(SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1f, 1.2f);
     }

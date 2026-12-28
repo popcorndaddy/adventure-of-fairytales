@@ -22,7 +22,7 @@ public final class ClassClient {
     public static final KeyMapping ABILITY = new KeyMapping("key.aof_buddies.path_ability", KeyConflictContext.IN_GAME,
             InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_Y, "key.categories.aof_buddies");
 
-    public static void keys(RegisterKeyMappingsEvent e) { e.register(ABILITY); }
+    public static void keys(RegisterKeyMappingsEvent e) { e.register(ABILITY); e.register(RankUi.VIEW); }
 
     public static void open(boolean firstTime, boolean rebirth) {
         Minecraft mc = Minecraft.getInstance();

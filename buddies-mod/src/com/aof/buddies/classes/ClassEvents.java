@@ -8,6 +8,7 @@ import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
@@ -87,8 +88,11 @@ public class ClassEvents {
         return name.copy().withStyle(s -> s.withColor(TextColor.fromRgb(c.color)));
     }
 
+    static final ResourceLocation BADGES = new ResourceLocation("aof_buddies", "badges");
+    /** The tiny shield before a name: a glyph from our badge font (tools/class_badges.py), U+E000 + the path's order. */
     public static MutableComponent badge(PlayerClass c) {
-        return Component.literal(c.badge + " ").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(c.color)));
+        return Component.literal(String.valueOf((char) (0xE000 + c.ordinal()))).withStyle(Style.EMPTY.withFont(BADGES).withColor(0xFFFFFF))
+                .append(Component.literal(" ").withStyle(Style.EMPTY.withFont(Style.DEFAULT_FONT)));
     }
 
     // ---------------------------------------------------------------- joining, dying, leaving

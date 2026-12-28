@@ -201,3 +201,17 @@ Welcome card (commit d4ee5d9a, NOT installed, preview sent, awaiting approval):
 - Fanfare: `tools/sound/welcome_fanfare.py` (Fluid R3 GM samples, CC BY 3.0, credited). He asked for it quieter: peak
   now -6 dB. Old "Dawn of Adventure" sound removed (he chose the new one).
 - Server check: command registered, no errors. Client drawing is untested until he sees it in game.
+
+## 27 Dec 16:10-19:00, classes (NOT installed)
+Approved with him: path ranks I-V (per path, by the path's own deeds; II second ability on sneak + Y, III stronger
+signature, IV mastery, V capstone), Hunter's Mark up to 10 enemies for 30 s, Ranger draw stays 20%, Tome of Rebirth
+-> Effigy of Fate (approved art), the new path screen layout (mock approved), emblems = his original shields redrawn
+at 32x32 (approved after fixes), tiny shield badge font before names, Alt+V + an inventory tab to open the screen,
+a slide-in rank-up tab and a badge on the inventory tab.
+- Code: classes/PathRanks.java, ClassAbilities.java (all 14 abilities), ClassEffects.java (masteries),
+  client/RankUi.java (Alt+V, tab, notice), client/ClassSelectScreen.java (new panel), EffigyOfFateItem.java,
+  tools/class_emblems.py, tools/class_badges.py, tools/item_art/effigy_of_fate.py, tools/class_screen_mock.py.
+- `/class rank <players> <1-5>` (operators). TEMPORARY `/aof_classtest` (fake player) must go before release.
+- Server-tested: signatures run, Hunter's Mark marks up to 10, Shadowstep teleports, Volley arms. NOT tested: Shield
+  Charge hits, Volley arrows, Earthbreaker, Mana Surge (no Iron's on the bench), masteries, the screen, tab, notice,
+  badges in chat. All need his in-game check.

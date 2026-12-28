@@ -5,6 +5,7 @@ import com.aof.buddies.classes.ClassData;
 import com.aof.buddies.classes.ClassEvents;
 import com.aof.buddies.classes.ClassNetwork;
 import com.aof.buddies.classes.PlayerClass;
+import com.aof.buddies.classes.PathRanks;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -95,7 +96,18 @@ public class ClassSelectScreen extends Screen {
 
     private void drawHeader(GuiGraphics g) {
         spaced(g, "ADVENTURES OF FAIRYTALE", width / 2, 7, 0.6f, 2.2f, 0xFFA8916A, true);
-        spaced(g, "CHOOSE YOUR PATH", width / 2, 15, 1.6f, 1.2f, INK, true);
+        String head = rebirth ? "CHANGE YOUR FATE" : current != null && !rebirth ? "YOUR PATH" : "CHOOSE YOUR PATH";
+        spaced(g, head, width / 2, 15, 1.6f, 1.2f, INK, true);
+        if (rebirth) {     // the Effigy of Fate on either side of the title
+            int half = (int) (spacedWidth(head, 1.6f, 1.2f) / 2) + 10;
+            for (int side = -1; side <= 1; side += 2) {
+                g.pose().pushPose();
+                g.pose().translate(width / 2f + side * (half + 12) - 12, 8, 0);
+                g.pose().scale(1.5f, 1.5f, 1);
+                g.renderItem(new ItemStack(BuddiesMod.EFFIGY_OF_FATE.get()), 0, 0);
+                g.pose().popPose();
+            }
+        }
         int y = 36, cx = width / 2;
         g.fill(cx - 70, y, cx - 6, y + 1, GOLD_DIM);
         g.fill(cx + 6, y, cx + 70, y + 1, GOLD_DIM);
@@ -127,13 +139,20 @@ public class ClassSelectScreen extends Screen {
             int tx = ix + s + 6;
             g.drawString(font, c.title, tx, y + h / 2 - (h >= 24 ? 8 : 4), on ? INK : 0xFFE0D6BE, true);
             if (h >= 24) scaled(g, c.role, tx, y + h / 2 + 2, 0.75f, MUTED, false);
-            if (current == c) scaled(g, "CURRENT", x + w - 6 - (int) (font.width("CURRENT") * 0.6f), y + 4, 0.6f, GOLD, false);
+            String rk = PathRanks.NUMERAL[PathRanks.rankFor(PathRanks.MINE.getOrDefault(c.id, 0)) - 1];
+            g.drawString(font, rk, x + w - 6 - font.width(rk), y + h / 2 - 4, col, true);
+            if (current == c) scaled(g, "CURRENT", x + w - 10 - font.width(rk) - (int) (font.width("CURRENT") * 0.6f), y + h / 2 - 2, 0.6f, GOLD, false);
         }
     }
 
     private void drawStage(GuiGraphics g, PlayerClass c, int mx, int my, float pt) {
-        int floor = bottom - 26;
-        int size = Math.max(40, (int) ((floor - top) * 0.36f));     // pixels per block: a player is 1.8 blocks tall
+        // the signature ability's preview sits under the player
+        int stageW = panelX - (listX + listW) - 16;
+        int pw = Math.min(176, stageW), ph = pw * 9 / 16;
+        int py = bottom - ph - 14;
+        boolean preview = ph >= 44 && py - top > 110;
+        int floor = preview ? py - 12 : bottom - 26;
+        int size = Math.max(30, (int) ((floor - top) * 0.36f));     // pixels per block: a player is 1.8 blocks tall
         float t = (System.currentTimeMillis() - opened) / 1000f;
         // halo behind the figure, breathing slowly
         float pulse = 0.55f + 0.2f * Mth.sin(t * 1.6f);
@@ -145,7 +164,7 @@ public class ClassSelectScreen extends Screen {
         int es = (int) (size * 1.7f);
         RenderSystem.enableBlend();
         g.setColor(1f, 1f, 1f, 0.5f);
-        g.blit(emblemTexture(c), centerX - es / 2, (int) (floor - size * 1.15f) - es / 2, es, es, 0, 0, 16, 16, 16, 16);
+        g.blit(emblemTexture(c), centerX - es / 2, (int) (floor - size * 1.15f) - es / 2, es, es, 0, 0, 32, 32, 32, 32);
         g.setColor(1f, 1f, 1f, 1f);
         RenderSystem.disableBlend();
         motes(g, c, floor, size, t);
@@ -162,7 +181,13 @@ public class ClassSelectScreen extends Screen {
             p.yBodyRot = yb; p.yBodyRotO = ybo; p.setYRot(yr); p.yRotO = yro; p.setXRot(xr); p.xRotO = xro; p.yHeadRotO = yh0; p.yHeadRot = yh;
         });
         String hint = "Drag to turn  \u00b7  Every path starts empty-handed";
-        scaled(g, hint, centerX - (int) (font.width(hint) * 0.65f / 2), bottom - 8, 0.65f, FAINT, false);
+        if (preview) {
+            int px = centerX - pw / 2;
+            g.fill(px - 1, py - 1, px + pw + 1, py + ph + 1, 0xFF3A3122);
+            AbilityPreview.draw(g, minecraft, font, c, px, py, pw, ph, (System.currentTimeMillis() - opened) / 1000f);
+            scaled(g, c.ability, px, py + ph + 4, 0.75f, 0xFF000000 | c.color, false);
+            scaled(g, hint, px + pw - (int) (font.width(hint) * 0.6f), py + ph + 5, 0.6f, FAINT, false);
+        } else scaled(g, hint, centerX - (int) (font.width(hint) * 0.65f / 2), bottom - 8, 0.65f, FAINT, false);
     }
 
     private static ResourceLocation emblemTexture(PlayerClass c) {
@@ -199,48 +224,16 @@ public class ClassSelectScreen extends Screen {
         scaled(g, c.motto, px + 30, cy + 15, 0.72f, 0xFFB7AB92, false, true);
         cy += 32;
 
-        cy = paragraph(g, c.blurb, px, cy, pw, 0.75f, TEXT) + 6;
-
-        // what the path suits, as tags
-        cy = heading(g, "BEST FOR", px, cy, pw);
-        int tx = px;
-        for (String tag : c.plays) {
-            int tw = (int) (font.width(tag) * 0.75f) + 10;
-            if (tx + tw > px + pw) { tx = px; cy += 14; }
-            g.fill(tx, cy, tx + tw, cy + 11, alpha(c.color, 0x26));
-            frame(g, tx, cy, tw, 11, alpha(c.color, 0xA0));
-            scaled(g, tag, tx + 5, cy + 3, 0.75f, INK, false);
-            tx += tw + 4;
-        }
-        cy += 16;
-
-        // what it actually does
-        if (c.ups.isEmpty() && c.downs.isEmpty()) {
-            cy = heading(g, "EFFECTS", px, cy, pw);
-            cy = paragraph(g, "None. No bonuses, no drawbacks: the game exactly as it is.", px, cy, pw, 0.75f, MUTED) + 4;
-        }
-        if (!c.ups.isEmpty()) {
-            cy = heading(g, "STRENGTHS", px, cy, pw);
-            for (String u : c.ups) cy = perk(g, true, u, px, cy, pw);
-            cy += 2;
-        }
-        if (!c.downs.isEmpty()) {
-            cy = heading(g, "WEAKNESSES", px, cy, pw);
-            for (String d : c.downs) cy = perk(g, false, d, px, cy, pw);
-            cy += 2;
-        }
-
-        // the button, pinned to the bottom of the panel
         int by = y + h - 32, bh2 = 18;
-
-        // signature ability: name, key and cooldown, what it does, and a looping preview
-        cy = heading(g, "SIGNATURE ABILITY", px, cy, pw);
-        g.drawString(font, c.ability, px, cy, col, true);
-        String meta = PlayerClass.time(c.cooldown) + " cooldown  \u00b7  [" + ClassClient.ABILITY.getTranslatedKeyMessage().getString() + "]";
-        scaled(g, meta, px + pw - (int) (font.width(meta) * 0.6f), cy + 2, 0.6f, MUTED, false);
-        cy = paragraph(g, c.abilityText, px, cy + 11, pw, 0.72f, TEXT) + 5;
-        int ph = Math.min(pw * 9 / 16, by - 6 - cy);
-        if (ph >= 44) AbilityPreview.draw(g, minecraft, font, c, px, cy, pw, ph, (System.currentTimeMillis() - opened) / 1000f);
+        // lay the body out once without drawing to see what fits, then draw it: on small screens the blurb and the
+        // rank III / V notes are left out first
+        boolean blurb = true, notes = true;
+        measuring = true;
+        int end = body(g, c, px, cy, pw, true, true);
+        if (end > by - 4) { notes = false; end = body(g, c, px, cy, pw, true, false); }
+        if (end > by - 4) blurb = false;
+        measuring = false;
+        body(g, c, px, cy, pw, blurb, notes);
 
         boolean enabled = canChoose() && !(rebirth && current == c);
         boolean hover = enabled && inside(mx, my, px, by, pw, bh2);
@@ -258,6 +251,61 @@ public class ClassSelectScreen extends Screen {
         scaled(g, note, px + pw / 2 - (int) (font.width(note) * 0.6f / 2), by + bh2 + 4, 0.6f, FAINT, false);
     }
 
+    private boolean measuring;
+
+    /** The panel's body: blurb, rank, strengths and drawbacks, the two abilities and the mastery. Returns its bottom. */
+    private int body(GuiGraphics g, PlayerClass c, int px, int cy, int pw, boolean blurb, boolean notes) {
+        int col = 0xFF000000 | c.color;
+        if (blurb) cy = paragraph(g, c.blurb, px, cy, pw, 0.72f, TEXT) + 5;
+        // rank: the numeral, a bar to the next rank, and how this path earns it
+        int xp = PathRanks.MINE.getOrDefault(c.id, 0), rank = PathRanks.rankFor(xp);
+        String label = "Rank " + PathRanks.NUMERAL[rank - 1];
+        if (!measuring) g.drawString(font, label, px, cy, INK, true);
+        int bx = px + font.width(label) + 8, bw = pw - (bx - px) - 46;
+        if (!measuring) {
+            g.fill(bx - 1, cy, bx + bw + 1, cy + 8, 0xFF3A3A40);
+            g.fill(bx, cy + 1, bx + bw, cy + 7, 0xFF22232B);
+            float frac = rank >= 5 ? 1f : (xp - PathRanks.AT[rank - 1]) / (float) (PathRanks.AT[rank] - PathRanks.AT[rank - 1]);
+            g.fill(bx, cy + 1, bx + Math.round(bw * frac), cy + 7, col);
+            String nums = rank >= 5 ? "MAX" : xp + "/" + PathRanks.AT[rank];
+            scaled(g, nums, bx + bw + 5, cy + 1, 0.7f, MUTED, false);
+        }
+        cy += 11;
+        cy = paragraph(g, c.deeds, px, cy, pw, 0.65f, FAINT) + 5;
+        // strengths and drawbacks side by side
+        int half = (pw - 6) / 2, y1 = cy, y2 = cy;
+        if (c.ups.isEmpty()) y1 = paragraph(g, "No bonuses", px + 11, y1, half - 11, 0.68f, MUTED) + 2;
+        for (String u : c.ups) y1 = perk(g, true, u, px, y1, half);
+        if (c.downs.isEmpty()) y2 = paragraph(g, "No drawbacks", px + half + 17, y2, half - 11, 0.68f, MUTED) + 2;
+        for (String d : c.downs) y2 = perk(g, false, d, px + half + 6, y2, half);
+        cy = Math.max(y1, y2) + 4;
+        // the abilities
+        String key = ClassClient.ABILITY.getTranslatedKeyMessage().getString();
+        cy = card(g, c, c.ability, "[" + key + "]  " + PlayerClass.time(c.cooldown), "I", c.abilityText, false, px, cy, pw);
+        cy = card(g, c, c.ability2, "[Sneak + " + key + "]  " + PlayerClass.time(c.cooldown2), "II", c.ability2Text, rank < 2, px, cy, pw);
+        cy = card(g, c, c.mastery + " (mastery)", "passive", "IV", c.masteryText, rank < 4, px, cy, pw);
+        if (notes) {
+            cy = paragraph(g, "Rank III: " + c.rank3, px, cy + 1, pw, 0.62f, rank >= 3 ? MUTED : 0xFF6A655A);
+            cy = paragraph(g, "Rank V: " + c.rank5, px, cy + 1, pw, 0.62f, rank >= 5 ? MUTED : 0xFF6A655A);
+        }
+        return cy;
+    }
+
+    /** One ability card; locked ones are dimmed with the rank that unlocks them. */
+    private int card(GuiGraphics g, PlayerClass c, String name, String meta, String need, String text, boolean locked, int x, int y, int w) {
+        int lines = font.split(Component.literal(text), (int) ((w - 10) / 0.68f)).size();
+        int h = 13 + (int) Math.ceil(lines * 10 * 0.68f) + 3;
+        if (!measuring) {
+            g.fill(x, y, x + w, y + h, locked ? 0x601A1C26 : alpha(c.color, 0x2A));
+            frame(g, x, y, w, h, locked ? 0xFF2A2A2E : alpha(c.color, 0xB0));
+            scaled(g, name, x + 5, y + 3, 0.85f, locked ? FAINT : 0xFF000000 | c.color, false);
+            String right = locked ? "Rank " + need : meta;
+            scaled(g, right, x + w - 5 - (int) (font.width(right) * 0.62f), y + 4, 0.62f, locked ? FAINT : MUTED, false);
+        }
+        paragraph(g, text, x + 5, y + 13, w - 10, 0.68f, locked ? 0xFF7A7468 : TEXT);
+        return y + h + 3;
+    }
+
     private int heading(GuiGraphics g, String text, int x, int y, int w) {
         scaled(g, text, x, y, 0.6f, GOLD, false);
         int tw = (int) (font.width(text) * 0.6f) + 4;
@@ -267,9 +315,11 @@ public class ClassSelectScreen extends Screen {
 
     private int perk(GuiGraphics g, boolean up, String text, int x, int y, int w) {
         int box = up ? 0xFF22412A : 0xFF4A2522, sign = up ? 0xFF8FE09F : 0xFFFF9B8E;
-        g.fill(x, y, x + 8, y + 8, box);
-        g.drawString(font, up ? "+" : "-", x + (up ? 2 : 3), y, sign, false);
-        return paragraph(g, text, x + 12, y + 1, w - 12, 0.75f, up ? 0xFFD9E6CF : 0xFFEBD2CC) + 3;
+        if (!measuring) {
+            g.fill(x, y, x + 7, y + 7, box);
+            scaled(g, up ? "+" : "-", x + (up ? 1 : 2), y, 0.85f, sign, false);
+        }
+        return paragraph(g, text, x + 10, y + 1, w - 10, 0.68f, up ? 0xFFD9E6CF : 0xFFEBD2CC) + 2;
     }
 
     // ================================================================ input
@@ -402,6 +452,12 @@ public class ClassSelectScreen extends Screen {
         g.pose().popPose();
     }
 
+    private float spacedWidth(String s, float scale, float spacing) {
+        float w = 0;
+        for (char ch : s.toCharArray()) w += font.width(String.valueOf(ch)) + spacing;
+        return (w - spacing) * scale;
+    }
+
     /** Letter-spaced text, centred on cx when centred is set. */
     private void spaced(GuiGraphics g, String s, int cx, int y, float scale, float spacing, int col, boolean centred) {
         float w = 0;
@@ -422,6 +478,7 @@ public class ClassSelectScreen extends Screen {
     /** Wrapped text at a scale; returns the y below the last line. */
     private int paragraph(GuiGraphics g, String s, int x, int y, int w, float scale, int col) {
         List<FormattedCharSequence> lines = font.split(Component.literal(s), (int) (w / scale));
+        if (measuring) return y + (int) Math.ceil(lines.size() * 10 * scale);
         g.pose().pushPose();
         g.pose().translate(x, y, 0);
         g.pose().scale(scale, scale, 1);
