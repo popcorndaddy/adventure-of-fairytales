@@ -62,6 +62,13 @@
     "mysticalbees:frost_wax_tile_slab",
     "mysticalbees:oak_comb_panel",
     "mysticalbees:spruce_comb_panel",
-    "mysticalbees:dark_oak_comb_panel"
+    "mysticalbees:dark_oak_comb_panel",
+    "mysticalbees:honey_tap",
+    "mysticalbees:observation_hive",
+    "mysticalbees:candle_rack",
+    "mysticalbees:mead_keg",
+    "mysticalbees:hand_honey_spinner",
+    "mysticalbees:comb_wind_chime",
+    "mysticalbees:scarecrow"
   ]
 }

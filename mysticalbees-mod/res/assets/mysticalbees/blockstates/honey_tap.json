@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,open=false": {
+   "model": "mysticalbees:block/honey_tap"
+  },
+  "facing=north,open=true": {
+   "model": "mysticalbees:block/honey_tap"
+  },
+  "facing=east,open=false": {
+   "model": "mysticalbees:block/honey_tap",
+   "y": 90
+  },
+  "facing=east,open=true": {
+   "model": "mysticalbees:block/honey_tap",
+   "y": 90
+  },
+  "facing=south,open=false": {
+   "model": "mysticalbees:block/honey_tap",
+   "y": 180
+  },
+  "facing=south,open=true": {
+   "model": "mysticalbees:block/honey_tap",
+   "y": 180
+  },
+  "facing=west,open=false": {
+   "model": "mysticalbees:block/honey_tap",
+   "y": 270
+  },
+  "facing=west,open=true": {
+   "model": "mysticalbees:block/honey_tap",
+   "y": 270
+  }
+ }
+}

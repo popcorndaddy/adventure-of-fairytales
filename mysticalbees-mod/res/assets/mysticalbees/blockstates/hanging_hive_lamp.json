@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "hanging=false": {
+   "model": "mysticalbees:block/hanging_hive_lamp"
+  },
+  "hanging=true": {
+   "model": "mysticalbees:block/hanging_hive_lamp_hanging"
+  }
+ }
+}

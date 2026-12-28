@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "mysticalbees:block/mead_keg"
+  },
+  "facing=east": {
+   "model": "mysticalbees:block/mead_keg",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "mysticalbees:block/mead_keg",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "mysticalbees:block/mead_keg",
+   "y": 270
+  }
+ }
+}

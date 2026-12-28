@@ -179,6 +179,7 @@ public class MysticalBees {
         com.aof.mysticalbees.shrine.Shrine.init();          // the bee shrine (rework batch 3), likewise
         com.aof.mysticalbees.decor.Decor.init();            // phase 4's beeswax blocks, candles and lantern, likewise
         com.aof.mysticalbees.decor.DecorBlocks.init();      // rework batch 7's building blocks
+        com.aof.mysticalbees.decor.work.Work.init();         // rework batch 7's working decor
         com.aof.mysticalbees.nests.WildNest.register(bus);   // lists the nests' entries before the shared registers go on the bus
         com.aof.mysticalbees.dragon.Dragonblooms.init();      // rework batch 6: the Dragonblooms and their seeds
         com.aof.mysticalbees.dragon.Dragon.register(bus);     // rework batch 5: dragon templates; lists its items and loot before Ancient registers LOOT

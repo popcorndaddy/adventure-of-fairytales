@@ -1,0 +1,177 @@
+{
+ "textures": {
+  "particle": "minecraft:block/pumpkin_side",
+  "face": "minecraft:block/carved_pumpkin",
+  "side": "minecraft:block/pumpkin_side",
+  "top": "minecraft:block/pumpkin_top",
+  "hat": "minecraft:block/brown_wool",
+  "hay": "minecraft:block/hay_block_side"
+ },
+ "render_type": "minecraft:cutout",
+ "elements": [
+  {
+   "from": [
+    5,
+    8.5,
+    5
+   ],
+   "to": [
+    11,
+    14,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#face",
+     "uv": [
+      2,
+      2,
+      14,
+      13
+     ]
+    },
+    "south": {
+     "texture": "#side",
+     "uv": [
+      2,
+      2,
+      14,
+      13
+     ]
+    },
+    "east": {
+     "texture": "#side",
+     "uv": [
+      2,
+      2,
+      14,
+      13
+     ]
+    },
+    "west": {
+     "texture": "#side",
+     "uv": [
+      2,
+      2,
+      14,
+      13
+     ]
+    },
+    "up": {
+     "texture": "#top",
+     "uv": [
+      2,
+      2,
+      14,
+      14
+     ]
+    },
+    "down": {
+     "texture": "#top",
+     "uv": [
+      2,
+      2,
+      14,
+      14
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    3.5,
+    13.75,
+    3.5
+   ],
+   "to": [
+    12.5,
+    14.5,
+    12.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#hat"
+    },
+    "south": {
+     "texture": "#hat"
+    },
+    "east": {
+     "texture": "#hat"
+    },
+    "west": {
+     "texture": "#hat"
+    },
+    "up": {
+     "texture": "#hat"
+    },
+    "down": {
+     "texture": "#hat"
+    }
+   }
+  },
+  {
+   "from": [
+    5.5,
+    14.5,
+    5.5
+   ],
+   "to": [
+    10.5,
+    17,
+    10.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#hat"
+    },
+    "south": {
+     "texture": "#hat"
+    },
+    "east": {
+     "texture": "#hat"
+    },
+    "west": {
+     "texture": "#hat"
+    },
+    "up": {
+     "texture": "#hat"
+    },
+    "down": {
+     "texture": "#hat"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    12.5,
+    10.5
+   ],
+   "to": [
+    12,
+    14,
+    11.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#hay"
+    },
+    "south": {
+     "texture": "#hay"
+    },
+    "east": {
+     "texture": "#hay"
+    },
+    "west": {
+     "texture": "#hay"
+    },
+    "up": {
+     "texture": "#hay"
+    },
+    "down": {
+     "texture": "#hay"
+    }
+   }
+  }
+ ]
+}

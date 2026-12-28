@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "mysticalbees:block/candle_rack"
+  },
+  "facing=east": {
+   "model": "mysticalbees:block/candle_rack",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "mysticalbees:block/candle_rack",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "mysticalbees:block/candle_rack",
+   "y": 270
+  }
+ }
+}

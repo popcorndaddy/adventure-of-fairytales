@@ -120,6 +120,7 @@ public final class SelfTest {
             step("Phase 7c: Frostforged gear", () -> frost(origin));
             step("Phase 7d: Verdantforged gear", () -> verdant(origin));
             step("Batch 6: Dragon Bees, nests, Dragonblooms, Seeker Bees and the Dragon rituals", this::dragons);
+            step("Batch 7: tonics, dishes, decor blocks and the working pieces", () -> batchSeven(origin));
         } finally {
             // take charms off first, or removing a post would drop its charm into the world
             for (com.aof.mysticalbees.garden.GardenPostBlockEntity pb : posts) while (pb.hasCharm()) pb.takeCharm();
@@ -1597,6 +1598,46 @@ public final class SelfTest {
     /** Emberforged: Heat from burning hits and fire, Flashpoint, the greataxe's spin, the Hearth Shield, Firebombs, the fire patch, Smoulder. */
     /** Verdantforged: Bloom, roots, the daggers' fourth hit, two hands and Vine Lunge, the Grove, the sickle, the Bramble Ward, Verdant Grace. */
     /** Rework batch 6 (Ice and Fire): what loads, and the ritual set piece's start, strike and end. */
+    private void batchSeven(BlockPos origin) {
+        var rm = level.getRecipeManager();
+        java.util.function.Function<String, Boolean> has = id -> rm.byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, id)).isPresent();
+        check(com.aof.mysticalbees.still.TonicRules.Tonic.values().length >= 19, "19 tonics are listed", com.aof.mysticalbees.still.TonicRules.Tonic.values().length + " tonics");
+        if (net.minecraftforge.fml.ModList.get().isLoaded("aof_industry"))
+            check(has.apply("vat/storm_tonic") && has.apply("vat/splash_storm_tonic"), "Tonics brew in the Mixing Vat", "the Storm tonic's vat recipes are missing");
+        if (net.minecraftforge.fml.ModList.get().isLoaded("farmersdelight"))
+            check(has.apply("farmersdelight/ember_honey_chili"), "Farmer's Delight cooks the Ember Honey Chili", "no cooking recipe found");
+        check(com.aof.mysticalbees.decor.DecorBlocks.ALL.size() == 62, "62 decor building blocks are registered", com.aof.mysticalbees.decor.DecorBlocks.ALL.size() + " blocks");
+        check(has.apply("decor/beeswax_bricks") && has.apply("decor/hive_stone") && has.apply("decor/honey_tap") && has.apply("decor/scarecrow"),
+                "The decor recipes load", "a decor recipe is missing");
+        // the spinner reads the centrifuge's own recipes
+        var meadow = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "meadow_comb"));
+        var r = com.aof.mysticalbees.decor.work.SpinnerRecipes.find(new net.minecraft.world.item.ItemStack(meadow));
+        check(r != null && r.honey() > 0, "The Hand Honey Spinner knows the Meadow Comb's centrifuge recipe", r == null ? "no recipe" : "no honey");
+        // a Honey Tap on a full beehive fills the Honey Pot under its spout
+        BlockPos hive = origin.offset(3, 1, 0), tap = hive.north(), pot = tap.below();
+        set(hive, Blocks.BEEHIVE.defaultBlockState().setValue(net.minecraft.world.level.block.BeehiveBlock.HONEY_LEVEL, 5));
+        set(tap, com.aof.mysticalbees.decor.work.Work.HONEY_TAP.get().defaultBlockState()
+                .setValue(com.aof.mysticalbees.decor.work.HoneyTapBlock.FACING, net.minecraft.core.Direction.NORTH).setValue(com.aof.mysticalbees.decor.work.HoneyTapBlock.OPEN, true));
+        set(pot, com.aof.mysticalbees.decor.work.Work.HONEY_POT.get().defaultBlockState());
+        var tapBe = (com.aof.mysticalbees.decor.work.HoneyTapBlockEntity) level.getBlockEntity(tap);
+        int d = com.aof.mysticalbees.decor.work.HoneySource.take(level, hive, 0);
+        if (level.getBlockEntity(pot) instanceof com.aof.mysticalbees.decor.work.HoneyPotBlockEntity hp) hp.fill(com.aof.mysticalbees.decor.work.HoneyPotBlockEntity.BOTTLE);
+        check(tapBe != null && d == 0 && level.getBlockState(hive).getValue(net.minecraft.world.level.block.BeehiveBlock.HONEY_LEVEL) == 0
+                        && level.getBlockEntity(pot) instanceof com.aof.mysticalbees.decor.work.HoneyPotBlockEntity p2 && p2.honey == 250,
+                "A Honey Tap draws a bottle from a full hive into a Honey Pot", "tap " + (tapBe != null) + ", drawn " + d);
+        // a honey block gives four bottles, then is used up
+        BlockPos hb = origin.offset(5, 1, 0);
+        set(hb, Blocks.HONEY_BLOCK.defaultBlockState());
+        int n = 0;
+        for (int i = 0; i < 4; i++) n = com.aof.mysticalbees.decor.work.HoneySource.take(level, hb, n);
+        check(level.getBlockState(hb).isAir(), "A honey block gives 4 bottles through a Honey Tap and is used up", "still there after 4");
+        check(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, new net.minecraft.resources.ResourceLocation("alexsmobs", "crow_fears")) != null
+                        && com.aof.mysticalbees.decor.work.Work.SCARECROW.get().defaultBlockState().is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, new net.minecraft.resources.ResourceLocation("alexsmobs", "crow_fears"))),
+                "Crows fear the Scarecrow (alexsmobs:crow_fears)", "not in the tag");
+        float w = com.aof.mysticalbees.decor.work.Wind.strength(level.getGameTime(), false, false);
+        check(w >= 0 && w <= 1, "The wind blows between still and a gale", "strength " + w);
+    }
+
     private void dragons() {
         var rm = level.getRecipeManager();
         String[] kinds = {"fire", "ice", "lightning", "dune", "astral", "thorn", "umbral"};

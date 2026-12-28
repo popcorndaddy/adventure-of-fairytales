@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "mysticalbees:block/observation_hive"
+  },
+  "facing=east": {
+   "model": "mysticalbees:block/observation_hive",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "mysticalbees:block/observation_hive",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "mysticalbees:block/observation_hive",
+   "y": 270
+  }
+ }
+}

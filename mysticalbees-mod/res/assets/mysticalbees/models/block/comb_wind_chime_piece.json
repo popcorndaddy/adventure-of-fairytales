@@ -1,0 +1,74 @@
+{
+ "textures": {
+  "particle": "minecraft:block/honeycomb_block",
+  "c": "minecraft:block/honeycomb_block",
+  "w": "mysticalbees:block/smooth_beeswax"
+ },
+ "render_type": "minecraft:cutout",
+ "elements": [
+  {
+   "from": [
+    7,
+    13.5,
+    7.7
+   ],
+   "to": [
+    9,
+    16,
+    8.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#c"
+    },
+    "south": {
+     "texture": "#c"
+    },
+    "east": {
+     "texture": "#c"
+    },
+    "west": {
+     "texture": "#c"
+    },
+    "up": {
+     "texture": "#c"
+    },
+    "down": {
+     "texture": "#c"
+    }
+   }
+  },
+  {
+   "from": [
+    7.4,
+    13,
+    7.75
+   ],
+   "to": [
+    8.6,
+    13.5,
+    8.25
+   ],
+   "faces": {
+    "north": {
+     "texture": "#w"
+    },
+    "south": {
+     "texture": "#w"
+    },
+    "east": {
+     "texture": "#w"
+    },
+    "west": {
+     "texture": "#w"
+    },
+    "up": {
+     "texture": "#w"
+    },
+    "down": {
+     "texture": "#w"
+    }
+   }
+  }
+ ]
+}

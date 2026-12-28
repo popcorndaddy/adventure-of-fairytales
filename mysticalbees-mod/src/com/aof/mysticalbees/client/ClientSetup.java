@@ -33,6 +33,16 @@ public final class ClientSetup {
         e.registerEntityRenderer(com.aof.mysticalbees.frost.Frost.ICE_WALL.get(), IceWallRenderer::new);
         e.registerEntityRenderer(com.aof.mysticalbees.verdant.Verdant.GROVE.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);   // drawn as petals
         e.registerBlockEntityRenderer(com.aof.mysticalbees.still.Still.STILL_BE.get(), NectarStillRenderer::new);
+        // rework batch 7's working decor
+        e.registerBlockEntityRenderer(com.aof.mysticalbees.decor.work.Work.TAP_BE.get(), WorkRenderers.Tap::new);
+        e.registerBlockEntityRenderer(com.aof.mysticalbees.decor.work.Work.POT_BE.get(), WorkRenderers.Pot::new);
+        e.registerBlockEntityRenderer(com.aof.mysticalbees.decor.work.Work.OBSERVATION_BE.get(), WorkRenderers.Observation::new);
+        e.registerBlockEntityRenderer(com.aof.mysticalbees.decor.work.Work.RACK_BE.get(), WorkRenderers.Rack::new);
+        e.registerBlockEntityRenderer(com.aof.mysticalbees.decor.work.Work.KEG_BE.get(), WorkRenderers.Keg::new);
+        e.registerBlockEntityRenderer(com.aof.mysticalbees.decor.work.Work.SPINNER_BE.get(), WorkRenderers.Spinner::new);
+        e.registerBlockEntityRenderer(com.aof.mysticalbees.decor.work.Work.CHIME_BE.get(), WorkRenderers.Chime::new);
+        e.registerBlockEntityRenderer(com.aof.mysticalbees.decor.work.Work.VANE_BE.get(), WorkRenderers.Vane::new);
+        e.registerBlockEntityRenderer(com.aof.mysticalbees.decor.work.Work.SCARECROW_BE.get(), WorkRenderers.Scarecrow::new);
     }
 
     /** The look-alike bees' accessory models (EggModel). */
@@ -41,6 +51,7 @@ public final class ClientSetup {
         e.register(MisterRenderer.ARMS);
         for (var m : StaffRenderer.MODELS) e.register(m);   // the staffs' body, floating head and icon
         e.register(AxeRenderer.MODEL);                       // the Ember Greataxe's 3D model
+        for (var m : WorkRenderers.MODELS) e.register(m);    // batch 7's working decor: the parts that move
     }
 
     public static void layerDefinitions(net.minecraftforge.client.event.EntityRenderersEvent.RegisterLayerDefinitions e) {

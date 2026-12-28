@@ -55,7 +55,8 @@ public final class Foods {
             new Item.Properties().stacksTo(16).craftRemainder(Items.BOWL).food(food(16, 0.9f).effect(fx(Foods::nourishment, 12000), 1.0f)
                     .effect(fx(() -> MobEffects.DAMAGE_BOOST, 3600), 1.0f).build())));
     public static final RegistryObject<Item> MEAD = MysticalBees.ITEMS.register("mead", () -> new DrinkItem(
-            new Item.Properties().food(food(3, 0.4f).alwaysEat().effect(fx(Foods::comfort, 4800), 1.0f).build())));
+            new Item.Properties().food(food(3, 0.4f).alwaysEat().effect(fx(Foods::comfort, 4800), 1.0f)
+                    .effect(fx(() -> MobEffects.REGENERATION, 200), 1.0f).build())));   // warmth and a little healing (walkthrough stop 7)
     public static final RegistryObject<net.minecraft.world.level.block.Block> GLOW_HONEY_CAKE = MysticalBees.BLOCKS.register("glow_honey_cake", GlowHoneyCakeBlock::new);
     public static final RegistryObject<Item> GLOW_HONEY_CAKE_ITEM = MysticalBees.ITEMS.register("glow_honey_cake",
             () -> new net.minecraft.world.item.BlockItem(GLOW_HONEY_CAKE.get(), new Item.Properties().stacksTo(1)));
