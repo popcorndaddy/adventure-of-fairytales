@@ -1,0 +1,14 @@
+{
+  "type": "productivebees:bee_conversion",
+  "source": "mysticalbees:moon_bee",
+  "result": "mysticalbees:chorus",
+  "item": {
+    "item": "minecraft:chorus_fruit"
+  },
+  "conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "mysticalbees:chorus"
+    }
+  ]
+}

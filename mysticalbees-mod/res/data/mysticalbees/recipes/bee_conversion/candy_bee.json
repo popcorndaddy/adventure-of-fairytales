@@ -1,0 +1,14 @@
+{
+  "type": "productivebees:bee_conversion",
+  "source": "mysticalbees:meadow_bee",
+  "result": "mysticalbees:candy",
+  "item": {
+    "item": "alexscaves:caramel"
+  },
+  "conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "mysticalbees:candy"
+    }
+  ]
+}

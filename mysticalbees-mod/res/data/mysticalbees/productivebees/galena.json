@@ -1,0 +1,17 @@
+{
+  "primaryColor": "#6f7480",
+  "secondaryColor": "#c8473f",
+  "particleColor": "#8fa3c8",
+  "flowerBlock": "alexscaves:galena",
+  "size": 0.85,
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "productivebees"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "alexscaves"
+    }
+  ]
+}

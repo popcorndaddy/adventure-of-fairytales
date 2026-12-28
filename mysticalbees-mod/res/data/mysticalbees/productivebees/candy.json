@@ -1,0 +1,17 @@
+{
+  "primaryColor": "#f7a8c8",
+  "secondaryColor": "#7b4a2a",
+  "particleColor": "#ffd1e3",
+  "flowerBlock": "alexscaves:block_of_chocolate",
+  "size": 0.85,
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "productivebees"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "alexscaves"
+    }
+  ]
+}

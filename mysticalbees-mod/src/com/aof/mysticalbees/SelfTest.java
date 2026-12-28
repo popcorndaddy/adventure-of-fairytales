@@ -122,6 +122,7 @@ public final class SelfTest {
             step("Batch 6: Dragon Bees, nests, Dragonblooms, Seeker Bees and the Dragon rituals", this::dragons);
             step("Batch 7: tonics, dishes, decor blocks and the working pieces", () -> batchSeven(origin));
             step("Batch 8: other mods, trades, loot and the Elder Wyrm", this::batchEight);
+            step("Batch 9: the worlds, filler bees and the side hybrids", this::batchNine);
         } finally {
             // take charms off first, or removing a post would drop its charm into the world
             for (com.aof.mysticalbees.garden.GardenPostBlockEntity pb : posts) while (pb.hasCharm()) pb.takeCharm();
@@ -1664,6 +1665,21 @@ public final class SelfTest {
         p.getInventory().add(new net.minecraft.world.item.ItemStack(com.aof.mysticalbees.decor.work.Work.BEEKEEPERS_VEIL.get()));
         check(com.aof.mysticalbees.decor.work.BeekeepersVeil.wearing(p), "The Beekeeper's Veil counts when carried", "not seen");
         p.getInventory().clearContent();
+    }
+
+    private void batchNine() {
+        var rm = level.getRecipeManager();
+        java.util.function.Function<String, Boolean> has = id -> rm.byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, id)).isPresent();
+        java.util.function.Predicate<String> loaded = net.minecraftforge.fml.ModList.get()::isLoaded;
+        check(has.apply("bee_conversion/chorus_bee") && has.apply("centrifuge/honeycomb_chorus"), "The Chorus Bee is found and its comb spins", "recipe missing");
+        if (loaded.test("aether")) check(has.apply("bee_conversion/skyroot_bee"), "The Skyroot Bee is found by feeding a Gale Bee Ambrosium", "recipe missing");
+        if (loaded.test("alexscaves")) check(has.apply("bee_conversion/candy_bee") && has.apply("bee_conversion/radon_bee") && has.apply("bee_conversion/galena_bee"),
+                "The Candy, Radon and Galena Bees are found", "recipe missing");
+        if (loaded.test("deeperdarker")) check(has.apply("bee_conversion/gloom_bee"), "The Gloom Bee is found", "recipe missing");
+        if (loaded.test("farmersdelight")) check(has.apply("infusion/goldengrain_seeds") && has.apply("essence/goldengrain_straw"), "Goldengrain seeds and essence recipes load", "missing");
+        if (loaded.test("hexerei")) check(has.apply("infusion/witchbloom_seeds"), "Witchbloom seeds load", "missing");
+        if (loaded.test("aether")) check(has.apply("infusion/skybloom_seeds"), "Skybloom seeds load", "missing");
+        check(com.aof.mysticalbees.worlds.WorldRules.hatch(0, 0) != null, "A Bumblezone brood can hatch a wild bee", "never hatches");
     }
 
     private void dragons() {

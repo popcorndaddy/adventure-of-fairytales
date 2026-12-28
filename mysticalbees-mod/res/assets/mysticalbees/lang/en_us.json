@@ -840,5 +840,11 @@
   "entity.mysticalbees.egg.elder_wyrm": "Elder Wyrm",
   "crop.mysticalbees.goldengrain": "Goldengrain",
   "crop.mysticalbees.witchbloom": "Witchbloom",
-  "crop.mysticalbees.skybloom": "Skybloom"
+  "crop.mysticalbees.skybloom": "Skybloom",
+  "entity.productivebees.skyroot_bee": "Skyroot Bee",
+  "entity.productivebees.candy_bee": "Candy Bee",
+  "entity.productivebees.radon_bee": "Radon Bee",
+  "entity.productivebees.galena_bee": "Galena Bee",
+  "entity.productivebees.gloom_bee": "Gloom Bee",
+  "entity.productivebees.chorus_bee": "Chorus Bee"
 }

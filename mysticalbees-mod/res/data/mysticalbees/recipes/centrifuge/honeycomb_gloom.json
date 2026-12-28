@@ -1,0 +1,41 @@
+{
+  "type": "productivebees:centrifuge",
+  "ingredient": {
+    "type": "forge:nbt",
+    "item": "productivebees:configurable_honeycomb",
+    "nbt": {
+      "EntityTag": {
+        "type": "mysticalbees:gloom"
+      }
+    }
+  },
+  "outputs": [
+    {
+      "item": {
+        "item": "deeperdarker:sculk_bone"
+      },
+      "min": 1,
+      "max": 1,
+      "chance": 20
+    },
+    {
+      "item": {
+        "item": "minecraft:sculk"
+      },
+      "min": 1,
+      "max": 2,
+      "chance": 25
+    },
+    {
+      "item": {
+        "tag": "forge:wax"
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "type": "productivebees:bee_exists",
+      "bee": "mysticalbees:gloom"
+    }
+  ]
+}

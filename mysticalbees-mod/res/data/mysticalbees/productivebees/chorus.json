@@ -1,0 +1,13 @@
+{
+  "primaryColor": "#b38fc4",
+  "secondaryColor": "#5c3c6e",
+  "particleColor": "#e6c8f0",
+  "flowerBlock": "minecraft:chorus_flower",
+  "size": 0.85,
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "productivebees"
+    }
+  ]
+}
