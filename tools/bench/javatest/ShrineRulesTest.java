@@ -32,8 +32,13 @@ public class ShrineRulesTest {
                 && ShrineRules.forBase("mysticalbees:bloom_bee").result().equals("mysticalbees:grove_bee")
                 && ShrineRules.forBase("mysticalbees:grave_bee").result().equals("mysticalbees:wraith_bee")
                 && ShrineRules.forBase("mysticalbees:meadow_bee") == null);
-        check("five rituals, one per set", ShrineRules.RITUALS.size() == 5
-                && ShrineRules.RITUALS.stream().map(ShrineRules.Ritual::key).distinct().count() == 5);
+        check("twelve rituals: one per set and one per Dragon Bee", ShrineRules.RITUALS.size() == 12
+                && ShrineRules.RITUALS.stream().map(ShrineRules.Ritual::key).distinct().count() == 12
+                && ShrineRules.RITUALS.stream().map(ShrineRules.Ritual::base).distinct().count() == 12);
+        check("the Dragon Bees come from their set or moon bees with that dragon's blood",
+                ShrineRules.forBase("mysticalbees:ember_bee").result().equals("mysticalbees:fire_dragon_bee")
+                && ShrineRules.forBase("mysticalbees:echo_bee").essence().equals("iceandfire:umbral_dragon_blood")
+                && ShrineRules.forBase("mysticalbees:moon_bee").key().equals("astral_dragon") && ShrineRules.isDragon(ShrineRules.byKey("dune_dragon")));
         // ingredients
         var full = List.of(b(Ingredient.RUNE, 1), b(Ingredient.ESSENCE, 4), b(Ingredient.JELLY, 1), b(Ingredient.TERTIUM, 6));
         check("any bowl can hold any ingredient", ShrineRules.missing(full).isEmpty());

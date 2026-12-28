@@ -27,6 +27,8 @@ BEATS = [(30, "anticipation"), (100, "build-up"), (122, "the ingredients stream 
 CORNERS = [(-3, -3), (3, -3), (-3, 3), (3, 3)]
 SIDES = [(0, -3), (0, 3), (-3, 0), (3, 0)]
 COLOURS = {"thunder": (154, 210, 255), "ember": (255, 122, 30), "frost": (143, 228, 255), "grove": (143, 207, 85), "wraith": (167, 123, 255)}
+DRAGON_GLOW = {"fire": 0xFF6A2A, "ice": 0x9EDCFF, "lightning": 0xB088EE, "dune": 0xE8C070, "astral": 0xC8B8FF, "thorn": 0xA9C84C, "umbral": 0x8C7CC8}
+COLOURS.update({k + "_dragon": ((c >> 16) & 255, (c >> 8) & 255, c & 255) for k, c in DRAGON_GLOW.items()})   # rework batch 6
 BOWL_ITEM = (236, 170, 40)
 OFF = np.array([3, 1, 3], float)        # the scene's origin (the core's lower block) in preview blocks
 
@@ -44,6 +46,7 @@ KINDS = {  # life, colour, size, gravity, drag, rise
     "splash": (6, (150, 172, 222), 2, .04, .9, 0), "spark": (7, (215, 238, 255), 2, 0, .88, 0), "flash": (3, (255, 255, 255), 30, 0, 1, 0),
     "lava": (18, (255, 110, 20), 3, .04, .98, 0), "smoke": (20, (90, 88, 92), 4, 0, .96, .012), "explosion": (8, (190, 180, 168), 26, 0, 1, 0),
     "snow": (24, (250, 252, 255), 2, .003, .96, 0), "soul": (26, (120, 230, 255), 3, 0, .96, .003), "shriek": (16, (70, 210, 220), 0, 0, 1, 0),
+    "flame": (14, (255, 170, 60), 2, 0, .96, .004), "end_rod": (30, (240, 236, 255), 2, 0, .96, 0), "ink": (20, (24, 22, 30), 3, .01, .92, 0),
 }
 BLOCK_COL = {}
 def kind_of(k):
@@ -120,9 +123,12 @@ def faded(p): return (p[0] == "cube" and p[11] < .999) or (p[0] == "plane" and (
 # vanilla stand-ins for the set blocks on the pillars (the game uses the modded blocks: aercloud, dragonforge brick, aurora
 # block, Twilight Forest root, the Wraith's block)
 SET_STAND_IN = {"thunder": "blue_ice", "ember": "red_nether_bricks", "frost": "packed_ice", "grove": "dark_oak_log", "wraith": "sculk"}
+SET_STAND_IN.update({k + "_dragon": "bone_block_side" for k in DRAGON_GLOW})   # Ice and Fire's dragon bone block
 
 def render(key, fr, size=(760, 640), scale=3.2):
-    S = Z.Scene({"mb": S2.A + "/textures", "mysticalbees": MBTEX, "minecraft": V}, scale=scale, size=size, centre=(56, 66 if key == "thunder" else 50, 56), yaw=18, pitch=30)
+    if key.endswith("_dragon"): scale = 1.55   # the dragon flies and hovers well above the shrine: a wider shot
+    centre = (56, 66, 56) if key == "thunder" else (56, 120, 20) if key.endswith("_dragon") else (56, 50, 56)
+    S = Z.Scene({"mb": S2.A + "/textures", "mysticalbees": MBTEX, "minecraft": V}, scale=scale, size=size, centre=centre, yaw=58 if key.endswith("_dragon") else 18, pitch=24 if key.endswith("_dragon") else 30)
     stand_ins(S)
     def put(name, bx, by, bz, move=None):
         mv = Z.shift(bx * 16, by * 16, bz * 16); S.model(os.path.join(S2.MB, name + ".json"), S2.MB, move=mv if move is None else Z.chain(move, mv))
@@ -207,6 +213,10 @@ def draw_frame(key, fr, sim, size=(760, 640)):
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
+    import shutil
+    for key in COLOURS:   # the Dragon rituals' crystal and circle textures are the mod's own (rework_b6/dragon_ritual_art.py)
+        if key.endswith("_dragon"):
+            for n in ("shrine_crystal_", "shrine_circle_"): shutil.copy(os.path.join(MBTEX, "block", n + key + ".png"), os.path.join(S2.A, "textures", "block", n + key + ".png"))
     for key in (ONLY or list(COLOURS)):
         frs, sim, frames, sheet = frames_of(key), Sim(), [], []
         for fr in frs:

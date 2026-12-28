@@ -59,7 +59,19 @@ public final class ShrineRules {
             new Ritual("ember", "mysticalbees:cinder_bee", "mysticalbees:ember_bee", "mysticalagriculture:cinderbloom_essence", 0xFF7A1E),
             new Ritual("frost", "mysticalbees:rime_bee", "mysticalbees:frost_bee", "mysticalagriculture:rimebloom_essence", 0x8FE4FF),
             new Ritual("grove", "mysticalbees:bloom_bee", "mysticalbees:grove_bee", "mysticalagriculture:mossbloom_essence", 0x8FCF55),
-            new Ritual("wraith", "mysticalbees:grave_bee", "mysticalbees:wraith_bee", "mysticalagriculture:duskshade_essence", 0xA77BFF));
+            new Ritual("wraith", "mysticalbees:grave_bee", "mysticalbees:wraith_bee", "mysticalagriculture:duskshade_essence", 0xA77BFF),
+            // rework batch 6: the seven Dragon Bees, each from a set or moon bee plus 4 of that dragon's blood, with dragon
+            // bone blocks on the pillars (owner, 27 Dec: bases Ember, Frost, Thunder, Ancient, Moon, Grove, Echo, "perfect")
+            dragon("fire", "ember"), dragon("ice", "frost"), dragon("lightning", "thunder"), dragon("dune", "ancient"),
+            dragon("astral", "moon"), dragon("thorn", "grove"), dragon("umbral", "echo"));
+
+    static Ritual dragon(String kind, String base) {
+        return new Ritual(kind + "_dragon", "mysticalbees:" + base + "_bee", "mysticalbees:" + kind + "_dragon_bee",
+                "iceandfire:" + kind + "_dragon_blood", ShrineDragon.colour(kind));
+    }
+
+    /** A Dragon ritual: its bowl takes the dragon's blood rather than a hybrid essence. */
+    public static boolean isDragon(Ritual r) { return ShrineDragon.is(r.key()); }
 
     /** The ritual a caged bee of this kind starts, or null. */
     public static Ritual forBase(String beeId) {

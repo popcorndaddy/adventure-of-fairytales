@@ -653,5 +653,13 @@
   "item.mysticalbees.thorn_seeker_bee": "Thorn Seeker Bee",
   "tooltip.mysticalbees.thorn_seeker_bee": "Throw it and it flies toward the nearest stage 5 thorn dragon that has been seen, or toward the lands where one makes its home. It comes back to you, or is lost one time in five.",
   "item.mysticalbees.umbral_seeker_bee": "Umbral Seeker Bee",
-  "tooltip.mysticalbees.umbral_seeker_bee": "Throw it and it flies toward the nearest stage 5 umbral dragon that has been seen, or toward the lands where one makes its home. It comes back to you, or is lost one time in five."
+  "tooltip.mysticalbees.umbral_seeker_bee": "Throw it and it flies toward the nearest stage 5 umbral dragon that has been seen, or toward the lands where one makes its home. It comes back to you, or is lost one time in five.",
+  "ritual.mysticalbees.fire_dragon": "Fire Dragon",
+  "ritual.mysticalbees.ice_dragon": "Ice Dragon",
+  "ritual.mysticalbees.lightning_dragon": "Lightning Dragon",
+  "ritual.mysticalbees.dune_dragon": "Dune Dragon",
+  "ritual.mysticalbees.astral_dragon": "Astral Dragon",
+  "ritual.mysticalbees.thorn_dragon": "Thorn Dragon",
+  "ritual.mysticalbees.umbral_dragon": "Umbral Dragon",
+  "message.mysticalbees.shrine.need.blood": "4 of the %s's blood"
 }

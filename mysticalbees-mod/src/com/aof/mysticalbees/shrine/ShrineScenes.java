@@ -7,7 +7,7 @@ import java.util.Random;
 import static com.aof.mysticalbees.shrine.ShrineRules.ease;
 
 /**
- * The five rituals as set pieces (owner, 27 Dec: "these rituals should feel SO flashy and cool and like a movie scene for a
+ * The rituals as set pieces (the seven Dragon rituals share one, in ShrineDragon) (owner, 27 Dec: "these rituals should feel SO flashy and cool and like a movie scene for a
  * few seconds, not just particles"; the plan he okayed with "go"). Each tick of a ritual is a list of shapes: real block
  * textures on boxes and panels (rising basalt and stone, ice spikes, moss and snow spreading over the floor, vines up the
  * pillars, roots, chains, fire), jagged lightning, rain and snow falling inside the shrine, plus the screen's shake, flash
@@ -72,7 +72,7 @@ public final class ShrineScenes {
             case "frost" -> frost(out, t);
             case "grove" -> grove(out, t);
             case "wraith" -> wraith(out, t);
-            default -> { }
+            default -> { if (ShrineDragon.is(key)) ShrineDragon.scene(out, key, t); }
         }
         return out;
     }
@@ -85,7 +85,7 @@ public final class ShrineScenes {
             case "frost" -> 0.25 * spikePulses(t) + 0.6 * pulse(t, 124, 12);
             case "grove" -> (0.18 * ease(t, 6, 40) + 0.12 * ease(t, 50, 100)) * (1 - ease(t, 118, 124)) + 0.4 * risePulses(t) + 1.0 * pulse(t, 124, 20);
             case "wraith" -> 0.08 * ease(t, 60, 120) * (1 - ease(t, 120, 124)) + 0.9 * pulse(t, 124, 16);
-            default -> 0;
+            default -> ShrineDragon.is(key) ? ShrineDragon.shake(key, t) : 0;
         };
     }
 
@@ -95,7 +95,7 @@ public final class ShrineScenes {
             case "thunder" -> strikePulse(t, 0.45) + 0.95 * pulse(t, 124, 8);
             case "frost" -> 0.35 * pulse(t, 124, 6);
             case "ember" -> 0.3 * pulse(t, 124, 8);
-            default -> 0;
+            default -> ShrineDragon.is(key) ? ShrineDragon.flash(key, t) : 0;
         };
     }
 
@@ -106,7 +106,7 @@ public final class ShrineScenes {
             case "ember" -> 0.4 * ease(t, 10, 50) * (1 - ease(t, 136, ShrineRules.LENGTH));
             case "frost" -> 0.25 * ease(t, 6, 40) * (1 - ease(t, 136, ShrineRules.LENGTH));
             case "wraith" -> 0.85 * ease(t, 4, 40) * (1 - ease(t, 130, ShrineRules.LENGTH));
-            default -> 0;
+            default -> ShrineDragon.is(key) ? ShrineDragon.dark(key, t) : 0;
         };
     }
 
@@ -492,7 +492,7 @@ public final class ShrineScenes {
                     out.add(new Emit("soul", CX + (r.nextDouble() - .5) * 6, 0.2, CZ + (r.nextDouble() - .5) * 6, 0, 0.02, 0));
                 if (t == 124) { out.add(new Emit("shriek", JAR[0], JAR[1] + 0.3, JAR[2], 0, 0, 0)); burst(out, r, "soul", JAR, 30, 0.4); }
             }
-            default -> { }
+            default -> { if (ShrineDragon.is(key)) ShrineDragon.emits(out, key, t, r); }
         }
         return out;
     }

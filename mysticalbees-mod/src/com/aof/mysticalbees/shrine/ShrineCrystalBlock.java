@@ -21,7 +21,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class ShrineCrystalBlock extends BaseEntityBlock {
     public enum Glow implements StringRepresentable {
-        REST, THUNDER, EMBER, FROST, GROVE, WRAITH;
+        REST, THUNDER, EMBER, FROST, GROVE, WRAITH,
+        FIRE_DRAGON, ICE_DRAGON, LIGHTNING_DRAGON, DUNE_DRAGON, ASTRAL_DRAGON, THORN_DRAGON, UMBRAL_DRAGON;
         @Override public String getSerializedName() { return name().toLowerCase(java.util.Locale.ROOT); }
         public static Glow of(String key) {
             for (Glow g : values()) if (g.getSerializedName().equals(key)) return g;

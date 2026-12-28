@@ -53,6 +53,9 @@ public final class ShrineFx {
             case "snow" -> ParticleTypes.SNOWFLAKE;
             case "soul" -> ParticleTypes.SOUL;
             case "shriek" -> new ShriekParticleOption(0);
+            case "flame" -> ParticleTypes.FLAME;
+            case "end_rod" -> ParticleTypes.END_ROD;
+            case "ink" -> ParticleTypes.SQUID_INK;
             default -> null;
         };
     }

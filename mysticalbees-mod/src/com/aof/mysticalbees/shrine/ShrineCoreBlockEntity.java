@@ -133,7 +133,8 @@ public class ShrineCoreBlockEntity extends BlockEntity {
         List<ShrineRules.Ingredient> gone = ShrineRules.missing(bowlContents(r));
         if (!gone.isEmpty()) {
             p.displayClientMessage(Component.translatable("message.mysticalbees.shrine.bowls",
-                    Component.translatable("message.mysticalbees.shrine.need." + gone.get(0).name().toLowerCase(java.util.Locale.ROOT),
+                    Component.translatable("message.mysticalbees.shrine.need." + (ShrineRules.isDragon(r) && gone.get(0) == ShrineRules.Ingredient.ESSENCE
+                            ? "blood" : gone.get(0).name().toLowerCase(java.util.Locale.ROOT)),
                             Component.translatable("ritual.mysticalbees." + r.key()))), true);
             return;
         }
@@ -241,9 +242,29 @@ public class ShrineCoreBlockEntity extends BlockEntity {
                 if (t == 66) sound(SoundEvents.CHAIN_PLACE, 0.6f, 1.0f);                                     // the chains
                 if (t == peak) sound(SoundEvents.SCULK_SHRIEKER_SHRIEK, 1.0f, 1.0f);
             }
-            default -> { }
+            default -> { if (ShrineRules.isDragon(r)) dragonBeats(r.key().substring(0, r.key().length() - 7), t); }
         }
         if (t == ShrineRules.LENGTH - 2) sound(SoundEvents.AMETHYST_CLUSTER_PLACE, 1.0f, 1.0f);
+    }
+
+    /** The Dragon ritual's sounds: its wing beats (far off over the pass, close as it hovers), its growls, its breath. */
+    private void dragonBeats(String kind, int t) {
+        if (ShrineDragon.downstroke(t)) sound(SoundEvents.ENDER_DRAGON_FLAP, 0.9f, t < 64 ? 0.35f : 0.8f);
+        if (t == 8) sound(SoundEvents.AMBIENT_BASALT_DELTAS_MOOD.value(), 0.7f, 0.6f);   // the sky darkening
+        if (t == 54) sound(SoundEvents.ENDER_DRAGON_GROWL, 1.1f, 0.4f);                   // a growl overhead as it passes
+        if (t == 104) sound(SoundEvents.ENDER_DRAGON_GROWL, 0.8f, 0.9f);                  // the rear
+        if (t == 118) {
+            switch (kind) {
+                case "fire" -> { sound(SoundEvents.BLAZE_SHOOT, 0.6f, 1.0f); sound(SoundEvents.FIRECHARGE_USE, 0.7f, 0.9f); }
+                case "ice" -> { sound(SoundEvents.POWDER_SNOW_BREAK, 0.7f, 1.0f); sound(SoundEvents.GLASS_BREAK, 0.6f, 0.7f); }
+                case "lightning" -> sound(SoundEvents.LIGHTNING_BOLT_IMPACT, 1.0f, 1.0f);
+                case "dune" -> { sound(SoundEvents.SAND_BREAK, 0.6f, 1.0f); sound(SoundEvents.ELYTRA_FLYING, 0.8f, 0.5f); }
+                case "astral" -> { sound(SoundEvents.AMETHYST_BLOCK_CHIME, 0.6f, 1.0f); sound(SoundEvents.FIRECHARGE_USE, 1.2f, 0.7f); }
+                case "thorn" -> { sound(SoundEvents.SWEET_BERRY_BUSH_BREAK, 0.7f, 1.0f); sound(SoundEvents.ROOTED_DIRT_BREAK, 0.6f, 0.9f); }
+                default -> { sound(SoundEvents.SCULK_CLICKING, 0.6f, 1.0f); sound(SoundEvents.SOUL_ESCAPE, 0.6f, 1.0f); }
+            }
+        }
+        if (t == ShrineRules.CHANGE_AT) sound(SoundEvents.GENERIC_EXPLODE, 0.9f, 0.6f);
     }
 
     /** Uses up the ingredients and wax and puts the new bee in the cage. */
@@ -326,5 +347,5 @@ public class ShrineCoreBlockEntity extends BlockEntity {
 
     @Override public CompoundTag getUpdateTag() { return saveWithoutMetadata(); }
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
-    @Override public net.minecraft.world.phys.AABB getRenderBoundingBox() { return new net.minecraft.world.phys.AABB(worldPosition).inflate(6, 9, 6); }   // the set pieces: the storm cloud at 7 blocks up, the shards and rings across the floor
+    @Override public net.minecraft.world.phys.AABB getRenderBoundingBox() { return new net.minecraft.world.phys.AABB(worldPosition).inflate(ShrineDragon.is(ritual) ? 30 : 6, ShrineDragon.is(ritual) ? 24 : 9, ShrineDragon.is(ritual) ? 30 : 6); }   // the set pieces: the storm cloud at 7 blocks up, the shards and rings across the floor
 }
