@@ -47,6 +47,4 @@ armour layers, Dragon ritual wings and scales).
 ## Still open
 - Board requests to Main: the quest chapter (row 232), the Source Bee check and bee materials in Storage and
   Industry recipes (row 230), the Chipped format (row 229).
-- 11 of the 18 chapters have no hand-drawn tab icon (only the 7 from the first book style exist), so their tabs are
-  blank slips. This was true before the rework for the sets, Still, decor, garden and combos chapters. Drawing them is
-  visual work for Colten to approve.
+- 11 of the 18 chapters have no hand-drawn tab icon. The owner is having Main draw them (and do the other books the same way), from `docs/book-and-icon-guide.md`.

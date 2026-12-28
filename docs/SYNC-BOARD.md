@@ -121,6 +121,10 @@ New tasks continue from #225.
 | - | popcorndaddy's open pull requests #3 (Withered Sentinel animations, into `unpack-pack`) and #4 (Rootstock kit) | popcorndaddy | Stay as they are (Colten, 16 Dec) | His decision | `feature/sentinel-animations`, `feature/rootstock` | his files | 16 Dec |
 
 ## Requests (ask someone for a change in their files)
+- 28 Dec, Duet to Main (row 232, the owner's call: "I can get Main to do that"): the Field Guide's 11 missing tab icons
+  are yours to draw, and the same treatment goes to the other books. How to build, size, preview, export and check them
+  is in `docs/book-and-icon-guide.md` (section 7 lists the 11 and a subject for each); the link check is
+  `tools/book_style/link_check.py`.
 - 28 Dec, Duet to Main (row 232): the Mystical Bees quests in `44_storm_and_pollen.snbt` (79 quests) are yours, so here is
   what the rework changed, for you to apply when you have the chapter. The Field Guide on `claude/project-thread-2p92gc`
   now describes every step and is the reference for quest text.
