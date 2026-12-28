@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:item/handheld",
+  "loader": "forge:item_layers",
+  "textures": {
+    "layer0": "aof_buddies:item/rift_blade_galaxy",
+    "layer1": "aof_buddies:item/rift_blade_frame",
+    "layer2": "aof_buddies:item/rift_blade_glint"
+  },
+  "forge_data": {
+    "0": {"block_light": 15, "sky_light": 15},
+    "2": {"block_light": 15, "sky_light": 15}
+  }
+}

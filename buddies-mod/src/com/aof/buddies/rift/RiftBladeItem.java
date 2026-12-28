@@ -122,16 +122,6 @@ public class RiftBladeItem extends SwordItem {
         return false;
     }
 
-    @Override public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> c) {
-        c.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
-            private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer r;
-            @Override public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                if (r == null) r = new com.aof.buddies.rift.client.RiftBladeRenderer();
-                return r;
-            }
-        });
-    }
-
     @Override public void appendHoverText(ItemStack s, @Nullable Level l, List<Component> tip, TooltipFlag f) {
         Home h = home(s);
         if (h == null) tip.add(Component.translatable("item.aof_buddies.rift_blade.tip_unbound").withStyle(ChatFormatting.GRAY));

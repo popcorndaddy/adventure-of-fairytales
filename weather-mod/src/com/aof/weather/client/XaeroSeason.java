@@ -64,6 +64,9 @@ public final class XaeroSeason {
             Object display = builderC.getMethod("build").invoke(b);
             // a new line joins the end of Xaero's list; the lines between it and the coordinates are off or only show now and then
             manager.getClass().getMethod("add", Class.forName("xaero.hud.minimap.info.InfoDisplay")).invoke(manager, display);
+            // add() only puts it in Xaero's default order; the order in use comes from the saved config, so re-apply it
+            // (adaptOrder fills in lines the saved config doesn't know yet) or the line never shows
+            manager.getClass().getMethod("applyLocalConfig").invoke(manager);
             done = true;
             com.aof.weather.WeatherMod.LOG.info("AOF Weather: season line added to Xaero's Minimap");
         } catch (ClassNotFoundException e) {

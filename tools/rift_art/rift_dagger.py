@@ -52,7 +52,8 @@ def build(out):
         for x, ch in enumerate(row):
             if ch in 'de' and y <= 10:                  # the violet stays as a see-through haze over the stars
                 base.putpixel((x, y), PAL[ch] + (120,)); mask.putpixel((x, y), (255, 255, 255, 255))
-    base.save(os.path.join(out, 'rift_blade_frame.png')); mask.save(os.path.join(out, 'rift_blade_void.png'))
+    base.save(os.path.join(out, 'rift_blade_frame.png'))
+    galaxy(out, mask)
     # the tear (on the plain icon) / a glint of light that runs down the blade over the stars (galaxy version)
     frames = Image.new('RGBA', (16, 64), (0, 0, 0, 0))
     for f in range(4):
@@ -72,6 +73,32 @@ def build(out):
     frames.save(os.path.join(out, 'rift_blade_tear.png'))
     with open(os.path.join(out, 'rift_blade_tear.png.mcmeta'), 'w') as fh:
         json.dump({"animation": {"frametime": 4, "interpolate": True}}, fh)
+
+def galaxy(out, mask, n=32):
+    """The starfield behind the blade's face as an ordinary animated texture (owner's test, 27 Dec: drawn as custom
+    geometry it broke under shader packs in the hand). The rift's own nebula and stars (../entity/rift_sky.png and
+    rift_stars.png), shrunk to a 32-pixel tile (stars kept by taking the brightest pixel of each block), drift past at two
+    speeds and loop after n frames."""
+    ent = os.path.join(out, '..', 'entity')
+    sky = Image.open(os.path.join(ent, 'rift_sky.png')).convert('RGB').resize((32, 32), Image.LANCZOS)
+    st = Image.open(os.path.join(ent, 'rift_stars.png')).convert('RGBA')
+    stars = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+    for y in range(32):
+        for x in range(32):
+            px = [st.getpixel((x * 8 + i, y * 8 + j)) for j in range(8) for i in range(8)]
+            stars.putpixel((x, y), max(px, key=lambda p: (p[3], sum(p[:3]))))
+    cells = [(x, y) for y in range(16) for x in range(16) if mask.getpixel((x, y))[3]]
+    im = Image.new('RGBA', (16, 16 * n), (0, 0, 0, 0))
+    for f in range(n):
+        for x, y in cells:
+            c = tuple(min(255, int(v * 1.25)) for v in sky.getpixel(((x + f) % 32, (y + f) % 32)))
+            s = stars.getpixel(((x - 2 * f) % 32, (y + f) % 32))
+            if s[3] > 120:
+                a = s[3] / 255; c = tuple(int(c[i] * (1 - a) + s[i] * a) for i in range(3))
+            im.putpixel((x, y + 16 * f), c + (255,))
+    im.save(os.path.join(out, 'rift_blade_galaxy.png'))
+    with open(os.path.join(out, 'rift_blade_galaxy.png.mcmeta'), 'w') as fh:
+        json.dump({"animation": {"frametime": 2}}, fh)
 
 if __name__ == '__main__':
     build(sys.argv[1])
