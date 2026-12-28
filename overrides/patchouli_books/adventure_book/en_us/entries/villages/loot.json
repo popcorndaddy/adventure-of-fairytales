@@ -8,10 +8,6 @@
 		{
 			"type": "patchouli:text",
 			"text": "Dungeons, towers and ruins are scattered everywhere, and most of them are worth clearing. Each player gets their own loot from every chest.$(br2)Some chests are mimics."
-		},
-		{
-			"type": "patchouli:text",
-			"text": "Chests in our own cities sometimes hold the journals of the people who lived there."
 		}
 	]
 }
