@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "mysticalbees:block/hive_deepslate",
+    "top": "mysticalbees:block/hive_deepslate",
+    "side": "mysticalbees:block/hive_deepslate"
+  }
+}

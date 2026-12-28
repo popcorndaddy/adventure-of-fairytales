@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "mysticalbees:hive_stone"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:hive_stone_slab",
+    "count": 6
+  },
+  "category": "building"
+}

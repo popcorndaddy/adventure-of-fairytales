@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "mysticalbees:ancient_wax_tiles"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:ancient_wax_tile_slab",
+    "count": 6
+  },
+  "category": "building"
+}

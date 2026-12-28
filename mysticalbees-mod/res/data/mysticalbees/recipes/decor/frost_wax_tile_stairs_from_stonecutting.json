@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "mysticalbees:frost_wax_tiles"
+  },
+  "result": "mysticalbees:frost_wax_tile_stairs",
+  "count": 1,
+  "category": "building"
+}

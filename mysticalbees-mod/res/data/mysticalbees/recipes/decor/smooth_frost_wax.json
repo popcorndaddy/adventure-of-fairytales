@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "BPB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "mysticalbees:smooth_beeswax"
+    },
+    "P": {
+      "item": "mysticalbees:rime_pollen"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:smooth_frost_wax",
+    "count": 8
+  },
+  "category": "building"
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "mysticalbees:block/soul_wax_lantern"
+    },
+    "hanging=true": {
+      "model": "mysticalbees:block/soul_wax_lantern_hanging"
+    }
+  }
+}

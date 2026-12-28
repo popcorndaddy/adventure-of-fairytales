@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalbees:beeswax_brick_wall",
+    "mysticalbees:soul_wax_brick_wall",
+    "mysticalbees:glow_wax_brick_wall",
+    "mysticalbees:ancient_wax_brick_wall",
+    "mysticalbees:frost_wax_brick_wall"
+  ]
+}

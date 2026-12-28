@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "mysticalbees:frost_wax_bricks"
+  },
+  "result": "mysticalbees:frost_wax_brick_slab",
+  "count": 2,
+  "category": "building"
+}

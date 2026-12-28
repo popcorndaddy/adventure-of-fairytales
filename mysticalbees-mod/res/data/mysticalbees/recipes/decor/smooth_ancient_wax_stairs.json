@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B  ",
+    "BB ",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "mysticalbees:smooth_ancient_wax"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:smooth_ancient_wax_stairs",
+    "count": 4
+  },
+  "category": "building"
+}

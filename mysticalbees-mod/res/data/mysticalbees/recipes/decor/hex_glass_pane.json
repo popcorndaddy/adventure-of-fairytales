@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GGG",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "mysticalbees:hex_glass"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:hex_glass_pane",
+    "count": 16
+  },
+  "category": "building"
+}

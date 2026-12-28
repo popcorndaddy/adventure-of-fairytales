@@ -19,6 +19,17 @@
     "mysticalbees:dune_dragon_nest",
     "mysticalbees:astral_dragon_nest",
     "mysticalbees:thorn_dragon_nest",
-    "mysticalbees:umbral_dragon_nest"
+    "mysticalbees:umbral_dragon_nest",
+    "mysticalbees:hive_stone",
+    "mysticalbees:hive_stone_stairs",
+    "mysticalbees:hive_stone_slab",
+    "mysticalbees:hive_deepslate",
+    "mysticalbees:hive_deepslate_stairs",
+    "mysticalbees:hive_deepslate_slab",
+    "mysticalbees:hive_blackstone",
+    "mysticalbees:hive_blackstone_stairs",
+    "mysticalbees:hive_blackstone_slab",
+    "mysticalbees:wax_lantern",
+    "mysticalbees:soul_wax_lantern"
   ]
 }

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "mysticalbees:beeswax_bricks"
+  },
+  "result": "mysticalbees:beeswax_brick_wall",
+  "count": 1,
+  "category": "building"
+}

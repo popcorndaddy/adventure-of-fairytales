@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GGG",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "item": "mysticalbees:honey_glass"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:honey_glass_pane",
+    "count": 16
+  },
+  "category": "building"
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "mysticalbees:hive_stone"
+  },
+  "result": "mysticalbees:hive_stone_slab",
+  "count": 2,
+  "category": "building"
+}

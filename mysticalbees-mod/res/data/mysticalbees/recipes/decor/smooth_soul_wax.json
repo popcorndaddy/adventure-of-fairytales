@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WW",
+    "WW"
+  ],
+  "key": {
+    "W": {
+      "item": "mysticalbees:soul_wax"
+    }
+  },
+  "result": {
+    "item": "mysticalbees:smooth_soul_wax",
+    "count": 1
+  },
+  "category": "building"
+}

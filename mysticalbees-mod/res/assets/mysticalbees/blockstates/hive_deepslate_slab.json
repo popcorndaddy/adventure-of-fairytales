@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "mysticalbees:block/hive_deepslate_slab"
+    },
+    "type=top": {
+      "model": "mysticalbees:block/hive_deepslate_slab_top"
+    },
+    "type=double": {
+      "model": "mysticalbees:block/hive_deepslate"
+    }
+  }
+}

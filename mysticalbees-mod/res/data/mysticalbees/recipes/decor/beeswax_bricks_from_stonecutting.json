@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "mysticalbees:smooth_beeswax"
+  },
+  "result": "mysticalbees:beeswax_bricks",
+  "count": 1,
+  "category": "building"
+}
