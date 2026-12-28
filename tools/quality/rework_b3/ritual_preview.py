@@ -117,8 +117,27 @@ def draw_plane(S, q):
     S.face((A, B, C), tex, (0, 0, 16, 16), 0, 1.0 if glow else .9)
     S.face((B, A, D), tex, (0, 0, 16, 16), 0, 1.0 if glow else .9)
 
-def glows(p): return (p[0] == "cube" and p[12]) or (p[0] == "plane" and p[9])
-def faded(p): return (p[0] == "cube" and p[11] < .999) or (p[0] == "plane" and (p[8] < .999 or p[1].startswith("env:")))
+def draw_shape(S, q):
+    _, side, top, v, alpha, glow, tint = q
+    c, ax, ay, az = (np.array(v[i:i + 3], float) for i in (0, 3, 6, 9))
+    k = lambda sx, sy, sz: P16(c + sx * ax + sy * ay + sz * az)
+    w, h, d = (2 * np.linalg.norm(a) for a in (ax, ay, az))
+    for (o, e, f), ref, fw, fh in ((((-1, 1, 1), (1, 1, 1), (-1, -1, 1)), side, w, h), (((1, 1, -1), (-1, 1, -1), (1, -1, -1)), side, w, h),
+                                   (((1, 1, 1), (1, 1, -1), (1, -1, 1)), side, d, h), (((-1, 1, -1), (-1, 1, 1), (-1, -1, -1)), side, d, h),
+                                   (((-1, 1, -1), (1, 1, -1), (-1, 1, 1)), top, w, d), (((-1, -1, 1), (1, -1, 1), (-1, -1, -1)), top, w, d)):
+        S.face((k(*o), k(*e), k(*f)), variant(S, ref, tint, alpha), (0, 0, min(16, fw * 16), min(16, fh * 16)), 0, 1.0 if glow else .85, cull=False)
+
+def draw_quad(S, q):
+    _, ref, v, alpha, glow, tint = q
+    A, B, C, D = (P16(v[i:i + 3]) for i in (0, 3, 6, 9))
+    tex = variant(S, ref, tint, alpha)
+    S.face((A, B, D), tex, (0, 0, 16, 16), 0, 1.0 if glow else .9, tri=True, cull=False)
+    if np.linalg.norm(C - D) > 1e-6: S.face((C, D, B), tex, (16, 16, 0, 0), 0, 1.0 if glow else .9, tri=True, cull=False)
+
+DRAW = {"cube": lambda S, p: draw_cube(S, p), "plane": lambda S, p: draw_plane(S, p), "shape": lambda S, p: draw_shape(S, p), "quad": lambda S, p: draw_quad(S, p)}
+
+def glows(p): return (p[0] == "cube" and p[12]) or (p[0] == "plane" and p[9]) or (p[0] in ("shape", "quad") and p[-2])
+def faded(p): return (p[0] == "cube" and p[11] < .999) or (p[0] == "plane" and (p[8] < .999 or p[1].startswith("env:"))) or (p[0] in ("shape", "quad") and p[-3] < .999)
 
 # vanilla stand-ins for the set blocks on the pillars (the game uses the modded blocks: aercloud, dragonforge brick, aurora
 # block, Twilight Forest root, the Wraith's block)
@@ -128,8 +147,8 @@ SET_STAND_IN.update({k + "_dragon": "bone_block_side" for k in DRAGON_GLOW})   #
 CLOSE = False   # set by a caller for a close-up of the jar (the Dragon ritual's spirit growing its horns)
 
 def render(key, fr, size=(760, 640), scale=3.2):
-    if key.endswith("_dragon"): scale = 7.0 if CLOSE else 1.55   # the dragon flies and hovers well above the shrine: a wider shot
-    centre = (56, 66, 56) if key == "thunder" else ((56, 62, 56) if CLOSE else (56, 120, 20)) if key.endswith("_dragon") else (56, 50, 56)
+    if key.endswith("_dragon"): scale = 4.0 if CLOSE else 1.55   # the dragon flies and hovers well above the shrine: a wider shot
+    centre = (56, 66, 56) if key == "thunder" else ((CLOSE if isinstance(CLOSE, tuple) else (56, 62, 56)) if CLOSE else (56, 120, 20)) if key.endswith("_dragon") else (56, 50, 56)
     S = Z.Scene({"mb": S2.A + "/textures", "mysticalbees": MBTEX, "minecraft": V}, scale=scale, size=size, centre=centre, yaw=58 if key.endswith("_dragon") else 18, pitch=24 if key.endswith("_dragon") else 30)
     stand_ins(S)
     def put(name, bx, by, bz, move=None):
@@ -157,7 +176,7 @@ def render(key, fr, size=(760, 640), scale=3.2):
     for (x, z) in ((3, 0), (3, 6), (0, 3), (6, 3)): put("shrine_bowl", x, 1, z)
     prims = fr["prims"]
     solid = [p for p in prims if p[0] != "bolt" and not glows(p) and not faded(p)]
-    for p in solid: (draw_cube if p[0] == "cube" else draw_plane)(S, p)
+    for p in solid: DRAW[p[0]](S, p)
     if fr["dark"] > 0:                                    # the storm's sky or the dying light: all but what glows goes dim
         img = S.img; mask = np.zeros(img.shape[:2], bool)
         for ref in ["mb:block/shrine_honey_glass", "blend:shrine_crystal", "blend:shrine_circle"]:
@@ -165,8 +184,8 @@ def render(key, fr, size=(760, 640), scale=3.2):
                 if col.sum() < 60: continue
                 for sh in (1.0, .8, .6, .5): mask |= np.all(np.abs(img[..., :3] - col * sh) < 2.5, axis=-1)
         dim = (img[..., 3] > 0) & ~mask; img[..., :3][dim] *= 1 - 0.8 * fr["dark"]
-    for p in [p for p in prims if p[0] != "bolt" and glows(p) and not faded(p)]: (draw_cube if p[0] == "cube" else draw_plane)(S, p)
-    for p in [p for p in prims if p[0] != "bolt" and faded(p)]: (draw_cube if p[0] == "cube" else draw_plane)(S, p)
+    for p in [p for p in prims if p[0] != "bolt" and glows(p) and not faded(p)]: DRAW[p[0]](S, p)
+    for p in [p for p in prims if p[0] != "bolt" and faded(p)]: DRAW[p[0]](S, p)
     return S
 
 def draw_frame(key, fr, sim, size=(760, 640)):

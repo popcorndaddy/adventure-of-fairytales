@@ -28,6 +28,17 @@ public class ShrineScenesDump {
                 else if (p instanceof Plane q) b.append("[\"plane\",\"").append(q.tex()).append("\",")
                         .append(String.join(",", n(q.x()), n(q.y()), n(q.z()), n(q.w()), n(q.h()), n(q.yaw()), n(q.alpha())))
                         .append(',').append(q.glow()).append(',').append(q.tint()).append(']');
+                else if (p instanceof Shape q) {
+                    b.append("[\"shape\",\"").append(q.side()).append("\",\"").append(q.top()).append("\",[");
+                    double[][] v = {q.c(), q.ax(), q.ay(), q.az()};
+                    for (int k = 0; k < 12; k++) b.append(k > 0 ? "," : "").append(n(v[k / 3][k % 3]));
+                    b.append("],").append(n(q.alpha())).append(',').append(q.glow()).append(',').append(q.tint()).append(']');
+                }
+                else if (p instanceof Quad q) {
+                    b.append("[\"quad\",\"").append(q.tex()).append("\",[");
+                    for (int k = 0; k < 12; k++) b.append(k > 0 ? "," : "").append(n(q.pts()[k]));
+                    b.append("],").append(n(q.alpha())).append(',').append(q.glow()).append(',').append(q.tint()).append(']');
+                }
                 else if (p instanceof Bolt o) {
                     b.append("[\"bolt\",[");
                     for (int k = 0; k < o.pts().length; k++) b.append(k > 0 ? "," : "").append(n(o.pts()[k]));

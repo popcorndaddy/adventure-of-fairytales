@@ -33,6 +33,8 @@ final class ShrineSceneRenderer {
         VertexConsumer blocks = buf.getBuffer(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS));
         for (ShrineScenes.Prim p : list) {
             if (p instanceof ShrineScenes.Cube c) cube(blocks, ps, c, light);
+            else if (p instanceof ShrineScenes.Shape s) shape(blocks, ps, s, light);
+            else if (p instanceof ShrineScenes.Quad q) quad(blocks, ps, q, light);
             else if (p instanceof ShrineScenes.Plane q) plane(q.tex().startsWith("env:") ? buf.getBuffer(RenderType.entityTranslucent(q.tex().equals("env:rain") ? RAIN : SNOW)) : blocks, ps, q, light, t);
         }
         VertexConsumer glow = buf.getBuffer(RenderType.lightning());
@@ -63,6 +65,48 @@ final class ShrineSceneRenderer {
         face(vc, m, n, top, w, d, li, a, tint, 1, 0, 1, 0, x0, y1, z0, x1, y1, z0, x1, y1, z1, x0, y1, z1);         // up
         face(vc, m, n, top, w, d, li, a, tint, c.glow() ? 1 : 0.5f, 0, -1, 0, x0, y0, z1, x1, y0, z1, x1, y0, z0, x0, y0, z0);   // down
         ps.popPose();
+    }
+
+    /** A box turned any way: its eight corners from its middle and half-sides, each face textured like a cube's. */
+    private static void shape(VertexConsumer vc, PoseStack ps, ShrineScenes.Shape s, int light) {
+        Matrix4f m = ps.last().pose(); Matrix3f n = ps.last().normal();
+        double[] c = s.c(), x = s.ax(), y = s.ay(), z = s.az();
+        float[][] k = new float[8][3];
+        for (int i = 0; i < 8; i++) {
+            int sx = (i & 1) == 0 ? -1 : 1, sy = (i & 2) == 0 ? -1 : 1, sz = (i & 4) == 0 ? -1 : 1;
+            for (int d = 0; d < 3; d++) k[i][d] = (float) (c[d] + sx * x[d] + sy * y[d] + sz * z[d]);
+        }
+        float w = (float) (2 * len(x)), h = (float) (2 * len(y)), d = (float) (2 * len(z));
+        int li = s.glow() ? ShrineRenderers.FULL : light, a = (int) (s.alpha() * 255);
+        TextureAtlasSprite sd = sprite(s.side()), tp = sprite(s.top());
+        float sh = s.glow() ? 1 : 0.8f;
+        int[][] faces = {{6, 7, 5, 4}, {3, 2, 0, 1}, {7, 3, 1, 5}, {2, 6, 4, 0}, {6, 2, 3, 7}, {4, 5, 1, 0}};   // front, back, right, left, top, bottom
+        float[] fw = {w, w, d, d, w, w}, fh = {h, h, h, h, d, d};
+        for (int f = 0; f < 6; f++) {
+            int[] q = faces[f];
+            float[] p = new float[12];
+            for (int j = 0; j < 4; j++) System.arraycopy(k[q[j]], 0, p, j * 3, 3);
+            float[] nn = normalOf(p);
+            face(vc, m, n, f >= 4 ? tp : sd, fw[f], fh[f], li, a, s.tint(), f == 5 ? sh * 0.6f : sh, nn[0], nn[1], nn[2], p);
+        }
+    }
+
+    /** A flat four-cornered piece, its texture stretched over it once. */
+    private static void quad(VertexConsumer vc, PoseStack ps, ShrineScenes.Quad q, int light) {
+        Matrix4f m = ps.last().pose(); Matrix3f n = ps.last().normal();
+        float[] p = new float[12];
+        for (int i = 0; i < 12; i++) p[i] = (float) q.pts()[i];
+        float[] nn = normalOf(p);
+        face(vc, m, n, sprite(q.tex()), 1, 1, q.glow() ? ShrineRenderers.FULL : light, (int) (q.alpha() * 255), q.tint(), 1, nn[0], nn[1], nn[2], p);
+    }
+
+    private static double len(double[] v) { return Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]); }
+
+    private static float[] normalOf(float[] p) {
+        float ax = p[3] - p[0], ay = p[4] - p[1], az = p[5] - p[2], bx = p[9] - p[0], by = p[10] - p[1], bz = p[11] - p[2];
+        float nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
+        float l = (float) Math.sqrt(nx * nx + ny * ny + nz * nz);
+        return l < 1e-6 ? new float[]{0, 1, 0} : new float[]{nx / l, ny / l, nz / l};
     }
 
     /** One face: corners top-left, top-right, bottom-right, bottom-left as seen from outside. */

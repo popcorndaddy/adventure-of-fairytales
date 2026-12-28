@@ -137,20 +137,8 @@ public final class ShrineDragon {
         out.add(new Cube(front, side, top, p[0], p[1], p[2], sx, sy, sz, o[3] + yawOff, a, true, tint));
     }
 
-    /** The head's front: where the breath comes from. */
-    static double[] mouth(double t) {
-        double[] o = pose(t);
-        double[] h = head(t);
-        return at(o, 0, h[0] + 0.12, h[1] + 1.25);
-    }
-
-    /** The head's height and how far forward it is (local), from the neck's curve. */
-    static double[] head(double t) {
-        double r = rear(t), thrust = ease(t, 117, 121) * (1 - ease(t, 128, 136));
-        double ly = 0.35 + 5 * 0.18 + 5 * 5 * 0.04 + r * 1.4 - thrust * 1.5;
-        double lz = 1.9 + 4 * 0.55 * (1 - 0.3 * r + 0.2 * thrust) + 0.55;
-        return new double[]{ly, lz};
-    }
+    /** The head's front: where the breath comes from (the same skeleton the dragon is drawn from, drawing nothing). */
+    static double[] mouth(double t) { return skeleton(null, "", t, pose(t)); }
 
     // ---------------------------------------------------------------- the scene
     static void scene(List<Prim> out, String key, double t) {
@@ -168,71 +156,197 @@ public final class ShrineDragon {
     static String wing(String k) { return "mysticalbees:block/" + k + "_dragon_wing"; }
     static final String BONE = "minecraft:block/bone_block_side", BONE_TOP = "minecraft:block/bone_block_top";
 
-    static void dragon(List<Prim> out, String k, double t, double[] o) {
-        double a = 0.92 * o[4];
-        String sc = scales(k);
+    static void dragon(List<Prim> out, String k, double t, double[] o) { skeleton(out, k, t, o); }
+
+    // ---------------------------------------------------------------- the dragon's skeleton
+    // Places are in the dragon's own frame (x to its right, y up, z forward) about the middle of its body; the whole frame
+    // turns to its heading and tilts with its climb (pitch). Every part is a box laid along a bone from one joint to the
+    // next, so the neck and tail curve smoothly and the jaw hinges, rather than stepping like stairs.
+
+    /** How far its nose is tilted up, in radians, from how fast it is climbing or sinking (a little, never past 25 degrees). */
+    static double pitch(double t) {
+        double[] a = pose(t - 0.5), b = pose(t + 0.5);
+        double run = Math.hypot(b[0] - a[0], b[2] - a[2]), rise = b[1] - a[1];
+        return Math.max(-0.44, Math.min(0.44, Math.atan2(rise, Math.max(run, 0.25)) * 0.8));
+    }
+
+    /** One frame: the dragon's place, heading and pitch. */
+    record Frame(double[] o, double ch, double sh, double cp, double sp) {
+        static Frame of(double[] o, double pitch) {
+            double h = Math.toRadians(o[3]);
+            return new Frame(o, Math.cos(h), Math.sin(h), Math.cos(pitch), Math.sin(pitch));
+        }
+        /** A direction in the dragon's frame, in the shrine's. */
+        double[] dir(double x, double y, double z) {
+            double y2 = y * cp + z * sp, z2 = -y * sp + z * cp;   // nose up for a positive pitch
+            return new double[]{x * ch - z2 * sh, y2, x * sh + z2 * ch};
+        }
+        double[] point(double[] l) {
+            double[] d = dir(l[0], l[1], l[2]);
+            return new double[]{o[0] + d[0], o[1] + d[1], o[2] + d[2]};
+        }
+    }
+
+    static double[] v(double x, double y, double z) { return new double[]{x, y, z}; }
+    static double[] add(double[] a, double[] b) { return v(a[0] + b[0], a[1] + b[1], a[2] + b[2]); }
+    static double[] sub(double[] a, double[] b) { return v(a[0] - b[0], a[1] - b[1], a[2] - b[2]); }
+    static double[] mul(double[] a, double k) { return v(a[0] * k, a[1] * k, a[2] * k); }
+    static double norm(double[] a) { return Math.sqrt(a[0] * a[0] + a[1] * a[1] + a[2] * a[2]); }
+    static double[] unit(double[] a) { double n = norm(a); return n < 1e-9 ? v(0, 0, 1) : mul(a, 1 / n); }
+    static double[] cross(double[] a, double[] b) { return v(a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]); }
+    /** A direction in the dragon's frame from a pitch (up from forward) and a yaw (to its right), in radians. */
+    static double[] aim(double up, double right) { return v(Math.sin(right) * Math.cos(up), Math.sin(up), Math.cos(right) * Math.cos(up)); }
+
+    /** A bone from a to b (dragon's frame), w wide and h deep, as a turned box in the shrine's frame. */
+    static void bone(List<Prim> out, Frame f, String side, String top, double[] a, double[] b, double w, double h, double alpha, int tint) {
+        if (out == null || alpha < 0.01) return;
+        double[] d = sub(b, a);
+        double[] fw = unit(d);
+        double[] right = cross(fw, v(0, 1, 0));
+        if (norm(right) < 0.05) right = v(1, 0, 0);
+        right = unit(right);
+        if (right[0] < 0 && Math.abs(fw[1]) < 0.99) right = mul(right, -1);
+        double[] up = unit(cross(right, fw));
+        double[] c = f.point(mul(add(a, b), 0.5));
+        out.add(new ShrineScenes.Shape(side, top, c, f.dir(right[0] * w / 2, right[1] * w / 2, right[2] * w / 2),
+                f.dir(up[0] * h / 2, up[1] * h / 2, up[2] * h / 2), f.dir(d[0] / 2, d[1] / 2, d[2] / 2), alpha, true, tint));
+    }
+
+    /** A triangle of wing skin between three joints (dragon's frame). */
+    static void skin(List<Prim> out, Frame f, String tex, double[] a, double[] b, double[] c, double alpha) {
+        if (out == null || alpha < 0.01) return;
+        double[] p = f.point(a), q = f.point(b), r = f.point(c);
+        out.add(new ShrineScenes.Quad(tex, new double[]{p[0], p[1], p[2], q[0], q[1], q[2], r[0], r[1], r[2], r[0], r[1], r[2]}, alpha, true, WHITE));
+    }
+
+    /**
+     * Builds the dragon for tick t into {@code out} (or nothing, when out is null) and gives its mouth, in the shrine's
+     * frame. The neck curves up from the chest in four bones; it rears back before the breath, then the head turns to aim
+     * at the jar as it lunges. The tail swings a beat behind the wings. Each wing is an arm and three fingers of bone with
+     * skin between them and the flank; the outer bones lag the inner ones and swing further (follow-through).
+     */
+    static double[] skeleton(List<Prim> out, String k, double t, double[] o) {
+        Frame f = Frame.of(o, pitch(t));
+        double alpha = o[4] > 0.995 ? 1 : o[4];
+        String sc = scales(k), wg = wing(k);
         int glowCol = colour(k);
-        double ph = phase(t), r = rear(t);
-        // torso, chest and haunches
-        box(out, sc, sc, sc, o, 0, 0, 0, 1.3, 1.1, 2.6, 0, a, WHITE);
-        box(out, sc, sc, sc, o, 0, 0.1, 1.5, 1.15, 1.0, 0.8, 0, a, WHITE);
-        box(out, sc, sc, sc, o, 0, 0.05, -1.35, 1.1, 0.95, 0.6, 0, a, WHITE);
-        for (int i = 0; i < 6; i++)   // the spines down its back, bone
-            box(out, BONE, BONE, BONE_TOP, o, 0, 1.1 - (i > 3 ? 0.08 * (i - 3) : 0), 1.2 - 0.5 * i, 0.12, 0.28 - 0.02 * i, 0.22, 0, a, WHITE);
-        // the neck: five segments curving up, drawn back as it rears, thrust down as it breathes
-        double thrust = ease(t, 117, 121) * (1 - ease(t, 128, 136));
-        for (int i = 0; i < 5; i++) {
-            double ly = 0.35 + 0.18 * i + 0.04 * i * i + r * 0.28 * i - thrust * 0.3 * i;
-            double lz = 1.9 + 0.55 * i * (1 - 0.3 * r + 0.2 * thrust);
-            double w = 0.72 - 0.035 * i, sway = 0.05 * Math.sin(ph * 0.5 - 0.6 * i) * (1 - r);
-            box(out, sc, sc, sc, o, sway, ly, lz, w, w, 0.62, 0, a, WHITE);
+        double ph = phase(t), r = rear(t), lunge = ease(t, 116, 121) * (1 - ease(t, 127, 134)), j = jaw(t);
+        double swayT = Math.sin(t * 0.09);
+        // the body: haunches, belly and a deep chest
+        double[] hip = v(0, 0, -1.15), mid = v(0, 0.05, 0.1), chest = v(0, 0.2, 1.25);
+        bone(out, f, sc, sc, hip, mid, 1.4, 1.15, alpha, WHITE);
+        bone(out, f, sc, sc, mid, chest, 1.55, 1.35, alpha, WHITE);
+        bone(out, f, sc, sc, v(0, -0.05, -1.7), hip, 1.15, 0.95, alpha, WHITE);
+        // the neck
+        double[] p = v(0, 0.55, 1.55);
+        double up = Math.toRadians(30 + 32 * r - 22 * lunge), right = 0.06 * Math.sin(ph * 0.5) * (1 - r);
+        double[] neckEnd = p;
+        for (int i = 0; i < 4; i++) {
+            double[] q = add(p, mul(aim(up, right), 0.62));
+            double w = 0.9 - 0.07 * i;
+            bone(out, f, sc, sc, p, q, w, w * 0.95, alpha, WHITE);
+            double[] m = mul(add(p, q), 0.5);   // a small spine on each joint of the neck
+            if (i < 3) bone(out, f, BONE, BONE_TOP, add(m, v(0, w * 0.42, 0)), add(m, v(0, w * 0.42 + 0.18, -0.08)), 0.1, 0.1, alpha, WHITE);
+            p = q; neckEnd = q;
+            up += Math.toRadians(10 + 8 * r - 12 * lunge);
         }
-        double[] hd = head(t);
-        double hy = hd[0], hz = hd[1], j = jaw(t);
-        box(out, sc, sc, sc, o, 0, hy, hz, 0.8, 0.6, 0.9, 0, a, WHITE);                   // skull
-        box(out, sc, sc, sc, o, 0, hy + 0.12 + 0.1 * j, hz + 0.75, 0.55, 0.34, 0.65, 0, a, WHITE);   // snout, lifting as the jaw drops
-        box(out, sc, sc, sc, o, 0, hy - 0.02 - 0.28 * j, hz + 0.65, 0.5, 0.14, 0.6, 0, a, WHITE);    // jaw
-        for (int side = -1; side <= 1; side += 2) {   // two horns each side, swept back, bone like its bee's
-            box(out, BONE, BONE, BONE_TOP, o, side * 0.3, hy + 0.55, hz - 0.4, 0.14, 0.14, 0.5, side * 8, a, WHITE);
-            box(out, BONE, BONE, BONE_TOP, o, side * 0.33, hy + 0.7, hz - 0.78, 0.1, 0.1, 0.34, side * 12, a, WHITE);
-            box(out, "minecraft:block/white_concrete", "minecraft:block/white_concrete", "minecraft:block/white_concrete", o,
-                    side * 0.41, hy + 0.34, hz + 0.28, 0.06, 0.08, 0.12, 0, a, glowCol);           // its eyes, glowing its colour
+        // the head: level as it flies, tipped back as it rears, then aimed at the jar as it breathes
+        double headUp = Math.toRadians(-8 + 20 * r);
+        double[] tgtLocal = local(f, TARGET);
+        double[] toT = sub(tgtLocal, neckEnd);
+        double aimUp = Math.atan2(toT[1], Math.hypot(toT[0], toT[2])), aimRight = Math.atan2(toT[0], toT[2]);
+        double hu = headUp + (aimUp - headUp) * lunge, hr = right + (aimRight - right) * lunge;
+        double[] hd = aim(hu, hr);
+        double[] skull = add(neckEnd, mul(hd, 0.95));
+        bone(out, f, sc, sc, neckEnd, skull, 0.9, 0.72, alpha, WHITE);
+        double[] hup = unit(cross(cross(hd, v(0, 1, 0)), hd));   // the head's own up
+        if (hup[1] < 0) hup = mul(hup, -1);
+        double[] snoutA = add(skull, mul(hup, 0.08)), snoutB = add(snoutA, mul(hd, 0.7));
+        bone(out, f, sc, sc, snoutA, snoutB, 0.62, 0.42, alpha, WHITE);
+        double ja = Math.toRadians(34 * j);   // the jaw swings down from its hinge under the skull
+        double[] jd = unit(sub(mul(hd, Math.cos(ja)), mul(hup, Math.sin(ja))));
+        double[] hinge = add(sub(skull, mul(hup, 0.26)), mul(hd, -0.1));
+        bone(out, f, sc, sc, hinge, add(hinge, mul(jd, 0.78)), 0.56, 0.17, alpha, WHITE);
+        double[] hrt = unit(cross(hd, hup));   // the head's own right
+        for (int side = -1; side <= 1; side += 2) {
+            // two horns, swept back and up from the back of the skull; the tip sits on the root
+            double[] root = add(add(sub(skull, mul(hd, 0.7)), mul(hup, 0.32)), mul(hrt, side * 0.27));
+            double[] back = unit(add(mul(hd, -1), mul(hup, 0.45)));
+            double[] mid2 = add(root, mul(add(back, mul(hrt, side * 0.15)), 0.48));
+            double[] tip = add(mid2, mul(unit(add(mul(hd, -1), mul(hup, 0.15))), 0.36));
+            bone(out, f, BONE, BONE_TOP, root, mid2, 0.17, 0.17, alpha, WHITE);
+            bone(out, f, BONE, BONE_TOP, mid2, tip, 0.11, 0.11, alpha, WHITE);
+            double[] eye = add(add(sub(skull, mul(hd, 0.18)), mul(hup, 0.12)), mul(hrt, side * 0.44));
+            bone(out, f, "minecraft:block/white_concrete", "minecraft:block/white_concrete", eye, add(eye, mul(hd, 0.14)), 0.05, 0.09, alpha, glowCol);
         }
+        double[] mouth = add(snoutB, mul(hup, -0.12));
         double ch = charge(t);   // the breath gathering in its mouth
         if (ch > 0.02) {
             double s = 0.12 + 0.3 * ch + 0.04 * Math.sin(t * 1.7);
-            box(out, "minecraft:block/white_concrete", "minecraft:block/white_concrete", "minecraft:block/white_concrete", o,
-                    0, hy + 0.1 - s / 2, hz + 1.1, s, s, s, t * 9, a * (0.5 + 0.4 * ch), glowCol);
+            bone(out, f, "minecraft:block/white_concrete", "minecraft:block/white_concrete", sub(mouth, mul(hd, s / 2)), add(mouth, mul(hd, s / 2)), s, s, alpha * (0.5 + 0.4 * ch), glowCol);
         }
-        // the tail: nine segments tapering back, swinging a beat behind the wings (secondary motion)
-        for (int i = 0; i < 9; i++) {
-            double w = 0.8 - 0.065 * i;
-            double lx = Math.sin(ph * 0.5 - 0.55 * i) * 0.06 * i;
-            double ly = 0.32 - 0.05 * i + 0.12 * Math.sin(ph - 0.5 * i) * i / 9.0;
-            box(out, sc, sc, sc, o, lx, ly, -1.9 - 0.6 * i, w, w * 0.85, 0.62, 0, a, WHITE);
+        // spines down the back
+        for (int i = 0; i < 4; i++) {
+            double[] at = v(0, 0.7 - 0.03 * i, 1.0 - 0.7 * i);
+            bone(out, f, BONE, BONE_TOP, at, add(at, v(0, 0.24, -0.12)), 0.12, 0.16, alpha, WHITE);
         }
-        double tx = Math.sin(ph * 0.5 - 0.55 * 9) * 0.54, ty = 0.32 - 0.45 + 0.12 * Math.sin(ph - 4.5);
-        box(out, wing(k), wing(k), wing(k), o, tx, ty, -7.4, 0.7, 0.06, 0.5, 0, a, WHITE);   // the tail's spade
-        // legs: tucked up in flight, hanging forward as it hovers
+        // the tail: seven bones tapering back, swinging a beat behind the wings
+        p = v(0, 0, -1.7);
+        double tu = Math.toRadians(-4), tr = 0;
+        for (int i = 0; i < 7; i++) {
+            tu += Math.toRadians(-3 + 6 * Math.sin(ph - 0.55 * i) * (i + 1) / 7.0);
+            tr = Math.toRadians(9 * Math.sin(ph * 0.5 - 0.6 * i) * (i + 1) / 7.0 + 4 * swayT);
+            double[] q = add(p, mul(aim(tu, tr + Math.PI), 0.78));
+            double w = 0.95 - 0.1 * i;
+            bone(out, f, sc, sc, p, q, w, w * 0.9, alpha, WHITE);
+            p = q;
+        }
+        double[] tback = aim(tu, tr + Math.PI), tside = unit(cross(tback, v(0, 1, 0)));   // the tail's spade, a flat diamond
+        if (out != null && alpha > 0.01) {
+            double[] a1 = p, b1 = add(add(p, mul(tback, 0.45)), mul(tside, 0.4)), c1 = add(p, mul(tback, 0.95)), d1 = add(add(p, mul(tback, 0.45)), mul(tside, -0.4));
+            skin(out, f, wg, a1, b1, c1, alpha); skin(out, f, wg, a1, c1, d1, alpha);
+        }
+        // legs: tucked back along the belly in flight, hanging forward as it hovers
         double hang = ease(t, 88, 100) * (1 - ease(t, LEAVE, LEAVE + 8));
-        for (int fx = -1; fx <= 1; fx += 2) for (int fz = -1; fz <= 1; fz += 2)
-            box(out, sc, sc, sc, o, fx * 0.55, -0.45 - 0.2 * hang, fz * 0.85 + 0.25 * hang, 0.3, 0.5 + 0.15 * hang, 0.32, 0, a, WHITE);
+        for (int side = -1; side <= 1; side += 2) for (int fr = 0; fr < 2; fr++) {
+            double[] hipJ = fr == 0 ? v(side * 0.62, -0.2, 0.95) : v(side * 0.64, -0.25, -0.9);
+            double upA = Math.toRadians(-150 + 70 * hang), knee = Math.toRadians(fr == 0 ? 60 : -70) * (1 - 0.5 * hang);
+            double[] kneeP = add(hipJ, mul(aim(upA, 0), 0.62));
+            double[] footP = add(kneeP, mul(aim(upA + knee, 0), 0.55));
+            bone(out, f, sc, sc, hipJ, kneeP, 0.36, 0.38, alpha, WHITE);
+            bone(out, f, sc, sc, kneeP, footP, 0.26, 0.26, alpha, WHITE);
+        }
         // the wings
         double size = beatSize(t);
         for (int side = -1; side <= 1; side += 2) {
-            double wx = 0.65, wy = 0.95;
-            double[] chord = {2.1, 2.0, 1.8, 1.5, 1.1, 0.7};
-            for (int s = 0; s < 6; s++) {
-                double ang = size * Math.sin(ph - 0.32 * s) * (1 + 0.12 * s) + 0.08;
-                double len = 0.78, cx = wx + len * Math.cos(ang) / 2, cy = wy + len * Math.sin(ang) / 2;
-                double thick = 0.08 + 0.55 * len * Math.abs(Math.sin(ang));
-                double lz = 1.15 - chord[s] / 2 - 0.12 * s;   // the leading edge sweeps back towards the tip
-                box(out, wing(k), wing(k), wing(k), o, side * cx, cy - thick / 2, lz, len * Math.abs(Math.cos(ang)) + 0.08, thick, chord[s], 0, a * 0.95, WHITE);
-                if (s % 2 == 0)   // the wing's bones along its leading edge
-                    box(out, BONE, BONE, BONE_TOP, o, side * cx, cy - 0.05, lz + chord[s] / 2 - 0.05, len * Math.abs(Math.cos(ang)) + 0.1, 0.1, 0.12, 0, a, WHITE);
-                wx += len * Math.cos(ang); wy += len * Math.sin(ang);
-            }
+            double a1 = size * Math.sin(ph) + 0.1, a2 = 1.2 * size * Math.sin(ph - 0.35) + 0.05, a3 = 1.35 * size * Math.sin(ph - 0.7);
+            double[] sh = v(side * 0.7, 0.7, 0.85);
+            double[] el = add(sh, v(side * 1.5 * Math.cos(a1), 1.5 * Math.sin(a1), -0.3));
+            double[] wr = add(el, v(side * 1.7 * Math.cos(a2), 1.7 * Math.sin(a2), 0.25));
+            double[][] tips = new double[3][];
+            double[][] fing = {{2.1, -0.9}, {1.7, -2.0}, {1.0, -2.7}};
+            for (int i = 0; i < 3; i++) tips[i] = add(wr, v(side * fing[i][0] * Math.cos(a3), fing[i][0] * Math.sin(a3), fing[i][1]));
+            double[] flank1 = v(side * 0.62, 0.55, -0.5), flank2 = v(side * 0.55, 0.4, -1.6);
+            // the skin first (behind the bones), fanned from the wrist and the elbow
+            skin(out, f, wg, wr, tips[0], tips[1], alpha);
+            skin(out, f, wg, wr, tips[1], tips[2], alpha);
+            skin(out, f, wg, wr, tips[2], flank2, alpha);
+            skin(out, f, wg, wr, flank2, el, alpha);
+            skin(out, f, wg, el, flank2, flank1, alpha);
+            skin(out, f, wg, el, flank1, sh, alpha);
+            bone(out, f, sc, sc, sh, el, 0.24, 0.24, alpha, WHITE);
+            bone(out, f, sc, sc, el, wr, 0.19, 0.19, alpha, WHITE);
+            for (double[] tip : tips) bone(out, f, sc, sc, wr, tip, 0.1, 0.1, alpha, WHITE);
+            bone(out, f, BONE, BONE_TOP, wr, add(wr, v(side * 0.12, 0.28, 0.12)), 0.08, 0.08, alpha, WHITE);   // the wrist's claw
         }
+        return f.point(mouth);
+    }
+
+    /** A point in the shrine's frame, in the dragon's own (the jar, for its aim). */
+    static double[] local(Frame f, double[] w) {
+        double[] d = sub(w, f.o());
+        double x = d[0] * f.ch() + d[2] * f.sh(), z2 = -d[0] * f.sh() + d[2] * f.ch(), y2 = d[1];
+        return v(x, y2 * f.cp() - z2 * f.sp(), y2 * f.sp() + z2 * f.cp());
     }
 
     /** Its shadow on the shrine's floor while it is high over it: its body and wings, in half-block tiles on the floor and

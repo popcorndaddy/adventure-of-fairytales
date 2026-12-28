@@ -83,7 +83,9 @@ public class ShrineRulesTest {
             boolean clear = true;
             for (var p : com.aof.mysticalbees.shrine.ShrineScenes.scene(k, ShrineRules.LENGTH))
                 clear &= p instanceof com.aof.mysticalbees.shrine.ShrineScenes.Cube c ? c.alpha() < 0.01 || c.sy() < 0.01
-                        : p instanceof com.aof.mysticalbees.shrine.ShrineScenes.Plane q ? q.alpha() < 0.01 || q.h() < 0.02 : false;
+                        : p instanceof com.aof.mysticalbees.shrine.ShrineScenes.Plane q ? q.alpha() < 0.01 || q.h() < 0.02
+                        : p instanceof com.aof.mysticalbees.shrine.ShrineScenes.Shape sh ? sh.alpha() < 0.01
+                        : p instanceof com.aof.mysticalbees.shrine.ShrineScenes.Quad qd ? qd.alpha() < 0.01 : false;
             check(k + ": everything it raised is gone by the end", clear);
             double calm = 0;
             for (double t : new double[]{0, ShrineRules.LENGTH})

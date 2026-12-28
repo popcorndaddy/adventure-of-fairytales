@@ -22,7 +22,16 @@ public final class ShrineScenes {
     private ShrineScenes() {}
 
     // ---------------------------------------------------------------- shapes
-    public sealed interface Prim permits Cube, Plane, Bolt {}
+    public sealed interface Prim permits Cube, Plane, Bolt, Shape, Quad {}
+
+    /** A box turned any way (the Dragon ritual's dragon, whose neck and tail bend and tilt): its middle {@code c} and its
+     *  three half-sides {@code ax} (right), {@code ay} (up) and {@code az} (forward); top and bottom take {@code top}. */
+    public record Shape(String side, String top, double[] c, double[] ax, double[] ay, double[] az, double alpha, boolean glow,
+                        int tint) implements Prim {}
+
+    /** A flat piece with four corners in order round it (a wing's skin between its bones), seen from both sides; the last
+     *  two corners the same make a triangle. */
+    public record Quad(String tex, double[] pts, double alpha, boolean glow, int tint) implements Prim {}
 
     /**
      * A box with block textures (front faces -z, sides, top and bottom), its bottom middle at (x, y, z), size (sx, sy, sz),
