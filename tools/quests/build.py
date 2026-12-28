@@ -15,7 +15,7 @@ from questlib import Chapter  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument('qdir'); ap.add_argument('--items', required=True); ap.add_argument('--vanilla-lang', required=True)
-ap.add_argument('--font', required=True); ap.add_argument('--images'); ap.add_argument('--only')
+ap.add_argument('--font', required=True); ap.add_argument('--entities'); ap.add_argument('--vanilla-adv'); ap.add_argument('--images'); ap.add_argument('--only')
 A = ap.parse_args()
 
 ITEMS = {l.strip().lstrip('\ufeff') for l in open(A.items, encoding='utf-8-sig') if l.strip()}
@@ -27,6 +27,25 @@ for k in lang:
 for c in ('human', 'knight', 'ranger', 'mage', 'farmer', 'miner', 'rogue'): ITEMS.add(f'aof_buddies:emblem_{c}')
 for t in ('common', 'rare', 'epic', 'legendary'): ITEMS.add(f'aof_buddies:{t}_reward_crate')
 ITEMS |= {'aof_buddies:effigy_of_fate', 'aof_buddies:courier_horn'}
+# entities and advancements (the list from list_entities.ps1: entity ids, and 'ADV ns:path' lines), plus vanilla's and ours
+ENTS, ADVS = None, None
+if A.entities:
+    ENTS, ADVS = set(), set()
+    for l in open(A.entities, encoding='utf-8-sig'):
+        l = l.strip()
+        if l.startswith('ADV '): ADVS.add(l[4:])
+        elif l: ENTS.add(l)
+    for k in lang:
+        p = k.split('.')
+        if len(p) == 3 and p[0] == 'entity' and p[1] == 'minecraft': ENTS.add('minecraft:' + p[2])
+    if A.vanilla_adv:
+        for root, _, fs in os.walk(A.vanilla_adv):
+            for f in fs:
+                if f.endswith('.json'): ADVS.add('minecraft:' + os.path.relpath(os.path.join(root, f), A.vanilla_adv)[:-5].replace(os.sep, '/'))
+    ours = os.path.join(HERE, '..', '..', 'buddies-mod', 'res', 'data', 'aof_buddies', 'advancements')
+    for root, _, fs in os.walk(ours):
+        for f in fs:
+            if f.endswith('.json'): ADVS.add('aof_buddies:' + os.path.relpath(os.path.join(root, f), ours)[:-5].replace(os.sep, '/'))
 
 def qid(*parts):
     h = hashlib.sha1('/'.join(parts).encode()).hexdigest().upper()
@@ -58,8 +77,10 @@ def task_snbt(ch, q, i, t):
         if count > 1: out['count'] = f'{count}L'
         out.update(base); out['item'] = s(item); out['type'] = s('item'); return out
     if kind == 'adv':
+        if ADVS is not None and a[0] not in ADVS: problems.append(f'{ch.key}/{q.key}: unknown advancement {a[0]}')
         return {'advancement': s(a[0]), 'criterion': s(''), **base, 'type': s('advancement')}
     if kind == 'kill':
+        if ENTS is not None and a[0] not in ENTS: problems.append(f'{ch.key}/{q.key}: unknown entity {a[0]}')
         out = {'entity': s(a[0]), **base, 'type': s('kill'), 'value': f'{a[1] if len(a) > 1 else 1}L'}; return out
     if kind == 'dim':
         return {'dimension': s(a[0]), **base, 'type': s('dimension')}
@@ -89,7 +110,11 @@ def reward_snbt(ch, q, i, r):
 
 def chapter_snbt(ch, group_id, order):
     quests = []
+    keys = {q.key for q in ch.quests}
+    if len(keys) != len(ch.quests): problems.append(f'{ch.key}: duplicate quest keys')
     for q in ch.quests:
+        for dep in q.deps:
+            if '/' not in dep and dep not in keys: problems.append(f'{ch.key}/{q.key}: unknown dependency {dep}')
         icon = q.icon
         if icon and icon not in ITEMS: problems.append(f'{ch.key}/{q.key}: unknown icon {icon}')
         Q = {}
@@ -138,6 +163,7 @@ if __name__ == '__main__':
         with open(os.path.join(A.qdir, 'chapters', ch.filename + '.snbt'), 'w', encoding='utf-8') as f:
             f.write(chapter_snbt(ch, gid, order))
         print(f'{ch.filename}: {len(ch.quests)} quests')
+    print(f'total: {sum(len(c.quests) for c in chs)} quests')
     if not A.only:
         with open(os.path.join(A.qdir, 'chapter_groups.snbt'), 'w', encoding='utf-8') as f:
             f.write(snbt({'chapter_groups': [{'id': s(gid), 'title': s(g)} for g, gid in groups.items()]}) + '\n')
