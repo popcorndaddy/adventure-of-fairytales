@@ -96,7 +96,7 @@ public class ShrineCoreBlockEntity extends BlockEntity {
             cage = held.copyWithCount(1);
             held.shrink(1);
             beeType = id;
-            sound(SoundEvents.BEEHIVE_ENTER, 1.0f);
+            sound(SoundEvents.BEEHIVE_ENTER, 1.0f, 1.0f);
             changed();
             return InteractionResult.SUCCESS;
         }
@@ -104,7 +104,7 @@ public class ShrineCoreBlockEntity extends BlockEntity {
             if (wax >= ShrineRules.WAX) { say(p, "wax_full"); return InteractionResult.CONSUME; }
             wax++;
             held.shrink(1);
-            sound(SoundEvents.HONEYCOMB_WAX_ON, 1.0f);
+            sound(SoundEvents.HONEYCOMB_WAX_ON, 1.0f, 1.0f);
             changed();
             return InteractionResult.SUCCESS;
         }

@@ -280,10 +280,10 @@ public final class SelfTest {
         var cinder = com.aof.mysticalbees.species.SpeciesItems.CINDER_BEE.get().create(level);
         if (cinder == null) { bad("A Cinder Bee can be made"); return; }
         cinder.setCustomName(net.minecraft.network.chat.Component.literal("Sparky"));
-        var ember = cinder.changedInto(level, com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get(), false);
-        check(ember != null && ember.getType() == com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get()
-                        && ember.hasCustomName() && ember.getCustomName().getString().equals("Sparky"),
-                "A Cinder Bee changed into an Ember Bee keeps its name", "made " + ember);
+        var changed = cinder.changedInto(level, com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get(), false);
+        check(changed != null && changed.getType() == com.aof.mysticalbees.species.SpeciesItems.EMBER_BEE.get()
+                        && changed.hasCustomName() && changed.getCustomName().getString().equals("Sparky"),
+                "A Cinder Bee changed into an Ember Bee keeps its name", "made " + changed);
     }
 
     private void climateBlocks(BlockPos origin) {
