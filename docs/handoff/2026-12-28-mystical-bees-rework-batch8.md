@@ -1,6 +1,6 @@
 # Mystical Bees rework, batch 8: other mods, trades, loot and the Elder Wyrm
 
-Status: IMPLEMENTED (28 Dec), preview sent to Colten and waiting for his look. Board row 230. Branch
+Status: IMPLEMENTED (28 Dec). Colten approved the preview on 28 Dec ("all look good except the veil"); the Veil was redrawn from scratch at 32x32 and he said to fix it and move on, so it is READY FOR MAIN. Board row 230. Branch
 `claude/project-thread-2p92gc`. Not built here (no Forge in the cloud): parse check, `tools/ci/run_checks.py` and the bench
 tests below only.
 
@@ -30,7 +30,7 @@ Plan: `docs/superpowers/specs/2026-12-27-mystical-bees-rework-plan.md` sections 
   Honey and Mead are Moonlight soft fluids.
 - **Beekeeper's Veil** (`decor/work/BeekeepersVeil`): dungeon loot only; worn in a Curios charm slot or carried, bees never
   target you (cancels `LivingChangeTargetEvent` and drops their anger). Curios through `MufflingCharm.inCurios`, no compile
-  dependency. Art `veil_art.py`.
+  dependency. Art `veil_art.py`, 32x32: a coiled straw hat (vanilla wheat's shades) with a white band and knot, and a black diamond net hanging to a gathered white hem.
 - **Born in Chaos:** `grave_undead` tag counts its walking dead for the Grave Bee's Soul Wax; `pumpkin_mobs` within 32 blocks
   make a new Grave Bee roll the Headless Horseman at four times the odds.
 - **Field Notes** (`ancient/NotesTrades`): Beekeeper villagers (`productivebees:beekeeper`) take pages for Bee Cages, Bloom
