@@ -192,7 +192,9 @@ public class MysticalBees {
         ITEMS.register(bus);
         com.aof.mysticalbees.species.MBEntities.register(bus);
         if (net.minecraftforge.fml.ModList.get().isLoaded("irons_spellbooks"))
-            com.aof.mysticalbees.compat.irons.IronsSpells.register(bus);   // Raise Swarm (batch 3)
+            com.aof.mysticalbees.compat.irons.IronsSpells.register(bus);   // Raise Swarm (batch 3); Honey Trap, Pollen Burst, Stinger Volley (rework batch 8)
+        if (net.minecraftforge.fml.ModList.get().isLoaded("ars_nouveau"))
+            com.aof.mysticalbees.compat.ars.ArsCompat.register();          // Summon Swarm glyph, Thriving crops for the Agronomic Sourcelink (rework batch 8)
         TABS.register(bus);
         BLOCK_ENTITIES.register(bus);
         PARTICLES.register(bus);

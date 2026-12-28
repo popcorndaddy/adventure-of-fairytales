@@ -1,0 +1,47 @@
+{
+  "type": "aof_industry:vat_mixing",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "aof_industry"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:glass_bottle"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "mysticalbees:thorn_dragon_essence"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:gunpowder"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "mysticalbees:splash_tonic",
+    "count": 3,
+    "nbt": {
+      "Tonic": "thorn_dragon"
+    }
+  },
+  "heat": true,
+  "time": 400,
+  "colour": "#A9C84C",
+  "fluid": {
+    "fluid": "create:honey",
+    "amount": 250
+  }
+}

@@ -819,5 +819,16 @@
   "block.mysticalbees.hanging_hive_lamp": "Hanging Hive Lamp",
   "tooltip.mysticalbees.hanging_hive_lamp": "A little woven skep with honey light in its door. Hang it from a chain or stand it on a block.",
   "item.mysticalbees.bee_smoker": "Bee Smoker",
-  "tooltip.mysticalbees.bee_smoker": "Puff it at bees to calm them, and at hives so the bees that come out stay calm for a minute while you take honey or combs. Repair it with leather."
+  "tooltip.mysticalbees.bee_smoker": "Puff it at bees to calm them, and at hives so the bees that come out stay calm for a minute while you take honey or combs. Repair it with leather.",
+  "spell.mysticalbees.honey_trap": "Honey Trap",
+  "spell.mysticalbees.honey_trap.guide": "Spills a pool of sticky honey where you aim. Enemies in it are slowed to a crawl and can't jump until they leave it. Your pets and other players are not slowed.",
+  "spell.mysticalbees.pollen_burst": "Pollen Burst",
+  "spell.mysticalbees.pollen_burst.guide": "Sends out a wave of golden pollen that heals you, nearby players and your pets, and cures their Poison.",
+  "spell.mysticalbees.stinger_volley": "Stinger Volley",
+  "spell.mysticalbees.stinger_volley.guide": "Fires a fan of stingers that poison what they hit. Each level adds one more stinger.",
+  "mysticalbees.glyph_name.glyph_summon_swarm": "Summon Swarm",
+  "mysticalbees.glyph_desc.glyph_summon_swarm": "Summons golden spirit bees that sting your enemies for 30 seconds. Amplify adds more bees and makes their stings stronger; Extend Time keeps them longer. Leaves you with Summoning Sickness.",
+  "entity.mysticalbees.honey_trap": "Honey Trap",
+  "entity.mysticalbees.pollen_wave": "Pollen Wave",
+  "entity.mysticalbees.stinger": "Stinger"
 }

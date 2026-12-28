@@ -56,6 +56,8 @@ public final class Work {
         MinecraftForge.EVENT_BUS.register(Calm.class);
         MinecraftForge.EVENT_BUS.register(FleeScarecrowGoal.class);
         MinecraftForge.EVENT_BUS.register(SpinnerRecipes.class);
+        if (net.minecraftforge.fml.ModList.get().isLoaded("create"))
+            MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.compat.create.BlazeBurnerHoney.class);   // batch 8
     }
 
     static RegistryObject<Block> block(String name, Supplier<Block> make) {

@@ -22,6 +22,9 @@ public final class ClientSetup {
         ShrineRenderers.register(e);
         for (var type : com.aof.mysticalbees.species.MBEntities.ALL) e.registerEntityRenderer(type.get(), MysticalBeeRenderer::new);
         e.registerEntityRenderer(com.aof.mysticalbees.species.MBEntities.GHOST_BEE.get(), GhostBeeRenderer::new);
+        e.registerEntityRenderer(com.aof.mysticalbees.species.MBEntities.HONEY_TRAP.get(), SpellRenderers.HoneyTrapRenderer::new);
+        e.registerEntityRenderer(com.aof.mysticalbees.species.MBEntities.POLLEN_WAVE.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        e.registerEntityRenderer(com.aof.mysticalbees.species.MBEntities.STINGER.get(), SpellRenderers.StingerRenderer::new);
         e.registerEntityRenderer(com.aof.mysticalbees.species.MBEntities.TEMPEST_SPEAR.get(), TempestSpearRenderer::new);
         e.registerEntityRenderer(com.aof.mysticalbees.species.MBEntities.SOUL_WISP.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         e.registerEntityRenderer(com.aof.mysticalbees.still.Still.THROWN_TONIC.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);

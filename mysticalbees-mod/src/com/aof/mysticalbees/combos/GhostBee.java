@@ -33,6 +33,9 @@ public class GhostBee extends Bee {
     /** How long a ghost bee lasts (15 seconds), and how far from its caster it looks for enemies. */
     public static final int LIFE = 300, SEEK = 16;
 
+    /** True for Ars Nouveau's Summon Swarm: a living bee of golden light, not a ghost (drawn and sparkling differently). */
+    public static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> CONJURED =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(GhostBee.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
     private UUID owner;
     private float damage = 2F;
     private int life = LIFE;
@@ -49,6 +52,14 @@ public class GhostBee extends Bee {
 
     /** Raise {@code n} ghost bees in a ring around {@code owner} that fight for it for {@code lifeTicks}. */
     public static void summon(ServerLevel sl, LivingEntity owner, int n, float stingDamage, int lifeTicks) {
+        summon(sl, owner, n, stingDamage, lifeTicks, false);
+    }
+
+    @Override protected void defineSynchedData() { super.defineSynchedData(); entityData.define(CONJURED, false); }
+    public boolean conjured() { return entityData.get(CONJURED); }
+
+    /** As {@link #summon(ServerLevel, LivingEntity, int, float, int)}; conjured bees are golden and sparkle with wax, not soul fire. */
+    public static void summon(ServerLevel sl, LivingEntity owner, int n, float stingDamage, int lifeTicks, boolean conjured) {
         for (int i = 0; i < n; i++) {
             GhostBee bee = com.aof.mysticalbees.species.MBEntities.GHOST_BEE.get().create(sl);
             if (bee == null) continue;
@@ -57,8 +68,10 @@ public class GhostBee extends Bee {
                     owner.getZ() + Math.sin(a) * 1.5, owner.getYRot(), 0);
             bee.setup(owner, stingDamage);
             bee.life = lifeTicks;
+            bee.entityData.set(CONJURED, conjured);
             sl.addFreshEntity(bee);
-            sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL, bee.getX(), bee.getY(), bee.getZ(), 5, 0.15, 0.15, 0.15, 0.03);
+            sl.sendParticles(conjured ? net.minecraft.core.particles.ParticleTypes.WAX_ON : net.minecraft.core.particles.ParticleTypes.SOUL,
+                    bee.getX(), bee.getY(), bee.getZ(), 5, 0.15, 0.15, 0.15, 0.03);
         }
     }
 
@@ -117,14 +130,14 @@ public class GhostBee extends Bee {
         super.tick();
         if (level().isClientSide) {
             if (random.nextInt(4) == 0)
-                level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, getX() + (random.nextDouble() - 0.5) * 0.3, getY() + 0.2,
+                level().addParticle(conjured() ? ParticleTypes.WAX_ON : ParticleTypes.SOUL_FIRE_FLAME, getX() + (random.nextDouble() - 0.5) * 0.3, getY() + 0.2,
                         getZ() + (random.nextDouble() - 0.5) * 0.3, 0, -0.01, 0);
             return;
         }
         LivingEntity o = owner();
         if (--life <= 0 || o == null || !o.isAlive()) {
-            ((ServerLevel) level()).sendParticles(ParticleTypes.SOUL, getX(), getY() + 0.3, getZ(), 6, 0.2, 0.2, 0.2, 0.02);
-            playSound(SoundEvents.SOUL_ESCAPE, 0.6F, 1.3F);
+            ((ServerLevel) level()).sendParticles(conjured() ? ParticleTypes.WAX_OFF : ParticleTypes.SOUL, getX(), getY() + 0.3, getZ(), 6, 0.2, 0.2, 0.2, 0.02);
+            playSound(conjured() ? SoundEvents.AMETHYST_BLOCK_CHIME : SoundEvents.SOUL_ESCAPE, 0.6F, 1.3F);
             discard();
         }
     }

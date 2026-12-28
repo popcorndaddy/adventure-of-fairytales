@@ -1,0 +1,39 @@
+{
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ars_nouveau"
+    }
+  ],
+  "type": "ars_nouveau:glyph",
+  "count": 1,
+  "exp": 27,
+  "inputItems": [
+    {
+      "item": {
+        "item": "ars_nouveau:conjuration_essence"
+      }
+    },
+    {
+      "item": {
+        "item": "minecraft:honeycomb"
+      }
+    },
+    {
+      "item": {
+        "item": "minecraft:honeycomb"
+      }
+    },
+    {
+      "item": {
+        "item": "mysticalbees:wild_pollen"
+      }
+    },
+    {
+      "item": {
+        "item": "minecraft:glowstone_dust"
+      }
+    }
+  ],
+  "output": "mysticalbees:glyph_summon_swarm"
+}

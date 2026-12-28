@@ -8,6 +8,10 @@
     {
       "id": "create:honey",
       "required": false
+    },
+    {
+      "id": "create:flowing_honey",
+      "required": false
     }
   ]
 }

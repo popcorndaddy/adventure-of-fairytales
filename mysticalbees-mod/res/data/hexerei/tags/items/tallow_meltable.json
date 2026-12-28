@@ -12,6 +12,13 @@
     {
       "id": "mysticalbees:soul_wax",
       "required": false
-    }
+    },
+    "mysticalbees:glow_wax",
+    "mysticalbees:soul_wax",
+    "mysticalbees:ancient_wax",
+    "mysticalbees:nursery_wax",
+    "mysticalbees:glow_wax_candle",
+    "mysticalbees:soul_wax_candle",
+    "#forge:wax"
   ]
 }
