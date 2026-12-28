@@ -238,13 +238,16 @@ public final class ShrineDragon {
         bone(out, f, sc, sc, mid, chest, 1.55, 1.35, alpha, WHITE);
         bone(out, f, sc, sc, v(0, -0.05, -1.7), hip, 1.15, 0.95, alpha, WHITE);
         // the neck
-        double[] p = v(0, 0.55, 1.55);
+        // the neck: it starts inside the chest and each bone runs a little past its joints, so it stays joined to the
+        // body and to itself however far it rears or bends
+        double[] p = v(0, 0.48, 1.2);
         double up = Math.toRadians(30 + 32 * r - 22 * lunge), right = 0.06 * Math.sin(ph * 0.5) * (1 - r);
         double[] neckEnd = p;
+        bone(out, f, sc, sc, v(0, 0.3, 0.75), add(p, mul(aim(up, right), 0.2)), 1.0, 1.0, alpha, WHITE);   // the neck's root in the chest
         for (int i = 0; i < 4; i++) {
-            double[] q = add(p, mul(aim(up, right), 0.62));
+            double[] d = aim(up, right), q = add(p, mul(d, i == 0 ? 0.7 : 0.62));
             double w = 0.9 - 0.07 * i;
-            bone(out, f, sc, sc, p, q, w, w * 0.95, alpha, WHITE);
+            bone(out, f, sc, sc, sub(p, mul(d, i == 0 ? 0.3 : 0.16)), add(q, mul(d, 0.12)), w, w * 0.95, alpha, WHITE);
             double[] m = mul(add(p, q), 0.5);   // a small spine on each joint of the neck
             if (i < 3) bone(out, f, BONE, BONE_TOP, add(m, v(0, w * 0.42, 0)), add(m, v(0, w * 0.42 + 0.18, -0.08)), 0.1, 0.1, alpha, WHITE);
             p = q; neckEnd = q;
@@ -258,7 +261,7 @@ public final class ShrineDragon {
         double hu = headUp + (aimUp - headUp) * lunge, hr = right + (aimRight - right) * lunge;
         double[] hd = aim(hu, hr);
         double[] skull = add(neckEnd, mul(hd, 0.95));
-        bone(out, f, sc, sc, neckEnd, skull, 0.9, 0.72, alpha, WHITE);
+        bone(out, f, sc, sc, sub(neckEnd, mul(hd, 0.15)), skull, 0.9, 0.72, alpha, WHITE);
         double[] hup = unit(cross(cross(hd, v(0, 1, 0)), hd));   // the head's own up
         if (hup[1] < 0) hup = mul(hup, -1);
         double[] snoutA = add(skull, mul(hup, 0.08)), snoutB = add(snoutA, mul(hd, 0.7));
@@ -296,9 +299,9 @@ public final class ShrineDragon {
         for (int i = 0; i < 7; i++) {
             tu += Math.toRadians(-3 + 6 * Math.sin(ph - 0.55 * i) * (i + 1) / 7.0);
             tr = Math.toRadians(9 * Math.sin(ph * 0.5 - 0.6 * i) * (i + 1) / 7.0 + 4 * swayT);
-            double[] q = add(p, mul(aim(tu, tr + Math.PI), 0.78));
+            double[] d = aim(tu, tr + Math.PI), q = add(p, mul(d, 0.78));
             double w = 0.95 - 0.1 * i;
-            bone(out, f, sc, sc, p, q, w, w * 0.9, alpha, WHITE);
+            bone(out, f, sc, sc, sub(p, mul(d, 0.12)), add(q, mul(d, 0.1)), w, w * 0.9, alpha, WHITE);   // overlapping its joints
             p = q;
         }
         double[] tback = aim(tu, tr + Math.PI), tside = unit(cross(tback, v(0, 1, 0)));   // the tail's spade, a flat diamond

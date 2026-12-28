@@ -119,6 +119,7 @@ public final class SelfTest {
             step("Phase 7b: Emberforged gear", () -> ember(origin));
             step("Phase 7c: Frostforged gear", () -> frost(origin));
             step("Phase 7d: Verdantforged gear", () -> verdant(origin));
+            step("Batch 6: Dragon Bees, nests, Dragonblooms, Seeker Bees and the Dragon rituals", this::dragons);
         } finally {
             // take charms off first, or removing a post would drop its charm into the world
             for (com.aof.mysticalbees.garden.GardenPostBlockEntity pb : posts) while (pb.hasCharm()) pb.takeCharm();
@@ -1595,6 +1596,39 @@ public final class SelfTest {
     /** Phase 7a (approved 23 Dec): the Nectar Still brews, hoppers can run it, tonics do what they say. */
     /** Emberforged: Heat from burning hits and fire, Flashpoint, the greataxe's spin, the Hearth Shield, Firebombs, the fire patch, Smoulder. */
     /** Verdantforged: Bloom, roots, the daggers' fourth hit, two hands and Vine Lunge, the Grove, the sickle, the Bramble Ward, Verdant Grace. */
+    /** Rework batch 6 (Ice and Fire): what loads, and the ritual set piece's start, strike and end. */
+    private void dragons() {
+        var rm = level.getRecipeManager();
+        String[] kinds = {"fire", "ice", "lightning", "dune", "astral", "thorn", "umbral"};
+        for (String k : kinds) {
+            var bee = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, k + "_dragon_bee"));
+            check(bee != null, "The " + k + " Dragon Bee is registered", "missing");
+            check(com.aof.mysticalbees.nests.WildNest.ALL.containsKey(k + "_dragon_nest"), "The " + k + " Dragon Bee Nest is registered", "missing");
+            var bloom = com.aof.mysticalbees.dragon.Dragonblooms.ALL.get(k);
+            check(bloom != null && bloom.block().isPresent() && bloom.seeds().isPresent(), "The " + k + " Dragonbloom and its seeds are registered", "missing");
+            var seeker = com.aof.mysticalbees.dragon.Dragon.SEEKERS.get(k);
+            check(seeker != null && seeker.isPresent(), "The " + k + " Seeker Bee is registered", "missing");
+            check(rm.byKey(new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "sets/dragon/" + k + "_seeker_bee")).isPresent(),
+                    "The " + k + " Seeker Bee recipe loads", "missing");
+            var r = com.aof.mysticalbees.shrine.ShrineRules.byKey(k + "_dragon");
+            check(r != null && r.essence().equals("iceandfire:" + k + "_dragon_blood"), "The " + k + " Dragon ritual takes that dragon's blood", "missing");
+            var homes = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME, new net.minecraft.resources.ResourceLocation(MysticalBees.MODID, "dragon_homes/" + k));
+            check(level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.BIOME).getTag(homes).map(t -> t.size() > 0).orElse(false),
+                    "The " + k + " Seeker Bee knows where that dragon lives", "its home biome tag is empty");
+            if (net.minecraftforge.fml.ModList.get().isLoaded("iceandfire")) {
+                var blood = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("iceandfire", k + "_dragon_blood"));
+                check(blood != null && blood != net.minecraft.world.item.Items.AIR, "Ice and Fire has " + k + " dragon blood for the ritual", "no such item");
+            }
+        }
+        if (net.minecraftforge.fml.ModList.get().isLoaded("iceandfire"))
+            check(net.minecraftforge.registries.ForgeRegistries.BLOCKS.containsKey(new net.minecraft.resources.ResourceLocation("iceandfire", "dragon_bone_block")),
+                    "Ice and Fire's dragon bone block (the Dragon rituals' pillars) exists", "missing");
+        check(!com.aof.mysticalbees.shrine.ShrineScenes.scene("fire_dragon", 124).isEmpty() && com.aof.mysticalbees.shrine.ShrineScenes.shake("fire_dragon", 125) > 0.5,
+                "The Dragon ritual draws its dragon and shakes the screen at the strike", "empty scene or no shake");
+        check(com.aof.mysticalbees.shrine.ShrineScenes.scene("fire_dragon", com.aof.mysticalbees.shrine.ShrineRules.LENGTH + 1).isEmpty(),
+                "The Dragon ritual leaves nothing behind", "shapes after the end");
+    }
+
     private void verdant(BlockPos o) {
         Vec3 base = Vec3.atBottomCenterOf(o.offset(6, 1, 28));
         List<Husk> mobs = List.of(dummy(base), dummy(base.add(1.2, 0, 0.8)), dummy(base.add(1.2, 0, -0.8)));

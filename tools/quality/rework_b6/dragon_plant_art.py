@@ -22,7 +22,7 @@ STEMS_MORE = {(40, 131, 92): 0, (35, 111, 75): 0, (34, 110, 74): 1, (29, 90, 57)
 SEEDS_VANILLA = [(211, 186, 84), (173, 164, 82), (133, 139, 78), (119, 109, 70)]
 
 KINDS = {   # petals light to dark, heart and sepals, seed husk light to dark, stems (None: vanilla green)
-    "fire": (["#ffe08a", "#ffb347", "#f07a2a", "#e85a4a", "#b8241a", "#7a1610"], ["#5a1410", "#6e5a52"],
+    "fire": (["#ffc848", "#e8622a", "#c8321e", "#a8241a", "#84150e", "#560b08"], ["#5a1410", "#6e5a52"],
              ["#d9a256", "#b9823d", "#962a24", "#721d1a"], None),
     "ice": (["#f2fbff", "#cfe8fb", "#9ec8ef", "#7cb4e8", "#4f80c8", "#2a4a82"], ["#1b3159", "#8396b2"],
             ["#f4f8ff", "#aebfd6", "#4f80c8", "#2a4a82"], None),
