@@ -1,199 +1,142 @@
-# The Last Page: story outline (DRAFT 1, for Colten)
+# The Dragon Mother: story outline (DRAFT 2, for Colten)
 
-Status: DRAFT, waiting for the owner. Replaces the Hearthcrown story (owner, 27 Dec: "brand new, from scratch";
-"epic with heart"; the player shaped by their path; told through the Adventure Book, Bramble's letters, lore books
-and people in the world; ideas 1 and 2 combined, "deep and gut wrenching and heartfelt").
+Status: DRAFT, waiting for the owner. Draft 2 (27 Dec): the owner found draft 1 confusing ("storytellers",
+"unwriting", hard names). This version keeps the feelings and drops the confusing parts: no word magic, easy names,
+one clear plot.
 
-What the story is about, in one line: **stories are how we keep the people we lose, and an ending is a kindness,
-not a cage.**
+**The story in one line:** a kingdom locked away the mother of all dragons a thousand years ago, and her lonely,
+angry children have been paying for it ever since. You find out why, and you're the one who has to end it.
 
 ---
 
-## 1. The world: Talewyn
+## 1. The names
 
-Before the world there was only the dark at the edge of everything. Into it came the first light: a dragon. She had
-no name yet. She sang, and what she sang became real: stone, water, the first trees, the first small creatures.
-Every living thing in Talewyn is a verse of that song. The first people called her **Aurelith, the Dawnmother**.
+| Name | Who or what |
+|---|---|
+| **Fairhaven** | The kingdom (the Overworld). |
+| **The Dragon Mother** | The first dragon, mother of all dragons. She is the Ender Dragon. |
+| **Queen Rose** | The first queen, a thousand years ago. The Dragon Mother's friend. |
+| **King Alden** | Rose's husband, who started the war on the dragons. Now the Dead King. |
+| **Mira** | A royal map-maker. She wrote the Adventure Book. |
+| **Ash** | Mira's younger brother. The villain. |
+| **Lily** | Ash's daughter, seven years old. |
+| **Bramble** | Mira's rabbit, the courier who brings you her letters. |
+| **The Hollow** | A dark, empty land under the bedrock (our own dimension). |
 
-She laid eggs in the new world, and her children were the first dragons. She taught the first people to tell stories
-the way she sang, and the best of them became **Storykeepers**. What a Storykeeper writes in the **Book of Ages** holds
-true, as long as the story is told. That is why the old tales of Talewyn have endings: the iron giant who sleeps,
-the sea beast sealed below. The Storykeepers wrote those endings, and the world kept them.
+## 2. A thousand years ago
 
-## 2. The old wrong: the Dragonfall
+Dragons came first. The **Dragon Mother** laid the first eggs, and for a long time dragons and people lived side by
+side. Her best friend was a young queen, **Rose**.
 
-A thousand years ago a young kingdom grew afraid of the dragons. Not because they were cruel, but because they were
-large and people were small. King Aldric the First made war on them. It was called the Dragonfall, and it went badly
-for everyone.
+Rose's husband, **King Alden**, was afraid of the dragons. Not because they were cruel, but because they were huge
+and people were small. He started a war to wipe them out, and he ordered Rose to help him kill the Dragon Mother.
 
-Aldric ordered the Storykeepers to write the dragons out of the world. The First Storykeeper, **Seraphine**, refused
-to kill her oldest friend. Instead she wrote an ending: *"And the Dawnmother went to sleep at the far shore of the
-world, behind twelve locked doors, until the world no longer feared her."* She gave the twelve keys, the **eyes**, to
-twelve great beasts and wrote each of them into a tale of its own, so they would guard them forever.
+Rose couldn't do it. Instead she tricked her friend into going to **the End**, then sealed the portal behind her.
+The lock took **twelve magic eyes**. Rose gave each eye to one of the twelve great beasts of the world, far apart, so
+no one could ever gather all twelve and let the Dragon Mother out.
 
-She meant it as mercy, and for a little while. But a story told long enough becomes the truth, and the world forgot
-it was ever meant to end. Aurelith has waited a thousand years alone at the edge of the dark, singing to children
-who can no longer hear her. Without her song the dragons of Talewyn have slowly gone wild, and the people now fear
-them more than Aldric ever did. Seraphine's mercy made the very thing it was meant to prevent.
+Rose meant it to keep her friend safe until the war was over. But Alden died, the kingdom forgot, and the Dragon
+Mother never came home. Without their mother the dragons slowly went wild. Today people are more afraid of
+dragons than Alden ever was.
 
-The Storykeepers kept the truth to themselves. Every Storykeeper since has been told on the day they take the quill.
+## 3. Now
 
-## 3. Now: the unfinished sentence
+**Ash** lost his daughter **Lily** when a wild dragon burned their village. Then, digging through the royal records,
+he found out the truth: the dragons went wild because the kingdom locked their mother away. His sister **Mira** says
+that makes it the kingdom's fault. Ash says it makes it the Dragon Mother's: kill her, and every dragon dies with her.
+No more Lilys.
 
-**Elowen Vale** was the last Storykeeper. She was kind, tired and stubborn, and she meant to put it right: to write
-Aurelith a true ending at last. Then, one autumn, in the middle of a sentence, she vanished.
+So Ash is hunting the twelve beasts to take their eyes and open the End. When the beasts fight back, they wake up
+angry and roam further than they ever have. That's why the world is so dangerous right now.
 
-Without a Storykeeper the old endings are coming loose. The twelve beasts are waking with no ending to hold them,
-and the eyes wake with them. The monsters of every half-remembered tale walk out of the stories and into the world.
+**Mira** went after her brother into **the Hollow**, the dark land under the world where he hides, and didn't come
+back. Before she went, she left her journal (the Adventure Book) for whoever came next, and gave **Bramble** a bag
+of letters to deliver "one at a time, as they're needed". That's you.
 
-The player finds **Elowen's last book**. Its pages are blank except for the first. Each time the player finishes a
-tale (beats its boss), that chapter writes itself into the book.
+**The goal:** get the twelve eyes before Ash does, reach the Dragon Mother first, and decide how this ends.
 
-## 3a. The Hollow (our own dimension)
+## 4. The people you meet
 
-Every story has a margin: the blank space around the words. **The Hollow** is the margin of the world: the place where
-everything goes that was never finished or has been unwritten. It lies under the bottom of the world, below the
-bedrock, and only the deepest miners have ever heard it. It sounds like someone singing very far away.
+- **Mira (the Adventure Book and the letters).** You never meet her until near the end, but her letters make her
+  feel like a friend. They start practical and funny ("you'll want a better pickaxe than that") and get more honest as
+  you go. You slowly work out she knew she wasn't coming back.
+- **Bramble.** Mira's rabbit. He brings her letters and blows his horn badly. He knows where Mira is but won't say.
+  The very last letter in his bag isn't for you. It's for him.
+- **Ash.** He writes to you too, and he isn't a monster. He's a dad who lost his little girl and wants to make sure
+  it never happens to anyone else. Some of what he says is true. By the end you should understand him.
+- **The seven mentors, one for each path.** People in the world who teach you what your path means:
+  - **Knight: Sir Gareth**, last knight of the old order that fought the dragon war. He carries that shame his whole
+    life. He dies holding a door so you can get through.
+  - **Ranger: Robin**, who tracks the wild dragons and still believes they can be called home.
+  - **Mage: Old Mabel**, Mira's teacher, who knows more than she says.
+  - **Rogue: Finn**, a thief who once stole a page of Queen Rose's diary and has been running ever since.
+  - **Farmer: Granny Hazel**, who keeps the oldest garden in Fairhaven and remembers the songs dragons sing to their
+    babies.
+  - **Miner: Big Tom**, who has dug deeper than anyone and has heard something singing under the bedrock.
+  - **Human: no mentor.** Characters treat you as just a person who chose to help. Ash is most interested in you.
 
-It is quiet and pale. Forests there are drawn in ink outlines and never coloured in. Villages stop halfway down a
-street. Lakes are spilled ink, and the sky is the colour of old paper. Scenes from the lore drift through it like
-weather: a Dawnguard camp the night before the Dragonfall, a child's birthday that never got written down, replayed
-by ghosts made of ink, over and over. The creatures there are **the Unwritten**: things cut out of stories, half-made
-and hungry to be finished.
+## 5. The Hollow (our own dimension)
 
-The Hollow is growing. Every tale Caelum unwrites pours into it, and the world above starts to wear thin where it
-pushes up: grey patches where colour drains out of grass and stone, and things that walk out of them.
+A dark, quiet land under the bedrock, where lost things end up: things dropped down old mineshafts, places that were
+abandoned, memories nobody kept. It looks like the world drained of colour, with ghosts of old scenes playing out
+like echoes (a camp the night before the dragon war, a birthday party long ago).
 
-Its part in the story:
-- **It is where Elowen went.** She didn't vanish. She walked into the Hollow, to the deepest page, and is holding the
-  Great Tale together from underneath by singing Aurelith's old song, the only thing the unwritten still obeys. The
-  singing Dunric hears at the bottom of the world is her.
-- **It is where Caelum works.** His library of unwritten things stands at its heart, and so do his champions.
-- **It is where the Leafy Travelers come from.** They're the sketches Elowen drew in her margins and never finished;
-  when she went into the Hollow, they climbed out of it, looking for her.
-- **It is where the player finally meets Elowen**, at the end of Act III. She is made of ink by now and fading, and
-  she can only hold her shape for a few minutes. It's the only time the player ever hears her voice.
+Ash has made his stronghold there. As he gets stronger, grey patches start spreading up into Fairhaven, where the
+colour drains out of the ground and strange things climb out.
 
-The design bible for the Hollow that was made before isn't in the repo; if it still exists, this section should be
-merged with it rather than replace it.
+The Leafy Travelers come from there. They're gentle creatures who lived in the Hollow until Ash's darkness spread,
+and they climbed up into the world looking for somewhere safe.
 
-## 4. The people
+## 6. The story, act by act (the same four acts as the questbook)
 
-**Elowen Vale, the Last Storykeeper.** We never meet her, but we know her better than anyone by the end. She wrote
-a stack of letters before she disappeared and left them with Bramble, to be delivered "to whoever picks up the book,
-in this order, and not before." They start warm, practical and funny ("you will need a better pickaxe than that"),
-and slowly get more honest. Over the story we work out why she wrote them in advance: she knew she wasn't coming
-back. She has gone into the Book of Ages herself. Her own life is the ink holding the last pages together while
-someone else does what she couldn't.
+**Act I: First Days.** You wake on a road with Mira's journal. Bramble brings her first letter. You fight your first
+beasts (the Ferrous Wroughtnaut, the Frostmaw, Umvuthi, Sir Pumpkinhead) and each one gives you an eye and a new page
+of Mira's notes about it. You meet the mentors. The act ends with a polite, sad letter from Ash.
 
-**Bramble, the courier.** Elowen's rabbit and her only companion on the road for years. He brings her letters, turns
-in your jobs and blows his horn badly. Bramble knows exactly where Elowen went and is not allowed to say. The last
-letter in his bag isn't to the player. It's to him.
+**Act II: Into the Nether.** Captain Cornelia, the Netherite Monstrosity, and the **Dead King**, who turns out to be
+King Alden himself, kept alive by refusing to die. Beating him gives you his side of the story, and you learn the
+truth about the dragon war and Queen Rose. Then Ash's letter about Lily. You can't really call him wrong.
 
-**Caelum Vale, the Unwriter.** Elowen's younger brother, also trained as a Storykeeper. His daughter **Pip**, seven
-years old, was killed by a wild dragon. Then Caelum learned the Storykeepers' secret: the dragons went wild because
-of the Storykeepers' own old ending. His sister's people, his people, had written the story that killed his child.
+**Act III: Legends of the Deep.** The oldest and toughest beasts: the Twilight Lich, the Night Lich, the Sandworm,
+the Ancient Remnant, the Leviathan. Mira's letters get shorter and stranger. Sir Gareth dies. The grey patches
+spread, Big Tom's singing gets louder, and you go down into **the Hollow**. You finally find Mira. She's been trapped
+holding Ash back, and she's fading. It's the only time you hear her voice. She gives you the last thing you need and
+says goodbye.
 
-So he decided that every story is a cage, and that the only honest ending is no ending at all. He is the one
-unwriting the old tales: freeing the twelve beasts so the locks break, so he can reach the far shore, where the
-**First Page** is kept, and unwrite Talewyn back to the moment before Aurelith's first song. If nothing was ever
-written, nothing was ever lost. He isn't cruel. He writes to the player too, honestly, trying to win them over, and
-some of what he says is true. The story should leave the player understanding him.
+**Act IV: The End.** With all twelve eyes you open the portal. The **Gatekeeper** is the guard Queen Rose left at
+the portal a thousand years ago, told to let no one through. He has been obeying ever since.
 
-**Aurelith, the Dawnmother (the Ender Dragon).** A thousand years alone has worn her away. When the player finally
-reaches her, she doesn't remember her own name, her children or her song. She fights because she is afraid. The
-fight is the vanilla fight; the heartbreak is that the player knows who she is and she doesn't.
+The **Dragon Mother** has been alone so long she doesn't remember who she is, or her children, or Rose. She fights
+because she's afraid. You know who she is; she doesn't.
 
-**The seven mentors** (one for each path, people the player meets in the world). Each one lived a piece of the old
-story and teaches the player what their path means. For example:
-- **Knight: Sir Garrick Thornwall**, the last of the Dawnguard, the order Aldric founded for the Dragonfall. He has
-  carried that shame his whole life. He dies holding a door so the player can get through (Act III).
-- **Ranger: Wren Ashgrove**, who tracks the wild dragons and still believes they can be called home.
-- **Mage: Ysolde the Grey**, Elowen's old teacher, who knows more than she says and won't forgive herself for it.
-- **Rogue: Fennick Quill**, a thief who once stole a page from the Book of Ages and has been running from it ever
-  since.
-- **Farmer: Mother Hollis**, who keeps the oldest garden in Talewyn and remembers the songs the dragons sing to their
-  young.
-- **Miner: Dunric Deepdelve**, who has dug deeper than anyone and has heard something singing at the bottom of the
-  world.
-- **Human: no mentor.** The Human path is the one with no role in any tale, so the story treats them as the reader:
-  the one person who could write a new kind of ending. Caelum is most interested in them.
+When she falls, she remembers for one moment and sings to her children. She leaves her last child in the egg.
 
-Each path gets its own letters, a few different lines in the Adventure Book, and its own last paragraph at the end.
+Then Ash arrives, too late to take his revenge, and sees the egg. A baby, like Lily was. He can't hurt it. Mira's last
+letter, Ash's choice and your path's final words close the story.
 
-## 5. The shape of the story (four acts, the same as the questbook)
+## 7. Lots of lore to find
 
-**Act I, "Once Upon a Time" (First Days).** The player wakes on a road at dusk with a blank book. Bramble arrives
-with the first letter. The first tales come loose: the Ferrous Wroughtnaut, the Frostmaw, Umvuthi, Sir Pumpkinhead.
-Each finished tale writes a chapter that is a small, sad story in itself. Mentors are met. The act ends with a
-letter that names Caelum for the first time, and a letter from Caelum himself, polite and sorrowful.
+The main story is the backbone. Most of the life comes from the smaller stories around it, found in pieces and told
+by different people:
+- **Lore books in chests** (about 40, short, each by a different person): a soldier's diary from the dragon war,
+  a children's book of "silly old tales" that turn out to be true, a dragon keeper's notes, pages of Queen Rose's
+  diary, letters that were never sent.
+- **What villagers say** about the beasts. Half of it is wrong, and by the end you know which half.
+- **Side stories** told in three to five pieces across the world, for example:
+  - The ghost who lights the waystones every night, still waiting for someone to come home.
+  - The Deserter, a soldier who ran from the dragon war and has wandered ever since.
+  - The Errant Knights and the Sworn Knights, two orders that split over whether King Alden was right and are still
+    fighting a war nobody else remembers.
+  - The little dragon who keeps stealing one village's bread, and why.
+  - Why the butterflies always gather before something sad happens.
+- **The Book of Creatures** gets a line of lore for each creature.
 
-**Act II, "The Fire Beneath" (Into the Nether).** Captain Cornelia, the Netherite Monstrosity, and **the Dead King**,
-who turns out to be Aldric the First, kept alive past his time by his own refusal to let his story end. His chapter
-is the midpoint: the player learns the truth of the Dragonfall and that the Storykeepers locked Aurelith away. Then
-Caelum's letter about Pip. The player now knows why he does what he does, and can't call him wrong.
+## 8. Questions for Colten
 
-**Act III, "The Old Tales" (Legends of the Deep).** The Twilight Lich, the Night Lich, the Sandworm, the Ancient
-Remnant, the Leviathan: the oldest tales, each with a piece of Seraphine's own story. Elowen's letters get shorter
-and stranger; it becomes clear she's writing them from somewhere she shouldn't be able to write from. Sir Garrick
-dies. Caelum's champions guard the pieces of the **Dawn Quill**, the first Storykeeper's quill, the only thing that
-can write on the First Page: the Underworld Knight (the nib), the Void Blossom (the feather), the Wither (the
-binding), the Harbinger (the inkwell).
-
-The act ends with the descent into **the Hollow**: grey patches spread across the world, the miners' singing gets
-louder, and the player goes down below the bedrock. At the deepest page they find Elowen, and the boss of the Hollow,
-**the Unwritten**: everything Caelum has erased, gathered into one thing that wants a story of its own. Beating it
-doesn't kill it; it gives it an ending, and it goes quiet. Elowen gives the player the last thing they need (the
-Dawn Quill's ink is her own) and says goodbye in person, for the only time.
-
-**Act IV, "Happily Ever After" (The End and Beyond).** With all twelve eyes the doors open. The **Gatekeeper** is
-Seraphine's own creation, the guard she wrote at the last door a thousand years ago and ordered to let no one through
-"until the world no longer fears her". He has been obeying for a thousand years and can't stop. Then the far shore,
-and Aurelith.
-
-When she falls, for a moment she remembers. Her last breath is a song, and the player hears it for the first time.
-She leaves her ember in an egg: her last child. Her heart's fire, mixed with Elowen's ink, is what the Dawn Quill writes with.
-
-Caelum is there at the First Page. When he finally can unwrite everything, he understands it would unwrite Pip too:
-the seven years she lived, her laugh, every memory he has of her. The memory is the only thing he has left, and he
-can't do it. He breaks down. What happens to him is the player's choice (below).
-
-Then the player writes the last page with the Dawn Quill: Aurelith's true ending, the one Elowen meant to write. The
-book's final chapter is Elowen's unfinished sentence, finished in the player's own path's words. And Bramble's last
-letter: Elowen, saying goodbye to her rabbit.
-
-## 6. A whole world of lore
-
-The main story is only the spine. Most of the life is in the smaller stories around it, found in pieces and
-fitted together by the player.
-
-- **Lore books in chests** (about 40, short, each by a different hand): a Dawnguard soldier's diary from the
-  Dragonfall; a children's book of "silly old tales" that turn out to be true; a dragon-keeper's ledger; Seraphine's
-  apprentice's notes; a tavern menu with a story scribbled on the back; letters never sent.
-- **Folk tales told in villages**: what villagers say about the beast in the hills is half wrong, and the player
-  learns which half by the end.
-- **Side stories**, each told in three to five pieces scattered across the world. Some ideas:
-  - **The Unfinished Ones**: where the Leafy Travelers came from, why they carry packs, and why every one of them
-    keeps a pressed flower from Elowen's garden.
-  - **The Lantern Road**: a ghost who lights the waystones every night, still waiting for someone to come home.
-  - **The Deserter**: a Dawnguard soldier who fled the Dragonfall, cursed to wander until someone forgives him.
-  - **The Knights Errant and the Sworn**: two orders that split over whether Aldric was right, still fighting a war
-    nobody else remembers.
-  - **The Smallest Dragon**: a terrible terror (Book of Dragons) who keeps stealing a particular village's bread, and
-    why.
-  - **The Butterflies**: they gather where a story is about to end. Players will learn to dread them.
-- **The Book of Creatures** pages get a line of lore for each creature, in the voice of whoever studied it.
-
-## 7. Questions for Colten
-
-1. **How it ends.** (a) One ending, the one above. (b) A real choice at the First Page: write Aurelith free, or
-   keep Seraphine's promise; each gets its own final chapter. (c) Choose what happens to Caelum: forgive him,
-   or let him unwrite himself alone.
-2. **How dark.** Garrick's death, Pip's death and Aurelith's end are the heaviest moments. Keep all three, or soften
-   any of them?
-3. **The Hollow.** Use it as above (the margin of the world, under the bedrock, where Elowen is)? If you still
-   have the old Hollow design, send it and I'll merge the two.
-4. **People in the world.** The mentors and side-story characters need NPCs (new work in our mod: models,
-   animations to the animation directive, dialogue). All seven mentors, or start with fewer?
-5. **Names.** Anything you want renamed? (Talewyn, Aurelith, Elowen, Caelum, Bramble stays.)
-6. **Your ideas.** Anything you've always wanted in the story: a character, a moment, a place?
+1. Is this clearer? Anything still confusing?
+2. **The ending:** one ending as above, or a choice at the end (for example, take the egg home, or what happens to
+   Ash)?
+3. **How dark:** Sir Gareth, Lily and the Dragon Mother are the heaviest moments. Keep all three?
+4. **Mentors in the world:** they need new NPCs in our mod (models, animations, dialogue). All seven, or start with
+   fewer?
+5. Any names you'd change, or anything of your own you want in?
