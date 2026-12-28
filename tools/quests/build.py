@@ -26,7 +26,8 @@ for k in lang:
 # our own items, registered in code
 for c in ('human', 'knight', 'ranger', 'mage', 'farmer', 'miner', 'rogue'): ITEMS.add(f'aof_buddies:emblem_{c}')
 for t in ('common', 'rare', 'epic', 'legendary'): ITEMS.add(f'aof_buddies:{t}_reward_crate')
-ITEMS |= {'aof_buddies:effigy_of_fate', 'aof_buddies:courier_horn'}
+ITEMS |= {'aof_buddies:effigy_of_fate', 'aof_buddies:courier_horn',
+          'minecraft:netherite_upgrade_smithing_template'}   # templates share one language key
 # entities and advancements (the list from list_entities.ps1: entity ids, and 'ADV ns:path' lines), plus vanilla's and ours
 ENTS, ADVS = None, None
 if A.entities:
