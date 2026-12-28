@@ -150,6 +150,17 @@ Neither choice is the "good" one. Waking her is harder and riskier; ending her p
 
 Either way, Mira's last letter, Bramble's letter and your path's final words close the story.
 
+### End-of-game rewards (owner, 27 Dec)
+
+The old story's King's Crown (worn at the end, gives creative flight and more) belonged to the old story. The new
+story replaces it with something new, or a few new things, depending on how the story ends. Ideas to talk through:
+- **If you woke her:** the Dragon Mother's blessing, a charm made from her scale: flight, and wild dragons no longer
+  attack you.
+- **If you ended her pain:** the hatchling. A dragon of your own that grows up with you, and that you can ride and
+  fly once it's grown.
+- **Either way:** Mira's journal, finished, as a trophy, and the Hollow sealed for good.
+Until the new story is built, the King's Crown stays in the game so the end still has its reward.
+
 ## 6b. People who change the story
 
 NPCs aren't only signposts. They give you information you can't get anywhere else, help you, and remember what you
