@@ -271,7 +271,7 @@ public final class ShrineDragon {
         double flap = 0.06 * s * Math.sin(t * 1.9);
         for (int side = -1; side <= 1; side += 2) {
             double h = Math.toRadians(yaw), c = Math.cos(h), sn = Math.sin(h);
-            double lx = side * 0.32 * s, lz = -0.05 * s;
+            double lx = side * 0.32 * s, lz = 0.08 * s;   // just behind the middle (its front faces -z)
             out.add(new Cube(glass, glass, glass, x + lx * c - lz * sn, y + 0.5 * s + flap, z + lx * sn + lz * c, 0.45 * s, 0.03, 0.32 * s,
                     yaw + side * (18 + 10 * Math.sin(t * 1.9)), a * 0.7, true, tint));
         }
@@ -282,9 +282,10 @@ public final class ShrineDragon {
             if (size < 0.02) continue;
             for (int side = -1; side <= 1; side += 2) {
                 double hh = Math.toRadians(yaw), c = Math.cos(hh), sn = Math.sin(hh);
-                double lx = side * 0.18 * s, lz = (h == 0 ? 0.25 : 0.12) * s, ly = (h == 0 ? 0.5 : 0.62) * s;
+                // the root sits on the head's top; the tip stands on the root's back half, so the two read as one horn
+                double lx = side * 0.17 * s, lz = -(h == 0 ? 0.26 : 0.17) * s, ly = (h == 0 ? 0.5 : 0.67) * s;
                 out.add(new Cube(BONE, BONE, BONE_TOP, x + lx * c - lz * sn, y + ly, z + lx * sn + lz * c,
-                        0.1 * s * size, (h == 0 ? 0.14 : 0.12) * s * size, (h == 0 ? 0.16 : 0.14) * s * size, yaw + side * 10, Math.min(1, a + 0.2), true, WHITE));
+                        (h == 0 ? 0.15 : 0.11) * s * size, (h == 0 ? 0.18 : 0.2) * s * size, (h == 0 ? 0.24 : 0.13) * s * size, yaw + side * 10, Math.min(1, a + 0.2), true, WHITE));
             }
         }
     }

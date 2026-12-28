@@ -125,9 +125,11 @@ def faded(p): return (p[0] == "cube" and p[11] < .999) or (p[0] == "plane" and (
 SET_STAND_IN = {"thunder": "blue_ice", "ember": "red_nether_bricks", "frost": "packed_ice", "grove": "dark_oak_log", "wraith": "sculk"}
 SET_STAND_IN.update({k + "_dragon": "bone_block_side" for k in DRAGON_GLOW})   # Ice and Fire's dragon bone block
 
+CLOSE = False   # set by a caller for a close-up of the jar (the Dragon ritual's spirit growing its horns)
+
 def render(key, fr, size=(760, 640), scale=3.2):
-    if key.endswith("_dragon"): scale = 1.55   # the dragon flies and hovers well above the shrine: a wider shot
-    centre = (56, 66, 56) if key == "thunder" else (56, 120, 20) if key.endswith("_dragon") else (56, 50, 56)
+    if key.endswith("_dragon"): scale = 7.0 if CLOSE else 1.55   # the dragon flies and hovers well above the shrine: a wider shot
+    centre = (56, 66, 56) if key == "thunder" else ((56, 62, 56) if CLOSE else (56, 120, 20)) if key.endswith("_dragon") else (56, 50, 56)
     S = Z.Scene({"mb": S2.A + "/textures", "mysticalbees": MBTEX, "minecraft": V}, scale=scale, size=size, centre=centre, yaw=58 if key.endswith("_dragon") else 18, pitch=24 if key.endswith("_dragon") else 30)
     stand_ins(S)
     def put(name, bx, by, bz, move=None):
