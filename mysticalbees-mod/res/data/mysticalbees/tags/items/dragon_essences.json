@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "mysticalbees:fire_dragon_essence",
+    "mysticalbees:ice_dragon_essence",
+    "mysticalbees:lightning_dragon_essence",
+    "mysticalbees:dune_dragon_essence",
+    "mysticalbees:astral_dragon_essence",
+    "mysticalbees:thorn_dragon_essence",
+    "mysticalbees:umbral_dragon_essence"
+  ]
+}

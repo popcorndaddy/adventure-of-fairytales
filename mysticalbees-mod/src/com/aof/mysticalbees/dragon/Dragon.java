@@ -35,6 +35,21 @@ public final class Dragon {
     public static final RegistryObject<Item> DUNE_TEMPLATE = MysticalBees.ITEMS.register("dune_dragon_upgrade_smithing_template", () -> new DragonUpgradeTemplate("dune"));
     public static final RegistryObject<Item> ASTRAL_TEMPLATE = MysticalBees.ITEMS.register("astral_dragon_upgrade_smithing_template", () -> new DragonUpgradeTemplate("astral"));
 
+    // rework batch 6: the seven Seeker Bees, thrown like an Eye of Ender toward a stage 5 dragon of their kind
+    public static final java.util.Map<String, RegistryObject<Item>> SEEKERS = new java.util.LinkedHashMap<>();
+    static {
+        int[] colours = { 0xF07A2A, 0x9EC8EF, 0xB088EE, 0xF0C45A, 0xE8E0C0, 0xA9B14C, 0x8C84A8 };
+        String[] kinds = { "fire", "ice", "lightning", "dune", "astral", "thorn", "umbral" };
+        for (int i = 0; i < kinds.length; i++) {
+            String k = kinds[i]; int c = colours[i];
+            SEEKERS.put(k, MysticalBees.ITEMS.register(k + "_seeker_bee", () -> new SeekerBeeItem(k, c)));
+        }
+    }
+    public static final RegistryObject<net.minecraft.world.entity.EntityType<SeekerBee>> SEEKER_BEE =
+            com.aof.mysticalbees.species.MBEntities.ENTITIES.register("seeker_bee", () -> net.minecraft.world.entity.EntityType.Builder
+                    .<SeekerBee>of(SeekerBee::new, net.minecraft.world.entity.MobCategory.MISC).sized(0.25F, 0.25F)
+                    .clientTrackingRange(4).updateInterval(4).build(MysticalBees.MODID + ":seeker_bee"));
+
     public static final RegistryObject<RecipeSerializer<DragonUpgradeRecipe>> UPGRADE_SERIALIZER = SERIALIZERS.register("dragon_upgrade", DragonUpgradeRecipe.Serializer::new);
     public static final RegistryObject<Codec<DragonLoot>> LOOT = Ancient.LOOT.register("dragon_templates", () -> DragonLoot.CODEC);
 

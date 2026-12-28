@@ -65,8 +65,9 @@ public final class DragonNests {
     public static void onJoin(EntityJoinLevelEvent e) {
         if (!(e.getLevel() instanceof ServerLevel level) || !(e.getEntity() instanceof Mob m)) return;
         String kind = kind(m);
-        if (kind == null || m.getPersistentData().getBoolean(DONE)) return;
-        if (!m.isSleeping() || !wild(m) || stage(m) < DragonRules.NEST_STAGE) return;
+        if (kind == null || !wild(m) || stage(m) < DragonRules.NEST_STAGE) return;
+        DragonSightings.of(level).note(kind, m.blockPosition());   // for the Seeker Bees
+        if (m.getPersistentData().getBoolean(DONE) || !m.isSleeping()) return;
         m.getPersistentData().putBoolean(DONE, true);
         BlockPos at = spot(level, m.blockPosition());
         if (at == null) return;
@@ -99,6 +100,15 @@ public final class DragonNests {
                 tag.putString("id", MysticalBees.MODID + ":" + entry.kind().beePath());
                 nest.addBee(tag, level.random.nextInt(599), 600, null, entry.kind().beeName());
             }
+        }
+    }
+
+    /** A dragon that dies is no longer there for the Seeker Bees to find. */
+    @SubscribeEvent
+    public static void onDeath(net.minecraftforge.event.entity.living.LivingDeathEvent e) {
+        if (e.getEntity() instanceof Mob m && m.level() instanceof ServerLevel level) {
+            String kind = kind(m);
+            if (kind != null) DragonSightings.of(level).forget(kind, m.blockPosition());
         }
     }
 

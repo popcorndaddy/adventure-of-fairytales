@@ -20,6 +20,15 @@ public class DragonRulesTest {
                 && "lightning".equals(DragonRules.breathDragon("iceandfire", "dragon_lightning"))
                 && "thorn".equals(DragonRules.breathDragon("iceandfire", "dragon_thorn")) && "umbral".equals(DragonRules.breathDragon("iceandfire", "dragon_shadow")), "each breath's dragon");
         check(DragonRules.breathDragon("minecraft", "in_fire") == null && DragonRules.breathDragon("iceandfire", "gorgon") == null, "other damage is not breath");
+        // Dragon Bee Nests (batch 6)
+        check("fire".equals(DragonRules.dragonKind("iceandfire", "fire_dragon")) && "umbral".equals(DragonRules.dragonKind("iceandfire", "umbral_dragon")),
+                "Ice and Fire's and the pack's dragons by id");
+        check(DragonRules.dragonKind("iceandfire", "sea_serpent") == null && DragonRules.dragonKind("minecraft", "fire_dragon") == null
+                && DragonRules.dragonKind("iceandfire", "copper_dragon") == null, "anything else is not one of ours");
+        check(DragonRules.stageFromAgeTicks(0) == 1 && DragonRules.stageFromAgeTicks(24000 * 25) == 2
+                && DragonRules.stageFromAgeTicks(24000 * 99) == 4 && DragonRules.stageFromAgeTicks(24000 * 100) == 5, "stages every 25 days, 5 from day 100");
+        check(DragonRules.wakes(6) && !DragonRules.wakes(6.1), "the dragon wakes within 6 blocks of its nest");
+        check(DragonRules.NEST_MIN_REACH >= 2 && DragonRules.NEST_MAX_REACH <= 8, "the nest sits close to its dragon");
         check(DragonRules.TEMPLATE_CHANCE > 0 && DragonRules.TEMPLATE_CHANCE <= 1, "a fair chance");
         System.out.println("DragonRules: " + passed + " passed, " + failed + " failed");
         if (failed > 0) System.exit(1);

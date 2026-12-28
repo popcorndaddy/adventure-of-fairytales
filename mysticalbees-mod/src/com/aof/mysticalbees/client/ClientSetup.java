@@ -28,6 +28,7 @@ public final class ClientSetup {
         e.registerEntityRenderer(com.aof.mysticalbees.ember.Ember.BRAZIER_EMBER.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);   // drawn as flame particles
         e.registerEntityRenderer(com.aof.mysticalbees.ember.Ember.FIRE_PATCH.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         e.registerEntityRenderer(com.aof.mysticalbees.ember.Ember.THROWN_FIREBOMB.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+        e.registerEntityRenderer(com.aof.mysticalbees.dragon.Dragon.SEEKER_BEE.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         e.registerEntityRenderer(com.aof.mysticalbees.frost.Frost.THROWN_CHAKRAM.get(), ChakramRenderer::new);
         e.registerEntityRenderer(com.aof.mysticalbees.frost.Frost.ICE_WALL.get(), IceWallRenderer::new);
         e.registerEntityRenderer(com.aof.mysticalbees.verdant.Verdant.GROVE.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);   // drawn as petals
