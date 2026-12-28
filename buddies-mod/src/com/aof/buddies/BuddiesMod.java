@@ -101,6 +101,12 @@ public class BuddiesMod {
     public static final RegistryObject<Item> SORTING_CHARM = ITEMS.register("sorting_charm",
             () -> new com.aof.buddies.leafy.SortingCharmItem(new Item.Properties()));
 
+    /** Quest reward crates: common, rare, epic, legendary (quests/RewardCrateItem). */
+    public static final java.util.Map<String, RegistryObject<Item>> CRATES = new java.util.LinkedHashMap<>();
+    static {
+        for (var t : com.aof.buddies.quests.RewardCrateItem.Tier.values())
+            CRATES.put(t.id, ITEMS.register(t.id + "_reward_crate", () -> new com.aof.buddies.quests.RewardCrateItem(t)));
+    }
     public static final RegistryObject<Item> COURIER_HORN_ITEM = ITEMS.register("courier_horn",
             com.aof.buddies.courier.CourierHornItem::new);
 

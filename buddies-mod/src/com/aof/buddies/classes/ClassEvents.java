@@ -188,6 +188,18 @@ public class ClassEvents {
                                             }
                                             return n;
                                         }))))
+                .then(Commands.literal("progress").requires(s -> s.hasPermission(2))  // quest rewards: path rank progress
+                        .then(Commands.argument("targets", EntityArgument.players())
+                                .then(Commands.argument("amount", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 5000)).executes(ctx -> {
+                                    int amt = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "amount"), n = 0;
+                                    for (ServerPlayer p : EntityArgument.getPlayers(ctx, "targets")) {
+                                        if (ClassData.get(p) == null) continue;
+                                        PathRanks.add(p, amt);
+                                        p.displayClientMessage(Component.literal("+" + amt + " path progress").withStyle(Style.EMPTY.withColor(ClassData.get(p).color)), true);
+                                        n++;
+                                    }
+                                    return n;
+                                }))))
                 .then(Commands.literal("rank").requires(s -> s.hasPermission(2))      // operators: set someone's rank on their current path
                         .then(Commands.argument("targets", EntityArgument.players())
                                 .then(Commands.argument("rank", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 5)).executes(ctx -> {

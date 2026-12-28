@@ -103,5 +103,9 @@
   "item.aof_buddies.rift_blade.dim.the_nether": "The Nether",
   "item.aof_buddies.rift_blade.dim.the_end": "The End",
   "entity.aof_buddies.rift": "Rift",
-  "jei.aof_buddies.info.rift_blade": "A dagger that cuts a rift home. Sneak and use it on a block to bind your home there. Use it anywhere else to open a rift in front of you, then walk in. Players on your team can follow you through for a few seconds before it closes. It works from any dimension, and there's no cooldown."
+  "jei.aof_buddies.info.rift_blade": "A dagger that cuts a rift home. Sneak and use it on a block to bind your home there. Use it anywhere else to open a rift in front of you, then walk in. Players on your team can follow you through for a few seconds before it closes. It works from any dimension, and there's no cooldown.",
+  "item.aof_buddies.common_reward_crate": "Common Crate",
+  "item.aof_buddies.rare_reward_crate": "Rare Crate",
+  "item.aof_buddies.epic_reward_crate": "Epic Crate",
+  "item.aof_buddies.legendary_reward_crate": "Legendary Crate"
 }
