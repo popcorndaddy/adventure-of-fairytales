@@ -131,15 +131,16 @@ def fbm(X,Yv,k):
     g=lambda j,i:n[j%h,i%w]; return (g(y0,x0)*(1-a)+g(y0,x0+1)*a)*(1-b)+(g(y0+1,x0)*(1-a)+g(y0+1,x0+1)*a)*b
 FL=[(3.55,1.),(4.35,.8),(14.42,.75)]                                # when a poke or the pebble stirs the fire
 def flare(t): return sum(a*sm((t-s)/.12)*math.exp(-max(t-s,0)/.55) for s,a in FL if t>s)
+TON=[(-6.0,.60,4.6,2,.1),(-1.2,1.0,6.4,3,.55),(4.6,.78,5.2,2,.8),(8.6,.42,3.4,3,.3)]       # tongues: place, height, width, sway beat, phase
 def flame(t):
-    t=math.floor(t*20)/20; fl=flare(t); Y,X=np.mgrid[0:GH,0:GW].astype(np.float32); up=(GH-1-Y); u=(X-(GW-1)/2)
-    hgt=20.5+2.2*loopnoise(1,t,1.4)+8*fl; b=up/hgt; lean=1.6*math.sin(TAU*(3*t/L))+1.1*loopnoise(2,t,.8)
-    c=u-lean*b**1.5-1.5*np.sin(b*5-TAU*t*18/L)*b
-    n=.56*fbm(X/3.2,up/5.2-48*t*7/L,0)+.40*fbm(X/2,up/3.4-48*t*11/L+9,1)
-    wid=(9.6+1.6*fl)*(np.clip(1.06-b,0,1)**.50)*(.70+.30*np.clip(b*4+.45,0,1))+.01
-    h=(1-np.abs(c)/wid)*1.05+(n-.52)*(1.5+1.7*b)-b*.32+.21
-    # tongues that break away near the tip
-    lv=np.digitize(h,[.12,.26,.42,.60,.80,1.04]); a=(lv>0).astype(np.float32); col=RAMP[np.clip(lv-1,0,5)]
+    t=math.floor(t*20)/20; fl=flare(t); Y,X=np.mgrid[0:GH,0:GW].astype(np.float32); up=(GH-1-Y); u=(X-(GW-1)/2); h=np.full((GH,GW),-9.,np.float32)
+    n=.60*fbm(X/3.2,up/5.2-48*t*7/L,0)+.40*fbm(X/2,up/3.4-48*t*11/L+9,1)
+    for k,(cx,ht,w,bt,ph) in enumerate(TON):
+        H=(22+7*fl)*ht*(1+.20*loopnoise(20+k,t,1.5)); b=up/H; sw=(1.5*math.sin(TAU*(bt*3*t/L+ph))+.9*loopnoise(30+k,t,.9))*np.clip(b,0,1.3)**1.4
+        c=u-cx*(1-.35*b)-sw-.9*np.sin(b*6-TAU*t*(15+3*k)/L+k)*b; wid=w*(1+.12*fl)*np.clip(1.05-b,0,1)**.62+.01
+        h=np.maximum(h,(1-np.abs(c)/wid)*.95-b*.50+.34)
+    h+=(n-.5)*(.9+1.3*np.clip(up/22,0,1.4)); bed=np.clip(1-np.abs(u)/11.5,0,1)**.5*np.clip(1-up/6,0,1)*.75; h=np.maximum(h,bed+(n-.5)*.8)-np.clip((up-15-8*fl)/8,0,9)*.55
+    lv=np.digitize(h,[.12,.24,.38,.56,.76,.98]); a=(lv>0).astype(np.float32); col=RAMP[np.clip(lv-1,0,5)]
     al=np.where(lv==1,.62,np.where(lv==2,.86,1.))*a
     return col,al,fl
 SM=[(rs.rand(),rs.uniform(-34,34),rs.uniform(18,44),rs.randint(2,5),rs.rand()) for _ in range(17)]

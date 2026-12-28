@@ -1,16 +1,16 @@
-import os,ctypes,numpy as np,json,zipfile,math,cv2
+import ctypes,numpy as np,json,zipfile,math,cv2
 lib=ctypes.CDLL('./r.so'); fp=ctypes.POINTER(ctypes.c_float)
 def _f(a): return a.ctypes.data_as(fp)
-def raster(P,uv,layer,tex,glow,lights,amb,W,H,F,cx,cy,D,rim=(0,0,0),buf=None):
+def raster(P,uv,layer,tex,glow,lights,amb,W,H,F,cx,cy,D,rim=(0,0,0),sub=1):
     P=np.ascontiguousarray(P,np.float32); uv=np.ascontiguousarray(uv,np.float32); layer=np.ascontiguousarray(layer,np.int32)
     L=np.ascontiguousarray(np.array(lights,np.float32).reshape(-1,8)); A=np.array(amb,np.float32); R=np.array(rim,np.float32)
     out=np.zeros((H,W,4),np.float32); zb=np.full((H,W),1e9,np.float32)
-    lib.draw(len(P),_f(P),_f(uv),layer.ctypes.data_as(ctypes.POINTER(ctypes.c_int)),_f(tex),_f(glow) if glow is not None else None,tex.shape[1],tex.shape[0],len(L),_f(L),_f(A),W,H,ctypes.c_float(F),ctypes.c_float(cx),ctypes.c_float(cy),ctypes.c_float(D),_f(out),_f(zb),_f(R))
+    lib.draw(len(P),_f(P),_f(uv),layer.ctypes.data_as(ctypes.POINTER(ctypes.c_int)),_f(tex),_f(glow) if glow is not None else None,tex.shape[1],tex.shape[0],len(L),_f(L),_f(A),W,H,ctypes.c_float(F),ctypes.c_float(cx),ctypes.c_float(cy),ctypes.c_float(D),_f(out),_f(zb),_f(R),sub)
     return out,zb
 def rx(a): c,s=math.cos(a),math.sin(a); return np.array([[1,0,0],[0,c,-s],[0,s,c]])
 def ry(a): c,s=math.cos(a),math.sin(a); return np.array([[c,0,s],[0,1,0],[-s,0,c]])
 def rz(a): c,s=math.cos(a),math.sin(a); return np.array([[c,-s,0],[s,c,0],[0,0,1]])
-REPO=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../buddies-mod/res/assets/aof_buddies/')
+REPO='/home/claude/adventure-of-fairytales/buddies-mod/res/assets/aof_buddies/'
 def load_tex(p,lin=True):
     a=cv2.imread(p,-1); a=cv2.cvtColor(a,cv2.COLOR_BGRA2RGBA).astype(np.float32)/255
     if lin: a[...,:3]=a[...,:3]**2.2

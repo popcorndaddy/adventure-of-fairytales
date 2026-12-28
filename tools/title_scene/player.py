@@ -32,7 +32,7 @@ def limb(m,uv,w,h,d,M0,o,up,split,M1,Mm,st,lay=0,g=0):
     j=o-M0@V(0,split,0); L=h-up-split; s=int(up+split); a=halfway(M0,Mm); b2=halfway(Mm,M1)
     c=np.clip(np.dot(M0[:,1],M1[:,1]),-1,1); k=1/math.cos(math.acos(c)/4); e=1.0+.5*max(0,-c)
     t=ring(M0,o+M0@V(0,up+g,0),w,d,g); p=ring(a,j+M0@V(0,e,0),w,d,g,k); q=ring(b2,j-M1@V(0,e,0),w,d,g,k); b=ring(M1,j-M1@V(0,L+g,0),w,d,g)
-    m.sides(t,p,uv,w,d,0,s-1,lay); m.sides(p,q,uv,w,d,s-1,s+1,lay); m.sides(q,b,uv,w,d,s+1,h,lay); m.cap(t,uv,w,d,True,lay); m.cap(b,uv,w,d,False,lay)
+    m.sides(t,p,uv,w,d,0,s-1,lay|4); m.sides(p,q,uv,w,d,s-1,s+1,lay|6); m.sides(q,b,uv,w,d,s+1,h,lay|2); m.cap(t,uv,w,d,True,lay); m.cap(b,uv,w,d,False,lay)
     return j-M1@V(0,L,0)
 def ik(S,T,l1,l2,pole):
     """elbow/knee position and the two frames (down axis along the bone, bend axis shared)"""
@@ -45,7 +45,7 @@ def bone(S,T,l1,l2,pole,sgn):
     E,W,p=ik(S,T,l1,l2,pole); a,b=unit(E-S),unit(W-E)
     rr=np.cross(a,p)*sgn; rr=unit(rr); M0=frame(a,rr);M1=frame(b,rr); mid=frame(unit(a+b),rr); c=np.clip(np.dot(a,b),-1,1); st=1/max(math.cos(math.acos(c)/2),.45)
     return M0,M1,mid,st,E,W
-SK=load_tex('skin.png'); ATL=np.zeros((80,64,4),np.float32); ATL[:64]=SK
+SK=load_tex('skin.png'); ATL=np.zeros((80,64,4),np.float32); ATL[:64]=SK; ATL[:64,:,:3]=ATL[:64,:,:3]*.62/(ATL[:64,:,:3].max(2,keepdims=True)*.45+.55)
 rng=np.random.RandomState(4)
 wood=np.array([[.36,.21,.10],[.30,.17,.08],[.43,.27,.13],[.25,.14,.07]])**2.2*1.4
 for y in range(16):
@@ -63,7 +63,7 @@ def build(p):
     j=hip+Tl@V(0,6,0); Tm=R@Ru(p.get('twist',0)*.7)@Rf(p.get('tilt',0)*.75)@Rr(p['lean']+p['hunch']/2); br=p.get('breath',0); neck=j+Th@V(0,6+br*.18,0)
     for uv,g,l in (((16,16),0,0),((16,32),.25,1)):
         b=ring(Tl,hip-Tl@V(0,g,0),8,4,g); mm=ring(Tm,j,8,4,g,1/math.cos(p['hunch']/2)*(1+br*.02)); t=ring(Th,neck+Th@V(0,g,0),8,4,g+br*.06)
-        m.sides(t,mm,uv,8,4,0,6,l); m.sides(mm,b,uv,8,4,6,12,l); m.cap(t,uv,8,4,True,l); m.cap(b,uv,8,4,False,l)
+        m.sides(t,mm,uv,8,4,0,6,l|4); m.sides(mm,b,uv,8,4,6,12,l|2); m.cap(t,uv,8,4,True,l); m.cap(b,uv,8,4,False,l)
     # head
     Hd=R@Ru(p['hturn'])@Rf(p.get('htilt',0))@Rr(p['hpitch'])
     for uv,g,l in (((0,0),0,0),((32,0),.5,1)):
