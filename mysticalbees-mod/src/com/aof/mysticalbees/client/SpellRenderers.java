@@ -18,8 +18,8 @@ public final class SpellRenderers {
     private SpellRenderers() {}
 
     /**
-     * The Honey Trap's pool: a round sheet of honey on the ground. It spreads out with a little overshoot as it lands
-     * (ease out-back over 7 ticks), its surface glistens with a slow shimmer while it holds, and over its last second it
+     * The Honey Trap's pool: a round sheet of honey on the ground. It runs out fast as it lands and slows to a stop, as
+     * thick honey does (ease out over 7 ticks, no bounce), its surface glistens with a slow shimmer while it holds, and over its last second it
      * dries: it shrinks back by a quarter and fades. Drawn as a fan of 24 slices so its edge is round, not a square.
      */
     public static class HoneyTrapRenderer extends EntityRenderer<HoneyTrap> {
@@ -30,8 +30,8 @@ public final class SpellRenderers {
 
         /** Size and opacity at a moment of its life, both 0..1 (exposed for the animation check). */
         public static float[] look(float age, int life) {
-            float k = Math.min(1f, age / HoneyTrap.SPREAD), c1 = 1.7f, c3 = c1 + 1;
-            float spread = 1 + c3 * (float) Math.pow(k - 1, 3) + c1 * (float) Math.pow(k - 1, 2);   // ease out, back
+            float k = Math.min(1f, age / HoneyTrap.SPREAD);
+            float spread = 1 - (float) Math.pow(1 - k, 3);   // ease out: thick honey runs fast, then slows to a stop, no bounce
             float left = life - age, dry = Math.max(0f, Math.min(1f, left / HoneyTrap.DRY));
             return new float[]{spread * (0.75f + 0.25f * dry), 0.35f + 0.55f * dry};
         }
