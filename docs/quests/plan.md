@@ -22,6 +22,7 @@ Each ends in a milestone that opens the next chapter and that stage's mod chapte
 - The Fairytale Crown (story, later)
 
 ## Looks (mock: tools/quests/chapter_mock.py)
+- Straight chains get straight lines; lines only bend or fan where a quest really forks (owner, 27 Dec).
 - A gear hub in the middle; branches with their own sub-hubs; hexagon milestones; bigger quests for the important
   steps; a section label per branch; a ribbon banner per chapter (tools/quests/banners.py; scenes on hold).
 - Colour: dusk-blue background with a warm glow; each section has its own colour on rims, lines and label; gold for
