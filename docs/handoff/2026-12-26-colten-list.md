@@ -265,3 +265,16 @@ a slide-in rank-up tab and a badge on the inventory tab.
   quests and book. Campfire title screen (#208): use his own picture/video as the scene, put the player's model in place
   of the character, a better-looking dragon flying in the background, and the planned character animations; no
   filmed in-game scene. Waiting for him to send the picture again (not in the repo).
+
+## 27 Dec, 22:45: Rune Core screen size, Rift Blade in the hand, rift back face
+
+- **Rune Core screen** (owner: "should look identical and as clear as the one in AE2 and Oritech"): the screen is now drawn at
+  Minecraft's own GUI scale like AE2's terminal (the same 195-pixel width), not zoomed by our own factor. Only a layout that
+  doesn't fit the window is shrunk. The `coreScreenSize` client option is removed. Sized by GUI Scale and the three layouts.
+- **Rift Blade held** (owner's screenshots: the held blade broken, big yellow pixel shapes on screen under his shader pack): the
+  starfield face was custom geometry from an item renderer. It is now an ordinary animated texture
+  (`rift_blade_galaxy.png`, 32 frames, made by `tools/rift_art/rift_dagger.py` from the rift's own sky and stars) on a normal
+  `item_layers` model, full-bright, with the inventory keeping the approved flat icon (`forge:separate_transforms`).
+  Removed: `RiftBladeRenderer`, the void and inner models, `rift_blade_void.png`, `galaxy_preview.py`.
+- **Rift back face** was see-through: the starfield is now drawn on both faces.
+- NOT TESTED IN GAME yet. The empty hand also looked black in his screenshots; check again after this build.
