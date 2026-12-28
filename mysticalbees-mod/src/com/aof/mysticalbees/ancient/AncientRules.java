@@ -16,7 +16,13 @@ public final class AncientRules {
         return AMBER_TABLES.contains(namespace + ":" + path);
     }
 
-    /** Amber replaces what a brush would have found when the roll is under the config chance. */
+    /** Alex's Caves' amber block (Primordial Caves): mining one gives Ancient Amber this often, besides the block (batch 9). */
+    public static final float PRIMORDIAL_AMBER = 0.06F;
+    public static boolean primordialAmber(String namespace, String path) {
+        return "alexscaves".equals(namespace) && "blocks/amber".equals(path);
+    }
+
+    /** A brush knocks Ancient Amber loose, beside its find, when the roll is under the config chance. */
     public static boolean amberRoll(float roll, float chance) {
         return roll < chance;
     }

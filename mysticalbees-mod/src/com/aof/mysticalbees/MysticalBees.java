@@ -208,6 +208,8 @@ public class MysticalBees {
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.CharmEvents.class);   // batch 1: farming charms
         MinecraftForge.EVENT_BUS.addListener(com.aof.mysticalbees.ancient.FieldNotes::wanderer);   // phase 6: Field Notes from the trader
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.ancient.NotesTrades.class);   // batch 8: Beekeeper trades, rare wild spawn eggs
+        if (net.minecraftforge.fml.ModList.get().isLoaded("the_bumblezone"))
+            MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.worlds.BumblezoneHatch.class);   // batch 9: wild bees from brood blocks
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.garden.GardenFx.class);
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.sets.SetMagic.class);
         MinecraftForge.EVENT_BUS.register(com.aof.mysticalbees.sets.Meters.class);             // sets: the five gauges

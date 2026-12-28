@@ -1,0 +1,22 @@
+{
+  "forge:conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "biomeswevegone"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "productivebees"
+    }
+  ],
+  "type": "productivebees:nest",
+  "biomes": [
+    "biomeswevegone:redwood_thicket",
+    "biomeswevegone:sierra_badlands",
+    "biomeswevegone:rugged_badlands",
+    "biomeswevegone:araucaria_savanna"
+  ],
+  "generation_stage": "TOP_LAYER_MODIFICATION",
+  "features": "productivebees:coarse_dirt_nest",
+  "maxTemperature": 100
+}

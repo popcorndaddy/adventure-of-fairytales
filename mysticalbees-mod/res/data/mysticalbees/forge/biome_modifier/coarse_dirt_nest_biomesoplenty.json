@@ -1,0 +1,22 @@
+{
+  "forge:conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "biomesoplenty"
+    },
+    {
+      "type": "forge:mod_loaded",
+      "modid": "productivebees"
+    }
+  ],
+  "type": "productivebees:nest",
+  "biomes": [
+    "biomesoplenty:redwood_forest",
+    "biomesoplenty:old_growth_woodland",
+    "biomesoplenty:scrubland",
+    "biomesoplenty:rocky_shrubland"
+  ],
+  "generation_stage": "TOP_LAYER_MODIFICATION",
+  "features": "productivebees:coarse_dirt_nest",
+  "maxTemperature": 100
+}
