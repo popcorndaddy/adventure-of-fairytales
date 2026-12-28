@@ -24,6 +24,7 @@ An idea from a conversation is never APPROVED unless the owner's words and the d
 | `chatgpt-sync/` | Generated snapshot for ChatGPT, refreshed at each release by `tools/chatgpt_snapshot.py` |
 | `reports/SHARED_DEVELOPMENT_INFRASTRUCTURE_AUDIT.md` | The 16 Dec audit of how we work together, with the owners' answers |
 | `story/story-bible.md`, `story/acts.md` | The new story (The Dragon Mother): approved outline and act-by-act plan. ON HOLD until the owner picks it back up |
+| `release/release-audit-plan.md` | The full pre-release audit: every check that must PASS, with evidence, before the pack is published. PLANNED |
 
 ## Standards (always apply)
 

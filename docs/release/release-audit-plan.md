@@ -1,0 +1,65 @@
+# Release audit plan: Adventures of Fairytale 1.x on CurseForge
+
+Status: PLANNED (owner, 27 Dec 2026). Runs after the new story is built and the last month's new work has had its
+final checks. The owner's words: "everything needs a hard check, all configurations, files, recipes, loading times,
+errors, optimization, broken or missing anything, skipped items or tasks. the whole thing, not a single step missed,
+this needs to be absolutely pristine and perfect before release." After release the team moves on to the next pack.
+
+How it runs:
+- Every step below gets a result line here (PASS, FIXED or OPEN) with its evidence: a log, a screenshot, a
+  script's output or a test count. Nothing is marked PASS from memory.
+- Anything that needs the owner's PC or a second player is batched and asked for ahead of time.
+- An OPEN line blocks the release until it's fixed or the owner accepts it in writing.
+
+## 1. Loose ends from the board and the handoffs
+- [ ] Every row on `docs/SYNC-BOARD.md` is RELEASED, cancelled or moved to the next pack; nothing IN PROGRESS.
+- [ ] Every "still to do", "not tested" and "TEMPORARY" line in `docs/handoff/` is closed (search the folder).
+- [ ] Test-only commands removed: `/aof_dragontest`, `/aof_classtest`, any `*test*` command or debug item.
+- [ ] Test jars (`*-test.jar`, `*dragontest*`) replaced by release builds with proper versions.
+
+## 2. Mods and files
+- [ ] `manifest.json` matches the instance's mods folder exactly (no missing, extra or duplicated mods; versions
+      match).
+- [ ] Every mod's licence allows redistribution in a CurseForge pack; our own mods have their own CurseForge projects.
+- [ ] No duplicate libraries; jar-in-jar conflicts checked.
+- [ ] `overrides/`: no leftover, unused, personal or machine-specific files (paths, usernames, tokens, logs, saves).
+- [ ] No all-rights-reserved assets copied into overrides.
+- [ ] Credits files complete (art, sounds, fonts).
+
+## 3. Load and errors
+- [ ] Clean start of a fresh instance from the release zip: `latest.log` and `debug.log` read in full; every ERROR
+      and WARN explained, fixed or listed as known-harmless.
+- [ ] KubeJS: startup, server and client logs with 0 errors; every script still has a purpose.
+- [ ] No missing textures, models, sounds or translations (the purple-black squares and raw `item.x.y` names): the
+      game's own missing-resource lines, plus a scan of every registered item and block.
+- [ ] No mixin errors or warnings that point at a real problem.
+- [ ] Load time measured on the owner's PC (main menu and world join), before and after optimisation.
+
+## 4. Content
+- [ ] Recipes: every recipe loads, none conflict, none use a removed item, no dead ends; our own follow the shaped
+      recipe rule; JEI shows every item with a way to get it (or it's hidden on purpose).
+- [ ] Loot tables: every table parses (the bench showed errors in some `aof_buddies:chests/*` tables); no missing
+      items in chests.
+- [ ] Questbook: every task, icon and reward item exists; nothing locked by mistake; text plain and clear;
+      quest count under 400.
+- [ ] Adventure Book: every entry, link and guide button works; nothing stale.
+- [ ] Configs: every config read against its mod's defaults; every change has a reason; no option left in a test
+      state; our mods' configs complete and sensible.
+- [ ] World generation: structures generate and aren't broken; ores and biomes spawn; boss structures are reachable.
+- [ ] Bosses: every route boss spawns, fights and gives its eye; the End portal opens with the twelve.
+- [ ] Multiplayer: a dedicated server from the server pack starts and two players can join, fight a boss together
+      and share loot.
+
+## 5. Performance
+- [ ] Frame rate and memory measured on a low-end setting and the owner's PC; spark profile of a busy base, a
+      village, the Nether and a boss fight.
+- [ ] Performance mods' settings checked; default video and JVM settings chosen for the pack.
+- [ ] No mod or script running heavy work every tick for no reason (spark and code review of our mods).
+
+## 6. Release
+- [ ] Version numbers bumped everywhere (manifest, our mods, README "New in").
+- [ ] Release zip built from `git ls-files overrides` + manifest + modlist; installed fresh through the CurseForge
+      app and played from a new world through the first hour.
+- [ ] Server pack built and tested.
+- [ ] CurseForge page text, images and changelog ready.
+- [ ] The owner's final yes.
