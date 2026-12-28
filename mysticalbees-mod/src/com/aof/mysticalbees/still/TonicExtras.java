@@ -70,6 +70,7 @@ public final class TonicExtras {
                 mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, 30, 0, true, false));
         }
         if (has(p, Still.GALE)) com.aof.mysticalbees.compat.Paragliders.gale(p);
+        if (has(p, Still.LUCID) && p.hasEffect(MobEffects.DARKNESS)) p.removeEffect(MobEffects.DARKNESS);
         var fireWard = Still.DRAGONWARDS.get("fire");
         if (fireWard != null && p.hasEffect(fireWard.get()) && p.isOnFire() && !p.isInLava()) p.clearFire();   // the breath's flames too
         if (!PENDING.isEmpty()) runPending();
@@ -94,6 +95,13 @@ public final class TonicExtras {
         PENDING.clear();
         for (Longer l : now)
             if (l.who().isAlive() && l.who().hasEffect(l.fx())) l.who().addEffect(new MobEffectInstance(l.fx(), l.ticks(), l.amp(), false, false, true));
+    }
+
+    // ---------------------------------------------------------------- Lucid: no Darkness
+    @SubscribeEvent
+    public static void onApplicable(MobEffectEvent.Applicable e) {
+        if (e.getEffectInstance().getEffect() == MobEffects.DARKNESS && e.getEntity().hasEffect(Still.LUCID.get()))
+            e.setResult(net.minecraftforge.eventbus.api.Event.Result.DENY);
     }
 
     // ---------------------------------------------------------------- Luck II: a second catch

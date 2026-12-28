@@ -18,4 +18,7 @@ public class BowlFoodItem extends Item {
         if (who instanceof Player p && !p.getInventory().add(new ItemStack(Items.BOWL))) p.drop(new ItemStack(Items.BOWL), false);
         return rest;
     }
+
+    @Override public void appendHoverText(ItemStack stack, net.minecraft.world.level.Level level, java.util.List<net.minecraft.network.chat.Component> tip,
+                                          net.minecraft.world.item.TooltipFlag flag) { FoodItem.tip(stack, tip); }
 }

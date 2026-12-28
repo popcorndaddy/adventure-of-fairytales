@@ -1,8 +1,8 @@
-"""Effect icons for the two effects only tonics give (phase 7a), 18x18 like vanilla's mob_effect icons.
+"""Frost Ward's effect icon (phase 7a), 18x18 like vanilla's mob_effect icons. (Hush was removed in rework batch 7: the
+Muffling Charm keeps the silence. The other tonics' icons are rework_b7/effect_icons.py's.)
 
 Research: vanilla Resistance and Fire Resistance share one shield, Fire Resistance adds a flame inside. Frost Ward follows
-that: the same shield in ice blues with a snowflake inside. Hush (your steps make no vibration) is a pair of footprints in
-the Deep Dark's sculk teal, a faint cyan glow on their edges.
+that: the same shield in ice blues with a snowflake inside.
 
     python3 tools/quality/batch7/effect_art.py            # preview
     python3 tools/quality/batch7/effect_art.py --write    # into the mod, after approval
@@ -40,37 +40,16 @@ FROST = [
 ]
 FROST_PAL = {"a": "#234d66", "b": "#b9dcec", "c": "#6fa6c4", "d": "#3f7a9c", "e": "#d3ecf6", "f": "#5790b0",
              "g": "#1e4a63", "h": "#2f6584", "i": "#0f2a38", "w": "#f6fdff", "X": "#a8ecff"}
-HUSH = [
-    "..................",
-    "..........oooo....",
-    ".........ohgShso..",
-    ".........oSSSSso..",
-    ".........oSSSsso..",
-    "..........oSsso...",
-    "...........oo.....",
-    "..oooo....oSso....",
-    ".ohgShso..oSso....",
-    ".oSSSSso...oo.....",
-    ".oSSSsso..........",
-    "..oSsso...........",
-    "...oo.............",
-    "..oSso............",
-    "..oSso............",
-    "...oo.............",
-    "..................",
-    "..................",
-]
-HUSH_PAL = {"o": "#05252a", "S": "#0f5d68", "s": "#0a414a", "h": "#2aa7ad", "g": "#7cf2ec"}
 
 if __name__ == "__main__":
-    frost, hush = draw(FROST, FROST_PAL), draw(HUSH, HUSH_PAL)
+    frost = draw(FROST, FROST_PAL)
     if "--write" in sys.argv:
         OUT.mkdir(parents=True, exist_ok=True)
-        frost.save(OUT / "frost_ward.png"); hush.save(OUT / "hush.png"); print("written")
+        frost.save(OUT / "frost_ward.png"); print("written")
     else:
         from PIL import Image, ImageDraw
-        icons = [Image.open(f"/tmp/ref7a/{n}.png").convert("RGBA") for n in ("resistance", "fire_resistance", "night_vision")] + [frost, hush]
-        names = ["Resistance", "Fire Res.", "Night Vision", "Frost Ward", "Hush"]
+        icons = [Image.open(f"/tmp/ref7a/{n}.png").convert("RGBA") for n in ("resistance", "fire_resistance", "night_vision")] + [frost]
+        names = ["Resistance", "Fire Res.", "Night Vision", "Frost Ward"]
         S = 6
         sheet = Image.new("RGBA", (len(icons) * (18 * S + 20) + 20, 18 * S + 60), (60, 60, 60, 255))
         d = ImageDraw.Draw(sheet)

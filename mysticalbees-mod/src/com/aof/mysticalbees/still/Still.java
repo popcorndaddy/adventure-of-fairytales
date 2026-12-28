@@ -34,6 +34,8 @@ public final class Still {
     public static final RegistryObject<MobEffect> ECHO_SENSE = EFFECTS.register("echo_sense", () -> new TonicEffects.Plain(0x2A6F78));
     public static final RegistryObject<MobEffect> STEADFAST = EFFECTS.register("steadfast", TonicEffects.Steadfast::new);
     public static final RegistryObject<MobEffect> HAUNTING = EFFECTS.register("haunting", () -> new TonicEffects.Plain(0xA77BFF));
+    /** Lucid (Echo Pollen Porridge): Darkness can't take hold of you. */
+    public static final RegistryObject<MobEffect> LUCID = EFFECTS.register("lucid", () -> new TonicEffects.Plain(0x2AA7AD));
     /** One Dragonward per dragon: its breath can't hurt you. */
     public static final java.util.Map<String, RegistryObject<MobEffect>> DRAGONWARDS = new java.util.LinkedHashMap<>();
     static {

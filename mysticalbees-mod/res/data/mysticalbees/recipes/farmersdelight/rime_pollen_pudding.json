@@ -1,0 +1,36 @@
+{
+  "type": "farmersdelight:cooking",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "cookingtime": 200,
+  "experience": 1.0,
+  "recipe_book_tab": "drinks",
+  "ingredients": [
+    {
+      "tag": "forge:milk"
+    },
+    {
+      "tag": "forge:eggs"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "mysticalbees:rime_pollen"
+    },
+    {
+      "item": "minecraft:snowball"
+    }
+  ],
+  "container": {
+    "item": "minecraft:glass_bottle"
+  },
+  "result": {
+    "item": "mysticalbees:rime_pollen_pudding",
+    "count": 1
+  }
+}
