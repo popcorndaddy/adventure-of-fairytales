@@ -1,0 +1,10 @@
+// Adventures of Fairytale: only what we change. FTB Quests merges every theme file in the resource stack.
+[*]
+background:          aof:textures/quests/background.png; tile_size=64
+extra_quest_shapes:  diamond, pentagon, hexagon, octagon, heart, gear, aof_gold_circle, aof_gold_hexagon, aof_gold_gear, aof_amber_circle, aof_amber_hexagon, aof_amber_gear, aof_green_circle, aof_green_hexagon, aof_green_gear, aof_steel_circle, aof_steel_hexagon, aof_steel_gear, aof_teal_circle, aof_teal_hexagon, aof_teal_gear, aof_violet_circle, aof_violet_hexagon, aof_violet_gear, aof_crimson_circle, aof_crimson_hexagon, aof_crimson_gear, aof_rose_circle, aof_rose_hexagon, aof_rose_gear, aof_sky_circle, aof_sky_hexagon, aof_sky_gear, aof_stone_circle, aof_stone_hexagon, aof_stone_gear
+quest_completed_color:              #FFB8FFB0
+quest_started_color:                #FFE0FFFF
+quest_not_started_color:            #FFFFFFFF
+quest_locked_color:                 #FF707070
+dependency_line_completed_color:    #8CDC78
+dependency_line_uncompleted_color:  #C8C8A070
