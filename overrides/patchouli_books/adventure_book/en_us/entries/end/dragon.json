@@ -2,7 +2,7 @@
 	"name": "The Last Fight",
 	"icon": "minecraft:dragon_head",
 	"category": "patchouli:end",
-	"sortnum": 21,
+	"sortnum": 16,
 	"read_by_default": true,
 	"pages": [
 		{

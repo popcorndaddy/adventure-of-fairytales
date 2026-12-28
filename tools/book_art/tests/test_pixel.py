@@ -3,8 +3,8 @@ from PIL import Image
 from tools.book_art import pixel, handfont, layout
 from pathlib import Path
 
-SIZES = {"book.png": (256, 184), "cover_closed.png": (132, 176), "tab.png": (24, 18), "seal.png": (13, 13),
-         "arrow_next.png": (11, 7), "arrow_prev.png": (11, 7), "underline.png": (96, 4), "stamp_crown.png": (40, 26)}
+SIZES = {"book.png": (256, 184), "tab.png": (24, 18), "seal.png": (13, 13),
+         "arrow_next.png": (11, 7), "arrow_prev.png": (11, 7), "underline.png": (96, 4)}
 
 def test_sizes(tmp_path):
     pixel.build(tmp_path)

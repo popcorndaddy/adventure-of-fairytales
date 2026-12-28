@@ -7,4 +7,4 @@ cd "$(dirname "$0")/../.."
 python3 tools/quests/build.py overrides/config/ftbquests/quests --items "$1" --entities "$2" --vanilla-lang "$3" \
   --vanilla-adv "$4" --font "$5" --images overrides/kubejs/assets \
   --item-check overrides/kubejs/server_scripts/checks/quest_item_check.js \
-  --keep 35_the_fairytale_crown --keep "42_the_mystic_harvest=Bees and the Mystic Harvest" --keep 44_storm_and_pollen
+  --keep "42_the_mystic_harvest=Bees and the Mystic Harvest" --keep 44_storm_and_pollen

@@ -1,8 +1,8 @@
 {
 	"name": "The Void Blossom",
-	"icon": "kubejs:crown_jewel",
-	"category": "patchouli:end",
-	"sortnum": 16,
+	"icon": "bosses_of_mass_destruction:void_thorn",
+	"category": "patchouli:legends",
+	"sortnum": 24,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -13,14 +13,7 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(l)Where$(): at the very bottom of the world. Void lilies point the way.$(br2)$(l)Reward$(): everyone who fought it gets their own Jewel of the Crown, one of the four pieces of the King's Crown."
-		},
-		{
-			"type": "patchouli:spotlight",
-			"item": "kubejs:crown_jewel",
-			"text": "",
-			"link_recipe": true,
-			"anchor": "crown_jewel"
+			"text": "$(l)Where$(): at the very bottom of the world. Void lilies point the way."
 		}
 	]
 }

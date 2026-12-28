@@ -3,15 +3,6 @@ from scipy.ndimage import binary_dilation
 import export as ex
 from blocks import ID
 import bones, titan, sys
-ex.BOOKS['hunter'] = ex.lore_book("A Dragonslayer's Journal", [
-    "It came down out of the north with the first snow. Three villages before we found its trail. I have twelve men and a ballista that will not stay level.",
-    "We drove it into the hollow at dusk. Bran's bolt took the wing. It fell and did not rise, but it still breathed, and it watched us.",
-    "Its hoard is in its mouth. It dragged the gold with it as it died. None of the men will go near the skull. I will go at first light.",
-    "The others are gone. I hear it breathing still, though I have seen its bones. If you find this, leave the gold. Or don't. I am too tired to care now."])
-ex.BOOKS['pilgrim'] = ex.lore_book('Pilgrim Prayers', [
-    "Before the Crown there were the Titans. They walked the world when it was young, and the mountains are the places where they sat down to rest.",
-    "This one fell defending the valley. The old songs do not say from what. We leave candles at its sword so it knows the valley still remembers.",
-    "Do not sleep inside the skull. The dead keep it, and they do not like to share."])
 OUT = '/home/claude/aof_buddies/res/data/aof_buddies/structures/bones/'
 import os; os.makedirs(OUT, exist_ok=True)
 KIND = sys.argv[1] if len(sys.argv) > 1 else 'dragon'

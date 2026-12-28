@@ -1,9 +1,9 @@
-// Adventures of Fairytale - bosses, eyes, Crown pieces and shared loot
+// Adventures of Fairytale - bosses, eyes and shared loot
 // Generated from tools/fairy_lore.py.
 //
 // * Every player who deals at least 5% of a major boss's health counts as having fought it.
 // * Boss gear (anything that doesn't stack) is copied to every fighter. Everything that stacks is split evenly.
-// * Route bosses also give every fighter their own eye or Crown piece.
+// * The twelve eye bosses also give every fighter their own eye.
 // * End Remastered eyes only exist when a boss gives them. Any other eye crumbles to dust.
 
 const ROUTE = {
@@ -71,34 +71,9 @@ const ROUTE = {
     "id": "p12",
     "name": "the Netherite Monstrosity",
     "reward": "endrem:nether_eye"
-  },
-  "block_factorys_bosses:underworld_knight": {
-    "id": "p13",
-    "name": "the Underworld Knight",
-    "reward": "kubejs:crown_band"
-  },
-  "bosses_of_mass_destruction:void_blossom": {
-    "id": "p14",
-    "name": "the Void Blossom",
-    "reward": "kubejs:crown_jewel"
-  },
-  "minecraft:wither": {
-    "id": "p15",
-    "name": "the Wither",
-    "reward": "kubejs:crown_crest"
-  },
-  "cataclysm:the_harbinger": {
-    "id": "p16",
-    "name": "the Harbinger",
-    "reward": "kubejs:crown_setting"
-  },
-  "minecraft:ender_dragon": {
-    "id": "p17",
-    "name": "the Ender Dragon",
-    "reward": "kubejs:dragons_heart"
   }
 }
-const OTHER_BOSSES = ["cataclysm:ignis", "cataclysm:ender_guardian", "cataclysm:maledictus", "bosses_of_mass_destruction:gauntlet", "bosses_of_mass_destruction:obsidilith", "block_factorys_bosses:kraken", "aquamirae:maze_mother", "born_in_chaos_v1:lord_pumpkinhead", "soulsweapons:moonknight", "soulsweapons:frost_giant", "soulsweapons:draugr_boss", "soulsweapons:chaos_monarch", "soulsweapons:accursed_lord_boss", "twilightforest:naga", "twilightforest:minoshroom", "twilightforest:knight_phantom", "twilightforest:hydra", "twilightforest:ur_ghast", "twilightforest:alpha_yeti", "twilightforest:snow_queen", "iceandfire:fire_dragon", "iceandfire:ice_dragon", "iceandfire:lightning_dragon", "iceandfire:sea_serpent", "iceandfire:myrmex_queen", "iceandfire:cyclops", "iceandfire:hydra", "aether:slider", "aether:valkyrie_queen", "aether:sun_spirit", "minecraft:warden", "minecraft:elder_guardian"]
+const OTHER_BOSSES = ["block_factorys_bosses:underworld_knight", "bosses_of_mass_destruction:void_blossom", "cataclysm:the_harbinger", "minecraft:wither", "minecraft:ender_dragon", "cataclysm:ignis", "cataclysm:ender_guardian", "cataclysm:maledictus", "bosses_of_mass_destruction:gauntlet", "bosses_of_mass_destruction:obsidilith", "block_factorys_bosses:kraken", "aquamirae:maze_mother", "born_in_chaos_v1:lord_pumpkinhead", "soulsweapons:moonknight", "soulsweapons:frost_giant", "soulsweapons:draugr_boss", "soulsweapons:chaos_monarch", "soulsweapons:accursed_lord_boss", "twilightforest:naga", "twilightforest:minoshroom", "twilightforest:knight_phantom", "twilightforest:hydra", "twilightforest:ur_ghast", "twilightforest:alpha_yeti", "twilightforest:snow_queen", "iceandfire:fire_dragon", "iceandfire:ice_dragon", "iceandfire:lightning_dragon", "iceandfire:sea_serpent", "iceandfire:myrmex_queen", "iceandfire:cyclops", "iceandfire:hydra", "aether:slider", "aether:valkyrie_queen", "aether:sun_spirit", "minecraft:warden", "minecraft:elder_guardian"]
 
 // A "major boss" for loot sharing: anything on the lists above, or any creature with 150+ max
 // health (so every boss from every mod counts, the Wither and Ender Dragon included), as long as
@@ -142,7 +117,7 @@ global.fairytaleIsMajor = isMajor
 global.fairytaleRouteGroup = type => routeGroup(String(type))
 
 // ---- who fought the boss
-// Anyone who took part gets a share of the loot and the eye or crown piece:
+// Anyone who took part gets a share of the loot (and the eye, from an eye boss):
 //   swung at it or shot it (even if it blocked: startup_scripts/fighters/boss_fights.js),
 //   did it damage, or got hit by it ... and is still within FIGHT_RANGE when it dies;
 //   or simply stood within NEAR_RANGE when it died.
@@ -208,7 +183,7 @@ function rewardStack(boss, info) {
   return Item.of(info.reward)
 }
 
-// ---- eyes and Crown pieces
+// ---- the eyes
 EntityEvents.death(event => {
   let boss = event.entity
   if (boss.maxHealth >= 100) console.info(`[Fairytale] big death: ${boss.type} (killer: ${event.source.player ? event.source.player.username : 'none'})`)
@@ -223,17 +198,6 @@ EntityEvents.death(event => {
 
     console.info(`[Fairytale] ${boss.type} died, fighters: ${fought.length}`)
 
-    // The Ender Dragon drops no items: on the first kill its egg appears on the portal. With two
-    // or more fighters, each of them also gets a Dragon Egg of their own.
-    if (String(boss.type) === 'minecraft:ender_dragon' && fought.length >= 2) {
-      try {
-        let fight = boss.level.getDragonFight()
-        if (fight && !fight.hasPreviouslyKilledDragon()) {
-          fought.forEach(p => hand(p, Item.of('minecraft:dragon_egg')))
-          console.info(`[Fairytale] first dragon kill: a Dragon Egg for each of ${fought.length} fighters`)
-        }
-      } catch (e) { console.error(`[Fairytale] dragon egg share failed: ${e}`) }
-    }
     // never the same boss's reward twice within two minutes (two last forms dying at once)
     // (wall-clock milliseconds: Level.getGameTime() isn't reachable from KubeJS scripts)
     let now = Date.now()
@@ -481,7 +445,18 @@ PlayerEvents.inventoryChanged(event => {
 
 ServerEvents.recipes(event => {
   event.remove({ output: EYE })
-  event.shapeless(Item.of('kubejs:kings_crown', '{Unbreakable:1b}'), [
-    'kubejs:crown_band', 'kubejs:crown_jewel', 'kubejs:crown_crest', 'kubejs:crown_setting', 'kubejs:dragons_heart'
-  ]).id('kubejs:kings_crown')
+})
+
+// ---- the Ender Dragon drops no items: on the first kill its egg appears on the portal. With two or more
+// fighters, each of them also gets a Dragon Egg of their own.
+EntityEvents.death('minecraft:ender_dragon', event => {
+  let boss = event.entity
+  try {
+    let fought = fighters(boss)
+    let fight = boss.level.getDragonFight()
+    if (fought.length >= 2 && fight && !fight.hasPreviouslyKilledDragon()) {
+      fought.forEach(p => hand(p, Item.of('minecraft:dragon_egg')))
+      console.info(`[Fairytale] first dragon kill: a Dragon Egg for each of ${fought.length} fighters`)
+    }
+  } catch (e) { console.error(`[Fairytale] dragon egg share failed: ${e}`) }
 })

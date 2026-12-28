@@ -17,12 +17,12 @@
 // gem stats, so those (and enchantments like Sharpness, which aren't item stats) always stack on top
 // unchanged, and the same item gets the same bonus every launch.
 //
-// Tune the numbers below. The King's Crown is skipped: it has its own stats.
+// Tune the numbers below.
 
 const FT_BUFF = {
   weaponPercent: 0.30, weaponMin: 1.0,
   toughnessPercent: 0.30, toughnessMin: 0.5,
-  skip: ['kubejs:kings_crown']
+  skip: []
 }
 
 // Mystical Agriculture's essence staffs (and Mystical Adaptations' Insanium Staff) ship unfinished: no stats,

@@ -1,4 +1,4 @@
-"""Apollo's hand: a pixel font drawn for the Adventure Book, one glyph at a time.
+"""the book hand: a pixel font drawn for the Adventure Book, one glyph at a time.
 
 Grid: 9 rows. Capitals and ascenders use rows 0-6, the x-height is rows 2-6, descenders reach rows 7-8.
 Glyphs are drawn upright here and slanted when rendered (rows 0-2 lean right a pixel, rows 7-8 lean left),

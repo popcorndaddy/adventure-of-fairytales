@@ -147,8 +147,9 @@ written by the scripts under `tools/industry_art/` and `tools/industry_data/` (t
   and the future Storage and Industry book. The `book-phase1` "look v2" is not the target.
 - The owner loves the Mystical Bees book's eye icon that shows a 3D hologram of a multiblock; use it more, especially
   for Storage and Industry's multiblocks.
-- Adventure Book: author Apollo Thorne. Story letters live only in the book; unread ones stay hidden until earned.
-  Bramble the Bunny Courier delivers recovered letters. End eyes come only from bosses.
+- Adventure Book: the pack's guide, in the questbook's order, with buttons that open each mod's own guide. The old
+  story (Apollo, the Crown, Elderwyn) was removed entirely on 27 Dec; the new story is in `docs/story/` (on hold).
+  End eyes come only from bosses.
 - **Book text follows `docs/writing-standard.md`.** Guide pages explain plainly; letters and journals can have voice
   but read naturally.
 

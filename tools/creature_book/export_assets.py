@@ -10,7 +10,7 @@ Writes into buddies-mod/res/assets/aof_buddies:
   textures/gui/creature_book/sketch/<id>.png a creature only glimpsed, in hatched ink (92x64), one per species file
   textures/gui/creature_book/mini/<id>.png   the same sketch at index size (14x10)
   textures/item/book_of_creatures.png        the item, on the vanilla book's slanted silhouette
-  textures/font/book_hand.png + font/book_hand.json   Apollo's hand (headings) as a bitmap font
+  textures/font/book_hand.png + font/book_hand.json   the book hand (headings) as a bitmap font
   font/book.json, font/book_italic.json      the reading face (the default; Aa switches to the Minecraft font):
                                              Literata, shared by every AOF book (tools/book_style/fonts)
   font/literata_*.ttf, font/OFL-Literata.txt the OFL font and its licence
@@ -185,7 +185,7 @@ def sketches():
 
 
 def hand_font():
-    """Apollo's hand as a Minecraft bitmap font. Each glyph sits one pixel in from the left of its cell, because the
+    """the book hand as a Minecraft bitmap font. Each glyph sits one pixel in from the left of its cell, because the
     hand leans: rows 0-2 shift right a pixel and the tails (rows 7-8) shift left."""
     chars = [c for c in handfont.GLYPHS if c != " "]
     cell_w = max(w for w, _ in handfont.GLYPHS.values()) + 3

@@ -9,12 +9,12 @@ for pid, name, ents, reward in ROUTE:
     for e in ents:
         route[e] = {'id': pid, 'name': name, 'reward': reward}
 
-js = r'''// Adventures of Fairytale - bosses, eyes, Crown pieces and shared loot
+js = r'''// Adventures of Fairytale - bosses, eyes and shared loot
 // Generated from tools/fairy_lore.py.
 //
 // * Every player who deals at least 5% of a major boss's health counts as having fought it.
 // * Boss gear (anything that doesn't stack) is copied to every fighter. Everything that stacks is split evenly.
-// * Route bosses also give every fighter their own eye or Crown piece.
+// * The twelve eye bosses also give every fighter their own eye.
 // * End Remastered eyes only exist when a boss gives them. Any other eye crumbles to dust.
 
 const ROUTE = __ROUTE__
@@ -62,7 +62,7 @@ global.fairytaleIsMajor = isMajor
 global.fairytaleRouteGroup = type => routeGroup(String(type))
 
 // ---- who fought the boss
-// Anyone who took part gets a share of the loot and the eye or crown piece:
+// Anyone who took part gets a share of the loot (and the eye, from an eye boss):
 //   swung at it or shot it (even if it blocked: startup_scripts/fighters/boss_fights.js),
 //   did it damage, or got hit by it ... and is still within FIGHT_RANGE when it dies;
 //   or simply stood within NEAR_RANGE when it died.
@@ -128,7 +128,7 @@ function rewardStack(boss, info) {
   return Item.of(info.reward)
 }
 
-// ---- eyes and Crown pieces
+// ---- the eyes
 EntityEvents.death(event => {
   let boss = event.entity
   if (boss.maxHealth >= 100) console.info(`[Fairytale] big death: ${boss.type} (killer: ${event.source.player ? event.source.player.username : 'none'})`)
@@ -143,17 +143,6 @@ EntityEvents.death(event => {
 
     console.info(`[Fairytale] ${boss.type} died, fighters: ${fought.length}`)
 
-    // The Ender Dragon drops no items: on the first kill its egg appears on the portal. With two
-    // or more fighters, each of them also gets a Dragon Egg of their own.
-    if (String(boss.type) === 'minecraft:ender_dragon' && fought.length >= 2) {
-      try {
-        let fight = boss.level.getDragonFight()
-        if (fight && !fight.hasPreviouslyKilledDragon()) {
-          fought.forEach(p => hand(p, Item.of('minecraft:dragon_egg')))
-          console.info(`[Fairytale] first dragon kill: a Dragon Egg for each of ${fought.length} fighters`)
-        }
-      } catch (e) { console.error(`[Fairytale] dragon egg share failed: ${e}`) }
-    }
     // never the same boss's reward twice within two minutes (two last forms dying at once)
     // (wall-clock milliseconds: Level.getGameTime() isn't reachable from KubeJS scripts)
     let now = Date.now()
@@ -401,9 +390,20 @@ PlayerEvents.inventoryChanged(event => {
 
 ServerEvents.recipes(event => {
   event.remove({ output: EYE })
-  event.shapeless(Item.of('kubejs:kings_crown', '{Unbreakable:1b}'), [
-    'kubejs:crown_band', 'kubejs:crown_jewel', 'kubejs:crown_crest', 'kubejs:crown_setting', 'kubejs:dragons_heart'
-  ]).id('kubejs:kings_crown')
+})
+
+// ---- the Ender Dragon drops no items: on the first kill its egg appears on the portal. With two or more
+// fighters, each of them also gets a Dragon Egg of their own.
+EntityEvents.death('minecraft:ender_dragon', event => {
+  let boss = event.entity
+  try {
+    let fought = fighters(boss)
+    let fight = boss.level.getDragonFight()
+    if (fought.length >= 2 && fight && !fight.hasPreviouslyKilledDragon()) {
+      fought.forEach(p => hand(p, Item.of('minecraft:dragon_egg')))
+      console.info(`[Fairytale] first dragon kill: a Dragon Egg for each of ${fought.length} fighters`)
+    }
+  } catch (e) { console.error(`[Fairytale] dragon egg share failed: ${e}`) }
 })
 '''
 js = js.replace('__ROUTE__', json.dumps(route, indent=2)).replace('__OTHER__', json.dumps(OTHER_BOSSES))

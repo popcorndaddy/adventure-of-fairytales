@@ -4,8 +4,8 @@ ADVENTURES OF FAIRYTALE - WHERE THINGS LIVE
 Everything custom in this pack is in four places:
 
   kubejs/                        scripts, custom items, textures, sounds (this folder)
-  patchouli_books/adventure_book the Adventure Book (Apollo's Notes and all the guide pages)
-  config/ftbquests/quests        the quest book (42 chapters, one file per chapter)
+  patchouli_books/adventure_book the Adventure Book (the pack's guide; built by tools/fairy_book.py)
+  config/ftbquests/quests        the quest book (built by tools/quests/build_pack.sh)
   config/fancymenu               title screen, loading screens, menu backgrounds and videos
 
 
@@ -13,21 +13,17 @@ KUBEJS SCRIPTS
 --------------
 server_scripts/   (reload in game with /reload)
   story/
-    boss_route_pages_and_loot.js   the 17-boss route: eyes and crown pieces, torn pages,
+    boss_route_and_loot.js         the twelve eye bosses (each fighter gets their own eye) and
                                    shared loot for EVERY boss (listed bosses + anything with
                                    150+ health, Wither and Ender Dragon included): stacks split,
                                    gear re-rolled per player, chest-loot bosses re-rolled for the
-                                   fighters who didn't strike last, the
-                                   first-night page, eye clean-up, the King's Crown recipe
-    title_cards_and_fanfares.js    welcome title card and the "Page Recovered" fanfare
-                                   (sounds, titles, particles, timings)
+                                   fighters who didn't strike last, a Dragon Egg each on the first
+                                   dragon kill, eye clean-up
+    title_cards_and_fanfares.js    the welcome card's sparkles and message
     welcome_and_adventure_book.js  first join, for every player: the Adventure Book, then the
                                    welcome card; /adventurebook and /fairytalewelcome
                                    (new players start with only the Adventure Book: other mods'
                                    guide books are removed in their first 30 seconds; all craftable)
-  crown/
-    kings_crown_powers.js          what the crown does while worn: flight, Speed II,
-                                   Haste II, sparkles, never breaks
   balance/
     quality_durability.js          Quality Equipment qualities also change durability (Worst
                                    wears out up to 1/3 faster, Legendary lasts 50% longer)
@@ -52,13 +48,10 @@ server_scripts/   (reload in game with /reload)
                                    Neptune's Bounty to fishing treasure
   checks/
     quest_item_check.js            on world load, logs any quest item missing from the game
-    fairytale_test.js              /fairytaletest: the pack tests itself (bosses, pages, loot
-                                   sharing, crown, eyes, items). Use a throwaway creative world.
+    fairytale_test.js              /fairytaletest: the pack tests itself (bosses, loot sharing,
+                                   eyes, items). Use a throwaway creative world.
 
 startup_scripts/  (restart the game after changing these)
-  items/
-    crown_pieces_and_kings_crown.js  registers the 4 crown pieces, the Dragon's Heart and
-                                     the King's Crown (stats, tooltips)
   balance/
     weapon_and_armor_buffs.js      every weapon +30% damage (min +1, no cap) and every armor
                                    piece extra toughness (30% of its armor, min 0.5, no cap);
@@ -93,14 +86,8 @@ client_scripts/   (reload with F3+T)
 
 ASSETS AND DATA
 ---------------
-assets/kubejs/textures/item/        crown pieces, King's Crown, Dragon's Heart (+ .mcmeta = beating animation)
-assets/kubejs/textures/models/armor the crown as it looks when worn
 assets/kubejs/textures/gui/         the Adventure Book's custom cover and crafting frame
-assets/kubejs/sounds/               letter_secret_found.ogg (pages)
-assets/kubejs/sounds.json           sound definitions
-assets/kubejs/lang/en_us.json       sound subtitles
-assets/patchouli/lang/en_us.json    "A torn-out page" label on locked book entries
-data/kubejs/advancements/fairytale/ hidden advancements that unlock each torn page
+assets/kubejs/lang/en_us.json       names for KubeJS-made entities
 data/irons_spellbooks/loot_tables/  repaired Catacombs crypt + Citadel tome chests (the mod's own
                                     files used a 1.21 format and loaded empty)
 data/ars_nouveau/recipes/           Mage's and Archmage spell book upgrades need Iron's Arcane

@@ -242,3 +242,16 @@ a slide-in rank-up tab and a badge on the inventory tab.
   sound, Bramble's story-letter hand-off, `fairy_lore.PAGES/CHRONICLE`, the Elderwyn map art and screen code. The
   King's Crown stays until the new story replaces it.
 - Not seen in game: every guide button needs clicking once on the PC (they're reflection calls).
+
+## 27 Dec, late: every trace of the old story removed (owner: "any remanence of the old story is gone. period.")
+- Gone: the King's Crown, its four pieces and the Dragon's Heart (items, textures, worn model, powers, recipe, quest
+  chapter 35, book entry, test, configs); the 20 lore books in chests; the six city journals; every written book in
+  our 20 structure files (Feywood, castles, camps, Vel'Mara, the bones; lecterns now empty), and the book definitions in
+  `tools/structures/*_export.py`; the old Adventure Book cover/crown art and old previews; "A torn-out page"; the old
+  story line in the chapel letters; old docs wording.
+- The route is now the twelve eye bosses. The Underworld Knight, Void Blossom, Wither, Harbinger and Ender Dragon are
+  ordinary shared-loot bosses; the Dragon Egg for each fighter on the first dragon kill now has its own handler.
+- Questbook: 300 quests (4 chapters + the two Mystical Bees chapters). Adventure Book: 121 entries.
+- Left on purpose: release history in README "New in" sections; the old 1.29.0 zip and the jars in `overrides/mods`
+  (replaced at release); the welcome card's gold crown picture (only a crown now; the owner may want a new emblem).
+- `tools/book_art/tests`: two old failures fixed (15 passed).

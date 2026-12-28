@@ -2,7 +2,7 @@
 	"name": "Aquamirae",
 	"icon": "aquamirae:frozen_key",
 	"category": "patchouli:legends",
-	"sortnum": 23,
+	"sortnum": 26,
 	"read_by_default": true,
 	"pages": [
 		{

@@ -114,7 +114,7 @@ def _panel(img, x0, y0, x1, y1):
 
 
 def _header(img, box, text):
-    """Headings are in Apollo's hand, centred over a quill rule."""
+    """Headings are in the book hand, centred over a quill rule."""
     x0, _, x1, _ = box
     w = handfont.measure(text)
     x = x0 + (x1 - x0 - w) // 2
@@ -237,21 +237,6 @@ def _arrows(s, bx, by, back=True):
 
 
 # ---------- screens ----------
-def screen_cover(s, book):
-    c = art("cover_closed")
-    x, y = (s.gw - c.width) // 2, (s.gh - c.height) // 2 - 4
-    s.gui.alpha_composite(c, (x, y))
-    cx0, cx1 = x + 17, x + c.width - 11
-    for t, yy in (("ADVENTURE", y + 30), ("BOOK", y + 44)):
-        w = measure_px(t, "head")
-        tx = cx0 + (cx1 - cx0 - w) // 2
-        _draw_text(s.gui, tx + 1, yy + 1, t, "head", C["l0"])
-        _draw_text(s.gui, tx, yy, t, "head", C["b2"])
-    sub = "Apollo Thorne"
-    tx = cx0 + (cx1 - cx0 - handfont.measure(sub)) // 2
-    handfont.draw(s.gui, tx, y + 136, sub, C["b1"])
-    hint = "Click to open"
-    _draw_text(s.gui, (s.gw - measure_px(hint, "body")) // 2, y + c.height + 6, hint, "body", (220, 210, 190, 255))
 
 
 def screen_contents(s, book):
@@ -302,10 +287,6 @@ def screen_guide(s, book):
     _entry(s, book, "world/difficulty" if "world/difficulty" in book.entries else "world/seasons", "body")
 
 
-def screen_letter(s, book):
-    bx, by, L, R, end = _entry(s, book, "notes/night", "hand")
-    if end < R[3] - 30:                       # sign off with the seal only where the letter leaves room
-        s.gui.alpha_composite(art("seal"), (R[2] - 18, end + 4))
 
 
 def screen_recipe(s, book):
@@ -322,6 +303,8 @@ def screen_recipe(s, book):
     _panel(s.gui, gx - 4, gy - 4, gx + 58, gy + 58)
     d = ImageDraw.Draw(s.gui)
     rec = _recipe(None, raw["recipe"])
+    if rec is None:                       # the recipe's mod jar isn't here: leave the card empty
+        return
     cells = [None] * 9
     for r, row in enumerate(rec["pattern"]):
         for k, ch in enumerate(row):
@@ -342,8 +325,8 @@ def screen_recipe(s, book):
     _arrows(s, bx, by)
 
 
-SCREENS = {"cover": screen_cover, "contents": screen_contents, "guide": screen_guide,
-           "letter": screen_letter, "recipe": screen_recipe}
+SCREENS = {"contents": screen_contents, "guide": screen_guide,
+           "recipe": screen_recipe}
 
 
 def render(screen, size=(1920, 1080), scale=4):

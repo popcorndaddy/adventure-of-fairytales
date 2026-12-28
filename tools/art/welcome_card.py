@@ -1,6 +1,6 @@
 """Textures for the first-join "Welcome to Fairytale" title card (drawn by hand as pixel grids).
 
-  crown.png   - the broken King's Crown from the story, mended in gold, a violet gem in the band
+  crown.png   - a gold crown with a violet gem in the band
   divider.png - the gold filigree rule under the title
   vignette.png - darkens the edges of the screen behind the card
 

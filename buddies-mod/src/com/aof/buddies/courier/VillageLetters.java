@@ -209,7 +209,7 @@ public final class VillageLetters {
                 body = pick(r,
                         "We lit every candle in the chapel the night " + beast + " fell, one for every soul still breathing in " + village + ". It took a long time. That is a very good thing.",
                         "I have prayed a great deal this season, mostly for an end to the terror of " + beast + ". I confess I did not expect the answer to arrive carrying a sword.",
-                        "The old books say there was a Crown once that kept such creatures sleeping. Perhaps it is broken. But it seems the world still sends us people like you.");
+                        "The old books say the great beasts were once kept asleep, long ago. Whatever kept them, it seems the world still sends us people like you.");
                 close = pick(r, "Go with light.", "You are remembered in our prayers.");
             }
         }

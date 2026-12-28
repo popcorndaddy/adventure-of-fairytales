@@ -2,7 +2,7 @@
 	"name": "Knight Quest",
 	"icon": "minecraft:iron_chestplate",
 	"category": "patchouli:legends",
-	"sortnum": 27,
+	"sortnum": 30,
 	"read_by_default": true,
 	"pages": [
 		{

@@ -37,7 +37,7 @@ import java.util.function.Consumer;
  * guide open on two pages, three tabs (creatures, companions, bosses), an index per tab and a spread per entry. The
  * creature on a page is the real thing, drawn live. Long entries run on to more spreads rather than being cut.
  * The "Aa" button switches the page text between the Minecraft font and a smooth book face; headings always stay in
- * Apollo's hand.
+ * the book hand.
  */
 public class BookOfCreaturesScreen extends Screen {
     private static final ResourceLocation SHEET = rl("textures/gui/book_of_creatures.png");
@@ -276,7 +276,7 @@ public class BookOfCreaturesScreen extends Screen {
 
     private int width(String s) { return font.width(text(s, Role.BODY)); }
 
-    /** A heading in Apollo's hand, centred over the quill rule. Returns where the page's text starts below it. */
+    /** A heading in the book hand, centred over the quill rule. Returns where the page's text starts below it. */
     private int header(GuiGraphics g, int x0, int y0, String s) {
         MutableComponent c = Component.literal(s).withStyle(st -> st.withFont(HAND));
         if (font.width(c) > W) c = text(fit(s, W), Role.BODY);   // too long for the hand lettering: plain type, cut if need be

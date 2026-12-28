@@ -1,8 +1,8 @@
 {
 	"name": "Underworld Knight",
-	"icon": "kubejs:crown_band",
-	"category": "patchouli:end",
-	"sortnum": 15,
+	"icon": "minecraft:netherite_sword",
+	"category": "patchouli:legends",
+	"sortnum": 23,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -14,17 +14,6 @@
 		{
 			"type": "patchouli:text",
 			"text": "$(l)Where$(): in the Underworld Arena, in the Nether Wastes or a Soul Sand Valley.$(br2)$(l)The fight$(): no item is needed. He fights as soon as you walk into the arena."
-		},
-		{
-			"type": "patchouli:text",
-			"text": "$(l)Reward$(): everyone who fought it gets their own Band of the Crown, one of the four pieces of the King's Crown."
-		},
-		{
-			"type": "patchouli:spotlight",
-			"item": "kubejs:crown_band",
-			"text": "",
-			"link_recipe": true,
-			"anchor": "crown_band"
 		}
 	]
 }

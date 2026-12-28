@@ -1,8 +1,8 @@
 {
 	"name": "The Harbinger",
-	"icon": "kubejs:crown_setting",
-	"category": "patchouli:end",
-	"sortnum": 18,
+	"icon": "cataclysm:witherite_ingot",
+	"category": "patchouli:legends",
+	"sortnum": 25,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -13,14 +13,7 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(l)Where$(): in the Ancient Factory, deep underground. An Eye of Mech points to the nearest one.$(br2)$(l)Reward$(): everyone who fought it gets their own Setting of the Crown, one of the four pieces of the King's Crown."
-		},
-		{
-			"type": "patchouli:spotlight",
-			"item": "kubejs:crown_setting",
-			"text": "",
-			"link_recipe": true,
-			"anchor": "crown_setting"
+			"text": "$(l)Where$(): in the Ancient Factory, deep underground. An Eye of Mech points to the nearest one."
 		}
 	]
 }

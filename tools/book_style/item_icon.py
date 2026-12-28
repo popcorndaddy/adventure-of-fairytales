@@ -45,7 +45,7 @@ THEMES = {
                  (9, 6): "1"},
     },
     "adventure_book": {
-        # Apollo's oxblood leather, the same ramp as the open book's cover
+        # the Adventure Book's oxblood leather, the same ramp as the open book's cover
         "leather": {"O": (34, 15, 14), "K": (22, 9, 8), "S": (66, 26, 22), "C": (98, 38, 30), "M": (82, 32, 26),
                     "L": (128, 56, 40), "E": (50, 20, 18)},
         "gilt": {"0": (78, 50, 20), "1": (164, 118, 50), "2": (226, 184, 96)},

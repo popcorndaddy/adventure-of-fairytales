@@ -37,14 +37,14 @@ ORDER = {
     'nether': ['crafting/create2', 'magic/irons', 'magic/irons2', 'magic/irons3', 'magic/catacombs', 'magic/ars', 'magic/ars2',
                'magic/hexerei', 'magic/forbidden', 'magic/forbidden2', 'gear/apotheosis', 'trinkets/curios', 'trinkets/artifacts',
                'trinkets/relics', 'magic/mystical', 'magic/mystical2', 'bees/mystical', 'bees/crossing', 'bees/cultivars',
-               'gear/stormforged', 'bosses/sentinel'],
+               'gear/stormforged', 'bosses/story_p15', 'bosses/sentinel'],
     'legends': ['creatures/bookofcreatures', 'realms/twilight', 'realms/aether', 'realms/aether2', 'realms/otherside', 'realms/alexscaves',
                 'dragons/dragons', 'dragons/drops', 'dragons/forge', 'dragons/eggs', 'dragons/dune', 'dragons/astral', 'dragons/thorn',
                 'dragons/umbral', 'dragons/bod', 'dragons/bodroosts', 'dragons/bodtaming', 'dragons/bodfood', 'dragons/bodriding',
-                'bosses/cataclysm', 'bosses/mowzie', 'bosses/bomd', 'bosses/bossesrise', 'bosses/aquamirae', 'creatures/chaos',
+                'bosses/cataclysm', 'bosses/mowzie', 'bosses/bomd', 'bosses/bossesrise', 'bosses/story_p13', 'bosses/story_p14', 'bosses/story_p16', 'bosses/aquamirae', 'creatures/chaos',
                 'bosses/chaosbosses', 'gear/souls', 'bosses/knightquest', 'bosses/gateknight', 'bosses/others'],
-    'end': ['end/eyes', 'end/eyes2', 'end/promax'] + [f'bosses/story_p{n:02d}' for n in range(1, 18)]
-           + ['bosses/gatekeeper', 'end/dragon', 'end/crown'],
+    'end': ['end/eyes', 'end/eyes2', 'end/promax'] + [f'bosses/story_p{n:02d}' for n in range(1, 13)]
+           + ['bosses/gatekeeper', 'end/dragon'],
 }
 HOME = {key: (cat, n) for cat, keys in ORDER.items() for n, key in enumerate(keys)}
 FOLDER_HOME = {'world': 'pack', 'villages': 'pack', 'travel': 'first_days', 'food': 'first_days', 'crafting': 'first_days',
@@ -835,17 +835,14 @@ The Twilight Forest's bosses, the Dead King, the Soulslike lords, the Wither and
 """, sort=6)
 
 
-# ---------------------------------------------------------------- the bosses who carry the eyes and Crown pieces, one page each
+# ---------------------------------------------------------------- the bosses who carry the eyes, one page each
 # Facts: the pack's own pages above, plus each mod's guide on minecraft-guides.com (Dec 2026). The reward lines
 # follow fairy_lore.ROUTE and tools/fairy_bosses_js.py: every fighter gets their own eye or piece.
 from fairy_lore import ROUTE as _ROUTE
 _REWARD_NAME = {'endrem:lost_eye': 'Lost Eye', 'endrem:cold_eye': 'Cold Eye', 'endrem:rogue_eye': 'Rogue Eye',
                 'endrem:witch_eye': 'Witch Eye', 'endrem:undead_eye': 'Undead Eye', 'endrem:black_eye': 'Black Eye',
                 'endrem:magical_eye': 'Magical Eye', 'endrem:evil_eye': 'Evil Eye', 'endrem:exotic_eye': 'Exotic Eye',
-                'endrem:old_eye': 'Old Eye', 'endrem:guardian_eye': 'Guardian Eye', 'endrem:nether_eye': 'Nether Eye',
-                'kubejs:crown_band': 'Band of the Crown', 'kubejs:crown_jewel': 'Jewel of the Crown',
-                'kubejs:crown_crest': 'Crest of the Crown', 'kubejs:crown_setting': 'Setting of the Crown',
-                'kubejs:dragons_heart': "Dragon's Heart"}
+                'endrem:old_eye': 'Old Eye', 'endrem:guardian_eye': 'Guardian Eye', 'endrem:nether_eye': 'Nether Eye',}
 STORY_BOSSES = {   # page id: (index name, full name, text)
     'p01': ('Wroughtnaut', 'Ferrous Wroughtnaut', """
 $(l)Where$(): asleep in an iron chamber underground.
@@ -921,19 +918,21 @@ $(l)The fight$(): it explodes when it is made and breaks blocks, so build it far
     'p16': ('The Harbinger', 'The Harbinger', """
 $(l)Where$(): in the Ancient Factory, deep underground. An Eye of Mech points to the nearest one.
 """),
-    'p17': ('The Ender Dragon', 'The Ender Dragon', """
-$(l)Where$(): in the End. An Ancient Gatekeeper guards each End portal, and the portal needs twelve eyes from the bosses before it.
-"""),
 }
 for _n, (_pid, _name, _ents, _reward) in enumerate(_ROUTE, 1):
     _idx, _full, _text = STORY_BOSSES[_pid]
     _r = _REWARD_NAME[_reward]
-    _gives = (f"$(l)Reward$(): everyone who fought it gets their own {_r}." if 'eye' in _reward else
-              f"$(l)Reward$(): everyone who fought it gets their own {_r}, one of the four pieces of the King's Crown." if 'crown' in _reward else
-              f"$(l)Reward$(): everyone who fought it gets their own {_r}, which joins the four pieces into the King's Crown.")
+    _gives = f"$(l)Reward$(): everyone who fought it gets their own {_r}."
     entry('bosses', f'story_{_pid}', _idx, _reward,
           _text + f"\n{_gives}\n",
           [spot(_reward)], sort=-50 + _n, lead=[creature(_ents[0], _full)])
+# big fights that carry no eye, with the same kind of page
+for _pid, _ent, _icon in [('p13', 'block_factorys_bosses:underworld_knight', 'minecraft:netherite_sword'),
+                          ('p14', 'bosses_of_mass_destruction:void_blossom', 'bosses_of_mass_destruction:void_thorn'),
+                          ('p15', 'minecraft:wither', 'minecraft:nether_star'),
+                          ('p16', 'cataclysm:the_harbinger', 'cataclysm:witherite_ingot')]:
+    _idx, _full, _text = STORY_BOSSES[_pid]
+    entry('bosses', f'story_{_pid}', _idx, _icon, _text, lead=[creature(_ent, _full)])
 
 # ---------------------------------------------------------------- our own bosses (AOF: Buddies and Bosses)
 entry('bosses', 'gatekeeper', 'Ancient Gatekeeper', 'aof_buddies:gatekeeper_spawn_egg', """
@@ -1020,20 +1019,6 @@ Each eye can also be worn as a $(l)Curio$(), and each has a power of its own. Th
 
 Keep spare eyes to wear.
 """, sort=2)
-entry('end', 'crown', "The King's Crown", 'kubejs:kings_crown', """
-Twelve eyes open the End. The King's Crown is the final goal after that.
-
-The Crown was broken into four pieces, each kept by one of the hardest foes in the world:
-
-$(li)$(item)Band of the Crown$(): the Underworld Knight
-$(li)$(item)Jewel of the Crown$(): the Void Blossom
-$(li)$(item)Crest of the Crown$(): the Wither
-$(li)$(item)Setting of the Crown$(): the Harbinger
-
-The $(item)Dragon's Heart$() binds them into $(item)The King's Crown$().
-""", [spot('kubejs:crown_band', 'From the Underworld Knight.'), spot('kubejs:crown_jewel', 'From the Void Blossom.'), spot('kubejs:crown_crest', 'From the Wither.'),
-       spot('kubejs:crown_setting', 'From the Harbinger.'), spot('kubejs:dragons_heart', 'From the Ender Dragon.'), craft('kubejs:kings_crown')],
-      maps=['kubejs:crown_band', 'kubejs:crown_jewel', 'kubejs:crown_crest', 'kubejs:crown_setting', 'kubejs:dragons_heart', 'kubejs:kings_crown'], sort=3)
 entry('end', 'dragon', 'The Last Fight', 'minecraft:dragon_head', """
 Twelve eyes in the frame and the portal opens.
 
@@ -1197,8 +1182,6 @@ TERMS = {
     'Gold Key': 'aether:gold_dungeon_key', 'Skyjade': 'deep_aether:skyjade', 'Combiner': 'deep_aether:combiner',
     'Brass Key': 'deep_aether:brass_dungeon_key', 'Veridium': 'aether_redux:veridium_ingot',
     'Axe of a Thousand Metals': 'mowziesmobs:wrought_axe', 'Ice Crystal': 'mowziesmobs:ice_crystal',
-    'Band of the Crown': 'kubejs:crown_band', 'Jewel of the Crown': 'kubejs:crown_jewel', 'Crest of the Crown': 'kubejs:crown_crest',
-    'Setting of the Crown': 'kubejs:crown_setting', "Dragon's Heart": 'kubejs:dragons_heart', "The King's Crown": 'kubejs:kings_crown',
     'Effigy of Fate': 'aof_buddies:effigy_of_fate', "Courier's Horn": 'aof_buddies:courier_horn',
     'Infusion Altar': 'kubejs:mystical/infusion_altar', 'Pedestals': 'kubejs:mystical/infusion_pedestal', 'Wand': 'mysticalagriculture:wand',
     'Prosperity Seed Base': 'kubejs:mystical/prosperity_seed_base', 'Infusion Crystal': 'kubejs:mystical/infusion_crystal',
@@ -1279,7 +1262,7 @@ for cat, eid, data in ENTRIES:
 # ---- anchors + links: every purple word becomes a link to the page about it
 def _anchor(k): return re.sub(r'[^a-z0-9_]', '_', k.split(':', 1)[1]).strip('_')
 INDEX = {}
-# the story boss pages come last here, so a purple eye or Crown piece still links to the page that explains it
+# the boss pages come last here, so a purple eye still links to the page that explains it
 for _guides in (False, True):   # real pages first; a guide button only answers for an item no page shows
   for cat, eid, data in sorted(ENTRIES, key=lambda e: e[1].startswith('story_')):
     used = {pg['anchor'] for pg in data['pages'] if 'anchor' in pg}

@@ -41,8 +41,8 @@ in-game check for it on the board.
 
 ## Books (Book of Creatures, Adventure Book, Mystical Bees book)
 - **Purpose:** every book uses one book style: hand-drawn tabs, the "Aa" font toggle, 3D multiblock holograms.
-- **Status:** RELEASED (pack 1.24.0 and 1.25.0, with the Map of Elderwyn). Not seen in game; dragon entity ids
-  unchecked (board #199).
+- **Status:** Adventure Book REDONE 27 Dec (questbook order, guide buttons, old story removed), BUILT, not seen in
+  game. Earlier: RELEASED in pack 1.24.0 and 1.25.0.
 - **Code:** `books-lib/src/com/aof/books/`, `buddies-mod/src/com/aof/buddies/books/` and `.../book/` (Book of Creatures).
 - **Specs:** `superpowers/specs/2026-12-12-aof-book-style.md`. Text follows `writing-standard.md`.
 

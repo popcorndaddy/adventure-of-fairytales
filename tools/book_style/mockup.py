@@ -314,15 +314,6 @@ def screen_contents(s, book, hover):
     arrows(s, bx, by)
 
 
-def screen_letter(s, book):
-    bx, by = open_book(s, book, active="notes")
-    L, R = M._boxes(bx, by)
-    pages = entry_pages(ADV / "en_us/entries/notes/night.json")
-    y = M._header(s.gui, L, "What's Left")
-    paras = [p for pg in pages for p in plain(pg["text"])]
-    flow(s, [L, R], y, paras, "hand")
-    M._folio(s, L, 1); M._folio(s, R, 2)
-    arrows(s, bx, by)
 
 
 def wither_models():
@@ -498,7 +489,6 @@ def hologram_world(size=(1920, 1080)):
 # default; "_pixel" screens show the Minecraft font the Aa button switches to.
 SCREENS = {
     "adventure_contents": ("adventure_book", lambda s, b: screen_contents(s, b, "dragons")),
-    "adventure_letter": ("adventure_book", screen_letter),
     "adventure_hologram": ("adventure_book", screen_hologram_adv),
     "bees_contents": ("field_guide", lambda s, b: screen_contents(s, b, "stormforged")),
     "bees_hologram": ("field_guide", screen_hologram_bees),

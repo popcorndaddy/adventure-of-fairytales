@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 PALETTE = {
-    # Apollo's journal: old oxblood leather
+    # the Adventure Book: old oxblood leather
     "l0": (34, 15, 14),     # outline
     "l1": (66, 26, 22),     # shadow
     "l2": (98, 38, 30),     # leather
@@ -283,121 +283,19 @@ def underline() -> Image.Image:
     return img
 
 
-def stamp_crown() -> Image.Image:
-    """The broken King's Crown, pressed faintly into the paper."""
-    return _sprite("""
-.........2.........2.........2.........
-........222.......222.......2.2........
-........2.2.......2.2......2...2.......
-.......2...2.....2...2.....2...2.......
-2.....2.....2...2.....2...2.....2.....2
-22...2.......2.2.......2.2.......2...22
-2.2.2.........2.........2.........2.2.2
-2..2..................................2
-2.....................................2
-2.....2222.....2222........2222.......2
-2....2....2...2....2..2...2....2......2
-2.....2222.....2222..2.2...2222.......2
-2...................2...2.............2
-2..................2.....2............2
-2222222222222222222.......222222222222.
-2................2.........2..........2
-2222222222222222.............2222222222
-................2...........2..........
-.................2.........2...........
-..................2.......2............
-...................2.....2.............
-....................2...2..............
-.....................2.2...............
-......................2................
-.......................................
-.......................................
-""", {"2": "p2"}).crop((0, 0, 40, 26))
 
 
-def cover_closed() -> Image.Image:
-    w, h = 132, 176
-    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    # page block peeking out on the fore-edge and bottom
-    d.rectangle((10, 4, w - 1, h - 2), fill=C["e3"])
-    d.rectangle((10, 3, w - 2, h - 3), fill=C["e1"])
-    for y in range(5, h - 4, 2):
-        d.point((w - 2, y), fill=C["e2"])
-    # board
-    x0, y0, x1, y1 = 0, 0, w - 4, h - 5
-    d.rectangle((x0, y0 + 1, x1, y1 - 1), fill=C["l2"])
-    d.rectangle((x0 + 1, y0, x1 - 1, y1), fill=C["l2"])
-    d.line([(x0 + 1, y0), (x1 - 1, y0)], fill=C["l0"]); d.line([(x0 + 1, y1), (x1 - 1, y1)], fill=C["l0"])
-    d.line([(x0, y0 + 1), (x0, y1 - 1)], fill=C["l0"]); d.line([(x1, y0 + 1), (x1, y1 - 1)], fill=C["l0"])
-    d.line([(x0 + 1, y0 + 1), (x1 - 1, y0 + 1)], fill=C["l3"])
-    d.line([(x0 + 1, y1 - 1), (x1 - 1, y1 - 1)], fill=C["l1"])
-    # spine: a darker band with raised cords
-    d.rectangle((x0 + 1, y0 + 2, x0 + 9, y1 - 2), fill=C["l1"])
-    d.line([(x0 + 10, y0 + 2), (x0 + 10, y1 - 2)], fill=C["l0"])
-    for cy in (24, 58, 92, 126, 152):
-        d.line([(x0 + 1, cy), (x0 + 9, cy)], fill=C["l3"])
-        d.line([(x0 + 1, cy + 1), (x0 + 9, cy + 1)], fill=C["l0"])
-    # tooled double frame, gilt only where it survived
-    fx0, fy0, fx1, fy1 = 17, 8, x1 - 7, y1 - 8
-    d.rectangle((fx0, fy0, fx1, fy1), outline=C["l1"])
-    d.rectangle((fx0 + 3, fy0 + 3, fx1 - 3, fy1 - 3), outline=C["l1"])
-    for x in range(fx0 + 1, fx1):
-        if (x * 5) % 17 < 11:
-            d.point((x, fy0 + 1), fill=C["b1"])
-            d.point((x, fy1 - 1), fill=C["b1"])
-    for y in range(fy0 + 1, fy1):
-        if (y * 5) % 13 < 9:
-            d.point((fx0 + 1, y), fill=C["b1"])
-            d.point((fx1 - 1, y), fill=C["b1"])
-    # the broken King's Crown in gilt, cracked through the middle
-    crown = _sprite("""
-....2..........2.........2....
-...2b2........2b2.......2b2...
-....2..........2.........2....
-2...1.........111........1...2
-22.111.......1.111.....111..22
-212111......11.1111...11112122
-21111111...111..11111111111112
-2111111111111....111111111112.
-211r11111r111..0.11r1111r1112.
-21111111111111..0111111111112.
-2111111111111.0...1111111111120
-.22222222222220...22222222222.0
-.................0............
-""".replace("r", "b"), {"2": "b2", "1": "b1", "b": "w2", "0": "l0"})
-    cx, cy = (fx0 + fx1) // 2, 104
-    # tooled ring around the crown, pressed into the leather (dark groove, lit lip)
-    ring = [(0, -20), (6, -19), (11, -17), (15, -14), (18, -10), (20, -5), (20, 0), (20, 5), (18, 10), (15, 14), (11, 17), (6, 19),
-            (0, 20), (-6, 19), (-11, 17), (-15, 14), (-18, 10), (-20, 5), (-20, 0), (-20, -5), (-18, -10), (-15, -14), (-11, -17), (-6, -19)]
-    for i, (dx, dy) in enumerate(ring):
-        nx, ny = ring[(i + 1) % len(ring)]
-        d.line([(cx + dx, cy + dy), (cx + nx, cy + ny)], fill=C["l1"])
-        d.point((cx + dx, cy + dy + 1), fill=C["l3"])
-    img.alpha_composite(crown, (cx - 15, cy - 6))
-    # wear: scuffs where hands held it, a crease across the lower board
-    for (sx, sy, ln) in [(30, 150, 7), (34, 152, 3), (96, 20, 5), (100, 156, 9), (60, 70, 2), (88, 132, 3)]:
-        d.line([(sx, sy), (sx + ln, sy)], fill=C["l3"])
-    for x in range(24, 112):
-        y = 68 + (x // 14) % 2
-        if x % 9 not in (0, 1):
-            d.point((x, y), fill=C["l1"])
-    _brass(img, x1 - 6, y0, flip_x=True)
-    _brass(img, x1 - 6, y1 - 6, flip_x=True, flip_y=True)
-    return img
 
 
 def build(out: Path):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     book().save(out / "book.png")
-    cover_closed().save(out / "cover_closed.png")
     tab().save(out / "tab.png")
     _seal().save(out / "seal.png")
     arrow(True).save(out / "arrow_next.png")
     arrow(False).save(out / "arrow_prev.png")
     underline().save(out / "underline.png")
-    stamp_crown().save(out / "stamp_crown.png")
 
 
 if __name__ == "__main__":

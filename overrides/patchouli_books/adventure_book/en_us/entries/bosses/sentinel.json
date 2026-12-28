@@ -2,7 +2,7 @@
 	"name": "Withered Sentinel",
 	"icon": "minecraft:obsidian",
 	"category": "patchouli:nether",
-	"sortnum": 20,
+	"sortnum": 21,
 	"read_by_default": true,
 	"pages": [
 		{

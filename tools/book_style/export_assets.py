@@ -12,7 +12,7 @@ For each book, into its mod's assets (aof_buddies for the Adventure Book, mystic
                                     boxes, and which tab icon belongs to which category
   textures/item/<book>.png          the book item on the vanilla book's slanted silhouette (item_icon.py)
   models/item/<book>.json           its item model (the Adventure Book's book.json points Patchouli at it)
-The Field Guide also gets the shared fonts (Apollo's hand for headings, Literata for reading) in its own namespace,
+The Field Guide also gets the shared fonts (the book hand for headings, Literata for reading) in its own namespace,
 so Mystical Bees still works on its own. aof_buddies already has them (tools/creature_book/export_assets.py).
 """
 from __future__ import annotations

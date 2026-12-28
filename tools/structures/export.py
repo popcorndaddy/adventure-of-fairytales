@@ -13,23 +13,7 @@ STAIRS = {'roof', 'roof2', 'roof_mg', 'roof_ch'}
 LEAF = {'leaf_oak', 'leaf_jg', 'leaf_az', 'leaf_fl', 'cherry_leaf'}
 OVERRIDE = {'copper': 'minecraft:waxed_cut_copper'}
 
-def lore_book(title, pages):
-    return {'id': 'minecraft:written_book', 'Count': Byte(1),
-            'tag': {'title': title, 'author': 'Apollo Thorne', 'resolved': Byte(1), 'generation': 0,
-                    'pages': [json.dumps({'text': p}) for p in pages]}}
 
-BOOKS = {
-    'hollow': lore_book('The Feywood', [
-        "The Leafy folk say this tree was a seed when the King was a boy. They planted it on the night the Crown was first worn, and it has never stopped growing.",
-        "When the Crown broke, the forest went quiet. The Leafy folk climbed higher every year, building their homes further from the ground and the things that walk on it.",
-        "If you would see what they see, climb. The old lookout at the very top was built to watch for the King's return. Someone still lights its lanterns."]),
-    'lookout': lore_book('From the Lookout', [
-        "From here you can see three days in every direction. On clear nights the old watchers wrote down every light they saw moving in the dark.",
-        "The last entry is short. 'Fires in the east. Many. They are not torches.' The page after it is torn out."]),
-    'library': lore_book('A Leafy Herbal', [
-        "Glowcap: grows where the old magic pooled. Do not eat. Do not let the children eat. Lights the path home.",
-        "Bark of the great tree: chew for courage. Tastes of rain."]),
-}
 
 def _item(i): return {'id': i, 'Count': Byte(1)}
 def _stand(helm, chest, legs, boots, hand=None):
@@ -176,9 +160,7 @@ def export(g, meta, path, origin_y_crop=0, prefix='feywood', ground=8, books=Non
             t = chests.get((x, y, z), 'house'); nbt = {'LootTable': f'aof_buddies:chests/{prefix}/{t}', 'id': 'minecraft:chest'}
         elif n == 'barrel': p = {'facing': 'up', 'open': False}
         elif n == 'lectern':
-            book = books[min(lect_i, len(books) - 1)]; lect_i += 1
-            p = {'facing': 'south', 'has_book': True, 'powered': False}
-            nbt = {'id': 'minecraft:lectern', 'Book': BOOKS[book], 'Page': 0}
+            p = {'facing': 'south', 'has_book': False, 'powered': False}   # the old story's books were removed (owner, 27 Dec)
         elif n == 'campfire': p = {'lit': True, 'facing': 'north', 'signal_fire': False, 'waterlogged': False}
         elif n == 'candle': p = {'candles': 3, 'lit': True, 'waterlogged': False}
         elif n == 'crop': p = {'age': 7}

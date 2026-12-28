@@ -9,7 +9,7 @@
 
 [Reforging]
 	#A list of equipment that cannot be reforged.
-	Blacklist = ["kubejs:kings_crown"]
+	Blacklist = []
 	#If true, items have a chance to be automatically reforged when they enter the player's inventory.
 	AutoReforge = true
 	#The chance an item has of being automatically reforged.

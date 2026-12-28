@@ -2,7 +2,7 @@
 	"name": "Soulslike Weaponry",
 	"icon": "minecraft:netherite_sword",
 	"category": "patchouli:legends",
-	"sortnum": 26,
+	"sortnum": 29,
 	"read_by_default": true,
 	"pages": [
 		{

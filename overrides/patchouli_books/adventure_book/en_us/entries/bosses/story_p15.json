@@ -1,8 +1,8 @@
 {
 	"name": "The Wither",
-	"icon": "kubejs:crown_crest",
-	"category": "patchouli:end",
-	"sortnum": 17,
+	"icon": "minecraft:nether_star",
+	"category": "patchouli:nether",
+	"sortnum": 20,
 	"read_by_default": true,
 	"pages": [
 		{
@@ -14,17 +14,6 @@
 		{
 			"type": "patchouli:text",
 			"text": "$(l)Where$(): you build it. Put four soul sand or soul soil in a T shape and three wither skeleton skulls on top.$(br2)$(l)The fight$(): it explodes when it is made and breaks blocks, so build it far from your base."
-		},
-		{
-			"type": "patchouli:text",
-			"text": "$(l)Reward$(): everyone who fought it gets their own Crest of the Crown, one of the four pieces of the King's Crown."
-		},
-		{
-			"type": "patchouli:spotlight",
-			"item": "kubejs:crown_crest",
-			"text": "",
-			"link_recipe": true,
-			"anchor": "crown_crest"
 		}
 	]
 }

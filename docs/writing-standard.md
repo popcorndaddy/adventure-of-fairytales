@@ -17,8 +17,8 @@ riddles, flowery prose or broken, clipped sentences.
    "crafting grid", "slot", "ticks/seconds", "blocks away".
 4. **Concise, not dumbed down.** Don't repeat yourself; leave some discoveries to the player, but never hide how a
    mechanic works behind flavour.
-5. **Flavour goes in its own place.** Story is welcome in *story* text: Apollo Thorne's letters, the Chronicle of
-   Elderwyn, journals found in the world, the lore books. Even there it must read like a real person wrote it (natural,
+5. **Flavour goes in its own place.** Story is welcome in *story* text: letters, journals found in the world, lore
+   books (the new story's, `docs/story/`). Even there it must read like a real person wrote it (natural,
    emotional, handwritten feel), not AI-sounding and not pseudo-archaic. A guide page may open with one short line of
    flavour, then it explains plainly.
 6. **Natural, not AI-sounding.** No stacked adjectives, no "embark on a journey", no "a testament to", no em-dash chains.
