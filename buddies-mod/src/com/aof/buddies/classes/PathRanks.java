@@ -62,7 +62,14 @@ public final class PathRanks {
         sync(p);
     }
 
+    /** Hidden advancements the questbook watches (data/aof_buddies/advancements/path/*.json, no toasts or tabs). */
+    public static void award(ServerPlayer p, String id) {
+        var adv = p.server.getAdvancements().getAdvancement(new net.minecraft.resources.ResourceLocation("aof_buddies", "path/" + id));
+        if (adv != null) p.getAdvancements().award(adv, "done");
+    }
+
     static void rankUp(ServerPlayer p, PlayerClass c, int r) {
+        for (int i = 2; i <= r; i++) award(p, "rank_" + i);
         String what = switch (r) {
             case 2 -> "Unlocked " + c.ability2 + " (sneak + Path Ability)";
             case 3 -> c.ability + " is stronger";

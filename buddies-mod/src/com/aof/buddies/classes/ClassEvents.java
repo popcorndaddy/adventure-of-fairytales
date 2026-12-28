@@ -71,6 +71,8 @@ public class ClassEvents {
         p.getPersistentData().remove(ClassAbilities.READY);      // a new path starts with its abilities ready
         p.getPersistentData().remove(ClassAbilities.READY2);
         int r = PathRanks.rank(p);
+        PathRanks.award(p, "chosen");
+        for (int i = 2; i <= r; i++) PathRanks.award(p, "rank_" + i);
         p.displayClientMessage(Component.literal(c.title + " Rank " + PathRanks.NUMERAL[r - 1] + ". ").withStyle(Style.EMPTY.withColor(c.color))
                 .append(Component.literal(r >= 2 ? "Sneak and press the key for " + c.ability2 + "." : c.deeds).withStyle(ChatFormatting.GRAY)), false);
         PathRanks.sync(p);

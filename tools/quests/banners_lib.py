@@ -4,11 +4,15 @@ the chapter, standing on a crimson ribbon that carries the title in embossed gol
 Letters come from Monocraft's pixel glyphs (SIL OFL 1.1, Idrees Hassan), trimmed so they space like a title, doubled
 and shaded here. Everything else is drawn by hand, pixel by pixel.
 
-Usage: python3 banners.py <monocraft characters.json> <out dir> [preview.png]"""
+Used by build.py (ribbon_banner, label); run alone for a preview:
+    python3 banners_lib.py <monocraft characters.json> <out dir> [preview.png]"""
 import sys, os, json, random
 from PIL import Image
 
-GLYPHS = {c['character']: c['pixels'] for c in json.load(open(sys.argv[1])) if len(c.get('character', '')) == 1 and 'pixels' in c}
+GLYPHS = {}
+def load_font(path):
+    if not GLYPHS:
+        GLYPHS.update({c['character']: c['pixels'] for c in json.load(open(path)) if len(c.get('character', '')) == 1 and 'pixels' in c})
 
 def glyph(ch):
     rows = GLYPHS[ch]
@@ -251,6 +255,45 @@ def sky(p, base, cols):
             if a > (BAYER[y % 4][x % 4] + 0.5) / 16: p.put(x, y, col)
 CHAPTERS = [('first_days', 'CHAPTER I', 'FIRST DAYS')]
 
+COLOURS = {
+    'gold': (230, 184, 92), 'amber': (220, 140, 76), 'green': (140, 200, 102), 'steel': (158, 184, 220), 'teal': (108, 194, 198),
+    'violet': (174, 136, 234), 'crimson': (214, 92, 92), 'rose': (226, 132, 170), 'sky': (120, 170, 236), 'stone': (170, 168, 160),
+}
+
+def label(text, colour):
+    """A section label: letter-spaced capitals in the section's colour, lit on top, with a dark outline."""
+    col = COLOURS[colour]
+    lite = tuple(min(255, round(v * 0.55 + 255 * 0.45)) for v in col)
+    gs = [glyph(ch) for ch in text]
+    width = sum(len(g[0]) + 2 for g in gs) - 2
+    p = Px(width + 4, 11)
+    x = 2; mask = set()
+    for g in gs:
+        for j, row in enumerate(g):
+            for i, v in enumerate(row):
+                if v: mask.add((x + i, 2 + j))
+        x += len(g[0]) + 2
+    for (mx, my) in mask:
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1)):
+            q = (mx + dx, my + dy)
+            if q not in mask: p.put(*q, (16, 14, 24))
+    for (mx, my) in mask: p.put(mx, my, lite if my < 5 else col)
+    return p.im
+
+def ribbon_banner(kicker, name):
+    """The chapter banner: a small dark plate with the chapter number over the crimson ribbon with the title."""
+    title_w = sum(len(glyph(ch)[0]) * 2 + 2 for ch in name)
+    W = max(200, title_w + 120); H = 50
+    p = Px(W, H)
+    base = 4
+    plate_w = sum(len(glyph(ch)[0]) + 1 for ch in kicker) + 12
+    p.rect(W // 2 - plate_w // 2, base + 1, W // 2 + plate_w // 2, base + 10, INK)
+    for x in range(W // 2 - plate_w // 2, W // 2 + plate_w // 2 + 1): p.put(x, base + 10, GOLD[0])
+    small(p, kicker, W // 2, base + 2, GOLD[3])
+    ribbon(p, 30, W - 31, base + 12, 30)
+    title(p, name, W // 2, base + 17, 2)
+    return p.im
+
 def banner(key, kicker, name):
     W, H = 320, 104 if SCENES_ON else 50
     p = Px(W, H)
@@ -268,6 +311,7 @@ def banner(key, kicker, name):
     return p.im
 
 if __name__ == '__main__':
+    load_font(sys.argv[1])
     out = sys.argv[2]; os.makedirs(out, exist_ok=True)
     ims = []
     for key, k, n in CHAPTERS:

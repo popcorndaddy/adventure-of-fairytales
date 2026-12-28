@@ -95,6 +95,7 @@ public class ClassAbilities {
         };
         if (!done) return;                       // nothing to aim at, no room: no cooldown spent
         p.getPersistentData().putLong(key, now + cooldown(c, rank, second) * 20L);
+        PathRanks.award(p, second ? "second" : "ability");
         p.getPersistentData().putBoolean(second ? TOLD2 : TOLD, false);
         bar(p, Component.literal(name + "!"), c.color);
     }
