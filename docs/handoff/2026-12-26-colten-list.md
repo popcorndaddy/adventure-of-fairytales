@@ -277,4 +277,4 @@ a slide-in rank-up tab and a badge on the inventory tab.
   `item_layers` model, full-bright, with the inventory keeping the approved flat icon (`forge:separate_transforms`).
   Removed: `RiftBladeRenderer`, the void and inner models, `rift_blade_void.png`, `galaxy_preview.py`.
 - **Rift back face** was see-through: the starfield is now drawn on both faces.
-- NOT TESTED IN GAME yet. The empty hand also looked black in his screenshots; check again after this build.
+- NOT TESTED IN GAME yet. (The dark hand in his screenshots is his own skin, not a bug.)
