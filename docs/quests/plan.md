@@ -11,15 +11,20 @@ Status: IN PROGRESS (Main). Approved in chat with Colten.
 - Text plain and clear, laid out like the big packs' questbooks (docs/writing-standard.md).
 - Story quests (the crown, the bosses on the way to the End) wait for the new Adventure Book story.
 
-## Structure: 20 chapters
-The Journey (main path): I First Days, II Iron and Industry, III Into the Nether, IV Legends of the Deep, V The End.
-Each ends in a milestone that opens the next chapter and that stage's mod chapters.
-- After I: Hearth and Harvest; Home and Storage; Villages and the Wild
-- After II: Gears and Machines; Forge and Steel; Bees and the Mystic Harvest; Far Horizons
-- After III: The Arcane; Relics and Artifacts
-- After IV: Other Realms; The Depths; Dragons; Bestiary
-- After V: The End and Beyond
-- The Fairytale Crown (story, later)
+## Structure: four big chapters (owner, 27 Dec, replaces the 20-chapter plan)
+"Condensing a bunch of chapters to make a few really big ones is ideal", linear and in the order a player plays,
+"without any real hard locks", at most 400 quests in all (300 is plenty; a few in-between quests are fine).
+- I First Days (start to the Nether portal; 72), II Into the Nether (Nether, magic, brass Create, the late Storage and
+  Industry chapters; 60), III Legends of the Deep (realms, caves, sea, bosses, dragons; 69), IV The End and Beyond
+  (the twelve boss eyes, the Gatekeeper, the End; 25).
+- Each chapter: the main path straight up the middle from a gear hub to a gold goal hexagon; each mod's row starts
+  beside the main-path quest where a player is ready for it. No quest needs another chapter. Rows of things that can be
+  done in any order (bosses, eyes, biomes) only need the main-path quest (`row(..., free=True)`).
+- Kept as they are until rebuilt: 42 The Mystic Harvest and 44 Storm and Pollen (wait for Mystical Bees to be done),
+  35 The Fairytale Crown (waits for the new story). Total now 306.
+- Build into the pack: `bash tools/quests/build_pack.sh ...` (writes the chapters, the groups, the chapter images and
+  the KubeJS item check, and removes old chapter files). Previews: `tools/quests/preview.py`; the owner no longer
+  wants previews of chapters that follow this outline.
 
 ## Looks (mock: tools/quests/chapter_mock.py)
 - Straight chains get straight lines; lines only bend or fan where a quest really forks (owner, 27 Dec).

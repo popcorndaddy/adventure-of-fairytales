@@ -200,7 +200,7 @@ ch.row('netherite', 'netherite', (-2.2, -9.6), step=L, entries=[
     ('an_diamond', 'Netherite and Diamond', 'advancednetherite:netherite_diamond_ingot', [item('advancednetherite:netherite_diamond_ingot')],
      [crate('epic'), xp(120)],
      ['Diamond netherite is the strongest of them, and its tools mine fastest.']),
-])
+], free=True)
 ch.row('storage', 'netherite', (2.2, -9.6), step=R, entries=[
     ('gold_pack', 'A Gold Backpack', 'sophisticatedbackpacks:gold_backpack', [item('sophisticatedbackpacks:gold_backpack')], [xp(40)],
      ['Gold and better backpacks hold more and take more upgrades.']),

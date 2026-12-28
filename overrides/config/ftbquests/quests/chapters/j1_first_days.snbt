@@ -1,0 +1,2453 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "j1_first_days"
+	group: "5CA42CEE80008DA5"
+	icon: "minecraft:iron_pickaxe"
+	id: "7FCE6580856B31E3"
+	images: [
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 31.099999999999998d
+			hover: [ ]
+			image: "aof:textures/quests/glow.png"
+			order: -2
+			rotation: 0.0d
+			width: 36.0d
+			x: -1.8000000000000007d
+			y: -4.85d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 1.9396551724137931d
+			hover: [ ]
+			image: "aof:textures/quests/j1_first_days/banner.png"
+			order: 1
+			rotation: 0.0d
+			width: 9.0d
+			x: 0.0d
+			y: -19.369827586206895d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j1_first_days/label_path.png"
+			order: 1
+			rotation: 0.0d
+			width: 3.1500000000000004d
+			x: -2.9d
+			y: 2.6d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j1_first_days/label_home.png"
+			order: 1
+			rotation: 0.0d
+			width: 1.5d
+			x: -4.0d
+			y: -1.05d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j1_first_days/label_food.png"
+			order: 1
+			rotation: 0.0d
+			width: 2.45d
+			x: 5.800000000000001d
+			y: -1.05d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j1_first_days/label_letters.png"
+			order: 1
+			rotation: 0.0d
+			width: 6.2d
+			x: -4.0d
+			y: -5.25d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j1_first_days/label_farm.png"
+			order: 1
+			rotation: 0.0d
+			width: 2.45d
+			x: 4.0d
+			y: -5.25d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j1_first_days/label_workshop.png"
+			order: 1
+			rotation: 0.0d
+			width: 4.2d
+			x: -7.6d
+			y: -8.05d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j1_first_days/label_forge.png"
+			order: 1
+			rotation: 0.0d
+			width: 3.1500000000000004d
+			x: 6.699999999999999d
+			y: -8.05d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j1_first_days/label_create.png"
+			order: 1
+			rotation: 0.0d
+			width: 2.2d
+			x: -8.5d
+			y: -10.450000000000001d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j1_first_days/label_arms.png"
+			order: 1
+			rotation: 0.0d
+			width: 5.15d
+			x: 4.9d
+			y: -10.450000000000001d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j1_first_days/label_steam.png"
+			order: 1
+			rotation: 0.0d
+			width: 5.15d
+			x: -7.6d
+			y: -12.850000000000001d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j1_first_days/label_bees.png"
+			order: 1
+			rotation: 0.0d
+			width: 1.5d
+			x: 4.0d
+			y: -12.850000000000001d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j1_first_days/label_travel.png"
+			order: 1
+			rotation: 0.0d
+			width: 2.2d
+			x: -4.0d
+			y: -15.65d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j1_first_days/label_packs.png"
+			order: 1
+			rotation: 0.0d
+			width: 6.9d
+			x: 4.9d
+			y: -15.65d
+		}
+	]
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["This questbook follows the pack from your first night to the End.", "", "The main path runs up the middle of each chapter. The rows on each side are the mods you can start on at that point. Nothing is locked: if you get somewhere early, the quests there still count.", "", "Quests give reward crates, useful items and progress for your path. Tick this quest to begin."]
+			icon: "minecraft:writable_book"
+			id: "210E35D71C7C3F27"
+			rewards: [
+				{
+					id: "2CD35B75BB4BBD87"
+					item: "aof_buddies:common_reward_crate"
+					type: "item"
+				}
+			]
+			shape: "aof_gold_gear"
+			size: 2.0d
+			subtitle: "Start here"
+			tasks: [
+				{
+					id: "698A95135F129BD9"
+					type: "checkmark"
+				}
+			]
+			title: "Welcome to Fairytale"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["210E35D71C7C3F27"]
+			description: ["Most recipes need the full 3x3 grid of a crafting table."]
+			icon: "minecraft:crafting_table"
+			id: "11F23A3DFC2A5FF5"
+			rewards: [
+				{
+					count: 8
+					id: "65F8F28D199F1CE5"
+					item: "minecraft:oak_log"
+					type: "item"
+				}
+				{
+					id: "4D971603EE342197"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "4DB13181BE4B4B56"
+					item: "minecraft:crafting_table"
+					type: "item"
+				}
+			]
+			title: "A Crafting Table"
+			x: 0.0d
+			y: -1.4d
+		}
+		{
+			dependencies: ["11F23A3DFC2A5FF5"]
+			description: ["A wooden pickaxe mines stone. Get a stack of cobblestone for better tools and a furnace."]
+			icon: "minecraft:wooden_pickaxe"
+			id: "54ED60469B1D4273"
+			rewards: [
+				{
+					id: "11B653D25A6FBF44"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "2529DAE6BB4AA914"
+					item: "minecraft:wooden_pickaxe"
+					type: "item"
+				}
+			]
+			title: "Wooden Pickaxe"
+			x: 0.0d
+			y: -2.8d
+		}
+		{
+			dependencies: ["54ED60469B1D4273"]
+			description: ["A stone pickaxe can mine iron ore. Iron shows up in any cave and in stone near the surface."]
+			icon: "minecraft:stone_pickaxe"
+			id: "184C904B1B7C3720"
+			rewards: [
+				{
+					count: 8
+					id: "461CBB5AE6C4ED8B"
+					item: "minecraft:coal"
+					type: "item"
+				}
+				{
+					id: "419F94A8E22789B6"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "6347B2F7DF5B97A6"
+					item: "minecraft:stone_pickaxe"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "174C5467CCBB5861"
+					item: "minecraft:stone_axe"
+					type: "item"
+				}
+			]
+			title: "Stone Tools"
+			x: 0.0d
+			y: -4.2d
+		}
+		{
+			dependencies: ["184C904B1B7C3720"]
+			description: ["A furnace smelts raw ore into ingots and cooks food. Coal or charcoal keeps it burning."]
+			icon: "minecraft:furnace"
+			id: "2AB3DFE4A94B374C"
+			rewards: [
+				{
+					count: 16
+					id: "2C340ACE98AF1C56"
+					item: "minecraft:coal"
+					type: "item"
+				}
+				{
+					id: "1F3DB67E3ECECF61"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "647C1BBF70CCF1FE"
+					item: "minecraft:furnace"
+					type: "item"
+				}
+			]
+			title: "A Furnace"
+			x: 0.0d
+			y: -5.6d
+		}
+		{
+			dependencies: ["2AB3DFE4A94B374C"]
+			description: ["Iron makes better tools, armour, buckets and nearly every machine in the pack.", "", "With iron in hand, the workshop and the forge on either side are open to you."]
+			icon: "minecraft:iron_ingot"
+			id: "3FB01AB082159364"
+			rewards: [
+				{
+					id: "4F1DB8DB94483847"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+				{
+					command: "/class progress {p} 60"
+					elevate_perms: true
+					id: "6B859F9236929555"
+					silent: true
+					type: "command"
+				}
+				{
+					id: "482F35F21E7AA8A5"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_gold_hexagon"
+			size: 1.6d
+			subtitle: "Milestone"
+			tasks: [
+				{
+					consume_items: false
+					count: 16L
+					id: "2B657C18452584C9"
+					item: "minecraft:iron_ingot"
+					type: "item"
+				}
+			]
+			title: "The Iron Age"
+			x: 0.0d
+			y: -7.0d
+		}
+		{
+			dependencies: ["3FB01AB082159364"]
+			description: ["An iron pickaxe mines diamonds, gold, redstone and emeralds. Iron armour and a shield will keep you alive in the deeper caves."]
+			icon: "minecraft:iron_chestplate"
+			id: "305E4B5292A89288"
+			rewards: [
+				{
+					count: 32
+					id: "2EA41EF39461ECF6"
+					item: "minecraft:torch"
+					type: "item"
+				}
+				{
+					id: "520FD5B4CE87DC1D"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "2D5DD0FCA1DD8E5A"
+					item: "minecraft:iron_pickaxe"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "2656D8BF4D9F3FEC"
+					item: "minecraft:iron_chestplate"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5AD3FAB3CA3336C7"
+					item: "minecraft:shield"
+					type: "item"
+				}
+			]
+			title: "Iron Tools and Armour"
+			x: 0.0d
+			y: -9.4d
+		}
+		{
+			dependencies: ["305E4B5292A89288"]
+			description: ["Diamonds are most common near the bottom of the world. Look around lava lakes and in deepslate caves."]
+			icon: "minecraft:diamond"
+			id: "23F0D37F56735A82"
+			rewards: [
+				{
+					id: "287E1680A831CEC9"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 5L
+					id: "46254544B2D91048"
+					item: "minecraft:diamond"
+					type: "item"
+				}
+			]
+			title: "Diamonds"
+			x: 0.0d
+			y: -11.8d
+		}
+		{
+			dependencies: ["23F0D37F56735A82"]
+			description: ["Only a diamond pickaxe or better can mine obsidian."]
+			icon: "minecraft:diamond_pickaxe"
+			id: "3150BC973B152EE7"
+			rewards: [
+				{
+					id: "22189E87FA6C49B3"
+					item: "minecraft:water_bucket"
+					type: "item"
+				}
+				{
+					id: "778D7B4C60C37DF6"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "147153AC5F6AA8D7"
+					item: "minecraft:diamond_pickaxe"
+					type: "item"
+				}
+			]
+			title: "Diamond Pickaxe"
+			x: 0.0d
+			y: -13.2d
+		}
+		{
+			dependencies: ["3150BC973B152EE7"]
+			description: ["An enchanting table with 15 bookshelves around it, one block away, gives the strongest enchantments. Enchanting costs lapis lazuli and experience levels."]
+			icon: "minecraft:enchanting_table"
+			id: "6937441E32A9AFF9"
+			rewards: [
+				{
+					count: 16
+					id: "4B96B06BFE5CB911"
+					item: "minecraft:lapis_lazuli"
+					type: "item"
+				}
+				{
+					id: "3BC17B961DE75DF2"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "79EFA56DD416E21D"
+					item: "minecraft:enchanting_table"
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 15L
+					id: "26C7CE07CAD167AA"
+					item: "minecraft:bookshelf"
+					type: "item"
+				}
+			]
+			title: "Enchanting"
+			x: 0.0d
+			y: -14.6d
+		}
+		{
+			dependencies: ["6937441E32A9AFF9"]
+			description: ["Ten obsidian make a Nether portal frame, four wide and five tall. Light it with flint and steel.", "", "Water poured over a still lava pool turns it to obsidian.", "", "Chapter II, Into the Nether, starts on the other side."]
+			icon: "minecraft:obsidian"
+			id: "5E0A61F75684262B"
+			rewards: [
+				{
+					id: "47D0EE4E3E06B762"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					command: "/class progress {p} 100"
+					elevate_perms: true
+					id: "34A4FF453FBCA887"
+					silent: true
+					type: "command"
+				}
+				{
+					id: "69805C25D1FE0446"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "aof_gold_hexagon"
+			size: 1.8d
+			subtitle: "Chapter goal"
+			tasks: [
+				{
+					consume_items: false
+					count: 10L
+					id: "4F4FFB6F02B1B656"
+					item: "minecraft:obsidian"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "55305BC636B8BB04"
+					item: "minecraft:flint_and_steel"
+					type: "item"
+				}
+			]
+			title: "A Gate of Fire"
+			x: 0.0d
+			y: -16.4d
+		}
+		{
+			dependencies: ["210E35D71C7C3F27"]
+			description: ["Pick one of seven paths. Each one makes you better at some things and worse at others, and gives you two abilities.", "", "Type /class to open the path screen if it has closed."]
+			icon: "aof_buddies:emblem_knight"
+			id: "557E5E9650A5AA9E"
+			rewards: [
+				{
+					id: "244A6145B96095B7"
+					item: "aof_buddies:common_reward_crate"
+					type: "item"
+				}
+			]
+			shape: "aof_violet_hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					advancement: "aof_buddies:path/chosen"
+					criterion: ""
+					id: "2291B6293E0F5C10"
+					type: "advancement"
+				}
+			]
+			title: "Choose Your Path"
+			x: 0.0d
+			y: 2.6d
+		}
+		{
+			dependencies: ["557E5E9650A5AA9E"]
+			description: ["Press Y to use your path's signature ability. When it is ready again you will hear a chime."]
+			icon: "aof_buddies:emblem_ranger"
+			id: "6BBAB107A4F69108"
+			rewards: [
+				{
+					command: "/class progress {p} 40"
+					elevate_perms: true
+					id: "620A93E4E4135E25"
+					silent: true
+					type: "command"
+				}
+				{
+					id: "53DF3E4F35512260"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					advancement: "aof_buddies:path/ability"
+					criterion: ""
+					id: "1CC222F629E32934"
+					type: "advancement"
+				}
+			]
+			title: "Signature Ability"
+			x: -1.6d
+			y: 3.9d
+		}
+		{
+			dependencies: ["557E5E9650A5AA9E"]
+			description: ["Your path earns rank as you do its work. Rank II unlocks your second ability.", "", "Press Alt+V or use the tab on your inventory to see your rank."]
+			icon: "aof_buddies:emblem_mage"
+			id: "1290F23057E911B0"
+			rewards: [
+				{
+					id: "2CBFC0F1CD0406CD"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					advancement: "aof_buddies:path/rank_2"
+					criterion: ""
+					id: "4F48F41FB3553C00"
+					type: "advancement"
+				}
+			]
+			title: "Rank II"
+			x: 1.6d
+			y: 3.9d
+		}
+		{
+			dependencies: ["1290F23057E911B0"]
+			description: ["Sneak and press Y to use your second ability. The path screen (Alt+V) lists what it does."]
+			icon: "aof_buddies:emblem_rogue"
+			id: "1240426F55AFE498"
+			rewards: [
+				{
+					command: "/class progress {p} 60"
+					elevate_perms: true
+					id: "2A01A604544BA5D1"
+					silent: true
+					type: "command"
+				}
+				{
+					id: "1A4A45DC642698E9"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					advancement: "aof_buddies:path/second"
+					criterion: ""
+					id: "2F917D97DE305628"
+					type: "advancement"
+				}
+			]
+			title: "Second Ability"
+			x: 1.6d
+			y: 5.3d
+		}
+		{
+			dependencies: ["1240426F55AFE498"]
+			description: ["At Rank III your signature ability becomes stronger."]
+			icon: "aof_buddies:emblem_farmer"
+			id: "26F0D54B61CB6D6C"
+			rewards: [
+				{
+					id: "493835F30E94629A"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					advancement: "aof_buddies:path/rank_3"
+					criterion: ""
+					id: "3F22A438D7C75EB2"
+					type: "advancement"
+				}
+			]
+			title: "Rank III"
+			x: 1.6d
+			y: 6.7d
+		}
+		{
+			dependencies: ["210E35D71C7C3F27"]
+			description: ["A backpack carries a chest's worth of items. Later it takes upgrades, from more room to picking things up for you."]
+			icon: "sophisticatedbackpacks:backpack"
+			id: "25C3F2C6537C8722"
+			rewards: [
+				{
+					count: 8
+					id: "6D84822464C79FA6"
+					item: "minecraft:leather"
+					type: "item"
+				}
+				{
+					id: "10AF42A639DD22C2"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "18DB1018E6127288"
+					item: "sophisticatedbackpacks:backpack"
+					type: "item"
+				}
+			]
+			title: "A Backpack"
+			x: -2.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["25C3F2C6537C8722"]
+			description: ["Sophisticated Storage chests and barrels can be upgraded in place to hold more, without emptying them."]
+			icon: "sophisticatedstorage:chest"
+			id: "47F6B2B41A92EF76"
+			rewards: [
+				{
+					count: 2
+					id: "160146F28F1D37BA"
+					item: "minecraft:chest"
+					type: "item"
+				}
+				{
+					id: "34B0067956C16472"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "305F865C76FFC0BC"
+					item: "sophisticatedstorage:chest"
+					type: "item"
+				}
+			]
+			title: "Sophisticated Chests"
+			x: -4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["47F6B2B41A92EF76"]
+			description: ["Leafy Travelers live in small groups in the wild and can be tamed with berries.", "", "Use the staff to tell a tamed one to follow you, stay put, or sort its backpack into nearby chests by item type."]
+			icon: "aof_buddies:traveler_staff"
+			id: "6F3EC7FADC9BCD53"
+			rewards: [
+				{
+					count: 16
+					id: "1ADC2F492389F946"
+					item: "minecraft:sweet_berries"
+					type: "item"
+				}
+				{
+					id: "1D16BD86ADDFB5BA"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "1115A46A44024B29"
+					item: "aof_buddies:traveler_staff"
+					type: "item"
+				}
+			]
+			title: "A Leafy Traveler"
+			x: -5.800000000000001d
+			y: 0.0d
+		}
+		{
+			dependencies: ["210E35D71C7C3F27"]
+			description: ["A knife cuts food on a cutting board and gets extra drops from grass and animals."]
+			icon: "farmersdelight:flint_knife"
+			id: "538FC78FBE835A20"
+			rewards: [
+				{
+					id: "59ED35A3B70337D4"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "1529D78E6BF35E25"
+					item: "farmersdelight:flint_knife"
+					type: "item"
+				}
+			]
+			title: "Flint Knife"
+			x: 2.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["538FC78FBE835A20"]
+			description: ["Place food on a cutting board and use a knife on it to cut it into ingredients."]
+			icon: "farmersdelight:cutting_board"
+			id: "1C0146D42BB62B6E"
+			rewards: [
+				{
+					id: "1F2BB3238EFEE891"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "5041487804C4B6D9"
+					item: "farmersdelight:cutting_board"
+					type: "item"
+				}
+			]
+			title: "Cutting Board"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1C0146D42BB62B6E"]
+			description: ["A cooking pot over a heat source makes soups, stews and meals that feed far better than raw food."]
+			icon: "farmersdelight:cooking_pot"
+			id: "2863305F5AF4F515"
+			rewards: [
+				{
+					count: 8
+					id: "2D06DFB945094236"
+					item: "minecraft:bowl"
+					type: "item"
+				}
+				{
+					id: "264D592B2881E58C"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "286F008A287D47BD"
+					item: "farmersdelight:cooking_pot"
+					type: "item"
+				}
+			]
+			title: "Cooking Pot"
+			x: 5.800000000000001d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2863305F5AF4F515"]
+			description: ["A stove heats a pot or skillet on top and cooks up to six items placed on it."]
+			icon: "farmersdelight:stove"
+			id: "6616DC3E4FFE1145"
+			rewards: [
+				{
+					id: "6E33F338BF768BFC"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "3E9D38F16BBDB051"
+					item: "farmersdelight:stove"
+					type: "item"
+				}
+			]
+			title: "A Stove"
+			x: 7.6000000000000005d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6616DC3E4FFE1145"]
+			description: ["Meals from the pot give Nourishment or Comfort as well as filling you up. Beef stew is a good one to start with."]
+			icon: "farmersdelight:beef_stew"
+			id: "3E6B4EF797DB39C0"
+			rewards: [
+				{
+					count: 4
+					id: "386AFB4DEFC17B35"
+					item: "farmersdelight:rich_soil"
+					type: "item"
+				}
+				{
+					id: "5CD00B17F76BC3DF"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "2778EFAFBAE8C478"
+					item: "farmersdelight:beef_stew"
+					type: "item"
+				}
+			]
+			title: "A Hearty Meal"
+			x: 9.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["184C904B1B7C3720"]
+			description: ["Villagers in the realm post their own jobs. The quest book lists the ones you have taken and what they pay."]
+			icon: "realmrpg_quests:quest_book"
+			id: "104B1EF6BA9E684D"
+			rewards: [
+				{
+					id: "1D8666E72C486E78"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "aof_rose_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "54C28A311933FFED"
+					item: "realmrpg_quests:quest_book"
+					type: "item"
+				}
+			]
+			title: "The Realm Quest Book"
+			x: -2.2d
+			y: -4.2d
+		}
+		{
+			dependencies: ["184C904B1B7C3720"]
+			description: ["Blow the horn to call Bramble, the bunny courier. He brings your letters and turns in finished Realm quests for you."]
+			icon: "aof_buddies:courier_horn"
+			id: "24DD528C27CF8491"
+			rewards: [
+				{
+					id: "6C196171A56B83C9"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_rose_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "1A45FF9669316F95"
+					item: "aof_buddies:courier_horn"
+					type: "item"
+				}
+			]
+			title: "Courier's Horn"
+			x: -4.0d
+			y: -4.2d
+		}
+		{
+			dependencies: ["184C904B1B7C3720"]
+			description: ["Bounty boards in villages post jobs that pay in emeralds and loot. Build one at home and the bounties come to you."]
+			icon: "bountiful:bountyboard"
+			id: "2702C81B330F9AF2"
+			rewards: [
+				{
+					count: 4
+					id: "1508A54BCCEF6251"
+					item: "minecraft:emerald"
+					type: "item"
+				}
+				{
+					id: "6BD493CBD092DB8A"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_rose_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "23B28906054BD665"
+					item: "bountiful:bountyboard"
+					type: "item"
+				}
+			]
+			title: "The Bounty Board"
+			x: -5.800000000000001d
+			y: -4.2d
+		}
+		{
+			dependencies: ["184C904B1B7C3720"]
+			description: ["The seasons change as the days go by, and most crops only grow in some of them. The calendar tells you the season and how long it has left. Crops in a greenhouse with glass above them grow in any season."]
+			icon: "sereneseasons:calendar"
+			id: "37E8D70FCFC60302"
+			rewards: [
+				{
+					count: 16
+					id: "464E921A0A3533CB"
+					item: "minecraft:wheat_seeds"
+					type: "item"
+				}
+				{
+					id: "1E8F26CE7902BB8D"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "191CE11D14C106B0"
+					item: "sereneseasons:calendar"
+					type: "item"
+				}
+			]
+			title: "A Calendar"
+			x: 2.2d
+			y: -4.2d
+		}
+		{
+			dependencies: ["37E8D70FCFC60302"]
+			description: ["Organic compost slowly turns into rich soil, faster in light and next to mushrooms or water."]
+			icon: "farmersdelight:organic_compost"
+			id: "1D5A5A0C7062184C"
+			rewards: [
+				{
+					id: "284486A485D5BD7D"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "168B1CE8714A9044"
+					item: "farmersdelight:organic_compost"
+					type: "item"
+				}
+			]
+			title: "Organic Compost"
+			x: 4.0d
+			y: -4.2d
+		}
+		{
+			dependencies: ["1D5A5A0C7062184C"]
+			description: ["Crops on rich soil farmland grow faster, and mushrooms planted on rich soil grow into colonies."]
+			icon: "farmersdelight:rich_soil_farmland"
+			id: "1E5132176A73403D"
+			rewards: [
+				{
+					count: 4
+					id: "1E44E62A4553AF2C"
+					item: "farmersdelight:rice"
+					type: "item"
+				}
+				{
+					id: "161F3DD177955BF6"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "1727BB37322EABF0"
+					item: "farmersdelight:rich_soil"
+					type: "item"
+				}
+			]
+			title: "Rich Soil"
+			x: 5.800000000000001d
+			y: -4.2d
+		}
+		{
+			dependencies: ["3FB01AB082159364"]
+			description: ["Storage and Industry starts at the Artificer's Anvil. Lay an ingot on it and strike with the hammer in time with the coals: good strikes take fewer hits."]
+			icon: "aof_industry:artificers_anvil"
+			id: "2B205F4855318D66"
+			rewards: [
+				{
+					id: "3372C6F59E3679AC"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "754E15E20F52DE98"
+					item: "aof_industry:artificers_anvil"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "4246CC72529DE086"
+					item: "aof_industry:artificers_hammer"
+					type: "item"
+				}
+			]
+			title: "The Artificer's Anvil"
+			x: -2.2d
+			y: -7.0d
+		}
+		{
+			dependencies: ["2B205F4855318D66"]
+			description: ["Iron plates are the base of nearly every machine in the workshop."]
+			icon: "aof_industry:iron_plate"
+			id: "445D52C89AD500E5"
+			rewards: [
+				{
+					count: 4
+					id: "151EEEA6DE99BA22"
+					item: "minecraft:iron_ingot"
+					type: "item"
+				}
+				{
+					id: "11BE89ED1CEEC01A"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "19A9C93347FAD62A"
+					item: "aof_industry:iron_plate"
+					type: "item"
+				}
+			]
+			title: "Your First Plate"
+			x: -4.0d
+			y: -7.0d
+		}
+		{
+			dependencies: ["445D52C89AD500E5"]
+			description: ["Emberstone ore glows in the stone. Hammer raw Emberstone on the anvil for Ember Dust, then craft the dust with coal or charcoal into Ember Charge, a fuel that burns hot."]
+			icon: "aof_industry:ember_charge"
+			id: "6851FDC1999330F6"
+			rewards: [
+				{
+					count: 8
+					id: "44FBC2EBD96E6D46"
+					item: "minecraft:coal"
+					type: "item"
+				}
+				{
+					id: "6BBCA68190505E45"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "13B6B8681CE88ACF"
+					item: "aof_industry:ember_dust"
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 4L
+					id: "7D34248002CEAFF9"
+					item: "aof_industry:ember_charge"
+					type: "item"
+				}
+			]
+			title: "Ember Charge"
+			x: -5.800000000000001d
+			y: -7.0d
+		}
+		{
+			dependencies: ["6851FDC1999330F6"]
+			description: ["The Hearth Smelter smelts faster than a furnace and runs best on Ember Charge."]
+			icon: "aof_industry:hearth_smelter"
+			id: "6098EC9511DDC8B1"
+			rewards: [
+				{
+					id: "63FD6BF5E39CFF72"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "410669A1267B0422"
+					item: "aof_industry:hearth_smelter"
+					type: "item"
+				}
+			]
+			title: "Hearth Smelter"
+			x: -7.6000000000000005d
+			y: -7.0d
+		}
+		{
+			dependencies: ["6098EC9511DDC8B1"]
+			description: ["Put the Hand Crank on top of the press and lay metal on its bed by hand. Each turn of the crank presses it into a plate.", "", "Lay a shape plate on the bed first to press gears or wire instead."]
+			icon: "aof_industry:mechanical_press"
+			id: "37B5F0664E30DD59"
+			rewards: [
+				{
+					id: "776066F567781AE5"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "6D44449D6748C721"
+					item: "aof_industry:mechanical_press"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "4A32C6BE0A4D2089"
+					item: "aof_industry:hand_crank"
+					type: "item"
+				}
+			]
+			title: "The Mechanical Press"
+			x: -9.4d
+			y: -7.0d
+		}
+		{
+			dependencies: ["37B5F0664E30DD59"]
+			description: ["The Alloy Crucible melts metals together. Emberbrass is the workshop's first alloy, and its first gear needs it."]
+			icon: "aof_industry:emberbrass_ingot"
+			id: "3CE63DAE6C614FD6"
+			rewards: [
+				{
+					id: "1D7CF10C06D78805"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "758AFD52024382D7"
+					item: "aof_industry:alloy_crucible"
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 4L
+					id: "4C5BE9EB33589B99"
+					item: "aof_industry:emberbrass_ingot"
+					type: "item"
+				}
+			]
+			title: "Emberbrass"
+			x: -11.2d
+			y: -7.0d
+		}
+		{
+			dependencies: ["3CE63DAE6C614FD6"]
+			description: ["A Water Wheel in flowing water turns your machines through Drive Belts. Pull a belt from the wheel to a machine's back. A belt reaches five blocks; a Belt Post carries it further."]
+			icon: "aof_industry:water_wheel"
+			id: "2862FF9685E69B3E"
+			rewards: [
+				{
+					id: "2C0BBB8FD76AC158"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+				{
+					id: "29F962169D7C1A4F"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "1893429B177A5884"
+					item: "aof_industry:water_wheel"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "7990EAE3221DE37A"
+					item: "aof_industry:drive_belt"
+					type: "item"
+				}
+			]
+			title: "Water Wheel and Belts"
+			x: -13.0d
+			y: -7.0d
+		}
+		{
+			dependencies: ["3FB01AB082159364"]
+			description: ["Tinkers' Construct tools are built from parts. The Part Builder carves tool parts from wood, stone and other materials using patterns."]
+			icon: "tconstruct:part_builder"
+			id: "672E25BCDB421F80"
+			rewards: [
+				{
+					count: 8
+					id: "200BFCB7AF537D09"
+					item: "tconstruct:pattern"
+					type: "item"
+				}
+				{
+					id: "13780CBBBB666267"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "59F320E828418E27"
+					item: "tconstruct:part_builder"
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 4L
+					id: "4185C14A63693406"
+					item: "tconstruct:pattern"
+					type: "item"
+				}
+			]
+			title: "Part Builder"
+			x: 2.2d
+			y: -7.0d
+		}
+		{
+			dependencies: ["672E25BCDB421F80"]
+			description: ["The Tinker Station puts parts together into tools and repairs them."]
+			icon: "tconstruct:tinker_station"
+			id: "714542DC35EF3D34"
+			rewards: [
+				{
+					count: 16
+					id: "6994168CFFC231D9"
+					item: "tconstruct:grout"
+					type: "item"
+				}
+				{
+					id: "3020F23F89AE4A41"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "5104B2417D66FA35"
+					item: "tconstruct:tinker_station"
+					type: "item"
+				}
+			]
+			title: "Tinker Station"
+			x: 4.0d
+			y: -7.0d
+		}
+		{
+			dependencies: ["714542DC35EF3D34"]
+			description: ["Grout smelted in a furnace makes seared bricks, the walls of the smeltery."]
+			icon: "tconstruct:seared_bricks"
+			id: "2B653D081C4F2A3B"
+			rewards: [
+				{
+					count: 16
+					id: "6DF4D4861E323DFB"
+					item: "tconstruct:grout"
+					type: "item"
+				}
+				{
+					id: "326E8B46341ABA61"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 32L
+					id: "5B50DE326FD0D89A"
+					item: "tconstruct:seared_brick"
+					type: "item"
+				}
+			]
+			title: "Seared Bricks"
+			x: 5.800000000000001d
+			y: -7.0d
+		}
+		{
+			dependencies: ["2B653D081C4F2A3B"]
+			description: ["A smeltery melts ores into liquid metal, with more metal per ore than a furnace. Build a ring of seared bricks with a controller and a tank, and fuel it with lava or a heater."]
+			icon: "tconstruct:smeltery_controller"
+			id: "425BD75F114B6385"
+			rewards: [
+				{
+					id: "64C132740F0F4B6F"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "7B1A1CF739D06FC8"
+					item: "tconstruct:smeltery_controller"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "33C7932697ED402C"
+					item: "tconstruct:seared_heater"
+					type: "item"
+				}
+			]
+			title: "The Smeltery"
+			x: 7.6000000000000005d
+			y: -7.0d
+		}
+		{
+			dependencies: ["425BD75F114B6385"]
+			description: ["Pour metal from the smeltery through a faucet onto a casting table for ingots and parts, or into a basin for blocks."]
+			icon: "tconstruct:seared_table"
+			id: "128743ACEEE8BA73"
+			rewards: [
+				{
+					id: "2D3DD23AAB718455"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "3B51EC7A39467EE2"
+					item: "tconstruct:seared_table"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "1E9A1D6437AFD076"
+					item: "tconstruct:seared_basin"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "4C3203105A6CEFF9"
+					item: "tconstruct:seared_faucet"
+					type: "item"
+				}
+			]
+			title: "Casting"
+			x: 9.4d
+			y: -7.0d
+		}
+		{
+			dependencies: ["128743ACEEE8BA73"]
+			description: ["Cast metal tool parts and build a pickaxe. Each material adds its own traits, and the tool levels up as you use it."]
+			icon: "tconstruct:pickaxe"
+			id: "40AA89940510ABBF"
+			rewards: [
+				{
+					id: "48A1C0B6F3C18DDA"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+				{
+					id: "48C43B81AEC1600D"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "15982341AAEF95F1"
+					item: "tconstruct:pickaxe"
+					type: "item"
+				}
+			]
+			title: "A Tinkered Pickaxe"
+			x: 11.2d
+			y: -7.0d
+		}
+		{
+			dependencies: ["305E4B5292A89288"]
+			description: ["Andesite alloy is the base of Create: shafts, cogwheels and most of the early machines are made from it."]
+			icon: "create:andesite_alloy"
+			id: "331CB4B3E8092044"
+			rewards: [
+				{
+					count: 8
+					id: "1B653C4502A6B016"
+					item: "create:shaft"
+					type: "item"
+				}
+				{
+					id: "3E81CC7556AC1254"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_steel_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 8L
+					id: "7878497D53E5AC90"
+					item: "create:andesite_alloy"
+					type: "item"
+				}
+			]
+			title: "Andesite Alloy"
+			x: -2.2d
+			y: -9.4d
+		}
+		{
+			dependencies: ["331CB4B3E8092044"]
+			description: ["Engineer's goggles show how much stress a machine puts on its power source. The wrench turns and picks up Create blocks."]
+			icon: "create:goggles"
+			id: "7AC190987E489D74"
+			rewards: [
+				{
+					id: "71B7909CB5148A8B"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "aof_steel_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "2D8E46F3AC0B6517"
+					item: "create:goggles"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "65577C2F69391C4C"
+					item: "create:wrench"
+					type: "item"
+				}
+			]
+			title: "Goggles and Wrench"
+			x: -4.0d
+			y: -9.4d
+		}
+		{
+			dependencies: ["7AC190987E489D74"]
+			description: ["Machines in Create run on rotation. A water wheel in flowing water is the easiest source; shafts and cogwheels carry the rotation to your machines."]
+			icon: "create:water_wheel"
+			id: "30593F58581713ED"
+			rewards: [
+				{
+					count: 4
+					id: "28BB88F7EC155345"
+					item: "create:cogwheel"
+					type: "item"
+				}
+				{
+					id: "766E66CF21E60648"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_steel_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "2E234075964120A9"
+					item: "create:water_wheel"
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 4L
+					id: "34B7ED3FF220C430"
+					item: "create:cogwheel"
+					type: "item"
+				}
+			]
+			title: "Rotational Power"
+			x: -5.800000000000001d
+			y: -9.4d
+		}
+		{
+			dependencies: ["30593F58581713ED"]
+			description: ["The millstone grinds ores into crushed ore, which smelts into more than one ingot."]
+			icon: "create:millstone"
+			id: "5B1270194ED47EAD"
+			rewards: [
+				{
+					id: "595B97B959B04A95"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_steel_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "3CF4E5B4B059BCAA"
+					item: "create:millstone"
+					type: "item"
+				}
+			]
+			title: "The Millstone"
+			x: -7.6000000000000005d
+			y: -9.4d
+		}
+		{
+			dependencies: ["5B1270194ED47EAD"]
+			description: ["The mechanical press flattens ingots into sheets on a depot or belt below it."]
+			icon: "create:mechanical_press"
+			id: "5293AB8B7B01C20B"
+			rewards: [
+				{
+					id: "443ED58AC92F0082"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_steel_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "17D2337CC59F12A1"
+					item: "create:mechanical_press"
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 4L
+					id: "604BDAFF37B2010D"
+					item: "create:iron_sheet"
+					type: "item"
+				}
+			]
+			title: "Pressing Sheets"
+			x: -9.4d
+			y: -9.4d
+		}
+		{
+			dependencies: ["5293AB8B7B01C20B"]
+			description: ["Mechanical belts carry items and rotation between two shafts. Depots hold one stack for a machine to work on."]
+			icon: "create:belt_connector"
+			id: "143DCE89C732829A"
+			rewards: [
+				{
+					id: "6E3DC503303CADEF"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_steel_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "251C063930081E8F"
+					item: "create:belt_connector"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "21E06E89EC971DF9"
+					item: "create:depot"
+					type: "item"
+				}
+			]
+			title: "Belts and Depots"
+			x: -11.2d
+			y: -9.4d
+		}
+		{
+			dependencies: ["143DCE89C732829A"]
+			description: ["A fan blowing through water washes items, through lava or fire smelts them, and through a campfire smokes them, all in bulk."]
+			icon: "create:encased_fan"
+			id: "509D238FE889FF90"
+			rewards: [
+				{
+					id: "6117435EB99035E1"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_steel_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "510B74277485F89B"
+					item: "create:andesite_casing"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "2F866CDE9EF50A3A"
+					item: "create:encased_fan"
+					type: "item"
+				}
+			]
+			title: "Encased Fan"
+			x: -13.0d
+			y: -9.4d
+		}
+		{
+			dependencies: ["509D238FE889FF90"]
+			description: ["A mixer over a basin makes alloys and doughs. Brass needs heat under the basin: a Blaze Burner, from the Nether."]
+			icon: "create:mechanical_mixer"
+			id: "1A0F30145BA33504"
+			rewards: [
+				{
+					id: "7CE91318C66258BC"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+				{
+					id: "5C736572FE7F93FB"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_steel_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "6B48A8EE8C185BFF"
+					item: "create:mechanical_mixer"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "3136A9F64ADB1FA8"
+					item: "create:basin"
+					type: "item"
+				}
+			]
+			title: "Mixer and Basin"
+			x: -14.8d
+			y: -9.4d
+		}
+		{
+			dependencies: ["305E4B5292A89288"]
+			description: ["Spartan Weaponry adds daggers, longswords, spears, halberds, hammers and more, each with its own reach and speed. Find the one that suits how you fight."]
+			icon: "spartanweaponry:iron_longsword"
+			id: "164C790569105557"
+			rewards: [
+				{
+					id: "5FF017200A266FA8"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "129B5A9193A7E251"
+					item: "spartanweaponry:iron_longsword"
+					type: "item"
+				}
+			]
+			title: "Spartan Weapons"
+			x: 2.2d
+			y: -9.4d
+		}
+		{
+			dependencies: ["305E4B5292A89288"]
+			description: ["A longbow takes longer to draw than a bow but hits much harder at range."]
+			icon: "spartanweaponry:iron_longbow"
+			id: "5764101BB8178B0D"
+			rewards: [
+				{
+					count: 32
+					id: "6F8A5D34110D5883"
+					item: "minecraft:arrow"
+					type: "item"
+				}
+				{
+					id: "6FF9495DFBA3D2D2"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "593D90C3FF0DCA86"
+					item: "spartanweaponry:iron_longbow"
+					type: "item"
+				}
+			]
+			title: "A Longbow"
+			x: 4.0d
+			y: -9.4d
+		}
+		{
+			dependencies: ["305E4B5292A89288"]
+			description: ["Epic Knights armour is made at a crafting table from iron and leather. It protects as well as vanilla armour, and many pieces can be dyed or decorated."]
+			icon: "magistuarmory:armet"
+			id: "2DEFCDBEEB477A90"
+			rewards: [
+				{
+					id: "6BD1F86F491211D2"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "188DFC994A5D574A"
+					item: "magistuarmory:armet"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "2AD62C6EB8BD1BB6"
+					item: "magistuarmory:chainmail_chestplate"
+					type: "item"
+				}
+			]
+			title: "Knight's Armour"
+			x: 5.800000000000001d
+			y: -9.4d
+		}
+		{
+			dependencies: ["305E4B5292A89288"]
+			description: ["Heater shields block like a vanilla shield and hold a banner's pattern."]
+			icon: "magistuarmory:iron_heatershield"
+			id: "180CE2040C5AEC4A"
+			rewards: [
+				{
+					id: "47E9B0D837F0AC60"
+					item: "aof_buddies:common_reward_crate"
+					type: "item"
+				}
+				{
+					id: "100011C7E89E283E"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "11876E5FDE3E0B9C"
+					item: "magistuarmory:iron_heatershield"
+					type: "item"
+				}
+			]
+			title: "A Knight's Shield"
+			x: 7.6000000000000005d
+			y: -9.4d
+		}
+		{
+			dependencies: ["23F0D37F56735A82"]
+			description: ["The Ember Boiler heats every machine its Brass Heat Pipes reach, so one fire can run several machines."]
+			icon: "aof_industry:ember_boiler"
+			id: "101A29CB56F51337"
+			rewards: [
+				{
+					id: "6782454F5612BEA2"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "198C4FAA1F525A19"
+					item: "aof_industry:ember_boiler"
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 4L
+					id: "6B0DB8C0976FA3AC"
+					item: "aof_industry:brass_heat_pipe"
+					type: "item"
+				}
+			]
+			title: "Shared Heat"
+			x: -2.2d
+			y: -11.8d
+		}
+		{
+			dependencies: ["101A29CB56F51337"]
+			description: ["Melt three iron and one Emberbrass in the Alloy Crucible to make four steel."]
+			icon: "aof_industry:steel_ingot"
+			id: "5FF9477CB01B4A29"
+			rewards: [
+				{
+					id: "19BBE64E0C067F98"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "318373F9B728E498"
+					item: "aof_industry:steel_ingot"
+					type: "item"
+				}
+			]
+			title: "Steel"
+			x: -4.0d
+			y: -11.8d
+		}
+		{
+			dependencies: ["5FF9477CB01B4A29"]
+			description: ["The Ember Engine burns any furnace fuel and turns every machine it stands next to, twice as fast as a Water Wheel and with no belts."]
+			icon: "aof_industry:ember_engine"
+			id: "22607CF5A817726F"
+			rewards: [
+				{
+					id: "3961170F39AA112F"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "216F40122E50D46C"
+					item: "aof_industry:ember_engine"
+					type: "item"
+				}
+			]
+			title: "The Ember Engine"
+			x: -5.800000000000001d
+			y: -11.8d
+		}
+		{
+			dependencies: ["22607CF5A817726F"]
+			description: ["The Crusher breaks ore into crushed ore. Brush it on the Sifting Table for bonus nuggets, and now and then something old. The Sifter does the brushing for you."]
+			icon: "aof_industry:crusher"
+			id: "50924ED3B9803215"
+			rewards: [
+				{
+					id: "165BBDDCFB5D2BF6"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "3F9948D1F6B0EDF9"
+					item: "aof_industry:crusher"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5F953141EBAC19EA"
+					item: "aof_industry:sifting_table"
+					type: "item"
+				}
+			]
+			title: "Ore into More"
+			x: -7.6000000000000005d
+			y: -11.8d
+		}
+		{
+			dependencies: ["50924ED3B9803215"]
+			description: ["Conveyor belts run for free and shape themselves to their neighbours: flat, sloped, around corners and split in two."]
+			icon: "aof_industry:conveyor"
+			id: "20356B435CECAAFF"
+			rewards: [
+				{
+					id: "51B134A202A49D13"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 8L
+					id: "1E9EDF07A029C0BD"
+					item: "aof_industry:conveyor"
+					type: "item"
+				}
+			]
+			title: "Things Move Themselves"
+			x: -9.4d
+			y: -11.8d
+		}
+		{
+			dependencies: ["20356B435CECAAFF"]
+			description: ["Item pipes move items between blocks. Use the wrench on a pipe end to set it to take or give. Clip an Item Filter onto a belt or pipe end to choose what passes."]
+			icon: "aof_industry:item_pipe"
+			id: "2E15FF765F4C2E9D"
+			rewards: [
+				{
+					id: "10086B47173752D2"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 8L
+					id: "793C76B91855C13A"
+					item: "aof_industry:item_pipe"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "4055DF536D2FCAD8"
+					item: "aof_industry:item_filter"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "6B91E72FF8E51BAC"
+					item: "aof_industry:artificers_wrench"
+					type: "item"
+				}
+			]
+			title: "Pipes and Filters"
+			x: -11.2d
+			y: -11.8d
+		}
+		{
+			dependencies: ["2E15FF765F4C2E9D"]
+			description: ["Ask the Assembler for something and it pulls the parts from your storage and builds it, using your machines for the steps they do. It shows what is missing."]
+			icon: "aof_industry:assembler"
+			id: "2C7CC5F8E3822C8E"
+			rewards: [
+				{
+					id: "5631F9BDEF75E4C5"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					id: "3D086B1AE7B25FB3"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "303FD0DCB4E99A47"
+					item: "aof_industry:assembler"
+					type: "item"
+				}
+			]
+			title: "The Assembler"
+			x: -13.0d
+			y: -11.8d
+		}
+		{
+			dependencies: ["23F0D37F56735A82"]
+			description: ["A bee cage catches a bee to carry home. Productive Bees has bees for almost every resource, bred from the ones you find in the wild."]
+			icon: "productivebees:bee_cage"
+			id: "7AE78BD81C551B61"
+			rewards: [
+				{
+					count: 4
+					id: "29176D46DDEAC5EA"
+					item: "productivebees:honey_treat"
+					type: "item"
+				}
+				{
+					id: "7BC5FBD18D8985E6"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "6DC744A5D714C447"
+					item: "productivebees:bee_cage"
+					type: "item"
+				}
+			]
+			title: "A Bee Cage"
+			x: 2.2d
+			y: -11.8d
+		}
+		{
+			dependencies: ["7AE78BD81C551B61"]
+			description: ["Advanced hives hold more bees, take upgrades, and keep the combs inside for you to collect."]
+			icon: "productivebees:advanced_oak_beehive"
+			id: "76330CACE3FFB296"
+			rewards: [
+				{
+					id: "40CEF21BE7B966BF"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "73B76E708618E50A"
+					item: "productivebees:advanced_oak_beehive"
+					type: "item"
+				}
+			]
+			title: "Advanced Beehive"
+			x: 4.0d
+			y: -11.8d
+		}
+		{
+			dependencies: ["76330CACE3FFB296"]
+			description: ["The centrifuge spins combs into their resource, honey and wax."]
+			icon: "productivebees:centrifuge"
+			id: "71EE08B623A50F5F"
+			rewards: [
+				{
+					id: "5E2B945665E99A6E"
+					item: "aof_buddies:common_reward_crate"
+					type: "item"
+				}
+				{
+					id: "204E45DC8B17BA2A"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "6EEE3AC5BAD4C30F"
+					item: "productivebees:centrifuge"
+					type: "item"
+				}
+			]
+			title: "The Centrifuge"
+			x: 5.800000000000001d
+			y: -11.8d
+		}
+		{
+			dependencies: ["6937441E32A9AFF9"]
+			description: ["Waystones stand in villages and along roads. Use one to remember it; from any waystone you can travel to every other one you know. Place your own at home."]
+			icon: "waystones:waystone"
+			id: "4461EEF75F9CABC9"
+			rewards: [
+				{
+					count: 2
+					id: "341591845C42E89B"
+					item: "waystones:warp_scroll"
+					type: "item"
+				}
+				{
+					id: "1F7EA65F43BF7F80"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_sky_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "765D07D28B0657F7"
+					item: "waystones:waystone"
+					type: "item"
+				}
+			]
+			title: "Waystones"
+			x: -2.2d
+			y: -14.6d
+		}
+		{
+			dependencies: ["4461EEF75F9CABC9"]
+			description: ["The paraglider lets you glide from any height. Stamina sets how long you can stay in the air."]
+			icon: "paraglider:paraglider"
+			id: "60684F8784A8C3B2"
+			rewards: [
+				{
+					id: "7AABC7F0534FA123"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_sky_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "418970DCF79B2F1F"
+					item: "paraglider:paraglider"
+					type: "item"
+				}
+			]
+			title: "Paraglider"
+			x: -4.0d
+			y: -14.6d
+		}
+		{
+			dependencies: ["60684F8784A8C3B2"]
+			description: ["Spirit Orbs are found in chests across the world. Trade four at a Goddess Statue for a Heart Container or a Stamina Vessel."]
+			icon: "paraglider:stamina_vessel"
+			id: "5C7B253DDFD1D78D"
+			rewards: [
+				{
+					id: "5CB137304E2370FC"
+					item: "aof_buddies:common_reward_crate"
+					type: "item"
+				}
+				{
+					id: "1D9EC96C1C39B7FD"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_sky_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "2E73ACFC8BBF5C9D"
+					item: "paraglider:spirit_orb"
+					type: "item"
+				}
+			]
+			title: "More Stamina"
+			x: -5.800000000000001d
+			y: -14.6d
+		}
+		{
+			dependencies: ["6937441E32A9AFF9"]
+			description: ["Upgrade a backpack at a crafting table with iron, then gold, diamond and netherite. It keeps everything inside."]
+			icon: "sophisticatedbackpacks:iron_backpack"
+			id: "3737D1F0C8F2A81F"
+			rewards: [
+				{
+					id: "558734467CFA4C70"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "41B0B9D937A0A184"
+					item: "sophisticatedbackpacks:iron_backpack"
+					type: "item"
+				}
+			]
+			title: "Bigger Backpacks"
+			x: 2.2d
+			y: -14.6d
+		}
+		{
+			dependencies: ["3737D1F0C8F2A81F"]
+			description: ["Upgrades go in the slots on the side of the backpack: pick-up, magnet, feeding, crafting, restock and many more."]
+			icon: "sophisticatedbackpacks:pickup_upgrade"
+			id: "265166F0396352A3"
+			rewards: [
+				{
+					id: "21AF4742F18A72A9"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "2A5CD1D0D6EC2E2D"
+					item: "sophisticatedbackpacks:upgrade_base"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "4E88EE77BDB06C6F"
+					item: "sophisticatedbackpacks:pickup_upgrade"
+					type: "item"
+				}
+			]
+			title: "Backpack Upgrades"
+			x: 4.0d
+			y: -14.6d
+		}
+		{
+			dependencies: ["265166F0396352A3"]
+			description: ["Use a tier upgrade on a placed Sophisticated chest or barrel to make it bigger, items and all."]
+			icon: "sophisticatedstorage:basic_to_iron_tier_upgrade"
+			id: "1737E183C88FCAD7"
+			rewards: [
+				{
+					id: "5100B774ADB7FBC4"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "34D70FC375EC2BC0"
+					item: "sophisticatedstorage:basic_to_iron_tier_upgrade"
+					type: "item"
+				}
+			]
+			title: "Bigger Chests"
+			x: 5.800000000000001d
+			y: -14.6d
+		}
+		{
+			dependencies: ["1737E183C88FCAD7"]
+			description: ["A controller joins every Sophisticated chest and barrel touching it into one inventory you can open from any of them."]
+			icon: "sophisticatedstorage:controller"
+			id: "7F84F588927490E3"
+			rewards: [
+				{
+					id: "5D02F282158BF087"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+				{
+					id: "285BE5EED9D810CB"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "7ADB437031C32E3C"
+					item: "sophisticatedstorage:controller"
+					type: "item"
+				}
+			]
+			title: "The Storage Controller"
+			x: 7.6000000000000005d
+			y: -14.6d
+		}
+	]
+	title: "First Days"
+	subtitle: ["From your first crafting table to the Nether."]
+}

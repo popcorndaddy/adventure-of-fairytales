@@ -1,0 +1,2092 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "j3_legends_of_the_deep"
+	group: "5CA42CEE80008DA5"
+	icon: "iceandfire:dragonbone"
+	id: "4C851C8875818DD3"
+	images: [
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 22.0d
+			hover: [ ]
+			image: "aof:textures/quests/glow.png"
+			order: -2
+			rotation: 0.0d
+			width: 41.400000000000006d
+			x: -0.9000000000000004d
+			y: -4.4d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 1.3392857142857142d
+			hover: [ ]
+			image: "aof:textures/quests/j3_legends_of_the_deep/banner.png"
+			order: 1
+			rotation: 0.0d
+			width: 9.0d
+			x: 0.0d
+			y: -14.069642857142858d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j3_legends_of_the_deep/label_path.png"
+			order: 1
+			rotation: 0.0d
+			width: 3.1500000000000004d
+			x: -2.9d
+			y: 2.6d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j3_legends_of_the_deep/label_twilight.png"
+			order: 1
+			rotation: 0.0d
+			width: 6.3500000000000005d
+			x: -9.4d
+			y: -1.05d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j3_legends_of_the_deep/label_aether.png"
+			order: 1
+			rotation: 0.0d
+			width: 3.5d
+			x: 8.5d
+			y: -1.05d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j3_legends_of_the_deep/label_darker.png"
+			order: 1
+			rotation: 0.0d
+			width: 5.8500000000000005d
+			x: -5.800000000000001d
+			y: -3.45d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j3_legends_of_the_deep/label_caves.png"
+			order: 1
+			rotation: 0.0d
+			width: 4.0d
+			x: 7.6d
+			y: -3.45d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j3_legends_of_the_deep/label_sea.png"
+			order: 1
+			rotation: 0.0d
+			width: 2.45d
+			x: -5.800000000000001d
+			y: -5.85d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j3_legends_of_the_deep/label_iaf.png"
+			order: 1
+			rotation: 0.0d
+			width: 5.8500000000000005d
+			x: 4.9d
+			y: -5.85d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j3_legends_of_the_deep/label_cataclysm.png"
+			order: 1
+			rotation: 0.0d
+			width: 3.25d
+			x: -6.699999999999999d
+			y: -8.25d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j3_legends_of_the_deep/label_beasts.png"
+			order: 1
+			rotation: 0.0d
+			width: 5.500000000000001d
+			x: 6.699999999999999d
+			y: -8.25d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j3_legends_of_the_deep/label_souls.png"
+			order: 1
+			rotation: 0.0d
+			width: 5.15d
+			x: -7.6d
+			y: -10.65d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j3_legends_of_the_deep/label_httyd.png"
+			order: 1
+			rotation: 0.0d
+			width: 4.45d
+			x: 5.800000000000001d
+			y: -10.65d
+		}
+	]
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["The world is full of things bigger than you: bosses in their lairs, realms through strange portals, and dragons.", "", "The Book of Creatures fills in as you meet them, with what each one drops and how to fight it. Bring friends: most of this chapter is easier together."]
+			icon: "aof_buddies:book_of_creatures"
+			id: "30695ED15BBDEC15"
+			rewards: [
+				{
+					id: "591F0025B6A18D03"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+			]
+			shape: "aof_teal_gear"
+			size: 2.0d
+			subtitle: "Chapter III"
+			tasks: [
+				{
+					consume_items: false
+					id: "24DC6322197A72AD"
+					item: "aof_buddies:book_of_creatures"
+					type: "item"
+				}
+			]
+			title: "Legends of the Deep"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["30695ED15BBDEC15"]
+			description: ["The Ice and Fire bestiary describes dragons and the other creatures of myth. Add a creature's drop to it to unlock its page."]
+			icon: "iceandfire:bestiary"
+			id: "62E1A267881A5C92"
+			rewards: [
+				{
+					id: "7A2F40041AC2817D"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "25AFC28CAE2B4D9B"
+					item: "iceandfire:bestiary"
+					type: "item"
+				}
+			]
+			title: "The Bestiary"
+			x: 0.0d
+			y: -2.4d
+		}
+		{
+			dependencies: ["62E1A267881A5C92"]
+			description: ["Dead dragons leave skeletons in the world, and their bones make strong weapons and a bow."]
+			icon: "iceandfire:dragonbone"
+			id: "45B93274BA8046A2"
+			rewards: [
+				{
+					id: "595024D1DF333A0B"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 8L
+					id: "54E5701CAD0031C8"
+					item: "iceandfire:dragonbone"
+					type: "item"
+				}
+			]
+			title: "Dragon Remains"
+			x: 0.0d
+			y: -4.8d
+		}
+		{
+			dependencies: ["45B93274BA8046A2"]
+			description: ["Fire dragons nest in hills and mountains, ice dragons in snow, lightning dragons in deserts and badlands. Adults guard a hoard of gold.", "", "Fire resistance and strong armour help, and a team helps most."]
+			icon: "iceandfire:dragon_skull_fire"
+			id: "494DBD89B37F2167"
+			rewards: [
+				{
+					id: "1F3715015BDE76F6"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					command: "/class progress {p} 150"
+					elevate_perms: true
+					id: "11382B891DE9F146"
+					silent: true
+					type: "command"
+				}
+				{
+					id: "203668D91D0438EB"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "aof_gold_hexagon"
+			size: 1.6d
+			subtitle: "Milestone"
+			tasks: [
+				{
+					entity: "iceandfire:fire_dragon"
+					id: "4B6B7BB3392D633C"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Slay a Dragon"
+			x: 0.0d
+			y: -7.2d
+		}
+		{
+			dependencies: ["494DBD89B37F2167"]
+			description: ["A dragon forge melts iron and dragon blood into dragonsteel. It only works while a dragon breathes fire on it, so you need a tame dragon of that kind."]
+			icon: "iceandfire:dragonforge_fire_core"
+			id: "16A4D22D7A1BBFDA"
+			rewards: [
+				{
+					id: "469F5E24089ED397"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "1A2E3AF773793244"
+					item: "iceandfire:dragonforge_fire_core"
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 16L
+					id: "4BCA543C49DD7C5C"
+					item: "iceandfire:dragonforge_fire_brick"
+					type: "item"
+				}
+			]
+			title: "The Dragon Forge"
+			x: 0.0d
+			y: -9.6d
+		}
+		{
+			dependencies: ["16A4D22D7A1BBFDA"]
+			description: ["Dragonsteel makes the strongest weapons and armour in the world below the End.", "", "Chapter IV, The End and Beyond, starts with finding the eyes to open the End portal."]
+			icon: "iceandfire:dragonsteel_fire_ingot"
+			id: "1CCEED65E4BCAB75"
+			rewards: [
+				{
+					id: "112A3A03289EFE4F"
+					item: "aof_buddies:legendary_reward_crate"
+					type: "item"
+				}
+				{
+					command: "/class progress {p} 200"
+					elevate_perms: true
+					id: "3ED8B538F9EFD07E"
+					silent: true
+					type: "command"
+				}
+				{
+					id: "58D9805BAB12E627"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "aof_gold_hexagon"
+			size: 1.8d
+			subtitle: "Chapter goal"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "6DDB42B1F6561C9C"
+					item: "iceandfire:dragonsteel_fire_ingot"
+					type: "item"
+				}
+			]
+			title: "Dragonsteel"
+			x: 0.0d
+			y: -11.4d
+		}
+		{
+			dependencies: ["30695ED15BBDEC15"]
+			description: ["Rank V is the top of your path. Your signature ability is at its strongest."]
+			icon: "aof_buddies:emblem_human"
+			id: "25502E9BEE804AA2"
+			rewards: [
+				{
+					id: "209FD44DD3E97305"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					id: "4FCCBF4DFF7099CC"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "aof_violet_hexagon"
+			size: 1.4d
+			tasks: [
+				{
+					advancement: "aof_buddies:path/rank_5"
+					criterion: ""
+					id: "55D444A44DB3B52C"
+					type: "advancement"
+				}
+			]
+			title: "Rank V"
+			x: 0.0d
+			y: 2.6d
+		}
+		{
+			dependencies: ["30695ED15BBDEC15"]
+			description: ["Throw a diamond into a pool of water ringed with flowers to open a portal to the Twilight Forest.", "", "Its bosses are meant to be fought in order. Each one lifts a curse on the next part of the forest."]
+			icon: "twilightforest:magic_map"
+			id: "71F944F64C16C4E8"
+			rewards: [
+				{
+					id: "30BBFB697C009767"
+					item: "twilightforest:magic_map"
+					type: "item"
+				}
+				{
+					id: "480AD0E05BC11D58"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					dimension: "twilightforest:twilight_forest"
+					id: "1A959C14E99E9D43"
+					type: "dimension"
+				}
+			]
+			title: "The Twilight Forest"
+			x: -2.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["71F944F64C16C4E8"]
+			description: ["The Naga coils in a stone courtyard. Its scales make good armour."]
+			icon: "twilightforest:naga_scale"
+			id: "60E59A5F193B373D"
+			rewards: [
+				{
+					id: "77C4A101D022A825"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					entity: "twilightforest:naga"
+					id: "28B573249332C4DF"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Naga"
+			x: -4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["60E59A5F193B373D"]
+			description: ["The Lich waits at the top of its tower. Hit its fireballs back at it to break its shields."]
+			icon: "twilightforest:lifedrain_scepter"
+			id: "6446766FE11E8D96"
+			rewards: [
+				{
+					id: "67F891A744797CB1"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					entity: "twilightforest:lich"
+					id: "6EF03437D4E93318"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Lich"
+			x: -5.800000000000001d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6446766FE11E8D96"]
+			description: ["The Minoshroom is deep in the Labyrinth under the swamp."]
+			icon: "twilightforest:diamond_minotaur_axe"
+			id: "2EBB67150865BD09"
+			rewards: [
+				{
+					id: "693E076800EDF225"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					entity: "twilightforest:minoshroom"
+					id: "21E0D78E6DB500A9"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Minoshroom"
+			x: -7.6000000000000005d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2EBB67150865BD09"]
+			description: ["The Hydra lives in the Fire Swamp. Its blood makes fiery ingots."]
+			icon: "twilightforest:fiery_blood"
+			id: "12E4097E9F9CDC51"
+			rewards: [
+				{
+					id: "5AE4BC1B709B0408"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					entity: "twilightforest:hydra"
+					id: "2A6F1FE57A272D11"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Hydra"
+			x: -9.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["12E4097E9F9CDC51"]
+			description: ["Six Knight Phantoms guard the stronghold in the Dark Forest. Knightmetal from the stronghold makes good gear."]
+			icon: "twilightforest:knightmetal_ingot"
+			id: "7E2DB0BFEEFCBF44"
+			rewards: [
+				{
+					id: "6C37DE54EEC053FB"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					entity: "twilightforest:knight_phantom"
+					id: "1AA656649A481E44"
+					type: "kill"
+					value: 6L
+				}
+			]
+			title: "The Knight Phantoms"
+			x: -11.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7E2DB0BFEEFCBF44"]
+			description: ["The Ur-Ghast rules the Dark Tower. Its tears make fiery gear."]
+			icon: "twilightforest:fiery_ingot"
+			id: "23DA3089B935F55D"
+			rewards: [
+				{
+					id: "27910DB1D03C500A"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					entity: "twilightforest:ur_ghast"
+					id: "199D0CF0FF799D0B"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Ur-Ghast"
+			x: -13.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["23DA3089B935F55D"]
+			description: ["The Alpha Yeti's cave is in the Snowy Forest. Its fur makes warm, strong armour."]
+			icon: "twilightforest:alpha_yeti_fur"
+			id: "4CE8A7A1A4809FA6"
+			rewards: [
+				{
+					id: "21F11A353623DB96"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					entity: "twilightforest:alpha_yeti"
+					id: "66824ACDD1AC5A40"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Alpha Yeti"
+			x: -14.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4CE8A7A1A4809FA6"]
+			description: ["The Snow Queen is at the top of the Aurora Palace in the Glacier, and the last boss of the forest so far."]
+			icon: "twilightforest:ice_bomb"
+			id: "5CA46F6A9EB1A976"
+			rewards: [
+				{
+					id: "4DA11D3BE359C955"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					id: "1D0B715A8601E4C7"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					entity: "twilightforest:snow_queen"
+					id: "5EB9408F5C6F8FF9"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Snow Queen"
+			x: -16.6d
+			y: 0.0d
+		}
+		{
+			dependencies: ["30695ED15BBDEC15"]
+			description: ["Build a frame of glowstone like a Nether portal and pour water into it to reach the Aether, a realm of floating islands."]
+			icon: "aether:skyroot_pickaxe"
+			id: "613306F38756A97D"
+			rewards: [
+				{
+					id: "7C2057B7C3B11387"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_sky_circle"
+			tasks: [
+				{
+					dimension: "aether:the_aether"
+					id: "2FFD7CC60C29CED3"
+					type: "dimension"
+				}
+			]
+			title: "The Aether"
+			x: 2.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["613306F38756A97D"]
+			description: ["Zanite gear gets stronger as it wears down. Ambrosium fuels the Aether's furnace and its altar."]
+			icon: "aether:zanite_gemstone"
+			id: "707236A902C72B47"
+			rewards: [
+				{
+					id: "561BC8C4D1FCA043"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_sky_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "172D9BCB52FC19F0"
+					item: "aether:zanite_gemstone"
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 8L
+					id: "7C5BDA32235618BD"
+					item: "aether:ambrosium_shard"
+					type: "item"
+				}
+			]
+			title: "Zanite"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["707236A902C72B47"]
+			description: ["The altar uses ambrosium to enchant Aether items and repair tools."]
+			icon: "aether:altar"
+			id: "51B2DB4DDD007EA0"
+			rewards: [
+				{
+					id: "43BC87E985F12BEF"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_sky_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "1F84D7C622BF475E"
+					item: "aether:altar"
+					type: "item"
+				}
+			]
+			title: "The Altar"
+			x: 5.800000000000001d
+			y: 0.0d
+		}
+		{
+			dependencies: ["51B2DB4DDD007EA0"]
+			description: ["The Slider is a stone block that wakes when you hit it, deep in the bronze dungeon. Only a pickaxe hurts it."]
+			icon: "aether:bronze_dungeon_key"
+			id: "2FC924ECF35787B9"
+			rewards: [
+				{
+					id: "2404BDFEBCD7BDB9"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_sky_circle"
+			tasks: [
+				{
+					entity: "aether:slider"
+					id: "270A833E6A976B76"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Slider"
+			x: 7.6000000000000005d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2FC924ECF35787B9"]
+			description: ["The Valkyrie Queen rules the silver dungeon in the clouds. Speak to her to start the fight."]
+			icon: "aether:silver_dungeon_key"
+			id: "632AD5AEC6E9C036"
+			rewards: [
+				{
+					id: "1FE61EA3B8EB84BC"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "aof_sky_circle"
+			tasks: [
+				{
+					entity: "aether:valkyrie_queen"
+					id: "7D5BC2E8F4B44312"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Valkyrie Queen"
+			x: 9.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["632AD5AEC6E9C036"]
+			description: ["The Sun Spirit waits in the gold dungeon on a burning island. Turn its own ice crystals back at it."]
+			icon: "aether:gold_dungeon_key"
+			id: "2340E72D410B0169"
+			rewards: [
+				{
+					id: "77C1D4D04CE90892"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "aof_sky_circle"
+			tasks: [
+				{
+					entity: "aether:sun_spirit"
+					id: "360404FDCF2EA073"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Sun Spirit"
+			x: 11.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2340E72D410B0169"]
+			description: ["Enchanted gravitite makes the Aether's best gear. Gravitite armour lets you jump very high."]
+			icon: "aether:enchanted_gravitite"
+			id: "2C3B9D773E24E50C"
+			rewards: [
+				{
+					id: "3E69EF883F905AC9"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_sky_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "6372AEC1E09CE3ED"
+					item: "aether:enchanted_gravitite"
+					type: "item"
+				}
+			]
+			title: "Gravitite"
+			x: 13.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2C3B9D773E24E50C"]
+			description: ["Deep Aether and Aether Redux add more biomes, ores and gear: skyjade from the yagroot swamps, veridium from the sky caves."]
+			icon: "deep_aether:skyjade"
+			id: "3EE18C65156A529D"
+			rewards: [
+				{
+					id: "350A031508C7CA54"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					id: "36219A7A0A6E764E"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "aof_sky_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "7142F11E78BC03F2"
+					item: "deep_aether:skyjade"
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 2L
+					id: "1A9D0DC0384E011D"
+					item: "aether_redux:veridium_ingot"
+					type: "item"
+				}
+			]
+			title: "Deeper Skies"
+			x: 14.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["62E1A267881A5C92"]
+			description: ["Ancient cities hold the way to the Otherside. A warden drops the heart of the deep, which lights the portal frame there."]
+			icon: "deeperdarker:heart_of_the_deep"
+			id: "7EA8332592B3E34B"
+			rewards: [
+				{
+					id: "1A33AD728B9BE90B"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "10A4AA5D23651EF6"
+					item: "deeperdarker:heart_of_the_deep"
+					type: "item"
+				}
+			]
+			title: "The Heart of the Deep"
+			x: -2.2d
+			y: -2.4d
+		}
+		{
+			dependencies: ["7EA8332592B3E34B"]
+			description: ["The Otherside is a dark realm of sculk. Move slowly: everything there hears you."]
+			icon: "deeperdarker:soul_crystal"
+			id: "4C6A71FC55912FD8"
+			rewards: [
+				{
+					id: "227763EF9032A386"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					dimension: "deeperdarker:otherside"
+					id: "14C6EEC5AE18584E"
+					type: "dimension"
+				}
+				{
+					consume_items: false
+					id: "17845160004A5F67"
+					item: "deeperdarker:soul_crystal"
+					type: "item"
+				}
+			]
+			title: "The Otherside"
+			x: -4.0d
+			y: -2.4d
+		}
+		{
+			dependencies: ["4C6A71FC55912FD8"]
+			description: ["Resonarium from the Otherside makes gear that hits harder the louder you are."]
+			icon: "deeperdarker:resonarium_chestplate"
+			id: "126FFF5885FF583F"
+			rewards: [
+				{
+					id: "2D64CA95B1DDD115"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "49799BBBEC845673"
+					item: "deeperdarker:resonarium"
+					type: "item"
+				}
+			]
+			title: "Resonarium"
+			x: -5.800000000000001d
+			y: -2.4d
+		}
+		{
+			dependencies: ["126FFF5885FF583F"]
+			description: ["Warden carapace upgrades netherite into warden gear at a smithing table."]
+			icon: "deeperdarker:warden_carapace"
+			id: "55B8FB5B34BCDA9F"
+			rewards: [
+				{
+					id: "56447EBA50680C3C"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "4341A39E42F22103"
+					item: "deeperdarker:warden_carapace"
+					type: "item"
+				}
+			]
+			title: "Warden Gear"
+			x: -7.6000000000000005d
+			y: -2.4d
+		}
+		{
+			dependencies: ["55B8FB5B34BCDA9F"]
+			description: ["The sonorous staff fires the warden's sonic boom."]
+			icon: "deeperdarker:sonorous_staff"
+			id: "63CB66C8D150CDF3"
+			rewards: [
+				{
+					id: "13C4CFBFD0996F98"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					id: "7D60ACC402D09099"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "37010087850EC0CE"
+					item: "deeperdarker:sonorous_staff"
+					type: "item"
+				}
+			]
+			title: "The Sonorous Staff"
+			x: -9.4d
+			y: -2.4d
+		}
+		{
+			dependencies: ["62E1A267881A5C92"]
+			description: ["Alex's Caves adds five huge cave biomes deep underground. Cave tablets, found in caves and ruins, show the way: trade one to a cartographer for a map to that biome."]
+			icon: "alexscaves:cave_map"
+			id: "3FB500A7E0CF0012"
+			rewards: [
+				{
+					id: "508A7283381063F8"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "6AC0E76935A63D97"
+					item: "alexscaves:cave_tablet"
+					type: "item"
+				}
+			]
+			title: "A Cave Map"
+			x: 2.2d
+			y: -2.4d
+		}
+		{
+			dependencies: ["62E1A267881A5C92"]
+			description: ["The magnetic caves hold azure and scarlet neodymium, which push and pull each other. The galena gauntlet lifts metal blocks and mobs."]
+			icon: "alexscaves:azure_neodymium_ingot"
+			id: "50E5C4B55C438609"
+			rewards: [
+				{
+					id: "1358FAADEF2602DF"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "2972981FB52DA3CF"
+					item: "alexscaves:azure_neodymium_ingot"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "21CA0D6EE5FDC1EC"
+					item: "alexscaves:scarlet_neodymium_ingot"
+					type: "item"
+				}
+			]
+			title: "Magnetic Caves"
+			x: 4.0d
+			y: -2.4d
+		}
+		{
+			dependencies: ["62E1A267881A5C92"]
+			description: ["Dinosaurs live in the primordial caves, under a glowing sky of rock. Some can be tamed and ridden."]
+			icon: "alexscaves:dinosaur_chop"
+			id: "31E04E0E80FCF4D8"
+			rewards: [
+				{
+					id: "1C7776E0C2FD9ABC"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "5844A28343B6B6F1"
+					item: "alexscaves:dinosaur_chop"
+					type: "item"
+				}
+			]
+			title: "Primordial Caves"
+			x: 5.800000000000001d
+			y: -2.4d
+		}
+		{
+			dependencies: ["62E1A267881A5C92"]
+			description: ["The toxic caves are radioactive. A hazmat suit keeps you safe."]
+			icon: "alexscaves:hazmat_mask"
+			id: "3709801E3A05A3F3"
+			rewards: [
+				{
+					id: "11067FFE18C41948"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "1B596919E122B1DA"
+					item: "alexscaves:hazmat_mask"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "61E8F765222355B0"
+					item: "alexscaves:fissile_core"
+					type: "item"
+				}
+			]
+			title: "Toxic Caves"
+			x: 7.6000000000000005d
+			y: -2.4d
+		}
+		{
+			dependencies: ["62E1A267881A5C92"]
+			description: ["The abyssal chasm is a deep, dark sea under the ocean floor. Diving gear lets you breathe and see down there."]
+			icon: "alexscaves:diving_helmet"
+			id: "42CBA77B449C67D2"
+			rewards: [
+				{
+					id: "1B9E182337786711"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "5825F855B55927B3"
+					item: "alexscaves:diving_helmet"
+					type: "item"
+				}
+			]
+			title: "The Abyssal Chasm"
+			x: 9.4d
+			y: -2.4d
+		}
+		{
+			dependencies: ["62E1A267881A5C92"]
+			description: ["The forlorn hollows are the darkest caves of all. The dreadbow is made from what lives there."]
+			icon: "alexscaves:dreadbow"
+			id: "6DA295B131ED9D39"
+			rewards: [
+				{
+					id: "2A0815E296B80F17"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "570764C6C9EBD7C8"
+					item: "alexscaves:dreadbow"
+					type: "item"
+				}
+			]
+			title: "Forlorn Hollows"
+			x: 11.2d
+			y: -2.4d
+		}
+		{
+			dependencies: ["62E1A267881A5C92"]
+			description: ["The Luxtructosaurus is a burning giant found in the primordial caves' volcanoes."]
+			icon: "alexscaves:primordial_helmet"
+			id: "57AB1BBE9128009C"
+			rewards: [
+				{
+					id: "38B7144D80A4BB26"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					id: "1DDBC7E0EEE4828F"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					entity: "alexscaves:luxtructosaurus"
+					id: "7F49172B1D0E6A7F"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Luxtructosaurus"
+			x: 13.0d
+			y: -2.4d
+		}
+		{
+			dependencies: ["45B93274BA8046A2"]
+			description: ["Aquamirae's ice maze hides frozen chests. Frozen keys open them."]
+			icon: "aquamirae:frozen_key"
+			id: "6A498DF783FA883D"
+			rewards: [
+				{
+					id: "11EFD16BFD679A36"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_sky_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "30EC063D32094216"
+					item: "aquamirae:frozen_key"
+					type: "item"
+				}
+			]
+			title: "The Ship Graveyard"
+			x: -2.2d
+			y: -4.8d
+		}
+		{
+			dependencies: ["45B93274BA8046A2"]
+			description: ["Captain Cornelia sails the frozen seas. Ring the shell horn on her ship's deck to call her."]
+			icon: "aquamirae:fin"
+			id: "1CFEAE6806944A70"
+			rewards: [
+				{
+					id: "4EC505772AA0E9A5"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "aof_sky_circle"
+			tasks: [
+				{
+					entity: "aquamirae:captain_cornelia"
+					id: "435C239D41E8565F"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Captain Cornelia"
+			x: -4.0d
+			y: -4.8d
+		}
+		{
+			dependencies: ["45B93274BA8046A2"]
+			description: ["The Maze Mother guards the ice maze. Her drops make abyssal armour."]
+			icon: "aquamirae:abyssal_heaume"
+			id: "6E0E15708F92C09A"
+			rewards: [
+				{
+					id: "3F696988062B1841"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "aof_sky_circle"
+			tasks: [
+				{
+					entity: "aquamirae:maze_mother"
+					id: "69BD6124CC0E3769"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Maze Mother"
+			x: -5.800000000000001d
+			y: -4.8d
+		}
+		{
+			dependencies: ["45B93274BA8046A2"]
+			description: ["The Kraken rises at sea near sunken ships. Its teeth make the kraken trident."]
+			icon: "block_factorys_bosses:kraken_tooth"
+			id: "170F610533FE2154"
+			rewards: [
+				{
+					id: "416CAC53B5CB23C0"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "aof_sky_circle"
+			tasks: [
+				{
+					entity: "block_factorys_bosses:kraken"
+					id: "7B10AC935A675C45"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Kraken"
+			x: -7.6000000000000005d
+			y: -4.8d
+		}
+		{
+			dependencies: ["45B93274BA8046A2"]
+			description: ["The Leviathan lives in the sunken city deep under the ocean. Bring water breathing and a lot of armour."]
+			icon: "cataclysm:tidal_claws"
+			id: "1461A35DB50934AA"
+			rewards: [
+				{
+					id: "2D605471557EBBC8"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					id: "5037AA7D3FF58E7C"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "aof_sky_circle"
+			tasks: [
+				{
+					entity: "cataclysm:the_leviathan"
+					id: "252D5570D0DDF4B2"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Leviathan"
+			x: -9.4d
+			y: -4.8d
+		}
+		{
+			dependencies: ["45B93274BA8046A2"]
+			description: ["Cyclopes keep sheep near their caves by the shore. Their eye works as a light that weakens nearby monsters."]
+			icon: "iceandfire:cyclops_eye"
+			id: "5C4400FF06F409B2"
+			rewards: [
+				{
+					id: "5BC23370DD016A06"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					entity: "iceandfire:cyclops"
+					id: "52B6F0892A5E3ADD"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Cyclops"
+			x: 2.2d
+			y: -4.8d
+		}
+		{
+			dependencies: ["45B93274BA8046A2"]
+			description: ["Myrmex are giant ants that build hives under deserts and jungles. Their resin and chitin make armour."]
+			icon: "iceandfire:myrmex_desert_resin"
+			id: "46114E96BB4FF8CE"
+			rewards: [
+				{
+					id: "160AE12662123745"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "6ABB382F4C8D46D0"
+					item: "iceandfire:myrmex_desert_resin"
+					type: "item"
+				}
+			]
+			title: "Myrmex Hives"
+			x: 4.0d
+			y: -4.8d
+		}
+		{
+			dependencies: ["45B93274BA8046A2"]
+			description: ["The Ice and Fire hydra lives in swamps. Every head you cut off grows back as two unless you burn it."]
+			icon: "iceandfire:hydra_heart"
+			id: "38AE158D4D44E856"
+			rewards: [
+				{
+					id: "612CE7EDE633CDBB"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					entity: "iceandfire:hydra"
+					id: "5E14465835B2615F"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Hydra"
+			x: 5.800000000000001d
+			y: -4.8d
+		}
+		{
+			dependencies: ["45B93274BA8046A2"]
+			description: ["Sea serpents swim in deep oceans. Their scales make armour that lets you breathe under water."]
+			icon: "iceandfire:sea_serpent_fang"
+			id: "7460D414AEF2D105"
+			rewards: [
+				{
+					id: "269642330201A3CB"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+				{
+					id: "24DEE7BC4A741E8B"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					entity: "iceandfire:sea_serpent"
+					id: "50059E767B788FDD"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Sea Serpent"
+			x: 7.6000000000000005d
+			y: -4.8d
+		}
+		{
+			dependencies: ["494DBD89B37F2167"]
+			description: ["L_Ender's Cataclysm adds huge bosses in their own structures. The Netherite Monstrosity sleeps in a soul black-smith forge in the Nether."]
+			icon: "cataclysm:ancient_metal_ingot"
+			id: "2FE4C4E7D68AB936"
+			rewards: [
+				{
+					id: "48A84143C26EB588"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					entity: "cataclysm:netherite_monstrosity"
+					id: "1B253B850076CE69"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Netherite Monstrosity"
+			x: -2.2d
+			y: -7.2d
+		}
+		{
+			dependencies: ["494DBD89B37F2167"]
+			description: ["Ignis is a burning knight in the Nether's burning arena. Its drops make ignitium."]
+			icon: "cataclysm:ignitium_ingot"
+			id: "18914B171DE30D7C"
+			rewards: [
+				{
+					id: "2B9AC91F7CBFAA7F"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					entity: "cataclysm:ignis"
+					id: "3DDA07CCA3752D4B"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Ignis"
+			x: -4.0d
+			y: -7.2d
+		}
+		{
+			dependencies: ["494DBD89B37F2167"]
+			description: ["The Ancient Remnant is buried in a desert tomb."]
+			icon: "cataclysm:cursium_ingot"
+			id: "5202010408C330B2"
+			rewards: [
+				{
+					id: "691E6F140D7D77A8"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					entity: "cataclysm:ancient_remnant"
+					id: "2E8DBE49E7D72D55"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Ancient Remnant"
+			x: -5.800000000000001d
+			y: -7.2d
+		}
+		{
+			dependencies: ["494DBD89B37F2167"]
+			description: ["The Harbinger is a war machine in a factory deep underground."]
+			icon: "cataclysm:witherite_ingot"
+			id: "52517D91269433DE"
+			rewards: [
+				{
+					id: "1305F995FB99101F"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					entity: "cataclysm:the_harbinger"
+					id: "1BCFC3D19D585E44"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Harbinger"
+			x: -7.6000000000000005d
+			y: -7.2d
+		}
+		{
+			dependencies: ["494DBD89B37F2167"]
+			description: ["Maledictus haunts a frosted prison in the snowy mountains."]
+			icon: "cataclysm:mechanical_fusion_anvil"
+			id: "2AC6852E17910001"
+			rewards: [
+				{
+					id: "7085227BB87A0C14"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					entity: "cataclysm:maledictus"
+					id: "39DC6068FD46B0E3"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Maledictus"
+			x: -9.4d
+			y: -7.2d
+		}
+		{
+			dependencies: ["494DBD89B37F2167"]
+			description: ["Scylla is a storm-calling boss of the sea, and one of Cataclysm's hardest fights."]
+			icon: "cataclysm:void_core"
+			id: "540BDDD03DC30B34"
+			rewards: [
+				{
+					id: "4DDCDFB5C298EA64"
+					item: "aof_buddies:legendary_reward_crate"
+					type: "item"
+				}
+				{
+					id: "2617326BAB230D1C"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					entity: "cataclysm:scylla"
+					id: "1E71DD6396D3ABA5"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Scylla"
+			x: -11.2d
+			y: -7.2d
+		}
+		{
+			dependencies: ["494DBD89B37F2167"]
+			description: ["The Wroughtnaut stands in an underground chamber. Hit it in the back after it swings."]
+			icon: "mowziesmobs:wrought_axe"
+			id: "10ED6B39CC8CC0DA"
+			rewards: [
+				{
+					id: "235333CD8B264B31"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "aof_stone_circle"
+			tasks: [
+				{
+					entity: "mowziesmobs:ferrous_wroughtnaut"
+					id: "1370F4CC8B47E345"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Ferrous Wroughtnaut"
+			x: 2.2d
+			y: -7.2d
+		}
+		{
+			dependencies: ["494DBD89B37F2167"]
+			description: ["The Frostmaw sleeps in snowy biomes. Its ice crystal freezes enemies."]
+			icon: "mowziesmobs:ice_crystal"
+			id: "10C2CD2F308AF16B"
+			rewards: [
+				{
+					id: "444162E39A62C0EB"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "aof_stone_circle"
+			tasks: [
+				{
+					entity: "mowziesmobs:frostmaw"
+					id: "22D387AF038E7F64"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Frostmaw"
+			x: 4.0d
+			y: -7.2d
+		}
+		{
+			dependencies: ["494DBD89B37F2167"]
+			description: ["Umvuthi leads the Umvuthana in the savanna."]
+			icon: "mowziesmobs:sol_visage"
+			id: "436FA715DE41F492"
+			rewards: [
+				{
+					id: "4803BBEC98636597"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "aof_stone_circle"
+			tasks: [
+				{
+					entity: "mowziesmobs:umvuthi"
+					id: "67EB5B1AE4B3101D"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Umvuthi the Sunbird"
+			x: 5.800000000000001d
+			y: -7.2d
+		}
+		{
+			dependencies: ["494DBD89B37F2167"]
+			description: ["Bosses of Mass Destruction: the Night Lich waits at the top of a tower in the snow."]
+			icon: "bosses_of_mass_destruction:soul_star"
+			id: "2F3F5E6AB496A900"
+			rewards: [
+				{
+					id: "49F548F5F37A1D4B"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "aof_stone_circle"
+			tasks: [
+				{
+					entity: "bosses_of_mass_destruction:lich"
+					id: "6E79A0FC3124A842"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Night Lich"
+			x: 7.6000000000000005d
+			y: -7.2d
+		}
+		{
+			dependencies: ["494DBD89B37F2167"]
+			description: ["The Void Blossom grows in a cavern deep underground."]
+			icon: "bosses_of_mass_destruction:void_thorn"
+			id: "170CE8626EF6E1B5"
+			rewards: [
+				{
+					id: "291D471FAB63C0C5"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "aof_stone_circle"
+			tasks: [
+				{
+					entity: "bosses_of_mass_destruction:void_blossom"
+					id: "716C085C4145F79A"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Void Blossom"
+			x: 9.4d
+			y: -7.2d
+		}
+		{
+			dependencies: ["494DBD89B37F2167"]
+			description: ["The Gauntlet guards an arena in the Nether."]
+			icon: "bosses_of_mass_destruction:obsidian_heart"
+			id: "3D6B69CFCC20F807"
+			rewards: [
+				{
+					id: "16FCE71D0A4E679F"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					id: "594122E47868E985"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "aof_stone_circle"
+			tasks: [
+				{
+					entity: "bosses_of_mass_destruction:gauntlet"
+					id: "5B1E2CAC99025F78"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Gauntlet"
+			x: 11.2d
+			y: -7.2d
+		}
+		{
+			dependencies: ["16A4D22D7A1BBFDA"]
+			description: ["The Dead King rests in the catacombs. Defeat him for some of the best magic loot in Iron's Spells."]
+			icon: "irons_spellbooks:dead_king_phylactery"
+			id: "4D1C40533B577F7C"
+			rewards: [
+				{
+					id: "254703D34C6FFFE8"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					entity: "irons_spellbooks:dead_king"
+					id: "19D1216E92A22D18"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Dead King"
+			x: -2.2d
+			y: -9.6d
+		}
+		{
+			dependencies: ["16A4D22D7A1BBFDA"]
+			description: ["Marium's Soulslike Weaponry: moonstone ore is the start of its weapons, made at its forge."]
+			icon: "soulsweapons:moonstone"
+			id: "1EF566674C0C8813"
+			rewards: [
+				{
+					id: "2E8ACE05C0B870F9"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "38660FC9852B78CA"
+					item: "soulsweapons:moonstone"
+					type: "item"
+				}
+			]
+			title: "Moonstone"
+			x: -4.0d
+			y: -9.6d
+		}
+		{
+			dependencies: ["16A4D22D7A1BBFDA"]
+			description: ["The Old Champion's remains guard a ruin, with a strong weapon for whoever beats it."]
+			icon: "soulsweapons:moonstone"
+			id: "2EB41EB848AAA191"
+			rewards: [
+				{
+					id: "4D6BCEF548828083"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					entity: "soulsweapons:draugr_boss"
+					id: "4EB238F79AB09731"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Old Champion"
+			x: -5.800000000000001d
+			y: -9.6d
+		}
+		{
+			dependencies: ["16A4D22D7A1BBFDA"]
+			description: ["The Fallen Icon fights in two phases and calls down beams of moonlight."]
+			icon: "soulsweapons:moonlight_greatsword"
+			id: "79A2C78D476D6F9E"
+			rewards: [
+				{
+					id: "12055988545D28A9"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					entity: "soulsweapons:moonknight"
+					id: "50E471128BDFCDCF"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Fallen Icon"
+			x: -7.6000000000000005d
+			y: -9.6d
+		}
+		{
+			dependencies: ["16A4D22D7A1BBFDA"]
+			description: ["The Chaos Monarch drops its crown, a strong but cursed reward."]
+			icon: "soulsweapons:chaos_crown"
+			id: "2DB6271655AA9862"
+			rewards: [
+				{
+					id: "3A5DD737F776E487"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					entity: "soulsweapons:chaos_monarch"
+					id: "7BBCEF1A15B35EF9"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Chaos Monarch"
+			x: -9.4d
+			y: -9.6d
+		}
+		{
+			dependencies: ["16A4D22D7A1BBFDA"]
+			description: ["Born in Chaos fills the nights with new monsters. Dark metal from their drops makes its gear."]
+			icon: "born_in_chaos_v1:dark_metal_ingot"
+			id: "7F07B8A434A16234"
+			rewards: [
+				{
+					id: "15E06C997551E144"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "201C457FBF360D43"
+					item: "born_in_chaos_v1:dark_metal_ingot"
+					type: "item"
+				}
+			]
+			title: "Dark Metal"
+			x: -11.2d
+			y: -9.6d
+		}
+		{
+			dependencies: ["16A4D22D7A1BBFDA"]
+			description: ["Sir Pumpkinhead rides out on autumn nights at the head of his army."]
+			icon: "born_in_chaos_v1:evilometer"
+			id: "37A0754AAA5DD78F"
+			rewards: [
+				{
+					id: "724DD130F8288610"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					id: "775234CC32A56182"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					entity: "born_in_chaos_v1:sir_pumpkinhead"
+					id: "7D101A91847B8FA7"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Sir Pumpkinhead"
+			x: -13.0d
+			y: -9.6d
+		}
+		{
+			dependencies: ["16A4D22D7A1BBFDA"]
+			description: ["The Book of Dragons covers the dragons you can train and ride: where they live, what they eat, and how to win their trust."]
+			icon: "bookofdragons:book_of_dragons"
+			id: "326727164BA856EF"
+			rewards: [
+				{
+					id: "4850DFB256C80765"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "64DB74CE84710169"
+					item: "bookofdragons:book_of_dragons"
+					type: "item"
+				}
+			]
+			title: "The Book of Dragons"
+			x: 2.2d
+			y: -9.6d
+		}
+		{
+			dependencies: ["326727164BA856EF"]
+			description: ["Roost maps lead to where each kind of dragon nests."]
+			icon: "bookofdragons:cliff_roost_map"
+			id: "211C3A61C830DC82"
+			rewards: [
+				{
+					id: "1FCE5BDBE3EDB793"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "4A3FA27C8D8D3875"
+					item: "bookofdragons:cliff_roost_map"
+					type: "item"
+				}
+			]
+			title: "Finding a Roost"
+			x: 4.0d
+			y: -9.6d
+		}
+		{
+			dependencies: ["211C3A61C830DC82"]
+			description: ["Once you have trained a dragon, the whistle calls it to you."]
+			icon: "bookofdragons:dragon_whistle"
+			id: "6E8B4348911E2F34"
+			rewards: [
+				{
+					id: "1C9E0300CA2AE577"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "4ED325CD2500FE42"
+					item: "bookofdragons:dragon_whistle"
+					type: "item"
+				}
+			]
+			title: "The Dragon Whistle"
+			x: 5.800000000000001d
+			y: -9.6d
+		}
+		{
+			dependencies: ["6E8B4348911E2F34"]
+			description: ["Gronckle iron is the strongest metal of the dragon riders, worked on the viking anvil."]
+			icon: "bookofdragons:gronckle_iron"
+			id: "5B83221BACD47619"
+			rewards: [
+				{
+					id: "15212070F14E700B"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "23F4A84441FF1171"
+					item: "bookofdragons:gronckle_iron"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "203D145BF3176736"
+					item: "bookofdragons:viking_anvil"
+					type: "item"
+				}
+			]
+			title: "Gronckle Iron"
+			x: 7.6000000000000005d
+			y: -9.6d
+		}
+		{
+			dependencies: ["5B83221BACD47619"]
+			description: ["Armour made from shed dragon scales shrugs off fire."]
+			icon: "bookofdragons:fireproof_scalemail"
+			id: "2CDD3E5168D8E315"
+			rewards: [
+				{
+					id: "15B90C013656D0A0"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					id: "20CE2C2DE2758F16"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "3A234D2B55665364"
+					item: "bookofdragons:fireproof_scalemail"
+					type: "item"
+				}
+			]
+			title: "Fireproof Scalemail"
+			x: 9.4d
+			y: -9.6d
+		}
+	]
+	title: "Legends of the Deep"
+	subtitle: ["Other realms, great beasts and dragons."]
+}

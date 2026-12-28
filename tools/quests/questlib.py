@@ -42,15 +42,16 @@ class Chapter:
         s.quests.append(Quest(key, title, icon, at, section, list(deps or []), list(tasks), list(rewards), list(desc),
                               shape, size, subtitle, optional, dep_any))
 
-    def row(s, section, after, start, entries, step=(1.8, 0), label=True):
+    def row(s, section, after, start, entries, step=(1.8, 0), label=True, free=False):
         """A straight chain: each entry needs the one before it (the first needs `after`). An entry is
         (key, title, icon, tasks, rewards, desc) plus an optional dict of q() options; 'deps' there replaces the chain.
-        The section label goes above the middle of the row."""
+        The section label goes above the middle of the row. free=True: every entry needs only `after` (things that
+        can be done in any order, like bosses); the lines still run straight along the row."""
         prev, xs = after, []
         for i, e in enumerate(entries):
             key, title, icon, tasks, rewards, desc = e[:6]
             kw = dict(e[6]) if len(e) > 6 else {}
-            deps = kw.pop('deps', [prev] if prev else [])
+            deps = kw.pop('deps', [after] if free and after else ([prev] if prev else []))
             x, y = start[0] + step[0] * i, start[1] + step[1] * i
             s.q(key, title, icon, at=(x, y), section=section, deps=deps, tasks=tasks, rewards=rewards, desc=desc, **kw)
             prev = key; xs.append(x)

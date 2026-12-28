@@ -138,7 +138,7 @@ ch.row('letters', 'stone_pick', (-2.2, -4.2), step=L, entries=[
     ('bounty', 'The Bounty Board', 'bountiful:bountyboard', [item('bountiful:bountyboard')], [give('minecraft:emerald', 4), xp(40)],
      ['Bounty boards in villages post jobs that pay in emeralds and loot. Build one at home and the bounties come to '
       'you.']),
-])
+], free=True)
 ch.row('farm', 'stone_pick', (2.2, -4.2), step=R, entries=[
     ('calendar', 'A Calendar', 'sereneseasons:calendar', [item('sereneseasons:calendar')], [give('minecraft:wheat_seeds', 16), xp(25)],
      ['The seasons change as the days go by, and most crops only grow in some of them. The calendar tells you the '
@@ -238,7 +238,7 @@ ch.row('arms', 'iron_kit', (2.2, -9.4), step=R, entries=[
       'and many pieces can be dyed or decorated.']),
     ('heater', 'A Knight\'s Shield', 'magistuarmory:iron_heatershield', [item('magistuarmory:iron_heatershield')], [crate('common'), xp(50)],
      ['Heater shields block like a vanilla shield and hold a banner\'s pattern.']),
-])
+], free=True)
 
 # ------------------------------------------------------------------ beside Diamonds
 ch.row('steam', 'diamonds', (-2.2, -11.8), step=L, entries=[

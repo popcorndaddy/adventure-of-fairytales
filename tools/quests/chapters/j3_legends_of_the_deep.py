@@ -128,7 +128,7 @@ ch.row('caves', 'bestiary', (2.2, -2.4), step=R, entries=[
      ['The forlorn hollows are the darkest caves of all. The dreadbow is made from what lives there.']),
     ('caves_boss', 'The Luxtructosaurus', 'alexscaves:primordial_helmet', K('alexscaves:luxtructosaurus'), [crate('epic'), xp(200)],
      ['The Luxtructosaurus is a burning giant found in the primordial caves\' volcanoes.']),
-])
+], free=True)
 
 # ---- beside the dragon bones
 ch.row('sea', 'dragonbone', (-2.2, -4.8), step=L, entries=[
@@ -142,7 +142,7 @@ ch.row('sea', 'dragonbone', (-2.2, -4.8), step=L, entries=[
      ['The Kraken rises at sea near sunken ships. Its teeth make the kraken trident.']),
     ('leviathan', 'The Leviathan', 'cataclysm:tidal_claws', K('cataclysm:the_leviathan'), [crate('epic'), xp(250)],
      ['The Leviathan lives in the sunken city deep under the ocean. Bring water breathing and a lot of armour.']),
-])
+], free=True)
 ch.row('iaf', 'dragonbone', (2.2, -4.8), step=R, entries=[
     ('cyclops', 'The Cyclops', 'iceandfire:cyclops_eye', K('iceandfire:cyclops'), [xp(100)],
      ['Cyclopes keep sheep near their caves by the shore. Their eye works as a light that weakens nearby monsters.']),
@@ -152,7 +152,7 @@ ch.row('iaf', 'dragonbone', (2.2, -4.8), step=R, entries=[
      ['The Ice and Fire hydra lives in swamps. Every head you cut off grows back as two unless you burn it.']),
     ('serpent', 'The Sea Serpent', 'iceandfire:sea_serpent_fang', K('iceandfire:sea_serpent'), [crate('rare'), xp(150)],
      ['Sea serpents swim in deep oceans. Their scales make armour that lets you breathe under water.']),
-])
+], free=True)
 
 # ---- beside Slay a Dragon: the great bosses
 ch.row('cataclysm', 'dragon', (-2.2, -7.2), step=L, entries=[
@@ -169,7 +169,7 @@ ch.row('cataclysm', 'dragon', (-2.2, -7.2), step=L, entries=[
      ['Maledictus haunts a frosted prison in the snowy mountains.']),
     ('scylla', 'Scylla', 'cataclysm:void_core', K('cataclysm:scylla'), [crate('legendary'), xp(300)],
      ['Scylla is a storm-calling boss of the sea, and one of Cataclysm\'s hardest fights.']),
-])
+], free=True)
 ch.row('beasts', 'dragon', (2.2, -7.2), step=R, entries=[
     ('wroughtnaut', 'The Ferrous Wroughtnaut', 'mowziesmobs:wrought_axe', K('mowziesmobs:ferrous_wroughtnaut'), [xp(150)],
      ['The Wroughtnaut stands in an underground chamber. Hit it in the back after it swings.']),
@@ -183,7 +183,7 @@ ch.row('beasts', 'dragon', (2.2, -7.2), step=R, entries=[
      ['The Void Blossom grows in a cavern deep underground.']),
     ('gauntlet', 'The Gauntlet', 'bosses_of_mass_destruction:obsidian_heart', K('bosses_of_mass_destruction:gauntlet'), [crate('epic'), xp(200)],
      ['The Gauntlet guards an arena in the Nether.']),
-])
+], free=True)
 
 # ---- beside the dragon forge
 ch.row('souls', 'forge', (-2.2, -9.6), step=L, entries=[
@@ -199,9 +199,9 @@ ch.row('souls', 'forge', (-2.2, -9.6), step=L, entries=[
      ['The Chaos Monarch drops its crown, a strong but cursed reward.']),
     ('dark_metal', 'Dark Metal', 'born_in_chaos_v1:dark_metal_ingot', [item('born_in_chaos_v1:dark_metal_ingot', 4)], [xp(60)],
      ['Born in Chaos fills the nights with new monsters. Dark metal from their drops makes its gear.']),
-    ('pumpkinhead', 'Lord Pumpkinhead', 'born_in_chaos_v1:evilometer', K('born_in_chaos_v1:lord_pumpkinhead'), [crate('epic'), xp(200)],
-     ['Lord Pumpkinhead rides out on autumn nights at the head of his army.']),
-])
+    ('pumpkinhead', 'Sir Pumpkinhead', 'born_in_chaos_v1:evilometer', K('born_in_chaos_v1:sir_pumpkinhead'), [crate('epic'), xp(200)],
+     ['Sir Pumpkinhead rides out on autumn nights at the head of his army.']),
+], free=True)
 ch.row('httyd', 'forge', (2.2, -9.6), step=R, entries=[
     ('book_dragons', 'The Book of Dragons', 'bookofdragons:book_of_dragons', [item('bookofdragons:book_of_dragons')], [xp(40)],
      ['The Book of Dragons covers the dragons you can train and ride: where they live, what they eat, and how to win '

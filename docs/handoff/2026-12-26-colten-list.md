@@ -215,3 +215,13 @@ a slide-in rank-up tab and a badge on the inventory tab.
 - Server-tested: signatures run, Hunter's Mark marks up to 10, Shadowstep teleports, Volley arms. NOT tested: Shield
   Charge hits, Volley arrows, Earthbreaker, Mana Surge (no Iron's on the bench), masteries, the screen, tab, notice,
   badges in chat. All need his in-game check.
+
+## 27 Dec, evening: the questbook rebuilt (Main)
+- Owner: few big chapters, linear, no hard locks, at most 400 quests, no more previews. Done as four chapters (306
+  quests with the three kept old chapters), written by `tools/quests/chapters/j1..j4*.py`, built into
+  `overrides/config/ftbquests/quests` by `tools/quests/build_pack.sh`. The old 41 chapters and
+  `tools/fairy_quests_new.py` are gone. Every item, entity and advancement id is checked against the pack's own lists.
+- Not yet: Mystical Bees chapter (waits for the mod), the Fairytale Crown story chapter (waits for the new story), and
+  nothing is seen in game. The eye quests follow the current boss route in `boss_route_pages_and_loot.js`; if the new
+  story changes which boss carries which eye, rebuild j4.
+- Not installed: goes in with everything else at the end.

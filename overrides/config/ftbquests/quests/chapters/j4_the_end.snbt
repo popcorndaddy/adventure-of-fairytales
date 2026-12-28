@@ -1,0 +1,836 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "j4_the_end"
+	group: "5CA42CEE80008DA5"
+	icon: "minecraft:ender_eye"
+	id: "2EBA71250DBD2BD8"
+	images: [
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 17.4d
+			hover: [ ]
+			image: "aof:textures/quests/glow.png"
+			order: -2
+			rotation: 0.0d
+			width: 32.4d
+			x: 0.0d
+			y: -4.7d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 1.3888888888888888d
+			hover: [ ]
+			image: "aof:textures/quests/j4_the_end/banner.png"
+			order: 1
+			rotation: 0.0d
+			width: 9.0d
+			x: 0.0d
+			y: -12.094444444444445d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j4_the_end/label_eyes_a.png"
+			order: 1
+			rotation: 0.0d
+			width: 5.750000000000001d
+			x: -6.699999999999999d
+			y: -1.05d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j4_the_end/label_eyes_b.png"
+			order: 1
+			rotation: 0.0d
+			width: 5.4d
+			x: 6.699999999999999d
+			y: -1.05d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j4_the_end/label_city.png"
+			order: 1
+			rotation: 0.0d
+			width: 3.3000000000000003d
+			x: -3.1d
+			y: -5.85d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j4_the_end/label_kitchen.png"
+			order: 1
+			rotation: 0.0d
+			width: 3.75d
+			x: 3.1d
+			y: -5.85d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j4_the_end/label_cataclysm.png"
+			order: 1
+			rotation: 0.0d
+			width: 6.1000000000000005d
+			x: -3.5d
+			y: -8.25d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j4_the_end/label_bomd.png"
+			order: 1
+			rotation: 0.0d
+			width: 4.6000000000000005d
+			x: 3.5d
+			y: -8.25d
+		}
+	]
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["The End portal in this world needs twelve different eyes, and they cannot be crafted. Each one is carried by one of the great bosses of the world, and every player who fights the boss gets their own.", "", "Any eye that did not come from a boss crumbles to dust. Tick this quest to see which boss holds each one."]
+			icon: "minecraft:ender_eye"
+			id: "146618787378EE1C"
+			rewards: [
+				{
+					id: "116CC9C32993449B"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+			]
+			shape: "aof_violet_gear"
+			size: 2.0d
+			subtitle: "Chapter IV"
+			tasks: [
+				{
+					id: "1DEF12BCB100B9FE"
+					type: "checkmark"
+				}
+			]
+			title: "The Way to the End"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["146618787378EE1C"]
+			description: ["The Ferrous Wroughtnaut carries this eye. It stands in a chamber underground."]
+			icon: "endrem:lost_eye"
+			id: "3756858133004FBE"
+			rewards: [
+				{
+					id: "2E3832B76E467E41"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "6E0E827416FD9924"
+					item: "endrem:lost_eye"
+					type: "item"
+				}
+			]
+			title: "The Lost Eye"
+			x: -2.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["146618787378EE1C"]
+			description: ["The Frostmaw carries this eye. It sleeps in snowy lands."]
+			icon: "endrem:cold_eye"
+			id: "7F8F2FBC151F40B0"
+			rewards: [
+				{
+					id: "1F1F967F59DF9FC4"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "1D3783FBF4050116"
+					item: "endrem:cold_eye"
+					type: "item"
+				}
+			]
+			title: "The Cold Eye"
+			x: -4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["146618787378EE1C"]
+			description: ["Umvuthi the Sunbird carries this eye. It leads the Umvuthana in the savanna."]
+			icon: "endrem:rogue_eye"
+			id: "500419BA97AC6CD6"
+			rewards: [
+				{
+					id: "2E5F4676EDB2257D"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "567BF1F96B4E7F5B"
+					item: "endrem:rogue_eye"
+					type: "item"
+				}
+			]
+			title: "The Rogue Eye"
+			x: -5.800000000000001d
+			y: 0.0d
+		}
+		{
+			dependencies: ["146618787378EE1C"]
+			description: ["Sir Pumpkinhead carries this eye. He rides out on autumn nights."]
+			icon: "endrem:witch_eye"
+			id: "772BFDC260EB9BFC"
+			rewards: [
+				{
+					id: "1DCF12B99BA4C50D"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "6A35E4CAC4DA8D08"
+					item: "endrem:witch_eye"
+					type: "item"
+				}
+			]
+			title: "The Witch Eye"
+			x: -7.6000000000000005d
+			y: 0.0d
+		}
+		{
+			dependencies: ["146618787378EE1C"]
+			description: ["The Dead King carries this eye. He rests in the catacombs."]
+			icon: "endrem:undead_eye"
+			id: "1D4984B3465EE372"
+			rewards: [
+				{
+					id: "103222C40DB06D38"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "583A7BDB93F73E46"
+					item: "endrem:undead_eye"
+					type: "item"
+				}
+			]
+			title: "The Undead Eye"
+			x: -9.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["146618787378EE1C"]
+			description: ["The Twilight Lich carries this eye. It waits at the top of its tower in the Twilight Forest."]
+			icon: "endrem:magical_eye"
+			id: "514A5FE4FD50743F"
+			rewards: [
+				{
+					id: "3CEBDC15E20C7C63"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "6493B037AFB45E86"
+					item: "endrem:magical_eye"
+					type: "item"
+				}
+			]
+			title: "The Magical Eye"
+			x: -11.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["146618787378EE1C"]
+			description: ["Captain Cornelia carries this eye. She sails the frozen seas."]
+			icon: "endrem:black_eye"
+			id: "561B5E3C91B1B76B"
+			rewards: [
+				{
+					id: "1D7B87D9DC66C380"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "2FA37C59CCF66744"
+					item: "endrem:black_eye"
+					type: "item"
+				}
+			]
+			title: "The Black Eye"
+			x: 2.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["146618787378EE1C"]
+			description: ["The Night Lich carries this eye. It waits in a tower in the snow."]
+			icon: "endrem:evil_eye"
+			id: "128EAD5F3F69C491"
+			rewards: [
+				{
+					id: "2346A1D5A274790D"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "2AE4DF611B802C0F"
+					item: "endrem:evil_eye"
+					type: "item"
+				}
+			]
+			title: "The Evil Eye"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["146618787378EE1C"]
+			description: ["The Sandworm carries this eye. It hunts under the desert sand."]
+			icon: "endrem:exotic_eye"
+			id: "2633CC957F2E29C1"
+			rewards: [
+				{
+					id: "34898F664149996E"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "535C1C6DF229005A"
+					item: "endrem:exotic_eye"
+					type: "item"
+				}
+			]
+			title: "The Exotic Eye"
+			x: 5.800000000000001d
+			y: 0.0d
+		}
+		{
+			dependencies: ["146618787378EE1C"]
+			description: ["The Ancient Remnant carries this eye. It is buried in a desert tomb."]
+			icon: "endrem:old_eye"
+			id: "2AEF967DEE8643AF"
+			rewards: [
+				{
+					id: "2E4AC2E882FEA1E0"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "52AB394AC22D3CCB"
+					item: "endrem:old_eye"
+					type: "item"
+				}
+			]
+			title: "The Old Eye"
+			x: 7.6000000000000005d
+			y: 0.0d
+		}
+		{
+			dependencies: ["146618787378EE1C"]
+			description: ["The Leviathan carries this eye. It lives in a sunken city deep under the ocean."]
+			icon: "endrem:guardian_eye"
+			id: "4CFD0C5FEB27C5FF"
+			rewards: [
+				{
+					id: "6993399A9CDF1CBD"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "16C402358B05B08A"
+					item: "endrem:guardian_eye"
+					type: "item"
+				}
+			]
+			title: "The Guardian Eye"
+			x: 9.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["146618787378EE1C"]
+			description: ["The Netherite Monstrosity carries this eye. It sleeps in a forge in the Nether."]
+			icon: "endrem:nether_eye"
+			id: "38B83C8F6C8255CA"
+			rewards: [
+				{
+					id: "5CB6BA98513DA03F"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "7CDDDE62FAC0F725"
+					item: "endrem:nether_eye"
+					type: "item"
+				}
+			]
+			title: "The Nether Eye"
+			x: 11.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["146618787378EE1C"]
+			description: ["The Ancient Gatekeeper guards the End portal room. Nobody passes it without a fight.", "", "Put the twelve eyes into the portal frame to open the way."]
+			icon: "minecraft:end_portal_frame"
+			id: "2076CADBACF0A2A1"
+			rewards: [
+				{
+					id: "71F3704FF30E4556"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					command: "/class progress {p} 150"
+					elevate_perms: true
+					id: "4F2537B0619D5C18"
+					silent: true
+					type: "command"
+				}
+				{
+					id: "375ED9BBE14EFE31"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "aof_gold_hexagon"
+			size: 1.6d
+			subtitle: "Milestone"
+			tasks: [
+				{
+					entity: "aof_buddies:gatekeeper"
+					id: "2C86BF3B341183EC"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Ancient Gatekeeper"
+			x: 0.0d
+			y: -2.4d
+		}
+		{
+			dependencies: ["2076CADBACF0A2A1"]
+			description: ["The End is a dark island in the void. The dragon heals from the crystals on top of the obsidian pillars: break them first. Some are caged and need climbing or a good bow."]
+			icon: "minecraft:end_stone"
+			id: "71A7B77CBF3D62F0"
+			rewards: [
+				{
+					count: 8
+					id: "61CA66F1F6A18B73"
+					item: "minecraft:ender_pearl"
+					type: "item"
+				}
+				{
+					id: "39E72BDBEBFCC479"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					dimension: "minecraft:the_end"
+					id: "15F640E4EA042305"
+					type: "dimension"
+				}
+			]
+			title: "The End"
+			x: 0.0d
+			y: -4.8d
+		}
+		{
+			dependencies: ["71A7B77CBF3D62F0"]
+			description: ["Kill the Ender Dragon. A gateway opens to the outer islands, where the End cities are."]
+			icon: "minecraft:dragon_head"
+			id: "4544DB50F3B2D80D"
+			rewards: [
+				{
+					id: "68A90C9F97B9BB0E"
+					item: "aof_buddies:legendary_reward_crate"
+					type: "item"
+				}
+				{
+					command: "/class progress {p} 200"
+					elevate_perms: true
+					id: "660FE855D6B2D9D1"
+					silent: true
+					type: "command"
+				}
+				{
+					id: "1B36E75EBF4D021C"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "aof_gold_hexagon"
+			size: 1.6d
+			subtitle: "Milestone"
+			tasks: [
+				{
+					entity: "minecraft:ender_dragon"
+					id: "2AFBD1183B5C97DF"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Ender Dragon"
+			x: 0.0d
+			y: -7.2d
+		}
+		{
+			dependencies: ["4544DB50F3B2D80D"]
+			description: ["The dragon leaves its egg on the portal. Push it off with a piston or hit it once and catch it where it lands.", "", "With an elytra, the whole world is open to you."]
+			icon: "minecraft:dragon_egg"
+			id: "260DFE7FD97F76DE"
+			rewards: [
+				{
+					id: "29B0B2D648DF83CB"
+					item: "aof_buddies:legendary_reward_crate"
+					type: "item"
+				}
+				{
+					id: "69ED5D5D3ECBD2F8"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "aof_gold_hexagon"
+			size: 1.8d
+			subtitle: "Chapter goal"
+			tasks: [
+				{
+					consume_items: false
+					id: "65ECBE54803733A2"
+					item: "minecraft:dragon_egg"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "5E442B0A041BC207"
+					item: "minecraft:elytra"
+					type: "item"
+				}
+			]
+			title: "Beyond"
+			x: 0.0d
+			y: -9.4d
+		}
+		{
+			dependencies: ["71A7B77CBF3D62F0"]
+			description: ["Shulkers guard the End cities. Two shells and a chest make a shulker box, which keeps its items when you break it."]
+			icon: "minecraft:shulker_box"
+			id: "3E686F6373953C87"
+			rewards: [
+				{
+					id: "5BFF52B0A3E36E38"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 2L
+					id: "5A86FA8CD6F0FD13"
+					item: "minecraft:shulker_shell"
+					type: "item"
+				}
+			]
+			title: "Shulker Boxes"
+			x: -2.2d
+			y: -4.8d
+		}
+		{
+			dependencies: ["3E686F6373953C87"]
+			description: ["Some End cities have a ship. The elytra hangs inside it. Fireworks push you through the air."]
+			icon: "minecraft:elytra"
+			id: "4CFED5EE21ACB19D"
+			rewards: [
+				{
+					id: "32BAC994A6A3D435"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					id: "499532FA313732CC"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "34FEE66A2A98507E"
+					item: "minecraft:elytra"
+					type: "item"
+				}
+			]
+			title: "Wings of the End"
+			x: -4.0d
+			y: -4.8d
+		}
+		{
+			dependencies: ["71A7B77CBF3D62F0"]
+			description: ["Ender's Delight cooks with what grows and lives in the End. Its stove is made from end stone."]
+			icon: "endersdelight:endstone_stove"
+			id: "3DA7167B79223F70"
+			rewards: [
+				{
+					id: "5972814FB6C5F0CF"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "37A4524AA0C4E69F"
+					item: "endersdelight:endstone_stove"
+					type: "item"
+				}
+			]
+			title: "An End Stone Stove"
+			x: 2.2d
+			y: -4.8d
+		}
+		{
+			dependencies: ["3DA7167B79223F70"]
+			description: ["End meals give effects you cannot get any other way."]
+			icon: "endersdelight:ender_paella"
+			id: "78A105E430FA42B7"
+			rewards: [
+				{
+					id: "1763E3CFBDBC5CE7"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+				{
+					id: "6EB9CECD3BB2A43E"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "1963F136B60D2071"
+					item: "endersdelight:ender_paella"
+					type: "item"
+				}
+			]
+			title: "Ender Paella"
+			x: 4.0d
+			y: -4.8d
+		}
+		{
+			dependencies: ["4544DB50F3B2D80D"]
+			description: ["The Ender Guardian waits in a ruined castle on the outer islands."]
+			icon: "cataclysm:enderite_ingot"
+			id: "69CDB9F7D887F67B"
+			rewards: [
+				{
+					id: "2C546F94753200B0"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					entity: "cataclysm:ender_guardian"
+					id: "49D0CF499283BC5F"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Ender Guardian"
+			x: -2.6d
+			y: -7.2d
+		}
+		{
+			dependencies: ["69CDB9F7D887F67B"]
+			description: ["Enderite from the Guardian makes Cataclysm's End gear."]
+			icon: "cataclysm:enderite_ingot"
+			id: "31F4BA2075A8B531"
+			rewards: [
+				{
+					id: "5E63BB973AF8E526"
+					item: "aof_buddies:legendary_reward_crate"
+					type: "item"
+				}
+				{
+					id: "281D2B186C0360BB"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 2L
+					id: "3CAD4D8FA32B16EE"
+					item: "cataclysm:enderite_ingot"
+					type: "item"
+				}
+			]
+			title: "Enderite"
+			x: -4.4d
+			y: -7.2d
+		}
+		{
+			dependencies: ["4544DB50F3B2D80D"]
+			description: ["The Obsidilith is a living obsidian pillar on the outer islands. Watch the colour of its runes to know what is coming."]
+			icon: "bosses_of_mass_destruction:obsidian_heart"
+			id: "24A11903734C7920"
+			rewards: [
+				{
+					id: "4BF8462C40B8D0E6"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "aof_stone_circle"
+			tasks: [
+				{
+					entity: "bosses_of_mass_destruction:obsidilith"
+					id: "3438FEFD1E11FA66"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Obsidilith"
+			x: 2.6d
+			y: -7.2d
+		}
+		{
+			dependencies: ["24A11903734C7920"]
+			description: ["The Obsidilith's heart makes a charm that shields you from damage."]
+			icon: "bosses_of_mass_destruction:obsidian_heart"
+			id: "6D262F14949C09E5"
+			rewards: [
+				{
+					id: "6F83FEEEC6ED101A"
+					item: "aof_buddies:legendary_reward_crate"
+					type: "item"
+				}
+				{
+					id: "4C7A6BB28694E60D"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "aof_stone_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "3EE66FFD5DADE947"
+					item: "bosses_of_mass_destruction:obsidian_heart"
+					type: "item"
+				}
+			]
+			title: "Obsidian Heart"
+			x: 4.4d
+			y: -7.2d
+		}
+	]
+	title: "The End and Beyond"
+	subtitle: ["Twelve eyes, the Gatekeeper and the dragon."]
+}

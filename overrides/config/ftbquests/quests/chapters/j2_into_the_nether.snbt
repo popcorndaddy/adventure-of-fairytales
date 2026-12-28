@@ -1,0 +1,1956 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "j2_into_the_nether"
+	group: "5CA42CEE80008DA5"
+	icon: "minecraft:netherrack"
+	id: "3A6268866F965680"
+	images: [
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 25.8d
+			hover: [ ]
+			image: "aof:textures/quests/glow.png"
+			order: -2
+			rotation: 0.0d
+			width: 36.0d
+			x: 0.0d
+			y: -6.3d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 1.5625d
+			hover: [ ]
+			image: "aof:textures/quests/j2_into_the_nether/banner.png"
+			order: 1
+			rotation: 0.0d
+			width: 9.0d
+			x: 0.0d
+			y: -17.98125d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j2_into_the_nether/label_path.png"
+			order: 1
+			rotation: 0.0d
+			width: 3.1500000000000004d
+			x: -2.9d
+			y: 2.6d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j2_into_the_nether/label_irons.png"
+			order: 1
+			rotation: 0.0d
+			width: 4.250000000000001d
+			x: -6.699999999999999d
+			y: -1.05d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j2_into_the_nether/label_ars.png"
+			order: 1
+			rotation: 0.0d
+			width: 3.85d
+			x: 7.6d
+			y: -1.05d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j2_into_the_nether/label_create.png"
+			order: 1
+			rotation: 0.0d
+			width: 4.3500000000000005d
+			x: -7.6d
+			y: -3.45d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j2_into_the_nether/label_forbidden.png"
+			order: 1
+			rotation: 0.0d
+			width: 7.15d
+			x: 4.9d
+			y: -3.45d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j2_into_the_nether/label_hex.png"
+			order: 1
+			rotation: 0.0d
+			width: 2.45d
+			x: -4.9d
+			y: -5.85d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j2_into_the_nether/label_apoth.png"
+			order: 1
+			rotation: 0.0d
+			width: 3.5d
+			x: 4.9d
+			y: -5.85d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j2_into_the_nether/label_arcane.png"
+			order: 1
+			rotation: 0.0d
+			width: 6.550000000000001d
+			x: -7.6d
+			y: -8.25d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j2_into_the_nether/label_tinkers.png"
+			order: 1
+			rotation: 0.0d
+			width: 4.550000000000001d
+			x: 4.9d
+			y: -8.25d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j2_into_the_nether/label_netherite.png"
+			order: 1
+			rotation: 0.0d
+			width: 6.2d
+			x: -4.9d
+			y: -10.65d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/j2_into_the_nether/label_storage.png"
+			order: 1
+			rotation: 0.0d
+			width: 9.250000000000002d
+			x: 4.9d
+			y: -10.65d
+		}
+	]
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			description: ["The Nether is hot, dangerous and full of things you need: blaze rods, nether wart, quartz and ancient debris.", "", "Bring a stack of blocks, food and a way back. Beds and respawn anchors work differently here: a bed explodes."]
+			icon: "minecraft:netherrack"
+			id: "7D707D499919A9F8"
+			rewards: [
+				{
+					id: "780B95467BBF7FDF"
+					item: "aof_buddies:common_reward_crate"
+					type: "item"
+				}
+				{
+					count: 8
+					id: "4478F638341CBE4D"
+					item: "minecraft:golden_carrot"
+					type: "item"
+				}
+			]
+			shape: "aof_crimson_gear"
+			size: 2.0d
+			subtitle: "Chapter II"
+			tasks: [
+				{
+					dimension: "minecraft:the_nether"
+					id: "5F2B8C7FAB1BE397"
+					type: "dimension"
+				}
+			]
+			title: "Into the Nether"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7D707D499919A9F8"]
+			description: ["Blazes spawn in Nether fortresses. Their rods make brewing stands, Blaze Burners and Eyes of Ender."]
+			icon: "minecraft:blaze_rod"
+			id: "5E5669C6652B63C2"
+			rewards: [
+				{
+					count: 16
+					id: "50C636FAED1E30FD"
+					item: "minecraft:snowball"
+					type: "item"
+				}
+				{
+					id: "57F33C8743FF2968"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 6L
+					id: "336DD5C7C3E31458"
+					item: "minecraft:blaze_rod"
+					type: "item"
+				}
+			]
+			title: "Rods of Fire"
+			x: 0.0d
+			y: -2.4d
+		}
+		{
+			dependencies: ["5E5669C6652B63C2"]
+			description: ["Nether wart grows on soul sand and is the base of almost every potion. Blaze powder fuels the brewing stand."]
+			icon: "minecraft:brewing_stand"
+			id: "6CF45ECDA2BE99EE"
+			rewards: [
+				{
+					count: 6
+					id: "40BE99C004E503FA"
+					item: "minecraft:glass_bottle"
+					type: "item"
+				}
+				{
+					id: "40216EC07727655F"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "6301BA8751642A56"
+					item: "minecraft:brewing_stand"
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 8L
+					id: "1E58036722A43289"
+					item: "minecraft:nether_wart"
+					type: "item"
+				}
+			]
+			title: "Brewing"
+			x: 0.0d
+			y: -4.8d
+		}
+		{
+			dependencies: ["6CF45ECDA2BE99EE"]
+			description: ["Ancient debris hides low in the Nether, around Y 15. It does not burn in lava and resists explosions, so beds or TNT can open up large areas to search."]
+			icon: "minecraft:ancient_debris"
+			id: "7773777CE4C60913"
+			rewards: [
+				{
+					id: "4C27B252CAC3D720"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+				{
+					id: "525FA3CF62EA69DB"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_gold_hexagon"
+			size: 1.5d
+			subtitle: "Milestone"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "77E68C064DD9A7C3"
+					item: "minecraft:ancient_debris"
+					type: "item"
+				}
+			]
+			title: "Ancient Debris"
+			x: 0.0d
+			y: -7.2d
+		}
+		{
+			dependencies: ["7773777CE4C60913"]
+			description: ["Four netherite scrap and four gold make a netherite ingot. Upgrade diamond gear at a smithing table with an ingot and a smithing template, found in bastions."]
+			icon: "minecraft:netherite_ingot"
+			id: "13577D0BA97B61C7"
+			rewards: [
+				{
+					id: "36B72A5B4F9C7F7E"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "7D18D35FCA4B67C6"
+					item: "minecraft:netherite_ingot"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "2DAC9315FAA717EF"
+					item: "minecraft:netherite_upgrade_smithing_template"
+					type: "item"
+				}
+			]
+			title: "Netherite"
+			x: 0.0d
+			y: -9.6d
+		}
+		{
+			dependencies: ["13577D0BA97B61C7"]
+			description: ["Wither skeletons in fortresses sometimes drop their skulls. Three skulls on a T of soul sand summon the Wither.", "", "Summon it far from home, or deep underground where it cannot fly away."]
+			icon: "minecraft:wither_skeleton_skull"
+			id: "24DB02607DB6A0D3"
+			rewards: [
+				{
+					count: 2
+					id: "6C3F9194856898BA"
+					item: "minecraft:golden_apple"
+					type: "item"
+				}
+				{
+					id: "34737538511BE665"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 3L
+					id: "1D8DCC283F907C68"
+					item: "minecraft:wither_skeleton_skull"
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 4L
+					id: "3505EC3594079E7B"
+					item: "minecraft:soul_sand"
+					type: "item"
+				}
+			]
+			title: "Skulls of the Damned"
+			x: 0.0d
+			y: -12.0d
+		}
+		{
+			dependencies: ["24DB02607DB6A0D3"]
+			description: ["The Wither fires exploding skulls and gains armour against arrows at half health. Smite, milk for the wither effect, and a strong sword help."]
+			icon: "minecraft:nether_star"
+			id: "6CDD575C23587485"
+			rewards: [
+				{
+					id: "1152FFBCC5A42AC1"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					command: "/class progress {p} 150"
+					elevate_perms: true
+					id: "111E4721E1D79B6B"
+					silent: true
+					type: "command"
+				}
+				{
+					id: "4F552E51086D4140"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					entity: "minecraft:wither"
+					id: "666374B0576CF77E"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "The Wither"
+			x: 0.0d
+			y: -13.4d
+		}
+		{
+			dependencies: ["6CDD575C23587485"]
+			description: ["A beacon on a pyramid of iron, gold, emerald, diamond or netherite blocks gives everyone nearby a lasting effect, such as Haste or Speed.", "", "Chapter III, Legends of the Deep, takes you to other realms and the great beasts of the world."]
+			icon: "minecraft:beacon"
+			id: "5B1B5B4E52F5356A"
+			rewards: [
+				{
+					id: "46D38A24C3763C21"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					count: 9
+					id: "646F74F14AA25F41"
+					item: "minecraft:iron_block"
+					type: "item"
+				}
+				{
+					id: "74AFC4441517AB98"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "aof_gold_hexagon"
+			size: 1.8d
+			subtitle: "Chapter goal"
+			tasks: [
+				{
+					consume_items: false
+					id: "79D7A2E6AE4235E4"
+					item: "minecraft:beacon"
+					type: "item"
+				}
+			]
+			title: "A Beacon"
+			x: 0.0d
+			y: -15.2d
+		}
+		{
+			dependencies: ["7D707D499919A9F8"]
+			description: ["Rank IV makes your path's mastery stronger. Check the path screen (Alt+V) for what changed."]
+			icon: "aof_buddies:emblem_miner"
+			id: "261BAE51C71D0817"
+			rewards: [
+				{
+					id: "1C4A99CF75649CA2"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+				{
+					id: "220BB3D88075A75D"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_violet_hexagon"
+			size: 1.4d
+			tasks: [
+				{
+					advancement: "aof_buddies:path/rank_4"
+					criterion: ""
+					id: "611F95726B3A9D20"
+					type: "advancement"
+				}
+			]
+			title: "Rank IV"
+			x: 0.0d
+			y: 2.6d
+		}
+		{
+			dependencies: ["7D707D499919A9F8"]
+			description: ["Iron's Spells and Spellbooks: the inscription table writes spell scrolls into a spell book. A spell in a book can be cast again and again with mana."]
+			icon: "irons_spellbooks:inscription_table"
+			id: "67BCEB9C9C3406AB"
+			rewards: [
+				{
+					id: "2116A359660D6949"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_sky_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "4E1172CABDFEBDE3"
+					item: "irons_spellbooks:inscription_table"
+					type: "item"
+				}
+			]
+			title: "The Inscription Table"
+			x: -2.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["67BCEB9C9C3406AB"]
+			description: ["Better spell books hold more spells. Press R to cast the selected spell, and hold the key to choose another."]
+			icon: "irons_spellbooks:iron_spell_book"
+			id: "69E2118887BCE2B9"
+			rewards: [
+				{
+					id: "5BF82D78FE6437EF"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_sky_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "40564197E2DB3073"
+					item: "irons_spellbooks:iron_spell_book"
+					type: "item"
+				}
+			]
+			title: "A Spell Book"
+			x: -4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["69E2118887BCE2B9"]
+			description: ["Arcane essence comes from old scrolls and magic loot. It goes into inks, runes and magic gear."]
+			icon: "irons_spellbooks:arcane_essence"
+			id: "746A0C00FE57A5F1"
+			rewards: [
+				{
+					id: "3C173ACC20C5E786"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_sky_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 8L
+					id: "30021793C38DB088"
+					item: "irons_spellbooks:arcane_essence"
+					type: "item"
+				}
+			]
+			title: "Arcane Essence"
+			x: -5.800000000000001d
+			y: 0.0d
+		}
+		{
+			dependencies: ["746A0C00FE57A5F1"]
+			description: ["The scroll forge makes scrolls of any spell you have seen. Better ink makes a higher level scroll."]
+			icon: "irons_spellbooks:scroll_forge"
+			id: "16C7B5EC9154C84A"
+			rewards: [
+				{
+					id: "6154E5E7647E9346"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_sky_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "1641462EB0323C51"
+					item: "irons_spellbooks:scroll_forge"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "203B43D4784B0C5B"
+					item: "irons_spellbooks:common_ink"
+					type: "item"
+				}
+			]
+			title: "The Scroll Forge"
+			x: -7.6000000000000005d
+			y: 0.0d
+		}
+		{
+			dependencies: ["16C7B5EC9154C84A"]
+			description: ["Over a fire, the alchemist cauldron brews inks and breaks unwanted scrolls back down into essence."]
+			icon: "irons_spellbooks:alchemist_cauldron"
+			id: "3F172CA40D5ED64F"
+			rewards: [
+				{
+					id: "7C238A79203EC2CA"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_sky_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "5B35A7B9A3711502"
+					item: "irons_spellbooks:alchemist_cauldron"
+					type: "item"
+				}
+			]
+			title: "The Alchemist Cauldron"
+			x: -9.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3F172CA40D5ED64F"]
+			description: ["The arcane anvil upgrades magic armour and puts a spell onto a weapon or a ring."]
+			icon: "irons_spellbooks:arcane_anvil"
+			id: "65BCBC0DADC99F27"
+			rewards: [
+				{
+					id: "77750075243F7C61"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+				{
+					id: "5099121F4837E12D"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_sky_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "3ABDD34ACAFBC59A"
+					item: "irons_spellbooks:arcane_anvil"
+					type: "item"
+				}
+			]
+			title: "The Arcane Anvil"
+			x: -11.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7D707D499919A9F8"]
+			description: ["Ars Nouveau lets you build your own spells from glyphs. The worn notebook is its guide."]
+			icon: "ars_nouveau:worn_notebook"
+			id: "51EDC61372DF27F6"
+			rewards: [
+				{
+					id: "1187862A8A178697"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "481B4B1BCE0E33B0"
+					item: "ars_nouveau:worn_notebook"
+					type: "item"
+				}
+			]
+			title: "The Worn Notebook"
+			x: 2.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["51EDC61372DF27F6"]
+			description: ["The novice book comes with a few glyphs. Combine a form (how the spell travels) with effects (what it does)."]
+			icon: "ars_nouveau:novice_spell_book"
+			id: "7F11C0882B6BEA11"
+			rewards: [
+				{
+					id: "4716D752D2A38A8E"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "6475CA5873830253"
+					item: "ars_nouveau:novice_spell_book"
+					type: "item"
+				}
+			]
+			title: "A Novice Spell Book"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7F11C0882B6BEA11"]
+			description: ["Source is the power behind Ars machines. Sourcelinks make it (the volcanic one burns fuel) and jars store it."]
+			icon: "ars_nouveau:source_jar"
+			id: "3C2FA532607F5435"
+			rewards: [
+				{
+					id: "73D333E9763CD8D4"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "65ECBF2C79208F9D"
+					item: "ars_nouveau:source_jar"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "75A484D6180F9A89"
+					item: "ars_nouveau:volcanic_sourcelink"
+					type: "item"
+				}
+			]
+			title: "Source"
+			x: 5.800000000000001d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3C2FA532607F5435"]
+			description: ["The imbuement chamber fills lapis or amethyst with source, making source gems."]
+			icon: "ars_nouveau:imbuement_chamber"
+			id: "6EFA5A96B994D8E6"
+			rewards: [
+				{
+					id: "3490FBF1BE4C921E"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "52430CD857A69FA8"
+					item: "ars_nouveau:imbuement_chamber"
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 4L
+					id: "639E3282B86E25E5"
+					item: "ars_nouveau:source_gem"
+					type: "item"
+				}
+			]
+			title: "The Imbuement Chamber"
+			x: 7.6000000000000005d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6EFA5A96B994D8E6"]
+			description: ["The scribe's table makes new glyphs to add to your spell book."]
+			icon: "ars_nouveau:scribes_table"
+			id: "5BB87496725DFB0E"
+			rewards: [
+				{
+					id: "5CD1DE58FFDC6F20"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "2DF83212AD23D306"
+					item: "ars_nouveau:scribes_table"
+					type: "item"
+				}
+			]
+			title: "The Scribe's Table"
+			x: 9.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5BB87496725DFB0E"]
+			description: ["The apparatus on an arcane core, with pedestals around it, crafts Ars' bigger items and applies enchantments."]
+			icon: "ars_nouveau:enchanting_apparatus"
+			id: "1F230E37CA70B099"
+			rewards: [
+				{
+					id: "69E4987951C26302"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "1483E90CA4DF0B98"
+					item: "ars_nouveau:enchanting_apparatus"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "4F0C5B5D861D51C1"
+					item: "ars_nouveau:arcane_core"
+					type: "item"
+				}
+			]
+			title: "The Enchanting Apparatus"
+			x: 11.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1F230E37CA70B099"]
+			description: ["The apprentice book holds more and stronger glyphs."]
+			icon: "ars_nouveau:apprentice_spell_book"
+			id: "2D42A21DEED37387"
+			rewards: [
+				{
+					id: "30D17A1E365E6D0D"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+				{
+					id: "4F8E23D5FDE388F9"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "5ED6532DA0EDF04B"
+					item: "ars_nouveau:apprentice_spell_book"
+					type: "item"
+				}
+			]
+			title: "An Apprentice Spell Book"
+			x: 13.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5E5669C6652B63C2"]
+			description: ["Catch a blaze in an empty Blaze Burner. Fed with fuel, it heats a basin for brass and other heated mixing."]
+			icon: "create:blaze_burner"
+			id: "77C240B6CC64F104"
+			rewards: [
+				{
+					id: "7462B8CB5154CA8F"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "4C8179D94610FCD9"
+					item: "create:blaze_burner"
+					type: "item"
+				}
+			]
+			title: "The Blaze Burner"
+			x: -2.2d
+			y: -2.4d
+		}
+		{
+			dependencies: ["77C240B6CC64F104"]
+			description: ["Mix copper and zinc in a heated basin to make brass, the metal of Create's better machines."]
+			icon: "create:brass_ingot"
+			id: "1BF388EA55EFB32E"
+			rewards: [
+				{
+					id: "1F5B83B8B8690A3C"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 8L
+					id: "5FF198B8887ACA5E"
+					item: "create:brass_ingot"
+					type: "item"
+				}
+			]
+			title: "Brass"
+			x: -4.0d
+			y: -2.4d
+		}
+		{
+			dependencies: ["1BF388EA55EFB32E"]
+			description: ["Brass casing houses the brass-tier machines."]
+			icon: "create:brass_casing"
+			id: "21D3577CD44DA536"
+			rewards: [
+				{
+					id: "470571E5195EACCB"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "7E8675B3C288E139"
+					item: "create:brass_casing"
+					type: "item"
+				}
+			]
+			title: "Brass Casing"
+			x: -5.800000000000001d
+			y: -2.4d
+		}
+		{
+			dependencies: ["21D3577CD44DA536"]
+			description: ["Precision mechanisms are made in a sequence of steps on a belt: gold sheet, cogwheels, a small cogwheel and iron nuggets."]
+			icon: "create:precision_mechanism"
+			id: "15D1CA27C2508FE7"
+			rewards: [
+				{
+					id: "6FF09C36AEB903FD"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "7694ACA3FE067211"
+					item: "create:precision_mechanism"
+					type: "item"
+				}
+			]
+			title: "Precision Mechanism"
+			x: -7.6000000000000005d
+			y: -2.4d
+		}
+		{
+			dependencies: ["15D1CA27C2508FE7"]
+			description: ["A deployer uses items like a player would. A mechanical arm moves items between blocks you choose."]
+			icon: "create:deployer"
+			id: "791429CC51F1814A"
+			rewards: [
+				{
+					id: "638A554178A6EA5B"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "21BCD29BF8E79FCE"
+					item: "create:deployer"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "3D42AF2087F99327"
+					item: "create:mechanical_arm"
+					type: "item"
+				}
+			]
+			title: "Deployers and Arms"
+			x: -9.4d
+			y: -2.4d
+		}
+		{
+			dependencies: ["791429CC51F1814A"]
+			description: ["A steam engine on a fluid tank over heat makes a lot of rotation. More tank and more heat mean more power."]
+			icon: "create:steam_engine"
+			id: "508174B25FADF77B"
+			rewards: [
+				{
+					id: "7786233033128B04"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "1005A57F69A5C659"
+					item: "create:steam_engine"
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 4L
+					id: "1C2FD7F2C0B6E2A1"
+					item: "create:fluid_tank"
+					type: "item"
+				}
+			]
+			title: "Steam Power"
+			x: -11.2d
+			y: -2.4d
+		}
+		{
+			dependencies: ["508174B25FADF77B"]
+			description: ["Create trains run on tracks you lay yourself, with stations and schedules."]
+			icon: "create:track"
+			id: "7DA637BCCD60BBAE"
+			rewards: [
+				{
+					id: "2D6D764AA1AF4B09"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+				{
+					id: "4D57C8953D6F7364"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_amber_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 32L
+					id: "371546CE8EC302A7"
+					item: "create:track"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "2DE6331C740FC932"
+					item: "create:railway_casing"
+					type: "item"
+				}
+			]
+			title: "Trains"
+			x: -13.0d
+			y: -2.4d
+		}
+		{
+			dependencies: ["5E5669C6652B63C2"]
+			description: ["Forbidden and Arcanus: arcane crystals grow deep underground. They go into most of its items."]
+			icon: "forbidden_arcanus:arcane_crystal"
+			id: "13119D29F43B4F94"
+			rewards: [
+				{
+					id: "7C29581C246C3B92"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "7670CC00DAA5714A"
+					item: "forbidden_arcanus:arcane_crystal"
+					type: "item"
+				}
+			]
+			title: "Arcane Crystals"
+			x: 2.2d
+			y: -2.4d
+		}
+		{
+			dependencies: ["13119D29F43B4F94"]
+			description: ["The Hephaestus Forge runs rituals with pedestals around it, using essences you collect: aureal, souls, blood and experience."]
+			icon: "forbidden_arcanus:hephaestus_forge"
+			id: "36D62B219491E813"
+			rewards: [
+				{
+					id: "2AF5EB3313E46E19"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "1815A9A02D9AD2B2"
+					item: "forbidden_arcanus:hephaestus_forge"
+					type: "item"
+				}
+			]
+			title: "The Hephaestus Forge"
+			x: 4.0d
+			y: -2.4d
+		}
+		{
+			dependencies: ["36D62B219491E813"]
+			description: ["Deorum is a golden metal made in the forge, used in the mod's better tools and blocks."]
+			icon: "forbidden_arcanus:deorum_ingot"
+			id: "6B510B6B90370B25"
+			rewards: [
+				{
+					id: "2D86AFB323E34E66"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "183AA2353D8809CA"
+					item: "forbidden_arcanus:deorum_ingot"
+					type: "item"
+				}
+			]
+			title: "Deorum"
+			x: 5.800000000000001d
+			y: -2.4d
+		}
+		{
+			dependencies: ["6B510B6B90370B25"]
+			description: ["The Clibano is a furnace you build as a multiblock. It smelts faster, and with soul or enchanted fire it does even more."]
+			icon: "forbidden_arcanus:clibano_core"
+			id: "2C37B703D7DC63D4"
+			rewards: [
+				{
+					id: "59A1296E3F90200F"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+				{
+					id: "5E8DF8E0C3E6B58C"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "46FD2128774A34C3"
+					item: "forbidden_arcanus:clibano_core"
+					type: "item"
+				}
+			]
+			title: "The Clibano"
+			x: 7.6000000000000005d
+			y: -2.4d
+		}
+		{
+			dependencies: ["6CF45ECDA2BE99EE"]
+			description: ["Hexerei is witchcraft: herbs, oils, potions and brooms. The Book of Shadows explains it all."]
+			icon: "hexerei:book_of_shadows"
+			id: "577D0D2A06105F38"
+			rewards: [
+				{
+					id: "30384452B1268AB8"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "37F303F76074C7B6"
+					item: "hexerei:book_of_shadows"
+					type: "item"
+				}
+			]
+			title: "The Book of Shadows"
+			x: -2.2d
+			y: -4.8d
+		}
+		{
+			dependencies: ["577D0D2A06105F38"]
+			description: ["Grow sage, mandrake and other herbs, and keep them dried in herb jars."]
+			icon: "hexerei:sage_seed"
+			id: "5009C2B8E133D62E"
+			rewards: [
+				{
+					id: "2BD4EB40D152F7BE"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "44324B99168B0732"
+					item: "hexerei:sage_seed"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "23198C1AF9391CE8"
+					item: "hexerei:herb_jar"
+					type: "item"
+				}
+			]
+			title: "Herbs"
+			x: -4.0d
+			y: -4.8d
+		}
+		{
+			dependencies: ["5009C2B8E133D62E"]
+			description: ["The mixing cauldron brews Hexerei's potions and blade oils from herbs and fluids."]
+			icon: "hexerei:mixing_cauldron"
+			id: "756B9AD1CFE1BC20"
+			rewards: [
+				{
+					id: "753E0002D37EA37F"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "3058360A583B7423"
+					item: "hexerei:mixing_cauldron"
+					type: "item"
+				}
+			]
+			title: "The Mixing Cauldron"
+			x: -5.800000000000001d
+			y: -4.8d
+		}
+		{
+			dependencies: ["756B9AD1CFE1BC20"]
+			description: ["A witch's broom flies. Add a brush, a satchel and other parts to make it faster or carry more."]
+			icon: "hexerei:willow_broom"
+			id: "395AA54925503B45"
+			rewards: [
+				{
+					id: "5BA055C12488628B"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+				{
+					id: "20BF4C37F293FAB6"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "5A648D85BCCFEE31"
+					item: "hexerei:willow_broom"
+					type: "item"
+				}
+			]
+			title: "A Willow Broom"
+			x: -7.6000000000000005d
+			y: -4.8d
+		}
+		{
+			dependencies: ["6CF45ECDA2BE99EE"]
+			description: ["Apotheosis changes enchanting: shelves set the table's power, chance of rare enchantments and more. Hellshelves raise the power past the vanilla limit."]
+			icon: "apotheosis:hellshelf"
+			id: "39EA645FB8F81A82"
+			rewards: [
+				{
+					id: "2BB2B1B1B5062618"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "2AA6E64F338A07AB"
+					item: "apotheosis:hellshelf"
+					type: "item"
+				}
+			]
+			title: "Hellshelves"
+			x: 2.2d
+			y: -4.8d
+		}
+		{
+			dependencies: ["39EA645FB8F81A82"]
+			description: ["Gems from monsters go into sockets on your gear. The gem cutting table raises a gem's rarity."]
+			icon: "apotheosis:gem_cutting_table"
+			id: "2FFA4429304207A0"
+			rewards: [
+				{
+					id: "46BB1BEE2D7356B6"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "68D2EEB61732BE21"
+					item: "apotheosis:gem_cutting_table"
+					type: "item"
+				}
+			]
+			title: "Gems"
+			x: 4.0d
+			y: -4.8d
+		}
+		{
+			dependencies: ["2FFA4429304207A0"]
+			description: ["Break unwanted affix gear down into the materials that make it."]
+			icon: "apotheosis:salvaging_table"
+			id: "734B4674AF8F15D7"
+			rewards: [
+				{
+					id: "258DFD220941AE69"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "10234C93411F8F35"
+					item: "apotheosis:salvaging_table"
+					type: "item"
+				}
+			]
+			title: "Salvaging"
+			x: 5.800000000000001d
+			y: -4.8d
+		}
+		{
+			dependencies: ["734B4674AF8F15D7"]
+			description: ["Reforging rolls new affixes on a piece of gear."]
+			icon: "apotheosis:reforging_table"
+			id: "1623F41E6850FC94"
+			rewards: [
+				{
+					id: "120DAF3B9A7860CF"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+				{
+					id: "50289F9B10BED495"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "2EBADB84F12628CB"
+					item: "apotheosis:reforging_table"
+					type: "item"
+				}
+			]
+			title: "Reforging"
+			x: 7.6000000000000005d
+			y: -4.8d
+		}
+		{
+			dependencies: ["7773777CE4C60913"]
+			description: ["Resonance gathers in hidden pockets underground. The Resonance Compass points to the nearest one, and near it you start to hear the hum."]
+			icon: "aof_industry:resonance_compass"
+			id: "4ED15505D66AF5FA"
+			rewards: [
+				{
+					id: "4BF89BA52FEBDB0B"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "213566A1BFE050DF"
+					item: "aof_industry:resonance_compass"
+					type: "item"
+				}
+			]
+			title: "Something Hums"
+			x: -2.2d
+			y: -7.2d
+		}
+		{
+			dependencies: ["4ED15505D66AF5FA"]
+			description: ["Mine Resonance shards from a pocket. Leave the budding blocks in place and more will grow."]
+			icon: "aof_industry:resonance_shard"
+			id: "12193C0A7D525668"
+			rewards: [
+				{
+					id: "19DFD55938908101"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "46B8905D9BBC8A15"
+					item: "aof_industry:resonance_shard"
+					type: "item"
+				}
+			]
+			title: "Resonance"
+			x: -4.0d
+			y: -7.2d
+		}
+		{
+			dependencies: ["12193C0A7D525668"]
+			description: ["The Resonance Extractor draws raw Resonance from a pocket, and the Attuner turns it into the magic the later machines run on."]
+			icon: "aof_industry:resonance_attuner"
+			id: "77ECC6420ECE2CDD"
+			rewards: [
+				{
+					id: "6DD7C4E9242464DE"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "509FDAC06FF42D3B"
+					item: "aof_industry:resonance_extractor"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "786EF75DCF16038E"
+					item: "aof_industry:resonance_attuner"
+					type: "item"
+				}
+			]
+			title: "Holding the Hum"
+			x: -5.800000000000001d
+			y: -7.2d
+		}
+		{
+			dependencies: ["77ECC6420ECE2CDD"]
+			description: ["Runesteel and the Rune Table bring magic into the workshop. The table binds sigils in a short ritual."]
+			icon: "aof_industry:rune_table"
+			id: "11813439162C24BF"
+			rewards: [
+				{
+					id: "4F0D44A582672F74"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "2D8536CE852BCE7A"
+					item: "aof_industry:rune_table"
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 4L
+					id: "76DE3648507685C5"
+					item: "aof_industry:runesteel_ingot"
+					type: "item"
+				}
+			]
+			title: "The Rune Table"
+			x: -7.6000000000000005d
+			y: -7.2d
+		}
+		{
+			dependencies: ["11813439162C24BF"]
+			description: ["Sigils teach old machines new tricks. Put one on a machine to change how it works."]
+			icon: "aof_industry:kindling_sigil"
+			id: "39DACE9A7922253A"
+			rewards: [
+				{
+					id: "3147462A24E4999F"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "79B82D2A52385EEE"
+					item: "aof_industry:blank_sigil"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "46B8BDD904909ACB"
+					item: "aof_industry:kindling_sigil"
+					type: "item"
+				}
+			]
+			title: "Your First Sigil"
+			x: -9.4d
+			y: -7.2d
+		}
+		{
+			dependencies: ["39DACE9A7922253A"]
+			description: ["The Rune Core is a multiblock at the heart of your workshop. Once awake, it links every bound machine and storage block in its reach."]
+			icon: "aof_industry:rune_core"
+			id: "472DE1141057FDC2"
+			rewards: [
+				{
+					id: "2B4C60DF088A127A"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					id: "11908E053F37FA6E"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "319A5C7D8924D761"
+					item: "aof_industry:rune_core"
+					type: "item"
+				}
+			]
+			title: "The Core Awakens"
+			x: -11.2d
+			y: -7.2d
+		}
+		{
+			dependencies: ["472DE1141057FDC2"]
+			description: ["Mark out a region with quarry pillars and the quarry mines it for you. Its controller sets the depth and starts or stops it."]
+			icon: "aof_industry:quarry_controller"
+			id: "27DF557313479872"
+			rewards: [
+				{
+					id: "41E7BF5A13C8CA7B"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					id: "547B679C3806CFBA"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "144C34CF55FD6328"
+					item: "aof_industry:quarry_controller"
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 4L
+					id: "6D11751289652D0B"
+					item: "aof_industry:quarry_pillar"
+					type: "item"
+				}
+			]
+			title: "The Arcane Quarry"
+			x: -13.0d
+			y: -7.2d
+		}
+		{
+			dependencies: ["7773777CE4C60913"]
+			description: ["Cobalt ore is found throughout the Nether. It makes light, fast tool parts."]
+			icon: "tconstruct:cobalt_ingot"
+			id: "31839456AB688D2A"
+			rewards: [
+				{
+					id: "10B1A8C85D664AB3"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "1D06BB74663C3B6F"
+					item: "tconstruct:cobalt_ingot"
+					type: "item"
+				}
+			]
+			title: "Cobalt"
+			x: 2.2d
+			y: -7.2d
+		}
+		{
+			dependencies: ["31839456AB688D2A"]
+			description: ["Alloy cobalt and ancient debris in the smeltery for manyullyn, one of the strongest tool metals."]
+			icon: "tconstruct:manyullyn_ingot"
+			id: "6B1E2673FFC4709A"
+			rewards: [
+				{
+					id: "75A6A72F793ADFC3"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "2F685160B26279FE"
+					item: "tconstruct:manyullyn_ingot"
+					type: "item"
+				}
+			]
+			title: "Manyullyn"
+			x: 4.0d
+			y: -7.2d
+		}
+		{
+			dependencies: ["6B1E2673FFC4709A"]
+			description: ["The foundry is the smeltery's bigger brother, built from scorched bricks. It gets byproducts from every ore it melts."]
+			icon: "tconstruct:foundry_controller"
+			id: "24A818DB797015BC"
+			rewards: [
+				{
+					id: "35FBE3ECCA76A820"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 32L
+					id: "49F7A9EA93F8C47F"
+					item: "tconstruct:scorched_brick"
+					type: "item"
+				}
+				{
+					consume_items: false
+					id: "64AF751F2CA3DAAE"
+					item: "tconstruct:foundry_controller"
+					type: "item"
+				}
+			]
+			title: "The Foundry"
+			x: 5.800000000000001d
+			y: -7.2d
+		}
+		{
+			dependencies: ["24A818DB797015BC"]
+			description: ["Hepatizon is copper, cobalt and quartz, alloyed in the foundry."]
+			icon: "tconstruct:hepatizon_ingot"
+			id: "79A7E343996819CF"
+			rewards: [
+				{
+					id: "4606980C6E2EC17D"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+				{
+					id: "6A80E8FEFD0E0C66"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "4D93D113221C61D8"
+					item: "tconstruct:hepatizon_ingot"
+					type: "item"
+				}
+			]
+			title: "Hepatizon"
+			x: 7.6000000000000005d
+			y: -7.2d
+		}
+		{
+			dependencies: ["13577D0BA97B61C7"]
+			description: ["Advanced Netherite combines netherite with other metals and gems for gear past netherite. Each kind adds its own bonus."]
+			icon: "advancednetherite:netherite_iron_ingot"
+			id: "7A1795E7F0CAFE4A"
+			rewards: [
+				{
+					id: "198AB28E9E665698"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_stone_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "370D11701292E20D"
+					item: "advancednetherite:netherite_iron_ingot"
+					type: "item"
+				}
+			]
+			title: "Netherite and Iron"
+			x: -2.2d
+			y: -9.6d
+		}
+		{
+			dependencies: ["13577D0BA97B61C7"]
+			description: ["Gold netherite gear keeps piglins calm and brings better bartering."]
+			icon: "advancednetherite:netherite_gold_ingot"
+			id: "5EA7DC52F507B8EA"
+			rewards: [
+				{
+					id: "7CB29EE77D98C9A2"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_stone_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "646BE5BEF348B5C1"
+					item: "advancednetherite:netherite_gold_ingot"
+					type: "item"
+				}
+			]
+			title: "Netherite and Gold"
+			x: -4.0d
+			y: -9.6d
+		}
+		{
+			dependencies: ["13577D0BA97B61C7"]
+			description: ["Emerald netherite gear brings better trades and more experience."]
+			icon: "advancednetherite:netherite_emerald_ingot"
+			id: "192C60801D3BAA0D"
+			rewards: [
+				{
+					id: "4680B625C4C9F08F"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_stone_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "2411C33F26D2EA43"
+					item: "advancednetherite:netherite_emerald_ingot"
+					type: "item"
+				}
+			]
+			title: "Netherite and Emerald"
+			x: -5.800000000000001d
+			y: -9.6d
+		}
+		{
+			dependencies: ["13577D0BA97B61C7"]
+			description: ["Diamond netherite is the strongest of them, and its tools mine fastest."]
+			icon: "advancednetherite:netherite_diamond_ingot"
+			id: "5CA98676CFB62F46"
+			rewards: [
+				{
+					id: "5E6A913D9227CD38"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					id: "429CF774E82906FE"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "aof_stone_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "6B85E5AF99E216A1"
+					item: "advancednetherite:netherite_diamond_ingot"
+					type: "item"
+				}
+			]
+			title: "Netherite and Diamond"
+			x: -7.6000000000000005d
+			y: -9.6d
+		}
+		{
+			dependencies: ["13577D0BA97B61C7"]
+			description: ["Gold and better backpacks hold more and take more upgrades."]
+			icon: "sophisticatedbackpacks:gold_backpack"
+			id: "19031CD85F95E22F"
+			rewards: [
+				{
+					id: "2ED114AB4AE9ED31"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "5D613D36FC65B7DC"
+					item: "sophisticatedbackpacks:gold_backpack"
+					type: "item"
+				}
+			]
+			title: "A Gold Backpack"
+			x: 2.2d
+			y: -9.6d
+		}
+		{
+			dependencies: ["19031CD85F95E22F"]
+			description: ["The netherite backpack is the largest, and like netherite it survives fire and lava."]
+			icon: "sophisticatedbackpacks:netherite_backpack"
+			id: "7096182D02624998"
+			rewards: [
+				{
+					id: "7A6E8B7476F38426"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "27B7F29E9E20ABCB"
+					item: "sophisticatedbackpacks:netherite_backpack"
+					type: "item"
+				}
+			]
+			title: "A Netherite Backpack"
+			x: 4.0d
+			y: -9.6d
+		}
+		{
+			dependencies: ["7096182D02624998"]
+			description: ["An Ender Storage chest shares its items with every other chest of the same three colours, anywhere in any world."]
+			icon: "enderstorage:ender_chest"
+			id: "537447A41DC29879"
+			rewards: [
+				{
+					id: "16D66B18AA0BF2DA"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "6CCACFDE310195B4"
+					item: "enderstorage:ender_chest"
+					type: "item"
+				}
+			]
+			title: "Ender Storage"
+			x: 5.800000000000001d
+			y: -9.6d
+		}
+		{
+			dependencies: ["537447A41DC29879"]
+			description: ["The pouch opens an Ender Storage chest of its colours from wherever you are."]
+			icon: "enderstorage:ender_pouch"
+			id: "5725A412042513A8"
+			rewards: [
+				{
+					id: "67222D38EC8B1D70"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+				{
+					id: "3340EA807DA36B2B"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "38740297F8203359"
+					item: "enderstorage:ender_pouch"
+					type: "item"
+				}
+			]
+			title: "The Ender Pouch"
+			x: 7.6000000000000005d
+			y: -9.6d
+		}
+	]
+	title: "Into the Nether"
+	subtitle: ["Blaze, netherite and the first magic."]
+}

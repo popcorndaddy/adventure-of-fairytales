@@ -7,7 +7,7 @@ section labels, the warm glow behind the tree).
 
 Usage: python3 build.py <ftbquests/quests dir> --items <item_ids.txt> --vanilla-lang <en_us.json> --font <characters.json>
            [--images <kubejs assets dir>] [--only <chapter>]"""
-import sys, os, json, hashlib, importlib.util, argparse
+import re, sys, os, json, hashlib, importlib.util, argparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -16,6 +16,8 @@ from questlib import Chapter  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument('qdir'); ap.add_argument('--items', required=True); ap.add_argument('--vanilla-lang', required=True)
 ap.add_argument('--font', required=True); ap.add_argument('--entities'); ap.add_argument('--vanilla-adv'); ap.add_argument('--images'); ap.add_argument('--only')
+ap.add_argument('--item-check', help='write the KubeJS script that checks every quest item exists, here')
+ap.add_argument('--keep', action='append', default=[], help='an old chapter file to keep, as <filename>[=<group title>]')
 A = ap.parse_args()
 
 ITEMS = {l.strip().lstrip('\ufeff') for l in open(A.items, encoding='utf-8-sig') if l.strip()}
@@ -164,9 +166,44 @@ if __name__ == '__main__':
         with open(os.path.join(A.qdir, 'chapters', ch.filename + '.snbt'), 'w', encoding='utf-8') as f:
             f.write(chapter_snbt(ch, gid, order))
         print(f'{ch.filename}: {len(ch.quests)} quests')
-    print(f'total: {sum(len(c.quests) for c in chs)} quests')
+    total = sum(len(c.quests) for c in chs)
     if not A.only:
+        # old chapters still waiting for their rebuild (bees, the story) stay as they are, in a group of their own;
+        # every other old chapter file is removed
+        cdir = os.path.join(A.qdir, 'chapters'); ours = {c.filename + '.snbt' for c in chs}; kept = {}
+        for k in A.keep:
+            fn, _, title = k.partition('=')
+            t = open(os.path.join(cdir, fn + '.snbt'), encoding='utf-8').read()
+            total += len(re.findall(r'\n\t\t\{\n', t.split('\tquests: [', 1)[1])) if '\tquests: [' in t else 0
+            m = re.search(r'\n\tgroup: "([0-9A-F]{16})"', t)
+            if m and title: kept[m.group(1)] = title
+            ours.add(fn + '.snbt')
+        for f in os.listdir(cdir):
+            if f.endswith('.snbt') and f not in ours: os.remove(os.path.join(cdir, f))
+        glist = [{'id': s(gid), 'title': s(g)} for g, gid in groups.items()] + [{'id': s(g), 'title': s(t)} for g, t in kept.items()]
         with open(os.path.join(A.qdir, 'chapter_groups.snbt'), 'w', encoding='utf-8') as f:
-            f.write(snbt({'chapter_groups': [{'id': s(gid), 'title': s(g)} for g, gid in groups.items()]}) + '\n')
+            f.write(snbt({'chapter_groups': glist}) + '\n')
+    if A.item_check:
+        # every item the book shows or asks for, our chapters and the kept ones, checked each time the world loads
+        used = set()
+        for c in chs:
+            for q in c.quests:
+                if q.icon: used.add(q.icon)
+                for t in q.tasks + q.rewards:
+                    if t[0] == 'item': used.add(t[1])
+                    if t[0] == 'crate': used.add(f'aof_buddies:{t[1]}_reward_crate')
+        for k in A.keep:
+            used |= set(re.findall(r'\bitem: (?:\{[^}]*id: )?"([a-z0-9_.]+:[a-z0-9_/.]+)"', open(os.path.join(A.qdir, 'chapters', k.partition('=')[0] + '.snbt'), encoding='utf-8').read()))
+        js = ('// Checks every item the quest book shows or asks for, each time the world loads.\n'
+              '// If a mod update renames or removes an item, it is listed in logs/kubejs/server.log.\n'
+              '// Written by tools/quests/build.py: do not edit by hand.\n'
+              f'const FAIRYTALE_QUEST_ITEMS = {json.dumps(sorted(used), separators=(", ", ": "))}\n\n'
+              'ServerEvents.loaded(event => {\n  let missing = []\n  FAIRYTALE_QUEST_ITEMS.forEach(id => {\n    let ok = false\n'
+              '    try { ok = !Item.of(id).isEmpty() } catch (e) { ok = false }\n    if (!ok) missing.push(id)\n  })\n'
+              "  if (missing.length) console.warn(`[Fairytale] quest items missing from the game: ${missing.join(', ')}`)\n"
+              "  else console.info(`[Fairytale] all ${FAIRYTALE_QUEST_ITEMS.length} quest items found`)\n})\n")
+        open(A.item_check, 'w', encoding='utf-8').write(js)
+    print(f'total: {total} quests')
+    if total > 400: problems.append(f'{total} quests: over the owner\'s limit of 400')
     if problems:
         print('\n'.join('PROBLEM ' + p for p in problems)); sys.exit(1)
