@@ -47,16 +47,16 @@ shaft('iron_shaft',IRON,
 
 # ---------- gearbox: iron frame beams, recessed spruce boards, a bearing boss on every face ----------
 S=Sheet('gearbox_frame')
-S.put(0,0,["5575557555755575","3313331333133313"],IRON)      # beam lying flat: lit top edge, rivets every 4
-S.put(0,2,["75","42"],IRON)                                   # beam end cap
-S.put(0,4,["577775","765543","750032","750021","543321","432110"],IRON)   # boss front with the axle hole
+S.put(0,0,["5555565555555655","3333323333333233"],IRON)      # beam lying flat: lit top edge, soft rivets every 8
+S.put(0,2,["65","43"],IRON)                                   # beam end cap
+S.put(0,4,["566665","654443","640032","640021","543321","432110"],IRON)   # boss front with the axle hole
 S.put(6,4,["4","3","3","3","2","1"],IRON)                     # boss rim
 fr=S.save()
 B=Sheet('gearbox_boards')
 pl=Image.open('/home/user/refs/mca/assets/minecraft/textures/block/spruce_planks.png').convert('RGBA').rotate(90)
 B.im.paste(pl,(0,0))
-for x,y in [(3,3),(7,3),(11,3),(3,12),(7,12),(11,12)]:      # nail heads at each board's ends
-    B.im.putpixel((x,y),hx(IRON[6])); B.im.putpixel((x,y+1),hx(IRON[1]))
+for x,y in [(3,3),(11,3),(7,12)]:      # nail heads at each board's ends
+    B.im.putpixel((x,y),hx(IRON[4])); B.im.putpixel((x,y+1),hx(IRON[2]))
 bd=B.save()
 def beam(fr_,to_):
     faces={}
