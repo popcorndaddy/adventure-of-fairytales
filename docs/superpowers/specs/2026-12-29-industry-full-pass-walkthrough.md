@@ -89,3 +89,13 @@ machines and parts and functions. I am ok with that. I really do mean EVERYTHING
   as a whole (replacement for the Core's range offered).
 - Quarry size: "currently the quarry has no "size upgrades" so how would this work? Would there be multiple tiers or
   something". Pillar tiers offered, waiting.
+
+## Connections and the Quarry tiers, owner 29 Dec
+- "The whole items needing to touch and stuff constantly for early game feels so frustrating to me slightly, I don't think any
+  of most major mods have a system like that, most of this stuff is run via item pipes, fluid pipes or power pipes, when
+  touching they still work but it's not considered a requirement. I want that system to be studied and adjusted properly."
+  Study done (AE2, Refined Storage, Mekanism, Thermal, Create, Sophisticated Storage); proposal sent, waiting.
+- Quarry: "the tiers should also increase default pickaxe amount and efficiency, so each tier feels worth getting too. With the
+  max pickaxes being like 12 for the highest tier and so forth doing downward evenly." Numbers proposed, waiting.
+- Core reach from its best gem: "the gem thing is a fine addition". APPROVED (Rough 16, Cut 24, Polished 32, Radiant 48).
+- Quarry pillar tiers by material (Steel 16, Moonsilver 32, Cinderite 48, Voidstone 96): accepted with the change above.
