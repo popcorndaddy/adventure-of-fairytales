@@ -291,3 +291,8 @@ Owner's answers 29 Dec 18:38 UTC:
 - Owner 19:27 UTC: "as we're doing this, we can redesign every single block with the new rules. So we can have both passes
   at once". Each batch now redraws every existing block it touches to the Block detail standard at the same time as its
   new pieces (batch 1: the Emberforge and the Press get full redraws next).
+- Owner 19:28 UTC: Press back bearing "Yes" (APPROVED). 19:29: "You can make it accept from the top too so it can give some
+  more options for players, there's already a hole there for the crank anyways" -> the Press takes a shaft on the back or
+  straight down into the top of its head (where the hand crank goes). Shown in the Press redraw.
+- Emberforge redraw v2 sent 19:35 UTC (same approved shape; sooty vanilla bricks, iron posts and plate, emberbrass drum with
+  iron hoops, glowing grate door, gauge, chimney, heat pipe ports both sides, Flywheel bearing on the back).
