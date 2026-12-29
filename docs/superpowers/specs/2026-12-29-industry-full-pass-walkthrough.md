@@ -242,3 +242,11 @@ Second list:
   (29 Dec 18:12 UTC). Both APPROVED. The Mailbox needs a small Buddies change.
 
 ## Stop 7: art, recipe shapes, quests, journal, the in-game pass (sent 29 Dec)
+Owner's answers 29 Dec 18:15 UTC:
+1. Duet takes the full art redo, one family at a time with previews: "this is fine". APPROVED.
+2. Recipe shapes: "yes, don't forget to make recipes use other mods and vanilla where available and logical. Don't use only our
+   stuff." APPROVED, with that rule.
+3. Quests written as a request to Main under his quest rules: "yes". 4. Journal rewritten with holograms for every multiblock:
+   "yes". 5. One in-game pass on his PC at the end, asked ahead: "ok".
+- Asked: "Before you start. How much was changed and how much was actually added". Summary sent (estimate: about 250 new items
+  and blocks, about 70 of them new working content and the rest decor variants; about 20 existing things changed; 6 cut).
