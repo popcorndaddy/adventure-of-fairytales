@@ -82,3 +82,10 @@ machines and parts and functions. I am ok with that. I really do mean EVERYTHING
   Voidstone (End); Echo Shards from Ancient Cities in the higher rituals ("the deep dark thing is fine"); bonus spawns in
   other dimension mods. Two new ores, no third.
 - "the voidstone could be used for a whole lot more since its such and end tier thing". More uses offered, waiting.
+- Voidstone uses (owner, 29 Dec): "I like all of this but the lantern idea, that whole thing needs to be thrown out the
+  window. It's such a weird system that feels flashy more than purposeful." APPROVED: Void-bound fifth tier (smelter, press,
+  tanks), Void Link (items, liquids, heat and turning at any distance and across dimensions), Voidstone in the Radiant gem
+  ritual, Void Pouch (picks up parts), plus bin upgrades and the Scrying Orb. CUT: the Void Lantern and the Wisp Lantern system
+  as a whole (replacement for the Core's range offered).
+- Quarry size: "currently the quarry has no "size upgrades" so how would this work? Would there be multiple tiers or
+  something". Pillar tiers offered, waiting.
