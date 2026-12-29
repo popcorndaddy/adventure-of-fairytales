@@ -1,6 +1,6 @@
 # Storage and Industry: rebuild of chapters 1 to 8 (draft, 29 Dec 2026)
 
-> **Status:** PROPOSED (owner 29 Dec: "Draft the rebuild"). Nothing built. Walked through with the owner part by part;
+> **Status:** PARTLY APPROVED 29 Dec (see the walk-through: names, heat pipes kept, no sigil, no crates). Was PROPOSED (owner 29 Dec: "Draft the rebuild"). Nothing built. Walked through with the owner part by part;
 > his answers go in `2026-12-29-industry-full-pass-walkthrough.md`. Chapters 9 to 15 (Resonance, sigils, Rune Core,
 > Quarry) stay as the base and get their own stops.
 

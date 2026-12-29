@@ -34,3 +34,22 @@ machines and parts and functions. I am ok with that. I really do mean EVERYTHING
    its name.
 3. Parts Pouch (Assembler and anvil take parts straight from the carried pouch): "I like this idea it gives it some more
    uses". APPROVED.
+
+## Rebuild draft of chapters 1 to 8 (`2026-12-29-industry-ch1-8-rebuild-draft.md`), owner's answers 29 Dec
+1. Names: "the names of things do not need to me medieval, im fine with emberforge and ember smelter or something, the crusher
+   name is fine to me. i like the more industrial and logical names for things. its easier to remember and isnt so situational,
+   what if someone adds this mod to a not so medieval modpack?" -> merged burner: Emberforge; Hearth Smelter: Ember Smelter;
+   Crusher and Mechanical Press keep their names. Rule: plain, logical names that work outside this pack.
+2. Heat pipes stay: "i liked the heat pipes of something similar because they give the "energy" a way to travel. it makes it so
+   you dont need blocks physically touching for them to work, that is such an annoying system and shouldnt be so strict".
+   Rule: power never needs blocks touching; it travels (heat pipes, drive belts).
+3. "im fine with fire machines and turning machines. and the two burneres merging." APPROVED. Ember Engine cut.
+4. Late-game turning sigil cut: "the late game sigil is literally what the assembler and core is for, it will do it
+   automatically so you dont need to."
+5. New machines: "i like the sawmills, pump (should work with power) and im not sure what the bellows is." Sawmill and Hand
+   Pump APPROVED (pump is a turning machine). Bellows explained, waiting.
+6. Ores: "i like the all the ideas. it all needs to blend and make sense as well, you can add more ores for more purposes and
+   in other dimensions as well. i want you to have to work a little and explore." APPROVED; ore list to draft (stop 2).
+7. Crates: "i think the crates adds too much, unless you made a similar version of it like sophisticate storage, their system
+   works well and is simple. though i know most people will have that mod or one similar as well so i dont want to take away
+   from those, ours should vary in some way." No plain crates; a different kind of storage offered (bulk bins).
