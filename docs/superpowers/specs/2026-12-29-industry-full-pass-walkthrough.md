@@ -164,3 +164,10 @@ Diagnosis sent: one ladder of machines that mostly make parts for more machines;
 world automation, building or discovery branches; systems that rarely combine; flat art. Proposed: branches beside the main
 ladder (gear you carry, automating the world, discovery), drafted as a new stop before decor. Waiting.
 - "Draft the branches" (29 Dec 16:11 UTC). Draft: `2026-12-29-industry-branches-draft.md`, 13 pieces, waiting.
+Owner's answers 29 Dec 16:23 UTC: "I like all except 4, 9 and 10, it's a little specific but since there is a weather mod
+now, having something that helps prevent weather patterns in a specific area would be useful. Like a whole chunk. I like the
+rest of this though. This is what I wanted for the mod, to branch out and stretch across the entire world and multiple
+dimensions in different ways, any more ideas are really welcome."
+APPROVED: Builder's Wand, Grapple, Ember Satchel, Harvester, Tree Feller, Rancher, Sprinkler, abandoned workshops, rare
+shapes, Artificer villager. CUT: Prospector's Spectacles, Block Breaker and Placer, Ember Lamp. NEW ASK: a block that keeps
+AOF Weather's weather out of an area, at least a whole chunk (proposal sent). More ideas welcome (sent).
