@@ -320,3 +320,4 @@ Owner's answers 29 Dec 18:38 UTC:
   Batch 2 group 2 (Cinderite) all approved.
 - Owner 21:46 UTC "Go on". Sawmill and Pump v1 sent 21:58 UTC: Sawmill = spruce table with an emberbrass edge, iron legs, iron slot and fence, hand-drawn saw blade with a brass hub, gear housing and back bearing; Pump = emberbrass barrel with iron hoops on a brass-ringed plinth, plunger with crosshead and guide rods, Fluid Pipe flanges for the outlet (front) and inlet (left), drive housing and back bearing.
 - Owner 21:54 UTC: Sawmill and Pump "They look good" (APPROVED).
+- Owner 22:17 UTC "Go on". Sent 22:35 UTC: Ember Smelter redraw (sooty brick body, vanilla furnace mouth in iron, fuel hatch and chimney on an iron top, five trim tiers: copper, iron, emberbrass, moonsilver, cinderite) and Molten Steel and Molten Runesteel (vanilla lava recoloured, still and flowing).
