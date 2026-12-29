@@ -257,3 +257,13 @@ lacking in some area of gameplay in general? You don't want the entire world to 
 work for things ... the entire mod please please look through". Sent: turning power without water or Create (the Nether);
 the Quarry leaving liquids; more Rune Table jobs (top gear tiers); the Resonance Compass finding Heart Crystals; automation
 limits; sigils and ores judged complete. Waiting.
+Owner's answers 29 Dec 18:33 UTC:
+1. Turning without water or Create: "then we should make a small system like create has with the shafts and wheels for this
+   exact purpose". Flagged: this changes the 20 Dec ruling "No drive shafts of our own: Create has them". Proposal sent.
+2. Quarry liquids: "just block them off, most people aren't going to want the lava or water and you don't want it filling up
+   tanks they have for a specific purpose. Check how other quarry mods tackle this before deciding anything." Researched
+   (Quarry Plus, Ender Quarry, Digital Miner, BuildCraft); proposal sent.
+3. Rune Table gear tiers: "I'm not sure about this specifically. Maybe we can find more uses for it outside of the basic stuff".
+   Other ritual uses offered.
+4. Compass mode for Heart Crystals: "no, adds to the adventure". CUT.
+5. Automation limits: "agreed". APPROVED.
