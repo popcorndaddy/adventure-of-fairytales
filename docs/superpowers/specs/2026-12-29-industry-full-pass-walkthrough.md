@@ -156,3 +156,10 @@ Owner's answers 29 Dec 15:42 UTC:
    `2026-12-29-industry-cross-mod-map.md`, waiting.
 3. End goal: "I think the core is fine for the big late game piece, if you have any ideas I'd love to hear them really."
    Two ideas offered, waiting.
+
+## The mod feels narrow (owner, 29 Dec 15:44 UTC)
+"I'm not sure what it is, but this mod feels dull and lacking in a lot of areas, it feels hardly put together and that it's
+missing quite a bit of depth and items and ways to play it, it feels a little narrow if that makes sense."
+Diagnosis sent: one ladder of machines that mostly make parts for more machines; little made for the rest of the game; no gear,
+world automation, building or discovery branches; systems that rarely combine; flat art. Proposed: branches beside the main
+ladder (gear you carry, automating the world, discovery), drafted as a new stop before decor. Waiting.
