@@ -53,3 +53,12 @@ machines and parts and functions. I am ok with that. I really do mean EVERYTHING
 7. Crates: "i think the crates adds too much, unless you made a similar version of it like sophisticate storage, their system
    works well and is simple. though i know most people will have that mod or one similar as well so i dont want to take away
    from those, ours should vary in some way." No plain crates; a different kind of storage offered (bulk bins).
+
+## Open questions after the draft, owner's answers 29 Dec
+1. Rune Core powering machines in its range: "this is fine, i just dont want earlier game blocks to become entirely useless and
+   resort to people just throwing them out." Follow-up asked on how to keep early power blocks useful.
+2. Supplementaries Bellows boosting our fire machines: "no". CUT.
+3. Storage: "theres a mod im not sure waht its called, but its like storage drawers, they usually hold a bulk of one item and
+   stuff, id like something like that. where you can join multiple together, they are small, research this mod to see what im
+   talking about". Researched Storage Drawers and Functional Storage (neither is in the pack); our own drawer-style bins
+   proposed, with differences, waiting.
