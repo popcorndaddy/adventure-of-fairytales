@@ -22,24 +22,21 @@ def model3(t,lit):
     K=lambda u0,v0,w,h:F('#k',(u0,v0,u0+w,v0+h))
     def rnd(lo,hi,y0,y1,band=False,top=True):   # a rounded layer: two crossed boxes with chamfered corners
         a,b=lo,hi; c=lo+(hi-lo)/5; d=hi-(hi-lo)/5; h=y1-y0
-        tex=(lambda w:F('#tr',(0,12,w,12+min(h,1)))) if band else (lambda w:K(0,16-h,w,h))
+        tex=(lambda w:F('#tr',(0,12,w,14))) if band else (lambda w:K(0,16-h,w,h))
         up={'up':K(0,0,16,16)} if top else {}
         return [box([a,y0,c],[b,y1,d],{**{f:tex(d-c) for f in ('east','west')},**{f:tex(b-a) for f in ('north','south')},**up}),
                 box([c,y0,a],[d,y1,b],{**{f:tex(d-c) for f in ('north','south')},**{f:tex(b-a) for f in ('east','west')},**up})]
     E=[box([0,0,0],[16,2,16],{f:F('#sb') for f in ALL})]
     E+=rnd(1,15,2,9)                           # firebox
-    E+=rnd(0.75,15.25,8,9,band=True)             # tier band
+    E+=rnd(0.75,15.25,7.5,9.5,band=True)             # tier band
     E+=rnd(2.5,13.5,9,13)                      # kiln
-    E+=rnd(2,14,11,11.75,band=True,top=False)  # tier hoop on the kiln
+    E+=rnd(2,14,10.75,12,band=True,top=False)  # tier hoop on the kiln
     E+=rnd(4,12,13,15)                         # kiln shoulder
     # ore hopper (from v2) on the crown
     E.append(box([5.5,15,5.5],[10.5,16,10.5],{f:F('#p',(1,3,6,4)) for f in ('north','south','east','west')}))
-    E.append(box([4.5,16,4.5],[11.5,17.5,11.5],{f:F('#p',(0,0,7,1.5)) for f in ('north','south','east','west')}|{'up':F('#p',(0,6,7,13))}))
-    # chimney built into the back wall, rising from the base past the crown, with a cap
-    E.append(box([6,2,13.5],[10,21,16],{**{f:F('#cb',(6,0,10,16)) for f in ('south','north')},**{f:F('#cb',(0,0,2.5,16)) for f in ('east','west')}}))
-    E.append(box([5.5,21,13],[10.5,22,16],{f:F('#s',(3,11,7,12)) for f in ('north','south','east','west')}|{'up':F('#s',(3,12,7,15))}))
+    E.append(box([4.5,16,4.5],[11.5,17.5,11.5],{f:F('#tr',(0,12,7,14)) for f in ('north','south','east','west')}|{'up':F('#p',(0,6,7,13))}))
     # brass spout from the kiln front, molten pour, mould on a stone ledge
-    E.append(box([7,10.5,0],[9,11.75,3],{f:F('#q',(12,0,15,1.25)) for f in ('east','west','up')}|{'north':F('#q',(12,3,14,4) if lit else (12,0,14,1)),'down':F('#q',(12,0,14,2.5))}))
+    E.append(box([7,10.5,0],[9,11.75,3],{f:F('#tr',(0,12,3,13.25)) for f in ('east','west','up')}|{'north':F('#q',(12,3,14,4) if lit else (12,0,14,1)),'down':F('#q',(12,0,14,2.5))}))
     if lit: E.append(box([7.5,3.75,0.05],[8.5,10.5,0.65],{f:F('#q',(8,0,9,4)) for f in ('north','south','east','west')}))
     E.append(box([3,2,0],[13,3,2.25],{f:F('#sb',(0,0,10,1)) for f in ('north','east','west')}|{'up':F('#sb',(3,0,13,2.5))}))   # stone ledge
     E.append(box([5,3,0.0],[11,3.75,2.0],{'up':F('#q',(0,4,8,8) if lit else (0,0,8,4)),**{f:F('#s',(0,0,6,0.75)) for f in ('north','south','east','west')}}))  # ingot mould

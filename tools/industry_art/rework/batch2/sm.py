@@ -4,10 +4,10 @@ sys.path.insert(0,'/home/user/b1')
 exec(open('/home/user/b1/ef.py').read().split("# --- iron parts sheet ---")[0])
 _p=Sheet.put
 Sheet.put=lambda self,x,y,rows,ramp:_p(self,x,y,[r.replace(' ','') for r in rows],ramp)
-TIERS={'copper':['4a2318','6e3524','8e4a33','a95c42','c26b4c','d67b5b','e3826c','f2a88f'],
+TIERS={'copper':['6e3524','8e4a33','a95c42','c26b4c','d67b5b','e89878','f6c0a6','fff0e6'],
        'iron':IRON,'emberbrass':EMB,
        'moonsilver':['2c3260','363d70','404880','525e98','6475ad','8e9ecd','b7c4e5','f7faff'],
-       'cinderite':['160a0c','1e0e10','2e1416','45201f','5e2a26','7a3528','a5452a','d8692e']}
+       'cinderite':['0e0607','160a0c','1e0e10','2e1416','45201f','5e2a26','f0803a','ffc890']}
 # shared front: iron frame, fire door with a grate, vents above
 for lit in (False,True):
     S=Sheet('sm_front'+('_on' if lit else ''))
@@ -33,7 +33,7 @@ for lit in (False,True):
 for t,ramp in TIERS.items():
     S=Sheet('sm_trim_'+t)
     S.put(0,0,["65","64","54","54","54","73","43","43","43","32"],ramp)     # corner post 2x10, a soft rivet
-    S.put(0,12,["6666 6666 6666 6665","3333 3332 3333 3332"],ramp)          # band 16x2
+    S.put(0,12,["7766 6676 6667 6676","4433 3743 3334 3743"],ramp)          # band 16x2: bright lit edge, rivets
     S.put(2,2,["7","4"],ramp)                                               # rivet
     S.save()
 def model(t,lit):
