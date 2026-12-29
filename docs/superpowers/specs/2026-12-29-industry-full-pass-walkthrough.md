@@ -172,3 +172,4 @@ APPROVED: Builder's Wand, Grapple, Ember Satchel, Harvester, Tree Feller, Ranche
 shapes, Artificer villager. CUT: Prospector's Spectacles, Block Breaker and Placer, Ember Lamp. NEW ASK: a block that keeps
 AOF Weather's weather out of an area, at least a whole chunk (proposal sent). More ideas welcome (sent).
 - New ideas (Lava Well, Rain Barrel, Sky Anchor, Artificer's Map): "I don't really like and of these other ideas". CUT.
+- Then: "If any the rain barrel maybe". Rain Barrel moves to stop 6 as a small working piece, to confirm there.
