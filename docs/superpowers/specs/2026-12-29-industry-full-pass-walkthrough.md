@@ -1,0 +1,22 @@
+# Storage and Industry walk-through (started 29 Dec 2026)
+
+> **Status:** IN PROGRESS. Owner's decisions recorded stop by stop, in his words. Nothing is built until the walk-through
+> is planned. Findings: `2026-12-29-industry-full-pass-audit.md`. Board row 234.
+
+Owner, 29 Dec (Tasks page): "go back through the storage and industry mod and fill in any blanks ... adding a bunch of filler
+decoration blocks and other "useful" blocks like we did with mystical bees exactly ... anything that needs to be added,
+changed, cut, adjusted or ANYTHING we walk through and talk through it together, nothing skipped nothing halfway done, nothing
+passed over or assumed. We give it one big pass and make it a FULL mod." Then: "Exactly how we just finished with mythical
+bees i want to do that with this exactly."
+
+## Stops (play order)
+1. The workshop and power (Ch 1 to 4): two fuel burners, the "Ember Generator" name, the Parts Pouch.
+2. Metals and ore (Ch 5 to 6): metal blocks and nuggets, other mods' ores, steel and Runesteel.
+3. Moving and storing (Ch 7 to 8): belts, pipes, filters, Sorting Station, Assembler, Vat, Reclaimer, containers of our own.
+4. Resonance (Ch 9 to 10): other dimensions, the Resonant Heart, the two Echo Blooms.
+5. Runes, the Core and the Quarry (Ch 11 to 15): Runesteel's place, a late-game capstone, ties to other mods.
+6. Decoration and working pieces.
+7. Art, recipe shapes, quests, journal, and the in-game test.
+
+## Stop 1: the workshop and power
+(answers go here)
