@@ -62,3 +62,14 @@ machines and parts and functions. I am ok with that. I really do mean EVERYTHING
    stuff, id like something like that. where you can join multiple together, they are small, research this mod to see what im
    talking about". Researched Storage Drawers and Functional Storage (neither is in the pack); our own drawer-style bins
    proposed, with differences, waiting.
+
+## Storage Bins, owner's answers 29 Dec
+1. "you should be able to mix and match items just like storage drawers." Each compartment holds its own item; joined bins
+   do not have to share one.
+2. "we can make capacity increase upgrades and stack upgrades and such with trim outlines like sophisticated storage" ->
+   capacity and stack upgrades shown as a coloured trim on the bin.
+3. "this should really work with any item. not just a metal or ore. this mod is meant to help and be compatible with
+   EVERYTHNG. period. its not selected for just our stuff or this pack." Rule for the whole mod: every system works with
+   any item and any mod, by tags and recipes, never a hand-picked list.
+4. Bin Controller early, the Core later: "this is fine, but the drawers need to be small just like the storage drawers mod,
+   so 4 can fit into one minecraft sized block". Bins have 1, 2 or 4 compartments in one block, the 4 being the small ones.
