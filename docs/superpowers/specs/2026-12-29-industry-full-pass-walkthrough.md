@@ -24,4 +24,10 @@ and play while still maintaining its core values and purposes."
 7. Art, recipe shapes, quests, journal, and the in-game test.
 
 ## Stop 1: the workshop and power
-(answers go here)
+1. Two fuel burners (merge the Ember Generator and Ember Engine, my pick): "I'm fine with this, what do you mean by turning
+   machines?" Explained: turning is rotation (Hand Crank, Water Wheel, Create shaft); only the Press needs it today. Follow-up
+   asked: does the merged burner also spin machines it touches, or does every machine run on heat or turning?
+2. Name: "As far as names go I really don't like "hearth"". New names offered; also asked whether the Hearth Smelter keeps
+   its name.
+3. Parts Pouch (Assembler and anvil take parts straight from the carried pouch): "I like this idea it gives it some more
+   uses". APPROVED.
