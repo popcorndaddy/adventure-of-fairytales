@@ -288,3 +288,6 @@ Owner's answers 29 Dec 18:38 UTC:
   their back only, into an iron bearing at drive height (Press done in v3; the other turning machines follow the same rule).
 - Owner 19:26 UTC, standing: "from here on out. If anything needs adjusting, don't send the entire preview again, to save
   usage just send the items that need correcting".
+- Owner 19:27 UTC: "as we're doing this, we can redesign every single block with the new rules. So we can have both passes
+  at once". Each batch now redraws every existing block it touches to the Block detail standard at the same time as its
+  new pieces (batch 1: the Emberforge and the Press get full redraws next).
