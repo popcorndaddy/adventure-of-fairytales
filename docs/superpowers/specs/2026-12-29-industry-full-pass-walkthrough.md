@@ -297,3 +297,4 @@ Owner's answers 29 Dec 18:38 UTC:
 - Emberforge redraw v2 sent 19:35 UTC (same approved shape; sooty vanilla bricks, iron posts and plate, emberbrass drum with
   iron hoops, glowing grate door, gauge, chimney, heat pipe ports both sides, Flywheel bearing on the back).
 - Owner 19:52 UTC on the Emberforge redraw: "Looks a lot better" (APPROVED).
+- Press redraw v2 sent 20:05 UTC: iron anvil bed, riveted back housing with the approved bearing, overhead arm with emberbrass bands and a top bearing for a shaft from above, stone-brick and andesite plinth.
