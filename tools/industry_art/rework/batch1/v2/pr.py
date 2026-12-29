@@ -64,6 +64,7 @@ S=Sheet('pr_brass')
 S.put(0,0,["6666 665","6555 554","6545 544","5444 443","4332 221"],EMB)   # brass band front 7x5, soft rivet
 S.put(7,0,["6","5","4","4","2"],EMB); S.put(0,5,["6666 665"],EMB)
 S.put(8,0,["665","543","432"],EMB)                                       # rod collar
+S.put(0,6,['5556 5555 5556 5555','3334 3333 3334 3333'],EMB)   # trim strip 16 long, soft rivets
 br=S.save()
 T={'br':br,'a':a,'r':arm,'b':bed,'sb':'minecraft:block/stone_bricks','pa':'minecraft:block/polished_andesite',
    'w':'minecraft:block/stripped_spruce_log','g':'v2:ef_bearing',"particle":'minecraft:block/stone_bricks'}
@@ -81,6 +82,9 @@ B7=F('#br',(0,0,7,5)); B1=F('#br',(7,0,8,5)); BT=F('#br',(0,5,7,6))
 for z in (4.5,13.5):
     E.append(box([4.75,11.75,z],[11.25,16.25,z+1],{'north':B7,'south':B7,'east':B1,'west':B1,'up':BT,'down':BT}))
 E.append(box([6.5,13.5,6.5],[9.5,14.5,9.5],{f:F('#br',(8,0,11,1)) for f in ('north','south','east','west')}))
+SB=F('#br',(0,6,15,7)); ST=F('#br',(0,7,15,7.5)); SE=F('#br',(0,6,0.5,7))
+for lo,hi in (([0.5,3,0.5],[15.5,4,1]),([0.5,3,15],[15.5,4,15.5]),([0.5,3,1],[1,4,15]),([15,3,1],[15.5,4,15])):
+    E.append(box(lo,hi,{f:SB for f in ('north','south','east','west')}|{'up':ST,'down':ST}))
 # moving head (drawn by the block renderer in game; shown resting)
 E.append(box([4,10,4],[12,11.5,12],{**{f:F('#a',(0,11,8,12.5)) for f in ('north','south','east','west')},'down':F('#a',(8,8,16,16)),'up':F('#a',(8,8,16,16))}))
 E.append(box([7,11.5,7],[9,12,9],{f:F('#a',(11,0,13,0.5)) for f in ('north','south','east','west')}))

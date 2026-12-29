@@ -298,3 +298,4 @@ Owner's answers 29 Dec 18:38 UTC:
   iron hoops, glowing grate door, gauge, chimney, heat pipe ports both sides, Flywheel bearing on the back).
 - Owner 19:52 UTC on the Emberforge redraw: "Looks a lot better" (APPROVED).
 - Press redraw v2 sent 20:05 UTC: iron anvil bed, riveted back housing with the approved bearing, overhead arm with emberbrass bands and a top bearing for a shaft from above, stone-brick and andesite plinth.
+- Owner 20:41 UTC on the Press: "the copper straps look really good but it only being on the top looks slightly out of place, maybe one single ring going around the outline of the baseplate would even it out, the rest is good" -> v3 adds an emberbrass trim ring round the plinth.
