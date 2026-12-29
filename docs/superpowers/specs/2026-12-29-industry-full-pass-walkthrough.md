@@ -310,3 +310,7 @@ Owner's answers 29 Dec 18:38 UTC:
   need to be placed on all faces of the block?" -> v2: veins taken from vanilla gilded blackstone on every face (blackstone
   and basalt tops too); Blazing Charge redrawn from vanilla's fire charge as a dark Cinderite crust with pulsing white-hot
   cracks, bound by an emberbrass band like the Ember Charge.
+- Owner 21:32 UTC: ore v2 "easily confused with the gilded black stone, which is not an ore. Maybe ... in between the first
+  and second design without it being too crowded"; charge: "it can't be a fire charge it looks throwable, it's a fuel
+  source". v3: the four largest v1 clusters, glowing brightest inside, with short vein tails; Blazing Charge as a fuel, two
+  options: A Cinder Briquette (vanilla brick, two brass straps) or B Cinder Lump (vanilla coal, one brass wrap).
