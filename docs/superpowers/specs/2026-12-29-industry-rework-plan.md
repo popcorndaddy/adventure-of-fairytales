@@ -1,6 +1,6 @@
 # Storage and Industry rework plan (29 Dec 2026)
 
-> **Status:** PROPOSED, waiting for the owner's go-ahead. Built from the walk-through
+> **Status:** APPROVED by the owner 29 Dec 18:43 UTC ("Go ahead"). Built from the walk-through
 > (`2026-12-29-industry-full-pass-walkthrough.md`, the owner's words stop by stop), the audit
 > (`2026-12-29-industry-full-pass-audit.md`), the cross-mod map (`2026-12-29-industry-cross-mod-map.md`), the chapters 1 to 8
 > draft and the branches draft. Where those drafts and this plan disagree, this plan and the walk-through win. Board row 234.
