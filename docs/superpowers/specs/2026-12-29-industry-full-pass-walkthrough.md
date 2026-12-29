@@ -109,3 +109,17 @@ machines and parts and functions. I am ok with that. I really do mean EVERYTHING
 
 ## Stop 3: moving and storing (sent 29 Dec)
 Questions: the Sorting Station's job once the Core sorts; the Reclaimer as a fire machine; pipe tiers; the Mixing Vat's heat.
+Owner's answers 29 Dec 14:31 UTC:
+1. Sorting Station: "that was honestly its original purpose, meant for you to dump stuff into and it will go directly to the
+   core or sorted crates. though with the scrying orb it makes it pointless as well since you can access your inventory
+   anywhere and can add or take as you please, which is its purpose. There should also be a void-type upgrade that allows that
+   orb to work across dimensions, it also needs a new name. So regardless we either need to remove the sorting station or
+   replace it with a bigger system for early/mid game specifically. Some things will be thrown out and that's natural but most
+   should remain purposeful." -> Scrying Orb: Voidstone upgrade for every dimension (replaces the Rune Table attunement), new
+   name to pick. Sorting Station: remove or replace (proposal sent).
+2. Reclaimer: "the reclaimer is an anvil, it requires no power and never will. Keep it as it is." KEPT.
+3. Pipes: "copper shouldn't move single items, I think 16 at a time. There's a metric ton of items in this game and one at a
+   time would render it pointless. Upgrades should be either with the metal or in a crafting table by surrounding the old
+   one. With outputs being even." Conveyor Belt: "getting 12 is crazy, it needs to be 6."
+4. Mixing Vat: "basically a cauldron. It should stay to the blocks under it since it wouldn't logically have a direct input
+   for a heat pipe it wouldn't even look right, plus it can hang from a chain it would be weird." Heat from below only.
