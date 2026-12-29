@@ -267,3 +267,11 @@ Owner's answers 29 Dec 18:33 UTC:
    Other ritual uses offered.
 4. Compass mode for Heart Crystals: "no, adds to the adventure". CUT.
 5. Automation limits: "agreed". APPROVED.
+Owner's answers 29 Dec 18:38 UTC:
+1. Shafts (replaces the 20 Dec "no drive shafts" ruling): taken as approved; "The drive belts could also connect to things to
+   help turn it would make sense, no?" -> belts hook onto shafts, gearboxes and the flywheel, one turning network.
+2. Quarry liquids: "the quarry liquors should be blocked off then, how will it face running into a giant underground lake or
+   lava pool?" Answered (seals sources inside the area with its own cobblestone as it digs down, walls the border where
+   liquid touches it). Taken as approved.
+3. Rune Table: "I think apotheosis does the book thing. And the trim copying no, the rest is fine". Enchantment lifting CUT
+   (Apotheosis), trim copying CUT; magic-tier items made at the Rune Table APPROVED.
