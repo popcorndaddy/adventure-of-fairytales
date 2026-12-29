@@ -23,16 +23,6 @@
    "type": "patchouli:text",
    "text": "$(bold)Supplementaries$(): our bees go in jars, and Ember Honey and Mead go in its jugs.$(br2)$(bold)Born in Chaos$(): its walking dead count for the Grave Bee's Soul Wax, and pumpkin-headed mobs nearby make the $(l:mysticalbees:bees/grave)Headless Horseman$(/l) four times as likely.$(br2)$(bold)Storage and Industry$(): its Press opens 18 kinds of comb, and its Mixing Vat brews tonics.",
    "title": "More Mods"
-  },
-  {
-   "type": "patchouli:text",
-   "text": "$(bold)Farmer's Delight$(): the dishes in $(l:mysticalbees:still/food)Food and Mead$(/l).$(br2)$(bold)Hexerei$(): our waxes and wax candles melt down as tallow, and bees tend Hexerei's herbs.$(br2)$(bold)Forbidden and Arcanus$(): Ectoplasm and Soul Wax feed the Hephaestus Forge souls. Golden Orchids are a Moon Bee flower.",
-   "title": "Kitchens and Rituals"
-  },
-  {
-   "type": "patchouli:text",
-   "text": "$(bold)Supplementaries$(): our bees go in jars, and Ember Honey and Mead go in its jugs.$(br2)$(bold)Born in Chaos$(): its walking dead count for the Grave Bee's Soul Wax, and pumpkin-headed mobs nearby make the $(l:mysticalbees:bees/grave)Headless Horseman$(/l) four times as likely.$(br2)$(bold)Storage and Industry$(): its Press opens 18 kinds of comb, and its Mixing Vat brews tonics.",
-   "title": "More Mods"
   }
  ]
 }

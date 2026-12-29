@@ -792,10 +792,10 @@ public class BookScreen extends Screen {
         layOut();
         // a few leftover lines alone on a last page: close the gaps up a little, and keep that if it saves the page
         if (view == View.ENTRY && boxes.size() > 1 && stub(boxes.get(boxes.size() - 1))) {
-            int before = boxes.size();
+            int before = spreads();
             tight = true;
             layOut();
-            if (boxes.size() == before) { tight = false; layOut(); }
+            if (spreads() == before) { tight = false; layOut(); }
         }
         spread = Math.max(0, Math.min(spread, spreads() - 1));
     }
@@ -813,7 +813,7 @@ public class BookScreen extends Screen {
     }
 
     private void layOut() {
-        int room = BOX_H + (tight ? 4 : 0);
+        int room = BOX_H + (tight ? 3 : 0);
         boxes.clear();
         anchorBox.clear();
         anchorItem.clear();

@@ -14,7 +14,7 @@ How it runs:
 ## 1. Loose ends from the board and the handoffs
 - [ ] Every row on `docs/SYNC-BOARD.md` is RELEASED, cancelled or moved to the next pack; nothing IN PROGRESS.
 - [ ] Every "still to do", "not tested" and "TEMPORARY" line in `docs/handoff/` is closed (search the folder).
-- [ ] Test-only commands removed: `/aof_dragontest`, `/aof_classtest`, any `*test*` command or debug item.
+- [ ] Test-only commands removed: any `*test*` command or debug item. (`/aof_dragontest` and `/aof_classtest` are gone, 28 Dec.)
 - [ ] Test jars (`*-test.jar`, `*dragontest*`) replaced by release builds with proper versions.
 
 ## 2. Mods and files

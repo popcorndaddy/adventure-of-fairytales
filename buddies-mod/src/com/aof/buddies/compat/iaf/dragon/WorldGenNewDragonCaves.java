@@ -24,7 +24,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  * The dens of our own dragons deep underground, where the grown ones (stage 4 and 5) sleep on their hoards, built by Ice and
  * Fire's own dragon cave generator: its depth, size, hoard, chests and sleeping dragon, and the same spacing as its caves.
  * Umbral: deepslate and blackstone, anywhere in the Overworld. Dune: sandstone under deserts and badlands. Thorn: mossy stone
- * and moss under jungles and dark forests. Astral: calcite and amethyst under the high peaks (owner's ask, 27 Dec: a cave for
+ * and moss under jungles and dark forests. Astral: pale calcite and diorite glinting with amethyst under the high peaks (owner's ask, 27 Dec: a cave for
  * each new dragon, like the Umbral one).
  */
 public class WorldGenNewDragonCaves extends WorldGenDragonCave {
@@ -37,7 +37,7 @@ public class WorldGenNewDragonCaves extends WorldGenDragonCave {
         Block teeth, wall, wall2, pile;
         if (kind == DragonKind.DUNE) { teeth = Blocks.SANDSTONE; wall = Blocks.SANDSTONE; wall2 = Blocks.SMOOTH_SANDSTONE; pile = IafBlockRegistry.GOLD_PILE.get(); }
         else if (kind == DragonKind.THORN) { teeth = Blocks.MOSSY_COBBLESTONE; wall = Blocks.MOSSY_COBBLESTONE; wall2 = Blocks.MOSS_BLOCK; pile = IafBlockRegistry.COPPER_PILE.get(); }
-        else if (kind == DragonKind.ASTRAL) { teeth = Blocks.CALCITE; wall = Blocks.CALCITE; wall2 = Blocks.AMETHYST_BLOCK; pile = IafBlockRegistry.SILVER_PILE.get(); }
+        else if (kind == DragonKind.ASTRAL) { teeth = Blocks.CALCITE; wall = Blocks.CALCITE; wall2 = Blocks.DIORITE; pile = IafBlockRegistry.SILVER_PILE.get(); }
         else { teeth = Blocks.BLACKSTONE; wall = Blocks.DEEPSLATE; wall2 = Blocks.BLACKSTONE; pile = IafBlockRegistry.SILVER_PILE.get(); }
         this.CEILING_DECO = new WorldGenCaveStalactites(teeth, 3);
         this.PALETTE_BLOCK1 = wall.defaultBlockState();
