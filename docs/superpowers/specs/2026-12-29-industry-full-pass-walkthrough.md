@@ -123,3 +123,16 @@ Owner's answers 29 Dec 14:31 UTC:
    one. With outputs being even." Conveyor Belt: "getting 12 is crazy, it needs to be 6."
 4. Mixing Vat: "basically a cauldron. It should stay to the blocks under it since it wouldn't logically have a direct input
    for a heat pipe it wouldn't even look right, plus it can hang from a chain it would be weird." Heat from below only.
+Owner's answers 29 Dec 15:34 UTC:
+- Sorting Station: "I think removing it is a good idea". CUT; its job goes to the Bin Controller. "the backpacks should be able
+  to be placed on it as well so they can empty over time while you continue to do stuff." "I don't like the overflow chest
+  because then you don't know where your stuff is unless you look for it. Super annoying. Anything without a proper location
+  should stay in the controller with a notification saying something close to "these items don't have a location yet" and once
+  it is out where it goes it remembers it forever, whether it becomes empty or not." No overflow chest.
+- Asked what "belts and farms drop items into the core" means (answered).
+- Orb name: "The scrying orb names aren't great, I guess core link is the best one". Renamed Core Link.
+- Pipe speeds (16/32/64/128/256 items, 1/2/4/8/16 buckets a second; upgrade by right-click or 8 around 1): "the pipes work
+  well". APPROVED.
+
+## Stop 4: Resonance (sent 29 Dec)
+Questions: a job for the Resonant Heart; renaming our Echo Bloom; bonus pockets in other dimensions.
