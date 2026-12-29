@@ -99,3 +99,8 @@ machines and parts and functions. I am ok with that. I really do mean EVERYTHING
   max pickaxes being like 12 for the highest tier and so forth doing downward evenly." Numbers proposed, waiting.
 - Core reach from its best gem: "the gem thing is a fine addition". APPROVED (Rough 16, Cut 24, Polished 32, Radiant 48).
 - Quarry pillar tiers by material (Steel 16, Moonsilver 32, Cinderite 48, Voidstone 96): accepted with the change above.
+- Pipes connect everything (Item Pipe as the storage network, new Fluid Pipe, Heat Pipe, Drive Belt, Void Link; touching a
+  shortcut only; Storage Bridge cut) and the Quarry tier table (3/6/9/12 pickaxes, 2/1.5/1/0.5 Resonance per block, Pickaxe
+  Upgrade cut): "yes!" APPROVED.
+- "how will the void link work through dimensions? like if i have a pump in the nether and a tank in the overworld how would i
+  connect the two with the void link?" Pairing and chunk loading proposed, waiting.
