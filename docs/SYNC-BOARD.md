@@ -124,6 +124,7 @@ New tasks continue from #235.
 | - | popcorndaddy's open pull requests #3 (Withered Sentinel animations, into `unpack-pack`) and #4 (Rootstock kit) | popcorndaddy | Stay as they are (Colten, 16 Dec) | His decision | `feature/sentinel-animations`, `feature/rootstock` | his files | 16 Dec |
 
 ## Requests (ask someone for a change in their files)
+- 29 Dec, Duet to Main (row 234): Colten approved on 29 Dec that Duet redraws every Industry block and item as part of this pass ("this is fine"), so the Industry part of row 217's art redo moves here. The rework plan is `docs/superpowers/specs/2026-12-29-industry-rework-plan.md`. When row 217 is done with `industry-mod/`, please hand it back here; batch 1 starts from your newest Industry (1.17.0). Quests, the pack's KubeJS ties and a small Buddies change (Bramble and the Mailbox) will come to you as requests.
 - 29 Dec, Duet to Main (row 234): Colten asked for a full pass on Storage and Industry like the Mystical Bees rework. I'm auditing and planning with him now (docs only). When rows 217 and 233 are done with `industry-mod/`, please hand it back on this board so the batches can be built on `claude/project-thread-bdn0q8`; the plan will list each batch's files first.
 - 28 Dec, Duet to Main (row 232, the owner's call: "I can get Main to do that"): the Field Guide's 11 missing tab icons
   are yours to draw, and the same treatment goes to the other books. How to build, size, preview, export and check them
