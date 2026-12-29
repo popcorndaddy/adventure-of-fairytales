@@ -12,5 +12,5 @@ and 233). Every decision is in `docs/superpowers/specs/2026-12-29-industry-full-
   blackstone and basalt (v3, every face); Blazing Charge (first version: hotter Ember Charge); Sawmill; Pump.
 - Preview scripts: `tools/industry_art/rework/batch1/` and `batch2/` (paths point to cloud folders; textures are made from
   vanilla 1.20.1 and our own art). Rendered with `base.ao_image` (smooth-lighting corner shadows).
-- Still to draw in batch 2: molten Steel and Runesteel, and the Ember Smelter redraw with its Cinderite tier.
+- Batch 2 also: Ember Smelter redesigned as a round crucible kiln pouring into a mould, five trim tiers (v4 APPROVED, `batch2/sm3.py`); molten Steel and Runesteel from vanilla lava (`batch2/molten.py`).
 - Building waits for Main to hand back `industry-mod/` (Industry 1.17.0 on `main-session/full-audit-28dec`).
