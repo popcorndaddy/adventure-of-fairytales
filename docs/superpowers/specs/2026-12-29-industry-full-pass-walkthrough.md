@@ -305,3 +305,8 @@ Owner's answers 29 Dec 18:38 UTC:
 - Group 1 sent 20:58 UTC: metal blocks (Emberbrass from gold block, Moonsilver and Steel from iron block, Runesteel from gold block with one engraved glowing rune, Cinderite from netherite block), raw Emberstone, Moonsilver and Cinderite blocks (raw iron block), Emberbrass, Steel, Runesteel and Cinderite nuggets (gold and iron nuggets), all recoloured by tone rank onto each metal's own ramp.
 - Owner 21:04 UTC: group 1 "They look good" (APPROVED).
 - Group 2 sent 21:15 UTC: Cinderite ingot (approved ingot grid, glowing cinders as its mark), raw (vanilla raw iron), crushed, sifted, plate (ours), Blazing Charge (Ember Charge, white-hot), ores on blackstone and basalt (our Emberstone clusters mirrored).
+- Owner 21:27 UTC on group 2: "The ores could look better, and the charge needs a full redesign for something that fits
+  the mod better ... Everything else looks good" (ingot, raw, crushed, sifted, plate APPROVED); "wouldn't the ore texture
+  need to be placed on all faces of the block?" -> v2: veins taken from vanilla gilded blackstone on every face (blackstone
+  and basalt tops too); Blazing Charge redrawn from vanilla's fire charge as a dark Cinderite crust with pulsing white-hot
+  cracks, bound by an emberbrass band like the Ember Charge.
