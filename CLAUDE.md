@@ -7,6 +7,8 @@ Colten's modpack chat), popcorndaddy's Claude, Claude Duet, PC Claude Code sessi
 1. `docs/CLAUDE-DUET-BRIEFING.md`: the project, the owners' standing rules, our mods, roles, current decisions.
 2. `docs/writing-standard.md`: all player-facing and informational text (books included) is written as plain, clear
    Minecraft-mod English, never fake old English or broken prose, even though the pack is medieval.
+2b. `docs/art/style-guide.md`, section "Block detail standard": the owner's permanent rule for how every block is
+   made (enough tones, bevels, readable detail, real model depth, honest previews). A flat-looking block is not done.
 3. `docs/animation-directive.md`: every animation (creatures, bosses, NPCs, machines, objects) follows the owner's
    professional animation standard: planned beat by beat, sampled between keys, reviewed, previewed, approved.
 4. The newest note in `docs/handoff/`.
