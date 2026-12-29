@@ -173,3 +173,11 @@ shapes, Artificer villager. CUT: Prospector's Spectacles, Block Breaker and Plac
 AOF Weather's weather out of an area, at least a whole chunk (proposal sent). More ideas welcome (sent).
 - New ideas (Lava Well, Rain Barrel, Sky Anchor, Artificer's Map): "I don't really like and of these other ideas". CUT.
 - Then: "If any the rain barrel maybe". Rain Barrel moves to stop 6 as a small working piece, to confirm there.
+Owner's answers 29 Dec 16:54 UTC:
+1. Weather Ward: "this is great, as long as it doesn't keep them loaded just helps with stopping weather. I don't want it to be
+   too heavy on PC's". APPROVED; it never loads chunks and only stops weather in loaded chunks.
+2. Cross-mod map: "yes, I want it to work with a bunch of mods well and not be strict and held down." APPROVED.
+3. Keep in stock: "no though the core and assembler crafting screen needs a "+1" "+10" "+20" and "-1" "-10" "-20" buttons
+   instead of the arrows and you can still type inside the number slot so you can set a custom amount." CUT; the amount
+   buttons replace the arrows on the Core's and the Assembler's craft screens, and typing stays.
+4. Rift Quarry: "what is a void rift? This is not explained". Explained, waiting.
