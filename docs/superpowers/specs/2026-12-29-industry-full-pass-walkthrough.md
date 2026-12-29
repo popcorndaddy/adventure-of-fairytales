@@ -250,3 +250,10 @@ Owner's answers 29 Dec 18:15 UTC:
    "yes". 5. One in-game pass on his PC at the end, asked ahead: "ok".
 - Asked: "Before you start. How much was changed and how much was actually added". Summary sent (estimate: about 250 new items
   and blocks, about 70 of them new working content and the rest decor variants; about 20 existing things changed; 6 cut).
+
+## Last sweep before the plan (owner asked, 29 Dec 18:23 UTC)
+"do you think that there are any missing machine types, magic stuff, quarry stuff or ores that should change, be added or are
+lacking in some area of gameplay in general? You don't want the entire world to be fully automated, you want players to still
+work for things ... the entire mod please please look through". Sent: turning power without water or Create (the Nether);
+the Quarry leaving liquids; more Rune Table jobs (top gear tiers); the Resonance Compass finding Heart Crystals; automation
+limits; sigils and ores judged complete. Waiting.
