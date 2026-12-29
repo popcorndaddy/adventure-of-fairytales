@@ -275,3 +275,9 @@ Owner's answers 29 Dec 18:38 UTC:
    liquid touches it). Taken as approved.
 3. Rune Table: "I think apotheosis does the book thing. And the trim copying no, the rest is fine". Enchantment lifting CUT
    (Apotheosis), trim copying CUT; magic-tier items made at the Rune Table APPROVED.
+
+## Batch 1 previews (29 Dec)
+- v1 (first look): owner 18:53 UTC: "The shapes are good but they look flat and everything like the issue we have been having.
+  How does your system or whatever render the previews, as it looks in game?" Shapes APPROVED; textures need the full detail
+  pass (more tones, bevels, rivets, wear, 32x32 where it helps, deeper models). Renderer explained; ambient occlusion to be
+  added to it. Waiting on his usage check before the detail pass.
