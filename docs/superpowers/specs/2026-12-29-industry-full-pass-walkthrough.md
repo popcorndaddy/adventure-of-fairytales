@@ -281,3 +281,10 @@ Owner's answers 29 Dec 18:38 UTC:
   How does your system or whatever render the previews, as it looks in game?" Shapes APPROVED; textures need the full detail
   pass (more tones, bevels, rivets, wear, 32x32 where it helps, deeper models). Renderer explained; ambient occlusion to be
   added to it. Waiting on his usage check before the detail pass.
+- v2 detail pass: owner 19:25 UTC: "Everything looks good except the gearbox, tone down the white and black dots a little";
+  v3 Gearbox (half the rivets, softer glints, darker nail heads): "Much better". APPROVED.
+- Owner 19:26 UTC on the Press: "The press having a pipe go into it looks quite. Wrong, it needs to line up with the body
+  properly ... maybe we can make it to where only the back accepts the pipe". Change: turning machines take a shaft on
+  their back only, into an iron bearing at drive height (Press done in v3; the other turning machines follow the same rule).
+- Owner 19:26 UTC, standing: "from here on out. If anything needs adjusting, don't send the entire preview again, to save
+  usage just send the items that need correcting".
