@@ -25,7 +25,7 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)An $(l)Ember Boiler$() and Brass Heat Pipes run several machines from one fire.$(li)Crushers, Sifting Tables, conveyors, pipes and filters move and process your ore, and the $(l)Assembler$() crafts what you ask for from your storage.",
+			"text": "$(li)An $(l)Ember Generator$() and Brass Heat Pipes run several machines from one fire.$(li)Crushers, Sifting Tables, conveyors, pipes and filters move and process your ore, and the $(l)Assembler$() crafts what you ask for from your storage.",
 			"join": "line"
 		},
 		{

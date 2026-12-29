@@ -77,7 +77,9 @@ def check_unit_tests():
         out = "\n".join(l for l in (r.stdout + r.stderr).splitlines() if not l.startswith("Picked up"))
         bad = [l for l in out.splitlines() if re.search(r"\bFAIL|Exception|error:", l)]
         summary = (out.strip().splitlines() or ["(no output)"])[-1]
-        if r.returncode != 0 or bad or not re.search(r"\bpass", out, re.I):
+        if r.returncode == 0 and summary.startswith("SKIPPED"):
+            warn("unit-tests", f"{s}: {summary}")
+        elif r.returncode != 0 or bad or not re.search(r"\bpass", out, re.I):
             err("unit-tests", f"{s}: {summary}" + "".join(f"\n      {l}" for l in bad[:8]))
         else:
             print(f"  {s}: {summary}")

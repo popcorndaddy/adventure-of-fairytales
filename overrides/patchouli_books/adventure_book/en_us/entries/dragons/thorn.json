@@ -6,6 +6,12 @@
 	"read_by_default": true,
 	"pages": [
 		{
+			"type": "patchouli:entity",
+			"entity": "iceandfire:thorn_dragon{AgeInDays:100}",
+			"name": "The Thorn Dragon",
+			"text": ""
+		},
+		{
 			"type": "patchouli:text",
 			"text": "A forest dragon, built like an ice dragon, that roosts in jungles and dark forests. Its breath is a cloud of thorns and spores that roots you in place and poisons you, and wherever it passes, plants grow, soil greens and stone gathers moss."
 		},

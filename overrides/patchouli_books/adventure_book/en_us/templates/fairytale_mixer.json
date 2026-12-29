@@ -17,55 +17,75 @@
 		{
 			"type": "patchouli:item",
 			"item": "#lower",
-			"x": 26,
+			"x": 20,
 			"y": 40
 		},
 		{
 			"type": "patchouli:item",
 			"item": "#lower",
-			"x": 8,
+			"x": 2,
 			"y": 58
 		},
 		{
 			"type": "patchouli:item",
 			"item": "#crystal",
-			"x": 26,
+			"x": 20,
 			"y": 58
 		},
 		{
 			"type": "patchouli:item",
 			"item": "#lower",
-			"x": 44,
+			"x": 38,
 			"y": 58
 		},
 		{
 			"type": "patchouli:item",
 			"item": "#lower",
-			"x": 26,
+			"x": 20,
 			"y": 76
+		},
+		{
+			"type": "patchouli:image",
+			"image": "aof_buddies:textures/gui/books/mix_arrow.png",
+			"width": 9,
+			"height": 7,
+			"texture_width": 9,
+			"texture_height": 7,
+			"x": 57,
+			"y": 62
 		},
 		{
 			"type": "patchouli:item",
 			"item": "create:mechanical_mixer",
-			"x": 70,
+			"x": 69,
 			"y": 49
 		},
 		{
 			"type": "patchouli:item",
 			"item": "create:basin",
-			"x": 70,
+			"x": 69,
 			"y": 67
 		},
 		{
 			"type": "patchouli:item",
 			"item": "#heat",
-			"x": 70,
+			"x": 69,
 			"y": 85
+		},
+		{
+			"type": "patchouli:image",
+			"image": "aof_buddies:textures/gui/books/mix_arrow.png",
+			"width": 9,
+			"height": 7,
+			"texture_width": 9,
+			"texture_height": 7,
+			"x": 87,
+			"y": 62
 		},
 		{
 			"type": "patchouli:item",
 			"item": "#out",
-			"x": 96,
+			"x": 98,
 			"y": 58
 		},
 		{

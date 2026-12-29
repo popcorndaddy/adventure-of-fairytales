@@ -6,6 +6,12 @@
 	"read_by_default": true,
 	"pages": [
 		{
+			"type": "patchouli:entity",
+			"entity": "iceandfire:astral_dragon{AgeInDays:100}",
+			"name": "The Astral Dragon",
+			"text": ""
+		},
+		{
 			"type": "patchouli:text",
 			"text": "The rarest of the dragons, built like a lightning dragon. It roosts on the highest peaks, sleeps through the day and flies at night."
 		},

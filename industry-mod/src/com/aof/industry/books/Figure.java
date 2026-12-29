@@ -20,8 +20,9 @@ public final class Figure {
     public static void draw(GuiGraphics g, LivingEntity e, int x, int y, int w, int h, float zoom, float yaw) {
         float yb = e.yBodyRot, ybo = e.yBodyRotO, yr = e.getYRot(), yro = e.yRotO, xr = e.getXRot(), xro = e.xRotO, yh = e.yHeadRot, yho = e.yHeadRotO;
         e.yBodyRot = e.yBodyRotO = 180f; e.setYRot(180f); e.yRotO = 180f; e.setXRot(0f); e.xRotO = 0f; e.yHeadRot = e.yHeadRotO = 180f;
-        Quaternionf pose = new Quaternionf().rotateZ((float) Math.PI).rotateY((float) Math.toRadians(yaw)).rotateX((float) Math.toRadians(-8));
-        float[] box = OUTLINES.computeIfAbsent(e, k -> Outline.of(k, pose));
+        View view = VIEWS.computeIfAbsent(e, k -> look(k, yaw));
+        Quaternionf pose = pose(view.wide() ? turn : yaw, view.wide());
+        float[] box = view.box();
         float scale, cx, cy;
         if (box.length == 4) {
             scale = Math.min(40f * Math.max(1f, zoom), Math.min((w - 6) / (box[2] - box[0]), (h - 6) / (box[3] - box[1])));
@@ -47,5 +48,25 @@ public final class Figure {
         }
     }
 
-    private static final Map<LivingEntity, float[]> OUTLINES = new WeakHashMap<>();
+    private record View(float[] box, boolean wide) {}
+
+    private static final Map<LivingEntity, View> VIEWS = new WeakHashMap<>();
+    /** How a creature with its wings spread flat is shown: seen from above, turned this far. */
+    private static float tilt = 42f, turn = 35f;
+
+    /** Seen from the side, spread wings are a thin line. A creature that comes out very wide is looked at from above instead. */
+    private static View look(LivingEntity e, float yaw) {
+        float[] box = Outline.of(e, pose(yaw, false));
+        if (box.length == 4 && box[2] - box[0] > 2f * (box[3] - box[1])) {
+            float[] above = Outline.of(e, pose(turn, true));
+            if (above.length == 4) return new View(above, true);
+        }
+        return new View(box, false);
+    }
+
+    private static Quaternionf pose(float yaw, boolean above) {
+        Quaternionf q = new Quaternionf().rotateZ((float) Math.PI);
+        return above ? q.rotateX((float) Math.toRadians(-tilt)).rotateY((float) Math.toRadians(yaw))
+                : q.rotateY((float) Math.toRadians(yaw)).rotateX((float) Math.toRadians(-8));
+    }
 }

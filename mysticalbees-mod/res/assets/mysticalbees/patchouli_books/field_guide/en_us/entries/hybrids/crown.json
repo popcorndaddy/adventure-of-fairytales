@@ -13,11 +13,11 @@
    "i1": "mysticalagriculture:supremium_essence",
    "i2": "mysticalagriculture:honeybloom_essence",
    "i3": "mysticalagriculture:supremium_essence",
-   "i4": "#mysticalbees:set_hybrid_essences",
+   "i4": "tag:mysticalbees:set_hybrid_essences",
    "i5": "mysticalagriculture:supremium_essence",
    "i6": "mysticalagriculture:honeybloom_essence",
    "i7": "mysticalagriculture:supremium_essence",
-   "i8": "#mysticalbees:set_hybrid_essences"
+   "i8": "tag:mysticalbees:set_hybrid_essences"
   },
   {
    "type": "patchouli:text",

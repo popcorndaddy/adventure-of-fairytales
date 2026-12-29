@@ -244,7 +244,7 @@ ch.row('arms', 'iron_kit', (2.2, -9.4), step=R, entries=[
 ch.row('steam', 'diamonds', (-2.2, -11.8), step=L, entries=[
     ('boiler', 'Shared Heat', 'aof_industry:ember_boiler',
      [item('aof_industry:ember_boiler'), item('aof_industry:brass_heat_pipe', 4)], [xp(60)],
-     ['The Ember Boiler heats every machine its Brass Heat Pipes reach, so one fire can run several machines.']),
+     ['The Ember Generator heats every machine its Brass Heat Pipes reach, so one fire can run several machines.']),
     ('steel', 'Steel', 'aof_industry:steel_ingot', [item('aof_industry:steel_ingot', 4)], [xp(60)],
      ['Melt three iron and one Emberbrass in the Alloy Crucible to make four steel.']),
     ('engine', 'The Ember Engine', 'aof_industry:ember_engine', [item('aof_industry:ember_engine')], [xp(60)],

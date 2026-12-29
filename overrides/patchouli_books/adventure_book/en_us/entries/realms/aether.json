@@ -31,7 +31,7 @@
 		{
 			"type": "patchouli:spotlight",
 			"item": "aether:altar",
-			"text": "Enchants Aether gear, fuelled by ambrosium.",
+			"text": "Enchants Aether gear, fueled by ambrosium.",
 			"link_recipe": true,
 			"anchor": "altar"
 		},

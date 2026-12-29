@@ -33,9 +33,9 @@
   {
    "type": "patchouli:entity",
    "entity": "#entity",
-   "x": 82,
-   "y": 37,
-   "render_size": 48,
+   "x": 84,
+   "y": 45,
+   "render_size": 46,
    "rotate": true
   },
   {

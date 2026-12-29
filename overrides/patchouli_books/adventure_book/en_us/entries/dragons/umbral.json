@@ -6,6 +6,12 @@
 	"read_by_default": true,
 	"pages": [
 		{
+			"type": "patchouli:entity",
+			"entity": "iceandfire:umbral_dragon{AgeInDays:100}",
+			"name": "The Umbral Dragon",
+			"text": ""
+		},
+		{
 			"type": "patchouli:text",
 			"text": "A dragon of the deep dark, built like an ice dragon. It sleeps in caves far underground and only comes up at night. Its shadow mist darkens your sight and withers you, and it puts out torches, lanterns, candles and campfires."
 		},

@@ -188,11 +188,23 @@ public class BookScreen extends Screen {
         g.pose().translate(x, y, 0);
         g.pose().scale(scale, scale, 1f);
         g.renderItem(st, 0, 0);
-        g.renderItemDecorations(font, st, 0, 0);
+        g.renderItemDecorations(font, st, 0, 0, st.getCount() == 1 ? null : "");
+        if (st.getCount() != 1) count(g, String.valueOf(st.getCount()));
         g.pose().popPose();
         if (mx >= x && mx < x + size && my >= y && my < y + size) {
             itemTip(st, mx, my);
         }
+    }
+
+    /** How many, in the slot's corner. Plain white gets lost on a pale page, so the digits have a dark edge. */
+    private void count(GuiGraphics g, String n) {
+        int x = 17 - minecraft.font.width(n), y = 9;
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 200);
+        for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 1; dy++) if (dx != 0 || dy != 0) g.drawString(minecraft.font, n, x + dx, y + dy, 0xFF3B2A1A, false);
+        g.pose().translate(0, 0, 1);
+        g.drawString(minecraft.font, n, x, y, 0xFFFFFFFF, false);
+        g.pose().popPose();
     }
 
     /** The item's own tooltip, with a line saying it can be clicked. */
@@ -280,11 +292,11 @@ public class BookScreen extends Screen {
         final String spec;
         final float scale;
         Creature(String spec, float scale) { this.spec = spec; this.scale = scale; }
-        public int h() { return 64; }
+        public int h() { return tight ? 56 : 64; }
         public void draw(GuiGraphics g, int x, int y, int mx, int my) {
-            panel(g, x + 14, y, x + W - 16, y + 60);
-            g.enableScissor(x + 15, y + 1, x + W - 16, y + 59);
-            if (entity(spec) instanceof LivingEntity le) Figure.draw(g, le, x + 15, y + 1, W - 31, 58, scale, 30);
+            panel(g, x + 14, y, x + W - 16, y + h() - 4);
+            g.enableScissor(x + 15, y + 1, x + W - 16, y + h() - 5);
+            if (entity(spec) instanceof LivingEntity le) Figure.draw(g, le, x + 15, y + 1, W - 31, h() - 6, scale, 30);
             g.disableScissor();
         }
     }
@@ -558,8 +570,8 @@ public class BookScreen extends Screen {
         addGap(out);
     }
 
-    private static void addGap(List<Elem> out) {
-        if (!out.isEmpty() && !(out.get(out.size() - 1) instanceof Gap)) out.add(new Gap(PARA));
+    private void addGap(List<Elem> out) {
+        if (!out.isEmpty() && !(out.get(out.size() - 1) instanceof Gap)) out.add(new Gap(tight ? 3 : PARA));
     }
 
     // ================================================================ layout
@@ -772,6 +784,32 @@ public class BookScreen extends Screen {
 
     /** Lays the current view out. Called on opening, on every move and when the font changes. */
     private void rebuild() {
+        tight = false;
+        layOut();
+        // a few leftover lines alone on a last page: close the gaps up a little, and keep that if it saves the page
+        if (view == View.ENTRY && boxes.size() > 1 && stub(boxes.get(boxes.size() - 1))) {
+            int before = boxes.size();
+            tight = true;
+            layOut();
+            if (boxes.size() == before) { tight = false; layOut(); }
+        }
+        spread = Math.max(0, Math.min(spread, spreads() - 1));
+    }
+
+    /** Whether the page is being laid out a little closer than usual, to save a nearly empty last page. */
+    private boolean tight;
+
+    private static boolean stub(List<Elem> box) {
+        int lines = 0;
+        for (Elem el : box) {
+            if (el instanceof Line) lines++;
+            else if (!(el instanceof Gap || el instanceof AnchorMark)) return false;
+        }
+        return lines <= 4;
+    }
+
+    private void layOut() {
+        int room = BOX_H + (tight ? 4 : 0);
         boxes.clear();
         anchorBox.clear();
         after.clear();
@@ -786,11 +824,11 @@ public class BookScreen extends Screen {
                 continue;
             }
             if (el instanceof AnchorMark a) {
-                anchorBox.put(a.name(), boxes.size() - 1 + (k + 1 < all.size() && y + all.get(k + 1).h() + follows(all, k + 1) > BOX_H ? 1 : 0));
+                anchorBox.put(a.name(), boxes.size() - 1 + (k + 1 < all.size() && y + all.get(k + 1).h() + follows(all, k + 1) > room ? 1 : 0));
                 continue;
             }
             if (el instanceof Gap && cur.isEmpty()) continue;
-            if (y + el.h() + follows(all, k) > BOX_H && !cur.isEmpty()) {
+            if (y + el.h() + follows(all, k) > room && !cur.isEmpty()) {
                 if (el instanceof Gap) continue;                       // the page simply ends here
                 // the last line of a paragraph never goes over alone: it takes the line before it along
                 Line widow = el instanceof Line l && l.last && !l.lone && cur.size() > 2 && cur.get(cur.size() - 1) instanceof Line p
@@ -805,7 +843,6 @@ public class BookScreen extends Screen {
             y += el.h();
         }
         while (boxes.size() > 1 && boxes.get(boxes.size() - 1).isEmpty()) boxes.remove(boxes.size() - 1);
-        spread = Math.max(0, Math.min(spread, spreads() - 1));
     }
 
     /** What must stay on the same page as element k: a title's picture, recipe or first two lines. */

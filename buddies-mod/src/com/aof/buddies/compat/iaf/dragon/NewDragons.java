@@ -164,7 +164,6 @@ public final class NewDragons {
             e.put(EGG.get(), EntityDragonEgg.bakeAttributes().build());
         });
         mod.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(NewDragons::setup));
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(DragonTestCommand::register);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(DragonBreathArmour::onHurt);
     }
 

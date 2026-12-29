@@ -119,15 +119,18 @@ def mixer(title, item, lower, crystal, count, heat, text):
             "out": f"{item}#{count}", "heat": {'heated': 'create:blaze_burner', 'superheated': 'create:blaze_cake'}.get(heat, 'minecraft:air'),
             "text": text}
 # 116px page: title, the essence framed, then 4 essence around the crystal (a plus) -> mixer over basin (burner if heated) -> result
+MIXER_ARROW = {"type": "patchouli:image", "image": "aof_buddies:textures/gui/books/mix_arrow.png", "width": 9, "height": 7, "texture_width": 9, "texture_height": 7}
 MIXER_TEMPLATE = {"components": (
     [{"type": "patchouli:header", "text": "#title", "x": -1, "y": -1},
      {"type": "patchouli:item", "item": "#item", "x": 50, "y": 14, "framed": True, "link_recipe": True}]
-    + [{"type": "patchouli:item", "item": "#crystal" if (c, r) == (1, 1) else "#lower", "x": 8 + 18 * c, "y": 40 + 18 * r}
+    + [{"type": "patchouli:item", "item": "#crystal" if (c, r) == (1, 1) else "#lower", "x": 2 + 18 * c, "y": 40 + 18 * r}
        for r in range(3) for c in range(3) if (c + r) % 2 == 1 or (c, r) == (1, 1)]
-    + [{"type": "patchouli:item", "item": "create:mechanical_mixer", "x": 70, "y": 49},
-       {"type": "patchouli:item", "item": "create:basin", "x": 70, "y": 67},
-       {"type": "patchouli:item", "item": "#heat", "x": 70, "y": 85},
-       {"type": "patchouli:item", "item": "#out", "x": 96, "y": 58},
+    + [{**MIXER_ARROW, "x": 57, "y": 62},
+       {"type": "patchouli:item", "item": "create:mechanical_mixer", "x": 69, "y": 49},
+       {"type": "patchouli:item", "item": "create:basin", "x": 69, "y": 67},
+       {"type": "patchouli:item", "item": "#heat", "x": 69, "y": 85},
+       {**MIXER_ARROW, "x": 87, "y": 62},
+       {"type": "patchouli:item", "item": "#out", "x": 98, "y": 58},
        {"type": "patchouli:text", "text": "#text", "x": 0, "y": 104, "max_width": 116}])}
 
 # ================================================================ WORLD
@@ -297,7 +300,7 @@ $(li)The $(l)Hearth Smelter$() smelts faster than a furnace and burns $(l)Ember 
 $(li)The $(l)Mechanical Press$() presses metal you lay on it into plates, gears or wire. Turn it with a Hand Crank, a Water Wheel and Drive Belts, or an Ember Engine.
 
 $(li)The $(l)Alloy Crucible$() melts metals together: Emberbrass first, then Steel.
-$(li)An $(l)Ember Boiler$() and Brass Heat Pipes run several machines from one fire.
+$(li)An $(l)Ember Generator$() and Brass Heat Pipes run several machines from one fire.
 $(li)Crushers, Sifting Tables, conveyors, pipes and filters move and process your ore, and the $(l)Assembler$() crafts what you ask for from your storage.
 $(li)Later: Resonance, the Rune Table and sigils, the Rune Core and the Arcane Quarry.
 
@@ -555,7 +558,7 @@ entry('dragons', 'dragons', 'Dragons', 'iceandfire:dragonscales_blue', """
 Fire dragons nest where it's warm, ice dragons where it's cold, lightning dragons in jungles and badlands. Young ones keep roosts on the surface. Older dragons sleep in caves with bigger hoards.
 
 These dragons can't be tamed from the wild. The $(item)Bestiary$() fills in the rest.
-""", [spot('iceandfire:bestiary')], maps=['iceandfire:bestiary', 'iceandfire:dragonscales_blue'], sort=0)
+""", [spot('iceandfire:bestiary')], maps=['iceandfire:bestiary', 'iceandfire:dragonscales_blue'], lead=[creature('iceandfire:fire_dragon{AgeInDays:100}', 'Fire Dragon')], sort=0)
 entry('dragons', 'drops', 'What Dragons Drop', 'iceandfire:dragonbone', """
 A dragon leaves scales, flesh, bones, a skull and its heart. Bottle its blood before you carve it, but take too much and the scales and heart are lost.
 
@@ -583,7 +586,7 @@ Its eggs don't need fire. Set one on sand under open sky and the daytime sun sta
 """, [spot('iceandfire:dragonegg_saffron', 'Hatches on sand, in the open desert sun.'), spot('iceandfire:dragonsteel_dune_ingot', 'Made in a Dune Dragonforge with Dune dragon blood.'),
        craft('iceandfire:dune_stew')],
       maps=['iceandfire:dragonegg_sandstone', 'iceandfire:dragonegg_red_sand', 'iceandfire:dragonegg_saffron', 'iceandfire:dragonegg_ashen',
-            'iceandfire:dragonsteel_dune_ingot', 'iceandfire:dune_stew', 'iceandfire:dragonforge_dune_brick'], sort=4)
+            'iceandfire:dragonsteel_dune_ingot', 'iceandfire:dune_stew', 'iceandfire:dragonforge_dune_brick'], lead=[creature('iceandfire:dune_dragon{AgeInDays:100}', 'The Dune Dragon')], sort=4)
 entry('dragons', 'astral', 'The Astral Dragon', 'iceandfire:dragonscales_nebula', """
 The rarest of the dragons, built like a lightning dragon. It roosts on the highest peaks, sleeps through the day and flies at night. Its violet starfire drags what it hits towards the blast and leaves it glowing, and its charged blasts bring down falling stars. It leaves blocks alone.
 
@@ -592,7 +595,7 @@ Its scales come in Midnight, Dusk, Nebula and Moonlit, with its own blood, heart
 Its eggs warm under the open night sky. Breed grown Astral dragons with Astral Stew.
 """, [spot('iceandfire:dragonegg_nebula', 'Hatches under the open night sky.'), spot('iceandfire:dragonsteel_astral_ingot', 'Made in an Astral Dragonforge with Astral dragon blood.'), craft('iceandfire:astral_stew')],
       maps=['iceandfire:dragonegg_midnight', 'iceandfire:dragonegg_dusk', 'iceandfire:dragonegg_nebula', 'iceandfire:dragonegg_moonlit',
-            'iceandfire:dragonsteel_astral_ingot', 'iceandfire:astral_stew', 'iceandfire:dragonforge_astral_brick'], sort=5)
+            'iceandfire:dragonsteel_astral_ingot', 'iceandfire:astral_stew', 'iceandfire:dragonforge_astral_brick'], lead=[creature('iceandfire:astral_dragon{AgeInDays:100}', 'The Astral Dragon')], sort=5)
 entry('dragons', 'thorn', 'The Thorn Dragon', 'iceandfire:dragonscales_moss', """
 A forest dragon, built like an ice dragon, that roosts in jungles and dark forests. Its breath is a cloud of thorns and spores that roots you in place and poisons you, and wherever it passes, plants grow, soil greens and stone gathers moss.
 
@@ -601,7 +604,7 @@ Its scales come in Moss, Fern, Bark and Lichen, with its own blood, heart, skull
 Its eggs need shade: set one on soil with leaves above it. Breed grown Thorn dragons with Thorn Stew.
 """, [spot('iceandfire:dragonegg_moss', 'Hatches on soil, under leaves.'), spot('iceandfire:dragonsteel_thorn_ingot', 'Made in a Thorn Dragonforge with Thorn dragon blood.'), craft('iceandfire:thorn_stew')],
       maps=['iceandfire:dragonegg_moss', 'iceandfire:dragonegg_fern', 'iceandfire:dragonegg_bark', 'iceandfire:dragonegg_lichen',
-            'iceandfire:dragonsteel_thorn_ingot', 'iceandfire:thorn_stew', 'iceandfire:dragonforge_thorn_brick'], sort=6)
+            'iceandfire:dragonsteel_thorn_ingot', 'iceandfire:thorn_stew', 'iceandfire:dragonforge_thorn_brick'], lead=[creature('iceandfire:thorn_dragon{AgeInDays:100}', 'The Thorn Dragon')], sort=6)
 entry('dragons', 'umbral', 'The Umbral Dragon', 'iceandfire:dragonscales_void', """
 A dragon of the deep dark, built like an ice dragon. It sleeps in caves far underground and only comes up at night. Its shadow mist darkens your sight and withers you, and it puts out torches, lanterns, candles and campfires.
 
@@ -610,7 +613,7 @@ Its scales come in Void, Slate, Abyss and Gloam, with its own blood, heart, skul
 Its eggs warm only in complete darkness. Breed grown Umbral dragons with Umbral Stew.
 """, [spot('iceandfire:dragonegg_void', 'Hatches in complete darkness.'), spot('iceandfire:dragonsteel_umbral_ingot', 'Made in an Umbral Dragonforge with Umbral dragon blood.'), craft('iceandfire:umbral_stew')],
       maps=['iceandfire:dragonegg_void', 'iceandfire:dragonegg_slate', 'iceandfire:dragonegg_abyss', 'iceandfire:dragonegg_gloam',
-            'iceandfire:dragonsteel_umbral_ingot', 'iceandfire:umbral_stew', 'iceandfire:dragonforge_umbral_brick'], sort=7)
+            'iceandfire:dragonsteel_umbral_ingot', 'iceandfire:umbral_stew', 'iceandfire:dragonforge_umbral_brick'], lead=[creature('iceandfire:umbral_dragon{AgeInDays:100}', 'The Umbral Dragon')], sort=7)
 # ---- Book of Dragons (MrMagister, 1.4.2). Facts from the mod's guide wiki (minecraft-guides.com), Dec 13 2026.
 #      Only item ids that source states are used: book_of_dragons, viking_anvil, cliff_roost_map, rattlestaff.
 entry('dragons', 'bod', 'Tamable Dragons', 'bookofdragons:book_of_dragons', """
@@ -1071,7 +1074,7 @@ Build a frame of $(l)glowstone$() and pour water into it.
 The Aether is a dimension of floating islands. Falling off an island drops you into the Overworld. Tools climb from skyroot and holystone to $(item)Zanite$() and gravitite. $(item)Ambrosium$() fuels the $(item)Altar$(), and $(item)Enchanted Gravitite$() makes the finest gear.
 
 Three dungeons, each with a guardian and a key: $(item)Bronze Key$(), $(item)Silver Key$(), $(item)Gold Key$().
-""", [spot('aether:zanite_gemstone'), spot('aether:ambrosium_shard'), spot('aether:altar', 'Enchants Aether gear, fuelled by ambrosium.'),
+""", [spot('aether:zanite_gemstone'), spot('aether:ambrosium_shard'), spot('aether:altar', 'Enchants Aether gear, fueled by ambrosium.'),
       spot('aether:enchanted_gravitite'), spot('aether:bronze_dungeon_key'), spot('aether:silver_dungeon_key'), spot('aether:gold_dungeon_key')],
       maps=['aether:altar', 'aether:zanite_gemstone', 'aether:ambrosium_shard', 'aether:enchanted_gravitite'], sort=3)
 

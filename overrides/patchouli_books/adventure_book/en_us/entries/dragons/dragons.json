@@ -6,6 +6,12 @@
 	"read_by_default": true,
 	"pages": [
 		{
+			"type": "patchouli:entity",
+			"entity": "iceandfire:fire_dragon{AgeInDays:100}",
+			"name": "Fire Dragon",
+			"text": ""
+		},
+		{
 			"type": "patchouli:text",
 			"text": "Fire dragons nest where it's warm, ice dragons where it's cold, lightning dragons in jungles and badlands. Young ones keep roosts on the surface. Older dragons sleep in caves with bigger hoards."
 		},
