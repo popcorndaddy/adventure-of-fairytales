@@ -578,7 +578,7 @@ The hatchling is yours alone. Feed it, raise it, saddle it when it's big enough,
 """, [craft('iceandfire:dragon_horn'), spot('iceandfire:dragon_meal', 'Makes young dragons grow.')],
       maps=['iceandfire:dragon_horn', 'iceandfire:dragon_meal', 'iceandfire:dragonegg_red'], sort=3)
 entry('dragons', 'dune', 'The Dune Dragon', 'iceandfire:dragonscales_saffron', """
-A desert dragon, built like a fire dragon, that breathes scouring sand instead of flame. Its breath throws sand in your eyes, slows you and wears down armor, and it packs loose sand into sandstone. It roosts in deserts and badlands.
+A desert dragon, built like a fire dragon, that breathes scouring sand instead of flame. Its breath throws sand in your eyes, slows you and wears down armor, and it packs loose sand into sandstone. Young ones roost in deserts and badlands; the oldest sleep in sandstone caves far below.
 
 Everything else works like Ice and Fire's own dragons: scales in four colors (Sandstone, Red Sand, Saffron and Ashen), blood, a heart, a skull, its own $(item)Dragonforge$() and Dune Dragonsteel. Weapons made from it blind and slow what they hit.
 
@@ -588,7 +588,7 @@ Its eggs don't need fire. Set one on sand under open sky and the daytime sun sta
       maps=['iceandfire:dragonegg_sandstone', 'iceandfire:dragonegg_red_sand', 'iceandfire:dragonegg_saffron', 'iceandfire:dragonegg_ashen',
             'iceandfire:dragonsteel_dune_ingot', 'iceandfire:dune_stew', 'iceandfire:dragonforge_dune_brick'], lead=[creature('iceandfire:dune_dragon{AgeInDays:100}', 'The Dune Dragon')], sort=4)
 entry('dragons', 'astral', 'The Astral Dragon', 'iceandfire:dragonscales_nebula', """
-The rarest of the dragons, built like a lightning dragon. It roosts on the highest peaks, sleeps through the day and flies at night. Its violet starfire drags what it hits towards the blast and leaves it glowing, and its charged blasts bring down falling stars. It leaves blocks alone.
+The rarest of the dragons, built like a lightning dragon. It roosts on the highest peaks, the oldest in calcite caves deep inside them, sleeps through the day and flies at night. Its violet starfire drags what it hits towards the blast and leaves it glowing, and its charged blasts bring down falling stars. It leaves blocks alone.
 
 Its scales come in Midnight, Dusk, Nebula and Moonlit, with its own blood, heart, skull, Dragonforge and Astral Dragonsteel. Astral weapons drag targets in, and its bone sword hits harder at night.
 
@@ -597,7 +597,7 @@ Its eggs warm under the open night sky. Breed grown Astral dragons with Astral S
       maps=['iceandfire:dragonegg_midnight', 'iceandfire:dragonegg_dusk', 'iceandfire:dragonegg_nebula', 'iceandfire:dragonegg_moonlit',
             'iceandfire:dragonsteel_astral_ingot', 'iceandfire:astral_stew', 'iceandfire:dragonforge_astral_brick'], lead=[creature('iceandfire:astral_dragon{AgeInDays:100}', 'The Astral Dragon')], sort=5)
 entry('dragons', 'thorn', 'The Thorn Dragon', 'iceandfire:dragonscales_moss', """
-A forest dragon, built like an ice dragon, that roosts in jungles and dark forests. Its breath is a cloud of thorns and spores that roots you in place and poisons you, and wherever it passes, plants grow, soil greens and stone gathers moss.
+A forest dragon, built like an ice dragon, that roosts in jungles and dark forests, with the oldest asleep in mossy caves below. Its breath is a cloud of thorns and spores that roots you in place and poisons you, and wherever it passes, plants grow, soil greens and stone gathers moss.
 
 Its scales come in Moss, Fern, Bark and Lichen, with its own blood, heart, skull, Dragonforge and Thorn Dragonsteel. Thorn weapons root and poison what they hit.
 

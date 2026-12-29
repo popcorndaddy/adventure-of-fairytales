@@ -30,7 +30,7 @@ final class Names {
             if (!e.id().equals(here) && e.name().toLowerCase(Locale.ROOT).equals(forms.get(0)) && Hooks.done(e.advancement())) return e.id();
         for (BookModel.Category c : book.categories) if (c.name().toLowerCase(Locale.ROOT).equals(forms.get(0))) return c.id();
         Map<String, String> items = items(book.namespace);
-        for (String f : forms) if (items.containsKey(f)) return ITEM + items.get(f);
+        for (String f : forms) if (items.containsKey(f) && Hooks.known(Stacks.one(items.get(f)))) return ITEM + items.get(f);
         return null;
     }
 
@@ -56,7 +56,7 @@ final class Names {
             Map<String, Integer> rank = new HashMap<>();
             for (Item it : ForgeRegistries.ITEMS) {
                 var id = ForgeRegistries.ITEMS.getKey(it);
-                if (it == Items.AIR || id == null) continue;
+                if (it == Items.AIR || id == null || id.getPath().endsWith("icon")) continue;     // a mod's creative tab picture carries the mod's name
                 String name;
                 try {
                     name = new ItemStack(it).getHoverName().getString().toLowerCase(Locale.ROOT);

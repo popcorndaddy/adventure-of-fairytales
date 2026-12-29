@@ -63,6 +63,7 @@ public class BookScreen extends Screen {
     private final Deque<Place> history = new ArrayDeque<>();
     private final List<List<Elem>> boxes = new ArrayList<>();
     private final Map<String, Integer> anchorBox = new HashMap<>();
+    private final Map<String, List<ItemStack>> anchorItem = new HashMap<>();
     private final List<Consumer<GuiGraphics>> after = new ArrayList<>();
     private ItemStack hoverStack = ItemStack.EMPTY;
     private int bx, by;
@@ -128,7 +129,7 @@ public class BookScreen extends Screen {
                 return true;
             });
             if (at[1] >= 0) g.fill(x + at[1], y + 8, x + at[2] - 1, y + 9, th.i1);
-            ItemStack named = Names.stack(target);
+            ItemStack named = linked(target);
             if (!named.isEmpty()) itemTip(named, mx, my);
         }
         public boolean click(double mx, double my, int x, int y, int button) {
@@ -139,7 +140,10 @@ public class BookScreen extends Screen {
             String target = st.getClickEvent().getValue();
             if (target.startsWith("http")) return false;
             ItemStack named = Names.stack(target);
-            return named.isEmpty() ? follow(target) : showRecipe(named);
+            if (!named.isEmpty()) return showRecipe(named);
+            // a link to a picture already in view opens that item's recipe; anything else goes to its page
+            ItemStack here = inView(target) ? linked(target) : ItemStack.EMPTY;
+            return !here.isEmpty() && showRecipe(here) || follow(target);
         }
     }
 
@@ -813,6 +817,7 @@ public class BookScreen extends Screen {
         int room = BOX_H + (tight ? 4 : 0);
         boxes.clear();
         anchorBox.clear();
+        anchorItem.clear();
         after.clear();
         List<Elem> cur = new ArrayList<>();
         boxes.add(cur);
@@ -825,6 +830,11 @@ public class BookScreen extends Screen {
                 continue;
             }
             if (el instanceof AnchorMark a) {
+                for (int j = k + 1; j < all.size() && !(all.get(j) instanceof AnchorMark); j++) {
+                    if (all.get(j) instanceof Spotlight sl) { anchorItem.put(a.name(), sl.items); break; }
+                    if (all.get(j) instanceof Crafting cr) { anchorItem.put(a.name(), List.of(cr.out)); break; }
+                    if (all.get(j) instanceof Smithing sm) { anchorItem.put(a.name(), List.of(sm.out)); break; }
+                }
                 anchorBox.put(a.name(), boxes.size() - 1 + (k + 1 < all.size() && y + all.get(k + 1).h() + follows(all, k + 1) > room ? 1 : 0));
                 continue;
             }
@@ -885,6 +895,21 @@ public class BookScreen extends Screen {
     }
 
     /** Follows a link: "ns:entry", "ns:entry#anchor" or a category id. */
+    /** The item a link stands for: a named item, or the picture its anchor in this entry sits above. */
+    private ItemStack linked(String target) {
+        ItemStack named = Names.stack(target);
+        if (!named.isEmpty()) return named;
+        int hash = target.indexOf('#');
+        if (hash < 0 || view != View.ENTRY || !book.full(target.substring(0, hash)).equals(arg)) return ItemStack.EMPTY;
+        List<ItemStack> l = anchorItem.get(target.substring(hash + 1));
+        return l == null ? ItemStack.EMPTY : Stacks.current(l);
+    }
+
+    private boolean inView(String target) {
+        Integer box = anchorBox.get(target.substring(target.indexOf('#') + 1));
+        return box != null && box / 2 == spread;
+    }
+
     private boolean follow(String target) {
         String id = target, anchor = null;
         int hash = target.indexOf('#');

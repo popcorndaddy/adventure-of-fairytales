@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:gold_ore",
+    "minecraft:emerald_ore",
+    "minecraft:diamond_ore"
+  ]
+}

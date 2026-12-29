@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Half the dragon hoard chests (the caves, or the Thorn roost) hold that dragon's $(bold)Upgrade Template$(). 7 diamonds, the template and one of the dragon's scales make 2.",
+   "text": "Half the hoard chests in dragon caves hold that dragon's $(bold)Upgrade Template$(). 7 diamonds, the template and one of the dragon's scales make 2.",
    "title": "Templates"
   },
   {

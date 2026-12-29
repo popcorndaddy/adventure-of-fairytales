@@ -13,7 +13,12 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "A forest dragon, built like an ice dragon, that roosts in jungles and dark forests. Its breath is a cloud of thorns and spores that roots you in place and poisons you, and wherever it passes, plants grow, soil greens and stone gathers moss."
+			"text": "A forest dragon, built like an ice dragon, that roosts in jungles and dark forests, with the oldest asleep in mossy caves below."
+		},
+		{
+			"type": "patchouli:text",
+			"text": "Its breath is a cloud of thorns and spores that roots you in place and poisons you, and wherever it passes, plants grow, soil greens and stone gathers moss.",
+			"join": "same"
 		},
 		{
 			"type": "patchouli:text",

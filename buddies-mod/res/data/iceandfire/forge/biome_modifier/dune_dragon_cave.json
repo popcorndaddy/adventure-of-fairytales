@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#forge:is_desert",
+  "features": "iceandfire:dune_dragon_cave",
+  "step": "underground_structures"
+}

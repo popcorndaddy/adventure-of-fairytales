@@ -109,4 +109,33 @@ public final class Hooks {
             return false;
         }
     }
+
+    private static final java.util.Map<net.minecraft.world.item.Item, Boolean> SHOWN = new java.util.HashMap<>();
+
+    /** Whether JEI has anything to show for this item: a way to make it, or a use. True when JEI can't be asked. */
+    public static boolean known(ItemStack stack) {
+        Boolean b = SHOWN.get(stack.getItem());
+        if (b != null) return b;
+        try {
+            Object rt = Class.forName("mezz.jei.common.Internal").getMethod("getJeiRuntime").invoke(null);
+            Class<?> irt = Class.forName("mezz.jei.api.runtime.IJeiRuntime");
+            Object focusFactory = Class.forName("mezz.jei.api.helpers.IJeiHelpers").getMethod("getFocusFactory").invoke(irt.getMethod("getJeiHelpers").invoke(rt));
+            Class<?> roleC = Class.forName("mezz.jei.api.recipe.RecipeIngredientRole"), typeC = Class.forName("mezz.jei.api.ingredients.IIngredientType");
+            Object itemType = Class.forName("mezz.jei.api.constants.VanillaTypes").getField("ITEM_STACK").get(null);
+            Object recipes = irt.getMethod("getRecipeManager").invoke(rt);
+            boolean any = false;
+            for (String r : new String[]{"OUTPUT", "INPUT"}) {
+                Object focus = Class.forName("mezz.jei.api.recipe.IFocusFactory").getMethod("createFocus", roleC, typeC, Object.class)
+                        .invoke(focusFactory, roleC.getField(r).get(null), itemType, stack);
+                Object look = Class.forName("mezz.jei.api.recipe.IRecipeManager").getMethod("createRecipeCategoryLookup").invoke(recipes);
+                Class<?> lookC = Class.forName("mezz.jei.api.recipe.IRecipeCategoriesLookup");
+                lookC.getMethod("limitFocus", java.util.Collection.class).invoke(look, java.util.List.of(focus));
+                any |= ((java.util.stream.Stream<?>) lookC.getMethod("get").invoke(look)).findAny().isPresent();
+            }
+            SHOWN.put(stack.getItem(), any);
+            return any;
+        } catch (ReflectiveOperationException | LinkageError | RuntimeException e) {
+            return true;
+        }
+    }
 }

@@ -26,7 +26,7 @@ Creatures, the Artificer's Journal (Storage and Industry) and any later one. The
 | Book | Pages (Patchouli json) | Theme and sheet written by |
 |---|---|---|
 | Mystical Bees Field Guide | `mysticalbees-mod/res/assets/mysticalbees/patchouli_books/field_guide/en_us` | `tools/book_style/export_assets.py` |
-| Adventure Book | `overrides/patchouli_books/adventure_book` | `tools/book_style/export_assets.py` |
+| Adventure Book | `overrides/patchouli_books/adventure_book`, written by `tools/fairy_book.py`: edit that, then run `tools/adventure_book.sh` | `tools/book_style/export_assets.py` |
 | Artificer's Journal | `industry-mod/res/assets/aof_industry/patchouli_books/artificers_journal/en_us` (the json is the source of truth) | `tools/book_style/export_assets.py` |
 | Book of Creatures | built by `tools/creature_book` | `tools/creature_book/export_assets.py` |
 
@@ -104,24 +104,19 @@ A category with no entry in the book's icon dictionary draws a blank slip. If a 
 - `python3 tools/ci/run_checks.py`.
 - In game (owner's PC, ask first): open every tab, press the eye on each multiblock page, switch Aa both ways.
 
-## 7. The Field Guide's missing icons (28 Dec 2026)
+## 7. The Field Guide's icons (28 Dec 2026)
 
-Seven exist: `start` (sprout), `pollination` (bloom), `cross` (Garden Post stake), `hybrids` (seed sack), `bees`
-(bee), `stormforged` (bolt), `reference` (scroll). Eleven chapters have none:
+All 18 chapters have an icon. The five sets are one family of elements: bolt, flame, snowflake, leaf and purple skull.
 
-| Category id | Chapter | Suggested subject |
-|---|---|---|
-| `garden` | Thriving Crops | a crop in full growth with a glint |
-| `jobs` | Hive Jobs | a beehive |
-| `shrine` | The Bee Shrine | the Shrine Core or a crystal on its pillar |
-| `combos` | Rare Combinations | two bees, or the Mister |
-| `dragons` | Dragon Bees | a dragon bee's horned head, or a dragon scale |
-| `still` | Nectar Still | a tonic bottle |
-| `decor` | Beeswax and Lights | a wax lantern or a beeswax brick |
-| `emberforged` | Emberforged | a flame, or the set's helmet |
-| `frostforged` | Frostforged | a snowflake or icicle, or the set's helmet |
-| `verdantforged` | Verdantforged | a leaf, or the set's helmet |
-| `soulforged` | Soulforged | a purple bone skull, or the set's helmet |
+## 8. How the screen lays a page out (28 Dec 2026)
 
-The five set tabs should read as a family: the same shape (for example each set's helmet, from the set's own armour
-texture made smaller) in each set's colours, the way the Stormforged bolt sets the tone.
+- **Fonts:** headings in Literata 10.5 (`font/book_hand.json`), text in Literata, bold in its own face (`book_bold.json`), never the
+  game's smeared bold. The Aa button switches every book, the Book of Creatures included, to the Minecraft font.
+- **Titles stay with what they title.** A heading never sits alone at the foot of a page, and a short caption stays under its picture.
+- **Long text wraps,** headings, guide buttons and material names included. A few lines left over on a last page make the entry
+  close up a little so they fit.
+- **Links:** `$(item)Name$()` finds its target by itself: an entry or chapter of that name, else the item, whose recipe opens. A name
+  with no target is plain text, so whatever looks like a link is one. Clicking any item picture opens its recipe.
+- **Creatures** are measured by their visible pixels and fitted to the frame. One with its wings spread flat is shown from above.
+- **Items by tag:** `tag:namespace:name`, as Patchouli writes it. `#namespace:name` stops Patchouli from loading the book.
+- **Item counts** have a dark edge, because plain white is lost on the page.

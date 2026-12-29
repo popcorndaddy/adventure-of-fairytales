@@ -15,15 +15,13 @@ public final class DragonRules {
     public static final float TEMPLATE_CHANCE = 0.5F;
 
     /**
-     * The dragon of a hoard chest: a dragon cave's (iceandfire:chest/fire_dragon_female_cave gives "fire"), or, until the
-     * pack's Thorn, Dune and Astral dragons have caves of their own, their roost chests. Null for any other table.
+     * The dragon of a hoard chest: a dragon cave's (iceandfire:chest/fire_dragon_female_cave gives "fire"). Null for any
+     * other table.
      */
     public static String hoardDragon(String namespace, String path) {
         if (!"iceandfire".equals(namespace) || !path.startsWith("chest/")) return null;
         for (String k : KINDS)
             if (path.equals("chest/" + k + "_dragon_female_cave") || path.equals("chest/" + k + "_dragon_male_cave")) return k;
-        for (String k : new String[] { "thorn", "dune", "astral" })
-            if (path.equals("chest/" + k + "_dragon_roost")) return k;
         return null;
     }
 

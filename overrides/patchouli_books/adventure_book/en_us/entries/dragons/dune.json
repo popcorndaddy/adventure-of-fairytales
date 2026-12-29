@@ -13,15 +13,17 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "A desert dragon, built like a fire dragon, that breathes scouring sand instead of flame. Its breath throws sand in your eyes, slows you and wears down armor, and it packs loose sand into sandstone. It roosts in deserts and badlands."
+			"text": "A desert dragon, built like a fire dragon, that breathes scouring sand instead of flame. Its breath throws sand in your eyes, slows you and wears down armor, and it packs loose sand into sandstone."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Everything else works like Ice and Fire's own dragons: scales in four colors (Sandstone, Red Sand, Saffron and Ashen), blood, a heart, a skull, its own $(l:dragons/forge#dragonforge_fire_brick)Dragonforge$(/l) and Dune Dragonsteel. Weapons made from it blind and slow what they hit."
+			"text": "Young ones roost in deserts and badlands; the oldest sleep in sandstone caves far below.$(br2)Everything else works like Ice and Fire's own dragons: scales in four colors (Sandstone, Red Sand, Saffron and Ashen), blood, a heart, a skull, its own $(l:dragons/forge#dragonforge_fire_brick)Dragonforge$(/l) and Dune Dragonsteel.",
+			"join": "same"
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Its eggs don't need fire. Set one on sand under open sky and the daytime sun starts it warming; once it starts, it keeps going until it hatches. Breed grown Dune dragons with Dune Stew."
+			"text": "Weapons made from it blind and slow what they hit.$(br2)Its eggs don't need fire. Set one on sand under open sky and the daytime sun starts it warming; once it starts, it keeps going until it hatches. Breed grown Dune dragons with Dune Stew.",
+			"join": "same"
 		},
 		{
 			"type": "patchouli:spotlight",

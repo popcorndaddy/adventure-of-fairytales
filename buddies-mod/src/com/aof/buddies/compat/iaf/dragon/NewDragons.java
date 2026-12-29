@@ -70,7 +70,8 @@ public final class NewDragons {
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> DUNE_ROOST = FEATURES.register("dune_dragon_roost", () -> new WorldGenNewDragonRoosts(NoneFeatureConfiguration.CODEC, DragonKind.DUNE));
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> ASTRAL_ROOST = FEATURES.register("astral_dragon_roost", () -> new WorldGenNewDragonRoosts(NoneFeatureConfiguration.CODEC, DragonKind.ASTRAL));
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> THORN_ROOST = FEATURES.register("thorn_dragon_roost", () -> new WorldGenNewDragonRoosts(NoneFeatureConfiguration.CODEC, DragonKind.THORN));
-    public static final RegistryObject<Feature<NoneFeatureConfiguration>> UMBRAL_CAVE = FEATURES.register("umbral_dragon_cave", () -> new WorldGenUmbralDragonCave(NoneFeatureConfiguration.CODEC));
+    /** A cave for each of our dragons: "dune_dragon_cave" and so on. */
+    static { for (DragonKind k : DragonKind.ALL) FEATURES.register(k.id + "_dragon_cave", () -> new WorldGenNewDragonCaves(NoneFeatureConfiguration.CODEC, k)); }
 
     public static EntityType<? extends EntityDragonBase> entity(DragonKind k) {
         if (k == DragonKind.ASTRAL) return ASTRAL_DRAGON.get();

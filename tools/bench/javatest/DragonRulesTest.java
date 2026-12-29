@@ -9,9 +9,9 @@ public class DragonRulesTest {
         check("lightning".equals(DragonRules.hoardDragon("iceandfire", "chest/lightning_dragon_female_cave")), "a lightning cave's chest gives a lightning template");
         check(DragonRules.hoardDragon("iceandfire", "chest/fire_dragon_roost") == null, "roosts are not caves");
         check("umbral".equals(DragonRules.hoardDragon("iceandfire", "chest/umbral_dragon_male_cave")), "the Umbral cave gives an Umbral template");
-        check("thorn".equals(DragonRules.hoardDragon("iceandfire", "chest/thorn_dragon_roost")), "the Thorn dragon has no cave, so its roost holds the template");
-        check("astral".equals(DragonRules.hoardDragon("iceandfire", "chest/astral_dragon_roost")) && "dune".equals(DragonRules.hoardDragon("iceandfire", "chest/dune_dragon_male_cave")),
-                "Dune and Astral templates come from their roosts until their caves exist, then their caves");
+        for (String k : new String[]{"dune", "astral", "thorn", "umbral"}) check(k.equals(DragonRules.hoardDragon("iceandfire", "chest/" + k + "_dragon_female_cave"))
+                && k.equals(DragonRules.hoardDragon("iceandfire", "chest/" + k + "_dragon_male_cave")), "the " + k + " dragon's cave holds its template");
+        for (String k : new String[]{"dune", "astral", "thorn"}) check(DragonRules.hoardDragon("iceandfire", "chest/" + k + "_dragon_roost") == null, "the " + k + " roost holds none, now it has a cave");
         check(DragonRules.wild("dune") && DragonRules.wild("astral") && !DragonRules.wild("fire") && !DragonRules.wild("thorn"), "only Dune and Astral fit any set");
         check("dune".equals(DragonRules.breathDragon("iceandfire", "dragon_sand")) && "astral".equals(DragonRules.breathDragon("iceandfire", "dragon_starfire")), "sand and starfire breath");
         check(DragonRules.hoardDragon("minecraft", "chest/fire_dragon_female_cave") == null, "only Ice and Fire's own tables");
