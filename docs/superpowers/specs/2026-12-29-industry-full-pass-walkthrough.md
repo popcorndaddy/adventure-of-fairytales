@@ -181,3 +181,7 @@ Owner's answers 29 Dec 16:54 UTC:
    instead of the arrows and you can still type inside the number slot so you can set a custom amount." CUT; the amount
    buttons replace the arrows on the Core's and the Assembler's craft screens, and typing stays.
 4. Rift Quarry: "what is a void rift? This is not explained". Explained, waiting.
+- Rift Quarry: "Absolutely not". CUT.
+
+## Stop 6: decor and working pieces (sent 29 Dec)
+Six building families and eight working pieces offered; the Rain Barrel among them. Waiting.
