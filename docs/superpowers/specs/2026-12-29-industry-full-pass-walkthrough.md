@@ -189,3 +189,18 @@ Six building families and eight working pieces offered; the Rain Barrel among th
   outside the realm of the mod to make it more entertaining and fun". Fun pieces offered (clockwork toys, music box, sky
   lanterns, chimney pot, snow globe, kettle, mailbox); three of the first list flagged as near Supplementaries (clock, crank,
   cog block). Waiting.
+Owner's answers 29 Dec 17:48 UTC (read as: 1-6 the fun list, 7-14 the first list; reading sent back to confirm):
+- Clockwork Mouse: "no. Wtf is this". CUT.
+- Clockwork Songbird: "no but a normal wall clock would be cool". CUT; a plain wall clock ADDED (replaces the Gear Clock:
+  "ig this and #2 are the same thing").
+- Music Box: "this is kind of cool". KEPT.
+- Sky Lanterns: "yes". KEPT.
+- Snow Globe: "this is cool". KEPT. "I also like the see through floor idea": metal grates KEPT.
+- Fill Gauge: "no jade already shows this information". CUT. Display Plate: "no, pointless". CUT. Gear Wall: "no". CUT.
+  Heat Gauge: "no, pointless, why would I need to know this". CUT. Crank Lever: "we literally already have a hand crank". CUT.
+- Tool Rack: "this is cool, so would a tool belt item like an item you can wear and it has 6 spot that hold items and clear up
+  inventory and you click a key bind to bring up a wheel of your items to take them from". KEPT, and a Tool Belt ADDED (worn,
+  6 slots, key bind opens a wheel).
+- Rain Barrel: "yes". KEPT.
+- Not answered yet: Chimney Pot, Kettle, Mailbox; plating, catwalks and railings, casings, Resonant Slate stone, framed glass
+  and lamps.
