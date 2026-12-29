@@ -11,11 +11,13 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l)Knight$(): stronger, faster swords; slower with axes and heavy weapons, weaker with bows.$(li)$(l)Ranger$(): stronger bows, a quicker draw, quicker feet; weaker up close, less armor.$(li)$(l)Mage$(): more mana in both schools, stronger spells; fewer hearts, weaker up close."
+			"text": "$(li)$(l)Knight$(): stronger, faster swords; slower with axes and heavy weapons, weaker with bows.$(li)$(l)Ranger$(): stronger bows, a quicker draw, quicker feet; weaker up close, less armor.$(li)$(l)Mage$(): more mana in both schools, stronger spells; fewer hearts, weaker up close.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l)Farmer$(): bigger harvests, Mystical Agriculture included; quicker-growing animals; deals less damage.$(li)$(l)Miner$(): faster mining, extra ore, sight in the deep dark; slower attacks.$(li)$(l)Rogue$(): stronger critical hits and strikes from behind, quicker feet; fewer hearts."
+			"text": "$(li)$(l)Farmer$(): bigger harvests, Mystical Agriculture included; quicker-growing animals; deals less damage.$(li)$(l)Miner$(): faster mining, extra ore, sight in the deep dark; slower attacks.$(li)$(l)Rogue$(): stronger critical hits and strikes from behind, quicker feet; fewer hearts.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:text",

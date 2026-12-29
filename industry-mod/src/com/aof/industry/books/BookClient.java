@@ -22,6 +22,7 @@ public final class BookClient {
     /** Call from the mod's client setup: the book's theme file and how to read its pages. */
     public static void register(ResourceLocation book, ResourceLocation themeFile, Loader loader) {
         SPECS.put(book, new Spec(themeFile, loader));
+        Tooltips.wrap(themeFile.getNamespace());
     }
 
     /** Whether this copy of the engine has the book (each of our mods has its own copy). */

@@ -7,11 +7,12 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "How the mods in this pack work, what changed from vanilla, and the route to the End. JEI fills in the rest.$(br2)$(li)Hover anything pictured and press $(l)R$() for its recipe, $(l)U$() for its uses."
+			"text": "How the mods in this pack work, what changed from vanilla, and the route to the End. JEI fills in the rest.$(br2)$(li)Click any item to see its recipe, or press $(l)U$() over it for its uses."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)Lost the book? A book and a compass will bind another."
+			"text": "$(li)Purple words open the page they name. Right-click goes back.$(li)Lost the book? A book and a compass will bind another.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:crafting",

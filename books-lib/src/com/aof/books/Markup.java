@@ -10,7 +10,12 @@ import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.HashSet;
+import java.util.List;
+import java.util.ArrayList;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.function.UnaryOperator;
 
 /**
  * Patchouli's text markup turned into a Minecraft text component, so the game's own font code can wrap it and the
@@ -35,12 +40,15 @@ public final class Markup {
      * @param ink    the base text colour (ARGB)
      * @param accent the highlight and link colour (ARGB)
      * @param ns     the book's namespace, for links written without one
+     * @param find   what a highlighted name with no link of its own should open (a link target), or null for nothing.
+     *               The accent colour always means "click me", so a name that opens nothing is printed bold in plain ink.
      */
-    public static MutableComponent parse(String text, ResourceLocation font, int ink, int accent, String ns) {
+    public static MutableComponent parse(String text, ResourceLocation font, int ink, int accent, String ns, UnaryOperator<String> find) {
         MutableComponent root = Component.empty().withStyle(st -> st.withFont(font == null ? Style.DEFAULT_FONT : font)
                 .withColor(TextColor.fromRgb(ink & 0xFFFFFF)));
         if (text == null) return root;
         State s = new State();
+        s.find = find;
         StringBuilder run = new StringBuilder();
         boolean lineStart = true;
         int i = 0;
@@ -85,10 +93,47 @@ public final class Markup {
         return root;
     }
 
+    /** One paragraph or list line of page text. list is the bullet's depth (0: not a list line). */
+    public record Block(int list, boolean newParagraph, String text) {}
+
+    /** Cuts page text at its line, paragraph and list tags. Styles don't carry over a cut, as in the books' own pages. */
+    public static List<Block> blocks(String text) {
+        List<Block> out = new ArrayList<>();
+        Matcher m = CUT.matcher(text);
+        int from = 0, list = 0;
+        boolean para = false;
+        while (m.find()) {
+            out.add(new Block(list, para, text.substring(from, m.start())));
+            from = m.end();
+            String tag = m.group();
+            list = tag.startsWith("$(li") ? tag.length() == 6 ? tag.charAt(4) - '0' : 1 : 0;
+            para = tag.contains("2)") && tag.startsWith("$(br") || tag.equals("$(2br)") || tag.equals("\n\n");
+        }
+        out.add(new Block(list, para, text.substring(from)));
+        return out;
+    }
+
+    private static final Pattern CUT = Pattern.compile("\\$\\((?:br2?|2br|li[23]?)\\)|\n\n|\n");
+
     private static void flush(MutableComponent root, StringBuilder run, State s, int ink, int accent) {
         if (run.length() == 0) return;
-        root.append(Component.literal(run.toString()).withStyle(s.style(ink, accent)));
+        String text = run.toString();
         run.setLength(0);
+        if (s.highlight && s.link == null && s.find != null && !text.isBlank()) {
+            // keep the spaces around the name out of the link
+            int a = 0, b = text.length();
+            while (Character.isWhitespace(text.charAt(a))) a++;
+            while (Character.isWhitespace(text.charAt(b - 1))) b--;
+            String target = s.find.apply(text.substring(a, b));
+            Style plain = s.style(ink, ink);
+            if (a > 0) root.append(Component.literal(text.substring(0, a)).withStyle(plain));
+            s.link = target;
+            root.append(Component.literal(text.substring(a, b)).withStyle(target == null ? plain.withBold(true) : s.style(ink, accent)));
+            s.link = null;
+            if (b < text.length()) root.append(Component.literal(text.substring(b)).withStyle(plain));
+            return;
+        }
+        root.append(Component.literal(text).withStyle(s.style(ink, accent)));
     }
 
     /** The style in force at one point of the text. */
@@ -96,6 +141,7 @@ public final class Markup {
         boolean bold, italic, underline, strike, highlight;
         Integer color;
         String link;
+        UnaryOperator<String> find;
 
         void apply(String tag, String ns) {
             switch (tag) {

@@ -15,7 +15,7 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Right-click any chest, barrel or other container and a small mark appears exactly where you clicked. Leafy won't take from it or put anything in it. One inking lasts 64 stamps, and the colours are yours to sort by.$(br2)Sneak-right-click wipes a mark off."
+			"text": "Right-click any chest, barrel or other container and a small mark appears exactly where you clicked. Leafy won't take from it or put anything in it. One inking lasts 64 stamps, and the colors are yours to sort by.$(br2)Sneak-right-click wipes a mark off."
 		},
 		{
 			"type": "patchouli:crafting",

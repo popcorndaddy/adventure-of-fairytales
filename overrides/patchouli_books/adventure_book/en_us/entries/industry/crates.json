@@ -1,22 +1,22 @@
 {
-	"name": "Leafy's Crate",
-	"icon": "aof_buddies:sorting_crate",
+	"name": "Sorting Station",
+	"icon": "aof_industry:sorting_station",
 	"category": "patchouli:pack",
 	"sortnum": 11,
 	"read_by_default": true,
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "A Sorting Crate is your Leafy Traveler's inbox. Put things in the top or sides and Leafy carries each one to the chest it belongs in. Anything Leafy can't place waits in the green bottom row."
+			"text": "The $(l:industry/crates#sorting_station)Sorting Station$(/l) puts what you bring home into the right chests, through the belts and pipes touching its pillars.$(br2)Hang a backpack on its glass, place one against it, or fill it by hand through its screen."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "He searches 32 blocks around his home, 10 up or down. Keep the crate somewhere handy instead? Right-click it with his staff and he'll remember it, and fetch from it as long as it's loaded.$(br2)It's only for Leafy. It doesn't link to other storage."
+			"text": "Each item goes to a chest whose filter takes it. Without one, it goes to the chest that already holds the most of it, then to the chest it was last kept in, then to its closest relatives. Anything with nowhere to go waits inside."
 		},
 		{
 			"type": "patchouli:crafting",
-			"recipe": "aof_buddies:sorting_crate",
-			"anchor": "sorting_crate"
+			"recipe": "aof_industry:sorting_station",
+			"anchor": "sorting_station"
 		}
 	]
 }

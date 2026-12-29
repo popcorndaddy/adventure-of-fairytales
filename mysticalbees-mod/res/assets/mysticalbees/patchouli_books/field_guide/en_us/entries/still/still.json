@@ -17,7 +17,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Right-click it with a $(item)Honey Bottle$() to pour the honey in; it holds four bottles' worth. Honey Buckets and piped honey work too.$(br2)Then right-click it with an essence. With a bottle's worth of honey and one essence inside, it starts to brew: the honey in the glass turns the tonic's colour and bubbles for about 20 seconds.",
+   "text": "Right-click it with a $(item)Honey Bottle$() to pour the honey in; it holds four bottles' worth. Honey Buckets and piped honey work too.$(br2)Then right-click it with an essence. With a bottle's worth of honey and one essence inside, it starts to brew: the honey in the glass turns the tonic's color and bubbles for about 20 seconds.",
    "title": "Brewing"
   },
   {

@@ -43,7 +43,7 @@ ch.q('skulls', 'Skulls of the Damned', 'minecraft:wither_skeleton_skull', at=(0,
            'Summon it far from home, or deep underground where it cannot fly away.'])
 ch.q('wither', 'The Wither', 'minecraft:nether_star', at=(0, -13.4), section='main', deps=['skulls'],
      tasks=[kill('minecraft:wither')], rewards=[crate('epic'), progress(150), xp(300)],
-     desc=['The Wither fires exploding skulls and gains armour against arrows at half health. Smite, milk for the '
+     desc=['The Wither fires exploding skulls and gains armor against arrows at half health. Smite, milk for the '
            'wither effect, and a strong sword help.'])
 ch.q('beacon', 'A Beacon', 'minecraft:beacon', at=(0, -15.2), section='goal', deps=['wither'], shape='hexagon', size=1.8,
      tasks=[item('minecraft:beacon')], rewards=[crate('epic'), give('minecraft:iron_block', 9), xp(200)], subtitle='Chapter goal',
@@ -73,7 +73,7 @@ ch.row('irons', 'hub', (-2.2, 0), step=L, entries=[
     ('cauldron', 'The Alchemist Cauldron', 'irons_spellbooks:alchemist_cauldron', [item('irons_spellbooks:alchemist_cauldron')], [xp(50)],
      ['Over a fire, the alchemist cauldron brews inks and breaks unwanted scrolls back down into essence.']),
     ('arcane_anvil', 'The Arcane Anvil', 'irons_spellbooks:arcane_anvil', [item('irons_spellbooks:arcane_anvil')], [crate('rare'), xp(80)],
-     ['The arcane anvil upgrades magic armour and puts a spell onto a weapon or a ring.']),
+     ['The arcane anvil upgrades magic armor and puts a spell onto a weapon or a ring.']),
 ])
 ch.row('ars', 'hub', (2.2, 0), step=R, entries=[
     ('notebook', 'The Worn Notebook', 'ars_nouveau:worn_notebook', [item('ars_nouveau:worn_notebook')], [xp(20)],
@@ -208,10 +208,10 @@ ch.row('storage', 'netherite', (2.2, -9.6), step=R, entries=[
      [xp(80)],
      ['The netherite backpack is the largest, and like netherite it survives fire and lava.']),
     ('ender_chest', 'Ender Storage', 'enderstorage:ender_chest', [item('enderstorage:ender_chest')], [xp(60)],
-     ['An Ender Storage chest shares its items with every other chest of the same three colours, anywhere in any '
+     ['An Ender Storage chest shares its items with every other chest of the same three colors, anywhere in any '
       'world.']),
     ('ender_pouch', 'The Ender Pouch', 'enderstorage:ender_pouch', [item('enderstorage:ender_pouch')], [crate('rare'), xp(80)],
-     ['The pouch opens an Ender Storage chest of its colours from wherever you are.']),
+     ['The pouch opens an Ender Storage chest of its colors from wherever you are.']),
 ])
 
 CHAPTER = ch

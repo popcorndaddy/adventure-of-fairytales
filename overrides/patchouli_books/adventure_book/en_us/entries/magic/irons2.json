@@ -11,7 +11,8 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l:magic/irons2#arcane_anvil)Arcane Anvil$(/l): merges scrolls, imbues weapons, and sets an $(l:magic/irons2#arcane_anvil)Upgrade Orb$(/l) into armor."
+			"text": "$(li)$(l:magic/irons2#arcane_anvil)Arcane Anvil$(/l): merges scrolls, imbues weapons, and sets an $(l:magic/irons2#arcane_anvil)Upgrade Orb$(/l) into armor.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:crafting",
@@ -31,8 +32,7 @@
 			"id": "irons_spellbooks:iss_guide_book",
 			"name": "the Iron's Spells guide",
 			"item": "irons_spellbooks:iron_spell_book",
-			"title": "Further Reading",
-			"text": "The Iron's Spells guide has everything on this, in full. You don't need the book itself to open it here."
+			"title": "Further Reading"
 		}
 	],
 	"extra_recipe_mappings": {

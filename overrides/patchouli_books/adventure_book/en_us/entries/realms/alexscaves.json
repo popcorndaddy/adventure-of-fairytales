@@ -41,7 +41,6 @@
 			"name": "the Cave Book",
 			"item": "alexscaves:cave_book",
 			"title": "Further Reading",
-			"text": "The Cave Book has everything on this, in full. You don't need the book itself to open it here.",
 			"anchor": "cave_book"
 		}
 	]

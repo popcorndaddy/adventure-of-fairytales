@@ -424,7 +424,7 @@
 		}
 		{
 			dependencies: ["24DB02607DB6A0D3"]
-			description: ["The Wither fires exploding skulls and gains armour against arrows at half health. Smite, milk for the wither effect, and a strong sword help."]
+			description: ["The Wither fires exploding skulls and gains armor against arrows at half health. Smite, milk for the wither effect, and a strong sword help."]
 			icon: "minecraft:nether_star"
 			id: "6CDD575C23587485"
 			rewards: [
@@ -662,7 +662,7 @@
 		}
 		{
 			dependencies: ["3F172CA40D5ED64F"]
-			description: ["The arcane anvil upgrades magic armour and puts a spell onto a weapon or a ring."]
+			description: ["The arcane anvil upgrades magic armor and puts a spell onto a weapon or a ring."]
 			icon: "irons_spellbooks:arcane_anvil"
 			id: "65BCBC0DADC99F27"
 			rewards: [
@@ -1897,7 +1897,7 @@
 		}
 		{
 			dependencies: ["7096182D02624998"]
-			description: ["An Ender Storage chest shares its items with every other chest of the same three colours, anywhere in any world."]
+			description: ["An Ender Storage chest shares its items with every other chest of the same three colors, anywhere in any world."]
 			icon: "enderstorage:ender_chest"
 			id: "537447A41DC29879"
 			rewards: [
@@ -1922,7 +1922,7 @@
 		}
 		{
 			dependencies: ["537447A41DC29879"]
-			description: ["The pouch opens an Ender Storage chest of its colours from wherever you are."]
+			description: ["The pouch opens an Ender Storage chest of its colors from wherever you are."]
 			icon: "enderstorage:ender_pouch"
 			id: "5725A412042513A8"
 			rewards: [

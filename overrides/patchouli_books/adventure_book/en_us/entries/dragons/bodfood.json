@@ -11,15 +11,18 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l)Monstrous Nightmare$(): raw beef, tropical fish.$(li)$(l)Hideous Zippleback$(): raw salmon, pufferfish.$(li)$(l)Whispering Death$(): raw mutton, raw rabbit.$(li)$(l)Skrill$(): raw mutton, tropical fish.$(li)$(l)Speed Stinger$(): raw salmon, raw cod.$(li)$(l)Terrible Terror$(): raw cod, raw salmon."
+			"text": "$(li)$(l)Monstrous Nightmare$(): raw beef, tropical fish.$(li)$(l)Hideous Zippleback$(): raw salmon, pufferfish.$(li)$(l)Whispering Death$(): raw mutton, raw rabbit.$(li)$(l)Skrill$(): raw mutton, tropical fish.$(li)$(l)Speed Stinger$(): raw salmon, raw cod.$(li)$(l)Terrible Terror$(): raw cod, raw salmon.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l)Hobgobbler$(): cooked chicken, raw cod.$(br2)Some dragons collect treasure. Throw it on the ground and they carry it to their nest:$(br2)$(li)$(l)Night Fury$(): amethyst and echo shards.$(li)$(l)Gronckle$(): raw iron, iron ore, cobblestone."
+			"text": "$(li)$(l)Hobgobbler$(): cooked chicken, raw cod.$(br2)Some dragons collect treasure. Throw it on the ground and they carry it to their nest:$(br2)$(li)$(l)Night Fury$(): amethyst and echo shards.$(li)$(l)Gronckle$(): raw iron, iron ore, cobblestone.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l)Monstrous Nightmare$(): coal, charcoal, blaze rods.$(li)$(l)Whispering Death$(): bones and flint.$(li)$(l)Skrill$(): iron and copper ingots, lightning rods.$(br2)Pet a Whispering Death with a brush. The Monstrous Nightmare and the Skrill hate being petted."
+			"text": "$(li)$(l)Monstrous Nightmare$(): coal, charcoal, blaze rods.$(li)$(l)Whispering Death$(): bones and flint.$(li)$(l)Skrill$(): iron and copper ingots, lightning rods.$(br2)Pet a Whispering Death with a brush. The Monstrous Nightmare and the Skrill hate being petted.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:aof_guide",
@@ -27,8 +30,7 @@
 			"id": "net.magister.bookofdragons.client.gui.book.BookOfDragonsScreen",
 			"name": "the Book of Dragons",
 			"item": "bookofdragons:book_of_dragons",
-			"title": "Further Reading",
-			"text": "The Book of Dragons has everything on this, in full. You don't need the book itself to open it here."
+			"title": "Further Reading"
 		}
 	]
 }

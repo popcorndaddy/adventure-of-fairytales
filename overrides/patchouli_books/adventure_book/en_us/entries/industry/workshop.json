@@ -15,29 +15,32 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)The $(l)Hearth Smelter$() smelts faster than a furnace and burns $(l)Ember Charge$(), made from the dust of Emberstone ore."
+			"text": "$(li)The $(l)Hearth Smelter$() smelts faster than a furnace and burns $(l)Ember Charge$(), made from the dust of Emberstone ore.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)The $(l)Mechanical Press$() presses metal you lay on it into plates, gears or wire. Turn it with a Hand Crank, a Water Wheel and Drive Belts, or an Ember Engine.$(br2)$(li)The $(l)Alloy Crucible$() melts metals together: Emberbrass first, then Steel."
+			"text": "$(li)The $(l)Mechanical Press$() presses metal you lay on it into plates, gears or wire. Turn it with a Hand Crank, a Water Wheel and Drive Belts, or an Ember Engine.$(br2)$(li)The $(l)Alloy Crucible$() melts metals together: Emberbrass first, then Steel.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)An $(l)Ember Boiler$() and Brass Heat Pipes run several machines from one fire.$(li)Crushers, Sifting Tables, conveyors, pipes and filters move and process your ore, and the $(l)Assembler$() crafts what you ask for from your storage."
+			"text": "$(li)An $(l)Ember Boiler$() and Brass Heat Pipes run several machines from one fire.$(li)Crushers, Sifting Tables, conveyors, pipes and filters move and process your ore, and the $(l)Assembler$() crafts what you ask for from your storage.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)Later: Resonance, the Rune Table and sigils, the Rune Core and the Arcane Quarry.$(br2)The $(l)Artificer's Journal$() covers every machine, step by step."
+			"text": "$(li)Later: Resonance, the Rune Table and sigils, the Rune Core and the Arcane Quarry.$(br2)The $(l)Artificer's Journal$() covers every machine, step by step.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:aof_guide",
 			"kind": "patchouli",
 			"id": "aof_industry:artificers_journal",
 			"name": "the Artificer's Journal",
-			"item": "aof_industry:artificers_journal",
+			"item": "patchouli:guide_book{\"patchouli:book\":\"aof_industry:artificers_journal\"}",
 			"title": "Further Reading",
-			"text": "The Artificer's Journal has everything on this, in full. You don't need the book itself to open it here.",
-			"anchor": "artificers_journal"
+			"anchor": "guide_book__patchouli_book___aof_industry_artificers_journal"
 		}
 	]
 }

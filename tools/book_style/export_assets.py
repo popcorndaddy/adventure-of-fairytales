@@ -135,7 +135,6 @@ def fonts_for_bees(book="field_guide"):
         (dst / "font").mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src / "font" / f, dst / "font" / f)
     (dst / "textures/font").mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(src / "textures/font/book_hand.png", dst / "textures/font/book_hand.png")
     for name in ("book", "book_italic", "book_hand"):
         t = (src / f"font/{name}.json").read_text().replace("aof_buddies:", NS[book] + ":")
         (dst / f"font/{name}.json").write_text(t)

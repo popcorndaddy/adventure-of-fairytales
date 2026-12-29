@@ -11,7 +11,8 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l)Ender Storage$(): match the three colours and chests share one inventory, across any distance.$(li)$(l)Lootr$(): every dungeon chest holds its own loot for each player."
+			"text": "$(li)$(l)Ender Storage$(): match the three colors and chests share one inventory, across any distance.$(li)$(l)Lootr$(): every dungeon chest holds its own loot for each player.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:spotlight",

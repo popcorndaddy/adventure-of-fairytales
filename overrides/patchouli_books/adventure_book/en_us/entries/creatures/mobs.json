@@ -22,8 +22,7 @@
 			"id": "com.github.alexthe666.alexsmobs.client.gui.GUIAnimalDictionary|alexsmobs:animal_dictionary",
 			"name": "the Animal Dictionary",
 			"item": "alexsmobs:animal_dictionary",
-			"title": "Further Reading",
-			"text": "The Animal Dictionary has everything on this, in full. You don't need the book itself to open it here."
+			"title": "Further Reading"
 		}
 	],
 	"extra_recipe_mappings": {

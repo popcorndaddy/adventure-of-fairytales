@@ -297,7 +297,7 @@
 		}
 		{
 			dependencies: ["45B93274BA8046A2"]
-			description: ["Fire dragons nest in hills and mountains, ice dragons in snow, lightning dragons in deserts and badlands. Adults guard a hoard of gold.", "", "Fire resistance and strong armour help, and a team helps most."]
+			description: ["Fire dragons nest in hills and mountains, ice dragons in snow, lightning dragons in deserts and badlands. Adults guard a hoard of gold.", "", "Fire resistance and strong armor help, and a team helps most."]
 			icon: "iceandfire:dragon_skull_fire"
 			id: "494DBD89B37F2167"
 			rewards: [
@@ -368,7 +368,7 @@
 		}
 		{
 			dependencies: ["16A4D22D7A1BBFDA"]
-			description: ["Dragonsteel makes the strongest weapons and armour in the world below the End.", "", "Chapter IV, The End and Beyond, starts with finding the eyes to open the End portal."]
+			description: ["Dragonsteel makes the strongest weapons and armor in the world below the End.", "", "Chapter IV, The End and Beyond, starts with finding the eyes to open the End portal."]
 			icon: "iceandfire:dragonsteel_fire_ingot"
 			id: "1CCEED65E4BCAB75"
 			rewards: [
@@ -468,7 +468,7 @@
 		}
 		{
 			dependencies: ["71F944F64C16C4E8"]
-			description: ["The Naga coils in a stone courtyard. Its scales make good armour."]
+			description: ["The Naga coils in a stone courtyard. Its scales make good armor."]
 			icon: "twilightforest:naga_scale"
 			id: "60E59A5F193B373D"
 			rewards: [
@@ -618,7 +618,7 @@
 		}
 		{
 			dependencies: ["23DA3089B935F55D"]
-			description: ["The Alpha Yeti's cave is in the Snowy Forest. Its fur makes warm, strong armour."]
+			description: ["The Alpha Yeti's cave is in the Snowy Forest. Its fur makes warm, strong armor."]
 			icon: "twilightforest:alpha_yeti_fur"
 			id: "4CE8A7A1A4809FA6"
 			rewards: [
@@ -830,7 +830,7 @@
 		}
 		{
 			dependencies: ["2340E72D410B0169"]
-			description: ["Enchanted gravitite makes the Aether's best gear. Gravitite armour lets you jump very high."]
+			description: ["Enchanted gravitite makes the Aether's best gear. Gravitite armor lets you jump very high."]
 			icon: "aether:enchanted_gravitite"
 			id: "2C3B9D773E24E50C"
 			rewards: [
@@ -1273,7 +1273,7 @@
 		}
 		{
 			dependencies: ["45B93274BA8046A2"]
-			description: ["The Maze Mother guards the ice maze. Her drops make abyssal armour."]
+			description: ["The Maze Mother guards the ice maze. Her drops make abyssal armor."]
 			icon: "aquamirae:abyssal_heaume"
 			id: "6E0E15708F92C09A"
 			rewards: [
@@ -1323,7 +1323,7 @@
 		}
 		{
 			dependencies: ["45B93274BA8046A2"]
-			description: ["The Leviathan lives in the sunken city deep under the ocean. Bring water breathing and a lot of armour."]
+			description: ["The Leviathan lives in the sunken city deep under the ocean. Bring water breathing and a lot of armor."]
 			icon: "cataclysm:tidal_claws"
 			id: "1461A35DB50934AA"
 			rewards: [
@@ -1378,7 +1378,7 @@
 		}
 		{
 			dependencies: ["45B93274BA8046A2"]
-			description: ["Myrmex are giant ants that build hives under deserts and jungles. Their resin and chitin make armour."]
+			description: ["Myrmex are giant ants that build hives under deserts and jungles. Their resin and chitin make armor."]
 			icon: "iceandfire:myrmex_desert_resin"
 			id: "46114E96BB4FF8CE"
 			rewards: [
@@ -1429,7 +1429,7 @@
 		}
 		{
 			dependencies: ["45B93274BA8046A2"]
-			description: ["Sea serpents swim in deep oceans. Their scales make armour that lets you breathe under water."]
+			description: ["Sea serpents swim in deep oceans. Their scales make armor that lets you breathe under water."]
 			icon: "iceandfire:sea_serpent_fang"
 			id: "7460D414AEF2D105"
 			rewards: [
@@ -2058,7 +2058,7 @@
 		}
 		{
 			dependencies: ["5B83221BACD47619"]
-			description: ["Armour made from shed dragon scales shrugs off fire."]
+			description: ["Armor made from shed dragon scales shrugs off fire."]
 			icon: "bookofdragons:fireproof_scalemail"
 			id: "2CDD3E5168D8E315"
 			rewards: [

@@ -2,508 +2,615 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "42_the_mystic_harvest"
-	group: "0367FDC07E543102"
+	group: "2E914C924B2A415B"
 	icon: "mysticalagriculture:infusion_altar"
-	id: "0AA9AE8FE20C0258"
-	order_index: 8
+	id: "2864ED944A14C982"
+	images: [
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 25.4d
+			hover: [ ]
+			image: "aof:textures/quests/glow.png"
+			order: -2
+			rotation: 0.0d
+			width: 20.2d
+			x: -0.8999999999999999d
+			y: -8.7d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 1.3888888888888888d
+			hover: [ ]
+			image: "aof:textures/quests/42_the_mystic_harvest/banner.png"
+			order: 1
+			rotation: 0.0d
+			width: 9.0d
+			x: 0.0d
+			y: -20.09444444444444d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/42_the_mystic_harvest/label_altar.png"
+			order: 1
+			rotation: 0.0d
+			width: 6.0d
+			x: -4.2d
+			y: -1.05d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/42_the_mystic_harvest/label_seeds.png"
+			order: 1
+			rotation: 0.0d
+			width: 1.85d
+			x: 3.3d
+			y: -1.05d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/42_the_mystic_harvest/label_machines.png"
+			order: 1
+			rotation: 0.0d
+			width: 2.8000000000000003d
+			x: 2.4d
+			y: -7.45d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/42_the_mystic_harvest/label_awaken.png"
+			order: 1
+			rotation: 0.0d
+			width: 3.1500000000000004d
+			x: -2.4d
+			y: -13.850000000000001d
+		}
+	]
+	order_index: 4
 	quest_links: [ ]
 	quests: [
 		{
-			description: ["Inferium ore gives the essence everything here is built from. Mobs drop it rarely too."]
+			description: ["Mystical Agriculture grows resources as crops. Everything in it starts with Inferium Essence, from Inferium Ore. Mobs sometimes drop it too."]
 			icon: "mysticalagriculture:inferium_essence"
-			id: "57BA357B86829B5A"
+			id: "3B6C9E790C8D5086"
 			rewards: [
 				{
 					count: 8
-					id: "5922234CAC81163A"
+					id: "7CA38081970F9026"
 					item: "minecraft:iron_ingot"
 					type: "item"
 				}
 				{
-					id: "1D0D7C0283EDEDFC"
+					id: "6A0E3F114BC79538"
 					type: "xp"
 					xp: 60
 				}
 			]
-			tasks: [{
-				consume_items: false
-				count: 16L
-				id: "65F2BBFD99705EF4"
-				item: "mysticalagriculture:inferium_essence"
-				type: "item"
-			}]
+			shape: "aof_green_gear"
+			size: 2.0d
+			subtitle: "The Mystic Harvest"
+			tasks: [
+				{
+					consume_items: false
+					count: 16L
+					id: "738C2D6B53F2B426"
+					item: "mysticalagriculture:inferium_essence"
+					type: "item"
+				}
+			]
 			title: "Inferium"
 			x: 0.0d
 			y: 0.0d
-			shape: "circle"
 		}
 		{
-			dependencies: ["57BA357B86829B5A"]
-			description: ["Prosperity shards come from prosperity ore."]
+			dependencies: ["3B6C9E790C8D5086"]
+			description: ["Prosperity Shards come from Prosperity Ore."]
 			icon: "mysticalagriculture:prosperity_shard"
-			id: "1D601CB08787C478"
+			id: "2BE49E0C06E6FC82"
 			rewards: [
 				{
 					count: 6
-					id: "5DF8666E108CFDFF"
+					id: "52536A660C0C6EB5"
 					item: "minecraft:gold_ingot"
 					type: "item"
 				}
 				{
-					id: "2EBC825056A3C2A4"
+					id: "667CD0CCFD129E2D"
 					type: "xp"
 					xp: 60
 				}
 			]
-			tasks: [{
-				consume_items: false
-				count: 8L
-				id: "74B67FE6C7065526"
-				item: "mysticalagriculture:prosperity_shard"
-				type: "item"
-			}]
-			title: "Prosperity"
-			x: 2.0d
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 8L
+					id: "5059A08FFF4AB77B"
+					item: "mysticalagriculture:prosperity_shard"
+					type: "item"
+				}
+			]
+			title: "Prosperity Shards"
+			x: -2.4d
 			y: 0.0d
-			shape: "circle"
 		}
 		{
-			dependencies: ["1D601CB08787C478"]
-			description: ["Built from Create brass and arcane essence. Seeds are infused here, with pedestals around it."]
+			dependencies: ["2BE49E0C06E6FC82"]
+			description: ["Seeds are made on the Infusion Altar. It is built with brass from Create."]
 			icon: "mysticalagriculture:infusion_altar"
-			id: "68804767F3FBC821"
+			id: "6FB9EB8A60247446"
 			rewards: [
 				{
 					count: 8
-					id: "3DDCCDE2AFB84BEF"
+					id: "6015B14F380670A9"
 					item: "create:brass_ingot"
 					type: "item"
 				}
 				{
-					id: "1DE0FA24DF56DBAA"
+					id: "2BF3A38B1A074A3F"
 					type: "xp"
 					xp: 120
 				}
 			]
-			tasks: [{
-				consume_items: false
-				id: "7A10A077D83ACE4F"
-				item: "mysticalagriculture:infusion_altar"
-				type: "item"
-			}]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "264F75FB90482DA4"
+					item: "mysticalagriculture:infusion_altar"
+					type: "item"
+				}
+			]
 			title: "The Infusion Altar"
-			x: 4.0d
+			x: -4.2d
 			y: 0.0d
-			shape: "circle"
 		}
 		{
-			dependencies: ["68804767F3FBC821"]
-			description: ["The altar needs eight pedestals around it to infuse anything."]
+			dependencies: ["6FB9EB8A60247446"]
+			description: ["The altar needs eight Infusion Pedestals around it. Place the altar and it shows where they go."]
 			icon: "mysticalagriculture:infusion_pedestal"
-			id: "09145EF1E2466D54"
+			id: "37BFBDDD1A50D778"
 			rewards: [
 				{
-					count: 16
-					id: "530D2B0CCEC7E7BA"
-					item: "minecraft:chiseled_stone_bricks"
+					id: "7F18A9BE882EC159"
+					item: "aof_buddies:common_reward_crate"
 					type: "item"
 				}
 				{
-					id: "54443A3BDCE590CB"
+					id: "1BD85756307E350C"
 					type: "xp"
 					xp: 100
 				}
 			]
-			tasks: [{
-				consume_items: false
-				count: 8L
-				id: "4EA23DE7D9DDFBCF"
-				item: "mysticalagriculture:infusion_pedestal"
-				type: "item"
-			}]
-			title: "Pedestals"
-			x: 6.0d
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 8L
+					id: "242E90239F07AA7E"
+					item: "mysticalagriculture:infusion_pedestal"
+					type: "item"
+				}
+			]
+			title: "Eight Pedestals"
+			x: -6.0d
 			y: 0.0d
-			shape: "circle"
 		}
 		{
-			dependencies: ["09145EF1E2466D54"]
-			description: ["Infuse wheat seeds with inferium essence and sage seeds. Crops only drop a second seed on Essence Farmland, and more often on farmland of their own tier."]
+			dependencies: ["37BFBDDD1A50D778"]
+			description: ["Your first essence crop. Crops only drop a second seed on Essence Farmland, and more often on farmland of their own tier."]
 			icon: "mysticalagriculture:inferium_seeds"
-			id: "1E9FA83B32D035F1"
+			id: "5CF482B771F3070A"
 			rewards: [
 				{
 					count: 32
-					id: "3D776ABCA4102359"
+					id: "7D66597F0D1116E2"
 					item: "minecraft:bone_meal"
 					type: "item"
 				}
 				{
-					id: "1D3F0E84C34F45CD"
+					id: "77607D57EF688787"
 					type: "xp"
 					xp: 100
 				}
 			]
-			tasks: [{
-				consume_items: false
-				id: "750D38C31C260DBE"
-				item: "mysticalagriculture:inferium_seeds"
-				type: "item"
-			}]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "4DE22393AEE48A04"
+					item: "mysticalagriculture:inferium_seeds"
+					type: "item"
+				}
+			]
 			title: "Inferium Seeds"
-			x: 8.0d
+			x: 2.4d
 			y: 0.0d
-			shape: "circle"
 		}
 		{
-			dependencies: ["1E9FA83B32D035F1"]
-			description: ["Every resource seed starts from one of these, and each needs a mandrake root."]
+			dependencies: ["5CF482B771F3070A"]
+			description: ["Every resource seed starts from a Prosperity Seed Base. Each one needs a mandrake root."]
 			icon: "mysticalagriculture:prosperity_seed_base"
-			id: "6EFA522802B05C0C"
+			id: "7B137A2DF62DB59A"
 			rewards: [
 				{
 					count: 16
-					id: "40A702A34BC13949"
+					id: "4176E9A17AC1299B"
 					item: "minecraft:wheat_seeds"
 					type: "item"
 				}
 				{
-					id: "5E9CD44F232B9E39"
+					id: "4B2AEB6BA8A2F946"
 					type: "xp"
 					xp: 100
 				}
 			]
-			tasks: [{
-				consume_items: false
-				id: "416C454A61ACA4F2"
-				item: "mysticalagriculture:prosperity_seed_base"
-				type: "item"
-			}]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "37846FD7CDBA9526"
+					item: "mysticalagriculture:prosperity_seed_base"
+					type: "item"
+				}
+			]
 			title: "Prosperity Seed Base"
-			x: 10.0d
+			x: 4.2d
 			y: 0.0d
-			shape: "circle"
 		}
 		{
-			dependencies: ["6EFA522802B05C0C"]
-			description: ["Crafts essence into ingots and gear, and mixes each essence tier into the next. It wears out after 500 uses."]
-			icon: {
-				Count: 1
-				id: "mysticalagriculture:infusion_crystal"
-				tag: {
-					Damage: 0
-				}
-			}
-			id: "6E03702218B5D60D"
+			dependencies: ["3B6C9E790C8D5086"]
+			description: ["The Infusion Crystal turns each essence tier into the next. It wears out after 500 uses."]
+			icon: "mysticalagriculture:infusion_crystal"
+			id: "74797CFE0784C50F"
 			rewards: [
 				{
-					id: "5CDB0CD9662A2481"
+					id: "7501829CFDBB7780"
 					item: "minecraft:diamond"
 					type: "item"
 				}
 				{
-					id: "147F88F47F0C08C9"
+					id: "76A1AFDA5B578937"
 					type: "xp"
 					xp: 120
 				}
 			]
-			tasks: [{
-				consume_items: false
-				id: "749FAC7539756D51"
-				item: {
-					Count: 1
-					id: "mysticalagriculture:infusion_crystal"
-					tag: {
-						Damage: 0
-					}
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "5E4DC977D44DD137"
+					item: "mysticalagriculture:infusion_crystal"
+					type: "item"
 				}
-				type: "item"
-			}]
+			]
 			title: "Infusion Crystal"
-			x: 12.0d
-			y: 0.0d
-			shape: "circle"
+			x: 0.0d
+			y: -2.4d
 		}
 		{
-			dependencies: ["6E03702218B5D60D"]
-			description: ["In a Create mixer, four inferium essence around an Infusion Crystal make four prudentium. The crystal comes back with one use spent."]
+			dependencies: ["74797CFE0784C50F"]
+			description: ["Mix 4 Inferium Essence with an Infusion Crystal in a Create Mechanical Mixer. The crystal comes back with one use spent."]
 			icon: "mysticalagriculture:prudentium_essence"
-			id: "3250F128610B26EB"
+			id: "4399F4812681B3BF"
 			rewards: [
 				{
 					count: 16
-					id: "4DDAE58E465A4F53"
+					id: "3D177A27E7DCA6E1"
 					item: "mysticalagriculture:inferium_essence"
 					type: "item"
 				}
 				{
-					id: "4E0EF980D94278A3"
+					id: "6E91808EF12178EF"
 					type: "xp"
 					xp: 150
 				}
 			]
-			tasks: [{
-				consume_items: false
-				count: 8L
-				id: "5108F5FE69B34504"
-				item: "mysticalagriculture:prudentium_essence"
-				type: "item"
-			}]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 8L
+					id: "16330F7F762545B9"
+					item: "mysticalagriculture:prudentium_essence"
+					type: "item"
+				}
+			]
 			title: "Prudentium"
-			x: 14.0d
-			y: 0.0d
-			shape: "circle"
+			x: 0.0d
+			y: -4.4d
 		}
 		{
-			dependencies: ["3250F128610B26EB"]
-			description: ["Four prudentium around an Infusion Crystal make four tertium."]
+			dependencies: ["4399F4812681B3BF"]
+			description: ["Mix 4 Prudentium Essence with an Infusion Crystal."]
 			icon: "mysticalagriculture:tertium_essence"
-			id: "1BBB0F4B8D3FE030"
+			id: "696CE163E6F9F9EA"
 			rewards: [
 				{
 					count: 8
-					id: "7D3EADAD5A205B26"
+					id: "19DDD391C42ACF12"
 					item: "minecraft:coal_block"
 					type: "item"
 				}
 				{
-					id: "62CECB612E7DE368"
+					id: "5F090B0F6E1DA85E"
 					type: "xp"
 					xp: 200
 				}
 			]
-			tasks: [{
-				consume_items: false
-				count: 8L
-				id: "4D8C5C5004CBC252"
-				item: "mysticalagriculture:tertium_essence"
-				type: "item"
-			}]
-			title: "Tertium"
-			x: 16.0d
-			y: 0.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["1BBB0F4B8D3FE030"]
-			description: ["Mystical machines are built on a Create brass casing."]
-			icon: "mysticalagriculture:machine_frame"
-			id: "169A4B1DE96D02ED"
-			rewards: [
+			shape: "aof_gold_circle"
+			tasks: [
 				{
-					count: 4
-					id: "6B49AF22983BBE81"
-					item: "create:brass_casing"
+					consume_items: false
+					count: 8L
+					id: "63E40F8FD051A083"
+					item: "mysticalagriculture:tertium_essence"
 					type: "item"
-				}
-				{
-					id: "6EA3C5F8929CD181"
-					type: "xp"
-					xp: 150
 				}
 			]
-			tasks: [{
-				consume_items: false
-				id: "163E2647ADDE8A83"
-				item: "mysticalagriculture:machine_frame"
-				type: "item"
-			}]
-			title: "Machine Frame"
-			x: 18.0d
-			y: 0.0d
-			shape: "circle"
+			title: "Tertium"
+			x: 0.0d
+			y: -6.4d
 		}
 		{
-			dependencies: ["169A4B1DE96D02ED"]
-			description: ["Four tertium around an Infusion Crystal make four imperium, in a heated mixer."]
+			dependencies: ["696CE163E6F9F9EA"]
+			description: ["Mix 4 Tertium Essence with an Infusion Crystal in a heated mixer. Put a lit Blaze Burner under the basin."]
 			icon: "mysticalagriculture:imperium_essence"
-			id: "6AE7305FD78D6BE2"
+			id: "16D03202C1290AA5"
 			rewards: [
 				{
-					count: 2
-					id: "7C61B67E95F5F4C3"
-					item: "mysticalagriculture:imperium_gemstone"
+					id: "5B4E1F005D33330F"
+					item: "aof_buddies:rare_reward_crate"
 					type: "item"
 				}
 				{
-					id: "2A158E1C4590DD72"
+					id: "659E37CCE2B7E974"
 					type: "xp"
 					xp: 300
 				}
 			]
-			tasks: [{
-				consume_items: false
-				count: 8L
-				id: "298E7D7E03340F15"
-				item: "mysticalagriculture:imperium_essence"
-				type: "item"
-			}]
+			shape: "aof_gold_hexagon"
+			size: 1.5d
+			subtitle: "Milestone"
+			tasks: [
+				{
+					consume_items: false
+					count: 8L
+					id: "56C2F06E9AF4E126"
+					item: "mysticalagriculture:imperium_essence"
+					type: "item"
+				}
+			]
 			title: "Imperium"
-			x: 20.0d
-			y: 0.0d
-			shape: "circle"
+			x: 0.0d
+			y: -8.6d
 		}
 		{
-			dependencies: ["31BBF0671558F90F"]
-			description: ["Four imperium around the Master Infusion Crystal make four supremium, in a heated mixer."]
-			icon: "mysticalagriculture:supremium_essence"
-			id: "5146999E6ECEE27C"
+			dependencies: ["696CE163E6F9F9EA"]
+			description: ["Mystical Agriculture's machines are built from this frame, which is made with a Brass Casing."]
+			icon: "mysticalagriculture:machine_frame"
+			id: "2913BD538D8C0F63"
 			rewards: [
 				{
 					count: 4
-					id: "3D90F797CB49A2B1"
-					item: "create:blaze_cake"
+					id: "5AF78CABF1D4D1C5"
+					item: "create:brass_casing"
 					type: "item"
 				}
 				{
-					id: "535EC8A3BABE30F9"
+					id: "3A694387F1268EDC"
 					type: "xp"
-					xp: 500
+					xp: 150
 				}
 			]
-			tasks: [{
-				consume_items: false
-				count: 8L
-				id: "4C39DCC0857FF929"
-				item: "mysticalagriculture:supremium_essence"
-				type: "item"
-			}]
-			title: "Supremium"
-			x: 24.0d
-			y: 0.0d
-			shape: "circle"
+			shape: "aof_steel_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "6614FB27642394CC"
+					item: "mysticalagriculture:machine_frame"
+					type: "item"
+				}
+			]
+			title: "Machine Frame"
+			x: 2.4d
+			y: -6.4d
 		}
 		{
-			dependencies: ["6AE7305FD78D6BE2"]
-			description: ["A crystal that never wears out. Imperium essence and gemstones around a Nether Star. Supremium and Insanium are mixed around it."]
+			dependencies: ["16D03202C1290AA5"]
+			description: ["A crystal that never wears out, made with a Nether Star. The last two tiers need it."]
 			icon: "mysticalagriculture:master_infusion_crystal"
-			id: "31BBF0671558F90F"
+			id: "2D48E4FC2282470F"
 			rewards: [
 				{
 					count: 16
-					id: "6D6847D6605E63EE"
+					id: "168F3CA7E80837D0"
 					item: "minecraft:experience_bottle"
 					type: "item"
 				}
 				{
-					id: "3F35E97255833A16"
+					id: "46BC6C9D689F3FA4"
 					type: "xp"
 					xp: 600
 				}
 			]
-			tasks: [{
-				consume_items: false
-				id: "771E694CB83D7A33"
-				item: "mysticalagriculture:master_infusion_crystal"
-				type: "item"
-			}]
-			title: "Master Infusion Crystal"
-			x: 22.0d
-			y: 0.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["5146999E6ECEE27C"]
-			description: ["Four supremium around the Master Infusion Crystal make four insanium, in a mixer superheated with a Blaze Cake. The last tier."]
-			icon: "mysticalagradditions:insanium_essence"
-			id: "5AC8446BFF3E6C60"
-			rewards: [
+			shape: "aof_gold_circle"
+			tasks: [
 				{
-					count: 2
-					id: "19D9C71862441EE4"
-					item: "minecraft:diamond_block"
+					consume_items: false
+					id: "7B815C6B861DAE5D"
+					item: "mysticalagriculture:master_infusion_crystal"
 					type: "item"
-				}
-				{
-					id: "4B04B3A194F2689B"
-					type: "xp"
-					xp: 800
 				}
 			]
-			tasks: [{
-				consume_items: false
-				count: 4L
-				id: "5A6A3BA296F24E74"
-				item: "mysticalagradditions:insanium_essence"
-				type: "item"
-			}]
-			title: "Insanium"
-			x: 26.0d
-			y: 0.0d
-			shape: "circle"
+			title: "Master Infusion Crystal"
+			x: 0.0d
+			y: -10.8d
 		}
 		{
-			dependencies: ["5AC8446BFF3E6C60"]
-			description: ["Built with Ignitium from Ignis. It awakens supremium into the best gear in the mod."]
-			icon: "mysticalagriculture:awakening_altar"
-			id: "715C70926CB480BB"
+			dependencies: ["2D48E4FC2282470F"]
+			description: ["Mix 4 Imperium Essence with the Master Infusion Crystal in a heated mixer."]
+			icon: "mysticalagriculture:supremium_essence"
+			id: "5B5A6A1F813B7C69"
 			rewards: [
 				{
-					count: 2
-					id: "0947BF5288B73808"
-					item: "minecraft:netherite_ingot"
+					count: 4
+					id: "5DF7BC870A3363CE"
+					item: "create:blaze_cake"
 					type: "item"
 				}
 				{
-					id: "7351639B01F6C4B7"
+					id: "43A99EFFC3E29A6A"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 8L
+					id: "66AFDF86F7B10610"
+					item: "mysticalagriculture:supremium_essence"
+					type: "item"
+				}
+			]
+			title: "Supremium"
+			x: 0.0d
+			y: -12.8d
+		}
+		{
+			dependencies: ["5B5A6A1F813B7C69"]
+			description: ["The Awakening Altar is built with Ignitium from Ignis. It turns Supremium gear into Awakened Supremium."]
+			icon: "mysticalagriculture:awakening_altar"
+			id: "18454D3931B0A3A6"
+			rewards: [
+				{
+					id: "4313E6792B4F5B3C"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					id: "1C68F450D6067A8C"
 					type: "xp"
 					xp: 1000
 				}
 			]
-			tasks: [{
-				consume_items: false
-				id: "3B8EEED87B19660E"
-				item: "mysticalagriculture:awakening_altar"
-				type: "item"
-			}]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "76DE25DC388BF30C"
+					item: "mysticalagriculture:awakening_altar"
+					type: "item"
+				}
+			]
 			title: "The Awakening Altar"
-			x: 28.0d
-			y: 0.0d
-			shape: "circle"
+			x: -2.4d
+			y: -12.8d
 		}
 		{
-			dependencies: ["715C70926CB480BB"]
-			description: ["Two Insanium Ingots and two Insanium Gemstones around a piece of Awakened Supremium gear make its Insanium version. It keeps its enchantments, gems, quality and name."]
-			icon: {
-				Count: 1
-				id: "mysticaladaptations:insanium_chestplate"
-				tag: {
-					Damage: 0
-				}
-			}
-			id: "3EFD94C93F0D7217"
+			dependencies: ["5B5A6A1F813B7C69"]
+			description: ["The last tier. Mix 4 Supremium Essence with the Master Infusion Crystal in a superheated mixer: feed the Blaze Burner a Blaze Cake."]
+			icon: "mysticalagradditions:insanium_essence"
+			id: "651C077DD2B1BFEF"
 			rewards: [
 				{
 					count: 2
-					id: "16A1121377FCBFF9"
-					item: "mysticalagradditions:insanium_gemstone"
+					id: "4B2A9DBAC4E744BC"
+					item: "minecraft:diamond_block"
 					type: "item"
 				}
 				{
-					id: "3A4A57F9ACFCB0D2"
+					id: "62E0D1E813919E92"
+					type: "xp"
+					xp: 800
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "2057782E04B418AE"
+					item: "mysticalagradditions:insanium_essence"
+					type: "item"
+				}
+			]
+			title: "Insanium"
+			x: 0.0d
+			y: -15.0d
+		}
+		{
+			dependencies: ["651C077DD2B1BFEF", "18454D3931B0A3A6"]
+			description: ["Insanium Ingots and Insanium Gemstones upgrade a piece of Awakened Supremium gear. It keeps its enchantments, gems and name."]
+			icon: "mysticaladaptations:insanium_chestplate"
+			id: "11DD62B80D002C86"
+			rewards: [
+				{
+					id: "4FDAE8778DF5F4A2"
+					item: "aof_buddies:legendary_reward_crate"
+					type: "item"
+				}
+				{
+					id: "44DA5562C09F9FC7"
 					type: "xp"
 					xp: 1200
 				}
 			]
-			tasks: [{
-				consume_items: false
-				id: "2594624D5C3AD003"
-				item: {
-					Count: 1
-					id: "mysticaladaptations:insanium_chestplate"
-					tag: {
-						Damage: 0
-					}
+			shape: "aof_gold_hexagon"
+			size: 1.8d
+			subtitle: "Chapter goal"
+			tasks: [
+				{
+					consume_items: false
+					id: "38465964D6EBF3B7"
+					item: "mysticaladaptations:insanium_chestplate"
+					type: "item"
 				}
-				type: "item"
-			}]
+			]
 			title: "Insanium Gear"
-			x: 30.0d
-			y: 0.0d
-			shape: "diamond"
-			size: 1.5d
+			x: 0.0d
+			y: -17.4d
 		}
 	]
-	subtitle: ["Mystical Agriculture, earned one tier at a time."]
 	title: "The Mystic Harvest"
+	subtitle: ["Grow your resources, one essence tier at a time."]
 }

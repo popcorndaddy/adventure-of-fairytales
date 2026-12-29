@@ -11,7 +11,8 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l)Studied$(): you've watched one for 20 seconds in all, within 16 blocks. It doesn't have to be at once.$(li)$(l)Befriended$(): you've tamed one."
+			"text": "$(li)$(l)Studied$(): you've watched one for 20 seconds in all, within 16 blocks. It doesn't have to be at once.$(li)$(l)Befriended$(): you've tamed one.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:spotlight",
@@ -26,8 +27,7 @@
 			"id": "com.aof.buddies.book.BookNetwork#request",
 			"name": "the Book of Creatures",
 			"item": "aof_buddies:book_of_creatures",
-			"title": "Further Reading",
-			"text": "The Book of Creatures has everything on this, in full. You don't need the book itself to open it here."
+			"title": "Further Reading"
 		}
 	],
 	"extra_recipe_mappings": {

@@ -18,7 +18,8 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)While his shield is up, arrows, spells and blows from the front don't land.$(li)At half health he kneels, can't be hurt, and nine wither skeletons rise. When they are all dead he stands and fights faster and harder.$(br2)Magic barely scratches him."
+			"text": "$(li)While his shield is up, arrows, spells and blows from the front don't land.$(li)At half health he kneels, can't be hurt, and nine wither skeletons rise. When they are all dead he stands and fights faster and harder.$(br2)Magic barely scratches him.",
+			"join": "line"
 		}
 	]
 }

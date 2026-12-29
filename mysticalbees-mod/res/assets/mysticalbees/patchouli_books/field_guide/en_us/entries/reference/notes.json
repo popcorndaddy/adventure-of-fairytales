@@ -47,13 +47,13 @@
   },
   {
    "type": "patchouli:text",
-   "text": "My Echo Bees hate company. When I left them alone with only a Moon Bee hive nearby, they started bringing home a strange grey comb.",
+   "text": "My Echo Bees hate company. When I left them alone with only a Moon Bee hive nearby, they started bringing home a strange gray comb.",
    "title": "A quiet corner",
    "advancement": "mysticalbees:notes/quiet"
   },
   {
    "type": "patchouli:text",
-   "text": "I set a pot of water over a campfire between two hives to see what the bees would do. They loved the steam, and brought home a fine grey pollen.",
+   "text": "I set a pot of water over a campfire between two hives to see what the bees would do. They loved the steam, and brought home a fine gray pollen.",
    "title": "Steam over the pot",
    "advancement": "mysticalbees:notes/steam"
   },
@@ -77,7 +77,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Late one night my Wraith Bees' hive gave out a thin, sad wail. In the morning one bee wore a long grey veil. The others kept away from it, and so did I.",
+   "text": "Late one night my Wraith Bees' hive gave out a thin, sad wail. In the morning one bee wore a long gray veil. The others kept away from it, and so did I.",
    "title": "Crying in the dark",
    "advancement": "mysticalbees:notes/keening"
   },

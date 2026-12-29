@@ -38,8 +38,7 @@
 			"id": "",
 			"name": "Create's Ponder scenes",
 			"item": "create:wrench",
-			"title": "Further Reading",
-			"text": "Create's Ponder scenes has everything on this, in full. You don't need the book itself to open it here."
+			"title": "Further Reading"
 		}
 	],
 	"extra_recipe_mappings": {

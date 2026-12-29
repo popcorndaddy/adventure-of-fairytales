@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Each armour set has its own hybrid, made at $(bold)Imperium$() from two Mystical Agriculture parents. A Thriving harvest can drop the set's pollen. The essence goes into the set's shrine ritual and shield, and the pollen into its ingot.",
+   "text": "Each armor set has its own hybrid, made at $(bold)Imperium$() from two Mystical Agriculture parents. A Thriving harvest can drop the set's pollen. The essence goes into the set's shrine ritual and shield, and the pollen into its ingot.",
    "title": "Set Hybrids"
   },
   {

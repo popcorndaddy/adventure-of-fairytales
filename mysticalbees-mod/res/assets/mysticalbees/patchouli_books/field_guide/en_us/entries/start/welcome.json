@@ -11,7 +11,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Bees and crops lead to new $(l:mysticalbees:hybrids/about)hybrid crops$(/l), rare bees made at the $(l:mysticalbees:shrine/shrine)Bee Shrine$(/l), $(l:mysticalbees:dragons/bees)Dragon Bees$(/l), and five armour sets: Stormforged, Emberforged, Frostforged, Verdantforged and Soulforged.$(br2)The next entry shows the whole path."
+   "text": "Bees and crops lead to new $(l:mysticalbees:hybrids/about)hybrid crops$(/l), rare bees made at the $(l:mysticalbees:shrine/shrine)Bee Shrine$(/l), $(l:mysticalbees:dragons/bees)Dragon Bees$(/l), and five armor sets: Stormforged, Emberforged, Frostforged, Verdantforged and Soulforged.$(br2)The next entry shows the whole path."
   }
  ],
  "priority": true

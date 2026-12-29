@@ -27,7 +27,7 @@ Creatures, the Artificer's Journal (Storage and Industry) and any later one. The
 |---|---|---|
 | Mystical Bees Field Guide | `mysticalbees-mod/res/assets/mysticalbees/patchouli_books/field_guide/en_us` | `tools/book_style/export_assets.py` |
 | Adventure Book | `overrides/patchouli_books/adventure_book` | `tools/book_style/export_assets.py` |
-| Artificer's Journal | `industry-mod/res/assets/aof_industry/patchouli_books/artificers_journal/en_us` (written by `tools/industry_book/journal.py`) | `tools/book_style/export_assets.py` |
+| Artificer's Journal | `industry-mod/res/assets/aof_industry/patchouli_books/artificers_journal/en_us` (the json is the source of truth) | `tools/book_style/export_assets.py` |
 | Book of Creatures | built by `tools/creature_book` | `tools/creature_book/export_assets.py` |
 
 The screen is our own (`books-lib/src/com/aof/books/BookScreen.java`, with a copy in each of `mysticalbees-mod`, `buddies-mod` and

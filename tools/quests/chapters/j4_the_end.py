@@ -79,7 +79,7 @@ ch.row('cataclysm', 'dragon', (-2.6, -7.2), step=L, entries=[
 ])
 ch.row('bomd', 'dragon', (2.6, -7.2), step=R, entries=[
     ('obsidilith', 'The Obsidilith', 'bosses_of_mass_destruction:obsidian_heart', [kill('bosses_of_mass_destruction:obsidilith')], [xp(300)],
-     ['The Obsidilith is a living obsidian pillar on the outer islands. Watch the colour of its runes to know what is '
+     ['The Obsidilith is a living obsidian pillar on the outer islands. Watch the color of its runes to know what is '
       'coming.']),
     ('obsidian_heart', 'Obsidian Heart', 'bosses_of_mass_destruction:obsidian_heart', [item('bosses_of_mass_destruction:obsidian_heart')],
      [crate('legendary'), xp(200)],

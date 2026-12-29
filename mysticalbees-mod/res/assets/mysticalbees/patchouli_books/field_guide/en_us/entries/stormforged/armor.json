@@ -7,7 +7,7 @@
   {
    "type": "patchouli:spotlight",
    "item": "mysticalbees:stormforged_helmet",
-   "text": "Helmet 8, chestplate 13, leggings 11, boots 8 armour (40), toughness 7 a piece (28) and 15% knockback resistance a piece (60%). Never breaks. Each piece adds $(bold)1 heart$() and 10% less magic damage. Enchant it as you like.",
+   "text": "Helmet 8, chestplate 13, leggings 11, boots 8 armor (40), toughness 7 a piece (28) and 15% knockback resistance a piece (60%). Never breaks. Each piece adds $(bold)1 heart$() and 10% less magic damage. Enchant it as you like.",
    "link_recipe": true,
    "title": "Stats"
   },

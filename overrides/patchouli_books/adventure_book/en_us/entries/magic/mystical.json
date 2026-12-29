@@ -37,10 +37,9 @@
 			"kind": "patchouli",
 			"id": "mysticalagriculture:guide",
 			"name": "the Mystical Agriculture guide",
-			"item": "mysticalagriculture:guide_book",
+			"item": "patchouli:guide_book{\"patchouli:book\":\"mysticalagriculture:guide\"}",
 			"title": "Further Reading",
-			"text": "The Mystical Agriculture guide has everything on this, in full. You don't need the book itself to open it here.",
-			"anchor": "guide_book"
+			"anchor": "guide_book__patchouli_book___mysticalagriculture_guide"
 		}
 	],
 	"extra_recipe_mappings": {

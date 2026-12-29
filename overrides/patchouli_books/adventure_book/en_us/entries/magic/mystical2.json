@@ -19,11 +19,13 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Two $(l:magic/mystical2#insanium_gear_insanium_chestplate)Insanium Ingots$(/l) and two $(l:magic/mystical2#insanium_gear_insanium_chestplate)Insanium Gemstones$(/l) around a piece of Awakened Supremium gear make its $(l)Mystical Adaptations$() Insanium version, the strongest armor and tools in the mod."
+			"text": "Two $(l:magic/mystical2#insanium_gear_insanium_chestplate)Insanium Ingots$(/l) and two $(l:magic/mystical2#insanium_gear_insanium_chestplate)Insanium Gemstones$(/l) around a piece of Awakened Supremium gear make its $(l)Mystical Adaptations$() Insanium version, the strongest armor and tools in the mod.",
+			"join": "same"
 		},
 		{
 			"type": "patchouli:text",
-			"text": "The piece keeps its enchantments, gems, quality, augments and name. Kill the Wither or the Ender Dragon with an Insanium weapon and it drops Insanium Essence."
+			"text": "The piece keeps its enchantments, gems, quality, augments and name. Kill the Wither or the Ender Dragon with an Insanium weapon and it drops Insanium Essence.",
+			"join": "same"
 		},
 		{
 			"type": "patchouli:text",
@@ -121,9 +123,8 @@
 			"kind": "patchouli",
 			"id": "mysticalagriculture:guide",
 			"name": "the Mystical Agriculture guide",
-			"item": "mysticalagriculture:guide_book",
-			"title": "Further Reading",
-			"text": "The Mystical Agriculture guide has everything on this, in full. You don't need the book itself to open it here."
+			"item": "patchouli:guide_book{\"patchouli:book\":\"mysticalagriculture:guide\"}",
+			"title": "Further Reading"
 		}
 	],
 	"extra_recipe_mappings": {

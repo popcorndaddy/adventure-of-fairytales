@@ -11,7 +11,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)Fire: from a Ember Bee, Fire Rune$(li)Ice: from a Frost Bee, Ice Rune$(li)Lightning: from a Thunder Bee, Lightning Rune$(li)Dune: from a Ancient Bee, Protection Rune$(li)Astral: from a Moon Bee, Ender Rune$(li)Thorn: from a Grove Bee, Nature Rune$(li)Umbral: from a Echo Bee, Evocation Rune",
+   "text": "$(li)Fire: from an Ember Bee, Fire Rune$(li)Ice: from a Frost Bee, Ice Rune$(li)Lightning: from a Thunder Bee, Lightning Rune$(li)Dune: from an Ancient Bee, Protection Rune$(li)Astral: from a Moon Bee, Ender Rune$(li)Thorn: from a Grove Bee, Nature Rune$(li)Umbral: from an Echo Bee, Evocation Rune",
    "title": "Which Bee, Which Rune"
   }
  ]

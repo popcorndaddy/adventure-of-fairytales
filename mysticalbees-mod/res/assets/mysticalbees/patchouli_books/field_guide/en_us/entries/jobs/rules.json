@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Most of our bees have a $(bold)job$(): something they do around their hive while they're out working. A job only runs while the bees are $(bold)content or eased$() (see $(l:mysticalbees:bees/neighbours)Neighbours$(/l)), and only in their working hours.",
+   "text": "Most of our bees have a $(bold)job$(): something they do around their hive while they're out working. A job only runs while the bees are $(bold)content or eased$() (see $(l:mysticalbees:bees/neighbours)Neighbors$(/l)), and only in their working hours.",
    "title": "Jobs"
   },
   {

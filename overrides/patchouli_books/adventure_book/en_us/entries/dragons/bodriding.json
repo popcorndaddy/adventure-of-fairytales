@@ -11,11 +11,13 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l)Ctrl$(): run on the ground, brake in the air.$(li)$(l)A and D$(): slide sideways. Double-tap to dodge.$(li)$(l)Shift$(): dive.$(li)$(l)Left click$(): breath attack or bite.$(li)$(l)C$(): special move, once your bond is level 4.$(li)$(l)R$(): get off. In the air, press it twice."
+			"text": "$(li)$(l)Ctrl$(): run on the ground, brake in the air.$(li)$(l)A and D$(): slide sideways. Double-tap to dodge.$(li)$(l)Shift$(): dive.$(li)$(l)Left click$(): breath attack or bite.$(li)$(l)C$(): special move, once your bond is level 4.$(li)$(l)R$(): get off. In the air, press it twice.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l)G$(): the dragon's saddle and chest slots.$(br2)Sneak-right-click a dragon to switch between Stay, Follow and Roam. A $(l)Rattle-Staff$() gives orders to several dragons at once, and a $(l)Dragon Whistle$() calls one back to you."
+			"text": "$(li)$(l)G$(): the dragon's saddle and chest slots.$(br2)Sneak-right-click a dragon to switch between Stay, Follow and Roam. A $(l)Rattle-Staff$() gives orders to several dragons at once, and a $(l)Dragon Whistle$() calls one back to you.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:text",
@@ -34,8 +36,7 @@
 			"id": "net.magister.bookofdragons.client.gui.book.BookOfDragonsScreen",
 			"name": "the Book of Dragons",
 			"item": "bookofdragons:book_of_dragons",
-			"title": "Further Reading",
-			"text": "The Book of Dragons has everything on this, in full. You don't need the book itself to open it here."
+			"title": "Further Reading"
 		}
 	],
 	"extra_recipe_mappings": {

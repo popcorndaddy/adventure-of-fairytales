@@ -1,5 +1,5 @@
 {
-	"name": "Stormforged",
+	"name": "Elemental Sets",
 	"icon": "mysticalbees:stormforged_chestplate",
 	"category": "patchouli:nether",
 	"sortnum": 19,
@@ -7,20 +7,26 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "Stormforged is the strongest gear in the pack, and the end of Mystical Bees: storm-charged armour, weapons and tools made from what the storm bees and their crops produce."
+			"text": "The five sets from Mystical Bees are the strongest gear in the pack: Stormforged, Emberforged, Frostforged, Verdantforged and Soulforged."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Its recipes and powers are still growing with the mod, so the Mystical Bees Field Guide is the place to read about it: the button below opens it."
+			"text": "Each piece is a dragon scale armor piece with 8 of the set's ingots around it, so a full set takes 32 ingots. Kills fill the set's gauge, which powers its weapons."
+		},
+		{
+			"type": "patchouli:spotlight",
+			"item": "mysticalbees:stormforged_chestplate,mysticalbees:emberforged_chestplate,mysticalbees:frostforged_chestplate,mysticalbees:verdantforged_chestplate,mysticalbees:soulforged_chestplate",
+			"text": "",
+			"link_recipe": true,
+			"anchor": "stormforged_chestplate"
 		},
 		{
 			"type": "patchouli:aof_guide",
 			"kind": "patchouli",
 			"id": "mysticalbees:field_guide",
 			"name": "the Mystical Bees Field Guide",
-			"item": "mysticalbees:field_guide",
-			"title": "Further Reading",
-			"text": "The Mystical Bees Field Guide has everything on this, in full. You don't need the book itself to open it here."
+			"item": "patchouli:guide_book{\"patchouli:book\":\"mysticalbees:field_guide\"}",
+			"title": "Further Reading"
 		}
 	],
 	"extra_recipe_mappings": {

@@ -31,7 +31,7 @@ ch.q('dragon', 'Slay a Dragon', 'iceandfire:dragon_skull_fire', at=(0, -7.2), se
      desc=['Fire dragons nest in hills and mountains, ice dragons in snow, lightning dragons in deserts and badlands. '
            'Adults guard a hoard of gold.',
            '',
-           'Fire resistance and strong armour help, and a team helps most.'])
+           'Fire resistance and strong armor help, and a team helps most.'])
 ch.q('forge', 'The Dragon Forge', 'iceandfire:dragonforge_fire_core',
      at=(0, -9.6), section='main', deps=['dragon'],
      tasks=[item('iceandfire:dragonforge_fire_core'), item('iceandfire:dragonforge_fire_brick', 16)], rewards=[xp(150)],
@@ -39,7 +39,7 @@ ch.q('forge', 'The Dragon Forge', 'iceandfire:dragonforge_fire_core',
            'it, so you need a tame dragon of that kind.'])
 ch.q('dragonsteel', 'Dragonsteel', 'iceandfire:dragonsteel_fire_ingot', at=(0, -11.4), section='goal', deps=['forge'], shape='hexagon', size=1.8,
      tasks=[item('iceandfire:dragonsteel_fire_ingot', 4)], rewards=[crate('legendary'), progress(200), xp(400)], subtitle='Chapter goal',
-     desc=['Dragonsteel makes the strongest weapons and armour in the world below the End.',
+     desc=['Dragonsteel makes the strongest weapons and armor in the world below the End.',
            '',
            'Chapter IV, The End and Beyond, starts with finding the eyes to open the End portal.'])
 
@@ -57,7 +57,7 @@ ch.row('twilight', 'hub', (-2.2, 0), step=L, entries=[
       '',
       'Its bosses are meant to be fought in order. Each one lifts a curse on the next part of the forest.']),
     ('naga', 'The Naga', 'twilightforest:naga_scale', K('twilightforest:naga'), [xp(80)],
-     ['The Naga coils in a stone courtyard. Its scales make good armour.']),
+     ['The Naga coils in a stone courtyard. Its scales make good armor.']),
     ('lich', 'The Lich', 'twilightforest:lifedrain_scepter', K('twilightforest:lich'), [xp(100)],
      ['The Lich waits at the top of its tower. Hit its fireballs back at it to break its shields.']),
     ('minoshroom', 'The Minoshroom', 'twilightforest:diamond_minotaur_axe', K('twilightforest:minoshroom'), [xp(100)],
@@ -69,7 +69,7 @@ ch.row('twilight', 'hub', (-2.2, 0), step=L, entries=[
     ('ur_ghast', 'The Ur-Ghast', 'twilightforest:fiery_ingot', K('twilightforest:ur_ghast'), [xp(150)],
      ['The Ur-Ghast rules the Dark Tower. Its tears make fiery gear.']),
     ('yeti', 'The Alpha Yeti', 'twilightforest:alpha_yeti_fur', K('twilightforest:alpha_yeti'), [xp(120)],
-     ['The Alpha Yeti\'s cave is in the Snowy Forest. Its fur makes warm, strong armour.']),
+     ['The Alpha Yeti\'s cave is in the Snowy Forest. Its fur makes warm, strong armor.']),
     ('snow_queen', 'The Snow Queen', 'twilightforest:ice_bomb', K('twilightforest:snow_queen'), [crate('epic'), xp(200)],
      ['The Snow Queen is at the top of the Aurora Palace in the Glacier, and the last boss of the forest so far.']),
 ])
@@ -88,7 +88,7 @@ ch.row('aether', 'hub', (2.2, 0), step=R, entries=[
     ('sun_spirit', 'The Sun Spirit', 'aether:gold_dungeon_key', K('aether:sun_spirit'), [xp(150)],
      ['The Sun Spirit waits in the gold dungeon on a burning island. Turn its own ice crystals back at it.']),
     ('gravitite', 'Gravitite', 'aether:enchanted_gravitite', [item('aether:enchanted_gravitite', 4)], [xp(80)],
-     ['Enchanted gravitite makes the Aether\'s best gear. Gravitite armour lets you jump very high.']),
+     ['Enchanted gravitite makes the Aether\'s best gear. Gravitite armor lets you jump very high.']),
     ('skyjade', 'Deeper Skies', 'deep_aether:skyjade', [item('deep_aether:skyjade', 4), item('aether_redux:veridium_ingot', 2)],
      [crate('epic'), xp(120)],
      ['Deep Aether and Aether Redux add more biomes, ores and gear: skyjade from the yagroot swamps, veridium from the '
@@ -137,21 +137,21 @@ ch.row('sea', 'dragonbone', (-2.2, -4.8), step=L, entries=[
     ('cornelia', 'Captain Cornelia', 'aquamirae:fin', K('aquamirae:captain_cornelia'), [xp(120)],
      ['Captain Cornelia sails the frozen seas. Ring the shell horn on her ship\'s deck to call her.']),
     ('maze_mother', 'The Maze Mother', 'aquamirae:abyssal_heaume', K('aquamirae:maze_mother'), [xp(120)],
-     ['The Maze Mother guards the ice maze. Her drops make abyssal armour.']),
+     ['The Maze Mother guards the ice maze. Her drops make abyssal armor.']),
     ('kraken', 'The Kraken', 'block_factorys_bosses:kraken_tooth', K('block_factorys_bosses:kraken'), [xp(150)],
      ['The Kraken rises at sea near sunken ships. Its teeth make the kraken trident.']),
     ('leviathan', 'The Leviathan', 'cataclysm:tidal_claws', K('cataclysm:the_leviathan'), [crate('epic'), xp(250)],
-     ['The Leviathan lives in the sunken city deep under the ocean. Bring water breathing and a lot of armour.']),
+     ['The Leviathan lives in the sunken city deep under the ocean. Bring water breathing and a lot of armor.']),
 ], free=True)
 ch.row('iaf', 'dragonbone', (2.2, -4.8), step=R, entries=[
     ('cyclops', 'The Cyclops', 'iceandfire:cyclops_eye', K('iceandfire:cyclops'), [xp(100)],
      ['Cyclopes keep sheep near their caves by the shore. Their eye works as a light that weakens nearby monsters.']),
     ('myrmex', 'Myrmex Hives', 'iceandfire:myrmex_desert_resin', [item('iceandfire:myrmex_desert_resin', 4)], [xp(80)],
-     ['Myrmex are giant ants that build hives under deserts and jungles. Their resin and chitin make armour.']),
+     ['Myrmex are giant ants that build hives under deserts and jungles. Their resin and chitin make armor.']),
     ('ice_hydra', 'The Hydra', 'iceandfire:hydra_heart', K('iceandfire:hydra'), [xp(150)],
      ['The Ice and Fire hydra lives in swamps. Every head you cut off grows back as two unless you burn it.']),
     ('serpent', 'The Sea Serpent', 'iceandfire:sea_serpent_fang', K('iceandfire:sea_serpent'), [crate('rare'), xp(150)],
-     ['Sea serpents swim in deep oceans. Their scales make armour that lets you breathe under water.']),
+     ['Sea serpents swim in deep oceans. Their scales make armor that lets you breathe under water.']),
 ], free=True)
 
 # ---- beside Slay a Dragon: the great bosses
@@ -215,7 +215,7 @@ ch.row('httyd', 'forge', (2.2, -9.6), step=R, entries=[
      ['Gronckle iron is the strongest metal of the dragon riders, worked on the viking anvil.']),
     ('scalemail', 'Fireproof Scalemail', 'bookofdragons:fireproof_scalemail', [item('bookofdragons:fireproof_scalemail')],
      [crate('epic'), xp(120)],
-     ['Armour made from shed dragon scales shrugs off fire.']),
+     ['Armor made from shed dragon scales shrugs off fire.']),
 ])
 
 CHAPTER = ch

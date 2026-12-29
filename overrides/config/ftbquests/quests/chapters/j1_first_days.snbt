@@ -178,7 +178,7 @@
 			image: "aof:textures/quests/j1_first_days/label_arms.png"
 			order: 1
 			rotation: 0.0d
-			width: 5.15d
+			width: 4.800000000000001d
 			x: 4.9d
 			y: -10.450000000000001d
 		}
@@ -400,7 +400,7 @@
 		}
 		{
 			dependencies: ["2AB3DFE4A94B374C"]
-			description: ["Iron makes better tools, armour, buckets and nearly every machine in the pack.", "", "With iron in hand, the workshop and the forge on either side are open to you."]
+			description: ["Iron makes better tools, armor, buckets and nearly every machine in the pack.", "", "With iron in hand, the workshop and the forge on either side are open to you."]
 			icon: "minecraft:iron_ingot"
 			id: "3FB01AB082159364"
 			rewards: [
@@ -440,7 +440,7 @@
 		}
 		{
 			dependencies: ["3FB01AB082159364"]
-			description: ["An iron pickaxe mines diamonds, gold, redstone and emeralds. Iron armour and a shield will keep you alive in the deeper caves."]
+			description: ["An iron pickaxe mines diamonds, gold, redstone and emeralds. Iron armor and a shield will keep you alive in the deeper caves."]
 			icon: "minecraft:iron_chestplate"
 			id: "305E4B5292A89288"
 			rewards: [
@@ -477,7 +477,7 @@
 					type: "item"
 				}
 			]
-			title: "Iron Tools and Armour"
+			title: "Iron Tools and Armor"
 			x: 0.0d
 			y: -9.4d
 		}
@@ -1897,7 +1897,7 @@
 		}
 		{
 			dependencies: ["305E4B5292A89288"]
-			description: ["Epic Knights armour is made at a crafting table from iron and leather. It protects as well as vanilla armour, and many pieces can be dyed or decorated."]
+			description: ["Epic Knights armor is made at a crafting table from iron and leather. It protects as well as vanilla armor, and many pieces can be dyed or decorated."]
 			icon: "magistuarmory:armet"
 			id: "2DEFCDBEEB477A90"
 			rewards: [
@@ -1922,7 +1922,7 @@
 					type: "item"
 				}
 			]
-			title: "Knight's Armour"
+			title: "Knight's Armor"
 			x: 5.800000000000001d
 			y: -9.4d
 		}

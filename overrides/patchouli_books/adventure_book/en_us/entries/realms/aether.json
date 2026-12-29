@@ -11,7 +11,8 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(l:realms/aether#ambrosium_shard)Ambrosium$(/l) fuels the $(l:realms/aether#altar)Altar$(/l), and $(l:realms/aether#enchanted_gravitite)Enchanted Gravitite$(/l) makes the finest gear.$(br2)Three dungeons, each with a guardian and a key: $(l:realms/aether#bronze_dungeon_key)Bronze Key$(/l), $(l:realms/aether#silver_dungeon_key)Silver Key$(/l), $(l:realms/aether#gold_dungeon_key)Gold Key$(/l)."
+			"text": "$(l:realms/aether#ambrosium_shard)Ambrosium$(/l) fuels the $(l:realms/aether#altar)Altar$(/l), and $(l:realms/aether#enchanted_gravitite)Enchanted Gravitite$(/l) makes the finest gear.$(br2)Three dungeons, each with a guardian and a key: $(l:realms/aether#bronze_dungeon_key)Bronze Key$(/l), $(l:realms/aether#silver_dungeon_key)Silver Key$(/l), $(l:realms/aether#gold_dungeon_key)Gold Key$(/l).",
+			"join": "same"
 		},
 		{
 			"type": "patchouli:spotlight",

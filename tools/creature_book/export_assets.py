@@ -200,13 +200,10 @@ def hand_font():
             grid.append("")
         grid[-1] += ch
     grid[-1] += "\u0000" * (cols - len(grid[-1]))
-    out = RES / "textures/font/book_hand.png"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    img.save(out)
+    # headings are the reading face, larger (owner, 28 Dec: "easy to read"): the drawn hand's A read as an R at this size
     font = {"providers": [
-        {"type": "space", "advances": {" ": handfont.SPACE + handfont.TRACK}},
-        {"type": "bitmap", "file": "aof_buddies:font/book_hand.png", "height": handfont.ROWS, "ascent": 7, "chars": grid},
-        {"type": "reference", "id": "minecraft:default"},      # a name with letters the hand lacks (é, ß...) still shows
+        {"type": "ttf", "file": "aof_buddies:literata_regular.ttf", "size": 10.5, "oversample": 4.0, "shift": [0.0, 0.5]},
+        {"type": "reference", "id": "minecraft:default"},
     ]}
     (RES / "font").mkdir(parents=True, exist_ok=True)
     (RES / "font/book_hand.json").write_text(json.dumps(font, indent=2) + "\n")

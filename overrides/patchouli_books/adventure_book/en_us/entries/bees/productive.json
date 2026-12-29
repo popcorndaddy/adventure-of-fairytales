@@ -22,10 +22,9 @@
 			"kind": "patchouli",
 			"id": "productivebees:guide",
 			"name": "the Big Book of Bees",
-			"item": "productivebees:guide_book",
+			"item": "patchouli:guide_book{\"patchouli:book\":\"productivebees:guide\"}",
 			"title": "Further Reading",
-			"text": "The Big Book of Bees has everything on this, in full. You don't need the book itself to open it here.",
-			"anchor": "guide_book"
+			"anchor": "guide_book__patchouli_book___productivebees_guide"
 		}
 	]
 }

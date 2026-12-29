@@ -777,7 +777,7 @@
 		}
 		{
 			dependencies: ["4544DB50F3B2D80D"]
-			description: ["The Obsidilith is a living obsidian pillar on the outer islands. Watch the colour of its runes to know what is coming."]
+			description: ["The Obsidilith is a living obsidian pillar on the outer islands. Watch the color of its runes to know what is coming."]
 			icon: "bosses_of_mass_destruction:obsidian_heart"
 			id: "24A11903734C7920"
 			rewards: [

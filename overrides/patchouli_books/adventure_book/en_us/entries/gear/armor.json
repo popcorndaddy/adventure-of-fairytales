@@ -11,7 +11,8 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l)Cosmetic Armor$(): wear one look over another's stats.$(br2)Most bosses also drop armor."
+			"text": "$(li)$(l)Cosmetic Armor$(): wear one look over another's stats.$(br2)Most bosses also drop armor.",
+			"join": "line"
 		}
 	]
 }

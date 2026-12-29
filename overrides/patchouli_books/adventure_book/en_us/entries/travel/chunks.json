@@ -11,7 +11,8 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l:travel/chunks#elevator_white)Elevators$(/l): stack two in a column. Jump to rise, sneak to drop."
+			"text": "$(li)$(l:travel/chunks#elevator_white)Elevators$(/l): stack two in a column. Jump to rise, sneak to drop.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:spotlight",

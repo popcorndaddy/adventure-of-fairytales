@@ -11,7 +11,8 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l:end/eyes2#nether_eye)Nether Eye$(/l): the Netherite Monstrosity$(br2)Each boss's own page later in this chapter says where it lives and how the fight goes."
+			"text": "$(li)$(l:end/eyes2#nether_eye)Nether Eye$(/l): the Netherite Monstrosity$(br2)Each boss's own page later in this chapter says where it lives and how the fight goes.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:spotlight",

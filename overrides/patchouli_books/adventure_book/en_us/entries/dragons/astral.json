@@ -11,7 +11,8 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "Its violet starfire drags what it hits towards the blast and leaves it glowing, and its charged blasts bring down falling stars. It leaves blocks alone."
+			"text": "Its violet starfire drags what it hits towards the blast and leaves it glowing, and its charged blasts bring down falling stars. It leaves blocks alone.",
+			"join": "same"
 		},
 		{
 			"type": "patchouli:text",

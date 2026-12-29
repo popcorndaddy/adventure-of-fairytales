@@ -11,7 +11,8 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "The Book of Dragons ones are animals you can befriend and ride: the Night Fury, Deadly Nadder, Gronckle, Monstrous Nightmare, Hideous Zippleback, Whispering Death, Skrill, Speed Stinger, Terrible Terror and Hobgobbler.$(br2)They aren't hostile, but they don't like being rushed."
+			"text": "The Book of Dragons ones are animals you can befriend and ride: the Night Fury, Deadly Nadder, Gronckle, Monstrous Nightmare, Hideous Zippleback, Whispering Death, Skrill, Speed Stinger, Terrible Terror and Hobgobbler.$(br2)They aren't hostile, but they don't like being rushed.",
+			"join": "same"
 		},
 		{
 			"type": "patchouli:text",
@@ -41,8 +42,7 @@
 			"id": "net.magister.bookofdragons.client.gui.book.BookOfDragonsScreen",
 			"name": "the Book of Dragons",
 			"item": "bookofdragons:book_of_dragons",
-			"title": "Further Reading",
-			"text": "The Book of Dragons has everything on this, in full. You don't need the book itself to open it here."
+			"title": "Further Reading"
 		}
 	],
 	"extra_recipe_mappings": {

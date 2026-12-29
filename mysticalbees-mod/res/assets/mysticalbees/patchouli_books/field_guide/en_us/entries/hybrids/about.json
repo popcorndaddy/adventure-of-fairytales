@@ -11,7 +11,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)$(bold)Honeybloom$(): the first one, at Prudentium.$(li)$(bold)Set hybrids$(): one for each armour set, at Imperium.$(li)$(bold)Crown$(): the top one, at Supremium.$(li)$(bold)Side hybrids$(): Goldengrain, Witchbloom and Skybloom lead into other mods, at Tertium.$(br2)A Thriving hybrid harvest can drop its $(bold)pollen$(), which goes into that hybrid's next step.",
+   "text": "$(li)$(bold)Honeybloom$(): the first one, at Prudentium.$(li)$(bold)Set hybrids$(): one for each armor set, at Imperium.$(li)$(bold)Crown$(): the top one, at Supremium.$(li)$(bold)Side hybrids$(): Goldengrain, Witchbloom and Skybloom lead into other mods, at Tertium.$(br2)A Thriving hybrid harvest can drop its $(bold)pollen$(), which goes into that hybrid's next step.",
    "title": "The Ladder"
   }
  ]

@@ -7,20 +7,17 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "Bees here don't stop at flowers. A bee out of its hive finds any Mystical Agriculture crop within 6 blocks, hovers over it a moment, and leaves it pollinated.$(br2)Harvest a pollinated crop fully grown and it gives a little more:"
+			"text": "Bees also visit Mystical Agriculture crops within 6 blocks of their hive. Harvest a pollinated crop and it can give a little more:$(li)Any crop may drop $(l:bees/mystical#bloom_pollen)Bloom Pollen$(/l), most often Honeybloom."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)A plain bee on Inferium or Honeybloom may leave $(l:bees/mystical#bloom_pollen)Bloom Pollen$(/l), the start of everything else.$(li)A bee that shares the crop's resource, an Iron Bee on Iron, may add an extra essence."
-		},
-		{
-			"type": "patchouli:text",
-			"text": "Bees only visit crops at least half grown, and rest about half a minute between visits. Look at a crop with Jade to see who's been at it."
+			"text": "$(li)A bee that matches the crop, such as an Iron Bee on Iron, may add an extra essence.$(br2)A crop visited twice becomes Thriving for 10 minutes: it grows faster and can give extra essence. A matching bee does it in one visit. Look at a crop with Jade to check it.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:spotlight",
 			"item": "mysticalbees:bloom_pollen",
-			"text": "Plain bees on Inferium leave it one harvest in four. Honeybloom does better.",
+			"text": "Dropped by pollinated crops.",
 			"link_recipe": true,
 			"anchor": "bloom_pollen"
 		},
@@ -29,10 +26,9 @@
 			"kind": "patchouli",
 			"id": "mysticalbees:field_guide",
 			"name": "the Mystical Bees Field Guide",
-			"item": "mysticalbees:field_guide",
+			"item": "patchouli:guide_book{\"patchouli:book\":\"mysticalbees:field_guide\"}",
 			"title": "Further Reading",
-			"text": "The Mystical Bees Field Guide has everything on this, in full. You don't need the book itself to open it here.",
-			"anchor": "field_guide"
+			"anchor": "guide_book__patchouli_book___mysticalbees_field_guide"
 		}
 	],
 	"extra_recipe_mappings": {

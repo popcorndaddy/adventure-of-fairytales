@@ -7,9 +7,9 @@ import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
@@ -24,7 +24,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraftforge.common.crafting.IShapedRecipe;
-import org.joml.Quaternionf;
 import org.lwjgl.glfw.GLFW;
 
 import java.lang.reflect.Field;
@@ -42,9 +41,10 @@ import java.util.function.Consumer;
  * (nine down the right edge and the rest down the left, or split evenly between the edges), a contents spread, a spread per category and per entry, and
  * text that runs on from the left page to the right and on to the next spread rather than being cut. The "Aa"
  * button switches the page text between the book face and the Minecraft font; headings stay in the hand.
+ * Every highlighted name opens something: its own page, or the recipe of the item it names.
  *
  * Right-clicking a book opens it on its contents. Backspace or a right-click goes back; arrows, the arrow keys,
- * Page Up/Down and the mouse wheel turn pages. Over an item, R and U open JEI.
+ * Page Up/Down and the mouse wheel turn pages. Clicking an item anywhere (or R) shows its recipe, U what uses it.
  */
 public class BookScreen extends Screen {
     private static final int LINE = 9;
@@ -102,38 +102,74 @@ public class BookScreen extends Screen {
 
     private final class Line implements Elem {
         final FormattedCharSequence seq;
-        Line(FormattedCharSequence seq) { this.seq = seq; }
+        final int dx;                 // how far in the line starts (list lines hang from their bullet)
+        final boolean bullet;
+        boolean last, lone;           // the last line of its paragraph; a paragraph of a single line
+        Line(FormattedCharSequence seq, int dx, boolean bullet) { this.seq = seq; this.dx = dx; this.bullet = bullet; }
         public int h() { return LINE; }
-        public void draw(GuiGraphics g, int x, int y, int mx, int my) { g.drawString(font, seq, x, y, th.i0, false); }
+        public void draw(GuiGraphics g, int x, int y, int mx, int my) {
+            x += dx;
+            if (bullet) g.fill(x - 5, y + 4, x - 3, y + 6, th.i0);
+            g.drawString(font, seq, x, y, th.i0, false);
+            if (my < y || my >= y + LINE || mx < x || mx > x + W) return;
+            Style st = font.getSplitter().componentStyleAtWidth(seq, mx - x);
+            if (st == null || st.getClickEvent() == null || st.getClickEvent().getAction() != Markup.LINK) return;
+            // the link under the mouse is underlined; a name that stands for an item shows the item
+            String target = st.getClickEvent().getValue();
+            int[] at = {0, -1, 0};                          // width so far, where the link starts, where it ends
+            seq.accept((i, style, ch) -> {
+                int cw = font.width(FormattedCharSequence.codepoint(ch, style));
+                if (style.getClickEvent() != null && target.equals(style.getClickEvent().getValue())) {
+                    if (at[1] < 0) at[1] = at[0];
+                    at[2] = at[0] + cw;
+                }
+                at[0] += cw;
+                return true;
+            });
+            if (at[1] >= 0) g.fill(x + at[1], y + 8, x + at[2] - 1, y + 9, th.i1);
+            ItemStack named = Names.stack(target);
+            if (!named.isEmpty()) itemTip(named, mx, my);
+        }
         public boolean click(double mx, double my, int x, int y, int button) {
+            x += dx;
             if (button != 0 || my < y || my >= y + LINE || mx < x) return false;
             Style st = font.getSplitter().componentStyleAtWidth(seq, (int) (mx - x));
             if (st == null || st.getClickEvent() == null || st.getClickEvent().getAction() != Markup.LINK) return false;
             String target = st.getClickEvent().getValue();
             if (target.startsWith("http")) return false;
-            return follow(target);
+            ItemStack named = Names.stack(target);
+            return named.isEmpty() ? follow(target) : showRecipe(named);
         }
     }
 
-    /** A heading in the hand, centred over the quill rule. */
+    /** A heading in the title face, centred over the quill rule. A long one takes two lines. */
     private final class Header implements Elem {
         final String text;
-        Header(String text) { this.text = text; }
-        public int h() { return 18; }
+        final List<FormattedCharSequence> lines;
+        Header(String text) {
+            this.text = text;
+            this.lines = font.split(Component.literal(text).withStyle(st -> st.withFont(th.hand)), W);
+        }
+        public int h() { return 20 + 12 * (lines.size() - 1); }
         public void draw(GuiGraphics g, int x, int y, int mx, int my) {
-            MutableComponent c = Component.literal(text).withStyle(st -> st.withFont(th.hand));
-            int w = font.width(c);
-            if (w > W) {                                    // a long title falls back to the reading face so it fits
-                c = read(text);
-                w = font.width(c);
+            for (FormattedCharSequence l : lines) {
+                g.drawString(font, l, x + (W - font.width(l)) / 2, y, th.i0, false);
+                y += 12;
             }
-            g.drawString(font, c, x + (W - w) / 2, y, th.i0, false);
             int[] ul = th.sprite("underline");
-            sprite(g, ul, x + (W - ul[2]) / 2, y + 11);
+            sprite(g, ul, x + (W - ul[2]) / 2, y);
         }
     }
 
     /** A page's own title, in the accent ink. */
+    private static String bare(String s) { return s == null ? "" : s.startsWith("The ") ? s.substring(4) : s; }
+
+    /** Adds a page's title, unless the entry's own heading just said it. */
+    private void title(List<Elem> out, String text, BookModel.Entry e) {
+        if (out.size() <= 1 && bare(text).equalsIgnoreCase(bare(e.name()))) return;
+        out.add(new Title(text));
+    }
+
     private final class Title implements Elem {
         final List<FormattedCharSequence> lines;
         Title(String text) { this.lines = font.split(read(text).withStyle(st -> st.withColor(th.i1 & 0xFFFFFF)), W); }
@@ -155,9 +191,25 @@ public class BookScreen extends Screen {
         g.renderItemDecorations(font, st, 0, 0);
         g.pose().popPose();
         if (mx >= x && mx < x + size && my >= y && my < y + size) {
-            hoverStack = st;
-            after.add(gg -> gg.renderTooltip(font, st, mx, my));
+            itemTip(st, mx, my);
         }
+    }
+
+    /** The item's own tooltip, with a line saying it can be clicked. */
+    private void itemTip(ItemStack st, int mx, int my) {
+        hoverStack = st;
+        after.add(gg -> {
+            List<Component> tip = new ArrayList<>(getTooltipFromItem(minecraft, st));
+            tip.add(Component.literal("Click to show recipes").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+            gg.renderTooltip(font, tip, st.getTooltipImage(), st, mx, my);
+        });
+    }
+
+    /** Opens JEI on how to make the item, or on what it's used for when nothing makes it. */
+    private boolean showRecipe(ItemStack st) {
+        clickSound();
+        if (!Hooks.jei(st, false)) return false;
+        return minecraft.screen != this || Hooks.jei(st, true);
     }
 
     private void slot(GuiGraphics g, int x, int y) {
@@ -174,10 +226,10 @@ public class BookScreen extends Screen {
     private final class Spotlight implements Elem {
         final List<ItemStack> items;
         Spotlight(List<ItemStack> items) { this.items = items; }
-        public int h() { return 44; }
+        public int h() { return 42; }
         public void draw(GuiGraphics g, int x, int y, int mx, int my) {
-            panel(g, x + 26, y, x + W - 28, y + 42);
-            item(g, Stacks.current(items), x + W / 2 - 17, y + 5, mx, my, 2f);
+            panel(g, x + 30, y, x + W - 32, y + 38);
+            item(g, Stacks.current(items), x + W / 2 - 17, y + 3, mx, my, 2f);
         }
     }
 
@@ -185,7 +237,7 @@ public class BookScreen extends Screen {
         final List<List<ItemStack>> grid;        // nine cells, empty lists for blanks
         final ItemStack out;
         Crafting(List<List<ItemStack>> grid, ItemStack out) { this.grid = grid; this.out = out; }
-        public int h() { return 64; }
+        public int h() { return 66; }
         public void draw(GuiGraphics g, int x, int y, int mx, int my) {
             panel(g, x, y, x + W - 2, y + 62);
             for (int i = 0; i < 9; i++) {
@@ -203,7 +255,7 @@ public class BookScreen extends Screen {
         final List<List<ItemStack>> parts;       // template, base, addition
         final ItemStack out;
         Smithing(List<List<ItemStack>> parts, ItemStack out) { this.parts = parts; this.out = out; }
-        public int h() { return 28; }
+        public int h() { return 30; }
         public void draw(GuiGraphics g, int x, int y, int mx, int my) {
             panel(g, x, y, x + W - 2, y + 26);
             for (int i = 0; i < 3; i++) {
@@ -228,28 +280,12 @@ public class BookScreen extends Screen {
         final String spec;
         final float scale;
         Creature(String spec, float scale) { this.spec = spec; this.scale = scale; }
-        public int h() { return 62; }
+        public int h() { return 64; }
         public void draw(GuiGraphics g, int x, int y, int mx, int my) {
             panel(g, x + 14, y, x + W - 16, y + 60);
             g.enableScissor(x + 15, y + 1, x + W - 16, y + 59);
-            if (entity(spec) instanceof LivingEntity le) whole(g, le, x + 15, y + 1, W - 31, 58, scale, 30);
+            if (entity(spec) instanceof LivingEntity le) Figure.draw(g, le, x + 15, y + 1, W - 31, 58, scale, 30);
             g.disableScissor();
-        }
-    }
-
-    private void whole(GuiGraphics g, LivingEntity e, int x, int y, int w, int h, float zoom, float yaw) {
-        float size = Math.max(1f, Math.max(e.getBbHeight(), e.getBbWidth() * 1.1f));   // small mobs stay small, as in Patchouli
-        int scale = Math.max(1, (int) (Math.min(w, h) * 0.8f * zoom / size));
-        int feet = y + (h + (int) (e.getBbHeight() * scale)) / 2;
-        float yb = e.yBodyRot, ybo = e.yBodyRotO, yr = e.getYRot(), yro = e.yRotO, xr = e.getXRot(), xro = e.xRotO, yh = e.yHeadRot, yho = e.yHeadRotO;
-        e.yBodyRot = e.yBodyRotO = 180f; e.setYRot(180f); e.yRotO = 180f; e.setXRot(0f); e.xRotO = 0f; e.yHeadRot = e.yHeadRotO = 180f;
-        Quaternionf pose = new Quaternionf().rotateZ((float) Math.PI).rotateY((float) Math.toRadians(yaw));
-        try {
-            InventoryScreen.renderEntityInInventory(g, x + w / 2, feet, scale, pose, new Quaternionf(), e);
-        } catch (RuntimeException ex) {
-            // a creature that can't be drawn outside the world leaves the card empty rather than closing the book
-        } finally {
-            e.yBodyRot = yb; e.yBodyRotO = ybo; e.setYRot(yr); e.yRotO = yro; e.setXRot(xr); e.xRotO = xro; e.yHeadRot = yh; e.yHeadRotO = yho;
         }
     }
 
@@ -340,21 +376,21 @@ public class BookScreen extends Screen {
     /** One line of "You'll need": the item, its name, and how many the reader has of how many it takes. */
     private final class Need implements Elem {
         final Holo.Need need;
-        Need(Holo.Need need) { this.need = need; }
-        public int h() { return 18; }
+        final List<FormattedCharSequence> name;
+        Need(Holo.Need need) {
+            this.need = need;
+            String most = need.count() + "/" + need.count();
+            this.name = font.split(read(need.item().getHoverName().getString()), W - 19 - font.width(read(most)) - 13);
+        }
+        public int h() { return Math.max(18, name.size() * LINE + 4); }
         public void draw(GuiGraphics g, int x, int y, int mx, int my) {
             item(g, need.item(), x, y - 4, mx, my, 1f);
             int have = minecraft.player == null ? 0 : minecraft.player.getInventory().countItem(need.item().getItem());
             String count = Math.min(have, need.count()) + "/" + need.count();
-            int cw = font.width(read(count));
-            List<FormattedCharSequence> name = font.split(read(need.item().getHoverName().getString()), W - 19 - cw - 12);
-            if (!name.isEmpty()) g.drawString(font, name.get(0), x + 19, y, th.i0, false);
-            if (have >= need.count()) {
-                g.drawString(font, read(count), x + W - 11 - cw, y, th.i2, false);
-                tick(g, x + W - 8, y + 1);
-            } else {
-                g.drawString(font, read(count), x + W - 11 - cw, y, th.i1, false);
-            }
+            int cw = font.width(read(count)), yy = y;
+            for (FormattedCharSequence l : name) { g.drawString(font, l, x + 19, yy, th.i0, false); yy += LINE; }
+            g.drawString(font, read(count), x + W - 11 - cw, y, have >= need.count() ? th.i2 : th.i1, false);
+            if (have >= need.count()) tick(g, x + W - 8, y + 1);
         }
     }
 
@@ -399,7 +435,7 @@ public class BookScreen extends Screen {
                     case "patchouli:entity" -> {
                         if (entity(resolve(BookModel.str(c, "entity", ""))) instanceof LivingEntity le) {
                             int size = Math.round(intOf(c, "render_size", 32) * k);
-                            whole(g, le, cx - size / 2, cy - size / 2, size, size, 1f, 30);
+                            Figure.draw(g, le, cx - size / 2, cy - size / 2, size, size, 1f, 30);
                         }
                     }
                     default -> { }
@@ -422,26 +458,28 @@ public class BookScreen extends Screen {
     private final class GuideButton implements Elem {
         final String kind, id, name;
         final List<ItemStack> icon;
-        boolean failed;
+        List<FormattedCharSequence> label;
         GuideButton(String kind, String id, String name, List<ItemStack> icon) {
             this.kind = kind; this.id = id; this.name = name; this.icon = icon;
+            this.label = label("Open " + name);
         }
-        public int h() { return 32; }
-        private int[] rect(int x, int y) { return new int[]{x + 4, y + 2, W - 8, 26}; }
+        private List<FormattedCharSequence> label(String s) { return font.split(read(s), W - 8 - (icon.isEmpty() ? 12 : 31)); }
+        private int box() { return Math.max(26, label.size() * LINE + 9); }
+        public int h() { return Math.max(26, font.split(read("Open " + name), W - 8 - (icon.isEmpty() ? 12 : 31)).size() * LINE + 9) + 6; }
+        private int[] rect(int x, int y) { return new int[]{x + 4, y + 2, W - 8, box()}; }
         public void draw(GuiGraphics g, int x, int y, int mx, int my) {
             int[] r = rect(x, y);
             boolean hot = in(mx, my, r);
-            g.fill(r[0], r[1], r[0] + r[2], r[1] + r[3], th.p2);
+            g.fill(r[0], r[1], r[0] + r[2], r[1] + r[3], hot ? th.i1 : th.p3);
             g.fill(r[0] + 1, r[1] + 1, r[0] + r[2] - 1, r[1] + r[3] - 1, hot ? th.p1 : th.p0);
-            if (!icon.isEmpty()) item(g, Stacks.current(icon), r[0] + 5, r[1] + 5, -1, -1, 1f);
-            int tx = r[0] + (icon.isEmpty() ? 6 : 26);
-            g.drawString(font, read(failed ? "Not available" : "Open " + name), tx, r[1] + 5, hot ? th.i1 : th.i0, false);
-            g.drawString(font, read(failed ? "That mod's guide couldn't be opened" : "Its own guide, in full"), tx, r[1] + 15, th.i2, false);
+            if (!icon.isEmpty()) item(g, Stacks.current(icon), r[0] + 5, r[1] + (r[3] - 16) / 2, -1, -1, 1f);
+            int tx = r[0] + (icon.isEmpty() ? 6 : 26), ty = r[1] + (r[3] - label.size() * LINE) / 2 + 1;
+            for (FormattedCharSequence l : label) { g.drawString(font, l, tx, ty, hot ? th.i1 : th.i0, false); ty += LINE; }
         }
         public boolean click(double mx, double my, int x, int y, int button) {
             if (button != 0 || !in(mx, my, rect(x, y))) return false;
             clickSound();
-            failed = !Guides.open(kind, id);
+            if (!Guides.open(kind, id)) label = label("This guide couldn't be opened");
             return true;
         }
     }
@@ -494,11 +532,34 @@ public class BookScreen extends Screen {
         return BookPrefs.readable() ? c.withStyle(st -> st.withFont(th.read)) : c;
     }
 
+    /** One size of gap between paragraphs, everywhere. */
+    private static final int PARA = 5;
+
+    /** Lays out a run of page text: paragraphs an even gap apart, list lines hanging from their bullets. */
     private void para(List<Elem> out, String markup, int ink) {
         if (markup == null || markup.isBlank()) return;
-        MutableComponent c = Markup.parse(markup, BookPrefs.readable() ? th.read : null, ink, book.linkColor, book.namespace);
-        for (FormattedCharSequence l : font.split(c, W)) out.add(new Line(l));
-        out.add(new Gap(4));
+        String here = view == View.ENTRY ? arg : null;
+        boolean gap = false;                                 // a paragraph break is waiting for the next line
+        for (Markup.Block bl : Markup.blocks(markup)) {
+            if (bl.text().isBlank()) { gap |= bl.newParagraph(); continue; }
+            if (bl.newParagraph() || gap) addGap(out);
+            gap = false;
+            int dx = bl.list() * 7;
+            MutableComponent c = Markup.parse(bl.text().strip(), BookPrefs.readable() ? th.read : null, ink, book.linkColor, book.namespace,
+                    n -> Names.find(book, here, n));
+            List<FormattedCharSequence> ls = font.split(c, W - dx);
+            for (int i = 0; i < ls.size(); i++) {
+                Line l = new Line(ls.get(i), dx, i == 0 && dx > 0);
+                l.last = i == ls.size() - 1;
+                l.lone = ls.size() == 1;
+                out.add(l);
+            }
+        }
+        addGap(out);
+    }
+
+    private static void addGap(List<Elem> out) {
+        if (!out.isEmpty() && !(out.get(out.size() - 1) instanceof Gap)) out.add(new Gap(PARA));
     }
 
     // ================================================================ layout
@@ -511,7 +572,7 @@ public class BookScreen extends Screen {
             case CONTENTS -> {
                 out.add(new Header("Contents"));
                 for (BookModel.Category c : book.categories) out.add(new CategoryRow(c));
-                out.add(new Gap(4));
+                out.add(new Gap(PARA));
                 para(out, book.landing, th.i0);
             }
             case CATEGORY -> {
@@ -548,9 +609,12 @@ public class BookScreen extends Screen {
         if (p.has("anchor")) out.add(new AnchorMark(p.get("anchor").getAsString()));
         String title = BookModel.str(p, "title", null);
         String text = BookModel.str(p, "text", null);
+        if ("same".equals(BookModel.str(p, "join", null)) && index > 0) return;            // already read with the page before
+        for (int i = index + 1; text != null && i < e.pages().size() && "same".equals(BookModel.str(e.pages().get(i), "join", null)); i++)
+            text += " " + BookModel.str(e.pages().get(i), "text", "");
         switch (type) {
             case "patchouli:text" -> {
-                if (title != null && !title.isEmpty()) out.add(new Title(title));
+                if (title != null && !title.isEmpty()) title(out, title, e);
             }
             case "patchouli:spotlight" -> {
                 List<ItemStack> items = Stacks.list(itemString(p.get("item")));
@@ -569,7 +633,7 @@ public class BookScreen extends Screen {
             }
             case "patchouli:entity" -> {
                 String name = BookModel.str(p, "name", null);
-                if (name != null && !name.isEmpty()) out.add(new Title(name));
+                if (name != null && !name.isEmpty()) title(out, name, e);
                 float scale = p.has("scale") ? p.get("scale").getAsFloat() : 1f;
                 out.add(new Creature(BookModel.str(p, "entity", ""), scale));
             }
@@ -584,7 +648,7 @@ public class BookScreen extends Screen {
                     out.add(NEW_BOX);
                     out.add(new Header("You'll need"));
                     for (Holo.Need n : holo.needs()) out.add(new Need(n));
-                    out.add(new Gap(4));
+                    out.add(new Gap(PARA));
                 }
             }
             case "patchouli:image" -> { /* pictures drawn for Patchouli's page size; the caption still shows */ }
@@ -602,7 +666,13 @@ public class BookScreen extends Screen {
                 text = template(out, tpl, p);
             }
         }
-        if (text != null) para(out, text, th.i0);
+        if (text != null) {
+            // a text page that only carries on the last one (no title, and the text goes on in the same paragraph or list)
+            boolean on = type.equals("patchouli:text") && (title == null || title.isEmpty()) && index > 0 && !p.has("anchor");
+            String how = BookModel.str(p, "join", text.startsWith("$(li") ? "line" : "paragraph");
+            if (on && !how.equals("paragraph") && !out.isEmpty() && out.get(out.size() - 1) instanceof Gap) out.remove(out.size() - 1);
+            para(out, text, th.i0);
+        }
     }
 
     /** Lays a template page out; returns the page text to run on below it. */
@@ -660,13 +730,14 @@ public class BookScreen extends Screen {
         List<Ingredient> ing = recipe.getIngredients();
         if (recipe instanceof IShapedRecipe<?> shaped) {
             int w = shaped.getRecipeWidth(), h = shaped.getRecipeHeight();
+            int left = w == 1 ? 1 : 0, top = h == 1 ? 1 : 0;           // a single column or row sits in the middle, as in JEI
             for (int row = 0; row < h; row++)
                 for (int col = 0; col < w; col++) {
                     int src = row * w + col;
-                    if (src < ing.size() && row < 3 && col < 3) grid.set(row * 3 + col, List.of(ing.get(src).getItems()));
+                    if (src < ing.size() && row + top < 3 && col + left < 3) grid.set((row + top) * 3 + col + left, List.of(ing.get(src).getItems()));
                 }
         } else {
-            for (int i = 0; i < Math.min(9, ing.size()); i++) grid.set(i, List.of(ing.get(i).getItems()));
+            for (int i = 0; i < Math.min(9, ing.size()); i++) grid.set(ing.size() == 1 ? 4 : i, List.of(ing.get(i).getItems()));
         }
         ItemStack result = recipe.getResultItem(minecraft.level.registryAccess());
         out.add(new Title(title != null && !title.isEmpty() ? title : result.getHoverName().getString()));
@@ -707,27 +778,49 @@ public class BookScreen extends Screen {
         List<Elem> cur = new ArrayList<>();
         boxes.add(cur);
         int y = 0;
-        for (Elem el : flow()) {
+        List<Elem> all = flow();
+        for (int k = 0; k < all.size(); k++) {
+            Elem el = all.get(k);
             if (el == NEW_BOX) {
                 if (!cur.isEmpty()) { cur = new ArrayList<>(); boxes.add(cur); y = 0; }
                 continue;
             }
             if (el instanceof AnchorMark a) {
-                anchorBox.put(a.name(), boxes.size() - 1 + (y > BOX_H - 30 ? 1 : 0));
+                anchorBox.put(a.name(), boxes.size() - 1 + (k + 1 < all.size() && y + all.get(k + 1).h() + follows(all, k + 1) > BOX_H ? 1 : 0));
                 continue;
             }
             if (el instanceof Gap && cur.isEmpty()) continue;
-            if (y + el.h() > BOX_H && !cur.isEmpty()) {
+            if (y + el.h() + follows(all, k) > BOX_H && !cur.isEmpty()) {
+                if (el instanceof Gap) continue;                       // the page simply ends here
+                // the last line of a paragraph never goes over alone: it takes the line before it along
+                Line widow = el instanceof Line l && l.last && !l.lone && cur.size() > 2 && cur.get(cur.size() - 1) instanceof Line p
+                        && !p.last && cur.get(cur.size() - 2) instanceof Line q && !q.last ? p : null;
+                if (widow != null) cur.remove(cur.size() - 1);
                 cur = new ArrayList<>();
                 boxes.add(cur);
                 y = 0;
-                if (el instanceof Gap) continue;
+                if (widow != null) { cur.add(widow); y += widow.h(); }
             }
             cur.add(el);
             y += el.h();
         }
         while (boxes.size() > 1 && boxes.get(boxes.size() - 1).isEmpty()) boxes.remove(boxes.size() - 1);
         spread = Math.max(0, Math.min(spread, spreads() - 1));
+    }
+
+    /** What must stay on the same page as element k: a title's picture, recipe or first two lines. */
+    private int follows(List<Elem> all, int k) {
+        Elem el = all.get(k);
+        if (!(el instanceof Title || el instanceof Header)) return 0;
+        int need = 0, lines = 0;
+        for (int i = k + 1; i < all.size(); i++) {
+            Elem n = all.get(i);
+            if (n == NEW_BOX) break;
+            if (n instanceof Title) return need + n.h() + follows(all, i);
+            need += n.h();
+            if (n instanceof Line l) { if (++lines == 2 || l.last) break; } else if (!(n instanceof Gap || n instanceof AnchorMark)) break;
+        }
+        return Math.min(need, BOX_H - el.h());
     }
 
     private int spreads() { return Math.max(1, (boxes.size() + 1) / 2); }
@@ -987,6 +1080,7 @@ public class BookScreen extends Screen {
         int b = spread * 2;
         if (b < boxes.size() && clickBox(boxes.get(b), lx, top, mx, my)) return true;
         if (b + 1 < boxes.size() && clickBox(boxes.get(b + 1), rx, top, mx, my)) return true;
+        if (!hoverStack.isEmpty()) return showRecipe(hoverStack);
         return super.mouseClicked(mx, my, button);
     }
 

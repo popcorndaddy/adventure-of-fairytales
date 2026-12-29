@@ -183,24 +183,23 @@ OSSSSSSSSSO
 OOOOOOOOOOO
 """, {"O": (54, 50, 60), "S": (92, 88, 98), "H": (146, 142, 150), "P": (110, 52, 170), "Q": (206, 150, 250)})
 
-# Dragons: a red dragon's head in profile facing left, two bone horns swept back, gold eye, closed jaw, no teeth.
+# Dragons: a whole red dragon's head in profile facing right, after the shape of Ice and Fire's dragon skull item:
+# two bone horns swept back, gold eye, long snout, teeth, jaw spikes, no cut-off neck (owner, 28 Dec).
 DRAGON = ("""
-.........IJ..
-........IJ..I
-.......IJ..IJ
-.....OIJ..IJ.
-....OHHOOIJ..
-...OHFFFFFSO.
-..OHFBBBFFSSO
-.OHFFFEKFFSSO
-OHHHFFFFFFSSO
-OFNFFFFFFFSSO
-OSSSSFFFFSSSO
-.OMMMOSSSSSO.
-..OOO.OSSSO..
-......OSSO...
-""", {"O": (64, 20, 18), "S": (120, 34, 28), "F": (170, 52, 36), "H": (220, 104, 70), "E": (255, 214, 90),
-      "K": (40, 12, 10), "N": (90, 22, 18), "M": (96, 26, 22), "B": (96, 26, 22), "J": (92, 70, 48), "I": (206, 190, 150)})
+.OO..OO......
+OIIOOIIO.....
+OJIIOJIIO....
+.OJJIOJJIO...
+..OOJOOJJOO..
+.OSFHHHHHFOO.
+OSFFFHHEKFFO.
+OSSFFFFKKFFHO
+.OSSFFFFFFFFN
+OSOSSFFFFFFFO
+.O.OSSMWMWMWO
+..OSOOSSSSSO.
+...O..OOOOO..
+""", {"O": (74, 20, 20), "S": (124, 34, 30), "F": (180, 50, 38), "H": (228, 106, 74), "E": (255, 222, 96), "K": (40, 10, 10), "N": (40, 10, 10), "M": (74, 20, 20), "W": (250, 240, 216), "J": (158, 124, 82), "I": (230, 212, 166)})
 
 # The End: an eye of ender, round green iris with a dark slit.
 EYE = ("""
@@ -316,9 +315,178 @@ OHPPPPPPPSO
 .OOOOOOOOO.
 """, {"O": (120, 92, 60), "S": (196, 164, 118), "P": (240, 224, 188), "H": (252, 244, 222), "I": (98, 80, 64)})
 
+# Thriving Crops: a full-grown crop in tilled soil.
+CROP = ("""
+......O......
+..O..OHO..O..
+.OHO.OYO.OHO.
+OHYSOHYSOHYSO
+OYYSOYYSOYYSO
+OHYSOHYSOHYSO
+OYYSOYYSOYYSO
+.OYOOYYSOOYO.
+..OGOOYOOGO..
+...OGOGOGO...
+....OGGGO....
+..OOOOGOOOO..
+.ODEDDDDEDDO.
+..OOOOOOOOO..
+""", {"O": (92, 60, 18), "H": (255, 238, 150), "Y": (236, 192, 64), "S": (188, 132, 36), "G": (98, 150, 48), "D": (112, 76, 46), "E": (150, 108, 70)})
+
+# Hive Jobs: a straw hive.
+HIVE = ("""
+....OOOOO....
+...OHYYYSO...
+..OHYYYYYSO..
+..ODDDDDDDO..
+.OHYYYYYYYSO.
+.OHYYYYYYYSO.
+.ODDDDDDDDDO.
+OHYYYOOOYYYSO
+OHYYOKKKOYYSO
+ODDDOKKKODDDO
+OHYYOKKKOYYSO
+OSSSOKKKOSSSO
+.OOOOOOOOOOO.
+""", {"O": (92, 56, 14), "D": (166, 104, 28), "S": (196, 134, 40), "Y": (232, 178, 64), "H": (255, 226, 130), "K": (48, 28, 14)})
+
+# The Bee Shrine: a gold shrine crystal over its stone pillar.
+SHRINE = ("""
+......O......
+.....OWO.....
+....OWHYO....
+...OWHHYSO...
+...OHHYYSO...
+...OHHYYSO...
+....OHYSO....
+.....OSO.....
+......O......
+..OGOOOOOGO..
+..QGGLLGGDQ..
+...QQGGDQQ...
+...QLGGGDQ...
+..QQQQQQQQQ..
+""", {"O": (120, 68, 14), "W": (255, 252, 224), "H": (255, 226, 120), "Y": (238, 176, 48), "S": (190, 118, 28), "Q": (64, 58, 66), "G": (142, 136, 146), "L": (188, 184, 192), "D": (100, 94, 106)})
+
+# Rare Combinations: two linked rings, honey gold and rune purple.
+RINGS = ("""
+...OOOO......
+..OHHYYO.....
+.OHYOOYSO....
+OHYO.QQQQQ...
+OYYOQLLPPPQ..
+OYYQLPQQQPPQ.
+OYSQLPQOYQPDQ
+.OSQPPQSOQPDQ
+..OQPPQO.QPDQ
+...OQPPQQPDQ.
+....QPPPDDQ..
+.....QQQQQ...
+""", {"O": (110, 64, 12), "H": (255, 234, 150), "Y": (240, 184, 56), "S": (196, 130, 32), "Q": (62, 30, 96), "L": (222, 184, 252), "P": (158, 96, 220), "D": (108, 58, 164)})
+
+# Dragon Bees: the bee in a fire dragon's colours, with its horns.
+DRAGON_BEE = ("""
+.......OO.OO.
+.OOO..OIOOIO.
+OWWWO.OJOOJO.
+OWWGWO.OJOJO.
+.OWGGOOOOOO..
+..OOFOKKFFHO.
+.OFKKFKKFFFFO
+OOFKKFKKFFEKO
+.OSKKSKKSFFFO
+..OOKSKKSSOO.
+....OOOOOO...
+""", {"O": (74, 18, 16), "F": (214, 70, 40), "H": (250, 150, 90), "S": (146, 38, 28), "K": (52, 18, 22), "E": (255, 222, 96), "W": (255, 244, 232), "G": (238, 190, 166), "J": (170, 136, 88), "I": (240, 222, 178)})
+
+# Nectar Still: a corked tonic, honey gold.
+TONIC = ("""
+....OOOO....
+...OCCCTO...
+....OOOO....
+....QWGQ....
+...QW.GQ....
+..QWHYYYGQ..
+.QWHYYYYYGQ.
+.QHYYYYYYAQ.
+.QHYYYYYAAQ.
+.QYYYYYAAAQ.
+..QAAAAAAQ..
+...QQQQQQ...
+""", {"O": (96, 60, 26), "C": (214, 164, 96), "T": (158, 108, 54), "Q": (94, 72, 54), "W": (255, 255, 255), "G": (206, 216, 214), "H": (255, 232, 140), "Y": (244, 178, 48), "A": (204, 120, 24)})
+
+# Beeswax and Lights: the mod's Wax Lantern, drawn larger.
+LANTERN = ("""
+.....OO.....
+....O..O....
+.....OO.....
+...OOOOOO...
+..OHBBBBDO..
+.OOOOOOOOOO.
+.OBOYYYYOBO.
+.OBOYWWYOBO.
+.OBAYWWYABO.
+.OBAAYYAABO.
+.OBOAAAAOBO.
+.OOOOOOOOOO.
+..OHBBBBDO..
+...OOOOOO...
+""", {"O": (84, 46, 16), "H": (240, 196, 104), "B": (206, 148, 60), "D": (158, 102, 36), "A": (244, 150, 48), "Y": (255, 214, 96), "W": (255, 250, 214)})
+
+# The five sets read as one family with the Stormforged bolt: each is its element's own sign.
+FROST = ("""
+.....OOO.....
+..OO.OWO.OO..
+.OWHOOHOOHCO.
+.OHHHOHOHHCO.
+..OHHHHHHCO..
+.OOOHHWHCOOO.
+OWHHHWWWHHCCO
+.OOOHHWHCOOO.
+..OHHHHHHCO..
+.OHHHOHOHHCO.
+.OHCOOCOOCCO.
+..OO.OCO.OO..
+.....OOO.....
+""", {"O": (36, 78, 122), "C": (98, 168, 216), "H": (166, 218, 244), "W": (246, 254, 255)})
+
+LEAF = ("""
+.......OOOOO.
+.....OOHHHLO.
+...OOHHLLVLO.
+..OHHLLLVLSO.
+.OHLLLLVLLSO.
+.OHLLLVLLSO..
+OHLLLVLLLSO..
+OLLLVLLLSO...
+OLLVLLLSO....
+.OVLSSSO.....
+.VOOOOO......
+VO...........
+O............
+""", {"O": (28, 66, 26), "S": (54, 112, 40), "L": (92, 164, 56), "H": (168, 222, 104), "V": (40, 86, 32)})
+
+SOUL = ("""
+...OOOOOOO...
+..OWWBBBBAO..
+.OWWBBBBBAAO.
+.OWBBBBBBBAO.
+.OBKKKBKKKAO.
+.OBKCKBKCKAO.
+.OBKKKBKKKAO.
+.OABBBKBBBAO.
+..OOBBBBAOO..
+...OBOBOAO...
+...OAOAOAO...
+....OOOOO....
+""", {"O": (58, 34, 84), "W": (250, 244, 255), "B": (222, 208, 236), "A": (172, 150, 196), "K": (44, 24, 64), "C": (110, 240, 240)})
+
+
 BEES_BOOK = {
     "start": SPROUT, "pollination": BLOOM, "cross": STAKE, "hybrids": SACK, "bees": BEE,
-    "stormforged": BOLT, "reference": SCROLL,
+    "garden": CROP, "jobs": HIVE, "shrine": SHRINE, "combos": RINGS, "dragons": DRAGON_BEE, "still": TONIC,
+    "decor": LANTERN, "stormforged": BOLT, "frostforged": FROST, "verdantforged": LEAF, "soulforged": SOUL,
+    "reference": SCROLL,
 }
 
 CREATURES = {"creatures": PAW, "companions": HEART, "bosses": SKULL}
@@ -359,20 +527,21 @@ FLAME = ("""
 .....OOOO....
 """,{"O":(110,30,14),"R":(196,60,22),"F":(238,120,30),"Y":(252,196,70),"W":(255,244,190)})
 
+# Ores: an ore block, Emberbrass clusters in stone.
 ORE = ("""
-....OOO......
-..OOHHSO.OO..
-.OHHAHSSOHSO.
-.OHAASSDOSSO.
-OHHASSSDDSSO.
-OHSSSDSSDDSO.
-OSSDDSSAASDO.
-.OSDSSAHASDO.
-.OSSDSSAASO..
-..OSDDSSSDO..
-..OOSDDDOO...
-....OOOO.....
-""",{"O":(82,58,44),"D":(138,98,72),"S":(186,146,110),"H":(222,190,154),"A":(244,224,198)})
+OOOOOOOOOOOO
+OHHHHHHHHHSO
+OHSSSSKKSSDO
+OHSKKSYAKSDO
+OHKYAKKAKSDO
+OHKAAEKSSSDO
+OHSKKKSSKKDO
+OHSSSSSKYADO
+OHSKKSSKAEDO
+OHKYAKSSKKDO
+OSKAEKDDDDDO
+OOOOOOOOOOOO
+""", {"O": (58, 54, 58), "H": (168, 164, 166), "S": (130, 126, 128), "D": (98, 94, 98), "K": (76, 70, 72), "Y": (255, 226, 140), "A": (236, 150, 56), "E": (178, 88, 30)})
 
 CHEST = ("""
 .OOOOOOOOOOO.
@@ -450,25 +619,27 @@ OGO..ODO..OGO
 ....OOOOO....
 """,{"O":(80,50,16),"G":(220,170,64),"W":(250,236,255),"H":(214,170,255),"P":(156,92,232),"D":(92,44,150)})
 
-# Arcane Quarry: vanilla's iron pickaxe, pixel for pixel (owner, 24 Dec: use the vanilla design when one exists).
+# Arcane Quarry: vanilla's iron pickaxe shape with a head two pixels thick and softer edges, so it still reads as a
+# pickaxe at tab size (owner, 28 Dec: "no weird pickaxes").
 PICK = ("""
-....OOOOO....
-...OBHFFHOKW.
-....ODDDFFLX.
-........KHFD.
-.......KWXFHD
-......KLX.DFD
-.....KWX..DFD
-....KLX...DHD
-...KWX....DBD
-..KLX......D.
-.KWX.........
-KLX..........
-XX...........
-""", {"O": (68, 68, 68), "B": (255, 255, 255), "H": (216, 216, 216), "F": (193, 193, 193), "K": (73, 54, 21),
-      "W": (104, 78, 30), "D": (24, 24, 24), "L": (137, 103, 39), "X": (40, 30, 11)})
+..OOOOOO.....
+.OWHHHFFOOO..
+..OOOFFFFKBO.
+.....OOFKBCO.
+......OKBCFO.
+.....OKBCOFFO
+....OKBCO.OFO
+...OKBCO..OFO
+..OKBCO...OHO
+.OKBCO....OHO
+OKBCO.....OWO
+OBCO.......O.
+.OO..........
+""", {"O": (66, 58, 58), "W": (255, 255, 255), "H": (226, 228, 232), "F": (180, 184, 192), "K": (170, 126, 68), "B": (134, 94, 46), "C": (98, 66, 32)})
 
-JOURNAL = {   # one icon per tab, keyed by the journal's category ids (tools/industry_book/journal.py)
+BEES_BOOK["emberforged"] = FLAME   # the same flame as the Journal's Power tab
+
+JOURNAL = {   # one icon per tab, keyed by the journal's category ids
     "basics": HAMMER, "machines": COG, "power": FLAME, "ores": ORE, "logistics": CHEST, "automation": GRID,
     "resonance": CRYSTAL, "runes": RUNESTONE, "core": CORE, "quarry": PICK,
 }

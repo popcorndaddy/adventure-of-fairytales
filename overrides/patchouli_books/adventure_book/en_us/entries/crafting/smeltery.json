@@ -11,7 +11,8 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "3. Cast a $(l:crafting/smeltery#smeltery_controller)Smeltery Controller$(/l) from molten copper over seared bricks, then wall it in with seared bricks, a drain and a lava tank.$(br)4. Pour through a $(l:crafting/smeltery#smeltery_seared_faucet)Faucet$(/l) into a $(l:crafting/smeltery#smeltery_seared_faucet)Casting Table$(/l) or basin.$(br2)The $(l:crafting/smeltery#foundry_controller)Foundry$(/l), built from scorched bricks, does the same and gives back byproducts."
+			"text": "3. Cast a $(l:crafting/smeltery#smeltery_controller)Smeltery Controller$(/l) from molten copper over seared bricks, then wall it in with seared bricks, a drain and a lava tank.$(br)4. Pour through a $(l:crafting/smeltery#smeltery_seared_faucet)Faucet$(/l) into a $(l:crafting/smeltery#smeltery_seared_faucet)Casting Table$(/l) or basin.$(br2)The $(l:crafting/smeltery#foundry_controller)Foundry$(/l), built from scorched bricks, does the same and gives back byproducts.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:spotlight",
@@ -46,7 +47,6 @@
 			"name": "Puny Smelting",
 			"item": "tconstruct:puny_smelting",
 			"title": "Further Reading",
-			"text": "Puny Smelting has everything on this, in full. You don't need the book itself to open it here.",
 			"anchor": "puny_smelting"
 		},
 		{
@@ -55,7 +55,6 @@
 			"id": "slimeknights.tconstruct.library.client.book.TinkerBook#MIGHTY_SMELTING",
 			"name": "Mighty Smelting",
 			"item": "tconstruct:mighty_smelting",
-			"text": "Mighty Smelting has everything on this, in full. You don't need the book itself to open it here.",
 			"anchor": "mighty_smelting"
 		},
 		{
@@ -64,7 +63,6 @@
 			"id": "slimeknights.tconstruct.library.client.book.TinkerBook#FANTASTIC_FOUNDRY",
 			"name": "Fantastic Foundry",
 			"item": "tconstruct:fantastic_foundry",
-			"text": "Fantastic Foundry has everything on this, in full. You don't need the book itself to open it here.",
 			"anchor": "fantastic_foundry"
 		}
 	],

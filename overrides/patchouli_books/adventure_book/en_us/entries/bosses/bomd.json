@@ -11,7 +11,8 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l)Void Blossom$(): at the very bottom of the world. Void lilies point the way.$(li)$(l)Obsidilith$(): in a rare structure out on the End islands."
+			"text": "$(li)$(l)Void Blossom$(): at the very bottom of the world. Void lilies point the way.$(li)$(l)Obsidilith$(): in a rare structure out on the End islands.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:spotlight",

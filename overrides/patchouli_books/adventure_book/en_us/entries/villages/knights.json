@@ -18,7 +18,8 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l)Sworn swords$() can be hired for 16 emeralds. Talk to one to hire him.$(li)$(l)Deserters$() attack on sight."
+			"text": "$(li)$(l)Sworn swords$() can be hired for 16 emeralds. Talk to one to hire him.$(li)$(l)Deserters$() attack on sight.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:text",

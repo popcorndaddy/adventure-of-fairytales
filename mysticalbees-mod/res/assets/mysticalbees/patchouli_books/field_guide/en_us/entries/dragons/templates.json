@@ -11,7 +11,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "At a smithing table: the template, a set armour piece of the same dragon and that dragon's dragonsteel ingot. The piece keeps its enchantments and gains the upgrade:$(li)$(bold)15%$() more gauge from every kill.$(li)$(bold)25%$() less damage from that dragon's breath. Four upgraded pieces take none.",
+   "text": "At a smithing table: the template, a set armor piece of the same dragon and that dragon's dragonsteel ingot. The piece keeps its enchantments and gains the upgrade:$(li)$(bold)15%$() more gauge from every kill.$(li)$(bold)25%$() less damage from that dragon's breath. Four upgraded pieces take none.",
    "title": "Upgrading"
   },
   {

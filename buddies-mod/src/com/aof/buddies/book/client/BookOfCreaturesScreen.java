@@ -538,10 +538,7 @@ public class BookOfCreaturesScreen extends Screen {
     /** The whole creature standing in a box, turned to yaw (degrees), fitted to the box. */
     private void whole(GuiGraphics g, LivingEntity e, int x, int y, int w, int h, float yaw) {
         if (e == null) return;
-        float size = Math.max(e.getBbHeight(), e.getBbWidth() * 1.1f);
-        int scale = Math.max(1, (int) (Math.min(w, h) * 0.8f / size));
-        int feet = y + (h + (int) (e.getBbHeight() * scale)) / 2;
-        posed(g, e, x + w / 2, feet, scale, yaw);
+        com.aof.buddies.books.Figure.draw(g, e, x, y, w, h, 1f, yaw);
     }
 
     /** Head and shoulders in a 14x14 frame, for the index. */

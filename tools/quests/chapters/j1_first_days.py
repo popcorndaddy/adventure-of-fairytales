@@ -1,6 +1,6 @@
 """Chapter I: First Days. From the first crafting table to a lit Nether portal: iron and diamonds up the middle,
 and on each side the mods a player reaches at that point (cooking, storage, letters, farming, Storage and Industry,
-Create, Tinkers' Construct, arms and armour, bees, travel and backpacks).
+Create, Tinkers' Construct, arms and armor, bees, travel and backpacks).
 
 Layout: the main path runs straight up from the hub. Each mod's row starts beside the main-path quest where a player
 is ready for it. No quest needs another chapter."""
@@ -19,7 +19,7 @@ ch.section('farm', 'FARMING', 'green')
 ch.section('workshop', 'THE WORKSHOP', 'amber')
 ch.section('forge', 'THE FORGE', 'crimson')
 ch.section('create', 'CREATE', 'steel')
-ch.section('arms', 'ARMS AND ARMOUR', 'crimson')
+ch.section('arms', 'ARMS AND Armor', 'crimson')
 ch.section('steam', 'STEEL AND STEAM', 'amber')
 ch.section('bees', 'BEES', 'gold')
 ch.section('travel', 'TRAVEL', 'sky')
@@ -48,13 +48,13 @@ ch.q('furnace', 'A Furnace', 'minecraft:furnace', at=(0, -5.6), section='main', 
      desc=['A furnace smelts raw ore into ingots and cooks food. Coal or charcoal keeps it burning.'])
 ch.q('iron', 'The Iron Age', 'minecraft:iron_ingot', at=(0, -7.0), section='main', deps=['furnace'], shape='hexagon', size=1.6,
      tasks=[item('minecraft:iron_ingot', 16)], rewards=[crate('rare'), progress(60), xp(100)], subtitle='Milestone',
-     desc=['Iron makes better tools, armour, buckets and nearly every machine in the pack.',
+     desc=['Iron makes better tools, armor, buckets and nearly every machine in the pack.',
            '',
            'With iron in hand, the workshop and the forge on either side are open to you.'])
-ch.q('iron_kit', 'Iron Tools and Armour', 'minecraft:iron_chestplate', at=(0, -9.4), section='main', deps=['iron'],
+ch.q('iron_kit', 'Iron Tools and Armor', 'minecraft:iron_chestplate', at=(0, -9.4), section='main', deps=['iron'],
      tasks=[item('minecraft:iron_pickaxe'), item('minecraft:iron_chestplate'), item('minecraft:shield')],
      rewards=[give('minecraft:torch', 32), xp(50)],
-     desc=['An iron pickaxe mines diamonds, gold, redstone and emeralds. Iron armour and a shield will keep you alive '
+     desc=['An iron pickaxe mines diamonds, gold, redstone and emeralds. Iron armor and a shield will keep you alive '
            'in the deeper caves.'])
 ch.q('diamonds', 'Diamonds', 'minecraft:diamond', at=(0, -11.8), section='main', deps=['iron_kit'],
      tasks=[item('minecraft:diamond', 5)], rewards=[xp(60)],
@@ -201,7 +201,7 @@ ch.row('forge', 'iron', (2.2, -7.0), step=R, entries=[
       'use it.']),
 ])
 
-# ------------------------------------------------------------------ beside Iron Tools and Armour
+# ------------------------------------------------------------------ beside Iron Tools and Armor
 ch.row('create', 'iron_kit', (-2.2, -9.4), step=L, entries=[
     ('alloy', 'Andesite Alloy', 'create:andesite_alloy', [item('create:andesite_alloy', 8)], [give('create:shaft', 8), xp(40)],
      ['Andesite alloy is the base of Create: shafts, cogwheels and most of the early machines are made from it.']),
@@ -232,9 +232,9 @@ ch.row('arms', 'iron_kit', (2.2, -9.4), step=R, entries=[
       'speed. Find the one that suits how you fight.']),
     ('longbow', 'A Longbow', 'spartanweaponry:iron_longbow', [item('spartanweaponry:iron_longbow')], [give('minecraft:arrow', 32), xp(40)],
      ['A longbow takes longer to draw than a bow but hits much harder at range.']),
-    ('knight_armour', 'Knight\'s Armour', 'magistuarmory:armet',
+    ('knight_armour', 'Knight\'s Armor', 'magistuarmory:armet',
      [item('magistuarmory:armet'), item('magistuarmory:chainmail_chestplate')], [xp(60)],
-     ['Epic Knights armour is made at a crafting table from iron and leather. It protects as well as vanilla armour, '
+     ['Epic Knights armor is made at a crafting table from iron and leather. It protects as well as vanilla armor, '
       'and many pieces can be dyed or decorated.']),
     ('heater', 'A Knight\'s Shield', 'magistuarmory:iron_heatershield', [item('magistuarmory:iron_heatershield')], [crate('common'), xp(50)],
      ['Heater shields block like a vanilla shield and hold a banner\'s pattern.']),

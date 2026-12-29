@@ -7,19 +7,12 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "A $(l:bees/crossing#garden_post)Garden Post$(/l) holds one charm. The charm helps every crop within 3 blocks of the post, and never wears out.$(li)A $(l:bees/crossing#honeycomb_wreath)Honeycomb Wreath$(/l) can push crops a growth stage further."
+			"text": "A $(l:bees/crossing#garden_post)Garden Post$(/l) holds three charms, one of each kind. They help every crop within 3 blocks of the post and never wear out.$(li)A $(l:bees/crossing#honeycomb_wreath)Honeycomb Wreath$(/l) can push a visited crop an extra growth stage."
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)A $(l:bees/crossing#honeycomb_wreath)Bloom Bundle$(/l) makes Thriving last longer.$(li)An essence charm can add an essence to each harvest.$(br2)Plant two different crops side by side and keep both Thriving. A bee that visits one and then the other can drop a new seed between them:"
-		},
-		{
-			"type": "patchouli:text",
-			"text": "$(li)$(l:bees/cultivars#honeybloom_seeds)Honeybloom$(/l): Inferium and a flower crop.$(li)$(l:bees/cultivars#honeybloom_seeds)Stormbloom$(/l): Air and Redstone.$(li)$(l:bees/cultivars#honeybloom_seeds)Wardlace$(/l): Iron and Obsidian.$(li)$(l:bees/cultivars#honeybloom_seeds)Crownflower$(/l): Stormbloom and Wardlace."
-		},
-		{
-			"type": "patchouli:text",
-			"text": "Thriving hybrids can drop their own pollen: $(l:bees/crossing#charged_pollen)Charged Pollen$(/l) from Stormbloom, $(l:bees/crossing#charged_pollen)Warding Pollen$(/l) from Wardlace and $(l:bees/crossing#charged_pollen)Sovereign Pollen$(/l) from Crownflower. Hang that pollen on a post near the parent crops and crossing comes five times as often."
+			"text": "$(li)A $(l:bees/crossing#honeycomb_wreath)Bloom Bundle$(/l) makes Thriving last longer.$(li)An essence charm can add an essence to each harvest.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:crafting",
@@ -33,28 +26,17 @@
 			"anchor": "honeycomb_wreath"
 		},
 		{
-			"type": "patchouli:spotlight",
-			"item": "mysticalbees:charged_pollen,mysticalbees:warding_pollen,mysticalbees:sovereign_pollen",
-			"text": "From Thriving Stormbloom, Wardlace and Crownflower.",
-			"link_recipe": true,
-			"anchor": "charged_pollen"
-		},
-		{
 			"type": "patchouli:aof_guide",
 			"kind": "patchouli",
 			"id": "mysticalbees:field_guide",
 			"name": "the Mystical Bees Field Guide",
-			"item": "mysticalbees:field_guide",
-			"title": "Further Reading",
-			"text": "The Mystical Bees Field Guide has everything on this, in full. You don't need the book itself to open it here."
+			"item": "patchouli:guide_book{\"patchouli:book\":\"mysticalbees:field_guide\"}",
+			"title": "Further Reading"
 		}
 	],
 	"extra_recipe_mappings": {
 		"mysticalbees:garden_post": 0,
 		"mysticalbees:honeycomb_wreath": 0,
-		"mysticalbees:bloom_bundle": 0,
-		"mysticalbees:charged_pollen": 0,
-		"mysticalbees:warding_pollen": 0,
-		"mysticalbees:sovereign_pollen": 0
+		"mysticalbees:bloom_bundle": 0
 	}
 }

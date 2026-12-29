@@ -2,2371 +2,1792 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "44_storm_and_pollen"
-	group: "0367FDC07E543102"
-	icon: "mysticalbees:thunderstrike_hammer"
-	id: "1D951C95602F417C"
-	order_index: 9
+	group: "2E914C924B2A415B"
+	icon: "mysticalbees:bloom_comb"
+	id: "633EC488C89810A7"
+	images: [
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 30.0d
+			hover: [ ]
+			image: "aof:textures/quests/glow.png"
+			order: -2
+			rotation: 0.0d
+			width: 27.6d
+			x: -0.7999999999999998d
+			y: -11.0d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 1.480263157894737d
+			hover: [ ]
+			image: "aof:textures/quests/44_storm_and_pollen/banner.png"
+			order: 1
+			rotation: 0.0d
+			width: 9.0d
+			x: 0.0d
+			y: -24.74013157894737d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/44_storm_and_pollen/label_wild.png"
+			order: 1
+			rotation: 0.0d
+			width: 3.0500000000000003d
+			x: -6.0d
+			y: -1.05d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/44_storm_and_pollen/label_nether.png"
+			order: 1
+			rotation: 0.0d
+			width: 5.4d
+			x: 5.1000000000000005d
+			y: -1.05d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/44_storm_and_pollen/label_still.png"
+			order: 1
+			rotation: 0.0d
+			width: 5.4d
+			x: 5.1000000000000005d
+			y: -5.45d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/44_storm_and_pollen/label_pairs.png"
+			order: 1
+			rotation: 0.0d
+			width: 5.750000000000001d
+			x: -4.2d
+			y: -7.45d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/44_storm_and_pollen/label_ancient.png"
+			order: 1
+			rotation: 0.0d
+			width: 5.050000000000001d
+			x: 4.2d
+			y: -7.45d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/44_storm_and_pollen/label_wax.png"
+			order: 1
+			rotation: 0.0d
+			width: 2.5500000000000003d
+			x: -3.3d
+			y: -5.45d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/44_storm_and_pollen/label_storm.png"
+			order: 1
+			rotation: 0.0d
+			width: 3.95d
+			x: -5.3d
+			y: -16.45d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/44_storm_and_pollen/label_ember.png"
+			order: 1
+			rotation: 0.0d
+			width: 3.95d
+			x: 5.3d
+			y: -16.45d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/44_storm_and_pollen/label_frost.png"
+			order: 1
+			rotation: 0.0d
+			width: 3.95d
+			x: -5.3d
+			y: -18.650000000000002d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/44_storm_and_pollen/label_verdant.png"
+			order: 1
+			rotation: 0.0d
+			width: 4.65d
+			x: 5.3d
+			y: -18.650000000000002d
+		}
+		{
+			alpha: 255
+			click: ""
+			color: 16777215
+			corner: false
+			dependency: ""
+			dev: false
+			height: 0.55d
+			hover: [ ]
+			image: "aof:textures/quests/44_storm_and_pollen/label_soul.png"
+			order: 1
+			rotation: 0.0d
+			width: 3.6d
+			x: -5.3d
+			y: -14.25d
+		}
+	]
+	order_index: 5
 	quest_links: [ ]
 	quests: [
 		{
-			description: ["Plain bees that pollinate Inferium crops sometimes leave Bloom Pollen at harvest. Keep a hive within 6 blocks of the crops."]
-			icon: "mysticalbees:bloom_pollen"
-			id: "52D017E07FC10D0F"
+			description: ["Bees that visit a crop twice make it Thriving for 10 minutes. A Thriving crop grows faster, and Mystical Agriculture crops can drop extra essence. A bee that matches the crop does it in one visit.", "", "Look for the purple shimmer, or look at a crop with Jade."]
+			icon: "productivebees:honey_treat"
+			id: "2865EDB9DE7E5C3C"
+			rewards: [
+				{
+					count: 4
+					id: "6E5D6DA66F09F298"
+					item: "productivebees:bee_cage"
+					type: "item"
+				}
+				{
+					id: "257232836DADC49B"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "aof_gold_gear"
+			size: 2.0d
+			subtitle: "Storm and Pollen"
+			tasks: [
+				{
+					id: "3B1E641F39EA7343"
+					type: "checkmark"
+				}
+			]
+			title: "Bees and Crops"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2865EDB9DE7E5C3C"]
+			description: ["Meadow Nests hang under oak and birch leaves in plains, meadows and flower forests. Catch the bees with a Bee Cage and let them out near a hive with flowers close by."]
+			icon: "mysticalbees:meadow_comb"
+			id: "606EE3DA1BD85AFE"
 			rewards: [
 				{
 					count: 8
-					id: "69061BFD7105DA2C"
+					id: "747EE2C60DE03C61"
 					item: "productivebees:honey_treat"
 					type: "item"
 				}
 				{
-					id: "6888018A460EAF5D"
+					id: "404A4928DB59FF24"
 					type: "xp"
 					xp: 80
 				}
 			]
-			tasks: [{
-				consume_items: false
-				count: 4L
-				id: "2E7693D8605B771E"
-				item: "mysticalbees:bloom_pollen"
-				type: "item"
-			}]
-			title: "Bloom Pollen"
-			x: 0.0d
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "5EF5ACBE600D3649"
+					item: "mysticalbees:meadow_comb"
+					type: "item"
+				}
+			]
+			title: "Meadow Bees"
+			x: -2.4d
 			y: 0.0d
-			shape: "circle"
 		}
 		{
-			dependencies: ["52D017E07FC10D0F"]
-			description: ["Plant Inferium next to a flower crop and keep both Thriving: a bee that visits one, then the other, can drop a Honeybloom seed. You can also infuse Inferium seeds with Bloom Pollen, honeycomb and Prudentium."]
-			icon: "mysticalagriculture:honeybloom_seeds"
-			id: "3A590BFCA56AD954"
+			dependencies: ["2865EDB9DE7E5C3C"]
+			description: ["Bloom Nests sit on the grass in flower forests."]
+			icon: "mysticalbees:bloom_comb"
+			id: "7C3C33BDB406710B"
+			rewards: [
+				{
+					id: "5A06E23569E05C10"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "2CC2245A435B2B29"
+					item: "mysticalbees:bloom_comb"
+					type: "item"
+				}
+			]
+			title: "Bloom Bees"
+			x: -4.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2865EDB9DE7E5C3C"]
+			description: ["Glow Nests hang from the ceilings of lush caves."]
+			icon: "mysticalbees:glow_comb"
+			id: "27F5B3CA3868A7D4"
+			rewards: [
+				{
+					id: "7429100F0DBE057C"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "716758A5ECA25CED"
+					item: "mysticalbees:glow_comb"
+					type: "item"
+				}
+			]
+			title: "Glow Bees"
+			x: -6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2865EDB9DE7E5C3C"]
+			description: ["Rime Nests sit on snow and ice in snowy slopes, ice spikes and frozen peaks."]
+			icon: "mysticalbees:rime_comb"
+			id: "448DE7793F25E870"
+			rewards: [
+				{
+					id: "6F2C9B22E44C36E3"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "242ABD4DEB9FBDF1"
+					item: "mysticalbees:rime_comb"
+					type: "item"
+				}
+			]
+			title: "Rime Bees"
+			x: -7.800000000000001d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2865EDB9DE7E5C3C"]
+			description: ["Gale Nests sit on bare stone in windswept hills and stony peaks."]
+			icon: "mysticalbees:gale_comb"
+			id: "1E3BFB332008E2B1"
+			rewards: [
+				{
+					id: "144F7FE85DD899E2"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "5D75B0ECD442C474"
+					item: "mysticalbees:gale_comb"
+					type: "item"
+				}
+			]
+			title: "Gale Bees"
+			x: -9.6d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2865EDB9DE7E5C3C"]
+			description: ["Cinder Nests sit on netherrack and basalt in nether wastes and basalt deltas."]
+			icon: "mysticalbees:cinder_comb"
+			id: "2110F9707C5BF457"
+			rewards: [
+				{
+					id: "1D830D1214FAC24B"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "587E22F80214F284"
+					item: "mysticalbees:cinder_comb"
+					type: "item"
+				}
+			]
+			title: "Cinder Bees"
+			x: 2.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2865EDB9DE7E5C3C"]
+			description: ["Grave Nests sit on soul soil in soul sand valleys."]
+			icon: "mysticalbees:grave_comb"
+			id: "21F7DF5C1AA6441F"
+			rewards: [
+				{
+					id: "3B1B4A8CD48D3A87"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "748EDA6DF29163EE"
+					item: "mysticalbees:grave_comb"
+					type: "item"
+				}
+			]
+			title: "Grave Bees"
+			x: 4.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2865EDB9DE7E5C3C"]
+			description: ["Moon Nests are geodes high on mountain peaks and slopes, from Y 120 up. Their bees only come out at night."]
+			icon: "mysticalbees:moon_comb"
+			id: "4BC0E512D74DB5C8"
+			rewards: [
+				{
+					id: "3A237EFC7D7AE8F2"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "223DF5F36C29221A"
+					item: "mysticalbees:moon_comb"
+					type: "item"
+				}
+			]
+			title: "Moon Bees"
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2865EDB9DE7E5C3C"]
+			description: ["Echo Nests sit on sculk in the deep dark."]
+			icon: "mysticalbees:echo_comb"
+			id: "3A3157C3C98F3CEF"
+			rewards: [
+				{
+					id: "593B1D41B03B8EA5"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "2D95AFB5C9A4602D"
+					item: "mysticalbees:echo_comb"
+					type: "item"
+				}
+			]
+			title: "Echo Bees"
+			x: 7.800000000000001d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2865EDB9DE7E5C3C"]
+			description: ["Harvest crops that your bees have pollinated and some will drop Bloom Pollen. Keep a hive within 6 blocks of the crops."]
+			icon: "mysticalbees:bloom_pollen"
+			id: "220B15ED87C6DAF2"
 			rewards: [
 				{
 					count: 32
-					id: "3C5DFC3418C9EA89"
+					id: "59AA28BD22AA8256"
 					item: "mysticalagriculture:inferium_essence"
 					type: "item"
 				}
 				{
-					id: "5998E9AD40144EAE"
+					id: "5543C7AB359AB688"
 					type: "xp"
-					xp: 100
+					xp: 80
 				}
 			]
-			tasks: [{
-				consume_items: false
-				id: "288D4BDDDEC50579"
-				item: "mysticalagriculture:honeybloom_seeds"
-				type: "item"
-			}]
-			title: "Honeybloom"
-			x: 2.0d
-			y: 0.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["3A590BFCA56AD954"]
-			description: ["Breed an Inferium Bee with a Mason Bee and give it a Honeybloom Flower. Its combs spin into Nursery Wax."]
-			icon: "mysticalbees:nursery_wax"
-			id: "1E70FFD4E0C1BE73"
-			rewards: [
+			shape: "aof_gold_circle"
+			tasks: [
 				{
-					count: 4
-					id: "37607C5E47CC16C8"
-					item: "minecraft:honeycomb_block"
+					consume_items: false
+					count: 4L
+					id: "2B94A8509111DBC9"
+					item: "mysticalbees:bloom_pollen"
 					type: "item"
 				}
-				{
-					id: "44E21021383C3C4A"
-					type: "xp"
-					xp: 120
-				}
 			]
-			tasks: [{
-				consume_items: false
-				count: 4L
-				id: "3A10FDACB6B7F607"
-				item: "mysticalbees:nursery_wax"
-				type: "item"
-			}]
-			title: "The Honeybloom Bee"
-			x: 4.0d
-			y: 0.0d
-			shape: "circle"
+			title: "Bloom Pollen"
+			x: 0.0d
+			y: -2.4d
 		}
 		{
-			dependencies: ["1E70FFD4E0C1BE73"]
-			description: ["Craft a Garden Post and hang a charm on it, such as a Honeycomb Wreath. The charm helps every crop within 3 blocks of the post and never wears out."]
+			dependencies: ["220B15ED87C6DAF2"]
+			description: ["A Garden Post holds charms, such as a Honeycomb Wreath, that help every crop within 3 blocks. Charms on a post never wear out."]
 			icon: "mysticalbees:garden_post"
-			id: "4F42227D70933B5E"
+			id: "56391DE68147A065"
 			rewards: [
 				{
 					count: 4
-					id: "60F3E7C8E40712B5"
+					id: "1D4E493E8F874CB6"
 					item: "minecraft:copper_block"
 					type: "item"
 				}
 				{
-					id: "36BA931FE97EA8C9"
+					id: "4F762EB6B0BBA997"
 					type: "xp"
-					xp: 120
+					xp: 100
 				}
 			]
-			tasks: [{
-				consume_items: false
-				id: "1CAB1CD30CF3A857"
-				item: "mysticalbees:garden_post"
-				type: "item"
-			}]
-			title: "Hang a Charm"
-			x: 6.0d
-			y: 0.0d
-			shape: "circle"
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "134948CA72775965"
+					item: "mysticalbees:garden_post"
+					type: "item"
+				}
+			]
+			title: "The Garden Post"
+			x: 0.0d
+			y: -4.4d
 		}
 		{
-			dependencies: ["4F42227D70933B5E"]
-			description: ["Plant Air and Redstone crops side by side and let bees make both Thriving. A bee that visits one, then the other, can drop a Stormbloom seed between them."]
-			icon: "mysticalagriculture:stormbloom_seeds"
-			id: "3A954F8F4B5E9034"
+			dependencies: ["56391DE68147A065"]
+			description: ["Honeybloom is the first hybrid crop. Its seeds are made on the Infusion Altar: a Prosperity Seed Base in the middle, Prudentium Essence, Inferium Essence and Bloom Pollen around it.", "", "JEI shows the exact recipe for every hybrid."]
+			icon: "mysticalagriculture:honeybloom_seeds"
+			id: "129F56967862D129"
 			rewards: [
 				{
-					count: 4
-					id: "20DE065BD580DE45"
-					item: "minecraft:redstone_block"
+					id: "277E1B9091159F8F"
+					item: "aof_buddies:rare_reward_crate"
 					type: "item"
 				}
 				{
-					id: "6E80C6AB87F93487"
+					id: "52AA4BA7792D08B8"
 					type: "xp"
 					xp: 150
 				}
 			]
-			tasks: [{
-				consume_items: false
-				id: "7C5001E8196A68A4"
-				item: "mysticalagriculture:stormbloom_seeds"
-				type: "item"
-			}]
-			title: "Stormbloom"
-			x: 8.0d
-			y: 0.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["3A954F8F4B5E9034"]
-			description: ["Thriving Stormbloom crops can drop Charged Pollen at harvest. Hang it on a Garden Post near Air and Redstone to cross more Stormbloom."]
-			icon: "mysticalbees:charged_pollen"
-			id: "7EB8FC1F3B5C2844"
-			rewards: [
-				{
-					count: 8
-					id: "473985764EA1996C"
-					item: "mysticalagriculture:fertilized_essence"
-					type: "item"
-				}
-				{
-					id: "37DC700DA1B06C7A"
-					type: "xp"
-					xp: 180
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 2L
-				id: "5B603CA4139D1032"
-				item: "mysticalbees:charged_pollen"
-				type: "item"
-			}]
-			title: "Charged Pollen"
-			x: 10.0d
-			y: 0.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["7EB8FC1F3B5C2844"]
-			description: ["Breed an Iron Bee with a Redstone Bee and give it a Stormbloom Flower. Its combs spin into Storm Resin."]
-			icon: "mysticalbees:storm_resin"
-			id: "189583EA665D5A95"
-			rewards: [
-				{
-					count: 2
-					id: "4514703DFC868DED"
-					item: "minecraft:lightning_rod"
-					type: "item"
-				}
-				{
-					id: "17398BD65AEBCE27"
-					type: "xp"
-					xp: 200
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 4L
-				id: "332B126ED67F782D"
-				item: "mysticalbees:storm_resin"
-				type: "item"
-			}]
-			title: "The Storm Bee"
-			x: 12.0d
-			y: 0.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["189583EA665D5A95"]
-			description: ["Plant Iron and Obsidian crops side by side and keep both Thriving. A bee that visits one, then the other, can drop a Wardlace seed between them."]
-			icon: "mysticalagriculture:wardlace_seeds"
-			id: "62B85758EA91C588"
-			rewards: [
-				{
-					count: 4
-					id: "2592EBA167A56956"
-					item: "minecraft:amethyst_block"
-					type: "item"
-				}
-				{
-					id: "74C65C9908416851"
-					type: "xp"
-					xp: 250
-				}
-			]
-			tasks: [{
-				consume_items: false
-				id: "7B646130DEDCDC21"
-				item: "mysticalagriculture:wardlace_seeds"
-				type: "item"
-			}]
-			title: "Wardlace"
-			x: 14.0d
-			y: 0.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["62B85758EA91C588"]
-			description: ["Thriving Wardlace crops can drop Warding Pollen at harvest. Hang it on a Garden Post near Iron and Obsidian to cross more Wardlace."]
-			icon: "mysticalbees:warding_pollen"
-			id: "55577499CFEAB44A"
-			rewards: [
-				{
-					count: 16
-					id: "42C02245D1E6E61B"
-					item: "mysticalagriculture:prudentium_essence"
-					type: "item"
-				}
-				{
-					id: "70738B62027C10F3"
-					type: "xp"
-					xp: 300
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 2L
-				id: "3DEE768D98F85B04"
-				item: "mysticalbees:warding_pollen"
-				type: "item"
-			}]
-			title: "Warding Pollen"
-			x: 16.0d
-			y: 0.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["55577499CFEAB44A"]
-			description: ["Breed an Amethyst Bee with an Obsidian Bee and give it a Wardlace Flower. Its combs spin into Ward Resin."]
-			icon: "mysticalbees:ward_resin"
-			id: "58B05151658AC61D"
-			rewards: [
-				{
-					count: 4
-					id: "52A77AC7BAA1DB27"
-					item: "minecraft:crying_obsidian"
-					type: "item"
-				}
-				{
-					id: "6FC7843ED9AF2E91"
-					type: "xp"
-					xp: 300
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 4L
-				id: "49D258048DB6D83C"
-				item: "mysticalbees:ward_resin"
-				type: "item"
-			}]
-			title: "The Ward Bee"
-			x: 18.0d
-			y: 0.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["58B05151658AC61D"]
-			description: ["Plant Stormbloom and Wardlace side by side and keep both Thriving. A bee that visits one, then the other, can drop a Crownflower seed between them."]
-			icon: "mysticalagriculture:crownflower_seeds"
-			id: "72C503CB28B229AA"
-			rewards: [
-				{
-					count: 2
-					id: "43DC049E1C08ED12"
-					item: "minecraft:gold_block"
-					type: "item"
-				}
-				{
-					id: "6A364F9BFEDD4A7E"
-					type: "xp"
-					xp: 400
-				}
-			]
-			tasks: [{
-				consume_items: false
-				id: "4C321DCAAEF9E3BB"
-				item: "mysticalagriculture:crownflower_seeds"
-				type: "item"
-			}]
-			title: "Crownflower"
-			x: 20.0d
-			y: 0.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["72C503CB28B229AA"]
-			description: ["Thriving Crownflower crops can drop Sovereign Pollen at harvest. It goes into Crownflower Seeds and helps cross more Crownflower."]
-			icon: "mysticalbees:sovereign_pollen"
-			id: "2F3D57A91383156B"
-			rewards: [
-				{
-					count: 16
-					id: "19DBD78E7902824F"
-					item: "mysticalagriculture:tertium_essence"
-					type: "item"
-				}
-				{
-					id: "5F72EBC5B96A8B2E"
-					type: "xp"
-					xp: 500
-				}
-			]
-			tasks: [{
-				consume_items: false
-				id: "5E1224FABB99D6A5"
-				item: "mysticalbees:sovereign_pollen"
-				type: "item"
-			}]
-			title: "Sovereign Pollen"
-			x: 22.0d
-			y: 0.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["2F3D57A91383156B"]
-			description: ["Breed a Storm Bee with a Ward Bee and give it a Crownflower Flower. Its combs spin into Royal Resin."]
-			icon: "mysticalbees:royal_resin"
-			id: "6E8D49D4BC0C156E"
-			rewards: [
-				{
-					count: 4
-					id: "3BED2A0294D8FAF5"
-					item: "minecraft:diamond"
-					type: "item"
-				}
-				{
-					id: "3B5155CD5D898020"
-					type: "xp"
-					xp: 500
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 2L
-				id: "65BEA3CE36A4413F"
-				item: "mysticalbees:royal_resin"
-				type: "item"
-			}]
-			title: "The Crown Bee"
-			x: 24.0d
-			y: 0.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["6E8D49D4BC0C156E"]
-			description: ["Storm Essence comes from Thunder Bees' combs, Charged Pollen from Thriving Stormbloom crops. With Stormbloom Essence and Insanium Ingots they make the Stormforged Ingot."]
-			icon: "mysticalbees:charged_pollen"
-			id: "41365A1667B4E8BB"
-			rewards: [
-				{
-					count: 8
-					id: "7628A6827ADC35D2"
-					item: "mysticalagriculture:imperium_essence"
-					type: "item"
-				}
-				{
-					id: "4E5F47E813A6D356"
-					type: "xp"
-					xp: 600
-				}
-			]
-			tasks: [
-				{
-					consume_items: false
-					count: 2L
-					id: "69EBB85DF49B4884"
-					item: "mysticalbees:storm_essence"
-					type: "item"
-				}
-				{
-					consume_items: false
-					count: 2L
-					id: "275EED1A9EC30201"
-					item: "mysticalbees:charged_pollen"
-					type: "item"
-				}
-			]
-			title: "Storm Ingredients"
-			x: 26.0d
-			y: 0.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["41365A1667B4E8BB"]
-			description: ["Press Royal Resin into a Royal Seal, then bind two seals into a Crown Sigil, the middle of the Hive Altar core."]
-			icon: "mysticalbees:crown_sigil"
-			id: "1936FED2C9AF2964"
-			rewards: [
-				{
-					count: 2
-					id: "493E1D386930B6E3"
-					item: "minecraft:emerald_block"
-					type: "item"
-				}
-				{
-					id: "3A0BE18E6321F91E"
-					type: "xp"
-					xp: 700
-				}
-			]
-			tasks: [
-				{
-					consume_items: false
-					id: "47E102CFF621A857"
-					item: "mysticalbees:royal_seal"
-					type: "item"
-				}
-				{
-					consume_items: false
-					id: "5D0CD935ED957B43"
-					item: "mysticalbees:crown_sigil"
-					type: "item"
-				}
-			]
-			title: "Seal and Sigil"
-			x: 28.0d
-			y: 0.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["1936FED2C9AF2964"]
-			description: ["A Netherite Ingot on the Infusion Altar, ringed by 2 Insanium Ingots, 2 Storm Essence, 2 Stormbloom Essence and 2 Charged Pollen. A full set of armor takes 24."]
-			icon: "mysticalbees:stormforged_ingot"
-			id: "5DBE5D3BBB77BAB7"
-			rewards: [
-				{
-					count: 2
-					id: "3233FA7EEDABEDE1"
-					item: "minecraft:netherite_scrap"
-					type: "item"
-				}
-				{
-					id: "76D336A1C5F03A7C"
-					type: "xp"
-					xp: 800
-				}
-			]
-			tasks: [{
-				consume_items: false
-				id: "5C3E87D862A551D6"
-				item: "mysticalbees:stormforged_ingot"
-				type: "item"
-			}]
-			title: "The Stormforged Ingot"
-			x: 30.0d
-			y: 0.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["5DBE5D3BBB77BAB7"]
-			description: ["An arrow and a Storm Charge make one. Fired from any bow, their lightning jumps to 2 more hostile mobs."]
-			icon: "mysticalbees:stormcharged_arrow"
-			id: "79633BE675F7E47F"
-			rewards: [
-				{
-					count: 16
-					id: "72A1167EEECE6A47"
-					item: "minecraft:spectral_arrow"
-					type: "item"
-				}
-				{
-					id: "147ACC3103374DF4"
-					type: "xp"
-					xp: 800
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 16L
-				id: "3C3EFEAD73F19E57"
-				item: "mysticalbees:stormcharged_arrow"
-				type: "item"
-			}]
-			title: "Stormcharged Arrows"
-			x: 32.0d
-			y: 0.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["79633BE675F7E47F"]
-			description: ["Eight Stormforged Ingots make the chestplate, crafted like any chestplate. Hits, blocks and rain fill your Charge; wear the full set to Storm Dash through the air and shrug off lightning."]
-			icon: "mysticalbees:stormforged_chestplate"
-			id: "5626B4905956D8E4"
-			rewards: [
-				{
-					count: 2
-					id: "695D6DFFC0D627CD"
-					item: "mysticalbees:stormforged_ingot"
-					type: "item"
-				}
-				{
-					id: "7B72D6ABD3BBECAB"
-					type: "xp"
-					xp: 1500
-				}
-			]
-			tasks: [{
-				consume_items: false
-				id: "7BA1C9DCAFCA8AA8"
-				item: "mysticalbees:stormforged_chestplate"
-				type: "item"
-			}]
-			title: "Stormforged"
-			x: 34.0d
-			y: 0.0d
-			shape: "diamond"
+			shape: "aof_gold_hexagon"
 			size: 1.5d
-		}
-		{
-			dependencies: ["52D017E07FC10D0F"]
-			description: ["Bees that visit a crop twice make it Thriving for 10 minutes: it grows faster, and a Mystical Agriculture crop can drop extra essence. The bee that matches the crop does it in one visit. Look for the small purple shimmer, or check a crop with Jade. Tick this once you've seen one."]
-			icon: "minecraft:wheat"
-			id: "6B2E5DEEA9A94C78"
-			rewards: [
+			subtitle: "Milestone"
+			tasks: [
 				{
-					count: 4
-					id: "2AFEAF2478C813CC"
-					item: "productivebees:honey_treat"
+					consume_items: false
+					id: "1B723A1B0F0ABFD8"
+					item: "mysticalagriculture:honeybloom_seeds"
 					type: "item"
 				}
-				{
-					id: "5C8D69304AEE0F03"
-					type: "xp"
-					xp: 60
-				}
 			]
-			tasks: [{
-				id: "2D747A963C1E455A"
-				type: "checkmark"
-			}]
-			title: "A Thriving Crop"
-			x: 1.0d
-			y: 1.5d
-			shape: "circle"
-		}
-		{
-			dependencies: ["6B2E5DEEA9A94C78"]
-			description: ["Plant two different crops side by side and keep both Thriving. A bee that visits one and then the other can drop a new seed between them. The Adventure Book and JEI list every pair that works. Tick this once a hybrid seed has dropped."]
-			icon: "mysticalbees:garden_post"
-			id: "7C9E59C5CD0B169A"
-			rewards: [
-				{
-					count: 8
-					id: "571419360B31161B"
-					item: "productivebees:honey_treat"
-					type: "item"
-				}
-				{
-					id: "56481FE53E11D53B"
-					type: "xp"
-					xp: 120
-				}
-			]
-			tasks: [{
-				id: "3EE7FBA43366F087"
-				type: "checkmark"
-			}]
-			title: "Your First Hybrid"
-			x: 3.0d
-			y: 1.5d
-			shape: "circle"
-		}
-		{
-			description: ["Meadow Nests hang under oak and birch leaves in plains, sunflower plains, meadows and flower forests. Look at one up close to finish this quest."]
-			icon: "mysticalbees:meadow_nest"
-			id: "2745072ECEF2D90A"
-			rewards: [
-				{
-					count: 2
-					id: "212DDE443AB42D8C"
-					item: "productivebees:bee_cage"
-					type: "item"
-				}
-				{
-					id: "52E3019B0DD900CE"
-					type: "xp"
-					xp: 60
-				}
-			]
-			tasks: [{
-				id: "65EFD4C0C4BD42C2"
-				observe_type: 0
-				timer: 0L
-				title: "Find a Meadow Nest"
-				to_observe: "mysticalbees:meadow_nest"
-				type: "observation"
-			}]
-			title: "Find a Meadow Nest"
+			title: "Honeybloom"
 			x: 0.0d
-			y: -1.5d
-			shape: "circle"
+			y: -6.4d
 		}
 		{
-			dependencies: ["2745072ECEF2D90A"]
-			description: ["Catch the bees from a Meadow Nest with a Bee Cage and let them out near a hive with flowers close by. They fill the hive with Meadow Combs and look after the crops around it."]
-			icon: "mysticalbees:meadow_comb"
-			id: "3ACBAF98E1B39455"
-			rewards: [
-				{
-					count: 8
-					id: "232DC1D8FE58C5B6"
-					item: "productivebees:honey_treat"
-					type: "item"
-				}
-				{
-					id: "11D7F451083E312D"
-					type: "xp"
-					xp: 80
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 4L
-				id: "7B74CF49858B3FEC"
-				item: "mysticalbees:meadow_comb"
-				type: "item"
-			}]
-			title: "House Meadow Bees"
-			x: 2.0d
-			y: -1.5d
-			shape: "circle"
-		}
-		{
-			description: ["Bloom Nests sit on the grass in flower forests. Look at one up close to finish this quest."]
-			icon: "mysticalbees:bloom_nest"
-			id: "36B8317783C067FF"
-			rewards: [
-				{
-					count: 2
-					id: "343D68F5D0EB5AD3"
-					item: "productivebees:bee_cage"
-					type: "item"
-				}
-				{
-					id: "609AEBAA2C8ABA47"
-					type: "xp"
-					xp: 60
-				}
-			]
-			tasks: [{
-				id: "1A6E1CDDE764ED75"
-				observe_type: 0
-				timer: 0L
-				title: "Find a Bloom Nest"
-				to_observe: "mysticalbees:bloom_nest"
-				type: "observation"
-			}]
-			title: "Find a Bloom Nest"
-			x: 0.0d
-			y: -3.0d
-			shape: "circle"
-		}
-		{
-			description: ["Glow Nests hang from the ceilings of lush caves and give off a soft light. Look at one up close to finish this quest."]
-			icon: "mysticalbees:glow_nest"
-			id: "545B573F6A69988B"
-			rewards: [
-				{
-					count: 2
-					id: "222FEA0B127DCB6A"
-					item: "productivebees:bee_cage"
-					type: "item"
-				}
-				{
-					id: "3520E9A66436ADE1"
-					type: "xp"
-					xp: 60
-				}
-			]
-			tasks: [{
-				id: "6B3CDC11809FAFB9"
-				observe_type: 0
-				timer: 0L
-				title: "Find a Glow Nest"
-				to_observe: "mysticalbees:glow_nest"
-				type: "observation"
-			}]
-			title: "Find a Glow Nest"
-			x: 1.5d
-			y: -3.0d
-			shape: "circle"
-		}
-		{
-			description: ["Rime Nests sit on snow and ice in snowy slopes, ice spikes and frozen peaks. Look at one up close to finish this quest."]
-			icon: "mysticalbees:rime_nest"
-			id: "2D99E514B0B03912"
-			rewards: [
-				{
-					count: 2
-					id: "578BCDEE6B32F5B1"
-					item: "productivebees:bee_cage"
-					type: "item"
-				}
-				{
-					id: "1BB959B47F3C56D5"
-					type: "xp"
-					xp: 60
-				}
-			]
-			tasks: [{
-				id: "6CFF5F39D2C06FC5"
-				observe_type: 0
-				timer: 0L
-				title: "Find a Rime Nest"
-				to_observe: "mysticalbees:rime_nest"
-				type: "observation"
-			}]
-			title: "Find a Rime Nest"
-			x: 3.0d
-			y: -3.0d
-			shape: "circle"
-		}
-		{
-			description: ["Gale Nests sit on bare stone in windswept hills and stony peaks. Look at one up close to finish this quest."]
-			icon: "mysticalbees:gale_nest"
-			id: "5A30F0AD895CA43A"
-			rewards: [
-				{
-					count: 2
-					id: "543D509E219778A8"
-					item: "productivebees:bee_cage"
-					type: "item"
-				}
-				{
-					id: "7930970C49713174"
-					type: "xp"
-					xp: 60
-				}
-			]
-			tasks: [{
-				id: "5A8244A26DF9E645"
-				observe_type: 0
-				timer: 0L
-				title: "Find a Gale Nest"
-				to_observe: "mysticalbees:gale_nest"
-				type: "observation"
-			}]
-			title: "Find a Gale Nest"
-			x: 4.5d
-			y: -3.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["5A30F0AD895CA43A"]
-			description: ["Let lightning strike near a hive or nest of Gale Bees and one of them may become a Thunder Bee. In a thunderstorm its hive strikes hostile mobs that come close. Collect a Thunder Comb."]
-			icon: "mysticalbees:thunder_comb"
-			id: "69937F8B954CDFC3"
-			rewards: [
-				{
-					count: 8
-					id: "54D19BBBD3732242"
-					item: "productivebees:honey_treat"
-					type: "item"
-				}
-				{
-					id: "2369408B4CE944BA"
-					type: "xp"
-					xp: 120
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "5369A1A834E4EDC2"
-				item: "mysticalbees:thunder_comb"
-				type: "item"
-			}]
-			title: "Caught by Lightning"
-			x: 4.5d
-			y: -4.5d
-			shape: "circle"
-		}
-		{
-			description: ["Cinder Nests sit on netherrack and basalt in nether wastes and basalt deltas. Look at one up close to finish this quest."]
-			icon: "mysticalbees:cinder_nest"
-			id: "3AFD25D56FD6E22D"
-			rewards: [
-				{
-					count: 2
-					id: "4CEF46A2AA3B4BF7"
-					item: "productivebees:bee_cage"
-					type: "item"
-				}
-				{
-					id: "506216413566EF43"
-					type: "xp"
-					xp: 80
-				}
-			]
-			tasks: [{
-				id: "43F96F97F8C7B70D"
-				observe_type: 0
-				timer: 0L
-				title: "Find a Cinder Nest"
-				to_observe: "mysticalbees:cinder_nest"
-				type: "observation"
-			}]
-			title: "Find a Cinder Nest"
-			x: 6.0d
-			y: -3.0d
-			shape: "circle"
-		}
-		{
-			description: ["Grave Nests sit on soul soil in soul sand valleys. Look at one up close to finish this quest."]
-			icon: "mysticalbees:grave_nest"
-			id: "1B322F199ECFAC7E"
-			rewards: [
-				{
-					count: 2
-					id: "62E0BA544C902D84"
-					item: "productivebees:bee_cage"
-					type: "item"
-				}
-				{
-					id: "7BBC834DA099F8D7"
-					type: "xp"
-					xp: 80
-				}
-			]
-			tasks: [{
-				id: "386522444076B54F"
-				observe_type: 0
-				timer: 0L
-				title: "Find a Grave Nest"
-				to_observe: "mysticalbees:grave_nest"
-				type: "observation"
-			}]
-			title: "Find a Grave Nest"
-			x: 7.5d
-			y: -3.0d
-			shape: "circle"
-		}
-		{
-			description: ["Echo Nests sit on sculk in the deep dark. Look at one up close to finish this quest."]
-			icon: "mysticalbees:echo_nest"
-			id: "51D6802289844A0C"
-			rewards: [
-				{
-					count: 2
-					id: "53C5577365DDDA8D"
-					item: "productivebees:bee_cage"
-					type: "item"
-				}
-				{
-					id: "7C55FEDB5117055F"
-					type: "xp"
-					xp: 80
-				}
-			]
-			tasks: [{
-				id: "3A8E88A6EAFEA101"
-				observe_type: 0
-				timer: 0L
-				title: "Find an Echo Nest"
-				to_observe: "mysticalbees:echo_nest"
-				type: "observation"
-			}]
-			title: "Find an Echo Nest"
-			x: 9.0d
-			y: -3.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["3AFD25D56FD6E22D"]
-			description: ["Keep Cinder Bees in a hive with lava within 4 blocks. Each time one comes out it may become an Ember Bee, and by its tenth trip it always does. Collect an Ember Comb."]
-			icon: "mysticalbees:ember_comb"
-			id: "6F8A22D865E2D670"
-			rewards: [
-				{
-					count: 8
-					id: "201BB6EDEC346CB6"
-					item: "productivebees:honey_treat"
-					type: "item"
-				}
-				{
-					id: "567617A35EA0F811"
-					type: "xp"
-					xp: 120
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "4AB87712AF735FF4"
-				item: "mysticalbees:ember_comb"
-				type: "item"
-			}]
-			title: "Born of Lava"
-			x: 6.0d
-			y: -4.5d
-			shape: "circle"
-		}
-		{
-			description: ["Moon Nests are geodes high on mountain peaks and slopes, from y 120 up. Their bees only come out at night. Look at one up close to finish this quest."]
-			icon: "mysticalbees:moon_nest"
-			id: "21A3F8FE8FFEEC8B"
-			rewards: [
-				{
-					count: 2
-					id: "3FA9BE3A131B5242"
-					item: "productivebees:bee_cage"
-					type: "item"
-				}
-				{
-					id: "2160AAEE3F140943"
-					type: "xp"
-					xp: 80
-				}
-			]
-			tasks: [{
-				id: "2D0413ED8A31DAB6"
-				observe_type: 0
-				timer: 0L
-				title: "Find a Moon Nest"
-				to_observe: "mysticalbees:moon_nest"
-				type: "observation"
-			}]
-			title: "Find a Moon Nest"
-			x: 10.5d
-			y: -3.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["2D99E514B0B03912"]
-			description: ["Keep Rime Bees in a hive in the Twilight Forest's snowy forest or glacier, or in Aquamirae's Ice Maze. One may come back as a Frost Bee, whose hive slows hostile mobs. Collect a Frost Comb."]
-			icon: "mysticalbees:frost_comb"
-			id: "6BECE340DD7B1F76"
-			rewards: [
-				{
-					count: 8
-					id: "4DD75F671C980041"
-					item: "productivebees:honey_treat"
-					type: "item"
-				}
-				{
-					id: "3819CCB5C7C33F24"
-					type: "xp"
-					xp: 150
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "368E9CD0FF22634D"
-				item: "mysticalbees:frost_comb"
-				type: "item"
-			}]
-			title: "Something Colder"
-			x: 3.0d
-			y: -4.5d
-			shape: "circle"
-		}
-		{
-			dependencies: ["3AFD25D56FD6E22D"]
-			description: ["Put a water cauldron on a lit campfire within 5 blocks of a hot hive and a cold hive. Their feud ends, and their bees bring home Mist Pollen. Load it into a Mister to keep crops Thriving."]
-			icon: "mysticalbees:mist_pollen"
-			id: "1060D78009F2B77F"
-			rewards: [
-				{
-					count: 16
-					id: "70062EA877CA74D3"
-					item: "mysticalagriculture:prudentium_essence"
-					type: "item"
-				}
-				{
-					id: "6767EFBA846936F0"
-					type: "xp"
-					xp: 200
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 4L
-				id: "68407ADD4C1D9EF7"
-				item: "mysticalbees:mist_pollen"
-				type: "item"
-			}]
-			title: "A Steam Garden"
-			x: 6.0d
-			y: -6.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["1B322F199ECFAC7E"]
-			description: ["Keep Grave Bees and Moon Bees with their hives within 8 blocks of each other. On full-moon nights they bring home Ghost Comb, which spins into Soulium Dust and Ectoplasm."]
-			icon: "mysticalbees:ghost_comb"
-			id: "77725A7FB0B9803D"
-			rewards: [
-				{
-					count: 8
-					id: "50711B028B408A0D"
-					item: "mysticalagriculture:soulium_dust"
-					type: "item"
-				}
-				{
-					id: "7977D3D24119034F"
-					type: "xp"
-					xp: 250
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "2C266089C3457370"
-				item: "mysticalbees:ghost_comb"
-				type: "item"
-			}]
-			title: "Under a Full Moon"
-			x: 7.5d
-			y: -6.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["51D6802289844A0C"]
-			description: ["Keep an Echo Bee hive and a Moon Bee hive within 8 blocks of each other, with no other hive that close. Their bees bring home Hush Comb, the start of the Muffling Charm."]
-			icon: "mysticalbees:hush_comb"
-			id: "5689BB1FCFCE74CE"
-			rewards: [
-				{
-					count: 2
-					id: "366E601F037D9CA7"
-					item: "minecraft:sculk_sensor"
-					type: "item"
-				}
-				{
-					id: "7AC8CD41191DF355"
-					type: "xp"
-					xp: 250
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "7F26C63CEA5B3B1E"
-				item: "mysticalbees:hush_comb"
-				type: "item"
-			}]
-			title: "The Silent Grove"
-			x: 9.0d
-			y: -6.0d
-			shape: "circle"
-		}
-		{
-			description: ["Plant Fire and Nether crops side by side and keep both Thriving. A bee that visits one, then the other, can drop a Cinderbloom seed between them. Its flower is home to Cinder and Ember Bees."]
-			icon: "mysticalagriculture:cinderbloom_seeds"
-			id: "3D1A1C846603D89C"
-			rewards: [
-				{
-					count: 4
-					id: "3BE6DA7244E32E5A"
-					item: "minecraft:blaze_rod"
-					type: "item"
-				}
-				{
-					id: "2C6DE7AF4042E6C7"
-					type: "xp"
-					xp: 250
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "5E007B11877FBCA8"
-				item: "mysticalagriculture:cinderbloom_seeds"
-				type: "item"
-			}]
-			title: "Fire and Nether"
-			x: 3.0d
-			y: -7.5d
-			shape: "circle"
-		}
-		{
-			description: ["Plant Water and Ice crops side by side and keep both Thriving. A bee that visits one, then the other, can drop a Rimebloom seed between them. Its flower is home to Rime and Frost Bees."]
-			icon: "mysticalagriculture:rimebloom_seeds"
-			id: "1BC4F30645EC436D"
-			rewards: [
-				{
-					count: 4
-					id: "5F729B5EF6967C87"
-					item: "minecraft:blue_ice"
-					type: "item"
-				}
-				{
-					id: "675ECCFC2D08EE68"
-					type: "xp"
-					xp: 200
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "3D73952830A5B650"
-				item: "mysticalagriculture:rimebloom_seeds"
-				type: "item"
-			}]
-			title: "Water and Ice"
-			x: 4.5d
-			y: -7.5d
-			shape: "circle"
-		}
-		{
-			description: ["Plant Nature and Wood crops side by side and keep both Thriving. A bee that visits one, then the other, can drop a Mossbloom seed between them. Bloom and Meadow Bees take its flower."]
-			icon: "mysticalagriculture:mossbloom_seeds"
-			id: "180B6BFBF8074C62"
-			rewards: [
-				{
-					count: 8
-					id: "49E4D92E90A21A58"
-					item: "minecraft:moss_block"
-					type: "item"
-				}
-				{
-					id: "67E7ED5C1E943EC9"
-					type: "xp"
-					xp: 250
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "3E6E8A9BAFA018ED"
-				item: "mysticalagriculture:mossbloom_seeds"
-				type: "item"
-			}]
-			title: "Nature and Wood"
-			x: 6.0d
-			y: -7.5d
-			shape: "circle"
-		}
-		{
-			description: ["Plant Soulium and Zombie crops side by side and keep both Thriving. A bee that visits one, then the other, can drop a Duskshade seed between them. Its flower is home to Grave Bees."]
-			icon: "mysticalagriculture:duskshade_seeds"
-			id: "7E98E79E156BE713"
-			rewards: [
-				{
-					count: 8
-					id: "2CC3027040FA1D45"
-					item: "mysticalagriculture:soulium_dust"
-					type: "item"
-				}
-				{
-					id: "1E63613A0F490BE6"
-					type: "xp"
-					xp: 400
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "7CD1AD2BA6B3CBA6"
-				item: "mysticalagriculture:duskshade_seeds"
-				type: "item"
-			}]
-			title: "Soulium and Zombie"
-			x: 7.5d
-			y: -7.5d
-			shape: "circle"
-		}
-		{
-			description: ["Four Productive Bees wax make a block of Smooth Beeswax. It turns into tiles, carved blocks, stairs and slabs at a crafting table or a stonecutter."]
+			dependencies: ["56391DE68147A065"]
+			description: ["Wax from your bees makes building blocks in several colors, with bricks, tiles, stairs and slabs."]
 			icon: "mysticalbees:smooth_beeswax"
-			id: "1FFCF1D91796C5A6"
+			id: "719309B1F4BE115E"
 			rewards: [
 				{
 					count: 8
-					id: "667775CCB2547B02"
+					id: "4930D9158B4A4375"
 					item: "minecraft:honeycomb"
 					type: "item"
 				}
 				{
-					id: "37843380FEF3C95B"
+					id: "2F76E0CE393597EA"
 					type: "xp"
-					xp: 100
+					xp: 60
 				}
 			]
-			tasks: [{
-				consume_items: false
-				count: 8L
-				id: "49742789BFFB379A"
-				item: "mysticalbees:smooth_beeswax"
-				type: "item"
-			}]
-			title: "Beeswax"
-			x: 9.0d
-			y: -7.5d
-			shape: "circle"
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 8L
+					id: "4246FEA87B1C38B7"
+					item: "mysticalbees:smooth_beeswax"
+					type: "item"
+				}
+			]
+			title: "Beeswax Blocks"
+			x: -2.4d
+			y: -4.4d
 		}
 		{
-			description: ["String on a lump of Glow Wax makes a candle that comes lit, never burns and keeps glowing underwater. A bare hand turns it off and on."]
+			dependencies: ["719309B1F4BE115E"]
+			description: ["A Glow Wax Candle is always lit and keeps glowing underwater. Use an empty hand to turn it off and on."]
 			icon: "mysticalbees:glow_wax_candle"
-			id: "7C7B36563062D875"
+			id: "28499BDFA3A950F2"
 			rewards: [
 				{
-					count: 4
-					id: "7B5E5BA54A09E281"
-					item: "productivebees:honey_treat"
-					type: "item"
-				}
-				{
-					id: "3573243519EBCBE6"
+					id: "70390BB0E65113EA"
 					type: "xp"
-					xp: 100
+					xp: 60
 				}
 			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "747A544910CE8B7E"
-				item: "mysticalbees:glow_wax_candle"
-				type: "item"
-			}]
-			title: "Light Without Fire"
-			x: 10.5d
-			y: -7.5d
-			shape: "circle"
-		}
-		{
-			dependencies: ["5626B4905956D8E4"]
-			description: ["Three Stormforged Ingots on two Blaze Rods. A full swing chains lightning to 3 more mobs; at full Charge, crouch and strike the ground to slam everything within 5 blocks."]
-			icon: "mysticalbees:thunderstrike_hammer"
-			id: "34955F52FEFB0556"
-			rewards: [
+			shape: "aof_gold_circle"
+			tasks: [
 				{
-					count: 4
-					id: "65B1BFEB7AC13B68"
-					item: "mysticalbees:storm_essence"
+					consume_items: false
+					id: "6A179A608DE74C9F"
+					item: "mysticalbees:glow_wax_candle"
 					type: "item"
 				}
-				{
-					id: "61D99EEDB7C7482E"
-					type: "xp"
-					xp: 600
-				}
 			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "7BD0DEC9CEC8B1E3"
-				item: "mysticalbees:thunderstrike_hammer"
-				type: "item"
-			}]
-			title: "Thunderstrike Hammer"
-			x: 31.0d
-			y: 1.5d
-			shape: "circle"
+			title: "Glow Wax Candle"
+			x: -4.2d
+			y: -4.4d
 		}
 		{
-			dependencies: ["5626B4905956D8E4"]
-			description: ["Throw it like a trident and it always comes back. At full Charge it calls lightning where it lands."]
-			icon: "mysticalbees:tempest_spear"
-			id: "49BB5B440318D19F"
-			rewards: [
-				{
-					count: 4
-					id: "61849CEA9E886E70"
-					item: "mysticalbees:storm_essence"
-					type: "item"
-				}
-				{
-					id: "7811241F5FE3D8A8"
-					type: "xp"
-					xp: 600
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "20881CECCA7B6EC8"
-				item: "mysticalbees:tempest_spear"
-				type: "item"
-			}]
-			title: "Tempest Spear"
-			x: 32.5d
-			y: 1.5d
-			shape: "circle"
-		}
-		{
-			dependencies: ["5626B4905956D8E4"]
-			description: ["Right-click to spend 50 Charge on chain lightning. With Iron's Spells it counts as a lightning staff."]
-			icon: "mysticalbees:stormcaller_staff"
-			id: "41FE3B4BB06D6F17"
-			rewards: [
-				{
-					count: 4
-					id: "5ECF08676D5175CA"
-					item: "mysticalbees:storm_essence"
-					type: "item"
-				}
-				{
-					id: "7495A29F7986812B"
-					type: "xp"
-					xp: 600
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "135D9FE524832540"
-				item: "mysticalbees:stormcaller_staff"
-				type: "item"
-			}]
-			title: "Stormcaller Staff"
-			x: 34.0d
-			y: 1.5d
-			shape: "circle"
-		}
-		{
-			dependencies: ["5626B4905956D8E4"]
-			description: ["Five Stormforged Ingots around a Wardweave. Every block adds Charge, and a block at full Charge throws attackers back."]
-			icon: "mysticalbees:stormforged_shield"
-			id: "5D5745EF22CC3F59"
-			rewards: [
-				{
-					count: 4
-					id: "3A75A80FA67FA4FF"
-					item: "mysticalbees:storm_essence"
-					type: "item"
-				}
-				{
-					id: "4550E24D805D1ECA"
-					type: "xp"
-					xp: 500
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "64B3107DA31E0301"
-				item: "mysticalbees:stormforged_shield"
-				type: "item"
-			}]
-			title: "The Bulwark"
-			x: 35.5d
-			y: 1.5d
-			shape: "circle"
-		}
-		{
-			description: ["A Netherite Ingot on the Infusion Altar, ringed by 2 Insanium Ingots, 2 Duskshade Essence, 2 Ectoplasm and 2 Soul Wax."]
-			icon: "mysticalbees:soulforged_ingot"
-			id: "43DC742E1A016717"
-			rewards: [
-				{
-					count: 16
-					id: "696973C3F4E170BD"
-					item: "mysticalagriculture:soulium_dust"
-					type: "item"
-				}
-				{
-					id: "45D3FF5CBA657B89"
-					type: "xp"
-					xp: 800
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "10430524F9DFF376"
-				item: "mysticalbees:soulforged_ingot"
-				type: "item"
-			}]
-			title: "The Soulforged Ingot"
-			x: 29.5d
-			y: 3.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["43DC742E1A016717"]
-			description: ["Kills fill your Souls; when they are full, ghost bees fight beside you. Wear the full set and once every 5 minutes a killing blow leaves you at 4 hearts instead."]
-			icon: "mysticalbees:soulforged_chestplate"
-			id: "2204A20D9EF76F76"
-			rewards: [
-				{
-					count: 2
-					id: "477359558EF115D3"
-					item: "mysticalbees:soulforged_ingot"
-					type: "item"
-				}
-				{
-					id: "2A3AA0089B0DD853"
-					type: "xp"
-					xp: 1500
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "794BE546DDB212D4"
-				item: "mysticalbees:soulforged_chestplate"
-				type: "item"
-			}]
-			title: "Soulforged"
-			x: 31.0d
-			y: 3.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["2204A20D9EF76F76"]
-			description: ["A full swing cuts every hostile in front of you and heals you 1 health for each one, up to 3. Its kills give 2 Souls."]
-			icon: "mysticalbees:soul_scythe"
-			id: "7A7D70373D6607BB"
-			rewards: [
-				{
-					count: 4
-					id: "74729605081B1616"
-					item: "mysticalbees:ectoplasm"
-					type: "item"
-				}
-				{
-					id: "6204114C03F60F89"
-					type: "xp"
-					xp: 600
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "41AD0EF42F907729"
-				item: "mysticalbees:soul_scythe"
-				type: "item"
-			}]
-			title: "Soul Scythe"
-			x: 32.5d
-			y: 3.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["2204A20D9EF76F76"]
-			description: ["Right-click to turn every 5 Souls into a ghost bee, up to 3. With Iron's Spells it counts as a blood staff."]
-			icon: "mysticalbees:gravecaller_staff"
-			id: "36A7D14C15DB8A2C"
-			rewards: [
-				{
-					count: 4
-					id: "43628AB6C6F117F2"
-					item: "mysticalbees:ectoplasm"
-					type: "item"
-				}
-				{
-					id: "14FA4795AA22139A"
-					type: "xp"
-					xp: 600
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "3668CCDAC6144456"
-				item: "mysticalbees:gravecaller_staff"
-				type: "item"
-			}]
-			title: "Gravecaller Staff"
-			x: 34.0d
-			y: 3.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["2204A20D9EF76F76"]
-			description: ["Arrows that hit leave a soul wisp that hunts the nearest hostile mob."]
-			icon: "mysticalbees:wailing_bow"
-			id: "3BD145C42B977613"
-			rewards: [
-				{
-					count: 4
-					id: "4E599F38B496AF24"
-					item: "mysticalbees:ectoplasm"
-					type: "item"
-				}
-				{
-					id: "191A96D049D4A720"
-					type: "xp"
-					xp: 600
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "6D7F14845B6DA326"
-				item: "mysticalbees:wailing_bow"
-				type: "item"
-			}]
-			title: "Wailing Bow"
-			x: 35.5d
-			y: 3.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["2204A20D9EF76F76"]
-			description: ["Five Soulforged Ingots around a Wardweave. Each blocked hit gives a Soul."]
-			icon: "mysticalbees:bone_ward"
-			id: "4D923F063D85F8BF"
-			rewards: [
-				{
-					count: 4
-					id: "288FCF004950014C"
-					item: "mysticalbees:ectoplasm"
-					type: "item"
-				}
-				{
-					id: "51103107C6DE6572"
-					type: "xp"
-					xp: 600
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "2C389950266E2C55"
-				item: "mysticalbees:bone_ward"
-				type: "item"
-			}]
-			title: "Bone Ward"
-			x: 37.0d
-			y: 3.0d
-			shape: "circle"
-		}
-		{
-			description: ["The Hive Altar Core is a Crown Sigil on the Infusion Altar, ringed by the seven hybrid essences and a Nether Star. Right-click a finished Infusion Altar (all 8 pedestals in place) with it to make a Hive Altar, which runs up to 8 of any infusion at once."]
-			icon: "mysticalbees:hive_altar_core"
-			id: "4A6CB6BD62D4C4D0"
-			rewards: [
-				{
-					count: 16
-					id: "7056ECB38D56E0DC"
-					item: "mysticalagriculture:supremium_essence"
-					type: "item"
-				}
-				{
-					id: "77CE48C50E9C2694"
-					type: "xp"
-					xp: 1000
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "41C983E77BDF5B3D"
-				item: "mysticalbees:hive_altar_core"
-				type: "item"
-			}]
-			title: "Eight at Once"
-			x: 28.0d
-			y: 1.5d
-			shape: "circle"
-		}
-		{
-			description: ["Brush suspicious sand and gravel in desert temples, desert wells and trail ruins. Now and then the brush turns up Ancient Amber with a bee sealed inside."]
-			icon: "mysticalbees:ancient_amber"
-			id: "7DCF583F5AFB82A0"
-			rewards: [
-				{
-					count: 6
-					id: "27574C745EDBC34D"
-					item: "minecraft:honeycomb"
-					type: "item"
-				}
-				{
-					id: "14FC42F3ED33971A"
-					type: "xp"
-					xp: 300
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "4CE7A753C98B9514"
-				item: "mysticalbees:ancient_amber"
-				type: "item"
-			}]
-			title: "A Bee in the Amber"
-			x: 2.0d
-			y: 4.5d
-			shape: "circle"
-		}
-		{
-			dependencies: ["7DCF583F5AFB82A0"]
-			description: ["Ancient Amber on the Infusion Altar with 2 honeycomb, 2 bone meal and 2 Torchflower seeds gives a bee cage with an Ancient Bee. Keep a Moon Bee hive within 8 blocks so it isn't slow, and collect an Ancient Comb."]
-			icon: "mysticalbees:ancient_comb"
-			id: "18D539CDAC576E33"
-			rewards: [
-				{
-					count: 4
-					id: "7D9475F0A618C810"
-					item: "minecraft:torchflower_seeds"
-					type: "item"
-				}
-				{
-					id: "15B44A742DA57F20"
-					type: "xp"
-					xp: 400
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "4701ABCDF69BFD5C"
-				item: "mysticalbees:ancient_comb"
-				type: "item"
-			}]
-			title: "Woken Up"
-			x: 3.5d
-			y: 4.5d
-			shape: "circle"
-		}
-		{
-			dependencies: ["18D539CDAC576E33"]
-			description: ["Ancient Comb sometimes holds Ancient Nectar. One Nectar with any Mystical Agriculture seed on the Infusion Altar makes an Heirloom Seed: planted Thriving, and Thriving lasts twice as long."]
-			icon: "mysticalbees:ancient_nectar"
-			id: "1B395DEDE46DDFE0"
-			rewards: [
-				{
-					count: 8
-					id: "45C3735522D0C533"
-					item: "mysticalagriculture:prosperity_shard"
-					type: "item"
-				}
-				{
-					id: "2CA7CBEDEA85DA1F"
-					type: "xp"
-					xp: 500
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "7A2D999D036E2461"
-				item: "mysticalbees:ancient_nectar"
-				type: "item"
-			}]
-			title: "Heirloom"
-			x: 5.0d
-			y: 4.5d
-			shape: "circle"
-		}
-		{
-			description: ["Pages from an old beekeeper's notebook turn up in dungeon and ruin chests, and the wandering trader sometimes sells one. Use one to add it to the Field Guide."]
-			icon: "mysticalbees:field_notes"
-			id: "2318375FFA7B21AF"
-			rewards: [
-				{
-					count: 3
-					id: "45BC7AC15D1420B7"
-					item: "minecraft:emerald"
-					type: "item"
-				}
-				{
-					id: "481F5481D6417478"
-					type: "xp"
-					xp: 150
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "33D3725DCF4B9E02"
-				item: "mysticalbees:field_notes"
-				type: "item"
-			}]
-			title: "Beekeeper's Notes"
-			x: 0.5d
-			y: 4.5d
-			shape: "circle"
-		}
-		{
-			description: ["With the Aether installed, Thunder Bees also live wild in nests of storm cloud on top of the Aether's clouds. Look at one up close to finish this quest."]
-			icon: "mysticalbees:thunder_nest"
-			id: "24F6E2426CF104FC"
-			rewards: [
-				{
-					count: 2
-					id: "1512A2000C70E208"
-					item: "productivebees:bee_cage"
-					type: "item"
-				}
-				{
-					id: "6145B0EFF7E7FDC0"
-					type: "xp"
-					xp: 120
-				}
-			]
-			tasks: [{
-				id: "22A2735E698B7370"
-				observe_type: 0
-				timer: 0L
-				title: "Find a Thunder Nest"
-				to_observe: "mysticalbees:thunder_nest"
-				type: "observation"
-			}]
-			title: "Nests in the Clouds"
-			x: 6.5d
-			y: 4.5d
-			shape: "circle"
-		}
-		{
-			description: ["Glass on top, a Brewing Stand between two Copper Ingots, and three Bricks underneath. Pour in a Honey Bottle, then add an essence: about 20 seconds later it has brewed 3 tonics. Take them out with Glass Bottles."]
+			dependencies: ["56391DE68147A065"]
+			description: ["The Nectar Still brews honey and an essence into tonics. Pour in a Honey Bottle, add an essence and wait about 20 seconds. Take the 3 tonics out with Glass Bottles."]
 			icon: "mysticalbees:nectar_still"
-			id: "4EB7A63876B781D9"
+			id: "2F86F7ACB865AF87"
 			rewards: [
 				{
 					count: 4
-					id: "34E8AD44F7CD4D92"
+					id: "4FAA7C13B1ACA050"
 					item: "minecraft:honey_bottle"
 					type: "item"
 				}
 				{
-					id: "7C8A49EA171EE47F"
+					id: "110D32D3668317E7"
 					type: "xp"
-					xp: 300
+					xp: 120
 				}
 			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "332B9E24A78982DD"
-				item: "mysticalbees:nectar_still"
-				type: "item"
-			}]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "4E265210ECCA6EEE"
+					item: "mysticalbees:nectar_still"
+					type: "item"
+				}
+			]
 			title: "The Nectar Still"
-			x: 0.5d
-			y: 6.0d
-			shape: "circle"
+			x: 2.4d
+			y: -4.4d
 		}
 		{
-			dependencies: ["4EB7A63876B781D9"]
-			description: ["The essence decides the tonic: Storm Essence for speed, Ember Essence for fire resistance, Frost Essence against freezing, Echo Pollen to walk without a sound, and more. The Field Guide lists them all."]
+			dependencies: ["2F86F7ACB865AF87"]
+			description: ["The essence decides the tonic: Storm Essence for speed, Ember Essence for fire resistance, and more. The Field Guide lists them all."]
 			icon: "mysticalbees:tonic"
-			id: "71AC3BCE2A726F03"
+			id: "336FACEB561D21C6"
 			rewards: [
 				{
 					count: 6
-					id: "5105DD5B9CA75986"
+					id: "28701E6FC5079612"
 					item: "minecraft:glass_bottle"
 					type: "item"
 				}
 				{
-					id: "69B7BFAF341CFC00"
+					id: "4E8926378A5165F2"
 					type: "xp"
-					xp: 200
+					xp: 100
 				}
 			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "40A7730DA9421F64"
-				item: "mysticalbees:tonic"
-				type: "item"
-			}]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "140C68CCAE9B78CF"
+					item: "mysticalbees:tonic"
+					type: "item"
+				}
+			]
 			title: "A First Tonic"
-			x: 2.0d
-			y: 6.0d
-			shape: "circle"
+			x: 4.2d
+			y: -4.4d
 		}
 		{
-			dependencies: ["71AC3BCE2A726F03"]
-			description: ["Add Gunpowder before the essence and the batch comes out as Splash Tonics, which you throw. Inferium Essence makes crops Thriving, Honeybloom Essence makes a hive's bees work twice as fast, and Moon Pollen keeps a hive content."]
+			dependencies: ["336FACEB561D21C6"]
+			description: ["Add Gunpowder before the essence and the whole batch comes out as Splash Tonics, which you throw."]
 			icon: "mysticalbees:splash_tonic"
-			id: "64277631F730E263"
+			id: "37092677DCE48013"
 			rewards: [
 				{
-					count: 4
-					id: "466AAC27A65A3905"
+					count: 8
+					id: "69E3FA552348778E"
 					item: "minecraft:gunpowder"
 					type: "item"
 				}
 				{
-					id: "69862DD2A64AAE12"
+					id: "6482ED9337F2CDF0"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "72BAF03FBF7C7CEB"
+					item: "mysticalbees:splash_tonic"
+					type: "item"
+				}
+			]
+			title: "Splash Tonics"
+			x: 6.0d
+			y: -4.4d
+		}
+		{
+			dependencies: ["37092677DCE48013"]
+			description: ["Fill a Mead Keg with honey bottles and as much water. After 5 minutes it holds that many bottles of Mead."]
+			icon: "mysticalbees:mead"
+			id: "3DC0E004A025F529"
+			rewards: [
+				{
+					id: "20E3EE3AD89C71BE"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "7589A37432091A8E"
+					item: "mysticalbees:mead"
+					type: "item"
+				}
+			]
+			title: "Mead"
+			x: 7.800000000000001d
+			y: -4.4d
+		}
+		{
+			dependencies: ["129F56967862D129"]
+			description: ["Each armor set has its own hybrid crop, made on the Infusion Altar with Imperium Essence and the essence of two crops. Stormbloom comes from Air and Redstone.", "", "The others are Cinderbloom, Rimebloom, Mossbloom and Duskshade. Grow the one for the set you want."]
+			icon: "mysticalagriculture:stormbloom_seeds"
+			id: "39317BEE33509E19"
+			rewards: [
+				{
+					count: 8
+					id: "4618020137CD3FF5"
+					item: "mysticalagriculture:imperium_essence"
+					type: "item"
+				}
+				{
+					id: "2182F80BCE42511E"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "4AA2717A56464486"
+					item: "mysticalagriculture:stormbloom_seeds"
+					type: "item"
+				}
+			]
+			title: "Set Hybrids"
+			x: 0.0d
+			y: -8.8d
+		}
+		{
+			dependencies: ["129F56967862D129"]
+			description: ["Put a water cauldron on a lit campfire within 5 blocks of a hot hive and a cold hive. Their bees bring home Mist Pollen, which a Mister uses to keep crops Thriving."]
+			icon: "mysticalbees:mist_pollen"
+			id: "5145BEE4348837B3"
+			rewards: [
+				{
+					count: 16
+					id: "142C0506FBFB834D"
+					item: "mysticalagriculture:prudentium_essence"
+					type: "item"
+				}
+				{
+					id: "19EA0C971C5FB85D"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					count: 4L
+					id: "1D810D52BE275DBD"
+					item: "mysticalbees:mist_pollen"
+					type: "item"
+				}
+			]
+			title: "A Steam Garden"
+			x: -2.4d
+			y: -6.4d
+		}
+		{
+			dependencies: ["129F56967862D129"]
+			description: ["Keep a Grave Bee hive and a Moon Bee hive within 8 blocks of each other. At night they can bring home Ghost Comb."]
+			icon: "mysticalbees:ghost_comb"
+			id: "2DF721B32C7EE08B"
+			rewards: [
+				{
+					count: 8
+					id: "15F05A29356FE0A8"
+					item: "mysticalagriculture:soulium_dust"
+					type: "item"
+				}
+				{
+					id: "7E519FF3257088C7"
 					type: "xp"
 					xp: 250
 				}
 			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "51CA4EC6801F72B0"
-				item: "mysticalbees:splash_tonic"
-				type: "item"
-			}]
-			title: "Splash!"
-			x: 3.5d
-			y: 6.0d
-			shape: "circle"
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "7C87DC1C8B54B984"
+					item: "mysticalbees:ghost_comb"
+					type: "item"
+				}
+			]
+			title: "Moonlit Graveyard"
+			x: -4.2d
+			y: -6.4d
 		}
 		{
-			description: ["A Netherite Ingot on the Infusion Altar, ringed by 2 Insanium Ingots, 2 Ember Essence, 2 Cinderbloom Essence and 2 Ember Honey. A full set of armor takes 24, so the Hive Altar's 8 at once helps here."]
-			icon: "mysticalbees:emberforged_ingot"
-			id: "702729FBC2F36B3C"
+			dependencies: ["129F56967862D129"]
+			description: ["Keep an Echo Bee hive and a Moon Bee hive within 8 blocks of each other, with no other hive that close. They bring home Hush Comb."]
+			icon: "mysticalbees:hush_comb"
+			id: "51845C76B5509119"
 			rewards: [
 				{
 					count: 2
-					id: "69DEF8249A74A5E8"
+					id: "1CFA69D8E5DA1A24"
+					item: "minecraft:sculk_sensor"
+					type: "item"
+				}
+				{
+					id: "549CF12EA447942E"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "69793526258545DF"
+					item: "mysticalbees:hush_comb"
+					type: "item"
+				}
+			]
+			title: "The Silent Grove"
+			x: -6.0d
+			y: -6.4d
+		}
+		{
+			dependencies: ["129F56967862D129"]
+			description: ["Brush suspicious sand and gravel in desert temples, desert wells and trail ruins. Now and then you find a bee sealed in amber."]
+			icon: "mysticalbees:ancient_amber"
+			id: "1DDE8CDC46E60B83"
+			rewards: [
+				{
+					count: 6
+					id: "24DB22A791E11AD1"
+					item: "minecraft:honeycomb"
+					type: "item"
+				}
+				{
+					id: "477C95A3259E379C"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "aof_stone_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "77DC336A6F0F0224"
+					item: "mysticalbees:ancient_amber"
+					type: "item"
+				}
+			]
+			title: "Ancient Amber"
+			x: 2.4d
+			y: -6.4d
+		}
+		{
+			dependencies: ["1DDE8CDC46E60B83"]
+			description: ["Ancient Amber on the Infusion Altar gives a Bee Cage with an Ancient Bee inside. Keep a Moon Bee hive within 8 blocks so it works at full speed."]
+			icon: "mysticalbees:ancient_comb"
+			id: "42AA2EDE33356100"
+			rewards: [
+				{
+					id: "434FEB82A6910F39"
+					item: "aof_buddies:rare_reward_crate"
+					type: "item"
+				}
+				{
+					id: "19A47BC5ADDEF33B"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "aof_stone_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "4CA21BEEFADA3F5B"
+					item: "mysticalbees:ancient_comb"
+					type: "item"
+				}
+			]
+			title: "The Ancient Bee"
+			x: 4.2d
+			y: -6.4d
+		}
+		{
+			dependencies: ["1DDE8CDC46E60B83"]
+			description: ["Pages from an old beekeeper's notebook turn up in dungeon and ruin chests. Use one to add it to the Field Guide."]
+			icon: "mysticalbees:field_notes"
+			id: "59C518BC1956B566"
+			rewards: [
+				{
+					count: 3
+					id: "3D30921792A3D845"
+					item: "minecraft:emerald"
+					type: "item"
+				}
+				{
+					id: "526D033C705DEC1A"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "aof_stone_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "6D744289819D5884"
+					item: "mysticalbees:field_notes"
+					type: "item"
+				}
+			]
+			title: "Beekeeper's Notes"
+			x: 6.0d
+			y: -6.4d
+		}
+		{
+			dependencies: ["39317BEE33509E19"]
+			description: ["The Bee Shrine turns wild bees into the five elemental bees. Hold the Shrine Core to see where every block goes, or use the eye button in the Field Guide.", "", "It needs Ancient Wax, so find some Ancient Amber first."]
+			icon: "mysticalbees:shrine_core"
+			id: "517B2CCBD243A6DE"
+			rewards: [
+				{
+					id: "35AB547214ACBB9E"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					id: "2E7901F94D576374"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "aof_gold_hexagon"
+			size: 1.5d
+			subtitle: "Milestone"
+			tasks: [
+				{
+					consume_items: false
+					id: "61DF3C1323CA6399"
+					item: "mysticalbees:shrine_core"
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 4L
+					id: "6BE0943476CD63AC"
+					item: "mysticalbees:shrine_crystal"
+					type: "item"
+				}
+			]
+			title: "The Bee Shrine"
+			x: 0.0d
+			y: -11.0d
+		}
+		{
+			dependencies: ["517B2CCBD243A6DE"]
+			description: ["Put a caged Gale Bee and 2 Nursery Wax in the core, fill the four bowls, then use an empty hand on the core. The Gale Bee becomes a Thunder Bee.", "", "The Ember, Frost, Grove and Wraith rituals work the same way with their own bee, essence, rune and pillars."]
+			icon: "mysticalbees:thunder_comb"
+			id: "5F9DBDFADD189AB2"
+			rewards: [
+				{
+					count: 16
+					id: "365D7F5CCB64F461"
+					item: "productivebees:honey_treat"
+					type: "item"
+				}
+				{
+					id: "7079FA07B047D248"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "10618B50F870D51E"
+					item: "mysticalbees:thunder_comb"
+					type: "item"
+				}
+			]
+			title: "The Thunder Ritual"
+			x: 0.0d
+			y: -13.2d
+		}
+		{
+			dependencies: ["5F9DBDFADD189AB2"]
+			description: ["Honeybloom Essence and any set hybrid's essence around Supremium make the Crown seeds. Crown Essence goes into every set ingot."]
+			icon: "mysticalagriculture:crownflower_seeds"
+			id: "2627159F33BB0E51"
+			rewards: [
+				{
+					count: 8
+					id: "26BABC32F4B58F7D"
+					item: "mysticalagriculture:supremium_essence"
+					type: "item"
+				}
+				{
+					id: "76092D6ACAC1BC26"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "13E0DBB303CE737C"
+					item: "mysticalagriculture:crownflower_seeds"
+					type: "item"
+				}
+			]
+			title: "The Crown Crop"
+			x: 0.0d
+			y: -15.4d
+		}
+		{
+			dependencies: ["2627159F33BB0E51"]
+			description: ["A Hive Altar Core turns a finished Infusion Altar into a Hive Altar, which runs up to 8 of one infusion at once. A full armor set takes 32 ingots, so build it early."]
+			icon: "mysticalbees:hive_altar_core"
+			id: "1A217E5180261B2C"
+			rewards: [
+				{
+					id: "6FC6A9E55E6254CE"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					id: "613B45F343CC728C"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "aof_gold_hexagon"
+			size: 1.5d
+			subtitle: "Milestone"
+			tasks: [
+				{
+					consume_items: false
+					id: "55536709426780EC"
+					item: "mysticalbees:hive_altar_core"
+					type: "item"
+				}
+			]
+			title: "Eight at Once"
+			x: 0.0d
+			y: -17.6d
+		}
+		{
+			dependencies: ["2627159F33BB0E51"]
+			description: ["A Netherite Ingot on the Infusion Altar, with Insanium Ingots, Crown Essence, Storm Essence and Charged Pollen around it."]
+			icon: "mysticalbees:stormforged_ingot"
+			id: "238B3478028C6E6F"
+			rewards: [
+				{
+					count: 2
+					id: "2EE02D455E5E0B0B"
 					item: "minecraft:netherite_scrap"
 					type: "item"
 				}
 				{
-					id: "6A0CD223EDB8A2D8"
+					id: "2E4DC8AC34317549"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "72717F3A48F92D79"
+					item: "mysticalbees:stormforged_ingot"
+					type: "item"
+				}
+			]
+			title: "Stormforged Ingot"
+			x: -2.6d
+			y: -15.4d
+		}
+		{
+			dependencies: ["238B3478028C6E6F"]
+			description: ["Each piece is the Lightning Dragon's scale armor of that kind with 8 ingots around it. Kills fill your Charge. With the full set, press jump again in the air to Storm Dash."]
+			icon: "mysticalbees:stormforged_chestplate"
+			id: "27A4B8134E2505EF"
+			rewards: [
+				{
+					count: 2
+					id: "470702DA886DE5A9"
+					item: "mysticalbees:stormforged_ingot"
+					type: "item"
+				}
+				{
+					id: "7A95303434153A29"
 					type: "xp"
 					xp: 800
 				}
 			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "672D60D6F80B712A"
-				item: "mysticalbees:emberforged_ingot"
-				type: "item"
-			}]
-			title: "The Emberforged Ingot"
-			x: 0.5d
-			y: 7.5d
-			shape: "circle"
+			shape: "aof_teal_hexagon"
+			size: 1.3d
+			tasks: [
+				{
+					consume_items: false
+					id: "3B364FB5F5381A63"
+					item: "mysticalbees:stormforged_chestplate"
+					type: "item"
+				}
+			]
+			title: "Stormforged Armor"
+			x: -4.4d
+			y: -15.4d
 		}
 		{
-			dependencies: ["702729FBC2F36B3C"]
-			description: ["Eight Emberforged Ingots make the chestplate, crafted like any chestplate. Hits on burning mobs fill your Heat; when it is full, your next hit sets off a Flashpoint. Wear the full set for Fire Resistance that never runs out, and anything that hits you in melee catches fire."]
-			icon: "mysticalbees:emberforged_chestplate"
-			id: "3F24995DFFD10A4D"
+			dependencies: ["27A4B8134E2505EF"]
+			description: ["A full swing chains lightning to more mobs. At full Charge, crouch and strike the ground to slam everything around you."]
+			icon: "mysticalbees:thunderstrike_hammer"
+			id: "794E5F45C17E6E76"
+			rewards: [
+				{
+					count: 4
+					id: "52DB59949F00F4A7"
+					item: "mysticalbees:storm_essence"
+					type: "item"
+				}
+				{
+					id: "236C2BFC98A99ECA"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "103591CE9BB0F1FE"
+					item: "mysticalbees:thunderstrike_hammer"
+					type: "item"
+				}
+			]
+			title: "Thunderstrike Hammer"
+			x: -6.2d
+			y: -15.4d
+		}
+		{
+			dependencies: ["27A4B8134E2505EF"]
+			description: ["A block at full Charge throws attackers back."]
+			icon: "mysticalbees:stormforged_shield"
+			id: "75344CE85D2B498C"
+			rewards: [
+				{
+					count: 4
+					id: "2183B6FBFE05E788"
+					item: "mysticalbees:storm_essence"
+					type: "item"
+				}
+				{
+					id: "188F1C53CA77C0B4"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "aof_teal_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "2B6B92C41648CE61"
+					item: "mysticalbees:stormforged_shield"
+					type: "item"
+				}
+			]
+			title: "The Bulwark"
+			x: -8.0d
+			y: -15.4d
+		}
+		{
+			dependencies: ["2627159F33BB0E51"]
+			description: ["A Netherite Ingot on the Infusion Altar, with Insanium Ingots, Crown Essence, Ember Essence and Smoulder Pollen around it."]
+			icon: "mysticalbees:emberforged_ingot"
+			id: "23A431C33744CCEB"
 			rewards: [
 				{
 					count: 2
-					id: "3E4760A1604BC849"
+					id: "141D2E59A4188BB3"
+					item: "minecraft:netherite_scrap"
+					type: "item"
+				}
+				{
+					id: "155BC2B286520783"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "53666AA477BA598B"
+					item: "mysticalbees:emberforged_ingot"
+					type: "item"
+				}
+			]
+			title: "Emberforged Ingot"
+			x: 2.6d
+			y: -15.4d
+		}
+		{
+			dependencies: ["23A431C33744CCEB"]
+			description: ["Each piece is the Fire Dragon's scale armor of that kind with 8 ingots around it. Kills fill your Heat. When it is full, your next hit sets off a Flashpoint."]
+			icon: "mysticalbees:emberforged_chestplate"
+			id: "7F8FB9885B7DEAD8"
+			rewards: [
+				{
+					count: 2
+					id: "67BF6FBF7C1A0B43"
 					item: "mysticalbees:emberforged_ingot"
 					type: "item"
 				}
 				{
-					id: "33E6B960FDF504E1"
-					type: "xp"
-					xp: 1500
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "672B3F5A18FA3FBE"
-				item: "mysticalbees:emberforged_chestplate"
-				type: "item"
-			}]
-			title: "Emberforged"
-			x: 2.0d
-			y: 7.5d
-			shape: "circle"
-		}
-		{
-			dependencies: ["3F24995DFFD10A4D"]
-			description: ["Every hit sets the target alight. Hold right-click to wind up, then let go to spin and burn everything within 3.5 blocks."]
-			icon: "mysticalbees:ember_axe"
-			id: "683B505DEBA37398"
-			rewards: [
-				{
-					count: 4
-					id: "301B95ABB4A1F23A"
-					item: "mysticalbees:ember_essence"
-					type: "item"
-				}
-				{
-					id: "7AA829011DF7E0B3"
-					type: "xp"
-					xp: 600
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "2E7A57B6EB5676A9"
-				item: "mysticalbees:ember_axe"
-				type: "item"
-			}]
-			title: "Ember Greataxe"
-			x: 3.5d
-			y: 7.5d
-			shape: "circle"
-		}
-		{
-			dependencies: ["3F24995DFFD10A4D"]
-			description: ["Right-click to throw an ember that bursts into a patch of fire. With Iron's Spells it counts as a fire staff."]
-			icon: "mysticalbees:brazier_staff"
-			id: "5FFAA29FE843CEA9"
-			rewards: [
-				{
-					count: 4
-					id: "29BD9EE176290501"
-					item: "mysticalbees:ember_essence"
-					type: "item"
-				}
-				{
-					id: "3ED58AB39360627A"
-					type: "xp"
-					xp: 600
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "14A2DA999459AE1C"
-				item: "mysticalbees:brazier_staff"
-				type: "item"
-			}]
-			title: "Brazier Staff"
-			x: 5.0d
-			y: 7.5d
-			shape: "circle"
-		}
-		{
-			dependencies: ["3F24995DFFD10A4D"]
-			description: ["Each blocked hit adds Heat and sets the attacker alight."]
-			icon: "mysticalbees:hearth_shield"
-			id: "384EAE2D34523BF6"
-			rewards: [
-				{
-					count: 4
-					id: "575B1010DA1BAA34"
-					item: "mysticalbees:ember_essence"
-					type: "item"
-				}
-				{
-					id: "6B2CA3BFD5163725"
-					type: "xp"
-					xp: 600
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "2FBBE29D9631DF55"
-				item: "mysticalbees:hearth_shield"
-				type: "item"
-			}]
-			title: "Hearth Shield"
-			x: 6.5d
-			y: 7.5d
-			shape: "circle"
-		}
-		{
-			dependencies: ["3F24995DFFD10A4D"]
-			description: ["Gunpowder round Ember Honey makes 4. Thrown, the burning honey sets hostile mobs alight and slows them."]
-			icon: "mysticalbees:firebomb"
-			id: "21864BB879269F29"
-			rewards: [
-				{
-					count: 4
-					id: "6416D7A341C83EC6"
-					item: "mysticalbees:ember_essence"
-					type: "item"
-				}
-				{
-					id: "39FFB5815632F24B"
-					type: "xp"
-					xp: 600
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "464C730D045CF6AF"
-				item: "mysticalbees:firebomb"
-				type: "item"
-			}]
-			title: "Firebomb"
-			x: 8.0d
-			y: 7.5d
-			shape: "circle"
-		}
-		{
-			description: ["A Netherite Ingot on the Infusion Altar, ringed by 2 Insanium Ingots, 2 Frost Essence, 2 Rimebloom Essence and 2 Hoarfrost Pollen. A full set of armor takes 24, so the Hive Altar's 8 at once helps here."]
-			icon: "mysticalbees:frostforged_ingot"
-			id: "51BAD1E7D70829C7"
-			rewards: [
-				{
-					count: 2
-					id: "6C764193C0098377"
-					item: "minecraft:netherite_scrap"
-					type: "item"
-				}
-				{
-					id: "2D9027D7076CFD6F"
+					id: "1E4CF5B6AE515D34"
 					type: "xp"
 					xp: 800
 				}
 			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "631F1C45A757CCD3"
-				item: "mysticalbees:frostforged_ingot"
-				type: "item"
-			}]
-			title: "The Frostforged Ingot"
-			x: 0.5d
-			y: 9.0d
-			shape: "circle"
+			shape: "aof_crimson_hexagon"
+			size: 1.3d
+			tasks: [
+				{
+					consume_items: false
+					id: "3FB0CD90BAD75F50"
+					item: "mysticalbees:emberforged_chestplate"
+					type: "item"
+				}
+			]
+			title: "Emberforged Armor"
+			x: 4.4d
+			y: -15.4d
 		}
 		{
-			dependencies: ["51BAD1E7D70829C7"]
-			description: ["Eight Frostforged Ingots make the chestplate, crafted like any chestplate. Chilling and freezing mobs fill your Frost; three Chill freezes a mob. Wear the full set and once every 20 seconds a hit of more than 4 hearts is halved and its attacker freezes. You walk on powder snow."]
-			icon: "mysticalbees:frostforged_chestplate"
-			id: "3509845A4BB5FE58"
+			dependencies: ["7F8FB9885B7DEAD8"]
+			description: ["Every hit sets the target on fire. Hold right-click to wind up, then let go to spin."]
+			icon: "mysticalbees:ember_axe"
+			id: "3C802FF5E878B00E"
+			rewards: [
+				{
+					count: 4
+					id: "44F5557FBCF36C7A"
+					item: "mysticalbees:ember_essence"
+					type: "item"
+				}
+				{
+					id: "753D33E62B1382D2"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "1F4A318D354AA562"
+					item: "mysticalbees:ember_axe"
+					type: "item"
+				}
+			]
+			title: "Ember Greataxe"
+			x: 6.2d
+			y: -15.4d
+		}
+		{
+			dependencies: ["7F8FB9885B7DEAD8"]
+			description: ["Blocking a hit sets the attacker on fire."]
+			icon: "mysticalbees:hearth_shield"
+			id: "13F1028CD87BA8BE"
+			rewards: [
+				{
+					count: 4
+					id: "36A1D31F0DD0A688"
+					item: "mysticalbees:ember_essence"
+					type: "item"
+				}
+				{
+					id: "4818A93D241E0EED"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "aof_crimson_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "688767F1BDFFC16D"
+					item: "mysticalbees:hearth_shield"
+					type: "item"
+				}
+			]
+			title: "Hearth Shield"
+			x: 8.0d
+			y: -15.4d
+		}
+		{
+			dependencies: ["2627159F33BB0E51"]
+			description: ["A Netherite Ingot on the Infusion Altar, with Insanium Ingots, Crown Essence, Frost Essence and Hoarfrost Pollen around it."]
+			icon: "mysticalbees:frostforged_ingot"
+			id: "5B2AD36C5F284ADC"
 			rewards: [
 				{
 					count: 2
-					id: "7F86D81B00728EB1"
+					id: "34827EA329AF9424"
+					item: "minecraft:netherite_scrap"
+					type: "item"
+				}
+				{
+					id: "58C02FCEFADC439A"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "aof_steel_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "18C7100AF9331D10"
+					item: "mysticalbees:frostforged_ingot"
+					type: "item"
+				}
+			]
+			title: "Frostforged Ingot"
+			x: -2.6d
+			y: -17.6d
+		}
+		{
+			dependencies: ["5B2AD36C5F284ADC"]
+			description: ["Each piece is the Ice Dragon's scale armor of that kind with 8 ingots around it. Kills fill your Frost, and three hits of Chill freeze a mob."]
+			icon: "mysticalbees:frostforged_chestplate"
+			id: "2D1170195772DB17"
+			rewards: [
+				{
+					count: 2
+					id: "43699F4C5C2681B8"
 					item: "mysticalbees:frostforged_ingot"
 					type: "item"
 				}
 				{
-					id: "1FEA0690A8A6DAAA"
-					type: "xp"
-					xp: 1500
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "74CDAAD43C2FF4D6"
-				item: "mysticalbees:frostforged_chestplate"
-				type: "item"
-			}]
-			title: "Frostforged"
-			x: 2.0d
-			y: 9.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["3509845A4BB5FE58"]
-			description: ["Right-click to throw it through every mob in its path and back. Sneak and right-click to bounce it between up to 4 mobs."]
-			icon: "mysticalbees:frost_chakram"
-			id: "37CBC7C54180D101"
-			rewards: [
-				{
-					count: 4
-					id: "59C50A7615F2F732"
-					item: "mysticalbees:frost_essence"
-					type: "item"
-				}
-				{
-					id: "2865A6973A26669C"
-					type: "xp"
-					xp: 600
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "42DC1BE361149085"
-				item: "mysticalbees:frost_chakram"
-				type: "item"
-			}]
-			title: "Frost Chakram"
-			x: 3.5d
-			y: 9.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["3509845A4BB5FE58"]
-			description: ["Right-click to raise a wall of ice that stops mobs and arrows for 6 seconds. With Iron's Spells it counts as an ice staff."]
-			icon: "mysticalbees:glacier_staff"
-			id: "27CDBFFD915F64DE"
-			rewards: [
-				{
-					count: 4
-					id: "64BA6DF20964AF58"
-					item: "mysticalbees:frost_essence"
-					type: "item"
-				}
-				{
-					id: "11DC11DE04FE6138"
-					type: "xp"
-					xp: 600
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "28F7BF8430A0FBEA"
-				item: "mysticalbees:glacier_staff"
-				type: "item"
-			}]
-			title: "Glacier Staff"
-			x: 5.0d
-			y: 9.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["3509845A4BB5FE58"]
-			description: ["Draws slowly but hits hard, and every arrow chills the mob it hits."]
-			icon: "mysticalbees:rimeshot_longbow"
-			id: "35A4B34FC8383959"
-			rewards: [
-				{
-					count: 4
-					id: "41DA11AFC595ED0D"
-					item: "mysticalbees:frost_essence"
-					type: "item"
-				}
-				{
-					id: "47E34AF6168ABABC"
-					type: "xp"
-					xp: 600
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "6D35C3DFC4E90DDA"
-				item: "mysticalbees:rimeshot_longbow"
-				type: "item"
-			}]
-			title: "Rimeshot Longbow"
-			x: 6.5d
-			y: 9.0d
-			shape: "circle"
-		}
-		{
-			dependencies: ["3509845A4BB5FE58"]
-			description: ["Each blocked hit adds Frost and chills the attacker. A block at full Frost freezes every mob within 3 blocks."]
-			icon: "mysticalbees:glacier_ward"
-			id: "104DBFAE75DBFE7A"
-			rewards: [
-				{
-					count: 4
-					id: "5D270CA053894D71"
-					item: "mysticalbees:frost_essence"
-					type: "item"
-				}
-				{
-					id: "38789FE00CAF57B1"
-					type: "xp"
-					xp: 600
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "4B4571B21E5DB9CF"
-				item: "mysticalbees:glacier_ward"
-				type: "item"
-			}]
-			title: "Glacier Ward"
-			x: 8.0d
-			y: 9.0d
-			shape: "circle"
-		}
-		{
-			description: ["A Netherite Ingot on the Infusion Altar, ringed by 2 Insanium Ingots, 2 Verdant Pollen, 2 Mossbloom Essence and 2 Mist Pollen. A full set of armor takes 24, so the Hive Altar's 8 at once helps here."]
-			icon: "mysticalbees:verdantforged_ingot"
-			id: "3BF19B56C96863FE"
-			rewards: [
-				{
-					count: 2
-					id: "2224AEA594BE373F"
-					item: "minecraft:netherite_scrap"
-					type: "item"
-				}
-				{
-					id: "56801AD4723F2E71"
+					id: "7569AD2531C9D243"
 					type: "xp"
 					xp: 800
 				}
 			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "663D34DECC77E8A8"
-				item: "mysticalbees:verdantforged_ingot"
-				type: "item"
-			}]
-			title: "The Verdantforged Ingot"
-			x: 0.5d
-			y: 10.5d
-			shape: "circle"
+			shape: "aof_steel_hexagon"
+			size: 1.3d
+			tasks: [
+				{
+					consume_items: false
+					id: "1A2355D58F9FF06C"
+					item: "mysticalbees:frostforged_chestplate"
+					type: "item"
+				}
+			]
+			title: "Frostforged Armor"
+			x: -4.4d
+			y: -17.6d
 		}
 		{
-			dependencies: ["3BF19B56C96863FE"]
-			description: ["Eight Verdantforged Ingots make the chestplate, crafted like any chestplate. Melee hits fill your Bloom, faster outdoors and near flowers, and Rooted mobs can't move. Wear the full set and you and players near you regenerate, and crops near you grow faster."]
-			icon: "mysticalbees:verdantforged_chestplate"
-			id: "2F94A6D036261885"
+			dependencies: ["2D1170195772DB17"]
+			description: ["Right-click to throw it through every mob in its path and back."]
+			icon: "mysticalbees:frost_chakram"
+			id: "273964CB47B13FC1"
+			rewards: [
+				{
+					count: 4
+					id: "74B3EC4613CC2FAF"
+					item: "mysticalbees:frost_essence"
+					type: "item"
+				}
+				{
+					id: "59F4BB48D5BD84E3"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "aof_steel_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "62DCF567BD2C3603"
+					item: "mysticalbees:frost_chakram"
+					type: "item"
+				}
+			]
+			title: "Frost Chakram"
+			x: -6.2d
+			y: -17.6d
+		}
+		{
+			dependencies: ["2D1170195772DB17"]
+			description: ["A block at full Frost freezes every mob close to you."]
+			icon: "mysticalbees:glacier_ward"
+			id: "430C1D4C082302A7"
+			rewards: [
+				{
+					count: 4
+					id: "681DA14741A0AD45"
+					item: "mysticalbees:frost_essence"
+					type: "item"
+				}
+				{
+					id: "481458DC0EC0A104"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "aof_steel_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "29970B1ADF773C69"
+					item: "mysticalbees:glacier_ward"
+					type: "item"
+				}
+			]
+			title: "Glacier Ward"
+			x: -8.0d
+			y: -17.6d
+		}
+		{
+			dependencies: ["2627159F33BB0E51"]
+			description: ["A Netherite Ingot on the Infusion Altar, with Insanium Ingots, Crown Essence, Verdant Essence and Moss Pollen around it."]
+			icon: "mysticalbees:verdantforged_ingot"
+			id: "3EF5DAEE7A8069FE"
 			rewards: [
 				{
 					count: 2
-					id: "484D15EB87E26E12"
+					id: "18CFD37B76D973BD"
+					item: "minecraft:netherite_scrap"
+					type: "item"
+				}
+				{
+					id: "2E2A18BF94193D51"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "3C5EA4518610A7B9"
+					item: "mysticalbees:verdantforged_ingot"
+					type: "item"
+				}
+			]
+			title: "Verdantforged Ingot"
+			x: 2.6d
+			y: -17.6d
+		}
+		{
+			dependencies: ["3EF5DAEE7A8069FE"]
+			description: ["Each piece is the Thorn Dragon's scale armor of that kind with 8 ingots around it. Kills fill your Bloom. The full set slowly heals you and players near you."]
+			icon: "mysticalbees:verdantforged_chestplate"
+			id: "2CA3DBE75C4BCBEA"
+			rewards: [
+				{
+					count: 2
+					id: "6D7534DBD35895C5"
 					item: "mysticalbees:verdantforged_ingot"
 					type: "item"
 				}
 				{
-					id: "14EDCB484F75B237"
+					id: "2442F05F7AD9E596"
 					type: "xp"
-					xp: 1500
+					xp: 800
 				}
 			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "1528C24DAD57010A"
-				item: "mysticalbees:verdantforged_chestplate"
-				type: "item"
-			}]
-			title: "Verdantforged"
-			x: 2.0d
-			y: 10.5d
-			shape: "circle"
+			shape: "aof_green_hexagon"
+			size: 1.3d
+			tasks: [
+				{
+					consume_items: false
+					id: "6BFEC9E6059180B8"
+					item: "mysticalbees:verdantforged_chestplate"
+					type: "item"
+				}
+			]
+			title: "Verdantforged Armor"
+			x: 4.4d
+			y: -17.6d
 		}
 		{
-			dependencies: ["2F94A6D036261885"]
-			description: ["A dagger in each hand: very fast, short reach, and every fourth hit roots the target. Right-click to lunge."]
+			dependencies: ["2CA3DBE75C4BCBEA"]
+			description: ["Very fast with a short reach. Every fourth hit roots the target."]
 			icon: "mysticalbees:thornfang_daggers"
-			id: "54D3D4DF829C387D"
+			id: "252300604EB62382"
 			rewards: [
 				{
 					count: 4
-					id: "32DBC9D3A6A420DB"
-					item: "mysticalbees:verdant_pollen"
+					id: "15562B870B6EC25F"
+					item: "mysticalbees:verdant_essence"
 					type: "item"
 				}
 				{
-					id: "52032A4C7C8FC90F"
+					id: "3A53D1DEC42CE3E5"
 					type: "xp"
-					xp: 600
+					xp: 500
 				}
 			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "609BAD3665967D41"
-				item: "mysticalbees:thornfang_daggers"
-				type: "item"
-			}]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "37EA0729BFB5DF98"
+					item: "mysticalbees:thornfang_daggers"
+					type: "item"
+				}
+			]
 			title: "Thornfang Daggers"
-			x: 3.5d
-			y: 10.5d
-			shape: "circle"
+			x: 6.2d
+			y: -17.6d
 		}
 		{
-			dependencies: ["2F94A6D036261885"]
-			description: ["Right-click to plant a Grove that heals players and roots mobs. With Iron's Spells it counts as a nature staff."]
-			icon: "mysticalbees:rootwood_staff"
-			id: "368D71034A6A8D91"
-			rewards: [
-				{
-					count: 4
-					id: "72DCF2E524F54109"
-					item: "mysticalbees:verdant_pollen"
-					type: "item"
-				}
-				{
-					id: "3BCA7B4F1DEE518F"
-					type: "xp"
-					xp: 600
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "6E04180FE68D6DCC"
-				item: "mysticalbees:rootwood_staff"
-				type: "item"
-			}]
-			title: "Rootwood Staff"
-			x: 5.0d
-			y: 10.5d
-			shape: "circle"
-		}
-		{
-			dependencies: ["2F94A6D036261885"]
-			description: ["Right-click a crop to harvest and replant every grown crop around it."]
-			icon: "mysticalbees:verdant_sickle"
-			id: "467592C059AF105D"
-			rewards: [
-				{
-					count: 4
-					id: "4A55DDCB7CE8EDC4"
-					item: "mysticalbees:verdant_pollen"
-					type: "item"
-				}
-				{
-					id: "13A979B55F3BE466"
-					type: "xp"
-					xp: 600
-				}
-			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "7C04664EB2DBC811"
-				item: "mysticalbees:verdant_sickle"
-				type: "item"
-			}]
-			title: "Verdant Sickle"
-			x: 6.5d
-			y: 10.5d
-			shape: "circle"
-		}
-		{
-			dependencies: ["2F94A6D036261885"]
-			description: ["Each blocked hit adds Bloom and roots the attacker. A block at full Bloom heals you 4 hearts."]
+			dependencies: ["2CA3DBE75C4BCBEA"]
+			description: ["A block at full Bloom heals you."]
 			icon: "mysticalbees:bramble_ward"
-			id: "6B065180D5538446"
+			id: "44EB0BCC16B3C40B"
 			rewards: [
 				{
 					count: 4
-					id: "109AD65D5304B1DE"
-					item: "mysticalbees:verdant_pollen"
+					id: "1C6F1CC37B86FF33"
+					item: "mysticalbees:verdant_essence"
 					type: "item"
 				}
 				{
-					id: "5272A2BD87E8A9A1"
+					id: "716A90B36D493B2F"
 					type: "xp"
-					xp: 600
+					xp: 400
 				}
 			]
-			tasks: [{
-				consume_items: false
-				count: 1L
-				id: "674CCA805E67392A"
-				item: "mysticalbees:bramble_ward"
-				type: "item"
-			}]
+			shape: "aof_green_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "58E09125707CD0C0"
+					item: "mysticalbees:bramble_ward"
+					type: "item"
+				}
+			]
 			title: "Bramble Ward"
 			x: 8.0d
-			y: 10.5d
-			shape: "circle"
+			y: -17.6d
+		}
+		{
+			dependencies: ["2627159F33BB0E51"]
+			description: ["A Netherite Ingot on the Infusion Altar, with Insanium Ingots, Crown Essence, Soul Essence and Dusk Pollen around it."]
+			icon: "mysticalbees:soulforged_ingot"
+			id: "251A96DC05C7A6BC"
+			rewards: [
+				{
+					count: 2
+					id: "6704042055575A01"
+					item: "minecraft:netherite_scrap"
+					type: "item"
+				}
+				{
+					id: "2F63CABDD638293E"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "29519349E1867918"
+					item: "mysticalbees:soulforged_ingot"
+					type: "item"
+				}
+			]
+			title: "Soulforged Ingot"
+			x: -2.6d
+			y: -13.2d
+		}
+		{
+			dependencies: ["251A96DC05C7A6BC"]
+			description: ["Each piece is the Umbral Dragon's scale armor of that kind with 8 ingots around it. Kills fill your Souls. When they are full, ghost bees fight beside you."]
+			icon: "mysticalbees:soulforged_chestplate"
+			id: "1105812299DF74E2"
+			rewards: [
+				{
+					count: 2
+					id: "5D8DA356EEDB3680"
+					item: "mysticalbees:soulforged_ingot"
+					type: "item"
+				}
+				{
+					id: "4370E76CB7FDEA2F"
+					type: "xp"
+					xp: 800
+				}
+			]
+			shape: "aof_violet_hexagon"
+			size: 1.3d
+			tasks: [
+				{
+					consume_items: false
+					id: "79D6E3D6E6F773B4"
+					item: "mysticalbees:soulforged_chestplate"
+					type: "item"
+				}
+			]
+			title: "Soulforged Armor"
+			x: -4.4d
+			y: -13.2d
+		}
+		{
+			dependencies: ["1105812299DF74E2"]
+			description: ["A full swing cuts every hostile mob in front of you and heals you for each one."]
+			icon: "mysticalbees:soul_scythe"
+			id: "1052B1250649E04A"
+			rewards: [
+				{
+					count: 4
+					id: "54BA0C493C385D88"
+					item: "mysticalbees:soul_essence"
+					type: "item"
+				}
+				{
+					id: "77118EC3F8AAA1FB"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "668526B129B8F799"
+					item: "mysticalbees:soul_scythe"
+					type: "item"
+				}
+			]
+			title: "Soul Scythe"
+			x: -6.2d
+			y: -13.2d
+		}
+		{
+			dependencies: ["1105812299DF74E2"]
+			description: ["Five Soulforged Ingots and Nursery Wax make a shield that gathers Souls as you block."]
+			icon: "mysticalbees:bone_ward"
+			id: "17A4155935E5315E"
+			rewards: [
+				{
+					count: 4
+					id: "6FC0284199C20476"
+					item: "mysticalbees:soul_essence"
+					type: "item"
+				}
+				{
+					id: "6F7F6B2CD562F95D"
+					type: "xp"
+					xp: 400
+				}
+			]
+			shape: "aof_violet_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "5C75E157D982B318"
+					item: "mysticalbees:bone_ward"
+					type: "item"
+				}
+			]
+			title: "Bone Ward"
+			x: -8.0d
+			y: -13.2d
+		}
+		{
+			dependencies: ["1A217E5180261B2C"]
+			description: ["A sleeping stage 5 dragon has a Dragon Bee Nest a few blocks away. A Seeker Bee flies toward the nearest one. The Dragon rituals at the Bee Shrine make these bees too.", "", "Collect a comb from Fire Dragon Bees."]
+			icon: "mysticalbees:fire_seeker_bee"
+			id: "329A9192A56D7427"
+			rewards: [
+				{
+					id: "6C4FF351B87ABF6E"
+					item: "aof_buddies:epic_reward_crate"
+					type: "item"
+				}
+				{
+					id: "42AC4889FBEDFAAA"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "aof_gold_circle"
+			tasks: [
+				{
+					consume_items: false
+					id: "1B795E8B0870550B"
+					item: "mysticalbees:fire_dragon_comb"
+					type: "item"
+				}
+			]
+			title: "Dragon Bees"
+			x: 0.0d
+			y: -19.8d
+		}
+		{
+			dependencies: ["329A9192A56D7427"]
+			description: ["Dragon hoards can hold that dragon's Upgrade Template. At a smithing table, the template and a dragonsteel ingot upgrade a set piece: more gauge from every kill, and less damage from that dragon's breath."]
+			icon: "mysticalbees:fire_dragon_upgrade_smithing_template"
+			id: "35119A01D75F15F2"
+			rewards: [
+				{
+					id: "25EF8E600E103BE6"
+					item: "aof_buddies:legendary_reward_crate"
+					type: "item"
+				}
+				{
+					id: "12C8842F3FC66FFE"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			shape: "aof_gold_hexagon"
+			size: 1.8d
+			subtitle: "Chapter goal"
+			tasks: [
+				{
+					consume_items: false
+					id: "39DE2DC4E23BC03E"
+					item: "mysticalbees:fire_dragon_upgrade_smithing_template"
+					type: "item"
+				}
+			]
+			title: "Dragon Upgrade"
+			x: 0.0d
+			y: -22.0d
 		}
 	]
-	subtitle: ["Mystical Bees, from the first pollen to the storm."]
 	title: "Storm and Pollen"
+	subtitle: ["Mystical Bees, from the first hive to the elemental sets."]
 }

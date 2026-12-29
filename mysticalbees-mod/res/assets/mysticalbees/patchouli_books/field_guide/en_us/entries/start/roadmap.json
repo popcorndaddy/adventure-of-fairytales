@@ -11,7 +11,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)$(bold)5.$() Build the $(l:mysticalbees:shrine/shrine)Bee Shrine$(/l) and change a base bee into a set bee.$(li)$(bold)6.$() Infuse the set's ingot.$(li)$(bold)7.$() Find a stage 5 dragon's nest for $(l:mysticalbees:dragons/nests)Dragon Bees$(/l) and its scale armour.$(li)$(bold)8.$() Craft the set armour, then upgrade it with the dragon's template."
+   "text": "$(li)$(bold)5.$() Build the $(l:mysticalbees:shrine/shrine)Bee Shrine$(/l) and change a base bee into a set bee.$(li)$(bold)6.$() Infuse the set's ingot.$(li)$(bold)7.$() Find a stage 5 dragon's nest for $(l:mysticalbees:dragons/nests)Dragon Bees$(/l) and its scale armor.$(li)$(bold)8.$() Craft the set armor, then upgrade it with the dragon's template."
   },
   {
    "type": "patchouli:spotlight",

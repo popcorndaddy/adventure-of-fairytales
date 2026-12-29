@@ -11,7 +11,8 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)Amethyst steeped in Source, with lapis on a pedestal beside it, becomes $(l:magic/ars2#arcane_essence)Arcane Essence$(/l).$(li)Ars essences can etch Iron's runes.$(li)Ars's greater spell books ask for Iron's essence and ingots."
+			"text": "$(li)Amethyst steeped in Source, with lapis on a pedestal beside it, becomes $(l:magic/ars2#arcane_essence)Arcane Essence$(/l).$(li)Ars essences can etch Iron's runes.$(li)Ars's greater spell books ask for Iron's essence and ingots.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:spotlight",
@@ -38,8 +39,7 @@
 			"id": "ars_nouveau:worn_notebook",
 			"name": "the Worn Notebook",
 			"item": "ars_nouveau:worn_notebook",
-			"title": "Further Reading",
-			"text": "The Worn Notebook has everything on this, in full. You don't need the book itself to open it here."
+			"title": "Further Reading"
 		}
 	],
 	"extra_recipe_mappings": {

@@ -7,7 +7,7 @@
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "Forbidden & Arcanus is ritual magic, centred on the $(l:magic/forbidden#hephaestus_forge)Hephaestus Forge$(/l). Pedestals hold the offering, and the forge burns four essences: $(l)aureal$(), $(l)souls$(), $(l)blood$() and $(l)experience$()."
+			"text": "Forbidden & Arcanus is ritual magic, centered on the $(l:magic/forbidden#hephaestus_forge)Hephaestus Forge$(/l). Pedestals hold the offering, and the forge burns four essences: $(l)aureal$(), $(l)souls$(), $(l)blood$() and $(l)experience$()."
 		},
 		{
 			"type": "patchouli:text",

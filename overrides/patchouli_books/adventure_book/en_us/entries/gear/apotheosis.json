@@ -11,13 +11,15 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)Salvage what you don't want and rework what you keep at the $(l:gear/apotheosis#augmenting_table)Augmenting Table$(/l).$(li)Bookshelves change the enchanting table's stats (Eterna, Quanta, Arcana).$(br2)Apotheosis bosses spawn wearing strong gear."
+			"text": "$(li)Salvage what you don't want and rework what you keep at the $(l:gear/apotheosis#augmenting_table)Augmenting Table$(/l).$(li)Bookshelves change the enchanting table's stats (Eterna, Quanta, Arcana).$(br2)Apotheosis bosses spawn wearing strong gear.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:spotlight",
 			"item": "apotheosis:gem",
 			"text": "",
 			"link_recipe": true,
+			"title": "Gem",
 			"anchor": "gem"
 		},
 		{
@@ -39,10 +41,9 @@
 			"kind": "patchouli",
 			"id": "apotheosis:apoth_chronicle",
 			"name": "the Chronicle of Shadows",
-			"item": "apotheosis:book",
+			"item": "patchouli:guide_book{\"patchouli:book\":\"apotheosis:apoth_chronicle\"}",
 			"title": "Further Reading",
-			"text": "The Chronicle of Shadows has everything on this, in full. You don't need the book itself to open it here.",
-			"anchor": "book"
+			"anchor": "guide_book__patchouli_book___apotheosis_apoth_chronicle"
 		}
 	],
 	"extra_recipe_mappings": {

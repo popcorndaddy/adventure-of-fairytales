@@ -32,7 +32,6 @@
 			"name": "the Iron's Spells guide",
 			"item": "irons_spellbooks:iron_spell_book",
 			"title": "Further Reading",
-			"text": "The Iron's Spells guide has everything on this, in full. You don't need the book itself to open it here.",
 			"anchor": "iron_spell_book"
 		}
 	],

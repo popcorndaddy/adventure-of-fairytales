@@ -15,7 +15,8 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "$(li)$(l:crafting/create#crafting_kinetics_encased_fan)Encased Fan$(/l): smelts through lava, washes through water, smokes through fire.$(br2)Hold $(l)W$() over a Create item to watch it work."
+			"text": "$(li)$(l:crafting/create#crafting_kinetics_encased_fan)Encased Fan$(/l): smelts through lava, washes through water, smokes through fire.$(br2)Hold $(l)W$() over a Create item to watch it work.",
+			"join": "line"
 		},
 		{
 			"type": "patchouli:crafting",
@@ -48,7 +49,6 @@
 			"name": "Create's Ponder scenes",
 			"item": "create:wrench",
 			"title": "Further Reading",
-			"text": "Create's Ponder scenes has everything on this, in full. You don't need the book itself to open it here.",
 			"anchor": "wrench"
 		}
 	],

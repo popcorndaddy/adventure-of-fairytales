@@ -1,5 +1,5 @@
 {
- "name": "Neighbours",
+ "name": "Neighbors",
  "icon": "minecraft:beehive",
  "category": "mysticalbees:bees",
  "sortnum": 17,
@@ -16,18 +16,18 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)A $(bold)steaming pot$() (a water cauldron on a lit campfire) within 5 blocks of a hot hive and a cold hive ends their feud, and gives $(l:mysticalbees:combos/steam)Mist Pollen$(/l).$(li)A Moonpetal within 3 blocks of a living bee's hive ends its feud with Grave Bees.$(li)A Moon Bee hive calms its neighbours at night.$(li)Look at a bee with Jade to see what is wrong.",
+   "text": "$(li)A $(bold)steaming pot$() (a water cauldron on a lit campfire) within 5 blocks of a hot hive and a cold hive ends their feud, and gives $(l:mysticalbees:combos/steam)Mist Pollen$(/l).$(li)A Moonpetal within 3 blocks of a living bee's hive ends its feud with Grave Bees.$(li)A Moon Bee hive calms its neighbors at night.$(li)Look at a bee with Jade to see what is wrong.",
    "title": "Making Peace"
   },
   {
    "type": "patchouli:text",
-   "text": "Some neighbours help each other:$(li)A Gale Bee hive near a Thunder Bee hive gets its storm speed in any rain.$(li)Crops near both Meadow and Bloom Bees count every visit a little more, so they reach Thriving sooner.",
-   "title": "Good Neighbours"
+   "text": "Some neighbors help each other:$(li)A Gale Bee hive near a Thunder Bee hive gets its storm speed in any rain.$(li)Crops near both Meadow and Bloom Bees count every visit a little more, so they reach Thriving sooner.",
+   "title": "Good Neighbors"
   },
   {
    "type": "patchouli:spotlight",
    "item": "mysticalbees:calm_hive_upgrade",
-   "text": "A Productive Bees hive upgrade. Bees in a hive with one are never uneasy or Unhappy, whatever their climate or neighbours.",
+   "text": "A Productive Bees hive upgrade. Bees in a hive with one are never uneasy or Unhappy, whatever their climate or neighbors.",
    "link_recipe": false,
    "title": "Calm Hive Upgrade"
   }

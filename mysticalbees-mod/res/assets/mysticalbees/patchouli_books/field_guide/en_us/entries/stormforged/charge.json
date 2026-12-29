@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "Charge goes from 0 to 100 and shows as a thin bar beside a Stormforged weapon in your hotbar or offhand. Only $(bold)killing hostile mobs$() fills it: 10 kills take it from empty to full, wearing a piece or holding a set weapon. Kills count $(bold)half again$() in the rain, and each armour piece with its $(l:mysticalbees:dragons/templates)dragon upgrade$(/l) adds 15%.$(br2)It never drains on its own and stays when you die.",
+   "text": "Charge goes from 0 to 100 and shows as a thin bar beside a Stormforged weapon in your hotbar or offhand. Only $(bold)killing hostile mobs$() fills it: 10 kills take it from empty to full, wearing a piece or holding a set weapon. Kills count $(bold)half again$() in the rain, and each armor piece with its $(l:mysticalbees:dragons/templates)dragon upgrade$(/l) adds 15%.$(br2)It never drains on its own and stays when you die.",
    "title": "Charge"
   },
   {

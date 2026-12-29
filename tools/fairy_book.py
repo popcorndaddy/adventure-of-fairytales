@@ -7,7 +7,7 @@ os.makedirs(ROOT + '/en_us/categories'); os.makedirs(ROOT + '/en_us/entries')
 
 json.dump({
     "name": "Adventure Book",
-    "landing_text": "How the pack and its mods work, chapter by chapter in the same order as the questbook.$(br2)$(l)Purple words$() lead somewhere. Hover an item for $(l)R$() and $(l)U$(). Many entries end with a button that opens that mod's own guide.",
+    "landing_text": "How the pack and its mods work, chapter by chapter in the same order as the questbook.$(br2)Purple words open the page they name. Click any item to see its recipe.$(br2)Many entries end with a button that opens that mod's own guide.",
     "version": 2, "creative_tab": "minecraft:tools_and_utilities", "use_resource_pack": True,
     "show_progress": False, "use_blocky_font": True,
     "book_texture": "kubejs:textures/gui/adventure_book.png",
@@ -81,14 +81,16 @@ def text_pages(text, first=12, rest=15):
             else: part = nxt
         if part: fixed.append((part, join))
     chunks = fixed
-    pages, cur, cap = [], '', first
+    # Patchouli's own screen needs the text cut into pages; ours runs it on, and "join" tells it how a page carries on
+    # from the one before: the same sentence run, the next line, or (nothing said) a new paragraph
+    pages, cur, cap, how = [], '', first, None
     for t, join in chunks:
         add = t if not cur else cur + join + t
         if est_lines(add) > cap and cur:
-            pages.append(cur); cur = t; cap = rest
+            pages.append((cur, how)); cur = t; cap = rest; how = {' ': 'same', '$(br)': 'line', '': 'line'}.get(join)
         else: cur = add
-    if cur: pages.append(cur)
-    return [{"type": "patchouli:text", "text": p} for p in pages]
+    if cur: pages.append((cur, how))
+    return [{"type": "patchouli:text", "text": p, **({"join": h} if h else {})} for p, h in pages]
 
 
 ENTRIES = []
@@ -132,7 +134,8 @@ MIXER_TEMPLATE = {"components": (
 entry('world', 'about', 'Using This Book', 'minecraft:book', """
 How the mods in this pack work, what changed from vanilla, and the route to the End. JEI fills in the rest.
 
-$(li)Hover anything pictured and press $(l)R$() for its recipe, $(l)U$() for its uses.
+$(li)Click any item to see its recipe, or press $(l)U$() over it for its uses.
+$(li)Purple words open the page they name. Right-click goes back.
 $(li)Lost the book? A book and a compass will bind another.
 """, [craft('kubejs:adventure_book')], sort=-1)
 entry('world', 'difficulty', 'A Harder World', 'minecraft:netherite_sword', """
@@ -193,9 +196,9 @@ When you die, a $(l)corpse$() stays where you fell with everything you carried. 
 entry('travel', 'waystones', 'Waystones', 'waystones:waystone', """
 Activate a $(item)Waystone$() and you can return to it from any other. The farther you go, the more experience it costs.
 
-A $(item)Warp Stone$() does the same from your pocket. $(item)Return Scrolls$() and $(item)Warp Scrolls$() teleport you once and are used up. $(item)Sharestones$() only link to others of their colour.
+A $(item)Warp Stone$() does the same from your pocket. $(item)Return Scrolls$() and $(item)Warp Scrolls$() teleport you once and are used up. $(item)Sharestones$() only link to others of their color.
 """, [craft('waystones:waystone', 'waystones:warp_stone'), craft('waystones:return_scroll', 'waystones:warp_scroll'),
-       spot('waystones:sharestone', 'Sharestones only link to other sharestones of the same colour.')],
+       spot('waystones:sharestone', 'Sharestones only link to other sharestones of the same color.')],
       maps=['waystones:waystone', 'waystones:warp_stone', 'waystones:return_scroll', 'waystones:warp_scroll', 'waystones:sharestone'], sort=0)
 entry('travel', 'backpacks', 'Backpacks', 'sophisticatedbackpacks:backpack', """
 Backpacks come in leather, iron, gold, diamond and netherite. Upgrading one keeps everything inside.
@@ -209,7 +212,7 @@ Wear it and press B, or sneak and set it down. Upgrades pick up, pull in, feed y
             'sophisticatedbackpacks:magnet_upgrade', 'sophisticatedbackpacks:feeding_upgrade', 'sophisticatedbackpacks:crafting_upgrade'], sort=1)
 entry('travel', 'storage', 'Storage', 'sophisticatedstorage:chest', """
 $(li)$(l)Sophisticated Storage$(): chests and barrels you upgrade where they stand. A $(item)Storage Controller$() reaches every one connected to it.
-$(li)$(l)Ender Storage$(): match the three colours and chests share one inventory, across any distance.
+$(li)$(l)Ender Storage$(): match the three colors and chests share one inventory, across any distance.
 $(li)$(l)Lootr$(): every dungeon chest holds its own loot for each player.
 """, [spot('sophisticatedstorage:chest'), spot('sophisticatedstorage:controller', 'Links nearby Sophisticated Storage chests and barrels into one inventory.')],
       maps=['sophisticatedstorage:chest', 'sophisticatedstorage:barrel', 'sophisticatedstorage:controller'], sort=2)
@@ -300,19 +303,19 @@ $(li)Later: Resonance, the Rune Table and sigils, the Rune Core and the Arcane Q
 
 The $(l)Artificer's Journal$() covers every machine, step by step.
 """, sort=0)
-entry('industry', 'crates', "Leafy's Crate", 'aof_buddies:sorting_crate', """
-A Sorting Crate is your Leafy Traveler's inbox. Put things in the top or sides and Leafy carries each one to the chest it belongs in. Anything Leafy can't place waits in the green bottom row.
+entry('industry', 'crates', 'Sorting Station', 'aof_industry:sorting_station', """
+The $(item)Sorting Station$() puts what you bring home into the right chests, through the belts and pipes touching its pillars.
 
-He searches 32 blocks around his home, 10 up or down. Keep the crate somewhere handy instead? Right-click it with his staff and he'll remember it, and fetch from it as long as it's loaded.
+Hang a backpack on its glass, place one against it, or fill it by hand through its screen.
 
-It's only for Leafy. It doesn't link to other storage.
-""", [craft('aof_buddies:sorting_crate')], sort=5)
+Each item goes to a chest whose filter takes it. Without one, it goes to the chest that already holds the most of it, then to the chest it was last kept in, then to its closest relatives. Anything with nowhere to go waits inside.
+""", [craft('aof_industry:sorting_station')], sort=5)
 entry('industry', 'stamp', 'Keeping Leafy Out', 'aof_buddies:stamp', """
 Some chests are for a purpose, and you don't want Leafy tidying them. Stamp them.
 
 Make $(l)ink$() from an ink sac, any dye and a glass bottle. Add a glow ink sac and the ink glows in the dark. Put the ink and a $(l)Stamp$() in a crafting grid to ink it.
 
-Right-click any chest, barrel or other container and a small mark appears exactly where you clicked. Leafy won't take from it or put anything in it. One inking lasts 64 stamps, and the colours are yours to sort by.
+Right-click any chest, barrel or other container and a small mark appears exactly where you clicked. Leafy won't take from it or put anything in it. One inking lasts 64 stamps, and the colors are yours to sort by.
 
 Sneak-right-click wipes a mark off.
 """, [craft('aof_buddies:stamp')], sort=7)
@@ -334,45 +337,31 @@ Fall through the bottom of the dimension to return to the Overworld.
 """, [spot('the_bumblezone:honey_compass')], sort=1)
 
 entry('bees', 'mystical', 'Bees on the Crops', 'mysticalbees:bloom_pollen', """
-Bees here don't stop at flowers. A bee out of its hive finds any Mystical Agriculture crop within 6 blocks, hovers over it a moment, and leaves it pollinated.
+Bees also visit Mystical Agriculture crops within 6 blocks of their hive. Harvest a pollinated crop and it can give a little more:
+$(li)Any crop may drop $(item)Bloom Pollen$(), most often Honeybloom.
+$(li)A bee that matches the crop, such as an Iron Bee on Iron, may add an extra essence.
 
-Harvest a pollinated crop fully grown and it gives a little more:
-$(li)A plain bee on Inferium or Honeybloom may leave $(item)Bloom Pollen$(), the start of everything else.
-$(li)A bee that shares the crop's resource, an Iron Bee on Iron, may add an extra essence.
-
-Bees only visit crops at least half grown, and rest about half a minute between visits. Look at a crop with Jade to see who's been at it.
-""", [spot('mysticalbees:bloom_pollen', 'Plain bees on Inferium leave it one harvest in four. Honeybloom does better.')],
+A crop visited twice becomes Thriving for 10 minutes: it grows faster and can give extra essence. A matching bee does it in one visit. Look at a crop with Jade to check it.
+""", [spot('mysticalbees:bloom_pollen', 'Dropped by pollinated crops.')],
       maps=['mysticalbees:bloom_pollen'], sort=2)
 entry('bees', 'crossing', 'Garden Posts', 'mysticalbees:garden_post', """
-A $(item)Garden Post$() holds one charm. The charm helps every crop within 3 blocks of the post, and never wears out.
-$(li)A $(item)Honeycomb Wreath$() can push crops a growth stage further.
+A $(item)Garden Post$() holds three charms, one of each kind. They help every crop within 3 blocks of the post and never wear out.
+$(li)A $(item)Honeycomb Wreath$() can push a visited crop an extra growth stage.
 $(li)A $(item)Bloom Bundle$() makes Thriving last longer.
 $(li)An essence charm can add an essence to each harvest.
+""", [craft('mysticalbees:garden_post'), craft('mysticalbees:honeycomb_wreath', 'mysticalbees:bloom_bundle')],
+      maps=['mysticalbees:garden_post', 'mysticalbees:honeycomb_wreath', 'mysticalbees:bloom_bundle'], sort=3)
+entry('bees', 'cultivars', 'Hybrid Crops', 'mysticalagriculture:honeybloom_seeds', """
+Hybrid crops are made on the Infusion Altar from two crops' essence.
+$(li)$(item)Honeybloom$() comes first.
+$(li)Each armor set has its own: $(item)Stormbloom$(), $(item)Cinderbloom$(), $(item)Rimebloom$(), $(item)Mossbloom$() and $(item)Duskshade$().
+$(li)$(item)Crown$() is the last. Its essence goes into every set ingot.
 
-Plant two different crops side by side and keep both Thriving. A bee that visits one and then the other can drop a new seed between them:
-$(li)$(item)Honeybloom$(): Inferium and a flower crop.
-$(li)$(item)Stormbloom$(): Air and Redstone.
-$(li)$(item)Wardlace$(): Iron and Obsidian.
-$(li)$(item)Crownflower$(): Stormbloom and Wardlace.
-
-Thriving hybrids can drop their own pollen: $(item)Charged Pollen$() from Stormbloom, $(item)Warding Pollen$() from Wardlace and $(item)Sovereign Pollen$() from Crownflower. Hang that pollen on a post near the parent crops and crossing comes five times as often.
-""", [craft('mysticalbees:garden_post'), craft('mysticalbees:honeycomb_wreath', 'mysticalbees:bloom_bundle'),
-      spot('mysticalbees:charged_pollen,mysticalbees:warding_pollen,mysticalbees:sovereign_pollen', 'From Thriving Stormbloom, Wardlace and Crownflower.')],
-      maps=['mysticalbees:garden_post', 'mysticalbees:honeycomb_wreath', 'mysticalbees:bloom_bundle', 'mysticalbees:charged_pollen', 'mysticalbees:warding_pollen', 'mysticalbees:sovereign_pollen'], sort=3)
-entry('bees', 'cultivars', 'Cultivars', 'mysticalagriculture:stormbloom_seeds', """
-Four new crops come from crossing in the field, each with a bee of its own:
-$(li)$(item)Honeybloom$(): Inferium and a flower crop. Also made on the Infusion Altar.
-$(li)$(item)Stormbloom$(): Air and Redstone.
-$(li)$(item)Wardlace$(): Iron and Obsidian.
-$(li)$(item)Crownflower$(): Stormbloom and Wardlace. Also made on the Infusion Altar.
-
-Their bees are only ever bred. Each one wants its own flower, made from its crop's essence and a dandelion. Spin their combs for $(item)Nursery Wax$(), $(item)Storm Resin$(), $(item)Ward Resin$() and $(item)Royal Resin$().
-
-Twenty-three more new bees fill the gaps, one for every Mystical Agriculture crop that had none.
-""", [spot('mysticalagriculture:honeybloom_seeds,mysticalagriculture:stormbloom_seeds,mysticalagriculture:wardlace_seeds,mysticalagriculture:crownflower_seeds', 'Crossed in the field. See Garden Posts and Crossing.'),
-      spot('mysticalbees:nursery_wax,mysticalbees:storm_resin,mysticalbees:ward_resin,mysticalbees:royal_resin', 'From cultivar combs, in a Centrifuge.')],
-      maps=['mysticalagriculture:honeybloom_seeds', 'mysticalagriculture:stormbloom_seeds', 'mysticalagriculture:wardlace_seeds', 'mysticalagriculture:crownflower_seeds',
-            'mysticalbees:nursery_wax', 'mysticalbees:storm_resin', 'mysticalbees:ward_resin', 'mysticalbees:royal_resin'], sort=4)
+The $(l)Bee Shrine$() turns wild bees into the elemental bees whose essence the sets need. The Field Guide shows how to build it and what each ritual takes.
+""", [spot('mysticalagriculture:honeybloom_seeds', 'The first hybrid.'),
+      spot('mysticalagriculture:stormbloom_seeds,mysticalagriculture:cinderbloom_seeds,mysticalagriculture:rimebloom_seeds,mysticalagriculture:mossbloom_seeds,mysticalagriculture:duskshade_seeds', 'One for each armor set.'),
+      spot('mysticalagriculture:crownflower_seeds', 'The last hybrid.')],
+      maps=['mysticalagriculture:honeybloom_seeds', 'mysticalagriculture:stormbloom_seeds', 'mysticalagriculture:crownflower_seeds'], sort=4)
 
 # ================================================================ VILLAGES
 entry('villages', 'bounties', 'Bounties', 'minecraft:bell', """
@@ -411,7 +400,7 @@ $(li)Salvage what you don't want and rework what you keep at the $(item)Augmenti
 $(li)Bookshelves change the enchanting table's stats (Eterna, Quanta, Arcana).
 
 Apotheosis bosses spawn wearing strong gear.
-""", [spot('apotheosis:gem'), spot('apotheosis:gem_cutting_table'), spot('apotheosis:augmenting_table')],
+""", [{**spot('apotheosis:gem'), 'title': 'Gem'}, spot('apotheosis:gem_cutting_table'), spot('apotheosis:augmenting_table')],
       maps=['apotheosis:gem', 'apotheosis:gem_cutting_table', 'apotheosis:augmenting_table', 'apotheosis:library'], sort=0)
 entry('gear', 'quality', 'Item Quality', 'minecraft:anvil', """
 Gear often comes with a $(l)quality$() in its name. It changes stats: a Rusted blade is weaker and less durable than a Keen one. Legendary weapons and Masterful armor are the best qualities.
@@ -437,11 +426,12 @@ Mjolnir, the Leviathan Axe, the Moonlight Greatsword. Marium's Soulslike Weaponr
 JEI will tell you which boss each weapon needs.
 """, [spot('soulsweapons:leviathan_axe'), spot('soulsweapons:mjolnir')], sort=4)
 
-entry('gear', 'stormforged', 'Stormforged', 'mysticalbees:stormforged_chestplate', """
-Stormforged is the strongest gear in the pack, and the end of Mystical Bees: storm-charged armour, weapons and tools made from what the storm bees and their crops produce.
+entry('gear', 'stormforged', 'Elemental Sets', 'mysticalbees:stormforged_chestplate', """
+The five sets from Mystical Bees are the strongest gear in the pack: Stormforged, Emberforged, Frostforged, Verdantforged and Soulforged.
 
-Its recipes and powers are still growing with the mod, so the Mystical Bees Field Guide is the place to read about it: the button below opens it.
-""", maps=['mysticalbees:stormforged_chestplate'], sort=5)
+Each piece is a dragon scale armor piece with 8 of the set's ingots around it, so a full set takes 32 ingots. Kills fill the set's gauge, which powers its weapons.
+""", [spot('mysticalbees:stormforged_chestplate,mysticalbees:emberforged_chestplate,mysticalbees:frostforged_chestplate,mysticalbees:verdantforged_chestplate,mysticalbees:soulforged_chestplate')],
+      maps=['mysticalbees:stormforged_chestplate'], sort=5)
 
 # ================================================================ TRINKETS
 entry('trinkets', 'curios', 'Worn Items', 'minecraft:totem_of_undying', """
@@ -507,7 +497,7 @@ The Catacombs are a large underground structure. The $(l)Dead King$(), a boss, s
 A $(item)Wayward Compass$() points the way. His death leaves a Bone Key for the vaults below.
 """, [craft('irons_spellbooks:wayward_compass')], maps=['irons_spellbooks:wayward_compass'], sort=3)
 entry('magic', 'forbidden', 'Forbidden Rituals', 'forbidden_arcanus:arcane_crystal', """
-Forbidden & Arcanus is ritual magic, centred on the $(item)Hephaestus Forge$(). Pedestals hold the offering, and the forge burns four essences: $(l)aureal$(), $(l)souls$(), $(l)blood$() and $(l)experience$().
+Forbidden & Arcanus is ritual magic, centered on the $(item)Hephaestus Forge$(). Pedestals hold the offering, and the forge burns four essences: $(l)aureal$(), $(l)souls$(), $(l)blood$() and $(l)experience$().
 
 Strike it with a $(item)Blacksmith Gavel$() to begin. The forge grows stronger as you upgrade it.
 """, [spot('forbidden_arcanus:hephaestus_forge'), {**spot('forbidden_arcanus:wooden_blacksmith_gavel,forbidden_arcanus:stone_blacksmith_gavel,forbidden_arcanus:golden_blacksmith_gavel,forbidden_arcanus:iron_blacksmith_gavel,forbidden_arcanus:diamond_blacksmith_gavel,forbidden_arcanus:netherite_blacksmith_gavel,forbidden_arcanus:reinforced_deorum_blacksmith_gavel'), 'title': 'Blacksmith Gavel'}, spot('forbidden_arcanus:arcane_crystal'), spot('forbidden_arcanus:deorum_ingot', 'A golden metal used in a lot of the mod.')],
@@ -712,7 +702,7 @@ Feeding, petting, riding and spending time together raise its bond. A higher bon
 # Only bookofdragons:nightfury is a confirmed entity id; the others follow the <id>_egg item names
 # and must be checked on the PC before release (a wrong id only leaves the picture empty).
 BOD_DRAGONS = [
-    ('nightfury', 'Night Fury', 'bookofdragons:nightfury_egg', 'Strike class. 98 to 112 health. The rarest dragon.', """
+    ('nightfury', 'Night Fury', 'bookofdragons:nightfury_scales', 'Strike class. 98 to 112 health. The rarest dragon.', """
 $(l)Where$(): only at night, flying over cold biomes. It perches above y140 or on cold cliffs, and only after day 20. A new moon, a storm or an empty Cliff roost makes one more likely.
 
 $(l)Attack$(): a charged bolt that explodes on impact, about 15 damage, reaching about 64 blocks.
@@ -721,7 +711,7 @@ $(l)Special move$(): a flash of lightning for 8 damage that makes the dragon and
 
 Shear one for 1 or 2 scales every few minutes. A white Night Fury can appear on a full moon above y140 in Frozen or Jagged Peaks, after day 40.
 """),
-    ('skrill', 'Skrill', 'bookofdragons:skrill_egg', 'Strike class. 106 to 120 health. Attacks players on sight.', """
+    ('skrill', 'Skrill', 'bookofdragons:skrill_scales', 'Strike class. 106 to 120 health. Attacks players on sight.', """
 $(l)Where$(): after day 15. In thunderstorms it flies 60 to 110 blocks up. By day it flies over frozen and jagged peaks, ice spikes and snowy slopes, and over oceans in rain. Two are never within about 1000 blocks of each other.
 
 $(l)Attack$(): a lightning beam, about 10 damage, reaching about 60 blocks.
@@ -730,14 +720,14 @@ $(l)Special move$(): a lightning shield for 10 seconds that cuts damage taken by
 
 It fears only the Warden.
 """),
-    ('deadly_nadder', 'Deadly Nadder', 'bookofdragons:deadly_nadder_egg', 'Tracker class. 112 to 128 health.', """
+    ('deadlynadder', 'Deadly Nadder', 'bookofdragons:deadlynadder_scales', 'Tracker class. 112 to 128 health.', """
 $(l)Where$(): by day from day 1, in warm forests, jungles and cherry groves, usually near flowers. Never in taiga.
 
 $(l)Attack$(): a fire beam, about 5 damage plus burning, reaching 40 blocks.
 
 $(l)Special move$(): a volley of 3 to 7 tail spikes, up to about 18 damage. Waits 10 seconds between volleys.
 """),
-    ('monstrous_nightmare', 'Nightmare', 'bookofdragons:monstrous_nightmare_egg', 'Stoker class. 172 to 190 health. The hardest to tame.', """
+    ('monstrousnightmare', 'Monstrous Nightmare', 'bookofdragons:monstrousnightmare_scales', 'Stoker class. 172 to 190 health. The hardest to tame.', """
 $(l)Where$(): by day from day 8, in deserts, badlands and savannas, or near lava. Two are never within 192 blocks of each other.
 
 $(l)Attack$(): a short flame, about 5 damage, that sets things on fire, reaching 18 blocks.
@@ -746,7 +736,7 @@ $(l)Special move$(): sets its own body alight, burning everything within 3 block
 
 It attacks players, and it is the only dragon that dives underwater.
 """),
-    ('hiddeous_zippleback', 'Hideous Zippleback', 'bookofdragons:hiddeous_zippleback_egg', 'Mystery class. 150 to 168 health.', """
+    ('hideous_zippleback', 'Hideous Zippleback', 'bookofdragons:hideouszippleback_scales', 'Mystery class. 150 to 168 health.', """
 $(l)Where$(): at night in swamps, mangroves and mushroom fields at y50 or higher, and along rivers in rain. Rain or a new moon makes one more likely.
 
 $(l)Attack$(): a cloud of gas, 2 damage, that hangs in the air for 20 seconds.
@@ -755,14 +745,14 @@ $(l)Special move$(): sets off any of its gas within 16 blocks. Needs no bond lev
 
 Its explosions never break blocks.
 """),
-    ('gronckle', 'Gronckle', 'bookofdragons:gronckle_egg', 'Boulder class. 176 to 196 health.', """
+    ('gronckle', 'Gronckle', 'bookofdragons:gronckle_scales', 'Boulder class. 176 to 196 health.', """
 $(l)Where$(): in groups of 2 or 3, in shallow caves 10 to 30 blocks down near coal, iron or copper ore. By day also on stony shores and windswept hills.
 
 $(l)Attack$(): a charged ball of magma, about 6 damage, that explodes and sets fires.
 
 $(l)Gronckle Iron$(): feed it 6 dripstone blocks, 4 sandstone, 2 blocks of raw iron and 2 magma blocks. Five minutes later it drops 2 to 4 Gronckle Iron. No recipe uses it yet.
 """),
-    ('whispering_death', 'Whispering Death', 'bookofdragons:whispering_death_egg', 'Boulder class. 136 to 160 health.', """
+    ('whispering_death', 'Whispering Death', 'bookofdragons:whisperingdeath_scales', 'Boulder class. 136 to 160 health.', """
 $(l)Where$(): from day 12, in big dark caves at least 40 blocks down and at y0 or lower under mountains and badlands, or in dripstone caves and the deep dark at least 30 blocks down. Two are never within 192 blocks of each other.
 
 $(l)Attack$(): a stream of fire, about 7 damage, reaching 25 blocks.
@@ -791,12 +781,11 @@ $(l)Attack$(): flaming drool, about 2 damage plus 4 seconds of fire, and a bite 
 It can't be hurt by fire, runs from most monsters, and hunts chickens and rabbits.
 """),
 ]
-# the index fits 98px, so a long name is shortened there and kept whole on the picture
-BOD_FULL = {'monstrous_nightmare': 'Monstrous Nightmare'}
+BOD_LOOKS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'book_style', 'dragon_looks.json')))   # one real dragon's genes each: without them the mod has no skin to draw
 for i, (did, name, icon, caption, text) in enumerate(BOD_DRAGONS):
     # the AOF book screen draws no caption under a creature, so the class line opens the text
     entry('dragons', f'bod_{did}', name, icon, caption + '\n' + text, sort=9 + i,
-          lead=[creature(f'bookofdragons:{did}', BOD_FULL.get(did, name))])
+          lead=[creature(f'bookofdragons:{did}{{Genetics:{BOD_LOOKS[did]}}}', name)])
 
 # ================================================================ BOSSES
 entry('bosses', 'cataclysm', 'Cataclysm', 'cataclysm:ignitium_ingot', """
@@ -1142,11 +1131,11 @@ Every tier also makes an $(item)Essence Staff$(). Here they are spell staves: th
 TERMS = {
     "Traveler's Staff": 'aof_buddies:traveler_staff',
     'Bloom Pollen': 'mysticalbees:bloom_pollen', 'Garden Post': 'mysticalbees:garden_post', 'Honeycomb Wreath': 'mysticalbees:honeycomb_wreath', 'Bloom Bundle': 'mysticalbees:bloom_bundle', 'Charged Pollen': 'mysticalbees:charged_pollen',
-    'Warding Pollen': 'mysticalbees:warding_pollen', 'Sovereign Pollen': 'mysticalbees:sovereign_pollen',
-    'Honeybloom': 'mysticalagriculture:honeybloom_seeds', 'Stormbloom': 'mysticalagriculture:stormbloom_seeds',
-    'Wardlace': 'mysticalagriculture:wardlace_seeds', 'Crownflower': 'mysticalagriculture:crownflower_seeds',
-    'Nursery Wax': 'mysticalbees:nursery_wax', 'Storm Resin': 'mysticalbees:storm_resin', 'Ward Resin': 'mysticalbees:ward_resin',
-    'Royal Resin': 'mysticalbees:royal_resin', 'Storm Core': 'mysticalbees:storm_core', 'Plating': 'mysticalbees:stormforged_chestplate_plating',
+    'Honeybloom': 'mysticalagriculture:honeybloom_seeds', 'Crown': 'mysticalagriculture:crownflower_seeds',
+    'Stormbloom': 'mysticalagriculture:stormbloom_seeds', 'Cinderbloom': 'mysticalagriculture:cinderbloom_seeds',
+    'Rimebloom': 'mysticalagriculture:rimebloom_seeds', 'Mossbloom': 'mysticalagriculture:mossbloom_seeds',
+    'Duskshade': 'mysticalagriculture:duskshade_seeds', 'Sorting Station': 'aof_industry:sorting_station',
+    'Storm Core': 'mysticalbees:storm_core', 'Plating': 'mysticalbees:stormforged_chestplate_plating',
     'Stormcharged Arrow': 'mysticalbees:stormcharged_arrow',
     'Altar': 'aether:altar',
     'Source Jar': 'ars_nouveau:source_jar', 'Imbuement Chamber': 'ars_nouveau:imbuement_chamber', 'Novice Spell Book': 'ars_nouveau:novice_spell_book',
@@ -1211,11 +1200,11 @@ TC = 'slimeknights.tconstruct.library.client.book.TinkerBook#'
 GUIDES = {   # key: (name, kind, id, icon)
     'irons':      ("the Iron's Spells guide", 'patchouli', 'irons_spellbooks:iss_guide_book', 'irons_spellbooks:iron_spell_book'),
     'ars':        ('the Worn Notebook', 'patchouli', 'ars_nouveau:worn_notebook', 'ars_nouveau:worn_notebook'),
-    'bees':       ('the Big Book of Bees', 'patchouli', 'productivebees:guide', 'productivebees:guide_book'),
-    'apotheosis': ('the Chronicle of Shadows', 'patchouli', 'apotheosis:apoth_chronicle', 'apotheosis:book'),
-    'mystical':   ('the Mystical Agriculture guide', 'patchouli', 'mysticalagriculture:guide', 'mysticalagriculture:guide_book'),
-    'mysticalbees': ('the Mystical Bees Field Guide', 'patchouli', 'mysticalbees:field_guide', 'mysticalbees:field_guide'),
-    'industry':   ("the Artificer's Journal", 'patchouli', 'aof_industry:artificers_journal', 'aof_industry:artificers_journal'),
+    'bees':       ('the Big Book of Bees', 'patchouli', 'productivebees:guide', 'patchouli:guide_book{"patchouli:book":"productivebees:guide"}'),
+    'apotheosis': ('the Chronicle of Shadows', 'patchouli', 'apotheosis:apoth_chronicle', 'patchouli:guide_book{"patchouli:book":"apotheosis:apoth_chronicle"}'),
+    'mystical':   ('the Mystical Agriculture guide', 'patchouli', 'mysticalagriculture:guide', 'patchouli:guide_book{"patchouli:book":"mysticalagriculture:guide"}'),
+    'mysticalbees': ('the Mystical Bees Field Guide', 'patchouli', 'mysticalbees:field_guide', 'patchouli:guide_book{"patchouli:book":"mysticalbees:field_guide"}'),
+    'industry':   ("the Artificer's Journal", 'patchouli', 'aof_industry:artificers_journal', 'patchouli:guide_book{"patchouli:book":"aof_industry:artificers_journal"}'),
     'twilightdelight': ('the Twilight Delight guide', 'patchouli', 'twilightdelight:twilight_guide', 'twilightdelight:aurora_pie'),
     'tinkers':    ('Materials and You', 'mantle', TC + 'MATERIALS_AND_YOU', 'tconstruct:materials_and_you'),
     'smeltery':   ('Puny Smelting', 'mantle', TC + 'PUNY_SMELTING', 'tconstruct:puny_smelting'),
@@ -1257,8 +1246,7 @@ for cat, eid, data in ENTRIES:
             continue
         name, kind, gid, icon = GUIDES[k]
         data['pages'].append({"type": "patchouli:aof_guide", "kind": kind, "id": gid, "name": name,
-                              "item": icon, **({"title": "Further Reading"} if n == 0 else {}),
-                              "text": f"{name[0].upper() + name[1:]} has everything on this, in full. You don't need the book itself to open it here."})
+                              "item": icon, **({"title": "Further Reading"} if n == 0 else {})})
 # ---- anchors + links: every purple word becomes a link to the page about it
 def _anchor(k): return re.sub(r'[^a-z0-9_]', '_', k.split(':', 1)[1]).strip('_')
 INDEX = {}
@@ -1317,5 +1305,11 @@ recipes = sorted({p[k] for _, _, e in ENTRIES for p in e['pages'] for k in ('rec
 items = sorted({p['item'] for _, _, e in ENTRIES for p in e['pages'] if 'item' in p}
                | {m for _, _, e in ENTRIES for m in e.get('extra_recipe_mappings', {})} | {e['icon'] for _, _, e in ENTRIES}
                | {c[3] for c in CATS})
-json.dump({'recipes': recipes, 'items': items}, open('/tmp/fbook_refs.json', 'w'))
+items = sorted({i for x in items if '{' not in x for i in x.split(',')})
+_t = os.path.join(sys.argv[1], 'kubejs', 'server_scripts', 'checks', 'fairytale_test.js')   # the in-game self-test checks the same lists
+if os.path.exists(_t):
+    _s = open(_t, encoding='utf-8').read()
+    for _k, _v in (('FTT_BOOK_ITEMS', items), ('FTT_BOOK_RECIPES', recipes)):
+        _s = re.sub(r'const ' + _k + r' = \[.*?\]\n', lambda m: f'const {_k} = {json.dumps(_v)}\n', _s, flags=re.S)
+    open(_t, 'w', encoding='utf-8').write(_s)
 print(len(ENTRIES), 'entries,', sum(len(e[2]['pages']) for e in ENTRIES), 'pages,', len(recipes), 'recipes,', len(items), 'items')
