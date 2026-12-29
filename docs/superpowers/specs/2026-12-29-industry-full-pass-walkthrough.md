@@ -185,3 +185,7 @@ Owner's answers 29 Dec 16:54 UTC:
 
 ## Stop 6: decor and working pieces (sent 29 Dec)
 Six building families and eight working pieces offered; the Rain Barrel among them. Waiting.
+- Owner, 29 Dec 17:34 UTC: "Not everything needs to be metal and machine oriented. There can be blocks and items slightly
+  outside the realm of the mod to make it more entertaining and fun". Fun pieces offered (clockwork toys, music box, sky
+  lanterns, chimney pot, snow globe, kettle, mailbox); three of the first list flagged as near Supplementaries (clock, crank,
+  cog block). Waiting.
