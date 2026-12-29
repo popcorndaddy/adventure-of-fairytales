@@ -1,7 +1,6 @@
 package com.aof.buddies.book.client;
 
 import com.aof.buddies.BuddiesMod;
-import com.aof.buddies.book.BookConfig;
 import com.aof.buddies.book.BookContents;
 import com.aof.buddies.book.BookContents.CompanionEntry;
 import com.aof.buddies.book.BookContents.SpeciesEntry;
@@ -258,8 +257,8 @@ public class BookOfCreaturesScreen extends Screen {
 
     /** Page text: the Minecraft font, or the smooth book face when the reader has switched it on. */
     private MutableComponent text(String s, Role role) {
-        boolean readable = BookConfig.readable();
-        ResourceLocation f = role == Role.HAND ? (readable ? READ_ITALIC : HAND) : (readable ? READ : null);
+        boolean readable = com.aof.buddies.books.BookPrefs.readable();
+        ResourceLocation f = !readable ? null : role == Role.HAND ? READ_ITALIC : READ;
         MutableComponent c = Component.literal(s);
         return f == null ? c : c.withStyle(st -> st.withFont(f));
     }
@@ -330,7 +329,7 @@ public class BookOfCreaturesScreen extends Screen {
         if (spread < spreads.size() - 1) sprite(g, BookArt.ARROW_NEXT, bx + 229, by + 145);
 
         int[] btn = buttonRect();
-        sprite(g, BookConfig.readable() ? BookArt.BUTTON_ON : BookArt.BUTTON_OFF, btn[0], btn[1]);
+        sprite(g, com.aof.buddies.books.BookPrefs.readable() ? BookArt.BUTTON_ON : BookArt.BUTTON_OFF, btn[0], btn[1]);
         if (in(mx, my, btn)) tooltip(btn[0] - 52, btn[1] - 23, List.<String[]>of(new String[]{"Easier reading", null}, new String[]{"Switches the page font", "faint"}));
 
         g.pose().pushPose();
@@ -348,13 +347,13 @@ public class BookOfCreaturesScreen extends Screen {
     private void drawIndex(GuiGraphics g, int index, int mx, int my) {
         int lx = bx + BookArt.TEXT_LEFT[0], rx = bx + BookArt.TEXT_RIGHT[0], top = by + pageTop();
         int first = index == 0 ? 0 : ROWS_PER_PAGE + (index - 1) * 2 * ROWS_PER_PAGE;
-        int y = header(g, lx, top, index == 0 ? tab.title : tab.title + ", continued");
+        int y = header(g, lx, top, index == 0 ? tab.title : tab.title + ", continued") + 2;
         if (rows.isEmpty()) draw(g, tab == Tab.COMPANIONS ? "No companions yet." : "Nothing here yet.", lx, y, BookArt.P3, Role.BODY);
         for (int i = first; i < Math.min(rows.size(), first + ROWS_PER_PAGE); i++, y += 20) drawRow(g, rows.get(i), lx, y, mx, my);
         if (index == 0) {
             drawNotes(g, rx, top);
         } else {
-            y = top + 18;
+            y = top + 20;
             for (int i = first + ROWS_PER_PAGE; i < Math.min(rows.size(), first + 2 * ROWS_PER_PAGE); i++, y += 20) drawRow(g, rows.get(i), rx, y, mx, my);
         }
     }
@@ -629,7 +628,7 @@ public class BookOfCreaturesScreen extends Screen {
             if (t != tab && in(mx, my, tabRect(t))) { tab = t; spread = 0; spreads.clear(); rebuild(); pageSound(); return true; }
         }
         if (in(mx, my, buttonRect())) {
-            BookConfig.setReadable(!BookConfig.readable());
+            com.aof.buddies.books.BookPrefs.setReadable(!com.aof.buddies.books.BookPrefs.readable());
             rebuild();
             minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1f));
             return true;

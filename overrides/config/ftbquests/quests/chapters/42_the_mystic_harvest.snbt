@@ -35,7 +35,7 @@
 			order: 1
 			rotation: 0.0d
 			width: 9.0d
-			x: 0.0d
+			x: -2.4d
 			y: -20.09444444444444d
 		}
 		{
@@ -100,7 +100,7 @@
 			rotation: 0.0d
 			width: 3.1500000000000004d
 			x: -2.4d
-			y: -13.850000000000001d
+			y: -18.45d
 		}
 	]
 	order_index: 4
@@ -544,7 +544,7 @@
 			]
 			title: "The Awakening Altar"
 			x: -2.4d
-			y: -12.8d
+			y: -17.4d
 		}
 		{
 			dependencies: ["5B5A6A1F813B7C69"]

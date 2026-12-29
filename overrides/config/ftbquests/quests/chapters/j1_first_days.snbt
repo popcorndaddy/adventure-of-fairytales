@@ -1958,7 +1958,7 @@
 		}
 		{
 			dependencies: ["23F0D37F56735A82"]
-			description: ["The Ember Boiler heats every machine its Brass Heat Pipes reach, so one fire can run several machines."]
+			description: ["The Ember Generator heats every machine its Brass Heat Pipes reach, so one fire can run several machines."]
 			icon: "aof_industry:ember_boiler"
 			id: "101A29CB56F51337"
 			rewards: [

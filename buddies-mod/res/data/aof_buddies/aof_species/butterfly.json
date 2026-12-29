@@ -19,7 +19,7 @@
   "modules": [],
   "capabilities": ["fly"],
   "guide": {
-    "description": "Small glowing butterflies that drift where they appear. Wild ones come in nine colours.",
+    "description": "Small glowing butterflies that drift where they appear. Wild ones come in nine colors.",
     "danger": "harmless",
     "role": "Ambient",
     "activity": "Day",

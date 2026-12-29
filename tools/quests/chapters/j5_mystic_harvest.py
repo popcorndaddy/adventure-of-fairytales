@@ -51,7 +51,7 @@ ch.q('master', 'Master Infusion Crystal', MA + 'master_infusion_crystal', at=(0,
 ch.q('supremium', 'Supremium', MA + 'supremium_essence', at=(0, -12.8), section='main', deps=['master'],
      tasks=[item(MA + 'supremium_essence', 8)], rewards=[give('create:blaze_cake', 4), xp(500)],
      desc=['Mix 4 Imperium Essence with the Master Infusion Crystal in a heated mixer.'])
-ch.row('awaken', 'supremium', (-2.4, -12.8), step=L, entries=[
+ch.row('awaken', 'supremium', (-2.4, -17.4), step=L, entries=[
     ('awakening', 'The Awakening Altar', MA + 'awakening_altar', [item(MA + 'awakening_altar')], [crate('epic'), xp(1000)],
      ['The Awakening Altar is built with Ignitium from Ignis. It turns Supremium gear into Awakened Supremium.']),
 ])
