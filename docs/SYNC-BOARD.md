@@ -66,6 +66,7 @@ still needed.
 
 ## PC
 Colten's PC: free. Installed 25 Dec 00:30: Buddies 1.33.0, Industry 1.16.0, Mystical Bees 1.6.0 (hashes checked).
+Added 28 Dec: skinlayers3d-forge-1.11.1-mc1.20.1.jar (loads on the next launch).
 Recycle Bin backups: Buddies 1.32.0, Industry 1.15.0, Mystical Bees 1.5.0 (older ones purged on the owner's standing OK).
 
 popcorndaddy's PC: gets releases through the updater or the pack zip only.
@@ -102,6 +103,7 @@ New tasks continue from #216.
 | 204 | Plain-English text audit of lang files, books and quests (briefing §5) | open | PROPOSED | Someone to claim it | - | lang files, books, quests | 16 Dec |
 | 207 | Storage & Industry art rework to maximum quality: hand-draw every face (about 4 px and up) of the Mechanical Press (all four tiers, platen, nut), Hand Crank, Ember Boiler (off and lit) and Brass Heat Pipe (cold and hot), using the models in `tools/industry_art/kit/models.py` (depth already built). Owner rejected the flat art 19 Dec ("no depth or texture or color"; the Sorting Crate and Create are the standard; maximum quality is a requirement). Read `docs/handoff/2026-12-19-industry-chapter1.md` (22:40 update) first | Duet | OPEN, assigned by Colten 19 Dec 22:30 | Owner approval of close-up and play-distance previews (zview) beside the crate and Create | branch from `main-session/industry-ch1` | `tools/industry_art/kit/`, the press, crank, boiler and pipe textures and models | 19 Dec |
 | 209 | Book of Dragons: tamed dragons fully obedient (staff and commands, no refusals) and friendly to everyone on the owner's team from the moment they're tamed; teammates can command and ride them. Done from our side in Buddies (mixins into Fauna Engine plus a team helper), no change to their jar | Main | CLAIMED 19 Dec 22:55 (Colten 22:45) | Owner's in-game check with a teammate | `main-session/dragon-teamwork` | `buddies-mod/src/com/aof/buddies/team/`, `buddies-mod/src/com/aof/buddies/compat/dragons/`, the new mixins | 19 Dec |
+| 217 | Add 3D Skin Layers (tr7zw, client-side) so raised skin parts render in 3D (owner, 28 Dec: "you can add the mod if needed") | Colten's skin chat (Claude) | IMPLEMENTED: `manifest.json` (521480 / 7857555, 1.11.1 Forge 1.20.1) and `modlist.html`. Jar already in Colten's instance (SHA-512 matches Modrinth). No pack version bump | Main: merge and put it in the next release; first launch with the mod | `main-session/3d-skin-layers` | `manifest.json`, `modlist.html` | 28 Dec |
 | - | popcorndaddy's open pull requests #3 (Withered Sentinel animations, into `unpack-pack`) and #4 (Rootstock kit) | popcorndaddy | Stay as they are (Colten, 16 Dec) | His decision | `feature/sentinel-animations`, `feature/rootstock` | his files | 16 Dec |
 
 ## Requests (ask someone for a change in their files)
