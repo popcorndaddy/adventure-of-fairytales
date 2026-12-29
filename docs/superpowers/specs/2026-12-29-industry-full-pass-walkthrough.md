@@ -104,3 +104,8 @@ machines and parts and functions. I am ok with that. I really do mean EVERYTHING
   Upgrade cut): "yes!" APPROVED.
 - "how will the void link work through dimensions? like if i have a pump in the nether and a tank in the overworld how would i
   connect the two with the void link?" Pairing and chunk loading proposed, waiting.
+- Void Link: crafted as a linked pair, one link at each end of a pipe line, and each keeps its own chunk loaded (config
+  switch for servers): "yes". APPROVED.
+
+## Stop 3: moving and storing (sent 29 Dec)
+Questions: the Sorting Station's job once the Core sorts; the Reclaimer as a fire machine; pipe tiers; the Mixing Vat's heat.
