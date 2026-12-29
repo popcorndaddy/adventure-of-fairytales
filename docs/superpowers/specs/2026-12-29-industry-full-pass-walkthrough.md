@@ -303,3 +303,5 @@ Owner's answers 29 Dec 18:38 UTC:
 
 ## Batch 2 previews (29 Dec)
 - Group 1 sent 20:58 UTC: metal blocks (Emberbrass from gold block, Moonsilver and Steel from iron block, Runesteel from gold block with one engraved glowing rune, Cinderite from netherite block), raw Emberstone, Moonsilver and Cinderite blocks (raw iron block), Emberbrass, Steel, Runesteel and Cinderite nuggets (gold and iron nuggets), all recoloured by tone rank onto each metal's own ramp.
+- Owner 21:04 UTC: group 1 "They look good" (APPROVED).
+- Group 2 sent 21:15 UTC: Cinderite ingot (approved ingot grid, glowing cinders as its mark), raw (vanilla raw iron), crushed, sifted, plate (ours), Blazing Charge (Ember Charge, white-hot), ores on blackstone and basalt (our Emberstone clusters mirrored).
