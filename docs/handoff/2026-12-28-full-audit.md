@@ -1,6 +1,6 @@
 # Handoff: everything together, and a full audit (board row 233)
 
-Status: IMPLEMENTED + TESTED on a light test pack; READY FOR the owner's in-game check. Branch `main-session/full-audit-28dec`.
+Status: IMPLEMENTED + TESTED on a light test pack; installed on Colten's PC on 28 Dec for his in-game check, not released. Branch `main-session/full-audit-28dec`.
 Written by Main (audit chat), 28 Dec 2026. Mods: Buddies 1.34.0, Industry 1.17.0, Mystical Bees 1.7.0, Weather 1.0.1, Title 1.0.0.
 
 ## What is on the branch
@@ -28,11 +28,15 @@ Written by Main (audit chat), 28 Dec 2026. Mods: Buddies 1.34.0, Industry 1.17.0
 
 ## Tested, and how
 - A real client with about 115 of the pack's mods: every page of the three books photographed, every link clicked, all of our screens
-  opened at GUI scales 2 to 5, all six quest chapters, the three caves placed in the world. Bee self-test 466 checks.
-- The full pack (320+ mods) reached the title screen. It is too heavy for the test machine to play in.
+  opened at GUI scales 2 to 5, all six quest chapters, the three caves placed in the world. Bee self-test 466 passed, 0 failed.
+- The full pack (387 mods with libraries) started with the final jars, with no errors from our mods or scripts. It is too heavy for the test machine to play in.
 
 ## Not tested
 - Playing the full pack; two players; sounds by ear; caves found by exploring (they were placed by command).
+
+## Before a release
+- The owner's check in game, then the pack version, README notes and the merge to `main`. Players' updaters follow `main`, so nothing reaches
+  anyone else until then.
 
 ## Open
 - Bee materials in Storage and Industry recipes, Chipped variants, and whether a Source Bee already exists (Duet's requests).
