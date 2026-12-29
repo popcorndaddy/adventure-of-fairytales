@@ -238,3 +238,7 @@ Second list:
    only with 15+ teas; proposal sent.
 8. Mailbox: "this is cool but not needed, unless bramble can interact and add mail to it as well". Kept only with Bramble
    (Buddies' courier); proposal sent.
+- Kettle with 15+ teas from any mod's plants, and the Mailbox with Bramble (Buddies' courier) carrying the mail: "Yes"
+  (29 Dec 18:12 UTC). Both APPROVED. The Mailbox needs a small Buddies change.
+
+## Stop 7: art, recipe shapes, quests, journal, the in-game pass (sent 29 Dec)
