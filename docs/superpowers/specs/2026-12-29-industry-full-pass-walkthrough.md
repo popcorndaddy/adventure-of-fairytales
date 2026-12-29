@@ -163,3 +163,4 @@ missing quite a bit of depth and items and ways to play it, it feels a little na
 Diagnosis sent: one ladder of machines that mostly make parts for more machines; little made for the rest of the game; no gear,
 world automation, building or discovery branches; systems that rarely combine; flat art. Proposed: branches beside the main
 ladder (gear you carry, automating the world, discovery), drafted as a new stop before decor. Waiting.
+- "Draft the branches" (29 Dec 16:11 UTC). Draft: `2026-12-29-industry-branches-draft.md`, 13 pieces, waiting.
