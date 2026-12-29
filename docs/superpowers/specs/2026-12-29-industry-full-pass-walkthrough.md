@@ -171,3 +171,4 @@ dimensions in different ways, any more ideas are really welcome."
 APPROVED: Builder's Wand, Grapple, Ember Satchel, Harvester, Tree Feller, Rancher, Sprinkler, abandoned workshops, rare
 shapes, Artificer villager. CUT: Prospector's Spectacles, Block Breaker and Placer, Ember Lamp. NEW ASK: a block that keeps
 AOF Weather's weather out of an area, at least a whole chunk (proposal sent). More ideas welcome (sent).
+- New ideas (Lava Well, Rain Barrel, Sky Anchor, Artificer's Map): "I don't really like and of these other ideas". CUT.
