@@ -314,3 +314,7 @@ Owner's answers 29 Dec 18:38 UTC:
   and second design without it being too crowded"; charge: "it can't be a fire charge it looks throwable, it's a fuel
   source". v3: the four largest v1 clusters, glowing brightest inside, with short vein tails; Blazing Charge as a fuel, two
   options: A Cinder Briquette (vanilla brick, two brass straps) or B Cinder Lump (vanilla coal, one brass wrap).
+- Owner 21:38 UTC: "The ores are good, the random lines are weird as hell, we will just stick with the charge design
+  originally created. Your redesigned version of it" -> ore v3 APPROVED; Blazing Charge = the first version (the Ember
+  Charge canister made hotter, white core, crimson shell), APPROVED. The brick and lump options are dropped.
+  Batch 2 group 2 (Cinderite) all approved.
