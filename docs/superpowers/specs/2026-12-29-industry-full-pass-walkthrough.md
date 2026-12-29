@@ -9,6 +9,11 @@ changed, cut, adjusted or ANYTHING we walk through and talk through it together,
 passed over or assumed. We give it one big pass and make it a FULL mod." Then: "Exactly how we just finished with mythical
 bees i want to do that with this exactly."
 
+Owner, 29 Dec, on the audit: "Yeah every bit of this needs fixing, if we need to add more ores. More machines, different
+piles, change the way things work or literally anything else we do each step together. I'm 100% fine with making this mod
+double the size if needed. I want this mod to be quite extensive and elaborate but simple enough for players to understand
+and play while still maintaining its core values and purposes."
+
 ## Stops (play order)
 1. The workshop and power (Ch 1 to 4): two fuel burners, the "Ember Generator" name, the Parts Pouch.
 2. Metals and ore (Ch 5 to 6): metal blocks and nuggets, other mods' ores, steel and Runesteel.
