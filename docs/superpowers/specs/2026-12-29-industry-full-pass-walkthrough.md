@@ -204,3 +204,37 @@ Owner's answers 29 Dec 17:48 UTC (read as: 1-6 the fun list, 7-14 the first list
 - Rain Barrel: "yes". KEPT.
 - Not answered yet: Chimney Pot, Kettle, Mailbox; plating, catwalks and railings, casings, Resonant Slate stone, framed glass
   and lamps.
+Owner's clarified answers 29 Dec 18:07 UTC (these replace the 17:48 reading):
+First list:
+1. Metal plating: "I'm fine with the more metal type of blocks if we have a metal workshop type of block that works the same way
+   as a stonecutter but for metal blocks, with a bunch of variants and stuff for them all, not just our blocks but other mods
+   and vanilla blocks". KEPT with a new Metal Cutter (a stonecutter for metal blocks, any metal by tag).
+2. Grates: "this would be cool. Like before. This doesn't need to be modded materials only, you can have iron and copper
+   variants and other things. Make this a little more broad.. that goes with everything". KEPT; rule: decor in vanilla metals
+   too, broad, for everything.
+3. Catwalks and railings: "this isn't actually a bad idea. Again with multiple types of them, it should have stairs and stuff
+   to so they line up properly with catwalks and other blocks." KEPT, several types, with catwalk stairs.
+4. Machine casings: "not needed". CUT.
+5. Resonant Slate stone: "this is fine, I want a bunch of these kinds of blocks workable in a stonecutter so they have multiple
+   variants". KEPT, many stonecutter variants.
+6. Framed glass and lamps: "I'm fine with this". KEPT.
+7. Wall clock: "yes, it should show real world time based on your computer location or Minecraft day time so you can change it
+   how you want it". KEPT, switchable real time or game time.
+8. Fill Gauge: "pointless, jade does this for us". CUT. 9. Display Plate: "also pointless". CUT.
+10. Tool Rack: "I like this. Alongside a tool belt you can wear in a slot that holds 6 items to free up inventory space, it's key
+    pulls up a wheel with all the items stored in it so you can select one and it will auto pull it into that hot bar slot".
+    KEPT, plus the Tool Belt.
+11. Gear Wall: "pointless". CUT. 12. Heat Gauge: "extremely pointless". CUT. 13. Crank Lever: "also pointless we have a crank
+    already." CUT. 14. Rain Barrel: "yes". KEPT.
+Second list:
+1. Clockwork Mouse: "wtf even is this, no". CUT. 2. Songbird: "No". CUT.
+3. Music Box: "yes, but it should be something small you can also carry with you and it plays while in your hotbar or in your
+   hand, and changing tunes is as easy as shift right clicking the old one out and holding the new one ontop of the icon and
+   right clicking it to put it in". KEPT as a carried item with swappable tunes.
+4. Sky Lanterns: "this is cool, allow dyes to make different colors of them, and multiple sizes would be cool". KEPT.
+5. Chimney Pot: "not needed". CUT.
+6. Snow Globe: "yes this would be super cool. There should be a decent amount of these to collect". KEPT, a collectable set.
+7. Kettle: "you would need a whole bunch of brew able drinks and teas. Like at least 15 or more that do different things". Kept
+   only with 15+ teas; proposal sent.
+8. Mailbox: "this is cool but not needed, unless bramble can interact and add mail to it as well". Kept only with Bramble
+   (Buddies' courier); proposal sent.
