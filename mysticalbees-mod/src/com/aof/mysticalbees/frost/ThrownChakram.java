@@ -66,7 +66,11 @@ public class ThrownChakram extends Projectile {
             LivingEntity first = null;
             double best = -1;
             for (LivingEntity m : level.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(FrostRules.THROW_RANGE), StormAbilities::validTarget)) {
-                Vec3 to = m.getBoundingBox().getCenter().subtract(p.getEyePosition());
+                // the part of the mob level with the player's eyes, or as near to it as its body reaches: a mob right in front counts as aimed at
+                var body = m.getBoundingBox();
+                Vec3 eye = p.getEyePosition(), mid = body.getCenter();
+                Vec3 level0 = new Vec3(mid.x, net.minecraft.util.Mth.clamp(eye.y, body.minY, body.maxY), mid.z).subtract(eye), to = mid.subtract(eye);
+                if (level0.normalize().dot(look) > to.normalize().dot(look)) to = level0;
                 if (!FrostRules.inCone(look.x, look.y, look.z, to.x, to.y, to.z) || !p.hasLineOfSight(m)) continue;
                 double cos = to.normalize().dot(look);
                 if (cos > best) { best = cos; first = m; }

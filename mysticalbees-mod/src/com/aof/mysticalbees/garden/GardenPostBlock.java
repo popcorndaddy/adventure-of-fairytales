@@ -131,7 +131,11 @@ public class GardenPostBlock extends Block implements EntityBlock {
         if (takeBack) {
             ItemStack charm = post.takeCharm();
             if (charm.isEmpty()) return InteractionResult.PASS;
-            if (!player.getInventory().add(charm)) player.drop(charm, false);
+            // beside the hand, not into it: a charm landing in the empty hand would be hung straight back by the next click
+            var inv = player.getInventory();
+            int slot = inv.getSlotWithRemainingSpace(charm);
+            for (int i = 0; slot < 0 && i < inv.items.size(); i++) if (i != inv.selected && inv.items.get(i).isEmpty()) { inv.setItem(i, charm.copy()); charm.setCount(0); break; }
+            if (!charm.isEmpty() && !inv.add(charm)) player.drop(charm, false);
             level.playSound(null, pos, net.minecraft.sounds.SoundEvents.ITEM_FRAME_REMOVE_ITEM, net.minecraft.sounds.SoundSource.BLOCKS, 1.0f, 1.0f);
             return InteractionResult.CONSUME;
         }

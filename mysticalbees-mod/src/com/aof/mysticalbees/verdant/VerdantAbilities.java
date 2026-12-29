@@ -226,8 +226,9 @@ public class VerdantAbilities {
     /** Verdant Grace: Regeneration I for the wearer and every player within 6 blocks, and an extra growth tick for some crops within 4. */
     public static int grace(ServerPlayer p) {
         ServerLevel level = p.serverLevel();
+        p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, VerdantRules.GRACE_REGEN_TICKS, 0, true, true));
         for (Player q : level.getEntitiesOfClass(Player.class, p.getBoundingBox().inflate(VerdantRules.GRACE_RADIUS))) {
-            if (q.distanceToSqr(p) > VerdantRules.GRACE_RADIUS * VerdantRules.GRACE_RADIUS) continue;
+            if (q == p || q.distanceToSqr(p) > VerdantRules.GRACE_RADIUS * VerdantRules.GRACE_RADIUS) continue;
             q.addEffect(new MobEffectInstance(MobEffects.REGENERATION, VerdantRules.GRACE_REGEN_TICKS, 0, true, true));
         }
         int grown = 0;

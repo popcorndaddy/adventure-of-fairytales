@@ -1448,9 +1448,7 @@ public final class SelfTest {
 
             // built-in enchantments and armour resistances
             ItemStack helm = MysticalBees.STORMFORGED_HELMET.get().getDefaultInstance();
-            check(helm.getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.ALL_DAMAGE_PROTECTION) == 5
-                    && helm.getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.RESPIRATION) == 3,
-                    "Set helmet has Protection V and Respiration III built in", null);
+            check(!helm.isEnchanted(), "Set armour has no enchantments built in (owner, 27 Dec)", null);
             check(MysticalBees.THUNDERSTRIKE_HAMMER.get().getDefaultInstance().getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS) == 5,
                     "Thunderstrike Hammer has Sharpness V built in", null);
             check(com.aof.mysticalbees.storm.StormAbilities.isMagicPublic(level.damageSources().magic()),
@@ -1468,7 +1466,8 @@ public final class SelfTest {
             double want = Math.min(40, cap);   // vanilla caps armour at 30; AttributeFix in the pack lets all 40 count
             check(Math.abs(armour - want) < 0.01, "Full set gives 40 armour (" + want + " under this pack's cap)", "got " + armour);
             double tough = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS);
-            check(Math.abs(tough - Math.min(28, ((net.minecraft.world.entity.ai.attributes.RangedAttribute) net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS).getMaxValue())) < 0.01, "Full set gives 28 toughness", "got " + tough);
+            // at least: the pack's gear buff (weapon_and_armor_buffs.js) adds 30% of the armour value to every worn piece's toughness
+            check(tough > -0.01 + Math.min(28, ((net.minecraft.world.entity.ai.attributes.RangedAttribute) net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS).getMaxValue()), "Full set gives 28 toughness before the pack's gear buff", "got " + tough);
             double hp = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
             check(Math.abs(hp - 28) < 0.01, "Full set gives +4 hearts", "max health " + hp);
             // Charge and Souls
@@ -1800,8 +1799,12 @@ public final class SelfTest {
             fp.removeEffect(net.minecraft.world.effect.MobEffects.REGENERATION);
             com.aof.mysticalbees.verdant.VerdantAbilities.grace(fp);
             check(fp.hasEffect(net.minecraft.world.effect.MobEffects.REGENERATION), "Verdant Grace gives the wearer Regeneration", "no Regeneration");
+            for (EquipmentSlot es : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET})
+                fp.getAttributes().addTransientAttributeModifiers(fp.getItemBySlot(es).getAttributeModifiers(es));   // as the next tick would
             double hp = fp.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
             check(Math.abs(hp - 32) < 0.01, "The full Verdantforged set gives +6 hearts (4, and 2 more for its lean)", "max health " + hp);
+            for (EquipmentSlot es : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET})
+                fp.getAttributes().removeAttributeModifiers(fp.getItemBySlot(es).getAttributeModifiers(es));         // leave nothing on the test player
         } finally {
             for (EquipmentSlot sl : EquipmentSlot.values()) fp.setItemSlot(sl, saved[sl.ordinal()]);
             for (String k : List.of("mysticalbees_meters", "mysticalbees_verdant_fight", "mysticalbees_dagger_hits", "mysticalbees_lunge_until", "mysticalbees_lunge_hit", "mysticalbees_grace_seconds"))
@@ -1947,7 +1950,8 @@ public final class SelfTest {
             fp.getPersistentData().remove("mysticalbees_frost_shell");
             var big = new net.minecraftforge.event.entity.living.LivingHurtEvent(fp, level.damageSources().mobAttack(first), 12);
             MinecraftForge.EVENT_BUS.post(big);
-            check(Math.abs(big.getAmount() - 6) < 0.01 && com.aof.mysticalbees.frost.FrostAbilities.frozen(first), "Frost Shell halves a 6-heart hit and freezes the attacker", "amount " + big.getAmount());
+            // 9 is the same halved hit when Apothic Attributes happens to make it a critical one
+            check((Math.abs(big.getAmount() - 6) < 0.01 || Math.abs(big.getAmount() - 9) < 0.01) && com.aof.mysticalbees.frost.FrostAbilities.frozen(first), "Frost Shell halves a 6-heart hit and freezes the attacker", "amount " + big.getAmount());
             var again = new net.minecraftforge.event.entity.living.LivingHurtEvent(fp, level.damageSources().mobAttack(first), 12);
             MinecraftForge.EVENT_BUS.post(again);
             check(Math.abs(again.getAmount() - 12) < 0.01, "Frost Shell waits 20 seconds before the next one", "amount " + again.getAmount());
@@ -2001,7 +2005,8 @@ public final class SelfTest {
             first.hurt(level.damageSources().playerAttack(fp), 4);
             check(hurtCount(mobs) == 3 && mobs.get(1).isOnFire() && mobs.get(2).isOnFire() && heat.getAsInt() == 0,
                     "Flashpoint burns every mob around the target and empties the bar", "hurt " + hurtCount(mobs) + ", Heat " + heat.getAsInt());
-            check(first.getHealth() <= 500 - 4 - com.aof.mysticalbees.ember.EmberRules.FLASH_DAMAGE + 0.01, "Flashpoint adds 6 damage to the hit", "health " + first.getHealth());
+            // a husk's 2 armour takes up to a sixth off under Apotheosis' armour formula
+            check(first.getHealth() <= 500 - (4 + com.aof.mysticalbees.ember.EmberRules.FLASH_DAMAGE) * 0.83 + 0.01, "Flashpoint adds 6 damage to the hit", "health " + first.getHealth());
 
             // the greataxe's spin: a short wind-up is cancelled, a full one spends 30 Heat and the spin burns every mob around
             com.aof.mysticalbees.sets.Meters.setHeat(fp, 40);

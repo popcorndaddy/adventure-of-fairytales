@@ -300,7 +300,9 @@ public class BookOfCreaturesScreen extends Screen {
     }
 
     private static ResourceLocation sketch(String speciesId, boolean mini) {
-        return rl("textures/gui/creature_book/" + (mini ? "mini/" : "sketch/") + speciesId + ".png");
+        ResourceLocation id = ResourceLocation.tryParse(speciesId);      // "aof_buddies:butterfly": the sketch is a file in that mod's own assets
+        return id == null ? rl("textures/gui/creature_book/none.png")
+                : new ResourceLocation(id.getNamespace(), "textures/gui/creature_book/" + (mini ? "mini/" : "sketch/") + id.getPath() + ".png");
     }
 
     @Override
