@@ -136,3 +136,14 @@ Owner's answers 29 Dec 15:34 UTC:
 
 ## Stop 4: Resonance (sent 29 Dec)
 Questions: a job for the Resonant Heart; renaming our Echo Bloom; bonus pockets in other dimensions.
+Owner's answers 29 Dec 15:38 UTC:
+1. Resonant Heart in every Rune Core's ritual: "I like this idea I didn't know it had no use. The core is basically the "end
+   goal" and one of the strongest and most useful things in the game and the mod, so it makes sense getting it is a little
+   tedious and also makes you explore and work for it." APPROVED.
+2. Our Echo Bloom renamed Heart Crystal: "I'm totally fine with this change". APPROVED.
+3. Bonus pockets (Deep Dark larger, the Otherside richest and fastest, Alex's Caves), only when present: "I like this idea as
+   well". APPROVED.
+
+## Stop 5: runes, the Core and the Quarry (sent 29 Dec)
+Questions: the Kindling Sigil next to the Core's power; cross-mod ties through the pack's KubeJS; whether the Core stays the
+end goal with no extra capstone.
