@@ -40,7 +40,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)$(bold)Shepherd$()'s: animals in range grow up and breed again sooner.$(li)$(bold)Rich Soil$(): Farmer's Delight crops can drop an extra harvest, and Rich Soil spreads to the farmland round it.$(br2)JEI lists each charm's hook and numbers.",
+   "text": "$(li)$(bold)Shepherd$()'s: animals in range grow up and breed again sooner.$(li)$(bold)Rich Soil$(): Farmer's Delight crops can drop an extra harvest, and Rich Soil spreads to the farmland around it.$(br2)JEI lists each charm's hook and numbers.",
    "title": "More Charms"
   }
  ]

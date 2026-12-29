@@ -6,7 +6,7 @@
  "pages": [
   {
    "type": "patchouli:text",
-   "text": "A Garden Post has $(bold)three hooks$(), one for each kind of charm: $(bold)growth$() (the front), $(bold)Thriving$() (the side to its right) and $(bold)harvest$() (the other side). Charms help every crop round the post and never wear out.",
+   "text": "A Garden Post has $(bold)three hooks$(), one for each kind of charm: $(bold)growth$() (the front), $(bold)Thriving$() (the side to its right) and $(bold)harvest$() (the other side). Charms help every crop around the post and never wear out.",
    "title": "What It's For"
   },
   {

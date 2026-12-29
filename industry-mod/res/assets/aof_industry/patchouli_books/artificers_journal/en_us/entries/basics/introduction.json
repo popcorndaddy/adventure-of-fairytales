@@ -1,6 +1,6 @@
 {
  "name": "Introduction",
- "icon": "aof_industry:artificers_journal",
+ "icon": "patchouli:guide_book{\"patchouli:book\":\"aof_industry:artificers_journal\"}",
  "category": "aof_industry:basics",
  "sortnum": 0,
  "pages": [

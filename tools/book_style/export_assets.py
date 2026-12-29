@@ -111,7 +111,8 @@ def theme_json(book, spots, icons):
         "fonts": {"hand": f"{ns}:book_hand", "read": f"{ns}:book", "read_italic": f"{ns}:book_italic"},
         "sprites": spots,
         "tab_icons": icons,
-        **({"tab_spread": True, "contents_row": 15} if book == "adventure_book" else {}),
+        "contents_row": 15,                                   # icons are up to 14 px tall, so rows never touch
+        **({"tab_spread": True} if book == "adventure_book" else {}),
         **({"tab_spread": True} if book == "artificers_journal" else {}),   # 10 tabs: five down each side
     }
 
@@ -131,11 +132,11 @@ def item(book, res):
 def fonts_for_bees(book="field_guide"):
     """Copies aof_buddies' book fonts into another mod (Mystical Bees, Storage & Industry), with the namespace in each font file changed."""
     src, dst = BUDDIES, BOOKS[book]
-    for f in ("literata_regular.ttf", "literata_italic.ttf", "OFL-Literata.txt"):
+    for f in ("literata_regular.ttf", "literata_italic.ttf", "literata_bold.ttf", "OFL-Literata.txt"):
         (dst / "font").mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src / "font" / f, dst / "font" / f)
     (dst / "textures/font").mkdir(parents=True, exist_ok=True)
-    for name in ("book", "book_italic", "book_hand"):
+    for name in ("book", "book_italic", "book_bold", "book_hand"):
         t = (src / f"font/{name}.json").read_text().replace("aof_buddies:", NS[book] + ":")
         (dst / f"font/{name}.json").write_text(t)
 

@@ -16,7 +16,7 @@
   {
    "type": "patchouli:spotlight",
    "item": "mysticalagriculture:inferium_seeds",
-   "text": "Every step has its own entry in this book. Click any $(item)highlighted$() link to jump there, and look up any item in JEI (press $(k:show_recipe) or R) to see its recipes.",
+   "text": "Every step has its own entry in this book. Click any $(item)highlighted$() link to jump there, and click any item picture to see its recipe.",
    "link_recipe": true,
    "title": "Where to Start"
   }

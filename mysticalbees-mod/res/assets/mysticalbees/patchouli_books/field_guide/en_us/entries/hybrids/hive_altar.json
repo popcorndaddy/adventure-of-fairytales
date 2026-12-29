@@ -7,7 +7,7 @@
   {
    "type": "patchouli:crafting",
    "recipe": "mysticalbees:hive_altar_core",
-   "text": "4 Crown Essence round a Nether Star, Imperium Essence in the corners.",
+   "text": "4 Crown Essence around a Nether Star, Imperium Essence in the corners.",
    "title": "Hive Altar Core"
   },
   {
@@ -22,7 +22,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "The $(bold)Awakened Hive Altar$() runs $(bold)16$() at once in half the time. Two ways to make it, the same cost:$(li)Right-click a Hive Altar holding a Sempiternal Sanctum Essence, with the ingredients of Mystical Agriculture's Awakening Altar on the pedestals, one each.$(li)Right-click an Awakening Altar with a Hive Altar Core, a Sanctum Essence on the altar and the Hive offering round the ring.",
+   "text": "The $(bold)Awakened Hive Altar$() runs $(bold)16$() at once in half the time. Two ways to make it, the same cost:$(li)Right-click a Hive Altar holding a Sempiternal Sanctum Essence, with the ingredients of Mystical Agriculture's Awakening Altar on the pedestals, one each.$(li)Right-click an Awakening Altar with a Hive Altar Core, a Sanctum Essence on the altar and the Hive offering around the ring.",
    "title": "Awakened"
   },
   {

@@ -15,7 +15,7 @@ public final class Figure {
 
     /**
      * Draws a creature to fill its frame. Its real outline is measured first (Outline), because many mods' creatures are
-     * far larger, smaller or further off centre than their hitbox says. Small ones stop at 34 px to the block.
+     * far larger, smaller or further off centre than their hitbox says. Small ones stop at 40 px to the block.
      */
     public static void draw(GuiGraphics g, LivingEntity e, int x, int y, int w, int h, float zoom, float yaw) {
         float yb = e.yBodyRot, ybo = e.yBodyRotO, yr = e.getYRot(), yro = e.yRotO, xr = e.getXRot(), xro = e.xRotO, yh = e.yHeadRot, yho = e.yHeadRotO;
@@ -24,7 +24,7 @@ public final class Figure {
         float[] box = OUTLINES.computeIfAbsent(e, k -> Outline.of(k, pose));
         float scale, cx, cy;
         if (box.length == 4) {
-            scale = Math.min(34f * Math.max(1f, zoom), Math.min((w - 6) / (box[2] - box[0]), (h - 6) / (box[3] - box[1])));
+            scale = Math.min(40f * Math.max(1f, zoom), Math.min((w - 6) / (box[2] - box[0]), (h - 6) / (box[3] - box[1])));
             cx = x + w / 2f - scale * (box[0] + box[2]) / 2f;
             cy = y + h / 2f - scale * (box[1] + box[3]) / 2f;
         } else {                                             // couldn't be measured: go by the hitbox

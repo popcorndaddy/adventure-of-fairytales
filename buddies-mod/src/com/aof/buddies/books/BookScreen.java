@@ -110,7 +110,7 @@ public class BookScreen extends Screen {
         public int h() { return LINE; }
         public void draw(GuiGraphics g, int x, int y, int mx, int my) {
             x += dx;
-            if (bullet) g.fill(x - 5, y + 4, x - 3, y + 6, th.i0);
+            if (bullet) g.fill(x - 5, y + 3, x - 3, y + 5, th.i0);
             g.drawString(font, seq, x, y, th.i0, false);
             if (my < y || my >= y + LINE || mx < x || mx > x + W) return;
             Style st = font.getSplitter().componentStyleAtWidth(seq, mx - x);
@@ -573,7 +573,7 @@ public class BookScreen extends Screen {
             case CONTENTS -> {
                 out.add(new Header("Contents"));
                 for (BookModel.Category c : book.categories) out.add(new CategoryRow(c));
-                out.add(new Gap(PARA));
+                out.add(book.categories.size() <= 8 ? NEW_BOX : new Gap(PARA));   // a short list leaves the facing page for the welcome
                 para(out, book.landing, th.i0);
             }
             case CATEGORY -> {
@@ -795,7 +795,7 @@ public class BookScreen extends Screen {
                 if (el instanceof Gap) continue;                       // the page simply ends here
                 // the last line of a paragraph never goes over alone: it takes the line before it along
                 Line widow = el instanceof Line l && l.last && !l.lone && cur.size() > 2 && cur.get(cur.size() - 1) instanceof Line p
-                        && !p.last && cur.get(cur.size() - 2) instanceof Line q && !q.last ? p : null;
+                        && !p.last ? p : null;
                 if (widow != null) cur.remove(cur.size() - 1);
                 cur = new ArrayList<>();
                 boxes.add(cur);
@@ -819,7 +819,12 @@ public class BookScreen extends Screen {
             if (n == NEW_BOX) break;
             if (n instanceof Title) return need + n.h() + follows(all, i);
             need += n.h();
-            if (n instanceof Line l) { if (++lines == 2 || l.last) break; } else if (!(n instanceof Gap || n instanceof AnchorMark)) break;
+            if (n instanceof Line l) { if (++lines == 2 || l.last) break; } else if (!(n instanceof Gap || n instanceof AnchorMark)) {
+                // a picture's caption stays under it, if it is short
+                int cap = 0;
+                for (int j = i + 1; j < all.size() && all.get(j) instanceof Line l; j++) { cap += l.h(); if (l.last) { if (cap <= 2 * LINE) need += cap; break; } }
+                break;
+            }
         }
         return Math.min(need, BOX_H - el.h());
     }

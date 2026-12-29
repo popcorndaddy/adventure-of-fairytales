@@ -21,7 +21,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "$(li)$(bold)Mystical Flower$(): other hives nearby find flowers sooner.$(li)$(bold)Air$(): dropped items drift to the hive and fall into the container under it.$(li)$(bold)Fire$(): raw food dropped nearby comes out cooked.$(li)$(bold)Deepslate$(): explosions break no blocks near the hive.$(li)$(bold)Nether, Nether Quartz$(): fungi, Nether crops and budding amethyst grow faster.$(li)$(bold)Spider$(): webs Bee Silk round hostile mobs.",
+   "text": "$(li)$(bold)Mystical Flower$(): other hives nearby find flowers sooner.$(li)$(bold)Air$(): dropped items drift to the hive and fall into the container under it.$(li)$(bold)Fire$(): raw food dropped nearby comes out cooked.$(li)$(bold)Deepslate$(): explosions break no blocks near the hive.$(li)$(bold)Nether, Nether Quartz$(): fungi, Nether crops and budding amethyst grow faster.$(li)$(bold)Spider$(): webs Bee Silk around hostile mobs.",
    "title": "Everything Else"
   }
  ]

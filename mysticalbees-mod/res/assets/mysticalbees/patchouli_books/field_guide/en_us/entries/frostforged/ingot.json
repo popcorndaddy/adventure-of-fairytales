@@ -9,7 +9,7 @@
    "header": "Frostforged Ingot",
    "center": "minecraft:netherite_ingot",
    "output": "mysticalbees:frostforged_ingot",
-   "text": "A Netherite Ingot in the middle; Insanium Ingots, Crown Essence, the set bee's essence and the set pollen round it.",
+   "text": "A Netherite Ingot in the middle; Insanium Ingots, Crown Essence, the set bee's essence and the set pollen around it.",
    "i1": "mysticalagradditions:insanium_ingot",
    "i2": "mysticalbees:frost_essence",
    "i3": "mysticalagriculture:crownflower_essence",
@@ -26,11 +26,13 @@
   },
   {
    "type": "patchouli:crafting",
-   "recipe": "mysticalbees:sets/frostforged_helmet"
+   "recipe": "mysticalbees:sets/frostforged_helmet",
+   "recipe2": "mysticalbees:sets/frostforged_chestplate"
   },
   {
    "type": "patchouli:crafting",
-   "recipe": "mysticalbees:sets/frostforged_leggings"
+   "recipe": "mysticalbees:sets/frostforged_leggings",
+   "recipe2": "mysticalbees:sets/frostforged_boots"
   }
  ]
 }

@@ -118,7 +118,7 @@ def mixer(title, item, lower, crystal, count, heat, text):
     return {"type": "patchouli:fairytale_mixer", "title": title, "item": item, "lower": lower, "crystal": crystal,
             "out": f"{item}#{count}", "heat": {'heated': 'create:blaze_burner', 'superheated': 'create:blaze_cake'}.get(heat, 'minecraft:air'),
             "text": text}
-# 116px page: title, the essence framed, then 4 essence round the crystal (a plus) -> mixer over basin (burner if heated) -> result
+# 116px page: title, the essence framed, then 4 essence around the crystal (a plus) -> mixer over basin (burner if heated) -> result
 MIXER_TEMPLATE = {"components": (
     [{"type": "patchouli:header", "text": "#title", "x": -1, "y": -1},
      {"type": "patchouli:item", "item": "#item", "x": 50, "y": 14, "framed": True, "link_recipe": True}]
@@ -720,14 +720,14 @@ $(l)Special move$(): a lightning shield for 10 seconds that cuts damage taken by
 
 It fears only the Warden.
 """),
-    ('deadlynadder', 'Deadly Nadder', 'bookofdragons:deadlynadder_scales', 'Tracker class. 112 to 128 health.', """
+    ('deadly_nadder', 'Deadly Nadder', 'bookofdragons:deadlynadder_scales', 'Tracker class. 112 to 128 health.', """
 $(l)Where$(): by day from day 1, in warm forests, jungles and cherry groves, usually near flowers. Never in taiga.
 
 $(l)Attack$(): a fire beam, about 5 damage plus burning, reaching 40 blocks.
 
 $(l)Special move$(): a volley of 3 to 7 tail spikes, up to about 18 damage. Waits 10 seconds between volleys.
 """),
-    ('monstrousnightmare', 'Monstrous Nightmare', 'bookofdragons:monstrousnightmare_scales', 'Stoker class. 172 to 190 health. The hardest to tame.', """
+    ('monstrous_nightmare', 'Monstrous Nightmare', 'bookofdragons:monstrousnightmare_scales', 'Stoker class. 172 to 190 health. The hardest to tame.', """
 $(l)Where$(): by day from day 8, in deserts, badlands and savannas, or near lava. Two are never within 192 blocks of each other.
 
 $(l)Attack$(): a short flame, about 5 damage, that sets things on fire, reaching 18 blocks.
@@ -736,7 +736,7 @@ $(l)Special move$(): sets its own body alight, burning everything within 3 block
 
 It attacks players, and it is the only dragon that dives underwater.
 """),
-    ('hideous_zippleback', 'Hideous Zippleback', 'bookofdragons:hideouszippleback_scales', 'Mystery class. 150 to 168 health.', """
+    ('hiddeous_zippleback', 'Hideous Zippleback', 'bookofdragons:hideouszippleback_scales', 'Mystery class. 150 to 168 health.', """
 $(l)Where$(): at night in swamps, mangroves and mushroom fields at y50 or higher, and along rivers in rain. Rain or a new moon makes one more likely.
 
 $(l)Attack$(): a cloud of gas, 2 damage, that hangs in the air for 20 seconds.
@@ -781,11 +781,12 @@ $(l)Attack$(): flaming drool, about 2 damage plus 4 seconds of fire, and a bite 
 It can't be hurt by fire, runs from most monsters, and hunts chickens and rabbits.
 """),
 ]
+BOD_ID = {'deadly_nadder': 'deadlynadder', 'monstrous_nightmare': 'monstrousnightmare', 'hiddeous_zippleback': 'hideous_zippleback'}   # page name to the mod's own id
 BOD_LOOKS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'book_style', 'dragon_looks.json')))   # one real dragon's genes each: without them the mod has no skin to draw
 for i, (did, name, icon, caption, text) in enumerate(BOD_DRAGONS):
     # the AOF book screen draws no caption under a creature, so the class line opens the text
     entry('dragons', f'bod_{did}', name, icon, caption + '\n' + text, sort=9 + i,
-          lead=[creature(f'bookofdragons:{did}{{Genetics:{BOD_LOOKS[did]}}}', name)])
+          lead=[creature(f'bookofdragons:{BOD_ID.get(did, did)}{{Genetics:{BOD_LOOKS[BOD_ID.get(did, did)]}}}', name)])
 
 # ================================================================ BOSSES
 entry('bosses', 'cataclysm', 'Cataclysm', 'cataclysm:ignitium_ingot', """
@@ -1114,15 +1115,15 @@ Insanium is the top tier. Two $(item)Insanium Ingots$() and two $(item)Insanium 
 Every tier also makes an $(item)Essence Staff$(). Here they are spell staves: they hit hard, raise spell power and mana regeneration, and hold imbued spells, one at Inferium and four at Insanium. Put a scroll on one at an Arcane Anvil to imbue it; each scroll fills the next slot.
 """, [spot('mysticalagriculture:inferium_essence', 'Grown, not mixed: Inferium crops drop it. Every tier above starts here.'),
       mixer('Prudentium Essence', 'mysticalagriculture:prudentium_essence', 'mysticalagriculture:inferium_essence', 'mysticalagriculture:infusion_crystal', 4, None,
-            'Four Inferium round an Infusion Crystal, in any mixer. One crystal use per four essence.'),
+            'Four Inferium around an Infusion Crystal, in any mixer. One crystal use per four essence.'),
       mixer('Tertium Essence', 'mysticalagriculture:tertium_essence', 'mysticalagriculture:prudentium_essence', 'mysticalagriculture:infusion_crystal', 4, None,
-            'Four Prudentium round an Infusion Crystal, in any mixer. One crystal use per four essence.'),
+            'Four Prudentium around an Infusion Crystal, in any mixer. One crystal use per four essence.'),
       mixer('Imperium Essence', 'mysticalagriculture:imperium_essence', 'mysticalagriculture:tertium_essence', 'mysticalagriculture:infusion_crystal', 4, 'heated',
-            'Four Tertium round an Infusion Crystal, heated. One crystal use per four essence.'),
+            'Four Tertium around an Infusion Crystal, heated. One crystal use per four essence.'),
       mixer('Supremium Essence', 'mysticalagriculture:supremium_essence', 'mysticalagriculture:imperium_essence', 'mysticalagriculture:master_infusion_crystal', 4, 'heated',
-            'Four Imperium round the Master Crystal, heated. It never wears out.'),
+            'Four Imperium around the Master Crystal, heated. It never wears out.'),
       mixer('Insanium Essence', 'mysticalagradditions:insanium_essence', 'mysticalagriculture:supremium_essence', 'mysticalagriculture:master_infusion_crystal', 4, 'superheated',
-            'Four Supremium round the Master Crystal, superheated with a Blaze Cake.'),
+            'Four Supremium around the Master Crystal, superheated with a Blaze Cake.'),
       craft('kubejs:mystical/machine_frame', 'kubejs:mystical/master_infusion_crystal'), craft('kubejs:mystical/awakening_altar'),
       {**craft('kubejs:insanium_gear/insanium_chestplate', 'kubejs:insanium_gear/insanium_sword'), 'title': 'Insanium Gear'},
       {**craft('kubejs:mystical/staff/inferium_staff', 'kubejs:mystical/staff/prudentium_staff'), 'title': 'Essence Staffs'}],

@@ -52,8 +52,8 @@ public final class Stacks {
             else if (c == ',' && depth == 0) {
                 String part = s.substring(start, i).trim();
                 start = i + 1;
-                if (part.startsWith("tag:")) {
-                    ResourceLocation tag = ResourceLocation.tryParse(part.substring(4));
+                if (part.startsWith("tag:") || part.startsWith("#")) {                    // "tag:ns:id" as Patchouli writes it, or "#ns:id"
+                    ResourceLocation tag = ResourceLocation.tryParse(part.substring(part.startsWith("#") ? 1 : 4));
                     if (tag != null && ForgeRegistries.ITEMS.tags() != null)
                         ForgeRegistries.ITEMS.tags().getTag(ItemTags.create(tag)).forEach(it -> out.add(new ItemStack(it)));
                 } else {

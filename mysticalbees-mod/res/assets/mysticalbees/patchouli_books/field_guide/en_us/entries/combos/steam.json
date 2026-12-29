@@ -24,7 +24,7 @@
   {
    "type": "patchouli:crafting",
    "recipe": "mysticalbees:calm_hive_upgrade",
-   "text": "Four Mist Pollen round an Upgrade Base, with honeycomb blocks in the corners, like Productive Bees' own upgrades. See $(l:mysticalbees:bees/neighbours)Neighbors$(/l)."
+   "text": "Four Mist Pollen around an Upgrade Base, with honeycomb blocks in the corners, like Productive Bees' own upgrades. See $(l:mysticalbees:bees/neighbours)Neighbors$(/l)."
   }
  ]
 }

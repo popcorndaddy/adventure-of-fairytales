@@ -49,6 +49,7 @@ public final class Markup {
         if (text == null) return root;
         State s = new State();
         s.find = find;
+        s.face = font;
         StringBuilder run = new StringBuilder();
         boolean lineStart = true;
         int i = 0;
@@ -128,12 +129,18 @@ public final class Markup {
             Style plain = s.style(ink, ink);
             if (a > 0) root.append(Component.literal(text.substring(0, a)).withStyle(plain));
             s.link = target;
-            root.append(Component.literal(text.substring(a, b)).withStyle(target == null ? plain.withBold(true) : s.style(ink, accent)));
+            root.append(Component.literal(text.substring(a, b)).withStyle(target == null ? bold(plain, true, s.face) : s.style(ink, accent)));
             s.link = null;
             if (b < text.length()) root.append(Component.literal(text.substring(b)).withStyle(plain));
             return;
         }
         root.append(Component.literal(text).withStyle(s.style(ink, accent)));
+    }
+
+    /** Minecraft's own bold draws every letter twice, which smears a smooth face; the reading face has a real bold. */
+    private static Style bold(Style st, boolean on, ResourceLocation face) {
+        if (!on) return st;
+        return face == null ? st.withBold(true) : st.withFont(new ResourceLocation(face.getNamespace(), face.getPath() + "_bold"));
     }
 
     /** The style in force at one point of the text. */
@@ -142,6 +149,7 @@ public final class Markup {
         Integer color;
         String link;
         UnaryOperator<String> find;
+        ResourceLocation face;        // the reading face; its bold is a face of its own, <face>_bold (null: the Minecraft font)
 
         void apply(String tag, String ns) {
             switch (tag) {
@@ -174,9 +182,9 @@ public final class Markup {
         }
 
         Style style(int ink, int accent) {
-            Style st = Style.EMPTY.withBold(bold).withItalic(italic).withUnderlined(underline).withStrikethrough(strike);
+            Style st = Style.EMPTY.withItalic(italic).withUnderlined(underline).withStrikethrough(strike);
             int c = link != null || highlight ? accent : color != null ? color : ink;
-            st = st.withColor(TextColor.fromRgb(c & 0xFFFFFF));
+            st = bold(st.withColor(TextColor.fromRgb(c & 0xFFFFFF)), bold, face);
             if (link != null) st = st.withClickEvent(new ClickEvent(LINK, link));
             return st;
         }

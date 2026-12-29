@@ -26,7 +26,7 @@
   },
   {
    "type": "patchouli:text",
-   "text": "Ectoplasm counts as a blood ingredient for Iron's Spells. Among the blood spells is $(bold)Raise Swarm$(): it calls up ghost bees round you that sting what you fight for 15 seconds, 3 at level 1 and one more each level. Their stings grow with your blood spell power.",
+   "text": "Ectoplasm counts as a blood ingredient for Iron's Spells. Among the blood spells is $(bold)Raise Swarm$(): it calls up ghost bees around you that sting what you fight for 15 seconds, 3 at level 1 and one more each level. Their stings grow with your blood spell power.",
    "title": "Raise Swarm",
    "flag": "mod:irons_spellbooks"
   }

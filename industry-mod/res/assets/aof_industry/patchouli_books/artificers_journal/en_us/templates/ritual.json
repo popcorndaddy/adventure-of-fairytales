@@ -45,6 +45,16 @@
    "framed": true
   },
   {
+   "type": "patchouli:image",
+   "image": "aof_industry:textures/gui/books/ritual_arrow.png",
+   "x": 62,
+   "y": 40,
+   "width": 14,
+   "height": 9,
+   "texture_width": 14,
+   "texture_height": 9
+  },
+  {
    "type": "patchouli:text",
    "text": "#text",
    "x": 0,

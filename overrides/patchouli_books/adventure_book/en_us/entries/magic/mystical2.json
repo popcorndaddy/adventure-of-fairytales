@@ -46,7 +46,7 @@
 			"crystal": "mysticalagriculture:infusion_crystal",
 			"out": "mysticalagriculture:prudentium_essence#4",
 			"heat": "minecraft:air",
-			"text": "Four Inferium round an Infusion Crystal, in any mixer. One crystal use per four essence.",
+			"text": "Four Inferium around an Infusion Crystal, in any mixer. One crystal use per four essence.",
 			"anchor": "prudentium_essence"
 		},
 		{
@@ -57,7 +57,7 @@
 			"crystal": "mysticalagriculture:infusion_crystal",
 			"out": "mysticalagriculture:tertium_essence#4",
 			"heat": "minecraft:air",
-			"text": "Four Prudentium round an Infusion Crystal, in any mixer. One crystal use per four essence.",
+			"text": "Four Prudentium around an Infusion Crystal, in any mixer. One crystal use per four essence.",
 			"anchor": "tertium_essence"
 		},
 		{
@@ -68,7 +68,7 @@
 			"crystal": "mysticalagriculture:infusion_crystal",
 			"out": "mysticalagriculture:imperium_essence#4",
 			"heat": "create:blaze_burner",
-			"text": "Four Tertium round an Infusion Crystal, heated. One crystal use per four essence.",
+			"text": "Four Tertium around an Infusion Crystal, heated. One crystal use per four essence.",
 			"anchor": "imperium_essence"
 		},
 		{
@@ -79,7 +79,7 @@
 			"crystal": "mysticalagriculture:master_infusion_crystal",
 			"out": "mysticalagriculture:supremium_essence#4",
 			"heat": "create:blaze_burner",
-			"text": "Four Imperium round the Master Crystal, heated. It never wears out.",
+			"text": "Four Imperium around the Master Crystal, heated. It never wears out.",
 			"anchor": "supremium_essence"
 		},
 		{
@@ -90,7 +90,7 @@
 			"crystal": "mysticalagriculture:master_infusion_crystal",
 			"out": "mysticalagradditions:insanium_essence#4",
 			"heat": "create:blaze_cake",
-			"text": "Four Supremium round the Master Crystal, superheated with a Blaze Cake.",
+			"text": "Four Supremium around the Master Crystal, superheated with a Blaze Cake.",
 			"anchor": "insanium_essence"
 		},
 		{

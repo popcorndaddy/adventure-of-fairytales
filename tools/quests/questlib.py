@@ -75,7 +75,7 @@ class Chapter:
         import banners_lib as B
         B.load_font(font_json)
         d = os.path.join(assets, 'aof/textures/quests', s.key); os.makedirs(d, exist_ok=True)
-        ban = B.ribbon_banner(f'CHAPTER {s.numeral}' if s.numeral else s.group.upper(), s.title.upper())
+        ban = B.ribbon_banner(f'CHAPTER {s.numeral}' if s.numeral else 'SIDE CHAPTER', s.title.upper())
         ban.save(os.path.join(d, 'banner.png'))
         bw = 9.0; bh = bw * ban.height / ban.width
         topq = min(s.quests, key=lambda q: q.y)     # the banner sits over the main column, not the middle of the tree
