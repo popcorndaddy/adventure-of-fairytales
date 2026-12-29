@@ -73,3 +73,12 @@ machines and parts and functions. I am ok with that. I really do mean EVERYTHING
    any item and any mod, by tags and recipes, never a hand-picked list.
 4. Bin Controller early, the Core later: "this is fine, but the drawers need to be small just like the storage drawers mod,
    so 4 can fit into one minecraft sized block". Bins have 1, 2 or 4 compartments in one block, the 4 being the small ones.
+
+## Stop 2: ores and metals, owner's answers 29 Dec
+- Core powering machines in range: "keep it to just needing resonance." The Core's power costs only Resonance; free fire
+  and water still run first.
+- "all the rest works for me": every ore by tag crushed, sifted and compacted; blocks, nuggets and raw blocks for every
+  metal; Emberstone and Moonsilver kept; Cinderite (Nether: fourth machine tier, Blazing Charge, longer heat pipes);
+  Voidstone (End); Echo Shards from Ancient Cities in the higher rituals ("the deep dark thing is fine"); bonus spawns in
+  other dimension mods. Two new ores, no third.
+- "the voidstone could be used for a whole lot more since its such and end tier thing". More uses offered, waiting.
