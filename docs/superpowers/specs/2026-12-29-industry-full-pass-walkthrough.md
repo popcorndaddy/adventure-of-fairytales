@@ -14,6 +14,9 @@ piles, change the way things work or literally anything else we do each step tog
 double the size if needed. I want this mod to be quite extensive and elaborate but simple enough for players to understand
 and play while still maintaining its core values and purposes."
 
+Owner, 29 Dec 03:22 UTC: "If you truly believe that this whole mod needs some kind of major revamp with completely different
+machines and parts and functions. I am ok with that. I really do mean EVERYTHING when I say this about this mod"
+
 ## Stops (play order)
 1. The workshop and power (Ch 1 to 4): two fuel burners, the "Ember Generator" name, the Parts Pouch.
 2. Metals and ore (Ch 5 to 6): metal blocks and nuggets, other mods' ores, steel and Runesteel.
