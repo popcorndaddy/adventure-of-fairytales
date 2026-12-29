@@ -10,6 +10,18 @@ public final class Gui {
     public static final int PANEL = 0xFFC6C6C6, EDGE = 0xFF000000, LIGHT = 0xFFFFFFFF, SHADOW = 0xFF555555;
     private static final int SLOT = 0xFF8B8B8B, SLOT_D = 0xFF373737, SLOT_L = 0xFFFFFFFF;
 
+    /** Text that never leaves its space: a line too long for w is drawn a little smaller instead of running out of its box. */
+    static void text(GuiGraphics g, net.minecraft.client.gui.Font font, net.minecraft.network.chat.Component t, int x, int y, int w, int color) {
+        int tw = font.width(t);
+        if (tw <= w) { g.drawString(font, t, x, y, color, false); return; }
+        float k = w / (float) tw;
+        g.pose().pushPose();
+        g.pose().translate(x, y + (8 - 8 * k) / 2f, 0);
+        g.pose().scale(k, k, 1f);
+        g.drawString(font, t, 0, 0, color, false);
+        g.pose().popPose();
+    }
+
     public static void panel(GuiGraphics g, int x, int y, int w, int h) {
         g.fill(x + 1, y, x + w - 1, y + h, EDGE); g.fill(x, y + 1, x + w, y + h - 1, EDGE);
         g.fill(x + 1, y + 1, x + w - 1, y + h - 1, PANEL);

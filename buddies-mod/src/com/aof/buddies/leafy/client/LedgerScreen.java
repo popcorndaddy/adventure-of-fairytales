@@ -66,6 +66,11 @@ public final class LedgerScreen extends Screen {
 
     // ------------------------------------------------------------------ drawing helpers
     private void text(GuiGraphics g, String s, int x, int y, int col) { g.drawString(font, s, bx + x, by + y, col, false); }
+    /** Wraps a note to the page and returns the y under it. */
+    private int note(GuiGraphics g, String s, int x, int y, int col) {
+        for (var line : font.split(Component.literal(s), PW)) { g.drawString(font, line, bx + x, by + y, col, false); y += 10; }
+        return y;
+    }
     private String fit(String s, int w) {
         if (font.width(s) <= w) return s;
         while (s.length() > 1 && font.width(s + "..") > w) s = s.substring(0, s.length() - 1);
@@ -120,9 +125,7 @@ public final class LedgerScreen extends Screen {
         title(g, L, "Your chests");
         List<LedgerView.Chest> cs = view.chests;
         if (cs.isEmpty()) {
-            text(g, "No chests marked yet.", L, 30, SOFT);
-            text(g, "Sneak and use the staff", L, 44, FAINT);
-            text(g, "on a chest to mark it.", L, 53, FAINT);
+            note(g, "Sneak-right-click a chest with the staff to mark it.", L, note(g, "No chests marked yet.", L, 30, SOFT) + 5, FAINT);
             return;
         }
         int per = 5, pages = pages(cs.size(), per);
@@ -145,9 +148,7 @@ public final class LedgerScreen extends Screen {
         title(g, R, "What Leafy learned");
         List<LedgerView.Lesson> ls = view.lessons;
         if (ls.isEmpty()) {
-            text(g, "Nothing yet. Put things", R, 30, SOFT);
-            text(g, "where you want them", R, 39, SOFT);
-            text(g, "and Leafy remembers.", R, 48, SOFT);
+            note(g, "Nothing yet. Put things where you want them and Leafy remembers.", R, 30, SOFT);
         }
         int per = 4, pages = pages(ls.size(), per);
         lessonPage = Math.min(lessonPage, pages - 1);

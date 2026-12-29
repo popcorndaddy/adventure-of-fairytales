@@ -54,8 +54,8 @@ public class MachineMenu extends AbstractContainerMenu {
         if (kind == SMELTER) {
             int x0 = laneX(lanes);
             for (int l = 0; l < lanes; l++) addSlot(new Part(box, HearthSmelterBlockEntity.IN + l, x0 + l * 18, 18, Part.INPUT));
-            for (int l = 0; l < lanes; l++) addSlot(new Part(box, HearthSmelterBlockEntity.OUT + l, x0 + l * 18, 56, Part.OUTPUT));
-            addSlot(new Part(box, HearthSmelterBlockEntity.FUEL, 8, 56, Part.FUEL));
+            for (int l = 0; l < lanes; l++) addSlot(new Part(box, HearthSmelterBlockEntity.OUT + l, x0 + l * 18, 53, Part.OUTPUT));
+            addSlot(new Part(box, HearthSmelterBlockEntity.FUEL, 8, 53, Part.FUEL));
             addSlot(new Part(box, HearthSmelterBlockEntity.UPG, 186, 28, Part.UPGRADE));
             addSlot(new Part(box, HearthSmelterBlockEntity.UPG + 1, 186, 48, Part.UPGRADE));
         } else {

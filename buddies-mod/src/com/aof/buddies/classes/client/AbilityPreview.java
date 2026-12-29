@@ -33,7 +33,9 @@ final class AbilityPreview {
         g.fillGradient(x + 1, y + 1, x + w - 1, y + h - 1, mix(c.color, 0x10121A, 0.86f), 0xFF0A0B10);
         int floor = y + h - 12;
         g.fill(x + 1, floor, x + w - 1, floor + 1, 0x40FFFFFF);
-        g.enableScissor(x + 1, y + 1, x + w - 1, y + h - 1);
+        var at = g.pose().last().pose();                      // the class screen may be drawn scaled; a scissor takes real screen positions
+        g.enableScissor(Math.round(at.m30() + (x + 1) * at.m00()), Math.round(at.m31() + (y + 1) * at.m11()),
+                Math.round(at.m30() + (x + w - 1) * at.m00()), Math.round(at.m31() + (y + h - 1) * at.m11()));
         float clip = ClipPlayer.draw(g, mc, c, x + 1, y + 1, w - 2, h - 2, time);   // a recorded clip, if there is one
         if (clip >= 0) t = clip;
         int s = Math.max(14, (h - 16) * 10 / 22);               // model scale: a player fits the height

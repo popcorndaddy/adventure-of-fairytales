@@ -50,8 +50,8 @@ public class SortingStationScreen extends AbstractContainerScreen<SortingStation
                 line = Component.translatable("screen.aof_industry.sorting_station.no_way"); color = 0x404040;
             } else { line = Component.translatable("screen.aof_industry.sorting_station.no_home"); color = 0x404040;
                 sub = Component.translatable("screen.aof_industry.sorting_station.no_home_hint"); }
-            g.drawString(font, line, x + 18, y, color, false);
-            if (sub != null) g.drawString(font, sub, x + 18, y + 9, n.why() == SortRules.Why.FULL ? 0xE01010 : 0x606060, false);
+            Gui.text(g, font, line, x + 18, y, PANEL - 30, color);
+            if (sub != null) Gui.text(g, font, sub, x + 18, y + 9, PANEL - 30, n.why() == SortRules.Why.FULL ? 0xE01010 : 0x606060);
             if (mx >= x && mx < x + 16 && my >= y && my < y + 16) g.renderTooltip(font, new ItemStack(n.item()), mx, my);
             y += 20;
         }

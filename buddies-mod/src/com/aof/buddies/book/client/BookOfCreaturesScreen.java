@@ -41,7 +41,6 @@ import java.util.function.Consumer;
  */
 public class BookOfCreaturesScreen extends Screen {
     private static final ResourceLocation SHEET = rl("textures/gui/book_of_creatures.png");
-    private static final ResourceLocation COVER = rl("textures/gui/book_of_creatures_cover.png");
     private static final ResourceLocation HAND = rl("book_hand"), READ = rl("book"), READ_ITALIC = rl("book_italic");
     private static final int W = BookArt.TEXT_LEFT[2] - BookArt.TEXT_LEFT[0];      // both pages' text boxes are this wide
     private static final int LINE = 9, HAND_LINE = 10, ROWS_PER_PAGE = 6;
@@ -73,10 +72,8 @@ public class BookOfCreaturesScreen extends Screen {
     // where the reader was, kept between openings in this session
     private static Tab lastTab = Tab.CREATURES;
     private static int lastSpread = 0;
-    private static boolean seenCover;
 
     private final BookContents contents;
-    private boolean cover;
     private Tab tab;
     private int spread;
     private List<Row> rows = List.of();
@@ -93,7 +90,6 @@ public class BookOfCreaturesScreen extends Screen {
     public BookOfCreaturesScreen(BookContents contents) {
         super(Component.literal("Book of Creatures"));
         this.contents = contents;
-        this.cover = !seenCover;
         this.tab = lastTab;
         this.spread = lastSpread;
     }
@@ -312,13 +308,6 @@ public class BookOfCreaturesScreen extends Screen {
         renderBackground(g);
         after.clear();
         RenderSystem.enableBlend();
-        if (cover) {
-            int cx = (width - BookArt.COVER_W) / 2, cy = (height - BookArt.COVER_H) / 2 - 4;
-            g.blit(COVER, cx, cy, 0f, 0f, BookArt.COVER_W, BookArt.COVER_H, BookArt.COVER_W, BookArt.COVER_H);
-            String hint = "Click to open";
-            g.drawString(font, text(hint, Role.BODY), (width - width(hint)) / 2, cy + BookArt.COVER_H + 6, 0xFFDCD2BE, false);
-            return;
-        }
         // the tabs are tucked behind the page block, so they go down first
         for (Tab t : Tab.values()) {
             int[] r = tabRect(t);
@@ -631,7 +620,6 @@ public class BookOfCreaturesScreen extends Screen {
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
         if (button != 0) return super.mouseClicked(mx, my, button);
-        if (cover) { openCover(); return true; }
         Tab[] tabs = Tab.values();
         for (int i = tabs.length - 1; i >= 0; i--) {
             // the slips overlap by two pixels; the lower one wins, as it's drawn on top
@@ -676,7 +664,7 @@ public class BookOfCreaturesScreen extends Screen {
 
     @Override
     public boolean charTyped(char c, int mods) {
-        if (cover || tab == Tab.COMPANIONS || spreads.isEmpty() || !spreads.get(spread).isIndex()) return super.charTyped(c, mods);
+        if (tab == Tab.COMPANIONS || spreads.isEmpty() || !spreads.get(spread).isIndex()) return super.charTyped(c, mods);
         if (c < ' ' || query.length() >= 20) return super.charTyped(c, mods);
         typing = true;
         query += c;
@@ -686,7 +674,6 @@ public class BookOfCreaturesScreen extends Screen {
 
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
-        if (cover && key != GLFW.GLFW_KEY_ESCAPE) { openCover(); return true; }
         if (typing) {
             if (key == GLFW.GLFW_KEY_BACKSPACE) { if (!query.isEmpty()) { query = query.substring(0, query.length() - 1); spread = 0; rebuild(); } return true; }
             if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER) { typing = false; return true; }
@@ -700,14 +687,8 @@ public class BookOfCreaturesScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double delta) {
-        if (!cover && delta != 0) { turn(delta > 0 ? -1 : 1); return true; }
+        if (delta != 0) { turn(delta > 0 ? -1 : 1); return true; }
         return super.mouseScrolled(mx, my, delta);
-    }
-
-    private void openCover() {
-        cover = false;
-        seenCover = true;
-        pageSound();
     }
 
     private void turn(int d) {

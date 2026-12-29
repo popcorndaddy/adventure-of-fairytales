@@ -118,9 +118,9 @@ public class QuarryScreen extends AbstractContainerScreen<QuarryMenu> {
                 case PILLARS -> Component.translatable(st.key(), menu.value(7));
                 default -> Component.translatable(st.key());
             };
-            g.drawString(font, line1, 12, 123, col, false);
+            Gui.text(g, font, line1, 12, 123, imageWidth - 23, col);
             Component line2 = menu.flag(2) ? Component.translatable("screen.aof_industry.quarry.showing") : Component.translatable("screen.aof_industry.quarry.pillars", menu.value(7));
-            g.drawString(font, line2, 12, 133, grey, false);
+            Gui.text(g, font, line2, 12, 133, imageWidth - 23, grey);
         } else {
             g.drawString(font, Component.translatable("screen.aof_industry.quarry.ignore_title"), 8, 7, grey, false);
             List<String> l = list();

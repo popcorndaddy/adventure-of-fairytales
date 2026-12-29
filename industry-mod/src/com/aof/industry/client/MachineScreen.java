@@ -21,7 +21,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     private static final int TAB_W = 34;
 
     public MachineScreen(MachineMenu m, Inventory inv, Component title) {
-        super(m, inv, title); imageWidth = 176; imageHeight = 166; inventoryLabelY = 72;
+        super(m, inv, title); imageWidth = 176; imageHeight = 166; inventoryLabelY = 73;
     }
     private boolean smelter() { return menu.kind == MachineMenu.SMELTER; }
     private int tabH() { return !menu.tabOpen ? 24 : smelter() ? 68 : 48; }
@@ -36,9 +36,9 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         boolean burning = menu.flag(4);
         int fire = burning ? Math.max(1, menu.data.get(MachineMenu.FIRE) * 13 / 1000) : 0;
         if (smelter()) {
-            flame(g, x0 + 10, y0 + 39, fire, burning || menu.powered());
+            flame(g, x0 + 10, y0 + 37, fire, burning || menu.powered());
             int lx = MachineMenu.laneX(menu.lanes);
-            for (int l = 0; l < menu.lanes; l++) arrow(g, x0 + lx + l * 18 + 6, y0 + 37, menu.data.get(MachineMenu.LANE + l));
+            for (int l = 0; l < menu.lanes; l++) arrow(g, x0 + lx + l * 18 + 6, y0 + 36, menu.data.get(MachineMenu.LANE + l));
             // the Auto-output switch: a hopper with a little light
             int bx = x0 + 8, by = y0 + 17; boolean on = menu.flag(1);
             g.fill(bx, by, bx + 18, by + 18, 0xFF373737); g.fill(bx + 1, by + 1, bx + 17, by + 17, 0xFFACACAC);

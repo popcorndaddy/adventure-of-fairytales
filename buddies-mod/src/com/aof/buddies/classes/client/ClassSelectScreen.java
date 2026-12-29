@@ -42,9 +42,14 @@ public class ClassSelectScreen extends Screen {
     private final boolean firstTime, rebirth;
     private final PlayerClass current;
     private int sel;
-    private float spin = 200f, spinVel;   // degrees; 180 faces you, a little past that shows a three-quarter view
+    private float spin = 20f, spinVel;    // degrees; 0 faces you, a little past that shows a three-quarter view
     private boolean dragging;
     private long opened;
+
+    /** The layout needs this much room. On a bigger GUI scale the whole screen is drawn smaller instead of running into itself. */
+    private static final int NEED_W = 620, NEED_H = 345;
+    private float fit = 1f;
+    private int w0, h0;                   // the screen's size in the layout's own units
 
     // layout, worked out in init()
     private int top, bottom, listX, listW, tileH, gap, panelX, panelW, centerX;
@@ -63,15 +68,18 @@ public class ClassSelectScreen extends Screen {
     @Override
     protected void init() {
         opened = System.currentTimeMillis();
-        int m = Math.max(8, width / 32);
+        fit = Math.min(1f, Math.min(width / (float) NEED_W, height / (float) NEED_H));
+        w0 = (int) Math.ceil(width / fit);
+        h0 = (int) Math.ceil(height / fit);
+        int m = Math.max(8, w0 / 32);
         top = 46;
-        bottom = height - 10;
+        bottom = h0 - 10;
         listX = m;
-        listW = Mth.clamp(width * 24 / 100, 112, 160);
+        listW = Mth.clamp(w0 * 24 / 100, 112, 160);
         gap = 3;
         tileH = Math.min(30, (bottom - top - gap * (ALL.length - 1)) / ALL.length);
-        panelW = Mth.clamp(width * 36 / 100, 176, 240);
-        panelX = width - m - panelW;
+        panelW = Mth.clamp(w0 * 36 / 100, 176, 240);
+        panelX = w0 - m - panelW;
         centerX = (listX + listW + panelX) / 2;
     }
 
@@ -80,35 +88,39 @@ public class ClassSelectScreen extends Screen {
     // ================================================================ drawing
 
     @Override
-    public void render(GuiGraphics g, int mx, int my, float pt) {
+    public void render(GuiGraphics g, int sx, int sy, float pt) {
         PlayerClass c = ALL[sel];
         renderBackground(g);
+        int mx = (int) (sx / fit), my = (int) (sy / fit);
+        g.pose().pushPose();
+        g.pose().scale(fit, fit, 1f);
         // a darker vignette over the world, warmed by the chosen class's colour in the middle
-        g.fillGradient(0, 0, width, height / 3, 0xC0050608, 0x00050608);
-        g.fillGradient(0, height * 2 / 3, width, height, 0x00050608, 0xD0050608);
+        g.fillGradient(0, 0, w0, h0 / 3, 0xC0050608, 0x00050608);
+        g.fillGradient(0, h0 * 2 / 3, w0, h0, 0x00050608, 0xD0050608);
 
         drawHeader(g);
         drawList(g, mx, my);
         drawStage(g, c, mx, my, pt);
         drawPanel(g, c, mx, my);
-        super.render(g, mx, my, pt);
+        g.pose().popPose();
+        super.render(g, sx, sy, pt);
     }
 
     private void drawHeader(GuiGraphics g) {
-        spaced(g, "ADVENTURES OF FAIRYTALE", width / 2, 7, 0.6f, 2.2f, 0xFFA8916A, true);
+        spaced(g, "ADVENTURES OF FAIRYTALE", w0 / 2, 7, 0.6f, 2.2f, 0xFFA8916A, true);
         String head = rebirth ? "CHANGE YOUR FATE" : current != null && !rebirth ? "YOUR PATH" : "CHOOSE YOUR PATH";
-        spaced(g, head, width / 2, 15, 1.6f, 1.2f, INK, true);
+        spaced(g, head, w0 / 2, 15, 1.6f, 1.2f, INK, true);
         if (rebirth) {     // the Effigy of Fate on either side of the title
             int half = (int) (spacedWidth(head, 1.6f, 1.2f) / 2) + 10;
             for (int side = -1; side <= 1; side += 2) {
                 g.pose().pushPose();
-                g.pose().translate(width / 2f + side * (half + 12) - 12, 8, 0);
+                g.pose().translate(w0 / 2f + side * (half + 12) - 12, 8, 0);
                 g.pose().scale(1.5f, 1.5f, 1);
                 g.renderItem(new ItemStack(BuddiesMod.EFFIGY_OF_FATE.get()), 0, 0);
                 g.pose().popPose();
             }
         }
-        int y = 36, cx = width / 2;
+        int y = 36, cx = w0 / 2;
         g.fill(cx - 70, y, cx - 6, y + 1, GOLD_DIM);
         g.fill(cx + 6, y, cx + 70, y + 1, GOLD_DIM);
         diamond(g, cx, y, 3, GOLD);
@@ -186,6 +198,8 @@ public class ClassSelectScreen extends Screen {
             g.fill(px - 1, py - 1, px + pw + 1, py + ph + 1, 0xFF3A3122);
             AbilityPreview.draw(g, minecraft, font, c, px, py, pw, ph, (System.currentTimeMillis() - opened) / 1000f);
             scaled(g, c.ability, px, py + ph + 4, 0.75f, 0xFF000000 | c.color, false);
+            int room = pw - (int) (font.width(c.ability) * 0.75f) - 8;
+            if (font.width(hint) * 0.6f > room) hint = "Drag to turn";
             scaled(g, hint, px + pw - (int) (font.width(hint) * 0.6f), py + ph + 5, 0.6f, FAINT, false);
         } else scaled(g, hint, centerX - (int) (font.width(hint) * 0.65f / 2), bottom - 8, 0.65f, FAINT, false);
     }
@@ -221,7 +235,7 @@ public class ClassSelectScreen extends Screen {
         frame(g, px, cy, 24, 24, col);
         g.renderItem(item(c.icon), px + 4, cy + 4);
         scaled(g, c.title.toUpperCase(), px + 30, cy + 1, 1.4f, INK, true);
-        scaled(g, c.motto, px + 30, cy + 15, 0.72f, 0xFFB7AB92, false, true);
+        scaled(g, c.motto, px + 30, cy + 15, Math.min(0.72f, (pw - 32) / (float) font.width(c.motto)), 0xFFB7AB92, false, true);
         cy += 32;
 
         int by = y + h - 32, bh2 = 18;
@@ -325,7 +339,8 @@ public class ClassSelectScreen extends Screen {
     // ================================================================ input
 
     @Override
-    public boolean mouseClicked(double mx, double my, int button) {
+    public boolean mouseClicked(double sx, double sy, int button) {
+        double mx = sx / fit, my = sy / fit;
         if (button == 0) {
             for (int i = 0; i < ALL.length; i++) {
                 if (inside(mx, my, listX, top + i * (tileH + gap), listW, tileH)) { select(i); return true; }
@@ -334,7 +349,7 @@ public class ClassSelectScreen extends Screen {
             if (inside(mx, my, px, by, pw, 18)) { confirm(); return true; }
             if (mx > listX + listW && mx < panelX) { dragging = true; return true; }
         }
-        return super.mouseClicked(mx, my, button);
+        return super.mouseClicked(sx, sy, button);
     }
 
     @Override
