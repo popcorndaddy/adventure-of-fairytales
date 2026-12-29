@@ -147,3 +147,12 @@ Owner's answers 29 Dec 15:38 UTC:
 ## Stop 5: runes, the Core and the Quarry (sent 29 Dec)
 Questions: the Kindling Sigil next to the Core's power; cross-mod ties through the pack's KubeJS; whether the Core stays the
 end goal with no extra capstone.
+Owner's answers 29 Dec 15:42 UTC:
+1. Kindling Sigil: "It's really only useful in a situation like that with pumps or anything outside of its range where you
+   need items or fluid to get back home "wirelessly" you can keep it though because it will just simplify the process a
+   little when it comes to that kind of thing." KEPT, for machines outside a Core's range.
+2. Cross-mod ties: "You can extend far beyond just these mods. Please look into the entire mod pack and see all that there
+   is. I want all mods to feel like they are being used not just leaning in 4-5 big ones." Map written:
+   `2026-12-29-industry-cross-mod-map.md`, waiting.
+3. End goal: "I think the core is fine for the big late game piece, if you have any ideas I'd love to hear them really."
+   Two ideas offered, waiting.
