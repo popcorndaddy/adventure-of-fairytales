@@ -14,3 +14,6 @@ and 233). Every decision is in `docs/superpowers/specs/2026-12-29-industry-full-
   vanilla 1.20.1 and our own art). Rendered with `base.ao_image` (smooth-lighting corner shadows).
 - Batch 2 also: Ember Smelter redesigned as a round crucible kiln pouring into a mould, five trim tiers (v4 APPROVED, `batch2/sm3.py`); molten Steel and Runesteel from vanilla lava (`batch2/molten.py`).
 - Building waits for Main to hand back `industry-mod/` (Industry 1.17.0 on `main-session/full-audit-28dec`).
+- Batch 3 (30 Dec): Storage Bins v2 APPROVED (framed cabinets with drawers that slide out a little on use, upgrade
+  brackets; `batch3/bins2.py`); Bin Controller v2 APPROVED (ledger desk with a backpack rack; `batch3/ctrl2.py`).
+  Still to draw: the upgrade items (capacity, stack, void) and the Compacting Bin.
