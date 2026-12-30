@@ -438,3 +438,4 @@ Owner's answers 29 Dec 18:38 UTC:
   Pedestals on the diagonals; Quarry Controller (rune-stone cabinet, a brass rune dial on each side, brass corner posts,
   glyph top); Quarry Pillars in four tiers told apart by their metal bands and prongs (Steel, Moonsilver, Cinderite,
   Voidstone), with the resonance crystal floating over the prongs while it runs.
+- Owner 19:30 UTC: "Looks good" -> batch 4c approved. Batch 4 art is done.

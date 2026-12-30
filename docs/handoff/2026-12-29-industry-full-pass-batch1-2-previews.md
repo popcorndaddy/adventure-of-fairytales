@@ -27,3 +27,14 @@ and 233). Every decision is in `docs/superpowers/specs/2026-12-29-industry-full-
   Real items can be pinned; pinned maps show the map. Preview v1 sent. Scripts: tools/industry_art/rework/batch3/pin*.py.
 - Pump (approved numbers): water endless from a 2x2 pool; a lava source gives 2 buckets; lava 1 bucket every 4 s, water
   1 a second; 8-block reach; all in the config.
+
+## 30 Dec, batch 4 (Duet): all approved, previews only
+- Rune Core redrawn on the Armillary shapes (rune stone from deepslate, banded flagstones on every face, carved glyph
+  panels, Core brass); rings are 32 tiles with one unbroken glowing groove (renderer draws each 16-tile ring model twice,
+  the second turned 11.25 degrees). Pylons show the gem grades in their own colours (owner: the gems keep their colours).
+- Heart Crystal: nine solid tapering spikes; Resonant Heart: heart-shaped piece of that crystal; the four gems share one
+  cut shape at 8/10/12/14 px; Core Link: a round crystal ball, no stand (Voidstone version for every dimension); sigils.
+- Rune Table, Rune Pedestals, Quarry Controller (brass rune dial), Quarry Pillar tiers by band metal.
+- Sawdust item and Particle Board block drawn; 4 Particle Board now make 2 oak planks (owner).
+- Scripts: tools/industry_art/rework/batch4/ (core4, ring5, gems4, gems5, rq4 and their renderers).
+- Next: batch 5 (Voidstone, plan section E).
