@@ -18,11 +18,11 @@ def slot(x,y,img=None,n=None):
 pb_icon=s.img if False else None
 from PIL import Image as I
 pbi=I.open(f'{TX}/particle_board.png').convert('RGBA'); oak=I.open(V+'block/oak_planks.png').convert('RGBA')
-for k,(src,res,n) in enumerate(((im,pbi,2),(pbi,oak,1))):
+for k,(src,res,n) in enumerate(((im,pbi,2),(pbi,oak,2))):
     x0=40+k*720; y0=380
     for i in range(3):
         for j in range(3): slot(x0+i*56,y0+j*56,src if (i<2 and j<2) else None)
     d.polygon([(x0+190,y0+70),(x0+240,y0+70),(x0+240,y0+58),(x0+262,y0+84),(x0+240,y0+110),(x0+240,y0+98),(x0+190,y0+98)],fill=(198,198,198))
     slot(x0+290,y0+56,res,n)
-    d.text((x0,y0+180),['4 Sawdust make 2 Particle Board','4 Particle Board make 1 oak plank'][k],fill=(0,0,0))
+    d.text((x0,y0+180),['4 Sawdust make 2 Particle Board','4 Particle Board make 2 oak planks'][k],fill=(0,0,0))
 W.save('/mnt/project-files/aof-previews/industry/rework/sawdust_particle_board_v1.png'); print('ok')

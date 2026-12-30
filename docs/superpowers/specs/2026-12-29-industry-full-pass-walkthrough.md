@@ -431,3 +431,5 @@ Owner's answers 29 Dec 18:38 UTC:
   Sawdust plan was recorded on 30 Dec but its art was never shown: sent the Sawdust item, the Particle Board block redrawn as
   pressed wood flakes (beside sand and oak planks so it can't be mistaken for sand) and both recipes
   (sawdust_particle_board_v1.png).
+- Owner 18:36 UTC: "The particle boards should make 2 plank, it would be significantly cheaper and more useful" -> 4 Particle
+  Board = 2 oak planks (4 Sawdust per plank). Recipe image updated.
