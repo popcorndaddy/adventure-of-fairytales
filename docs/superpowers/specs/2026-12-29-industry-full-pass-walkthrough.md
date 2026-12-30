@@ -494,3 +494,8 @@ Owner's answers 29 Dec 18:38 UTC:
   reaches 32 blocks; durability 750 shots (iron), 2000 (Voidstone); enchantments Unbreaking and Mending, plus our Reach
   (I-III, +8 blocks a level, rope still limits it) and Swift Reel (I-II, faster pull). Voidstone gun also pulls mobs and
   items. Sent: batch6_grapple_v4.png. Waiting on the owner.
+- Owner 22:22 UTC: "You can not be serious" (the v4 gun was a flipped vanilla pickaxe and the rope the vanilla lead) ->
+  22:23 "Redraw them": Grapple Gun and Grapple Rope redrawn from scratch at 32x32 (batch6_grapple_32_v5.png): a claw
+  with a centre prong and two flukes, a ribbed barrel with a brass muzzle ring, wooden stock and pistol grip, brass trigger;
+  loaded adds a red-and-white rope spool; Voidstone version. The rope is a flat three-turn coil with red strands and a hook
+  on its loose end.
