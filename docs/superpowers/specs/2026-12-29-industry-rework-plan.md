@@ -85,8 +85,8 @@
 ## F. Gear (made at the anvil)
 - **Parts Pouch** feeds the anvil and the Assembler.
 - **Builder's Wand** (3x3 to 9x9, blocks from your inventory, bins or the Core), **Grapple** (the Voidstone one pulls mobs
-  and items), **Ember Satchel** (smelts as you walk), **Tool Belt** (worn, 6 slots, a key opens a wheel and the pick goes
-  into your hotbar slot).
+  and items), **Tool Belt** (worn, 6 slots for anything, a key opens a wheel and the pick goes into your hotbar
+  slot). **Cut:** Ember Satchel (Sophisticated Backpacks already smelts as you go).
 
 ## G. Working the world
 - **Harvester**, **Tree Feller**, **Rancher**, **Sprinkler**: small areas, need power, tiers widen them.

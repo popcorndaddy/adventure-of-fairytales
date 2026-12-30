@@ -467,3 +467,5 @@ Owner's answers 29 Dec 18:38 UTC:
   whose Tool Swapper upgrade already picks the right tool (close to the Tool Belt's job). No wand or grapple mod is in the
   pack, so the Builder's Wand and Grapple are new. Proposed: cut the Ember Satchel; keep the Tool Belt only as a worn
   6-slot wheel for anything (torches, food, weapons, tools), not an auto tool picker. Waiting on the owner.
+- Owner 22:01 UTC: "1) that's fine 2) that's kind of what it was supposed to be, like a 6 slot wheel you can put anything in"
+  -> Ember Satchel cut; Tool Belt is a worn 6-slot wheel for any item.
