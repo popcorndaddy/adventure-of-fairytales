@@ -529,3 +529,9 @@ Serene Seasons stops crops out of season; Oh The Trees You'll Grow adds big tree
   from a tank beside it or a pipe from a Pump, 9x9; Harvester 9x9. One size each, no tiers; sizes, speeds and "follow
   Serene Seasons" (on) in the config.
 - Owner 23:14 UTC: "Those work" -> batch 7 areas and speeds APPROVED (plan section G updated).
+- Owner 23:24 UTC: "Go on" -> batch 7 previews v1 (batch7_working_world_v1.png), in the Emberforge / Press / Sawmill family:
+  Harvester (iron housing with a wheat badge and grain chute, a brass-hubbed reel of hooked sickle tines), Tree Feller
+  (stripped-spruce mast and boom, a fan-shaped axe head that swings down), Rancher (banded spruce cabinet, egg tray, milk
+  pail on a hook, shears on a turning arm), Sprinkler (valve housing with a water sight glass, pipe sockets on both sides,
+  a tank can sit under it, spinning four-arm head), Weather Ward (rune flagstone plinth, carved post, Moonsilver crown with
+  prongs, floating crystal; off and on). Proposed: the Sprinkler runs on water alone, no shaft (asked).
