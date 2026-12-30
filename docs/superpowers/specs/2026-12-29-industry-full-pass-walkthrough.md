@@ -479,3 +479,10 @@ Owner's answers 29 Dec 18:38 UTC:
   grappling hook with its rope) and the Voidstone one, Tool Belt (a carpenter's belt with a pickaxe and hammer in its
   pouches), Parts Pouch (from the vanilla bundle, darker leather, brass tie, a gear peeking out). Wheel: round, mostly
   see-through slots, no text.
+- Owner 22:16 UTC (three reference pictures): "Builders wand no, it should look simple. Like the first image I sent you, the
+  grapple is also a no, it should be like a grapple gun use the second image as a good reference point. The tool belts is a
+  no, use third image as reference the pouch is a no, the first one was much better. The wheel is good now" -> v3 sent
+  (batch6_gear_v3.png): simple wand (diagonal stick, leaf-shaped Moonsilver crystal); grapple gun from the vanilla iron
+  pickaxe (its head is the claw, the handle a metal barrel with red rope wraps, the end a wooden grip), Voidstone version;
+  tool belt drawn from the owner's reference (an arched leather belt with studs); Parts Pouch back to its first art. Wheel
+  approved.
