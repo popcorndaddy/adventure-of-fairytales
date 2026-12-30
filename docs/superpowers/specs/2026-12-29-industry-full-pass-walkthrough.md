@@ -388,3 +388,12 @@ Owner's answers 29 Dec 18:38 UTC:
   -> pins halved, compass pin on its top edge; new Pin Board icon (framed board), Sticker Base (blank die-cut sticker with
   a lifted corner), Sticky Note icon (the note itself). Fixes sent: batch3_pinboard_fixes_v2.png.
 - Owner 17:21 UTC: "Looks good" -> Pin Board fixes approved. Batch 3 art is done (upgrade item art sent 29 Dec, no notes).
+
+## Batch 4 self-check (Duet, 30 Dec, before drawing)
+- The four Core gems are one gem upgraded by rituals (Rough -> Cut -> Polished -> Radiant), but each grade is a different
+  colour (purple, blue, gold, white), so they read as four different gems. Proposed: one Resonance-purple gem whose cut,
+  shine and glow improve each grade.
+- The Resonant Heart icon is a blue cut gem, nearly the same as the Cut Gem. Proposed: a heart-shaped chunk of the
+  pale blue Heart Crystal it drops from, with its slow pulse kept.
+- Batch 4 split into three sends: (a) the Rune Core and its parts, (b) Heart Crystal, Resonant Heart, gems, Core Link and
+  Kindling Sigil, (c) Rune Table, pedestals and the four Quarry pillar tiers with the controller.
