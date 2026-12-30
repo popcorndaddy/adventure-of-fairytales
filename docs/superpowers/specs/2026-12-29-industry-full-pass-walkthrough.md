@@ -405,3 +405,6 @@ Owner's answers 29 Dec 18:38 UTC:
   glyph panels drawn for each face size (dim asleep, violet awake); Core brass bands with rivets; the pylons show the four
   gem grades in their own colours (the owner's call). The floor circle and the beams are drawn by the renderer in game, not
   in this preview.
+- Owner 17:34 UTC: "It looks much better. The stone on the bottom should have the same design on all faces, the top face is
+  the best one so use that face all the way around" -> Core Flagstone uses the banded tile face on every side. Fix sent:
+  batch4a_floor_fix_v2.png.

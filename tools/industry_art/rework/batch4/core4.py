@@ -83,7 +83,7 @@ def pylon(lit):
     json.dump({"textures":T,"elements":E},open(f'{O}/models/block/core4_pylon{"_lit" if lit else ""}.json','w'))
 def flag():
     E=[]; e=bx(E,(0,0,0),(16,16,16),'rs'); e['faces']['up']=F('#ft',(0,0,16,16))
-    for f in ('north','south','east','west'): e['faces'][f]=F('#fs',(0,0,16,16))
+    for f in ('north','south','east','west','down'): e['faces'][f]=F('#ft',(0,0,16,16))
     json.dump({"textures":T,"elements":E},open(f'{O}/models/block/core4_flag.json','w'))
 def crystal(nm,s,y=8,tex='v2:ccrys'):
     E=[]
