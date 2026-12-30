@@ -508,3 +508,15 @@ Owner's answers 29 Dec 18:38 UTC:
   vanilla's crossbow, loaded crossbow, lead, string and iron pickaxe.
 - Owner 22:39 UTC: "Good lord. Just move one. Skip this" -> Grapple art skipped for now, not approved (v6 is the latest).
   The wand and Tool Belt v3 got no answer either; all three come back in the art-redo batch. Moving to batch 7.
+- Owner 22:39 UTC: "I gave your references to do it right and you couldn't. We can circle back" -> grapple parked for the art-redo batch.
+
+### Batch 7, Working the world: jobs proposed before any art (30 Dec)
+Checked against the pack: Create's Mechanical Harvester and Saw do this on moving contraptions (ours are still blocks,
+earlier and simpler); Harvest with ease is hand right-click only; Animal Feeding Trough already feeds and breeds animals;
+Serene Seasons stops crops out of season; Oh The Trees You'll Grow adds big trees.
+- Harvester: picks fully grown crops (any mod, by crop tags) in front of it and replants; 3x3, then 5x5, then 9x9.
+- Tree Feller: cuts a whole tree (any logs and leaves by tags, big modded trees included) and replants a sapling.
+- Rancher: shears, milks into buckets and picks up eggs and drops in its area; no breeding, so it works beside the
+  Feeding Trough instead of replacing it.
+- Sprinkler: takes water from a Fluid Pipe and speeds crop growth around it. Open question: follow Serene Seasons or not.
+- All four need shaft power, drop into a bin, pipe or chest beside them, and keep players planting and fencing by hand.
