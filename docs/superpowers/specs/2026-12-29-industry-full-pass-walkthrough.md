@@ -439,3 +439,11 @@ Owner's answers 29 Dec 18:38 UTC:
   glyph top); Quarry Pillars in four tiers told apart by their metal bands and prongs (Steel, Moonsilver, Cinderite,
   Voidstone), with the resonance crystal floating over the prongs while it runs.
 - Owner 19:30 UTC: "Looks good" -> batch 4c approved. Batch 4 art is done.
+- Owner 20:06 UTC: "Go on" -> batch 5 sent (batch5_voidstone_v1.png): Voidstone ore (angular shard clusters on end stone,
+  every face, shadow cast low-right, teal tips), Voidstone Shard (from vanilla amethyst shard), Void Pouch (from the Parts
+  Pouch), Void Link (Voidstone frame round a starry void; two dyed gems on top tell pairs apart), Void-bound Ember Smelter.
+  Press and tank tier trims follow the same metals and are drawn in the art-redo batch.
+- Self-check (Duet): the tier metals differ by system. Bins: Iron, Emberbrass, Moonsilver, Runesteel, Voidstone. Pipes:
+  Copper, Emberbrass, Moonsilver, Cinderite, Voidstone. Smelter: Copper, Iron, Emberbrass, Moonsilver, Cinderite,
+  Voidstone. Quarry: Steel, Moonsilver, Cinderite, Voidstone. Proposed: one order everywhere (... Moonsilver, Cinderite,
+  Voidstone), so the bins' fourth upgrade becomes Cinderite x16 and Runesteel stays the magic metal (Core, rings, sigils).
