@@ -370,3 +370,13 @@ Owner's answers 29 Dec 18:38 UTC:
   the board drops everything.
 - Owner 17:00 UTC: "Those numbers work" -> Pump numbers set: 2 buckets a lava source, lava 1 bucket every 4 s (water 1 a
   second), 8-block reach, all in the config.
+- Owner 17:02 UTC on the Pin Board: "There should be a cool way to make most things into a sticker, like you combine a
+  sticker base with a block of choice and it makes that into a sticker, or a boss item or mob head or something. Even
+  little notes or something would be pretty cool. It could look like a sticky note with squiggle lines and then when
+  looking at it while it's on the board a little box pops up next to it with what it actually reads" -> Sticker Base
+  (paper + slimeball, makes 8) replaces the Sticker Sheet. Sticker Base + dye = coloured shape sticker (sneak-use in the
+  air picks the shape). Sticker Base + any item or block = a picture sticker of it, and the item stays in the grid (a copy
+  of its look, like copying a map). Sticker Base + paper = Sticky Note: use it to write a few lines (sign-style edit
+  box); on the board it shows squiggle lines, and looking at it pops up a box beside it with the text. Dye colours notes.
+  Real items can still be pinned (they come back off the board); stickers let players show a boss drop without hanging
+  the real one. (Proposed, waiting on the owner.)
