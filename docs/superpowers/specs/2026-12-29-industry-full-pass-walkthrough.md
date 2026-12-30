@@ -397,3 +397,6 @@ Owner's answers 29 Dec 18:38 UTC:
   pale blue Heart Crystal it drops from, with its slow pulse kept.
 - Batch 4 split into three sends: (a) the Rune Core and its parts, (b) Heart Crystal, Resonant Heart, gems, Core Link and
   Kindling Sigil, (c) Rune Table, pedestals and the four Quarry pillar tiers with the controller.
+- Owner 17:26 UTC: "1) I disagree. Different gems for different storage amounts. 2) yeah you should do this" -> the four
+  Core gems keep their own colours (each grade a different gem). The Resonant Heart becomes a heart-shaped piece of the
+  Heart Crystal, pulse kept.
