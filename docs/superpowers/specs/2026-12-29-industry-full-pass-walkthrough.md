@@ -486,3 +486,11 @@ Owner's answers 29 Dec 18:38 UTC:
   pickaxe (its head is the claw, the handle a metal barrel with red rope wraps, the end a wooden grip), Voidstone version;
   tool belt drawn from the owner's reference (an arched leather belt with studs); Parts Pouch back to its first art. Wheel
   approved.
+- Owner 22:18 UTC: "The grapple rope and gun should be two separate items, having the rope in your inventory automatically
+  loads the gun and shooting it uses it until you get to the end of the grapple then you collect it back, if you disconnect
+  your line the rope item stays where the end was connected to, and the gun will obviously have durability, pretty high
+  though, and some enchantments for it would be nice as well." -> Grapple Gun (iron and Voidstone) and Grapple Rope as
+  separate items; the gun shows loaded (red rope on the barrel) when rope is in the inventory. Proposed numbers: one rope
+  reaches 32 blocks; durability 750 shots (iron), 2000 (Voidstone); enchantments Unbreaking and Mending, plus our Reach
+  (I-III, +8 blocks a level, rope still limits it) and Swift Reel (I-II, faster pull). Voidstone gun also pulls mobs and
+  items. Sent: batch6_grapple_v4.png. Waiting on the owner.
