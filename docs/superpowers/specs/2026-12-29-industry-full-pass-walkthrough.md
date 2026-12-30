@@ -433,3 +433,8 @@ Owner's answers 29 Dec 18:38 UTC:
   (sawdust_particle_board_v1.png).
 - Owner 18:36 UTC: "The particle boards should make 2 plank, it would be significantly cheaper and more useful" -> 4 Particle
   Board = 2 oak planks (4 Sawdust per plank). Recipe image updated.
+- Owner 18:37 UTC: "Go on" -> batch 4c sent (batch4c_table_quarry_v1.png): Rune Table (stepped rune-stone altar, carved
+  glyph drum, Runesteel-rimmed top with a glyph circle that lights during a ritual, brass corner caps) with its four Rune
+  Pedestals on the diagonals; Quarry Controller (rune-stone cabinet, a brass rune dial on each side, brass corner posts,
+  glyph top); Quarry Pillars in four tiers told apart by their metal bands and prongs (Steel, Moonsilver, Cinderite,
+  Voidstone), with the resonance crystal floating over the prongs while it runs.
