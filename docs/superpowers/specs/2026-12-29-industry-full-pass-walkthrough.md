@@ -499,3 +499,10 @@ Owner's answers 29 Dec 18:38 UTC:
   with a centre prong and two flukes, a ribbed barrel with a brass muzzle ring, wooden stock and pistol grip, brass trigger;
   loaded adds a red-and-white rope spool; Voidstone version. The rope is a flat three-turn coil with red strands and a hook
   on its loose end.
+- Owner 22:31 UTC: "The unloaded should look empty, and the loaded should have the 4 teeth that a grapple has on it.. and the rope
+  looks awful"; 22:33: "What is going on with you today Claude.. you're doing such lazy work today". Coordinator: slow down,
+  study the references and vanilla, check at true size, send one finished set. -> Grapple v6 at 16x16 like the reference
+  (batch6_grapple_16_v6.png): empty gun with an open dark muzzle; loaded gun with the claw (two hooked arms from the vanilla
+  iron pickaxe head, a front spike and an inner tooth) and red-and-white rope on the barrel; brass collar and reel crank,
+  wooden grip; Grapple Rope as a twisted red-and-white hank with a loose end; Voidstone versions. Checked in slots beside
+  vanilla's crossbow, loaded crossbow, lead, string and iron pickaxe.
