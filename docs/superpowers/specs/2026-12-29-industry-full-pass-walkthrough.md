@@ -506,3 +506,5 @@ Owner's answers 29 Dec 18:38 UTC:
   iron pickaxe head, a front spike and an inner tooth) and red-and-white rope on the barrel; brass collar and reel crank,
   wooden grip; Grapple Rope as a twisted red-and-white hank with a loose end; Voidstone versions. Checked in slots beside
   vanilla's crossbow, loaded crossbow, lead, string and iron pickaxe.
+- Owner 22:39 UTC: "Good lord. Just move one. Skip this" -> Grapple art skipped for now, not approved (v6 is the latest).
+  The wand and Tool Belt v3 got no answer either; all three come back in the art-redo batch. Moving to batch 7.
