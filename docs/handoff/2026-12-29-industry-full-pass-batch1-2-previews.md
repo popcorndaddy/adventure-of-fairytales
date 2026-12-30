@@ -56,6 +56,7 @@ and 233). Every decision is in `docs/superpowers/specs/2026-12-29-industry-full-
   Animal Feeding Trough does that), Sprinkler 9x9 fed from a tank or a Pump; one size each, no tiers, all in the config
   with "follow Serene Seasons" on.
 - Batch 7 previews v1 sent (batch7_working_world_v1.png; scripts in tools/industry_art/rework/batch7/), with the proposal
-  that the Sprinkler runs on water alone (no shaft). No answer yet.
+  that the Sprinkler runs on water alone (no shaft; not answered). Owner 23:44: "The only good one is the first one." The
+  Harvester is approved; the other four are rejected and get redrawn from scratch after asking what he wants from each.
 - The owner asked for a break at 23:43 UTC (17:43 his time). Stopped there. Next session: ask whether to go on, then get
   his look at batch 7 before batch 8 (Discovery). Keep asking between steps because of his usage limit.

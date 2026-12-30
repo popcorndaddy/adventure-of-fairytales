@@ -536,3 +536,4 @@ Serene Seasons stops crops out of season; Oh The Trees You'll Grow adds big tree
   a tank can sit under it, spinning four-arm head), Weather Ward (rune flagstone plinth, carved post, Moonsilver crown with
   prongs, floating crystal; off and on). Proposed: the Sprinkler runs on water alone, no shaft (asked).
 - Owner 23:43 UTC: "I think you need to take a break" -> work paused; batch 7 v1 waits for his look.
+- Owner 23:44 UTC: "The only good one is the first one." -> Harvester v1 APPROVED; Tree Feller, Rancher, Sprinkler and Weather Ward rejected, to redraw from scratch when work resumes (ask what he wants from each first).
