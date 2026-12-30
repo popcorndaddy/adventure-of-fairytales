@@ -520,3 +520,11 @@ Serene Seasons stops crops out of season; Oh The Trees You'll Grow adds big tree
   Feeding Trough instead of replacing it.
 - Sprinkler: takes water from a Fluid Pipe and speeds crop growth around it. Open question: follow Serene Seasons or not.
 - All four need shaft power, drop into a bin, pipe or chest beside them, and keep players planting and fencing by hand.
+- Owner 22:43 UTC: "The saw should work in a 10x10 area. So it can work as a farm, and pipes can suck up the sawdust and all
+  the stuff for you, it should be decently slow though so it's not extremely overpowered. Same thing goes with the rancher
+  it should work at a decent area so a mixed farm with multiple pins only requires one, maybe two depending on size. The
+  sprinkler should also be able to work from a tank or a pump piping into it."
+  -> Proposed: Tree Feller 10x10 in front of it, one tree about every 30 s, drops logs, saplings, sticks, apples and some
+  Sawdust into its own slots for item pipes; Rancher 15x15 around it, one job about every 5 s; Sprinkler takes water
+  from a tank beside it or a pipe from a Pump, 9x9; Harvester 9x9. One size each, no tiers; sizes, speeds and "follow
+  Serene Seasons" (on) in the config.
