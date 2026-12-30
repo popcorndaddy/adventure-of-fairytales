@@ -462,3 +462,8 @@ Owner's answers 29 Dec 18:38 UTC:
 - Owner 21:28 UTC: "Just keep it on both I guess incase all the faces are taken up on a block and you need to put it on a
   pipe, just make sure that the pipes will take it as well. The second option is fine" -> Void Links go on block faces and
   on pipes (every pipe kind takes one); the bins' x16 upgrade is Cinderite (Runesteel stays the magic metal).
+- Owner 21:58 UTC: "Go on" -> batch 6 (gear). Self-check against the pack's mod list before drawing: the pack has
+  Sophisticated Backpacks, whose Smelting and Auto-Smelting upgrades already smelt as you go (the Ember Satchel's job) and
+  whose Tool Swapper upgrade already picks the right tool (close to the Tool Belt's job). No wand or grapple mod is in the
+  pack, so the Builder's Wand and Grapple are new. Proposed: cut the Ember Satchel; keep the Tool Belt only as a worn
+  6-slot wheel for anything (torches, food, weapons, tools), not an auto tool picker. Waiting on the owner.
