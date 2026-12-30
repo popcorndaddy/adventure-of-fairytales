@@ -413,3 +413,4 @@ Owner's answers 29 Dec 18:38 UTC:
   but it could look better" -> rings v2: 32 tiles a ring (two 16-tile models, the renderer turns the second 11.25 degrees,
   since block models only turn in 22.5 degree steps), each tile a Runesteel band with one unbroken glowing groove on its
   faces. Sent: batch4a_rings_v2.png. Builder note: draw core_ring_n twice in the renderer, the second turned 11.25 deg.
+- Owner 17:40 UTC: "Awesome. Look good. Move on to the gems and stuff" -> batch 4a (Rune Core, floor, rings v2) approved.
