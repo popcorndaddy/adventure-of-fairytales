@@ -7,7 +7,7 @@ HC=['1c2a4e','27407a','325aa0','4a7cc4','6e9ede','9cc0f0','c8e0fa','f4fbff']    
 GR2={'rough':['2a1a46','3a2560','5e3f98','7451b8','8a63cf','a07ee0','c4a8f4','f4eeff'],
      'cut':['102a46','173a5e','2a6496','3a7db4','4c95cf','6aafe4','a8d6fa','f2fbff'],
      'polished':['4e3410','6e4a16','a97c28','c49634','ddb045','ecc65c','f8e08e','fffbea'],
-     'radiant':['6c7ca4','8e9ec4','a5b5d6','bccce8','d4e0f4','e8f0fc','f4f8ff','ffffff']}
+     'radiant':['4a5680','8e9ec4','a5b5d6','bccce8','d4e0f4','e8f0fc','f4f8ff','ffffff']}
 rampify(V+'item/raw_copper.png',GR2['rough'],'gem_rough')
 rampify(V+'item/diamond.png',GR2['cut'],'gem_cut')
 rampify('/home/user/audit/industry-mod/res/assets/aof_industry/textures/item/polished_gem.png',GR2['polished'],'gem_polished')

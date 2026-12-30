@@ -419,3 +419,11 @@ Owner's answers 29 Dec 18:38 UTC:
   lump, Cut from vanilla diamond, Polished and Radiant keep their old rhombus shapes, all on 8-tone ramps), Core Link (violet
   orb on a brass foot) and its every-dimension upgrade (Voidstone orb with starry specks), Blank and Kindling Sigils
   (Runesteel plate with rivets).
+- Owner 18:13 UTC: "The crystal looks awful, it has so many see-through textures and faces all over it, it should really feel more
+  full and spiky crystal like as well. All the gems look like crap honestly. They should all share one shape but go from
+  smaller to bigger in their respective colors. The orb looks so terrible it's not even a circle. Make that item just a
+  circle with some nice effects in it like it's an actual crystal ball of sorts. not on the little stand thing it is on. The
+  sigils look ok, Better than before" -> Heart Crystal rebuilt from nine solid tapering spikes (full facet texture, no
+  see-through faces); one hand-drawn cut-gem shape at 8, 10, 12 and 14 px for Rough, Cut, Polished, Radiant; Core Link
+  is a round 14 px crystal ball with a swirl, sparkles and a glint, no stand (Voidstone version for every dimension).
+  Sigils approved. Fixes sent: batch4b_fixes_v2.png.
