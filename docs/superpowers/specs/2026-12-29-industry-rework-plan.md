@@ -52,7 +52,7 @@
 - Bins with 1, 2 or 4 compartments in one block (the 4 being the small ones), mixed items, item and count on the front,
   click to put in or take out. An optional Compactor block on the bin network stores any compressible item packed and
   always hands back ingots (the Compacting Bin is cut, owner 30 Dec).
-- Capacity upgrades shown as a coloured trim (iron x2, Emberbrass x4, Moonsilver x8, Runesteel x16, Voidstone x32), plus a
+- Capacity upgrades shown as a coloured trim (iron x2, Emberbrass x4, Moonsilver x8, Cinderite x16, Voidstone x32), plus a
   void upgrade. Base per drawer: 1-drawer 32 stacks, 2-drawer 16 each, 4-drawer 8 each. The Stack upgrade is cut (owner,
   30 Dec: "Drop it, use these").
 - **Bin Controller:** joins the bins and chests its pipes reach; right-click or a placed backpack (emptying over time) puts
@@ -78,7 +78,8 @@
 ## E. Voidstone (the End)
 - Ore and shard; **Void-bound** fifth tier (Ember Smelter, Press, tanks); Voidstone pipes; the Voidstone Quarry pillar.
 - **Void Link:** crafted as a linked pair; whatever goes into one comes out of the other (items, liquids, heat, turning),
-  across dimensions; each keeps its own chunk loaded (config switch).
+  across dimensions; each keeps its own chunk loaded (config switch). A small part that clips onto any block face or any pipe
+  (item, fluid, heat pipes and drive belts all take it); a dyed ring round its lens marks its pair.
 - **Void Pouch** (the Parts Pouch upgrade: picks up parts), the top bin upgrades, the Radiant Gem's ritual.
 
 ## F. Gear (made at the anvil)

@@ -459,3 +459,6 @@ Owner's answers 29 Dec 18:38 UTC:
 - Owner 21:18 UTC: "Can you make the green line thinner?" -> pairing ring halved to half a pixel (v4 sent,
   batch5_void_link_v4.png). The item icon keeps a 1 px ring, the thinnest a 16x16 icon allows. Blocks-only still open.
 - Owner 21:19 UTC: "Much better" -> Void Link v4 art approved. Still open: blocks-only placement; bins x16 Cinderite.
+- Owner 21:28 UTC: "Just keep it on both I guess incase all the faces are taken up on a block and you need to put it on a
+  pipe, just make sure that the pipes will take it as well. The second option is fine" -> Void Links go on block faces and
+  on pipes (every pipe kind takes one); the bins' x16 upgrade is Cinderite (Runesteel stays the magic metal).

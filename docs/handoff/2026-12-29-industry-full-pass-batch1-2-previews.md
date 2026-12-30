@@ -38,3 +38,11 @@ and 233). Every decision is in `docs/superpowers/specs/2026-12-29-industry-full-
 - Sawdust item and Particle Board block drawn; 4 Particle Board now make 2 oak planks (owner).
 - Scripts: tools/industry_art/rework/batch4/ (core4, ring5, gems4, gems5, rq4 and their renderers).
 - Next: batch 5 (Voidstone, plan section E).
+
+## 30 Dec, batch 5 (Duet): approved, previews only
+- Voidstone ore on end stone (every face), Voidstone Shard, Void Pouch, Void-bound Ember Smelter (Press and tank trims follow
+  in the art redo).
+- Void Link is a small clip-on part (stepped Voidstone collar, starry lens, thin dyed pairing ring) for any block face or any
+  pipe; every pipe kind must accept it (owner).
+- Bins' x16 capacity upgrade is Cinderite, not Runesteel (owner), so every tier ladder ends Moonsilver, Cinderite, Voidstone.
+- Scripts: tools/industry_art/rework/batch5/, bincin.py in batch3. Next: batch 6 (gear made at the anvil, plan section F).
