@@ -334,3 +334,4 @@ Owner's answers 29 Dec 18:38 UTC:
   side panels) with raised drawer fronts, iron pull bars, brass labels and the item on each drawer; upgrades add metal corner
   brackets and rail caps. Animation (to the animation directive, planned at build): on use the drawer eases out about 2 px
   over a few ticks, holds briefly, then eases back in with a small settle.
+- Owner 02:47 UTC: bins v2 "That's fine" (APPROVED, plain side panels kept).
