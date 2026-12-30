@@ -89,7 +89,11 @@
   slot). **Cut:** Ember Satchel (Sophisticated Backpacks already smelts as you go).
 
 ## G. Working the world
-- **Harvester**, **Tree Feller**, **Rancher**, **Sprinkler**: small areas, need power, tiers widen them.
+- **Harvester** (9x9, any crop by tags, replants), **Tree Feller** (10x10 in front, about one tree every 30 s, any tree by
+  tags, replants; logs, saplings, sticks, apples and some Sawdust go to its slots for item pipes), **Rancher** (15x15
+  around it, one job about every 5 s: shears, milks into buckets, picks up eggs and drops; no breeding, Animal Feeding
+  Trough does that), **Sprinkler** (9x9, water from a tank beside it or a Pump piped in). All run on shaft power, one
+  size each, no tiers; areas, speeds and "follow Serene Seasons" (on) in the config.
 - **Weather Ward:** keeps AOF Weather and seasonal snow out of 1 chunk (3x3 and 5x5 at higher tiers), runs on Resonance,
   on/off switch, never loads chunks.
 

@@ -528,3 +528,4 @@ Serene Seasons stops crops out of season; Oh The Trees You'll Grow adds big tree
   Sawdust into its own slots for item pipes; Rancher 15x15 around it, one job about every 5 s; Sprinkler takes water
   from a tank beside it or a pipe from a Pump, 9x9; Harvester 9x9. One size each, no tiers; sizes, speeds and "follow
   Serene Seasons" (on) in the config.
+- Owner 23:14 UTC: "Those work" -> batch 7 areas and speeds APPROVED (plan section G updated).
