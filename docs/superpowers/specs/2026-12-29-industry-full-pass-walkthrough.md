@@ -408,3 +408,8 @@ Owner's answers 29 Dec 18:38 UTC:
 - Owner 17:34 UTC: "It looks much better. The stone on the bottom should have the same design on all faces, the top face is
   the best one so use that face all the way around" -> Core Flagstone uses the banded tile face on every side. Fix sent:
   batch4a_floor_fix_v2.png.
+- Owner 17:34-17:35 UTC: "The circles in the actual core should have a little more glow and a nicer and smoother outline all
+  the way around each ring" / "Like each one looks a little jagged if that makes sense, I know it can't be a perfect circle
+  but it could look better" -> rings v2: 32 tiles a ring (two 16-tile models, the renderer turns the second 11.25 degrees,
+  since block models only turn in 22.5 degree steps), each tile a Runesteel band with one unbroken glowing groove on its
+  faces. Sent: batch4a_rings_v2.png. Builder note: draw core_ring_n twice in the renderer, the second turned 11.25 deg.
