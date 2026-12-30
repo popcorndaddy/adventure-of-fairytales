@@ -427,3 +427,7 @@ Owner's answers 29 Dec 18:38 UTC:
   see-through faces); one hand-drawn cut-gem shape at 8, 10, 12 and 14 px for Rough, Cut, Polished, Radiant; Core Link
   is a round 14 px crystal ball with a swirl, sparkles and a glint, no stand (Voidstone version for every dimension).
   Sigils approved. Fixes sent: batch4b_fixes_v2.png.
+- Owner 18:31 UTC: "Better. Did you forget about my sawdust idea" -> Heart Crystal, gems and Core Link v2 approved. The
+  Sawdust plan was recorded on 30 Dec but its art was never shown: sent the Sawdust item, the Particle Board block redrawn as
+  pressed wood flakes (beside sand and oak planks so it can't be mistaken for sand) and both recipes
+  (sawdust_particle_board_v1.png).
