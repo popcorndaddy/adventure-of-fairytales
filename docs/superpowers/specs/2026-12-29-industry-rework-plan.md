@@ -45,7 +45,7 @@
   is fuel, compost and Mixing Vat bone meal, 4 make 2 Particle Board, 4 Particle Board make 1 plank; Particle Board makes
   the Pin Board, a wall board you pin items, maps and stickers on) and **Pump** (water, lava or any
   liquid into a tank or pipe; water is endless from a 2x2 pool, each lava source gives about 2 buckets then is used up,
-  lava pumps slower, set reach; numbers in the config).
+  lava pumps at 1 bucket every 4 s, water 1 a second, 8-block reach; all in the config).
 - Hearth Smelter renamed **Ember Smelter** (id kept).
 
 ## C. Storage Bins

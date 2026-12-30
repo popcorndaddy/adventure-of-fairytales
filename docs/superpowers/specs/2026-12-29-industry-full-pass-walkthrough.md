@@ -368,3 +368,5 @@ Owner's answers 29 Dec 18:38 UTC:
   hand takes one off. Any item can be pinned (boss drops, mementoes); a pinned filled map shows the map, so a board makes a
   wall map you mark with stickers; pinned clocks and compasses work like in an item frame. Up to 16 pins a block; breaking
   the board drops everything.
+- Owner 17:00 UTC: "Those numbers work" -> Pump numbers set: 2 buckets a lava source, lava 1 bucket every 4 s (water 1 a
+  second), 8-block reach, all in the config.
