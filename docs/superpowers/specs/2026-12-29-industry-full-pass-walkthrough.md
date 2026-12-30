@@ -469,3 +469,6 @@ Owner's answers 29 Dec 18:38 UTC:
   6-slot wheel for anything (torches, food, weapons, tools), not an auto tool picker. Waiting on the owner.
 - Owner 22:01 UTC: "1) that's fine 2) that's kind of what it was supposed to be, like a 6 slot wheel you can put anything in"
   -> Ember Satchel cut; Tool Belt is a worn 6-slot wheel for any item.
+- Batch 6 sent (batch6_gear_v1.png): Builder's Wand (spruce shaft, brass collar, Moonsilver crystal tip), Grapple and
+  Voidstone Grapple (rope coil and a three-pronged hook), Tool Belt (leather loop, brass buckle, two pouches) with a mock of
+  its 6-slot wheel, Parts Pouch (kept).
