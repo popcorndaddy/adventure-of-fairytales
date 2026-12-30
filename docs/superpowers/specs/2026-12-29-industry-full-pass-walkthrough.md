@@ -451,3 +451,8 @@ Owner's answers 29 Dec 18:38 UTC:
   the top of pipes or a block not a full block sized item" -> batch 5 approved but the Void Link. Void Link v2: a small
   part (8x8 Voidstone collar, stepped, with a starry void lens and a dyed pairing gem) that clips onto a pipe or any block
   face, like a button. Sent: batch5_void_link_v2.png. The bins' Cinderite-for-Runesteel question is still open.
+- Owner 21:00 UTC: "What is the purpose of it being able to be placed on the fluid pipe OR block? Wouldn't it be redundant to
+  place on pipes of the block would immediately transport those items across dimensions without pipes attached? ... The green
+  dye dot isn't noticeable at all. The two that are linked should have a matching color ring around them, like on the top
+  smaller square have a think green ring around it to show which one it is." -> pairing mark is now a thick dyed ring round
+  the lens (v3 sent, batch5_void_link_v3.png). Proposed: Void Links go on block faces only (pipes add nothing).
