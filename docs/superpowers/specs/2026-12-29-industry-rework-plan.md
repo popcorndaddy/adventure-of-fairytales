@@ -47,7 +47,8 @@
 
 ## C. Storage Bins
 - Bins with 1, 2 or 4 compartments in one block (the 4 being the small ones), mixed items, item and count on the front,
-  click to put in or take out. Compacting bins for any compressible item.
+  click to put in or take out. An optional Compactor block on the bin network stores any compressible item packed and
+  always hands back ingots (the Compacting Bin is cut, owner 30 Dec).
 - Capacity upgrades shown as a coloured trim (iron x2, Emberbrass x4, Moonsilver x8, Runesteel x16, Voidstone x32), plus a
   void upgrade. Base per drawer: 1-drawer 32 stacks, 2-drawer 16 each, 4-drawer 8 each. The Stack upgrade is cut (owner,
   30 Dec: "Drop it, use these").

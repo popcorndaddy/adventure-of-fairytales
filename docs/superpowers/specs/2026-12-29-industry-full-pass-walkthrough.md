@@ -340,3 +340,11 @@ Owner's answers 29 Dec 18:38 UTC:
 - Owner 03:12 UTC on the ledger desk: "This is better" (APPROVED). Still to draw in batch 3: the upgrade items (capacity, stack, void) and the Compacting Bin.
 - Owner 15:23 UTC "Go on". Sent 15:50 UTC: bin upgrades from the vanilla smithing template recoloured per metal (Capacity with an arrow, Stack with bars, five metals each; Void upgrade with a dark rift) and the Compacting Bin (three drawers for block, ingot and nugget under a screw press built into the top of the frame, so bins still stack).
 - Owner 15:42 UTC: "Drop it, use these" -> Stack upgrade CUT; Capacity x2/x4/x8/x16/x32 on base 32/16/8 stacks per drawer. Open: whether right-clicking the ledger skips the hotbar (Duet suggests yes).
+- Owner 15:45 UTC: "The compacting bin should be a better system, it can technically only do one item at a time"; 16:33:
+  "I guess 2 is the best option, in all honestly it feels mostly confusing more than useful"; 16:35: "This is the kind of
+  thing you should be catching in your own as well. That is truly the purpose of us going through this mod together. So
+  these inconsistencies and misunderstandings don't seep through the cracks. Use the first option. It's a block that's not
+  required and people can use it if they want." -> Compacting Bin CUT. A simple, optional Compactor block joins the bin
+  network: compressible items are stored packed, ingots always come back out, no buttons or choices.
+- Self-check (Duet, after the owner's note): Sawdust from the Sawmill has no use yet; the Pump's handling of source blocks
+  (infinite water, draining lava) is undecided. Raised with the owner.
