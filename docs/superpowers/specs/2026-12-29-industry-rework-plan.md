@@ -48,8 +48,9 @@
 ## C. Storage Bins
 - Bins with 1, 2 or 4 compartments in one block (the 4 being the small ones), mixed items, item and count on the front,
   click to put in or take out. Compacting bins for any compressible item.
-- Capacity and stack upgrades shown as a coloured trim (iron, Emberbrass, Moonsilver, Runesteel, Voidstone), plus a void
-  upgrade.
+- Capacity upgrades shown as a coloured trim (iron x2, Emberbrass x4, Moonsilver x8, Runesteel x16, Voidstone x32), plus a
+  void upgrade. Base per drawer: 1-drawer 32 stacks, 2-drawer 16 each, 4-drawer 8 each. The Stack upgrade is cut (owner,
+  30 Dec: "Drop it, use these").
 - **Bin Controller:** joins the bins and chests its pipes reach; right-click or a placed backpack (emptying over time) puts
   items away: a bin holding it, then a chest filtered for it. Items with no place stay in the controller ("These items don't
   have a location yet"); once placed, a spot is remembered for good, even when empty. The Core later uses those spots.
