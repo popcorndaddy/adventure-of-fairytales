@@ -46,3 +46,16 @@ and 233). Every decision is in `docs/superpowers/specs/2026-12-29-industry-full-
   pipe; every pipe kind must accept it (owner).
 - Bins' x16 capacity upgrade is Cinderite, not Runesteel (owner), so every tier ladder ends Moonsilver, Cinderite, Voidstone.
 - Scripts: tools/industry_art/rework/batch5/, bincin.py in batch3. Next: batch 6 (gear made at the anvil, plan section F).
+
+## 30 Dec, late: batch 6 grapple parked, batch 7, pause
+- Grapple Gun and Rope: v6 at 16x16 (batch6_grapple_16_v6.png) got "Needs changes", then "Just move one. Skip this ...
+  We can circle back". Not approved. Redo from his reference in the art-redo batch, together with the unanswered Builder's
+  Wand v3 and Tool Belt v3. Parts Pouch goes back to its first art.
+- Batch 7 approved numbers (plan section G): Harvester 9x9, Tree Feller 10x10 in front about one tree every 30 s (drops
+  logs, saplings, sticks, apples and some Sawdust for item pipes), Rancher 15x15 about one job every 5 s (no breeding,
+  Animal Feeding Trough does that), Sprinkler 9x9 fed from a tank or a Pump; one size each, no tiers, all in the config
+  with "follow Serene Seasons" on.
+- Batch 7 previews v1 sent (batch7_working_world_v1.png; scripts in tools/industry_art/rework/batch7/), with the proposal
+  that the Sprinkler runs on water alone (no shaft). No answer yet.
+- The owner asked for a break at 23:43 UTC (17:43 his time). Stopped there. Next session: ask whether to go on, then get
+  his look at batch 7 before batch 8 (Discovery). Keep asking between steps because of his usage limit.
