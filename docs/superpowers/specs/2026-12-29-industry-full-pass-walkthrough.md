@@ -472,3 +472,10 @@ Owner's answers 29 Dec 18:38 UTC:
 - Batch 6 sent (batch6_gear_v1.png): Builder's Wand (spruce shaft, brass collar, Moonsilver crystal tip), Grapple and
   Voidstone Grapple (rope coil and a three-pronged hook), Tool Belt (leather loop, brass buckle, two pouches) with a mock of
   its 6-slot wheel, Parts Pouch (kept).
+- Owner 22:08 UTC: "Every single item is a hell no, why does it look like it's made with 12 pixels total. Like no effort at
+  all truly. And the wheel is ok, the squares that hold items should be circles and mostly transparent." / "And the text in
+  the middle is not even centered, but can be removed regardless." -> v2 sent (batch6_gear_v2.png): each item redrawn as a
+  full 16x16 grid: Builder's Wand (faceted Moonsilver crystal in a brass claw on a spruce shaft), Grapple (a full iron
+  grappling hook with its rope) and the Voidstone one, Tool Belt (a carpenter's belt with a pickaxe and hammer in its
+  pouches), Parts Pouch (from the vanilla bundle, darker leather, brass tie, a gear peeking out). Wheel: round, mostly
+  see-through slots, no text.
