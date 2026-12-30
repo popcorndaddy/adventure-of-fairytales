@@ -400,3 +400,8 @@ Owner's answers 29 Dec 18:38 UTC:
 - Owner 17:26 UTC: "1) I disagree. Different gems for different storage amounts. 2) yeah you should do this" -> the four
   Core gems keep their own colours (each grade a different gem). The Resonant Heart becomes a heart-shaped piece of the
   Heart Crystal, pulse kept.
+- Batch 4a sent (batch4a_rune_core_v1.png): the Rune Core redrawn to the Block detail standard, Armillary shapes kept.
+  Rune stone from polished deepslate and deepslate tiles in a cool slate ramp; Runesteel band round each flagstone; carved
+  glyph panels drawn for each face size (dim asleep, violet awake); Core brass bands with rivets; the pylons show the four
+  gem grades in their own colours (the owner's call). The floor circle and the beams are drawn by the renderer in game, not
+  in this preview.
