@@ -380,3 +380,5 @@ Owner's answers 29 Dec 18:38 UTC:
   box); on the board it shows squiggle lines, and looking at it pops up a box beside it with the text. Dye colours notes.
   Real items can still be pinned (they come back off the board); stickers let players show a boss drop without hanging
   the real one. (Proposed, waiting on the owner.)
+- Owner 17:05 UTC: "Yes" -> the Sticker Base, picture stickers, shape stickers and Sticky Notes above are approved; go on
+  to the Compactor and Pin Board previews, then batch 4. Preview sent: batch3_compactor_pinboard_v1.png.

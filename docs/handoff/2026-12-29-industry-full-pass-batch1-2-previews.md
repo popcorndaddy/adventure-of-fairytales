@@ -17,3 +17,13 @@ and 233). Every decision is in `docs/superpowers/specs/2026-12-29-industry-full-
 - Batch 3 (30 Dec): Storage Bins v2 APPROVED (framed cabinets with drawers that slide out a little on use, upgrade
   brackets; `batch3/bins2.py`); Bin Controller v2 APPROVED (ledger desk with a backpack rack; `batch3/ctrl2.py`).
   Still to draw: the upgrade items (capacity, stack, void) and the Compacting Bin.
+
+## 30 Dec update (Duet)
+- Compacting Bin cut. An optional Compactor block (wooden screw press in the bin cabinet frame) joins the bin network,
+  stores compressible items packed and always gives ingots back. Preview v1 sent, waiting on the owner.
+- Sawdust: fuel, composter, Mixing Vat bone meal; 4 Sawdust = 2 Particle Board; 4 Particle Board = 1 oak plank.
+- Pin Board (new decor, approved idea): wall board that joins side by side; Sticker Base (paper + slimeball, 8) + dye =
+  shape sticker, + any item = picture sticker (item kept), + paper = Sticky Note (written text pops up when looked at).
+  Real items can be pinned; pinned maps show the map. Preview v1 sent. Scripts: tools/industry_art/rework/batch3/pin*.py.
+- Pump (approved numbers): water endless from a 2x2 pool; a lava source gives 2 buckets; lava 1 bucket every 4 s, water
+  1 a second; 8-block reach; all in the config.
