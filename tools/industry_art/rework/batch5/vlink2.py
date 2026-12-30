@@ -14,10 +14,10 @@ def link(gem,face='up'):
     E=[{'from':[4,0,4],'to':[12,1.5,12],'faces':{'up':F('#v',(0,0,8,8)),'down':F('#v',(0,0,8,8)),**{f:F('#v',(8,0,16,1.5)) for f in ('north','south','east','west')}}},
        {'from':[5,1.5,5],'to':[11,3,11],'faces':{'up':F('#v',(1,1,7,7)),**{f:F('#v',(8,1,14,2.5)) for f in ('north','south','east','west')}}},
        {'from':[6.5,3,6.5],'to':[9.5,3.3,9.5],'faces':{'up':F('#v',(2,2,6,6)),**{f:F('#v',(8,3,11,3.4)) for f in ('north','south','east','west')}}},
-       {'from':[5.5,3,5.5],'to':[10.5,3.5,6.5],'faces':{f:F('#g',(0,0,5,1)) for f in ('north','south','east','west','up')}},
-       {'from':[5.5,3,9.5],'to':[10.5,3.5,10.5],'faces':{f:F('#g',(0,0,5,1)) for f in ('north','south','east','west','up')}},
-       {'from':[5.5,3,6.5],'to':[6.5,3.5,9.5],'faces':{f:F('#g',(0,0,1,3)) for f in ('north','south','east','west','up')}},
-       {'from':[9.5,3,6.5],'to':[10.5,3.5,9.5],'faces':{f:F('#g',(0,0,1,3)) for f in ('north','south','east','west','up')}}]
+       {'from':[6,3,6],'to':[10,3.4,6.5],'faces':{f:F('#g',(0,0,5,1)) for f in ('north','south','east','west','up')}},
+       {'from':[6,3,9.5],'to':[10,3.4,10],'faces':{f:F('#g',(0,0,5,1)) for f in ('north','south','east','west','up')}},
+       {'from':[6,3,6.5],'to':[6.5,3.4,9.5],'faces':{f:F('#g',(0,0,1,3)) for f in ('north','south','east','west','up')}},
+       {'from':[9.5,3,6.5],'to':[10,3.4,9.5],'faces':{f:F('#g',(0,0,1,3)) for f in ('north','south','east','west','up')}}]
     json.dump({'textures':T,'elements':E},open(f'{O}/models/block/vlink2_{gem}.json','w'))
 link('lime_concrete'); link('magenta_concrete')
 I=Sheet('void_link_item'); I.put(2,2,["....6665....","..76555543..",".7651111243.","651000100243","650010001032","651000010032",

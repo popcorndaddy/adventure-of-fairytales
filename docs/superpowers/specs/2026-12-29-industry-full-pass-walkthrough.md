@@ -456,3 +456,5 @@ Owner's answers 29 Dec 18:38 UTC:
   dye dot isn't noticeable at all. The two that are linked should have a matching color ring around them, like on the top
   smaller square have a think green ring around it to show which one it is." -> pairing mark is now a thick dyed ring round
   the lens (v3 sent, batch5_void_link_v3.png). Proposed: Void Links go on block faces only (pipes add nothing).
+- Owner 21:18 UTC: "Can you make the green line thinner?" -> pairing ring halved to half a pixel (v4 sent,
+  batch5_void_link_v4.png). The item icon keeps a 1 px ring, the thinnest a 16x16 icon allows. Blocks-only still open.
