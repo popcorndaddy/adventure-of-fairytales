@@ -41,8 +41,11 @@
   Pipes reach further on Cinderite.
 - Crusher, Sifter and compacting take every ore by tag. Bonus ore spots in other dimension mods when installed.
 - Echo Shards from Ancient Cities go into the higher rituals.
-- New turning machines: **Sawmill** (6 planks a log plus sawdust, every wood by tag) and **Pump** (water, lava or any
-  liquid into a tank or pipe).
+- New turning machines: **Sawmill** (6 planks a log plus sawdust, every wood by tag; Sawdust
+  is fuel, compost and Mixing Vat bone meal, 4 make 2 Particle Board, 4 Particle Board make 1 plank; Particle Board makes
+  the Pin Board, a wall board you pin items, maps and stickers on) and **Pump** (water, lava or any
+  liquid into a tank or pipe; water is endless from a 2x2 pool, each lava source gives about 2 buckets then is used up,
+  lava pumps slower, set reach; numbers in the config).
 - Hearth Smelter renamed **Ember Smelter** (id kept).
 
 ## C. Storage Bins

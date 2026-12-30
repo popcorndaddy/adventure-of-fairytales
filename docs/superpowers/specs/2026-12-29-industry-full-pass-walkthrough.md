@@ -348,3 +348,23 @@ Owner's answers 29 Dec 18:38 UTC:
   network: compressible items are stored packed, ingots always come back out, no buttons or choices.
 - Self-check (Duet, after the owner's note): Sawdust from the Sawmill has no use yet; the Pump's handling of source blocks
   (infinite water, draining lava) is undecided. Raised with the owner.
+- Correction (Duet): Sawdust already had two uses in Main's Ch 1-8 draft (fuel, and bone meal in the Mixing Vat).
+- Owner 16:54 UTC on Sawdust: "sawdust should have used just like you said, and it could also use 4 to make 2 of a block,
+  and then 4 of that block makes a plank, so it's not useless and can be make into planks if you collect a lot it it. And
+  the particle board think would be cool if you had like a "vision board" think that you can place on a wall like a
+  painting and connect multiple together and there are a bunch of stickers or things you can paste on there, the
+  stickers and items would work the way the stamp does where you can place them anywhere on the board, maybe something to
+  show off trophies or mementoes or or something. Give it some more usage" -> Sawdust: fuel, composter, bone meal in the
+  Mixing Vat; 4 Sawdust = 2 Particle Board; 4 Particle Board = 1 oak plank. New decor: Pin Board (design proposed below).
+- Owner 16:54 UTC on the Pump: "I agree, but it shouldn't be super fast, like a 2x2 lava pool should equal double or so
+  what the actual block is, so it will last longer but still be used up ... if you have a void link in the nether and put
+  it in a large lava pool it would clear it out so fast. So it would have to last longer than 1 bucket." -> water endless
+  from a 2x2 pool or bigger; lava: each source gives 2 buckets before it is used up, lava pumps slower than water, and
+  the pump only reaches a set distance. Numbers proposed: 2 buckets a source, lava 1 bucket every 4 s (water 1 a second),
+  reach 8 blocks; all three in the config. Waiting on the owner's OK.
+- Pin Board (proposed): Particle Board plus a stick frame, hangs on a wall like a painting, boards side by side join into
+  one big board. Sticker Sheet (paper + dye, 8 stickers); sneak-use in the air picks the shape (dot, star, heart, arrow,
+  crown, skull, tick, cross). Stickers and pinned items go on the pixel you click, like the Stamp; sneak-use with an empty
+  hand takes one off. Any item can be pinned (boss drops, mementoes); a pinned filled map shows the map, so a board makes a
+  wall map you mark with stickers; pinned clocks and compasses work like in an item frame. Up to 16 pins a block; breaking
+  the board drops everything.
