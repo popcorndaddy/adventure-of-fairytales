@@ -382,3 +382,8 @@ Owner's answers 29 Dec 18:38 UTC:
   the real one. (Proposed, waiting on the owner.)
 - Owner 17:05 UTC: "Yes" -> the Sticker Base, picture stickers, shape stickers and Sticky Notes above are approved; go on
   to the Compactor and Pin Board previews, then batch 4. Preview sent: batch3_compactor_pinboard_v1.png.
+- Owner 17:17 UTC: "It looks good, the little tack,pin should be a little smaller it's covering the compass, and the icon
+  of the board should have the same outline the physical item does, its icon looks like sand. Make the sticker base look a
+  little more like a blank sticker shape not paper, and the sticky note icon should look like its physical item as well"
+  -> pins halved, compass pin on its top edge; new Pin Board icon (framed board), Sticker Base (blank die-cut sticker with
+  a lifted corner), Sticky Note icon (the note itself). Fixes sent: batch3_pinboard_fixes_v2.png.
