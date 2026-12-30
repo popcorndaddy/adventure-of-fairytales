@@ -335,3 +335,4 @@ Owner's answers 29 Dec 18:38 UTC:
   brackets and rail caps. Animation (to the animation directive, planned at build): on use the drawer eases out about 2 px
   over a few ticks, holds briefly, then eases back in with a small settle.
 - Owner 02:47 UTC: bins v2 "That's fine" (APPROVED, plain side panels kept).
+- Bin Controller v1 sent 03:05 UTC: a pigeonhole sorting cabinet in the bins' family (3x3 labelled pigeonholes, brass intake in the middle to right-click, iron tray on top for a placed backpack, bolted pipe ports on both sides).
