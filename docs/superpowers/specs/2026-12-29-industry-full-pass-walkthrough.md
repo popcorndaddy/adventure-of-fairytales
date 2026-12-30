@@ -325,3 +325,6 @@ Owner's answers 29 Dec 18:38 UTC:
 - Owner 22:42 UTC on v2: "the chimney is floating and it looks really boring in design". v3 22:58 UTC: a round brick crucible kiln; molten metal pours from a brass spout into an ingot mould on a stone ledge at the front; fire door on the left; sooty brick chimney built into the back wall from the base; tier band and hoop; Heat Pipe port on the right.
 - Owner 23:14 UTC on v3: "Better, make each tier more noticeable in its trim colors and such. And the weird stack looking thing in the back that's brown can be removed". v4: chimney removed; thicker band and kiln hoop with bright lit edges and rivets; the hopper rim and the spout also take the tier metal; copper lifted brighter, Cinderite made black with a glowing ember edge.
 - Owner 23:20 UTC: Ember Smelter v4 "Yes" (APPROVED). Batch 2 art done; molten Steel and Runesteel shown 22:35, no change asked.
+
+## Batch 3 previews (30 Dec)
+- Owner 02:32 UTC "Start batch 3". Bins v1 sent: 1, 2 and 4 compartments in any wood (planks by tag), open-front bins with a lip and a brass count label, the stored item shown in each; upgrade trims on the front frame (iron, emberbrass, moonsilver, runesteel, voidstone).
