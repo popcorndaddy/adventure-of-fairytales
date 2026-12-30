@@ -447,3 +447,7 @@ Owner's answers 29 Dec 18:38 UTC:
   Copper, Emberbrass, Moonsilver, Cinderite, Voidstone. Smelter: Copper, Iron, Emberbrass, Moonsilver, Cinderite,
   Voidstone. Quarry: Steel, Moonsilver, Cinderite, Voidstone. Proposed: one order everywhere (... Moonsilver, Cinderite,
   Voidstone), so the bins' fourth upgrade becomes Cinderite x16 and Runesteel stays the magic metal (Core, rings, sigils).
+- Owner 20:25 UTC: "Everything looks good except the links, I was really hoping they were really small items that attach to
+  the top of pipes or a block not a full block sized item" -> batch 5 approved but the Void Link. Void Link v2: a small
+  part (8x8 Voidstone collar, stepped, with a starry void lens and a dyed pairing gem) that clips onto a pipe or any block
+  face, like a button. Sent: batch5_void_link_v2.png. The bins' Cinderite-for-Runesteel question is still open.
