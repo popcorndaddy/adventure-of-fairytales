@@ -387,3 +387,4 @@ Owner's answers 29 Dec 18:38 UTC:
   little more like a blank sticker shape not paper, and the sticky note icon should look like its physical item as well"
   -> pins halved, compass pin on its top edge; new Pin Board icon (framed board), Sticker Base (blank die-cut sticker with
   a lifted corner), Sticky Note icon (the note itself). Fixes sent: batch3_pinboard_fixes_v2.png.
+- Owner 17:21 UTC: "Looks good" -> Pin Board fixes approved. Batch 3 art is done (upgrade item art sent 29 Dec, no notes).
