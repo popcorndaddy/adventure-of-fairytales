@@ -328,3 +328,9 @@ Owner's answers 29 Dec 18:38 UTC:
 
 ## Batch 3 previews (30 Dec)
 - Owner 02:32 UTC "Start batch 3". Bins v1 sent: 1, 2 and 4 compartments in any wood (planks by tag), open-front bins with a lip and a brass count label, the stored item shown in each; upgrade trims on the front frame (iron, emberbrass, moonsilver, runesteel, voidstone).
+- Owner 02:38 UTC on bins v1: "More design and stuff to the block, it looks like a plank with a face plate on it. They should
+  resemble more of a drawer and cabinet"; 02:39: "The face section looks pretty good though, they should also have a little
+  opening animation when made, like sliding out a little". v2: a framed cabinet (log corner posts, plinth, top rail, recessed
+  side panels) with raised drawer fronts, iron pull bars, brass labels and the item on each drawer; upgrades add metal corner
+  brackets and rail caps. Animation (to the animation directive, planned at build): on use the drawer eases out about 2 px
+  over a few ticks, holds briefly, then eases back in with a small settle.
