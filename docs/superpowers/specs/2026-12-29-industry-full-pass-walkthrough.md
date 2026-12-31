@@ -760,3 +760,7 @@ a Lamp shouldn't need a Redstone Lamp.
 - Owner 18:23 UTC: "Everything is better. The fluid upgrade can use the bucket if it makes 8. 1) ended pearls are good
   2) better idea, yes" -> Fluid Pipe back to copper, bucket, copper making 8; Void Upgrade from Ender Pearls; Blaze Rod in
   place of the Fiery Ingot. Recipes APPROVED. Next: the Artificer's Journal.
+- Journal outline sent 18:40 UTC; owner 18:47 "Looks good" -> APPROVED. Tab icons sent 18:58; owner 19:00 "Looks good"
+  -> APPROVED. Owner 19:00 "Is that too many to fit comfortably on the book? I don't want it over crowded" -> 15 fit
+  without touching but two tabs were thin; owner 19:03 "Merge to 13" -> Gear joins Getting Started, Automation joins
+  Storage and Automation. Full text written: 2026-12-31-industry-journal-text.md.

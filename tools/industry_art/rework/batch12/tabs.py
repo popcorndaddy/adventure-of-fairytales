@@ -23,13 +23,13 @@ new={'world':L(V+'item/wheat.png').crop((1,0,16,16)).resize((13,14),Image.NEARES
      'gear':T.draw(BELT),'void':L('/home/user/b1/v2/tex/voidstone_shard.png').crop((2,2,14,15)),
      'decor':L(V+'item/lantern.png').crop((5,1,11,14)),'discoveries':L(V+'item/brush.png').crop((1,1,15,15)).resize((13,13),Image.NEAREST)}
 order=[('Getting Started',T.draw(T.HAMMER)),('Fire',T.draw(T.FLAME)),('Turning',T.draw(T.COG)),('Metals and Ore',T.draw(T.ORE)),
- ('Pipes and Storage',T.draw(T.CHEST)),('Working the World',new['world']),('Gear',new['gear']),('Automation',T.draw(T.GRID)),
+ ('Storage and Automation',T.draw(T.CHEST)),('Working the World',new['world']),
  ('Resonance',T.draw(T.CRYSTAL)),('Runes',T.draw(T.RUNESTONE)),('The Rune Core',T.draw(T.CORE)),('The Quarry',T.draw(T.PICK)),
  ('The Void',new['void']),('Decor',new['decor']),('Discoveries',new['discoveries'])]
 sheet=L('/home/user/audit/industry-mod/res/assets/aof_industry/textures/gui/books/artificers_journal.png')
 tab=sheet.crop((256,0,280,18))
 def strip(scale):
-    W=Image.new('RGBA',(15*26*scale+20,(18+14)*scale+10),(110,92,72,255)); d=ImageDraw.Draw(W)
+    W=Image.new('RGBA',(13*26*scale+20,(18+14)*scale+10),(110,92,72,255)); d=ImageDraw.Draw(W)
     for i,(n,ic) in enumerate(order):
         t=tab.copy(); t.alpha_composite(ic,((24-ic.size[0])//2+1,(18-ic.size[1])//2))
         W.alpha_composite(t.resize((24*scale,18*scale),Image.NEAREST),(10+i*26*scale,5))

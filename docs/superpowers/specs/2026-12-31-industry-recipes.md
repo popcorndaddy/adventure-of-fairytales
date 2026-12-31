@@ -134,6 +134,9 @@
 
 **Letter** x2: `PIR`, P Paper, I Ink Sac, R Red Dye. Shapeless: paper, ink and red dye for the seal.
 
+**Sticker Base** x8 (approved 29 Dec): shapeless, paper and a slimeball. With a dye: a shape sticker; with any item: a picture
+sticker (the item stays); with paper: a Sticky Note.
+
 ## Recipes the mod already has
 
 - **Changed:** Conveyor Belt makes 6 (was 12, owner). Crusher and Sifter use Stone Bricks in place of Bricks, since they
