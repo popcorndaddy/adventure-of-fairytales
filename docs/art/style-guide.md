@@ -90,6 +90,12 @@ held to all of this before a preview is sent.
    corner shadows (zview `ao_image`), close up and at normal play distance, beside vanilla and Create references.
 10. **Critique before sending:** list what still looks flat, then fix it. Only then send the preview. Real in-game
     screenshots on the owner's PC are the final check, asked for ahead of time.
+11. **No overlapping faces, ever (owner, 31 Dec 2026, after the Rancher's hay feeder flickered: "dont do that again.
+    check to make sure no faces overlap like that on anything. and any in the future"):** two faces that point the same
+    way on the same plane flicker in game. Every model, old and new, in every mod, runs
+    `python3 tools/art_checks/zfight.py <models folder>` before a preview is sent and before a build, and must report
+    0 problems. Design parts so they don't share a plane (sink the inner part, raise the trim). Where an overlap can't be
+    designed out, `--fix` moves the later element's face out by 0.1 px, too small to see.
 
 ## Blocks
 

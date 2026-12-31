@@ -548,3 +548,10 @@ Serene Seasons stops crops out of season; Oh The Trees You'll Grow adds big tree
   "everything else looks good though." -> Tree Feller, Sprinkler and Weather Ward v2 APPROVED. Rancher fix
   (batch7_rancher_v3.png): the hay feeder's top shared a plane with its rim; the hay now sits below four iron rim strips.
 - Owner 01:35 UTC: "Looks good" (Rancher v3). Batch 7 art all APPROVED: Harvester v1, Tree Feller, Rancher v3, Sprinkler and Weather Ward v2; the Sprinkler runs on water alone (in the message he approved). Plan G updated; plan H Clockwork Shape now for the Grapple and Tool Belt (Satchel was cut).
+- Owner 01:36 UTC: "dont do that again. check to make sure no faces overlap like that on anything. and any in the future".
+  -> New checker tools/art_checks/zfight.py (same-direction faces on one plane that overlap and aren't buried in another
+  part). Run on all 155 preview models: 1,046 overlaps (mostly bin and controller frames where corner posts meet the
+  trim bands; also the Harvester, smelters, pump, press, pinboard, Rune Table, Quarry Controller, Core centre). All fixed
+  (the later element's face moved out 0.1 px); recheck 0 problems; looks unchanged. Rule 11 added to the style guide's
+  Block detail standard. Rejected batch 7 v1 models deleted.
+- Owner 01:37 UTC: "Go on" -> batch 8.
