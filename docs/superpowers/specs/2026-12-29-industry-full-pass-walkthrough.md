@@ -694,3 +694,16 @@ long songs like the music disks do, with the same variety and catchy tunes. The 
   velvet lid with a brass plate, pinned brass cylinder and steel comb inside, brass note, corners, feet and a crank.
   Music Cylinders redrawn as pinned brass cylinders with a coloured paper band. Asked whether "songs" means the
   cylinder items or the music itself.
+
+### Batch 10, Other mods (31 Dec)
+Cross-mod map checked against the pack's 342 mods: every mod it names is present. Ten new ties proposed for the batch 3 to
+9 content and unused mods. Owner 16:08 UTC: "1) yes 2) yes 3)yes 4)yes each of these should have their own block variants
+5)this would be super cool 6)the only issue with ender chests is they are personal, but if we can make it work then yes
+7)yes, the archeology mod needs many more important uses 8) this would be cool 9)I'm fine with this, though these bosses
+are pretty dang hard, so we can work something out somehow 10) yes"
+-> APPROVED: 1 Harvester and Tree Feller take any mod's crops and trees by tag; 2 Rancher works with modded farm animals
+   that shear, milk or lay eggs the vanilla way; 3 Hexerei herbs make Herbal Tea, teas count for Spice of Life;
+   4 Metal Cutter makes the full set of variants for each other mod's metal (Create brass and zinc, Tinkers' cobalt and
+   manyullyn, Twilight ironwood and knightmetal, Aether zanite and gravitite, Ice and Fire silver and dragonsteel);
+   5 Snow Globes for the pack's other worlds, only when the mod is installed; 8 Goblin Traders and Bountiful;
+   10 framed glass connects through Fusion. Follow-ups proposed for 6 (ender chests), 7 (more archaeology) and 9 (bosses).
