@@ -544,3 +544,6 @@ Serene Seasons stops crops out of season; Oh The Trees You'll Grow adds big tree
   churn with a milk window, large shears on the front plate), Sprinkler (squat iron tank with a water window band, flanged
   inlets on both sides, brass riser and four-arm head), Weather Ward (rune post under a stepped Moonsilver canopy on four
   columns, the crystal floating above it; off and on). Sprinkler still proposed to run on water alone.
+- Owner 01:33-01:34 UTC: "there is and item on the rancher that has overlapping textures or faces and its like glitching";
+  "everything else looks good though." -> Tree Feller, Sprinkler and Weather Ward v2 APPROVED. Rancher fix
+  (batch7_rancher_v3.png): the hay feeder's top shared a plane with its rim; the hay now sits below four iron rim strips.

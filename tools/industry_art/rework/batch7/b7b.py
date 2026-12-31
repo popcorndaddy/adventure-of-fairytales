@@ -99,7 +99,9 @@ for x,z in ((0.5,0.5),(13.5,0.5),(0.5,13.5),(13.5,13.5)):
     E.append(bx([x,2,z],[x+2,12.5,z+2],{f:F('#rn2',(0,11,2,16)) for f in ALL}))                                     # iron corner posts
 for y in (2.5,10.5): E.append(bx([0.75,y,0.75],[15.25,y+1.5,15.25],{f:F('#rn2',(0,8,14.5,9.5)) for f in ('north','south','east','west')}))
 E.append(bx([1.5,12,2],[8,15,9],{'north':F('#pl',(0,0,6.5,3)),'south':F('#pl',(0,0,6.5,3)),'east':F('#pl',(0,0,7,3)),'west':F('#pl',(0,0,7,3)),'up':F('#hay',(1,1,7.5,8))}))  # hay feeder
-E.append(bx([1.25,14.5,1.75],[8.25,15,9.25],{f:F('#rn2',(0,8,7,8.5)) for f in ALL}))                                # feeder rim
+E[-1]['to'][1]=14.5                                                                                                     # hay sits a little below the rim
+for lo,hi in (((1.25,14,1.75),(8.25,15.25,2.25)),((1.25,14,8.75),(8.25,15.25,9.25)),((1.25,14,2.25),(1.75,15.25,8.75)),((7.75,14,2.25),(8.25,15.25,8.75))):
+    E.append(bx(lo,hi,{f:F('#rn2',(0,8,7,9)) if f=='up' else F('#rn2',(0,9,7,10)) for f in ALL}))   # four iron rim strips round the hay
 E.append(bx([9.5,12,3],[14.5,17,8],{'north':F('#rn2',(0,0,8,8)),'south':F('#rn2',(0,0,8,8)),'east':F('#rn2',(0,0,8,8)),'west':F('#rn2',(0,0,8,8)),'up':F('#rn2',(8,0,16,8))}))  # milk churn
 E.append(bx([11,17,4.5],[13,18,6.5],same((11,3,13,5),'#rn2')))                                                     # churn knob
 E.append(bx([3.5,2.5,0.5],[12.5,11.5,1],{'north':F('#sk2',(0,9,8,16)),'up':F('#rn2',(0,8,8,9)),'down':F('#rn2',(0,8,8,9)),'east':F('#rn2',(0,8,1,9)),'west':F('#rn2',(0,8,1,9))}))  # front plate
