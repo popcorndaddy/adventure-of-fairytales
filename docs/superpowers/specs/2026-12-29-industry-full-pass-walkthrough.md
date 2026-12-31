@@ -582,3 +582,18 @@ only unlock optional gear and decor, and each workshop always holds its shape.
   walls, a nether-brick chimney in the back wall, soul lanterns on the beams; End purpur observatory with eight pillars,
   a ring and beams carrying the empty lens crown, end rods for light). Checked: nothing floating, a step at each entrance,
   every block placeable.
+- Owner 01:59 UTC: "the clockwork shape looks nothing like the clockwork item. the void lenses? what is that? the notes are
+  strange looking, the clockwork item looks rough, i guess the gear item needs to be re done as well ... the villagers head
+  is on backwards.. his job model looks nice though. the buildings feel a little plain and lacking decorations and
+  variations and sizes. they dont need to be grand but they can be better."
+  -> v2: Emberbrass and Steel Gears redrawn (8 square teeth, raised hub ring, bored centre); Clockwork redrawn as a
+  ratchet wheel with a blued mainspring; every rare shape's hole now cut from its item's own outline; Void Lens redrawn
+  as a framed round glass with a gleam and a mounting tab (it is the lens part of the Void Link and the Core Link
+  upgrade); Workshop Notes on vanilla paper with ink lines and a red wax seal. Villager: the crossed arms pointed
+  backward (rotated the wrong way), now in front on the face side. Workshops rebuilt bigger and lived-in
+  (batch8_workshops_v2.png): Overworld on grass with a path, stone course under timber framing, dark oak roof, shutters,
+  window boxes, an open door, gable windows, stone chimney, a fenced yard (anvil, grindstone, water cauldron, hay), a
+  lean-to woodshed with stacked firewood, a fence-post table, shelves, a rug; Nether on netherrack with gilded blackstone,
+  iron-bar windows, an arched doorway, a lava casting pit with a nether-brick railing and a ladle on chains, a storage
+  corner, a collapsed corner tower with rubble; End on a larger island with voidstone ore, a raised floor and steps, eight
+  pillars and a part-fallen ring beam with end rods, the empty iron lens frame on its stand, crying obsidian and chorus.

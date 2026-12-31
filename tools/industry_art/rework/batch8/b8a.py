@@ -134,7 +134,7 @@ def villager(n,tex):
     E=[cube(0,0,8,10,8,(4,24,4),'#s'),cube(32,0,8,10,8,(4,24,4),'#s',0.5),cube(24,0,2,4,2,(7,23,2),'#s'),
        cube(16,20,8,12,6,(4,12,5),'#s'),cube(0,38,8,20,6,(4,2,5),'#s',0.5),
        cube(0,22,4,12,4,(4,0,6),'#s'),cube(0,22,4,12,4,(8,0,6),'#s')]
-    ar={'origin':[8,21,8],'axis':'x','angle':-45 if False else 22.5*-2}
+    ar={'origin':[8,21,8],'axis':'x','angle':45}
     E+= [cube(44,22,4,8,4,(0,15,4),'#s',rot=ar),cube(44,22,4,8,4,(12,15,4),'#s',rot=ar),cube(40,38,8,4,4,(4,15,4),'#s',rot=ar)]
     json.dump({'textures':{'s':tex},'elements':E},open(f'{O}/models/block/{n}.json','w'))
 villager('artificer_villager','v2:artificer_skin'); villager('toolsmith_villager','v2:toolsmith_skin')
