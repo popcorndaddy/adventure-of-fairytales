@@ -733,3 +733,6 @@ empty (open muzzle) and loaded (four-toothed claw with rope lashed behind it), i
 coil of tan rope with a red strand and a loose end; Builder's Wand from vanilla's stick with a faceted leaf-shaped
 Moonsilver crystal and brass collar; Tool Belt as an arched belt with a front band, steel studs and brass buckle; Parts
 Pouch back to its first art. Scripts: tools/industry_art/rework/batch11/.
+- Owner 16:43 UTC: "Ok the designs themselves are great. They just look extremely pixelated, can you smooth them out so they
+  don't look so pixelated ... they should look cleaner" -> designs APPROVED; redrawn at 32x32 (batch11/clean.py): clean
+  shapes with smooth edges, tool-style shading (lit edge, flat body, shadow edge), outlines in each material's darkest tone.
