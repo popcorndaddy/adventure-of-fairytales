@@ -82,3 +82,11 @@ and 233). Every decision is in `docs/superpowers/specs/2026-12-29-industry-full-
 - Building blocks (b9a.py, b9ar2.py) and fun pieces (b9b.py, b9d.py, b9e.py) approved; previews in
   aof-previews/industry/rework/batch9_*.png. All models passed tools/art_checks/zfight.py.
 - Next: batch 10 (other mods), then 11 (art redo incl. the parked Grapple, Builder's Wand, Tool Belt), then 12.
+
+## 31 Dec, 19:17 UTC: batch 12 paused (owner: "Pause for now, my usage resets around 6")
+- Done and approved: recipes (2026-12-31-industry-recipes.md), journal outline at 13 tabs and its tab icons; journal full
+  text written (2026-12-31-industry-journal-text.md, owner chose "Finish batch 12" after reading the summary).
+- Written, not yet sent: JEI info pages and config (2026-12-31-industry-jei-config.md).
+- Left in batch 12: quests request to Main, the list of cut blocks and files to delete (found: ember_engine,
+  sorting_station, storage_bridge, wisp_lantern, pickaxe_upgrade blockstates, models, textures, loot, recipes, journal
+  entries and their Java packages engine/, sorting/, runecore/WispLantern*), board row 234 and the hand-off to Main.
