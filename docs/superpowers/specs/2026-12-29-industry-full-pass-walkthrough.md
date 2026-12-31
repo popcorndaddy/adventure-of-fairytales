@@ -620,3 +620,6 @@ long songs like the music disks do, with the same variety and catchy tunes. The 
 -> 5-13 APPROVED. Kettle heats on Farmer's Delight's Stove too (any block in a heat-source tag: campfire, stove, Heat
    Pipe). Music Box tunes renamed (proposed: Music Cylinders, what real music boxes play) and made as long as music discs
    (2 to 4 minutes), varied and catchy; all original melodies composed for the mod, music-box sound; samples first.
+- Owner 03:24 UTC: "Music Cylinders" -> name APPROVED. Two sample songs composed note by note and rendered with a
+  music-box sound (tools/industry_art/rework/batch9/compose.py): "The Merry Workshop" (a cheerful jig in D, 2 min 16 s)
+  and "Starlight Lullaby" (a slow waltz in A minor, 3 min 45 s). Sent to hear before writing the other ten.
