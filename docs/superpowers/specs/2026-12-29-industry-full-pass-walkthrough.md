@@ -737,3 +737,7 @@ Pouch back to its first art. Scripts: tools/industry_art/rework/batch11/.
   don't look so pixelated ... they should look cleaner" -> designs APPROVED; redrawn at 32x32 (batch11/clean.py): clean
   shapes with smooth edges, tool-style shading (lit edge, flat body, shadow edge), outlines in each material's darkest tone.
 - Owner 17:18 UTC: "Looks good" -> cleaner Grapple Gun (iron, Voidstone), Grapple Rope, Builder's Wand, Tool Belt APPROVED.
+- Owner 17:28 UTC: "No honestly I Think the majority of it looks good, if I have any items I come across I will let you know,
+  I do think the emberbrass dust looks dumb and should look more like gunpowder shaped, but that's it I believe" -> the
+  remaining six art families are KEPT as they are (no family redraw); the owner flags items as found. Ember Dust redrawn
+  from vanilla's gunpowder, recoloured to ember tones, two frames where a few grains glow (batch11/ember_dust.py).
