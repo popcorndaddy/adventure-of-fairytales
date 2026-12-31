@@ -17,9 +17,9 @@
 
 ## Pipes
 
-**Copper Item Pipe** x4: `CGC`, C Copper Ingot, G Glass. Kept as it is today.
+**Copper Item Pipe** x8: `CGC`, C Copper Ingot, G Glass. Makes 8 (owner, 31 Dec).
 
-**Copper Fluid Pipe** x4: `CBC`, C Copper Ingot, B Bucket. Like the Item Pipe, sealed with a bucket.
+**Copper Fluid Pipe** x8: `CCC`, C Copper Ingot. Solid copper, no glass and no bucket, so nothing is used up but the copper.
 
 
 ## Storage
@@ -32,7 +32,7 @@
 
 **Capacity Upgrade**: `.M. / MFM / .M.`, M the metal's ingot, F Upgrade Frame. Iron x2, Emberbrass x4, Moonsilver x8, Cinderite x16, Voidstone x32 (shards).
 
-**Void Upgrade**: `.O. / OFO / .O.`, O Obsidian, F Upgrade Frame.
+**Void Upgrade**: `.E. / EFE / .E.`, E Ender Pearl, F Upgrade Frame. For a bin: once the bin is full, extra items of its kind are deleted instead of backing up a farm. Ender Pearls (my pick) or Voidstone Shards: owner to choose.
 
 **Bin Controller**: `.C. / IBI / .H.`, C Redstone Comparator, I Iron Ingot, B Bin (1 drawer), H Hopper. A bin that reads counts (comparator) and takes items in (hopper).
 
@@ -65,13 +65,13 @@
 
 ## Gear (anvil)
 
-**Builder's Wand**: `..M / .N. / S..`, M Moonsilver Ingot, N Emberbrass Ingot, S Stick. Made at the anvil, diagonal like the wand.
+**Builder's Wand**: `..M / .S. / S..`, M Moonsilver Ingot, S Stick. Made at the anvil: one Moonsilver Ingot on two sticks (owner).
 
 **Grapple Gun**: `II. / IC. / ..S`, I Iron Ingot, C Clockwork, S Stick. Barrel, the clockwork reel, the grip. Voidstone gun: the gun inside 4 Voidstone Shards.
 
 **Grapple Rope** x2: `SSS / SDS / SSS`, S String, D Red Dye. A coil of string with a red strand. Chain Line: 8 Cinderite Chain round a Grapple Rope.
 
-**Tool Belt**: `LLL / L.L / LKL`, L Leather, K Clockwork. Shaped like the belt, the clockwork buckle at the front.
+**Tool Belt**: `LLL / L.L / LIL`, L Leather, I Iron Ingot. Shaped like the belt, an iron buckle at the front. No Clockwork.
 
 
 ## Magic
@@ -81,25 +81,25 @@
 
 ## Decor
 
-**Metal Cutter**: `..X / PPP / I.I`, X Stonecutter, P Steel Plate, I Iron Ingot. A steel bench with a saw on one end. Grates, catwalks, railings and stairs come from metal blocks in the Metal Cutter.
+**Metal Cutter**: `.I. / SSS / I.I`, I Iron Ingot, S Smooth Stone. An iron blade over a stone bench on iron legs, no stonecutter. Grates, catwalks, railings and stairs come from metal blocks in the Metal Cutter.
 
 **Framed Glass** x8: `GGG / GMG / GGG`, G Glass, M the metal's ingot. Any of our or vanilla's metals.
 
-**Lamp**: `.N. / NLN / .N.`, N Iron Nugget, L Redstone Lamp. A redstone lamp in a metal frame (nuggets of that metal).
+**Lamp** x2: `.N. / RGR / .N.`, N Iron Nugget, R Redstone Dust, G Glowstone Dust. Nuggets of the frame's metal, redstone and glowstone dust: cheaper than a Redstone Lamp, so it never loses to it.
 
 **Resonant Slate** x8: `DDD / DSD / DDD`, D Cobbled Deepslate, S Resonance Shard. Then every variant in the stonecutter.
 
 **Telescope**: `GYG / .S. / S.S`, G Gold Ingot, Y Spyglass, S Stick. A spyglass on a tripod.
 
-**Wall Clock**: `.P. / PCP / .K.`, P Dark Oak Planks, C Clock, K Clockwork. The clockwork hangs as the pendulum.
+**Wall Clock**: `.P. / PCP / .P.`, P Dark Oak Planks, C Clock. A clock in a wooden frame. No Clockwork, so decor never waits on a workshop find.
 
 **Tool Rack**: `PPP / N.N`, P Spruce Planks, N Iron Nugget. A board and two pegs.
 
 **Rain Barrel**: `B / C`, B Barrel, C Copper Ingot. A barrel with a copper tap.
 
-**Music Box**: `P.P / PNP / PPP`, P Dark Oak Planks, N Note Block. An open box with a note block inside. Music Cylinders are found, like music discs.
+**Music Box**: `.G. / PNP`, G Gold Nugget, P Dark Oak Planks, N Note Block. A small wooden box round a note block, with a gold wind-up key on top. Music Cylinders are found, like music discs.
 
-**Sky Lantern (small)**: `.P. / PTP`, P Paper, T Torch. Medium: PPP over PTP. Large: PPP, P P, PTP. Dye any one in a crafting grid.
+**Sky Lantern (small)**: `.P. / PLP`, P Paper, L Lantern. Paper round a lantern. Medium: PPP over PLP. Large: PPP, P P, PLP. Dye any one in a crafting grid.
 
 **Snow Globe**: `.G. / GXG / WWW`, G Glass, X an item from that place, W Dark Oak Planks. Glass over an item from that place: snow, sand, netherrack, end stone, and so on.
 
@@ -107,7 +107,7 @@
 
 **Unfired Teacup** x2: `C.C / .C.`, C Clay Ball. Owner approved; fired in a furnace into Teacups.
 
-**Mailbox**: `PEP / P.P / .F.`, P Spruce Planks, E Emberbrass Ingot, F Spruce Fence. A box with a brass door on a post.
+**Mailbox**: `PIP / P.P / .F.`, P Spruce Planks, I Iron Ingot, F Spruce Fence. A box with an iron door on a post.
 
 
 ## Fire
@@ -123,7 +123,7 @@
 
 **Cinderite Ember Smelter**: `PGP / DCD / PFP`, P Cinderite Plate, G Emberbrass Gear, D Crushed Cinderite, C previous tier, F Fiery Ingot (Twilight Forest). The smelter's last fire upgrade takes one Fiery Ingot (owner, 31 Dec); Press: the same with a second gear in place of it.
 
-**Void-bound Ember Smelter**: `PXP / SCS / PSP`, P Cinderite Plate, X Ender Guardian drop (Cataclysm), S Voidstone Shard, C previous tier. One Ender Guardian drop (config can swap it); Void-bound Press the same.
+**Void-bound Ember Smelter**: `PSP / SCS / PSP`, P Cinderite Plate, S Voidstone Shard, C previous tier. No boss drop. The pack adds Gravitite on top. Void-bound Press the same.
 
 **Cinderite Tank**: `.C. / CTC / .C.`, C Cinderite Ingot, T previous tank. Like the existing tank upgrades; Void-bound Tank uses Voidstone Shards.
 

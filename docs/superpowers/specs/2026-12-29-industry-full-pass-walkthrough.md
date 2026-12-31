@@ -742,3 +742,18 @@ Pouch back to its first art. Scripts: tools/industry_art/rework/batch11/.
   remaining six art families are KEPT as they are (no family redraw); the owner flags items as found. Ember Dust redrawn
   from vanilla's gunpowder, recoloured to ember tones, two frames where a few grains glow (batch11/ember_dust.py).
 - Owner 17:32 UTC: "Looks good" -> Ember Dust APPROVED. Batch 11 done. Next: batch 12.
+
+### Batch 12, Recipes (31 Dec)
+Owner 17:33 UTC: "Start batch 12". Recipe proposal sent 17:58 UTC (2026-12-31-industry-recipes.md, batch12_recipes.png).
+Owner 18:07 UTC, 13 points: fluid pipes must not use up a bucket (8 if it did, 4 if not); why a void upgrade and why
+obsidian not voidstone; why does the Tool Belt need Clockwork; what is Resonant Slate; Music Box recipe redone (the note
+block part makes sense); iron not Emberbrass for the Mailbox; "consuming the cataclysm boss item for a freaking smelter..
+no not even close"; what's the difference between 1, 2 and 4 drawer bins; the Sky Lantern should take a lantern; the
+Metal Cutter should not need a stonecutter; Builder's Wand = two sticks and one Moonsilver; Copper Item Pipe makes 8;
+a Lamp shouldn't need a Redstone Lamp.
+-> Fixed (batch12_recipes_fixes.png): Fluid Pipe 3 copper makes 8; Item Pipe makes 8; Tool Belt leather with an iron
+   buckle, no Clockwork; Wall Clock also loses its Clockwork (decor never waits on a workshop find; Clockwork stays for the
+   Grapple reel); Music Box planks round a note block with a gold wind-up key; Mailbox iron door; Sky Lantern paper round
+   a lantern; Metal Cutter iron blade, smooth stone bench, iron legs; Wand as asked; Lamp nuggets, redstone and glowstone
+   dust making 2; the Ender Guardian drop removed from the Void-bound tier. Asked: Void Upgrade from Ender Pearls or
+   Voidstone; Fiery Ingot (also made from Twilight boss drops) kept or swapped for a Blaze Rod.

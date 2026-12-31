@@ -11,7 +11,7 @@ ICON={'stick':V+'item/stick','iron':V+'item/iron_ingot','copper':V+'item/copper_
  'slog':V+'block/stripped_oak_log','planks':V+'block/oak_planks','spruce':V+'block/spruce_planks','doak':V+'block/dark_oak_planks','glass':V+'block/glass',
  'torch':V+'block/torch','note':V+'block/note_block','barrel':V+'block/barrel_side','hay':V+'block/hay_block_side','piston':V+'block/piston_side',
  'cutter':V+'block/stonecutter_saw','obsidian':V+'block/obsidian','lamp':V+'block/redstone_lamp','deepslate':V+'block/deepslate','ironblock':V+'block/iron_block',
- 'fence':V+'block/spruce_planks','glowstone':V+'item/glowstone_dust',
+ 'fence':V+'block/spruce_planks','lantern':V+'item/lantern','sstone':V+'block/smooth_stone','redstone':V+'item/redstone','glowstone':V+'item/glowstone_dust',
  'egear':T+'emberbrass_gear2','sgear':T+'steel_gear2','clockwork':T+'clockwork2','chain':T+'cinderite_chain','lens':T+'void_lens2','vshard':T+'voidstone_shard',
  'pouch':A+'item/parts_pouch','heartc':A+'block/echo_bloom','rshard':A+'item/resonance_shard','frame':A+'item/upgrade_frame','eingot':A+'item/emberbrass_ingot',
  'mingot':A+'item/moonsilver_ingot','sting':A+'item/steel_ingot','splate':A+'item/steel_plate','iplate':A+'item/iron_plate','eplate':A+'item/emberbrass_plate',
@@ -29,7 +29,7 @@ NAME={'stick':'Stick','iron':'Iron Ingot','copper':'Copper Ingot','gold':'Gold I
  'chain':'Cinderite Chain','lens':'Void Lens','vshard':'Voidstone Shard','pouch':'Parts Pouch','heartc':'Heart Crystal','rshard':'Resonance Shard',
  'frame':'Upgrade Frame','eingot':'Emberbrass Ingot','mingot':'Moonsilver Ingot','sting':'Steel Ingot','splate':'Steel Plate','iplate':'Iron Plate',
  'eplate':'Emberbrass Plate','sawdust':'Sawdust','pboard':'Particle Board','shaft':'Wooden Shaft','fpipe':'Copper Fluid Pipe','bin':'Bin (1 drawer)',
- 'gun':'Grapple Gun','teacup_u':'Unfired Teacup','chest':'Chest','metal':'the metal\'s ingot','mblock':'the metal\'s block','place':'an item from that place','bricks':'Bricks','furnace':'Furnace','sbricks':'Stone Bricks','edust':'Ember Dust',
+ 'gun':'Grapple Gun','teacup_u':'Unfired Teacup','chest':'Chest','metal':'the metal\'s ingot','mblock':'the metal\'s block','place':'an item from that place','lantern':'Lantern','sstone':'Smooth Stone','redstone':'Redstone Dust','bricks':'Bricks','furnace':'Furnace','sbricks':'Stone Bricks','edust':'Ember Dust',
  'echarge':'Ember Charge','cing':'Cinderite Ingot','cplate':'Cinderite Plate','cdust':'Crushed Cinderite','smelter':'previous tier','press':'previous tier',
  'tank':'previous tank','fiery':'Fiery Ingot (Twilight Forest)','guard':'Ender Guardian drop (Cataclysm)','dshard':'Echo Shard','cauldron':'Cauldron',
  'oldpipe':'the old pipe','vpipe':'Voidstone Item Pipe'}
@@ -39,13 +39,13 @@ R=[
  ('Power','Iron Shaft',8,['I','I'],{'I':'iron'},''),
  ('Power','Gearbox',1,['PSP','SGS','PSP'],{'P':'planks','S':'shaft','G':'egear'},'A wooden box with a gear in the middle and a shaft on each side.'),
  ('Power','Flywheel',1,[' I ','IGI',' I '],{'I':'iron','G':'sgear'},'A wheel round a gear.'),
- ('Pipes','Copper Item Pipe',4,['CGC'],{'C':'copper','G':'glass'},'Kept as it is today.'),
- ('Pipes','Copper Fluid Pipe',4,['CBC'],{'C':'copper','B':'bucket'},'Like the Item Pipe, sealed with a bucket.'),
+ ('Pipes','Copper Item Pipe',8,['CGC'],{'C':'copper','G':'glass'},'Makes 8 (owner, 31 Dec).'),
+ ('Pipes','Copper Fluid Pipe',8,['CCC'],{'C':'copper'},'Solid copper, no glass and no bucket, so nothing is used up but the copper.'),
  ('Storage','Bin (1 drawer)',1,['PPP','PCP','PPP'],{'P':'planks','C':'chest'},'Like other drawer mods: planks round a chest.'),
  ('Storage','Bin (2 drawers)',1,['PCP','PPP','PCP'],{'P':'planks','C':'chest'},'Two chests, one per drawer.'),
  ('Storage','Bin (4 drawers)',1,['CPC','PPP','CPC'],{'P':'planks','C':'chest'},'Four chests, one per drawer.'),
  ('Storage','Capacity Upgrade',1,[' M ','MFM',' M '],{'M':'metal','F':'frame'},'Iron x2, Emberbrass x4, Moonsilver x8, Cinderite x16, Voidstone x32 (shards).'),
- ('Storage','Void Upgrade',1,[' O ','OFO',' O '],{'O':'obsidian','F':'frame'},''),
+ ('Storage','Void Upgrade',1,[' E ','EFE',' E '],{'E':'pearl','F':'frame'},'For a bin: once the bin is full, extra items of its kind are deleted instead of backing up a farm. Ender Pearls (my pick) or Voidstone Shards: owner to choose.'),
  ('Storage','Bin Controller',1,[' C ','IBI',' H '],{'C':'comparator','I':'iron','B':'bin','H':'hopper'},'A bin that reads counts (comparator) and takes items in (hopper).'),
  ('Storage','Compactor',1,[' P ','IBI',' I '],{'P':'piston','I':'iron','B':'bin'},'A bin with a piston pressing down.'),
  ('Machines','Sawmill',1,[' S ','PGP','P P'],{'S':'cutter','P':'planks','G':'egear'},'A bench with a saw on top and a gear to drive it.'),
@@ -57,30 +57,30 @@ R=[
  ('Machines','Steel Quarry Pillar',1,[' B ',' G ',' B '],{'B':'mblock','G':'sgear'},'Moonsilver, Cinderite and Voidstone pillars put their blocks round the pillar below them, so no pillar is wasted.'),
  ('Wood','Particle Board',2,['SS','SS'],{'S':'sawdust'},'Owner approved; 4 Particle Board make 2 planks.'),
  ('Wood','Pin Board',2,['PPP','PNP'],{'P':'pboard','N':'inug'},'Boards with an iron pin.'),
- ('Gear (anvil)',"Builder's Wand",1,['  M',' N ','S  '],{'M':'mingot','N':'eingot','S':'stick'},'Made at the anvil, diagonal like the wand.'),
+ ('Gear (anvil)',"Builder's Wand",1,['  M',' S ','S  '],{'M':'mingot','S':'stick'},'Made at the anvil: one Moonsilver Ingot on two sticks (owner).'),
  ('Gear (anvil)','Grapple Gun',1,['II ','IC ','  S'],{'I':'iron','C':'clockwork','S':'stick'},'Barrel, the clockwork reel, the grip. Voidstone gun: the gun inside 4 Voidstone Shards.'),
  ('Gear (anvil)','Grapple Rope',2,['SSS','SDS','SSS'],{'S':'string','D':'reddye'},'A coil of string with a red strand. Chain Line: 8 Cinderite Chain round a Grapple Rope.'),
- ('Gear (anvil)','Tool Belt',1,['LLL','L L','LKL'],{'L':'leather','K':'clockwork'},'Shaped like the belt, the clockwork buckle at the front.'),
+ ('Gear (anvil)','Tool Belt',1,['LLL','L L','LIL'],{'L':'leather','I':'iron'},'Shaped like the belt, an iron buckle at the front. No Clockwork.'),
  ('Magic','Resonant Heart',1,['S S','SHS',' S '],{'S':'rshard','H':'heartc'},'Shaped like a heart.'),
- ('Decor','Metal Cutter',1,['  X','PPP','I I'],{'X':'cutter','P':'splate','I':'iron'},'A steel bench with a saw on one end. Grates, catwalks, railings and stairs come from metal blocks in the Metal Cutter.'),
+ ('Decor','Metal Cutter',1,[' I ','SSS','I I'],{'I':'iron','S':'sstone'},'An iron blade over a stone bench on iron legs, no stonecutter. Grates, catwalks, railings and stairs come from metal blocks in the Metal Cutter.'),
  ('Decor','Framed Glass',8,['GGG','GMG','GGG'],{'G':'glass','M':'metal'},'Any of our or vanilla\'s metals.'),
- ('Decor','Lamp',1,[' N ','NLN',' N '],{'N':'inug','L':'lamp'},'A redstone lamp in a metal frame (nuggets of that metal).'),
+ ('Decor','Lamp',2,[' N ','RGR',' N '],{'N':'inug','R':'redstone','G':'glowstone'},'Nuggets of the frame\'s metal, redstone and glowstone dust: cheaper than a Redstone Lamp, so it never loses to it.'),
  ('Decor','Resonant Slate',8,['DDD','DSD','DDD'],{'D':'deepslate','S':'rshard'},'Then every variant in the stonecutter.'),
  ('Decor','Telescope',1,['GYG',' S ','S S'],{'G':'gold','Y':'spyglass','S':'stick'},'A spyglass on a tripod.'),
- ('Decor','Wall Clock',1,[' P ','PCP',' K '],{'P':'doak','C':'clock','K':'clockwork'},'The clockwork hangs as the pendulum.'),
+ ('Decor','Wall Clock',1,[' P ','PCP',' P '],{'P':'doak','C':'clock'},'A clock in a wooden frame. No Clockwork, so decor never waits on a workshop find.'),
  ('Decor','Tool Rack',1,['PPP','N N'],{'P':'spruce','N':'inug'},'A board and two pegs.'),
  ('Decor','Rain Barrel',1,['B','C'],{'B':'barrel','C':'copper'},'A barrel with a copper tap.'),
- ('Decor','Music Box',1,['P P','PNP','PPP'],{'P':'doak','N':'note'},'An open box with a note block inside. Music Cylinders are found, like music discs.'),
- ('Decor','Sky Lantern (small)',1,[' P ','PTP'],{'P':'paper','T':'torch'},'Medium: PPP over PTP. Large: PPP, P P, PTP. Dye any one in a crafting grid.'),
+ ('Decor','Music Box',1,[' G ','PNP'],{'G':'gnug','P':'doak','N':'note'},'A small wooden box round a note block, with a gold wind-up key on top. Music Cylinders are found, like music discs.'),
+ ('Decor','Sky Lantern (small)',1,[' P ','PLP'],{'P':'paper','L':'lantern'},'Paper round a lantern. Medium: PPP over PLP. Large: PPP, P P, PLP. Dye any one in a crafting grid.'),
  ('Decor','Snow Globe',1,[' G ','GXG','WWW'],{'G':'glass','X':'place','W':'doak'},'Glass over an item from that place: snow, sand, netherrack, end stone, and so on.'),
  ('Decor','Kettle',1,[' I ','C C','CCC'],{'I':'iron','C':'copper'},'A copper pot with an iron handle.'),
  ('Decor','Unfired Teacup',2,['C C',' C '],{'C':'clay'},'Owner approved; fired in a furnace into Teacups.'),
- ('Decor','Mailbox',1,['PEP','P P',' F '],{'P':'spruce','E':'eingot','F':'fence'},'A box with a brass door on a post.'),
+ ('Decor','Mailbox',1,['PIP','P P',' F '],{'P':'spruce','I':'iron','F':'fence'},'A box with an iron door on a post.'),
  ('Fire','Emberforge',1,[' B ','IFI','BDB'],{'B':'bricks','I':'iplate','F':'furnace','D':'edust'},'Changed: chimney on top, iron hoops, the firebox. Was a copper-block boiler, which it no longer is.'),
  ('Fire','Ember Smelter',1,[' B ','BFB','BBB'],{'B':'bricks','F':'furnace'},'Changed: a round brick kiln round a furnace, like its new model. Distinct from the Alloy Crucible (cauldron inside).'),
  ('Fire','Blazing Charge',2,['CD'],{'C':'echarge','D':'cdust'},'Shapeless, like the Ember Charge.'),
  ('Tiers','Cinderite Ember Smelter',1,['PGP','DCD','PFP'],{'P':'cplate','G':'egear','D':'cdust','C':'smelter','F':'fiery'},'The smelter\'s last fire upgrade takes one Fiery Ingot (owner, 31 Dec); Press: the same with a second gear in place of it.'),
- ('Tiers','Void-bound Ember Smelter',1,['PXP','SCS','PSP'],{'P':'cplate','X':'guard','S':'vshard','C':'smelter'},'One Ender Guardian drop (config can swap it); Void-bound Press the same.'),
+ ('Tiers','Void-bound Ember Smelter',1,['PSP','SCS','PSP'],{'P':'cplate','S':'vshard','C':'smelter'},'No boss drop. The pack adds Gravitite on top. Void-bound Press the same.'),
  ('Tiers','Cinderite Tank',1,[' C ','CTC',' C '],{'C':'cing','T':'tank'},'Like the existing tank upgrades; Void-bound Tank uses Voidstone Shards.'),
  ('Tiers','Item Pipe upgrade',8,['PPP','PMP','PPP'],{'P':'oldpipe','M':'metal'},'Owner approved: 8 pipes round 1 metal; or right-click a placed pipe with the metal. Fluid Pipes the same.'),
  ('Decor','Letter',2,['PIR'],{'P':'paper','I':'ink','R':'reddye'},'Shapeless: paper, ink and red dye for the seal.'),
@@ -138,3 +138,19 @@ md+=['## Made in machines (approved earlier)','','- Clockwork, Cinderite Chain a
      '- Music Cylinders and Old Cylinders: found only (workshops, loot, traders, brushing), like music discs.']
 open('/home/user/adventure-of-fairytales/docs/superpowers/specs/2026-12-31-industry-recipes.md','w').write('\n'.join(md)+'\n')
 print(len(R),'recipes')
+CHG=['Copper Item Pipe','Copper Fluid Pipe','Void Upgrade','Tool Belt','Music Box','Mailbox','Sky Lantern (small)','Metal Cutter',"Builder's Wand",'Lamp','Wall Clock','Void-bound Ember Smelter']
+RC=[r for r in R if r[1] in CHG]
+W2=Image.new('RGB',(CW*4+10,((len(RC)+3)//4)*CH+30),(198,198,198)); d2=ImageDraw.Draw(W2)
+d2.text((10,6),'Batch 12 recipes: the corrected ones.',fill=(0,0,0))
+for i,(g,res,n,rows,key,note) in enumerate(RC):
+    x0=10+(i%4)*CW; y0=26+(i//4)*CH
+    d2.text((x0,y0),res+(f' x{n}' if n>1 else ''),fill=(0,0,0))
+    for r in range(3):
+        for c in range(3):
+            bx,by=x0+c*36,y0+16+r*36
+            d2.rectangle([bx,by,bx+34,by+34],fill=(139,139,139),outline=(55,55,55))
+            ch=rows[r][c] if r<len(rows) and c<len(rows[r]) else ' '
+            if ch!=' ': im=icon(key[ch]); W2.paste(im,(bx+1,by+1),im)
+    for j,(ch,k) in enumerate(key.items()): d2.text((x0+118,y0+18+j*13),f'{ch}: {NAME.get(k,k)}',fill=(0,0,0))
+W2.save('/mnt/project-files/aof-previews/industry/rework/batch12_recipes_fixes.png')
+print(len(RC),'fixed')
