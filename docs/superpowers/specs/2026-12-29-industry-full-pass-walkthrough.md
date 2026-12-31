@@ -598,3 +598,7 @@ only unlock optional gear and decor, and each workshop always holds its shape.
   corner, a collapsed corner tower with rubble; End on a larger island with voidstone ore, a raised floor and steps, eight
   pillars and a part-fallen ring beam with end rods, the empty iron lens frame on its stand, crying obsidian and chorus.
 - Owner 02:10 UTC: "the chain shape could look better, and the lens shape isnt even. the rest looks good. i am curious about the random iron bar situation in the end structure" -> everything else in batch 8 v2 APPROVED. v3: Chain Shape hand-cut as two open rings joined by an edge-on link on the slant; Lens Shape hand-cut evenly (round glass and tab, mirror-even). The iron bars were meant as the empty frame the Void Lens sat in; proposed swapping them for a small block-built telescope.
+- Owner 02:48 UTC: "Make the telescope"; "A telescope would be so cool! You can make own and see constellations and shooting
+  stars and such" -> End workshop v3 (batch8_end_telescope_v3.png): the iron bars replaced by a one-block telescope (iron
+  tripod, brass tube tilted up with ring bands and an eyepiece, lens missing) standing on a purpur pillar. NEW (owner): a
+  craftable working Telescope for batch 9 (decor), to look at constellations and shooting stars; design comes in batch 9.

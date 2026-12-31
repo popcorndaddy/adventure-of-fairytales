@@ -107,6 +107,8 @@
   blocks by tag.
 - Grates (iron, copper, gold and ours, walkable, see-through), catwalks and railings in several kinds with catwalk stairs,
   Resonant Slate in many stonecutter variants, framed glass and lamps.
+- **Telescope** (owner, 31 Dec): craftable, placed on its tripod; look through it at night to see constellations and
+  shooting stars (details in batch 9). A broken one stands in the End workshop.
 - Wall clock (real time or game time), Tool Rack, Rain Barrel, Music Box (carried; plays from the hotbar or hand; tunes
   swapped like a bundle), Sky Lanterns (dyeable, several sizes), Snow Globes (a set to collect), Kettle with 15 or more teas
   from any mod's plants, Mailbox (Bramble carries the post; a small Buddies change).

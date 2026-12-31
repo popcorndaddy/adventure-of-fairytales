@@ -209,8 +209,12 @@ for i,(x,z) in enumerate(RING):                                                 
 for (x,z) in ((4,0),(4,8),(0,4),(8,4)): e.slab(x,6,z,VB+'purpur_block',top=True) if False else None
 # the telescope that stood in the middle: its stand still there, the lens gone
 for y in (2,3): e.cube(4,y,4,PP)
-e.cube(4,4,4,M('iron_block'))
-for (x,y) in ((3,5),(4,5),(5,5),(3,6),(5,6),(3,7),(4,7),(5,7)): e.pane(x,y,4,'x',VB+'iron_bars')   # the iron frame the lens sat in, standing empty
+e.model(f'{O}/models/block/telescope_broken.json',4,4,4) if False else None
+_t=json.load(open(f'{O}/models/block/telescope_broken.json'))
+for el in _t['elements']:                                                       # the telescope, standing on the pillar, its lens long gone
+    el=json.loads(json.dumps(el)); el['from']=[el['from'][0]+64,el['from'][1]+64,el['from'][2]+64]; el['to']=[el['to'][0]+64,el['to'][1]+64,el['to'][2]+64]
+    if 'rotation' in el: o=el['rotation']['origin']; el['rotation']['origin']=[o[0]+64,o[1]+64,o[2]+64]
+    e.els.append(el)
 e.at(4,6,4,(1,1,7.2),(15,15,8.8),{'north':{'texture':'v2:void_lens2','uv':[2,1,14,13]},'south':{'texture':'v2:void_lens2','uv':[2,1,14,13]}}) if False else None
 # desk, storage, the Void-bound smelter, crying obsidian where the lens burned through
 e.model(f'{O}/models/block/smelter3_voidstone.json',7,2,6); e.chest(6,2,7); e.lectern(1,2,5); e.stair(2,2,6,VB+'purpur_block','w')
