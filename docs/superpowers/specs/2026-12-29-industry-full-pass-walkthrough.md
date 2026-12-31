@@ -537,3 +537,10 @@ Serene Seasons stops crops out of season; Oh The Trees You'll Grow adds big tree
   prongs, floating crystal; off and on). Proposed: the Sprinkler runs on water alone, no shaft (asked).
 - Owner 23:43 UTC: "I think you need to take a break" -> work paused; batch 7 v1 waits for his look.
 - Owner 23:44 UTC: "The only good one is the first one." -> Harvester v1 APPROVED; Tree Feller, Rancher, Sprinkler and Weather Ward rejected, to redraw from scratch when work resumes (ask what he wants from each first).
+- 31 Dec: reference textures and models from the owner's PC (Create, Farmer's Delight, Supplementaries, Ars Nouveau,
+  Animal Feeding Trough; kept out of the repo, reference only). Studied: Create's machines are chunky full bodies with one
+  bold working part. Redraw v2 (batch7_redraw_v2.png): Tree Feller (iron housing, a big saw blade standing up through a
+  slot in the top like a table saw, brass arbor bearing), Rancher (iron-framed spruce casing, hay feeder, copper milk
+  churn with a milk window, large shears on the front plate), Sprinkler (squat iron tank with a water window band, flanged
+  inlets on both sides, brass riser and four-arm head), Weather Ward (rune post under a stepped Moonsilver canopy on four
+  columns, the crystal floating above it; off and on). Sprinkler still proposed to run on water alone.
