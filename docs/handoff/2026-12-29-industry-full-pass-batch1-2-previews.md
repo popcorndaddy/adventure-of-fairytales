@@ -73,3 +73,12 @@ and 233). Every decision is in `docs/superpowers/specs/2026-12-29-industry-full-
   (scripts batch8/: b8a villager, b8c items, b8d workshops, b8f telescope).
 - Added to the plan for batch 9: a craftable working Telescope (constellations and shooting stars), owner's idea.
 - Next: batch 9, decor and fun (plan section I). Ask between steps for the owner's usage.
+
+## 31 Dec, later: batch 9 approved
+- Music Cylinders: name approved; songs made from hand-written notes played by the FluidR3 GM sound bank (MIT) through
+  FluidSynth (tools/industry_art/rework/batch9/mband.py, cog.py, starlit.py); smooth hand-offs between instruments.
+  Credit FluidR3 in CREDITS-SOUNDS.md when built. Ten more songs to write with the same method, names in vanilla style.
+- Kettle with 17 teas and two add-ins, Teacup from fired clay (recipe checked against the pack at build time).
+- Building blocks (b9a.py, b9ar2.py) and fun pieces (b9b.py, b9d.py, b9e.py) approved; previews in
+  aof-previews/industry/rework/batch9_*.png. All models passed tools/art_checks/zfight.py.
+- Next: batch 10 (other mods), then 11 (art redo incl. the parked Grapple, Builder's Wand, Tool Belt), then 12.
