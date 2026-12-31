@@ -555,3 +555,20 @@ Serene Seasons stops crops out of season; Oh The Trees You'll Grow adds big tree
   (the later element's face moved out 0.1 px); recheck 0 problems; looks unchanged. Rule 11 added to the style guide's
   Block detail standard. Rejected batch 7 v1 models deleted.
 - Owner 01:37 UTC: "Go on" -> batch 8.
+
+### Batch 8, Discovery: plan proposed before any building (31 Dec)
+Checked: blueprints today are 15 building blueprints for the Blueprint Table; press shapes are Gear and Wire. Rare finds
+must never gate the main machine ladder (a player who can't find a structure must still finish the mod), so rare shapes
+only unlock optional gear and decor, and each workshop always holds its shape.
+- Overworld: Abandoned Workshop (plains, forests, taiga, meadows; timber and cobblestone, half overgrown; a cold
+  Emberforge, a broken Press, a chest, a lectern with notes). Clockwork Shape: Clockwork from Emberbrass, for the Grapple
+  Gun, the Tool Belt and the Wall Clock.
+- Nether: Collapsed Foundry (basalt deltas and blackstone; blackstone and basalt, a cracked Cinderite smelter). Chain
+  Shape: Cinderite Chain, for a Chain Line grapple rope that reaches 48 blocks and for hanging chain lamps.
+- End: Void Observatory (outer islands; purpur and Voidstone, a broken lens frame). Lens Shape: Void Lens, for the Void
+  Link and the Core Link's every-dimension upgrade.
+- Each holds one rare blueprint found nowhere else (Clock Tower, Nether Outpost, End Watch) and one page of the old
+  artificers' notes, which adds to the Journal and hints where the other two are.
+- Artificer villager at the Artificer's Anvil: buys copper, iron and coal; sells plates, gears, the Gear and Wire Shapes,
+  Ember Charge; a master sells one of the 15 common blueprints. Never sells rare shapes or blueprints.
+- Spacing, biomes and loot in the config. Built like a player would, by the building rules.
