@@ -572,3 +572,13 @@ only unlock optional gear and decor, and each workshop always holds its shape.
 - Artificer villager at the Artificer's Anvil: buys copper, iron and coal; sells plates, gears, the Gear and Wire Shapes,
   Ember Charge; a master sells one of the 15 common blueprints. Never sells rare shapes or blueprints.
 - Spacing, biomes and loot in the config. Built like a player would, by the building rules.
+- Owner 01:41 UTC: "Plan works" -> batch 8 plan APPROVED.
+- Batch 8 previews v1: batch8a_shapes_villager_v1.png (Clockwork, Chain and Lens Shapes from the mod's Gear Shape plate
+  with the workshop's metal on the top lip; Clockwork from the Emberbrass Gear with a Moonsilver spring; Cinderite Chain
+  from vanilla's chain; Void Lens; Workshop Notes from vanilla paper; the Artificer villager from vanilla's toolsmith with
+  a brass wrench in place of the hammer, a gear badge, a head band and a brass loupe) and batch8b_workshops_v1.png (the
+  three workshops built block by block, with and without their roofs: Overworld timber workshop with a brick chimney
+  through the roof and a fallen-in roof corner; Nether blackstone foundry with crumbled walls, roof beams resting on the
+  walls, a nether-brick chimney in the back wall, soul lanterns on the beams; End purpur observatory with eight pillars,
+  a ring and beams carrying the empty lens crown, end rods for light). Checked: nothing floating, a step at each entrance,
+  every block placeable.
