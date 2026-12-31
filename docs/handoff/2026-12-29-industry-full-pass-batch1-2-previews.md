@@ -60,3 +60,16 @@ and 233). Every decision is in `docs/superpowers/specs/2026-12-29-industry-full-
   Harvester is approved; the other four are rejected and get redrawn from scratch after asking what he wants from each.
 - The owner asked for a break at 23:43 UTC (17:43 his time). Stopped there. Next session: ask whether to go on, then get
   his look at batch 7 before batch 8 (Discovery). Keep asking between steps because of his usage limit.
+
+## 31 Dec: batch 7 redraw, flicker check, batch 8
+- Reference textures from the owner's PC (Create, Farmer's Delight, Supplementaries, Ars Nouveau, Animal Feeding
+  Trough) were used for study only; they stay out of the repo. Lesson: chunky bodies with one bold working part.
+- Batch 7 approved: Harvester v1, Tree Feller, Rancher v3, Sprinkler, Weather Ward v2 (scripts batch7/b7.py, b7b.py).
+- New permanent rule: no overlapping faces. tools/art_checks/zfight.py checks a models folder (and --fix moves the later
+  element's face out 0.1 px). All 155 preview models fixed. The preview scripts don't run the fix themselves, so run
+  `python3 tools/art_checks/zfight.py --fix <models>` after any script and again before the build; it must say 0.
+- Batch 8 approved: Clockwork, Chain and Lens Shapes (each hole cut from its item), Clockwork, Cinderite Chain, Void Lens,
+  Workshop Notes, new Emberbrass and Steel Gear art, the Artificer villager, the three workshops v2 and the telescope v4
+  (scripts batch8/: b8a villager, b8c items, b8d workshops, b8f telescope).
+- Added to the plan for batch 9: a craftable working Telescope (constellations and shooting stars), owner's idea.
+- Next: batch 9, decor and fun (plan section I). Ask between steps for the owner's usage.

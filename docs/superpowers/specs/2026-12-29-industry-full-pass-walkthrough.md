@@ -603,3 +603,4 @@ only unlock optional gear and decor, and each workshop always holds its shape.
   tripod, brass tube tilted up with ring bands and an eyepiece, lens missing) standing on a purpur pillar. NEW (owner): a
   craftable working Telescope for batch 9 (decor), to look at constellations and shooting stars; design comes in batch 9.
 - Owner 03:06 UTC: "The telescope really could look better" -> v4 (batch8_telescope_v4.png) built from vanilla spyglass colours: gold-rimmed objective, leather-gripped middle, tapering rear and eyepiece, finder scope, brass fork and hub on a spruce tripod with brass feet; broken (End, lens gone, one shard) and whole (for the crafted Telescope). Old telescope model deleted.
+- Owner 03:09 UTC: "Looks good" -> telescope v4 APPROVED. Batch 8 done (Chain and Lens Shapes v3 were sent with the telescope question and drew no objection).
