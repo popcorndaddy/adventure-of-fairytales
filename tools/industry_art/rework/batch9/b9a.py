@@ -43,29 +43,75 @@ def recolour(src,ramp,name,over=None,alpha=None):
     out.save(f'{O}/tex/{name}.png'); return 'v2:'+name
 
 # ---------------- the six Metal Cutter patterns, drawn by hand once ----------------
-PLATING=["7777777777777776","7666666666666653","7655555555555432","7655554455555432","7655555555555432","7654455555555432",
-         "7655555556555432","7655555555544432","7655555555555432","7655544555555432","7655555555555432","7656555555455432",
-         "7655555555555432","7644444444444432","6533333333333321","5322222222222210"]
-RIVET=["7766666577666665","6555555465555554","6575575465755754","6553553465535534","6555555465555554","6575575465755754",
-       "6553553465535534","4333332243333322","7766666577666665","6555555465555554","6575575465755754","6553553465565534",
-       "6555555465555554","6575575465755754","6553553465535534","4333332243333321"]
-UPR=[(1,0,6),(0,1,6),(2,0,2),(1,1,2)]          # a ridge running up-right: lit pixels, then their shadow
-DNR=[(0,0,6),(1,1,6),(0,1,2),(1,2,2)]          # a ridge running down-right
-CHECK=["7777777777777776"]+["7444444444444443"]*14+["6222222222222221"]
-CHECK=[list(r) for r in CHECK]
-for (ox,oy),st in (((2,2),UPR),((6,2),DNR),((10,2),UPR),((2,6),DNR),((6,6),UPR),((10,6),DNR),((2,10),UPR),((6,10),DNR),((10,10),UPR)):
-    for dx,dy,c in st: CHECK[oy+dy][ox+dx]=str(c)
-CHECK[8][13]='5'; CHECK=[''.join(r) for r in CHECK]
+def canvas(fill): return [[fill]*16 for _ in range(16)]
+def bevel(g,hi='7',hi2='6',lo='2',lo2='1',corner='0'):
+    for i in range(16): g[0][i]=hi; g[i][0]=hi; g[15][i]=lo2; g[i][15]=lo2
+    for i in range(1,15): g[1][i]=hi2; g[i][1]=hi2; g[14][i]=lo; g[i][14]=lo
+    g[0][15]=hi2; g[15][0]=lo; g[15][15]=corner; g[1][14]=lo; g[14][1]=hi2
+def stamp(g,x,y,rows):
+    for dy,r in enumerate(rows):
+        for dx,c in enumerate(r):
+            if c!='.': g[y+dy][x+dx]=c
+def rows(g): return [''.join(r) for r in g]
+SCREW=["75","53",".1"]                        # a flat screw head: lit top-left, shadow cast down-right
+DOME=[".6.","675","542",".21"]               # a raised rivet: dome lit top-left, shadow below
+# Plating: two brushed plates with a seam, corner screws, a scratch and a dent
+g=canvas('5'); bevel(g)
+BR=["555555555555","555666555555","555555555445","544455555555","555555566655","555555555555",
+    "555555555555","555555555555","555555555555","555444555555","555555556665","555555555555"]
+for y,r in enumerate(BR):
+    for x,c in enumerate(r): g[2+y][2+x]=c
+for x in range(2,14): g[8][x]='3'; g[9][x]='6'                     # seam between the two plates
+for x,y in ((3,3),(11,3),(3,11),(11,11)): stamp(g,x,y,SCREW)
+for x,y in ((8,4),(9,5),(10,6)): g[y][x]='7'                       # a bright scratch
+g[12][7]='3'; g[12][8]='4'; g[13][7]='6'                           # a small dent
+PLATING=rows(g)
+# Riveted: four plates on lapped seams, rivets that stand proud with their own shadow
+g=canvas('4'); bevel(g)
+NO=["4454544544454545","5444454445445444","4544444544544454","4445454444445445"]
+for y in range(2,14):
+    for x in range(2,14): g[y][x]=NO[y%4][x]
+for i in range(2,14): g[i][7]='2'; g[i][8]='6'; g[7][i]='2'; g[8][i]='6'
+g[7][7]='1'; g[8][8]='7'
+for x in (2,10):
+    for y in (2,10): stamp(g,x,y,DOME)
+for x,y in ((5,2),(2,5),(12,5),(5,12)): stamp(g,x,y,["67","42"])  # smaller rivets between
+RIVET=rows(g)
+# Checker plate: raised lozenges in alternating rows, each lit on top and shadowed below
+g=canvas('4'); bevel(g)
+for y in range(2,14):
+    for x in range(2,14):
+        if (x*7+y*3)%11==0: g[y][x]='3'
+        elif (x*5+y*9)%13==0: g[y][x]='5'
+UP=[(2,0,'7'),(1,1,'6'),(0,2,'6'),(3,0,'2'),(2,1,'2'),(1,2,'2'),(0,3,'3')]
+DN=[(0,0,'7'),(1,1,'6'),(2,2,'6'),(0,1,'2'),(1,2,'2'),(2,3,'2'),(3,2,'3')]
+for j,y in enumerate((2,6,10)):
+    for i,x in enumerate((2,6,10)):
+        for dx,dy,c in (UP if (i+j)%2==0 else DN):
+            if 2<=x+dx<=13 and 2<=y+dy<=13: g[y+dy][x+dx]=c
+CHECK=rows(g)
 TA=["7776","7543","7432","6321"]; TB=["6665","6432","6321","5210"]
 LAY=["ABAA","BAAB","AABA","ABAB"]
 TILES=[''.join((TA if LAY[ty][tx]=='A' else TB)[r] for tx in range(4)) for ty in range(4) for r in range(4)]
 TILES[6]=TILES[6][:9]+'6'+TILES[6][10:]                                   # one scratched tile
-PILLAR=["7777777777777776","6555555555555543","4333333333333321"]+["7645645645645432"]*4+["7645645665645432"]+\
-       ["7645645645645432"]*2+["7645545645645432","7645645645645432","7645645645645432","7666666666666654","6555555555555543","4333333333333321"]
-PILLAR=PILLAR[:16]
-PTOP=["7777777777777776","7666666666666653","7622222222222252","7627777777776252","7627555555543252","7627555555543252",
-      "7627555555543252","7627555665543252","7627555665543252","7627555555543252","7627545555543252","7627555555543252",
-      "7626333333333252","7622222222222252","7544444444444432","5322222222222210"]
+# Pillar: fluted shaft between two riveted collars
+g=canvas('4')
+for y in range(16):
+    for x in range(16): g[y][x]='642'[x%3] if x<15 else '2'
+    g[y][0]='7'
+for y in (0,13): 
+    for x in range(16): g[y][x]='7'; g[y+1][x]='5'; g[y+2][x]='2'
+    for x in (2,7,12): stamp(g,x,y,["76","53"])
+for x,y in ((3,6),(6,9),(9,5),(12,10)): g[y][x]='7'                 # light catching the flute edges
+g[8][4]='3'; g[8][5]='3'; g[9][4]='5'                               # a knock in the metal
+PILLAR=rows(g)
+g=canvas('4'); bevel(g)
+for i in range(3,13): g[3][i]='2'; g[i][3]='2'; g[12][i]='6'; g[i][12]='6'
+for y in range(4,12):
+    for x in range(4,12): g[y][x]='5' if (x+y)%5 else '4'
+stamp(g,6,6,["7665","6554","5443","4332"])                         # centre boss
+for x,y in ((4,4),(10,4),(4,10),(10,10)): stamp(g,x,y,["75","53"])
+PTOP=rows(g)
 T={}
 for m,ramp in M.items():
     T[m+'_plating']=grid(PLATING,ramp,f'mc_{m}_plating')
@@ -131,13 +177,6 @@ for m in ('iron','copper','emberbrass','moonsilver'):
     T[m+'_lamp']=grid(FRAME,M[m],f'mc_{m}_lamp',lamp_in(lamp_off,DIMG))
     T[m+'_lamp_on']=grid(FRAME,M[m],f'mc_{m}_lamp_on',lamp_in(lamp_on,GLOW))
 
-# ---------------- Metal Cutter: vanilla stonecutter, recoloured to iron with emberbrass trims and a steel blade ----------------
-T['mc_side']=grid(["................"]*7+["7777777777777776","6555555555555554","6575555555555754","6551111111111554","6552222222222554",
-                   "6551111111111554","6555555555555554","6575555555555754","4333333333333321"],M['iron'],'metal_cutter_side')
-T['mc_top']=recolour('stonecutter_top.png',M['iron'],'metal_cutter_top')
-T['mc_bottom']=recolour('stonecutter_bottom.png',M['iron'],'metal_cutter_bottom')
-saw=Image.open(VT+'stonecutter_saw.png').convert('RGBA').crop((0,0,16,16)); saw.save('/tmp/saw0.png')
-VT2=VT; VT='/tmp/'; T['mc_saw']=recolour('saw0.png',M['steel'],'metal_cutter_saw'); VT=VT2
 TRIM=["7777777777777776","5333333333333332"]+["................"]*14
 T['trim']=grid(TRIM,M['emberbrass'],'metal_cutter_trim')
 print('textures ok')
@@ -178,9 +217,9 @@ def catwalk(m):
     save(f'catwalk_{m}',E,{'g':T[m+'_grate'],'b':T['beam']})
 def railing(m):
     E=[]
-    for x in (0,7,14): E.append(bm((x,0,0),(x+2,16,2)))
-    E.append(bm((0.5,14,0.25),(15.5,15.5,1.75))); E.append(bm((2,7,0.5),(14,8.5,1.5)))
-    for x in (3.5,5,10,11.5): E.append(bm((x,1,0.75),(x+0.75,7,1.25)))              # balusters on the lower half
+    for x in (0,7,14): E.append(bm((x,0,0),(x+2,13.5,2)))
+    E.append(bm((0.5,11.5,0.25),(15.5,13,1.75))); E.append(bm((2,6,0.5),(14,7.5,1.5)))
+    for x in (3.5,5,10,11.5): E.append(bm((x,1,0.75),(x+0.75,6,1.25)))              # balusters on the lower half
     save(f'railing_{m}',E,{'b':T['beam']})
 def stairs(m):
     E=[]
@@ -194,8 +233,54 @@ def stairs(m):
     save(f'catwalk_stairs_{m}',E,{'g':T[m+'_grate'],'b':T['beam']})
 for m in ('iron','copper'): catwalk(m); railing(m); stairs(m)
 
-E=[{'from':[0,0,0],'to':[16,9,16],'faces':{'up':F('#t'),'down':F('#d'),**{f:F('#s',(0,7,16,16)) for f in ('north','south','east','west')}}},
-   {'from':[-0.25,7.5,-0.25],'to':[16.25,9.25,16.25],'faces':{**{f:F('#r',(0,0,16,2)) for f in ('north','south','east','west')},'up':F('#t')}},
-   {'from':[1,9,8],'to':[15,16,8],'faces':{'north':F('#w',(1,9,15,16)),'south':F('#w',(1,9,15,16))}}]
-save('metal_cutter',E,{'t':T['mc_top'],'d':T['mc_bottom'],'s':T['mc_side'],'w':T['mc_saw'],'r':T['trim']})
+# Metal Cutter: a two-block bench (owner, 31 Dec). A steel table with a saw blade rising through a slot in the right half,
+# a bench vise on the left half, a crank wheel that raises the blade, Emberbrass trims, braced legs and a shelf of offcuts.
+def BX(lo,hi,tex,uv=None,faces=ALL,rot=None):
+    e={'from':list(lo),'to':list(hi),'faces':{f:F('#'+tex,uv or (0,0,16,16)) for f in faces}}
+    if rot: e['rotation']=rot
+    return e
+def auto(lo,hi,tex):          # faces cut to their own size from the texture, so nothing stretches
+    L=[hi[i]-lo[i] for i in range(3)]; fac={}
+    for f in ALL:
+        w,h={'north':(L[0],L[1]),'south':(L[0],L[1]),'east':(L[2],L[1]),'west':(L[2],L[1]),'up':(L[0],L[2]),'down':(L[0],L[2])}[f]
+        fac[f]=F('#'+tex,(0,0,min(16,w),min(16,h)))
+    return {'from':list(lo),'to':list(hi),'faces':fac}
+BENCH=[]
+BENCH.append(auto((0,12,1),(16,14,15),'top')); BENCH.append(auto((16,12,1),(32,14,15),'top'))                  # table top, two halves
+BENCH[0]['faces']['up']=F('#top'); BENCH[1]['faces']['up']=F('#topslot')
+for x0,x1 in ((0,16),(16,32)):
+    BENCH.append(auto((x0,11,0.5),(x1,12.5,1),'trim')); BENCH.append(auto((x0,11,15),(x1,12.5,15.5),'trim'))   # brass edge bands, front and back
+BENCH.append(auto((-0.5,11,1),(0,12.5,15),'trim')); BENCH.append(auto((32,11,1),(32.5,12.5,15),'trim'))
+for x,z in ((1,2),(1,12),(29,2),(29,12)): BENCH.append(auto((x,0,z),(x+2,12,z+2),'leg'))                    # four legs
+for x0,x1 in ((3,16),(16,29)):
+    for z0 in (2.5,12.5): BENCH.append(auto((x0,9,z0),(x1,10.5,z0+1),'leg'))                                  # rails under the top
+    BENCH.append(auto((x0,3,3),(x1,4,13),'shelf'))                                                             # lower shelf
+for x,z in ((1.25,4),(29.25,4)): BENCH.append(auto((x,3,z),(x+1.5,4,z+8),'leg'))                             # shelf bearers
+BENCH.append(auto((5,4,5),(9,5,10),'ingot')); BENCH.append(auto((6,5,6),(10,6,9),'ingot'))                     # offcut plates on the shelf
+BENCH.append(auto((20,4,4.5),(26,4.75,11),'plate'))
+# the blade, standing up through the slot, with its guard and the crank that raises it
+BENCH.append({'from':[24.5,10,2],'to':[24.5,22,14],'faces':{'east':F('#blade',(1,1,15,15)),'west':F('#blade',(1,1,15,15))}})
+BENCH.append(auto((22.5,14,7),(26.5,15,9),'leg'))                                                               # arbor housing on the top
+BENCH.append(auto((26,6,0),(30,10,0.75),'wheel')); BENCH.append(auto((27.5,7.5,-0.75),(28.5,8.5,0),'trim'))    # crank wheel on the front apron
+BENCH.append(auto((28.75,8.75,-1.5),(29.5,9.5,-0.75),'leg'))
+BENCH.append(auto((17,6,0.75),(29,10,1.5),'apron')); BENCH.append(auto((3,6,0.75),(15,10,1.5),'apron'))         # front aprons
+# the bench vise on the left half
+BENCH.append(auto((4,14,4),(10,16,12),'leg'))                                                                   # body
+BENCH.append(auto((3,14,4),(4,18,12),'jaw')); BENCH.append(auto((10,14,4),(11,18,12),'jaw'))                    # two jaws
+BENCH.append(auto((11,15.5,7.5),(15,16.5,8.5),'trim'))                                                          # screw
+BENCH.append(auto((14.5,14.5,5),(15.25,17.5,11),'trim'))                                                        # T-handle
+BENCH.append(auto((4.5,14.25,7),(9.5,15.5,9),'plate'))                                                          # a plate held in it
+BT={'top':T['steel_plating'],'topslot':'v2:mcb_slot','trim':'v2:mc_emberbrass_plating','leg':T['steel_pillar'],
+    'shelf':'minecraft:block/spruce_planks','ingot':T['iron_plating'],'plate':T['copper_plating'],'blade':'v2:mcb_blade',
+    'wheel':T['steel_riveted'],'apron':T['steel_riveted'],'jaw':T['steel_check']}
+def slot(im):                                             # the top of the right half: plating with the blade slot cut through
+    src=Image.open(f'{O}/tex/mc_steel_plating.png').convert('RGBA'); im.paste(src)
+    for y in range(3,13): im.putpixel((8,y),hx(M['steel'][0])); im.putpixel((7,y),hx(M['steel'][2])); im.putpixel((9,y),hx(M['steel'][6]))
+grid(["................"]*16,M['steel'],'mcb_slot',slot)
+VT0=VT; VT=O+'/tex/'; recolour('tf2_blade.png',['3c4450','5a6676','7c8896','a0abb6','c2ccd4','dfe6ec','f4f8fb','ffffff'],'mcb_blade'); VT=VT0
+save('metal_cutter',BENCH,BT)
+save('metal_cutter_left',[e for e in BENCH if e['to'][0]<=16.01],BT)
+R=[json.loads(json.dumps(e)) for e in BENCH if e['from'][0]>=15.99]
+for e in R: e['from'][0]-=16; e['to'][0]-=16
+save('metal_cutter_right',R,BT)
 print('models ok')

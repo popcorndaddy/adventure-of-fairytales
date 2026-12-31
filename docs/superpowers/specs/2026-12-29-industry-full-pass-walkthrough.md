@@ -665,3 +665,10 @@ long songs like the music disks do, with the same variety and catchy tunes. The 
     a copper tap, Mailbox with its flag, Kettle (a low variant sits down on a campfire's logs; on a Stove or Heat Pipe it
     sits on top), 4 of 16 Snow Globes, Sky Lanterns in 3 sizes, and items: Music Box, Music Cylinders (label colour per
     song), Unfired Teacup, Teacup, teas, Letter.
+- Owner 15:17 UTC: "The pillars, checkered plate and normal plating could use a little more detail, the rivet plating could use a
+  little more noticeable rivets, like they feel very slightly more 3D, The railing could be very slightly shorter, and the
+  metal cutter should be a two block bench style block, the rest looks good" -> fun pieces APPROVED. Redrawn: plating
+  (two brushed plates on a seam, corner screws, a scratch, a dent), riveted (four lapped plates, domed rivets with their
+  own shadow), checker plate (raised lozenges lit above, shadowed below), pillar (fluted shaft, riveted collars, top with
+  a boss and bolts); railing lowered to 13.5; Metal Cutter rebuilt as a two-block bench (placed like a bed): saw blade
+  through a slot in the steel top, crank wheel, bench vise, braced legs, shelf of offcuts.
