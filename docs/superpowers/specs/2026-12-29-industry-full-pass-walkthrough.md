@@ -683,3 +683,8 @@ long songs like the music disks do, with the same variety and catchy tunes. The 
   base with full scenes (taiga: two spruces and a cabin; desert: cacti, pyramid, dead bush; Nether: crimson fungus,
   portal, lava; End: three pillars with crystals, chorus) and snow in the water; Teacup redrawn with a loop handle,
   tea showing and a saucer. 0 overlapping faces.
+- Owner 15:48 UTC: "Everything looks much better except the snow globe, that glass dome is shaped crazy strange. I was
+  trying to go for something like this, but obviously small enough to be a hand item" (three reference builds of
+  snow-globe bases: a ball of glass on a wide round base) -> Tool Rack, Mailbox, Kettle and Teacup APPROVED. Snow Globes
+  v3 (b9e.py): the dome is a sphere of glass pixels with only its outside faces (greedy-merged, nothing inside the
+  glass), on a wide round wooden base with a brass band; ground and scenes as before. 0 overlapping faces.
