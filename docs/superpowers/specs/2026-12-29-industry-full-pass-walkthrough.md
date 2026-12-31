@@ -614,3 +614,9 @@ yourself said that other modpacks might not even have create and stuff"
    plating, riveted, cut, checker plate, tiles, pillar each. 2 grates, catwalks, railings, catwalk stairs APPROVED (no
    overlap is good). 3 Resonant Slate APPROVED. 4 framed glass and lamps KEPT (the mod must stand alone in packs without
    Create or Macaw's); proposed in our metals so they don't copy Create's or Macaw's look.
+Owner 03:22 UTC on 5-13: "All looks good, the kettle should work with the stove block that the cooking mod adds as well.
+The music box I'm not a fan of the name "tune rolls" lol that can just be something else. And they should play decently
+long songs like the music disks do, with the same variety and catchy tunes. The rest is great"
+-> 5-13 APPROVED. Kettle heats on Farmer's Delight's Stove too (any block in a heat-source tag: campfire, stove, Heat
+   Pipe). Music Box tunes renamed (proposed: Music Cylinders, what real music boxes play) and made as long as music discs
+   (2 to 4 minutes), varied and catchy; all original melodies composed for the mod, music-box sound; samples first.
