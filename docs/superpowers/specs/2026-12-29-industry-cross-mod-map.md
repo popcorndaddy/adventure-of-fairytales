@@ -1,6 +1,7 @@
 # Storage and Industry: ties to the pack's other mods (proposal, 29 Dec 2026)
 
-> **Status:** PROPOSED. Owner, 29 Dec: "You can extend far beyond just these mods. Please look into the entire mod pack and
+> **Status:** APPROVED (29 Dec, "yes, I want it to work with a bunch of mods well and not be strict and held down"), extended in batch 10 (31 Dec).
+> Earlier note: Owner, 29 Dec: "You can extend far beyond just these mods. Please look into the entire mod pack and
 > see all that there is. I want all mods to feel like they are being used not just leaning in 4-5 big ones."
 > Item names are checked against the pack's jars before anything is built.
 
@@ -43,3 +44,22 @@ Two kinds of tie, so the mod still works in any pack (owner, 29 Dec: compatible 
 - **Structure mods** (YUNG's, When Dungeons Arise, Dungeons and Taverns, Structory, Towns and Towers, Integrated
   Dungeons): blueprints, shapes and Moonsilver in their chests through Loot Integrations.
 - **Iron's Spells:** Runesteel joins Moonsilver and Emberbrass as a spell focus.
+
+## Added in batch 10 (owner approved, 31 Dec)
+- **Harvester, Tree Feller:** any mod's crops and trees by tag (Farmer's Delight, Mystical Agriculture, Hexerei, Oh The
+  Trees You'll Grow, Twilight Forest).
+- **Rancher:** modded farm animals that shear, milk or lay eggs the vanilla way (Naturalist, Alex's Mobs, Animalia Exotica,
+  Critters and Companions).
+- **Kettle:** heats on Farmer's Delight's Stove; Hexerei herbs make Herbal Tea; every tea counts as its own food for Spice of Life.
+- **Metal Cutter:** the full set of variants for each other mod's metal (Create brass and zinc, Tinkers' cobalt and
+  manyullyn, Twilight Forest ironwood and knightmetal, the Aether's zanite and gravitite, Ice and Fire silver and dragonsteel).
+- **Snow Globes:** globes of the pack's other worlds (Twilight Forest, the Aether, Alex's Caves, the Bumblezone, Deeper and
+  Darker's Otherside), each only when that mod is installed.
+- **Rune Core and Bin network:** Ender Storage's public colour codes for everyone, a locked code only for its owner; Quark's chests.
+- **Better Archeology:** suspicious sand and gravel at the three workshops, and brushing other ruins turns up Gear Fragments
+  (Metal Cutter makes them into old gear decor), Lost Blueprints (rare press shapes) and Old Cylinders (brush-only songs).
+- **Goblin Traders and Bountiful:** sell or ask for our gears, plates and Music Cylinders.
+- **Boss drops:** Twilight Forest's Fiery Ingot for the last Ember Smelter upgrade; one Cataclysm Ender Guardian drop for the
+  Void-bound tier, swappable in the config.
+- **Framed glass:** connects into one window through Fusion.
+- Every item name here is checked against the pack's jars on the PC before it is built.

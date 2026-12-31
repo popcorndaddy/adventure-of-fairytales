@@ -711,3 +711,9 @@ are pretty dang hard, so we can work something out somehow 10) yes"
   there it's closed and when it's empty it opens. And the cylinders look good, maybe change the band and its color to
   just a colored music note" -> Music Box v3 at 16x16 (b9g.py) in two item states: closed with a cylinder inside, open
   when empty; Music Cylinders now carry a coloured music note instead of the band.
+- Owner 16:12 UTC: "A) this is a good workaround then B) I like this idea C) this is fine" -> APPROVED: 6 Rune Core reads
+  Ender Storage's public colour codes for everyone and a locked code only for its owner; 7 brushing other ruins (Better
+  Archeology) can turn up Gear Fragments (Metal Cutter turns them into old gear decor), Lost Blueprints (rare press shapes)
+  and Old Cylinders (Music Cylinders found only by brushing), beside the workshops' own finds; 9 the last Ember Smelter
+  upgrade uses Twilight Forest's Fiery Ingot, the Void-bound tier one drop from Cataclysm's Ender Guardian, swappable in
+  the config.
