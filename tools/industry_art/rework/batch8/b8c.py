@@ -107,12 +107,18 @@ pp.save(f'{O}/tex/workshop_notes2.png')
 # ---- the rare shapes: the Gear Shape plate, with the hole cut to the exact outline of the item it presses ----
 gs=Image.open(IT+'gear_shape.png').convert('RGBA')
 P={v:gs.getpixel(p) for v,p in (('plate',(3,2)),('A',(7,3)),('B',(8,4)),('L',(4,6)))}
-def shape(name,item,box,lipramp,inner=None):
+def shape(name,item,box,lipramp,inner=None,mask=None):
     im=gs.copy(); src=Image.open(f'{O}/tex/{item}.png').convert('RGBA')
     for y in range(3,13):
         for x in range(3,13): im.putpixel((x,y),P['plate'])
-    bx=src.getbbox(); sw,sh=bx[2]-bx[0],bx[3]-bx[1]; s=min(10/sw,10/sh)
-    for y in range(10):
+    if mask:
+        src=Image.new('RGBA',(16,16),(0,0,0,0))
+        for y,r in enumerate(mask):
+            for x,c in enumerate(r):
+                if c=='#': im.putpixel((3+x,3+y),P['B'])
+    if not mask:
+      bx=src.getbbox(); sw,sh=bx[2]-bx[0],bx[3]-bx[1]; s=min(10/sw,10/sh)
+    for y in (range(10) if not mask else []):
         for x in range(10):
             sx=bx[0]+int((x+0.5-5)/s+sw/2); sy=bx[1]+int((y+0.5-5)/s+sh/2)
             if 0<=sx<16 and 0<=sy<16 and src.getpixel((sx,sy))[3]:
@@ -132,6 +138,26 @@ def shape(name,item,box,lipramp,inner=None):
 CIN=['0e0607','160a0c','2e1416','45201f','8a3a22','c85a2c','f0803a','ffc890']
 spiral_cut=[(8,8),(9,8),(9,7),(8,6),(7,6),(6,7),(6,8),(6,9),(7,10),(8,10),(9,10)]
 shape('clockwork_shape','clockwork2',None,EMB,inner=[(7,7),(8,7),(7,8),(8,8)])
-shape('chain_shape','cinderite_chain',None,CIN)
-shape('lens_shape','void_lens2',None,VOID)
+shape('chain_shape','cinderite_chain',None,CIN,mask=[       # a short chain lying on the slant: two open rings joined by a link seen edge-on
+    ".###......",
+    "#...#.....",
+    "#...#.....",
+    "#...#.....",
+    ".####.....",
+    "....##....",
+    ".....####.",
+    ".....#...#",
+    ".....#...#",
+    "......###."])
+shape('lens_shape','void_lens2',None,VOID,mask=[         # the lens: an even round glass with its mounting tab
+    "...####...",
+    "..######..",
+    ".########.",
+    ".########.",
+    ".########.",
+    ".########.",
+    "..######..",
+    "...####...",
+    "....##....",
+    "....##...."])
 print('b8c ok')

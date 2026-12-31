@@ -597,3 +597,4 @@ only unlock optional gear and decor, and each workshop always holds its shape.
   iron-bar windows, an arched doorway, a lava casting pit with a nether-brick railing and a ladle on chains, a storage
   corner, a collapsed corner tower with rubble; End on a larger island with voidstone ore, a raised floor and steps, eight
   pillars and a part-fallen ring beam with end rods, the empty iron lens frame on its stand, crying obsidian and chorus.
+- Owner 02:10 UTC: "the chain shape could look better, and the lens shape isnt even. the rest looks good. i am curious about the random iron bar situation in the end structure" -> everything else in batch 8 v2 APPROVED. v3: Chain Shape hand-cut as two open rings joined by an edge-on link on the slant; Lens Shape hand-cut evenly (round glass and tab, mirror-even). The iron bars were meant as the empty frame the Void Lens sat in; proposed swapping them for a small block-built telescope.
