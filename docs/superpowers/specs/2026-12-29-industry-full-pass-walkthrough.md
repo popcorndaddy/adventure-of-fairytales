@@ -623,3 +623,11 @@ long songs like the music disks do, with the same variety and catchy tunes. The 
 - Owner 03:24 UTC: "Music Cylinders" -> name APPROVED. Two sample songs composed note by note and rendered with a
   music-box sound (tools/industry_art/rework/batch9/compose.py): "The Merry Workshop" (a cheerful jig in D, 2 min 16 s)
   and "Starlight Lullaby" (a slow waltz in A minor, 3 min 45 s). Sent to hear before writing the other ten.
+- Owner 03:55 UTC on the samples: "i like them, they feel good and catchy, they all feel like they share the same note over
+  and where as vanilla music disks feel like real beats and tunes and songs all different. these should feel the same way
+  with individual beats and tunes and notes and bass and stuff" and "there should be some really fun up beat ones too,
+  like a little bit of everything, and make sure the names fit the same vibe and design as vanilla minecraft does"
+  -> v2 samples are full arrangements (lead, countermelody, chords, bass line, drums, fills, changing sections):
+  "cog" (upbeat dance, D major, 124 bpm, 2 min 27 s) and "starlit" (waltz, A minor with a C major lift, 3 min 9 s).
+  Scripts: tools/industry_art/rework/batch9/band.py, song_up.py, song_waltz.py. Names proposed in vanilla's style
+  (short, one word, lowercase): cog, starlit, rivet, tinker, ember, spindle, lantern, brass, drift, sprocket, cinder, kettle.
