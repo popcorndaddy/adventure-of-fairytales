@@ -645,3 +645,13 @@ long songs like the music disks do, with the same variety and catchy tunes. The 
   its first B section. Checked bar by bar: no jump in level between bars. Music samples APPROVED; the other ten songs
   follow the same method. When the mod is built, add FluidR3 GM (Frank Wen, MIT licence) to CREDITS-SOUNDS.md with its
   licence text.
+- Kettle proposal (04:18 UTC): water bucket fills 4 cups; heat from campfire, Farmer's Delight Stove or Heat Pipe; add a
+  plant, it whistles when ready; pour into a Teacup (returned after drinking). 17 teas by plant tag: Leaf (Haste I 2m),
+  Blossom (Regen I 20s), Berry (Speed I 2m), Glowberry (Night Vision 3m), Kelp (Water Breathing 2m), Cactus (Resistance I
+  1m), Fern (Jump I 1m), Mushroom (FD Nourishment 2m; fills hunger without FD), Azalea (FD Comfort 3m; Regen without FD),
+  Honey (flower + honey bottle: cures Poison, Regen I 10s), Spore (Absorption I 1m), Grain (2 hunger), Crimson (Fire
+  Resistance 2m), Warped (cures Mining Fatigue and Slowness), Chorus (Slow Falling 1m), Torchflower (Luck 2m), Golden
+  (glistering melon: Regen II 15s). Add-ins: sugar (x1.5 duration), milk (also clears bad effects). All weaker than potions.
+- Owner 04:21 UTC: "I think the teacup recipe is used for a plant pot but I'm not sure" -> correct (three bricks in a V is
+  the Flower Pot). Owner 04:22: "Yes, clay and fire" -> Teacup APPROVED as: three clay balls in a V make 2 Unfired
+  Teacups, smelted into Teacups. Check every new recipe against the whole pack's recipes at build time.
