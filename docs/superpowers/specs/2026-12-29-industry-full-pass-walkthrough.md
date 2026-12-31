@@ -741,3 +741,4 @@ Pouch back to its first art. Scripts: tools/industry_art/rework/batch11/.
   I do think the emberbrass dust looks dumb and should look more like gunpowder shaped, but that's it I believe" -> the
   remaining six art families are KEPT as they are (no family redraw); the owner flags items as found. Ember Dust redrawn
   from vanilla's gunpowder, recoloured to ember tones, two frames where a few grains glow (batch11/ember_dust.py).
+- Owner 17:32 UTC: "Looks good" -> Ember Dust APPROVED. Batch 11 done. Next: batch 12.
