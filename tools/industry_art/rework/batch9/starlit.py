@@ -27,10 +27,18 @@ MEL={'A':A,'B':Bm,'C':Cm,'I':["r:3"]*4,'O':["E5:2 A5:1","C6:3","B5:1 G#5:1 E5:1"
 PLAN=[('I',''),('A',''),('B',''),('C',''),('A','counter'),('B','high'),('O','')]
 LEAD={('A',''):'music_box',('B',''):'clarinet',('C',''):'flute',('A','counter'):'music_box',('B','high'):'violin',('O',''):'music_box'}
 bar=0
+SI=0
 for sec,var in PLAN:
     for i,ch in enumerate(CH[sec]):
         b=bar*3; r,_=chord(ch); R=r+36 if r>=4 else r+48; F=R+7; V=voice(ch,57); last=i==len(CH[sec])-1
-        if sec!='I': S.line(LEAD[(sec,var)],bar,MEL[sec][i],0.85 if LEAD[(sec,var)]=='music_box' else 0.7)
+        lead=LEAD.get((sec,var)); n_sec=len(CH[sec])
+        if sec!='I': S.line(lead,bar,MEL[sec][i],(0.85 if lead=='music_box' else 0.7)*(0.75+0.0625*i if (sec,var)==('B','') and i<4 else 1))
+        nxt=LEAD.get(PLAN[SI+1]) if SI+1<len(PLAN) else None; prv=LEAD.get(PLAN[SI-1]) if SI>0 else None
+        if sec!='I' and nxt and nxt!=lead and i>=n_sec-2: S.line(nxt,bar,MEL[sec][i],0.25+0.18*(i-(n_sec-2)))
+        if prv and prv!=lead and i<2: S.line(prv,bar,MEL[sec][i],0.4-0.18*i)
+        if sec=='A' and var=='' and i>=n_sec-4:
+            for n in V: S.note('slow_strings',b,n,3,0.42)
+            if i==n_sec-4: S.ramp('slow_strings',b,b+12,0.15,1.0)
         if sec=='C': S.line('glock',bar,MEL[sec][i],0.3,octave=1)
         if var=='high': S.line('celesta',bar,MEL[sec][i],0.5,octave=1)
         if var=='counter': S.note('oboe',b,V[1]+12,2,0.5); S.note('oboe',b+2,V[2]+12,1,0.45)
@@ -46,9 +54,11 @@ for sec,var in PLAN:
         if sec!='I':
             S.drum('kick',b,0.5)
             for k in range(6): S.drum('snare',b+k*.5,0.24 if k%2 else 0.15)
-            if sec in ('B','C') or var:
-                for o in (1,2): S.drum('rim',b+o,0.3)
-            if i==0: S.drum('ride',b,0.5)
+            if sec in ('B','C') or var or (sec=='A' and i>=n_sec-2):
+                rv=0.3*min(1,(i+1)/4) if (sec=='B' and var=='') else (0.12 if sec=='A' and not var else 0.3)
+                for o in (1,2): S.drum('rim',b+o,rv)
+            if i==0: S.drum('ride',b,0.3)
             if last and sec!='O': S.drum('tom_mid',b+2,0.45); S.drum('tom_lo',b+2.5,0.45)
         bar+=1
+    SI+=1
 print('starlit',round(S.render('starlit',bar*3),1),'s')

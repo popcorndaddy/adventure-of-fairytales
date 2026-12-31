@@ -637,3 +637,11 @@ long songs like the music disks do, with the same variety and catchy tunes. The 
   banjo, accordion, strings, brass, glockenspiel, recorder bridge, music-box breakdown, bass, full drum kit. starlit:
   music box, clarinet, flute, violin and celesta leads by section, oboe countermelody, harp, strings, upright and pizzicato
   bass, brush kit. Scripts: tools/industry_art/rework/batch9/mband.py, cog.py, starlit.py (old synth scripts deleted).
+- Owner 04:14 UTC: "there was a part in each song that had a sharp cut to a different instrument or tune ... Make sure
+  that each transition is smooth and sounds clean with no harsh cuts like that, otherwise these sound good and you can
+  move on" and "No need to re send them once you fix it" -> fixed: at every change of lead the new instrument joins
+  softly over the last two bars and the old one fades over the next two; cog's bridge keeps the chorus strings, eases
+  down into the breakdown, and the breakdown builds back up into the verse; starlit's strings and brushes fade in before
+  its first B section. Checked bar by bar: no jump in level between bars. Music samples APPROVED; the other ten songs
+  follow the same method. When the mod is built, add FluidR3 GM (Frank Wen, MIT licence) to CREDITS-SOUNDS.md with its
+  licence text.

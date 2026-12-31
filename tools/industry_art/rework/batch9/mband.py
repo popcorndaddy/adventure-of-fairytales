@@ -26,6 +26,10 @@ class Song:
             n,d=tok.split(':'); d=float(d)
             if n!='r': s.note(inst,b,midi(n)+12*octave,d,v*(1.0 if abs(b-round(b))<1e-6 else 0.88))
             b+=d
+    def cc(s,inst,beat,num,val):
+        s.ev.append((int(beat*PPQ),1,0xB0|s.chan(inst),num,max(0,min(127,int(val)))))
+    def ramp(s,inst,b0,b1,v0,v1,steps=24):
+        for k in range(steps+1): s.cc(inst,b0+(b1-b0)*k/steps,11,(v0+(v1-v0)*k/steps)*127)
     def drum(s,name,beat,v):
         vel=max(1,min(127,int(v*127))); s.ev.append((int(beat*PPQ),1,0x99,DRUM[name],vel)); s.ev.append((int((beat+0.1)*PPQ),0,0x89,DRUM[name],0))
     def render(s,name,beats):
