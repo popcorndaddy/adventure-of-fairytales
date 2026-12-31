@@ -707,3 +707,7 @@ are pretty dang hard, so we can work something out somehow 10) yes"
    manyullyn, Twilight ironwood and knightmetal, Aether zanite and gravitite, Ice and Fire silver and dragonsteel);
    5 Snow Globes for the pack's other worlds, only when the mod is installed; 8 Goblin Traders and Bountiful;
    10 framed glass connects through Fusion. Follow-ups proposed for 6 (ender chests), 7 (more archaeology) and 9 (bosses).
+- Owner 16:10 UTC: "The new box it's a little too detailed, I like that it opens and closes, though like when one is in
+  there it's closed and when it's empty it opens. And the cylinders look good, maybe change the band and its color to
+  just a colored music note" -> Music Box v3 at 16x16 (b9g.py) in two item states: closed with a cylinder inside, open
+  when empty; Music Cylinders now carry a coloured music note instead of the band.
