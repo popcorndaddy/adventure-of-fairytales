@@ -92,7 +92,7 @@
 - **Harvester** (9x9, any crop by tags, replants), **Tree Feller** (10x10 in front, about one tree every 30 s, any tree by
   tags, replants; logs, saplings, sticks, apples and some Sawdust go to its slots for item pipes), **Rancher** (15x15
   around it, one job about every 5 s: shears, milks into buckets, picks up eggs and drops; no breeding, Animal Feeding
-  Trough does that), **Sprinkler** (9x9, water from a tank beside it or a Pump piped in). All run on shaft power, one
+  Trough does that), **Sprinkler** (9x9, water from a tank beside it or a Pump piped in; the water spins it, no shaft). The other three run on shaft power; one
   size each, no tiers; areas, speeds and "follow Serene Seasons" (on) in the config.
 - **Weather Ward:** keeps AOF Weather and seasonal snow out of 1 chunk (3x3 and 5x5 at higher tiers), runs on Resonance,
   on/off switch, never loads chunks.
@@ -100,7 +100,7 @@
 ## H. Discovery
 - Three abandoned workshops (Overworld, Nether, End) built like a real player would, with loot, rare blueprints and the old
   artificers' notes for the Journal. Rare press shapes found only there (for example the Clockwork Shape the Grapple and
-  Satchel need). An Artificer villager working at the anvil.
+  Tool Belt need; the Ember Satchel was cut). An Artificer villager working at the anvil.
 
 ## I. Decor and fun
 - **Metal Cutter** (a stonecutter for metal): plate, riveted, cut and other variants for vanilla, our and other mods' metal

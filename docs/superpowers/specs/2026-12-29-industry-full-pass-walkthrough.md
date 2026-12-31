@@ -547,3 +547,4 @@ Serene Seasons stops crops out of season; Oh The Trees You'll Grow adds big tree
 - Owner 01:33-01:34 UTC: "there is and item on the rancher that has overlapping textures or faces and its like glitching";
   "everything else looks good though." -> Tree Feller, Sprinkler and Weather Ward v2 APPROVED. Rancher fix
   (batch7_rancher_v3.png): the hay feeder's top shared a plane with its rim; the hay now sits below four iron rim strips.
+- Owner 01:35 UTC: "Looks good" (Rancher v3). Batch 7 art all APPROVED: Harvester v1, Tree Feller, Rancher v3, Sprinkler and Weather Ward v2; the Sprinkler runs on water alone (in the message he approved). Plan G updated; plan H Clockwork Shape now for the Grapple and Tool Belt (Satchel was cut).
