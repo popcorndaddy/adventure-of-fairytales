@@ -718,3 +718,8 @@ are pretty dang hard, so we can work something out somehow 10) yes"
   upgrade uses Twilight Forest's Fiery Ingot, the Void-bound tier one drop from Cataclysm's Ender Guardian, swappable in
   the config.
 - Owner 16:12 UTC on the simpler Music Box and noted cylinders: "Yes that's better" -> APPROVED.
+- Owner 16:14 UTC: "Draw them" -> batch 10 pieces drawn (tools/industry_art/rework/batch10/): the six metal patterns for
+  ten other mods' metals (Create's from its own blocks, the rest close matches until checked against the jars on the PC),
+  Gear Fragment (the gear snapped across), Lost Blueprint (blue sheet with a gear drawn on it), Old Cylinder (tarnished,
+  cracked), Herbal Tea, and snow globes for Twilight Forest, the Aether, Alex's Caves (Magnetic Caves), the Bumblezone
+  and Deeper and Darker's Otherside. 0 overlapping faces.
