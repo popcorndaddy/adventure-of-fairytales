@@ -672,3 +672,14 @@ long songs like the music disks do, with the same variety and catchy tunes. The 
   own shadow), checker plate (raised lozenges lit above, shadowed below), pillar (fluted shaft, riveted collars, top with
   a boss and bolts); railing lowered to 13.5; Metal Cutter rebuilt as a two-block bench (placed like a bed): saw blade
   through a slot in the steel top, crank wheel, bench vise, braced legs, shelf of offcuts.
+- Owner 15:31 UTC: new metal blocks "look much better"; clock and Kettle body good; letter good. Tool Rack "a little bigger
+  and more detailed ... the tools should hang properly, like a sword upside down by the hilt and a pickaxe hung between
+  its arms, an axe leaning on the blade, a shovel the same as the pickaxe, it can be a two block wide item"; Mailbox "a
+  little bit of a smushed look"; Kettle spout reads badly; Snow Globes "a lot more detail. Like a fully rounded shape and
+  more than just a single item in there"; Teacup handle not visible, "needs a slightly better shape". -> Redone
+  (b9d.py, b9dr.py): Tool Rack two blocks wide, framed plank board, top shelf with an oil can, whetstone and rag; sword by
+  its crossguard blade down, pickaxe, axe and shovel by their heads, each on two pegs; Mailbox taller with a rounded top
+  and rounded brass door; Kettle spout tapers from the body to a narrow end; Snow Globes a round glass ball on a turned
+  base with full scenes (taiga: two spruces and a cabin; desert: cacti, pyramid, dead bush; Nether: crimson fungus,
+  portal, lava; End: three pillars with crystals, chorus) and snow in the water; Teacup redrawn with a loop handle,
+  tea showing and a saucer. 0 overlapping faces.
