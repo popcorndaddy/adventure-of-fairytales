@@ -8,7 +8,7 @@
 |---|---|---|
 | Press, Crusher recipes | Create | andesite alloy, brass ingot and block, zinc ingot and block |
 | Alloy Crucible | Tinkers' Construct | seared bricks; cobalt and manyullyn ingots and blocks |
-| Moonsilver tier, Metal Cutter, globe | Twilight Forest | ironwood ingot and block, knightmetal ingot and block, fiery ingot |
+| Moonsilver tier, Metal Cutter, globe | Twilight Forest | ironwood ingot and block, knightmetal ingot and block |
 | Rune Table | Ars Nouveau | source gem |
 | Blank Sigil, Core Pylon | Iron's Spells 'n Spellbooks | arcane essence |
 | Runesteel | Mystical Agriculture | prosperity shard |
@@ -17,8 +17,6 @@
 | Radiant Gem, globe | Deeper and Darker | heart of the deep; Otherside blocks |
 | Void-bound tier, Metal Cutter, globe | The Aether | gravitite and zanite (gemstone and block), holystone, aether grass |
 | Metal Cutter | Ice and Fire | silver ingot and block, dragonsteel (fire, ice, lightning) ingots and blocks |
-| Last Ember Smelter upgrade | Twilight Forest | fiery ingot |
-| Void-bound tier | L_Ender's Cataclysm | the Ender Guardian's drop (config can swap it) |
 | Kettle | Farmer's Delight | stove block and its heat-source tag |
 | Herbal Tea | Hexerei | herb items and their tag |
 | Food variety | Spice of Life: Classic Edition | food tag or config so each tea counts |

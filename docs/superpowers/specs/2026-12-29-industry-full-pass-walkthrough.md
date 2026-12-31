@@ -757,3 +757,6 @@ a Lamp shouldn't need a Redstone Lamp.
    a lantern; Metal Cutter iron blade, smooth stone bench, iron legs; Wand as asked; Lamp nuggets, redstone and glowstone
    dust making 2; the Ender Guardian drop removed from the Void-bound tier. Asked: Void Upgrade from Ender Pearls or
    Voidstone; Fiery Ingot (also made from Twilight boss drops) kept or swapped for a Blaze Rod.
+- Owner 18:23 UTC: "Everything is better. The fluid upgrade can use the bucket if it makes 8. 1) ended pearls are good
+  2) better idea, yes" -> Fluid Pipe back to copper, bucket, copper making 8; Void Upgrade from Ender Pearls; Blaze Rod in
+  place of the Fiery Ingot. Recipes APPROVED. Next: the Artificer's Journal.

@@ -59,7 +59,7 @@ Two kinds of tie, so the mod still works in any pack (owner, 29 Dec: compatible 
 - **Better Archeology:** suspicious sand and gravel at the three workshops, and brushing other ruins turns up Gear Fragments
   (Metal Cutter makes them into old gear decor), Lost Blueprints (rare press shapes) and Old Cylinders (brush-only songs).
 - **Goblin Traders and Bountiful:** sell or ask for our gears, plates and Music Cylinders.
-- **Boss drops:** Twilight Forest's Fiery Ingot for the last Ember Smelter upgrade; one Cataclysm Ender Guardian drop for the
-  Void-bound tier, swappable in the config.
+- **Boss drops:** none. Owner 31 Dec 18:07 UTC: "consuming the cataclysm boss item for a freaking smelter.. no not even
+  close"; 18:23 UTC the Fiery Ingot (made from Twilight bosses' drops) is swapped for a Blaze Rod too.
 - **Framed glass:** connects into one window through Fusion.
 - Every item name here is checked against the pack's jars on the PC before it is built.

@@ -1,6 +1,6 @@
 # Storage and Industry: recipes for the full pass (31 Dec 2026)
 
-> **Status:** PROPOSED to the owner. Every new item's grid, shaped like the item (owner's rule), using vanilla and other
+> **Status:** APPROVED by the owner 31 Dec 18:23 UTC ("Everything is better"), with the fixes of 18:07. Every new item's grid, shaped like the item (owner's rule), using vanilla and other
 > mods where logical; decor cheap and mostly vanilla. Picture: aof-previews/industry/rework/batch12_recipes.png.
 
 
@@ -19,7 +19,7 @@
 
 **Copper Item Pipe** x8: `CGC`, C Copper Ingot, G Glass. Makes 8 (owner, 31 Dec).
 
-**Copper Fluid Pipe** x8: `CCC`, C Copper Ingot. Solid copper, no glass and no bucket, so nothing is used up but the copper.
+**Copper Fluid Pipe** x8: `CBC`, C Copper Ingot, B Bucket. Copper sealed with a bucket, making 8 (owner, 31 Dec).
 
 
 ## Storage
@@ -32,7 +32,7 @@
 
 **Capacity Upgrade**: `.M. / MFM / .M.`, M the metal's ingot, F Upgrade Frame. Iron x2, Emberbrass x4, Moonsilver x8, Cinderite x16, Voidstone x32 (shards).
 
-**Void Upgrade**: `.E. / EFE / .E.`, E Ender Pearl, F Upgrade Frame. For a bin: once the bin is full, extra items of its kind are deleted instead of backing up a farm. Ender Pearls (my pick) or Voidstone Shards: owner to choose.
+**Void Upgrade**: `.E. / EFE / .E.`, E Ender Pearl, F Upgrade Frame. For a bin: once the bin is full, extra items of its kind are deleted instead of backing up a farm. Ender Pearls (owner, 31 Dec).
 
 **Bin Controller**: `.C. / IBI / .H.`, C Redstone Comparator, I Iron Ingot, B Bin (1 drawer), H Hopper. A bin that reads counts (comparator) and takes items in (hopper).
 
@@ -121,7 +121,7 @@
 
 ## Tiers
 
-**Cinderite Ember Smelter**: `PGP / DCD / PFP`, P Cinderite Plate, G Emberbrass Gear, D Crushed Cinderite, C previous tier, F Fiery Ingot (Twilight Forest). The smelter's last fire upgrade takes one Fiery Ingot (owner, 31 Dec); Press: the same with a second gear in place of it.
+**Cinderite Ember Smelter**: `PGP / DCD / PFP`, P Cinderite Plate, G Emberbrass Gear, D Crushed Cinderite, C previous tier, F Blaze Rod. A Blaze Rod in place of the boss-made Fiery Ingot (owner, 31 Dec); Press: the same with a second gear in place of it.
 
 **Void-bound Ember Smelter**: `PSP / SCS / PSP`, P Cinderite Plate, S Voidstone Shard, C previous tier. No boss drop. The pack adds Gravitite on top. Void-bound Press the same.
 
