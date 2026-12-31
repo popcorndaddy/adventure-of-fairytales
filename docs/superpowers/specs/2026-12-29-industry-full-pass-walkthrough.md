@@ -604,3 +604,13 @@ only unlock optional gear and decor, and each workshop always holds its shape.
   craftable working Telescope for batch 9 (decor), to look at constellations and shooting stars; design comes in batch 9.
 - Owner 03:06 UTC: "The telescope really could look better" -> v4 (batch8_telescope_v4.png) built from vanilla spyglass colours: gold-rimmed objective, leather-gripped middle, tapering rear and eyepiece, finder scope, brass fork and hub on a spruce tripod with brass feet; broken (End, lens gone, one shard) and whole (for the crafted Telescope). Old telescope model deleted.
 - Owner 03:09 UTC: "Looks good" -> telescope v4 APPROVED. Batch 8 done (Chain and Lens Shapes v3 were sent with the telescope question and drew no objection).
+
+### Batch 9, Decor and fun: talked through first (31 Dec)
+Checked against the pack: Create has framed glass; Macaw's Lights and Lamps and Supplementaries' sconces have lamps;
+Supplementaries has a game-time clock block; Chipped makes variants of many vanilla blocks. Nothing does grates or catwalks.
+Owner 03:15 UTC: "1) no more mods will be added later so this is fine. 2) is that a bad thing? 3)ok 4)no I want them, you
+yourself said that other modpacks might not even have create and stuff"
+-> 1 Metal Cutter APPROVED: vanilla iron, copper and gold, our metals, and the common modded metals present in the pack;
+   plating, riveted, cut, checker plate, tiles, pillar each. 2 grates, catwalks, railings, catwalk stairs APPROVED (no
+   overlap is good). 3 Resonant Slate APPROVED. 4 framed glass and lamps KEPT (the mod must stand alone in packs without
+   Create or Macaw's); proposed in our metals so they don't copy Create's or Macaw's look.
