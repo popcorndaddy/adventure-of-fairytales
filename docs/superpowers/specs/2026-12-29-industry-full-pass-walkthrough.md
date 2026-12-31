@@ -725,3 +725,11 @@ are pretty dang hard, so we can work something out somehow 10) yes"
   and Deeper and Darker's Otherside. 0 overlapping faces.
 - Owner 16:20 UTC: "Looks good" -> batch 10 pieces APPROVED. Batch 10 done. Names to confirm against the jars listed in
   2026-12-31-industry-modded-names-to-check.md for the PC session. Next: batch 11 (art redo).
+
+### Batch 11, Art redo (31 Dec)
+Owner 16:22 UTC: "Start batch 11". Part 1, the parked items, redrawn from the owner's three references of 30 Dec (a simple
+crystal wand; a grapple gun with the claw at the top-left, barrel down to the grip; an arched leather belt): Grapple Gun
+empty (open muzzle) and loaded (four-toothed claw with rope lashed behind it), iron and Voidstone; Grapple Rope as a
+coil of tan rope with a red strand and a loose end; Builder's Wand from vanilla's stick with a faceted leaf-shaped
+Moonsilver crystal and brass collar; Tool Belt as an arched belt with a front band, steel studs and brass buckle; Parts
+Pouch back to its first art. Scripts: tools/industry_art/rework/batch11/.
