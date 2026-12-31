@@ -717,3 +717,4 @@ are pretty dang hard, so we can work something out somehow 10) yes"
   and Old Cylinders (Music Cylinders found only by brushing), beside the workshops' own finds; 9 the last Ember Smelter
   upgrade uses Twilight Forest's Fiery Ingot, the Void-bound tier one drop from Cataclysm's Ender Guardian, swappable in
   the config.
+- Owner 16:12 UTC on the simpler Music Box and noted cylinders: "Yes that's better" -> APPROVED.
