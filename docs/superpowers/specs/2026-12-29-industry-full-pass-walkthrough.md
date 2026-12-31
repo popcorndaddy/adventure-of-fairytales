@@ -689,3 +689,8 @@ long songs like the music disks do, with the same variety and catchy tunes. The 
   v3 (b9e.py): the dome is a sphere of glass pixels with only its outside faces (greedy-merged, nothing inside the
   glass), on a wide round wooden base with a brass band; ground and scenes as before. 0 overlapping faces.
 - Owner 15:52 UTC: "Looks good" -> Snow Globes APPROVED. Batch 9 APPROVED in full. Next: batch 10 (other mods).
+- Owner 16:04 UTC: "Before you move forwards, can you redesign the music box it's pretty lacking honestly. I passed over
+  that one on accident, the songs are a little bland as well" -> Music Box redrawn at 32x32 (b9f.py): open walnut box,
+  velvet lid with a brass plate, pinned brass cylinder and steel comb inside, brass note, corners, feet and a crank.
+  Music Cylinders redrawn as pinned brass cylinders with a coloured paper band. Asked whether "songs" means the
+  cylinder items or the music itself.
