@@ -655,3 +655,13 @@ long songs like the music disks do, with the same variety and catchy tunes. The 
 - Owner 04:21 UTC: "I think the teacup recipe is used for a plant pot but I'm not sure" -> correct (three bricks in a V is
   the Flower Pot). Owner 04:22: "Yes, clay and fire" -> Teacup APPROVED as: three clay balls in a V make 2 Unfired
   Teacups, smelted into Teacups. Check every new recipe against the whole pack's recipes at build time.
+- Owner 14:35 UTC: "Start drawing". Batch 9 previews drawn (scripts in tools/industry_art/rework/batch9/b9a*.py, b9b*.py),
+  every model checked for overlapping faces (0):
+  - Building blocks: the six Metal Cutter patterns drawn once and given each metal's ramp (iron, copper and gold from
+    vanilla's own blocks, Emberbrass from its ingot, Moonsilver, Steel, Runesteel with a rune mark on its plating); cut
+    from vanilla's cut copper; grates; catwalk, railing and catwalk stairs; Resonant Slate (six, from vanilla deepslate,
+    with resonance veins and a tuning-fork mark); framed glass and lamps; the Metal Cutter from vanilla's stonecutter.
+  - Fun pieces: Wall Clock (real-time hands, game-time sun and moon disc, swinging pendulum), Tool Rack, Rain Barrel with
+    a copper tap, Mailbox with its flag, Kettle (a low variant sits down on a campfire's logs; on a Stove or Heat Pipe it
+    sits on top), 4 of 16 Snow Globes, Sky Lanterns in 3 sizes, and items: Music Box, Music Cylinders (label colour per
+    song), Unfired Teacup, Teacup, teas, Letter.
