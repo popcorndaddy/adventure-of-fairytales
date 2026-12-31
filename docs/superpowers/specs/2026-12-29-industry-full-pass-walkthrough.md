@@ -631,3 +631,9 @@ long songs like the music disks do, with the same variety and catchy tunes. The 
   "cog" (upbeat dance, D major, 124 bpm, 2 min 27 s) and "starlit" (waltz, A minor with a C major lift, 3 min 9 s).
   Scripts: tools/industry_art/rework/batch9/band.py, song_up.py, song_waltz.py. Names proposed in vanilla's style
   (short, one word, lowercase): cog, starlit, rivet, tinker, ember, spindle, lantern, brass, drift, sprocket, cinder, kettle.
+- Owner 04:05 UTC: the v2 samples "are better", but every sound was the same "piano bell type of jingle" (all sounds were
+  built from plain tones in code). Owner 04:06: "Real instrument sounds" -> v3: the hand-written notes are now played by
+  recorded instruments from the FluidR3 General MIDI sound bank (MIT licence) through FluidSynth. cog: fiddle lead,
+  banjo, accordion, strings, brass, glockenspiel, recorder bridge, music-box breakdown, bass, full drum kit. starlit:
+  music box, clarinet, flute, violin and celesta leads by section, oboe countermelody, harp, strings, upright and pizzicato
+  bass, brush kit. Scripts: tools/industry_art/rework/batch9/mband.py, cog.py, starlit.py (old synth scripts deleted).
