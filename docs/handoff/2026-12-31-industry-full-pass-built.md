@@ -32,3 +32,8 @@ Industry **1.18.0**, Weather **1.1.0** (Weather Ward hook). All 12 batches of th
 
 ## Next
 Owner's in-game look. Nothing has been merged to `unpack-pack`, no pack version or zip was made.
+
+## 1 Jan: the Rain Barrel's tap (Industry 1.18.1)
+Owner: the tap was flat and should look like a true faucet that works. Redrawn (`b13_tap.py`) with a flange, valve, lever handle and
+turned-down spout. An empty hand turns it; it fills a cauldron, Kettle or tank in front of it, or a block below that, and over bare
+ground it runs without emptying. Config `rainBarrelTap`. Bench 199/199; not seen in a real client.

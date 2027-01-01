@@ -108,10 +108,17 @@ public final class Pieces {
     public static class RainBarrel extends HorizontalDirectionalBlock implements EntityBlock {
         public static final IntegerProperty FULL = IntegerProperty.create("full", 0, 4);
         private static final VoxelShape SHAPE = Shapes.join(box(1, 0, 1, 15, 15, 15), box(2.5, 1.5, 2.5, 13.5, 15, 13.5), net.minecraft.world.phys.shapes.BooleanOp.ONLY_FIRST);
-        public RainBarrel(Properties p) { super(p); registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(FULL, 0)); }
-        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING, FULL); }
+        /** The stream from the tap: none, down to the ground, or down into something one block lower. */
+        public enum Pour implements net.minecraft.util.StringRepresentable { NONE, SHORT, LONG; @Override public String getSerializedName() { return name().toLowerCase(java.util.Locale.ROOT); } }
+        public static final BooleanProperty OPEN = BooleanProperty.create("open");
+        public static final net.minecraft.world.level.block.state.properties.EnumProperty<Pour> POUR = net.minecraft.world.level.block.state.properties.EnumProperty.create("pour", Pour.class);
+        private static final java.util.Map<Direction, VoxelShape> WITH_TAP = java.util.Map.of(Direction.NORTH, Shapes.or(SHAPE, box(5, 3.5, -6, 11, 11, 1)), Direction.SOUTH, Shapes.or(SHAPE, box(5, 3.5, 15, 11, 11, 22)),
+                Direction.WEST, Shapes.or(SHAPE, box(-6, 3.5, 5, 1, 11, 11)), Direction.EAST, Shapes.or(SHAPE, box(15, 3.5, 5, 22, 11, 11)));
+        public RainBarrel(Properties p) { super(p); registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(FULL, 0).setValue(OPEN, false).setValue(POUR, Pour.NONE)); }
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING, FULL, OPEN, POUR); }
         @Override public BlockState getStateForPlacement(BlockPlaceContext c) { return defaultBlockState().setValue(FACING, c.getHorizontalDirection().getOpposite()); }
-        @Override public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return SHAPE; }
+        @Override public VoxelShape getShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return WITH_TAP.get(s.getValue(FACING)); }
+        @Override public VoxelShape getCollisionShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) { return SHAPE; }
         @Override public BlockEntity newBlockEntity(BlockPos p, BlockState s) { return new RainBarrelEntity(p, s); }
         @Override public void handlePrecipitation(BlockState s, Level l, BlockPos p, Biome.Precipitation kind) {
             if (kind == Biome.Precipitation.RAIN && l.getBlockEntity(p) instanceof RainBarrelEntity b) b.tank.fill(new FluidStack(Fluids.WATER, com.aof.industry.ServerConfig.RAIN_BARREL.get()), net.minecraftforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
@@ -129,7 +136,25 @@ public final class Pieces {
                 return InteractionResult.sidedSuccess(l.isClientSide);
             }
             if (FluidUtil.getFluidHandler(held).isPresent()) { if (!l.isClientSide) FluidUtil.interactWithFluidHandler(who, h, b.tank); return InteractionResult.sidedSuccess(l.isClientSide); }
-            return InteractionResult.PASS;
+            if (!held.isEmpty() || h != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+            if (!l.isClientSide) {
+                boolean on = !s.getValue(OPEN); BlockState t = s.setValue(OPEN, on).setValue(POUR, Pour.NONE); l.setBlock(p, t, 3); if (on) b.run();
+                l.playSound(null, p, SoundEvents.SPYGLASS_USE, SoundSource.BLOCKS, .7f, on ? .7f : .55f);              // a dry brass squeak
+            }
+            return InteractionResult.sidedSuccess(l.isClientSide);
+        }
+        @Override public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level l, BlockState s, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+            return !l.isClientSide && s.getValue(OPEN) && type == Registry.RAIN_BARREL_BE.get() ? (w, p, t, be) -> { if (w.getGameTime() % 5 == 0) ((RainBarrelEntity) be).run(); } : null;
+        }
+        /** Drops where the stream lands, and the sound of it running. */
+        @Override public void animateTick(BlockState s, Level l, BlockPos p, net.minecraft.util.RandomSource r) {
+            Direction d = s.getValue(FACING); Pour n = s.getValue(POUR); double x = p.getX() + .5 + d.getStepX() * .78, z = p.getZ() + .5 + d.getStepZ() * .78;
+            if (n != Pour.NONE) {
+                double y = p.getY() + (n == Pour.SHORT ? .05 : -.45);
+                for (int i = 0; i < 3; i++) l.addParticle(net.minecraft.core.particles.ParticleTypes.SPLASH, x + (r.nextDouble() - .5) * .2, y, z + (r.nextDouble() - .5) * .2, 0, 0, 0);
+                if (r.nextInt(3) == 0) l.playLocalSound(x, y, z, SoundEvents.WATER_AMBIENT, SoundSource.BLOCKS, .25f, 1.3f + r.nextFloat() * .3f, false);
+            } else if (!s.getValue(OPEN) && s.getValue(FULL) > 0 && r.nextInt(12) == 0 && !l.getBlockState(p.relative(d)).isSolidRender(l, p.relative(d)))
+                l.addParticle(net.minecraft.core.particles.ParticleTypes.FALLING_WATER, x, p.getY() + .21, z, 0, 0, 0);          // a shut tap still drips now and then
         }
         @Override public boolean hasAnalogOutputSignal(BlockState s) { return true; }
         @Override public int getAnalogOutputSignal(BlockState s, Level l, BlockPos p) { return s.getValue(FULL) * 15 / 4; }
@@ -139,6 +164,34 @@ public final class Pieces {
         private final LazyOptional<FluidTank> cap = LazyOptional.of(() -> tank);
         public RainBarrelEntity(BlockPos p, BlockState s) { super(Registry.RAIN_BARREL_BE.get(), p, s); }
         private void changed() { setChanged(); int n = (tank.getFluidAmount() + 999) / 1000; if (level != null && !level.isClientSide && getBlockState().getValue(RainBarrel.FULL) != n) level.setBlock(worldPosition, getBlockState().setValue(RainBarrel.FULL, n), 3); else if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2); }
+        /** One turn of an open tap, four times a second: fills what's in front, or a block below that. Over bare ground it runs without emptying. */
+        void run() {
+            if (!(level instanceof net.minecraft.server.level.ServerLevel) || !getBlockState().getValue(RainBarrel.OPEN)) return;
+            Direction d = getBlockState().getValue(RainBarrel.FACING); BlockPos front = worldPosition.relative(d); RainBarrel.Pour show = RainBarrel.Pour.NONE;
+            if (level.isLoaded(front) && tank.getFluidAmount() > 0) {
+                BlockState f = level.getBlockState(front); boolean clear = f.getCollisionShape(level, front).isEmpty() && f.getFluidState().isEmpty();
+                if (!clear) { if (holds(front)) fill(front); }
+                else if (holds(front.below())) { fill(front.below()); show = RainBarrel.Pour.LONG; }
+                else show = RainBarrel.Pour.SHORT;
+            }
+            if (tank.getFluidAmount() == 0) show = RainBarrel.Pour.NONE;
+            if (getBlockState().getValue(RainBarrel.POUR) != show) level.setBlock(worldPosition, getBlockState().setValue(RainBarrel.POUR, show), 3);
+        }
+        private static boolean cauldron(BlockState s) { return s.is(Blocks.CAULDRON) || s.is(Blocks.WATER_CAULDRON); }
+        private LazyOptional<net.minecraftforge.fluids.capability.IFluidHandler> handler(BlockPos p) { BlockEntity e = level.getBlockEntity(p); return e == null ? LazyOptional.empty() : e.getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.UP); }
+        private boolean holds(BlockPos p) { return cauldron(level.getBlockState(p)) || level.getBlockEntity(p) instanceof com.aof.industry.tea.KettleBlockEntity || handler(p).isPresent(); }
+        private void fill(BlockPos p) {
+            BlockState s = level.getBlockState(p); var go = net.minecraftforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE;
+            if (cauldron(s)) {                                                       // a third of a bucket a level, and a level a second
+                int n = s.is(Blocks.CAULDRON) ? 0 : s.getValue(net.minecraft.world.level.block.LayeredCauldronBlock.LEVEL), cost = n == 2 ? 334 : 333;
+                if (n == 3 || tank.getFluidAmount() < cost || level.getGameTime() % 20 != 0) return;
+                tank.drain(cost, go); level.setBlock(p, Blocks.WATER_CAULDRON.defaultBlockState().setValue(net.minecraft.world.level.block.LayeredCauldronBlock.LEVEL, n + 1), 3);
+            } else if (level.getBlockEntity(p) instanceof com.aof.industry.tea.KettleBlockEntity k) {          // a cup a second
+                if (k.water < com.aof.industry.tea.KettleBlockEntity.CUPS && k.empty() && tank.getFluidAmount() >= 1000 / com.aof.industry.tea.KettleBlockEntity.CUPS && level.getGameTime() % 20 == 0) { tank.drain(1000 / com.aof.industry.tea.KettleBlockEntity.CUPS, go); k.water++; k.changed(); }
+            } else handler(p).ifPresent(t -> { int n = t.fill(new FluidStack(Fluids.WATER, Math.min(tank.getFluidAmount(), com.aof.industry.ServerConfig.RAIN_BARREL_TAP.get() / 4)), go); if (n > 0) tank.drain(n, go); });
+        }
+        /** How far the handle has turned, 0 shut to 1 open, for the renderer; -1 until it is first seen. */
+        public float turn = -1; public long turnedAt; public boolean was;
         @Override public <T> LazyOptional<T> getCapability(Capability<T> c, Direction d) { return c == ForgeCapabilities.FLUID_HANDLER ? cap.cast() : super.getCapability(c, d); }
         @Override public void invalidateCaps() { super.invalidateCaps(); cap.invalidate(); }
         @Override protected void saveAdditional(CompoundTag t) { super.saveAdditional(t); tank.writeToNBT(t); }

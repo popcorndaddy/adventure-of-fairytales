@@ -25,7 +25,7 @@ public class KettleBlockEntity extends BlockEntity {
     public KettleBlockEntity(BlockPos p, BlockState s) { super(Registry.KETTLE_BE.get(), p, s); }
     public boolean empty() { return in.isEmpty() && !sugar && !milk && tea.isEmpty(); }
     private boolean ready() { return !tea.isEmpty(); }
-    void changed() { setChanged(); if (level != null) { boolean r = ready(); if (getBlockState().getValue(KettleBlock.READY) != r) level.setBlock(worldPosition, getBlockState().setValue(KettleBlock.READY, r), 3); else { level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3); level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock()); } } }
+    public void changed() { setChanged(); if (level != null) { boolean r = ready(); if (getBlockState().getValue(KettleBlock.READY) != r) level.setBlock(worldPosition, getBlockState().setValue(KettleBlock.READY, r), 3); else { level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3); level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock()); } } }
     /** Sugar and milk go in any time before it's ready; a plant only if it's part of a tea with what's already there. */
     public boolean accepts(ItemStack s) {
         if (water == 0 || ready()) return false; if (s.is(Items.SUGAR)) return !sugar; if (s.is(Items.MILK_BUCKET)) return !milk;

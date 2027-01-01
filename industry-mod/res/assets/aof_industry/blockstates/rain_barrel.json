@@ -66,6 +66,84 @@
    "apply": {
     "model": "aof_industry:block/rain_barrel_water4"
    }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "pour": "short"
+   },
+   "apply": {
+    "model": "aof_industry:block/rain_barrel_stream_short"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "pour": "long"
+   },
+   "apply": {
+    "model": "aof_industry:block/rain_barrel_stream_long"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "pour": "short"
+   },
+   "apply": {
+    "model": "aof_industry:block/rain_barrel_stream_short",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "pour": "long"
+   },
+   "apply": {
+    "model": "aof_industry:block/rain_barrel_stream_long",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "pour": "short"
+   },
+   "apply": {
+    "model": "aof_industry:block/rain_barrel_stream_short",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "pour": "long"
+   },
+   "apply": {
+    "model": "aof_industry:block/rain_barrel_stream_long",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "pour": "short"
+   },
+   "apply": {
+    "model": "aof_industry:block/rain_barrel_stream_short",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "pour": "long"
+   },
+   "apply": {
+    "model": "aof_industry:block/rain_barrel_stream_long",
+    "y": 270
+   }
   }
  ]
 }

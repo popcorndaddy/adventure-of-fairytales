@@ -20,8 +20,8 @@ import java.time.LocalTime;
 public final class PieceRenderers {
     private PieceRenderers() {}
     private static ResourceLocation id(String s) { return new ResourceLocation("aof_industry", "block/" + s); }
-    static final ResourceLocation HOUR = id("wall_clock_hour"), MINUTE = id("wall_clock_minute"), PENDULUM = id("wall_clock_pendulum"), DISC = id("wall_clock_disc");
-    static final ResourceLocation[] MODELS = {HOUR, MINUTE, PENDULUM, DISC};
+    static final ResourceLocation HOUR = id("wall_clock_hour"), MINUTE = id("wall_clock_minute"), PENDULUM = id("wall_clock_pendulum"), DISC = id("wall_clock_disc"), TAP = id("rain_barrel_handle");
+    static final ResourceLocation[] MODELS = {HOUR, MINUTE, PENDULUM, DISC, TAP};
     private static void face(PoseStack ps, BlockState s) { ps.translate(.5, 0, .5); ps.mulPose(Axis.YP.rotationDegrees(180 - s.getValue(HorizontalDirectionalBlock.FACING).toYRot())); ps.translate(-.5, 0, -.5); }
 
     public static final class Clock implements BlockEntityRenderer<Pieces.WallClockEntity> {
@@ -57,6 +57,25 @@ public final class PieceRenderers {
                 Minecraft.getInstance().getItemRenderer().renderStatic(t, ItemDisplayContext.FIXED, light, over, ps, buf, be.getLevel(), i); ps.popPose();
             }
             ps.popPose();
+        }
+    }
+
+    /** The Rain Barrel's tap handle: a quarter turn in half a second, easing in against the stiff valve and going a touch past before it settles. */
+    public static final class Barrel implements BlockEntityRenderer<Pieces.RainBarrelEntity> {
+        public Barrel(BlockEntityRendererProvider.Context c) {}
+        static float ease(float t) {
+            if (t >= 1) return 1; if (t <= 0) return 0;
+            if (t < .7f) { float k = t / .7f; return 1.07f * k * k * (3 - 2 * k); }
+            float k = (t - .7f) / .3f; return 1 + .07f * (1 - k * k * (3 - 2 * k));
+        }
+        @Override public void render(Pieces.RainBarrelEntity be, float pt, PoseStack ps, MultiBufferSource buf, int light, int over) {
+            BlockState s = be.getBlockState(); if (be.getLevel() == null || !s.hasProperty(Pieces.RainBarrel.OPEN)) return;
+            boolean open = s.getValue(Pieces.RainBarrel.OPEN); long now = Util.getMillis();
+            if (be.turn < 0) { be.turn = 1; be.was = open; be.turnedAt = now - 10000; } else if (be.was != open) { be.was = open; be.turnedAt = now; }
+            float t = ease((now - be.turnedAt) / 500f), deg = 90 * (open ? t : 1 - t);
+            var front = s.getValue(HorizontalDirectionalBlock.FACING); int lit = net.minecraft.client.renderer.LevelRenderer.getLightColor(be.getLevel(), be.getBlockPos().relative(front));
+            ps.pushPose(); face(ps, s); ps.translate(.5, 0, -2 / 16f); ps.mulPose(Axis.YP.rotationDegrees(deg)); ps.translate(-.5, 0, 2 / 16f);
+            MachineRenderers.model(ps, buf, TAP, s, lit, over); ps.popPose();
         }
     }
 }

@@ -49,7 +49,7 @@ public final class ClientSetup {
             e.registerBlockEntityRenderer(Registry.TREE_FELLER_BE.get(), c -> new FarmRenderers.Reel<>(FarmRenderers.BLADE, 12, 8));
             e.registerBlockEntityRenderer(Registry.RANCHER_BE.get(), FarmRenderers.Shears::new); e.registerBlockEntityRenderer(Registry.SPRINKLER_BE.get(), FarmRenderers.Sprinkler::new);
             e.registerBlockEntityRenderer(Registry.PIN_BOARD_BE.get(), PinBoardRenderer::new);
-            e.registerBlockEntityRenderer(Registry.WALL_CLOCK_BE.get(), PieceRenderers.Clock::new); e.registerBlockEntityRenderer(Registry.TOOL_RACK_BE.get(), PieceRenderers.Rack::new);
+            e.registerBlockEntityRenderer(Registry.RAIN_BARREL_BE.get(), PieceRenderers.Barrel::new); e.registerBlockEntityRenderer(Registry.WALL_CLOCK_BE.get(), PieceRenderers.Clock::new); e.registerBlockEntityRenderer(Registry.TOOL_RACK_BE.get(), PieceRenderers.Rack::new);
             e.registerBlockEntityRenderer(Registry.SIFTER_BE.get(), OreRenderers.Sifter::new);
             e.registerBlockEntityRenderer(Registry.SIFTING_TABLE_BE.get(), OreRenderers.Table::new);
             e.registerBlockEntityRenderer(Registry.RESONANCE_ATTUNER_BE.get(), AttunerRenderer::new);

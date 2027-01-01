@@ -8,7 +8,7 @@
    "type": "patchouli:spotlight",
    "item": "aof_industry:rain_barrel",
    "link_recipe": true,
-   "text": "The Rain Barrel fills with rain while it's open to the sky. Fill buckets and bottles from its copper tap."
+   "text": "The Rain Barrel fills with rain while it's open to the sky. Right-click it with an empty hand to turn the tap on or off: it fills a cauldron, tank or Kettle in front of it, or one block below that. You can also fill buckets and bottles straight from the barrel."
   },
   {
    "type": "patchouli:crafting",

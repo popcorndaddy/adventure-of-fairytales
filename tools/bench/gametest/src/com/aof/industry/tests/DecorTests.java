@@ -89,6 +89,20 @@ public class DecorTests {
         var p = hand(h, new ItemStack(Items.BUCKET)); click(h, p, at(2, 1, 2), Direction.NORTH, .5, .5, 0); is(p.getMainHandItem().is(Items.WATER_BUCKET) && r.tank.getFluidAmount() == 1000, "a bucket");
         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.GLASS_BOTTLE)); click(h, p, at(2, 1, 2), Direction.NORTH, .5, .5, 0); is(p.getMainHandItem().is(Items.POTION) && r.tank.getFluidAmount() == 750, "a bottle"); h.succeed();
     }
+    /** The tap (1 Jan): an empty hand turns it; it fills a cauldron a block lower to the top and stops, and over bare ground it runs without emptying. */
+    @InGame(ticks = 140)
+    public static void theRainBarrelsTapPours(GameTestHelper h) {
+        var at = at(2, 2, 3); var pan = at(2, 1, 2); h.setBlock(at.below(), Blocks.STONE); h.setBlock(at, Registry.RAIN_BARREL.get()); h.setBlock(pan, Blocks.CAULDRON);
+        var two = at(5, 1, 3); h.setBlock(two, Registry.RAIN_BARREL.get()); Pieces.RainBarrelEntity a = be(h, at), b = be(h, two); var water = new net.minecraftforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER, 2000); var go = net.minecraftforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE;
+        a.tank.fill(water.copy(), go); b.tank.fill(water.copy(), go); var p = hand(h, ItemStack.EMPTY); click(h, p, at, Direction.NORTH, .5, .5, 0); click(h, p, two, Direction.NORTH, .5, .5, 0);
+        var three = at(5, 1, 7); h.setBlock(three, Registry.RAIN_BARREL.get()); h.setBlock(at(5, 1, 6), Registry.KETTLE.get()); Pieces.RainBarrelEntity c = be(h, three); c.tank.fill(water.copy(), go); click(h, p, three, Direction.NORTH, .5, .5, 0);
+        is(h.getBlockState(at).getValue(Pieces.RainBarrel.POUR) == Pieces.RainBarrel.Pour.LONG && h.getBlockState(two).getValue(Pieces.RainBarrel.POUR) == Pieces.RainBarrel.Pour.SHORT, "both run");
+        h.runAfterDelay(100, () -> {
+            is(h.getBlockState(pan).is(Blocks.WATER_CAULDRON) && h.getBlockState(pan).getValue(net.minecraft.world.level.block.LayeredCauldronBlock.LEVEL) == 3 && a.tank.getFluidAmount() == 1000, "a full cauldron for a bucket: " + h.getBlockState(pan) + a.tank.getFluidAmount());
+            is(b.tank.getFluidAmount() == 2000, "nothing wasted"); is(((com.aof.industry.tea.KettleBlockEntity) be(h, at(5, 1, 6))).water == 4 && c.tank.getFluidAmount() == 1000, "a kettle in front: 4 cups for a bucket"); click(h, hand(h, ItemStack.EMPTY), at, Direction.NORTH, .5, .5, 0);
+            is(!h.getBlockState(at).getValue(Pieces.RainBarrel.OPEN) && h.getBlockState(at).getValue(Pieces.RainBarrel.POUR) == Pieces.RainBarrel.Pour.NONE, "shut"); h.succeed();
+        });
+    }
     @InGame(ticks = 20)
     public static void skyLanternsKeepTheirColour(GameTestHelper h) {
         var lamp = Registry.SKY_LANTERNS.get(1).get(); ItemStack red = Pieces.LanternItem.of(lamp, DyeColor.RED); h.setBlock(at(2, 0, 2), Blocks.STONE); h.setBlock(at(4, 2, 2), lamp);

@@ -820,7 +820,7 @@
  "block.aof_industry.tool_rack": "Tool Rack",
  "jei.aof_industry.info.tool_rack": "Hangs four tools on a wall, from any mod. Right-click with a tool to hang it, and with an empty hand to take it back.",
  "block.aof_industry.rain_barrel": "Rain Barrel",
- "jei.aof_industry.info.rain_barrel": "Fills with rain while it's open to the sky. Fill buckets and bottles from its tap, or drain it with a Fluid Pipe. Holds 4 buckets.",
+ "jei.aof_industry.info.rain_barrel": "Fills with rain while it's open to the sky. Holds 4 buckets.\n\nRight-click with an empty hand to turn the tap on or off. It fills a cauldron, tank or anything else that holds water, in front of the barrel or one block below that. Fill buckets and bottles by right-clicking with them, or drain it with a Fluid Pipe.",
  "block.aof_industry.small_sky_lantern": "Small Sky Lantern",
  "block.aof_industry.sky_lantern": "Sky Lantern",
  "block.aof_industry.large_sky_lantern": "Large Sky Lantern",
