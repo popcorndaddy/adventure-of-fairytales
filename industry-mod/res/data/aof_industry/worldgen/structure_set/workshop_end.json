@@ -1,0 +1,13 @@
+{
+ "structures": [
+  {
+   "structure": "aof_industry:workshop_end",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "aof_industry:workshop",
+  "workshop": "end",
+  "salt": 161803398
+ }
+}

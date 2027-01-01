@@ -779,10 +779,139 @@ def hilltop_chapel():
     return b
 
 
+def clock_tower():
+    """Clock Tower (found only in the abandoned workshop), 9 x 9 and about 27 high: a brick tower with stone corners and floor
+    bands, three floors joined by a ladder, a clock face five across on every side, an open belfry with a bell, and a steep
+    roof. The hands are fences standing one block proud of the face, the way players build them; change them to suit."""
+    b = B(seed=131); N = 6; C = 3; W = 'dark_oak'
+    b.fill(-1, 0, -1, N + 1, 0, N + 1, STONE); b.fill(1, 0, 1, N - 1, 0, N - 1, PAVING)
+    for y in range(1, 19): b.box(0, y, 0, N, y, N, [('minecraft:bricks', 7), ('minecraft:granite', 1)])
+    for x in (0, N):
+        for z in (0, N): b.fill(x, 1, z, x, 18, z, 'minecraft:stone_bricks')
+    for y in (1, 6, 11, 18): b.box(0, y, 0, N, y, N, 'minecraft:stone_bricks')
+    for y in (6, 11): b.fill(1, y, 1, N - 1, y, N - 1, 'minecraft:spruce_planks'); b.put(N - 1, y, N - 1, 'minecraft:air')
+    door(b, C, 1, 0, 'spruce', 'south'); b.put(C, 3, 0, 'minecraft:chiseled_stone_bricks'); b.put(C, 0, -2, st('stone_brick_stairs', facing='south'))
+    for x in (C - 1, C + 1): bracket_lantern(b, x, 3, 0, 'north', fence='dark_oak_fence')
+    for y in (2, 8):
+        for (x, z, f) in ((C, N, 'south'), (0, C, 'west'), (N, C, 'east')) + (((C, 0, 'north'),) if y > 2 else ()): window(b, x, y, z, f, W, shutters=y > 2)
+    # the clock faces: a white round, dark hour marks at 12, 3, 6 and 9, and hands at ten past two or so
+    cy = 15
+    def on(face, i, y, d=0):
+        return {'north': (C + i, y, -d), 'south': (C - i, y, N + d), 'east': (N + d, y, C + i), 'west': (-d, y, C - i)}[face]
+    for face in ('north', 'south', 'east', 'west'):
+        for i in range(-2, 3):
+            for j in range(-2, 3):
+                edge = abs(i) + abs(j) == 4; mark = (i == 0 or j == 0) and abs(i) + abs(j) == 2
+                b.put(*on(face, i, cy + j), 'minecraft:' + ('bricks' if edge else 'deepslate_tiles' if mark else 'calcite'))
+        for p in ((0, 0), (0, 1), (-1, 0)): b.put(*on(face, p[0], cy + p[1], 1), st('dark_oak_fence'))
+    # the belfry: a floor, four corner posts, a rail and the bell on its beam
+    b.fill(1, 18, 1, N - 1, 18, N - 1, 'minecraft:spruce_planks'); b.put(N - 1, 18, N - 1, 'minecraft:air')
+    for x in (0, N):
+        for z in (0, N): b.fill(x, 19, z, x, 21, z, 'minecraft:stone_bricks')
+    for t in range(1, N):
+        for p in ((t, 0), (t, N), (0, t), (N, t)): b.put(p[0], 19, p[1], st('stone_brick_wall'))
+    b.box(0, 22, 0, N, 22, N, 'minecraft:stone_bricks'); b.fill(1, 22, 1, N - 1, 22, N - 1, 'minecraft:spruce_planks')
+    b.put(C, 21, C, st('bell', attachment='ceiling', facing='north'))
+    ladder(b, N - 1, N - 1, 1, 18, 'north')
+    hip(b, -1, N + 1, -1, N + 1, 23, 'deepslate_tile_stairs', 'minecraft:deepslate_tiles', under='minecraft:deepslate_tiles', steep=True)
+    b.fill(0, 23, 0, N, 23, N, 'minecraft:deepslate_tiles')
+    for y in (5, 10, 17): b.put(2, y, 2, st('lantern', hanging='true'))
+    b.put(2, 21, 2, st('lantern', hanging='true')); b.put(4, 21, 4, st('lantern', hanging='true'))
+    b.finish()
+    return b
+
+
+def nether_outpost():
+    """Nether Outpost (found only in the collapsed foundry), 15 x 18: a walled yard with room for a Nether portal, a gate tall
+    enough to ride through, and a two-floor keep behind it with a battlement you can walk. Blackstone all through, which a
+    ghast's fireballs barely mark."""
+    b = B(seed=141); X, Z = 12, 16; K = 9
+    DARK = [('minecraft:polished_blackstone_bricks', 7), ('minecraft:cracked_polished_blackstone_bricks', 2), ('minecraft:gilded_blackstone', 1)]
+    FLOOR = [('minecraft:polished_blackstone', 4), ('minecraft:blackstone', 2), ('minecraft:polished_basalt', 1)]
+    b.fill(-1, 0, -1, X + 1, 0, Z + 1, [('minecraft:blackstone', 4), ('minecraft:basalt', 1)]); b.fill(1, 0, 1, X - 1, 0, Z - 1, FLOOR)
+    def merlons(y, x0, x1, z0, z1):
+        for x in range(x0, x1 + 1):
+            for z in (z0, z1):
+                if (x - x0) % 2 == 0: b.put(x, y, z, 'minecraft:polished_blackstone_bricks')
+        for z in range(z0, z1 + 1):
+            for x in (x0, x1):
+                if (z - z0) % 2 == 0: b.put(x, y, z, 'minecraft:polished_blackstone_bricks')
+    for y in range(1, 5): b.box(0, y, 0, X, y, K, DARK)                              # the yard's wall
+    merlons(5, 0, X, 0, K)
+    for y in range(1, 11): b.box(0, y, K, X, y, Z, DARK)                             # the keep
+    for y in (5, 10): b.fill(1, y, K + 1, X - 1, y, Z - 1, 'minecraft:crimson_planks' if y == 5 else 'minecraft:polished_blackstone'); b.put(X - 1, y, Z - 1, 'minecraft:air')
+    merlons(11, 0, X, K, Z)
+    for x in (0, X):                                                                  # corner posts, thicker and taller, with a fire bowl's worth of light on each
+        for z, top in ((0, 6), (K, 12), (Z, 12)):
+            b.fill(x, 1, z, x, top, z, 'minecraft:polished_blackstone'); b.put(x, top + 1, z, 'minecraft:shroomlight')
+            ox = -1 if x == 0 else X + 1
+            b.fill(ox, 1, z, ox, top - 2, z, 'minecraft:basalt'); b.put(ox, top - 1, z, st('polished_blackstone_brick_stairs', facing='east' if x == 0 else 'west'))
+    # the gate: three wide and three high under an arch, with a path in
+    b.fill(5, 1, 0, 7, 3, 0, 'minecraft:air'); b.fill(4, 1, -1, 4, 4, -1, 'minecraft:polished_blackstone'); b.fill(8, 1, -1, 8, 4, -1, 'minecraft:polished_blackstone')
+    b.put(5, 3, 0, st('polished_blackstone_brick_stairs', facing='west', half='top')); b.put(7, 3, 0, st('polished_blackstone_brick_stairs', facing='east', half='top'))
+    for x in (4, 8): b.put(x, 5, -1, st('soul_lantern'))
+    for x in (5, 6, 7): b.put(x, 0, -2, st('polished_blackstone_brick_stairs', facing='south')); b.put(x, 0, -1, 'minecraft:polished_blackstone')
+    # the keep: a door from the yard, slits with iron bars, the ladder up through both floors to the roof
+    door(b, 6, 1, K, 'crimson', 'south'); b.put(6, 3, K, 'minecraft:chiseled_polished_blackstone')
+    for x in (5, 7): bracket_lantern(b, x, 3, K, 'north', fence='nether_brick_fence')
+    for y in (2, 7):
+        for p in (3, 9): b.fill(p, y, Z, p, y + 1, Z, st('iron_bars')); b.fill(p, y, K, p, y + 1, K, st('iron_bars'))
+        for x in (0, X): b.fill(x, y, K + 4, x, y + 1, K + 4, st('iron_bars'))
+    ladder(b, X - 1, Z - 1, 1, 10, 'north')
+    for y in (4, 9):
+        for x in (3, 9): b.put(x, y, K + 3, st('lantern', hanging='true'))
+    for x, z in ((1, 1), (X - 1, 1), (1, K - 1), (X - 1, K - 1)): b.put(x, 1, z, 'minecraft:polished_basalt'); b.put(x, 2, z, st('lantern'))
+    b.put(3, 11, K + 3, st('lantern')); b.put(9, 11, K + 3, st('lantern'))
+    b.finish()
+    return b
+
+
+def end_watch():
+    """End Watch (found only in the void observatory), 11 x 11 and about 27 high: an eight-sided purpur tower on an End stone
+    foot. The door is two high, so endermen can't follow you in; two floors, then a glazed lookout on top with a view all
+    round, under a purpur roof with an end rod at its point."""
+    from build import octagon, ring, cone
+    b = B(seed=151); C = 5; W = 'birch'
+    wall = ring(octagon(C, C, 4)); inside = octagon(C, C, 4) - wall
+    for (x, z) in octagon(C, C, 5): b.put(x, 0, z, [('minecraft:end_stone_bricks', 5), ('minecraft:end_stone', 2)])
+    for (x, z) in inside: b.put(x, 0, z, 'minecraft:purpur_block')
+    for y in range(1, 15):
+        for (x, z) in wall: b.put(x, y, z, 'minecraft:end_stone_bricks' if y in (1, 6, 12) else 'minecraft:purpur_block')
+    for (x, z) in wall:                                                              # pillars up the eight corners
+        if (abs(x - C), abs(z - C)) in ((4, 2), (2, 4)): b.fill(x, 2, z, x, 14, z, st('purpur_pillar', axis='y'))
+    for y in (6, 12):
+        for (x, z) in inside: b.put(x, y, z, 'minecraft:birch_planks')
+        b.put(C - 1, y, C + 3, 'minecraft:air')
+    ladder(b, C - 1, C + 3, 1, 15, 'north')
+    door(b, C, 1, 1, W, 'south'); b.put(C, 3, 1, 'minecraft:purpur_pillar[axis=y]')
+    b.put(C, 0, -1, st('end_stone_brick_stairs', facing='south')); b.put(C, 0, 0, 'minecraft:end_stone_bricks')
+    for x in (C - 1, C + 1): b.put(x, 1, 0, st('end_stone_brick_wall')); b.put(x, 2, 0, st('end_rod', facing='up'))
+    for y in (2, 8):
+        for (x, z, f) in ((C, 9, 'south'), (1, C, 'west'), (9, C, 'east')) + (((C, 1, 'north'),) if y > 2 else ()): window(b, x, y, z, f, W, h=3, shutters=False, sill='end_stone_brick_stairs', glass='magenta_stained_glass_pane')
+    # the lookout: a wider floor on upside-down stairs, glass all round between pillars
+    big = octagon(C, C, 5); rim = ring(big)
+    for (x, z) in big: b.put(x, 15, z, 'minecraft:end_stone_bricks' if (x, z) in rim else 'minecraft:birch_planks')
+    for (x, z) in rim:
+        if (x, z) not in wall:
+            dx, dz = C - x, C - z; b.put(x, 14, z, st('end_stone_brick_stairs', facing=('east' if dx > 0 else 'west') if abs(dx) >= abs(dz) else ('south' if dz > 0 else 'north'), half='top'))
+    b.put(C - 1, 15, C + 3, st('ladder', facing='north')); 
+    for (x, z) in rim:
+        post = (abs(x - C), abs(z - C)) in ((5, 2), (2, 5))
+        for y in range(16, 20): b.put(x, y, z, st('purpur_pillar', axis='y') if post else 'minecraft:purpur_block' if y == 19 else 'minecraft:end_stone_bricks' if y == 16 else 'minecraft:glass')
+    for (x, z) in big: b.put(x, 20, z, 'minecraft:purpur_block')
+    cone(b, C, C, 5, 21, 'purpur_stairs', 'minecraft:purpur_block', 'minecraft:purpur_pillar[axis=y]')
+    b.put(C, max(y for (x, y, z) in b.b) + 1, C, st('end_rod', facing='up'))
+    for y in (5, 11): b.put(C, y, C - 1, st('lantern', hanging='true'))
+    b.put(C + 1, 19, C, st('lantern', hanging='true')); b.put(C - 1, 19, C, st('lantern', hanging='true'))
+    b.finish()
+    return b
+
+
 BUILDINGS = {'settlers_cottage': cottage, 'family_house': family_house, 'storage_barn': storage_barn, 'greenhouse': greenhouse,
              'artificers_workshop': workshop, 'watchtower': watchtower, 'blacksmiths_workshop': blacksmiths_workshop, 'mill_house': mill_house,
              'stone_bridge': stone_bridge, 'farm_plot': farm_plot, 'dock': dock,
-             'wizards_tower': wizards_tower, 'great_hall': great_hall, 'castle_keep': castle_keep, 'hilltop_chapel': hilltop_chapel}
+             'wizards_tower': wizards_tower, 'great_hall': great_hall, 'castle_keep': castle_keep, 'hilltop_chapel': hilltop_chapel,
+             'clock_tower': clock_tower, 'nether_outpost': nether_outpost, 'end_watch': end_watch}
 
 def preview(name, b, out):
     """Two views (front-east and back-west), each as large as fits, with the size and the main materials."""

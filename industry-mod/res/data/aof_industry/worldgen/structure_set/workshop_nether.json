@@ -1,0 +1,13 @@
+{
+ "structures": [
+  {
+   "structure": "aof_industry:workshop_nether",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "aof_industry:workshop",
+  "workshop": "nether",
+  "salt": 314159265
+ }
+}

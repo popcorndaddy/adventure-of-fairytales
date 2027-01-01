@@ -1,0 +1,8 @@
+{
+ "type": "aof_industry:workshop",
+ "workshop": "nether",
+ "biomes": "#aof_industry:has_workshop_nether",
+ "step": "underground_decoration",
+ "spawn_overrides": {},
+ "terrain_adaptation": "beard_thin"
+}

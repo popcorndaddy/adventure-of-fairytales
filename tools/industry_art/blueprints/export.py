@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from buildings import BUILDINGS
 from world import parse
 
-FOUND = {'wizards_tower', 'great_hall', 'castle_keep', 'hilltop_chapel'}
+FOUND = {'wizards_tower', 'great_hall', 'castle_keep', 'hilltop_chapel', 'clock_tower', 'nether_outpost', 'end_watch'}
 OUT = os.path.join(os.path.dirname(__file__), '../../../industry-mod/res/data/aof_industry/recipes/blueprints')
 
 

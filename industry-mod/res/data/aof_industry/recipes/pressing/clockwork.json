@@ -1,0 +1,18 @@
+{
+ "type": "aof_industry:pressing",
+ "inputs": [
+  {
+   "ingredient": {
+    "item": "aof_industry:emberbrass_ingot"
+   },
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "aof_industry:clockwork"
+ },
+ "time": 100,
+ "shape": {
+  "item": "aof_industry:clockwork_shape"
+ }
+}

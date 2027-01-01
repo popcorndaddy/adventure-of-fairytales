@@ -1,0 +1,17 @@
+{
+ "criteria": {
+  "found": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": [
+       "aof_industry:workshop_notes"
+      ],
+      "nbt": "{Workshop:\"overworld\"}"
+     }
+    ]
+   }
+  }
+ }
+}

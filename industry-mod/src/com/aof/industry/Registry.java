@@ -423,6 +423,12 @@ public final class Registry {
     public static final RegistryObject<Item> ARTIFICERS_WRENCH = ITEMS.register("artificers_wrench", () -> new com.aof.industry.wrench.WrenchItem(new Item.Properties()));
     public static final RegistryObject<Item> PARTS_POUCH = ITEMS.register("parts_pouch", () -> new com.aof.industry.pouch.PartsPouchItem(false, new Item.Properties()));
     public static final RegistryObject<Item> VOID_POUCH = ITEMS.register("void_pouch", () -> new com.aof.industry.pouch.PartsPouchItem(true, new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)));
+    // ---- discovery (full pass, batch 8): the abandoned workshops' rare shapes, notes and the End's broken telescope ----
+    public static final RegistryObject<Item> CLOCKWORK_SHAPE = rareShape("clockwork_shape"), CHAIN_SHAPE = rareShape("chain_shape"), LENS_SHAPE = rareShape("lens_shape");
+    private static RegistryObject<Item> rareShape(String n) { return ITEMS.register(n, () -> new com.aof.industry.press.ShapeItem(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON))); }
+    public static final RegistryObject<Item> WORKSHOP_NOTES = ITEMS.register("workshop_notes", () -> new com.aof.industry.discovery.WorkshopNotesItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Block> BROKEN_TELESCOPE = block("broken_telescope", () -> new com.aof.industry.discovery.TelescopeBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(1.5f, 3f).sound(SoundType.METAL).noOcclusion()));
     public static final RegistryObject<Item> CLOCKWORK = item("clockwork"), CINDERITE_CHAIN = item("cinderite_chain"), VOID_LENS = item("void_lens");
     // ---- gear (the full pass, batch 6): made on the anvil ----
     public static final RegistryObject<Item> BUILDERS_WAND = ITEMS.register("builders_wand", () -> new com.aof.industry.gear.BuildersWandItem(new Item.Properties().stacksTo(1)));
@@ -485,7 +491,7 @@ public final class Registry {
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.aof_industry"))
             .icon(() -> new ItemStack(MOONSILVER_INGOT.get()))
-            .displayItems((params, out) -> ITEMS.getEntries().forEach(e -> { if (e != BLUEPRINT && !Registry.CUT.contains(e)) out.accept(e.get()); }))   // a Blueprint needs a building on it
+            .displayItems((params, out) -> ITEMS.getEntries().forEach(e -> { if (e == WORKSHOP_NOTES) for (var k : com.aof.industry.discovery.Workshops.Kind.values()) out.accept(com.aof.industry.discovery.WorkshopNotesItem.of(k)); else if (e != BLUEPRINT && !Registry.CUT.contains(e)) out.accept(e.get()); }))   // a Blueprint needs a building on it
             .build());
 
     // ---- cut in the full pass: only what's left of them in old worlds (cut/CutBlock) ----
@@ -522,6 +528,7 @@ public final class Registry {
 
     public static void init(IEventBus bus) {
         ENCHANTMENTS.register(bus);
+        com.aof.industry.discovery.Workshops.register(bus); com.aof.industry.discovery.Artificers.register(bus);
         com.aof.industry.compat.Molten.register(bus);     // before BLOCKS and ITEMS, which carry its blocks and buckets
         com.aof.industry.resonance.ResonanceFluid.init();          // Resonance itself, in the same registers
         com.aof.industry.resonance.RawResonance.register(bus);   // the same for Raw Resonance

@@ -80,6 +80,7 @@
   "aof_industry:tree_feller",
   "aof_industry:rancher",
   "aof_industry:sprinkler",
-  "aof_industry:weather_ward"
+  "aof_industry:weather_ward",
+  "aof_industry:broken_telescope"
  ]
 }

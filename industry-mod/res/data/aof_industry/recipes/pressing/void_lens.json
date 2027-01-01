@@ -1,0 +1,18 @@
+{
+ "type": "aof_industry:pressing",
+ "inputs": [
+  {
+   "ingredient": {
+    "item": "aof_industry:voidstone_shard"
+   },
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "aof_industry:void_lens"
+ },
+ "time": 100,
+ "shape": {
+  "item": "aof_industry:lens_shape"
+ }
+}

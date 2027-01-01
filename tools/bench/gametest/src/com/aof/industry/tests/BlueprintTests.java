@@ -20,8 +20,8 @@ public final class BlueprintTests {
     @InGame(ticks = 20)
     public static void readyMadeLoad(GameTestHelper h) {
         var all = h.getLevel().getRecipeManager().getAllRecipesFor(Registry.BLUEPRINT_TYPE.get());
-        is(all.size() == 15, "15 ready-made Blueprints, got " + all.size());
-        is(all.stream().filter(BlueprintRecipe::found).count() == 4, "four are found only");
+        is(all.size() == 18, "18 ready-made Blueprints, got " + all.size());
+        is(all.stream().filter(BlueprintRecipe::found).count() == 7, "seven are found only");
         for (BlueprintRecipe r : all) {
             is(r.plan().blocks() > 100 && !r.plan().materials().isEmpty(), r.getId() + " has blocks and materials");
             is(!r.plan().materials().containsKey(Items.AIR), r.getId() + " needs nothing that can't be had");

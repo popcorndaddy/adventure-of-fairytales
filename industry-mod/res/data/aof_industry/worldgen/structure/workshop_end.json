@@ -1,0 +1,8 @@
+{
+ "type": "aof_industry:workshop",
+ "workshop": "end",
+ "biomes": "#aof_industry:has_workshop_end",
+ "step": "surface_structures",
+ "spawn_overrides": {},
+ "terrain_adaptation": "beard_thin"
+}

@@ -11,7 +11,7 @@ public final class TestMod {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ServerTickEvent e) -> {
             if (e.phase == net.minecraftforge.event.TickEvent.Phase.END) net.minecraft.gametest.framework.GameTestTicker.SINGLETON.tick();
         });
-        for (Class<?> c : new Class<?>[]{RotationTests.class, PipeTests.class, CrucibleTests.class, OreTests.class, PressTests.class, FullPassTests.class, MagicTests.class, VoidTests.class, GearTests.class, FarmTests.class, ConveyorTests.class, CompatTests.class, FilterTests.class, AssemblerTests.class, ReclaimerTests.class, VatTests.class, ResonanceTests.class, HumTests.class, RuneTests.class, CoreTests.class, QuarryTests.class, OrbTests.class, BlueprintTests.class})
+        for (Class<?> c : new Class<?>[]{RotationTests.class, PipeTests.class, CrucibleTests.class, OreTests.class, PressTests.class, FullPassTests.class, MagicTests.class, VoidTests.class, GearTests.class, FarmTests.class, DiscoveryTests.class, ConveyorTests.class, CompatTests.class, FilterTests.class, AssemblerTests.class, ReclaimerTests.class, VatTests.class, ResonanceTests.class, HumTests.class, RuneTests.class, CoreTests.class, QuarryTests.class, OrbTests.class, BlueprintTests.class})
             for (var m : c.getDeclaredMethods()) {
                 InGame t = m.getAnnotation(InGame.class);
                 if (t == null) continue;
@@ -28,7 +28,7 @@ public final class TestMod {
     }
 
     // HumTests: the Attuner's stream reaches 12 blocks and would find a neighbouring test's tank
-    private static final java.util.Set<Class<?>> SOLO = java.util.Set.of(MagicTests.class, FarmTests.class, CoreTests.class, RuneTests.class, QuarryTests.class, AssemblerTests.class, HumTests.class);
+    private static final java.util.Set<Class<?>> SOLO = java.util.Set.of(MagicTests.class, FarmTests.class, DiscoveryTests.class, CoreTests.class, RuneTests.class, QuarryTests.class, AssemblerTests.class, HumTests.class);
     private static final java.util.Map<String, java.util.List<net.minecraft.gametest.framework.GameTestHelper>> RUNNING = new java.util.HashMap<>();
     private static final java.util.Map<String, Integer> ENDED = new java.util.HashMap<>();
     private static java.lang.reflect.Field info;

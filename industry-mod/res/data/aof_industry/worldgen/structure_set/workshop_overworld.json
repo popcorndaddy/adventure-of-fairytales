@@ -1,0 +1,13 @@
+{
+ "structures": [
+  {
+   "structure": "aof_industry:workshop_overworld",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "aof_industry:workshop",
+  "workshop": "overworld",
+  "salt": 271828183
+ }
+}

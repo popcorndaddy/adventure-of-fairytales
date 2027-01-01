@@ -69,6 +69,9 @@ public final class ServerConfig {
     public static final ForgeConfigSpec.IntValue VAT_TANK, VAT_BREW_TICKS, VAT_DYE_TICKS;
     public static final ForgeConfigSpec.IntValue BLUEPRINT_LARGEST, BLUEPRINT_STORAGE_RANGE, BLUEPRINT_BUILDS_PER_SECOND;
     public static final ForgeConfigSpec.DoubleValue BLUEPRINT_FOUND_CHANCE;
+    public static final ForgeConfigSpec.BooleanValue WORKSHOPS;
+    /** How far apart the workshops are, in chunks: Overworld, Nether, End. */
+    public static final List<ForgeConfigSpec.IntValue> WORKSHOP_SPACING;
     public static final ForgeConfigSpec.BooleanValue BLUEPRINT_KEEP_STORAGE, BLUEPRINT_CORE_BUILDS;
 
     static {
@@ -307,6 +310,11 @@ public final class ServerConfig {
                 .defineInRange("strokes", 8, 1, 100);
         SIFT_FINDS = b.comment("Chance for each crushed ore brushed by hand to turn up a find (0.03 = 3%). A Sifter finds half as often, and never the very rare finds.")
                 .defineInRange("findChance", 0.03, 0.0, 1.0);
+        b.pop();
+        b.push("workshops");
+        WORKSHOPS = b.comment("Abandoned workshops are built in new chunks. Which biomes they stand in and what's in their chests are data files: tags/worldgen/biome/has_workshop_* and loot_tables/chests/workshop_*.").define("enabled", true);
+        WORKSHOP_SPACING = List.of(b.comment("How far apart the Overworld's workshops are, in chunks (on average; only spots that suit one get it).").defineInRange("overworldSpacing", 32, 4, 1024),
+                b.comment("The same for the Nether's.").defineInRange("netherSpacing", 10, 4, 1024), b.comment("The same for the End's.").defineInRange("endSpacing", 24, 4, 1024));
         b.pop();
         b.push("blueprints");
         BLUEPRINT_LARGEST = b.comment("The longest side of a box the Blueprint Quill can draw, in blocks.").defineInRange("largestBox", 100, 4, 100);

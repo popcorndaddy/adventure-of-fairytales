@@ -1,0 +1,8 @@
+{
+ "type": "aof_industry:workshop",
+ "workshop": "overworld",
+ "biomes": "#aof_industry:has_workshop_overworld",
+ "step": "surface_structures",
+ "spawn_overrides": {},
+ "terrain_adaptation": "beard_thin"
+}

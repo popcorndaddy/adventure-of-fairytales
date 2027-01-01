@@ -1,0 +1,19 @@
+{
+ "type": "aof_industry:pressing",
+ "inputs": [
+  {
+   "ingredient": {
+    "item": "aof_industry:cinderite_ingot"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "aof_industry:cinderite_chain",
+  "count": 2
+ },
+ "time": 100,
+ "shape": {
+  "item": "aof_industry:chain_shape"
+ }
+}

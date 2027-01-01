@@ -1,7 +1,10 @@
 {
-  "replace": false,
-  "values": [
-    "aof_industry:gear_shape",
-    "aof_industry:wire_shape"
-  ]
+ "replace": false,
+ "values": [
+  "aof_industry:gear_shape",
+  "aof_industry:wire_shape",
+  "aof_industry:clockwork_shape",
+  "aof_industry:chain_shape",
+  "aof_industry:lens_shape"
+ ]
 }
