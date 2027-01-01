@@ -1,0 +1,7 @@
+import sys; sys.path.insert(0,'/home/user/b1')
+exec(open('/home/user/b1/core4r.py').read().split("for k,lit in enumerate")[0])
+W=Image.new('RGB',(1400,560),(139,139,139)); d=ImageDraw.Draw(W)
+d.text((10,6),'Fix: the floor block uses its top design on every face.',fill=(0,0,0))
+s=Scene(ROOT,scale=13,size=(380,420),centre=(8,8,8),yaw=-30,pitch=22); s.model(f'{V2}/block/core4_flag.json',V2); W.paste(ao_image(s),(10,60))
+s=Scene(ROOT,scale=5.5,size=(980,540),centre=(40,4,40),yaw=-35,pitch=22); struct(True,s); W.paste(ao_image(s),(410,20))
+W.save('/mnt/project-files/aof-previews/industry/rework/batch4a_floor_fix_v2.png'); print('ok')
